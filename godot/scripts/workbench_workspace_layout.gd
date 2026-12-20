@@ -55,6 +55,10 @@ var _shelf_cap := 260.0
 var _menus: Dictionary = {}
 var _base_theme: Theme
 var _preferences_pending: Dictionary = {}
+var studio: Control
+var studio_instruments := false
+
+
 
 
 func mount(workbench: Control) -> void:
@@ -226,6 +230,9 @@ func _claim_window_reflow(window: Window) -> void:
 
 
 func _exit_tree() -> void:
+	if is_instance_valid(studio):
+		studio.show_tools(false)
+		studio.queue_free()
 	_release_window_reflow()
 
 
@@ -524,11 +531,23 @@ func _sync_preference_menu() -> void:
 	workspace_menu.text = ("Workspace" if preset == "Classic" else preset) + (" !" if _preferences_problem else "") + " ▾"
 
 
+func show_instruments() -> bool:
+	return preset != "Studio" or studio_instruments or wb._flight_view or wb.pixelboats._pilot_view
+
+
 func _preset_row() -> void:
 	# Creative keeps the SAME material, brush and tool controls above a folded
 	# shelf. Restoring any other preset reparents the original row, no callbacks
 	# or native transaction owners are recreated.
-	if preset == "Creative":
+	if preset == "Studio":
+		wb.set_flight_view(false)
+		wb.pixelboats.set_pilot_view(false)
+	if preset == "Studio" and not is_instance_valid(studio):
+		studio = preload("res://scripts/workbench_studio.gd").new()
+		wb.host.add_child(studio)
+		studio.mount(wb, self, _paint_row)
+	if is_instance_valid(studio): studio.activate(preset == "Studio")
+	if preset in ["Studio","Creative"]:
 		if _paint_row.get_parent() != wb: _paint_row.reparent(wb)
 		wb.move_child(_paint_row, quick_actions.get_index() + 1)
 	else:
@@ -543,6 +562,7 @@ func apply_preset(value: String) -> bool:
 	_preset_row()
 	var selected: Dictionary = {
 		"Classic": {"density": "classic", "collapsed": false, "tab": 0, "blueprint": false},
+		"Studio": {"density": "compact", "collapsed": true, "tab": 0, "blueprint": false},
 		"Creative": {"density": "compact", "collapsed": true, "tab": 0, "blueprint": false},
 		"Engineering": {"density": "compact", "collapsed": false, "tab": 2, "blueprint": false},
 		"Architecture": {"density": "compact", "collapsed": false, "tab": 0, "blueprint": true},
@@ -562,6 +582,7 @@ func set_density(value: String) -> void:
 	if value not in ["classic", "compact"]: return
 	density = value
 	_apply_theme()
+	if is_instance_valid(studio): studio.reflow()
 	_sync_preference_menu()
 
 
@@ -569,6 +590,7 @@ func set_text_scale(value: int) -> void:
 	if value not in Preferences.SCALES: return
 	text_scale = value
 	_apply_theme()
+	if is_instance_valid(studio): studio.reflow()
 	_sync_preference_menu()
 
 

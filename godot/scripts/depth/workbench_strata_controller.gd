@@ -95,6 +95,16 @@ func enabled() -> bool:
 	return bool(_document.get("presentation",{}).get("enabled",false)) and is_instance_valid(presenter)
 
 
+# Bounded presentation data for the side rail. Do not copy material runs.
+func tool_layers() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if enabled():
+		for plane: Dictionary in _document.planes:
+			result.append({"id":plane.id, "locked":plane.locked, "visible":plane.visible,
+				"shown":presenter.effective_visible(plane.id)})
+	return result
+
+
 func status_text() -> String:
 	return _status
 

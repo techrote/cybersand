@@ -619,7 +619,7 @@ func refresh(context: Dictionary) -> void:
 	var actual_solver := _accepted_solver(context)
 	_sync_applied_solver(actual_solver)
 	persistence.poll()
-	strip.visible = wb.applied.has(Config.KEY) or _first_boat() > 0
+	strip.visible = wb.workspace_layout.show_instruments() and (wb.applied.has(Config.KEY) or _first_boat() > 0)
 	var driver: Dictionary = context.get("water_driver",{})
 	var receipt: Dictionary = driver.get("receipt",{})
 	if not _spray_target.is_empty() and not wb.busy():

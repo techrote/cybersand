@@ -304,3 +304,33 @@ changes with the developing Studio controls, `test_workbench_goal.gd` passed
 Paused placement and dragging with Grab, including release inside the region,
 earned no finish. Pilot handoff reset progress. The save after winning reopened
 as the same authored document. Mixed inlet passed 46 controls.
+
+## Studio workspace — Windows, 20 December 2026
+
+**Current candidate.** Ctrl+K → Workspace · Studio, or Workspace → Workspace
+preset → Studio. The same preset can be retained through Save interface
+preferences. Hide studio restores the horizontal space. Instruments shows the
+performance and available boating and flight readouts. Switch to Classic to
+leave. Studio uses the normal World viewport, material menu, brush, control
+shelf and input guards. On narrow windows the material and layer inspector
+moves below the tools. Scroll to reach it. Type a material name or exact ID.
+A selects the paint material. B selects the secondary material used by
+Creative… operations such as Replace. Swatches show base colours only.
+All existing PAINT tools are searchable by name in Commands.
+
+Open STRATA Theatre to enable the layer stack. Select the plane on the
+inspector. Lock and visibility use the same layer owner as Theatre. Only Play
+has physics. Advanced PAINT shapes remain Play tools. Click Finish to use a
+Play selection for an objective. Save… opens the named-start fields. Selecting
+a workspace never approves Art, creates a layer stack or replaces a World.
+
+**Evidence.** Using the identified Windows runtime on TITAN RTX with
+OpenGL Compatibility, the developing Studio controls passed 67 checks in
+`test_workbench_studio.gd`. The first 960 × 640 pass left 202 pixels of height
+and an empty filter showed no results. The compact readout toggle and filter
+correction restored the list and yielded viewports of 704 × 428 at 960 × 640,
+832 × 533 at 1280 × 720 and 1472 × 944 at 1920 × 1080. Instrument visibility
+updates through the normal status poll. The test checks restored offsets, a
+150 percent text setting, actual canvas clicks, locked and hidden layers,
+input isolation and preference round trip. Headless maintenance regressions
+passed 139 command, 79 input, 71 layout and 203 professional UI checks.

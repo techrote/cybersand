@@ -2760,7 +2760,9 @@ func _process(_delta: float) -> void:
 	_status.text += " · granular %s · active Water %s" % [gcr.get("response","pending"),_water_identity(context)]
 	_status.tooltip_text = _status.text
 	_flight_status.text = pixel_flight.hud()
-	_flight_status.visible = not _flight_status.text.is_empty()
+	var instruments: bool = workspace_layout.show_instruments()
+	_performance.visible = instruments
+	_flight_status.visible = instruments and not _flight_status.text.is_empty()
 	var flight_keys: bool = pixel_flight.pilot_controls_active()
 	_flight_reset_button.text = "Reset selected" if flight_keys else "Reset selected [R]"
 	_flight_burst_button.text = "Material burst" if flight_keys else "Burst [B]"
