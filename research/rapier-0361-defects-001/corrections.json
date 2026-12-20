@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "disposition": "experimental-draft-hold",
+  "base_runtime_source": "e122c28afa093c30a9c9e997123239f238b2971c",
+  "original_mechanical_run": 46783501479,
+  "variants": {
+    "mass": [
+      "mass"
+    ],
+    "ccd": [
+      "ccd"
+    ],
+    "contact": [
+      "contact"
+    ],
+    "combined": [
+      "mass",
+      "ccd",
+      "contact"
+    ]
+  },
+  "patches": [
+    {
+      "name": "mass",
+      "root": "addon",
+      "path": "src/bodies/rapier_body.rs",
+      "base_blob": "dac06f70b8165952e2b62cd79abb3d7f299a22de",
+      "replacements": [
+        {
+          "before": "        } else {\n            self.apply_mass_properties(false, physics_engine);\n        }\n    }\n\n    fn apply_mass_properties",
+          "after": "        } else {\n            // CyberSand experimental 2D: explicit properties bypass the automatic\n            // shape-derived queue, so publish the actual Rapier effective properties\n            // here, not only the Godot metadata. Otherwise the next immediate input\n            // may see zero/old inverse mass, inertia or COM.\n            #[cfg(feature = \"dim2\")]\n            {\n                self.state.inv_inertia = inverse_or_zero(self.state.inertia);\n                self.apply_mass_properties(true, physics_engine);\n                if self.state.mass_properties_update_pending {\n                    if let Some(space) = physics_spaces.get_mut(&self.base.get_space(physics_ids)) {\n                        space.get_mut_state().body_remove_from_mass_properties_update_list(self.base.get_id());\n                    }\n                    self.state.mass_properties_update_pending = false;\n                }\n            }\n            #[cfg(feature = \"dim3\")]\n            self.apply_mass_properties(false, physics_engine);\n        }\n    }\n\n    fn apply_mass_properties"
+        },
+        {
+          "before": "                self.mass_properties_changed(physics_engine, physics_spaces, physics_ids);\n                if self.state.linear_velocity != Vector::default() {",
+          "after": "                self.mass_properties_changed(physics_engine, physics_spaces, physics_ids);\n                // Detached inputs are consumed below without passing through the public\n                // server's force_mass_update fence. Finish a pending automatic update\n                // before replaying those inputs as well.\n                #[cfg(feature = \"dim2\")]\n                if self.state.impulse != Vector::default() || self.state.torque != ANGLE_ZERO {\n                    self.force_mass_update(physics_spaces, physics_engine, physics_ids);\n                }\n                if self.state.linear_velocity != Vector::default() {"
+        }
+      ]
+    },
+    {
+      "name": "contact",
+      "root": "addon",
+      "path": "src/rapier_wrapper/physics_world.rs",
+      "base_blob": "30cf8cebcf3e0cdb88a40019c0f8c0831ffba200",
+      "replacements": [
+        {
+          "before": "                        for contact_point in &manifold.points {",
+          "after": "                        for (point_index, contact_point) in manifold.points.iter().enumerate() {"
+        },
+        {
+          "before": "                            let keep_solver_contact = effective_contact_dist",
+          "after": "                            // A point that the solver actually used to transfer a\n                            // positive normal impulse is a real observation even if\n                            // post-solve velocity no longer predicts approach. Keep\n                            // the existing geometric filter for all other points.\n                            // Match the actual solver point index rather than admitting\n                            // every speculative point in the event's manifold.\n                            let solved_impulse = cfg!(feature = \"dim2\")\n                                && contact_point.data.impulse.is_finite()\n                                && contact_point.data.impulse > 0.0\n                                && manifold.data.solver_contacts.iter().any(|contact| {\n                                    contact.contact_indices()[0] as usize == point_index\n                                });\n                            let keep_solver_contact = solved_impulse || effective_contact_dist"
+        }
+      ]
+    },
+    {
+      "name": "ccd",
+      "root": "core",
+      "path": "src/dynamics/ccd/sweeps.rs",
+      "base_blob": "3f576afd887241b780c5a691c8a9cdf0bf90dbde",
+      "replacements": [
+        {
+          "before": "/// Is `rb` a bullet (a dynamic body with the full-CCD upgrade)? Bullets never sweep against\n/// other bullets.",
+          "after": "/// Is `rb` a bullet (a dynamic body with the full-CCD upgrade)?\n/// Experimental 2D target selection excludes other actively swept bullets, but\n/// admits CCD-enabled targets not moving fast enough to need their own sweep."
+        },
+        {
+          "before": "/// every body type except other bullets.\nfn tier_allows(rb1: &RigidBody, rb2: Option<&RigidBody>, co2: &Collider) -> bool {\n    if is_bullet(rb1) {\n        !rb2.map(is_bullet).unwrap_or(false)",
+          "after": "/// every body type except other actively swept bullets in 2D. This deliberately\n/// does not claim relative-motion CCD for two fast bullets.\nfn tier_allows(rb1: &RigidBody, rb2: Option<&RigidBody>, co2: &Collider) -> bool {\n    if is_bullet(rb1) {\n        !rb2.map(|target| {\n            if cfg!(feature = \"dim2\") {\n                is_bullet(target) && target.ccd.ccd_active && !target.is_sleeping()\n            } else {\n                is_bullet(target)\n            }\n        }).unwrap_or(false)"
+        }
+      ]
+    }
+  ]
+}

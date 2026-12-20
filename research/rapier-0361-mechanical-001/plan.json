@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "donor": "2527391887398b44346f02ca399ce6850a69c232",
+  "build_source": "e122c28afa093c30a9c9e997123239f238b2971c",
+  "artifact_run": 46779690450,
+  "files": {
+    "machinery_diagnostics.py": "c3396eb3206c3d5c8533b0b009f988f658a4d2df",
+    "machinery_diagnostics.gd": "fa951d219372e85c219a5603add90e09f04060dc",
+    "flight_diagnostics_minimal.gd": "d27fefe2f9fb5c553b0856eac091204f29633078"
+  },
+  "machinery_cases": [
+    "machinery_diagnostics_impact_x64",
+    "machinery_diagnostics_impact_x224",
+    "machinery_diagnostics_contact_x64",
+    "machinery_diagnostics_contact_x224",
+    "machinery_diagnostics_ground_support",
+    "machinery_diagnostics_impulse_isolated",
+    "machinery_diagnostics_impact_16_pairs",
+    "machinery_diagnostics_contact_disabled_control",
+    "machinery_diagnostics_collision_disabled_control",
+    "machinery_diagnostics_no_step_control",
+    "machinery_diagnostics_impulse_omitted_control",
+    "machinery_diagnostics_ground_omitted_control",
+    "machinery_diagnostics_callback_step_witness",
+    "machinery_diagnostics_callback_duplicate_flush_control"
+  ],
+  "flight_cases": [
+    {
+      "id": "initial",
+      "args": [
+        "--case=initial"
+      ],
+      "expect": "pass"
+    },
+    {
+      "id": "initial-warmup",
+      "args": [
+        "--case=initial",
+        "--warmup"
+      ],
+      "expect": "pass"
+    },
+    {
+      "id": "mutation",
+      "args": [
+        "--case=mutation"
+      ],
+      "expect": "pass"
+    },
+    {
+      "id": "mutation-pulse",
+      "args": [
+        "--case=mutation",
+        "--pending-pulse"
+      ],
+      "expect": "pass"
+    },
+    {
+      "id": "ccd-static",
+      "args": [
+        "--case=ccd",
+        "--target=static",
+        "--ccd"
+      ],
+      "expect": "pass"
+    },
+    {
+      "id": "ccd-kinematic",
+      "args": [
+        "--case=ccd",
+        "--target=kinematic",
+        "--ccd"
+      ],
+      "expect": "pass"
+    },
+    {
+      "id": "ccd-dynamic",
+      "args": [
+        "--case=ccd",
+        "--target=dynamic",
+        "--ccd",
+        "--target-ccd"
+      ],
+      "expect": "pass"
+    },
+    {
+      "id": "ccd-disabled-observation",
+      "args": [
+        "--case=ccd",
+        "--target=static"
+      ],
+      "expect": "observe"
+    }
+  ]
+}
