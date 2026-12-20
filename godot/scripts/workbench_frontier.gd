@@ -5,12 +5,14 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Format = preload("res://scripts/workbench_frontier_format.gd")
 const MODES := ["procedural","canvas","tiles","whole"]
 const DESCRIPTIONS := ["Generate ahead","Read canvas","Read tiles","Install all"]
+const STOPPING := "Stopping after this slice. Wait for the worker before flattening."
 var wb: Control
 var mode := ""
 var pending := 0
 var queue: RefCounted
 var seen := {}
 var records: Array[Dictionary] = []
+var terminal_receipt := {}
 var raw := false
 var retired := ""
 var row: HFlowContainer
@@ -40,8 +42,14 @@ func create(value: String) -> bool:
 	pending = wb._pending_request_serial
 	return true
 
-func installed(serial: int) -> void:
+func installed(serial: int, retained_cells: bool) -> void:
 	close()
+	# Retained actor/settings changes replace the owner but carry forward the
+	# streamed cells. They still have no authored recipe until Flatten succeeds.
+	if raw and retained_cells:
+		retired = "Retained terrain"
+		_say("Streaming stopped · Flatten before saving")
+		return
 	if is_instance_valid(row): row.hide()
 	raw = false
 	if pending<=0 or pending!=serial: return
@@ -89,12 +97,47 @@ func _say(text: String) -> void:
 func finish() -> void:
 	if queue!=null:
 		queue.stop("Finished by player")
-		wb.message = "Streaming stopped. Pause and use Flatten to keep the current material plane."
+		wb.message = STOPPING
 	if is_instance_valid(row) and not raw: row.hide()
+
+func _join_producer() -> void:
+	waiting = in_flight
+	in_flight = -1
+	var result: Variant = thread.wait_to_finish()
+	thread = null
+	page = result if result is Dictionary else {}
+
+func _record_complete(state: Dictionary) -> bool:
+	if waiting<0 or state.busy or state.index!=waiting or state.get("status","")!="complete": return false
+	seen[waiting] = true
+	page.erase("runs")
+	page["elapsed_usec"] = Time.get_ticks_usec()-begin_usec
+	page["install"] = state
+	records.append(page)
+	page = {}
+	waiting = -1
+	if is_instance_valid(progress): progress.value = seen.size()
+	return true
+
+func _record_retirement(state: Dictionary) -> void:
+	# Finish can overtake acknowledgement of the last completed tile. Attribute
+	# writes only to the matching packet, never to its predecessor in the mailbox.
+	if waiting<0 or _record_complete(state): return
+	var reply: Dictionary = state if state.index == waiting else {}
+	var outcome := str(reply.get("status","cancelled"))
+	if state.busy: outcome = "unconfirmed" # External teardown before a final worker receipt.
+	elif outcome == "writing": outcome = "partial"
+	terminal_receipt = {"index":waiting,"generation":generation,"status":outcome,
+		"sha256":page.get("sha256","") if page.get("index",-1)==waiting else "",
+		"reason":state.reason_closed,"requested":reply.get("requested",0),
+		"checked":reply.get("checked",0),"written":reply.get("written",0),"skipped":reply.get("skipped",0)}
+	page = {}
+	waiting = -1
 
 func close() -> void:
 	if queue!=null: queue.stop("Closed")
-	if thread!=null and thread.is_started(): thread.wait_to_finish()
+	if thread!=null and thread.is_started(): _join_producer()
+	if queue!=null: _record_retirement(queue.state())
 	thread = null
 	queue = null
 	_installed = false
@@ -133,32 +176,28 @@ func _process(_delta: float) -> void:
 	var state: Dictionary = queue.state()
 	if state.retired:
 		retired = str(state.reason_closed)
-		var partial := " · partial tile %02d (%d writes)" % [state.index+1,int(state.get("written",0))] if state.get("status","") in ["writing","partial"] else ""
-		_say("%s%s · %d/%d · flatten before saving" % [retired,partial,seen.size(),Source.COUNT])
 		close()
+		var partial := ""
+		if terminal_receipt.get("status","")=="partial":
+			partial = " · partial tile %02d (%d writes)" % [terminal_receipt.index+1,terminal_receipt.written]
+		_say("%s%s · %d/%d · flatten before saving" % [retired,partial,seen.size(),Source.COUNT])
+		if retired == "Finished by player" and wb.message == STOPPING:
+			wb.message = "Streaming stopped. Pause and use Flatten to keep the current material plane."
 		return
+	# A stop is asynchronous. No further offers or producer launches while
+	# the worker finishes its slice and publishes the final receipt.
+	if not state.reason_closed.is_empty(): return
 	if waiting>=0:
 		if state.busy or state.index != waiting: return
-		if state.get("status","")!="complete":
+		if not _record_complete(state):
 			queue.stop(str(state.get("reason","Tile refused")))
 			return
-		seen[waiting] = true
-		page.erase("runs")
-		page["elapsed_usec"] = Time.get_ticks_usec()-begin_usec
-		page["install"] = state
-		records.append(page)
-		page = {}
-		waiting = -1
-		progress.value = seen.size()
 	if in_flight>=0:
 		if thread.is_alive(): return
-		page = thread.wait_to_finish()
-		thread = null
-		if page.get("index",-1)!=in_flight or not queue.offer(in_flight,page.runs):
-			queue.stop("Page missing or refused at %d" % in_flight)
+		_join_producer()
+		if page.get("index",-1)!=waiting or not page.get("runs") is Array or not queue.offer(waiting,page.runs):
+			queue.stop("Page missing or refused at %d" % waiting)
 			return
-		waiting = in_flight
-		in_flight = -1
 		return
 	in_flight = _next()
 	if in_flight<0:
@@ -168,4 +207,7 @@ func _process(_delta: float) -> void:
 	begin_usec = Time.get_ticks_usec()
 	thread = Thread.new()
 	if thread.start(Source.produce.bind(mode,in_flight))!=OK:
+		thread = null
+		waiting = in_flight
+		in_flight = -1
 		queue.stop("Producer unavailable")

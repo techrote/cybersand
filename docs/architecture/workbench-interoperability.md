@@ -823,7 +823,7 @@ executable scripts in these files.
    producer. Use absolute shared boundary samples so page order cannot
    create seams. Increment the content version when changing the generator.
 2. Keep one pending request and one outstanding packet. Main may publish
-   another only after a complete receipt. Only the joined desktop worker
+   another only after a complete receipt. Only the exclusive desktop worker
    can call `workbench_frontier_writer.gd`. It checks generation, instance,
    applied native session, alignment, counts, material allowlist and
    old occupancy. Build support before releasing loose material.
@@ -842,3 +842,55 @@ executable scripts in these files.
 The CSF2 bake in integration/bake02 compared every page. The format gate
 checks truncation and individual byte corruption, wrong identity, incomplete
 runs, trailing data, the single-mailbox limit, early Stop and stale generation.
+
+## 9 implementation · Workspace and Studio, Windows 20 December 2026
+
+**Current here.** From the shared Workbench press Ctrl+K → Find controls
+(or type `?` then a search). Enter reveals the real field or opens its editor.
+Search for simulation area, support friction or Water. Selecting a route
+does not apply the setting. Inspect the field value, units where defined,
+bounds, choice count, current availability and apply guidance. Commands
+remain separate. A staged field can differ from the applied physics. Bindings
+expire with the editor or World. Free-form input is never indexed. The list
+reflects the mounted editors, with routes into lazy panels. Open a panel
+before looking for its context-dependent fields. It is not an exhaustive
+catalogue of hidden implementation constants or every unmounted variant.
+
+Workspace → Visible tools toggles Camera tools, System shortcuts, Performance,
+Boat controls, Boat landmarks and Pilot instruments. Save interface preferences
+explicitly to keep a layout. Old v1 preferences without a hidden list show all
+groups. Stop, Commands and the shelf recovery remain. Canvas or Ctrl+Shift+F1
+temporarily folds the layout. Ctrl+F1 toggles the shelf. Studio's tool rail,
+material filter, A/B swatches, layer locks, rulers and ledger read the
+existing editor. Rulers use the active plane's transform. At narrow widths
+switch between Tools and Palette. Hide Studio returns both margins. Hover
+vessel measurements for full telemetry. The shared Water Lab shortcut opens
+the solver tab while piloting. F9 keeps equipment and laboratory detail.
+
+**Local evidence.** Windows private DLL `4fa778611d3f`, Godot 4.7 Compatibility,
+TITAN RTX. In `PixelBoats-20/integration`, ui01 clipped 15 quick controls
+at 1280×720 and 150%. After separating instruments from wrapped controls,
+ui02 passed 361 checks across 1280×720 and 1600×900, 100 and 150%, classic
+and compact. Pointer routing and viewport captures were included. index01
+passed 64 checks with 346 fields and routes on the paused inlet. First lookup
+took 5.65 ms once. rulers01 and studio09 passed 74 and 67 checks including
+960×640 and 1920×1080. Run `res://tests/test_workbench_workspace_audit.gd`
+graphically with CYBERSAND_PIXELBOATS_OUTPUT pointing to a new folder.
+The serial runner group `phase9` covers the nonvisual checks. The previous
+test treating Ctrl+Shift+F1 as unbound first failed. The new chord now has
+text-focus, restoration and preference coverage (professional03, 219 checks).
+These are Windows results, with no browser or production runtime claim.
+
+### Producer retirement · integration note
+
+Finish drains the current slice asynchronously. Wait for closure before
+Flatten. No new production starts during the drain. A manual edit may leave
+a partial page. `records` contains complete pages including a matching final
+acknowledgement that races with stop. `terminal_receipt` preserves an incomplete
+or unconfirmed close separately without retaining the command buffer. Never
+replay a partial prefix blindly. A retained settings or actor replacement
+stops streaming but still requires Flatten before Save. An acknowledged new
+map discards the old stream. Earlier code could clear this safeguard while
+keeping terrain in memory. The paused procedural test now applies settings,
+checks refusal of Save and compares all cells after Flatten. It also exercises
+a missing page, a delayed stop and terminal receipt ordering.

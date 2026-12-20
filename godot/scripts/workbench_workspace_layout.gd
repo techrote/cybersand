@@ -18,6 +18,20 @@ const MENU_DENSITY := 110
 const MENU_SCALE := 120
 const MENU_GRID := 130
 const MENU_PAN := 150
+const MENU_GROUP := 160
+const MENU_CANVAS := 175
+const MENU_SHOW_ALL := 176
+const GROUP_NAMES := ["Camera tools","System shortcuts","Performance","Boat controls","Boat landmarks","Pilot instruments"]
+var hidden: Array = []
+var canvas_only := false
+var _before_focus := false
+var _studio_before_focus := true
+
+var _camera_controls: Array[Control] = []
+var _lab_controls: Array[Control] = []
+var canvas_button: Button
+var _activity := ""
+
 # Parent submenus and separators have explicit identities too. PopupMenu's
 # implicit row-number IDs would collide with the retained root action IDs.
 const MENU_SUBMENU := 200
@@ -82,11 +96,17 @@ func mount(workbench: Control) -> void:
 	_move_button("Structures / Mechanics…", quick_actions)
 	_move_button("Water Lab…", quick_actions)
 	_move_button("Boating…", quick_actions)
+	var first_camera := quick_actions.get_child_count()
 	_label(quick_actions, "View")
 	_move(wb._camera, quick_actions)
 	_move_button("−", quick_actions)
 	_move_button("+", quick_actions)
 	_move_button("Focus", quick_actions)
+	for index: int in range(first_camera,quick_actions.get_child_count()):
+		_camera_controls.append(quick_actions.get_child(index))
+	for caption: String in ["Water Lab…","Boating…","Structures / Mechanics…"]:
+		if _buttons.has(caption): _lab_controls.append(_buttons[caption])
+
 	stop_button = _button(quick_actions, "Stop / Cancel", stop_current_tools,
 		"Cancel the current gesture and request existing tool owners to Stop. An admitted native slice still finishes safely.")
 	workspace_menu = MenuButton.new()
@@ -98,6 +118,9 @@ func mount(workbench: Control) -> void:
 	commands_button = _button(quick_actions, "Commands", func() -> void:
 		if is_instance_valid(wb.get("actions")): wb.actions.open_palette(),
 		"Search actions and shortcuts · Ctrl+K")
+	canvas_button = _button(quick_actions,"Canvas",toggle_canvas,"Fold tools and instruments. Restore the previous layout with Ctrl+Shift+F1.")
+	canvas_button.toggle_mode = true
+
 	var popup: PopupMenu = workspace_menu.get_popup()
 	_add_preference_menus(popup)
 	popup.add_separator("", MENU_SEPARATOR + 1)
@@ -187,6 +210,11 @@ func mount(workbench: Control) -> void:
 	blueprint_toggle.toggled.connect(blueprint.set_enabled)
 	blueprint.enabled_changed.connect(_blueprint_changed)
 	_move(wb._details_scroll, tools_page)
+	# One vertical scroll owner. Nested scroll boxes used to strand lower
+	# fields between clipped regions at 150% text.
+	wb._details_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	wb._details_scroll.custom_minimum_size = Vector2.ZERO
+	shelf.follow_focus = true
 	# Only labels and the superseded empty containers remain in these rows.
 	# All functional controls were moved by object identity above.
 	for old_row: Control in old_rows:
@@ -318,6 +346,8 @@ func toggle_collapsed() -> void:
 
 
 func set_collapsed(value: bool) -> void:
+	if canvas_only and not value: toggle_canvas()
+
 	if value == collapsed: return
 	_cancel_active_gesture()
 	if value:
@@ -335,15 +365,20 @@ func set_collapsed(value: bool) -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo: return
-	if event.keycode == KEY_F1 and event.ctrl_pressed and not event.shift_pressed and not event.alt_pressed and not event.meta_pressed:
+	if event.keycode == KEY_F1 and event.ctrl_pressed and not event.alt_pressed and not event.meta_pressed:
 		if _preferences_blocked(): return
 		var focus: Control = get_viewport().gui_get_focus_owner()
 		if focus is LineEdit or focus is TextEdit: return
-		toggle_collapsed()
+		if event.shift_pressed: toggle_canvas()
+		else: toggle_collapsed()
 		get_viewport().set_input_as_handled()
 
 
 func finish_mount() -> void:
+	_lab_controls.append(wb._flight_lab_button)
+	_lab_controls.append(wb._flight_view_button)
+	_apply_theme()
+
 	# Restore interface preferences independently of optional diagnostics.
 	if not _preferences_pending.is_empty():
 		apply_preferences(_preferences_pending)
@@ -353,6 +388,17 @@ func finish_mount() -> void:
 
 func _workspace_action(id: int) -> void:
 	if _preferences_blocked(): return
+	if id==MENU_CANVAS:
+		toggle_canvas()
+		return
+	if id==MENU_SHOW_ALL:
+		if canvas_only: toggle_canvas()
+		hidden.clear()
+		_sync_groups()
+		return
+	if id>=MENU_GROUP and id<MENU_GROUP+GROUP_NAMES.size():
+		toggle_group(Preferences.SURFACES[id-MENU_GROUP])
+		return
 	if id >= MENU_PRESET and id < MENU_PRESET + Preferences.PRESETS.size():
 		apply_preset(Preferences.PRESETS[id - MENU_PRESET]); return
 	if id in [MENU_DENSITY, MENU_DENSITY + 1]:
@@ -489,6 +535,12 @@ func _submenu(parent: PopupMenu, label: String, key: String) -> PopupMenu:
 func _add_preference_menus(popup: PopupMenu) -> void:
 	var menu := _submenu(popup, "Workspace preset", "Presets")
 	for index: int in Preferences.PRESETS.size(): menu.add_radio_check_item(Preferences.PRESETS[index], MENU_PRESET + index)
+	menu = _submenu(popup,"Visible tools","Surfaces")
+	menu.add_check_item("Canvas focus   Ctrl+Shift+F1",MENU_CANVAS)
+	menu.add_separator()
+	for i: int in GROUP_NAMES.size(): menu.add_check_item(GROUP_NAMES[i],MENU_GROUP+i)
+	menu.add_separator()
+	menu.add_item("Restore all groups",MENU_SHOW_ALL)
 	menu = _submenu(popup, "Control density", "Density")
 	menu.add_radio_check_item("Classic", MENU_DENSITY)
 	menu.add_radio_check_item("Compact", MENU_DENSITY + 1)
@@ -516,6 +568,9 @@ func _checked(menu: PopupMenu, id: int, value: bool) -> void:
 
 func _sync_preference_menu() -> void:
 	if _menus.is_empty() or not is_instance_valid(blueprint): return
+	_checked(_menus.Surfaces,MENU_CANVAS,canvas_only)
+	for i: int in GROUP_NAMES.size(): _checked(_menus.Surfaces,MENU_GROUP+i,Preferences.SURFACES[i] not in hidden)
+
 	for index: int in Preferences.PRESETS.size(): _checked(_menus.Presets, MENU_PRESET + index, preset == Preferences.PRESETS[index])
 	_checked(_menus.Density, MENU_DENSITY, density == "classic")
 	_checked(_menus.Density, MENU_DENSITY + 1, density == "compact")
@@ -532,7 +587,51 @@ func _sync_preference_menu() -> void:
 
 
 func show_instruments() -> bool:
-	return preset != "Studio" or studio_instruments or wb._flight_view or wb.pixelboats._pilot_view
+	return not canvas_only and (preset != "Studio" or studio_instruments or wb._flight_view or wb.pixelboats._pilot_view)
+
+func group_visible(group: String) -> bool:
+	return not canvas_only and group not in hidden
+
+func toggle_group(group: String) -> void:
+	if group not in Preferences.SURFACES or _preferences_blocked(): return
+	if canvas_only: toggle_canvas()
+	if group in hidden: hidden.erase(group)
+	else: hidden.append(group)
+	_sync_groups()
+
+func toggle_canvas() -> void:
+	if _preferences_blocked():
+		canvas_button.set_pressed_no_signal(canvas_only)
+		return
+	_cancel_active_gesture()
+	canvas_only = not canvas_only
+	if canvas_only:
+		_before_focus = collapsed
+		_studio_before_focus = is_instance_valid(studio) and studio.visible
+		set_collapsed(true)
+	else:
+		set_collapsed(_before_focus)
+	if is_instance_valid(studio) and preset=="Studio":
+		studio.show_tools(not canvas_only and _studio_before_focus)
+	_sync_groups()
+	canvas_button.release_focus()
+
+func _sync_groups() -> void:
+	for control: Control in _camera_controls: control.visible = group_visible("camera")
+	for control: Control in _lab_controls: control.visible = group_visible("labs")
+	if is_instance_valid(_paint_row): _paint_row.visible = not canvas_only
+	canvas_button.set_pressed_no_signal(canvas_only)
+	canvas_button.text = "Restore layout" if canvas_only else "Canvas"
+	_sync_preference_menu()
+	_fit_shelf.call_deferred()
+
+func show_simulation_area() -> void:
+	if canvas_only: toggle_canvas()
+	set_collapsed(false)
+	tabs.current_tab = 2
+	wb._details.show()
+	shelf.ensure_control_visible.call_deferred(wb.simulation_scope.picker)
+	wb.simulation_scope.picker.grab_focus()
 
 
 func _preset_row() -> void:
@@ -558,6 +657,7 @@ func _preset_row() -> void:
 func apply_preset(value: String) -> bool:
 	if value not in Preferences.PRESETS or _preferences_blocked(): return false
 	_cancel_active_gesture()
+	if canvas_only: toggle_canvas()
 	preset = value
 	_preset_row()
 	var selected: Dictionary = {
@@ -599,21 +699,42 @@ func _apply_theme() -> void:
 	# authoritative World/camera mapping remain untouched.
 	var selected: Theme = _base_theme.duplicate() if _base_theme != null else Theme.new()
 	selected.default_font_size = roundi(13.0 * float(text_scale) / 100.0)
-	if density == "compact":
-		for type_name: String in ["Button", "OptionButton", "MenuButton"]:
-			for state: String in ["normal", "hover", "pressed", "disabled", "focus"]:
-				var box := StyleBoxFlat.new()
-				box.bg_color = Color(0.065, 0.078, 0.095) if state != "hover" else Color(0.12, 0.17, 0.22)
-				box.border_color = Color(0.18, 0.25, 0.32) if state != "focus" else Color(0.35, 0.68, 0.84)
-				box.set_border_width_all(1)
-				box.content_margin_left = 5
-				box.content_margin_right = 5 if type_name != "OptionButton" else 19
-				box.content_margin_top = 2
-				box.content_margin_bottom = 2
-				selected.set_stylebox(state, type_name, box)
+	var pad := 2 if density == "compact" else 4
+	for kind: String in ["Button","OptionButton","MenuButton","TabContainer"]:
+		var styles := ["normal","hover","pressed","disabled","focus"] if kind!="TabContainer" else ["tab_selected","tab_unselected","tab_hovered","tab_disabled","tab_focus","panel"]
+		for state: String in styles:
+			var box := StyleBoxFlat.new()
+			var active := state in ["tab_selected","pressed"]
+			var focus := state in ["focus","tab_focus"]
+			box.draw_center = not focus
+			box.bg_color = Color("143c45") if active else Color("243c51") if state in ["hover","tab_hovered"] else Color("111e2b") if state=="panel" else Color("192633")
+			box.border_color = Color("ffc983") if focus else Color("5ce2d4") if active else Color("324556")
+			box.set_border_width_all(1)
+			if active or focus: box.border_width_bottom = 2
+			box.set_corner_radius_all(3)
+			box.content_margin_left = pad+3
+			box.content_margin_right = pad+3 if kind!="OptionButton" else pad+17
+			box.content_margin_top = pad
+			box.content_margin_bottom = pad
+			selected.set_stylebox(state,kind,box)
+		if kind=="TabContainer":
+			selected.set_color("font_selected_color",kind,Color("92fff0"))
+		else:
+			selected.set_color("font_pressed_color",kind,Color("92fff0"))
+			selected.set_color("font_color",kind,Color("d9e6f0"))
 	wb.theme = selected
 	_shelf_cap = 260.0 * float(text_scale) / 100.0
 	_fit_shelf.call_deferred()
+
+
+func update_activity(paused: bool, failed: bool) -> void:
+	var label := "Check status" if failed else "Paused" if paused else "Running"
+	if label == _activity: return
+	_activity = label
+	var button: Button = _buttons["Play / Pause [P]"]
+	var ink := Color("ff907d") if failed else Color("ffca87") if paused else Color("6ef4c5")
+	button.add_theme_color_override("font_color",ink)
+	button.tooltip_text = label+" · Play or pause the World [P]"
 
 
 func preferences() -> Dictionary:
@@ -621,7 +742,8 @@ func preferences() -> Dictionary:
 	result.preset = preset
 	result.density = density
 	result.text_scale = text_scale
-	result.collapsed = collapsed
+	result.collapsed = _before_focus if canvas_only else collapsed
+	if not hidden.is_empty(): result.hidden = hidden.duplicate()
 	result.tab = tabs.current_tab
 	result.blueprint = blueprint.enabled
 	result.grid_spacing = blueprint.grid_spacing
@@ -638,6 +760,8 @@ func apply_preferences(value: Dictionary) -> bool:
 	if not error.is_empty(): _show_preferences_message(error, true); return false
 	if _preferences_blocked(): return false
 	_cancel_active_gesture()
+	if canvas_only: toggle_canvas()
+	hidden = value.get("hidden",[]).duplicate()
 	preset = value.preset
 	_preset_row()
 	set_density(value.density)
@@ -646,6 +770,7 @@ func apply_preferences(value: Dictionary) -> bool:
 	set_collapsed(value.collapsed)
 	blueprint.configure({"spacing": int(value.grid_spacing), "coordinates": value.grid_coordinates, "boundaries": value.grid_boundaries})
 	blueprint.set_enabled(value.blueprint)
+	_sync_groups()
 	_retained_netgraph_mode = value.netgraph_mode
 	var navigation: Variant = wb.get("camera_navigation")
 	if is_instance_valid(navigation): navigation.configure(value.navigation)
@@ -675,6 +800,11 @@ func restore_defaults() -> void:
 
 
 func register_workspace_actions(actions: Node) -> void:
+	actions.register_action("workspace.canvas","Canvas focus","Fold tools and restore the same layout.",toggle_canvas,Callable(),"Ctrl+Shift+F1")
+	actions.register_action("workspace.area","Simulation area · visible, buffered tiles or whole","Pause to apply camera interest and X/Y border sizes.",show_simulation_area)
+	for i: int in GROUP_NAMES.size():
+		actions.register_action("workspace.group."+Preferences.SURFACES[i],"Show / hide "+GROUP_NAMES[i],"Workspace → Visible tools. Save interface preferences to keep.",toggle_group.bind(Preferences.SURFACES[i]))
+
 	for value: String in Preferences.PRESETS:
 		actions.register_action("workspace." + value.to_lower(), "Workspace · " + value,
 			"Apply a presentation-only workspace preset.", apply_preset.bind(value))

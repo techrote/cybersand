@@ -17,6 +17,8 @@ const WindowPolicy = preload("res://scripts/workbench_lab_window_policy.gd")
 
 var wb: Control
 var strip: HFlowContainer
+var gauges: HBoxContainer
+
 var window: Window
 var sea := OptionButton.new()
 var feel := OptionButton.new()
@@ -86,10 +88,8 @@ func mount(workbench: Control) -> void:
 	wb.move_child(strip,1)
 	strip.hide()
 	wb._label(strip,"BOATING")
-	wb._button(strip,"Play / pause [P]",wb.toggle_pause)
-	wb._button(strip,"Step [.]",wb.step_once)
-	_water_button = wb._button(strip,"Water Lab…",open_water_lab)
-	_water_button.name = "BoatingWaterLab"
+	# Play, Step, Water and Boating are already present on the shared rail.
+	_water_button = wb.workspace_layout._buttons["Water Lab…"]
 	_water_button.tooltip_text = "Water law, native worker count, Wave rounds, sleep, transport and spray. Apply uses the ordinary retained World transaction."
 	wb._picker(strip,sea,Config.SEAS.map(func(v: Dictionary) -> String: return v.label),
 		func(index: int) -> void: change_sea(str(Config.SEAS[index].id)))
@@ -97,7 +97,6 @@ func mount(workbench: Control) -> void:
 		func(index: int) -> void: change_feel(str(Config.FEELS[index].id)))
 	wb._button(strip,"Pilot / follow boat",pilot_boat)
 	wb._button(strip,"Reset boat",reset_boat)
-	wb._button(strip,"World / vessel…",open)
 	wb._button(strip,"Physics Lab / F9",open_lab)
 	wb._button(strip,"Save voyage…",persistence.choose_save)
 	wb._button(strip,"Open voyage…",persistence.choose_open)
@@ -107,9 +106,19 @@ func mount(workbench: Control) -> void:
 	metrics.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	metrics.text = "W/S thrust · A/D pitch · T tow · Z/Y winch · V bilge · X anchor · F9 machinery"
 	metrics.tooltip_text = Boat.controls()+" T: attach/release tow; Z/Y: reel in/pay out. Hold H to recover your own released cargo. Brush / Eraser remain available during play."
-	strip.add_child(metrics)
+	# Do not make controls stretch to the height of wrapped telemetry.
+	gauges = HBoxContainer.new()
+	gauges.name = "VesselInstruments"
+	wb.add_child(gauges)
+	wb.move_child(gauges,strip.get_index()+1)
+	gauges.hide()
+	gauges.add_theme_constant_override("separation",12)
+	metrics.max_lines_visible = 2
+	metrics.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	metrics.add_theme_color_override("font_color",Color("b2d5e3"))
+	gauges.add_child(metrics)
 	navigation = Navigation.new()
-	strip.add_child(navigation)
+	gauges.add_child(navigation)
 
 func _caption(parent: Control, text: String, size: int = 14) -> Label:
 	var label := Label.new()
@@ -218,7 +227,7 @@ func _build_window() -> void:
 	wb._button(row,"Apply hull tuning",apply_hull_fields)
 	_caption(body,"Hull tuning uses the existing prepared replacement: live terrain and current poses are retained, controllers restart. More load changes draft and stability. No automatic self-righting is added. The Physics Lab controls persistent ballast, trim, flood valves and bilge pumping.")
 	_caption(body,"Water law comparison",17)
-	_caption(body,"Use the Water law picker above when creating or restarting an experiment. Wave forcing is available for Wave Flow; other laws use their own transport. For live spray, native worker count, Wave rounds and all advanced Water settings, use the Water Lab on the boating strip. No solver is guaranteed to be faster on every workload.")
+	_caption(body,"Use the Water law picker above when creating or restarting an experiment. Wave forcing is available for Wave Flow; other laws use their own transport. For live spray, native worker count, Wave rounds and all advanced Water settings, use Water Lab on the shared toolbar or in Commands. No solver is guaranteed to be faster on every workload.")
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.text = _status
 	outer.add_child(status)
@@ -619,7 +628,12 @@ func refresh(context: Dictionary) -> void:
 	var actual_solver := _accepted_solver(context)
 	_sync_applied_solver(actual_solver)
 	persistence.poll()
-	strip.visible = wb.workspace_layout.show_instruments() and (wb.applied.has(Config.KEY) or _first_boat() > 0)
+	var available: bool = wb.applied.has(Config.KEY) or _first_boat()>0
+	var enabled: bool = available and wb.workspace_layout.show_instruments()
+	strip.visible = enabled and wb.workspace_layout.group_visible("boats")
+	metrics.visible = enabled and wb.workspace_layout.group_visible("instruments")
+	navigation.visible = enabled and wb.workspace_layout.group_visible("navigation")
+	gauges.visible = navigation.visible or metrics.visible
 	var driver: Dictionary = context.get("water_driver",{})
 	var receipt: Dictionary = driver.get("receipt",{})
 	if not _spray_target.is_empty() and not wb.busy():
@@ -652,7 +666,8 @@ func refresh(context: Dictionary) -> void:
 		_pending_save = false
 		_sync_fields()
 	if is_instance_valid(window): status.text = _status
-	if not strip.visible: return
+	if available: laboratory.refresh(context)
+	if not gauges.visible: return
 	var now := Time.get_ticks_usec()
 	var tick := int(wb.host.latest_snapshot.tick_index) if wb.host.latest_snapshot != null else -1
 	var generation := int(driver.get("world_generation",wb.host.last_uploaded_world_generation))
@@ -664,7 +679,6 @@ func refresh(context: Dictionary) -> void:
 		_steps_per_second = maxf(0.0,float(tick-_last_native_tick)*1000000.0/float(now-_last_measure_usec))
 		_last_measure_usec = now
 		_last_native_tick = tick
-	laboratory.refresh(context)
 	var state: Dictionary = wb.body_state(_first_boat())
 	if state.get("position") is Vector2: navigation.present(state.position)
 	var velocity: Vector2 = state.get("linear_velocity",Vector2.ZERO)
@@ -696,7 +710,17 @@ func refresh(context: Dictionary) -> void:
 		if not tow.is_empty(): metrics.text += " · Tow %s / %.0f load / %.0f cells" % [str(tow.get("state","released")),float(tow.get("load",0.0)),float(tow.get("length",0.0))]
 		if int(flood.get("version",1)) == 2:
 			metrics.text += " · Tanks %.0f%% · Breaches %.0f/%.0f%%" % [100.0*float(mechanics.get("flooding",{}).get("quantity",0))/maxf(1.0,float(mechanics.get("flooding",{}).get("capacity",1))),100.0*float(flood.get("breach_a",0.0)),100.0*float(flood.get("breach_b",0.0))]
-	metrics.tooltip_text = _status+"\n"+MaritimeWorlds.guidance(str(_settings().scene),wb.host.world_extent)+"\nT: tow; Z/Y: reel in/pay out; H: own-cargo recovery; V: bilge. F9 opens equipment, tanks and measurements. Ctrl / Space retain the optional gravity experiments; real Water ballast is controlled in the Flooding tab. Native tick rate is independent of rendering."
+	var full_reading := metrics.text
+	var short_reading := "%.1f cells/s    Pitch %+.0f°    %s" % [velocity.x,rad_to_deg(wrapf(angle,-PI,PI)),
+		"Paused" if wb.host.paused else "W/S thrust · A/D pitch"]
+	if rig!=null:
+		var live: Dictionary = rig.pixelboat_state()
+		short_reading += "\nAnchor %s    Ballast %.1f    Trim %+.2f    Payload %d" % [
+			str(live.get("anchor_state","stowed")),float(live.get("ballast",0)),float(live.get("trim",0)),int(live.get("payload_count",0))]
+	if "Propeller has no Water contact" in full_reading:
+		short_reading = short_reading.get_slice("\n",0)+"\nPropeller has no Water contact"
+	metrics.text = short_reading
+	metrics.tooltip_text = full_reading+"\n"+_status+"\n"+MaritimeWorlds.guidance(str(_settings().scene),wb.host.world_extent)+"\nT: tow; Z/Y: reel in/pay out; H: own-cargo recovery; V: bilge. F9 opens equipment, tanks and measurements. Ctrl / Space retain the optional gravity experiments; real Water ballast is controlled in the Flooding tab. Native tick rate is independent of rendering."
 
 func _load_preferences() -> void:
 	var config := ConfigFile.new()

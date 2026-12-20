@@ -3,6 +3,8 @@ extends "res://tests/test_pixelboats_workbench.gd"
 # --live streams into a running map. Paused arms also verify the complete
 # stored plane byte-for-byte against the source rather than a render hash.
 const Source = preload("res://scripts/workbench_frontier_source.gd")
+const Frontier = preload("res://scripts/workbench_frontier.gd")
+const FrontierQueue = preload("res://scripts/workbench_frontier_queue.gd")
 var mode := "procedural"
 var live := false
 var flow: Node
@@ -37,6 +39,7 @@ func run() -> void:
 		"revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"headless":DisplayServer.get_name()=="headless"}
 	print("WB_FRONTIER ",JSON.stringify(result))
 	result["records"] = flow.records
+	result["terminal"] = flow.terminal_receipt
 	result["frame_usec"] = gaps
 	if not output.is_empty():
 		var file := FileAccess.open(output.path_join("frontier.json"),FileAccess.WRITE)
@@ -54,6 +57,52 @@ func _frame() -> void:
 	var now := Time.get_ticks_usec()
 	if last>0: gaps.append(now-last)
 	last = now
+
+func _retirement_cases() -> void:
+	# Isolated producer failure. Deliberately withhold worker acknowledgement
+	# across two process frames. No World access or simulation writes.
+	var probe := Frontier.new()
+	probe.queue = FrontierQueue.new(1)
+	probe.in_flight = 0
+	probe.thread = Thread.new()
+	if check(probe.thread.start(Source.produce.bind("unknown",0)) == OK,"start invalid source control"):
+		if await until(func() -> bool: return not probe.thread.is_alive(),"source refusal ready"):
+			probe._process(0.0)
+			probe._process(0.0)
+			check(probe.thread==null and probe.in_flight<0 and not probe.queue.state().reason_closed.is_empty()
+				and not probe.queue.state().retired,"refusal drains without relaunching")
+	probe.close()
+	check(probe.terminal_receipt.get("status")=="cancelled" and probe.seen.is_empty(),"no receipt credit on producer failure")
+	probe.free()
+
+	# Replay a real installation reply with the stop racing receipt consumption,
+	# then exercise partial and unclaimed packet accounting independently.
+	var record: Dictionary = flow.records[0]
+	var reply: Dictionary = record.install.duplicate()
+	reply.retired = true
+	reply.reason_closed = "Stopped"
+	probe = Frontier.new()
+	probe.waiting = record.index
+	probe.page = record.duplicate()
+	probe._record_retirement(reply)
+	probe._record_retirement(reply)
+	check(probe.seen.has(record.index) and probe.records.size()==1 and probe.terminal_receipt.is_empty(),
+		"completed page credited once on retirement")
+	probe.waiting = record.index+1
+	probe._record_retirement(reply)
+	check(probe.terminal_receipt.status=="cancelled" and probe.terminal_receipt.written==0,
+		"unclaimed packet never copies preceding receipt")
+	probe.free()
+	probe = Frontier.new()
+	probe.waiting = record.index
+	probe.page = record.duplicate()
+	reply.merge({"status":"writing","checked":98,"written":96,"skipped":2},true)
+	probe._record_retirement(reply)
+	var partial := probe.terminal_receipt
+	check(partial.status=="partial" and partial.written==96 and partial.checked==98 and partial.skipped==2
+		and partial.sha256==record.sha256 and probe.seen.is_empty() and probe.page.is_empty(),
+		"partial packet retained without replay or completion")
+	probe.free()
 
 func exercise_strip() -> bool:
 	if not check(ui.applied.actors.is_empty() and ui.simulation_scope.mode=="tiles","fresh actor-free tile mode"): return false
@@ -86,6 +135,19 @@ func exercise_strip() -> bool:
 	flow.finish()
 	if not await until(func() -> bool: return flow.queue==null,"producer stopped"): return false
 	if not check("Flatten" in ui._save_block_reason(),"no empty authored save"): return false
+	if not live and mode=="procedural":
+		await _retirement_cases()
+		# Ordinary settings replace the native owner while retaining live terrain.
+		# Keep the save fence until the byte-for-byte comparison below.
+		if not check(ui.apply_settings(),"apply settings to streamed cells / "+str(ui.message)): return false
+		if not await until(func() -> bool: return not ui.busy() and host.last_uploaded_world_generation!=gen,
+				"retained terrain installed in new owner"): return false
+		if not check(flow.raw and flow.queue==null and flow.row.is_visible_in_tree() and "Flatten" in ui._save_block_reason(),
+				"retained owner keeps Flatten action and blocks bare start"): return false
+		var path := Setup._path(ui._name.text)
+		if not check(not FileAccess.file_exists(path),"isolated refusal witness"): return false
+		if not check(not ui.save_setup() and "Flatten" in ui.message and not FileAccess.file_exists(path),
+				"real Save refused without writing an empty recipe"): return false
 	var requested: Dictionary = ui.request_flatten()
 	if not check(requested.get("status")!="refused","adopt captured plane / "+str(requested)): return false
 	if not await until(func()->bool: return not ui.is_flatten_pending(),"capture completes"): return false

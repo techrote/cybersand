@@ -11,6 +11,8 @@ const PRESETS := ["Classic", "Creative", "Engineering", "Architecture", "Play", 
 const MODES := ["off", "micro", "compact", "expanded", "laboratory"]
 const SPACING := [8, 16, 32, 64, 128]
 const SCALES := [100, 115, 130, 150]
+const SURFACES := ["camera","labs","performance","boats","navigation","instruments"]
+
 
 
 static func defaults() -> Dictionary:
@@ -23,7 +25,13 @@ static func defaults() -> Dictionary:
 static func validate(value: Variant) -> String:
 	if not value is Dictionary: return "Interface preferences are not a settings object."
 	var expected: Dictionary = defaults()
-	if value.size() != expected.size(): return "Interface preferences contain missing or unsupported fields."
+	# Legacy v1 files omit hidden groups. Only an explicitly changed layout
+	# carries this optional list. Mandatory recovery controls cannot be hidden.
+	if value.has("hidden"):
+		if not value.hidden is Array or value.hidden.size()>SURFACES.size(): return "Invalid hidden tools."
+		for group: Variant in value.hidden:
+			if not group is String or group not in SURFACES or value.hidden.count(group)!=1: return "Unknown or repeated tool group."
+	if value.size() != expected.size()+int(value.has("hidden")): return "Interface preferences contain missing or unsupported fields."
 	for key: String in expected:
 		if not value.has(key): return "Interface preferences are missing " + key + "."
 	if not value.version is float and not value.version is int: return "Invalid interface settings version."

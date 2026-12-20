@@ -338,7 +338,9 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_button(row,"Structures / Mechanics…",func() -> void: host.open_workbench_mechanics())
 	_button(row,"Destruction Workshop (Experimental)…",func() -> void: workspace_layout.request_launcher_exit("destruction_workshop"))
 	_button(row,"Strata Theatre…",open_strata)
-	_button(row,"Water Lab…",water_lab.open)
+	_button(row,"Water Lab…",func() -> void:
+		if pixelboats._pilot_view: pixelboats.open_water_lab()
+		else: water_lab.open())
 	_button(row,"Boating…",pixelboats.open)
 	_flight_lab_button = _button(row,"Flight & Wind Lab…",pixel_flight.open)
 	_flight_view_button = _button(row,"Flight view",func() -> void: set_flight_view(not _flight_view))
@@ -1579,6 +1581,7 @@ func installed(candidate: Dictionary) -> void:
 		_material_baseline = _pending_material_baseline.duplicate(false)
 	_pending_generated.clear()
 	_pending_material_baseline.clear()
+	var retained_cells := _pending_retain_generated
 	_pending_retain_generated = false
 	applied = candidate.duplicate(true)
 	pixel_flight.installed.call_deferred(retained_flight_view,installed_request_serial)
@@ -1732,7 +1735,7 @@ func installed(candidate: Dictionary) -> void:
 	if reciprocal_panel != null: reciprocal_panel.native_installed(candidate)
 	pixelboats.installed()
 	wideworld.installed(installed_request_serial)
-	frontier.installed(installed_request_serial)
+	frontier.installed(installed_request_serial,retained_cells)
 
 	yard.installed(installed_request_serial)
 	route.installed()
@@ -1869,7 +1872,11 @@ func _refresh_performance(context: Dictionary) -> void:
 	if simulation_scope.mode != "whole" or _details.visible:
 		var area := simulation_scope.describe(self)
 		if simulation_scope.mode != "whole": _performance.text = area+" · "+_performance.text
-	_performance.tooltip_text = _performance.text + "\nTick rate counts completed ticks from the named backend in this World over wall time; paused/preparing shows 0. Tick/worker/render timings are the latest copied sample. Observed worker participation is sampled by Details."
+	var detail := _performance.text
+	if size.x < 1250.0 * float(workspace_layout.text_scale)/100.0:
+		_performance.text = "FPS %.0f · frame %.1f ms · %s %s · tick %.2f ms · %s" % [Engine.get_frames_per_second(),host.frame_time_ms,backend,rate,snapshot.simulation_time_ms,workers]
+		if simulation_scope.mode!="whole": _performance.text += "\n"+simulation_scope.status.text
+	_performance.tooltip_text = detail + "\nTick rate counts completed ticks from the named backend in this World over wall time; paused/preparing shows 0. Tick/worker/render timings are the latest copied sample. Observed worker participation is sampled by Details."
 
 
 func _details_visibility_changed() -> void:
@@ -2897,18 +2904,21 @@ func _process(_delta: float) -> void:
 
 	_status.text += " · granular %s · active Water %s" % [gcr.get("response","pending"),_water_identity(context)]
 	_status.tooltip_text = _status.text
-	_flight_status.text = pixel_flight.hud()
 	var instruments: bool = workspace_layout.show_instruments()
-	_performance.visible = instruments
+	_flight_status.text = pixel_flight.hud() if instruments and workspace_layout.group_visible("instruments") else ""
+	if not _performance.visible: _performance_started_usec = 0
+	_performance.visible = instruments and workspace_layout.group_visible("performance")
 	_flight_status.visible = instruments and not _flight_status.text.is_empty()
 	var flight_keys: bool = pixel_flight.pilot_controls_active()
 	_flight_reset_button.text = "Reset selected" if flight_keys else "Reset selected [R]"
 	_flight_burst_button.text = "Material burst" if flight_keys else "Burst [B]"
-	_refresh_performance(context)
+	if _performance.visible: _refresh_performance(context)
+	elif _details.is_visible_in_tree(): simulation_scope.describe(self)
+	workspace_layout.update_activity(host.paused,host.latest_snapshot != null and host.latest_snapshot.simulation_failed)
 	water_spray.refresh(context)
 	equipment.refresh(context)
 	pixelboats.refresh(context)
-	if _details.visible:
+	if _details.is_visible_in_tree():
 		var selected := body_state(selected_id())
 		var policy: Dictionary = context.get("liquid_solver_policy",{})
 		var assignments := []

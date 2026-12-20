@@ -83,6 +83,22 @@
         "../godot/scripts/workbench_simulation_scope.gd::follow",
         "../godot/scripts/workbench_frontier.gd::create"
       ]
+    },
+    {
+      "id": "WB-SURFACES-001",
+      "query": "How can I find controls in the Workbench Studio workspace, hide Pilot instruments and get back after Canvas focus?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Open Commands with Ctrl+K then Find controls.",
+        "Workspace → Visible tools controls six groups. Ctrl+Shift+F1 temporarily folds the layout.",
+        "Studio rulers use the current layer transform."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_control_index.gd::collect",
+        "../godot/scripts/workbench_workspace_layout.gd::toggle_canvas"
+      ]
     }
   ]
 }

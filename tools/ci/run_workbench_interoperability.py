@@ -79,6 +79,12 @@ CASES = {
     "frontier-landscape": Case(8, "WB_FRONTIER_LANDSCAPE"),
     **{f"frontier-{arm}": Case(8, "WB_FRONTIER", "test_workbench_frontier", (f"--frontier={arm}",))
        for arm in ("procedural", "tiles", "canvas", "whole")},
+    "control-index": Case(9),
+    "studio": Case(9, "STUDIO_RESULT"),
+    "studio-rulers": Case(9, "STUDIO_RESULT"),
+    "maintenance-input": Case(9, "WB_INPUT_ERGONOMICS"),
+    "maintenance-commands": Case(9, "WB_COMMANDS"),
+    "maintenance-professional": Case(9, "WB_WORKSPACE"),
 
 }
 GROUPS = {
@@ -95,7 +101,7 @@ GROUPS = {
     "window": ["sim-window", "scope-whole", "scope-tiles"],
     "streaming": [name for name in CASES if name.startswith("frontier-")],
 
-    **{f"phase{i}": [key for key, case in CASES.items() if case.phase == i] for i in range(3, 9)},
+    **{f"phase{i}": [key for key, case in CASES.items() if case.phase == i] for i in range(3, 10)},
 }
 
 
@@ -219,6 +225,11 @@ def parse_result(folder, marker, native, revision, name=""):
         row = json.loads(payload, object_pairs_hook=unique)
     except (ValueError, RecursionError) as exc:
         raise ValueError("invalid JSON footer") from exc
+    if marker == "WB_WORKSPACE":
+        if (not isinstance(row, dict) or type(row.get("failures")) is not int
+                or row["failures"] != 0 or row.get("errors") != []):
+            raise ValueError("invalid workspace verdict")
+        row["failures"] = []
     if (not isinstance(row, dict) or type(row.get("checks")) is not int or row["checks"] <= 0
             or row.get("failures") != [] or row.get("ok", True) is not True or row.get("passed", True) is not True):
         raise ValueError("missing checks or failed assertions")
