@@ -4460,6 +4460,7 @@ func paint_queue(request: Dictionary) -> Dictionary:
 	if _persistent_lease: reason = "The area continuation owner is frozen."
 	elif not _running or _workbench_extent == Vector2i.ZERO: reason = "The native Workbench is not ready."
 	elif _simulation_failed: reason = "The native simulation failed."
+	elif not _mechanical_publication_fault.is_empty(): reason = _mechanical_publication_fault
 	elif _material_capture_holds_slot_locked(): reason = "Wait for material capture and baseline adoption."
 	elif not _paused: reason = "Pause the simulation before authoring."
 	elif _paint_holds_slot_locked(): reason = "Wait for the current paint acknowledgement."

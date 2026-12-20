@@ -690,7 +690,10 @@ func open_strata() -> void:
 
 
 func strata_play_edit_reason() -> String:
-	if not adoption_hold.is_empty(): return adoption_hold
+	# Copy, Fill and history can start without a new canvas gesture. A held
+	# lease cannot service their captures, even when its last texture is valid.
+	var held := _held_owner_reason()
+	if not held.is_empty(): return held
 	return strata.play_edit_reason() if is_instance_valid(strata) else ""
 
 
@@ -1187,6 +1190,7 @@ func persistent_restore_camera(camera: Dictionary) -> void:
 # but never feed their unaccepted motion back into edits or pilot changes.
 func _held_owner_reason() -> String:
 	if not adoption_hold.is_empty(): return adoption_hold
+	if not is_instance_valid(host): return "Workbench is not ready."
 	if not host.has_method("workbench_mechanical_active"): return ""
 	if not host._workbench_frame_error.is_empty(): return host._workbench_frame_error
 	if host.workbench_mechanical_active(): return host.workbench_mechanics.fault

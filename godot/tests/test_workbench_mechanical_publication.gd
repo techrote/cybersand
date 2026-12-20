@@ -28,6 +28,11 @@ func shared() -> void:
 	if not check(controller.active() and controller.completed_intervals==1 and controller.completed_segments==4,
 			"healthy shared Step / "+controller.fault): return
 	await capture("publication-accepted")
+	# A real selection survives Step. The Copy button and keyboard shortcut
+	# use this path without a new pointer gesture on the World.
+	bench.paint_editor.selection = Rect2i(80,80,4,4)
+	check(bench.paint_editor._ready_to_author(),"healthy lease admits native capture")
+
 	var worker: RefCounted = host.simulation_worker
 	var bridge: RefCounted = host.physical_actor_session.bridge
 	var before := frontier()
@@ -55,6 +60,17 @@ func shared() -> void:
 		and not worker.workbench_mechanical_pump(controller.lease_id).accepted,"no status retry on retired frontier")
 	check(not bench.step_once() and not bench.toggle_pause() and frontier()==after,"refuse Step and Play without change")
 	check(not bench.paint(Vector2i(80,80),2) and not bench.pilot_instance(2),"held roster and terrain refuse edits")
+	var copied: bool = bench.paint_editor.copy_selection()
+	var state: Dictionary = worker.paint_state()
+	records[0]["selection"] = {"copy_admitted":copied,"queued":state.queued,"editor_busy":bench.paint_editor.busy()}
+	if not check(not copied and not state.queued and not bench.paint_editor.busy(),
+			"held selection cannot queue native Copy / "+str(records[0].selection)): return
+	var request: Dictionary = bench.paint_editor._request("capture",state)
+	request.region = Rect2i(80,80,4,4)
+	var native_capture: Dictionary = worker.paint_queue(request)
+	if not check(native_capture.status=="refused" and native_capture.reason==controller.last_interval.reason and not worker.paint_state().busy,
+			"retired owner refuses even a directly submitted capture / "+str(native_capture)): return
+	records[0].selection["worker_refusal"] = native_capture.reason
 
 	if not await until(func()->bool: return bench._status.text.begins_with("HELD"),"visible held label",5000): return
 	await capture("publication-held")
@@ -79,6 +95,14 @@ func shared() -> void:
 	if not await until(ready_actor,"post-recovery completion",8000): return
 	check(not host.workbench_mechanical_active() and host.latest_snapshot.tick_index==tick+1,"new ordinary World accepts one Step")
 	await capture("publication-restored")
+	bench.paint_editor.selection = Rect2i(80,80,4,4)
+	if not check(bench.paint_editor.copy_selection(),"new World accepts the same Copy"): return
+	if not await until(func()->bool: return not bench.paint_editor.busy(),"fresh capture completed",5000): return
+	var copied_area: Dictionary = bench.paint_editor.clipboard
+	check(copied_area.get("size")==Vector2i(4,4) and copied_area.get("materials",[]).size()==16
+		and copied_area.get("generation")==host.simulation_worker.paint_state().generation,
+		"only the rebuilt World supplies the 16-cell clipboard")
+	records[0].selection["restored_cells"] = copied_area.get("materials",[]).size()
 
 func finish() -> void:
 	if not leave_open: super.finish()

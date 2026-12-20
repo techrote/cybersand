@@ -108,7 +108,11 @@ Structures off rebuilds the authored start. No thread retains a scene node.
   prevents delivery to the whole batch. Ordinary independent response
   freshness rules remain unchanged. A held lease cannot pump a status tick
   past the fault. The old published terrain stays visible. Unverified poses
-  can disappear, and live gauges cannot award travel while held.
+  can disappear, and live gauges cannot award travel while held. PAINT
+  also refuses native Copy, Fill and history requests from a retained
+  selection, even when a shortcut bypasses the canvas. The joined owner
+  refuses new native capture work after a publication fault. Restore
+  rebuilds a working clipboard source.
 * End mechanics revokes input and suspends the pilot before the confirmation.
   Cancel leaves the same lease paused. Release the controls before resuming.
   Confirm to retire the old graph. A retirement requested inside contact

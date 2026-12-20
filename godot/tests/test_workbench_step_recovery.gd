@@ -129,6 +129,8 @@ func refused_step(boundary: String) -> bool:
 		boundary+" release busy state without acknowledgement")
 	check(not ui.paint(Vector2i(80,80),2) and not ui.apply(ui.applied,true) and not ui.pilot_instance(ui.pilot_id()),
 		boundary+" cannot edit, retain or rearm refused actor")
+	check(not ui.paint_editor.fill_at(Vector2i(80,80)) and not ui.paint_editor.busy() and not host.simulation_worker.paint_state().queued,
+		boundary+" held native editor rejects Fill before submission")
 
 	check(not ui.step_once() and not ui.toggle_pause() and ui.step_serial==serial \
 		and host._workbench_frame_error in ui.message,boundary+" Step and Play refuse with reason")
