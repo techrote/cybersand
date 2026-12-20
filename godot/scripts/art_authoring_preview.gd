@@ -194,6 +194,17 @@ func stage_difference(index: int) -> Dictionary:
 		"before":before.duplicate(),"after":after.duplicate(),"zero_native_writes":true,
 		"notice":"This stage's predicted change after its ordered predecessors, not installed native material."}
 
+# Scalar UI inspection of the already completed projection. Stage -1 compares
+# initial and final planes, a stage index includes the effects of predecessors.
+func projected_cell(stage: int, offset: int) -> Dictionary:
+	if active or not bool(result.get("geometry_ok",false)) or stage < -1 \
+			or stage >= _stages.size() or _visual_planes.size() != _stages.size()+1 \
+			or offset < 0 or offset >= _region.get_area(): return {}
+	var before: PackedInt32Array = _visual_planes[maxi(stage,0)]
+	var after: PackedInt32Array = _visual_planes.back() if stage < 0 else _visual_planes[stage+1]
+	var point := _region.position + Vector2i(offset % _region.size.x, floori(float(offset) / _region.size.x))
+	return {"x":point.x, "y":point.y, "before":before[offset], "desired":after[offset]}
+
 func visual_cache_bytes() -> int:
 	var bytes := 0
 	for plane: PackedInt32Array in _visual_planes: bytes += plane.size()*4

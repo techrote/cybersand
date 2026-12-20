@@ -24,6 +24,7 @@ signal plan_approval_requested(fingerprint: String)
 signal plan_review_cancelled
 signal stage_preview_requested(index: int, proposal_generation: int)
 signal stage_preview_cleared
+signal inspection_requested(ordinal: int, proposal_generation: int, jump: bool)
 
 const PAGE_CHARACTERS := 4096
 const MAX_PROMPT_CHARACTERS := 4096
@@ -103,6 +104,14 @@ var stage_preview_button := Button.new()
 var whole_preview_button := Button.new()
 var next_stage_inspect := Button.new()
 var preview_caption := Label.new()
+var inspect_cells := CheckButton.new()
+var cell_row := HFlowContainer.new()
+var cell_previous: Button
+var cell_next: Button
+var cell_number := SpinBox.new()
+var cell_jump: Button
+var cell_details := Label.new()
+var _cell_count := 0
 var full_plan_toggle := CheckButton.new()
 var questions_label := Label.new()
 var resolve_button := Button.new()
@@ -528,6 +537,7 @@ func _build_proposal() -> void:
 	preview_caption.max_lines_visible = 2
 	preview_caption.text = "Prepare a proposal to inspect its zero-write prediction."
 	body.add_child(preview_caption)
+	_build_cell_inspector(body)
 	recovery_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	recovery_label.hide()
 	body.add_child(recovery_label)
@@ -1346,7 +1356,67 @@ func set_preview_inspection(message: String) -> void:
 	preview_caption.text = message.left(512)
 	preview_caption.tooltip_text = message
 
+func _build_cell_inspector(parent: Control) -> void:
+	inspect_cells.tooltip_text = "Step through changes in the displayed prediction or recorded conflicts. Inspecting a cell never approves a stage."
+	inspect_cells.toggled.connect(func(active: bool) -> void:
+		_sync_cell_visibility()
+		_request_cell(int(cell_number.value)-1 if active else -1))
+	parent.add_child(inspect_cells)
+	cell_previous = _button(cell_row,"‹",func() -> void: cell_number.value -= 1)
+	cell_previous.tooltip_text = "Previous cell"
+	cell_number.min_value = 1
+	cell_number.custom_minimum_size.x = 94
+	cell_number.tooltip_text = "Enter a cell number to jump through the list."
+	cell_number.value_changed.connect(func(value: float) -> void: _request_cell(int(value)-1))
+	cell_row.add_child(cell_number)
+	cell_next = _button(cell_row,"›",func() -> void: cell_number.value += 1)
+	cell_next.tooltip_text = "Next cell"
+	cell_jump = _button(cell_row,"Go to cell",func() -> void: _request_cell(int(cell_number.value)-1,true))
+	cell_jump.tooltip_text = "Centre the Workbench camera here. Previous view returns to the old position."
+	parent.add_child(cell_row)
+	cell_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	parent.add_child(cell_details)
+	_sync_cell_visibility()
+
+func _sync_cell_visibility() -> void:
+	inspect_cells.visible = not _busy and revision_history.selected == 0 and _cell_count > 0
+	cell_row.visible = inspect_cells.visible and inspect_cells.button_pressed
+	cell_details.visible = cell_row.visible
+
+func _request_cell(ordinal: int, jump: bool = false) -> void:
+	if not inspect_cells.visible or (ordinal >= 0 and not cell_row.visible): return
+	inspection_requested.emit(ordinal, int(_proposal.get("proposal_generation",-1)), jump)
+
+func set_cell_review(count: int, total_conflicts: int = 0, stage: int = -1, ordinal: int = 0) -> void:
+	_cell_count = count
+	_sync_cell_visibility()
+	if count == 0:
+		cell_details.text = ""
+		return
+	var scope := "whole plan" if stage < 0 else "stage %d" % (stage + 1)
+	inspect_cells.text = "Inspect %d changes · %s" % [count, scope]
+	if total_conflicts > 0:
+		inspect_cells.text = "Inspect %d of %d conflicts" % [count, total_conflicts]
+	# Neither changing predictions nor clamping the cursor issues a navigation request.
+	cell_number.set_value_no_signal(1)
+	cell_number.max_value = count
+	cell_number.set_value_no_signal(ordinal + 1)
+	cell_previous.disabled = ordinal == 0
+	cell_next.disabled = ordinal + 1 >= count
+
+func describe_cell(cell: Dictionary, problem: String = "") -> void:
+	if cell.is_empty(): return
+	var before := _material_label(int(cell.before)) if int(cell.before) >= 0 else "Unknown"
+	var after := _material_label(int(cell.desired))
+	var outcome := "Predicted" if not cell.has("reason") else "Blocked · %s" % str(cell.stage)
+	cell_details.text = "%s · (%d, %d) · %s → %s" % [outcome,cell.x,cell.y,before,after]
+	if cell.has("reason"): cell_details.text += "\n" + str(cell.reason)
+	if not problem.is_empty(): cell_details.text += "\n" + problem
+	cell_details.tooltip_text = cell_details.text
+	cell_jump.disabled = int(cell.before) < 0
+
 func _sync_stage_preview_controls() -> void:
+	_sync_cell_visibility()
 	var allowed := not _busy and revision_history.selected == 0 and bool(_proposal.get("can_stage_preview",false))
 	stage_preview_button.disabled = not allowed or stages.get_selected_items().is_empty()
 	whole_preview_button.disabled = not allowed

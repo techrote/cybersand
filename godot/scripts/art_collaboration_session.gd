@@ -67,6 +67,8 @@ var notebook := Notebook.new()
 var plan_sequence := PlanReview.new()
 var _sequence_pending := false
 var _pending_notebook: Dictionary = {}
+var _cell_ordinal := 0
+var _inspect_conflicts := false
 var _preview_inspection := "Prepare a proposal to inspect its zero-write prediction."
 
 func bind(owner: Window, workspace: Control) -> void:
@@ -94,6 +96,7 @@ func bind(owner: Window, workspace: Control) -> void:
 	view.plan_approval_requested.connect(approve_reviewed_plan)
 	view.plan_review_cancelled.connect(cancel_plan_review)
 	view.stage_preview_requested.connect(show_stage_prediction)
+	view.inspection_requested.connect(_inspect_cell)
 	view.stage_preview_cleared.connect(func() -> void:
 		_clear_prediction("Prediction hidden. Choose a current-stage or whole-plan preview to restore it.")
 		_publish())
@@ -199,7 +202,9 @@ func _publish() -> void:
 		"native_verified":current_verified and source_current and projection_current}
 	view.set_request_state({"message":status,"busy":busy(),"can_stop":busy(),
 		"workflow":Workflow.presentation(workflow_state,facts),"model_request_count":model_request_count})
-	if compiled.is_empty(): return
+	if compiled.is_empty():
+		view.set_cell_review(0)
+		return
 	var display := compiled.duplicate(true)
 	display.status = "stale" if stale else ("previewing" if preview.active else status)
 	display.current_stage = stage_index
@@ -229,6 +234,10 @@ func _publish() -> void:
 		and preview.result.get("context_digest","") == compiled.get("context_digest","") and _construction_current()
 	display.can_skip = not busy() and not stale and stage_index < compiled.get("stages",[]).size()
 	view.set_proposal(display,lineage)
+	if not busy() and projection_current and source_current and preview.result == preview_result:
+		_sync_cell_review()
+	else:
+		view.set_cell_review(0)
 
 func _policy_snapshot() -> Dictionary:
 	var native := _state()
@@ -719,6 +728,7 @@ func refresh_preview() -> void:
 		stale = true
 		_refuse("preview_owner_changed","The native source, region, material palette or owner constraints changed. Inspect and revise before previewing.")
 		return
+	_clear_prediction("Preparing this proposal’s zero-write prediction.")
 	if not preview.configure(compiled,proposal_context):
 		_refuse("preview_capture_identity",str(preview.result.get("error","Preview refused.")),preview.result.get("identity_differences",{})); return
 	_set_status("Previewing exact native geometry without writing · proposal capture retained independently of the next request…","preview")
@@ -976,7 +986,11 @@ func poll() -> void:
 				_set_status("Preview ready: %d requested native cells across %d stages. " % [int(preview_result.requested),compiled.stages.size()]+("Review the remaining plan or approve one stage." if workflow_mode in ["rapid","guided"] else "Approve one stage at a time."),"construction_approval")
 				if not preview_result.get("ok",false):
 					_refuse("owner_questions",str(preview_result.get("error","Resolve owner questions before approval.")))
-			else: _refuse("preview_native_conflict",str(preview_result.get("error","Preview refused.")))
+			else:
+				_inspect_conflicts = int(preview_result.get("conflict_count",0)) > 0
+				if _inspect_conflicts:
+					_preview_inspection = "Placement blocked. Inspect the recorded conflicts before revising. No native writes."
+				_refuse("preview_native_conflict",str(preview_result.get("error","Preview refused.")))
 	if not busy() and not execution_context.is_empty() and _state().get("source",{}) != execution_context.get("source",{}):
 		if not stale:
 			stale = true
@@ -1152,7 +1166,53 @@ func _admit_notebook_after_capture() -> void:
 		"model_request_dispatched":false})
 
 
+# A cursor over the same copied stage planes or the bounded refusal samples.
+# The view supplies only an ordinal. No coordinates are accepted from proposal text.
+func _sync_cell_review(jump: bool = false) -> void:
+	if overlay == null: return
+	var conflicts: Array = preview_result.get("conflicts",[]) if _inspect_conflicts else []
+	var count: int = conflicts.size() if _inspect_conflicts else overlay.change_count()
+	var total := int(preview_result.get("conflict_count",0)) if _inspect_conflicts else 0
+	_cell_ordinal = clampi(_cell_ordinal,0,maxi(0,count-1))
+	view.set_cell_review(count,total,overlay.stage_index,_cell_ordinal)
+	if count == 0 or not view.cell_row.visible:
+		overlay.mark_cell(Vector2i(-1,-1))
+		return
+	var cell: Dictionary = conflicts[_cell_ordinal] if _inspect_conflicts else \
+			preview.projected_cell(overlay.stage_index,overlay.change_offset(_cell_ordinal))
+	if cell.is_empty():
+		_clear_prediction("Cell review unavailable. Prepare a fresh preview.")
+		return
+	var point := Vector2i(cell.x,cell.y)
+	var known: bool = int(cell.before) >= 0 and proposal_context.region.has_point(point)
+	overlay.mark_cell(point if known else Vector2i(-1,-1))
+	var problem := ""
+	if jump and known:
+		var wb: Control = panel.wb
+		var nav: Node = wb.camera_navigation
+		problem = nav.unavailable()
+		if problem.is_empty():
+			var size := Vector2i(wb.host.current_view_size)
+			nav.remember_view()
+			nav._restore({"origin":Vector2(point)+Vector2(0.5,0.5)-Vector2(size)*0.5, "size":size})
+	view.describe_cell(cell, problem)
+
+func _inspect_cell(ordinal: int, expected_generation: int, jump: bool) -> void:
+	if overlay == null or expected_generation != proposal_generation or view.revision_history.selected != 0: return
+	if ordinal < 0:
+		overlay.mark_cell(Vector2i(-1,-1))
+		return
+	if busy() or stale or not _construction_current() or not _admitted_geometry_current() \
+			or not preview.matches_compiled(compiled) or preview.result != preview_result:
+		_clear_prediction("Cell review retired. Prepare a fresh preview on the current source.")
+		return
+	_cell_ordinal = ordinal
+	_sync_cell_review(jump)
+
 func _clear_prediction(reason: String) -> void:
+	_cell_ordinal = 0
+	_inspect_conflicts = false
+	if is_instance_valid(view): view.set_cell_review(0)
 	if overlay != null: overlay.clear()
 	_preview_inspection = reason
 	if is_instance_valid(view): view.set_preview_inspection(reason)
@@ -1179,8 +1239,9 @@ func show_stage_prediction(index: int, expected_generation: int) -> Dictionary:
 	else:
 		var difference: Dictionary = preview.stage_difference(index)
 		if not difference.get("ok",false): return difference
-		if overlay != null: overlay.show_difference(difference.region,difference.before,difference.after)
+		if overlay != null: overlay.show_difference(difference.region,difference.before,difference.after,index)
 		var id := str(difference.id)
 		_preview_inspection = "Stage %d prediction after its ordered predecessors · %s. Native state: %s. %s" % [index+1,str(compiled.stages[index].title),str(stage_status.get(id,"not executed")),next]
+	_cell_ordinal = 0
 	_publish()
 	return {"ok":true,"index":index,"proposal_generation":proposal_generation,"zero_native_writes":true,"execution_order_changed":false}

@@ -266,3 +266,20 @@ its neighbour zero. Removing the next four rows opened the floor. By tick 246
 the first block fell another 21.84 cells, with 512 Wall cells removed and no
 timber lost. An overview rendered 422 pixels high cannot address every one
 of 512 rows at that scale.
+
+## Proposal inspection checkpoint — Windows, 20 December 2026
+
+**Current on this candidate.** Art batches → Collaborative → Proposal →
+Inspect changes. Step through a predicted difference at cell resolution and
+compare source and proposed material IDs. Go to cell records the previous
+camera view. The marker is presentation only. Use stage inspection for the
+difference after its ordered predecessors. Conflict review shows total count
+and up to 32 examples with reasons. The active mask has a bounded offset
+index (at most 1 MiB). The existing 9 MiB projection cache, generation checks,
+approvals, transaction limits and network policy remain in force.
+
+With these inspector changes and the Windows runtime above, headless
+`test_art_cell_inspection.gd` passed 37 checks including stage precedence,
+net changes and invalidation. The original collaboration workspace passed
+114 checks during development. These checks use local proposals. They do
+not establish live provider operation or agent writes to decorative planes.
