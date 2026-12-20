@@ -14,6 +14,12 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 **Current on the isolated desktop candidate through Wideworld (phase 12).**
 
+The [Phase 3 lifecycle candidate](../architecture/workbench-interoperability.md#accepted-turns-and-recovery)
+separates raw solver motion from acknowledged steps, fences stale document
+adoption and recovers held sessions through the existing authored start.
+Shared Structures still requires explicit opt-in. Runtime admission is separate.
+
+
 [Signal Reach independent interest](../architecture/workbench-interoperability.md#signal-reach-independent-interest)
 is a local opt-in experiment on the same Wideworld canvas. Whole remains
 the default. Native pause and re-entry are distinct from area time debt.

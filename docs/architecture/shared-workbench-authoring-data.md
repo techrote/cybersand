@@ -101,6 +101,14 @@ that today's ordinary brush already has the agent bridge's durable receipts.
 
 ## World replacement and stale work
 
+On the [experimental desktop route](workbench-interoperability.md#accepted-turns-and-recovery),
+Main rechecks the current mailbox on adoption. A newer physical generation
+may still carry the old render generation. A lost adoption holds both
+clocks and retains the last authored setup for fresh reconstruction.
+High serials from unrelated generations cannot spend the new owner's
+physics or render receipts.
+
+
 **Current/Approved convergence requirement:** generated install, Load and Restore
 use the existing prepared-World transaction and one owner commit/adoption boundary.
 Flatten has a separate authoring-data adoption boundary and never replaces a World. Before replacement commits, retire/fence active agent tasks and pending

@@ -46,6 +46,12 @@ func _exercise() -> void:
 	worker._world = sensor
 	worker._workbench_extent = Vector2i(512,512)
 	worker._workbench_consumed_sample = sample
+	# Malformed native rows must not index a peer or request a sensor read.
+	for id: int in [0,sample.bodies.size()+1]:
+		var bad := frozen.duplicate(true)
+		bad.rows[0].id = id
+		worker._capture_workbench_result(bad)
+		check(worker._workbench_display.is_empty() and sensor.reads==0,"invalid body rejected before capture")
 	worker._capture_workbench_result(frozen)
 	var reply := worker._workbench_result
 	check(sensor.reads==1 and frozen==original,"single failed read leaves the frozen native packet intact")
@@ -59,11 +65,21 @@ func _exercise() -> void:
 		"current owner receives the actual failure")
 	var replaced := reply.duplicate()
 	replaced.session += 1
+	# Model a partially spent per-step probe budget in the new session.
+	# A late packet cannot replenish it by clearing current observations.
+	session.bridge._track_step = session.bridge.manual_step_count()
+	session.bridge._track_queries[0] = 2
+
 	check(session.apply_workbench_results(2,replaced)==0,"wrong session still refused")
 	stale = session.bridge.last_application.refusal
 	check(stale=="owner_or_response","owner check precedes the diagnostic")
+	check(session.bridge._track_step==session.bridge.manual_step_count() and session.bridge._track_queries.get(0,0)==2,
+		"stale packet preserves the current probe budget")
+
 	var other := reply.duplicate()
 	other.reason = "unknown"
 	check(session.apply_workbench_results(3,other)==0,"other invalid replies still refused")
 	generic = session.bridge.last_application.refusal
 	check(generic=="native_refusal","unknown reasons retain normal classification")
+	check(session.bridge._track_step==-1 and session.bridge._track_queries.is_empty(),
+		"actual owner refusal retires surface observations")

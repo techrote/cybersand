@@ -47,9 +47,16 @@ func shared() -> void:
 	if not check(bench.toggle_pause(),"play begins"): return
 	# Invoke the real owner directly so the caller's own process function
 	# cannot be on the stack when a contact removes the scene.
+	# In a rendered run, 180 calls in one frame admit only two turns.
+	# Keep the normal draw budget. Suppress the automatic caller while
+	# driving the same owner safely from this test, once per drawn frame.
+	var rendered := DisplayServer.get_name() != "headless"
+	if rendered: host.set_physics_process(false)
 	for interval: int in 180:
+		if rendered: await process_frame
 		controller.physics_tick()
 		if not callback.is_empty() or not controller.active(): break
+	check(controller == null or controller.throttled_callbacks == 0,"contact route has no suppressed callbacks")
 	if not check(callback.get("inside_query",false) and custody != null,"contact requested retirement"): return
 	check(callback.get("retained",false),"actor, RID, viewport and native owner survive contact")
 	var early: Dictionary = callback.early_retry

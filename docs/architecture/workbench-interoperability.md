@@ -85,6 +85,50 @@ custody and a route back to play. Raw Rapier or native motion past a failed
 frontier must be disclosed and quarantined. No rollback, runtime publication,
 automatic default promotion or live simulation save is implied.
 
+### Accepted turns and recovery
+
+**Experimental desktop contract.** An ordinary Workbench has one native
+worker. Main adopts a prepared roster on its matching installation receipt,
+then owns actor control, Rapier stepping and presentation. Pilot and camera
+changes do not transfer World ownership. Selecting Share actor space in
+Structures explicitly joins that worker. The material owner then steps the
+same physical space and the same native World exclusively on Main. Turning
+Structures off rebuilds the authored start. No thread retains a scene node.
+
+* On ordinary Step, a missing physical completion, failed actor completion
+  or refused frame cancels the outstanding request. A physical count can
+  advance alone. A subsequent frame, retry or command cannot supply the
+  missing acknowledgement. An equipment generation refusal allows explicit
+  actor Reset of the unchanged start. Other interrupted turns require a
+  fresh start. A real native failure copies the last healthy presentation
+  and reports the attempted tick separately.
+* A shared turn consists of four solver segments, a completed native interval,
+  verified response, final native health read and whole actor batch. Only
+  then publish the material snapshot, Step serial and credits. A stale peer
+  prevents delivery to the whole batch. Ordinary independent response
+  freshness rules remain unchanged. A held lease cannot pump a status tick
+  past the fault. The old published terrain stays visible. Unverified poses
+  can disappear, and live gauges cannot award travel while held.
+* End mechanics revokes input and suspends the pilot before the confirmation.
+  Cancel leaves the same lease paused. Release the controls before resuming.
+  Confirm to retire the old graph. A retirement requested inside contact
+  retains the space, graph and native owner until the callback returns.
+* An overtaken Workbench transaction enters HELD before either serial clock
+  consumes the foreign generation. The last accepted document remains
+  available for Restore start or Load. Refusing an uncommitted preparation
+  instead keeps the installed owner usable. GEN006 supplies its own operation
+  proof and separate Worlds. Wideworld keeps one continuous World.
+
+Run `tools/ci/run_workbench_interoperability.py --graphical --cases phase3`
+with the prepared executable, project, source and fresh evidence directory.
+The `ownership` subset covers both ordinary Step owners, held pilot input,
+overtaken installation and late shared refusal. The graphical retirement
+case yields a frame between direct callbacks while disabling only the
+fixture's second caller. One hundred and eighty callbacks in a single draw
+frame cannot exercise retirement under the two-turn responsive-play limit.
+The two interactive fault options exist on test scripts only. They leave
+the ordinary Workbench open for manual recovery.
+
 ## 4. Reusable actor capabilities
 
 **Planned.** Extend the existing catalogue and physical session. Keep model IDs,

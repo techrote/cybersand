@@ -1364,7 +1364,13 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		restore_accepted_water: bool = false) -> bool:
 	if preserve:
 		var held := _held_owner_reason()
-		if not held.is_empty(): return refuse(held)
+		if not held.is_empty():
+			# Preserve explicit actor Reset for a cancelled equipment
+			# frame, without authorizing an edit or a stale World transfer.
+			if not adoption_hold.is_empty() or not host._workbench_frame_allows_reset \
+					or reset_id <= 0 or candidate != applied or not pose_overrides.is_empty() \
+					or not authoring_patch.is_empty() or convert_liquid_inventory or resume_play:
+				return refuse(held)
 	if not authoring_patch.is_empty() and not host.simulation_worker.workbench_scope_whole():
 		return refuse("Select Whole canvas in Details before a retained authoring patch.")
 

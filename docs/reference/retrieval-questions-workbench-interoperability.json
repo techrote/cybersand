@@ -4,6 +4,21 @@
   "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
   "questions": [
     {
+      "id": "WB-OWNERSHIP-001",
+      "query": "When can a shared Structures turn acknowledge Step, and how does Workbench recover after a stale peer or an overtaken replacement?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Four solver segments and native completion are insufficient until final native health and the whole actor batch succeed.",
+        "A refused shared turn retains the old published frontier and prohibits retry. Restore start creates a fresh owner.",
+        "A newer physical generation may still carry the old render payload. A lost adoption holds both serial clocks."
+      ],
+      "sources": [
+        "../godot/scripts/simulation_worker.gd::workbench_mechanical_publish",
+        "../godot/scripts/main.gd::_accept_workbench_publication",
+        "../godot/tests/test_workbench_mechanical_publication.gd"
+      ]
+    },
+    {
       "id": "WB-SIGNAL-001",
       "query": "How can the Signal Reach basin stay live while Scout drives elsewhere in Wideworld without running the intervening cells?",
       "canonical": ["architecture/workbench-interoperability.md"],

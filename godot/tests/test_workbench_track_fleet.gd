@@ -41,8 +41,14 @@ func exercise() -> bool:
 			if not drive: continue
 			if not check(ui.pilot_instance(id),"pilot"):return false
 			if not await advance("transfer",4):return false
+			var before: Dictionary = host.physical_actor_session.workbench_control(id)
 			key(KEY_D,true)
 			if not await advance("drive",72):return false
+			var after: Dictionary = host.physical_actor_session.workbench_control(id)
+			var drive_receipt := {"pilot":ui.pilot_id(),"focus":host._actor_window_has_focus(),
+				"modal":ui.modal_input_blocked(),"rearm":host._actor_input_rearm,"key":Input.is_physical_key_pressed(KEY_D),
+				"accepted":after.accepted-before.accepted,"rejected":after.rejected-before.rejected,
+				"generation":after.generation,"lease":after.lease_remaining,"status":after.status}
 			key(KEY_D,false)
 			var dx:float=ui.body_state(id).position.x-pos.x
 			key(KEY_S,true)
@@ -50,8 +56,10 @@ func exercise() -> bool:
 			key(KEY_S,false)
 			var brakes:Dictionary=ui.actor_observation(id).pixeltanks
 			print("MOVE ",group[i]," dx ",dx," brake speed ",brakes.chassis_speed)
-			evidence.append({"vehicle":group[i],"trial":use_trial,"dx":dx,"brake_speed":brakes.chassis_speed})
+			evidence.append({"vehicle":group[i],"trial":use_trial,"dx":dx,"brake_speed":brakes.chassis_speed,"command":drive_receipt})
 			check(dx>1.0,"drive "+str(group[i]))
+			check(drive_receipt.pilot==id and drive_receipt.accepted>0,"drive admitted to current pilot "+str(group[i])+" "+str(drive_receipt))
+
 		if not check(ui.toggle_pause(),"stop"):return false
 		if not await until(paused_publication,"group paused"):return false
 		check(cast==identity(),"roster unchanged")

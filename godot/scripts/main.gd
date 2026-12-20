@@ -101,6 +101,8 @@ var _serviced_flight_callbacks: int = 0
 var _last_flight_sample_hold_usec: int = -1000000
 var _workbench_wait_sample: int = -1
 var _workbench_frame_error: String = ""
+var _workbench_frame_allows_reset := false
+
 # Only an acknowledged Workbench install advances the generation for physics,
 # material uploads and authoring. The render clock can lag that boundary.
 var _workbench_world_generation := -1
@@ -1496,6 +1498,8 @@ func _microscenario_installed(definition: Dictionary) -> void:
 	if shared_workbench != null and pending_microscenario_apply.has("workbench"):
 		_workbench_wait_sample = -1
 		_workbench_frame_error = ""
+		_workbench_frame_allows_reset = false
+
 		_workbench_world_generation = latest_snapshot.physics_world_generation
 		shared_workbench.adoption_hold = ""
 		var extent := Vector2i(definition.extent[0],definition.extent[1])
@@ -7469,11 +7473,12 @@ func _fault_workbench_frame(reason: String) -> void:
 	# A completed old sample cannot authorize more Rapier steps after a missing
 	# or refused replacement frame. Ordinary refused actions still admit their
 	# coherent frame and never enter this physical-owner fault path.
-	_hold_workbench_frame("Physical frame refused (%s). Reset the actor or Restore start before playing." % reason)
+	_hold_workbench_frame("Physical frame refused (%s). Reset the actor or Restore start before playing." % reason,true)
 
 
-func _hold_workbench_frame(message: String) -> void:
+func _hold_workbench_frame(message: String, allow_actor_reset: bool = false) -> void:
 	_workbench_frame_error = message
+	_workbench_frame_allows_reset = allow_actor_reset
 	_workbench_wait_sample = -1
 	paused = true
 	if physical_actor_session != null: physical_actor_session.set_suspended(true)
