@@ -599,7 +599,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		Aviary.open.call_deferred(self)
 	elif recovery.is_empty() and get_tree().get_meta("cybersand_wideworld",false):
 		get_tree().remove_meta("cybersand_wideworld")
-		wideworld.create.call_deferred("--wideworld-buffered" in OS.get_cmdline_user_args())
+		wideworld.create.call_deferred("--wideworld-buffered" in OS.get_cmdline_user_args(),"--wideworld-signal" in OS.get_cmdline_user_args())
 	elif recovery.is_empty(): new_canvas.call_deferred()
 	else:
 		get_tree().remove_meta("cybersand_pixelboats_start")

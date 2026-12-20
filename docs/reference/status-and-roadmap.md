@@ -13,6 +13,12 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 ## Continuous Workbench integration — 20 December 2026
 
 **Current on the isolated desktop candidate through Wideworld (phase 12).**
+
+[Signal Reach independent interest](../architecture/workbench-interoperability.md#signal-reach-independent-interest)
+is a local opt-in experiment on the same Wideworld canvas. Whole remains
+the default. Native pause and re-entry are distinct from area time debt.
+
+
 [One World and its regression ladder](../architecture/workbench-interoperability.md)
 cover the shared Structures lease, tracked roster, mixed authored starts,
 ferry, flight deck, crane, fracture and chemical cascade, ordered course

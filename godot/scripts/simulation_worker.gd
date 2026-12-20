@@ -113,6 +113,12 @@ var _vertical_buffer: int = 36
 var _simulation_window_enabled: bool = true
 var _scope_generation := -1
 var _scope_request := Rect2i()
+var _scope_basin := false
+# Bounded, opt-in qualification of *applied* source coverage. The worker
+# observes its own World after successful ticks. Only copied values leave it.
+var _scope_probes := PackedVector2Array()
+var _scope_trace: Array = []
+
 var _frontier: RefCounted
 const FrontierQueue = preload("res://scripts/workbench_frontier_queue.gd")
 
@@ -2494,7 +2500,7 @@ func set_frame_state(
 		simulation_window_enabled: bool,
 		cadence_lod_enabled: bool,
 		liquid_surface_adhesion_enabled: bool,
-		scope_generation: int = -1, scope_request: Rect2i = Rect2i()
+		scope_generation: int = -1, scope_request: Rect2i = Rect2i(), scope_basin: bool = false
 ) -> void:
 	_mutex.lock()
 	if _persistent_lease:
@@ -2522,6 +2528,8 @@ func set_frame_state(
 			_construction_settings_revision += 1
 		_scope_generation = scope_generation
 		_scope_request = scope_request
+		_scope_basin = scope_basin
+
 		_interest_center = interest_center
 		_view_origin = view_origin
 		_view_size = view_size
@@ -2550,7 +2558,7 @@ func bind_frontier(generation: int) -> RefCounted:
 
 func workbench_scope_status() -> Dictionary:
 	_mutex.lock()
-	var row := _scope_reply.duplicate()
+	var row := _scope_reply.duplicate(true)
 	_mutex.unlock()
 	return row
 
@@ -2563,6 +2571,33 @@ func workbench_scope_whole() -> bool:
 func _whole_scope_locked() -> bool:
 	return not (_scope_generation == _world_generation and _scope_request.has_area()) and not (
 		_scope_reply.get("generation",-1) == _world_generation and _scope_reply.get("region",Rect2i()).has_area())
+
+func trace_workbench_interest(points: PackedVector2Array) -> void:
+	_mutex.lock()
+	_scope_probes = points.slice(0,8)
+	_scope_trace = []
+	_mutex.unlock()
+
+func workbench_interest_trace() -> Array:
+	_mutex.lock()
+	var rows := _scope_trace.duplicate(true)
+	_mutex.unlock()
+	return rows
+
+func _record_interest(points: PackedVector2Array) -> void:
+	var hits := 0
+	for index: int in points.size():
+		if _world.applied_workbench_cell(Vector2i(points[index])): hits |= 1 << index
+	var record := {"tick":int(_world.tick_index),"cells":_world.applied_workbench_cells(),"points":hits,
+		"start_us":_last_native_tick_started_usec,"end_us":_last_native_tick_completed_usec,
+		"sample":_last_native_tick_body_sample,"lateness_us":_last_native_tick_lateness_usec,
+		"scanned":int(_world.scanned_last_tick),"blocks":int(_world.active_blocks_last_tick),
+		"moves":int(_world.moves_last_tick),
+
+		"fallback":_scope_reply.fallback,"regions":_scope_reply.regions,"request":_scope_reply.requested}
+	_mutex.lock()
+	if _scope_trace.size()<1024 and points==_scope_probes: _scope_trace.append(record)
+	_mutex.unlock()
 
 func _select_scope(generation: int, request: Rect2i, sample: Dictionary) -> Rect2i:
 	if generation != _world_generation or not request.has_area() or _persistent_mode or _mechanical_lease_active or _backend_name != "native-phased":
@@ -4925,6 +4960,9 @@ func _worker_loop() -> void:
 		var local_workbench_sample: Dictionary = {}
 		var scope_generation: int
 		var scope_request: Rect2i
+		var scope_basin: bool
+		var scope_probes: PackedVector2Array
+
 		var frontier: RefCounted
 
 
@@ -4979,6 +5017,8 @@ func _worker_loop() -> void:
 		local_workbench_sample = _workbench_sample
 		scope_generation = _scope_generation
 		scope_request = _scope_request
+		scope_basin = _scope_basin
+		scope_probes = _scope_probes
 		if not physical_wait:
 			local_physical_usables = _pending_physical_usables
 			_pending_physical_usables = []
@@ -5111,6 +5151,8 @@ func _worker_loop() -> void:
 			local_workbench_sample = _workbench_sample
 			scope_generation = _scope_generation
 			scope_request = _scope_request
+			scope_basin = _scope_basin
+			scope_probes = _scope_probes
 			_mutex.unlock()
 			if local_actor_prototype_request:
 				_actor_prototype_result_serial = local_actor_prototype_serial
@@ -5158,9 +5200,19 @@ func _worker_loop() -> void:
 			local_emissions.clear()
 			local_cell_emissions.clear()
 		var selected_scope := Rect2i()
+		var regions := []
+		var scope_fallback := ""
 		if _micro_active and _workbench_extent != Vector2i.ZERO:
 			selected_scope = _select_scope(scope_generation,scope_request,local_workbench_sample)
-			_scenario_host.set_workbench_interest(selected_scope)
+			if scope_basin:
+				if selected_scope.has_area():
+					regions = Scope.independent(scope_request,local_workbench_sample,_workbench_consumed_sample,Rect2i(Vector2i.ZERO,_workbench_extent))
+				if regions.is_empty():
+					selected_scope = Rect2i()
+					scope_fallback = "unsupported area or actor coverage"
+				else:
+					for rect: Rect2i in regions: selected_scope = selected_scope.merge(rect)
+			_scenario_host.set_workbench_interest(selected_scope,regions)
 		if _micro_active:
 			for i: int in range(local_emissions.size() - 1, -1, -1):
 				var tool: String = "erase" if (local_emissions[i].w & EMISSION_MATERIAL_MASK) == 0 else "paint"
@@ -5191,12 +5243,26 @@ func _worker_loop() -> void:
 			local_interest_center, local_view_origin, local_view_size,
 			local_horizontal_buffer, local_vertical_buffer)
 
-		if _micro_active: _scenario_host.apply_interest()
-		if _workbench_extent != Vector2i.ZERO and (_scope_selected_generation != _world_generation or _scope_selected != selected_scope or _scope_reply.get("requested",Rect2i()) != scope_request):
+		var union_cells: int = _scenario_host.apply_interest() if _micro_active else 0
+		if not regions.is_empty() and union_cells <= 0:
+			regions = []
+			selected_scope = Rect2i()
+			scope_fallback = "Requires WaveFlow and 64-cell cores" if union_cells == -1 else "native region refusal"
+		if _workbench_extent != Vector2i.ZERO and (_scope_selected_generation != _world_generation or _scope_selected != selected_scope \
+				or _scope_reply.get("requested",Rect2i()) != scope_request or _scope_reply.get("regions",[]) != regions \
+				or _scope_reply.get("fallback","") != scope_fallback):
 			_scope_selected_generation = _world_generation
 			_scope_selected = selected_scope
+			var bounds := Rect2i(Vector2i.ZERO,_workbench_extent)
+			if regions.is_empty():
+				# Do not infer 64-cell coverage on unaligned Visible / Border
+				# requests. Their applied scheduling core can be 32 instead.
+				union_cells = bounds.get_area()
+				if selected_scope.has_area():
+					union_cells = selected_scope.get_area() if Scope.grid_cover(selected_scope,bounds)==selected_scope else -1
 			_mutex.lock()
 			_scope_reply = {"generation":_world_generation,"requested":scope_request,"region":selected_scope,
+				"regions":regions,"independent":not regions.is_empty(),"fallback":scope_fallback,"active_cells":union_cells,
 				"expanded":selected_scope.has_area() and selected_scope != scope_request}
 			_mutex.unlock()
 
@@ -5429,6 +5495,8 @@ func _worker_loop() -> void:
 						_simulation_failed = true
 					else:
 						_workbench_completed_sample = workbench_serial
+						if not scope_probes.is_empty(): _record_interest(scope_probes)
+
 					if results_started_usec > 0:
 						_append_render_cadence_event(_workbench_phase_event("coupling_results",
 							results_started_usec,Time.get_ticks_usec(),local_workbench_sample,

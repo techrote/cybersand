@@ -33,6 +33,8 @@ var admission_marks: Dictionary = {}
 var _world: Variant
 var _definition: Dictionary = {}
 var _workbench_interest := Rect2i()
+var _workbench_regions := []
+
 
 var _definition_hash: String = ""
 var _transport_hash: String = ""
@@ -270,6 +272,7 @@ func install(world: Variant, value: Variant, mode: String = "Inspect", instrumen
 		"specialized_migration_state":_interaction_profile.get("specialized_migration_state","unavailable")})
 	_definition = candidate.duplicate(true)
 	_workbench_interest = Rect2i()
+	_workbench_regions = []
 
 	_definition_hash = str(checked.hash)
 	_transport_hash = str(checked.transport.hash)
@@ -455,6 +458,7 @@ func clear() -> void:
 	_interaction_profile_summary = {}
 	_definition.clear()
 	_workbench_interest = Rect2i()
+	_workbench_regions = []
 
 	_history.clear()
 	_samples.clear()
@@ -489,20 +493,30 @@ func adhesion_enabled() -> bool:
 	return bool(_definition.execution.liquid_surface_adhesion_enabled)
 
 # Worker-only override. Registered scientific fixtures retain fixed interest.
-func set_workbench_interest(region: Rect2i) -> void:
+func set_workbench_interest(region: Rect2i, regions: Array = []) -> void:
 	_workbench_interest = region if _definition.get("id","") == Contract.WORKBENCH_ID else Rect2i()
+	_workbench_regions = regions if _workbench_interest.has_area() else []
 
-func apply_interest() -> void:
+
+# Positive count is the native union. A negative reason selects the registered interest.
+func apply_interest() -> int:
 	if fixed_execution():
 		_world.set_cadence_lod_enabled(cadence_enabled())
 		_world.set_liquid_surface_adhesion_enabled(adhesion_enabled())
-	if not fixed_interest(): return
+	if not fixed_interest(): return 0
 	var region: Array = _definition.interest.region
 	_world.set_simulation_window_enabled(true)
+	var cells := 0
+	if not _workbench_regions.is_empty():
+		cells = _world.set_workbench_regions(_workbench_regions) if _world.has_method("set_workbench_regions") else 0
+		if cells > 0: return cells
+		_workbench_regions = []
+		_workbench_interest = Rect2i()
 	if _workbench_interest.has_area():
 		_world.set_simulation_window(_workbench_interest.position,_workbench_interest.size,0,0)
 	else:
 		_world.set_simulation_window(Vector2i(region[0], region[1]), Vector2i(region[2], region[3]), 0, 0)
+	return cells
 
 func before_tick() -> bool:
 	var start: int = Time.get_ticks_usec() if _instrumentation else 0

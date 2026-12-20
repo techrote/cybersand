@@ -4,6 +4,22 @@
   "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
   "questions": [
     {
+      "id": "WB-SIGNAL-001",
+      "query": "How can the Signal Reach basin stay live while Scout drives elsewhere in Wideworld without running the intervening cells?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Use Basin with Buffered tiles for camera and independent Signal Reach coverage.",
+        "The dark gap pauses cellular sources. Actor covers stay live.",
+        "Zero extra margin retains the 64-cell tile cushion. Whole clears Basin."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_wideworld_tour.gd::set_basin",
+        "../godot/scripts/workbench_simulation_scope.gd::independent",
+        "../godot/tests/test_workbench_signal_gap.gd"
+      ]
+    },
+
+    {
       "id": "WB-WIDEWORLD-001",
       "query": "How does Wideworld put Scout Wisp and Inlet Runner on one 8192 × 512 Workbench map and what do the finish region and camera stops measure?",
       "canonical": [

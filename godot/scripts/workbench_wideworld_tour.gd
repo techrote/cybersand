@@ -11,6 +11,11 @@ const CREW := [
 var wb: Control
 var pending := 0
 var _buffered := false
+var _signal_start := false
+var basin_button: Button
+var coverage: Control
+var _ack := {}
+
 var area: Button
 var row: HFlowContainer
 var menu: OptionButton
@@ -55,7 +60,7 @@ func _confirmed() -> void:
 		return
 	create()
 
-func create(buffered: bool = false) -> bool:
+func create(buffered: bool = false, with_basin: bool = false) -> bool:
 	if wb.host.has_method(&"persistent_operation_allowed") and not str(wb.host.call(&"persistent_operation_allowed","strata",{})).is_empty():
 		return wb.refuse("Leave the persistent profile before loading Wideworld.")
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
@@ -67,7 +72,8 @@ func create(buffered: bool = false) -> bool:
 	data[Setup.FINISH_REGION] = [342,268,32,52]
 	if not wb.apply(data,false,0,false,false,{},{},false): return false
 	pending = wb._pending_request_serial
-	_buffered = buffered
+	_buffered = buffered or with_basin
+	_signal_start = with_basin
 	wb.message = "Building eight districts on one 8,192 × 512 canvas…"
 	return true
 
@@ -97,11 +103,66 @@ func installed(serial: int, retained: bool) -> void:
 func _select_buffer(generation: int) -> void:
 	# Wait until the install callback releases the authoring fence.
 	if wb.host.latest_snapshot == null or wb.host.latest_snapshot.physics_world_generation != generation: return
-	if wb.set_simulation_scope("tiles",Vector2i(256,128)):
+	var pad := Vector2i(256,128)
+	if _signal_start and "--signal-tight" in OS.get_cmdline_user_args(): pad = Vector2i.ZERO
+	if wb.set_simulation_scope("tiles",pad):
 		wb.message = "Buffered tiles · distant rules can pause. P to play. Area shows the live bounds."
+		if _signal_start: set_basin(true)
+
+func set_basin(value: bool) -> bool:
+	if wb.applied.is_empty() or Setup.extent_of(wb.applied) != Recipe.EXTENT or not wb.host.paused or wb.busy():
+		return wb.refuse("Pause Wideworld and finish edits to change Signal Reach.")
+	var scope: RefCounted = wb.simulation_scope
+	if value and scope.mode != "tiles":
+		if not wb.set_simulation_scope("tiles",Vector2i(256,128)): return false
+	scope.basin = value
+	wb.host.update_worker_frame_state()
+	wb.message = "Camera + Signal Reach · distant rules pause. P to play." if value else "Basin off · Area controls simulation."
+	return true
+
+func _process(_delta: float) -> void:
+	if not is_instance_valid(coverage) or not coverage.is_visible_in_tree(): return
+	var now: Dictionary = wb.host.simulation_worker.workbench_scope_status()
+	basin_button.set_pressed_no_signal(wb.simulation_scope.basin)
+	basin_button.disabled = not wb.host.paused
+	if not wb.simulation_scope.acknowledged(wb.host,now): now = {"pending":true}
+
+	if now == _ack: return
+	_ack = now
+	coverage.queue_redraw()
+	var fallback: String = now.get("fallback","")
+	if now.get("pending",false):
+		area.text = "Area…"
+		coverage.tooltip_text = "Waiting for the current selection."
+		return
+	area.text = "Area…" if fallback.is_empty() else "Whole !"
+	coverage.tooltip_text = "Source blocks · %s cells\nMint camera · blue basin · amber actors or combined area · dark paused.\n%s" % [
+		now.active_cells if now.active_cells>=0 else "unaligned",fallback if not fallback.is_empty() else str(now.get("regions",[]))]
+
+func _draw_scope() -> void:
+	var unit := coverage.size/Vector2(Recipe.EXTENT)
+	coverage.draw_rect(Rect2(Vector2.ZERO,coverage.size),Color("101722"))
+	if _ack.is_empty() or _ack.get("pending",false): return
+
+	var regions: Array = _ack.get("regions",[])
+	var envelope: Rect2i = _ack.get("region",Rect2i())
+	if regions.is_empty():
+		regions = [envelope if envelope.has_area() else Rect2i(Vector2i.ZERO,Recipe.EXTENT)]
+	for i: int in range(regions.size()-1,-1,-1):
+		var r: Rect2i = regions[i]
+		var tint := Color("d9a753")
+		if _ack.get("independent",false) and i==1: tint = Color("389bf0")
+		if _ack.get("independent",false) and i==0: tint = Color("6be2b7")
+		coverage.draw_rect(Rect2(Vector2(r.position)*unit,Vector2(r.size)*unit),tint)
+	if _ack.get("independent",false):
+		var b: Rect2i = regions[1]
+		coverage.draw_rect(Rect2(Vector2(b.position)*unit,Vector2(b.size)*unit),Color("65c4ff"),false,2.0)
+	elif envelope.has_area():
+		var c: Rect2i = _ack.requested
+		coverage.draw_rect(Rect2(Vector2(c.position)*unit,Vector2(c.size)*unit),Color("6be2b7"))
 
 func _area_hint() -> void:
-	area.tooltip_text = wb.simulation_scope.describe(wb)+"\nPause to change the border. The camera and all actors share one active rectangle."
+	area.tooltip_text = wb.simulation_scope.describe(wb)+"\nPause to change the border. Buffered tiles supports an independent basin. Whole clears it."
 
 
 
@@ -128,6 +189,18 @@ func _build_bar() -> void:
 		button.focus_mode = Control.FOCUS_NONE
 	area = wb._button(row,"Area…",wb.workspace_layout.show_simulation_area)
 	area.mouse_entered.connect(_area_hint)
+	basin_button = wb._button(row,"Basin",func() -> void:
+		set_basin(basin_button.button_pressed)
+		basin_button.set_pressed_no_signal(wb.simulation_scope.basin))
+	basin_button.focus_mode = Control.FOCUS_NONE
+	basin_button.toggle_mode = true
+	basin_button.tooltip_text = "Pause to keep Signal Reach active independently. Enables Buffered tiles. Off restores the combined area."
+	coverage = Control.new()
+	coverage.custom_minimum_size = Vector2(144,18)
+	coverage.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	coverage.draw.connect(_draw_scope)
+	row.add_child(coverage)
+
 	_area_hint()
 	wb._button(row,"Hide",row.hide).tooltip_text = "Ctrl+K → Wideworld → Show or hide stops"
 	info = Label.new()

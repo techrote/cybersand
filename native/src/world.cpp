@@ -1947,12 +1947,9 @@ bool World::granular_sample_stable(std::int64_t sx, std::int64_t sy,
             static_cast<std::size_t>(chunk->activity_blocks_per_axis) +
             static_cast<std::size_t>(block_x);
         const auto core = scheduler_geometry_.core_for_cell(sx, sy);
-        const auto& region = *selected_core_region_;
         // Active work outside the selected region is paused work, not a
         // settled structure. Sleeping blocks remain eligible support.
-        if (chunk->activity_blocks[block_index].active &&
-            (core.x < region.min_x || core.x > region.max_x ||
-             core.y < region.min_y || core.y > region.max_y)) {
+        if (chunk->activity_blocks[block_index].active && !selected_core(core)) {
             return false;
         }
     }
@@ -2629,6 +2626,7 @@ std::uint32_t World::exchange_water_quantity(std::int64_t x, std::int64_t y,
         if (incoming_flow < -limit || incoming_flow > limit) return 0;
     }
     if (!budget || transient_obstacle_at(x,y)) return 0;
+    if (has_simulation_regions() && !simulation_includes_cell(x, y)) return 0;
     if (simulation_region_ && (x < simulation_region_->x || y < simulation_region_->y ||
         x > simulation_region_->x + (simulation_region_->width-1) ||
         y > simulation_region_->y + (simulation_region_->height-1))) return 0;
@@ -2715,6 +2713,7 @@ void World::set_simulation_region(std::optional<RectI64> region) {
         selected = CoreRange{first.x, first.y, last.x, last.y};
     }
     const auto previous_selected = selected_core_region_;
+    if (interest_masks_) interest_masks_->selected.count = 0;
     simulation_region_ = region;
     selected_core_region_ = selected;
     if (settled_discovery_ != nullptr && selected_core_region_ != previous_selected) {
@@ -2722,6 +2721,81 @@ void World::set_simulation_region(std::optional<RectI64> region) {
         if (outcome == soliding::DiscoveryOutcome::Accepted)
             reconcile_discovery_inclusion();
     }
+}
+
+void World::set_simulation_regions(std::span<const RectI64> regions) {
+    constexpr std::int64_t core = 64;
+    constexpr std::int64_t edge = 128 * core;
+    if (regions.empty() || regions.size() > kMaxSimulationRegions)
+        throw std::invalid_argument("simulation interest requires 1..16 rectangles");
+    if (!wave_ || config_.bulk_pressure_pockets || config_.backend != SimulationBackend::PhasedInPlace ||
+        config_.chunk_size != 128 || config_.scheduling_core_size != core ||
+        core % config_.activity_block_size != 0 || settled_discovery_)
+        throw std::invalid_argument("simulation interest requires phased WaveFlow, 128 chunks, 64 cores and aligned blocks without discovery");
+    CoreMask next;
+    std::int64_t x0 = edge, y0 = edge, x1 = 0, y1 = 0;
+    for (const auto& r : regions) {
+        if (r.x < 0 || r.y < 0 || r.width <= 0 || r.height <= 0 ||
+            r.x > edge - r.width || r.y > edge - r.height ||
+            r.x % core || r.y % core || r.width % core || r.height % core)
+            throw std::invalid_argument("simulation interest must be 64-cell aligned inside the 8192-square canvas envelope");
+        x0 = std::min(x0, r.x);
+        y0 = std::min(y0, r.y);
+        x1 = std::max(x1, r.x + r.width);
+        y1 = std::max(y1, r.y + r.height);
+        for (auto y = r.y / core; y < (r.y + r.height) / core; ++y) {
+            for (auto x = r.x / core; x < (r.x + r.width) / core; ++x) {
+                const auto i = static_cast<std::size_t>(y * 128 + x);
+                auto& word = next.words[i / 64];
+                const auto bit = std::uint64_t{1} << (i % 64);
+                next.count += (word & bit) == 0;
+                word |= bit;
+            }
+        }
+    }
+    // Validate, canonicalise and reserve before mutating the previous selection.
+    // A filled envelope has exactly the ordinary rectangular identity and cost.
+    const bool disjoint = next.count != static_cast<std::size_t>((x1 - x0) * (y1 - y0) / (core * core));
+    if (disjoint && !interest_masks_) interest_masks_ = std::make_unique<InterestMasks>();
+    set_simulation_region(RectI64{x0, y0, x1 - x0, y1 - y0});
+    if (disjoint) interest_masks_->selected = next;
+}
+
+bool World::has_simulation_regions(bool applied) const noexcept {
+    return interest_masks_ && (applied ? interest_masks_->applied : interest_masks_->selected).count != 0;
+}
+
+bool World::selected_core(SchedulingCoreCoord core) const noexcept {
+    return !selected_core_region_ || (core.x >= selected_core_region_->min_x && core.x <= selected_core_region_->max_x &&
+        core.y >= selected_core_region_->min_y && core.y <= selected_core_region_->max_y &&
+        (!has_simulation_regions() || interest_masks_->selected.contains(core.x, core.y)));
+}
+
+bool World::simulation_includes_cell(std::int64_t x, std::int64_t y, bool applied) const noexcept {
+    const auto core = scheduler_geometry_.core_for_cell(x, y);
+    if (!applied) return selected_core(core);
+    return !applied_core_region_ || (core.x >= applied_core_region_->min_x && core.x <= applied_core_region_->max_x &&
+        core.y >= applied_core_region_->min_y && core.y <= applied_core_region_->max_y &&
+        (!has_simulation_regions(true) || interest_masks_->applied.contains(core.x, core.y)));
+}
+
+std::size_t World::simulation_region_core_count(bool applied) const noexcept {
+    const auto& range = applied ? applied_core_region_ : selected_core_region_;
+    if (!range) return 0;
+    if (has_simulation_regions(applied)) return (applied ? interest_masks_->applied : interest_masks_->selected).count;
+    const auto width = static_cast<std::uint64_t>(range->max_x) - static_cast<std::uint64_t>(range->min_x) + 1;
+    const auto height = static_cast<std::uint64_t>(range->max_y) - static_cast<std::uint64_t>(range->min_y) + 1;
+    constexpr auto limit = std::numeric_limits<std::size_t>::max();
+    return !width || !height || width > limit / height ? limit : static_cast<std::size_t>(width * height);
+}
+
+World::CoreRange World::clip_activity_block(CoreRange block, bool applied) const noexcept {
+    // In mask mode an activity block is guaranteed to fit within one core.
+    if (has_simulation_regions(applied)) {
+        const auto& mask = applied ? interest_masks_->applied : interest_masks_->selected;
+        return mask.contains(block.min_x, block.min_y) ? block : CoreRange{0, 0, -1, -1};
+    }
+    return clip_core_range(block, applied ? applied_core_region_ : selected_core_region_);
 }
 
 void World::set_liquid_surface_adhesion_enabled(bool enabled) noexcept {
@@ -3696,6 +3770,7 @@ void World::clear() {
     tick_index_ = 0;
     completed_tick_index_ = 0;
     applied_core_region_.reset();
+    if (interest_masks_) interest_masks_->applied.count = 0;
     update_epoch_ = 0;
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     botanical_cache_ever_populated_ = false;
@@ -4669,7 +4744,10 @@ void World::begin_tick(TickStats& stats) {
 
     active_chunk_scratch_.clear();
     const auto previous_core_region = applied_core_region_;
-    const bool coverage_transition = selected_core_region_ != previous_core_region;
+    const bool mask_transition = interest_masks_ &&
+        (interest_masks_->selected.count != interest_masks_->applied.count ||
+         (has_simulation_regions() && interest_masks_->selected.words != interest_masks_->applied.words));
+    const bool coverage_transition = selected_core_region_ != applied_core_region_ || mask_transition;
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     if (coverage_transition) {
         botanical_cache_ever_populated_ = false;
@@ -4730,7 +4808,7 @@ void World::begin_tick(TickStats& stats) {
             auto& block = chunk->activity_blocks[index];
             block.changed_this_tick = false;
             if (block.next_interaction_tick != 0 && block.next_interaction_tick <= tick_index_) {
-                const auto included = clip_core_range(block_core_range(coord,index), selected_core_region_);
+                const auto included = clip_activity_block(block_core_range(coord,index));
                 if (config_.backend == SimulationBackend::SerialInPlace ||
                     (included.min_x <= included.max_x && included.min_y <= included.max_y)) {
                     if (!block.active) record_physics(PhysicsEvent::BlockWake, Material::Empty, Material::Empty, 0, 0, nullptr);
@@ -4753,8 +4831,10 @@ void World::begin_tick(TickStats& stats) {
                 earliest = block.next_interaction_tick;
             if (!transition) continue;
             const auto bounds = block_core_range(coord, index);
-            const auto included = clip_core_range(bounds, selected_core_region_);
-            const auto previous = clip_core_range(included, previous_core_region);
+            const auto included = clip_activity_block(bounds);
+            const auto previous = has_simulation_regions(true)
+                ? clip_activity_block(included, true)
+                : clip_core_range(included, previous_core_region);
             if (included.min_x <= included.max_x && included.min_y <= included.max_y &&
                 included != previous) {
                 wake_wave_chunk(*chunk);
@@ -4771,6 +4851,8 @@ void World::begin_tick(TickStats& stats) {
         }
         chunk->earliest_interaction_tick = earliest;
     }
+
+    if (mask_transition) interest_masks_->applied = interest_masks_->selected;
 
     // Gameplay events are committed only at a tick boundary. Applying them
     // after resetting change flags makes their edits visible to activity,
@@ -4934,7 +5016,7 @@ void World::finish_tick(TickStats& stats) {
             // geometry, retain a straddling block until all its cores are eligible.
             const auto bounds = block_core_range(coord, index);
             const bool age = config_.backend == SimulationBackend::SerialInPlace ||
-                             clip_core_range(bounds, selected_core_region_) == bounds;
+                             clip_activity_block(bounds) == bounds;
             if (block.changed_this_tick) {
                 block.quiet_ticks = 0;
             } else if (age && ++block.quiet_ticks >= config_.sleep_after_quiet_ticks) {
@@ -5047,10 +5129,8 @@ void World::gather_active_cores() {
 
                 for (auto core_y = minimum_core.y; core_y <= maximum_core.y; ++core_y) {
                     for (auto core_x = minimum_core.x; core_x <= maximum_core.x; ++core_x) {
-                        if (selected_core_region_ &&
-                            (core_x < selected_core_region_->min_x || core_x > selected_core_region_->max_x ||
-                             core_y < selected_core_region_->min_y || core_y > selected_core_region_->max_y)) continue;
                         const SchedulingCoreCoord core{core_x, core_y};
+                        if (!selected_core(core)) continue;
                         if (std::find(active_core_scratch_.begin() +
                                           static_cast<std::ptrdiff_t>(chunk_first_core),
                                       active_core_scratch_.end(), core) != active_core_scratch_.end())
@@ -5693,6 +5773,8 @@ std::size_t World::current_resident_storage_bytes() const noexcept {
     // stored value and two pointers per node, plus the actual bucket array;
     // report this as an estimate, never as measured process RSS.
     std::size_t result = sizeof(*this) + chunks_.bucket_count() * sizeof(void*);
+    if (interest_masks_) result += sizeof(*interest_masks_);
+
     result += chunks_.size() * (sizeof(decltype(chunks_)::value_type) + 2 * sizeof(void*));
     result += resident_order_.capacity() * sizeof(decltype(resident_order_)::value_type);
     result += chunk_directory_.capacity() * sizeof(Chunk*);
@@ -5795,6 +5877,13 @@ std::uint64_t World::state_hash() const noexcept {
             hash_integer(hash, region->min_y);
             hash_integer(hash, region->max_x);
             hash_integer(hash, region->max_y);
+        }
+    }
+    if (has_simulation_regions() || has_simulation_regions(true)) {
+        hash_integer(hash, std::uint32_t{0x49554e31U}); // IUN1, canonical coverage
+        for (const auto* mask : {&interest_masks_->selected, &interest_masks_->applied}) {
+            hash_integer(hash, static_cast<std::uint32_t>(mask->count));
+            if (mask->count) for (const auto word : mask->words) hash_integer(hash, word);
         }
     }
     hash_integer(hash, config_.chunk_size);

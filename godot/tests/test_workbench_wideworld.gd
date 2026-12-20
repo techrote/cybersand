@@ -12,6 +12,33 @@ var timed_tick := -1
 var native_ms: Array[float] = []
 var frames_ms: Array[float] = []
 var frame_clock := 0
+var handoff := {}
+var worker_ms: Array[float] = []
+var drawn := 0
+var jumps: Array = []
+var jumping := false
+var timed_frames := {}
+var timed_native := {}
+var upload_samples: Array[float] = []
+var probes := PackedVector2Array([Vector2(2372,256),Vector2(3216,325),Vector2(4351,325),Vector2(7640,256)])
+
+func boat_sample() -> Dictionary:
+	var obs: Dictionary = ui.actor_observation(3)
+	var state: Dictionary = ui.body_state(3)
+	return {"tick":native_tick(),"step":physical_tick(),"x":state.position.x,"y":state.position.y,
+		"wetness":obs.boat.wetness,"wet_area":obs.hydromechanics.wet_area,"throttle":obs.boat.throttle,
+		"work":obs.boat.propulsive_step_work,"force_x":obs.boat.force.x}
+
+func write_signal() -> void:
+	if output.is_empty(): return
+	var coverage: Array = host.simulation_worker.workbench_interest_trace()
+	var file := FileAccess.open(output.path_join("signal.json"),FileAccess.WRITE)
+	file.store_string(JSON.stringify({"handoff":handoff,"source_ticks":coverage,"probes":probes,
+		"jumps":jumps,"frame_gaps":timed_frames,"native_samples":timed_native,
+		"phases":phases,"publication":host.material_publication_status().backend,
+		"workers":host.latest_snapshot.native_worker_request,"capacity":host.latest_snapshot.scheduler_thread_capacity_hint},"",true,true))
+	file.close()
+
 
 
 func _process(delta: float) -> bool:
@@ -20,9 +47,13 @@ func _process(delta: float) -> bool:
 		var now := Time.get_ticks_usec()
 		if frame_clock>0: frames_ms.append(float(now-frame_clock)/1000.0)
 		frame_clock = now
+		upload_samples.append(host.upload_time_ms)
+
 		if native_tick() != timed_tick:
 			timed_tick = native_tick()
 			native_ms.append(host.latest_snapshot.simulation_time_ms)
+			worker_ms.append(host.latest_snapshot.worker_step_time_ms)
+
 
 	if not observe or physical_tick()==last: return false
 	last = physical_tick()
@@ -39,6 +70,11 @@ func _process(delta: float) -> bool:
 			peer_hits += 1
 			peak_impulse = maxf(impulse,peak_impulse)
 	if runner_start < 0: return false
+	if jumping and last-runner_start in [45,105]:
+		var target := 7 if last-runner_start==45 else 3
+		check(ui.wideworld.visit(target),"jump during throttle")
+		jumps.append({"step":last,"native":native_tick(),"stop":target,"origin":host.camera_origin,"pilot":ui.pilot_id()})
+
 	var obs: Dictionary = ui.actor_observation(3)
 	var snap: CyberSimulationSnapshot = host.latest_snapshot
 	propulsion_samples.append({"step":last,"native":native_tick(),"force_x":obs.boat.force.x,
@@ -74,13 +110,30 @@ func run() -> void:
 func pace(label: String, steps: int) -> bool:
 	native_ms.clear()
 	frames_ms.clear()
-	frame_clock = 0
+	frame_clock = Time.get_ticks_usec()
+	drawn = Engine.get_frames_drawn()
+	var window_start := Time.get_ticks_usec()
+
+	worker_ms.clear()
+	upload_samples.clear()
+
 	timed_tick = native_tick()
 	timing = true
 	var ok := await phase(label,steps)
+	var window_end := Time.get_ticks_usec()
+
 	timing = false
 	if not ok: return false
 	var r: Dictionary = phases[-1]
+	r.drawn = Engine.get_frames_drawn()-drawn
+	r.start_us = window_start
+	r.end_us = window_end
+
+	r.delivered_fps = r.drawn*1000000.0/maxi(1,r.elapsed_usec)
+	r.worker_mean_ms = worker_ms.reduce(func(a: float,v: float) -> float: return a+v,0.0)/maxi(1,worker_ms.size())
+	timed_frames[label] = frames_ms.duplicate()
+	timed_native[label] = {"native":native_ms.duplicate(),"worker":worker_ms.duplicate(),"upload":upload_samples.duplicate()}
+
 	var area: Dictionary = host.simulation_worker.workbench_scope_status()
 	var rect: Rect2i = area.get("region",Rect2i())
 	var covered := int(area.get("generation",-1)) == int(host.latest_snapshot.physics_world_generation)
@@ -90,6 +143,8 @@ func pace(label: String, steps: int) -> bool:
 	r.native_samples = native_ms.size()
 	r.native_mean_ms = native_ms.reduce(func(a: float,v: float) -> float: return a+v,0.0)/maxi(1,native_ms.size())
 	r.frame_gap_p95_ms = frames_ms[floori(frames_ms.size()*0.95)] if not frames_ms.is_empty() else -1
+	r.frame_gap_p99_ms = frames_ms[floori(frames_ms.size()*0.99)] if not frames_ms.is_empty() else -1
+
 	print("WIDEWORLD_TIMING ",label," ",area," sampled ms ",r.native_mean_ms," p95 frame ",r.frame_gap_p95_ms)
 
 	print("WIDEWORLD_SAMPLE ",label," native/physical ",r.native_steps,"/",r.physical_steps," Hz ",r.semantic_steps_per_second," fps ",r.render_fps,
@@ -122,7 +177,10 @@ func tour() -> void:
 	var guide: Node = ui.wideworld
 	await process_frame
 	buffered = ui.simulation_scope.mode=="tiles"
-	if not check(buffered==("--wideworld-buffered" in OS.get_cmdline_user_args()),"correct startup area / "+ui.message): return
+	var args := OS.get_cmdline_user_args()
+	jumping = "--signal-jump" in args
+	if not check(ui.simulation_scope.basin==("--wideworld-signal" in args),"correct basin request"): return
+	if not check(buffered==("--wideworld-buffered" in args or "--wideworld-signal" in args),"correct startup area / "+ui.message): return
 	check(guide.area.is_visible_in_tree(),"simulation area accessible in guide")
 
 	print("WIDEWORLD_RENDER ",RenderingServer.get_current_rendering_driver_name()," ",host.material_publication_status().backend," ",host.material_publication_status().fallback_reason)
@@ -146,6 +204,8 @@ func tour() -> void:
 		check(Rect2(host.camera_origin,Vector2(host.current_view_size)).has_point(Map.STOPS[i][1]),"camera reaches "+str(i))
 		await capture("district-"+str(i+1))
 	if not check(guide.visit(0) and guide.pilot(1),"Wisp selected"): return
+	host.simulation_worker.trace_workbench_interest(probes)
+
 	if not check(ui.toggle_pause(),"play"): return
 	if not await pace("coast",10): return
 	var y: float = ui.body_state(2).position.y
@@ -166,9 +226,12 @@ func tour() -> void:
 	print("WIDEWORLD_FINISH ",ui.goal.finished_step)
 
 	check(ui.body_state(1).position.x > x+10,"Scout drives on the runway")
+	handoff.at_switch = boat_sample()
 	if not check(guide.pilot(2),"boat selected"): return
 	if not await pace("wet",8): return
 	var departure: float = ui.body_state(3).position.x
+	handoff.departure = boat_sample()
+
 	runner_start = physical_tick()
 
 	key(KEY_W,true)
@@ -188,6 +251,9 @@ func tour() -> void:
 		var ledger := FileAccess.open(output.path_join("propulsion.json"),FileAccess.WRITE)
 		ledger.store_string(JSON.stringify(propulsion_samples,"",true,true))
 		ledger.close()
+		write_signal()
+		host.simulation_worker.trace_workbench_interest(PackedVector2Array())
+
 	await capture("runner")
 	check(ui.toggle_pause(),"pause at sea")
 	if not await until(func() -> bool: return session._suspended and ui._save_block_reason().is_empty(),"pause fence"): return

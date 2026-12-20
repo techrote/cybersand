@@ -8300,7 +8300,7 @@ func update_worker_frame_state() -> void:
 		var scope: RefCounted = shared_workbench.simulation_scope
 		simulation_worker.set_frame_state(0.0,false,paused,world_extent/2,Vector2i.ZERO,
 			world_extent,0,0,true,false,liquid_surface_adhesion_enabled,
-			scope.generation,scope.follow(self))
+			scope.generation,scope.follow(self),scope.basin)
 		return
 	var view_origin: Vector2i = Vector2i(floori(camera_origin.x), floori(camera_origin.y))
 	var interest: Vector2i = view_origin + Vector2i(

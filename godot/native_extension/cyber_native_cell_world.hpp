@@ -181,6 +181,9 @@ public:
     [[nodiscard]] PackedInt32Array get_hard_surface_chunk_rectangles() const;
 
     void set_interest_center(Vector2i world_cell);
+    std::int64_t set_workbench_regions(const Array& regions);
+    [[nodiscard]] std::int64_t applied_workbench_cells() const;
+    [[nodiscard]] bool applied_workbench_cell(Vector2i point) const;
     void set_simulation_window(Vector2i view_origin, Vector2i view_size,
                                std::int64_t horizontal_buffer,
                                std::int64_t vertical_buffer);

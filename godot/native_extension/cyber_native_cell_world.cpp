@@ -381,6 +381,9 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::diagnostic_hard_surface_packet_stats);
     ClassDB::bind_method(D_METHOD("set_interest_center", "world_cell"),
                          &CyberNativeCellWorld::set_interest_center);
+    ClassDB::bind_method(D_METHOD("set_workbench_regions", "regions"), &CyberNativeCellWorld::set_workbench_regions);
+    ClassDB::bind_method(D_METHOD("applied_workbench_cells"), &CyberNativeCellWorld::applied_workbench_cells);
+    ClassDB::bind_method(D_METHOD("applied_workbench_cell", "point"), &CyberNativeCellWorld::applied_workbench_cell);
     ClassDB::bind_method(D_METHOD("set_simulation_window", "view_origin", "view_size",
                                   "horizontal_buffer", "vertical_buffer"),
                          &CyberNativeCellWorld::set_simulation_window);
@@ -3138,6 +3141,48 @@ void CyberNativeCellWorld::set_interest_center(Vector2i world_cell) try {
 } catch (...) {
     record_native_failure("set_interest_center", "unknown native exception");
     return;
+}
+
+// Worker-owned. A zero result requests the registered Whole fallback. No
+// partial mask is installed on a validation refusal.
+std::int64_t CyberNativeCellWorld::set_workbench_regions(const Array& regions) try {
+    if (!world_ || has_failed() || mechanical_.bound || !simulation_window_enabled_ ||
+        extent_ != Vector2i(8192, 512) || regions.is_empty() ||
+        regions.size() > static_cast<int64_t>(cybersand::World::kMaxSimulationRegions)) return 0;
+    // This contract intentionally excludes PressureFlow and its hybrid gas
+    // topology. Inspect the installed policy, never the UI's staged values.
+    if (!world_->wave_flow_enabled() || world_->config().scheduling_core_size != 64 ||
+        world_->config().bulk_pressure_pockets) return -1;
+    std::array<cybersand::RectI64, cybersand::World::kMaxSimulationRegions> rects;
+    for (int i = 0; i < regions.size(); ++i) {
+        if (regions[i].get_type() != Variant::RECT2I) return 0;
+        const Rect2i r = regions[i];
+        if (r.position.x < 0 || r.position.y < 0 || r.size.x <= 0 || r.size.y <= 0 ||
+            r.position.x > extent_.x - r.size.x || r.position.y > extent_.y - r.size.y) return 0;
+        rects[i] = {r.position.x, r.position.y, r.size.x, r.size.y};
+    }
+    world_->set_simulation_regions({rects.data(), static_cast<std::size_t>(regions.size())});
+    return static_cast<std::int64_t>(world_->simulation_region_core_count()) * 64 * 64;
+} catch (const std::invalid_argument&) {
+    return 0;
+} catch (const std::exception& error) {
+    record_native_failure("set_workbench_regions", error.what());
+    return 0;
+} catch (...) {
+    record_native_failure("set_workbench_regions", "unknown native exception");
+    return 0;
+}
+
+std::int64_t CyberNativeCellWorld::applied_workbench_cells() const {
+    if (!world_ || has_failed() || !world_->completed_tick_index() || extent_ != Vector2i(8192, 512) ||
+        world_->config().scheduling_core_size != 64) return -1;
+    const auto cores = world_->simulation_region_core_count(true);
+    return cores ? static_cast<std::int64_t>(cores) * 4096 : 8192 * 512;
+}
+
+bool CyberNativeCellWorld::applied_workbench_cell(Vector2i point) const {
+    return world_ && !has_failed() && world_->completed_tick_index() &&
+        world_->simulation_includes_cell(point.x, point.y, true);
 }
 
 void CyberNativeCellWorld::set_simulation_window(Vector2i view_origin, Vector2i view_size,

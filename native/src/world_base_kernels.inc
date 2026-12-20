@@ -413,7 +413,8 @@
                 const bool water_already_moved =
                     find_chunk(upper.chunk)->cells[upper.index].epoch_value() == update_epoch_;
                 const bool water_paused = selected_core_region_ &&
-                    scheduler_geometry_.core_for_cell(x, y - 1).y < selected_core_region_->min_y;
+                    (has_simulation_regions() ? !simulation_includes_cell(x, y - 1) :
+                        scheduler_geometry_.core_for_cell(x, y - 1).y < selected_core_region_->min_y);
                 if (water_already_moved || water_paused) {
                     keep_cell_active(x, y, effects);
                 } else if (try_move(Material::Water, x, y - 1, x, y, true, effects)) {

@@ -678,7 +678,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
 
         if (authoring_patch) {
             const auto retained_region = adapter->world_->simulation_region();
-            if (!retained_region || retained_region->x != region[0] || retained_region->y != region[1] ||
+            if (adapter->world_->has_simulation_regions() || !retained_region || retained_region->x != region[0] || retained_region->y != region[1] ||
                 retained_region->width != region[2] || retained_region->height != region[3])
                 throw std::invalid_argument("Authoring patch may not change the retained simulation region");
         }
@@ -1410,7 +1410,7 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
         // unchanged when the exact simulation rectangle moves within a core.
         // An authoring patch was admitted against this exact retained region.
         const auto region = adapter->world_->simulation_region();
-        if (!region || region->x != pending->origin.x || region->y != pending->origin.y ||
+        if (adapter->world_->has_simulation_regions() || !region || region->x != pending->origin.x || region->y != pending->origin.y ||
             region->width != pending->size.x || region->height != pending->size.y) {
             error_ = "Retained authoring simulation region changed after preparation";
             return false;

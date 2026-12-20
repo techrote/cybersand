@@ -1022,6 +1022,40 @@ and discards force rows. No motion credit follows a missing crop.
   persist while memory signals or actor motion have no such guarantee.
   These external examples were reviewed separately from the local fixtures.
 
+### Signal Reach independent interest
+
+Experimental on the local Windows branch from Studio20b `b4b230d48a7e`.
+The registered Whole and `--wideworld-buffered` routes retain their behaviour.
+Use `--wideworld-signal` for Buffered tiles ±256 horizontal and ±128 vertical
+plus Signal Reach. Add `--signal-tight` for zero extra margin. Tiles still
+grow by one 64-cell block before rounding out, and only move on escape or resize.
+While paused, **Basin** toggles full-height x in [3136,4416). **Area…** changes
+the camera scope and both margins. Applying Whole clears Basin. A fresh start
+resets both. Retaining the terrain rebinds the scope to its new generation.
+
+Read the strip beside Basin from west to east. Mint covers the camera,
+blue outlines Signal Reach, amber includes the actor covers and dark areas
+pause cellular sources. Hover for coverage. Each valid proxy keeps its own
+swept cover with 64 cells of padding. Invalid or excessive covers and
+unsupported settings select Whole with a reason. The worker publishes the
+requested rectangle, effective list, envelope, union cell count and fallback.
+Only the native applied bitmap describes the last completed tick.
+See [selection and persistence](../systems/world-storage-and-interest-region.md).
+
+Repeat the rendered `test_workbench_wideworld.gd` comparison at 1600 × 900,
+Compatibility with blit and fresh profiles. Keep the original 186 Scout
+and 180 propulsion steps. Require exact physical step, x, horizontal thrust,
+throttle, wetness, wet area and work against Studio20b Whole A and D.
+Check water at pilot switch and departure. Inspect `signal.json` for
+applied coverage on accepted ticks, frame intervals, submitted frames
+and physical pacing. `--signal-jump` visits the east and returns under
+continuous throttle after samples 45 and 105. The separate
+`test_workbench_signal_gap.gd` releases a Highwater spill and
+`test_workbench_signal_wake.gd` compares a reverse pulse to idle across
+x=3712 with Whole, basin and clipped coverage. The wake check samples
+material occupancy per Step. Its wall time is unsuitable for pacing claims.
+The retained Studio20b stage and earlier numbers above remain historical.
+
 ### Ridgeline, Wideworld and GEN006 time debt on re-entry
 
 The [persistent Areas controller](../systems/persistent-area-residency.md)

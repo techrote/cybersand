@@ -2,6 +2,7 @@
 // strip-parallel Water law. Build targets: make wave-flow-test /
 // wave-flow-sanitize / wave-flow-thread-sanitize.
 #include "cybersand/world.hpp"
+#include "cybersand/marine_water.hpp"
 #include "cybersand/c_api.h"
 #include "cybersand/prepared_world.hpp"
 
@@ -575,6 +576,106 @@ void erasing_support_reactivates_a_dormant_film() {
             "removing support across a chunk seam did not wake the film");
     require(world.water_quantity({0, 0, width, height}) == 1U,
             "reactivated film changed quantity");
+}
+
+void interest_region_union_identity_and_reentry() {
+    constexpr RectI64 camera{0, 0, 64, 256}, basin{320, 0, 64, 256}, gap{128, 0, 64, 256};
+    const std::array islands{camera, basin};
+    const std::array repeated{basin, camera, basin, RectI64{0, 64, 64, 64}};
+    for (const auto workers : {1U, 4U}) {
+        World world(config(workers));
+        box(world, 384, 256);
+        for (const auto x : {32, 150, 350}) {
+            world.set(x, 40, Material::Water);
+            world.set(x + 10, 40, Material::Sand);
+        }
+        const auto quantity = world.water_quantity({0, 0, 384, 256});
+        world.set_simulation_region(camera);
+        const auto single = world.state_hash();
+        world.set_simulation_regions(std::array{camera, camera});
+        require(!world.has_simulation_regions() && world.state_hash() == single,
+                "duplicated rectangle lost the ordinary identity");
+        world.set_simulation_regions(islands);
+        require(world.has_simulation_regions() && world.simulation_region_core_count() == 8 &&
+                    world.simulation_region_core_count(true) == 0 && !world.simulation_includes_cell(150, 40) &&
+                    world.simulation_includes_cell(150, 40, true), "requested/applied coverage conflated");
+        require(!marine_water::observe(world, 150, 40, 1. / 60.).known &&
+                    marine_water::observe(world, 350, 40, 1. / 60.).wet > 0.,
+                "marine observer treated a paused Water sample as live");
+        const auto disjoint = world.state_hash(), physical = world.physical_state_hash();
+        world.set_simulation_region(RectI64{0, 0, 384, 256});
+        require(world.state_hash() != disjoint && world.physical_state_hash() != physical,
+                "disjoint interest aliased its envelope");
+        world.set_simulation_regions(repeated);
+        require(world.state_hash() == disjoint && world.physical_state_hash() == physical,
+                "overlap or ordering changed the canonical union");
+        const auto reject = [&](std::span<const RectI64> invalid) {
+            bool refused = false;
+            try { world.set_simulation_regions(invalid); } catch (const std::invalid_argument&) { refused = true; }
+            require(refused && world.state_hash() == disjoint, "invalid request changed interest");
+        };
+        reject({});
+        reject(std::array{camera, RectI64{65, 64, 64, 64}});
+        reject(std::array{camera, RectI64{8192, 0, 64, 64}});
+        reject(std::array<RectI64, World::kMaxSimulationRegions + 1>{});
+        for (int t = 0; t < 18; ++t) {
+            world.set_simulation_regions(islands);
+            (void)world.tick();
+            require(world.has_simulation_regions(true) && !world.simulation_includes_cell(150, 40, true) &&
+                        world.simulation_region_core_count(true) == 8 &&
+                        world.stored_material(160, 40) == Material::Sand &&
+                        world.stored_material(150, 40) == Material::Water,
+                    "the camera/basin gap ran ordinary or Wave sources");
+        }
+        for (const auto x : {32, 350})
+            require(world.stored_material(x, 40) == Material::Empty &&
+                        world.stored_material(x + 10, 40) == Material::Empty, "selected island failed to advance");
+        world.set_simulation_regions(std::array{camera, basin, gap});
+        require(world.simulation_includes_cell(150, 40) && !world.simulation_includes_cell(150, 40, true),
+                "equal-envelope change lost previous coverage");
+        (void)world.tick();
+        require(world.stored_material(160, 41) == Material::Sand && world.stored_material(150, 41) == Material::Water &&
+                    world.simulation_region_core_count(true) == 12,
+                "re-entry failed to advance exactly once");
+        world.set_simulation_region(std::nullopt);
+        bool refused = false;
+        try { (void)world.save_physical_state(); } catch (const std::logic_error&) { refused = true; }
+        require(refused && world.has_simulation_regions(true), "CYPS silently flattened pending applied coverage");
+        (void)world.tick();
+        require(!world.has_simulation_regions(true) && world.simulation_includes_cell(-1, -1, true) &&
+                    world.water_quantity({0, 0, 384, 256}) == quantity, "Whole left stale exclusions or changed mass");
+    }
+}
+
+void interest_region_mixed_rows_freeze_flux() {
+    for (const int seam : {63, 127}) {
+        World world(config(4));
+        box(world, 256, 256);
+        require(world.set_cell_state(seam, 20, Material::Water, 192, 0), "interest source refused");
+        require(world.set_cell_state(seam + 1, 20, Material::Water, 64, 0), "interest receiver refused");
+        world.set(seam + 12, 144, Material::Water);
+        (void)world.tick();
+        const auto flux = world.wave_flow_flux(seam, 21);
+        const auto receiver = world.stored_state_a(seam + 1, 21);
+        const auto quantity = world.water_quantity({0, 0, 256, 256});
+        require(flux != 0 && receiver != 0U, "interest fixture generated no seam flux");
+        // Top row holds the receiver. The same x resumes in lower bands,
+        // including across the boundary into the next chunk down.
+        world.set_simulation_regions(std::array{RectI64{0, 0, seam + 1, 256},
+            RectI64{seam + 1, 64, 64, 192}, RectI64{192, 0, 64, 256}});
+        const auto paused = world.impart_wave_flow({seam, 21, 1, 1}, 4096);
+        require(paused.paused_faces == 1 && !paused.changed_faces, "driver entered a paused face");
+        for (int t = 0; t < 70; ++t) {
+            (void)world.tick();
+            require(world.wave_flow_flux(seam, 21) == flux && world.stored_state_a(seam + 1, 21) == receiver &&
+                        world.water_quantity({0, 0, 256, 256}) == quantity, "island seam leaked Water or erased flux");
+        }
+        require(world.stored_state_a(seam, 21) == 0 && world.stored_state_a(seam + 12, 145) == 0,
+                "live source or lower band stayed frozen");
+        world.set_simulation_region(RectI64{0, 0, 256, 256});
+        (void)world.tick();
+        require(world.stored_state_a(seam + 1, 21) == 0, "equal envelope did not reopen a paused seam");
+    }
 }
 
 void region_pause_freezes_cells_and_reentry_resumes() {
@@ -1469,6 +1570,8 @@ int main(int argc, char** argv) {
         {"chunk capacity is an explicit outcome", chunk_capacity_is_an_explicit_outcome},
         {"tiny drops cross sleep and chunk boundaries", tiny_drops_cross_sleep_and_chunk_boundaries},
         {"erasing support reactivates a dormant film", erasing_support_reactivates_a_dormant_film},
+        {"interest region union identity and reentry", interest_region_union_identity_and_reentry},
+        {"interest region mixed rows freeze flux", interest_region_mixed_rows_freeze_flux},
         {"region pause freezes cells and reentry resumes", region_pause_freezes_cells_and_reentry_resumes},
         {"fixed-seed edits masks and seams conserve", fixed_seed_edits_masks_and_seams_conserve},
         {"physical identity names Wave and substeps", physical_identity_names_wave_and_substeps},

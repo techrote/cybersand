@@ -6,6 +6,11 @@ const MODES := ["whole","visible","buffered","tiles"]
 const TITLES := ["Whole canvas","Visible","Visible + border","Buffered tiles"]
 const TILE := 64
 const PAD := 64
+# Signal Reach contains the full authored water body plus the dry banks.
+const SIGNAL := Rect2i(3136,0,1280,512)
+const LIMIT := 16
+var basin := false
+
 
 var mode := "whole"
 var margin := Vector2i(128,128)
@@ -53,6 +58,8 @@ func _can_limit(host: Control) -> bool:
 		and not host.has_method("persistent_operation_allowed")
 
 func reset() -> void:
+	basin = false
+
 	mode = "whole"
 	generation = -1
 	region = Rect2i()
@@ -69,6 +76,8 @@ func select(wb: Control, value: String, border: Vector2i) -> bool:
 	if value != "whole" and not _can_limit(host):
 		return wb.refuse("Limited simulation needs ordinary phased Workbench play outside Structures and persistent areas.")
 	mode = value
+	if value != "tiles": basin = false
+
 	margin = border
 	generation = int(host.latest_snapshot.physics_world_generation)
 	region = Rect2i()
@@ -102,26 +111,67 @@ func follow(host: Control) -> Rect2i:
 
 # Current and preceding accepted proxy envelopes conservatively include the
 # sweep. The normal sample validator and native collision rules still apply.
+# Each proxy keeps its own swept cover. Only remove enclosed rectangles.
+# Merging arbitrary overlapping rectangles could silently fill an L-shaped gap.
+static func independent(request: Rect2i, sample: Dictionary, prior: Dictionary, bounds: Rect2i) -> Array:
+	if bounds.size != Vector2i(8192,512): return []
+	var regions := [request,SIGNAL]
+	var sweeps := {}
+	for frame: Dictionary in [prior,sample]:
+		var states: PackedFloat64Array = frame.get("states",PackedFloat64Array())
+		var stride := CyberRigidBodyCoupling.GCR_INPUT_STRIDE
+		if states.size()%stride != 0 or (states.is_empty() and not frame.get("bodies",[]).is_empty()): return []
+		for offset: int in range(0,states.size(),stride):
+			var cover := _cover(states,offset,bounds)
+			if not cover.has_area() or not is_finite(states[offset]): return []
+			var proxy := states[offset]
+			sweeps[proxy] = cover.merge(sweeps[proxy]) if sweeps.has(proxy) else cover
+	for sweep: Rect2i in sweeps.values():
+		var needed := true
+		for rect: Rect2i in regions:
+			if rect.encloses(sweep):
+				needed = false
+				break
+		if needed:
+			for i: int in range(regions.size()-1,1,-1):
+				if sweep.encloses(regions[i]): regions.remove_at(i)
+			regions.append(sweep)
+	return regions if regions.size() <= LIMIT else []
+
+static func _cover(states: PackedFloat64Array, offset: int, bounds: Rect2i) -> Rect2i:
+	var center := Vector2(states[offset+1],states[offset+2])
+	var half := Vector2(states[offset+4],states[offset+5])*0.5
+	if not center.is_finite() or not half.is_finite() or half.x<=0 or half.y<=0 or center.abs().length()>100000 or half.length()>100000:
+		return Rect2i()
+	var radius := ceili(half.length())+PAD
+	var cover := Rect2i(Vector2i(center.floor()),Vector2i.ONE).grow(radius)
+	return grid_cover(cover,bounds) if cover.intersects(bounds) else Rect2i()
+
 static func include_actors(wanted: Rect2i, sample: Dictionary, bounds: Rect2i) -> Rect2i:
 	var states: PackedFloat64Array = sample.get("states",PackedFloat64Array())
 	var stride := CyberRigidBodyCoupling.GCR_INPUT_STRIDE
 	if states.size()%stride != 0 or (states.is_empty() and not sample.get("bodies",[]).is_empty()): return bounds
 	for offset: int in range(0,states.size(),stride):
-		var center := Vector2(states[offset+1],states[offset+2])
-		var half := Vector2(states[offset+4],states[offset+5])*0.5
-		if not center.is_finite() or not half.is_finite() or half.x<=0 or half.y<=0 or center.abs().length()>100000 or half.length()>100000:
-			return bounds
-		var radius := ceili(half.length())+PAD
-		var cover := Rect2i(Vector2i(center.floor()),Vector2i.ONE).grow(radius)
-		wanted = wanted.merge(grid_cover(cover,bounds)) if cover.intersects(bounds) else bounds
+		var cover := _cover(states,offset,bounds)
+		if not cover.has_area(): return bounds
+		wanted = wanted.merge(cover)
 	return wanted.intersection(bounds)
+
+func acknowledged(host: Control, row: Dictionary) -> bool:
+	if host.latest_snapshot == null or row.get("generation",-1) != host.latest_snapshot.physics_world_generation: return false
+	if mode != "whole" and row.generation != generation: return false
+	if row.get("requested",Rect2i()) != follow(host): return false
+	return basin == (row.get("independent",false) or row.get("fallback","")!="")
 
 func describe(wb: Control) -> String:
 	var row: Dictionary = wb.host.simulation_worker.workbench_scope_status()
 	var rect: Rect2i = row.get("region",Rect2i())
 	var label: String = TITLES[MODES.find(mode)]
-	if mode == "whole" and not rect.has_area(): label = "Whole canvas"
-	elif int(row.get("generation",-1)) != generation or row.get("requested",Rect2i()) != follow(wb.host): label += " · pending"
+	if not acknowledged(wb.host,row): label += " · pending"
+	elif mode == "whole" and not rect.has_area(): label = "Whole canvas"
+	elif row.get("fallback","") != "": label = "Whole · "+row.fallback
+	elif row.get("independent",false):
+		label = "Camera + basin · %s cells" % row.active_cells
 	elif rect.has_area():
 		label += " · %d×%d @ %d,%d" % [rect.size.x,rect.size.y,rect.position.x,rect.position.y]
 		if row.get("expanded",false): label += " incl. actors"

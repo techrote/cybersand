@@ -48,7 +48,7 @@ compact cells, activity metadata, and an optional per-chunk temperature array.
 |---|---|
 | Stored world | **Approved** concept: all persistent world content; no general sparse serializer exists |
 | Resident/loaded chunks | Native chunks currently allocated in World |
-| Interest region | Optional rectangle used to select phased scheduling cores |
+| Interest region | Optional rectangle or experimental union of aligned source rectangles |
 | Active blocks/chunks | Resident work whose activity metadata requests scheduling |
 | Rendered region | Camera-selected portion of a published finite texture |
 | Reserved capacity | Explicit storage/work/field/snapshot limits; not the stored world's dimensions |
@@ -116,7 +116,28 @@ and the separate Ridgeline content producer. The finite native canvas stays
 allocated. This changes no registered scientific fixture or kernel.
 
 
-**Current, phased native backend:** `gather_active_cores` includes a 64×64 core
+**Experimental desktop Wideworld.** The owner may supply up to 16 nonempty
+64-aligned rectangles to `World::set_simulation_regions`. The native limit is
+the nonnegative 8192 square, 128-cell chunks, 64-cell cores, activity blocks
+dividing 64, phased WaveFlow without pressure pockets or settled discovery.
+The Workbench adapter additionally confines the request to 8192 × 512.
+Validation precedes selection. Two bounded bitmaps retain selected and
+last-applied membership independently. Overlap counts once. A filled rectangle
+reduces to the old representation. Under a split mask `simulation_region()`
+and core ranges report only the envelope. Inspect `simulation_includes_cell`
+for coverage. Transitions compare membership even at equal outer bounds.
+Activity, WaveFlow strips, release and marine observers use actual coverage.
+Neighbour writes still have their ordinary reach. This is source filtering
+with retained cells, no catch-up and no independent physics clocks.
+
+The physical hash distinguishes holes. A physical state export refuses
+disjoint pending or applied coverage because CYPS represents rectangles.
+Switch to Whole and complete a tick before physical capture. Authored
+starts do not save transient area controls. GEN006 time debt applies to
+absent areas, never to this active World. See
+[Wideworld controls](../architecture/workbench-interoperability.md#signal-reach-independent-interest).
+
+**Current, single rectangle, phased native backend:** `gather_active_cores` includes a 64×64 core
 when it intersects `simulation_region_`. It scans the selected core, with the
 scheduler's declared write reach; exact per-cell clipping to the interest
 rectangle is not implemented. Leaving the region retains cell contents.
