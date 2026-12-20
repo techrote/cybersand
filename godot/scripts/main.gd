@@ -101,6 +101,9 @@ var _serviced_flight_callbacks: int = 0
 var _last_flight_sample_hold_usec: int = -1000000
 var _workbench_wait_sample: int = -1
 var _workbench_frame_error: String = ""
+# Only an acknowledged Workbench install advances the generation for physics,
+# material uploads and authoring. The render clock can lag that boundary.
+var _workbench_world_generation := -1
 var _workbench_collider_frame: int = -1
 var _workbench_native_rendezvous = WorkbenchNativeRendezvous.new()
 # Separate renderer selection is independently controlled by Godot's existing
@@ -983,6 +986,9 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 		apply_staged_water: bool = true, authoring_patch: Dictionary = {}, persistent_options: Dictionary = {},
 		pixelboat_checkpoint: Dictionary = {}, restore_accepted_water: bool = false) -> bool:
 	if shared_workbench == null: return false
+	if preserve_cells and not shared_workbench.adoption_hold.is_empty():
+		microscenario_error = shared_workbench.adoption_hold
+		return false
 	if persistent_options.is_empty() and has_method(&"persistent_operation_allowed"):
 		var refused: String = call(&"persistent_operation_allowed","replace_world",candidate)
 		if not refused.is_empty():
@@ -1490,6 +1496,8 @@ func _microscenario_installed(definition: Dictionary) -> void:
 	if shared_workbench != null and pending_microscenario_apply.has("workbench"):
 		_workbench_wait_sample = -1
 		_workbench_frame_error = ""
+		_workbench_world_generation = latest_snapshot.physics_world_generation
+		shared_workbench.adoption_hold = ""
 		var extent := Vector2i(definition.extent[0],definition.extent[1])
 		if world_extent != extent:
 			world_extent = extent
@@ -3138,7 +3146,8 @@ func _physics_process(_delta: float) -> void:
 		# belong to one immutable owner turn and the ordinary strict fence.
 		physics_snapshot = _pubpres_take_physics_snapshot("physics_callback") if _pubpres_trace_enabled \
 			else simulation_worker.take_latest_physics_snapshot()
-		if physics_snapshot == null or physics_snapshot.simulation_failed or physics_snapshot.rigid_body_epoch != _body_owner_epoch():
+		if physics_snapshot == null or physics_snapshot.simulation_failed or physics_snapshot.rigid_body_epoch != _body_owner_epoch() \
+				or not _matches_workbench_world(physics_snapshot):
 			_cadence_physics_hold("missing_failed_or_wrong_epoch",physics_snapshot)
 			return
 		if physical_actor_session._track_wait >= 0 and not physical_actor_session.accept_track_results(physics_snapshot.lab_context.get("track_cargo",{})):
@@ -3316,6 +3325,7 @@ func _advance_production_physics() -> void:
 
 func _complete_physics_callback(_delta: float, single_step: bool,
 		physics_snapshot: CyberSimulationSnapshot) -> void:
+	var requested_serial: int = shared_workbench.step_serial if single_step else -1
 	if paused or simulation_worker.has_failed():
 		physical_trial_input.armed = false
 	if simulation_worker.has_failed():
@@ -3361,6 +3371,7 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 				{"native_and_terrain_gate_passed":true, "manual_steps_before":rapier_bridge.manual_step_count(),
 				"pending_hard_chunks":rapier_bridge.pending_hard_surface_chunks()})
 		apply_latest_rigid_body_results(physics_snapshot)
+		if shared_workbench != null and not _workbench_frame_error.is_empty(): return
 		if _pubpres_trace_enabled and physical_actor_session != null and rapier_bridge is WorkbenchBridge:
 			var application: Dictionary = rapier_bridge.last_application
 			_pubpres_packet_observed("native_response_application", Time.get_ticks_usec(), physics_snapshot,
@@ -3384,13 +3395,21 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 			if not completed:
 				# A partly mutated turn cannot be retried; retain it for inspection.
 				_production_physics_fault = "physical_step_not_completed"
-				paused = true
-				microscenario_error = "Owned physics turn did not complete; replace the World to recover"
-				if physical_actor_session != null: physical_actor_session.set_suspended(true)
+				_hold_workbench_frame("Owned physics turn refused (%s). Restore start before playing." % _production_physics_fault)
 				return
 		if physical_actor_session != null:
 			var before_completed_tick: int = physical_actor_session.tick
 			physical_actor_session.complete_step()
+			if shared_workbench != null and physical_actor_session.tick != before_completed_tick + 1:
+				# A raw Rapier count alone cannot acknowledge the actor session.
+				# Preserve it for inspection, but submit no sample or native Step.
+				if owned_turn:
+					_production_physics_fault = "actor_step_not_completed"
+					production_physics_turn["accepted"] = false
+					production_physics_turn["phase"] = "quarantined"
+					production_physics_turn["reason"] = _production_physics_fault
+				_hold_workbench_frame("Actor turn refused (actor_step_not_completed). Restore start before playing.")
+				return
 			var cadence_step_completed_usec: int = Time.get_ticks_usec()
 			# A gate visited and left between two rendered frames must still
 			# count. This callback owns actual completed Rapier observations.
@@ -3411,9 +3430,20 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("transaction_exit", Time.get_ticks_usec(), physics_snapshot,
 			{"manual_steps_after":rapier_bridge.manual_step_count(), "next_requested_sample":_workbench_wait_sample})
-	if single_step and pending_microscenario_apply.is_empty() and worker_start_error == OK and (physical_actor_session == null or _physical_terrain_ready):
+	# Publication can quarantine this very turn. Never submit a native Step
+	# from the callback's stale single_step flag after retiring that request.
+	if single_step and _workbench_frame_error.is_empty() and shared_workbench.step_requested \
+			and shared_workbench.step_pending and shared_workbench.step_serial == requested_serial \
+			and pending_microscenario_apply.is_empty() and worker_start_error == OK and (physical_actor_session == null or _physical_terrain_ready):
 		shared_workbench.step_requested = false
-		tower_command({"step":true,"workbench_step_serial":shared_workbench.step_serial})
+		if not tower_command({"step":true,"workbench_step_serial":requested_serial}):
+			# The Rapier half (if present) has already run and cannot be retried.
+			if physical_actor_session != null:
+				_hold_workbench_frame("Native Step refused after actor advance. Restore start before playing.")
+			else:
+				shared_workbench.cancel_step()
+				shared_workbench.refuse("Native Step refused by the current owner.")
+			return
 		if physical_actor_session != null: physical_actor_session.set_suspended(true)
 
 func _hold_flight_callback(snapshot: CyberSimulationSnapshot) -> void:
@@ -4580,7 +4610,7 @@ func pack_rigid_body_states() -> PackedFloat32Array:
 
 func apply_latest_rigid_body_results(snapshot: CyberSimulationSnapshot = null) -> void:
 	if snapshot == null: snapshot = latest_snapshot
-	if snapshot == null or snapshot.simulation_failed or not rapier_bridge.is_initialized():
+	if snapshot == null or snapshot.simulation_failed or not rapier_bridge.is_initialized() or not _matches_workbench_world(snapshot):
 		return
 	if _actor_reset_receipt != 0 or not pending_microscenario_apply.is_empty():
 		return
@@ -4591,6 +4621,7 @@ func apply_latest_rigid_body_results(snapshot: CyberSimulationSnapshot = null) -
 			physical_actor_session.apply_workbench_results(snapshot.serial,snapshot.lab_context.get("workbench_gcr",{}))
 			if not physical_actor_session.accept_track_results(snapshot.lab_context.get("track_cargo",{})):
 				_fault_workbench_frame("Tracked material receipt refused.")
+				return
 
 			physical_actor_session.ingest_pixelflyers_payload(snapshot.lab_context.get("pixelflyers_payload",{}))
 			physical_actor_session.accept_equipment_feedback(snapshot.physical_usables)
@@ -4652,8 +4683,65 @@ func _reconcile_water_apply(snapshot: CyberSimulationSnapshot) -> void:
 	_activate_water_body_scenario(bool(recipe.body_enabled))
 	pending_water_apply.clear()
 
+func _matches_workbench_world(snapshot: CyberSimulationSnapshot) -> bool:
+	return shared_workbench == null or _workbench_world_generation < 0 or \
+		(snapshot.physics_world_generation == _workbench_world_generation and shared_workbench.adoption_hold.is_empty())
+
+
+func _matches_scenario_ack(context: Dictionary) -> bool:
+	return context.get("micro_active",false) \
+		and int(context.get("scenario_request_serial",0)) == int(pending_microscenario_apply.serial) \
+		and bool(context.get("scenario_request_applied",false)) \
+		and str(context.get("microscenario",{}).get("definition_hash","")) == str(pending_microscenario_apply.hash)
+
+
+# Check ownership before observing the publication serial. A stale envelope
+# with a higher serial must not starve the next genuine mailbox or mutate
+# latest_snapshot, visible textures, actor feedback, or recorder state.
+func _accept_workbench_publication(snapshot: CyberSimulationSnapshot, outcome: Dictionary, exact_generation: bool) -> bool:
+	var generation := snapshot.physics_world_generation
+	if _workbench_world_generation < 0 and not pending_microscenario_apply.has("workbench"): return true
+	if generation < _workbench_world_generation or generation < int(outcome.get("world_generation",-1)): return false
+	if generation == _workbench_world_generation:
+		if not snapshot.simulation_failed and snapshot.render_snapshot_serial > last_uploaded_render_snapshot_serial \
+				and snapshot.render_world_generation != generation: return false
+		return shared_workbench.adoption_hold.is_empty()
+	if pending_microscenario_apply.has("workbench"):
+		if exact_generation and _matches_scenario_ack(snapshot.lab_context):
+			# The consumer can still hold an exact first publication after the
+			# owner has already published its successor. Recheck on adoption
+			# only, without requiring the identical frame within a generation.
+			var newest: CyberSimulationSnapshot = simulation_worker.take_latest_snapshot(-1)
+			return newest != null and newest.physics_world_generation == generation and newest.serial >= snapshot.serial
+		if outcome.get("status","") == "pending": return false
+		# A replacement in preparation can still expose the bootstrap mailbox.
+		if _workbench_world_generation < 0 and not snapshot.lab_context.get("micro_active",false):
+			return shared_workbench.adoption_hold.is_empty()
+	elif not shared_workbench.adoption_hold.is_empty():
+		return false
+	# A competing native generation invalidates our retained document even if
+	# its render packet still lags. Confirm this with the actual mailbox, not
+	# object equality (status updates can replace the packet in this World).
+	var current: CyberSimulationSnapshot = simulation_worker.take_latest_snapshot(-1)
+	if current != null and current.physics_world_generation == generation and current.serial >= snapshot.serial:
+		_retire_unadoptable_committed_scenario("A newer World has no matching Workbench adoption receipt.")
+	return false
+
+
 func _consume_worker_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 	if snapshot == null or _consuming_worker_snapshot:
+		return
+	var adoption_outcome: Dictionary = {}
+	var exact_native_generation := false
+	if not pending_microscenario_apply.is_empty():
+		adoption_outcome = simulation_worker.live_scenario_outcome(int(pending_microscenario_apply.serial))
+		# Persistent staging retains its separately acknowledged, untracked protocol.
+		var persistent_adoption: bool = not str(pending_microscenario_apply.get("controlled_liquid_setup",{}).get("persistent_operation_id","")).is_empty()
+		exact_native_generation = (adoption_outcome.is_empty() and persistent_adoption) or \
+			(not adoption_outcome.is_empty() and adoption_outcome.status == "committed" and \
+			int(adoption_outcome.get("world_generation",-1)) == snapshot.physics_world_generation)
+	if shared_workbench != null and snapshot.serial > worker_publication_counter.last_serial \
+			and not _accept_workbench_publication(snapshot,adoption_outcome,exact_native_generation):
 		return
 	# The publication counter is the one serial-admission gate. It refuses
 	# duplicate/older immutable packets before any consumer mutation and records
@@ -4669,11 +4757,9 @@ func _consume_worker_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 			"native_tick":snapshot.tick_index,"worker_handoff_usec":snapshot.worker_handoff_usec})
 	_reconcile_actor_prototype_reset()
 	tower_context = snapshot.lab_context
-	if not pending_microscenario_apply.is_empty():
-		var pending_outcome: Dictionary = simulation_worker.live_scenario_outcome(int(pending_microscenario_apply.serial))
-		if not pending_outcome.is_empty() and pending_outcome.status == "committed" \
-				and snapshot.physics_world_generation > int(pending_outcome.get("world_generation",snapshot.physics_world_generation)):
-			_retire_unadoptable_committed_scenario("A newer World replaced the committed scenario before application adoption.")
+	if adoption_outcome.get("status","") == "committed" \
+			and snapshot.physics_world_generation > int(adoption_outcome.get("world_generation",snapshot.physics_world_generation)):
+		_retire_unadoptable_committed_scenario("A newer World replaced the committed scenario before application adoption.")
 	if shared_workbench != null and not str(tower_context.get("workbench_refusal","")).is_empty():
 		if not paused: cancel_playable_course_input()
 		paused = true
@@ -4682,12 +4768,6 @@ func _consume_worker_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 		and int(tower_context.get("liquid_solver_policy",{}).get("session_generation",0)) != _liquid_default_generation:
 		_liquid_default_active = false
 	if not pending_microscenario_apply.is_empty():
-		var adoption_outcome: Dictionary = simulation_worker.live_scenario_outcome(int(pending_microscenario_apply.serial))
-		# Persistent staging retains its separately acknowledged, untracked protocol.
-		var persistent_adoption: bool = not str(pending_microscenario_apply.get("controlled_liquid_setup",{}).get("persistent_operation_id","")).is_empty()
-		var exact_native_generation: bool = (adoption_outcome.is_empty() and persistent_adoption) or \
-			(not adoption_outcome.is_empty() and adoption_outcome.status == "committed" and \
-			int(adoption_outcome.get("world_generation",-1)) == snapshot.physics_world_generation)
 		if (exact_native_generation and pending_microscenario_apply.get("route","") == "native_default"
 			and int(tower_context.get("scenario_request_serial",0)) == int(pending_microscenario_apply.serial)
 			and tower_context.get("scenario_request_applied",false)
@@ -4710,10 +4790,7 @@ func _consume_worker_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 			if tower_context.get("microscenario",{}).get("failed",false):
 				microscenario_error = "Installed session apparatus failed: " + str(tower_context.microscenario.get("error","unavailable"))
 			_clear_pending_microscenario_receipt()
-		elif (exact_native_generation and tower_context.get("micro_active", false)
-			and int(tower_context.get("scenario_request_serial", 0)) == int(pending_microscenario_apply.serial)
-			and bool(tower_context.get("scenario_request_applied", false))
-			and str(tower_context.get("microscenario", {}).get("definition_hash", "")) == str(pending_microscenario_apply.hash)):
+		elif exact_native_generation and _matches_scenario_ack(tower_context):
 			var resume_play: bool = pending_microscenario_apply.get("workbench_resume",false)
 			_microscenario_installed(pending_microscenario_apply.definition)
 			if tower_context.get("microscenario", {}).get("failed", false):
@@ -6748,6 +6825,9 @@ func material_step_status() -> Dictionary:
 
 func consume_render_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 	# Shared production upload/ACK path, exercised by rendered qualification.
+	if shared_workbench != null and (not _matches_workbench_world(snapshot) \
+			or (_workbench_world_generation >= 0 and snapshot.render_world_generation != _workbench_world_generation)):
+		return
 	if snapshot.render_snapshot_serial > last_uploaded_render_snapshot_serial:
 		record_render_payload(snapshot)
 		var upload_started_usec: int = Time.get_ticks_usec()
@@ -6835,6 +6915,7 @@ func sync_hard_surface_colliders(snapshot: CyberSimulationSnapshot = null) -> vo
 	if snapshot == null: snapshot = latest_snapshot
 	if (
 		snapshot == null
+		or not _matches_workbench_world(snapshot)
 		or not rapier_bridge.is_initialized()
 		or snapshot.hard_surface_revision == last_hard_surface_revision
 	):
@@ -7041,8 +7122,12 @@ func _retire_unadoptable_committed_scenario(reason: String) -> void:
 	microscenario_error = reason
 	_close_pending_physical_candidate()
 	_clear_pending_microscenario_receipt()
-	if shared_workbench != null and physical_actor_session != null:
-		physical_actor_session.set_suspended(true)
+	if shared_workbench != null:
+		_material_deadline.cancel("owner_transition")
+		_material_steps.cancel("owner_transition")
+		shared_workbench.adoption_hold = reason + " Restore start or Load before continuing."
+		_hold_workbench_frame(shared_workbench.adoption_hold)
+		return
 	update_worker_frame_state()
 
 func _reconcile_live_scenario_outcome() -> void:
@@ -7384,14 +7469,18 @@ func _fault_workbench_frame(reason: String) -> void:
 	# A completed old sample cannot authorize more Rapier steps after a missing
 	# or refused replacement frame. Ordinary refused actions still admit their
 	# coherent frame and never enter this physical-owner fault path.
-	_workbench_frame_error = "Physical frame refused (%s). Reset the actor or Restore start before playing." % reason
+	_hold_workbench_frame("Physical frame refused (%s). Reset the actor or Restore start before playing." % reason)
+
+
+func _hold_workbench_frame(message: String) -> void:
+	_workbench_frame_error = message
 	_workbench_wait_sample = -1
 	paused = true
-	shared_workbench.step_requested = false
-	shared_workbench.step_pending = false
-	physical_actor_session.set_suspended(true)
-	microscenario_error = _workbench_frame_error
-	shared_workbench.refuse(_workbench_frame_error)
+	if physical_actor_session != null: physical_actor_session.set_suspended(true)
+	microscenario_error = message
+	if shared_workbench != null:
+		shared_workbench.cancel_step()
+		shared_workbench.refuse(message)
 	update_worker_frame_state()
 
 

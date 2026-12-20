@@ -430,10 +430,11 @@ func _refuse(reason: String) -> int:
 func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 	last_application = {"accepted":false, "refusal":"", "snapshot":snapshot_serial, "bodies":[]}
 	if OS.get_thread_caller_id() != OS.get_main_thread_id() or not _initialized or _session == 0: return _refuse("retired")
-	if not _track_sections.is_empty() and snapshot_serial > _last_snapshot:
-		_clear_track_observations()
 	if not _live_members(): return _refuse("retired_body")
 	if packet.get("epoch") != _epoch or packet.get("session") != _session or packet.get("response") != _response: return _refuse("owner_or_response")
+	if not _track_sections.is_empty() and snapshot_serial > _last_snapshot:
+		_clear_track_observations()
+
 	if not packet.get("valid",false):
 		if not _track_sections.is_empty() and packet.get("reason","") == "tracked_surface_unavailable":
 			return _refuse("tracked_surface_unavailable")
@@ -543,6 +544,14 @@ func apply_packet(snapshot_serial: int, packet: Dictionary) -> int:
 			"hydromechanics":row.get("hydromechanics",{}).duplicate(true),"flooding":row.get("flooding",{}).duplicate(true)})
 	# Validate the complete batch before mutating any RID. A stale peer does
 	# not spend another body's independently retained sample authority.
+	# Shared Structures has only one publication frontier. No peer may
+	# spend a wrench or accept a flood receipt on a refused shared turn.
+	if _shared_space:
+		for action: Dictionary in actions:
+			if action.has("refusal"):
+				last_application.bodies = actions
+				return _refuse("body %s: %s" % [action.id,action.refusal])
+
 	_last_snapshot = snapshot_serial
 	_last_results_applied = 0
 	var surfaces: Variant = packet.get("track_surfaces")

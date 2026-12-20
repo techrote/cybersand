@@ -27,9 +27,11 @@ class Case:
     marker: str = "WB_LIFETIME"
     script: str = ""
     args: tuple[str, ...] = ()
+    captures: tuple[str, ...] = ()
 
 
 MECHANICS = "CUMULATIVE_MECHANICAL_WORKBENCH"
+ADOPTION = "WORKBENCH_GENERATION_ADOPTION:"
 GOAL = "WORKBENCH_GOAL_RESULT"
 TRAVEL = "pixeltanks/test_travel_kit"
 AVIARY = "WB_AVIARY"
@@ -39,6 +41,15 @@ LOCKS = "WB_WIDEWORLD_LOCKS"
 # One clean profile per source case. A reader gets its own process and log
 # directory but needs the source profile and a successful write receipt.
 REOPEN = {"mixed-reopen": "mixed-document", "aviary-reopen": "aviary"}
+OWNERSHIP = {
+    "generation-adoption": Case(3, ADOPTION),
+    "step-recovery": Case(3, captures=("step-restored",)),
+    "step-recovery-owned": Case(3, script="test_workbench_step_recovery", args=("--rapier-production-owned",),
+                                captures=("step-refused", "step-restored")),
+    "mechanical-cancel": Case(3, captures=("cancel-step",)),
+    "mechanical-publication": Case(3, MECHANICS, captures=("publication-accepted", "publication-held",
+                                                          "publication-restored")),
+}
 CASES = {
     "session-lifetime": Case(3),
     "mixed-inlet": Case(3, "MIXED_INLET_RESULT"),
@@ -49,6 +60,7 @@ CASES = {
     "mechanical-wet": Case(3, "WB_MECHANICAL_WET"),
     "transfer-quay": Case(3),
     "quay-overload": Case(3, script="test_workbench_transfer_quay", args=("--overload",)),
+    **OWNERSHIP,
     "tracked-terrain": Case(4, "WORKBENCH_TRACKED_TERRAIN"),
     "track-course": Case(4),
     "track-fleet": Case(4, args=("--drive",)),
@@ -106,6 +118,7 @@ CASES = {
 }
 GROUPS = {
     "all": list(CASES),
+    "ownership": list(OWNERSHIP),
     "quick": ["session-lifetime", "tracked-terrain", "mixed-document", "ferry", "route-codec"],
     "saves": ["mixed-inlet", "tracked", "mixed-document", "mixed-reopen", "goal", "route-codec", "course-authoring",
               "aviary", "aviary-reopen"],
@@ -221,11 +234,34 @@ DIAGNOSTIC = re.compile(
     rb"|(?P<engine>ERROR:|Failed loading resource:)|(?P<fatal>FATAL:|Program crashed|Segmentation fault))", re.I)
 
 
-def parse_result(folder, marker, native, revision, name=""):
+def parse_generations(payload, trace):
+    match = re.fullmatch(rb"([1-9][0-9]{0,8}) checks, 0 failures", payload)
+    if not match or not trace:
+        raise ValueError("failed adoption or missing generation trace")
+    try:
+        row = json.loads(trace, object_pairs_hook=unique)
+    except (ValueError, RecursionError) as exc:
+        raise ValueError("invalid generation trace") from exc
+    # Each packet reports [snapshot serial, physics generation, render generation].
+    if not isinstance(row, dict) or type(row.get("installed")) is not int:
+        raise ValueError("missing installed generation")
+    generations = [row["installed"]]
+    for label in ("withheld", "competing"):
+        packet = row.get(label)
+        if not isinstance(packet, list) or len(packet) != 3 or any(type(n) is not int for n in packet):
+            raise ValueError("invalid generation packet")
+        if packet[1] <= generations[-1]:
+            raise ValueError("unordered physics generations")
+        generations.append(packet[1])
+    return {"checks": int(match[1]), "physics_generations": generations}
+
+
+def parse_result(folder, marker, native, revision, name="", graphical=False):
     # Leave raw process output on disk. Do not echo engine errors, render
     # arbitrary log content, or permit a last matching line to hide a failure.
     prefix = marker.encode() + b" "
     payload = None
+    trace = None
     for filename in ("session.log", "errors.log"):
         with (folder / filename).open("rb") as log:
             if os.fstat(log.fileno()).st_size > 64 * 1024 * 1024:
@@ -236,12 +272,18 @@ def parse_result(folder, marker, native, revision, name=""):
                 fault = DIAGNOSTIC.search(line)
                 if fault:
                     raise ValueError(f"{fault.lastgroup} diagnostic in {filename} line {number}")
+                if marker == ADOPTION and line.startswith(b"WORKBENCH_GENERATIONS "):
+                    if trace is not None or filename != "session.log" or payload is not None:
+                        raise ValueError("duplicate or misplaced generation trace")
+                    trace = line.removeprefix(b"WORKBENCH_GENERATIONS ").strip()
                 if line.startswith(prefix):
                     if payload is not None or filename != "session.log":
                         raise ValueError("duplicate or misplaced footer")
                     payload = line[len(prefix):].strip()
     if not payload:
         raise ValueError("missing result footer")
+    if marker == ADOPTION:
+        return parse_generations(payload, trace)
     if marker == "TRACK_CHECK":
         match = re.fullmatch(rb"([1-9][0-9]{0,8}) failures 0", payload)
         if not match:
@@ -274,6 +316,31 @@ def parse_result(folder, marker, native, revision, name=""):
     if marker in ("MIXED_INLET_RESULT", GOAL, "WB_MIX_PACING", AVIARY, LOCKS, TRACK_REFUSAL) and row.get("passed") is not True:
         raise ValueError("missing completion flag")
     result = {"checks": row["checks"]}
+    if name in ("step-recovery", "step-recovery-owned", "mechanical-cancel"):
+        labels = ["neutral before W", "powered", "confirmation", "still held", "released", "fresh press", "stepped"]
+        if name != "mechanical-cancel":
+            owned = name == "step-recovery-owned"
+            if row.get("owned") is not owned or row.get("headless") is not (not graphical):
+                raise ValueError("incorrect Step owner or display mode")
+            faults = (["integration", "actor"] if owned else []) + ["response", "publication", "dispatch"]
+            labels = ["original"] + [label for fault in faults for label in (fault, "restored after " + fault)]
+        receipts = row.get("receipts")
+        if (not isinstance(receipts, list) or not all(isinstance(item, dict) for item in receipts)
+                or [item.get("label") for item in receipts] != labels):
+            raise ValueError("missing or out-of-order ownership receipts")
+        result["stages"] = labels
+    if name == "mechanical-publication":
+        records = row.get("records")
+        if not isinstance(records, list) or len(records) != 1 or not isinstance(records[0], dict):
+            raise ValueError("missing publication hold")
+        for when in ("before", "after"):
+            point = records[0].get(when)
+            keys = ("raw", "published", "visible", "accepted", "ack")
+            if not isinstance(point, dict) or any(type(point.get(k)) is not int for k in keys):
+                raise ValueError("invalid publication counters")
+            result[when] = {k: point[k] for k in keys}
+        if result["after"] != {**result["before"], "raw": result["before"]["raw"] + 1}:
+            raise ValueError("refused turn did not preserve the accepted frontier")
     if marker == WIDEWORLD:
         if row.get("buffered") is not (name == "wideworld-tiles"):
             raise ValueError("incorrect Wideworld simulation area")
@@ -342,9 +409,18 @@ def execute(args, name, profile, binaries):
         row["script_sha256"] = digest(args.project / resource)
         env = environment(profile, folder, args.source_revision, name)
         row["exit_code"] = launch(command, args.project, folder, env, args.timeout)
-        row.update(parse_result(folder, case.marker, binaries["cybersand_native"]["sha256"], args.source_revision, name))
+        row.update(parse_result(folder, case.marker, binaries["cybersand_native"]["sha256"], args.source_revision,
+                                name, args.graphical))
         if row["exit_code"] != 0:
             raise ValueError("nonzero engine exit")
+        if args.graphical and case.captures:
+            row["captures"] = {}
+            for label in case.captures:
+                path = folder / (label + ".png")
+                with path.open("rb") as image:
+                    if image.read(8) != b"\x89PNG\r\n\x1a\n":
+                        raise ValueError("invalid capture " + path.name)
+                row["captures"][path.name] = digest(path)
         if libraries(args.project) != binaries:
             raise ValueError("library changed during suite")
         row["status"] = "passed"

@@ -93,6 +93,9 @@ var _roster := OptionButton.new()
 var _actor_action: String = ""
 var _liquid_action := false
 var _pending_request_serial := 0
+# A committed but unadopted World cannot be edited through the retained
+# document. Only fresh construction, never a retained patch, clears this.
+var adoption_hold := ""
 # Presentation receipt only: do not announce a loaded start until its existing
 # owner transaction acknowledges. Failure clears this alongside that request.
 var _authored_load_notice_serial := 0
@@ -687,6 +690,7 @@ func open_strata() -> void:
 
 
 func strata_play_edit_reason() -> String:
+	if not adoption_hold.is_empty(): return adoption_hold
 	return strata.play_edit_reason() if is_instance_valid(strata) else ""
 
 
@@ -1128,7 +1132,8 @@ func refuse(reason: String) -> bool:
 	message = "Refused · " + reason.trim_prefix("MicroScenario rejected; ")
 	return false
 
-func busy() -> bool:
+func busy(replacing: bool = false) -> bool:
+	if not replacing and not adoption_hold.is_empty(): return true
 	# A retained aircraft Apply already owns presentation intents and the
 	# temporary pause while it waits for the native acknowledgement.
 	if pixel_flight.pending.get("operation","") == "apply": return true
@@ -1178,9 +1183,21 @@ func persistent_restore_camera(camera: Dictionary) -> void:
 	host.current_view_size = Vector2i(clampi(int(size[0]),1,Setup.MAX_CANVAS_SIDE),clampi(int(size[1]),1,Setup.MAX_CANVAS_SIDE))
 	host.camera_origin = Vector2(origin[0],origin[1])
 
-func _editable() -> bool:
+# Held owners are idle, not busy. Let a fresh Restore or Load replace them,
+# but never feed their unaccepted motion back into edits or pilot changes.
+func _held_owner_reason() -> String:
+	if not adoption_hold.is_empty(): return adoption_hold
+	if not host.has_method("workbench_mechanical_active"): return ""
+	if not host._workbench_frame_error.is_empty(): return host._workbench_frame_error
+	if host.workbench_mechanical_active(): return host.workbench_mechanics.fault
+	return ""
+
+func _editable(replacing: bool = false) -> bool:
+	if not replacing:
+		var held := _held_owner_reason()
+		if not held.is_empty(): return refuse(held)
 	if _mechanical_owner_retired(): return refuse("Structures has retired this native World. Restore start before continuing.")
-	if busy() or applied.is_empty():
+	if busy(replacing) or applied.is_empty():
 		return refuse("Wait for the current owner transaction.")
 	return true
 
@@ -1345,6 +1362,9 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		apply_staged_water: bool = true, pose_overrides: Dictionary = {}, authoring_patch: Dictionary = {},
 		retain_layers: bool = false, checkpoint: Dictionary = {}, saved_bodies: Dictionary = {},
 		restore_accepted_water: bool = false) -> bool:
+	if preserve:
+		var held := _held_owner_reason()
+		if not held.is_empty(): return refuse(held)
 	if not authoring_patch.is_empty() and not host.simulation_worker.workbench_scope_whole():
 		return refuse("Select Whole canvas in Details before a retained authoring patch.")
 
@@ -1367,7 +1387,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 			generated_packet,material_baseline,apply_staged_water,pose_overrides,authoring_patch,retain_layers,
 			checkpoint,saved_bodies,restore_accepted_water])
 	if is_instance_valid(strata) and strata.authoring_busy(): return refuse("Finish or stop Strata native authoring before replacing its source.")
-	if busy(): return refuse("Wait for the current owner transaction.")
+	if busy(not preserve): return refuse("Wait for the current owner transaction.")
 	var observed: bool = host._owner_gameplay != null
 	var request_serial: int = host._microscenario_request_serial+1
 	var started_usec: int = Time.get_ticks_usec() if observed else 0
@@ -2235,7 +2255,7 @@ func import_pixelboats_predecessor() -> bool:
 func load_setup() -> bool:
 	if not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty():
 		return refuse("Wait for the current aircraft transaction before loading a snapshot.")
-	if not host.simulation_worker.has_failed() and not _editable(): return false
+	if not host.simulation_worker.has_failed() and not _editable(true): return false
 	var layered := StrataDocument.read_named(_name.text)
 	if layered.has("error"): return refuse(layered.error)
 	if layered.get("layered",false):
@@ -2343,6 +2363,7 @@ func cancel_stroke() -> void:
 	_stream.set_pressed_no_signal(false)
 
 func toggle_pause() -> bool:
+	if not adoption_hold.is_empty(): return refuse(adoption_hold)
 	if _mechanical_owner_retired(): return refuse("Structures has retired this native World. Restore start before continuing.")
 	if not _mechanical_can_advance(): return false
 	if applied.is_empty() or busy(): return refuse("Wait for the session.")
@@ -2426,6 +2447,13 @@ func native_step_completion_matches(snapshot: CyberSimulationSnapshot, state: Di
 		and snapshot.tick_index == completed_tick and int(state.get("tick",-1)) == completed_tick \
 		and int(snapshot.lab_context.get("workbench_step_serial",-1)) == step_serial
 
+func cancel_step() -> void:
+	# Release the busy latch for Restore start without acknowledging this
+	# serial. The next request always gets a fresh monotonic identity.
+	step_requested = false
+	step_pending = false
+	_native_step_admission.clear()
+
 func reconcile_step_completion() -> void:
 	if not step_pending:
 		_native_step_admission.clear()
@@ -2433,9 +2461,7 @@ func reconcile_step_completion() -> void:
 	if host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty() \
 		or (host.latest_snapshot != null and host.latest_snapshot.simulation_failed) \
 		or not str(host.tower_context.get("workbench_refusal","")).is_empty():
-		step_requested = false
-		step_pending = false
-		_native_step_admission.clear()
+		cancel_step()
 		refuse(host._workbench_frame_error if not host._workbench_frame_error.is_empty() else str(host.tower_context.get("workbench_refusal","World failed")))
 		return
 	var state: Dictionary = host.simulation_worker.paint_state()
@@ -2448,9 +2474,7 @@ func reconcile_step_completion() -> void:
 		if matches and (str(disposition.get("state",""))=="cancelled" \
 			or (str(disposition.get("state",""))=="completed" and state.get("generation") is int \
 				and int(state.generation)!=int(_native_step_admission.generation))):
-			step_requested = false
-			step_pending = false
-			_native_step_admission.clear()
+			cancel_step()
 			refuse("Native Step retired ("+str(disposition.get("reason","owner changed"))+").")
 			return
 	if int(host.tower_context.get("workbench_step_serial",-1)) == step_serial:
@@ -2460,6 +2484,9 @@ func reconcile_step_completion() -> void:
 		_native_step_admission.clear()
 
 func paint(pos: Vector2i, material: int) -> bool:
+	var held := _held_owner_reason()
+	if not held.is_empty(): return refuse(held)
+
 	if _mechanical_owner_retired(): return refuse("Structures has retired this native World. Restore start before editing.")
 	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active():
 		var admitted: Dictionary = host.workbench_mechanics.brush_admission(pos,int(applied.get("brush",0)))
@@ -2771,6 +2798,11 @@ func _world_input(event: InputEvent) -> void:
 	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active() \
 			and host.workbench_mechanics.world_input(event): return
 	if _camera_world_input(event): return
+	var held := _held_owner_reason()
+	if not held.is_empty():
+		refuse(held)
+		return
+
 	if _flight_view: return
 	if _mechanical_owner_retired():
 		refuse("Structures has retired this native World. Restore start before editing.")
@@ -2861,6 +2893,24 @@ func _request_material_option(id: int) -> void:
 	_refresh_material_options()
 
 
+func _refresh_held_owner(reason: String) -> void:
+	# The rig can be ahead of the last accepted World. In particular, a
+	# gauge refresh would mark boat landmarks visited from that rejected pose.
+	if pixelboats.persistence.busy():
+		pixelboats.persistence._fail("Live voyage capture requires a healthy owner. Restore start.")
+	elif not pixelboats.persistence.restoring.is_empty():
+		pixelboats.persistence.poll()
+	pixelboats.gauges.visible = false
+	_flight_status.visible = false
+	workspace_layout.update_activity(true,true)
+	_status.text = "HELD · " + reason
+	if not reason.contains("Restore start"): _status.text += ". Restore start before continuing."
+	if not message.is_empty() and not message.contains(reason): _status.text += " · " + message
+	_status.tooltip_text = _status.text
+	if _details.is_visible_in_tree():
+		_detail_label.text = _status.text + "\n" + _participation_report(host.latest_snapshot)
+	if _performance.visible: _refresh_performance(host.tower_context)
+
 func _process(_delta: float) -> void:
 	if host == null: return
 	pixel_flight.poll()
@@ -2900,6 +2950,13 @@ func _process(_delta: float) -> void:
 		_reload_rollback.clear()
 	if Time.get_ticks_msec()-_last_status_ms < 150: return
 	_last_status_ms = Time.get_ticks_msec()
+	if not host._workbench_frame_error.is_empty():
+		_refresh_held_owner(host._workbench_frame_error)
+		return
+	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active() \
+			and not host.workbench_mechanics.fault.is_empty():
+		_refresh_held_owner(host.workbench_mechanics.fault)
+		return
 	var cursor: Vector2i = host.world_cell_from_pointer_position(host.world_view.get_local_mouse_position(), true)
 	var context: Dictionary = host.tower_context
 	var source: Dictionary = context.get("workbench_source",{})

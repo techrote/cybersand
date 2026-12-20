@@ -6,12 +6,19 @@ func ready_actor() -> bool:
 	return not bench.step_pending and host.physical_actor_session._suspended and host.latest_snapshot != null \
 		and state.get("paused",false) and state.tick==host.latest_snapshot.tick_index
 
+func include_peer() -> bool:
+	return false
+
 func run() -> void:
 	root.size = Vector2i(1280,720)
 	var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
 	var start: Dictionary = Scenarios.create("authoring",bridge.default_liquid_policy())
 	start.actors.append(Setup.instance("pixeltank_scout",1,Vector2(88,425)))
 	start.next_id = 2
+	if include_peer():
+		start.actors.append(Setup.instance("pixeltank_scout",2,Vector2(288,425)))
+		start.next_id = 3
+
 	start.selected = 1
 	set_meta("cybersand_feature","shared_workbench")
 	set_meta(Main.PLAYABLE_RECOVERY_META,{"workbench":start,"workbench_water_options":{"workbench_worker_threads":1}})

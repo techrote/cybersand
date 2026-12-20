@@ -304,7 +304,7 @@ func process_owner() -> void:
 	# Playing turns pump before the single owned interval. Paused authoring
 	# still needs ordinary edit acknowledgements and immutable render output.
 	if host.paused and active(): _pump()
-	if _presentation_dirty: _refresh_presentation()
+	if _presentation_dirty and active(): _refresh_presentation()
 	elif _overlay != null: _overlay.queue_redraw()
 	if _panel != null and _panel.visible and Time.get_ticks_msec()-_last_status_msec >= 150:
 		_last_status_msec = Time.get_ticks_msec()
@@ -362,30 +362,28 @@ func physics_tick() -> void:
 		if last_interval.get("deferred",false): return
 		_hold("Mechanical interval held: " + str(last_interval.get("reason","unavailable")))
 		return
+	var sample: Dictionary = material._owner.shared_sample if _actors != null else {}
+	var published: Dictionary = host.simulation_worker.workbench_mechanical_publish(lease_id,bench.step_serial if single else 0,
+		sample,material._owner.shared_result if _actors!=null else {},
+		_accept_shared_response if _actors != null else Callable())
+	if not published.get("accepted",false):
+		# The solver did advance. It cannot be rewound, retried or credited
+		# to the player. Retain raw evidence separately from public progress.
+		last_interval = interval.duplicate()
+		last_interval["native_completed"] = true
+		last_interval["accepted"] = false
+		last_interval["reason"] = str(published.get("reason","unavailable"))
+		last_interval["held_actor_step"] = _actors.tick if _actors != null else -1
+		_hold("Completed interval publication held: " + last_interval.reason)
+		return
 	completed_intervals += int(last_interval.get("native_ticks_advanced",1))
 	completed_segments += int(last_interval.get("completed_segments",segment_count))
-	var sample: Dictionary = {}
 	if _actors != null:
-		sample = material._owner.shared_sample
 		host._workbench_completed_step = _actors.tick
 		host._workbench_completed_step_usec = Time.get_ticks_usec()
 		if host.workbench_actor_authority() == "physical_owner":
 			host._capture_workbench_actor_frame(host.latest_snapshot)
 		host._record_workbench_presentation_sample(sample)
-	var published: Dictionary = host.simulation_worker.workbench_mechanical_publish(lease_id,bench.step_serial if single else 0,
-		sample,material._owner.shared_result if _actors!=null else {})
-	if not published.get("accepted",false):
-		_hold("Completed interval publication held: " + str(published.get("reason","unavailable")))
-		return
-	if _actors != null:
-		_actors.apply_workbench_results(published.snapshot_serial,host.simulation_worker._workbench_result)
-		if not _actors.bridge.last_application.get("accepted",false):
-			_hold("Actor response refused " + str(_actors.bridge.last_application.get("refusal","")))
-			return
-		for response: Dictionary in _actors.bridge.last_application.bodies:
-			if not str(response.get("refusal","")).is_empty():
-				_hold("Actor "+str(response.id)+" response refused "+str(response.refusal))
-				return
 		if not sample.get("pixelflyers",[]).is_empty():
 			_actors.ingest_pixelflyers_payload(host.simulation_worker._pixelflyers_payloads.receipt())
 		if interval.has("unsupported_requests"):
@@ -395,12 +393,20 @@ func physics_tick() -> void:
 	if single: bench.step_requested = false
 	_presentation_dirty = true
 
+func _accept_shared_response(serial: int, packet: Dictionary) -> String:
+	if not active() or not is_instance_valid(_actors) or _actors != host.physical_actor_session:
+		return "Actor owner retired"
+	_actors.apply_workbench_results(serial,packet)
+	var receipt: Dictionary = _actors.bridge.last_application
+	if not receipt.get("accepted",false) or receipt.get("snapshot",-1) != serial:
+		return "Actor response refused " + str(receipt.get("refusal","unavailable"))
+	return ""
+
 func _hold(reason: String) -> void:
 	if is_instance_valid(_actors): _actors.set_suspended(true)
 	fault = reason
 	host.paused = true
-	bench.step_requested = false
-	bench.step_pending = false
+	bench.cancel_step()
 	bench.message = reason + ". Restore the authored start to replace this World."
 	host.update_worker_frame_state()
 	_refresh_controls()
@@ -561,7 +567,10 @@ func save_start() -> bool:
 func request_disable() -> void:
 	if not owns_world() and not host.workbench_mechanical_replacement_required(): return
 	if _replace_confirmation == null: _build_panel()
+	# Confirmation can be cancelled and resumed between physics callbacks.
+	bench._cancel()
 	host.paused = true
+	if is_instance_valid(_actors): _actors.set_suspended(true)
 	host.update_worker_frame_state()
 	_replace_confirmation.popup_centered(Vector2i(620,220))
 

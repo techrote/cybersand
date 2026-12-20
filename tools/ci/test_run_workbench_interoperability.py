@@ -57,7 +57,34 @@ class Interoperability(unittest.TestCase):
             report = {"checks": 12, "failures": [], "buffered": "--wideworld-buffered" in command}
         if marker == runner.LOCKS:
             report["passed"] = True
-        (folder / "session.log").write_bytes(f"{marker} {json.dumps(report)}\n".encode())
+        captures = []
+        if folder.name == "mechanical-publication":
+            point = {"raw": 2, "published": 2, "visible": 2, "accepted": 1, "ack": 2}
+            report.update(ok=True, native_sha256="test-native", records=[{"before": point, "after": {**point, "raw": 3}}])
+            captures = ["publication-accepted", "publication-held", "publication-restored"]
+        if folder.name == "mechanical-cancel":
+            labels = ["neutral before W", "powered", "confirmation", "still held", "released", "fresh press", "stepped"]
+            report["receipts"] = [{"label": label} for label in labels]
+            captures = ["cancel-step"]
+        if folder.name.startswith("step-recovery"):
+            owned = "--rapier-production-owned" in command
+            labels = ["original"]
+            if owned:
+                labels.extend(("integration", "restored after integration", "actor", "restored after actor"))
+                captures.append("step-refused")
+            labels.extend(("response", "restored after response", "publication", "restored after publication",
+                           "dispatch", "restored after dispatch"))
+            report.update(owned=owned, headless="--headless" in command,
+                          receipts=[{"label": label} for label in labels])
+            captures.append("step-restored")
+        if "--headless" not in command:
+            for label in captures:
+                (folder / f"{label}.png").write_bytes(b"\x89PNG\r\n\x1a\ntest header")
+        footer = f"{marker} {json.dumps(report)}\n".encode()
+        if marker == runner.ADOPTION:
+            footer = (b'WORKBENCH_GENERATIONS {"installed":1,"withheld":[6,2,2],"competing":[9,3,3]}\n'
+                      b'WORKBENCH_GENERATION_ADOPTION: 12 checks, 0 failures\n')
+        (folder / "session.log").write_bytes(footer)
         (folder / "errors.log").touch()
         return 1 if folder.name == "ferry" else 0
 
@@ -90,6 +117,71 @@ class Interoperability(unittest.TestCase):
             self.assertNotEqual(first[key], third[key])
         with self.assertRaises(SystemExit):
             self.invoke("--quick")
+
+    def test_ownership_has_distinct_profiles_and_rendered_evidence(self):
+        self.fixture("generation_adoption", "step_recovery", "mechanical_cancel", "mechanical_publication")
+        expected = ["generation-adoption", "step-recovery", "step-recovery-owned", "mechanical-cancel",
+                    "mechanical-publication"]
+        self.assertEqual(expected, runner.select(["ownership"]))
+        self.assertTrue(set(expected) <= set(runner.select(["phase3"])))
+        code, rows = self.invoke("--cases", "ownership", "--graphical")
+        self.assertEqual(0, code)
+        self.assertEqual(expected, list(rows))
+        self.assertEqual(len(expected), len({env["APPDATA"] for _, env in self.calls}))
+        self.assertEqual(self.calls[2][0], self.calls[1][0] + ["--", "--rapier-production-owned"])
+        self.assertEqual(self.calls[-1][0][-1], "res://tests/test_workbench_mechanical_publication.gd")
+        self.assertEqual(rows["generation-adoption"]["physics_generations"], [1, 2, 3])
+        self.assertNotIn("integration", rows["step-recovery"]["stages"])
+        self.assertIn("integration", rows["step-recovery-owned"]["stages"])
+        self.assertEqual({"step-refused.png", "step-restored.png"}, set(rows["step-recovery-owned"]["captures"]))
+        self.assertIn("cancel-step.png", rows["mechanical-cancel"]["captures"])
+        image = self.out / "mechanical-publication" / "publication-held.png"
+        self.assertEqual(runner.digest(image), rows["mechanical-publication"]["captures"][image.name])
+
+    def test_ownership_headless_needs_no_captures(self):
+        self.fixture("generation_adoption", "step_recovery", "mechanical_cancel", "mechanical_publication")
+        code, rows = self.invoke("--cases", "ownership")
+        self.assertEqual(0, code)
+        self.assertTrue(all("captures" not in row for row in rows.values()))
+
+    def test_ownership_rejects_missing_stages_wrong_owner_and_bad_capture(self):
+        self.fixture("step_recovery", "mechanical_cancel", "mechanical_publication")
+        stub = self.stub
+
+        def fault(command, project, folder, env, timeout):
+            code = stub(command, project, folder, env, timeout)
+            log = folder / "session.log"
+            if folder.name == "mechanical-cancel":
+                log.write_bytes(log.read_bytes().replace(b"fresh press", b"powered"))
+            if folder.name == "step-recovery-owned":
+                log.write_bytes(log.read_bytes().replace(b'"owned": true', b'"owned": false'))
+            if folder.name == "mechanical-publication":
+                (folder / "publication-held.png").write_bytes(b"")
+            return code
+
+        self.stub = fault
+        code, rows = self.invoke("--cases", "mechanical-cancel", "step-recovery-owned", "mechanical-publication",
+                                 "--graphical")
+        self.assertEqual(1, code)
+        self.assertIn("ownership receipts", rows["mechanical-cancel"]["reason"])
+        self.assertIn("Step owner", rows["step-recovery-owned"]["reason"])
+        self.assertIn("invalid capture", rows["mechanical-publication"]["reason"])
+
+    def test_adoption_requires_generation_trace_and_clean_footer(self):
+        trace = b'WORKBENCH_GENERATIONS {"installed":1,"withheld":[6,2,2],"competing":[9,3,3]}\n'
+        footer = b'WORKBENCH_GENERATION_ADOPTION: 12 checks, 0 failures\n'
+        for raw in (footer, trace, trace * 2 + footer, footer + trace, trace + footer.replace(b"0 failures", b"1 failures"),
+                    trace.replace(b"9,3,3", b"9,2,2") + footer):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                self.parse(raw, marker=runner.ADOPTION)
+
+    def test_publication_rejects_credit_for_a_held_step(self):
+        before = {"raw": 2, "published": 2, "visible": 2, "accepted": 1, "ack": 2}
+        receipt = {"checks": 4, "ok": True, "native_sha256": "abc", "failures": [],
+                   "records": [{"before": before, "after": {**before, "raw": 3, "ack": 3}}]}
+        with self.assertRaisesRegex(ValueError, "accepted frontier"):
+            self.parse(f"{runner.MECHANICS} {json.dumps(receipt)}".encode(), marker=runner.MECHANICS,
+                       name="mechanical-publication")
 
     def test_showcase_has_independent_profiles_and_no_reopen(self):
         self.fixture("wideworld", "wideworld_locks")
