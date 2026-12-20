@@ -10,6 +10,15 @@ related-documents: [../research/pixelflyers/post976-recovery-intake.md, cumulati
 
 # PixelFlyers post-976 owner operation
 
+## Shared maps and overlays — 20 December 2026
+
+For a mixed map use [ordinary placement](../architecture/workbench-interoperability.md#mixed-inlet-checkpoint--windows-20-december-2026).
+Boating and Flight views share the control shelf. Expand Controls to return
+to editing. In Flight & Wind Lab → Flight & atmosphere, change Sky, Clouds &
+plumes or Wind field independently. Turning off the visuals preserves physics.
+The sky starts on for dedicated flight environments and off for a generic map.
+
+
 **Pelican save compatibility.** The integrated Pelican uses maritime-v2.
 Keep the earlier evaluator alongside any experimental setups containing its older
 Pelican. The new evaluator refuses those setups with a definition-change message.

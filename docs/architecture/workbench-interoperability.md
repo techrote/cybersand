@@ -123,3 +123,103 @@ camera or piloting. Verify keyboard and pointer focus, switching, scrolling,
 resize, clipped controls, viewport space, and hidden-panel cost at realistic
 desktop and portable sizes. Apply these principles to each increment before
 the comprehensive pass.
+
+### Interaction references
+
+Take the ordinary [GlyphPoint Studio](https://techrote.github.io/glyphpoint-studio/)
+editor as the spatial reference. Keep frequently used tools in a narrow rail,
+put settings for the selected tool in one contextual row, and keep the material
+palette and layers within reach of the canvas. Coordinate rulers, zoom, cursor,
+active target and recovery state should be legible without opening a lab.
+Use the owner's GlyphPaint Home view as the grouping reference. Clipboard,
+selection transforms, brushes, shapes, outline, fill and two material choices
+belong together. Do not import the scientific example or give one domain's
+inspector permanent screen space. Access to the original full controls must
+survive collapsed, narrow and scaled layouts.
+
+## 10. Cohesive map authoring
+
+**Approved direction.** Workbench is both the map editor and the place to play.
+Start with a generated district or a blank canvas. Paint materials, build
+decorative depth, add actors and a playable objective, review an agent proposal,
+test the route, then return directly to the authored map. A player should be able
+to change a landing surface and retry without reconstructing the level by hand.
+
+**Current boundaries.** [STRATA](../systems/strata-workbench.md) borrows Play.
+Scripted, Effects and Background are decorative. Their clocks, edits and
+ownership differ from live collision. Preserve plane-specific history, limits,
+visibility and locks. Ordinary Play invalidates paused paint history.
+[Art batches](../systems/workbench-direct-art-batches.md) use bounded commands
+and revision checks. A general agent operation cannot assume a decorative
+target or bypass a Structures lease. Flatten captures material identities and
+loses information. Keep that operation explicit.
+
+**Planned workflow and acceptance.**
+
+1. Show one shared target across pointer, keyboard, stamps, module placements
+   and agent proposals. Expose active plane, lock, visibility, primary and
+   secondary material, brush bounds and whether an edit affects physics.
+   Offer preview, exact cell selection, copy, transform and transparent paste.
+   Identify edge conflicts before applying. Keep existing refusal rules.
+2. Review proposals at the same coordinates as the source. Compare original,
+   proposed, protected, changed and accepted cells with an optional inspector,
+   per-operation navigation and jump to region. Make skipped or overwritten
+   cells explicit. Allow stage or plan approval according to existing policy.
+   Stop at bounded command boundaries. Record accepted work after partial
+   completion, revoke stale proposals and keep secrets outside authored maps.
+3. Use the [ACAC layered study](https://github.com/techrote/ACAC/blob/d2e349dfa2a7578c75035c1666da221c75f8f2e4/research/trials/ACAC-017-024-layering-and-shared-mural.md)
+   for protected base and disjoint edit tests. Treat the [gallery](https://github.com/techrote/ACAC/blob/d2e349dfa2a7578c75035c1666da221c75f8f2e4/docs/GALLERY.md)
+   as design input. Do not infer live authority or overwrite permission from
+   offline compositing. Keep manual and approved agent actions in a coherent
+   undo sequence for each supported target.
+4. Follow the [ACAC three-canvas trials](https://github.com/techrote/ACAC/blob/06a2bf8b4bbb29c11a934b6e1afd907f7f97b49c/research/2026-12-20-three-canvas-masterpieces/README.md)
+   from named save to material comparison, spawn, settle, actual control,
+   goal and restore. Use a reversible test-play boundary within Workbench.
+   Restore the edit document, camera, layer, selection and undo state. Require
+   a reviewed difference before carrying simulation changes back into artwork.
+   Test interruption, safe refusal, fresh-process reopen and visible play
+   separately. Preserve the distinction between a playable path and a pretty map.
+
+## Mixed inlet checkpoint — Windows, 20 December 2026
+
+**Current on this candidate.** Start PixelBoats at the inlet. Open **Authoring
+tools**, then **Actors & sources**. Set X to 405 and Y to 120. In
+**Configuration…** choose Wisp and **Place at Workbench X/Y**. Use **Pilot
+inspected** and close the panel before driving. Press P and W. Return to the
+existing Inlet Runner through **Pilot**. To add further vehicles use Place.
+Selecting an absent model through Pilot can replace the inspected actor.
+
+The old behaviour reopened this mixed save with both compact views selected.
+Flight view captured paint input. In `shared_workbench.gd`, one activity
+view now owns the shelf. Restoring Controls exits the compact view.
+`pixelflyers/workbench_flight.gd` binds weather independently of choosing a
+dedicated flight start. Flight & Wind Lab → Flight & atmosphere has separate
+Sky, Clouds & plumes and Wind field toggles. These affect display only.
+
+**Windows evidence.** Base `246165d9958c00bedbee849c3a2736595bef8f7d` plus
+the four view scripts and the mixed regression. Godot 4.7 stable 5b4e0cb0f,
+Rapier2D 0.35.2, native SHA-256
+`da9ebcc6c89403a07cdf45cfb893c13473ec6658af5b84ba35afbe29809e5e14`,
+Rapier SHA-256
+`8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22`.
+Use a disposable profile and run from the checkout with a 150 second limit.
+
+```sh
+godot --headless --path godot --script res://tests/test_workbench_mixed_inlet.gd
+```
+
+The 768 × 512 stock inlet passed 46 checks including native Wave driver
+activity, two different bodies in the same Rapier space, pilot transfer with
+unchanged session and World generation, live painting, authored save/load,
+painting after reopen and independent overlay controls. Wisp rose from
+Y 120.57 to 106.44 over 32 physical steps. The 100-step boat segment reported
+101 native steps at 59.96 Hz. A display sample can straddle the native interval.
+The initial strict Dictionary comparison flagged aircraft integer fields parsed
+as floats. Full precision JSON comparison in the decoded document domain
+confirmed the values survived. This does not establish deck contact, sustained
+60 Hz, fresh-process recovery or visible quality.
+
+The headless full Workbench tests passed 280 boat checks (360 seconds allowed)
+and 277 flight checks (900 seconds allowed). The flight panel passed 79 and
+weather presentation passed 90 checks. No native implementation, dependency
+or storage schema changed in this checkpoint.

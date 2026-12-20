@@ -28,7 +28,10 @@ var _scripted_operation := false
 var _experiment_continuation := {}
 var weather: RefCounted
 var _weather_view: Control
+# Display choices do not mutate the atmosphere or the authored start.
+var sky_visible := false
 var weather_visible := true
+var wind_visible := false
 var damage_history: Array = []
 var _impact_damage_times := {}
 var _sky: ColorRect
@@ -116,11 +119,19 @@ func installed(preserve_view: bool = false, request_serial: int = 0) -> void:
 	var metadata: Dictionary = workbench.applied.get("pixelflyers_environment",{})
 	environment = Environments.build(str(metadata.id),Setup.extent_of(workbench.applied),int(metadata.seed)) if not metadata.is_empty() else {}
 	if is_instance_valid(_navigation): _navigation.hide()
-	if has_aircraft(workbench.applied):
-		DisplayServer.window_set_title("CyberSand · PixelFlyers · Draft/HOLD")
+	var aircraft := has_aircraft(workbench.applied)
+	var flight_start := aircraft and not environment.is_empty()
+	if not preserve_view:
+		sky_visible = flight_start
+		if not flight_start: workbench.set_flight_view(false)
+	elif not aircraft:
+		workbench.set_flight_view(false)
+	DisplayServer.window_set_title("CyberSand · PixelFlyers · Draft/HOLD" if flight_start else "CyberSand · Development workbench")
+	if aircraft:
 		_install_weather(preserve_view)
-		# A retained reconstruction keeps the owner\'s camera mode and framing.
-		if not preserve_view:
+		# An actor can join any map. Only a dedicated flight start requests
+		# its own camera and the view that consumes brush input.
+		if flight_start and not preserve_view:
 			if _prepared_camera_zoom>=0:
 				workbench._zoom = _prepared_camera_zoom
 				workbench._set_view(workbench.host.camera_origin,workbench.ZOOMS[_prepared_camera_zoom])
@@ -130,7 +141,6 @@ func installed(preserve_view: bool = false, request_serial: int = 0) -> void:
 			workbench.set_flight_view(true)
 		_prepared_camera_zoom = -1
 	elif not preserve_view:
-		workbench.set_flight_view(false)
 		weather = null
 		damage_history.clear()
 	elif weather!=null and workbench.host.physical_actor_session!=null:
@@ -182,9 +192,13 @@ func _present_weather() -> void:
 		workbench.host.get_node("Layout/World").add_child(_weather_view)
 		_weather_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		workbench.host.get_node("Layout/World").move_child(_weather_view,0)
-	_weather_view.visible = weather_visible
-	_present_sky()
-	if weather_visible:
+	_weather_view.visible = weather_visible or wind_visible
+	_weather_view.clouds_visible = weather_visible
+	_weather_view.particles_visible = weather_visible
+	_weather_view.vectors_visible = wind_visible
+	if sky_visible: _present_sky()
+	elif is_instance_valid(_sky): _sky.hide()
+	if _weather_view.visible:
 		_weather_view.present(weather,Rect2(workbench.host.camera_origin,Vector2(workbench.host.current_view_size)),workbench.host.view_content_rect())
 
 func _present_sky() -> void:

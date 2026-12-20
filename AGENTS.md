@@ -20,6 +20,10 @@ first prototype through every playable delivery, including creative showcases.
   explicit way to switch, hide or disable each view or optional feature.
   No category may take over editing, input, the camera or the UI simply
   because an actor is present. Test focus, gesture isolation and layout recovery.
+- Workbench is the map authoring interface. Keep STRATA layers, materials,
+  actors, art batches and agent tools coherent. Surface the edit target,
+  protected areas and partial results. Never silently flatten, overwrite
+  authored work, grant an agent broader access or treat a preview as applied.
 - Preserve existing work on placement, control handoff, edits and refusal.
   Make replacement explicit. Verify authored save and reopen at the supported
   boundary. Keep a clear distinction between authored starts and live state.

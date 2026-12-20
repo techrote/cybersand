@@ -71,8 +71,6 @@ var _last_native_tick := -1
 var _steps_per_second := 0.0
 var _metrics_identity := -1
 var _pilot_view := false
-var _hidden_authoring_rows: Array[Dictionary] = []
-var _workspace_layout_restore: Dictionary = {}
 var _view_button: Button
 var _water_button: Button
 var _solver_restart: ConfirmationDialog
@@ -759,28 +757,10 @@ func open_lab() -> void:
 	laboratory.open()
 
 func set_pilot_view(enabled: bool) -> void:
-	if wb == null or enabled == _pilot_view: return
-	wb._cancel()
+	if is_instance_valid(wb): wb.set_boating_view(enabled)
+
+func show_pilot_view(enabled: bool) -> void:
 	_pilot_view = enabled
-	if enabled:
-		var layout: Variant = wb.get("workspace_layout")
-		if is_instance_valid(layout) and layout.has_method("set_collapsed"):
-			_workspace_layout_restore = {"layout":layout,"collapsed":bool(layout.collapsed)}
-			layout.set_collapsed(true)
-		else:
-			for node: Node in wb.get_children():
-				if node == strip or not node is Control or node.name == "WorkbenchQuickActions": continue
-				if node is HFlowContainer or node == wb.paint_editor or node == wb._details_scroll:
-					_hidden_authoring_rows.append({"node":node,"visible":node.visible})
-					node.hide()
-	else:
-		if not _workspace_layout_restore.is_empty():
-			var layout: Variant = _workspace_layout_restore.layout
-			if is_instance_valid(layout): layout.set_collapsed(bool(_workspace_layout_restore.collapsed))
-			_workspace_layout_restore.clear()
-		for row: Dictionary in _hidden_authoring_rows:
-			if is_instance_valid(row.node): row.node.visible = row.visible
-		_hidden_authoring_rows.clear()
 	if is_instance_valid(_view_button): _view_button.text = "Authoring tools" if enabled else "Boating view"
 
 func selected_rig() -> Variant:

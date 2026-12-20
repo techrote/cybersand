@@ -3,7 +3,12 @@ extends VBoxContainer
 const FlightWorkbench = preload("res://scripts/pixelflyers/workbench_flight.gd")
 var pixel_flight = FlightWorkbench.new()
 var _flight_status := Label.new()
-var _flight_view := false
+# One shelf, one optional compact view. Only Flight captures painting.
+enum ActivityView { EDIT, BOAT, FLIGHT }
+var _activity_view := ActivityView.EDIT
+var _shelf_was_collapsed := false
+var _flight_view: bool:
+	get: return _activity_view == ActivityView.FLIGHT
 var _flight_lab_button: Button
 var _flight_view_button: Button
 var _flight_reset_button: Button
@@ -720,15 +725,32 @@ func commit_actor_placement(source: Dictionary, proposed: Dictionary) -> bool:
 
 
 func set_flight_view(enabled: bool) -> void:
-	if enabled==_flight_view: return
 	if enabled and not pixel_flight.has_aircraft(applied): return
+	if enabled or _flight_view:
+		_set_activity_view(ActivityView.FLIGHT if enabled else ActivityView.EDIT)
+
+
+func set_boating_view(enabled: bool) -> void:
+	if enabled or _activity_view == ActivityView.BOAT:
+		_set_activity_view(ActivityView.BOAT if enabled else ActivityView.EDIT)
+
+
+func _set_activity_view(next: ActivityView) -> void:
+	if next == _activity_view or not is_instance_valid(workspace_layout): return
 	_cancel()
-	_flight_view = enabled
-	# Keep the current persistent quick actions, including Water Lab and all
-	# solver access. Only the existing control shelf is collapsed for flight.
-	if workspace_layout != null: workspace_layout.set_collapsed(enabled)
+	if _activity_view == ActivityView.EDIT:
+		_shelf_was_collapsed = workspace_layout.collapsed
+	_activity_view = next
+	# Switching directly between categories must not overwrite the original
+	# shelf state. Explicitly expanding Controls always returns to editing.
+	if next != ActivityView.EDIT:
+		workspace_layout.set_collapsed(true)
+	elif workspace_layout.collapsed:
+		workspace_layout.set_collapsed(_shelf_was_collapsed)
 	if is_instance_valid(_flight_view_button):
-		_flight_view_button.text = "Workbench view" if enabled else "Flight view"
+		_flight_view_button.text = "Workbench view" if _flight_view else "Flight view"
+	pixelboats.show_pilot_view(next == ActivityView.BOAT)
+
 
 func _compact_model_ids() -> Array[String]:
 	# Keep the ordinary paint toolbar compact. The expandable composition panel
@@ -2665,9 +2687,8 @@ func _process(_delta: float) -> void:
 	if host == null: return
 	pixel_flight.poll()
 	# Restoring the ordinary shelf also restores canvas editing.
-	if _flight_view and workspace_layout != null and not workspace_layout.collapsed:
-		_flight_view = false
-		_flight_view_button.text = "Flight view"
+	if _activity_view != ActivityView.EDIT and workspace_layout != null and not workspace_layout.collapsed:
+		_set_activity_view(ActivityView.EDIT)
 	if _material_options_pending_sequence > 0 or not _material_options_startup_checked: _refresh_material_options()
 	if actor_interaction != null: actor_interaction.poll()
 	if _ambient_overlay_id > 0 and is_instance_valid(_ambient_overlay):
