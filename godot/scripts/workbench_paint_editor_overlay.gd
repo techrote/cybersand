@@ -22,6 +22,7 @@ var _line_bounds_only: bool = false
 var _clipboard: Dictionary = {}
 var _clipboard_spans: Array[Dictionary] = []
 var _clipboard_bounds_only: bool = false
+var _clipboard_skip_empty := false
 var _stroke_seen: int = 0
 var _stroke_radius: int = -1
 var _stroke_first := Vector2i(-1, -1)
@@ -83,6 +84,8 @@ func _draw() -> void:
 			_reset_stroke()
 		return
 	var tool: String = editor.tool_name()
+	# A right drag submits an eraser stroke even when Paste is selected.
+	if tool == "Paste" and editor.dragging and editor.drag_erase: tool = "Brush"
 	var erasing: bool = tool == "Eraser" or editor.drag_erase
 	var tint: Color = ERASE if erasing else PREVIEW
 	var edge: Color = Color(1.0, 0.6, 0.5, 0.95) if erasing else EDGE
@@ -319,13 +322,14 @@ func _draw_procedural(tool: String,to: Vector2i,radius: int,edge: Color) -> void
 	_note(to,"%d cells" % int(_procedural_plan.count))
 
 
-func _draw_paste(cursor: Vector2i, clipboard: Dictionary) -> void:
+func _cache_paste(clipboard: Dictionary, skip_empty: bool) -> bool:
 	var stamp_size: Vector2i = clipboard.get("size", Vector2i.ZERO)
 	var materials: PackedInt32Array = clipboard.get("materials", PackedInt32Array())
-	if stamp_size.x <= 0 or stamp_size.y <= 0 or materials.size() != stamp_size.x * stamp_size.y:
-		return
-	if not is_same(_clipboard, clipboard):
+	if stamp_size.x <= 0 or stamp_size.y <= 0 or materials.size() != stamp_size.x * stamp_size.y or materials.size() > Shapes.MAX_CELLS:
+		return false
+	if not is_same(_clipboard, clipboard) or _clipboard_skip_empty != skip_empty:
 		_clipboard = clipboard
+		_clipboard_skip_empty = skip_empty
 		_clipboard_spans.clear()
 		_clipboard_bounds_only = false
 		for y: int in range(stamp_size.y):
@@ -336,6 +340,7 @@ func _draw_paste(cursor: Vector2i, clipboard: Dictionary) -> void:
 				x += 1
 				while x < stamp_size.x and materials[y * stamp_size.x + x] == material_id:
 					x += 1
+				if skip_empty and material_id == 0: continue
 				if _clipboard_spans.size() >= MAX_MATERIAL_SPANS:
 					_clipboard_bounds_only = true
 					break
@@ -343,8 +348,15 @@ func _draw_paste(cursor: Vector2i, clipboard: Dictionary) -> void:
 			if _clipboard_bounds_only:
 				_clipboard_spans.clear()
 				break
+	return true
+
+
+func _draw_paste(cursor: Vector2i, clipboard: Dictionary) -> void:
+	if not _cache_paste(clipboard, editor._transparent_paste.button_pressed): return
+	var stamp_size: Vector2i = clipboard.size
 	var valid: bool = cursor.x + stamp_size.x <= _extent.x and cursor.y + stamp_size.y <= _extent.y
-	var edge: Color = EDGE if valid else Color(1.0, 0.35, 0.3, 0.95)
+	var blank := _clipboard_skip_empty and not _clipboard_bounds_only and _clipboard_spans.is_empty()
+	var edge: Color = EDGE if valid and not blank else Color(1.0, 0.35, 0.3, 0.95)
 	if not _clipboard_bounds_only:
 		for span: Dictionary in _clipboard_spans:
 			var region: Rect2i = span.region
@@ -353,8 +365,12 @@ func _draw_paste(cursor: Vector2i, clipboard: Dictionary) -> void:
 	_draw_region(Rect2i(cursor, stamp_size), Color.TRANSPARENT, edge)
 	if not valid:
 		_note(cursor, "paste exceeds world")
+	elif blank:
+		_note(cursor, "only Empty · nothing to paste")
 	elif _clipboard_bounds_only:
-		_note(cursor, "bounds preview")
+		_note(cursor, "bounds only · skip Empty" if _clipboard_skip_empty else "bounds preview")
+	elif _clipboard_skip_empty:
+		_note(cursor, "skip Empty")
 
 
 func _material_tint(material_id: int) -> Color:

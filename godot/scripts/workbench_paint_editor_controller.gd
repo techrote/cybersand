@@ -42,6 +42,7 @@ var _stamp_slots: Array[Dictionary] = [{},{},{},{}]
 var _stamp_slot: int = 0
 var _copy := Button.new()
 var _paste := Button.new()
+var _transparent_paste := CheckBox.new()
 var _undo_button := Button.new()
 var _redo_button := Button.new()
 var _cancel_button := Button.new()
@@ -104,7 +105,7 @@ func mount(workbench: Control) -> void:
 func _mount_creative_options() -> void:
 	var button := Button.new()
 	button.text="Creative…"
-	button.tooltip_text="Secondary material, seed, pattern scale, curve bend, gallery and reusable stamp slots"
+	button.tooltip_text="Secondary material, seed, pattern scale, curve bend, gallery, stamp slots and transparent paste"
 	button.focus_mode=Control.FOCUS_NONE
 	add_child(button)
 	_creative_popup=PopupPanel.new()
@@ -143,6 +144,12 @@ func _mount_creative_options() -> void:
 		select_gallery(_gallery_select.selected)
 		_creative_popup.hide())
 	panel.add_child(gallery_button)
+	_transparent_paste.text = "Transparent paste · skip Empty on Play"
+	_transparent_paste.tooltip_text = "Ordinary Play Paste only. Keep destination material under copied Empty cells. Transforms, Repeat Stamp and decorative STRATA layers still include Empty."
+	_transparent_paste.toggled.connect(func(enabled: bool) -> void:
+		cancel_preview()
+		_paste.tooltip_text = "Ctrl+V · Play skips Empty. Decorative layers include Empty." if enabled else "Ctrl+V · drag a multi-material stamp; Empty is included")
+	panel.add_child(_transparent_paste)
 	var slots := OptionButton.new()
 	for index: int in range(4): slots.add_item("Stamp %d" % (index+1))
 	slots.item_selected.connect(func(index: int)->void: _stamp_slot=index)
@@ -726,7 +733,9 @@ func paste_at(point: Vector2i) -> bool:
 		clipboard.clear()
 		_say("The source World changed. Copy a new selection.")
 		return false
-	return _begin_plan({"tool":"Paste","cursor":point,"clipboard":clipboard.duplicate(true)},"Paste")
+	var skip_empty := _transparent_paste.button_pressed
+	return _begin_plan({"tool":"Paste","cursor":point,"clipboard":clipboard.duplicate(true),
+		"skip_empty":skip_empty},"Transparent paste" if skip_empty else "Paste")
 
 func commit_cells(cells: PackedInt32Array, label: String = "Paint", completion_token: int = 0) -> bool:
 	# An optional value token lets a caller distinguish its own completion,
@@ -848,6 +857,9 @@ func _plan(job: Dictionary) -> Dictionary:
 		"Paste":
 			var clip: Dictionary = job.clipboard
 			var clip_size: Vector2i = clip.size
+			if clip_size.x <= 0 or clip_size.y <= 0 or clip_size.x > dimensions.x or clip_size.y > dimensions.y \
+					or clip.materials.size() != clip_size.x * clip_size.y or clip.materials.size() > MAX_CELLS:
+				return {"accepted":false,"error":"Paste requires a complete copied rectangle within the 262144-cell limit."}
 			var source := PackedInt32Array()
 			source.resize(clip.materials.size()*2)
 			for i: int in clip.materials.size():
@@ -855,11 +867,19 @@ func _plan(job: Dictionary) -> Dictionary:
 				source[i*2+1] = i/clip_size.x
 			shape = Shapes.stamp_materials(source,clip.materials,Vector2i.ZERO,job.cursor,dimensions,MAX_CELLS)
 			if not shape.accepted: return shape
+			# Validate the entire original footprint before omitting Empty. The
+			# resulting single packet is shared by native admission and history.
+			var skip_empty := bool(job.get("skip_empty",false))
+			var written := 0
 			cells.resize(clip.materials.size()*3)
 			for i: int in clip.materials.size():
-				cells[i*3] = shape.cells[i*2]
-				cells[i*3+1] = shape.cells[i*2+1]
-				cells[i*3+2] = clip.materials[i]
+				if skip_empty and shape.materials[i] == 0: continue
+				cells[written] = shape.cells[i*2]
+				cells[written+1] = shape.cells[i*2+1]
+				cells[written+2] = shape.materials[i]
+				written += 3
+			if written == 0: return {"accepted":false,"error":"Only Empty was copied. Transparent paste has nothing to place."}
+			cells.resize(written)
 		"Fill":
 			shape = Shapes.fill_connected(job.seed,job.region.position,job.region.size,
 				job.materials,dimensions,MAX_CELLS)

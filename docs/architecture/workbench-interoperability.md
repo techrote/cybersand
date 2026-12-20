@@ -334,3 +334,19 @@ updates through the normal status poll. The test checks restored offsets, a
 150 percent text setting, actual canvas clicks, locked and hidden layers,
 input isolation and preference round trip. Headless maintenance regressions
 passed 139 command, 79 input, 71 layout and 203 professional UI checks.
+
+## Transparent Play paste — Windows, 20 December 2026
+
+**Current candidate.** Select and Copy. Under Creative… enable Transparent
+paste · skip Empty on Play. Paste now leaves the destination under copied
+Empty cells intact. Disable the option to paste Empty again. The preview
+skips the same cells. The entire source footprint must fit, even if the
+clipped portion would contain only Empty. An all-Empty transparent stamp
+is refused. Right drag remains an eraser. Flip, repeat, other transforms and
+STRATA decorative layers preserve their existing treatment of Empty.
+
+**Evidence.** On the Studio checkpoint plus the PAINT change, the
+Windows headless test `test_paint_transparent_paste.gd` passed 47 checks.
+A four by two stamp over Metal verified both paths by reading native cells,
+including Undo and Redo. The test compares preview spans and checks the
+unchanged Flip H path. It does not score the visual quality of the preview.
