@@ -29,6 +29,8 @@ const DIRECTORY := "user://workbench"
 const BYTE_LIMIT := 1024 * 1024
 const DEFAULT_OPTIONS := {"budget":20.0,"mass_multiplier":1.0,"inertia_multiplier":1.0,
 	"thrust_multiplier":1.0,"torque_multiplier":1.0,"boost_multiplier":2.0}
+# Optional authored Play rectangle [x,y,width,height]. Never stores pilot progress.
+const FINISH_REGION := "finish_region"
 const ROOT_KEYS := ["version","extent","actors","next_id","selected","edits","response","liquid_policy",
 	"normalize","rule_radius","source","material","brush","fire"]
 
@@ -601,8 +603,14 @@ static func _stamp_material(value: Variant) -> bool:
 		_extra_stamp_materials[id] = bool(receipt.get("ok",false))
 	return bool(_extra_stamp_materials[id])
 
+static func valid_finish_region(region: Variant, size: Vector2i) -> bool:
+	return region is Array and region.size() == 4 \
+		and _integer(region[0],0,size.x-1) and _integer(region[1],0,size.y-1) \
+		and _integer(region[2],1,size.x-int(region[0])) and _integer(region[3],1,size.y-int(region[1]))
+
 static func validate(value: Variant, check_starting_paint: bool = true) -> String:
 	if not value is Dictionary or not _keys(value,ROOT_KEYS + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) \
+			+ ([FINISH_REGION] if value.has(FINISH_REGION) else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
 			+ ([Pixelboats.KEY] if value.has(Pixelboats.KEY) else []) \
 			+ (["ambient_authoring"] if value.has("ambient_authoring") else []) + (["pixelflyers_environment"] if value.has("pixelflyers_environment") else []) \
@@ -618,6 +626,8 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 		return "The authored canvas exceeds the 8,388,608-cell construction budget."
 	var size := extent_of(value)
 	if not CanvasLimits.valid(size): return CanvasLimits.error(size)
+	if value.has(FINISH_REGION) and not valid_finish_region(value[FINISH_REGION],size):
+		return "Finish region must be a non-empty rectangle of whole cells inside the canvas."
 	if value.has("pixelflyers_weather"):
 		var weather_error := preload("res://scripts/pixelflyers/atmosphere_runtime.gd").validate_snapshot(value.pixelflyers_weather)
 		if not weather_error.is_empty(): return "Invalid shared weather: "+weather_error
@@ -918,6 +928,8 @@ static func read_path(path: String) -> Dictionary:
 		setup_data[key] = int(setup_data[key])
 	for key: String in ["extent","source","liquid_policy"]:
 		setup_data[key] = Array(PackedInt32Array(setup_data[key]))
+	if setup_data.has(FINISH_REGION):
+		setup_data[FINISH_REGION] = Array(PackedInt32Array(setup_data[FINISH_REGION]))
 	for i: int in setup_data.edits.size():
 		setup_data.edits[i] = Array(PackedInt32Array(setup_data.edits[i]))
 	for a: Dictionary in setup_data.actors:

@@ -283,3 +283,24 @@ With these inspector changes and the Windows runtime above, headless
 net changes and invalidation. The original collaboration workspace passed
 114 checks during development. These checks use local proposals. They do
 not establish live provider operation or agent writes to decorative planes.
+
+## Finish region — Windows, 20 December 2026
+
+**Current candidate.** Pause. On Play choose PAINT Select and drag a rectangle.
+Search **Finish region** in Ctrl+K to set, remove, retry or hide it. Pilot in
+from outside. Only consecutive completed physical steps with the same owner,
+body, epoch, pilot and valid pose qualify. A leap entirely over a narrow target
+can miss. Progress is per run. The marker has no input or collision authority.
+This is one objective, without a scripting language or automatic World effects.
+
+Authoring adds an optional `finish_region` to Setup v2 with whole-cell
+`[x,y,width,height]` within the World. Other documents omit it. Older strict
+readers will refuse a start containing it. Remove the region before exporting
+to those builds. The ordinary document retains the rectangle without a score.
+
+**Evidence.** Windows headless using the runtime identified above and the goal
+changes with the developing Studio controls, `test_workbench_goal.gd` passed
+66 checks. Wisp armed at Y 120.57 and entered [340,40,128,79] at step 25.
+Paused placement and dragging with Grab, including release inside the region,
+earned no finish. Pilot handoff reset progress. The save after winning reopened
+as the same authored document. Mixed inlet passed 46 controls.

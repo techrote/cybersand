@@ -139,6 +139,7 @@ var _last_status_ms := -1000
 var _runtime_label := ""
 var _processor_label := ""
 var workspace_layout: Node
+var goal: Control
 # WCX/BW-001 experimental Water spray controls (separate owner script).
 var water_lab := preload("res://scripts/workbench_water_lab.gd").new()
 var water_spray := preload("res://scripts/workbench_water_spray_panel.gd").new()
@@ -522,6 +523,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	actions = preload("res://scripts/workbench_actions.gd").new()
 	add_child(actions)
 	actions.mount(self)
+	goal = preload("res://scripts/workbench_goal.gd").new()
+	goal.mount(self)
 	actions.register_action("tools.pixelflyers","Flight & Wind Lab","Select aircraft, weather and environments; inspect the running flight.",pixel_flight.open)
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
 	if recovery.is_empty() and get_tree().get_meta("pixelflyers_requested",false):
@@ -1204,6 +1207,7 @@ func _poll_flatten() -> void:
 
 func record_pixelboat_experiment_step(snapshot: CyberSimulationSnapshot) -> void:
 	pixelboats.laboratory.record_completed_step(snapshot)
+	if is_instance_valid(goal): goal.completed_step()
 
 func _exit_tree() -> void:
 	pixelboats.shutdown()
