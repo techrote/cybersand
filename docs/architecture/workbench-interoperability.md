@@ -192,8 +192,8 @@ input differs from Hand back, which restores the acknowledged prior controller
 including stopped decisions. Explicit controller edits replace that return
 target. Switching away during a timed boating experiment ends its schedule
 and freezes its graph. Use Clear measurement history or run a new experiment
-to resume logging. While piloting Wisp, inspect that aircraft before B or G.
-These keys cannot leak into the unrelated Burst and Drain tools.
+to resume logging. While playing as Wisp, inspect it before B or G. They cannot leak into Burst
+or Drain during flight. Paused editing retains the original shortcuts.
 
 For two excavators use `-- --mixed-yard=buckets --pilot-by-instance`. Play,
 let the machines land, then tap H and G on #7. Once braced, briefly hold
@@ -1509,3 +1509,50 @@ stayed at 464.00. D held across handoff could not command #2. A new
 press drove #2 to 484.03. After removing #2, row 3 selected #4.
 See Phase4-Pilots20/checked. This is a limited pilot selector experiment.
 It does not establish general actor composition or rendered ergonomics.
+
+### Phase 4 Windows player • 21 December 2026
+
+**Current local desktop scope.** Branch `codex/phase4-pilots20` at
+`e76729b199cb220f1a38381a5414fc3c4f1ea87e`, archive
+`Phase4-e76729b199cb.zip` SHA-256
+`703caf215a68812299d8957eb484ee3598b01e220b09c41210b18da98d44bda9`.
+The previous player remains separate. All 4,242 files matched the archive,
+including 2,009 Godot source inputs. The 585 native inputs still match
+the private build used in Phase 3. Same Windows 11, Ryzen 5 5600X, TITAN RTX,
+Godot 4.7 Compatibility, six-worker capacity, Rapier2D 0.35.2 and hashes
+as above. No production runtime publication or Web result.
+
+Phase4-Pilots20/Completion contains the binding, Replay, rendered and
+extras folders and Review.html. On the extracted project run the
+interoperability runner with `--graphical --timeout 360 --cases phase3
+phase4 mixed-yard mixed-document mixed-reopen structure-authoring ferry
+relay relay-miss pace` using the exact source above. All 40 passed
+(1,871 checks). Composition, its fresh reader and topology separately
+passed 207, 17 and 19 graphical checks (600 s paired, 240 s topology).
+The paired save used the same profile in independent processes. All 12
+virtual machines drove and braked in both configurations. The new
+capacity case admitted 16 sections and refused 17 before replacement.
+
+The rendered pilot test switched #4 then #2. The former advanced from
+598.00 to 603.21 while #2 held 464.00. #2 reached 484.03 after rearming.
+Removing either peer preserved Observer when appropriate. Bucket exchange
+returned 32 Sand cells and the measured bucket mass went from 0.90 to 1.70
+and back. Final readback matched the initial 3,024. An earlier experiment
+test found two stray UI samples after switching away mid-Pump. Freezing the
+history on transfer stopped them. Development also caught two test parse
+errors. The final test runs through the shared tool harness.
+
+C–F reran the pace group with By instance on, off, off, on. The 240-step
+drive windows all admitted 240 commands. Both lists covered 150.036 cells
+in ordinary play and 118.988 with shared Structures. Native and actor
+drive rates were 59.95–59.96 Hz ordinary and 59.49–60.13 Hz shared.
+Draw rates were 59.95–59.96 and 50.07–59.17 FPS respectively. The first
+full suite's shared drive drew 40.70 FPS. B stock failed with no focus,
+zero commands and zero displacement. Its receipt is excluded from C–F.
+No universal rendering target is claimed.
+
+Separate hands-on work at 1600 × 900 confirmed #2 → #4 → Observer, the
+independent inspection ring and the paused state. The Scouts rolled
+together after Wisp landed. Short key taps alone did not verify powered
+travel. The Observer caption clips and the boat strip still advertises
+boat inputs to a tank pilot. These are UI follow-ups.
