@@ -1,0 +1,476 @@
+extends RefCounted
+
+## Playbook illustrations · cut-paper travel posters on a 168 × 64 pixel grid.
+## These are motifs for choosing a map. They never inspect a World or imply
+## a live view, completed objective or real-time vehicle position.
+const SIZE := Vector2(168,64)
+const INK := Color("10162c")
+const HULL := Color("233150")
+const STEEL := Color("566485")
+const GLASS := Color("447ba3")
+const AZURE := Color("296ab1")
+const GULF := Color("175389")
+const FOAM := Color("86eadd")
+const ICE := Color("e0ffff")
+const MILK := Color("fff3cd")
+const CITRUS := Color("ffd164")
+const BRONZE := Color("b45441")
+const RUST := Color("763641")
+const PEACH := Color("ff9860")
+const CORAL := Color("fa6563")
+const PINK := Color("f68caf")
+const IRIS := Color("9363af")
+const DUSK := Color("504f91")
+const PLUM := Color("352944")
+const TIDE := Color("286b79")
+
+# Palette is read from zenith to horizon. Lower silhouette is the far shore.
+const SKIES := {
+	"lockflight":[DUSK,IRIS,PINK,PEACH,CITRUS,STEEL],
+	"spillway":[TIDE,GLASS,FOAM,ICE,FOAM,GLASS],
+	"copperlight":[HULL,DUSK,IRIS,PINK,PEACH,PLUM],
+	"skyletter":[INK,HULL,DUSK,IRIS,PINK,HULL],
+	"dispatch":[INK,PLUM,DUSK,IRIS,CORAL,PLUM],
+	"airmail":[HULL,GLASS,FOAM,ICE,MILK,GLASS],
+	"lifeline":[INK,HULL,STEEL,GLASS,FOAM,HULL],
+	"recovery":[DUSK,IRIS,CORAL,PEACH,MILK,RUST],
+	"tideworks":[HULL,GLASS,AZURE,FOAM,ICE,TIDE],
+	"buckets":[PLUM,RUST,BRONZE,PEACH,CITRUS,RUST],
+	"twins":[DUSK,GLASS,FOAM,MILK,CITRUS,STEEL],
+	"quay":[PLUM,DUSK,IRIS,PEACH,FOAM,DUSK],
+	"deck":[INK,HULL,GULF,TIDE,FOAM,HULL],
+	"relay":[HULL,DUSK,IRIS,CORAL,PEACH,DUSK],
+	"ferry":[GULF,GLASS,FOAM,MILK,PEACH,GLASS],
+	"atlas":[PLUM,BRONZE,PEACH,CITRUS,MILK,RUST]
+}
+
+
+static func draw(canvas: Control, id: String) -> void:
+	var unit := minf(canvas.size.x/SIZE.x,canvas.size.y/SIZE.y)
+	if unit <= 0.0: return
+	canvas.draw_rect(Rect2(Vector2.ZERO,canvas.size),INK)
+	canvas.draw_set_transform(((canvas.size-SIZE*unit)*0.5).round(),0.0,Vector2.ONE*unit)
+	match id:
+		"meridian","wideworld":
+			_panorama(canvas,id=="meridian")
+		_:
+			if SKIES.has(id):
+				_sky(canvas,SKIES[id],id)
+				match id:
+					"lockflight","spillway": _lock(canvas,id=="lockflight")
+					"copperlight","skyletter": _copper(canvas,id=="skyletter")
+					"lifeline","recovery": _salvage(canvas,id=="lifeline")
+					"buckets","atlas": _works(canvas,id=="buckets")
+					"twins","quay": _quay(canvas,id=="twins")
+					_: _harbour(canvas,id)
+	canvas.draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+
+
+static func _r(c: Control, x: int, y: int, w: int, h: int, ink: Color) -> void:
+	if w > 0 and h > 0: c.draw_rect(Rect2(x,y,w,h),ink)
+
+
+static func _line(c: Control, x: int, y: int, u: int, v: int, ink: Color, weight: int = 1) -> void:
+	var steps := maxi(1,mini(absi(x-u),absi(y-v)))
+	var a := x
+	var b := y
+	for i: int in range(1,steps+1):
+		var d := roundi(lerpf(x,u,float(i)/steps))
+		var e := roundi(lerpf(y,v,float(i)/steps))
+		_r(c,mini(a,d),mini(b,e),absi(a-d)+weight,absi(b-e)+weight,ink)
+		a = d
+		b = e
+
+
+static func _sun(c: Control, x: int, y: int, radius: int, ink: Color) -> void:
+	for dy: int in range(-radius,radius+1):
+		var w := roundi(sqrt(radius*radius-dy*dy))
+		_r(c,x-w,y+dy,2*w+1,1,ink)
+
+
+static func _star(c: Control, x: int, y: int, ink: Color) -> void:
+	_r(c,x-1,y,3,1,ink)
+	_r(c,x,y-2,1,5,ink)
+
+
+static func _sky(c: Control, pal: Array, id: String) -> void:
+	_r(c,0,0,168,15,pal[0])
+	for i: int in 4:
+		var y := 15+8*i
+		_r(c,0,y,168,8,pal[i+1])
+		for j: int in 3:
+			_r(c,6+j*51+i*3,y-1,17+4*i,1,pal[i+1])
+	if id in ["dispatch","deck","skyletter","copperlight","lockflight","lifeline"]:
+		for i: int in 24:
+			_r(c,3+(i*43)%163,2+(i*13)%21,1,1,MILK)
+		_star(c,51,8,ICE)
+		_star(c,146,13,ICE)
+	else:
+		_sun(c,123,21,10,MILK)
+		_r(c,100,25,26,1,pal[2])
+		_r(c,111,28,37,1,pal[3])
+	for x: int in range(0,168,7):
+		var h := 3+roundi(3*sin(x*0.13))+x%4
+		_r(c,x,47-h,7,h,pal[5])
+	_r(c,0,47,168,17,GULF)
+	_r(c,0,47,168,2,FOAM)
+	_r(c,0,49,168,5,AZURE)
+	for i: int in 19:
+		var x := (i*43)%154
+		_r(c,x,49+i*3%14,4+i%10,1,GLASS if i%3 != 0 else FOAM)
+
+
+static func _pier(c: Control, x: int, y: int, w: int) -> void:
+	_r(c,x,y,w,4,INK)
+	_r(c,x,y,w,1,MILK)
+	for i: int in range(x+3,x+w-4,12):
+		_r(c,i,y+4,4,60-y,INK)
+		_r(c,i,y+5,1,10,STEEL)
+		_r(c,i,y+2,4,1,PEACH)
+
+
+static func _scout(c: Control, x: int, y: int, paint: Color = CITRUS) -> void:
+	# x is the cab centre, y the top of the surface under the tracks.
+	_r(c,x-12,y-6,24,4,INK)
+	_r(c,x-10,y-2,20,2,INK)
+	for i: int in range(-9,10,4):
+		_r(c,x+i,y-4,2,2,STEEL)
+	_r(c,x-11,y-9,23,3,paint)
+	_r(c,x-6,y-13,10,4,INK)
+	_r(c,x-6,y-13,10,1,MILK)
+	_r(c,x-1,y-12,4,3,FOAM)
+	_r(c,x-8,y-12,2,4,paint)
+	_r(c,x-11,y-15,1,6,INK)
+	_r(c,x+8,y-8,4,1,MILK)
+	_r(c,x-11,y-7,6,1,BRONZE)
+
+
+static func _wisp(c: Control, x: int, y: int, flying: bool) -> void:
+	# Centre cockpit, paired nacelles and the vertical thrust of Wisp.
+	for side: int in [-1,1]:
+		var foot := x+side*8
+		_r(c,foot-2,y-10,5,8,HULL)
+		_r(c,foot-2,y-10,5,2,FOAM)
+		_r(c,foot-2,y-3,5,1,PEACH)
+		_r(c,foot-1,y-2,3,2,INK)
+		if flying:
+			_r(c,foot-1,y,3,5,FOAM)
+			_r(c,foot,y,1,8,ICE)
+	_r(c,x-7,y-7,15,3,INK)
+	_r(c,x-5,y-11,11,8,FOAM)
+	_r(c,x-3,y-13,7,2,ICE)
+	_r(c,x-3,y-11,7,5,HULL)
+	_r(c,x,y-10,3,3,GLASS)
+	_r(c,x-3,y-4,7,2,STEEL)
+	_r(c,x-1,y-4,3,1,MILK)
+
+
+static func _platform(c: Control, x: int) -> void:
+	_r(c,x-23,43,46,6,INK)
+	_r(c,x-20,49,40,3,HULL)
+	_r(c,x-23,43,46,1,MILK)
+	_r(c,x-24,45,48,1,PEACH)
+	for i: int in range(-18,21,6): _r(c,x+i,47,3,1,GLASS)
+	_r(c,x+16,40,4,3,INK)
+	_r(c,x+16,39,4,1,CORAL)
+	_r(c,x-27,52,18,1,FOAM)
+	_r(c,x+15,51,12,1,ICE)
+
+
+static func _lock(c: Control, flight: bool) -> void:
+	var drop := 36 if flight else 61
+	# Supported tank, split timber leaves and the fan below the opening.
+	_r(c,0,6,drop+32,4,INK)
+	_r(c,0,6,drop+32,1,CITRUS)
+	for x: int in [5,drop+27]:
+		_r(c,x,8,5,56,HULL)
+		_r(c,x,9,1,41,STEEL)
+		_line(c,x+1,16,x+8 if x == 5 else x-6,10,INK,2)
+		_r(c,x-2,30,9,2,INK)
+		_r(c,x,10,4,1,BRONZE)
+	_r(c,11,15,drop+14,11,AZURE)
+	_r(c,11,15,drop+14,2,ICE)
+	_r(c,16,18,drop-6,1,FOAM)
+	_r(c,drop-7,23,14,30,AZURE)
+	_r(c,drop-4,24,7,31,FOAM)
+	_r(c,drop,29,1,19,ICE)
+	_r(c,drop-6,34,2,9,FOAM)
+	for side: int in [-1,1]:
+		var x := 10 if side < 0 else drop+24
+		_r(c,x,13,3,16,RUST)
+		_r(c,x,13,1,14,PEACH)
+		_line(c,x,26,drop+side*9,28,BRONZE,3)
+		_line(c,x,26,drop+side*9,28,PEACH)
+		_line(c,drop+side*9,29,drop+side*4,38,RUST,2)
+		_line(c,drop,51,drop+side*11,45,FOAM,2)
+		_r(c,drop+side*14,42,2,2,ICE)
+	_r(c,drop-16,52,34,2,ICE)
+	_r(c,drop-13,55,18,1,FOAM)
+	var foot := drop+35
+	for i: int in 7:
+		_r(c,foot+i*4,55-i*2,5,9+i*2,HULL)
+		_r(c,foot+i*4,55-i*2,5,1,MILK)
+	_r(c,foot+26,43,20,21,HULL)
+	_r(c,foot+26,43,20,1,MILK)
+	_scout(c,foot+29,43)
+	if flight:
+		_platform(c,141)
+		_wisp(c,141,43,false)
+		_sun(c,125,17,8,MILK)
+		_r(c,119,21,22,1,PINK)
+	else:
+		_r(c,0,53,drop-20,11,HULL)
+		_r(c,1,50,drop-21,3,Color("badd61"))
+		_r(c,16,43,1,3,Color("badd61"))
+
+
+static func _copper(c: Control, air: bool) -> void:
+	var sun := 53 if air else 110
+	_line(c,sun-28,22,sun+27,11,PEACH)
+	_sun(c,sun,18,13,CITRUS)
+	_sun(c,sun,17,11,MILK)
+	_r(c,sun-16,23,24,1,PEACH)
+	_sun(c,sun+6,13,2,DUSK)
+	_line(c,sun-28,23,sun-3,22,BRONZE)
+	_line(c,sun-3,22,sun+27,11,BRONZE)
+	_line(c,sun-28,22,sun-3,21,MILK)
+	_line(c,sun-3,21,sun+27,10,MILK)
+	for x: int in [12,81,154]:
+		_r(c,x-1,9,3,23,PLUM)
+		_r(c,x,5,1,6,INK)
+		_r(c,x,5,1,1,CITRUS)
+		_r(c,x-4,12,9,2,INK)
+		_r(c,x-3,14,6,1,MILK)
+		_r(c,x-6,24,13,5,HULL)
+		_r(c,x-10,29,22,3,INK)
+		_r(c,x-6,32,13,3,PLUM)
+		_r(c,x,35,1,4,PEACH)
+		for j: int in range(-5,7,3): _r(c,x+j,26,1,1,CITRUS)
+	for i: int in [12,81]:
+		_line(c,i,10,i+18,29,HULL)
+		_line(c,i+18,29,i+36,34,HULL)
+		_line(c,i+36,34,i+53,29,HULL)
+		_line(c,i+53,29,i+69,10,HULL)
+	if air:
+		_platform(c,116)
+		_wisp(c,116,24,true)
+	else:
+		_pier(c,0,44,58)
+		_scout(c,38,44)
+		_platform(c,86)
+
+
+static func _salvage(c: Control, storm: bool) -> void:
+	_r(c,0,43,42,21,HULL)
+	_r(c,8,38,26,5,INK)
+	for i: int in 6: _r(c,13,14+i*4,15,4,MILK if i%2 != 0 else CORAL)
+	_r(c,9,13,23,3,INK)
+	_r(c,14,7,13,6,CITRUS)
+	_r(c,18,8,6,4,ICE)
+	_r(c,12,5,17,2,INK)
+	_r(c,17,3,7,2,INK)
+	if storm:
+		for i: int in 8:
+			_r(c,28+i*9,10-i,9,2*i+1,STEEL)
+		_line(c,124,4,113,18,ICE,2)
+		_line(c,113,18,124,17,ICE,2)
+		_line(c,124,17,111,31,ICE,2)
+		for x: int in range(41,161,13): _line(c,x,25+x%7,x-3,31+x%7,FOAM)
+	# Slack between the red skiff and the capstan.
+	_line(c,77,44,96,48,INK)
+	_line(c,96,48,114,39,INK)
+	_r(c,49,43,28,6,RUST)
+	_r(c,47,42,32,2,CORAL)
+	_r(c,52,46,23,1,MILK)
+	_r(c,53,40,4,4,INK)
+	_r(c,110,41,42,8,INK)
+	_r(c,108,41,47,2,CITRUS)
+	_r(c,119,35,20,6,PEACH)
+	_r(c,123,29,14,6,MILK)
+	_r(c,121,28,18,2,INK)
+	_r(c,125,31,10,3,HULL)
+	_r(c,114,31,4,10,INK)
+	_r(c,114,31,4,2,CORAL)
+	for i: int in 3:
+		_r(c,113+i*11,44,4,4,STEEL)
+		_r(c,114+i*11,45,2,2,INK)
+	_r(c,100,51,29,1,FOAM)
+	_r(c,146,48,13,2,ICE)
+
+
+static func _works(c: Control, pair: bool) -> void:
+	for i: int in 5:
+		_r(c,i*7,26+i*4,7,23-i*4,BRONZE)
+		_r(c,162-i*6,29+i*3,6,20-i*3,BRONZE)
+	_r(c,0,49,85,15,HULL)
+	_r(c,0,49,85,2,PEACH)
+	if pair:
+		_r(c,83,49,85,15,HULL)
+		_r(c,83,49,85,2,PEACH)
+		for i: int in 7:
+			_r(c,54+4*i,49-2*i,60-8*i,3+2*i,CITRUS)
+			_r(c,55+4*i,49-2*i,15,1,MILK)
+		for side: int in [-1,1]:
+			var x := 84-side*51
+			_scout(c,x,49,CITRUS if side>0 else FOAM)
+			_line(c,x,37,x+15*side,14,INK,4)
+			_line(c,x,37,x+15*side,14,PEACH,2)
+			_line(c,x+15*side,14,x+30*side,29,HULL,4)
+			_r(c,x+30*side-4,28,10,6,INK)
+			_r(c,x+30*side-2,33,6,2,STEEL)
+	else:
+		_scout(c,39,49)
+		_r(c,26,33,9,7,HULL)
+		_line(c,37,37,85,8,INK,5)
+		_line(c,37,37,85,8,CITRUS,2)
+		_line(c,85,10,76,29,INK)
+		_r(c,76,27,3,4,HULL)
+		_r(c,72,31,11,14,RUST)
+		_r(c,73,31,7,14,CORAL)
+		for y: int in [32,40]: _r(c,72,y,11,2,MILK)
+		_r(c,107,41,42,8,HULL)
+		_r(c,104,41,49,2,MILK)
+		_r(c,126,36,12,5,GLASS)
+		_r(c,126,36,12,1,ICE)
+
+
+static func _quay(c: Control, twins: bool) -> void:
+	_pier(c,54,43,114)
+	_r(c,10,41,34,8,HULL)
+	_r(c,8,41,39,2,MILK)
+	_r(c,20,36,10,5,GLASS)
+	_r(c,20,36,10,1,ICE)
+	_scout(c,85,43)
+	if twins:
+		_scout(c,123,43,FOAM)
+		_wisp(c,55,20,true)
+		for x: int in [76,82,114,120]:
+			_r(c,x,48,1,7,CITRUS)
+	else:
+		_wisp(c,130,25,true)
+		_r(c,77,16,16,8,BRONZE)
+		_r(c,77,16,16,2,PEACH)
+		_r(c,79,16,2,8,CITRUS)
+		_r(c,89,16,2,8,CITRUS)
+		_r(c,76,12,1,7,MILK)
+		_r(c,94,8,1,9,MILK)
+		_r(c,80,5,1,7,MILK)
+
+
+static func _harbour(c: Control, id: String) -> void:
+	var air := id in ["deck","airmail"]
+	var night := id=="dispatch"
+	if id=="tideworks" or night:
+		# Gantries, rail and the open shape of a second berth.
+		for x: int in [13,152]:
+			_r(c,x,11,4,32,INK)
+			_r(c,x-9,10,21,4,HULL)
+			_r(c,x-7,10,16,1,PEACH)
+			_line(c,x+2,21,x+11,12,INK)
+			_line(c,x+2,21,x-8,12,INK)
+			_r(c,x-1,6,6,3,MILK)
+			_r(c,x-1,5,6,1,CORAL)
+		if night:
+			_sun(c,98,15,8,MILK)
+			_sun(c,102,13,8,INK)
+			_r(c,27,16,34,10,HULL)
+			for i: int in 6: _r(c,29+i*5,18,3,4,CITRUS)
+		else:
+			_platform(c,124)
+			_wisp(c,124,43,false)
+	if air:
+		if id=="deck":
+			_sun(c,73,21,15,DUSK)
+			_sun(c,73,21,13,HULL)
+			_star(c,43,20,FOAM)
+			_star(c,134,9,MILK)
+		else:
+			for i: int in 3:
+				_r(c,9+8*i,16+i*4,38-5*i,1,MILK)
+		_platform(c,77)
+		_wisp(c,82,25,true)
+		for side: int in [-1,1]:
+			_r(c,77+side*24,38,2,4,CITRUS)
+			_r(c,77+side*24,37,2,1,MILK)
+		return
+	_pier(c,0,43,54)
+	if id in ["ferry","relay"]:
+		_pier(c,137,43,31)
+		_r(c,8,23,4,20,HULL)
+		_r(c,23,23,3,20,HULL)
+		_r(c,7,21,21,4,INK)
+		_r(c,6,21,24,1,CORAL)
+		_r(c,145,21,2,22,INK)
+		_r(c,147,21,12,5,CORAL)
+		_r(c,147,21,6,2,MILK)
+	if id=="relay" or night:
+		_platform(c,91)
+		_scout(c,89,43)
+		for i: int in 4: _r(c,38+i*10,50+i%2,7,1,FOAM)
+	else:
+		_scout(c,40,43)
+		_platform(c,83)
+
+
+static func _panorama(c: Control, sunset: bool) -> void:
+	# Eight adjacent 21-pixel silhouettes on the same continuous section.
+	var sky := [DUSK,RUST,GLASS,IRIS,TIDE,PLUM,GULF,INK]
+	var glow := [PEACH,CORAL,FOAM,PEACH,CITRUS,CORAL,FOAM,DUSK]
+	_r(c,0,0,168,64,HULL)
+	for i: int in 8:
+		var x := i*21
+		if sunset:
+			_r(c,x,0,21,31,sky[i])
+			_r(c,x,22,21,17,glow[i])
+			if i>0:
+				_r(c,x-4,13,9,1,sky[i-1])
+				_r(c,x-3,16,8,1,sky[i])
+		_r(c,x,38,21,13,INK)
+		_r(c,x,52,21,3,STEEL)
+		_r(c,x+3,56,16,3,INK)
+		_r(c,x+6,57,2,1,CITRUS)
+	_sun(c,12,18,7,MILK)
+	_r(c,0,23,10,15,STEEL)
+	_r(c,0,22,12,4,INK)
+	_r(c,4,15,1,7,INK)
+	_r(c,5,15,5,2,CORAL)
+	for x: int in [21,32]:
+		_r(c,x,25,10,8,BRONZE)
+		_r(c,x+1,26,8,5,CITRUS)
+		_r(c,x+2,33,6,2,BRONZE)
+		_r(c,x+4,35,2,5,PEACH)
+	for x: int in [42,51]:
+		_r(c,x,28,3,14,GLASS)
+		_r(c,x,26,11,4,TIDE)
+		_r(c,x,26,11,1,ICE)
+		_r(c,x+3,27,8,1,AZURE)
+	_r(c,61,37,26,10,AZURE)
+	_r(c,67,17,7,20,MILK)
+	for y: int in [22,29]: _r(c,67,y,7,3,CORAL)
+	_r(c,66,15,9,3,INK)
+	_r(c,69,12,3,3,CITRUS)
+	_r(c,76,40,9,1,FOAM)
+	for i: int in 6:
+		var y := 34-roundi(6*sin(i*0.55))
+		_r(c,87+i*3,y,2,39-y,MILK)
+		_r(c,87+i*3,y,4,2,ICE)
+	_r(c,102,31,7,5,MILK)
+	_r(c,103,32,2,2,INK)
+	for x: int in [110,121]:
+		_r(c,x,19,5,23,RUST)
+		_r(c,x,19,5,2,PEACH)
+		_r(c,x+1,24,1,12,CORAL)
+		_r(c,x+1,13,1,3,CITRUS)
+		_r(c,x+3,10,1,1,CORAL)
+	for i: int in 3:
+		var x := 130+i*6
+		_line(c,x-4,37,x,21+i*3,GLASS,3)
+		_line(c,x-3,35,x,21+i*3,ICE)
+	_sun(c,157,28,10,CITRUS)
+	_sun(c,157,28,8,HULL)
+	_sun(c,157,28,5,FOAM)
+	_sun(c,157,28,4,INK)
+	_r(c,146,27,22,2,PEACH)
+	_r(c,155,25,5,6,CITRUS)
+	_star(c,152,11,ICE)
+	_star(c,164,7,FOAM)

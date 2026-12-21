@@ -114,6 +114,7 @@ func sample(owner: RefCounted) -> Dictionary:
 			or _bridge._serial != _next_serial or packet.states.size() != _proxy_count * 17 \
 			or packet.geometry.size() != _proxy_count * 4 or packet.bodies.size() != _actor_rids.size():
 		return {}
+	session.observe_shared_bearing(_actor_step + 1, owner._completed_segments)
 	if final:
 		# Native workbench_body_result() integrates hydromechanical impulses
 		# once at the semantic boundary. Keep this 1/60 duration intact.
@@ -154,7 +155,7 @@ func complete(owner: RefCounted) -> Dictionary:
 	if _pending.is_empty() or not current(owner) or _bridge.manual_step_count() != _actor_step + 1 \
 			or session.tick != _actor_tick:
 		return {}
-	session.complete_step()
+	session.complete_step(true)
 	if not current(owner) or session.tick != _actor_tick + 1 or _bridge.manual_step_count() != _actor_step + 1:
 		return {}
 	_actor_step += 1

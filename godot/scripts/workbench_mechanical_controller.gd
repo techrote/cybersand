@@ -391,6 +391,7 @@ func physics_tick() -> void:
 	completed_intervals += int(last_interval.get("native_ticks_advanced",1))
 	completed_segments += int(last_interval.get("completed_segments",segment_count))
 	if _actors != null:
+		_actors.publish_shared_bearing()
 		host._workbench_completed_step = _actors.tick
 		host._workbench_completed_step_usec = Time.get_ticks_usec()
 		if host.workbench_actor_authority() == "physical_owner":

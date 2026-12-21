@@ -4,6 +4,21 @@
   "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
   "questions": [
     {
+      "id": "WB-LOCKFLIGHT-001",
+      "query": "How do I open the Playbook and split the reservoir before ferrying Wisp in Lockflight?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "In Drive choose Share Structures, then P.",
+        "Pick shard on the wooden reservoir floor at 232,212.",
+        "Press W to carry Wisp until the course pauses."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_playbook.gd::launch",
+        "../godot/scripts/workbench_lockflight.gd::build",
+        "../godot/scripts/workbench_load_paths.gd::sample_segment"
+      ]
+    },
+    {
       "id": "WB-MERIDIAN-001",
       "query": "How do I test a firebreak in Meridian Fieldwork while leaving the Wideworld editor untouched?",
       "canonical": ["architecture/workbench-interoperability.md"],

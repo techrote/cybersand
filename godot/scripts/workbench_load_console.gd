@@ -23,6 +23,7 @@ var split: Button
 var _structure: GridContainer
 var _body := 0
 var _picked_tick := -1
+var _preview := {}
 
 var links := ItemList.new()
 var _indicator: Label
@@ -152,13 +153,20 @@ func _refresh_structures() -> void:
 	share.tooltip_text = "End shared play and restore the authored start." if on else "Pause. Enable ObjectShard with the current actors. Single plane, up to 1024 per side. Ends with Restore start."
 	share.disabled = not on and (not wb.host.paused or pending or wb.busy())
 	_structure.visible = on and m.active()
-	if not _structure.visible: return
-	pick.disabled = not wb.host.paused or wb.busy()
-	if pick.disabled or m.selected_id != _body or _picked_tick != m.completed_intervals:
+	if not _structure.visible:
 		_body = 0
+		_preview.clear()
+		return
+	pick.disabled = not wb.host.paused or wb.busy()
+	if pick.disabled or m.selected_id != _body or _picked_tick != m.completed_intervals \
+			or (_body>0 and not _preview.is_empty() and not m.material.current_preview(_body,_preview)):
+		_body = 0
+	if _body==0: _preview.clear()
 	if pick.disabled: pick.button_pressed = false
 	split.disabled = pick.disabled or _body <= 0
 	split.text = "Split #%d" % _body if _body > 0 else "Split"
+	if not _preview.is_empty(): split.text += " · %d" % _preview.cells.size()
+	_toggle_markers()
 
 
 func _pick_mode() -> void:
@@ -184,6 +192,7 @@ func pick_input(event: InputEventMouse) -> bool:
 	else:
 		_body = m.selected_id
 		_picked_tick = m.completed_intervals
+		_preview = m.material.split_preview(_body)
 		wb.message = "Picked #%d at %d, %d · Split cuts the selected body." % [_body,pos.x,pos.y]
 	_refresh_structures()
 	return true
@@ -198,7 +207,7 @@ func _split() -> void:
 
 
 func _toggle_markers() -> void:
-	_overlay.visible = _watch and _tool.button_pressed
+	_overlay.visible = _watch and (_tool.button_pressed or not _preview.is_empty())
 	_overlay.queue_redraw()
 
 func _take() -> void:
@@ -258,6 +267,9 @@ func _draw_markers() -> void:
 	var cells := Vector2(wb.host.current_view_size)
 	if not area.has_area() or cells.x <= 0 or cells.y <= 0: return
 	var into: Transform2D = (_overlay.get_viewport_transform()*_overlay.get_global_transform()).affine_inverse()*wb.host.presentation_camera_screen_transform()
+	if _body>0 and not _preview.is_empty() and wb.host.paused and wb.host.workbench_mechanical_active():
+		_draw_cut(into*_preview.pose,area)
+	if not _tool.button_pressed: return
 	for pair: Dictionary in _observed.get("pairs",[]):
 		var accent := GOLD if pair.cargo == wb.pilot_id() or pair.support == wb.pilot_id() else MINT
 		for body: Dictionary in pair.bodies:
@@ -271,6 +283,28 @@ func _draw_markers() -> void:
 			_overlay.draw_circle(at,2.0,accent)
 			for a: float in [-0.58,0.58]:
 				_overlay.draw_line(tip,tip-n.rotated(a)*5.0,accent,1.5,true)
+
+func _draw_cut(pose: Transform2D, area: Rect2) -> void:
+	var width: int = _preview.width
+	var visible_count := 0
+	var center := Vector2.ZERO
+	for i: int in _preview.cells:
+		var corner := pose*Vector2(i%width,floori(float(i)/width))
+		var p := corner+(pose.x+pose.y)*0.5
+		if not area.has_point(p): continue
+		visible_count += 1
+		center += p
+		_overlay.draw_colored_polygon(PackedVector2Array([
+			corner,corner+pose.x,corner+pose.x+pose.y,corner+pose.y]),Color("ff693d"))
+	if visible_count==0: return
+	center /= float(visible_count)
+	var box := Rect2(clampf(center.x-48,area.position.x,area.end.x-96),
+		center.y-45 if center.y>area.position.y+50 else center.y+24,96,21)
+	_overlay.draw_line(center,box.get_center(),GOLD,1)
+	_overlay.draw_rect(box,Color("110f12f5"))
+	_overlay.draw_string(get_theme_default_font(),box.position+Vector2(0,15),"Cut · %d cells" % _preview.cells.size(),
+		HORIZONTAL_ALIGNMENT_CENTER,96,13,GOLD)
+
 
 func refresh() -> void:
 	if not _watch: return

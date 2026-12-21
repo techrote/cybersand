@@ -28,8 +28,8 @@ effects, bounded approximations and optional assists can enhance play while
 respecting these boundaries. A drawn wave cannot substitute for Water contact.
 
 The opening sections record the baseline and the ordered design. For local
-Windows behavior, use the implementation checkpoints below and the final
-Wideworld section. No phase 11 was specified. Published platform binaries
+Windows behavior, use the implementation checkpoints below, including Wideworld
+and [Lockflight](#lockflight-and-playbook). No phase 11 was specified. Published platform binaries
 have separate admission and provenance requirements.
 
 ## 2. Source audit
@@ -284,6 +284,51 @@ must explain the conflict and preserve the prior document. A full live snapshot
 requires a distinct contract.
 
 ## 6. Physical interactions
+### Lockflight and Playbook
+
+**Experimental Windows candidate, 21 December 2026.** Desk → Playbook · Maps
+or Ctrl+K → Playbook browses practice maps, connected jobs and the large
+canvas. Search by map, tool or actor. The cards are illustrations. Loading
+uses the existing replacement confirmation and the current document owner.
+Pause before loading. Leave an active Structures lease via Restore start.
+Use --playbook for startup and --panorama to include Meridian.
+
+Launch with --mixed-yard=lockflight --pilot-by-instance --compose --drive --desk.
+In Drive choose Share Structures, then P. Once Wisp lands and the helm
+changes, pause with P. Pick shard on the wooden reservoir floor at 232,212.
+The red cells preview the current automatic cut. Split requests the cut,
+which may still be refused or deferred. Use P and watch the harbour rise.
+Press W to carry Wisp until the course pauses. Release W. Switch to #1,
+play and use D to drive into Water. At the next pause, switch to #3, play
+and use W to lift off. Let keys go after handoff before issuing new input.
+Try leaving the sill intact. Progress measures boarding, carriage and two
+entries. The spill is a player choice. It does not award a stage.
+
+The map uses an editable single Play plane, normal Wave Flow and the same
+lease as Timber spillway. The boat deck is rigid. The timber opens a flood
+path into the same harbour. This does not demonstrate a fracturing vessel.
+Launch and splashdown zones test position. The rendered regression also
+checks actual wet area. Save an authored start before enabling Structures.
+
+The Load Paths observer reads each shared Rapier segment while its owner
+is current. It retains the strongest reported upward point per actor pair
+for this interval only. It records end poses and updates the bearing history
+after successful publication. The 2,048-report scan budget covers the whole
+turn. Existing strut sampling stays once per turn. Saturation can hide
+contacts. This measurement does not apply forces or sum contact manifolds.
+The ordinary unsegmented observer and course thresholds are unchanged.
+
+Use tools/ci/run_workbench_interoperability.py with --graphical --cases
+lock-gates on a prepared desktop player. Playbook checks browsing, cancelling
+and normal map admission. Lockflight and its intact comparison record the
+same crew, Water ledger, cut plan, handoffs and four physical legs. On the
+5600X and TITAN RTX, earlier development runs with just the final segment
+saw Wisp support on one turn out of 242 with upward reactions. A first
+decorated spillway also filled the rigid slots with detached trim. Continuous
+supports restored the free slot. On the revised map both runs finished and
+retained all 10,465,965 Water units. Separate player hashes and rerun evidence
+belong to the local assessment folder. No release runtime is updated.
+
 ### Drive and load transfer
 
 **Experimental desktop candidate, 21 December 2026.** In Studio choose

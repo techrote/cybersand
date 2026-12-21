@@ -152,6 +152,7 @@ var scene_composer: RefCounted
 var _start_in_drive := "--drive" in OS.get_cmdline_user_args()
 var _start_in_patterns := "--patterns" in OS.get_cmdline_user_args()
 var _start_in_paint := "--paint-desk" in OS.get_cmdline_user_args()
+var _start_in_playbook := "--playbook" in OS.get_cmdline_user_args()
 
 var _start_in_scene := "--compose" in OS.get_cmdline_user_args() or _start_in_drive
 
@@ -175,6 +176,7 @@ const Aviary = preload("res://scripts/depth/workbench_aviary.gd")
 
 
 var yard: Node
+var playbook: Window
 var route: Control
 
 
@@ -581,6 +583,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 
 	yard = preload("res://scripts/workbench_mixed_yard.gd").new()
 	yard.mount(self)
+	actions.register_action("yard.playbook","Playbook · Browse maps",
+		"Find and replay editable challenges by activity, vehicle or tool. Preview before replacing your map.",open_playbook)
 	route = preload("res://scripts/workbench_route.gd").new()
 	route.mount(self)
 
@@ -642,6 +646,13 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		apply.call_deferred(recovery,false,0,false,false,
 			recovery_sources.get("generated_packet",{}),recovery_sources.get("material_baseline",{}),false,
 			{},{},false,{},{},bool(recovery_sources.get("restore_accepted_water",false)))
+
+
+func open_playbook() -> bool:
+	if not is_instance_valid(playbook):
+		playbook = preload("res://scripts/workbench_playbook.gd").new()
+		playbook.mount(self)
+	return playbook.open()
 
 
 func open_patterns() -> bool:
@@ -1921,6 +1932,10 @@ func installed(candidate: Dictionary) -> void:
 	_start_in_patterns = false
 
 	route.installed()
+	# Queue after the initial workspace choice. Later map loads stay in play.
+	if _start_in_playbook:
+		_start_in_playbook = false
+		open_playbook.call_deferred()
 
 
 	if not OS.get_environment("MAT_AUDITION_LAUNCHER_RECEIPT").is_empty():

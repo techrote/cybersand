@@ -408,6 +408,26 @@ func action(kind: String, id: int = 0, cell: int = -1, segments: int = 4) -> Dic
 	return _record(changed)
 
 
+# The player sees the same automatic cut that Split would request. Only
+# project the selected shard, once, while paused. No World image readback.
+func split_preview(id: int) -> Dictionary:
+	if id <= 0 or not _boundary(): return {}
+	var body := _shard(id)
+	if body.is_empty() or body.width * body.height > MAX_EDIT_CELLS: return {}
+	var plan := _split_plan(body)
+	if plan.is_empty(): return {}
+	return {"generation":body.generation,"geometry":body.geometry_revision,"material":body.material_revision,
+		"cells":plan.cells,"width":body.width,
+		"pose":Transform2D(body.rotation,Vector2(body.position_x,body.position_y))}
+
+
+func current_preview(id: int, preview: Dictionary) -> bool:
+	if id <= 0 or preview.is_empty(): return false
+	var body := _shard(id)
+	return not body.is_empty() and preview.generation==body.generation and preview.geometry==body.geometry_revision \
+		and preview.material==body.material_revision and preview.pose==Transform2D(body.rotation,Vector2(body.position_x,body.position_y))
+
+
 # FRAGMENT-CONTINUITY-005: one Split request cuts the body's ACTUAL structural
 # cells, not its carrier frame. A child keeps its parent's carrier, so the old
 # fixed carrier column (width / 2) was empty after the first split and every

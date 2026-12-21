@@ -96,6 +96,9 @@ CASES = {
     "lift-dock": Case(6),
     "breach": Case(6, MECHANICS),
     "drive-breach": Case(6, MECHANICS, script="test_workbench_breach", args=("--from-drive",)),
+    "lockflight": Case(6, MECHANICS, args=("--pilot-by-instance","--desk","--compose","--drive"), captures=("loaded","plan","opening","wet","east","crossing","airborne")),
+    "lockflight-intact": Case(6, MECHANICS, script="test_workbench_lockflight", args=("--pilot-by-instance","--desk","--compose","--drive","--intact"), captures=("loaded","plan","opening","wet","east","crossing","airborne")),
+
     "tideworks": Case(6, args=("--pilot-by-instance",), captures=("west-carry", "east-lift", "east-deck", "tideworks")),
     "harbour-tow": Case(6, args=("--pilot-by-instance",), captures=("salvage", "under-tow")),
 
@@ -133,6 +136,7 @@ CASES = {
     **{f"frontier-{arm}": Case(8, "WB_FRONTIER", "test_workbench_frontier", (f"--frontier={arm}",))
        for arm in ("procedural", "tiles", "canvas", "whole")},
     "control-index": Case(9),
+    "playbook": Case(9, args=("--pilot-by-instance","--desk","--compose","--playbook","--panorama"), captures=("maps","flight","harbour")),
     "desk": Case(9, args=("--pilot-by-instance",), captures=("desk", "paint", "small", "course", "find")),
 
     "studio": Case(9, "STUDIO_RESULT"),
@@ -173,6 +177,7 @@ GROUPS = {
               "pause-transfer", "mixed-document", "structure-authoring", "route-codec", "route", "relay-miss"],
     "mixed": ["mixed-inlet", "transfer-quay", "mixed-document", "mixed-yard", "air-deck",
               "ferry", "lift-dock", "breach", "route", "relay", "relay-miss"],
+    "lock-gates": ["playbook", "lockflight", "lockflight-intact"],
     "pace": ["pace-stock", "pace-shared"],
     "playtest": ["dispatch", "airmail", "lifeline", "course-studio", "playtest-pair", "playtest-pair-reopen",
                  "run-desk", "test-play"],

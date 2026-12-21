@@ -1703,7 +1703,15 @@ func _fault_flight_step(reason: String) -> void:
 			_fallback_reasons[index] = "step_fault"
 
 
-func complete_step() -> void:
+func observe_shared_bearing(step: int, segment: int) -> void:
+	if _load_paths != null: _load_paths.sample_segment(step, segment)
+
+
+func publish_shared_bearing() -> void:
+	if _load_paths != null: _load_paths.publish(tick, _ambient_completed_physics_step)
+
+
+func complete_step(shared: bool = false) -> void:
 	if not _active:
 		return
 	# Quarantine is an authority/lifetime boundary, not a simulated-time update.
@@ -1735,7 +1743,7 @@ func complete_step() -> void:
 	if _active:
 		tick += 1
 		var completed_physics_step: int = bridge.manual_step_count()
-		if _load_paths != null: _load_paths.completed(tick, completed_physics_step)
+		if _load_paths != null and not shared: _load_paths.completed(tick, completed_physics_step)
 		if not _watch_rids.is_empty() and not _watch_overflow: _observe_workbench_contacts(completed_physics_step)
 
 		# Actual completed fixed Rapier steps, never requested delta or wall time.

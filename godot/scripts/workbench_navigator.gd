@@ -45,6 +45,7 @@ var bar := HFlowContainer.new()
 var strip := HBoxContainer.new()
 var switcher: Button
 var home := MenuButton.new()
+var maps: Button
 var labs := MenuButton.new()
 var route_menu := MenuButton.new()
 var navigation := {}
@@ -205,6 +206,7 @@ func _build() -> void:
 	add_child(bar)
 	_menu(home,"Desk ▾","Current layout, presets and saved layouts",_desk)
 	home.add_theme_color_override("font_color",MINT)
+	maps = _button(bar,"Maps",_invoke.bind("yard.playbook"),"Playbook · Browse maps and replay challenges.",MINT)
 	_drive = _button(bar,"Play  P",_invoke.bind("simulation.pause"),"Play or pause [P]",AMBER)
 	_step = _button(bar,"Step",_invoke.bind("simulation.step"),"Advance one physical step [.]")
 	_cancel = _button(bar,"Stop",_invoke.bind("tools.stop"),"Cancel the active tool",WARN)
@@ -272,6 +274,7 @@ func _menu_go(id: int, p: PopupMenu) -> void:
 func _desk(p: PopupMenu) -> void:
 	p.clear()
 	_link(p,"Commands     Ctrl+K",wb.actions.open_palette)
+	_link(p,"Playbook · Maps…",_invoke.bind("yard.playbook"),maps.tooltip_text)
 	_link(p,"Show full controls",goto.bind("shelf"))
 	_link(p,"Context strip",toggle_context,"",int(context))
 	_link(p,"Full toolbar",set_compact.bind(false))
@@ -369,7 +372,8 @@ func reflow() -> void:
 	var scale: float = layout.text_scale*0.01
 	var space := size.x/scale
 	var wide := space>=862
-	_icons(space>=1010,scale if space>=1060 else scale*0.87)
+	_icons(space>=1120,scale if space>=1160 else scale*0.87)
+	maps.visible = not layout.canvas_only and space>=950
 	if is_instance_valid(layout.studio): layout.studio.paint_button.get_parent().hide()
 	_fold.visible = not layout.canvas_only and layout.preset=="Studio" and space>=731
 	var narrow := space<645

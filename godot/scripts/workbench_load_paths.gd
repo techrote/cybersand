@@ -25,6 +25,14 @@ var _reports := 0
 var _saturated := 0
 var _overflow := false
 var _snapshot := {}
+# A shared Structures turn is segmented. Keep provisional point values
+# separate from the immutable, already published frame.
+var _pending := {}
+var _provisional_step := -1
+var _sampled := 0
+var _clipped := false
+var _full := {}
+var _segment := 0
 
 
 func _init(rigs: Array, definitions: Array, epoch: int, tick: int, step: int) -> void:
@@ -47,12 +55,32 @@ func _init(rigs: Array, definitions: Array, epoch: int, tick: int, step: int) ->
 					"seen":vehicle._tick})
 
 
-func completed(tick: int, step: int) -> void:
+func sample_segment(step: int, segment: int) -> void:
+	if segment == 1:
+		_pending.clear()
+		_sampled = 0
+		_clipped = false
+		_full.clear()
+		_provisional_step = step
+		_segment = 0
+	if step != _provisional_step or segment != _segment + 1: return
+	_segment = segment
+	_direct_contacts(true)
+
+
+func publish(tick: int, step: int) -> void:
+	if step != _provisional_step: return
+	completed(tick, step, true)
+	_provisional_step = -1
+	_pending.clear()
+
+
+func completed(tick: int, step: int, shared: bool = false) -> void:
 	_snapshot = {}
 	_pairs.clear()
-	_reports = 0
-	_saturated = 0
-	_overflow = false
+	_reports = _sampled if shared else 0
+	_saturated = _full.size() if shared else 0
+	_overflow = shared and _clipped
 	_tick = tick
 	_step = step
 	for section: Dictionary in _sections:
@@ -62,7 +90,14 @@ func completed(tick: int, step: int) -> void:
 		if fresh and vehicle._raycast_track != null:
 			_struts(section.owner, vehicle._raycast_track._sleep_support_ids,
 				vehicle._raycast_rows, vehicle._last_delta)
-	_direct_contacts()
+	if shared:
+		# The strongest upward point witnesses support on this turn. It is
+		# neither a sum of repeated reports nor an extra impulse. Root
+		# displacement is sampled here, at the accepted end of the turn.
+		for p: Dictionary in _pending.values():
+			_bearing(p.cargo, p.support, p.point, p.normal, p.impulse, -1, p.detail)
+	else:
+		_direct_contacts()
 	# A reappearing pair is allowed after three missing observations. At
 	# most MAX_PAIRS * (MAX_GAP + 1) paths can survive this pruning.
 	for key: Vector2i in _history.keys():
@@ -102,18 +137,26 @@ func _struts(cargo: Dictionary, ids: PackedInt64Array, rows: Array[Dictionary], 
 			{"normal_load":load, "traction":traction})
 
 
-func _direct_contacts() -> void:
+func _direct_contacts(shared: bool = false) -> void:
 	for rid: RID in _by_rid:
 		var state := PhysicsServer2D.body_get_direct_state(rid)
 		if state == null or state.sleeping: continue
 		var cargo: Dictionary = _by_rid[rid]
 		var count := state.get_contact_count()
-		if count > 0 and count == cargo.limit: _saturated += 1
+		if count > 0 and count == cargo.limit:
+			if shared: _full[rid] = true
+			else: _saturated += 1
 		for i: int in count:
-			if _reports >= MAX_REPORTS:
-				_overflow = true
-				return
-			_reports += 1
+			if shared:
+				if _sampled >= MAX_REPORTS:
+					_clipped = true
+					return
+				_sampled += 1
+			else:
+				if _reports >= MAX_REPORTS:
+					_overflow = true
+					return
+				_reports += 1
 			var peer := state.get_contact_collider(i)
 			if not _by_rid.has(peer): continue
 			var support: Dictionary = _by_rid[peer]
@@ -126,8 +169,18 @@ func _direct_contacts() -> void:
 			var reported := state.get_contact_impulse(i)
 			var impulse := reported * signf(reported.dot(normal))
 			if impulse.y >= -MIN_IMPULSE or not impulse.is_finite(): continue
-			_bearing(cargo, support, state.get_contact_local_position(i), normal, impulse, -1,
-				{"reported_impulse":reported})
+			if shared:
+				var key := Vector2i(cargo.slot, support.slot)
+				if _pending.has(key):
+					if impulse.y >= _pending[key].impulse.y: continue
+				elif _pending.size() >= MAX_PAIRS:
+					_clipped = true
+					continue
+				_pending[key] = {"cargo":cargo,"support":support,"point":state.get_contact_local_position(i),
+					"normal":normal,"impulse":impulse,"detail":{"reported_impulse":reported,"segment":_segment}}
+			else:
+				_bearing(cargo, support, state.get_contact_local_position(i), normal, impulse, -1,
+					{"reported_impulse":reported})
 
 
 func _bearing(cargo: Dictionary, support: Dictionary, point: Vector2, normal: Vector2,

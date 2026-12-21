@@ -3,6 +3,8 @@ extends Node
 # The yard only submits plain level starts. No route ticks, control leases
 # or auxiliary simulation state survive here.
 const Breach = preload("res://scripts/workbench_breach.gd")
+const Lock = preload("res://scripts/workbench_lockflight.gd")
+
 const Maps := {
 	"copperlight":["Copperlight · West","D to board, H to latch. W carries Scout east. Then take Atlas #5 at the freight dock. Try Patterns on the skyline."],
 	"skyletter":["Copperlight · Airmail","Settle Wisp on the platform, then W to make the delivery. Try hiding the scenery in Paint."],
@@ -22,6 +24,7 @@ const Maps := {
 	"relay":["Harbour relay","Let the deck settle. Drive right with D. Tap H just before deck centre and let go of D. After handoff, W ferries Scout to the east pier."],
 	"ferry":["Roll on, roll off","Let the platform settle. Drive right with D, latch H near the centre. Pilot the platform with W."],
 	"atlas":["Atlas freight","Deploy feet and brake with G and H. Once steady use M to hook the barrel, K to lift and N to release."],
+	"lockflight":[Lock.NAME,Lock.HELP],
 	"spillway":[Breach.LABEL,Breach.HELP]
 }
 var wb: Control
@@ -90,6 +93,8 @@ func create(id: String) -> bool:
 					{"label":"Ferry Scout east · W","actor":1,"region":[329,250,74,56],"action":"together","target":2}]
 		"atlas": doc = preload("res://scripts/workbench_lift_dock.gd").build(policy)
 		"spillway": doc = Breach.build(policy)
+		"lockflight": doc = Lock.build(policy)
+
 		"buckets": doc = bucket_exchange(policy)
 		"quay","twins":
 			doc = preload("res://scripts/workbench_mechanical_scenarios.gd").transfer_quay(policy)
@@ -158,6 +163,10 @@ func installed(serial: int) -> void:
 				wb._set_view(Vector2(96,34),Vector2i(670,342))
 		"atlas": wb._set_view(Vector2(96,205),Vector2i(352,240))
 		"spillway": wb._set_view(Vector2(Breach.VIEW.position),Breach.VIEW.size)
+		"lockflight":
+			wb.set_camera(0)
+			wb._set_view(Vector2(Lock.VIEW.position),Lock.VIEW.size)
+
 		"deck": wb._set_view(Vector2(64,164),Vector2i(344,210))
 		"ferry","relay": wb._set_view(Vector2(88,196),Vector2i(336,194))
 	print("WB_YARD_READY ",_id," serial=",serial," actors=",wb.applied.actors.size())
