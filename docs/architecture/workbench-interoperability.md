@@ -1270,3 +1270,149 @@ deck support on 90/90 final ticks and cleared the pier. The pier control
 had 0/90 deck ticks. During sailing the hull and load advanced 38.54 and
 36.91 cells respectively. These are secondary controls on the ordinary
 Workbench route, independent of the Wideworld timing comparison.
+
+### Phase 3 Windows player • 20 December 2026
+
+**Local experimental result.** The player uses source
+`98ee97bcd5059fd0ad70d9fd207aeb2cf5deb50c`, tree
+`802022e2ce5a571e316c5a95a1e830b4d935868a`, Godot 4.7 stable
+`5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88` and Rapier2D 0.35.2.
+On Main (Windows 11, Ryzen 5 5600X, TITAN RTX, 581.80) the extracted
+Compatibility player uses these SHA-256 identities.
+
+| Item | SHA-256 |
+| --- | --- |
+| Phase3-98ee97bcd505.zip | `c3391ee24f27d67431f25b40642cc3d8249e86973fddfa23b9159f4a96195c51` |
+| pin.json | `ec6a6f517d0e15cc65f3ff5e442678065c165c6b5d0f68a4581ff55b2b4750aa` |
+| Godot executable | `b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8` |
+| Private native DLL | `bb12e591b0b9165c4e39fa64730ff8ff81bb2c64d6cfe5f30ad55eebf9a7fe4d` |
+| Rapier2D DLL | `8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22` |
+
+The archive, extracted player and manifest agree for 4,246 files.
+Source comparison included 2,007 Godot scripts, scenes, shaders, extension
+descriptors and project files. All 585 archived native inputs match this
+tree after normalizing line endings. The DLL is reused from the private
+Signal Reach build. No compiled implementation, solver, region margin,
+timing budget, movement policy or default was changed in this pass.
+The production native provenance gate remains separate. The retained
+repository Windows and Linux libraries have the same compiled-source
+discrepancies recorded at Signal Reach. This player cannot qualify them.
+
+Use the `Phase3-Ownership20` evidence kit with Python 3 on Windows.
+`python -B Replay/replay.py ownership` runs the five focused rendered
+cases on the extracted player. Use `interop` for the full graphical
+runner, `recovery` for the supplemental cases and `signal` for the
+separate comparison. Each invocation writes fresh profiles and receipts.
+The repository equivalent of the full suite is
+
+```powershell
+python -B tools/ci/run_workbench_interoperability.py --graphical --cases all --godot "$player/Godot_v4.7-stable_win64.exe" --project "$player/godot" --source-revision 98ee97bcd5059fd0ad70d9fd207aeb2cf5deb50c --timeout 360 --output "$fresh"
+```
+
+The supplemental set (`extra4`) passed 44 cases, 26 rendered and 18 headless,
+with 240 s or 600 s limits per process and isolated profiles. The lease
+matrix recorded actual thread joins at one and four workers for all 1–16
+segment choices. GEN006 retained its independent capture, publication,
+timeout and recovery protocols. Its owner timed out at 30,022 ms, with a
+paused live copy until reconciliation. Both cold and retained paths reopened
+in fresh processes. These are scripted checks. The three paused-Step
+protocol fixtures alone do not establish successful display.
+
+**Signal Reach.** Run `python -B run-signal.py A=whole B=tight C=tight D=whole E=wholeJump F=jump gap`
+from the player (blit, 1600 × 900, 300 s per case). All six traces matched
+the archived Studio20b Whole reference at each physical step 247–426
+on x, thrust, throttle, wetness, wet area and work. Both handoff states
+matched. The observed asynchronous native publication serial need not coincide
+with the physical step. Travel was 56.223876953125 cells. No scored fallback.
+Both camera jumps at steps 291 and 351 occurred during thrust. All nine gap
+readbacks matched the previous build by digest. In particular the Highwater
+lower crop remained at 864 Water cells at ticks 38 and 111, then reached
+2,921 at 208. The deliberate Fine-core refusal fell back to Whole and regular
+cores restored two regions.
+
+| Window | Accepted Hz | Drawn FPS | Process gap p95 / p99 ms | Native mean ms |
+| --- | ---: | ---: | ---: | ---: |
+| Whole Scout | 49.34 | 59.33 | 19.64 / 21.55 | 8.10 |
+| Whole Runner | 59.31 | 59.85 | 17.89 / 25.88 | 6.29 |
+| Tight Scout | 59.16 | 59.67 | 17.79 / 25.64 | 5.46 |
+| Tight Runner | 59.99 | 60.00 | 17.62 / 18.13 | 5.46 |
+| Whole Runner with jump | 59.29 | 59.79 | 18.03 / 31.56 | 6.34 |
+| Tight Runner with jump | 59.32 | 60.00 | 17.60 / 20.82 | 6.01 |
+
+These medians use the same completion windows defined above. The Tight
+jump alone measured 57.90 accepted Hz over the 60 completion intervals
+ending at ticks 291–350. The 34.82 ms interval ending at 323 included
+7.23 ms of native simulation. In separate matching observer runs Whole
+Scout held 37 times for a native sample and Tight once. The main process
+averaged 4.44 and 4.22 ms respectively, including material work of 3.28
+and 3.17 ms. The measurement does not allocate all time between calls to
+a single cause. The supplied earlier DevRig Tight rates of 52.7 and 52.8 Hz,
+about 48 Hz during the jump, are historical only. No DevRig repeat or new
+stage attribution there. Sustained 60 Hz remains unproven.
+
+**Shared ownership.** All 69 graphical Workbench cases in `suite4` passed.
+Together with the supplemental group, the kit indexes 113 raw case logs
+(95 graphical, 18 headless). Individual counts include large format tests.
+They are not independent observations of gameplay quality.
+
+* Generation 2 was installed. The withheld receipt was for 3. Native 4
+  arrived with the texture of 3. Neither packet advanced the accepted
+  serial (251). Recovery adopted a fresh start. The actor preparation
+  refusal without a commit preserved the previous live owner.
+* Both ordinary callback variants recovered after refusals. Even when the
+  physical counter advanced, Step acknowledgement did not. The two-Scout
+  shared refusal reached raw actor and native tick 3, but publication,
+  presentation and Step remained at 2. Four of eight executed segments
+  were credited. A retained Copy selection had previously queued work
+  on that held owner. Now both UI and direct submission refuse, the editor
+  remains idle and Restore supplies a new 16-cell capture.
+* Confirmation and immediate cancel stopped held W thrust until release
+  and a fresh press. On the ferry the loaded Scout recorded deck support
+  on 90/90 ticks versus 0/90 on the pier. The mixed document reopened in
+  a different process with SHA-256
+  `6dc0e5c412964172590d7f4b721059f7a13b00ea39d4d49f14ad39fc6a06bd43`.
+* On the first build `1edbc1601ed7` retirement and Test Play had harness
+  errors. The latter required `--visible-return-test` in a window. The stock
+  fleet also failed four vehicles with no record of command acceptance.
+  That cause is unresolved. Both subsequent stock runs with command receipts
+  passed with 72 accepted and zero rejected per vehicle. No drive tuning.
+  `fae1d8585961` also blocked a fresh document after a fault. The complete
+  replacement case passed after distinguishing it from retained edits.
+
+**Pacing comparison and limits.** The 1600 × 900 Transfer Quay driving
+window in the full suite measured 59.95 native Hz / 59.95 FPS stock and
+59.88 native Hz / 38.67 FPS shared. Repeat the `pace` subset, graphical,
+using the same runner on fresh extractions of Signal Reach and Phase 3,
+six-worker capacity, two turns per draw limit, responsive play, 240 turns
+with 240 or 960 Rapier steps per window. Previous → candidate then candidate
+→ previous gave these averages across two driving windows per build and arm.
+
+| Build and arm | Accepted Hz | Drawn FPS | Main ms | Mechanical interval ms | Native ms | Publication ms |
+|---|---:|---:|---:|---:|---:|---:|
+| 32318f3e84f1 ordinary | 59.96 | 59.96 | 3.77 | — | 3.22 | 0.44 |
+| 98ee97bcd505 ordinary | 59.95 | 59.95 | 3.79 | — | 3.21 | 0.44 |
+| 32318f3e84f1 shared | 59.81 | 46.97 | 12.29 | 10.33 | 2.94 | 0.42 |
+| 98ee97bcd505 shared | 59.68 | 43.30 | 12.64 | 10.60 | 3.00 | 0.90 |
+
+The raw C/D pair is retained. The previous-build D shared window lost
+focus and keyboard admission before the drive (214 → 214 commands).
+C2/D2 repeated both halves. A/B/C2/D2 each admitted all 240 drive commands.
+Travel was 150.04 cells ordinary and 118.99 shared on both builds. The
+shared interval covers material advance up to the publication call and
+includes native work. Publication on the candidate includes actor response
+acceptance, previously timed outside it. The columns overlap and the shift
+in instrumentation prevents attributing the full delta to new overhead.
+Shared FPS ranged from 38.69 to 47.92 in the candidate repeats. Lower
+presentation throughput remains visible. Two pairs cannot establish a
+repeatable regression size.
+
+**Hands-on.** From the extracted player on Main, 02 showed the held peer
+and preserved timber. End mechanics / Restore start then Restore start /
+Structures off brought back both Scouts. Play yielded four contacts on
+the pilot. On 03 the capacity refusal paused with both stamps visible.
+Tools & settings → Restore start recovered Midge and the stamps. Step moved
+the piles once, Play continued the fall, then Reset selected recovered
+Midge at the finite boundary. The translucent Structures panel partly
+obscures the status. 01 opened paused with Scout, the boat and Wisp.
+Foreground changed during the next interaction. Remaining 01 evidence
+and routes 04–07 are scripted. No owner acceptance or deployment.
