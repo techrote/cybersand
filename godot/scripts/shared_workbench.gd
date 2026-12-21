@@ -156,6 +156,8 @@ var goal: Control
 var wideworld: Node
 var frontier: Node
 var test_play: Node
+var run_desk: Control
+
 var study := preload("res://scripts/workbench_material_study.gd").new()
 
 const Aviary = preload("res://scripts/depth/workbench_aviary.gd")
@@ -573,6 +575,9 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	actions.register_action("tools.pixelflyers","Flight & Wind Lab","Select aircraft, weather and environments; inspect the running flight.",pixel_flight.open)
 	test_play = preload("res://scripts/workbench_test_play.gd").new()
 	test_play.mount(self)
+	run_desk = preload("res://scripts/workbench_runs.gd").new()
+	run_desk.mount(self)
+
 	actions.register_action("aviary.open","Brass Heron Aviary","Replace the paused map with an editable four-layer Acrobat crossing.",Aviary.open.bind(self))
 
 	actions.register_action("studio.isolate","Compare Play only","Toggle scenery at the current camera. Comparison blocks painting.",compare_play)
@@ -1402,9 +1407,13 @@ func record_pixelboat_experiment_step(snapshot: CyberSimulationSnapshot) -> void
 	pixelboats.laboratory.record_completed_step(snapshot)
 	if is_instance_valid(goal): goal.completed_step()
 	if is_instance_valid(route) and applied.has(Setup.ROUTE_EVENTS): route.completed_step()
+	if is_instance_valid(run_desk) and run_desk.recorder.recording: run_desk.track_step()
+
 
 
 func _exit_tree() -> void:
+	if is_instance_valid(run_desk): run_desk.retire()
+
 	pixelboats.shutdown()
 	if actor_interaction != null: actor_interaction.cancel("closed")
 	cancel_flatten("Flatten cancelled during shutdown; no baseline was adopted.")
@@ -2995,6 +3004,8 @@ func _refresh_held_owner(reason: String) -> void:
 
 func _process(_delta: float) -> void:
 	if host == null: return
+	if is_instance_valid(run_desk): run_desk.poll()
+
 	pixel_flight.poll()
 	# Restoring the ordinary shelf also restores canvas editing.
 	if _activity_view != ActivityView.EDIT and workspace_layout != null and not workspace_layout.collapsed:

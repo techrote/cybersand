@@ -128,6 +128,9 @@ func exercise() -> bool:
 		if not check(enabled.get("accepted",false) and ctl.active(),"share quay / "+str(enabled)): return false
 	elif not check(not ctl.owns_world(),"ordinary worker retains ownership"): return false
 	await capture("quay-start")
+	var measure := "--measure" in OS.get_cmdline_user_args()
+	if measure and not check(ui.run_desk.arm(),"Arm shared recorder · "+ui.message): return false
+
 	if not check(ui.toggle_pause(),"play"): return false
 	_traces.idle = _window
 	if not _headless: RenderingServer.frame_post_draw.connect(_draw)
@@ -141,6 +144,14 @@ func exercise() -> bool:
 	if not check(ui.toggle_pause(),"pause after drive"): return false
 	if not await until(paused_publication,"drive paused"): return false
 	await capture("quay-stop")
+	if measure:
+		var data: Dictionary = ui.run_desk.recorder.last.duplicate()
+		data.erase("raw")
+		print("WB_MEASURE_SHARED ",JSON.stringify(data))
+		if not check(data.get("status")=="Complete" and data.shared and data.native_ticks>400 and data.native_ticks==data.actor_steps \
+				and data.manual_steps==data.actor_steps and data.accepted_segments==data.rapier_steps and data.rapier_steps>data.actor_steps,
+				"Shared report binds delivered intervals and substeps"): return false
+
 	if not _summarize("idle") or not _summarize("drive"): return false
 	return check(identity()==owners,"stable worker, World, actor slots, space and RIDs")
 

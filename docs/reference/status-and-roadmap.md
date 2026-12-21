@@ -46,6 +46,8 @@ GEN006 areas retain their existing catch-up clock. Desktop proof only.
 
 The local [Drive view and Tideworks harbour](../architecture/workbench-interoperability.md#drive-and-load-transfer) combine landing, deck carriage, towing and cargo work and expose the existing Structures path in Studio.
 The [Dispatch course editor](../architecture/workbench-interoperability.md#dispatch-and-the-on-map-course-editor) adds on-map stages and physically observed Board, Carry, Tow and Lift goals in the same candidate.
+[Runs and playtest return](../architecture/workbench-interoperability.md#runs-and-returning-a-playtest) provide optional play measurements, path comparisons and stage results in the editor.
+
 
 
 **Approved direction.** PixelBoats, PixelTanks, PixelFlyers and ObjectShard must compose in one editable pixel World. Full integration remains open. The [current boundaries and ordered work](../architecture/workbench-interoperability.md) distinguish ordinary actor placement from dedicated workshops, exclusive leases and separate save formats.

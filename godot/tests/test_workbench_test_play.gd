@@ -23,6 +23,50 @@ func _editor() -> Dictionary:
 		"layout":ui.workspace_layout.preferences()}
 
 
+func _course_return(trial: Node, visible: bool, partial: bool) -> bool:
+	# Drop a Scout through two real gates above the inlet. Its second gate
+	# gives the helm to the boat. The optional third gate is out of reach.
+	var scout := int(ui.applied.next_id)-1
+	var rows := [
+		{"label":"Clear the crest","actor":scout,"region":[355,122,100,4],"action":"mark","target":0},
+		{"label":"Take the helm","actor":scout,"region":[355,126,100,20],"action":"pilot","target":1}]
+	if partial: rows.append({"label":"Enter cove","actor":1,"region":[0,0,1,1],"action":"mark","target":0})
+	if not check(ui.route.replace(rows) and ui.select_instance(1),"Author gates with the boat selected / "+ui.message): return false
+	await settle()
+	var source := _editor()
+	var serial: int = trial.result_serial
+	if not check(ui.actions.invoke("play.test"),"Launch course / "+ui.message): return false
+	var digest := FileAccess.get_sha256(trial._root.path_join(Play.START))
+	if visible:
+		if not await until(func() -> bool: return not trial.running() or not trial._receipt().is_empty(),
+				"Course guest starts"): return false
+		await create_timer(3.0,true,false,true).timeout
+		trial._stop_guest()
+	if not await until(func() -> bool: return not trial.running(),"Course returned"): return false
+	await settle()
+	var result: Dictionary = trial.last_result
+	print("WORKBENCH_TEST_COURSE ",JSON.stringify(result))
+	var course: Dictionary = result.get("course",{})
+	if not check(result.get("ok",false) and result.cleaned and trial.result_serial == serial+1 \
+			and result.setup_sha256 == digest and result.start_pilot == scout and result.pilot == 1 \
+			and result.ticks > 0 and result.seconds > 0.0 and course.get("progress",0) == 2 \
+			and course.total == rows.size() and course.complete != partial and course.splits.size() == 2,
+			"Verified fresh course, named first driver and actual helm transfer"): return false
+	var first: Dictionary = course.splits[0]
+	var second: Dictionary = course.splits[1]
+	if not check(first.label == rows[0].label and first.actor == scout and first.steps > 0 \
+			and second.action == "pilot" and second.target == 1 and second.steps == second.tick - first.tick \
+			and result.ticks >= second.tick and is_equal_approx(second.seconds,second.steps*result.seconds/result.ticks),
+			"Two ordered splits timed on accepted physical steps"): return false
+	if partial:
+		check("Enter cove" in course.reason and course.steps >= first.steps+second.steps,"Partial run names the remaining gate")
+	else:
+		check(course.reason.is_empty() and course.steps == first.steps+second.steps \
+			and is_equal_approx(course.seconds,first.seconds+second.seconds),"Course clock stops at the last gate")
+	return check(_editor() == source and ui.route.progress == 0 and ui.route.receipts.is_empty(),
+		"Returning a result leaves the source and its course progress untouched")
+
+
 func studio_case() -> void:
 	var trial: Node = ui.test_play
 	var visible := "--visible-return-test" in OS.get_cmdline_user_args()
@@ -74,6 +118,9 @@ func studio_case() -> void:
 	print("WORKBENCH_TEST_PLAY ",JSON.stringify(result))
 	check(result.get("ok",false) and result.get("isolated",false) and result.get("tick",0) >= 3 \
 		and result.get("pid",OS.get_process_id()) != OS.get_process_id(), "Accepted ticks in an independent user profile")
+	check(trial.result_serial == 1 and result.has("course") and result.course.is_empty() \
+		and result.start_pilot == result.pilot and result.setup_sha256.length() == 64,
+		"Ordinary test returns without course scoring or a pilot change")
 	check(result.get("actors",0) == ui.applied.actors.size() and result.get("layered",false) \
 		and result.get("edits",0) == ui.applied.edits.size(), "Authored layout, actors and layers installed")
 	check(result.get("overview",false) and result.get("collapsed",false) and result.get("can_return",false),
@@ -86,12 +133,16 @@ func studio_case() -> void:
 	if not await until(func() -> bool: return edit.history_available("redo"), "Retained edit was undone"): return
 	if not check(edit.redo(), "Play redo still available"): return
 	if not await until(func() -> bool: return edit.history_available("undo"), "Play redo completed"): return
+	if not check(ui.place("pixeltank_scout_virtual",Vector2(405,120)),"Add Scout / "+ui.message) \
+			or not await until(installed,"Mixed inlet installed"): return
+	if not await _course_return(trial,visible,false) or not await _course_return(trial,visible,true): return
 	# Stop the next copy during startup, before it can acknowledge a single tick.
 	source = _editor()
 	if not check(trial.request(), "Second isolated launch"): return
 	trial._stop_guest()
 	if not await until(func() -> bool: return not trial.running(),"Interrupted test retires"): return
-	check(not trial.last_result.ok and trial.last_result.cleaned and _editor() == source, "Interrupted test preserved editor")
+	check(trial.result_serial == 4 and not trial.last_result.ok and not trial.last_result.has("course") \
+		and trial.last_result.cleaned and _editor() == source, "Interrupted test preserved editor without recycling a result")
 	check(not Play._valid(PackedStringArray(["../name","abc","ordinary","verify"])), "Invalid child identity refused")
 	check(not Play._valid(PackedStringArray(["-"+"a".repeat(31),"b".repeat(64),"ordinary","verify"])), "Signed token refused")
 	if not visible:

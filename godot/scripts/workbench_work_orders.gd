@@ -44,19 +44,15 @@ func sample(wb: Control, row: Dictionary, id: int, step: int, pos: Vector2,
 	var inside := area.has_point(pos) and area.has_point(peer)
 	match row.action:
 		"board", "carry":
-			var paths: Dictionary = session.workbench_load_paths()
-			if not paths.enabled or paths.epoch != session.epoch or paths.tick != step or paths.step != step:
-				_bearing.clear()
-				return _wait("Waiting for support readings")
 			if row.action == "carry":
-				return _carry(_pair(paths, target, id), pos, peer, inside, target)
+				return _carry(session.workbench_bearing(target,id,step), pos, peer, inside, target)
 			var slot: int = session.slot_for_instance(id)
 			if slot < 0:
 				reset()
 				return _wait("Waiting for the pilot")
 			var pilot: Node = session._rigs[slot]
 			var latched: bool = not pilot is TrackedRig or pilot._vehicle.brake_latched
-			var receipt := _board(_pair(paths, id, target), pos, peer, inside, latched, target)
+			var receipt := _board(session.workbench_bearing(id,target,step), pos, peer, inside, latched, target)
 			if pilot is TrackedRig: receipt["brake_latched"] = latched
 			return receipt
 		"tow":
@@ -75,13 +71,6 @@ func sample(wb: Control, row: Dictionary, id: int, step: int, pos: Vector2,
 
 static func _wait(hint: String) -> Dictionary:
 	return {"accepted":false, "hint":hint}
-
-
-static func _pair(paths: Dictionary, cargo: int, support: int) -> Dictionary:
-	for pair: Dictionary in paths.pairs:
-		if pair.cargo == cargo and pair.support == support and pair.step == paths.step and pair.upward > 0.0:
-			return pair
-	return {}
 
 
 func _board(pair: Dictionary, pos: Vector2, peer: Vector2, inside: bool,

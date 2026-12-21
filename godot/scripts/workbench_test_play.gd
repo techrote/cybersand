@@ -13,6 +13,7 @@ const FOLDER := "workbench-test-play"
 const KINDS := ["ordinary","layered","generated","baseline"]
 const START := "authored.start"
 const ACK := "accepted.json"
+const RESULT := "result.json"
 const CLOSE := "return.request"
 const PROGRESS := "startup.json"
 const MAX_START := 20 * 1024 * 1024
@@ -20,6 +21,7 @@ const MAX_START := 20 * 1024 * 1024
 var wb: Control
 var child := false
 var last_result := {}
+var result_serial := 0
 var _pid := -1
 var _root := ""
 var _identity := ""
@@ -32,6 +34,10 @@ var _deadline := 0
 var _record := {}
 var _serial := 0
 var _next_report := 0
+var _stages: Array = []
+var _generation := 0
+var _start_pilot := 0
+var _closing := false
 
 
 static func _project() -> String:
@@ -192,6 +198,7 @@ func _stage(token: String) -> String:
 	var digest := FileAccess.get_sha256(destination)
 	if digest.length() != 64: return "Could not verify the test copy."
 	_identity = ".".join([token,digest,kind,"verify" if _probe else "play"])
+	_stages = wb.applied.get(Setup.ROUTE_EVENTS,[]).duplicate(true)
 	return ""
 
 
@@ -270,14 +277,58 @@ func _exit_tree() -> void:
 	if not _cleanup(): push_warning("Private test files could not all be removed.")
 
 
-func _receipt() -> Dictionary:
+func _receipt(filename: String = ACK) -> Dictionary:
 	if _root.is_empty(): return {}
-	var file := FileAccess.open(_root.path_join(ACK),FileAccess.READ)
-	if file == null or file.get_length() > 2048: return {}
+	var file := FileAccess.open(_root.path_join(filename),FileAccess.READ)
+	if file == null or file.get_length() > (2048 if filename == ACK else 8192): return {}
 	var data: Variant = JSON.parse_string(file.get_as_text())
 	file.close()
 	if data is Dictionary and data.get("identity") == _identity: return data
 	return {}
+
+
+# Reconstruct labels, roles and elapsed times from the staged course and
+# authenticated split boundaries. Never import the child's edited document.
+func _returned(ack: Dictionary) -> Dictionary:
+	var data := _receipt(RESULT)
+	if not data.has_all(["pid","generation","start_pilot","pilot","ticks","seconds","origin","splits","reason"]) \
+			or not Setup._integer(data.pid,1,4294967295) or data.pid == OS.get_process_id() or data.pid != ack.get("pid") \
+			or not Setup._integer(data.generation,1,9007199254740991) or data.generation != ack.get("generation") \
+			or data.start_pilot != ack.get("start_pilot") or not Setup._integer(data.ticks,0,2147483647) \
+			or not Setup._number(data.seconds,0.0,float(data.ticks)) or not Setup._integer(data.origin,0,int(data.ticks)) \
+			or not data.splits is Array or data.splits.size() > _stages.size() \
+			or not data.reason is String or data.reason.length() > 160: return {}
+	for id: Variant in [data.start_pilot,data.pilot]:
+		if not Setup._integer(id,0,2147483646) or (id != 0 and wb.actor(wb.applied,int(id)).is_empty()): return {}
+	if not _stages.is_empty() and _stages[0].actor != 0 and data.start_pilot != _stages[0].actor: return {}
+	var ticks := int(data.ticks)
+	var delta := float(data.seconds) / ticks if ticks > 0 else 0.0
+	if ticks > 0 and delta <= 0.0: return {}
+	var splits: Array[Dictionary] = []
+	var previous := int(data.origin)
+	for index: int in data.splits.size():
+		var row: Variant = data.splits[index]
+		var stage: Dictionary = _stages[index]
+		if not row is Dictionary or not row.has_all(["actor","action","target","tick","steps"]) \
+				or row.action != stage.action or row.target != stage.target \
+				or not Setup._integer(row.actor,1,2147483646) or wb.actor(wb.applied,int(row.actor)).is_empty() \
+				or (stage.actor != 0 and row.actor != stage.actor) \
+				or not Setup._integer(row.tick,previous+1,ticks) or row.steps != row.tick-previous: return {}
+		previous = int(row.tick)
+		splits.append({"label":stage.label, "action":stage.action, "actor":int(row.actor),
+			"target":stage.target, "tick":previous, "steps":int(row.steps), "seconds":row.steps*delta})
+	var course := {}
+	if not _stages.is_empty():
+		var complete := splits.size() == _stages.size()
+		if complete != data.reason.is_empty(): return {}
+		# The final accepted action stops the course clock even if the guest
+		# keeps driving. Unfinished attempts include time on the current leg.
+		var steps := (previous if complete else ticks) - int(data.origin)
+		course = {"complete":complete, "progress":splits.size(), "total":_stages.size(),
+			"reason":data.reason, "steps":steps, "seconds":steps*delta, "splits":splits}
+	return {"setup_sha256":_identity.get_slice(".",1), "pid":int(data.pid), "generation":int(data.generation),
+		"start_pilot":int(data.start_pilot), "pilot":int(data.pilot), "ticks":ticks,
+		"seconds":float(data.seconds), "course":course}
 
 
 func _process(_delta: float) -> void:
@@ -295,14 +346,17 @@ func _process(_delta: float) -> void:
 	_hold.queue_free()
 	last_result = _receipt()
 	last_result["exit"] = code
-	last_result["ok"] = code == 0 and last_result.get("accepted",false) == true
+	var returned := _returned(last_result) if code == 0 and last_result.get("accepted",false) == true else {}
+	last_result["ok"] = not returned.is_empty()
+	last_result.merge(returned,true)
 	if not last_result.ok:
 		var report := FileAccess.open(_root.path_join(PROGRESS),FileAccess.READ)
 		if report != null and report.get_length() <= 2048:
 			last_result["startup"] = JSON.parse_string(report.get_as_text())
 			report.close()
 	last_result["cleaned"] = _cleanup()
-	wb.message = "Editor resumed · test copy discarded." if last_result.ok else "Test copy closed before verified play. Your editor is unchanged."
+	result_serial += 1
+	wb.message = "Editor resumed · test copy discarded." if last_result.ok else "Test closed without a verified result. Your editor is unchanged."
 	if not last_result.cleaned: wb.message += " Private test files could not all be removed."
 
 
@@ -358,8 +412,10 @@ func start_child() -> bool:
 		get_tree().quit(2)
 		return true
 	wb._name.text = "disposable-test"
+	_stages = _record.setup.get(Setup.ROUTE_EVENTS,[]).duplicate(true)
 	print("WORKBENCH_TEST_PLAY_STAGE decoded ",parts[2])
 	get_window().title = "CyberSand · Test play"
+	get_window().close_requested.connect(return_to_editor)
 	var row: HFlowContainer = wb.workspace_layout.quick_actions
 	_return_button = wb._button(row,"Return to editor",return_to_editor)
 	_return_button.tooltip_text = "Discard this test copy"
@@ -404,6 +460,7 @@ func _report_startup(host: Control, now: int) -> void:
 
 
 func _update_guest() -> void:
+	if _closing: return
 	var now := Time.get_ticks_msec()
 	if now >= _next_poll:
 		_next_poll = now + 150
@@ -434,26 +491,33 @@ func _update_guest() -> void:
 		if not wb.workspace_layout.apply_preset("Play"):
 			get_tree().quit(6)
 			return
+		var first := int(_stages[0].actor) if not _stages.is_empty() else 0
+		if first != 0 and wb.pilot_id() != first and not wb.pilot_instance(first):
+			get_tree().quit(6)
+			return
+		_start_pilot = wb.pilot_id()
+		_generation = host.last_uploaded_world_generation
 		wb.set_camera(2)
 		_record = {}
 		if not wb.toggle_pause(): get_tree().quit(6)
 		return
-	if host.latest_snapshot == null or host.latest_snapshot.tick_index < 3: return
-	var temporary := _root.path_join(ACK+".writing")
-	var file := FileAccess.open(temporary,FileAccess.WRITE)
-	if file == null:
-		get_tree().quit(7)
+	if host.latest_snapshot == null: return
+	# A very short first stage can pause the World before its third
+	# native tick. An accepted course action already proves play then.
+	if host.latest_snapshot.tick_index < 3 and not (host.paused and not _stages.is_empty() and wb.route.progress > 0):
 		return
-	file.store_string(JSON.stringify({"identity":_identity,"accepted":true,"tick":host.latest_snapshot.tick_index,
-		"generation":host.last_uploaded_world_generation,"actors":wb.applied.actors.size(),
+	# A short headless course probe can observe real gravity/contact work
+	# before returning. Normal interactive guests stay open until closed.
+	if _probe and not _stages.is_empty() and not host.paused and is_instance_valid(host.physical_actor_session) \
+			and host.physical_actor_session.tick < 30: return
+	var ack := {"accepted":true,"tick":host.latest_snapshot.tick_index,"actors":wb.applied.actors.size(),
 		"edits":wb.applied.edits.size(),"layered":is_instance_valid(wb.strata) and wb.strata.has_document(),
 		"display":DisplayServer.get_name(),"frames":Engine.get_frames_drawn(),"drawn":host._initial_workbench_world_drawn,
 		"overview":wb._camera.selected == 2 and host.current_view_size == Setup.extent_of(wb.applied),
 		"collapsed":wb.workspace_layout.collapsed and wb.workspace_layout.preset == "Play",
 		"can_return":_return_button.is_visible_in_tree() and not _return_button.disabled,
-		"isolated":true,"pid":OS.get_process_id()}))
-	file.close()
-	if DirAccess.rename_absolute(temporary,_root.path_join(ACK)) != OK:
+		"isolated":true}
+	if not _publish(ACK,ack):
 		get_tree().quit(7)
 		return
 	_accepted = true
@@ -461,5 +525,49 @@ func _update_guest() -> void:
 	if _probe: return_to_editor()
 
 
+func _publish(filename: String, data: Dictionary) -> bool:
+	data.merge({"identity":_identity,"pid":OS.get_process_id(),"generation":_generation,"start_pilot":_start_pilot})
+	var bytes := JSON.stringify(data).to_utf8_buffer()
+	if bytes.size() > (2048 if filename == ACK else 8192): return false
+	var temporary := _root.path_join(filename+".writing")
+	var file := FileAccess.open(temporary,FileAccess.WRITE)
+	if file == null: return false
+	var stored := file.store_buffer(bytes)
+	file.close()
+	return stored and DirAccess.rename_absolute(temporary,_root.path_join(filename)) == OK
+
+
+func _handback() -> bool:
+	var host: Control = wb.host
+	if host._microscenario_request_serial != _serial or host.last_uploaded_world_generation != _generation \
+			or host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty() \
+			or wb.applied.get(Setup.ROUTE_EVENTS,[]) != _stages: return false
+	var session: Node = host.physical_actor_session
+	var ticks: int = session.tick if is_instance_valid(session) else 0
+	var seconds: float = session._completed_time_seconds if is_instance_valid(session) else 0.0
+	var splits: Array[Dictionary] = []
+	var reason := ""
+	var origin := ticks
+	if not _stages.is_empty():
+		var course: Control = wb.route
+		if (course.progress > 0 and not is_instance_valid(session)) or course.progress > _stages.size() \
+				or course.progress > course.receipts.size(): return false
+		if course._origin >= 0: origin = course._origin
+		for index: int in course.progress:
+			var row: Dictionary = course.receipts[index]
+			if not row.accepted or row.epoch != session.epoch: return false
+			splits.append({"actor":row.actor,"action":row.action,"target":row.target,"tick":row.tick,"steps":row.steps})
+		if course.progress < _stages.size():
+			reason = ("Returned before " + str(_stages[course.progress].label))
+			if not course._queue.is_empty(): reason += " · action pending"
+			elif not course._held.is_empty(): reason += " · " + str(course._held)
+			elif wb.pilot_id() == 0: reason += " · no pilot"
+			reason = reason.left(160)
+	return _publish(RESULT,{"pilot":wb.pilot_id(),"ticks":ticks,"seconds":seconds,
+		"origin":origin,"splits":splits,"reason":reason})
+
+
 func return_to_editor() -> void:
-	if child: get_tree().quit()
+	if not child or _closing: return
+	_closing = true
+	get_tree().quit(8 if _accepted and not _handback() else 0)

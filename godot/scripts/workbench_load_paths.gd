@@ -186,6 +186,15 @@ func _record(key: Vector2i, pair: Dictionary) -> void:
 	path.support = pair.support
 
 
+# A job needs one contact on this turn only. Avoid materialising the
+# presentation history or sharing the live dictionary with a consumer.
+func bearing(epoch: int, step: int, cargo: int, deck: int) -> Dictionary:
+	if epoch != _epoch or _tick != step or _step != step: return {}
+	var pair: Dictionary = _pairs.get(Vector2i(cargo,deck),{})
+	if pair.is_empty() or pair.step != step or pair.upward <= 0.0: return {}
+	return {"upward":pair.upward,"contacts":pair.contacts,"stations":pair.stations}
+
+
 func summary() -> Dictionary:
 	if not _snapshot.is_empty(): return _snapshot
 	var history: Array[Dictionary] = []

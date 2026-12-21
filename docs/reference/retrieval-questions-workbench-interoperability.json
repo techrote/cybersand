@@ -4,6 +4,17 @@
   "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
   "questions": [
     {
+      "id": "WB-RUNS-001",
+      "query": "Where can I compare pilot paths, native tick rate and FPS or see which course stage a Test play child reached?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Runs records on demand. Pause to finish. Pin A for a second drive.",
+        "Native ticks, actor steps and draws are independent.",
+        "A verified child return may be a partial course. Progress stays out of the editor."
+      ]
+    },
+
+    {
       "id": "WB-DISPATCH-001",
       "query": "How do I draw a Dispatch course where Scout must actually ride the ferry rather than just arrive beside it?",
       "canonical": ["architecture/workbench-interoperability.md"],

@@ -629,6 +629,8 @@ func toggle_canvas() -> void:
 	canvas_button.release_focus()
 
 func _sync_groups() -> void:
+	if is_instance_valid(wb.run_desk): wb.run_desk.sync_visibility()
+
 	for control: Control in _camera_controls: control.visible = group_visible("camera")
 	for control: Control in _lab_controls: control.visible = group_visible("labs")
 	if is_instance_valid(_paint_row): _paint_row.visible = not canvas_only

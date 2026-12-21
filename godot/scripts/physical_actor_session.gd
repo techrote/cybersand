@@ -84,6 +84,10 @@ var epoch: int = 0
 var tick: int = 0
 var run_id: String = ""
 var _definitions: Array = []
+# Stable for this configured session. Pilot leases and equipment changes
+# leave roster indices alone. Replacement builds a fresh map.
+var _workbench_slots := {}
+
 var _catalogue: Array = []
 var _workbench_ports: Dictionary = {}
 var _workbench_emitted_at: Dictionary = {}
@@ -361,6 +365,11 @@ func configure(definitions: Array, space: RID, new_epoch: int = 1, diagnostic_ob
 	last_error = ""
 	run_id = Crypto.new().generate_random_bytes(16).hex_encode()
 	_definitions = definitions.duplicate(true)
+	_workbench_slots.clear()
+	for i: int in _definitions.size():
+		if _definitions[i].has("instance_id"):
+			_workbench_slots[int(_definitions[i].instance_id)] = i
+
 	if _definitions[0].has("workbench_options"):
 		bridge = WorkbenchBridge.new()
 		bridge.production_owned_requested = OS.get_cmdline_user_args().has("--rapier-production-owned")
@@ -544,9 +553,7 @@ func takeover(actor_id: int, expected_epoch: int, producer: StringName) -> bool:
 
 func slot_for_instance(instance_id: int) -> int:
 	if not _active or not bridge is WorkbenchBridge: return -1
-	for slot: int in range(_definitions.size()):
-		if int(_definitions[slot].instance_id) == instance_id: return slot
-	return -1
+	return int(_workbench_slots.get(instance_id,-1))
 
 
 func pixelboat_tow_attach(source: int, target: int, target_part: int, expected_epoch: int) -> bool:
@@ -1151,6 +1158,11 @@ func enable_workbench_load_paths(enabled: bool = true, course: bool = false) -> 
 	if _load_paths == null:
 		_load_paths = LoadPaths.new(_rigs, _definitions, epoch, tick, _ambient_completed_physics_step)
 	return true
+
+
+func workbench_bearing(cargo: int, support: int, step: int) -> Dictionary:
+	if not _route_bearing or _load_paths == null or tick != step: return {}
+	return _load_paths.bearing(epoch,step,slot_for_instance(cargo),slot_for_instance(support))
 
 
 func workbench_load_paths() -> Dictionary:
@@ -1952,6 +1964,8 @@ func close() -> void:
 	_actor_errors.clear()
 	_equipment.clear()
 	_definitions.clear()
+	_workbench_slots.clear()
+
 	_catalogue.clear()
 	_body_offsets.clear()
 	_sequences.clear()

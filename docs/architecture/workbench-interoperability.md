@@ -388,6 +388,49 @@ and define reset behaviour. The player can switch back to editing the same
 canvas. Keep isolated workshops as specialist diagnostics during migration.
 
 ## 8. Continuous qualification
+### Runs and returning a playtest
+
+**Local Windows candidate, 21 December 2026.** Runs opens a movable
+comparison panel. Choose To pause or a wall duration, Record, then P if
+paused. Stop, pause or the end of that duration ends a measurement. Close
+the panel or fold the layout to free the viewport while sampling. Select
+a run, Pin A, then compare a second drive. Paths shows pilot centres in
+mint and the pinned path in gold, sampled on accepted physics steps.
+Paths can be compared on equal extents. Different starts or controls can
+also have equal extents. The comparison makes no claim of matched inputs.
+Export writes a new user://playtest-runs JSON file and copies the path.
+Paths and results are session-local until exported. There are six recent
+results and at most one pinned reference. No recording by default.
+
+The reference for each attempt is the installed World, worker, generation,
+backend and actor epoch. Ownership changes interrupt a run. Only observed
+process intervals count. Rates use all elapsed intervals and independent
+native, actor and engine draw deltas. FPS here is submitted draws, not
+monitor scanout. Gaps p95/p99 and JSON sample columns use the last 4,096
+process intervals. The chart shows up to 80 periodic summaries. The path
+holds up to 1,536 points per run. A missing timing or counter is -1. Cost
+means use distinct observed snapshots. Skipped snapshots have no invented
+cost. Shared Structures counts actual committed intervals and separates
+Rapier segments. Its synchronous pump has no asynchronous worker timing.
+Actor-free Structures is outside this recorder's scope. Under Drive the
+live job now consumes only the named pair on the accepted step. An index
+rebuilt with each actor roster resolves sparse pilot IDs.
+
+Test play opens the authored start in another process. A named first
+driver is selected when present. Return ends the run and sends verified
+course progress, splits and simulated time back to Runs. A successful
+round trip can be a partial course. Missing final data is not a finish.
+Progress never migrates into the editor. Pressing Play in the editor
+continues that original World. The handback has its own setup digest
+and does not replace a full gameplay save.
+
+Run the desktop runner groups playtest and harbour-pace, plus pace and
+measure-shared. The save pair draws a custom Wisp delivery and reopens
+the same bytes in a different process. The four harbour arms repeat a
+six-actor pier crossing with and without Studio, Drive and recording.
+See workbench_runs.gd, workbench_run_recorder.gd and workbench_test_play.gd.
+The staged Windows build is independent of the production DLL records.
+
 
 **Required for each affected combination.** Exercise ordinary placement,
 pilot transfer, a real interaction, editable materials, save/reopen, cancellation

@@ -42,7 +42,7 @@ WIDEWORLD = "WIDEWORLD_RESULT"
 LOCKS = "WB_WIDEWORLD_LOCKS"
 # One clean profile per source case. A reader gets its own process and log
 # directory but needs the source profile and a successful write receipt.
-REOPEN = {"author-pair-reopen": "author-pair", "mixed-reopen": "mixed-document", "aviary-reopen": "aviary"}
+REOPEN = {"playtest-pair-reopen": "playtest-pair", "author-pair-reopen": "author-pair", "mixed-reopen": "mixed-document", "aviary-reopen": "aviary"}
 OWNERSHIP = {
     "generation-adoption": Case(3, ADOPTION),
     "step-recovery": Case(3, captures=("step-restored",)),
@@ -114,6 +114,15 @@ CASES = {
     "relay-miss": Case(7, script="test_workbench_relay", args=("--miss",)),
     "pace-stock": Case(8, "WB_MIX_PACING", "test_workbench_mix_pacing", ("--stock",)),
     "pace-shared": Case(8, "WB_MIX_PACING", "test_workbench_mix_pacing", ("--shared",)),
+    "measure-shared": Case(8, "WB_MIX_PACING", "test_workbench_mix_pacing", ("--shared", "--measure")),
+
+    "playtest-pair": Case(8, args=("--pilot-by-instance",), captures=("custom-airmail",)),
+    "playtest-pair-reopen": Case(8, script="test_workbench_playtest_pair",
+                                 args=("--pilot-by-instance", "--reopen"), captures=("custom-delivery",)),
+    "run-desk": Case(8, args=("--pilot-by-instance",), captures=("running", "compare")),
+    **{f"harbour-{arm}": Case(8, script="test_workbench_harbour_pace", args=("--pilot-by-instance", f"--arm={arm}"))
+       for arm in ("plain", "scene", "drive", "record")},
+
     "sim-window": Case(8, "WB_SIM_WINDOW"),
     "scope-whole": Case(8, "WB_SCOPE_DRIVE", "test_workbench_scope_drive", ("--whole",)),
     "scope-tiles": Case(8, "WB_SCOPE_DRIVE", "test_workbench_scope_drive", ("--tiles",)),
@@ -154,6 +163,10 @@ GROUPS = {
     "mixed": ["mixed-inlet", "transfer-quay", "mixed-document", "mixed-yard", "air-deck",
               "ferry", "lift-dock", "breach", "route", "relay", "relay-miss"],
     "pace": ["pace-stock", "pace-shared"],
+    "playtest": ["dispatch", "airmail", "lifeline", "course-studio", "playtest-pair", "playtest-pair-reopen",
+                 "run-desk", "test-play"],
+    "harbour-pace": ["harbour-plain", "harbour-scene", "harbour-drive", "harbour-record"],
+
     "window": ["sim-window", "scope-whole", "scope-tiles"],
     "streaming": [name for name in CASES if name.startswith("frontier-")],
 
@@ -397,12 +410,12 @@ def parse_result(folder, marker, native, revision, name="", graphical=False):
               or not any(r.get("history_before", 0) > 0 and r.get("history_before") == r.get("history_after")
                          and r.get("pump") is False for r in receipts)):
             raise ValueError("missing stopped experiment")
-    if name in ("mixed-document", "mixed-reopen", "author-pair", "author-pair-reopen"):
+    if name in ("mixed-document", "mixed-reopen", "author-pair", "author-pair-reopen", "playtest-pair", "playtest-pair-reopen"):
         receipt = row.get("receipts")
         if not isinstance(receipt, list) or not receipt or not all(isinstance(item, dict) for item in receipt):
             raise ValueError("missing save receipts")
         saved = [item.get("sha256") for item in receipt if item.get("phase") == "saved"]
-        operation = "author" if name in ("mixed-document", "author-pair") else "reopen"
+        operation = "author" if name in ("mixed-document", "author-pair", "playtest-pair") else "reopen"
         if (receipt[0].get("operation") != operation or type(receipt[0].get("pid")) is not int
                 or len(saved) != 1 or not isinstance(saved[0], str) or not re.fullmatch("[0-9a-f]{64}", saved[0])):
             raise ValueError("missing save digest or wrong process receipt")
@@ -423,7 +436,7 @@ def parse_result(folder, marker, native, revision, name="", graphical=False):
         result["recipe_sha256"] = row["recipe_sha256"]
     if marker == "WB_MIX_PACING":
         phases, recipe = row.get("phases"), row.get("recipe_sha256")
-        if (not isinstance(phases, list) or len(phases) != 2 or row.get("arm") != name.removeprefix("pace-")
+        if (not isinstance(phases, list) or len(phases) != 2 or row.get("arm") != name.removeprefix("pace-").removeprefix("measure-")
                 or not isinstance(recipe, str) or not re.fullmatch("[0-9a-f]{64}", recipe)):
             raise ValueError("invalid pacing arm or recipe")
         result["recipe_sha256"] = recipe
