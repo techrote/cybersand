@@ -1444,3 +1444,27 @@ Midge at the finite boundary. The translucent Structures panel partly
 obscures the status. 01 opened paused with Scout, the boat and Wisp.
 Foreground changed during the next interaction. Remaining 01 evidence
 and routes 04–07 are scripted. No owner acceptance or deployment.
+
+
+### Phase 4 instance pilot • 21 December 2026
+
+Local opt-in follow-up `2910fea6cbefc83718d6bd0ab3b79d1c6ae2ce9e`
+branched separately after the Phase 3 evidence commit. The native,
+Rapier and Godot identities are unchanged from Phase 3. Only the
+Workbench selector and a test changed under godot/. The Windows
+Phase4-2910fea6cbef.zip SHA-256 is
+`80abca1e1de1319e5e0550b71fbe3659c009012c44d3407052f79a3ebd1571b7`.
+The extracted player matched its 4,238-file package. The flags for
+both launchers opened the ordinary three-actor quay with
+`--headless --quit-after 240 --max-fps 60`. No visual qualification.
+
+On the extracted player run Godot headless with isolated profiles,
+blit publication and `--script res://tests/test_workbench_instance_pilot.gd`.
+Adding `-- --pilot-by-instance` passed 21 checks. The control passed 5.
+With the option enabled the lifetime and tracked scripts passed 58 and
+52 checks. Each process exited normally without a per-case timeout.
+Under D for 54 physical turns, #4 moved from x 598.00 to 603.21 and #2
+stayed at 464.00. D held across handoff could not command #2. A new
+press drove #2 to 484.03. After removing #2, row 3 selected #4.
+See Phase4-Pilots20/checked. This is a limited pilot selector experiment.
+It does not establish general actor composition or rendered ergonomics.
