@@ -292,6 +292,12 @@ canvas. Search by map, tool or actor. The cards are illustrations. Loading
 uses the existing replacement confirmation and the current document owner.
 Pause before loading. Leave an active Structures lease via Restore start.
 Use --playbook for startup and --panorama to include Meridian.
+A rebuilt Main skips the welcome window. On a piloted instance course,
+Restore start returns control to the first named driver if it is human
+and enabled. This initial selection travels in the replacement setup.
+Previously the last inspector selection could become the starting pilot
+and the welcome dialog reopened when leaving Structures. The lockflight
+test now leaves the ferry selected and checks the recovered start.
 
 Launch with --mixed-yard=lockflight --pilot-by-instance --compose --drive --desk.
 In Drive choose Share Structures, then P. Once Wisp lands and the helm

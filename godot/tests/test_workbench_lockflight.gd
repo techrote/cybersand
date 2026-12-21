@@ -13,7 +13,11 @@ func run() -> void:
 	host = current_scene
 	bench = host.shared_workbench
 	if not await until(installed,"Lockflight ready",20000): finish(); return
-	check(await _cross(),"Lockflight · "+bench.message)
+	if "--playbook" in OS.get_cmdline_user_args():
+		if not await until(func() -> bool: return is_instance_valid(bench.playbook) and bench.playbook.visible,"Guide ready"): finish(); return
+		bench.playbook.hide()
+	if check(await _cross(),"Lockflight · "+bench.message) and not intact:
+		check(await _restore(),"Restore the first stage without the startup window")
 	_key(KEY_W,false)
 	_key(KEY_D,false)
 	await finish()
@@ -132,6 +136,21 @@ func _depart(id: int, button: Key, label: String, stage: int) -> bool:
 	if id==1: check(row.wet_area>0.0,"Tracks entered native Water")
 	await capture(label)
 	return check(bench.route.progress==stage,"Course / "+row.course)
+
+func _restore() -> bool:
+	if not check(bench.pilot_instance(2) and bench.select_instance(2),"Select the ferry after the run"): return false
+	var retired: WeakRef = weakref(seat)
+	if not check(controller.restore_start(),"Exit via Restore start"): return false
+	host = null
+	if not await until(func()->bool: return current_scene!=null and current_scene.get("shared_workbench")!=null and retired.get_ref()==null,
+			"Original crew retired",15000): return false
+	host = current_scene
+	bench = host.shared_workbench
+	if not await until(installed,"Rebuilt start",14000): return false
+	for n: int in 6: await process_frame
+	await capture("restored")
+	return check(bench.route.progress==0 and bench.pilot_id()==3 and not host.workbench_mechanical_active() and host.paused \
+		and not is_instance_valid(bench.playbook),"Wisp ready on the fresh start")
 
 func _rids() -> Array:
 	var ids := []

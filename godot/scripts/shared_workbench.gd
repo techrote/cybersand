@@ -643,6 +643,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	else:
 		get_tree().remove_meta("cybersand_pixelboats_start")
 		get_tree().remove_meta("cybersand_pixelboats_start_model")
+		# Replacing Main during recovery must not replay startup dialogs.
+		_start_in_playbook = false
 		apply.call_deferred(recovery,false,0,false,false,
 			recovery_sources.get("generated_packet",{}),recovery_sources.get("material_baseline",{}),false,
 			{},{},false,{},{},bool(recovery_sources.get("restore_accepted_water",false)))
@@ -2242,12 +2244,28 @@ func reset_selected() -> bool:
 	if selected_id() == 0: return refuse("Choose a flyer under Pilot or select an instance to reset.")
 	return _change_actor(applied,selected_id(),"Reset")
 
+func restore_structures_start() -> bool:
+	# The lease retires this Main. A pending pilot on this instance cannot
+	# reach its successor. Restore the course's explicit first human driver
+	# through the ordinary initial selection on a copy of the start.
+	var start := applied
+	if _pilot_by_instance and pilot_id()>0 and not applied.get("route_events",[]).is_empty():
+		var first := int(applied.route_events[0].actor)
+		var driver := actor(applied,first)
+		if not driver.is_empty():
+			var control := ActorCatalog.control_for(driver)
+			if control.enabled and control.source=="human":
+				start = applied.duplicate()
+				start.selected = first
+	return host.workbench_restart(start,_generated_active,_material_baseline,true)
+
+
 func restore_start() -> bool:
 	if not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty():
 		return refuse("Wait for the current aircraft transaction before restoring its World.")
 	if applied.is_empty(): return refuse("No starting setup is installed.")
 	if host.has_method("workbench_mechanical_active") and (host.workbench_mechanical_active() or _mechanical_owner_retired()):
-		return host.workbench_restart(applied,_generated_active,_material_baseline,true)
+		return restore_structures_start()
 	if host.simulation_worker.has_failed():
 		if not _generated_active.is_empty() or not _material_baseline.is_empty():
 			return refuse("Native owner failed. Save the settled authored start, then restart the application and Load it.")

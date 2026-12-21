@@ -96,7 +96,7 @@ CASES = {
     "lift-dock": Case(6),
     "breach": Case(6, MECHANICS),
     "drive-breach": Case(6, MECHANICS, script="test_workbench_breach", args=("--from-drive",)),
-    "lockflight": Case(6, MECHANICS, args=("--pilot-by-instance","--desk","--compose","--drive"), captures=("loaded","plan","opening","wet","east","crossing","airborne")),
+    "lockflight": Case(6, MECHANICS, args=("--pilot-by-instance","--desk","--compose","--drive","--panorama","--playbook"), captures=("loaded","plan","opening","wet","east","crossing","airborne","restored")),
     "lockflight-intact": Case(6, MECHANICS, script="test_workbench_lockflight", args=("--pilot-by-instance","--desk","--compose","--drive","--intact"), captures=("loaded","plan","opening","wet","east","crossing","airborne")),
 
     "tideworks": Case(6, args=("--pilot-by-instance",), captures=("west-carry", "east-lift", "east-deck", "tideworks")),

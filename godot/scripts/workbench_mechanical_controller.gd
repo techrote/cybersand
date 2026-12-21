@@ -589,7 +589,7 @@ func request_disable() -> void:
 
 func restore_start() -> bool:
 	if bench.applied.is_empty(): return false
-	return host.workbench_restart(bench.applied,bench._generated_active,bench._material_baseline,true)
+	return bench.restore_structures_start()
 
 func _stage_workers() -> void:
 	if _workers.get_selected_id() == 0:
