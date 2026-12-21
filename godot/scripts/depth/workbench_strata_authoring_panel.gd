@@ -4,6 +4,7 @@ extends Node
 ## write and effect change crosses the ordinary Workbench mediator. This object
 ## never receives a native World or submits native mutations itself.
 const PLANES := ["scripted", "effects", "background"]
+const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
 const PLANE_LABELS := ["Rear architecture", "Atmosphere / effects", "Background"]
 const TRANSFORMS := ["identity", "mirror_x", "mirror_y", "rotate_90", "rotate_180", "rotate_270"]
 const TRANSFORM_LABELS := ["Unchanged", "Mirror horizontally", "Mirror vertically", "Rotate 90°", "Rotate 180°", "Rotate 270°"]
@@ -791,7 +792,16 @@ func _fill_catalogue(picker: OptionButton, entries: Array, empty_text: String) -
 	if not entries.is_empty(): picker.select(clampi(old, 0, entries.size() - 1))
 
 
-func refresh(_document: Dictionary, status: String) -> void:
+func refresh(document: Dictionary, status: String) -> void:
+	# Process-only refreshes pass no document. Update the actual effect inputs
+	# only on a scene refresh, before loading even a far-right saved region.
+	if document.has("extent") and _effect_region.size() == 4:
+		var extent := Vector2i(int(document.extent[0]), int(document.extent[1]))
+		var limit := Panorama.EXTENT.x if Panorama.admits(extent) else 2048
+		if _effect_region[0].max_value != limit:
+			_effect_region[0].max_value = limit
+			_effect_region[2].max_value = limit
+			_last_atmosphere_key = ""
 	var state := _dict_call("authoring_state")
 	if not state.is_empty():
 		var harvested_key := JSON.stringify(state.get("harvested_modules", []))

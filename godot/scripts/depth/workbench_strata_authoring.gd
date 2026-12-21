@@ -3,6 +3,7 @@ extends RefCounted
 ## Ordinary Workbench adapter for copied native observations and bounded writes.
 ## It never stores a Play World reference or consumes the worker's result slot.
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
+const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
 const Provenance = preload("res://scripts/depth/strata_authoring_provenance.gd")
 const Module = preload("res://scripts/depth/strata_native_module.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
@@ -279,6 +280,11 @@ func _new_preview() -> bool:
 		"output_image":null, "source_image":null, "mask_image":null, "zero_writes":true}
 	if not controller.enabled():
 		_fail_preview("Enable Strata in Layers before importing or composing native geometry.")
+		return false
+	# Native construction plans address a 2048-wide grid. Reject before a
+	# module key can alias a different row or an import can stage a proposal.
+	if controller.wb.applied.has("extent") and Panorama.admits(Setup.extent_of(controller.wb.applied)):
+		_fail_preview("Import, Compose and Harvest need a canvas up to 2048 per side. Use Paint or Patterns on Panorama.")
 		return false
 	if controller.wb.busy():
 		_fail_preview("Wait for the ordinary Workbench transaction before preparing a native preview.")

@@ -773,6 +773,63 @@ unchanged Flip H path. It does not score the visual quality of the preview.
 
 ## 12. Wideworld — Windows, 20 December 2026
 
+### Meridian and Fieldwork
+
+**Local Windows experiment, 21 December 2026.** Meridian is an authored
+Wideworld variant. The same 8,192 × 512 Play grid carries Scout, Wisp,
+Inlet Runner, the hopper charges, sluices and a severable Dust fuse.
+Camera stops are bookmarks. Background, effects and front are editable
+STRATA stamps and stay at tick zero. Water, fire, actors and gravity
+belong to ordinary Play. No per-district World, catch-up, separate weather
+physics or new solver. Signal Reach, Whole and the streaming study retain
+their separate semantics.
+
+* Start with `--meridian --desk --pilot-by-instance` for Whole or add
+  `--wideworld-signal --signal-tight` for the opt-in camera and basin.
+  `--meridian-play` uses the same authored Play edits without scenery.
+  `--survey=6` frames Cinder. Try D in Scout, W for Wisp or Runner.
+  Show rails returns the tools. Use Find → Meridian to recreate the
+  layered map from another panorama-enabled start after saving your work.
+* Fieldwork is optional on ordinary authored maps. Find → Fieldwork →
+  Design surveys lets a map maker draw a receiver and, optionally, an
+  independent edit rectangle with a named material. Mint marks the
+  measured region. Amber marks the edit. Save start keeps the goals.
+  Cut, Light or Paint + run changes the actual start through PAINT.
+  Running clears paused edit history. Watch measures without a gate.
+  Choose an interval or Until P. Pressing P early samples the shorter run.
+* Try copy uses a fixed interval and a disposable **Whole** start.
+  It performs the gate on that copy and comes back automatically.
+  The editor compares the previous copy at that interval and reports
+  actual ticks. At Cinder try the intact fuse, draw Wall through the middle
+  from above to the wood, then try again. Paint, undo and retry without
+  running down the original. Only finite measurements return.
+  An early close returns no fresh result. Restoring a start clears results.
+
+A survey counts matching stored material IDs. A Water cell may have a partial
+fill. Counts do not establish conserved volume, unique causality or a replay.
+Fieldwork borrows two PAINT context reads, first after an acknowledged gate,
+then after native pause and publication agree. The same World, authored
+generation and region, advancing operation and tick, complete readback,
+and no intervening PAINT actions are required. Automatic pause uses the
+published tick, so the accepted interval can be longer than requested.
+No second consumer of the worker mailbox is introduced.
+
+**Windows evidence.** Rendered development run `east3` on Main with the
+private Phase 3 runtime, Godot 4.7 Compatibility and TITAN RTX, under the
+180-second desktop runner. The Meridian route visited every district in
+one World. At 181 ticks per survey the changes in order were +2622 Sand,
++1760 Sand, +1323 Rust, +4226 Water, +3002 Sand, −1548 Dust, +4792 Water
+and +5472 Dust. With a hand-authored divider the copy retained 774 of
+1350 Dust cells. Without the divider it retained 0 of 1548. The parent
+stayed at tick zero. Drawing both boxes, saving an additional goal and
+stamping at x=7618 survived fresh-process reopen. An earlier trial sampled
+before pause publication and was refused. An earlier timber target
+showed zero loss over 181 ticks. The fuse tests a distinct effect.
+Reproduce with `--graphical --cases fieldwork-reopen meridian` on a
+prepared Windows player. The new 8K layered cases require Windows.
+
+
+
 **Current candidate.** Run `godot --path godot -- --wideworld` or pause in
 the ordinary Workbench and search **Wideworld** in Ctrl+K. Creating the map
 from a current scene requires confirmation. The launch goes through the

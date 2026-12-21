@@ -37,6 +37,13 @@ const ROUTE_EVENTS := "route_events"
 const MAX_ROUTE_EVENTS := 16
 const ROUTE_ACTIONS := ["mark","pause","pilot","release","together","board","carry","tow","lift"]
 const ROUTE_KEYS := ["label","actor","region","action","target"]
+# Survey goals travel with the start. Live samples and pass/fail do not.
+const SURVEYS := "surveys"
+const MAX_SURVEYS := 16
+const MAX_SURVEY_SIDE := 2048 # PAINT's native capture rectangle limit.
+const MAX_SURVEY_CELLS := 65536
+const MAX_GATE_CELLS := 4096
+const SURVEY_KEYS := ["label","hint","region","material","change","gate","ink"]
 # Reject control/format characters, line separators and padded labels.
 static var _invalid_route_text := RegEx.create_from_string("[\\p{C}\\p{Zl}\\p{Zp}]|\\A\\p{Zs}|\\p{Zs}\\z")
 const ROOT_KEYS := ["version","extent","actors","next_id","selected","edits","response","liquid_policy",
@@ -632,6 +639,34 @@ static func valid_route_label(label: Variant) -> bool:
 		and _invalid_route_text.search(label) == null
 
 
+static func survey_error(row: Variant, size: Vector2i) -> String:
+	if not _keys(row,SURVEY_KEYS): return "Missing or unknown survey fields."
+	if not row.label is String or row.label.is_empty() or row.label.length() > 48 \
+			or _invalid_route_text.search(row.label) != null:
+		return "Use 1–48 printable characters for the survey name."
+	if not row.hint is String or row.hint.length() > 160 or _invalid_route_text.search(row.hint) != null:
+		return "Use up to 160 printable characters for the hint."
+	if not valid_finish_region(row.region,size):
+		return "Choose a non-empty survey region of whole cells inside the canvas."
+	var region := Rect2i(int(row.region[0]),int(row.region[1]),int(row.region[2]),int(row.region[3]))
+	if region.size.x > MAX_SURVEY_SIDE or region.size.y > MAX_SURVEY_SIDE:
+		return "Each side of a survey region can span up to 2,048 cells."
+	var area := region.get_area()
+	if area > MAX_SURVEY_CELLS: return "Measure up to 65,536 cells per survey."
+	if not _integer(row.change,-area,area) or int(row.change) == 0:
+		return "Choose a nonzero gain or loss of at most %d cells." % area
+	if not _stamp_material(row.material) or not _stamp_material(row.ink):
+		return "Choose native materials for both the survey and its gate."
+	if not row.gate is Array: return "Use a gate rectangle or an empty array."
+	if not row.gate.is_empty():
+		if not valid_finish_region(row.gate,size):
+			return "Choose a gate of whole cells inside the canvas."
+		var gate := Rect2i(int(row.gate[0]),int(row.gate[1]),int(row.gate[2]),int(row.gate[3]))
+		if gate.get_area() > MAX_GATE_CELLS: return "A gate may cover up to 4,096 cells."
+		if gate.intersects(region): return "Keep the gate outside the survey region."
+	return ""
+
+
 static func route_uses_target(action: String) -> bool:
 	return action in ["pilot","together","board","carry","tow","lift"]
 
@@ -726,6 +761,7 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	if not value is Dictionary or not _keys(value,ROOT_KEYS + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) \
 			+ ([FINISH_REGION] if value.has(FINISH_REGION) else []) \
 			+ ([ROUTE_EVENTS] if value.has(ROUTE_EVENTS) else []) \
+			+ ([SURVEYS] if value.has(SURVEYS) else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
 			+ ([Pixelboats.KEY] if value.has(Pixelboats.KEY) else []) \
 			+ (["ambient_authoring"] if value.has("ambient_authoring") else []) + (["pixelflyers_environment"] if value.has("pixelflyers_environment") else []) \
@@ -743,6 +779,13 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	if not CanvasLimits.valid(size): return CanvasLimits.error(size)
 	if value.has(FINISH_REGION) and not valid_finish_region(value[FINISH_REGION],size):
 		return "Finish region must be a non-empty rectangle of whole cells inside the canvas."
+	if value.has(SURVEYS):
+		var surveys: Variant = value[SURVEYS]
+		if not surveys is Array or surveys.is_empty() or surveys.size() > MAX_SURVEYS:
+			return "Add 1–16 surveys or remove the field to clear them."
+		for index: int in surveys.size():
+			var problem := survey_error(surveys[index],size)
+			if not problem.is_empty(): return "Survey %d · " % (index+1) + problem
 	if value.has("pixelflyers_weather"):
 		var weather_error := preload("res://scripts/pixelflyers/atmosphere_runtime.gd").validate_snapshot(value.pixelflyers_weather)
 		if not weather_error.is_empty(): return "Invalid shared weather: "+weather_error
@@ -1060,6 +1103,9 @@ static func canonical_start(setup_data: Dictionary) -> Dictionary:
 	for key: String in ["extent","source","liquid_policy"]:
 		setup_data[key] = Array(PackedInt32Array(setup_data[key]))
 	canonical_route_numbers(setup_data)
+	for row: Dictionary in setup_data.get(SURVEYS,[]):
+		for key: String in ["material","change","ink"]: row[key] = int(row[key])
+		for key: String in ["region","gate"]: row[key] = Array(PackedInt32Array(row[key]))
 	for i: int in setup_data.edits.size():
 		setup_data.edits[i] = Array(PackedInt32Array(setup_data.edits[i]))
 	for a: Dictionary in setup_data.actors:

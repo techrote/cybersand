@@ -34,7 +34,7 @@ const SYSTEMS := [
 	["Water Lab","tools.water"],["Boating","tools.boats"],["Hull physics","tools.boat_physics"],
 	["Flight & Wind","tools.pixelflyers"],["Structures & Mechanics","tools.mechanics"],
 	["Simulation area","workspace.area"],["Engine Lab","tools.engine"],
-	["Make a map"],["Patterns","studio.patterns"],["Copperlight","yard.copperlight"],["Creative tools","tools.creative"],["Materials Lab","tools.materials"],
+	["Make a map"],["Patterns","studio.patterns"],["Fieldwork","fieldwork.toggle"],["Copperlight","yard.copperlight"],["Creative tools","tools.creative"],["Materials Lab","tools.materials"],
 	["Strata Theatre","tools.strata"],["Architecture","tools.architecture"],["Generator","tools.generator"],
 	["Art batches","tools.art"],["Batch Lab","tools.batch"],["Reciprocal assembly","tools.assembly"]]
 var wb: Control

@@ -17,6 +17,13 @@ const RESULT := "result.json"
 const CLOSE := "return.request"
 const PROGRESS := "startup.json"
 const MAX_START := 20 * 1024 * 1024
+const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
+var _survey := -1
+var _interval := 0
+var _target := {}
+var _trial_started := false
+var _trial_result := {}
+
 
 var wb: Control
 var child := false
@@ -56,7 +63,10 @@ static func _match(path: String, digest: String) -> bool:
 
 
 static func _valid(parts: PackedStringArray) -> bool:
-	return parts.size() == 4 and _hex(parts[0],32) and _hex(parts[1],64) \
+	if parts.size() not in [4,6]: return false
+	if parts.size()==6 and (not parts[4].is_valid_int() or str(int(parts[4]))!=parts[4] or int(parts[4])<0 \
+			or int(parts[4])>=Setup.MAX_SURVEYS or parts[5] not in ["60","180","360","720"]): return false
+	return _hex(parts[0],32) and _hex(parts[1],64) \
 		and parts[2] in KINDS and parts[3] in ["play","verify"]
 
 
@@ -102,6 +112,8 @@ static func _boot(key: String, parts: PackedStringArray) -> int:
 		args.append_array(PackedStringArray(["--rendering-method","gl_compatibility","--rendering-driver","opengl3",
 			"--windowed","--resolution","1280x720","--single-window"]))
 	args.append_array(PackedStringArray(["--",GAME+key]))
+	if Panorama.enabled(): args.append("--panorama")
+
 	# Wait here, never on the editor's UI or simulation owner. The parent can
 	# retire the profile only once the guest has released its runtime handles.
 	return OS.execute(OS.get_executable_path(),args)
@@ -117,7 +129,7 @@ static func route(launcher: Control) -> bool:
 	var boot := args[0].begins_with(BOOT)
 	var key := args[0].trim_prefix(BOOT if boot else GAME)
 	var parts := key.split(".")
-	if args.size() != 1 or not _valid(parts):
+	if not (args.size()==1 or (args.size()==2 and args[1]=="--panorama" and Panorama.enabled())) or not _valid(parts):
 		tree.quit(2)
 	elif boot:
 		tree.quit(_boot(key,parts))
@@ -198,11 +210,23 @@ func _stage(token: String) -> String:
 	var digest := FileAccess.get_sha256(destination)
 	if digest.length() != 64: return "Could not verify the test copy."
 	_identity = ".".join([token,digest,kind,"verify" if _probe else "play"])
+	if _survey>=0: _identity += ".%d.%d" % [_survey,_interval]
+
 	_stages = wb.applied.get(Setup.ROUTE_EVENTS,[]).duplicate(true)
 	return ""
 
 
 func request() -> bool:
+	return _launch(-1,0)
+
+
+func try_survey(index: int, ticks: int) -> bool:
+	if index<0 or index>=wb.applied.get(Setup.SURVEYS,[]).size() or ticks not in [60,180,360,720]:
+		return wb.refuse("Pick a survey and a fixed interval.")
+	return _launch(index,ticks)
+
+
+func _launch(index: int, ticks: int) -> bool:
 	var blocked := reason()
 	if not blocked.is_empty(): return wb.refuse(blocked)
 	if wb.modal_input_blocked(): return wb.refuse("Close the current dialog first.")
@@ -215,10 +239,15 @@ func request() -> bool:
 		return wb.refuse("Cannot create an isolated test profile.")
 	last_result = {}
 	_probe = DisplayServer.get_name() == "headless"
+	_survey = index
+	_interval = ticks
+	_target = wb.applied[Setup.SURVEYS][index].duplicate(true) if index>=0 else {}
 	var failure := _stage(token)
 	if failure.is_empty():
-		_pid = OS.create_process(OS.get_executable_path(),PackedStringArray(["--headless","--path",_project(),
-			"--log-file",_root.path_join("boot.log"),"--",BOOT+_identity]))
+		var args := PackedStringArray(["--headless","--path",_project(),
+			"--log-file",_root.path_join("boot.log"),"--",BOOT+_identity])
+		if Panorama.admits(Setup.extent_of(wb.applied)): args.append("--panorama")
+		_pid = OS.create_process(OS.get_executable_path(),args)
 		if _pid <= 0: failure = "Test process could not start."
 	if not failure.is_empty():
 		_cleanup()
@@ -291,6 +320,7 @@ func _receipt(filename: String = ACK) -> Dictionary:
 # authenticated split boundaries. Never import the child's edited document.
 func _returned(ack: Dictionary) -> Dictionary:
 	var data := _receipt(RESULT)
+
 	if not data.has_all(["pid","generation","start_pilot","pilot","ticks","seconds","origin","splits","reason"]) \
 			or not Setup._integer(data.pid,1,4294967295) or data.pid == OS.get_process_id() or data.pid != ack.get("pid") \
 			or not Setup._integer(data.generation,1,9007199254740991) or data.generation != ack.get("generation") \
@@ -301,6 +331,12 @@ func _returned(ack: Dictionary) -> Dictionary:
 	for id: Variant in [data.start_pilot,data.pilot]:
 		if not Setup._integer(id,0,2147483646) or (id != 0 and wb.actor(wb.applied,int(id)).is_empty()): return {}
 	if not _stages.is_empty() and _stages[0].actor != 0 and data.start_pilot != _stages[0].actor: return {}
+	if _survey>=0:
+		var trial: Dictionary = wb.fieldwork.validate_return(data.get("trial"),_survey,_target,_interval,ack)
+		if trial.is_empty(): return {}
+		return {"trial":trial,"setup_sha256":_identity.get_slice(".",1),"pid":int(data.pid),
+			"generation":int(data.generation),"pilot":int(data.pilot),"ticks":int(data.ticks),
+			"seconds":float(data.seconds),"course":{}}
 	var ticks := int(data.ticks)
 	var delta := float(data.seconds) / ticks if ticks > 0 else 0.0
 	if ticks > 0 and delta <= 0.0: return {}
@@ -358,6 +394,10 @@ func _process(_delta: float) -> void:
 	result_serial += 1
 	wb.message = "Editor resumed · test copy discarded." if last_result.ok else "Test closed without a verified result. Your editor is unchanged."
 	if not last_result.cleaned: wb.message += " Private test files could not all be removed."
+	if _survey>=0:
+		if last_result.ok: wb.fieldwork.receive_trial(_survey,returned.trial)
+		else: wb.fieldwork.trial_stopped()
+
 
 
 # Delete only the scratch directory created by this launch. Never follow links
@@ -413,6 +453,14 @@ func start_child() -> bool:
 		return true
 	wb._name.text = "disposable-test"
 	_stages = _record.setup.get(Setup.ROUTE_EVENTS,[]).duplicate(true)
+	if parts.size()==6:
+		_survey = int(parts[4])
+		_interval = int(parts[5])
+		if _survey>=_record.setup.get(Setup.SURVEYS,[]).size():
+			get_tree().quit(2)
+			return true
+		_target = _record.setup[Setup.SURVEYS][_survey].duplicate(true)
+
 	print("WORKBENCH_TEST_PLAY_STAGE decoded ",parts[2])
 	get_window().title = "CyberSand · Test play"
 	get_window().close_requested.connect(return_to_editor)
@@ -497,11 +545,28 @@ func _update_guest() -> void:
 			return
 		_start_pilot = wb.pilot_id()
 		_generation = host.last_uploaded_world_generation
-		wb.set_camera(2)
 		_record = {}
-		if not wb.toggle_pause(): get_tree().quit(6)
+		if _survey>=0:
+			if not wb.fieldwork.prepare_trial(_survey,_interval): get_tree().quit(6)
+		else:
+			wb.set_camera(2)
+			if not wb.toggle_pause(): get_tree().quit(6)
 		return
 	if host.latest_snapshot == null: return
+	if _survey>=0:
+		if not _trial_started:
+			if wb.busy() or wb.paint_editor.art_context_state().busy: return
+			_trial_started = true
+			if not wb.fieldwork.begin(not _target.gate.is_empty()): get_tree().quit(6)
+			return
+		if not wb.fieldwork._phase.is_empty(): return
+		if not wb.fieldwork.results.has(_survey):
+			get_tree().quit(6)
+			return
+		_trial_result = wb.fieldwork.results[_survey].duplicate(true)
+		if _trial_result.steps < _interval:
+			get_tree().quit(6)
+			return
 	# A very short first stage can pause the World before its third
 	# native tick. An accepted course action already proves play then.
 	if host.latest_snapshot.tick_index < 3 and not (host.paused and not _stages.is_empty() and wb.route.progress > 0):
@@ -522,7 +587,7 @@ func _update_guest() -> void:
 		return
 	_accepted = true
 	print("WORKBENCH_TEST_PLAY_STAGE tick ",host.latest_snapshot.tick_index)
-	if _probe: return_to_editor()
+	if _probe or _survey>=0: return_to_editor()
 
 
 func _publish(filename: String, data: Dictionary) -> bool:
@@ -545,6 +610,10 @@ func _handback() -> bool:
 	var session: Node = host.physical_actor_session
 	var ticks: int = session.tick if is_instance_valid(session) else 0
 	var seconds: float = session._completed_time_seconds if is_instance_valid(session) else 0.0
+	if _survey>=0:
+		if _trial_result.is_empty(): return false
+		return _publish(RESULT,{"pilot":wb.pilot_id(),"ticks":ticks,"seconds":seconds,
+			"origin":0,"splits":[],"reason":"","trial":_trial_result})
 	var splits: Array[Dictionary] = []
 	var reason := ""
 	var origin := ticks

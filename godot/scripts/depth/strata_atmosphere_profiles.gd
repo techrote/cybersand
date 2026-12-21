@@ -3,6 +3,7 @@ extends RefCounted
 ## Authored visual motifs, never native material state or physical lighting.
 ## Seeds and settings persist. Presentation phase deliberately does not.
 const VERSION := 1
+const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
 const MAX_EFFECTS := 12
 const MAX_MOTIFS := 384
 const MAX_PER_EFFECT := 96
@@ -55,7 +56,8 @@ static func validate(configuration: Variant, extent: Vector2i) -> String:
 	if not configuration.enabled is bool or not configuration.paused is bool \
 			or not _integer(configuration.seed, 0, 2147483647):
 		return "Atmosphere enable, pause or seed is invalid."
-	if extent.x < 1 or extent.y < 1 or extent.x > 2048 or extent.y > 2048:
+	var wide := Panorama.admits(extent)
+	if not wide and (extent.x < 1 or extent.y < 1 or extent.x > 2048 or extent.y > 2048):
 		return "Atmosphere requires an admitted native canvas extent."
 	if not configuration.effects is Array or configuration.effects.size() > MAX_EFFECTS:
 		return "Atmosphere supports at most twelve authored regions."
@@ -71,7 +73,7 @@ static func validate(configuration: Variant, extent: Vector2i) -> String:
 		if not effect.region is Array or effect.region.size() != 4:
 			return "Atmosphere region must contain x, y, width and height."
 		for index: int in 4:
-			if not _integer(effect.region[index], 0 if index < 2 else 1, 2048):
+			if not _integer(effect.region[index], 0 if index < 2 else 1, extent.x if wide and index % 2 == 0 else 2048):
 				return "Atmosphere region coordinates must be bounded integers."
 		if int(effect.region[0]) + int(effect.region[2]) > extent.x \
 				or int(effect.region[1]) + int(effect.region[3]) > extent.y:

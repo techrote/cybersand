@@ -42,7 +42,7 @@ WIDEWORLD = "WIDEWORLD_RESULT"
 LOCKS = "WB_WIDEWORLD_LOCKS"
 # One clean profile per source case. A reader gets its own process and log
 # directory but needs the source profile and a successful write receipt.
-REOPEN = {"patterns-reopen": "patterns", "playtest-pair-reopen": "playtest-pair", "author-pair-reopen": "author-pair", "mixed-reopen": "mixed-document", "aviary-reopen": "aviary"}
+REOPEN = {"fieldwork-reopen": "fieldwork", "patterns-reopen": "patterns", "playtest-pair-reopen": "playtest-pair", "author-pair-reopen": "author-pair", "mixed-reopen": "mixed-document", "aviary-reopen": "aviary"}
 OWNERSHIP = {
     "generation-adoption": Case(3, ADOPTION),
     "step-recovery": Case(3, captures=("step-restored",)),
@@ -155,6 +155,10 @@ CASES = {
     "wideworld": Case(12, WIDEWORLD),
     "wideworld-tiles": Case(12, WIDEWORLD, "test_workbench_wideworld", ("--wideworld-buffered",)),
     "wideworld-locks": Case(12, LOCKS),
+    "fieldwork": Case(12, args=("--pilot-by-instance","--panorama","--desk"), captures=("trial","designer")),
+    "fieldwork-reopen": Case(12, script="test_workbench_fieldwork", args=("--pilot-by-instance","--panorama","--desk","--reopen"), captures=("stars",)),
+    "meridian": Case(12, args=("--pilot-by-instance","--panorama","--signal-tight","--desk"), captures=("coast-0","coast-7","field-3","field-5")),
+
 }
 GROUPS = {
     "all": list(CASES),
@@ -417,12 +421,12 @@ def parse_result(folder, marker, native, revision, name="", graphical=False):
               or not any(r.get("history_before", 0) > 0 and r.get("history_before") == r.get("history_after")
                          and r.get("pump") is False for r in receipts)):
             raise ValueError("missing stopped experiment")
-    if name in ("patterns", "patterns-reopen", "mixed-document", "mixed-reopen", "author-pair", "author-pair-reopen", "playtest-pair", "playtest-pair-reopen"):
+    if name in ("fieldwork", "fieldwork-reopen", "patterns", "patterns-reopen", "mixed-document", "mixed-reopen", "author-pair", "author-pair-reopen", "playtest-pair", "playtest-pair-reopen"):
         receipt = row.get("receipts")
         if not isinstance(receipt, list) or not receipt or not all(isinstance(item, dict) for item in receipt):
             raise ValueError("missing save receipts")
         saved = [item.get("sha256") for item in receipt if item.get("phase") == "saved"]
-        operation = "author" if name in ("patterns", "mixed-document", "author-pair", "playtest-pair") else "reopen"
+        operation = "author" if name in ("fieldwork", "patterns", "mixed-document", "author-pair", "playtest-pair") else "reopen"
         if (receipt[0].get("operation") != operation or type(receipt[0].get("pid")) is not int
                 or len(saved) != 1 or not isinstance(saved[0], str) or not re.fullmatch("[0-9a-f]{64}", saved[0])):
             raise ValueError("missing save digest or wrong process receipt")

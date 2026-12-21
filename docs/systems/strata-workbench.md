@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Opt-in four-plane authored composition, native import and construction, presentation-only atmosphere, ownership and versioned persistence
 canonical-for: [workbench-strata-composition, workbench-strata-ownership, workbench-strata-persistence]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-12-21
 related-documents: [strata-authoring.md, strata-environments.md, depth-layers-and-parallax.md, ../architecture/shared-workbench-authoring-data.md, ../operations/strata-workbench-evaluation.md, ../decisions/2026-11-14-owner-authoring-intent.md]
 ---
 
@@ -83,6 +83,16 @@ accepts an explicit backing extent for Workbench, preserving its existing 1024²
 default for old callers. Workbench extent is 512–2048 cells per axis in multiples
 of 64, including rectangular canvases. No scaling or truncation of authored
 material data is hidden in the adapter.
+
+**Local Windows exception, 21 December 2026.** With `--panorama` or
+`--meridian` only, [Meridian](../architecture/workbench-interoperability.md#meridian-and-fieldwork)
+also admits exactly 8192 × 512, the same area as 2048². The native
+diagnostic constructor cannot admit that width. The candidate instead
+prepares each wide decorative plane through the existing actor-free
+Workbench construction bridge, then keeps it static. Paint, Patterns,
+atmospheric regions and named level saves work in that envelope.
+The 2048-stride Import, Compose and Harvest previews refuse the wide
+shape. No file opts its reader in. Reopen with the same option.
 
 The existing play drawable and actor overlays stay in the existing host. While
 enabled, a private material derives its program from the accepted palette shader:

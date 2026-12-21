@@ -49,6 +49,8 @@ The [Dispatch course editor](../architecture/workbench-interoperability.md#dispa
 [Runs and playtest return](../architecture/workbench-interoperability.md#runs-and-returning-a-playtest) provide optional play measurements, path comparisons and stage results in the editor.
 [Desk and Find](../architecture/workbench-interoperability.md#desk-and-find) offer compact navigation, contextual control search, favourites and saved layouts in the local Windows candidate.
 [Patterns and Copperlight](../architecture/workbench-interoperability.md#patterns-and-copperlight) integrate reusable material motifs, decorative recipe review and two layered vehicle courses in that same candidate.
+[Meridian and Fieldwork](../architecture/workbench-interoperability.md#meridian-and-fieldwork) add an opt-in Windows panorama, editable material goals and reversible trials in the same Workbench.
+
 
 
 

@@ -157,6 +157,8 @@ var _start_in_scene := "--compose" in OS.get_cmdline_user_args() or _start_in_dr
 
 var goal: Control
 var wideworld: Node
+var fieldwork: Control
+
 var frontier: Node
 var test_play: Node
 var run_desk: Control
@@ -571,6 +573,9 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	goal.mount(self)
 	wideworld = preload("res://scripts/workbench_wideworld_tour.gd").new()
 	wideworld.mount(self)
+	fieldwork = preload("res://scripts/workbench_fieldwork.gd").new()
+	fieldwork.mount(self)
+
 	frontier = preload("res://scripts/workbench_frontier.gd").new()
 	frontier.mount(self)
 
@@ -628,7 +633,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		Aviary.open.call_deferred(self)
 	elif recovery.is_empty() and get_tree().get_meta("cybersand_wideworld",false):
 		get_tree().remove_meta("cybersand_wideworld")
-		wideworld.create.call_deferred("--wideworld-buffered" in OS.get_cmdline_user_args(),"--wideworld-signal" in OS.get_cmdline_user_args())
+		wideworld.create.call_deferred("--wideworld-buffered" in OS.get_cmdline_user_args(),"--wideworld-signal" in OS.get_cmdline_user_args(),
+			"--meridian" in OS.get_cmdline_user_args() or "--meridian-play" in OS.get_cmdline_user_args())
 	elif recovery.is_empty(): new_canvas.call_deferred()
 	else:
 		get_tree().remove_meta("cybersand_pixelboats_start")
@@ -1897,6 +1903,7 @@ func installed(candidate: Dictionary) -> void:
 	if scene_composer != null: scene_composer.installed(retained_cells)
 	if reciprocal_panel != null: reciprocal_panel.native_installed(candidate)
 	pixelboats.installed()
+	fieldwork.installed()
 	wideworld.installed(installed_request_serial,retained_cells)
 	frontier.installed(installed_request_serial,retained_cells)
 

@@ -3,6 +3,7 @@ extends Node
 ## The ordinary Workbench join. It borrows the existing play host and owns only
 ## three static decorative native Worlds plus their copied presentation data.
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
+const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
 const Owner = preload("res://scripts/depth/workbench_layer_owner.gd")
 const Presentation = preload("res://scripts/depth/workbench_strata_presentation.gd")
 const LayerPanel = preload("res://scripts/depth/workbench_strata_panel.gd")
@@ -1071,8 +1072,10 @@ func add_atmosphere(preset: String, plane: String, region: Rect2i, seed: int) ->
 
 func add_atmosphere_profile(preset: String, plane: String, region: Array, seed: int) -> bool:
 	if region.size() != 4: return _refuse("An effect region needs x, y, width and height.")
-	for component: Variant in region:
-		if not Setup._integer(component, 0, 2048): return _refuse("Effect coordinates must be bounded integer cells.")
+	var wide := not _document.is_empty() and Panorama.admits(Document.extent_of(_document))
+	for i: int in 4:
+		if not Setup._integer(region[i], 0, Panorama.EXTENT.x if wide and i % 2 == 0 else 2048):
+			return _refuse("Effect coordinates must be bounded integer cells.")
 	return add_atmosphere(preset, plane, Rect2i(int(region[0]), int(region[1]), int(region[2]), int(region[3])), seed)
 
 

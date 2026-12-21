@@ -82,7 +82,8 @@ func _ready() -> void:
 		get_tree().set_meta("cybersand_aviary",true)
 		launch.call_deferred("shared_workbench")
 		return
-	if first_launch and ("--wideworld" in OS.get_cmdline_user_args() or "--wideworld-buffered" in OS.get_cmdline_user_args() or "--wideworld-signal" in OS.get_cmdline_user_args()):
+	var world_modes := ["--meridian","--meridian-play","--wideworld","--wideworld-buffered","--wideworld-signal"]
+	if first_launch and world_modes.any(func(mode: String) -> bool: return mode in OS.get_cmdline_user_args()):
 		get_tree().set_meta("cybersand_wideworld",true)
 		launch.call_deferred("shared_workbench")
 		return

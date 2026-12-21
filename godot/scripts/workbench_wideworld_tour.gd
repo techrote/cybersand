@@ -3,6 +3,10 @@ extends Node
 # existing pilot actions. No per-district scenes, clocks or material authority.
 const Recipe = preload("res://scripts/workbench_wideworld.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
+const Meridian = preload("res://scripts/workbench_meridian.gd")
+var _meridian := false
+var _offer_sky := false
+
 const CREW := [
 	["Scout","pixeltank_scout",Vector2(244,294),"A/D drive · S brake"],
 	["Wisp","pxf_wisp",Vector2(410,64),"W lift · A/D turn"],
@@ -34,23 +38,29 @@ func mount(bench: Control) -> void:
 		"Replace this start with an editable 8,192 × 512 native canvas and three vehicles.",request)
 	wb.actions.register_action("wideworld.route","Wideworld · Show or hide stops",
 		"Tour eight camera locations on an 8,192 × 512 canvas. The map stays in place.",toggle_route)
+	if preload("res://scripts/depth/workbench_panorama.gd").enabled():
+		wb.actions.register_action("wideworld.meridian","Meridian · Wideworld with Fieldwork…",
+			"Create an editable eight-district panorama with three pilots and eight experiments.",request.bind(true))
+
 
 func _key() -> Array:
 	return [wb.host.last_uploaded_world_generation,wb.host._microscenario_request_serial,
 		wb.host._physical_epoch,wb.paint_editor.art_context_state().source]
 
-func request() -> bool:
+func request(panorama: bool = false) -> bool:
 	if not wb._editable_authored_world(): return false
 	if wb.host.workbench_mechanical_active(): return wb.refuse("End Structures before creating Wideworld.")
 	if not wb.host.paused: return wb.refuse("Pause before replacing the map.")
 	if not is_instance_valid(confirm):
 		confirm = ConfirmationDialog.new()
-		confirm.title = "Create Wideworld"
 		confirm.dialog_text = "Replace this map and its actors with eight connected districts?\nUnsaved edits and live progress will be lost. Save your start first."
-		confirm.ok_button_text = "Create Wideworld"
 		add_child(confirm)
 		confirm.confirmed.connect(_confirmed)
 	_source = _key()
+	_offer_sky = panorama
+	confirm.title = "Create Meridian" if panorama else "Create Wideworld"
+	confirm.ok_button_text = confirm.title
+
 	confirm.popup_centered()
 	return true
 
@@ -58,9 +68,9 @@ func _confirmed() -> void:
 	if _source != _key() or not wb.host.paused or not wb._editable_authored_world() or wb.host.workbench_mechanical_active():
 		wb.refuse("The map changed. Pause and request Wideworld again.")
 		return
-	create()
+	create(_offer_sky,_offer_sky,_offer_sky)
 
-func create(buffered: bool = false, with_basin: bool = false) -> bool:
+func create(buffered: bool = false, with_basin: bool = false, meridian: bool = false) -> bool:
 	if wb.host.has_method(&"persistent_operation_allowed") and not str(wb.host.call(&"persistent_operation_allowed","strata",{})).is_empty():
 		return wb.refuse("Leave the persistent profile before loading Wideworld.")
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
@@ -70,7 +80,11 @@ func create(buffered: bool = false, with_basin: bool = false) -> bool:
 		data.next_id += 1
 	data.selected = 1
 	data[Setup.FINISH_REGION] = [342,268,32,52]
-	if not wb.apply(data,false,0,false,false,{},{},false): return false
+	if meridian: Meridian.furnish(data)
+	if meridian and "--meridian-play" not in OS.get_cmdline_user_args():
+		if not wb.ensure_strata().load_document({"setup":data,"document":Meridian.panorama()}): return false
+	elif not wb.apply(data,false,0,false,false,{},{},false): return false
+	_meridian = meridian
 	pending = wb._pending_request_serial
 	_buffered = buffered or with_basin
 	_signal_start = with_basin
@@ -84,12 +98,18 @@ func installed(serial: int, retained: bool) -> void:
 		if is_instance_valid(row): row.hide()
 		return
 	if not fresh:
+		if not retained and wb.applied.has(Setup.SURVEYS) and not wb.test_play.child:
+			_build_bar()
+			row.show()
+			visit(0)
+			wb.fieldwork.show_strip(false)
+			return
 		if retained: return
 		if is_instance_valid(row):
 			row.hide()
 			_visited = false
 		return
-	wb._name.text = "wideworld-"+str(int(Time.get_unix_time_from_system()))+"-"+str(Time.get_ticks_msec())
+	wb._name.text = ("meridian-" if _meridian else "wideworld-")+str(int(Time.get_unix_time_from_system()))+"-"+str(Time.get_ticks_msec())
 	wb.workspace_layout.apply_preset("Studio")
 	_build_bar()
 	row.show()
@@ -97,6 +117,13 @@ func installed(serial: int, retained: bool) -> void:
 	wb.message = "Wideworld · P to play. Choose a vehicle to pilot or a district to inspect. Edit the same World with PAINT."
 	var generation := int(wb.host.latest_snapshot.physics_world_generation)
 	if _buffered: _select_buffer.call_deferred(generation)
+	if _meridian:
+		wb.fieldwork.show_strip(false)
+		if "--desk" in OS.get_cmdline_user_args(): wb.workspace_layout.studio.show_tools(false)
+
+		for arg: String in OS.get_cmdline_user_args():
+			if arg.begins_with("--survey="): wb.fieldwork.choose.call_deferred(int(arg.trim_prefix("--survey="))-1)
+
 	print("WIDEWORLD_READY ",JSON.stringify({"serial":serial,"actors":wb.applied.actors.size(),"extent":wb.applied.extent,
 		"generation":generation,"pilot":wb.pilot_id(),"preset":wb.workspace_layout.preset}))
 
@@ -203,6 +230,8 @@ func _build_bar() -> void:
 
 	_area_hint()
 	wb._button(row,"Hide",row.hide).tooltip_text = "Ctrl+K → Wideworld → Show or hide stops"
+	wb._button(row,"Fieldwork",wb.fieldwork.toggle).tooltip_text = "Measure material changes. Set your own targets."
+
 	info = Label.new()
 	info.clip_text = true
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -234,6 +263,8 @@ func visit(index: int) -> bool:
 	var span := Vector2i(1024,512)
 	wb.camera_navigation._restore({"origin":Vector2(stop[1])-Vector2(span)*0.5,"size":span})
 	_hint(stop[2])
+	wb.fieldwork.district(index)
+
 	wb.message = "Camera · "+str(stop[0])+" · Alt+Left to return"
 	return true
 
@@ -255,10 +286,19 @@ func pilot(index: int) -> bool:
 					distance = d
 					_current = i
 			menu.select(_current)
+			wb.fieldwork.district(_current)
+
 
 		_hint(spec[3]+" · P play/pause")
 		return true
 	return wb.refuse("No %s on this map. Use Actors to place one." % spec[0])
+
+func sync_position(world_x: int) -> void:
+	if not is_instance_valid(row) or not row.visible: return
+	_current = clampi(world_x/1024,0,Recipe.STOPS.size()-1)
+	menu.select(_current)
+	_hint(Recipe.STOPS[_current][2])
+
 
 func _hint(text: String) -> void:
 	info.text = text

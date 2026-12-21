@@ -4,6 +4,22 @@
   "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
   "questions": [
     {
+      "id": "WB-MERIDIAN-001",
+      "query": "How do I test a firebreak in Meridian Fieldwork while leaving the Wideworld editor untouched?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Try copy uses a fixed interval and a disposable Whole start.",
+        "Mint marks the measured region.",
+        "Watch measures without a gate."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_fieldwork.gd::try_copy",
+        "../godot/scripts/workbench_test_play.gd::try_survey",
+        "../godot/scripts/workbench_surveys.gd::compare"
+      ]
+    },
+
+    {
       "id": "WB-PATTERNS-001",
       "query": "How do I use the Patterns rail to decorate Copperlight or review a local art recipe at the same camera?",
       "canonical": ["architecture/workbench-interoperability.md"],

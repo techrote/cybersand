@@ -4,13 +4,22 @@ status: Current
 document-kind: contract
 scope: Shared authored baseline, acknowledged edits, material-only Flatten, standalone persistence and live-session separation
 canonical-for: [shared-workbench-authoring-data, workbench-convergence-plan]
-last-reviewed: 2026-12-20
+last-reviewed: 2026-12-21
 related-documents: [../systems/explore001-generated-playable-maps.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, data-ownership-and-lifetimes.md, liquid-prepared-setup-and-receipts.md, ../operations/github-development-and-release.md]
 ---
 
 # Shared workbench authoring data and convergence
 
 ## Approval and current boundary
+
+**Experimental desktop addition · 21 December 2026.** Optional `surveys`
+stores 1–16 authored material goals. Each carries label, hint, region
+(x, y, width, height), material ID, signed nonzero change, gate rectangle
+or [] and ink ID. Use at most 65,536 measured cells and 2048 per measured
+side. The disjoint gate admits at most 4096 cells. Empty ink erases.
+No sample, temporary run or observed result is a document field. See
+[Meridian and Fieldwork](workbench-interoperability.md#meridian-and-fieldwork).
+
 
 **Local integration candidate, 20 December 2026.** See the
 [interoperability contract](workbench-interoperability.md) for the tracked

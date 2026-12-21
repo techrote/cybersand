@@ -43,7 +43,7 @@ class Interoperability(unittest.TestCase):
             raise subprocess.TimeoutExpired(command, timeout)
         marker = runner.CASES[folder.name].marker
         report = {"checks": 12, "failures": [], "native": "test-native", "revision": "trial-build"}
-        if folder.name in ("patterns", "patterns-reopen", "mixed-document", "mixed-reopen"):
+        if folder.name in ("fieldwork", "fieldwork-reopen", "patterns", "patterns-reopen", "mixed-document", "mixed-reopen"):
             report["receipts"] = [{"operation": "reopen" if "--reopen" in command else "author",
                                    "pid": len(self.calls)}, {"phase": "saved", "sha256": "a" * 64}]
         if marker == runner.AVIARY:
@@ -188,21 +188,23 @@ class Interoperability(unittest.TestCase):
             self.parse(f"{runner.MECHANICS} {json.dumps(receipt)}".encode(), marker=runner.MECHANICS,
                        name="mechanical-publication")
 
-    def test_showcase_has_independent_profiles_and_no_reopen(self):
-        self.fixture("wideworld", "wideworld_locks")
-        expected = ["wideworld", "wideworld-tiles", "wideworld-locks"]
+    def test_showcase_shares_only_the_fieldwork_pair(self):
+        self.fixture("wideworld", "wideworld_locks", "fieldwork", "meridian")
+        expected = ["wideworld", "wideworld-tiles", "wideworld-locks", "fieldwork", "fieldwork-reopen", "meridian"]
         self.assertEqual(expected, runner.select(["phase12", "showcase"]))
         code, rows = self.invoke("--cases", "showcase")
         self.assertEqual(0, code)
         self.assertEqual(expected, list(rows))
         self.assertIs(rows["wideworld"]["buffered"], False)
         self.assertIs(rows["wideworld-tiles"]["buffered"], True)
-        (whole, _), (tiles, _), (locks, _) = self.calls
+        (whole, _), (tiles, _), (locks, _), (_, author), (_, reader), (meridian, _) = self.calls
         self.assertEqual(whole[-1], "res://tests/test_workbench_wideworld.gd")
         self.assertNotIn("--", whole)
         self.assertEqual(tiles, whole + ["--", "--wideworld-buffered"])
         self.assertEqual(locks[-1], "res://tests/test_workbench_wideworld_locks.gd")
-        self.assertEqual(3, len({env["APPDATA"] for _, env in self.calls}))
+        self.assertIn("--panorama", meridian)
+        self.assertEqual(author["APPDATA"], reader["APPDATA"])
+        self.assertEqual(5, len({env["APPDATA"] for _, env in self.calls}))
         with self.assertRaisesRegex(ValueError, "incorrect Wideworld"):
             self.parse(b'WIDEWORLD_RESULT {"checks":12,"failures":[],"buffered":false}',
                        marker=runner.WIDEWORLD, name="wideworld-tiles")
