@@ -143,6 +143,34 @@ Reuse the vehicle definitions and drive code. Add deformable contacts, load and
 equipment only with worker-owned sampling, custody and accepted mass updates.
 Avoid an extra terrain solver or private tick inside the rig.
 
+### Pilot by instance
+
+**Experimental desktop slice, 21 December 2026.** Start with
+`-- --mixed-yard=quay --pilot-by-instance`. In Actors & sources, Pilot
+lists Observer and only installed actors that support human control.
+Each row begins with the authored instance ID. Hover to see the model ID.
+To add a second Scout while paused, open Configuration… → Actors,
+inspect #2 and set Spawn X to 598 and Y to 192. Choose Duplicate at X/Y.
+Close Configuration. Select #4 in Pilot. Play, hold D, then switch to #2.
+Release and press D again. Inspecting a peer does not switch pilots.
+Selecting Observer releases player input. Use the normal Place path to
+add another model.
+
+The existing control lease performs the handoff. The dropdown carries
+neither live bodies nor an independent tick. It closes on installation
+and rebinds choices from the admitted document. If a Step is pending,
+the selection reverts to the actual pilot. Identical models can have
+different owners. A removed actor's row number can be reused. The
+authored actor ID, resolved to the current session slot, takes
+precedence. No saved schema or model ID changes. Omit the launch flag
+to keep the original catalogue, including model-based creation.
+
+Run `res://tests/test_workbench_instance_pilot.gd` with and without
+`-- --pilot-by-instance` on the prepared desktop player. This check covers
+duplicate creation, refused handoff, actual independent drive, identity
+during handoff, sparse IDs after removal and the off control. The test
+inherits headless focus from the lifetime harness.
+
 ## 5. Workbench authoring
 
 **Planned across all categories.** Place, inspect, tune, duplicate, remove,

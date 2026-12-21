@@ -73,6 +73,8 @@ var _pilot_instance_id := 0
 var _pending_pilot_id := -1
 var _pilot_returns: Dictionary = {}
 var _roster_models: Array[String] = []
+var _pilot_by_instance := "--pilot-by-instance" in OS.get_cmdline_user_args()
+
 var _model_ids: Array[String] = []
 var _actor_panel: Window
 var _actor_configuration_button: Button
@@ -956,9 +958,23 @@ func load_ambient_example(example_id: String) -> bool:
 
 
 func _fill_roster() -> void:
+	# A popup from the previous document must not select a row in this one.
+	if _pilot_by_instance: _roster.get_popup().hide()
 	_roster.clear()
 	_roster_models.clear()
 	_roster.add_item("Observer / no human pilot",0)
+	if _pilot_by_instance:
+		# Authored IDs remain stable when a peer is removed and its slot is
+		# reused. Never use the OptionButton index or model as that identity.
+		for a: Dictionary in applied.get("actors",[]):
+			var model := str(a.model)
+			if not ActorCatalog.supports(model,"human"): continue
+			_roster_models.append(model)
+			_roster.add_item("#%d · %s" % [a.id,ActorCatalog.entry(model).name],int(a.id))
+			_roster.set_item_tooltip(_roster.item_count-1,model)
+		_roster.tooltip_text = "Pilot an installed instance. Use Place to add a model. Observer releases human input."
+		return
+
 	var available := []
 	for index: int in Fleet.count(): available.append(Fleet.stable_id(index))
 	for model: StringName in ActorCatalog.Boats.IDS: available.append(str(model))
@@ -972,11 +988,26 @@ func _fill_roster() -> void:
 
 
 func _sync_roster() -> void:
+	if _pilot_by_instance:
+		_roster.select(_roster.get_item_index(pilot_id()))
+		return
+
 	var piloted := actor(applied,pilot_id())
 	_roster.select(_roster_models.find(str(piloted.get("model","")))+1)
 
 
 func _roster_changed(index: int) -> void:
+	if _pilot_by_instance:
+		# Restore the admitted choice before the normal busy and hold gates.
+		_sync_roster()
+		if index < 0 or index >= _roster.item_count: return
+		var id := _roster.get_item_id(index)
+		if id == 0:
+			if _editable(): release_pilot()
+		else:
+			pilot_instance(id)
+		return
+
 	_sync_roster()
 	if index == 0: release_pilot()
 	elif index <= _roster_models.size(): pilot_model(_roster_models[index-1])

@@ -12,6 +12,11 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 ## Continuous Workbench integration — 20 December 2026
 
+The separate [Phase 4 pilot slice](../architecture/workbench-interoperability.md#pilot-by-instance)
+adds an opt-in installed-instance selector for duplicate models. The
+default Pilot catalogue and authored-start formats remain unchanged.
+
+
 **Current on the isolated desktop candidate through Wideworld (phase 12).**
 
 The [Phase 3 lifecycle candidate](../architecture/workbench-interoperability.md#accepted-turns-and-recovery)

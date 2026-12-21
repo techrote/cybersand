@@ -1,8 +1,18 @@
 {
   "version": 1,
-  "frozen_date": "2026-12-20",
+  "frozen_date": "2026-12-21",
   "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
   "questions": [
+    {
+      "id": "WB-INSTANCE-PILOT-001",
+      "query": "How do I pilot a second Scout by instance when the Workbench has duplicate models?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Use --pilot-by-instance and choose the installed instance ID under Actors & sources.",
+        "Inspection does not transfer control. Release held movement and press again after handoff.",
+        "The ordinary model catalogue remains the default."
+      ]
+    },
     {
       "id": "WB-OWNERSHIP-001",
       "query": "When can a shared Structures turn acknowledge Step, and how does Workbench recover after a stale peer or an overtaken replacement?",
