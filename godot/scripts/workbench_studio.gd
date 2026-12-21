@@ -80,6 +80,8 @@ var _palette_first := false
 var scene_mode := false
 var scene_button: Button
 var kits_button: Button
+var drive_button: Button
+
 
 var paint_button: Button
 var composer: RefCounted
@@ -120,13 +122,17 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 	_tabs = _grid(_aside)
 	_aside.move_child(_tabs, 0)
 	var mode := _grid(_aside)
-	mode.columns = 3
+	mode.columns = 4
 
 	_aside.move_child(mode, 0)
 	paint_button = _button(mode,"Paint",set_scene_mode.bind(false))
 	scene_button = _button(mode,"Scene",set_scene_mode.bind(true))
 	kits_button = _button(mode,"Kits",set_scene_mode.bind(true,true))
 	kits_button.toggle_mode = true
+	drive_button = _button(mode,"Drive",set_scene_mode.bind(true,false,true))
+	drive_button.toggle_mode = true
+	drive_button.tooltip_text = "Operate machinery, work a towline and see real load transfer."
+
 	kits_button.tooltip_text = "Save a group of actors and stamp it onto this or another map."
 
 	paint_button.toggle_mode = true
@@ -313,7 +319,7 @@ func activate(value: bool) -> void:
 
 	show_tools(value)
 
-func set_scene_mode(value: bool, kits: bool = false) -> void:
+func set_scene_mode(value: bool, kits: bool = false, driving: bool = false) -> void:
 	if value and composer == null:
 		composer = preload("res://scripts/workbench_scene_composer.gd").new()
 		composer.mount(self)
@@ -326,7 +332,12 @@ func set_scene_mode(value: bool, kits: bool = false) -> void:
 		left.get_parent().scroll_vertical = 0
 		right.get_parent().scroll_vertical = 0
 	paint_button.set_pressed_no_signal(not value)
-	scene_button.set_pressed_no_signal(value and not kits)
+	scene_button.set_pressed_no_signal(value and not kits and not driving)
+	drive_button.set_pressed_no_signal(value and driving)
+	if composer != null and composer.driving != driving:
+		_palette_first = false
+		composer.set_driving(driving)
+		left.get_parent().scroll_vertical = 0
 	kits_button.set_pressed_no_signal(value and kits)
 	if composer != null and composer.packing != kits:
 		_palette_first = false
@@ -382,13 +393,14 @@ func _sync_tabs() -> void:
 	_tabs.visible = _single
 	tools_tab.set_pressed_no_signal(not _palette_first)
 	palette_tab.set_pressed_no_signal(_palette_first)
-	tools_tab.text = ("Kits" if composer.packing else "Library") if scene_mode else "Tools"
+	tools_tab.text = ("Drive" if composer.driving else "Kits" if composer.packing else "Library") if scene_mode else "Tools"
 	palette_tab.text = "Cast" if scene_mode else "Palette"
 	_operations.visible = not scene_mode and (not _single or not _palette_first)
 	dock.visible = not scene_mode and (not _single or _palette_first)
 	if composer != null:
 		var show_left := scene_mode and (not _single or not _palette_first)
-		composer.library.visible = show_left and not composer.packing
+		composer.live.visible = show_left and composer.driving
+		composer.library.visible = show_left and not composer.packing and not composer.driving
 		composer.kits.visible = show_left and composer.packing
 		composer.inspector.visible = scene_mode and (not _single or _palette_first)
 	if not dock.visible and not scene_mode: _release_focus()

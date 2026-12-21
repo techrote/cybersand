@@ -284,6 +284,50 @@ must explain the conflict and preserve the prior document. A full live snapshot
 requires a distinct contract.
 
 ## 6. Physical interactions
+### Drive and load transfer
+
+**Experimental desktop candidate, 21 December 2026.** In Studio choose
+Drive, or run the Workbench with --drive --pilot-by-instance. Open practice
+maps from Scene or Commands. Pan on the chart, use the wheel there to zoom,
+and try Follow pilot. Drive uses the normal cast, controls and actor session.
+The chart samples the published texture with the material catalogue and up
+to 96 registered actor markers plus the pilot and inspection target. It
+never reads back the grid or starts a second simulation.
+
+In Tideworks, D drives Scout #2 from the west pier. Latch H about ten cells
+before centre, release D, then take over #1 from the bearing row. Motor with
+W. At the east end, #3 carries Wisp #4. Atlas #5 handles barrel #6 with H
+and G, then M, K and N. In Salvage, pilot #1 while inspecting #2. Tow,
+advance on W and Release. T selects the existing nearest fitting. A tow
+can stretch, snag or break. In Timber spillway choose Share Structures while
+paused, play for a second, pause and use Pick shard on the timber at 232,212.
+Split cuts that body with the existing Structures command. Switch back to Paint
+for Acid in the left tray. Restore start ends the lease with confirmation.
+
+Bearing rows use current Rapier upward contact impulses or identity-checked
+virtual suspension reactions. They identify the part being supported, which
+can be a crane hook resting on a barrel. They do not imply the full weight
+is supported. The two travel values are cargo and support displacements
+over a rolling window of up to 90 completed steps. Three missed samples
+may be visible in the history. Only current bearing enables a transfer.
+The separate last-contact notice never grants control. The observer is
+opt-in, capped at 64 current pairs and 2,048 scanned reports per interval.
+It reports truncation and pressure on contact buffers. It applies no forces.
+
+**Windows evidence.** Main, Godot 4.7 Compatibility and TITAN RTX, private
+Phase 3 runtime. In the graphical runner (360 s/case) tideworks passed
+42 checks with both pairs in the same session. Scout travelled 20.48 cells
+east on 22.09 cells of platform travel over 90 loaded steps. Wisp travelled
+16.21 on 16.38. The grabbed barrel rose 23.3 cells and dropped after release.
+In harbour-tow (23 checks), the tug advanced 63.71 and the passive skiff
+56.78 with a measured nonzero line load. In drive-breach (44 checks), 223,460
+of 285,600 Water quanta reached the lower bay by tick 193. Acid subsequently
+consumed 119 Wood cells. A first run showed raw material channels on the
+chart and leaked a discarded Label. The corrected run used the catalogue
+and exited cleanly. These are scripted desktop exercises, with ordinary
+controls and real physics. No claim of arbitrary hull fracture or Web parity.
+
+
 
 **Planned regression ladder.** Start with piloting two registered actors and
 editing native Water terrain. Next verify actual aircraft contact on a moving

@@ -4,6 +4,10 @@ extends Node
 # or auxiliary simulation state survive here.
 const Breach = preload("res://scripts/workbench_breach.gd")
 const Maps := {
+	"recovery":["Tideworks · Salvage","Pilot the tug. Inspect the stranded skiff #2 and use Tow. Start gently with W. Use Z to reel in and Y to ease off, then Release."],
+
+	"tideworks":["Tideworks · Long harbour","D to board the west platform. Latch H near deck centre. Take the helm and motor with W. Try Wisp on the east platform and Atlas on the freight quay."],
+
 	"buckets":["Bucket exchange","Pilot #7. Play, H for brake, G for feet. Curl with I+L+O, collect with M and lift with K+J+Y. Switch to #1 and try N."],
 	"twins":["Twin Scouts","Play, drive #2 with D, switch to #4, then release and press D again. Try #1 Runner, #3 Wisp and Observer."],
 	"quay":["Transfer Quay","Share actor space in Structures and enable it. Catch the falling load on Scout. Switch pilots for the boat or Wisp."],
@@ -62,6 +66,10 @@ func create(id: String) -> bool:
 	var doc := {}
 	match id:
 		"deck": doc = preload("res://scripts/workbench_air_deck.gd").build(policy)
+		"tideworks": doc = preload("res://scripts/workbench_tideworks.gd").build(policy)
+		"recovery": doc = preload("res://scripts/workbench_tideworks.gd").recovery(policy)
+
+
 		"ferry","relay":
 			doc = preload("res://scripts/workbench_ferry.gd").build(policy)
 			if id == "relay":
@@ -109,6 +117,12 @@ func installed(serial: int) -> void:
 	wb._name.text = "yard-"+_id+"-"+str(int(Time.get_unix_time_from_system()))
 	wb.message = Maps[_id][1]
 	match _id:
+		"tideworks","recovery":
+			const Tideworks = preload("res://scripts/workbench_tideworks.gd")
+			var dock: Rect2i = Tideworks.VIEW if _id == "tideworks" else Tideworks.RESCUE
+			wb.set_camera(0)
+			wb._set_view(Vector2(dock.position),dock.size)
+
 		"twins","buckets":
 			wb.workspace_layout.tabs.current_tab = 1
 			if wb.scene_composer == null or not wb.scene_composer.active: wb.workspace_layout.set_collapsed(false)

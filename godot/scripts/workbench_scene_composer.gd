@@ -13,6 +13,9 @@ var wb: Control
 var inspector := VBoxContainer.new()
 var library := Library.new()
 var packing := false
+var driving := false
+var live := preload("res://scripts/workbench_load_console.gd").new()
+
 var kits := preload("res://scripts/workbench_scene_kits.gd").new()
 var _single := Stamp.new()
 var _group := preload("res://scripts/workbench_kit_stamp.gd").new()
@@ -154,6 +157,16 @@ func mount(frame: Control) -> void:
 	studio.left.add_child(kits)
 	kits.mount(self)
 	kits.hide()
+	studio.left.add_child(live)
+	live.mount(self)
+	live.hide()
+
+func set_driving(on: bool) -> void:
+	if on: _tool("Inspect")
+	driving = on
+	live.enable(driving and active)
+	refresh()
+
 
 func set_packing(value: bool) -> void:
 	cancel()
@@ -179,6 +192,8 @@ func arm_group(title: String, kit: Dictionary) -> void:
 func activate(on: bool) -> void:
 	if active == on: return
 	active = on
+	if driving: live.enable(on)
+
 	wb._cancel()
 	cancel()
 	if on:
@@ -190,6 +205,8 @@ func activate(on: bool) -> void:
 		wb._tool.select(_return_tool)
 
 func installed(retained: bool) -> void:
+	if driving and active: live.enable(true)
+
 	_last_list = ""
 	if not retained:
 		_target = -1
@@ -238,7 +255,7 @@ func _tool(mode: String) -> void:
 	refresh()
 
 func _duplicate() -> void:
-	if packing: studio.set_scene_mode(true)
+	if packing or driving: studio.set_scene_mode(true)
 	if _target <= 0 or _target != wb.selected_id(): return
 	_arm(str(wb.actor(wb.applied,_target).model),_target)
 
@@ -312,6 +329,10 @@ func _preview() -> void:
 func key_input(event: InputEvent) -> bool:
 	if not active or not event is InputEventKey or not event.pressed: return false
 	if event.ctrl_pressed or event.meta_pressed or event.alt_pressed: return false
+	if driving and event.keycode == KEY_ESCAPE and live.pick.button_pressed:
+		live.pick.button_pressed = false
+		return true
+
 	var focused: Control = wb.get_viewport().gui_get_focus_owner()
 	if focused is LineEdit or focused is TextEdit: return false
 	if event.keycode == KEY_ESCAPE and (stamp.is_armed() or _remove_id > 0):
@@ -345,6 +366,7 @@ func world_input(event: InputEvent) -> bool:
 			else:
 				_preview()
 		return true
+	if driving and live.pick_input(event): return true
 	if wb.actor_interaction.mode() in ["place","grab"]:
 		var reason: String = wb.strata_play_edit_reason()
 		if not reason.is_empty():
@@ -395,6 +417,8 @@ func refresh() -> void:
 	var who: Dictionary = wb.actor(wb.applied,selected)
 	var busy: bool = wb.busy()
 	var paused: bool = wb.host.paused
+	if driving: live.refresh()
+
 	var armed: bool = stamp.is_armed()
 	if not armed and _stamp_tools.visible: cancel()
 	if not armed and not wb.actor_interaction.actively_manipulating():
@@ -439,8 +463,8 @@ func refresh() -> void:
 				rad_to_deg(state.rotation),who.spawn[0],who.spawn[1],state.linear_velocity.length()]
 	_readout.tooltip_text = _readout.text
 	var adjustable := not who.is_empty() and not Catalog.PixelFlyers.has_model(str(who.model)) and StringName(who.model) not in Catalog.Flight.IDS
-	_tuning.visible = adjustable
-	actions["Apply mass / inertia"].visible = adjustable
+	_tuning.visible = adjustable and not driving
+	actions["Apply mass / inertia"].visible = _tuning.visible
 	var staged := adjustable and (not is_equal_approx(_mass.value,_old_mass) or not is_equal_approx(_inertia.value,_old_inertia))
 	actions["Apply mass / inertia"].text = "Apply mass / inertia  *" if staged else "Apply mass / inertia"
 	actions["Apply mass / inertia"].disabled = busy or not paused
@@ -454,8 +478,13 @@ func refresh() -> void:
 	actions.Duplicate.disabled = busy or not paused or selected == 0
 	actions.Arrange.disabled = not paused
 	actions["Live grab"].disabled = paused
+	var structural: bool = wb.host.workbench_mechanical_active()
+	if structural:
+		for label: String in ["Remove","Arrange","Live grab","Duplicate"]: actions[label].disabled = true
+	actions["Test play"].tooltip_text = "End Structures first." if structural else "Test a disposable copy while paused."
+
 	actions["Test play"].text = "Return" if wb.test_play.child else "Testing…" if wb.test_play.running() else "Test play"
-	actions["Test play"].disabled = not wb.test_play.child and (wb.test_play.running() or busy or not paused)
+	actions["Test play"].disabled = not wb.test_play.child and (wb.test_play.running() or structural or busy or not paused)
 	actions.Play.text = "Play   [P]" if paused else "Pause   [P]"
 	actions.Play.disabled = busy
 	actions["Save start"].disabled = busy

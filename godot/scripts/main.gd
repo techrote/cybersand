@@ -855,13 +855,17 @@ func retire_workbench_mechanics_before_exit() -> bool:
 	return false
 
 
+func prepare_workbench_mechanics() -> void:
+	if shared_workbench == null or workbench_mechanics != null: return
+	workbench_mechanics = load("res://scripts/workbench_mechanical_controller.gd").new()
+	workbench_mechanics.name = "CumulativeWorkbenchMechanics"
+	add_child(workbench_mechanics)
+	workbench_mechanics.bind(self,shared_workbench)
+
+
 func open_workbench_mechanics() -> void:
 	if shared_workbench == null: return
-	if workbench_mechanics == null:
-		workbench_mechanics = load("res://scripts/workbench_mechanical_controller.gd").new()
-		workbench_mechanics.name = "CumulativeWorkbenchMechanics"
-		add_child(workbench_mechanics)
-		workbench_mechanics.bind(self,shared_workbench)
+	prepare_workbench_mechanics()
 	workbench_mechanics.open_panel()
 
 

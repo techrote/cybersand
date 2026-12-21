@@ -646,12 +646,12 @@ func show_simulation_area() -> void:
 	wb.simulation_scope.picker.grab_focus()
 
 
-func open_scene() -> void:
+func open_scene(drive: bool = false) -> void:
 	if canvas_only: toggle_canvas()
 	if preset != "Studio" and not apply_preset("Studio"): return
 	set_collapsed(true)
 	studio.show_tools(true)
-	studio.set_scene_mode(true)
+	studio.set_scene_mode(true,false,drive)
 
 
 func _preset_row() -> void:

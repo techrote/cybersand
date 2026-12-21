@@ -95,6 +95,11 @@ CASES = {
     "ferry": Case(6),
     "lift-dock": Case(6),
     "breach": Case(6, MECHANICS),
+    "drive-breach": Case(6, MECHANICS, script="test_workbench_breach", args=("--from-drive",)),
+    "tideworks": Case(6, args=("--pilot-by-instance",), captures=("west-carry", "east-lift", "east-deck", "tideworks")),
+    "harbour-tow": Case(6, args=("--pilot-by-instance",), captures=("salvage", "under-tow")),
+
+
     "goal": Case(7, GOAL),
     "route-codec": Case(7, "WB_ROUTE_CODEC"),
     "course-authoring": Case(7, GOAL),

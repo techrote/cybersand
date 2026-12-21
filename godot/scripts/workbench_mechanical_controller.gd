@@ -74,13 +74,25 @@ func active() -> bool:
 	return owns_world() and material != null and fault.is_empty() and not _closing
 
 func open_panel() -> void:
+	_prepare_panel()
+	_panel.popup_centered_clamped(Vector2i(780,620),0.9)
+
+
+func enable_from_drive() -> Dictionary:
+	_prepare_panel()
+	if not owns_world() and not _enable_pending:
+		_mixed.button_pressed = true
+		return enable()
+	return _refuse("Structures is already running or starting.")
+
+
+func _prepare_panel() -> void:
 	bench._cancel()
 	if _panel == null: _build_panel()
 	var requested: int = int(host.workbench_water_options.get("workbench_worker_threads",0))
 	if requested > 0 and _workers.get_item_index(requested) < 0: _workers.add_item(str(requested),requested)
 	_workers.select(maxi(0,_workers.get_item_index(requested)))
 	_refresh_controls()
-	_panel.popup_centered_clamped(Vector2i(780,620),0.9)
 
 func _button(parent: Control, text: String, callback: Callable) -> Button:
 	var result := Button.new()

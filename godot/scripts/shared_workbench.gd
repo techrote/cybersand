@@ -149,7 +149,8 @@ var _runtime_label := ""
 var _processor_label := ""
 var workspace_layout: Node
 var scene_composer: RefCounted
-var _start_in_scene := "--compose" in OS.get_cmdline_user_args()
+var _start_in_drive := "--drive" in OS.get_cmdline_user_args()
+var _start_in_scene := "--compose" in OS.get_cmdline_user_args() or _start_in_drive
 
 var goal: Control
 var wideworld: Node
@@ -1867,7 +1868,7 @@ func installed(candidate: Dictionary) -> void:
 	yard.installed(installed_request_serial)
 	if _start_in_scene:
 		_start_in_scene = false
-		workspace_layout.open_scene.call_deferred()
+		workspace_layout.open_scene.call_deferred(_start_in_drive)
 
 	route.installed()
 

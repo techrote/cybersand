@@ -83,6 +83,8 @@ func _register_core() -> void:
 	register_action("tools.boat_physics","Boating · Physics Lab","Inspect the selected vessel and experimental hydrodynamics.",wb.pixelboats.open_lab,Callable(),"F9")
 	register_action("workspace.find","Find controls and parameters","Search real fields, limits and context. Enter reveals the control without applying it.",open_controls)
 	register_action("studio.compose","Compose scene","Browse the fleet, place actors, inspect a cast and test play.",wb.workspace_layout.open_scene)
+	register_action("studio.drive","Drive and carry","Inspect bearing loads, use deck gear and change pilots.",wb.workspace_layout.open_scene.bind(true))
+
 
 	for tool: String in wb.paint_editor.TOOLS:
 		register_action("paint." + tool.to_lower().replace(" ","_"),"Paint tool: " + tool,"Choose the existing paint tool. Its pause and native-edit guards are unchanged.",

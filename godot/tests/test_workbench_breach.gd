@@ -7,6 +7,8 @@ const Breach = preload("res://scripts/workbench_breach.gd")
 const WOOD := Setup.WOOD
 const ACID := Setup.ACID
 const WATER := Setup.WATER
+var drive: Control
+
 
 func run() -> void:
 	root.size = Vector2i(1440,810)
@@ -22,7 +24,12 @@ func run() -> void:
 	host = current_scene
 	bench = host.shared_workbench
 	if not await until(installed,"spillway installed"): finish(); return
-	host.open_workbench_mechanics()
+	if "--from-drive" in OS.get_cmdline_user_args():
+		bench.workspace_layout.open_scene(true)
+		drive = bench.scene_composer.live
+		drive.share.pressed.emit()
+	else:
+		host.open_workbench_mechanics()
 	controller = host.workbench_mechanics
 	check(await _exercise(),"spillway and corrosion in one shared World")
 	await finish()
@@ -59,9 +66,10 @@ func _exercise() -> bool:
 	var session: Node = host.physical_actor_session
 	var rid: RID = session.bodies()[0].get_rid()
 	var generation: int = host.last_uploaded_world_generation
-	controller._mixed.button_pressed = true
-	controller._panel.hide()
-	controller.enable()
+	if drive == null:
+		controller._mixed.button_pressed = true
+		controller._panel.hide()
+		controller.enable()
 	if not await until(func() -> bool: return controller.active() or not controller._enable_pending,"lease"): return false
 	if not check(controller.active(),"shared admission / "+str(controller.last_action)): return false
 	bench.set_camera(0)
@@ -71,7 +79,20 @@ func _exercise() -> bool:
 	_read("seating")
 	if not await _advance(57): return false
 	var loaded := _read("loaded")
-	var inspected: Dictionary = controller.inspect(Breach.TARGET)
+	var inspected: Dictionary
+	if drive != null:
+		drive.refresh()
+		drive.pick.button_pressed = true
+		drive.pick.pressed.emit()
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.pressed = true
+		var area: Rect2 = host.view_content_rect()
+		event.position = area.position + (Vector2(Breach.TARGET)+Vector2(0.5,0.5)-host.presentation_camera_origin()) * area.size / Vector2(host.current_view_size)
+		bench._world_input(event)
+		inspected = controller.last_action
+		check(not drive.split.disabled and controller.selected_id > 0,"Drive inspection")
+	else: inspected = controller.inspect(Breach.TARGET)
 	if not check(inspected.get("domain","") == "coherent" and inspected.get("material")==WOOD,
 			"real timber under reservoir / "+str(inspected.get("domain",""))): return false
 	var world: Object = host.simulation_worker._world
@@ -85,7 +106,11 @@ func _exercise() -> bool:
 	check(initial.wave and initial.total>0 and loaded.total==initial.total and loaded.downstream==0 \
 		and touching>0 and loaded.wood==initial.wood,"uncut sill in direct contact holds native Water")
 	await capture("breach-loaded")
-	var split: Dictionary = controller.action("split")
+	var split: Dictionary
+	if drive != null:
+		drive.split.pressed.emit()
+		split = controller.last_action
+	else: split = controller.action("split")
 	if not check(split.accepted and split.get("split_outcome")=="separated" and split.new_body_ids.size()==1,
 			"ordinary Split creates one additional body / "+str(split.get("reason",""))): return false
 	var cut := _read("cut")
@@ -108,6 +133,7 @@ func _exercise() -> bool:
 		and after.wood==cut.wood and after.downstream>initial.total/20 and after.wet_cells>1,
 		"material conserved while appreciable Water reaches the previously dry bay")
 	await capture("breach-flood")
+	if drive != null: bench.scene_composer.studio.set_scene_mode(false)
 	if not await _acid(): return false
 	var charged := _read("charged")
 	check(charged.acid==Breach.TRAY.get_area() and charged.wood==after.wood,"PAINT charges empty space only")

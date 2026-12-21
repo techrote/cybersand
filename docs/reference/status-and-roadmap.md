@@ -44,6 +44,8 @@ GEN006 areas retain their existing catch-up clock. Desktop proof only.
 
 **Current local Windows candidate.** [Scene composition and cast kits](../architecture/workbench-interoperability.md#scene-composition-and-cast-kits) add a model browser, placement masks, per-instance inspection, tuning and reusable cast groups to Studio. Gameplay and authoring share one World. Test play uses a disposable copy of the authored start.
 
+The local [Drive view and Tideworks harbour](../architecture/workbench-interoperability.md#drive-and-load-transfer) combine landing, deck carriage, towing and cargo work and expose the existing Structures path in Studio.
+
 **Approved direction.** PixelBoats, PixelTanks, PixelFlyers and ObjectShard must compose in one editable pixel World. Full integration remains open. The [current boundaries and ordered work](../architecture/workbench-interoperability.md) distinguish ordinary actor placement from dedicated workshops, exclusive leases and separate save formats.
 
 

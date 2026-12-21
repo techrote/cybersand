@@ -11,6 +11,7 @@ const WorkbenchCatalog = preload("res://scripts/workbench_actor_catalog.gd")
 const WorkbenchControl = preload("res://scripts/workbench_actor_control.gd")
 const Fleet = preload("res://scripts/gcr_review_fleet.gd")
 const WorkbenchBridge = preload("res://scripts/workbench_physics_bridge.gd")
+const LoadPaths = preload("res://scripts/workbench_load_paths.gd")
 const WorkbenchEmitter = preload("res://scripts/workbench_emitter.gd")
 const Manipulator = preload("res://scripts/workbench_actor_manipulator.gd")
 const Catalog = preload("res://scripts/physical_actor_catalog.gd")
@@ -92,6 +93,7 @@ const CONTACT_LIMIT := 4096
 var _watch_rids := {}
 var _watch_rows: Array[Dictionary] = []
 var _watch_overflow := false
+var _load_paths: LoadPaths
 
 var _track_slots: Array[int] = []
 var _track_wait := -1
@@ -1135,6 +1137,22 @@ func apply_workbench_results(snapshot_serial: int, packet: Dictionary) -> int:
 	return bridge.apply_packet(snapshot_serial, packet)
 
 
+func enable_workbench_load_paths(enabled: bool = true) -> bool:
+	if OS.get_thread_caller_id() != OS.get_main_thread_id(): return false
+	if not enabled:
+		_load_paths = null
+		return true
+	if not _active or not bridge is WorkbenchBridge: return false
+	if _load_paths == null:
+		_load_paths = LoadPaths.new(_rigs, _definitions, epoch, tick, _ambient_completed_physics_step)
+	return true
+
+
+func workbench_load_paths() -> Dictionary:
+	if _load_paths == null: return LoadPaths.disabled(epoch, tick, _ambient_completed_physics_step)
+	return _load_paths.summary()
+
+
 func watch_contacts(enabled: bool = true) -> bool:
 	_watch_rids.clear()
 	_watch_rows.clear()
@@ -1700,6 +1718,7 @@ func complete_step() -> void:
 	if _active:
 		tick += 1
 		var completed_physics_step: int = bridge.manual_step_count()
+		if _load_paths != null: _load_paths.completed(tick, completed_physics_step)
 		if not _watch_rids.is_empty() and not _watch_overflow: _observe_workbench_contacts(completed_physics_step)
 
 		# Actual completed fixed Rapier steps, never requested delta or wall time.
@@ -1877,6 +1896,7 @@ func snapshot() -> Dictionary:
 
 
 func close() -> void:
+	_load_paths = null
 	watch_contacts(false)
 
 	pixelflyers_weather = null

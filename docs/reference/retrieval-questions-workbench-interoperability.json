@@ -4,6 +4,17 @@
   "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
   "questions": [
     {
+      "id": "WB-TIDEWORKS-001",
+      "query": "How does Studio Drive show the load on a deck at Tideworks and let me switch from the Scout to its ferry?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Drive shows currently applied virtual suspension reactions or direct contact impulses and a rolling travel summary.",
+        "Latch H and transfer to the other actor while the current bearing is live. Take over does not follow a stale contact.",
+        "On Salvage use the tug and inspect the skiff to attach the tow."
+      ]
+    },
+
+    {
       "id": "WB-CAST-KIT-001",
       "query": "How can I place the same tuned actors together on a different Workbench map with a cast kit?",
       "canonical": ["architecture/workbench-interoperability.md"],
