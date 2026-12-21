@@ -587,6 +587,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		"Find and replay editable challenges by activity, vehicle or tool. Preview before replacing your map.",open_playbook)
 	route = preload("res://scripts/workbench_route.gd").new()
 	route.mount(self)
+	register_actor_interpolation()
 
 
 	actions.register_action("tools.pixelflyers","Flight & Wind Lab","Select aircraft, weather and environments; inspect the running flight.",pixel_flight.open)
@@ -675,6 +676,14 @@ func open_patterns() -> bool:
 		studio.left.add_child(patterns)
 		patterns.mount(studio,self)
 	return patterns.open()
+
+
+func register_actor_interpolation() -> void:
+	if not host.has_method("workbench_actor_interpolation_status"): return
+	var active: bool = host.workbench_actor_interpolation_status().enabled
+	actions.register_action("view.actor_smoothing","Toggle actor interpolation · " + ("On" if active else "Off"),
+		"Smooth actor motion between completed poses. Adds up to one turn of visual delay. Paused edits always show exact poses.",
+		host.toggle_workbench_actor_interpolation)
 
 
 func _ensure_art_batches() -> Window:

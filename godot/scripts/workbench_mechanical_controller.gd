@@ -342,7 +342,7 @@ func _pump() -> bool:
 			return false
 	return true
 
-var _background: bool = OS.get_name() == "Windows" and OS.get_cmdline_user_args().has("--structures-async") and DisplayServer.get_name() != "headless"
+var _background: bool = OS.get_name() == "Windows" and (OS.get_cmdline_user_args().has("--structures-async") or OS.get_cmdline_user_args().has("--independent-simulation")) and DisplayServer.get_name() != "headless"
 var _pending_started: int = 0
 var worker_submissions: int = 0
 var worker_late: int = 0

@@ -1,6 +1,6 @@
 // PIXELBOATS-001: value-only, read-only water observations for an opted-in
 // ordinary Workbench physical owner. This does not create a second water state.
-Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const {
+Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id, const HullJob* job) const {
     // The dedicated MechanicalTerrain owner retains the qualified tank-v1
     // observation and quadrature contract (771226f295f8da89fc684d952dd79e2947ed6698).
     // Pump/Unweight change vehicle loading, never this displaced-fluid gravity.
@@ -181,7 +181,63 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     }
     const auto& owner=workbench_->sample.owners[id];
     if (!owner.hydro.enabled) return {};
-    const auto& body=current_bodies_[owner.first];
+    const auto [result, low_forward, high_forward, low_down, high_down, propulsor,
+        propulsor_flow, row_count, unknown_gauges, one_sided_rows, narrow_cavity_gauges,
+        submerged_support_enclosure] = job ? job->output[id] :
+        sample_hull(*world_, extent_.x, extent_.y, id, owner, current_bodies_, workbench_->sample.owner_of);
+    if (!row_count) return {};
+    constexpr int maximum_rows = 192;
+    Dictionary value;
+    const auto water_solver=cybersand::marine_water::solver(*world_);
+    value["water_adapter_version"]=1;
+    value["water_solver"]=cybersand::marine_water::name(*world_);
+    value["water_flow_semantics"]=cybersand::marine_water::flow_semantics(water_solver);
+    value["pressure_force_semantics"]="displaced-volume-buoyancy; no-derived-pressure-head-force";
+    value["version"]=1;
+    value["model"]=owner.hydro.model_version==2 ? "displaced-volume/maritime-v2" : "displaced-volume/wet-surface-v1";
+    value["impulse"]=sampled_vec(result.impulse.x,result.impulse.y); value["torque"]=result.torque;
+    value["buoyancy_impulse"]=sampled_vec(result.buoyancy.x,result.buoyancy.y);
+    value["resistance_impulse"]=sampled_vec(result.resistance.x,result.resistance.y);
+    value["planing_impulse"]=sampled_vec(result.planing_impulse.x,result.planing_impulse.y);
+    value["planing_torque"]=result.planing_torque;
+    value["planing_coefficient"]=owner.hydro.planing;
+    value["entry_impulse"]=sampled_vec(result.entry_impulse.x,result.entry_impulse.y);
+    value["entry_torque"]=result.entry_torque;
+    value["wave_resistance_impulse"]=sampled_vec(result.wave_impulse.x,result.wave_impulse.y);
+    value["center_of_buoyancy"]=sampled_vec(result.center_of_buoyancy.x,result.center_of_buoyancy.y);
+    value["immersion"]=result.immersion;
+    value["hull_length"]=high_forward-low_forward; value["hull_depth"]=high_down-low_down;
+    value["froude_number"]=result.froude_number;
+    value["sampled_water_work"]=result.water_work;
+    value["resistance_energy_change"]=result.resistance_energy_change;
+    value["resistance_dissipation"]=result.dissipated_energy;
+    value["buoyancy_torque"]=result.buoyancy_torque; value["resistance_torque"]=result.resistance_torque;
+    value["wet_area"]=result.wet_area; value["area"]=result.area; value["wetted_surface"]=result.wetted_surface;
+    value["mean_flow"]=sampled_vec(result.flow.x,result.flow.y); value["propulsor_wetness"]=propulsor;
+    value["propulsor_flow"]=sampled_vec(propulsor_flow.x,propulsor_flow.y);
+    value["resistance_scale"]=result.resistance_scale; value["capacity_scale"]=result.capacity_scale;
+    value["volume_samples"]=static_cast<std::int64_t>(result.volume_samples);
+    value["surface_samples"]=static_cast<std::int64_t>(result.surface_samples);
+    value["sample_rows"]=row_count;
+    value["unknown_gauges"]=static_cast<std::int64_t>(unknown_gauges);
+    value["one_sided_rows"]=static_cast<std::int64_t>(one_sided_rows);
+    value["narrow_cavity_gauges"]=static_cast<std::int64_t>(narrow_cavity_gauges);
+    value["submerged_support_enclosure"]=submerged_support_enclosure;
+    value["water_support_policy"]=owner.hydro.model_version==2 ?
+        "bilateral-exterior/submerged-observed-depletion-v2" : "bilateral-exterior-v1";
+    value["volume_integration"]="exact-bilinear-row-polygon-moments";
+    value["volume_piece_capacity"]=8*maximum_rows*5;
+    return value;
+}
+
+// Pure numeric half of the existing CP13 adapter. No RIDs, scene state or
+// Godot API. Both callers use exactly the same integration and gauge order.
+CyberNativeCellWorld::HullResult CyberNativeCellWorld::sample_hull(
+        const cybersand::World& world, int width, int height, std::size_t id,
+        const WorkbenchBody& owner, std::span<const BodyState> bodies,
+        std::span<const std::uint16_t> owner_of) {
+    const auto in_bounds = [=](int x, int y) { return x >= 0 && x < width && y >= 0 && y < height; };
+    const auto& body=bodies[owner.first];
     using cybersand::hydro::Vec;
     using cybersand::gcr::length;
     struct Fluid { double wet=0; Vec velocity{}; bool known=false; };
@@ -194,7 +250,7 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     bool submerged_support_enclosure=false;
     const auto fluid=[&](int x,int y) -> Fluid {
         if (!in_bounds(x,y)) return {};
-        const auto observed=cybersand::marine_water::observe(*world_,x,y,body.dt);
+        const auto observed=cybersand::marine_water::observe(world,x,y,body.dt);
         return {observed.wet,{observed.vx,observed.vy},observed.known};
     };
     const auto blend=[](Fluid a,Fluid b,double t) {
@@ -203,15 +259,15 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
             cybersand::hydro::blend_water_velocity(a.velocity,a.wet,b.velocity,b.wet,t),a.known||b.known};
     };
     const auto water_or_empty=[&](int x,int y) {
-        if (!in_bounds(x,y) || world_->transient_obstacle_at(x,y)) return false;
-        const auto material=world_->stored_material(x,y);
+        if (!in_bounds(x,y) || world.transient_obstacle_at(x,y)) return false;
+        const auto material=world.stored_material(x,y);
         return material==cybersand::Material::Water || material==cybersand::Material::Empty;
     };
     const auto own_solid_boundary=[&](int x,int y) {
         if (!in_bounds(x,y)) return false;
-        const auto obstacle=world_->transient_obstacle_at(x,y);
-        return obstacle>0 && obstacle<workbench_->sample.owner_of.size() &&
-            workbench_->sample.owner_of[obstacle]==id;
+        const auto obstacle=world.transient_obstacle_at(x,y);
+        return obstacle>0 && obstacle<owner_of.size() &&
+            owner_of[obstacle]==id;
     };
     const auto cavity_gauge=[&](Fluid nearest,int x,int y,int outward,double span) -> Fluid {
         if (!submerged_support_enclosure || !nearest.known || nearest.wet>=1. || !water_or_empty(x,y))
@@ -288,7 +344,7 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     const Vec forward{std::cos(body.rotation),std::sin(body.rotation)};
     const Vec down{-forward.y,forward.x};
     for (int proxy=owner.first;proxy<owner.first+owner.count;++proxy) {
-        const auto& shape=current_bodies_[proxy];
+        const auto& shape=bodies[proxy];
         auto& prepared=shapes[proxy-owner.first];
         prepared.c=std::cos(shape.rotation); prepared.s=std::sin(shape.rotation);
         const double c=prepared.c,s=prepared.s,hx=shape.half_size.x,hy=shape.half_size.y;
@@ -397,7 +453,7 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     };
     const auto own_shape=[&](Vec point) {
         for (int proxy=owner.first;proxy<owner.first+owner.count;++proxy) {
-            const auto& shape=current_bodies_[proxy];
+            const auto& shape=bodies[proxy];
             const auto& prepared=shapes[proxy-owner.first];
             const double c=prepared.c,s=prepared.s;
             const Vec offset{point.x-shape.center.x,point.y-shape.center.y};
@@ -411,7 +467,7 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
          body.mass,body.inertia,owner.gravity,body.dt,body.rotation,
          high_forward-low_forward,high_down-low_down}};
     for (int proxy=owner.first;proxy<owner.first+owner.count;++proxy) {
-        const auto& shape=current_bodies_[proxy];
+        const auto& shape=bodies[proxy];
         const auto& prepared=shapes[proxy-owner.first];
         const double c=prepared.c,s=prepared.s;
         const double width=shape.half_size.x*2.,height=shape.half_size.y*2.;
@@ -511,45 +567,7 @@ Dictionary CyberNativeCellWorld::workbench_hydromechanics(std::size_t id) const 
     }
     if (propulsor_weight>0.) propulsor_flow=propulsor_flow*(1./propulsor_weight);
     propulsor=std::clamp(propulsor,0.,1.);
-    Dictionary value;
-    const auto water_solver=cybersand::marine_water::solver(*world_);
-    value["water_adapter_version"]=1;
-    value["water_solver"]=cybersand::marine_water::name(*world_);
-    value["water_flow_semantics"]=cybersand::marine_water::flow_semantics(water_solver);
-    value["pressure_force_semantics"]="displaced-volume-buoyancy; no-derived-pressure-head-force";
-    value["version"]=1;
-    value["model"]=owner.hydro.model_version==2 ? "displaced-volume/maritime-v2" : "displaced-volume/wet-surface-v1";
-    value["impulse"]=sampled_vec(result.impulse.x,result.impulse.y); value["torque"]=result.torque;
-    value["buoyancy_impulse"]=sampled_vec(result.buoyancy.x,result.buoyancy.y);
-    value["resistance_impulse"]=sampled_vec(result.resistance.x,result.resistance.y);
-    value["planing_impulse"]=sampled_vec(result.planing_impulse.x,result.planing_impulse.y);
-    value["planing_torque"]=result.planing_torque;
-    value["planing_coefficient"]=owner.hydro.planing;
-    value["entry_impulse"]=sampled_vec(result.entry_impulse.x,result.entry_impulse.y);
-    value["entry_torque"]=result.entry_torque;
-    value["wave_resistance_impulse"]=sampled_vec(result.wave_impulse.x,result.wave_impulse.y);
-    value["center_of_buoyancy"]=sampled_vec(result.center_of_buoyancy.x,result.center_of_buoyancy.y);
-    value["immersion"]=result.immersion;
-    value["hull_length"]=high_forward-low_forward; value["hull_depth"]=high_down-low_down;
-    value["froude_number"]=result.froude_number;
-    value["sampled_water_work"]=result.water_work;
-    value["resistance_energy_change"]=result.resistance_energy_change;
-    value["resistance_dissipation"]=result.dissipated_energy;
-    value["buoyancy_torque"]=result.buoyancy_torque; value["resistance_torque"]=result.resistance_torque;
-    value["wet_area"]=result.wet_area; value["area"]=result.area; value["wetted_surface"]=result.wetted_surface;
-    value["mean_flow"]=sampled_vec(result.flow.x,result.flow.y); value["propulsor_wetness"]=propulsor;
-    value["propulsor_flow"]=sampled_vec(propulsor_flow.x,propulsor_flow.y);
-    value["resistance_scale"]=result.resistance_scale; value["capacity_scale"]=result.capacity_scale;
-    value["volume_samples"]=static_cast<std::int64_t>(result.volume_samples);
-    value["surface_samples"]=static_cast<std::int64_t>(result.surface_samples);
-    value["sample_rows"]=row_count;
-    value["unknown_gauges"]=static_cast<std::int64_t>(unknown_gauges);
-    value["one_sided_rows"]=static_cast<std::int64_t>(one_sided_rows);
-    value["narrow_cavity_gauges"]=static_cast<std::int64_t>(narrow_cavity_gauges);
-    value["submerged_support_enclosure"]=submerged_support_enclosure;
-    value["water_support_policy"]=owner.hydro.model_version==2 ?
-        "bilateral-exterior/submerged-observed-depletion-v2" : "bilateral-exterior-v1";
-    value["volume_integration"]="exact-bilinear-row-polygon-moments";
-    value["volume_piece_capacity"]=8*maximum_rows*5;
-    return value;
+    return {result, low_forward, high_forward, low_down, high_down, propulsor,
+        propulsor_flow, row_count, unknown_gauges, one_sided_rows, narrow_cavity_gauges,
+        submerged_support_enclosure};
 }

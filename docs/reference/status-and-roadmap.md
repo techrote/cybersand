@@ -32,7 +32,10 @@ The opt-in [Windows Structures worker](../architecture/workbench-interoperabilit
 overlaps native cellular and post-tick service with the last completed
 presentation. Live Rapier stays on the main thread. Sustained simultaneous
 60 Hz gameplay and rendering remain unproven.
-This remains an opt-in Windows experiment.
+The [independent Workbench experiment](../architecture/workbench-interoperability.md#independent-workbench-presentation)
+extends worker service to hull sampling, tests ordinary actor handoff and
+offers optional interpolation of accepted poses. The separate Rapier owner
+is a headless prototype. Live playable integration remains on Main.
 
 The [Phase 3 lifecycle candidate](../architecture/workbench-interoperability.md#accepted-turns-and-recovery)
 separates raw solver motion from acknowledged steps, fences stale document

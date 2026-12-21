@@ -70,7 +70,7 @@ func _draw() -> void:
 
 func _dot(frame: Dictionary, session: Node, id: int, slot: int, scale_px: float, pilot: int, selected: int) -> void:
 	if slot < 0: return
-	var pose: Variant = frame.poses.get(session.bridge.actor_body_index(slot))
+	var pose: Variant = frame.get("interpolated_poses",frame.poses).get(session.bridge.actor_body_index(slot))
 	if not pose is Transform2D: return
 	var center: Vector2 = _plot.position+pose.origin*scale_px
 	if id == selected: draw_arc(center,5.5,0,TAU,18,Color("79e5d0"),1.4,true)

@@ -11,6 +11,16 @@
 
 namespace godot {
 
+// Synchronous lifetime, overlapping work. The coordinator is exclusively
+// borrowed until join. The caller can only prepare detached identity values.
+struct ShardMotionLane {
+    virtual void submit_motion(cybersand::object_shard::Coordinator&,
+        std::span<const cybersand::object_shard::PoseSample>) = 0;
+    virtual cybersand::object_shard::Result join_motion() = 0;
+protected:
+    ~ShardMotionLane() = default;
+};
+
 // Standalone Lab boundary: one exclusive native owner, copied values only.
 // Neither Godot RIDs nor mutable World storage cross this interface.
 class CyberObjectShardLab final : public RefCounted {
@@ -74,7 +84,7 @@ private:
     [[nodiscard]] Dictionary fail(const char* reason);
     [[nodiscard]] Dictionary advance_native(const Array& poses, bool semantic_step,
         const String& constraint_policy = String(), const Array& owner_ids = Array(),
-        std::span<const cybersand::object_shard::MicrofragmentObservation> micro = {});
+        std::span<const cybersand::object_shard::MicrofragmentObservation> micro = {}, ShardMotionLane* lane = nullptr);
 };
 
 } // namespace godot

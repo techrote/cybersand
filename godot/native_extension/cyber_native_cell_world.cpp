@@ -22,6 +22,7 @@
 #include <bit>
 #include <chrono>
 #include <condition_variable>
+#include <exception>
 #include <mutex>
 #include <charconv>
 #include <cstdio>
@@ -188,7 +189,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("mechanical_owner_bind", "request"), &CyberNativeCellWorld::mechanical_owner_bind);
     ClassDB::bind_method(D_METHOD("mechanical_owner_retire", "request"), &CyberNativeCellWorld::mechanical_owner_retire);
     ClassDB::bind_method(D_METHOD("mechanical_interval_begin", "request"), &CyberNativeCellWorld::mechanical_interval_begin);
-    ClassDB::bind_method(D_METHOD("mechanical_segment_prepare", "request"), &CyberNativeCellWorld::mechanical_segment_prepare);
+    ClassDB::bind_method(D_METHOD("mechanical_segment_prepare", "request", "mode"), &CyberNativeCellWorld::mechanical_segment_prepare, DEFVAL(0));
     ClassDB::bind_method(D_METHOD("mechanical_segment_commit", "identity", "poses", "workbench_sample"),
         &CyberNativeCellWorld::mechanical_segment_commit, DEFVAL(Dictionary()));
     ClassDB::bind_method(D_METHOD("mechanical_segment_constrain", "identity", "poses", "compact"),

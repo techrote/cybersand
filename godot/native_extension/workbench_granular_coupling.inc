@@ -395,7 +395,7 @@ void CyberNativeCellWorld::accumulate_workbench_contacts() {
     }
 }
 
-Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
+Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id, const HullJob* job) const {
     const auto& owner=workbench_->sample.owners[id];
     const auto& body=current_bodies_[owner.first];
     using cybersand::gcr::Vec;
@@ -504,7 +504,7 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
         impulse=impulse+Vec{droplet.x,droplet.y};
     }
     double torque=legacy_moment*legacy_scale+event_torque+passive.torque;
-    const auto hydro=workbench_hydromechanics(id);
+    const auto hydro=workbench_hydromechanics(id, job);
     if (owner.hydro.enabled) {
         if (hydro.is_empty()) return {};
         const Vector2 hydro_impulse=hydro["impulse"];
@@ -537,7 +537,11 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     return row;
 }
 
-Dictionary CyberNativeCellWorld::workbench_coupling_results() const try {
+Dictionary CyberNativeCellWorld::workbench_coupling_results() const {
+    return coupling_results(nullptr);
+}
+
+Dictionary CyberNativeCellWorld::coupling_results(const HullJob* job) const try {
     if (!workbench_ || !world_ || world_->has_failed()) return {};
     Dictionary result; Array rows;
     result["session"]=workbench_->sample.session; result["epoch"]=workbench_->sample.epoch;
@@ -565,7 +569,7 @@ Dictionary CyberNativeCellWorld::workbench_coupling_results() const try {
     result["valid"]=valid; result["sample_tick"]=static_cast<std::int64_t>(workbench_->prepared_tick);
     if (valid) for (std::size_t id=1; id<=workbench_->sample.owner_high_water; ++id) {
         if (!workbench_->sample.owners[id].instance) continue;
-        auto row=workbench_body_result(id);
+        auto row=workbench_body_result(id, job);
         if (row.is_empty()) { result["valid"]=false; rows.clear(); break; }
         rows.push_back(row);
     }

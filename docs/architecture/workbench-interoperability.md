@@ -361,6 +361,41 @@ chunk wakes, individual IDs, column bounds and botanical invalidations.
 Pressure and discovery still receive every cell. The existing worker pool
 handles the cellular tick. By default the lease remains synchronous.
 
+### Independent Workbench presentation
+
+On Windows, the local 21 December 2026 evaluator adds these opt-ins.
+Use 01f for Lockflight, 13b for Harbour Relay, 19b for Meridian Whole and
+02b for its separately scoped Tight comparison. Keep blit and VSync.
+See `CyberSand-Assessments/Independent21` for build inputs, release
+player binding, raw route counters and controls. Measure native accepted
+turns, manual Rapier steps and completed draws separately.
+
+- `--independent-simulation` includes the dedicated Structures worker below.
+  After acquisition the native owner can validate the pose frontier without
+  exporting each intermediate receipt to script. Live Rapier stays on Main.
+  When eligible, bounded copied hull samples travel with the exclusive
+  World loan. Hydromechanics runs there after material service. Only the
+  matching completion can return samples for the next turn. Ineligible
+  service retains the synchronous path.
+- Ordinary desktop actors use the existing cellular worker. One missed
+  callback may be serviced from its exact completed sample. Recheck the
+  lease, command and time, discard cancelled or expired work and never
+  create a second simulation clock. See `test_workbench_independent_handoff.gd`.
+- `--segment-worker` alongside the above moves native motion acceptance
+  onto the dedicated worker. Join before the next dependent segment.
+  This is a timing diagnostic. The 21 December Lockflight pilot spent
+  roughly as long joining as computing. Run `test_structures_worker.gd`
+  for all three modes. See `tools/isolated_rapier/README.md` for a
+  separate headless process experiment with one private World. Its
+  command and pose packets have no live Workbench transport.
+- 01g adds `--presentation-interpolate`. Find “Toggle actor interpolation”
+  in Workbench to change it. Blend only between two completed actor poses,
+  with bounded visual delay. Pause, discontinuities and manipulation
+  suppress blending. Camera follow and picking use displayed poses.
+  Contact, control and material state remain authoritative.
+  Exercise `test_workbench_actor_interpolation.gd` and
+  `test_workbench_interpolated_motion.gd -- --pilot-by-instance`.
+
 ### Dedicated Structures worker
 
 The Windows Workbench experiment `--structures-async` adds one dedicated

@@ -81,11 +81,44 @@ func _draw() -> void:
 			if not host.workbench_mechanics.material.ready_to_publish(): busy_draws += 1
 			var accepted: Dictionary = host._workbench_actor_frame
 			var parts: Array = host.physical_actor_overlay._parts
-			if accepted.get("step",-1) != host.physical_actor_session.tick or parts != accepted.get("completed_parts",[]):
+			var frame: Dictionary = host.workbench_presentation_frame
+			if accepted.get("step",-1) != host.physical_actor_session.tick:
+				invalid_pose_draws += 1
+			elif frame.has("interpolated_poses"):
+				if not _completed_blend(frame,accepted,parts): invalid_pose_draws += 1
+			elif parts != accepted.get("completed_parts",[]):
 				invalid_pose_draws += 1
 	var now := Time.get_ticks_usec()
 	if last_draw > 0: max_draw_gap = maxi(max_draw_gap,now-last_draw)
 	last_draw = now
+
+# Reconstruct each displayed part from accepted end points, including compound
+# offsets. The outstanding Rapier pose must not supply either end of the pair.
+func _completed_blend(frame: Dictionary, end: Dictionary, parts: Array) -> bool:
+	var start: Dictionary = frame.get("interpolation_from",{})
+	var originals: Array = end.get("completed_parts",[])
+	if start.is_empty() or not host.workbench_physical_frame_owned(start) or frame.physical_frame != end \
+			or start.step+1 != end.step or parts.is_empty() or originals.size()!=parts.size(): return false
+	var duration := mini(33333,end.completed_usec-start.completed_usec)
+	if duration <= 0: return false
+	var t := float(frame.draw_usec-end.completed_usec)/float(duration)
+	if t < 0.0 or t >= 1.0 or t != frame.interpolation_alpha: return false
+	var offsets := {}
+	for id: int in end.instances:
+		var a: Dictionary = start.instances.get(id,{})
+		var b: Dictionary = end.instances[id]
+		if a.is_empty() or a.rid!=b.rid or a.generation!=b.generation or a.slot!=b.slot or frame.poses.get(b.slot)!=b.pose: return false
+		var display := Transform2D(lerp_angle(a.pose.get_rotation(),b.pose.get_rotation(),t),a.pose.origin.lerp(b.pose.origin,t))
+		if frame.interpolated_poses.get(b.slot)!=display: return false
+		offsets[b.slot] = display*b.pose.affine_inverse()
+	for i: int in parts.size():
+		var expected: Dictionary = originals[i].duplicate()
+		var slot: int = expected.get("physical_body_index",expected.get("water_body_index",-1))
+		if not offsets.has(slot): return false
+		expected.transform = offsets[slot]*expected.transform
+		if expected!=parts[i]: return false
+	return true
+
 
 func mark(label: String) -> void:
 	if closed or not is_instance_valid(host): return
@@ -133,6 +166,10 @@ func stop() -> void:
 		info["invalid_pose_draws"] = invalid_pose_draws
 		info["missing_draws"] = missing_draws
 		info["worker_late"] = host.workbench_mechanics.worker_late
+	if host.has_method("workbench_actor_interpolation_status"):
+		info["interpolation"] = host.workbench_actor_interpolation_status()
+	for key in ["_independent_holds","_serviced_flight_callbacks","_held_flight_callbacks"]:
+		if key in host: info[key] = host.get(key)
 	tree.process_frame.disconnect(_sample)
 	RenderingServer.frame_post_draw.disconnect(_draw)
 	_sample(false)

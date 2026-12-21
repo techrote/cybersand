@@ -411,7 +411,7 @@ Dictionary CyberObjectShardLab::constrain_motion(const Array& poses, const Strin
 
 Dictionary CyberObjectShardLab::advance_native(const Array& poses, bool semantic_step,
         const String& constraint_policy, const Array& owner_ids,
-        std::span<const os::MicrofragmentObservation> micro) {
+        std::span<const os::MicrofragmentObservation> micro, ShardMotionLane* lane) {
     if (!owned()) return refusal("Fenced");
     if (poses.size() > static_cast<std::int64_t>(coordinator_->config().limits.max_shards) ||
         poses.size() > static_cast<std::int64_t>(os::OwnerReadback::kBodySlots)) return refusal("PoseCapacity");
@@ -446,7 +446,28 @@ Dictionary CyberObjectShardLab::advance_native(const Array& poses, bool semantic
     }
     try {
         const auto samples = std::span(copied.data(), static_cast<std::size_t>(poses.size()));
-        const auto applied = !micro.empty() ? coordinator_->accept_motion_with_micro(samples,micro) :
+        Array identities;
+        auto build_identities = [&] {
+            for (const auto& pose : samples) {
+                Dictionary identity;
+                identity["session"] = static_cast<std::int64_t>(pose.shard.session);
+                identity["id"] = static_cast<std::int64_t>(pose.shard.id);
+                identity["generation"] = static_cast<std::int64_t>(pose.shard.generation);
+                identity["body_generation"] = static_cast<std::int64_t>(pose.body_generation);
+                identity["geometry_revision"] = static_cast<std::int64_t>(pose.geometry_revision);
+                identity["pose_serial"] = static_cast<std::int64_t>(pose.pose_serial);
+                identities.push_back(identity);
+            }
+        };
+        // No Godot callback or owner access between submission and join.
+        // Keep even the exceptional path inside the lifetime of copied[].
+        if (lane) {
+            if (semantic_step || !micro.empty() || !constraint_policy.is_empty()) return refusal("MotionLaneScope");
+            lane->submit_motion(*coordinator_, samples);
+            try { build_identities(); }
+            catch (...) { lane->join_motion(); throw; }
+        }
+        const auto applied = lane ? lane->join_motion() : !micro.empty() ? coordinator_->accept_motion_with_micro(samples,micro) :
             semantic_step ? coordinator_->step(samples) : constraint_policy.is_empty() ?
             coordinator_->accept_motion(samples) : coordinator_->constrain_motion(samples,
                 constraint_policy=="previous_native_pose" ? os::MotionConstraintPolicy::PreviousNativePose :
@@ -476,17 +497,8 @@ Dictionary CyberObjectShardLab::advance_native(const Array& poses, bool semantic
                 receipt["contact_history"]=history;
                 receipt["constraint_policy"]=constraint_policy;
             }
-            Array identities;
-            if (applied.outcome == os::Outcome::Accepted) for (const auto& pose : samples) {
-                Dictionary identity;
-                identity["session"] = static_cast<std::int64_t>(pose.shard.session);
-                identity["id"] = static_cast<std::int64_t>(pose.shard.id);
-                identity["generation"] = static_cast<std::int64_t>(pose.shard.generation);
-                identity["body_generation"] = static_cast<std::int64_t>(pose.body_generation);
-                identity["geometry_revision"] = static_cast<std::int64_t>(pose.geometry_revision);
-                identity["pose_serial"] = static_cast<std::int64_t>(pose.pose_serial);
-                identities.push_back(identity);
-            }
+            if (!lane && applied.outcome == os::Outcome::Accepted) build_identities();
+            if (lane && applied.outcome != os::Outcome::Accepted) identities.clear();
             receipt["accepted_pose_serials"] = identities;
             // An intermediate M4 transport receipt may omit the full material
             // presentation only when Main can independently compare every

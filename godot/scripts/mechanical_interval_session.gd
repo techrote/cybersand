@@ -29,6 +29,7 @@ var _cancelled_loads: int = 0
 var _interval_fault: String = ""
 var _last_interval: Dictionary = {}
 var _last_native_receipt: Dictionary = {}
+var _completed_hulls: Dictionary = {}
 var _native_retirement_pending: bool = false
 var _native_retirement_receipt: Dictionary = {}
 # OBJECTSHARD-SUPPORTED-REST-001 evidence: wall-clock microseconds spent in
@@ -171,14 +172,15 @@ func begin_interval(segment_count: int, interval_delta: float = 1.0 / 60.0) -> D
 		"load_scope": "queued per-time loads cover the interval; queued impulses apply once"}
 
 
-func prepare_segment() -> Dictionary:
+func prepare_segment(worker_mode: int = 0) -> Dictionary:
 	if not _on_owner_thread():
 		return {"accepted": false, "reason": "owner_thread"}
 	if _interval_phase != "ready" or not _native_is_current():
 		return _interval_refuse("native_segment_boundary")
 	var request: Dictionary = {"native_lease": _native_lease, "interval_id": _interval_id,
 		"generation": _generation, "physics_step": _manual_step_count + 1, "segment_index": _completed_segments}
-	var receipt: Dictionary = _native_world.call("mechanical_segment_prepare", request)
+	var receipt: Dictionary = (_native_world.call("mechanical_segment_prepare", request, worker_mode)
+		if worker_mode != 0 else _native_world.call("mechanical_segment_prepare", request))
 	_last_native_receipt = receipt
 	if not receipt.get("accepted", false):
 		return _interval_refuse("native_prepare_" + str(receipt.get("reason", "refused")))
@@ -278,6 +280,11 @@ func _advance_segment(full_evidence: bool) -> Dictionary:
 	cost_start = Time.get_ticks_usec()
 	var receipt: Dictionary = _native_world.call("mechanical_segment_commit", _prepared_identity, payload.poses, payload.workbench_sample)
 	_cost("commit_usec", Time.get_ticks_usec() - cost_start)
+	if receipt.has("motion_worker_us"):
+		_cost("motion_jobs", 1)
+		_cost("motion_service_usec", int(receipt.motion_worker_us))
+		_cost("motion_overlap_usec", int(receipt.motion_overlap_us))
+		_cost("motion_join_usec", int(receipt.motion_join_us))
 	_last_native_receipt = receipt
 	if not receipt.get("accepted", false):
 		var continuation: Dictionary = {}
@@ -381,6 +388,10 @@ func complete_interval() -> Dictionary:
 			or not _same_time(_native_consumed_delta, _interval_delta)):
 		return _interval_quarantine("interval_time_accounting")
 	var receipt: Dictionary = _native_world.call("mechanical_interval_complete", _lease_request())
+	_completed_hulls = receipt.get("hull_response",{})
+	if receipt.erase("hull_response"):
+		_cost("hulls",int(receipt.hull_count))
+		_cost("hull_usec",int(receipt.hull_usec))
 	_last_native_receipt = receipt
 	if not receipt.get("accepted", false) or int(receipt.get("native_tick", -1)) != _native_tick_before + 1:
 		return _interval_quarantine("native_semantic_completion")

@@ -89,7 +89,8 @@ func complete_interval() -> Dictionary:
 	# A geometry continuation or a fresh discovery can change occupancy.
 	# Freeze Workbench response at the completed native tick, before either
 	# continuation or rig callback, and keep it paired with that last sample.
-	var response: Dictionary = _native_world.workbench_coupling_results()
+	var response: Dictionary = _completed_hulls if not _completed_hulls.is_empty() else _native_world.workbench_coupling_results()
+	_completed_hulls = {}
 	shared_sample = _shared_actors.complete(self)
 	if shared_sample.is_empty():
 		return _interval_quarantine("shared_actor_completion")
@@ -294,6 +295,12 @@ func begin_interval(segment_count: int, interval_delta: float = 1.0 / 60.0) -> D
 	return super.begin_interval(segment_count,interval_delta)
 
 
+# 0 = legacy API, 1 = native cohort and worker hulls, 2 = also join a
+# motion job per segment (diagnostic only, adds a dependency barrier).
+var worker_mode: int = (2 if "--segment-worker" in OS.get_cmdline_user_args() else 1) \
+	if "--independent-simulation" in OS.get_cmdline_user_args() else 0
+
+
 func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] = [], background: bool = false) -> Dictionary:
 	# A prepared or frozen transfer intentionally differs from its last live
 	# mechanical observation. Refuse before validating or stepping that resource.
@@ -319,7 +326,9 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 	if not admitted.get("accepted",false):
 		return admitted
 	for index: int in range(segment_count):
-		var prepared: Dictionary = prepare_segment()
+		var preparing := Time.get_ticks_usec()
+		var prepared: Dictionary = prepare_segment(worker_mode if background else 0)
+		_cost("prepare_usec", Time.get_ticks_usec() - preparing)
 		if not prepared.get("accepted",false):
 			return prepared
 		# This synchronous owner consumes only success/accounting here. Any

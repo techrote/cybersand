@@ -4,6 +4,21 @@
   "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
   "questions": [
     {
+      "id": "WB-INDEPENDENT-001",
+      "query": "What does independent Workbench presentation move off Main and how can I toggle actor interpolation?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "The --independent-simulation option can move hull sampling into the exclusive Structures loan.",
+        "Live Rapier remains on Main. The separate process is a headless experiment.",
+        "Use --presentation-interpolate or Toggle actor interpolation in Find for completed poses only."
+      ],
+      "sources": [
+        "../godot/scripts/main.gd::toggle_workbench_actor_interpolation",
+        "../godot/scripts/shared_workbench.gd::register_actor_interpolation",
+        "../godot/tests/test_workbench_independent_handoff.gd::_run"
+      ]
+    },
+    {
       "id": "WB-DRAW-001",
       "query": "How does the dedicated Structures worker overlap rendering in Lockflight and what still runs on Main?",
       "canonical": ["architecture/workbench-interoperability.md"],

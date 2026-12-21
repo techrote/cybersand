@@ -79,7 +79,7 @@ public:
     [[nodiscard]] Dictionary mechanical_owner_bind(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_owner_retire(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_interval_begin(const Dictionary& request);
-    [[nodiscard]] Dictionary mechanical_segment_prepare(const Dictionary& request);
+    [[nodiscard]] Dictionary mechanical_segment_prepare(const Dictionary& request, int mode = 0);
     [[nodiscard]] Dictionary mechanical_segment_constrain(const Dictionary& identity, const Array& poses, const Array& compact=Array());
     [[nodiscard]] Dictionary mechanical_segment_commit(const Dictionary& identity,
         const Array& poses, const Dictionary& workbench_sample = Dictionary());
@@ -341,6 +341,13 @@ private:
     struct MechanicalMaterialOwner {
         std::uint64_t session{}, id{}, generation{}, material_revision{}, geometry_revision{};
     };
+    struct SegmentFrontier {
+        std::array<cybersand::object_shard::PoseSample, cybersand::object_shard::OwnerReadback::kBodySlots> poses{};
+        std::size_t count{};
+        std::uint64_t revision{};
+        bool operator==(const SegmentFrontier&) const = default;
+    };
+    [[nodiscard]] bool segment_frontier(SegmentFrontier&) const;
     struct MechanicalInterval {
         MechanicalPhase phase{MechanicalPhase::Idle};
         std::thread::id owner{};
@@ -355,6 +362,8 @@ private:
         bool bound{}, material_effects_committed{}, occupancy_committed{}, internal_operation{}, committing_tick{};
         bool material_frontier_recorded{};
         Array prepared_cohort;
+        SegmentFrontier frontier;
+        bool parallel_segment{}, dispatch_motion{};
         String fault;
     };
     MechanicalInterval mechanical_{};
@@ -366,7 +375,7 @@ private:
     [[nodiscard]] bool mechanical_base_matches(const Dictionary& request) const;
     [[nodiscard]] Dictionary mechanical_identity(bool prepared) const;
     [[nodiscard]] Dictionary mechanical_readback() const;
-    [[nodiscard]] Dictionary mechanical_result(bool accepted, const char* reason) const;
+    [[nodiscard]] Dictionary mechanical_result(bool accepted, const char* reason, bool full = true) const;
     [[nodiscard]] Dictionary mechanical_hold(const char* reason);
     [[nodiscard]] Dictionary object_shard_m5_readback(bool full, bool include_motion) const;
 
@@ -733,8 +742,30 @@ private:
     void accumulate_workbench_contacts();
     bool authored_entry_normal(std::uint16_t proxy, std::int32_t x, std::int32_t y,
         Vector2& outward, double& penetration) const;
-    Dictionary workbench_body_result(std::size_t id) const;
-    Dictionary workbench_hydromechanics(std::size_t id) const;
+    struct HullResult {
+        cybersand::hydro::Result result{};
+        double low_forward{}, high_forward{}, low_down{}, high_down{}, propulsor{};
+        cybersand::hydro::Vec propulsor_flow{};
+        int row_count{};
+        unsigned unknown_gauges{}, one_sided_rows{}, narrow_cavity_gauges{};
+        bool submerged_support_enclosure{};
+    };
+    // Large rosters retain the ordinary owner calculation. No truncation.
+    struct HullJob {
+        std::array<WorkbenchBody, 33> owners{};
+        std::array<BodyState, 129> proxies{};
+        std::array<std::uint16_t, 129> owner_of{};
+        std::array<HullResult, 33> output{};
+        std::size_t owners_end{}, proxies_end{};
+        int width{}, height{};
+        std::int64_t count{}, usec{};
+    };
+    static HullResult sample_hull(const cybersand::World& world, int width, int height,
+        std::size_t id, const WorkbenchBody& owner, std::span<const BodyState> bodies,
+        std::span<const std::uint16_t> owner_of);
+    Dictionary coupling_results(const HullJob* job) const;
+    Dictionary workbench_body_result(std::size_t id, const HullJob* job) const;
+    Dictionary workbench_hydromechanics(std::size_t id, const HullJob* job) const;
     struct PendingLiquidWorld {
         std::unique_ptr<Workbench> workbench;
         Vector2i extent{kWorldWidth,kWorldHeight};

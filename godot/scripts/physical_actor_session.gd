@@ -902,7 +902,9 @@ func pick_workbench_part(point: Vector2, presentation: Variant = null, padding: 
 				var receipt: Dictionary = frame.get("instances",{}).get(int(member.instance_id), {})
 				if physical and (receipt.get("slot",-1) != body_slot or receipt.get("rid",-1) != bridge._body_rids[body_slot].get_id()
 						or receipt.get("pose") != presentation.poses.get(body_slot)): continue
-				var pose: Variant = presentation.poses.get(body_slot)
+				# The validated receipt remains exact. Hit-test the position
+				# actually drawn when smoothing the completed actor frame.
+				var pose: Variant = presentation.get("interpolated_poses",presentation.poses).get(body_slot)
 				if receipt.get("generation",-1) == member.generation and receipt.get("pose") is Transform2D \
 						and receipt.pose.is_finite() and pose is Transform2D and pose.is_finite():
 					# Padded mouse aid must not select a fully covered member via
