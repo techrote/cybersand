@@ -35,6 +35,7 @@ var _down: Button
 var _delete: Button
 var _nudges: HBoxContainer
 var _rows: Array = []
+var _new_defaults: Dictionary = {}
 var _roster: Array = []
 var _names := {}
 var _index := -1
@@ -115,7 +116,7 @@ func mount(editor: RefCounted) -> void:
 	var edits := _row()
 	_apply = studio._button(edits,"Add step",submit)
 	_apply.add_theme_color_override("font_color",MINT)
-	studio._button(edits,"Revert",_revert)
+	studio._button(edits,"Revert",_revert).tooltip_text = "Discard the unapplied step draft and return to the course."
 	feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	feedback.max_lines_visible = 3
 	feedback.custom_minimum_size.y = 60
@@ -175,6 +176,7 @@ func activate(enabled: bool) -> void:
 	if enabled:
 		if not _current(): installed()
 		refresh()
+		if has_pending_draft(): _note("Draft retained. Apply or Revert before saving or testing.",true)
 	else:
 		cancel()
 		overlay.hide()
@@ -182,9 +184,7 @@ func activate(enabled: bool) -> void:
 
 
 func _try_course() -> void:
-	if _changed_row():
-		_note("Apply or revert this step first.",true)
-		return
+	if not _can_leave(): return
 	cancel()
 	composer.studio.set_scene_mode(true,false,true)
 
@@ -241,6 +241,7 @@ func _form(index: int) -> void:
 	region = row.region.duplicate()
 	action.select(Setup.ROUTE_ACTIONS.find(row.action))
 	_choices(int(row.actor),int(row.target))
+	_new_defaults = _draft() if index < 0 else {}
 	_note("Choose Draw, drag on Play, then add the step." if index < 0 else "Double-click a step to frame it. Apply edits before saving your start.")
 	refresh()
 
@@ -291,7 +292,15 @@ func _draft() -> Dictionary:
 
 
 func _changed_row() -> bool:
-	return not region.is_empty() if _index < 0 else _draft() != _rows[_index]
+	if _index < 0: return not _new_defaults.is_empty() and _draft() != _new_defaults
+	return _draft() != _rows[_index]
+
+
+# Switching rails keeps the form. A draft from a retired document cannot
+# veto the new start. An armed tool alone has not changed any checkpoint.
+func has_pending_draft() -> bool:
+	return _generation >= 0 and is_instance_valid(wb) and is_instance_valid(wb.host) \
+		and _current() and (_drag or _changed_row())
 
 
 func _changed() -> void:
@@ -315,6 +324,9 @@ func _editable() -> bool:
 
 
 func _can_leave() -> bool:
+	if _drag:
+		_note("Finish the drag or press Esc first.",true)
+		return false
 	if not _changed_row(): return true
 	_note("Apply or revert the draft first.",true)
 	if _index >= 0: events.select(_index)
@@ -328,6 +340,7 @@ func select_event(index: int) -> void:
 
 func _revert() -> void:
 	_form(0 if _index < 0 and not _rows.is_empty() else _index)
+	_note("Draft discarded. Course unchanged.")
 
 
 func new_step() -> bool:
@@ -434,7 +447,7 @@ func key_input(event: InputEvent) -> bool:
 	if event.keycode != KEY_ESCAPE or (_mode.is_empty() and not _confirm): return false
 	if wb.modal_input_blocked() or label_field.has_focus(): return false
 	cancel()
-	_note("Cancelled. Saved steps unchanged.")
+	_note("Cancelled. Earlier edits still need Apply or Revert." if has_pending_draft() else "Cancelled. Course unchanged.")
 	return true
 
 
@@ -455,7 +468,7 @@ func world_input(event: InputEvent) -> bool:
 	if not active or _mode.is_empty() or not is_visible_in_tree() or wb._pan or not event is InputEventMouse: return false
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
 		cancel()
-		_note("Cancelled. Saved steps unchanged.")
+		_note("Cancelled. Earlier edits still need Apply or Revert." if has_pending_draft() else "Cancelled. Course unchanged.")
 		return true
 	if event is InputEventMouseButton and event.button_index != MOUSE_BUTTON_LEFT: return false
 	if event is InputEventMouseMotion and not _drag: return true

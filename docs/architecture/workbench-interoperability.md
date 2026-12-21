@@ -335,6 +335,44 @@ supports restored the free slot. On the revised map both runs finished and
 retained all 10,465,965 Water units. Separate player hashes and rerun evidence
 belong to the local assessment folder. No release runtime is updated.
 
+#### Reopen a course in Playbook
+
+**Local Windows experiment, 21 December 2026, Wideworld-Studio21.**
+Playbook → My starts searches the current profile by saved name. Toggle it
+again to return to the map catalogue. Pause, select a start, then confirm
+replacement. Cancelling returns to the list. Only filenames are indexed.
+The ordinary Load owner handles format checks, generator prompts and layer
+adoption. A saved start contains authored edits. Simulation progress,
+pilot motion and survey scores are transient. A gate cut in the editor
+is itself an edit. Reopen the uncut file to repeat that experiment.
+
+In Studio → Course, Apply or Revert the pending step before Save or Test play.
+Leaving the rail preserves the form. Escape cancels a drag. Ordinary Load,
+Restore and Playbook replacement also check for an unfinished step. Failed
+World recovery retains priority. The guard covers this course form, not
+a global undo history or every map-replacement command.
+
+On instance-piloted courses Save, Restore and Test play serialize the
+authored controls. A borrowed ferry returns to its prior controller.
+An explicit controller edit supersedes the loan. Saving leaves the current
+trip running under the same pilot. Structures recovery carries the chosen
+save name into the new Main. This is an edit-time copy of the recipe and
+does not transfer live Rapier objects or tick state. Ordinary non-course
+selection, simulation scope, scheduling and physics defaults are unchanged.
+
+Windows regression routes under godot/tests use isolated profiles and
+--pilot-by-instance. Run test_workbench_course_return.gd for the boarded
+Relay and test_workbench_course_draft.gd for Dispatch cancellation. With
+--desk --compose --drive --panorama --playbook, run
+test_workbench_playbook_roundtrip.gd twice in one new profile, adding
+--reopen on the second launch. It edits the Air Mail delivery zone, paints
+Sand above Water, checks guest isolation, drives both owners and compares
+a 72 × 244 native material-ID column. test_workbench_meridian_start.gd
+reopens a layered 8192 × 512 panorama through the same list and runs the
+Prism gate again in Whole. Material-ID comparisons do not measure liquid
+mass. Windows Main logs, source pin and acceptance notes are under
+Wideworld-Studio21 in the local CyberSand-Assessments folder.
+
 #### Comparing pace on the Windows evaluator
 
 **Experimental, 21 December 2026.** Direct mixed-yard launches accept

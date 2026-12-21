@@ -179,6 +179,8 @@ func reason() -> String:
 	if wb.paint_editor.recovery_required(): return "Undo the partial edit or Restore start first."
 	if is_instance_valid(wb.strata) and (wb.strata.authoring_busy() or not wb.strata._pending.is_empty() or wb.strata._apply_serial > 0):
 		return "Finish the current layer operation first."
+	var draft: String = wb.course_draft_block_reason()
+	if not draft.is_empty(): return draft
 	var blocked: String = wb._save_block_reason()
 	return wb.authored_world_change_block_reason() if blocked.is_empty() else blocked
 
@@ -187,21 +189,22 @@ func _stage(token: String) -> String:
 	var label := "test-" + token
 	var path := ProjectSettings.globalize_path(Setup._path(label))
 	if FileAccess.file_exists(path): return "Temporary name is already in use."
+	var start: Dictionary = wb.authored_start()
 	var kind := "ordinary"
 	var error := ""
 	if is_instance_valid(wb.strata) and wb.strata.has_document():
 		kind = "layered"
-		error = Layers.write_named(label,wb.applied,wb._generated_active,wb._material_baseline,wb.strata.layer_owner.document())
+		error = Layers.write_named(label,start,wb._generated_active,wb._material_baseline,wb.strata.layer_owner.document())
 	elif not wb._generated_active.is_empty():
 		# The ordinary generator save recipe can require regeneration. Use
 		# the verified packet envelope to transport its exact authored bytes.
 		kind = "generated"
-		error = Layers.write_named(label,wb.applied,wb._generated_active,{},Layers.default_document(Setup.extent_of(wb.applied)))
+		error = Layers.write_named(label,start,wb._generated_active,{},Layers.default_document(Setup.extent_of(start)))
 	elif not wb._material_baseline.is_empty():
 		kind = "baseline"
-		error = Baseline.write_named(label,wb.applied,wb._material_baseline)
+		error = Baseline.write_named(label,start,wb._material_baseline)
 	else:
-		error = Setup.write_named(label,wb.applied)
+		error = Setup.write_named(label,start)
 	if not error.is_empty(): return error
 	var destination := _root.path_join(START)
 	if DirAccess.rename_absolute(path,destination) != OK:

@@ -153,6 +153,7 @@ func _depart(id: int, button: Key, label: String, stage: int) -> bool:
 
 func _restore() -> bool:
 	if not check(bench.pilot_instance(2) and bench.select_instance(2),"Select the ferry after the run"): return false
+	bench._name.text = "Lockflight-return"
 	var retired: WeakRef = weakref(seat)
 	if not check(controller.restore_start(),"Exit via Restore start"): return false
 	host = null
@@ -165,7 +166,7 @@ func _restore() -> bool:
 	await capture("restored")
 	return check(bench.route.progress==0 and bench.pilot_id()==3 and not host.workbench_mechanical_active() and host.paused \
 		and int(host.latest_snapshot.tick_index)==0 and host.physical_actor_session.tick==0 \
-		and not is_instance_valid(bench.playbook),"Wisp ready on the fresh start")
+		and not is_instance_valid(bench.playbook) and bench._name.text=="Lockflight-return","Wisp and start name ready after Restore")
 
 func _rids() -> Array:
 	var ids := []

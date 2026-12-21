@@ -37,6 +37,11 @@ extends worker service to hull sampling, tests ordinary actor handoff and
 offers optional interpolation of accepted poses. The separate Rapier owner
 is a headless prototype. Live playable integration remains on Main.
 
+The local [Wideworld Studio return loop](../architecture/workbench-interoperability.md#reopen-a-course-in-playbook)
+adds My starts to Playbook, protects an unfinished Course step and restores
+the authored controller after a ferry handoff. See that route for the
+Air Mail and layered Meridian regression commands.
+
 The [Phase 3 lifecycle candidate](../architecture/workbench-interoperability.md#accepted-turns-and-recovery)
 separates raw solver motion from acknowledged steps, fences stale document
 adoption and recovers held sessions through the existing authored start.

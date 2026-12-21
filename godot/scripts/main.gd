@@ -879,7 +879,7 @@ func open_workbench_mechanics() -> void:
 
 
 func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
-		material_baseline: Dictionary = {}, restore_accepted_water: bool = false) -> bool:
+		material_baseline: Dictionary = {}, restore_accepted_water: bool = false, start_name: String = "") -> bool:
 	if shared_workbench == null or (not simulation_worker.has_failed() and not workbench_mechanical_active() \
 		and not workbench_mechanical_replacement_required()): return false
 	if _playable_recovery_queued or _playable_recovery_cancelled or not is_inside_tree() or get_tree().current_scene != self:
@@ -921,7 +921,7 @@ func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
 		"workbench_water_options":accepted_water,
 		"workbench_sources":{"generated_packet":generated_packet.duplicate(true),
 			"material_baseline":material_baseline.duplicate(true),
-			"restore_accepted_water":restore_accepted_water}},_playable_recovery_epoch)
+			"restore_accepted_water":restore_accepted_water,"start_name":start_name}},_playable_recovery_epoch)
 	return true
 
 func cancel_playable_session_recovery() -> void:

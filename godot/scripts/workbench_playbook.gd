@@ -2,6 +2,7 @@ extends Window
 
 # Discovery only. The regular map owners still present their own replacement
 # prompts, check the current start again and install the selected recipe.
+const Setup = preload("res://scripts/workbench_setup.gd")
 const Yard = preload("res://scripts/workbench_mixed_yard.gd")
 const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
 const WindowPolicy = preload("res://scripts/workbench_lab_window_policy.gd")
@@ -40,6 +41,10 @@ const GUIDES := {
 
 var wb: Control
 var selected := "lockflight"
+var saved := Button.new()
+var _save_names: Array[String] = []
+var _offer := {}
+var _confirm := ConfirmationDialog.new()
 var search := LineEdit.new()
 var group := OptionButton.new()
 var results := ItemList.new()
@@ -117,6 +122,18 @@ func _build() -> void:
 	group.item_selected.connect(_filter_group)
 	WindowPolicy.configure_popup_font(group.get_popup())
 	top.add_child(group)
+	saved.text = "My starts"
+	saved.toggle_mode = true
+	saved.tooltip_text = "Browse named starts in this profile. Toggle again for built-in maps."
+	saved.toggled.connect(_show_starts)
+	top.add_child(saved)
+	_confirm.title = "Open saved start"
+	_confirm.ok_button_text = "Replace and open"
+	_confirm.exclusive = true
+	_confirm.dialog_autowrap = true
+	_confirm.confirmed.connect(_accept_start)
+	_confirm.canceled.connect(_cancel_start)
+	wb.add_child(_confirm)
 	_count.add_theme_color_override("font_color",MINT)
 	top.add_child(_count)
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -219,6 +236,7 @@ func open() -> bool:
 		wb._cancel()
 		_source = _identity()
 		theme = wb.theme
+		if saved.button_pressed: _index_starts()
 		_refresh()
 		if not WindowPolicy.open(self): return wb.refuse("Enlarge the Workbench to open the Playbook.")
 		_layout()
@@ -247,6 +265,67 @@ static func _guide(id: String) -> Array:
 	return GUIDES.get(id,["Travel","Explore this editable start.","wideworld"])
 
 
+func _index_starts() -> void:
+	_save_names.clear()
+	var directory := DirAccess.open(Setup.DIRECTORY)
+	if directory == null: return
+	# Enumerate names only. Leave all format detection, size checks and
+	# application to the ordinary bounded Load path after confirmation.
+	for file: String in directory.get_files():
+		if not file.begins_with("setup-") or not file.ends_with(".json"): continue
+		var label := file.trim_prefix("setup-").trim_suffix(".json")
+		if Setup._path(label).get_file()==file: _save_names.append(label)
+
+
+func _show_starts(enabled: bool) -> void:
+	group.visible = not enabled
+	search.placeholder_text = "Find a saved start…" if enabled else "Find a map, actor or tool…"
+	search.clear()
+	if enabled: _index_starts()
+	selected = wb._name.text if enabled else "lockflight"
+	_refresh()
+	search.grab_focus()
+
+
+func _offer_start() -> bool:
+	var path := Setup._path(selected)
+	if not FileAccess.file_exists(path):
+		_index_starts()
+		_refresh()
+		_hint("That start is no longer available.",GOLD)
+		return false
+	if wb.host.workbench_mechanical_active() or not wb._editable_authored_world():
+		_hint("Finish editing or Restore start to leave Structures first.",GOLD)
+		return false
+	_offer = {"label":selected,"stamp":wb.yard._stamp(),"modified":FileAccess.get_modified_time(path)}
+	_confirm.dialog_text = "Open “%s” at its authored start? This replaces the current map, unsaved edits and live motion." % selected
+	hide()
+	_confirm.popup_centered(Vector2i(480,200))
+	return true
+
+
+func _cancel_start() -> void:
+	_offer.clear()
+	open.call_deferred()
+
+
+func _accept_start() -> void:
+	if _offer.is_empty(): return
+	var target := _offer
+	_offer = {}
+	var path := Setup._path(target.label)
+	if target.stamp != wb.yard._stamp() or not wb.host.paused or wb.host.workbench_mechanical_active() \
+			or not FileAccess.file_exists(path) or FileAccess.get_modified_time(path)!=target.modified:
+		wb.refuse("The map or save changed. Choose the start again.")
+		return
+	var previous: String = wb._name.text
+	wb._name.text = target.label
+	if not wb.load_setup():
+		wb._name.text = previous
+		var reason: String = wb.message
+		if open(): _hint(reason,GOLD)
+
+
 func _filter_text(text: String) -> void:
 	if visible and text != _query: _refresh()
 
@@ -261,7 +340,14 @@ func _refresh() -> void:
 	var terms := _query.to_lower().split(" ",false)
 	_shown.clear()
 	results.clear()
-	for id: String in _maps():
+	var local := saved.button_pressed
+	play.text = "Open start…" if local else "Load map…"
+	for id: String in (_save_names if local else _maps()):
+		if local:
+			if not _query.is_empty() and id.to_lower().find(_query.to_lower())<0: continue
+			results.set_item_tooltip(results.add_item(id),id)
+			_shown.append(id)
+			continue
 		var guide := _guide(id)
 		if group.selected > 0 and not guide[0].contains(GROUPS[group.selected]): continue
 		var entry := _map(id)
@@ -276,14 +362,17 @@ func _refresh() -> void:
 		results.set_item_tooltip(index,guide[0]+"\n"+guide[1])
 		if id == "lockflight": results.set_item_custom_fg_color(index,GOLD)
 		_shown.append(id)
-	_count.text = "%d map%s" % [_shown.size(),"" if _shown.size()==1 else "s"]
+	_count.text = ("%d start%s" if local else "%d map%s") % [_shown.size(),"" if _shown.size()==1 else "s"]
 	play.disabled = _shown.is_empty()
-	for item: Control in [preview,_tag,_controls,_instructions,_related]: item.visible = not _shown.is_empty()
+	for item: Control in [_tag,_controls,_instructions]: item.visible = not _shown.is_empty()
+	for item: Control in [preview,_related]: item.visible = not local and not _shown.is_empty()
+	_controls.text = "REOPEN     /     PAUSED" if local else "HOW TO START     ·     P  Play / pause"
 	_detail.scroll_vertical = 0
 	if _shown.is_empty():
 		selected = ""
-		_heading.text = "No matching maps"
+		_heading.text = "No matching starts" if local else "No matching maps"
 		_objective.text = "Clear the search or choose All activities. Try “ferry”, “Wisp” or “crane”."
+		if local: _objective.text = "Use Save start in Studio to keep an authored map in this profile. Clear the search to see every saved name."
 		_hint("Ctrl+F   Search     ·     Esc   Close")
 		return
 	_select(maxi(0,_shown.find(selected)))
@@ -291,6 +380,7 @@ func _refresh() -> void:
 
 func select_map(id: String) -> bool:
 	if id not in _maps(): return false
+	if saved.button_pressed: saved.button_pressed = false
 	selected = id
 	if _query != search.text or id not in _shown:
 		search.clear()
@@ -305,6 +395,15 @@ func _select(index: int) -> void:
 	selected = _shown[index]
 	results.select(index)
 	results.ensure_current_is_visible()
+	if saved.button_pressed:
+		_tag.text = "MY STARTS    /    LOCAL PROFILE"
+		_tag.add_theme_color_override("font_color",MINT)
+		_heading.text = selected
+		_objective.text = "Reopen the authored map, material edits, actors and course. Live motion and course progress start over."
+		_instructions.text = "Use Studio to edit or Drive to play. Test Play leaves this document in place."
+		_detail.scroll_vertical = 0
+		_hint("↑ ↓  Browse     ·     Enter  Open     ·     Ctrl+F  Find")
+		return
 	var entry := _map(selected)
 	var guide := _guide(selected)
 	_tag.text = ("SPOTLIGHT    /    " if selected == "lockflight" else "") + str(guide[0]).to_upper()
@@ -320,11 +419,11 @@ func _select(index: int) -> void:
 
 
 func _draw_map() -> void:
-	if not selected.is_empty(): Art.draw(preview,selected)
+	if not saved.button_pressed and not selected.is_empty(): Art.draw(preview,selected)
 
 
 func _follow() -> void:
-	if selected.is_empty(): return
+	if selected.is_empty() or saved.button_pressed: return
 	select_map(_guide(selected)[2])
 	results.grab_focus()
 
@@ -374,13 +473,19 @@ func _activate(index: int) -> void:
 func launch() -> bool:
 	if not visible or wb.modal_input_blocked(self): return false
 	if _query != search.text: _refresh()
-	if selected not in _shown or selected not in _maps(): return false
+	if selected not in _shown: return false
+	if not saved.button_pressed and selected not in _maps(): return false
 	if _identity() != _source:
 		_hint("The map changed. Close and reopen the Playbook first.",GOLD)
 		return false
 	if not wb.host.paused:
 		_hint("Close the Playbook and pause with P before replacing a map.",GOLD)
 		return false
+	var draft: String = wb.course_draft_block_reason()
+	if not draft.is_empty():
+		_hint(draft,GOLD)
+		return false
+	if saved.button_pressed: return _offer_start()
 	# Release this exclusive route before its sibling confirmation opens.
 	# The request only offers replacement. The map owner handles acceptance.
 	hide()

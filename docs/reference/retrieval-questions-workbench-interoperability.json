@@ -316,6 +316,23 @@
         "../godot/scripts/workbench_material_study.gd::complete",
         "../godot/scripts/depth/workbench_strata_controller.gd::set_play_preview"
       ]
+    },
+    {
+      "id": "WB-AUTHOR-008",
+      "query": "How do I reopen an edited Air Mail course in Playbook and keep a borrowed ferry from becoming the starting pilot?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Playbook → My starts searches the current profile by saved name.",
+        "Apply or Revert the pending step before Save or Test play.",
+        "A borrowed ferry returns to its prior controller."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_playbook.gd::_offer_start",
+        "../godot/scripts/shared_workbench.gd::authored_start",
+        "../godot/scripts/workbench_course_designer.gd::has_pending_draft"
+      ]
     }
   ]
 }

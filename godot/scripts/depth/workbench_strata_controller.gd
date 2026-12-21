@@ -524,7 +524,7 @@ func save_named(label: String) -> bool:
 	if authoring_busy(): return _refuse("Finish or stop native authoring and its readback before saving.")
 	if not _gesture.is_empty() or not _pending.is_empty() or _apply_serial > 0:
 		return _refuse("Finish or cancel the layer gesture/replacement before saving.")
-	var error := Document.write_named(label,wb.applied,wb._generated_active,wb._material_baseline,layer_owner.document())
+	var error := Document.write_named(label,wb.authored_start(),wb._generated_active,wb._material_baseline,layer_owner.document())
 	if not error.is_empty(): return _refuse(error)
 	return _say("Saved all four authored planes and presentation settings · " + label + ". Undo remains in this session; runtime continuation is not captured.")
 

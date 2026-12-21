@@ -655,6 +655,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		get_tree().remove_meta("cybersand_pixelboats_start_model")
 		# Replacing Main during recovery must not replay startup dialogs.
 		_start_in_playbook = false
+		if not str(recovery_sources.get("start_name","")).is_empty(): _name.text = recovery_sources.start_name
 		apply.call_deferred(recovery,false,0,false,false,
 			recovery_sources.get("generated_packet",{}),recovery_sources.get("material_baseline",{}),false,
 			{},{},false,{},{},bool(recovery_sources.get("restore_accepted_water",false)))
@@ -2258,27 +2259,38 @@ func reset_selected() -> bool:
 	if host.simulation_worker.has_failed():
 		if not _generated_active.is_empty() or not _material_baseline.is_empty():
 			return refuse("Native owner failed. Save the settled authored start, then restart the application and Load it.")
-		return host.workbench_restart(applied,{},{},true)
+		return host.workbench_restart(authored_start(),{},{},true,_name.text)
 	if selected_id() == 0: return refuse("Choose a flyer under Pilot or select an instance to reset.")
 	return _change_actor(applied,selected_id(),"Reset")
 
+# A course borrows the helm. The inspector and a temporary producer can
+# change during the voyage, while authored spawns and explicit control edits
+# remain part of the start. _pilot_returns is cleared on explicit reassignment
+# and on actor removal. Never mutate the live assignment while serializing.
+func authored_start() -> Dictionary:
+	if not _pilot_by_instance or applied.get(Setup.ROUTE_EVENTS,[]).is_empty(): return applied
+	var start := applied.duplicate()
+	start.actors = applied.actors.duplicate(true)
+	for a: Dictionary in start.actors:
+		if _pilot_returns.has(int(a.id)):
+			var prior: Dictionary = _pilot_returns[int(a.id)].duplicate(true)
+			prior.usable_index = ActorCatalog.control_for(a).usable_index
+			a.control = prior
+	var first := int(start.route_events[0].actor)
+	var driver := actor(start,first)
+	if pilot_id()>0 and not driver.is_empty():
+		var control := ActorCatalog.control_for(driver)
+		if control.enabled and control.source=="human": start.selected = first
+	return start
+
+
 func restore_structures_start() -> bool:
-	# The lease retires this Main. A pending pilot on this instance cannot
-	# reach its successor. Restore the course's explicit first human driver
-	# through the ordinary initial selection on a copy of the start.
-	var start := applied
-	if _pilot_by_instance and pilot_id()>0 and not applied.get("route_events",[]).is_empty():
-		var first := int(applied.route_events[0].actor)
-		var driver := actor(applied,first)
-		if not driver.is_empty():
-			var control := ActorCatalog.control_for(driver)
-			if control.enabled and control.source=="human":
-				start = applied.duplicate()
-				start.selected = first
-	return host.workbench_restart(start,_generated_active,_material_baseline,true)
+	return host.workbench_restart(authored_start(),_generated_active,_material_baseline,true,_name.text)
 
 
 func restore_start() -> bool:
+	var draft := course_draft_block_reason()
+	if not draft.is_empty() and not host.simulation_worker.has_failed(): return refuse(draft)
 	if not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty():
 		return refuse("Wait for the current aircraft transaction before restoring its World.")
 	if applied.is_empty(): return refuse("No starting setup is installed.")
@@ -2287,8 +2299,8 @@ func restore_start() -> bool:
 	if host.simulation_worker.has_failed():
 		if not _generated_active.is_empty() or not _material_baseline.is_empty():
 			return refuse("Native owner failed. Save the settled authored start, then restart the application and Load it.")
-		return host.workbench_restart(applied,{},{},true)
-	return apply(applied,false,0,false,false,_generated_active,_material_baseline,false,{},{},true,{},{},true)
+		return host.workbench_restart(authored_start(),{},{},true,_name.text)
+	return apply(authored_start(),false,0,false,false,_generated_active,_material_baseline,false,{},{},true,{},{},true)
 
 func apply_settings() -> bool:
 	if not _editable(): return false
@@ -2373,7 +2385,15 @@ func _save_block_reason() -> String:
 				return "Legacy brush execution cannot be confirmed after native failure. Save refused; existing authoring history is retained."
 	return ""
 
+func course_draft_block_reason() -> String:
+	if is_instance_valid(scene_composer) and is_instance_valid(scene_composer.designer) and scene_composer.designer.has_pending_draft():
+		return "Course draft open. In Studio → Course, apply or revert the step first."
+	return ""
+
+
 func save_setup() -> bool:
+	var draft := course_draft_block_reason()
+	if not draft.is_empty(): return refuse(draft)
 	if actor_interaction != null: actor_interaction.cancel("save_authored_start")
 	var blocked := _save_block_reason()
 	if not blocked.is_empty(): return refuse(blocked)
@@ -2393,9 +2413,10 @@ func save_setup() -> bool:
 	if layered:
 		if not strata.save_named(_name.text): return false
 	else:
-		var error := MaterialBaseline.write_named(_name.text,applied,_material_baseline) if not _material_baseline.is_empty() else (
-			GeneratedMaps.write_named(_name.text,applied,_generated_active)
-			if not _generated_active.is_empty() else Setup.write_named(_name.text,applied))
+		var start := authored_start()
+		var error := MaterialBaseline.write_named(_name.text,start,_material_baseline) if not _material_baseline.is_empty() else (
+			GeneratedMaps.write_named(_name.text,start,_generated_active)
+			if not _generated_active.is_empty() else Setup.write_named(_name.text,start))
 		if not error.is_empty(): return refuse(error)
 	preload("res://scripts/export_path_actions.gd").show_for(_status,Setup._path(_name.text))
 	if reciprocal_panel != null:
@@ -2434,6 +2455,8 @@ func import_pixelboats_predecessor() -> bool:
 	return true
 
 func load_setup() -> bool:
+	var draft := course_draft_block_reason()
+	if not draft.is_empty() and not host.simulation_worker.has_failed(): return refuse(draft)
 	if not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty():
 		return refuse("Wait for the current aircraft transaction before loading a snapshot.")
 	if not host.simulation_worker.has_failed() and not _editable(true): return false
