@@ -51,6 +51,23 @@ static func draw(canvas: Control, id: String) -> void:
 	canvas.draw_rect(Rect2(Vector2.ZERO,canvas.size),INK)
 	canvas.draw_set_transform(((canvas.size-SIZE*unit)*0.5).round(),0.0,Vector2.ONE*unit)
 	match id:
+		"overdue":
+			_panorama(canvas,true)
+			_sun(canvas,119,26,21,CITRUS)
+			_sun(canvas,115,23,18,MILK)
+			for x: int in [106,119]:
+				_r(canvas,x,23,7,2,INK)
+				_r(canvas,x+2,25,3,1,INK)
+				_r(canvas,x-1,28,6,2,PEACH)
+			_r(canvas,113,31,6,2,INK)
+			for i: int in 4: _r(canvas,19-i*6,22+5*i,34,2,FOAM)
+			_r(canvas,29,12,48,34,INK)
+			_r(canvas,31,14,44,30,MILK)
+			for i: int in 11:
+				_r(canvas,31+i*2,15+i,2,3,RUST)
+				_r(canvas,73-i*2,15+i,2,3,RUST)
+			_sun(canvas,53,28,6,CORAL)
+			_sun(canvas,53,28,3,CITRUS)
 		"meridian","wideworld":
 			_panorama(canvas,id=="meridian")
 		_:

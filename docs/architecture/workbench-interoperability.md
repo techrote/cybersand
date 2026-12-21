@@ -556,6 +556,74 @@ rewound moves and graphical overlap alone cannot qualify these cases.
 
 ## 7. Authorable gameplay
 
+### The Moon Is Overdue
+
+**Local Windows experiment, 21 December 2026 · Expedition21.**
+With `--panorama`, open Maps → The Moon Is Overdue or use the
+`--overdue` launcher. Keep Whole for the continuous expedition. The same
+three live pilots share one 8192 × 512 World across eight districts.
+The radio changes view or pilot without moving a body. Each vehicle
+stamp pauses the run. Release the controls, take the next job, press P,
+then drive. Scout crosses the viaduct with D. Wisp lifts with W. Runner
+uses W over the wreck and reef. The water in the cloud actually falls
+into the bay. The postal art lives on editable STRATA planes.
+
+At a material job press Inspect. For a manual breach, right-drag through
+the plug **while paused**, then press Watch. Use Cut + run or Light + run
+where offered. Leave the strip at 180 ticks for this route. Measurements
+begin after the edit, so playing before Watch can spend the charge.
+The field tally includes optional experiments. Results on the radio
+shows the course splits. Use Ctrl+K → Radio to bring the strip back.
+Save before cutting, or use Test for a disposable copy. Even automated
+gate cuts are ordinary PAINT edits to the start. Load an untouched start
+or open a fresh map to reseal gates. Reset progress alone leaves edits.
+
+Studio → Course and Edit checkpoints share optional radio lines (clue
+and success reply, up to 100 printable characters each). A Fieldwork
+step links one uniquely named survey and takes its region. Define the
+gate, material, signed change and region in Fieldwork → Edit. Unlink
+before renaming, moving or deleting the target. Changing the surveys
+on a linked course resets progress. A stamp needs a successful live
+count change during the current step in the same installed session,
+epoch, generation and course attempt. Neither a prior result nor Try
+copy can bank credit. Survey splits use actor zero and the physical
+clock, with both native sample ticks in the local evidence. The child
+returns splits only for its unchanged route and survey definitions.
+
+Require power is optional for a named pilot on Mark, Pause, Pilot and
+Carry. Six consecutive completed steps must show matching command,
+actuation and positive progress along the drive vector, totalling at
+least one cell. Tracks use signed traction without braking, a propeller
+needs wet thrust and a powered PixelFlyer needs engine thrust. These
+are concurrent observations, not a causal decomposition. A powered
+zone must first be entered from outside. Rebuilding power while still
+inside counts after a momentary loss of grip. Powered Carry keeps the
+ordinary bearing and travel rules and requires support throughout the
+credited powered interval. Unpowered routes keep their prior rules.
+Omit the flag to allow drift. Older readers can reject these optional
+fields and the survey action. Course capacity remains sixteen.
+
+Reproduce from the Windows player with its Godot executable and
+`--path godot --script res://tests/test_workbench_overdue.gd -- --pilot-by-instance --panorama --desk --compose --drive --playbook --independent-simulation --yard-workers=6`.
+Run `test_workbench_expedition_studio.gd` without `--playbook` for
+authoring, reopening and stale receipt controls. Use
+`test_workbench_powered_order.gd` with `--drift` for the matched Air Mail
+comparison. Keep each writable profile separate. The local Expedition21
+evidence folder binds the script source, runtime, player archive, logs
+and rendered captures. This experimental successor of 12cfcc1cdaaa
+retains the Windows native library with SHA-256
+`25f089c088e498fdfad94d604be3e2841da92f332f252ad51f980c273cf5e98f`.
+Rendered local development run `night` (base plus recorded script
+overlays, 360 s limit, 1600 × 900, blit, Whole, six requested workers)
+completed twelve steps with 107 checks on the 5600X and TITAN RTX.
+The first terrain draft leaked 8196 Dust into the receiving bowl before
+the last cut. Sealing the shoulder gaps brought that to zero, followed
+by 4104 after release. A downhill grip interruption first stranded Scout
+inside a powered zone. It now earns the stamp after regaining traction
+inside. In `parcel`, ordinary drift finished at step 719. Powered drift
+did not finish at that boundary. The loaded powered trial finished at 241.
+Production provenance and other platforms remain separate.
+
 ### Dispatch and the on-map course editor
 
 **Local Windows candidate, 21 December 2026.** Open Studio → Drive → Course

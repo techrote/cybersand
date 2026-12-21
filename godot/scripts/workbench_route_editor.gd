@@ -10,6 +10,10 @@ const LIMIT := Setup.MAX_ROUTE_EVENTS
 var wb: Control
 var events := ItemList.new()
 var label_field := LineEdit.new()
+var _fields := preload("res://scripts/workbench_course_fields.gd").new()
+var brief: LineEdit = _fields.brief
+var powered: CheckBox = _fields.powered
+var survey: OptionButton = _fields.survey
 var actor := OptionButton.new()
 var action := OptionButton.new()
 var target := OptionButton.new()
@@ -17,6 +21,7 @@ var status := Label.new()
 var feedback := Label.new()
 var _help := Label.new()
 var _area := Label.new()
+var _subject_label := Label.new()
 var _target_label := Label.new()
 var _preview := Label.new()
 var _confirmation := ConfirmationDialog.new()
@@ -38,7 +43,7 @@ func mount(workbench: Control) -> void:
 	transient = true
 	exclusive = false
 	handle_input_locally = true
-	WindowPolicy.configure(self,wb.get_window(),Vector2i(716,490),Vector2i(470,326))
+	WindowPolicy.configure(self,wb.get_window(),Vector2i(716,528),Vector2i(470,326))
 	if get_parent() == null: wb.add_child(self)
 	close_requested.connect(_close)
 	window_input.connect(_key)
@@ -74,7 +79,7 @@ func mount(workbench: Control) -> void:
 	_buttons.down = wb._button(row,"Down",move_event.bind(1))
 	_buttons.delete = wb._button(row,"Delete",delete_event)
 	_buttons.clear_all = wb._button(row,"Clear…",_confirm_clear)
-	wb._button(row,"Reload",reload)
+	wb._button(row,"Reload",reload).tooltip_text = "Discard edits to this form and reload the applied route."
 	_confirmation.title = "Clear route?"
 	_confirmation.ok_button_text = "Clear events"
 	_confirmation.confirmed.connect(clear_events,CONNECT_DEFERRED)
@@ -86,9 +91,12 @@ func mount(workbench: Control) -> void:
 	label_field.custom_minimum_size.x = 195
 	label_field.select_all_on_focus = true
 	row.add_child(label_field)
-	wb._label(row,"Pilot")
+	row.add_child(_subject_label)
 	_picker(row,actor,274)
+	_picker(row,survey,274)
+	survey.item_selected.connect(func(_i: int) -> void: _refresh())
 	actor.item_selected.connect(func(_i: int) -> void:
+		_fields.choose_driver(ACTIONS[action.selected],_roster,actor.get_selected_id())
 		_targets(ACTIONS[action.selected],target.get_selected_id())
 		_refresh())
 	row = wb._row(content)
@@ -103,10 +111,17 @@ func mount(workbench: Control) -> void:
 	_target_label.text = "Take over"
 	row.add_child(_target_label)
 	_picker(row,target,274)
+	row = wb._row(content)
+	wb._label(row,"Radio")
+	brief.custom_minimum_size.x = 210
+	row.add_child(brief)
+	_fields.reply.custom_minimum_size.x = 190
+	row.add_child(_fields.reply)
+	row.add_child(powered)
 	_text(content,_area)
 	row = wb._row(content)
 	_buttons.add = wb._button(row,"Add",add_event)
-	_buttons.add.tooltip_text = "Append a checkpoint using the current PAINT selection."
+	_buttons.add.tooltip_text = "Append a checkpoint using the current PAINT selection or selected Fieldwork survey."
 	_buttons.use = wb._button(row,"Use selection",use_selection)
 	_buttons.use.tooltip_text = "Stage the current PAINT rectangle for the selected event. Press Update to apply."
 	_buttons.update = wb._button(row,"Update",update_event)
@@ -134,7 +149,8 @@ func _picker(parent: Control, field: OptionButton, width: int) -> void:
 func open() -> bool:
 	if wb.applied.is_empty(): return wb.refuse("Open a Workbench map first.")
 	wb._cancel()
-	reload()
+	if not _current(): reload()
+	else: _refresh()
 	if visible:
 		grab_focus()
 		return true
@@ -145,7 +161,7 @@ func open() -> bool:
 func _key(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE \
 			and not _confirmation.visible and not actor.get_popup().visible \
-			and not action.get_popup().visible and not target.get_popup().visible:
+			and not action.get_popup().visible and not target.get_popup().visible and not survey.get_popup().visible:
 		set_input_as_handled()
 		_close()
 
@@ -192,41 +208,51 @@ func _refresh() -> void:
 	var current := _current()
 	status.text = wb.route.status()
 	var effect: String = ACTIONS[action.selected] if action.selected >= 0 else ""
+	var field := effect=="survey"
+	if field: _fields.sync_surveys(wb.applied.get(Setup.SURVEYS,[]))
 	var transfer := Setup.route_uses_target(effect)
 	_help.text = Setup.route_action_hint(effect)
+	_subject_label.text = "Survey" if field else "Pilot"
+	actor.visible = not field
+	survey.visible = field
 	_target_label.text = {"pilot":"Take over","together":"With","board":"Carrier",
 		"carry":"Cargo","tow":"Tow","lift":"Barrel"}.get(effect,"Target")
 	target.visible = transfer
 	_target_label.visible = transfer
-	var unavailable := transfer and target.item_count == 0
+	var unavailable := (transfer and target.item_count == 0) or (field and survey.selected < 0)
 	var selected := _index >= 0 and _index < _rows.size()
-	_area.text = "PAINT selection   %s" % _describe(selection)
-	if selected: _area.text += "     Update #%d   %s" % [_index+1,_describe(_region)]
+	if field: _area.text = "Fieldwork target   %s" % _describe(_fields.survey_region())
+	else:
+		_area.text = "PAINT selection   %s" % _describe(selection)
+		if selected: _area.text += "     Update #%d   %s" % [_index+1,_describe(_region)]
 	_buttons.up.disabled = not current or not selected or _index==0
 	_buttons.down.disabled = not current or not selected or _index==_rows.size()-1
 	_buttons.delete.disabled = not current or not selected
 	_buttons.clear_all.disabled = not current or _rows.is_empty()
-	_buttons.use.disabled = not current or not selected or selection.is_empty()
+	_buttons.use.visible = not field
+	_buttons.use.disabled = field or not current or not selected or selection.is_empty()
 	_buttons.update.disabled = not current or not selected or unavailable
-	_buttons.add.disabled = not current or _rows.size()>=LIMIT or selection.is_empty() or unavailable
+	_buttons.add.disabled = not current or _rows.size()>=LIMIT or (not field and selection.is_empty()) or unavailable
 	var hint := "Add uses PAINT. Update keeps the saved rectangle unless you choose Use selection."
 	if not current: hint = "The map, actors or route changed. Reload before editing."
 	elif not wb.host.paused: hint = "Pause before changing the route."
 	elif unavailable:
 		match effect:
+			"survey": hint = "Create a uniquely named survey in Fieldwork first."
 			"lift": hint = "Place a crane and a reference barrel."
 			"tow": hint = "Place a boat and another actor to tow."
 			"carry": hint = "Place a pilotable carrier and a different cargo actor."
 			"board","together": hint = "Place two different pilotable actors."
 			_: hint = "Place a human-controllable actor to enable handoff."
 	elif _rows.size()>=LIMIT: hint = "Route full. Update an existing event or delete one before adding."
+	elif field: hint = "Add or update with the chosen survey. Edit its target and gate in Fieldwork."
 	elif selection.is_empty(): hint = "Select a region on the Play layer to add an event."
 	_preview.text = "%d / %d events   ·   %s" % [_rows.size(),LIMIT,hint]
 
 
 func reload() -> void:
 	_confirmation.hide()
-	for picker: OptionButton in [actor,action,target]: picker.get_popup().hide()
+	for picker: OptionButton in [actor,action,target,survey]: picker.get_popup().hide()
 	_world = wb.host.last_uploaded_world_generation
 	_epoch = wb.host._physical_epoch
 	_roster.clear()
@@ -247,6 +273,7 @@ func _roles(effect: String, subject: int, peer: int) -> void:
 		if not allowed.has(a.model): allowed[a.model] = Setup.route_actor_allowed(effect,a.model)
 		if allowed[a.model]: actor.add_item(a.caption,a.id)
 	actor.select(maxi(0,actor.get_item_index(subject)))
+	_fields.choose_driver(effect,_roster,actor.get_selected_id())
 	_targets(effect,peer)
 
 
@@ -274,16 +301,19 @@ func _list(index: int) -> void:
 		var r: Dictionary = _rows[i]
 		var who := "Current pilot" if int(r.actor)==0 else "#%d" % r.actor
 		var effect := Setup.route_action_label(r.action).get_slice(" · ",0)
+		if r.action=="survey": who = r.survey
+		if r.get("powered",false): effect += " · powered"
 		if Setup.route_uses_target(r.action): effect += " #%d" % r.target
 		var text := "%02d   %s   %s → %s   %s" % [i+1,r.label,who,effect,_describe(r.region)]
 		events.add_item(text)
-		events.set_item_tooltip(i,text)
+		events.set_item_tooltip(i,text+"\n"+r.brief if r.has("brief") else text)
 	if index>=0 and index<_rows.size():
 		select_event(index)
 		return
 	_index = -1
 	_region = []
 	label_field.text = "Gate %d" % (_rows.size()+1)
+	_fields.populate({},wb.applied.get(Setup.SURVEYS,[]))
 	action.select(0)
 	_roles(ACTIONS[0],0,0)
 	_refresh()
@@ -297,6 +327,7 @@ func select_event(index: int) -> void:
 	var row: Dictionary = _rows[index]
 	_region = row.region.duplicate()
 	label_field.text = row.label
+	_fields.populate(row,wb.applied.get(Setup.SURVEYS,[]))
 	action.select(ACTIONS.find(row.action))
 	_roles(row.action,int(row.actor),int(row.target))
 	_refresh()
@@ -326,15 +357,17 @@ func _submit(add: bool) -> bool:
 	if not _editable(): return false
 	if add and _rows.size()>=LIMIT: return _reject("Route full.")
 	if not add and _index<0: return _reject("Choose an event to update.")
-	var bounds := _selection() if add else _region
-	if bounds.is_empty(): return _reject("Use PAINT → Select on the Play layer.")
 	if not Setup.valid_route_label(label_field.text):
 		return _reject("Use 1–40 printable characters without padding or line breaks.")
 	if action.selected<0 or actor.selected<0: return _reject("Choose an actor and action.")
 	var effect: String = ACTIONS[action.selected]
+	_fields.sync_surveys(wb.applied.get(Setup.SURVEYS,[]))
+	var bounds := _selection() if add else _region
+	if effect=="survey":
+		if survey.selected < 0: return _reject("Choose a uniquely named Fieldwork survey.")
+	elif bounds.is_empty(): return _reject("Use PAINT → Select on the Play layer.")
 	if Setup.route_uses_target(effect) and target.selected<0: return _reject("Select a compatible target for this action.")
-	var row := {"label":label_field.text,"actor":actor.get_selected_id(),
-		"region":bounds.duplicate(),"action":effect,"target":target.get_selected_id() if Setup.route_uses_target(effect) else 0}
+	var row := _fields.draft(label_field.text,effect,actor.get_selected_id(),target.get_selected_id(),bounds)
 	var proposed := _rows.duplicate(true)
 	if add: proposed.append(row)
 	else: proposed[_index] = row
@@ -351,6 +384,7 @@ func update_event() -> bool:
 
 func use_selection() -> bool:
 	if not _editable() or _index<0: return false
+	if ACTIONS[action.selected]=="survey": return _reject("Edit the target in Fieldwork.")
 	var bounds := _selection()
 	if bounds.is_empty(): return _reject("Select a region on the Play layer first.")
 	_region = bounds

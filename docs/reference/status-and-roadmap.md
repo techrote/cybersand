@@ -10,6 +10,14 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Wideworld expedition — 21 December 2026
+
+The local Windows [night post candidate](../architecture/workbench-interoperability.md#the-moon-is-overdue)
+joins Fieldwork, optional powered crossings and delivery, and editable radio
+messages in one twelve-step Workbench course. The check behind each stamp
+uses the shared session. Live progress is disposable. Production publication,
+default promotion and cross-platform qualification remain outstanding.
+
 ## Continuous Workbench integration — 20 December 2026
 
 The separate [Phase 4 desktop candidate](../architecture/workbench-interoperability.md#pilot-by-instance)

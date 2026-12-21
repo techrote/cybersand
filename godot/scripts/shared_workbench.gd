@@ -648,7 +648,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	elif recovery.is_empty() and get_tree().get_meta("cybersand_wideworld",false):
 		get_tree().remove_meta("cybersand_wideworld")
 		wideworld.create.call_deferred("--wideworld-buffered" in OS.get_cmdline_user_args(),"--wideworld-signal" in OS.get_cmdline_user_args(),
-			"--meridian" in OS.get_cmdline_user_args() or "--meridian-play" in OS.get_cmdline_user_args())
+			"--meridian" in OS.get_cmdline_user_args() or "--meridian-play" in OS.get_cmdline_user_args() or "--overdue" in OS.get_cmdline_user_args(),
+			"--overdue" in OS.get_cmdline_user_args())
 	elif recovery.is_empty(): new_canvas.call_deferred()
 	else:
 		get_tree().remove_meta("cybersand_pixelboats_start")

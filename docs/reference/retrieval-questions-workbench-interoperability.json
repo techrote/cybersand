@@ -318,6 +318,23 @@
       ]
     },
     {
+      "id": "WB-EXPEDITION-009",
+      "query": "How do I make The Moon Is Overdue in Wideworld, link Fieldwork and require a powered delivery instead of drift?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "A Fieldwork step links one uniquely named survey and takes its region.",
+        "Require power is optional for a named pilot on Mark, Pause, Pilot and Carry.",
+        "Reset progress alone leaves edits."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_overdue.gd::furnish",
+        "../godot/scripts/workbench_route.gd::survey_finished",
+        "../godot/scripts/workbench_powered_order.gd::sample"
+      ]
+    },
+    {
       "id": "WB-AUTHOR-008",
       "query": "How do I reopen an edited Air Mail course in Playbook and keep a borrowed ferry from becoming the starting pilot?",
       "canonical": [

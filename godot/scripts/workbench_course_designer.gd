@@ -14,18 +14,24 @@ var composer: RefCounted
 var active := false
 var events := ItemList.new()
 var label_field := LineEdit.new()
+var _fields := preload("res://scripts/workbench_course_fields.gd").new()
+var brief: LineEdit = _fields.brief
+var powered: CheckBox = _fields.powered
+var survey: OptionButton = _fields.survey
 var actor := OptionButton.new()
 var action := OptionButton.new()
 var target := OptionButton.new()
 var snap := OptionButton.new()
 var overlay := Control.new()
-var region: Array = []
+var region: Array = []:
+	get: return _fields.survey_region() if action.selected >= 0 and _effect()=="survey" else region
 var feedback := Label.new()
 var _header: Label
 var _hint: Label
 var _bounds: Label
 var _subject: Label
 var _partner: Label
+var _survey: Label
 var _add: Button
 var _apply: Button
 var _draw_zone: Button
@@ -60,7 +66,7 @@ func mount(editor: RefCounted) -> void:
 	_header = studio._title(head,"Course")
 	_header.custom_minimum_size.x = 108
 	studio._button(head,"Try course",_try_course).tooltip_text = "Return to Drive. Existing progress is retained."
-	events.custom_minimum_size.y = 118
+	events.custom_minimum_size.y = 102
 	events.size_flags_vertical = SIZE_EXPAND_FILL
 	events.focus_mode = FOCUS_NONE
 	events.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -85,17 +91,29 @@ func mount(editor: RefCounted) -> void:
 	label_field.text_changed.connect(func(_s: String) -> void: _changed())
 	label_field.text_submitted.connect(func(_s: String) -> void: submit())
 	add_child(label_field)
+	brief.text_changed.connect(func(_s: String) -> void: _changed())
+	brief.text_submitted.connect(func(_s: String) -> void: submit())
+	add_child(brief)
+	_fields.reply.text_changed.connect(func(_s: String) -> void: _changed())
+	_fields.reply.text_submitted.connect(func(_s: String) -> void: submit())
+	add_child(_fields.reply)
 	_field("Action",action)
 	for effect: String in Setup.ROUTE_ACTIONS: action.add_item(Setup.route_action_label(effect))
 	action.item_selected.connect(func(_i: int) -> void:
+		if _effect()=="survey": cancel()
 		_choices(actor.get_selected_id(),target.get_selected_id())
 		_changed())
 	_subject = _field("Pilot",actor)
 	actor.item_selected.connect(func(_i: int) -> void:
+		_fields.choose_driver(_effect(),_roster,actor.get_selected_id())
 		_targets(target.get_selected_id())
 		_changed())
 	_partner = _field("With",target)
 	target.item_selected.connect(func(_i: int) -> void: _changed())
+	_survey = _field("Survey",survey)
+	survey.item_selected.connect(func(_i: int) -> void: _changed())
+	add_child(powered)
+	powered.toggled.connect(func(_enabled: bool) -> void: _changed())
 	_hint = composer._note(self,5)
 	_hint.custom_minimum_size.y = 42
 	_bounds = studio._title(self,"Checkpoint")
@@ -215,10 +233,13 @@ func _reload(index: int) -> void:
 	events.clear()
 	for i: int in _rows.size():
 		var row: Dictionary = _rows[i]
-		var who := "#%d" % row.actor if row.actor else "Pilot"
+		var who := str(row.survey) if row.action=="survey" else ("#%d" % row.actor if row.actor else "Pilot")
 		var peer := " → #%d" % row.target if row.target else ""
 		events.add_item("%02d   %s" % [i+1,row.label])
-		events.set_item_tooltip(i,"%s   %s%s\n%s" % [who,Setup.route_action_label(row.action),peer,_describe(row.region)])
+		var info := "%s   %s%s" % [who,Setup.route_action_label(row.action),peer]
+		if row.get("powered",false): info += " · powered"
+		if row.has("brief"): info += "\n"+row.brief
+		events.set_item_tooltip(i,info+"\n"+_describe(row.region))
 	_form(clampi(index,0,_rows.size()-1) if not _rows.is_empty() else -1)
 
 
@@ -239,6 +260,7 @@ func _form(index: int) -> void:
 		row = {"label":"Gate %d" % (_rows.size()+1),"action":"mark","actor":subject,"target":0,"region":[]}
 	label_field.text = row.label
 	region = row.region.duplicate()
+	_fields.populate(row,wb.applied.get(Setup.SURVEYS,[]))
 	action.select(Setup.ROUTE_ACTIONS.find(row.action))
 	_choices(int(row.actor),int(row.target))
 	_new_defaults = _draft() if index < 0 else {}
@@ -257,6 +279,10 @@ func _choices(subject: int, peer: int) -> void:
 	for a: Dictionary in _roster:
 		if Setup.route_actor_allowed(effect,a.model): actor.add_item(a.caption,a.id)
 	actor.select(maxi(0,actor.get_item_index(subject)))
+	_fields.choose_driver(effect,_roster,actor.get_selected_id())
+	_survey.get_parent().visible = effect=="survey"
+	_subject.get_parent().visible = effect!="survey"
+	_draw_zone.get_parent().visible = effect!="survey"
 	_subject.text = {"board":"Cargo","carry":"Carrier","tow":"Tug","lift":"Crane"}.get(effect,"Pilot")
 	_hint.text = Setup.route_action_hint(effect)
 	_hint.tooltip_text = _hint.text
@@ -287,8 +313,7 @@ func _note(message: String, warning: bool = false) -> void:
 
 
 func _draft() -> Dictionary:
-	return {"label":label_field.text,"action":_effect(),"actor":actor.get_selected_id(),
-		"target":target.get_selected_id() if Setup.route_uses_target(_effect()) else 0,"region":region.duplicate()}
+	return _fields.draft(label_field.text,_effect(),actor.get_selected_id(),target.get_selected_id(),region)
 
 
 func _changed_row() -> bool:
@@ -305,8 +330,10 @@ func has_pending_draft() -> bool:
 
 func _changed() -> void:
 	_confirm = false
-	_note("No matching target. Add one in Scene." if Setup.route_uses_target(_effect()) and target.selected < 0 \
-		else "Apply to update this step." if _index >= 0 else "Draw a zone and add this step.")
+	if _effect()=="survey" and survey.selected < 0: _note("Create a uniquely named survey in Fieldwork first.",true)
+	elif Setup.route_uses_target(_effect()) and target.selected < 0: _note("No matching target. Add one in Scene.",true)
+	elif _index >= 0: _note("Apply to update this step.")
+	else: _note("Draw a zone and add this step." if region.is_empty() else "Add this step to the course.")
 	refresh()
 
 
@@ -361,6 +388,10 @@ func _save(rows: Array, next: int) -> bool:
 
 func submit() -> bool:
 	if not _editable(): return false
+	_fields.sync_surveys(wb.applied.get(Setup.SURVEYS,[]))
+	if _effect()=="survey" and survey.selected < 0:
+		_note("Choose a uniquely named Fieldwork survey.",true)
+		return false
 	if region.is_empty() or _drag:
 		_note("Finish drawing a box on Play.",true)
 		return false
@@ -409,7 +440,7 @@ func cancel() -> void:
 
 
 func _arm(mode: String) -> bool:
-	if not _editable() or (mode == "move" and region.is_empty()):
+	if _effect()=="survey" or not _editable() or (mode == "move" and region.is_empty()):
 		cancel()
 		return false
 	wb._commit_field()
@@ -436,7 +467,7 @@ func _shift(delta: Vector2i) -> Array:
 
 
 func _nudge(direction: Vector2i) -> void:
-	if region.is_empty() or not _editable(): return
+	if _effect()=="survey" or region.is_empty() or not _editable(): return
 	cancel()
 	region = _shift(direction*snap.get_selected_id())
 	_changed()
@@ -445,7 +476,7 @@ func _nudge(direction: Vector2i) -> void:
 func key_input(event: InputEvent) -> bool:
 	if not active or not is_visible_in_tree() or not event is InputEventKey or not event.pressed: return false
 	if event.keycode != KEY_ESCAPE or (_mode.is_empty() and not _confirm): return false
-	if wb.modal_input_blocked() or label_field.has_focus(): return false
+	if wb.modal_input_blocked() or label_field.has_focus() or brief.has_focus() or _fields.reply.has_focus(): return false
 	cancel()
 	_note("Cancelled. Earlier edits still need Apply or Revert." if has_pending_draft() else "Cancelled. Course unchanged.")
 	return true
@@ -465,7 +496,7 @@ func _box(cell: Vector2i) -> Array:
 
 
 func world_input(event: InputEvent) -> bool:
-	if not active or _mode.is_empty() or not is_visible_in_tree() or wb._pan or not event is InputEventMouse: return false
+	if not active or _mode.is_empty() or _effect()=="survey" or not is_visible_in_tree() or wb._pan or not event is InputEventMouse: return false
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
 		cancel()
 		_note("Cancelled. Earlier edits still need Apply or Revert." if has_pending_draft() else "Cancelled. Course unchanged.")
@@ -508,6 +539,8 @@ func refresh() -> void:
 		installed()
 		return
 	var paused: bool = wb.host.paused and not wb.applied.is_empty()
+	var field := _effect()=="survey"
+	if field: _fields.sync_surveys(wb.applied.get(Setup.SURVEYS,[]))
 	var ready: bool = paused and not wb.busy()
 	if not ready and (_confirm or not _mode.is_empty()): cancel()
 	var existing := _index >= 0
@@ -516,14 +549,14 @@ func refresh() -> void:
 	_delete.disabled = not ready or not existing
 	_delete.text = "Confirm" if _confirm else "Delete"
 	_add.disabled = not ready or _rows.size() >= Setup.MAX_ROUTE_EVENTS
-	_draw_zone.disabled = not ready
+	_draw_zone.disabled = field or not ready
 	_draw_zone.text = "Redraw" if not region.is_empty() else "Draw"
-	_move_zone.disabled = not ready or region.is_empty()
-	_nudges.visible = not region.is_empty()
+	_move_zone.disabled = field or not ready or region.is_empty()
+	_nudges.visible = not field and not region.is_empty()
 	for item: Button in _nudges.get_children(): item.disabled = not ready
 	_apply.disabled = not ready or region.is_empty() or _drag
 	_apply.text = "Apply #%d" % (_index+1) if existing else "Add step"
-	_bounds.text = _describe(_preview if _drag else region)
+	_bounds.text = "Choose a survey" if field and region.is_empty() else _describe(_preview if _drag else region)
 	if not paused: _note("Pause on Play before editing the course.")
 	elif _playing: _note("Choose a step to edit, or New to draw a checkpoint.")
 	_playing = not paused

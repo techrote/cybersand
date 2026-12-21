@@ -13,12 +13,14 @@ const ICE := Color("e4f3fc")
 const DIM := Color("a8c1d5")
 const GROUPS := ["All activities","Travel","Machinery","Flight","Rescue","Painting","Structures"]
 const TOURS := {
+	"overdue":["The Moon Is Overdue","Save a fresh start before cutting. Use the radio to take each vehicle or inspect a job. P plays. Each vehicle stamp pauses for you. Find the crescent, trust no gulls."],
 	"wideworld":["Wideworld","Choose Scout, Wisp or Runner from the tour bar. Drive with A/D or lift off with W. Use the district arrows to explore. Alt+Left returns to your last view."],
 	"meridian":["Meridian","In Fieldwork, choose Beacon and Locate. Cut + run opens the amber gate. Watch for a gain of 320 Sand cells inside the mint box. Try a new survey in the next district."]
 }
 # Activity filters can overlap. A related challenge offers a path from
 # practice to a route, or from a route to another way of playing the map.
 const GUIDES := {
+	"overdue":["Travel · Flight · Painting · Night post","Eight districts. Three pilots. One very late moon. Solve the gull's postal puzzles with fire, flight and a little grand larceny.","wideworld"],
 	"lockflight":["Structures · Travel · Flight","Land on a floating platform, flood the harbour and ferry Wisp east. Drive off the pier, then fly from the deck.","spillway"],
 	"ferry":["Travel","Drive Scout #2 onto a floating deck, then take the helm of platform #1.","relay"],
 	"relay":["Travel","Follow three markers from the pier to the far bank. Keep Scout on board during the handoff.","dispatch"],
@@ -250,7 +252,9 @@ func open() -> bool:
 
 static func _maps() -> Array[String]:
 	var ids: Array[String] = ["lockflight"]
-	if Panorama.enabled(): ids.append("meridian")
+	if Panorama.enabled():
+		ids.append("meridian")
+		ids.insert(1,"overdue")
 	ids.append("wideworld")
 	for id: String in Yard.Maps:
 		if id not in ids: ids.append(id)
@@ -492,7 +496,7 @@ func launch() -> bool:
 	var offered: bool
 	var prompt: ConfirmationDialog
 	if TOURS.has(selected):
-		offered = wb.wideworld.request(selected=="meridian")
+		offered = wb.wideworld.request(selected in ["meridian","overdue"],selected=="overdue")
 		prompt = wb.wideworld.confirm
 	else:
 		offered = wb.yard.request(selected)

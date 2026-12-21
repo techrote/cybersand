@@ -35,7 +35,7 @@ const FINISH_REGION := "finish_region"
 # actions are always local to a live play session.
 const ROUTE_EVENTS := "route_events"
 const MAX_ROUTE_EVENTS := 16
-const ROUTE_ACTIONS := ["mark","pause","pilot","release","together","board","carry","tow","lift"]
+const ROUTE_ACTIONS := ["mark","pause","pilot","release","together","board","carry","tow","lift","survey"]
 const ROUTE_KEYS := ["label","actor","region","action","target"]
 # Survey goals travel with the start. Live samples and pass/fail do not.
 const SURVEYS := "surveys"
@@ -681,6 +681,7 @@ static func route_action_label(action: String) -> String:
 		"board": return "Board · hand over"
 		"carry": return "Carry · pause"
 		"tow": return "Tow · pause"
+		"survey": return "Fieldwork · survey"
 		"lift": return "Lift · pause"
 	return "Unknown action"
 
@@ -695,6 +696,7 @@ static func route_action_hint(action: String) -> String:
 		"board": return "Board and hold steady with both centres inside. Latch tracks with H. Control passes to the carrier."
 		"carry": return "Carry the load at least 8 cells left or right. Both centres must be inside to pause."
 		"tow": return "Attach with T. Tow at least 6 cells left or right. Both centres must be inside under tension to pause."
+		"survey": return "Meet a Fieldwork target during this step. A trial copy earns no credit."
 		"lift": return "Hook the barrel with M and lift with K. Play pauses with the barrel inside, 5 cells or more above pickup."
 	return ""
 
@@ -724,7 +726,11 @@ static func _has_route_driver(action: String, actors: Array, target: int) -> boo
 
 # Called after validating the entire roster. References are stable instance
 # IDs, never a roster offset, model, or transient physics body number.
-static func _route_error(events: Variant, actors: Array, size: Vector2i) -> String:
+static func route_power_allowed(action: String, model: String) -> bool:
+	return action in ["mark","pause","pilot","carry"] and preload("res://scripts/workbench_powered_order.gd").supports(model)
+
+
+static func _route_error(events: Variant, actors: Array, size: Vector2i, surveys: Array = []) -> String:
 	if not events is Array or events.is_empty() or events.size() > MAX_ROUTE_EVENTS:
 		return "Route events require 1–16 ordered steps. Remove the field to clear the route."
 	var models := {}
@@ -733,7 +739,15 @@ static func _route_error(events: Variant, actors: Array, size: Vector2i) -> Stri
 	for index: int in events.size():
 		var row: Variant = events[index]
 		var prefix := "Route step %d · " % (index+1)
-		if not _keys(row,ROUTE_KEYS): return prefix+"Missing or unknown fields."
+		if not row is Dictionary: return prefix+"Expected a checkpoint."
+		var expected := ROUTE_KEYS.duplicate()
+		for optional: String in ["powered","brief","reply","survey"]:
+			if row.has(optional): expected.append(optional)
+		if not _keys(row,expected): return prefix+"Missing or unknown fields."
+		for key: String in ["brief","reply"]:
+			if row.has(key) and (not row[key] is String or row[key].is_empty() or row[key].length()>100 \
+					or _invalid_route_text.search(row[key])!=null):
+				return prefix+"Use 1–100 printable characters for the radio message."
 		if not valid_route_label(row.label):
 			return prefix+"Use 1–40 printable characters without padding or line breaks."
 		if not valid_finish_region(row.region,size):
@@ -745,6 +759,21 @@ static func _route_error(events: Variant, actors: Array, size: Vector2i) -> Stri
 			if row.action == "lift": return prefix+"Choose a tracked crane as the lifting actor."
 			return prefix+"Choose the current pilot or an existing pilotable actor."
 		if not _integer(row.target,0,2147483646): return prefix+"Invalid target ID."
+		if row.has("powered") and (not row.powered is bool or not row.powered or row.actor==0 \
+				or not route_power_allowed(row.action,models.get(int(row.actor),""))):
+			return prefix+"Powered requires a named driver with propulsion on a Mark, Pause, Pilot or Carry step."
+		if row.action=="survey":
+			if row.actor!=0 or row.target!=0 or not row.get("survey") is String:
+				return prefix+"Link one named Fieldwork target without assigning a driver."
+			if actors.is_empty(): return prefix+"A timed course needs an actor. Use Fieldwork alone on an empty map."
+			var matched := 0
+			for target: Dictionary in surveys:
+				if target.label!=row.survey: continue
+				if PackedInt32Array(target.region)!=PackedInt32Array(row.region):
+					return prefix+"Survey region changed. Unlink the step before editing that target."
+				matched += 1
+			if matched!=1: return prefix+"Keep one survey named “%s”. Unlink this step before renaming or removing it." % row.survey.left(48)
+		elif row.has("survey"): return prefix+"Only a Fieldwork step can name a survey."
 		if route_uses_target(row.action):
 			if row.action != "pilot" and row.actor == row.target: return prefix+"Choose two different actors."
 			if not route_target_allowed(row.action,models.get(int(row.target),"")):
@@ -811,7 +840,7 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 		if ids.has(int(a.id)) or a.id >= value.next_id: return "Duplicate or retired instance ID."
 		ids[int(a.id)] = true
 	if value.has(ROUTE_EVENTS):
-		var route_error := _route_error(value[ROUTE_EVENTS],value.actors,size)
+		var route_error := _route_error(value[ROUTE_EVENTS],value.actors,size,value.get(SURVEYS,[]))
 		if not route_error.is_empty(): return route_error
 	var capacity_error := ActorCatalog.capacity_error(value.actors,capacity)
 	if not capacity_error.is_empty(): return capacity_error

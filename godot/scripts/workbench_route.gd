@@ -15,12 +15,16 @@ var _generation := -1
 var _last := -1
 var _pilot := 0
 var _armed := false
+var _entered_power_zone := false
 var _held := ""
 var _sequence := 0
 var _queue := {}
 var _overlay := true
 var _orders := preload("res://scripts/workbench_work_orders.gd").new()
 var _work_hint := ""
+var _thrust := preload("res://scripts/workbench_powered_order.gd").new()
+var radio: HBoxContainer
+var _stamped := 0
 var _origin := -1
 var _progress_visible := false
 const WORK := ["board","carry","tow","lift"]
@@ -35,6 +39,8 @@ func mount(bench: Control) -> void:
 	z_index = 34
 	wb.host.world_view.add_child(self)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	radio = preload("res://scripts/workbench_course_radio.gd").new()
+	radio.mount(self)
 	wb.actions.register_action("course.edit","Course · Edit checkpoints…",
 		"Order PAINT selections and add pause, pilot or release actions on entry.",open)
 	wb.actions.register_action("course.reset","Course · Reset progress","Retry without changing terrain or moving actors.",reset)
@@ -98,6 +104,7 @@ func toggle() -> bool:
 	_overlay = not _overlay
 	visible = _overlay and not _rows.is_empty()
 	set_process(visible)
+	radio.refresh()
 	return true
 
 
@@ -144,11 +151,13 @@ func _clear() -> void:
 	_sequence += 1
 	_queue = {}
 	progress = 0
+	_stamped = 0
 	_origin = -1
 
 	_held = ""
 	receipts.clear()
 	_disarm()
+	radio.refresh()
 	queue_redraw()
 
 
@@ -168,6 +177,9 @@ func status() -> String:
 	var state := "Enter" if _armed else "Start outside"
 	if row.action in WORK: state = _work_hint if not _work_hint.is_empty() else Setup.route_action_label(row.action)
 
+	if row.action=="survey": state = "Fieldwork"
+	elif row.get("powered",false):
+		state = _work_hint if not _work_hint.is_empty() else "Drive under power"
 	if row.actor>0 and wb.pilot_id()!=row.actor: state = "Pilot #%d" % row.actor
 	if not _queue.is_empty(): state = "Pending"
 	if not _held.is_empty(): state = "Held · "+_held
@@ -181,15 +193,41 @@ func _region() -> Rect2:
 
 func _disarm() -> void:
 	_last = -1
+	_entered_power_zone = false
 	_pilot = 0
 	_armed = false
 	_orders.reset()
+	_thrust.reset()
 	_work_hint = ""
 
 
 
 func action_pending() -> bool:
 	return not _queue.is_empty()
+
+
+# Bind at the start of a live survey. Completion cannot be banked in
+# another district, borrowed from Try copy or replayed after a course reset.
+func survey_ticket(survey: Dictionary) -> Array:
+	if progress>=_rows.size() or _key.is_empty() or _key!=_owner() or not _held.is_empty(): return []
+	var row: Dictionary = _rows[progress]
+	if row.action!="survey" or row.survey!=survey.label: return []
+	return [_sequence,progress,wb.host.last_uploaded_world_generation,wb.host.physical_actor_session.tick]
+
+
+func survey_finished(survey: Dictionary, ticket: Array, result: Dictionary) -> void:
+	if ticket.is_empty() or not result.passed or not wb.host.paused: return
+	if wb.test_play.child and wb.test_play._survey>=0: return
+	var now := survey_ticket(survey)
+	if now.is_empty() or now.slice(0,3)!=ticket.slice(0,3) or now[3]<=ticket[3]: return
+	if result.to.generation!=now[2] or result.to.tick!=wb.host.latest_snapshot.tick_index: return
+	if _generation>=0 and _generation!=now[2]: return
+	if _origin<0: _origin = ticket[3]
+	_generation = now[2]
+	_queue = {"action":"survey","label":_rows[progress].label,"actor":0,"target":0,
+		"epoch":wb.host.physical_actor_session.epoch,"tick":now[3],"evidence":result.duplicate(true),
+		"steps":now[3]-(_origin if receipts.is_empty() else int(receipts.back().tick))}
+	_finish(true,"")
 
 
 func completed_step() -> void:
@@ -199,6 +237,7 @@ func completed_step() -> void:
 	var id: int = wb.pilot_id()
 	if _last == session.tick: return
 	var row: Dictionary = _rows[progress]
+	if row.action=="survey": return
 	if id <= 0 or (row.actor != 0 and id != row.actor) or wb.host.paused or session._suspended \
 			or session._manipulated_actor >= 0 or not wb.actor_interaction.placement.is_empty():
 		_disarm()
@@ -233,6 +272,22 @@ func completed_step() -> void:
 		evidence = _orders.sample(wb,row,id,session.tick,pos,peer,_region())
 		_work_hint = evidence.hint
 		entered = evidence.accepted
+
+	if row.get("powered",false):
+		if _pilot!=id or session.tick!=_last+1:
+			_thrust.reset()
+			_entered_power_zone = false
+		# A track can be between treads at the line. Allow a fresh run of
+		# real propulsion within the box, only after an observed crossing.
+		if row.action!="carry":
+			_entered_power_zone = inside and (_entered_power_zone or entered)
+			entered = _entered_power_zone
+		var power: Dictionary = _thrust.sample(wb,row,id,session.tick,pos)
+		if not power.accepted:
+			_work_hint = "Exit, then drive back in" if inside and not _entered_power_zone and row.action!="carry" else power.hint
+			entered = false
+		elif row.action!="carry": _work_hint = "Powered · enter target" if not inside else "Exit, then re-enter"
+		if entered: evidence["power"] = power
 
 	_last = session.tick
 	_pilot = id
@@ -272,13 +327,16 @@ func _finish(ok: bool, reason: String) -> void:
 	_queue.reason = reason
 	receipts.append(_queue)
 	_queue = {}
-	if ok: progress += 1
+	if ok:
+		progress += 1
+		_stamped = Time.get_ticks_msec()
 	else: _held = reason if not reason.is_empty() else "Action refused"
 	_disarm()
 	wb.message = status()
 	# The last action can pause play. Publish its verdict before the next
 	# draw, without waiting for the periodic instrument refresh.
 	queue_redraw()
+	radio.refresh()
 	stage_resolved.emit()
 
 
@@ -307,6 +365,16 @@ func _draw() -> void:
 				if edge.y >= area.position.y and edge.y <= area.end.y:
 					draw_line(Vector2(visible_box.position.x,edge.y),Vector2(visible_box.end.x,edge.y),ink,2)
 	var font := get_theme_default_font()
+	if progress>0 and progress<_rows.size() and radio.is_visible_in_tree():
+		var reply: String = _rows[progress-1].get("reply","")
+		var elapsed := Time.get_ticks_msec()-_stamped
+		if not reply.is_empty() and elapsed<4600:
+			var fade := minf(1.0,(4600-elapsed)/550.0)
+			var length := minf(area.size.x-20,font.get_string_size(reply,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+52)
+			var start_at := area.position+Vector2((area.size.x-length)/2,8)
+			draw_rect(Rect2(start_at,Vector2(length,29)),Color(Color("091824"),0.94*fade))
+			draw_rect(Rect2(start_at,Vector2(4,29)),Color(Color("ffc760"),fade))
+			draw_string(font,start_at+Vector2(13,19),"✓  "+reply,HORIZONTAL_ALIGNMENT_LEFT,length-20,14,Color(Color("ffdfa0"),fade))
 	var label := status()
 	var expanded := _progress_visible
 	var width := minf(area.size.x-12,maxf(360 if expanded else 168,font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+22))
@@ -338,7 +406,9 @@ static func _result(row: Dictionary) -> String:
 	var evidence: Dictionary = row.get("evidence",{})
 	var detail := ""
 	match row.action:
+		"survey": detail = "%+d cells  /  " % evidence.delta
 		"carry","tow": detail = "%.1f cells  /  " % evidence.travel
 		"board": detail = "On deck  /  "
 		"lift": detail = "↑ %.1f cells  /  " % evidence.raised
+	if evidence.has("power"): detail = "Powered  /  "+detail
 	return detail + "%d steps" % row.steps

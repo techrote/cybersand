@@ -34,6 +34,7 @@ var _duration := 0
 var _generation := -1
 var _started := 0
 var _gate_changed := 0
+var _course_ticket := []
 
 func mount(bench: Control) -> void:
 	wb = bench
@@ -114,7 +115,9 @@ func replace(proposed: Array, index: int) -> bool:
 	if not reason.is_empty(): return wb.refuse(reason)
 	if proposed.is_empty(): wb.applied.erase(Setup.SURVEYS)
 	else: wb.applied[Setup.SURVEYS] = candidate[Setup.SURVEYS]
+	var linked: bool = wb.applied.get(Setup.ROUTE_EVENTS,[]).any(func(r: Dictionary) -> bool: return r.action=="survey")
 	installed()
+	if linked: wb.route.installed()
 	if not rows.is_empty():
 		current = clampi(index,0,rows.size()-1)
 		show_strip(false)
@@ -223,6 +226,7 @@ func begin(use_gate: bool) -> bool:
 	if not locate(): return false
 	_ticket += 1
 	_gate_changed = 0
+	_course_ticket = wb.route.survey_ticket(_row)
 	_duration = duration.get_selected_id()
 	_generation = wb.host.last_uploaded_world_generation
 	_baseline = {}
@@ -280,6 +284,8 @@ func _receive(receipt: Dictionary, serial: int, first: bool) -> void:
 	_phase = ""
 	_refresh()
 	_report(result)
+	wb.route.survey_finished(_row,_course_ticket,result)
+	_course_ticket = []
 	if is_instance_valid(wb.navigator): wb.navigator._update()
 
 func _report(r: Dictionary) -> void:

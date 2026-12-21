@@ -42,6 +42,7 @@ var _record := {}
 var _serial := 0
 var _next_report := 0
 var _stages: Array = []
+var _linked: Array = []
 var _generation := 0
 var _start_pilot := 0
 var _closing := false
@@ -360,7 +361,8 @@ func _returned(ack: Dictionary) -> Dictionary:
 		var stage: Dictionary = _stages[index]
 		if not row is Dictionary or not row.has_all(["actor","action","target","tick","steps"]) \
 				or row.action != stage.action or row.target != stage.target \
-				or not Setup._integer(row.actor,1,2147483646) or wb.actor(wb.applied,int(row.actor)).is_empty() \
+				or (row.action=="survey" and row.actor!=0) \
+				or (row.action!="survey" and (not Setup._integer(row.actor,1,2147483646) or wb.actor(wb.applied,int(row.actor)).is_empty())) \
 				or (stage.actor != 0 and row.actor != stage.actor) \
 				or not Setup._integer(row.tick,previous+1,ticks) or row.steps != row.tick-previous: return {}
 		previous = int(row.tick)
@@ -466,6 +468,8 @@ func start_child() -> bool:
 		return true
 	wb._name.text = "disposable-test"
 	_stages = _record.setup.get(Setup.ROUTE_EVENTS,[]).duplicate(true)
+	if _stages.any(func(r: Dictionary) -> bool: return r.action=="survey"):
+		_linked = _record.setup[Setup.SURVEYS].duplicate(true)
 	if parts.size()==6:
 		_survey = int(parts[4])
 		_interval = int(parts[5])
@@ -562,7 +566,10 @@ func _update_guest() -> void:
 		if _survey>=0:
 			if not wb.fieldwork.prepare_trial(_survey,_interval): get_tree().quit(6)
 		else:
-			wb.set_camera(2)
+			if not _linked.is_empty() and not _probe:
+				wb.route.radio.focus_job()
+			else:
+				wb.set_camera(2)
 			if not wb.toggle_pause(): get_tree().quit(6)
 		return
 	if host.latest_snapshot == null: return
@@ -619,7 +626,8 @@ func _handback() -> bool:
 	var host: Control = wb.host
 	if host._microscenario_request_serial != _serial or host.last_uploaded_world_generation != _generation \
 			or host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty() \
-			or wb.applied.get(Setup.ROUTE_EVENTS,[]) != _stages: return false
+			or wb.applied.get(Setup.ROUTE_EVENTS,[]) != _stages \
+			or (not _linked.is_empty() and wb.applied.get(Setup.SURVEYS,[])!=_linked): return false
 	var session: Node = host.physical_actor_session
 	var ticks: int = session.tick if is_instance_valid(session) else 0
 	var seconds: float = session._completed_time_seconds if is_instance_valid(session) else 0.0
