@@ -4,6 +4,17 @@
   "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
   "questions": [
     {
+      "id": "WB-DESK-001",
+      "query": "How do I restore the full Workbench toolbar, look up the selected pilot's controls or save a compact Desk layout?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Desk → Full toolbar restores the original controls.",
+        "Use Ctrl+K to search actions or Find to locate parameters and inspect bindings.",
+        "Desk → Saved layouts stores up to 24 named arrangements in the private profile."
+      ]
+    },
+
+    {
       "id": "WB-RUNS-001",
       "query": "Where can I compare pilot paths, native tick rate and FPS or see which course stage a Test play child reached?",
       "canonical": ["architecture/workbench-interoperability.md"],

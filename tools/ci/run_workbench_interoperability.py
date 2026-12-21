@@ -133,6 +133,8 @@ CASES = {
     **{f"frontier-{arm}": Case(8, "WB_FRONTIER", "test_workbench_frontier", (f"--frontier={arm}",))
        for arm in ("procedural", "tiles", "canvas", "whole")},
     "control-index": Case(9),
+    "desk": Case(9, args=("--pilot-by-instance",), captures=("desk", "paint", "small", "course", "find")),
+
     "studio": Case(9, "STUDIO_RESULT"),
     "studio-rulers": Case(9, "STUDIO_RESULT"),
     "maintenance-input": Case(9, "WB_INPUT_ERGONOMICS"),

@@ -47,6 +47,8 @@ GEN006 areas retain their existing catch-up clock. Desktop proof only.
 The local [Drive view and Tideworks harbour](../architecture/workbench-interoperability.md#drive-and-load-transfer) combine landing, deck carriage, towing and cargo work and expose the existing Structures path in Studio.
 The [Dispatch course editor](../architecture/workbench-interoperability.md#dispatch-and-the-on-map-course-editor) adds on-map stages and physically observed Board, Carry, Tow and Lift goals in the same candidate.
 [Runs and playtest return](../architecture/workbench-interoperability.md#runs-and-returning-a-playtest) provide optional play measurements, path comparisons and stage results in the editor.
+[Desk and Find](../architecture/workbench-interoperability.md#desk-and-find) offer compact navigation, contextual control search, favourites and saved layouts in the local Windows candidate.
+
 
 
 

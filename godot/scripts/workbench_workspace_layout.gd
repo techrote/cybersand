@@ -47,7 +47,7 @@ var blueprint_toggle: CheckButton
 var workspace_menu: MenuButton
 var shelf: ScrollContainer
 var tabs: TabContainer
-var installed_pilots := CheckBox.new()
+var installed_pilots: CheckBox
 var exit_dialog: ConfirmationDialog
 var blueprint: Control
 var collapsed := false
@@ -169,6 +169,7 @@ func mount(workbench: Control) -> void:
 	row = _flow(actors_page)
 	_label(row, "Pilot")
 	_move(wb._roster, row)
+	installed_pilots = CheckBox.new()
 	installed_pilots.text = "By instance"
 	installed_pilots.tooltip_text = "List only installed pilots by ID. Turn off for the original model catalogue. This does not change control."
 	installed_pilots.button_pressed = wb._pilot_by_instance
@@ -345,6 +346,8 @@ func _fit_shelf() -> void:
 
 
 func _cancel_active_gesture() -> void:
+	if is_instance_valid(wb.navigator) and wb.navigator.composition_gesture(): wb.scene_composer.cancel()
+
 	var active: bool = wb._pan or wb._drag_button != 0 \
 		or (wb.paint_editor != null and wb.paint_editor.dragging) \
 		or (wb.actor_interaction != null and wb.actor_interaction.actively_manipulating())
@@ -629,6 +632,8 @@ func toggle_canvas() -> void:
 	canvas_button.release_focus()
 
 func _sync_groups() -> void:
+	if is_instance_valid(wb.navigator): wb.navigator.reflow.call_deferred()
+
 	if is_instance_valid(wb.run_desk): wb.run_desk.sync_visibility()
 
 	for control: Control in _camera_controls: control.visible = group_visible("camera")

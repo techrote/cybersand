@@ -94,7 +94,7 @@ static func grid_cover(rect: Rect2i, bounds: Rect2i) -> Rect2i:
 	var hi := Vector2i((Vector2(rect.end)/TILE).ceil())*TILE
 	return Rect2i(lo,hi-lo).intersection(bounds)
 
-func follow(host: Control) -> Rect2i:
+func follow(host: Control, cache: bool = true) -> Rect2i:
 	if mode == "whole": return Rect2i()
 	var bounds := Rect2i(Vector2i.ZERO,host.world_extent)
 	var origin := Vector2(host.camera_origin)
@@ -105,6 +105,7 @@ func follow(host: Control) -> Rect2i:
 	if not wanted.has_area(): return Rect2i()
 	if mode != "tiles": return wanted
 	if last_view != host.current_view_size or not region.encloses(wanted):
+		if not cache: return grid_cover(wanted.grow(TILE),bounds)
 		last_view = host.current_view_size
 		region = grid_cover(wanted.grow(TILE),bounds)
 	return region
@@ -157,10 +158,10 @@ static func include_actors(wanted: Rect2i, sample: Dictionary, bounds: Rect2i) -
 		wanted = wanted.merge(cover)
 	return wanted.intersection(bounds)
 
-func acknowledged(host: Control, row: Dictionary) -> bool:
+func acknowledged(host: Control, row: Dictionary, cache: bool = true) -> bool:
 	if host.latest_snapshot == null or row.get("generation",-1) != host.latest_snapshot.physics_world_generation: return false
 	if mode != "whole" and row.generation != generation: return false
-	if row.get("requested",Rect2i()) != follow(host): return false
+	if row.get("requested",Rect2i()) != follow(host,cache): return false
 	return basin == (row.get("independent",false) or row.get("fallback","")!="")
 
 func describe(wb: Control) -> String:

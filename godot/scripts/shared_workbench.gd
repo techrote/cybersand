@@ -157,6 +157,9 @@ var wideworld: Node
 var frontier: Node
 var test_play: Node
 var run_desk: Control
+var navigator: Control
+var layouts: Node
+
 
 var study := preload("res://scripts/workbench_material_study.gd").new()
 
@@ -577,6 +580,11 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	test_play.mount(self)
 	run_desk = preload("res://scripts/workbench_runs.gd").new()
 	run_desk.mount(self)
+	layouts = preload("res://scripts/workbench_layout_slots.gd").new()
+	layouts.mount(self)
+	navigator = preload("res://scripts/workbench_navigator.gd").new()
+	navigator.mount(self)
+
 
 	actions.register_action("aviary.open","Brass Heron Aviary","Replace the paused map with an editable four-layer Acrobat crossing.",Aviary.open.bind(self))
 

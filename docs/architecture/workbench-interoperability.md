@@ -442,6 +442,38 @@ evidence and distinguish desktop from Web. Add repeatable mixed checks to the
 applicable regression suite as each path becomes available.
 
 ## 9. Comprehensive Workbench UI and UX
+### Desk and Find
+
+**Current local Windows candidate · 21 December 2026.** Select Desk on
+the ordinary toolbar or start with `--desk`. The left rail changes task and
+the right rail inspects the selection. The pilot can differ from the selected
+actor and the Boating target. Desk → Full toolbar restores the original
+controls. Canvas folds both rails temporarily. View controls rulers, camera,
+text scale and instruments. Keep Stop reachable even with the shelf hidden.
+A narrow window condenses modes into one menu and shares the rail between
+tools and their inspector. Desk → Saved layouts stores up to 24 named
+arrangements in the private profile. These remember Studio mode, visible
+panels, context, rulers and preference settings, never simulation state.
+
+Use Ctrl+K to search actions or Find to locate parameters and inspect
+bindings. Choose an area or pin up to 12 favourites. Recently used actions
+are session local. Search does not save text. Find builds its inventory on
+demand from the mounted editors and registered commands, including view
+routes, context, pilot help and descriptions for advanced panels. Where
+available it reads values, ranges and staged status from the owning control.
+Selecting a result enters the existing editor. It does not apply changes.
+A live action can still refuse when the selection or mode changes. A closed
+dynamic inspector can offer only its entrance until it has controls.
+
+Use `--cases phase9 --graphical` with the serial Workbench runner. In
+the development Desk fixture the index exposed 446 entries on Night Shift.
+See `desk/controls.json` for this fixture and `desk/small.png` for a
+960×640 client at 150% text. An entry can be a control, endpoint or context
+hint. This count does not certify exhaustive parameter metadata on all maps.
+Separate pilot controls are created only when mounting a layout. Temporary
+window reflow owners no longer allocate unattached checkboxes.
+
+
 
 **Approved direction.** Inventory every feature and user parameter. For each,
 record its visible path, current value, units, valid range, staged versus applied

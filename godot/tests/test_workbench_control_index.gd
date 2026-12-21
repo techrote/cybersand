@@ -56,6 +56,15 @@ func exercise() -> bool:
 	check(actions.control_tabs.current_tab == 1 and _first().get("field") == ui.simulation_scope.picker.get_instance_id(),
 		"? selects the real area picker")
 	check("Active" in actions.detail.text and "Apply area" in actions.detail.text,"requested vs active and apply instructions")
+	var scope: RefCounted = ui.simulation_scope
+	var original: int = scope.picker.selected
+	scope.picker.select(scope.MODES.find("buffered"))
+	scope._stage()
+	var report: String = actions.control_index.describe(_first())
+	check("Staged · Visible + border" in report and "Requested · Whole canvas" in report and "Active · " in report and scope.mode == active,
+		"read current staging independently from requested and acknowledged work")
+	scope.picker.select(original)
+	scope._stage()
 	check(layout.collapsed and not ui._details.visible,"search alone keeps shelf folded")
 	check(actions.results.size.y > 65 and actions.detail.size.x <= actions.palette.size.x,
 		"readable scroll owner and result area at 150%")
@@ -64,6 +73,8 @@ func exercise() -> bool:
 		"window":str(actions.palette.size),"results":str(actions.results.size)})
 	for route: String in actions.control_index.EDITORS:
 		check(actions.control_index.rows.has(route),"available editor route "+route)
+	for mode: String in actions.control_index.DESTINATIONS:
+		check(actions.control_index.rows.has("nav."+mode),"available workspace destination "+mode)
 	for phrase: String in ["PixelTanks","support friction","Course","body push","Native Pixel","Damp","WideWorld","ObjectShard","weather","travel kit","transfer quay","strata","architecture","generator"]:
 		check(not actions.control_index.matching(phrase.to_lower().split(" ",false)).is_empty(),"discoverable "+phrase)
 	check(not is_instance_valid(ui._actor_panel) and not ui.water_lab.window.visible,
@@ -76,6 +87,12 @@ func exercise() -> bool:
 	check(layout.shelf.get_global_rect().intersects(ui.simulation_scope.picker.get_global_rect()),"area picker scrolled into view")
 	await capture("02-shelf")
 	layout.set_text_scale(100)
+	layout.toggle_group("camera")
+	ui.navigator.set_compact(true)
+	if not check(actions.open_controls("camera mode"),"find hidden camera group"): return false
+	check(not ui._camera.is_visible_in_tree(),"typing a query leaves camera controls hidden")
+	await _submit()
+	check(ui._camera.is_visible_in_tree() and layout.group_visible("camera"),"Enter restores the field from compact view")
 	if not check(actions.open_controls("support friction"),"open lazy actor search"): return false
 	await _submit()
 	if not check(is_instance_valid(ui._actor_panel) and ui._actor_panel.visible,"opens Configuration only on explicit entry"): return false
@@ -88,6 +105,12 @@ func exercise() -> bool:
 	_press(actions.palette,KEY_ESCAPE)
 	await process_frame
 	check(not actions.palette.visible and not ui._actor_panel.visible,"Escape dismisses without reopening")
+	if not check(actions.open_controls("support friction"),"inspect old actor target"): return false
+	# A selection change can race the palette's deferred reveal within one World.
+	var stale := _first()
+	stale.inspect_id = -1
+	await _submit()
+	check(not ui._actor_panel.visible and "Inspected actor changed" in ui.message,"stale actor does not reopen tuning for someone else")
 	if not check(actions.open_controls("body push"),"inspect Water"): return false
 	check(_first().get("field") == push.get_instance_id() and "1024" in actions.detail.text and "16" in actions.detail.text,
 		"indexed the same mounted Wave control with its actual range and step")
@@ -110,6 +133,24 @@ func exercise() -> bool:
 	await _submit()
 	check(actions.palette.visible and actions.control_tabs.current_tab == 0,"Enter only previews replacement in Commands")
 	actions.palette.hide()
+	await process_frame
+	if not check(actions.open_controls("brake latch"),"find a gameplay operation"): return false
+	check(_first().get("mode") == "drive" and "H toggle latch" in actions.detail.text and "Boat lab #" in actions.detail.text,
+		"Drive help shows bindings and current boating target")
+	await _submit()
+	if not check(ui.scene_composer != null and ui.scene_composer.driving,"Drive opens without taking control"): return false
+	layout.toggle_canvas()
+	if not check(actions.open_controls("kit anchor"),"find a hidden Kits control"): return false
+	check(layout.canvas_only and _first().get("endpoint") == "anchor","query does not restore hidden workspace")
+	await _submit()
+	check(not layout.canvas_only and ui.scene_composer.packing and ui.scene_composer.kits.anchor.is_visible_in_tree(),
+		"restore Kits and reveal anchor without packing")
+	if not check(actions.open_controls("course action"),"find the on-canvas editor"): return false
+	await _submit()
+	check(ui.scene_composer.designing and ui.scene_composer.designer.action.is_visible_in_tree(),"course action opens under Studio")
+	if not check(actions.open_controls("run duration"),"find a Runs control"): return false
+	await _submit()
+	check(ui.run_desk._span.is_visible_in_tree() and not ui.run_desk.recorder.active,"show timer without arming a run")
 	check(identity()==cast and before==ui.applied and [native_tick(),physical_tick()]==ticks and host.paused and active==ui.simulation_scope.mode,
 		"inspection preserved scene, runtime, clock and applied setup")
 	return true
