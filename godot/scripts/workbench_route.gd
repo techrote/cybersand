@@ -17,6 +17,12 @@ var _held := ""
 var _sequence := 0
 var _queue := {}
 var _overlay := true
+var _orders := preload("res://scripts/workbench_work_orders.gd").new()
+var _work_hint := ""
+var _origin := -1
+var _progress_visible := false
+const WORK := ["board","carry","tow","lift"]
+
 
 
 func mount(bench: Control) -> void:
@@ -31,8 +37,52 @@ func mount(bench: Control) -> void:
 		"Order PAINT selections and add pause, pilot or release actions on entry.",open)
 	wb.actions.register_action("course.reset","Course · Reset progress","Retry without changing terrain or moving actors.",reset)
 	wb.actions.register_action("course.overlay","Course · Show / hide","Scoring continues when the overlay is hidden.",toggle)
+	wb.actions.register_action("course.design","Course · Draw on map","Draw a route, assign work or change the order of stages.",design)
+	wb.actions.register_action("course.progress","Course · Stage results","Show or hide stage splits and completed work.",show_progress)
+
 	hide()
 	set_process(false)
+
+
+func design() -> bool:
+	if not wb.host.paused or wb.busy(): return wb.refuse("Pause before drawing a course.")
+	wb.workspace_layout.open_scene()
+	wb.workspace_layout.studio.set_scene_mode(true,false,false,true)
+	return true
+
+
+func current_driver() -> int:
+	return int(_rows[progress].actor) if progress < _rows.size() else 0
+
+
+func frame_zone(zone: Rect2) -> void:
+	if not zone.has_area() or wb.busy(): return
+	wb.set_camera(0)
+	if wb._camera.selected != 0: return
+	var window := Vector2(wb.host.current_view_size).max(zone.size+Vector2(84,80))
+	wb._set_view(zone.get_center() - window*0.5,Vector2i(window))
+
+
+func frame_stage() -> void:
+	if progress < _rows.size(): frame_zone(_region())
+
+
+func retry() -> bool:
+	if not wb.host.paused or wb.busy() or _rows.is_empty(): return wb.refuse("Pause on a settled course to restart.")
+	var why: String = wb.goal.edit_guard()
+	if not why.is_empty(): return wb.refuse(why)
+	var first := int(_rows.front().actor)
+	if not wb.restore_start(): return false
+	if first != 0: wb._pending_pilot_id = first
+	return true
+
+
+func show_progress() -> bool:
+	if _rows.is_empty(): return wb.refuse("Open Course to draw a route first.")
+	_progress_visible = not _progress_visible
+	if not _overlay: toggle()
+	queue_redraw()
+	return true
 
 
 func open() -> bool:
@@ -77,6 +127,12 @@ func installed() -> void:
 	_generation = -1
 
 	_key = _owner() if not _rows.is_empty() else []
+	_progress_visible = false
+	var session: Node = wb.host.physical_actor_session
+	if is_instance_valid(session):
+		var bearing := _rows.any(func(row: Dictionary) -> bool: return row.action in ["board","carry"])
+		session.enable_workbench_load_paths(bearing,true)
+
 	visible = _overlay and not _rows.is_empty()
 	set_process(visible)
 	_clear()
@@ -86,6 +142,8 @@ func _clear() -> void:
 	_sequence += 1
 	_queue = {}
 	progress = 0
+	_origin = -1
+
 	_held = ""
 	receipts.clear()
 	_disarm()
@@ -97,7 +155,7 @@ func reset() -> bool:
 
 	if _rows.is_empty(): return wb.refuse("Add a checkpoint to the course first.")
 	_clear()
-	wb.message = "Course reset. Start outside the highlighted area."
+	wb.message = "Course reset · " + status()
 	return true
 
 
@@ -106,6 +164,8 @@ func status() -> String:
 	if progress == _rows.size(): return "Course complete · %d/%d" % [progress,_rows.size()]
 	var row: Dictionary = _rows[progress]
 	var state := "Enter" if _armed else "Start outside"
+	if row.action in WORK: state = _work_hint if not _work_hint.is_empty() else Setup.route_action_label(row.action)
+
 	if row.actor>0 and wb.pilot_id()!=row.actor: state = "Pilot #%d" % row.actor
 	if not _queue.is_empty(): state = "Pending"
 	if not _held.is_empty(): state = "Held · "+_held
@@ -121,6 +181,9 @@ func _disarm() -> void:
 	_last = -1
 	_pilot = 0
 	_armed = false
+	_orders.reset()
+	_work_hint = ""
+
 
 
 func completed_step() -> void:
@@ -148,7 +211,8 @@ func completed_step() -> void:
 	_generation = generation
 	var inside := _region().has_point(pos)
 	var peer: Variant = null
-	if row.action == "together":
+	if _origin < 0: _origin = session.tick - 1
+	if row.action == "together" or row.action in WORK:
 		var partner: Variant = wb.goal.accepted_root(int(row.target))
 		if id == int(row.target) or not partner is Vector2 or not partner.is_finite():
 			_disarm()
@@ -157,6 +221,13 @@ func completed_step() -> void:
 		peer = partner
 
 	var entered: bool = inside and _armed and _pilot == id and session.tick == _last+1
+	var evidence := {}
+	if row.action in WORK:
+		if _pilot != id: _orders.reset()
+		evidence = _orders.sample(wb,row,id,session.tick,pos,peer,_region())
+		_work_hint = evidence.hint
+		entered = evidence.accepted
+
 	_last = session.tick
 	_pilot = id
 	_armed = not inside
@@ -164,6 +235,9 @@ func completed_step() -> void:
 	_queue = {"action":row.action,"actor":id,"target":row.target,"epoch":session.epoch,
 		"tick":_last,"position":pos,"label":row.label}
 	if peer != null: _queue["target_position"] = peer
+	if not evidence.is_empty(): _queue["evidence"] = evidence
+	_queue["steps"] = _last - (_origin if receipts.is_empty() else int(receipts.back().tick))
+
 
 	# Never change input or pause inside the mechanics publication callback.
 	if row.action == "mark": _finish(true,"")
@@ -179,8 +253,8 @@ func _deliver(seq: int) -> void:
 		return
 	var ok := false
 	match _queue.action:
-		"pause","together": ok = wb.toggle_pause() and wb.host.paused
-		"pilot": ok = wb.pilot_instance(_queue.target) and wb.pilot_id()==_queue.target
+		"pause","together","carry","lift","tow": ok = wb.toggle_pause() and wb.host.paused
+		"pilot","board": ok = wb.pilot_instance(_queue.target) and wb.pilot_id()==_queue.target
 		"release":
 			wb.release_pilot()
 			ok = wb.pilot_id()==0
@@ -204,6 +278,8 @@ func _process(_delta: float) -> void:
 
 func _draw() -> void:
 	if not is_instance_valid(wb) or _rows.is_empty() or _key != _owner(): return
+	if wb.scene_composer != null and wb.scene_composer.active and wb.scene_composer.designing and wb.host.paused: return
+
 	var area: Rect2 = wb.host.view_content_rect()
 	var cells: Vector2i = wb.host.current_view_size
 	if not area.has_area() or cells.x<=0 or cells.y<=0: return
@@ -222,8 +298,37 @@ func _draw() -> void:
 					draw_line(Vector2(visible_box.position.x,edge.y),Vector2(visible_box.end.x,edge.y),ink,2)
 	var font := get_theme_default_font()
 	var label := status()
-	var width := minf(area.size.x-12,font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+20)
+	var expanded := _progress_visible
+	var width := minf(area.size.x-12,maxf(360 if expanded else 168,font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+22))
 	if width<20: return
 	var origin := Vector2(area.position.x+6,area.end.y-32)
 	draw_rect(Rect2(origin,Vector2(width,26)),Color("091824ec"))
 	draw_string(font,origin+Vector2(10,18),label,HORIZONTAL_ALIGNMENT_LEFT,width-16,14,ink)
+	var stride := width / _rows.size()
+	for i: int in _rows.size():
+		var color := Color("49ddb1") if i < progress else Color("ffbc68") if i == progress else Color("647f96")
+		draw_rect(Rect2(origin + Vector2(stride*i,-3),Vector2(stride-1,3)),color)
+	if not expanded: return
+	var count := mini(_rows.size(),maxi(0,int((area.size.y-52)/23)))
+	var start := mini(_rows.size()-count,maxi(0,progress-count+2))
+	var corner := origin - Vector2(0,23*count+3)
+	draw_rect(Rect2(corner,Vector2(width,23*count)),Color("08121ef3"))
+	for i: int in range(start,start+count):
+		var label_pos := corner + Vector2(10,16+23*(i-start))
+		var result: Dictionary = receipts[i] if i < receipts.size() else {}
+		var tone := Color("49ddb1") if i < progress else Color("ffbc68") if i == progress else Color("8ba1b8")
+		var summary := _result(result) if not result.is_empty() else Setup.route_action_label(_rows[i].action)
+		var limit := minf(width*0.46,font.get_string_size(summary,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x+4)
+		draw_string(font,label_pos,"%02d   %s" % [i+1,_rows[i].label],HORIZONTAL_ALIGNMENT_LEFT,width-limit-22,13,tone)
+		draw_string(font,label_pos+Vector2(width-limit-19,0),summary,HORIZONTAL_ALIGNMENT_RIGHT,limit,12,tone)
+
+
+static func _result(row: Dictionary) -> String:
+	if not row.accepted: return "Held"
+	var evidence: Dictionary = row.get("evidence",{})
+	var detail := ""
+	match row.action:
+		"carry","tow": detail = "%.1f cells  /  " % evidence.travel
+		"board": detail = "On deck  /  "
+		"lift": detail = "↑ %.1f cells  /  " % evidence.raised
+	return detail + "%d steps" % row.steps

@@ -11,6 +11,11 @@ var editor: RefCounted
 var gear := Gear.new()
 var chart := Chart.new()
 var take: Button
+var _stage: Button
+var _retry: Button
+var _retry_prompt: ConfirmationDialog
+var _requested: Array = []
+
 var follow: Button
 var share: Button
 var pick: Button
@@ -43,6 +48,14 @@ func mount(composer: RefCounted) -> void:
 	size_flags_vertical = SIZE_EXPAND_FILL
 	add_theme_constant_override("separation",5)
 	var studio: Control = editor.studio
+	var course: GridContainer = studio._grid(self)
+	studio._button(course,"Course…",func() -> void: wb.route.design())
+	studio._button(course,"Progress",func() -> void: wb.route.show_progress())
+	_stage = studio._button(course,"View goal",_go_stage)
+	_retry = studio._button(course,"Restart…",_request_retry)
+	_retry.tooltip_text = "Restore the authored start and return to the first driver."
+
+
 	var row := HBoxContainer.new()
 	add_child(row)
 	studio._title(row,"Pilot").custom_minimum_size.x = 84
@@ -199,6 +212,34 @@ func _take() -> void:
 		return
 	if wb.pilot_instance(_pressed_id): track()
 
+func _go_stage() -> void:
+	var next: int = wb.route.current_driver()
+	if next > 0 and next != wb.pilot_id():
+		if _stage.text != "Pilot #%d" % next: return
+		if wb.pilot_instance(next): track()
+	else:
+		wb.route.frame_stage()
+
+
+func _request_retry() -> void:
+	if not is_instance_valid(_retry_prompt):
+		_retry_prompt = ConfirmationDialog.new()
+		add_child(_retry_prompt)
+		_retry_prompt.title = "Restart course?"
+		_retry_prompt.dialog_text = "Restore the authored start? Live changes and course progress will be lost."
+		_retry_prompt.ok_button_text = "Restart"
+		_retry_prompt.confirmed.connect(func() -> void:
+			if not _same_session() or _requested != _stamp():
+				wb.refuse("The course changed. Choose Restart again.")
+			else: wb.route.retry())
+	_requested = _stamp()
+	_retry_prompt.popup_centered()
+
+
+func _stamp() -> Array:
+	return [wb.host.last_uploaded_world_generation,wb.host._physical_epoch,wb.route._sequence,wb.route.progress]
+
+
 func track() -> void:
 	if wb.pilot_id() <= 0: return
 	if wb.selected_id() != wb.pilot_id() and not wb.select_instance(wb.pilot_id()): return
@@ -235,6 +276,13 @@ func refresh() -> void:
 	if not _watch: return
 	chart.queue_redraw()
 	gear.refresh()
+	_retry.visible = wb.applied.has("route_events")
+	_retry.disabled = not wb.host.paused or wb.busy()
+	_stage.visible = _retry.visible
+	var id: int = wb.route.current_driver()
+	_stage.disabled = wb.route.progress >= wb.applied.get("route_events",[]).size()
+	_stage.text = "Pilot #%d" % id if id>0 and id != wb.pilot_id() else "View goal"
+
 	_refresh_structures()
 
 	follow.disabled = wb.pilot_id() <= 0
@@ -261,8 +309,8 @@ func refresh() -> void:
 	if _observed.get("overflow",false):
 		_indicator.text = "PARTIAL · CAPACITY"
 	elif _observed.get("saturated_bodies",0) > 0:
-		_indicator.text = "LOADS  /  BUFFER FULL"
-	_indicator.tooltip_text = "Upward actor contacts, including individual arms and hooks. A point may carry only part of the load."
+		_indicator.text = "LOADS  /  %d  ·  CONTACT CAP" % current.size()
+	_indicator.tooltip_text = "Upward actor contacts, including individual arms and hooks. Contact cap means a body filled its report buffer. Additional contacts may be missing."
 	var pilot: int = wb.pilot_id()
 	var changed := _pilot != pilot
 	if changed:

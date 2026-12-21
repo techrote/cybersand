@@ -338,7 +338,50 @@ rewound moves and graphical overlap alone cannot qualify these cases.
 
 ## 7. Authorable gameplay
 
-**Planned.** Build scenarios from ordinary documents plus optional objectives,
+### Dispatch and the on-map course editor
+
+**Local Windows candidate, 21 December 2026.** Open Studio → Drive → Course
+while paused. New arms a rectangle on Play. Drag the corners, assign a
+driver, choose an action and, if needed, a second actor. Set Grid for a
+coarser block. Drag Move inside the box or nudge it. Add or Apply changes
+the course. Double-click a stage to frame it, use the arrows to reorder,
+then Try course to drive. Save start preserves the recipe in Setup v2.
+The separate checkpoint window still accepts Paint selections.
+Remove references before deleting an actor. Older readers can reject the
+four new actions. A level contains up to sixteen ordered steps.
+
+* Mark, Pause, Pilot, Release and Together still require entry from outside.
+  Together checks simultaneous presence. Use Carry to require real bearing.
+* Board transfers the pilot to the specified deck after ten loaded steps
+  with both roots inside and at most one cell of relative horizontal slide.
+  Tracked cargo must latch its brake. Carry pauses with both roots in the
+  zone, current bearing, at least 24 bearing steps and 85% coverage in a
+  rolling window of at most 90. Four consecutive misses break the trip.
+  Both must travel eight horizontal cells in the same direction.
+* Tow requires a boat and a line to the named root under tension at both
+  ends of a six-cell trip. Slack is allowed between those readings. Both
+  roots must finish inside. Lift requires the same crane pin, five cells of
+  actual rise from hook height and the specified barrel inside the zone.
+  Both actions pause. These four work actions can begin inside the zone.
+
+The course consumes completed physical steps from the installed World
+and epoch. No pre-stage contact history counts. Drive and the course can
+independently request observation. Switching tabs does not drop a job.
+Contact cap warns that individual bodies filled their report buffers.
+Progress lists the physical steps and measured work at each gate. A
+held action needs a reset. Commands → Course → Reset progress leaves actors
+in place. Drive → Restart restores the authored start and first driver,
+discarding live changes. All course results belong to this run only.
+
+Try Mixed yard → Dispatch · Night shift for the west ferry and Atlas on
+one map, Air mail for a Wisp ferry run or Lifeline for the rescue tug.
+The ordinary launch options are --mixed-yard=dispatch, --mixed-yard=airmail
+and --mixed-yard=lifeline with --compose --drive --pilot-by-instance.
+The rendered runner cases are dispatch, airmail, lifeline and course-studio.
+See workbench_course_designer.gd for staging, workbench_route.gd for
+step ownership and workbench_work_orders.gd for the physical evidence.
+
+**Direction.** Build scenarios from ordinary documents plus optional objectives,
 trigger conditions and bounded actions. Evaluate progress against acknowledged
 state. Submit effects through existing actor or World commands, handle refusals
 and define reset behaviour. The player can switch back to editing the same

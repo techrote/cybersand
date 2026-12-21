@@ -35,7 +35,7 @@ const FINISH_REGION := "finish_region"
 # actions are always local to a live play session.
 const ROUTE_EVENTS := "route_events"
 const MAX_ROUTE_EVENTS := 16
-const ROUTE_ACTIONS := ["mark","pause","pilot","release","together"]
+const ROUTE_ACTIONS := ["mark","pause","pilot","release","together","board","carry","tow","lift"]
 const ROUTE_KEYS := ["label","actor","region","action","target"]
 # Reject control/format characters, line separators and padded labels.
 static var _invalid_route_text := RegEx.create_from_string("[\\p{C}\\p{Zl}\\p{Zp}]|\\A\\p{Zs}|\\p{Zs}\\z")
@@ -631,14 +631,70 @@ static func valid_route_label(label: Variant) -> bool:
 	return label is String and label.length() >= 1 and label.length() <= 40 \
 		and _invalid_route_text.search(label) == null
 
+
+static func route_uses_target(action: String) -> bool:
+	return action in ["pilot","together","board","carry","tow","lift"]
+
+
+static func route_action_label(action: String) -> String:
+	match action:
+		"mark": return "Mark progress"
+		"pause": return "Pause"
+		"pilot": return "Pilot another"
+		"release": return "Release pilot"
+		"together": return "Arrive together · pause"
+		"board": return "Board · hand over"
+		"carry": return "Carry · pause"
+		"tow": return "Tow · pause"
+		"lift": return "Lift · pause"
+	return "Unknown action"
+
+
+static func route_action_hint(action: String) -> String:
+	match action:
+		"mark": return "Enter from outside to mark the checkpoint."
+		"pause": return "Enter from outside to pause."
+		"pilot": return "Enter from outside to switch control to the target."
+		"release": return "Enter from outside to release the pilot."
+		"together": return "Arrive with both centres inside to pause. No contact is required."
+		"board": return "Board and hold steady with both centres inside. Latch tracks with H. Control passes to the carrier."
+		"carry": return "Carry the load at least 8 cells left or right. Both centres must be inside to pause."
+		"tow": return "Attach with T. Tow at least 6 cells left or right. Both centres must be inside under tension to pause."
+		"lift": return "Hook the barrel with M and lift with K. Play pauses with the barrel inside, 5 cells or more above pickup."
+	return ""
+
+
+static func route_actor_allowed(action: String, model: String) -> bool:
+	match action:
+		"tow": return StringName(model) in BoatProfile.IDS
+		"lift": return ActorCatalog.Tracked.has_model(model) and \
+			ActorCatalog.Tracked.definition(model).get("tracked_equipment",{}).get("kind","") == "crane"
+	return action in ROUTE_ACTIONS and ActorCatalog.supports(model,"human")
+
+
+static func route_target_allowed(action: String, model: String) -> bool:
+	match action:
+		"pilot","together","board": return ActorCatalog.supports(model,"human")
+		"carry","tow": return ActorCatalog.has_model(model)
+		# The shared grapple registers single, authored reference barrels.
+		"lift": return model == BARREL
+	return false
+
+
+static func _has_route_driver(action: String, actors: Array, target: int) -> bool:
+	for actor: Dictionary in actors:
+		if actor.id != target and route_actor_allowed(action,actor.model): return true
+	return false
+
+
 # Called after validating the entire roster. References are stable instance
 # IDs, never a roster offset, model, or transient physics body number.
 static func _route_error(events: Variant, actors: Array, size: Vector2i) -> String:
 	if not events is Array or events.is_empty() or events.size() > MAX_ROUTE_EVENTS:
 		return "Route events require 1–16 ordered steps. Remove the field to clear the route."
-	var pilots := {}
+	var models := {}
 	for actor: Dictionary in actors:
-		if ActorCatalog.supports(actor.model,"human"): pilots[int(actor.id)] = true
+		models[int(actor.id)] = actor.model
 	for index: int in events.size():
 		var row: Variant = events[index]
 		var prefix := "Route step %d · " % (index+1)
@@ -647,15 +703,23 @@ static func _route_error(events: Variant, actors: Array, size: Vector2i) -> Stri
 			return prefix+"Use 1–40 printable characters without padding or line breaks."
 		if not valid_finish_region(row.region,size):
 			return prefix+"Choose a non-empty rectangle of whole cells inside the canvas."
-		if not _integer(row.actor,0,2147483646) or (row.actor != 0 and not pilots.has(int(row.actor))):
-			return prefix+"Choose the current pilot or an existing pilotable actor."
 		if not row.action is String or row.action not in ROUTE_ACTIONS:
 			return prefix+"Unknown action."
+		if not _integer(row.actor,0,2147483646) or (row.actor != 0 and not route_actor_allowed(row.action,models.get(int(row.actor),""))):
+			if row.action == "tow": return prefix+"Choose a boat as the towing actor."
+			if row.action == "lift": return prefix+"Choose a tracked crane as the lifting actor."
+			return prefix+"Choose the current pilot or an existing pilotable actor."
 		if not _integer(row.target,0,2147483646): return prefix+"Invalid target ID."
-		if row.action in ["pilot","together"]:
-			if row.action == "together" and row.actor == row.target: return prefix+"Choose two different actors."
-			if not pilots.has(int(row.target)): return prefix+"Choose an existing pilotable target."
-		elif row.target != 0: return prefix+"Only Pilot and Together take a target."
+		if route_uses_target(row.action):
+			if row.action != "pilot" and row.actor == row.target: return prefix+"Choose two different actors."
+			if not route_target_allowed(row.action,models.get(int(row.target),"")):
+				if row.action == "lift": return prefix+"Choose a reference barrel for the grapple."
+				if row.action in ["carry","tow"]: return prefix+"Choose an existing cargo actor."
+				return prefix+"Choose an existing pilotable target."
+			if row.actor == 0 and row.action in ["board","carry","tow","lift"] \
+					and not _has_route_driver(row.action,actors,int(row.target)):
+				return prefix+"No other actor can pilot this step. "+route_action_hint(row.action)
+		elif row.target != 0: return prefix+"This action has no target."
 	return ""
 
 static func validate(value: Variant, check_starting_paint: bool = true) -> String:

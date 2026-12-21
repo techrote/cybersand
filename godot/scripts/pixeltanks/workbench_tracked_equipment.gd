@@ -178,6 +178,18 @@ func set_grapple_targets(targets: Array[RigidBody2D]) -> void:
 	if empty != _gear._grapple.is_empty(): _refresh_payload()
 
 
+# A release and fresh catch of the same barrel must start a new lift.
+# Report only the identity of the live hook pin, never a borrowed body.
+func grapple_pin_for(target: RigidBody2D) -> int:
+	if not _grapple_enabled or _gear == null or _gear._grapple.is_empty(): return 0
+	if not is_instance_valid(target) or _gear._grapple.target.get_ref() != target: return 0
+	var pin: PinJoint2D = _gear._grapple.node
+	if not is_instance_valid(pin) or not pin.is_inside_tree() or pin.is_queued_for_deletion() \
+			or pin.get_node_or_null(pin.node_b) != target \
+			or pin.get_node_or_null(pin.node_a) != _gear._parts[_gear._bucket_index]: return 0
+	return pin.get_instance_id()
+
+
 func _refresh_payload() -> void:
 	# A grapple changes the force and collision family only. No additional
 	# bridge row, transform or ownership change for a borrowed load.

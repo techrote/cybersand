@@ -319,7 +319,7 @@ func activate(value: bool) -> void:
 
 	show_tools(value)
 
-func set_scene_mode(value: bool, kits: bool = false, driving: bool = false) -> void:
+func set_scene_mode(value: bool, kits: bool = false, driving: bool = false, design: bool = false) -> void:
 	if value and composer == null:
 		composer = preload("res://scripts/workbench_scene_composer.gd").new()
 		composer.mount(self)
@@ -332,7 +332,11 @@ func set_scene_mode(value: bool, kits: bool = false, driving: bool = false) -> v
 		left.get_parent().scroll_vertical = 0
 		right.get_parent().scroll_vertical = 0
 	paint_button.set_pressed_no_signal(not value)
-	scene_button.set_pressed_no_signal(value and not kits and not driving)
+	scene_button.set_pressed_no_signal(value and not kits and not driving and not design)
+	if composer != null and composer.designing != design:
+		_palette_first = false
+		composer.set_designer(design)
+		left.get_parent().scroll_vertical = 0
 	drive_button.set_pressed_no_signal(value and driving)
 	if composer != null and composer.driving != driving:
 		_palette_first = false
@@ -393,14 +397,15 @@ func _sync_tabs() -> void:
 	_tabs.visible = _single
 	tools_tab.set_pressed_no_signal(not _palette_first)
 	palette_tab.set_pressed_no_signal(_palette_first)
-	tools_tab.text = ("Drive" if composer.driving else "Kits" if composer.packing else "Library") if scene_mode else "Tools"
+	tools_tab.text = ("Course" if composer.designing else "Drive" if composer.driving else "Kits" if composer.packing else "Library") if scene_mode else "Tools"
 	palette_tab.text = "Cast" if scene_mode else "Palette"
 	_operations.visible = not scene_mode and (not _single or not _palette_first)
 	dock.visible = not scene_mode and (not _single or _palette_first)
 	if composer != null:
 		var show_left := scene_mode and (not _single or not _palette_first)
 		composer.live.visible = show_left and composer.driving
-		composer.library.visible = show_left and not composer.packing and not composer.driving
+		if composer.designer != null: composer.designer.visible = show_left and composer.designing
+		composer.library.visible = show_left and not composer.packing and not composer.driving and not composer.designing
 		composer.kits.visible = show_left and composer.packing
 		composer.inspector.visible = scene_mode and (not _single or _palette_first)
 	if not dock.visible and not scene_mode: _release_focus()

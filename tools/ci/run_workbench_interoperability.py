@@ -102,7 +102,13 @@ CASES = {
 
     "goal": Case(7, GOAL),
     "route-codec": Case(7, "WB_ROUTE_CODEC"),
+    "dispatch": Case(7, args=("--pilot-by-instance",), captures=("on-deck", "delivery", "night-shift")),
+    "airmail": Case(7, script="test_workbench_dispatch", args=("--pilot-by-instance", "--airmail"), captures=("on-deck", "delivery")),
+    "lifeline": Case(7, script="test_workbench_dispatch", args=("--pilot-by-instance", "--lifeline"), captures=("rescue",)),
+
     "course-authoring": Case(7, GOAL),
+    "course-studio": Case(7, args=("--pilot-by-instance",), captures=("order-book", "draw-on-map")),
+
     "route": Case(7),
     "relay": Case(7),
     "relay-miss": Case(7, script="test_workbench_relay", args=("--miss",)),

@@ -94,6 +94,9 @@ var _watch_rids := {}
 var _watch_rows: Array[Dictionary] = []
 var _watch_overflow := false
 var _load_paths: LoadPaths
+var _route_bearing := false
+var _drive_bearing := false
+
 
 var _track_slots: Array[int] = []
 var _track_wait := -1
@@ -1137,9 +1140,11 @@ func apply_workbench_results(snapshot_serial: int, packet: Dictionary) -> int:
 	return bridge.apply_packet(snapshot_serial, packet)
 
 
-func enable_workbench_load_paths(enabled: bool = true) -> bool:
+func enable_workbench_load_paths(enabled: bool = true, course: bool = false) -> bool:
 	if OS.get_thread_caller_id() != OS.get_main_thread_id(): return false
-	if not enabled:
+	if course: _route_bearing = enabled
+	else: _drive_bearing = enabled
+	if not (_drive_bearing or _route_bearing):
 		_load_paths = null
 		return true
 	if not _active or not bridge is WorkbenchBridge: return false
@@ -1897,6 +1902,9 @@ func snapshot() -> Dictionary:
 
 func close() -> void:
 	_load_paths = null
+	_route_bearing = false
+	_drive_bearing = false
+
 	watch_contacts(false)
 
 	pixelflyers_weather = null

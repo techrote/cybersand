@@ -4,6 +4,10 @@ extends Node
 # or auxiliary simulation state survive here.
 const Breach = preload("res://scripts/workbench_breach.gd")
 const Maps := {
+	"dispatch":["Dispatch · Night shift","Wait for the west ferry to settle. D to board, release D and latch H just before centre. When you take the helm, W to deliver Scout. Then take #5 for a crane lift."],
+	"airmail":["Dispatch · Air mail","Land Wisp on the east deck. Wait for the helm transfer, then motor east with W. Bring both actors inside the marker."],
+	"lifeline":["Dispatch · Lifeline","Take the tug and tow skiff #2. W to move both into the rescue zone. Z takes up slack."],
+
 	"recovery":["Tideworks · Salvage","Pilot the tug. Inspect the stranded skiff #2 and use Tow. Start gently with W. Use Z to reel in and Y to ease off, then Release."],
 
 	"tideworks":["Tideworks · Long harbour","D to board the west platform. Latch H near deck centre. Take the helm and motor with W. Try Wisp on the east platform and Atlas on the freight quay."],
@@ -65,6 +69,8 @@ func create(id: String) -> bool:
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
 	var doc := {}
 	match id:
+		"dispatch","airmail","lifeline": doc = _dispatch(policy,id)
+
 		"deck": doc = preload("res://scripts/workbench_air_deck.gd").build(policy)
 		"tideworks": doc = preload("res://scripts/workbench_tideworks.gd").build(policy)
 		"recovery": doc = preload("res://scripts/workbench_tideworks.gd").recovery(policy)
@@ -117,9 +123,11 @@ func installed(serial: int) -> void:
 	wb._name.text = "yard-"+_id+"-"+str(int(Time.get_unix_time_from_system()))
 	wb.message = Maps[_id][1]
 	match _id:
-		"tideworks","recovery":
+		"tideworks","recovery","dispatch","airmail","lifeline":
 			const Tideworks = preload("res://scripts/workbench_tideworks.gd")
-			var dock: Rect2i = Tideworks.VIEW if _id == "tideworks" else Tideworks.RESCUE
+			var dock := Tideworks.VIEW
+			if _id == "airmail": dock = Tideworks.EAST
+			if _id in ["recovery","lifeline"]: dock = Tideworks.RESCUE
 			wb.set_camera(0)
 			wb._set_view(Vector2(dock.position),dock.size)
 
@@ -135,3 +143,27 @@ func installed(serial: int) -> void:
 		"deck": wb._set_view(Vector2(64,164),Vector2i(344,210))
 		"ferry","relay": wb._set_view(Vector2(88,196),Vector2i(336,194))
 	print("WB_YARD_READY ",_id," serial=",serial," actors=",wb.applied.actors.size())
+
+
+static func _dispatch(policy: PackedInt32Array, id: String) -> Dictionary:
+	const Port = preload("res://scripts/workbench_tideworks.gd")
+	var doc := Port.recovery(policy) if id == "lifeline" else Port.build(policy)
+	if doc.is_empty(): return {}
+	match id:
+		"dispatch":
+			doc.selected = 2
+			doc.route_events = [
+				{"label":"Drive onto the deck · D","actor":2,"region":[195,234,30,60],"action":"mark","target":0},
+				{"label":"Brake near centre · H","actor":2,"region":[225,232,110,85],"action":"board","target":1},
+				{"label":"Ferry Scout east · W","actor":1,"region":[326,230,170,94],"action":"carry","target":2},
+				{"label":"Crane #5 · G H, M, K","actor":5,"region":[901,156,75,78],"action":"lift","target":6}]
+		"airmail":
+			doc.selected = 4
+			doc.route_events = [
+				{"label":"Set Wisp on deck","actor":4,"region":[587,211,124,105],"action":"board","target":3},
+				{"label":"Sail toward the pier · W","actor":3,"region":[676,216,100,103],"action":"carry","target":4}]
+		"lifeline":
+			doc.selected = 1
+			doc.route_events = [
+				{"label":"Tow skiff #2 east · W","actor":1,"region":[489,235,242,88],"action":"tow","target":2}]
+	return doc

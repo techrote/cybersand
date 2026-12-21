@@ -15,6 +15,7 @@ var action := OptionButton.new()
 var target := OptionButton.new()
 var status := Label.new()
 var feedback := Label.new()
+var _help := Label.new()
 var _area := Label.new()
 var _target_label := Label.new()
 var _preview := Label.new()
@@ -62,9 +63,7 @@ func mount(workbench: Control) -> void:
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_theme_constant_override("separation",6)
 	scroll.add_child(content)
-	var help := Label.new()
-	_text(content,help)
-	help.text = "Cross the next region from outside while piloting the matching actor. Draw regions with PAINT → Select. Save start keeps the event order."
+	_text(content,_help)
 	events.custom_minimum_size.y = 104
 	events.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	events.allow_reselect = true
@@ -87,14 +86,20 @@ func mount(workbench: Control) -> void:
 	label_field.custom_minimum_size.x = 195
 	label_field.select_all_on_focus = true
 	row.add_child(label_field)
-	wb._label(row,"Entered by")
+	wb._label(row,"Pilot")
 	_picker(row,actor,274)
+	actor.item_selected.connect(func(_i: int) -> void:
+		_targets(ACTIONS[action.selected],target.get_selected_id())
+		_refresh())
 	row = wb._row(content)
 	wb._label(row,"Action")
-	_picker(row,action,156)
-	for text: String in ["Mark progress","Pause","Pilot another","Release pilot","Arrive together · pause"]:
-		action.add_item(text)
-	action.item_selected.connect(func(_i: int) -> void: _refresh())
+	_picker(row,action,195)
+	for effect: String in ACTIONS:
+		action.add_item(Setup.route_action_label(effect))
+		action.set_item_tooltip(action.item_count-1,Setup.route_action_hint(effect))
+	action.item_selected.connect(func(i: int) -> void:
+		_roles(ACTIONS[i],actor.get_selected_id(),target.get_selected_id())
+		_refresh())
 	_target_label.text = "Take over"
 	row.add_child(_target_label)
 	_picker(row,target,274)
@@ -186,10 +191,14 @@ func _refresh() -> void:
 	var selection := _selection()
 	var current := _current()
 	status.text = wb.route.status()
-	var transfer := action.selected in [ACTIONS.find("pilot"),ACTIONS.find("together")]
-	_target_label.text = "With" if action.selected==ACTIONS.find("together") else "Take over"
+	var effect: String = ACTIONS[action.selected] if action.selected >= 0 else ""
+	var transfer := Setup.route_uses_target(effect)
+	_help.text = Setup.route_action_hint(effect)
+	_target_label.text = {"pilot":"Take over","together":"With","board":"Carrier",
+		"carry":"Cargo","tow":"Tow","lift":"Barrel"}.get(effect,"Target")
 	target.visible = transfer
 	_target_label.visible = transfer
+	var unavailable := transfer and target.item_count == 0
 	var selected := _index >= 0 and _index < _rows.size()
 	_area.text = "PAINT selection   %s" % _describe(selection)
 	if selected: _area.text += "     Update #%d   %s" % [_index+1,_describe(_region)]
@@ -198,33 +207,65 @@ func _refresh() -> void:
 	_buttons.delete.disabled = not current or not selected
 	_buttons.clear_all.disabled = not current or _rows.is_empty()
 	_buttons.use.disabled = not current or not selected or selection.is_empty()
-	_buttons.update.disabled = not current or not selected
-	_buttons.add.disabled = not current or _rows.size()>=LIMIT or selection.is_empty()
+	_buttons.update.disabled = not current or not selected or unavailable
+	_buttons.add.disabled = not current or _rows.size()>=LIMIT or selection.is_empty() or unavailable
 	var hint := "Add uses PAINT. Update keeps the saved rectangle unless you choose Use selection."
 	if not current: hint = "The map, actors or route changed. Reload before editing."
 	elif not wb.host.paused: hint = "Pause before changing the route."
-	elif transfer and target.item_count==0: hint = "Place a human-controllable actor to enable pilot handoff."
+	elif unavailable:
+		match effect:
+			"lift": hint = "Place a crane and a reference barrel."
+			"tow": hint = "Place a boat and another actor to tow."
+			"carry": hint = "Place a pilotable carrier and a different cargo actor."
+			"board","together": hint = "Place two different pilotable actors."
+			_: hint = "Place a human-controllable actor to enable handoff."
 	elif _rows.size()>=LIMIT: hint = "Route full. Update an existing event or delete one before adding."
 	elif selection.is_empty(): hint = "Select a region on the Play layer to add an event."
 	_preview.text = "%d / %d events   ·   %s" % [_rows.size(),LIMIT,hint]
 
 
 func reload() -> void:
+	_confirmation.hide()
+	for picker: OptionButton in [actor,action,target]: picker.get_popup().hide()
 	_world = wb.host.last_uploaded_world_generation
 	_epoch = wb.host._physical_epoch
 	_roster.clear()
 	_rows = wb.applied.get(Setup.ROUTE_EVENTS,[]).duplicate(true)
-	actor.clear()
-	target.clear()
-	actor.add_item("Current pilot",0)
+	var names := {}
 	for a: Dictionary in wb.applied.get("actors",[]):
-		_roster.append({"id":int(a.id),"model":str(a.model)})
-		if not Catalog.supports(a.model,"human"): continue
-		var caption := "#%d  %s" % [a.id,Catalog.entry(a.model).name]
-		actor.add_item(caption,int(a.id))
-		target.add_item(caption,int(a.id))
+		if not names.has(a.model): names[a.model] = Catalog.entry(a.model).name
+		_roster.append({"id":int(a.id),"model":str(a.model),"caption":"#%d  %s" % [a.id,names[a.model]]})
 	feedback.text = ""
 	_list(0 if _rows.size() >= LIMIT else -1)
+
+
+func _roles(effect: String, subject: int, peer: int) -> void:
+	actor.clear()
+	actor.add_item("Current pilot",0)
+	var allowed := {}
+	for a: Dictionary in _roster:
+		if not allowed.has(a.model): allowed[a.model] = Setup.route_actor_allowed(effect,a.model)
+		if allowed[a.model]: actor.add_item(a.caption,a.id)
+	actor.select(maxi(0,actor.get_item_index(subject)))
+	_targets(effect,peer)
+
+
+func _targets(effect: String, peer: int) -> void:
+	target.clear()
+	var subject := actor.get_selected_id()
+	var allowed := {}
+	for a: Dictionary in _roster:
+		if Setup.route_uses_target(effect):
+			if effect != "pilot" and subject == a.id: continue
+			if not allowed.has(a.model): allowed[a.model] = Setup.route_target_allowed(effect,a.model)
+			if not allowed[a.model]: continue
+			# With a dynamic subject the only available driver cannot be its
+			# own cargo. Index zero is the "Current pilot" entry.
+			if subject == 0 and effect in ["board","carry","tow","lift"] \
+					and (actor.item_count < 2 or (actor.item_count == 2 and actor.get_item_id(1) == a.id)):
+				continue
+		target.add_item(a.caption,a.id)
+	if target.item_count: target.select(maxi(0,target.get_item_index(peer)))
 
 
 func _list(index: int) -> void:
@@ -232,7 +273,8 @@ func _list(index: int) -> void:
 	for i: int in _rows.size():
 		var r: Dictionary = _rows[i]
 		var who := "Current pilot" if int(r.actor)==0 else "#%d" % r.actor
-		var effect := "Take over #%d" % r.target if r.action=="pilot" else ("Arrive with #%d" % r.target if r.action=="together" else str(r.action).capitalize())
+		var effect := Setup.route_action_label(r.action).get_slice(" · ",0)
+		if Setup.route_uses_target(r.action): effect += " #%d" % r.target
 		var text := "%02d   %s   %s → %s   %s" % [i+1,r.label,who,effect,_describe(r.region)]
 		events.add_item(text)
 		events.set_item_tooltip(i,text)
@@ -242,9 +284,8 @@ func _list(index: int) -> void:
 	_index = -1
 	_region = []
 	label_field.text = "Gate %d" % (_rows.size()+1)
-	actor.select(0)
 	action.select(0)
-	if target.item_count>0: target.select(0)
+	_roles(ACTIONS[0],0,0)
 	_refresh()
 
 
@@ -256,10 +297,8 @@ func select_event(index: int) -> void:
 	var row: Dictionary = _rows[index]
 	_region = row.region.duplicate()
 	label_field.text = row.label
-	actor.select(actor.get_item_index(int(row.actor)))
 	action.select(ACTIONS.find(row.action))
-	if target.item_count>0:
-		target.select(maxi(0,target.get_item_index(int(row.target))))
+	_roles(row.action,int(row.actor),int(row.target))
 	_refresh()
 
 
@@ -293,9 +332,9 @@ func _submit(add: bool) -> bool:
 		return _reject("Use 1–40 printable characters without padding or line breaks.")
 	if action.selected<0 or actor.selected<0: return _reject("Choose an actor and action.")
 	var effect: String = ACTIONS[action.selected]
-	if effect in ["pilot","together"] and target.selected<0: return _reject("Select a human-controllable target.")
+	if Setup.route_uses_target(effect) and target.selected<0: return _reject("Select a compatible target for this action.")
 	var row := {"label":label_field.text,"actor":actor.get_selected_id(),
-		"region":bounds.duplicate(),"action":effect,"target":target.get_selected_id() if effect in ["pilot","together"] else 0}
+		"region":bounds.duplicate(),"action":effect,"target":target.get_selected_id() if Setup.route_uses_target(effect) else 0}
 	var proposed := _rows.duplicate(true)
 	if add: proposed.append(row)
 	else: proposed[_index] = row
@@ -349,6 +388,6 @@ func clear_events() -> bool:
 func reset_progress() -> bool:
 	if not _editable(): return false
 	if not wb.route.reset(): return _reject(wb.message)
-	feedback.text = "Progress reset. Enter the first region from outside."
+	feedback.text = "Progress reset. "+Setup.route_action_hint(_rows[0].action)
 	_refresh()
 	return true

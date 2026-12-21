@@ -4,6 +4,17 @@
   "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
   "questions": [
     {
+      "id": "WB-DISPATCH-001",
+      "query": "How do I draw a Dispatch course where Scout must actually ride the ferry rather than just arrive beside it?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Open Studio Drive, Course and New while paused. Drag the box and apply the step.",
+        "Board transfers the pilot to the deck after ten loaded steps. Latch the brake on tracked cargo.",
+        "Carry checks actual bearing and travel. Together only checks presence on entry."
+      ]
+    },
+
+    {
       "id": "WB-TIDEWORKS-001",
       "query": "How does Studio Drive show the load on a deck at Tideworks and let me switch from the Scout to its ferry?",
       "canonical": ["architecture/workbench-interoperability.md"],

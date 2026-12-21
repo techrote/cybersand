@@ -129,7 +129,7 @@ func _boat(action: Dictionary, line: Dictionary, selected: int, distinct: bool) 
 	attach.text = "Tow #%d" % selected if distinct else "Tow"
 	attach.disabled = not distinct or attached
 	release.disabled = not attached
-	state.text = "Propeller · awaiting step"
+	state.text = "Propeller · paused" if wb.host.paused else "Propeller · awaiting step"
 	if action.has_all(["wetness","force"]):
 		state.text = "Prop wet %.0f%% · thrust %.1f" % [100.0*float(action.wetness),Vector2(action.force).length()]
 	link.text = "Inspect another actor to tow."

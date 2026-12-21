@@ -14,6 +14,9 @@ var inspector := VBoxContainer.new()
 var library := Library.new()
 var packing := false
 var driving := false
+var designing := false
+var designer: Control
+
 var live := preload("res://scripts/workbench_load_console.gd").new()
 
 var kits := preload("res://scripts/workbench_scene_kits.gd").new()
@@ -161,6 +164,17 @@ func mount(frame: Control) -> void:
 	live.mount(self)
 	live.hide()
 
+func set_designer(on: bool) -> void:
+	if on: _tool("Inspect")
+	if designer == null:
+		designer = preload("res://scripts/workbench_course_designer.gd").new()
+		studio.left.add_child(designer)
+		designer.mount(self)
+	designing = on
+	designer.activate(on and active)
+	refresh()
+
+
 func set_driving(on: bool) -> void:
 	if on: _tool("Inspect")
 	driving = on
@@ -193,6 +207,8 @@ func activate(on: bool) -> void:
 	if active == on: return
 	active = on
 	if driving: live.enable(on)
+	if designing: designer.activate(on)
+
 
 	wb._cancel()
 	cancel()
@@ -206,6 +222,8 @@ func activate(on: bool) -> void:
 
 func installed(retained: bool) -> void:
 	if driving and active: live.enable(true)
+	if designer != null: designer.installed()
+
 
 	_last_list = ""
 	if not retained:
@@ -220,6 +238,8 @@ func installed(retained: bool) -> void:
 	cancel()
 
 func cancel() -> void:
+	if designing: designer.cancel()
+
 	stamp.cancel()
 	_cursor = Vector2.INF
 	_remove_id = 0
@@ -255,7 +275,7 @@ func _tool(mode: String) -> void:
 	refresh()
 
 func _duplicate() -> void:
-	if packing or driving: studio.set_scene_mode(true)
+	if packing or driving or designing: studio.set_scene_mode(true)
 	if _target <= 0 or _target != wb.selected_id(): return
 	_arm(str(wb.actor(wb.applied,_target).model),_target)
 
@@ -327,6 +347,8 @@ func _preview() -> void:
 	wb.actor_interaction.stamp_preview = stamp.preview(_cursor)
 
 func key_input(event: InputEvent) -> bool:
+	if active and designing and designer.key_input(event): return true
+
 	if not active or not event is InputEventKey or not event.pressed: return false
 	if event.ctrl_pressed or event.meta_pressed or event.alt_pressed: return false
 	if driving and event.keycode == KEY_ESCAPE and live.pick.button_pressed:
@@ -348,6 +370,8 @@ func world_input(event: InputEvent) -> bool:
 	if not active or not event is InputEventMouse: return false
 	if event is InputEventMouseButton and event.button_index not in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]: return false
 	if wb._pan: return false
+	if designing and designer.world_input(event): return true
+
 	if stamp.is_armed():
 		_cursor = wb.host.world_position_from_local_point(event.position,true)
 		if not _cursor.is_finite():
@@ -418,6 +442,8 @@ func refresh() -> void:
 	var busy: bool = wb.busy()
 	var paused: bool = wb.host.paused
 	if driving: live.refresh()
+	if designing: designer.refresh()
+
 
 	var armed: bool = stamp.is_armed()
 	if not armed and _stamp_tools.visible: cancel()

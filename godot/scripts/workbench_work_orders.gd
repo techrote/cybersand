@@ -1,0 +1,182 @@
+extends RefCounted
+
+# Course-local evidence. The route supplies authenticated root positions
+# and resets on stage, driver or World changes. Never inherit a load path's
+# pre-stage history, even when the same two actors stay together.
+const TrackedRig = preload("res://scripts/pixeltanks/workbench_tracked_rig.gd")
+const BOARD_STEPS := 10
+const MAX_SLIDE := 1.0
+const WINDOW := 90
+const MAX_GAP := 3
+const CARRY_STEPS := 24
+const CARRY_COVERAGE := 0.85
+const CARRY_DISTANCE := 8.0
+const TOW_DISTANCE := 6.0
+const LIFT_HEIGHT := 5.0
+
+var _last := -1
+var _bearing: Array[Dictionary] = []
+var _tow := {}
+var _pin := 0
+var _hook_step := -1
+var _hook_y := 0.0
+
+
+func reset() -> void:
+	_last = -1
+	_bearing.clear()
+	_tow.clear()
+	_pin = 0
+
+
+func sample(wb: Control, row: Dictionary, id: int, step: int, pos: Vector2,
+		peer: Vector2, area: Rect2) -> Dictionary:
+	var session: Node = wb.host.physical_actor_session
+	var target := int(row.target)
+	if not is_instance_valid(session) or session.tick != step or step <= 0 \
+			or session._manipulated_actor >= 0 or not wb.actor_interaction.placement.is_empty() \
+			or id <= 0 or target <= 0 or id == target or not pos.is_finite() or not peer.is_finite():
+		reset()
+		return _wait("Resume with both actors free")
+	if step == _last: return _wait("Waiting for the next step")
+	if step != _last + 1: reset()
+	_last = step
+	var inside := area.has_point(pos) and area.has_point(peer)
+	match row.action:
+		"board", "carry":
+			var paths: Dictionary = session.workbench_load_paths()
+			if not paths.enabled or paths.epoch != session.epoch or paths.tick != step or paths.step != step:
+				_bearing.clear()
+				return _wait("Waiting for support readings")
+			if row.action == "carry":
+				return _carry(_pair(paths, target, id), pos, peer, inside, target)
+			var slot: int = session.slot_for_instance(id)
+			if slot < 0:
+				reset()
+				return _wait("Waiting for the pilot")
+			var pilot: Node = session._rigs[slot]
+			var latched: bool = not pilot is TrackedRig or pilot._vehicle.brake_latched
+			var receipt := _board(_pair(paths, id, target), pos, peer, inside, latched, target)
+			if pilot is TrackedRig: receipt["brake_latched"] = latched
+			return receipt
+		"tow":
+			return _pull(session, id, target, pos, peer, inside)
+		"lift":
+			var crane_slot: int = session.slot_for_instance(id)
+			var cargo_slot: int = session.slot_for_instance(target)
+			if crane_slot < 0 or cargo_slot < 0:
+				reset()
+				return _wait("Waiting for the crane and cargo")
+			var crane: Node = session._rigs[crane_slot]
+			var cargo: RigidBody2D = session._rigs[cargo_slot]._parts[0]
+			return _lift(crane, cargo, target, peer, area.has_point(peer))
+	return _wait("Unknown work order")
+
+
+static func _wait(hint: String) -> Dictionary:
+	return {"accepted":false, "hint":hint}
+
+
+static func _pair(paths: Dictionary, cargo: int, support: int) -> Dictionary:
+	for pair: Dictionary in paths.pairs:
+		if pair.cargo == cargo and pair.support == support and pair.step == paths.step and pair.upward > 0.0:
+			return pair
+	return {}
+
+
+func _board(pair: Dictionary, pos: Vector2, peer: Vector2, inside: bool,
+		latched: bool, target: int) -> Dictionary:
+	if pair.is_empty() or not inside or not latched:
+		_bearing.clear()
+		if pair.is_empty(): return _wait("Board #%d" % target)
+		if not inside: return _wait("Bring both actors into the zone")
+		return _wait("H to latch the brake")
+	if _bearing.size() == BOARD_STEPS: _bearing.pop_front()
+	_bearing.append({"offset":pos.x - peer.x})
+	var low := INF
+	var high := -INF
+	for sample_row: Dictionary in _bearing:
+		low = minf(low, sample_row.offset)
+		high = maxf(high, sample_row.offset)
+	var slide := high - low
+	var hint := "Hold steady · %d/%d" % [_bearing.size(), BOARD_STEPS]
+	if slide > MAX_SLIDE: hint = "Slow down · %.1f cells of slide" % slide
+	return {"accepted":_bearing.size() == BOARD_STEPS and slide <= MAX_SLIDE, "hint":hint,
+		"first_step":_last - _bearing.size() + 1, "bearing_steps":_bearing.size(),
+		"slide":slide, "upward":pair.upward,
+		"stations":pair.stations, "contacts":pair.contacts}
+
+
+static func _shared(dx: float, peer_dx: float) -> float:
+	return minf(absf(dx), absf(peer_dx)) if dx * peer_dx > 0.0 else 0.0
+
+
+func _carry(pair: Dictionary, pos: Vector2, peer: Vector2, inside: bool, target: int) -> Dictionary:
+	# Store only real bearing samples. Missing steps reduce coverage and
+	# cannot advance a checkpoint. The fourth consecutive miss breaks the trip.
+	if not _bearing.is_empty():
+		var missing := _last - int(_bearing.back().step) - int(not pair.is_empty())
+		if missing > MAX_GAP: _bearing.clear()
+	if pair.is_empty():
+		return _wait("Pick up #%d on deck" % target if _bearing.is_empty() else "Waiting for deck contact")
+	while not _bearing.is_empty() and _bearing.front().step <= _last - WINDOW:
+		_bearing.pop_front()
+	_bearing.append({"step":_last, "x":pos.x, "peer_x":peer.x})
+	var start := _bearing[0]
+	var ticks := _last - int(start.step) + 1
+	var coverage := float(_bearing.size()) / ticks
+	var dx := pos.x - float(start.x)
+	var peer_dx := peer.x - float(start.peer_x)
+	var travel := _shared(dx, peer_dx)
+	var steady := _bearing.size() >= CARRY_STEPS and coverage >= CARRY_COVERAGE
+	var hint := "Carry #%d · %.1f/8 cells" % [target, travel]
+	if _bearing.size() < CARRY_STEPS: hint = "Keep #%d aboard · %d/%d steps" % [target, _bearing.size(), CARRY_STEPS]
+	elif coverage < CARRY_COVERAGE: hint = "Deck contact · %.0f%% of 85%%" % (coverage * 100.0)
+	elif travel >= CARRY_DISTANCE and not inside: hint = "Bring both actors into the zone"
+	return {"accepted":inside and steady and travel >= CARRY_DISTANCE, "hint":hint,
+		"first_step":start.step, "window_steps":ticks, "bearing_steps":_bearing.size(),
+		"coverage":coverage, "dx":dx, "peer_dx":peer_dx, "travel":travel, "upward":pair.upward}
+
+
+func _pull(session: Node, id: int, target: int, pos: Vector2, peer: Vector2, inside: bool) -> Dictionary:
+	var line: Dictionary = session.pixelboat_tow_state(id)
+	# Tow forces run before integration. Only read the matching completed
+	# turn and the named root fitting, never a released part of that hull.
+	if line.get("state") != "attached" or line.target_instance != target or line.target_part != 0 \
+			or session._boat_towing.last_tick != _last - 1:
+		_tow.clear()
+		return _wait("Attach a tow line to #%d" % target)
+	var loaded: bool = line.load > 0.0 and Vector2(line.force).length_squared() > 0.000001
+	if _tow.is_empty():
+		if not loaded: return _wait("Z to take up slack")
+		_tow = {"step":_last, "x":pos.x, "peer_x":peer.x, "peak":0.0, "loaded":0}
+	# Slack between waves preserves the joined trip. Require real tension
+	# at both ends so neither passive drift nor a one-tick tug suffices.
+	if loaded:
+		_tow.loaded += 1
+		_tow.peak = maxf(_tow.peak, line.load)
+	var dx := pos.x - float(_tow.x)
+	var peer_dx := peer.x - float(_tow.peer_x)
+	var travel := _shared(dx, peer_dx)
+	var hint := "Tow #%d · %.1f/6 cells" % [target, travel]
+	if not loaded: hint = "Z to take up slack · %.1f/6 cells" % travel
+	elif travel >= TOW_DISTANCE and not inside: hint = "Bring both actors into the zone"
+	return {"accepted":inside and loaded and _tow.loaded >= 2 and travel >= TOW_DISTANCE,
+		"hint":hint, "first_step":_tow.step, "loaded_steps":_tow.loaded, "peak_load":_tow.peak,
+		"load":line.load, "dx":dx, "peer_dx":peer_dx, "travel":travel}
+
+
+func _lift(crane: Node, cargo: RigidBody2D, target: int, peer: Vector2, inside: bool) -> Dictionary:
+	var pin := 0
+	if crane is TrackedRig and is_instance_valid(crane._equipment):
+		pin = crane._equipment.grapple_pin_for(cargo)
+	if pin != _pin:
+		_pin = pin
+		_hook_y = peer.y
+		_hook_step = _last
+	if pin == 0: return _wait("M to hook #%d" % target)
+	var raised := _hook_y - peer.y
+	var hint := "K to lift #%d · %.1f/5 cells" % [target, maxf(0.0, raised)]
+	if raised >= LIFT_HEIGHT and not inside: hint = "Move #%d into the zone" % target
+	return {"accepted":inside and raised >= LIFT_HEIGHT, "hint":hint, "first_step":_hook_step,
+		"pin_id":pin, "target_rid":cargo.get_rid().get_id(), "raised":raised}
