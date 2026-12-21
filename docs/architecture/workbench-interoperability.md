@@ -368,7 +368,7 @@ thread per eligible mixed Structures World. Launch 01e for Lockflight with
 six native pool workers plus this thread. Compare 01d using the same Godot
 release template and six workers on the synchronous path. Leave VSync,
 Whole, four Rapier segments and blit unchanged. Timing and raw evidence are
-in `CyberSand-Assessments/Lockflight-Draw21`. This is local evaluation only.
+in `CyberSand-Assessments/Lockflight-Draw21b`. This is local evaluation only.
 
 The main owner advances live Rapier, authenticates all four segments and
 prepares flooding before lending both native objects to a single slot.
@@ -378,6 +378,11 @@ nor a stale lease can issue a second tick. Rendering can consume the last
 completed body geometry and poses during that loan. This can add one frame
 of latency. Poll after draw and before new admission. A late result defers
 new admission and counts the busy callback in Structures diagnostics.
+Collection can also queue a Course action. While it awaits deferred delivery,
+the worker path admits no further interval on the departing pilot's controls.
+The Lockflight regression checks exact receipt and stop ticks at all three
+automatic pauses. The initial worker build advanced one extra interval at
+each pause in both six-worker runs on 21 December (Lockflight-Draw21).
 There is no queue of speculative steps. Only collection on the same lease
 can commit the result and publish the response. Pause drains before input
 suspension and retirement returns the loan before releasing resources.

@@ -188,6 +188,10 @@ func _disarm() -> void:
 
 
 
+func action_pending() -> bool:
+	return not _queue.is_empty()
+
+
 func completed_step() -> void:
 	if progress >= _rows.size() or not _held.is_empty() or not _queue.is_empty(): return
 	if _key.is_empty() or _key != _owner(): return

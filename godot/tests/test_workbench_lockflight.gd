@@ -111,6 +111,7 @@ func _cross() -> bool:
 	if not host.paused: bench.toggle_pause()
 	if not check(controller.active(),"Sailing / "+controller.fault): return false
 	var ending := _take("docked")
+	_check_course_stop("docked")
 	await capture("east")
 	if not check(bench.route.progress==2,"Delivered both actors by water"): return false
 	if not await _depart(1,KEY_D,"crossing",3): return false
@@ -120,6 +121,13 @@ func _cross() -> bool:
 	return check(host.physical_actor_session==seat and world==host.simulation_worker._world and host.last_uploaded_world_generation==generation \
 		and roots==_rids() and bench.route.progress==4 and ending.total==initial.total,
 		"All four legs on original physical crew and World")
+
+func _check_course_stop(label: String) -> void:
+	if not controller.uses_worker(): return
+	check(host.paused and not bench.route.receipts.is_empty() and
+		bench.route.receipts.back().tick == host.physical_actor_session.tick,
+		"Stopped on the accepted Course interval / " + label)
+
 
 func _depart(id: int, button: Key, label: String, stage: int) -> bool:
 	if not check(bench.pilot_instance(id) and bench.toggle_pause(),"Take controls / "+label): return false
@@ -132,6 +140,7 @@ func _depart(id: int, button: Key, label: String, stage: int) -> bool:
 	if not host.paused: bench.toggle_pause()
 	if not check(controller.active(),"Pilot / "+controller.fault): return false
 	var row := _take(label)
+	_check_course_stop(label)
 	check(row.total==records.front().total and row.wood==records.front().wood-(0 if intact else 4),"Conservation through "+label)
 	if id==1: check(row.wet_area>0.0,"Tracks entered native Water")
 	if stage==4:

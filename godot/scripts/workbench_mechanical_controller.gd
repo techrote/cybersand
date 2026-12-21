@@ -378,6 +378,10 @@ func physics_tick() -> void:
 			worker_late += 1
 			throttled_callbacks += 1
 			return
+	# Collection can enqueue a deferred Course pause or pilot handoff.
+	# Do not admit another interval on the departing pilot's controls.
+	if uses_worker() and is_instance_valid(bench.route) and bench.route.action_pending():
+		return
 	var single: bool = host.paused and bench.step_requested
 	if host.paused and not single:
 		if _actors != null: _actors.set_suspended(true)
