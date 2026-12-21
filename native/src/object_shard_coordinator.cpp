@@ -4766,13 +4766,27 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     if (attached_) {
         shard_occupancy_.clear();
         std::uint64_t overlaps=0;
+        // Both domains are strictly row-major here. Keep the first possible
+        // match for the next pixel instead of restarting the same tree search.
+        // Seek over unbounded gaps (e.g. a tiny shard beyond a large vehicle).
+        const auto immutable = effective_immutable_occupancy();
+        auto cursor = immutable.begin();
         for (const auto at:proposed_indices_) {
             const auto x=wb.x+static_cast<std::int64_t>(at%wb.width);
             const auto y=wb.y+static_cast<std::int64_t>(at/wb.width);
             // Both disjoint rigid surfaces can conservatively cover one cell.
             // The derived collision union stays occupied; GCR receives that
             // cell's contact ID. This never changes either material inventory.
-            if (immutable_occupied(x,y)) {++overlaps;continue;}
+            if (cursor != immutable.end() && std::pair{cursor->y,cursor->x} < std::pair{y,x}) {
+                ++cursor;
+                if (cursor != immutable.end() && std::pair{cursor->y,cursor->x} < std::pair{y,x})
+                    cursor = std::lower_bound(cursor, immutable.end(), std::pair{y,x},
+                        [](const auto& cell, const auto& key) { return std::pair{cell.y,cell.x} < key; });
+            }
+            if (cursor != immutable.end() && cursor->x == x && cursor->y == y) {
+                ++overlaps;
+                continue;
+            }
             // A conservative body raster can share a contact cell with native
             // hard terrain. That terrain was deliberately retained above and
             // remains the material/source authority; a mutable Wall proxy must

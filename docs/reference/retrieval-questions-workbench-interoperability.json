@@ -9,11 +9,13 @@
       "canonical": ["architecture/workbench-interoperability.md"],
       "facts": [
         "Structures requires Whole.",
+        "Reusing a frozen terrain grid retains live collider readback.",
         "Launchers 01b and 01c request four and six native workers.",
         "A render staging pool change does not select a different simulation area."
       ],
       "sources": [
         "../godot/scripts/shared_workbench.gd::setup",
+        "../godot/scripts/object_shard_owned_session.gd::_install_material_terrain_inner",
         "../godot/scripts/workbench_simulation_scope.gd::_can_limit"
       ]
     },

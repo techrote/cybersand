@@ -162,10 +162,16 @@ func _material_hold(reason: String, detail: Dictionary = {}) -> Dictionary:
 		"requires_world_replacement":true,"consumed_delta":_consumed_delta}
 
 
-func _read_material_frame(full_evidence: bool = true) -> bool:
+var _installed_grid: Array = []
+
+
+func _read_material_frame(full_evidence: bool = true, frozen_grid: bool = false) -> bool:
 	# This private synchronization frame is never a public/presentation cache.
 	# material_snapshot() always asks native for fresh complete current carriers.
-	_material_frame = _native_world.object_shard_snapshot(false,full_evidence)
+	if frozen_grid and not full_evidence and _native_world.has_method("object_shard_sync_snapshot"):
+		_material_frame = _native_world.object_shard_sync_snapshot()
+	else:
+		_material_frame = _native_world.object_shard_snapshot(false,full_evidence)
 	return (_material_frame.get("ok",false) and int(_material_frame.get("session",0)) == _material_session
 		and int(_material_frame.get("world_incarnation",0)) == _material_incarnation)
 
@@ -179,7 +185,7 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 		return {"accepted":false,"reason":"material_boundary","fault":_material_fault}
 	var deferred: Dictionary = {}
 	for operation: int in range(maximum_operations):
-		if not _read_material_frame(false):
+		if not _read_material_frame(false,true):
 			return _material_hold("native_material_readback")
 		var reabsorption: Dictionary = _material_frame.get("reabsorption",{})
 		if reabsorption.get("present",false):
@@ -253,7 +259,7 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 				continue
 			if str(discovery.get("outcome","")) not in ["Busy","Capacity","Unsupported","UnknownBoundary"]:
 				return _material_hold("native_discovery",discovery)
-			if not _read_material_frame(false):
+			if not _read_material_frame(false,true):
 				return _material_hold("native_discovery_readback")
 			if not _material_frame.admission.get("census_complete",false):
 				continue
@@ -1398,6 +1404,20 @@ func _install_material_terrain(receipts: bool = true) -> Dictionary:
 func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 	var started: int = Time.get_ticks_usec()
 	var chunks: Array = _material_frame.get("terrain_chunks",[])
+	# Reuse only the completed immutable grid's structural preflight. A new
+	# snapshot can never certify live Rapier state. Read every shape back on
+	# the owner thread even on hits, and use normal installation for edits.
+	if not want_receipts and is_same(chunks,_installed_grid) and chunks.is_read_only() \
+			and _material_terrain.size() == chunks.size():
+		for chunk: Dictionary in chunks:
+			var installed: Dictionary = _material_terrain.get(int(chunk.id),{})
+			if installed.is_empty() or installed.revision != chunk.revision or installed.digest != chunk.digest:
+				return _material_hold("material_terrain_stale")
+			if not _material_shapes_match(installed.node.get_rid(),chunk.rectangles):
+				return _material_hold("material_terrain_current_readback")
+		_terrain_usec = Time.get_ticks_usec() - started
+		return {"accepted":true,"chunks":[]}
+	_installed_grid = []
 	if chunks.size() > MAX_TERRAIN_CHUNKS:
 		return _material_hold("material_terrain_capacity")
 	# The ordinary bridge applies this global ceiling before installing any
@@ -1461,6 +1481,8 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 			var retired: Dictionary = _material_terrain[old_id]
 			retired.node.free()
 			_material_terrain.erase(old_id)
+	if chunks.is_read_only():
+		_installed_grid = chunks
 	_terrain_usec = Time.get_ticks_usec() - started
 	return {"accepted":true,"chunks":receipts}
 
@@ -2121,6 +2143,7 @@ func _finish_material_retirement() -> void:
 		if is_instance_valid(record.node):
 			record.node.free()
 	_material_bodies.clear()
+	_installed_grid = []
 	_material_terrain.clear()
 	_material_frame.clear()
 	_material_host = null

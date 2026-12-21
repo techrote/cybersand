@@ -721,6 +721,24 @@ struct World::ParallelState {
 };
 
 struct World::TransientObstacleState {
+    // During a single clear or a single compose pass, adjacent x positions
+    // inside the same activity block repeat a subset of the first cell's
+    // wakes. Never cross the right face (it can wake another block), row or
+    // chunk. Both y faces, including corners, are covered by the first wake.
+    struct WakeRun {
+        std::int64_t x{}, y{};
+        std::uint64_t span{};
+        bool covers(std::int64_t cx, std::int64_t cy) const noexcept {
+            return cy == y && cx >= x &&
+                static_cast<std::uint64_t>(cx) - static_cast<std::uint64_t>(x) < span;
+        }
+        void remember(std::int64_t cx, std::int64_t cy, int local_x, int block, int size) noexcept {
+            x = cx;
+            y = cy;
+            span = static_cast<std::uint64_t>(std::min(block - local_x % block, size - local_x) - 1);
+        }
+    };
+    WakeRun compose_run;
     // Immutable lifetime token shared by moves of this World, never derived
     // from an address that may be recycled by a later World replacement.
     TransientObstacleState() noexcept {
@@ -3031,6 +3049,7 @@ World::TransientCompositionReceipt World::compose_transient_obstacles(
     state.composing = true;
     try {
         clear_transient_obstacles();
+        state.compose_run = {};
         for (const auto& cell : immutable_gcr)
             if (!set_transient_obstacle(cell.x, cell.y, cell.body_id)) {
                 state.composing = false;
@@ -3076,6 +3095,7 @@ void World::clear_transient_obstacles() {
     auto& state = *transient_obstacles_;
     state.composition_live = false;
     const auto width = state.region.width;
+    TransientObstacleState::WakeRun run;
     if (width > 0) {
         for (const auto index : state.occupied_indices) {
             if (index >= state.body_ids.size()) continue;
@@ -3087,7 +3107,19 @@ void World::clear_transient_obstacles() {
             }
             const auto local_x = static_cast<std::int64_t>(index % static_cast<std::size_t>(width));
             const auto local_y = static_cast<std::int64_t>(index / static_cast<std::size_t>(width));
+            // IDs and per-column coverage were still cleared for every cell.
+            if (run.covers(state.region.x + local_x, state.region.y + local_y)) {
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+                invalidate_botanical_noops(state.region.x + local_x, state.region.y + local_y,
+                                           state.region.x + local_x, state.region.y + local_y);
+#endif
+                continue;
+            }
             const auto at = address(state.region.x + local_x, state.region.y + local_y);
+            // Pressure invalidations and discovery witnesses are per cell.
+            if (!pressure_ && !settled_discovery_)
+                run.remember(state.region.x + local_x, state.region.y + local_y,
+                             at.local_x, config_.activity_block_size, config_.chunk_size);
             invalidate_pressure_input(at.chunk, at.local_x, at.local_y, at.local_x, at.local_y, true);
             // A mask change has no material write to wake its own block.
             if (auto* masked = find_chunk(at.chunk); masked != nullptr) wake_wave_chunk(*masked);
@@ -3148,7 +3180,16 @@ bool World::set_transient_obstacle(std::int64_t x, std::int64_t y,
     if (slot != 0U) return false;
     slot = body_id;
     state.body_high_water = std::max(state.body_high_water, body_id);
+    if (state.composing && state.compose_run.covers(x, y)) {
+        state.occupied_indices.push_back(index);
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        invalidate_botanical_noops(x, y, x, y);
+#endif
+        return true;
+    }
     const auto at = address(x, y);
+    if (state.composing && !pressure_ && !settled_discovery_)
+        state.compose_run.remember(x, y, at.local_x, config_.activity_block_size, config_.chunk_size);
     invalidate_pressure_input(at.chunk, at.local_x, at.local_y, at.local_x, at.local_y, true);
     state.occupied_indices.push_back(index);
     if (auto* masked = find_chunk(at.chunk); masked != nullptr) wake_wave_chunk(*masked);

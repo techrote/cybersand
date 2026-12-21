@@ -62,6 +62,10 @@ func projection(value: Dictionary, label: String, forced_full: bool = false) -> 
 	for shard: Dictionary in full.shards:
 		for field: String in SYNC_CARRIERS:
 			check(shard.has(field), label + ": public full carrier " + field)
+	if value.world.has_method("object_shard_sync_snapshot"):
+		var sync: Dictionary = value.world.object_shard_sync_snapshot()
+		check(stable_fields(sync) == stable_fields(expected), label + ": frozen read agrees with detached evidence")
+		check(sync.terrain_chunks.is_read_only() != forced_full, label + ": custody requests detached terrain")
 	var returned: Dictionary = plain(actual)
 	var before: Dictionary = plain(stable_fields(full))
 	# Existing native adapter foreign-thread refusal contract; the worker only
@@ -169,7 +173,42 @@ func interrupted_transfer() -> void:
 	close(value)
 
 
+func terrain_reuse() -> void:
+	var value: Dictionary = fixture(0,1,0.0)
+	if not value.valid or not value.world.has_method("object_shard_sync_snapshot"):
+		close(value)
+		return
+	var owner: RefCounted = value.owner
+	var old: Array = value.world.object_shard_sync_snapshot().terrain_chunks
+	var original: Array = old.duplicate(true)
+	check(old.is_read_only() and old[0].is_read_only(), "private grid and rows are frozen")
+	check(is_same(old,value.world.object_shard_sync_snapshot().terrain_chunks), "unchanged native grid reused")
+	var independent: Array = value.world.object_shard_snapshot(false,false).terrain_chunks
+	independent[0].revision = -1
+	independent.clear()
+	check(old == original, "private grid isolated from caller mutation")
+	check(value.world.object_shard_edit_cell(Vector2i(20,220),0,0,0,0).get("ok",false), "edit real terrain")
+	check(owner.synchronize_population(false).get("accepted",false), "install revised grid")
+	var fresh: Array = owner._material_frame.terrain_chunks
+	check(not is_same(old,fresh) and old == original and old != fresh, "previous view survives terrain edit")
+	check(fresh == value.world.object_shard_snapshot(false,false).terrain_chunks, "revised grid agrees with public terrain")
+	check(owner.synchronize_population(false).get("accepted",false) and is_same(fresh,owner._installed_grid), "reuse installed grid")
+	for row: Dictionary in fresh:
+		if row.rectangles.is_empty(): continue
+		var rid: RID = owner._material_terrain[int(row.id)].node.get_rid()
+		var pose := PhysicsServer2D.body_get_shape_transform(rid,0)
+		pose.origin.x += 1.0
+		PhysicsServer2D.body_set_shape_transform(rid,0,pose)
+		break
+	var tick: int = value.world.get_tick_index()
+	var held: Dictionary = owner.synchronize_population(false)
+	check(held.get("reason","") == "material_terrain_current_readback" and value.world.get_tick_index() == tick,
+		"live shape drift holds even on a frozen grid hit")
+	close(value)
+
+
 func run() -> void:
+	terrain_reuse()
 	stable_population(0,false)
 	stable_population(2,false)
 	stable_population(16,true)

@@ -346,6 +346,29 @@ keeps its own settings. The last course action refreshes the stage button,
 Desk and inspector in the same turn. Meridian can wrap both directions and
 survey text with Studio rails visible.
 
+The Structures pacing candidate keeps all four Rapier segments. Its owner
+calls `object_shard_sync_snapshot` for population synchronization. The
+private frozen grid can be reused only for the same session and incarnation
+with identical ordered receipts, origins and rectangles. Replacing the grid
+leaves held views intact. A completed installation reuses the grid preflight
+but reads back every live collider again. Full evidence and pending transfers
+still get separate editable copies. Older extensions take the detached path.
+
+During native composition the coordinator advances through sorted actor cells
+in the same order as the shard mask. Within a single mask operation a repeated
+interior wake on the same block row is redundant. Preserve right-edge and
+chunk wakes, individual IDs, column bounds and botanical invalidations.
+Pressure and discovery still receive every cell. The existing worker pool
+handles the cellular tick. Ownership, live physics and publication stay on
+the synchronous lease. No additional jobs outlive its boundary.
+
+Exercise `test_object_shard_m5_sync_snapshot.gd` for edit and live collider
+invalidation. Run `make cumulative-mechanical-test` for moving masks,
+including the literal per-cell comparison across activity boundaries.
+The local Windows comparison and identities live in
+`CyberSand-Assessments/Structures-Pace21`. Production runtime publication
+remains separate.
+
 Compare **Whole** before choosing a smaller area. Structures requires Whole.
 Buffered tiles affect which materials can advance. They do not change the
 size of the render texture. Meridian's basin option keeps Signal Reach live

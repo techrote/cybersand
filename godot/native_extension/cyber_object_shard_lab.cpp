@@ -818,7 +818,57 @@ Dictionary CyberObjectShardLab::cancel(std::int64_t transaction) {
     catch (const std::exception& error) { return fail(error.what()); }
 }
 
+Array CyberObjectShardLab::export_terrain(std::span<const os::TerrainChunk> chunks,
+        std::uint64_t session, std::uint64_t incarnation) {
+    // Only the conversion to Variants is reusable. Compare the actual ordered
+    // rectangles too, even for a matching digest. Never retain a coordinator span.
+    const bool same_grid = terrain_session_ == session && terrain_incarnation_ == incarnation &&
+        terrain_values_.size() == chunks.size();
+    if (same_grid && std::equal(chunks.begin(), chunks.end(), terrain_values_.begin(),
+            [](const auto& a, const auto& b) {
+                return a.identity == b.identity && a.x == b.x && a.y == b.y && a.rectangles == b.rectangles;
+            })) return terrain_export_;
+
+    // A held synchronization view must survive later edits and replacement.
+    Array next;
+    next.resize(static_cast<int64_t>(chunks.size()));
+    terrain_values_.resize(chunks.size());
+    for (std::size_t i = 0; i < chunks.size(); ++i) {
+        const auto& chunk = chunks[i];
+        auto& old = terrain_values_[i];
+        if (same_grid && old.identity == chunk.identity && old.x == chunk.x && old.y == chunk.y &&
+                old.rectangles == chunk.rectangles) {
+            next[static_cast<int64_t>(i)] = static_cast<const Array&>(terrain_export_)[static_cast<int64_t>(i)];
+            continue;
+        }
+        Dictionary row = terrain_identity(chunk.identity);
+        row["session"] = static_cast<std::int64_t>(session);
+        PackedInt32Array rectangles;
+        rectangles.resize(static_cast<int64_t>(4 * chunk.rectangles.size()));
+        auto* dst = rectangles.ptrw();
+        for (const auto& rect : chunk.rectangles) {
+            *dst++ = static_cast<std::int32_t>(chunk.x + rect.x);
+            *dst++ = static_cast<std::int32_t>(chunk.y + rect.y);
+            *dst++ = rect.width;
+            *dst++ = rect.height;
+        }
+        row["rectangles"] = rectangles;
+        row.make_read_only();
+        next[static_cast<int64_t>(i)] = row;
+        old = chunk;
+    }
+    terrain_session_ = session;
+    terrain_incarnation_ = incarnation;
+    next.make_read_only();
+    terrain_export_ = next;
+    return terrain_export_;
+}
+
 Dictionary CyberObjectShardLab::snapshot(bool include_world, bool full_evidence) {
+    return snapshot_impl(include_world, full_evidence, false);
+}
+
+Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evidence, bool shared_grid) {
     if (!owned()) return refusal("Fenced");
     try {
         const auto& source = coordinator_->snapshot(include_world);
@@ -862,20 +912,10 @@ Dictionary CyberObjectShardLab::snapshot(bool include_world, bool full_evidence)
                 world_counts.push_back(static_cast<std::int64_t>(count));
             output["world_material_counts"]=world_counts;
         }
-        Array chunks;
-        for (const auto& chunk : source.terrain_chunks) {
-            Dictionary row = terrain_identity(chunk.identity);
-            row["session"] = static_cast<std::int64_t>(source.session);
-            PackedInt32Array rectangles;
-            for (const auto& rect : chunk.rectangles) {
-                rectangles.push_back(static_cast<std::int32_t>(chunk.x + rect.x));
-                rectangles.push_back(static_cast<std::int32_t>(chunk.y + rect.y));
-                rectangles.push_back(rect.width); rectangles.push_back(rect.height);
-            }
-            row["rectangles"] = rectangles;
-            chunks.push_back(row);
-        }
-        output["terrain_chunks"] = chunks;
+        const Array grid = export_terrain(source.terrain_chunks, source.session, source.world_incarnation);
+        // Public evidence, including every pending custody barrier, remains
+        // independently editable. Only the private sync uses frozen containers.
+        output["terrain_chunks"] = shared_grid && !full_evidence ? grid : grid.duplicate(true);
         Dictionary promotion;
         promotion["present"] = source.promotion.present;
         if (source.promotion.present) {

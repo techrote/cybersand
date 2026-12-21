@@ -7,6 +7,7 @@
 #include <godot_cpp/variant/vector2i.hpp>
 #include <memory>
 #include <thread>
+#include <vector>
 
 namespace godot {
 
@@ -54,6 +55,13 @@ private:
     bool failed_{};
     String failure_;
     Dictionary reabsorption_receipt_;
+    // One session-local export, detached from the native terrain and callers.
+    std::vector<cybersand::object_shard::TerrainChunk> terrain_values_;
+    std::uint64_t terrain_session_{}, terrain_incarnation_{};
+    Array terrain_export_;
+    [[nodiscard]] Dictionary snapshot_impl(bool include_world, bool full_evidence, bool shared_grid);
+    [[nodiscard]] Array export_terrain(std::span<const cybersand::object_shard::TerrainChunk> chunks,
+        std::uint64_t session, std::uint64_t incarnation);
     struct CarrierCache {
         cybersand::object_shard::Handle handle{};
         std::uint64_t material_revision{};
