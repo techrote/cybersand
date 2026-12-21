@@ -58,6 +58,8 @@ func drive() -> bool:
 
 
 func trial() -> bool:
+	var command := preload("res://scripts/workbench_test_play.gd")._process_args("play.log")
+	if not check(command.has("--path")==OS.has_feature("editor") and command[-1]=="play.log","Project arguments match the executable"): return false
 	var before: Dictionary = ui.applied.duplicate(true)
 	var owner := identity()
 	var guest: Node = ui.test_play

@@ -642,6 +642,14 @@ Progress never migrates into the editor. Pressing Play in the editor
 continues that original World. The handback has its own setup digest
 and does not replace a full gameplay save.
 
+Local Windows follow-up, 21 December 2026. Both Test play processes
+use the executable that opened the editor. Only the editor binary accepts
+the project directory override. The release template finds its adjacent
+project. The original packaged test exited before creating the guest
+while tests under the editor binary passed. Check the actual release
+button as well as the script. The isolated guest must draw the installed
+World and the editor must resume at the same tick and pilot after return.
+
 Run the desktop runner groups playtest and harbour-pace, plus pace and
 measure-shared. The save pair draws a custom Wisp delivery and reopens
 the same bytes in a different process. The four harbour arms repeat a

@@ -51,6 +51,16 @@ static func _project() -> String:
 	return ProjectSettings.globalize_path("res://").trim_suffix("/")
 
 
+static func _process_args(log_path: String) -> PackedStringArray:
+	# The source runner needs a project directory. The release template
+	# resolves its adjacent project and rejects path overrides before boot.
+	var args := PackedStringArray()
+	if OS.has_feature("editor"):
+		args.append_array(PackedStringArray(["--path",_project()]))
+	args.append_array(PackedStringArray(["--log-file",log_path]))
+	return args
+
+
 static func _folder(token: String) -> String:
 	return OS.get_user_data_dir().path_join(FOLDER).path_join(token)
 
@@ -106,7 +116,7 @@ static func _boot(key: String, parts: PackedStringArray) -> int:
 	for variable: String in ["CYBERSAND_PLAYABILITY_OWNER_RECEIPT","CYBERSAND_LAUNCH_READY_RECEIPT",
 			"CYBERSAND_LAUNCH_QUIT_AFTER_READY","MAT_AUDITION_LAUNCHER_RECEIPT"]:
 		OS.unset_environment(variable)
-	var args := PackedStringArray(["--path",_project(),"--log-file",root.path_join("play.log")])
+	var args := _process_args(root.path_join("play.log"))
 	if parts[3] == "verify": args.append("--headless")
 	else:
 		args.append_array(PackedStringArray(["--rendering-method","gl_compatibility","--rendering-driver","opengl3",
@@ -247,8 +257,8 @@ func _launch(index: int, ticks: int) -> bool:
 	_target = wb.applied[Setup.SURVEYS][index].duplicate(true) if index>=0 else {}
 	var failure := _stage(token)
 	if failure.is_empty():
-		var args := PackedStringArray(["--headless","--path",_project(),
-			"--log-file",_root.path_join("boot.log"),"--",BOOT+_identity])
+		var args := _process_args(_root.path_join("boot.log"))
+		args.append_array(PackedStringArray(["--headless","--",BOOT+_identity]))
 		if Panorama.admits(Setup.extent_of(wb.applied)): args.append("--panorama")
 		_pid = OS.create_process(OS.get_executable_path(),args)
 		if _pid <= 0: failure = "Test process could not start."
