@@ -34,7 +34,7 @@ static func furnish(data: Dictionary) -> void:
 	tasks[6].gate = []
 	tasks[7].hint = "Cut + run. Deliver 120 Dust. The moon has been waiting all night."
 	data[Setup.ROUTE_EVENTS] = [
-		_drive("The night post",1,[410,204,140,148],"GULL  /  Someone mailed the moon. Take #1, P to play, hold D into the mint box."),
+		_drive("The night post",1,[410,204,140,148],"GULL  /  Someone mailed the moon. P if paused, then hold D into the mint box."),
 		_drive("Toll evasion",1,[1050,226,75,112],"Take #1 again to see the viaduct. Erase the thin gold barrier with right-drag. P, then D."),
 		_job("A parcel for the sky",tasks[1],"Two parcels. Find the crescent. Erase its tiny amber plug, then Watch. Rust is a decoy."),
 		_job("Lick the stamp",tasks[3],"Wrong parcel size. We need the entire aqueduct to wet this stamp. Cut + run."),

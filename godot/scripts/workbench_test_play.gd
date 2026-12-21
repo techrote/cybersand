@@ -553,7 +553,8 @@ func _update_guest() -> void:
 		if not _probe and (not host._initial_workbench_world_drawn \
 				or host._initial_workbench_draw_generation != host.last_uploaded_world_generation): return
 		print("WORKBENCH_TEST_PLAY_STAGE installed ",host.last_uploaded_world_generation)
-		if not wb.workspace_layout.apply_preset("Play"):
+		var itinerary := not _linked.is_empty() and _survey<0 and not _probe
+		if not wb.workspace_layout.apply_preset("Studio" if itinerary else "Play"):
 			get_tree().quit(6)
 			return
 		var first := int(_stages[0].actor) if not _stages.is_empty() else 0
@@ -566,7 +567,9 @@ func _update_guest() -> void:
 		if _survey>=0:
 			if not wb.fieldwork.prepare_trial(_survey,_interval): get_tree().quit(6)
 		else:
-			if not _linked.is_empty() and not _probe:
+			if itinerary:
+				wb.workspace_layout.studio.show_tools(false)
+				wb.navigator.set_compact(true)
 				wb.route.radio.focus_job()
 			else:
 				wb.set_camera(2)
@@ -595,12 +598,14 @@ func _update_guest() -> void:
 	# before returning. Normal interactive guests stay open until closed.
 	if _probe and not _stages.is_empty() and not host.paused and is_instance_valid(host.physical_actor_session) \
 			and host.physical_actor_session.tick < 30: return
+	var back := _return_button
+	if wb.navigator.compact: back = wb.navigator._playtest
 	var ack := {"accepted":true,"tick":host.latest_snapshot.tick_index,"actors":wb.applied.actors.size(),
 		"edits":wb.applied.edits.size(),"layered":is_instance_valid(wb.strata) and wb.strata.has_document(),
 		"display":DisplayServer.get_name(),"frames":Engine.get_frames_drawn(),"drawn":host._initial_workbench_world_drawn,
 		"overview":wb._camera.selected == 2 and host.current_view_size == Setup.extent_of(wb.applied),
 		"collapsed":wb.workspace_layout.collapsed and wb.workspace_layout.preset == "Play",
-		"can_return":_return_button.is_visible_in_tree() and not _return_button.disabled,
+		"can_return":is_instance_valid(back) and back.is_visible_in_tree() and not back.disabled,
 		"isolated":true}
 	if not _publish(ACK,ack):
 		get_tree().quit(7)

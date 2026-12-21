@@ -574,7 +574,9 @@ where offered. Leave the strip at 180 ticks for this route. Measurements
 begin after the edit, so playing before Watch can spend the charge.
 The field tally includes optional experiments. Results on the radio
 shows the course splits. Use Ctrl+K → Radio to bring the strip back.
-Save before cutting, or use Test for a disposable copy. Even automated
+Save before cutting, or use Test for a disposable copy. A linked
+expedition test opens running in compact Studio. Use Return to go back.
+The original full toolbar included unrelated boat controls over Scout. Even automated
 gate cuts are ordinary PAINT edits to the start. Load an untouched start
 or open a fresh map to reseal gates. Reset progress alone leaves edits.
 
