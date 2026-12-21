@@ -90,7 +90,6 @@ func mount(bench: Control) -> void:
 	_build()
 	if "--desk" in OS.get_cmdline_user_args():
 		set_compact.call_deferred(true)
-		if "--paint-desk" in OS.get_cmdline_user_args(): goto.call_deferred("paint")
 	resized.connect(_resize)
 
 func _ambient_reason() -> String:

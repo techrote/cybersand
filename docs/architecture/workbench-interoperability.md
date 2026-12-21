@@ -551,6 +551,11 @@ restored the prior fixture. The shelf and layered start reopened in a
 second process. West delivered the vehicle and raised the load 5.01 cells.
 East carried Wisp 29.00 cells with observed bearing throughout 90 steps.
 These are scripted gameplay measurements for these two routes.
+A desktop check on db3fb835811e found that Compose reopened Scene over
+Patterns during initial installation. Manual placement and Undo worked.
+The launcher now consumes exactly one requested view after installation,
+with Patterns or Paint taking precedence over the general Scene option.
+
 
 
 

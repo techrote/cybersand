@@ -140,7 +140,6 @@ func installed(serial: int) -> void:
 			var port := Docks.WEST if _id=="copperlight" else Docks.EAST
 			wb.set_camera(0)
 			wb._set_view(Vector2(port.position),port.size)
-			if "--patterns" in OS.get_cmdline_user_args(): wb.open_patterns.call_deferred()
 
 		"tideworks","recovery","dispatch","airmail","lifeline":
 			const Tideworks = preload("res://scripts/workbench_tideworks.gd")

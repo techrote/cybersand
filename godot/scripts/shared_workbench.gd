@@ -150,6 +150,9 @@ var _processor_label := ""
 var workspace_layout: Node
 var scene_composer: RefCounted
 var _start_in_drive := "--drive" in OS.get_cmdline_user_args()
+var _start_in_patterns := "--patterns" in OS.get_cmdline_user_args()
+var _start_in_paint := "--paint-desk" in OS.get_cmdline_user_args()
+
 var _start_in_scene := "--compose" in OS.get_cmdline_user_args() or _start_in_drive
 
 var goal: Control
@@ -1898,9 +1901,17 @@ func installed(candidate: Dictionary) -> void:
 	frontier.installed(installed_request_serial,retained_cells)
 
 	yard.installed(installed_request_serial)
-	if _start_in_scene:
-		_start_in_scene = false
+	# Consume one initial view after the document has been installed. An
+	# explicit art destination takes precedence over the general Scene switch.
+	if _start_in_patterns:
+		open_patterns.call_deferred()
+	elif _start_in_paint:
+		navigator.goto.call_deferred("paint")
+	elif _start_in_scene:
 		workspace_layout.open_scene.call_deferred(_start_in_drive)
+	_start_in_scene = false
+	_start_in_paint = false
+	_start_in_patterns = false
 
 	route.installed()
 
