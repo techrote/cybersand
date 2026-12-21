@@ -13,10 +13,22 @@ func exercise() -> bool:
 	var id := "dispatch"
 	if "--airmail" in OS.get_cmdline_user_args(): id = "airmail"
 	if "--lifeline" in OS.get_cmdline_user_args(): id = "lifeline"
+	if "--copperlight" in OS.get_cmdline_user_args(): id = "copperlight"
+	if "--skyletter" in OS.get_cmdline_user_args(): id = "skyletter"
+
 	if not check(ui.yard.create(id),"Open shift · "+str(ui.message)) or not await until(paused_publication,"Ready"): return false
 	ui.workspace_layout.open_scene(true)
 	await process_frame
 	ui.route.show_progress()
+	if id in ["copperlight","skyletter"]:
+		ui.navigator.set_compact(true)
+		for frame: int in 8: await process_frame
+		if not check(ui.strata.enabled(),"Layered dispatch"): return false
+		await capture("copperlight")
+		if not ui.compare_play(): return false
+		await capture("play-only")
+		if not ui.compare_play(): return false
+
 	var owner := identity()
 	if id == "lifeline":
 		if not ui.select_instance(2) or not ui.toggle_pause() or not await advance("Settle vessels",48): return false
@@ -31,7 +43,7 @@ func exercise() -> bool:
 		if not towed: return false
 		var tow: Dictionary = ui.route.receipts[0].evidence
 		return check(identity()==owner and tow.loaded_steps>1 and tow.load>0 and tow.travel>=6 and host.paused,"Tow skiff under tension")
-	var air := id=="airmail"
+	var air := id in ["airmail","skyletter"]
 	if not ui.toggle_pause(): return false
 	if not air:
 		if not await advance("Settle",60): return false

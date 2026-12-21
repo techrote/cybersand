@@ -34,7 +34,7 @@ const SYSTEMS := [
 	["Water Lab","tools.water"],["Boating","tools.boats"],["Hull physics","tools.boat_physics"],
 	["Flight & Wind","tools.pixelflyers"],["Structures & Mechanics","tools.mechanics"],
 	["Simulation area","workspace.area"],["Engine Lab","tools.engine"],
-	["Make a map"],["Creative tools","tools.creative"],["Materials Lab","tools.materials"],
+	["Make a map"],["Patterns","studio.patterns"],["Copperlight","yard.copperlight"],["Creative tools","tools.creative"],["Materials Lab","tools.materials"],
 	["Strata Theatre","tools.strata"],["Architecture","tools.architecture"],["Generator","tools.generator"],
 	["Art batches","tools.art"],["Batch Lab","tools.batch"],["Reciprocal assembly","tools.assembly"]]
 var wb: Control
@@ -447,6 +447,10 @@ func _update() -> void:
 		var entry: Dictionary = Catalog.entry(nameplate) if not nameplate.is_empty() else {}
 		var who := str(entry.get("name",nameplate.capitalize()))
 		_read("brush",who if inspect>0 else "Choose actor",actor_note+"\n"+who+" · Open configuration",ICE)
+	elif is_instance_valid(wb.patterns) and wb.patterns.active():
+		var rail: Control = wb.patterns
+		var label: String = rail.proof.spec.get("title",rail.asset().get("title",""))
+		_read("brush",("Recipe" if rail.proof.spec.has("operations") else rail.style.capitalize())+" · "+label,label+" · decorative preview, no simulation changes",MINT)
 	else:
 		_read("brush",tool+"  ·  "+material,"Primary "+material+"  /  Secondary "+host.material_name(brush.procedural_options.secondary).capitalize()+"\nGo to Paint.",ICE)
 	if readouts.water.visible:

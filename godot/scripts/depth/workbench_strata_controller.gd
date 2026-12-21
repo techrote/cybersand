@@ -571,9 +571,22 @@ func _publish(id: String) -> bool:
 	return true
 
 
+func apply_material_proof(id: String, cells: PackedInt32Array, expected: Dictionary) -> bool:
+	if id != active_layer() or id not in NONPLAY or not wb.host.paused or not _edit_ready(id): return false
+	if not expected.get("before") is PackedInt32Array or expected.before.size()*3 != cells.size():
+		return _refuse("The pattern needs a complete before image.")
+	var error: String = _authoring_service()._fence_error(id,expected)
+	if not error.is_empty(): return _refuse(error)
+	return _commit_cells(id,cells,int(expected.generation),expected.before)
+
+
 func edit_cells(id: String, cells: PackedInt32Array) -> bool:
 	if not _edit_ready(id): return false
-	var receipt: Dictionary = layer_owner.paint_cells(id,cells,layer_owner.generation())
+	return _commit_cells(id,cells,layer_owner.generation(),PackedInt32Array())
+
+
+func _commit_cells(id: String, cells: PackedInt32Array, generation: int, before: PackedInt32Array) -> bool:
+	var receipt: Dictionary = layer_owner.paint_cells(id,cells,generation,before)
 	last_edit_receipt = receipt.duplicate(true)
 	if not receipt.get("ok",false): return _refuse(str(receipt.get("error",receipt.get("reason","Native paint refused."))))
 	last_edit_receipt["published"] = _publish(id)

@@ -4,6 +4,9 @@ extends Node
 # or auxiliary simulation state survive here.
 const Breach = preload("res://scripts/workbench_breach.gd")
 const Maps := {
+	"copperlight":["Copperlight · West","D to board, H to latch. W carries Scout east. Then take Atlas #5 at the freight dock. Try Patterns on the skyline."],
+	"skyletter":["Copperlight · Airmail","Settle Wisp on the platform, then W to make the delivery. Try hiding the scenery in Paint."],
+
 	"dispatch":["Dispatch · Night shift","Wait for the west ferry to settle. D to board, release D and latch H just before centre. When you take the helm, W to deliver Scout. Then take #5 for a crane lift."],
 	"airmail":["Dispatch · Air mail","Land Wisp on the east deck. Wait for the helm transfer, then motor east with W. Bring both actors inside the marker."],
 	"lifeline":["Dispatch · Lifeline","Take the tug and tow skiff #2. W to move both into the rescue zone. Z takes up slack."],
@@ -70,6 +73,8 @@ func create(id: String) -> bool:
 	var doc := {}
 	match id:
 		"dispatch","airmail","lifeline": doc = _dispatch(policy,id)
+		"copperlight","skyletter": doc = _dispatch(policy,"dispatch" if id=="copperlight" else "airmail")
+
 
 		"deck": doc = preload("res://scripts/workbench_air_deck.gd").build(policy)
 		"tideworks": doc = preload("res://scripts/workbench_tideworks.gd").build(policy)
@@ -92,7 +97,14 @@ func create(id: String) -> bool:
 				doc.actors.append(preload("res://scripts/workbench_setup.gd").instance("pixeltank_scout",4,Vector2(598,192)))
 				doc.next_id = 5
 		_: return wb.refuse("Unknown mixed yard.")
-	if doc.is_empty() or not wb.apply(doc,false,0,false,false,{},{},false): return false
+	if doc.is_empty(): return false
+	if id in ["copperlight","skyletter"]:
+		const Docks = preload("res://scripts/depth/workbench_copperlight.gd")
+		var builder := Docks.new()
+		var document := builder.make(Docks.SUN if id=="copperlight" else Docks.AFTER)
+		if document.is_empty(): return wb.refuse(builder.error)
+		if not wb.ensure_strata().load_document({"setup":doc,"document":document}): return false
+	elif not wb.apply(doc,false,0,false,false,{},{},false): return false
 	_pending = wb._pending_request_serial
 	wb._pending_pilot_id = int(doc.selected)
 
@@ -123,6 +135,13 @@ func installed(serial: int) -> void:
 	wb._name.text = "yard-"+_id+"-"+str(int(Time.get_unix_time_from_system()))
 	wb.message = Maps[_id][1]
 	match _id:
+		"copperlight","skyletter":
+			const Docks = preload("res://scripts/depth/workbench_copperlight.gd")
+			var port := Docks.WEST if _id=="copperlight" else Docks.EAST
+			wb.set_camera(0)
+			wb._set_view(Vector2(port.position),port.size)
+			if "--patterns" in OS.get_cmdline_user_args(): wb.open_patterns.call_deferred()
+
 		"tideworks","recovery","dispatch","airmail","lifeline":
 			const Tideworks = preload("res://scripts/workbench_tideworks.gd")
 			var dock := Tideworks.VIEW

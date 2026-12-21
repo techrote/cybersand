@@ -48,6 +48,8 @@ The local [Drive view and Tideworks harbour](../architecture/workbench-interoper
 The [Dispatch course editor](../architecture/workbench-interoperability.md#dispatch-and-the-on-map-course-editor) adds on-map stages and physically observed Board, Carry, Tow and Lift goals in the same candidate.
 [Runs and playtest return](../architecture/workbench-interoperability.md#runs-and-returning-a-playtest) provide optional play measurements, path comparisons and stage results in the editor.
 [Desk and Find](../architecture/workbench-interoperability.md#desk-and-find) offer compact navigation, contextual control search, favourites and saved layouts in the local Windows candidate.
+[Patterns and Copperlight](../architecture/workbench-interoperability.md#patterns-and-copperlight) integrate reusable material motifs, decorative recipe review and two layered vehicle courses in that same candidate.
+
 
 
 

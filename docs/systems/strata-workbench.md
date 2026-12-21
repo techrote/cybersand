@@ -150,6 +150,32 @@ brush gesture admits at most 1,024 sampled points and radius 0–24. Existing
 native protected-boundary and material-ID checks remain authoritative.
 
 ## History and material state
+### Patterns in Studio
+
+The local [Patterns rail](../architecture/workbench-interoperability.md#patterns-and-copperlight)
+uses the shared plane selection. A personal book contains up to 48 named
+material grids of up to 128×128 cells, with a 4 MiB interchange ceiling.
+Use the profile's book from one process at a time. The existing replacement
+transaction protects an individual save but does not provide a multi-writer
+lock. Grids are exact row-major material IDs. A palette thumbnail is a
+finder. Review uses the active shader on a temporary RG8 texture made
+from the accepted plane, with no modification to its accepted image,
+revision, histories or clocks. This preview represents material identity.
+It does not simulate dynamic state or guarantee an identical auxiliary channel.
+
+An offline recipe has one plane, up to 32 operations and at most 16 KiB
+of JSON. A manual placement or recipe admits 16,384 addressed samples in
+total. Empty and masked samples count against the limit. Later non-empty
+placements take precedence. The proposal is reduced to sorted, unique
+writes, with unchanged positions removed. Apply rechecks the current
+layer, owner, generation, permissions, revision and before IDs. The normal
+layer owner checks the document budget, commits one history entry and
+publishes a new native frame. A failed publication remains a committed
+edit with a stale view. The original recovery instructions still apply.
+No Play authority, simulation ticks or changes to the provider protocol
+are part of this path.
+
+
 
 Play Undo/Redo remains the existing manual/agent history with its normal native
 source fences and simulation invalidation. A layer selection or presentation

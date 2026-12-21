@@ -148,6 +148,8 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 	_operations.add_theme_constant_override("separation", 3)
 	left.add_child(_operations)
 	_mode = _title(_operations,"Paint")
+	_button(_operations,"Patterns…",_action.bind("studio.patterns")).tooltip_text = "Stamp, tile and draw ribbons on decorative layers"
+
 	for group: Array in GROUPS:
 		if group.front() != "Draw": _title(_operations,group.front())
 		var grid := _grid(_operations)
@@ -320,6 +322,8 @@ func activate(value: bool) -> void:
 	show_tools(value)
 
 func set_scene_mode(value: bool, kits: bool = false, driving: bool = false, design: bool = false) -> void:
+	if is_instance_valid(wb.patterns) and wb.patterns.opened: wb.patterns.close()
+
 	if value and composer == null:
 		composer = preload("res://scripts/workbench_scene_composer.gd").new()
 		composer.mount(self)
@@ -353,6 +357,8 @@ func set_scene_mode(value: bool, kits: bool = false, driving: bool = false, desi
 
 
 func show_tools(value: bool) -> void:
+	if not value and is_instance_valid(wb.patterns) and wb.patterns.opened: wb.patterns.close()
+
 	if not is_instance_valid(frame): return
 	_release_focus()
 	visible = value
@@ -399,7 +405,11 @@ func _sync_tabs() -> void:
 	palette_tab.set_pressed_no_signal(_palette_first)
 	tools_tab.text = ("Course" if composer.designing else "Drive" if composer.driving else "Kits" if composer.packing else "Library") if scene_mode else "Tools"
 	palette_tab.text = "Cast" if scene_mode else "Palette"
-	_operations.visible = not scene_mode and (not _single or not _palette_first)
+	var arranging: bool = is_instance_valid(wb.patterns) and wb.patterns.opened
+	if is_instance_valid(wb.patterns):
+		wb.patterns.visible = arranging and not scene_mode and (not _single or not _palette_first)
+		if arranging: tools_tab.text = "Patterns"
+	_operations.visible = not arranging and not scene_mode and (not _single or not _palette_first)
 	dock.visible = not scene_mode and (not _single or _palette_first)
 	if composer != null:
 		var show_left := scene_mode and (not _single or not _palette_first)
@@ -531,6 +541,10 @@ func _choose(index: int) -> void:
 func _layer(id: String, key: String) -> void:
 	if wb.modal_input_blocked() or wb._camera_gesture_active(): return
 	if not is_instance_valid(wb.strata): return
+	if is_instance_valid(wb.patterns) and wb.patterns.opened:
+		if key == "active" and id == "play": wb.patterns.close()
+		else: wb.patterns.cancel()
+
 	for plane: Dictionary in wb.strata.tool_layers():
 		if plane.id != id: continue
 		if key == "active": wb.strata.select_layer(id)

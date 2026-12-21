@@ -43,7 +43,7 @@ class Interoperability(unittest.TestCase):
             raise subprocess.TimeoutExpired(command, timeout)
         marker = runner.CASES[folder.name].marker
         report = {"checks": 12, "failures": [], "native": "test-native", "revision": "trial-build"}
-        if folder.name in ("mixed-document", "mixed-reopen"):
+        if folder.name in ("patterns", "patterns-reopen", "mixed-document", "mixed-reopen"):
             report["receipts"] = [{"operation": "reopen" if "--reopen" in command else "author",
                                    "pid": len(self.calls)}, {"phase": "saved", "sha256": "a" * 64}]
         if marker == runner.AVIARY:
@@ -228,10 +228,10 @@ class Interoperability(unittest.TestCase):
         self.assertEqual(["--", "--visible-return-test"], self.calls[0][0][-2:])
 
     def test_authoring_and_aviary_reopen(self):
-        expected = ["layer-stamp", "art-inspector", "test-play", "transparent-paste", "material-study", "aviary", "aviary-reopen"]
+        expected = ["layer-stamp", "art-inspector", "test-play", "transparent-paste", "material-study", "copperlight", "skyletter", "patterns", "patterns-reopen", "aviary", "aviary-reopen"]
         self.assertEqual(expected, runner.select(["phase10", "authoring"]))
         self.assertEqual(expected[-2:], runner.select(["aviary-reopen"]))
-        self.fixture("layer_stamp", "art_inspector", "test_play", "material_study", "aviary")
+        self.fixture("layer_stamp", "art_inspector", "test_play", "material_study", "dispatch", "patterns", "aviary")
         (self.project / "tests" / "test_paint_transparent_paste.gd").touch()
         with patch.dict(runner.os.environ, PAINT_REOPEN="1", PAINT_CAPTURE_DIR="other-run"):
             code, rows = self.invoke("--cases", "authoring")

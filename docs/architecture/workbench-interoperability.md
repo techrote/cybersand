@@ -506,6 +506,53 @@ inspector permanent screen space. Access to the original full controls must
 survive collapsed, narrow and scaled layouts.
 
 ## 10. Cohesive map authoring
+### Patterns and Copperlight
+
+**Current Windows candidate · 21 December 2026.** On a paused supported
+map choose Studio → Paint → Patterns. This enables the layer stack if
+needed and selects Scripted when starting on Play. Choose a static plane.
+Stamp uses the top left corner. Tile repeats on a global grid. Local starts
+the pattern at the selection. Ribbon uses a directed centreline. An arrow
+nudges a manual preview one cell, Shift eight. Rotate or mirror it, choose
+Infill to skip occupied samples or use Remap materials with A and B. Sample
+captures a rectangle of up to 128 by 128 native material IDs. Name and Keep
+it for reuse. Empty always preserves the underlying material.
+
+Protect adds an edit-session rectangle for this tool on one plane. It
+survives closing the rail on the same document. Up to 32 such rectangles
+constrain manual motifs and batch proposals. This is not a general lock
+or a saved property. Use Layers for the plane's own lock. Exchange handles
+pattern data. Recipe accepts proposed placements. Neither calls a provider.
+Use Example or Copy brief to get started. Review on canvas shows the
+combined proposal. The operation arrows select the highlighted bounds.
+Original and Preview compare at the same camera. Apply commits one reviewed edit.
+Undo belongs to that plane. Stop or Esc discards the preview. Apply or cancel
+before Save start or Test play. The editor never flattens a layered start
+as a side effect. [STRATA](../systems/strata-workbench.md#patterns-in-studio)
+defines the exact review and storage contract. The ordinary Play art inspector
+and its native batch ledger remain separate.
+
+**Copperlight** is a pair of layered variants of Night Shift and Air Mail
+on the same 1024×512 Tideworks geometry. Its hanging terminals and cable
+network reuse the same material motifs as the personal shelf. The ringed
+sky, silhouettes and hanging freight are scenery. Deck, water and crane
+still operate on Play. Edit scenery, try Play only and run the route from
+the same view. Use `--mixed-yard=copperlight` or `--mixed-yard=skyletter`
+with `--pilot-by-instance --compose --drive --desk`. To enter the artist's
+view use `--patterns` in place of `--drive`. The seed pins are 52107 and
+52243. The [ACAC suspended-city study](https://github.com/techrote/ACAC/blob/2b6a3221f7fd57f68e8f7c577a5e2939c603c2ad/research/trials/GEN-suspended-city-asset-application.md)
+informed continuous trim, safe connectors and review in the real material
+renderer. The maps and shelf artwork here were created for this Workbench.
+
+Use `--cases phase10 --graphical` with the serial runner. In Windows
+development runs on the private Phase 3 native library the reviewed cable
+and beacons changed 1,059 IDs with 88 masked samples. A single Undo
+restored the prior fixture. The shelf and layered start reopened in a
+second process. West delivered the vehicle and raised the load 5.01 cells.
+East carried Wisp 29.00 cells with observed bearing throughout 90 steps.
+These are scripted gameplay measurements for these two routes.
+
+
 
 **Approved direction.** Workbench is both the map editor and the place to play.
 Start with a generated district or a blank canvas. Paint materials, build

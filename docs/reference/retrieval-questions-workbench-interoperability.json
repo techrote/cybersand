@@ -4,6 +4,16 @@
   "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
   "questions": [
     {
+      "id": "WB-PATTERNS-001",
+      "query": "How do I use the Patterns rail to decorate Copperlight or review a local art recipe at the same camera?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Tile repeats on a global grid.",
+        "Original and Preview compare at the same camera.",
+        "Apply commits one reviewed edit."
+      ]
+    },
+    {
       "id": "WB-DESK-001",
       "query": "How do I restore the full Workbench toolbar, look up the selected pilot's controls or save a compact Desk layout?",
       "canonical": ["architecture/workbench-interoperability.md"],

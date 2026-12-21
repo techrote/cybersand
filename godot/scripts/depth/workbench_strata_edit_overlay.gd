@@ -25,7 +25,7 @@ func _region(rect: Rect2i, colour: Color, filled: bool = false) -> void:
 	var start: Vector2 = controller.presenter.layer_to_screen(Vector2(rect.position),id)
 	var end: Vector2 = controller.presenter.layer_to_screen(Vector2(rect.end),id)
 	var area := Rect2(start,end-start).intersection(controller.wb.host.view_content_rect())
-	if area.has_area(): draw_rect(area,colour,filled,1.5)
+	if area.has_area(): draw_rect(area,colour,filled,-1.0 if filled else 1.5)
 
 
 # Rasterize only when the copied stamp or its options change. An edge
@@ -64,6 +64,11 @@ func _preview(tool: String, point: Vector2i) -> void:
 func _draw() -> void:
 	if controller == null or not controller.enabled() or controller.active_layer() == "play": return
 	if not controller.presenter.effective_visible(controller.active_layer()): return
+	var art: Control = controller.wb.patterns
+	if is_instance_valid(art) and art.active():
+		art.draw_marks(self,controller)
+		return
+
 	if controller.selection.has_area(): _region(controller.selection,Color(1.0,0.78,0.28,0.9))
 	var gesture: Dictionary = controller.gesture()
 	var cursor: Vector2i = controller.cursor

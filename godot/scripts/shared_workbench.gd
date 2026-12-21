@@ -158,6 +158,8 @@ var frontier: Node
 var test_play: Node
 var run_desk: Control
 var navigator: Control
+var patterns: Control
+
 var layouts: Node
 
 
@@ -584,6 +586,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	layouts.mount(self)
 	navigator = preload("res://scripts/workbench_navigator.gd").new()
 	navigator.mount(self)
+	actions.register_action("studio.patterns","Patterns · stamp, tile, ribbon","Make reusable material motifs and review batches on a decorative plane.",open_patterns)
+
 
 
 	actions.register_action("aviary.open","Brass Heron Aviary","Replace the paused map with an editable four-layer Acrobat crossing.",Aviary.open.bind(self))
@@ -629,6 +633,17 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		apply.call_deferred(recovery,false,0,false,false,
 			recovery_sources.get("generated_packet",{}),recovery_sources.get("material_baseline",{}),false,
 			{},{},false,{},{},bool(recovery_sources.get("restore_accepted_water",false)))
+
+
+func open_patterns() -> bool:
+	if not host.paused or busy() or applied.is_empty(): return refuse("Pause on a ready map to arrange material patterns.")
+	if not navigator.goto("paint"): return false
+	var studio: Control = workspace_layout.studio
+	if not is_instance_valid(patterns):
+		patterns = preload("res://scripts/depth/workbench_patterns.gd").new()
+		studio.left.add_child(patterns)
+		patterns.mount(studio,self)
+	return patterns.open()
 
 
 func _ensure_art_batches() -> Window:
@@ -2263,6 +2278,9 @@ func apply_liquids() -> bool:
 	return true
 
 func _save_block_reason() -> String:
+	if is_instance_valid(patterns) and patterns.opened and not patterns.proof.plane.is_empty():
+		return "Apply or cancel the pattern preview first. Only applied cells are part of a start."
+
 	if is_instance_valid(frontier) and frontier.raw:
 		return "Finish Ridgeline, then Flatten to retain the visited material plane before saving."
 
@@ -2457,6 +2475,8 @@ func cancel_stroke() -> void:
 	_stream.set_pressed_no_signal(false)
 
 func toggle_pause() -> bool:
+	if is_instance_valid(patterns) and patterns.opened: patterns.close()
+
 	if not adoption_hold.is_empty(): return refuse(adoption_hold)
 	if _mechanical_owner_retired(): return refuse("Structures has retired this native World. Restore start before continuing.")
 	if not _mechanical_can_advance(): return false
@@ -2475,6 +2495,8 @@ func toggle_pause() -> bool:
 	return true
 
 func step_once() -> bool:
+	if is_instance_valid(patterns) and patterns.opened: patterns.close()
+
 	if not _editable(): return false
 	if not _mechanical_can_advance(): return false
 	if not host._workbench_frame_error.is_empty(): return refuse(host._workbench_frame_error)
@@ -2792,6 +2814,9 @@ func _input(event: InputEvent) -> void:
 	if modal_input_blocked():
 		_pan = false
 		return
+	if is_instance_valid(patterns) and patterns.active() and patterns.key_input(event):
+		get_viewport().set_input_as_handled()
+		return
 	if scene_composer != null and scene_composer.key_input(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -2910,6 +2935,8 @@ func _world_input(event: InputEvent) -> void:
 	if reciprocal_panel != null and reciprocal_panel.busy(): return
 	if reciprocal_panel != null and reciprocal_panel.world_input(event): return
 	if scene_composer != null and scene_composer.world_input(event): return
+	if is_instance_valid(patterns) and patterns.active() and patterns.world_input(event): return
+
 
 	if is_instance_valid(strata) and strata.world_input(event): return
 	if actor_interaction != null and actor_interaction.world_input(event): return

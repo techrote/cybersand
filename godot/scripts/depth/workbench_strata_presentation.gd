@@ -254,6 +254,43 @@ func expect_sources(sources: Dictionary) -> bool:
 	_expected = sources.duplicate(true)
 	return _accept()
 
+# One explicitly staged, paused visual comparison. Never write the accepted
+# surface image, its publication counters, Play, or the layer owner. Use the same
+# material shader, optical stack and camera as the actual plane.
+var _proof_plane := ""
+var _proof_texture: ImageTexture
+
+func show_material_proof(id: String, cells: PackedInt32Array) -> bool:
+	if not _enabled or play_preview or id == "play" or not effective_visible(id) \
+			or not _accepted.has(id) or not _surfaces.has(id) or cells.is_empty() \
+			or cells.size() % 3 != 0 or cells.size() > 16384*3:
+		return false
+	clear_material_proof()
+	var surface: CyberDepthLayerSurface = _surfaces[id]
+	var sample: Image = surface.cell_image.duplicate()
+	var area := Rect2i(Vector2i.ZERO, sample.get_size())
+	for i: int in range(0,cells.size(),3):
+		if not area.has_point(Vector2i(cells[i],cells[i+1])) or cells[i+2] < 1 or cells[i+2] > 255:
+			return false
+		sample.set_pixel(cells[i],cells[i+1],Color8(cells[i+2],0,0))
+	_proof_texture = ImageTexture.create_from_image(sample)
+	if _proof_texture == null: return false
+	_proof_plane = id
+	surface.set_source_texture(_proof_texture)
+	surface.render_target_update_mode = SubViewport.UPDATE_ONCE
+	return true
+
+
+func clear_material_proof() -> void:
+	if _proof_plane.is_empty(): return
+	if _surfaces.has(_proof_plane):
+		var surface: CyberDepthLayerSurface = _surfaces[_proof_plane]
+		surface.set_source_texture(surface.cell_texture)
+		surface.render_target_update_mode = SubViewport.UPDATE_ONCE
+	_proof_plane = ""
+	_proof_texture = null
+
+
 func apply_layer_packet(id: String, packet: Dictionary) -> bool:
 	if not _surfaces.has(id) or not _expected.has(id): return _packet_reject("Unbound decorative presentation owner")
 	if not packet.get("layer_id") is String or packet.layer_id != id: return _packet_reject("Decorative packet plane mismatch")
@@ -288,6 +325,8 @@ func apply_layer_packet(id: String, packet: Dictionary) -> bool:
 			return _packet_reject("Decorative packet serial did not advance")
 	var surface: CyberDepthLayerSurface = _surfaces[id]
 	if not surface.apply_packet(packet): return _packet_reject(surface.last_rejection)
+	if id == _proof_plane: clear_material_proof()
+
 	_accepted[id] = {"owner_id":packet.owner_id, "reset_generation":packet.reset_generation,
 		"revision":packet.revision, "serial":packet.serial, "extent":[extent.x, extent.y]}
 	surface.render_target_update_mode = SubViewport.UPDATE_ONCE if _enabled and effective_visible(id) else SubViewport.UPDATE_DISABLED
