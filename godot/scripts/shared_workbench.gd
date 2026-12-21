@@ -631,6 +631,15 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	elif recovery.is_empty() and get_tree().has_meta("cybersand_mixed_yard"):
 		var course := str(get_tree().get_meta("cybersand_mixed_yard"))
 		get_tree().remove_meta("cybersand_mixed_yard")
+		# Direct launch is the same staged pool choice as Structures → Native
+		# workers. Scope it to fresh yard starts. Restores, voyages and authored
+		# starts continue to use their own acknowledged settings.
+		# Only accept the existing explicit choices on the Structures panel.
+		if applied.is_empty() and not host.workbench_water_options.has("workbench_worker_threads"):
+			for arg: String in OS.get_cmdline_user_args():
+				if arg in ["--yard-workers=1","--yard-workers=2","--yard-workers=4","--yard-workers=6"]:
+					host.workbench_water_options["workbench_worker_threads"] = int(arg.get_slice("=",1))
+					break
 		yard.create.call_deferred(course)
 	elif recovery.is_empty() and get_tree().get_meta("cybersand_aviary",false):
 		get_tree().remove_meta("cybersand_aviary")

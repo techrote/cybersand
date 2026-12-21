@@ -23,7 +23,10 @@ default Pilot catalogue and authored-start formats remain unchanged.
 [Playbook and Lockflight](../architecture/workbench-interoperability.md#lockflight-and-playbook)
 combine material destruction, a floating deck, a tracked vehicle and
 aircraft on the same authored map. Shared bearing measurements now capture
-earlier segments of accepted turns. This remains an opt-in Windows experiment.
+earlier segments of accepted turns. The local [pace comparison](../architecture/workbench-interoperability.md#comparing-pace-on-the-windows-evaluator)
+adds direct launches with explicit worker counts, immediate completion feedback
+and Studio directions that wrap. Whole remains mandatory during Structures.
+This remains an opt-in Windows experiment.
 
 The [Phase 3 lifecycle candidate](../architecture/workbench-interoperability.md#accepted-turns-and-recovery)
 separates raw solver motion from acknowledged steps, fences stale document

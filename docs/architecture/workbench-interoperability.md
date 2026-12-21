@@ -335,6 +335,45 @@ supports restored the free slot. On the revised map both runs finished and
 retained all 10,465,965 Water units. Separate player hashes and rerun evidence
 belong to the local assessment folder. No release runtime is updated.
 
+#### Comparing pace on the Windows evaluator
+
+**Experimental, 21 December 2026.** Direct mixed-yard launches accept
+`--yard-workers=1`, `2`, `4` or `6` for the initial native pool. These are
+the existing Structures choices. Launchers 01b and 01c request four and
+six workers for Lockflight. The unadorned Playbook and 01 retain the
+prior settings. Loading a saved start or restoring an accepted setup
+keeps its own settings. The last course action refreshes the stage button,
+Desk and inspector in the same turn. Meridian can wrap both directions and
+survey text with Studio rails visible.
+
+Compare **Whole** before choosing a smaller area. Structures requires Whole.
+Buffered tiles affect which materials can advance. They do not change the
+size of the render texture. Meridian's basin option keeps Signal Reach live
+while a remote spill may pause. A smaller render staging pool changes how
+often GPU upload resources are reused and leaves the view unchanged.
+Large Workbench blit publications retain exact current and previous CPU
+images. When the old image has a single owner, the previous validated patch
+rectangles can bring it up to date before the next patch. Replacement,
+retained readers and rejected packets take the conservative copy path.
+
+For rendered tests run `test_workbench_paced_lock.gd`,
+`test_workbench_paced_relay.gd` and `test_workbench_paced_meridian.gd`
+under `godot/tests` on desktop Compatibility with blit and a writable
+`CYBERSAND_PACE_FILE`. Use the same pilot, Desk, Drive and panorama flags
+as the corresponding interoperability fixtures. In Relay use `--miss`
+to omit the latch and `--quiet` for ten seconds of idle play. For Meridian
+use `--signal-tight` and compare Whole with `--region`. The supplementary
+`test_workbench_paced_entry.gd` compares Scout with `--amphibian` in the
+same harbour under gravity, with optional `--share` for both.
+
+The observer samples accepted intervals and Rapier segments for Structures
+and the published native ticks and manual bridge steps elsewhere. Count
+wall time across actual play windows only. Draw counts and process callback
+gaps cannot establish monitor presentation. A deficit against the target
+clock does not count queued work. The private evaluator and its local
+receipts do not close the separate production provenance gap.
+
+
 ### Drive and load transfer
 
 **Experimental desktop candidate, 21 December 2026.** In Studio choose

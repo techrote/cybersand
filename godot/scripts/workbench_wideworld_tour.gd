@@ -233,9 +233,11 @@ func _build_bar() -> void:
 	wb._button(row,"Fieldwork",wb.fieldwork.toggle).tooltip_text = "Measure material changes. Set your own targets."
 
 	info = Label.new()
-	info.clip_text = true
+	# Let the flow row move a narrow caption below the controls, then wrap
+	# longer instructions within its actual width when Studio rails are open.
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.custom_minimum_size.x = 200
+	info.custom_minimum_size.x = 320
 	info.add_theme_color_override("font_color",Color("ffda92"))
 	row.add_child(info)
 

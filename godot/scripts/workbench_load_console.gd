@@ -53,6 +53,7 @@ func mount(composer: RefCounted) -> void:
 	studio._button(course,"Course…",func() -> void: wb.route.design())
 	studio._button(course,"Progress",func() -> void: wb.route.show_progress())
 	_stage = studio._button(course,"View goal",_go_stage)
+	wb.route.stage_resolved.connect(_refresh_stage)
 	_retry = studio._button(course,"Restart…",_request_retry)
 	_retry.tooltip_text = "Restore the authored start and return to the first driver."
 
@@ -306,17 +307,19 @@ func _draw_cut(pose: Transform2D, area: Rect2) -> void:
 		HORIZONTAL_ALIGNMENT_CENTER,96,13,GOLD)
 
 
-func refresh() -> void:
-	if not _watch: return
-	chart.queue_redraw()
-	gear.refresh()
+func _refresh_stage() -> void:
 	_retry.visible = wb.applied.has("route_events")
 	_retry.disabled = not wb.host.paused or wb.busy()
 	_stage.visible = _retry.visible
 	var id: int = wb.route.current_driver()
 	_stage.disabled = wb.route.progress >= wb.applied.get("route_events",[]).size()
-	_stage.text = "Pilot #%d" % id if id>0 and id != wb.pilot_id() else "View goal"
+	_stage.text = "Finished" if _stage.disabled else "Pilot #%d" % id if id>0 and id != wb.pilot_id() else "View goal"
 
+func refresh() -> void:
+	if not _watch: return
+	chart.queue_redraw()
+	gear.refresh()
+	_refresh_stage()
 	_refresh_structures()
 
 	follow.disabled = wb.pilot_id() <= 0

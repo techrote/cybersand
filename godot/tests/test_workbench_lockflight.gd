@@ -134,6 +134,11 @@ func _depart(id: int, button: Key, label: String, stage: int) -> bool:
 	var row := _take(label)
 	check(row.total==records.front().total and row.wood==records.front().wood-(0 if intact else 4),"Conservation through "+label)
 	if id==1: check(row.wet_area>0.0,"Tracks entered native Water")
+	if stage==4:
+		var verdict: String = bench.route.status()
+		check(verdict=="Course complete · 4/4" and drive._stage.disabled and drive._stage.text=="Finished" \
+			and (not bench.navigator.strip.is_visible_in_tree() or bench.navigator._message.text==verdict) \
+			and bench.scene_composer._caption.text==verdict,"Desk and Drive show completion on the final frame")
 	await capture(label)
 	return check(bench.route.progress==stage,"Course / "+row.course)
 
@@ -150,6 +155,7 @@ func _restore() -> bool:
 	for n: int in 6: await process_frame
 	await capture("restored")
 	return check(bench.route.progress==0 and bench.pilot_id()==3 and not host.workbench_mechanical_active() and host.paused \
+		and int(host.latest_snapshot.tick_index)==0 and host.physical_actor_session.tick==0 \
 		and not is_instance_valid(bench.playbook),"Wisp ready on the fresh start")
 
 func _rids() -> Array:

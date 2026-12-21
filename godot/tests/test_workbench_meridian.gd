@@ -8,10 +8,20 @@ func exercise() -> bool:
 	var generation: int = host.last_uploaded_world_generation
 	if not check(field.rows.size()==8 and ui.applied.actors.size()==3,"three vehicles · eight surveys"): return false
 	evidence.append({"open_ms":Time.get_ticks_msec()-start,"generation":generation,"actors":ui.applied.actors.size()})
+	var studio: Control = ui.workspace_layout.studio
+	var tools_open := studio.visible
+	studio.show_tools(true)
 	for i: int in 8:
 		if not check(ui.wideworld.visit(i),"visit stop %d" % i): return false
 		for wait: int in 5: await process_frame
+		check(studio.is_visible_in_tree() and studio.left.is_visible_in_tree() and studio.right.is_visible_in_tree(),
+			"Studio tools surround the district")
+		for hint: Label in [ui.wideworld.info,field.status]:
+			check(hint.is_visible_in_tree() and not hint.text.is_empty() and not hint.clip_text \
+				and root.get_visible_rect().encloses(hint.get_global_rect()) \
+				and hint.get_visible_line_count() >= hint.get_line_count(),"Studio shows the full instruction / "+hint.text)
 		await capture("coast-"+str(i))
+	studio.show_tools(tools_open)
 	for i: int in field.rows.size():
 		if not check(field.choose(i),"Locate "+field.rows[i].label): return false
 		for wait: int in 4: await process_frame

@@ -88,10 +88,9 @@ func _build() -> void:
 	_button("Edit…","Design a survey. Set your own target, gate and instructions.",design)
 	_button("Hide","Dismiss the overlay and release auto-pause. Committed gate edits remain.",dismiss)
 	status = Label.new()
-	status.clip_text = true
-	status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	status.custom_minimum_size.x = 134
+	status.custom_minimum_size.x = 280
 	strip.add_child(status)
 	wb.paint_editor.cells_operation_finished.connect(_edited)
 
@@ -281,6 +280,7 @@ func _receive(receipt: Dictionary, serial: int, first: bool) -> void:
 	_phase = ""
 	_refresh()
 	_report(result)
+	if is_instance_valid(wb.navigator): wb.navigator._update()
 
 func _report(r: Dictionary) -> void:
 	_say("%s · %d → %d (%+d) · %dt" % ["Target met" if r.passed else "Below target",

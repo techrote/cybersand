@@ -2192,6 +2192,12 @@ var _material_publication_mode: String = ""
 var _material_publication_fallback: String = ""
 var _material_publication_last: Dictionary = {}
 var _material_pending_rectangles := PackedInt32Array()
+# Only the last successfully applied patch can certify the difference between
+# the two CPU images. A new texture pair, direct writes and failed compaction
+# all invalidate the certificate before mutating any pixels.
+var _history_source_id := 0
+var _history_target_id := 0
+var _history_copies := 0
 var _material_image_patch_usec: int = 0
 var _render_padded_bulk_copy := OS.get_environment("CYBERSAND_RENDER_PADDED_COPY") != "literal"
 var _check_ambient_sources := OS.get_environment("CYBERSAND_WORKBENCH_EMPTY_EFFECTS") == "1"
@@ -8671,6 +8677,7 @@ func _patch_ambient_bounds(plane: Image, area: Rect2i) -> void:
 
 
 func create_render_textures() -> void:
+	_history_source_id = 0
 	_reset_ambient_bounds(image)
 	_material_deadline.cancel("textures_recreated")
 	_material_steps.cancel("textures_recreated")
@@ -8689,6 +8696,7 @@ func create_render_textures() -> void:
 
 
 func upload_texture(material_cells: PackedByteArray, world_revision: int) -> void:
+	_history_source_id = 0
 	if image == null or texture == null or previous_texture == null:
 		return
 	var start_usec: int = Time.get_ticks_usec()
@@ -8721,10 +8729,14 @@ func upload_texture_patches(
 	if not apply_render_patches_to_image(
 		patch_rectangles,
 		patch_cells,
-		patch_channels
+		patch_channels,
+		true
 	):
 		return false
 	_material_pending_rectangles = patch_rectangles.duplicate()
+	if _presentation_previous_image != null:
+		_history_source_id = image.get_instance_id()
+		_history_target_id = _presentation_previous_image.get_instance_id()
 	_material_image_patch_usec = Time.get_ticks_usec() - start_usec
 	finish_texture_upload(world_revision, start_usec)
 	return true
@@ -8767,11 +8779,39 @@ func _capture_previous_presentation_occupancy(rectangles: PackedInt32Array) -> v
 					_presentation_previous_occupied[y*world_extent.x+x] = true
 
 
+# On a large Workbench two successive images differ only inside the
+# preceding accepted rectangles. Bring the previous CPU image up to date
+# before writing this frame, keeping the whole off-camera history intact.
+# Never mutate a retained Image or assume a GPU slot is a CPU copy.
+func _refresh_private_history(source_id: int) -> bool:
+	if source_id == 0 or shared_workbench == null or _material_blit_publisher == null \
+			or _legacy_render_cadence() or _presentation_previous_unknown \
+			or world_extent.x * world_extent.y < 1048576 or _presentation_previous_image == null \
+			or image.get_instance_id() != source_id or _presentation_previous_image.get_instance_id() != _history_target_id \
+			or _presentation_previous_image.get_reference_count() != 1 or _material_pending_rectangles.is_empty():
+		return false
+	# Large, dense updates are better served by the ordinary copy path.
+	var remaining := world_extent.x * world_extent.y / 4
+	for i: int in range(0,_material_pending_rectangles.size(),RENDER_PATCH_METADATA_STRIDE):
+		remaining -= _material_pending_rectangles[i+2] * _material_pending_rectangles[i+3]
+		if remaining < 0: return false
+	for i: int in range(0,_material_pending_rectangles.size(),RENDER_PATCH_METADATA_STRIDE):
+		var rect := Rect2i(_material_pending_rectangles[i],_material_pending_rectangles[i+1],
+			_material_pending_rectangles[i+2],_material_pending_rectangles[i+3])
+		_presentation_previous_image.blit_rect(image,rect,rect.position)
+	_presentation_previous_occupied.clear()
+	_history_copies += 1
+	return true
+
+
 func apply_render_patches_to_image(
 	patch_rectangles: PackedInt32Array,
 	patch_cells: PackedByteArray,
-	patch_channels: int
+	patch_channels: int,
+	publishing: bool = false
 ) -> bool:
+	var source_id := _history_source_id
+	_history_source_id = 0
 	last_render_patch_validation_error = validate_render_patch_payload(
 		patch_rectangles,
 		patch_cells,
@@ -8779,7 +8819,8 @@ func apply_render_patches_to_image(
 	)
 	if not last_render_patch_validation_error.is_empty():
 		return false
-	_capture_previous_presentation_occupancy(patch_rectangles)
+	if not publishing or not _refresh_private_history(source_id):
+		_capture_previous_presentation_occupancy(patch_rectangles)
 	# A single exact whole-image payload already has the layout set_data needs.
 	# The old CPU image was retained above, before replacing these bytes. Avoid
 	# slicing another full array, constructing a patch Image and blitting it
@@ -9029,7 +9070,12 @@ func finish_texture_upload(world_revision: int, start_usec: int) -> void:
 	# declines a cache hit and cannot certify unexamined material as unchanged.
 	var maritime_owner := shared_workbench != null and shared_workbench.has_method("pilot_id") \
 		and shared_workbench.applied.get("pixelboats") is Dictionary
-	var compare_full_contents := not (_flight_pacing or maritime_owner) or paused or shared_workbench == null \
+	# Wideworld has a real crew but no maritime scene descriptor. Retaining
+	# full byte arrays here would force another world-sized copy on mutation.
+	# The exact two CPU images remain available for every contact test.
+	var large_crew := next_shape.x * next_shape.y >= 1048576 and _material_blit_publisher != null \
+		and shared_workbench != null and shared_workbench.has_method("pilot_id") and not _legacy_render_cadence()
+	var compare_full_contents := not (_flight_pacing or maritime_owner or large_crew) or paused or shared_workbench == null \
 		or physical_actor_session == null or next_shape.x * next_shape.y <= PRESENTATION_FRAME_SCAN_BUDGET
 	# Both immutable images already exist for bounded contact crops. On the
 	# large active path the optional byte arrays would retain/release another

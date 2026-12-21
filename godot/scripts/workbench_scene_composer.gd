@@ -156,6 +156,7 @@ func mount(frame: Control) -> void:
 	_button(doc,"Test play",_test,"Run the paused authored start in a disposable player. Close to return here.")
 	_button(doc,"Play",_toggle,"Play or pause in this World [P]")
 	_caption = _note(inspector,3)
+	wb.route.stage_resolved.connect(_refresh_caption)
 	_caption.custom_minimum_size.y = 61
 	studio.left.add_child(kits)
 	kits.mount(self)
@@ -527,7 +528,12 @@ func refresh() -> void:
 	elif packing:
 		_library_hint.text = "Gold marks the anchor. Kits leave terrain and live motion behind."
 
-	var info := str(stamp.error) if armed and not stamp.error.is_empty() else str(wb.message)
+	_refresh_caption()
+
+func _refresh_caption() -> void:
+	if not active: return
+	var armed: bool = stamp.is_armed()
+	var info := str(wb.message)
 	if armed: info = stamp.error if not stamp.error.is_empty() else "Place %s · %.0f°" % [stamp.title if stamp == _group else _name(stamp.model),stamp.angle]
 	_caption.text = info
 	_caption.tooltip_text = info

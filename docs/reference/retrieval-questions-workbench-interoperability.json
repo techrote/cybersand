@@ -4,6 +4,20 @@
   "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
   "questions": [
     {
+      "id": "WB-PACED-001",
+      "query": "Can Lockflight Share Structures use Buffered tiles to speed up the ferry crossing in the Playbook?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Structures requires Whole.",
+        "Launchers 01b and 01c request four and six native workers.",
+        "A render staging pool change does not select a different simulation area."
+      ],
+      "sources": [
+        "../godot/scripts/shared_workbench.gd::setup",
+        "../godot/scripts/workbench_simulation_scope.gd::_can_limit"
+      ]
+    },
+    {
       "id": "WB-LOCKFLIGHT-001",
       "query": "How do I open the Playbook and split the reservoir before ferrying Wisp in Lockflight?",
       "canonical": ["architecture/workbench-interoperability.md"],

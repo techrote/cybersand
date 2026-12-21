@@ -2,6 +2,8 @@ extends Control
 
 # The level owns only the recipe. Completion belongs to a particular physical
 # session. No timer, saved award, or collision inferred from display pixels.
+signal stage_resolved
+
 const Setup = preload("res://scripts/workbench_setup.gd")
 var wb: Control
 var editor: Window
@@ -270,6 +272,10 @@ func _finish(ok: bool, reason: String) -> void:
 	else: _held = reason if not reason.is_empty() else "Action refused"
 	_disarm()
 	wb.message = status()
+	# The last action can pause play. Publish its verdict before the next
+	# draw, without waiting for the periodic instrument refresh.
+	queue_redraw()
+	stage_resolved.emit()
 
 
 func _process(_delta: float) -> void:
