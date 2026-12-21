@@ -4,6 +4,17 @@
   "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
   "questions": [
     {
+      "id": "WB-CAST-KIT-001",
+      "query": "How can I place the same tuned actors together on a different Workbench map with a cast kit?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Studio Scene and Kits share the existing World. Use the authored spawns of one to sixteen members and choose an anchor.",
+        "Place together assigns fresh consecutive IDs in a single retained change with remapped internal peer references.",
+        "Kits exclude terrain, objectives and transient motion. They live in the current profile."
+      ]
+    },
+
+    {
       "id": "WB-INSTANCE-PILOT-001",
       "query": "How do I pilot a second Scout by instance when the Workbench has duplicate models?",
       "canonical": ["architecture/workbench-interoperability.md"],

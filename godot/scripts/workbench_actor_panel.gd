@@ -61,6 +61,7 @@ var _copy_button: Button
 var _equipment_apply: Button
 var _inspected_controls: Label
 var _equipment_note: Label
+var _tuning_note: Label
 var _shown_model := ""
 var _shown_owner := ""
 var _copied_position := {}
@@ -138,6 +139,53 @@ func mount(workbench: Control) -> void:
 	column.add_child(status)
 	_fill_models()
 	refresh(true)
+
+
+func _retire_observation() -> void:
+	_issued = {}
+	for editor: TextEdit in [observation,command]:
+		editor.release_focus()
+		editor.text = ""
+		editor.clear_undo_history()
+
+
+func _release_inspector_field(include_capacity: bool) -> void:
+	# A focused SpinBox can still contain unsubmitted text even if its numeric
+	# value matches the incoming actor. End that edit before rebinding fields.
+	var focus := gui_get_focus_owner()
+	if focus is LineEdit and focus.get_parent() is SpinBox:
+		var field := focus.get_parent() as SpinBox
+		if field in [cadence,placement_x,placement_y,placement_angle,support_friction] \
+				or field in tuning.values() or (include_capacity and field in [logical_limit,body_limit,proxy_limit]):
+			focus.text = str(field.value)
+			focus.release_focus()
+
+
+func document_replaced() -> void:
+	# Called before the first refresh of a new authored start. IDs, including
+	# the same ID and model, are local to that start. Keep tool preferences.
+	_release_inspector_field(true)
+	for picker: OptionButton in find_children("*","OptionButton",true,false):
+		picker.get_popup().hide()
+	_proposal = {}
+	_replace_course.hide()
+	_replace_course.dialog_text = ""
+	_copied_position.clear()
+	_retire_observation()
+	_apply_requests.clear()
+	_sandbox_state.clear()
+	_last_apply_kind = ""
+	apply_info.text = ""
+	_roster_key = ""
+	_shown_id = -1
+	_shown_model = ""
+	_shown_owner = ""
+	_shown_control.clear()
+	_tuning_id = -1
+	_placement_id = -1
+	_tuning_dirty = false
+	_placement_dirty = false
+	_capacity_dirty = false
 
 
 func _close_and_focus() -> void:
@@ -248,9 +296,12 @@ func _build_actors(column: Control) -> void:
 	instances.item_selected.connect(func(index: int) -> void:
 		wb.select_instance(instances.get_item_id(index))
 		refresh(true))
-	wb._button(row,"Focus",wb.focus_selected)
-	wb._button(row,"Reset",wb.reset_selected)
-	wb._button(row,"Remove",wb.remove_selected)
+	wb._button(row,"Focus",func() -> void:
+		if _inspection_current(): wb.focus_selected())
+	wb._button(row,"Reset",func() -> void:
+		if _inspection_current(): wb.reset_selected())
+	wb._button(row,"Remove",func() -> void:
+		if _inspection_current(): wb.remove_selected())
 	_inspected_controls = _note(column,"")
 	row = wb._row(column)
 	wb._spin(row,"Spawn X",placement_x,0,16384,0.25,0)
@@ -270,7 +321,7 @@ func _build_controllers(column: Control) -> void:
 	_note(column,"Inspect and pilot are separate. Only explicit pilot controls transfer human authority. Opening this window releases held human inputs while unrelated NPCs continue.")
 	var row: Control = wb._row(column)
 	wb._button(row,"Pilot inspected",func() -> void:
-		wb.pilot_instance(wb.selected_id())
+		if _inspection_current(): wb.pilot_instance(wb.selected_id())
 		refresh(true))
 	wb._button(row,"Hand back",func() -> void:
 		wb.hand_back_pilot()
@@ -294,7 +345,8 @@ func _build_controllers(column: Control) -> void:
 	row.add_child(policy)
 	policy.item_selected.connect(func(_index: int) -> void: _apply_control())
 	_note(column,"Live source changes preserve bodies and equipment. A grabbed actor temporarily stops its drive; release resumes its compatible source. External Policy is an adapter, not a running model or network service.")
-	wb._button(row, "Behaviour profile…", func() -> void: wb.open_ambient_profile(wb.selected_id()))
+	wb._button(row, "Behaviour profile…", func() -> void:
+		if _inspection_current(): wb.open_ambient_profile(wb.selected_id()))
 	row = wb._row(column)
 	wb._button(row,"Advanced observations and policy…",func() -> void: details.visible = not details.visible)
 	column.add_child(details)
@@ -348,7 +400,7 @@ func _build_physics(column: Control) -> void:
 	snap.toggled.connect(func(_pressed: bool) -> void: _mark_dirty("settings"))
 	row = wb._row(column)
 	wb._button(row,"Apply manipulation settings",_apply_settings)
-	_note(column,"Inspected actor tuning — changes prepare a replacement owner and restart controller/resource state. Model-incompatible controls are disabled. The shared material response law stays unchanged.")
+	_tuning_note = _note(column,"")
 	row = wb._row(column)
 	for key: String in Setup.DEFAULT_OPTIONS:
 		var low := 5.0 if key == "budget" else (1.0 if key == "boost_multiplier" else (0.01 if key in ["mass_multiplier","inertia_multiplier"] else 0.0))
@@ -443,6 +495,7 @@ func _apply_placement() -> void:
 
 
 func _read_current_pose() -> void:
+	if not _inspection_current(): return
 	var state: Dictionary = wb.actor_placement_pose(wb.selected_id())
 	if state.is_empty():
 		wb.refuse("Select an installed actor before reading its current pose.")
@@ -467,8 +520,11 @@ func _mark_dirty(kind: String) -> void:
 		"capacity": _capacity_dirty = true
 		"tuning": _tuning_dirty = true
 		"placement": _placement_dirty = true
-	if _last_apply_kind == kind:
-		apply_info.text = "%s · New values staged; Apply again to request them." % kind.capitalize()
+	_last_apply_kind = kind
+	match kind:
+		"placement": apply_info.text = "Placement · Apply to move the inspected actor or Duplicate at X/Y to add a copy."
+		"tuning", "capacity": apply_info.text = "%s · Staged. Apply before saving the start." % kind.capitalize()
+		_: apply_info.text = "Manipulation settings · Staged. Apply to use them."
 
 
 func _staged_values(kind: String) -> Dictionary:
@@ -614,7 +670,10 @@ func _observe_apply(kind: String, state: Dictionary) -> void:
 	var owner_changed := not str(request.run_id).is_empty() and not _owner_run_id().is_empty() and _owner_run_id() != str(request.run_id)
 	# Capacity/tuning/placement are asynchronous: matching old data alone is
 	# not a receipt. The corresponding owner preparation must have been observed.
-	var adopted := kind == "settings" or bool(request.saw_preparing)
+	# A refused aircraft capture can leave a matching recipe on the original
+	# owner. It is an adoption only after the physical owner changes.
+	var adopted := kind == "settings" or (bool(request.saw_preparing) \
+		and (str(request.run_id).is_empty() or owner_changed))
 	if not pending and adopted and _same_values(request.values,accepted):
 		request.phase = "accepted"
 		var cleared := _clear_adopted_stage(kind,request)
@@ -632,10 +691,15 @@ func _observe_apply(kind: String, state: Dictionary) -> void:
 
 func set_sandbox_state(state: Dictionary) -> void:
 	_sandbox_state = state.duplicate(true)
+	# A retained edit with aircraft waits for a native pause before the
+	# ordinary preparation begins. Both stages belong to one Apply request.
+	var flight: Variant = wb.get("pixel_flight")
+	if flight != null and flight.pending.get("operation","") == "apply":
+		_sandbox_state.preparing = true
 	var mode := str(state.get("mode","paint"))
 	for index: int in interaction_mode.item_count:
 		if str(interaction_mode.get_item_metadata(index)) == mode: interaction_mode.select(index)
-	var pending := bool(state.get("preparing",false))
+	var pending := bool(_sandbox_state.get("preparing",false))
 	var paused: bool = wb.host.paused if wb != null and wb.host != null else true
 	var hints := {"paint":"Brush / Eraser live; precision shapes and history require Pause.",
 		"grab":"Running: drag an individual part with physics. Release or Escape ends the grab.",
@@ -664,10 +728,8 @@ func set_sandbox_state(state: Dictionary) -> void:
 		capacity_info.text += " · %d/%d track sections in use" % [capacity.track_sections,capacity.max_track_sections]
 	capacity_limit_info.text = str(capacity.get("limit_reason","Budgets are checked before preparation; rejected changes keep the current world."))
 	diagnostics.text = JSON.stringify(_json(state),"  ")
-	_observe_apply("settings",state)
-	_observe_apply("capacity",state)
-	_observe_apply("tuning",state)
-	_observe_apply("placement",state)
+	for kind: String in ["settings","capacity","tuning","placement"]:
+		_observe_apply(kind,_sandbox_state)
 
 
 func _fill_models() -> void:
@@ -756,9 +818,18 @@ func _show_inspection(actor: Dictionary) -> void:
 	_inspected_controls.visible = not empty
 	if empty:
 		_equipment_note.text = "Inspect an actor under Actors to see its equipment."
+		_tuning_note.text = "Inspect an actor under Actors before editing its tuning."
 		usable.select(0)
+		enabled.set_pressed_no_signal(false)
+		cadence.set_value_no_signal(6)
+		policy.select(0)
 		policy.visible = false
 		return
+	_tuning_note.text = "Tuning #%d · Apply restarts controllers and resources." % actor.id
+	if Catalog.PixelFlyers.has_model(str(actor.model)):
+		_tuning_note.text += " The airframe and cargo determine mass and inertia. Use Flight & Wind Lab for ballast, trim and thrust."
+	elif StringName(actor.model) in Catalog.Boats.IDS:
+		_tuning_note.text += " Open Pixelboats for hull and propulsion settings."
 	_inspected_controls.text = "#%d · %s" % [actor.id,entry.controls]
 	_inspected_controls.tooltip_text = "%s · %d bodies · %d masks\n%s" % [entry.name,
 		entry.parts,Catalog.proxy_count(str(actor.model),actor.get("pixelflyers",{})),"\n".join(entry.limitations)]
@@ -802,10 +873,14 @@ func refresh(force: bool = false) -> void:
 	var inspected_model := str(a.get("model",""))
 	var changed := _shown_id != inspected or inspected_model != _shown_model
 	var owner := _owner_run_id()
+	if changed:
+		_release_inspector_field(false)
+		for picker: OptionButton in [source,policy,usable]: picker.get_popup().hide()
 	_copy_button.disabled = a.is_empty() or not wb.host.paused
 	if not _copied_position.is_empty() and inspected == _copied_position.id and not a.is_empty():
 		if _edit_versions.placement == _copied_position.version and Setup.point(a.spawn) == _copied_position.target:
 			_placement_dirty = false
+			_apply_feedback("placement","Duplicate #%d installed at the requested X/Y." % inspected)
 		_copied_position.clear()
 	if _tuning_id > 0 and _tuning_id != inspected and _tuning_dirty:
 		_last_apply_kind = "tuning"
@@ -824,13 +899,16 @@ func refresh(force: bool = false) -> void:
 		support_friction.set_value_no_signal(float(options.get("support_friction",gear.get("support_friction",0.85))))
 
 		var fleet_tuning := Catalog.Fleet.index_for_id(str(a.get("model",""))) >= 0
-		var flight_plant := str(a.get("model","")) in Catalog.Flight.IDS
+		var flight_plant := StringName(inspected_model) in Catalog.Flight.IDS or Catalog.PixelFlyers.has_model(inspected_model)
 		for option_key: String in tuning:
 			tuning[option_key].set_value_no_signal(float(options.get(option_key,Setup.DEFAULT_OPTIONS[option_key])))
 			tuning[option_key].editable = not a.is_empty() and (fleet_tuning or option_key == "budget" or (not flight_plant and option_key in ["mass_multiplier","inertia_multiplier"]))
 		_tuning_dirty = false
 	if changed or (not _placement_dirty and not _editing([placement_x,placement_y,placement_angle])):
 		_placement_id = inspected
+		for field: SpinBox in [placement_x,placement_y,placement_angle]:
+			field.editable = not a.is_empty()
+			if a.is_empty(): field.set_value_no_signal(0)
 		if not a.is_empty():
 			placement_x.set_value_no_signal(float(a.spawn[0]))
 			placement_y.set_value_no_signal(float(a.spawn[1]))
@@ -838,13 +916,17 @@ func refresh(force: bool = false) -> void:
 		_placement_dirty = false
 	if wb.has_method("actor_sandbox_state"):
 		set_sandbox_state(wb.call("actor_sandbox_state"))
-	_observe_apply("tuning",_sandbox_state)
-	_observe_apply("placement",_sandbox_state)
-	if changed or owner != _shown_owner:
-		_issued.clear()
-		observation.text = "No inspected actor." if a.is_empty() else ""
+	else:
+		_observe_apply("tuning",_sandbox_state)
+		_observe_apply("placement",_sandbox_state)
 	var config: Dictionary = {} if a.is_empty() else Catalog.control_for(a)
+	if changed or owner != _shown_owner or config != _shown_control:
+		_retire_observation()
+		if a.is_empty(): observation.text = "No inspected actor."
 	if force or changed or owner != _shown_owner or config != _shown_control:
+		# A retained replacement for a different actor invalidates issued
+		# policy packets, but the inspector's local drafts still belong here.
+		var keep_drafts := not changed and owner != _shown_owner and config == _shown_control
 		_shown_id = inspected
 		_shown_model = inspected_model
 		_shown_owner = owner
@@ -861,10 +943,11 @@ func refresh(force: bool = false) -> void:
 				source.set_item_metadata(source.item_count - 1, "ambient")
 				if config.source == "policy" and config.policy == "ambient": source.select(source.item_count - 1)
 			enabled.set_pressed_no_signal(config.enabled)
-			cadence.set_value_no_signal(config.decision_ticks)
 			policy.select(0 if config.policy == "fixture" else 1)
 			policy.visible = config.source == "policy" and config.policy != "ambient"
-			usable.select(int(config.usable_index)+1)
+			if not keep_drafts:
+				cadence.set_value_no_signal(config.decision_ticks)
+				usable.select(int(config.usable_index)+1)
 	pilot_info.text = "Pilot: %s · Inspecting: %s" % [wb.pilot_description(),"none" if a.is_empty() else "#%d %s" % [inspected,a.model]]
 	status.text = wb.message
 	if not a.is_empty() and wb.host.physical_actor_session != null:
@@ -876,6 +959,7 @@ func refresh(force: bool = false) -> void:
 
 
 func _issue() -> void:
+	if not _inspection_current(): return
 	_issued = wb.actor_observation(wb.selected_id(),true)
 	if _issued.is_empty():
 		observation.text = "Select an External Policy actor with external submissions enabled, then Play."
@@ -887,6 +971,7 @@ func _issue() -> void:
 
 
 func _submit() -> void:
+	if not _inspection_current(): return
 	var packet: Variant = JSON.parse_string(command.text)
 	if not packet is Dictionary:
 		wb.refuse("Policy command must be a JSON object.")
@@ -903,6 +988,7 @@ func _submit() -> void:
 func _fresh_test_action() -> void:
 	# This is explicitly a local test producer, not a way to rebind a delayed
 	# external reply. The remote-command button above preserves its issued ID.
+	if not _inspection_current(): return
 	var packet: Variant = JSON.parse_string(command.text)
 	if not packet is Dictionary or not packet.get("action") is Dictionary:
 		wb.refuse("Issue an observation first, then enter the test action values.")

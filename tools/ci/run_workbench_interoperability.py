@@ -42,7 +42,7 @@ WIDEWORLD = "WIDEWORLD_RESULT"
 LOCKS = "WB_WIDEWORLD_LOCKS"
 # One clean profile per source case. A reader gets its own process and log
 # directory but needs the source profile and a successful write receipt.
-REOPEN = {"mixed-reopen": "mixed-document", "aviary-reopen": "aviary"}
+REOPEN = {"author-pair-reopen": "author-pair", "mixed-reopen": "mixed-document", "aviary-reopen": "aviary"}
 OWNERSHIP = {
     "generation-adoption": Case(3, ADOPTION),
     "step-recovery": Case(3, captures=("step-restored",)),
@@ -83,6 +83,12 @@ CASES = {
     "tracked": Case(5, "WB_TRACKED"),
     "structure-authoring": Case(5, MECHANICS),
     "mixed-document": Case(5),
+    "author-pair": Case(5, args=("--pilot-by-instance",)),
+    "author-pair-reopen": Case(5, script="test_workbench_author_pair", args=("--pilot-by-instance", "--reopen"),
+                               captures=("author-pair-reopened",)),
+    "tuning-targets": Case(5, args=("--pilot-by-instance",)),
+    "scene-composer": Case(5, args=("--pilot-by-instance",),
+                           captures=("scene-library", "scene-placement", "scene-small", "scene-kit")),
     "mixed-reopen": Case(5, script="test_workbench_mixed_document", args=("--reopen",)),
     "mixed-yard": Case(6),
     "air-deck": Case(6),
@@ -380,12 +386,12 @@ def parse_result(folder, marker, native, revision, name="", graphical=False):
               or not any(r.get("history_before", 0) > 0 and r.get("history_before") == r.get("history_after")
                          and r.get("pump") is False for r in receipts)):
             raise ValueError("missing stopped experiment")
-    if name in ("mixed-document", "mixed-reopen"):
+    if name in ("mixed-document", "mixed-reopen", "author-pair", "author-pair-reopen"):
         receipt = row.get("receipts")
         if not isinstance(receipt, list) or not receipt or not all(isinstance(item, dict) for item in receipt):
             raise ValueError("missing save receipts")
         saved = [item.get("sha256") for item in receipt if item.get("phase") == "saved"]
-        operation = "author" if name == "mixed-document" else "reopen"
+        operation = "author" if name in ("mixed-document", "author-pair") else "reopen"
         if (receipt[0].get("operation") != operation or type(receipt[0].get("pid")) is not int
                 or len(saved) != 1 or not isinstance(saved[0], str) or not re.fullmatch("[0-9a-f]{64}", saved[0])):
             raise ValueError("missing save digest or wrong process receipt")

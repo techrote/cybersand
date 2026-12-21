@@ -332,11 +332,21 @@ func snapshot() -> Dictionary:
 func queue(operation: String, values: Dictionary = {}) -> bool:
 	if workbench.busy() or not pending.is_empty(): return workbench.refuse("Wait for the current aircraft transaction.")
 	if not has_aircraft(workbench.applied): return workbench.refuse("Select a PixelFlyers aircraft first.")
+	# Inspection can move while we wait for the native fence. Capture the
+	# intended aircraft in this session before any pause or input handoff.
+	var target := 0
+	if operation not in ["apply","save","impact","environment_reaction"]:
+		target = workbench.pilot_id() if _scripted_operation else workbench.selected_id()
+		if not workbench.actor(workbench.applied,target).has("pixelflyers"):
+			return workbench.refuse("Select a material aircraft.")
 	if not _scripted_operation: cancel_experiment()
 	var resume: bool = not workbench.host.paused
 	if resume and not workbench.toggle_pause(): return false
 	workbench.host.update_worker_frame_state()
 	pending = {"operation":operation,"values":values.duplicate(true),"resume":resume,"scripted":_scripted_operation,"pause_serial":workbench.host.simulation_worker.workbench_pause_request_serial(),"started_usec":Time.get_ticks_usec()}
+	if target > 0:
+		pending.target = target
+		pending.owner = workbench.flight_apply_intent()
 	workbench.message = "Waiting for the completed material-transfer boundary…"
 	return true
 
@@ -385,6 +395,9 @@ func poll() -> void:
 	if pending.operation == "apply" and (not host.paused or not workbench.flight_apply_current(pending.values.prior)):
 		_cancel_wait("The paused actor session changed. Request the edit again.")
 		return
+	if pending.has("target") and (not host.paused or not workbench.flight_apply_current(pending.owner)):
+		_cancel_wait("Aircraft owner changed. The queued edit was not applied.")
+		return
 	host.apply_latest_rigid_body_results(latest)
 	var request := pending
 	pending = {}
@@ -406,7 +419,7 @@ func poll() -> void:
 			# The aircraft pause belongs to this operation.
 			host.pending_microscenario_apply.previous_paused = false
 	else:
-		_commit_edit(str(request.operation),request.values,bool(request.resume))
+		_commit_edit(str(request.operation),request.values,bool(request.resume),int(request.get("target",0)))
 	applying = false
 	_scripted_operation = false
 
@@ -458,12 +471,12 @@ func _capture_all(candidate: Dictionary, motion: bool) -> void:
 			actor.spawn_rotation_degrees = rad_to_deg(wrapf(float(body.rotation),-PI,PI))
 			actor["pixelflyers_motion"] = {"velocity":[body.linear_velocity.x,body.linear_velocity.y],"angular_velocity":body.angular_velocity}
 
-func _commit_edit(operation: String, values: Dictionary, resume: bool) -> bool:
+func _commit_edit(operation: String, values: Dictionary, resume: bool, target: int = 0) -> bool:
 	var candidate: Dictionary = workbench.applied.duplicate(true)
 	_capture_all(candidate,false)
 	if operation=="environment_reaction": return _commit_environment_reactions(candidate,values.get("actors",[]),resume)
 	if operation=="impact": return _commit_impacts(candidate,values.get("actors",[]),resume)
-	var id: int = workbench.selected_id()
+	var id: int = target if target > 0 else workbench.selected_id()
 	var actor: Dictionary = workbench.actor(candidate,id)
 	if actor.is_empty() or not actor.has("pixelflyers"): return workbench.refuse("Select a material aircraft.")
 	var state: Dictionary = actor.pixelflyers
@@ -585,7 +598,7 @@ func _commit_edit(operation: String, values: Dictionary, resume: bool) -> bool:
 				if sibling.has("pixelflyers"): sibling.pixelflyers.atmosphere = state.atmosphere.duplicate(true)
 			candidate["pixelflyers_weather"] = weather.snapshot()
 		workbench.applied = candidate
-		workbench.message = "Applied aircraft %s; live World, geometry, cargo and motion retained." % operation.replace("_"," ")
+		workbench.message = "Applied aircraft %s to #%d; live World, geometry, cargo and motion retained." % [operation.replace("_"," "),id]
 		if resume and workbench.host.paused: workbench.toggle_pause()
 		return true
 	var result: bool = workbench.apply(candidate,true,0,false,resume,{}, {},false)
@@ -832,7 +845,7 @@ func experimental_input() -> Dictionary:
 		_scripted_operation = true
 		match operation:
 			"dispense": controls["dispense"] = true
-			"ballast": accepted = edit("ballast",{"value":float(snapshot().state.ballast)+float(event.delta)})
+			"ballast": accepted = edit("ballast",{"value":float(session.capture_aircraft_state(experiment.instance_id).ballast)+float(event.delta)})
 			"trim_mass": accepted = edit("trim_mass",{"value":float(event.delta)*10.0})
 			"drop_weight": accepted = edit("drop_weight")
 			"remove_region": accepted = edit("damage_wing")

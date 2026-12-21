@@ -316,7 +316,7 @@ static func read_path(path: String) -> Dictionary:
 	if int(manifest.scene.version) != int(manifest.version): return _refuse("Strata envelope and scene versions disagree.")
 	error = Setup.validate(manifest.starting_setup)
 	if not error.is_empty(): return _refuse(error)
-	var setup: Dictionary = MaterialBaseline._canonical_setup(manifest.starting_setup)
+	var setup: Dictionary = Setup.canonical_start(manifest.starting_setup)
 	var extent := Setup.extent_of(setup)
 	if extent != extent_of(manifest.scene): return _refuse("Saved play and Strata extents differ.")
 	var source: Variant = manifest.play_source

@@ -985,9 +985,12 @@ static func read_path(path: String) -> Dictionary:
 		return {"error":"Invalid setup JSON at line %d." % parser.get_error_line()}
 	var reason := validate(parser.data)
 	if not reason.is_empty(): return {"error":reason}
-	# JSON numbers decode as floats. Canonicalize integer fields only after
-	# strict validation, before any identity or palette lookup by the host.
-	var setup_data: Dictionary = parser.data
+	return {"setup":canonical_start(parser.data)}
+
+
+# All save envelopes carry Setup-v2. Restore authored integer identities
+# in place only after strict validation of the decoded JSON.
+static func canonical_start(setup_data: Dictionary) -> Dictionary:
 	for key: String in ["version","next_id","selected","rule_radius","material","brush"]:
 		setup_data[key] = int(setup_data[key])
 	for key: String in ["extent","source","liquid_policy"]:
@@ -1002,4 +1005,4 @@ static func read_path(path: String) -> Dictionary:
 	if setup_data.has("ambient_authoring"):
 		setup_data["ambient_authoring"] = AmbientAuthoring.canonicalize(setup_data.ambient_authoring)
 	if setup_data.has(Pixelboats.KEY): setup_data[Pixelboats.KEY] = Pixelboats.canonicalize(setup_data[Pixelboats.KEY])
-	return {"setup":setup_data}
+	return setup_data

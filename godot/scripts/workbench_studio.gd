@@ -77,6 +77,14 @@ var compare: Button
 var play_button: Button
 
 var _palette_first := false
+var scene_mode := false
+var scene_button: Button
+var kits_button: Button
+
+var paint_button: Button
+var composer: RefCounted
+var paint_controls: Array[Node] = []
+
 var _single := false
 var _zoom: Label
 var _mode: Label
@@ -92,12 +100,14 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 	layout = owner_layout
 	frame = wb.host.get_node("Layout")
 	margins = Vector2(frame.offset_left,frame.offset_right)
+	paint_controls = row.get_children()
+
 	mouse_filter = MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	tools = _button(row,"Hide studio",func() -> void: show_tools(not visible))
+	tools = _button(layout.quick_actions,"Hide studio",func() -> void: show_tools(not visible))
 	tools.clip_text = false
 	tools.size_flags_horizontal = SIZE_SHRINK_BEGIN
-	meters = _button(row,"Instruments",func() -> void:
+	meters = _button(layout.quick_actions,"Instruments",func() -> void:
 		layout.studio_instruments = meters.button_pressed
 		wb._last_status_ms = -1000)
 	meters.toggle_mode = true
@@ -109,6 +119,21 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 	rulers.mount(wb, frame)
 	_tabs = _grid(_aside)
 	_aside.move_child(_tabs, 0)
+	var mode := _grid(_aside)
+	mode.columns = 3
+
+	_aside.move_child(mode, 0)
+	paint_button = _button(mode,"Paint",set_scene_mode.bind(false))
+	scene_button = _button(mode,"Scene",set_scene_mode.bind(true))
+	kits_button = _button(mode,"Kits",set_scene_mode.bind(true,true))
+	kits_button.toggle_mode = true
+	kits_button.tooltip_text = "Save a group of actors and stamp it onto this or another map."
+
+	paint_button.toggle_mode = true
+	paint_button.button_pressed = true
+	scene_button.toggle_mode = true
+	scene_button.tooltip_text = "Compose a cast on this World. Place, tune, pilot and test an authored start."
+
 	tools_tab = _button(_tabs,"Tools",show_palette.bind(false))
 	palette_tab = _button(_tabs,"Palette",show_palette.bind(true))
 	tools_tab.toggle_mode = true
@@ -280,17 +305,45 @@ func _button(parent: Control, caption: String, fn: Callable) -> Button:
 	return item
 
 func activate(value: bool) -> void:
+	if not value and scene_mode: set_scene_mode(false)
+
 	wb._last_status_ms = -1000
 	tools.visible = value
 	meters.visible = value
 
 	show_tools(value)
 
+func set_scene_mode(value: bool, kits: bool = false) -> void:
+	if value and composer == null:
+		composer = preload("res://scripts/workbench_scene_composer.gd").new()
+		composer.mount(self)
+		wb.scene_composer = composer
+	if scene_mode != value:
+		_release_focus()
+		_palette_first = false
+		scene_mode = value
+		composer.activate(value and visible)
+		left.get_parent().scroll_vertical = 0
+		right.get_parent().scroll_vertical = 0
+	paint_button.set_pressed_no_signal(not value)
+	scene_button.set_pressed_no_signal(value and not kits)
+	kits_button.set_pressed_no_signal(value and kits)
+	if composer != null and composer.packing != kits:
+		_palette_first = false
+		composer.set_packing(kits)
+		left.get_parent().scroll_vertical = 0
+	for item: Control in paint_controls: item.visible = not value
+	layout.compose_button.visible = not value
+	reflow()
+
+
 func show_tools(value: bool) -> void:
 	if not is_instance_valid(frame): return
 	_release_focus()
 	visible = value
 	set_process(value)
+	if scene_mode: composer.activate(value)
+
 	if not value:
 		frame.offset_left = margins.x
 		frame.offset_right = margins.y
@@ -300,6 +353,11 @@ func show_tools(value: bool) -> void:
 
 
 func _release_focus() -> void:
+	if not is_inside_tree(): return
+
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus != null and is_ancestor_of(focus): focus.release_focus()
+
 	if is_instance_valid(search) and search.has_focus(): search.release_focus()
 	if is_instance_valid(palette) and palette.has_focus(): palette.release_focus()
 
@@ -324,9 +382,16 @@ func _sync_tabs() -> void:
 	_tabs.visible = _single
 	tools_tab.set_pressed_no_signal(not _palette_first)
 	palette_tab.set_pressed_no_signal(_palette_first)
-	_operations.visible = not _single or not _palette_first
-	dock.visible = not _single or _palette_first
-	if not dock.visible: _release_focus()
+	tools_tab.text = ("Kits" if composer.packing else "Library") if scene_mode else "Tools"
+	palette_tab.text = "Cast" if scene_mode else "Palette"
+	_operations.visible = not scene_mode and (not _single or not _palette_first)
+	dock.visible = not scene_mode and (not _single or _palette_first)
+	if composer != null:
+		var show_left := scene_mode and (not _single or not _palette_first)
+		composer.library.visible = show_left and not composer.packing
+		composer.kits.visible = show_left and composer.packing
+		composer.inspector.visible = scene_mode and (not _single or _palette_first)
+	if not dock.visible and not scene_mode: _release_focus()
 
 
 func _style(factor: float) -> void:
@@ -365,13 +430,15 @@ func reflow() -> void:
 	_style(scale_factor)
 	rulers.configure(ruler_button.button_pressed,scale_factor)
 	var gutter: int = rulers.gutter + 2 if rulers.visible else 0
-	var l := roundf(210 * scale_factor)
-	var r := roundf(234 * scale_factor)
-	_single = size.x < 740 + l + r + gutter
+	var l := roundf((250 if scene_mode else 210) * scale_factor)
+	var r := roundf((258 if scene_mode else 234) * scale_factor)
+	_single = size.x < (640 if scene_mode else 740) + l + r + gutter
 	if _single: l = maxf(l,r)
 	var slot := left if _single else right
 	if search.has_focus() or palette.has_focus(): _palette_first = true
 	if dock.get_parent() != slot: dock.reparent(slot,false)
+	if composer != null and composer.inspector.get_parent() != slot: composer.inspector.reparent(slot,false)
+
 	_sync_tabs()
 	var a: Control = _aside.get_parent()
 	var b: Control = right.get_parent().get_parent().get_parent()
@@ -457,6 +524,10 @@ func _process(delta: float) -> void:
 	_remaining -= delta
 	if _remaining > 0: return
 	_remaining = 0.08
+	if scene_mode:
+		composer.refresh()
+		return
+
 	var editor: Control = wb.paint_editor
 	var painting: bool = editor.paint_mode_active()
 	var current: String = editor.tool_name() if painting else wb._tool.get_item_text(wb._tool.selected)

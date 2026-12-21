@@ -82,9 +82,11 @@ func _register_core() -> void:
 	register_action("tools.stop","Stop / Cancel","Cancel gestures and ask active tool owners to Stop; admitted native work finishes safely.",wb.workspace_layout.stop_current_tools)
 	register_action("tools.boat_physics","Boating · Physics Lab","Inspect the selected vessel and experimental hydrodynamics.",wb.pixelboats.open_lab,Callable(),"F9")
 	register_action("workspace.find","Find controls and parameters","Search real fields, limits and context. Enter reveals the control without applying it.",open_controls)
+	register_action("studio.compose","Compose scene","Browse the fleet, place actors, inspect a cast and test play.",wb.workspace_layout.open_scene)
+
 	for tool: String in wb.paint_editor.TOOLS:
 		register_action("paint." + tool.to_lower().replace(" ","_"),"Paint tool: " + tool,"Choose the existing paint tool. Its pause and native-edit guards are unchanged.",
-			wb.paint_editor.select_tool.bind(tool),func() -> String: return "Finish or cancel the current gesture first." if wb._camera_gesture_active() else "")
+			_paint_tool.bind(tool),func() -> String: return "Finish or cancel the current gesture first." if wb._camera_gesture_active() else "")
 
 
 func _identity() -> Dictionary:
@@ -99,6 +101,12 @@ func reason(id: String, ignore_palette: bool = false) -> String:
 	if callback.is_valid():
 		return str(callback.call())
 	return ""
+
+
+func _paint_tool(tool: String) -> void:
+	if wb.scene_composer != null and wb.scene_composer.active:
+		wb.scene_composer.studio.set_scene_mode(false)
+	wb.paint_editor.select_tool(tool)
 
 
 func invoke(id: String, expected_identity: Dictionary = {}) -> bool:

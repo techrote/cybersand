@@ -65,6 +65,7 @@ var _spray_target: Dictionary = {}
 var _spray_queued := false
 var _status := "Choose an inlet or spawn Inlet Runner from the ordinary Pilot / Place model selectors."
 var _installed_scene := ""
+var _hull_actor := 0
 var _launch_scene := ""
 var _inlet_trial := false
 var _inlet_label := ""
@@ -104,8 +105,7 @@ func mount(workbench: Control) -> void:
 	metrics.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	metrics.custom_minimum_size.x = 360.0
 	metrics.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	metrics.text = "W/S thrust · A/D pitch · T tow · Z/Y winch · V bilge · X anchor · F9 machinery"
-	metrics.tooltip_text = Boat.controls()+" T: attach/release tow; Z/Y: reel in/pay out. Hold H to recover your own released cargo. Brush / Eraser remain available during play."
+	metrics.text = "Vessel instruments"
 	# Do not make controls stretch to the height of wrapped telemetry.
 	gauges = HBoxContainer.new()
 	gauges.name = "VesselInstruments"
@@ -449,6 +449,7 @@ func installed() -> void:
 		_sync_fields()
 		return
 	if settings.is_empty():
+		if is_instance_valid(window): _sync_hull_fields()
 		set_pilot_view(false)
 		if _spray_owned:
 			_spray_owned = false
@@ -475,7 +476,7 @@ func installed() -> void:
 		set_pilot_view(true)
 		wb._name.text = "pixelboats-"+_installed_scene
 		pilot_boat.call_deferred()
-		wb.message = "%s ready · P to play. Water Lab opens solver and tuning. W/S thrust, A/D pitch, T tow, Z/Y winch, V bilge. F9 opens machinery and ballast. Brush / Eraser stay live." % Config.item(Config.SCENES,_installed_scene).label
+		wb.message = "%s ready · P to play. Water Lab opens solver and tuning. F9 opens machinery and ballast. Brush / Eraser stay live." % Config.item(Config.SCENES,_installed_scene).label
 		if _inlet_trial and _installed_scene in Inlet.SURFACE and settings.solver == "wave":
 			wb.message += "\nTrial hull · Push by amount is a whole-World Wave setting. Adjust it in Water Lab."
 		if _installed_scene in MaritimeWorlds.ROUTES:
@@ -556,6 +557,10 @@ func change_feel(id: String) -> bool:
 func apply_hull_fields() -> bool:
 	var id := _first_boat()
 	if id == 0: return wb.refuse("Select or place a boat before tuning it.")
+	if id != _hull_actor:
+		_sync_hull_fields()
+		_status = "Vessel changed to #%d. Review the refreshed hull settings before applying." % id
+		return wb.refuse(_status)
 	var options: Dictionary = wb.actor(wb.applied,id).options.duplicate(true)
 	options.mass_multiplier = mass.value
 	options.inertia_multiplier = inertia.value
@@ -603,7 +608,13 @@ func _sync_fields() -> void:
 	amplitude.set_value_no_signal(float(settings.amplitude))
 	period.set_value_no_signal(float(settings.period_ticks))
 	current.set_value_no_signal(float(settings.current))
+	_sync_hull_fields()
+	_update_operation_description()
+
+func _sync_hull_fields() -> void:
 	var id := _first_boat()
+	_hull_actor = id
+	window.title = "CyberSand / Pixelboats — World and vessel" + (" #%d" % id if id > 0 else "")
 	var options: Dictionary = wb.actor(wb.applied,id).get("options",Setup.DEFAULT_OPTIONS)
 	var hydro: Dictionary = options.get("hydromechanics",Boat.hydro_defaults())
 	var engine: Dictionary = options.get("boat",Boat.boat_defaults())
@@ -618,7 +629,6 @@ func _sync_fields() -> void:
 	slam.set_value_no_signal(float(hydro.slam))
 	thrust.set_value_no_signal(float(engine.thrust_multiplier))
 	response.set_value_no_signal(float(engine.throttle_slew))
-	_update_operation_description()
 
 func pending() -> bool:
 	return _pending_driver > 0 or not _driver_install_pending.is_empty() or not _spray_target.is_empty() or persistence.busy() or not persistence.restoring.is_empty()
@@ -665,7 +675,11 @@ func refresh(context: Dictionary) -> void:
 		_pending_config.clear()
 		_pending_save = false
 		_sync_fields()
-	if is_instance_valid(window): status.text = _status
+	if is_instance_valid(window):
+		# This non-modal panel can stay open while inspecting another hull.
+		# Vessel selection must not discard a draft of the shared sea settings.
+		if window.visible and _hull_actor != _first_boat(): _sync_hull_fields()
+		status.text = _status
 	if available: laboratory.refresh(context)
 	if not gauges.visible: return
 	var now := Time.get_ticks_usec()
@@ -679,12 +693,15 @@ func refresh(context: Dictionary) -> void:
 		_steps_per_second = maxf(0.0,float(tick-_last_native_tick)*1000000.0/float(now-_last_measure_usec))
 		_last_measure_usec = now
 		_last_native_tick = tick
-	var state: Dictionary = wb.body_state(_first_boat())
+	var vessel_id := _first_boat()
+	var piloting: bool = vessel_id > 0 and wb.pilot_id() == vessel_id
+	var mode := "Paused" if wb.host.paused else "Vessel #%d" % vessel_id
+	var state: Dictionary = wb.body_state(vessel_id)
 	if state.get("position") is Vector2: navigation.present(state.position)
 	var velocity: Vector2 = state.get("linear_velocity",Vector2.ZERO)
 	var angle := float(state.get("rotation",0.0))
 	metrics.text = "%s · %.1f cells/s · pitch %+.0f° · sim %.1f steps/s · render %.0f fps" % [
-		"Paused" if wb.host.paused else "W/S thrust · A/D pitch · T tow · Z/Y winch · F9 machinery",
+		"W/S thrust · A/D pitch · T tow · Z/Y winch · F9 machinery" if piloting and not wb.host.paused else mode,
 		velocity.x,rad_to_deg(wrapf(angle,-PI,PI)),0.0 if wb.host.paused else _steps_per_second,Engine.get_frames_per_second()]
 	if not _inlet_label.is_empty() and _installed_scene in Inlet.SURFACE and actual_solver == "wave":
 		metrics.text = _inlet_label + " start · " + metrics.text
@@ -712,7 +729,7 @@ func refresh(context: Dictionary) -> void:
 			metrics.text += " · Tanks %.0f%% · Breaches %.0f/%.0f%%" % [100.0*float(mechanics.get("flooding",{}).get("quantity",0))/maxf(1.0,float(mechanics.get("flooding",{}).get("capacity",1))),100.0*float(flood.get("breach_a",0.0)),100.0*float(flood.get("breach_b",0.0))]
 	var full_reading := metrics.text
 	var short_reading := "%.1f cells/s    Pitch %+.0f°    %s" % [velocity.x,rad_to_deg(wrapf(angle,-PI,PI)),
-		"Paused" if wb.host.paused else "W/S thrust · A/D pitch"]
+		"W/S thrust · A/D pitch" if piloting and not wb.host.paused else mode]
 	if rig!=null:
 		var live: Dictionary = rig.pixelboat_state()
 		short_reading += "\nAnchor %s    Ballast %.1f    Trim %+.2f    Payload %d" % [
@@ -720,7 +737,9 @@ func refresh(context: Dictionary) -> void:
 	if "Propeller has no Water contact" in full_reading:
 		short_reading = short_reading.get_slice("\n",0)+"\nPropeller has no Water contact"
 	metrics.text = short_reading
-	metrics.tooltip_text = full_reading+"\n"+_status+"\n"+MaritimeWorlds.guidance(str(_settings().scene),wb.host.world_extent)+"\nT: tow; Z/Y: reel in/pay out; H: own-cargo recovery; V: bilge. F9 opens equipment, tanks and measurements. Ctrl / Space retain the optional gravity experiments; real Water ballast is controlled in the Flooding tab. Native tick rate is independent of rendering."
+	metrics.tooltip_text = full_reading+"\n"+_status
+	if piloting:
+		metrics.tooltip_text += "\n"+MaritimeWorlds.guidance(str(_settings().scene),wb.host.world_extent)+"\nT: tow; Z/Y: reel in/pay out; H: own-cargo recovery; V: bilge. F9 opens equipment, tanks and measurements. Ctrl / Space retain the optional gravity experiments; real Water ballast is controlled in the Flooding tab. Native tick rate is independent of rendering."
 
 func _load_preferences() -> void:
 	var config := ConfigFile.new()

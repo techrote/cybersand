@@ -297,6 +297,7 @@ func _sync_fields(force: bool = true) -> void:
 	var replace_all: bool = force or _displayed_actor != selected
 	if replace_all: _published_fields.clear()
 	_displayed_actor = selected
+	window.title = "CyberSand / Pixelboats Physics Lab · #%d" % selected
 	var state: Dictionary = rig.pixelboat_state()
 	var values: Dictionary = state.get("parameters",state.get("settings",{}))
 	var flood: Dictionary = state.get("flood_settings",{})
@@ -348,10 +349,19 @@ func _sync_fields(force: bool = true) -> void:
 func _field_edited(key: String, displayed: Variant) -> bool:
 	return not _published_fields.has(key) or displayed != _published_fields[key]
 
+func _target_current() -> bool:
+	# Selection can change after a field was drawn but before the next refresh.
+	var id := int(owner._first_boat())
+	if id > 0 and id == _displayed_actor: return true
+	if id > 0: _sync_fields()
+	_message = "Vessel changed. Check the selected vessel before applying."
+	return false
+
 func apply_fields() -> void:
 	if owner.wb.busy():
 		_message = "Finish the current owner transaction before changing parameters."
 		return
+	if not _target_current(): return
 	var rig: Variant = _rig()
 	if rig == null:
 		_message = "Select or place a Pixelboats vessel first."
@@ -401,7 +411,7 @@ func _sync_tow_targets() -> void:
 	tow_target.disabled = tow_targets.is_empty()
 
 func _tow_action(attach: bool) -> void:
-	if owner == null or owner.wb.busy(): return
+	if owner == null or owner.wb.busy() or not _target_current(): return
 	var session: Variant = owner.wb.host.physical_actor_session
 	if session == null: return
 	var source := int(owner._first_boat())
@@ -416,7 +426,7 @@ func _tow_action(attach: bool) -> void:
 
 func _hold_current_depth() -> void:
 	var rig: Variant = _rig()
-	if rig == null or owner.wb.busy(): return
+	if rig == null or owner.wb.busy() or not _target_current(): return
 	var state: Dictionary = owner.wb.body_state(owner._first_boat())
 	if not state.get("position") is Vector2: return
 	var accepted: bool = rig.set_pixelboat_parameters({"depth_hold":true,"depth_target":state.position.y,"emergency_blow":false,"bilge":false})
@@ -425,13 +435,13 @@ func _hold_current_depth() -> void:
 
 func _emergency_ascent() -> void:
 	var rig: Variant = _rig()
-	if rig == null or owner.wb.busy(): return
+	if rig == null or owner.wb.busy() or not _target_current(): return
 	var accepted: bool = rig.set_pixelboat_parameters({"depth_hold":false,"emergency_blow":true,"tank_fill":0.0})
 	_message = "Emergency tank emptying requested. Ascent requires buoyancy and accepting outlets." if accepted else "This vessel refused emergency emptying."
 	_sync_fields()
 
 func reset_defaults() -> void:
-	if owner.wb.busy(): return
+	if owner.wb.busy() or not _target_current(): return
 	var rig: Variant = _rig()
 	if rig == null: return
 	var defaults: Dictionary = rig._definition.get("boat",Boat.boat_defaults()).duplicate(true)
@@ -444,7 +454,7 @@ func reset_defaults() -> void:
 	_sync_fields()
 
 func start_experiment() -> void:
-	if _rig() == null or not owner.pilot_boat(): return
+	if _rig() == null or not _target_current() or not owner.pilot_boat(): return
 	var session: Variant = owner.wb.host.physical_actor_session
 	if session == null: return
 	var item: Dictionary = Laboratory.PRESETS[preset.selected]

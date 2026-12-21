@@ -111,7 +111,7 @@ func installed(serial: int) -> void:
 	match _id:
 		"twins","buckets":
 			wb.workspace_layout.tabs.current_tab = 1
-			wb.workspace_layout.set_collapsed(false)
+			if wb.scene_composer == null or not wb.scene_composer.active: wb.workspace_layout.set_collapsed(false)
 			if _id == "buckets":
 				wb._set_view(Vector2(80,92),Vector2i(396,188))
 			else:

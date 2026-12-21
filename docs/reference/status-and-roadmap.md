@@ -42,6 +42,8 @@ canvas with a shared camera and actor simulation region. Ridgeline tests
 off-thread generation and prepared reads on an actor-free strip. Independent
 GEN006 areas retain their existing catch-up clock. Desktop proof only.
 
+**Current local Windows candidate.** [Scene composition and cast kits](../architecture/workbench-interoperability.md#scene-composition-and-cast-kits) add a model browser, placement masks, per-instance inspection, tuning and reusable cast groups to Studio. Gameplay and authoring share one World. Test play uses a disposable copy of the authored start.
+
 **Approved direction.** PixelBoats, PixelTanks, PixelFlyers and ObjectShard must compose in one editable pixel World. Full integration remains open. The [current boundaries and ordered work](../architecture/workbench-interoperability.md) distinguish ordinary actor placement from dedicated workshops, exclusive leases and separate save formats.
 
 

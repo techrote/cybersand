@@ -213,8 +213,57 @@ during handoff, sparse IDs after removal and the off control. The test
 inherits headless focus from the lifetime harness.
 
 ## 5. Workbench authoring
+### Scene composition and cast kits
 
-**Planned across all categories.** Place, inspect, tune, duplicate, remove,
+**Current on the experimental Windows player, 21 December 2026.**
+Open Compose or choose Studio → Scene (launch flag `--compose`). Paint returns
+to the same map. At narrow widths switch between Library and Cast. Search the
+catalogue for a model, capability or control. Double-click or use Place while
+paused. Pick a grid size, Q/E for 15°, Shift for 1°, left-click to submit, Esc
+or right-click to cancel. Mint means clear of the sampled footprints. The
+ordinary owner still validates placement. Red shows a conflict with a saved
+spawn, a current assembly or the extent. Duplicate keeps the original angle.
+No actor becomes a cell stencil.
+
+Inspect and Pilot are independent. Arrange moves a paused assembly. Live grab
+is temporary during play. M and I are mass and inertia multipliers. A star
+means unapplied. Apply before changing selection. Profile-driven aircraft use
+their own settings. Edit actor opens the full equipment, controller, capacity
+and tuning inspector. The applied settings and material history travel with
+Save start. Test play launches a disposable desktop copy while the editor stays
+paused. Close it to return. Deposit bucket cargo and finish Structures first.
+
+Under Kits, select 1–16 members from the authored start, choose an anchor,
+name the kit and save. Switch maps using Scene → Open a practice map. Place
+together submits one retained change with fresh consecutive IDs, the anchor
+first. The gold shape in the preview is the anchor. Relative spawn offsets,
+controllers, equipment, tuning and internal peer relationships travel together.
+External peer references, incompatible assemblies, an exhausted destination
+budget and overlapping spawns are refused. Arrange the original spawns first.
+The kit excludes terrain, objectives and transient motion. These presets stay
+in the current profile under `user://workbench-kits`, up to 256 names and 1 MiB
+per entry. Use a fresh name each time. The cast remains part of ordinary saves
+even without the kit folder.
+
+The Scene view submits existing Workbench actions. Saved and live assembly
+rectangles are captured once while paused and rechecked at commit. Invalidation
+tracks the physical epoch, World generation and accepted tick. A fresh document
+retires inspector drafts, including IDs reused for another actor. Queued
+flight tuning and vessel panels bind to a specific target. Generated, layered
+and flattened readers share Setup numeric canonicalisation after validation.
+The World, Rapier, tick ownership and file formats for levels are unchanged.
+
+Run the desktop interoperability runner with `--graphical --cases phase5 test-play`.
+The same-profile author-pair cases use separate processes. The scene-composer
+case places, tunes and pilots a crawler, duplicates and removes a peer, stamps
+the original pair on Transfer Quay, then returns to Paint. Start-format coverage
+is in `res://tests/test_workbench_start_formats.gd`. These checks exercise
+desktop authoring. Browser and arbitrary live-state restoration remain outside
+this result.
+
+
+
+**Remaining scope across all categories.** Place, inspect, tune, duplicate, remove,
 possess, release, edit terrain, save and reopen through ordinary controls.
 Keep the existing [authored start semantics](shared-workbench-authoring-data.md).
 Preserve actor options, spawn, edits and supported environmental configuration.

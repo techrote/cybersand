@@ -39,6 +39,8 @@ const MENU_SEPARATOR := 300
 const WINDOW_REFLOW_META := "cybersand_workbench_window_reflow"
 var wb: Control
 var quick_actions: HFlowContainer
+var compose_button: Button
+
 var collapse_button: Button
 var stop_button: Button
 var blueprint_toggle: CheckButton
@@ -120,6 +122,8 @@ func mount(workbench: Control) -> void:
 		if is_instance_valid(wb.get("actions")): wb.actions.open_palette(),
 		"Search actions and shortcuts · Ctrl+K")
 	canvas_button = _button(quick_actions,"Canvas",toggle_canvas,"Fold tools and instruments. Restore the previous layout with Ctrl+Shift+F1.")
+	compose_button = _button(quick_actions,"Compose",open_scene,"Browse, place, inspect and pilot actors on this canvas.")
+
 	canvas_button.toggle_mode = true
 
 	var popup: PopupMenu = workspace_menu.get_popup()
@@ -445,6 +449,8 @@ func _blueprint_changed(value: bool) -> void:
 
 
 func stop_current_tools() -> void:
+	if wb.scene_composer != null: wb.scene_composer.cancel()
+
 	wb._cancel()
 	if wb.paint_editor != null: wb.paint_editor.cancel()
 	if wb.is_flatten_pending(): wb.cancel_flatten()
@@ -638,6 +644,14 @@ func show_simulation_area() -> void:
 	wb._details.show()
 	shelf.ensure_control_visible.call_deferred(wb.simulation_scope.picker)
 	wb.simulation_scope.picker.grab_focus()
+
+
+func open_scene() -> void:
+	if canvas_only: toggle_canvas()
+	if preset != "Studio" and not apply_preset("Studio"): return
+	set_collapsed(true)
+	studio.show_tools(true)
+	studio.set_scene_mode(true)
 
 
 func _preset_row() -> void:

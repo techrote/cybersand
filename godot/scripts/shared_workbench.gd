@@ -148,6 +148,9 @@ var _last_status_ms := -1000
 var _runtime_label := ""
 var _processor_label := ""
 var workspace_layout: Node
+var scene_composer: RefCounted
+var _start_in_scene := "--compose" in OS.get_cmdline_user_args()
+
 var goal: Control
 var wideworld: Node
 var frontier: Node
@@ -970,7 +973,7 @@ func _fill_roster() -> void:
 	_roster.get_popup().hide()
 	_roster.clear()
 	_roster_models.clear()
-	_roster.add_item("Observer / no human pilot",0)
+	_roster.add_item("Observer" if _pilot_by_instance else "Observer / no human pilot",0)
 	if _pilot_by_instance:
 		# Authored IDs remain stable when a peer is removed and its slot is
 		# reused. Never use the OptionButton index or model as that identity.
@@ -1852,13 +1855,20 @@ func installed(candidate: Dictionary) -> void:
 	if authored_load:
 		message = "Loaded authored start · %s. Applied Water: %s. %s" % [
 			_name.text,_water_identity(host.tower_context),water_lab.AUTHORED_WATER_SCOPE]
-	if is_instance_valid(_actor_panel): _actor_panel.refresh(true)
+	if is_instance_valid(_actor_panel):
+		if not retained_cells: _actor_panel.document_replaced()
+		_actor_panel.refresh(true)
+	if scene_composer != null: scene_composer.installed(retained_cells)
 	if reciprocal_panel != null: reciprocal_panel.native_installed(candidate)
 	pixelboats.installed()
 	wideworld.installed(installed_request_serial,retained_cells)
 	frontier.installed(installed_request_serial,retained_cells)
 
 	yard.installed(installed_request_serial)
+	if _start_in_scene:
+		_start_in_scene = false
+		workspace_layout.open_scene.call_deferred()
+
 	route.installed()
 
 
@@ -2035,7 +2045,7 @@ func select_instance(id: int, installing: bool = false) -> bool:
 	for key: String in _fields:
 		_fields[key].value = options[key]
 		var fleet_tuning: bool = Fleet.index_for_id(str(a.get("model",""))) >= 0
-		var flight_plant: bool = str(a.get("model","")) in ActorCatalog.Flight.IDS
+		var flight_plant: bool = str(a.get("model","")) in ActorCatalog.Flight.IDS or ActorCatalog.PixelFlyers.has_model(str(a.get("model","")))
 		_fields[key].editable = not a.is_empty() and (fleet_tuning or key == "budget" or (not flight_plant and key in ["mass_multiplier","inertia_multiplier"]))
 	if not a.is_empty():
 		_position[0].value = a.spawn[0]
@@ -2087,10 +2097,12 @@ func pilot_model(model: String) -> bool:
 	return ok
 
 
-func place(model: String, pos: Vector2) -> bool:
+func place(model: String, pos: Vector2, rotation_degrees: float = 0.0) -> bool:
 	if busy() or applied.is_empty(): return refuse("Wait for the current owner transaction.")
 	var next := applied.duplicate(true)
 	next.actors.append(Setup.instance(model,int(next.next_id),pos))
+	if rotation_degrees != 0.0: next.actors.back()["spawn_rotation_degrees"] = rotation_degrees
+
 	next.selected = next.next_id
 	next.next_id = int(next.next_id)+1
 	return _change_actor(next,int(next.selected),"Placed")
@@ -2107,7 +2119,7 @@ func _replace_actor(model: String) -> bool:
 	# A model change keeps the selected instance's applied comparison tuning.
 	# Independent placement and the explicit Defaults action still use defaults.
 	for key: String in old.options:
-		if key == "budget" or (key in ["mass_multiplier","inertia_multiplier"] and model not in ActorCatalog.Flight.IDS) \
+		if key == "budget" or (key in ["mass_multiplier","inertia_multiplier"] and model not in ActorCatalog.Flight.IDS and not ActorCatalog.PixelFlyers.has_model(model)) \
 				or (Fleet.index_for_id(model) >= 0 and key in Setup.DEFAULT_OPTIONS):
 			replacement.options[key] = old.options[key]
 		elif old.model == model:
@@ -2762,6 +2774,9 @@ func _input(event: InputEvent) -> void:
 	if modal_input_blocked():
 		_pan = false
 		return
+	if scene_composer != null and scene_composer.key_input(event):
+		get_viewport().set_input_as_handled()
+		return
 	if host != null and not applied.is_empty() and pixelflyers_key(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -2876,6 +2891,8 @@ func _world_input(event: InputEvent) -> void:
 	# own gesture routing remains unchanged when that separate job is idle.
 	if reciprocal_panel != null and reciprocal_panel.busy(): return
 	if reciprocal_panel != null and reciprocal_panel.world_input(event): return
+	if scene_composer != null and scene_composer.world_input(event): return
+
 	if is_instance_valid(strata) and strata.world_input(event): return
 	if actor_interaction != null and actor_interaction.world_input(event): return
 	if not applied.is_empty() and paint_editor != null and paint_editor.world_input(event): return
