@@ -63,6 +63,11 @@ CASES = {
     "transfer-quay": Case(3),
     "quay-overload": Case(3, script="test_workbench_transfer_quay", args=("--overload",)),
     **OWNERSHIP,
+    "instance-pilot": Case(4, args=("--pilot-by-instance",), captures=("twin-pilots", "observer")),
+    "model-pilot": Case(4, script="test_workbench_instance_pilot", captures=("model-pilot",)),
+    "pilot-experiment": Case(4, args=("--pilot-by-instance",)),
+    "pilot-custody": Case(4, script="test_workbench_track_tools", args=("--pilot-by-instance", "--pilot-custody"),
+                          captures=("raised", "deposited")),
     "tracked-terrain": Case(4, "WORKBENCH_TRACKED_TERRAIN"),
     "track-course": Case(4),
     "track-fleet": Case(4, args=("--drive",)),
@@ -138,6 +143,8 @@ GROUPS = {
     **{f"phase{i}": [key for key, case in CASES.items() if case.phase == i]
        for i in sorted({case.phase for case in CASES.values()})},
 }
+# The capacity test also exercises the original authored-save route.
+GROUPS["phase4"].append("tracked")
 GROUPS["authoring"] = GROUPS["phase10"]
 GROUPS["showcase"] = GROUPS["phase12"]
 
@@ -351,6 +358,28 @@ def parse_result(folder, marker, native, revision, name="", graphical=False):
         raise ValueError("missing or nonzero provider request count")
     if marker == "PAINT_EDITOR_WORKBENCH" and row.get("reopen") != "":
         raise ValueError("transparent paste did not run the author route")
+    if name in ("instance-pilot", "model-pilot", "pilot-custody", "pilot-experiment"):
+        receipts = row.get("receipts")
+        if not isinstance(receipts, list) or not all(isinstance(r, dict) for r in receipts):
+            raise ValueError("missing pilot receipts")
+        if name == "model-pilot":
+            if (len(receipts) != 1 or receipts[0].get("role") != "catalogue"
+                    or receipts[0].get("pilot") != 2 or receipts[0].get("entries", 0) <= 5):
+                raise ValueError("missing first matching model control")
+        elif name == "instance-pilot":
+            if (not receipts or receipts[-1].get("role") != "installed" or receipts[-1].get("observer") != 0
+                    or not any(r.get("first_commands", 0) > 0 and r.get("second_commands", 0) > 0 for r in receipts)):
+                raise ValueError("missing independent drives or pilot removal")
+        elif name == "pilot-custody":
+            end = receipts[-1] if receipts else {}
+            if (end.get("actor") != 7 or end.get("peer") != 1 or end.get("collected", 0) <= 0
+                    or end.get("collected") != end.get("released")
+                    or end.get("initial_sand") != 3024 or end.get("final_sand") != 3024):
+                raise ValueError("unverified two-bucket material balance")
+        elif (not receipts or receipts[-1].get("scenario") != "pilot experiment"
+              or not any(r.get("history_before", 0) > 0 and r.get("history_before") == r.get("history_after")
+                         and r.get("pump") is False for r in receipts)):
+            raise ValueError("missing stopped experiment")
     if name in ("mixed-document", "mixed-reopen"):
         receipt = row.get("receipts")
         if not isinstance(receipt, list) or not receipt or not all(isinstance(item, dict) for item in receipt):

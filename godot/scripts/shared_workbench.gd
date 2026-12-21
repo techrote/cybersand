@@ -957,9 +957,17 @@ func load_ambient_example(example_id: String) -> bool:
 	return true
 
 
+func set_pilot_by_instance(enabled: bool) -> void:
+	# Switching how we browse must not seize control or place an actor.
+	if enabled == _pilot_by_instance: return
+	_pilot_by_instance = enabled
+	_fill_roster()
+	_sync_roster()
+
+
 func _fill_roster() -> void:
 	# A popup from the previous document must not select a row in this one.
-	if _pilot_by_instance: _roster.get_popup().hide()
+	_roster.get_popup().hide()
 	_roster.clear()
 	_roster_models.clear()
 	_roster.add_item("Observer / no human pilot",0)
@@ -988,6 +996,7 @@ func _fill_roster() -> void:
 
 
 func _sync_roster() -> void:
+	if pixelboats != null: pixelboats.laboratory.pilot_changed()
 	if _pilot_by_instance:
 		_roster.select(_roster.get_item_index(pilot_id()))
 		return
@@ -1009,7 +1018,8 @@ func _roster_changed(index: int) -> void:
 		return
 
 	_sync_roster()
-	if index == 0: release_pilot()
+	if index == 0:
+		if _editable(): release_pilot()
 	elif index <= _roster_models.size(): pilot_model(_roster_models[index-1])
 
 
@@ -1040,13 +1050,16 @@ func pilot_instance(id: int) -> bool:
 	var a := actor(applied,id)
 	if a.is_empty() or not ActorCatalog.supports(str(a.model),"human"):
 		return refuse("This actor cannot be piloted.")
-	pixel_flight.cancel_experiment()
-	_cancel()
-	var control := ActorCatalog.control_for(a)
-	if control.source != "human": _pilot_returns[id] = control.duplicate(true)
+	var prior := ActorCatalog.control_for(a)
+	var control := prior.duplicate(true)
 	control.source = "human"
 	control.enabled = true
-	if not set_actor_control(id,control): return false
+	if not _commit_control(id,control): return false
+	# Remember a takeover only after acknowledgement, including a stopped
+	# controller. Re-selecting the same pilot must not overwrite the return.
+	if prior.source != "human" or not prior.enabled: _pilot_returns[id] = prior
+	pixel_flight.cancel_experiment()
+	_cancel()
 	_pilot_instance_id = id
 	pilot_slot = host.physical_actor_session.slot_for_instance(id)
 	select_instance(id)
@@ -1062,19 +1075,24 @@ func hand_back_pilot() -> bool:
 	if a.is_empty(): return refuse("No human pilot to hand back.")
 	pixel_flight.cancel_experiment()
 	var control: Dictionary = _pilot_returns.get(id,ActorCatalog.default_control(str(a.model))).duplicate(true)
-	if control.source == "human":
+	if not _pilot_returns.has(id) and control.source == "human":
 		# Models without a scripted driver can still coast and be reclaimed.
 		control.source = "scripted" if ActorCatalog.supports(str(a.model),"scripted") else "passive"
-	control.enabled = true
 	# A fallback hand-back changes producer, never the authored starting item.
 	control.usable_index = ActorCatalog.control_for(a).usable_index
 	if not set_actor_control(id,control): return false
-	_pilot_returns.erase(id)
-	message = "Handed #%d back to %s control without rebuilding its body." % [id,control.source]
+	message = "Handed #%d back to %s control%s." % [id,control.source,"" if control.enabled else " (decisions stopped)"]
 	return true
 
 
 func set_actor_control(id: int, control: Dictionary) -> bool:
+	if not _commit_control(id,control): return false
+	# An explicit controller edit supersedes a previous temporary takeover.
+	_pilot_returns.erase(id)
+	return true
+
+
+func _commit_control(id: int, control: Dictionary) -> bool:
 	if not _editable() or host.physical_actor_session == null: return false
 	var a := actor(applied,id)
 	if a.is_empty(): return refuse("Unknown actor instance.")
@@ -1684,7 +1702,12 @@ func installed(candidate: Dictionary) -> void:
 	applied = candidate.duplicate(true)
 	pixel_flight.installed.call_deferred(retained_flight_view,installed_request_serial)
 	if is_instance_valid(strata): strata.play_installed()
+	# Never reinterpret an explicit Observer save as "pick any Human".
+	# In installed mode, edits preserve Observer and a removed pilot cannot
+	# transfer control to the next actor that happens to occupy its slot.
+	var choose_initial := _pending_pilot_id < 0 and (not retained_cells or not _pilot_by_instance)
 	var desired_pilot := _pending_pilot_id if _pending_pilot_id >= 0 else _pilot_instance_id
+	if _pilot_by_instance and choose_initial: desired_pilot = int(applied.selected)
 	_pending_pilot_id = -1
 	_pilot_instance_id = 0
 	pilot_slot = -1
@@ -1692,7 +1715,7 @@ func installed(candidate: Dictionary) -> void:
 		var desired := actor(applied,desired_pilot)
 		if not desired.is_empty() and ActorCatalog.control_for(desired).source == "human" and ActorCatalog.control_for(desired).enabled:
 			_pilot_instance_id = desired_pilot
-		else:
+		elif choose_initial:
 			for a: Dictionary in applied.actors:
 				if ActorCatalog.control_for(a).source == "human" and ActorCatalog.control_for(a).enabled:
 					_pilot_instance_id = int(a.id)
@@ -3011,7 +3034,15 @@ func _process(_delta: float) -> void:
 			for a: Dictionary in applied.get("actors",[]):
 				var slot: int = host.physical_actor_session.slot_for_instance(int(a.id))
 				var control := ActorCatalog.control_for(a)
-				labels[slot] = {"text":"#%d %s · %s" % [a.id,a.model,"PILOT" if int(a.id) == pilot_id() else control.source],
+				var role := "PILOT" if int(a.id) == pilot_id() else str(control.source)
+				var caption := "#%d %s · %s" % [a.id,a.model,role]
+				if _pilot_by_instance:
+					# #2 and #4 may be the same model within one label width.
+					# A human-capable peer has no live keyboard authority.
+					if not control.enabled: role = "stopped"
+					elif role == "human": role = "idle"
+					caption = "#%d · %s" % [a.id,role]
+				labels[slot] = {"text":caption,
 					"color":Color("ffd37b") if int(a.id) == pilot_id() else (Color("c4b4ff") if control.source == "policy" else Color("82e3bb")),
 					"selected":int(a.id) == selected_id()}
 		host.physical_actor_overlay.show_actor_labels(labels)

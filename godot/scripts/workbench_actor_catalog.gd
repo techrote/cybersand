@@ -8,6 +8,7 @@ const Player = preload("res://scripts/player_actor_catalog.gd")
 const PixelFlyers = preload("res://scripts/pixelflyers/catalogue.gd")
 const Flight = preload("res://scripts/physical_flight_profile.gd")
 const Tracked = preload("res://scripts/pixeltanks/workbench_tracked_profile.gd")
+const TrackEnvironment = preload("res://scripts/pixeltanks/workbench_track_environment.gd")
 const Boats = preload("res://scripts/pixelboat_profile.gd")
 const Equipment = preload("res://scripts/physical_usable_equipment.gd")
 const Loadouts = preload("res://scripts/physical_usable_loadouts.gd")
@@ -175,7 +176,8 @@ static func control_error(model: String, value: Variant) -> String:
 # barrel consumes one body and one proxy; a compound flyer may consume more
 # proxies than bodies. Repeated models share only copied count calculations.
 static func resource_usage(actors: Array) -> Dictionary:
-	var result := {"actors":actors.size(), "ambient_controllers":0, "bodies":0, "proxies":0, "joints":0, "authored_links":0, "error":""}
+	var result := {"actors":actors.size(), "ambient_controllers":0, "bodies":0, "proxies":0, "joints":0,
+		"authored_links":0, "track_sections":0, "max_track_sections":TrackEnvironment.MAX_SECTIONS, "error":""}
 	var counts := {}
 	for slot: int in actors.size():
 		var actor: Variant = actors[slot]
@@ -197,13 +199,19 @@ static func resource_usage(actors: Array) -> Dictionary:
 			var joints := 0
 			for joint: Dictionary in data.get("joints", []):
 				joints += 3 if joint.type == "spring" else (2 if joint.type == "slide" else 1)
+			# Each virtual drive section needs its own worker terrain crop.
+			# Neither sampled rollers nor attached implements request one.
+			var sections := 0
+			if Tracked.has_model(model) and data.vehicle.track_architecture == "raycast_virtual":
+				sections = int(data.vehicle.section_count)
 			counts[model] = {"bodies":count, "proxies":proxy_count(model,actor.get("pixelflyers",{})),  "joints":joints,
 				"authored_links":data.get("joints", []).size(),
+				"track_sections":sections,
 				"material_tool":data.get("tracked_equipment",{}).get("kind","") in ["blade","excavator"]}
 		if slot >= Tracked.TrackedEquipment.MAX_OWNERS and counts[model].material_tool:
 			result.error = "Blade and bucket carriers need a slot among the first four actors. Place them before the other vehicles."
 			return result
-		for key: String in ["bodies", "proxies", "joints", "authored_links"]:
+		for key: String in ["bodies", "proxies", "joints", "authored_links", "track_sections"]:
 			result[key] += int(counts[model][key])
 	return result
 
@@ -217,6 +225,8 @@ static func capacity_error(actors: Array, capacity: Dictionary = {}) -> String:
 	var used := resource_usage(actors)
 	if not str(used.error).is_empty(): return str(used.error)
 	if used.ambient_controllers > MAX_AMBIENT_CONTROLLERS: return AMBIENT_CAPACITY_ERROR
+	if used.track_sections > used.max_track_sections:
+		return "Composition needs %d virtual track sections. The terrain sampler supports %d. Remove a virtual crawler or use a sampled Scout." % [used.track_sections, used.max_track_sections]
 	if int(used.bodies) > int(limits.body_limit) or int(used.proxies) > int(limits.proxy_limit):
 		return "Composition needs %d physical bodies and %d native masks; configured budgets are %d and %d. Equipment retains its slot when released." % [used.bodies, used.proxies, limits.body_limit, limits.proxy_limit]
 	return ""

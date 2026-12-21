@@ -756,7 +756,12 @@ func key(event: InputEvent) -> bool:
 	if focus is LineEdit or focus is TextEdit: return false
 	if event.keycode in preload("res://scripts/pixelflyers/input.gd").KEYS: return true
 	if event.keycode==KEY_B or event.keycode==KEY_G:
-		if pilot!=workbench.selected_id(): return false
+		if pilot!=workbench.selected_id():
+			# These keys are already owned by the pilot. Letting them fall
+			# through to Burst or Drain would edit an unrelated World source.
+			if event.pressed and not event.echo:
+				workbench.message = "Inspect the piloted aircraft (#%d) before changing ballast." % pilot
+			return true
 		if event.pressed and not event.echo:
 			var state: Dictionary = snapshot().state
 			edit("ballast",{"value":fmod(float(state.get("ballast",0.0))+1.0,6.0)}) if event.keycode==KEY_B else edit("drop_weight")

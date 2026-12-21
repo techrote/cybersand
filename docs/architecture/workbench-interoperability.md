@@ -4,7 +4,7 @@ status: Approved design
 document-kind: contract
 scope: Permanent requirements, current integration boundaries and staged acceptance of mixed Workbench sessions
 canonical-for: [workbench-feature-interoperability]
-last-reviewed: 2026-12-20
+last-reviewed: 2026-12-21
 related-documents: [shared-workbench-authoring-data.md, cumulative-workbench-mechanics.md, rapier-owned-physics-sessions.md, ../decisions/ADR-007-rigid-body-cellular-coupling.md, ../decisions/ADR-008-bounded-approximate-fidelity.md, ../decisions/ADR-009-rapier-2d-rigid-body-backend.md]
 ---
 
@@ -135,17 +135,38 @@ the ordinary Workbench open for manual recovery.
 
 ## 4. Reusable actor capabilities
 
-**Planned.** Extend the existing catalogue and physical session. Keep model IDs,
-authored instance IDs, ephemeral slots and physics identities distinct. Start
-tracked integration with a single sampled chassis on painted solid ground using
-a namespaced model ID. The saved ID `scout` already names a different rig.
-Reuse the vehicle definitions and drive code. Add deformable contacts, load and
-equipment only with worker-owned sampling, custody and accepted mass updates.
-Avoid an extra terrain solver or private tick inside the rig.
+**Current local desktop candidate.** The existing catalogue and physical
+session cover the [tracked fleet](#reusable-tracked-fleet--windows-20-december-2026).
+The sampled chassis on painted solid ground uses `pixeltank_scout`. The
+saved ID `scout` names a different rig. Virtual sections use worker-owned
+terrain samples. The catalogue checks the same 16-section limit as the
+bridge before replacing a World. Centipede consumes two, a virtual Scout
+consumes one and the sampled Scout consumes none. The first-four slot limit
+on bucket and blade owners still applies. Attachments add no drive sections.
+
+| Identity | Owner and lifetime | Example in Bucket exchange |
+|---|---|---|
+| Model | Catalogue recipe shared by peers | `pixeltank_excavator_virtual` |
+| Authored instance | Document, survives reorder and supported reopen | #7 |
+| Live slot | Current physical session, resolved from installed ID | 1 |
+| Body | Rig part and Rapier RID, valid only in that live space | tool part 3 |
+| Bucket | Current native material owner, matched to request and generation | 2 |
+
+The existing rig runs on the shared clock. A new pilot cannot spend a peer's
+cargo. Accepted native collection and release receipts drive the corresponding
+mass update. A refused request transfers nothing. This does not establish
+unlimited drive sections or general granular load transfer.
 
 ### Pilot by instance
 
-**Experimental desktop slice, 21 December 2026.** Start with
+**Experimental desktop, 21 December 2026.** Toggle **By instance** beside
+Pilot in **Actors & sources**. It changes the list without taking control,
+spawning a rig or rebuilding the World. The original model catalogue remains
+the default. For a prepared pair use `-- --mixed-yard=twins --pilot-by-instance`.
+Gold marks the keyboard owner. An idle label denotes an unpiloted human
+controller. The ring marks inspection.
+
+To build the same pair from scratch, start with
 `-- --mixed-yard=quay --pilot-by-instance`. In Actors & sources, Pilot
 lists Observer and only installed actors that support human control.
 Each row begins with the authored instance ID. Hover to see the model ID.
@@ -165,7 +186,27 @@ authored actor ID, resolved to the current session slot, takes
 precedence. No saved schema or model ID changes. Omit the launch flag
 to keep the original catalogue, including model-based creation.
 
-Run `res://tests/test_workbench_instance_pilot.gd` with and without
+In this mode a retained edit preserves Observer. Removing the pilot releases
+input. Explicit Observer on a voyage is honoured in either list. Releasing
+input differs from Hand back, which restores the acknowledged prior controller
+including stopped decisions. Explicit controller edits replace that return
+target. Switching away during a timed boating experiment ends its schedule
+and freezes its graph. Use Clear measurement history or run a new experiment
+to resume logging. While piloting Wisp, inspect that aircraft before B or G.
+These keys cannot leak into the unrelated Burst and Drain tools.
+
+For two excavators use `-- --mixed-yard=buckets --pilot-by-instance`. Play,
+let the machines land, then tap H and G on #7. Once braced, briefly hold
+I+L+O, then M. Lift with K+J+Y. Switch to #1, hold N, select #7 and release.
+Press N again to deposit. Strokes depend on timing and the contents of
+the bucket. Restore start for another try. Both examples are plain starts
+available via Commands. With the catalogue selected, turn on By instance
+to choose the second vehicle.
+
+Run the graphical phase4 group with `tools/ci/run_workbench_interoperability.py`.
+It includes both picker modes, the Lab handoff, Bucket exchange and the
+catalogue capacity control. For the focused selector test run
+`res://tests/test_workbench_instance_pilot.gd` with and without
 `-- --pilot-by-instance` on the prepared desktop player. This check covers
 duplicate creation, refused handoff, actual independent drive, identity
 during handoff, sparse IDs after removal and the off control. The test

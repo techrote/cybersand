@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-20
+last-reviewed: 2026-12-21
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -12,8 +12,9 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 ## Continuous Workbench integration — 20 December 2026
 
-The separate [Phase 4 pilot slice](../architecture/workbench-interoperability.md#pilot-by-instance)
-adds an opt-in installed-instance selector for duplicate models. The
+The separate [Phase 4 desktop candidate](../architecture/workbench-interoperability.md#pilot-by-instance)
+adds an opt-in installed-instance selector, Twin Scouts, Bucket exchange,
+controller hand-back protection and terrain-section preflight. The
 default Pilot catalogue and authored-start formats remain unchanged.
 
 

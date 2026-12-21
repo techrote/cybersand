@@ -15,6 +15,9 @@ func run() -> void:
 	check("first four" in Catalog.capacity_error(too_late),"material tool limit also applies to a repeated model")
 	too_late.pop_back()
 	check(Catalog.capacity_error(too_late).is_empty(),"four actors with an excavator first fit")
+	var tools := Catalog.resource_usage(too_late)
+	check(tools.track_sections == 1 and tools.bodies > 4,
+		"only the excavator drive section samples terrain, excluding tools and sampled Scouts")
 
 	check(Tracked.ID not in baseline and Catalog.ids(true).slice(0,baseline.size()) == baseline,
 		"opt-in composition preserves the original ordered catalogue")
@@ -35,6 +38,7 @@ func run() -> void:
 		if await until(installed,"ordinary inlet installed"): await _drive()
 	check(completed, "full three-actor playthrough completed")
 	release_keys()
+	if completed: await _track_capacity()
 	if not saved_path.is_empty() and FileAccess.file_exists(saved_path): DirAccess.remove_absolute(saved_path)
 	print("WB_TRACKED ",JSON.stringify({"checks":checks,"failures":failures,"native":_native_sha256,"motion":phases}))
 	if host != null:
@@ -42,6 +46,35 @@ func run() -> void:
 		await process_frame
 		await process_frame
 	quit(0 if failures.is_empty() else 1)
+
+func _track_capacity() -> void:
+	# Leave an unused logical slot and ample bodies/masks. Only the terrain
+	# sampler should reject another virtual drive section.
+	var doc := Setup.fresh(ui.applied.liquid_policy,Vector2i(1024,512))
+	doc.sandbox_capacity = Setup.SandboxCapacity.defaults()
+	doc.sandbox_capacity.logical_limit = 10
+	for i: int in 8:
+		doc.actors.append(Setup.instance("pixeltank_centipede_virtual",i+1,Vector2(92+i*110,320)))
+	doc.actors.append(Setup.instance(Tracked.ID,9,Vector2(960,320)))
+	doc.selected = 1
+	doc.next_id = 10
+	var used := Setup.SandboxCapacity.summary(doc.actors,doc.sandbox_capacity)
+	if not check(used.track_sections==16 and used.max_track_sections==16 and Setup.validate(doc).is_empty(),
+			"eight articulated Centipedes and a sampled Scout fit the terrain budget"): return
+	if not check(ui.apply(doc),"prepare full section capacity / "+str(ui.message)): return
+	if not await until(installed,"full capacity installed"): return
+	var session: Node = host.physical_actor_session
+	if not check(ui.applied.actors.size()==9 and session.bridge._track_sections.size()==used.track_sections \
+			and ui.pilot_instance(1),"authoring count matches the installed bridge / "+str(ui.message)): return
+	var before: Dictionary = ui.applied.duplicate(true)
+	var generation := int(host.last_uploaded_world_generation)
+	var worker: Object = host.simulation_worker
+	var accepted: bool = ui.place("pixeltank_scout_virtual",Vector2(960,180))
+	check(not accepted and "17 virtual track sections" in ui.message and "16" in ui.message,
+		"refuse section 17 before preparing a replacement / "+str(ui.message))
+	check(installed() and ui.applied==before and ui.pilot_id()==1 and host.physical_actor_session==session \
+		and host.simulation_worker==worker and host.last_uploaded_world_generation==generation,
+		"capacity refusal preserves the active document, pilot, session, worker and World")
 
 func _drive() -> void:
 	var scene: Dictionary = ui.applied.duplicate(true)

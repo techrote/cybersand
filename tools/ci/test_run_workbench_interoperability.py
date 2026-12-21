@@ -97,6 +97,11 @@ class Interoperability(unittest.TestCase):
         self.assertEqual(runner.select(["pace", "pace-shared"]), ["pace-stock", "pace-shared"])
         self.assertIn("mixed-reopen", runner.select(["quick"]))
         self.assertIn("pause-transfer", runner.select(["phase4,phase6"]))
+        self.assertTrue({"tracked", "model-pilot", "instance-pilot", "pilot-custody", "pilot-experiment"}
+                        <= set(runner.select(["phase4"])))
+        self.assertEqual(runner.CASES["model-pilot"].args, ())
+        self.assertEqual(runner.CASES["pilot-custody"].args, ("--pilot-by-instance", "--pilot-custody"))
+
         self.assertTrue({"mixed-document", "mixed-reopen", "route-codec", "goal"} <= set(runner.select(["saves"])))
         self.assertTrue({"track-tools", "track-refusal", "ferry", "route"} <= set(runner.select(["controls"])))
         self.assertTrue({"quay-overload", "relay-miss", "pause-transfer"} <= set(runner.select(["scope"])))

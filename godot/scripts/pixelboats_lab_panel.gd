@@ -53,6 +53,7 @@ var experiment_actor := 0
 var experiment_action: Dictionary = {}
 var _last_experiment_tick := -1
 var _last_observed_tick := -1
+var _history_sealed := false
 var _displayed_actor := 0
 var _published_fields: Dictionary = {}
 var _last_report: Dictionary = {}
@@ -259,6 +260,7 @@ func installed() -> void:
 	stop_experiment()
 	if owner != null and owner._first_boat() == 0: _restore_speed()
 	laboratory = Laboratory.new()
+	_history_sealed = false
 	_last_observed_tick = -1
 	_last_report.clear()
 	if is_instance_valid(window): _sync_fields()
@@ -456,6 +458,7 @@ func start_experiment() -> void:
 		_message = "Experiment was refused."
 		return
 	experiment_actor = owner.wb.pilot_id()
+	_history_sealed = false
 	experiment_active = true
 	experiment_action = BoatInput.from_state({})
 	_last_experiment_tick = -1
@@ -467,13 +470,25 @@ func _show_preset_help(index: int) -> void:
 	preset_help.text = str(Laboratory.PRESETS[index].get("help",""))
 	preset.tooltip_text = preset_help.text
 
+func pilot_changed() -> void:
+	# Only piloted boats poll experimental_action(). Retire the schedule at
+	# handoff, even if the player switches back before the next input poll.
+	if not experiment_active or owner == null or owner.wb == null: return
+	if owner.wb.pilot_id() != experiment_actor:
+		stop_experiment()
+		# Do not mix a completed experiment and another pilot's samples.
+		_history_sealed = true
+		_message = "Pilot changed. History frozen. Clear history or run a new experiment to restart."
+
 func stop_experiment() -> void:
 	var was_active := experiment_active
 	experiment_active = false
 	experiment_action.clear()
 	laboratory.stop()
 	_last_experiment_tick = -1
-	if owner != null and owner.wb != null and owner.wb.host != null:
+	# A handoff already revoked the outgoing lease. Never cancel its successor.
+	if owner != null and owner.wb != null and owner.wb.host != null \
+			and (not was_active or owner.wb.pilot_id() == experiment_actor):
 		owner.wb.host.cancel_playable_course_input()
 	if was_active:
 		_sync_fields(false)
@@ -521,6 +536,7 @@ func record_completed_step(snapshot: CyberSimulationSnapshot) -> void:
 	# Experiment sampling belongs to completed mechanics, not the slower UI
 	# refresh. This hook never advances a body, commands Water or redraws panels.
 	if not experiment_active or snapshot == null or owner == null or owner.wb == null: return
+	if owner.wb.pilot_id() != experiment_actor: return
 	var rig: Variant = _rig()
 	var session: Variant = owner.wb.host.physical_actor_session
 	if rig == null or session == null or owner._first_boat()!=experiment_actor: return
@@ -605,7 +621,7 @@ func refresh(_context: Dictionary) -> void:
 	state.joint_count = joints
 	state.contact_count = contacts
 	_last_report = state
-	if physics_tick != _last_observed_tick:
+	if not _history_sealed and physics_tick != _last_observed_tick:
 		_last_observed_tick = physics_tick
 		var sample_context := {}
 		sample_context.physics_tick = physics_tick
@@ -689,6 +705,7 @@ func _overlay_option(enabled: bool,key: String) -> void:
 func new_session() -> void:
 	stop_experiment()
 	laboratory = Laboratory.new()
+	_history_sealed = false
 	_last_observed_tick = -1
 	_message = "Measurement history cleared for a new explicit session."
 

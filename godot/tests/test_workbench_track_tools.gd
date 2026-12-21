@@ -21,6 +21,104 @@ class AfterStep extends Node:
 		observe.call()
 
 
+# -- --pilot-by-instance --pilot-custody. Only the second excavator can reach the bank.
+# Its authored ID, roster slot and native bucket number are all different.
+const PEER := 1
+const DIGGER := 7
+
+
+func choose(id: int) -> bool:
+	var picker: OptionButton = ui._roster
+	var row := picker.get_item_index(id)
+	if not check(row > 0,"installed Pilot option for #%d" % id): return false
+	picker.select(row)
+	picker.item_selected.emit(row)
+	return check(ui.pilot_id()==id and picker.get_selected_id()==id \
+		and ui.pilot_slot==host.physical_actor_session.slot_for_instance(id),"Pilot took #%d" % id)
+
+
+func bucket(id: int) -> Dictionary:
+	var view: Dictionary = ui.actor_observation(id)
+	var gear: Dictionary = view.pixeltanks.equipment
+	return {"actor":view.instance_id,"slot":view.actor_id,"bucket":gear.bucket_id,
+		"cells":gear.bucket_cells,"cargo":gear.bucket_mass_estimate,"mass":view.parts[3].mass,
+		"receipt":gear.last_material_receipt}
+
+
+func observe_digger() -> void:
+	# Equipment serials restart at one on each rig. Only the digging rig's
+	# receipts belong in the inherited collection and release ledger.
+	if not is_instance_valid(host) or host.physical_actor_session == null: return
+	var packet: Dictionary = host.physical_actor_session.last_track_result
+	var rows: Array = packet.get("receipts",[])
+	if rows.size()==1 and rows[0].instance_id==DIGGER: observe_transfer()
+
+
+func paired_route() -> bool:
+	if not check(ui.yard.create("buckets"),"install two excavators / "+ui.message): return false
+	if not await until(paused_publication,"both excavators installed"): return false
+	if not check(ui.pilot_id()==DIGGER,"yard selected the bank-side machine") or not choose(DIGGER): return false
+	var cast := identity()
+	var total := await sand_count("authored")
+	if not check(total==BANK.get_area(),"known initial Sand inventory"): return false
+	if not check(ui.toggle_pause(),"play") or not await advance("settle",95): return false
+	var dry := bucket(DIGGER)
+	var peer := bucket(PEER)
+	if not check(dry.actor==DIGGER and dry.slot==1 and dry.bucket==2 and dry.cells==0 \
+		and peer.actor==PEER and peer.slot==0 and peer.bucket==1 and peer.cells==0 \
+		and dry.receipt.is_empty() and peer.receipt.is_empty(),"distinct empty buckets"): return false
+	if not await press([KEY_H],8,"latch"): return false
+	if not await press([KEY_G],70,"deploy stabilisers"): return false
+	if not await press([KEY_I,KEY_L,KEY_O],12,"lower and curl"): return false
+	process_frame.connect(observe_digger)
+	if not await press([KEY_M],12,"collect"): return false
+	var loaded := bucket(DIGGER)
+	evidence.append({"dry":dry,"loaded":loaded,"peer":peer})
+	if not check(collected>0 and released==0 and loaded.cells==collected \
+		and is_equal_approx(loaded.cargo,collected*0.025) and is_equal_approx(loaded.mass,dry.mass+loaded.cargo) \
+		and loaded.receipt.kind=="collect" and bucket(PEER)==peer,"Sand added mass only to the digging bucket"): return false
+	if not await press([KEY_K,KEY_J,KEY_Y],35,"raise loaded bucket"): return false
+	if not await advance("hold raised",22): return false
+	await capture("raised")
+	if not choose(PEER): return false
+	if not await advance("rearm peer",6): return false
+	if not check(identity()==cast and bucket(DIGGER)==loaded and bucket(PEER)==peer \
+		and host.physical_actor_session.has_tracked_cargo(),"handoff preserved both assemblies and cargo"): return false
+
+	# Prove the empty peer really did submit a dump. Keep N down across
+	# the return handoff so a leaked command would empty the raised bucket.
+	key(KEY_N,true)
+	if not await advance("dump from empty peer",15): return false
+	if not choose(DIGGER) or not await advance("held dump across handoff",12): return false
+	key(KEY_N,false)
+	if not await advance("rearm digger",6): return false
+	var empty := bucket(PEER)
+	var reply: Dictionary = empty.receipt
+	evidence.append({"peer_dump":empty,"after_handoff":bucket(DIGGER)})
+	if not check(reply.get("ok",false) and reply.kind=="release" and reply.instance_id==PEER \
+		and reply.bucket_id==peer.bucket and reply.released==0 and reply.remaining==0 \
+		and empty.cells==0 and empty.cargo==0.0 and empty.mass==peer.mass and bucket(DIGGER)==loaded,
+		"peer dump and held N cannot spend another actor's cargo"): return false
+	if not await press([KEY_N],40,"fresh deposit"): return false
+	if not await verify_pause("after deposit"): return false
+	process_frame.disconnect(observe_digger)
+	await capture("deposited")
+	var returned := bucket(DIGGER)
+	evidence.append({"returned":returned,"transfers":transfers,"collected":collected,"released":released})
+	for row: Dictionary in transfers:
+		if not check(row.instance_id==DIGGER and row.slot==dry.slot and row.bucket_id==dry.bucket \
+			and row.assembly_generation==cast.epoch and row.body_index==Catalog.part_count(MODEL)+3,
+			"receipt identifies the second assembly's bucket"): return false
+	if not check(released==collected and returned.receipt.kind=="release" and returned.cells==0 \
+		and returned.cargo==0.0 and is_equal_approx(returned.mass,dry.mass) and bucket(PEER)==empty \
+		and identity()==cast and host.physical_actor_session.workbench_control(DIGGER).lease_remaining==0 \
+		and not host.physical_actor_session.has_tracked_cargo(),
+		"only the original owner deposited its load and returned to dry mass"): return false
+	var final := await sand_count("after deposit")
+	evidence.append({"actor":DIGGER,"peer":PEER,"initial_sand":total,"final_sand":final,"collected":collected,"released":released})
+	return check(final==total,"every collected Sand cell returned to the World")
+
+
 func observe_transfer() -> void:
 	if not is_instance_valid(host) or host.physical_actor_session == null: return
 	var packet: Dictionary = host.physical_actor_session.last_track_result
@@ -75,7 +173,7 @@ func press(keys: Array, ticks: int, label: String) -> bool:
 	for code: Key in keys: key(code,true)
 	var success := await advance(label,ticks)
 	var session: Node = host.physical_actor_session
-	print("INPUT ",label," keys ",preload("res://scripts/pixeltanks/workbench_tracked_input.gd").sample(host._workbench_key)," sent ",session._commands[0].get("tracks",{})," seen ",session._rigs[0]._action.get("equipment_axis",Vector3.ZERO))
+	print("INPUT ",label," keys ",preload("res://scripts/pixeltanks/workbench_tracked_input.gd").sample(host._workbench_key)," sent ",session._commands[ui.pilot_slot].get("tracks",{})," seen ",session._rigs[ui.pilot_slot]._action.get("equipment_axis",Vector3.ZERO))
 	for code: Key in keys: key(code,false)
 	if not success: return false
 	return await advance(label+" neutral",5)
@@ -179,6 +277,7 @@ func interrupted_route(cast: Dictionary, total: int) -> bool:
 
 
 func exercise() -> bool:
+	if "--pilot-custody" in OS.get_cmdline_user_args(): return await paired_route()
 	var doc: Dictionary = Setup.fresh(ui.applied.liquid_policy,EXTENT)
 	doc.edits.append([0,232,512,16,Setup.WALL])
 	doc.edits.append([196,220,4,12,Setup.WALL])

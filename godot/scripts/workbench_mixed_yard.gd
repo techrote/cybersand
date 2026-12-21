@@ -4,6 +4,8 @@ extends Node
 # or auxiliary simulation state survive here.
 const Breach = preload("res://scripts/workbench_breach.gd")
 const Maps := {
+	"buckets":["Bucket exchange","Pilot #7. Play, H for brake, G for feet. Curl with I+L+O, collect with M and lift with K+J+Y. Switch to #1 and try N."],
+	"twins":["Twin Scouts","Play, drive #2 with D, switch to #4, then release and press D again. Try #1 Runner, #3 Wisp and Observer."],
 	"quay":["Transfer Quay","Share actor space in Structures and enable it. Catch the falling load on Scout. Switch pilots for the boat or Wisp."],
 	"deck":["Flight deck","Pilot #1. Hold W for half a second. Switch to #2 and tap W to ease down. Back on #1, ferry Wisp or launch again."],
 	"relay":["Harbour relay","Let the deck settle. Drive right with D. Tap H just before deck centre and let go of D. After handoff, W ferries Scout to the east pier."],
@@ -69,7 +71,12 @@ func create(id: String) -> bool:
 					{"label":"Ferry Scout east · W","actor":1,"region":[329,250,74,56],"action":"together","target":2}]
 		"atlas": doc = preload("res://scripts/workbench_lift_dock.gd").build(policy)
 		"spillway": doc = Breach.build(policy)
-		"quay": doc = preload("res://scripts/workbench_mechanical_scenarios.gd").transfer_quay(policy)
+		"buckets": doc = bucket_exchange(policy)
+		"quay","twins":
+			doc = preload("res://scripts/workbench_mechanical_scenarios.gd").transfer_quay(policy)
+			if id == "twins":
+				doc.actors.append(preload("res://scripts/workbench_setup.gd").instance("pixeltank_scout",4,Vector2(598,192)))
+				doc.next_id = 5
 		_: return wb.refuse("Unknown mixed yard.")
 	if doc.is_empty() or not wb.apply(doc,false,0,false,false,{},{},false): return false
 	_pending = wb._pending_request_serial
@@ -79,12 +86,36 @@ func create(id: String) -> bool:
 	return true
 
 
+# Both buckets use ordinary terrain tools. The second rig deliberately
+# has three different identifiers (authored ID 7, slot 1 and bucket 2).
+static func bucket_exchange(policy: PackedInt32Array) -> Dictionary:
+	const Setup = preload("res://scripts/workbench_setup.gd")
+	const MODEL := "pixeltank_excavator_virtual"
+	var doc := Setup.fresh(policy,Vector2i(512,512))
+	doc.edits.append([0,232,512,16,Setup.WALL])
+	doc.edits.append([196,220,4,12,Setup.WALL])
+	doc.edits.append([312,205,4,27,Setup.WALL])
+	doc.edits.append([200,205,112,27,Setup.SAND])
+	doc.actors.append(Setup.instance(MODEL,1,Vector2(395,175)))
+	doc.actors.append(Setup.instance(MODEL,7,Vector2(160,175)))
+	doc.next_id = 8
+	doc.selected = 7
+	return doc
+
+
 func installed(serial: int) -> void:
 	if serial <= 0 or serial != _pending: return
 	_pending = 0
 	wb._name.text = "yard-"+_id+"-"+str(int(Time.get_unix_time_from_system()))
 	wb.message = Maps[_id][1]
 	match _id:
+		"twins","buckets":
+			wb.workspace_layout.tabs.current_tab = 1
+			wb.workspace_layout.set_collapsed(false)
+			if _id == "buckets":
+				wb._set_view(Vector2(80,92),Vector2i(396,188))
+			else:
+				wb._set_view(Vector2(96,34),Vector2i(670,342))
 		"atlas": wb._set_view(Vector2(96,205),Vector2i(352,240))
 		"spillway": wb._set_view(Vector2(Breach.VIEW.position),Breach.VIEW.size)
 		"deck": wb._set_view(Vector2(64,164),Vector2i(344,210))

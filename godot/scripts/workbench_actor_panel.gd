@@ -660,6 +660,8 @@ func set_sandbox_state(state: Dictionary) -> void:
 		maxi(0,int(capacity.get("logical_limit",0))-int(capacity.get("actors",0))),
 		maxi(0,int(capacity.get("body_limit",0))-int(capacity.get("bodies",0))),
 		maxi(0,int(capacity.get("proxy_limit",0))-int(capacity.get("proxies",0)))]
+	if capacity.has("track_sections"):
+		capacity_info.text += " · %d/%d track sections in use" % [capacity.track_sections,capacity.max_track_sections]
 	capacity_limit_info.text = str(capacity.get("limit_reason","Budgets are checked before preparation; rejected changes keep the current world."))
 	diagnostics.text = JSON.stringify(_json(state),"  ")
 	_observe_apply("settings",state)

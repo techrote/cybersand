@@ -8,7 +8,8 @@
       "query": "How do I pilot a second Scout by instance when the Workbench has duplicate models?",
       "canonical": ["architecture/workbench-interoperability.md"],
       "facts": [
-        "Use --pilot-by-instance and choose the installed instance ID under Actors & sources.",
+        "Use By instance or --pilot-by-instance and choose the installed instance ID under Actors & sources.",
+        "Twin Scouts supplies a pair. Bucket exchange tests separate cargo owners.",
         "Inspection does not transfer control. Release held movement and press again after handoff.",
         "The ordinary model catalogue remains the default."
       ]

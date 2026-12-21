@@ -45,6 +45,7 @@ var blueprint_toggle: CheckButton
 var workspace_menu: MenuButton
 var shelf: ScrollContainer
 var tabs: TabContainer
+var installed_pilots := CheckBox.new()
 var exit_dialog: ConfirmationDialog
 var blueprint: Control
 var collapsed := false
@@ -164,6 +165,11 @@ func mount(workbench: Control) -> void:
 	row = _flow(actors_page)
 	_label(row, "Pilot")
 	_move(wb._roster, row)
+	installed_pilots.text = "By instance"
+	installed_pilots.tooltip_text = "List only installed pilots by ID. Turn off for the original model catalogue. This does not change control."
+	installed_pilots.button_pressed = wb._pilot_by_instance
+	installed_pilots.toggled.connect(wb.set_pilot_by_instance)
+	row.add_child(installed_pilots)
 	_move_button("Reset selected [R]", row)
 	_move(wb._actor_configuration_button, row)
 	row = _flow(actors_page)

@@ -11,7 +11,7 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 # CyberSand documentation
 
 [Workbench interoperability](architecture/workbench-interoperability.md) covers the permanent shared-world requirement and current feature gaps.
-See [Pilot by instance](architecture/workbench-interoperability.md#pilot-by-instance) for the optional duplicate-actor selector.
+See [Pilot by instance](architecture/workbench-interoperability.md#pilot-by-instance) for the optional duplicate-actor selector, Twin Scouts and Bucket exchange.
 
 See the same guide for Studio, material studies, Ridgeline page sources, bounded simulation, finish regions and Wideworld and the [focused retrieval questions](reference/retrieval-questions-workbench-interoperability.json).
 See [Phase 3 turn ownership and recovery](architecture/workbench-interoperability.md#accepted-turns-and-recovery) for paused Step, shared Structures and stale replacement.
