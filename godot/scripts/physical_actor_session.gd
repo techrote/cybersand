@@ -3,6 +3,7 @@ extends Node2D
 
 const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
 
+signal suspending
 signal input_cancelled(actor_id: int, actor_epoch: int)
 
 # ACT-004 main-thread owner. Only copied commands/observations/effects cross its
@@ -591,7 +592,8 @@ func pixelboat_tow_targets(source: int) -> Array[Dictionary]:
 
 
 func _workbench_configuration(slot: int) -> Dictionary:
-	var result: Dictionary = _definitions[slot].get("workbench_control", WorkbenchCatalog.default_control(str(_definitions[slot].model))).duplicate(true)
+	var definition: Dictionary = _definitions[slot]
+	var result: Dictionary = definition.workbench_control.duplicate(true) if definition.has("workbench_control") else WorkbenchCatalog.default_control(str(definition.model))
 	result.source = "scripted" if str(_definitions[slot].producer) == "demo" else str(_definitions[slot].producer)
 	result.usable_index = int(_definitions[slot].get("usable_index", result.usable_index))
 	return result
@@ -1518,6 +1520,9 @@ func cancel_input(actor_id: int, expected_epoch: int, producer: StringName, pres
 
 
 func set_suspended(value: bool) -> void:
+	# Finish an admitted Structures turn before any suspension path records
+	# the bridge count as paused (including focus loss and replacement).
+	if value and not _suspended: suspending.emit()
 	if value and _manipulator != null: _manipulator.end_grab("paused")
 	if value == _suspended:
 		return

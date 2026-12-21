@@ -294,7 +294,7 @@ func begin_interval(segment_count: int, interval_delta: float = 1.0 / 60.0) -> D
 	return super.begin_interval(segment_count,interval_delta)
 
 
-func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] = []) -> Dictionary:
+func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] = [], background: bool = false) -> Dictionary:
 	# A prepared or frozen transfer intentionally differs from its last live
 	# mechanical observation. Refuse before validating or stepping that resource.
 	if _m5_pending:
@@ -327,6 +327,12 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 		var advanced: Dictionary = advance_segment(false)
 		if not advanced.get("accepted",false):
 			return advanced
+	if background and _native_world.has_method("mechanical_async_submit") and _native_world.mechanical_async_submit(_lease_request()):
+		return {"pending":true,"accepted":false}
+	return finish_material_interval()
+
+
+func finish_material_interval() -> Dictionary:
 	var completed: Dictionary = complete_interval()
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("complete_interval")

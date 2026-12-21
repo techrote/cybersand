@@ -4,6 +4,21 @@
   "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
   "questions": [
     {
+      "id": "WB-DRAW-001",
+      "query": "How does the dedicated Structures worker overlap rendering in Lockflight and what still runs on Main?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "The Windows --structures-async experiment uses one slot for the World and its coordinator.",
+        "Main owns Rapier, acceptance and publication. Drawing can use the preceding accepted poses.",
+        "Pausing drains the loan. A busy slot cannot admit another turn."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_mechanical_controller.gd::_collect_if_ready",
+        "../godot/scripts/workbench_mechanical_material.gd::collect",
+        "../godot/tests/test_structures_worker.gd::sample"
+      ]
+    },
+    {
       "id": "WB-PACED-001",
       "query": "Can Lockflight Share Structures use Buffered tiles to speed up the ferry crossing in the Playbook?",
       "canonical": ["architecture/workbench-interoperability.md"],

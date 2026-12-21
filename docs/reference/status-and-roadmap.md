@@ -28,6 +28,10 @@ adds direct launches with explicit worker counts, immediate completion feedback
 and Studio directions that wrap. Its Structures successor reuses immutable
 terrain exports and repeated interior activity wakes while retaining live
 Rapier checks. Whole remains mandatory during Structures.
+The opt-in [Windows Structures worker](../architecture/workbench-interoperability.md#dedicated-structures-worker)
+overlaps native cellular and post-tick service with the last completed
+presentation. Live Rapier stays on the main thread. Sustained simultaneous
+60 Hz gameplay and rendering remain unproven.
 This remains an opt-in Windows experiment.
 
 The [Phase 3 lifecycle candidate](../architecture/workbench-interoperability.md#accepted-turns-and-recovery)

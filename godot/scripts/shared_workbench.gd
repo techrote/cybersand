@@ -2542,6 +2542,8 @@ func toggle_pause() -> bool:
 	if not _mechanical_can_advance(): return false
 	if applied.is_empty() or busy(): return refuse("Wait for the session.")
 	if not host._workbench_frame_error.is_empty(): return refuse(host._workbench_frame_error)
+	if not host.paused and host.workbench_mechanical_active() and not host.workbench_mechanics.settle_for_pause():
+		return false
 	_cancel()
 	host.paused = not host.paused
 	if not host.paused: message = message.trim_suffix(" Press Play / Pause [P] to enable movement.")

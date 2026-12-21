@@ -21,6 +21,8 @@
 #include <array>
 #include <bit>
 #include <chrono>
+#include <condition_variable>
+#include <mutex>
 #include <charconv>
 #include <cstdio>
 #include <cstdlib>
@@ -75,6 +77,8 @@ constexpr double kGranularBearingCorrectionFraction = 0.99;
 
 }  // namespace
 
+#include "structures_worker.inc"
+
 CyberNativeCellWorld::CyberNativeCellWorld(bool gameplay_water) {
     create_world();
     reset_demo_world(gameplay_water);
@@ -107,7 +111,9 @@ Ref<CyberNativeCellWorld> CyberNativeCellWorld::create_material_primitives_world
     return candidate->has_failed() ? Ref<CyberNativeCellWorld>{} : candidate;
 }
 
-CyberNativeCellWorld::~CyberNativeCellWorld() = default;
+CyberNativeCellWorld::~CyberNativeCellWorld() {
+    if (structures_in_flight_) collect_structures();
+}
 
 PackedByteArray CyberNativeCellWorld::presentation_material_domain(
     const PackedByteArray& cells, Vector2i extent, std::int64_t channels) {
@@ -187,6 +193,8 @@ void CyberNativeCellWorld::_bind_methods() {
         &CyberNativeCellWorld::mechanical_segment_commit, DEFVAL(Dictionary()));
     ClassDB::bind_method(D_METHOD("mechanical_segment_constrain", "identity", "poses", "compact"),
         &CyberNativeCellWorld::mechanical_segment_constrain, DEFVAL(Array()));
+    ClassDB::bind_method(D_METHOD("mechanical_async_submit", "request"), &CyberNativeCellWorld::mechanical_async_submit);
+    ClassDB::bind_method(D_METHOD("mechanical_async_ready"), &CyberNativeCellWorld::mechanical_async_ready);
     ClassDB::bind_method(D_METHOD("mechanical_interval_complete", "request"), &CyberNativeCellWorld::mechanical_interval_complete);
     ClassDB::bind_method(D_METHOD("mechanical_interval_cancel", "request"), &CyberNativeCellWorld::mechanical_interval_cancel);
     ClassDB::bind_method(D_METHOD("mechanical_interval_status", "include_readback"), &CyberNativeCellWorld::mechanical_interval_status, DEFVAL(true));
@@ -329,7 +337,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_set_contact_arrest", "enabled", "restitution"),
         &CyberNativeCellWorld::object_shard_set_contact_arrest);
     ClassDB::bind_method(D_METHOD("object_shard_m5_presentation_status", "include_motion"), &CyberNativeCellWorld::object_shard_m5_presentation_status, DEFVAL(false));
-    ClassDB::bind_method(D_METHOD("has_failed"), &CyberNativeCellWorld::has_failed);
+    ClassDB::bind_method(D_METHOD("has_failed"), &CyberNativeCellWorld::published_failure);
     ClassDB::bind_method(D_METHOD("get_attempted_tick_index"),
                          &CyberNativeCellWorld::get_attempted_tick_index);
     ClassDB::bind_method(D_METHOD("emit_disc", "centre_x", "centre_y", "radius",
@@ -742,6 +750,7 @@ void CyberNativeCellWorld::reset_demo_coupling_parameters() noexcept {
 }
 
 const char* CyberNativeCellWorld::mechanical_world_replacement_refusal() const noexcept {
+    if (structures_in_flight_) return "Structures tick still in flight";
     if ((mechanical_.bound && !mechanical_owner()) ||
         (shard_lab_.is_valid() && shard_owner_thread_ != std::thread::id{} &&
          shard_owner_thread_ != std::this_thread::get_id()))
@@ -3343,9 +3352,13 @@ std::int64_t CyberNativeCellWorld::get_hard_surface_revision() const {
                : static_cast<std::int64_t>(world_->hard_surface_revision());
 }
 std::int64_t CyberNativeCellWorld::get_tick_index() const {
+    if (structures_in_flight_) return static_cast<std::int64_t>(mechanical_.native_tick);
     return world_ == nullptr ? 0 : static_cast<std::int64_t>(world_->completed_tick_index());
 }
-bool CyberNativeCellWorld::has_failed() const { return world_ == nullptr || world_->has_failed(); }
+// Internal cell access must fail closed when ownership is away. A loan
+// itself is not a failed publication at the script API boundary.
+bool CyberNativeCellWorld::has_failed() const { return !world_ || world_->has_failed(); }
+bool CyberNativeCellWorld::published_failure() const { return !structures_in_flight_ && has_failed(); }
 std::int64_t CyberNativeCellWorld::get_attempted_tick_index() const {
     return world_ == nullptr ? 0 : static_cast<std::int64_t>(world_->tick_index());
 }

@@ -359,8 +359,35 @@ in the same order as the shard mask. Within a single mask operation a repeated
 interior wake on the same block row is redundant. Preserve right-edge and
 chunk wakes, individual IDs, column bounds and botanical invalidations.
 Pressure and discovery still receive every cell. The existing worker pool
-handles the cellular tick. Ownership, live physics and publication stay on
-the synchronous lease. No additional jobs outlive its boundary.
+handles the cellular tick. By default the lease remains synchronous.
+
+### Dedicated Structures worker
+
+The Windows Workbench experiment `--structures-async` adds one dedicated
+thread per eligible mixed Structures World. Launch 01e for Lockflight with
+six native pool workers plus this thread. Compare 01d using the same Godot
+release template and six workers on the synchronous path. Leave VSync,
+Whole, four Rapier segments and blit unchanged. Timing and raw evidence are
+in `CyberSand-Assessments/Lockflight-Draw21`. This is local evaluation only.
+
+The main owner advances live Rapier, authenticates all four segments and
+prepares flooding before lending both native objects to a single slot.
+The worker runs the World tick and the coordinator's post-tick material,
+terrain and geometry service. It never calls Godot. Neither an occupied slot
+nor a stale lease can issue a second tick. Rendering can consume the last
+completed body geometry and poses during that loan. This can add one frame
+of latency. Poll after draw and before new admission. A late result defers
+new admission and counts the busy callback in Structures diagnostics.
+There is no queue of speculative steps. Only collection on the same lease
+can commit the result and publish the response. Pause drains before input
+suspension and retirement returns the loan before releasing resources.
+Worker failure holds the interval. Single-step, initial acquisition, active
+M5 debris or microfragments and non-Windows builds retain synchronous service.
+
+Run `test_structures_worker.gd` on Windows for duplicate, stale and replacement
+refusals plus synchronous pose, revision and material parity. The paced
+Lockflight replay records actor visibility and any draw with provisional
+pose data. Draw counters measure engine callbacks, not monitor scanout.
 
 Exercise `test_object_shard_m5_sync_snapshot.gd` for edit and live collider
 invalidation. Run `make cumulative-mechanical-test` for moving masks,

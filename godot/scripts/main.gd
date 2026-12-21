@@ -5432,6 +5432,12 @@ func _capture_workbench_actor_frame(snapshot: CyberSimulationSnapshot, initial: 
 	_workbench_actor_frame = {"session":bridge._session,"epoch":bridge._epoch,"bridge":bridge.get_instance_id(),
 		"owner":physical_actor_session.get_instance_id(),"world_generation":snapshot.physics_world_generation,
 		"step":step,"completed_usec":0 if initialized else _workbench_completed_step_usec,"instances":instances}
+	# A split turn may advance Rapier before the next frame is drawn. Keep
+	# markings (including wheel phase and flight cues) with the accepted poses.
+	if workbench_mechanics != null and workbench_mechanics.uses_worker():
+		var poses := {}
+		for row: Dictionary in instances.values(): poses[row.slot] = row.pose
+		_workbench_actor_frame["completed_parts"] = physical_actor_session.render_parts(_workbench_actor_frame,poses,true,true)
 	_workbench_actor_frame.make_read_only()
 
 
@@ -5456,8 +5462,11 @@ func _resolve_workbench_actor_poses(resolved: Dictionary, bridge: WorkbenchBridg
 	resolved.policy = "physical_owner"
 	resolved.actor_authority = "completed_physics"
 	resolved.reason = "physical_owner_unavailable"
+	# Only a held loan explains an extra bridge step. Still require the
+	# identical committed session, member IDs, clock and completion time.
+	var provisional: bool = receipt.has("completed_parts") and workbench_mechanics != null and workbench_mechanics.has_provisional_step()
 	if not workbench_physical_frame_owned(receipt) or receipt.step != physical_actor_session.tick \
-			or receipt.step != bridge.manual_step_count() \
+			or receipt.step + int(provisional) != bridge.manual_step_count() \
 			or (receipt.step > 0 and (receipt.step != _workbench_completed_step or receipt.completed_usec != _workbench_completed_step_usec)):
 		return
 	resolved.physical_frame = receipt
@@ -5481,7 +5490,10 @@ func _resolve_workbench_actor_poses(resolved: Dictionary, bridge: WorkbenchBridg
 	summary.withheld = bridge._members.size()-resolved.poses.size()
 	# Strict rendering consumes this captured owner receipt. The independently
 	# uploaded material mask remains available for diagnostics in mask_frame.
-	resolved.parts = physical_actor_session.render_parts(receipt,resolved.poses,true,true)
+	if receipt.has("completed_parts"):
+		if summary.withheld == 0: resolved.parts = receipt.completed_parts
+	else:
+		resolved.parts = physical_actor_session.render_parts(receipt,resolved.poses,true,true)
 
 
 func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:

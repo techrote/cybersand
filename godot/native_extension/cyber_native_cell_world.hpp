@@ -83,6 +83,8 @@ public:
     [[nodiscard]] Dictionary mechanical_segment_constrain(const Dictionary& identity, const Array& poses, const Array& compact=Array());
     [[nodiscard]] Dictionary mechanical_segment_commit(const Dictionary& identity,
         const Array& poses, const Dictionary& workbench_sample = Dictionary());
+    [[nodiscard]] bool mechanical_async_submit(const Dictionary& request);
+    [[nodiscard]] bool mechanical_async_ready() const;
     [[nodiscard]] Dictionary mechanical_interval_complete(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_interval_cancel(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_interval_status(bool include_readback = true) const;
@@ -144,6 +146,7 @@ public:
     void object_shard_m5_seed_compact_frontier(std::size_t slot, bool previous_only = false);
     [[nodiscard]] Dictionary object_shard_m5_presentation_status(bool include_motion = false) const;
     [[nodiscard]] bool has_failed() const;
+    [[nodiscard]] bool published_failure() const;
     [[nodiscard]] std::int64_t get_attempted_tick_index() const;
     void emit_disc(std::int64_t centre_x, std::int64_t centre_y,
                    std::int64_t radius, std::int64_t material_id,
@@ -419,6 +422,11 @@ private:
     // 1 for every other material and for non-Wave Worlds.
     [[nodiscard]] double water_push_scale(cybersand::Material material, std::int32_t x, std::int32_t y) const;
 
+    struct StructuresWorker;
+    std::unique_ptr<StructuresWorker> structures_worker_;
+    bool structures_in_flight_{};
+    bool collect_structures();
+    bool mechanical_interval_due(const Dictionary& request) const;
     std::unique_ptr<cybersand::World> world_;
     std::unique_ptr<cybersand::MechanicalTerrain> mechanical_terrain_;
     [[nodiscard]] bool tracked_terrain_access(bool write) const noexcept;

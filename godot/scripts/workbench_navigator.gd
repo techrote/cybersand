@@ -409,7 +409,12 @@ func _read(id: String, value: String, tip: String, tone: Color) -> void:
 	if not item.visible: return
 	item.text = value
 	item.tooltip_text = tip
-	item.add_theme_color_override("font_color",tone)
+	if item.get_theme_color("font_color") != tone: item.add_theme_color_override("font_color",tone)
+
+# The immutable catalogue name only changes when inspection changes model.
+var _readout_model := ""
+var _readout_name := ""
+
 
 func _update() -> void:
 	if not compact or not is_instance_valid(wb.host): return
@@ -448,8 +453,10 @@ func _update() -> void:
 	var tool: String = brush.tool_name()
 	if mode in ["scene","kits","course","drive"]:
 		var nameplate: String = wb.actor(wb.applied,inspect).get("model","")
-		var entry: Dictionary = Catalog.entry(nameplate) if not nameplate.is_empty() else {}
-		var who := str(entry.get("name",nameplate.capitalize()))
+		if nameplate != _readout_model:
+			_readout_model = nameplate
+			_readout_name = str(Catalog.entry(nameplate).get("name",nameplate.capitalize())) if not nameplate.is_empty() else ""
+		var who := _readout_name
 		_read("brush",who if inspect>0 else "Choose actor",actor_note+"\n"+who+" · Open configuration",ICE)
 	elif is_instance_valid(wb.patterns) and wb.patterns.active():
 		var rail: Control = wb.patterns

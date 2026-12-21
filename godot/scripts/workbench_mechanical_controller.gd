@@ -268,6 +268,8 @@ func enable() -> Dictionary:
 	generation = int(acquired.generation)
 	if mixed:
 		_actors = actors
+		if _background and not actors.suspending.is_connected(settle_for_pause):
+			actors.suspending.connect(settle_for_pause)
 		actors.hand_over_tracks()
 
 		if not actors.bridge.transfer_to_structures(identity):
@@ -315,7 +317,7 @@ func process_owner() -> void:
 	if not owns_world() or _closing: return
 	# Playing turns pump before the single owned interval. Paused authoring
 	# still needs ordinary edit acknowledgements and immutable render output.
-	if host.paused and active(): _pump()
+	if host.paused and active() and not material.pending(): _pump()
 	if _presentation_dirty and active(): _refresh_presentation()
 	elif _overlay != null: _overlay.queue_redraw()
 	if _panel != null and _panel.visible and Time.get_ticks_msec()-_last_status_msec >= 150:
@@ -340,8 +342,42 @@ func _pump() -> bool:
 			return false
 	return true
 
+var _background: bool = OS.get_name() == "Windows" and OS.get_cmdline_user_args().has("--structures-async") and DisplayServer.get_name() != "headless"
+var _pending_started: int = 0
+var worker_submissions: int = 0
+var worker_late: int = 0
+
+
+func uses_worker() -> bool:
+	return _background and active() and _actors != null
+
+
+func has_provisional_step() -> bool:
+	return uses_worker() and material.pending()
+
+
+# Pause invalidates the live actor command frontier. Settle its already
+# admitted interval before suspending input, even on a slow worker.
+func settle_for_pause() -> bool:
+	if active() and material.pending():
+		_finish_turn(material.collect(),false,_pending_started,weakref(self))
+	return active()
+
+
+func _collect_if_ready() -> void:
+	if active() and material.ready_to_publish():
+		_finish_turn(material.collect(),false,_pending_started,weakref(self))
+
+
 func physics_tick() -> void:
 	if not active(): return
+	if material.pending():
+		_collect_if_ready()
+		if not active(): return
+		if material.pending():
+			worker_late += 1
+			throttled_callbacks += 1
+			return
 	var single: bool = host.paused and bench.step_requested
 	if host.paused and not single:
 		if _actors != null: _actors.set_suspended(true)
@@ -357,13 +393,30 @@ func physics_tick() -> void:
 			throttled_callbacks += 1
 			return
 		_opportunities += 1
+	_run_turn(single)
+
+
+func _run_turn(single: bool) -> void:
 	if not _pump(): return
 	if _actors != null:
 		_actors.set_suspended(false)
 		host.publish_actor_keyboard_input()
 	var started: int = Time.get_ticks_usec()
 	var lifetime: WeakRef = weakref(self)
-	var interval: Dictionary = material.advance(segment_count)
+	var commands: Array[Dictionary] = []
+	var overlap: bool = uses_worker() and not single and host._workbench_actor_frame.has("completed_parts")
+	var interval: Dictionary = material.advance(segment_count,commands,overlap)
+	if lifetime.get_ref() == null or _closing: return
+	if interval.get("pending",false):
+		_pending_started = started
+		worker_submissions += 1
+		if not RenderingServer.frame_post_draw.is_connected(_collect_if_ready):
+			RenderingServer.frame_post_draw.connect(_collect_if_ready)
+		return
+	_finish_turn(interval,single,started,lifetime)
+
+
+func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: WeakRef) -> void:
 	# A contact callback can remove Main. Only retained resource custody may
 	# continue after that point; no stale UI/worker publication is permitted.
 	if lifetime.get_ref() == null: return
@@ -579,6 +632,7 @@ func save_start() -> bool:
 
 func request_disable() -> void:
 	if not owns_world() and not host.workbench_mechanical_replacement_required(): return
+	if active() and not settle_for_pause(): return
 	if _replace_confirmation == null: _build_panel()
 	# Confirmation can be cancelled and resumed between physics callbacks.
 	bench._cancel()
@@ -667,6 +721,8 @@ func _refresh_controls() -> void:
 			selected.id,selected.get("structural",0),selected.get("mass",0.0),selected.get("inertia",0.0),
 			selected.get("geometry_revision",0),selected.get("applied_physics_revision",0),"sleeping" if selected.get("sleeping",false) else "awake"]
 	if _diagnostics != null and _diagnostics.button_pressed:
+		if _background:
+			_inspector.text += "\nStructures worker · %d sent · %d busy callbacks" % [worker_submissions,worker_late]
 		_inspector.text += "\nShared catch-up callbacks skipped %d" % throttled_callbacks
 		_inspector.text += "\nWorld generation %d · lease %d · native workers %s\nLast interval %s µs · last outcome %s" % [
 			generation,lease_id,host.latest_snapshot.native_worker_request if host.latest_snapshot != null else "pending",

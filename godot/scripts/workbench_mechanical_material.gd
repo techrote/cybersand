@@ -186,14 +186,41 @@ func synchronize(discover: bool = true) -> Dictionary:
 	return _record(result)
 
 
-func advance(segments: int = 4, commands: Array[Dictionary] = []) -> Dictionary:
+var _pending_before: int = -1
+var _pending_segments: int = 0
+
+
+func advance(segments: int = 4, commands: Array[Dictionary] = [], background: bool = false) -> Dictionary:
 	if not _boundary():
 		return _refuse("material_boundary")
 	if segments < 1 or segments > MAX_SEGMENTS:
 		return _refuse("mechanical_segment_count")
 	var before: int = int(_world.get_tick_index())
 	_busy = true
-	var result: Dictionary = _owner.run_material_interval(segments,commands)
+	var result: Dictionary = _owner.run_material_interval(segments,commands,background)
+	if result.get("pending",false):
+		_pending_before = before
+		_pending_segments = segments
+		return result
+	return _finish_interval(result,before,segments)
+
+
+func pending() -> bool:
+	return _pending_before >= 0
+
+
+func ready_to_publish() -> bool:
+	return pending() and _current() and _world.mechanical_async_ready()
+
+
+func collect() -> Dictionary:
+	if not pending() or not _current(): return _refuse("stale_interval")
+	var before := _pending_before
+	_pending_before = -1
+	return _finish_interval(_owner.finish_material_interval(),before,_pending_segments)
+
+
+func _finish_interval(result: Dictionary, before: int, segments: int) -> Dictionary:
 	_busy = false
 	if not _refresh_frame():
 		return _hold("material_interval_readback",result)
@@ -224,7 +251,8 @@ func frame(include_world: bool = false) -> Dictionary:
 
 func presentation_bodies() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	if not _current() or _busy:
+	# Only detached, previously accepted rows are readable during a loan.
+	if not _current() or (_busy and not pending()):
 		return result
 	for shard: Dictionary in _frame.get("shards",[]):
 		if not shard.get("has_body",false):
@@ -242,7 +270,7 @@ func body_summary(id: int) -> Dictionary:
 	# The ordinary inspector needs only completed scalar values. Keeping this
 	# separate avoids copying every body's cell payload and terrain roster each
 	# time the inspector label refreshes; the rich detached frame API is retained.
-	if not _current() or _busy or id <= 0:
+	if not _current() or (_busy and not pending()) or id <= 0:
 		return {}
 	var shard: Dictionary = _shard(id)
 	if shard.is_empty():
@@ -556,6 +584,8 @@ func status() -> Dictionary:
 func stop(defer_viewport_free: bool = false) -> Dictionary:
 	if not _on_main_thread():
 		return _refuse("main_thread_required")
+	# Retirement is a lifecycle barrier. Return the loan without publishing.
+	if pending(): collect()
 	# Main may be leaving SceneTree.root while that parent is removing children.
 	# Removing our sibling viewport immediately from that callback is unsafe.
 	# Once requested, deferred scene retirement remains sticky across retries.

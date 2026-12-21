@@ -16,6 +16,10 @@ var closed := false
 var crawler: Node
 var chassis: RigidBody2D
 var draws := 0
+var actor_draws := 0
+var missing_draws := 0
+var busy_draws := 0
+var invalid_pose_draws := 0
 var last_draw := 0
 var max_draw_gap := 0
 
@@ -70,6 +74,15 @@ func start(owner: Control, ui: Control, scene: String) -> bool:
 
 func _draw() -> void:
 	draws += 1
+	if structures and is_instance_valid(host) and not host.paused:
+		if host.physical_actor_overlay.visible and not host.physical_actor_overlay._parts.is_empty(): actor_draws += 1
+		else: missing_draws += 1
+		if host.workbench_mechanics.has_provisional_step():
+			if not host.workbench_mechanics.material.ready_to_publish(): busy_draws += 1
+			var accepted: Dictionary = host._workbench_actor_frame
+			var parts: Array = host.physical_actor_overlay._parts
+			if accepted.get("step",-1) != host.physical_actor_session.tick or parts != accepted.get("completed_parts",[]):
+				invalid_pose_draws += 1
 	var now := Time.get_ticks_usec()
 	if last_draw > 0: max_draw_gap = maxi(max_draw_gap,now-last_draw)
 	last_draw = now
@@ -113,6 +126,13 @@ func _sample(callback: bool = true) -> void:
 func stop() -> void:
 	if closed: return
 	closed = true
+	if structures:
+		info["worker_submissions"] = host.workbench_mechanics.worker_submissions
+		info["actor_draws"] = actor_draws
+		info["busy_draws"] = busy_draws
+		info["invalid_pose_draws"] = invalid_pose_draws
+		info["missing_draws"] = missing_draws
+		info["worker_late"] = host.workbench_mechanics.worker_late
 	tree.process_frame.disconnect(_sample)
 	RenderingServer.frame_post_draw.disconnect(_draw)
 	_sample(false)
