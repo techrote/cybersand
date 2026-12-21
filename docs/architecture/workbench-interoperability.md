@@ -260,6 +260,18 @@ the original pair on Transfer Quay, then returns to Paint. Start-format coverage
 is in `res://tests/test_workbench_start_formats.gd`. These checks exercise
 desktop authoring. Browser and arbitrary live-state restoration remain outside
 this result.
+**Rendered Windows receipt, 21 December.** Local source 198d33357dc4,
+Phase 3 private runtime as pinned below, Godot 4.7 Compatibility on TITAN RTX.
+Phase5-198d33357dc4.zip SHA-256
+bbc5e79cdd0da1961f9331c1ec1c03bad1d88d5648e133aaf14b567dac9255fb.
+All 4,251 extracted files verified. The six rendered cases author-pair,
+author-pair-reopen, tuning-targets, scene-composer, studio and test-play passed
+202 checks under the interoperability runner (360 seconds per process).
+A separate launch confirmed selecting Scout #4 kept #2 piloted. Earlier attempts
+caught an overlap at #2 and an invalid LineEdit method even on a zero exit.
+Both were addressed before packaging. This local player does not change the
+outstanding production provenance mismatch on Windows and Linux.
+
 
 
 
