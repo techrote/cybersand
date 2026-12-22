@@ -494,6 +494,19 @@ void water_reactive_solids_start_their_own_chemistry() {
         rusted_at[workers == 1U ? 0 : 1] = t;
     }
     require(rusted_at[0] == rusted_at[1], "corrosion depends on worker count");
+    // Every authored Water rule on an inert solid must leave a ledger that closes:
+    // Workbench audits it and stops the World otherwise.
+    for (const auto solid : {Material::ChalkBlock, Material::AdobeBrick, Material::RawClay, Material::RockSaltBlock,
+                             Material::GypsumBoard, Material::QuicklimeBlock, Material::RammedEarth, Material::SugarGlass,
+                             Material::ToxicSludge}) {
+        World world(config(1U));
+        rect(world, 0, 0, 16, 16, Material::Wall);
+        rect(world, 2, 8, 12, 6, solid);
+        rect(world, 2, 2, 12, 6, Material::Water);
+        for (int t = 0; t < 900; ++t) (void)world.tick();
+        require(world.stored_material(2, 8) != solid || world.stored_material(7, 8) != solid, "Water left the solid unchanged");
+        (void)world.quantity_ledger();     // throws unless it closes
+    }
     // Only Water is offered from the solid side. Brine still acts once, from its own
     // side: the same pair must take the same tick with Wave on or off.
     int brine_at[2] = {0, 0};

@@ -29,6 +29,8 @@ func _initialize() -> void:
 		spent += Time.get_ticks_usec()-start
 		var z: PackedByteArray = world.take_render_snapshot(true).cells.compress(FileAccess.COMPRESSION_GZIP)
 		f.store_32(world.get_tick_index()); f.store_32(z.size()); f.store_buffer(z)
+		world.get_water_spray() # reads the matter ledger, which Workbench audits too
+		if world.has_failed(): print("RA FAIL ledger at ",tick," ",world.get_last_tick_error()); quit(1); return
 		for p: String in probes:
 			var q := p.split(",")
 			var i: Dictionary = bridge.inspect_cell(world,Vector2i(int(q[0]),int(q[1])))

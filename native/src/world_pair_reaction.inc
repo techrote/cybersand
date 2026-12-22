@@ -26,9 +26,11 @@
             const auto target_state_a = reaction->target_product == Material::Water
                 ? config_.water_experiment_policy.maximum()
                 : static_cast<std::uint16_t>(target_definition.initial_state_a);
-            // Bulk Water that is only a partner keeps the mass it already holds.
-            bool changed = wave_ != nullptr && target == Material::Water &&
-                reaction->target_product == Material::Water ? false : write_cell(
+            // Bulk Water that only wets a solid keeps the mass it already holds. It is
+            // then neither a product nor a quantity event, so the ledger still closes.
+            const bool only_wets = kWaterReactiveSolid[static_cast<std::uint8_t>(material)] &&
+                                   reaction->target_product == Material::Water;
+            bool changed = only_wets ? false : write_cell(
                 target_x, target_y, reaction->target_product,
                 target_state_a, target_definition.initial_state_b,
                 effects, false, true, {QuantityKind::PairReaction, reaction->rule_index});
@@ -38,7 +40,7 @@
                           source_definition.initial_state_b, effects, false, true,
                           {QuantityKind::PairReaction, reaction->rule_index}) ||
                       changed;
-            record_quantity_pair_event(reaction->rule_index, effects);
+            if (!only_wets) record_quantity_pair_event(reaction->rule_index, effects);
             return changed;
         }
     }
