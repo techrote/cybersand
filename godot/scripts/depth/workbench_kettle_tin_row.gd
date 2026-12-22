@@ -19,10 +19,18 @@ static func furnish(kit: Kit) -> void:
 	_tower(kit)
 	_cellar(kit)
 	_solid(kit)
+	_bedrock(kit)
+	_terminus(kit)
+	_recital(kit)
 
 
 static func air() -> Array:
 	return []
+
+
+## Two barrels on the roof deck, waiting for something with rotors.
+static func toys() -> Array:
+	return [[610, 188], [636, 188]]
 
 
 ## Far: the next works along, in two flat hazy tones.
@@ -300,5 +308,131 @@ static func _solid(kit: Kit) -> void:
 	Parts.rail(p, 892, 197, 70, "play_yellow", 9)
 	# Bank and bedrock.
 	Parts.mass(p, 10, 300, 50, 262, "play_concrete", 2)
-	Parts.earth(p, [Vector2(10, 716), Vector2(300, 706), Vector2(560, 722), Vector2(820, 708), Vector2(1060, 716)], 1012, "play_earth", 6)
 	Parts.slab(p, 60, 700, 1000, "play_concrete", 8)
+
+
+## The same beds of rock the Cut slices open next door, before anyone dug.
+static func _bedrock(kit: Kit) -> void:
+	var p := kit.at("play", 0, 0)
+	var random := Parts.rng(31)
+	p.box(10, 709, 1050, 303, 50)
+	for bed: Array in [[736, 30, 100], [778, 8, 117], [822, 5, 85], [846, 38, 100], [904, 10, 117], [918, 3, 31], [952, 44, 100]]:
+		var x := 1060
+		var drift := 0
+		while x > 10:
+			var w := mini(random.randi_range(18, 46), x - 10)
+			x -= w
+			p.box(x, bed[0] + drift + int(sin((x + w) * 0.006) * 14.0), w, bed[1] + random.randi_range(-2, 2), bed[2])
+			drift = clampi(drift + random.randi_range(-3, 3), -12, 12)
+	# A riser from the cellar down to the forgotten line.
+	Parts.pipe_run(p, [Vector2(236, 709), Vector2(236, 860), Vector2(306, 860)], 7, "play_copper")
+	for spot: Array in [[96, 800, 9], [140, 884, 6], [790, 760, 7], [1000, 906, 9], [900, 780, 5], [70, 960, 7], [610, 980, 6]]:
+		p.disc(spot[0], spot[1], spot[2] * 3 / 2, spot[2], 31)
+		p.disc(spot[0] + 1, spot[1] + 2, spot[2] * 3 / 2 - 2, spot[2] - 2, 117)
+
+
+## A rounded hole in the rock with a masonry lip and a floor to stand on.
+static func _vault(p: Kit.Brush, half: int, tall: int) -> void:
+	for y: int in range(0, tall + 8, 4):
+		var wide := int((half + 8) * (1.0 if y > 34 else sqrt(1.0 - pow((34 - y) / 40.0, 2.0))))
+		p.box(-wide, y - tall - 8, wide * 2, 4, 57)
+	for y: int in range(0, tall, 4):
+		var wide := int(half * (1.0 if y > 30 else sqrt(1.0 - pow((30 - y) / 36.0, 2.0))))
+		p.box(-wide, y - tall, wide * 2, 4, 0)
+	p.box(-half - 8, 0, half * 2 + 16, 3, 113)
+	p.box(-half - 8, 3, half * 2 + 16, 7, 51)
+	p.box(-half - 8, 10, half * 2 + 16, 4, 117)
+
+
+## Terminus. This tram took a wrong turn years ago. Nobody on board minded.
+static func _terminus(kit: Kit) -> void:
+	_vault(kit.at("play", 520, 900), 214, 92)
+	var b := kit.at("scripted", 520, 900)
+	b.box(-236, -112, 472, 124, 84)
+	b.box(-236, -112, 472, 40, 26)
+	b.box(-236, -72, 472, 3, 48)
+	b.box(-236, -30, 472, 30, 26)
+	b.box(-236, -31, 472, 1, 85)
+	for x: int in range(-190, 200, 76):
+		b.box(x - 5, -104, 10, 104, 26)
+		b.box(x - 5, -104, 2, 104, 85)
+	# The tram: cream over red, lit from inside, one door left open.
+	var t := b.moved(-196, -8)
+	for w: int in [26, 48, 150, 172]: _wheel(t, w, 0, 9)
+	t.box(4, -8, 192, 5, DARK)
+	t.box(0, -54, 200, 46, DARK)
+	t.box(2, -52, 196, 24, 23)
+	t.box(2, -28, 196, 19, 48)
+	t.box(2, -28, 196, 2, 2)
+	t.box(2, -12, 196, 3, 85)
+	t.box(6, -60, 188, 6, DARK)
+	t.box(8, -59, 184, 3, 182)
+	t.box(24, -65, 152, 5, 50)
+	t.box(24, -65, 152, 1, 138)
+	for i: int in 8:
+		if i == 5: continue
+		t.box(8 + i * 24, -48, 18, 17, DARK)
+		t.box(9 + i * 24, -47, 16, 15, 147)
+		t.box(9 + i * 24, -47, 16, 4, 139)
+	for w: Array in [[0, 182, 1], [2, 146, 0], [3, 54, 1], [6, 182, 0]]: # still in their seats
+		t.box(14 + w[0] * 24, -39, 6, 7, w[1])
+		t.box(15 + w[0] * 24, -44, 4, 5, 87)
+		t.box(14 + w[0] * 24, -46, 6, 2, DARK if w[2] else 2)
+	t.box(126, -50, 20, 42, DARK)
+	t.box(128, -48, 16, 40, 189)
+	t.box(128, -48, 16, 5, 139)
+	_person(t, 133, -9, 146)
+	t.box(196, -26, 6, 8, 2)
+	t.box(198, -24, 5, 4, 79)
+	# The platform became a ballroom.
+	for i: int in 9:
+		var x := 14 + i * 22
+		b.box(x, -70 + int(absf(i - 4.0) * -1.5), 2, 4, [2, 182, 145][i % 3])
+		b.box(x - 1, -67 + int(absf(i - 4.0) * -1.5), 4, 3, [79, 194, 77][i % 3] if i % 4 == 0 else [139, 194, 121][i % 3])
+	b.line(Vector2(8, -78), Vector2(100, -72), 1, DARK)
+	b.line(Vector2(100, -72), Vector2(200, -78), 1, DARK)
+	b.box(10, -4, 196, 4, 53)
+	b.box(10, -4, 196, 1, 104)
+	for pair: Array in [[48, 182, 146], [92, 54, 2], [138, 23, 48]]:
+		_person(b, pair[0], -4, pair[1], 1)
+		_person(b, pair[0] + 9, -4, pair[2], -1)
+	# Gramophone on a crate, with a rather serious robot winding it.
+	Parts.crate(b, 168, -4, 22, 14, "wood")
+	b.box(172, -23, 14, 5, 84)
+	b.poly([Vector2(180, -24), Vector2(198, -46), Vector2(206, -30)], 2)
+	b.poly([Vector2(184, -28), Vector2(199, -42), Vector2(203, -32)], 139)
+	b.box(154, -20, 9, 11, 51)
+	b.box(155, -28, 7, 7, 113)
+	b.box(156, -26, 5, 2, 154)
+	b.box(155, -9, 2, 5, DARK)
+	b.box(160, -9, 2, 5, DARK)
+	b.box(163, -17, 7, 2, 117)
+
+
+## A private recital. The worm takes requests.
+static func _recital(kit: Kit) -> void:
+	_vault(kit.at("play", 860, 980), 74, 58)
+	var b := kit.at("scripted", 860, 980)
+	b.box(-90, -76, 180, 88, 20)
+	b.box(-90, -76, 180, 26, 26)
+	Parts.strip(b, -44, -54, 24, 48, true)
+	b.box(-46, -30, 40, 30, DARK) # piano
+	b.box(-45, -29, 38, 11, 84)
+	b.box(-45, -29, 38, 2, 91)
+	b.box(-49, -18, 46, 4, 107)
+	for i: int in 9: b.box(-47 + i * 5, -18, 2, 2, DARK)
+	b.box(-45, -13, 38, 12, 84)
+	b.box(-32, -36, 12, 7, 107)
+	b.line(Vector2(38, -2), Vector2(14, -3), 8, 182)
+	b.line(Vector2(14, -3), Vector2(10, -18), 8, 182)
+	b.line(Vector2(10, -20), Vector2(0, -26), 8, 194)
+	b.line(Vector2(36, -4), Vector2(16, -5), 2, 194)
+	b.box(-3, -31, 7, 3, DARK)
+	b.box(1, -29, 2, 2, DARK)
+	b.poly([Vector2(6, -14), Vector2(12, -11), Vector2(18, -15), Vector2(18, -8), Vector2(12, -10), Vector2(6, -7)], DARK)
+	for n: Array in [[-2, -44], [10, -50], [24, -42]]:
+		b.box(n[0], n[1], 3, 2, 2)
+		b.box(n[0] + 2, n[1] - 6, 1, 6, 2)
+	for i: int in 3: # the audience
+		b.disc(48 + i * 10, -3, 4, 3, [117, 53, 51][i])
+		b.box(46 + i * 10, -7, 2, 2, 23)

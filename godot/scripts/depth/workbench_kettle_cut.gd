@@ -1001,8 +1001,6 @@ static func _ground(kit: Kit) -> void:
 		p.box(x, 704 + i * 2, 8, 3 + j, 117)
 	for i: int in 50: p.box(1760 + i * 8, 888 - i * 2, 8, 3 + random.randi_range(0, 5), 117)
 	for i: int in 30: p.box(2160 + i * 10, 790, 10, 3 + random.randi_range(0, 5), 117)
-	p.box(1694, 794, 6, 66, 117)
-	p.box(1698, 794, 2, 66, 113)
 	_beams(p)
 
 
