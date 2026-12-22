@@ -1542,6 +1542,35 @@ void slosh_admission_identity_and_worker_parity() {
     }
 }
 
+// Still columns stop costing a solve long before the sleep threshold, while a
+// disturbed pool elsewhere keeps moving and an edit brings its column back.
+// Build world.cpp with CYBERSAND_WAVE_VERIFY_REST to solve every rested column
+// anyway and terminate if any of them changes.
+void exact_rest_skips_still_columns() {
+    const auto run = [](std::uint32_t workers) {
+        World world(config(workers, 2));
+        box(world, 1280, 128);
+        rect(world, 640, 1, 1, 126, Material::Wall);
+        rect(world, 1, 64, 639, 63, Material::Water);
+        rect(world, 641, 90, 200, 37, Material::Water);
+        const auto initial = world.water_quantity({0, 0, 1280, 128});
+        (void)world.tick();
+        const auto full = world.wave_flow_diagnostics().last_solved_chunks;
+        for (int tick = 0; tick < 5; ++tick) (void)world.tick();
+        const auto partial = world.wave_flow_diagnostics().last_solved_chunks;
+        require(partial > 0 && partial < full, "still columns were solved again");
+        world.set(100, 126, Material::Wall);
+        (void)world.tick();
+        require(world.wave_flow_diagnostics().last_solved_chunks > partial, "an edit did not return its column to the solve");
+        world.set(640, 100, Material::Empty);
+        for (int tick = 0; tick < 200; ++tick) (void)world.tick();
+        require(world.water_quantity({641, 0, 638, 127}) > 200U * 37U * 255U, "Water did not pass an opened wall beside a still pool");
+        require(world.water_quantity({0, 0, 1280, 128}) + 255U == initial, "resting changed total mass");
+        return std::array<std::uint64_t, 2>{world.content_hash(), world.physical_state_hash()};
+    };
+    require(run(1) == run(6), "resting depends on the worker count");
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -1592,6 +1621,7 @@ int main(int argc, char** argv) {
         {"prepared uint16 payload and quantity are lossless", prepared_uint16_payload_and_quantity_are_lossless},
         {"slosh short ripples and shallow front", slosh_short_ripples_and_shallow_front},
         {"slosh admission identity and worker parity", slosh_admission_identity_and_worker_parity},
+        {"exact rest skips still columns", exact_rest_skips_still_columns},
     };
     int failures = 0, executed = 0;
     for (const auto& test : tests) {
