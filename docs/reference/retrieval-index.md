@@ -498,6 +498,17 @@ excluded from default retrieval.
 
 [Reaction Atlas questions](retrieval-questions-reaction-atlas.json) are additive.
 
+## Reaction quality pass — 2026-12-22
+
+| Question | Canonical route |
+|---|---|
+| Which reaction rules did the quality pass change, and what were they before? | [Changed rules](../operations/reaction-quality.md#what-changed-in-how-materials-react) |
+| What came of each tuning backlog entry? | [Disposition](../operations/reaction-quality.md#what-happened-to-each-of-the-twelve-backlog-entries) |
+| What stops a fire, and how far does it carry? | [Fire limits](../operations/reaction-quality.md#how-far-does-a-fire-go-and-what-stops-it) |
+| Where are the ready-made reaction recipes? | [Recipes](../operations/reaction-quality.md#where-are-the-ready-made-reaction-recipes) |
+
+[Reaction quality questions](retrieval-questions-reaction-quality.json) are additive.
+
 ## Material liveness Phase A and implementation admission — 2026-11-04
 
 | Question | Canonical route |

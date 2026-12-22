@@ -10,6 +10,10 @@ related-documents: [reaction-atlas.md, material-mechanism-authoring.md, material
 
 # Material interaction tuning backlog
 
+> The [reaction quality pass](reaction-quality.md#what-happened-to-each-of-the-twelve-backlog-entries)
+> gives the outcome of all twelve entries on local branch `claude/reaction-quality22`.
+> This page keeps the Hold21 measurements it started from.
+
 ## What is this backlog for?
 
 These are candidates for a later rework of material interactions. The owner asked

@@ -17,6 +17,11 @@ are accepted native ticks, 60 per second. All results are for source
 `e5b4795ceb178714fa6cc25f18474eb4e433c878` with default Wave Flow Water unless a
 section says otherwise.
 
+> These findings describe Hold21. On the tuned branch several no longer hold: wood
+> burns away, fuel on Lava is used up, Water starts contact rules, waiting vines
+> keep their energy and Metal carries about 30 cells. The
+> [reaction quality pass](reaction-quality.md) lists every change.
+
 ## Which findings matter most when authoring with materials?
 
 1. Press fuel directly against what it must light. Loose flames are unreliable.

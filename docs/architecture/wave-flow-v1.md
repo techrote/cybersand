@@ -557,7 +557,7 @@ the World is quarantined as failed, rather than wrapping the value.
 | Other materials | Sand keeps its sinking law. Water wakes other materials where it arrives or leaves. Oil can exchange with Water directly above it. |
 | Body masks | Solid to Water; Water under a mask is frozen, as today |
 | Body contacts | Recorded when Water rests on a body or leans on its side, through the existing `record_transient_contact` |
-| Water's own per-cell kernel | Bulk Wave owns Water motion. Oil schedules the vertical Water–Oil density exchange. Water-initiated pair chemistry and other Water-initiated density exchanges remain unsupported. Nonzero coherence is explicitly refused. |
+| Water's own per-cell kernel | Bulk Wave owns Water motion. Oil schedules the vertical Water–Oil density exchange. Nine passive solids offer their authored Water rule from their own side; other Water-initiated chemistry and density exchanges remain unsupported. Nonzero coherence is explicitly refused. |
 | Floating rigid bodies | Wave supplies no upward body force. |
 
 ### Oil floating on Wave Water
@@ -597,10 +597,12 @@ Workbench can keep reading spray and stepping the World after this reaction.
   Without spill, a tall exposed face can stand almost vertical for thousands of
   ticks (the "waterwall").
 - **Water-owned material interactions are limited.** Sand can sink and active
-  non-Water kernels can initiate their established reactions. Parked Water does
-  not initiate erosion, corrosion or dissolution of passive hard materials;
-  the BareIron regression records this intentional limit. It must not be
-  advertised as complete material-interaction parity.
+  non-Water kernels can initiate their established reactions. Chalk, adobe, raw
+  clay, rock salt, gypsum, quicklime, rammed earth, bare iron and sugar glass offer
+  their Water rule themselves, only for Water, from the ordinary scheduler. The
+  result does not depend on worker count, and Water that only wets a solid keeps
+  its mass and is no quantity event. See the
+  [reaction quality pass](../operations/reaction-quality.md).
 - **General application replay and coherent emission remain unavailable.**
   The admitted native CYPS6 checkpoint retains running Wave state; ordinary
   authored reconstruction still starts fresh flux and is a different operation.

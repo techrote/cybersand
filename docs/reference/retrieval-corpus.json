@@ -274,6 +274,7 @@
     "operations/reaction-atlas.md",
     "operations/material-mechanism-authoring.md",
     "operations/material-tuning-backlog.md",
+    "operations/reaction-quality.md",
     "systems/architectural-generator.md",
     "operations/architectural-generator-playtest.md",
     "decisions/2026-11-14-owner-authoring-intent.md",

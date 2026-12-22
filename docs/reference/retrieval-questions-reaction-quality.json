@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-22",
+  "scope": "Additive reaction quality questions. Frozen question sets are unchanged.",
+  "questions": [
+    {
+      "id": "RQUAL-01",
+      "query": "How wide a gap stops a fire in wood?",
+      "canonical": [
+        "operations/reaction-quality.md"
+      ],
+      "facts": [
+        "A gap of 8 cells held at every tested position.",
+        "Two cells of brick also held."
+      ],
+      "sources": [
+        "operations/reaction-quality.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RQUAL-02",
+      "query": "Why does wood on Lava now burn away?",
+      "canonical": [
+        "operations/reaction-quality.md"
+      ],
+      "facts": [
+        "A cell burns once and contact never restarts it.",
+        "Before, each touch reset the burn."
+      ],
+      "sources": [
+        "operations/reaction-quality.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RQUAL-03",
+      "query": "Does default Workbench Water dissolve adobe or rust iron?",
+      "canonical": [
+        "operations/reaction-quality.md"
+      ],
+      "facts": [
+        "Nine passive solids start their own Water rule when Water moves in bulk.",
+        "Bare Iron rusts and still holds water."
+      ],
+      "sources": [
+        "operations/reaction-quality.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RQUAL-04",
+      "query": "How far does a Spark carry along Metal?",
+      "canonical": [
+        "operations/reaction-quality.md"
+      ],
+      "facts": [
+        "About 30 cells is the useful limit.",
+        "At 48 cells nothing boils."
+      ],
+      "sources": [
+        "operations/reaction-quality.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RQUAL-05",
+      "query": "How do I place a ready-made reaction recipe in Workbench?",
+      "canonical": [
+        "operations/reaction-quality.md"
+      ],
+      "facts": [
+        "Pause, open Creative and choose a Reaction recipe.",
+        "It uses the ordinary Paste, so Undo removes it."
+      ],
+      "sources": [
+        "operations/reaction-quality.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RQUAL-06",
+      "query": "Which reactions did the quality pass leave alone on purpose?",
+      "canonical": [
+        "operations/reaction-quality.md"
+      ],
+      "facts": [
+        "Lava lights neither Thermite Brick nor Magnesium Plate.",
+        "Synaptech charges no Metal."
+      ],
+      "sources": [
+        "operations/reaction-quality.md"
+      ],
+      "revision_sensitive": true
+    }
+  ]
+}

@@ -1119,6 +1119,12 @@ explain how to build reliable material mechanisms, and the
 [tuning backlog](operations/material-tuning-backlog.md) ranks measured weak spots for a
 later rework. No native rule changed.
 
+## Reaction quality pass
+
+The [reaction quality pass](operations/reaction-quality.md) tunes fire, Water contact,
+melt, Metal charge, waiting plants and smart matter on a local branch, and gives the
+outcome of every backlog entry. Reaction recipes are in the Creative panel.
+
 ## SWARM-006 experimental owner evaluator
 
 The [SWARM-006 Workbench owner guide](operations/swarm006-workbench-playtest.md)
