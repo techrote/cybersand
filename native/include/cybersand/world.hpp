@@ -923,6 +923,7 @@ private:
     void validate_wave_flow_config() const;
     void advance_wave_flow(TickStats& stats);
     [[nodiscard]] bool rest_wave_columns();
+    [[nodiscard]] bool drop_dry_wave_chunks();
     void advance_floating_oil();
     void wave_column_task(std::size_t task_index) noexcept;
     template <bool WithEmptyDerived>
@@ -937,6 +938,7 @@ private:
     void wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::int32_t ly, std::int32_t begin_x,
                                std::int32_t end_x, std::int64_t origin_x, std::int64_t y) noexcept;
     void wake_wave_chunk(Chunk& chunk) noexcept;
+    void wake_wave_mask(Chunk& chunk) noexcept;
     void reset_wave_cell(std::int64_t x, std::int64_t y) noexcept;
     void apply_wave_population(std::int64_t delta);
     void apply_pressure_bulk_quantity(std::int64_t population, std::int64_t visible_to_overfill);

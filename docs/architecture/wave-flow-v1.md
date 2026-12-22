@@ -467,6 +467,15 @@ the round still advance, so the hash matches a World that solved everything.
 Gas pockets, and the hybrid without spill, keep the full solve. Compile
 `world.cpp` with `CYBERSAND_WAVE_VERIFY_REST` to solve rested columns anyway
 and terminate if one changes.
+A chunk is also left out when it and its eight neighbours hold no Water or
+Oil and it retains no flux or velocity. Bodies wake their chunks every tick,
+so parked vehicles used to keep dry air in the solve. Cells are unchanged,
+but head and mask metadata there refresh only when liquid comes near, so a
+complete hash can differ from an earlier build once a body has moved.
+
+Water held under an overhanging wall does not settle: it keeps trading depth
+with the open column beside it and its chunks never sleep. Give a tank that
+should stand still straight inner walls above its widest point.
 Hash version alone does not establish persistence support; the cumulative
 CYPS6 route below has its own validation. The Wave identity deliberately binds
 resident solver chunks; legacy complete hashes keep

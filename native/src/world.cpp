@@ -3122,7 +3122,7 @@ void World::clear_transient_obstacles() {
                              at.local_x, config_.activity_block_size, config_.chunk_size);
             invalidate_pressure_input(at.chunk, at.local_x, at.local_y, at.local_x, at.local_y, true);
             // A mask change has no material write to wake its own block.
-            if (auto* masked = find_chunk(at.chunk); masked != nullptr) wake_wave_chunk(*masked);
+            if (auto* masked = find_chunk(at.chunk); masked != nullptr) wake_wave_mask(*masked);
             keep_cell_active(state.region.x + local_x, state.region.y + local_y, nullptr);
             wake_cell_neighborhood(state.region.x + local_x, state.region.y + local_y);
             witness_discovery_mask_cell(
@@ -3192,7 +3192,7 @@ bool World::set_transient_obstacle(std::int64_t x, std::int64_t y,
         state.compose_run.remember(x, y, at.local_x, config_.activity_block_size, config_.chunk_size);
     invalidate_pressure_input(at.chunk, at.local_x, at.local_y, at.local_x, at.local_y, true);
     state.occupied_indices.push_back(index);
-    if (auto* masked = find_chunk(at.chunk); masked != nullptr) wake_wave_chunk(*masked);
+    if (auto* masked = find_chunk(at.chunk); masked != nullptr) wake_wave_mask(*masked);
     keep_cell_active(x, y, nullptr);
     wake_cell_neighborhood(x, y);
     witness_discovery_mask_cell(x, y, true);

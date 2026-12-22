@@ -81,6 +81,11 @@ struct World::WaveChunk {
     std::uint8_t still = 0;
     std::uint8_t neighbourhood = 0;
     std::array<std::int64_t, 12> still_bounds{};
+    // Derived counts, never hashed or serialized; both are pure functions of
+    // cells and retained state. Water and Oil cells, or -1 when unknown, and
+    // whether every retained flux and velocity is zero (0 unknown, 1 no, 2 yes).
+    std::int32_t liquid_cells = -1;
+    std::uint8_t motionless = 0;
 #if defined(CYBERSAND_WAVE_VERIFY_REST)
     bool rest_claim = false; // solved anyway; the owner checks nothing changed
 #endif
@@ -162,6 +167,16 @@ struct World::WaveChunk {
         } else {
             dry_pending_columns.fill(std::numeric_limits<std::uint64_t>::max());
         }
+        liquid_cells = -1;
+        motionless = 0;
+        wake_derived();
+    }
+    // A body moving over the chunk changes masks, not cells or flux.
+    void wake_mask() noexcept {
+        dry_pending_columns.fill(std::numeric_limits<std::uint64_t>::max());
+        wake_derived();
+    }
+    void wake_derived() noexcept {
         woken = true;
         clean = {};
         empty_derived = {};
@@ -625,6 +640,10 @@ void World::reset_wave_cell(std::int64_t x, std::int64_t y) noexcept {
 void World::wake_wave_chunk(Chunk& chunk) noexcept {
     if (chunk.wave == nullptr) return;
     chunk.wave->wake();
+}
+
+void World::wake_wave_mask(Chunk& chunk) noexcept {
+    if (chunk.wave != nullptr) chunk.wave->wake_mask();
 }
 
 void World::wave_column_task(std::size_t task_index) noexcept {
@@ -2189,6 +2208,67 @@ void World::wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::in
     }
 }
 
+// Liquid-free air. Every parked or moving body wakes its chunk each tick, and
+// an active chunk brings its eight neighbours into the solve. Where none of
+// those nine holds Water or Oil and nothing is retained in flux or velocity,
+// the solve can only refresh masks and heads that nothing reads until liquid
+// arrives, and any chunk next to liquid stays in the solve. The refresh stays
+// pending (dry_reset is retained), so the first later solve does it in full.
+bool World::drop_dry_wave_chunks() {
+    auto& state = *wave_;
+    if (config_.bulk_pressure_pockets) return false;
+    const auto liquid_free = [](Chunk& chunk) {
+        auto& wave = *chunk.wave;
+        if (wave.liquid_cells < 0) {
+            std::int32_t count = 0;
+            if (chunk.non_empty_cell_count != 0U)
+                for (const auto& cell : chunk.cells) {
+                    const auto material = cell.material_value();
+                    count += material == Material::Water || material == Material::Oil ? 1 : 0;
+                }
+            wave.liquid_cells = count;
+        }
+#if defined(CYBERSAND_WAVE_VERIFY_REST)
+        std::int32_t actual = 0;
+        for (const auto& cell : chunk.cells)
+            actual += cell.material_value() == Material::Water || cell.material_value() == Material::Oil ? 1 : 0;
+        if (actual != wave.liquid_cells) std::terminate();
+#endif
+        return wave.liquid_cells == 0;
+    };
+    const auto motionless = [](WaveChunk& wave) {
+        if (wave.motionless == 0) {
+            const auto zero = [](const auto& values) {
+                return std::all_of(values.begin(), values.end(), [](auto value) { return value == 0; });
+            };
+            wave.motionless = zero(wave.flux) && zero(wave.vx) && zero(wave.vy) ? 2 : 1;
+        }
+        return wave.motionless == 2;
+    };
+    std::size_t kept = 0;
+    bool dropped = false;
+    for (std::size_t at = 0; at < state.sorted.size(); ++at) {
+        const auto entry = state.sorted[at];
+        bool dry = liquid_free(*entry.chunk);
+        for (std::int64_t dy = -1; dy <= 1 && dry; ++dy)
+            for (std::int64_t dx = -1; dx <= 1 && dry; ++dx) {
+                if (dx == 0 && dy == 0) continue;
+                auto* other = find_chunk({entry.coord.x + dx, entry.coord.y + dy});
+                dry = other == nullptr || liquid_free(*other);
+            }
+        auto& wave = *entry.chunk->wave;
+        if (!dry || !motionless(wave)) { state.sorted[kept++] = entry; continue; }
+        // Counted as solved: it goes to sleep on the ordinary schedule.
+        wave.solve = false;
+        wave.woken = false;
+        wave.still = 0;
+        if (wave.quiet < static_cast<std::uint32_t>(config_.wave_flow.sleep_after)) ++wave.quiet;
+        dropped = true;
+    }
+    state.sorted.resize(kept);
+    return dropped;
+}
+
 // Exact rest. A solve reads only cells, retained flux, bodies and which
 // neighbours are solved. If none of those changed since a solve that itself
 // changed nothing and left every flux at zero, solving again is the identity.
@@ -2399,7 +2479,8 @@ void World::advance_wave_flow(TickStats& stats) {
     std::sort(state.sorted.begin(), state.sorted.end(), [](const WaveState::Entry& a, const WaveState::Entry& b) {
         return a.coord.x != b.coord.x ? a.coord.x < b.coord.x : a.coord.y < b.coord.y;
     });
-    const bool rested = rest_wave_columns();
+    const bool idle = drop_dry_wave_chunks();
+    const bool rested = rest_wave_columns() || idle;
     state.tasks.clear();
     std::size_t tallest = 0;
     for (std::size_t first = 0; first < state.sorted.size();) {
@@ -2582,6 +2663,8 @@ void World::advance_wave_flow(TickStats& stats) {
             if (half.max_x >= half.min_x) { bounds.touch(half.min_x, half.min_y); bounds.touch(half.max_x, half.max_y); }
         }
         wave.woken = false;
+        if (wave.liquid_cells >= 0) wave.liquid_cells += static_cast<std::int32_t>(delta);
+        wave.motionless = 0;
         still = still && peak == 0 && !pending_flux && transitions == 0U && bounds.max_x < bounds.min_x;
 #if defined(CYBERSAND_WAVE_VERIFY_REST)
         if (wave.rest_claim && !still) std::terminate();
