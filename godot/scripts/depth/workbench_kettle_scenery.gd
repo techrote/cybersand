@@ -57,7 +57,7 @@ static func light(document: Dictionary) -> Dictionary:
 
 
 ## Rings around the sun crossed with a cool band on the western horizon.
-## Alternate rows overshoot, which feathers each edge without noise.
+## Rows end a few cells apart, which feathers each edge without noise.
 static func _sky(kit: Kit) -> void:
 	var sun := kit.seen("background", SUN)
 	var rings := [[4300, 1060, 26], [3350, 900, SLATE], [2620, 760, BLUE], [1960, 640, PURPLE],
@@ -70,15 +70,16 @@ static func _sky(kit: Kit) -> void:
 		var order: float = [0.1, 0.6, 0.35, 0.85][row % 4]
 		var night := (y - 300) / 90.0
 		var base := STARS if night < order else BLUE if night - 2.6 < order else 21
-		var over := 1.0 + (0.035 if row % 2 == 0 else 0.0) + (0.03 if row % 4 == 0 else 0.0)
+		var feather: int = [0, 16, 5, 28][row % 4]
 		# Disjoint spans, outside in: a wide sky must not pay for overdraw.
 		var left := 0
 		var right: int = kit.extent.x
 		var ink: int = base
 		for ring: Array in rings.slice(1):
-			var away := (y + 2 - sun.y) / float(ring[1] * over)
+			var grown := 1.0 + feather / float(ring[0])
+			var away: float = (y + 2 - sun.y) / (ring[1] * grown)
 			if absf(away) >= 1.0: break
-			var half := int(ring[0] * over * sqrt(1.0 - away * away))
+			var half := int(ring[0] * grown * sqrt(1.0 - away * away))
 			var inner := maxi(left, sun.x - half)
 			var outer := mini(right, sun.x + half)
 			kit.put("background", left, y, inner - left, 4, ink)
