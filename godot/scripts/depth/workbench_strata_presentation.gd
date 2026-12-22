@@ -6,6 +6,7 @@ extends Control
 const Surface = preload("res://scripts/depth/depth_layer_surface.gd")
 const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
 const Transform = preload("res://scripts/depth/depth_compositor.gd")
+const PixelCamera = preload("res://scripts/pixel_camera_transform.gd")
 const Appearance = preload("res://scripts/material_appearance_lut.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 const Atmosphere = preload("res://scripts/depth/strata_atmosphere.gd")
@@ -15,7 +16,9 @@ const OpticalConfiguration = preload("res://scripts/depth/strata_optics_configur
 const AuthoringProvenance = preload("res://scripts/depth/strata_authoring_provenance.gd")
 const IDS: Array[String] = ["play", "scripted", "effects", "background"]
 const REAR_IDS: Array[String] = ["background", "effects", "scripted"]
-const HAZE_SHADER: String = "shader_type canvas_item; render_mode unshaded; uniform float haze = 0.0; varying vec4 vertex_colour; void vertex() { vertex_colour = COLOR; } void fragment() { vec4 c = texture(TEXTURE, UV); c.rgb = mix(c.rgb, vec3(0.055,0.105,0.15), haze); COLOR = c * vertex_colour; }"
+# Select material cells from the output raster, as the play palette does. The
+# same whole-pixel pan then lands on the same cell pattern at every zoom.
+const HAZE_SHADER: String = "shader_type canvas_item; render_mode unshaded; uniform float haze = 0.0; uniform vec2 raster_size = vec2(0.0); varying vec4 vertex_colour; void vertex() { vertex_colour = COLOR; } void fragment() { vec2 at = UV; if (raster_size.x > 0.0) { vec2 cells = 1.0 / TEXTURE_PIXEL_SIZE; at = (floor((floor(UV * raster_size) + vec2(0.5)) * cells / raster_size) + vec2(0.5)) * TEXTURE_PIXEL_SIZE; } vec4 c = texture(TEXTURE, at); c.rgb = mix(c.rgb, vec3(0.055,0.105,0.15), haze); COLOR = c * vertex_colour; }"
 const PLAY_SOURCE_META: StringName = &"strata_play_palette_source"
 const GLOW_SOURCE_META: StringName = &"strata_play_glow_source"
 const PLAY_OPACITY_UNIFORM: StringName = &"strata_play_opacity"
@@ -54,6 +57,7 @@ var play_preview := false # Session-only inspection. Never written into the docu
 
 var _prepared: bool = false
 var _content := Rect2()
+var _screen := Transform2D.IDENTITY
 var _origin := Vector2.ZERO
 var _view_size := Vector2.ONE
 var _rejected_packets: int = 0
@@ -335,19 +339,24 @@ func apply_layer_packet(id: String, packet: Dictionary) -> bool:
 
 func sync_view() -> void:
 	if not is_instance_valid(host) or not is_instance_valid(_view): return
-	# The ordinary renderer floors its camera. Use precisely the accepted view;
-	# no smoothing, independent clock or alternative pan/zoom state is introduced.
-	_origin = Vector2(host.get("camera_origin")).floor()
+	# The foreground keeps a continuous camera and snaps its final screen
+	# translation to one framebuffer pixel. Every rear plane must start from that
+	# same camera and use that same final snap. Flooring the camera to a cell
+	# first held the scenery still, then moved it by a whole magnified cell.
+	_origin = Vector2(host.get("camera_origin"))
 	_view_size = Vector2(host.get("current_view_size"))
 	_content = host.call("view_content_rect")
 	if not _content.has_area() or _view_size.x <= 0.0 or _view_size.y <= 0.0: return
+	_screen = host.call("_world_view_screen_transform") if host.has_method("_world_view_screen_transform") else Transform2D.IDENTITY
 	_clip.position = _content.position
 	_clip.size = _content.size
 	for id: String in REAR_IDS:
 		var drawable: TextureRect = _drawables[id]
-		drawable.position = _logical_for_layer(Vector2.ZERO, id) / _view_size * _content.size
-		drawable.size = Vector2(extent) / _view_size * _content.size
+		var local: Transform2D = _local_mapping(id)
+		drawable.position = local.origin - _content.position
+		drawable.size = Vector2(extent) * Vector2(local.x.x, local.y.y)
 		_atmospheres[id].scale = drawable.size / Vector2(extent)
+		_optics.set_raster(id, drawable.size * Vector2(_screen.x.x, _screen.y.y) if PixelCamera.is_axis_aligned(_screen) else Vector2.ZERO)
 	var actor_bounds: Array[Rect2] = []
 	if _optics.actor_reveal_active(): actor_bounds = _presented_actor_bounds()
 	_optics.sync_view(extent, _origin, _view_size,
@@ -368,15 +377,12 @@ func screen_to_layer(local_position: Vector2, id: String) -> Vector2:
 	# process callback. Read the existing accepted host view at the edit boundary.
 	sync_view()
 	if id not in IDS or not local_position.is_finite() or not _content.has_area() or not _content.has_point(local_position): return Vector2(-1, -1)
-	var logical: Vector2 = (local_position - _content.position) / _content.size * _view_size
-	var depth: float = 0.0 if id == "play" else float(_plane(id).get("depth", 0.0))
-	var strength: float = float(_document.get("presentation", {}).get("parallax_strength", 0.75)) * _optics.parallax_scale(id)
-	return Transform.logical_to_layer(logical, Vector2(extent), _view_size, _origin, 1.0, 1.0 - depth, strength)
+	return _local_mapping(id).affine_inverse() * local_position
 
 func layer_to_screen(point: Vector2, id: String) -> Vector2:
 	sync_view()
 	if id not in IDS or not point.is_finite() or not _content.has_area(): return Vector2(-1, -1)
-	return _content.position + _logical_for_layer(point, id) / _view_size * _content.size
+	return _local_mapping(id) * point
 
 func isolate_play(value: bool) -> void:
 	play_preview = value
@@ -558,10 +564,14 @@ func _restore_overlays() -> void:
 		var entry: Dictionary = _overlay_modulates[key]
 		if is_instance_valid(entry.node): entry.node.modulate = entry.colour
 
-func _logical_for_layer(point: Vector2, id: String) -> Vector2:
+# Plane cells to the play drawable's local space, after the final pixel snap.
+# Drawing, picking and edit overlays all use this one mapping.
+func _local_mapping(id: String) -> Transform2D:
 	var depth: float = 0.0 if id == "play" else float(_plane(id).get("depth", 0.0))
 	var strength: float = float(_document.get("presentation", {}).get("parallax_strength", 0.75)) * _optics.parallax_scale(id)
-	return Transform.layer_to_logical(point, Vector2(extent), _view_size, _origin, 1.0, 1.0 - depth, strength)
+	var corner: Vector2 = Transform.logical_to_layer(Vector2.ZERO, Vector2(extent), _view_size, _origin, 1.0, 1.0 - depth, strength)
+	return _screen.affine_inverse() * PixelCamera.presentation_screen_transform(corner, Vector2i(_view_size),
+		_content, _screen, (Vector2(extent) - _view_size).max(Vector2.ZERO))
 
 func _plane(id: String) -> Dictionary:
 	for plane: Dictionary in _document.get("planes", []):

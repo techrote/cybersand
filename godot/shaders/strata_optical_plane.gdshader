@@ -5,6 +5,7 @@ render_mode unshaded, blend_mix;
 // Never filter native material IDs or reconstruct a speculative depth image.
 uniform sampler2D surface_texture : filter_nearest, repeat_disable;
 uniform vec2 surface_size = vec2(1024.0);
+uniform vec2 raster_size = vec2(0.0); // Whole plane in framebuffer pixels.
 uniform float classic_haze = 0.0;
 uniform float effect_strength = 1.0;
 uniform float comparison_wipe = 1.0;
@@ -138,7 +139,8 @@ vec4 classic_output(vec4 source) {
 }
 
 void fragment() {
-    vec2 point = floor(UV * surface_size) + vec2(0.5);
+    vec2 at = raster_size.x > 0.0 ? (floor(UV * raster_size) + vec2(0.5)) * surface_size / raster_size : UV * surface_size;
+    vec2 point = floor(at) + vec2(0.5);
     vec4 centre = sample_surface(surface_texture, point);
     vec4 classic = classic_output(centre);
     // The Classic wipe side must not enter a premultiply/unpremultiply roundtrip.

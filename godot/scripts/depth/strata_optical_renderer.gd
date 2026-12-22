@@ -48,6 +48,13 @@ func set_classic_haze(id: String, value: float) -> void:
 	if _materials.has(id): _uniform(id, "classic_haze", value)
 
 
+func set_raster(id: String, pixels: Vector2) -> void:
+	# Output size of the complete plane, in framebuffer pixels.
+	if not _classic.has(id): return
+	if _classic[id].get_shader_parameter("raster_size") != pixels: _classic[id].set_shader_parameter("raster_size", pixels)
+	if _materials.has(id): _uniform(id, "raster_size", pixels)
+
+
 func configure(value: Dictionary, selected_plane: String, planes: Array, enabled: bool) -> void:
 	settings = value.duplicate(true)
 	_active_plane = selected_plane
@@ -254,6 +261,8 @@ func _apply() -> void:
 		_drawables[id].material = _materials[id]
 		_uniform(id, "surface_texture", _drawables[id].texture)
 		_uniform(id, "surface_size", _drawables[id].texture.get_size())
+		var raster: Variant = _classic[id].get_shader_parameter("raster_size")
+		_uniform(id, "raster_size", raster if raster is Vector2 else Vector2.ZERO)
 		if not _needs_play_mask(): _uniform(id, "play_mask_available", false)
 		var plane := _plane_optics(id)
 		var depth := maxf(0.0, float(plane.get("depth", 0.0)) - float(_plane_optics("play").get("depth", 0.0)))
