@@ -235,7 +235,13 @@ static func _kettle(kit: Kit) -> void:
 		var half := _half(y)
 		p.box(-half, y, 14, 4, COPPER)
 		p.box(half - 14, y, 14, 4, COPPER)
-		if y >= 640: p.box(-half + 14, y, half * 2 - 28, 4, WATER)
+		if y < 636: continue
+		# Straight inside, whatever the belly does. Water under an overhang
+		# never quite levels, and then the whole kettle is solved forever.
+		var inner := mini(half - 14, 260)
+		p.box(-half + 14, y, half - 14 - inner, 4, COPPER)
+		p.box(inner, y, half - 14 - inner, 4, COPPER)
+		if y >= 640: p.box(-inner, y, inner * 2, 4, WATER)
 	p.box(-250, 862, 500, 14, COPPER)
 	p.box(-320, 876, 640, 10, IRON)
 	# Steam hood and whistle. The hood must be a cone: a flat ceiling holds
@@ -258,10 +264,16 @@ static func _kettle(kit: Kit) -> void:
 	p.box(-300, 612, 44, 20, 0)
 	p.box(-300, 632, 44, 6, QUAY)
 	p.poly([Vector2(280, 800), Vector2(446, 700), Vector2(446, 716), Vector2(280, 830)], COPPER)
-	p.poly([Vector2(268, 706), Vector2(446, 640), Vector2(446, 700), Vector2(268, 806)], 0)
-	p.poly([Vector2(268, 706), Vector2(446, 640), Vector2(446, 700), Vector2(268, 806)], WATER)
-	p.poly([Vector2(284, 684), Vector2(446, 624), Vector2(446, 640), Vector2(284, 704)], COPPER)
+	kettle_lip(p)
 	p.box(446, 624, 8, 80, AMBER)
+
+
+## An open pouring lip, level with the water. Plating must not cross it.
+static func kettle_lip(p: Kit.Brush) -> void:
+	p.box(246, 604, 200, 36, 0)
+	for x: int in range(258, 446, 2):
+		var low := int(lerpf(812, 702, maxf(0.0, (x - 268) / 178.0)))
+		p.box(x, 640, 2, low - 640, WATER)
 
 
 static func _dawn_quay(kit: Kit) -> void:

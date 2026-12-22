@@ -525,7 +525,7 @@ static func _inside(kit: Kit) -> void:
 	# The spout's own dark throat, for when the water has gone.
 	var t := kit.at("scripted", CX + 360, 700)
 	t.step = 8
-	t.poly([Vector2(-104, 0), Vector2(58, -58), Vector2(58, 24), Vector2(-104, 118)], DARK)
+	t.poly([Vector2(-104, -60), Vector2(58, -60), Vector2(58, 24), Vector2(-104, 118)], DARK)
 	t.poly([Vector2(-104, 60), Vector2(58, -18), Vector2(58, 24), Vector2(-104, 118)], 186)
 	# Quality control floats.
 	b.disc(154, -52, 22, 12, 136)
@@ -610,20 +610,18 @@ static func _shell(kit: Kit) -> void:
 		p.disc(x - 6, 856, 5, 4, 118)
 		for k: int in [-9, 1, 10]: p.box(x + k, 864, 2, 11, 84)
 		p.box(x - 18, 872, 36, 2, 119)
-	# Spout: lagged above and below, collared where it pours.
-	for s: Array in [[Vector2(296, 681), Vector2(446, 625), -14, 100], [Vector2(296, 681), Vector2(446, 625), -12, 53], [Vector2(296, 673), Vector2(446, 617), -4, 104],
-			[Vector2(296, 822), Vector2(446, 716), 18, 100], [Vector2(296, 820), Vector2(446, 716), 15, 85], [Vector2(296, 818), Vector2(446, 716), 6, 53]]:
+	# Spout: an open lip, lagged below and collared where it pours.
+	M.kettle_lip(p)
+	p.box(240, 598, 60, 6, 84)
+	p.box(241, 599, 58, 4, 119)
+	p.box(241, 599, 58, 1, 118)
+	for s: Array in [[Vector2(296, 822), Vector2(446, 716), 18, 100], [Vector2(296, 820), Vector2(446, 716), 15, 85], [Vector2(296, 818), Vector2(446, 716), 6, 53]]:
 		var drop := Vector2(0, s[2])
 		p.poly([s[0], s[1], s[1] + drop, s[0] + drop], s[3])
 	for i: int in 3:
 		var x := 328 + i * 38
-		p.box(x, 681 - (x - 296) * 56 / 150 - 17, 8, 20, 84)
-		p.box(x + 1, 681 - (x - 296) * 56 / 150 - 16, 6, 18, 119)
 		p.box(x, 820 - (x - 296) * 106 / 150 - 2, 8, 22, 84)
 		p.box(x + 1, 820 - (x - 296) * 106 / 150 - 1, 6, 20, 119)
-	p.box(434, 606, 14, 18, 84)
-	p.box(435, 607, 12, 16, 119)
-	p.box(435, 607, 12, 3, 118)
 	p.box(434, 716, 14, 22, 84)
 	p.box(435, 717, 12, 20, 119)
 	p.box(435, 717, 3, 20, 118)
