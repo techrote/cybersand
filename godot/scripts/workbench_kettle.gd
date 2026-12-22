@@ -156,6 +156,10 @@ static func _the_cut(kit: Kit) -> void:
 	var low := slope(p, 1760, 880, 50, 8, -1, 1012, BASALT) # 2160, 780
 	road(p, low.x, 780, 720, false)
 	p.box(low.x, 790, 720, 222, BASALT)
+	# Level the sump, or a tank leaves the tunnel nose first.
+	for i: int in 3: p.box(1700 + i * 8, 862 + i * 2, 8, 24, BASALT)
+	p.box(1724, 866, 100, 20, BASALT)
+	p.box(1700, 866, 124, 2, RUSTED)
 	var high := slope(p, 1960, 720, 50, 10, -1, 0, BASALT) # 2460, 620
 	for i: int in 5: p.box(2000 + i * 96, 730 - i * 19, 8, 24, IRON)
 	assert(high == Vector2i(2460, 620))
