@@ -607,6 +607,8 @@ unchanged.
   sodium cups along the overhead flume and feeds the kettle.
 * Stoker follows the flume down to the kettle, drops the sodium and pours.
   Without the rain Runner stops at the weir. Restart returns to tick zero.
+* The camera follows the current driver, because legs run past one screen.
+  A survey frames its subject. Resuming brings the driver back into view.
 * Route, water, machines and jobs live in `workbench_kettle.gd`. Each
   district's art is its own `depth/workbench_kettle_<district>.gd`.
   `KETTLE_ONLY=cut,kettle` loads only those while one is being drawn.
