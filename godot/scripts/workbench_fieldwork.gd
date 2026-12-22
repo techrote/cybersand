@@ -173,6 +173,7 @@ func _refresh() -> void:
 	queue_redraw()
 
 func choose(index: int, frame: bool = true) -> bool:
+	_build()
 	if not _phase.is_empty() or index<0 or index>=rows.size():
 		menu.select(current)
 		return wb.refuse("Finish this survey first.")
