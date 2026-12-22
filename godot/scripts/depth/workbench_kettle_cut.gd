@@ -1,43 +1,35 @@
 extends RefCounted
 ## The Cut. A quarry the city keeps digging because nobody told it to stop.
 ## One bucket-wheel excavator chews the last cliff, its driver knits, and the
-## road dives underneath. Below: a haulage tunnel, an undercroft and a mole.
+## road dives underneath. Below: a haulage tunnel, a bath, a canteen, a laundry,
+## the museum's back room and a mole.
 const Kit = preload("res://scripts/depth/strata_map_kit.gd")
 const Parts = preload("res://scripts/depth/strata_industrial_parts.gd")
 const Air = preload("res://scripts/depth/strata_atmosphere_profiles.gd")
-const M = preload("res://scripts/workbench_kettle.gd")
 const INK := 27
 const LAMP := 79
 
 ## Rock reads [line, shade, body, light, edge], like Parts.ROLES.
-const LOAM := [27, 26, 20, 187, 124]
-const GREY := [27, 50, 140, 30, 134]
-const DIM := [27, 27, 26, 20, 187]
+const LOAM := [27, 26, 20, 188, 124]
+const GREY := [27, 27, 50, 140, 134]
+const DIM := [27, 27, 26, 20, 188]
+const DUSK := [27, 27, 50, 50, 140]
 const GLOW := [20, 189, 147]
-const YELLOW := [84, 136, 147, 2, 139]
-const RUST := [26, 85, 186, 53, 104]
 
 
 static func furnish(kit: Kit) -> void:
 	var from := {}
 	for id: String in Kit.PLANES: from[id] = kit.rows[id].size()
-	for step: Callable in [_far, _middle, _upper, _ropeway, _walls, _under, _tunnel, _face, _fossil, _excavator, _ground, _buried, _loose]:
-		var was := [kit.rows.play.size(), kit.rows.scripted.size(), kit.rows.effects.size()]
-		step.call(kit)
-		print("WW22 cut ", step.get_method(), " ", kit.rows.play.size() - was[0], " ", kit.rows.scripted.size() - was[1], " ", kit.rows.effects.size() - was[2])
-	for id: String in Kit.PLANES:
-		_tidy(kit, id, from[id])
-		print("WW22 cut total ", id, " ", kit.rows[id].size() - from[id])
+	for step: Callable in [_far, _middle, _upper, _ropeway, _walls, _under, _tunnel, _face, _fossil, _excavator, _ground, _buried, _loose]: step.call(kit)
+	for id: String in Kit.PLANES: _tidy(kit, id, from[id])
 
 
-## Dust off the working face, and a cup of tea that is still hot.
+## A cup of tea that is, after sixty million years, still hot.
 static func air() -> Array:
 	var tea := Air.make_effect("vent_steam", "scripted", Rect2i(1708, 508, 22, 42), 7, "cut_tea")
 	tea.count = 5
 	tea.speed = 7.0
-	var dust := Air.make_effect("suspended_dust", "scripted", Rect2i(1930, 330, 150, 260), 9, "cut_dust")
-	dust.count = 22
-	return [tea, dust]
+	return [tea]
 
 
 static func toys() -> Array:
@@ -81,32 +73,39 @@ static func _roller(b: Kit.Brush, x: int, y: int, r: int, rim: int, face: int) -
 		b.box(x - k + c, y - k, (k - c) * 2, k * 2, t[1])
 
 
-## A cliff in big blocks: lit left face, stepped shade on the right, and one
-## broken ledge. `floor` is a depth, or a Callable giving one for each block.
-static func _crag(b: Kit.Brush, x0: int, x1: int, top: int, floor: Variant, t: Array, seed: int, small := 26, big := 64) -> void:
+## A blasted face in a few big slabs, not a wall of bricks. Each one has a lit
+## left plane, a slanted shadow on the right, drill marks and one ledge.
+## `floor` is a depth, or a Callable giving one for each slab.
+static func _bluff(b: Kit.Brush, x0: int, x1: int, top: int, floor: Variant, t: Array, seed: int, small := 110, big := 200) -> void:
 	var random := Parts.rng(seed)
 	var x := x0
+	var was := b.step
 	while x < x1:
 		var w := random.randi_range(small, big)
-		if x1 - x - w < small: w = x1 - x
-		var y := top + random.randi_range(-4, 4)
+		if x1 - x - w < small * 2 / 3: w = x1 - x
+		var y := top + random.randi_range(-5, 5)
 		var h: int = (floor.call(x + w) if floor is Callable else floor) - y
 		if h < 16:
 			x += w
 			continue
-		var ledge := random.randi_range(h * 3 / 10, h * 6 / 10)
-		var lit := random.randi_range(w / 4, w / 2)
-		var dim := random.randi_range(w / 6, w / 3)
+		b.step = 12 if h > 90 else 7
 		b.box(x, y, w, h, t[2])
-		b.box(x, y + 3, lit, ledge - 6, t[3])
-		b.box(x + lit, y + 3, lit / 2, ledge / 2, t[3])
-		b.box(x + w - dim, y + 3 + ledge / 3, dim, h, t[1])
-		b.box(x + w - dim * 2, y + ledge + 5, dim, h - ledge - 5, t[1])
-		b.box(x + 2, y + h - 9, w - dim, 9, t[1])
-		b.box(x + lit / 2, y + ledge, w - dim - lit / 2 - 3, 3, t[3])
-		b.box(x, y, w - 2, 3, t[4])
-		b.box(x + w - 1, y + 2, 1, h - 2, t[0])
+		var knee := random.randf_range(0.4, 0.62)
+		if t[3] != t[2]: b.poly([Vector2(x, y), Vector2(x + w * 0.5, y), Vector2(x + w * 0.34, y + h * knee), Vector2(x + w * 0.1, y + h * 0.84), Vector2(x, y + h * 0.7)], t[3])
+		b.poly([Vector2(x + w * 0.95, y), Vector2(x + w, y), Vector2(x + w, y + h), Vector2(x + w * 0.78, y + h), Vector2(x + w * 0.88, y + h * knee)], t[1])
+		# Drill marks: this rock was asked to leave in a straight line.
+		if t[3] == 188:
+			for k: int in w / 40: b.box(x + 9 + k * 16, y + 7, 1, int(h * random.randf_range(0.2, 0.42)), t[2])
+		var ly := y + int(h * knee)
+		var lx := x + int(w * random.randf_range(0.3, 0.45))
+		var lw := int(w * random.randf_range(0.2, 0.36))
+		b.box(lx, ly, lw, 5, t[3])
+		b.box(lx, ly, lw * 2 / 3, 1, t[4])
+		b.box(lx + 3, ly + 5, lw - 3, 5, t[1])
+		b.box(x, y, w - 3, 3, t[4])
+		b.box(x + w - 2, y + 3, 2, h - 3, t[0])
 		x += w
+	b.step = was
 
 
 ## Lamplight on a wall: three hard-edged pools kept inside `area`.
@@ -141,7 +140,7 @@ static func _seam(b: Kit.Brush, x0: int, x1: int, y: int, thick: int, ink: int, 
 ## A timbered hole in the rock with somebody at home.
 static func _gallery(b: Kit.Brush, x: int, foot: int, w: int, h: int, kind: int) -> void:
 	b.box(x, foot - h, w, h, 26)
-	_pool(b, Rect2i(x, foot - h + 4, w, h - 4), x + w / 2, foot - h + 12, w * 6 / 10, h, GLOW, 5)
+	_pool(b, Rect2i(x, foot - h + 4, w, h - 4), x + w / 2, foot - h + 12, w * 6 / 10, h, GLOW, 6)
 	b.box(x, foot - h, w, 4, INK)
 	_lamp(b, x + w / 2, foot - h + 8, 6)
 	match kind:
@@ -178,96 +177,136 @@ static func _gallery(b: Kit.Brush, x: int, foot: int, w: int, h: int, kind: int)
 
 # --- Far and middle ---------------------------------------------------------
 
-## Older cuts beyond this one: flat hazy tones, small diggers, late windows.
+## Older cuts beyond this one: flat hazy tones, small cranes, late windows.
 static func _far(kit: Kit) -> void:
 	var b := kit.at("background", 1900, 640)
 	var random := Parts.rng(5)
 	Parts.silhouette(b.moved(150, -196), 0, 130, 96, 146, 145)
 	Parts.silhouette(b.moved(-190, -128), 1, 150, 70, 140, 146)
-	for s: Array in [[-60, 420, -200, 146, 145, 140], [-330, 330, -136, 140, 146, 50], [40, 330, -150, 140, 146, 50], [-420, 820, -92, 146, 145, 140], [-460, 880, -48, 140, 146, 50]]:
+	for s: Array in [[-60, 420, -200, 146, 145, 140, 100], [-330, 330, -136, 140, 146, 50, 96], [40, 480, -150, 140, 146, 50, 110]]:
 		var x: int = s[0]
 		var y: int = s[2] + 14
 		while x < s[0] + s[1]:
-			var w := random.randi_range(26, 74)
+			var w := random.randi_range(44, 110)
 			y = clampi(y + random.randi_range(-12, 11), s[2] - 12, s[2] + 16)
-			b.box(x, y, w, 200, s[3])
-			b.box(x + w * 2 / 3, y + random.randi_range(8, 20), w / 3, 180, s[5])
-			b.box(x, y, w, 3, s[4])
+			b.box(x, y, w, s[6], s[3])
+			b.box(x + w * 2 / 3, y + random.randi_range(8, 20), w / 3, s[6] - 20, s[5])
+			b.box(x, y, w, 2, s[4])
 			if random.randf() < 0.4:
 				for k: int in random.randi_range(1, 4): b.box(x + 8 + k * 8, y + 16, 3, 4, 2 if k % 3 else 125)
 			x += w
 	# Haul road, zigzagging up the far wall with one late truck on it.
-	for z: Array in [[-60, -46, 130, -90], [130, -90, 20, -136], [20, -136, 150, -196]]:
+	for z: Array in [[130, -90, 20, -136], [20, -136, 150, -196]]:
 		b.line(Vector2(z[0], z[1]), Vector2(z[2], z[3]), 5, 145)
-	b.box(60, -128, 14, 7, 50)
-	b.box(56, -125, 4, 3, 125)
+	b.box(70, -124, 14, 7, 50)
+	b.box(66, -121, 4, 3, 125)
 
 
-## The opposite wall of the pit: three dark lifts and the night shift's windows.
+## Across the pit: three dark lifts, the stacker that carries the spoil away,
+## its heap, and a truck waiting for somebody to say when.
 static func _middle(kit: Kit) -> void:
 	var b := kit.at("effects", 2100, 600)
-	var dark := [27, 27, 50, 50, 117]
-	for s: Array in [[150, 480, -78, 3], [-10, 640, -34, 4], [-420, 1050, 14, 5]]:
-		_crag(b, s[0], s[0] + s[1], s[2], 160, dark, s[3], 40, 96)
-		_seam(b, s[0], s[0] + s[1], s[2] + 24, 4, 26, s[3] + 20)
-	for w: Array in [[200, -56, 3], [306, -52, 4], [30, -12, 4], [150, -8, 6], [-330, 40, 5], [-240, 36, 3], [-120, 42, 4]]:
+	_bluff(b, 60, 640, -132, 190, DUSK, 3, 130, 220)
+	# Stacker: a long belt on two trestles, dropping onto its own mountain.
+	var h := b.moved(300, -132)
+	h.step = 4
+	h.poly([Vector2(-60, 0), Vector2(56, -74), Vector2(70, -74), Vector2(190, 0)], 50)
+	h.poly([Vector2(-60, 0), Vector2(56, -74), Vector2(62, -74), Vector2(20, 0)], 26)
+	h.line(Vector2(-150, -14), Vector2(64, -100), 9, INK)
+	h.line(Vector2(-150, -18), Vector2(64, -104), 2, 117)
+	Parts.mast(h, -116, -28, 16, 30, "dark")
+	Parts.mast(h, -34, -60, 16, 62, "dark")
+	h.box(58, -108, 14, 14, INK)
+	h.box(62, -94, 4, 18, 26)
+	for k: int in 3: h.box(-120 + k * 70, -26 - k * 28, 3, 3, LAMP)
+	_bluff(b, -120, 640, -84, 190, DUSK, 4, 130, 230)
+	_bluff(b, -420, 640, -30, 190, DUSK, 6, 140, 240)
+	for w: Array in [[196, -60, 4], [320, -64, 3], [-54, -10, 5], [120, -6, 6], [270, 2, 3], [-250, 0, 4]]:
 		for k: int in w[2]: b.box(w[0] + k * 9, w[1], 5, 7, 136 if (k * 5 + w[0]) % 3 else 2)
+	# The truck, lamps on.
+	var t := b.moved(-84, -86)
+	t.box(0, -16, 34, 11, INK)
+	t.box(2, -18, 32, 3, 85)
+	t.box(-13, -14, 12, 9, 85)
+	t.box(-11, -12, 6, 4, 2)
+	for x: int in [-6, 14, 25]: _roller(t, x, -3, 4, INK, 50)
+	t.box(-16, -7, 3, 3, LAMP)
+	for i: int in 3: t.box(-34 - i * 10, -7 + i * 2, 18 + i * 3, 5 - i, [20, 26, 50][i])
+	# Stairs down the pit, with a lamp at each landing.
+	for i: int in 3:
+		var y := -84 + i * 18
+		b.line(Vector2(20 + (i % 2) * 46, y), Vector2(66 - (i % 2) * 46, y + 18), 3, 117)
+		b.box(14 if i % 2 else 62, y + 18, 14, 2, 117)
 
 
-## The upper lift, set back, with the old headframe on top of it.
+## The upper lifts, set back, stepping down to the pit, with the old
+## headframe on top of them.
 static func _upper(kit: Kit) -> void:
 	var b := kit.at("effects", 1430, 560)
-	Parts.mast(b, 96, -312, 24, 140, "dark")
-	b.line(Vector2(118, -300), Vector2(180, -172), 7, 50)
-	b.disc(108, -314, 18, 18, 50)
-	b.disc(108, -314, 14, 14, INK)
-	b.disc(108, -314, 4, 4, 117)
-	b.plate(60, -204, 70, 34, [27, 26, 117])
-	for k: int in 3: b.box(70 + k * 18, -194, 8, 10, 2 if k == 1 else 136)
-	_crag(b, -262, 380, -172, -112, DIM, 11, 30, 66)
-	_crag(b, -276, 388, -116, 0, DIM, 31, 34, 76)
-	_seam(b, -262, 380, -138, 5, 27, 12)
-	_seam(b, -262, 380, -92, 3, 187, 13)
-	for r: Array in [[-250, 130], [200, 90]]: Parts.rail(b, r[0], -172, r[1])
+	var f := b.moved(-160, 0)
+	Parts.mast(f, 96, -312, 24, 140, "dark")
+	f.line(Vector2(118, -300), Vector2(180, -172), 7, 50)
+	f.disc(108, -314, 18, 18, 50)
+	f.disc(108, -314, 14, 14, INK)
+	f.disc(108, -314, 4, 4, 117)
+	f.plate(60, -204, 70, 34, [27, 26, 117])
+	for k: int in 3: f.box(70 + k * 18, -194, 8, 10, 2 if k == 1 else 136)
+	_bluff(b, -262, 360, -172, -112, DIM, 11, 120, 190)
+	_seam(b, -262, 360, -138, 4, 27, 12)
+	_bluff(b, -276, 410, -116, 40, DIM, 31, 130, 210)
+	_seam(b, -262, 410, -92, 3, 188, 13)
+	_bluff(b, 300, 470, -40, 190, DUSK, 32, 80, 120)
+	for r: Array in [[-256, 90], [60, 74], [250, 70]]: Parts.rail(b, r[0], -172, r[1])
 	Parts.ladder(b, -160, -172, 58)
 	_gallery(b, -92, -114, 66, 36, 0)
 	_gallery(b, 196, -114, 52, 34, 2)
 	_person(b, -200, -172, 53, 1)
-	_person(b, 236, -172, 54)
+	_person(b, 276, -172, 54)
 
 
-## Back walls of everything under the road, with the lamps that light them.
+## Everything under the road, as far back as the lamps reach. The tunnel wall
+## comes first, then one wall for each landlord below the climb.
 static func _walls(kit: Kit) -> void:
 	for i: int in 8:
 		var x := 1094 + i * 80
 		var b := kit.at("scripted", x, low(x) - 33)
 		b.box(-42, -58, 84, 116, 26)
 		b.box(-36 + i * 23 % 40, 14, 34, 8, INK)
-		_pool(b, Rect2i(-37, -50, 74, 104), 0, -26, 38, 46, GLOW, 7)
-	# Three brick arches in the sump.
+		_pool(b, Rect2i(-37, -50, 74, 104), 0, -26, [38, 30, 36, 28][i % 4], [46, 38, 50, 34][i % 4], GLOW, 10)
+	# Pump hall: one deep brick vault with the light at the far end of it.
 	var p := kit.at("scripted", 1830, 800)
-	p.box(-150, -72, 270, 158, 84)
-	for i: int in 3:
-		var x := -90 + i * 78
-		p.box(x - 31, -30, 62, 116, INK)
-		p.box(x - 27, -40, 54, 10, INK)
-		p.box(x - 17, -46, 34, 6, INK)
-		p.box(x - 27, -28, 54, 114, 26)
-		p.box(x - 23, -36, 46, 8, 26)
-		p.box(x - 14, -42, 28, 6, 26)
-		_cone(p, x, -20, 78)
-		_lamp(p, x, -25, 18)
-	var c := kit.at("scripted", 2220, 732)
-	for i: int in 12:
-		var x := -252 + i * 43
-		var top := high(2220 + x) - 732 + 14
-		c.box(x, top, 43, 70 - top, 26)
-	_seam(c, -250, 260, 22, 5, INK, 3)
-	for i: int in 4:
-		var x := -178 + i * 104
-		var y := high(2220 + x) - 732 + 36
-		_cone(c, x, y + 5, 74 - i * 2)
-		_lamp(c, x, y, 20)
+	p.box(-134, -84, 268, 190, 84)
+	p.step = 6
+	p.arc(6, 10, 104, 74, 0, 57, -1.0, 0.0)
+	p.box(-98, 10, 208, 90, 57)
+	p.arc(6, 10, 92, 62, 0, 26, -1.0, 0.0)
+	p.box(-86, 10, 184, 90, 26)
+	p.step = 2
+	_cone(p, 22, -34, 112, [20, 188], 10)
+	_lamp(p, 22, -40, 14)
+	# Canteen: timber and plaster, low on the left where the road comes down.
+	var c := kit.at("scripted", 2052, 730)
+	c.box(-86, -56, 166, 170, 26)
+	c.box(-86, -56, 166, 104, 20)
+	for k: int in 5: c.box(-78 + k * 34, -56, 4, 104, 84)
+	c.box(-86, 13, 166, 2, 91)
+	_cone(c, -40, 5, 41, [188, 189, 147], 7)
+	_cone(c, 32, -12, 58, [188, 189, 147], 7)
+	# Laundry: tile and tube light.
+	var l := kit.at("scripted", 2216, 730)
+	l.box(-74, -84, 148, 160, 63)
+	l.box(-74, -84, 148, 60, 50)
+	l.box(-74, 18, 148, 2, 145)
+	for q: Array in [[-38, -26], [22, -38]]:
+		_cone(l, q[0], q[1] + 4, 14 - q[1], [21, 145], 8)
+		l.box(q[0] - 14, q[1], 28, 4, INK)
+		l.box(q[0] - 11, q[1] + 3, 22, 2, Parts.LAMP_COOL)
+	# Museum store: dark, two floors, a lamp only where the work is.
+	var m := kit.at("scripted", 2378, 730)
+	for i: int in 8: m.box(-76 + i * 19, high(2302 + i * 19) - 716, 19, 792 - high(2302 + i * 19), 26)
+	_cone(m, -3, -6, 54, [20, 188], 7)
+	_pool(m, Rect2i(-74, -71, 148, 47), -12, -54, 72, 30, [84, 20], 7)
+	for k: int in 3: m.box(-60 + k * 52, -71, 5, 47, INK)
 
 
 # --- Ropeway ----------------------------------------------------------------
@@ -281,6 +320,19 @@ static func _ropeway(kit: Kit) -> void:
 		b.box(t[0] - 33, -49, 66, 4, 147)
 		b.box(t[0] - 33, -49, 66, 1, 139)
 		for k: int in [-26, 20]: _roller(b, t[0] + k, -55, 6, INK, 113)
+	# Somebody has worked out that the tower top is the best seat in the city.
+	var s := b.moved(-487, -50)
+	_person(s, -26, 0, 148, 1, 182)
+	s.line(Vector2(-19, -9), Vector2(-4, -18), 4, 2)
+	s.line(Vector2(-12, -10), Vector2(-16, 0), 1, 113)
+	s.line(Vector2(-12, -10), Vector2(-7, 0), 1, 113)
+	# And brought a kite.
+	s.line(Vector2(-24, -12), Vector2(46, -86), 1, 113)
+	s.poly([Vector2(46, -112), Vector2(60, -96), Vector2(46, -78), Vector2(36, -96)], 182)
+	s.box(45, -111, 2, 32, 107)
+	s.box(37, -97, 22, 2, 107)
+	s.box(47, -78, 1, 34, 113)
+	for i: int in 4: s.box(44 - (i % 2) * 6, -74 + i * 7, 7, 3, [2, 107][i % 2])
 	var span := 947.0
 	var drop := func(x: float) -> int: return -54 + int(66.0 * 4.0 * (x + 487.0) / span * (1.0 - (x + 487.0) / span))
 	for i: int in 79:
@@ -337,23 +389,26 @@ static func _picnic(b: Kit.Brush) -> void:
 static func _face(kit: Kit) -> void:
 	var b := kit.at("scripted", 1430, 560)
 	var floor := func(x: int) -> int: return high(1430 + x) - 560 + (24 if x < 240 else 6)
-	# Two lifts, the lower standing out from the upper in two courses.
-	_crag(b, -330, 384, -104, -36, LOAM, 14, 34, 74)
-	_seam(b, -330, 384, -74, 5, 186, 15)
-	_seam(b, -330, 384, -60, 4, 26, 16)
-	_crag(b, -368, 396, -48, func(x: int) -> int: return mini(32, floor.call(x)), GREY, 17, 38, 84)
-	_crag(b, -120, 404, 26, floor, GREY, 23, 38, 84)
-	_seam(b, -368, 396, -14, 4, 50, 21)
-	_seam(b, 40, 400, 66, 5, 26, 19)
+	# An earth bench standing on one tall face of slate.
+	_bluff(b, -330, 384, -104, -36, LOAM, 14, 130, 210)
+	_seam(b, -330, 384, -72, 4, 186, 15)
+	_bluff(b, -368, 404, -48, floor, GREY, 17, 140, 220)
 	# Bite mark: the wheel has been here all week. Fresh rock, then air.
-	for y: int in range(-96, 72, 5):
-		var x := 442 - int(sqrt(float(96 * 96 - y * y)))
-		b.box(x - 8, -108 + y, 8, 5, 187 if y > 0 else 26)
-		b.box(x, -108 + y, 420 - x, 5, 0)
-	for r: Array in [[-320, -104, 74], [60, -104, 74], [-300, -48, 90]]: Parts.rail(b, r[0], r[1], r[2])
+	for y: int in range(-96, 72, 8):
+		var x := 442 - int(sqrt(float(maxi(0, 96 * 96 - y * y))))
+		b.box(x - 8, -108 + y, 8, 8, 188 if y > 0 else 26)
+		b.box(x, -108 + y, 420 - x, 8, 0)
+	for r: Array in [[-320, -104, 74], [60, -104, 74], [-300, -48, 58]]: Parts.rail(b, r[0], r[1], r[2])
 	Parts.ladder(b, 20, -104, 56)
 	_gallery(b, -246, -50, 58, 36, 1)
-	_gallery(b, 190, 30, 78, 46, 9)
+	_gallery(b, 200, 40, 78, 46, 9)
+	Parts.slab(b, 150, 40, 142, "wood", 8)
+	Parts.rail(b, 156, 40, 36)
+	# Two lamps on brackets, so the ledges are somewhere and not just geology.
+	for l: Array in [[-200, 2], [352, 24]]:
+		_pool(b, Rect2i(l[0] - 60, l[1] - 40, 120, 100), l[0], l[1] + 9, 34, 26, [140, 188, 147], 7)
+		b.box(l[0] - 1, l[1] - 8, 10, 2, INK)
+		_lamp(b, l[0], l[1] - 2, 6)
 
 
 ## Exhibit: one tyrant, extinct, mid-sip.
@@ -361,7 +416,7 @@ static func _fossil(kit: Kit) -> void:
 	var b := kit.at("scripted", 1440, 550)
 	b.box(-126, -40, 252, 96, INK)
 	b.box(-122, -36, 244, 90, 20)
-	_pool(b, Rect2i(-122, -36, 244, 90), 0, 14, 130, 62, [189], 5)
+	_pool(b, Rect2i(-122, -36, 244, 90), 0, 14, 130, 62, [189], 7)
 	_seam(b, -122, 122, -14, 3, 187, 4)
 	_seam(b, -122, 122, 26, 4, 20, 5)
 	b.box(-122, -36, 244, 4, 26)
@@ -442,51 +497,226 @@ static func _fossil(kit: Kit) -> void:
 
 # --- Below the road ---------------------------------------------------------
 
-## Pump hall in the sump, canteen under the climb.
+## Below the road: a sump with a pump and a bath in it, a canteen, a laundry
+## and the museum's back room. Three landlords, one ceiling.
 static func _under(kit: Kit) -> void:
-	var b := kit.at("scripted", 1830, 800)
-	Parts.pipe_run(b, [Vector2(-116, 70), Vector2(-116, -56), Vector2(140, -56)], 9, "orange")
-	# The pump: flywheel, rod, copper barrel, brass cap.
+	_pump(kit.at("scripted", 1830, 800))
+	for x: int in [1962, 2136, 2296, 2454]:
+		var c := kit.at("scripted", x, 730)
+		var top := high(x) - 730 + 16
+		c.box(-8, top, 16, 170, INK)
+		c.box(-7, top, 14, 170, 50)
+		c.box(-7, top, 3, 170, 117)
+		c.poly([Vector2(-20, top + 8), Vector2(20, top + 8), Vector2(8, top + 26), Vector2(-8, top + 26)], 50)
+		c.box(-9, top + 26, 18, 3, 117)
+	_canteen(kit.at("scripted", 2052, 730))
+	_laundry(kit.at("scripted", 2216, 730))
+	_museum(kit.at("scripted", 2378, 730))
+
+
+static func _pump(b: Kit.Brush) -> void:
+	b.box(-150, 74, 300, 40, 26)
+	b.box(-150, 74, 300, 2, 117)
+	Parts.pipe_run(b, [Vector2(-122, 74), Vector2(-122, -56), Vector2(140, -56)], 9, "orange")
+	# Flywheel, rod, copper barrel, brass cap.
 	b.step = 3
-	b.arc(-30, 14, 38, 38, 8, INK)
-	b.arc(-30, 14, 36, 36, 5, 48)
+	b.arc(-30, 14, 40, 40, 9, INK)
+	b.arc(-30, 14, 38, 38, 6, 48)
+	b.arc(-30, 14, 38, 38, 2, 104, -1.0, -0.3)
 	for d: Vector2 in [Vector2(33, 0), Vector2(17, 28), Vector2(-17, 28)]: b.line(Vector2(-30, 14) - d, Vector2(-30, 14) + d, 3, 48)
 	b.step = 2
+	b.box(-41, 14, 22, 62, INK)
 	b.box(-40, 14, 20, 60, 50)
 	b.box(-40, 14, 3, 60, 117)
 	_roller(b, -30, 14, 8, INK, 2)
-	b.tube(38, -10, 32, 70, [85, 53, 104])
-	for y: int in [-14, 18]:
+	b.box(37, -10, 34, 84, INK)
+	b.tube(38, -10, 32, 84, [85, 53, 104])
+	for y: int in [-14, 18, 58]:
 		b.box(34, y, 40, 6, 136)
 		b.box(34, y, 40, 2, 2)
 	b.box(52, -34, 4, 20, 113)
 	b.line(Vector2(-14, 2), Vector2(54, -32), 5, 113)
 	b.box(50, -52, 8, 20, 136)
-	_person(b, -80, 66, 63, 1, 118)
-	b.box(-66, 50, 4, 5, 139)
-	# Columns carry the high road down through the canteen.
-	b = kit.at("scripted", 2220, 732)
+	# The pump leaks. He has stopped minding, and bought a duck.
+	b.box(-113, -36, 14, 4, 53)
+	b.box(-101, -34, 6, 5, 136)
+	for k: int in 6: b.box(-99 + k % 2, -26 + k * 12, 2, 7, 145)
+	b.box(-116, 54, 46, 18, INK)
+	b.box(-115, 55, 44, 15, 138)
+	b.box(-115, 55, 44, 3, 107)
+	b.box(-115, 63, 44, 1, 134)
+	for x: int in [-111, -79]: b.box(x, 70, 5, 4, 136)
+	b.box(-106, 44, 8, 11, 87)
+	b.box(-105, 36, 6, 8, 87)
+	b.box(-106, 34, 8, 3, 182)
+	b.box(-98, 49, 9, 3, 87)
+	for k: int in 4: b.box(-112 + k * 11, 50 + k % 2 * 2, 8, 5, 105)
+	b.box(-84, 48, 7, 4, 2)
+	b.box(-79, 44, 4, 5, 2)
+	b.box(-75, 46, 2, 2, 135)
+
+
+## The urn is as cold as the city's kettle. The queue has not been told.
+static func _canteen(b: Kit.Brush) -> void:
+	b.box(-84, 46, 166, 8, INK)
+	Parts.slab(b, -84, 46, 166, "wood", 8)
+	for x: int in [-74, -34, 6, 46]:
+		b.box(x, 54, 5, 60, 84)
+		b.box(x, 54, 2, 60, 7)
+	b.box(-84, 72, 90, 3, 84)
+	# Two pendants in tin shades.
+	for p: Array in [[-40, 3], [32, -12]]:
+		b.box(p[0], p[1] - 40, 1, 34, INK)
+		b.poly([Vector2(p[0] - 3, p[1] - 6), Vector2(p[0] + 4, p[1] - 6), Vector2(p[0] + 10, p[1]), Vector2(p[0] - 9, p[1])], 182)
+		b.box(p[0] - 5, p[1], 11, 2, LAMP)
+	# Counter, urn, cook.
+	_person(b, 24, 36, 107, -1, 107)
+	b.box(23, 17, 7, 4, 107)
+	b.box(8, 31, 66, 15, INK)
+	b.box(9, 33, 64, 13, 186)
+	for k: int in 4: b.box(12 + k * 16, 36, 12, 8, 85)
+	b.box(5, 29, 72, 4, 87)
+	b.box(5, 29, 72, 1, 125)
+	b.box(41, -1, 26, 30, INK)
+	b.tube(42, 0, 24, 28, [89, 53, 125])
+	b.arc(54, 0, 12, 8, 0, 104, -1.0, 0.0)
+	b.box(52, -11, 4, 4, 2)
+	b.box(41, 8, 26, 2, 136)
+	b.box(37, 18, 5, 3, 2)
+	b.box(37, 21, 2, 3, 2)
+	b.disc(54, 15, 5, 5, 107)
+	b.box(53, 11, 1, 5, 182)
+	for k: int in 3: b.box(11 + k * 7, 25, 5, 4, 107)
+	# The queue, mugs out.
+	for p: Array in [[-7, 53, 2], [-21, 148, 118], [-35, 63, 182]]:
+		_person(b, p[0], 46, p[1], 1, p[2])
+		b.box(p[0] + 9, 32, 4, 5, 107)
+	# Lunch was so long ago that this one has gone home, in a sense.
+	b.box(-76, 34, 28, 3, 87)
+	for x: int in [-73, -53]: b.box(x, 37, 3, 9, 84)
+	b.box(-68, 30, 12, 4, 54)
+	b.box(-62, 27, 5, 4, 87)
+	b.box(-63, 25, 6, 3, 2)
+	b.box(-50, 30, 4, 4, 107)
+	# Pans on hooks, in order of ambition.
+	b.box(-20, -6, 40, 2, INK)
+	for k: int in 4:
+		var s := 4 + k * 2
+		b.box(-16 + k * 10, -4, 1, 6, INK)
+		_roller(b, -15 + k * 10, 4 + k, s / 2 + 2, INK, 53 if k % 2 else 113)
+
+
+## Washing day. The knitter upstairs has started on socks.
+static func _laundry(b: Kit.Brush) -> void:
+	b.box(-76, 48, 152, 26, INK)
+	b.box(-76, 48, 152, 3, 138)
+	for k: int in 10: b.box(-76 + k * 16, 51, 8, 5, 134)
+	b.box(-76, 56, 152, 14, 50)
+	# Three machines. The middle one was given too much soap.
+	for i: int in 3:
+		var x := -66 + i * 32
+		b.box(x, 16, 29, 32, INK)
+		b.box(x + 1, 17, 27, 30, 138)
+		b.box(x + 1, 17, 27, 3, 107)
+		b.box(x + 24, 20, 4, 27, 134)
+		_roller(b, x + 14, 35, 10, INK, 113)
+		_roller(b, x + 14, 35, 7, INK, [146, 182, 54][i])
+		b.box(x + 9, 33, 8, 3, [145, 107, 2][i])
+		b.box(x + 4, 21, 5, 2, 182 if i == 1 else 54)
+		b.box(x + 13, 21, 9, 2, 50)
+	for f: Array in [[-32, 40, 9], [-26, 34, 8], [-38, 43, 6], [-20, 43, 8], [-10, 45, 5], [-28, 45, 10]]: _roller(b, f[0] + 8, f[1] + 2, f[2] / 2 + 2, 134, 105)
+	# Pipes up from the main, and the line.
+	b.box(-72, 7, 100, 4, 85)
+	b.box(-72, 7, 100, 2, 53)
+	for i: int in 3: b.box(-53 + i * 32, 10, 4, 7, 53)
+	b.box(-74, -17, 148, 1, INK)
 	for i: int in 5:
-		var x := -236 + i * 104
-		var top := high(2220 + x) - 732 + 4
-		b.box(x, top, 12, 150, 50)
-		b.box(x, top, 3, 150, 117)
-		b.box(x + 11, top, 2, 150, INK)
-		b.line(Vector2(x + 12, top + 34), Vector2(x + 34, top + 6), 5, 50)
-	Parts.stores(b, -214, 60, 60, 6, ["wood", "yellow"])
-	for p: Array in [[-102, 148, 0], [-82, 63, 1], [-52, 53, -1]]: _person(b, p[0], 42, p[1], p[2])
-	b.box(-110, 32, 74, 3, 87)
-	for x: int in [-104, -44]: b.box(x, 35, 3, 14, 84)
-	b.box(-68, 20, 10, 12, 2)
-	b.box(-68, 20, 10, 2, 139)
-	b.box(-58, 23, 4, 2, 2)
-	# Washing day: mostly socks, one of them unfinished.
-	b.box(-20, 2, 90, 1, 113)
-	for i: int in 6:
-		var ink: int = [182, 54, 2, 148, 107, 53][i]
-		b.box(-13 + i * 14, 3, 5, 10, ink)
-		b.box(-13 + i * 14, 10, 9, 4, ink)
-	Parts.stores(b, 88, 48, 76, 12, ["wood", "white"])
+		var ink: int = [182, 54, 2, 148, 107][i]
+		b.box(-66 + i * 15, -16, 5, 11, ink)
+		b.box(-66 + i * 15, -8, 10, 4, ink)
+	# One sock, to go with the scarf.
+	for i: int in 9:
+		b.box(30, -16 + i * 5, 17, 5, [182, 107, 2][i % 3])
+		b.box(43, -16 + i * 5, 4, 5, [85, 134, 136][i % 3])
+	b.box(30, 25, 33, 6, 182)
+	b.box(32, 31, 33, 5, 107)
+	b.box(58, 25, 8, 9, 2)
+	for x: int in [31, 43]: b.box(x, -19, 3, 5, 87)
+	_person(b, 66, 48, 63, -1, 118)
+	b.box(50, 39, 14, 9, 91)
+	b.box(50, 39, 14, 2, 87)
+	b.box(52, 36, 9, 3, 107)
+
+
+## They have every bone and no instructions.
+static func _museum(b: Kit.Brush) -> void:
+	b.box(-76, 48, 152, 24, INK)
+	Parts.slab(b, -76, 48, 152, "concrete", 9)
+	Parts.slab(b, -76, -24, 126, "wood", 7)
+	Parts.rail(b, 4, -24, 34)
+	Parts.ladder(b, 39, -34, 82)
+	# The tea service the big fellow downstairs belongs to. One cup is out.
+	b.box(-72, -44, 116, 3, 7)
+	b.box(-72, -44, 116, 1, 87)
+	for x: int in [-70, -14, 40]: b.box(x, -68, 3, 44, 84)
+	b.box(-72, -68, 116, 3, 7)
+	for k: int in [0, 1, 3]: _cup(b, -64 + k * 27, -58)
+	b.box(-10, -46, 20, 2, 20)
+	_teapot(b, -40, -26)
+	for k: int in 3: b.box(4 + k * 3, -28 - k * 3, 24 - k * 6, 3, [107, 182, 107][k])
+	# The plan on the wall says dinosaur.
+	b.box(-70, -10, 44, 30, 84)
+	b.box(-69, -9, 42, 28, 23)
+	b.line(Vector2(-66, 6), Vector2(-48, 0), 2, 50)
+	b.box(-50, -2, 9, 8, 50)
+	b.box(-42, -5, 10, 6, 50)
+	b.box(-58, 4, 2, 9, 50)
+	b.box(-47, 6, 2, 7, 50)
+	b.box(-32, 14, 4, 4, 182)
+	# The result says otherwise.
+	b.box(-36, 40, 64, 3, 87)
+	for x: int in [-32, 20]: b.box(x, 43, 4, 5, 84)
+	for x: int in [-20, 14]:
+		b.arc(x, 28, 12, 12, 3, 125)
+		b.line(Vector2(x - 9, 28), Vector2(x + 9, 28), 1, 124)
+		b.box(x, 18, 1, 20, 124)
+		b.box(x - 2, 26, 5, 5, 107)
+	b.line(Vector2(-20, 28), Vector2(-10, 13), 3, 125)
+	b.line(Vector2(-10, 14), Vector2(10, 14), 3, 125)
+	b.line(Vector2(-4, 28), Vector2(9, 14), 3, 125)
+	b.line(Vector2(-12, 12), Vector2(-4, 28), 3, 125)
+	b.line(Vector2(8, 8), Vector2(14, 28), 3, 125)
+	b.box(-16, 9, 11, 3, 107)
+	b.box(3, 6, 12, 3, 107)
+	b.box(13, 4, 3, 7, 107)
+	b.box(-12, -17, 1, 8, INK)
+	b.poly([Vector2(-15, -11), Vector2(-8, -11), Vector2(-3, -5), Vector2(-20, -5)], 54)
+	b.box(-17, -5, 11, 2, LAMP)
+	_person(b, 31, 48, 53, -1, 118)
+	b.box(24, 36, 4, 2, 125)
+	_person(b, -52, 48, 146, 1, 107)
+	b.box(-43, 32, 4, 6, 23)
+
+
+static func _cup(b: Kit.Brush, x: int, y: int) -> void:
+	b.box(x, y, 18, 3, 107)
+	b.box(x + 1, y + 3, 16, 7, 107)
+	b.box(x + 13, y + 1, 4, 9, 134)
+	b.box(x + 4, y + 10, 10, 2, 134)
+	b.box(x + 18, y + 2, 4, 2, 107)
+	b.box(x + 20, y + 4, 2, 4, 107)
+	b.box(x + 18, y + 7, 3, 2, 107)
+	b.box(x + 2, y + 5, 11, 1, 182)
+
+
+static func _teapot(b: Kit.Brush, x: int, foot: int) -> void:
+	b.disc(x, foot - 7, 13, 8, 134)
+	b.disc(x - 1, foot - 8, 11, 6, 107)
+	b.box(x - 4, foot - 16, 8, 2, 182)
+	b.box(x - 1, foot - 18, 3, 3, 107)
+	b.box(x - 12, foot - 7, 23, 1, 182)
+	b.line(Vector2(x + 10, foot - 4), Vector2(x + 20, foot - 12), 3, 107)
+	b.frame(x - 19, foot - 12, 8, 9, 2, 107)
 
 
 ## Haulage tunnel: timber sets between the lamps the drivers follow.
@@ -500,6 +730,21 @@ static func _tunnel(kit: Kit) -> void:
 		b.box(-22, -34, 44, 2, 87)
 		b.box(7, -27, 8, 5, 84)
 	_tub(kit.at("scripted", 1396, 751))
+	# A canary, off duty; a cat, on it; timber for the next bay but one.
+	var c := kit.at("scripted", 1256, low(1256) - 33)
+	c.box(-1, -36, 1, 12, INK)
+	c.frame(-6, -24, 12, 13, 1, 2)
+	c.box(-1, -24, 1, 12, 136)
+	c.box(-4, -17, 5, 4, 139)
+	c = kit.at("scripted", 1500, low(1500) - 33)
+	Parts.crate(c, -12, 28, 16, 13, "wood")
+	c.box(-11, 10, 12, 5, INK)
+	c.box(-13, 7, 6, 5, INK)
+	c.box(-13, 5, 2, 2, INK)
+	c.box(-9, 5, 2, 2, INK)
+	c.box(1, 12, 3, 9, INK)
+	c = kit.at("scripted", 1620, low(1620) - 33)
+	for k: int in 3: c.pipe(-22 + k * 4, 25 - k * 5, 34, 5, [84, 7, 91])
 
 
 ## A tub that got away, and the man who is not going to mention it.
@@ -525,9 +770,9 @@ static func _excavator(kit: Kit) -> void:
 	Parts.mast(b, -14, -236, 30, 170, "yellow", 34)
 	b.line(Vector2(12, -220), Vector2(86, -66), 7, 136)
 	b.line(Vector2(9, -220), Vector2(83, -66), 3, 2)
-	b.step = 5
+	b.step = 4
 	for s: Array in [[Vector2(-2, -232), Vector2(-186, -82)], [Vector2(-2, -222), Vector2(-120, -74)], [Vector2(4, -232), Vector2(262, -66)]]:
-		b.line(s[0], s[1], 4, 117)
+		b.line(s[0], s[1], 4, INK)
 	b.step = 2
 	b.plate(-24, -248, 50, 16, [136, 147, 2])
 	for x: int in [-14, 14]: _roller(b, x, -250, 8, INK, 113)
@@ -547,9 +792,9 @@ static func _carriage(b: Kit.Brush) -> void:
 		b.box(x + 8, 62, 108, 46, 50)
 		b.box(x + 14, 72, 96, 26, INK)
 		b.box(x + 9, 58, 105, 1, 113)
-		for k: int in 9:
-			b.box(x + 9 + k * 12, 59, 9, 4, 117)
-			b.box(x + 9 + k * 12, 107, 9, 4, 117)
+		for k: int in 6:
+			b.box(x + 9 + k * 18, 59, 14, 4, 117)
+			b.box(x + 9 + k * 18, 107, 14, 4, 117)
 		for k: int in 4:
 			_roller(b, x + 24 + k * 25, 87, 12, 117, 186)
 			b.box(x + 21 + k * 25, 84, 6, 6, INK)
@@ -575,7 +820,7 @@ static func _house(b: Kit.Brush) -> void:
 	b.box(-54, -32, 172, 46, INK)
 	b.box(-52, -30, 168, 44, 26)
 	for x: int in [-18, 40, 96]:
-		_pool(b, room, x, -20, 34, 38, GLOW, 5)
+		_pool(b, room, x, -20, 34, 38, GLOW, 7)
 		_lamp(b, x, -26, 4)
 	for y: int in [-14, -4]: b.pipe(-52, y - 10, 168, 3, [85, 53, 104])
 	b.box(-46, -6, 46, 20, INK) # dynamo
@@ -614,7 +859,7 @@ static func _house(b: Kit.Brush) -> void:
 
 ## Nine big scoops round a deep drum, chewing upward.
 static func _wheel(b: Kit.Brush) -> void:
-	b.step = 3
+	b.step = 5
 	for i: int in 9:
 		var a := i * TAU / 9.0 + 0.1
 		var out := Vector2(cos(a), sin(a))
@@ -624,6 +869,7 @@ static func _wheel(b: Kit.Brush) -> void:
 		b.poly([p - on * 24, p + on * 14, p + on * 21 + out * 31, p - on * 13 + out * 35], INK)
 		b.poly([p - on * 18, p + on * 11, p + on * 17 + out * 26, p - on * 10 + out * 30], 186 if out.y > 0.1 else 53)
 		b.line(p + on * 20 + out * 27, p - on * 12 + out * 32, 5, 113 if out.y < 0.5 else 117)
+	b.step = 4
 	b.arc(0, 0, 86, 86, 19, 84)
 	b.arc(0, 0, 83, 83, 13, 147)
 	b.arc(0, 0, 83, 83, 4, 139, -1.0, -0.2)
@@ -632,7 +878,6 @@ static func _wheel(b: Kit.Brush) -> void:
 	for i: int in 4:
 		var d := Vector2.from_angle(i * PI / 4.0 + 0.2) * 69.0
 		b.line(-d, d, 8, 147)
-		b.line(-d + Vector2(0, 4), d + Vector2(0, 4), 3, 136)
 	b.step = 3
 	b.disc(0, 0, 30, 30, 84)
 	b.disc(0, 0, 27, 27, 147)
@@ -829,9 +1074,9 @@ static func _floor(b: Kit.Brush) -> void:
 	var random := Parts.rng(3)
 	var x := -356
 	while x < 156:
-		var w := random.randi_range(10, 34) if x > -190 else random.randi_range(6, 12)
+		var w := random.randi_range(20, 40) if x > -190 else random.randi_range(6, 12)
 		var y := 111 + int(44.0 * clampf(-(x + 190) / 130.0, 0.0, 1.0)) + random.randi_range(-2, 2)
-		b.box(x, y, w, maxi(8, high(2150 + x + w) - 540 + 10 - y), 26)
+		b.box(x, y, w, maxi(8, high(2150 + x) - 542 - y), 26)
 		b.box(x, y, w, 2, 124)
 		b.box(x, y + 2, w, random.randi_range(4, 9), 187)
 		x += w
@@ -841,7 +1086,7 @@ static func _floor(b: Kit.Brush) -> void:
 ## one enormous snail, and the mole who owns the only warm kettle in town.
 static func _buried(kit: Kit) -> void:
 	var p := kit.at("play", 0, 0)
-	var run := [Vector2i(1060, 976), Vector2i(1660, 976), Vector2i(1660, 996), Vector2i(2210, 996), Vector2i(2210, 862), Vector2i(2390, 862), Vector2i(2390, 796)]
+	var run := [Vector2i(1060, 976), Vector2i(1660, 976), Vector2i(1660, 996), Vector2i(2210, 996), Vector2i(2210, 862), Vector2i(2262, 862), Vector2i(2262, 796)]
 	for i: int in run.size() - 1:
 		var a: Vector2i = run[i].min(run[i + 1])
 		var size: Vector2i = (run[i] - run[i + 1]).abs()
@@ -856,6 +1101,7 @@ static func _buried(kit: Kit) -> void:
 	w.arc(0, 0, 60, 60, 13, 85, -1.0, 0.5)
 	w.arc(0, 0, 59, 59, 4, 53, -1.0, -0.2)
 	for d: Vector2 in [Vector2(46, -8), Vector2(8, -46), Vector2(-34, -32)]: w.line(Vector2.ZERO, d, 6, 85)
+	for q: Array in [[-62, 20, 9, 12, 50], [-53, 25, 7, 7, 100], [36, 24, 10, 8, 50], [46, 17, 14, 15, 100]]: w.box(q[0], q[1], q[2], q[3], q[4])
 	w.disc(0, 0, 14, 14, 117)
 	w.disc(0, 0, 6, 6, 100)
 	for q: Array in [[-74, -14], [-54, -56], [-8, -76], [44, -58], [62, -12]]:
@@ -882,10 +1128,17 @@ static func _buried(kit: Kit) -> void:
 	m.box(-74, 28, 148, 3, 113)
 	m.box(-74, 31, 148, 4, 117)
 	_mole(kit.at("scripted", 1312, 902))
+	# A lump of amber the size of a bus, and what was having a drink there.
+	var g := p.moved(2366, 916)
+	for y: int in range(-40, 36, 4):
+		var half := int(66 * sqrt(1.0 - pow((y + 2) / 40.0, 2.0))) + absi(y * 5) % 7 - 3
+		g.box(-half - 4, y, half * 2 + 8, 4, 117)
+		g.box(-half, y, half * 2, 4, 0)
+	_amber(kit.at("scripted", 2366, 916))
 
 
 ## Same picture, fewer rectangles: join stacked rows of equal width, then
-## drop whatever a later rectangle covers completely.
+## drop whatever later rectangles cover completely.
 static func _tidy(kit: Kit, plane: String, from: int) -> void:
 	var all: Array = kit.rows[plane]
 	var joined: Array = []
@@ -904,19 +1157,15 @@ static func _tidy(kit: Kit, plane: String, from: int) -> void:
 					done = true
 				break
 		if not done: joined.append(row.duplicate())
+	# Front to back: a mask remembers what later rows already cover.
 	var kept: Array = []
-	var covers: Array[Rect2i] = []
+	var mask := Image.create(kit.extent.x, kit.extent.y, false, Image.FORMAT_L8)
 	for i: int in range(joined.size() - 1, -1, -1):
 		var row: Array = joined[i]
 		var rect := Rect2i(row[0], row[1], row[2], row[3])
-		var hidden := false
-		for cover: Rect2i in covers:
-			if cover.encloses(rect):
-				hidden = true
-				break
-		if hidden: continue
+		if mask.get_region(rect).get_data().count(255) == rect.get_area(): continue
 		kept.append(row)
-		if rect.get_area() >= 160: covers.append(rect)
+		mask.fill_rect(rect, Color.WHITE)
 	kept.reverse()
 	kit.rows[plane] = all.slice(0, from) + kept
 
@@ -931,11 +1180,32 @@ static func _cone(b: Kit.Brush, x: int, y: int, reach: int, inks := GLOW, tall :
 			b.box(x - half, y + row, half * 2, tall, inks[i])
 
 
+static func _amber(b: Kit.Brush) -> void:
+	b.box(-84, -56, 168, 108, 136)
+	b.step = 6
+	b.disc(-8, -6, 58, 36, 147)
+	b.disc(-18, -12, 40, 24, 2)
+	b.step = 2
+	for q: Array in [[-52, 14, 4], [44, -18, 3], [36, 18, 5], [-40, -26, 3]]: b.box(q[0], q[1], q[2], q[2], 139)
+	b.line(Vector2(-46, -14), Vector2(-24, -30), 2, 139)
+	b = b.moved(8, 10)
+	# One dragonfly, mid-remark.
+	for w: Array in [[Vector2(-4, -8), Vector2(-26, -30)], [Vector2(2, -8), Vector2(-6, -34)], [Vector2(4, -8), Vector2(24, -32)], [Vector2(8, -8), Vector2(42, -22)]]:
+		b.line(w[0], w[1], 6, 125)
+	b.box(-40, 0, 36, 3, 84)
+	for k: int in 4: b.box(-37 + k * 8, 0, 2, 3, 2)
+	b.box(-6, -6, 16, 9, 84)
+	b.box(-5, -5, 12, 2, 186)
+	b.box(10, -6, 9, 9, 84)
+	b.box(12, -5, 4, 4, 182)
+	for k: int in 3: b.line(Vector2(-2 + k * 5, 3), Vector2(-6 + k * 8, 13), 2, 84)
+
+
 ## Home, sweet hole: stove, kettle, armchair, a good book.
 static func _mole(b: Kit.Brush) -> void:
 	b.box(-92, -50, 184, 76, 20)
 	b.box(-92, 26, 184, 18, 84)
-	_pool(b, Rect2i(-80, -44, 160, 70), 34, -8, 60, 46, [189, 147], 6)
+	_pool(b, Rect2i(-80, -44, 160, 70), 34, -8, 60, 46, [189, 147], 8)
 	b.box(-30, 21, 80, 5, 182) # rug
 	b.box(-30, 21, 80, 1, 194)
 	b.box(-20, -10, 11, 32, 63) # chair

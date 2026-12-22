@@ -10,7 +10,10 @@ const DARK := 27
 
 
 static func furnish(kit: Kit) -> void:
-	for part: Callable in [_beyond, _sheds, _far_wall, _luggage, _workshop, _city, _gantry, _bath_flight, _court, _solid]:
+	# The quarry's middle distance runs on behind the crane. The bath flight
+	# needs clear air, so it stops at the near leg.
+	view(kit, "effects", 2760, 480).box(2516, 230, 500, 392, 0)
+	for part: Callable in [_beyond, _sheds, _far_wall, _street, _luggage, _workshop, _city, _gantry, _bath_flight, _court, _solid]:
 		thrifty(kit, part)
 
 
@@ -27,49 +30,60 @@ static func view(kit: Kit, plane: String, x: float, y: float) -> Kit.Brush:
 	return b
 
 
-## Draw one part, then drop what later shapes hid and join stacked rows.
-## The picture is identical; the document is about half the size.
+## Draw one part, then store the same picture in fewer rectangles. Lamps,
+## bevels and overlaps leave most of their paint hidden.
 static func thrifty(kit: Kit, part: Callable) -> void:
 	var was := {}
 	for id: String in Kit.PLANES: was[id] = kit.rows[id].size()
 	part.call(kit)
-	var line := "WW22 " + part.get_method() #DBG
-	for id: String in Kit.PLANES:
-		if id == "play" or kit.rows[id].size() == was[id]: continue
-		var kept: Array = kit.rows[id].slice(0, was[id])
-		kept.append_array(_joined(_visible(kit.rows[id].slice(was[id]))))
-		kit.rows[id] = kept
-		line += " %s %d" % [id, kept.size() - was[id]] #DBG
-		var f := FileAccess.open("C:/Users/_/AppData/Local/Temp/claude/s/143579169153/scratchpad/%s_%s.json" % [part.get_method(), id], FileAccess.WRITE) #DBG
-		f.store_string(JSON.stringify([kit.rows[id].slice(was[id]), [kit.at(id, 0, 0).origin.x, 0]])) #DBG
-	print(line) #DBG
+	for id: String in Kit.PLANES.slice(1): settle(kit, id, was[id])
 
 
-static func _visible(rows: Array) -> Array:
+static func settle(kit: Kit, plane: String, from: int) -> void:
+	var rows: Array = kit.rows[plane].slice(from)
+	if rows.size() < 2: return
 	var area := Rect2i(rows[0][0], rows[0][1], rows[0][2], rows[0][3])
 	for r: Array in rows: area = area.merge(Rect2i(r[0], r[1], r[2], r[3]))
-	var owner := PackedInt32Array()
-	owner.resize(area.size.x * area.size.y)
-	owner.fill(-1)
-	# Front to back: a cell keeps the first claim made on it.
+	# Two ways to say it: trim and join what was drawn, or cover it afresh.
+	# Written cells are scarce on the background, so nothing overlaps there.
+	# The middle distance has rectangles to spare and is not worth the search.
+	var best: Array = _cover(rows, area, false) if plane == "background" else _joined(_visible(rows, area))
+	if plane == "scripted":
+		for as_drawn: bool in [false, true]:
+			var other := _cover(rows, area, true, as_drawn)
+			if other.size() < best.size(): best = other
+	kit.rows[plane].resize(from)
+	kit.rows[plane].append_array(best)
+
+
+## Crop every rectangle to the part of it that can still be seen.
+static func _visible(rows: Array, area: Rect2i) -> Array:
+	var w := area.size.x
+	var seen := PackedByteArray()
+	seen.resize(w * area.size.y)
 	var out: Array = []
 	for i: int in range(rows.size() - 1, -1, -1):
 		var r: Array = rows[i]
 		var low := Vector2i(1 << 30, 1 << 30)
 		var high := Vector2i(-1, -1)
+		var left: int = r[0] - area.position.x
 		for y: int in range(r[1] - area.position.y, r[1] + r[3] - area.position.y):
-			var base := y * area.size.x
-			for x: int in range(r[0] - area.position.x, r[0] + r[2] - area.position.x):
-				if owner[base + x] < 0:
-					owner[base + x] = i
-					low = Vector2i(mini(low.x, x), mini(low.y, y))
-					high = Vector2i(maxi(high.x, x), maxi(high.y, y))
-		if high.x >= 0:
-			out.append([low.x + area.position.x, low.y + area.position.y, high.x - low.x + 1, high.y - low.y + 1, r[4]])
+			var first := -1
+			var last := -1
+			for k: int in range(y * w + left, y * w + left + r[2]):
+				if seen[k] == 0:
+					seen[k] = 1
+					if first < 0: first = k
+					last = k
+			if first < 0: continue
+			low = Vector2i(mini(low.x, first % w), mini(low.y, y))
+			high = Vector2i(maxi(high.x, last % w), y)
+		if high.x >= 0: out.append([low.x + area.position.x, low.y + area.position.y, high.x - low.x + 1, high.y - low.y + 1, r[4]])
 	out.reverse()
 	return out
 
 
+## Stacked rows of one shape become one rectangle when nothing lies between.
 static func _joined(rows: Array) -> Array:
 	var out: Array = []
 	var last := {}
@@ -89,6 +103,83 @@ static func _joined(rows: Array) -> Array:
 		last[key] = out.size()
 		out.append(r)
 	return out
+
+
+## Commonest ink first, each rectangle the best one from its corner. With
+## `under` it may run below any ink that is laid later; `as_drawn` lays the
+## inks in the order the artist first used them.
+static func _cover(rows: Array, area: Rect2i, under: bool, as_drawn := false) -> Array:
+	var w := area.size.x
+	var ink := PackedByteArray()
+	ink.resize(w * area.size.y)
+	for r: Array in rows:
+		var m: int = r[4]
+		for y: int in range(r[1] - area.position.y, r[1] - area.position.y + r[3]):
+			var left: int = y * w + r[0] - area.position.x
+			for i: int in range(left, left + r[2]): ink[i] = m
+	var count := {}
+	for m: int in range(1, 256):
+		var n := ink.count(m)
+		if n > 0: count[m] = n
+	var order: Array = count.keys()
+	order.sort_custom(func(a: int, c: int) -> bool: return count[a] > count[c])
+	if as_drawn:
+		var first := {}
+		for r: Array in rows: if not first.has(r[4]): first[r[4]] = first.size()
+		order.sort_custom(func(a: int, c: int) -> bool: return first[a] < first[c])
+	var rank := PackedByteArray()
+	rank.resize(256)
+	for i: int in order.size(): rank[order[i]] = i + 1
+	var out: Array = []
+	for m: int in order:
+		var level := rank[m]
+		var most := 255 if under else level
+		var left: int = count[m]
+		var done := PackedByteArray()
+		done.resize(ink.size())
+		var i := -1
+		while left > 0:
+			i = ink.find(m, i + 1)
+			if i < 0: break
+			if done[i]: continue
+			var wide := w - i % w
+			var tall := 0
+			var gain := 0
+			var best := 0
+			var size := Vector2i.ONE
+			var fresh := PackedInt32Array()
+			var row := i
+			while row < ink.size():
+				var fit := 0
+				while fit < wide and rank[ink[row + fit]] >= level and rank[ink[row + fit]] <= most: fit += 1
+				if fit == 0: break
+				if tall == 0: fresh.resize(fit)
+				else:
+					for k: int in range(fit, wide): gain -= fresh[k]
+				wide = fit
+				for k: int in fit:
+					if ink[row + k] == m and done[row + k] == 0:
+						fresh[k] += 1
+						gain += 1
+				tall += 1
+				if gain > best:
+					best = gain
+					size = Vector2i(wide, tall)
+				# Nothing below can catch up once the column is this thin.
+				elif wide * (area.size.y - i / w) < best: break
+				row += w
+			while size.x > 1 and _idle(ink, done, m, i + size.x - 1, w, size.y): size.x -= 1
+			for y: int in size.y:
+				for k: int in range(i + y * w, i + y * w + size.x): done[k] = 1
+			left -= best
+			out.append([i % w + area.position.x, i / w + area.position.y, size.x, size.y, m])
+	return out
+
+
+static func _idle(ink: PackedByteArray, done: PackedByteArray, m: int, i: int, w: int, tall: int) -> bool:
+	for y: int in tall:
+		if ink[i + y * w] == m and done[i + y * w] == 0: return false
+	return true
 
 
 ## Flat [x, y, x, y ...] to points.
@@ -116,10 +207,10 @@ static func mist(b: Kit.Brush, x: int, y: int, rx: int, ry: int, inks: Array) ->
 		var c := ry * k
 		var yy := -int(c)
 		while yy < int(c):
-			var over := 1.08 if (yy / 4) % 2 == 0 else 1.0
+			var over := 1.08 if (yy / 6) % 2 == 0 else 1.0
 			var half := int(a * over * sqrt(maxf(0.0, 1.0 - yy * yy / (c * c))))
-			b.box(x - half, y + yy, half * 2, 4, inks[i])
-			yy += 4
+			b.box(x - half, y + yy, half * 2, 6, inks[i])
+			yy += 6
 
 
 ## Sixteen cells tall. pose: 0 stand, 1 arm forward, 2 arm up, -1 arm back.
@@ -139,23 +230,22 @@ static func person(b: Kit.Brush, x: int, foot: int, coat := 53, pose := 0, hat :
 static func _beyond(kit: Kit) -> void:
 	var b := view(kit, "background", 2760, 480)
 	b.step = 4
-	mist(b, 2690, 600, 640, 270, [146, 21, 145])
+	mist(b, 2690, 590, 276, 122, [21, 145])
 	Parts.silhouette(b.moved(2480, 640), 1, 240, 210, 146, 21)
 	Parts.silhouette(b.moved(2800, 640), 0, 190, 250, 146, 21)
 	# Airship asleep on its mast.
-	b.disc(2960, 190, 120, 34, 146)
-	b.arc(2956, 186, 108, 26, 0, 21, -1.0, -0.1)
-	b.arc(2946, 182, 80, 18, 0, 145, -1.0, -0.4)
-	b.box(2920, 222, 70, 12, 146)
-	b.poly(pts([3056, 184, 3096, 152, 3096, 228, 3056, 198]), 146)
-	b.box(2836, 188, 8, 260, 146)
-	var d := view(kit, "background", 3180, 560)
-	d.step = 4
+	b = view(kit, "background", 2900, 300)
+	b.step = 4
+	b.disc(2930, 150, 110, 32, 146)
+	b.arc(2926, 146, 98, 24, 0, 21, -1.0, -0.1)
+	b.arc(2916, 142, 72, 16, 0, 145, -1.0, -0.4)
+	b.box(2894, 180, 62, 12, 146)
+	b.poly(pts([3018, 144, 3056, 114, 3056, 186, 3018, 158]), 146)
+	b.box(2814, 146, 8, 200, 146)
 	# Down the Drop the mist gets brighter with depth.
-	mist(d, 3120, 800, 190, 300, [146, 21, 145])
-	for s: Array in [[2990, 700, 46], [3050, 620, 34], [3092, 760, 50], [3150, 560, 40], [3200, 680, 56]]:
-		d.box(s[0], s[1], s[2], 960 - s[1], 21 if s[1] > 650 else 146)
-		d.box(s[0], s[1], s[2], 4, 145)
+	b = view(kit, "background", 3130, 640)
+	b.step = 4
+	mist(b, 3118, 800, 110, 280, [21, 145])
 
 
 ## Middle: vaulted sheds and a control tower, nearly lost in the dark.
@@ -172,46 +262,43 @@ static func _sheds(kit: Kit) -> void:
 	b.box(2556, 560, 3, 30, 50)
 	b.box(2520, 558, 80, 4, 50)
 	for x: int in [2590, 2596, 2574]: b.box(x, 594, 3, 3, 2)
-	# Control tower: thin stalk, wide tired eyes.
-	Parts.mast(b, 2924, 352, 26, 590, "dark", 42)
-	b.poly(pts([2896, 306, 2978, 306, 2960, 352, 2914, 352]), DARK)
-	b.poly(pts([2900, 312, 2974, 312, 2966, 332, 2908, 332]), 146)
-	b.box(2930, 318, 5, 14, DARK)
-	for x: int in [2918, 2936, 2954]: b.box(x, 310, 3, 24, DARK)
-	b.box(2892, 298, 90, 9, 50)
-	b.box(2892, 298, 90, 2, 117)
-	b.box(2934, 262, 4, 36, DARK)
-	b.box(2918, 262, 36, 5, DARK)
-	b.box(2935, 258, 2, 3, Parts.LAMP_RED)
 	b.box(2440, DECK - 2, 470, 24, DARK)
 
 
-## Middle: the other side of the Drop. Stacked terraces, bridges between.
+## Middle: the Drop has two sides and somebody lives on both. Every storey is
+## its own building, so the outline steps and no wall runs flat for long.
+## [x, y, w, h, skin, front]
 static func _far_wall(kit: Kit) -> void:
-	var b := view(kit, "effects", 3180, 560)
+	var b := view(kit, "effects", 3150, 500)
+	var west := [[3006, 196, 46, 82, 1, 0], [2990, 274, 80, 86, 2, 1], [3004, 356, 54, 72, 3, 4], [2984, 424, 88, 104, 0, 1],
+			[3000, 524, 62, 70, 1, 2], [2988, 590, 84, 104, 2, 3], [3000, 690, 60, 92, 3, 1], [2990, 778, 78, 190, 0, 1]]
+	var east := [[3236, 112, 62, 80, 2, 0], [3200, 188, 110, 82, 3, 3], [3216, 266, 96, 72, 1, 4], [3176, 334, 140, 92, 0, 1],
+			[3194, 422, 130, 72, 2, 2], [3166, 490, 150, 100, 3, 1], [3186, 586, 140, 66, 1, 0], [3170, 648, 150, 108, 0, 1],
+			[3194, 752, 130, 74, 3, 3], [3164, 822, 160, 150, 2, 1]]
 	var random := Parts.rng(31)
-	# [x, top, width]: blocks step in and out so no edge runs all the way.
-	for t: Array in [[2998, 688, 58], [2990, 800, 74], [3012, 660, 30],
-			[3190, 262, 120], [3178, 372, 140], [3196, 470, 120], [3170, 596, 150], [3186, 720, 130], [3166, 838, 150]]:
-		b.box(t[0], t[1], t[2], 960 - t[1], DARK)
-		b.box(t[0] + 2, t[1] + 2, t[2] - 2, 958 - t[1], 50)
-		b.box(t[0], t[1], t[2], 2, 117)
-		b.box(t[0] - 5, t[1] + 2, 5, 3, 117)
-	# Lights come in households, not in grids.
-	for h: Array in [[3000, 712, 2, 2], [3022, 760, 2, 1], [2996, 824, 4, 1], [3006, 872, 3, 2], [3198, 284, 2, 3], [3188, 402, 3, 2], [3184, 520, 1, 4],
-			[3206, 500, 2, 1], [3178, 622, 4, 1], [3196, 662, 2, 2], [3194, 748, 3, 1], [3174, 866, 3, 2], [3200, 800, 2, 1]]:
-		for r: int in h[3]:
-			for c: int in h[2]:
-				b.box(h[0] + c * 11, h[1] + r * 16, 7, 9, [136, 2, 84, 63, 136][random.randi() % 5])
-	for y: int in [430, 556, 690, 800]:
-		b.box(3172, y, 44, 5, DARK)
-		b.box(3172, y, 44, 1, 117)
-	b.box(3204, 236, 26, 26, DARK)
-	b.box(3202, 234, 30, 3, 117)
-	Parts.pipe_run(b, [Vector2(3230, 300), Vector2(3230, 920)], 9, "dark")
-	for y: Array in [[716, 118], [858, 104]]:
-		b.box(3056, y[0], y[1], 7, DARK)
-		b.box(3056, y[0], y[1], 1, 117)
+	for t: Array in west + east: _storey(b, t[0], t[1], t[2], t[3], t[4], t[5], random)
+	# Control tower on the west side: a thin neck and wide tired eyes.
+	b.poly(pts([2978, 150, 3080, 150, 3060, 200, 2998, 200]), DARK)
+	b.poly(pts([2984, 156, 3074, 156, 3065, 178, 2993, 178]), 146)
+	b.poly(pts([2984, 156, 3030, 156, 3024, 166, 2988, 166]), 21)
+	for x: int in [3004, 3028, 3052]: b.box(x, 154, 3, 26, DARK)
+	person(b, 3014, 180, 50, 1, 50)
+	b.box(2972, 142, 114, 9, 50)
+	b.box(2972, 142, 114, 2, 117)
+	b.box(3026, 104, 4, 38, DARK)
+	b.box(3008, 108, 40, 5, DARK)
+	b.box(3027, 101, 2, 3, Parts.LAMP_RED)
+	# A gondola between them, for anyone who dislikes stairs.
+	b.cable(Vector2(3076, 236), Vector2(3204, 262), 9, 1, DARK)
+	b.box(3134, 258, 2, 9, DARK)
+	b.box(3122, 267, 27, 20, DARK)
+	b.box(3123, 268, 25, 18, 85)
+	b.box(3123, 268, 25, 2, 48)
+	for x: int in [3126, 3137]: b.box(x, 272, 8, 7, 136)
+	b.box(3129, 274, 3, 5, DARK)
+	for y: Array in [[716, 128], [846, 118]]:
+		b.box(3054, y[0], y[1], 7, DARK)
+		b.box(3054, y[0], y[1], 1, 117)
 		b.line(Vector2(3056, y[0] + 30), Vector2(3082, y[0] + 6), 4, DARK)
 		b.line(Vector2(3172, y[0] + 30), Vector2(3146, y[0] + 6), 4, DARK)
 	# A tram crossing at breakfast height.
@@ -224,6 +311,7 @@ static func _far_wall(kit: Kit) -> void:
 static func _gantry(kit: Kit) -> void:
 	var b := view(kit, "scripted", 2760, 480)
 	var y := Parts.tones("yellow")
+	b.step = 3
 	# Far pair of legs first, in shade, so the portal has depth.
 	for x: int in [2524, 2822]:
 		b.box(x, 336, 16, 264, 84)
@@ -262,8 +350,8 @@ static func _gantry(kit: Kit) -> void:
 		b.line(Vector2(s[0], 298), Vector2(s[1], 172), 11, y[0])
 		b.line(Vector2(s[0], 298), Vector2(s[1], 172), 8, y[2])
 		b.line(Vector2(s[0] - 2, 298), Vector2(s[1] - 2, 172), 2, y[4])
-	for sy: int in [262, 226]: b.box(2578 + (298 - sy) / 5, sy, 62 - (298 - sy) * 2 / 5, 5, y[1])
-	b.step = 2
+	for sy: int in [244]: b.box(2578 + (298 - sy) / 5, sy, 62 - (298 - sy) * 2 / 5, 5, y[1])
+	b.step = 3
 	dot(b, 2605, 172, 13, 13, y[0])
 	dot(b, 2605, 172, 10, 10, y[2])
 	dot(b, 2605, 172, 4, 4, DARK)
@@ -285,10 +373,10 @@ static func _gantry(kit: Kit) -> void:
 		else:
 			b.box(x + 12, 309, 24, 12, y[0])
 			b.box(x + 14, 310, 20, 10, DARK)
-			b.box(x + 14, 319, 20, 1, y[3])
 	b.box(3070, 290, 8, 54, y[1])
 	b.box(3072, 284, 4, 5, Parts.LAMP_RED)
-	Parts.rail(b, 2664, 296, 250)
+	b.box(2664, 285, 250, 2, 2)
+	b.row(11, 24, 0, 2664, 287, 2, 9, 147)
 	# Winch house, with a kettle of its own.
 	Parts.mass(b, 2478, 246, 78, 50, "yellow", 4, 30)
 	b.box(2486, 258, 22, 16, DARK)
@@ -326,7 +414,7 @@ static func _gantry(kit: Kit) -> void:
 	b.box(2802, 354, 5, 10, DARK)
 	b.box(2803, 351, 3, 3, DARK)
 	# Ladder up the lee leg.
-	Parts.ladder(b, 2866, 340, 254)
+	_rungs(b, 2866, 340, 254)
 
 
 static func _porthole(b: Kit.Brush, x: int, y: int, r: int, lit: int, glint: int) -> void:
@@ -359,6 +447,7 @@ static func _nacelle(b: Kit.Brush, x: int, y: int, w: int) -> void:
 ## The bath flight. Claw feet, hot and cold, twelve seats and no towels.
 static func _bath_flight(kit: Kit) -> void:
 	var b := view(kit, "scripted", 2760, 480).moved(0, 16)
+	b.step = 3
 	# Tail boom: a waste pipe with a proper trap in it.
 	for t: Array in [[16, 84], [13, 53]]:
 		b.arc(2562, 500, 16 + t[0] / 2, 18 + t[0] / 2, t[0], t[1], 0.0, 1.0)
@@ -379,8 +468,6 @@ static func _bath_flight(kit: Kit) -> void:
 		b.line(Vector2(x, 406), Vector2(x - 12, 450), 4, 84)
 		b.line(Vector2(x, 406), Vector2(x + 14, 450), 4, 84)
 		b.line(Vector2(x - 1, 406), Vector2(x - 13, 450), 1, 104)
-	b.line(Vector2(2660, 408), Vector2(2740, 448), 1, DARK)
-	b.line(Vector2(2740, 408), Vector2(2660, 448), 1, DARK)
 	b.poly(pts([2612, 402, 2640, 392, 2766, 388, 2790, 394, 2796, 402, 2782, 410, 2640, 412]), DARK)
 	b.poly(pts([2615, 402, 2641, 394, 2766, 390, 2788, 395, 2793, 402, 2780, 408, 2640, 410]), 53)
 	b.poly(pts([2628, 398, 2641, 394, 2766, 390, 2786, 394, 2766, 394, 2641, 398]), 125)
@@ -413,17 +500,17 @@ static func _bath_flight(kit: Kit) -> void:
 		var u := (y - 428) / 22.0
 		b.box(2566 + int(u * 3), y, int(10 + u * u * 54), 2, 121)
 		b.box(2566 + int(u * 3), y, 4, 2, 107)
-	for y: int in range(450, 526, 2):
+	for y: int in range(450, 526, 3):
 		var u := (y - 450) / 76.0
 		var left := 2568 + int(30 * u * u + 34 * pow(u, 7))
 		var right := 2820 - int(38 * u * u + 30 * pow(u, 7))
 		var ink: int = 107 if u < 0.3 else 121 if u < 0.46 else 54 if u < 0.68 else 63
 		var dim: int = 121 if u < 0.3 else 138 if u < 0.46 else 63 if u < 0.68 else 50
 		var glow: int = 105 if u < 0.3 else 107 if u < 0.46 else 145 if u < 0.68 else 54
-		b.box(left - 1, y, right - left + 2, 2, DARK)
-		b.box(left, y, right - left, 2, ink)
-		b.box(right - 34 + int(u * 14), y, 34 - int(u * 14), 2, dim)
-		b.box(left + 14, y, 26 - int(10 * u), 2, glow)
+		b.box(left - 1, y, right - left + 2, 3, DARK)
+		b.box(left, y, right - left, 3, ink)
+		b.box(right - 34 + int(u * 14), y, 34 - int(u * 14), 3, dim)
+		b.box(left + 14, y, 26 - int(10 * u), 3, glow)
 	b.box(2572, 484, 238, 3, 2)
 	b.box(2572, 487, 238, 1, 84)
 	b.box(2594, 517, 192, 1, 145)
@@ -505,19 +592,20 @@ static func _court(kit: Kit) -> void:
 static func _workshop(kit: Kit) -> void:
 	var w := view(kit, "effects", 2720, 700)
 	w.box(2520, 626, 372, 170, 140)
-	w.box(2520, 626, 372, 22, DARK)
+	w.box(2520, 626, 372, 40, DARK)
 	w.box(2520, 764, 372, 32, 50)
 	w.box(2520, 763, 372, 1, 21)
-	for x: int in range(2546, 2890, 47): w.box(x, 648, 2, 115, 50)
+	for x: int in range(2546, 2890, 47): w.box(x, 666, 2, 97, 50)
 	Parts.pipe_run(w, [Vector2(2520, 722), Vector2(2892, 722)], 7, "copper")
-	for x: int in [2580, 2690, 2752]: Parts.strip(w, x, 652, 30, 108)
-	Parts.strip(w, 2846, 652, 30, 108, true)
+	for x: int in [2580, 2690, 2752]: Parts.strip(w, x, 670, 30, 92)
+	Parts.strip(w, 2846, 670, 30, 92, true)
 	var b := view(kit, "scripted", 2740, 700)
+	b.step = 3
 	# End piers: brick with a door, and the way up.
 	for x: Array in [[2446, 70], [2914, 62]]:
-		Parts.mass(b, x[0], 634, x[1], 150, "concrete", x[0], 60)
+		Parts.mass(b, x[0], 634, x[1], 150, "concrete", x[0], 90)
 	Parts.door(b, 2476, 780, 0)
-	for x: int in [2512, 2658, 2820]: Parts.mast(b, x, 634, 16, 148, "steel", 50)
+	for x: int in [2512, 2658, 2820]: Parts.mast(b, x, 634, 16, 148, "steel", 74)
 	b.tube(2898, 634, 14, 148, [50, 117, 51])
 	# Bay one: a gallery with the drawing office, engines below.
 	b.box(2516, 700, 144, 6, 50)
@@ -533,8 +621,10 @@ static func _workshop(kit: Kit) -> void:
 	b.poly(pts([2544, 780, 2576, 780, 2566, 758, 2554, 758]), 147)
 	b.box(2542, 776, 36, 4, 76)
 	person(b, 2594, 780, 146, -1)
-	Parts.stores(b, 2608, 780, 48, 9)
+	Parts.crate(b, 2614, 780, 18, 15)
+	Parts.crate(b, 2632, 780, 14, 11, "white")
 	# Bay two: fuselage bones on trestles, frames waiting in the roof.
+	b.step = 4
 	for i: int in 5:
 		b.arc(2696 + i * 25, 668, 9, 13, 2, 91, -1.0, 1.0)
 		b.box(2695 + i * 25, 648, 2, 8, DARK)
@@ -543,7 +633,7 @@ static func _workshop(kit: Kit) -> void:
 	for i: int in 9:
 		var h := 40 - absi(i - 3) * 4
 		b.arc(2690 + i * 14, 742, 6, h / 2, 2, 87, -1.0, 1.0)
-	b.step = 2
+	b.step = 3
 	b.poly(pts([2682, 736, 2700, 722, 2732, 720, 2806, 734, 2806, 737, 2732, 724, 2702, 726, 2686, 738]), 91)
 	b.poly(pts([2684, 748, 2732, 762, 2806, 748, 2806, 751, 2732, 766, 2684, 752]), 7)
 	b.box(2680, 741, 126, 2, 91)
@@ -562,7 +652,7 @@ static func _workshop(kit: Kit) -> void:
 	b.box(2874, 754, 3, 9, 148)
 	person(b, 2926, 780, 107, -1)
 	b.box(2917, 768, 5, 2, 148)
-	Parts.ladder(b, 2946, 634, 146)
+	_rungs(b, 2946, 634, 146)
 	for i: int in 3: b.box(2908 + i * 6, 774, 5, 6, [148, 54, 2][i])
 
 
@@ -584,7 +674,7 @@ static func _radial(b: Kit.Brush, x: int, y: int, r: int) -> void:
 ## Deeper: the hall of luggage that went somewhere else.
 static func _luggage(kit: Kit) -> void:
 	var w := view(kit, "effects", 2690, 788)
-	w.box(2490, 800, 376, 160, 26)
+	w.box(2380, 800, 486, 160, 26)
 	w.box(2490, 916, 376, 40, DARK)
 	for x: int in [2570, 2750]: Parts.strip(w, x, 812, 30, 104, true)
 	# Pigeonholes full of cases.
@@ -653,7 +743,8 @@ static func _capsule(b: Kit.Brush, x: int, y: int, w: int, h: int, role: String,
 			b.box(cx + 2, cy, 4, 3, 107)
 		1: # a fern doing well
 			b.box(cx - 3, cy + r - 8, 7, 5, 48)
-			for i: int in 5: b.line(Vector2(cx, cy + r - 8), Vector2(cx - 9 + i * 5, cy - 4 - (i % 2) * 4), 2, 153)
+			for i: int in 5: b.box(cx - 10 + i * 5, cy - 3 - (i % 2) * 6, 3, r - 6 + (i % 2) * 6, 153)
+			b.box(cx - 8, cy + 3, 16, 3, 153)
 		2: # cat
 			dot(b, cx, cy + r - 7, 6, 5, DARK)
 			b.box(cx + 2, cy + r - 17, 6, 6, DARK)
@@ -676,28 +767,33 @@ static func _capsule(b: Kit.Brush, x: int, y: int, w: int, h: int, role: String,
 	var spare := x + w - (cx + r + 4)
 	if spare > 14:
 		b.plate(cx + r + 6, y + 8, spare - 8, 11, [t[0], 117, 113])
-		b.box(cx + r + 8, y + 12, spare - 13, 1, DARK)
-		b.box(cx + r + 8, y + 15, spare - 13, 1, DARK)
+		b.box(cx + r + 8, y + 12, spare - 13, 3, DARK)
 		b.box(cx + r + 10, y + 21, 2, h - 24, 53)
 
 
 ## The near wall of the Drop: a lift core with rooms plugged into it.
 static func _city(kit: Kit) -> void:
 	var b := view(kit, "scripted", 3200, 500)
-	Parts.mass(b, 3352, 128, 96, 860, "concrete", 40)
+	b.box(3352, 128, 96, 860, DARK)
+	b.box(3353, 129, 94, 858, 31)
+	b.box(3353, 129, 94, 3, 138)
+	b.box(3353, 129, 3, 858, 58)
+	b.row(10, 0, 86, 3353, 196, 94, 2, 50)
+	b.row(10, 0, 86, 3353, 198, 94, 1, 58)
+	b.row(4, 0, 215, 3358, 168, 13, 5, 50)
 	# Lift.
 	b.box(3390, 136, 36, 800, DARK)
 	for x: int in [3390, 3420]:
 		b.tube(x, 136, 6, 800, [84, 136, 139])
-		b.row(20, 0, 40, x - 2, 150, 10, 4, 147)
-	for i: int in 17: b.box(3407, 150 + i * 46, 3, 16, M.CYAN)
+		b.row(6, 0, 140, x - 2, 158, 10, 4, 147)
+	for i: int in 13: b.box(3407, 150 + i * 62, 3, 18, M.CYAN)
 	b.plate(3396, 452, 24, 34, [136, 2, 139])
 	b.box(3399, 456, 18, 22, 145)
 	person(b, 3402, 478, 148)
 	person(b, 3410, 478, 63)
 	# Stems and ducts behind the rooms.
-	Parts.pipe_run(b, [Vector2(3344, 190), Vector2(3344, 930)], 10, "orange")
-	Parts.pipe_run(b, [Vector2(3284, 420), Vector2(3284, 930)], 8, "steel")
+	b.tube(3339, 190, 10, 740, [29, 136, 135])
+	b.tube(3280, 420, 8, 510, [50, 117, 113])
 	b.box(3258, 640, 14, 290, 50)
 	b.box(3258, 640, 2, 290, 117)
 	# Slabs the rooms sit on, then the rooms. [x, y, w, h, role, story, warm]
@@ -707,11 +803,18 @@ static func _city(kit: Kit) -> void:
 	for c: Array in [
 			[3290, 196, 66, 50, "white", 6, true], [3300, 156, 52, 40, "teal", 5, false],
 			[3268, 346, 88, 50, "concrete", 4, false], [3292, 300, 62, 46, "white", 0, true], [3304, 262, 48, 38, "orange", 3, true],
-			[3238, 500, 66, 48, "white", 2, true], [3306, 506, 48, 42, "concrete", 5, false], [3262, 456, 74, 44, "teal", 1, true], [3298, 412, 56, 44, "concrete", 6, false],
+			[3238, 500, 66, 48, "white", 2, true], [3306, 506, 48, 42, "concrete", 5, false], [3262, 456, 74, 44, "teal", 1, true],
 			[3276, 640, 78, 50, "white", 3, false], [3286, 592, 62, 46, "orange", 0, true],
-			[3222, 790, 82, 52, "concrete", 6, true], [3306, 798, 48, 44, "teal", 4, false], [3254, 744, 60, 46, "white", 5, false], [3300, 704, 54, 40, "orange", 1, true],
-			[3240, 880, 74, 50, "white", 0, true], [3318, 884, 48, 46, "concrete", 3, true]]:
+			[3222, 790, 82, 52, "concrete", 6, true], [3254, 744, 60, 46, "white", 5, false], [3300, 704, 54, 40, "orange", 1, true],
+			[3240, 880, 74, 50, "white", 0, true]]:
 		_capsule(b, c[0], c[1], c[2], c[3], c[4], c[5], c[6])
+	# The west side of the shaft, hung on the pier below the court.
+	for s: Array in [[2976, 694, 78], [2976, 806, 70]]:
+		Parts.slab(b, s[0], s[1], s[2], "concrete", 8)
+		b.line(Vector2(2978, s[1] + 26), Vector2(s[0] + s[2] - 12, s[1] + 8), 5, 50)
+	for c: Array in [[2992, 648, 60, 46, "orange", 2, true], [2986, 764, 56, 42, "white", 4, false], [2984, 858, 60, 44, "teal", 6, true]]:
+		_capsule(b, c[0], c[1], c[2], c[3], c[4], c[5], c[6])
+	person(b, 3044, 694, 2, 1, 107)
 	# Terraces: railings, awning, a telescope, plants, a noodle counter.
 	for r: Array in [[3270, 246, 22], [3240, 396, 28], [3226, 548, 14], [3250, 690, 28], [3210, 842, 14]]: Parts.rail(b, r[0], r[1], r[2])
 	person(b, 3276, 246, 53, 1)
@@ -721,7 +824,6 @@ static func _city(kit: Kit) -> void:
 	b.box(3254, 678, 20, 3, 87)
 	person(b, 3256, 690, 107)
 	Parts.antenna(b, 3312, 156, 34)
-	Parts.antenna(b, 3334, 156, 22)
 	# Washing day, strung clean across.
 	for l: Array in [[2986, 708, 3254, 716, 16, 3], [3000, 560, 3228, 566, 12, 8]]:
 		b.cable(Vector2(l[0], l[1]), Vector2(l[2], l[3]), l[4], 1, 113)
@@ -731,27 +833,47 @@ static func _city(kit: Kit) -> void:
 			var u: float = (x - l[0]) / float(l[2] - l[0])
 			var y := int(lerpf(l[1], l[3], u) + l[4] * 4.0 * u * (1.0 - u))
 			var w := random.randi_range(8, 17)
-			if random.randf() < 0.6:
+			if random.randf() < 0.5:
 				var ink: int = [107, 182, 145, 2, 156, 53, 23][random.randi() % 7]
 				var h := random.randi_range(11, 22)
 				b.box(int(x), y + 1, w, h, ink)
 				b.box(int(x) + w - 2, y + 2, 2, h - 1, Kit.DARK.get(ink, 138))
-				if w > 13: b.box(int(x), y + h - 4, w, 2, 63)
 			x += w + random.randi_range(3, 16)
 	# The bottom. A net, because things fall out of baths.
 	b = view(kit, "scripted", 3180, 788)
 	for x: int in [2996, 3190]:
-		b.box(x, 884, 5, 46, 147)
-		b.box(x, 884, 2, 46, 139)
-	b.cable(Vector2(2998, 886), Vector2(3192, 886), 15, 3, 113)
-	for i: int in 12: b.line(Vector2(3006 + i * 15, 890 + int(14 * sin((i + 0.5) / 12.0 * PI))), Vector2(3013 + i * 15, 895 + int(14 * sin((i + 1.0) / 12.0 * PI))), 1, 117)
+		b.box(x, 830, 5, 100, 147)
+		b.box(x, 830, 2, 100, 139)
+	b = b.moved(0, -52)
+	for k: int in 3: b.cable(Vector2(2998, 886 + k * 9), Vector2(3192, 886 + k * 9), 14 - k * 4, 2, [113, 117, 113][k])
+	for i: int in 15:
+		var u := (i + 0.7) / 15.4
+		b.box(2998 + int(194 * u), 888 + int(56 * u * (1.0 - u)), 2, 17 - int(32 * u * (1.0 - u)), 117)
 	dot(b, 3088, 893, 10, 7, 2)
 	dot(b, 3096, 883, 6, 6, 2)
 	b.box(3101, 883, 6, 3, 135)
 	b.box(3097, 880, 2, 2, DARK)
 	b.box(3126, 893, 14, 3, DARK)
 	dot(b, 3133, 892, 5, 6, DARK)
+	b = b.moved(0, 52)
 	person(b, 3030, 930, 135, 2)
+	# Dumplings, ten steps from the pad.
+	b.box(3200, 914, 40, 16, 85)
+	b.box(3200, 914, 40, 2, 48)
+	for i: int in 6: b.box(3196 + i * 8, 896, 8, 8 + (i % 2) * 2, [182, 107][i % 2])
+	for x: int in [3199, 3239]: b.box(x, 896, 2, 34, 84)
+	b.box(3206, 908, 12, 6, 113)
+	person(b, 3224, 926, 107, 0, 107)
+	person(b, 3186, 930, 63, 1)
+	b.box(2984, 954, 450, 56, 26)
+	for i: int in 4:
+		var x := 3000 + i * 112
+		b.box(x, 960, 84, 46, 84)
+		b.box(x + 26, 962, 32, 44, 136)
+		b.box(x + 30, 960, 24, 2, Parts.LAMP_WARM)
+		b.pipe(x - 6, 969 + (i % 2) * 8, 96, 7, [[84, 53, 125], [63, 54, 121], [50, 117, 113], [84, 53, 125]][i])
+	Parts.boiler(b, 3036, 1005, 13, "copper")
+	Parts.boiler(b, 3380, 1005, 13, "teal")
 
 
 ## What wheels and rotors touch.
@@ -805,21 +927,136 @@ static func _solid(kit: Kit) -> void:
 	p.box(3020, 930, 150, 3, M.HAZARD)
 	for x: int in [3012, 3094, 3172]: p.box(x, 928, 6, 3, M.CYAN)
 	for i: int in 4:
-		p.poly(pts([3000 + i * 112, 964, 3084 + i * 112, 964, 3074 + i * 112, 1004, 3010 + i * 112, 1004]), 50)
+		p.box(3000 + i * 112, 964, 84, 40, 0)
+		for k: int in 3:
+			p.box(3000 + i * 112, 964, 9 - k * 3, 3 + k * 3, 50)
+			p.box(3075 + k * 3 + i * 112, 964, 9 - k * 3, 3 + k * 3, 50)
 		p.box(3000 + i * 112, 962, 84, 2, 113)
 	p.box(2980, 950, 456, 4, 50)
 	p.box(2980, 950, 456, 1, 113)
 	# Ledges, each a small landing ring on brackets.
-	for l: Array in [[3332, 742, 104], [3350, 590, 86], [3340, 446, 96], [3366, 338, 70]]:
+	for l: Array in [[3332, 742, 104], [3350, 590, 86], [3340, 446, 96], [3366, 338, 70], [3376, 236, 60]]:
 		p.poly(pts([l[0] + 34, l[1] + 9, 3436, l[1] + 9, 3436, l[1] + 34]), 50)
 		p.poly(pts([l[0] + 40, l[1] + 9, 3436, l[1] + 9, 3436, l[1] + 12]), 117)
 		Parts.slab(p, l[0], l[1], l[2], "play_steel", 9)
 		p.box(l[0], l[1], l[2], 2, M.ROAD)
 		p.box(l[0] + 2, l[1] + 9, 16, 2, M.CYAN)
 		p.box(l[0] - 2, l[1] + 1, 3, 5, M.CYAN)
+	for l: Array in [[738, 62], [848, 46]]:
+		p.poly(pts([2980, l[0] + 9, 2980 + l[1] - 22, l[0] + 9, 2980, l[0] + 32]), 50)
+		Parts.slab(p, 2980, l[0], l[1], "play_steel", 9)
+		p.box(2980, l[0], l[1], 2, M.ROAD)
+		p.box(2962 + l[1], l[0] + 9, 16, 2, M.CYAN)
+		p.box(2979 + l[1], l[0] + 1, 3, 5, M.CYAN)
+	# The end of the jib is a pad too, if nobody is lifting.
+	Parts.slab(p, 3000, 284, 78, "play_steel", 9)
+	p.box(3000, 284, 78, 2, M.ROAD)
+	p.box(3040, 281, 38, 3, M.HAZARD)
+	p.box(3077, 285, 3, 6, M.CYAN)
+	p.box(3058, 293, 16, 2, M.CYAN)
 	# The toy: the rinse tank. One shell and the whole Drop gets a shower.
 	for x: int in [3346, 3366]: p.box(x, 455, 2, 12, M.IRON)
 	p.box(3341, 466, 32, 36, M.GLASS)
 	p.box(3344, 470, 26, 29, M.WATER)
 	p.box(3341, 466, 32, 4, M.GOLD)
 	p.box(3341, 499, 32, 3, M.GOLD)
+
+
+## One building in the stack. skin picks its cladding, front what it does:
+## 0 ribbon windows, 1 balconies, 2 a fan, 3 an arcade, 4 a round tank.
+static func _storey(b: Kit.Brush, x: int, y: int, w: int, h: int, skin: int, front: int, random: RandomNumberGenerator) -> void:
+	var t: Array = [[27, 50, 140], [27, 140, 21], [27, 49, 140], [27, 26, 84]][skin]
+	b.box(x, y, w, h, t[0])
+	b.box(x + 1, y + 2, w - 3, h - 2, t[1])
+	b.box(x + 1, y + 2, 2, h - 2, t[2])
+	b.box(x + w * 4 / 5, y + 4, w / 5 - 2, h - 4, 27 if skin != 1 else 50)
+	b.box(x - 3, y, w + 6, 4, t[0])
+	b.box(x - 3, y, w + 6, 1, 117)
+	match front:
+		0:
+			for r: int in range(12, h - 14, 20):
+				b.box(x + 5, y + r, w - 12, 9, DARK)
+				var k := x + 7
+				while k < x + w - 18:
+					var run := random.randi_range(6, 16)
+					if random.randf() < 0.55: b.box(k, y + r + 1, run, 7, [136, 84, 63, 2][random.randi() % 4])
+					k += run + 2
+		1:
+			for r: int in range(12, h - 24, 34):
+				b.box(x - 5, y + r + 19, w * 3 / 5, 3, DARK)
+				b.box(x - 5, y + r + 19, w * 3 / 5, 1, 117)
+				b.box(x - 5, y + r + 12, w * 3 / 5, 1, 50 if skin != 0 else 117)
+				for k: int in range(6, w * 3 / 5 - 8, 14):
+					var ink: int = [136, 2, 84, 63, 84, 136][random.randi() % 6]
+					b.box(x + k, y + r + 3, 8, 16, DARK)
+					b.box(x + k + 1, y + r + 4, 6, 15 if ink != 2 else 9, ink)
+				if random.randf() < 0.6: b.box(x + 2 + random.randi() % 14, y + r + 13, 6, 6, [153, 85, 148][random.randi() % 3])
+				b.box(x + w * 2 / 3, y + r + 4, 7, 9, [136, 84, 63][random.randi() % 3])
+		2:
+			var r := mini(w, h) / 2 - 8
+			var c := Vector2(x + w * 2 / 5, y + h / 2 + 1)
+			dot(b, int(c.x), int(c.y), r + 3, r + 3, t[2])
+			dot(b, int(c.x), int(c.y), r, r, DARK)
+			b.step = 3
+			for k: int in 3:
+				var d := Vector2.from_angle(k * PI / 3.0 + 0.3) * (r - 3)
+				b.line(c - d, c + d, 5, 50)
+			b.step = 2
+			dot(b, int(c.x), int(c.y), 4, 4, 117)
+		3:
+			var foot := y + h - 10
+			b.box(x + 3, foot, w - 8, 2, 117)
+			for k: int in range(8, w - 22, 21):
+				b.box(x + k + 1, foot - 38, 13, 38, DARK)
+				b.box(x + k, foot - 34, 15, 34, DARK)
+				b.box(x + k + 3, foot - 34, 9, 34, 136)
+				b.box(x + k + 3, foot - 18, 9, 18, 2)
+				if random.randf() < 0.6: b.box(x + k + 5, foot - 12, 4, 12, DARK)
+			b.box(x + 4, y + 10, w - 10, 4, 85)
+		_:
+			for k: int in 4: b.box(x + 1 + k * w / 4, y + 6, w / 4, h - 6, [49, 61, 50, 27][k])
+			for r: int in range(14, h, 18):
+				b.box(x - 1, y + r, w + 2, 3, DARK)
+				b.box(x - 1, y + r, w + 2, 1, 117)
+			b.box(x + w * 2 / 3, y - 8, 3, 8, DARK)
+
+
+## The bottom is a street like any other: a warm arcade, late and open.
+static func _street(kit: Kit) -> void:
+	var b := view(kit, "effects", 3170, 788)
+	b.box(2976, 866, 372, 80, 84)
+	b.box(2976, 866, 372, 5, DARK)
+	b.box(2976, 866, 372, 1, 117)
+	b.step = 3
+	for i: int in 8:
+		var x := 2986 + i * 45
+		b.arc(x + 18, 894, 18, 16, 0, DARK, -1.0, 0.0)
+		b.box(x, 893, 36, 46, DARK)
+		b.arc(x + 18, 896, 15, 14, 0, 136, -1.0, 0.0)
+		b.box(x + 3, 895, 30, 44, 136)
+		b.box(x + 7, 902, 22, 37, 2)
+		b.box(x + 16, 884, 5, 7, 107)
+		match i % 4:
+			0: b.box(x + 4, 918, 28, 20, 85)
+			1:
+				b.box(x + 9, 922, 5, 17, DARK)
+				b.box(x + 18, 925, 5, 14, DARK)
+			2:
+				for k: int in 4: b.box(x + 4 + k * 7, 908, 7, 6 + (k % 2) * 2, [182, 107][k % 2])
+				b.box(x + 14, 920, 5, 19, DARK)
+			3:
+				b.box(x + 5, 914, 26, 2, DARK)
+				for k: int in 4: b.box(x + 7 + k * 6, 908, 4, 6, [54, 148, 23, 53][k])
+	# Lanterns on a line, brightest where you should land.
+	b.cable(Vector2(2990, 852), Vector2(3330, 852), 12, 1, DARK)
+	for i: int in 9:
+		var u := (i + 0.7) / 9.6
+		var y := 853 + int(48.0 * u * (1.0 - u))
+		b.box(2990 + int(340 * u), y, 7, 8, [2, 182, 139][i % 3])
+		b.box(2992 + int(340 * u), y + 2, 3, 4, 107)
+
+
+static func _rungs(b: Kit.Brush, x: int, y: int, h: int) -> void:
+	b.box(x, y, 2, h, 147)
+	b.box(x + 8, y, 2, h, 147)
+	for r: int in range(y + 4, y + h, 8): b.box(x + 2, r, 6, 2, 2)

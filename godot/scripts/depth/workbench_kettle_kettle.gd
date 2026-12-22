@@ -7,9 +7,6 @@ const Parts = preload("res://scripts/depth/strata_industrial_parts.gd")
 const M = preload("res://scripts/workbench_kettle.gd")
 const CX := 7060
 const DARK := 27
-## Blue gas, root to tip.
-const FLAME := [146, 197, 183, 154]
-const COPPER := [84, 85, 48, 53, 194, 125]
 
 
 static func furnish(kit: Kit) -> void:
@@ -203,10 +200,10 @@ static func dawn(kit: Kit, x0: int, x1: int, y0: int, y1: int) -> void:
 static func _beyond(kit: Kit) -> void:
 	var left := kit.seen("background", Vector2(6860, 0)).x
 	var right := kit.seen("background", Vector2(7420, 0)).x
-	dawn(kit, left, right, 300, 560)
+	dawn(kit, left, right, 300, 640)
 	var clouds: Script = load("res://scripts/depth/workbench_kettle_scenery.gd")
-	clouds.cloud(kit.at("background", 7000, 300), 360, 156, 194, 14, 31)
-	for s: Array in [[6880, 1, 170, 190, 148, 19], [7120, 3, 180, 130, 148, 19], [7300, 4, 150, 100, 148, 182]]:
+	clouds.cloud(kit.at("background", 6880, 300), 280, 156, 194, 14, 31)
+	for s: Array in [[6880, 1, 170, 190, 148, 19], [7120, 3, 180, 130, 148, 19]]:
 		var b := kit.at("background", s[0], 690)
 		b.step = 4
 		Parts.silhouette(b, s[1], s[2], s[3], s[4], s[5])
@@ -214,29 +211,53 @@ static func _beyond(kit: Kit) -> void:
 
 # --- middle -----------------------------------------------------------------
 
+## The city's tea caddy stands behind the kettle, tall as a church and dark
+## against the dawn, with its chests stacked in the yard at its foot.
 static func _middle(kit: Kit) -> void:
-	# Boiler house to the west, half lost, with a few lit windows.
-	var b := kit.at("effects", 6790, 700)
-	b.box(-170, -250, 210, 460, 168)
-	b.box(-170, -250, 210, 3, 19)
-	b.box(-170, -240, 210, 8, 26)
-	for i: int in 4: b.poly([Vector2(-166 + i * 52, -250), Vector2(-114 + i * 52, -250), Vector2(-114 + i * 52, -286)], 168)
-	for i: int in 4: b.box(-117 + i * 52, -286, 3, 36, 19)
-	for i: int in 6: b.box(-170 + i * 40, -232, 6, 440, 26)
-	b.windows(-158, -218, 5, 7, Vector2i(40, 44), Vector2i(20, 26), [2, 194], 26, 5, 0.3)
-	for i: int in 5: b.box(-148 + i * 40, -218, 2, 300, 168)
-	for x: int in [-60, 6]:
-		b.box(x, -372, 22, 124, 168)
-		b.box(x - 3, -378, 28, 7, 26)
-		b.box(x + 19, -370, 3, 120, 19)
-	# Gasholder to the east, so the spout has something dark behind it.
-	var g := kit.at("effects", 7400, 760)
-	g.box(-90, -120, 170, 260, 168)
-	g.arc(-5, -120, 85, 26, 0, 168, -1.0, 0.0)
-	g.arc(-5, -120, 85, 26, 3, 19, -1.0, 0.0)
-	for i: int in 6: g.box(-92 + i * 34, -196, 4, 330, 26)
-	for y: int in [-196, -150]: g.box(-92, y, 174, 4, 26)
-	for i: int in 5: g.line(Vector2(-90 + i * 34, -194), Vector2(-56 + i * 34, -152), 2, 26)
+	var b := kit.at("effects", 6722, 640)
+	b.step = 4
+	# Lid: knob, dome, collar.
+	b.disc(0, -286, 15, 13, 26)
+	b.arc(0, -238, 72, 42, 0, 26, -1.0, 0.0)
+	b.arc(5, -238, 66, 38, 0, 168, -1.0, 0.0)
+	b.arc(26, -238, 40, 34, 0, 186, -1.0, -0.1)
+	b.box(-84, -240, 168, 12, 26)
+	b.box(-84, -240, 168, 3, 103)
+	# Shoulders, then three faces of an eight-sided tin.
+	b.poly([Vector2(-80, -228), Vector2(80, -228), Vector2(112, -186), Vector2(-112, -186)], 168)
+	b.poly([Vector2(-42, -228), Vector2(48, -228), Vector2(62, -186), Vector2(-54, -186)], 186)
+	b.poly([Vector2(48, -228), Vector2(80, -228), Vector2(112, -186), Vector2(62, -186)], 103)
+	b.box(-112, -186, 224, 420, 168)
+	b.box(-112, -186, 6, 420, 26)
+	b.box(-54, -186, 116, 420, 186)
+	b.box(62, -186, 50, 420, 103)
+	for x: int in [-56, 60]: b.box(x, -186, 3, 420, 26)
+	for y: int in [-174, -34, 86]:
+		b.box(-112, y, 224, 12, 26)
+		b.box(-112, y + 2, 58, 5, 189)
+		b.box(-54, y + 2, 114, 5, 147)
+		b.box(62, y + 2, 50, 5, 194)
+	# Pressed into the front: a steaming cup in an oval, almost lost.
+	b.disc(4, -100, 47, 56, 26)
+	b.disc(4, -100, 43, 52, 103)
+	b.disc(4, -100, 39, 48, 168)
+	b.poly([Vector2(-18, -98), Vector2(26, -98), Vector2(18, -72), Vector2(-10, -72)], 103)
+	b.arc(27, -88, 9, 9, 3, 103)
+	b.box(-20, -68, 48, 4, 103)
+	for i: int in 3: b.line(Vector2(-7 + i * 11, -106), Vector2(-3 + i * 11, -128), 3, 103)
+	# Reading rooms on every face; three people still up.
+	b.windows(-40, -14, 5, 2, Vector2i(20, 42), Vector2i(12, 26), [2, 194], 26, 8, 0.4)
+	b.windows(-98, -160, 2, 6, Vector2i(20, 42), Vector2i(11, 26), [2, 194], 26, 12, 0.25)
+	b.windows(72, -14, 2, 2, Vector2i(19, 42), Vector2i(10, 26), [194], 168, 4, 0.3)
+	# Chests in the yard, on a plinth that goes all the way down.
+	b.box(-128, 228, 262, 170, 27)
+	b.box(-128, 228, 262, 10, 26)
+	b.box(-128, 228, 262, 2, 189)
+	for c: Array in [[-112, 176, 58, 58], [-52, 190, 52, 44], [2, 182, 60, 52], [-90, 128, 54, 48], [-30, 140, 48, 50], [66, 194, 46, 40]]:
+		b.box(c[0], c[1], c[2], c[3], 27)
+		b.box(c[0] + 2, c[1] + 2, c[2] - 4, c[3] - 4, 189)
+		b.box(c[0] + 2, c[1] + 2, c[2] - 4, 3, 147)
+		b.box(c[0] + 8, c[1] + 10, c[2] - 16, c[3] - 20, 168)
 
 
 # --- near, above ------------------------------------------------------------
@@ -244,7 +265,7 @@ static func _middle(kit: Kit) -> void:
 static func _handle(kit: Kit) -> void:
 	var b := kit.at("scripted", CX, 540)
 	var r := Vector2i(238, 300)
-	for s: Array in [[0, 44, DARK, 0], [2, 40, 186, 0], [6, 30, 103, 0], [8, 23, 53, 0], [10, 18, 194, -1], [12, 15, 125, -1], [3, 6, 194, 1]]:
+	for s: Array in [[0, 44, DARK, 0], [2, 40, 186, 0], [7, 26, 53, 0], [11, 17, 194, -1], [3, 6, 194, 1]]:
 		bow(b, Vector2i.ZERO, r, s[0], s[1], s[2], s[3], -1.0, 0.2, 4)
 	b.step = 4
 	# The grip: turned walnut between two brass ferrules.
@@ -258,6 +279,7 @@ static func _handle(kit: Kit) -> void:
 			var from: Vector2 = a - n * 9 + d * float(k[0])
 			b.poly([from, from + d * float(k[1]), from + d * float(k[1]) + n * 64, from + n * 64], k[2])
 	# Lugs, big as cart wheels, bolted to the shoulders.
+	b.step = 4
 	for side: int in [-1, 1]:
 		b.disc(side * 214, 40, 32, 32, DARK)
 		b.disc(side * 214, 40, 30, 30, 136)
@@ -268,14 +290,21 @@ static func _handle(kit: Kit) -> void:
 		b.disc(side * 214 - 1, 39, 7, 7, 53)
 
 
+## Handrail with its posts well apart; the galleries are mostly railing.
+static func rail(b: Kit.Brush, x: int, foot: int, w: int) -> void:
+	for i: int in w / 26 + 1: b.box(x + mini(i * 26, w - 2), foot - 11, 2, 11, 147)
+	b.box(x, foot - 11, w, 2, 2)
+	b.box(x, foot - 6, w, 1, 147)
+
+
 ## A steel flight between two landings: stringer, treads, one handrail.
 static func flight(b: Kit.Brush, x0: int, y0: int, x1: int, y1: int) -> void:
-	var count := maxi(1, absi(y1 - y0) / 6)
+	var count := maxi(1, absi(y1 - y0) / 8)
 	var run := absi(x1 - x0) / count + 1
 	for i: int in count:
 		var x := int(lerpf(x0, x1, float(i) / count)) - (run if x1 < x0 else 0)
 		var y := int(lerpf(y0, y1, float(i) / count))
-		b.box(x, y, run + 1, 8, 50)
+		b.box(x, y, run + 1, 10, 50)
 		b.box(x, y, run + 1, 2, 194)
 		b.box(x, y - 12, run + 1, 2, 2)
 
@@ -283,7 +312,7 @@ static func flight(b: Kit.Brush, x0: int, y0: int, x1: int, y1: int) -> void:
 ## Laced steel post, cheap enough to run the height of a tower.
 static func _post(b: Kit.Brush, x: int, y: int, h: int) -> void:
 	var fine := b.step
-	b.step = 4
+	b.step = 8
 	for i: int in h / 50:
 		var a := Vector2(x + (3 if i % 2 == 0 else 17), y + i * 50)
 		b.line(a, Vector2(x + (17 if i % 2 == 0 else 3), y + i * 50 + 50), 3, 50)
@@ -315,7 +344,7 @@ static func _towers(kit: Kit) -> void:
 	for y: int in [-128, -38, 44]:
 		Parts.slab(b, -62, y, 156, "dark", 9)
 		b.box(-62, y, 156, 2, 194)
-		Parts.rail(b, -62, y, 154)
+		rail(b, -62, y, 154)
 	flight(b, 24, -128, 78, -38)
 	flight(b, 66, -38, 18, 44)
 	gauge(b, -16, -76, 25, -0.5)
@@ -334,7 +363,7 @@ static func _towers(kit: Kit) -> void:
 	for f: Array in [[-150, -44, 140], [-52, -72, 200], [44, -34, 158]]:
 		Parts.slab(e, f[1], f[0], f[2], "dark", 9)
 		e.box(f[1], f[0], f[2], 2, 194)
-		Parts.rail(e, f[1], f[0], f[2] - 2)
+		rail(e, f[1], f[0], f[2] - 2)
 	# Canteen: awning, urn, hatch.
 	e.box(-30, -104, 104, 52, DARK)
 	e.box(-28, -102, 100, 50, 84)
@@ -353,7 +382,7 @@ static func _towers(kit: Kit) -> void:
 	folk(e, -18, 44, 136, 4, 1)
 	folk(e, 4, 44, 63, 0, -1)
 	# On top a jib carries the city's one teabag towards the cup.
-	Parts.crane(e, -44, -196, 214, 150, 6)
+	Parts.crane(e, -44, -196, 258, 194, 6)
 	for x: int in [-26, 56]: e.box(x, -176, 10, 26, 136)
 	var t := e.moved(173, -144)
 	t.box(0, 0, 1, 40, 125)
@@ -363,7 +392,7 @@ static func _towers(kit: Kit) -> void:
 	t.box(-20, 74, 40, 3, 87)
 	t.box(16, 58, 5, 43, 91)
 	t.box(-22, 58, 3, 44, 107)
-	
+
 
 ## The whistle is an organ. It is only ever played once a day.
 static func _organ(kit: Kit) -> void:
@@ -417,27 +446,95 @@ static func _organ(kit: Kit) -> void:
 	wheel(b, 134, 24, 10)
 
 
-## What the water hides: a dark curved wall with ribs, and one brass tide mark.
-## Coarser below the tide, where it only shows once the kettle has been poured.
+## The dome from within. Copper gores between riveted ribs, brighter towards
+## the whistle, a catwalk each side for the scalers, and below the tide only a
+## quiet dark bowl, which shows once the kettle has been poured.
 static func _inside(kit: Kit) -> void:
 	var b := kit.at("scripted", CX, 700)
-	for part: Array in [[-156, -60, 4], [-60, 164, 12]]:
-		for s: Array in [[1.0, DARK], [0.95, 26], [0.8, 168], [0.46, 186]]:
-			spans(b, part[0], part[1], part[2], s[1], func(y: int) -> Vector2i:
-				var half := int(M._half(y + 702) * float(s[0])) / 4 * 4
-				return Vector2i(-half, half))
-		# Meridian ribs: they lean with the bowl, so the bowl looks round.
-		for f: float in ([-0.92, -0.72, -0.42, 0.42, 0.72, 0.92] if part[2] == 4 else [-0.72, -0.42, 0.42, 0.72]):
-			var w := int(9 - absf(f) * 6)
-			spans(b, part[0], part[1], part[2], DARK, func(y: int) -> Vector2i:
-				var x := int(M._half(y + 702) * f) / 2 * 2
-				return Vector2i(x, x + w))
-	for y: int in [-118, -76, -20, 40, 100]:
-		var half: int = M._half(y + 702) - 6
+	for s: Array in [[1.0, DARK], [0.84, 26], [0.5, 168]]:
+		spans(b, -60, 164, 16, s[1], func(y: int) -> Vector2i:
+			var half := int(M._half(y + 702) * float(s[0])) / 4 * 4
+			return Vector2i(-half, half - (16 if s[0] == 1.0 else 0)))
+	for f: float in [-0.6, 0.6]:
+		spans(b, -60, 164, 16, DARK, func(y: int) -> Vector2i:
+			var x := int(M._half(y + 702) * f) / 2 * 2
+			return Vector2i(x, x + 5))
+	for y: int in [40, 100]:
+		var low: int = M._half(y + 702) - 8
+		b.box(-low, y, low * 2, 3, DARK)
+	# Above the water.
+	var gore := func(from: float, to: float, ink: int, inset := 0) -> void:
+		spans(b, -160, -56, 8, ink, func(y: int) -> Vector2i:
+			var half: int = M._half(y + 702)
+			return Vector2i(int(half * from) + inset, int(half * to)))
+	gore.call(-1.0, 0.96, DARK)
+	for side: int in [-1, 1]:
+		for g: Array in [[0.80, 0.94, 26], [0.62, 0.78, 168], [0.36, 0.60, 186]]:
+			if side > 0: gore.call(g[0], g[1], g[2])
+			else: gore.call(-g[1], -g[0], g[2])
+	# The lit flank of every rib faces the whistle's daylight.
+	for g: Array in [[-0.785, 189], [-0.605, 103], [0.78, 189], [0.60, 189]]:
+		spans(b, -160, -56, 8, g[1], func(y: int) -> Vector2i:
+			var x := int(M._half(y + 702) * float(g[0]))
+			return Vector2i(x, x + 3))
+	for y: int in [-122, -92]:
+		var half: int = M._half(y + 702) - 8
 		b.box(-half, y, half * 2, 3, DARK)
-		b.box(-half + 30, y + 3, half * 2 - 60, 1, 103)
-		for x: int in range(-half + 20, half - 12, 44): b.box(x, y - 5, 2, 2, 103)
-	b.box(-264, -84, 528, 2, 189)
+		b.box(-half + 24, y + 3, half * 2 - 48, 1, 189)
+		for x: int in range(-half + 16, half - 12, 44): b.box(x, y - 5, 2, 2, 103)
+	# Throat of the hood: polished, so it catches the sky.
+	for q: Array in [[118, 168], [92, 186], [36, 103]]:
+		var foot: int = q[0]
+		b.poly([Vector2(-foot * 0.2, -164), Vector2(foot * 0.2, -164), Vector2(foot, -74), Vector2(-foot, -74)], q[1])
+	for y: int in [-132, -104]: b.box(-int(20 + (y + 164) * 0.98), y, int(20 + (y + 164) * 0.98) * 2, 2, 189)
+	# The trap hangs on two chains.
+	for x: int in [-66, 64]:
+		for i: int in 5: b.box(x - (i % 2), -122 + i * 11, 2 + (i % 2) * 2, 9, 2 if i % 2 == 0 else 136)
+	# Lamps in cages, each with its own pool on the copper.
+	b.step = 4
+	for x: int in [-196, 196]:
+		for p: Array in [[46, 34, 186], [32, 24, 103], [17, 13, 104]]: b.disc(x, -96, p[0], p[1], p[2])
+		b.box(x - 1, -132, 2, 26, DARK)
+		b.box(x - 6, -107, 12, 4, DARK)
+		b.box(x - 4, -103, 8, 7, 2)
+		b.box(x - 2, -102, 4, 5, Parts.LAMP_WARM)
+	b.step = 2
+	# Scalers' catwalks, one each side, braced back to the wall.
+	for side: int in [-1, 1]:
+		var x := -268 if side < 0 else 116
+		b.line(Vector2(side * 262, -58), Vector2(side * 208, -76), 5, DARK)
+		b.box(x, -78, 140, 7, DARK)
+		b.box(x, -78, 140, 5, 51)
+		b.box(x, -78, 140, 1, 113)
+		rail(b, x, -78, 140)
+	# West: taking the temperature. It is, still, cold.
+	folk(b, -168, -78, 182, 2)
+	b.line(Vector2(-160, -87), Vector2(-138, -56), 4, 107)
+	b.line(Vector2(-160, -86), Vector2(-150, -72), 2, 182)
+	folk(b, -190, -78, 63, 1, -1, true)
+	# East: one chips the limescale, one supervises.
+	folk(b, 208, -78, 2, 4)
+	b.line(Vector2(214, -88), Vector2(224, -98), 2, 136)
+	b.box(221, -102, 8, 5, 113)
+	folk(b, 178, -78, 54, 0, 1)
+	for c: Array in [[226, -116, 16, 18], [238, -100, 14, 14], [232, -85, 9, 7]]:
+		b.box(c[0], c[1], c[2], c[3], 134)
+		b.box(c[0], c[1], c[2] - 3, 3, 107)
+	b.box(-272, -60, 532, 3, 134)
+	b.box(-272, -57, 532, 30, DARK)
+	# The spout's own dark throat, for when the water has gone.
+	var t := kit.at("scripted", CX + 360, 700)
+	t.step = 8
+	t.poly([Vector2(-104, 0), Vector2(58, -58), Vector2(58, 24), Vector2(-104, 118)], DARK)
+	t.poly([Vector2(-104, 60), Vector2(58, -18), Vector2(58, 24), Vector2(-104, 118)], 186)
+	# Quality control floats.
+	b.disc(154, -52, 22, 12, 136)
+	b.disc(153, -54, 21, 11, 2)
+	b.disc(140, -70, 10, 10, 136)
+	b.disc(139, -71, 9, 9, 157)
+	b.disc(158, -56, 11, 6, 157)
+	b.box(125, -70, 7, 4, 53)
+	b.box(136, -75, 3, 3, DARK)
 
 
 # --- the solid kettle -------------------------------------------------------
@@ -570,7 +667,7 @@ static func _hall(kit: Kit) -> void:
 static func _hob(kit: Kit) -> void:
 	var b := kit.at("scripted", CX, 948).moved(0, 13)
 	b.box(-320, -74, 640, 150, DARK)
-	b.step = 4
+	b.step = 6
 	for c: int in [-240, -120, 0, 120, 240]:
 		b.arc(c, -4, 54, 56, 0, 26, -1.0, 0.0)
 		b.box(c - 54, -4, 108, 48, 26)
@@ -624,8 +721,8 @@ static func _flame(b: Kit.Brush, x: int, foot: int, h: int, w: int, inks: Array)
 			var u: float = y / tall
 			var half := wide * 0.5 * sqrt(maxf(0.0, 1.0 - u)) * (0.72 + 0.55 * sin(minf(1.0, u * 2.4) * PI * 0.5) * (1.0 - u))
 			var tip := sin(u * 2.6 + x) * u * 3.0
-			if half >= 0.6: b.box(roundi(x - half + tip), foot - y - 6, maxi(2, roundi(half * 2)), 6, inks[ply])
-			y += 6
+			if half >= 0.6: b.box(roundi(x - half + tip), foot - y - 8, maxi(2, roundi(half * 2)), 8, inks[ply])
+			y += 8
 
 
 static func _crew(b: Kit.Brush) -> void:
