@@ -48,7 +48,7 @@ func _stage(data: Dictionary) -> void:
 		if actor.id==3 and not OS.get_environment("BOAT").is_empty(): data.actors[2] = Setup.instance(OS.get_environment("BOAT"),3,Kettle.CREW[2][2])
 		if spots.has(actor.id): actor.spawn = [spots[actor.id].x,spots[actor.id].y]
 	if first>2: data.edits.append([1764,632,100,88,0])
-	if first>7: data.edits.append([4208,600,1200,38,3])
+	if first>7: data.edits.append([3500,Kettle.HIGH_WATER,1920,Kettle.LOW_WATER-Kettle.HIGH_WATER,3])
 
 func shot(label: String) -> void:
 	if DisplayServer.get_name()=="headless" or output.is_empty(): return
