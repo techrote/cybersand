@@ -80,6 +80,7 @@ func _cellar() -> bool:
 func _come_up_short() -> bool:
 	var at: int = ui.route.progress
 	if host.paused and not check(ui.toggle_pause(),"play dry "+str(ui.message)): return false
+	if not await advance("neutral",10): return false
 	key(KEY_W,true)
 	for leg: int in 6:
 		if not await advance("dry run",420): return false
