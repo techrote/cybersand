@@ -28,7 +28,7 @@ func _tour() -> bool:
 	if not await _hold(4.0): return false
 	if not await _pause(): return false
 	var field: Control = ui.fieldwork
-	if not check(field.choose(RAIN) and field.locate(),"frame the plug"): return false
+	if not check(field.show_strip(false) and field.choose(RAIN),"frame the plug"): return false
 	field.duration.select(field.duration.get_item_index(0))
 	for i: int in 4: await process_frame
 	if not check(field.begin(true),"pull the plug "+str(field.status.text)): return false
