@@ -15,6 +15,7 @@ var confirm: ConfirmationDialog
 var pending := 0
 var _source: Array = []
 var _current := 0
+var _was_paused := true
 
 
 func mount(bench: Control) -> void:
@@ -26,6 +27,42 @@ func mount(bench: Control) -> void:
 		"Four drivers, one errand, 8,192 × 1,024 cells of night shift. Replaces this start.", request)
 	wb.actions.register_action("kettle.route", TITLE + " · Show or hide stops",
 		"Eight camera stops and four pilots. The map stays in place.", toggle_route)
+
+
+## Legs here run far past one screen, so a job follows its driver instead of
+## framing start and finish together. False on every other map.
+func frame_driver() -> bool:
+	if not _ours(): return false
+	var id: int = wb.pilot_id()
+	var record: Dictionary = wb.actor(wb.applied, id)
+	if record.is_empty(): return false
+	var at: Variant = wb.goal.accepted_root(id)
+	if not at is Vector2: at = Vector2(record.spawn[0], record.spawn[1])
+	var span := Vector2i(836, 470)
+	wb.camera_navigation.remember_view()
+	wb.set_camera(0)
+	wb._set_view(at - Vector2(span) * 0.5, span)
+	wb.set_camera(1)
+	sync_position(int(at.x))
+	return true
+
+
+func _ours() -> bool:
+	return not wb.applied.is_empty() and Setup.extent_of(wb.applied) == Recipe.EXTENT and wb.applied.has(Setup.ROUTE_EVENTS)
+
+
+## A survey leaves the camera on its subject. Pressing P for the next drive
+## should not leave the driver off screen.
+func _process(_delta: float) -> void:
+	var paused: bool = wb.host.paused
+	var resumed := _was_paused and not paused
+	_was_paused = paused
+	if not resumed or not _ours() or not wb.fieldwork._phase.is_empty(): return
+	var course: Control = wb.route
+	if course.progress >= course._rows.size() or int(course._rows[course.progress].actor) == 0: return
+	if wb.pilot_id() != int(course._rows[course.progress].actor): return
+	var at: Variant = wb.goal.accepted_root(wb.pilot_id())
+	if at is Vector2 and not Rect2(wb.host.camera_origin, Vector2(wb.host.current_view_size)).has_point(at): frame_driver()
 
 
 func _key() -> Array:
@@ -71,7 +108,7 @@ func installed(serial: int, retained: bool) -> void:
 	if not ours:
 		if is_instance_valid(row): row.hide()
 		return
-	if wb.applied.has(Setup.ROUTE_EVENTS) and not wb.test_play.child: wb.route.radio.focus_job.call_deferred()
+	if wb.applied.has(Setup.ROUTE_EVENTS) and not wb.test_play.child: frame_driver.call_deferred()
 	if not fresh: return
 	wb._name.text = "kettle-" + str(int(Time.get_unix_time_from_system()))
 	wb.workspace_layout.apply_preset("Studio")
