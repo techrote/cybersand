@@ -19,7 +19,7 @@ const OPTICAL_VERSION := 3
 const MAGIC := [67, 89, 83, 83, 84, 82, 65, 84] # CYSSTRAT
 const HEADER_SIZE := 52
 const MANIFEST_LIMIT := 8 * 1024 * 1024
-const PAYLOAD_LIMIT := 2048 * 2048 * 2
+const PAYLOAD_LIMIT := 8192 * 1024 * 2
 const FILE_LIMIT := HEADER_SIZE + MANIFEST_LIMIT + PAYLOAD_LIMIT
 const MAX_RECTANGLES := 32768
 const MAX_LAYOUT_WRITES := 16 * 1024 * 1024
@@ -98,10 +98,10 @@ static func validate(document: Variant) -> String:
 	if not document.extent is Array or document.extent.size() != 2:
 		return "Strata requires one explicit rectangular canvas extent."
 	# Check both JSON values before any narrowing conversion to Vector2i.
-	var wide := Setup._integer(document.extent[0], Panorama.EXTENT.x, Panorama.EXTENT.x) \
-		and Setup._integer(document.extent[1], Panorama.EXTENT.y, Panorama.EXTENT.y)
+	var wide := Panorama.EXTENTS.any(func(size: Vector2i) -> bool:
+		return Setup._integer(document.extent[0], size.x, size.x) and Setup._integer(document.extent[1], size.y, size.y))
 	if wide:
-		if not Panorama.enabled(): return "8192 × 512 Strata requires the experimental Windows Panorama launcher."
+		if not Panorama.enabled(): return "8192-wide Strata requires the experimental Windows Panorama launcher."
 	else:
 		for side: Variant in document.extent:
 			if not Setup._integer(side, 512, 2048) or int(side) % 64 != 0:
