@@ -112,22 +112,17 @@ static func slope(p: Kit.Brush, x: int, y: int, steps: int, tread: int, directio
 
 static func _tin_row(kit: Kit) -> void:
 	var p := kit.at("play", 0, 0)
-	p.box(10, 300, 50, 720, BASALT)
 	p.box(60, 700, 1000, 320, BASALT)
 	road(p, 60, 560, 1000)
-	# Undercroft: low vaults on fat piers.
+	for i: int in 6: p.box(56 + i * 180, 574, 30, 126, CONCRETE)
 	for i: int in 6:
-		p.box(60 + i * 180, 574, 26, 126, BRICK)
-		p.box(60 + i * 180, 574, 26, 4, COPPER)
+		p.box(56 + i * 180, 574, 3, 126, 113)
+		p.box(80 + i * 180, 574, 6, 126, IRON)
+	# Cellar hatch. Timber, so it can be cut.
 	p.box(640, 560, 72, 14, 0)
 	p.box(640, 560, 72, 6, PLANKS)
 	p.box(640, 560, 4, 6, HAZARD)
 	p.box(708, 560, 4, 6, HAZARD)
-	# Rooftops: a second street for anything that flies.
-	for r: Array in [[96, 372, 250], [470, 316, 210], [800, 396, 190]]:
-		p.box(r[0], r[1], r[2], 4, STEEL)
-		p.box(r[0], r[1] + 4, r[2], 10, RIBBED)
-		p.box(r[0] + 6, r[1] + 14, r[2] - 12, 4, IRON)
 
 
 static func _the_cut(kit: Kit) -> void:
@@ -174,9 +169,13 @@ static func _rainworks(kit: Kit) -> void:
 	var p := kit.at("play", 0, 0)
 	var c := CISTERN
 	# Legs, tank, glass throat.
-	for x: int in [3436, 3884]:
-		p.box(x, 290, 40, 722, LEAD)
-		p.box(x + 4, 290, 4, 722, STEEL)
+	p.box(3436, 290, 40, 722, LEAD)
+	p.box(3440, 290, 4, 722, STEEL)
+	# The east leg stops in an arch: the flood has to get out underneath it.
+	p.box(3884, 290, 40, 276, LEAD)
+	p.box(3888, 290, 4, 276, STEEL)
+	p.box(3876, 566, 56, 8, COPPER)
+	p.box(3884, 652, 40, 360, LEAD)
 	p.box(c.position.x - 12, c.position.y - 20, 12, c.size.y + 34, COPPER)
 	p.box(c.end.x, c.position.y - 20, 12, c.size.y + 34, COPPER)
 	p.box(c.position.x - 12, c.end.y + 2, c.size.x + 24, 12, COPPER)
@@ -187,8 +186,8 @@ static func _rainworks(kit: Kit) -> void:
 	# Canal head.
 	p.box(CANAL[0] - 24, 560, 24, 100, QUAY)
 	p.box(CANAL[0], BED, CANAL[1] - CANAL[0] + 20, 12, QUAY)
-	p.box(CANAL[0], BED - 12, 700, 12, WATER)
-	p.box(4200, BED - 14, 8, 14, QUAY)
+	# All but dry until the cistern goes: Runner sits on the bed and waits.
+	p.box(CANAL[0], BED - 5, CANAL[1] - CANAL[0], 5, WATER)
 
 
 static func _glass_fen(kit: Kit) -> void:
@@ -200,7 +199,7 @@ static func _glass_fen(kit: Kit) -> void:
 		p.box(x + 28, BED, 4, 12, COPPER)
 		p.box(x, BED + 3, 28, 9, SODIUM)
 	# The weir at the far end.
-	p.box(CANAL[1], 604, 20, 48, QUAY)
+	p.box(CANAL[1], 610, 20, 42, QUAY)
 
 
 static func _cinder_stair(kit: Kit) -> void:
