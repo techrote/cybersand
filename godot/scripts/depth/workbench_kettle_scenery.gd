@@ -20,7 +20,7 @@ const PEACH := 194
 const CREAM := 125
 const GOLD := 2
 const SUN := Vector2(7860, 700)
-const MOON := Vector2(560, 236)
+const MOON := Vector2(590, 356)
 const FAR_FOOT := 668
 
 
