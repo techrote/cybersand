@@ -88,5 +88,6 @@ func focus_job() -> bool:
 	wb.set_camera(0)
 	var width := maxi(690,ceili(maxf(zone.size.x+260,(zone.size.y+160)*2)))
 	wb.wideworld.sync_position(int(zone.get_center().x))
+	wb.districts.sync_position(int(zone.get_center().x))
 	wb._set_view(zone.get_center()-Vector2(width*0.5,width*0.25+36),Vector2i(width,width/2))
 	return true
