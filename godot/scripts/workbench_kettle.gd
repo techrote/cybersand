@@ -9,7 +9,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Kit = preload("res://scripts/depth/strata_map_kit.gd")
 const EXTENT := Vector2i(8192, 1024)
 const DEPTHS := {"scripted":0.16, "effects":0.46, "background":0.90}
-const PARALLAX := 0.5
+const PARALLAX := 0.32
 
 # One vocabulary for the whole city. Brass edges are road, verdigris edges are
 # water, cyan rings are air. A driver can read the route without a sign.
