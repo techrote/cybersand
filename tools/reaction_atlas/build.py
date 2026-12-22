@@ -115,8 +115,8 @@ def save(name, out):
     env = {k: v for k, v in os.environ.items() if not k.startswith('CYBERSAND_')}; prof = t/f'tmp-{name}'
     for k in ('APPDATA', 'LOCALAPPDATA', 'TEMP', 'TMP'): (prof/k).mkdir(parents=True, exist_ok=True); env[k] = str(prof/k)
     root = player()
-    r = subprocess.run([str(root/'Godot_v4.7-stable_win64.exe'), '--headless', '--path', str(root/'godot'), '--script', str(HERE/'save.gd'), '--', str(raw), str(g.w), str(g.h), g.sha, LABEL[name], str(out/'Saves')]
-                       +([str(sv)] if name in GATED else []), env=env, capture_output=True, text=True, encoding='utf8', errors='replace', timeout=120)
+    r = play([str(root/'Godot_v4.7-stable_win64.exe'), '--headless', '--path', str(root/'godot'), '--script', str(HERE/'save.gd'), '--', str(raw), str(g.w), str(g.h), g.sha, LABEL[name], str(out/'Saves')]
+                       +([str(sv)] if name in GATED else []), 120, env=env)
     shutil.rmtree(prof, ignore_errors=True); raw.unlink(); sv.unlink(missing_ok=True)
     line = [l for l in r.stdout.splitlines() if l.startswith('RA SAVE')]
     if r.returncode or not line: raise RuntimeError(r.stdout+r.stderr)

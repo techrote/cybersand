@@ -12,5 +12,7 @@ Set `REACTION_ATLAS_PLAYER` to a private copy of a Workbench player folder first
 | `python build.py MEASURED ATLAS` | saves, launchers, guide data and the index and coverage files |
 | `python verify.py ATLAS OUT [Grid ... or ui]` | plays the built saves in the real Workbench and compares cells |
 
+At most three players run at once across all of these commands (Windows only).
+
 Drawings are in `grid_*.py`, authoring notes in `notes.py`, generated tables in `index/`.
 Baseline source: `e5b4795ceb178714fa6cc25f18474eb4e433c878`.
