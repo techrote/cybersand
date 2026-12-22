@@ -24,6 +24,7 @@ func exercise() -> bool:
 	if not check(made.errors.is_empty(),"recipe "+str(made.errors)): return false
 	var jobs: int = made.setup.route_events.size()
 	var data: Dictionary = made.setup
+	if low and first==0: data.actors[0].spawn = [720,546]
 	if first > 0:
 		data.route_events = data.route_events.slice(first)
 		_stage(data)
@@ -35,20 +36,80 @@ func exercise() -> bool:
 		var begun := physical_tick()
 		if not await job(i,row): return false
 		print("WW22 job ",i," ",row.label," ok in ",physical_tick()-begun," steps at ",Time.get_ticks_msec()/1000," s")
+		if i==0 and low and not await _cellar(): return false
+	if "--fail" in OS.get_cmdline_user_args() and not await _come_up_short(): return false
 	await shot("end")
 	return true
 
+## The detour starts behind the first marker: cut the timber hatch, reverse
+## into the hole and take the haulage tunnel under the magnesium.
+func _cellar() -> bool:
+	if not host.paused and not check(ui.toggle_pause(),"pause at the hatch"): return false
+	if not await until(paused_publication,"hatch pause"): return false
+	ui.set_camera(0)
+	ui._set_view(Vector2(420,440),Vector2i(480,270))
+	if not check(ui.strata.select_layer("play"),"Play target "+str(ui.message)): return false
+	ui.paint_editor.select_tool("Eraser")
+	ui._brush.value = 4
+	for i: int in 4: await process_frame
+	for down: bool in [true,false]:
+		var cell := Vector2(638 if down else 714,563)
+		var content: Rect2 = host.view_content_rect()
+		var point: Vector2 = content.position+(cell+Vector2(0.5,0.5)-host.camera_origin.floor())*content.size/Vector2(host.current_view_size)
+		var event := InputEventMouseButton.new()
+		event.position = host.world_view.get_global_transform_with_canvas()*point
+		event.global_position = event.position
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
+		event.pressed = down
+		root.push_input(event,true)
+		await process_frame
+	if not await until(func() -> bool: return "Brush completed" in str(ui.message),"hatch cut"): return false
+	await shot("hatch")
+	if not check(ui.toggle_pause(),"play after the hatch "+str(ui.message)) or not await advance("settle",10): return false
+	key(KEY_A,true)
+	var fell := await until(func() -> bool: return ui.body_state(1).position.y>640.0,"Scout drops through the hatch")
+	key(KEY_A,false)
+	print("WW22 cellar at ",ui.body_state(1).get("position"))
+	await shot("cellar")
+	return fell and await advance("land",40)
+
+
+## No rain, no lift: the boat must stop at the weir and the course must say so.
+## Restart then puts the first driver back with nothing held.
+func _come_up_short() -> bool:
+	var at: int = ui.route.progress
+	if host.paused and not check(ui.toggle_pause(),"play dry "+str(ui.message)): return false
+	key(KEY_W,true)
+	for leg: int in 6:
+		if not await advance("dry run",420): return false
+		print("WW22 dry ",ui.body_state(ui.pilot_id()).position.round())
+	key(KEY_W,false)
+	var s: Dictionary = ui.body_state(ui.pilot_id())
+	print("WW22 dry run ends ",s.position.round()," r ",snappedf(s.rotation,0.01)," ",ui.route.status())
+	await shot("dry")
+	if not check(ui.route.progress<=at+1 and ui.route.progress<ui.route._rows.size() and s.position.x<Kettle.CANAL[1],"the weir holds a dry boat"): return false
+	if not check(ui.toggle_pause(),"pause after failure") or not await until(paused_publication,"failure paused"): return false
+	if not check(ui.route.retry(),"restart "+str(ui.message)): return false
+	if not await until(func() -> bool: return paused_publication() and native_tick()==0,"fresh start"): return false
+	var pilot := int(ui.route._rows[0].actor)
+	if not check(ui.route.progress==0 and ui.pilot_id()==pilot,"first driver again"): return false
+	var before: Vector2 = ui.body_state(pilot).position
+	if not check(ui.toggle_pause(),"play restarted") or not await advance("hands off",40): return false
+	return check(absf(ui.body_state(pilot).position.x-before.x)<6.0,"nothing is still held after restart")
+
+
 func _stage(data: Dictionary) -> void:
 	var spots := {}
-	if first>1: spots[1] = Vector2(1660,696)
-	if first>4: spots[1] = Vector2(2770,606)
+	if first>1: spots[1] = Vector2(1560,790) if low else Vector2(1660,696)
+	if first>4: spots[1] = Vector2(2770,766) if low else Vector2(2770,606)
 	if first>6: spots[2] = Vector2(3432,112)
 	if first>11: spots[4] = Vector2(6590,820)
 	for actor: Dictionary in data.actors:
 		if actor.id==3 and not OS.get_environment("BOAT").is_empty(): data.actors[2] = Setup.instance(OS.get_environment("BOAT"),3,Kettle.CREW[2][2])
 		if spots.has(actor.id): actor.spawn = [spots[actor.id].x,spots[actor.id].y]
 	if first>2: data.edits.append([1764,632,100,88,0])
-	if first>7: data.edits.append([3500,Kettle.HIGH_WATER,1920,Kettle.LOW_WATER-Kettle.HIGH_WATER,3])
+	if first>7 and "--fail" not in OS.get_cmdline_user_args(): data.edits.append([3500,Kettle.HIGH_WATER,1920,Kettle.LOW_WATER-Kettle.HIGH_WATER,3])
 
 func shot(label: String) -> void:
 	if DisplayServer.get_name()=="headless" or output.is_empty(): return

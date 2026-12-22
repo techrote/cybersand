@@ -116,10 +116,14 @@ static func _tin_row(kit: Kit) -> void:
 	var p := kit.at("play", 0, 0)
 	p.box(60, 700, 1000, 320, BASALT)
 	road(p, 60, 560, 1000)
-	for i: int in 6: p.box(56 + i * 180, 574, 30, 126, CONCRETE)
 	for i: int in 6:
-		p.box(56 + i * 180, 574, 3, 126, 113)
-		p.box(80 + i * 180, 574, 6, 126, IRON)
+		# The last two piers stand on a beam: the cellar runs on to the tunnel.
+		var tall := 126 if i < 4 else 52
+		p.box(56 + i * 180, 574, 30, tall, CONCRETE)
+		p.box(56 + i * 180, 574, 3, tall, 113)
+		p.box(80 + i * 180, 574, 6, tall, IRON)
+	p.box(752, 626, 308, 6, IRON)
+	p.box(752, 626, 308, 2, ROAD)
 	# Cellar hatch. Timber, so it can be cut.
 	p.box(640, 560, 72, 14, 0)
 	p.box(640, 560, 72, 6, PLANKS)
@@ -140,7 +144,8 @@ static func _the_cut(kit: Kit) -> void:
 		if i % 10 == 4: p.box(dig.x, dig.y - 66, 4, 4, AMBER)
 		dig.x += 8
 	road(p, foot.x, 720, 1960 - foot.x)
-	for x: int in [1712, 1790, 1868, 1946]: p.box(x, 734, 6, 128, IRON)
+	# Hangers, not columns: the low road needs its headroom.
+	for x: int in [1712, 1790, 1868, 1946]: p.box(x, 734, 6, 30, IRON)
 	# Recycling day. Solid ingots: a hollow crate leaves its lower half
 	# standing, because the flame climbs away from it.
 	for c: Array in [[1772, 692], [1800, 692], [1828, 692], [1786, 664], [1814, 664]]:
@@ -152,7 +157,7 @@ static func _the_cut(kit: Kit) -> void:
 	road(p, low.x, 780, 720, false)
 	p.box(low.x, 790, 720, 222, BASALT)
 	var high := slope(p, 1960, 720, 50, 10, -1, 0, BASALT) # 2460, 620
-	for i: int in 5: p.box(2000 + i * 96, 730 - i * 19, 8, 60 + i * 2, IRON)
+	for i: int in 5: p.box(2000 + i * 96, 730 - i * 19, 8, 24, IRON)
 	assert(high == Vector2i(2460, 620))
 
 
@@ -160,7 +165,8 @@ static func _crane_court(kit: Kit) -> void:
 	var p := kit.at("play", 0, 0)
 	road(p, 2460, 620, 520)
 	p.box(2880, 616, 80, 4, HAZARD)
-	for x: int in [2500, 2660, 2820, 2960]: p.box(x, 634, 12, 146, IRON)
+	for x: int in [2500, 2660, 2820]: p.box(x, 634, 12, 60, IRON)
+	p.box(2960, 634, 12, 146, IRON)
 	# The gantry itself stands behind the road. See the scenery file.
 	# Shaft wall and landing ledges down the drop.
 	p.box(2880, 780, 100, 232, BASALT)
@@ -277,6 +283,17 @@ static func crew(data: Dictionary) -> void:
 		data.actors.append(Setup.instance(row[1], data.next_id, row[2]))
 		data.next_id += 1
 	data.selected = 1
+	# Room for the loose barrels and a few machines of your own.
+	data["sandbox_capacity"] = Setup.SandboxCapacity.defaults()
+	data.sandbox_capacity.logical_limit = 16
+
+
+## Barrels a district leaves lying about, off the driving line.
+static func loose(data: Dictionary, district: Script) -> void:
+	if not district.has_method("toys"): return
+	for spot: Array in district.toys():
+		data.actors.append(Setup.instance("reference_barrel", data.next_id, Vector2(spot[0], spot[1])))
+		data.next_id += 1
 
 
 static func jobs(data: Dictionary) -> void:
@@ -329,5 +346,6 @@ static func make(policy: PackedInt32Array) -> Dictionary:
 	document = scenery.light(document)
 	kit.finish(data, document)
 	crew(data)
+	for district: Script in scenery.districts(): loose(data, district)
 	jobs(data)
 	return {"setup":data, "document":document, "report":kit.report(), "errors":kit.problems()}

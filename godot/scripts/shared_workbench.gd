@@ -2832,6 +2832,8 @@ func zoom_by(direction: int, local_anchor: Vector2 = Vector2.INF, fine_override:
 	for candidate: Vector2i in ZOOMS:
 		var size := candidate.min(extent)
 		if size not in choices: choices.append(size)
+	# A tall panorama gets one full-height step before the whole map.
+	if extent.x > 4096 and extent.y >= 1024: choices.append(Vector2i(1820,1024))
 	if extent not in choices: choices.append(extent)
 	var current_area: int = host.current_view_size.x * host.current_view_size.y
 	var next_size: Vector2i = host.current_view_size

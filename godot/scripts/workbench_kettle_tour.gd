@@ -115,6 +115,7 @@ func toggle_route() -> bool:
 
 func visit(index: int) -> bool:
 	if index < 0 or index >= Recipe.STOPS.size(): return false
+	_build_bar()
 	var reason: String = wb.camera_navigation.unavailable()
 	if not reason.is_empty():
 		menu.select(_current)

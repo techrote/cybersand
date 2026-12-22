@@ -6,14 +6,14 @@ func exercise() -> bool:
 	var original := identity()
 	if not await until(func() -> bool: return is_instance_valid(ui.playbook) and ui.playbook.visible,"Playbook opens on startup"): return false
 	var book: Window = ui.playbook
-	if not check(book.results.item_count==19,"All 19 maps in the same browser"): return false
+	if not check(book.results.item_count==20,"All 20 maps in the same browser"): return false
 	await capture("maps",book)
 	for id: String in book._maps():
 		if not check(book.select_map(id) and book.selected==id,"Illustration · "+id): return false
 		await process_frame
 	book.search.text = "Flight Wisp"
 	book.search.text_changed.emit(book.search.text)
-	if not check(book.results.item_count>0 and book.results.item_count<19,"Search within the guide"): return false
+	if not check(book.results.item_count>0 and book.results.item_count<20,"Search within the guide"): return false
 	if not check(book.select_map("airmail"),"Flight route"): return false
 	await capture("flight",book)
 	if not check(book.launch() and ui.yard._prompt.visible and identity()==original,"Confirmation owns replacement"): return false
