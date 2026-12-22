@@ -62,15 +62,17 @@ const STOPS := [
 const CREW := [
 	["Scout", "pixeltank_scout", Vector2(230, 546), "A/D drive · S brake"],
 	["Wisp", "pxf_wisp", Vector2(2920, 614), "W lift · A/D lean · F boost"],
-	["Runner", "pixelboat_rescue", Vector2(3960, 622), "W ahead · S astern"],
+	["Runner", "pixelboat_rescue", Vector2(3990, 630), "W ahead · S astern"],
 	["Stoker", "pixeltank_scout", Vector2(5500, 638), "A/D drive · S brake"],
 ]
 
 const CISTERN := Rect2i(3480, 126, 400, 160)
 const PLUG := [3640, 288, 80, 12]
-const BED := 640
+const BED := 668
+const LOW_WATER := 640
+const HIGH_WATER := 612
 const CANAL := [3500, 5420]
-const LAMPS := [4380, 4620, 4860, 5100]
+const FLUME := [5440, 6756]
 
 
 static func furnish(kit: Kit) -> void:
@@ -175,7 +177,7 @@ static func _rainworks(kit: Kit) -> void:
 	p.box(3884, 290, 40, 276, LEAD)
 	p.box(3888, 290, 4, 276, STEEL)
 	p.box(3876, 566, 56, 8, COPPER)
-	p.box(3884, 652, 40, 360, LEAD)
+	p.box(3884, 680, 40, 332, LEAD)
 	p.box(c.position.x - 12, c.position.y - 20, 12, c.size.y + 34, COPPER)
 	p.box(c.end.x, c.position.y - 20, 12, c.size.y + 34, COPPER)
 	p.box(c.position.x - 12, c.end.y + 2, c.size.x + 24, 12, COPPER)
@@ -184,31 +186,26 @@ static func _rainworks(kit: Kit) -> void:
 	for x: int in [PLUG[0] - 10, PLUG[0] + PLUG[2]]: p.box(x, 300, 10, 286, GLASS)
 	road(p, 3376, 118, 92)
 	# Canal head.
-	p.box(CANAL[0] - 24, 560, 24, 100, QUAY)
+	p.box(CANAL[0] - 24, 560, 24, 120, QUAY)
 	p.box(CANAL[0], BED, CANAL[1] - CANAL[0] + 20, 12, QUAY)
-	# All but dry until the cistern goes: Runner sits on the bed and waits.
-	p.box(CANAL[0], BED - 5, CANAL[1] - CANAL[0], 5, WATER)
+	p.box(CANAL[0], LOW_WATER, CANAL[1] - CANAL[0], BED - LOW_WATER, WATER)
 
 
 static func _glass_fen(kit: Kit) -> void:
 	var p := kit.at("play", 0, 0)
-	for x: int in LAMPS:
-		p.box(x, BED, 28, 14, 0)
-		p.box(x - 4, BED + 12, 36, 6, COPPER)
-		p.box(x - 4, BED, 4, 12, COPPER)
-		p.box(x + 28, BED, 4, 12, COPPER)
-		p.box(x, BED + 3, 28, 9, SODIUM)
-	# The weir at the far end.
-	p.box(CANAL[1], 610, 20, 42, QUAY)
+	# The weir at the far end. High water goes over it and into the flume.
+	p.box(CANAL[1], HIGH_WATER, 20, BED + 12 - HIGH_WATER, QUAY)
 
 
 static func _cinder_stair(kit: Kit) -> void:
 	var p := kit.at("play", 0, 0)
 	# Overhead: the rain keeps going without you.
 	for i: int in 15:
-		var y := 612 + int(i * 20.0 / 14.0) / 2 * 2
+		var y := HIGH_WATER + 2 + int(i * 18.0 / 14.0) / 2 * 2
 		p.box(5440 + i * 94, y, 94, 4, QUAY)
 		p.box(5440 + i * 94, y + 4, 94, 2, IRON)
+		# Signal cups. Arriving water lights them, one after another.
+		if i % 3 == 1: p.box(5470 + i * 94, y - 4, 18, 4, SODIUM)
 	road(p, 5440, 652, 160)
 	var a := slope(p, 5600, 652, 35, 8, 1, 1012, SLATE) # 5880, 722
 	road(p, a.x, a.y, 100)
@@ -304,7 +301,7 @@ static func jobs(data: Dictionary) -> void:
 		_go("Crown landing", 2, 0, "pause", [3384, 40, 96, 78], "Set down beside the crown.", "Highest puddle in town."),
 		_job(tasks[1], "Pull the plug. Four hundred cells wide of weather.", "Far below, a boat wakes up."),
 		_go("Ride the rain", 3, 0, "mark", [4540, 500, 80, 150], "Take the boat east. The lamps light themselves.", "Garden applauds."),
-		_go("Land ho", 3, 4, "pilot", [5300, 500, 80, 150], "Stay on the water to the weir.", "Stoker has it. Release W, then hold D."),
+		_go("Land ho", 3, 4, "pilot", [5300, 500, 120, 124], "Wait at the weir. The rain will lift you over the line.", "Stoker has it. Release W, then hold D."),
 		_go("Down the Stair", 4, 0, "mark", [5900, 640, 60, 90], "Follow the pipe overhead. It is your rain.", "Warmer."),
 		_go("The hob", 4, 0, "pause", [6560, 750, 80, 90], "Stop by the big copper wall.", "That is not a wall."),
 		_job(tasks[2], "One lump or two? Two.", "Kettle's on."),

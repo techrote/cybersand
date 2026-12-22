@@ -6,7 +6,7 @@ const Kit = preload("res://scripts/depth/strata_map_kit.gd")
 const Profiles = preload("res://scripts/depth/strata_optical_profiles.gd")
 const Atmosphere = preload("res://scripts/depth/strata_atmosphere_profiles.gd")
 const M = preload("res://scripts/workbench_kettle.gd")
-const DISTRICTS := [preload("res://scripts/depth/workbench_kettle_tin_row.gd")]
+const DISTRICTS := ["tin_row", "cut", "crane_court", "rainworks", "glass_fen", "cinder_stair", "kettle", "dawn_quay"]
 
 const STARS := 101
 const COAL := 27
@@ -26,7 +26,18 @@ const MOON := Vector2(560, 236)
 static func furnish(kit: Kit) -> void:
 	_sky(kit)
 	_skyline(kit)
-	for district: Script in DISTRICTS: district.furnish(kit)
+	for district: Script in districts(): district.furnish(kit)
+
+
+## Each district is its own file. KETTLE_ONLY=cut,kettle draws just those,
+## which keeps previews quick while one of them is being worked on.
+static func districts() -> Array:
+	var only := OS.get_environment("KETTLE_ONLY").split(",", false)
+	var found: Array = []
+	for id: String in DISTRICTS:
+		var path := "res://scripts/depth/workbench_kettle_%s.gd" % id
+		if (only.is_empty() or id in only) and ResourceLoader.exists(path): found.append(load(path))
+	return found
 
 
 static func light(document: Dictionary) -> Dictionary:
@@ -34,7 +45,7 @@ static func light(document: Dictionary) -> Dictionary:
 	document.presentation.fog_strength = 0.0
 	var air := Atmosphere.default_configuration()
 	air.enabled = true
-	for district: Script in DISTRICTS: air.effects.append_array(district.air())
+	for district: Script in districts(): air.effects.append_array(district.air())
 	document.atmosphere = air
 	var optics := Profiles.configuration("cinematic_deep_focus")
 	optics.atmosphere = 0.10
@@ -130,8 +141,9 @@ static func _skyline(kit: Kit) -> void:
 			b.step = 4
 			var w := random.randi_range(70, 170)
 			var h: int = [150, 96, 50][tier] + random.randi_range(0, [170, 120, 60][tier])
+			# Tiers overlap at the foot so no sky shows through below a roofline.
+			b.box(-20, -[60, 40, 26][tier], w + 80, [130, 120, 420][tier], ink)
 			_works(b, random.randi() % 7, w, h, ink, edge, random)
-			b.box(-10, -[60, 40, 26][tier], w + 20, [130, 120, 420][tier], ink)
 			if tier > 0:
 				for i: int in random.randi_range(1, 5):
 					b.box(random.randi_range(4, w - 6), -random.randi_range(8, [0, 60, 34][tier]), 3, 5, GOLD if random.randf() < 0.7 else PEACH)
