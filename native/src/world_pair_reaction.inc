@@ -7,6 +7,9 @@
             const auto [target_x, target_y] = neighbour(start + step);
             const auto target = cursor.visible(target_x, target_y);
             if (!may_pair_react(material, target)) continue;
+            // These solids run only to offer Water; every other partner still acts
+            // from its own side, once.
+            if (kWaterReactiveSolid[static_cast<std::uint8_t>(material)] && target != Material::Water) continue;
             // ENDAMPEN quench belongs before the existing quantity-accounted pair write.
             if ((is_hot(material) && absorption_quenched(target, target_x, target_y)) ||
                 (is_hot(target) && absorption_quenched(material, x, y))) continue;

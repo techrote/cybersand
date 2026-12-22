@@ -78,7 +78,9 @@ case RuleKernel::LivingPlant: {
         return state == MaterialState::Solid || state == MaterialState::Powder;
     };
     // Only these three bounded candidates are attempted; no global path search.
+    // The creeper alone has a fourth: one step down the edge it is standing on.
     std::array<std::pair<int, int>, 3> candidates{{{0, -1}, {heading, -1}, {-heading, -1}}};
+    const bool creeping = material == Material::ShoreCreeper && !(phase % 8U == 6U && budget > 2U);
     bool resource_ready = true;
     bool lateral_accent = false;
     bool fruit_body = false;
@@ -139,10 +141,15 @@ case RuleKernel::LivingPlant: {
             return false;
     }
 
-    if (resource_ready) for (const auto& [dx, dy] : candidates) {
+    if (resource_ready) for (std::size_t option = 0; option < (creeping ? 4U : 3U); ++option) {
+        // Down comes after ahead and up, but before turning back.
+        const bool down = creeping && option == 2U;
+        const auto [dx, dy] = down ? std::pair{heading, 1} : candidates[std::min<std::size_t>(option, 2U)];
         const auto target_x = x + dx, target_y = y + dy;
         if (cursor.visible(target_x, target_y) != Material::Empty) continue;
-        if (material == Material::ShoreCreeper && !lateral_accent) {
+        if (down) {
+            if (cursor.visible(target_x, y) != Material::Empty || !is_support(cursor.visible(x, y + 1))) continue;
+        } else if (creeping) {
             if (!is_support(cursor.visible(target_x, y + 1))) continue;
             // A liquid obstacle is not a stair. Reverse along the substrate
             // instead of leaving the shoreline for an unsupported upper tip.

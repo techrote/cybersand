@@ -494,6 +494,21 @@ void water_reactive_solids_start_their_own_chemistry() {
         rusted_at[workers == 1U ? 0 : 1] = t;
     }
     require(rusted_at[0] == rusted_at[1], "corrosion depends on worker count");
+    // Only Water is offered from the solid side. Brine still acts once, from its own
+    // side: the same pair must take the same tick with Wave on or off.
+    int brine_at[2] = {0, 0};
+    for (const bool wave : {true, false}) {
+        auto options = config(1U);
+        if (!wave) options.wave_flow.enabled = false;
+        World world(options);
+        rect(world, 0, 0, 8, 8, Material::Wall);
+        world.set(3, 4, Material::Brine);
+        world.set(4, 4, Material::BareIron);
+        int t = 0;
+        while (t < 6000 && world.stored_material(4, 4) == Material::BareIron) { (void)world.tick(); ++t; }
+        brine_at[wave ? 0 : 1] = t;
+    }
+    require(brine_at[0] == brine_at[1] && brine_at[0] < 6000, "a solid double-processed a partner that acts itself");
 }
 
 // Spreading changes how many cells hold Water; the native quantity ledger must

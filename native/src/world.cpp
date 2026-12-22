@@ -120,7 +120,7 @@ constexpr std::uint16_t kMeltLayerLag = 10;
 
 // Solids without a kernel of their own whose only partner rule needs Water. When a
 // bulk solver moves Water, no Water cell runs contact chemistry, so these solids
-// offer the same authored pair rule from their side. Never both sides at once.
+// offer that one authored rule from their side. Never both sides at once.
 constexpr auto kWaterReactiveSolid = [] {
     std::array<bool, 256> result{};
     for (const auto& rule : cybersand::InteractionRules::pair_rules())
@@ -198,6 +198,19 @@ inline constexpr std::array<RelativeCell, 8> kMooreNeighbours{{
     return material == Material::Fire || material == Material::Lava ||
            material == Material::Spark || material == Material::MoltenGlass;
 }
+
+// What a flame lingers on: fuel, and solids whose authored Fire rule yields more fire,
+// Lava or fuel. Clay, gypsum, sandbags, snow and Water never hold a flame in place.
+constexpr auto kFeedsFlame = [] {
+    std::array<bool, 256> result{};
+    for (std::size_t id = 0; id < result.size(); ++id)
+        result[id] = is_combustible(static_cast<cybersand::Material>(id));
+    for (const auto& rule : cybersand::InteractionRules::pair_rules())
+        if (rule.first == cybersand::Material::Fire &&
+            (is_hot(rule.second_product) || is_combustible(rule.second_product)))
+            result[static_cast<std::size_t>(rule.second)] = true;
+    return result;
+}();
 
 struct CopyLayout {
     std::size_t row_bytes = 0;
@@ -4468,6 +4481,8 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
         if (has_pair_reactions && !pair_pending) {
             // A failed probability roll must retain its next opportunity too.
             pair_pending = may_pair_react(material, target) &&
+                           (target == Material::Water ||
+                            !kWaterReactiveSolid[static_cast<std::uint8_t>(material)]) &&
                            MaterialRules::pair_reaction(material, target, 0U).has_value();
         }
         if (is_molten_glass) {

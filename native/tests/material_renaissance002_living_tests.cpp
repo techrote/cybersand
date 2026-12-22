@@ -228,7 +228,7 @@ void paid_signal_chain() {
     require(cells(w, Material::NanoFeed) == 0U && stored_sum(w, Material::NutrientVein) == 53U,
             "composite feed cost/residual reservoir changed");
     capture(w, "paid-memory-construction-640");
-    std::cout << "LIVINGLAB_COMPOSITION scars=128 initial_tip_budget=96 residual_resource=29 potential="
+    std::cout << "LIVINGLAB_COMPOSITION scars=128 initial_tip_budget=96 residual_resource=53 potential="
               << potential(w) << '\n';
 }
 void resource_transport_and_growth() {
@@ -249,7 +249,8 @@ void resource_transport_and_growth() {
     require(cells(w, Material::NanoFeed) == 0U, "input pellet was not actually consumed");
     require(cells(w, Material::LumenCoral) >= 24U,
             "remote paid nutrient did not restart macroscopic growth");
-    require(potential(w) < initial - 24U, "transport dissipation was absent");
+    // About one unit in four hops: a 40 cell run still loses energy, never gains it.
+    require(potential(w) < initial - 4U, "transport dissipation was absent");
     capture(w, "nutrient-vein-420");
     std::cout << "LIVINGLAB_VEIN initial_potential=" << initial << " final_potential="
               << potential(w) << " coral=" << cells(w, Material::LumenCoral) << '\n';
@@ -259,7 +260,7 @@ void resource_transport_and_growth() {
     rect(loop, 64, 64, 1, 12, Material::NutrientVein);
     rect(loop, 75, 64, 1, 12, Material::NutrientVein);
     require(loop.set_cell_state(64, 64, Material::NutrientVein, 80, 128), "loop packet");
-    ticks(loop, 512);
+    ticks(loop, 2560);          // one unit in about four hops, four ticks a hop
     require(stored_sum(loop, Material::NutrientVein) == 0U,
             "closed resource loop retained an immortal packet");
     require(ticks(loop, 64).visited_cells == 0U, "exhausted loop did not sleep");

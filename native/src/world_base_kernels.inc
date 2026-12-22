@@ -79,7 +79,10 @@
                 !object_shard_mutations_->external_fire_claimed(x, y, tick_index_))) {
                 const auto sample_index = deterministic_random(x, y, 10U);
                 const auto [sample_x, sample_y] = neighbour(sample_index);
-                changed = offer_fire(sample_x, sample_y, 240) || changed;
+                // Dust, Seed and Gunpowder flash by their own contact law; the ambient
+                // sample keeps its old, slower lane for them.
+                if (is_combustible(cursor.visible(sample_x, sample_y)) || slow_interaction_due(10U))
+                    changed = offer_fire(sample_x, sample_y, 240) || changed;
             }
 
             const auto step = material_lifecycle::fire_lifetime(state_a(x, y));
@@ -94,8 +97,8 @@
             // before its next contact opportunity.
             if (deterministic_random(x, y, 16U) % 3U != 0U &&
                 find_neighbour([this](Material candidate, auto nx, auto ny) {
-                    return (is_combustible(candidate) && state_b(nx, ny) == 0U) ||
-                           may_pair_react(Material::Fire, candidate);
+                    return kFeedsFlame[static_cast<std::uint8_t>(candidate)] &&
+                           (!is_combustible(candidate) || state_b(nx, ny) == 0U);
                 })) return changed;
             const auto drift = kMooreNeighbours[static_cast<std::size_t>(
                 deterministic_random(x, y, 11U) % kMooreNeighbours.size())];
@@ -227,17 +230,26 @@
                 }
             }
             if ((charge & 3U) == 0U) {
-                const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 123U));
-                const auto load = cursor.visible(target_x, target_y);
-                if (load == Material::Water) {
+                const auto first = deterministic_random(x, y, 123U);
+                const auto [target_x, target_y] = neighbour(first);
+                if (cursor.visible(target_x, target_y) == Material::Water) {
                     changed = write_kernel_cell(target_x, target_y, Material::Steam, 90, 0,
                                          effects) ||
                               changed;
-                } else if (load == Material::Gunpowder || load == Material::Dust ||
-                           load == Material::FuelGas || load == Material::FlammableVapour) {
-                    changed = write_kernel_cell(target_x, target_y, Material::Fire, 64, 0, effects) || changed;
-                } else if (load == Material::Oil) {
-                    changed = ignite(target_x, target_y, 64) || changed;
+                }
+                // Boiling depends on how much Water the wire touches. A volatile load
+                // always goes off: distance is the only thing an author has to judge.
+                for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
+                    const auto [load_x, load_y] = neighbour(first + step);
+                    const auto load = cursor.visible(load_x, load_y);
+                    if (load == Material::Oil) {
+                        if (!ignite(load_x, load_y, 64)) continue;
+                    } else if (load == Material::Gunpowder || load == Material::Dust ||
+                               load == Material::FuelGas || load == Material::FlammableVapour) {
+                        (void)write_kernel_cell(load_x, load_y, Material::Fire, 64, 0, effects);
+                    } else continue;
+                    changed = true;
+                    break;
                 }
             }
             changed = write_kernel_cell(x, y, Material::Metal, 0,

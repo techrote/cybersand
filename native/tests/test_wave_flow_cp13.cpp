@@ -448,21 +448,43 @@ void other_materials_still_interact() {
     check_well_formed(world, n, n, "sand");
 }
 
-void documented_water_owned_chemistry_is_disabled() {
-    // BareIron's contact rule is owned by the Water per-cell kernel. Wave's
-    // experimental limitation is explicit: it must not intermittently run that
-    // kernel (and therefore depend on activity scheduling or worker count).
+void water_reactive_solids_start_their_own_chemistry() {
+    // Wave never runs the per-cell Water kernel, so a solid offers its authored Water
+    // rule itself from the ordinary scheduler. The tick must not depend on worker
+    // count, the Water keeps the mass it holds, and dry solids stay inert.
+    int rusted_at[2] = {0, 0};
     for (const auto workers : {1U, 4U}) {
         World world(config(workers));
         rect(world, 0, 0, 8, 8, Material::Wall);
         world.set(3, 4, Material::Water);
         world.set(4, 4, Material::BareIron);
-        for (int t = 0; t < 300; ++t) (void)world.tick();
-        require(world.stored_material(4, 4) == Material::BareIron,
-                "Wave unexpectedly executed unsupported Water-owned corrosion");
-        require(world.water_quantity({0, 0, 8, 8}) == 255U,
-                "disabled Water-owned chemistry consumed Water");
+        rect(world, 16, 0, 8, 8, Material::Wall);
+        world.set(20, 4, Material::BareIron);
+        const auto mass = world.stored_state_a(3, 4);
+        int t = 0;
+        while (t < 6000 && world.stored_material(4, 4) == Material::BareIron) { (void)world.tick(); ++t; }
+        require(world.stored_material(4, 4) == Material::RustedSteel, "Wave Water did not rust BareIron");
+        require(world.stored_material(3, 4) == Material::Water && world.stored_state_a(3, 4) == mass,
+                "corrosion changed the Water it touched");
+        require(world.stored_material(20, 4) == Material::BareIron, "dry BareIron corroded");
+        rusted_at[workers == 1U ? 0 : 1] = t;
     }
+    require(rusted_at[0] == rusted_at[1], "corrosion depends on worker count");
+    // Only Water is offered from the solid side. Brine still acts once, from its own
+    // side: the same pair must take the same tick with Wave on or off.
+    int brine_at[2] = {0, 0};
+    for (const bool wave : {true, false}) {
+        auto options = config(1U);
+        if (!wave) options.wave_flow.enabled = false;
+        World world(options);
+        rect(world, 0, 0, 8, 8, Material::Wall);
+        world.set(3, 4, Material::Brine);
+        world.set(4, 4, Material::BareIron);
+        int t = 0;
+        while (t < 6000 && world.stored_material(4, 4) == Material::BareIron) { (void)world.tick(); ++t; }
+        brine_at[wave ? 0 : 1] = t;
+    }
+    require(brine_at[0] == brine_at[1] && brine_at[0] < 6000, "a solid double-processed a partner that acts itself");
 }
 
 // Spreading changes how many cells hold Water; the native quantity ledger must
@@ -1549,7 +1571,7 @@ int main(int argc, char** argv) {
         {"sealed passage equalises", sealed_passage_equalises},
         {"bodies block water and receive contacts", bodies_block_water_and_receive_contacts},
         {"other materials still interact", other_materials_still_interact},
-        {"documented Water-owned chemistry is disabled", documented_water_owned_chemistry_is_disabled},
+        {"water-reactive solids start their own chemistry", water_reactive_solids_start_their_own_chemistry},
         {"ledger population follows spreading", ledger_population_follows_spreading},
         {"chunk capacity is an explicit outcome", chunk_capacity_is_an_explicit_outcome},
         {"tiny drops cross sleep and chunk boundaries", tiny_drops_cross_sleep_and_chunk_boundaries},
