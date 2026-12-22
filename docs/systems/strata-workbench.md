@@ -94,6 +94,17 @@ atmospheric regions and named level saves work in that envelope.
 The 2048-stride Import, Compose and Harvest previews refuse the wide
 shape. No file opts its reader in. Reopen with the same option.
 
+**Tall Panorama, 22 December 2026.** The same option also admits exactly
+8192 × 1024. Each rear plane keeps the ordinary 32,768 rectangles and
+16,777,216 written cells, overdraw included, so sky hidden behind a
+skyline is not free. `strata_map_kit.gd` places art where the player sees
+it for a plane's depth, counts both limits and refuses to finish over them.
+
+Rear planes follow the foreground's own drawn camera and pixel phase.
+They used to round separately, which showed as two-pixel jumps on a steady
+pan and frozen frames on a slow one. `test_workbench_strata_motion.gd`
+records every layer's landed position on one fixed path.
+
 The existing play drawable and actor overlays stay in the existing host. While
 enabled, a private material derives its program from the accepted palette shader:
 its copied LUT makes Empty transparent, and a validated final-fragment opacity
