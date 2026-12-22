@@ -225,7 +225,7 @@ void paid_signal_chain() {
             "paid reservoir did not extend construction beyond its initial96 budget");
     require(w.stored_material(168, 179) == Material::EdgeWeaver &&
             w.stored_state_a(168, 179) == 0U, "composite tip exceeded the paid extension");
-    require(cells(w, Material::NanoFeed) == 0U && stored_sum(w, Material::NutrientVein) == 29U,
+    require(cells(w, Material::NanoFeed) == 0U && stored_sum(w, Material::NutrientVein) == 53U,
             "composite feed cost/residual reservoir changed");
     capture(w, "paid-memory-construction-640");
     std::cout << "LIVINGLAB_COMPOSITION scars=128 initial_tip_budget=96 residual_resource=29 potential="

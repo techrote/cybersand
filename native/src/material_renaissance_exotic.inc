@@ -93,6 +93,25 @@ case RuleKernel::RenaissanceExotic: {
             if (!contact_chemistry_due) return wait_for_contact();
             return write_kernel_cell(x, y, Material::Ash, 0, 0, effects);
         }
+        if (state_a(x, y) != 0U) {
+            // A filled pore hands its oil to a dry one further from the spill: down
+            // first, then sideways. With none left to fill it sets as Resin.
+            constexpr std::array<RelativeCell, 5> inward{{{0, 1}, {-1, 1}, {1, 1}, {-1, 0}, {1, 0}}};
+            if (!contact_chemistry_due) return wait_for_contact();
+            const auto first = deterministic_random(x, y, 853U) & 1U;
+            bool passing = false;
+            for (std::size_t step = 0; step < inward.size(); ++step) {
+                const auto offset = inward[step == 0U ? 0U : ((step - 1U) ^ first) + 1U];
+                if (cursor.visible(x + offset.x, y + offset.y) != material) continue;
+                passing = true;             // a full pore ahead may still move on
+                if (state_a(x + offset.x, y + offset.y) != 0U) continue;
+                if (!write_kernel_cell(x + offset.x, y + offset.y, material, 1U, 0, effects)) return false;
+                return write_kernel_cell(x, y, material, 0, 0, effects);
+            }
+            const auto stalled = static_cast<std::uint8_t>(state_b(x, y) + 1U);
+            if (passing && stalled < 24U) return write_kernel_cell(x, y, material, 1U, stalled, effects);
+            return write_kernel_cell(x, y, Material::Resin, 32, 0, effects);
+        }
         const auto oil = find_neighbour([](Material candidate, auto, auto) {
             return candidate == Material::Oil || candidate == Material::FlammableVapour;
         });
@@ -101,7 +120,7 @@ case RuleKernel::RenaissanceExotic: {
         // A single pore cell sorbs one oil/vapour cell, then becomes Resin.
         // It never stores or deletes hidden Water quantity.
         bool changed = write_kernel_cell(oil->first, oil->second, Material::Empty, 0, 0, effects);
-        return write_kernel_cell(x, y, Material::Resin, 32, 0, effects) || changed;
+        return write_kernel_cell(x, y, material, 1U, 0, effects) || changed;
     }
 
     if (material == Material::ConductiveGranules) {
@@ -204,6 +223,58 @@ case RuleKernel::RenaissanceExotic: {
             }
             return write_kernel_cell(x, y, Material::Ash, 0, 0, effects);
         }
+        if (material == Material::RepairGel) {
+            constexpr unsigned reach = 5U;
+            // state_a holds two distances to the nearest hard edge through gel (left and
+            // right nibble; 0 = none within reach), one byte so native state still saves.
+            // state_b is one swallowed feed and the hops it may still make: an unused
+            // meal is spent, never carried for ever.
+            if (inhibited()) return flow_as_yielding_liquid(311U) || changed;
+            const auto span = [&](std::int64_t nx, std::int64_t ny, unsigned shift) -> unsigned {
+                const auto candidate = cursor.visible(nx, ny);
+                if (anchor(candidate)) return 1U;
+                if (candidate != material) return 0U;
+                const auto far = (state_a(nx, ny) >> shift) & 15U;
+                return far != 0U && far < reach ? far + 1U : 0U;
+            };
+            const auto left = span(x - 1, y, 0U), right = span(x + 1, y, 4U);
+            const auto spans = static_cast<std::uint16_t>(left | right << 4U);
+            const bool across = left != 0U && right != 0U && left + right <= reach + 1U;
+            const bool pinched = (left == 1U && right == 1U) ||
+                (anchor(cursor.visible(x, y - 1)) && anchor(cursor.visible(x, y + 1)));
+            auto meal = state_b(x, y);
+            if (meal == 0U) {
+                const auto feed = feed_neighbour();
+                if (feed && contact_chemistry_due) {
+                    // The scar is made of the feed: leaving waste here would wall the
+                    // gel off from the rest of its supply.
+                    changed = write_kernel_cell(feed->first, feed->second,
+                                                Material::Empty, 0, 0, effects) || changed;
+                    if (pinched) return write_kernel_cell(x, y, Material::ScarTissue, 0, 0, effects) || changed;
+                    meal = 240U;
+                } else if (feed) keep_cell_active(x, y, effects);
+            } else if (contact_chemistry_due) {
+                // A row that has started to close is finished first, so feed makes one
+                // seal instead of speckling the whole crack.
+                const bool bud = cursor.visible(x - 1, y) == Material::ScarTissue ||
+                                 cursor.visible(x + 1, y) == Material::ScarTissue;
+                if (pinched || (across && (bud || ((left == 1U || right == 1U) &&
+                                                   deterministic_random(x, y, 856U) < 1U))))
+                    return write_kernel_cell(x, y, Material::ScarTissue, 0, 0, effects) || changed;
+                --meal;
+                const auto start = deterministic_random(x, y, 854U);
+                for (std::size_t step = 0; meal != 0U && step < kMooreNeighbours.size(); ++step) {
+                    const auto [nx, ny] = neighbour(start + step);
+                    if (cursor.visible(nx, ny) != material || state_b(nx, ny) != 0U) continue;
+                    changed = write_kernel_cell(nx, ny, material, state_a(nx, ny), meal, effects) || changed;
+                    meal = 0U;
+                    break;
+                }
+            } else keep_cell_active(x, y, effects);
+            if (spans != state_a(x, y) || meal != state_b(x, y))
+                changed = write_kernel_cell(x, y, material, spans, meal, effects) || changed;
+            return flow_as_yielding_liquid(311U) || changed;
+        }
         if (!inhibited()) {
             const auto feed = feed_neighbour();
             if (feed) {
@@ -279,7 +350,8 @@ case RuleKernel::RenaissanceExotic: {
         auto energy = state_a(x, y);
         if (energy == 0U) return write_kernel_cell(x, y, Material::NanoWaste, 0, 0, effects);
         const bool stop = inhibited();
-        const auto age = static_cast<std::uint8_t>((state_b(x, y) + 1U) % 2U);
+        const auto age = static_cast<std::uint8_t>((state_b(x, y) + 1U) %
+            static_cast<unsigned>(stop ? 2 : 6));
         if (age == 0U) {
             const std::uint16_t cost = stop ? 4U : 1U;
             if (energy <= cost)
@@ -295,18 +367,22 @@ case RuleKernel::RenaissanceExotic: {
             if (!contact_chemistry_due) return changed;
             return write_kernel_cell(x, y, Material::Ash, 0, 0, effects);
         }
-        if (!stop && contact_chemistry_due && energy >= 4U) {
+        if (!stop && energy >= 2U) {
             const auto target = find_neighbour([](Material candidate, auto, auto) {
                 return candidate == Material::Plant || candidate == Material::Fungus ||
                     candidate == Material::Seed || is_timber(candidate) ||
                     candidate == Material::Resin || candidate == Material::CuredResin ||
                     candidate == Material::NanoFeed;
             });
+            // Goo holds on to what it is eating instead of running off it.
+            if (target && !contact_chemistry_due) return changed;
             if (target) {
-                const auto child = static_cast<std::uint16_t>((energy - 1U) / 2U);
+                // Every bite costs one unit and shares the rest: reach is finite.
+                const auto pool = static_cast<std::uint16_t>(energy - 1U);
+                const auto child = static_cast<std::uint16_t>(pool / 2U);
                 changed = write_kernel_cell(target->first, target->second,
                     material, child, 0, effects) || changed;
-                return write_kernel_cell(x, y, material, static_cast<std::uint16_t>(energy - 1U - child), 0, effects) || changed;
+                return write_kernel_cell(x, y, material, static_cast<std::uint16_t>(pool - child), 0, effects) || changed;
             }
         }
         return flow_as_yielding_liquid(312U) || changed;
