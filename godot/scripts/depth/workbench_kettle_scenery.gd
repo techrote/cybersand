@@ -21,6 +21,7 @@ const CREAM := 125
 const GOLD := 2
 const SUN := Vector2(7860, 700)
 const MOON := Vector2(560, 236)
+const FAR_FOOT := 668
 
 
 static func furnish(kit: Kit) -> void:
@@ -61,7 +62,9 @@ static func _sky(kit: Kit) -> void:
 	var sun := kit.seen("background", SUN)
 	var rings := [[4300, 1060, 26], [3350, 900, SLATE], [2620, 760, BLUE], [1960, 640, PURPLE],
 		[1420, 520, PLUM], [980, 400, CORAL], [640, 280, PEACH], [380, 180, CREAM]]
-	for y: int in range(0, 1024, 4):
+	# The far tier of the skyline is solid from here down.
+	var covered := int(kit.seen("background", Vector2(0, FAR_FOOT - 52)).y)
+	for y: int in range(0, covered, 4):
 		var row := y / 4
 		# Ordered rows step the zenith into blue and blue into horizon teal.
 		var order: float = [0.1, 0.6, 0.35, 0.85][row % 4]
@@ -128,26 +131,33 @@ static func cloud(b: Kit.Brush, wide: int, body: int, lit: int, belly: int, seed
 static func _skyline(kit: Kit) -> void:
 	var random := RandomNumberGenerator.new()
 	random.seed = 1204
+	# Wide enough for the ends of the map, where the camera sees past x 0 and 8192.
 	for tier: int in 3:
-		var foot: int = [668, 700, 744][tier]
-		var x := -200.0
-		while x < 8400.0:
-			var t := clampf(x / 8192.0, 0.0, 1.0)
-			var ink: int = [[BLUE, BLUE, BLUE, PURPLE, 19, 182], [SLATE, SLATE, SLATE, SLATE, 148, 148],
-				[50, 50, 50, SLATE, 26, 85]][tier][int(t * 5.99)]
-			var edge: int = [[145, 145, PURPLE, PLUM, PLUM, PEACH], [BLUE, BLUE, BLUE, PURPLE, 182, PEACH],
-				[SLATE, SLATE, BLUE, BLUE, 148, 182]][tier][int(t * 5.99)]
-			var b := kit.at("background", x, foot)
-			b.step = 4
-			var w := random.randi_range(70, 170)
-			var h: int = [150, 96, 50][tier] + random.randi_range(0, [170, 120, 60][tier])
-			# Tiers overlap at the foot so no sky shows through below a roofline.
-			b.box(-20, -[60, 40, 26][tier], w + 80, [130, 120, 420][tier], ink)
-			_works(b, random.randi() % 7, w, h, ink, edge, random)
-			if tier > 0:
-				for i: int in random.randi_range(1, 5):
-					b.box(random.randi_range(4, w - 6), -random.randi_range(8, [0, 60, 34][tier]), 3, 5, GOLD if random.randf() < 0.7 else PEACH)
-			x += (w + random.randi_range(-10, 50)) / kit.factor("background")
+		_tier(kit, tier, -200.0, 8900.0, random)
+	random.seed = 77
+	for tier: int in 3: _tier(kit, tier, -760.0, -260.0, random)
+
+
+static func _tier(kit: Kit, tier: int, from: float, to: float, random: RandomNumberGenerator) -> void:
+	var foot: int = [FAR_FOOT, 700, 744][tier]
+	var x := from
+	while x < to:
+		var t := clampf(x / 8192.0, 0.0, 1.0)
+		var ink: int = [[BLUE, BLUE, BLUE, PURPLE, 19, 182], [SLATE, SLATE, SLATE, SLATE, 148, 148],
+			[50, 50, 50, SLATE, 26, 85]][tier][int(t * 5.99)]
+		var edge: int = [[145, 145, PURPLE, PLUM, PLUM, PEACH], [BLUE, BLUE, BLUE, PURPLE, 182, PEACH],
+			[SLATE, SLATE, BLUE, BLUE, 148, 182]][tier][int(t * 5.99)]
+		var b := kit.at("background", x, foot)
+		b.step = 4
+		var w := random.randi_range(70, 170)
+		var h: int = [150, 96, 50][tier] + random.randi_range(0, [170, 120, 60][tier])
+		# Tiers overlap at the foot so no sky shows through below a roofline.
+		b.box(-20, -[60, 40, 26][tier], w + 80, [130, 120, 420][tier], ink)
+		_works(b, random.randi() % 7, w, h, ink, edge, random)
+		if tier > 0:
+			for i: int in random.randi_range(1, 5):
+				b.box(random.randi_range(4, w - 6), -random.randi_range(8, [0, 60, 34][tier]), 3, 5, GOLD if random.randf() < 0.7 else PEACH)
+		x += (w + random.randi_range(-10, 50)) / kit.factor("background")
 
 
 static func _works(b: Kit.Brush, kind: int, w: int, h: int, ink: int, edge: int, random: RandomNumberGenerator) -> void:
