@@ -6,7 +6,7 @@ from atlas import *
 LABEL = {'Contact-Wet': 'Atlas-1A-Contact-Wet', 'Contact-Hot': 'Atlas-1B-Contact-Hot', 'States': 'Atlas-1C-Heat-Time-State', 'Life': 'Atlas-2A-Small-Life',
          'Flora': 'Atlas-2B-Megaflora', 'Smart': 'Atlas-3-Smart-Matter', 'Mechanisms': 'Atlas-4-Mechanisms', 'Showcases': 'Atlas-5-Showcases'}
 GATED = ('Mechanisms', 'Showcases')
-SURVEY = {'X1': ((0, 20, 3, 3), 'spark', -5), 'X7': ((76, 97, 4, 4), 'conductive-granules', 8), 'X8': ((0, 0, 232, 144), 'neon-cyan', 40)}   # latching and pulsing change no cell count
+SURVEY = {'X1': ((14, 60, 200, 42), 'memory-mesh', 1), 'X3': ((4, 44, 40, 44), 'water', 1000), 'X6': ((50, 6, 132, 60), 'quartz-crystal', 500), 'X7': ((76, 97, 4, 4), 'conductive-granules', 8), 'X8': ((0, 0, 232, 55), 'neon-cyan', 5)}   # latching and pulsing change no cell count
 def amounts(c): return ', '.join(f'{tag(m)} x {n}' for m, n in c.items() if m != 'wall') or 'empty'
 def changes(p):
     keys = [m for m in {**p['start'], **p['end']} if p['start'].get(m, 0) != p['end'].get(m, 0) and m != 'wall']
@@ -38,7 +38,7 @@ def survey(i):
     if e in SURVEY: (rx, ry, rw, rh), rm, change = SURVEY[e]
     else:
         q = [s for s in i['p'].stages if not s[2].endswith('*') and s[2] != 'empty'][-1]; (rx, ry, rw, rh), rm, change = q[1], q[2], q[3]
-    return dict(label=f"{i['pocket']} {i['p'].caption}"[:48], hint=f"Paints {m} into the amber gate, then runs. Watch the stages listed in the atlas guide."[:160], region=[i['x']+rx, i['y']+ry, rw, rh],
+    return dict(label=f"{i['pocket']} {i['p'].caption}"[:48], hint=(f"Paints {m} into the amber gate, then runs. "+("The letters light up; the cell count stays the same." if e == "X1" else "Watch the stages listed in the atlas guide."))[:160], region=[i['x']+rx, i['y']+ry, rw, rh],
                 material=ID[rm], change=change, gate=[i['x']+x, i['y']+y, w, h], ink=ID[m])
 CMD = r'''@echo off
 setlocal DisableDelayedExpansion
