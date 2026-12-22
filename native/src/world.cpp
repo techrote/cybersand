@@ -112,6 +112,24 @@ constexpr auto kMaterialKernels = [] {
     return ((kPairPartners[s][t >> 6U] >> (t & 63U)) & 1U) != 0U;
 }
 
+// A Spark's charge in Metal, and how far a heat source keeps Molten Glass liquid
+// and how much later each deeper layer sets (REACTION-QUALITY-22).
+constexpr std::uint8_t kSparkCharge = 96;
+constexpr std::uint8_t kMeltHeatReach = 22;
+constexpr std::uint16_t kMeltLayerLag = 10;
+
+// Solids without a kernel of their own whose only partner rule needs Water. When a
+// bulk solver moves Water, no Water cell runs contact chemistry, so these solids
+// offer the same authored pair rule from their side. Never both sides at once.
+constexpr auto kWaterReactiveSolid = [] {
+    std::array<bool, 256> result{};
+    for (const auto& rule : cybersand::InteractionRules::pair_rules())
+        if (rule.first == cybersand::Material::Water &&
+            cybersand::material_definition(rule.second).kernel == RuleKernel::None)
+            result[static_cast<std::size_t>(rule.second)] = true;
+    return result;
+}();
+
 [[nodiscard]] constexpr std::uint64_t mix64(std::uint64_t value) noexcept {
     value ^= value >> 30U;
     value *= 0xbf58476d1ce4e5b9ULL;
@@ -2191,6 +2209,8 @@ bool World::rule_is_active(Material material, std::uint16_t state_a_value,
     // Behaviour-profiled materials always run their primitives.
     if (behaviour_profile_count_ != 0U &&
         behaviour_slots_[static_cast<std::size_t>(material) & 0xFFU] != kNoBehaviour) return true;
+    if ((wave_ != nullptr || pressure_bulk_ != nullptr) &&
+        kWaterReactiveSolid[static_cast<std::uint8_t>(material)]) return true;
     const auto& definition = MaterialRules::descriptor(material);
     if (!definition.current_rule_available) return false;
     const auto kernel = definition.kernel;
@@ -4440,7 +4460,7 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
     bool pair_pending = false;
     bool melt_pending = false;
     bool freeze_pending = false;
-    bool molten_heat = false;
+    std::uint8_t heat = 0;
     bool acid_pending = false;
     for (const auto offset : kMooreNeighbours) {
         // The visible neighbour is the contact authority, including body masks.
@@ -4453,8 +4473,11 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
         if (is_molten_glass) {
             // Match the existing MoltenGlass law exactly: Spark and stored
             // temperature are not heat sources for this countdown.
-            molten_heat = molten_heat || target == Material::Fire ||
-                          target == Material::Lava || target == Material::MoltenGlass;
+            if (target == Material::Fire || target == Material::Lava)
+                heat = kMeltHeatReach;
+            else if (target == Material::MoltenGlass)
+                heat = std::max<std::uint8_t>(heat, static_cast<std::uint8_t>(
+                    std::max<int>(state_b(x + offset.x, y + offset.y), 1) - 1));
         }
         if (is_acid && !acid_pending) {
             // A trapped source can miss several deterministic samples before
@@ -4492,7 +4515,7 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
     // not yet reset to 180, has a pending semantic change. Retain only its
     // existing four-tick lane using the coalesced block deadline. Hot-180 fixed
     // points still rest; ordinary edits/unmasking/re-entry already wake them.
-    if (is_molten_glass && (!molten_heat || state_a(x, y) != 180U)) {
+    if (is_molten_glass && (heat == 0U || heat != state_b(x, y) || state_a(x, y) != 180U)) {
         schedule_next_lane(4U, 192U);
     }
 }

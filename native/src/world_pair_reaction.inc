@@ -23,7 +23,9 @@
             const auto target_state_a = reaction->target_product == Material::Water
                 ? config_.water_experiment_policy.maximum()
                 : static_cast<std::uint16_t>(target_definition.initial_state_a);
-            bool changed = write_cell(
+            // Bulk Water that is only a partner keeps the mass it already holds.
+            bool changed = wave_ != nullptr && target == Material::Water &&
+                reaction->target_product == Material::Water ? false : write_cell(
                 target_x, target_y, reaction->target_product,
                 target_state_a, target_definition.initial_state_b,
                 effects, false, true, {QuantityKind::PairReaction, reaction->rule_index});

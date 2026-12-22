@@ -219,18 +219,25 @@
                 const auto [target_x, target_y] = neighbour(start + step);
                 if (cursor.visible(target_x, target_y) == Material::Metal &&
                     state_b(target_x, target_y) == 0U) {
+                    // Two units a cell: about 30 cells of wire still do useful work.
                     changed = write_kernel_cell(target_x, target_y, Material::Metal, 0,
-                                         static_cast<std::uint8_t>(charge / 2U), effects) ||
+                                         static_cast<std::uint8_t>(charge > 2U ? charge - 2U : 0U), effects) ||
                               changed;
                     break;
                 }
             }
             if ((charge & 3U) == 0U) {
                 const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 123U));
-                if (cursor.visible(target_x, target_y) == Material::Water) {
+                const auto load = cursor.visible(target_x, target_y);
+                if (load == Material::Water) {
                     changed = write_kernel_cell(target_x, target_y, Material::Steam, 90, 0,
                                          effects) ||
                               changed;
+                } else if (load == Material::Gunpowder || load == Material::Dust ||
+                           load == Material::FuelGas || load == Material::FlammableVapour) {
+                    changed = write_kernel_cell(target_x, target_y, Material::Fire, 64, 0, effects) || changed;
+                } else if (load == Material::Oil) {
+                    changed = ignite(target_x, target_y, 64) || changed;
                 }
             }
             changed = write_kernel_cell(x, y, Material::Metal, 0,
@@ -271,7 +278,7 @@
                     return candidate == Material::Metal;
                 })) {
                 bool changed = write_kernel_cell(metal->first, metal->second, Material::Metal, 0,
-                                          24, effects);
+                                          kSparkCharge, effects);
                 changed = write_kernel_cell(x, y, Material::Empty, 0, 0, effects) || changed;
                 return changed;
             }
@@ -298,22 +305,28 @@
             auto cooling = state_a(x, y);
             bool changed = false;
             if (thermal_change_due) {
-                const auto cooling_before = cooling;
-                if (find_neighbour([](Material candidate, auto, auto) {
-                        return candidate == Material::Fire || candidate == Material::Lava ||
-                               candidate == Material::MoltenGlass;
-                    })) {
-                    cooling = 180;
-                } else if (cooling != 0U) {
-                    --cooling;
+                // state_b is how many cells of melt the nearest Fire or Lava still
+                // heats through; it drains away when that source goes. Unheated melt
+                // sets from its surfaces inwards, each layer a little after the last.
+                std::uint8_t heat = 0;
+                bool surface = false;
+                std::uint16_t coolest = cooling;
+                for (const auto offset : kMooreNeighbours) {
+                    const auto nx = x + offset.x, ny = y + offset.y;
+                    const auto candidate = cursor.visible(nx, ny);
+                    if (candidate == Material::Fire || candidate == Material::Lava) heat = kMeltHeatReach;
+                    else if (candidate == Material::MoltenGlass) {
+                        const auto passed = state_b(nx, ny);
+                        if (passed > 1U) heat = std::max(heat, static_cast<std::uint8_t>(passed - 1U));
+                        coolest = std::min(coolest, state_a(nx, ny));
+                    } else surface = true;
                 }
-                if (cooling == 0U) {
-                    return write_kernel_cell(x, y, Material::Glass, 0, 0, effects);
-                }
-                if (cooling != cooling_before) {
-                    changed = write_kernel_cell(x, y, Material::MoltenGlass, cooling, 0,
-                                         effects);
-                }
+                const auto before = cooling;
+                if (heat != 0U) cooling = 180;
+                else if (cooling != 0U && (surface || cooling > coolest + kMeltLayerLag)) --cooling;
+                if (cooling == 0U) return write_kernel_cell(x, y, Material::Glass, 0, 0, effects);
+                if (cooling != before || heat != state_b(x, y))
+                    changed = write_kernel_cell(x, y, Material::MoltenGlass, cooling, heat, effects);
             }
             return flow_as_yielding_liquid(127U) || changed;
         }
