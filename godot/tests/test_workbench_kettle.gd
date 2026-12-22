@@ -81,6 +81,7 @@ func _come_up_short() -> bool:
 	var at: int = ui.route.progress
 	if host.paused and not check(ui.toggle_pause(),"play dry "+str(ui.message)): return false
 	if not await advance("neutral",10): return false
+	if not check(ui.pilot_id()==3,"the boat has the helm, not #%d"%ui.pilot_id()): return false
 	key(KEY_W,true)
 	for leg: int in 6:
 		if not await advance("dry run",420): return false
@@ -89,7 +90,7 @@ func _come_up_short() -> bool:
 	var s: Dictionary = ui.body_state(ui.pilot_id())
 	print("WW22 dry run ends ",s.position.round()," r ",snappedf(s.rotation,0.01)," ",ui.route.status())
 	await shot("dry")
-	if not check(ui.route.progress<=at+1 and ui.route.progress<ui.route._rows.size() and s.position.x<Kettle.CANAL[1],"the weir holds a dry boat"): return false
+	if not check(ui.route.progress<=at+1 and ui.route.progress<ui.route._rows.size() and s.position.x<Kettle.CANAL[1] and s.position.x>Kettle.CANAL[1]-120,"the weir holds a dry boat"): return false
 	if not check(ui.toggle_pause(),"pause after failure") or not await until(paused_publication,"failure paused"): return false
 	if not check(ui.route.retry(),"restart "+str(ui.message)): return false
 	if not await until(func() -> bool: return paused_publication() and native_tick()==0,"fresh start"): return false

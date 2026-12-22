@@ -108,7 +108,7 @@ func installed(serial: int, retained: bool) -> void:
 	if not ours:
 		if is_instance_valid(row): row.hide()
 		return
-	if wb.applied.has(Setup.ROUTE_EVENTS) and not wb.test_play.child: frame_driver.call_deferred()
+	if wb.applied.has(Setup.ROUTE_EVENTS) and not wb.test_play.child: wb.route.radio.focus_job.call_deferred()
 	if not fresh: return
 	wb._name.text = "kettle-" + str(int(Time.get_unix_time_from_system()))
 	wb.workspace_layout.apply_preset("Studio")
