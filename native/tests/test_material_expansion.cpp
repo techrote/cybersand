@@ -58,6 +58,13 @@ void signals_and_gates() {
         if (arm & 2) w.set(31, 30, Material::PulseCell);
         run(w, 200); CHECK((w.stored_state_b(20, 33) != 0) == (arm == 3));
     }
+    // a lamp fades after a pulse; beside a mesh that remembers one it stays lit, asleep, until an Inhibitor clears the mesh
+    for (const bool mesh : {false, true}) {
+        auto l = world(); fill(l, 10, 30, 10, 1, Material::Synaptech); l.set(20, 30, mesh ? Material::MemoryMesh : Material::Synaptech); fill(l, 21, 27, 7, 6, Material::SignalLamp); l.set(9, 30, Material::ThermoCell); fill(l, 7, 31, 3, 1, Material::Wall); fill(l, 7, 29, 1, 2, Material::Wall); l.set(8, 30, Material::Lava);
+        const auto lit = [&] { int n = 0; for (int y = 27; y < 33; ++y) for (int x = 21; x < 28; ++x) n += l.stored_state_a(x, y) >= 90; return n; };
+        run(l, 24); const int early = lit(); run(l, 1200); CHECK(early > 0 && lit() == (mesh ? 42 : 0)); l.set(8, 30, Material::Empty); run(l, 400); CHECK(l.tick().active_blocks_after == 0);
+        l.set(20, 29, Material::InhibitorCell); run(l, 600); CHECK(lit() == 0);
+    }
     // a sense gives one pulse for one arrival and arms again after it has gone
     auto s = world(); fill(s, 0, 40, N, 1, Material::Wall); s.set(20, 39, Material::ThermoCell); int pulses = 0; bool on = false;
     for (int t = 0; t < 900; ++t) { if (t == 50 || t == 600) s.set(19, 39, Material::Lava); if (t == 200) s.set(19, 39, Material::Empty); s.tick();

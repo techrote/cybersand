@@ -657,18 +657,26 @@ case RuleKernel::Expansion: {
         return true;
     }
     case Material::SignalLamp: {
-        if (!held && a < 90U && find_neighbour([&](Material m, auto nx, auto ny) {
-                return signal_at(m, nx, ny) || (m == material && state_a(nx, ny) > a + 8U); })) {
+        // Lit by a pulse, or steadily by a Memory Mesh that is holding one. A cell beside a
+        // brighter one keeps its level, so a steady lamp settles and sleeps.
+        const auto latched = [&](Material m, auto nx, auto ny) {
+            return m == Material::MemoryMesh && (state_b(nx, ny) & 128U) != 0U;
+        };
+        if (!held && a < 100U && find_neighbour([&](Material m, auto nx, auto ny) {
+                return (a < 90U && signal_at(m, nx, ny)) || latched(m, nx, ny) ||
+                    (m == material && state_a(nx, ny) > a + 8U); })) {
             if (!lifecycle_due) return wait();
             unsigned level = 0U;
             for (const auto o : kMooreNeighbours) {
                 const auto m = cursor.visible(x + o.x, y + o.y);
-                if (signal_at(m, x + o.x, y + o.y)) level = 100U;
+                if (signal_at(m, x + o.x, y + o.y) || latched(m, x + o.x, y + o.y)) level = 100U;
                 else if (m == material && state_a(x + o.x, y + o.y) > level) level = state_a(x + o.x, y + o.y) - 1U;
             }
             return put(x, y, material, level);
         }
         if (a == 0U) return false;
+        if (!held && find_neighbour([&](Material m, auto nx, auto ny) {
+                return latched(m, nx, ny) || (m == material && state_a(nx, ny) > a); })) return false;
         if (!lifecycle_due) return wait();
         return put(x, y, material, held ? 0U : a - 1U);
     }
