@@ -1,7 +1,7 @@
 """Grids 1A and 1B: every authored pair rule, one numbered row each.
 A mixed contact, B same quantities behind a 2-cell wall, then a thin layer of each partner.
 Rules that Workbench Water cannot start get a pouring test and, where one exists, another route."""
-from core import *
+from lab_core import *
 W, H = 56, 40
 RISES = {'fire', 'steam', 'smoke'}
 DEAD = {'chalk-block': 'acid', 'adobe-brick': 'lava', 'raw-clay': 'lava', 'rock-salt-block': None, 'gypsum-board': 'fire',

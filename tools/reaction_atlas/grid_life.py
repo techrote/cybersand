@@ -1,5 +1,5 @@
 """Grid 2A: small plants, spores and critters. Dormant, supplied, exhausted and interrupted cases."""
-from core import *
+from lab_core import *
 P = Pocket; S = (72, 52); GY = 44        # soil surface
 def bed(soil, *what):
     """soil layer with cells planted on top of it; what = (x, material) or (x, y, material)"""

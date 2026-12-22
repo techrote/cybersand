@@ -1,7 +1,7 @@
 """Grid 4: multi-step mechanisms. The save opens paused with every trigger gate empty.
 gate = (x, y, w, h, material) is painted by the user (or by the test), never by the save.
 stages = ordered (name, (x, y, w, h), material, at least n cells) read from native cells."""
-from core import *
+from lab_core import *
 import copy
 P = Pocket; W, C, V = 'working', 'control', 'variant'; S = (168, 112)
 def gated(role, cap, draw, gate, stages=()): p = P(role, cap, draw, S); p.gate = gate; p.stages = list(stages); return p

@@ -1,5 +1,5 @@
 """Grid 1C: what a material does because of its own state, heat, neighbours or time."""
-from core import *
+from lab_core import *
 P = Pocket
 def slab(m, src, sh=12, gap=0, ns=12):
     """target shelf over a rising/hot source"""

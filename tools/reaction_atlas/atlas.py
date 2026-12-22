@@ -4,7 +4,7 @@
 """
 import sys, concurrent.futures as cf
 import grid_contact, grid_state, grid_life, grid_flora, grid_smart, grid_mech, grid_show
-from core import *
+from lab_core import *
 GRIDS = {'Contact-Wet': grid_contact.wet, 'Contact-Hot': grid_contact.hot, 'States': grid_state.build, 'Life': grid_life.build,
          'Flora': grid_flora.build, 'Smart': grid_smart.build, 'Mechanisms': grid_mech.build, 'Showcases': grid_show.build}
 BASE = HERE/'baseline'

@@ -1,5 +1,5 @@
 """Grid 2B: all 31 megaflora species. Fed, starved and unanchored roots."""
-from core import *
+from lab_core import *
 P = Pocket
 AQ = {'giant-kelp', 'floating-fern', 'fan-coral', 'water-lily', 'spiral-coral'}
 FUNGI = {'myco-network', 'tower-fungus', 'shelf-fungus', 'puffball-colony'}

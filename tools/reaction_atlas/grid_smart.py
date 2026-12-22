@@ -1,5 +1,5 @@
 """Grid 3: smart matter. The working circuit first, then one dependency removed, cut or swapped at a time."""
-from core import *
+from lab_core import *
 P = Pocket; W, C, V = 'working', 'control', 'variant'; S = (72, 40); Y = 24
 def line(src=None, wire='synaptech', out='memory-mesh', cut=None, n=40, extra=None):
     """source at x=9, carrier x=10.., receiver block at the end; all on a glass sill"""

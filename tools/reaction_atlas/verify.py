@@ -2,7 +2,7 @@
 Opens each save exactly as its launcher does, uses the real "Paint + run" button for grids 4 and 5,
 pauses at chosen ticks, reads native cells, then runs the headless lab to the same accepted ticks and
 compares every cell. Also checks that Restore start returns the save."""
-import sys, build, core
+import sys, build, lab_core
 from atlas import *
 T0 = {'Contact-Wet': [240, 900], 'Contact-Hot': [240, 900], 'States': [240, 900], 'Life': [240, 900], 'Flora': [240, 900], 'Smart': [240, 900]}
 def jobs(names, src):
@@ -23,7 +23,7 @@ def environment(p, atlas, n, **more):
     return {**env, 'REACTION_ATLAS_ROOT': str(atlas), 'REACTION_ATLAS_GRID': build.LABEL[n], 'REACTION_ATLAS_OUT': str(p), 'REACTION_ATLAS_TAG': 'x', 'CYBERSAND_MATERIAL_PUBLICATION': 'blit', 'CYBERSAND_SOURCE_REVISION': build.REV, **more}
 def start(script, env):
     root = player()
-    r = core.play([str(root/'Godot_v4.7-stable_win64.exe'), '--rendering-driver', 'opengl3', '--windowed', '--resolution', '1600x900', '--path', str(root/'godot'), '--script', str(script)],
+    r = lab_core.play([str(root/'Godot_v4.7-stable_win64.exe'), '--rendering-driver', 'opengl3', '--windowed', '--resolution', '1600x900', '--path', str(root/'godot'), '--script', str(script)],
                        200, env=env)
     return r.stdout+r.stderr
 def play(a):

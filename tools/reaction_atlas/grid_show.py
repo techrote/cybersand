@@ -1,6 +1,6 @@
 """Grid 5: showcases. Each one is built around things grids 1 to 4 measured, opens paused, and has one user trigger.
 `breaks` are single-change versions the test runs headless, so every "break it" claim is measured too."""
-from core import *
+from lab_core import *
 from grid_mech import gated, armed, stages
 S = (232, 144)
 def show(cap, draw, gate, st, breaks=()):
