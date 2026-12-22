@@ -34,10 +34,10 @@ def play(a):
     (p/'console.log').write_text(r, encoding='utf8'); shutil.rmtree(p/'profile', ignore_errors=True)
     if 'RA VERIFY DONE' not in r: return n, None, r[-900:]
     return n, json.loads((p/'log-x.json').read_text(encoding='utf8')), ''
-def ui(atlas, out):
+def ui(atlas, out, names=('Contact-Wet', 'Showcases')):
     """Guide panel, input isolation, save and reopen, and the Water law switch."""
     ok = True
-    for n in ('Contact-Wet', 'Showcases'):
+    for n in names:
         p = Path(out)/f'ui-{n}'; shutil.rmtree(p, ignore_errors=True); p.mkdir(parents=True)
         for f in ('open.gd', 'verify.gd', 'verify_ui.gd'): shutil.copy(HERE/f, p/f)
         env = environment(p, atlas, n); r = start(p/'verify_ui.gd', env)

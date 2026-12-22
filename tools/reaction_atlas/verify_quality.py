@@ -16,6 +16,5 @@ def jobs(names, src):
     return out
 verify.jobs = jobs
 if __name__ == '__main__':
-    if sys.argv[3:] == ['ui']:
-        verify.ui.__globals__['GRIDS'].update(b.build.GRIDS); sys.exit(0 if ui(*sys.argv[1:3]) else 1)
+    if sys.argv[3:] == ['ui']: sys.exit(0 if verify.ui(*sys.argv[1:3], ('QBoard', 'QChains')) else 1)
     main = verify.main(sys.argv[1], sys.argv[2], sys.argv[3:] or ['QFire', 'QBoard', 'QChains']); sys.exit(0 if main else 1)
