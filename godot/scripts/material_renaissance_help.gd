@@ -1,6 +1,7 @@
 extends RefCounted
 
 const Megaflora = preload("res://scripts/megaflora_help.gd")
+const Expansion = preload("res://scripts/material_expansion_help.gd")
 
 # Presentation-only help for the appended catalogue. Keep the existing material
 # picker and Inspect panel as the owners; unlisted IDs retain their original UI.
@@ -245,6 +246,7 @@ const RECIPES: Dictionary = {
 
 static func for_material(material_id: int) -> String:
 	if material_id >= 167 and material_id <= 197: return Megaflora.for_material(material_id)
+	if material_id >= 198: return Expansion.for_material(material_id)
 	var lines: Array = RECIPES.get(material_id,[])
 	if lines.is_empty(): return ""
 	return "Try: %s\nWatch: %s\nLimit: %s" % lines

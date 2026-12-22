@@ -81,6 +81,25 @@ func run() -> void:
 		await drag(Vector2i(200,100),Vector2i(200,100))
 		say(await cells(Rect2i(200,100,40,20)) == slice(want,whole,Rect2i(30,30,40,20)),"stamp places the same looks")
 		say(host.world_shader.get_shader_parameter("finish_enabled"),"presenter has the look plane")
+		# ---- the shipped kit: every file opens, one stamp and one tile go in through the picker
+		var shipped: Array = editor._kit.filter(func(e: Dictionary) -> bool: return not e.mine)
+		say(shipped.size() >= 20 and shipped.all(func(e: Dictionary) -> bool: return str(e.error).is_empty()),"all %d shipped kit files open" % shipped.size())
+		for want_name: String in ["Lamp that stays lit","Board-marked wall"]:
+			var at: int = 0
+			while editor._kit[at].name != want_name: at += 1
+			var entry: Dictionary = editor.Stamps.unpack(editor.Stamps.read(editor._kit[at].path))
+			var size: Vector2i = entry.size
+			say(editor.select_kit(at),want_name+" selected")
+			if editor._kit[at].tile:
+				await drag(Vector2i(48,96),Vector2i(143,143))
+				var got := await cells(Rect2i(48,96,96,48))
+				var same := true
+				for y: int in 48:
+					for x: int in 96: same = same and got[y*96+x] == entry.materials[(y+96)%size.y*size.x+(x+48)%size.x]
+				say(same,"tile repeats across the drag and keeps its looks")
+			else:
+				await drag(Vector2i(180,30),Vector2i(180,30))
+				say(await cells(Rect2i(Vector2i(180,30),size)) == entry.materials,"stamp arrives cell for cell")
 		print("LOOK DONE failures ",bad); quit(mini(bad,1)); return
 	# ---- fixed structural material: two looks and the default, by mouse
 	await box(Vector2i(30,30),Vector2i(20,20),58,1)

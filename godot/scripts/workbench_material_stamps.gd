@@ -90,6 +90,7 @@ static func read(path: String) -> Dictionary:
 static func library() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for folder: String in [KIT,MINE]:
+		if not DirAccess.dir_exists_absolute(folder): continue
 		for file: String in DirAccess.get_files_at(folder):
 			if file.get_extension() != "json": continue
 			var path := folder.path_join(file)

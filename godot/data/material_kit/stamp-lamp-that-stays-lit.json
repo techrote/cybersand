@@ -1,0 +1,1 @@
+{"format":"cybersand-material-stamp","version":1,"looks":1,"name":"Lamp that stays lit","use":"Join a signal wire to the bottom cell. A pulse latches the mesh and the lamp stays on until an Inhibitor touches the mesh.","tile":false,"size":[9,14],"rects":[[0,0,9,1,1342],[0,1,1,7,1342],[1,1,7,6,6631],[8,1,1,7,1342],[1,7,3,1,1342],[4,7,1,1,165],[5,7,3,1,1342],[4,8,1,6,146]]}
