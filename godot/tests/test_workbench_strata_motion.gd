@@ -4,7 +4,7 @@ extends "res://tests/test_workbench_session_lifetime.gd"
 # what the frame was asked to show and where each layer actually landed in
 # framebuffer pixels. Use --write-movie for matched pixels, or run live with
 # --live to time the same path against the wall clock.
-# scene=meridian|overdue|copperlight|<res://script exposing make()>
+# scene=meridian|overdue|copperlight|kettle. --tour flies the kettle map end to end.
 var rows := []
 var gaps := PackedInt64Array()
 var live := false
@@ -57,13 +57,14 @@ func _open(scene: String) -> bool:
 	if scene == "copperlight":
 		if not check(ui.yard.create(scene),scene+" / "+ui.message): return false
 		return await until(func() -> bool: return Setup.extent_of(ui.applied)==Vector2i(1024,512) and paused_publication(),scene+" installed")
-	if not check(ui.has_method("open_wideworld_named") or "districts" in ui,"successor tour present"): return false
+	if not check(scene=="kettle" and "districts" in ui,"known scene "+scene): return false
 	if not check(ui.districts.create(),scene+" / "+ui.message): return false
-	return await until(func() -> bool: return ui.districts.is_open() and paused_publication(),scene+" installed")
+	return await until(func() -> bool: return Setup.extent_of(ui.applied).y==1024 and paused_publication(),scene+" installed")
 
 
 # [label, origin]. Origins are continuous world cells at a fixed 60 Hz.
 func _path(extent: Vector2i, view: Vector2i) -> Array:
+	if "--tour" in OS.get_cmdline_user_args(): return _tour(extent,view)
 	var room := Vector2(extent-view)
 	var p := Vector2(room.x*0.105,room.y*0.55)
 	var out := []
@@ -90,6 +91,28 @@ func _path(extent: Vector2i, view: Vector2i) -> Array:
 		p = Vector2(from.x+span*ease,room.y*(0.5+0.48*cos(TAU*(t*1.5)+0.1)))
 		out.append(["fly",p])
 	hold.call("stop",24)
+	return out
+
+
+# One continuous flight past every district, over and under the road.
+func _tour(extent: Vector2i, view: Vector2i) -> Array:
+	var stops := [Vector2(420,470),Vector2(560,840),Vector2(1500,480),Vector2(2150,760),Vector2(2820,480),Vector2(3230,820),
+		Vector2(3240,300),Vector2(3700,260),Vector2(3800,820),Vector2(4640,520),Vector2(5000,360),Vector2(5900,560),Vector2(6300,800),
+		Vector2(7060,500),Vector2(7100,820),Vector2(7760,640),Vector2(7780,330)]
+	var curve := Curve2D.new()
+	for i: int in stops.size():
+		var before: Vector2 = stops[maxi(0,i-1)]
+		var after: Vector2 = stops[mini(stops.size()-1,i+1)]
+		var lean := (after-before)/6.0
+		curve.add_point(stops[i],-lean,lean)
+	var out := []
+	var room := Vector2(extent-view)
+	var frames := 60*50
+	for i: int in frames:
+		var t := i/float(frames-1)
+		var ease := t+0.035*sin(TAU*t*0.5)*cos(PI*t)
+		var at := curve.sample_baked(clampf(ease,0.0,1.0)*curve.get_baked_length(),true)-Vector2(view)*0.5
+		out.append(["tour",at.clamp(Vector2.ZERO,room)])
 	return out
 
 
