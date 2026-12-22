@@ -184,6 +184,12 @@ static func _rainworks(kit: Kit) -> void:
 	p.box(3888, 290, 4, 276, STEEL)
 	p.box(3876, 566, 56, 8, COPPER)
 	p.box(3884, 680, 40, 332, LEAD)
+	# Slats across the arch. Rain goes through, a drifting boat does not: under
+	# the glass throat it would be lifted into the pipe. All above low water,
+	# so nothing lies submerged beneath them.
+	for i: int in 5:
+		p.box(3890, 580 + i * 14, 28, 3, BRONZE)
+		p.box(3890, 580 + i * 14, 28, 1, GOLD)
 	p.box(c.position.x - 12, c.position.y - 20, 12, c.size.y + 34, COPPER)
 	p.box(c.end.x, c.position.y - 20, 12, c.size.y + 34, COPPER)
 	p.box(c.position.x - 12, c.end.y + 2, c.size.x + 24, 12, COPPER)
