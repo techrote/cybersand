@@ -1,0 +1,4376 @@
+{
+"grid": "Smart",
+"sha256": "13cc5ddcbc51ba7840a98d4a14efa0e1fca9425f8a42f8fb12f8a757781d3189",
+"width": 1280,
+"height": 512,
+"ticks": 2600,
+"workers": 2,
+"shells_intact": true,
+"ms_per_tick": 3.25,
+"pockets": {
+"M01A": {
+"role": "working",
+"caption": "ALL THREE",
+"exp": "M01",
+"start": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 1264,
+"verdict": "completed",
+"why": "memory-mesh reached 6 at tick 56; then no starting material lost",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 6,
+"pulse-cell": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 6,
+"pulse-cell": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 4,
+"pulse-cell": 1
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 6,
+"synaptech": 10,
+"pulse-cell": 1
+},
+"lit_end": {
+"memory-mesh": 6
+},
+"goal": [
+"memory-mesh*",
+6,
+56
+],
+"energy": {
+"synaptech": 0,
+"pulse-cell": 0,
+"memory-mesh": 0
+}
+},
+"M01B": {
+"role": "control",
+"caption": "NO SOURCE",
+"exp": "M01",
+"start": {
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"synaptech": 0,
+"memory-mesh": 0
+}
+},
+"M01C": {
+"role": "variant",
+"caption": "CARRIER CUT",
+"exp": "M01",
+"start": {
+"glass": 288,
+"synaptech": 38,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"synaptech": 38,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 1264,
+"verdict": "stuck halfway",
+"why": "memory-mesh never reached 6",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"synaptech": 38,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"pulse-cell": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"synaptech": 38,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"pulse-cell": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"synaptech": 38,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"synaptech": 9,
+"pulse-cell": 1
+}
+}
+],
+"lit_peak": {
+"synaptech": 9,
+"pulse-cell": 1
+},
+"lit_end": {},
+"goal": [
+"memory-mesh*",
+6,
+null
+],
+"energy": {
+"synaptech": 0,
+"pulse-cell": 0,
+"memory-mesh": 0
+}
+},
+"M01D": {
+"role": "variant",
+"caption": "CARRIER SWAPPED FOR COPPER 53",
+"exp": "M01",
+"start": {
+"glass": 288,
+"copper": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"copper": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 1264,
+"verdict": "stuck halfway",
+"why": "memory-mesh never reached 6",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"copper": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"pulse-cell": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"copper": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"pulse-cell": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"copper": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"pulse-cell": 1
+}
+}
+],
+"lit_peak": {
+"pulse-cell": 1
+},
+"lit_end": {},
+"goal": [
+"memory-mesh*",
+6,
+null
+],
+"energy": {
+"pulse-cell": 0,
+"memory-mesh": 0
+}
+},
+"M01E": {
+"role": "variant",
+"caption": "INHIBITOR-CELL 148 MIDWAY",
+"exp": "M01",
+"start": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"inhibitor-cell": 1,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"inhibitor-cell": 1,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 1264,
+"verdict": "stuck halfway",
+"why": "memory-mesh never reached 6",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"inhibitor-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"pulse-cell": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"inhibitor-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"pulse-cell": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"inhibitor-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"synaptech": 6,
+"pulse-cell": 1
+}
+}
+],
+"lit_peak": {
+"synaptech": 7,
+"pulse-cell": 1
+},
+"lit_end": {},
+"goal": [
+"memory-mesh*",
+6,
+null
+],
+"energy": {
+"synaptech": 0,
+"pulse-cell": 0,
+"memory-mesh": 0
+}
+},
+"M02A": {
+"role": "working",
+"caption": "SPARK 34",
+"exp": "M02",
+"start": {
+"spark": 2,
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 48,
+"verdict": "completed",
+"why": "memory-mesh reached 6 at tick 48; then used up: spark",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 6,
+"synaptech": 11
+},
+"lit_end": {
+"memory-mesh": 6
+},
+"goal": [
+"memory-mesh*",
+6,
+48
+],
+"energy": {
+"synaptech": 0,
+"memory-mesh": 0
+}
+},
+"M02B": {
+"role": "control",
+"caption": "FIRE 6",
+"exp": "M02",
+"start": {
+"fire": 18,
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"first": 248,
+"last": 248,
+"verdict": "never started",
+"why": "only the fire aged out",
+"new": {
+"smoke": {
+"first": 248,
+"peak": 18,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"fire": 18,
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"fire": 18,
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"smoke": 18,
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"synaptech": 0,
+"memory-mesh": 0
+}
+},
+"M02C": {
+"role": "variant",
+"caption": "CHARGED METAL 28",
+"exp": "M02",
+"start": {
+"metal": 4,
+"spark": 3,
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"end": {
+"metal": 4,
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 48,
+"verdict": "completed",
+"why": "memory-mesh reached 6 at tick 44; then used up: spark",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"metal": 4,
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6
+}
+},
+{
+"tick": 236,
+"cells": {
+"metal": 4,
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6
+}
+},
+{
+"tick": 760,
+"cells": {
+"metal": 4,
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 6,
+"synaptech": 17,
+"metal": 4
+},
+"lit_end": {
+"memory-mesh": 6
+},
+"goal": [
+"memory-mesh*",
+6,
+44
+],
+"energy": {
+"synaptech": 0,
+"memory-mesh": 0
+}
+},
+"M02D": {
+"role": "variant",
+"caption": "CHARGED GRANULES 138",
+"exp": "M02",
+"start": {
+"spark": 3,
+"glass": 288,
+"conductive-granules": 4,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"conductive-granules": 4,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 88,
+"verdict": "completed",
+"why": "memory-mesh reached 6 at tick 48; then used up: spark",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"conductive-granules": 4,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"conductive-granules": 4,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"conductive-granules": 4,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 6,
+"synaptech": 15,
+"conductive-granules": 4
+},
+"lit_end": {
+"memory-mesh": 6
+},
+"goal": [
+"memory-mesh*",
+6,
+48
+],
+"energy": {
+"conductive-granules": 0,
+"memory-mesh": 0,
+"synaptech": 0
+}
+},
+"M02E": {
+"role": "variant",
+"caption": "UNCHARGED METAL 28",
+"exp": "M02",
+"start": {
+"metal": 1,
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"end": {
+"metal": 1,
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"metal": 1,
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"metal": 1,
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"metal": 1,
+"glass": 288,
+"synaptech": 40,
+"memory-mesh": 6
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"synaptech": 0,
+"memory-mesh": 0
+}
+},
+"M03A": {
+"role": "working",
+"caption": "MEMORY-MESH 165",
+"exp": "M03",
+"start": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 1264,
+"verdict": "completed",
+"why": "memory-mesh reached 6 at tick 56; then no starting material lost",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 9,
+"pulse-cell": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 10,
+"pulse-cell": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 11,
+"pulse-cell": 1
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 6,
+"synaptech": 11,
+"pulse-cell": 1
+},
+"lit_end": {
+"memory-mesh": 6
+},
+"goal": [
+"memory-mesh*",
+6,
+56
+],
+"energy": {
+"synaptech": 0,
+"pulse-cell": 0,
+"memory-mesh": 0
+}
+},
+"M03B": {
+"role": "control",
+"caption": "GUNPOWDER 26",
+"exp": "M03",
+"start": {
+"gunpowder": 6,
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1
+},
+"end": {
+"gunpowder": 6,
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1
+},
+"first": 4,
+"last": 1264,
+"verdict": "never started",
+"why": "only the source ran",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"gunpowder": 6,
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1
+},
+"lit": {
+"synaptech": 5,
+"pulse-cell": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"gunpowder": 6,
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1
+},
+"lit": {
+"synaptech": 8,
+"pulse-cell": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"gunpowder": 6,
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1
+},
+"lit": {
+"synaptech": 6,
+"pulse-cell": 1
+}
+}
+],
+"lit_peak": {
+"synaptech": 12,
+"pulse-cell": 1
+},
+"lit_end": {},
+"energy": {
+"synaptech": 0,
+"pulse-cell": 0
+}
+},
+"M03C": {
+"role": "variant",
+"caption": "GRANULES 138 THEN MESH",
+"exp": "M03",
+"start": {
+"glass": 288,
+"conductive-granules": 5,
+"synaptech": 30,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"conductive-granules": 5,
+"synaptech": 30,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 1264,
+"verdict": "completed",
+"why": "memory-mesh reached 6 at tick 36; then no starting material lost",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"conductive-granules": 5,
+"synaptech": 30,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"pulse-cell": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"conductive-granules": 5,
+"synaptech": 30,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 1,
+"pulse-cell": 1,
+"conductive-granules": 4
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"conductive-granules": 5,
+"synaptech": 30,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 5,
+"pulse-cell": 1,
+"conductive-granules": 3
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 6,
+"synaptech": 17,
+"pulse-cell": 1,
+"conductive-granules": 5
+},
+"lit_end": {
+"memory-mesh": 6
+},
+"goal": [
+"memory-mesh*",
+6,
+36
+],
+"energy": {
+"synaptech": 0,
+"pulse-cell": 0,
+"memory-mesh": 0,
+"conductive-granules": 0
+}
+},
+"M03D": {
+"role": "variant",
+"caption": "METAL 28 THEN MESH",
+"exp": "M03",
+"start": {
+"metal": 5,
+"glass": 288,
+"synaptech": 30,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"end": {
+"metal": 5,
+"glass": 288,
+"synaptech": 30,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 1264,
+"verdict": "stuck halfway",
+"why": "memory-mesh never reached 6",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"metal": 5,
+"glass": 288,
+"synaptech": 30,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"synaptech": 1,
+"pulse-cell": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"metal": 5,
+"glass": 288,
+"synaptech": 30,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"synaptech": 3,
+"pulse-cell": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"metal": 5,
+"glass": 288,
+"synaptech": 30,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"synaptech": 9,
+"pulse-cell": 1
+}
+}
+],
+"lit_peak": {
+"synaptech": 11,
+"pulse-cell": 1
+},
+"lit_end": {},
+"goal": [
+"memory-mesh*",
+6,
+null
+],
+"energy": {
+"synaptech": 0,
+"pulse-cell": 0,
+"memory-mesh": 0
+}
+},
+"M03E": {
+"role": "variant",
+"caption": "NANO-SEED 141",
+"exp": "M03",
+"start": {
+"glass": 288,
+"nano-seed": 6,
+"synaptech": 40,
+"pulse-cell": 1
+},
+"end": {
+"glass": 288,
+"nano-seed": 6,
+"synaptech": 40,
+"pulse-cell": 1
+},
+"first": 4,
+"last": 1264,
+"verdict": "stuck halfway",
+"why": "memory-mesh never reached 6",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"nano-seed": 6,
+"synaptech": 40,
+"pulse-cell": 1
+},
+"lit": {
+"synaptech": 9,
+"pulse-cell": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"nano-seed": 6,
+"synaptech": 40,
+"pulse-cell": 1
+},
+"lit": {
+"synaptech": 10,
+"pulse-cell": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"nano-seed": 6,
+"synaptech": 40,
+"pulse-cell": 1
+},
+"lit": {
+"synaptech": 9,
+"pulse-cell": 1
+}
+}
+],
+"lit_peak": {
+"synaptech": 12,
+"pulse-cell": 1
+},
+"lit_end": {},
+"goal": [
+"memory-mesh*",
+6,
+null
+],
+"energy": {
+"synaptech": 0,
+"pulse-cell": 0,
+"nano-seed": 0
+}
+},
+"M04A": {
+"role": "working",
+"caption": "FED BY NANO-FEED 139",
+"exp": "M04",
+"start": {
+"glass": 288,
+"nano-feed": 7,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"nano-feed": 5,
+"nano-waste": 2,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 2600,
+"verdict": "completed",
+"why": "memory-mesh reached 6 at tick 48; then kept running",
+"new": {
+"nano-waste": {
+"first": 1264,
+"peak": 2,
+"peak_tick": 2508
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"nano-feed": 7,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 5,
+"pulse-cell": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"nano-feed": 7,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 6,
+"pulse-cell": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"nano-feed": 7,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 10,
+"pulse-cell": 1
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 6,
+"synaptech": 12,
+"pulse-cell": 1
+},
+"lit_end": {
+"memory-mesh": 6,
+"pulse-cell": 1
+},
+"goal": [
+"memory-mesh*",
+6,
+48
+],
+"energy": {
+"synaptech": 0,
+"pulse-cell": 20,
+"memory-mesh": 0
+}
+},
+"M04B": {
+"role": "control",
+"caption": "INHIBITED",
+"exp": "M04",
+"start": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"inhibitor-cell": 1,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"inhibitor-cell": 1,
+"memory-mesh": 6
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"inhibitor-cell": 1,
+"memory-mesh": 6
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"inhibitor-cell": 1,
+"memory-mesh": 6
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"inhibitor-cell": 1,
+"memory-mesh": 6
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"synaptech": 0,
+"pulse-cell": 24,
+"memory-mesh": 0
+}
+},
+"M04C": {
+"role": "variant",
+"caption": "NOT FED",
+"exp": "M04",
+"start": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 1264,
+"verdict": "completed",
+"why": "memory-mesh reached 6 at tick 52; then no starting material lost",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 6,
+"pulse-cell": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 6,
+"pulse-cell": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 9,
+"pulse-cell": 1
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 6,
+"synaptech": 11,
+"pulse-cell": 1
+},
+"lit_end": {
+"memory-mesh": 6
+},
+"goal": [
+"memory-mesh*",
+6,
+52
+],
+"energy": {
+"synaptech": 0,
+"pulse-cell": 0,
+"memory-mesh": 0
+}
+},
+"M04D": {
+"role": "variant",
+"caption": "ONE FEED CELL",
+"exp": "M04",
+"start": {
+"glass": 288,
+"nano-feed": 1,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"nano-waste": 1,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 2508,
+"verdict": "completed",
+"why": "memory-mesh reached 6 at tick 52; then kept running",
+"new": {
+"nano-waste": {
+"first": 1264,
+"peak": 1,
+"peak_tick": 1264
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"nano-feed": 1,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 5,
+"pulse-cell": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"nano-feed": 1,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 6,
+"pulse-cell": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"nano-feed": 1,
+"synaptech": 40,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 7,
+"pulse-cell": 1
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 6,
+"synaptech": 11,
+"pulse-cell": 1
+},
+"lit_end": {
+"memory-mesh": 6
+},
+"goal": [
+"memory-mesh*",
+6,
+52
+],
+"energy": {
+"synaptech": 0,
+"pulse-cell": 0,
+"memory-mesh": 0
+}
+},
+"M05A": {
+"role": "working",
+"caption": "SPARK, 40 MESH",
+"exp": "M05",
+"start": {
+"spark": 2,
+"glass": 288,
+"memory-mesh": 40
+},
+"end": {
+"glass": 288,
+"memory-mesh": 40
+},
+"first": 4,
+"last": 36,
+"verdict": "completed",
+"why": "memory-mesh reached 40 at tick 36; then used up: spark",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"memory-mesh": 40
+},
+"lit": {
+"memory-mesh": 40
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"memory-mesh": 40
+},
+"lit": {
+"memory-mesh": 40
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"memory-mesh": 40
+},
+"lit": {
+"memory-mesh": 40
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 40
+},
+"lit_end": {
+"memory-mesh": 40
+},
+"goal": [
+"memory-mesh*",
+40,
+36
+],
+"energy": {
+"memory-mesh": 0
+}
+},
+"M05B": {
+"role": "control",
+"caption": "NO SPARK",
+"exp": "M05",
+"start": {
+"glass": 288,
+"memory-mesh": 40
+},
+"end": {
+"glass": 288,
+"memory-mesh": 40
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"memory-mesh": 40
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"memory-mesh": 40
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"memory-mesh": 40
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"memory-mesh": 0
+}
+},
+"M05C": {
+"role": "variant",
+"caption": "GAP OF 2",
+"exp": "M05",
+"start": {
+"spark": 2,
+"glass": 288,
+"memory-mesh": 38
+},
+"end": {
+"glass": 288,
+"memory-mesh": 38
+},
+"first": 4,
+"last": 20,
+"verdict": "ran until depleted",
+"why": "used up: spark",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"memory-mesh": 38
+},
+"lit": {
+"memory-mesh": 18
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"memory-mesh": 38
+},
+"lit": {
+"memory-mesh": 18
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"memory-mesh": 38
+},
+"lit": {
+"memory-mesh": 18
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 18
+},
+"lit_end": {
+"memory-mesh": 18
+},
+"goal": [
+"memory-mesh*",
+40,
+null
+],
+"energy": {
+"memory-mesh": 0
+}
+},
+"M05D": {
+"role": "variant",
+"caption": "INHIBITOR ERASES",
+"exp": "M05",
+"start": {
+"spark": 2,
+"glass": 288,
+"inhibitor-cell": 1,
+"memory-mesh": 40
+},
+"end": {
+"glass": 288,
+"inhibitor-cell": 1,
+"memory-mesh": 40
+},
+"first": 4,
+"last": 24,
+"verdict": "ran until depleted",
+"why": "used up: spark",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"inhibitor-cell": 1,
+"memory-mesh": 40
+},
+"lit": {
+"memory-mesh": 19
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"inhibitor-cell": 1,
+"memory-mesh": 40
+},
+"lit": {
+"memory-mesh": 19
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"inhibitor-cell": 1,
+"memory-mesh": 40
+},
+"lit": {
+"memory-mesh": 19
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 19
+},
+"lit_end": {
+"memory-mesh": 19
+},
+"goal": [
+"memory-mesh*",
+40,
+null
+],
+"energy": {
+"memory-mesh": 0
+}
+},
+"M05E": {
+"role": "variant",
+"caption": "FANS OUT",
+"exp": "M05",
+"start": {
+"spark": 2,
+"glass": 288,
+"memory-mesh": 87
+},
+"end": {
+"glass": 288,
+"memory-mesh": 87
+},
+"first": 4,
+"last": 48,
+"verdict": "completed",
+"why": "memory-mesh reached 40 at tick 28; then used up: spark",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"memory-mesh": 87
+},
+"lit": {
+"memory-mesh": 87
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"memory-mesh": 87
+},
+"lit": {
+"memory-mesh": 87
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"memory-mesh": 87
+},
+"lit": {
+"memory-mesh": 87
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 87
+},
+"lit_end": {
+"memory-mesh": 87
+},
+"goal": [
+"memory-mesh*",
+40,
+28
+],
+"energy": {
+"memory-mesh": 0
+}
+},
+"M06A": {
+"role": "working",
+"caption": "STEEL-PLATE 61",
+"exp": "M06",
+"start": {
+"steel-plate": 432,
+"edge-weaver": 1
+},
+"end": {
+"steel-plate": 432,
+"scar-tissue": 96,
+"edge-weaver": 1
+},
+"first": 4,
+"last": 248,
+"verdict": "completed",
+"why": "scar-tissue reached 90 at tick 236; then energy spent: edge-weaver",
+"new": {
+"scar-tissue": {
+"first": 4,
+"peak": 96,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steel-plate": 432,
+"scar-tissue": 33,
+"edge-weaver": 1
+},
+"lit": {
+"edge-weaver": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"steel-plate": 432,
+"scar-tissue": 91,
+"edge-weaver": 1
+},
+"lit": {
+"edge-weaver": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"steel-plate": 432,
+"scar-tissue": 96,
+"edge-weaver": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {
+"edge-weaver": 1
+},
+"lit_end": {},
+"goal": [
+"scar-tissue",
+90,
+236
+],
+"energy": {
+"edge-weaver": 0
+}
+},
+"M06B": {
+"role": "control",
+"caption": "IN MID AIR",
+"exp": "M06",
+"start": {
+"steel-plate": 432,
+"edge-weaver": 1
+},
+"end": {
+"steel-plate": 432,
+"edge-weaver": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steel-plate": 432,
+"edge-weaver": 1
+},
+"lit": {
+"edge-weaver": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"steel-plate": 432,
+"edge-weaver": 1
+},
+"lit": {
+"edge-weaver": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"steel-plate": 432,
+"edge-weaver": 1
+},
+"lit": {
+"edge-weaver": 1
+}
+}
+],
+"lit_peak": {
+"edge-weaver": 1
+},
+"lit_end": {
+"edge-weaver": 1
+},
+"energy": {
+"edge-weaver": 96
+}
+},
+"M06C": {
+"role": "variant",
+"caption": "ON SAND 2",
+"exp": "M06",
+"start": {
+"sand": 432,
+"edge-weaver": 1
+},
+"end": {
+"sand": 432,
+"edge-weaver": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"sand": 432,
+"edge-weaver": 1
+},
+"lit": {
+"edge-weaver": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"sand": 432,
+"edge-weaver": 1
+},
+"lit": {
+"edge-weaver": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"sand": 432,
+"edge-weaver": 1
+},
+"lit": {
+"edge-weaver": 1
+}
+}
+],
+"lit_peak": {
+"edge-weaver": 1
+},
+"lit_end": {
+"edge-weaver": 1
+},
+"energy": {
+"edge-weaver": 96
+}
+},
+"M06D": {
+"role": "variant",
+"caption": "INHIBITED",
+"exp": "M06",
+"start": {
+"steel-plate": 432,
+"inhibitor-cell": 1,
+"edge-weaver": 1
+},
+"end": {
+"steel-plate": 432,
+"inhibitor-cell": 1,
+"edge-weaver": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steel-plate": 432,
+"inhibitor-cell": 1,
+"edge-weaver": 1
+},
+"lit": {
+"edge-weaver": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"steel-plate": 432,
+"inhibitor-cell": 1,
+"edge-weaver": 1
+},
+"lit": {
+"edge-weaver": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"steel-plate": 432,
+"inhibitor-cell": 1,
+"edge-weaver": 1
+},
+"lit": {
+"edge-weaver": 1
+}
+}
+],
+"lit_peak": {
+"edge-weaver": 1
+},
+"lit_end": {
+"edge-weaver": 1
+},
+"energy": {
+"edge-weaver": 96
+}
+},
+"M06E": {
+"role": "variant",
+"caption": "ONE SAND CELL IN FLOOR",
+"exp": "M06",
+"start": {
+"sand": 1,
+"steel-plate": 431,
+"edge-weaver": 1
+},
+"end": {
+"sand": 1,
+"steel-plate": 431,
+"scar-tissue": 29,
+"edge-weaver": 1
+},
+"first": 4,
+"last": 64,
+"verdict": "stuck halfway",
+"why": "scar-tissue never reached 90",
+"new": {
+"scar-tissue": {
+"first": 4,
+"peak": 29,
+"peak_tick": 64
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"sand": 1,
+"steel-plate": 431,
+"scar-tissue": 29,
+"edge-weaver": 1
+},
+"lit": {
+"edge-weaver": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"sand": 1,
+"steel-plate": 431,
+"scar-tissue": 29,
+"edge-weaver": 1
+},
+"lit": {
+"edge-weaver": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"sand": 1,
+"steel-plate": 431,
+"scar-tissue": 29,
+"edge-weaver": 1
+},
+"lit": {
+"edge-weaver": 1
+}
+}
+],
+"lit_peak": {
+"edge-weaver": 1
+},
+"lit_end": {
+"edge-weaver": 1
+},
+"goal": [
+"scar-tissue",
+90,
+null
+],
+"energy": {
+"edge-weaver": 67
+}
+},
+"M07A": {
+"role": "working",
+"caption": "PULSE-CELL 147",
+"exp": "M07",
+"start": {
+"steel-plate": 432,
+"pulse-cell": 1,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"end": {
+"steel-plate": 432,
+"scar-tissue": 96,
+"pulse-cell": 1,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"first": 4,
+"last": 1264,
+"verdict": "completed",
+"why": "scar-tissue reached 90 at tick 260; then energy spent: edge-weaver",
+"new": {
+"scar-tissue": {
+"first": 8,
+"peak": 96,
+"peak_tick": 272
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steel-plate": 432,
+"scar-tissue": 28,
+"pulse-cell": 1,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"memory-mesh": 8,
+"edge-weaver": 1,
+"pulse-cell": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"steel-plate": 432,
+"scar-tissue": 83,
+"pulse-cell": 1,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"memory-mesh": 8,
+"edge-weaver": 1,
+"pulse-cell": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"steel-plate": 432,
+"scar-tissue": 96,
+"pulse-cell": 1,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"memory-mesh": 8,
+"pulse-cell": 1
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 8,
+"edge-weaver": 1,
+"pulse-cell": 1
+},
+"lit_end": {
+"memory-mesh": 8
+},
+"goal": [
+"scar-tissue",
+90,
+260
+],
+"energy": {
+"pulse-cell": 0,
+"edge-weaver": 0,
+"memory-mesh": 0
+}
+},
+"M07B": {
+"role": "control",
+"caption": "NO PULSE",
+"exp": "M07",
+"start": {
+"steel-plate": 432,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"end": {
+"steel-plate": 432,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed, energy kept",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steel-plate": 432,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"edge-weaver": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"steel-plate": 432,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"edge-weaver": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"steel-plate": 432,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"edge-weaver": 1
+}
+}
+],
+"lit_peak": {
+"edge-weaver": 1
+},
+"lit_end": {
+"edge-weaver": 1
+},
+"energy": {
+"edge-weaver": 96,
+"memory-mesh": 0
+}
+},
+"M07C": {
+"role": "variant",
+"caption": "SPARK 34",
+"exp": "M07",
+"start": {
+"spark": 1,
+"steel-plate": 432,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"end": {
+"steel-plate": 432,
+"scar-tissue": 96,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"first": 4,
+"last": 248,
+"verdict": "completed",
+"why": "scar-tissue reached 90 at tick 224; then used up: spark",
+"new": {
+"scar-tissue": {
+"first": 12,
+"peak": 96,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steel-plate": 432,
+"scar-tissue": 32,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"memory-mesh": 8,
+"edge-weaver": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"steel-plate": 432,
+"scar-tissue": 94,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"memory-mesh": 8,
+"edge-weaver": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"steel-plate": 432,
+"scar-tissue": 96,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"memory-mesh": 8
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 8,
+"edge-weaver": 1
+},
+"lit_end": {
+"memory-mesh": 8
+},
+"goal": [
+"scar-tissue",
+90,
+224
+],
+"energy": {
+"edge-weaver": 0,
+"memory-mesh": 0
+}
+},
+"M07D": {
+"role": "variant",
+"caption": "NO MESH AT ALL",
+"exp": "M07",
+"start": {
+"steel-plate": 432,
+"edge-weaver": 1
+},
+"end": {
+"steel-plate": 432,
+"scar-tissue": 96,
+"edge-weaver": 1
+},
+"first": 4,
+"last": 236,
+"verdict": "completed",
+"why": "scar-tissue reached 90 at tick 224; then energy spent: edge-weaver",
+"new": {
+"scar-tissue": {
+"first": 4,
+"peak": 96,
+"peak_tick": 236
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steel-plate": 432,
+"scar-tissue": 35,
+"edge-weaver": 1
+},
+"lit": {
+"edge-weaver": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"steel-plate": 432,
+"scar-tissue": 96,
+"edge-weaver": 1
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"steel-plate": 432,
+"scar-tissue": 96,
+"edge-weaver": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {
+"edge-weaver": 1
+},
+"lit_end": {},
+"goal": [
+"scar-tissue",
+90,
+224
+],
+"energy": {
+"edge-weaver": 0
+}
+},
+"M08A": {
+"role": "working",
+"caption": "SEED + 1 FEED",
+"exp": "M08",
+"start": {
+"glass": 288,
+"nano-feed": 1,
+"nano-seed": 1
+},
+"end": {
+"glass": 288,
+"nano-waste": 1,
+"branchite": 49
+},
+"first": 4,
+"last": 56,
+"verdict": "completed",
+"why": "branchite reached 40 at tick 48; then used up: nano-feed, nano-seed",
+"new": {
+"nano-waste": {
+"first": 4,
+"peak": 1,
+"peak_tick": 4
+},
+"branchite": {
+"first": 4,
+"peak": 49,
+"peak_tick": 56
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"nano-waste": 1,
+"branchite": 49
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"nano-waste": 1,
+"branchite": 49
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"nano-waste": 1,
+"branchite": 49
+},
+"lit": {}
+}
+],
+"lit_peak": {
+"branchite": 4
+},
+"lit_end": {},
+"goal": [
+"branchite",
+40,
+48
+],
+"energy": {
+"branchite": 0
+}
+},
+"M08B": {
+"role": "control",
+"caption": "SEED ALONE",
+"exp": "M08",
+"start": {
+"glass": 288,
+"nano-seed": 1
+},
+"end": {
+"glass": 288,
+"nano-seed": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"nano-seed": 1
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"nano-seed": 1
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"nano-seed": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"nano-seed": 0
+}
+},
+"M08C": {
+"role": "variant",
+"caption": "FEED 1 CELL AWAY",
+"exp": "M08",
+"start": {
+"glass": 288,
+"nano-feed": 1,
+"nano-seed": 1
+},
+"end": {
+"glass": 288,
+"nano-feed": 1,
+"nano-seed": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"nano-feed": 1,
+"nano-seed": 1
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"nano-feed": 1,
+"nano-seed": 1
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"nano-feed": 1,
+"nano-seed": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"nano-seed": 0
+}
+},
+"M08D": {
+"role": "variant",
+"caption": "INHIBITOR-CELL 148",
+"exp": "M08",
+"start": {
+"glass": 288,
+"nano-feed": 1,
+"nano-seed": 1,
+"inhibitor-cell": 1
+},
+"end": {
+"glass": 288,
+"nano-feed": 1,
+"nano-seed": 1,
+"inhibitor-cell": 1
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"nano-feed": 1,
+"nano-seed": 1,
+"inhibitor-cell": 1
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"nano-feed": 1,
+"nano-seed": 1,
+"inhibitor-cell": 1
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"nano-feed": 1,
+"nano-seed": 1,
+"inhibitor-cell": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"nano-seed": 0
+}
+},
+"M08E": {
+"role": "variant",
+"caption": "SHELF OF FEED ABOVE",
+"exp": "M08",
+"start": {
+"glass": 288,
+"glass-block": 27,
+"nano-feed": 54,
+"nano-seed": 1
+},
+"end": {
+"glass": 288,
+"glass-block": 27,
+"nano-feed": 49,
+"nano-waste": 5,
+"branchite": 103
+},
+"first": 4,
+"last": 68,
+"verdict": "completed",
+"why": "branchite reached 40 at tick 40; then used up: nano-seed",
+"new": {
+"nano-waste": {
+"first": 4,
+"peak": 5,
+"peak_tick": 24
+},
+"branchite": {
+"first": 4,
+"peak": 103,
+"peak_tick": 68
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"glass-block": 27,
+"nano-feed": 49,
+"nano-waste": 5,
+"branchite": 103
+},
+"lit": {
+"branchite": 3
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"glass-block": 27,
+"nano-feed": 49,
+"nano-waste": 5,
+"branchite": 103
+},
+"lit": {
+"branchite": 3
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"glass-block": 27,
+"nano-feed": 49,
+"nano-waste": 5,
+"branchite": 103
+},
+"lit": {
+"branchite": 3
+}
+}
+],
+"lit_peak": {
+"branchite": 12
+},
+"lit_end": {
+"branchite": 3
+},
+"goal": [
+"branchite",
+40,
+40
+],
+"energy": {
+"branchite": 74
+}
+},
+"M09A": {
+"role": "working",
+"caption": "1 WIDE CRACK, FED",
+"exp": "M09",
+"start": {
+"steel-plate": 1176,
+"nano-feed": 40,
+"morph-gel": 70
+},
+"end": {
+"steel-plate": 1176,
+"nano-feed": 5,
+"nano-waste": 70,
+"branchite": 47
+},
+"first": 4,
+"last": 1068,
+"verdict": "completed",
+"why": "branchite reached 40 at tick 20; then used up: morph-gel",
+"new": {
+"nano-waste": {
+"first": 4,
+"peak": 70,
+"peak_tick": 1068
+},
+"branchite": {
+"first": 4,
+"peak": 47,
+"peak_tick": 36
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steel-plate": 1176,
+"nano-feed": 5,
+"nano-waste": 35,
+"morph-gel": 35,
+"branchite": 47
+},
+"lit": {
+"branchite": 34
+}
+},
+{
+"tick": 236,
+"cells": {
+"steel-plate": 1176,
+"nano-feed": 5,
+"nano-waste": 35,
+"morph-gel": 35,
+"branchite": 47
+},
+"lit": {
+"branchite": 34
+}
+},
+{
+"tick": 760,
+"cells": {
+"steel-plate": 1176,
+"nano-feed": 5,
+"nano-waste": 35,
+"morph-gel": 35,
+"branchite": 47
+},
+"lit": {
+"branchite": 34
+}
+}
+],
+"lit_peak": {
+"branchite": 35
+},
+"lit_end": {
+"branchite": 34
+},
+"goal": [
+"branchite",
+40,
+20
+],
+"energy": {
+"branchite": 408
+}
+},
+"M09B": {
+"role": "control",
+"caption": "NOT FED",
+"exp": "M09",
+"start": {
+"steel-plate": 1216,
+"morph-gel": 70
+},
+"end": {
+"steel-plate": 1216,
+"nano-waste": 70
+},
+"first": 1068,
+"last": 1068,
+"verdict": "never started",
+"why": "branchite never grew; used up: morph-gel",
+"new": {
+"nano-waste": {
+"first": 1068,
+"peak": 70,
+"peak_tick": 1068
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steel-plate": 1216,
+"morph-gel": 70
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"steel-plate": 1216,
+"morph-gel": 70
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"steel-plate": 1216,
+"morph-gel": 70
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"goal": [
+"branchite",
+40,
+null
+],
+"energy": {}
+},
+"M09C": {
+"role": "variant",
+"caption": "3 WIDE CRACK, FED",
+"exp": "M09",
+"start": {
+"steel-plate": 1016,
+"nano-feed": 40,
+"morph-gel": 210
+},
+"end": {
+"steel-plate": 1016,
+"nano-feed": 5,
+"nano-waste": 210,
+"branchite": 47
+},
+"first": 4,
+"last": 1068,
+"verdict": "completed",
+"why": "branchite reached 40 at tick 16; then used up: morph-gel",
+"new": {
+"nano-waste": {
+"first": 4,
+"peak": 210,
+"peak_tick": 1068
+},
+"branchite": {
+"first": 4,
+"peak": 47,
+"peak_tick": 40
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steel-plate": 1016,
+"nano-feed": 5,
+"nano-waste": 35,
+"morph-gel": 175,
+"branchite": 47
+},
+"lit": {
+"branchite": 34
+}
+},
+{
+"tick": 236,
+"cells": {
+"steel-plate": 1016,
+"nano-feed": 5,
+"nano-waste": 35,
+"morph-gel": 175,
+"branchite": 47
+},
+"lit": {
+"branchite": 34
+}
+},
+{
+"tick": 760,
+"cells": {
+"steel-plate": 1016,
+"nano-feed": 5,
+"nano-waste": 35,
+"morph-gel": 175,
+"branchite": 47
+},
+"lit": {
+"branchite": 34
+}
+}
+],
+"lit_peak": {
+"branchite": 35
+},
+"lit_end": {
+"branchite": 34
+},
+"goal": [
+"branchite",
+40,
+16
+],
+"energy": {
+"branchite": 408
+}
+},
+"M09D": {
+"role": "variant",
+"caption": "OPEN PUDDLE ON SAND",
+"exp": "M09",
+"start": {
+"sand": 720,
+"nano-feed": 4,
+"morph-gel": 60
+},
+"end": {
+"sand": 720,
+"nano-feed": 4,
+"nano-waste": 60
+},
+"first": 1068,
+"last": 1068,
+"verdict": "never started",
+"why": "branchite never grew; used up: morph-gel",
+"new": {
+"nano-waste": {
+"first": 1068,
+"peak": 60,
+"peak_tick": 1068
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"sand": 720,
+"nano-feed": 4,
+"morph-gel": 60
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"sand": 720,
+"nano-feed": 4,
+"morph-gel": 60
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"sand": 720,
+"nano-feed": 4,
+"morph-gel": 60
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"goal": [
+"branchite",
+40,
+null
+],
+"energy": {}
+},
+"M10A": {
+"role": "working",
+"caption": "1 WIDE CRACK, FED",
+"exp": "M10",
+"start": {
+"steel-plate": 1176,
+"nano-feed": 40,
+"repair-gel": 70
+},
+"end": {
+"steel-plate": 1176,
+"nano-feed": 5,
+"nano-waste": 35,
+"repair-gel": 35,
+"scar-tissue": 35
+},
+"first": 4,
+"last": 8,
+"verdict": "completed",
+"why": "scar-tissue reached 35 at tick 8; then left: steel-plate, nano-feed, repair-gel",
+"new": {
+"nano-waste": {
+"first": 4,
+"peak": 35,
+"peak_tick": 8
+},
+"scar-tissue": {
+"first": 4,
+"peak": 35,
+"peak_tick": 8
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steel-plate": 1176,
+"nano-feed": 5,
+"nano-waste": 35,
+"repair-gel": 35,
+"scar-tissue": 35
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"steel-plate": 1176,
+"nano-feed": 5,
+"nano-waste": 35,
+"repair-gel": 35,
+"scar-tissue": 35
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"steel-plate": 1176,
+"nano-feed": 5,
+"nano-waste": 35,
+"repair-gel": 35,
+"scar-tissue": 35
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"goal": [
+"scar-tissue",
+35,
+8
+],
+"energy": {
+"repair-gel": 0
+}
+},
+"M10B": {
+"role": "control",
+"caption": "NOT FED",
+"exp": "M10",
+"start": {
+"steel-plate": 1216,
+"repair-gel": 70
+},
+"end": {
+"steel-plate": 1216,
+"repair-gel": 70
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steel-plate": 1216,
+"repair-gel": 70
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"steel-plate": 1216,
+"repair-gel": 70
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"steel-plate": 1216,
+"repair-gel": 70
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"repair-gel": 0
+}
+},
+"M10C": {
+"role": "variant",
+"caption": "3 WIDE CRACK, FED",
+"exp": "M10",
+"start": {
+"steel-plate": 1016,
+"nano-feed": 40,
+"repair-gel": 210
+},
+"end": {
+"steel-plate": 1016,
+"nano-feed": 23,
+"nano-waste": 17,
+"repair-gel": 193,
+"scar-tissue": 17
+},
+"first": 4,
+"last": 8,
+"verdict": "stuck halfway",
+"why": "scar-tissue never reached 35",
+"new": {
+"nano-waste": {
+"first": 4,
+"peak": 17,
+"peak_tick": 8
+},
+"scar-tissue": {
+"first": 4,
+"peak": 17,
+"peak_tick": 8
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steel-plate": 1016,
+"nano-feed": 23,
+"nano-waste": 17,
+"repair-gel": 193,
+"scar-tissue": 17
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"steel-plate": 1016,
+"nano-feed": 23,
+"nano-waste": 17,
+"repair-gel": 193,
+"scar-tissue": 17
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"steel-plate": 1016,
+"nano-feed": 23,
+"nano-waste": 17,
+"repair-gel": 193,
+"scar-tissue": 17
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"goal": [
+"scar-tissue",
+35,
+null
+],
+"energy": {
+"repair-gel": 0
+}
+},
+"M10D": {
+"role": "variant",
+"caption": "2 FEED PER CRACK",
+"exp": "M10",
+"start": {
+"steel-plate": 1206,
+"nano-feed": 10,
+"repair-gel": 70
+},
+"end": {
+"steel-plate": 1206,
+"nano-waste": 10,
+"repair-gel": 60,
+"scar-tissue": 10
+},
+"first": 4,
+"last": 4,
+"verdict": "ran until depleted",
+"why": "used up: nano-feed",
+"new": {
+"nano-waste": {
+"first": 4,
+"peak": 10,
+"peak_tick": 4
+},
+"scar-tissue": {
+"first": 4,
+"peak": 10,
+"peak_tick": 4
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steel-plate": 1206,
+"nano-waste": 10,
+"repair-gel": 60,
+"scar-tissue": 10
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"steel-plate": 1206,
+"nano-waste": 10,
+"repair-gel": 60,
+"scar-tissue": 10
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"steel-plate": 1206,
+"nano-waste": 10,
+"repair-gel": 60,
+"scar-tissue": 10
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"goal": [
+"scar-tissue",
+35,
+null
+],
+"energy": {
+"repair-gel": 0
+}
+},
+"M11A": {
+"role": "working",
+"caption": "FED VEIN",
+"exp": "M11",
+"start": {
+"glass": 288,
+"nano-feed": 8,
+"branchite": 1,
+"nutrient-vein": 40
+},
+"end": {
+"glass": 288,
+"nano-feed": 5,
+"nano-waste": 3,
+"branchite": 105,
+"nutrient-vein": 40
+},
+"first": 4,
+"last": 152,
+"verdict": "completed",
+"why": "branchite reached 60 at tick 128; then growth stopped with 95 energy unspent",
+"new": {
+"nano-waste": {
+"first": 4,
+"peak": 3,
+"peak_tick": 12
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"nano-feed": 5,
+"nano-waste": 3,
+"branchite": 33,
+"nutrient-vein": 40
+},
+"lit": {
+"nutrient-vein": 3
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"nano-feed": 5,
+"nano-waste": 3,
+"branchite": 105,
+"nutrient-vein": 40
+},
+"lit": {
+"branchite": 6
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"nano-feed": 5,
+"nano-waste": 3,
+"branchite": 105,
+"nutrient-vein": 40
+},
+"lit": {
+"branchite": 6
+}
+}
+],
+"lit_peak": {
+"nutrient-vein": 3,
+"branchite": 12
+},
+"lit_end": {
+"branchite": 6
+},
+"goal": [
+"branchite",
+60,
+128
+],
+"energy": {
+"nutrient-vein": 0,
+"branchite": 95
+}
+},
+"M11B": {
+"role": "control",
+"caption": "NO FEED",
+"exp": "M11",
+"start": {
+"glass": 288,
+"branchite": 1,
+"nutrient-vein": 40
+},
+"end": {
+"glass": 288,
+"branchite": 33,
+"nutrient-vein": 40
+},
+"first": 4,
+"last": 52,
+"verdict": "ran until depleted",
+"why": "growth energy spent: branchite",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"branchite": 33,
+"nutrient-vein": 40
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"branchite": 33,
+"nutrient-vein": 40
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"branchite": 33,
+"nutrient-vein": 40
+},
+"lit": {}
+}
+],
+"lit_peak": {
+"branchite": 3
+},
+"lit_end": {},
+"goal": [
+"branchite",
+60,
+null
+],
+"energy": {
+"nutrient-vein": 0,
+"branchite": 0
+}
+},
+"M11C": {
+"role": "variant",
+"caption": "VEIN CUT",
+"exp": "M11",
+"start": {
+"glass": 288,
+"nano-feed": 8,
+"branchite": 1,
+"nutrient-vein": 38
+},
+"end": {
+"glass": 288,
+"nano-feed": 5,
+"nano-waste": 3,
+"branchite": 33,
+"nutrient-vein": 38
+},
+"first": 4,
+"last": 48,
+"verdict": "ran until depleted",
+"why": "growth energy spent: branchite",
+"new": {
+"nano-waste": {
+"first": 4,
+"peak": 3,
+"peak_tick": 16
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"nano-feed": 5,
+"nano-waste": 3,
+"branchite": 33,
+"nutrient-vein": 38
+},
+"lit": {
+"nutrient-vein": 3
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"nano-feed": 5,
+"nano-waste": 3,
+"branchite": 33,
+"nutrient-vein": 38
+},
+"lit": {
+"nutrient-vein": 3
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"nano-feed": 5,
+"nano-waste": 3,
+"branchite": 33,
+"nutrient-vein": 38
+},
+"lit": {
+"nutrient-vein": 3
+}
+}
+],
+"lit_peak": {
+"nutrient-vein": 3,
+"branchite": 3
+},
+"lit_end": {
+"nutrient-vein": 3
+},
+"goal": [
+"branchite",
+60,
+null
+],
+"energy": {
+"nutrient-vein": 259,
+"branchite": 0
+}
+},
+"M11D": {
+"role": "variant",
+"caption": "INHIBITOR-CELL 148",
+"exp": "M11",
+"start": {
+"glass": 288,
+"nano-feed": 8,
+"branchite": 1,
+"inhibitor-cell": 1,
+"nutrient-vein": 40
+},
+"end": {
+"glass": 288,
+"nano-feed": 5,
+"nano-waste": 3,
+"branchite": 33,
+"inhibitor-cell": 1,
+"nutrient-vein": 40
+},
+"first": 4,
+"last": 52,
+"verdict": "ran until depleted",
+"why": "growth energy spent: branchite",
+"new": {
+"nano-waste": {
+"first": 4,
+"peak": 3,
+"peak_tick": 20
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"nano-feed": 5,
+"nano-waste": 3,
+"branchite": 33,
+"inhibitor-cell": 1,
+"nutrient-vein": 40
+},
+"lit": {
+"nutrient-vein": 3
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"nano-feed": 5,
+"nano-waste": 3,
+"branchite": 33,
+"inhibitor-cell": 1,
+"nutrient-vein": 40
+},
+"lit": {
+"nutrient-vein": 3
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"nano-feed": 5,
+"nano-waste": 3,
+"branchite": 33,
+"inhibitor-cell": 1,
+"nutrient-vein": 40
+},
+"lit": {
+"nutrient-vein": 3
+}
+}
+],
+"lit_peak": {
+"nutrient-vein": 3,
+"branchite": 3
+},
+"lit_end": {
+"nutrient-vein": 3
+},
+"goal": [
+"branchite",
+60,
+null
+],
+"energy": {
+"nutrient-vein": 258,
+"branchite": 0
+}
+},
+"M11E": {
+"role": "variant",
+"caption": "108 CELL VEIN",
+"exp": "M11",
+"start": {
+"glass": 456,
+"nano-feed": 6,
+"branchite": 1,
+"nutrient-vein": 107
+},
+"end": {
+"glass": 456,
+"nano-feed": 3,
+"nano-waste": 3,
+"branchite": 25,
+"nutrient-vein": 107
+},
+"first": 4,
+"last": 272,
+"verdict": "stuck halfway",
+"why": "branchite never reached 60",
+"new": {
+"nano-waste": {
+"first": 4,
+"peak": 3,
+"peak_tick": 16
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 456,
+"nano-feed": 3,
+"nano-waste": 3,
+"branchite": 25,
+"nutrient-vein": 107
+},
+"lit": {
+"nutrient-vein": 3,
+"branchite": 2
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 456,
+"nano-feed": 3,
+"nano-waste": 3,
+"branchite": 25,
+"nutrient-vein": 107
+},
+"lit": {
+"nutrient-vein": 3,
+"branchite": 2
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 456,
+"nano-feed": 3,
+"nano-waste": 3,
+"branchite": 25,
+"nutrient-vein": 107
+},
+"lit": {
+"branchite": 2
+}
+}
+],
+"lit_peak": {
+"nutrient-vein": 3,
+"branchite": 3
+},
+"lit_end": {
+"branchite": 2
+},
+"goal": [
+"branchite",
+60,
+null
+],
+"energy": {
+"nutrient-vein": 0,
+"branchite": 8
+}
+},
+"M12A": {
+"role": "working",
+"caption": "ON WOOD 7",
+"exp": "M12",
+"start": {
+"wood": 864,
+"grey-goo": 3
+},
+"end": {
+"wood": 842,
+"nano-waste": 25
+},
+"first": 4,
+"last": 100,
+"verdict": "ran until depleted",
+"why": "used up: grey-goo",
+"new": {
+"nano-waste": {
+"first": 20,
+"peak": 25,
+"peak_tick": 100
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wood": 842,
+"nano-waste": 23,
+"grey-goo": 2
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"wood": 842,
+"nano-waste": 25
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"wood": 842,
+"nano-waste": 25
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"M12B": {
+"role": "control",
+"caption": "ON RED-BRICK 43",
+"exp": "M12",
+"start": {
+"red-brick": 864,
+"grey-goo": 3
+},
+"end": {
+"red-brick": 864,
+"nano-waste": 3
+},
+"first": 192,
+"last": 192,
+"verdict": "ran until depleted",
+"why": "used up: grey-goo",
+"new": {
+"nano-waste": {
+"first": 192,
+"peak": 3,
+"peak_tick": 192
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"red-brick": 864,
+"grey-goo": 3
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"red-brick": 864,
+"nano-waste": 3
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"red-brick": 864,
+"nano-waste": 3
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"M12C": {
+"role": "variant",
+"caption": "INHIBITOR ROW",
+"exp": "M12",
+"start": {
+"wood": 864,
+"inhibitor-cell": 12,
+"grey-goo": 3
+},
+"end": {
+"wood": 864,
+"nano-waste": 3,
+"inhibitor-cell": 12
+},
+"first": 48,
+"last": 52,
+"verdict": "ran until depleted",
+"why": "used up: grey-goo",
+"new": {
+"nano-waste": {
+"first": 48,
+"peak": 3,
+"peak_tick": 52
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wood": 864,
+"nano-waste": 3,
+"inhibitor-cell": 12
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"wood": 864,
+"nano-waste": 3,
+"inhibitor-cell": 12
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"wood": 864,
+"nano-waste": 3,
+"inhibitor-cell": 12
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"M12D": {
+"role": "variant",
+"caption": "GLASS BREAK",
+"exp": "M12",
+"start": {
+"wood": 840,
+"glass": 24,
+"grey-goo": 3
+},
+"end": {
+"wood": 813,
+"glass": 24,
+"nano-waste": 30
+},
+"first": 4,
+"last": 100,
+"verdict": "ran until depleted",
+"why": "used up: grey-goo",
+"new": {
+"nano-waste": {
+"first": 16,
+"peak": 30,
+"peak_tick": 100
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wood": 813,
+"glass": 24,
+"nano-waste": 29,
+"grey-goo": 1
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"wood": 813,
+"glass": 24,
+"nano-waste": 30
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"wood": 813,
+"glass": 24,
+"nano-waste": 30
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"M12E": {
+"role": "variant",
+"caption": "ACID 12 POURED ON",
+"exp": "M12",
+"start": {
+"wood": 864,
+"acid": 48,
+"grey-goo": 3
+},
+"end": {
+"wood": 482,
+"acid": 23
+},
+"first": 4,
+"last": 1264,
+"verdict": "ran until depleted",
+"why": "used up: grey-goo",
+"new": {
+"nano-waste": {
+"first": 8,
+"peak": 4,
+"peak_tick": 8
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wood": 591,
+"acid": 41
+},
+"lit": {}
+},
+{
+"tick": 236,
+"cells": {
+"wood": 546,
+"acid": 34
+},
+"lit": {}
+},
+{
+"tick": 760,
+"cells": {
+"wood": 507,
+"acid": 26
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"M13A": {
+"role": "working",
+"caption": "GRANULES 138",
+"exp": "M13",
+"start": {
+"glass": 288,
+"conductive-granules": 24,
+"synaptech": 36,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"conductive-granules": 24,
+"synaptech": 36,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 2600,
+"verdict": "completed",
+"why": "memory-mesh reached 6 at tick 92; then kept running",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"conductive-granules": 24,
+"synaptech": 36,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 5,
+"pulse-cell": 1,
+"conductive-granules": 23
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"conductive-granules": 24,
+"synaptech": 36,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 16,
+"pulse-cell": 1,
+"conductive-granules": 23
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"conductive-granules": 24,
+"synaptech": 36,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"memory-mesh": 6,
+"synaptech": 7,
+"pulse-cell": 1,
+"conductive-granules": 24
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 6,
+"synaptech": 19,
+"pulse-cell": 1,
+"conductive-granules": 24
+},
+"lit_end": {
+"memory-mesh": 6,
+"synaptech": 5,
+"conductive-granules": 20
+},
+"goal": [
+"memory-mesh*",
+6,
+92
+],
+"energy": {
+"conductive-granules": 8,
+"pulse-cell": 0,
+"memory-mesh": 0,
+"synaptech": 9
+}
+},
+"M13B": {
+"role": "control",
+"caption": "SAND 2",
+"exp": "M13",
+"start": {
+"sand": 24,
+"glass": 288,
+"synaptech": 36,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"end": {
+"sand": 24,
+"glass": 288,
+"synaptech": 36,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 1264,
+"verdict": "never started",
+"why": "only the source ran",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"sand": 24,
+"glass": 288,
+"synaptech": 36,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"pulse-cell": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"sand": 24,
+"glass": 288,
+"synaptech": 36,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"pulse-cell": 1
+}
+},
+{
+"tick": 760,
+"cells": {
+"sand": 24,
+"glass": 288,
+"synaptech": 36,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"synaptech": 8,
+"pulse-cell": 1
+}
+}
+],
+"lit_peak": {
+"synaptech": 8,
+"pulse-cell": 1
+},
+"lit_end": {},
+"energy": {
+"synaptech": 0,
+"pulse-cell": 0,
+"memory-mesh": 0
+}
+},
+"M13C": {
+"role": "variant",
+"caption": "TOO FEW GRAINS",
+"exp": "M13",
+"start": {
+"glass": 288,
+"conductive-granules": 2,
+"synaptech": 36,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"conductive-granules": 2,
+"synaptech": 36,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 1264,
+"verdict": "stuck halfway",
+"why": "memory-mesh never reached 6",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"conductive-granules": 2,
+"synaptech": 36,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"pulse-cell": 1
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"conductive-granules": 2,
+"synaptech": 36,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"pulse-cell": 1,
+"conductive-granules": 2
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"conductive-granules": 2,
+"synaptech": 36,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"synaptech": 11,
+"pulse-cell": 1,
+"conductive-granules": 2
+}
+}
+],
+"lit_peak": {
+"synaptech": 16,
+"pulse-cell": 1,
+"conductive-granules": 2
+},
+"lit_end": {},
+"goal": [
+"memory-mesh*",
+6,
+null
+],
+"energy": {
+"synaptech": 0,
+"pulse-cell": 0,
+"memory-mesh": 0,
+"conductive-granules": 0
+}
+},
+"M13D": {
+"role": "variant",
+"caption": "16 CELL GAP FILLED",
+"exp": "M13",
+"start": {
+"glass": 288,
+"conductive-granules": 64,
+"synaptech": 24,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"end": {
+"glass": 288,
+"conductive-granules": 64,
+"synaptech": 24,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"first": 4,
+"last": 2600,
+"verdict": "stuck halfway",
+"why": "memory-mesh never reached 6",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 288,
+"conductive-granules": 64,
+"synaptech": 24,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"synaptech": 7,
+"pulse-cell": 1,
+"conductive-granules": 17
+}
+},
+{
+"tick": 236,
+"cells": {
+"glass": 288,
+"conductive-granules": 64,
+"synaptech": 24,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"synaptech": 6,
+"pulse-cell": 1,
+"conductive-granules": 14
+}
+},
+{
+"tick": 760,
+"cells": {
+"glass": 288,
+"conductive-granules": 64,
+"synaptech": 24,
+"pulse-cell": 1,
+"memory-mesh": 6
+},
+"lit": {
+"synaptech": 3,
+"pulse-cell": 1,
+"conductive-granules": 4
+}
+}
+],
+"lit_peak": {
+"synaptech": 14,
+"pulse-cell": 1,
+"conductive-granules": 17
+},
+"lit_end": {
+"synaptech": 8,
+"conductive-granules": 17
+},
+"goal": [
+"memory-mesh*",
+6,
+null
+],
+"energy": {
+"conductive-granules": 9,
+"pulse-cell": 0,
+"memory-mesh": 0,
+"synaptech": 23
+}
+}
+}
+}

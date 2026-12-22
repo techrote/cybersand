@@ -1,0 +1,6991 @@
+{
+"grid": "States",
+"sha256": "fd3d1b8f1933e149851efda62f46c069e039413fd2e7ebd46321c4f19551e35c",
+"width": 1408,
+"height": 704,
+"ticks": 2400,
+"workers": 2,
+"shells_intact": true,
+"ms_per_tick": 33.45,
+"pockets": {
+"S01A": {
+"role": "working",
+"caption": "STEAM",
+"exp": "S01",
+"start": {
+"steam": 576
+},
+"end": {
+"water": 616
+},
+"first": 184,
+"last": 184,
+"verdict": "ran until depleted",
+"why": "used up: steam",
+"new": {
+"water": {
+"first": 184,
+"peak": 616,
+"peak_tick": 544
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steam": 576
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 596
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 608
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S01B": {
+"role": "control",
+"caption": "SMOKE INSTEAD",
+"exp": "S01",
+"start": {
+"smoke": 576
+},
+"end": {},
+"first": 952,
+"last": 2236,
+"verdict": "never started",
+"why": "only the smoke aged out",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 576
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 576
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 576
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S01C": {
+"role": "variant",
+"caption": "THIN STEAM",
+"exp": "S01",
+"start": {
+"steam": 96
+},
+"end": {
+"water": 112
+},
+"first": 184,
+"last": 184,
+"verdict": "ran until depleted",
+"why": "used up: steam",
+"new": {
+"water": {
+"first": 184,
+"peak": 116,
+"peak_tick": 192
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steam": 96
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 112
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 112
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S01D": {
+"role": "variant",
+"caption": "OVER LAVA",
+"exp": "S01",
+"start": {
+"lava": 288,
+"steam": 288
+},
+"end": {
+"water": 328,
+"lava": 215,
+"stone": 73
+},
+"first": 184,
+"last": 376,
+"verdict": "ran until depleted",
+"why": "used up: steam",
+"new": {
+"water": {
+"first": 184,
+"peak": 344,
+"peak_tick": 376
+},
+"stone": {
+"first": 192,
+"peak": 73,
+"peak_tick": 200
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"lava": 288,
+"steam": 288
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 249,
+"lava": 215,
+"stone": 73,
+"steam": 73
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 328,
+"lava": 215,
+"stone": 73
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S02A": {
+"role": "working",
+"caption": "UNDER WAX",
+"exp": "S02",
+"start": {
+"fire": 576,
+"wax-block": 288
+},
+"end": {
+"smoke": 26,
+"wax-block": 15
+},
+"first": 4,
+"last": 1416,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"oil": {
+"first": 4,
+"peak": 162,
+"peak_tick": 192
+},
+"smoke": {
+"first": 52,
+"peak": 2189,
+"peak_tick": 1008
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 38,
+"fire": 640,
+"oil": 113,
+"wax-block": 175
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 387,
+"fire": 702,
+"oil": 155,
+"wax-block": 45
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 2147,
+"fire": 16,
+"oil": 15,
+"wax-block": 15
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S02B": {
+"role": "control",
+"caption": "FIRE ALONE",
+"exp": "S02",
+"start": {
+"fire": 576
+},
+"end": {},
+"first": 248,
+"last": 248,
+"verdict": "never started",
+"why": "only the fire aged out",
+"new": {
+"smoke": {
+"first": 248,
+"peak": 576,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"fire": 576
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"fire": 576
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 576
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S02C": {
+"role": "variant",
+"caption": "UNDER WOOD",
+"exp": "S02",
+"start": {
+"fire": 576,
+"wood": 288
+},
+"end": {
+"smoke": 18,
+"wood": 248
+},
+"first": 8,
+"last": 1132,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"smoke": {
+"first": 212,
+"peak": 634,
+"peak_tick": 1132
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"fire": 576,
+"wood": 288
+},
+"lit": {
+"wood": 15
+}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 2,
+"fire": 579,
+"wood": 288
+},
+"lit": {
+"wood": 36
+}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 604,
+"fire": 3,
+"wood": 251
+},
+"lit": {
+"wood": 3
+}
+}
+],
+"lit_peak": {
+"wood": 37
+},
+"lit_end": {},
+"energy": {}
+},
+"S02D": {
+"role": "variant",
+"caption": "ON WATER",
+"exp": "S02",
+"start": {
+"water": 336,
+"fire": 336
+},
+"end": {
+"water": 392
+},
+"first": 4,
+"last": 376,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"smoke": {
+"first": 4,
+"peak": 336,
+"peak_tick": 248
+},
+"steam": {
+"first": 4,
+"peak": 56,
+"peak_tick": 16
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 328,
+"smoke": 56,
+"fire": 280,
+"steam": 56
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 333,
+"smoke": 112,
+"fire": 224,
+"steam": 56
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 379,
+"smoke": 336
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S03A": {
+"role": "working",
+"caption": "FIRE BED",
+"exp": "S03",
+"start": {
+"fire": 576,
+"wood": 96
+},
+"end": {
+"wood": 71
+},
+"first": 4,
+"last": 720,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"smoke": {
+"first": 136,
+"peak": 580,
+"peak_tick": 644
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"fire": 576,
+"wood": 96
+},
+"lit": {
+"wood": 16
+}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 1,
+"fire": 577,
+"wood": 96
+},
+"lit": {
+"wood": 25
+}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 580,
+"wood": 71
+},
+"lit": {}
+}
+],
+"lit_peak": {
+"wood": 25
+},
+"lit_end": {},
+"energy": {}
+},
+"S03B": {
+"role": "control",
+"caption": "SMOKE BED",
+"exp": "S03",
+"start": {
+"smoke": 576,
+"wood": 96
+},
+"end": {
+"wood": 96
+},
+"first": 952,
+"last": 1884,
+"verdict": "never started",
+"why": "only the smoke aged out",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 576,
+"wood": 96
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 576,
+"wood": 96
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 576,
+"wood": 96
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S03C": {
+"role": "variant",
+"caption": "FIRE, WET BACK",
+"exp": "S03",
+"start": {
+"wall": 32,
+"water": 192,
+"fire": 576,
+"wood": 96
+},
+"end": {
+"wall": 32,
+"water": 192,
+"wood": 76
+},
+"first": 4,
+"last": 720,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"smoke": {
+"first": 248,
+"peak": 576,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 32,
+"water": 192,
+"fire": 576,
+"wood": 96
+},
+"lit": {
+"wood": 10
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 32,
+"water": 192,
+"fire": 576,
+"wood": 96
+},
+"lit": {
+"wood": 16
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 32,
+"water": 192,
+"smoke": 576,
+"wood": 76
+},
+"lit": {}
+}
+],
+"lit_peak": {
+"wood": 20
+},
+"lit_end": {},
+"energy": {}
+},
+"S03D": {
+"role": "variant",
+"caption": "LAVA BED",
+"exp": "S03",
+"start": {
+"wood": 112,
+"lava": 448
+},
+"end": {
+"wood": 112,
+"lava": 448
+},
+"first": 4,
+"last": 44,
+"verdict": "runs without using anything up",
+"why": "no starting material lost",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wood": 112,
+"lava": 448
+},
+"lit": {
+"wood": 56
+}
+},
+{
+"tick": 224,
+"cells": {
+"wood": 112,
+"lava": 448
+},
+"lit": {
+"wood": 56
+}
+},
+{
+"tick": 720,
+"cells": {
+"wood": 112,
+"lava": 448
+},
+"lit": {
+"wood": 56
+}
+}
+],
+"lit_peak": {
+"wood": 56
+},
+"lit_end": {
+"wood": 56
+},
+"energy": {}
+},
+"S03E": {
+"role": "variant",
+"caption": "BEAM LIT AT ONE END",
+"exp": "S03",
+"start": {
+"fire": 96,
+"wood": 192
+},
+"end": {
+"smoke": 7,
+"wood": 183
+},
+"first": 92,
+"last": 760,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"smoke": {
+"first": 160,
+"peak": 130,
+"peak_tick": 760
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"fire": 96,
+"wood": 192
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 2,
+"fire": 98,
+"wood": 192
+},
+"lit": {
+"wood": 8
+}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 129,
+"fire": 1,
+"wood": 183
+},
+"lit": {}
+}
+],
+"lit_peak": {
+"wood": 9
+},
+"lit_end": {},
+"energy": {}
+},
+"S03F": {
+"role": "variant",
+"caption": "SLATS IN FIRE",
+"exp": "S03",
+"start": {
+"fire": 576,
+"wood": 576
+},
+"end": {
+"smoke": 354,
+"fire": 6,
+"wood": 280
+},
+"first": 4,
+"last": 2400,
+"verdict": "still running",
+"why": "changing at tick 2400",
+"new": {
+"smoke": {
+"first": 64,
+"peak": 1091,
+"peak_tick": 1132
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 3,
+"fire": 583,
+"wood": 576
+},
+"lit": {
+"wood": 135
+}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 44,
+"fire": 595,
+"wood": 576
+},
+"lit": {
+"wood": 251
+}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 976,
+"fire": 14,
+"wood": 325
+},
+"lit": {
+"wood": 26
+}
+}
+],
+"lit_peak": {
+"wood": 269
+},
+"lit_end": {
+"wood": 5
+},
+"energy": {}
+},
+"S04A": {
+"role": "working",
+"caption": "wood 7",
+"exp": "S04",
+"start": {
+"wall": 104,
+"wood": 264,
+"lava": 312
+},
+"end": {
+"wall": 104,
+"smoke": 134,
+"fire": 8,
+"wood": 260,
+"lava": 312
+},
+"first": 4,
+"last": 1996,
+"verdict": "stuck halfway",
+"why": "left: wood, lava",
+"new": {
+"fire": {
+"first": 8,
+"peak": 8,
+"peak_tick": 2400
+},
+"smoke": {
+"first": 40,
+"peak": 145,
+"peak_tick": 1588
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 2,
+"fire": 1,
+"wood": 264,
+"lava": 312
+},
+"lit": {
+"wood": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 9,
+"fire": 1,
+"wood": 264,
+"lava": 312
+},
+"lit": {
+"wood": 44
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 42,
+"fire": 2,
+"wood": 264,
+"lava": 312
+},
+"lit": {
+"wood": 46
+}
+}
+],
+"lit_peak": {
+"wood": 48
+},
+"lit_end": {
+"wood": 46
+},
+"energy": {}
+},
+"S04B": {
+"role": "working",
+"caption": "oak-timber 46",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"oak-timber": 264
+},
+"end": {
+"wall": 104,
+"smoke": 75,
+"fire": 1,
+"lava": 312,
+"oak-timber": 264
+},
+"first": 4,
+"last": 32,
+"verdict": "runs without using anything up",
+"why": "no starting material lost",
+"new": {
+"fire": {
+"first": 52,
+"peak": 4,
+"peak_tick": 80
+},
+"smoke": {
+"first": 84,
+"peak": 92,
+"peak_tick": 1884
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 1,
+"fire": 4,
+"lava": 312,
+"oak-timber": 264
+},
+"lit": {
+"oak-timber": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 9,
+"lava": 312,
+"oak-timber": 264
+},
+"lit": {
+"oak-timber": 44
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 31,
+"fire": 1,
+"lava": 312,
+"oak-timber": 264
+},
+"lit": {
+"oak-timber": 44
+}
+}
+],
+"lit_peak": {
+"oak-timber": 44
+},
+"lit_end": {
+"oak-timber": 44
+},
+"energy": {}
+},
+"S04C": {
+"role": "working",
+"caption": "thatch 47",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"thatch": 264
+},
+"end": {
+"wall": 104,
+"smoke": 76,
+"fire": 1,
+"lava": 312,
+"thatch": 264
+},
+"first": 4,
+"last": 44,
+"verdict": "runs without using anything up",
+"why": "no starting material lost",
+"new": {
+"fire": {
+"first": 8,
+"peak": 5,
+"peak_tick": 288
+},
+"smoke": {
+"first": 40,
+"peak": 93,
+"peak_tick": 1884
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 3,
+"fire": 2,
+"lava": 312,
+"thatch": 264
+},
+"lit": {
+"thatch": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 10,
+"fire": 2,
+"lava": 312,
+"thatch": 264
+},
+"lit": {
+"thatch": 44
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 39,
+"fire": 3,
+"lava": 312,
+"thatch": 264
+},
+"lit": {
+"thatch": 44
+}
+}
+],
+"lit_peak": {
+"thatch": 44
+},
+"lit_end": {
+"thatch": 44
+},
+"energy": {}
+},
+"S04D": {
+"role": "working",
+"caption": "pine-planks 81",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"pine-planks": 264
+},
+"end": {
+"wall": 104,
+"smoke": 132,
+"fire": 5,
+"lava": 312,
+"pine-planks": 258
+},
+"first": 4,
+"last": 2368,
+"verdict": "still running",
+"why": "changing at tick 2368",
+"new": {
+"fire": {
+"first": 36,
+"peak": 8,
+"peak_tick": 1336
+},
+"smoke": {
+"first": 68,
+"peak": 154,
+"peak_tick": 1680
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 3,
+"fire": 3,
+"lava": 312,
+"pine-planks": 264
+},
+"lit": {
+"pine-planks": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 11,
+"fire": 3,
+"lava": 312,
+"pine-planks": 264
+},
+"lit": {
+"pine-planks": 45
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 44,
+"fire": 3,
+"lava": 312,
+"pine-planks": 263
+},
+"lit": {
+"pine-planks": 45
+}
+}
+],
+"lit_peak": {
+"pine-planks": 47
+},
+"lit_end": {
+"pine-planks": 46
+},
+"energy": {}
+},
+"S04E": {
+"role": "working",
+"caption": "birch-log 82",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"birch-log": 264
+},
+"end": {
+"wall": 104,
+"smoke": 83,
+"fire": 2,
+"lava": 312,
+"birch-log": 259
+},
+"first": 4,
+"last": 2368,
+"verdict": "still running",
+"why": "changing at tick 2368",
+"new": {
+"fire": {
+"first": 40,
+"peak": 6,
+"peak_tick": 320
+},
+"smoke": {
+"first": 72,
+"peak": 113,
+"peak_tick": 1884
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 1,
+"lava": 312,
+"birch-log": 264
+},
+"lit": {
+"birch-log": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 6,
+"fire": 2,
+"lava": 312,
+"birch-log": 264
+},
+"lit": {
+"birch-log": 44
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 34,
+"fire": 3,
+"lava": 312,
+"birch-log": 264
+},
+"lit": {
+"birch-log": 45
+}
+}
+],
+"lit_peak": {
+"birch-log": 46
+},
+"lit_end": {
+"birch-log": 44
+},
+"energy": {}
+},
+"S04F": {
+"role": "working",
+"caption": "oak-log 83",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"oak-log": 264
+},
+"end": {
+"wall": 104,
+"smoke": 98,
+"lava": 312,
+"oak-log": 262
+},
+"first": 4,
+"last": 2112,
+"verdict": "stuck halfway",
+"why": "left: lava, oak-log",
+"new": {
+"fire": {
+"first": 16,
+"peak": 4,
+"peak_tick": 260
+},
+"smoke": {
+"first": 48,
+"peak": 112,
+"peak_tick": 1996
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 1,
+"fire": 1,
+"lava": 312,
+"oak-log": 264
+},
+"lit": {
+"oak-log": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 6,
+"lava": 312,
+"oak-log": 264
+},
+"lit": {
+"oak-log": 44
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 23,
+"fire": 1,
+"lava": 312,
+"oak-log": 264
+},
+"lit": {
+"oak-log": 44
+}
+}
+],
+"lit_peak": {
+"oak-log": 46
+},
+"lit_end": {
+"oak-log": 44
+},
+"energy": {}
+},
+"S04G": {
+"role": "working",
+"caption": "walnut-panel 84",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"walnut-panel": 264
+},
+"end": {
+"wall": 104,
+"smoke": 100,
+"fire": 3,
+"lava": 312,
+"walnut-panel": 261
+},
+"first": 4,
+"last": 2368,
+"verdict": "still running",
+"why": "changing at tick 2368",
+"new": {
+"fire": {
+"first": 12,
+"peak": 7,
+"peak_tick": 1588
+},
+"smoke": {
+"first": 44,
+"peak": 111,
+"peak_tick": 1996
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 1,
+"fire": 2,
+"lava": 312,
+"walnut-panel": 264
+},
+"lit": {
+"walnut-panel": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 6,
+"fire": 2,
+"lava": 312,
+"walnut-panel": 264
+},
+"lit": {
+"walnut-panel": 44
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 28,
+"fire": 2,
+"lava": 312,
+"walnut-panel": 264
+},
+"lit": {
+"walnut-panel": 44
+}
+}
+],
+"lit_peak": {
+"walnut-panel": 47
+},
+"lit_end": {
+"walnut-panel": 45
+},
+"energy": {}
+},
+"S04H": {
+"role": "working",
+"caption": "mahogany-panel 85",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"mahogany-panel": 264
+},
+"end": {
+"wall": 104,
+"smoke": 80,
+"fire": 2,
+"lava": 312,
+"mahogany-panel": 263
+},
+"first": 4,
+"last": 544,
+"verdict": "stuck halfway",
+"why": "left: lava, mahogany-panel",
+"new": {
+"fire": {
+"first": 8,
+"peak": 4,
+"peak_tick": 92
+},
+"smoke": {
+"first": 40,
+"peak": 100,
+"peak_tick": 1780
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 4,
+"fire": 3,
+"lava": 312,
+"mahogany-panel": 264
+},
+"lit": {
+"mahogany-panel": 45
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 18,
+"fire": 2,
+"lava": 312,
+"mahogany-panel": 264
+},
+"lit": {
+"mahogany-panel": 45
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 51,
+"fire": 1,
+"lava": 312,
+"mahogany-panel": 263
+},
+"lit": {
+"mahogany-panel": 44
+}
+}
+],
+"lit_peak": {
+"mahogany-panel": 45
+},
+"lit_end": {
+"mahogany-panel": 44
+},
+"energy": {}
+},
+"S04I": {
+"role": "working",
+"caption": "bamboo 86",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"bamboo": 264
+},
+"end": {
+"wall": 104,
+"smoke": 95,
+"fire": 1,
+"lava": 312,
+"bamboo": 262
+},
+"first": 4,
+"last": 2112,
+"verdict": "stuck halfway",
+"why": "left: lava, bamboo",
+"new": {
+"fire": {
+"first": 8,
+"peak": 5,
+"peak_tick": 1196
+},
+"smoke": {
+"first": 40,
+"peak": 103,
+"peak_tick": 1996
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 2,
+"fire": 2,
+"lava": 312,
+"bamboo": 264
+},
+"lit": {
+"bamboo": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 7,
+"lava": 312,
+"bamboo": 264
+},
+"lit": {
+"bamboo": 44
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 28,
+"fire": 2,
+"lava": 312,
+"bamboo": 264
+},
+"lit": {
+"bamboo": 44
+}
+}
+],
+"lit_peak": {
+"bamboo": 45
+},
+"lit_end": {
+"bamboo": 44
+},
+"energy": {}
+},
+"S04J": {
+"role": "working",
+"caption": "plywood 87",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"plywood": 264
+},
+"end": {
+"wall": 104,
+"smoke": 79,
+"fire": 1,
+"lava": 312,
+"plywood": 264
+},
+"first": 4,
+"last": 52,
+"verdict": "runs without using anything up",
+"why": "no starting material lost",
+"new": {
+"fire": {
+"first": 4,
+"peak": 4,
+"peak_tick": 272
+},
+"smoke": {
+"first": 36,
+"peak": 87,
+"peak_tick": 1884
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 4,
+"fire": 3,
+"lava": 312,
+"plywood": 264
+},
+"lit": {
+"plywood": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 12,
+"fire": 1,
+"lava": 312,
+"plywood": 264
+},
+"lit": {
+"plywood": 44
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 34,
+"fire": 2,
+"lava": 312,
+"plywood": 264
+},
+"lit": {
+"plywood": 44
+}
+}
+],
+"lit_peak": {
+"plywood": 44
+},
+"lit_end": {
+"plywood": 44
+},
+"energy": {}
+},
+"S04K": {
+"role": "working",
+"caption": "driftwood 88",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"driftwood": 264
+},
+"end": {
+"wall": 104,
+"smoke": 108,
+"fire": 4,
+"lava": 312,
+"driftwood": 259
+},
+"first": 4,
+"last": 2368,
+"verdict": "still running",
+"why": "changing at tick 2368",
+"new": {
+"fire": {
+"first": 32,
+"peak": 6,
+"peak_tick": 2368
+},
+"smoke": {
+"first": 64,
+"peak": 123,
+"peak_tick": 1588
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 1,
+"fire": 4,
+"lava": 312,
+"driftwood": 264
+},
+"lit": {
+"driftwood": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 15,
+"fire": 2,
+"lava": 312,
+"driftwood": 264
+},
+"lit": {
+"driftwood": 44
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 49,
+"fire": 4,
+"lava": 312,
+"driftwood": 264
+},
+"lit": {
+"driftwood": 45
+}
+}
+],
+"lit_peak": {
+"driftwood": 46
+},
+"lit_end": {
+"driftwood": 44
+},
+"energy": {}
+},
+"S04L": {
+"role": "working",
+"caption": "cedar-shingles 89",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"cedar-shingles": 264
+},
+"end": {
+"wall": 104,
+"smoke": 75,
+"fire": 2,
+"lava": 312,
+"cedar-shingles": 264
+},
+"first": 4,
+"last": 48,
+"verdict": "runs without using anything up",
+"why": "no starting material lost",
+"new": {
+"fire": {
+"first": 12,
+"peak": 5,
+"peak_tick": 1884
+},
+"smoke": {
+"first": 44,
+"peak": 82,
+"peak_tick": 1996
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 3,
+"lava": 312,
+"cedar-shingles": 264
+},
+"lit": {
+"cedar-shingles": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 8,
+"fire": 2,
+"lava": 312,
+"cedar-shingles": 264
+},
+"lit": {
+"cedar-shingles": 44
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 28,
+"fire": 1,
+"lava": 312,
+"cedar-shingles": 264
+},
+"lit": {
+"cedar-shingles": 44
+}
+}
+],
+"lit_peak": {
+"cedar-shingles": 44
+},
+"lit_end": {
+"cedar-shingles": 44
+},
+"energy": {}
+},
+"S04M": {
+"role": "working",
+"caption": "charred-timber 90",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"charred-timber": 264
+},
+"end": {
+"wall": 104,
+"smoke": 63,
+"fire": 1,
+"lava": 312,
+"charred-timber": 261
+},
+"first": 4,
+"last": 852,
+"verdict": "stuck halfway",
+"why": "left: lava, charred-timber",
+"new": {
+"fire": {
+"first": 12,
+"peak": 8,
+"peak_tick": 544
+},
+"smoke": {
+"first": 44,
+"peak": 104,
+"peak_tick": 1588
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 4,
+"fire": 3,
+"lava": 312,
+"charred-timber": 264
+},
+"lit": {
+"charred-timber": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 13,
+"lava": 312,
+"charred-timber": 264
+},
+"lit": {
+"charred-timber": 45
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 59,
+"fire": 3,
+"lava": 312,
+"charred-timber": 263
+},
+"lit": {
+"charred-timber": 46
+}
+}
+],
+"lit_peak": {
+"charred-timber": 47
+},
+"lit_end": {
+"charred-timber": 44
+},
+"energy": {}
+},
+"S04N": {
+"role": "working",
+"caption": "cork 91",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"cork": 264
+},
+"end": {
+"wall": 104,
+"smoke": 100,
+"fire": 7,
+"lava": 312,
+"cork": 260
+},
+"first": 4,
+"last": 2368,
+"verdict": "still running",
+"why": "changing at tick 2368",
+"new": {
+"fire": {
+"first": 4,
+"peak": 7,
+"peak_tick": 2400
+},
+"smoke": {
+"first": 36,
+"peak": 131,
+"peak_tick": 1780
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 2,
+"lava": 312,
+"cork": 264
+},
+"lit": {
+"cork": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 9,
+"fire": 1,
+"lava": 312,
+"cork": 264
+},
+"lit": {
+"cork": 44
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 44,
+"fire": 2,
+"lava": 312,
+"cork": 264
+},
+"lit": {
+"cork": 45
+}
+}
+],
+"lit_peak": {
+"cork": 47
+},
+"lit_end": {
+"cork": 46
+},
+"energy": {}
+},
+"S04O": {
+"role": "working",
+"caption": "wicker 92",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"wicker": 264
+},
+"end": {
+"wall": 104,
+"smoke": 81,
+"fire": 4,
+"lava": 312,
+"wicker": 263
+},
+"first": 4,
+"last": 1884,
+"verdict": "stuck halfway",
+"why": "left: lava, wicker",
+"new": {
+"fire": {
+"first": 52,
+"peak": 4,
+"peak_tick": 88
+},
+"smoke": {
+"first": 84,
+"peak": 90,
+"peak_tick": 1884
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 1,
+"fire": 4,
+"lava": 312,
+"wicker": 264
+},
+"lit": {
+"wicker": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 8,
+"fire": 2,
+"lava": 312,
+"wicker": 264
+},
+"lit": {
+"wicker": 44
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 31,
+"fire": 2,
+"lava": 312,
+"wicker": 264
+},
+"lit": {
+"wicker": 44
+}
+}
+],
+"lit_peak": {
+"wicker": 44
+},
+"lit_end": {
+"wicker": 43
+},
+"energy": {}
+},
+"S04P": {
+"role": "working",
+"caption": "cardboard 93",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"cardboard": 264
+},
+"end": {
+"wall": 104,
+"smoke": 66,
+"fire": 2,
+"lava": 312,
+"cardboard": 262
+},
+"first": 4,
+"last": 1132,
+"verdict": "stuck halfway",
+"why": "left: lava, cardboard",
+"new": {
+"fire": {
+"first": 24,
+"peak": 7,
+"peak_tick": 100
+},
+"smoke": {
+"first": 56,
+"peak": 104,
+"peak_tick": 1500
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 2,
+"fire": 6,
+"lava": 312,
+"cardboard": 264
+},
+"lit": {
+"cardboard": 45
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 19,
+"fire": 3,
+"lava": 312,
+"cardboard": 264
+},
+"lit": {
+"cardboard": 45
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 64,
+"fire": 2,
+"lava": 312,
+"cardboard": 263
+},
+"lit": {
+"cardboard": 45
+}
+}
+],
+"lit_peak": {
+"cardboard": 45
+},
+"lit_end": {
+"cardboard": 44
+},
+"energy": {}
+},
+"S04Q": {
+"role": "working",
+"caption": "paper-screen 94",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"paper-screen": 264
+},
+"end": {
+"wall": 104,
+"smoke": 139,
+"fire": 4,
+"lava": 312,
+"paper-screen": 261
+},
+"first": 4,
+"last": 2368,
+"verdict": "still running",
+"why": "changing at tick 2368",
+"new": {
+"fire": {
+"first": 4,
+"peak": 5,
+"peak_tick": 88
+},
+"smoke": {
+"first": 36,
+"peak": 139,
+"peak_tick": 2400
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 5,
+"fire": 5,
+"lava": 312,
+"paper-screen": 264
+},
+"lit": {
+"paper-screen": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 18,
+"lava": 312,
+"paper-screen": 264
+},
+"lit": {
+"paper-screen": 44
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 37,
+"fire": 2,
+"lava": 312,
+"paper-screen": 264
+},
+"lit": {
+"paper-screen": 44
+}
+}
+],
+"lit_peak": {
+"paper-screen": 47
+},
+"lit_end": {
+"paper-screen": 46
+},
+"energy": {}
+},
+"S04R": {
+"role": "working",
+"caption": "tar-block 95",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"tar-block": 264
+},
+"end": {
+"wall": 104,
+"smoke": 75,
+"fire": 1,
+"lava": 312,
+"tar-block": 263
+},
+"first": 4,
+"last": 720,
+"verdict": "stuck halfway",
+"why": "left: lava, tar-block",
+"new": {
+"fire": {
+"first": 56,
+"peak": 4,
+"peak_tick": 608
+},
+"smoke": {
+"first": 88,
+"peak": 105,
+"peak_tick": 1884
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 1,
+"lava": 312,
+"tar-block": 264
+},
+"lit": {
+"tar-block": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 4,
+"fire": 3,
+"lava": 312,
+"tar-block": 264
+},
+"lit": {
+"tar-block": 45
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 38,
+"fire": 2,
+"lava": 312,
+"tar-block": 263
+},
+"lit": {
+"tar-block": 44
+}
+}
+],
+"lit_peak": {
+"tar-block": 45
+},
+"lit_end": {
+"tar-block": 44
+},
+"energy": {}
+},
+"S04S": {
+"role": "working",
+"caption": "acrylic-sheet 96",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"acrylic-sheet": 264
+},
+"end": {
+"wall": 104,
+"smoke": 89,
+"fire": 2,
+"lava": 312,
+"acrylic-sheet": 262
+},
+"first": 4,
+"last": 2368,
+"verdict": "still running",
+"why": "changing at tick 2368",
+"new": {
+"fire": {
+"first": 8,
+"peak": 5,
+"peak_tick": 200
+},
+"smoke": {
+"first": 40,
+"peak": 110,
+"peak_tick": 1780
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 2,
+"fire": 3,
+"lava": 312,
+"acrylic-sheet": 264
+},
+"lit": {
+"acrylic-sheet": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 10,
+"fire": 3,
+"lava": 312,
+"acrylic-sheet": 264
+},
+"lit": {
+"acrylic-sheet": 44
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 34,
+"fire": 3,
+"lava": 312,
+"acrylic-sheet": 264
+},
+"lit": {
+"acrylic-sheet": 45
+}
+}
+],
+"lit_peak": {
+"acrylic-sheet": 47
+},
+"lit_end": {
+"acrylic-sheet": 47
+},
+"energy": {}
+},
+"S04T": {
+"role": "working",
+"caption": "moss-wall 97",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"moss-wall": 264
+},
+"end": {
+"wall": 104,
+"smoke": 159,
+"fire": 4,
+"lava": 312,
+"moss-wall": 256
+},
+"first": 4,
+"last": 2368,
+"verdict": "still running",
+"why": "changing at tick 2368",
+"new": {
+"fire": {
+"first": 44,
+"peak": 9,
+"peak_tick": 1884
+},
+"smoke": {
+"first": 76,
+"peak": 159,
+"peak_tick": 2400
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"smoke": 1,
+"fire": 2,
+"lava": 312,
+"moss-wall": 264
+},
+"lit": {
+"moss-wall": 44
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"smoke": 11,
+"lava": 312,
+"moss-wall": 264
+},
+"lit": {
+"moss-wall": 44
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"smoke": 51,
+"fire": 5,
+"lava": 312,
+"moss-wall": 264
+},
+"lit": {
+"moss-wall": 46
+}
+}
+],
+"lit_peak": {
+"moss-wall": 48
+},
+"lit_end": {
+"moss-wall": 46
+},
+"energy": {}
+},
+"S04U": {
+"role": "control",
+"caption": "red-brick 43",
+"exp": "S04",
+"start": {
+"wall": 104,
+"lava": 312,
+"red-brick": 264
+},
+"end": {
+"wall": 104,
+"lava": 312,
+"red-brick": 264
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 104,
+"lava": 312,
+"red-brick": 264
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 104,
+"lava": 312,
+"red-brick": 264
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 104,
+"lava": 312,
+"red-brick": 264
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S05A": {
+"role": "working",
+"caption": "FIRE LIT",
+"exp": "S05",
+"start": {
+"fire": 36,
+"gunpowder": 100
+},
+"end": {},
+"first": 4,
+"last": 260,
+"verdict": "ran until depleted",
+"why": "used up: fire, gunpowder",
+"new": {
+"smoke": {
+"first": 68,
+"peak": 136,
+"peak_tick": 260
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 37,
+"fire": 99
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 37,
+"fire": 99
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 136
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S05B": {
+"role": "control",
+"caption": "SMOKE LIT",
+"exp": "S05",
+"start": {
+"smoke": 36,
+"gunpowder": 100
+},
+"end": {
+"gunpowder": 100
+},
+"first": 1680,
+"last": 2112,
+"verdict": "never started",
+"why": "only the smoke aged out",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 36,
+"gunpowder": 100
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 36,
+"gunpowder": 100
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 36,
+"gunpowder": 100
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S05C": {
+"role": "variant",
+"caption": "GAP OF 1",
+"exp": "S05",
+"start": {
+"fire": 36,
+"gunpowder": 98
+},
+"end": {},
+"first": 4,
+"last": 272,
+"verdict": "ran until depleted",
+"why": "used up: fire, gunpowder",
+"new": {
+"smoke": {
+"first": 68,
+"peak": 134,
+"peak_tick": 272
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 27,
+"fire": 107
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 27,
+"fire": 107
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 134
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S05D": {
+"role": "variant",
+"caption": "GAP OF 12",
+"exp": "S05",
+"start": {
+"fire": 36,
+"gunpowder": 76
+},
+"end": {
+"gunpowder": 36
+},
+"first": 4,
+"last": 260,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"smoke": {
+"first": 68,
+"peak": 76,
+"peak_tick": 260
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 13,
+"fire": 63,
+"gunpowder": 36
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 13,
+"fire": 63,
+"gunpowder": 36
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 76,
+"gunpowder": 36
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S06A": {
+"role": "working",
+"caption": "FIRE ON TOP",
+"exp": "S06",
+"start": {
+"fire": 448,
+"coal": 672
+},
+"end": {
+"smoke": 1073,
+"fire": 134,
+"dust": 12,
+"coal": 373
+},
+"first": 4,
+"last": 2400,
+"verdict": "still running",
+"why": "changing at tick 2400",
+"new": {
+"smoke": {
+"first": 40,
+"peak": 1323,
+"peak_tick": 1132
+},
+"dust": {
+"first": 336,
+"peak": 48,
+"peak_tick": 336
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 45,
+"fire": 477,
+"coal": 672
+},
+"lit": {
+"coal": 56
+}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 122,
+"fire": 552,
+"coal": 672
+},
+"lit": {
+"coal": 56
+}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 990,
+"fire": 83,
+"dust": 19,
+"coal": 597
+},
+"lit": {
+"coal": 37
+}
+}
+],
+"lit_peak": {
+"coal": 61
+},
+"lit_end": {
+"coal": 46
+},
+"energy": {}
+},
+"S06B": {
+"role": "control",
+"caption": "SMOKE ON TOP",
+"exp": "S06",
+"start": {
+"smoke": 448,
+"coal": 672
+},
+"end": {
+"coal": 672
+},
+"first": 952,
+"last": 2236,
+"verdict": "never started",
+"why": "only the smoke aged out",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 448,
+"coal": 672
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 448,
+"coal": 672
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 448,
+"coal": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S06C": {
+"role": "variant",
+"caption": "WATER QUENCH",
+"exp": "S06",
+"start": {
+"water": 256,
+"fire": 160,
+"coal": 560
+},
+"end": {
+"water": 280,
+"coal": 560
+},
+"first": 4,
+"last": 376,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"smoke": {
+"first": 20,
+"peak": 200,
+"peak_tick": 376
+},
+"steam": {
+"first": 72,
+"peak": 1,
+"peak_tick": 72
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 276,
+"smoke": 21,
+"fire": 173,
+"steam": 1,
+"coal": 560
+},
+"lit": {
+"coal": 14
+}
+},
+{
+"tick": 224,
+"cells": {
+"water": 280,
+"smoke": 22,
+"fire": 178,
+"steam": 1,
+"coal": 560
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 280,
+"smoke": 200,
+"coal": 560
+},
+"lit": {}
+}
+],
+"lit_peak": {
+"coal": 21
+},
+"lit_end": {},
+"energy": {}
+},
+"S06D": {
+"role": "variant",
+"caption": "LAVA BED",
+"exp": "S06",
+"start": {
+"lava": 448,
+"coal": 224
+},
+"end": {
+"lava": 448,
+"coal": 224
+},
+"first": 4,
+"last": 4,
+"verdict": "runs without using anything up",
+"why": "no starting material lost",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"lava": 448,
+"coal": 224
+},
+"lit": {
+"coal": 56
+}
+},
+{
+"tick": 224,
+"cells": {
+"lava": 448,
+"coal": 224
+},
+"lit": {
+"coal": 56
+}
+},
+{
+"tick": 720,
+"cells": {
+"lava": 448,
+"coal": 224
+},
+"lit": {
+"coal": 56
+}
+}
+],
+"lit_peak": {
+"coal": 56
+},
+"lit_end": {
+"coal": 56
+},
+"energy": {}
+},
+"S07A": {
+"role": "working",
+"caption": "FIRE ON TOP",
+"exp": "S07",
+"start": {
+"fire": 448,
+"oil": 560
+},
+"end": {
+"smoke": 2
+},
+"first": 16,
+"last": 760,
+"verdict": "ran until depleted",
+"why": "used up: fire, oil",
+"new": {
+"smoke": {
+"first": 48,
+"peak": 746,
+"peak_tick": 760
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 63,
+"fire": 519,
+"oil": 560
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 239,
+"fire": 453,
+"oil": 2
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 745,
+"fire": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S07B": {
+"role": "control",
+"caption": "SMOKE ON TOP",
+"exp": "S07",
+"start": {
+"smoke": 448,
+"oil": 560
+},
+"end": {
+"oil": 560
+},
+"first": 952,
+"last": 2236,
+"verdict": "never started",
+"why": "only the smoke aged out",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 448,
+"oil": 560
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 448,
+"oil": 560
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 448,
+"oil": 560
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S07C": {
+"role": "variant",
+"caption": "SLICK ON WATER",
+"exp": "S07",
+"start": {
+"water": 784,
+"fire": 128,
+"oil": 168
+},
+"end": {
+"water": 784,
+"smoke": 2,
+"oil": 56
+},
+"first": 12,
+"last": 644,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"smoke": {
+"first": 44,
+"peak": 509,
+"peak_tick": 644
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 784,
+"smoke": 102,
+"fire": 194,
+"oil": 168
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 784,
+"smoke": 294,
+"fire": 136,
+"oil": 59
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 784,
+"smoke": 509,
+"oil": 56
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S07D": {
+"role": "variant",
+"caption": "ONE SPARK",
+"exp": "S07",
+"start": {
+"oil": 560,
+"spark": 1
+},
+"end": {
+"smoke": 8
+},
+"first": 4,
+"last": 952,
+"verdict": "ran until depleted",
+"why": "used up: oil, spark",
+"new": {
+"fire": {
+"first": 4,
+"peak": 87,
+"peak_tick": 80
+},
+"smoke": {
+"first": 44,
+"peak": 375,
+"peak_tick": 952
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 82,
+"fire": 84,
+"oil": 559
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 297,
+"fire": 8,
+"oil": 2
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 362,
+"fire": 1,
+"oil": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S08A": {
+"role": "working",
+"caption": "FIRE ON TOP",
+"exp": "S08",
+"start": {
+"fire": 448,
+"dust": 560
+},
+"end": {},
+"first": 4,
+"last": 260,
+"verdict": "ran until depleted",
+"why": "used up: fire, dust",
+"new": {
+"smoke": {
+"first": 44,
+"peak": 1008,
+"peak_tick": 260
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 557,
+"fire": 451
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 557,
+"fire": 451
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 1008
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S08B": {
+"role": "control",
+"caption": "SMOKE ON TOP",
+"exp": "S08",
+"start": {
+"smoke": 448,
+"dust": 560
+},
+"end": {
+"dust": 560
+},
+"first": 952,
+"last": 2112,
+"verdict": "never started",
+"why": "only the smoke aged out",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 448,
+"dust": 560
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 448,
+"dust": 560
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 448,
+"dust": 560
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S08C": {
+"role": "variant",
+"caption": "THIN TRAIL",
+"exp": "S08",
+"start": {
+"fire": 36,
+"dust": 100
+},
+"end": {},
+"first": 4,
+"last": 248,
+"verdict": "ran until depleted",
+"why": "used up: fire, dust",
+"new": {
+"smoke": {
+"first": 44,
+"peak": 136,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 98,
+"fire": 38
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 100,
+"fire": 36
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 136
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S08D": {
+"role": "variant",
+"caption": "GAP OF 3",
+"exp": "S08",
+"start": {
+"fire": 36,
+"dust": 94
+},
+"end": {},
+"first": 4,
+"last": 260,
+"verdict": "ran until depleted",
+"why": "used up: fire, dust",
+"new": {
+"smoke": {
+"first": 44,
+"peak": 130,
+"peak_tick": 260
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 75,
+"fire": 55
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 93,
+"fire": 37
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 130
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S09A": {
+"role": "working",
+"caption": "4 CELL WIRE",
+"exp": "S09",
+"start": {
+"wall": 436,
+"water": 506,
+"cloner": 1,
+"metal": 4,
+"spark": 3
+},
+"end": {
+"wall": 436,
+"water": 509,
+"cloner": 1,
+"metal": 4
+},
+"first": 4,
+"last": 52,
+"verdict": "ran until depleted",
+"why": "used up: spark",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 436,
+"water": 526,
+"cloner": 1,
+"metal": 4
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 436,
+"water": 513,
+"cloner": 1,
+"metal": 4
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 436,
+"water": 509,
+"cloner": 1,
+"metal": 4
+},
+"lit": {}
+}
+],
+"lit_peak": {
+"metal": 4
+},
+"lit_end": {},
+"energy": {}
+},
+"S09B": {
+"role": "control",
+"caption": "NO SPARK",
+"exp": "S09",
+"start": {
+"wall": 436,
+"water": 506,
+"metal": 4
+},
+"end": {
+"wall": 436,
+"water": 509,
+"metal": 4
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 436,
+"water": 525,
+"metal": 4
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 436,
+"water": 512,
+"metal": 4
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 436,
+"water": 509,
+"metal": 4
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S09C": {
+"role": "variant",
+"caption": "16 CELL WIRE",
+"exp": "S09",
+"start": {
+"wall": 556,
+"water": 374,
+"cloner": 1,
+"metal": 16,
+"spark": 3
+},
+"end": {
+"wall": 556,
+"water": 377,
+"cloner": 1,
+"metal": 16,
+"spark": 1
+},
+"first": 4,
+"last": 2400,
+"verdict": "still running",
+"why": "changing at tick 2400",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 556,
+"water": 383,
+"cloner": 1,
+"metal": 16,
+"spark": 1
+},
+"lit": {
+"metal": 3
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 556,
+"water": 378,
+"cloner": 1,
+"metal": 16,
+"spark": 3
+},
+"lit": {
+"metal": 3
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 556,
+"water": 377,
+"cloner": 1,
+"metal": 16,
+"spark": 2
+},
+"lit": {
+"metal": 1
+}
+}
+],
+"lit_peak": {
+"metal": 5
+},
+"lit_end": {
+"metal": 3
+},
+"energy": {}
+},
+"S09D": {
+"role": "variant",
+"caption": "WROUGHT-IRON 50",
+"exp": "S09",
+"start": {
+"wall": 436,
+"water": 506,
+"cloner": 1,
+"spark": 3,
+"wrought-iron": 4
+},
+"end": {
+"wall": 436,
+"water": 509,
+"cloner": 1,
+"spark": 3,
+"wrought-iron": 4
+},
+"first": 8,
+"last": 16,
+"verdict": "runs without using anything up",
+"why": "no starting material lost",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 436,
+"water": 527,
+"cloner": 1,
+"spark": 3,
+"wrought-iron": 4
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 436,
+"water": 514,
+"cloner": 1,
+"spark": 3,
+"wrought-iron": 4
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 436,
+"water": 509,
+"cloner": 1,
+"spark": 3,
+"wrought-iron": 4
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S09E": {
+"role": "variant",
+"caption": "CUT WIRE",
+"exp": "S09",
+"start": {
+"wall": 476,
+"water": 462,
+"cloner": 1,
+"metal": 6,
+"spark": 3
+},
+"end": {
+"wall": 476,
+"water": 465,
+"cloner": 1,
+"metal": 6,
+"spark": 3
+},
+"first": 4,
+"last": 2400,
+"verdict": "still running",
+"why": "changing at tick 2400",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 476,
+"water": 480,
+"cloner": 1,
+"metal": 6,
+"spark": 2
+},
+"lit": {
+"metal": 3
+}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 476,
+"water": 471,
+"cloner": 1,
+"metal": 6,
+"spark": 3
+},
+"lit": {
+"metal": 3
+}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 476,
+"water": 465,
+"cloner": 1,
+"metal": 6,
+"spark": 2
+},
+"lit": {
+"metal": 3
+}
+}
+],
+"lit_peak": {
+"metal": 4
+},
+"lit_end": {
+"metal": 2
+},
+"energy": {}
+},
+"S10A": {
+"role": "working",
+"caption": "OPEN AIR",
+"exp": "S10",
+"start": {
+"cement": 224
+},
+"end": {
+"concrete": 224
+},
+"first": 376,
+"last": 900,
+"verdict": "ran until depleted",
+"why": "used up: cement",
+"new": {
+"concrete": {
+"first": 376,
+"peak": 224,
+"peak_tick": 900
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"cement": 224
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"cement": 224
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"cement": 56,
+"concrete": 168
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S10B": {
+"role": "control",
+"caption": "SEALED NO AIR",
+"exp": "S10",
+"start": {
+"wall": 112,
+"cement": 448
+},
+"end": {
+"wall": 112,
+"cement": 448
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 112,
+"cement": 448
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 112,
+"cement": 448
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 112,
+"cement": 448
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S10C": {
+"role": "variant",
+"caption": "UNDER WATER",
+"exp": "S10",
+"start": {
+"water": 336,
+"cement": 224
+},
+"end": {
+"water": 336,
+"concrete": 224
+},
+"first": 92,
+"last": 644,
+"verdict": "ran until depleted",
+"why": "used up: cement",
+"new": {
+"concrete": {
+"first": 92,
+"peak": 224,
+"peak_tick": 644
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 336,
+"cement": 224
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 336,
+"cement": 168,
+"concrete": 56
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 336,
+"concrete": 224
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S10D": {
+"role": "variant",
+"caption": "DEEP POUR",
+"exp": "S10",
+"start": {
+"cement": 1344
+},
+"end": {
+"cement": 672,
+"concrete": 672
+},
+"first": 376,
+"last": 2368,
+"verdict": "still running",
+"why": "changing at tick 2368",
+"new": {
+"concrete": {
+"first": 376,
+"peak": 672,
+"peak_tick": 2368
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"cement": 1344
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"cement": 1344
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"cement": 1176,
+"concrete": 168
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S10E": {
+"role": "variant",
+"caption": "ON CONCRETE SEALED",
+"exp": "S10",
+"start": {
+"wall": 112,
+"cement": 224,
+"concrete": 336
+},
+"end": {
+"wall": 112,
+"concrete": 560
+},
+"first": 184,
+"last": 720,
+"verdict": "ran until depleted",
+"why": "used up: cement",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 112,
+"cement": 224,
+"concrete": 336
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 112,
+"cement": 168,
+"concrete": 392
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 112,
+"concrete": 560
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S11A": {
+"role": "working",
+"caption": "SINGLE DROPS",
+"exp": "S11",
+"start": {
+"wall": 63,
+"molten-glass": 9
+},
+"end": {
+"wall": 63,
+"glass": 9
+},
+"first": 720,
+"last": 720,
+"verdict": "ran until depleted",
+"why": "used up: molten-glass",
+"new": {
+"glass": {
+"first": 720,
+"peak": 9,
+"peak_tick": 720
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 63,
+"molten-glass": 9
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 63,
+"molten-glass": 9
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 63,
+"glass": 9
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S11B": {
+"role": "control",
+"caption": "POOL STAYS HOT",
+"exp": "S11",
+"start": {
+"molten-glass": 672
+},
+"end": {
+"molten-glass": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"molten-glass": 672
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"molten-glass": 672
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"molten-glass": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S11C": {
+"role": "variant",
+"caption": "DROPS BY LAVA",
+"exp": "S11",
+"start": {
+"wall": 63,
+"lava": 9,
+"molten-glass": 9
+},
+"end": {
+"wall": 63,
+"lava": 9,
+"molten-glass": 9
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 63,
+"lava": 9,
+"molten-glass": 9
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 63,
+"lava": 9,
+"molten-glass": 9
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 63,
+"lava": 9,
+"molten-glass": 9
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S11D": {
+"role": "variant",
+"caption": "POOL + WATER",
+"exp": "S11",
+"start": {
+"water": 448,
+"molten-glass": 336
+},
+"end": {
+"water": 479,
+"glass": 56,
+"molten-glass": 280
+},
+"first": 4,
+"last": 184,
+"verdict": "stuck halfway",
+"why": "left: water, molten-glass",
+"new": {
+"steam": {
+"first": 4,
+"peak": 56,
+"peak_tick": 4
+},
+"glass": {
+"first": 4,
+"peak": 56,
+"peak_tick": 4
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 411,
+"steam": 56,
+"glass": 56,
+"molten-glass": 280
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 478,
+"glass": 56,
+"molten-glass": 280
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 482,
+"glass": 56,
+"molten-glass": 280
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S12A": {
+"role": "working",
+"caption": "ON WOOD",
+"exp": "S12",
+"start": {
+"wood": 448,
+"lava": 224
+},
+"end": {
+"wood": 448,
+"lava": 224
+},
+"first": 4,
+"last": 56,
+"verdict": "runs without using anything up",
+"why": "no starting material lost",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wood": 448,
+"lava": 224
+},
+"lit": {
+"wood": 56
+}
+},
+{
+"tick": 224,
+"cells": {
+"wood": 448,
+"lava": 224
+},
+"lit": {
+"wood": 56
+}
+},
+{
+"tick": 720,
+"cells": {
+"wood": 448,
+"lava": 224
+},
+"lit": {
+"wood": 56
+}
+}
+],
+"lit_peak": {
+"wood": 56
+},
+"lit_end": {
+"wood": 56
+},
+"energy": {}
+},
+"S12B": {
+"role": "control",
+"caption": "ON RED-BRICK",
+"exp": "S12",
+"start": {
+"lava": 224,
+"red-brick": 448
+},
+"end": {
+"lava": 224,
+"red-brick": 448
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"lava": 224,
+"red-brick": 448
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"lava": 224,
+"red-brick": 448
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"lava": 224,
+"red-brick": 448
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S12C": {
+"role": "variant",
+"caption": "ON ICE",
+"exp": "S12",
+"start": {
+"lava": 224,
+"ice": 448
+},
+"end": {
+"ice": 492,
+"stone": 224
+},
+"first": 4,
+"last": 1068,
+"verdict": "ran until depleted",
+"why": "used up: lava",
+"new": {
+"water": {
+"first": 4,
+"peak": 428,
+"peak_tick": 192
+},
+"stone": {
+"first": 4,
+"peak": 224,
+"peak_tick": 20
+},
+"steam": {
+"first": 4,
+"peak": 206,
+"peak_tick": 16
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 138,
+"ice": 150,
+"stone": 224,
+"steam": 205
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 315,
+"ice": 177,
+"stone": 224
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 19,
+"ice": 473,
+"stone": 224
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S12D": {
+"role": "variant",
+"caption": "SHELF ABOVE",
+"exp": "S12",
+"start": {
+"wood": 288,
+"lava": 336
+},
+"end": {
+"wood": 288,
+"lava": 336
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wood": 288,
+"lava": 336
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wood": 288,
+"lava": 336
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wood": 288,
+"lava": 336
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S13A": {
+"role": "working",
+"caption": "IN WATER 3",
+"exp": "S13",
+"start": {
+"water": 992,
+"ice": 128
+},
+"end": {
+"ice": 1116
+},
+"first": 4,
+"last": 760,
+"verdict": "ran until depleted",
+"why": "used up: water",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 795,
+"ice": 334
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 436,
+"ice": 682
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 1,
+"ice": 1115
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S13B": {
+"role": "control",
+"caption": "IN BRINE 24",
+"exp": "S13",
+"start": {
+"ice": 128,
+"brine": 992
+},
+"end": {
+"ice": 128,
+"brine": 992
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"ice": 128,
+"brine": 992
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"ice": 128,
+"brine": 992
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"ice": 128,
+"brine": 992
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S13C": {
+"role": "variant",
+"caption": "NEAR FIRE",
+"exp": "S13",
+"start": {
+"fire": 384,
+"ice": 480
+},
+"end": {
+"water": 168,
+"ice": 520
+},
+"first": 4,
+"last": 440,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"water": {
+"first": 4,
+"peak": 199,
+"peak_tick": 200
+},
+"smoke": {
+"first": 4,
+"peak": 384,
+"peak_tick": 248
+},
+"steam": {
+"first": 4,
+"peak": 72,
+"peak_tick": 44
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 106,
+"smoke": 286,
+"fire": 98,
+"ice": 426,
+"steam": 64
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 188,
+"smoke": 361,
+"fire": 23,
+"ice": 462,
+"steam": 5
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 168,
+"smoke": 384,
+"ice": 520
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S13D": {
+"role": "variant",
+"caption": "SCATTERED SEEDS",
+"exp": "S13",
+"start": {
+"water": 1036,
+"ice": 84
+},
+"end": {
+"ice": 1123
+},
+"first": 4,
+"last": 212,
+"verdict": "ran until depleted",
+"why": "used up: water",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 264,
+"ice": 859
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"ice": 1123
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"ice": 1123
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S14A": {
+"role": "working",
+"caption": "ON RED-BRICK 43",
+"exp": "S14",
+"start": {
+"acid": 56,
+"red-brick": 896
+},
+"end": {
+"acid": 8,
+"red-brick": 306
+},
+"first": 4,
+"last": 2400,
+"verdict": "still running",
+"why": "changing at tick 2400",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"acid": 24,
+"red-brick": 354
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"acid": 15,
+"red-brick": 323
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"acid": 12,
+"red-brick": 316
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S14B": {
+"role": "control",
+"caption": "ON WALL 1",
+"exp": "S14",
+"start": {
+"wall": 896,
+"acid": 56
+},
+"end": {
+"wall": 896,
+"acid": 56
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 896,
+"acid": 56
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 896,
+"acid": 56
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 896,
+"acid": 56
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S14C": {
+"role": "variant",
+"caption": "8 DEEP",
+"exp": "S14",
+"start": {
+"acid": 448,
+"red-brick": 896
+},
+"end": {
+"acid": 430
+},
+"first": 4,
+"last": 96,
+"verdict": "ran until depleted",
+"why": "used up: red-brick",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"acid": 430,
+"red-brick": 4
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"acid": 430
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"acid": 430
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S14D": {
+"role": "variant",
+"caption": "THIN PLATE",
+"exp": "S14",
+"start": {
+"acid": 56,
+"red-brick": 56,
+"marble": 336
+},
+"end": {
+"salt": 49,
+"red-brick": 34,
+"marble": 266
+},
+"first": 4,
+"last": 40,
+"verdict": "ran until depleted",
+"why": "used up: acid",
+"new": {
+"salt": {
+"first": 12,
+"peak": 49,
+"peak_tick": 40
+},
+"foam": {
+"first": 12,
+"peak": 54,
+"peak_tick": 40
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"salt": 49,
+"foam": 54,
+"red-brick": 34,
+"marble": 266
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"salt": 49,
+"red-brick": 34,
+"marble": 266
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"salt": 49,
+"red-brick": 34,
+"marble": 266
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S15A": {
+"role": "working",
+"caption": "WATER TOUCHING",
+"exp": "S15",
+"start": {
+"water": 4,
+"cloner": 4
+},
+"end": {
+"water": 1732,
+"cloner": 4
+},
+"first": 4,
+"last": 8,
+"verdict": "stuck halfway",
+"why": "left: water, cloner",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 131,
+"cloner": 4
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 270,
+"cloner": 4
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 745,
+"cloner": 4
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S15B": {
+"role": "control",
+"caption": "NOTHING THERE",
+"exp": "S15",
+"start": {
+"cloner": 4
+},
+"end": {
+"cloner": 4
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"cloner": 4
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"cloner": 4
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"cloner": 4
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S15C": {
+"role": "variant",
+"caption": "LAVA TOUCHING",
+"exp": "S15",
+"start": {
+"cloner": 4,
+"lava": 4
+},
+"end": {
+"cloner": 4,
+"lava": 1696
+},
+"first": 8,
+"last": 2400,
+"verdict": "still running",
+"why": "changing at tick 2400",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"cloner": 4,
+"lava": 88
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"cloner": 4,
+"lava": 224
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"cloner": 4,
+"lava": 720
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S15D": {
+"role": "variant",
+"caption": "WATER THEN SAND",
+"exp": "S15",
+"start": {
+"sand": 4,
+"water": 4,
+"cloner": 4
+},
+"end": {
+"sand": 4,
+"water": 1724,
+"cloner": 4
+},
+"first": 4,
+"last": 16,
+"verdict": "stuck halfway",
+"why": "left: sand, water, cloner",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"sand": 4,
+"water": 130,
+"cloner": 4
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"sand": 4,
+"water": 266,
+"cloner": 4
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"sand": 4,
+"water": 747,
+"cloner": 4
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S15E": {
+"role": "variant",
+"caption": "WATER FALLS PAST",
+"exp": "S15",
+"start": {
+"water": 4,
+"cloner": 4
+},
+"end": {
+"water": 1164,
+"cloner": 4
+},
+"first": 8,
+"last": 28,
+"verdict": "stuck halfway",
+"why": "left: water, cloner",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 98,
+"cloner": 4
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 191,
+"cloner": 4
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 565,
+"cloner": 4
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S16A": {
+"role": "working",
+"caption": "FIRE, SAND 2",
+"exp": "S16",
+"start": {
+"wall": 333,
+"fire": 5,
+"rocket": 5
+},
+"end": {
+"wall": 333,
+"sand": 67
+},
+"first": 4,
+"last": 248,
+"verdict": "ran until depleted",
+"why": "used up: fire, rocket",
+"new": {
+"sand": {
+"first": 4,
+"peak": 67,
+"peak_tick": 28
+},
+"smoke": {
+"first": 28,
+"peak": 10,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 333,
+"sand": 67,
+"smoke": 5,
+"fire": 5
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 333,
+"sand": 67,
+"smoke": 5,
+"fire": 5
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 333,
+"sand": 67,
+"smoke": 10
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S16B": {
+"role": "control",
+"caption": "SMOKE",
+"exp": "S16",
+"start": {
+"wall": 333,
+"smoke": 5,
+"rocket": 5
+},
+"end": {
+"wall": 333,
+"rocket": 5
+},
+"first": 1884,
+"last": 2368,
+"verdict": "never started",
+"why": "only the smoke aged out",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 333,
+"smoke": 5,
+"rocket": 5
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 333,
+"smoke": 5,
+"rocket": 5
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 333,
+"smoke": 5,
+"rocket": 5
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S16C": {
+"role": "variant",
+"caption": "LOADED OIL 16",
+"exp": "S16",
+"start": {
+"wall": 333,
+"fire": 5,
+"oil": 10,
+"rocket": 5
+},
+"end": {
+"wall": 333,
+"sand": 41,
+"oil": 4
+},
+"first": 4,
+"last": 248,
+"verdict": "ran until depleted",
+"why": "used up: fire, rocket",
+"new": {
+"sand": {
+"first": 4,
+"peak": 41,
+"peak_tick": 28
+},
+"smoke": {
+"first": 28,
+"peak": 48,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 333,
+"sand": 41,
+"smoke": 17,
+"fire": 17,
+"oil": 10
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 333,
+"sand": 41,
+"smoke": 43,
+"fire": 5,
+"oil": 4
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 333,
+"sand": 41,
+"smoke": 48,
+"oil": 4
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S16D": {
+"role": "variant",
+"caption": "LOADED WATER 3",
+"exp": "S16",
+"start": {
+"wall": 333,
+"water": 10,
+"rocket": 5,
+"spark": 5
+},
+"end": {
+"wall": 333,
+"sand": 30,
+"water": 39
+},
+"first": 4,
+"last": 192,
+"verdict": "ran until depleted",
+"why": "used up: rocket, spark",
+"new": {
+"sand": {
+"first": 4,
+"peak": 30,
+"peak_tick": 28
+},
+"smoke": {
+"first": 4,
+"peak": 5,
+"peak_tick": 52
+},
+"fire": {
+"first": 4,
+"peak": 2,
+"peak_tick": 4
+},
+"steam": {
+"first": 4,
+"peak": 3,
+"peak_tick": 8
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 333,
+"sand": 30,
+"water": 32,
+"smoke": 5,
+"steam": 3
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 333,
+"sand": 30,
+"water": 40,
+"smoke": 5
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 333,
+"sand": 30,
+"water": 39,
+"smoke": 5
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S17A": {
+"role": "working",
+"caption": "FOAM",
+"exp": "S17",
+"start": {
+"foam": 576
+},
+"end": {},
+"first": 120,
+"last": 120,
+"verdict": "ran until depleted",
+"why": "used up: foam",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"foam": 576
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S17B": {
+"role": "control",
+"caption": "STEAM INSTEAD",
+"exp": "S17",
+"start": {
+"steam": 576
+},
+"end": {
+"water": 616
+},
+"first": 184,
+"last": 184,
+"verdict": "never started",
+"why": "only the steam aged out",
+"new": {
+"water": {
+"first": 184,
+"peak": 616,
+"peak_tick": 304
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"steam": 576
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 602
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 616
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S17C": {
+"role": "variant",
+"caption": "THIN FOAM",
+"exp": "S17",
+"start": {
+"foam": 96
+},
+"end": {},
+"first": 120,
+"last": 120,
+"verdict": "ran until depleted",
+"why": "used up: foam",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"foam": 96
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S17D": {
+"role": "variant",
+"caption": "REFILLED BY ACID",
+"exp": "S17",
+"start": {
+"acid": 224,
+"marble": 672
+},
+"end": {
+"salt": 65,
+"marble": 360
+},
+"first": 4,
+"last": 100,
+"verdict": "ran until depleted",
+"why": "used up: acid",
+"new": {
+"salt": {
+"first": 4,
+"peak": 66,
+"peak_tick": 52
+},
+"foam": {
+"first": 4,
+"peak": 176,
+"peak_tick": 100
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"acid": 1,
+"salt": 66,
+"foam": 175,
+"marble": 362
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"salt": 65,
+"marble": 360
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"salt": 65,
+"marble": 360
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S18A": {
+"role": "working",
+"caption": "HOT GLASS ON TOP",
+"exp": "S18",
+"start": {
+"wall": 16,
+"molten-glass": 48,
+"fuel-gas": 400
+},
+"end": {
+"wall": 16,
+"molten-glass": 48
+},
+"first": 8,
+"last": 40,
+"verdict": "ran until depleted",
+"why": "used up: fuel-gas",
+"new": {
+"fire": {
+"first": 8,
+"peak": 400,
+"peak_tick": 40
+},
+"smoke": {
+"first": 56,
+"peak": 400,
+"peak_tick": 88
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 16,
+"smoke": 400,
+"molten-glass": 48
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 16,
+"smoke": 400,
+"molten-glass": 48
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 16,
+"smoke": 400,
+"molten-glass": 48
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S18B": {
+"role": "control",
+"caption": "NO HEAT",
+"exp": "S18",
+"start": {
+"fuel-gas": 400
+},
+"end": {
+"fuel-gas": 400
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"fuel-gas": 400
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"fuel-gas": 400
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"fuel-gas": 400
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S18C": {
+"role": "variant",
+"caption": "LAVA ON FLOOR",
+"exp": "S18",
+"start": {
+"lava": 224,
+"fuel-gas": 400
+},
+"end": {
+"lava": 224,
+"fuel-gas": 400
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"lava": 224,
+"fuel-gas": 400
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"lava": 224,
+"fuel-gas": 400
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"lava": 224,
+"fuel-gas": 400
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S18D": {
+"role": "variant",
+"caption": "FIRE BELOW",
+"exp": "S18",
+"start": {
+"fire": 60,
+"fuel-gas": 400
+},
+"end": {},
+"first": 48,
+"last": 248,
+"verdict": "ran until depleted",
+"why": "used up: fire, fuel-gas",
+"new": {
+"smoke": {
+"first": 96,
+"peak": 460,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"fire": 460
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 400,
+"fire": 60
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 460
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S19A": {
+"role": "working",
+"caption": "LAVA ON FLOOR",
+"exp": "S19",
+"start": {
+"lava": 64,
+"flammable-vapour": 400
+},
+"end": {
+"lava": 64
+},
+"first": 24,
+"last": 96,
+"verdict": "ran until depleted",
+"why": "used up: flammable-vapour",
+"new": {
+"fire": {
+"first": 24,
+"peak": 399,
+"peak_tick": 80
+},
+"smoke": {
+"first": 96,
+"peak": 400,
+"peak_tick": 168
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"fire": 399,
+"lava": 64,
+"flammable-vapour": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 400,
+"lava": 64
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 400,
+"lava": 64
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S19B": {
+"role": "control",
+"caption": "NO HEAT",
+"exp": "S19",
+"start": {
+"flammable-vapour": 400
+},
+"end": {},
+"first": 1336,
+"last": 1336,
+"verdict": "ran until depleted",
+"why": "used up: flammable-vapour",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"flammable-vapour": 400
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"flammable-vapour": 400
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"flammable-vapour": 400
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S19C": {
+"role": "variant",
+"caption": "HEAT ON CEILING",
+"exp": "S19",
+"start": {
+"wall": 16,
+"molten-glass": 48,
+"flammable-vapour": 400
+},
+"end": {
+"wall": 16,
+"molten-glass": 48
+},
+"first": 28,
+"last": 64,
+"verdict": "ran until depleted",
+"why": "used up: flammable-vapour",
+"new": {
+"fire": {
+"first": 28,
+"peak": 400,
+"peak_tick": 64
+},
+"smoke": {
+"first": 100,
+"peak": 400,
+"peak_tick": 136
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 16,
+"fire": 400,
+"molten-glass": 48
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 16,
+"smoke": 400,
+"molten-glass": 48
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 16,
+"smoke": 400,
+"molten-glass": 48
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S20A": {
+"role": "working",
+"caption": "RESIN",
+"exp": "S20",
+"start": {
+"resin": 448
+},
+"end": {
+"cured-resin": 448
+},
+"first": 260,
+"last": 260,
+"verdict": "ran until depleted",
+"why": "used up: resin",
+"new": {
+"cured-resin": {
+"first": 260,
+"peak": 448,
+"peak_tick": 260
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"resin": 448
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"resin": 448
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"cured-resin": 448
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S20B": {
+"role": "control",
+"caption": "OIL 16",
+"exp": "S20",
+"start": {
+"oil": 448
+},
+"end": {
+"oil": 448
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"oil": 448
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"oil": 448
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"oil": 448
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S20C": {
+"role": "variant",
+"caption": "CURED CORE",
+"exp": "S20",
+"start": {
+"resin": 432,
+"cured-resin": 16
+},
+"end": {
+"cured-resin": 448
+},
+"first": 64,
+"last": 248,
+"verdict": "ran until depleted",
+"why": "used up: resin",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"resin": 416,
+"cured-resin": 32
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"resin": 320,
+"cured-resin": 128
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"cured-resin": 448
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S20D": {
+"role": "variant",
+"caption": "FIRE FIRST",
+"exp": "S20",
+"start": {
+"fire": 336,
+"resin": 448
+},
+"end": {},
+"first": 4,
+"last": 248,
+"verdict": "ran until depleted",
+"why": "used up: fire, resin",
+"new": {
+"smoke": {
+"first": 44,
+"peak": 784,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"smoke": 448,
+"fire": 336
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"smoke": 448,
+"fire": 336
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 784
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S21A": {
+"role": "working",
+"caption": "OIL ON TOP",
+"exp": "S21",
+"start": {
+"oil": 336,
+"aerogel": 560
+},
+"end": {
+"oil": 280,
+"cured-resin": 56,
+"aerogel": 504
+},
+"first": 4,
+"last": 132,
+"verdict": "stuck halfway",
+"why": "left: oil, aerogel",
+"new": {
+"resin": {
+"first": 4,
+"peak": 56,
+"peak_tick": 4
+},
+"cured-resin": {
+"first": 132,
+"peak": 56,
+"peak_tick": 132
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"oil": 280,
+"resin": 56,
+"aerogel": 504
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"oil": 280,
+"cured-resin": 56,
+"aerogel": 504
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"oil": 280,
+"cured-resin": 56,
+"aerogel": 504
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S21B": {
+"role": "control",
+"caption": "WATER ON TOP",
+"exp": "S21",
+"start": {
+"water": 336,
+"aerogel": 560
+},
+"end": {
+"water": 336,
+"aerogel": 560
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 336,
+"aerogel": 560
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 336,
+"aerogel": 560
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 336,
+"aerogel": 560
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S21C": {
+"role": "variant",
+"caption": "TOO MUCH OIL",
+"exp": "S21",
+"start": {
+"oil": 784,
+"aerogel": 168
+},
+"end": {
+"oil": 728,
+"cured-resin": 56,
+"aerogel": 112
+},
+"first": 4,
+"last": 132,
+"verdict": "stuck halfway",
+"why": "left: oil, aerogel",
+"new": {
+"resin": {
+"first": 4,
+"peak": 56,
+"peak_tick": 4
+},
+"cured-resin": {
+"first": 132,
+"peak": 56,
+"peak_tick": 132
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"oil": 728,
+"resin": 56,
+"aerogel": 112
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"oil": 728,
+"cured-resin": 56,
+"aerogel": 112
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"oil": 728,
+"cured-resin": 56,
+"aerogel": 112
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S21D": {
+"role": "variant",
+"caption": "VAPOUR 133",
+"exp": "S21",
+"start": {
+"flammable-vapour": 336,
+"aerogel": 560
+},
+"end": {
+"cured-resin": 56,
+"aerogel": 504
+},
+"first": 4,
+"last": 1336,
+"verdict": "ran until depleted",
+"why": "used up: flammable-vapour",
+"new": {
+"resin": {
+"first": 4,
+"peak": 56,
+"peak_tick": 4
+},
+"cured-resin": {
+"first": 132,
+"peak": 56,
+"peak_tick": 132
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"flammable-vapour": 280,
+"resin": 56,
+"aerogel": 504
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"flammable-vapour": 280,
+"cured-resin": 56,
+"aerogel": 504
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"flammable-vapour": 280,
+"cured-resin": 56,
+"aerogel": 504
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S21E": {
+"role": "variant",
+"caption": "FIRE",
+"exp": "S21",
+"start": {
+"fire": 336,
+"aerogel": 560
+},
+"end": {
+"ash": 56,
+"aerogel": 504
+},
+"first": 4,
+"last": 248,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"ash": {
+"first": 4,
+"peak": 56,
+"peak_tick": 4
+},
+"smoke": {
+"first": 248,
+"peak": 336,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"fire": 336,
+"ash": 56,
+"aerogel": 504
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"fire": 336,
+"ash": 56,
+"aerogel": 504
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"smoke": 336,
+"ash": 56,
+"aerogel": 504
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S22A": {
+"role": "working",
+"caption": "QUARTZ SEED",
+"exp": "S22",
+"start": {
+"quartz-crystal": 2,
+"crystal-solution": 1678
+},
+"end": {
+"quartz-crystal": 1671,
+"crystal-solution": 9
+},
+"first": 4,
+"last": 2400,
+"verdict": "still running",
+"why": "changing at tick 2400",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"quartz-crystal": 50,
+"crystal-solution": 1630
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"quartz-crystal": 520,
+"crystal-solution": 1160
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"quartz-crystal": 1348,
+"crystal-solution": 332
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"crystal-solution": 0
+}
+},
+"S22B": {
+"role": "control",
+"caption": "GLASS SEED",
+"exp": "S22",
+"start": {
+"glass": 2,
+"crystal-solution": 1678
+},
+"end": {
+"glass": 2,
+"crystal-solution": 1678
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"glass": 2,
+"crystal-solution": 1678
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"glass": 2,
+"crystal-solution": 1678
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"glass": 2,
+"crystal-solution": 1678
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"crystal-solution": 0
+}
+},
+"S22C": {
+"role": "variant",
+"caption": "SEED MIDWAY",
+"exp": "S22",
+"start": {
+"quartz-crystal": 2,
+"crystal-solution": 1678
+},
+"end": {
+"quartz-crystal": 1668,
+"crystal-solution": 12
+},
+"first": 4,
+"last": 2368,
+"verdict": "still running",
+"why": "changing at tick 2368",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"quartz-crystal": 109,
+"crystal-solution": 1571
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"quartz-crystal": 588,
+"crystal-solution": 1092
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"quartz-crystal": 1366,
+"crystal-solution": 314
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"crystal-solution": 0
+}
+},
+"S22D": {
+"role": "variant",
+"caption": "SHALLOW",
+"exp": "S22",
+"start": {
+"quartz-crystal": 2,
+"crystal-solution": 334
+},
+"end": {
+"quartz-crystal": 335,
+"crystal-solution": 1
+},
+"first": 4,
+"last": 2368,
+"verdict": "still running",
+"why": "changing at tick 2368",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"quartz-crystal": 53,
+"crystal-solution": 283
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"quartz-crystal": 171,
+"crystal-solution": 165
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"quartz-crystal": 283,
+"crystal-solution": 53
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"crystal-solution": 0
+}
+},
+"S22E": {
+"role": "variant",
+"caption": "THIN ON LAVA",
+"exp": "S22",
+"start": {
+"lava": 560,
+"quartz-crystal": 2,
+"crystal-solution": 54
+},
+"end": {
+"lava": 560,
+"molten-glass": 2,
+"crystal-solution": 54
+},
+"first": 28,
+"last": 28,
+"verdict": "ran until depleted",
+"why": "used up: quartz-crystal",
+"new": {
+"molten-glass": {
+"first": 28,
+"peak": 2,
+"peak_tick": 28
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"lava": 560,
+"molten-glass": 2,
+"crystal-solution": 54
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"lava": 560,
+"molten-glass": 2,
+"crystal-solution": 54
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"lava": 560,
+"molten-glass": 2,
+"crystal-solution": 54
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"crystal-solution": 0
+}
+},
+"S23A": {
+"role": "working",
+"caption": "OIL CUP",
+"exp": "S23",
+"start": {
+"wall": 88,
+"oil": 158,
+"wick-fibre": 58
+},
+"end": {
+"wall": 88,
+"oil": 100,
+"wick-fibre": 58
+},
+"first": 4,
+"last": 152,
+"verdict": "stuck halfway",
+"why": "left: oil, wick-fibre",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 88,
+"oil": 121,
+"wick-fibre": 58
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 88,
+"oil": 100,
+"wick-fibre": 58
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 88,
+"oil": 100,
+"wick-fibre": 58
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"wick-fibre": 58
+}
+},
+"S23B": {
+"role": "control",
+"caption": "EMPTY CUP",
+"exp": "S23",
+"start": {
+"wall": 88,
+"wick-fibre": 58
+},
+"end": {
+"wall": 88,
+"wick-fibre": 58
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 88,
+"wick-fibre": 58
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 88,
+"wick-fibre": 58
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 88,
+"wick-fibre": 58
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"wick-fibre": 0
+}
+},
+"S23C": {
+"role": "variant",
+"caption": "CUT WICK",
+"exp": "S23",
+"start": {
+"wall": 88,
+"oil": 158,
+"wick-fibre": 54
+},
+"end": {
+"wall": 88,
+"oil": 128,
+"wick-fibre": 54
+},
+"first": 4,
+"last": 64,
+"verdict": "stuck halfway",
+"why": "left: oil, wick-fibre",
+"new": {},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 88,
+"oil": 128,
+"wick-fibre": 54
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 88,
+"oil": 128,
+"wick-fibre": 54
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 88,
+"oil": 128,
+"wick-fibre": 54
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"wick-fibre": 30
+}
+},
+"S23D": {
+"role": "variant",
+"caption": "LIT AT TOP",
+"exp": "S23",
+"start": {
+"wall": 88,
+"fire": 16,
+"oil": 158,
+"wick-fibre": 58
+},
+"end": {
+"wall": 88,
+"smoke": 1,
+"oil": 102,
+"ash": 2,
+"wick-fibre": 56
+},
+"first": 4,
+"last": 248,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"ash": {
+"first": 4,
+"peak": 2,
+"peak_tick": 4
+},
+"smoke": {
+"first": 248,
+"peak": 16,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 88,
+"fire": 16,
+"oil": 120,
+"ash": 2,
+"wick-fibre": 56
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 88,
+"fire": 16,
+"oil": 102,
+"ash": 2,
+"wick-fibre": 56
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 88,
+"smoke": 16,
+"oil": 102,
+"ash": 2,
+"wick-fibre": 56
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {
+"wick-fibre": 56
+}
+},
+"S24A": {
+"role": "working",
+"caption": "OPEN",
+"exp": "S24",
+"start": {
+"reactive-foam": 1
+},
+"end": {
+"aerogel": 41
+},
+"first": 4,
+"last": 96,
+"verdict": "ran until depleted",
+"why": "used up: reactive-foam",
+"new": {
+"aerogel": {
+"first": 12,
+"peak": 41,
+"peak_tick": 96
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"aerogel": 37,
+"reactive-foam": 4
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"aerogel": 41
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"aerogel": 41
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S24B": {
+"role": "control",
+"caption": "NO ROOM",
+"exp": "S24",
+"start": {
+"wall": 32,
+"reactive-foam": 1
+},
+"end": {
+"wall": 32,
+"aerogel": 4
+},
+"first": 4,
+"last": 96,
+"verdict": "ran until depleted",
+"why": "used up: reactive-foam",
+"new": {
+"aerogel": {
+"first": 96,
+"peak": 4,
+"peak_tick": 96
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 32,
+"reactive-foam": 4
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 32,
+"aerogel": 4
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 32,
+"aerogel": 4
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S24C": {
+"role": "variant",
+"caption": "ON WATER",
+"exp": "S24",
+"start": {
+"water": 1064,
+"reactive-foam": 1
+},
+"end": {
+"water": 1064,
+"aerogel": 35
+},
+"first": 4,
+"last": 84,
+"verdict": "ran until depleted",
+"why": "used up: reactive-foam",
+"new": {
+"aerogel": {
+"first": 16,
+"peak": 35,
+"peak_tick": 84
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"water": 1064,
+"aerogel": 35
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"water": 1064,
+"aerogel": 35
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"water": 1064,
+"aerogel": 35
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S24D": {
+"role": "variant",
+"caption": "SMALL ROOM",
+"exp": "S24",
+"start": {
+"wall": 64,
+"reactive-foam": 1
+},
+"end": {
+"wall": 64,
+"aerogel": 33
+},
+"first": 4,
+"last": 96,
+"verdict": "ran until depleted",
+"why": "used up: reactive-foam",
+"new": {
+"aerogel": {
+"first": 16,
+"peak": 33,
+"peak_tick": 96
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 64,
+"aerogel": 24,
+"reactive-foam": 9
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 64,
+"aerogel": 33
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 64,
+"aerogel": 33
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"S24E": {
+"role": "variant",
+"caption": "ON LAVA",
+"exp": "S24",
+"start": {
+"wall": 112,
+"lava": 336,
+"reactive-foam": 1
+},
+"end": {
+"wall": 112,
+"lava": 336,
+"ash": 1
+},
+"first": 4,
+"last": 4,
+"verdict": "ran until depleted",
+"why": "used up: reactive-foam",
+"new": {
+"ash": {
+"first": 4,
+"peak": 1,
+"peak_tick": 4
+}
+},
+"stages": [
+{
+"tick": 88,
+"cells": {
+"wall": 112,
+"lava": 336,
+"ash": 1
+},
+"lit": {}
+},
+{
+"tick": 224,
+"cells": {
+"wall": 112,
+"lava": 336,
+"ash": 1
+},
+"lit": {}
+},
+{
+"tick": 720,
+"cells": {
+"wall": 112,
+"lava": 336,
+"ash": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+}
+}
+}

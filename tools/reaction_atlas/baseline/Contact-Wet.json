@@ -1,0 +1,5888 @@
+{
+"grid": "Contact-Wet",
+"sha256": "7d3ea4b2783aca029d2af30908624ddbee0509c2dab46fe18f108cfdb213e601",
+"width": 1408,
+"height": 640,
+"ticks": 1200,
+"workers": 2,
+"shells_intact": true,
+"ms_per_tick": 40.56,
+"pockets": {
+"W01A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W01",
+"start": {
+"water": 336,
+"lava": 336
+},
+"end": {
+"water": 392,
+"lava": 274,
+"stone": 62
+},
+"first": 4,
+"last": 200,
+"verdict": "stuck halfway",
+"why": "left: water, lava",
+"new": {
+"stone": {
+"first": 4,
+"peak": 62,
+"peak_tick": 200
+},
+"steam": {
+"first": 4,
+"peak": 43,
+"peak_tick": 68
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 309,
+"lava": 293,
+"stone": 43,
+"steam": 43
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 313,
+"lava": 293,
+"stone": 43,
+"steam": 43
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 373,
+"lava": 274,
+"stone": 62
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W01B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W01",
+"start": {
+"wall": 80,
+"water": 324,
+"lava": 324
+},
+"end": {
+"wall": 80,
+"water": 324,
+"lava": 324
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 80,
+"water": 324,
+"lava": 324
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 80,
+"water": 324,
+"lava": 324
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 80,
+"water": 324,
+"lava": 324
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W01C": {
+"role": "variant",
+"caption": "THIN lava",
+"exp": "W01",
+"start": {
+"water": 336,
+"lava": 56
+},
+"end": {
+"water": 398,
+"lava": 26,
+"stone": 30
+},
+"first": 4,
+"last": 68,
+"verdict": "stuck halfway",
+"why": "left: water, lava",
+"new": {
+"stone": {
+"first": 4,
+"peak": 30,
+"peak_tick": 68
+},
+"steam": {
+"first": 4,
+"peak": 30,
+"peak_tick": 68
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 356,
+"lava": 26,
+"stone": 30,
+"steam": 30
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 366,
+"lava": 26,
+"stone": 30,
+"steam": 30
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 386,
+"lava": 26,
+"stone": 30
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W01D": {
+"role": "variant",
+"caption": "THIN water",
+"exp": "W01",
+"start": {
+"water": 56,
+"lava": 336
+},
+"end": {
+"water": 112,
+"lava": 285,
+"stone": 51
+},
+"first": 4,
+"last": 396,
+"verdict": "stuck halfway",
+"why": "left: water, lava",
+"new": {
+"stone": {
+"first": 4,
+"peak": 51,
+"peak_tick": 396
+},
+"steam": {
+"first": 4,
+"peak": 32,
+"peak_tick": 192
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 44,
+"lava": 309,
+"stone": 27,
+"steam": 27
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 44,
+"lava": 309,
+"stone": 27,
+"steam": 27
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 111,
+"lava": 285,
+"stone": 51,
+"steam": 2
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W02A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W02",
+"start": {
+"water": 312,
+"fire": 360
+},
+"end": {
+"water": 392,
+"smoke": 203
+},
+"first": 4,
+"last": 248,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"smoke": {
+"first": 4,
+"peak": 360,
+"peak_tick": 248
+},
+"steam": {
+"first": 4,
+"peak": 73,
+"peak_tick": 80
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 316,
+"smoke": 72,
+"fire": 288,
+"steam": 72
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 303,
+"smoke": 73,
+"fire": 287,
+"steam": 73
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 387,
+"smoke": 360
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W02B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W02",
+"start": {
+"wall": 80,
+"water": 312,
+"fire": 336
+},
+"end": {
+"wall": 80,
+"water": 312,
+"smoke": 153
+},
+"first": 248,
+"last": 248,
+"verdict": "never started",
+"why": "only the fire aged out",
+"new": {
+"smoke": {
+"first": 248,
+"peak": 336,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 80,
+"water": 312,
+"fire": 336
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 80,
+"water": 312,
+"fire": 336
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 80,
+"water": 312,
+"smoke": 336
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W02C": {
+"role": "variant",
+"caption": "THIN fire",
+"exp": "W02",
+"start": {
+"water": 312,
+"fire": 60
+},
+"end": {
+"water": 340,
+"smoke": 60
+},
+"first": 4,
+"last": 248,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"smoke": {
+"first": 4,
+"peak": 60,
+"peak_tick": 248
+},
+"steam": {
+"first": 4,
+"peak": 12,
+"peak_tick": 20
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 336,
+"smoke": 12,
+"fire": 48,
+"steam": 12
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 336,
+"smoke": 12,
+"fire": 48,
+"steam": 12
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 345,
+"smoke": 60
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W02D": {
+"role": "variant",
+"caption": "THIN water",
+"exp": "W02",
+"start": {
+"water": 52,
+"fire": 360
+},
+"end": {
+"water": 112,
+"smoke": 222
+},
+"first": 4,
+"last": 396,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"smoke": {
+"first": 4,
+"peak": 360,
+"peak_tick": 248
+},
+"steam": {
+"first": 4,
+"peak": 26,
+"peak_tick": 60
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 66,
+"smoke": 26,
+"fire": 334,
+"steam": 26
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 86,
+"smoke": 26,
+"fire": 334,
+"steam": 26
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 104,
+"smoke": 360
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W03A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W03",
+"start": {
+"water": 336,
+"salt": 336
+},
+"end": {
+"water": 311,
+"salt": 310,
+"brine": 52
+},
+"first": 4,
+"last": 12,
+"verdict": "stuck halfway",
+"why": "left: water, salt",
+"new": {
+"brine": {
+"first": 4,
+"peak": 52,
+"peak_tick": 12
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 329,
+"salt": 310,
+"brine": 52
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 315,
+"salt": 310,
+"brine": 52
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 311,
+"salt": 310,
+"brine": 52
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W03B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W03",
+"start": {
+"wall": 80,
+"water": 324,
+"salt": 324
+},
+"end": {
+"wall": 80,
+"water": 324,
+"salt": 324
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 80,
+"water": 324,
+"salt": 324
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 80,
+"water": 324,
+"salt": 324
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 80,
+"water": 324,
+"salt": 324
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W03C": {
+"role": "variant",
+"caption": "THIN water",
+"exp": "W03",
+"start": {
+"water": 56,
+"salt": 336
+},
+"end": {
+"water": 70,
+"salt": 319,
+"brine": 34
+},
+"first": 4,
+"last": 16,
+"verdict": "stuck halfway",
+"why": "left: water, salt",
+"new": {
+"brine": {
+"first": 4,
+"peak": 34,
+"peak_tick": 16
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 70,
+"salt": 319,
+"brine": 34
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 70,
+"salt": 319,
+"brine": 34
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 70,
+"salt": 319,
+"brine": 34
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W03D": {
+"role": "variant",
+"caption": "THIN salt",
+"exp": "W03",
+"start": {
+"water": 336,
+"salt": 56
+},
+"end": {
+"water": 364,
+"salt": 33,
+"brine": 46
+},
+"first": 4,
+"last": 68,
+"verdict": "stuck halfway",
+"why": "left: water, salt",
+"new": {
+"brine": {
+"first": 4,
+"peak": 46,
+"peak_tick": 68
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 363,
+"salt": 33,
+"brine": 46
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 350,
+"salt": 33,
+"brine": 46
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 349,
+"salt": 33,
+"brine": 46
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W04A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W04",
+"start": {
+"water": 336,
+"sodium": 336
+},
+"end": {
+"water": 699,
+"smoke": 264
+},
+"first": 4,
+"last": 396,
+"verdict": "ran until depleted",
+"why": "used up: sodium",
+"new": {
+"fire": {
+"first": 4,
+"peak": 103,
+"peak_tick": 184
+},
+"steam": {
+"first": 4,
+"peak": 327,
+"peak_tick": 356
+},
+"smoke": {
+"first": 8,
+"peak": 336,
+"peak_tick": 488
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 296,
+"smoke": 24,
+"fire": 53,
+"steam": 101,
+"sodium": 259
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 254,
+"smoke": 67,
+"fire": 96,
+"steam": 230,
+"sodium": 173
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 468,
+"smoke": 329,
+"fire": 7,
+"steam": 258
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W04B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W04",
+"start": {
+"wall": 80,
+"water": 324,
+"sodium": 324
+},
+"end": {
+"wall": 80,
+"water": 324,
+"sodium": 324
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 80,
+"water": 324,
+"sodium": 324
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 80,
+"water": 324,
+"sodium": 324
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 80,
+"water": 324,
+"sodium": 324
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W04C": {
+"role": "variant",
+"caption": "THIN water",
+"exp": "W04",
+"start": {
+"water": 56,
+"sodium": 336
+},
+"end": {
+"water": 513,
+"smoke": 334
+},
+"first": 4,
+"last": 644,
+"verdict": "ran until depleted",
+"why": "used up: sodium",
+"new": {
+"fire": {
+"first": 4,
+"peak": 76,
+"peak_tick": 320
+},
+"steam": {
+"first": 4,
+"peak": 313,
+"peak_tick": 544
+},
+"smoke": {
+"first": 20,
+"peak": 336,
+"peak_tick": 760
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 46,
+"smoke": 5,
+"fire": 32,
+"steam": 42,
+"sodium": 299
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 44,
+"smoke": 9,
+"fire": 60,
+"steam": 78,
+"sodium": 267
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 141,
+"smoke": 187,
+"fire": 54,
+"steam": 233,
+"sodium": 95
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W04D": {
+"role": "variant",
+"caption": "THIN sodium",
+"exp": "W04",
+"start": {
+"water": 336,
+"sodium": 56
+},
+"end": {
+"water": 446,
+"smoke": 56
+},
+"first": 4,
+"last": 108,
+"verdict": "ran until depleted",
+"why": "used up: sodium",
+"new": {
+"smoke": {
+"first": 4,
+"peak": 56,
+"peak_tick": 272
+},
+"fire": {
+"first": 4,
+"peak": 12,
+"peak_tick": 40
+},
+"steam": {
+"first": 4,
+"peak": 106,
+"peak_tick": 112
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 341,
+"smoke": 38,
+"fire": 10,
+"steam": 86,
+"sodium": 8
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 348,
+"smoke": 50,
+"fire": 6,
+"steam": 106
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 445,
+"smoke": 56
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W05A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W05",
+"start": {
+"brine": 336,
+"sodium": 336
+},
+"end": {
+"water": 518,
+"smoke": 290,
+"salt": 29,
+"brine": 166
+},
+"first": 4,
+"last": 488,
+"verdict": "ran until depleted",
+"why": "used up: sodium",
+"new": {
+"fire": {
+"first": 4,
+"peak": 95,
+"peak_tick": 176
+},
+"steam": {
+"first": 4,
+"peak": 362,
+"peak_tick": 356
+},
+"salt": {
+"first": 4,
+"peak": 38,
+"peak_tick": 184
+},
+"water": {
+"first": 184,
+"peak": 523,
+"peak_tick": 1008
+},
+"smoke": {
+"first": 184,
+"peak": 294,
+"peak_tick": 488
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"fire": 65,
+"steam": 113,
+"salt": 24,
+"brine": 223,
+"sodium": 247
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"fire": 92,
+"steam": 164,
+"salt": 36,
+"brine": 172,
+"sodium": 208
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 261,
+"smoke": 286,
+"fire": 7,
+"steam": 295,
+"salt": 29,
+"brine": 166,
+"sodium": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W05B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W05",
+"start": {
+"wall": 80,
+"brine": 324,
+"sodium": 324
+},
+"end": {
+"wall": 80,
+"brine": 324,
+"sodium": 324
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 80,
+"brine": 324,
+"sodium": 324
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 80,
+"brine": 324,
+"sodium": 324
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 80,
+"brine": 324,
+"sodium": 324
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W05C": {
+"role": "variant",
+"caption": "THIN brine",
+"exp": "W05",
+"start": {
+"brine": 56,
+"sodium": 336
+},
+"end": {
+"water": 501,
+"smoke": 335,
+"brine": 27
+},
+"first": 4,
+"last": 804,
+"verdict": "ran until depleted",
+"why": "used up: sodium",
+"new": {
+"fire": {
+"first": 4,
+"peak": 65,
+"peak_tick": 544
+},
+"steam": {
+"first": 4,
+"peak": 328,
+"peak_tick": 608
+},
+"salt": {
+"first": 36,
+"peak": 1,
+"peak_tick": 36
+},
+"water": {
+"first": 184,
+"peak": 520,
+"peak_tick": 804
+},
+"smoke": {
+"first": 192,
+"peak": 335,
+"peak_tick": 644
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"fire": 20,
+"steam": 22,
+"salt": 1,
+"brine": 34,
+"sodium": 315
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"fire": 25,
+"steam": 27,
+"salt": 1,
+"brine": 29,
+"sodium": 310
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 58,
+"smoke": 153,
+"fire": 33,
+"steam": 238,
+"brine": 27,
+"sodium": 149
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W05D": {
+"role": "variant",
+"caption": "THIN sodium",
+"exp": "W05",
+"start": {
+"brine": 336,
+"sodium": 56
+},
+"end": {
+"water": 140,
+"smoke": 25,
+"salt": 28,
+"brine": 255
+},
+"first": 4,
+"last": 236,
+"verdict": "ran until depleted",
+"why": "used up: sodium",
+"new": {
+"fire": {
+"first": 4,
+"peak": 23,
+"peak_tick": 200
+},
+"steam": {
+"first": 4,
+"peak": 81,
+"peak_tick": 176
+},
+"salt": {
+"first": 4,
+"peak": 30,
+"peak_tick": 176
+},
+"water": {
+"first": 184,
+"peak": 140,
+"peak_tick": 1200
+},
+"smoke": {
+"first": 192,
+"peak": 25,
+"peak_tick": 376
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"fire": 11,
+"steam": 51,
+"salt": 20,
+"brine": 285,
+"sodium": 25
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"fire": 21,
+"steam": 79,
+"salt": 29,
+"brine": 257,
+"sodium": 6
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 118,
+"smoke": 25,
+"steam": 6,
+"salt": 28,
+"brine": 255
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W06A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W06",
+"start": {
+"water": 336,
+"toxic-sludge": 336
+},
+"end": {
+"water": 674
+},
+"first": 4,
+"last": 40,
+"verdict": "ran until depleted",
+"why": "used up: toxic-sludge",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 703
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 697
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 674
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W06B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W06",
+"start": {
+"wall": 80,
+"water": 324,
+"toxic-sludge": 324
+},
+"end": {
+"wall": 80,
+"water": 324,
+"toxic-sludge": 324
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 80,
+"water": 324,
+"toxic-sludge": 324
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 80,
+"water": 324,
+"toxic-sludge": 324
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 80,
+"water": 324,
+"toxic-sludge": 324
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W06C": {
+"role": "variant",
+"caption": "THIN water",
+"exp": "W06",
+"start": {
+"water": 56,
+"toxic-sludge": 336
+},
+"end": {
+"water": 438
+},
+"first": 4,
+"last": 36,
+"verdict": "ran until depleted",
+"why": "used up: toxic-sludge",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 421
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 429
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 429
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W06D": {
+"role": "variant",
+"caption": "THIN toxic-sludge",
+"exp": "W06",
+"start": {
+"water": 336,
+"toxic-sludge": 56
+},
+"end": {
+"water": 437
+},
+"first": 4,
+"last": 32,
+"verdict": "ran until depleted",
+"why": "used up: toxic-sludge",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 418
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 429
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 434
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W07A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W07",
+"start": {
+"ice": 576,
+"steam": 576
+},
+"end": {
+"water": 505,
+"ice": 718
+},
+"first": 4,
+"last": 396,
+"verdict": "ran until depleted",
+"why": "used up: steam",
+"new": {
+"water": {
+"first": 4,
+"peak": 647,
+"peak_tick": 192
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 306,
+"ice": 590,
+"steam": 313
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 500,
+"ice": 594,
+"steam": 102
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 532,
+"ice": 718
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W07B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W07",
+"start": {
+"wall": 112,
+"ice": 576,
+"steam": 576
+},
+"end": {
+"wall": 112,
+"water": 616,
+"ice": 576
+},
+"first": 184,
+"last": 184,
+"verdict": "never started",
+"why": "only the steam aged out",
+"new": {
+"water": {
+"first": 184,
+"peak": 616,
+"peak_tick": 304
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"ice": 576,
+"steam": 576
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"ice": 576,
+"steam": 576
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"water": 616,
+"ice": 576
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W07C": {
+"role": "variant",
+"caption": "THIN steam",
+"exp": "W07",
+"start": {
+"ice": 576,
+"steam": 96
+},
+"end": {
+"water": 112,
+"ice": 591
+},
+"first": 4,
+"last": 320,
+"verdict": "ran until depleted",
+"why": "used up: steam",
+"new": {
+"water": {
+"first": 4,
+"peak": 127,
+"peak_tick": 184
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 112,
+"ice": 579,
+"steam": 4
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 112,
+"ice": 579,
+"steam": 4
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 112,
+"ice": 591
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W07D": {
+"role": "variant",
+"caption": "THIN ice",
+"exp": "W07",
+"start": {
+"ice": 96,
+"steam": 576
+},
+"end": {
+"water": 504,
+"ice": 233
+},
+"first": 4,
+"last": 356,
+"verdict": "ran until depleted",
+"why": "used up: steam",
+"new": {
+"water": {
+"first": 4,
+"peak": 648,
+"peak_tick": 184
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 329,
+"ice": 102,
+"steam": 321
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 477,
+"ice": 107,
+"steam": 129
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 509,
+"ice": 233
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W08A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W08",
+"start": {
+"water": 336,
+"molten-glass": 336
+},
+"end": {
+"water": 392,
+"glass": 59,
+"molten-glass": 277
+},
+"first": 4,
+"last": 212,
+"verdict": "stuck halfway",
+"why": "left: water, molten-glass",
+"new": {
+"steam": {
+"first": 4,
+"peak": 36,
+"peak_tick": 176
+},
+"glass": {
+"first": 4,
+"peak": 59,
+"peak_tick": 212
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 325,
+"steam": 30,
+"glass": 30,
+"molten-glass": 306
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 331,
+"steam": 33,
+"glass": 33,
+"molten-glass": 303
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 392,
+"glass": 59,
+"molten-glass": 277
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W08B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W08",
+"start": {
+"wall": 80,
+"water": 324,
+"molten-glass": 324
+},
+"end": {
+"wall": 80,
+"water": 324,
+"molten-glass": 324
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 80,
+"water": 324,
+"molten-glass": 324
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 80,
+"water": 324,
+"molten-glass": 324
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 80,
+"water": 324,
+"molten-glass": 324
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W08C": {
+"role": "variant",
+"caption": "THIN water",
+"exp": "W08",
+"start": {
+"water": 56,
+"molten-glass": 336
+},
+"end": {
+"water": 141,
+"glass": 79,
+"molten-glass": 257
+},
+"first": 4,
+"last": 760,
+"verdict": "stuck halfway",
+"why": "left: water, molten-glass",
+"new": {
+"steam": {
+"first": 4,
+"peak": 56,
+"peak_tick": 212
+},
+"glass": {
+"first": 4,
+"peak": 79,
+"peak_tick": 760
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 46,
+"steam": 25,
+"glass": 25,
+"molten-glass": 311
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 47,
+"steam": 33,
+"glass": 33,
+"molten-glass": 303
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 151,
+"glass": 78,
+"molten-glass": 258
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W08D": {
+"role": "variant",
+"caption": "THIN molten-glass",
+"exp": "W08",
+"start": {
+"water": 336,
+"molten-glass": 56
+},
+"end": {
+"water": 398,
+"glass": 30,
+"molten-glass": 26
+},
+"first": 4,
+"last": 52,
+"verdict": "stuck halfway",
+"why": "left: water, molten-glass",
+"new": {
+"steam": {
+"first": 4,
+"peak": 30,
+"peak_tick": 52
+},
+"glass": {
+"first": 4,
+"peak": 30,
+"peak_tick": 52
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 358,
+"steam": 30,
+"glass": 30,
+"molten-glass": 26
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 355,
+"steam": 30,
+"glass": 30,
+"molten-glass": 26
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 384,
+"glass": 30,
+"molten-glass": 26
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W09A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W09",
+"start": {
+"acid": 672,
+"metal": 672
+},
+"end": {
+"smoke": 16,
+"acid": 319
+},
+"first": 4,
+"last": 92,
+"verdict": "ran until depleted",
+"why": "used up: metal",
+"new": {
+"smoke": {
+"first": 4,
+"peak": 180,
+"peak_tick": 84
+},
+"rust": {
+"first": 4,
+"peak": 37,
+"peak_tick": 72
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"smoke": 174,
+"acid": 331,
+"metal": 21,
+"rust": 24
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"smoke": 180,
+"acid": 319
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"smoke": 180,
+"acid": 319
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W09B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W09",
+"start": {
+"wall": 112,
+"acid": 672,
+"metal": 672
+},
+"end": {
+"wall": 112,
+"acid": 672,
+"metal": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"acid": 672,
+"metal": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"acid": 672,
+"metal": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"acid": 672,
+"metal": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W09C": {
+"role": "variant",
+"caption": "THIN acid",
+"exp": "W09",
+"start": {
+"acid": 112,
+"metal": 672
+},
+"end": {
+"smoke": 93,
+"metal": 444,
+"rust": 48
+},
+"first": 4,
+"last": 80,
+"verdict": "ran until depleted",
+"why": "used up: acid",
+"new": {
+"smoke": {
+"first": 4,
+"peak": 94,
+"peak_tick": 80
+},
+"rust": {
+"first": 4,
+"peak": 48,
+"peak_tick": 40
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"smoke": 93,
+"acid": 1,
+"metal": 445,
+"rust": 47
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"smoke": 94,
+"metal": 444,
+"rust": 48
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"smoke": 94,
+"metal": 444,
+"rust": 48
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W09D": {
+"role": "variant",
+"caption": "THIN metal",
+"exp": "W09",
+"start": {
+"acid": 672,
+"metal": 112
+},
+"end": {
+"smoke": 26,
+"acid": 611
+},
+"first": 4,
+"last": 28,
+"verdict": "ran until depleted",
+"why": "used up: metal",
+"new": {
+"smoke": {
+"first": 4,
+"peak": 26,
+"peak_tick": 12
+},
+"rust": {
+"first": 4,
+"peak": 24,
+"peak_tick": 8
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"smoke": 26,
+"acid": 611
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"smoke": 26,
+"acid": 611
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"smoke": 26,
+"acid": 611
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W10A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W10",
+"start": {
+"fire": 360,
+"brine": 312
+},
+"end": {
+"water": 75,
+"smoke": 204,
+"salt": 48,
+"brine": 266
+},
+"first": 4,
+"last": 416,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"steam": {
+"first": 4,
+"peak": 50,
+"peak_tick": 68
+},
+"salt": {
+"first": 4,
+"peak": 50,
+"peak_tick": 68
+},
+"water": {
+"first": 184,
+"peak": 88,
+"peak_tick": 488
+},
+"smoke": {
+"first": 184,
+"peak": 310,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"fire": 310,
+"steam": 50,
+"salt": 50,
+"brine": 262
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"fire": 310,
+"steam": 50,
+"salt": 50,
+"brine": 262
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 81,
+"smoke": 310,
+"salt": 48,
+"brine": 266
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W10B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W10",
+"start": {
+"wall": 80,
+"fire": 336,
+"brine": 312
+},
+"end": {
+"wall": 80,
+"smoke": 153,
+"brine": 312
+},
+"first": 248,
+"last": 248,
+"verdict": "never started",
+"why": "only the fire aged out",
+"new": {
+"smoke": {
+"first": 248,
+"peak": 336,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 80,
+"fire": 336,
+"brine": 312
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 80,
+"fire": 336,
+"brine": 312
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 80,
+"smoke": 336,
+"brine": 312
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W10C": {
+"role": "variant",
+"caption": "THIN fire",
+"exp": "W10",
+"start": {
+"fire": 60,
+"brine": 312
+},
+"end": {
+"water": 45,
+"smoke": 49,
+"salt": 11,
+"brine": 301
+},
+"first": 4,
+"last": 376,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"steam": {
+"first": 4,
+"peak": 11,
+"peak_tick": 32
+},
+"salt": {
+"first": 4,
+"peak": 11,
+"peak_tick": 32
+},
+"water": {
+"first": 184,
+"peak": 46,
+"peak_tick": 376
+},
+"smoke": {
+"first": 184,
+"peak": 49,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"fire": 49,
+"steam": 11,
+"salt": 11,
+"brine": 301
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"fire": 49,
+"steam": 11,
+"salt": 11,
+"brine": 301
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 41,
+"smoke": 49,
+"salt": 11,
+"brine": 301
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W10D": {
+"role": "variant",
+"caption": "THIN brine",
+"exp": "W10",
+"start": {
+"fire": 360,
+"brine": 52
+},
+"end": {
+"water": 48,
+"smoke": 219,
+"salt": 1,
+"brine": 56
+},
+"first": 4,
+"last": 416,
+"verdict": "ran until depleted",
+"why": "used up: fire",
+"new": {
+"steam": {
+"first": 4,
+"peak": 6,
+"peak_tick": 20
+},
+"salt": {
+"first": 4,
+"peak": 6,
+"peak_tick": 20
+},
+"water": {
+"first": 184,
+"peak": 50,
+"peak_tick": 416
+},
+"smoke": {
+"first": 192,
+"peak": 354,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"fire": 354,
+"steam": 6,
+"salt": 6,
+"brine": 46
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"fire": 354,
+"steam": 6,
+"salt": 6,
+"brine": 46
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 48,
+"smoke": 354,
+"salt": 1,
+"brine": 56
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W11A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W11",
+"start": {
+"acid": 672,
+"marble": 672
+},
+"end": {
+"acid": 206
+},
+"first": 4,
+"last": 100,
+"verdict": "ran until depleted",
+"why": "used up: marble",
+"new": {
+"salt": {
+"first": 4,
+"peak": 47,
+"peak_tick": 12
+},
+"foam": {
+"first": 4,
+"peak": 260,
+"peak_tick": 80
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"acid": 219,
+"salt": 33,
+"foam": 251,
+"marble": 17
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"acid": 206,
+"foam": 115
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"acid": 206
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W11B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W11",
+"start": {
+"wall": 112,
+"acid": 672,
+"marble": 672
+},
+"end": {
+"wall": 112,
+"acid": 672,
+"marble": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"acid": 672,
+"marble": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"acid": 672,
+"marble": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"acid": 672,
+"marble": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W11C": {
+"role": "variant",
+"caption": "THIN acid",
+"exp": "W11",
+"start": {
+"acid": 112,
+"marble": 672
+},
+"end": {
+"salt": 63,
+"marble": 508
+},
+"first": 4,
+"last": 52,
+"verdict": "ran until depleted",
+"why": "used up: acid",
+"new": {
+"salt": {
+"first": 4,
+"peak": 63,
+"peak_tick": 52
+},
+"foam": {
+"first": 4,
+"peak": 102,
+"peak_tick": 52
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"salt": 63,
+"foam": 102,
+"marble": 508
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"salt": 63,
+"foam": 2,
+"marble": 508
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"salt": 63,
+"marble": 508
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W11D": {
+"role": "variant",
+"caption": "THIN marble",
+"exp": "W11",
+"start": {
+"acid": 672,
+"marble": 112
+},
+"end": {
+"acid": 603
+},
+"first": 4,
+"last": 28,
+"verdict": "ran until depleted",
+"why": "used up: marble",
+"new": {
+"salt": {
+"first": 4,
+"peak": 33,
+"peak_tick": 8
+},
+"foam": {
+"first": 4,
+"peak": 40,
+"peak_tick": 8
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"acid": 603,
+"foam": 40
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"acid": 603
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"acid": 603
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W12A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W12",
+"start": {
+"acid": 672,
+"chalk-block": 672
+},
+"end": {
+"acid": 188
+},
+"first": 4,
+"last": 72,
+"verdict": "ran until depleted",
+"why": "used up: chalk-block",
+"new": {
+"dust": {
+"first": 4,
+"peak": 91,
+"peak_tick": 28
+},
+"foam": {
+"first": 4,
+"peak": 319,
+"peak_tick": 48
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"acid": 188,
+"foam": 319
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"acid": 188
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"acid": 188
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W12B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W12",
+"start": {
+"wall": 112,
+"acid": 672,
+"chalk-block": 672
+},
+"end": {
+"wall": 112,
+"acid": 672,
+"chalk-block": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"acid": 672,
+"chalk-block": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"acid": 672,
+"chalk-block": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"acid": 672,
+"chalk-block": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W12C": {
+"role": "variant",
+"caption": "THIN acid",
+"exp": "W12",
+"start": {
+"acid": 112,
+"chalk-block": 672
+},
+"end": {
+"dust": 90,
+"chalk-block": 519
+},
+"first": 4,
+"last": 20,
+"verdict": "ran until depleted",
+"why": "used up: acid",
+"new": {
+"dust": {
+"first": 4,
+"peak": 90,
+"peak_tick": 20
+},
+"foam": {
+"first": 4,
+"peak": 107,
+"peak_tick": 20
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"dust": 90,
+"foam": 107,
+"chalk-block": 519
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"dust": 90,
+"chalk-block": 519
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"dust": 90,
+"chalk-block": 519
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W12D": {
+"role": "variant",
+"caption": "THIN chalk-block",
+"exp": "W12",
+"start": {
+"acid": 672,
+"chalk-block": 112
+},
+"end": {
+"acid": 587
+},
+"first": 4,
+"last": 28,
+"verdict": "ran until depleted",
+"why": "used up: chalk-block",
+"new": {
+"dust": {
+"first": 4,
+"peak": 40,
+"peak_tick": 8
+},
+"foam": {
+"first": 4,
+"peak": 49,
+"peak_tick": 8
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"acid": 587,
+"foam": 49
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"acid": 587
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"acid": 587
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W13A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W13",
+"start": {
+"water": 672,
+"chalk-block": 672
+},
+"end": {
+"water": 672,
+"chalk-block": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 672,
+"chalk-block": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 672,
+"chalk-block": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 672,
+"chalk-block": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W13B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W13",
+"start": {
+"wall": 112,
+"water": 672,
+"chalk-block": 672
+},
+"end": {
+"wall": 112,
+"water": 672,
+"chalk-block": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"water": 672,
+"chalk-block": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"water": 672,
+"chalk-block": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"water": 672,
+"chalk-block": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W13C": {
+"role": "variant",
+"caption": "WATER POURED",
+"exp": "W13",
+"start": {
+"water": 560,
+"chalk-block": 560
+},
+"end": {
+"water": 603,
+"chalk-block": 560
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 598,
+"chalk-block": 560
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 589,
+"chalk-block": 560
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 583,
+"chalk-block": 560
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W13D": {
+"role": "variant",
+"caption": "acid INSTEAD",
+"exp": "W13",
+"start": {
+"acid": 672,
+"chalk-block": 672
+},
+"end": {
+"acid": 200
+},
+"first": 4,
+"last": 72,
+"verdict": "ran until depleted",
+"why": "used up: chalk-block",
+"new": {
+"dust": {
+"first": 4,
+"peak": 87,
+"peak_tick": 32
+},
+"foam": {
+"first": 4,
+"peak": 319,
+"peak_tick": 48
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"acid": 200,
+"foam": 319
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"acid": 200
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"acid": 200
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W14A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W14",
+"start": {
+"water": 672,
+"adobe-brick": 672
+},
+"end": {
+"water": 672,
+"adobe-brick": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 672,
+"adobe-brick": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 672,
+"adobe-brick": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 672,
+"adobe-brick": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W14B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W14",
+"start": {
+"wall": 112,
+"water": 672,
+"adobe-brick": 672
+},
+"end": {
+"wall": 112,
+"water": 672,
+"adobe-brick": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"water": 672,
+"adobe-brick": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"water": 672,
+"adobe-brick": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"water": 672,
+"adobe-brick": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W14C": {
+"role": "variant",
+"caption": "WATER POURED",
+"exp": "W14",
+"start": {
+"water": 560,
+"adobe-brick": 560
+},
+"end": {
+"water": 604,
+"adobe-brick": 560
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 598,
+"adobe-brick": 560
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 590,
+"adobe-brick": 560
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 583,
+"adobe-brick": 560
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W14D": {
+"role": "variant",
+"caption": "lava INSTEAD",
+"exp": "W14",
+"start": {
+"lava": 672,
+"adobe-brick": 672
+},
+"end": {
+"lava": 672,
+"red-brick": 56,
+"adobe-brick": 616
+},
+"first": 4,
+"last": 24,
+"verdict": "stuck halfway",
+"why": "left: lava, adobe-brick",
+"new": {
+"red-brick": {
+"first": 4,
+"peak": 56,
+"peak_tick": 24
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"lava": 672,
+"red-brick": 56,
+"adobe-brick": 616
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"lava": 672,
+"red-brick": 56,
+"adobe-brick": 616
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"lava": 672,
+"red-brick": 56,
+"adobe-brick": 616
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W15A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W15",
+"start": {
+"water": 672,
+"raw-clay": 672
+},
+"end": {
+"water": 672,
+"raw-clay": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 672,
+"raw-clay": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 672,
+"raw-clay": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 672,
+"raw-clay": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W15B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W15",
+"start": {
+"wall": 112,
+"water": 672,
+"raw-clay": 672
+},
+"end": {
+"wall": 112,
+"water": 672,
+"raw-clay": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"water": 672,
+"raw-clay": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"water": 672,
+"raw-clay": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"water": 672,
+"raw-clay": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W15C": {
+"role": "variant",
+"caption": "WATER POURED",
+"exp": "W15",
+"start": {
+"water": 560,
+"raw-clay": 560
+},
+"end": {
+"water": 605,
+"raw-clay": 560
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 596,
+"raw-clay": 560
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 586,
+"raw-clay": 560
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 583,
+"raw-clay": 560
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W15D": {
+"role": "variant",
+"caption": "lava INSTEAD",
+"exp": "W15",
+"start": {
+"lava": 672,
+"raw-clay": 672
+},
+"end": {
+"lava": 672,
+"terracotta-tile": 56,
+"raw-clay": 616
+},
+"first": 4,
+"last": 12,
+"verdict": "stuck halfway",
+"why": "left: lava, raw-clay",
+"new": {
+"terracotta-tile": {
+"first": 4,
+"peak": 56,
+"peak_tick": 12
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"lava": 672,
+"terracotta-tile": 56,
+"raw-clay": 616
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"lava": 672,
+"terracotta-tile": 56,
+"raw-clay": 616
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"lava": 672,
+"terracotta-tile": 56,
+"raw-clay": 616
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W16A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W16",
+"start": {
+"steam": 576,
+"packed-snow": 576
+},
+"end": {
+"water": 655,
+"packed-snow": 576
+},
+"first": 4,
+"last": 184,
+"verdict": "ran until depleted",
+"why": "used up: steam",
+"new": {
+"water": {
+"first": 4,
+"peak": 691,
+"peak_tick": 184
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 158,
+"steam": 457,
+"packed-snow": 576
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 322,
+"steam": 293,
+"packed-snow": 576
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 650,
+"packed-snow": 576
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W16B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W16",
+"start": {
+"wall": 112,
+"steam": 576,
+"packed-snow": 576
+},
+"end": {
+"wall": 112,
+"water": 616,
+"packed-snow": 576
+},
+"first": 184,
+"last": 184,
+"verdict": "never started",
+"why": "only the steam aged out",
+"new": {
+"water": {
+"first": 184,
+"peak": 616,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"steam": 576,
+"packed-snow": 576
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"steam": 576,
+"packed-snow": 576
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"water": 616,
+"packed-snow": 576
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W16C": {
+"role": "variant",
+"caption": "THIN steam",
+"exp": "W16",
+"start": {
+"steam": 96,
+"packed-snow": 576
+},
+"end": {
+"water": 160,
+"packed-snow": 576
+},
+"first": 4,
+"last": 184,
+"verdict": "ran until depleted",
+"why": "used up: steam",
+"new": {
+"water": {
+"first": 4,
+"peak": 176,
+"peak_tick": 192
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 113,
+"steam": 19,
+"packed-snow": 576
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 112,
+"steam": 12,
+"packed-snow": 576
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 160,
+"packed-snow": 576
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W16D": {
+"role": "variant",
+"caption": "THIN packed-snow",
+"exp": "W16",
+"start": {
+"steam": 576,
+"packed-snow": 96
+},
+"end": {
+"water": 664,
+"packed-snow": 96
+},
+"first": 4,
+"last": 184,
+"verdict": "ran until depleted",
+"why": "used up: steam",
+"new": {
+"water": {
+"first": 4,
+"peak": 704,
+"peak_tick": 184
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 187,
+"steam": 446,
+"packed-snow": 96
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 331,
+"steam": 295,
+"packed-snow": 96
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 646,
+"packed-snow": 96
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W17A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W17",
+"start": {
+"salt": 672,
+"packed-snow": 672
+},
+"end": {
+"slush": 628,
+"salt": 44,
+"brine": 628,
+"packed-snow": 44
+},
+"first": 4,
+"last": 176,
+"verdict": "stuck halfway",
+"why": "left: salt, packed-snow",
+"new": {
+"slush": {
+"first": 4,
+"peak": 628,
+"peak_tick": 176
+},
+"brine": {
+"first": 4,
+"peak": 628,
+"peak_tick": 176
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"slush": 358,
+"salt": 314,
+"brine": 358,
+"packed-snow": 314
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"slush": 627,
+"salt": 45,
+"brine": 627,
+"packed-snow": 45
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"slush": 628,
+"salt": 44,
+"brine": 628,
+"packed-snow": 44
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W17B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W17",
+"start": {
+"wall": 112,
+"salt": 672,
+"packed-snow": 672
+},
+"end": {
+"wall": 112,
+"salt": 672,
+"packed-snow": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"salt": 672,
+"packed-snow": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"salt": 672,
+"packed-snow": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"salt": 672,
+"packed-snow": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W17C": {
+"role": "variant",
+"caption": "THIN salt",
+"exp": "W17",
+"start": {
+"salt": 112,
+"packed-snow": 672
+},
+"end": {
+"slush": 112,
+"brine": 112,
+"packed-snow": 560
+},
+"first": 4,
+"last": 60,
+"verdict": "ran until depleted",
+"why": "used up: salt",
+"new": {
+"slush": {
+"first": 4,
+"peak": 112,
+"peak_tick": 60
+},
+"brine": {
+"first": 4,
+"peak": 112,
+"peak_tick": 60
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"slush": 112,
+"brine": 112,
+"packed-snow": 560
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"slush": 112,
+"brine": 112,
+"packed-snow": 560
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"slush": 112,
+"brine": 112,
+"packed-snow": 560
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W17D": {
+"role": "variant",
+"caption": "THIN packed-snow",
+"exp": "W17",
+"start": {
+"salt": 672,
+"packed-snow": 112
+},
+"end": {
+"slush": 112,
+"salt": 560,
+"brine": 112
+},
+"first": 4,
+"last": 40,
+"verdict": "ran until depleted",
+"why": "used up: packed-snow",
+"new": {
+"slush": {
+"first": 4,
+"peak": 112,
+"peak_tick": 40
+},
+"brine": {
+"first": 4,
+"peak": 112,
+"peak_tick": 40
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"slush": 112,
+"salt": 560,
+"brine": 112
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"slush": 112,
+"salt": 560,
+"brine": 112
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"slush": 112,
+"salt": 560,
+"brine": 112
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W18A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W18",
+"start": {
+"water": 672,
+"rock-salt-block": 672
+},
+"end": {
+"water": 672,
+"rock-salt-block": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 672,
+"rock-salt-block": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 672,
+"rock-salt-block": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 672,
+"rock-salt-block": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W18B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W18",
+"start": {
+"wall": 112,
+"water": 672,
+"rock-salt-block": 672
+},
+"end": {
+"wall": 112,
+"water": 672,
+"rock-salt-block": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"water": 672,
+"rock-salt-block": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"water": 672,
+"rock-salt-block": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"water": 672,
+"rock-salt-block": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W18C": {
+"role": "variant",
+"caption": "WATER POURED",
+"exp": "W18",
+"start": {
+"water": 560,
+"rock-salt-block": 560
+},
+"end": {
+"water": 601,
+"rock-salt-block": 560
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 596,
+"rock-salt-block": 560
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 590,
+"rock-salt-block": 560
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 583,
+"rock-salt-block": 560
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W18D": {
+"role": "variant",
+"caption": "THIN rock-salt-block",
+"exp": "W18",
+"start": {
+"water": 672,
+"rock-salt-block": 112
+},
+"end": {
+"water": 672,
+"rock-salt-block": 112
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 672,
+"rock-salt-block": 112
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 672,
+"rock-salt-block": 112
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 672,
+"rock-salt-block": 112
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W19A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W19",
+"start": {
+"water": 672,
+"gypsum-board": 672
+},
+"end": {
+"water": 672,
+"gypsum-board": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 672,
+"gypsum-board": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 672,
+"gypsum-board": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 672,
+"gypsum-board": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W19B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W19",
+"start": {
+"wall": 112,
+"water": 672,
+"gypsum-board": 672
+},
+"end": {
+"wall": 112,
+"water": 672,
+"gypsum-board": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"water": 672,
+"gypsum-board": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"water": 672,
+"gypsum-board": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"water": 672,
+"gypsum-board": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W19C": {
+"role": "variant",
+"caption": "WATER POURED",
+"exp": "W19",
+"start": {
+"water": 560,
+"gypsum-board": 560
+},
+"end": {
+"water": 607,
+"gypsum-board": 560
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 593,
+"gypsum-board": 560
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 587,
+"gypsum-board": 560
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 582,
+"gypsum-board": 560
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W19D": {
+"role": "variant",
+"caption": "fire INSTEAD",
+"exp": "W19",
+"start": {
+"fire": 576,
+"gypsum-board": 576
+},
+"end": {
+"smoke": 557,
+"dust": 51,
+"gypsum-board": 443
+},
+"first": 4,
+"last": 1196,
+"verdict": "still running",
+"why": "changing at tick 1196",
+"new": {
+"dust": {
+"first": 12,
+"peak": 51,
+"peak_tick": 900
+},
+"smoke": {
+"first": 48,
+"peak": 656,
+"peak_tick": 1008
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"smoke": 13,
+"fire": 589,
+"dust": 3,
+"gypsum-board": 547
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"smoke": 37,
+"fire": 598,
+"dust": 7,
+"gypsum-board": 510
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"smoke": 627,
+"fire": 28,
+"dust": 41,
+"gypsum-board": 456
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W20A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W20",
+"start": {
+"water": 672,
+"quicklime-block": 672
+},
+"end": {
+"water": 672,
+"quicklime-block": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 672,
+"quicklime-block": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 672,
+"quicklime-block": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 672,
+"quicklime-block": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W20B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W20",
+"start": {
+"wall": 112,
+"water": 672,
+"quicklime-block": 672
+},
+"end": {
+"wall": 112,
+"water": 672,
+"quicklime-block": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"water": 672,
+"quicklime-block": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"water": 672,
+"quicklime-block": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"water": 672,
+"quicklime-block": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W20C": {
+"role": "variant",
+"caption": "WATER POURED",
+"exp": "W20",
+"start": {
+"water": 560,
+"quicklime-block": 560
+},
+"end": {
+"water": 604,
+"quicklime-block": 560
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 596,
+"quicklime-block": 560
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 590,
+"quicklime-block": 560
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 583,
+"quicklime-block": 560
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W20D": {
+"role": "variant",
+"caption": "THIN quicklime-block",
+"exp": "W20",
+"start": {
+"water": 672,
+"quicklime-block": 112
+},
+"end": {
+"water": 672,
+"quicklime-block": 112
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 672,
+"quicklime-block": 112
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 672,
+"quicklime-block": 112
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 672,
+"quicklime-block": 112
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W21A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W21",
+"start": {
+"water": 672,
+"rammed-earth": 672
+},
+"end": {
+"water": 672,
+"rammed-earth": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 672,
+"rammed-earth": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 672,
+"rammed-earth": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 672,
+"rammed-earth": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W21B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W21",
+"start": {
+"wall": 112,
+"water": 672,
+"rammed-earth": 672
+},
+"end": {
+"wall": 112,
+"water": 672,
+"rammed-earth": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"water": 672,
+"rammed-earth": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"water": 672,
+"rammed-earth": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"water": 672,
+"rammed-earth": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W21C": {
+"role": "variant",
+"caption": "WATER POURED",
+"exp": "W21",
+"start": {
+"water": 560,
+"rammed-earth": 560
+},
+"end": {
+"water": 601,
+"rammed-earth": 560
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 595,
+"rammed-earth": 560
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 591,
+"rammed-earth": 560
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 584,
+"rammed-earth": 560
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W21D": {
+"role": "variant",
+"caption": "THIN rammed-earth",
+"exp": "W21",
+"start": {
+"water": 672,
+"rammed-earth": 112
+},
+"end": {
+"water": 672,
+"rammed-earth": 112
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 672,
+"rammed-earth": 112
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 672,
+"rammed-earth": 112
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 672,
+"rammed-earth": 112
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W22A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W22",
+"start": {
+"acid": 672,
+"zinc-sheet": 672
+},
+"end": {
+"smoke": 31,
+"acid": 194
+},
+"first": 4,
+"last": 100,
+"verdict": "ran until depleted",
+"why": "used up: zinc-sheet",
+"new": {
+"smoke": {
+"first": 4,
+"peak": 274,
+"peak_tick": 84
+},
+"salt": {
+"first": 4,
+"peak": 48,
+"peak_tick": 32
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"smoke": 263,
+"acid": 211,
+"salt": 38,
+"zinc-sheet": 21
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"smoke": 274,
+"acid": 194
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"smoke": 274,
+"acid": 194
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W22B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W22",
+"start": {
+"wall": 112,
+"acid": 672,
+"zinc-sheet": 672
+},
+"end": {
+"wall": 112,
+"acid": 672,
+"zinc-sheet": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"acid": 672,
+"zinc-sheet": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"acid": 672,
+"zinc-sheet": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"acid": 672,
+"zinc-sheet": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W22C": {
+"role": "variant",
+"caption": "THIN acid",
+"exp": "W22",
+"start": {
+"acid": 112,
+"zinc-sheet": 672
+},
+"end": {
+"smoke": 95,
+"salt": 59,
+"zinc-sheet": 516
+},
+"first": 4,
+"last": 160,
+"verdict": "ran until depleted",
+"why": "used up: acid",
+"new": {
+"smoke": {
+"first": 4,
+"peak": 97,
+"peak_tick": 160
+},
+"salt": {
+"first": 4,
+"peak": 60,
+"peak_tick": 24
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"smoke": 96,
+"acid": 1,
+"salt": 60,
+"zinc-sheet": 517
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"smoke": 97,
+"salt": 59,
+"zinc-sheet": 516
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"smoke": 97,
+"salt": 59,
+"zinc-sheet": 516
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W22D": {
+"role": "variant",
+"caption": "THIN zinc-sheet",
+"exp": "W22",
+"start": {
+"acid": 672,
+"zinc-sheet": 112
+},
+"end": {
+"smoke": 31,
+"acid": 593
+},
+"first": 4,
+"last": 28,
+"verdict": "ran until depleted",
+"why": "used up: zinc-sheet",
+"new": {
+"smoke": {
+"first": 4,
+"peak": 31,
+"peak_tick": 16
+},
+"salt": {
+"first": 4,
+"peak": 35,
+"peak_tick": 4
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"smoke": 31,
+"acid": 593
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"smoke": 31,
+"acid": 593
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"smoke": 31,
+"acid": 593
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W23A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W23",
+"start": {
+"water": 672,
+"bare-iron": 672
+},
+"end": {
+"water": 672,
+"bare-iron": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 672,
+"bare-iron": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 672,
+"bare-iron": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 672,
+"bare-iron": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W23B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W23",
+"start": {
+"wall": 112,
+"water": 672,
+"bare-iron": 672
+},
+"end": {
+"wall": 112,
+"water": 672,
+"bare-iron": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"water": 672,
+"bare-iron": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"water": 672,
+"bare-iron": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"water": 672,
+"bare-iron": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W23C": {
+"role": "variant",
+"caption": "WATER POURED",
+"exp": "W23",
+"start": {
+"water": 560,
+"bare-iron": 560
+},
+"end": {
+"water": 606,
+"bare-iron": 560
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 595,
+"bare-iron": 560
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 587,
+"bare-iron": 560
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 582,
+"bare-iron": 560
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W23D": {
+"role": "variant",
+"caption": "brine INSTEAD",
+"exp": "W23",
+"start": {
+"brine": 672,
+"bare-iron": 672
+},
+"end": {
+"brine": 672,
+"rusted-steel": 56,
+"bare-iron": 616
+},
+"first": 4,
+"last": 168,
+"verdict": "stuck halfway",
+"why": "left: brine, bare-iron",
+"new": {
+"rusted-steel": {
+"first": 4,
+"peak": 56,
+"peak_tick": 168
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"brine": 672,
+"rusted-steel": 42,
+"bare-iron": 630
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"brine": 672,
+"rusted-steel": 56,
+"bare-iron": 616
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"brine": 672,
+"rusted-steel": 56,
+"bare-iron": 616
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W24A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W24",
+"start": {
+"brine": 672,
+"bare-iron": 672
+},
+"end": {
+"brine": 672,
+"rusted-steel": 56,
+"bare-iron": 616
+},
+"first": 4,
+"last": 176,
+"verdict": "stuck halfway",
+"why": "left: brine, bare-iron",
+"new": {
+"rusted-steel": {
+"first": 4,
+"peak": 56,
+"peak_tick": 176
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"brine": 672,
+"rusted-steel": 37,
+"bare-iron": 635
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"brine": 672,
+"rusted-steel": 55,
+"bare-iron": 617
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"brine": 672,
+"rusted-steel": 56,
+"bare-iron": 616
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W24B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W24",
+"start": {
+"wall": 112,
+"brine": 672,
+"bare-iron": 672
+},
+"end": {
+"wall": 112,
+"brine": 672,
+"bare-iron": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"brine": 672,
+"bare-iron": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"brine": 672,
+"bare-iron": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"brine": 672,
+"bare-iron": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W24C": {
+"role": "variant",
+"caption": "THIN brine",
+"exp": "W24",
+"start": {
+"brine": 112,
+"bare-iron": 672
+},
+"end": {
+"brine": 112,
+"rusted-steel": 56,
+"bare-iron": 616
+},
+"first": 4,
+"last": 192,
+"verdict": "stuck halfway",
+"why": "left: brine, bare-iron",
+"new": {
+"rusted-steel": {
+"first": 4,
+"peak": 56,
+"peak_tick": 192
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"brine": 112,
+"rusted-steel": 46,
+"bare-iron": 626
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"brine": 112,
+"rusted-steel": 55,
+"bare-iron": 617
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"brine": 112,
+"rusted-steel": 56,
+"bare-iron": 616
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W24D": {
+"role": "variant",
+"caption": "THIN bare-iron",
+"exp": "W24",
+"start": {
+"brine": 672,
+"bare-iron": 112
+},
+"end": {
+"brine": 672,
+"rusted-steel": 56,
+"bare-iron": 56
+},
+"first": 4,
+"last": 136,
+"verdict": "stuck halfway",
+"why": "left: brine, bare-iron",
+"new": {
+"rusted-steel": {
+"first": 4,
+"peak": 56,
+"peak_tick": 136
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"brine": 672,
+"rusted-steel": 49,
+"bare-iron": 63
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"brine": 672,
+"rusted-steel": 56,
+"bare-iron": 56
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"brine": 672,
+"rusted-steel": 56,
+"bare-iron": 56
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W25A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W25",
+"start": {
+"acid": 672,
+"bare-iron": 672
+},
+"end": {
+"smoke": 12,
+"acid": 224
+},
+"first": 4,
+"last": 96,
+"verdict": "ran until depleted",
+"why": "used up: bare-iron",
+"new": {
+"smoke": {
+"first": 4,
+"peak": 231,
+"peak_tick": 84
+},
+"rust": {
+"first": 4,
+"peak": 45,
+"peak_tick": 32
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"smoke": 221,
+"acid": 236,
+"rust": 29,
+"bare-iron": 16
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"smoke": 231,
+"acid": 224
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"smoke": 231,
+"acid": 224
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W25B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W25",
+"start": {
+"wall": 112,
+"acid": 672,
+"bare-iron": 672
+},
+"end": {
+"wall": 112,
+"acid": 672,
+"bare-iron": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"acid": 672,
+"bare-iron": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"acid": 672,
+"bare-iron": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"acid": 672,
+"bare-iron": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W25C": {
+"role": "variant",
+"caption": "THIN acid",
+"exp": "W25",
+"start": {
+"acid": 112,
+"bare-iron": 672
+},
+"end": {
+"smoke": 81,
+"rust": 59,
+"bare-iron": 492
+},
+"first": 4,
+"last": 40,
+"verdict": "ran until depleted",
+"why": "used up: acid",
+"new": {
+"smoke": {
+"first": 4,
+"peak": 102,
+"peak_tick": 40
+},
+"rust": {
+"first": 4,
+"peak": 59,
+"peak_tick": 40
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"smoke": 102,
+"rust": 59,
+"bare-iron": 492
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"smoke": 102,
+"rust": 59,
+"bare-iron": 492
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"smoke": 102,
+"rust": 59,
+"bare-iron": 492
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W25D": {
+"role": "variant",
+"caption": "THIN bare-iron",
+"exp": "W25",
+"start": {
+"acid": 672,
+"bare-iron": 112
+},
+"end": {
+"smoke": 24,
+"acid": 603
+},
+"first": 4,
+"last": 32,
+"verdict": "ran until depleted",
+"why": "used up: bare-iron",
+"new": {
+"smoke": {
+"first": 4,
+"peak": 25,
+"peak_tick": 12
+},
+"rust": {
+"first": 4,
+"peak": 33,
+"peak_tick": 8
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"smoke": 24,
+"acid": 603
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"smoke": 24,
+"acid": 603
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"smoke": 24,
+"acid": 603
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W26A": {
+"role": "working",
+"caption": "CONTACT",
+"exp": "W26",
+"start": {
+"water": 672,
+"sugar-glass": 672
+},
+"end": {
+"water": 672,
+"sugar-glass": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 672,
+"sugar-glass": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 672,
+"sugar-glass": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 672,
+"sugar-glass": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W26B": {
+"role": "control",
+"caption": "WALLED OFF",
+"exp": "W26",
+"start": {
+"wall": 112,
+"water": 672,
+"sugar-glass": 672
+},
+"end": {
+"wall": 112,
+"water": 672,
+"sugar-glass": 672
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"wall": 112,
+"water": 672,
+"sugar-glass": 672
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"wall": 112,
+"water": 672,
+"sugar-glass": 672
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"wall": 112,
+"water": 672,
+"sugar-glass": 672
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W26C": {
+"role": "variant",
+"caption": "WATER POURED",
+"exp": "W26",
+"start": {
+"water": 560,
+"sugar-glass": 560
+},
+"end": {
+"water": 603,
+"sugar-glass": 560
+},
+"first": null,
+"last": 0,
+"verdict": "never started",
+"why": "no cell changed",
+"new": {},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"water": 596,
+"sugar-glass": 560
+},
+"lit": {}
+},
+{
+"tick": 168,
+"cells": {
+"water": 590,
+"sugar-glass": 560
+},
+"lit": {}
+},
+{
+"tick": 440,
+"cells": {
+"water": 582,
+"sugar-glass": 560
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"energy": {}
+},
+"W26D": {
+"role": "variant",
+"caption": "fire INSTEAD",
+"exp": "W26",
+"start": {
+"fire": 576,
+"sugar-glass": 576
+},
+"end": {
+"smoke": 1454,
+"fire": 37,
+"dust": 1,
+"coal": 20,
+"sugar-glass": 419
+},
+"first": 4,
+"last": 1196,
+"verdict": "still running",
+"why": "changing at tick 1196",
+"new": {
+"smoke": {
+"first": 4,
+"peak": 1684,
+"peak_tick": 1068
+},
+"coal": {
+"first": 4,
+"peak": 117,
+"peak_tick": 320
+},
+"dust": {
+"first": 336,
+"peak": 21,
+"peak_tick": 440
+}
+},
+"stages": [
+{
+"tick": 76,
+"cells": {
+"smoke": 73,
+"fire": 520,
+"coal": 67,
+"sugar-glass": 509
+},
+"lit": {
+"coal": 65
+}
+},
+{
+"tick": 168,
+"cells": {
+"smoke": 130,
+"fire": 507,
+"coal": 102,
+"sugar-glass": 474
+},
+"lit": {
+"coal": 96
+}
+},
+{
+"tick": 440,
+"cells": {
+"smoke": 916,
+"fire": 204,
+"dust": 21,
+"coal": 94,
+"sugar-glass": 437
+},
+"lit": {
+"coal": 90
+}
+}
+],
+"lit_peak": {
+"coal": 111
+},
+"lit_end": {
+"coal": 19
+},
+"energy": {}
+}
+}
+}

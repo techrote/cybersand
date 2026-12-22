@@ -1,0 +1,2049 @@
+{
+"grid": "Mechanisms",
+"sha256": "0529f5ac66cd84944e0e855032c4f7fd4f56237e6e122b061ed135ffcb49fb6a",
+"width": 1472,
+"height": 512,
+"ticks": 1800,
+"workers": 2,
+"shells_intact": true,
+"ms_per_tick": 12.39,
+"pockets": {
+"K1A": {
+"role": "working",
+"caption": "FULL CHAIN",
+"exp": "K1",
+"start": {
+"wall": 1392,
+"water": 442,
+"fire": 24,
+"ice": 288,
+"sodium": 156,
+"gunpowder": 176,
+"magnesium-plate": 39,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"end": {
+"wall": 1392,
+"water": 777,
+"smoke": 75,
+"ice": 322,
+"stone": 6,
+"gunpowder": 3,
+"glass": 9,
+"magnesium-plate": 27,
+"thermite-brick": 189,
+"glass-block": 63
+},
+"first": 4,
+"last": 804,
+"verdict": "completed",
+"why": "7 of 7 stages reached",
+"new": {
+"smoke": {
+"first": 68,
+"peak": 362,
+"peak_tick": 516
+},
+"steam": {
+"first": 68,
+"peak": 272,
+"peak_tick": 288
+},
+"lava": {
+"first": 304,
+"peak": 6,
+"peak_tick": 304
+},
+"molten-glass": {
+"first": 304,
+"peak": 9,
+"peak_tick": 320
+},
+"stone": {
+"first": 356,
+"peak": 6,
+"peak_tick": 376
+},
+"glass": {
+"first": 356,
+"peak": 9,
+"peak_tick": 416
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 1392,
+"water": 486,
+"smoke": 46,
+"fire": 101,
+"ice": 288,
+"steam": 13,
+"sodium": 156,
+"gunpowder": 65,
+"magnesium-plate": 27,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"lit": {}
+},
+{
+"tick": 200,
+"cells": {
+"wall": 1392,
+"water": 454,
+"smoke": 110,
+"fire": 141,
+"ice": 288,
+"steam": 178,
+"sodium": 55,
+"gunpowder": 62,
+"magnesium-plate": 27,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"lit": {}
+},
+{
+"tick": 608,
+"cells": {
+"wall": 1392,
+"water": 824,
+"smoke": 362,
+"ice": 319,
+"stone": 6,
+"steam": 1,
+"gunpowder": 3,
+"glass": 9,
+"magnesium-plate": 27,
+"thermite-brick": 189,
+"glass-block": 63
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"chain": [
+[
+"fuse reaches the gate",
+16
+],
+[
+"water falls",
+80
+],
+[
+"sodium bed lights",
+128
+],
+[
+"second fuse burns",
+272
+],
+[
+"thermite runs as lava",
+304
+],
+[
+"lava through the glass",
+320
+],
+[
+"ice melts",
+356
+]
+],
+"energy": {}
+},
+"K1B": {
+"role": "control",
+"caption": "INTERRUPTED: FUSE GAP 16",
+"exp": "K1",
+"start": {
+"wall": 1392,
+"water": 442,
+"fire": 24,
+"ice": 288,
+"sodium": 156,
+"gunpowder": 144,
+"magnesium-plate": 39,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"end": {
+"wall": 1392,
+"water": 442,
+"smoke": 45,
+"ice": 288,
+"sodium": 156,
+"gunpowder": 96,
+"magnesium-plate": 39,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"first": 4,
+"last": 260,
+"verdict": "never started",
+"why": "0 of 7 stages reached",
+"new": {
+"smoke": {
+"first": 68,
+"peak": 72,
+"peak_tick": 260
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 1392,
+"water": 442,
+"smoke": 14,
+"fire": 58,
+"ice": 288,
+"sodium": 156,
+"gunpowder": 96,
+"magnesium-plate": 39,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"lit": {}
+},
+{
+"tick": 200,
+"cells": {
+"wall": 1392,
+"water": 442,
+"smoke": 14,
+"fire": 58,
+"ice": 288,
+"sodium": 156,
+"gunpowder": 96,
+"magnesium-plate": 39,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"lit": {}
+},
+{
+"tick": 608,
+"cells": {
+"wall": 1392,
+"water": 442,
+"smoke": 72,
+"ice": 288,
+"sodium": 156,
+"gunpowder": 96,
+"magnesium-plate": 39,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"chain": [
+[
+"fuse reaches the gate",
+null
+],
+[
+"water falls",
+null
+],
+[
+"sodium bed lights",
+null
+],
+[
+"second fuse burns",
+null
+],
+[
+"thermite runs as lava",
+null
+],
+[
+"lava through the glass",
+null
+],
+[
+"ice melts",
+null
+]
+],
+"energy": {}
+},
+"K1C": {
+"role": "variant",
+"caption": "MISROUTED: SAND BED",
+"exp": "K1",
+"start": {
+"wall": 1392,
+"sand": 156,
+"water": 442,
+"fire": 24,
+"ice": 288,
+"gunpowder": 176,
+"magnesium-plate": 39,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"end": {
+"wall": 1392,
+"sand": 156,
+"water": 479,
+"smoke": 22,
+"ice": 288,
+"gunpowder": 65,
+"magnesium-plate": 36,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"first": 4,
+"last": 260,
+"verdict": "stuck halfway",
+"why": "2 of 7 stages reached",
+"new": {
+"smoke": {
+"first": 48,
+"peak": 138,
+"peak_tick": 260
+},
+"steam": {
+"first": 48,
+"peak": 4,
+"peak_tick": 60
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 1392,
+"sand": 156,
+"water": 527,
+"smoke": 33,
+"fire": 105,
+"ice": 288,
+"steam": 4,
+"gunpowder": 65,
+"magnesium-plate": 36,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"lit": {}
+},
+{
+"tick": 200,
+"cells": {
+"wall": 1392,
+"sand": 156,
+"water": 513,
+"smoke": 33,
+"fire": 105,
+"ice": 288,
+"steam": 4,
+"gunpowder": 65,
+"magnesium-plate": 36,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"lit": {}
+},
+{
+"tick": 608,
+"cells": {
+"wall": 1392,
+"sand": 156,
+"water": 491,
+"smoke": 138,
+"ice": 288,
+"gunpowder": 65,
+"magnesium-plate": 36,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"chain": [
+[
+"fuse reaches the gate",
+12
+],
+[
+"water falls",
+60
+],
+[
+"sodium bed lights",
+null
+],
+[
+"second fuse burns",
+null
+],
+[
+"thermite runs as lava",
+null
+],
+[
+"lava through the glass",
+null
+],
+[
+"ice melts",
+null
+]
+],
+"energy": {}
+},
+"K1D": {
+"role": "variant",
+"caption": "EXHAUSTED: 1 ROW OF WATER",
+"exp": "K1",
+"start": {
+"wall": 1392,
+"water": 13,
+"fire": 24,
+"ice": 288,
+"sodium": 156,
+"gunpowder": 176,
+"magnesium-plate": 39,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"end": {
+"wall": 1392,
+"water": 368,
+"smoke": 87,
+"ice": 288,
+"gunpowder": 62,
+"magnesium-plate": 9,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"first": 4,
+"last": 760,
+"verdict": "stuck halfway",
+"why": "3 of 7 stages reached",
+"new": {
+"smoke": {
+"first": 48,
+"peak": 324,
+"peak_tick": 680
+},
+"steam": {
+"first": 48,
+"peak": 180,
+"peak_tick": 576
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 1392,
+"water": 54,
+"smoke": 42,
+"fire": 100,
+"ice": 288,
+"steam": 8,
+"sodium": 156,
+"gunpowder": 65,
+"magnesium-plate": 32,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"lit": {}
+},
+{
+"tick": 200,
+"cells": {
+"wall": 1392,
+"water": 31,
+"smoke": 44,
+"fire": 118,
+"ice": 288,
+"steam": 30,
+"sodium": 136,
+"gunpowder": 65,
+"magnesium-plate": 32,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"lit": {}
+},
+{
+"tick": 608,
+"cells": {
+"wall": 1392,
+"water": 256,
+"smoke": 315,
+"fire": 9,
+"ice": 288,
+"steam": 160,
+"gunpowder": 62,
+"magnesium-plate": 9,
+"thermite-brick": 192,
+"glass-block": 72
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"chain": [
+[
+"fuse reaches the gate",
+16
+],
+[
+"water falls",
+72
+],
+[
+"sodium bed lights",
+132
+],
+[
+"second fuse burns",
+null
+],
+[
+"thermite runs as lava",
+null
+],
+[
+"lava through the glass",
+null
+],
+[
+"ice melts",
+null
+]
+],
+"energy": {}
+},
+"K2A": {
+"role": "working",
+"caption": "FULL CHAIN",
+"exp": "K2",
+"start": {
+"wall": 831,
+"water": 738,
+"sodium": 390,
+"gunpowder": 6,
+"spark": 9,
+"magnesium-plate": 6,
+"phosphor-panel": 240,
+"synaptech": 42,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"end": {
+"wall": 831,
+"water": 1666,
+"smoke": 500,
+"phosphor-panel": 2,
+"scar-tissue": 96,
+"synaptech": 42,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"first": 4,
+"last": 1008,
+"verdict": "completed",
+"why": "7 of 7 stages reached",
+"new": {
+"fire": {
+"first": 4,
+"peak": 176,
+"peak_tick": 804
+},
+"scar-tissue": {
+"first": 60,
+"peak": 96,
+"peak_tick": 304
+},
+"smoke": {
+"first": 248,
+"peak": 640,
+"peak_tick": 1068
+},
+"steam": {
+"first": 260,
+"peak": 536,
+"peak_tick": 900
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 831,
+"water": 738,
+"fire": 6,
+"sodium": 390,
+"magnesium-plate": 6,
+"phosphor-panel": 240,
+"scar-tissue": 13,
+"synaptech": 42,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"memory-mesh": 8,
+"edge-weaver": 1
+}
+},
+{
+"tick": 200,
+"cells": {
+"wall": 831,
+"water": 738,
+"fire": 6,
+"sodium": 390,
+"magnesium-plate": 6,
+"phosphor-panel": 240,
+"scar-tissue": 58,
+"synaptech": 42,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"memory-mesh": 8,
+"edge-weaver": 1
+}
+},
+{
+"tick": 608,
+"cells": {
+"wall": 831,
+"water": 880,
+"smoke": 52,
+"fire": 24,
+"steam": 104,
+"sodium": 326,
+"phosphor-panel": 240,
+"scar-tissue": 96,
+"synaptech": 42,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"memory-mesh": 8
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 8,
+"edge-weaver": 1,
+"synaptech": 11
+},
+"lit_end": {
+"memory-mesh": 8
+},
+"chain": [
+[
+"mesh latched",
+44
+],
+[
+"drain plugged",
+76
+],
+[
+"gate opens",
+272
+],
+[
+"basin holds",
+376
+],
+[
+"spills over the lip",
+544
+],
+[
+"sodium lights",
+608
+],
+[
+"sign burns",
+760
+]
+],
+"energy": {
+"synaptech": 0,
+"edge-weaver": 0,
+"memory-mesh": 0
+}
+},
+"K2B": {
+"role": "control",
+"caption": "INTERRUPTED: CARRIER CUT",
+"exp": "K2",
+"start": {
+"wall": 831,
+"water": 738,
+"sodium": 390,
+"gunpowder": 6,
+"spark": 9,
+"magnesium-plate": 6,
+"phosphor-panel": 240,
+"synaptech": 40,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"end": {
+"wall": 831,
+"water": 945,
+"smoke": 12,
+"sodium": 390,
+"phosphor-panel": 240,
+"synaptech": 40,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"first": 4,
+"last": 260,
+"verdict": "stuck halfway",
+"why": "2 of 7 stages reached",
+"new": {
+"fire": {
+"first": 4,
+"peak": 6,
+"peak_tick": 4
+},
+"smoke": {
+"first": 52,
+"peak": 12,
+"peak_tick": 288
+},
+"steam": {
+"first": 260,
+"peak": 7,
+"peak_tick": 288
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 831,
+"water": 738,
+"smoke": 3,
+"fire": 3,
+"sodium": 390,
+"magnesium-plate": 6,
+"phosphor-panel": 240,
+"synaptech": 40,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"edge-weaver": 1
+}
+},
+{
+"tick": 200,
+"cells": {
+"wall": 831,
+"water": 738,
+"smoke": 3,
+"fire": 3,
+"sodium": 390,
+"magnesium-plate": 6,
+"phosphor-panel": 240,
+"synaptech": 40,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"edge-weaver": 1
+}
+},
+{
+"tick": 608,
+"cells": {
+"wall": 831,
+"water": 923,
+"smoke": 12,
+"sodium": 390,
+"phosphor-panel": 240,
+"synaptech": 40,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"edge-weaver": 1
+}
+}
+],
+"lit_peak": {
+"edge-weaver": 1,
+"synaptech": 10
+},
+"lit_end": {
+"edge-weaver": 1
+},
+"chain": [
+[
+"mesh latched",
+null
+],
+[
+"drain plugged",
+null
+],
+[
+"gate opens",
+272
+],
+[
+"basin holds",
+396
+],
+[
+"spills over the lip",
+null
+],
+[
+"sodium lights",
+null
+],
+[
+"sign burns",
+null
+]
+],
+"energy": {
+"synaptech": 0,
+"edge-weaver": 96,
+"memory-mesh": 0
+}
+},
+"K2C": {
+"role": "variant",
+"caption": "MISROUTED: SAND CELL STOPS WEAVER",
+"exp": "K2",
+"start": {
+"wall": 830,
+"sand": 1,
+"water": 738,
+"sodium": 390,
+"gunpowder": 6,
+"spark": 9,
+"magnesium-plate": 6,
+"phosphor-panel": 240,
+"synaptech": 42,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"end": {
+"wall": 830,
+"sand": 1,
+"water": 907,
+"smoke": 11,
+"sodium": 390,
+"magnesium-plate": 1,
+"phosphor-panel": 240,
+"scar-tissue": 2,
+"synaptech": 42,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"first": 4,
+"last": 248,
+"verdict": "stuck halfway",
+"why": "3 of 7 stages reached",
+"new": {
+"fire": {
+"first": 4,
+"peak": 9,
+"peak_tick": 236
+},
+"scar-tissue": {
+"first": 36,
+"peak": 2,
+"peak_tick": 40
+},
+"smoke": {
+"first": 68,
+"peak": 11,
+"peak_tick": 260
+},
+"steam": {
+"first": 248,
+"peak": 6,
+"peak_tick": 260
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 830,
+"sand": 1,
+"water": 738,
+"smoke": 1,
+"fire": 5,
+"sodium": 390,
+"magnesium-plate": 6,
+"phosphor-panel": 240,
+"scar-tissue": 2,
+"synaptech": 42,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"memory-mesh": 8,
+"edge-weaver": 1
+}
+},
+{
+"tick": 200,
+"cells": {
+"wall": 830,
+"sand": 1,
+"water": 738,
+"smoke": 1,
+"fire": 5,
+"sodium": 390,
+"magnesium-plate": 6,
+"phosphor-panel": 240,
+"scar-tissue": 2,
+"synaptech": 42,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"memory-mesh": 8,
+"edge-weaver": 1
+}
+},
+{
+"tick": 608,
+"cells": {
+"wall": 830,
+"sand": 1,
+"water": 904,
+"smoke": 11,
+"sodium": 390,
+"magnesium-plate": 1,
+"phosphor-panel": 240,
+"scar-tissue": 2,
+"synaptech": 42,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"memory-mesh": 8,
+"edge-weaver": 1
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 8,
+"edge-weaver": 1,
+"synaptech": 15
+},
+"lit_end": {
+"memory-mesh": 8,
+"edge-weaver": 1
+},
+"chain": [
+[
+"mesh latched",
+32
+],
+[
+"drain plugged",
+null
+],
+[
+"gate opens",
+260
+],
+[
+"basin holds",
+396
+],
+[
+"spills over the lip",
+null
+],
+[
+"sodium lights",
+null
+],
+[
+"sign burns",
+null
+]
+],
+"energy": {
+"synaptech": 0,
+"edge-weaver": 94,
+"memory-mesh": 0
+}
+},
+"K2D": {
+"role": "variant",
+"caption": "EXHAUSTED: SHALLOW TANK",
+"exp": "K2",
+"start": {
+"wall": 831,
+"water": 205,
+"sodium": 390,
+"gunpowder": 6,
+"spark": 9,
+"magnesium-plate": 6,
+"phosphor-panel": 240,
+"synaptech": 42,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"end": {
+"wall": 831,
+"water": 205,
+"smoke": 6,
+"sodium": 390,
+"magnesium-plate": 6,
+"phosphor-panel": 240,
+"scar-tissue": 96,
+"synaptech": 42,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"first": 4,
+"last": 320,
+"verdict": "stuck halfway",
+"why": "2 of 7 stages reached",
+"new": {
+"fire": {
+"first": 4,
+"peak": 6,
+"peak_tick": 4
+},
+"scar-tissue": {
+"first": 60,
+"peak": 96,
+"peak_tick": 320
+},
+"smoke": {
+"first": 68,
+"peak": 6,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 831,
+"water": 205,
+"smoke": 1,
+"fire": 5,
+"sodium": 390,
+"magnesium-plate": 6,
+"phosphor-panel": 240,
+"scar-tissue": 11,
+"synaptech": 42,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"memory-mesh": 8,
+"edge-weaver": 1
+}
+},
+{
+"tick": 200,
+"cells": {
+"wall": 831,
+"water": 205,
+"smoke": 1,
+"fire": 5,
+"sodium": 390,
+"magnesium-plate": 6,
+"phosphor-panel": 240,
+"scar-tissue": 55,
+"synaptech": 42,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"memory-mesh": 8,
+"edge-weaver": 1
+}
+},
+{
+"tick": 608,
+"cells": {
+"wall": 831,
+"water": 205,
+"smoke": 6,
+"sodium": 390,
+"magnesium-plate": 6,
+"phosphor-panel": 240,
+"scar-tissue": 96,
+"synaptech": 42,
+"edge-weaver": 1,
+"memory-mesh": 8
+},
+"lit": {
+"memory-mesh": 8
+}
+}
+],
+"lit_peak": {
+"memory-mesh": 8,
+"edge-weaver": 1,
+"synaptech": 10
+},
+"lit_end": {
+"memory-mesh": 8
+},
+"chain": [
+[
+"mesh latched",
+52
+],
+[
+"drain plugged",
+80
+],
+[
+"gate opens",
+null
+],
+[
+"basin holds",
+null
+],
+[
+"spills over the lip",
+null
+],
+[
+"sodium lights",
+null
+],
+[
+"sign burns",
+null
+]
+],
+"energy": {
+"synaptech": 0,
+"edge-weaver": 0,
+"memory-mesh": 0
+}
+},
+"K3A": {
+"role": "working",
+"caption": "FULL CHAIN",
+"exp": "K3",
+"start": {
+"wall": 225,
+"fire": 48,
+"packed-earth": 3679,
+"phosphor-panel": 12,
+"nano-seed": 17,
+"branch-vine": 8,
+"nibblebyte": 9,
+"lanternsnail": 8
+},
+"end": {
+"wall": 225,
+"smoke": 32,
+"packed-earth": 3679,
+"nano-feed": 14,
+"nano-waste": 81,
+"nano-seed": 14,
+"branchite": 51,
+"branch-vine": 695
+},
+"first": 4,
+"last": 1264,
+"verdict": "completed",
+"why": "6 of 6 stages reached",
+"new": {
+"nano-waste": {
+"first": 80,
+"peak": 81,
+"peak_tick": 1264
+},
+"nano-feed": {
+"first": 136,
+"peak": 14,
+"peak_tick": 1008
+},
+"smoke": {
+"first": 248,
+"peak": 60,
+"peak_tick": 260
+},
+"branchite": {
+"first": 852,
+"peak": 51,
+"peak_tick": 1068
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 225,
+"fire": 60,
+"packed-earth": 3679,
+"nano-waste": 2,
+"nano-seed": 17,
+"branch-vine": 773,
+"nibblebyte": 7,
+"lanternsnail": 8
+},
+"lit": {}
+},
+{
+"tick": 200,
+"cells": {
+"wall": 225,
+"fire": 60,
+"packed-earth": 3679,
+"nano-feed": 4,
+"nano-waste": 4,
+"nano-seed": 17,
+"branch-vine": 773,
+"nibblebyte": 1,
+"lanternsnail": 8
+},
+"lit": {}
+},
+{
+"tick": 608,
+"cells": {
+"wall": 225,
+"smoke": 60,
+"packed-earth": 3679,
+"nano-feed": 6,
+"nano-waste": 2,
+"nano-seed": 17,
+"branch-vine": 773,
+"nibblebyte": 1,
+"lanternsnail": 8
+},
+"lit": {}
+}
+],
+"lit_peak": {
+"branchite": 2
+},
+"lit_end": {
+"branchite": 2
+},
+"chain": [
+[
+"door burns out",
+16
+],
+[
+"walkers leave the cage",
+440
+],
+[
+"vine turned to waste",
+720
+],
+[
+"snails make feed",
+852
+],
+[
+"nano-seed wakes",
+852
+],
+[
+"branchite tower",
+900
+]
+],
+"energy": {
+"nano-seed": 0,
+"branch-vine": 0,
+"branchite": 96
+}
+},
+"K3B": {
+"role": "control",
+"caption": "INTERRUPTED: WALL DOOR",
+"exp": "K3",
+"start": {
+"wall": 237,
+"fire": 48,
+"packed-earth": 3679,
+"nano-seed": 17,
+"branch-vine": 8,
+"nibblebyte": 9,
+"lanternsnail": 8
+},
+"end": {
+"wall": 237,
+"smoke": 4,
+"packed-earth": 3679,
+"nano-waste": 17,
+"nano-seed": 17,
+"branch-vine": 776
+},
+"first": 4,
+"last": 1264,
+"verdict": "never started",
+"why": "0 of 6 stages reached",
+"new": {
+"smoke": {
+"first": 248,
+"peak": 48,
+"peak_tick": 248
+},
+"nano-waste": {
+"first": 1132,
+"peak": 17,
+"peak_tick": 1264
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 237,
+"fire": 48,
+"packed-earth": 3679,
+"nano-seed": 17,
+"branch-vine": 775,
+"nibblebyte": 9,
+"lanternsnail": 8
+},
+"lit": {}
+},
+{
+"tick": 200,
+"cells": {
+"wall": 237,
+"fire": 48,
+"packed-earth": 3679,
+"nano-seed": 17,
+"branch-vine": 776,
+"nibblebyte": 9,
+"lanternsnail": 8
+},
+"lit": {}
+},
+{
+"tick": 608,
+"cells": {
+"wall": 237,
+"smoke": 48,
+"packed-earth": 3679,
+"nano-seed": 17,
+"branch-vine": 776,
+"nibblebyte": 9,
+"lanternsnail": 8
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"chain": [
+[
+"door burns out",
+null
+],
+[
+"walkers leave the cage",
+null
+],
+[
+"vine turned to waste",
+null
+],
+[
+"snails make feed",
+null
+],
+[
+"nano-seed wakes",
+null
+],
+[
+"branchite tower",
+null
+]
+],
+"energy": {
+"nano-seed": 0,
+"branch-vine": 0
+}
+},
+"K3C": {
+"role": "variant",
+"caption": "MISROUTED: BLOOMBOINGS",
+"exp": "K3",
+"start": {
+"wall": 225,
+"fire": 48,
+"packed-earth": 3679,
+"phosphor-panel": 12,
+"nano-seed": 17,
+"branch-vine": 8,
+"bloomboing": 9,
+"lanternsnail": 8
+},
+"end": {
+"wall": 225,
+"smoke": 32,
+"packed-earth": 3679,
+"nano-waste": 17,
+"nano-seed": 17,
+"branch-vine": 776
+},
+"first": 4,
+"last": 1264,
+"verdict": "stuck halfway",
+"why": "1 of 6 stages reached",
+"new": {
+"nano-waste": {
+"first": 36,
+"peak": 17,
+"peak_tick": 1264
+},
+"smoke": {
+"first": 248,
+"peak": 60,
+"peak_tick": 260
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 225,
+"fire": 60,
+"packed-earth": 3679,
+"nano-waste": 5,
+"nano-seed": 17,
+"branch-vine": 775,
+"bloomboing": 4,
+"lanternsnail": 8
+},
+"lit": {}
+},
+{
+"tick": 200,
+"cells": {
+"wall": 225,
+"fire": 60,
+"packed-earth": 3679,
+"nano-waste": 9,
+"nano-seed": 17,
+"branch-vine": 776,
+"lanternsnail": 8
+},
+"lit": {}
+},
+{
+"tick": 608,
+"cells": {
+"wall": 225,
+"smoke": 60,
+"packed-earth": 3679,
+"nano-waste": 9,
+"nano-seed": 17,
+"branch-vine": 776,
+"lanternsnail": 8
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"chain": [
+[
+"door burns out",
+20
+],
+[
+"walkers leave the cage",
+null
+],
+[
+"vine turned to waste",
+null
+],
+[
+"snails make feed",
+null
+],
+[
+"nano-seed wakes",
+null
+],
+[
+"branchite tower",
+null
+]
+],
+"energy": {
+"nano-seed": 0,
+"branch-vine": 0
+}
+},
+"K3D": {
+"role": "variant",
+"caption": "EXHAUSTED: NO SNAILS",
+"exp": "K3",
+"start": {
+"wall": 225,
+"fire": 48,
+"packed-earth": 3679,
+"phosphor-panel": 12,
+"nano-seed": 17,
+"branch-vine": 9,
+"nibblebyte": 9
+},
+"end": {
+"wall": 225,
+"smoke": 30,
+"packed-earth": 3679,
+"nano-waste": 134,
+"nano-seed": 17,
+"branch-vine": 748
+},
+"first": 4,
+"last": 1068,
+"verdict": "stuck halfway",
+"why": "3 of 6 stages reached",
+"new": {
+"nano-waste": {
+"first": 80,
+"peak": 134,
+"peak_tick": 1068
+},
+"smoke": {
+"first": 248,
+"peak": 60,
+"peak_tick": 260
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 225,
+"fire": 60,
+"packed-earth": 3679,
+"nano-waste": 2,
+"nano-seed": 17,
+"branch-vine": 873,
+"nibblebyte": 7
+},
+"lit": {}
+},
+{
+"tick": 200,
+"cells": {
+"wall": 225,
+"fire": 60,
+"packed-earth": 3679,
+"nano-waste": 8,
+"nano-seed": 17,
+"branch-vine": 873,
+"nibblebyte": 1
+},
+"lit": {}
+},
+{
+"tick": 608,
+"cells": {
+"wall": 225,
+"smoke": 60,
+"packed-earth": 3679,
+"nano-waste": 67,
+"nano-seed": 17,
+"branch-vine": 814,
+"nibblebyte": 1
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"chain": [
+[
+"door burns out",
+16
+],
+[
+"walkers leave the cage",
+76
+],
+[
+"vine turned to waste",
+356
+],
+[
+"snails make feed",
+null
+],
+[
+"nano-seed wakes",
+null
+],
+[
+"branchite tower",
+null
+]
+],
+"energy": {
+"nano-seed": 0,
+"branch-vine": 0
+}
+},
+"K4A": {
+"role": "working",
+"caption": "FULL CHAIN",
+"exp": "K4",
+"start": {
+"wall": 837,
+"water": 1200,
+"fire": 160,
+"sodium": 630,
+"thermite-brick": 180
+},
+"end": {
+"wall": 837,
+"water": 2481,
+"smoke": 428,
+"stone": 310,
+"thermite-brick": 25
+},
+"first": 4,
+"last": 1068,
+"verdict": "completed",
+"why": "4 of 4 stages reached",
+"new": {
+"lava": {
+"first": 4,
+"peak": 233,
+"peak_tick": 72
+},
+"stone": {
+"first": 64,
+"peak": 310,
+"peak_tick": 236
+},
+"steam": {
+"first": 64,
+"peak": 692,
+"peak_tick": 852
+},
+"smoke": {
+"first": 248,
+"peak": 635,
+"peak_tick": 1068
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 837,
+"water": 1178,
+"fire": 18,
+"lava": 213,
+"stone": 71,
+"steam": 71,
+"sodium": 630,
+"thermite-brick": 38
+},
+"lit": {}
+},
+{
+"tick": 200,
+"cells": {
+"wall": 837,
+"water": 1040,
+"fire": 5,
+"lava": 2,
+"stone": 308,
+"steam": 308,
+"sodium": 630,
+"thermite-brick": 25
+},
+"lit": {}
+},
+{
+"tick": 608,
+"cells": {
+"wall": 837,
+"water": 1386,
+"smoke": 79,
+"fire": 68,
+"stone": 310,
+"steam": 193,
+"sodium": 488,
+"thermite-brick": 25
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"chain": [
+[
+"thermite runs as lava",
+8
+],
+[
+"kettle boils",
+72
+],
+[
+"condensate through the port",
+288
+],
+[
+"bed lights",
+356
+]
+],
+"energy": {}
+},
+"K4B": {
+"role": "control",
+"caption": "INTERRUPTED: PORT GLAZED",
+"exp": "K4",
+"start": {
+"wall": 837,
+"water": 1200,
+"fire": 160,
+"sodium": 630,
+"glass": 42,
+"thermite-brick": 180
+},
+"end": {
+"wall": 837,
+"water": 1374,
+"smoke": 5,
+"lava": 1,
+"stone": 309,
+"sodium": 630,
+"glass": 42,
+"thermite-brick": 25
+},
+"first": 4,
+"last": 248,
+"verdict": "stuck halfway",
+"why": "2 of 4 stages reached",
+"new": {
+"lava": {
+"first": 4,
+"peak": 227,
+"peak_tick": 76
+},
+"stone": {
+"first": 68,
+"peak": 309,
+"peak_tick": 184
+},
+"steam": {
+"first": 68,
+"peak": 309,
+"peak_tick": 184
+},
+"smoke": {
+"first": 248,
+"peak": 5,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 837,
+"water": 1185,
+"fire": 20,
+"lava": 225,
+"stone": 55,
+"steam": 55,
+"sodium": 630,
+"glass": 42,
+"thermite-brick": 40
+},
+"lit": {}
+},
+{
+"tick": 200,
+"cells": {
+"wall": 837,
+"water": 1037,
+"fire": 5,
+"lava": 1,
+"stone": 309,
+"steam": 309,
+"sodium": 630,
+"glass": 42,
+"thermite-brick": 25
+},
+"lit": {}
+},
+{
+"tick": 608,
+"cells": {
+"wall": 837,
+"water": 1374,
+"smoke": 5,
+"lava": 1,
+"stone": 309,
+"sodium": 630,
+"glass": 42,
+"thermite-brick": 25
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"chain": [
+[
+"thermite runs as lava",
+12
+],
+[
+"kettle boils",
+76
+],
+[
+"condensate through the port",
+null
+],
+[
+"bed lights",
+null
+]
+],
+"energy": {}
+},
+"K4C": {
+"role": "variant",
+"caption": "MISROUTED: SAND BED",
+"exp": "K4",
+"start": {
+"wall": 837,
+"sand": 630,
+"water": 1200,
+"fire": 160,
+"thermite-brick": 180
+},
+"end": {
+"wall": 837,
+"sand": 630,
+"water": 1391,
+"smoke": 4,
+"lava": 1,
+"stone": 311,
+"thermite-brick": 24
+},
+"first": 4,
+"last": 248,
+"verdict": "stuck halfway",
+"why": "3 of 4 stages reached",
+"new": {
+"lava": {
+"first": 4,
+"peak": 251,
+"peak_tick": 64
+},
+"stone": {
+"first": 64,
+"peak": 311,
+"peak_tick": 212
+},
+"steam": {
+"first": 64,
+"peak": 311,
+"peak_tick": 212
+},
+"smoke": {
+"first": 248,
+"peak": 4,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 837,
+"sand": 630,
+"water": 1163,
+"fire": 9,
+"lava": 216,
+"stone": 86,
+"steam": 86,
+"thermite-brick": 29
+},
+"lit": {}
+},
+{
+"tick": 200,
+"cells": {
+"wall": 837,
+"sand": 630,
+"water": 1031,
+"fire": 4,
+"lava": 3,
+"stone": 309,
+"steam": 309,
+"thermite-brick": 24
+},
+"lit": {}
+},
+{
+"tick": 608,
+"cells": {
+"wall": 837,
+"sand": 630,
+"water": 1386,
+"smoke": 4,
+"lava": 1,
+"stone": 311,
+"thermite-brick": 24
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"chain": [
+[
+"thermite runs as lava",
+8
+],
+[
+"kettle boils",
+72
+],
+[
+"condensate through the port",
+288
+],
+[
+"bed lights",
+null
+]
+],
+"energy": {}
+},
+"K4D": {
+"role": "variant",
+"caption": "EXHAUSTED: DRY KETTLE",
+"exp": "K4",
+"start": {
+"wall": 837,
+"fire": 160,
+"sodium": 630,
+"thermite-brick": 180
+},
+"end": {
+"wall": 837,
+"smoke": 6,
+"lava": 308,
+"sodium": 630,
+"thermite-brick": 26
+},
+"first": 4,
+"last": 248,
+"verdict": "stuck halfway",
+"why": "1 of 4 stages reached",
+"new": {
+"lava": {
+"first": 4,
+"peak": 308,
+"peak_tick": 136
+},
+"smoke": {
+"first": 248,
+"peak": 6,
+"peak_tick": 248
+}
+},
+"stages": [
+{
+"tick": 84,
+"cells": {
+"wall": 837,
+"fire": 27,
+"lava": 266,
+"sodium": 630,
+"thermite-brick": 47
+},
+"lit": {}
+},
+{
+"tick": 200,
+"cells": {
+"wall": 837,
+"fire": 6,
+"lava": 308,
+"sodium": 630,
+"thermite-brick": 26
+},
+"lit": {}
+},
+{
+"tick": 608,
+"cells": {
+"wall": 837,
+"smoke": 6,
+"lava": 308,
+"sodium": 630,
+"thermite-brick": 26
+},
+"lit": {}
+}
+],
+"lit_peak": {},
+"lit_end": {},
+"chain": [
+[
+"thermite runs as lava",
+8
+],
+[
+"kettle boils",
+null
+],
+[
+"condensate through the port",
+null
+],
+[
+"bed lights",
+null
+]
+],
+"energy": {}
+}
+}
+}
