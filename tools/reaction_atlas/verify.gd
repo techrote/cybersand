@@ -3,6 +3,7 @@ extends "open.gd"
 # exact native cells at paused ticks (tile dumps) plus native captures. verify.py compares them with the lab.
 # REACTION_ATLAS_JOB = {"grid":label,"law":-1,"runs":[{"pocket":index or -1,"name":"K1A","ticks":[..],"shots":true}]}
 var got := {}
+var last_cells := PackedByteArray()
 var ran_empty := false   # verify_ui.gd only wants the opened Workbench
 func run() -> void:
 	await super.run()
@@ -81,6 +82,7 @@ func dump(area: Rect2i, path: String) -> Dictionary:
 			for row: int in tile.size.y:
 				var to := (y-area.position.y+row)*area.size.x+x-area.position.x
 				for k: int in tile.size.x: all[to+k] = got.materials[row*tile.size.x+k]
+	last_cells = all
 	FileAccess.open(path,FileAccess.WRITE).store_buffer(all)
 	return {"tick":tick,"area":[area.position.x,area.position.y,area.size.x,area.size.y],"file":path}
 func shot(path: String) -> void:

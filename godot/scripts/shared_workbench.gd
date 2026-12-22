@@ -606,6 +606,9 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 
 
 
+	actions.register_action("paint.recipes","Reaction recipes","Place a working fuse, lock, clock or lift, then add its trigger.",func() -> bool:
+		paint_editor._creative_popup.popup_centered(Vector2i(360,470))
+		return true)
 	actions.register_action("aviary.open","Brass Heron Aviary","Replace the paused map with an editable four-layer Acrobat crossing.",Aviary.open.bind(self))
 
 	actions.register_action("studio.isolate","Compare Play only","Toggle scenery at the current camera. Comparison blocks painting.",compare_play)

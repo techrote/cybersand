@@ -2,9 +2,11 @@
   build_quality.py OUT BEFORE.json AFTER.json      (the two files written by quality.py run ... Fire)"""
 import sys, build, grid_fire, grid_quality as q
 from atlas import *
-FIRE, BOARD, CHAIN = 'QFire', 'QBoard', 'QChains'
-build.GRIDS.update({FIRE: grid_fire.build, BOARD: q.board, CHAIN: q.chains})
-build.LABEL.update({FIRE: 'Quality-1-Fire', BOARD: 'Quality-2-Board', CHAIN: 'Quality-3-Chains'})
+FIRE, BOARD, CHAIN, SAND = 'QFire', 'QBoard', 'QChains', 'QSandbox'
+def sandbox():
+    return Grid('Sandbox', 'RECIPE SANDBOX', 1024, [Exp('S', 'Creative > Reaction recipe > Place, then paint the trigger', 'sandbox', [Pocket('variant', 'EMPTY ROOM', lambda c: c.rect(0, 232, 560, 8, 'red-brick'), (560, 240))], '')], ticks=600)
+build.GRIDS.update({FIRE: grid_fire.build, BOARD: q.board, CHAIN: q.chains, SAND: sandbox})
+build.LABEL.update({FIRE: 'Quality-1-Fire', BOARD: 'Quality-2-Board', CHAIN: 'Quality-3-Chains', SAND: 'Quality-4-Sandbox'})
 build.GATED = (*build.GATED, CHAIN)
 SHOW = {'C1A': 1, 'C1B': 2, 'C1C': 0, 'C2': 3, 'C3': 3, 'C4': 2, 'C5': 3}
 def survey(i):
@@ -33,6 +35,7 @@ CHAIN_NOTES = {
  'C3': ('The spark runs down the wire, sets off the powder, the plug goes, sand fills the pit and the creeper walks over it.', 'In C the wire has a 2 cell cut: the creeper stops at the edge and waits.', 'Cross a pit on a signal. Fill it by hand in C and the creeper goes on.'),
  'C4': ('The coal burns along the trough, takes out the plug at its far end, and the falling brine wakes a dry kelp.', 'C has a wet seam in the coal: the ember stops there. B has half the coal and about half the wait.', 'A clock you can read. Its length is the delay.'),
  'C5': ('The charged plate boils water. Steam goes over the wall, rains into the cup and wakes a dry kelp.', 'In C the port is closed: steam falls back and the kelp waits for ever.', 'Move water over a wall with one spark.')}
+SAND_NOTE = 'Pause. Open Creative in the paint tools and pick a Reaction recipe, or search the actions for "Reaction recipes". Click to place it. The status line says which trigger to paint. Ctrl+Z takes it away again. Point at a material in the picker for Try, Watch and Limit.'
 CMD = build.CMD
 def main(out, before, after):
     out = Path(out); before, after = (json.loads(Path(p).read_text()) for p in (before, after))
@@ -40,11 +43,12 @@ def main(out, before, after):
     shutil.copy(HERE/'open.gd', out/'Data/open.gd')
     def fuel(p):
         r = p[0]; return f"{r['lost']} of {r['fuel']} cells gone"+(f", still burning at tick 2400" if r['burning'] else f", out by tick {r['out']}" if r['lit'] else ', never lit')
-    for name, notes_ in ((FIRE, FIRE_NOTES), (BOARD, BOARD_NOTES), (CHAIN, CHAIN_NOTES)):
+    for name, notes_ in ((FIRE, FIRE_NOTES), (BOARD, BOARD_NOTES), (CHAIN, CHAIN_NOTES), (SAND, {'S': SAND_NOTE})):
         g = build.GRIDS[name](); pk = []
         for i in g.index:
             n = notes_[i['exp'].key]; k = i['pocket']; t = ['Watch: '+n[0]]
             if name == FIRE: t += [f"Hold21: {fuel(before[k])}", f"Now: {fuel(after[k])}", 'Why: '+n[1], 'Try: '+n[2]]
+            elif name == SAND: t = [n]
             elif name == BOARD: t += ['Why: '+n[1], {'A': 'This one works.', 'B': 'This is the limit.', 'C': 'This one does not work, and should not.'}[k[-1]]]
             else: t = [{'A': 'Clean start.', 'B': 'Another arrangement.', 'C': 'Interrupted.'}[k[-1]]+f" You add {i['p'].gate[4]}: press Paint + run."]+t+['Why it stops or changes: '+n[1], 'Stages: '+', '.join(s[0] for s in i['p'].stages), 'Use it for: '+n[2]]
             pk.append(dict(pocket=k, caption=i['p'].caption, title=f"{k}  {i['exp'].title}", text='\n'.join(t), frame=[i['x']-T, i['y']-T-12, i['w']+2*T, i['h']+2*T+12]))
@@ -52,7 +56,7 @@ def main(out, before, after):
         print(build.save(name, out))
     rev = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True, cwd=REPO).stdout.strip()
     for file, label, root, r in (('1 Fire', 'Quality-1-Fire', 'player', rev), ('1 Fire - before (Hold21)', 'Quality-1-Fire', r'..\ReactionAtlas22\player', build.REV), ('2 Reaction board', 'Quality-2-Board', 'player', rev),
-                                 ('2 Reaction board - before (Hold21)', 'Quality-2-Board', r'..\ReactionAtlas22\player', build.REV), ('3 Chains', 'Quality-3-Chains', 'player', rev)):
+                                 ('2 Reaction board - before (Hold21)', 'Quality-2-Board', r'..\ReactionAtlas22\player', build.REV), ('3 Chains', 'Quality-3-Chains', 'player', rev), ('4 Recipe sandbox', 'Quality-4-Sandbox', 'player', rev)):
         c = CMD.replace('@LABEL@', label).replace('@REV@', r).replace('%~dp0player', '%~dp0'+root).replace('The player folder must sit beside this file.', 'The player folder was not found: '+root)
         if root != 'player': c = c.replace('%~dp0Profile', '%~dp0Profile-before')
         (out/f'{file}.cmd').write_bytes(c.replace('\n', '\r\n').encode())

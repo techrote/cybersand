@@ -22,7 +22,7 @@ const EDITORS := {
 		"Inspect the current vessel. Experimental controls depend on vessel and session. Close to return."],
 	"tools.pixelflyers":["Flight & Wind Lab","PixelFlyers aircraft Wisp atmosphere weather gust aerodynamics payload",
 		"Check staged weather against applied conditions. Select a supported aircraft. Close to return to the canvas."],
-	"tools.creative":["Creative","paint brush stamps pattern gradient texture transparent paste curve bend gallery secondary material",
+	"tools.creative":["Creative","paint brush stamps pattern gradient texture transparent paste curve bend gallery secondary material reaction recipe mechanism chain fuse sprinkler",
 		"Session brush settings affect subsequent gestures. Cancel the preview before changing tools."],
 	"tools.materials":["Materials Lab","material catalogue gameplay reactions chemistry biological experimental",
 		"Inspect before replacing a scene. Authored starts capture construction, not ongoing reactions."],

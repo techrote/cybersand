@@ -95,21 +95,24 @@ case RuleKernel::RenaissanceExotic: {
         }
         if (state_a(x, y) != 0U) {
             // A filled pore hands its oil to a dry one further from the spill: down
-            // first, then sideways. With none left to fill it sets as Resin.
+            // first, then sideways. state_b counts waits and sideways hops and travels
+            // with the oil, so every unit settles; then the pore sets as Resin.
             constexpr std::array<RelativeCell, 5> inward{{{0, 1}, {-1, 1}, {1, 1}, {-1, 0}, {1, 0}}};
             if (!contact_chemistry_due) return wait_for_contact();
             const auto first = deterministic_random(x, y, 853U) & 1U;
             bool passing = false;
+            const auto spent = static_cast<std::uint8_t>(state_b(x, y) + 1U);
             for (std::size_t step = 0; step < inward.size(); ++step) {
                 const auto offset = inward[step == 0U ? 0U : ((step - 1U) ^ first) + 1U];
                 if (cursor.visible(x + offset.x, y + offset.y) != material) continue;
                 passing = true;             // a full pore ahead may still move on
                 if (state_a(x + offset.x, y + offset.y) != 0U) continue;
-                if (!write_kernel_cell(x + offset.x, y + offset.y, material, 1U, 0, effects)) return false;
+                if (offset.y == 0 && spent >= 24U) continue;
+                if (!write_kernel_cell(x + offset.x, y + offset.y, material, 1U,
+                                       offset.y == 0 ? spent : state_b(x, y), effects)) return false;
                 return write_kernel_cell(x, y, material, 0, 0, effects);
             }
-            const auto stalled = static_cast<std::uint8_t>(state_b(x, y) + 1U);
-            if (passing && stalled < 24U) return write_kernel_cell(x, y, material, 1U, stalled, effects);
+            if (passing && spent < 24U) return write_kernel_cell(x, y, material, 1U, spent, effects);
             return write_kernel_cell(x, y, Material::Resin, 32, 0, effects);
         }
         const auto oil = find_neighbour([](Material candidate, auto, auto) {

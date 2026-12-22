@@ -9,6 +9,7 @@ signal selection_changed(region: Rect2i)
 # One human editor over the existing host and exclusive native worker.
 const Shapes = preload("res://scripts/workbench_paint_editor_shapes.gd")
 const Procedural = preload("res://scripts/workbench_paint_procedural.gd")
+const Reactions = preload("res://scripts/workbench_reaction_recipes.gd")
 const History = preload("res://scripts/workbench_paint_editor_history.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Store = preload("res://scripts/workbench_generated_map.gd")
@@ -38,6 +39,7 @@ var procedural_options: Dictionary = Procedural.defaults()
 var _creative_popup: PopupPanel
 var _secondary_select: OptionButton
 var _gallery_select: OptionButton
+var _recipe_select: OptionButton
 var _stamp_slots: Array[Dictionary] = [{},{},{},{}]
 var _stamp_slot: int = 0
 var _copy := Button.new()
@@ -105,7 +107,7 @@ func mount(workbench: Control) -> void:
 func _mount_creative_options() -> void:
 	var button := Button.new()
 	button.text="Creative…"
-	button.tooltip_text="Secondary material, seed, pattern scale, curve bend, gallery, stamp slots and transparent paste"
+	button.tooltip_text="Secondary material, seed, pattern scale, curve bend, gallery, reaction recipes, stamp slots and transparent paste"
 	button.focus_mode=Control.FOCUS_NONE
 	add_child(button)
 	_creative_popup=PopupPanel.new()
@@ -144,6 +146,17 @@ func _mount_creative_options() -> void:
 		select_gallery(_gallery_select.selected)
 		_creative_popup.hide())
 	panel.add_child(gallery_button)
+	_recipe_select=OptionButton.new()
+	for recipe: Array in Reactions.RECIPES:
+		_recipe_select.add_item(str(recipe[0]))
+		_recipe_select.set_item_tooltip(_recipe_select.item_count-1,str(recipe[1]))
+	_recipe_select.tooltip_text="Working arrangements that start with one trigger you paint yourself."
+	_add_creative_row(panel,"Reaction recipe",_recipe_select)
+	var recipe_button := Button.new()
+	recipe_button.text="Place selected reaction recipe"
+	recipe_button.pressed.connect(func()->void:
+		if select_recipe(_recipe_select.selected): _creative_popup.hide())
+	panel.add_child(recipe_button)
 	_transparent_paste.text = "Transparent paste · skip Empty"
 	_transparent_paste.tooltip_text = "Keep material beneath Empty on Paste and decorative STRATA transforms. Transformed Play stamps still include Empty."
 	_transparent_paste.toggled.connect(func(enabled: bool) -> void:
@@ -167,7 +180,7 @@ func _mount_creative_options() -> void:
 	panel.add_child(close)
 	button.pressed.connect(func()->void:
 		cancel_preview()
-		_creative_popup.popup_centered(Vector2i(360,410)))
+		_creative_popup.popup_centered(Vector2i(360,470)))
 
 func _add_creative_row(parent: VBoxContainer,caption: String,control: Control) -> void:
 	var row := HBoxContainer.new()
@@ -198,6 +211,18 @@ func select_gallery(index: int) -> void:
 	if is_instance_valid(_gallery_select): _gallery_select.select(index)
 	select_tool("Gallery Stamp")
 	_say("Gallery: "+str(Procedural.GALLERY[index])+" · click to place 64 × 48 specimen")
+
+func select_recipe(index: int) -> bool:
+	# A recipe becomes the ordinary clipboard. Paste keeps its preview, native
+	# admission and Undo; nothing starts until the user adds the trigger.
+	var stamp: Dictionary = Reactions.stamp(index)
+	if stamp.is_empty() or busy() or not _ready_to_author(): return false
+	stamp.generation=int(_current().generation)
+	stamp.origin=Vector2i.ZERO
+	clipboard=stamp
+	select_tool("Paste")
+	_say("%s · click to place. Then: %s" % [Reactions.RECIPES[index][0],Reactions.RECIPES[index][1]])
+	return true
 
 func store_stamp() -> bool:
 	if clipboard.is_empty() or busy(): return false
