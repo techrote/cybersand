@@ -68,6 +68,8 @@ static func draw(canvas: Control, id: String) -> void:
 				_r(canvas,73-i*2,15+i,2,3,RUST)
 			_sun(canvas,53,28,6,CORAL)
 			_sun(canvas,53,28,3,CITRUS)
+		"kettle":
+			_kettle(canvas)
 		"meridian","wideworld":
 			_panorama(canvas,id=="meridian")
 		_:
@@ -81,6 +83,36 @@ static func draw(canvas: Control, id: String) -> void:
 					"twins","quay": _quay(canvas,id=="twins")
 					_: _harbour(canvas,id)
 	canvas.draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+
+
+## Night on the left, breakfast on the right, one large kettle in the way.
+static func _kettle(c: Control) -> void:
+	var sky := [INK,HULL,DUSK,IRIS,PINK,PEACH,CITRUS]
+	for i: int in 7: _r(c,i*24,0,24,64,sky[i])
+	for p: Array in [[9,7],[21,16],[33,5],[44,12],[60,8]]: _star(c,p[0],p[1],MILK)
+	_sun(c,150,44,11,MILK)
+	# Tram works, crane and cistern under a steady rain.
+	for p: Array in [[0,30,16],[18,24,8],[30,34,14],[62,14,3],[46,36,10]]: _r(c,p[0],p[1],p[2],64-p[1],PLUM)
+	for y: int in [34,40,46]:
+		for x: int in [3,8,20,34,39]: _r(c,x,y,2,2,CITRUS)
+	_r(c,44,12,34,3,CITRUS)
+	_r(c,48,15,1,12,CITRUS)
+	_r(c,82,12,20,9,BRONZE)
+	_r(c,84,14,16,5,AZURE)
+	for x: int in [86,91,96]: _r(c,x,24,1,20,FOAM)
+	# The kettle.
+	_sun(c,122,40,17,RUST)
+	_sun(c,120,38,15,BRONZE)
+	_r(c,108,33,4,8,PEACH)
+	_line(c,136,38,146,28,BRONZE,3)
+	_r(c,113,20,16,3,INK)
+	_r(c,119,16,4,4,CITRUS)
+	for i: int in 3: _r(c,119+i*3,12-i*4,5,2,MILK)
+	_line(c,106,28,113,12,RUST,2)
+	_line(c,131,12,137,28,RUST,2)
+	_r(c,0,55,168,9,INK)
+	_r(c,0,54,168,1,CITRUS)
+	_r(c,58,57,46,3,AZURE)
 
 
 static func _r(c: Control, x: int, y: int, w: int, h: int, ink: Color) -> void:
