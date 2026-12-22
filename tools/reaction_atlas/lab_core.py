@@ -22,7 +22,15 @@ def catalogue():
     if len(out) != 235 or out[6]['name'] != 'fire' or out[234]['name'] != 'swollen-clay': raise SystemExit('material table changed; review catalogue()')
     return out
 MAT = catalogue()
-ID = {m['name']: m['id'] for m in MAT if m['valid']}
+import sys; sys.path.insert(0, str(REPO/'tools/material_finish'))
+import finishes
+class Names(dict):
+    """'granite-block@granite-faceted' is that material with that authored look (look number in the high byte)."""
+    def __missing__(self, k):
+        base, _, look = k.partition('@'); row = next((r for r in finishes.ROWS if r[1] == look), None)
+        if row is None or row[2] != self.get(base): raise KeyError(k)
+        return row[2] | row[0] << 8
+ID = Names({m['name']: m['id'] for m in MAT if m['valid']})
 NAME = {v: k for k, v in ID.items()}
 RGB = np.array([m['rgba'][:3] for m in MAT], np.uint8)
 def tag(name): return f'{name} {ID[name]}'
@@ -143,6 +151,7 @@ class Grid:
     def pocket(self, num): return next(i for i in self.index if i['pocket'] == num)
 
 def counts(m):
+    m = m & 255 if m.dtype != np.uint8 else m             # a look is not another material
     v, n = np.unique(m, return_counts=True)
     return {NAME[int(k)]: int(c) for k, c in zip(v, n) if k}
 

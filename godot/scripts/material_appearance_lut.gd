@@ -668,6 +668,13 @@ static func create_program_image() -> Image:
 	_set_flair(program, range(167, 198), FLAIR_PLANT)
 	for luminous_id: int in [172, 183, 184, 185, 196, 197]:
 		_set_program_row(program, luminous_id, Color(0,0,0,0), Vector2(0,1), Vector2(1,1), Vector2(1,1), Vector2(0.06,0.06), Color(0.35,0.65,0.55,FLAIR_PLANT))
+	# Appended materials draw from the look table. Only their light reaches this program, for
+	# the glow pass, over the same condition range that brings in the live colour.
+	for state: Array in CyberMaterialFinish.STATES:
+		if float(state[12]) < 0.3: continue
+		var light := Color.hex(int(state[9]))
+		_set_program_row(program, int(state[0]), Color(0,0,0,0), Vector2(float(state[10])/255.0,float(state[11])/255.0),
+			Vector2(1,1), Vector2(1,1), Vector2(0,float(state[12])), Color(light.r*1.5,light.g*1.5,light.b*1.5,0))
 	return program
 
 

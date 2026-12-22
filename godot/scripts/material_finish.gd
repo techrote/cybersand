@@ -12,6 +12,30 @@ const ROWS: Array = [
 	[1,"concrete-soot",58,"Soot-dark","Quiet dark structure behind machinery.",0x26282dff,0x34373dff,0x454950ff,1,5.0,0.55,0.5,4,1.0],
 	[2,"concrete-worn",58,"Pale worn","Light structure with rubbed corners.",0x8f918cff,0xaeafa8ff,0xc9c9c0ff,1,6.0,0.45,0.55,2,1.0],
 	[3,"oak-tarred",46,"Tarred","Dark beams. Burns exactly like plain Oak Timber.",0x1e1a1bff,0x2e2726ff,0x453a35ff,2,5.0,0.6,0.35,1,1.0],
+	[4,"concrete-boards",58,"Board-marked","Cast against planks. Mid grey with long lines; good for tall walls.",0x4d5054ff,0x676b6eff,0x84888aff,2,7.0,0.5,0.3,1,1.0],
+	[5,"steel-matte",62,"Matte dark","Recedes. Use it behind pipes, lamps and moving parts.",0x20262cff,0x2f373fff,0x455058ff,3,16.0,0.45,0.3,1,1.0],
+	[6,"steel-scored",62,"Scored","Long scratches catch the eye on doors and wear plates.",0x3c4852ff,0x64727eff,0xa8b6c0ff,4,7.0,0.8,0.35,1,1.0],
+	[7,"steel-pale",62,"Worn edge","Light plate with rubbed bright edges. Keep it for things the player touches.",0x78828aff,0x98a3aaff,0xd6dde0ff,3,12.0,0.4,0.3,2,1.0],
+	[8,"brick-soot",57,"Sooted","Old furnace brick. Dark enough to frame a fire.",0x1f1b1dff,0x35292aff,0x4c3a38ff,5,8.0,0.65,0.55,4,1.0],
+	[9,"brick-limewash",57,"Limewashed","Pale courses for lit interiors.",0x9c9488ff,0xc6bfb0ff,0xe2dccdff,5,8.0,0.45,0.6,2,1.0],
+	[10,"brick-glazed",57,"Glazed green","A restrained trim: one or two courses, not a wall.",0x15393aff,0x2b5f5bff,0x6fae9fff,5,8.0,0.6,0.15,1,1.0],
+	[11,"oak-silver",46,"Silvered","Weathered grey boards. Burns like plain Oak Timber.",0x5a5a58ff,0x86857fff,0xaeaca2ff,2,5.0,0.6,0.5,0,1.0],
+	[12,"oak-painted",46,"Flaking paint","Faded blue-green paint over dark wood. Burns like plain Oak Timber.",0x3a2c22ff,0x4f7a78ff,0x86aaa2ff,9,6.0,0.75,0.4,1,1.0],
+	[13,"glass-rimmed",72,"Rimmed","A light and a dark line, so the pane shows on any background.",0x16262eff,0x3f6674ff,0xb8dce4ff,0,3.0,0.12,0.2,5,0.34],
+	[14,"glass-ribbed",72,"Ribbed","Fluted glass. Hides detail behind it and still lets light through.",0x2b4a56ff,0x4f7c8aff,0x9cc8d2ff,7,4.0,0.55,0.1,5,0.62],
+	[15,"glass-amber",72,"Amber","Warm panes for lived-in rooms.",0x4a2c10ff,0x96642aff,0xe8bc70ff,3,9.0,0.45,0.2,5,0.56],
+	[16,"granite-faceted",40,"Faceted","Broken planes for rock faces and heavy footings.",0x34363fff,0x5a5d68ff,0x8c909cff,6,9.0,0.85,0.25,1,1.0],
+	[17,"granite-dark",40,"Deep rock","Quiet dark rock for anything behind the play line.",0x191b22ff,0x282b34ff,0x3c404bff,6,12.0,0.6,0.3,4,1.0],
+	[18,"granite-dressed",40,"Dressed","Cut pale blocks for sills, steps and lintels.",0x6e7078ff,0x94969cff,0xbcbec2ff,5,14.0,0.45,0.35,2,1.0],
+	[19,"paint-oxide",63,"Red oxide","Primer red. Girders and frames.",0x4a201cff,0x78352cff,0xa05a48ff,3,18.0,0.4,0.45,1,1.0],
+	[20,"paint-bone",63,"Bone","Light casings for machines that must stand out.",0x8e8674ff,0xbab29cff,0xdcd6c2ff,3,10.0,0.4,0.3,1,1.0],
+	[21,"paint-banded",63,"Banded green","Dark green with a cream line every 12 cells. Rails and door heads.",0x1a2e28ff,0x28463cff,0xd2cba6ff,10,6.0,0.8,0.2,1,1.0],
+	[22,"moss-deep",97,"Deep moss","Dark ground cover that does not fight the foreground.",0x16241cff,0x253c2aff,0x41603cff,8,3.0,0.75,0.55,0,1.0],
+	[23,"moss-flowering",97,"Flowering","Pale tips on green. A few cells beside a path, not a field.",0x2c4a30ff,0x4c7a44ff,0xd8d49aff,8,4.0,0.8,0.35,0,1.0],
+	[24,"moss-dry",97,"Parched","Straw moss, so an author can show what is about to burn.",0x5c4e2cff,0x8a7844ff,0xb8a868ff,8,3.0,0.65,0.5,0,1.0],
+	[25,"lamp-amber",231,"Amber lens","Warm warning light. Dull brown when unlit.",0x2a2018ff,0x4a3624ff,0x6e5236ff,13,5.0,0.55,0.1,3,1.0],
+	[26,"lamp-green",231,"Green lens","Ready light. Dull bottle green when unlit.",0x16261eff,0x28443aff,0x3e6656ff,13,5.0,0.55,0.1,3,1.0],
+	[27,"lamp-red",231,"Red lens","Stop light. Dull maroon when unlit.",0x281418ff,0x48242aff,0x6c383eff,13,5.0,0.55,0.1,3,1.0],
 ]
 
 
@@ -61,7 +85,7 @@ static func create_image() -> Image:
 		image.set_pixel(4,int(row[0]),Color(float(row[12]),float(row[2]),0.0,1.0))
 		if int(row[2]) >= FIRST_STATE:
 			for state: Array in STATES:
-				if int(state[0]) == int(row[2]): _live(image,int(row[0]),state)
+				if int(state[0]) == int(row[2]): _live(image,int(row[0]),state,int(LENS.get(int(row[0]),state[9])))
 	for row: Array in STATES:
 		for shade: int in 3: image.set_pixel(shade,int(row[0]),Color.hex(int(row[1+shade])))
 		image.set_pixel(3,int(row[0]),Color(float(row[4]),float(row[5]),float(row[6]),float(row[7])))
@@ -70,8 +94,8 @@ static func create_image() -> Image:
 	return image
 
 
-static func _live(image: Image, row: int, state: Array) -> void:
-	var colour := Color.hex(int(state[9]))
+static func _live(image: Image, row: int, state: Array, light: int = -1) -> void:
+	var colour := Color.hex(int(state[9]) if light < 0 else light)
 	colour.a = float(state[12])
 	image.set_pixel(5,row,colour)
 	image.set_pixel(6,row,Color(float(state[10]),float(state[11]),0.0,1.0))
@@ -79,6 +103,8 @@ static func _live(image: Image, row: int, state: Array) -> void:
 
 # ID, dark, mid, light, pattern, scale, contrast, roughness, edge, live, from, to, glow
 const FIRST_STATE: int = 198
+# Looks of lit materials that name their own light.
+const LENS: Dictionary = {25:0xffb03cff, 26:0x6cf0a4ff, 27:0xff5046ff}
 const STATES: Array = [
 	[198,0x8a7350ff,0xc0a878ff,0xdcc698ff,7,3.0,0.6,0.3,0,0xff9a30ff,0.0,4.0,0.9],
 	[199,0x8e3a2eff,0xc85a46ff,0xe88a6cff,7,2.0,0.6,0.3,0,0xfff0b0ff,0.0,2.0,1.0],
@@ -89,7 +115,7 @@ const STATES: Array = [
 	[204,0x4c3a40ff,0x6a5258ff,0x86707aff,6,7.0,0.7,0.3,1,0xff8a2cff,20.0,235.0,0.8],
 	[205,0x46525eff,0x5e6e7cff,0x7c8e9cff,6,7.0,0.7,0.3,1,0xa8ecffff,0.0,160.0,0.12],
 	[206,0x848a78ff,0xa8ae98ff,0xc8cdb8ff,4,9.0,0.5,0.2,1,0x000000ff,0.0,0.0,0.0],
-	[207,0xa0967aff,0xc8bc9cff,0xe6dcc0ff,0,1.0,0.5,0.3,0,0xff9c40ff,40.0,90.0,0.5],
+	[207,0xa0967aff,0xc8bc9cff,0xe6dcc0ff,0,1.0,0.5,0.3,0,0xe08a3cff,40.0,90.0,0.12],
 	[208,0x5e5238ff,0x9a8a60ff,0xc0b080ff,11,4.0,0.9,0.1,1,0xe8d49aff,0.0,1.0,0.0],
 	[209,0x4c625cff,0x80a096ff,0xa8c8bcff,12,4.0,0.9,0.1,1,0xd8e8e4ff,0.0,1.0,0.0],
 	[210,0x245048ff,0x3a7a6eff,0x7cc4b4ff,5,10.0,0.5,0.15,1,0x000000ff,0.0,0.0,0.0],
@@ -109,12 +135,12 @@ const STATES: Array = [
 	[224,0x24506cff,0x3c7a9cff,0x66a8ccff,13,6.0,0.7,0.1,3,0x7ce0ffff,60.0,200.0,0.8],
 	[225,0x6c302aff,0x9c4e44ff,0xc87868ff,13,6.0,0.7,0.1,3,0xffb080ff,60.0,200.0,0.8],
 	[226,0x5c5028ff,0x8e7e46ff,0xbaa868ff,13,6.0,0.7,0.1,3,0xffe88cff,60.0,200.0,0.8],
-	[227,0x3a3230ff,0x5c4c44ff,0x84705fff,7,2.0,0.8,0.2,3,0xffb35cff,0.0,12.0,0.3],
-	[228,0x2c3a44ff,0x4a5c68ff,0x748894ff,12,4.0,0.8,0.1,3,0xf0b43cff,0.0,1.0,0.12],
+	[227,0x3a3230ff,0x5c4c44ff,0x84705fff,7,2.0,0.8,0.2,3,0xc8843eff,0.0,12.0,0.04],
+	[228,0x2c3a44ff,0x4a5c68ff,0x748894ff,12,4.0,0.8,0.1,3,0xc89a3cff,0.0,1.0,0.02],
 	[229,0x5c6a74ff,0x8a9aa4ff,0xbccad2ff,12,3.0,0.8,0.1,0,0x000000ff,0.0,0.0,0.0],
 	[230,0x6e5426ff,0xb48c44ff,0xe8c878ff,4,4.0,0.9,0.1,3,0xfff0c0ff,0.0,1.0,0.1],
 	[231,0x2a2e34ff,0x40464eff,0x5e6670ff,13,5.0,0.5,0.1,3,0xfff2c4ff,0.0,60.0,1.0],
-	[232,0x2e2840ff,0x453c60ff,0x645a84ff,2,3.0,0.8,0.1,3,0xb48cffff,0.0,192.0,0.45],
+	[232,0x2e2840ff,0x453c60ff,0x645a84ff,2,3.0,0.8,0.1,3,0x8468c8ff,0.0,192.0,0.08],
 	[233,0x8c7462ff,0xac9280ff,0xc8b09cff,0,1.0,0.5,0.4,0,0x000000ff,0.0,0.0,0.0],
 	[234,0xa08a76ff,0xb49c88ff,0xc4ae9aff,1,5.0,0.5,0.5,1,0x66483cff,0.0,220.0,0.0],
 ]

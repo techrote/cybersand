@@ -27,6 +27,9 @@ func ready_paused() -> bool:
 	return wb != null and host.latest_snapshot != null and not wb.applied.is_empty() and not wb.busy(true)
 
 func run() -> void:
+	await _open()
+
+func _open() -> void:
 	var here := OS.get_environment("REACTION_ATLAS_ROOT")
 	var label := OS.get_environment("REACTION_ATLAS_GRID")
 	guide = JSON.parse_string(FileAccess.get_file_as_string(here.path_join("Data/%s.guide.json" % label)))

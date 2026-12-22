@@ -69,10 +69,11 @@ case RuleKernel::Expansion: {
     }
     case Material::SwellBoard: {
         const auto flame = find_neighbour([](Material m, auto, auto) {
-            return m == Material::Fire || m == Material::Lava || m == Material::MoltenGlass;
+            // Touched anywhere, a board swells as one piece.
+            return m == Material::Fire || m == Material::Lava || m == Material::MoltenGlass || m == Material::FireChar;
         });
         if (!flame) return false;
-        if (!contact_chemistry_due) return wait();
+        if (!lifecycle_due) return wait();
         return put(x, y, Material::FireChar, 7U);
     }
     case Material::FireChar: {
@@ -83,7 +84,7 @@ case RuleKernel::Expansion: {
             // Most of it goes; a full crust of Ash would seal what is behind.
             return put(x, y, deterministic_random(x, y, 913U) < 48U ? Material::Ash : Material::Empty);
         }
-        if (!contact_chemistry_due) return wait();
+        if (!lifecycle_due) return wait();
         const auto start = deterministic_random(x, y, 900U);
         for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
             const auto [nx, ny] = neighbour(start + step);
@@ -136,8 +137,9 @@ case RuleKernel::Expansion: {
         return fall_as_powder();
     }
     case Material::Hearthstone: {
-        const auto source = find_neighbour([](Material m, auto, auto) {
-            return m == Material::Fire || m == Material::Lava || m == Material::MoltenGlass;
+        const auto source = find_neighbour([&](Material m, auto nx, auto ny) {
+            return m == Material::Fire || m == Material::Lava || m == Material::MoltenGlass ||
+                ((is_combustible(m) || m == Material::PeatBlock) && state_b(nx, ny) != 0U);
         });
         if (a == 0U && !source) return false;
         if (!lifecycle_due) return wait();
@@ -305,9 +307,14 @@ case RuleKernel::Expansion: {
         return fall_as_powder();
     }
     case Material::SwellClay: {
-        if (wet_neighbour()) {
+        // It sinks through Water first and swells where it comes to rest, so it can be poured
+        // into a flooded tank. Damp clay wets the clay behind it.
+        const auto below = cursor.visible(x, y + 1);
+        const bool resting = below != Material::Empty && MaterialRules::descriptor(below).state != MaterialState::Liquid;
+        if (resting && find_neighbour([&](Material m, auto nx, auto ny) {
+                return m == Material::Water || m == Material::Brine || (m == Material::SwollenClay && state_b(nx, ny) >= 60U); })) {
             if (!lifecycle_due) keep_cell_active(x, y, effects);
-            else return put(x, y, Material::SwollenClay, 1U, 255U);
+            else return put(x, y, Material::SwollenClay, 12U, 255U);
         }
         return fall_as_powder();
     }
@@ -319,10 +326,11 @@ case RuleKernel::Expansion: {
             for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
                 const auto [nx, ny] = neighbour(start + step);
                 if (cursor.visible(nx, ny) != Material::Empty) continue;
-                (void)put(nx, ny, material, 0U, 255U);
-                break;
+                // One grain makes two cells. With no room yet it keeps trying for a while.
+                (void)put(nx, ny, material, 0U, b);
+                return put(x, y, material, 0U, b);
             }
-            return put(x, y, material, 0U, 255U);
+            return put(x, y, material, a - 1U, b);
         }
         unsigned damp = 0U;
         for (const auto o : kMooreNeighbours) {
@@ -502,11 +510,12 @@ case RuleKernel::Expansion: {
 
     // ---- smart: carriers, logic, senses and actuators. state_a 1..4 is a live pulse.
     case Material::DelayCell: {
-        // a counts down through the wait into the pulse (4..1); b is the rest that follows.
+        // a counts down through the wait into the pulse (4..1). b is the rest that follows: longer
+        // than the next cell's wait and pulse, or that cell would send the pulse straight back.
         if (held) return a != 0U || b != 0U ? put(x, y, material) : false;
         if (a != 0U || b != 0U) {
             if (!lifecycle_due) return wait();
-            return a > 1U ? put(x, y, material, a - 1U) : a == 1U ? put(x, y, material, 0U, 12U)
+            return a > 1U ? put(x, y, material, a - 1U) : a == 1U ? put(x, y, material, 0U, 40U)
                                                                   : put(x, y, material, 0U, b - 1U);
         }
         if (!signalled()) return false;
@@ -669,7 +678,9 @@ case RuleKernel::Expansion: {
             return put(x, y, material, a, b - 1U);
         }
         const auto command = !held && a >= 48U && find_neighbour([&](Material m, auto nx, auto ny) {
-            return m != Material::Spark && m != Material::Metal && signal_at(m, nx, ny); });
+            // A block acts as one bank: a cell that has just been told passes it on.
+            return (m != Material::Spark && m != Material::Metal && signal_at(m, nx, ny)) ||
+                (m == material && state_b(nx, ny) >= 56U); });
         if (command) {
             if (!lifecycle_due) return wait();
             bool sent = false;

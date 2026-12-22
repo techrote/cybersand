@@ -9,8 +9,8 @@
 
 namespace cybersand::material_finish {
 inline constexpr std::uint32_t kCatalogueVersion = 1U;
-inline constexpr std::array<std::uint8_t, 4> kBase{{
-    0, 58, 58, 46}};
+inline constexpr std::array<std::uint8_t, 28> kBase{{
+    0, 58, 58, 46, 58, 62, 62, 62, 57, 57, 57, 46, 46, 72, 72, 72, 40, 40, 40, 63, 63, 63, 97, 97, 97, 231, 231, 231}};
 [[nodiscard]] constexpr bool fits(Material base, std::uint8_t finish) noexcept {
     return finish != 0U && finish < kBase.size() && kBase[finish] == static_cast<std::uint8_t>(base);
 }
