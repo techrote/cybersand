@@ -13,14 +13,27 @@ const LEAF := [153, 190, 150, 179]
 const FERN := [178, 153, 176, 192]
 const TRUNK := [26, 84, 187, 124]
 const PETAL := [155, 180, 195, 107]
+const PARTS := ["_beyond", "_far_bank", "_quay", "_palm_house", "_onion", "_bell", "_between", "_aloft", "_burrows", "_terrarium"]
 
 
 static func furnish(kit: Kit) -> void:
-	for part: Callable in [_beyond, _far_bank, _quay, _palm_house, _onion, _bell, _between, _aloft, _burrows, _terrarium]:
-		var was: Array = Kit.PLANES.map(func(id: String) -> int: return kit.rows[id].size())
-		var t := Time.get_ticks_msec()
-		part.call(kit)
-		if OS.has_environment("KETTLE_COUNT"): print("WW22 ", part.get_method(), " ", range(4).map(func(i: int) -> int: return kit.rows[Kit.PLANES[i]].size() - was[i]), " ", Time.get_ticks_msec() - t, " ms")
+	var from := {}
+	for id: String in Kit.PLANES: from[id] = kit.rows[id].size()
+	_beyond(kit)
+	_far_bank(kit)
+	_quay(kit)
+	var near: int = kit.rows.scripted.size()
+	_palm_house(kit)
+	settle(kit, "scripted", near)
+	near = kit.rows.scripted.size()
+	_onion(kit)
+	settle(kit, "scripted", near)
+	_bell(kit)
+	_between(kit)
+	_aloft(kit)
+	_burrows(kit)
+	_terrarium(kit)
+	for id: String in Kit.PLANES: tidy(kit, id, from[id])
 
 
 static func air() -> Array:
@@ -173,12 +186,13 @@ class Easel:
 				if away[i] <= s[0]: ink[i] = s[1]
 
 	## Largest areas first, each allowed to run underneath whatever follows.
-	func hang(b: Kit.Brush) -> int:
+	## An outline ink named as `under` goes down first, as one cheap silhouette.
+	func hang(b: Kit.Brush, under := 0) -> int:
 		var area := {}
 		for m: int in ink: area[m] = area.get(m, 0) + 1
 		area.erase(0)
 		var order: Array = area.keys()
-		order.sort_custom(func(a: int, c: int) -> bool: return area[a] > area[c])
+		order.sort_custom(func(a: int, c: int) -> bool: return a == under or (c != under and area[a] > area[c]))
 		var rank := PackedByteArray()
 		rank.resize(256)
 		for i: int in order.size(): rank[order[i]] = i + 1
@@ -259,6 +273,42 @@ static func settle(kit: Kit, plane: String, from: int) -> void:
 		rows.append_array(old)
 
 
+## Drop what later paint hides completely, then join stacked rows. The picture
+## stays the same cell for cell.
+static func tidy(kit: Kit, plane: String, from: int) -> void:
+	var rows: Array = kit.rows[plane]
+	if rows.size() == from: return
+	var area := Rect2i(rows[from][0], rows[from][1], rows[from][2], rows[from][3])
+	for i: int in range(from, rows.size()): area = area.merge(Rect2i(rows[i][0], rows[i][1], rows[i][2], rows[i][3]))
+	var taken := PackedByteArray()
+	taken.resize(area.size.x * area.size.y)
+	var kept: Array = []
+	# Last painted first: a row stays if it still finds a free cell.
+	for i: int in range(rows.size() - 1, from - 1, -1):
+		var r: Array = rows[i]
+		var seen := false
+		for y: int in range(r[1] - area.position.y, r[1] + r[3] - area.position.y):
+			var first: int = y * area.size.x + r[0] - area.position.x
+			var free := taken.find(0, first)
+			if free < 0 or free >= first + r[2]: continue
+			seen = true
+			for x: int in range(free, first + r[2]): taken[x] = 1
+		if seen: kept.append(r)
+	kept.reverse()
+	rows.resize(from)
+	for r: Array in kept:
+		var here := Rect2i(r[0], r[1], r[2], r[3])
+		var joined := false
+		for back: int in range(rows.size() - 1, maxi(from, rows.size() - 16) - 1, -1):
+			var o: Array = rows[back]
+			if o[4] == r[4] and o[0] == r[0] and o[2] == r[2] and (o[1] + o[3] == r[1] or r[1] + r[3] == o[1]):
+				rows[back] = [o[0], mini(o[1], r[1]), o[2], o[3] + r[3], o[4]]
+				joined = true
+				break
+			if Rect2i(o[0], o[1], o[2], o[3]).intersects(here): break
+		if not joined: rows.append(r)
+
+
 ## Points along a cubic curve.
 static func bend(a: Vector2, b: Vector2, c: Vector2, d: Vector2, count := 10) -> Array:
 	var out: Array = []
@@ -314,7 +364,7 @@ static func iron(e: Easel, points: Array, r := 1.0) -> void:
 
 ## A slack wire, in short level pieces.
 static func wire(b: Kit.Brush, a: Vector2, c: Vector2, sag: float) -> void:
-	var count := maxi(3, int(absf(c.x - a.x) / 5.0))
+	var count := maxi(int(absf(c.y - a.y) * 0.6 + sag), int(absf(c.x - a.x) / 9.0))
 	var last := a
 	for i: int in range(1, count + 1):
 		var t := float(i) / count
@@ -336,13 +386,14 @@ static func lamp(b: Kit.Brush, x: int, y: int, drop: int) -> void:
 ## Far: pale onion domes and spires, two flat tones on the lilac.
 static func _beyond(kit: Kit) -> void:
 	for s: Array in [[4400, 640, 96, 250, 155, 180], [4990, 640, 120, 300, 180, 14], [5290, 640, 74, 210, 180, 14]]:
-		var e := Easel.new(Rect2i(-s[2] - 8, -s[3] - 60, s[2] * 2 + 16, s[3] + 60), 4)
 		var half := _onion_side(s[2], s[3])
-		e.poly(half + _flip(half), s[5])
-		for k: float in [0.35, 0.75]: e.stroke(_squeeze(half, k), 2.0, 2.0, s[4])
-		for k: float in [0.35, 0.75]: e.stroke(_squeeze(half, -k), 2.0, 2.0, s[4])
-		e.box(-2, -s[3] - 40, 4, 44, s[5])
-		e.hang(kit.at("background", s[0], s[1]))
+		var b := kit.at("background", s[0], s[1])
+		b.step = 4
+		b.poly(half + _flip(half), s[5])
+		b.box(-2, -s[3] - 40, 4, 44, s[5])
+		var e := Easel.new(Rect2i(-s[2] - 8, -s[3], s[2] * 2 + 16, s[3]), 4)
+		for k: float in [0.35, 0.75, -0.35, -0.75]: e.stroke(_squeeze(half, k), 2.0, 2.0, s[4])
+		e.hang(b)
 
 
 static func _onion_side(r: float, tall: float) -> Array:
@@ -430,7 +481,7 @@ static func _quay(kit: Kit) -> void:
 			b.box(x + 29, 30, 2, 30, 121)
 		elif i % 3 == 2: b.box(x + 29, 22, 4, 5, 139)
 	var random := Parts.rng(9)
-	for i: int in 18:
+	for i: int in 9:
 		var x := random.randi_range(-556, 540)
 		var fall := random.randi_range(6, 24)
 		b.box(x, 2, random.randi_range(6, 15), 4, 190)
@@ -522,7 +573,6 @@ static func _palm_house(kit: Kit) -> void:
 	for half: Array in [_hall_points(136, 52, 70).slice(0, 9), _hall_points(136, 52, 70).slice(11)]:
 		f.stroke(half, 3.0, 3.0, 51, Vector2(0.4, 0.2))
 		f.stroke(half, 2.0, 2.0, 107)
-	f.stroke(_hall_points(54, 128, 66).slice(1, 18), 1.0, 1.0, 107)
 	f.stroke(nave, 3.0, 3.0, 107)
 	for x: int in [-134, 82]: f.box(x, -54, 52, 3, 107)
 	f.hang(b)
@@ -565,7 +615,7 @@ static func _onion(kit: Kit) -> void:
 	# Tree ferns.
 	for t: Array in [[-86, -76, -176, 9, 70], [104, 98, -138, 7, 48]]:
 		e.limb(bend(Vector2(t[0], 0), Vector2(t[0] - 10, -40), Vector2(t[1] + 6, t[2] * 0.6), Vector2(t[1], t[2]), 12), t[3], t[3] * 0.7, TRUNK)
-		for y: int in range(-20, int(t[2]), -30): e.stroke([Vector2(t[0] - 7 + (t[1] - t[0]) * y / t[2], y), Vector2(t[0] + 7 + (t[1] - t[0]) * y / t[2], y + 3)], 1.0, 1.0, 84)
+		for y: int in range(-24, int(t[2]), -46): e.stroke([Vector2(t[0] - 7 + (t[1] - t[0]) * y / t[2], y), Vector2(t[0] + 7 + (t[1] - t[0]) * y / t[2], y + 3)], 1.0, 1.0, 84)
 		var r: float = t[4]
 		var top := Vector2(t[1], t[2])
 		for s: Array in [[0.1, -0.5, 14, 178, 176], [-1.05, 0.16, 40, 153, 150], [1.05, 0.16, 40, 153, 150], [-0.7, 0.62, 34, 176, 179], [0.72, 0.62, 34, 176, 179]]:
@@ -580,7 +630,7 @@ static func _onion(kit: Kit) -> void:
 	var g := Easel.new(Rect2i(-84, -140, 184, 62))
 	for s: Array in [[-72, -124], [88, -124], [-36, -114], [52, -114], [8, -110]]: _petal(g, Vector2(8, -82), Vector2(s[0], s[1]), 19, [181, 195, 107])
 	g.outline(155)
-	g.hang(b)
+	g.hang(b, 155)
 	_onion_frame(b, side)
 
 
@@ -761,11 +811,11 @@ static func _audience(b: Kit.Brush) -> void:
 static func _canopy(e: Easel, x: float, y: float, r: float, fruit: int, seed: int) -> void:
 	var random := Parts.rng(seed)
 	for q: Array in [[-0.62, 0.18, 0.62], [0.64, 0.2, 0.6], [0.0, -0.3, 0.8], [0.1, 0.34, 0.6]]:
-		e.form(x + q[0] * r, y + q[1] * r, q[2] * r, q[2] * r * 0.82, [178, 178, 176, 176, 179])
+		e.form(x + q[0] * r, y + q[1] * r, q[2] * r, q[2] * r * 0.82, [178, 178, 192, 192, 127])
 	for i: int in 7:
 		var a := random.randf() * TAU
 		var d := sqrt(random.randf()) * r * 0.95
-		e.form(x + cos(a) * d, y + sin(a) * d * 0.7, 6, 6, [48, fruit, 194])
+		e.form(x + cos(a) * d, y + sin(a) * d * 0.7, 6, 6, [48, fruit, 118])
 
 
 static func _aloft(kit: Kit) -> void:
@@ -774,7 +824,7 @@ static func _aloft(kit: Kit) -> void:
 	for t: Array in [[4612, 336, 66], [4988, 222, 78], [4296, 250, 58]]:
 		var e := Easel.new(Rect2i(t[0] - t[2] - 6, t[1] - 4, t[2] * 2 + 12, 34))
 		e.disc(t[0], t[1] + 4, t[2], 24, 54, 0.0, 1.0)
-		e.disc(t[0] - 6, t[1] + 4, t[2] - 14, 14, 143, 0.0, 1.0)
+		e.disc(t[0] - 6, t[1] + 4, t[2] - 14, 14, 127, 0.0, 1.0)
 		e.disc(t[0] - 8, t[1] + 4, t[2] - 20, 9, 54, 0.0, 1.0)
 		e.box(t[0] - t[2] - 4, t[1], t[2] * 2 + 8, 6, 113)
 		e.box(t[0] - t[2] - 4, t[1], t[2] * 2 + 8, 2, 114)
@@ -787,49 +837,50 @@ static func _aloft(kit: Kit) -> void:
 	_dandelion(kit.at("scripted", 4470, 170))
 	# The west garden hangs from three small balloons.
 	var b := kit.at("play", 4296, 250)
-	for q: Array in [[-40, -106, 21, 181], [2, -136, 25, 194], [42, -100, 20, 145]]:
+	for q: Array in [[-40, -106, 21, 148], [2, -136, 25, 118], [42, -100, 20, 145]]:
 		b.line(Vector2(q[0], q[1] + q[2]), Vector2(q[0] * 1.2, 0), 1, 73)
 		var e := Easel.new(Rect2i(q[0] - 28, q[1] - 30, 56, 62))
-		e.form(q[0], q[1], q[2], q[2] * 1.15, [148 if q[3] != 145 else 63, q[3], q[3], 107])
+		e.form(q[0], q[1], q[2], q[2] * 1.15, [85 if q[3] != 145 else 63, q[3], q[3], 107])
 		e.poly([Vector2(q[0] - 4, q[1] + q[2] * 1.15 + 4), Vector2(q[0] + 4, q[1] + q[2] * 1.15 + 4), Vector2(q[0], q[1] + q[2] * 1.1 - 2)], 148)
 		e.hang(b)
 
 
-## Mounded green with long trailing ends. Real plants, at rest.
+## Mounded green with long trailing ends. Kelp, lily and moss keep still out
+## of water; the climbers that look the part would cover the sky in a minute.
 static func _tray_garden(b: Kit.Brush, half: int, seed: int) -> void:
 	var random := Parts.rng(seed)
 	var e := Easel.new(Rect2i(-half - 12, -60, half * 2 + 24, 150))
 	for i: int in 5:
 		var x := lerpf(-half + 16, half - 16, i / 4.0)
-		e.form(x, -4, 20, random.randf_range(14, 28), [178, 190, 176, 179])
+		e.form(x, -4, 20, random.randf_range(14, 28), [178, 97, 192, 127])
 	e.box(-half - 12, 2, half * 2 + 24, 30, 0)
 	for i: int in 5:
 		var x := lerpf(-half + 20, half - 20, i / 4.0) + random.randf_range(-6, 6)
 		var tall := random.randf_range(28, 46)
-		e.stroke([Vector2(x, -10), Vector2(x + 2, -tall)], 1.0, 1.0, 179)
-		e.form(x + 2, -tall, 6, 5, [[148, 181, 195], [136, 118, 118], [180, 195, 107]][i % 3])
+		e.stroke([Vector2(x, -10), Vector2(x + 2, -tall)], 1.0, 1.0, 127)
+		e.form(x + 2, -tall, 6, 5, [[148, 148, 107], [136, 118, 118], [85, 107, 107]][i % 3])
 	for i: int in 6:
 		var x := lerpf(-half - 5, half + 5, i / 5.0)
 		var fall := random.randf_range(26, 44) + (36 if i % 5 == 0 else 0)
-		e.stroke(bend(Vector2(x, 4), Vector2(x - 3, fall * 0.4), Vector2(x + 4, fall * 0.7), Vector2(x, fall), 6), 1.5, 1.0, [178, 190, 176][i % 3])
-		for k: int in range(12, int(fall), 12): e.disc(x + (3 if k % 24 else -3), k, 3, 2, [176, 179][i % 2])
-		e.disc(x, fall, 3, 3, [195, 181, 118][i % 3])
+		e.stroke(bend(Vector2(x, 4), Vector2(x - 3, fall * 0.4), Vector2(x + 4, fall * 0.7), Vector2(x, fall), 6), 1.5, 1.0, [178, 97, 192][i % 3])
+		for k: int in range(12, int(fall), 12): e.disc(x + (3 if k % 24 else -3), k, 3, 2, [192, 127][i % 2])
+		e.disc(x, fall, 3, 3, [107, 148, 118][i % 3])
 	e.hang(b)
 
 
 static func _orchard(b: Kit.Brush) -> void:
 	var e := Easel.new(Rect2i(-96, -114, 192, 116))
 	for t: Array in [[-46, -62, 34, 53, 4], [34, -70, 40, 136, 9]]:
-		e.limb(bend(Vector2(t[0], 0), Vector2(t[0] + 6, -14), Vector2(t[0] - 8, -30), Vector2(t[0], t[1] + 10), 6), 6, 4, [84, 187, 124])
+		e.limb(bend(Vector2(t[0], 0), Vector2(t[0] + 6, -14), Vector2(t[0] - 8, -30), Vector2(t[0], t[1] + 10), 6), 6, 4, [84, 91, 87])
 		_canopy(e, t[0], t[1], t[2], t[3], t[4])
-	for x: int in range(-66, 72, 22): e.disc(x, 0, 12, 7, 190, -1.0, 0.0)
+	for x: int in range(-66, 72, 22): e.disc(x, 0, 12, 7, 97, -1.0, 0.0)
 	e.outline(84)
-	e.hang(b)
+	e.hang(b, 84)
 	b.box(-8, -14, 16, 14, 84)
 	b.box(-7, -13, 14, 12, 91)
-	for x: int in [-5, 0, 4]: b.box(x, -17, 4, 4, 194)
-	person(b, -20, -2, 63, 1, 1, 124, 73)
-	for x: int in [-52, 46]: b.box(x, 22, 2, 18, 190)
+	for x: int in [-5, 0, 4]: b.box(x, -17, 4, 4, 118)
+	person(b, -20, -2, 63, 1, 1, 87, 73)
+	for x: int in [-52, 46]: b.box(x, 22, 2, 18, 97)
 
 
 ## A striped balloon on fruit duty.
@@ -844,22 +895,22 @@ static func _balloon(b: Kit.Brush) -> void:
 			var x := e.x0 + (px + 0.5) * 2
 			if absf(x) >= half: continue
 			var a := asin(clampf(x / half, -1.0, 1.0)) / PI + 0.5
-			e.ink[py * e.w + px] = ([148, 182, 182] if int(a * 7.0) % 2 == 0 else [88, 125, 107])[0 if a > 0.8 else 1 if a > 0.42 else 2]
+			e.ink[py * e.w + px] = ([148, 148, 148] if int(a * 7.0) % 2 == 0 else [88, 125, 107])[0 if a > 0.8 else 1 if a > 0.42 else 2]
 	e.outline(85)
-	e.hang(b)
+	e.hang(b, 85)
 	b.box(-62, 14, 124, 5, 136)
 	for x: int in [-13, 0, 12]: b.box(x, 68, 1, 26, 73)
 	b.plate(-18, 94, 37, 20, [84, 91, 87], 2)
 	for y: int in [99, 105]: b.box(-16, y, 33, 1, 84)
 	b.box(-3, 72, 7, 4, Parts.LAMP_WARM)
 	for x: int in [-22, 19]: b.box(x, 98, 4, 9, 56)
-	person(b, -12, 95, 178, -1, 1, 182, 73)
+	person(b, -12, 95, 178, -1, 1, 148, 73)
 	# Net, long enough to be optimistic.
 	b.line(Vector2(-14, 80), Vector2(-54, 62), 2, 87)
 	b.box(-66, 58, 13, 2, 107)
 	for i: int in 4: b.box(-65 + i, 60 + i * 2, 11 - i * 2, 2, 121)
 	b.box(-62, 60, 5, 5, 53)
-	for x: int in [5, 10, 14]: b.box(x, 91, 4, 4, 194)
+	for x: int in [5, 10, 14]: b.box(x, 91, 4, 4, 118)
 
 
 ## Commuting by seed.
@@ -889,10 +940,10 @@ const BURROWS := [[4268, 4470, 712, 804, 0.5], [4504, 4900, 702, 818, 0.62], [49
 
 
 static func _burrows(kit: Kit) -> void:
-	_roots(level(kit, 4702, 818, 650, "effects"))
+	_roots(level(kit, 4702, 818, 730, "effects"))
 	for room: Array in [[_potting, 4369, 804, "effects"], [_stove, 5326, 814, "effects"], [_doctors, 4702, 818, "scripted"], [_dormitory, 5072, 802, "scripted"]]:
 		var was: int = kit.rows[room[3]].size()
-		room[0].call(level(kit, room[1], room[2], 650 if room[3] == "effects" else 600, room[3]))
+		room[0].call(level(kit, room[1], room[2], 730 if room[3] == "effects" else 700, room[3]))
 		settle(kit, room[3], was)
 	_mole(level(kit, 4686, 948, 760, "effects"))
 	# One piece of ground with the rooms scooped out of it.
@@ -941,10 +992,10 @@ static func _burrows(kit: Kit) -> void:
 
 
 static func _wall(b: Kit.Brush, half: int, tall: int, ink: int, seam: int, lip: int) -> void:
-	b.box(-half, -tall - 30, half * 2, tall + 54, ink)
+	b.box(-half, -tall - 30, half * 2, tall + 74, ink)
 	for x: int in range(-half + 12, half, 26): b.box(x, -tall - 30, 1, tall + 30, seam)
 	b.box(-half, -12, half * 2, 1, lip)
-	b.box(-half, -11, half * 2, 35, seam)
+	b.box(-half, -11, half * 2, 55, seam)
 
 
 static func _shelf(b: Kit.Brush, x: int, y: int, w: int) -> void:
@@ -1165,5 +1216,5 @@ static func _terrarium(kit: Kit) -> void:
 			[-6, -8, 158], [4, -14, 158], [10, -20, 158], [-14, -18, 158], [0, 9, 159]]: e.box(q[0], q[1], 1, 1, q[2])
 	e.hang(p)
 	p.box(-14, -44, 28, 6, 54)
-	p.box(-14, -44, 28, 2, 143)
+	p.box(-14, -44, 28, 2, 127)
 	p.box(-8, 39, 16, 4, 54)
