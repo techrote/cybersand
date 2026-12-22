@@ -1,0 +1,119 @@
+extends SceneTree
+# Opens one exemplar map the way the Workbench action does, then photographs it or plays it with real
+# key presses. JOB = {"map":id,"shots":[{"view":[x,y,w,h],"name":n}],"drive":[step...],"ticks":n,"actor":1}
+# A drive step is {"keys":["W"],"until":"x>370","max":900,"shot":name}; the script never moves a body itself.
+class FocusHost extends "res://scripts/main.gd":
+	func _actor_window_has_focus() -> bool: return true
+const Maps = preload("res://scripts/workbench_exemplar_maps.gd")
+var host: Node
+var wb: Control
+var held := {}
+var out := ""
+func _initialize() -> void: run.call_deferred()
+func key(name: String, on: bool) -> void:
+	if held.get(name,false) == on: return
+	held[name] = on
+	var e := InputEventKey.new()
+	e.keycode = OS.find_keycode_from_string(name); e.physical_keycode = e.keycode; e.pressed = on
+	Input.parse_input_event(e)
+func ready_now() -> bool: return wb != null and host.latest_snapshot != null and not wb.applied.is_empty() and not wb.busy(true)
+func pause(on: bool) -> void:
+	while host.paused != on:
+		wb.toggle_pause()
+		await process_frame
+func shot(name: String, area: Array = []) -> void:
+	if not area.is_empty():
+		wb.set_camera(0)
+		wb._set_view(Vector2(area[0],area[1]),Vector2i(int(area[2]),int(area[3])))
+	for i: int in 14: await process_frame
+	await RenderingServer.frame_post_draw
+	var c: Rect2 = host.view_content_rect()
+	var s: Transform2D = host._world_view_screen_transform()
+	root.get_texture().get_image().get_region(Rect2i(Rect2(s*c.position,c.size*s.get_scale()))).save_png(out.path_join(name+".png"))
+func pose() -> Dictionary: return wb.body_state(actor)
+var actor := 1
+func holds(rule: String) -> bool:
+	# "x>370", "y<200", "speed<3" or "step>=2"; several joined by & must all hold.
+	for part: String in rule.split("&"):
+		var op := ">=" if ">=" in part else ">" if ">" in part else "<"
+		var two := part.split(op)
+		var b := pose()
+		var v := 0.0
+		match two[0]:
+			"x": v = b.position.x
+			"y": v = b.position.y
+			"vx": v = b.get("linear_velocity",b.get("velocity",Vector2.ZERO)).x
+			"vy": v = b.get("linear_velocity",b.get("velocity",Vector2.ZERO)).y
+			"step": v = wb.route.progress
+		if not (v > float(two[1]) if op == ">" else v >= float(two[1]) if op == ">=" else v < float(two[1])): return false
+	return true
+func run() -> void:
+	var job: Dictionary = JSON.parse_string(OS.get_environment("JOB"))
+	out = OS.get_environment("OUT")
+	root.size = Vector2i(int(job.get("w",1600)),int(job.get("h",900)))
+	set_meta("cybersand_feature","shared_workbench")
+	host = load("res://main.tscn").instantiate()
+	host.set_script(FocusHost)
+	root.add_child(host)
+	current_scene = host
+	while not ready_now():
+		await process_frame
+		wb = host.shared_workbench
+	await pause(true)
+	var t := Time.get_ticks_msec()
+	if job.has("spawn"):                    # a test leg: the same map with the pilot set down further on
+		var row: Dictionary = Maps.read(str(job.map))
+		row.actors[0].x = job.spawn[0]; row.actors[0].y = job.spawn[1]
+		var policy := PackedInt32Array(wb.applied.liquid_policy)
+		if not wb.ensure_strata().load_document(Maps.make(row,policy)): print("MAP FAIL refused: ",wb.message); quit(1); return
+		wb._pending_pilot_id = 1
+		Maps._present.call_deferred(wb,row,wb._pending_request_serial)
+	elif not Maps._install(wb,str(job.map),""): print("MAP FAIL refused: ",wb.message," | ",wb.strata.message if "message" in wb.strata else ""); quit(1); return
+	while wb._name.text != str(job.map):
+		await process_frame
+		if Time.get_ticks_msec()-t > 90000: print("MAP FAIL timeout: ",wb.message); quit(1); return
+	while not ready_now(): await process_frame
+	print("MAP open ms ",Time.get_ticks_msec()-t," paused ",host.paused," pilot ",wb.pilot_id()," route ",wb.route.status()," actors ",wb.applied.actors.size())
+	wb.workspace_layout.set_collapsed(true)
+	for s: Dictionary in job.get("shots",[]): await shot(s.name,s.view)
+	if job.has("drive"): await drive(job)
+	print("MAP DONE healthy ",not host.simulation_worker.has_failed()," ",wb.message)
+	quit(0)
+func drive(job: Dictionary) -> void:
+	actor = int(job.get("actor",1))
+	wb.route.restart() if wb.route.has_method("restart") else null
+	wb.set_camera(1)
+	await pause(false)
+	var frames := PackedFloat32Array()
+	var last := Time.get_ticks_usec()
+	var start: int = host.latest_snapshot.tick_index
+	var seen := -1
+	var said := -999
+	for step: Dictionary in job.drive:
+		for k: String in held.keys(): key(k,false)
+		for i: int in 14: await process_frame   # the pilot lease wants to see neutral after a pause
+		for k: String in step.get("keys",[]): key(k,true)
+		var from: int = host.latest_snapshot.tick_index
+		while int(host.latest_snapshot.tick_index)-from < int(step.get("max",600)) and not host.simulation_worker.has_failed():
+			await process_frame
+			var now := Time.get_ticks_usec()
+			frames.append((now-last)/1000.0); last = now
+			if host.paused and not step.get("paused",false): await pause(false)
+			var tick: int = int(host.latest_snapshot.tick_index)-start
+			if wb.route.progress != seen:
+				seen = wb.route.progress
+				print("MAP step ",seen," tick ",tick," at ",pose().position.round())
+			if tick-said >= int(job.get("say",150)): said = tick; print("MAP t ",tick," pos ",pose().position.round()," rot %.2f" % float(pose().get("rotation",0.0))," keys ",step.get("keys",[]))
+			if step.has("until") and holds(step.until): break
+		if step.has("shot"):
+			await pause(true)
+			await shot(step.shot,step.get("view",[]))
+			if step.has("view"): wb.set_camera(1)
+			await pause(false)
+			last = Time.get_ticks_usec()
+	for k: String in held.keys(): key(k,false)
+	await pause(true)
+	frames.sort()
+	var n := frames.size()
+	print("MAP frames ",n," median %.2f p95 %.2f p99 %.2f worst %.2f ms" % [frames[n/2],frames[n*95/100],frames[n*99/100],frames[n-1]]," ticks ",int(host.latest_snapshot.tick_index)-start)
+	print("MAP result progress ",wb.route.progress," of ",wb.applied.get("route_events",[]).size()," receipts ",wb.route.receipts.size()," at ",pose().position.round())

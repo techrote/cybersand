@@ -54,6 +54,7 @@ func _copy_packet(packet: Dictionary) -> Dictionary:
 	var copied := packet.duplicate(true)
 	if copied.get("cells") is PackedByteArray: copied.cells = copied.cells.duplicate()
 	if copied.get("rectangles") is PackedInt32Array: copied.rectangles = copied.rectangles.duplicate()
+	if copied.get("finish") is PackedByteArray: copied.finish = copied.finish.duplicate()
 	return copied
 
 
@@ -335,7 +336,10 @@ func _make_executor() -> RefCounted:
 
 
 func _take_snapshot(world: Object) -> Dictionary:
-	return world.take_render_snapshot(true)
+	var packet: Dictionary = world.take_render_snapshot(true)
+	# A plane that carries authored looks publishes them beside its materials.
+	if world.has_method(&"get_finish_revision") and int(world.get_finish_revision()) > 0: packet["finish"] = world.copy_finish_plane()
+	return packet
 
 
 func _visibility_error(id: String) -> String:

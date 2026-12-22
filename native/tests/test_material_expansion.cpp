@@ -58,6 +58,16 @@ void signals_and_gates() {
         if (arm & 2) w.set(31, 30, Material::PulseCell);
         run(w, 200); CHECK((w.stored_state_b(20, 33) != 0) == (arm == 3));
     }
+    // a load cell feels a body above or below it, once for each visit, and not one that is too far or beside it
+    {
+        auto p = world(); fill(p, 0, 40, N, 1, Material::Wall); p.set(20, 40, Material::LoadCell); p.set(20, 41, Material::Synaptech); p.configure_transient_obstacles({0, 0, N, N});
+        int visits = 0; bool live = false; run(p, 64);
+        for (int t = 0; t < 2100; ++t) {
+            const int phase = t / 300; if (t % 300 == 0) { p.clear_transient_obstacles(); const int bx = phase == 3 ? 24 : 18, by = phase == 1 ? 14 : phase == 6 ? 60 : 30; if (phase != 2 && phase != 5) for (int y = by - 4; y < by; ++y) for (int x = bx; x < bx + 5; ++x) CHECK(p.set_transient_obstacle(x, y, 1)); }
+            (void)p.tick(); const bool now = p.stored_state_a(20, 40) != 0; visits += now && !live; live = now;
+        }
+        CHECK(visits == 3);     // phases 0, 4 (above) and 6 (below). 1 is too high, 2 and 5 are empty, 3 is beside it
+    }
     // a lamp fades after a pulse; beside a mesh that remembers one it stays lit, asleep, until an Inhibitor clears the mesh
     for (const bool mesh : {false, true}) {
         auto l = world(); fill(l, 10, 30, 10, 1, Material::Synaptech); l.set(20, 30, mesh ? Material::MemoryMesh : Material::Synaptech); fill(l, 21, 27, 7, 6, Material::SignalLamp); l.set(9, 30, Material::ThermoCell); fill(l, 7, 31, 3, 1, Material::Wall); fill(l, 7, 29, 1, 2, Material::Wall); l.set(8, 30, Material::Lava);

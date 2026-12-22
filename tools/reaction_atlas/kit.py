@@ -54,7 +54,7 @@ def _(c): c.rect(0, 0, 9, 8, MATTE).rect(1, 1, 7, 6, LA).rect(4, 7, 1, 1, MESH).
 def _(c): c.rect(0, 0, 9, 8, MATTE).rect(1, 1, 7, 6, LR).rect(4, 7, 1, 7, SYN)
 @_s('Fire sense plate', 12, 7, 'The red cell on the right end must touch the flame or burning fuel. Wire leaves on the left. One pulse each time fire arrives.')
 def _(c): c.rect(0, 0, 12, 7, MATTE).rect(0, 3, 11, 1, SYN).rect(11, 3, 1, 1, 'thermo-cell')
-@_s('Weighing plate', 40, 12, 'Powder landing on the middle sends one pulse down the wire below. Liquids and bodies do not count.')
+@_s('Weighing plate', 40, 12, 'Powder on the middle, or a vehicle or runner passing just above, sends one pulse down the wire below. Liquid does not count.')
 def _(c): c.rect(0, 0, 2, 7, SILVER).rect(38, 0, 2, 7, SILVER).rect(0, 3, 40, 4, SILVER).rect(20, 3, 1, 1, 'load-cell').rect(20, 4, 1, 8, SYN).rect(2, 7, 6, 5, TAR).rect(32, 7, 6, 5, TAR)
 @_s('Shutter, 16 wide', 24, 46, 'Hangs up to 40 cells of slats. Each pulse on the top wire opens or closes it. Needs clear space below the head.')
 def _(c): c.rect(0, 0, 24, 6, BAND).rect(0, 6, 4, 40, MATTE).rect(20, 6, 4, 40, MATTE).rect(4, 5, 16, 1, 'shutter-cell').rect(4, 6, 16, 40, 'shutter-slat').rect(11, 0, 1, 5, SYN)

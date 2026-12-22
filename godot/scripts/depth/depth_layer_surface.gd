@@ -151,6 +151,12 @@ func apply_packet(packet: Dictionary) -> bool:
 		# ImageTexture.update uploads the complete backing image.
 		uploaded_bytes += native_size.x * native_size.y * 2
 		copied_patch_bytes += compacted_bytes
+		# Authored looks of this static plane, one byte a cell. No looks, no texture.
+		var looks: PackedByteArray = packet.get("finish",PackedByteArray())
+		var dressed: bool = looks.size() == native_size.x*native_size.y
+		if dressed: _material.set_shader_parameter("finish_texture",
+			ImageTexture.create_from_image(Image.create_from_data(native_size.x,native_size.y,false,Image.FORMAT_R8,looks)))
+		_material.set_shader_parameter("finish_enabled",dressed)
 	var incoming_generation: int = int(packet["reset_generation"])
 	if incoming_generation != reset_generation:
 		last_serial = -1

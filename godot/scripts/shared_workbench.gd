@@ -172,6 +172,7 @@ var layouts: Node
 var study := preload("res://scripts/workbench_material_study.gd").new()
 
 const Aviary = preload("res://scripts/depth/workbench_aviary.gd")
+const ExemplarMaps = preload("res://scripts/workbench_exemplar_maps.gd")
 
 
 
@@ -615,6 +616,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		paint_editor._creative_popup.popup_centered(Vector2i(360,470))
 		return true)
 	actions.register_action("aviary.open","Brass Heron Aviary","Replace the paused map with an editable four-layer Acrobat crossing.",Aviary.open.bind(self))
+	for map: Array in ExemplarMaps.MAPS: actions.register_action("map."+str(map[0]),"Map · "+str(map[1]),str(map[2]),ExemplarMaps.open.bind(self,str(map[0])))
 
 	actions.register_action("studio.isolate","Compare Play only","Toggle scenery at the current camera. Comparison blocks painting.",compare_play)
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return

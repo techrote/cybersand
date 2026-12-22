@@ -573,6 +573,13 @@ case RuleKernel::Expansion: {
                     (m == Material::Hearthstone && state_a(nx, ny) >= expansion::kHearthActs);
             else seen = seen || (o.y < 0 && MaterialRules::descriptor(m).state == MaterialState::Powder);
         }
+        // A Load Cell also feels a body: a boat, tank, flyer or runner up to kPlateReach cells above
+        // or below it, so it serves as a floor plate or as a sensor hung over a lane. Only the body masks are read that far, and they do not change during a tick. Masks do
+        // not wake a sleeping cell, so where bodies exist at all the cell keeps watch.
+        const bool watching = material == Material::LoadCell && transient_obstacles_->region.width != 0;
+        for (int k = 1; watching && !seen && k <= expansion::kPlateReach; ++k)
+            seen = obstacle_at(x, y - k) != 0U || obstacle_at(x, y + k) != 0U;
+        const auto rest = [&]() { return watching ? wait() : false; };
         if (a != 0U) {
             if (!lifecycle_due) return wait();
             return put(x, y, material, a - 1U, b);
@@ -582,8 +589,8 @@ case RuleKernel::Expansion: {
             return put(x, y, material, expansion::kPulse, 24U);
         }
         // One pulse for each arrival: it rearms after the contact has been gone for a while.
-        if (seen) return b == 24U ? false : put(x, y, material, 0U, 24U);
-        if (b == 0U) return false;
+        if (seen) return b == 24U ? rest() : put(x, y, material, 0U, 24U);
+        if (b == 0U) return rest();
         if (!slow_lifecycle_due) return wait();
         return put(x, y, material, 0U, b - 1U);
     }

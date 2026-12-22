@@ -3651,12 +3651,12 @@ bool CyberNativeCellWorld::diagnostic_fill_rect(Vector2i origin, Vector2i size,
     std::int64_t material, std::int64_t state_b) try {
     if (mechanical_mutation_fenced()) return false;
     if (!diagnostic_fixture_ || has_failed() || material < 0 ||
-        material > static_cast<std::int64_t>(cybersand::kLastMaterial) ||
-        !cybersand::valid_material(static_cast<std::uint16_t>(material)) || state_b < 0 || state_b > 255 ||
+        !cybersand::material_finish::valid_value(material) || state_b < 0 || state_b > 255 ||
         size.x < 1 || size.y < 1 || size.x > extent_.x || size.y > extent_.y ||
         !in_bounds(origin.x, origin.y) || !in_bounds(static_cast<std::int64_t>(origin.x) + size.x - 1,
                                                    static_cast<std::int64_t>(origin.y) + size.y - 1)) return false;
-    const auto value = static_cast<cybersand::Material>(material);
+    const auto value = static_cast<cybersand::Material>(material & 255);
+    const auto look = static_cast<std::uint8_t>(material >> 8);
     if (world_->wave_flow_enabled() && value == cybersand::Material::Water && state_b != 0)
         return false; // Do not report success for an unsupported coherent write.
     const auto state_a = value == cybersand::Material::Water
@@ -3664,8 +3664,11 @@ bool CyberNativeCellWorld::diagnostic_fill_rect(Vector2i origin, Vector2i size,
         : static_cast<std::uint16_t>(cybersand::MaterialRules::descriptor(value).initial_state_a);
     for (auto y = origin.y; y < origin.y + size.y; ++y)
         for (auto x = origin.x; x < origin.x + size.x; ++x)
+        {
             (void)world_->set_cell_state(x, y, value, state_a,
                                        static_cast<std::uint8_t>(state_b));
+            if (look != 0U) (void)world_->set_finish(x, y, look);
+        }
     ++revision_;
     return true;
 } catch (const std::exception& error) {
