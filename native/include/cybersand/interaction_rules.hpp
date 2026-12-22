@@ -755,7 +755,7 @@ struct SpecializedInteractionRule {
     std::string_view tuning_pass_id = "int.pass.current-oracle";
 };
 
-inline constexpr std::array<SpecializedInteractionRule, 19> kSpecializedInteractionRules{{
+inline constexpr std::array<SpecializedInteractionRule, 20> kSpecializedInteractionRules{{
     {"int.kernel.steam.condense.v1", interaction_channel_bit(InteractionChannel::ThermalPhase),
      InteractionTriggerKind::IntrinsicState, Material::Steam, RuleKernel::Steam,
      "native/src/world.cpp::RuleKernel::Steam", "lifetime expiry converts Steam to Water",
@@ -868,6 +868,15 @@ inline constexpr std::array<SpecializedInteractionRule, 19> kSpecializedInteract
      InteractionTriggerKind::IntrinsicState, Material::Foam, RuleKernel::Foam,
      "native/src/world.cpp::RuleKernel::Foam", "bounded intrinsic lifetime/disappearance",
      interaction_revalidation_bit(InteractionRevalidationTag::SchedulerContact)},
+    // The one appended family that makes or takes Water: Hearthstone boils and thaws,
+    // Chill Stone condenses, Desalt Reed clears Brine. Each cell is accounted here.
+    {"int.kernel.expansion.water-phase.v1",
+     interaction_channel_bit(InteractionChannel::ThermalPhase) |
+         interaction_channel_bit(InteractionChannel::ChemicalConversionProducts),
+     InteractionTriggerKind::NeighbourhoodContext, Material::Hearthstone, RuleKernel::Expansion,
+     "native/src/world_expansion_kernels.inc", "stored heat, stored cold and reeds converting Water, Steam, Ice and Brine",
+     interaction_revalidation_bit(InteractionRevalidationTag::WaterContact) |
+         interaction_revalidation_bit(InteractionRevalidationTag::ThermalCadence)},
 }};
 
 struct InteractionCoverageEntry {
@@ -1316,7 +1325,7 @@ public:
 }
 
 static_assert(kPairInteractionRules.size() == 56U);
-static_assert(kSpecializedInteractionRules.size() == 19U);
+static_assert(kSpecializedInteractionRules.size() == 20U);
 static_assert(kInteractionLayerKinds.size() == 5U);
 static_assert(InteractionRules::layer_precedence(InteractionLayerKind::ChannelDefault) <
               InteractionRules::layer_precedence(InteractionLayerKind::FamilyDefault));

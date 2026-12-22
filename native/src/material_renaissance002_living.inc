@@ -47,6 +47,7 @@ case RuleKernel::LivingLaboratory: {
                 (other == Material::MemoryMesh && state_a(nx, ny) >= 2U) ||
                 (other == Material::Synaptech && state_a(nx, ny) != 0U) ||
                 (other == Material::PulseCell && state_b(nx, ny) >= 23U) ||
+                expansion::appended_signal(other, state_a(nx, ny)) ||
                 ((other == Material::Metal || other == Material::ConductiveGranules) &&
                     state_b(nx, ny) != 0U);
         }).has_value();

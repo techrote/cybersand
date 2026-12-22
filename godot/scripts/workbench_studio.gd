@@ -6,7 +6,7 @@ const PLANES := ["play","scripted","effects","background"]
 const DECORATIVE := ["Brush","Eraser","Line","Rectangle","Outline","Select","Paste","Flip H","Flip V","Rotate 90","Repeat Stamp"]
 const GROUPS := [
 	["Draw","Brush","Eraser","Line","Curve","Rectangle","Outline","Taper Line","Mirror Line"],
-	["Edit","Select","Fill","Copy","Paste","Undo","Redo","Flip H","Flip V","Rotate 90","Repeat Stamp"],
+	["Edit","Select","Fill","Copy","Paste","Undo","Redo","Flip H","Flip V","Rotate 90","Repeat Stamp","Tile"],
 	["Surface","Gradient","Texture","Pattern","Contour","Replace Material","Gallery Stamp","Creative…"],
 ]
 const SHORT := {"Replace Material":"Replace","Gallery Stamp":"Gallery","Repeat Stamp":"Repeat","Mirror Line":"Mirror","Taper Line":"Taper","Rectangle":"Rect","Rotate 90":"Rotate"}
@@ -36,6 +36,7 @@ const GLYPHS := {
 	"Flip V":"M3 2L12 6H3Z M3 14L12 10H3Z M2 8H14",
 	"Rotate 90":"M2 6V2L6 6H2 M3 5Q5 1 10 2Q15 3 14 9L12 12 M3 9H8V14H3Z",
 	"Repeat Stamp":"M2 2H6V6H2Z M10 2H14V6H10Z M2 10H6V14H2Z M10 10H14V14H10Z",
+	"Tile":"M1 1H15V15H1Z M1 8H15 M8 1V15",
 	"Gradient":"M2 3V13 M4 3V13 M6 3V13 M9 3V13 M13 3V13",
 	"Texture":"M3 3H4 M9 3H9.5 M13 5H13.5 M6 7H7 M3 11H3.5 M11 10H12 M8 13H8.5",
 	"Pattern":"M2 2L8 8 14 2 M2 8L8 14 14 8",

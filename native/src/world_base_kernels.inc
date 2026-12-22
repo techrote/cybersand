@@ -83,6 +83,12 @@
                 // sample keeps its old, slower lane for them.
                 if (is_combustible(cursor.visible(sample_x, sample_y)) || slow_interaction_due(10U))
                     changed = offer_fire(sample_x, sample_y, 240) || changed;
+                // An open flame dries doused timber faster than a neighbour that merely
+                // burns, so a second fire can win it back; a pour still holds the first.
+                for (int extra = 0; extra < 3 && material_definition(cursor.visible(sample_x, sample_y)).kernel ==
+                         RuleKernel::Combustible && state_b(sample_x, sample_y) == 0U &&
+                         material_lifecycle::damp_of(state_a(sample_x, sample_y)) != 0U; ++extra)
+                    changed = offer_fire(sample_x, sample_y, 240) || changed;
             }
 
             const auto step = material_lifecycle::fire_lifetime(state_a(x, y));
@@ -95,7 +101,7 @@
 
             // A flame lingers on what it can still act on instead of drifting off
             // before its next contact opportunity.
-            if (deterministic_random(x, y, 16U) % 3U != 0U &&
+            if (deterministic_random(x, y, 16U) % kFlameHold != 0U &&
                 find_neighbour([this](Material candidate, auto nx, auto ny) {
                     return kFeedsFlame[static_cast<std::uint8_t>(candidate)] &&
                            (!is_combustible(candidate) || state_b(nx, ny) == 0U);
@@ -151,7 +157,18 @@
                 }
             }
             if (step.state_b != 0U && step.state_b % material_lifecycle::kFuelSpreadSteps == 0U) {
-                const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 14U));
+                auto pick = static_cast<std::size_t>(deterministic_random(x, y, 14U));
+                // A line one cell wide has at most two neighbours that burn. Seven offers in
+                // eight would go to air and the fire would die on it, so it looks for them.
+                std::size_t fuels = 0, onward = pick;
+                for (std::size_t n = kMooreNeighbours.size(); n-- > 0U;) {
+                    const auto [nx, ny] = neighbour(pick + n);
+                    if (!is_combustible(cursor.visible(nx, ny))) continue;
+                    ++fuels;
+                    if (state_b(nx, ny) == 0U) onward = pick + n;
+                }
+                if (fuels <= 2U && (deterministic_random(x, y, 17U) & 1U) != 0U) pick = onward;
+                const auto [target_x, target_y] = neighbour(pick);
                 changed = offer_fire(target_x, target_y, 240) || changed;
             }
             return changed;

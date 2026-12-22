@@ -54,7 +54,7 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
 // surface capability. No appended species is granted rigid ownership here.
 [[nodiscard]] constexpr bool structural_supported(Material material) noexcept {
     switch (material) {
-    case Material::Wood: case Material::Wall: case Material::RedBrick:
+    case Material::Wood: case Material::CharredTimber: case Material::Wall: case Material::RedBrick:
     case Material::Concrete: case Material::GraniteBlock:
     case Material::IndustrialBrick: case Material::ReinforcedConcrete:
     case Material::SteelPlate: case Material::PaintedSteel:
@@ -63,6 +63,14 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
         return true;
     default: return false;
     }
+}
+// What a detached body may give back to the World: flame, smoke and the ash of its own wood.
+[[nodiscard]] constexpr bool shard_product(Material m) noexcept {
+    return m == Material::Fire || m == Material::Smoke || m == Material::Ash;
+}
+// Detached wood burns under the shared fuel law; doused wood stays as Charred Timber.
+[[nodiscard]] constexpr bool shard_fuel(Material m) noexcept {
+    return m == Material::Wood || m == Material::CharredTimber;
 }
 struct DescriptorView {
     const MaterialDefinition* definition{};
@@ -76,7 +84,7 @@ struct DescriptorView {
     return {&material_definition(m), liquid_row(id),
         material_capability_catalogue::hard_surface(byte),
         material_capability_catalogue::granular_support(byte), structural_supported(m),
-        m == Material::Sand, m == Material::Fire || m == Material::Smoke, m == Material::RedBrick};
+        m == Material::Sand, shard_product(m), m == Material::RedBrick};
 }
 
 // World authoring width, NOT shard storage capacity or state-law validation.
@@ -109,7 +117,7 @@ template<class Payload>
 [[nodiscard]] constexpr bool native_return_eligible(const Payload& p) noexcept {
     // Return has its own precommit authority; this is only a lossless tuple gate.
     return (structural_supported(p.material) || p.material == Material::Sand ||
-        p.material == Material::Fire || p.material == Material::Smoke) && p.state_a <= 255;
+        shard_product(p.material)) && p.state_a <= 255;
 }
 template<class Payload>
 [[nodiscard]] constexpr bool compact_atom_eligible(const Payload& p) noexcept {

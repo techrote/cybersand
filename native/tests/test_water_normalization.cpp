@@ -295,7 +295,7 @@ void retained_botanical_development() {
             "botanical developmental byte was omitted from native setup identity");
     changed = mixed; changed.cells.resize(1);
     for (const auto material : {Material::Oil,static_cast<Material>(166),
-                                static_cast<Material>(10),static_cast<Material>(198),
+                                static_cast<Material>(10),static_cast<Material>(235),
                                 static_cast<Material>(255)}) {
         changed.cells[0].material = material;
         refused(changed,RefusalCode::MalformedPolicy);

@@ -62,7 +62,7 @@ static func validate_profile(value: Variant, state: Dictionary) -> Dictionary:
 	var out := defaults(str(value.profile_id))
 	var seen := {}
 	for entry: Variant in value.materials:
-		if not entry is Dictionary or not _keys(entry,["material_id"],["density","viscosity"]) or not _integer(entry.material_id,0,197) or entry.size() == 1:
+		if not entry is Dictionary or not _keys(entry,["material_id"],["density","viscosity"]) or not _integer(entry.material_id,0,234) or entry.size() == 1:
 			return _fail("Each material entry needs an existing material_id and an admitted density or viscosity value.")
 		var id := int(entry.material_id)
 		if seen.has(id): return _fail("Duplicate material ID %d in profile." % id)

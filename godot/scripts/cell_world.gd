@@ -209,12 +209,50 @@ const SHELF_FUNGUS: int = 194
 const PUFFBALL_COLONY: int = 195
 const SPIRAL_CORAL: int = 196
 const LIVING_LATTICE: int = 197
+const SLOW_MATCH: int = 198
+const QUICK_MATCH: int = 199
+const SWELL_BOARD: int = 200
+const FIRE_CHAR: int = 201
+const PEAT_BLOCK: int = 202
+const SMOTHER_SAND: int = 203
+const HEARTHSTONE: int = 204
+const CHILL_STONE: int = 205
+const FUSIBLE_PLATE: int = 206
+const FUSIBLE_BEADS: int = 207
+const POWDER_SIEVE: int = 208
+const GAS_VENT: int = 209
+const GLAZED_LINING: int = 210
+const SODA_ASH: int = 211
+const SHATTER_PANEL: int = 212
+const CULLET: int = 213
+const RICH_LOAM: int = 214
+const SPENT_LOAM: int = 215
+const THIRST_MOSS: int = 216
+const EMBER_BLOOM: int = 217
+const RUST_LICHEN: int = 218
+const SILKLING: int = 219
+const SILK: int = 220
+const DESALT_REED: int = 221
+const DELAY_CELL: int = 222
+const PAIR_CELL: int = 223
+const MOIST_CELL: int = 224
+const THERMO_CELL: int = 225
+const LOAD_CELL: int = 226
+const GLOW_PLUG: int = 227
+const SHUTTER_CELL: int = 228
+const SHUTTER_SLAT: int = 229
+const AUGER_HEAD: int = 230
+const SIGNAL_LAMP: int = 231
+const CHARGE_BANK: int = 232
+const SWELL_CLAY: int = 233
+const SWOLLEN_CLAY: int = 234
+const FIRST_EXPANSION_MATERIAL: int = 198
 const FIRST_MEGAFLORA_MATERIAL: int = 167
 const FIRST_LABORATORY_MATERIAL: int = 161
 const FIRST_RENAISSANCE_MATERIAL: int = 132
 const LAST_BUILDING_MATERIAL: int = 131
 const FIRST_BUILDING_MATERIAL: int = 81
-const LAST_MATERIAL: int = 197
+const LAST_MATERIAL: int = 234
 # Display names for IDs FIRST_BUILDING_MATERIAL..LAST_BUILDING_MATERIAL.
 const RENAISSANCE_MATERIAL_NAMES: Array[String] = [
 	"fuel gas",
@@ -283,6 +321,43 @@ const RENAISSANCE_MATERIAL_NAMES: Array[String] = [
 	"puffball colony",
 	"spiral coral",
 	"living lattice",
+	"slow match",
+	"quick match",
+	"swell board",
+	"fire char",
+	"peat block",
+	"smother sand",
+	"hearthstone",
+	"chill stone",
+	"fusible plate",
+	"fusible beads",
+	"powder sieve",
+	"gas vent",
+	"glazed lining",
+	"soda ash",
+	"shatter panel",
+	"cullet",
+	"rich loam",
+	"spent loam",
+	"thirst moss",
+	"ember bloom",
+	"rust lichen",
+	"silkling",
+	"silk",
+	"desalt reed",
+	"delay cell",
+	"pair cell",
+	"moist cell",
+	"thermo cell",
+	"load cell",
+	"glow plug",
+	"shutter cell",
+	"shutter slat",
+	"auger head",
+	"signal lamp",
+	"charge bank",
+	"swell clay",
+	"swollen clay",
 ]
 const BUILDING_MATERIAL_NAMES: Array[String] = [
 	"pine planks",
@@ -2339,7 +2414,7 @@ func _is_hard_surface_material(material_id: int) -> bool:
 	if material_id >= LIMESTONE_BLOCK and material_id <= LAST_BUILDING_MATERIAL:
 		return true
 	match material_id:
-		WALL, CLONER, WOOD, ICE, METAL, CONCRETE, GLASS, CURED_RESIN, AEROGEL, NANO_SEED, BRANCHITE, SCAR_TISSUE, SYNAPTECH, PULSE_CELL, INHIBITOR_CELL, BRANCH_VINE, TIDE_KELP, SHORE_CREEPER, BLOOM_CLIMBER, LUMEN_CORAL, MYCELIUM, WICK_FIBRE, MEMORY_MESH, NUTRIENT_VEIN, BROAD_OAK, SPIRE_TREE, BLUE_CONIFER, DRYWOOD_TREE, MANGROVE_TREE, LATTICE_TREE, BRAMBLE_SHRUB, CLIMBING_VINE, TOWER_FUNGUS, FAN_CORAL, PRISM_FLORA, WEAVE_FLORA, GIANT_REDWOOD, BANYAN_TREE, WEEPING_WILLOW, UMBRELLA_ACACIA, BAMBOO_REED, SHELF_FUNGUS, SPIRAL_CORAL, LIVING_LATTICE:
+		WALL, CLONER, WOOD, ICE, METAL, CONCRETE, GLASS, CURED_RESIN, AEROGEL, NANO_SEED, BRANCHITE, SCAR_TISSUE, SYNAPTECH, PULSE_CELL, INHIBITOR_CELL, BRANCH_VINE, TIDE_KELP, SHORE_CREEPER, BLOOM_CLIMBER, LUMEN_CORAL, MYCELIUM, WICK_FIBRE, MEMORY_MESH, NUTRIENT_VEIN, BROAD_OAK, SPIRE_TREE, BLUE_CONIFER, DRYWOOD_TREE, MANGROVE_TREE, LATTICE_TREE, BRAMBLE_SHRUB, CLIMBING_VINE, TOWER_FUNGUS, FAN_CORAL, PRISM_FLORA, WEAVE_FLORA, GIANT_REDWOOD, BANYAN_TREE, WEEPING_WILLOW, UMBRELLA_ACACIA, BAMBOO_REED, SHELF_FUNGUS, SPIRAL_CORAL, LIVING_LATTICE, SLOW_MATCH, QUICK_MATCH, SWELL_BOARD, FIRE_CHAR, PEAT_BLOCK, HEARTHSTONE, CHILL_STONE, FUSIBLE_PLATE, POWDER_SIEVE, GAS_VENT, GLAZED_LINING, SHATTER_PANEL, RICH_LOAM, SPENT_LOAM, THIRST_MOSS, EMBER_BLOOM, RUST_LICHEN, SILK, DESALT_REED, DELAY_CELL, PAIR_CELL, MOIST_CELL, THERMO_CELL, LOAD_CELL, GLOW_PLUG, SHUTTER_CELL, SHUTTER_SLAT, AUGER_HEAD, SIGNAL_LAMP, CHARGE_BANK, SWOLLEN_CLAY:
 			return true
 		_:
 			return false

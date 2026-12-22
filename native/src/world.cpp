@@ -9,6 +9,7 @@
 
 #include "cybersand/material_rules.hpp"
 #include "cybersand/material_lifecycle.hpp"
+#include "cybersand/material_expansion.hpp"
 #include "cybersand/object_shard_mutation.hpp"
 #include "cybersand/interaction_rules.hpp"
 #include "cybersand/material_appearance.hpp"
@@ -115,6 +116,8 @@ constexpr auto kMaterialKernels = [] {
 // A Spark's charge in Metal, and how far a heat source keeps Molten Glass liquid
 // and how much later each deeper layer sets (REACTION-QUALITY-22).
 constexpr std::uint8_t kSparkCharge = 96;
+// A flame touching something it can still light leaves it on one tick in this many.
+constexpr unsigned kFlameHold = 12;
 constexpr std::uint8_t kMeltHeatReach = 22;
 constexpr std::uint16_t kMeltLayerLag = 10;
 
@@ -209,6 +212,8 @@ constexpr auto kFeedsFlame = [] {
         if (rule.first == cybersand::Material::Fire &&
             (is_hot(rule.second_product) || is_combustible(rule.second_product)))
             result[static_cast<std::size_t>(rule.second)] = true;
+    for (const auto cord : {Material::SlowMatch, Material::QuickMatch, Material::PeatBlock, Material::Silk, Material::ThirstMoss})
+        result[static_cast<std::size_t>(cord)] = true;
     return result;
 }();
 
@@ -324,6 +329,7 @@ struct World::Chunk {
     std::vector<ActivityBlock> activity_blocks;
     std::size_t non_empty_cell_count = 0;
     bool active = false;
+    bool may_have_finish = false;   // set once a look is painted here; never cleared
     bool changed_this_tick = false;
     // Derived lower bound of nonzero block deadlines (zero means none). A
     // stale earlier bound only adds work; it must never hide a required wake.
@@ -2268,6 +2274,7 @@ bool World::rule_is_active(Material material, std::uint16_t state_a_value,
         case RuleKernel::ArtisticMatter:
         case RuleKernel::LivingLaboratory:
         case RuleKernel::Megaflora:
+        case RuleKernel::Expansion:
             return true;
     }
     return false;
@@ -2328,8 +2335,12 @@ bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
         retire_inertial_cell(*chunk, target.index, effects);
         family_changed = family_changed || previous.vx != 0 || previous.vy != 0 || previous.ax != 0 || previous.ay != 0;
     }
+    // A look belongs to one placement. Rules that only change this material's state keep it;
+    // any new identity, product or authored edit starts again from the default look.
+    const auto finish = cell.finish_value();
+    const auto kept_finish = external || reaction_product || before != material ? std::uint8_t{0} : finish;
     if (!family_changed && cell.material_value() == material && cell.state_a_value() == state_a_value &&
-        cell.state_b_value() == state_b_value) {
+        cell.state_b_value() == state_b_value && kept_finish == finish) {
         return false;
     }
     if (tick_in_progress_ && before != material)
@@ -2345,6 +2356,10 @@ bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
     cell.set_state_a(state_a_value);
     cell.set_state_b(state_b_value);
     cell.set_epoch(update_epoch_);
+    if (finish != 0U) {
+        cell.set_finish(kept_finish);
+        if (kept_finish == 0U) finish_revision_.bump();
+    }
 
     if (effects != nullptr) {
         effects->record(target, delta);
@@ -2588,8 +2603,11 @@ void World::set_with_quantity_kind(std::int64_t x, std::int64_t y, Material mate
         family_changed = family_changed || previous.vx != 0 || previous.vy != 0 || previous.ax != 0 || previous.ay != 0;
     }
     if (previous_material == material && !family_changed) {
+        // Painting the plain material over a finished cell restores the default look.
+        (void)clear_finish(chunk, target);
         return;
     }
+    (void)clear_finish(chunk, target);
     const bool hard_surface_changed =
         MaterialRules::is_hard_surface(previous_material) !=
         MaterialRules::is_hard_surface(material);
@@ -3596,6 +3614,52 @@ void World::set_temperature(std::int64_t x, std::int64_t y, std::int16_t value) 
     dirty_discovery_cell(x, y, soliding::ProducerReason::DirectMutation);
 }
 
+bool World::clear_finish(Chunk& chunk, const Address& target) noexcept {
+    auto& cell = chunk.cells[target.index];
+    if (cell.finish_value() == 0U) return false;
+    cell.set_finish(0U);
+    finish_revision_.bump();
+    mark_cell_dirty(chunk, target.local_x, target.local_y);
+    return true;
+}
+
+std::uint8_t World::stored_finish(std::int64_t x, std::int64_t y) const noexcept {
+    const auto target = address(x, y);
+    const auto* chunk = find_chunk(target.chunk);
+    return chunk == nullptr ? std::uint8_t{0} : chunk->cells[target.index].finish_value();
+}
+
+bool World::set_finish(std::int64_t x, std::int64_t y, std::uint8_t finish) {
+    require_healthy();
+    const auto target = address(x, y);
+    auto* chunk = find_chunk(target.chunk);
+    if (chunk == nullptr) return false;
+    if (finish == 0U) { (void)clear_finish(*chunk, target); return true; }
+    auto& cell = chunk->cells[target.index];
+    if (!material_finish::fits(cell.material_value(), finish)) return false;
+    if (cell.finish_value() == finish) return true;
+    cell.set_finish(finish);
+    chunk->may_have_finish = true;
+    finish_revision_.bump();
+    mark_cell_dirty(*chunk, target.local_x, target.local_y);
+    return true;
+}
+
+void World::copy_finishes(RectI64 region, std::span<std::uint8_t> out) const {
+    const auto layout = validate_copy_layout(region, 1U, static_cast<std::size_t>(region.width), out.size());
+    (void)layout;
+    std::fill(out.begin(), out.end(), std::uint8_t{0});
+    for (const auto& [coord, chunk] : chunks_) {
+        if (!chunk->may_have_finish) continue;
+        const auto cx = coord.x * config_.chunk_size, cy = coord.y * config_.chunk_size;
+        const auto x0 = std::max(cx, region.x), x1 = std::min(cx + config_.chunk_size, region.x + region.width);
+        const auto y0 = std::max(cy, region.y), y1 = std::min(cy + config_.chunk_size, region.y + region.height);
+        for (auto y = y0; y < y1; ++y) for (auto x = x0; x < x1; ++x)
+            out[static_cast<std::size_t>((y - region.y) * region.width + (x - region.x))] =
+                chunk->cells[static_cast<std::size_t>((y - cy) * config_.chunk_size + (x - cx))].finish_value();
+    }
+}
+
 void World::paint_disc(std::int64_t centre_x, std::int64_t centre_y, std::int32_t radius, Material material) {
     require_healthy();
     if (radius < 0) {
@@ -4457,6 +4521,7 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
 #include "material_renaissance002_artistic.inc"
 #include "material_renaissance002_living.inc"
 #include "world_megaflora.inc"
+#include "world_expansion_kernels.inc"
 #include "world_base_kernels.inc"
     }
     return false;

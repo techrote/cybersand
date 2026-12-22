@@ -517,6 +517,11 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		if material_id == 150: _material.add_separator("Living flora")
 		if material_id == 157: _material.add_separator("Living critters")
 		if material_id == 161: _material.add_separator("Experimental laboratory")
+		if material_id == 167: _material.add_separator("Large plants")
+		if material_id == 198: _material.add_separator("Fuses, heat, seals and sieves")
+		if material_id == 214: _material.add_separator("Soil, moss, lichen and silk")
+		if material_id == 222: _material.add_separator("Logic, senses and actuators")
+		if material_id == 233: _material.add_separator("Swelling clay")
 		_material.add_item("%s · %d" % [host.material_name(material_id).capitalize(),material_id],material_id)
 		var play_help: String = MaterialHelp.for_material(material_id)
 		if not play_help.is_empty(): _material.set_item_tooltip(_material.item_count-1,play_help)
@@ -2422,7 +2427,12 @@ func save_setup() -> bool:
 	if layered:
 		if not strata.save_named(_name.text): return false
 	else:
-		var start := authored_start()
+		var start := authored_start().duplicate()
+		var dressed := false
+		if not _material_baseline.is_empty():
+			for i: int in range(1,_material_baseline.cells.size(),2):
+				if _material_baseline.cells[i] != 0: dressed = true; break
+		Setup.stamp_looks(start,dressed)
 		var error := MaterialBaseline.write_named(_name.text,start,_material_baseline) if not _material_baseline.is_empty() else (
 			GeneratedMaps.write_named(_name.text,start,_generated_active)
 			if not _generated_active.is_empty() else Setup.write_named(_name.text,start))
@@ -2719,7 +2729,8 @@ func paint(pos: Vector2i, material: int) -> bool:
 		var deferred: int = art_batches.executor.defer_manual(pos,material)
 		if deferred != 0: return deferred > 0
 	if busy() or applied.is_empty(): return false
-	if material not in Setup.MATERIALS or not Rect2i(Vector2i.ZERO,Setup.extent_of(applied)).has_point(pos): return false
+	if not CyberMaterialFinish.valid_value(material) \
+			or (CyberMaterialFinish.material_of(material) not in Setup.MATERIALS and not Setup._stamp_material(material)) or not Rect2i(Vector2i.ZERO,Setup.extent_of(applied)).has_point(pos): return false
 	var stamp := [pos.x,pos.y,int(applied.brush),material]
 	var new_stamp: bool = applied.edits.is_empty() or applied.edits.back() != stamp
 	var has_baseline := not _generated_active.is_empty() or not _material_baseline.is_empty()

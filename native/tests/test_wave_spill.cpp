@@ -4,6 +4,7 @@
 #include "cybersand/world.hpp"
 #include "cybersand/prepared_world.hpp"
 
+#include <cstdlib>
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -136,10 +137,24 @@ void spill_is_off_by_default_and_admission_is_typed() {
 // Frozen predecessor pins remain below. Rebind only their 32-byte catalogue
 // policy field, verified independently from archived per-byte streams. See
 // docs/operations/wave-hybrid-phase4-admission.md for offsets and derivation.
+// MATERIAL-EXPANSION-23 rebinds once more: 37 appended descriptors and one more (empty here)
+// ledger row. With both taken out of the same source every pin above still holds; the
+// check is described in docs/operations/full-material-pass.md. Regenerate the table with
+// tools/material_catalogue/rebind_successor.py after any catalogue edit.
+#include "expansion_successor.inc"
+std::uint64_t catalogue_physical_002(std::uint64_t predecessor);
 std::uint64_t catalogue_physical(const World& world, std::uint64_t predecessor) {
-    const auto& policy = world.config().liquid_solver_policy;
-    require(policy.policy_hash_hex() == "a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8",
+    const auto before = catalogue_physical_002(predecessor);
+    if (std::getenv("CYBERSAND_PRINT_SUCCESSOR")) {
+        std::printf("SUCCESSOR wave 0x%016llxULL 0x%016llxULL\n", static_cast<unsigned long long>(before), static_cast<unsigned long long>(world.physical_state_hash()));
+        return world.physical_state_hash();
+    }
+    require(world.config().liquid_solver_policy.policy_hash_hex() == expansion_successor::kPolicyHash,
             "Wave spill current liquid policy changed");
+    for (const auto& row : expansion_successor::kWavePhysical) if (row[0] == before) return row[1];
+    throw std::runtime_error("unregistered Wave spill successor identity");
+}
+std::uint64_t catalogue_physical_002(std::uint64_t predecessor) {
     switch (predecessor) {
         case 0x52e829f3cb1be141ULL: return 0xda3e0ecfe8efbf99ULL;
         case 0x53e78f8bcb64f901ULL: return 0xdb3d7467e938d759ULL;

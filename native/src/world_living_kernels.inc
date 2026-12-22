@@ -128,7 +128,7 @@ case RuleKernel::LivingPlant: {
         case Material::Mycelium:
             resource_ready = find_neighbour([&](Material candidate, auto, auto) {
                 return is_timber(candidate) || candidate == Material::Sand ||
-                       candidate == Material::PackedEarth || candidate == Material::NanoWaste ||
+                       candidate == Material::PackedEarth || candidate == Material::RichLoam || candidate == Material::NanoWaste ||
                        candidate == Material::Ash || candidate == Material::Mycelium;
             }).has_value();
             fruit_body = phase % 7U == 5U && budget >= 10U;
@@ -202,6 +202,7 @@ case RuleKernel::LivingSpore: {
     }
     const auto support = cursor.visible(x, y + 1);
     const bool fertile = support == Material::Sand || support == Material::PackedEarth ||
+                         support == Material::RichLoam ||
                          support == Material::Ash || support == Material::NanoFeed ||
                          support == Material::Mycelium || is_timber(support);
     if (fertile && contact_chemistry_due) {

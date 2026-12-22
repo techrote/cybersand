@@ -2661,6 +2661,7 @@ func _ready() -> void:
 	configure_material_textures(world_shader)
 	world_shader.set_shader_parameter("material_lut", material_appearance_lut)
 	world_shader.set_shader_parameter("material_program_lut", material_appearance_program)
+	world_shader.set_shader_parameter("finish_lut", ImageTexture.create_from_image(CyberMaterialFinish.create_image()))
 	world_shader.set_shader_parameter(
 		"material_lut_size",
 		Vector2(
@@ -4771,6 +4772,20 @@ func _accept_workbench_publication(snapshot: CyberSimulationSnapshot, outcome: D
 	return false
 
 
+var _finish_serial: int = 0
+func _apply_finishes(snapshot: CyberSimulationSnapshot) -> void:
+	if world_shader == null or snapshot.finish_serial == _finish_serial: return
+	var size: Vector2i = world_extent
+	var plane: PackedByteArray = snapshot.finish_plane
+	var usable: bool = not plane.is_empty()
+	if usable and plane.size() != size.x*size.y: return # another canvas size; take it once installed
+	_finish_serial = snapshot.finish_serial
+	# A new texture each time: caches compare texture identity, never its bytes.
+	if usable: world_shader.set_shader_parameter("finish_texture",
+		ImageTexture.create_from_image(Image.create_from_data(size.x,size.y,false,Image.FORMAT_R8,plane)))
+	world_shader.set_shader_parameter("finish_enabled",usable)
+
+
 func _consume_worker_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 	if snapshot == null or _consuming_worker_snapshot:
 		return
@@ -4793,6 +4808,7 @@ func _consume_worker_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 		return
 	_consuming_worker_snapshot = true
 	latest_snapshot = snapshot
+	_apply_finishes(snapshot)
 	_cadence_received_usec = Time.get_ticks_usec()
 	if workbench_pose_trace.active:
 		workbench_pose_trace.observe_event({"event":"main_receipt","time_usec":_cadence_received_usec,

@@ -27,6 +27,9 @@ var last_native_tick_body_publication: int = -1
 var last_native_tick_lateness_usec: int = 0
 # Revision represented by the retained material render publication.
 var world_revision: int = -1
+# Authored looks, one byte a cell. The plane is replaced, never edited, when the serial moves.
+var finish_serial: int = 0
+var finish_plane: PackedByteArray = PackedByteArray()
 # Current authoritative cellular revision at this worker publication. Equality
 # with world_revision proves the retained material bytes are still current.
 var simulation_world_revision: int = -1

@@ -803,11 +803,11 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 198,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 199,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 200,
@@ -815,23 +815,23 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 201,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 202,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 203,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 204,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 205,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 206,
@@ -839,15 +839,15 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 207,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 208,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 209,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 210,
@@ -859,7 +859,7 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 212,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 213,
@@ -867,7 +867,7 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 214,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 215,
@@ -875,19 +875,19 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 216,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 217,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 218,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 219,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 220,
@@ -895,35 +895,35 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 221,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 222,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 223,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 224,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 225,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 226,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 227,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 228,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 229,
@@ -931,15 +931,15 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 230,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 231,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 232,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 233,
@@ -947,7 +947,7 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 234,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 235,
@@ -2818,337 +2818,337 @@ const NATIVE_FACTS: Dictionary = {
       "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 198,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 199,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 200,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 201,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 202,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
-      "granular_support": false,
+      "granular_support": true,
       "hard_surface": false,
       "id": 203,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 204,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 205,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 206,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
-      "granular_support": false,
+      "granular_support": true,
       "hard_surface": false,
       "id": 207,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 208,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 209,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 210,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
-      "granular_support": false,
+      "granular_support": true,
       "hard_surface": false,
       "id": 211,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 212,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
-      "granular_support": false,
+      "granular_support": true,
       "hard_surface": false,
       "id": 213,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 214,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 215,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 216,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 217,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 218,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
       "hard_surface": false,
       "id": 219,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 220,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 221,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 222,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 223,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 224,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 225,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 226,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 227,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 228,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 229,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 230,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 231,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 232,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
-      "granular_support": false,
+      "granular_support": true,
       "hard_surface": false,
       "id": 233,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 234,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
       "current_rule": false,
@@ -3348,7 +3348,7 @@ const NATIVE_FACTS: Dictionary = {
         "target": 4
       }
     ],
-    "allocated_slots": 198,
+    "allocated_slots": 235,
     "reserved_ids": [
       10
     ]
@@ -4889,6 +4889,20 @@ const NATIVE_FACTS: Dictionary = {
         "revalidation_tags": 4,
         "supersedes": "",
         "trigger": 2,
+        "tuning_pass_id": "int.pass.current-oracle",
+        "version": 1
+      },
+      {
+        "authority_path": "native/src/world_expansion_kernels.inc",
+        "channels": 5,
+        "id": "int.kernel.expansion.water-phase.v1",
+        "kernel": 34,
+        "legacy_slot": 19,
+        "material": 204,
+        "represented_semantics": "stored heat, stored cold and reeds converting Water, Steam, Ice and Brine",
+        "revalidation_tags": 9,
+        "supersedes": "",
+        "trigger": 1,
         "tuning_pass_id": "int.pass.current-oracle",
         "version": 1
       }
@@ -9459,6 +9473,857 @@ const NATIVE_FACTS: Dictionary = {
         114,
         235,
         209,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 500,
+      "density_motion": 0,
+      "id": 198,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "slow-match",
+      "rgba": [
+        196,
+        170,
+        120,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 400,
+      "density_motion": 0,
+      "id": 199,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "quick-match",
+      "rgba": [
+        214,
+        92,
+        70,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 700,
+      "density_motion": 0,
+      "id": 200,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "swell-board",
+      "rgba": [
+        206,
+        202,
+        214,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 300,
+      "density_motion": 0,
+      "id": 201,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "fire-char",
+      "rgba": [
+        58,
+        56,
+        66,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 800,
+      "density_motion": 0,
+      "id": 202,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "peat-block",
+      "rgba": [
+        84,
+        58,
+        44,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": true,
+      "current_rule_available": true,
+      "density": 1650,
+      "density_motion": 1,
+      "id": 203,
+      "initial_state_a": 8,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": true,
+      "name": "smother-sand",
+      "rgba": [
+        120,
+        160,
+        196,
+        255
+      ],
+      "state": 2,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2900,
+      "density_motion": 0,
+      "id": 204,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "hearthstone",
+      "rgba": [
+        112,
+        84,
+        88,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2700,
+      "density_motion": 0,
+      "id": 205,
+      "initial_state_a": 160,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "chill-stone",
+      "rgba": [
+        92,
+        120,
+        148,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 8200,
+      "density_motion": 0,
+      "id": 206,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "fusible-plate",
+      "rgba": [
+        172,
+        178,
+        160,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": true,
+      "current_rule_available": true,
+      "density": 8100,
+      "density_motion": 1,
+      "id": 207,
+      "initial_state_a": 90,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": true,
+      "name": "fusible-beads",
+      "rgba": [
+        214,
+        196,
+        160,
+        255
+      ],
+      "state": 2,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 3000,
+      "density_motion": 0,
+      "id": 208,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "powder-sieve",
+      "rgba": [
+        150,
+        136,
+        100,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1400,
+      "density_motion": 0,
+      "id": 209,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "gas-vent",
+      "rgba": [
+        120,
+        150,
+        142,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2500,
+      "density_motion": 0,
+      "id": 210,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 0,
+      "lateral_flow": 0,
+      "maximum_write_radius": 0,
+      "movable": false,
+      "name": "glazed-lining",
+      "rgba": [
+        64,
+        128,
+        116,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": true,
+      "current_rule_available": true,
+      "density": 1500,
+      "density_motion": 1,
+      "id": 211,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": true,
+      "name": "soda-ash",
+      "rgba": [
+        232,
+        236,
+        240,
+        255
+      ],
+      "state": 2,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2450,
+      "density_motion": 0,
+      "id": 212,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "shatter-panel",
+      "rgba": [
+        150,
+        206,
+        190,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": true,
+      "current_rule_available": true,
+      "density": 2300,
+      "density_motion": 1,
+      "id": 213,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": true,
+      "name": "cullet",
+      "rgba": [
+        170,
+        222,
+        208,
+        255
+      ],
+      "state": 2,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1300,
+      "density_motion": 0,
+      "id": 214,
+      "initial_state_a": 240,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "rich-loam",
+      "rgba": [
+        72,
+        50,
+        40,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1200,
+      "density_motion": 0,
+      "id": 215,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "spent-loam",
+      "rgba": [
+        160,
+        138,
+        112,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 420,
+      "density_motion": 0,
+      "id": 216,
+      "initial_state_a": 28,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "thirst-moss",
+      "rgba": [
+        150,
+        160,
+        84,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 620,
+      "density_motion": 0,
+      "id": 217,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "ember-bloom",
+      "rgba": [
+        150,
+        60,
+        62,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 560,
+      "density_motion": 0,
+      "id": 218,
+      "initial_state_a": 64,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "rust-lichen",
+      "rgba": [
+        126,
+        188,
+        176,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 640,
+      "density_motion": 0,
+      "id": 219,
+      "initial_state_a": 96,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": true,
+      "name": "silkling",
+      "rgba": [
+        232,
+        214,
+        150,
+        255
+      ],
+      "state": 5,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 90,
+      "density_motion": 0,
+      "id": 220,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "silk",
+      "rgba": [
+        226,
+        230,
+        238,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 600,
+      "density_motion": 0,
+      "id": 221,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "desalt-reed",
+      "rgba": [
+        96,
+        176,
+        128,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2400,
+      "density_motion": 0,
+      "id": 222,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "delay-cell",
+      "rgba": [
+        112,
+        96,
+        160,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2400,
+      "density_motion": 0,
+      "id": 223,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "pair-cell",
+      "rgba": [
+        96,
+        110,
+        178,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2400,
+      "density_motion": 0,
+      "id": 224,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "moist-cell",
+      "rgba": [
+        70,
+        122,
+        160,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2400,
+      "density_motion": 0,
+      "id": 225,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "thermo-cell",
+      "rgba": [
+        168,
+        92,
+        82,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2400,
+      "density_motion": 0,
+      "id": 226,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "load-cell",
+      "rgba": [
+        158,
+        142,
+        88,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 3400,
+      "density_motion": 0,
+      "id": 227,
+      "initial_state_a": 12,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "glow-plug",
+      "rgba": [
+        186,
+        130,
+        84,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 5200,
+      "density_motion": 0,
+      "id": 228,
+      "initial_state_a": 0,
+      "initial_state_b": 1,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "shutter-cell",
+      "rgba": [
+        96,
+        116,
+        128,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 5200,
+      "density_motion": 0,
+      "id": 229,
+      "initial_state_a": 0,
+      "initial_state_b": 48,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "shutter-slat",
+      "rgba": [
+        146,
+        162,
+        170,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 6400,
+      "density_motion": 0,
+      "id": 230,
+      "initial_state_a": 24,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "auger-head",
+      "rgba": [
+        190,
+        154,
+        82,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2500,
+      "density_motion": 0,
+      "id": 231,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "signal-lamp",
+      "rgba": [
+        92,
+        96,
+        104,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 5600,
+      "density_motion": 0,
+      "id": 232,
+      "initial_state_a": 192,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "charge-bank",
+      "rgba": [
+        98,
+        86,
+        122,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": true,
+      "current_rule_available": true,
+      "density": 1900,
+      "density_motion": 1,
+      "id": 233,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": true,
+      "name": "swell-clay",
+      "rgba": [
+        176,
+        150,
+        128,
+        255
+      ],
+      "state": 2,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1700,
+      "density_motion": 0,
+      "id": 234,
+      "initial_state_a": 0,
+      "initial_state_b": 255,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "swollen-clay",
+      "rgba": [
+        128,
+        104,
+        92,
         255
       ],
       "state": 1,

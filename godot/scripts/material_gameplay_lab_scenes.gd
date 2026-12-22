@@ -47,7 +47,7 @@ static func intervention_cells(id: String,index: int,extent: Vector2i) -> Dictio
 		for value: Variant in row:
 			if not value is int: return {"ok":false,"error":"Intervention coordinates and materials must be integers."}
 		var region := Rect2i(row[0],row[1],row[2],row[3])
-		if not region.has_area() or not Rect2i(Vector2i.ZERO,extent).encloses(region) or row[4] < 0 or row[4] > 197 or row[4] == 10:
+		if not region.has_area() or not Rect2i(Vector2i.ZERO,extent).encloses(region) or row[4] < 0 or row[4] > 234 or row[4] == 10:
 			return {"ok":false,"error":"Intervention is outside this native canvas or material catalogue."}
 		total += region.get_area()
 		if total > MAX_INTERVENTION_CELLS:

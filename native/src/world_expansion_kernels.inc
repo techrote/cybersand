@@ -1,0 +1,698 @@
+// MATERIAL-EXPANSION-23. Included inside World::update_rule_kernel's switch.
+// One bounded native family: every read and write stays in the source Moore
+// neighbourhood, all budgets live in the two existing state fields, and nothing here
+// allocates. A cell with nothing to do returns without keeping itself awake; a real
+// neighbour write wakes it. These are game mechanics, not models of real substances.
+case RuleKernel::Expansion: {
+    const auto wait = [&]() { keep_cell_active(x, y, effects); return false; };
+    const auto put = [&](std::int64_t wx, std::int64_t wy, Material product, unsigned a = 0U, unsigned b = 0U) {
+        return write_kernel_cell(wx, wy, product, static_cast<std::uint16_t>(a), static_cast<std::uint8_t>(b), effects);
+    };
+    const auto fresh = [&](std::int64_t wx, std::int64_t wy, Material product) {
+        const auto& d = MaterialRules::descriptor(product);
+        return put(wx, wy, product, product == Material::Water
+            ? config_.water_experiment_policy.maximum() : d.initial_state_a, d.initial_state_b);
+    };
+    const auto touching = [&](Material wanted) {
+        return find_neighbour([wanted](Material m, auto, auto) { return m == wanted; });
+    };
+    const auto wet_neighbour = [&]() {
+        return find_neighbour([](Material m, auto, auto) { return m == Material::Water || m == Material::Brine; });
+    };
+    // Open heat, or a Hearthstone holding enough of it.
+    const auto heat_neighbour = [&]() {
+        return find_neighbour([&](Material m, auto nx, auto ny) {
+            return is_hot(m) || (m == Material::Hearthstone && state_a(nx, ny) >= expansion::kHearthActs);
+        });
+    };
+    const auto signal_at = [&](Material m, std::int64_t nx, std::int64_t ny) {
+        return expansion::signals(m, state_a(nx, ny), state_b(nx, ny));
+    };
+    const auto signalled = [&]() {
+        return find_neighbour([&](Material m, auto nx, auto ny) { return signal_at(m, nx, ny); }).has_value();
+    };
+    const bool held = expansion::obeys_inhibitor(material) && touching(Material::InhibitorCell).has_value();
+    const auto a = state_a(x, y);
+    const auto b = state_b(x, y);
+
+    switch (material) {
+    // ---- ordinary: fuses, fire stops, heat, phase, permeability
+    case Material::SlowMatch: {
+        // A clock you can draw: 15 burn steps (30 ticks) to the next cell, in any
+        // direction, with no loose flame until the cord meets something that burns.
+        if (b == 0U) {
+            const auto lit = find_neighbour([&](Material m, auto nx, auto ny) {
+                return is_hot(m) || (m == Material::SlowMatch && state_b(nx, ny) != 0U && state_b(nx, ny) <= 15U);
+            });
+            if (!lit || wet_neighbour()) return false;
+            if (!lifecycle_due) return wait();
+            return put(x, y, material, 0U, 30U);
+        }
+        if (!lifecycle_due) return wait();
+        if (wet_neighbour()) return put(x, y, material);
+        if (b > 1U) return put(x, y, material, 0U, b - 1U);
+        const auto load = find_neighbour([&](Material m, auto, auto) {
+            return m != Material::SlowMatch && (kFeedsFlame[static_cast<std::uint8_t>(m)] || expansion::flashes(m));
+        });
+        return load ? put(x, y, Material::Fire, 64U) : put(x, y, Material::Empty);
+    }
+    case Material::QuickMatch: {
+        if (b == 0U) {
+            const auto lit = find_neighbour([&](Material m, auto nx, auto ny) {
+                return is_hot(m) || (m == Material::QuickMatch && state_b(nx, ny) != 0U);
+            });
+            if (!lit || wet_neighbour()) return false;
+            return put(x, y, material, 0U, 6U);
+        }
+        if (b > 1U) return put(x, y, material, 0U, b - 1U);
+        return put(x, y, Material::Fire, 40U);
+    }
+    case Material::SwellBoard: {
+        const auto flame = find_neighbour([](Material m, auto, auto) {
+            return m == Material::Fire || m == Material::Lava || m == Material::MoltenGlass;
+        });
+        if (!flame) return false;
+        if (!contact_chemistry_due) return wait();
+        return put(x, y, Material::FireChar, 7U);
+    }
+    case Material::FireChar: {
+        if (a == 0U) {
+            // Spent char softens in Water, so a stopped opening can be washed clear.
+            if (!wet_neighbour()) return false;
+            if (!contact_chemistry_due || deterministic_random(x, y, 901U) >= 12U) return wait();
+            // Most of it goes; a full crust of Ash would seal what is behind.
+            return put(x, y, deterministic_random(x, y, 913U) < 48U ? Material::Ash : Material::Empty);
+        }
+        if (!contact_chemistry_due) return wait();
+        const auto start = deterministic_random(x, y, 900U);
+        for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
+            const auto [nx, ny] = neighbour(start + step);
+            const auto m = cursor.visible(nx, ny);
+            if (m != Material::Empty && m != Material::Fire && m != Material::Smoke) continue;
+            // parent + child = a - 1: one board cell makes at most seven more.
+            const auto child = static_cast<unsigned>(a - 1U) / 2U;
+            if (!put(nx, ny, material, child)) continue;
+            (void)put(x, y, material, a - 1U - child);
+            return true;
+        }
+        return false;
+    }
+    case Material::PeatBlock: {
+        if (b == 0U) {
+            if (!heat_neighbour() || wet_neighbour()) return false;
+            if (!contact_chemistry_due || deterministic_random(x, y, 902U) >= 64U) return wait();
+            return put(x, y, material, 0U, 255U);
+        }
+        if (!slow_lifecycle_due) return wait();
+        if (wet_neighbour()) return put(x, y, material);
+        if (b == 1U) return put(x, y, Material::Ash);
+        bool changed = put(x, y, material, 0U, b - 1U);
+        const auto [nx, ny] = neighbour(deterministic_random(x, y, 903U));
+        const auto m = cursor.visible(nx, ny);
+        if (m == Material::PeatBlock) {
+            if ((b & 1U) == 0U && state_b(nx, ny) == 0U) changed = put(nx, ny, m, 0U, 255U) || changed;
+        } else if (m == Material::Empty) {
+            if ((b & 7U) == 0U) changed = put(nx, ny, Material::Fire, 32U) || changed;
+        } else if ((b & 3U) == 0U) changed = offer_fire(nx, ny, 48U) || changed;
+        return changed;
+    }
+    case Material::SmotherSand: {
+        const auto burning = find_neighbour([&](Material m, auto nx, auto ny) {
+            return m == Material::Fire || (is_combustible(m) && state_b(nx, ny) != 0U) ||
+                   ((m == Material::PeatBlock || m == Material::SlowMatch) && state_b(nx, ny) != 0U);
+        });
+        if (burning) {
+            if (!lifecycle_due) keep_cell_active(x, y, effects);
+            else {
+                const auto [nx, ny] = *burning;
+                const auto m = cursor.visible(nx, ny);
+                if (m == Material::Fire) (void)fresh(nx, ny, Material::Smoke);
+                else (void)put(nx, ny, m, material_definition(m).kernel == RuleKernel::Combustible
+                    ? material_lifecycle::with_damp(state_a(nx, ny), material_lifecycle::kDouse) : state_a(nx, ny));
+                // Eight uses a grain; a spent grain is plain Sand.
+                return a <= 1U ? put(x, y, Material::Sand) : put(x, y, material, a - 1U);
+            }
+        }
+        return fall_as_powder();
+    }
+    case Material::Hearthstone: {
+        const auto source = find_neighbour([](Material m, auto, auto) {
+            return m == Material::Fire || m == Material::Lava || m == Material::MoltenGlass;
+        });
+        if (a == 0U && !source) return false;
+        if (!lifecycle_due) return wait();
+        unsigned heat = a;
+        bool changed = false;
+        if (source && heat < 240U) heat = std::min(240U, heat + 8U);
+        const auto start = deterministic_random(x, y, 904U);
+        // Heat spreads through the block faster than it does work at one face.
+        for (std::size_t step = 1; step <= 3U; ++step) {
+            const auto [hx, hy] = neighbour(start + step * 3U);
+            if (cursor.visible(hx, hy) != material) continue;
+            const auto other = state_a(hx, hy);
+            if (heat <= other + 2U) continue;
+            const auto give = (heat - other + 1U) / 3U;
+            if (put(hx, hy, material, other + give)) { heat -= give; changed = true; }
+        }
+        const auto [nx, ny] = neighbour(start);
+        const auto m = cursor.visible(nx, ny);
+        if (m != material && heat >= expansion::kHearthActs) {
+            unsigned cost = 0U;
+            if (m == Material::Water) cost = fresh(nx, ny, Material::Steam) ? 6U : 0U;
+            else if (m == Material::Ice || m == Material::PackedSnow) cost = fresh(nx, ny, Material::Water) ? 6U : 0U;
+            else if (m == Material::FuelGas || m == Material::FlammableVapour) cost = put(nx, ny, Material::Fire, 48U) ? 6U : 0U;
+            else cost = offer_fire(nx, ny, 64U, true) ? 6U : 0U;
+            heat -= cost;
+            changed = changed || cost != 0U;
+        }
+        // Heat is lost only from an open face: a buried store keeps it.
+        if (!source && heat != 0U && deterministic_random(x, y, 905U) < 40U && touching(Material::Empty)) --heat;
+        if (heat != a) changed = put(x, y, material, heat) || changed;
+        else keep_cell_active(x, y, effects);
+        return changed;
+    }
+    case Material::ChillStone: {
+        const auto target = find_neighbour([&](Material m, auto nx, auto ny) {
+            if (a == 0U) return false;
+            return m == Material::Fire || m == Material::Steam ||
+                (is_combustible(m) && state_b(nx, ny) != 0U) ||
+                (m == Material::MoltenGlass && a >= 4U) || (m == Material::Lava && a >= 8U) ||
+                (m == Material::Hearthstone && state_a(nx, ny) != 0U);
+        });
+        const auto cold = a < 160U ? find_neighbour([](Material m, auto, auto) {
+            return m == Material::Ice || m == Material::PackedSnow || m == Material::Slush; }) : std::nullopt;
+        if (!target && !cold) return false;
+        if (!contact_chemistry_due) return wait();
+        unsigned store = a;
+        bool changed = false;
+        if (target) {
+            const auto [nx, ny] = *target;
+            const auto m = cursor.visible(nx, ny);
+            if (m == Material::Fire) { changed = fresh(nx, ny, Material::Smoke); store -= 1U; }
+            else if (m == Material::Steam) { changed = fresh(nx, ny, Material::Water); store -= 1U; }
+            else if (m == Material::MoltenGlass) { changed = fresh(nx, ny, Material::Glass); store -= 4U; }
+            else if (m == Material::Lava) { changed = fresh(nx, ny, Material::Stone); store -= 8U; }
+            else if (m == Material::Hearthstone) {
+                const auto take = std::min<unsigned>({store * 2U, state_a(nx, ny), 16U});
+                changed = put(nx, ny, m, state_a(nx, ny) - take); store -= (take + 1U) / 2U;
+            } else { changed = put(nx, ny, m, material_definition(m).kernel == RuleKernel::Combustible
+                    ? material_lifecycle::with_damp(state_a(nx, ny), material_lifecycle::kDouse) : state_a(nx, ny)); store -= 2U; }
+        } else {
+            // One cold cell refills 32 units and is left as Water.
+            changed = fresh(cold->first, cold->second, Material::Water);
+            store = std::min(160U, store + 32U);
+        }
+        return put(x, y, material, store) || changed;
+    }
+    case Material::FusiblePlate: {
+        const auto heat = find_neighbour([&](Material m, auto nx, auto ny) {
+            return m == Material::Fire || m == Material::Lava || m == Material::MoltenGlass ||
+                (m == Material::Hearthstone && state_a(nx, ny) >= expansion::kHearthActs) ||
+                (m == Material::FusibleBeads && state_a(nx, ny) >= 84U);
+        });
+        if (!heat) return false;
+        if (!contact_chemistry_due || deterministic_random(x, y, 906U) >= 96U) return wait();
+        return put(x, y, Material::FusibleBeads, 90U);
+    }
+    case Material::FusibleBeads: {
+        bool changed = false;
+        if (thermal_change_due || temporal_lane_due(32U, 914U)) {
+            const auto heat = find_neighbour([&](Material m, auto nx, auto ny) {
+                return m == Material::Fire || m == Material::Lava || m == Material::MoltenGlass ||
+                    (m == Material::Hearthstone && state_a(nx, ny) >= expansion::kHearthActs);
+            });
+            // Cooling is written seldom: a grain rewritten every few ticks would not bear a walker.
+            const auto temper = heat ? 90U : temporal_lane_due(32U, 914U) ? (a > 8U ? a - 8U : 0U) : static_cast<unsigned>(a);
+            // Beads set only where they have come to rest.
+            if (temper == 0U && cursor.visible(x, y + 1) != Material::Empty)
+                return put(x, y, Material::FusiblePlate);
+            if (temper != a) changed = put(x, y, material, temper);
+        }
+        if (!changed) keep_cell_active(x, y, effects);
+        return fall_as_powder() || changed;
+    }
+    case Material::PowderSieve: {
+        // Grain falls through one cell at a time; liquid and gas stay on their side.
+        // Only grains carrying no state of their own are taken, so nothing is lost.
+        if (b != 0U) {
+            if (!lifecycle_due) return wait();
+            const auto grain = static_cast<Material>(b);
+            const auto below = cursor.visible(x, y + 1);
+            if (below == Material::Empty) {
+                if (!fresh(x, y + 1, grain)) return false;
+            } else if (below == material && state_b(x, y + 1) == 0U) {
+                if (!put(x, y + 1, material, 0U, b)) return false;
+            } else return false;
+            (void)put(x, y, material);
+            return true;
+        }
+        const auto above = cursor.visible(x, y - 1);
+        const auto& d = MaterialRules::descriptor(above);
+        if (d.state != MaterialState::Powder || !d.movable || state_a(x, y - 1) != d.initial_state_a ||
+            state_b(x, y - 1) != d.initial_state_b) return false;
+        if (!lifecycle_due) return wait();
+        if (!put(x, y - 1, Material::Empty)) return false;
+        return put(x, y, material, 0U, static_cast<unsigned>(above));
+    }
+    case Material::GasVent: {
+        // Gas climbs through with its remaining life; flame, grain and liquid do not.
+        if (b != 0U) {
+            if (!lifecycle_due) return wait();
+            const auto above = cursor.visible(x, y - 1);
+            if (above == Material::Empty) {
+                if (!put(x, y - 1, static_cast<Material>(b), a)) return false;
+            } else if (above == material && state_b(x, y - 1) == 0U) {
+                if (!put(x, y - 1, material, a, b)) return false;
+            } else return false;
+            (void)put(x, y, material);
+            return true;
+        }
+        const auto below = cursor.visible(x, y + 1);
+        if (below != Material::Smoke && below != Material::Steam && below != Material::FuelGas &&
+            below != Material::Foam && below != Material::FlammableVapour) return false;
+        if (!lifecycle_due) return wait();
+        const auto life = state_a(x, y + 1);
+        if (!put(x, y + 1, Material::Empty)) return false;
+        return put(x, y, material, life, static_cast<unsigned>(below));
+    }
+    case Material::SodaAsh: {
+        if (const auto acid = touching(Material::Acid)) {
+            // No waiting lane: Acid would eat the grain first. Three cells to a grain.
+            (void)fresh(acid->first, acid->second, Material::Brine);
+            return b >= 2U ? fresh(x, y, Material::Foam) : put(x, y, material, 0U, b + 1U);
+        }
+        return fall_as_powder();
+    }
+    case Material::ShatterPanel: {
+        if (a != 0U) {
+            if (!lifecycle_due) return wait();
+            return a == 1U ? put(x, y, Material::Cullet) : put(x, y, material, a - 1U);
+        }
+        const auto struck = find_neighbour([&](Material m, auto nx, auto ny) {
+            return is_hot(m) || (m == material && state_a(nx, ny) != 0U) ||
+                (m == Material::Metal && state_b(nx, ny) != 0U);
+        });
+        if (!struck) return false;
+        return put(x, y, material, 4U);
+    }
+    case Material::Cullet: {
+        if (find_neighbour([&](Material m, auto nx, auto ny) {
+                return m == Material::Lava || m == Material::MoltenGlass ||
+                    (m == Material::Hearthstone && state_a(nx, ny) >= 200U); })) {
+            if (!contact_chemistry_due) keep_cell_active(x, y, effects);
+            else return fresh(x, y, Material::MoltenGlass);
+        }
+        return fall_as_powder();
+    }
+    case Material::SwellClay: {
+        if (wet_neighbour()) {
+            if (!lifecycle_due) keep_cell_active(x, y, effects);
+            else return put(x, y, Material::SwollenClay, 1U, 255U);
+        }
+        return fall_as_powder();
+    }
+    case Material::SwollenClay: {
+        // b is damp. Water refills it, clay passes it on, and dry clay crumbles again.
+        if (!slow_lifecycle_due) return wet_neighbour() && a == 0U && b == 255U ? false : wait();
+        if (a != 0U) {
+            const auto start = deterministic_random(x, y, 907U);
+            for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
+                const auto [nx, ny] = neighbour(start + step);
+                if (cursor.visible(nx, ny) != Material::Empty) continue;
+                (void)put(nx, ny, material, 0U, 255U);
+                break;
+            }
+            return put(x, y, material, 0U, 255U);
+        }
+        unsigned damp = 0U;
+        for (const auto o : kMooreNeighbours) {
+            const auto m = cursor.visible(x + o.x, y + o.y);
+            if (m == Material::Water || m == Material::Brine) damp = 255U;
+            else if (m == material && state_b(x + o.x, y + o.y) > 6U)
+                damp = std::max<unsigned>(damp, state_b(x + o.x, y + o.y) - 6U);
+        }
+        if (find_neighbour([](Material m, auto, auto) { return m == Material::Fire || m == Material::Lava; }))
+            damp = 0U;
+        const auto next = damp >= b ? damp : b - 1U;
+        if (next == 0U) return put(x, y, Material::SwellClay);
+        return next == b ? (b == 255U ? false : wait()) : put(x, y, material, 0U, next);
+    }
+
+    // ---- biological
+    case Material::RichLoam: {
+        const auto hungry = find_neighbour([&](Material m, auto nx, auto ny) {
+            return ((m >= Material::BranchVine && m <= Material::Mycelium) || m == Material::Plant ||
+                    m == Material::ThirstMoss) && state_a(nx, ny) == 0U && (m != Material::Plant || state_b(nx, ny) == 0U);
+        });
+        if (!hungry) return false;
+        if (!contact_chemistry_due) return wait();
+        const auto [nx, ny] = *hungry;
+        const auto gift = std::min<unsigned>(24U, a);
+        if (!put(nx, ny, cursor.visible(nx, ny), gift, state_b(nx, ny))) return false;
+        return a <= 24U ? put(x, y, Material::SpentLoam) : put(x, y, material, a - gift);
+    }
+    case Material::SpentLoam: {
+        const auto scrap = find_neighbour([](Material m, auto, auto) {
+            return m == Material::NanoWaste || m == Material::Ash; });
+        if (!scrap) return false;
+        if (!contact_chemistry_due) return wait();
+        (void)put(scrap->first, scrap->second, Material::Empty);
+        return put(x, y, Material::RichLoam, 72U);
+    }
+    case Material::ThirstMoss: {
+        // b is moisture: 200 at Water, 8 less for each cell of moss it has crossed.
+        const auto flame = find_neighbour([](Material m, auto, auto) { return is_hot(m); });
+        if (flame && lifecycle_due) {
+            if (b < 24U) return put(x, y, Material::Fire, 72U);
+            return put(x, y, material, a, b - 24U);
+        }
+        unsigned moisture = 0U;
+        for (const auto o : kMooreNeighbours) {
+            const auto m = cursor.visible(x + o.x, y + o.y);
+            if (m == Material::Water || m == Material::Brine) moisture = 200U;
+            else if (m == material && state_b(x + o.x, y + o.y) > 8U)
+                moisture = std::max<unsigned>(moisture, state_b(x + o.x, y + o.y) - 8U);
+        }
+        if (b == 0U && moisture == 0U && !flame) return false;
+        if (!contact_chemistry_due) return wait();
+        if (moisture > b) return put(x, y, material, a, moisture);
+        if (moisture < b) return put(x, y, material, a, b - 1U);
+        if (a != 0U && b >= 40U) {
+            const auto start = deterministic_random(x, y, 910U);
+            for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
+                const auto o = kMooreNeighbours[(start + step) % kMooreNeighbours.size()];
+                if (cursor.visible(x + o.x, y + o.y) != Material::Empty) continue;
+                bool surface = false;
+                for (const auto s : kMooreNeighbours) {
+                    const auto m = cursor.visible(x + s.x, y + s.y);
+                    surface = surface || (std::abs(s.x - o.x) + std::abs(s.y - o.y) == 1 && m != material &&
+                        (MaterialRules::is_hard_surface(m) || MaterialRules::supports_granular_load(m)));
+                }
+                if (!surface) continue;
+                if (!put(x + o.x, y + o.y, material, a - 1U)) return false;
+                (void)put(x, y, material, 0U, b);
+                return true;
+            }
+        }
+        return false;
+    }
+    case Material::EmberBloom: {
+        // b 0 is a dormant bud, 1 a living stem, 2 an open flower.
+        if (b == 0U) {
+            if (!heat_neighbour()) return false;
+            if (!contact_chemistry_due) return wait();
+            return put(x, y, material, 20U, 1U);
+        }
+        if (b == 2U) return false;
+        if (a == 0U) {
+            const auto ash = touching(Material::Ash);
+            if (!ash) return false;
+            if (!contact_chemistry_due) return wait();
+            (void)put(ash->first, ash->second, Material::Empty);
+            return put(x, y, material, 10U, 1U);
+        }
+        if (!contact_chemistry_due) return wait();
+        const auto roll = deterministic_random(x, y, 911U);
+        const std::array<RelativeCell, 3> up{{{0, -1}, {static_cast<std::int8_t>(roll & 1U ? 1 : -1), -1},
+                                              {static_cast<std::int8_t>(roll & 1U ? -1 : 1), -1}}};
+        for (std::size_t i = roll % 3U == 0U ? 1U : 0U, n = 0; n < up.size(); ++n, i = (i + 1U) % up.size()) {
+            const auto tx = x + up[i].x, ty = y + up[i].y;
+            const auto m = cursor.visible(tx, ty);
+            // It grows straight through Ash and is stronger for it.
+            if (m != Material::Empty && m != Material::Fire && m != Material::Smoke && m != Material::Ash) continue;
+            const auto rest = static_cast<unsigned>(a - 1U) + (m == Material::Ash ? 3U : 0U);
+            const auto keep = roll % 5U == 0U ? rest / 2U : 0U;
+            const auto child = rest - keep;
+            if (!put(tx, ty, material, child, child == 0U ? 2U : 1U)) continue;
+            (void)put(x, y, material, keep, 1U);
+            return true;
+        }
+        return false;       // boxed in: wait with its energy
+    }
+    case Material::RustLichen: {
+        if (find_neighbour([](Material m, auto, auto) { return m == Material::Fire || m == Material::Lava || m == Material::Acid; })) {
+            if (!contact_chemistry_due) return wait();
+            return put(x, y, Material::Ash);
+        }
+        const auto rust = find_neighbour([](Material m, auto, auto) { return m == Material::Rust || m == Material::RustedSteel; });
+        if (!rust) return false;
+        if (!slow_lifecycle_due) return wait();
+        const auto [nx, ny] = *rust;
+        // Rusted plate is cleaned to Bare Iron; loose Rust becomes grains that carry a charge.
+        const bool plate = cursor.visible(nx, ny) == Material::RustedSteel;
+        const auto left = static_cast<unsigned>(a - 1U);
+        if (!plate) {
+            // Through loose Rust it eats its way, leaving grains behind.
+            if (!put(nx, ny, left == 0U ? Material::NanoWaste : material, left)) return false;
+            return fresh(x, y, Material::ConductiveGranules);
+        }
+        (void)fresh(nx, ny, Material::BareIron);
+        if (left == 0U) return put(x, y, Material::NanoWaste);
+        if (left >= 4U) for (const auto o : kMooreNeighbours) {
+            // Creep along the plate: into open space that touches the cell just cleaned.
+            const auto tx = x + o.x, ty = y + o.y;
+            if (cursor.visible(tx, ty) != Material::Empty || std::abs(tx - nx) > 1 || std::abs(ty - ny) > 1) continue;
+            // The growing edge takes most of what is left, so a patch travels.
+            const auto edge = left - 1U;
+            if (put(tx, ty, material, edge)) return put(x, y, material, left - edge) || true;
+        }
+        return put(x, y, material, left);
+    }
+    case Material::Silkling: {
+        if (find_neighbour([](Material m, auto, auto) { return is_hot(m) || m == Material::Acid; }))
+            return put(x, y, Material::Fire, 16U);
+        if (!contact_chemistry_due) return wait();
+        int heading = b == 1U ? 1 : b == 2U ? -1 : 0;
+        if (heading == 0) {
+            // It sets out from a wall or ledge, away from what it is standing against.
+            const bool left = cursor.visible(x - 1, y) != Material::Empty, right = cursor.visible(x + 1, y) != Material::Empty;
+            if (left == right) {
+                if (left) return false;
+                return try_move(material, x, y, x, y + 1, false, effects) || wait();
+            }
+            heading = left ? 1 : -1;
+        }
+        const auto tag = heading > 0 ? 1U : 2U;
+        if (a == 0U || cursor.visible(x + heading, y) != Material::Empty) return put(x, y, Material::Silk);
+        if (!put(x + heading, y, material, a - 1U, tag)) return false;
+        (void)put(x, y, Material::Silk);
+        return true;
+    }
+    case Material::Silk: {
+        if (!find_neighbour([](Material m, auto, auto) { return is_hot(m) || m == Material::Acid; })) return false;
+        if (!lifecycle_due) return wait();
+        return put(x, y, Material::Fire, 24U);
+    }
+    case Material::DesaltReed: {
+        if (find_neighbour([](Material m, auto, auto) { return is_hot(m); })) {
+            if (!contact_chemistry_due) return wait();
+            return put(x, y, Material::Fire, 40U);
+        }
+        const auto brine = touching(Material::Brine);
+        if (!brine) return false;
+        if (!contact_chemistry_due) return wait();
+        // Each cell cleans 20 cells of Brine, then stands as a stone stem that Water leaves alone.
+        if (!fresh(brine->first, brine->second, Material::Water)) return false;
+        const auto load = static_cast<unsigned>(a + 1U);
+        if (load >= 20U) return put(x, y, Material::LimestoneBlock);
+        if (load % 6U == 0U && b < 14U && cursor.visible(x, y - 1) == Material::Empty)
+            (void)put(x, y - 1, material, 0U, b + 1U);
+        return put(x, y, material, load, b);
+    }
+
+    // ---- smart: carriers, logic, senses and actuators. state_a 1..4 is a live pulse.
+    case Material::DelayCell: {
+        // a counts down through the wait into the pulse (4..1); b is the rest that follows.
+        if (held) return a != 0U || b != 0U ? put(x, y, material) : false;
+        if (a != 0U || b != 0U) {
+            if (!lifecycle_due) return wait();
+            return a > 1U ? put(x, y, material, a - 1U) : a == 1U ? put(x, y, material, 0U, 12U)
+                                                                  : put(x, y, material, 0U, b - 1U);
+        }
+        if (!signalled()) return false;
+        if (!lifecycle_due) return wait();
+        return put(x, y, material, expansion::kPulse + expansion::kDelaySteps);
+    }
+    case Material::PairCell: {
+        if (held) return a != 0U || b != 0U ? put(x, y, material) : false;
+        if (a != 0U) {
+            if (!lifecycle_due) return wait();
+            // 1..4 fires; the longer count that follows ignores its own echo.
+            return a == 1U ? put(x, y, material, 60U) : a == 5U ? put(x, y, material) : put(x, y, material, a - 1U);
+        }
+        unsigned left = b & 15U, right = b >> 4U;
+        bool in_left = false, in_right = false;
+        for (int dy = -1; dy <= 1; ++dy) {
+            in_left = in_left || signal_at(cursor.visible(x - 1, y + dy), x - 1, y + dy);
+            in_right = in_right || signal_at(cursor.visible(x + 1, y + dy), x + 1, y + dy);
+        }
+        // A block of these acts as one gate: each side's note is shared inside it.
+        for (int dy = -1; dy <= 1; ++dy) for (int dx = -1; dx <= 1; ++dx) {
+            if ((dx == 0 && dy == 0) || cursor.visible(x + dx, y + dy) != material || state_a(x + dx, y + dy) != 0U) continue;
+            const auto note = state_b(x + dx, y + dy);
+            if ((note & 15U) > left + 1U) left = (note & 15U) - 1U;
+            if (static_cast<unsigned>(note >> 4U) > right + 1U) right = (note >> 4U) - 1U;
+        }
+        if (in_left) left = 15U;
+        if (in_right) right = 15U;
+        // One cell that has seen both sides fires the whole block.
+        const bool joined = find_neighbour([&](Material m, auto nx, auto ny) {
+            return m == material && signal_at(m, nx, ny); }).has_value();
+        if (left == 0U && right == 0U && !joined) return false;
+        if (joined || (left != 0U && right != 0U)) {
+            if (!lifecycle_due) return wait();
+            return put(x, y, material, expansion::kPulse);
+        }
+        if (slow_lifecycle_due) {
+            if (left != 0U && !in_left) --left;
+            if (right != 0U && !in_right) --right;
+        }
+        const auto next = left | right << 4U;
+        return next != b ? put(x, y, material, 0U, next) : wait();
+    }
+    case Material::MoistCell:
+    case Material::ThermoCell:
+    case Material::LoadCell: {
+        if (held) return a != 0U ? put(x, y, material, 0U, b) : false;
+        bool seen = false;
+        for (const auto o : kMooreNeighbours) {
+            const auto nx = x + o.x, ny = y + o.y;
+            const auto m = cursor.visible(nx, ny);
+            if (material == Material::MoistCell) seen = seen || MaterialRules::descriptor(m).state == MaterialState::Liquid;
+            else if (material == Material::ThermoCell)
+                seen = seen || is_hot(m) || (is_combustible(m) && state_b(nx, ny) != 0U) ||
+                    (m == Material::Hearthstone && state_a(nx, ny) >= expansion::kHearthActs);
+            else seen = seen || (o.y < 0 && MaterialRules::descriptor(m).state == MaterialState::Powder);
+        }
+        if (a != 0U) {
+            if (!lifecycle_due) return wait();
+            return put(x, y, material, a - 1U, b);
+        }
+        if (seen && b == 0U) {
+            if (!lifecycle_due) return wait();
+            return put(x, y, material, expansion::kPulse, 24U);
+        }
+        // One pulse for each arrival: it rearms after the contact has been gone for a while.
+        if (seen) return b == 24U ? false : put(x, y, material, 0U, 24U);
+        if (b == 0U) return false;
+        if (!slow_lifecycle_due) return wait();
+        return put(x, y, material, 0U, b - 1U);
+    }
+    case Material::GlowPlug: {
+        if (b != 0U) {
+            if (!lifecycle_due) return wait();
+            return put(x, y, material, a, b - 1U);
+        }
+        if (a == 0U) {
+            const auto feed = find_neighbour([&](Material m, auto nx, auto ny) {
+                return (m == Material::Oil || m == Material::Coal) && state_b(nx, ny) == 0U; });
+            if (!feed) return false;
+            if (!contact_chemistry_due) return wait();
+            (void)put(feed->first, feed->second, Material::Empty);
+            return put(x, y, material, 12U);
+        }
+        if (held || !signalled()) return false;
+        if (!lifecycle_due) return wait();
+        // One charge: a flame in every open neighbour and a light for what it touches.
+        for (std::size_t i = 0; i < kMooreNeighbours.size(); ++i) {
+            const auto [nx, ny] = neighbour(i);
+            const auto m = cursor.visible(nx, ny);
+            if (m == Material::Empty) (void)put(nx, ny, Material::Fire, 90U);
+            else if (m == Material::FuelGas || m == Material::FlammableVapour) (void)put(nx, ny, Material::Fire, 48U);
+            else (void)offer_fire(nx, ny, 64U, true);
+        }
+        return put(x, y, material, a - 1U, 30U);
+    }
+    case Material::ShutterCell: {
+        bool changed = false;
+        if (a != 0U) {
+            if (lifecycle_due) changed = put(x, y, material, a - 1U, b);
+            else keep_cell_active(x, y, effects);
+        } else if (!held && find_neighbour([&](Material m, auto nx, auto ny) {
+                // A row of cells moves together: the signal passes along the head.
+                return signal_at(m, nx, ny) || (m == material && state_a(nx, ny) >= 27U && state_b(nx, ny) != b); })) {
+            if (!lifecycle_due) return wait();
+            return put(x, y, material, 30U, b ^ 1U);
+        }
+        if (b == 1U && cursor.visible(x, y + 1) == Material::Empty) {
+            if (!lifecycle_due) return wait();
+            return put(x, y + 1, Material::ShutterSlat, 0U, 48U) || changed;
+        }
+        return changed;
+    }
+    case Material::ShutterSlat: {
+        const auto above = cursor.visible(x, y - 1);
+        const bool hung = above == material || (above == Material::ShutterCell && state_b(x, y - 1) == 1U);
+        if (!hung) {
+            if (!lifecycle_due) return wait();
+            return put(x, y, Material::Empty);
+        }
+        if (b <= 1U || cursor.visible(x, y + 1) != Material::Empty) return false;
+        if (!lifecycle_due) return wait();
+        return put(x, y + 1, material, 0U, b - 1U);
+    }
+    case Material::AugerHead: {
+        if (b == 0U) {
+            if (held || !(signalled() || find_neighbour([&](Material m, auto nx, auto ny) {
+                    return m == material && state_b(nx, ny) != 0U; }))) return false;
+            if (!lifecycle_due) return wait();
+            return put(x, y, material, a, 1U);
+        }
+        if (!slow_lifecycle_due) return wait();
+        const auto below = cursor.visible(x, y + 1);
+        if (a == 0U || (below != Material::Empty && !expansion::diggable(below)))
+            return put(x, y, Material::Metal);          // the spent bit is a wire end
+        const bool cuts = below != Material::Empty;
+        if (!put(x, y + 1, material, cuts ? a - 1U : a, 1U)) return false;
+        (void)put(x, y, cuts && a % 4U == 0U ? Material::NanoWaste : Material::Empty);
+        return true;
+    }
+    case Material::SignalLamp: {
+        if (!held && a < 90U && find_neighbour([&](Material m, auto nx, auto ny) {
+                return signal_at(m, nx, ny) || (m == material && state_a(nx, ny) > a + 8U); })) {
+            if (!lifecycle_due) return wait();
+            unsigned level = 0U;
+            for (const auto o : kMooreNeighbours) {
+                const auto m = cursor.visible(x + o.x, y + o.y);
+                if (signal_at(m, x + o.x, y + o.y)) level = 100U;
+                else if (m == material && state_a(x + o.x, y + o.y) > level) level = state_a(x + o.x, y + o.y) - 1U;
+            }
+            return put(x, y, material, level);
+        }
+        if (a == 0U) return false;
+        if (!lifecycle_due) return wait();
+        return put(x, y, material, held ? 0U : a - 1U);
+    }
+    case Material::ChargeBank: {
+        if (b != 0U) {
+            if (!lifecycle_due) return wait();
+            return put(x, y, material, a, b - 1U);
+        }
+        const auto command = !held && a >= 48U && find_neighbour([&](Material m, auto nx, auto ny) {
+            return m != Material::Spark && m != Material::Metal && signal_at(m, nx, ny); });
+        if (command) {
+            if (!lifecycle_due) return wait();
+            bool sent = false;
+            for (std::size_t i = 0; i < kMooreNeighbours.size(); ++i) {
+                const auto [nx, ny] = neighbour(i);
+                if (cursor.visible(nx, ny) == Material::Metal && state_b(nx, ny) == 0U)
+                    sent = put(nx, ny, Material::Metal, 0U, kSparkCharge) || sent;
+            }
+            return put(x, y, material, sent ? a - 48U : a, 60U) || sent;
+        }
+        if (a > 192U - 24U) return false;
+        const auto source = find_neighbour([&](Material m, auto nx, auto ny) {
+            return m == Material::Spark || (m == Material::Metal && state_b(nx, ny) >= 8U); });
+        if (!source) return false;
+        if (!lifecycle_due) return wait();
+        const auto [nx, ny] = *source;
+        // Taking charge always costs more than it stores: a bank cannot feed itself.
+        const bool spark = cursor.visible(nx, ny) == Material::Spark;
+        const auto gain = spark ? 24U : static_cast<unsigned>(state_b(nx, ny)) / 4U;
+        (void)(spark ? put(nx, ny, Material::Empty) : put(nx, ny, Material::Metal));
+        return put(x, y, material, a + gain);
+    }
+    default:
+        return false;
+    }
+}

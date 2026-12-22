@@ -95,6 +95,15 @@ const Equipment = preload("res://scripts/workbench_liquid_equipment.gd")
 # Optional root key. Absent = no equipment; a setup without it keeps exactly
 # the Setup-v2 bytes and older builds refuse (never silently drop) one with it.
 const EQUIPMENT_KEY := "equipment"
+# Optional root key: the look catalogue a start was painted with. Present only when some cell
+# carries a look, so a plain start keeps its exact bytes and older builds refuse a dressed one
+# instead of dropping the author's choice.
+const LOOKS_KEY := "material_looks"
+
+static func stamp_looks(setup: Dictionary, dressed_plane: bool = false) -> void:
+	setup.erase(LOOKS_KEY)
+	if dressed_plane or setup.edits.any(func(stamp: Array) -> bool: return int(stamp[-1]) > 255):
+		setup[LOOKS_KEY] = CyberMaterialFinish.VERSION
 const SMOKE := 4
 const FIRE := 6
 const PLANT := 11
@@ -616,7 +625,9 @@ static func stamp_rows(stamp: Array) -> int:
 static var _extra_stamp_materials: Dictionary = {}
 
 static func _stamp_material(value: Variant) -> bool:
-	if not _integer(value,0,255): return false
+	# A stamp may carry an authored look above its material ID (material_finish.gd).
+	if not _integer(value,0,65535) or not CyberMaterialFinish.valid_value(int(value)): return false
+	value = CyberMaterialFinish.material_of(int(value))
 	if _material(value) or int(value) in STAGED_MATERIALS: return true
 	var id := int(value)
 	if not _extra_stamp_materials.has(id):
@@ -787,7 +798,7 @@ static func _route_error(events: Variant, actors: Array, size: Vector2i, surveys
 	return ""
 
 static func validate(value: Variant, check_starting_paint: bool = true) -> String:
-	if not value is Dictionary or not _keys(value,ROOT_KEYS + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) \
+	if not value is Dictionary or not _keys(value,ROOT_KEYS + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) + ([LOOKS_KEY] if value.has(LOOKS_KEY) else []) \
 			+ ([FINISH_REGION] if value.has(FINISH_REGION) else []) \
 			+ ([ROUTE_EVENTS] if value.has(ROUTE_EVENTS) else []) \
 			+ ([SURVEYS] if value.has(SURVEYS) else []) \
@@ -863,6 +874,8 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	if value.has(Pixelboats.KEY):
 		var boating_error := Pixelboats.validate(value[Pixelboats.KEY])
 		if not boating_error.is_empty(): return boating_error
+	if value.has(LOOKS_KEY) and not _integer(value[LOOKS_KEY],1,CyberMaterialFinish.VERSION):
+		return "This start uses a newer material look catalogue."
 	if value.has(EQUIPMENT_KEY):
 		var equipment_error := Equipment.validate(value[EQUIPMENT_KEY],size)
 		if not equipment_error.is_empty(): return "Liquid equipment: " + equipment_error
@@ -999,10 +1012,10 @@ static func compile_rectangles(setup: Dictionary) -> Dictionary:
 		if stamp.size() == 5:
 			for row_y: int in range(int(stamp[1]),int(stamp[1])+int(stamp[3])):
 				if not rows.has(row_y):
-					var blank := PackedByteArray()
+					var blank := PackedInt32Array()
 					blank.resize(size.x)
 					rows[row_y] = blank
-				var box_row: PackedByteArray = rows[row_y]
+				var box_row: PackedInt32Array = rows[row_y]
 				for column: int in range(int(stamp[0]),int(stamp[0])+int(stamp[2])): box_row[column] = int(stamp[4])
 			continue
 		var x := int(stamp[0])
@@ -1012,10 +1025,10 @@ static func compile_rectangles(setup: Dictionary) -> Dictionary:
 			var half := floori(sqrt(radius*radius-dy*dy))
 			var row_y := y+dy
 			if not rows.has(row_y):
-				var empty := PackedByteArray()
+				var empty := PackedInt32Array()
 				empty.resize(size.x)
 				rows[row_y] = empty
-			var row: PackedByteArray = rows[row_y]
+			var row: PackedInt32Array = rows[row_y]
 			for column: int in range(maxi(0,x-half),mini(size.x,x+half+1)):
 				row[column] = int(stamp[3])
 	# A run identical (start, width, material) to one ending on the previous
@@ -1026,7 +1039,7 @@ static func compile_rectangles(setup: Dictionary) -> Dictionary:
 	var row_keys := rows.keys()
 	row_keys.sort()
 	for y: int in row_keys:
-		var row: PackedByteArray = rows[y]
+		var row: PackedInt32Array = rows[y]
 		var x := 0
 		while x < size.x:
 			var start := x

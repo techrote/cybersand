@@ -81,9 +81,9 @@ void Coordinator::advance_lava() {
             }
             if(!target || ambiguous)continue;
             const auto before=target->payload(cell);
-            // Wood is the only admitted combustible structural material.
+            // Wood, and the Charred Timber it leaves, are the only combustible structures.
             // Products, Cargo, inert structures and true Wall keep their laws.
-            if(before.material!=Material::Wood)continue;
+            if(!material_mechanical::shard_fuel(before.material))continue;
             // Lava lights dry or doused Wood outright and never restarts a burn.
             auto after=before;if(!after.state_b)after.state_b=material_lifecycle::fuel_profile(before.material).burn;
             if(after==before)continue;

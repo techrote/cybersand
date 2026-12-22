@@ -91,6 +91,7 @@ func configure(id: String, frozen: bool = false, authored_size: Vector2i = MATER
 	_material.set_shader_parameter("snapshot_blend", 1.0)
 	_material.set_shader_parameter("material_lut", _transparent_empty_lut())
 	_material.set_shader_parameter("material_program_lut", Appearance.create_program_texture())
+	_material.set_shader_parameter("finish_lut", ImageTexture.create_from_image(CyberMaterialFinish.create_image()))
 	_material.set_shader_parameter("material_lut_size", Vector2(Appearance.ATLAS_WIDTH, Appearance.ATLAS_HEIGHT))
 	return true
 

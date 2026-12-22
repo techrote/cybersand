@@ -38,8 +38,9 @@ const MAX_BACKLOG_TICKS: int = 3
 const LOCKSTEP_POLL_USEC: int = 100
 const WORKBENCH_SAMPLE_POLL_USEC: int = 250
 const WORKBENCH_IDLE_HEARTBEAT_USEC: int = 250000
-const EMISSION_MATERIAL_MASK: int = 255
-const EMISSION_FLAGS_SHIFT: int = 8
+# Low 16 bits: material ID and its authored look.
+const EMISSION_MATERIAL_MASK: int = 65535
+const EMISSION_FLAGS_SHIFT: int = 16
 const DEFAULT_RENDER_SNAPSHOT_INTERVAL_USEC: int = 16667
 const HARD_SURFACE_SNAPSHOT_INTERVAL_USEC: int = 250000
 const RENDER_PATCH_METADATA_STRIDE: int = 6
@@ -5658,6 +5659,26 @@ static func retained_overrun_usec(late_usec: int, interval_usec: int, running_ca
 	return mini(maxi(late_usec, 0), MAX_BACKLOG_TICKS * interval_usec)
 
 
+# Looks change only when one is painted or its cell becomes something else. Copy the plane
+# then, at most eight times a second while running; a stale number is never drawn over a
+# different material, so a short wait is invisible.
+var _finish_plane := PackedByteArray()
+var _finish_serial: int = 0
+var _finish_source := Vector2i(-1,-1)
+var _finish_copied_usec: int = 0
+func _capture_finishes(now_usec: int) -> void:
+	if not _world.has_method(&"get_finish_revision"): return
+	var source := Vector2i(_world_generation,int(_world.get_finish_revision()))
+	if source == _finish_source: return
+	if source.x == _finish_source.x and now_usec - _finish_copied_usec < 125000 and not _paused: return
+	_finish_source = source
+	_finish_copied_usec = now_usec
+	var plane: PackedByteArray = _world.copy_finish_plane() if source.y > 0 else PackedByteArray()
+	if plane.is_empty() and _finish_plane.is_empty(): return
+	_finish_plane = plane
+	_finish_serial += 1
+
+
 func _refresh_hard_surface_snapshot(force_refresh: bool, rigid_body_epoch: int, now_usec: int) -> float:
 	var current_hard_surface_revision: int = int(_world.hard_surface_revision)
 	# The workbench lock-step steps Rapier only against the current revision,
@@ -6040,6 +6061,9 @@ func _compose_snapshot(worker_step_time_ms: float, paused: bool, render_snapshot
 		snapshot.last_native_tick_body_publication = _last_native_tick_body_publication
 		snapshot.last_native_tick_lateness_usec = _last_native_tick_lateness_usec
 	snapshot.world_revision = _snapshot_world_revision
+	_capture_finishes(now_usec)
+	snapshot.finish_serial = _finish_serial
+	snapshot.finish_plane = _finish_plane
 	snapshot.simulation_world_revision = int(_world.revision)
 	snapshot.hard_surface_revision = _snapshot_hard_surface_revision
 	snapshot.cells = _snapshot_cells

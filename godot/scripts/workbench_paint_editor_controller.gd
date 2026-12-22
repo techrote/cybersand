@@ -10,13 +10,14 @@ signal selection_changed(region: Rect2i)
 const Shapes = preload("res://scripts/workbench_paint_editor_shapes.gd")
 const Procedural = preload("res://scripts/workbench_paint_procedural.gd")
 const Reactions = preload("res://scripts/workbench_reaction_recipes.gd")
+const Stamps = preload("res://scripts/workbench_material_stamps.gd")
 const History = preload("res://scripts/workbench_paint_editor_history.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Store = preload("res://scripts/workbench_generated_map.gd")
 const MaterialBaseline = preload("res://scripts/workbench_material_baseline.gd")
 const TOOLS := ["Brush","Eraser","Line","Rectangle","Outline","Select","Fill","Paste","Taper Line",
 	"Curve","Mirror Line","Gradient","Texture","Pattern","Contour","Flip H","Flip V","Rotate 90",
-	"Repeat Stamp","Gallery Stamp","Replace Material"]
+	"Repeat Stamp","Tile","Gallery Stamp","Replace Material"]
 const MAX_CELLS := 262144
 const MAX_HISTORY := 32
 const HISTORY_CELLS := 1048576
@@ -32,6 +33,9 @@ var _live_stroke := false
 var stroke: Array[Vector2i] = []
 var clipboard: Dictionary = {}
 var material_id := 2
+# Authored look for the next placement; 0 is the material's own appearance.
+var finish_id := 0
+var _finish_select := OptionButton.new()
 var _tools := OptionButton.new()
 var tools: OptionButton = _tools
 var _status := Label.new()
@@ -40,6 +44,9 @@ var _creative_popup: PopupPanel
 var _secondary_select: OptionButton
 var _gallery_select: OptionButton
 var _recipe_select: OptionButton
+var _kit_select := OptionButton.new()
+var _kit_name := LineEdit.new()
+var _kit: Array[Dictionary] = []
 var _stamp_slots: Array[Dictionary] = [{},{},{},{}]
 var _stamp_slot: int = 0
 var _copy := Button.new()
@@ -81,6 +88,10 @@ func mount(workbench: Control) -> void:
 	_tools.tooltip_text = "Brush / Eraser also work while running. Pause for shapes, selection, Fill and Undo/Redo. B Brush · E Eraser · L Line · R Rectangle · O Outline · S Select · G Fill · V Paste · Taper Line: drag from full brush radius to a one-cell tip"
 	_tools.item_selected.connect(func(index: int) -> void: select_tool(TOOLS[index]))
 	add_child(_tools)
+	_finish_select.focus_mode = Control.FOCUS_NONE
+	_finish_select.item_selected.connect(func(index: int) -> void: select_finish(_finish_select.get_item_id(index)))
+	add_child(_finish_select)
+	_refresh_finishes()
 	_mount_creative_options()
 	for entry: Array in [[_copy,"Copy",copy_selection],[_paste,"Paste",func() -> void: select_tool("Paste")],
 			[_undo_button,"Undo",undo],[_redo_button,"Redo",redo],[_cancel_button,"Cancel",cancel]]:
@@ -157,6 +168,25 @@ func _mount_creative_options() -> void:
 	recipe_button.pressed.connect(func()->void:
 		if select_recipe(_recipe_select.selected): _creative_popup.hide())
 	panel.add_child(recipe_button)
+	_kit_select.tooltip_text = "Shipped tiles and stamps, then your own. A tile repeats across the rectangle you drag."
+	_add_creative_row(panel,"Material kit",_kit_select)
+	var kit_row := HBoxContainer.new()
+	var kit_place := Button.new()
+	kit_place.text = "Use selected"
+	kit_place.pressed.connect(func() -> void:
+		if select_kit(_kit_select.selected): _creative_popup.hide())
+	kit_row.add_child(kit_place)
+	_kit_name.placeholder_text = "Name for the current copy"
+	_kit_name.max_length = 48
+	_kit_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	kit_row.add_child(_kit_name)
+	var kit_save := Button.new()
+	kit_save.text = "Save copy"
+	kit_save.tooltip_text = "Keep the copied cells, with their looks, as a stamp every canvas can use"
+	kit_save.pressed.connect(func() -> void: save_kit(_kit_name.text.strip_edges()))
+	kit_row.add_child(kit_save)
+	panel.add_child(kit_row)
+	refresh_kit()
 	_transparent_paste.text = "Transparent paste · skip Empty"
 	_transparent_paste.tooltip_text = "Keep material beneath Empty on Paste and decorative STRATA transforms. Transformed Play stamps still include Empty."
 	_transparent_paste.toggled.connect(func(enabled: bool) -> void:
@@ -180,7 +210,7 @@ func _mount_creative_options() -> void:
 	panel.add_child(close)
 	button.pressed.connect(func()->void:
 		cancel_preview()
-		_creative_popup.popup_centered(Vector2i(360,470)))
+		_creative_popup.popup_centered(Vector2i(380,560)))
 
 func _add_creative_row(parent: VBoxContainer,caption: String,control: Control) -> void:
 	var row := HBoxContainer.new()
@@ -223,6 +253,41 @@ func select_recipe(index: int) -> bool:
 	select_tool("Paste")
 	_say("%s · click to place. Then: %s" % [Reactions.RECIPES[index][0],Reactions.RECIPES[index][1]])
 	return true
+
+func refresh_kit() -> void:
+	_kit = Stamps.library()
+	_kit_select.clear()
+	for entry: Dictionary in _kit:
+		_kit_select.add_item(("Tile · " if entry.tile else "")+str(entry.name)+(" · yours" if entry.mine else ""))
+		_kit_select.set_item_tooltip(_kit_select.item_count-1,str(entry.use))
+		_kit_select.set_item_disabled(_kit_select.item_count-1,not str(entry.error).is_empty())
+
+func select_kit(index: int) -> bool:
+	if index < 0 or index >= _kit.size() or busy() or not _ready_to_author(): return false
+	var entry: Dictionary = Stamps.read(_kit[index].path)
+	if entry.has("error"):
+		_say(str(entry.error))
+		return false
+	var stamp: Dictionary = Stamps.unpack(entry)
+	stamp.generation = int(_current().generation)
+	stamp.origin = Vector2i.ZERO
+	clipboard = stamp
+	select_tool("Tile" if entry.tile else "Paste")
+	_say("%s · %s%s" % [entry.name,"drag a rectangle to tile. " if entry.tile else "click to place. ",entry.use])
+	return true
+
+func save_kit(title: String, use: String = "") -> bool:
+	if clipboard.is_empty() or title.is_empty():
+		_say("Copy a selection and give it a name first.")
+		return false
+	var size: Vector2i = clipboard.size
+	if size.x > Stamps.MAX_SIDE or size.y > Stamps.MAX_SIDE:
+		_say("A stamp may be up to %d cells a side." % Stamps.MAX_SIDE)
+		return false
+	var error: String = Stamps.save_mine(Stamps.pack(clipboard,title,use))
+	_say(error if not error.is_empty() else "Saved stamp %s. It is in the Material kit on every canvas." % title)
+	refresh_kit()
+	return error.is_empty()
 
 func store_stamp() -> bool:
 	if clipboard.is_empty() or busy(): return false
@@ -302,7 +367,9 @@ func select_material(id: int) -> void:
 	if host != null and id not in host.simulation_worker.paint_materials():
 		_say("That material is unavailable in the loaded native runtime.")
 		return
+	if material_id != id: finish_id = 0
 	material_id = id
+	_refresh_finishes()
 	cancel_preview()
 	if bench != null:
 		for index: int in bench._material.item_count:
@@ -310,6 +377,29 @@ func select_material(id: int) -> void:
 				bench._material.select(index)
 				break
 	if host != null: _say("%s · %s · radius %d" % [tool_name(),host.material_name(id),radius()])
+
+# What a stroke writes: the material, with the chosen look when there is one.
+func paint_value() -> int:
+	return CyberMaterialFinish.value(material_id,finish_id)
+
+func select_finish(finish: int) -> bool:
+	if not CyberMaterialFinish.valid_value(CyberMaterialFinish.value(material_id,finish)): return false
+	finish_id = finish
+	_refresh_finishes()
+	cancel_preview()
+	if host != null: _say("%s · %s look" % [host.material_name(material_id),CyberMaterialFinish.label(finish)])
+	return true
+
+func _refresh_finishes() -> void:
+	var rows: Array = CyberMaterialFinish.for_base(material_id)
+	_finish_select.visible = not rows.is_empty()
+	_finish_select.clear()
+	_finish_select.add_item("Default look",0)
+	for row: Array in rows:
+		_finish_select.add_item(str(row[3]),int(row[0]))
+		_finish_select.set_item_tooltip(_finish_select.item_count-1,str(row[4]))
+	_finish_select.select(_finish_select.get_item_index(finish_id))
+	_finish_select.tooltip_text = "Look of the next strokes. It changes appearance only and is saved with each cell. Converting or repainting a cell drops it."
 
 func select_tool(tool: String) -> void:
 	var index := TOOLS.find(tool)
@@ -610,7 +700,7 @@ func world_input(event: InputEvent) -> bool:
 		_say("Drawing cancelled outside the canvas.")
 		return true
 	var job := {"tool":"Brush" if drag_erase else tool_name(),"anchor":anchor,"cursor":cursor,
-		"radius":radius(),"material":0 if drag_erase else material_id,"stroke":stroke.duplicate()}
+		"radius":radius(),"material":0 if drag_erase else paint_value(),"stroke":stroke.duplicate()}
 	dragging = false
 	stroke.clear()
 	if job.tool == "Select":
@@ -661,7 +751,7 @@ func _live_brush_stamp(position: Vector2i) -> void:
 		_say("Live stroke sample budget reached; release and draw a shorter gesture.")
 		return
 	if not _ready_to_author(false,false,true): return
-	if bench.paint(position,0 if drag_erase else material_id):
+	if bench.paint(position,0 if drag_erase else paint_value()):
 		stroke.append(position)
 		_say("Live brush · actors keep running · pause for precise shapes and Undo/Redo.")
 	else:
@@ -727,7 +817,7 @@ func _queue_capture(kind: String, region: Rect2i, seed: Vector2i = Vector2i.ZERO
 		_say(str(admitted.get("reason","Native capture refused.")))
 		return false
 	_operation = {"kind":kind,"operation_id":admitted.operation_id,"seed":seed,
-		"material":material_id,"generation":state.generation}
+		"material":paint_value(),"generation":state.generation}
 	_say("Capturing native materials…")
 	return true
 
@@ -795,7 +885,7 @@ func strata_stop(token: int) -> void:
 		host.simulation_worker.paint_stop()
 
 func begin_deferred_brush(point: Vector2i, material: int, brush_radius: int, token: int) -> bool:
-	if material not in host.simulation_worker.paint_materials() or brush_radius < 0 or brush_radius > 24:
+	if CyberMaterialFinish.material_of(material) not in host.simulation_worker.paint_materials() or brush_radius < 0 or brush_radius > 24:
 		_say("Deferred human brush has an unsupported material or radius.")
 		return false
 	return _begin_plan({"tool":"Brush","anchor":point,"cursor":point,"stroke":[point],
@@ -850,7 +940,7 @@ func _plan(job: Dictionary) -> Dictionary:
 			shape=Procedural.replace_material(job.region,job.materials,int(job.source_material),int(job.material))
 			if not shape.get("accepted",false): return shape
 			cells=shape.cells
-		"Curve","Mirror Line","Gradient","Texture","Pattern","Contour","Flip H","Flip V","Rotate 90","Repeat Stamp","Gallery Stamp":
+		"Curve","Mirror Line","Gradient","Texture","Pattern","Contour","Flip H","Flip V","Rotate 90","Repeat Stamp","Tile","Gallery Stamp":
 			shape=Procedural.plan(str(job.tool),job.anchor,job.cursor,int(job.radius),int(job.material),dimensions,
 				job.params,job.get("clipboard",{}),job.get("selection",Rect2i()),MAX_CELLS)
 			if not shape.get("accepted",false): return shape
@@ -1051,6 +1141,12 @@ func _receive(receipt: Dictionary) -> void:
 	var operation := _operation
 	_operation = {}
 	var current := _current()
+	if str(operation.get("kind","")) in ["art_context","strata_capture"] and receipt.get("materials") is PackedInt32Array:
+		# These readers count and copy material identity. Looks stay with Play cells.
+		receipt = receipt.duplicate(false)
+		var plain: PackedInt32Array = receipt.materials.duplicate()
+		for i: int in plain.size(): plain[i] = CyberMaterialFinish.material_of(plain[i])
+		receipt.materials = plain
 	if str(operation.get("kind","")) == "art_context":
 		var observed := receipt.duplicate(false)
 		if bool(operation.get("cancel_requested",false)):

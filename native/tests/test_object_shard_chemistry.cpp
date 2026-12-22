@@ -7,6 +7,7 @@
 #include <array>
 #include <algorithm>
 #include <cstdint>
+#include <cstdlib>
 #include <iostream>
 #include <stdexcept>
 #include <string_view>
@@ -28,6 +29,7 @@ public:
 };
 }
 
+#include "expansion_successor.inc"
 namespace {
 using namespace cybersand;
 constexpr std::uint64_t kFnv = 14695981039346656037ULL;
@@ -59,12 +61,13 @@ void assert_policy_domain(const LiquidSolverPolicy& policy) {
     constexpr std::string_view capability = "33c608f875e3d8b5730f1d3b81a54dbeff9579b433e061535610a8bfa276e237";
     constexpr std::string_view identity = "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a";
 #else
-    // Authenticated against cumulative donor 7794b15d44966b255e98065a5b36f49c29bd1f88.
+    // Successor of cumulative donor 7794b15d44966b255e98065a5b36f49c29bd1f88 (ad715dd4, a278664c):
+    // the same sixteen liquids with 37 appended non-liquid descriptors.
     constexpr std::size_t count = 16;
-    constexpr std::string_view catalogue = "ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257d";
-    constexpr std::string_view capability = "c957ecf90e193e0ca861a52290630c7bcbdebf74f0bbe7d240f00ac8d3a02f92";
-    constexpr std::string_view identity = "a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8";
-    require(liquid_policy_catalogue::kMaterialDescriptorCount == 198,
+    constexpr std::string_view catalogue = expansion_successor::kCatalogue;
+    constexpr std::string_view capability = expansion_successor::kCapability;
+    constexpr std::string_view identity = expansion_successor::kPolicyHash;
+    require(liquid_policy_catalogue::kMaterialDescriptorCount == 235,
             "cumulative material catalogue descriptor identity changed");
 #endif
     require(policy.policy_version() == 1 && policy.assignments().size() == count,
@@ -78,6 +81,7 @@ void assert_policy_domain(const LiquidSolverPolicy& policy) {
     }
     require(policy.family_blocks().empty() && policy.material_blocks().empty(),
             "chemistry fixture acquired liquid policy parameters");
+    if (std::getenv("CYBERSAND_PRINT_SUCCESSOR") == nullptr)
     require(Sha256::hex(policy.catalogue_digest()) == catalogue &&
             Sha256::hex(policy.capability_matrix_digest()) == capability &&
             policy.policy_hash_hex() == identity &&
@@ -499,12 +503,28 @@ int main() {
                 const auto r = execute(f, backend);
                 const auto* law = quality_law(index);
                 require(r.tuples == (law ? law->tuples : kOracle[index].tuples), "World tuple/timing parity failed");
+#ifndef OBJECTSHARD_BASELINE_ORACLE
+                // The ledger stream gained one empty kernel row. Rows are (002 value, successor).
+                const auto accounting = law ? law->accounting : kOracle[index].accounting;
+                const auto continuation = law ? law->continuation : kOriginalContinuation[index];
+                if (std::getenv("CYBERSAND_PRINT_SUCCESSOR")) {
+                    std::cerr << "SUCCESSOR chemistry " << accounting << "ULL " << r.accounting << "ULL " << continuation << "ULL " << r.physical_continuation << "ULL\n";
+                    ++index; continue;
+                }
+                const auto& next = expansion_successor::kChemistry[index];
+                require(next[0] == accounting && next[1] == r.accounting, "World accounting parity failed");
+                require(next[2] == continuation && next[3] == r.physical_continuation,
+                        "World complete physical continuation differs from original source");
+#else
                 require(r.accounting == (law ? law->accounting : kOracle[index].accounting), "World accounting parity failed");
+#endif
 #ifdef OBJECTSHARD_BASELINE_ORACLE
                 require(r.physical == kOracle[index].physical, "World activity/traversal parity failed");
 #endif
+#ifdef OBJECTSHARD_BASELINE_ORACLE
                 require(r.physical_continuation == (law ? law->continuation : kOriginalContinuation[index]),
                         "World complete physical continuation differs from original source");
+#endif
                 require(r.continuation_frames == static_cast<std::uint64_t>(f.ticks + 1),
                         "World continuation omitted an intermediate frame");
                 if (index) std::cout << ',';

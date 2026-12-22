@@ -2007,7 +2007,7 @@ void test_sandspiel_material_catalog() {
     }
 
     const auto descriptors = cybersand::MaterialRules::descriptors();
-    require(descriptors.size() == 198, "MaterialRules descriptor span has the wrong extent");
+    require(descriptors.size() == 235, "MaterialRules descriptor span has the wrong extent");
     cybersand_material_info info{};
     require(cybersand_material_get_info(static_cast<std::uint16_t>(Material::Lava), &info) == 1,
             "C API could not query imported material information");
@@ -2015,18 +2015,18 @@ void test_sandspiel_material_catalog() {
             "C API material status is incorrect");
     require(cybersand_material_get_info(10, &info) == 0,
             "C API accepted the reserved material identifier");
-    for (std::uint16_t id = 132; id <= 197; ++id) {
+    for (std::uint16_t id = 132; id <= 234; ++id) {
         require(cybersand_material_get_info(id, &info) == 1 && info.id == id &&
                     info.current_rule_available == 1,
                 "C API failed to preserve an appended Renaissance or botanical identity");
-        if (id >= 167) {
+        if (id >= 167 && id <= 197) {
             const auto& definition = descriptors[id];
             require(definition.kernel == cybersand::RuleKernel::Megaflora &&
                         definition.maximum_write_radius == 1,
                     "botanical descriptor changed its bounded cellular kernel");
         }
     }
-    require(cybersand_material_get_info(198, &info) == 0,
+    require(cybersand_material_get_info(235, &info) == 0,
             "C API admitted the isolated authoring identity into production");
 }
 
@@ -2293,7 +2293,7 @@ void test_building_level_snapshot_round_trip() {
     }
 
     for (const std::int32_t invalid_id : {
-             -1, 10, 198, 255, 256, 65536,
+             -1, 10, 235, 255, 256, 65536,
              std::numeric_limits<std::int32_t>::min(),
              std::numeric_limits<std::int32_t>::max()}) {
         require(!cybersand::demo::valid_material(invalid_id),
@@ -2310,7 +2310,7 @@ void test_building_level_snapshot_round_trip() {
     // Put the bad value at the end so validation must inspect the entire
     // payload before a replacement World can be constructed.
     const auto last_cell = bytes.size() - cybersand::demo::kCellBytes;
-    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 198U, 255U}) {
+    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 235U, 255U}) {
         bytes[last_cell] = invalid_id;
         bool rejected = false;
         try {
@@ -3193,7 +3193,7 @@ void test_int000_sparse_schema_shadow_equivalence() {
     require(cybersand::kCurrentOraclePairRuleCount == frozen_current.size() &&
                 InteractionRules::pair_rules().size() > frozen_current.size(),
             "INT compact Current oracle prefix changed");
-    require(InteractionRules::specialized_rules().size() == 19U,
+    require(InteractionRules::specialized_rules().size() == 20U,
             "INT specialized Current inventory is incomplete");
     require(InteractionRules::layer_kinds().size() == 5U &&
                 InteractionRules::authored_layers().empty(),

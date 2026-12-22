@@ -20,7 +20,9 @@ inline constexpr std::uint16_t kWoodFireLifetime = 48;
 
 // Shared broad Acid kernel (explicit pair reactions retain precedence).
 [[nodiscard]] constexpr bool acid_susceptible(Material target) noexcept {
-    return target != Material::Empty && target != Material::Wall && target != Material::Acid;
+    // Glazed Lining is the one building surface Acid cannot eat.
+    return target != Material::Empty && target != Material::Wall && target != Material::Acid &&
+        target != Material::GlazedLining;
 }
 [[nodiscard]] constexpr std::uint8_t acid_remaining(std::uint16_t strength) noexcept {
     return strength > 24U ? static_cast<std::uint8_t>(strength - 24U) : std::uint8_t{0};

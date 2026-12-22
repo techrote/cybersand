@@ -364,6 +364,10 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::material_at);
     ClassDB::bind_method(D_METHOD("stored_material_at", "x", "y"),
                          &CyberNativeCellWorld::stored_material_at);
+    ClassDB::bind_method(D_METHOD("stored_paint_value_at", "x", "y"),
+                         &CyberNativeCellWorld::stored_paint_value_at);
+    ClassDB::bind_method(D_METHOD("get_finish_revision"), &CyberNativeCellWorld::get_finish_revision);
+    ClassDB::bind_method(D_METHOD("copy_finish_plane"), &CyberNativeCellWorld::copy_finish_plane);
     ClassDB::bind_method(D_METHOD("capture_stored_material_slice", "region", "first",
                                   "maximum_cells", "protected_regions", "source_allowed"),
                          &CyberNativeCellWorld::capture_stored_material_slice);
@@ -1506,10 +1510,13 @@ void CyberNativeCellWorld::emit_disc(std::int64_t centre_x, std::int64_t centre_
                                      std::int64_t radius, std::int64_t material_id,
                                      std::int64_t emission_flags) try {
     if (mechanical_mutation_fenced()) return;
-    if (world_ == nullptr || world_->has_failed() || radius < 0 || radius > 128 || material_id < 0 ||
-        material_id > 255 || !cybersand::valid_material(static_cast<std::uint16_t>(material_id))) {
+    // A paint value is a material ID, or that ID with an authored look in the next byte.
+    if (world_ == nullptr || world_->has_failed() || radius < 0 || radius > 128 ||
+        !cybersand::material_finish::valid_value(material_id)) {
         return;
     }
+    const auto look = static_cast<std::uint8_t>(material_id >> 8);
+    material_id &= 255;
     // Clip the brush's possible intersection before adding offsets to arbitrary
     // int64 input. Even a centre far outside the canvas must not overflow.
     if (centre_x < -radius || centre_y < -radius ||
@@ -1546,7 +1553,9 @@ void CyberNativeCellWorld::emit_disc(std::int64_t centre_x, std::int64_t centre_
                 ? shard_lab_->coordinator_->edit(x,y,{material,state_a,state_b,
                     world_->stored_temperature(x,y)}).outcome==cybersand::object_shard::Outcome::Accepted
                 : world_->set_cell_state(x, y, material, state_a, state_b);
-            if (!written) {
+            const bool dressed = look != 0U && world_->stored_material(x, y) == material &&
+                world_->stored_finish(x, y) != look && world_->set_finish(x, y, look);
+            if (!written && !dressed) {
                 continue;
             }
             changed = true;
@@ -2260,6 +2269,25 @@ std::int64_t CyberNativeCellWorld::stored_material_at(std::int64_t x, std::int64
     return static_cast<std::int64_t>(world_->stored_material(x, y));
 }
 
+std::int64_t CyberNativeCellWorld::stored_paint_value_at(std::int64_t x, std::int64_t y) const {
+    if (world_ == nullptr || !in_bounds(x, y)) return static_cast<std::int64_t>(cybersand::Material::Wall);
+    return static_cast<std::int64_t>(world_->stored_material(x, y)) |
+        (static_cast<std::int64_t>(world_->stored_finish(x, y)) << 8);
+}
+
+std::int64_t CyberNativeCellWorld::get_finish_revision() const {
+    return world_ == nullptr ? 0 : static_cast<std::int64_t>(world_->finish_revision());
+}
+
+PackedByteArray CyberNativeCellWorld::copy_finish_plane() const {
+    PackedByteArray out;
+    if (world_ == nullptr || world_->has_failed()) return out;
+    out.resize(static_cast<std::int64_t>(extent_.x) * extent_.y);
+    world_->copy_finishes({0, 0, extent_.x, extent_.y},
+        {out.ptrw(), static_cast<std::size_t>(out.size())});
+    return out;
+}
+
 Dictionary CyberNativeCellWorld::capture_stored_material_slice(Rect2i region,
     std::int64_t first, std::int64_t maximum_cells, const Array& protected_regions,
     const PackedInt32Array& source_allowed) const try {
@@ -2327,7 +2355,7 @@ Dictionary CyberNativeCellWorld::capture_stored_material_slice(Rect2i region,
             result["checked"] = i;
             return refuse("Source material is protected by this caller's policy.");
         }
-        destination[i] = before;
+        destination[i] = before | (static_cast<std::int32_t>(world_->stored_finish(x, y)) << 8);
     }
     result["checked"] = count;
     result["materials"] = materials;
@@ -2541,7 +2569,8 @@ Dictionary CyberNativeCellWorld::paint_authoring_slice_v1(const Dictionary& requ
         if ((cached ? row_bodies[row_index] : world_->transient_obstacle_at(x,y)) != 0)
             return finish(fail_phase, "Move or remove the body before editing or copying its covered cells.");
         const auto before = static_cast<std::int64_t>(
-            cached ? row_materials[row_index] : world_->stored_material(x,y));
+            cached ? row_materials[row_index] : world_->stored_material(x,y)) |
+            (static_cast<std::int64_t>(world_->stored_finish(x,y)) << 8);
         if (mode == 2 && before != expected_ids[i])
             return finish("invalidated", "A source cell changed after preflight.");
         std::int64_t desired = 0;
@@ -2555,12 +2584,11 @@ Dictionary CyberNativeCellWorld::paint_authoring_slice_v1(const Dictionary& requ
                 return finish(fail_phase, mode == 2 ?
                     "The installed scenario changed its painting permission." :
                     "The installed scenario does not allow this painting tool.");
-            if (desired < 0 || desired >= 256 || material_mask[desired] == 0 ||
-                !cybersand::valid_material(static_cast<std::uint16_t>(desired)))
+            if (!cybersand::material_finish::valid_value(desired) || material_mask[desired & 255] == 0)
                 return finish(fail_phase, "Material is not supported by the loaded native runtime.");
         }
         if (mode != 2) {
-            if (before < 0 || before >= 256 || !source_mask[static_cast<std::size_t>(before)])
+            if (!source_mask[static_cast<std::size_t>(before & 255)])
                 return finish("refused", "Source material is protected by this caller's policy.");
             if (!expected.is_empty() && before != expected_ids[i])
                 return finish("refused", "Undo source material changed; operation was not applied.");
@@ -2568,7 +2596,7 @@ Dictionary CyberNativeCellWorld::paint_authoring_slice_v1(const Dictionary& requ
             ++processed;
         } else {
             if (before != desired) emit_disc(x,y,0,desired);
-            const auto actual = static_cast<std::int64_t>(world_->stored_material(x,y));
+            const auto actual = stored_paint_value_at(x,y);
             out[i] = static_cast<std::int32_t>(actual);
             ++processed;
             if (actual != desired)
