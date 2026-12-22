@@ -1,7 +1,8 @@
 extends SceneTree
 # Headless native lab. Builds the World exactly as the Workbench opens a saved
 # material baseline, then dumps complete render planes at accepted ticks.
-# user args: plane.u16 width height sha256 out.bin workers wave(1/0) "t0,t1,..." [probes "x,y;x,y"]
+# user args: plane.u16 width height sha256 out.bin workers wave(1/0) "t0,t1,..." [probes "x,y;x,y"] [edits.json]
+# edits.json = [[tick,x,y,w,h,material id],...] painted at that accepted tick, as a brush would.
 const Contract = preload("res://scripts/microscenario_contract.gd")
 var bridge: Object
 func _initialize() -> void:
@@ -11,12 +12,17 @@ func _initialize() -> void:
 	var world := make(extent,FileAccess.get_file_as_bytes(a[0]),a[3],int(a[5]),a[6]=="1")
 	if world == null: quit(1); return
 	var f := FileAccess.open(a[4],FileAccess.WRITE)
-	var probes: Array = Array(a[8].split(";",false)) if a.size()>8 else []
+	var probes: Array = Array(a[8].split(";",false)) if a.size()>8 and a[8] != "-" else []
+	var edits: Array = JSON.parse_string(FileAccess.get_file_as_string(a[9])) if a.size()>9 else []
 	var tick := 0
 	var spent := 0
 	for t: String in a[7].split(","):
 		var start := Time.get_ticks_usec()
 		while tick < int(t):
+			while not edits.is_empty() and int(edits[0][0]) <= tick:
+				var e: Array = edits.pop_front()
+				for k: int in int(e[3])*int(e[4]):
+					world.paint_disc(int(e[1])+k%int(e[3]),int(e[2])+k/int(e[3]),0,int(e[5]))
 			world.water_driver_before_tick()
 			if not world.simulation_tick(): print("RA FAIL tick refused at ",world.get_tick_index()); quit(1); return
 			tick += 1
@@ -28,6 +34,7 @@ func _initialize() -> void:
 			var i: Dictionary = bridge.inspect_cell(world,Vector2i(int(q[0]),int(q[1])))
 			print("RA PROBE ",tick," ",p," ",JSON.stringify(i))
 	f.close()
+	if not edits.is_empty(): print("RA FAIL edits left over: ",edits); quit(1); return
 	# stored energy of living and smart cells at the end: tells spent from merely blocked
 	f = FileAccess.open(a[4]+".energy",FileAccess.WRITE)
 	var c: PackedByteArray = world.take_render_snapshot(true).cells

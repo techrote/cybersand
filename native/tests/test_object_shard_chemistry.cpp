@@ -337,7 +337,8 @@ Record execute(const Fixture& f, SimulationBackend backend) {
         require(result.smoke_samples != 0, "Fire fixture produced no real Smoke");
     }
     if (f.recipe == 2) {
-        require(world.stored_material(f.offset + 11, f.offset + 11) == Material::Wood &&
+        // Wood this far through its burn is left as Charred Timber by the douse.
+        require(world.stored_material(f.offset + 11, f.offset + 11) == Material::CharredTimber &&
                 world.stored_state_b(f.offset + 11, f.offset + 11) == 0,
                 "actual neighboring Water did not extinguish Wood");
         require(world.stored_state_a(f.offset + 11, f.offset + 11) == 225 &&
@@ -394,6 +395,27 @@ constexpr std::array<std::uint64_t, 16> kOriginalContinuation{{
     8615944344957520829ULL,
 }};
 
+// REACTION-QUALITY-22 changed how Wood lights, burns and is doused. The rows above
+// stay the original evidence and still hold for every fixture that law does not
+// touch; these rows are the same measurements for the fixtures it does.
+struct QualityLaw { std::size_t index; std::uint64_t tuples, accounting, continuation; };
+constexpr std::array<QualityLaw, 8> kQualityLaw{{
+    {1, 12767926476082738749ULL, 9558960977860364328ULL, 8460498069752776375ULL},
+    {2, 17804654321021702875ULL, 11082311078590165827ULL, 14619362495272163393ULL},
+    {5, 2467681173142694771ULL, 142754303223117210ULL, 15022105487269928066ULL},
+    {6, 12274342566665537196ULL, 12051198740078701179ULL, 7527087149549825975ULL},
+    {9, 8084573220735699654ULL, 11914205173396300391ULL, 11194592399387371021ULL},
+    {10, 17804654321021702875ULL, 11082311078590165827ULL, 1088121566792816047ULL},
+    {13, 2467681173142694771ULL, 142754303223117210ULL, 9676476074802601032ULL},
+    {14, 13028451985264976264ULL, 6699177039246543636ULL, 12936195525213407392ULL},
+}};
+[[nodiscard]] const QualityLaw* quality_law([[maybe_unused]] std::size_t index) noexcept {
+#ifndef OBJECTSHARD_BASELINE_ORACLE
+    for (const auto& law : kQualityLaw) if (law.index == index) return &law;
+#endif
+    return nullptr;
+}
+
 #ifndef OBJECTSHARD_BASELINE_ORACLE
 void shared_decisions_match_actual_stationary_world() {
     using namespace material_lifecycle;
@@ -409,7 +431,15 @@ void shared_decisions_match_actual_stationary_world() {
             "last burn consumes Wood without a synthetic Smoke product");
     const auto emits = combustible(Material::Wood, 211, 8, true, false);
     require(emits.material == Material::Wood && emits.state_b == 7 && emits.sample_fire_emission &&
-            kWoodFireLifetime == 32, "Wood emission follows the pre-decrement eight-step cadence");
+            kWoodFireLifetime == 48, "Wood emission follows the pre-decrement eight-step cadence");
+    // REACTION-QUALITY-22: contact lights dry fuel once, never restarts a burn, and
+    // doused fuel refuses exactly as many offers as it holds damp.
+    require(offer_fire(Material::Wood, 0, 0, 0).lights && !offer_fire(Material::Wood, 0, 1, 0).lights &&
+            !offer_fire(Material::Wood, 0, 0, 255).lights && offer_fire(Material::Wood, 0, 0, 255, true).lights,
+            "one offer lights dry Wood at its own rate and never relights burning Wood");
+    require(offer_fire(Material::Wood, 1, 0, 0, true).dries && !offer_fire(Material::Wood, 1, 0, 0, true).lights &&
+            offer_fire(Material::Wood, 211, 0, 0).lights && with_damp(211, kDouse) == 211 && with_damp(0, kDouse) == kDouse,
+            "damp is a bounded refusal and never rewrites an older opaque payload");
     const auto sparse = smoke_lifetime(Material::Smoke, 2, 4, true);
     const auto crowded = smoke_lifetime(Material::Smoke, 2, 5, true);
     require(sparse.material == Material::Smoke && sparse.state_a == 1 &&
@@ -467,12 +497,13 @@ int main() {
         for (const auto backend : {SimulationBackend::SerialInPlace, SimulationBackend::PhasedInPlace}) {
             for (const auto& f : kFixtures) {
                 const auto r = execute(f, backend);
-                require(r.tuples == kOracle[index].tuples, "World tuple/timing parity failed");
-                require(r.accounting == kOracle[index].accounting, "World accounting parity failed");
+                const auto* law = quality_law(index);
+                require(r.tuples == (law ? law->tuples : kOracle[index].tuples), "World tuple/timing parity failed");
+                require(r.accounting == (law ? law->accounting : kOracle[index].accounting), "World accounting parity failed");
 #ifdef OBJECTSHARD_BASELINE_ORACLE
                 require(r.physical == kOracle[index].physical, "World activity/traversal parity failed");
 #endif
-                require(r.physical_continuation == kOriginalContinuation[index],
+                require(r.physical_continuation == (law ? law->continuation : kOriginalContinuation[index]),
                         "World complete physical continuation differs from original source");
                 require(r.continuation_frames == static_cast<std::uint64_t>(f.ticks + 1),
                         "World continuation omitted an intermediate frame");

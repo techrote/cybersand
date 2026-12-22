@@ -84,7 +84,8 @@ void Coordinator::advance_lava() {
             // Wood is the only admitted combustible structural material.
             // Products, Cargo, inert structures and true Wall keep their laws.
             if(before.material!=Material::Wood)continue;
-            auto after=before;after.state_b=std::max<std::uint8_t>(after.state_b,64);
+            // Lava lights dry or doused Wood outright and never restarts a burn.
+            auto after=before;if(!after.state_b)after.state_b=material_lifecycle::fuel_profile(before.material).burn;
             if(after==before)continue;
             if(target->validate_cell_write(cell,after,Role::Structural,tick)!=Outcome::Accepted) {
                 ++metrics_.refusals;continue;

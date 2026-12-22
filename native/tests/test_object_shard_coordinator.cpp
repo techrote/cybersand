@@ -910,7 +910,7 @@ void lava_wood_ownership_continuity() {
             phased?"phased-wave":"serial",detached?"detached":"grounded",falling?"falling":"trapped",
             static_cast<int>(temperature),static_cast<unsigned long long>(selected),static_cast<unsigned>(actual.state_b),
             static_cast<unsigned>(source.material),static_cast<int>(source.temperature));
-        CHECK(actual.material==Material::Wood && actual.state_a==71 && actual.state_b==64 && actual.temperature==900);
+        CHECK(actual.material==Material::Wood && actual.state_a==71 && actual.state_b==material_lifecycle::fuel_profile(Material::Wood).burn && actual.temperature==900);
         CHECK(source.material==Material::Lava && source.temperature==temperature);
         CHECK(owned_population(c,Material::Lava)==before_lava && before_lava==1);
         CHECK(owned_population(c,Material::Wood)==before_wood && before_wood==1);
@@ -987,7 +987,7 @@ void simultaneous_lava_and_acid_preserve_owner_transactions() {
                     static_cast<std::size_t>(x-bounds.x);
                 survivor=shard->payload(at);
             }
-            CHECK(survivor==Payload(Material::Wood,71,64,900));
+            CHECK(survivor==Payload(Material::Wood,71,material_lifecycle::fuel_profile(Material::Wood).burn,900));
         }
         if(detached)CHECK(c.accounting().external_ignitions==1);
         CHECK(c.after_owner_world_tick().outcome==Outcome::Stale);
@@ -1181,7 +1181,7 @@ void lava_observation_fences_and_inert_controls() {
         const bool ignited=control==Control::Fresh || control==Control::SourceRetired;
         const auto actual=shard->payload(cell);
         CHECK(actual.material==material.material && actual.state_a==71 && actual.temperature==900);
-        CHECK(actual.state_b==(ignited?64:0));
+        CHECK(actual.state_b==(ignited?material_lifecycle::fuel_profile(Material::Wood).burn:0));
         CHECK(c.accounting().external_ignitions==(ignited?1U:0U));
         CHECK(owned_population(c,Material::Lava)==(control==Control::SourceRetired?0U:1U));
         CHECK(c.after_owner_world_tick().outcome==Outcome::Stale);
@@ -1266,19 +1266,20 @@ void blocked_product_lifetime_and_draining_inventory() {
     for (std::size_t at = 0; at < shard->area(); ++at) if (shard->role(at) == Role::Product) product = at;
     CHECK(product < shard->area());
     if (product >= shard->area()) return;
-    CHECK(shard->payload(product).material == Material::Fire && shard->payload(product).state_a == 32);
+    constexpr unsigned life = material_lifecycle::kWoodFireLifetime;
+    CHECK(shard->payload(product).material == Material::Fire && shard->payload(product).state_a == life);
     CHECK(shard->schedule(product).birth_tick == coordinator.world().completed_tick_index());
     CHECK(shard->schedule(product).next_due_tick > shard->schedule(product).birth_tick);
     const auto birth = shard->schedule(product).birth_tick;
     const auto incarnation = shard->schedule(product).incarnation;
-    for (unsigned tick = 1; tick <= 32; ++tick) {
+    for (unsigned tick = 1; tick <= life; ++tick) {
         sleeping_step(coordinator);
         CHECK(shard->counts().products == 1);
         CHECK(shard->occupied(product) && !shard->structural(product));
         CHECK(coordinator.world().completed_tick_index() == birth + tick);
-        if (tick < 32) {
+        if (tick < life) {
             CHECK(shard->payload(product).material == Material::Fire);
-            CHECK(shard->payload(product).state_a == 32 - tick);
+            CHECK(shard->payload(product).state_a == life - tick);
             CHECK(shard->schedule(product).incarnation == incarnation);
         }
     }
@@ -1357,7 +1358,7 @@ void authentic_fire_output_world_smoke_and_receipt_retirement() {
     CHECK(product < shard->area());
     if (product >= shard->area()) return;
     const auto payload = shard->payload(product);
-    CHECK(payload.material == Material::Fire && payload.state_a == 32);
+    CHECK(payload.material == Material::Fire && payload.state_a == material_lifecycle::kWoodFireLifetime);
     const auto bounds = shard->bounds();
     const auto wx = bounds.x + product % bounds.width, wy = bounds.y + product / bounds.width;
     CHECK(coordinator.edit(wx, wy, {Material::Wall, 0, 0, 200}).outcome == Outcome::Accepted);
@@ -1385,7 +1386,7 @@ void authentic_fire_output_world_smoke_and_receipt_retirement() {
     auto altered = delivered; --altered.expected.state_a;
     CHECK(coordinator.emit(altered).outcome == Outcome::Stale);
     bool world_smoke = false;
-    for (unsigned tick = 0; tick < 40 && !world_smoke; ++tick) {
+    for (unsigned tick = 0; tick < material_lifecycle::kWoodFireLifetime + 8U && !world_smoke; ++tick) {
         sleeping_step(coordinator);
         world_smoke = world_population(coordinator, Material::Smoke) != 0;
     }

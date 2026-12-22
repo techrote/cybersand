@@ -181,7 +181,9 @@ def lab(grid, ticks, out, workers=2, wave=True, probes=(), timeout=900):
     root = player()
     cmd = [str(root/'Godot_v4.7-stable_win64.exe'), '--headless', '--path', str(root/'godot'), '--script', str(HERE/'lab.gd'), '--',
            str(out/'plane.u16'), str(grid.w), str(grid.h), grid.sha, str(out/'frames.bin'), str(workers), '1' if wave else '0',
-           ','.join(map(str, ticks)), ';'.join(f'{x},{y}' for x, y in probes)]
+           ','.join(map(str, ticks)), ';'.join(f'{x},{y}' for x, y in probes) or '-']      # an empty argument would be dropped
+    edits = sorted([t, i['x']+x, i['y']+y, w, h, ID[m]] for i in grid.index for t, x, y, w, h, m in getattr(i['p'], 'edits', ()))
+    if edits: (out/'edits.json').write_text(json.dumps(edits)); cmd.append(str(out/'edits.json'))
     r = play(cmd, timeout, env=env)
     log = r.stdout+r.stderr; (out/'console.log').write_text(log, encoding='utf8')
     if r.returncode or 'RA DONE' not in log: raise RuntimeError(log[-1500:])

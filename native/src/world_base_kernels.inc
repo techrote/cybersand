@@ -75,11 +75,11 @@
 
         case RuleKernel::Fire: {
             bool changed = false;
-            if (slow_interaction_due(10U) && (object_shard_mutations_ == nullptr ||
+            if (temporal_lane_due(material_lifecycle::kFireContactPeriod, 10U) && (object_shard_mutations_ == nullptr ||
                 !object_shard_mutations_->external_fire_claimed(x, y, tick_index_))) {
                 const auto sample_index = deterministic_random(x, y, 10U);
                 const auto [sample_x, sample_y] = neighbour(sample_index);
-                changed = ignite(sample_x, sample_y, 240) || changed;
+                changed = offer_fire(sample_x, sample_y, 240) || changed;
             }
 
             const auto step = material_lifecycle::fire_lifetime(state_a(x, y));
@@ -90,6 +90,13 @@
             changed = write_kernel_cell(x, y, step.material, step.state_a,
                                          step.state_b, effects) || changed;
 
+            // A flame lingers on what it can still act on instead of drifting off
+            // before its next contact opportunity.
+            if (deterministic_random(x, y, 16U) % 3U != 0U &&
+                find_neighbour([this](Material candidate, auto nx, auto ny) {
+                    return (is_combustible(candidate) && state_b(nx, ny) == 0U) ||
+                           may_pair_react(Material::Fire, candidate);
+                })) return changed;
             const auto drift = kMooreNeighbours[static_cast<std::size_t>(
                 deterministic_random(x, y, 11U) % kMooreNeighbours.size())];
             if (drift.y <= 0 && cursor.visible(x + drift.x, y + drift.y) == Material::Empty) {
@@ -106,19 +113,43 @@
                 keep_cell_active(x, y, effects);
                 return false;
             }
-            const bool water_neighbour = find_neighbour([](Material candidate, auto, auto) {
-                return candidate == Material::Water;
-            }).has_value();
-            const auto step = material_lifecycle::combustible(
-                material, state_a(x, y), burn, true, water_neighbour);
+            // Water stops the burn here, and the damp it leaves reaches a few cells
+            // further into burning fuel.
+            std::uint16_t damp = 0;
+            for (const auto offset : kMooreNeighbours) {
+                const auto nx = x + offset.x, ny = y + offset.y;
+                const auto candidate = cursor.visible(nx, ny);
+                if (candidate == Material::Water || candidate == Material::Brine) {
+                    damp = material_lifecycle::kDouse;
+                    break;
+                }
+                if (material_definition(candidate).kernel == RuleKernel::Combustible &&
+                    state_b(nx, ny) == 0U) {
+                    const auto near = material_lifecycle::damp_of(state_a(nx, ny));
+                    if (near > material_lifecycle::kDouseFade)
+                        damp = std::max(damp, static_cast<std::uint16_t>(near - material_lifecycle::kDouseFade));
+                }
+            }
+            if (damp != 0U)
+                return write_kernel_cell(x, y, material_lifecycle::chars(material, burn)
+                    ? Material::CharredTimber : material,
+                    material_lifecycle::with_damp(state_a(x, y), damp), 0, effects);
+            const auto fuel = material_lifecycle::fuel_profile(material);
+            const auto step = material_lifecycle::combustible(material, state_a(x, y), burn, true, false);
+            if (step.material == Material::Empty && deterministic_random(x, y, 15U) < fuel.ash)
+                return write_kernel_cell(x, y, Material::Ash, 0, 0, effects);
             bool changed = write_kernel_cell(x, y, step.material, step.state_a,
                                              step.state_b, effects);
             if (step.sample_fire_emission) {
                 const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 12U));
                 if (cursor.visible(target_x, target_y) == Material::Empty) {
                     changed = write_kernel_cell(target_x, target_y, Material::Fire,
-                        material_lifecycle::kWoodFireLifetime, 0, effects) || changed;
+                        fuel.flame, 0, effects) || changed;
                 }
+            }
+            if (step.state_b != 0U && step.state_b % material_lifecycle::kFuelSpreadSteps == 0U) {
+                const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 14U));
+                changed = offer_fire(target_x, target_y, 240) || changed;
             }
             return changed;
         }
@@ -155,6 +186,12 @@
             if (burn <= 1U) return write_kernel_cell(x, y, Material::Dust, 0, 0, effects);
             bool changed = write_kernel_cell(x, y, Material::Coal, state_a(x, y),
                                       static_cast<std::uint8_t>(burn - 1U), effects);
+            if (burn % material_lifecycle::kCoalSpreadSteps == material_lifecycle::kCoalSpreadSteps / 2U) {
+                // Embers creep through a heap, slower than flame runs along timber.
+                const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 14U));
+                if (cursor.visible(target_x, target_y) == Material::Coal)
+                    changed = offer_fire(target_x, target_y, 240) || changed;
+            }
             if ((burn & 7U) == 0U) {
                 const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 121U));
                 if (cursor.visible(target_x, target_y) == Material::Empty) {
@@ -239,7 +276,7 @@
                 return changed;
             }
             const auto [sample_x, sample_y] = neighbour(deterministic_random(x, y, 125U));
-            if (ignite(sample_x, sample_y, 48)) {
+            if (offer_fire(sample_x, sample_y, 48, true)) {
                 (void)write_kernel_cell(x, y, Material::Empty, 0, 0, effects);
                 return true;
             }

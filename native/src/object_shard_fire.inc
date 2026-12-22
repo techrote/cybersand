@@ -73,7 +73,7 @@ Outcome Coordinator::capture_fire_ignition(Shard& shard,const BodyView& body) {
                 if (opportunity&0x80000000U) continue;
                 const auto anchor=(opportunity&0x7fffffffU)-1U;
                 const auto anchor_x=wb.x+anchor%wb.width,anchor_y=wb.y+anchor/wb.width;
-                if (!chemistry::lane_due(tick,anchor_x,anchor_y,120,10)) continue;
+                if (!chemistry::lane_due(tick,anchor_x,anchor_y,chemistry::kFireContactPeriod,10)) continue;
                 // Conservative displacement must not re-roll cadence/direction
                 // or multiply one Fire inventory's effect across real segments.
                 const auto offset=chemistry::kNeighbours[chemistry::random(tick,anchor_x,anchor_y,10)%8];
