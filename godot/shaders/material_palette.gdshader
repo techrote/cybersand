@@ -485,16 +485,28 @@ BuildGeometry default_build_geometry(vec2 pixel) {
 	return g;
 }
 
-vec4 apply_burn(vec4 colour, vec2 pixel, float condition) {
-	if (condition <= 0.02) return colour;
+// condition is the native burn countdown, so a cell starts at its fuel's full span
+// and falls to zero: a bright front when it catches, then ember cracks in char.
+// Spans mirror fuel_profile().burn in material_lifecycle.hpp.
+float fuel_burn_span(int id) {
+	if (id == 47 || id == 86 || id == 89 || (id >= 92 && id <= 94)) return 72.0;
+	if (id == 90 || id == 91 || id == 97) return 120.0;
+	if ((id >= 83 && id <= 85) || id == 95 || id == 96 || id == 136) return 240.0;
+	return 200.0;
+}
+
+vec4 apply_burn(vec4 colour, int id, vec2 pixel, float condition) {
+	if (condition <= 0.002) return colour;
 	float t = presentation_time();
+	float spent = 1.0 - clamp(condition * 255.0 / fuel_burn_span(id), 0.0, 1.0);
 	float vein = abs(value_noise(pixel / 6.0) - 0.5) + abs(value_noise(pixel / 2.5 + vec2(13.0)) - 0.5) * 0.35;
-	float cracks = 1.0 - smoothstep(0.02, 0.07, vein);
+	float cracks = 1.0 - smoothstep(0.02, 0.11, vein);
 	float pulse = 0.55 + 0.45 * value_noise(pixel / 4.0 + vec2(t * 1.1, t * 0.5));
-	float burn = smoothstep(0.02, 0.6, condition);
+	float front = 1.0 - smoothstep(0.08, 0.42, spent);
+	float charred = smoothstep(0.05, 0.55, spent);
 	vec3 char_colour = vec3(0.07, 0.05, 0.045) * (0.8 + cheap_hash(floor(pixel / 2.0)) * 0.4);
-	colour.rgb = mix(colour.rgb, char_colour, burn * 0.80);
-	colour.rgb = mix(colour.rgb, heat_ramp(0.30 + pulse * 0.55), cracks * burn * pulse);
+	colour.rgb = mix(colour.rgb, char_colour, 0.30 + charred * 0.58);
+	colour.rgb = mix(colour.rgb, heat_ramp(0.34 + pulse * 0.50), max(cracks * pulse * (1.0 - spent * 0.55), front * (0.45 + 0.35 * pulse)));
 	return colour;
 }
 
@@ -1359,7 +1371,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	}
 	// End exact id bucket dispatch.
 #endif
-	if (burn_finish) colour = apply_burn(colour, pixel, condition);
+	if (burn_finish) colour = apply_burn(colour, id, pixel, condition);
 	return colour;
 }
 
@@ -1386,7 +1398,7 @@ vec4 apply_exotic_material_finish(vec4 colour, int id, vec2 pixel, float conditi
 		float ribbon = value_noise(pixel / vec2(5.0, 9.0) + vec2(t * wet * 0.04, 0.0));
 		colour.rgb *= 0.86 + ribbon * 0.20;
 		colour.rgb += vec3(0.16, 0.10, 0.025) * smoothstep(0.62, 0.82, ribbon) * (0.35 + wet * 0.65);
-		if (id == 136) colour = apply_burn(colour, pixel, condition);
+		if (id == 136) colour = apply_burn(colour, id, pixel, condition);
 	} else if (id == 137) {
 		float pore = cheap_hash(floor(pixel / 2.0) + vec2(37.0, 8.0));
 		colour.rgb *= 0.82 + pore * 0.16;
@@ -1644,16 +1656,8 @@ vec4 apply_material_flair(
 		float knot = step(0.978, cheap_hash(floor(pixel / vec2(9.0, 4.0))));
 		colour.rgb *= 0.76 + grain * 0.34;
 		colour.rgb *= mix(1.0, 0.54 + triangle_wave(pixel.x / 3.0) * 0.18, knot);
-		if (condition > 0.02) { // burn progress: ember cracks and char
-			float t = presentation_time();
-			float vein = abs(value_noise(pixel / 6.0) - 0.5) + abs(value_noise(pixel / 2.5 + vec2(13.0)) - 0.5) * 0.35;
-			float cracks = 1.0 - smoothstep(0.02, 0.07, vein);
-			float pulse = 0.55 + 0.45 * value_noise(pixel / 4.0 + vec2(t * 1.1, t * 0.5));
-			float burn = smoothstep(0.02, 0.6, condition);
-			vec3 char_colour = vec3(0.07, 0.05, 0.045) * (0.8 + cheap_hash(floor(pixel / 2.0)) * 0.4);
-			colour.rgb = mix(colour.rgb, char_colour, burn * 0.80);
-			colour.rgb = mix(colour.rgb, heat_ramp(0.30 + pulse * 0.55), cracks * burn * pulse);
-		}
+		colour = apply_burn(colour, material_id, pixel, condition);
+
 		colour = colour;
 	
 			break;
@@ -1663,16 +1667,8 @@ vec4 apply_material_flair(
 		float fibre = triangle_wave((pixel.x + pixel.y * 1.65) / 3.0);
 		float course = cheap_hash(floor(pixel / vec2(5.0, 3.0)));
 		colour.rgb *= 0.72 + fibre * 0.28 + course * 0.15;
-		if (condition > 0.02) { // burn progress: ember cracks and char
-			float t = presentation_time();
-			float vein = abs(value_noise(pixel / 6.0) - 0.5) + abs(value_noise(pixel / 2.5 + vec2(13.0)) - 0.5) * 0.35;
-			float cracks = 1.0 - smoothstep(0.02, 0.07, vein);
-			float pulse = 0.55 + 0.45 * value_noise(pixel / 4.0 + vec2(t * 1.1, t * 0.5));
-			float burn = smoothstep(0.02, 0.6, condition);
-			vec3 char_colour = vec3(0.07, 0.05, 0.045) * (0.8 + cheap_hash(floor(pixel / 2.0)) * 0.4);
-			colour.rgb = mix(colour.rgb, char_colour, burn * 0.80);
-			colour.rgb = mix(colour.rgb, heat_ramp(0.30 + pulse * 0.55), cracks * burn * pulse);
-		}
+		colour = apply_burn(colour, material_id, pixel, condition);
+
 		colour = colour;
 	
 			break;
@@ -3442,7 +3438,7 @@ vec4 apply_structured_fill(
 	colour = colour;
 	}
 	}
-	if (burn_finish) colour = apply_burn(colour, pixel, condition);
+	if (burn_finish) colour = apply_burn(colour, material_id, pixel, condition);
 	return colour;
 }
 

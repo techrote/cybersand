@@ -50,7 +50,7 @@ def sprinkler(plug='phosphor-panel', tank=16):
         if tank: c.rect(77, 56-tank, 18, tank, 'water')
         c.rect(126, 64, 32, 3, 'wall').rect(130, 58, 14, 6, 'gunpowder').rect(144, 40, 2, 24, 'phosphor-panel').rect(146, 40, 12, 24, 'sand').rect(158, 36, 2, 31, 'wall')
     return d
-SP = [('beam burns', (50, 58, 20, 8), 'wood*', 10), ('water breaks out', (70, 58, 32, 50), 'water', 20), ('beam is out and charred', (50, 58, 80, 8), 'charred-timber', 4), ('powder store survives', (128, 40, 18, 24), 'gunpowder', 60, 2100)]
+SP = [('beam burns', (50, 58, 20, 8), 'wood*', 10), ('water breaks out', (70, 58, 32, 50), 'water', 20), ('beam is out and charred', (50, 58, 80, 8), 'charred-timber', 4), ('powder store survives', (128, 40, 18, 24), 'gunpowder', 60, 1900)]
 SPB = [('beam burns', (50, 58, 20, 8), 'wood*', 10), ('fire reaches the store', (126, 40, 18, 24), 'fire', 10), ('panel burns, sand slides in', (126, 44, 18, 20), 'sand', 40)]
 def lock(plug='adobe-brick', bedm='sodium', fuse='magnesium-plate'):
     """water softens a clay wall, runs onto sodium, whose fire climbs a fuse and opens a brine tank"""
