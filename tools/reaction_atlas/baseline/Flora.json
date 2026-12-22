@@ -1,12 +1,12 @@
 {
 "grid": "Flora",
-"sha256": "311fff93152a90b499f4f1b2f3ff44060f34ba9c8b63a9898635208be343e89e",
+"sha256": "6e7a79ddeb341fcb102b406e8d7ffefb1e795cc885f57b3172e6453bb8b4a3be",
 "width": 2240,
 "height": 768,
 "ticks": 2400,
 "workers": 2,
 "shells_intact": true,
-"ms_per_tick": 17.19,
+"ms_per_tick": 14.86,
 "pockets": {
 "F01A": {
 "role": "working",

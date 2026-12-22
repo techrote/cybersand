@@ -1,12 +1,12 @@
 {
 "grid": "Showcases",
-"sha256": "59350d0c60eb38d6a0822e7cc39ccf9f0bb0669865fe59dadbc3f1e16808bde4",
+"sha256": "bf73f6b084ac9b5929b7761cbe7547ddba512fc7b62b3101ee94b34cdd6f6e22",
 "width": 1024,
 "height": 512,
 "ticks": 2400,
 "workers": 2,
 "shells_intact": true,
-"ms_per_tick": 7.39,
+"ms_per_tick": 0.73,
 "pockets": {
 "X1A": {
 "role": "working",
@@ -37,8 +37,8 @@
 "memory-mesh": 1800
 },
 "lit": {
-"synaptech": 5,
-"memory-mesh": 247
+"memory-mesh": 247,
+"synaptech": 5
 }
 },
 {
@@ -49,8 +49,8 @@
 "memory-mesh": 1800
 },
 "lit": {
-"synaptech": 6,
-"memory-mesh": 648
+"memory-mesh": 648,
+"synaptech": 6
 }
 },
 {
@@ -61,14 +61,14 @@
 "memory-mesh": 1800
 },
 "lit": {
-"synaptech": 6,
-"memory-mesh": 1188
+"memory-mesh": 1188,
+"synaptech": 6
 }
 }
 ],
 "lit_peak": {
-"synaptech": 20,
-"memory-mesh": 1800
+"memory-mesh": 1800,
+"synaptech": 20
 },
 "lit_end": {
 "memory-mesh": 1800
@@ -271,16 +271,16 @@ null
 "water": 2016,
 "fire": 18,
 "sodium": 960,
-"glass": 40,
+"glass": 96,
 "magnesium-plate": 12,
 "tide-kelp": 1
 },
 "end": {
 "wall": 3484,
-"water": 2041,
+"water": 2022,
 "sodium": 960,
-"glass": 40,
-"tide-kelp": 40
+"glass": 96,
+"tide-kelp": 24
 },
 "first": 8,
 "last": 260,
@@ -303,12 +303,12 @@ null
 "tick": 88,
 "cells": {
 "wall": 3484,
-"water": 2134,
+"water": 2135,
 "smoke": 24,
 "fire": 6,
 "steam": 24,
 "sodium": 960,
-"glass": 40,
+"glass": 96,
 "tide-kelp": 1
 },
 "lit": {}
@@ -317,13 +317,13 @@ null
 "tick": 224,
 "cells": {
 "wall": 3484,
-"water": 2132,
+"water": 2112,
 "smoke": 26,
 "fire": 4,
 "steam": 12,
 "sodium": 960,
-"glass": 40,
-"tide-kelp": 27
+"glass": 96,
+"tide-kelp": 11
 },
 "lit": {}
 },
@@ -331,11 +331,11 @@ null
 "tick": 720,
 "cells": {
 "wall": 3484,
-"water": 2041,
+"water": 2031,
 "smoke": 30,
 "sodium": 960,
-"glass": 40,
-"tide-kelp": 40
+"glass": 96,
+"tide-kelp": 24
 },
 "lit": {}
 }
@@ -349,7 +349,7 @@ null
 ],
 [
 "kelp wakes",
-168
+212
 ],
 [
 "curtain reaches the roof",
@@ -387,9 +387,9 @@ null
 ],
 "end": {
 "wall": 3484,
-"water": 3664,
-"smoke": 12,
-"glass": 40
+"water": 3731,
+"smoke": 33,
+"glass": 96
 }
 }
 },
@@ -398,37 +398,37 @@ null
 "caption": "PAINT ICE 9 IN THE MOAT",
 "exp": "X4",
 "start": {
-"water": 246,
+"water": 116,
 "ice": 4,
-"steel-plate": 5036,
+"steel-plate": 5322,
 "edge-weaver": 1,
 "giant-redwood": 1
 },
 "end": {
-"ice": 284,
-"steel-plate": 5036,
-"scar-tissue": 74,
+"ice": 136,
+"steel-plate": 5322,
+"scar-tissue": 48,
 "edge-weaver": 1,
 "giant-redwood": 217
 },
 "first": 4,
-"last": 1416,
+"last": 720,
 "verdict": "completed",
 "why": "4 of 4 stages reached",
 "new": {
 "scar-tissue": {
 "first": 4,
-"peak": 74,
-"peak_tick": 1336
+"peak": 48,
+"peak_tick": 608
 }
 },
 "stages": [
 {
 "tick": 88,
 "cells": {
-"water": 239,
+"water": 102,
 "ice": 29,
-"steel-plate": 5036,
+"steel-plate": 5322,
 "scar-tissue": 11,
 "edge-weaver": 1,
 "giant-redwood": 1
@@ -440,10 +440,10 @@ null
 {
 "tick": 224,
 "cells": {
-"water": 232,
-"ice": 54,
-"steel-plate": 5036,
-"scar-tissue": 18,
+"water": 81,
+"ice": 55,
+"steel-plate": 5322,
+"scar-tissue": 19,
 "edge-weaver": 1,
 "giant-redwood": 1
 },
@@ -454,12 +454,11 @@ null
 {
 "tick": 720,
 "cells": {
-"water": 123,
-"ice": 168,
-"steel-plate": 5036,
-"scar-tissue": 39,
+"ice": 136,
+"steel-plate": 5322,
+"scar-tissue": 48,
 "edge-weaver": 1,
-"giant-redwood": 1
+"giant-redwood": 217
 },
 "lit": {
 "edge-weaver": 1
@@ -479,20 +478,20 @@ null
 ],
 [
 "weaver is on the ice",
-488
+272
 ],
 [
 "weaver reaches the far bank",
-1336
+608
 ],
 [
 "giant-redwood wakes",
-1336
+608
 ]
 ],
 "energy": {
 "giant-redwood": 8,
-"edge-weaver": 22
+"edge-weaver": 48
 },
 "break": {
 "change": "brine 24 moat",
@@ -518,8 +517,8 @@ null
 ],
 "end": {
 "ice": 4,
-"brine": 246,
-"steel-plate": 5036,
+"brine": 116,
+"steel-plate": 5322,
 "scar-tissue": 11,
 "edge-weaver": 1,
 "giant-redwood": 1
@@ -532,18 +531,17 @@ null
 "exp": "X5",
 "start": {
 "wall": 832,
-"wood": 48,
+"wood": 24,
 "brine": 2680,
 "bare-iron": 4284,
 "grey-goo": 40
 },
 "end": {
 "wall": 832,
-"wood": 1,
 "brine": 2680,
-"rusted-steel": 263,
-"bare-iron": 4021,
-"nano-waste": 87
+"rusted-steel": 267,
+"bare-iron": 4017,
+"nano-waste": 64
 },
 "first": 4,
 "last": 1500,
@@ -552,12 +550,12 @@ null
 "new": {
 "nano-waste": {
 "first": 16,
-"peak": 87,
+"peak": 64,
 "peak_tick": 200
 },
 "rusted-steel": {
-"first": 60,
-"peak": 263,
+"first": 44,
+"peak": 267,
 "peak_tick": 1500
 }
 },
@@ -566,12 +564,11 @@ null
 "tick": 88,
 "cells": {
 "wall": 832,
-"wood": 1,
 "brine": 2680,
-"rusted-steel": 13,
-"bare-iron": 4271,
-"nano-waste": 44,
-"grey-goo": 43
+"rusted-steel": 19,
+"bare-iron": 4265,
+"nano-waste": 23,
+"grey-goo": 41
 },
 "lit": {}
 },
@@ -579,11 +576,10 @@ null
 "tick": 224,
 "cells": {
 "wall": 832,
-"wood": 1,
 "brine": 2680,
-"rusted-steel": 103,
-"bare-iron": 4181,
-"nano-waste": 87
+"rusted-steel": 119,
+"bare-iron": 4165,
+"nano-waste": 64
 },
 "lit": {}
 },
@@ -591,11 +587,10 @@ null
 "tick": 720,
 "cells": {
 "wall": 832,
-"wood": 1,
 "brine": 2680,
-"rusted-steel": 251,
-"bare-iron": 4033,
-"nano-waste": 87
+"rusted-steel": 256,
+"bare-iron": 4028,
+"nano-waste": 64
 },
 "lit": {}
 }
@@ -609,22 +604,22 @@ null
 ],
 [
 "brine escapes",
-40
+24
 ],
 [
 "hull rusts",
-168
+144
 ]
 ],
 "energy": {},
 "break": {
-"change": "inhibitor-cell 148 over the shutter",
+"change": "steel-plate 62 shutter",
 "stage": "brine escapes",
 "blocked": true,
 "chain": [
 [
 "goo eats the shutter",
-4
+null
 ],
 [
 "brine escapes",
@@ -637,11 +632,10 @@ null
 ],
 "end": {
 "wall": 832,
-"wood": 20,
-"brine": 2678,
+"brine": 2680,
+"steel-plate": 24,
 "bare-iron": 4284,
-"nano-waste": 68,
-"inhibitor-cell": 2
+"nano-waste": 40
 }
 }
 },
@@ -751,15 +745,15 @@ null
 "exp": "X7",
 "start": {
 "glass": 928,
-"conductive-granules": 24,
-"synaptech": 175,
+"conductive-granules": 96,
+"synaptech": 238,
 "pulse-cell": 1,
 "memory-mesh": 825
 },
 "end": {
 "glass": 928,
-"conductive-granules": 24,
-"synaptech": 175,
+"conductive-granules": 96,
+"synaptech": 238,
 "pulse-cell": 1,
 "memory-mesh": 825
 },
@@ -773,60 +767,60 @@ null
 "tick": 88,
 "cells": {
 "glass": 928,
-"conductive-granules": 24,
-"synaptech": 175,
+"conductive-granules": 96,
+"synaptech": 238,
 "pulse-cell": 1,
 "memory-mesh": 825
 },
 "lit": {
+"synaptech": 18,
 "pulse-cell": 1,
-"conductive-granules": 19,
-"synaptech": 20
+"conductive-granules": 52
 }
 },
 {
 "tick": 224,
 "cells": {
 "glass": 928,
-"conductive-granules": 24,
-"synaptech": 175,
+"conductive-granules": 96,
+"synaptech": 238,
 "pulse-cell": 1,
 "memory-mesh": 825
 },
 "lit": {
+"memory-mesh": 825,
+"synaptech": 49,
 "pulse-cell": 1,
-"conductive-granules": 23,
-"synaptech": 32,
-"memory-mesh": 400
+"conductive-granules": 52
 }
 },
 {
 "tick": 720,
 "cells": {
 "glass": 928,
-"conductive-granules": 24,
-"synaptech": 175,
+"conductive-granules": 96,
+"synaptech": 238,
 "pulse-cell": 1,
 "memory-mesh": 825
 },
 "lit": {
+"memory-mesh": 825,
+"synaptech": 64,
 "pulse-cell": 1,
-"conductive-granules": 23,
-"synaptech": 54,
-"memory-mesh": 400
+"conductive-granules": 60
 }
 }
 ],
 "lit_peak": {
+"memory-mesh": 825,
+"synaptech": 77,
 "pulse-cell": 1,
-"conductive-granules": 24,
-"synaptech": 59,
-"memory-mesh": 400
+"conductive-granules": 71
 },
 "lit_end": {
-"conductive-granules": 23,
-"synaptech": 37,
-"memory-mesh": 400
+"memory-mesh": 825,
+"synaptech": 54,
+"conductive-granules": 57
 },
 "chain": [
 [
@@ -835,7 +829,7 @@ null
 ],
 [
 "ON lights",
-144
+192
 ],
 [
 "still ringing at 2000",
@@ -843,10 +837,10 @@ null
 ]
 ],
 "energy": {
-"synaptech": 96,
+"synaptech": 125,
 "pulse-cell": 0,
 "memory-mesh": 0,
-"conductive-granules": 15
+"conductive-granules": 29
 },
 "break": {
 "change": "sand 2 dropped",
@@ -867,9 +861,9 @@ null
 ]
 ],
 "end": {
-"sand": 24,
+"sand": 96,
 "glass": 928,
-"synaptech": 175,
+"synaptech": 238,
 "pulse-cell": 1,
 "memory-mesh": 825
 }
@@ -893,8 +887,8 @@ null
 },
 "end": {
 "wall": 132,
-"water": 575,
-"ice": 141,
+"water": 587,
+"ice": 142,
 "glass": 232,
 "neon-cyan": 93,
 "neon-magenta": 35,
@@ -906,11 +900,11 @@ null
 "first": 16,
 "last": 1008,
 "verdict": "completed",
-"why": "5 of 5 stages reached",
+"why": "4 of 4 stages reached",
 "new": {
 "water": {
 "first": 20,
-"peak": 763,
+"peak": 773,
 "peak_tick": 900
 },
 "fire": {
@@ -977,9 +971,9 @@ null
 "tick": 720,
 "cells": {
 "wall": 132,
-"water": 587,
+"water": 602,
 "smoke": 22,
-"ice": 133,
+"ice": 134,
 "steam": 31,
 "glass": 217,
 "molten-glass": 15,
@@ -1001,16 +995,12 @@ null
 24
 ],
 [
-"quartz strands",
-24
-],
-[
 "ice strands",
-28
+20
 ],
 [
 "neon-amber strands",
-24
+20
 ],
 [
 "strands still hang at 2000",
@@ -1020,15 +1010,11 @@ null
 "energy": {},
 "break": {
 "change": "rockets carry nothing",
-"stage": "quartz strands",
+"stage": "ice strands",
 "blocked": true,
 "chain": [
 [
 "rockets write neon-cyan",
-null
-],
-[
-"quartz strands",
 null
 ],
 [

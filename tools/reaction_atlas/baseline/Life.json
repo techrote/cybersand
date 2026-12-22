@@ -1,12 +1,12 @@
 {
 "grid": "Life",
-"sha256": "10daad884f8031b68c2e34abaaa9317a4c7e9b371430c91594ca8af2ee03741c",
+"sha256": "b72b5fb3e0083a9be70943c3ebdafd47679dc1e3dd45fa9126152c359c02d602",
 "width": 1344,
 "height": 704,
 "ticks": 2200,
 "workers": 2,
 "shells_intact": true,
-"ms_per_tick": 8.0,
+"ms_per_tick": 7.19,
 "pockets": {
 "L01A": {
 "role": "working",

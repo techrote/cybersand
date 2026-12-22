@@ -10,6 +10,7 @@ GRIDS = {'Contact-Wet': grid_contact.wet, 'Contact-Hot': grid_contact.hot, 'Stat
 BASE = HERE/'baseline'
 GAS = {'smoke', 'steam', 'foam', 'fire'}
 LIT = {'memory-mesh', 'synaptech', 'pulse-cell', 'metal', 'conductive-granules', 'edge-weaver', 'nutrient-vein', 'branchite'}|{m['name'] for m in MAT if m['kernel'] in ('Combustible', 'Coal')}
+GLOW = {m['name'] for m in MAT if m['kernel'] in ('Combustible', 'Coal')}         # flicker on lava forever; says it runs, not that it progresses
 def cut(f, i): return f[i['y']:i['y']+i['h'], i['x']:i['x']+i['w']]
 def lit(q):
     out = {}
@@ -32,7 +33,7 @@ def verdict(rows, end, i, energy):
     keep = lambda c: {m: n for m, n in c.items() if m not in GAS or m in c0}
     last = 0
     for (ta, a, la), (tb, b, lb) in zip(rows, rows[1:]):
-        a, b = keep(a), keep(b)
+        a, b = keep(a), keep(b); la, lb = ({m: n for m, n in l.items() if m not in GLOW} for l in (la, lb))
         if any(not (a.get(m, 0) == b.get(m, 0) or m in ('water', 'brine') and near(a.get(m, 0), b.get(m, 0), m)) for m in {*a, *b}) or la != lb: last = tb
     gone = [m for m, n in c0.items() if c1.get(m, 0) <= .02*n]
     solid = lambda c: {m: n for m, n in c.items() if m not in GAS and m not in ('water', 'brine')}
@@ -59,7 +60,7 @@ def measure(name, out, workers=2, frames=False, shift=(0, 0)):
     g = GRIDS[name]()
     if any(shift): g = g.shifted(*shift)
     run = grid_mech.armed(g) if name in ('Mechanisms', 'Showcases') else g
-    fr, log = lab(run, schedule(g.ticks), Path(out)/(name+'_%d_%d' % shift if any(shift) else name), workers)
+    fr, log = (grid_mech.solo if run is not g else lab)(g, schedule(g.ticks), Path(out)/(name+'_%d_%d' % shift if any(shift) else name), workers)
     en = ENERGY[run.sha]
     pockets = {}
     for i in g.index:
@@ -107,7 +108,7 @@ def broken(pockets, out, workers, ticks):
     for e in g.exps:
         p = e.pockets[0]; name, p.draw, idx, *ink = p.breaks[0]; p.idx = idx; p.change = name
         if ink: p.gate = (*p.gate[:4], ink[0])
-    g = Grid(g.name, g.title, g.w, g.exps); fr, _ = lab(grid_mech.armed(g), schedule(ticks), Path(out)/'Showcases_broken', workers)
+    g = Grid(g.name, g.title, g.w, g.exps); fr, _ = grid_mech.solo(g, schedule(ticks), Path(out)/'Showcases_broken', workers)
     for i in g.index:
         q = grid_mech.stages(fr, i)
         pockets[i['pocket']]['break'] = dict(change=i['p'].change, stage=q[i['p'].idx][0], blocked=q[i['p'].idx][1] is None, chain=q, end=counts(cut(fr[-1][1], i)[..., 0]))
@@ -120,18 +121,18 @@ if __name__ == '__main__':
     a = sys.argv[1:]; w = 2
     if '--workers' in a: k = a.index('--workers'); w = int(a[k+1]); del a[k:k+2]
     mode, out, names = a[0], a[1], a[2:] or list(GRIDS)
-    if mode == 'shift':                                 # the same layouts at three other canvas positions
+    if mode == 'shift':    # the same layouts at three other canvas positions, nine for the chains
         base = {n: json.loads((Path(out)/f'{n}.json').read_text(encoding='utf8')) for n in names}; tab = {}
-        with cf.ProcessPoolExecutor(3) as ex:
-            jobs = [(n, s, ex.submit(measure, n, out, 2, False, s)) for n in names for s in ((13, 7), (37, 26), (50, 61))]
+        with cf.ProcessPoolExecutor(1 if set(names) <= {'Mechanisms', 'Showcases'} else 3) as ex:
+            jobs = [(n, s, ex.submit(measure, n, out, 2, False, s)) for n in names for s in ((13, 7), (37, 26), (50, 61))+(((6, 33), (27, 48), (1, 1), (3, 2), (22, 15), (45, 12)) if n in ('Mechanisms', 'Showcases') else ())]
             for n, s, f in jobs:
                 for k, p in f.result()['pockets'].items(): tab.setdefault(n, {}).setdefault(k, []).append([list(s), p['verdict'], p['first'], p['last']])
         for n in names:
             for k, v in tab[n].items():
                 same = sum(q[1] == base[n]['pockets'][k]['verdict'] for q in v)
-                if same < 3: print(n, k, base[n]['pockets'][k]['caption'], '|', base[n]['pockets'][k]['verdict'], '|', [q[1] for q in v])
-        (Path(out)/'shift.json').write_text(json.dumps(tab)+'\n'); sys.exit(0)
-    ok = True
+                if same < len(v): print(n, k, base[n]['pockets'][k]['caption'], '|', base[n]['pockets'][k]['verdict'], '|', [q[1] for q in v])
+        f = Path(out)/'shift.json'; f.write_text(json.dumps({**(json.loads(f.read_text()) if f.is_file() else {}), **tab})+'\n'); sys.exit(0)
+    ok = True; names = sorted(names, key=lambda n: ['Contact-Hot', 'Contact-Wet', 'States', 'Flora', 'Mechanisms', 'Showcases', 'Life', 'Smart'].index(n))   # slowest first
     with cf.ProcessPoolExecutor(3 if w < 3 else 2) as ex:  # at most six simulation threads, so the PC stays usable
         for n, f in [(n, ex.submit(measure, n, out, w)) for n in names]:
             r = f.result(); line = f"{n}: {len(r['pockets'])} pockets, {r['ticks']} ticks, {r['ms_per_tick']} ms/tick, shells intact {r['shells_intact']}"

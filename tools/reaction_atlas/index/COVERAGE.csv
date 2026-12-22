@@ -1,0 +1,153 @@
+﻿kind,behaviour,source_id,grid,experiments,status,evidence,first_change_tick
+pair rule,lava 8 + water 3 > stone 13 + steam 22,int.pair.lava-water.quench.v1,Atlas-1A-Contact-Wet,W01,proven,"stuck halfway: left: water, lava",4
+pair rule,fire 6 + water 3 > smoke 4 + steam 22,int.pair.fire-water.extinguish.v1,Atlas-1A-Contact-Wet,W02,proven,ran until depleted: used up: fire,4
+pair rule,water 3 + salt 23 > brine 24 + brine 24,int.pair.water-salt.dissolve.v1,Atlas-1A-Contact-Wet,W03,proven,"stuck halfway: left: water, salt",4
+pair rule,water 3 + sodium 25 > steam 22 + fire 6,int.pair.water-sodium.react.v1,Atlas-1A-Contact-Wet,W04,proven,ran until depleted: used up: sodium,4
+pair rule,brine 24 + sodium 25 > steam 22 + fire 6,int.pair.brine-sodium.react.v1,Atlas-1A-Contact-Wet,W05,proven,ran until depleted: used up: sodium,4
+pair rule,water 3 + toxic-sludge 32 > water 3 + water 3,int.pair.water-toxic-sludge.purify.v1,Atlas-1A-Contact-Wet,W06,proven,ran until depleted: used up: toxic-sludge,4
+pair rule,steam 22 + ice 9 > water 3 + ice 9,int.pair.steam-ice.condense.v1,Atlas-1A-Contact-Wet,W07,proven,ran until depleted: used up: steam,4
+pair rule,water 3 + molten-glass 36 > steam 22 + glass 35,int.pair.water-molten-glass.quench.v1,Atlas-1A-Contact-Wet,W08,proven,"stuck halfway: left: water, molten-glass",4
+pair rule,lava 8 + glass 35 > lava 8 + molten-glass 36,int.pair.lava-glass.melt.v1,Atlas-1B-Contact-Hot,H01,proven,ran until depleted: used up: glass,4
+pair rule,acid 12 + metal 28 > smoke 4 + rust 29,int.pair.acid-metal.corrosion.v1,Atlas-1A-Contact-Wet,W09,proven,ran until depleted: used up: metal,4
+pair rule,fire 6 + gunpowder 26 > fire 6 + fire 6,int.pair.fire-gunpowder.ignite.v1,Atlas-1B-Contact-Hot,H02,proven,"ran until depleted: used up: fire, gunpowder",4
+pair rule,spark 34 + gunpowder 26 > empty + fire 6,int.pair.spark-gunpowder.ignite.v1,Atlas-1B-Contact-Hot,H03,proven,"ran until depleted: used up: gunpowder, spark",4
+pair rule,spark 34 + oil 16 > empty + fire 6,int.pair.spark-oil.ignite.v1,Atlas-1B-Contact-Hot,H04,proven,"ran until depleted: used up: oil, spark",4
+pair rule,fire 6 + brine 24 > steam 22 + salt 23,int.pair.fire-brine.evaporate.v1,Atlas-1A-Contact-Wet,W10,proven,ran until depleted: used up: fire,4
+pair rule,acid 12 + marble 98 > foam 37 + salt 23,int.pair.acid-marble.effervesce.v1,Atlas-1A-Contact-Wet,W11,proven,ran until depleted: used up: marble,4
+pair rule,acid 12 + chalk-block 99 > foam 37 + dust 14,int.pair.acid-chalk.effervesce.v1,Atlas-1A-Contact-Wet,W12,proven,ran until depleted: used up: chalk-block,4
+pair rule,water 3 + chalk-block 99 > water 3 + paste 20,int.pair.water-chalk.soften.v1,Atlas-1A-Contact-Wet,W13,only with Wave Flow switched off,"Default Workbench: pocket A had no change in the whole run. After Water Lab > law ""FreeMass original"" > Apply, the same save showed the products by tick 61.",
+pair rule,lava 8 + basalt-columns 100 > lava 8 + lava 8,int.pair.lava-basalt.remelt.v1,Atlas-1B-Contact-Hot,H05,proven,still running: changing at tick 1196,4
+pair rule,lava 8 + obsidian 101 > lava 8 + molten-glass 36,int.pair.lava-obsidian.remelt.v1,Atlas-1B-Contact-Hot,H06,proven,ran until depleted: used up: obsidian,4
+pair rule,water 3 + adobe-brick 102 > water 3 + paste 20,int.pair.water-adobe.erode.v1,Atlas-1A-Contact-Wet,W14,only with Wave Flow switched off,"Default Workbench: pocket A had no change in the whole run. After Water Lab > law ""FreeMass original"" > Apply, the same save showed the products by tick 61.",
+pair rule,lava 8 + adobe-brick 102 > lava 8 + red-brick 43,int.pair.lava-adobe.fire.v1,Atlas-1B-Contact-Hot,H07,proven,"stuck halfway: left: lava, adobe-brick",4
+pair rule,fire 6 + raw-clay 103 > fire 6 + terracotta-tile 48,int.pair.fire-raw-clay.fire.v1,Atlas-1B-Contact-Hot,H08,proven,ran until depleted: used up: fire,4
+pair rule,lava 8 + raw-clay 103 > lava 8 + terracotta-tile 48,int.pair.lava-raw-clay.fire.v1,Atlas-1B-Contact-Hot,H09,proven,"stuck halfway: left: lava, raw-clay",4
+pair rule,water 3 + raw-clay 103 > water 3 + paste 20,int.pair.water-raw-clay.slake.v1,Atlas-1A-Contact-Wet,W15,only with Wave Flow switched off,"Default Workbench: pocket A had no change in the whole run. After Water Lab > law ""FreeMass original"" > Apply, the same save showed the products by tick 61.",
+pair rule,fire 6 + packed-snow 105 > steam 22 + water 3,int.pair.fire-packed-snow.melt.v1,Atlas-1B-Contact-Hot,H10,proven,ran until depleted: used up: fire,4
+pair rule,lava 8 + packed-snow 105 > stone 13 + steam 22,int.pair.lava-packed-snow.quench.v1,Atlas-1B-Contact-Hot,H11,proven,ran until depleted: used up: lava,4
+pair rule,steam 22 + packed-snow 105 > water 3 + packed-snow 105,int.pair.steam-packed-snow.condense.v1,Atlas-1A-Contact-Wet,W16,proven,ran until depleted: used up: steam,4
+pair rule,salt 23 + packed-snow 105 > brine 24 + slush 21,int.pair.salt-packed-snow.thaw.v1,Atlas-1A-Contact-Wet,W17,proven,"stuck halfway: left: salt, packed-snow",4
+pair rule,molten-glass 36 + packed-snow 105 > glass 35 + steam 22,int.pair.molten-glass-packed-snow.quench.v1,Atlas-1B-Contact-Hot,H12,proven,"stuck halfway: left: molten-glass, packed-snow",4
+pair rule,water 3 + rock-salt-block 106 > brine 24 + salt 23,int.pair.water-rock-salt.dissolve.v1,Atlas-1A-Contact-Wet,W18,only with Wave Flow switched off,"Default Workbench: pocket A had no change in the whole run. After Water Lab > law ""FreeMass original"" > Apply, the same save showed the products by tick 61.",
+pair rule,water 3 + gypsum-board 107 > water 3 + paste 20,int.pair.water-gypsum.soak.v1,Atlas-1A-Contact-Wet,W19,only with Wave Flow switched off,"Default Workbench: pocket A had no change in the whole run. After Water Lab > law ""FreeMass original"" > Apply, the same save showed the products by tick 61.",
+pair rule,fire 6 + gypsum-board 107 > fire 6 + dust 14,int.pair.fire-gypsum.calcine.v1,Atlas-1B-Contact-Hot,H13,proven,ran until depleted: used up: fire,16
+pair rule,water 3 + quicklime-block 108 > steam 22 + cement 30,int.pair.water-quicklime.slake.v1,Atlas-1A-Contact-Wet,W20,only with Wave Flow switched off,"Default Workbench: pocket A had no change in the whole run. After Water Lab > law ""FreeMass original"" > Apply, the same save showed the products by tick 61.",
+pair rule,water 3 + rammed-earth 109 > water 3 + sand 2,int.pair.water-rammed-earth.erode.v1,Atlas-1A-Contact-Wet,W21,only with Wave Flow switched off,"Default Workbench: pocket A had no change in the whole run. After Water Lab > law ""FreeMass original"" > Apply, the same save showed the products by tick 61.",
+pair rule,fire 6 + sandbag 110 > fire 6 + sand 2,int.pair.fire-sandbag.burn.v1,Atlas-1B-Contact-Hot,H14,proven,"ran until depleted: used up: fire, sandbag",4
+pair rule,acid 12 + zinc-sheet 113 > smoke 4 + salt 23,int.pair.acid-zinc.dissolve.v1,Atlas-1A-Contact-Wet,W22,proven,ran until depleted: used up: zinc-sheet,4
+pair rule,fire 6 + magnesium-plate 115 > fire 6 + fire 6,int.pair.fire-magnesium.ignite.v1,Atlas-1B-Contact-Hot,H15,proven,"ran until depleted: used up: fire, magnesium-plate",4
+pair rule,spark 34 + magnesium-plate 115 > empty + fire 6,int.pair.spark-magnesium.ignite.v1,Atlas-1B-Contact-Hot,H16,proven,ran until depleted: used up: spark,4
+pair rule,spark 34 + thermite-brick 116 > empty + lava 8,int.pair.spark-thermite.ignite.v1,Atlas-1B-Contact-Hot,H17,proven,ran until depleted: used up: spark,4
+pair rule,fire 6 + thermite-brick 116 > lava 8 + lava 8,int.pair.fire-thermite.ignite.v1,Atlas-1B-Contact-Hot,H18,proven,ran until depleted: used up: fire,4
+pair rule,water 3 + bare-iron 117 > water 3 + rusted-steel 65,int.pair.water-bare-iron.rust.v1,Atlas-1A-Contact-Wet,W23,only with Wave Flow switched off,"Default Workbench: pocket A had no change in the whole run. After Water Lab > law ""FreeMass original"" > Apply, the same save showed the products by tick 61.",
+pair rule,brine 24 + bare-iron 117 > brine 24 + rusted-steel 65,int.pair.brine-bare-iron.rust.v1,Atlas-1A-Contact-Wet,W24,proven,"stuck halfway: left: brine, bare-iron",4
+pair rule,acid 12 + bare-iron 117 > smoke 4 + rust 29,int.pair.acid-bare-iron.corrode.v1,Atlas-1A-Contact-Wet,W25,proven,ran until depleted: used up: bare-iron,4
+pair rule,lava 8 + glass-block 120 > lava 8 + molten-glass 36,int.pair.lava-glass-block.melt.v1,Atlas-1B-Contact-Hot,H19,proven,ran until depleted: used up: glass-block,4
+pair rule,lava 8 + frosted-glass 121 > lava 8 + molten-glass 36,int.pair.lava-frosted-glass.melt.v1,Atlas-1B-Contact-Hot,H20,proven,ran until depleted: used up: frosted-glass,4
+pair rule,lava 8 + quartz-crystal 122 > lava 8 + molten-glass 36,int.pair.lava-quartz.fuse.v1,Atlas-1B-Contact-Hot,H21,proven,ran until depleted: used up: quartz-crystal,8
+pair rule,lava 8 + uranium-glass 123 > lava 8 + molten-glass 36,int.pair.lava-uranium-glass.melt.v1,Atlas-1B-Contact-Hot,H22,proven,ran until depleted: used up: uranium-glass,4
+pair rule,water 3 + sugar-glass 124 > water 3 + paste 20,int.pair.water-sugar-glass.dissolve.v1,Atlas-1A-Contact-Wet,W26,only with Wave Flow switched off,"Default Workbench: pocket A had no change in the whole run. After Water Lab > law ""FreeMass original"" > Apply, the same save showed the products by tick 61.",
+pair rule,fire 6 + sugar-glass 124 > smoke 4 + coal 27,int.pair.fire-sugar-glass.caramelise.v1,Atlas-1B-Contact-Hot,H23,proven,still running: changing at tick 1200,4
+pair rule,fire 6 + wax-block 125 > fire 6 + oil 16,int.pair.fire-wax.melt.v1,Atlas-1B-Contact-Hot,H24,proven,still running: changing at tick 1200,4
+pair rule,lava 8 + wax-block 125 > lava 8 + oil 16,int.pair.lava-wax.melt.v1,Atlas-1B-Contact-Hot,H25,proven,ran until depleted: used up: wax-block,4
+pair rule,fire 6 + sulfur-block 126 > smoke 4 + fire 6,int.pair.fire-sulfur.burn.v1,Atlas-1B-Contact-Hot,H26,proven,"ran until depleted: used up: fire, sulfur-block",4
+pair rule,lava 8 + sulfur-block 126 > lava 8 + fire 6,int.pair.lava-sulfur.ignite.v1,Atlas-1B-Contact-Hot,H27,proven,ran until depleted: used up: sulfur-block,4
+pair rule,fire 6 + phosphor-panel 127 > fire 6 + fire 6,int.pair.fire-phosphor.ignite.v1,Atlas-1B-Contact-Hot,H28,proven,"ran until depleted: used up: fire, phosphor-panel",4
+pair rule,lava 8 + polymer-panel 128 > lava 8 + oil 16,int.pair.lava-polymer.melt.v1,Atlas-1B-Contact-Hot,H29,proven,ran until depleted: used up: polymer-panel,4
+pair rule,fire 6 + polymer-panel 128 > smoke 4 + oil 16,int.pair.fire-polymer.melt.v1,Atlas-1B-Contact-Hot,H30,proven,still running: changing at tick 1196,4
+kernel or family,steam 22 condenses to water 3 by age,int.kernel.steam.condense.v1,Atlas-1C-Heat-Time-State,S01,proven,ran until depleted: used up: steam,184
+kernel or family,fire 6 lives 240 ticks unless fed,int.kernel.fire.ignite-smoke.v1,Atlas-1C-Heat-Time-State,S02,proven,ran until depleted: used up: fire,4
+kernel or family,wood 7 burning,int.kernel.combustible.burn.v1,Atlas-1C-Heat-Time-State,S03,proven,ran until depleted: used up: fire,4
+kernel or family,"the twenty burnable solids on lava 8, last pocket is red-brick 43 as control",int.family.combustible-kernel,Atlas-1C-Heat-Time-State,S04,proven,"stuck halfway: left: wood, lava",4
+kernel or family,gunpowder 26 trail,int.kernel.gunpowder.hot-ignite.v1,Atlas-1C-Heat-Time-State,S05,proven,"ran until depleted: used up: fire, gunpowder",4
+kernel or family,coal 27 embers,int.kernel.coal.burn.v1,Atlas-1C-Heat-Time-State,S06,proven,still running: changing at tick 2400,4
+kernel or family,oil 16 burning,oil.burn,Atlas-1C-Heat-Time-State,S07,proven,"ran until depleted: used up: fire, oil",16
+kernel or family,dust 14 flash,dust.flash,Atlas-1C-Heat-Time-State,S08,proven,"ran until depleted: used up: fire, dust",4
+kernel or family,"spark 34 charges metal 28, end boils water 3",int.kernel.spark.charge-ignite.v1,Atlas-1C-Heat-Time-State,S09,proven,ran until depleted: used up: spark,4
+kernel or family,"spark 34 charges metal 28, end boils water 3",int.kernel.metal.charge.v1,Atlas-1C-Heat-Time-State,S09,proven,ran until depleted: used up: spark,4
+kernel or family,"spark 34 charges metal 28, end boils water 3",int.family.conductive-base-metal,Atlas-1C-Heat-Time-State,S09,proven,ran until depleted: used up: spark,4
+kernel or family,cement 30 curing to concrete 31,int.kernel.cement.cure.v1,Atlas-1C-Heat-Time-State,S10,proven,ran until depleted: used up: cement,376
+kernel or family,molten-glass 36 cooling to glass 35,int.kernel.molten-glass.cool.v1,Atlas-1C-Heat-Time-State,S11,proven,ran until depleted: used up: molten-glass,720
+kernel or family,lava 8 lights only burnables,int.kernel.lava.contact.v1,Atlas-1C-Heat-Time-State,S12,proven,runs without using anything up: no starting material lost,4
+kernel or family,lava 8 lights only burnables,int.family.hot-source,Atlas-1C-Heat-Time-State,S12,proven,runs without using anything up: no starting material lost,4
+kernel or family,ice 9 freezing and melting,int.kernel.ice.phase.v1,Atlas-1C-Heat-Time-State,S13,proven,ran until depleted: used up: water,4
+kernel or family,ice 9 freezing and melting,int.family.aqueous-contact,Atlas-1C-Heat-Time-State,S13,proven,ran until depleted: used up: water,4
+kernel or family,acid 12 strength is finite,int.kernel.acid.corrosion.v1,Atlas-1C-Heat-Time-State,S14,proven,still running: changing at tick 2400,4
+kernel or family,cloner 5 copies its first neighbour,int.kernel.cloner.capture-emit.v1,Atlas-1C-Heat-Time-State,S15,proven,"stuck halfway: left: water, cloner",4
+kernel or family,cloner 5 copies its first neighbour,int.family.special-agent,Atlas-1C-Heat-Time-State,S15,proven,"stuck halfway: left: water, cloner",4
+kernel or family,"rocket 17 launches when hot, leaves its payload",int.kernel.rocket.trigger.v1,Atlas-1C-Heat-Time-State,S16,proven,"ran until depleted: used up: fire, rocket",4
+kernel or family,foam 37 vanishes by age,int.kernel.foam.lifecycle.v1,Atlas-1C-Heat-Time-State,S17,proven,ran until depleted: used up: foam,120
+kernel or family,"fuel-gas 132 rises, needs heat",exotic.fuel-gas,Atlas-1C-Heat-Time-State,S18,proven,ran until depleted: used up: fuel-gas,8
+kernel or family,flammable-vapour 133 sinks and expires,exotic.flammable-vapour,Atlas-1C-Heat-Time-State,S19,proven,ran until depleted: used up: flammable-vapour,24
+kernel or family,resin 135 curing to cured-resin 136,exotic.resin,Atlas-1C-Heat-Time-State,S20,proven,ran until depleted: used up: resin,260
+kernel or family,aerogel 137 soaks oil 16,exotic.aerogel,Atlas-1C-Heat-Time-State,S21,proven,"stuck halfway: left: oil, aerogel",4
+kernel or family,crystal-solution 161 grows quartz-crystal 122,artistic.crystal-solution,Atlas-1C-Heat-Time-State,S22,proven,still running: changing at tick 2400,4
+kernel or family,wick-fibre 162 lifts oil 16,artistic.wick-fibre,Atlas-1C-Heat-Time-State,S23,proven,"stuck halfway: left: oil, wick-fibre",4
+kernel or family,reactive-foam 163 sets to aerogel 137,artistic.reactive-foam,Atlas-1C-Heat-Time-State,S24,proven,ran until depleted: used up: reactive-foam,4
+kernel or family,plant 11 spends 32 energy,int.kernel.plant.growth.v1,Atlas-2A-Small-Life,L01,proven,stuck halfway: growth stopped with 10 energy unspent,4
+kernel or family,fungus 18 spreads through timber,int.kernel.fungus.growth.v1,Atlas-2A-Small-Life,L02,proven,stuck halfway: growth stopped with 4 energy unspent,4
+kernel or family,fungus 18 spreads through timber,int.family.biological-growth,Atlas-2A-Small-Life,L02,proven,stuck halfway: growth stopped with 4 energy unspent,4
+kernel or family,"seed 19 germinates on sand, plant or fungus",int.kernel.seed.germinate.v1,Atlas-2A-Small-Life,L03,proven,ran until depleted: used up: seed,8
+kernel or family,mite 15 eats what is ahead,int.kernel.mite.environment.v1,Atlas-2A-Small-Life,L04,proven,"stuck halfway: left: wood, mite, red-brick",24
+kernel or family,branch-vine 150 needs only room,living.branch-vine,Atlas-2A-Small-Life,L05,proven,ran until depleted: growth energy spent: branch-vine,4
+kernel or family,tide-kelp 151 needs water 3 beside it,living.tide-kelp,Atlas-2A-Small-Life,L06,proven,ran until depleted: growth energy spent: tide-kelp,4
+kernel or family,shore-creeper 152 follows a surface,living.shore-creeper,Atlas-2A-Small-Life,L07,proven,ran until depleted: growth energy spent: shore-creeper,4
+kernel or family,bloom-climber 153 needs a side to hold,living.bloom-climber,Atlas-2A-Small-Life,L08,proven,ran until depleted: growth energy spent: bloom-climber,4
+kernel or family,lumen-coral 154 needs only room,living.lumen-coral,Atlas-2A-Small-Life,L09,proven,ran until depleted: growth energy spent: lumen-coral,4
+kernel or family,mycelium 155 needs organic matter,living.mycelium,Atlas-2A-Small-Life,L10,proven,ran until depleted: growth energy spent: mycelium,4
+kernel or family,living-spore 156 becomes what the ground decides,living.living-spore,Atlas-2A-Small-Life,L11,proven,ran until depleted: used up: living-spore,4
+kernel or family,nibblebyte 157 grazes living plants,living.nibblebyte,Atlas-2A-Small-Life,L12,proven,ran until depleted: used up: nibblebyte,4
+kernel or family,bloomboing 158 carries bloom-climber 153 pollen,living.bloomboing,Atlas-2A-Small-Life,L13,proven,ran until depleted: used up: bloomboing,4
+kernel or family,lanternsnail 159 turns waste into nano-feed 139,living.lanternsnail,Atlas-2A-Small-Life,L14,proven,ran until depleted: used up: lanternsnail,20
+kernel or family,coilviper 160 hunts nibblebyte 157 and mite 15,living.coilviper,Atlas-2A-Small-Life,L15,proven,"ran until depleted: used up: nibblebyte, coilviper",184
+kernel or family,broad-oak 167,megaflora.broad-oak,Atlas-2B-Megaflora,F01,proven,completed: grew to 1676 cells; growth stopped with 1351 energy unspent,4
+kernel or family,spire-tree 168,megaflora.spire-tree,Atlas-2B-Megaflora,F02,proven,completed: grew to 1286 cells; growth stopped with 1225 energy unspent,4
+kernel or family,blue-conifer 169,megaflora.blue-conifer,Atlas-2B-Megaflora,F03,proven,completed: grew to 1463 cells; growth stopped with 887 energy unspent,4
+kernel or family,drywood-tree 170,megaflora.drywood-tree,Atlas-2B-Megaflora,F04,proven,completed: grew to 1455 cells; growth stopped with 993 energy unspent,4
+kernel or family,mangrove-tree 171,megaflora.mangrove-tree,Atlas-2B-Megaflora,F05,proven,completed: grew to 2041 cells; growth stopped with 5136 energy unspent,4
+kernel or family,lattice-tree 172,megaflora.lattice-tree,Atlas-2B-Megaflora,F06,proven,completed: grew to 1446 cells; growth stopped with 738 energy unspent,4
+kernel or family,meadow-grass 173,megaflora.meadow-grass,Atlas-2B-Megaflora,F07,proven,completed: grew to 1305 cells; growth stopped with 6892 energy unspent,4
+kernel or family,marsh-reed 174,megaflora.marsh-reed,Atlas-2B-Megaflora,F08,proven,completed: grew to 540 cells; growth stopped with 8261 energy unspent,4
+kernel or family,bramble-shrub 175,megaflora.bramble-shrub,Atlas-2B-Megaflora,F09,proven,completed: grew to 1914 cells; growth stopped with 7248 energy unspent,4
+kernel or family,climbing-vine 176,megaflora.climbing-vine,Atlas-2B-Megaflora,F10,proven,completed: grew to 1794 cells; growth stopped with 7173 energy unspent,4
+kernel or family,carpet-moss 177,megaflora.carpet-moss,Atlas-2B-Megaflora,F11,proven,completed: grew to 493 cells; growth stopped with 9076 energy unspent,4
+kernel or family,giant-kelp 178,megaflora.giant-kelp,Atlas-2B-Megaflora,F12,proven,completed: grew to 147 cells; growth stopped with 9422 energy unspent,4
+kernel or family,floating-fern 179,megaflora.floating-fern,Atlas-2B-Megaflora,F13,proven,completed: grew to 15 cells; growth stopped with 274 energy unspent,4
+kernel or family,myco-network 180,megaflora.myco-network,Atlas-2B-Megaflora,F14,proven,completed: grew to 203 cells; growth stopped with 6104 energy unspent,4
+kernel or family,tower-fungus 181,megaflora.tower-fungus,Atlas-2B-Megaflora,F15,proven,completed: grew to 1222 cells; growth stopped with 2732 energy unspent,4
+kernel or family,fan-coral 182,megaflora.fan-coral,Atlas-2B-Megaflora,F16,proven,completed: grew to 202 cells; growth stopped with 12887 energy unspent,4
+kernel or family,prism-flora 183,megaflora.prism-flora,Atlas-2B-Megaflora,F17,proven,completed: grew to 2384 cells; growth stopped with 10250 energy unspent,4
+kernel or family,weave-flora 184,megaflora.weave-flora,Atlas-2B-Megaflora,F18,proven,completed: grew to 2700 cells; growth stopped with 10346 energy unspent,4
+kernel or family,lantern-bloom 185,megaflora.lantern-bloom,Atlas-2B-Megaflora,F19,proven,completed: grew to 3837 cells; growth stopped with 9192 energy unspent,4
+kernel or family,giant-redwood 186,megaflora.giant-redwood,Atlas-2B-Megaflora,F20,proven,completed: grew to 1062 cells; growth stopped with 955 energy unspent,4
+kernel or family,banyan-tree 187,megaflora.banyan-tree,Atlas-2B-Megaflora,F21,proven,completed: grew to 2117 cells; growth stopped with 4315 energy unspent,4
+kernel or family,weeping-willow 188,megaflora.weeping-willow,Atlas-2B-Megaflora,F22,proven,completed: grew to 1070 cells; growth stopped with 945 energy unspent,4
+kernel or family,umbrella-acacia 189,megaflora.umbrella-acacia,Atlas-2B-Megaflora,F23,proven,completed: grew to 980 cells; growth stopped with 907 energy unspent,4
+kernel or family,fern-bracken 190,megaflora.fern-bracken,Atlas-2B-Megaflora,F24,proven,completed: grew to 2453 cells; growth stopped with 7241 energy unspent,4
+kernel or family,bamboo-reed 191,megaflora.bamboo-reed,Atlas-2B-Megaflora,F25,proven,completed: grew to 2441 cells; growth stopped with 5963 energy unspent,4
+kernel or family,water-lily 192,megaflora.water-lily,Atlas-2B-Megaflora,F26,proven,completed: grew to 142 cells; used up: water-lily,4
+kernel or family,hanging-epiphyte 193,megaflora.hanging-epiphyte,Atlas-2B-Megaflora,F27,proven,completed: grew to 2163 cells; used up: packed-earth,4
+kernel or family,shelf-fungus 194,megaflora.shelf-fungus,Atlas-2B-Megaflora,F28,proven,completed: grew to 175 cells; growth stopped with 800 energy unspent,4
+kernel or family,puffball-colony 195,megaflora.puffball-colony,Atlas-2B-Megaflora,F29,proven,completed: grew to 1011 cells; growth stopped with 3022 energy unspent,4
+kernel or family,spiral-coral 196,megaflora.spiral-coral,Atlas-2B-Megaflora,F30,proven,completed: grew to 195 cells; growth stopped with 12446 energy unspent,4
+kernel or family,living-lattice 197,megaflora.living-lattice,Atlas-2B-Megaflora,F31,proven,completed: grew to 3807 cells; growth stopped with 8740 energy unspent,4
+kernel or family,broad-oak 167 interrupted,megaflora.interrupt,Atlas-2B-Megaflora,F32,proven,stuck halfway: growth stopped with 158 energy unspent,4
+kernel or family,source pulse-cell 147 > carrier synaptech 146 > receiver memory-mesh 165; which sources start synaptech 146; which receivers synaptech 146 can drive,exotic.synaptech,Atlas-3-Smart-Matter,M01 M02 M03,proven,completed: memory-mesh reached 6 at tick 56; then no starting material lost,4
+kernel or family,source pulse-cell 147 > carrier synaptech 146 > receiver memory-mesh 165; pulse-cell 147 burns 24 units of fuel,exotic.pulse-cell,Atlas-3-Smart-Matter,M01 M04,proven,completed: memory-mesh reached 6 at tick 56; then no starting material lost,4
+kernel or family,source pulse-cell 147 > carrier synaptech 146 > receiver memory-mesh 165; memory-mesh 165 latches once; mesh 165 holds the weaver 164 until a pulse arrives,living.memory-mesh,Atlas-3-Smart-Matter,M01 M05 M07,proven,completed: memory-mesh reached 6 at tick 56; then no starting material lost,4
+kernel or family,source pulse-cell 147 > carrier synaptech 146 > receiver memory-mesh 165,exotic.inhibitor-cell,Atlas-3-Smart-Matter,M01,proven,completed: memory-mesh reached 6 at tick 56; then no starting material lost,4
+kernel or family,which sources start synaptech 146; conductive-granules 138 close a gap when they fall,exotic.conductive-granules,Atlas-3-Smart-Matter,M02 M13,proven,completed: memory-mesh reached 6 at tick 48; then used up: spark,4
+kernel or family,edge-weaver 164 paves a hard edge with scar-tissue 145; mesh 165 holds the weaver 164 until a pulse arrives,living.edge-weaver,Atlas-3-Smart-Matter,M06 M07,proven,completed: scar-tissue reached 90 at tick 236; then energy spent: edge-weaver,4
+kernel or family,nano-seed 141 + nano-feed 139 > branchite 143,exotic.nano-seed,Atlas-3-Smart-Matter,M08,proven,"completed: branchite reached 40 at tick 48; then used up: nano-feed, nano-seed",4
+kernel or family,nano-seed 141 + nano-feed 139 > branchite 143,exotic.branchite,Atlas-3-Smart-Matter,M08,proven,"completed: branchite reached 40 at tick 48; then used up: nano-feed, nano-seed",4
+kernel or family,morph-gel 142 sets only with feed and two hard anchors,exotic.morph-gel,Atlas-3-Smart-Matter,M09,proven,completed: branchite reached 40 at tick 20; then used up: morph-gel,4
+kernel or family,repair-gel 144 bridges a crack with scar-tissue 145,exotic.repair-gel,Atlas-3-Smart-Matter,M10,proven,"completed: scar-tissue reached 35 at tick 8; then left: steel-plate, nano-feed, repair-gel",4
+kernel or family,feed 139 > nutrient-vein 166 > spent branchite 143,living.nutrient-vein,Atlas-3-Smart-Matter,M11,proven,completed: branchite reached 60 at tick 128; then growth stopped with 95 energy unspent,4
+kernel or family,grey-goo 149 eats feedstock until its energy is gone,exotic.grey-goo,Atlas-3-Smart-Matter,M12,proven,ran until depleted: used up: grey-goo,4
+open,stone 13,Stone,,,uncovered,"No contact reaction in source. Bracing and blast-loosened falling are support physics, not a material reaction.",
+open,"paste 20, slush 21, mercury 33",YieldingLiquid,,,uncovered,Flow and weight only; no contact rule names them. brine 24 and toxic-sludge 32 are covered by their pair rows.,
+open,rust 29,Sand,,,uncovered,"Falls like sand; appears only as a product (W09, W25).",
+open,the plain building solids with no pair rule,None,,,uncovered by design,"Kernel None and no contact rule: nothing to react. red-brick 43, steel-plate, copper 53 and glass 35 serve as controls.",
+open,"wrought-iron, lead-sheet, bronze and the other metal-looking plates",Metal family,,,covered by control,Only metal 28 conducts. S09 shows wrought-iron carrying nothing.,
+open,opt-in absorption and behaviour profiles,Profiles,,,uncovered,"Default off in Workbench and refused by ordinary saves, so no save in this atlas can hold them.",
+open,"explosions, flyers, boats and tanks acting on materials",Actors,,,uncovered,Out of scope: this atlas studies material on material.,

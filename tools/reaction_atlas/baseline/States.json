@@ -1,12 +1,12 @@
 {
 "grid": "States",
-"sha256": "fd3d1b8f1933e149851efda62f46c069e039413fd2e7ebd46321c4f19551e35c",
+"sha256": "d5f77577a4a201ed4ca4540d1b0d83248043d26b8125144a9e25aae1006f6c0e",
 "width": 1408,
 "height": 704,
 "ticks": 2400,
 "workers": 2,
 "shells_intact": true,
-"ms_per_tick": 33.45,
+"ms_per_tick": 23.67,
 "pockets": {
 "S01A": {
 "role": "working",
@@ -626,7 +626,7 @@
 "lava": 448
 },
 "first": 4,
-"last": 44,
+"last": 0,
 "verdict": "runs without using anything up",
 "why": "no starting material lost",
 "new": {},
@@ -813,7 +813,7 @@
 "lava": 312
 },
 "first": 4,
-"last": 1996,
+"last": 1588,
 "verdict": "stuck halfway",
 "why": "left: wood, lava",
 "new": {
@@ -894,7 +894,7 @@
 "oak-timber": 264
 },
 "first": 4,
-"last": 32,
+"last": 0,
 "verdict": "runs without using anything up",
 "why": "no starting material lost",
 "new": {
@@ -974,7 +974,7 @@
 "thatch": 264
 },
 "first": 4,
-"last": 44,
+"last": 0,
 "verdict": "runs without using anything up",
 "why": "no starting material lost",
 "new": {
@@ -1295,9 +1295,9 @@
 "walnut-panel": 261
 },
 "first": 4,
-"last": 2368,
-"verdict": "still running",
-"why": "changing at tick 2368",
+"last": 2112,
+"verdict": "stuck halfway",
+"why": "left: lava, walnut-panel",
 "new": {
 "fire": {
 "first": 12,
@@ -1537,7 +1537,7 @@
 "plywood": 264
 },
 "first": 4,
-"last": 52,
+"last": 0,
 "verdict": "runs without using anything up",
 "why": "no starting material lost",
 "new": {
@@ -1699,7 +1699,7 @@
 "cedar-shingles": 264
 },
 "first": 4,
-"last": 48,
+"last": 0,
 "verdict": "runs without using anything up",
 "why": "no starting material lost",
 "new": {
@@ -1859,9 +1859,9 @@
 "cork": 260
 },
 "first": 4,
-"last": 2368,
-"verdict": "still running",
-"why": "changing at tick 2368",
+"last": 2112,
+"verdict": "stuck halfway",
+"why": "left: lava, cork",
 "new": {
 "fire": {
 "first": 4,
@@ -2101,9 +2101,9 @@
 "paper-screen": 261
 },
 "first": 4,
-"last": 2368,
+"last": 2236,
 "verdict": "still running",
-"why": "changing at tick 2368",
+"why": "changing at tick 2236",
 "new": {
 "fire": {
 "first": 4,
@@ -2261,9 +2261,9 @@
 "acrylic-sheet": 262
 },
 "first": 4,
-"last": 2368,
-"verdict": "still running",
-"why": "changing at tick 2368",
+"last": 1884,
+"verdict": "stuck halfway",
+"why": "left: lava, acrylic-sheet",
 "new": {
 "fire": {
 "first": 8,
@@ -2858,7 +2858,7 @@
 "coal": 224
 },
 "first": 4,
-"last": 4,
+"last": 0,
 "verdict": "runs without using anything up",
 "why": "no starting material lost",
 "new": {},
@@ -4106,7 +4106,7 @@
 "lava": 224
 },
 "first": 4,
-"last": 56,
+"last": 0,
 "verdict": "runs without using anything up",
 "why": "no starting material lost",
 "new": {},

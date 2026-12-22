@@ -1111,6 +1111,14 @@ the [current roadmap checkpoint](reference/status-and-roadmap.md#liquid-comparis
 the [pressure reference entry](reference/status-and-roadmap.md#lcb-001-pressure-reference--2026-10-24)
 and the [dated reconciliation](audits/2026-10-24-lcb000-landed-status-reconciliation.md).
 
+## Reaction Atlas
+
+The [Reaction Atlas guide](operations/reaction-atlas.md) covers eight labelled Workbench
+grids that compare material interactions. The [authoring findings](operations/material-mechanism-authoring.md)
+explain how to build reliable material mechanisms, and the
+[tuning backlog](operations/material-tuning-backlog.md) ranks measured weak spots for a
+later rework. No native rule changed.
+
 ## SWARM-006 experimental owner evaluator
 
 The [SWARM-006 Workbench owner guide](operations/swarm006-workbench-playtest.md)

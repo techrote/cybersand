@@ -73,7 +73,7 @@ def build():
         P(W, 'SPARK, 40 MESH', line('spark', 'memory-mesh', None), S), P(C, 'NO SPARK', line(None, 'memory-mesh', None), S), P(V, 'GAP OF 2', line('spark', 'memory-mesh', None, cut=2), S),
         P(V, 'INHIBITOR ERASES', line('spark', 'memory-mesh', None, extra=inh(30)), S), P(V, 'FANS OUT', line('spark', 'memory-mesh', None, extra=lambda c: c.rect(20, 10, 1, 14, 'memory-mesh').rect(34, 6, 1, 18, 'memory-mesh').rect(34, 6, 16, 1, 'memory-mesh')), S)], '', ['living.memory-mesh'], 600, goal=('memory-mesh*', 40)),
     Exp('M06', 'edge-weaver 164 paves a hard edge with scar-tissue 145', 'builder', [
-        P(W, 'STEEL-PLATE 61', weaver(), S), P(C, 'IN MID AIR', weaver(air=True), S), P(V, 'ON SAND 2', weaver('sand'), S),
+        P(W, 'STEEL-PLATE 62', weaver(), S), P(C, 'IN MID AIR', weaver(air=True), S), P(V, 'ON SAND 2', weaver('sand'), S),
         P(V, 'INHIBITED', weaver(inh=True), S), P(V, 'ONE SAND CELL IN FLOOR', lambda c: (weaver()(c), c.dot(40, 34, 'sand')), S)], '', ['living.edge-weaver'], 1600, goal=('scar-tissue', 90)),
     Exp('M07', 'mesh 165 holds the weaver 164 until a pulse arrives', 'builder', [
         P(W, 'PULSE-CELL 147', weaver(gate=True, src='pulse-cell'), S), P(C, 'NO PULSE', weaver(gate=True), S),

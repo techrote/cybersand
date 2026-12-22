@@ -487,6 +487,17 @@ the [interface](interfaces-and-message-contracts.md) and the
 [feasibility audit](../audits/2026-11-06-coupling-lockstep-feasibility.md) stays
 excluded from default retrieval.
 
+## Reaction Atlas and mechanism authoring — 2026-12-22
+
+| Question | Canonical route |
+|---|---|
+| How do I open, run, reset or re-measure the Reaction Atlas, and what does each verdict mean? | [Reaction Atlas guide](../operations/reaction-atlas.md) |
+| How do I make a fire, liquid, signal or living material trigger the next stage reliably in Workbench? | [Authoring findings](../operations/material-mechanism-authoring.md) |
+| Which contact rules does default Wave Flow Water not start? | [Refused Water rules](../operations/material-mechanism-authoring.md#which-reactions-does-default-workbench-water-refuse) |
+| Which material interactions are weak or stuck, with measured numbers? | [Planned tuning backlog](../operations/material-tuning-backlog.md) |
+
+[Reaction Atlas questions](retrieval-questions-reaction-atlas.json) are additive.
+
 ## Material liveness Phase A and implementation admission — 2026-11-04
 
 | Question | Canonical route |

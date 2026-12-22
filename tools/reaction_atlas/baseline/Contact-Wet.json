@@ -6,7 +6,7 @@
 "ticks": 1200,
 "workers": 2,
 "shells_intact": true,
-"ms_per_tick": 40.56,
+"ms_per_tick": 33.13,
 "pockets": {
 "W01A": {
 "role": "working",

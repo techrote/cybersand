@@ -8,11 +8,12 @@ var wb: Control
 var guide: Dictionary
 var at := 0
 var panel: PanelContainer
-var body: VBoxContainer
+var body: ScrollContainer
 var menu: OptionButton
 var heading: Label
 var text: Label
 var fold: Button
+var left := false
 
 func _initialize() -> void:
 	run.call_deferred()
@@ -57,8 +58,10 @@ func run() -> void:
 		await process_frame
 	if Setup.extent_of(wb.applied) != size or not host.paused: fail("The save did not open paused: "+wb.message); return
 	build()
+	if guide.surveys:
+		wb.fieldwork.show_strip(true)
+		wb.fieldwork.menu.item_selected.connect(func(i: int) -> void: if i != at: show_pocket(i))
 	show_pocket(0)
-	if guide.surveys: wb.fieldwork.show_strip(false)
 	print("REACTION ATLAS OPEN ",label," ",size," paused at tick ",host.latest_snapshot.tick_index)
 
 func button(row: Node, title: String, tip: String, action: Callable) -> Button:
@@ -74,6 +77,7 @@ func build() -> void:
 	panel = PanelContainer.new()
 	panel.name = "ReactionAtlasGuide"
 	panel.z_index = 40
+	panel.mouse_force_pass_scroll_events = false # the wheel over the guide must not zoom the World
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("0c1821f0")
 	style.border_color = Color("2f4a5c")
@@ -99,24 +103,38 @@ func build() -> void:
 	button(row,"‹","Previous pocket",func() -> void: show_pocket(posmod(at-1,guide.pockets.size())))
 	button(row,"›","Next pocket",func() -> void: show_pocket(posmod(at+1,guide.pockets.size())))
 	button(row,"Whole grid","Frame the complete grid",func() -> void: frame(Rect2(0,0,guide.width,guide.height)))
-	body = VBoxContainer.new()
+	body = ScrollContainer.new()
+	body.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	body.mouse_force_pass_scroll_events = false
 	all.add_child(body)
+	var column := VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_child(column)
 	heading = Label.new()
 	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	heading.add_theme_color_override("font_color",Color("73f5dc"))
-	body.add_child(heading)
+	column.add_child(heading)
 	text = Label.new()
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	text.custom_minimum_size.x = 400
 	text.add_theme_font_size_override("font_size",13)
-	body.add_child(text)
+	column.add_child(text)
 	host.world_view.add_child(panel)
 	host.world_view.resized.connect(place)
 
 func place() -> void:
+	# Never taller than the World view and at most about a third of its width.
+	var view: Vector2 = host.world_view.size
+	var wide := clampf(view.x*0.3,300,430)
+	heading.custom_minimum_size.x = wide-14
+	text.custom_minimum_size.x = wide-14
+	body.custom_minimum_size = Vector2(wide,60)
+	await process_frame
+	await process_frame
+	var tall: float = body.get_child(0).get_combined_minimum_size().y
+	body.custom_minimum_size.y = minf(tall,maxf(view.y-74,60))
 	await process_frame
 	panel.reset_size()
-	panel.position = Vector2(host.world_view.size.x-panel.size.x-10,10)
+	panel.position = Vector2(10 if left else view.x-panel.size.x-10,10)
 
 func show_pocket(index: int) -> void:
 	at = index
@@ -124,14 +142,23 @@ func show_pocket(index: int) -> void:
 	var p: Dictionary = guide.pockets[index]
 	heading.text = p.title
 	text.text = p.text
-	place()
+	body.scroll_vertical = 0
+	if guide.surveys and wb.fieldwork.current != index: wb.fieldwork.choose(index,false) # Paint + run acts on the pocket shown
 	frame(Rect2(p.frame[0],p.frame[1],p.frame[2],p.frame[3]))
 
 func frame(area: Rect2) -> void:
-	# Leave room for the guide on the right; the Workbench camera owns the actual view.
-	var aspect: float = host.world_view.size.x/maxf(host.world_view.size.y,1.0)
-	var size := area.size*Vector2(1.1,1.1)
-	if body.visible: size.x *= 1.45
-	size = Vector2(maxf(size.x,size.y*aspect),maxf(size.y,size.x/aspect))
+	# Fit the pocket beside the guide. Near the right edge the guide moves to the left instead.
+	var view: Vector2 = host.world_view.size
+	left = false
+	await place()
+	var used: float = panel.size.x+20 if body.visible else 0.0
+	var cells := maxf(area.size.x*1.06/(view.x-used),area.size.y*1.06/view.y)
+	var size := (view*cells).min(Vector2(guide.width,guide.height)*Vector2(1,1))
+	cells = maxf(size.x/view.x,size.y/view.y)
+	var x := area.get_center().x-(view.x-used)*0.5*cells
+	if used > 0 and x+size.x > guide.width:
+		left = true
+		x = area.get_center().x-(view.x+used)*0.5*cells
+		panel.position.x = 10
 	wb.set_camera(0)
-	wb._set_view((area.get_center()-Vector2(size.x*(0.4 if body.visible else 0.5),size.y*0.5)).max(Vector2.ZERO),Vector2i(size))
+	wb._set_view(Vector2(maxf(x,0),maxf(area.get_center().y-size.y*0.5,0)),Vector2i(size))
