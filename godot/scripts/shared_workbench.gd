@@ -2915,6 +2915,9 @@ func _input(event: InputEvent) -> void:
 	if scene_composer != null and scene_composer.key_input(event):
 		get_viewport().set_input_as_handled()
 		return
+	if host != null and not applied.is_empty() and host.workbench_toggle_hold_event(event):
+		get_viewport().set_input_as_handled()
+		return
 	if host != null and not applied.is_empty() and pixelflyers_key(event):
 		get_viewport().set_input_as_handled()
 		return

@@ -7664,6 +7664,7 @@ func _on_playable_course_gui_focus_changed(control: Control) -> void:
 
 
 func cancel_playable_course_input() -> void:
+	_workbench_latch.clear()
 	if shared_workbench != null:
 		_actor_input_rearm = true
 		shared_workbench.cancel_stroke()
@@ -8082,8 +8083,47 @@ func actor_pointer_aim_at(pointer: Vector2) -> Vector2:
 	return (world_point - character_centre()).normalized()
 
 
+const MovementLatch := preload("res://scripts/workbench_movement_latch.gd")
+var workbench_toggle_hold := false
+var _workbench_latch := MovementLatch.new()
+
+func set_workbench_toggle_hold(enabled: bool) -> void:
+	if enabled == workbench_toggle_hold: return
+	workbench_toggle_hold = enabled
+	cancel_playable_course_input()
+
+func workbench_latched_movement() -> String:
+	return _workbench_latch.caption()
+
+func workbench_toggle_hold_event(event: InputEvent) -> bool:
+	if not workbench_toggle_hold or not event is InputEventKey: return false
+	if event.ctrl_pressed or event.alt_pressed or event.meta_pressed: return false
+	var key: Key = event.keycode if event.keycode != KEY_NONE else event.physical_keycode
+	if not _workbench_latch_key(key) or paused or shared_workbench.busy(): return false
+	if physical_actor_session == null or shared_workbench.pilot_slot < 0: return false
+	if not _actor_window_has_focus() or shared_workbench.modal_input_blocked(): return false
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus is LineEdit or focus is TextEdit: return false
+	if not event.echo and event.pressed and not _actor_input_rearm:
+		_workbench_latch.tap(key)
+		_publish_workbench_keyboard()
+	return true
+
+func _workbench_latch_key(key: Key) -> bool:
+	var dir := MovementLatch.direction(key)
+	if dir == KEY_NONE: return false
+	# Tracked vehicles use A/D to move; S is a momentary brake.
+	return not shared_workbench.tracked_pilot() or dir == KEY_A or dir == KEY_D
+
 func _workbench_key(key: Key) -> bool:
+	if workbench_toggle_hold and not _actor_input_rearm and _workbench_latch_key(key):
+		return _workbench_latch.held(key)
 	return Input.is_key_pressed(key) or Input.is_physical_key_pressed(key)
+
+func _workbench_flight_key(key: Key) -> bool:
+	if workbench_toggle_hold and not _actor_input_rearm and _workbench_latch_key(key):
+		return _workbench_latch.held(key)
+	return Input.is_physical_key_pressed(key)
 
 func _publish_workbench_keyboard() -> void:
 	if physical_actor_session == null or shared_workbench.pilot_slot < 0: return
@@ -8124,6 +8164,7 @@ func _publish_workbench_keyboard() -> void:
 	if paused or simulation_worker.has_failed() or not pending_microscenario_apply.is_empty() or not input_has_focus or shared_workbench.modal_input_blocked() \
 		or (shared_workbench.actor_interaction != null and shared_workbench.actor_interaction.blocks_human_input()) \
 		or get_viewport().gui_get_focus_owner() is LineEdit or get_viewport().gui_get_focus_owner() is TextEdit:
+		_workbench_latch.clear()
 		if not _actor_input_rearm:
 			if gesture:
 				# The generic cancel path also ends live grabs. Neutralize the
@@ -8145,7 +8186,7 @@ func _publish_workbench_keyboard() -> void:
 			# and rearms the manual pilot until all held keys are released.
 			if not flight_scripted and input.active(): return
 			_actor_input_rearm = false
-		var controls: Dictionary = shared_workbench.pixel_flight.experimental_input() if flight_scripted else input.sample()
+		var controls: Dictionary = shared_workbench.pixel_flight.experimental_input() if flight_scripted else input.sample(_workbench_flight_key) if workbench_toggle_hold else input.sample()
 		# Completion/refusal already cancelled its command. Do not reacquire
 		# authority with an empty or previously active experiment action.
 		if flight_scripted and not bool(shared_workbench.pixel_flight.experiment.running): return
@@ -8154,8 +8195,10 @@ func _publish_workbench_keyboard() -> void:
 		return
 	var is_fleet: bool = shared_workbench.Fleet.index_for_id(model) >= 0
 	var is_boat: bool = model in PixelboatsProfile.IDS
-	var action := CyberPlayerPlaygroundInput.sample(true,true)
-	if is_boat: action = PixelboatsInput.sample(action)
+	var movement_reader := Callable()
+	if workbench_toggle_hold: movement_reader = _workbench_key
+	var action := CyberPlayerPlaygroundInput.sample(true,true,movement_reader)
+	if is_boat: action = PixelboatsInput.sample(action,movement_reader)
 	var ports := {"q":_workbench_key(KEY_Q),"e":_workbench_key(KEY_E),
 		"s":_workbench_key(KEY_S) or _workbench_key(KEY_DOWN),"boost":_workbench_key(KEY_SHIFT)}
 	if is_fleet: action.secondary = _workbench_key(KEY_CTRL)

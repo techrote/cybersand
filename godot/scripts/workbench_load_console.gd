@@ -18,6 +18,7 @@ var _requested: Array = []
 
 var follow: Button
 var share: Button
+var toggle_hold: CheckButton
 var pick: Button
 var split: Button
 var _structure: GridContainer
@@ -72,6 +73,13 @@ func mount(composer: RefCounted) -> void:
 	studio._button(nav,"Overview",func() -> void: wb.set_camera(2))
 	add_child(gear)
 	gear.mount(wb)
+	toggle_hold = CheckButton.new()
+	toggle_hold.text = "Toggle hold"
+	toggle_hold.focus_mode = FOCUS_NONE
+	toggle_hold.tooltip_text = "Tap a movement key to keep it held; tap again to stop that axis. Opposite replaces it. Pause, Stop, a pilot change, or focus loss clears it. Off: hold keys normally."
+	toggle_hold.button_pressed = wb.host.workbench_toggle_hold
+	toggle_hold.toggled.connect(func(enabled: bool) -> void: wb.host.set_workbench_toggle_hold(enabled))
+	add_child(toggle_hold)
 	share = studio._button(self,"Share Structures",_structures)
 	_structure = studio._grid(self)
 	pick = studio._button(_structure,"Pick shard",_pick_mode)
@@ -319,6 +327,9 @@ func refresh() -> void:
 	if not _watch: return
 	chart.queue_redraw()
 	gear.refresh()
+	if is_instance_valid(toggle_hold):
+		var keys: String = wb.host.workbench_latched_movement()
+		toggle_hold.text = "Toggle hold" if keys.is_empty() else "Toggle hold: " + keys
 	_refresh_stage()
 	_refresh_structures()
 
