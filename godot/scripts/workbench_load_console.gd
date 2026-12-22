@@ -79,7 +79,10 @@ func mount(composer: RefCounted) -> void:
 	toggle_hold.tooltip_text = "Tap a movement key to keep it held; tap again to stop that axis. Opposite replaces it. Pause, Stop, a pilot change, or focus loss clears it. Off: hold keys normally."
 	toggle_hold.button_pressed = wb.host.workbench_toggle_hold
 	toggle_hold.toggled.connect(func(enabled: bool) -> void: wb.host.set_workbench_toggle_hold(enabled))
-	add_child(toggle_hold)
+	var steering := HBoxContainer.new()
+	add_child(steering)
+	steering.add_child(toggle_hold)
+	studio._button(steering,"Helm",func() -> void: wb.helm.toggle())
 	share = studio._button(self,"Share Structures",_structures)
 	_structure = studio._grid(self)
 	pick = studio._button(_structure,"Pick shard",_pick_mode)
@@ -328,8 +331,7 @@ func refresh() -> void:
 	chart.queue_redraw()
 	gear.refresh()
 	if is_instance_valid(toggle_hold):
-		var keys: String = wb.host.workbench_latched_movement()
-		toggle_hold.text = "Toggle hold" if keys.is_empty() else "Toggle hold: " + keys
+		toggle_hold.set_pressed_no_signal(wb.host.workbench_toggle_hold)
 	_refresh_stage()
 	_refresh_structures()
 

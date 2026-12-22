@@ -81,6 +81,7 @@ func retry() -> bool:
 	if not why.is_empty(): return wb.refuse(why)
 	var first := int(_rows.front().actor)
 	if not wb.restore_start(): return false
+	if wb.host.workbench_toggle_hold: wb._cancel()
 	if first != 0: wb._pending_pilot_id = first
 	return true
 
@@ -165,6 +166,7 @@ func reset() -> bool:
 	if not wb.host.paused or wb.busy(): return wb.refuse("Pause on a settled map before resetting the course.")
 
 	if _rows.is_empty(): return wb.refuse("Add a checkpoint to the course first.")
+	if wb.host.workbench_toggle_hold: wb._cancel()
 	_clear()
 	wb.message = "Course reset · " + status()
 	return true

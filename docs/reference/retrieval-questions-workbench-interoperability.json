@@ -350,6 +350,23 @@
         "../godot/scripts/shared_workbench.gd::authored_start",
         "../godot/scripts/workbench_course_designer.gd::has_pending_draft"
       ]
+    },
+    {
+      "id": "WB-HELM-001",
+      "query": "How do I latch a direction in Drive, cancel a pilot command and trace coasting at a Workbench handoff?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Drive → Toggle hold is opt-in and the Scout brake stays momentary.",
+        "Release all cancels the pilot lease without removing physical drift.",
+        "Trace records movement commands and completed steps locally."
+      ],
+      "sources": [
+        "../godot/scripts/main.gd::workbench_tap",
+        "../godot/scripts/workbench_helm.gd::_release_all",
+        "../godot/scripts/workbench_helm_trace.gd::completed"
+      ]
     }
   ]
 }

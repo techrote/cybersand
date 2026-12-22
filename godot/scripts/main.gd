@@ -7664,6 +7664,8 @@ func _on_playable_course_gui_focus_changed(control: Control) -> void:
 
 
 func cancel_playable_course_input() -> void:
+	if is_instance_valid(shared_workbench) and is_instance_valid(shared_workbench.helm) and shared_workbench.helm.trace.enabled:
+		shared_workbench.helm.trace.note("clear")
 	_workbench_latch.clear()
 	if shared_workbench != null:
 		_actor_input_rearm = true
@@ -8091,22 +8093,41 @@ func set_workbench_toggle_hold(enabled: bool) -> void:
 	if enabled == workbench_toggle_hold: return
 	workbench_toggle_hold = enabled
 	cancel_playable_course_input()
+	if enabled: shared_workbench.helm.set_open(true)
+	shared_workbench.route.radio.refresh()
+	if shared_workbench.scene_composer != null and is_instance_valid(shared_workbench.scene_composer.live):
+		var toggle: CheckButton = shared_workbench.scene_composer.live.toggle_hold
+		if is_instance_valid(toggle): toggle.set_pressed_no_signal(enabled)
 
 func workbench_latched_movement() -> String:
 	return _workbench_latch.caption()
 
 func workbench_toggle_hold_event(event: InputEvent) -> bool:
-	if not workbench_toggle_hold or not event is InputEventKey: return false
+	if not event is InputEventKey: return false
+	var tracing: bool = is_instance_valid(shared_workbench.helm) and shared_workbench.helm.trace.enabled
+	if not workbench_toggle_hold and not tracing: return false
 	if event.ctrl_pressed or event.alt_pressed or event.meta_pressed: return false
 	var key: Key = event.keycode if event.keycode != KEY_NONE else event.physical_keycode
-	if not _workbench_latch_key(key) or paused or shared_workbench.busy(): return false
+	if MovementLatch.direction(key)==KEY_NONE or paused or shared_workbench.busy(): return false
 	if physical_actor_session == null or shared_workbench.pilot_slot < 0: return false
 	if not _actor_window_has_focus() or shared_workbench.modal_input_blocked(): return false
 	var focus := get_viewport().gui_get_focus_owner()
 	if focus is LineEdit or focus is TextEdit: return false
-	if not event.echo and event.pressed and not _actor_input_rearm:
-		_workbench_latch.tap(key)
-		_publish_workbench_keyboard()
+	if tracing: shared_workbench.helm.trace.input_edge(key,"key",event.pressed,event.echo)
+	if not workbench_toggle_hold or not _workbench_latch_key(key): return false
+	if not event.echo and event.pressed: workbench_tap(key,false)
+	return true
+
+func workbench_tap(key: Key, mouse: bool) -> bool:
+	if not workbench_toggle_hold or _actor_input_rearm or paused or not _actor_window_has_focus(): return false
+	if physical_actor_session == null or shared_workbench.pilot_slot<0 or shared_workbench.busy(): return false
+	if not _workbench_latch_key(key) or shared_workbench.modal_input_blocked(): return false
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus is LineEdit or focus is TextEdit: return false
+	if engine_lab_replay_active or engine_lab_scripted_input: return false
+	if mouse: shared_workbench.helm.trace.input_edge(key,"button",true,false)
+	_workbench_latch.tap(key)
+	_publish_workbench_keyboard()
 	return true
 
 func _workbench_latch_key(key: Key) -> bool:
@@ -8191,7 +8212,8 @@ func _publish_workbench_keyboard() -> void:
 		# authority with an empty or previously active experiment action.
 		if flight_scripted and not bool(shared_workbench.pixel_flight.experiment.running): return
 		if paused: return
-		physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),{"pixelflyers":controls},{"q":false,"e":false,"s":false,"boost":false},false)
+		var admitted: bool = physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),{"pixelflyers":controls},{"q":false,"e":false,"s":false,"boost":false},false)
+		if shared_workbench.helm.trace.enabled: shared_workbench.helm.trace.admitted(admitted)
 		return
 	var is_fleet: bool = shared_workbench.Fleet.index_for_id(model) >= 0
 	var is_boat: bool = model in PixelboatsProfile.IDS
@@ -8237,7 +8259,8 @@ func _publish_workbench_keyboard() -> void:
 	if not physical_actor_session.is_flight_actor(slot) and observed.get("equipment",{}).get("preparation","mounted") != "none":
 		action["equipment"] = {"usable_index":int(observed.get("equipment",{}).get("usable_index",-1)),
 			"aim":aim,"power":1.0,"trigger":tool,"alternate":alternate,"drop":drop,"attach":attach}
-	physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),action,ports,shared_workbench.fire_enabled)
+	var accepted: bool = physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),action,ports,shared_workbench.fire_enabled)
+	if shared_workbench.helm.trace.enabled: shared_workbench.helm.trace.admitted(accepted)
 
 func publish_actor_keyboard_input() -> void:
 	if shared_workbench != null:

@@ -177,6 +177,7 @@ const Aviary = preload("res://scripts/depth/workbench_aviary.gd")
 
 var yard: Node
 var playbook: Window
+var helm: Control
 var route: Control
 
 
@@ -587,6 +588,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		"Find and replay editable challenges by activity, vehicle or tool. Preview before replacing your map.",open_playbook)
 	route = preload("res://scripts/workbench_route.gd").new()
 	route.mount(self)
+	helm = preload("res://scripts/workbench_helm.gd").new()
+	helm.mount(self)
 	register_actor_interpolation()
 
 
@@ -1470,6 +1473,7 @@ func _poll_flatten() -> void:
 
 func record_pixelboat_experiment_step(snapshot: CyberSimulationSnapshot) -> void:
 	pixelboats.laboratory.record_completed_step(snapshot)
+	if is_instance_valid(helm) and helm.trace.enabled: helm.trace.completed()
 	if is_instance_valid(goal): goal.completed_step()
 	if is_instance_valid(route) and applied.has(Setup.ROUTE_EVENTS): route.completed_step()
 	if is_instance_valid(run_desk) and run_desk.recorder.recording: run_desk.track_step()
@@ -1799,6 +1803,7 @@ func installed(candidate: Dictionary) -> void:
 					_pilot_instance_id = int(a.id)
 					break
 		pilot_slot = host.physical_actor_session.slot_for_instance(_pilot_instance_id)
+	if host.workbench_toggle_hold: _cancel()
 	var roster_choice := _model.selected
 	_model.clear()
 	_model_ids = _compact_model_ids()

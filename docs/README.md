@@ -10,6 +10,8 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+[Helm and Toggle hold](architecture/workbench-interoperability.md#helm-and-toggle-hold)
+covers manual pilot controls and the optional local trace.
 [Workbench interoperability](architecture/workbench-interoperability.md) covers the permanent shared-world requirement and current feature gaps.
 [Studio Scene and Kits](architecture/workbench-interoperability.md#scene-composition-and-cast-kits) covers placing, piloting and reusing a cast across maps.
 

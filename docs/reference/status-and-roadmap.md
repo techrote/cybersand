@@ -4,11 +4,18 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-21
+last-reviewed: 2026-12-22
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+## Phase 12 pilot controls — 22 December 2026
+
+The local Windows [Helm strip](../architecture/workbench-interoperability.md#helm-and-toggle-hold)
+adds optional direction latching, release, PAINT and a local command trace.
+Ordinary controls remain the default. The existing production provenance
+gap for Windows and Linux is still open.
 
 ## Wideworld expedition — 21 December 2026
 

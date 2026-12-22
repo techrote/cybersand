@@ -266,6 +266,7 @@ func _launch(index: int, ticks: int) -> bool:
 	if not failure.is_empty():
 		_cleanup()
 		return wb.refuse(failure)
+	if wb.host.workbench_toggle_hold: wb._cancel()
 	_hold = AcceptDialog.new()
 	_hold.title = "Test play"
 	_hold.dialog_text = "Your editor is paused. Close the test window to return.\nOnly the authored start is copied. Changes in the test are discarded."
@@ -393,6 +394,7 @@ func _process(_delta: float) -> void:
 	var code := OS.get_process_exit_code(_pid)
 	_pid = -1
 	set_process(false)
+	if wb.host.workbench_toggle_hold: wb._cancel()
 	_hold.hide()
 	_hold.queue_free()
 	last_result = _receipt()
@@ -665,4 +667,5 @@ func _handback() -> bool:
 func return_to_editor() -> void:
 	if not child or _closing: return
 	_closing = true
+	if wb.host.workbench_toggle_hold: wb._cancel()
 	get_tree().quit(8 if _accepted and not _handback() else 0)

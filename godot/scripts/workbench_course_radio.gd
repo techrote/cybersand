@@ -31,6 +31,7 @@ func _build() -> void:
 	line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	line.clip_text = true
 	add_child(line)
+	wb._button(self,"Helm",func() -> void: wb.helm.toggle()).tooltip_text = "Pilot controls · Toggle hold, Release all, PAINT eraser and drive trace"
 	go = wb._button(self,"Locate",focus_job)
 	go.add_theme_color_override("font_color",Color("88ffda"))
 	wb._button(self,"×",toggle).tooltip_text = "Hide radio · Ctrl+K → Radio to bring it back"
@@ -51,6 +52,9 @@ func refresh() -> void:
 	else:
 		var stage: Dictionary = course._rows[index]
 		line.text = stage.get("brief",_hint(stage))
+		if stage.get("powered",false) and wb.host.workbench_toggle_hold:
+			for key: String in ["W","A","S","D"]:
+				line.text = line.text.replace("hold "+key+" ","tap "+key+" ")
 		go.text = "Inspect  ›" if stage.action=="survey" else ("Take #%d  ›" % stage.actor if stage.actor else "Locate  ›")
 		go.tooltip_text = "Pause, then frame this job. Vehicle locations stay unchanged."
 	line.tooltip_text = line.text

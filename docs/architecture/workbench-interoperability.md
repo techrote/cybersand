@@ -4,7 +4,7 @@ status: Approved design
 document-kind: contract
 scope: Permanent requirements, current integration boundaries and staged acceptance of mixed Workbench sessions
 canonical-for: [workbench-feature-interoperability]
-last-reviewed: 2026-12-21
+last-reviewed: 2026-12-22
 related-documents: [shared-workbench-authoring-data.md, cumulative-workbench-mechanics.md, rapier-owned-physics-sessions.md, ../decisions/ADR-007-rigid-body-cellular-coupling.md, ../decisions/ADR-008-bounded-approximate-fidelity.md, ../decisions/ADR-009-rapier-2d-rigid-body-backend.md]
 ---
 
@@ -555,6 +555,42 @@ contact partners, impulses and material accounting. Coexistence, wake flags,
 rewound moves and graphical overlap alone cannot qualify these cases.
 
 ## 7. Authorable gameplay
+
+### Helm and Toggle hold
+
+Local Windows experiment, 22 December 2026. Click **Helm** beside
+the course radio or use **Drive → Toggle hold**. Ctrl+K → Helm also
+opens the strip without changing the input mode. It occupies a layout
+row outside the World. The session starts in ordinary hold-to-move.
+With Toggle hold on, resume, release physical controls, then tap a letter
+or click it. Arrows share the same axes. Tap again to release that axis
+or tap the opposite to reverse it. Scout only latches A/D. Its S brake
+stays momentary. Wisp and Runner also latch W/S. **Release all** clears
+both axes and the pilot lease. It does not stop physical drift. Close
+the row to turn off Toggle hold. Focus follows the current pilot.
+Take or Inspect on the radio locates the next job while paused.
+
+The latch belongs to the local input producer. The session still
+admits and expires commands. No new saved fields or World authority.
+Pause, focus loss, editing a text field, pilot changes, Retry and Test
+Play boundaries discard movement. Held keys must be released first.
+The Eraser shortcut selects the ordinary PAINT tool. Shot saves the
+viewport only. Trace toggles a local buffer of 512 event or continuous
+step records. Stop it to write a helm-*.json in user://. It records
+direction events, admitted axes, completed actions, stage outcomes and
+a first changed on-screen pilot pose at engine post-draw. Wisp uses
+torque and negative thrust in XY, Runner uses steering and negative
+propulsion, Scout uses drive and brake. A changed pose can reflect
+drift. Travel direction is a screen-axis observation, not propulsion
+causality or measured monitor latency. No input replay or duty cycle.
+
+The seven-file DevRig import at 2a50dadd1665 matches source-changes.json
+against 047a8d743f8f. The local Windows rendered pilot regression
+uses test_workbench_toggle_hold.gd with --pilot-by-instance --panorama
+--desk --compose --drive --playbook --independent-simulation --yard-workers=6.
+Use the isolated evaluation player, Godot 4.7, Rapier 0.35.2 and
+native DLL 25f089c088e498fdfad94d604be3e2841da92f332f252ad51f980c273cf5e98f.
+This does not repair the Windows or Linux production provenance records.
 
 ### The Moon Is Overdue
 
