@@ -17,6 +17,8 @@ var _terrain_installed: bool = false
 var _terrain_ready: bool = false
 var _adopted: bool = false
 var _retirement: RefCounted
+var defer_viewport_removal: bool = false
+var _retiring_owner: int = 0
 # Optional Main-thread scalar observer. It is not an ownership/ready signal.
 var diagnostic_observer: Callable
 var _diagnostic_started_usec := 0
@@ -209,7 +211,28 @@ func adopt() -> void:
 		details.merge(_commit_marks)
 		_diagnostic("physical_adopted",_diagnostic_started_usec,details)
 
+func hold_shared_retirement(owner: RefCounted) -> void:
+	# The component that consumed a physical segment owns completion. A
+	# duplicate close from a callback must not tear down its borrowed RIDs.
+	if _retiring_owner == 0: _retiring_owner = owner.get_instance_id()
+
+
+func finish_shared_retirement(owner: RefCounted) -> Dictionary:
+	if _retiring_owner != owner.get_instance_id():
+		return {"complete":false,"reason":"shared_retirement_identity"}
+	_retiring_owner = 0
+	close()
+	var result: Dictionary = retirement_rows()
+	if not result.get("complete",false): _retiring_owner = owner.get_instance_id()
+	return result
+
+
 func close() -> void:
+	if _retiring_owner != 0: return
+	if session != null and session.bridge is Session.WorkbenchBridge and session.bridge._shared_space:
+		var loop: MainLoop = Engine.get_main_loop()
+		if loop != null and loop.get_meta(session.bridge.LEASES_META,{}).has(session.bridge._space.get_id()):
+			return # Structures still holds the physical lease, including during query flush.
 	# Reference and trial owners implement this hook without an articulated
 	# session. Their bridge must retire before the private viewport is freed.
 	if session != null or _retirement == null:
@@ -217,8 +240,10 @@ func close() -> void:
 	elif _retirement != null:
 		_retirement.retry()
 	if viewport != null:
-		viewport.free()
+		if defer_viewport_removal: viewport.queue_free()
+		else: viewport.free()
 		viewport = null
+	defer_viewport_removal = false
 	_terrain_installed = false
 	_terrain_ready = false
 

@@ -47,6 +47,7 @@ case RuleKernel::LivingLaboratory: {
                 (other == Material::MemoryMesh && state_a(nx, ny) >= 2U) ||
                 (other == Material::Synaptech && state_a(nx, ny) != 0U) ||
                 (other == Material::PulseCell && state_b(nx, ny) >= 23U) ||
+                expansion::appended_signal(other, state_a(nx, ny)) ||
                 ((other == Material::Metal || other == Material::ConductiveGranules) &&
                     state_b(nx, ny) != 0U);
         }).has_value();
@@ -176,8 +177,10 @@ case RuleKernel::LivingLaboratory: {
             if (!contact_chemistry_due) return wait();
             // A packet spends one unit per hop. Reverse travel is excluded;
             // loops can circulate only until that finite resource is exhausted.
+            const auto toll = deterministic_random(x, y, 855U) %
+                4U == 0U ? 1U : 0U;
             if (!write_kernel_cell(nx, ny, material,
-                    static_cast<std::uint16_t>(resource - 1U),
+                    static_cast<std::uint16_t>(resource - toll),
                     static_cast<std::uint8_t>(128U | next), effects)) return false;
             (void)write_kernel_cell(x, y, material, 0U, route, effects);
             return true;

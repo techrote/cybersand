@@ -589,7 +589,7 @@ Result Coordinator::diagnostic_obstruction_edit_v3(const FragmentReservation& re
 }
 Result Coordinator::ignite(std::int64_t x, std::int64_t y) {
     auto p = inspect_world(x,y);
-    if (p.material != Material::Wood) return finish({Outcome::Unsupported});
+    if (!material_mechanical::shard_fuel(p.material)) return finish({Outcome::Unsupported});
     if (p.state_b!=0) return finish({Outcome::Accepted,{},0,Phase::Empty,"already burning; countdown preserved"});
     p.state_b = 240;
     return edit(x,y,p);
@@ -599,7 +599,7 @@ Result Coordinator::ignite_shard(Handle h, std::uint32_t cell) {
     auto* shard = registry_.find(h);
     if (!shard || !shard->chemistry_allowed() || cell >= shard->area()) return finish({Outcome::Stale,h});
     auto p = shard->payload(cell);
-    if (p.material != Material::Wood) return finish({Outcome::Unsupported,h});
+    if (!material_mechanical::shard_fuel(p.material)) return finish({Outcome::Unsupported,h});
     if (p.state_b!=0) return finish({Outcome::Accepted,h,0,shard->phase(),"already burning; countdown preserved"});
     p.state_b = 240;
     const auto result = shard->set_cell(cell,p,Role::Structural,world_->completed_tick_index());
@@ -661,8 +661,8 @@ Result Coordinator::act_on_shard(const ShardEditRequest& r, ShardAction action) 
     const auto tick=world_->completed_tick_index();
     if (action==ShardAction::Ignite) {
         auto payload=shard->payload(r.cell);
-        if (payload.material!=Material::Wood)
-            return done(Outcome::Unsupported,"only witnessed Wood can be ignited");
+        if (!material_mechanical::shard_fuel(payload.material))
+            return done(Outcome::Unsupported,"only witnessed Wood or its char can be ignited");
         if (payload.state_b!=0)
             return done(Outcome::Accepted,"already burning; countdown preserved");
         payload.state_b=240;
@@ -754,7 +754,7 @@ BatchEditResult Coordinator::act_on_shard_batch(std::span<const ShardEditRequest
         last_cell=r.cell;++out.stats.unique_cells;
         if (shard->role(r.cell)!=Role::Structural ||
             (selection.material_filter>=0 && static_cast<int>(r.expected.material)!=selection.material_filter) ||
-            (action==ShardAction::Ignite && (r.expected.material!=Material::Wood || r.expected.state_b!=0))) continue;
+            (action==ShardAction::Ignite && (!material_mechanical::shard_fuel(r.expected.material) || r.expected.state_b!=0))) continue;
         ++out.stats.eligible_cells;
         if (edit_selected(selection,bounds.x+r.cell%bounds.width,bounds.y+r.cell/bounds.width)) selected[selected_count++]=r.cell;
     }
@@ -894,7 +894,7 @@ BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::
         ++out.stats.unique_cells;
         if (r.expected.material==Material::Empty ||
             (selection.material_filter>=0 && static_cast<int>(r.expected.material)!=selection.material_filter) ||
-            (action==ShardAction::Ignite && (r.expected.material!=Material::Wood || r.expected.state_b!=0))) continue;
+            (action==ShardAction::Ignite && (!material_mechanical::shard_fuel(r.expected.material) || r.expected.state_b!=0))) continue;
         ++out.stats.eligible_cells;
         if (edit_selected(selection,r.x,r.y)) selected[selected_count++]=ordered[at];
     }
@@ -4766,13 +4766,27 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     if (attached_) {
         shard_occupancy_.clear();
         std::uint64_t overlaps=0;
+        // Both domains are strictly row-major here. Keep the first possible
+        // match for the next pixel instead of restarting the same tree search.
+        // Seek over unbounded gaps (e.g. a tiny shard beyond a large vehicle).
+        const auto immutable = effective_immutable_occupancy();
+        auto cursor = immutable.begin();
         for (const auto at:proposed_indices_) {
             const auto x=wb.x+static_cast<std::int64_t>(at%wb.width);
             const auto y=wb.y+static_cast<std::int64_t>(at/wb.width);
             // Both disjoint rigid surfaces can conservatively cover one cell.
             // The derived collision union stays occupied; GCR receives that
             // cell's contact ID. This never changes either material inventory.
-            if (immutable_occupied(x,y)) {++overlaps;continue;}
+            if (cursor != immutable.end() && std::pair{cursor->y,cursor->x} < std::pair{y,x}) {
+                ++cursor;
+                if (cursor != immutable.end() && std::pair{cursor->y,cursor->x} < std::pair{y,x})
+                    cursor = std::lower_bound(cursor, immutable.end(), std::pair{y,x},
+                        [](const auto& cell, const auto& key) { return std::pair{cell.y,cell.x} < key; });
+            }
+            if (cursor != immutable.end() && cursor->x == x && cursor->y == y) {
+                ++overlaps;
+                continue;
+            }
             // A conservative body raster can share a contact cell with native
             // hard terrain. That terrain was deliberately retained above and
             // remains the material/source authority; a mutable Wall proxy must
@@ -5561,7 +5575,7 @@ Outcome Coordinator::capture_water(Shard& shard,const BodyView& body) {
     if (sweep.outcome!=Outcome::Accepted) return sweep.outcome;
     for (std::size_t at=0;at<shard.area();++at) {
         const auto payload=shard.payload(at);
-        if (payload.material!=Material::Wood) continue;
+        if (!material_mechanical::shard_fuel(payload.material)) continue;
         const bool ignition_pending=std::any_of(exposures_.begin(),exposures_.end(),[&](const auto& e){
             return !e.consumed && e.kind==ExposureKind::FireIgnition && e.shard==shard.handle() && e.cell==at &&
                 e.incarnation==shard.schedule(at).incarnation && e.expiry_tick>=world_->completed_tick_index()+1;
@@ -5753,17 +5767,37 @@ void Coordinator::advance_chemistry() {
             exposure.consumed=true;
             ++accounting_.consumed_exposures;
             auto wood=shard->payload(exposure.cell);
-            if (wood.material!=Material::Wood || !shard->structural(exposure.cell)) continue;
-            wood.state_b=std::max<std::uint8_t>(wood.state_b,240);
+            if (!material_mechanical::shard_fuel(wood.material) || !shard->structural(exposure.cell)) continue;
+            // The exposure is one offer under the shared law: doused wood dries by
+            // one, burning wood keeps its own countdown, dry wood lights.
+            const auto offer=chemistry::offer_fire(wood.material,wood.state_a,wood.state_b,0,true);
+            if (offer.dries) --wood.state_a;
+            if (offer.lights) wood.state_b=chemistry::fuel_profile(wood.material).burn;
+            // An offer is not an ignition: burning wood ignores it and damp wood only dries.
+            if (!offer.lights && !offer.dries) continue;
             require(shard->set_cell(exposure.cell,wood,Role::Structural,tick));
             if (shard->schedule(exposure.cell).birth_tick<tick) require(shard->set_due(exposure.cell,tick));
-            ++accounting_.external_ignitions;
+            if (offer.lights) ++accounting_.external_ignitions;
         }
         const auto neighbor=[&](std::size_t at,chemistry::NeighbourOffset offset) -> std::size_t {
             const auto x=static_cast<int>(at%bounds.width)+offset.x;
             const auto y=static_cast<int>(at/bounds.width)+offset.y;
             return x>=0 && y>=0 && x<bounds.width && y<bounds.height
                 ? static_cast<std::size_t>(y)*bounds.width+static_cast<std::size_t>(x) : shard->area();
+        };
+        // Flames and burning wood inside the shard offer fire exactly as terrain does.
+        const auto offer_wood=[&](std::size_t target) {
+            if (target>=shard->area() || !shard->structural(target) ||
+                !material_mechanical::shard_fuel(shard->payload(target).material)) return;
+            auto wood=shard->payload(target);
+            const auto tx=bounds.x+static_cast<std::int64_t>(target%bounds.width);
+            const auto ty=bounds.y+static_cast<std::int64_t>(target/bounds.width);
+            const auto offer=chemistry::offer_fire(wood.material,wood.state_a,wood.state_b,
+                chemistry::random(tick,tx,ty,13));
+            if (!offer.lights && !offer.dries) return;
+            if (offer.dries) --wood.state_a;
+            else wood.state_b=chemistry::fuel_profile(wood.material).burn;
+            require(shard->set_cell(target,wood,Role::Structural,tick));
         };
         for (std::size_t at=0;at<shard->area();++at) {
             if (!shard->occupied(at) || shard->schedule(at).birth_tick>=tick ||
@@ -5787,7 +5821,7 @@ void Coordinator::advance_chemistry() {
             chemistry::Transition transition{before.material,before.state_a,before.state_b};
             std::uint64_t period=1,stream=0;
             bool expiry=false;
-            if (before.material==Material::Wood) {
+            if (material_mechanical::shard_fuel(before.material)) {
                 if (!before.state_b) {require(shard->set_due(at,std::numeric_limits<std::uint64_t>::max()));continue;}
                 period=chemistry::kCombustionPeriod;stream=chemistry::kCombustionStream;
                 const bool due=chemistry::lane_due(tick,x,y,period,static_cast<std::uint32_t>(stream));
@@ -5801,17 +5835,19 @@ void Coordinator::advance_chemistry() {
                     }
                 }
                 transition=chemistry::combustible(before.material,before.state_a,before.state_b,due,water);
-                if (water) ++accounting_.extinguished;
+                // The same three endings as terrain: doused, charred or burnt out to a little Ash.
+                if (water) {
+                    ++accounting_.extinguished;
+                    transition.state_a=chemistry::with_damp(transition.state_a,chemistry::kDouse);
+                    if (chemistry::chars(before.material,before.state_b)) transition.material=Material::CharredTimber;
+                } else if (transition.write && transition.material==Material::Empty &&
+                    chemistry::random(tick,x,y,15)<chemistry::fuel_profile(before.material).ash)
+                    transition.material=Material::Ash;
             } else if (before.material==Material::Fire) {
                 // The existing specialized ignition opportunity is separate
                 // from Fire lifetime. Ports do not simulate internal gas drift.
-                if (chemistry::lane_due(tick,x,y,120,10)) {
-                    const auto target=neighbor(at,chemistry::kNeighbours[chemistry::random(tick,x,y,10)%8]);
-                    if (target<shard->area() && shard->payload(target).material==Material::Wood) {
-                        auto wood=shard->payload(target);wood.state_b=std::max<std::uint8_t>(wood.state_b,240);
-                        require(shard->set_cell(target,wood,Role::Structural,tick));
-                    }
-                }
+                if (chemistry::lane_due(tick,x,y,chemistry::kFireContactPeriod,10))
+                    offer_wood(neighbor(at,chemistry::kNeighbours[chemistry::random(tick,x,y,10)%8]));
                 transition=chemistry::fire_lifetime(before.state_a);
             } else if (before.material==Material::Smoke) {
                 period=chemistry::kSmokePeriod;stream=chemistry::kSmokeStream;
@@ -5823,6 +5859,13 @@ void Coordinator::advance_chemistry() {
                 transition=chemistry::smoke_lifetime(before.material,before.state_a,crowd,
                     chemistry::lane_due(tick,x,y,period,static_cast<std::uint32_t>(stream)));
                 expiry=transition.material==Material::Empty;
+            } else if (before.material==Material::Ash) {
+                // Ash leaves for the World at the first free cell. If its place never clears it
+                // crumbles, so a burnt-out body can always retire.
+                constexpr std::uint64_t kAshPatience=600;
+                const auto born=shard->schedule(at).birth_tick;
+                if (tick-born<kAshPatience) {require(shard->set_due(at,born+kAshPatience));continue;}
+                transition={Material::Empty,0,0,true};expiry=true;
             } else {
                 // Inert structural fixtures and lodged Sand have no internal
                 // transport. Their inventory still participates in geometry.
@@ -5830,7 +5873,8 @@ void Coordinator::advance_chemistry() {
             }
             if (transition.write) {
                 const Payload after{transition.material,transition.state_a,transition.state_b,before.temperature};
-                require(shard->set_cell(at,after,after.material==Material::Empty ? Role::Empty : shard->role(at),tick));
+                require(shard->set_cell(at,after,after.material==Material::Empty ? Role::Empty :
+                    after.material==Material::Ash ? Role::Product : shard->role(at),tick));
                 record_transition(before,after,expiry);
             }
             if (transition.sample_fire_emission) {
@@ -5842,6 +5886,9 @@ void Coordinator::advance_chemistry() {
                     record_transition(empty,fire);++metrics_.products_created;
                 }
             }
+            if (material_mechanical::shard_fuel(before.material) && transition.write && transition.state_b!=0 &&
+                transition.state_b%chemistry::kFuelSpreadSteps==0)
+                offer_wood(neighbor(at,chemistry::kNeighbours[chemistry::random(tick,x,y,14)%8]));
             if (shard->occupied(at)) {
                 const auto phase=chemistry::lane_phase(x,y,period,static_cast<std::uint32_t>(stream));
                 const auto distance=(phase+period-tick%period)%period;
@@ -6080,7 +6127,7 @@ Result Coordinator::emit(const TransferRequest& r) {
         r.pose_serial!=b->pose.pose_serial || r.incarnation!=shard->schedule(r.cell).incarnation ||
         shard->payload(r.cell)!=r.expected) return done(Outcome::Stale);
     const bool product=shard->role(r.cell)==Role::Product &&
-        (r.expected.material==Material::Fire || r.expected.material==Material::Smoke);
+        material_mechanical::shard_product(r.expected.material);
     const bool draining_sand=shard->role(r.cell)==Role::Cargo && r.expected.material==Material::Sand &&
         shard->phase()==Phase::Draining && !b->has_body;
     if (r.capability_version!=kCapabilityVersion || (!product && !draining_sand)) return done(Outcome::Unsupported);

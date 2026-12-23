@@ -48,7 +48,7 @@ reservations for future work.
 |---|---|---|
 | 132–134 | Fuel Gas, Flammable Vapour, Ash | Persistent rising fuel, finite heavy vapour and a distinct settling residue |
 | 135–138 | Resin, Cured Resin, Aerogel, Conductive Granules | Slow sealing, contact-assisted cure, finite Oil/Vapour sorption and movable charge |
-| 139–145 | Nano Feed, Nano Waste, Nano Seed, Morph Gel, Branchite, Repair Gel, Scar Tissue | Paid branching, anchored growth and one-cell repairs that leave explicit waste |
+| 139–145 | Nano Feed, Nano Waste, Nano Seed, Morph Gel, Branchite, Repair Gel, Scar Tissue | Paid branching, anchored growth that leaves explicit waste, and repairs up to five cells wide |
 | 146–149 | Synaptech, Pulse Cell, Inhibitor Cell, Grey Goo | Traveling excitation, refractory suppression, finite pulse sources and bounded selective replication |
 | 150–156 | Branch Vine, Tide Kelp, Shore Creeper, Bloom Climber, Lumen Coral, Mycelium, Living Spore | Six contrasting finite growth forms, fruiting caps and actual daughter spores |
 | 157–160 | Nibblebyte, Bloomboing, Lanternsnail, Coilviper | Grazing, finite pollen transport, paid detritus recycling and selective predation |
@@ -98,7 +98,8 @@ Finite mobile lifetimes/cure/charge use counters that travel with a cell, so
 movement cannot evade expiry by changing coordinate phase. Plants split and
 spend existing growth energy. Spores transfer a bounded genotype/budget;
 critters neither reproduce nor regain life. Snail recycling and pollen delivery
-spend extra life. Nano growth and repairs spend Feed into Waste. Grey Goo
+spend extra life; a delivery restarts a spent flower before it drops a spore. Nano
+growth spends Feed into Waste, and Repair Gel builds Feed into its scar. Grey Goo
 shares a decreasing budget and cannot eat Water or arbitrary terrain.
 
 Pulse Cell fuel is finite. **An already circulating Synaptech wave may persist

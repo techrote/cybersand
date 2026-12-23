@@ -10,6 +10,19 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 
 # CyberSand documentation
 
+[Helm and Toggle hold](architecture/workbench-interoperability.md#helm-and-toggle-hold)
+covers manual pilot controls and the optional local trace.
+[Workbench interoperability](architecture/workbench-interoperability.md) covers the permanent shared-world requirement and current feature gaps.
+[Studio Scene and Kits](architecture/workbench-interoperability.md#scene-composition-and-cast-kits) covers placing, piloting and reusing a cast across maps.
+
+See [Pilot by instance](architecture/workbench-interoperability.md#pilot-by-instance) for the optional duplicate-actor selector, Twin Scouts and Bucket exchange.
+
+See the same guide for Studio, material studies, Ridgeline page sources, bounded simulation, finish regions and Wideworld and the [focused retrieval questions](reference/retrieval-questions-workbench-interoperability.json).
+See [Phase 3 turn ownership and recovery](architecture/workbench-interoperability.md#accepted-turns-and-recovery) for paused Step, shared Structures and stale replacement.
+
+
+
+
 
 ## PixelFlyers post-976 recovery — Draft/HOLD
 
@@ -1097,6 +1110,27 @@ For final Gate Aâ€“E PASS, the landed stack, the bounded #200 policy founda
 the [current roadmap checkpoint](reference/status-and-roadmap.md#liquid-comparison-build-design-checkpoint--2026-10-23),
 the [pressure reference entry](reference/status-and-roadmap.md#lcb-001-pressure-reference--2026-10-24)
 and the [dated reconciliation](audits/2026-10-24-lcb000-landed-status-reconciliation.md).
+
+## Reaction Atlas
+
+The [Reaction Atlas guide](operations/reaction-atlas.md) covers eight labelled Workbench
+grids that compare material interactions. The [authoring findings](operations/material-mechanism-authoring.md)
+explain how to build reliable material mechanisms, and the
+[tuning backlog](operations/material-tuning-backlog.md) ranks measured weak spots for a
+later rework. No native rule changed.
+
+## Reaction quality pass
+
+The [reaction quality pass](operations/reaction-quality.md) tunes fire, Water contact,
+melt, Metal charge, waiting plants and smart matter on a local branch, and gives the
+outcome of every backlog entry. Reaction recipes are in the Creative panel.
+
+## Full material and authoring pass
+
+The [full material pass](operations/full-material-pass.md) adds 37 materials, authored looks,
+reference grids, rooms, a kit and nine large maps on a local branch. The
+[light, texture and display contract](architecture/material-light-and-texture.md) covers the
+opt-in Vulkan pass, scenery alignment, whole-pixel cells and fullscreen.
 
 ## SWARM-006 experimental owner evaluator
 

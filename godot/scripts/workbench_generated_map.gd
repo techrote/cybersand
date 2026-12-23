@@ -177,14 +177,4 @@ static func read_path(path: String) -> Dictionary:
 		generation[key] = Array(PackedInt32Array(generation[key]))
 	for key: String in ["schema","generator_revision"]:
 		generation[key] = int(generation[key])
-	# Exact numerical typing for the native owner. JSON numeric conversion is
-	# admitted only after the original v2 validator has checked every field.
-	for key: String in ["version","next_id","selected","rule_radius","material","brush"]:
-		setup[key] = int(setup[key])
-	for key: String in ["extent","source","liquid_policy"]:
-		setup[key] = Array(PackedInt32Array(setup[key]))
-	for index: int in setup.edits.size():
-		setup.edits[index] = Array(PackedInt32Array(setup.edits[index]))
-	for actor: Dictionary in setup.actors:
-		Setup.canonical_actor_numbers(actor)
-	return {"generated":true,"setup":setup,"generation":generation}
+	return {"generated":true,"setup":Setup.canonical_start(setup),"generation":generation}

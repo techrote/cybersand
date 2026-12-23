@@ -141,6 +141,12 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         error_ = "Healthy native World required for prepared replacement";
         return 0;
     }
+    // A diagnostic MechanicalTerrain can also precede an ordinary Workbench
+    // on the same adapter. Neither inventory belongs to the new World.
+    if (adapter->mechanical_terrain_ && !adapter->mechanical_terrain_->empty()) {
+        error_ = "Deposit tracked equipment cargo before reconstructing a Workbench World";
+        return 0;
+    }
     // A newer preparation always retires the preceding token, including when
     // the new request refuses. There is exactly one construction candidate.
     adapter->pending_liquid_world_.reset();
@@ -672,7 +678,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
 
         if (authoring_patch) {
             const auto retained_region = adapter->world_->simulation_region();
-            if (!retained_region || retained_region->x != region[0] || retained_region->y != region[1] ||
+            if (adapter->world_->has_simulation_regions() || !retained_region || retained_region->x != region[0] || retained_region->y != region[1] ||
                 retained_region->width != region[2] || retained_region->height != region[3])
                 throw std::invalid_argument("Authoring patch may not change the retained simulation region");
         }
@@ -685,6 +691,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
 
         clock.lap("validation_duration_usec");
         cybersand::normalization::FinalSetupInput input;
+        struct Look { std::int32_t x, y; std::uint8_t look; };
+        std::vector<Look> looks;
         if (checkpoint) {
             // A bounded empty bootstrap supplies the established setup/receipt
             // contract. Authoritative cells are decoded privately from CYPS;
@@ -738,6 +746,11 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             input.setup.domain={0,0,static_cast<std::uint32_t>(extent.x),static_cast<std::uint32_t>(extent.y)};
             input.setup.seed=static_cast<std::uint64_t>(seed);
             prepared_liquid_detail::workbench_copy_retained_cells(*adapter->world_,input);
+            std::vector<std::uint8_t> kept(static_cast<std::size_t>(extent.x) * extent.y);
+            adapter->world_->copy_finishes({0, 0, extent.x, extent.y}, kept);
+            for (std::int32_t y = 0; y < extent.y; ++y) for (std::int32_t x = 0; x < extent.x; ++x)
+                if (const auto look = kept[static_cast<std::size_t>(y) * extent.x + x]; look != 0U)
+                    looks.push_back({x, y, look});
             if (authoring_patch)
                 authoring_patch_receipt = prepared_liquid_detail::workbench_stage_authoring_patch(
                     *adapter->world_, input, options["workbench_authoring_patch"], extent,
@@ -747,7 +760,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             // native normalization law sees any tuple. The dense four-lane staging
             // map exists only during construction, never in tick execution.
             struct Tuple { cybersand::Material material = cybersand::Material::Empty;
-                std::uint16_t a = 0; std::uint8_t b = 0; };
+                std::uint16_t a = 0; std::uint8_t b = 0; std::uint8_t look = 0; };
             std::vector<Tuple> map(static_cast<std::size_t>(extent.x) * extent.y);
             if (generated || material_baseline) {
                 const auto baseline_bytes = std::span<const std::uint8_t>{baseline_cells.ptr(),
@@ -756,12 +769,12 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                     const auto index = static_cast<std::size_t>(y) * extent.x + x;
                     const auto id = material_baseline ? cybersand::material_baseline::decode(baseline_bytes, index)
                         : static_cast<std::uint16_t>(generated_cells[static_cast<std::int64_t>(index)]);
-                    const auto material = static_cast<cybersand::Material>(id);
+                    const auto material = static_cast<cybersand::Material>(id & 255U);
                     const auto& initial = cybersand::MaterialRules::descriptor(material);
                     map[static_cast<std::size_t>(y) * extent.x + x] = {
                         material, material == cybersand::Material::Water
                             ? config->water_experiment_policy.maximum() : initial.initial_state_a,
-                        initial.initial_state_b};
+                        initial.initial_state_b, static_cast<std::uint8_t>(id >> 8U)};
                 }
             }
             if ((!workbench && rectangles.is_empty()) || rectangles.size() % 5 ||
@@ -777,15 +790,15 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             for (std::int64_t i = 0; i < rectangles.size(); i += 5) {
                 const auto x = rectangles[i], y = rectangles[i+1], w = rectangles[i+2], h = rectangles[i+3], id = rectangles[i+4];
                 check_rect(x, y, w, h);
-                if (!cybersand::demo::valid_material(id)) throw std::invalid_argument("Invalid material ID");
+                if (!cybersand::material_finish::valid_value(id)) throw std::invalid_argument("Invalid material ID or look");
                 area += static_cast<std::uint64_t>(w) * h;
                 if (area > 8ULL * extent.x * extent.y)
                     throw std::invalid_argument("Demo construction budget exceeded");
-                const auto material = static_cast<cybersand::Material>(id);
+                const auto material = static_cast<cybersand::Material>(id & 255);
                 const auto& initial = cybersand::MaterialRules::descriptor(material);
                 const auto a = material == cybersand::Material::Water ? config->water_experiment_policy.maximum() : initial.initial_state_a;
                 for (auto dy = y; dy < y+h; ++dy) for (auto dx = x; dx < x+w; ++dx)
-                    map[static_cast<std::size_t>(dy) * extent.x + dx] = {material, a, initial.initial_state_b};
+                    map[static_cast<std::size_t>(dy) * extent.x + dx] = {material, a, initial.initial_state_b, static_cast<std::uint8_t>(id >> 8)};
             }
             if (water_fills.size() % 6 || water_fills.size() / 6 > static_cast<std::int64_t>(cybersand::demo::kMaximumRectangles))
                 throw std::invalid_argument("Invalid Water fill count");
@@ -830,16 +843,15 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                             throw std::invalid_argument("Generated-grid edit requires integer values");
                         v[j] = static_cast<std::int64_t>(stamp[j]);
                     }
-                    const auto material_id = static_cast<std::uint16_t>(v[stamp.size()-1]);
-                    if (v[stamp.size()-1] < 0 || v[stamp.size()-1] > 255 ||
-                        !cybersand::valid_material(material_id) ||
+                    const auto paint_value = v[stamp.size()-1];
+                    if (!cybersand::material_finish::valid_value(paint_value) ||
                         v[0] < 0 || v[1] < 0 || v[0] >= extent.x || v[1] >= extent.y)
                         throw std::invalid_argument("Invalid generated-grid edit coordinates/material");
-                    const auto material = static_cast<cybersand::Material>(material_id);
+                    const auto material = static_cast<cybersand::Material>(paint_value & 255);
                     const auto& initial = cybersand::MaterialRules::descriptor(material);
                     const Tuple cell{material, material == cybersand::Material::Water
                         ? config->water_experiment_policy.maximum() : initial.initial_state_a,
-                        initial.initial_state_b};
+                        initial.initial_state_b, static_cast<std::uint8_t>(paint_value >> 8)};
                     if (stamp.size() == 5) {
                         if (v[2] < 1 || v[3] < 1 || v[2] > extent.x - v[0] ||
                             v[3] > extent.y - v[1])
@@ -870,7 +882,10 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 const std::size_t stride = material_baseline ? 2U : 1U;
                 std::vector<std::uint8_t> expected(map.size() * stride, 0);
                 for (std::size_t i = 0; i < map.size(); ++i)
+                {
                     expected[i * stride] = static_cast<std::uint8_t>(map[i].material);
+                    if (stride == 2U) expected[i * stride + 1U] = map[i].look;
+                }
                 generated_expected_material_sha = prepared_liquid_detail::digest(cybersand::Sha256::of(
                     {expected.data(), expected.size()}));
             }
@@ -898,6 +913,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 const auto& cell = map[static_cast<std::size_t>(y) * extent.x+x];
                 if (cell.material != cybersand::Material::Empty)
                     input.cells.push_back({x, y, cell.material, cell.a, cell.b, config->ambient_temperature});
+                if (cell.look != 0U) looks.push_back({x, y, cell.look});
             }
         }
         clock.lap("input_duration_usec");
@@ -945,6 +961,8 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
         pending->reset_demo_coupling = default_demo;
         pending->extent = extent;
         if (!checkpoint) pending->world->configure_transient_obstacles({0, 0, extent.x, extent.y}, workbench);
+        // Looks are placed after the World exists; each is refused unless its base is there.
+        for (const auto& look : looks) (void)pending->world->set_finish(look.x, look.y, look.look);
         if (generated || material_baseline) {
             // Authoritative material-ID equality is not render-copy equality:
             // copy_material_cells() intentionally dithers fractional Water and
@@ -1008,6 +1026,9 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 identity.integer(static_cast<std::uint8_t>(owner.external_drive));
                 identity.integer(std::bit_cast<std::uint64_t>(static_cast<double>(owner.local_com.x)));
                 identity.integer(std::bit_cast<std::uint64_t>(static_cast<double>(owner.local_com.y)));
+                // Retain all historical digests when no tracked component exists.
+                if (owner.tracked_bucket || owner.tracked_foot)
+                    identity.text(owner.tracked_bucket ? "tracked-bucket-v1" : "tracked-foot-v1");
             }
             pending->workbench_initial_digest=prepared_liquid_detail::digest(cybersand::Sha256::of(identity.bytes));
             pending->workbench->sample = initial;
@@ -1355,6 +1376,12 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
         error_ = refusal;
         return false;
     }
+    // A diagnostic owner can collect after preparation. Preserve the source
+    // and its token if that happened before the commit fence.
+    if (adapter->mechanical_terrain_ && !adapter->mechanical_terrain_->empty()) {
+        error_ = "Deposit equipment cargo before committing the prepared World";
+        return false;
+    }
     // Native reservoir adjuncts are not part of the World physical hash.
     // Recheck them at commit: a direct caller may restore compartments after
     // preparing a retained-cell candidate. Preserve both ownership and token.
@@ -1395,7 +1422,7 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
         // unchanged when the exact simulation rectangle moves within a core.
         // An authoring patch was admitted against this exact retained region.
         const auto region = adapter->world_->simulation_region();
-        if (!region || region->x != pending->origin.x || region->y != pending->origin.y ||
+        if (adapter->world_->has_simulation_regions() || !region || region->x != pending->origin.x || region->y != pending->origin.y ||
             region->width != pending->size.x || region->height != pending->size.y) {
             error_ = "Retained authoring simulation region changed after preparation";
             return false;
@@ -1428,13 +1455,19 @@ inline bool CyberDemoBridge::commit_liquid_world(const Ref<CyberNativeCellWorld>
     // still alive. Refused preparation/commit above leaves it untouched.
     adapter->retire_shard_for_world_replacement();
     resident_take_active(*adapter.ptr(),std::move(resident_departure));
+    adapter->retire_tracked_terrain();
     adapter->terramechanics_.reset(); // Retire the borrowed terrain World before replacement.
     adapter->world_.swap(pending->world);
     adapter->worker_threads_ = adapter->world_->config().worker_threads;
     adapter->workbench_.swap(pending->workbench);
+    if (adapter->workbench_) adapter->workbench_->owner_thread = std::this_thread::get_id();
     adapter->extent_ = pending->extent;
     adapter->default_demo_recipe_active_ = pending->reset_demo_coupling;
-    if (pending->reset_demo_coupling) adapter->reset_demo_coupling_parameters();
+    // A surviving store here is diagnostic, since retire_tracked_terrain()
+    // already retired any ordinary tracked owner. Retire its tool capability,
+    // request sequence and diagnostic coupling before exposing the new World.
+    if (pending->reset_demo_coupling || adapter->mechanical_terrain_)
+        adapter->reset_demo_coupling_parameters();
     adapter->render_exchange_.swap(pending->exchange);
     adapter->applied_liquid_setup_ = pending->setup;
     std::swap(adapter->applied_liquid_construction_receipt_, pending->receipt);

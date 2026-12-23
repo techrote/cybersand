@@ -26,10 +26,6 @@
     const cybersand::SchedulerGeometry geometry(world.config().scheduling_core_size,
                                                 world.config().maximum_rule_radius);
     const auto core = geometry.core_for_cell(point.x, point.y);
-    const auto contains = [core](const std::optional<cybersand::SimulationCoreRange>& range) {
-        return !range || (core.x >= range->min_x && core.x <= range->max_x &&
-                          core.y >= range->min_y && core.y <= range->max_y);
-    };
     const auto encode_range = [](const std::optional<cybersand::SimulationCoreRange>& range) -> Variant {
         if (!range) return Variant();
         Array values;
@@ -45,11 +41,13 @@
     scheduler["core_coordinate"] = coordinate;
     scheduler["phase"] = geometry.phase(core);
     scheduler["selected_core_range"] = encode_range(world.selected_simulation_cores());
-    scheduler["selected_core_included"] = contains(world.selected_simulation_cores());
+    scheduler["selected_core_included"] = world.simulation_includes_cell(point.x, point.y);
     scheduler["last_applied_core_range"] = encode_range(world.applied_simulation_cores());
     scheduler["last_applied_core_included"] = world.completed_tick_index() == 0U
-        ? Variant() : Variant(contains(world.applied_simulation_cores()));
-    scheduler["range_encoding"] = "inclusive min_core_x,min_core_y,max_core_x,max_core_y; null range is unrestricted";
+        ? Variant() : Variant(world.simulation_includes_cell(point.x, point.y, true));
+    scheduler["selected_disjoint"] = world.has_simulation_regions();
+    scheduler["last_applied_disjoint"] = world.has_simulation_regions(true);
+    scheduler["range_encoding"] = "inclusive envelope min_core_x,min_core_y,max_core_x,max_core_y; null range is unrestricted";
     scheduler["scope"] = "Selected source-core window and preceding completed-tick applied window, not task dispatch or per-cell activity. Neighbour reads/writes may reach the source core halo.";
     out["scheduler"] = scheduler;
     if (const auto region = world.simulation_region()) {
@@ -78,11 +76,11 @@
         "Ice", "Plant", "Acid", "Stone", "Dust", "Mite", "Oil", "Rocket", "Fungus",
         "Seed", "YieldingLiquid", "Steam", "Gunpowder", "Coal", "Metal", "Cement",
         "Spark", "MoltenGlass", "Foam", "RenaissanceExotic", "LivingPlant", "LivingSpore", "LivingCritter",
-        "ArtisticMatter", "LivingLaboratory", "Megaflora"};
+        "ArtisticMatter", "LivingLaboratory", "Megaflora", "Expansion"};
     static constexpr std::array motion_names{"None", "Down", "Up"};
     static constexpr std::array flow_names{"None", "FreeMass", "CellularYield"};
     static constexpr std::array visual_names{"Zero", "StateA", "StateB"};
-    static_assert(kernel_names.size() == static_cast<std::size_t>(cybersand::RuleKernel::Megaflora) + 1U);
+    static_assert(kernel_names.size() == static_cast<std::size_t>(cybersand::RuleKernel::Expansion) + 1U);
     Dictionary out;
     out["schema_version"] = 1;
     out["origin"] = "compiled-native-readback";

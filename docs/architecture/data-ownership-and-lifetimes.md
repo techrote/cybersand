@@ -6,10 +6,18 @@ status: Current
 scope: Current resource owners, mutation windows, publication retirement and allocation limits; proposed resources are explicitly separated
 keywords: [ownership, lifetime, chunks, immutable lease, render handoff, body mask, queue]
 related-documents: [simulation-tick-and-threading.md, rendering-and-gameplay-bridges.md, ../reference/interfaces-and-message-contracts.md, ../reference/invariants.md]
-last-reviewed: 2026-12-11
+last-reviewed: 2026-12-20
 ---
 
 # Data ownership and lifetimes
+
+The experimental desktop [Workbench turn and recovery contract](workbench-interoperability.md#accepted-turns-and-recovery)
+distinguishes completed native and physical work from accepted publication.
+A Structures lease joins the worker. Its final actor acknowledgement runs
+synchronously on Main, after native reads and before either mailbox. The
+acceptor is never retained. A refused turn cannot be retried against the
+same material instance. Replacing the owner retires its graph and input.
+
 
 Bounded [PAINT capture](../systems/paint-editor-bounded-shapes.md#ownership-and-native-execution)
 remains on the existing exclusive native World owner. Its native slice API copies

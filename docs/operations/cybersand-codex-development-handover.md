@@ -10,6 +10,9 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+Before feature work, read the permanent product contract in [AGENTS.md](../../AGENTS.md) and the [Workbench interoperability map](../architecture/workbench-interoperability.md). Start the first playable case inside the shared pixel World.
+
+
 
 ## Independent PixelFlyers recovery — 2026-12-13
 

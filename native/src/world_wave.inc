@@ -77,11 +77,26 @@ struct World::WaveChunk {
     bool solve = false;
     // Derived tick-local selected-core intersection, exclusive maxima.
     std::int32_t min_x = 0, min_y = 0, max_x = 0, max_y = 0;
+    // A 128-cell chunk has at most two 64-cell source cores along a row,
+    // so every selected row is a single interval, even for an L or diagonal.
+    bool split_rows = false;
+    std::int32_t row_min[2]{}, row_max[2]{};
+    bool paused_east[2]{};
+    [[nodiscard]] std::int32_t left_x(std::int32_t y) const noexcept {
+        return split_rows ? row_min[y / 64] : min_x;
+    }
+    [[nodiscard]] std::int32_t right_x(std::int32_t y) const noexcept {
+        return split_rows ? row_max[y / 64] : max_x;
+    }
     [[nodiscard]] bool included(std::int32_t x, std::int32_t y) const noexcept {
-        return x >= min_x && x < max_x && y >= min_y && y < max_y;
+        return y >= min_y && y < max_y && x >= left_x(y) && x < right_x(y);
     }
     [[nodiscard]] bool right_face_paused(std::int32_t x, std::int32_t columns) const noexcept {
         return x + 1 >= max_x && (max_x < columns || right_paused);
+    }
+    [[nodiscard]] bool paused_at(std::int32_t x, std::int32_t y, std::int32_t columns) const noexcept {
+        return split_rows ? (x + 1 >= right_x(y) && (right_x(y) < columns || paused_east[y / 64]))
+                          : right_face_paused(x, columns);
     }
     // A half that is entirely Empty with zeroed interior flux and derived
     // state. A face at the selected-region boundary can retain paused flux.
@@ -409,18 +424,11 @@ WaveFlowImpulseResult World::impart_wave_flow(RectI64 faces, std::int32_t delta_
     result.requested_faces = static_cast<std::uint32_t>(faces.width * faces.height);
     // A stopped actuator must be a true no-op, including sleep/hash witnesses.
     if (delta_flux == 0) return result;
-    const auto selected = [&](std::int64_t x, std::int64_t y) {
-        if (!selected_core_region_) return true;
-        const auto core = scheduler_geometry_.core_for_cell(x, y);
-        const auto& region = *selected_core_region_;
-        return core.x >= region.min_x && core.x <= region.max_x &&
-               core.y >= region.min_y && core.y <= region.max_y;
-    };
     for (std::int64_t row = 0; row < faces.height; ++row) {
         const auto y = faces.y + row;
         for (std::int64_t column = 0; column < faces.width; ++column) {
             const auto x = faces.x + column;
-            if (!selected(x, y) || !selected(x + 1, y)) { ++result.paused_faces; continue; }
+            if (!simulation_includes_cell(x, y) || !simulation_includes_cell(x + 1, y)) { ++result.paused_faces; continue; }
             const auto left = address(x, y), right = address(x + 1, y);
             auto* a = find_chunk(left.chunk);
             auto* b = find_chunk(right.chunk);
@@ -714,7 +722,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
     for (std::uint32_t c = 0; c < task.count && (WithEmptyDerived || c < kMaximumGroup); ++c) {
         const auto base = static_cast<std::int32_t>(c) * size;
         auto& wave = *entries[c].chunk->wave;
-        const bool full = wave.min_y == 0 && wave.max_y == size &&
+        const bool full = !wave.split_rows && wave.min_y == 0 && wave.max_y == size &&
                           wave.min_x <= first_x && wave.max_x >= last_x;
         if constexpr (WithEmptyDerived) {
             // A partial pass cannot certify untouched cells, even if old dry
@@ -743,7 +751,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         // outgoing-face retirement redundant. Partial selections, body masks,
         // larger chunks and unknown writes retain the literal full reset.
         const bool retain = size <= 128 && !state.mask_present && wave.zero_flux[task.half] &&
-                            wave.min_y == 0 && wave.max_y == size &&
+                            !wave.split_rows && wave.min_y == 0 && wave.max_y == size &&
                             wave.min_x <= first_x && wave.max_x >= last_x;
         if (retain) {
             const auto changed = wave.dry_pending_columns[task.half];
@@ -763,7 +771,10 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
     }
 
     for (auto lx = first_x; lx < last_x; ++lx) {
-        if (lx < entries[0].chunk->wave->min_x || lx >= entries[0].chunk->wave->max_x) continue;
+        // Rectangular coverage has a uniform horizontal span down the
+        // entire chunk column. With islands a lower row may be wider.
+        if (!has_simulation_regions() &&
+            (lx < entries[0].chunk->wave->min_x || lx >= entries[0].chunk->wave->max_x)) continue;
         const bool masked_column = mask_last > mask_first && lx >= mask_first_x && lx < mask_last_x;
         // Strip rows [body_first, body_last) that can hold a body cell in this column.
         // Without per-column data, fall back to the whole occupied rectangle.
@@ -795,7 +806,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
             bool inert = true;
             for (std::uint32_t c = 0; c < task.count && inert; ++c) {
                 const auto& w = *entries[c].chunk->wave;
-                inert = w.min_y == 0 && w.max_y == size && w.min_x <= first_x && w.max_x >= last_x &&
+                inert = !w.split_rows && w.min_y == 0 && w.max_y == size && w.min_x <= first_x && w.max_x >= last_x &&
                         w.inert_columns[static_cast<std::size_t>(lx)] != 0U;
             }
 #if defined(CYBERSAND_WAVE_VERIFY_NOWET)
@@ -829,7 +840,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
             // and both clear the mark.
             bool dry = true;
             for (std::uint32_t c = 0; c < task.count && dry; ++c)
-                dry = entries[c].chunk->wave->min_y == 0 && entries[c].chunk->wave->max_y == size &&
+                dry = !entries[c].chunk->wave->split_rows && entries[c].chunk->wave->min_y == 0 && entries[c].chunk->wave->max_y == size &&
                       entries[c].chunk->wave->dry[static_cast<std::size_t>(lx)] != 0U;
             if (dry) {
                 for (std::uint32_t c = 0; c < task.count && c < kMaximumGroup; ++c)
@@ -846,7 +857,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         std::uint32_t inert_top = 0;
         while (inert_top + 1 < task.count && inert_top < kMaximumGroup) {
             const auto& w = *entries[inert_top].chunk->wave;
-            if (!(w.min_y == 0 && w.max_y == size && w.min_x <= first_x && w.max_x >= last_x &&
+            if (!(!w.split_rows && w.min_y == 0 && w.max_y == size && w.min_x <= first_x && w.max_x >= last_x &&
                   w.inert_columns[static_cast<std::size_t>(lx)] != 0U)) break;
             if (body_column && body_first < static_cast<std::int32_t>(inert_top + 1) * size) break;
             ++inert_top;
@@ -1209,7 +1220,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 oil = oil || mass[base + ly] == oil_lid;
             }
             const bool body_chunk = body_column && body_first < base + size && body_last > base;
-            const auto mark = masked_column || wet || wave.min_y != 0 || wave.max_y != size
+            const auto mark = masked_column || wet || lx < wave.min_x || lx >= wave.max_x || wave.split_rows || wave.min_y != 0 || wave.max_y != size
                 ? std::uint8_t{0} : any ? std::uint8_t{1} : std::uint8_t{2};
             if (mark != 0U && wave.dry[static_cast<std::size_t>(lx)] == 0U &&
                 !wave.right_face_paused(lx, size)) {
@@ -1220,7 +1231,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
             }
             wave.dry[static_cast<std::size_t>(lx)] = mark;
             wave.inert_columns[static_cast<std::size_t>(lx)] =
-                !wet && !oil && !body_chunk && wave.min_y == 0 && wave.max_y == size &&
+                !wet && !oil && !body_chunk && !wave.split_rows && wave.min_y == 0 && wave.max_y == size &&
                 wave.min_x <= first_x && wave.max_x >= last_x ? (any ? std::uint8_t{1} : std::uint8_t{2}) : std::uint8_t{0};
             if (c < kMaximumGroup) {
                 // A clean half stays untouched unless liquid settled into it.
@@ -1264,7 +1275,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 wave_write_mass(chunk, at, before, mass[r], half);
                 // The other side of a paused face retains this exact flux
                 // even when the selected source column drains vertically.
-                if (mass[r] == 0 && !wave.right_face_paused(lx, size)) wave.flux[at] = 0;
+                if (mass[r] == 0 && !wave.paused_at(lx, ly, size)) wave.flux[at] = 0;
                 half.touch(lx, ly);
                 half.peak = std::max(half.peak, std::abs(mass[r] - before));
             }
@@ -1278,7 +1289,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
     // A half found entirely Empty becomes clean: zero its retained flux once.
     for (std::uint32_t c = 0; c < task.count && c < kMaximumGroup; ++c) {
         auto& wave = *entries[c].chunk->wave;
-        if (wave.min_y != 0 || wave.max_y != size || wave.min_x > first_x || wave.max_x < last_x) continue;
+        if (wave.split_rows || wave.min_y != 0 || wave.max_y != size || wave.min_x > first_x || wave.max_x < last_x) continue;
         if constexpr (WithEmptyDerived) {
             // Zero post-column mass unconditionally clears scratch weight/meta
             // in the head pass. Every visited column scattered those zeros or
@@ -1425,9 +1436,9 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
 #endif
             }
         }
-        bool all_dry = size <= 1024 && wave.min_x == 0 && wave.min_y == 0 && wave.max_x == size && wave.max_y == size;
+        bool all_dry = size <= 1024 && !wave.split_rows && wave.min_x == 0 && wave.min_y == 0 && wave.max_x == size && wave.max_y == size;
         if (all_dry && last_x == size)
-            all_dry = !wave.right_paused && right != nullptr && right->wave->min_x == 0 && right->wave->max_x > 0 &&
+            all_dry = !wave.right_paused && right != nullptr && !right->wave->split_rows && right->wave->min_x == 0 && right->wave->max_x > 0 &&
                       right->wave->min_y == 0 && right->wave->max_y == size;
         for (auto lx = start_x; lx < last_x && all_dry; ++lx) {
             all_dry = dry_face[lx];
@@ -1449,14 +1460,15 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
         for (std::int32_t ly = 0; ly < size; ++ly) {
             if (ly < wave.min_y || ly >= wave.max_y) continue;
             const auto row = static_cast<std::size_t>(ly) * stride;
-            for (auto lx = start_x; lx < last_x; ++lx) {
-                if (lx < wave.min_x || lx >= wave.max_x) continue;
+            const auto row_begin = std::max(start_x, wave.left_x(ly));
+            const auto row_end = std::min(last_x, wave.right_x(ly));
+            for (auto lx = row_begin; lx < row_end; ++lx) {
                 const auto i = row + static_cast<std::size_t>(lx);
                 // Exclusion freezes the face too. Its retained flux must not
                 // leak mass across the boundary or vanish while paused.
                 if (lx + 1 < size) {
                     if (!wave.included(lx + 1, ly)) continue;
-                } else if (wave.right_paused || (right != nullptr && !right->wave->included(0, ly))) continue;
+                } else if ((wave.split_rows ? wave.paused_east[ly / 64] : wave.right_paused) || (right != nullptr && !right->wave->included(0, ly))) continue;
                 // No Water on either side. The face may still hold flux written
                 // while one side was wet, so it is cleared rather than assumed zero.
                 if (dry_face[lx]) { wave.flux[i] = 0; continue; }
@@ -1917,9 +1929,10 @@ void World::wave_apply_task(std::size_t task_index) noexcept {
             if (ly < wave.min_y || ly >= wave.max_y) continue;
             const auto row = static_cast<std::size_t>(ly) * stride;
             const auto y = origin_y + ly;
-            const auto begin_x = std::max(first_x, wave.min_x);
-            const auto end_x = std::min(last_x, wave.max_x);
-            auto incoming = begin_x > wave.min_x
+            const auto begin_x = std::max(first_x, wave.left_x(ly));
+            const auto end_x = std::min(last_x, wave.right_x(ly));
+            if (begin_x >= end_x) continue;
+            auto incoming = begin_x > wave.left_x(ly)
                 ? wave_transfer(wave.flux[row + static_cast<std::size_t>(begin_x) - 1U], origin_x + begin_x - 1, y, round)
                 : begin_x == 0 && left != nullptr && left->wave->included(size - 1, ly)
                     ? wave_transfer(left->wave->flux[row + stride - 1U], origin_x - 1, y, round) : 0;
@@ -1938,7 +1951,7 @@ void World::wave_apply_task(std::size_t task_index) noexcept {
                 // Interior faces of a clean half carry nothing.
                 if (clean && lx == begin_x + 1 && end_x - begin_x > 2) { lx = end_x - 1; incoming = 0; }
                 const auto i = row + static_cast<std::size_t>(lx);
-                const bool face_open = lx + 1 < wave.max_x ||
+                const bool face_open = lx + 1 < wave.right_x(ly) ||
                     (lx + 1 == size && wave.right != nullptr && wave.right->wave->included(0, ly));
                 const auto outgoing = face_open ? wave_transfer(wave.flux[i], origin_x + lx, y, round) : 0;
                 const auto delta = incoming - outgoing;
@@ -1983,27 +1996,28 @@ void World::wave_reconcile_task(std::size_t task_index) noexcept {
         auto& wave = *chunk.wave;
         const auto* left = wave.left;
         const auto* right = wave.right;
-        const auto begin_x = std::max(first_x, wave.min_x);
-        const auto end_x = std::min(last_x, wave.max_x);
         for (std::int32_t ly = wave.min_y; ly < wave.max_y; ++ly) {
+            const auto begin_x = std::max(first_x, wave.left_x(ly));
+            const auto end_x = std::min(last_x, wave.right_x(ly));
+            if (begin_x >= end_x) continue;
             const auto row = static_cast<std::size_t>(ly) * stride;
             // A factor is read only through a nonzero face of its own cell, so a
             // row whose faces are all zero needs none (the apply pass skips it too).
             std::int32_t boundary = 0;
-            if (begin_x > wave.min_x) boundary = wave.flux[row + static_cast<std::size_t>(begin_x) - 1U];
+            if (begin_x > wave.left_x(ly)) boundary = wave.flux[row + static_cast<std::size_t>(begin_x) - 1U];
             else if (begin_x == 0 && left != nullptr && left->wave->included(size - 1, ly)) boundary = left->wave->flux[row + stride - 1U];
             if (wave.zero_flux[task.half] && boundary == 0) continue;
             for (auto lx = begin_x; lx < end_x; ++lx) {
                 const auto i = row + static_cast<std::size_t>(lx);
                 std::int32_t left_flux = 0;
-                if (lx > wave.min_x) left_flux = wave.flux[i - 1U];
+                if (lx > wave.left_x(ly)) left_flux = wave.flux[i - 1U];
                 else if (lx == 0 && left != nullptr && left->wave->included(size - 1, ly)) left_flux = left->wave->flux[row + stride - 1U];
                 if (left_flux == 0 && wave.flux[i] == 0) continue;
                 const auto& cell = chunk.cells[i];
                 const auto mass = cell.material_value() == Material::Water ? static_cast<std::int64_t>(cell.state_a_value()) : 0;
                 std::int64_t out = 0;
                 int faces = 0;
-                const bool right_open = lx + 1 < wave.max_x ||
+                const bool right_open = lx + 1 < wave.right_x(ly) ||
                     (lx + 1 == size && right != nullptr && right->wave->included(0, ly));
                 if (right_open && wave.flux[i] > 0) { out += wave.flux[i]; ++faces; }
                 if (left_flux < 0) { out -= left_flux; ++faces; }
@@ -2113,7 +2127,7 @@ void World::wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::in
     const auto* right = wave.right;
     std::int32_t incoming = 0, incoming_v = 0;
     const auto first = row + static_cast<std::size_t>(begin_x);
-    if (begin_x > wave.min_x) {
+    if (begin_x > wave.left_x(ly)) {
         const auto f = wave.flux[first - 1U];
         incoming = wave_transfer(wave_scaled(f, f > 0 ? std::min(wave.scale[first - 1U], wave.rscale[first])
                                                       : std::min(wave.scale[first], wave.rscale[first - 1U])), origin_x + begin_x - 1, y, round);
@@ -2126,7 +2140,7 @@ void World::wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::in
     }
     for (auto lx = begin_x; lx < end_x; ++lx) {
         const auto i = row + static_cast<std::size_t>(lx);
-        const bool face_open = lx + 1 < wave.max_x ||
+        const bool face_open = lx + 1 < wave.right_x(ly) ||
             (lx + 1 == size && right != nullptr && right->wave->included(0, ly));
         std::int32_t outgoing = 0;
         if (face_open && wave.flux[i] != 0) {
@@ -2182,10 +2196,33 @@ void World::advance_wave_flow(TickStats& stats) {
     const auto included_chunk = [&](ChunkCoord coord, WaveChunk& wave) {
         wave.min_x = wave.min_y = 0;
         wave.max_x = wave.max_y = size;
+        wave.split_rows = false;
         if (!selected_core_region_) return true;
         const auto ox = coord.x * size, oy = coord.y * size;
         const auto first = scheduler_geometry_.core_for_cell(ox, oy);
         const auto last = scheduler_geometry_.core_for_cell(ox + size - 1, oy + size - 1);
+        if (has_simulation_regions()) {
+            const auto& mask = interest_masks_->selected;
+            wave.min_x = wave.min_y = size;
+            wave.max_x = wave.max_y = 0;
+            for (int band = 0; band != 2; ++band) {
+                const auto y = first.y + band;
+                const bool west = mask.contains(first.x, y);
+                const bool east = mask.contains(first.x + 1, y);
+                wave.paused_east[band] = !mask.contains(first.x + 2, y);
+                wave.row_min[band] = west ? 0 : east ? 64 : size;
+                wave.row_max[band] = east ? size : west ? 64 : 0;
+                if (!west && !east) continue;
+                wave.min_x = std::min(wave.min_x, wave.row_min[band]);
+                wave.max_x = std::max(wave.max_x, wave.row_max[band]);
+                wave.min_y = std::min(wave.min_y, band * 64);
+                wave.max_y = (band + 1) * 64;
+            }
+            wave.split_rows = wave.max_y - wave.min_y == size &&
+                (wave.row_min[0] != wave.row_min[1] || wave.row_max[0] != wave.row_max[1] ||
+                 wave.paused_east[0] != wave.paused_east[1]);
+            return wave.max_y > 0;
+        }
         const auto& region = *selected_core_region_;
         if (last.x < region.min_x || first.x > region.max_x ||
             last.y < region.min_y || first.y > region.max_y) {
@@ -2220,17 +2257,20 @@ void World::advance_wave_flow(TickStats& stats) {
         bool edge[4] = {false, false, false, false}; // left, right, up, down
         for (std::int32_t k = 0; k < size; ++k) {
             const auto step = static_cast<std::size_t>(k);
-            edge[0] = edge[0] || (wave.included(0, k) && cells[step * stride].material_value() == Material::Water);
-            edge[1] = edge[1] || (wave.included(size - 1, k) && cells[step * stride + stride - 1U].material_value() == Material::Water);
-            edge[2] = edge[2] || (wave.included(k, 0) && cells[step].material_value() == Material::Water);
-            edge[3] = edge[3] || (wave.included(k, size - 1) && cells[(stride - 1U) * stride + step].material_value() == Material::Water);
+            const auto may_enter = [&](int dx, int dy) {
+                return !has_simulation_regions() || simulation_includes_cell(coord.x * size + dx, coord.y * size + dy);
+            };
+            edge[0] = edge[0] || (wave.included(0, k) && cells[step * stride].material_value() == Material::Water && may_enter(-1, k));
+            edge[1] = edge[1] || (wave.included(size - 1, k) && cells[step * stride + stride - 1U].material_value() == Material::Water && may_enter(size, k));
+            edge[2] = edge[2] || (wave.included(k, 0) && cells[step].material_value() == Material::Water && may_enter(k, -1));
+            edge[3] = edge[3] || (wave.included(k, size - 1) && cells[(stride - 1U) * stride + step].material_value() == Material::Water && may_enter(k, size));
         }
         const ChunkCoord wanted[4] = {{coord.x - 1, coord.y}, {coord.x + 1, coord.y}, {coord.x, coord.y - 1}, {coord.x, coord.y + 1}};
         for (std::size_t k = 0; k < 4U; ++k) {
             if (!edge[k] || find_chunk(wanted[k]) != nullptr) continue;
             if (!wave_chunk_coordinate_fits(wanted[k], size)) { ++diagnostics.boundary_refusals; continue; }
             // Do not allocate offscreen recipients for paused work.
-            if (selected_core_region_) {
+            if (selected_core_region_ && !has_simulation_regions()) {
                 const auto x = coord.x * size + (k == 0U ? -1 : k == 1U ? size : wave.min_x);
                 const auto y = coord.y * size + (k == 2U ? -1 : k == 3U ? size : wave.min_y);
                 const auto at = scheduler_geometry_.core_for_cell(x, y);
@@ -2291,7 +2331,9 @@ void World::advance_wave_flow(TickStats& stats) {
         wave.above = find_chunk({entry.coord.x, entry.coord.y - 1});
         wave.below = find_chunk({entry.coord.x, entry.coord.y + 1});
         wave.right_paused = false;
-        if (selected_core_region_) {
+        if (has_simulation_regions()) {
+            wave.right_paused = wave.paused_east[wave.min_y / 64];
+        } else if (selected_core_region_) {
             const auto right_core = scheduler_geometry_.core_for_cell((entry.coord.x + 1) * size, entry.coord.y * size);
             wave.right_paused = right_core.x > selected_core_region_->max_x;
         }
@@ -2571,8 +2613,7 @@ void World::advance_floating_oil() {
     // endpoint at a selected-region edge until its neighbouring core resumes.
     const auto faces_selected = [&](std::int64_t x, std::int64_t y) {
         return !selected_core_region_ ||
-            (scheduler_geometry_.core_for_cell(x - 1, y).x >= selected_core_region_->min_x &&
-             scheduler_geometry_.core_for_cell(x + 1, y).x <= selected_core_region_->max_x);
+            (simulation_includes_cell(x - 1, y) && simulation_includes_cell(x + 1, y));
     };
     const auto oil_available = [&](std::int64_t x, std::int64_t y) {
         const auto a = address(x, y);

@@ -10,6 +10,11 @@ related-documents: [../README.md, retrieval-corpus.json, ../operations/documenta
 
 # Retrieval question index
 
+## Can PixelBoats, PixelTanks, PixelFlyers and ObjectShard share one editable World?
+
+Use [Workbench interoperability](../architecture/workbench-interoperability.md) for the approved requirement, current limits and how to verify a mixed session.
+
+
 
 ## PixelFlyers post-976 atmospheric recovery
 
@@ -482,6 +487,28 @@ the [interface](interfaces-and-message-contracts.md) and the
 [feasibility audit](../audits/2026-11-06-coupling-lockstep-feasibility.md) stays
 excluded from default retrieval.
 
+## Reaction Atlas and mechanism authoring — 2026-12-22
+
+| Question | Canonical route |
+|---|---|
+| How do I open, run, reset or re-measure the Reaction Atlas, and what does each verdict mean? | [Reaction Atlas guide](../operations/reaction-atlas.md) |
+| How do I make a fire, liquid, signal or living material trigger the next stage reliably in Workbench? | [Authoring findings](../operations/material-mechanism-authoring.md) |
+| Which contact rules does default Wave Flow Water not start? | [Refused Water rules](../operations/material-mechanism-authoring.md#which-reactions-does-default-workbench-water-refuse) |
+| Which material interactions are weak or stuck, with measured numbers? | [Planned tuning backlog](../operations/material-tuning-backlog.md) |
+
+[Reaction Atlas questions](retrieval-questions-reaction-atlas.json) are additive.
+
+## Reaction quality pass — 2026-12-22
+
+| Question | Canonical route |
+|---|---|
+| Which reaction rules did the quality pass change, and what were they before? | [Changed rules](../operations/reaction-quality.md#what-changed-in-how-materials-react) |
+| What came of each tuning backlog entry? | [Disposition](../operations/reaction-quality.md#what-happened-to-each-of-the-twelve-backlog-entries) |
+| What stops a fire, and how far does it carry? | [Fire limits](../operations/reaction-quality.md#how-far-does-a-fire-go-and-what-stops-it) |
+| Where are the ready-made reaction recipes? | [Recipes](../operations/reaction-quality.md#where-are-the-ready-made-reaction-recipes) |
+
+[Reaction quality questions](retrieval-questions-reaction-quality.json) are additive.
+
 ## Material liveness Phase A and implementation admission — 2026-11-04
 
 | Question | Canonical route |
@@ -618,7 +645,7 @@ metadata and [frozen questions](retrieval-questions.json) define the evaluation 
 | Did graphical tests actually render, and can a headless skip or exit-zero script error pass CI? | [Required rendered-test execution](../operations/testing-validation-and-replay.md#ci-execution-sharding), [Linux invocation](../operations/local-build-and-validation.md#linux-gdextension-ci-sharding), and [review evidence](../audits/2026-10-19-mat002-review-and-validation.md) |
 | Can the standalone physics CLI safely count building materials, and which executable regression checks its JSON output? | [CLI admission and sample accounting](../operations/physics-characterisation.md#which-checks-guard-the-measurement-path), [build commands](../operations/local-build-and-validation.md#how-is-the-physics-baseline-rebuilt) |
 | Does current CI actually execute the retained Windows DLL, and what source and test coverage does that prove? | [Windows execution gate](../operations/local-build-and-validation.md#windows-retained-runtime-execution), [test acceptance](../operations/testing-validation-and-replay.md#ci-execution-sharding), and [dated runtime evidence](../audits/2026-10-19-mat002-review-and-validation.md) |
-| How do I choose all 46 articulated Rapier actors in Blacksite/showcase maps, retain sampled references, and use the same scripted or policy controls? | [Physical actor contract](../systems/physical-actor-rigs.md), [physical actor programme](../operations/physical-actor-programme.md) |
+| How do I choose all 47 articulated Rapier actors in Blacksite/showcase maps, retain sampled references, and use the same scripted or policy controls? | [Physical actor contract](../systems/physical-actor-rigs.md), [physical actor programme](../operations/physical-actor-programme.md) |
 | Do gyros track finite momentum, what flex/play is intentional, and which joints or held tools are actual bodies? | [Physical mechanics and usables](../systems/physical-actor-rigs.md), [physical limits](configuration-reference.md#physical-actor-values) |
 | How does physical Thunderbowl v2 differ from the sampled v1 control lab and its metal/NCA examples? | [Physical Thunderbowl v2](../systems/thunderbowl-control-reference.md#physical-thunderbowl-v2) |
 | How do all 32 usables share real physical mounts, independent aim/power, accepted recoil and the same human/demo/policy command path? | [Physical equipment](../systems/actor-usables.md), [equipment actions and results](interfaces-and-message-contracts.md#physical-equipment-actions-and-results) |
@@ -913,3 +940,15 @@ Windows qualification from owner NVIDIA acceptance. The
 [SWARM-005 owner guide](../operations/swarm005-workbench-playtest.md) preserves
 its historical two-switch scope. Neither guide authorizes Ready, merge or
 production-default promotion.
+
+## Full material pass, light and display — 2026-12-23
+
+| Question | Canonical route |
+|---|---|
+| Which materials are 198 to 234, and how do senses, lamps and shutters behave? | [Added materials](../operations/full-material-pass.md#which-materials-were-added-and-what-are-they-for) |
+| When does an authored look survive, and when is it lost? | [Looks](../operations/full-material-pass.md#what-is-an-authored-look-and-when-is-it-lost) |
+| Which large maps exist and which rides were proven on them? | [Large maps](../operations/full-material-pass.md#which-large-maps-are-there-and-what-can-i-ride) |
+| Is the Vulkan lighting pass on by default, and what does it need? | [Lighting pass](../architecture/material-light-and-texture.md#what-does-the-lighting-pass-do-and-is-it-on-by-default) |
+| How is the view sized, and how do I get fullscreen? | [Display](../architecture/material-light-and-texture.md#how-big-is-a-cell-on-screen) |
+
+[Full material pass questions](retrieval-questions-full-material.json) are additive.

@@ -68,6 +68,17 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
             if (row["dynamic_mass"].get_type()!=Variant::BOOL) return false;
             next_owner.dynamic_mass=static_cast<bool>(row["dynamic_mass"]);
         }
+        if (row.has("tracked_bucket")) {
+            if (row["tracked_bucket"].get_type()!=Variant::BOOL) return false;
+            next_owner.tracked_bucket=static_cast<bool>(row["tracked_bucket"]);
+        }
+        if (row.has("tracked_foot")) {
+            if (row["tracked_foot"].get_type()!=Variant::BOOL) return false;
+            next_owner.tracked_foot=static_cast<bool>(row["tracked_foot"]);
+        }
+        if ((next_owner.tracked_bucket || next_owner.tracked_foot) &&
+            (count != 1 || material_geometry || next_owner.dynamic_mass || row.has("pixelboat_flood") ||
+             row.has("hydromechanics") || (next_owner.tracked_bucket && next_owner.tracked_foot))) return false;
         // The two custody owners cannot be combined by a metadata flag.
         if (material_geometry && (next_owner.dynamic_mass || row.has("pixelboat_flood"))) return false;
         if (row.has("hydromechanics")) {
@@ -103,6 +114,7 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
             (!mutable_mass && previous.local_com != local_com) ||
             previous.hydro != next_owner.hydro || previous.dynamic_mass != next_owner.dynamic_mass ||
             previous.material_geometry != material_geometry ||
+            previous.tracked_bucket != next_owner.tracked_bucket || previous.tracked_foot != next_owner.tracked_foot ||
             (!mutable_mass && (previous.hydro_probe != next_owner.hydro_probe ||
                 previous.hydro_com_offset != next_owner.hydro_com_offset)) ||
             (mutable_mass && (previous.hydro_probe+previous.hydro_com_offset).distance_squared_to(
@@ -146,9 +158,16 @@ bool CyberNativeCellWorld::parse_workbench_sample(WorkbenchSample& next, const W
         if (owner.dynamic_mass && (b.mass<.02 || b.mass>100. || b.inertia<.01 || b.inertia>1e6)) return false;
         if (old.session) {
             if (!previous.valid) return false;
-            if (!mechanical_mass_updates && previous.friction!=b.friction) return false;
+            if (!mechanical_mass_updates && previous.friction!=b.friction &&
+                !(retained.tracked_terrain && owner.tracked_foot && b.friction<=1.)) return false;
             if (!mechanical_mass_updates && !owner.dynamic_mass && !owner.material_geometry) {
-                if (previous.mass!=b.mass || previous.inertia!=b.inertia || old.geometry[proxy]!=shape) return false;
+                if (old.geometry[proxy]!=shape) return false;
+                // The tracked bucket changes mass and inertia together after
+                // a tool receipt. Its centre, mask and material stay fixed.
+                if (previous.mass!=b.mass || previous.inertia!=b.inertia) {
+                    if (!retained.tracked_terrain || !owner.tracked_bucket ||
+                        b.mass>1000. || b.inertia>1e9) return false;
+                }
             } else {
                 // Tank equipment and explicitly loaded hulls retain their
                 // admitted silhouette while mass and COM change at a boundary.
@@ -231,7 +250,7 @@ bool CyberNativeCellWorld::prepare_workbench_coupling(const PackedFloat64Array& 
         workbench_->valid = false;
         auto& next = workbench_->pending;
         if (!parse_workbench_sample(next,*workbench_,states,geometry,owners,session,epoch,
-            mechanical_terrain_ != nullptr)) return false;
+            mechanical_terrain_ != nullptr && !workbench_->tracked_terrain)) return false;
         if (shard_owner()) for (std::size_t id = 1; id <= next.proxy_high_water; ++id)
             if (next.proxies[id].valid && next.proxies[id].id >= cybersand::object_shard::Coordinator::kFirstMutableBodyId)
                 return false; // Mutable and immutable occupancy use disjoint identity ranges.
@@ -376,7 +395,7 @@ void CyberNativeCellWorld::accumulate_workbench_contacts() {
     }
 }
 
-Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
+Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id, const HullJob* job) const {
     const auto& owner=workbench_->sample.owners[id];
     const auto& body=current_bodies_[owner.first];
     using cybersand::gcr::Vec;
@@ -485,7 +504,7 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
         impulse=impulse+Vec{droplet.x,droplet.y};
     }
     double torque=legacy_moment*legacy_scale+event_torque+passive.torque;
-    const auto hydro=workbench_hydromechanics(id);
+    const auto hydro=workbench_hydromechanics(id, job);
     if (owner.hydro.enabled) {
         if (hydro.is_empty()) return {};
         const Vector2 hydro_impulse=hydro["impulse"];
@@ -518,7 +537,11 @@ Dictionary CyberNativeCellWorld::workbench_body_result(std::size_t id) const {
     return row;
 }
 
-Dictionary CyberNativeCellWorld::workbench_coupling_results() const try {
+Dictionary CyberNativeCellWorld::workbench_coupling_results() const {
+    return coupling_results(nullptr);
+}
+
+Dictionary CyberNativeCellWorld::coupling_results(const HullJob* job) const try {
     if (!workbench_ || !world_ || world_->has_failed()) return {};
     Dictionary result; Array rows;
     result["session"]=workbench_->sample.session; result["epoch"]=workbench_->sample.epoch;
@@ -546,7 +569,7 @@ Dictionary CyberNativeCellWorld::workbench_coupling_results() const try {
     result["valid"]=valid; result["sample_tick"]=static_cast<std::int64_t>(workbench_->prepared_tick);
     if (valid) for (std::size_t id=1; id<=workbench_->sample.owner_high_water; ++id) {
         if (!workbench_->sample.owners[id].instance) continue;
-        auto row=workbench_body_result(id);
+        auto row=workbench_body_result(id, job);
         if (row.is_empty()) { result["valid"]=false; rows.clear(); break; }
         rows.push_back(row);
     }

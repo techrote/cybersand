@@ -101,6 +101,11 @@ var _serviced_flight_callbacks: int = 0
 var _last_flight_sample_hold_usec: int = -1000000
 var _workbench_wait_sample: int = -1
 var _workbench_frame_error: String = ""
+var _workbench_frame_allows_reset := false
+
+# Only an acknowledged Workbench install advances the generation for physics,
+# material uploads and authoring. The render clock can lag that boundary.
+var _workbench_world_generation := -1
 var _workbench_collider_frame: int = -1
 var _workbench_native_rendezvous = WorkbenchNativeRendezvous.new()
 # Separate renderer selection is independently controlled by Godot's existing
@@ -112,6 +117,14 @@ var _workbench_native_rendezvous_enabled: bool = _workbench_native_rendezvous_se
 var _workbench_same_frame = WorkbenchSameFrameContinuation.new()
 var _workbench_same_frame_requested: bool = OS.get_environment("CYBERSAND_DIAG_SAME_FRAME_CONTINUATION") == "1"
 var _workbench_same_frame_enabled: bool = _workbench_same_frame_requested and not _workbench_native_rendezvous_enabled
+# Ordinary desktop actors can finish a single withheld callback when the
+# native worker publishes its reply. Rival diagnostic clocks keep their
+# original behaviour. This does not enable interstitial coupling or flight
+# presentation shortcuts.
+var _independent_handoff: bool = "--independent-simulation" in OS.get_cmdline_user_args() \
+	and not OS.has_feature("web") and not _flight_pacing and not _workbench_native_rendezvous_enabled \
+	and not _workbench_same_frame_enabled
+var _independent_holds := 0
 var shared_workbench: Control
 var workbench_mechanics: Node
 # Opt-in physical presentation trace. Empty and inactive in normal operation.
@@ -148,6 +161,7 @@ var _workbench_presentation_history = WorkbenchPresentationHistory.new()
 var _workbench_completed_step: int = -1
 var _workbench_completed_step_usec: int = 0
 var _workbench_actor_frame: Dictionary = {}
+var _actor_interpolation = preload("res://scripts/workbench_actor_interpolation.gd").new("--presentation-interpolate" in OS.get_cmdline_user_args())
 var _workbench_applied_actor_frame: Dictionary = {}
 var _workbench_water_dependencies: Dictionary = {}
 var _workbench_water_completion_context: Dictionary = {}
@@ -850,18 +864,22 @@ func retire_workbench_mechanics_before_exit() -> bool:
 	return false
 
 
+func prepare_workbench_mechanics() -> void:
+	if shared_workbench == null or workbench_mechanics != null: return
+	workbench_mechanics = load("res://scripts/workbench_mechanical_controller.gd").new()
+	workbench_mechanics.name = "CumulativeWorkbenchMechanics"
+	add_child(workbench_mechanics)
+	workbench_mechanics.bind(self,shared_workbench)
+
+
 func open_workbench_mechanics() -> void:
 	if shared_workbench == null: return
-	if workbench_mechanics == null:
-		workbench_mechanics = load("res://scripts/workbench_mechanical_controller.gd").new()
-		workbench_mechanics.name = "CumulativeWorkbenchMechanics"
-		add_child(workbench_mechanics)
-		workbench_mechanics.bind(self,shared_workbench)
+	prepare_workbench_mechanics()
 	workbench_mechanics.open_panel()
 
 
 func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
-		material_baseline: Dictionary = {}, restore_accepted_water: bool = false) -> bool:
+		material_baseline: Dictionary = {}, restore_accepted_water: bool = false, start_name: String = "") -> bool:
 	if shared_workbench == null or (not simulation_worker.has_failed() and not workbench_mechanical_active() \
 		and not workbench_mechanical_replacement_required()): return false
 	if _playable_recovery_queued or _playable_recovery_cancelled or not is_inside_tree() or get_tree().current_scene != self:
@@ -903,7 +921,7 @@ func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
 		"workbench_water_options":accepted_water,
 		"workbench_sources":{"generated_packet":generated_packet.duplicate(true),
 			"material_baseline":material_baseline.duplicate(true),
-			"restore_accepted_water":restore_accepted_water}},_playable_recovery_epoch)
+			"restore_accepted_water":restore_accepted_water,"start_name":start_name}},_playable_recovery_epoch)
 	return true
 
 func cancel_playable_session_recovery() -> void:
@@ -983,6 +1001,9 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 		apply_staged_water: bool = true, authoring_patch: Dictionary = {}, persistent_options: Dictionary = {},
 		pixelboat_checkpoint: Dictionary = {}, restore_accepted_water: bool = false) -> bool:
 	if shared_workbench == null: return false
+	if preserve_cells and not shared_workbench.adoption_hold.is_empty():
+		microscenario_error = shared_workbench.adoption_hold
+		return false
 	if persistent_options.is_empty() and has_method(&"persistent_operation_allowed"):
 		var refused: String = call(&"persistent_operation_allowed","replace_world",candidate)
 		if not refused.is_empty():
@@ -1372,7 +1393,13 @@ func _apply_microscenario_definition(definition: Dictionary, mode: String, actor
 				definitions = player_configuration.workbench_actors
 			if _owner_gameplay != null and staged is PreparedPhysical:
 				staged.diagnostic_observer = _owner_gameplay.spawn_phase.bind(_microscenario_request_serial+1,self)
-			if not staged.prepare(self,definitions,_physical_epoch+1):
+			# Structures can borrow this exact graph after admission. Root it
+			# independently now, before any body enters the space. Reparenting
+			# a live session on transfer would call its destructive _exit_tree.
+			var physics_parent: Node = self
+			if checked.definition.id == CyberMicroScenarioContract.WORKBENCH_ID and staged is PreparedPhysical:
+				physics_parent = get_tree().root
+			if not staged.prepare(physics_parent,definitions,_physical_epoch+1):
 				microscenario_error = staged.last_error
 				staged.close()
 				_retain_physics_custody(staged.retirement_custody())
@@ -1484,6 +1511,10 @@ func _microscenario_installed(definition: Dictionary) -> void:
 	if shared_workbench != null and pending_microscenario_apply.has("workbench"):
 		_workbench_wait_sample = -1
 		_workbench_frame_error = ""
+		_workbench_frame_allows_reset = false
+
+		_workbench_world_generation = latest_snapshot.physics_world_generation
+		shared_workbench.adoption_hold = ""
 		var extent := Vector2i(definition.extent[0],definition.extent[1])
 		if world_extent != extent:
 			world_extent = extent
@@ -1968,6 +1999,7 @@ func _reconcile_water_exit(context: Dictionary) -> void:
 	if not bool(context.water_exit_request_applied):
 		pending_water_exit.clear()
 	elif not bool(context.get("water_active",true)) and context.has("profile"):
+		if _workbench_world_generation >= 0: _workbench_world_generation = latest_snapshot.physics_world_generation
 		_water_end_blind_session()
 		_liquid_water_active = false
 		if not _liquid_tower_active and not context.get("micro_active",false):
@@ -2170,6 +2202,12 @@ var _material_publication_mode: String = ""
 var _material_publication_fallback: String = ""
 var _material_publication_last: Dictionary = {}
 var _material_pending_rectangles := PackedInt32Array()
+# Only the last successfully applied patch can certify the difference between
+# the two CPU images. A new texture pair, direct writes and failed compaction
+# all invalidate the certificate before mutating any pixels.
+var _history_source_id := 0
+var _history_target_id := 0
+var _history_copies := 0
 var _material_image_patch_usec: int = 0
 var _render_padded_bulk_copy := OS.get_environment("CYBERSAND_RENDER_PADDED_COPY") != "literal"
 var _check_ambient_sources := OS.get_environment("CYBERSAND_WORKBENCH_EMPTY_EFFECTS") == "1"
@@ -2277,6 +2315,8 @@ var selected_paint_slot: int = PAINT_SLOT_SAND
 var selected_material_id: int = CyberCellWorld.SAND
 var view_size_index: int = 0
 var current_view_size: Vector2i = DEFAULT_VIEW_SIZE
+# Framebuffer pixels a cell takes when the view is sized from the canvas; zero stretches the view to fit.
+var view_cell_pixels: float = 0.0
 var simulation_margin_index: int = 1
 var simulation_margin: Vector2i = SIMULATION_MARGIN_PRESETS[simulation_margin_index]
 var paused: bool = false
@@ -2429,7 +2469,10 @@ func _ready() -> void:
 	if not _launcher_ready_receipt.is_empty():
 		RenderingServer.frame_pre_draw.connect(_launcher_first_render_submission,CONNECT_ONE_SHOT)
 		RenderingServer.frame_post_draw.connect(func() -> void: _launcher_ready_progress("first_render_return",true),CONNECT_ONE_SHOT)
-	if _flight_pacing:
+	if _independent_handoff:
+		# Set once, before starting the exclusive desktop worker.
+		simulation_worker._notify_sample_completion = true
+	if _flight_pacing or _independent_handoff:
 		simulation_worker.workbench_sample_completed.connect(_service_held_flight_callback, CONNECT_DEFERRED)
 		RenderingServer.frame_post_draw.connect(_service_held_flight_callback)
 	if get_tree().get_meta("cybersand_feature","") == "shared_workbench" \
@@ -2621,6 +2664,7 @@ func _ready() -> void:
 	configure_material_textures(world_shader)
 	world_shader.set_shader_parameter("material_lut", material_appearance_lut)
 	world_shader.set_shader_parameter("material_program_lut", material_appearance_program)
+	world_shader.set_shader_parameter("finish_lut", ImageTexture.create_from_image(CyberMaterialFinish.create_image()))
 	world_shader.set_shader_parameter(
 		"material_lut_size",
 		Vector2(
@@ -2739,6 +2783,14 @@ func _exit_tree() -> void:
 		if not retirement.get("closed",false):
 			var custody: RefCounted = workbench_mechanics.retirement_custody()
 			if custody != null:
+				if _accepted_physical_candidate != null and rapier_bridge is WorkbenchBridge and rapier_bridge._shared_space:
+					# The borrower is still inside the material owner's query.
+					# Relinquish all three ordinary teardown paths together.
+					custody.retain_shared_actors(_accepted_physical_candidate)
+					_accepted_physical_candidate = null
+					physical_actor_session = null
+					rigid_bodies.clear()
+					rapier_bridge = CyberRapierPhysicsBridge.new()
 				_retain_physics_custody(custody)
 				mechanical_retirement_pending = true
 	if _owner_gameplay != null:
@@ -2755,6 +2807,10 @@ func _exit_tree() -> void:
 	if gameplay_recorder.is_active():
 		var stopped: Dictionary = gameplay_recorder.stop_recording()
 		print("REC-001 recording finalized at exit: ", JSON.stringify(stopped))
+	# SceneTree.root can still be removing Main while we retire a sibling.
+	for candidate: RefCounted in [_pending_physical_candidate,_accepted_physical_candidate]:
+		if candidate is PreparedPhysical and is_instance_valid(candidate.viewport) and candidate.viewport.get_parent() == get_tree().root:
+			candidate.defer_viewport_removal = true
 	_close_pending_physical_candidate()
 	_close_prepared_reference_bodies()
 	_close_physical_actors()
@@ -3031,7 +3087,7 @@ func _write_launcher_ready_receipt() -> void:
 			"applied":shared_workbench.applied.pixelboats.duplicate(true),
 			"native_solver":shared_workbench.pixelboats._accepted_solver(tower_context)}
 	if "--pixelboats" in OS.get_cmdline_user_args():
-		var expected_scene := "inlet"
+		var expected_scene := "flotation" if "--boat-harbour" in OS.get_cmdline_user_args() else "inlet"
 		var arguments := OS.get_cmdline_user_args()
 		var expedition := arguments.find("--pixelboats-expedition")
 		if expedition >= 0 and expedition+1 < arguments.size(): expected_scene = arguments[expedition+1]
@@ -3089,7 +3145,12 @@ func _physics_process(_delta: float) -> void:
 	# Retain the old physical graph without stepping or publishing its body
 	# sample while the exclusive native owner decides the Water replacement.
 	if not pending_water_apply.is_empty(): return
-	if _flight_pacing: _service_held_flight_callback()
+	if _flight_pacing or _independent_handoff: _service_held_flight_callback()
+	# A deferred course action owns the change of pilot or pause. A wake just
+	# before this callback must not race it with a second turn.
+	if _independent_handoff and is_instance_valid(shared_workbench) \
+		and is_instance_valid(shared_workbench.route) and shared_workbench.route.action_pending():
+		return
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("physics_callback_entry", Time.get_ticks_usec(), null,
 			{"manual_steps":rapier_bridge.manual_step_count(), "paused":paused})
@@ -3120,8 +3181,12 @@ func _physics_process(_delta: float) -> void:
 		# belong to one immutable owner turn and the ordinary strict fence.
 		physics_snapshot = _pubpres_take_physics_snapshot("physics_callback") if _pubpres_trace_enabled \
 			else simulation_worker.take_latest_physics_snapshot()
-		if physics_snapshot == null or physics_snapshot.simulation_failed or physics_snapshot.rigid_body_epoch != _body_owner_epoch():
+		if physics_snapshot == null or physics_snapshot.simulation_failed or physics_snapshot.rigid_body_epoch != _body_owner_epoch() \
+				or not _matches_workbench_world(physics_snapshot):
 			_cadence_physics_hold("missing_failed_or_wrong_epoch",physics_snapshot)
+			return
+		if physical_actor_session._track_wait >= 0 and not physical_actor_session.accept_track_results(physics_snapshot.lab_context.get("track_cargo",{})):
+			_fault_workbench_frame("Tracked cargo receipt identity or mass mismatch.")
 			return
 		if not str(physics_snapshot.lab_context.get("workbench_refusal","")).is_empty():
 			_cadence_physics_hold("native_refusal",physics_snapshot)
@@ -3130,6 +3195,10 @@ func _physics_process(_delta: float) -> void:
 			_cadence_physics_hold("terrain_installation",physics_snapshot)
 			return
 		physical_actor_session.ingest_ambient_snapshot(physics_snapshot)
+		if physical_actor_session._track_wait >= 0:
+			_cadence_physics_hold("tracked_cargo_pending",physics_snapshot)
+			return
+
 		if paused and not single_step:
 			_workbench_wait_sample = -1
 			_cadence_physics_hold("paused",physics_snapshot)
@@ -3174,7 +3243,7 @@ func _physics_process(_delta: float) -> void:
 						_cadence_physics_hold("terrain_installation",physics_snapshot)
 						return
 			if physics_snapshot.lab_context.get("workbench_completed_sample",-1) != _workbench_wait_sample:
-				if _flight_pacing: _hold_flight_callback(physics_snapshot)
+				if _flight_pacing or _independent_handoff: _hold_flight_callback(physics_snapshot)
 				if _workbench_same_frame_enabled: _arm_same_frame_continuation(_delta, physics_snapshot)
 				_cadence_physics_hold("native_sample",physics_snapshot)
 				return
@@ -3291,6 +3360,7 @@ func _advance_production_physics() -> void:
 
 func _complete_physics_callback(_delta: float, single_step: bool,
 		physics_snapshot: CyberSimulationSnapshot) -> void:
+	var requested_serial: int = shared_workbench.step_serial if single_step else -1
 	if paused or simulation_worker.has_failed():
 		physical_trial_input.armed = false
 	if simulation_worker.has_failed():
@@ -3336,6 +3406,7 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 				{"native_and_terrain_gate_passed":true, "manual_steps_before":rapier_bridge.manual_step_count(),
 				"pending_hard_chunks":rapier_bridge.pending_hard_surface_chunks()})
 		apply_latest_rigid_body_results(physics_snapshot)
+		if shared_workbench != null and not _workbench_frame_error.is_empty(): return
 		if _pubpres_trace_enabled and physical_actor_session != null and rapier_bridge is WorkbenchBridge:
 			var application: Dictionary = rapier_bridge.last_application
 			_pubpres_packet_observed("native_response_application", Time.get_ticks_usec(), physics_snapshot,
@@ -3359,13 +3430,21 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 			if not completed:
 				# A partly mutated turn cannot be retried; retain it for inspection.
 				_production_physics_fault = "physical_step_not_completed"
-				paused = true
-				microscenario_error = "Owned physics turn did not complete; replace the World to recover"
-				if physical_actor_session != null: physical_actor_session.set_suspended(true)
+				_hold_workbench_frame("Owned physics turn refused (%s). Restore start before playing." % _production_physics_fault)
 				return
 		if physical_actor_session != null:
 			var before_completed_tick: int = physical_actor_session.tick
 			physical_actor_session.complete_step()
+			if shared_workbench != null and physical_actor_session.tick != before_completed_tick + 1:
+				# A raw Rapier count alone cannot acknowledge the actor session.
+				# Preserve it for inspection, but submit no sample or native Step.
+				if owned_turn:
+					_production_physics_fault = "actor_step_not_completed"
+					production_physics_turn["accepted"] = false
+					production_physics_turn["phase"] = "quarantined"
+					production_physics_turn["reason"] = _production_physics_fault
+				_hold_workbench_frame("Actor turn refused (actor_step_not_completed). Restore start before playing.")
+				return
 			var cadence_step_completed_usec: int = Time.get_ticks_usec()
 			# A gate visited and left between two rendered frames must still
 			# count. This callback owns actual completed Rapier observations.
@@ -3386,9 +3465,20 @@ func _complete_physics_callback(_delta: float, single_step: bool,
 	if _pubpres_trace_enabled:
 		_pubpres_packet_observed("transaction_exit", Time.get_ticks_usec(), physics_snapshot,
 			{"manual_steps_after":rapier_bridge.manual_step_count(), "next_requested_sample":_workbench_wait_sample})
-	if single_step and pending_microscenario_apply.is_empty() and worker_start_error == OK and (physical_actor_session == null or _physical_terrain_ready):
+	# Publication can quarantine this very turn. Never submit a native Step
+	# from the callback's stale single_step flag after retiring that request.
+	if single_step and _workbench_frame_error.is_empty() and shared_workbench.step_requested \
+			and shared_workbench.step_pending and shared_workbench.step_serial == requested_serial \
+			and pending_microscenario_apply.is_empty() and worker_start_error == OK and (physical_actor_session == null or _physical_terrain_ready):
 		shared_workbench.step_requested = false
-		tower_command({"step":true,"workbench_step_serial":shared_workbench.step_serial})
+		if not tower_command({"step":true,"workbench_step_serial":requested_serial}):
+			# The Rapier half (if present) has already run and cannot be retried.
+			if physical_actor_session != null:
+				_hold_workbench_frame("Native Step refused after actor advance. Restore start before playing.")
+			else:
+				shared_workbench.cancel_step()
+				shared_workbench.refuse("Native Step refused by the current owner.")
+			return
 		if physical_actor_session != null: physical_actor_session.set_suspended(true)
 
 func _hold_flight_callback(snapshot: CyberSimulationSnapshot) -> void:
@@ -3405,6 +3495,11 @@ func _hold_flight_callback(snapshot: CyberSimulationSnapshot) -> void:
 	if last.get("sample") != identity.sample or last.get("generations") != identity.generations \
 			or _held_flight_ticket.get("commands") != commands:
 		_clear_held_flight()
+	if _independent_handoff:
+		# A newer callback supersedes the same incomplete sample. Never
+		# accumulate frame debt or grant a new step just for receiving a signal.
+		_held_flight_times.clear()
+		_independent_holds += 1
 	if _held_flight_times.size() == 4: _held_flight_times.remove_at(0)
 	_held_flight_times.append(Time.get_ticks_usec())
 	_held_flight_callbacks = _held_flight_times.size()
@@ -3428,6 +3523,12 @@ func _service_held_flight_callback() -> void:
 	if _held_flight_times.is_empty() or not is_inside_tree() or _same_frame_identity() != ticket.identity:
 		_clear_held_flight()
 		return
+	if _independent_handoff and (workbench_mechanical_active() or workbench_mechanical_replacement_required() \
+			or not pending_water_apply.is_empty() or not pending_water_exit.is_empty() \
+			or physical_actor_session._track_wait >= 0 or physical_actor_session._commands != ticket.commands \
+			or (is_instance_valid(shared_workbench.route) and shared_workbench.route.action_pending())):
+		_clear_held_flight()
+		return
 	var result := WorkbenchSameFrameContinuation.validate_mailbox({}, ticket,
 		ticket.identity, simulation_worker.try_read_physics_mailbox())
 	if result.status != "ready": return
@@ -3436,7 +3537,8 @@ func _service_held_flight_callback() -> void:
 	_held_flight_ticket = {}
 	physical_actor_session.ingest_ambient_snapshot(result.snapshot)
 	_complete_physics_callback(rapier_bridge.fixed_delta(), false, result.snapshot)
-	_serviced_flight_callbacks += 1
+	if not _independent_handoff or physical_actor_session.tick == int(ticket.identity.tick) + 1:
+		_serviced_flight_callbacks += 1
 	if _held_flight_callbacks == 0: return
 	# Validate each successor against its own sample, lease, epoch and fresh
 	# native reply. Every completion returns to the normal event loop.
@@ -3676,6 +3778,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 				and not shared_workbench.modal_input_blocked():
 			if event.keycode == KEY_F9 and event.pressed and not (event.ctrl_pressed or event.alt_pressed or event.meta_pressed or event.shift_pressed):
 				shared_workbench.pixelboats.open_lab()
+				get_viewport().set_input_as_handled()
+				return
+			if event.keycode in [KEY_H,KEY_G,KEY_J,KEY_K,KEY_B,KEY_V] and shared_workbench.tracked_pilot() \
+					and not (event.ctrl_pressed or event.alt_pressed or event.meta_pressed):
+				_publish_workbench_keyboard()
 				get_viewport().set_input_as_handled()
 				return
 			if _workbench_boat_piloted() and event.keycode in PixelboatsInput.KEYS and not (event.ctrl_pressed or event.alt_pressed or event.meta_pressed):
@@ -4550,7 +4657,7 @@ func pack_rigid_body_states() -> PackedFloat32Array:
 
 func apply_latest_rigid_body_results(snapshot: CyberSimulationSnapshot = null) -> void:
 	if snapshot == null: snapshot = latest_snapshot
-	if snapshot == null or snapshot.simulation_failed or not rapier_bridge.is_initialized():
+	if snapshot == null or snapshot.simulation_failed or not rapier_bridge.is_initialized() or not _matches_workbench_world(snapshot):
 		return
 	if _actor_reset_receipt != 0 or not pending_microscenario_apply.is_empty():
 		return
@@ -4559,6 +4666,10 @@ func apply_latest_rigid_body_results(snapshot: CyberSimulationSnapshot = null) -
 	if shared_workbench != null:
 		if physical_actor_session != null:
 			physical_actor_session.apply_workbench_results(snapshot.serial,snapshot.lab_context.get("workbench_gcr",{}))
+			if not physical_actor_session.accept_track_results(snapshot.lab_context.get("track_cargo",{})):
+				_fault_workbench_frame("Tracked material receipt refused.")
+				return
+
 			physical_actor_session.ingest_pixelflyers_payload(snapshot.lab_context.get("pixelflyers_payload",{}))
 			physical_actor_session.accept_equipment_feedback(snapshot.physical_usables)
 		return
@@ -4593,6 +4704,7 @@ func _reconcile_water_apply(snapshot: CyberSimulationSnapshot) -> void:
 		return
 	var applied: Dictionary=pending_water_apply
 	var recipe: Dictionary=applied.recipe
+	if _workbench_world_generation >= 0: _workbench_world_generation = snapshot.physics_world_generation
 	# Native admission has completed. Retire the old graph on its owning
 	# main thread, before installing the registered Water body layout.
 	_force_sampled_player_for_lab()
@@ -4619,8 +4731,106 @@ func _reconcile_water_apply(snapshot: CyberSimulationSnapshot) -> void:
 	_activate_water_body_scenario(bool(recipe.body_enabled))
 	pending_water_apply.clear()
 
+func _matches_workbench_world(snapshot: CyberSimulationSnapshot) -> bool:
+	return shared_workbench == null or _workbench_world_generation < 0 or \
+		(snapshot.physics_world_generation == _workbench_world_generation and shared_workbench.adoption_hold.is_empty())
+
+
+# The owner's explicit override: take the World the worker is running now. The
+# frame stays held until the retained rebuild that follows installs new actors.
+func adopt_current_workbench_world() -> bool:
+	var current: CyberSimulationSnapshot = simulation_worker.take_latest_snapshot(-1)
+	if current == null or current.simulation_failed or not current.lab_context.get("micro_active",false) \
+			or current.physics_world_generation != int(simulation_worker.paint_state().get("generation",-1)): return false
+	_workbench_world_generation = current.physics_world_generation
+	shared_workbench.adoption_hold = ""
+	return true
+
+
+# Water Lab replaces the World through its own ticket, not a Workbench adoption receipt.
+# Only the exact Apply or exit this Main is waiting for may pass the generation fence.
+func _matches_water_ticket(snapshot: CyberSimulationSnapshot) -> bool:
+	var context: Dictionary = snapshot.lab_context
+	if pending_water_apply.has("serial"):
+		return bool(context.get("scenario_request_applied",false)) and bool(context.get("water_active",false)) \
+			and int(context.get("scenario_request_serial",0)) == int(pending_water_apply.serial) \
+			and str(context.get("water_policy_hash","")) == str(pending_water_apply.hash) \
+			and snapshot.physics_world_generation > int(pending_water_apply.get("previous_generation",snapshot.physics_world_generation))
+	return int(pending_water_exit.get("request_serial",0)) > 0 \
+		and int(context.get("water_exit_request_serial",0)) == int(pending_water_exit.request_serial) \
+		and bool(context.get("water_exit_request_applied",false)) and not bool(context.get("water_active",true))
+
+
+func _matches_scenario_ack(context: Dictionary) -> bool:
+	return context.get("micro_active",false) \
+		and int(context.get("scenario_request_serial",0)) == int(pending_microscenario_apply.serial) \
+		and bool(context.get("scenario_request_applied",false)) \
+		and str(context.get("microscenario",{}).get("definition_hash","")) == str(pending_microscenario_apply.hash)
+
+
+# Check ownership before observing the publication serial. A stale envelope
+# with a higher serial must not starve the next genuine mailbox or mutate
+# latest_snapshot, visible textures, actor feedback, or recorder state.
+func _accept_workbench_publication(snapshot: CyberSimulationSnapshot, outcome: Dictionary, exact_generation: bool) -> bool:
+	var generation := snapshot.physics_world_generation
+	if _workbench_world_generation < 0 and not pending_microscenario_apply.has("workbench"): return true
+	if generation < _workbench_world_generation or generation < int(outcome.get("world_generation",-1)): return false
+	if generation == _workbench_world_generation:
+		if not snapshot.simulation_failed and snapshot.render_snapshot_serial > last_uploaded_render_snapshot_serial \
+				and snapshot.render_world_generation != generation: return false
+		return shared_workbench.adoption_hold.is_empty()
+	if pending_microscenario_apply.has("workbench"):
+		if exact_generation and _matches_scenario_ack(snapshot.lab_context):
+			# The consumer can still hold an exact first publication after the
+			# owner has already published its successor. Recheck on adoption
+			# only, without requiring the identical frame within a generation.
+			var newest: CyberSimulationSnapshot = simulation_worker.take_latest_snapshot(-1)
+			return newest != null and newest.physics_world_generation == generation and newest.serial >= snapshot.serial
+		if outcome.get("status","") == "pending": return false
+		# A replacement in preparation can still expose the bootstrap mailbox.
+		if _workbench_world_generation < 0 and not snapshot.lab_context.get("micro_active",false):
+			return shared_workbench.adoption_hold.is_empty()
+	elif not shared_workbench.adoption_hold.is_empty():
+		return false
+	elif _matches_water_ticket(snapshot):
+		return true
+	# A competing native generation invalidates our retained document even if
+	# its render packet still lags. Confirm this with the actual mailbox, not
+	# object equality (status updates can replace the packet in this World).
+	var current: CyberSimulationSnapshot = simulation_worker.take_latest_snapshot(-1)
+	if current != null and current.physics_world_generation == generation and current.serial >= snapshot.serial:
+		_retire_unadoptable_committed_scenario("A newer World has no matching Workbench adoption receipt.")
+	return false
+
+
+var _finish_serial: int = 0
+func _apply_finishes(snapshot: CyberSimulationSnapshot) -> void:
+	if world_shader == null or snapshot.finish_serial == _finish_serial: return
+	var size: Vector2i = world_extent
+	var plane: PackedByteArray = snapshot.finish_plane
+	var usable: bool = not plane.is_empty()
+	if usable and plane.size() != size.x*size.y: return # another canvas size; take it once installed
+	_finish_serial = snapshot.finish_serial
+	# A new texture each time: caches compare texture identity, never its bytes.
+	if usable: world_shader.set_shader_parameter("finish_texture",
+		ImageTexture.create_from_image(Image.create_from_data(size.x,size.y,false,Image.FORMAT_R8,plane)))
+	world_shader.set_shader_parameter("finish_enabled",usable)
+
+
 func _consume_worker_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 	if snapshot == null or _consuming_worker_snapshot:
+		return
+	var adoption_outcome: Dictionary = {}
+	var exact_native_generation := false
+	if not pending_microscenario_apply.is_empty():
+		adoption_outcome = simulation_worker.live_scenario_outcome(int(pending_microscenario_apply.serial))
+		# Persistent staging retains its separately acknowledged, untracked protocol.
+		var persistent_adoption: bool = not str(pending_microscenario_apply.get("controlled_liquid_setup",{}).get("persistent_operation_id","")).is_empty()
+		exact_native_generation = (adoption_outcome.is_empty() and persistent_adoption) or \
+			(not adoption_outcome.is_empty() and adoption_outcome.status == "committed" and \
+			int(adoption_outcome.get("world_generation",-1)) == snapshot.physics_world_generation)
+	if shared_workbench != null and snapshot.serial > worker_publication_counter.last_serial \
+			and not _accept_workbench_publication(snapshot,adoption_outcome,exact_native_generation):
 		return
 	# The publication counter is the one serial-admission gate. It refuses
 	# duplicate/older immutable packets before any consumer mutation and records
@@ -4629,6 +4839,7 @@ func _consume_worker_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 		return
 	_consuming_worker_snapshot = true
 	latest_snapshot = snapshot
+	_apply_finishes(snapshot)
 	_cadence_received_usec = Time.get_ticks_usec()
 	if workbench_pose_trace.active:
 		workbench_pose_trace.observe_event({"event":"main_receipt","time_usec":_cadence_received_usec,
@@ -4636,11 +4847,9 @@ func _consume_worker_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 			"native_tick":snapshot.tick_index,"worker_handoff_usec":snapshot.worker_handoff_usec})
 	_reconcile_actor_prototype_reset()
 	tower_context = snapshot.lab_context
-	if not pending_microscenario_apply.is_empty():
-		var pending_outcome: Dictionary = simulation_worker.live_scenario_outcome(int(pending_microscenario_apply.serial))
-		if not pending_outcome.is_empty() and pending_outcome.status == "committed" \
-				and snapshot.physics_world_generation > int(pending_outcome.get("world_generation",snapshot.physics_world_generation)):
-			_retire_unadoptable_committed_scenario("A newer World replaced the committed scenario before application adoption.")
+	if adoption_outcome.get("status","") == "committed" \
+			and snapshot.physics_world_generation > int(adoption_outcome.get("world_generation",snapshot.physics_world_generation)):
+		_retire_unadoptable_committed_scenario("A newer World replaced the committed scenario before application adoption.")
 	if shared_workbench != null and not str(tower_context.get("workbench_refusal","")).is_empty():
 		if not paused: cancel_playable_course_input()
 		paused = true
@@ -4649,12 +4858,6 @@ func _consume_worker_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 		and int(tower_context.get("liquid_solver_policy",{}).get("session_generation",0)) != _liquid_default_generation:
 		_liquid_default_active = false
 	if not pending_microscenario_apply.is_empty():
-		var adoption_outcome: Dictionary = simulation_worker.live_scenario_outcome(int(pending_microscenario_apply.serial))
-		# Persistent staging retains its separately acknowledged, untracked protocol.
-		var persistent_adoption: bool = not str(pending_microscenario_apply.get("controlled_liquid_setup",{}).get("persistent_operation_id","")).is_empty()
-		var exact_native_generation: bool = (adoption_outcome.is_empty() and persistent_adoption) or \
-			(not adoption_outcome.is_empty() and adoption_outcome.status == "committed" and \
-			int(adoption_outcome.get("world_generation",-1)) == snapshot.physics_world_generation)
 		if (exact_native_generation and pending_microscenario_apply.get("route","") == "native_default"
 			and int(tower_context.get("scenario_request_serial",0)) == int(pending_microscenario_apply.serial)
 			and tower_context.get("scenario_request_applied",false)
@@ -4677,10 +4880,7 @@ func _consume_worker_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 			if tower_context.get("microscenario",{}).get("failed",false):
 				microscenario_error = "Installed session apparatus failed: " + str(tower_context.microscenario.get("error","unavailable"))
 			_clear_pending_microscenario_receipt()
-		elif (exact_native_generation and tower_context.get("micro_active", false)
-			and int(tower_context.get("scenario_request_serial", 0)) == int(pending_microscenario_apply.serial)
-			and bool(tower_context.get("scenario_request_applied", false))
-			and str(tower_context.get("microscenario", {}).get("definition_hash", "")) == str(pending_microscenario_apply.hash)):
+		elif exact_native_generation and _matches_scenario_ack(tower_context):
 			var resume_play: bool = pending_microscenario_apply.get("workbench_resume",false)
 			_microscenario_installed(pending_microscenario_apply.definition)
 			if tower_context.get("microscenario", {}).get("failed", false):
@@ -5268,6 +5468,8 @@ func _initial_workbench_water_coverage(frame: Dictionary, context: Dictionary, s
 # step, or once from the real frozen sample accepted during owner adoption.
 # Material publication has a separate clock and never supplies these poses.
 func _capture_workbench_actor_frame(snapshot: CyberSimulationSnapshot, initial: Dictionary = {}) -> void:
+	if _actor_interpolation.enabled:
+		_actor_interpolation.retain(_workbench_actor_frame if not paused else {})
 	_workbench_actor_frame = {}
 	if snapshot == null or snapshot.simulation_failed or snapshot.physics_world_generation < 0 \
 			or physical_actor_session == null or not rapier_bridge is WorkbenchBridge:
@@ -5308,7 +5510,25 @@ func _capture_workbench_actor_frame(snapshot: CyberSimulationSnapshot, initial: 
 	_workbench_actor_frame = {"session":bridge._session,"epoch":bridge._epoch,"bridge":bridge.get_instance_id(),
 		"owner":physical_actor_session.get_instance_id(),"world_generation":snapshot.physics_world_generation,
 		"step":step,"completed_usec":0 if initialized else _workbench_completed_step_usec,"instances":instances}
+	# A split turn may advance Rapier before the next frame is drawn. Keep
+	# markings (including wheel phase and flight cues) with the accepted poses.
+	if workbench_mechanics != null and workbench_mechanics.uses_worker():
+		var poses := {}
+		for row: Dictionary in instances.values(): poses[row.slot] = row.pose
+		_workbench_actor_frame["completed_parts"] = physical_actor_session.render_parts(_workbench_actor_frame,poses,true,true)
 	_workbench_actor_frame.make_read_only()
+
+
+func workbench_actor_interpolation_status() -> Dictionary:
+	return _actor_interpolation.status()
+
+
+func toggle_workbench_actor_interpolation() -> bool:
+	_actor_interpolation.reset("toggled")
+	_actor_interpolation.enabled = not _actor_interpolation.enabled
+	shared_workbench.register_actor_interpolation()
+	shared_workbench.message = "Actor interpolation " + ("on · completed poses only" if _actor_interpolation.enabled else "off")
+	return true
 
 
 func workbench_physical_frame_owned(receipt: Dictionary) -> bool:
@@ -5332,8 +5552,11 @@ func _resolve_workbench_actor_poses(resolved: Dictionary, bridge: WorkbenchBridg
 	resolved.policy = "physical_owner"
 	resolved.actor_authority = "completed_physics"
 	resolved.reason = "physical_owner_unavailable"
+	# Only a held loan explains an extra bridge step. Still require the
+	# identical committed session, member IDs, clock and completion time.
+	var provisional: bool = receipt.has("completed_parts") and workbench_mechanics != null and workbench_mechanics.has_provisional_step()
 	if not workbench_physical_frame_owned(receipt) or receipt.step != physical_actor_session.tick \
-			or receipt.step != bridge.manual_step_count() \
+			or receipt.step + int(provisional) != bridge.manual_step_count() \
 			or (receipt.step > 0 and (receipt.step != _workbench_completed_step or receipt.completed_usec != _workbench_completed_step_usec)):
 		return
 	resolved.physical_frame = receipt
@@ -5357,7 +5580,10 @@ func _resolve_workbench_actor_poses(resolved: Dictionary, bridge: WorkbenchBridg
 	summary.withheld = bridge._members.size()-resolved.poses.size()
 	# Strict rendering consumes this captured owner receipt. The independently
 	# uploaded material mask remains available for diagnostics in mask_frame.
-	resolved.parts = physical_actor_session.render_parts(receipt,resolved.poses,true,true)
+	if receipt.has("completed_parts"):
+		if summary.withheld == 0: resolved.parts = receipt.completed_parts
+	else:
+		resolved.parts = physical_actor_session.render_parts(receipt,resolved.poses,true,true)
 
 
 func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
@@ -5414,6 +5640,8 @@ func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
 	if physical:
 		if _valid_workbench_mask_frame(frame): resolved.mask_frame = frame
 		_resolve_workbench_actor_poses(resolved,bridge,summary)
+		if _actor_interpolation.enabled:
+			_actor_interpolation.apply(resolved,not paused and physical_actor_session._manipulated_actor < 0)
 	elif _valid_workbench_mask_frame(frame) and image != null:
 		resolved.mask_frame = frame
 		resolved.valid = true
@@ -5744,7 +5972,7 @@ func _resolve_workbench_presentation_frame(frame: Dictionary) -> Dictionary:
 		var pilot_slot: int = physical_actor_session.slot_for_instance(int(resolved.follow_instance_id))
 		var pilot_body: int = bridge.actor_body_index(pilot_slot)
 		if resolved.poses.has(pilot_body):
-			resolved.follow_target = resolved.poses[pilot_body].origin
+			resolved.follow_target = resolved.get("interpolated_poses",resolved.poses)[pilot_body].origin
 			resolved.follow_source_step = resolved.selected_steps.get(pilot_body,-1)
 			_workbench_follow_state = {"instance_id":resolved.follow_instance_id,
 				"position":resolved.follow_target,"step":resolved.follow_source_step}
@@ -5807,7 +6035,7 @@ func _submit_workbench_presentation_frame() -> void:
 		_owner_gameplay.presentation(self,resolved,"stock_overlay_applied")
 	if not _workbench_submission_preparing and workbench_pose_trace.active and physical_actor_session != null:
 		_workbench_trace_presentation_frame(resolved.original_mask_frame,resolved.mask_frame,
-			resolved.poses,resolved.parts,resolved.camera_origin,resolved.content_rect)
+			resolved.get("interpolated_poses",resolved.poses),resolved.parts,resolved.camera_origin,resolved.content_rect)
 
 
 func workbench_presentation_submission_enabled() -> bool:
@@ -5933,7 +6161,7 @@ func _commit_workbench_presentation_submission(engine_admission: bool = false) -
 				_owner_gameplay.presentation(self,submitted,"atomic_submission_accepted")
 			if workbench_pose_trace.active and physical_actor_session != null:
 				_workbench_trace_presentation_frame(submitted.original_mask_frame,submitted.mask_frame,
-					submitted.poses,submitted.parts,submitted.camera_origin,submitted.content_rect)
+					submitted.get("interpolated_poses",submitted.poses),submitted.parts,submitted.camera_origin,submitted.content_rect)
 			workbench_presentation_submitted.emit(submitted)
 		return {}
 	var accepted: Dictionary = _workbench_submission.take(_workbench_presentation_submission_fence())
@@ -6715,6 +6943,9 @@ func material_step_status() -> Dictionary:
 
 func consume_render_snapshot(snapshot: CyberSimulationSnapshot) -> void:
 	# Shared production upload/ACK path, exercised by rendered qualification.
+	if shared_workbench != null and (not _matches_workbench_world(snapshot) \
+			or (_workbench_world_generation >= 0 and snapshot.render_world_generation != _workbench_world_generation)):
+		return
 	if snapshot.render_snapshot_serial > last_uploaded_render_snapshot_serial:
 		record_render_payload(snapshot)
 		var upload_started_usec: int = Time.get_ticks_usec()
@@ -6802,6 +7033,7 @@ func sync_hard_surface_colliders(snapshot: CyberSimulationSnapshot = null) -> vo
 	if snapshot == null: snapshot = latest_snapshot
 	if (
 		snapshot == null
+		or not _matches_workbench_world(snapshot)
 		or not rapier_bridge.is_initialized()
 		or snapshot.hard_surface_revision == last_hard_surface_revision
 	):
@@ -7008,8 +7240,12 @@ func _retire_unadoptable_committed_scenario(reason: String) -> void:
 	microscenario_error = reason
 	_close_pending_physical_candidate()
 	_clear_pending_microscenario_receipt()
-	if shared_workbench != null and physical_actor_session != null:
-		physical_actor_session.set_suspended(true)
+	if shared_workbench != null:
+		_material_deadline.cancel("owner_transition")
+		_material_steps.cancel("owner_transition")
+		shared_workbench.adoption_hold = reason + " Restore start or Load before continuing."
+		_hold_workbench_frame(shared_workbench.adoption_hold)
+		return
 	update_worker_frame_state()
 
 func _reconcile_live_scenario_outcome() -> void:
@@ -7228,6 +7464,8 @@ func _activate_articulated_actor_rigs(spawn: Vector2) -> bool:
 
 
 func _close_physical_actors() -> void:
+	if workbench_mechanical_active() and rapier_bridge is WorkbenchBridge and rapier_bridge._shared_space:
+		return # The material owner must complete its last query first.
 	_production_physics_owner = 0
 	_production_physics_fault = ""
 	production_physics_turn = {}
@@ -7244,6 +7482,7 @@ func _close_physical_actors() -> void:
 	_workbench_completed_step = -1
 	_workbench_completed_step_usec = 0
 	_workbench_actor_frame = {}
+	_actor_interpolation.reset("owner_closed")
 	_workbench_applied_actor_frame = {}
 	_workbench_water_dependencies.clear()
 	_workbench_water_completion_context = {}
@@ -7307,6 +7546,7 @@ func _publish_physical_body_state() -> void:
 	if workbench_mechanical_active() or not pending_water_apply.is_empty(): return
 	if shared_workbench != null and microscenario_definition.get("id","") == CyberMicroScenarioContract.WORKBENCH_ID:
 		if physical_actor_session != null:
+			if physical_actor_session._track_wait >= 0: return
 			var sample: Dictionary = physical_actor_session.pack_workbench_sample()
 			if not sample.is_empty() and not sample.states.is_empty():
 				if _flight_pacing and not paused and Time.get_ticks_usec() - _last_flight_sample_hold_usec <= 100000:
@@ -7318,6 +7558,9 @@ func _publish_physical_body_state() -> void:
 				if str(admission.get("status","")) == "refused":
 					physical_actor_session.reject_equipment_requests(sample.get("equipment_requests",[]),str(admission.get("reason","admission")))
 				if not admission.get("accepted",false):
+					if physical_actor_session._track_wait >= 0:
+						var cargo = preload("res://scripts/pixeltanks/workbench_tracked_cargo.gd")
+						physical_actor_session.accept_track_results(cargo.refused_before_dispatch(sample,"worker_admission"))
 					_fault_workbench_frame(str(admission.get("reason","identity")))
 			else:
 				_fault_workbench_frame("missing_body_sample")
@@ -7345,14 +7588,20 @@ func _fault_workbench_frame(reason: String) -> void:
 	# A completed old sample cannot authorize more Rapier steps after a missing
 	# or refused replacement frame. Ordinary refused actions still admit their
 	# coherent frame and never enter this physical-owner fault path.
-	_workbench_frame_error = "Physical frame refused (%s). Reset the actor or Restore start before playing." % reason
+	_hold_workbench_frame("Physical frame refused (%s). Reset the actor or Restore start before playing." % reason,true)
+
+
+func _hold_workbench_frame(message: String, allow_actor_reset: bool = false) -> void:
+	_workbench_frame_error = message
+	_workbench_frame_allows_reset = allow_actor_reset
 	_workbench_wait_sample = -1
+	if shared_workbench != null and shared_workbench.holds != null: shared_workbench.holds.noted(not paused)
 	paused = true
-	shared_workbench.step_requested = false
-	shared_workbench.step_pending = false
-	physical_actor_session.set_suspended(true)
-	microscenario_error = _workbench_frame_error
-	shared_workbench.refuse(_workbench_frame_error)
+	if physical_actor_session != null: physical_actor_session.set_suspended(true)
+	microscenario_error = message
+	if shared_workbench != null:
+		shared_workbench.cancel_step()
+		shared_workbench.refuse(message)
 	update_worker_frame_state()
 
 
@@ -7463,6 +7712,9 @@ func _on_playable_course_gui_focus_changed(control: Control) -> void:
 
 
 func cancel_playable_course_input() -> void:
+	if is_instance_valid(shared_workbench) and is_instance_valid(shared_workbench.helm) and shared_workbench.helm.trace.enabled:
+		shared_workbench.helm.trace.note("clear")
+	_workbench_latch.clear()
 	if shared_workbench != null:
 		_actor_input_rearm = true
 		shared_workbench.cancel_stroke()
@@ -7881,8 +8133,66 @@ func actor_pointer_aim_at(pointer: Vector2) -> Vector2:
 	return (world_point - character_centre()).normalized()
 
 
+const MovementLatch := preload("res://scripts/workbench_movement_latch.gd")
+var workbench_toggle_hold := false
+var _workbench_latch := MovementLatch.new()
+
+func set_workbench_toggle_hold(enabled: bool) -> void:
+	if enabled == workbench_toggle_hold: return
+	workbench_toggle_hold = enabled
+	cancel_playable_course_input()
+	if enabled: shared_workbench.helm.set_open(true)
+	shared_workbench.route.radio.refresh()
+	if shared_workbench.scene_composer != null and is_instance_valid(shared_workbench.scene_composer.live):
+		var toggle: CheckButton = shared_workbench.scene_composer.live.toggle_hold
+		if is_instance_valid(toggle): toggle.set_pressed_no_signal(enabled)
+
+func workbench_latched_movement() -> String:
+	return _workbench_latch.caption()
+
+func workbench_toggle_hold_event(event: InputEvent) -> bool:
+	if not event is InputEventKey: return false
+	var tracing: bool = is_instance_valid(shared_workbench.helm) and shared_workbench.helm.trace.enabled
+	if not workbench_toggle_hold and not tracing: return false
+	if event.ctrl_pressed or event.alt_pressed or event.meta_pressed: return false
+	var key: Key = event.keycode if event.keycode != KEY_NONE else event.physical_keycode
+	if MovementLatch.direction(key)==KEY_NONE or paused or shared_workbench.busy(): return false
+	if physical_actor_session == null or shared_workbench.pilot_slot < 0: return false
+	if not _actor_window_has_focus() or shared_workbench.modal_input_blocked(): return false
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus is LineEdit or focus is TextEdit: return false
+	if tracing: shared_workbench.helm.trace.input_edge(key,"key",event.pressed,event.echo)
+	if not workbench_toggle_hold or not _workbench_latch_key(key): return false
+	if not event.echo and event.pressed: workbench_tap(key,false)
+	return true
+
+func workbench_tap(key: Key, mouse: bool) -> bool:
+	if not workbench_toggle_hold or _actor_input_rearm or paused or not _actor_window_has_focus(): return false
+	if physical_actor_session == null or shared_workbench.pilot_slot<0 or shared_workbench.busy(): return false
+	if not _workbench_latch_key(key) or shared_workbench.modal_input_blocked(): return false
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus is LineEdit or focus is TextEdit: return false
+	if engine_lab_replay_active or engine_lab_scripted_input: return false
+	if mouse: shared_workbench.helm.trace.input_edge(key,"button",true,false)
+	_workbench_latch.tap(key)
+	_publish_workbench_keyboard()
+	return true
+
+func _workbench_latch_key(key: Key) -> bool:
+	var dir := MovementLatch.direction(key)
+	if dir == KEY_NONE: return false
+	# Tracked vehicles use A/D to move; S is a momentary brake.
+	return not shared_workbench.tracked_pilot() or dir == KEY_A or dir == KEY_D
+
 func _workbench_key(key: Key) -> bool:
+	if workbench_toggle_hold and not _actor_input_rearm and _workbench_latch_key(key):
+		return _workbench_latch.held(key)
 	return Input.is_key_pressed(key) or Input.is_physical_key_pressed(key)
+
+func _workbench_flight_key(key: Key) -> bool:
+	if workbench_toggle_hold and not _actor_input_rearm and _workbench_latch_key(key):
+		return _workbench_latch.held(key)
+	return Input.is_physical_key_pressed(key)
 
 func _publish_workbench_keyboard() -> void:
 	if physical_actor_session == null or shared_workbench.pilot_slot < 0: return
@@ -7923,6 +8233,7 @@ func _publish_workbench_keyboard() -> void:
 	if paused or simulation_worker.has_failed() or not pending_microscenario_apply.is_empty() or not input_has_focus or shared_workbench.modal_input_blocked() \
 		or (shared_workbench.actor_interaction != null and shared_workbench.actor_interaction.blocks_human_input()) \
 		or get_viewport().gui_get_focus_owner() is LineEdit or get_viewport().gui_get_focus_owner() is TextEdit:
+		_workbench_latch.clear()
 		if not _actor_input_rearm:
 			if gesture:
 				# The generic cancel path also ends live grabs. Neutralize the
@@ -7935,7 +8246,7 @@ func _publish_workbench_keyboard() -> void:
 				cancel_playable_course_input()
 		return
 	var slot: int = shared_workbench.pilot_slot
-	var observed: Dictionary = physical_actor_session._view(slot,false)
+	var observed: Dictionary = physical_actor_session.workbench_input_view(slot)
 	var model: String = str(observed.get("model",""))
 	if preload("res://scripts/pixelflyers/catalogue.gd").has_model(model):
 		var input = preload("res://scripts/pixelflyers/input.gd")
@@ -7944,17 +8255,20 @@ func _publish_workbench_keyboard() -> void:
 			# and rearms the manual pilot until all held keys are released.
 			if not flight_scripted and input.active(): return
 			_actor_input_rearm = false
-		var controls: Dictionary = shared_workbench.pixel_flight.experimental_input() if flight_scripted else input.sample()
+		var controls: Dictionary = shared_workbench.pixel_flight.experimental_input() if flight_scripted else input.sample(_workbench_flight_key) if workbench_toggle_hold else input.sample()
 		# Completion/refusal already cancelled its command. Do not reacquire
 		# authority with an empty or previously active experiment action.
 		if flight_scripted and not bool(shared_workbench.pixel_flight.experiment.running): return
 		if paused: return
-		physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),{"pixelflyers":controls},{"q":false,"e":false,"s":false,"boost":false},false)
+		var admitted: bool = physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),{"pixelflyers":controls},{"q":false,"e":false,"s":false,"boost":false},false)
+		if shared_workbench.helm.trace.enabled: shared_workbench.helm.trace.admitted(admitted)
 		return
 	var is_fleet: bool = shared_workbench.Fleet.index_for_id(model) >= 0
 	var is_boat: bool = model in PixelboatsProfile.IDS
-	var action := CyberPlayerPlaygroundInput.sample(true,true)
-	if is_boat: action = PixelboatsInput.sample(action)
+	var movement_reader := Callable()
+	if workbench_toggle_hold: movement_reader = _workbench_key
+	var action := CyberPlayerPlaygroundInput.sample(true,true,movement_reader)
+	if is_boat: action = PixelboatsInput.sample(action,movement_reader)
 	var ports := {"q":_workbench_key(KEY_Q),"e":_workbench_key(KEY_E),
 		"s":_workbench_key(KEY_S) or _workbench_key(KEY_DOWN),"boost":_workbench_key(KEY_SHIFT)}
 	if is_fleet: action.secondary = _workbench_key(KEY_CTRL)
@@ -7984,13 +8298,17 @@ func _publish_workbench_keyboard() -> void:
 		alternate = alternate or Input.get_joy_axis(pad,JOY_AXIS_TRIGGER_LEFT) > 0.3
 	if model == "kestrel":
 		action.move.y = -1.0 if _workbench_key(KEY_W) or _workbench_key(KEY_UP) else minf(0.0,action.move.y)
+	if preload("res://scripts/pixeltanks/workbench_tracked_profile.gd").has_model(model):
+		action.tracks = preload("res://scripts/pixeltanks/workbench_tracked_input.gd").sample(_workbench_key)
+		if _actor_input_rearm and not action.tracks.is_empty(): return
 	if _actor_input_rearm:
 		if preload("res://scripts/pixelflyers/input.gd").active() or PixelboatsInput.active(action) or ports.q or ports.e or ports.s or ports.boost or tool or alternate or drop or attach or action.reel != 0.0: return
 		_actor_input_rearm = false
 	if not physical_actor_session.is_flight_actor(slot) and observed.get("equipment",{}).get("preparation","mounted") != "none":
 		action["equipment"] = {"usable_index":int(observed.get("equipment",{}).get("usable_index",-1)),
 			"aim":aim,"power":1.0,"trigger":tool,"alternate":alternate,"drop":drop,"attach":attach}
-	physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),action,ports,shared_workbench.fire_enabled)
+	var accepted: bool = physical_actor_session.submit_workbench_action(shared_workbench.pilot_id(),action,ports,shared_workbench.fire_enabled)
+	if shared_workbench.helm.trace.enabled: shared_workbench.helm.trace.admitted(accepted)
 
 func publish_actor_keyboard_input() -> void:
 	if shared_workbench != null:
@@ -8252,11 +8570,15 @@ func _world_cell_from_screen_point(physical: Vector2, input_screen: Transform2D,
 
 
 func update_worker_frame_state() -> void:
+	if _independent_handoff and paused and _held_flight_callbacks > 0:
+		_clear_held_flight()
 	if shared_workbench != null:
-		# The bounded canvas remains active independently of pan/zoom. The
-		# fixed region has one writer; LOD cadence never suspends remote piles.
+		# Retain the authored envelope. Camera interest is transient and
+		# applies exclusively to the installed ordinary Workbench generation.
+		var scope: RefCounted = shared_workbench.simulation_scope
 		simulation_worker.set_frame_state(0.0,false,paused,world_extent/2,Vector2i.ZERO,
-			world_extent,0,0,true,false,liquid_surface_adhesion_enabled)
+			world_extent,0,0,true,false,liquid_surface_adhesion_enabled,
+			scope.generation,scope.follow(self),scope.basin)
 		return
 	var view_origin: Vector2i = Vector2i(floori(camera_origin.x), floori(camera_origin.y))
 	var interest: Vector2i = view_origin + Vector2i(
@@ -8468,6 +8790,13 @@ func view_content_rect() -> Rect2:
 		available_size.y / float(current_view_size.y)
 	)
 	var shown_size: Vector2 = Vector2(current_view_size) * fit_scale
+	if view_cell_pixels > 0.0 and world_view.is_inside_tree():
+		# Exact cells on whole pixels. A view that no longer fits (mid-resize) uses the stretch above for that frame.
+		var screen := _world_view_screen_transform()
+		var exact := Vector2(current_view_size) * view_cell_pixels / Vector2(screen.x.x, screen.y.y)
+		if exact.x <= available_size.x + 0.01 and exact.y <= available_size.y + 0.01:
+			var corner := (screen * ((available_size - exact) * 0.5)).floor()
+			return Rect2((screen.affine_inverse() * corner).max(Vector2.ZERO), exact)
 	return Rect2((available_size - shown_size) * 0.5, shown_size)
 
 
@@ -8529,6 +8858,7 @@ func _patch_ambient_bounds(plane: Image, area: Rect2i) -> void:
 
 
 func create_render_textures() -> void:
+	_history_source_id = 0
 	_reset_ambient_bounds(image)
 	_material_deadline.cancel("textures_recreated")
 	_material_steps.cancel("textures_recreated")
@@ -8547,6 +8877,7 @@ func create_render_textures() -> void:
 
 
 func upload_texture(material_cells: PackedByteArray, world_revision: int) -> void:
+	_history_source_id = 0
 	if image == null or texture == null or previous_texture == null:
 		return
 	var start_usec: int = Time.get_ticks_usec()
@@ -8579,10 +8910,14 @@ func upload_texture_patches(
 	if not apply_render_patches_to_image(
 		patch_rectangles,
 		patch_cells,
-		patch_channels
+		patch_channels,
+		true
 	):
 		return false
 	_material_pending_rectangles = patch_rectangles.duplicate()
+	if _presentation_previous_image != null:
+		_history_source_id = image.get_instance_id()
+		_history_target_id = _presentation_previous_image.get_instance_id()
 	_material_image_patch_usec = Time.get_ticks_usec() - start_usec
 	finish_texture_upload(world_revision, start_usec)
 	return true
@@ -8625,11 +8960,39 @@ func _capture_previous_presentation_occupancy(rectangles: PackedInt32Array) -> v
 					_presentation_previous_occupied[y*world_extent.x+x] = true
 
 
+# On a large Workbench two successive images differ only inside the
+# preceding accepted rectangles. Bring the previous CPU image up to date
+# before writing this frame, keeping the whole off-camera history intact.
+# Never mutate a retained Image or assume a GPU slot is a CPU copy.
+func _refresh_private_history(source_id: int) -> bool:
+	if source_id == 0 or shared_workbench == null or _material_blit_publisher == null \
+			or _legacy_render_cadence() or _presentation_previous_unknown \
+			or world_extent.x * world_extent.y < 1048576 or _presentation_previous_image == null \
+			or image.get_instance_id() != source_id or _presentation_previous_image.get_instance_id() != _history_target_id \
+			or _presentation_previous_image.get_reference_count() != 1 or _material_pending_rectangles.is_empty():
+		return false
+	# Large, dense updates are better served by the ordinary copy path.
+	var remaining := world_extent.x * world_extent.y / 4
+	for i: int in range(0,_material_pending_rectangles.size(),RENDER_PATCH_METADATA_STRIDE):
+		remaining -= _material_pending_rectangles[i+2] * _material_pending_rectangles[i+3]
+		if remaining < 0: return false
+	for i: int in range(0,_material_pending_rectangles.size(),RENDER_PATCH_METADATA_STRIDE):
+		var rect := Rect2i(_material_pending_rectangles[i],_material_pending_rectangles[i+1],
+			_material_pending_rectangles[i+2],_material_pending_rectangles[i+3])
+		_presentation_previous_image.blit_rect(image,rect,rect.position)
+	_presentation_previous_occupied.clear()
+	_history_copies += 1
+	return true
+
+
 func apply_render_patches_to_image(
 	patch_rectangles: PackedInt32Array,
 	patch_cells: PackedByteArray,
-	patch_channels: int
+	patch_channels: int,
+	publishing: bool = false
 ) -> bool:
+	var source_id := _history_source_id
+	_history_source_id = 0
 	last_render_patch_validation_error = validate_render_patch_payload(
 		patch_rectangles,
 		patch_cells,
@@ -8637,7 +9000,8 @@ func apply_render_patches_to_image(
 	)
 	if not last_render_patch_validation_error.is_empty():
 		return false
-	_capture_previous_presentation_occupancy(patch_rectangles)
+	if not publishing or not _refresh_private_history(source_id):
+		_capture_previous_presentation_occupancy(patch_rectangles)
 	# A single exact whole-image payload already has the layout set_data needs.
 	# The old CPU image was retained above, before replacing these bytes. Avoid
 	# slicing another full array, constructing a patch Image and blitting it
@@ -8887,7 +9251,12 @@ func finish_texture_upload(world_revision: int, start_usec: int) -> void:
 	# declines a cache hit and cannot certify unexamined material as unchanged.
 	var maritime_owner := shared_workbench != null and shared_workbench.has_method("pilot_id") \
 		and shared_workbench.applied.get("pixelboats") is Dictionary
-	var compare_full_contents := not (_flight_pacing or maritime_owner) or paused or shared_workbench == null \
+	# Wideworld has a real crew but no maritime scene descriptor. Retaining
+	# full byte arrays here would force another world-sized copy on mutation.
+	# The exact two CPU images remain available for every contact test.
+	var large_crew := next_shape.x * next_shape.y >= 1048576 and _material_blit_publisher != null \
+		and shared_workbench != null and shared_workbench.has_method("pilot_id") and not _legacy_render_cadence()
+	var compare_full_contents := not (_flight_pacing or maritime_owner or large_crew) or paused or shared_workbench == null \
 		or physical_actor_session == null or next_shape.x * next_shape.y <= PRESENTATION_FRAME_SCAN_BUDGET
 	# Both immutable images already exist for bounded contact crops. On the
 	# large active path the optional byte arrays would retain/release another
@@ -9611,7 +9980,10 @@ func update_status() -> void:
 func setup_glow_pipeline() -> void:
 	# The root canvas uses HDR so emissive palette values can exceed 1.0. Glow
 	# itself is produced in a half-resolution viewport and composited once.
-	get_viewport().use_hdr_2d = true
+	# Compatibility ignores HDR 2D. A Vulkan renderer honours it, and would then convert only the
+	# palette's source_color textures to linear light, so half the picture turned dark. Both stay in one space.
+	var hdr: bool = RenderingServer.get_rendering_device() == null
+	get_viewport().use_hdr_2d = hdr
 	var emission_target: Dictionary = {}
 	if _emission_presentation_reuse_requested:
 		emission_target = _emission_presentation_reuse.create_target(
@@ -9621,7 +9993,7 @@ func setup_glow_pipeline() -> void:
 		glow_viewport.name = "MaterialGlowViewport"
 		glow_viewport.disable_3d = true
 		glow_viewport.transparent_bg = true
-		glow_viewport.use_hdr_2d = true
+		glow_viewport.use_hdr_2d = hdr
 		glow_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		add_child(glow_viewport)
 
@@ -9650,6 +10022,7 @@ func setup_glow_pipeline() -> void:
 	glow_overlay.texture = glow_viewport.get_texture()
 	glow_overlay.material = glow_composite_shader
 	world_view.add_child(glow_overlay)
+	order_world_layers()
 	set_glow_enabled(glow_enabled)
 	setup_vapour_trail_pipeline()
 	configure_material_textures(glow_source_shader, true)
@@ -9657,6 +10030,60 @@ func setup_glow_pipeline() -> void:
 		"material_program_lut",
 		material_appearance_program
 	)
+
+
+# Everything drawn over the material picture: actors, their labels, targets and outlines.
+const WORLD_FOREGROUND: PackedStringArray = ["MicroScenarioRegions","ActorPrototypeOverlay","UsableOverlay","PlayableCourseOverlay","PhysicalActorOverlay"]
+
+
+# The one owner of drawing order in the World view, back to front:
+#   World and rear planes, material glow, material relief, actor overlays and labels.
+# Glow and relief describe cells. Relief also reads the picture back, so anything drawn before it is
+# shaded with the material behind it; an actor drawn first looks see-through.
+func order_world_layers() -> void:
+	if not is_instance_valid(glow_overlay) or glow_overlay.get_parent() != world_view: return
+	var first := world_view.get_child_count()
+	for layer: String in WORLD_FOREGROUND:
+		var node: Node = world_view.get_node_or_null(layer)
+		if node != null: first = mini(first,node.get_index())
+	if glow_overlay.get_index() > first: world_view.move_child(glow_overlay,first)
+	if is_instance_valid(material_relief) and material_relief.get_parent() == world_view and material_relief.get_index() != glow_overlay.get_index()+1:
+		# Taking out an earlier sibling shifts the glow down one place.
+		world_view.move_child(material_relief,glow_overlay.get_index()+int(material_relief.get_index() > glow_overlay.get_index()))
+
+
+# Empty when the order above holds; otherwise names the first layer out of place.
+func world_layer_fault() -> String:
+	if not is_instance_valid(glow_overlay) or glow_overlay.get_parent() != world_view: return "Material glow is not in the World view"
+	var top: CanvasItem = glow_overlay
+	if is_instance_valid(material_relief):
+		if material_relief.get_parent() != world_view or material_relief.get_index() <= glow_overlay.get_index(): return "Material relief draws before material glow"
+		top = material_relief
+	for layer: String in WORLD_FOREGROUND:
+		var node := world_view.get_node_or_null(layer) as CanvasItem
+		if node != null and (node.z_index < top.z_index or (node.z_index == top.z_index and node.get_index() <= top.get_index())): return "%s draws before %s" % [layer,top.name]
+	return ""
+
+
+# Opt-in relief and local light over the finished picture (Vulkan renderers only). An empty
+# dictionary, or both strengths at zero, removes it. Returns the reason when it cannot run.
+var material_relief: Control
+func set_material_relief(values: Dictionary) -> String:
+	var wanted := float(values.get("relief",0.0)) > 0.0 or float(values.get("light",0.0)) > 0.0
+	if not wanted:
+		if is_instance_valid(material_relief): material_relief.queue_free()
+		material_relief = null
+		return ""
+	if not is_instance_valid(material_relief):
+		material_relief = CyberMaterialRelief.new()
+		if not material_relief.mount(self):
+			var reason: String = material_relief.error
+			material_relief.free()
+			material_relief = null
+			return reason
+		order_world_layers()
+	material_relief.settings.merge(values,true)
+	return ""
 
 
 # Single owner of glow state. Desktop/Web input, initialization and level
@@ -9682,7 +10109,7 @@ func setup_vapour_trail_pipeline() -> void:
 		viewport.name = "MaterialVapourTrail%d" % index
 		viewport.disable_3d = true
 		viewport.transparent_bg = false
-		viewport.use_hdr_2d = true
+		viewport.use_hdr_2d = RenderingServer.get_rendering_device() == null
 		viewport.render_target_clear_mode = SubViewport.CLEAR_MODE_ALWAYS
 		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		viewport.size = current_view_size + Vector2i.ONE

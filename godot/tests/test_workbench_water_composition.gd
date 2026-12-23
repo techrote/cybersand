@@ -554,6 +554,7 @@ func coverage_cache_checks() -> void:
 	app.paused = false
 	session._active = true
 	session._definitions.append({"instance_id":11})
+	session._workbench_slots[11] = 0
 	bridge._actor_body_offsets.append(0)
 	bridge._transforms[0] = Transform2D(0,Vector2(40,40))
 	app.world_extent = Vector2i(96,96)

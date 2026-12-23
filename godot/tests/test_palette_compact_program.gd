@@ -4,7 +4,7 @@ extends "res://tests/test_palette_baseline010_policy.gd"
 # retain their original source and exact-policy assertions.
 const CONSERVATIVE := "baseline010-compact"
 const CompactProgram = preload("res://scripts/palette_compact_program.gd")
-const COMPACT_SHA256 := "ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3"
+const COMPACT_SHA256 := "e51f70aeb687a1fd6e642cec2b6a0a08dab6e8fa3c68d943ddc448481984eabe"
 
 func run() -> void:
 	test_compact_construction()
@@ -140,13 +140,16 @@ func test_conservative_pair(channels: int) -> void:
 
 func test_compact_construction() -> void:
 	var original: Shader = Selector.material_domain_for_driver(Palette,"opengl3_angle",30)
-	check(original.code.sha256_text() == "c8b81a591200b708bd6ee8c1a2f4cdf5fe7df64185de8c190fab8c4ac799ef16",
+	check(original.code.sha256_text() == "f207caf82b88f793d92c2ca204d5ab655e0d598951267655087170745b882855",
 		"original program30 bytes remain unchanged")
 	var generated := CompactProgram.transform(Palette.code,30)
 	check(not generated.is_empty() and (Selector.BOUNDED_CROSSFADE_DEFINE+generated).sha256_text() == COMPACT_SHA256,
 		"all17 sealed literal rewrites match the reviewed compact source")
 	check(CompactProgram.REWRITES.size() == 17,"closed exact rewrite population")
-	check(generated.count("apply_burn(") == 2,"one unchanged burn definition and one shared call")
+	# Timber, thatch and authored looks burn inside their own branch; the building and structured
+	# finishes still share the single deferred call.
+	check(generated.count("apply_burn(") == 5 and generated.count("if (compact_burn) colour = apply_burn(") == 1,
+		"one burn definition, one shared deferred call and three branch-local calls")
 	check(generated.contains("bool local_finish_only = false;")
 		and not generated.contains("vec3 leaf_cell = cell_field(pixel + sway, 2.7, 5.0);"),
 		"proved impossible family dispatch and duplicate Plant expansion are removed")

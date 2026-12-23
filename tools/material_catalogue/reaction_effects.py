@@ -32,9 +32,16 @@ ABSORPTION_SHARED_FRAGMENT_SHA256 = {
     SHARED_PRELUDE: "efcb968581e98f669f159bf88a5f9b5c60015c41bae6756596a7b08dd34fc5e5",
     SHARED_PAIR: "ce8726dcfbbcef2cfdb39d8c3afad9ed14882be3ccb0abdae1aef2ac9f785bce",
 }
+# MATERIAL-EXPANSION-23: a solid that runs only to offer Water leaves that Water's mass
+# alone. The replacement block gained one condition for it (WETTING_APPLICATION below).
+EXPANSION_SHARED_FRAGMENT_SHA256 = {
+    SHARED_PRELUDE: "9b1b895f9461423341d7191a3a106cb96b45647b126f5668885e26adc080eb39",
+    SHARED_PAIR: "0e351adb636cc4b16870b67ea9f15170ea6354bc9287cbf4471c8c4e4643dd35",
+}
 REVIEWED_SHARED_FRAGMENT_PAIRS = (
     SHARED_FRAGMENT_SHA256,
     ABSORPTION_SHARED_FRAGMENT_SHA256,
+    EXPANSION_SHARED_FRAGMENT_SHA256,
 )
 _SHARED_CALLERS = (
     '''bool World::update_base_rule_kernel(RuleKernel kernel, Material source_material,
@@ -182,6 +189,15 @@ LEGACY_APPLICATION = """            const auto& source_definition =
             record_quantity_pair_event(reaction->rule_index, effects);
             return changed;"""
 
+WETTING_APPLICATION = LEGACY_APPLICATION.replace(
+    "            bool changed = write_cell(\n",
+    """            // Bulk Water that only wets a solid keeps the mass it already holds. It is
+            // then neither a product nor a quantity event, so the ledger still closes.
+            const bool only_wets = kWaterReactiveSolid[static_cast<std::uint8_t>(material)] &&
+                                   reaction->target_product == Material::Water;
+            bool changed = only_wets ? false : write_cell(
+""").replace("            record_quantity_pair_event(", "            if (!only_wets) record_quantity_pair_event(")
+
 EXTENDED_APPLICATION = """            // EXTERNAL MATERIALS LAB ONLY: admitted non-Water effects-v2.
             if (material_lab_effects::is_extended(reaction->rule_index)) {
                 using material_lab_effects::Kind;
@@ -295,13 +311,14 @@ def stage_world_sources(sources: dict[str, bytes]) -> dict[str, bytes]:
             "world_pair_reaction.inc" in world or LEGACY_APPLICATION in world or
             any(world.count(caller) != 1 for caller in _SHARED_CALLERS)):
         fail(WORLD_SOURCE)
+    application = WETTING_APPLICATION if observed == EXPANSION_SHARED_FRAGMENT_SHA256 else LEGACY_APPLICATION
     prelude, _ = fragments[SHARED_PRELUDE]
     pair, pair_newline = fragments[SHARED_PAIR]
     if (prelude.count('#include "world_pair_reaction.inc"') != 1 or
-            pair.count(LEGACY_APPLICATION) != 1):
+            pair.count(application) != 1):
         fail(SHARED_PAIR)
     world = world.replace(include, include + '\n#include "' + HEADER_NAME + '"', 1)
-    pair = pair.replace(LEGACY_APPLICATION, EXTENDED_APPLICATION + LEGACY_APPLICATION, 1)
+    pair = pair.replace(application, EXTENDED_APPLICATION + application, 1)
     return {
         WORLD_SOURCE: world.replace("\n", world_newline).encode("utf-8"),
         SHARED_PAIR: pair.replace("\n", pair_newline).encode("utf-8"),

@@ -7,10 +7,19 @@ const Transaction = preload("res://scripts/workbench_file_transaction.gd")
 const VERSION := 1
 const PATH := "user://workbench-interface-v1.json"
 const MAX_BYTES := 8192
-const PRESETS := ["Classic", "Creative", "Engineering", "Architecture", "Play", "Diagnostics"]
+const PRESETS := ["Classic", "Creative", "Engineering", "Architecture", "Play", "Diagnostics", "Studio"]
 const MODES := ["off", "micro", "compact", "expanded", "laboratory"]
 const SPACING := [8, 16, 32, 64, 128]
 const SCALES := [100, 115, 130, 150]
+const SURFACES := ["camera","labs","performance","boats","navigation","instruments"]
+const LAYOUT_PATH := "user://workbench-layouts-v1.json"
+const MAX_LAYOUTS := 24
+const MAX_LAYOUT_NAME := 36
+const MAX_LAYOUT_BYTES := 32768
+const LAYOUT_MODES := ["paint","scene","kits","drive","course"]
+const LAYOUT_FLAGS := ["studio_visible","palette_first","instruments","rulers","canvas_only","compact","context"]
+static var _invalid_name := RegEx.create_from_string("[\\p{C}\\p{Zl}\\p{Zp}]|\\A\\p{Zs}|\\p{Zs}\\z")
+
 
 
 static func defaults() -> Dictionary:
@@ -23,7 +32,13 @@ static func defaults() -> Dictionary:
 static func validate(value: Variant) -> String:
 	if not value is Dictionary: return "Interface preferences are not a settings object."
 	var expected: Dictionary = defaults()
-	if value.size() != expected.size(): return "Interface preferences contain missing or unsupported fields."
+	# Legacy v1 files omit hidden groups. Only an explicitly changed layout
+	# carries this optional list. Mandatory recovery controls cannot be hidden.
+	if value.has("hidden"):
+		if not value.hidden is Array or value.hidden.size()>SURFACES.size(): return "Invalid hidden tools."
+		for group: Variant in value.hidden:
+			if not group is String or group not in SURFACES or value.hidden.count(group)!=1: return "Unknown or repeated tool group."
+	if value.size() != expected.size()+int(value.has("hidden")): return "Interface preferences contain missing or unsupported fields."
 	for key: String in expected:
 		if not value.has(key): return "Interface preferences are missing " + key + "."
 	if not value.version is float and not value.version is int: return "Invalid interface settings version."
@@ -63,12 +78,16 @@ static func read(path: String = PATH) -> Dictionary:
 	var decoded: Variant = JSON.parse_string(text)
 	var error := validate(decoded)
 	if not error.is_empty(): return {"ok": false, "message": error}
+	_normalize(decoded)
+	return {"ok": true, "found": true, "value": decoded, "message": "Saved interface preferences loaded."}
+
+
+static func _normalize(decoded: Dictionary) -> void:
 	# JSON parses all numeric values as floats. Normalize after strict validation
 	# so closed-file equality retains the documented integer setting identities.
 	for key: String in ["version", "text_scale", "grid_spacing", "tab"]: decoded[key] = int(decoded[key])
 	decoded.navigation.pan_sensitivity = float(decoded.navigation.pan_sensitivity)
 	decoded.navigation.zoom_step = float(decoded.navigation.zoom_step)
-	return {"ok": true, "found": true, "value": decoded, "message": "Saved interface preferences loaded."}
 
 
 static func save(value: Dictionary, path: String = PATH, io: Transaction.FileOperations = null) -> Dictionary:
@@ -84,3 +103,60 @@ static func save(value: Dictionary, path: String = PATH, io: Transaction.FileOpe
 	if not installed.ok or installed.value != value:
 		return {"ok": false, "message": "Interface bytes were installed, but readback failed. Inspect the saved file or use session defaults."}
 	return {"ok": true, "message": "Interface preferences saved for future Workbench sessions."}
+
+
+# Named layouts are independent of the startup preference file. A name is
+# only a key in this bounded collection and never becomes a path.
+static func valid_layout_name(slot: Variant) -> bool:
+	return slot is String and not slot.is_empty() and slot.length() <= MAX_LAYOUT_NAME \
+		and _invalid_name.search(slot) == null
+
+
+static func _layout_error(slots: Variant) -> String:
+	if not slots is Dictionary or slots.size() > MAX_LAYOUTS:
+		return "Save up to %d layouts." % MAX_LAYOUTS
+	var names := {}
+	for slot: Variant in slots:
+		if not valid_layout_name(slot): return "Use 1–%d printable characters for the layout name." % MAX_LAYOUT_NAME
+		var key: String = slot.to_lower()
+		if names.has(key): return "Layout names must be distinct."
+		names[key] = true
+		var row: Variant = slots[slot]
+		if not row is Dictionary or row.size() != LAYOUT_FLAGS.size()+2 \
+				or not row.has_all(["preferences","mode"]) or row.mode not in LAYOUT_MODES:
+			return "Unsupported workspace layout."
+		for flag: String in LAYOUT_FLAGS:
+			if not row.get(flag) is bool: return "Invalid layout option · "+flag
+		var error := validate(row.preferences)
+		if not error.is_empty(): return error
+		if row.preferences.preset != "Studio" and (row.studio_visible or row.mode != "paint"):
+			return "Studio tools require the Studio preset."
+	return ""
+
+
+static func read_layouts(path: String = LAYOUT_PATH) -> Dictionary:
+	if not FileAccess.file_exists(path): return {"ok":true, "slots":{}, "message":""}
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null or file.get_length() <= 0 or file.get_length() > MAX_LAYOUT_BYTES:
+		return {"ok":false, "message":"Cannot read saved layouts. The file was left unchanged."}
+	var data: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if not data is Dictionary or data.size() != 2 or not data.has_all(["version","slots"]) \
+			or not (data.version is int or data.version is float) or data.version != 1:
+		return {"ok":false, "message":"Unrecognized layout file. No settings were changed."}
+	var error := _layout_error(data.slots)
+	if not error.is_empty(): return {"ok":false, "message":error}
+	for row: Dictionary in data.slots.values(): _normalize(row.preferences)
+	return {"ok":true, "slots":data.slots, "message":""}
+
+
+static func save_layouts(slots: Dictionary, path: String = LAYOUT_PATH, io: Transaction.FileOperations = null) -> Dictionary:
+	var error := _layout_error(slots)
+	if not error.is_empty(): return {"ok":false, "message":error}
+	var text := JSON.stringify({"version":1,"slots":slots},"",true,true)
+	var saved := Transaction.write_text(path,text,MAX_LAYOUT_BYTES,io)
+	if not saved.ok: return {"ok":false, "message":saved.error}
+	var installed := read_layouts(path)
+	if not installed.ok or installed.slots != slots:
+		return {"ok":false, "message":"Layouts were written but could not be verified."}
+	return {"ok":true, "message":"Workspace layouts saved."}

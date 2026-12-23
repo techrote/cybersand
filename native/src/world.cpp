@@ -9,6 +9,7 @@
 
 #include "cybersand/material_rules.hpp"
 #include "cybersand/material_lifecycle.hpp"
+#include "cybersand/material_expansion.hpp"
 #include "cybersand/object_shard_mutation.hpp"
 #include "cybersand/interaction_rules.hpp"
 #include "cybersand/material_appearance.hpp"
@@ -112,6 +113,26 @@ constexpr auto kMaterialKernels = [] {
     return ((kPairPartners[s][t >> 6U] >> (t & 63U)) & 1U) != 0U;
 }
 
+// A Spark's charge in Metal, and how far a heat source keeps Molten Glass liquid
+// and how much later each deeper layer sets (REACTION-QUALITY-22).
+constexpr std::uint8_t kSparkCharge = 96;
+// A flame touching something it can still light leaves it on one tick in this many.
+constexpr unsigned kFlameHold = 12;
+constexpr std::uint8_t kMeltHeatReach = 22;
+constexpr std::uint16_t kMeltLayerLag = 10;
+
+// Solids without a kernel of their own whose only partner rule needs Water. When a
+// bulk solver moves Water, no Water cell runs contact chemistry, so these solids
+// offer that one authored rule from their side. Never both sides at once.
+constexpr auto kWaterReactiveSolid = [] {
+    std::array<bool, 256> result{};
+    for (const auto& rule : cybersand::InteractionRules::pair_rules())
+        if (rule.first == cybersand::Material::Water &&
+            cybersand::material_definition(rule.second).kernel == RuleKernel::None)
+            result[static_cast<std::size_t>(rule.second)] = true;
+    return result;
+}();
+
 [[nodiscard]] constexpr std::uint64_t mix64(std::uint64_t value) noexcept {
     value ^= value >> 30U;
     value *= 0xbf58476d1ce4e5b9ULL;
@@ -180,6 +201,21 @@ inline constexpr std::array<RelativeCell, 8> kMooreNeighbours{{
     return material == Material::Fire || material == Material::Lava ||
            material == Material::Spark || material == Material::MoltenGlass;
 }
+
+// What a flame lingers on: fuel, and solids whose authored Fire rule yields more fire,
+// Lava or fuel. Clay, gypsum, sandbags, snow and Water never hold a flame in place.
+constexpr auto kFeedsFlame = [] {
+    std::array<bool, 256> result{};
+    for (std::size_t id = 0; id < result.size(); ++id)
+        result[id] = is_combustible(static_cast<cybersand::Material>(id));
+    for (const auto& rule : cybersand::InteractionRules::pair_rules())
+        if (rule.first == cybersand::Material::Fire &&
+            (is_hot(rule.second_product) || is_combustible(rule.second_product)))
+            result[static_cast<std::size_t>(rule.second)] = true;
+    for (const auto cord : {Material::SlowMatch, Material::QuickMatch, Material::PeatBlock, Material::Silk, Material::ThirstMoss})
+        result[static_cast<std::size_t>(cord)] = true;
+    return result;
+}();
 
 struct CopyLayout {
     std::size_t row_bytes = 0;
@@ -293,6 +329,7 @@ struct World::Chunk {
     std::vector<ActivityBlock> activity_blocks;
     std::size_t non_empty_cell_count = 0;
     bool active = false;
+    bool may_have_finish = false;   // set once a look is painted here; never cleared
     bool changed_this_tick = false;
     // Derived lower bound of nonzero block deadlines (zero means none). A
     // stale earlier bound only adds work; it must never hide a required wake.
@@ -721,6 +758,24 @@ struct World::ParallelState {
 };
 
 struct World::TransientObstacleState {
+    // During a single clear or a single compose pass, adjacent x positions
+    // inside the same activity block repeat a subset of the first cell's
+    // wakes. Never cross the right face (it can wake another block), row or
+    // chunk. Both y faces, including corners, are covered by the first wake.
+    struct WakeRun {
+        std::int64_t x{}, y{};
+        std::uint64_t span{};
+        bool covers(std::int64_t cx, std::int64_t cy) const noexcept {
+            return cy == y && cx >= x &&
+                static_cast<std::uint64_t>(cx) - static_cast<std::uint64_t>(x) < span;
+        }
+        void remember(std::int64_t cx, std::int64_t cy, int local_x, int block, int size) noexcept {
+            x = cx;
+            y = cy;
+            span = static_cast<std::uint64_t>(std::min(block - local_x % block, size - local_x) - 1);
+        }
+    };
+    WakeRun compose_run;
     // Immutable lifetime token shared by moves of this World, never derived
     // from an address that may be recycled by a later World replacement.
     TransientObstacleState() noexcept {
@@ -1947,12 +2002,9 @@ bool World::granular_sample_stable(std::int64_t sx, std::int64_t sy,
             static_cast<std::size_t>(chunk->activity_blocks_per_axis) +
             static_cast<std::size_t>(block_x);
         const auto core = scheduler_geometry_.core_for_cell(sx, sy);
-        const auto& region = *selected_core_region_;
         // Active work outside the selected region is paused work, not a
         // settled structure. Sleeping blocks remain eligible support.
-        if (chunk->activity_blocks[block_index].active &&
-            (core.x < region.min_x || core.x > region.max_x ||
-             core.y < region.min_y || core.y > region.max_y)) {
+        if (chunk->activity_blocks[block_index].active && !selected_core(core)) {
             return false;
         }
     }
@@ -2176,6 +2228,8 @@ bool World::rule_is_active(Material material, std::uint16_t state_a_value,
     // Behaviour-profiled materials always run their primitives.
     if (behaviour_profile_count_ != 0U &&
         behaviour_slots_[static_cast<std::size_t>(material) & 0xFFU] != kNoBehaviour) return true;
+    if ((wave_ != nullptr || pressure_bulk_ != nullptr) &&
+        kWaterReactiveSolid[static_cast<std::uint8_t>(material)]) return true;
     const auto& definition = MaterialRules::descriptor(material);
     if (!definition.current_rule_available) return false;
     const auto kernel = definition.kernel;
@@ -2220,6 +2274,7 @@ bool World::rule_is_active(Material material, std::uint16_t state_a_value,
         case RuleKernel::ArtisticMatter:
         case RuleKernel::LivingLaboratory:
         case RuleKernel::Megaflora:
+        case RuleKernel::Expansion:
             return true;
     }
     return false;
@@ -2280,8 +2335,12 @@ bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
         retire_inertial_cell(*chunk, target.index, effects);
         family_changed = family_changed || previous.vx != 0 || previous.vy != 0 || previous.ax != 0 || previous.ay != 0;
     }
+    // A look belongs to one placement. Rules that only change this material's state keep it;
+    // any new identity, product or authored edit starts again from the default look.
+    const auto finish = cell.finish_value();
+    const auto kept_finish = external || reaction_product || before != material ? std::uint8_t{0} : finish;
     if (!family_changed && cell.material_value() == material && cell.state_a_value() == state_a_value &&
-        cell.state_b_value() == state_b_value) {
+        cell.state_b_value() == state_b_value && kept_finish == finish) {
         return false;
     }
     if (tick_in_progress_ && before != material)
@@ -2297,6 +2356,10 @@ bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
     cell.set_state_a(state_a_value);
     cell.set_state_b(state_b_value);
     cell.set_epoch(update_epoch_);
+    if (finish != 0U) {
+        cell.set_finish(kept_finish);
+        if (kept_finish == 0U) finish_revision_.bump();
+    }
 
     if (effects != nullptr) {
         effects->record(target, delta);
@@ -2540,8 +2603,11 @@ void World::set_with_quantity_kind(std::int64_t x, std::int64_t y, Material mate
         family_changed = family_changed || previous.vx != 0 || previous.vy != 0 || previous.ax != 0 || previous.ay != 0;
     }
     if (previous_material == material && !family_changed) {
+        // Painting the plain material over a finished cell restores the default look.
+        (void)clear_finish(chunk, target);
         return;
     }
+    (void)clear_finish(chunk, target);
     const bool hard_surface_changed =
         MaterialRules::is_hard_surface(previous_material) !=
         MaterialRules::is_hard_surface(material);
@@ -2629,6 +2695,7 @@ std::uint32_t World::exchange_water_quantity(std::int64_t x, std::int64_t y,
         if (incoming_flow < -limit || incoming_flow > limit) return 0;
     }
     if (!budget || transient_obstacle_at(x,y)) return 0;
+    if (has_simulation_regions() && !simulation_includes_cell(x, y)) return 0;
     if (simulation_region_ && (x < simulation_region_->x || y < simulation_region_->y ||
         x > simulation_region_->x + (simulation_region_->width-1) ||
         y > simulation_region_->y + (simulation_region_->height-1))) return 0;
@@ -2715,6 +2782,7 @@ void World::set_simulation_region(std::optional<RectI64> region) {
         selected = CoreRange{first.x, first.y, last.x, last.y};
     }
     const auto previous_selected = selected_core_region_;
+    if (interest_masks_) interest_masks_->selected.count = 0;
     simulation_region_ = region;
     selected_core_region_ = selected;
     if (settled_discovery_ != nullptr && selected_core_region_ != previous_selected) {
@@ -2722,6 +2790,81 @@ void World::set_simulation_region(std::optional<RectI64> region) {
         if (outcome == soliding::DiscoveryOutcome::Accepted)
             reconcile_discovery_inclusion();
     }
+}
+
+void World::set_simulation_regions(std::span<const RectI64> regions) {
+    constexpr std::int64_t core = 64;
+    constexpr std::int64_t edge = 128 * core;
+    if (regions.empty() || regions.size() > kMaxSimulationRegions)
+        throw std::invalid_argument("simulation interest requires 1..16 rectangles");
+    if (!wave_ || config_.bulk_pressure_pockets || config_.backend != SimulationBackend::PhasedInPlace ||
+        config_.chunk_size != 128 || config_.scheduling_core_size != core ||
+        core % config_.activity_block_size != 0 || settled_discovery_)
+        throw std::invalid_argument("simulation interest requires phased WaveFlow, 128 chunks, 64 cores and aligned blocks without discovery");
+    CoreMask next;
+    std::int64_t x0 = edge, y0 = edge, x1 = 0, y1 = 0;
+    for (const auto& r : regions) {
+        if (r.x < 0 || r.y < 0 || r.width <= 0 || r.height <= 0 ||
+            r.x > edge - r.width || r.y > edge - r.height ||
+            r.x % core || r.y % core || r.width % core || r.height % core)
+            throw std::invalid_argument("simulation interest must be 64-cell aligned inside the 8192-square canvas envelope");
+        x0 = std::min(x0, r.x);
+        y0 = std::min(y0, r.y);
+        x1 = std::max(x1, r.x + r.width);
+        y1 = std::max(y1, r.y + r.height);
+        for (auto y = r.y / core; y < (r.y + r.height) / core; ++y) {
+            for (auto x = r.x / core; x < (r.x + r.width) / core; ++x) {
+                const auto i = static_cast<std::size_t>(y * 128 + x);
+                auto& word = next.words[i / 64];
+                const auto bit = std::uint64_t{1} << (i % 64);
+                next.count += (word & bit) == 0;
+                word |= bit;
+            }
+        }
+    }
+    // Validate, canonicalise and reserve before mutating the previous selection.
+    // A filled envelope has exactly the ordinary rectangular identity and cost.
+    const bool disjoint = next.count != static_cast<std::size_t>((x1 - x0) * (y1 - y0) / (core * core));
+    if (disjoint && !interest_masks_) interest_masks_ = std::make_unique<InterestMasks>();
+    set_simulation_region(RectI64{x0, y0, x1 - x0, y1 - y0});
+    if (disjoint) interest_masks_->selected = next;
+}
+
+bool World::has_simulation_regions(bool applied) const noexcept {
+    return interest_masks_ && (applied ? interest_masks_->applied : interest_masks_->selected).count != 0;
+}
+
+bool World::selected_core(SchedulingCoreCoord core) const noexcept {
+    return !selected_core_region_ || (core.x >= selected_core_region_->min_x && core.x <= selected_core_region_->max_x &&
+        core.y >= selected_core_region_->min_y && core.y <= selected_core_region_->max_y &&
+        (!has_simulation_regions() || interest_masks_->selected.contains(core.x, core.y)));
+}
+
+bool World::simulation_includes_cell(std::int64_t x, std::int64_t y, bool applied) const noexcept {
+    const auto core = scheduler_geometry_.core_for_cell(x, y);
+    if (!applied) return selected_core(core);
+    return !applied_core_region_ || (core.x >= applied_core_region_->min_x && core.x <= applied_core_region_->max_x &&
+        core.y >= applied_core_region_->min_y && core.y <= applied_core_region_->max_y &&
+        (!has_simulation_regions(true) || interest_masks_->applied.contains(core.x, core.y)));
+}
+
+std::size_t World::simulation_region_core_count(bool applied) const noexcept {
+    const auto& range = applied ? applied_core_region_ : selected_core_region_;
+    if (!range) return 0;
+    if (has_simulation_regions(applied)) return (applied ? interest_masks_->applied : interest_masks_->selected).count;
+    const auto width = static_cast<std::uint64_t>(range->max_x) - static_cast<std::uint64_t>(range->min_x) + 1;
+    const auto height = static_cast<std::uint64_t>(range->max_y) - static_cast<std::uint64_t>(range->min_y) + 1;
+    constexpr auto limit = std::numeric_limits<std::size_t>::max();
+    return !width || !height || width > limit / height ? limit : static_cast<std::size_t>(width * height);
+}
+
+World::CoreRange World::clip_activity_block(CoreRange block, bool applied) const noexcept {
+    // In mask mode an activity block is guaranteed to fit within one core.
+    if (has_simulation_regions(applied)) {
+        const auto& mask = applied ? interest_masks_->applied : interest_masks_->selected;
+        return mask.contains(block.min_x, block.min_y) ? block : CoreRange{0, 0, -1, -1};
+    }
+    return clip_core_range(block, applied ? applied_core_region_ : selected_core_region_);
 }
 
 void World::set_liquid_surface_adhesion_enabled(bool enabled) noexcept {
@@ -2957,6 +3100,7 @@ World::TransientCompositionReceipt World::compose_transient_obstacles(
     state.composing = true;
     try {
         clear_transient_obstacles();
+        state.compose_run = {};
         for (const auto& cell : immutable_gcr)
             if (!set_transient_obstacle(cell.x, cell.y, cell.body_id)) {
                 state.composing = false;
@@ -3002,6 +3146,7 @@ void World::clear_transient_obstacles() {
     auto& state = *transient_obstacles_;
     state.composition_live = false;
     const auto width = state.region.width;
+    TransientObstacleState::WakeRun run;
     if (width > 0) {
         for (const auto index : state.occupied_indices) {
             if (index >= state.body_ids.size()) continue;
@@ -3013,7 +3158,19 @@ void World::clear_transient_obstacles() {
             }
             const auto local_x = static_cast<std::int64_t>(index % static_cast<std::size_t>(width));
             const auto local_y = static_cast<std::int64_t>(index / static_cast<std::size_t>(width));
+            // IDs and per-column coverage were still cleared for every cell.
+            if (run.covers(state.region.x + local_x, state.region.y + local_y)) {
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+                invalidate_botanical_noops(state.region.x + local_x, state.region.y + local_y,
+                                           state.region.x + local_x, state.region.y + local_y);
+#endif
+                continue;
+            }
             const auto at = address(state.region.x + local_x, state.region.y + local_y);
+            // Pressure invalidations and discovery witnesses are per cell.
+            if (!pressure_ && !settled_discovery_)
+                run.remember(state.region.x + local_x, state.region.y + local_y,
+                             at.local_x, config_.activity_block_size, config_.chunk_size);
             invalidate_pressure_input(at.chunk, at.local_x, at.local_y, at.local_x, at.local_y, true);
             // A mask change has no material write to wake its own block.
             if (auto* masked = find_chunk(at.chunk); masked != nullptr) wake_wave_chunk(*masked);
@@ -3074,7 +3231,16 @@ bool World::set_transient_obstacle(std::int64_t x, std::int64_t y,
     if (slot != 0U) return false;
     slot = body_id;
     state.body_high_water = std::max(state.body_high_water, body_id);
+    if (state.composing && state.compose_run.covers(x, y)) {
+        state.occupied_indices.push_back(index);
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        invalidate_botanical_noops(x, y, x, y);
+#endif
+        return true;
+    }
     const auto at = address(x, y);
+    if (state.composing && !pressure_ && !settled_discovery_)
+        state.compose_run.remember(x, y, at.local_x, config_.activity_block_size, config_.chunk_size);
     invalidate_pressure_input(at.chunk, at.local_x, at.local_y, at.local_x, at.local_y, true);
     state.occupied_indices.push_back(index);
     if (auto* masked = find_chunk(at.chunk); masked != nullptr) wake_wave_chunk(*masked);
@@ -3448,6 +3614,52 @@ void World::set_temperature(std::int64_t x, std::int64_t y, std::int16_t value) 
     dirty_discovery_cell(x, y, soliding::ProducerReason::DirectMutation);
 }
 
+bool World::clear_finish(Chunk& chunk, const Address& target) noexcept {
+    auto& cell = chunk.cells[target.index];
+    if (cell.finish_value() == 0U) return false;
+    cell.set_finish(0U);
+    finish_revision_.bump();
+    mark_cell_dirty(chunk, target.local_x, target.local_y);
+    return true;
+}
+
+std::uint8_t World::stored_finish(std::int64_t x, std::int64_t y) const noexcept {
+    const auto target = address(x, y);
+    const auto* chunk = find_chunk(target.chunk);
+    return chunk == nullptr ? std::uint8_t{0} : chunk->cells[target.index].finish_value();
+}
+
+bool World::set_finish(std::int64_t x, std::int64_t y, std::uint8_t finish) {
+    require_healthy();
+    const auto target = address(x, y);
+    auto* chunk = find_chunk(target.chunk);
+    if (chunk == nullptr) return false;
+    if (finish == 0U) { (void)clear_finish(*chunk, target); return true; }
+    auto& cell = chunk->cells[target.index];
+    if (!material_finish::fits(cell.material_value(), finish)) return false;
+    if (cell.finish_value() == finish) return true;
+    cell.set_finish(finish);
+    chunk->may_have_finish = true;
+    finish_revision_.bump();
+    mark_cell_dirty(*chunk, target.local_x, target.local_y);
+    return true;
+}
+
+void World::copy_finishes(RectI64 region, std::span<std::uint8_t> out) const {
+    const auto layout = validate_copy_layout(region, 1U, static_cast<std::size_t>(region.width), out.size());
+    (void)layout;
+    std::fill(out.begin(), out.end(), std::uint8_t{0});
+    for (const auto& [coord, chunk] : chunks_) {
+        if (!chunk->may_have_finish) continue;
+        const auto cx = coord.x * config_.chunk_size, cy = coord.y * config_.chunk_size;
+        const auto x0 = std::max(cx, region.x), x1 = std::min(cx + config_.chunk_size, region.x + region.width);
+        const auto y0 = std::max(cy, region.y), y1 = std::min(cy + config_.chunk_size, region.y + region.height);
+        for (auto y = y0; y < y1; ++y) for (auto x = x0; x < x1; ++x)
+            out[static_cast<std::size_t>((y - region.y) * region.width + (x - region.x))] =
+                chunk->cells[static_cast<std::size_t>((y - cy) * config_.chunk_size + (x - cx))].finish_value();
+    }
+}
+
 void World::paint_disc(std::int64_t centre_x, std::int64_t centre_y, std::int32_t radius, Material material) {
     require_healthy();
     if (radius < 0) {
@@ -3696,6 +3908,7 @@ void World::clear() {
     tick_index_ = 0;
     completed_tick_index_ = 0;
     applied_core_region_.reset();
+    if (interest_masks_) interest_masks_->applied.count = 0;
     update_epoch_ = 0;
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     botanical_cache_ever_populated_ = false;
@@ -4308,6 +4521,7 @@ bool World::update_rule_kernel(RuleKernel kernel, Material source_material,
 #include "material_renaissance002_artistic.inc"
 #include "material_renaissance002_living.inc"
 #include "world_megaflora.inc"
+#include "world_expansion_kernels.inc"
 #include "world_base_kernels.inc"
     }
     return false;
@@ -4324,7 +4538,7 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
     bool pair_pending = false;
     bool melt_pending = false;
     bool freeze_pending = false;
-    bool molten_heat = false;
+    std::uint8_t heat = 0;
     bool acid_pending = false;
     for (const auto offset : kMooreNeighbours) {
         // The visible neighbour is the contact authority, including body masks.
@@ -4332,13 +4546,18 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
         if (has_pair_reactions && !pair_pending) {
             // A failed probability roll must retain its next opportunity too.
             pair_pending = may_pair_react(material, target) &&
+                           (target == Material::Water ||
+                            !kWaterReactiveSolid[static_cast<std::uint8_t>(material)]) &&
                            MaterialRules::pair_reaction(material, target, 0U).has_value();
         }
         if (is_molten_glass) {
             // Match the existing MoltenGlass law exactly: Spark and stored
             // temperature are not heat sources for this countdown.
-            molten_heat = molten_heat || target == Material::Fire ||
-                          target == Material::Lava || target == Material::MoltenGlass;
+            if (target == Material::Fire || target == Material::Lava)
+                heat = kMeltHeatReach;
+            else if (target == Material::MoltenGlass)
+                heat = std::max<std::uint8_t>(heat, static_cast<std::uint8_t>(
+                    std::max<int>(state_b(x + offset.x, y + offset.y), 1) - 1));
         }
         if (is_acid && !acid_pending) {
             // A trapped source can miss several deterministic samples before
@@ -4376,7 +4595,7 @@ void World::schedule_pending_reaction_wake(Material material, std::int64_t x,
     // not yet reset to 180, has a pending semantic change. Retain only its
     // existing four-tick lane using the coalesced block deadline. Hot-180 fixed
     // points still rest; ordinary edits/unmasking/re-entry already wake them.
-    if (is_molten_glass && (!molten_heat || state_a(x, y) != 180U)) {
+    if (is_molten_glass && (heat == 0U || heat != state_b(x, y) || state_a(x, y) != 180U)) {
         schedule_next_lane(4U, 192U);
     }
 }
@@ -4497,7 +4716,17 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     // A retained authoritative cell under a transient body mask is reconciled by
     // the bounded body/cell overlap path. It must not execute a cellular kernel
     // using the body occupancy proxy as source or contact authority.
-    if (obstacle_at(x, y) != 0U) return false;
+    if (obstacle_at(x, y) != 0U) {
+        // One exception, which only ever removes: a slat whose shutter has let go of it must not
+        // stay behind, unseen and solid, for as long as something leans on it.
+        if (material == Material::ShutterSlat) {
+            const auto above = stored_material(x, y - 1);
+            if (above != material && !(above == Material::ShutterCell && stored_state_b(x, y - 1) == 1U))
+                return write_cell(x, y, Material::Empty, 0U, 0U, effects, false, false,
+                    {QuantityKind::KernelConversion, quantity_kernel_rule(kMaterialKernels[static_cast<std::uint8_t>(material)])});
+        }
+        return false;
+    }
     const auto kernel = kMaterialKernels[static_cast<std::uint8_t>(material)];
     const KernelReadCursor cursor{*this, source_chunk, source_address, x, y};
     if (behaviour_profile_count_ != 0U) {
@@ -4669,7 +4898,10 @@ void World::begin_tick(TickStats& stats) {
 
     active_chunk_scratch_.clear();
     const auto previous_core_region = applied_core_region_;
-    const bool coverage_transition = selected_core_region_ != previous_core_region;
+    const bool mask_transition = interest_masks_ &&
+        (interest_masks_->selected.count != interest_masks_->applied.count ||
+         (has_simulation_regions() && interest_masks_->selected.words != interest_masks_->applied.words));
+    const bool coverage_transition = selected_core_region_ != applied_core_region_ || mask_transition;
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     if (coverage_transition) {
         botanical_cache_ever_populated_ = false;
@@ -4730,7 +4962,7 @@ void World::begin_tick(TickStats& stats) {
             auto& block = chunk->activity_blocks[index];
             block.changed_this_tick = false;
             if (block.next_interaction_tick != 0 && block.next_interaction_tick <= tick_index_) {
-                const auto included = clip_core_range(block_core_range(coord,index), selected_core_region_);
+                const auto included = clip_activity_block(block_core_range(coord,index));
                 if (config_.backend == SimulationBackend::SerialInPlace ||
                     (included.min_x <= included.max_x && included.min_y <= included.max_y)) {
                     if (!block.active) record_physics(PhysicsEvent::BlockWake, Material::Empty, Material::Empty, 0, 0, nullptr);
@@ -4753,8 +4985,10 @@ void World::begin_tick(TickStats& stats) {
                 earliest = block.next_interaction_tick;
             if (!transition) continue;
             const auto bounds = block_core_range(coord, index);
-            const auto included = clip_core_range(bounds, selected_core_region_);
-            const auto previous = clip_core_range(included, previous_core_region);
+            const auto included = clip_activity_block(bounds);
+            const auto previous = has_simulation_regions(true)
+                ? clip_activity_block(included, true)
+                : clip_core_range(included, previous_core_region);
             if (included.min_x <= included.max_x && included.min_y <= included.max_y &&
                 included != previous) {
                 wake_wave_chunk(*chunk);
@@ -4771,6 +5005,8 @@ void World::begin_tick(TickStats& stats) {
         }
         chunk->earliest_interaction_tick = earliest;
     }
+
+    if (mask_transition) interest_masks_->applied = interest_masks_->selected;
 
     // Gameplay events are committed only at a tick boundary. Applying them
     // after resetting change flags makes their edits visible to activity,
@@ -4934,7 +5170,7 @@ void World::finish_tick(TickStats& stats) {
             // geometry, retain a straddling block until all its cores are eligible.
             const auto bounds = block_core_range(coord, index);
             const bool age = config_.backend == SimulationBackend::SerialInPlace ||
-                             clip_core_range(bounds, selected_core_region_) == bounds;
+                             clip_activity_block(bounds) == bounds;
             if (block.changed_this_tick) {
                 block.quiet_ticks = 0;
             } else if (age && ++block.quiet_ticks >= config_.sleep_after_quiet_ticks) {
@@ -5047,10 +5283,8 @@ void World::gather_active_cores() {
 
                 for (auto core_y = minimum_core.y; core_y <= maximum_core.y; ++core_y) {
                     for (auto core_x = minimum_core.x; core_x <= maximum_core.x; ++core_x) {
-                        if (selected_core_region_ &&
-                            (core_x < selected_core_region_->min_x || core_x > selected_core_region_->max_x ||
-                             core_y < selected_core_region_->min_y || core_y > selected_core_region_->max_y)) continue;
                         const SchedulingCoreCoord core{core_x, core_y};
+                        if (!selected_core(core)) continue;
                         if (std::find(active_core_scratch_.begin() +
                                           static_cast<std::ptrdiff_t>(chunk_first_core),
                                       active_core_scratch_.end(), core) != active_core_scratch_.end())
@@ -5693,6 +5927,8 @@ std::size_t World::current_resident_storage_bytes() const noexcept {
     // stored value and two pointers per node, plus the actual bucket array;
     // report this as an estimate, never as measured process RSS.
     std::size_t result = sizeof(*this) + chunks_.bucket_count() * sizeof(void*);
+    if (interest_masks_) result += sizeof(*interest_masks_);
+
     result += chunks_.size() * (sizeof(decltype(chunks_)::value_type) + 2 * sizeof(void*));
     result += resident_order_.capacity() * sizeof(decltype(resident_order_)::value_type);
     result += chunk_directory_.capacity() * sizeof(Chunk*);
@@ -5795,6 +6031,13 @@ std::uint64_t World::state_hash() const noexcept {
             hash_integer(hash, region->min_y);
             hash_integer(hash, region->max_x);
             hash_integer(hash, region->max_y);
+        }
+    }
+    if (has_simulation_regions() || has_simulation_regions(true)) {
+        hash_integer(hash, std::uint32_t{0x49554e31U}); // IUN1, canonical coverage
+        for (const auto* mask : {&interest_masks_->selected, &interest_masks_->applied}) {
+            hash_integer(hash, static_cast<std::uint32_t>(mask->count));
+            if (mask->count) for (const auto word : mask->words) hash_integer(hash, word);
         }
     }
     hash_integer(hash, config_.chunk_size);

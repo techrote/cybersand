@@ -16,6 +16,7 @@
 
 #include "cybersand/behaviours.hpp"
 #include "cybersand/material.hpp"
+#include "cybersand/material_finish.hpp"
 #include "cybersand/native_work_profile.hpp"
 #include "cybersand/physics_diagnostics.hpp"
 #include "cybersand/interaction_policy.hpp"
@@ -35,6 +36,7 @@
 #include "cybersand/material_audition.hpp"
 
 #include <array>
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
@@ -361,6 +363,15 @@ public:
     [[nodiscard]] SimulationBackend backend() const noexcept;
     [[nodiscard]] Material get(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] Material stored_material(std::int64_t x, std::int64_t y) const noexcept;
+    // Authored looks (material_finish.hpp). Presentation only and never part of a hash.
+    // set_finish refuses a look that does not belong to the stored material. The revision
+    // moves when a look is set or lost, so a presenter copies only when it has changed.
+    [[nodiscard]] std::uint8_t stored_finish(std::int64_t x, std::int64_t y) const noexcept;
+    bool set_finish(std::int64_t x, std::int64_t y, std::uint8_t finish);
+    void copy_finishes(RectI64 region, std::span<std::uint8_t> out) const;
+    [[nodiscard]] std::uint64_t finish_revision() const noexcept {
+        return finish_revision_.value.load(std::memory_order_relaxed);
+    }
     struct StoredPayload {
         Material material{};
         std::uint16_t state_a{};
@@ -451,6 +462,16 @@ public:
     [[nodiscard]] ChunkInstallOutcome install_generated_chunk(
         ChunkCoord coord, std::span<const Material> row_major_materials);
     void set_simulation_region(std::optional<RectI64> region);
+    // Experimental WaveFlow Workbench contract. Supply a nonempty list of
+    // aligned source rectangles. The legacy rectangle/range views return
+    // envelopes only. Query actual requested/applied core membership below.
+    static constexpr std::size_t kMaxSimulationRegions = 16;
+    void set_simulation_regions(std::span<const RectI64> regions);
+    [[nodiscard]] bool has_simulation_regions(bool applied = false) const noexcept;
+    [[nodiscard]] bool simulation_includes_cell(std::int64_t x, std::int64_t y,
+                                                bool applied = false) const noexcept;
+    // 0 denotes Whole (unbounded). This is coverage, not work performed.
+    [[nodiscard]] std::size_t simulation_region_core_count(bool applied = false) const noexcept;
     [[nodiscard]] std::optional<RectI64> simulation_region() const noexcept;
     [[nodiscard]] std::optional<SimulationCoreRange> selected_simulation_cores() const noexcept {
         return selected_core_region_;
@@ -981,6 +1002,21 @@ private:
     using CoreRange = SimulationCoreRange;
     [[nodiscard]] CoreRange block_core_range(ChunkCoord coord, std::size_t index) const noexcept;
     [[nodiscard]] static CoreRange clip_core_range(CoreRange block, std::optional<CoreRange> region) noexcept;
+    // Two 128x128-core maps allocated together on first disjoint request.
+    // Empty maps delegate to the legacy bounded/unbounded range fast path.
+    struct CoreMask {
+        std::array<std::uint64_t, 256> words{};
+        std::size_t count = 0;
+        [[nodiscard]] bool contains(std::int64_t x, std::int64_t y) const noexcept {
+            if (x < 0 || y < 0 || x >= 128 || y >= 128) return false;
+            const auto i = static_cast<std::size_t>(y * 128 + x);
+            return (words[i / 64] & (std::uint64_t{1} << (i % 64))) != 0;
+        }
+    };
+    struct InterestMasks { CoreMask selected, applied; };
+    std::unique_ptr<InterestMasks> interest_masks_;
+    [[nodiscard]] bool selected_core(SchedulingCoreCoord core) const noexcept;
+    [[nodiscard]] CoreRange clip_activity_block(CoreRange block, bool applied = false) const noexcept;
     std::optional<RectI64> simulation_region_;
     // Requested coverage is latched immediately; applied coverage changes only
     // at tick entry. Null means unbounded. Comparison uses whole selected cores.
@@ -1009,6 +1045,15 @@ private:
     std::uint64_t tick_chunk_allocations_ = 0;
     std::uint64_t tick_temperature_field_allocations_ = 0;
     std::uint64_t hard_surface_revision_ = 0;
+    // Workers may drop a look when they convert its cell; only the count is shared.
+    struct FinishRevision {
+        std::atomic<std::uint64_t> value{0};
+        FinishRevision() = default;
+        FinishRevision(FinishRevision&& other) noexcept : value(other.value.load()) {}
+        FinishRevision& operator=(FinishRevision&& other) noexcept { value.store(other.value.load()); return *this; }
+        void bump() noexcept { value.fetch_add(1U, std::memory_order_relaxed); }
+    } finish_revision_;
+    bool clear_finish(Chunk& chunk, const Address& target) noexcept;
     // True for construction/destructive reset and as a conservative recovery
     // when storage geometry cannot be represented by aligned 64x64 tile bits.
     bool hard_surface_full_refresh_required_ = true;

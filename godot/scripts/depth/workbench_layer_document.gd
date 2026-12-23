@@ -4,6 +4,7 @@ extends RefCounted
 ## three decorative layouts use existing native material IDs and rectangle
 ## semantics. This is never a four-World continuation or an implicit Flatten.
 const Setup = preload("res://scripts/workbench_setup.gd")
+const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
 const GeneratedMaps = preload("res://scripts/workbench_generated_map.gd")
 const MaterialBaseline = preload("res://scripts/workbench_material_baseline.gd")
 const Atmosphere = preload("res://scripts/depth/strata_atmosphere_profiles.gd")
@@ -94,9 +95,15 @@ static func validate(document: Variant) -> String:
 		return "Unsupported Strata scene fields, version or state domain."
 	if not document.extent is Array or document.extent.size() != 2:
 		return "Strata requires one explicit rectangular canvas extent."
-	for side: Variant in document.extent:
-		if not Setup._integer(side, 512, 2048) or int(side) % 64 != 0:
-			return "Strata canvas sides must be 512–2048 cells in multiples of 64."
+	# Check both JSON values before any narrowing conversion to Vector2i.
+	var wide := Setup._integer(document.extent[0], Panorama.EXTENT.x, Panorama.EXTENT.x) \
+		and Setup._integer(document.extent[1], Panorama.EXTENT.y, Panorama.EXTENT.y)
+	if wide:
+		if not Panorama.enabled(): return "8192 × 512 Strata requires the experimental Windows Panorama launcher."
+	else:
+		for side: Variant in document.extent:
+			if not Setup._integer(side, 512, 2048) or int(side) % 64 != 0:
+				return "Strata canvas sides must be 512–2048 cells in multiples of 64."
 	var extent := extent_of(document)
 	if int(document.version) >= VERSION:
 		var extension_error: String = Atmosphere.validate(document.atmosphere, extent)
@@ -125,7 +132,8 @@ static func validate(document: Variant) -> String:
 		if not row.bounds is Array or row.bounds.size() != 4:
 			return "Strata plane bounds must describe the complete local canvas."
 		for i: int in 4:
-			if not Setup._integer(row.bounds[i], 0, 2048): return "Invalid Strata plane bounds."
+			if not Setup._integer(row.bounds[i], 0, extent.x if wide and i == 2 else 2048):
+				return "Invalid Strata plane bounds."
 		if int(row.bounds[0]) != 0 or int(row.bounds[1]) != 0 \
 				or int(row.bounds[2]) != extent.x or int(row.bounds[3]) != extent.y:
 			return "Strata plane bounds differ from the declared scene extent."
@@ -316,7 +324,7 @@ static func read_path(path: String) -> Dictionary:
 	if int(manifest.scene.version) != int(manifest.version): return _refuse("Strata envelope and scene versions disagree.")
 	error = Setup.validate(manifest.starting_setup)
 	if not error.is_empty(): return _refuse(error)
-	var setup: Dictionary = MaterialBaseline._canonical_setup(manifest.starting_setup)
+	var setup: Dictionary = Setup.canonical_start(manifest.starting_setup)
 	var extent := Setup.extent_of(setup)
 	if extent != extent_of(manifest.scene): return _refuse("Saved play and Strata extents differ.")
 	var source: Variant = manifest.play_source

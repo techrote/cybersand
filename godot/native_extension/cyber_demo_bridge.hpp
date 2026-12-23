@@ -131,6 +131,7 @@ class CyberDemoBridge final : public RefCounted {
         candidate->set_simulation_region(adapter.world_->simulation_region());
         // All fallible allocation and validation precede these no-throw swaps.
         adapter.retire_shard_for_world_replacement();
+        adapter.retire_tracked_terrain();
         adapter.terramechanics_.reset(); // Retire the borrowed World before swapping authority.
         adapter.world_.swap(candidate);
         if (legacy_demo) {
@@ -515,6 +516,8 @@ public:
     }
 
     static void require_native_only_capture(const CyberNativeCellWorld& adapter) {
+        if (adapter.tracked_cargo_loaded())
+            throw std::invalid_argument("Deposit tracked equipment cargo before capturing native cells");
         // These formats contain only native cells. The structural Registry,
         // held transfers and actual physical bodies are separate authoritative
         // material, including when M5 itself is disabled. UI refusal must also
@@ -1169,7 +1172,8 @@ public:
             auto execution = adapter->world_->config();
             auto candidate = cybersand::World::restore_physical_state(
                 execution, {bytes.ptr(), static_cast<std::size_t>(bytes.size())},
-                adapter->mechanical_terrain_ != nullptr && adapter->workbench_ != nullptr);
+                adapter->mechanical_terrain_ != nullptr && adapter->workbench_ != nullptr &&
+                !adapter->workbench_->tracked_terrain);
             const auto region = candidate->simulation_region();
             const auto adhesion = candidate->liquid_surface_adhesion_enabled();
             install(*adapter.ptr(), std::move(candidate));

@@ -89,7 +89,7 @@ struct Bud {
 };
 struct Plan { std::array<Bud,4> buds{}; std::uint8_t count{}; bool aquatic{}; };
 [[nodiscard]] constexpr unsigned soil_credit(Material m) noexcept {
- return m==Material::PackedEarth?64U:m==Material::Ash?16U:m==Material::NanoWaste?8U:0U;
+ return m==Material::PackedEarth?64U:m==Material::RichLoam?96U:m==Material::Ash?16U:m==Material::NanoWaste?8U:0U;
 }
 [[nodiscard]] constexpr bool wet(Material m) noexcept { return m==Material::Water||m==Material::Brine; }
 inline constexpr unsigned kContactHot=1U,kContactChemical=2U,kContactWet=4U,

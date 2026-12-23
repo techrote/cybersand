@@ -40,7 +40,7 @@ bool permitted(Payload payload, Role role) noexcept {
     switch (role) {
     case Role::Empty: return payload.material == Material::Empty;
     case Role::Structural: return structural_material_supported(payload.material);
-    case Role::Product: return payload.material == Material::Fire || payload.material == Material::Smoke;
+    case Role::Product: return material_mechanical::shard_product(payload.material);
     case Role::Cargo: return payload.material == Material::Sand;
     }
     return false;

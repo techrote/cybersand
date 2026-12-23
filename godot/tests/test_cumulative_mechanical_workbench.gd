@@ -143,7 +143,7 @@ func run() -> void:
 	var displayed := PackedInt32Array()
 	for index: int in bench._material.item_count:
 		if not bench._material.is_item_separator(index): displayed.append(bench._material.get_item_id(index))
-	check(palette.size() == 197 and displayed == palette,"cumulative 197-entry native palette remains exact")
+	check(palette.size() == 234 and displayed == palette,"cumulative 234-entry native palette remains exact")
 	host.open_workbench_mechanics()
 	controller = host.workbench_mechanics
 	check(controller != null,"ordinary Workbench exposes mechanics control")

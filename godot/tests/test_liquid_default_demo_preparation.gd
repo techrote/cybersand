@@ -7,15 +7,19 @@ const Profiles = preload("res://scripts/transport_profiles.gd")
 const FIXTURE: String = "res://tests/fixtures/lcb/default-desktop-demo-legacy.json"
 const WATER_IN_FIXTURE: String = "res://tests/fixtures/lcb/default-desktop-demo-water-in-capability.json"
 const CUMULATIVE_FIXTURE: String = "res://tests/fixtures/lcb/default-desktop-demo-material-renaissance.json"
+const EXPANSION_FIXTURE: String = "res://tests/fixtures/lcb/default-desktop-demo-material-expansion.json"
 const LEGACY_FIXTURE_SHA256: String = "c557604e68790f289633b6b8a0d496ed5d5a084f451f2ca1143528da595dcb4d"
 const WATER_IN_FIXTURE_SHA256: String = "414daaabb8a193d325e4ab19533fabf29dd28fd2c76643e33b05ec622f7ab4c7"
 const CUMULATIVE_FIXTURE_SHA256: String = "d59877e5a021301647eeb7ddac014e45fc3134f28b24f2626450935b26ab2ecb"
+const EXPANSION_FIXTURE_SHA256: String = "6bb5bedcb81927ce124f0142382e7f02a6fdcebfdaeafb11af820fe1cd59a273"
 const LEGACY_NAMESPACE: Dictionary = {"policy_hash":"6e005e61219c01421e3fb404b1df4773120885d02f94eab1558efa6cc5c2ec10",
 	"capability_matrix_digest":"55141a323670eac6c50971463cd5b0ba2d4e13b036739d9f69b25aac3c4d54c1","physical_state_hash_version":2}
 const WATER_IN_NAMESPACE: Dictionary = {"policy_hash":"4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a",
 	"capability_matrix_digest":"33c608f875e3d8b5730f1d3b81a54dbeff9579b433e061535610a8bfa276e237","physical_state_hash_version":2}
 const CUMULATIVE_NAMESPACE: Dictionary = {"policy_hash":"a278664c10302a61f6b564344ef36e085a8ccdc77e4907e40629d9af4e9cccb8",
 	"capability_matrix_digest":"c957ecf90e193e0ca861a52290630c7bcbdebf74f0bbe7d240f00ac8d3a02f92","physical_state_hash_version":2}
+const EXPANSION_NAMESPACE: Dictionary = {"policy_hash":"264d37cbc2b58017b920c2e35d3175c99ef122cf4249e9f24864443ee241e1e6",
+	"capability_matrix_digest":"8954ae3b85006c07509ba7caa6f264bb62449e5c0865f920da17d2e2265f1d43","physical_state_hash_version":2}
 var assertions: int = 0
 var failures: int = 0
 var sections: Dictionary = {}
@@ -80,7 +84,7 @@ func check_continuation(world: Variant, row: Dictionary, index: int) -> void:
 	var policy: Dictionary = world.get_liquid_solver_policy()
 	var envelope: PackedInt32Array = policy.envelope
 	if not expect(policy_words == 70 and policy_words == envelope.size() and policy_end <= bytes.size() - 32
-		and policy.policy_hash == CUMULATIVE_NAMESPACE.policy_hash,"exact cumulative policy extent and identity"): return
+		and policy.policy_hash == (EXPANSION_NAMESPACE if row.has("prior_continuation_sha256") else CUMULATIVE_NAMESPACE).policy_hash,"exact cumulative policy extent and identity"): return
 	var policy_equal: bool = true
 	for word: int in range(policy_words):
 		policy_equal = policy_equal and bytes.decode_u32(policy_offset + 4 + word * 4) == (int(envelope[word]) & 0xffffffff)
@@ -94,8 +98,24 @@ func check_continuation(world: Variant, row: Dictionary, index: int) -> void:
 	expect(policy_offset + bytes.size() - 32 - policy_end == int(row.physical_continuation_bytes[index])
 		and h.finish().hex_encode() == str(row.physical_continuation_sha256[index]),
 		"every original cell, activity, epoch, traversal, transport and accounting byte continues identically")
+	if not row.has("prior_continuation_sha256"): return
+	# The only added state is one empty ledger row. Without it the 198-material bytes return.
+	var added: int = policy_end + int(row.appended_zero_row_offset[index])
+	expect(bytes.slice(added,added + 16).count(0) == 16,"the appended ledger row starts empty")
+	h.start(HashingContext.HASH_SHA256)
+	h.update(bytes.slice(0,policy_offset))
+	h.update(bytes.slice(policy_end,added))
+	h.update(bytes.slice(added + 16,bytes.size() - 32))
+	expect(h.finish().hex_encode() == str(row.prior_continuation_sha256[index]),"every prior material byte continues identically")
 func control_fixture(legacy: Dictionary, identity: Dictionary) -> Dictionary:
 	if namespace_matches(identity,LEGACY_NAMESPACE): return legacy
+	if namespace_matches(identity,EXPANSION_NAMESPACE):
+		if sha(FileAccess.get_file_as_bytes(EXPANSION_FIXTURE)) != EXPANSION_FIXTURE_SHA256 \
+			or sha(FileAccess.get_file_as_bytes(CUMULATIVE_FIXTURE)) != CUMULATIVE_FIXTURE_SHA256: return {}
+		var expansion: Variant = JSON.parse_string(FileAccess.get_file_as_string(EXPANSION_FIXTURE))
+		if not expansion is Dictionary or not namespace_matches(expansion.get("namespace",{}),EXPANSION_NAMESPACE) \
+			or expansion.get("material_renaissance_fixture_sha256","") != CUMULATIVE_FIXTURE_SHA256: return {}
+		return expansion
 	if namespace_matches(identity,CUMULATIVE_NAMESPACE):
 		if sha(FileAccess.get_file_as_bytes(CUMULATIVE_FIXTURE)) != CUMULATIVE_FIXTURE_SHA256: return {}
 		var cumulative: Variant = JSON.parse_string(FileAccess.get_file_as_string(CUMULATIVE_FIXTURE))
@@ -131,9 +151,10 @@ func run() -> void:
 	for changed: Dictionary in [{"policy_hash":"0".repeat(64)},{"physical_state_hash_version":999},{"unregistered":true}]:
 		unknown=identity.duplicate();unknown.merge(changed,true)
 		expect(control_fixture(parsed,unknown).is_empty(),"unknown policy/hash/schema identity refuses")
-	if namespace_matches(identity,CUMULATIVE_NAMESPACE):
-		expect(applied.catalogue_digest == "ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257d",
-			"cumulative namespace binds authenticated Material Renaissance catalogue")
+	var expanded: bool = namespace_matches(identity,EXPANSION_NAMESPACE)
+	if expanded or namespace_matches(identity,CUMULATIVE_NAMESPACE):
+		expect(applied.catalogue_digest == ("008bbca36b6a1276b3835f2ce86786931c811ccd8f227cabe7c130960e2f335d" if expanded
+			else "ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257d"),"namespace binds its authenticated catalogue")
 		var ids: Array[int] = [3,8,12,16,20,21,24,30,32,33,36,135,142,144,149,161]
 		expect(applied.assignments.size() == ids.size(),"cumulative defaults retain original eleven plus exactly five admitted liquids")
 		for index: int in range(mini(ids.size(),applied.assignments.size())):

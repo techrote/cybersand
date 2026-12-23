@@ -5,7 +5,7 @@ const CacheScript = preload("res://scripts/palette_presentation_cache.gd")
 const CertificateScript = preload("res://scripts/palette_material_domain_certificate.gd")
 const Selector = preload("res://scripts/palette_shader_selector.gd")
 const Domain = preload("res://scripts/palette_material_domain_variant.gd")
-const PROGRAM_SHA256 := "95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a"
+const PROGRAM_SHA256 := "ac144b9333e82a5bc90f3f5e9f94d1870c7564db5cc66768b4b9ff9fa1b814c3"
 const MAX_LOGICAL := Vector2i(1024, 512)
 const HALO := 8
 # These inputs only select final raster coordinates, or are unused after the

@@ -23,13 +23,20 @@ case RuleKernel::LivingPlant: {
                                  hot ? 24U : 0U, 0U, effects);
     }
     if (budget == 0U) return false;
-    if (!contact_chemistry_due) {
+    // Vine, kelp, creeper and climber wait: a blocked or dry tip sleeps with its
+    // energy until a neighbour changes. Coral sets hard when it cannot grow, and
+    // unfed mycelium starves slowly.
+    const bool patient = material != Material::LumenCoral &&
+                         material != Material::Mycelium;
+    const bool held = find_neighbour([](Material candidate, auto, auto) {
+        return candidate == Material::InhibitorCell;
+    }).has_value();
+    if (patient && held) return false;
+    if (!patient && !contact_chemistry_due) {
         keep_cell_active(x, y, effects);
         return false;
     }
-    if (find_neighbour([](Material candidate, auto, auto) {
-            return candidate == Material::InhibitorCell;
-        })) {
+    if (held) {
         // Inhibition consumes the attempted growth budget rather than creating
         // an immortal busy cell; removing inhibition cannot mint new energy.
         return write_kernel_cell(x, y, material, static_cast<std::uint8_t>(budget - 1U), morphology, effects);
@@ -71,7 +78,9 @@ case RuleKernel::LivingPlant: {
         return state == MaterialState::Solid || state == MaterialState::Powder;
     };
     // Only these three bounded candidates are attempted; no global path search.
+    // The creeper alone has a fourth: one step down the edge it is standing on.
     std::array<std::pair<int, int>, 3> candidates{{{0, -1}, {heading, -1}, {-heading, -1}}};
+    const bool creeping = material == Material::ShoreCreeper && !(phase % 8U == 6U && budget > 2U);
     bool resource_ready = true;
     bool lateral_accent = false;
     bool fruit_body = false;
@@ -119,7 +128,7 @@ case RuleKernel::LivingPlant: {
         case Material::Mycelium:
             resource_ready = find_neighbour([&](Material candidate, auto, auto) {
                 return is_timber(candidate) || candidate == Material::Sand ||
-                       candidate == Material::PackedEarth || candidate == Material::NanoWaste ||
+                       candidate == Material::PackedEarth || candidate == Material::RichLoam || candidate == Material::NanoWaste ||
                        candidate == Material::Ash || candidate == Material::Mycelium;
             }).has_value();
             fruit_body = phase % 7U == 5U && budget >= 10U;
@@ -132,10 +141,15 @@ case RuleKernel::LivingPlant: {
             return false;
     }
 
-    if (resource_ready) for (const auto& [dx, dy] : candidates) {
+    if (resource_ready) for (std::size_t option = 0; option < (creeping ? 4U : 3U); ++option) {
+        // Down comes after ahead and up, but before turning back.
+        const bool down = creeping && option == 2U;
+        const auto [dx, dy] = down ? std::pair{heading, 1} : candidates[std::min<std::size_t>(option, 2U)];
         const auto target_x = x + dx, target_y = y + dy;
         if (cursor.visible(target_x, target_y) != Material::Empty) continue;
-        if (material == Material::ShoreCreeper && !lateral_accent) {
+        if (down) {
+            if (cursor.visible(target_x, y) != Material::Empty || !is_support(cursor.visible(x, y + 1))) continue;
+        } else if (creeping) {
             if (!is_support(cursor.visible(target_x, y + 1))) continue;
             // A liquid obstacle is not a stair. Reverse along the substrate
             // instead of leaving the shoreline for an unsupported upper tip.
@@ -150,6 +164,10 @@ case RuleKernel::LivingPlant: {
         const auto parent_budget = static_cast<std::uint8_t>(remaining - child_budget);
         // Child admission precedes debit. All target writes use mask-visible
         // Empty authority; no liquid is overwritten or converted by growth.
+        if (patient && !contact_chemistry_due) {
+            keep_cell_active(x, y, effects);
+            return false;
+        }
         if (!write_kernel_cell(target_x, target_y,
                 material, child_budget,
                 fruit_body ? stamp(heading, 0U, true)
@@ -158,6 +176,12 @@ case RuleKernel::LivingPlant: {
         (void)write_kernel_cell(x, y, material, parent_budget,
                                stamp(branch ? -heading : heading, next_phase), effects);
         return true;
+    }
+    if (patient) return false;
+    if (material == Material::Mycelium && !resource_ready &&
+        (deterministic_random(x, y, 814U) & 7U) != 0U) {
+        keep_cell_active(x, y, effects);
+        return false;
     }
     // Blocked/dry growth also terminates. This monotone budget prevents hidden
     // work after a specimen has exhausted its local opportunities.
@@ -178,6 +202,7 @@ case RuleKernel::LivingSpore: {
     }
     const auto support = cursor.visible(x, y + 1);
     const bool fertile = support == Material::Sand || support == Material::PackedEarth ||
+                         support == Material::RichLoam ||
                          support == Material::Ash || support == Material::NanoFeed ||
                          support == Material::Mycelium || is_timber(support);
     if (fertile && contact_chemistry_due) {
@@ -242,7 +267,17 @@ case RuleKernel::LivingCritter: {
         if (cooldown != 0U) --cooldown;
         behavior = static_cast<std::uint8_t>((behavior & 3U) | (cooldown << 2U));
         if (carrying && cooldown == 0U && life > 8U) {
-            for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
+            bool given = false;
+            for (std::size_t step = 0; step < kMooreNeighbours.size() && !given; ++step) {
+                // Pollination first: a flower that has run out of energy blooms on.
+                const auto [tx, ty] = neighbour(start + step);
+                if (cursor.visible(tx, ty) != Material::BloomClimber || state_a(tx, ty) != 0U) continue;
+                if (!write_kernel_cell(tx, ty, Material::BloomClimber, 40U, state_b(tx, ty), effects)) continue;
+                life = static_cast<std::uint8_t>(life - 8U);
+                behavior = static_cast<std::uint8_t>((behavior & 1U) | (8U << 2U));
+                given = true;
+            }
+            for (std::size_t step = 0; step < kMooreNeighbours.size() && !given; ++step) {
                 const auto [tx, ty] = neighbour(start + step);
                 if (cursor.visible(tx, ty) != Material::Empty) continue;
                 if (write_kernel_cell(tx, ty, Material::LivingSpore, 8U, 3U, effects)) {

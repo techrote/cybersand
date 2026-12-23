@@ -24,7 +24,7 @@ def stage_palette_project(output, cache_probe=False, emission_probe=False, sampl
     staged = output / "standalone-project"
     staged.mkdir()
     source_files = (
-        "scripts/material_appearance_lut.gd", "scripts/palette_shader_selector.gd",
+        "scripts/material_appearance_lut.gd", "scripts/material_finish.gd", "scripts/palette_shader_selector.gd",
         "scripts/palette_material_domain_variant.gd",
         "scripts/palette_compact_program.gd",
         "shaders/material_palette.gdshader",
@@ -37,7 +37,7 @@ def stage_palette_project(output, cache_probe=False, emission_probe=False, sampl
     if history_probe:
         source_files += ("shaders/material_vapour_trail.gdshader", "tests/probe_foundation_viewport_history.gd")
     if emission_probe:
-        source_files = ("scripts/material_appearance_lut.gd", "shaders/material_emission.gdshader",
+        source_files = ("scripts/material_appearance_lut.gd", "scripts/material_finish.gd", "shaders/material_emission.gdshader",
                         "tests/probe_foundation_emission_hotpath.gd", "tests/hdr_framebuffer_readback.gd")
     inputs = {}
     for relative in source_files:

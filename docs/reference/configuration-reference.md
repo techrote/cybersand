@@ -845,7 +845,7 @@ selected program's `absent_families`, including retained31↔30 publications.
 The separate `baseline010-compact` policy keeps that same exact-domain mapping
 and ownership proof. Only selected program30 uses the source-sealed `compact-v1`
 construction. Its actual generated SHA-256 is
-`ecddc4614c6ab54c3690a437611e759c19788a4c218adfbfbc97e73768d34df3`;
+`e51f70aeb687a1fd6e642cec2b6a0a08dab6e8fa3c68d943ddc448481984eabe`;
 readback adds `program_construction` and `program_sha256` for that construction.
 Unknown construction metadata, source changes or unsupported masks refuse.
 The canonical shader, program7 and all earlier constructors remain unchanged.
@@ -984,7 +984,7 @@ for field bounds, material-response ownership and traversal semantics.
 
 ## Exploratory actor selection
 
-**Current desktop:** F5 exposes all 46 articulated Rapier rigs, 29 sampled rigs,
+**Current desktop:** F5 exposes all 47 articulated Rapier rigs, 29 sampled rigs,
 the sampled baseline and the two retained single-body hull trials in the ordinary
 sandbox and five authored exploratory maps. Physical sessions admit at most eight
 actors and 64 parts, with up to eight rigs in a set comparison. Sampled session

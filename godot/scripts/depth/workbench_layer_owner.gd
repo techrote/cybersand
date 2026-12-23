@@ -5,6 +5,8 @@ extends RefCounted
 ## This owner constructs exactly three static native decorative Worlds, without
 ## actors, cross-plane commands, simulation ticks or a second play authority.
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
+const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
+const Contract = preload("res://scripts/microscenario_contract.gd")
 const PaintExecutor = preload("res://scripts/workbench_paint_editor_executor.gd")
 const PaintHistory = preload("res://scripts/workbench_paint_editor_history.gd")
 const Module = preload("res://scripts/depth/strata_native_module.gd")
@@ -52,6 +54,7 @@ func _copy_packet(packet: Dictionary) -> Dictionary:
 	var copied := packet.duplicate(true)
 	if copied.get("cells") is PackedByteArray: copied.cells = copied.cells.duplicate()
 	if copied.get("rectangles") is PackedInt32Array: copied.rectangles = copied.rectangles.duplicate()
+	if copied.get("finish") is PackedByteArray: copied.finish = copied.finish.duplicate()
 	return copied
 
 
@@ -73,6 +76,42 @@ func _decorate(packet: Dictionary, id: String, scene: Dictionary, owner_generati
 	return packet
 
 
+# The diagnostic fixture admits only 2048 cells per side. A wide static plane
+# uses the existing actor-free Workbench constructor, never mechanical terrain.
+# Submit ordered boxes directly, preserving erase and overpaint. All of this
+# runs on a private, unadopted candidate, exactly once per plane at install.
+func _prepare_panorama(world: Object, row: Dictionary, extent: Vector2i) -> String:
+	if not Panorama.admits(extent) or not ClassDB.class_exists(&"CyberDemoBridge"):
+		return "Panorama requires the Windows Workbench native adapter."
+	var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
+	if not is_instance_valid(bridge) or not bridge.has_method(&"prepare_liquid_world") \
+			or not bridge.has_method(&"commit_liquid_world") or not bridge.has_method(&"default_liquid_policy"):
+		return "Panorama requires native Workbench construction."
+	var definition := Contract.base(Contract.WORKBENCH_ID)
+	definition.schema_version = 2
+	definition["extent"] = [extent.x, extent.y]
+	definition["presentation"] = {"title":"Static Strata " + str(row.id), "instructions":"Decorative material plane",
+		"duration_ticks":1, "baseline":"workbench", "profile":"panorama", "regions":[]}
+	definition.tools = ["paint", "erase"]
+	definition.interest = {"policy":"fixed", "region":[0, 0, extent.x, extent.y]}
+	definition.execution.cadence_lod_enabled = false
+	for rectangle: Array in row.rectangles: definition.rectangles.append_array(rectangle)
+	var checked := Contract.validate(definition)
+	if not checked.ok: return str(checked.error)
+	var options := {"workbench_extent":extent, "workbench_response":"LA-SELECTIVE", "workbench_worker_threads":1,
+		"workbench_sample":{"session":_token_serial + 1, "epoch":_generation + 1, "states":PackedFloat64Array(),
+			"geometry":PackedFloat64Array(), "bodies":[], "emitters":[]},
+		"definition_hash":checked.hash, "intent":"exploratory", "seed":definition.seed,
+		"region":PackedInt32Array(definition.interest.region), "cadence_lod_enabled":false}
+	var token: int = bridge.prepare_liquid_world(world, PackedInt32Array(checked.definition.rectangles),
+		checked.transport.packed, PackedInt32Array(checked.definition.water_semantics),
+		PackedInt32Array(), bridge.default_liquid_policy(), options)
+	if token <= 0 or not bridge.commit_liquid_world(world, token):
+		return "Native Workbench construction refused · " + str(bridge.get_last_error())
+	if world.get_tick_index() != 0: return "Decorative construction must remain at tick zero."
+	return ""
+
+
 func prepare(candidate: Dictionary, expected_generation: int = -1) -> Dictionary:
 	if not _pending.is_empty(): return _error("A Strata candidate is already prepared; commit or cancel it first.")
 	if expected_generation != -1 and expected_generation != _generation:
@@ -88,6 +127,7 @@ func prepare(candidate: Dictionary, expected_generation: int = -1) -> Dictionary
 	var started := Time.get_ticks_usec()
 	var scene := Document.canonical(candidate)
 	var extent := Document.extent_of(scene)
+	var wide := Panorama.admits(extent)
 	var worlds: Dictionary = {}
 	var packets: Dictionary = {}
 	for id: String in IDS:
@@ -95,15 +135,20 @@ func prepare(candidate: Dictionary, expected_generation: int = -1) -> Dictionary
 		if world == null or not world.has_method(&"diagnostic_reset") \
 				or not world.has_method(&"stored_material_at"):
 			return _error("The native Strata material adapter is unavailable.")
-		if not world.diagnostic_reset({"extent": extent, "workers": 1, "telemetry": false}):
+		var row := Document.plane(scene, id)
+		if wide:
+			var reason := _prepare_panorama(world, row, extent)
+			if not reason.is_empty(): return _error("Panorama %s · %s" % [id, reason])
+		elif not world.diagnostic_reset({"extent": extent, "workers": 1, "telemetry": false}):
 			return _error("Could not prepare the native %s plane." % id)
 		world.set_cadence_lod_enabled(false)
 		world.set_simulation_window(Vector2i.ZERO, extent, 16, 16)
 		world.set_simulation_window_enabled(true)
-		for rectangle: Array in Document.plane(scene, id).rectangles:
-			if not world.diagnostic_fill_rect(Vector2i(rectangle[0], rectangle[1]),
-					Vector2i(rectangle[2], rectangle[3]), int(rectangle[4])):
-				return _error("Native preparation rejected the complete %s layout." % id)
+		if not wide:
+			for rectangle: Array in row.rectangles:
+				if not world.diagnostic_fill_rect(Vector2i(rectangle[0], rectangle[1]),
+						Vector2i(rectangle[2], rectangle[3]), int(rectangle[4])):
+					return _error("Native preparation rejected the complete %s layout." % id)
 		if world.has_failed(): return _error("The candidate %s plane entered native quarantine." % id)
 		var packet: Dictionary = _take_snapshot(world)
 		_snapshot_calls += 1
@@ -291,7 +336,10 @@ func _make_executor() -> RefCounted:
 
 
 func _take_snapshot(world: Object) -> Dictionary:
-	return world.take_render_snapshot(true)
+	var packet: Dictionary = world.take_render_snapshot(true)
+	# A plane that carries authored looks publishes them beside its materials.
+	if world.has_method(&"get_finish_revision") and int(world.get_finish_revision()) > 0: packet["finish"] = world.copy_finish_plane()
+	return packet
 
 
 func _visibility_error(id: String) -> String:

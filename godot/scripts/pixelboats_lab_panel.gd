@@ -53,6 +53,7 @@ var experiment_actor := 0
 var experiment_action: Dictionary = {}
 var _last_experiment_tick := -1
 var _last_observed_tick := -1
+var _history_sealed := false
 var _displayed_actor := 0
 var _published_fields: Dictionary = {}
 var _last_report: Dictionary = {}
@@ -259,6 +260,7 @@ func installed() -> void:
 	stop_experiment()
 	if owner != null and owner._first_boat() == 0: _restore_speed()
 	laboratory = Laboratory.new()
+	_history_sealed = false
 	_last_observed_tick = -1
 	_last_report.clear()
 	if is_instance_valid(window): _sync_fields()
@@ -295,6 +297,7 @@ func _sync_fields(force: bool = true) -> void:
 	var replace_all: bool = force or _displayed_actor != selected
 	if replace_all: _published_fields.clear()
 	_displayed_actor = selected
+	window.title = "CyberSand / Pixelboats Physics Lab · #%d" % selected
 	var state: Dictionary = rig.pixelboat_state()
 	var values: Dictionary = state.get("parameters",state.get("settings",{}))
 	var flood: Dictionary = state.get("flood_settings",{})
@@ -346,10 +349,19 @@ func _sync_fields(force: bool = true) -> void:
 func _field_edited(key: String, displayed: Variant) -> bool:
 	return not _published_fields.has(key) or displayed != _published_fields[key]
 
+func _target_current() -> bool:
+	# Selection can change after a field was drawn but before the next refresh.
+	var id := int(owner._first_boat())
+	if id > 0 and id == _displayed_actor: return true
+	if id > 0: _sync_fields()
+	_message = "Vessel changed. Check the selected vessel before applying."
+	return false
+
 func apply_fields() -> void:
 	if owner.wb.busy():
 		_message = "Finish the current owner transaction before changing parameters."
 		return
+	if not _target_current(): return
 	var rig: Variant = _rig()
 	if rig == null:
 		_message = "Select or place a Pixelboats vessel first."
@@ -399,7 +411,7 @@ func _sync_tow_targets() -> void:
 	tow_target.disabled = tow_targets.is_empty()
 
 func _tow_action(attach: bool) -> void:
-	if owner == null or owner.wb.busy(): return
+	if owner == null or owner.wb.busy() or not _target_current(): return
 	var session: Variant = owner.wb.host.physical_actor_session
 	if session == null: return
 	var source := int(owner._first_boat())
@@ -414,7 +426,7 @@ func _tow_action(attach: bool) -> void:
 
 func _hold_current_depth() -> void:
 	var rig: Variant = _rig()
-	if rig == null or owner.wb.busy(): return
+	if rig == null or owner.wb.busy() or not _target_current(): return
 	var state: Dictionary = owner.wb.body_state(owner._first_boat())
 	if not state.get("position") is Vector2: return
 	var accepted: bool = rig.set_pixelboat_parameters({"depth_hold":true,"depth_target":state.position.y,"emergency_blow":false,"bilge":false})
@@ -423,13 +435,13 @@ func _hold_current_depth() -> void:
 
 func _emergency_ascent() -> void:
 	var rig: Variant = _rig()
-	if rig == null or owner.wb.busy(): return
+	if rig == null or owner.wb.busy() or not _target_current(): return
 	var accepted: bool = rig.set_pixelboat_parameters({"depth_hold":false,"emergency_blow":true,"tank_fill":0.0})
 	_message = "Emergency tank emptying requested. Ascent requires buoyancy and accepting outlets." if accepted else "This vessel refused emergency emptying."
 	_sync_fields()
 
 func reset_defaults() -> void:
-	if owner.wb.busy(): return
+	if owner.wb.busy() or not _target_current(): return
 	var rig: Variant = _rig()
 	if rig == null: return
 	var defaults: Dictionary = rig._definition.get("boat",Boat.boat_defaults()).duplicate(true)
@@ -442,7 +454,7 @@ func reset_defaults() -> void:
 	_sync_fields()
 
 func start_experiment() -> void:
-	if _rig() == null or not owner.pilot_boat(): return
+	if _rig() == null or not _target_current() or not owner.pilot_boat(): return
 	var session: Variant = owner.wb.host.physical_actor_session
 	if session == null: return
 	var item: Dictionary = Laboratory.PRESETS[preset.selected]
@@ -456,6 +468,7 @@ func start_experiment() -> void:
 		_message = "Experiment was refused."
 		return
 	experiment_actor = owner.wb.pilot_id()
+	_history_sealed = false
 	experiment_active = true
 	experiment_action = BoatInput.from_state({})
 	_last_experiment_tick = -1
@@ -467,13 +480,25 @@ func _show_preset_help(index: int) -> void:
 	preset_help.text = str(Laboratory.PRESETS[index].get("help",""))
 	preset.tooltip_text = preset_help.text
 
+func pilot_changed() -> void:
+	# Only piloted boats poll experimental_action(). Retire the schedule at
+	# handoff, even if the player switches back before the next input poll.
+	if not experiment_active or owner == null or owner.wb == null: return
+	if owner.wb.pilot_id() != experiment_actor:
+		stop_experiment()
+		# Do not mix a completed experiment and another pilot's samples.
+		_history_sealed = true
+		_message = "Pilot changed. History frozen. Clear history or run a new experiment to restart."
+
 func stop_experiment() -> void:
 	var was_active := experiment_active
 	experiment_active = false
 	experiment_action.clear()
 	laboratory.stop()
 	_last_experiment_tick = -1
-	if owner != null and owner.wb != null and owner.wb.host != null:
+	# A handoff already revoked the outgoing lease. Never cancel its successor.
+	if owner != null and owner.wb != null and owner.wb.host != null \
+			and (not was_active or owner.wb.pilot_id() == experiment_actor):
 		owner.wb.host.cancel_playable_course_input()
 	if was_active:
 		_sync_fields(false)
@@ -521,6 +546,7 @@ func record_completed_step(snapshot: CyberSimulationSnapshot) -> void:
 	# Experiment sampling belongs to completed mechanics, not the slower UI
 	# refresh. This hook never advances a body, commands Water or redraws panels.
 	if not experiment_active or snapshot == null or owner == null or owner.wb == null: return
+	if owner.wb.pilot_id() != experiment_actor: return
 	var rig: Variant = _rig()
 	var session: Variant = owner.wb.host.physical_actor_session
 	if rig == null or session == null or owner._first_boat()!=experiment_actor: return
@@ -549,7 +575,7 @@ func record_completed_step(snapshot: CyberSimulationSnapshot) -> void:
 	laboratory.observe(state,{"physics_tick":tick,"native_tick":snapshot.tick_index,"physics_delta":session.bridge.fixed_delta(),
 		"render_fps":Engine.get_frames_per_second(),"simulation_ms":snapshot.simulation_time_ms})
 
-func refresh(context: Dictionary) -> void:
+func refresh(_context: Dictionary) -> void:
 	var rig: Variant = _rig()
 	if rig == null or owner == null or owner.wb == null: return
 	if is_instance_valid(window):
@@ -582,10 +608,11 @@ func refresh(context: Dictionary) -> void:
 		if rig._boat_state.has(key): state[key]=rig._boat_state[key]
 	state.depth = float(Vector2(state.get("position",Vector2.ZERO)).y)-float(round(host.world_extent.y*0.58))
 	state.physics_delta = session.bridge.fixed_delta()
-	state.body_count = session.bodies().size()
+	var bodies: Array = session.bodies()
+	state.body_count = bodies.size()
 	var bridge: Variant = session.bridge
 	var dynamic_shapes := 0
-	for body: RigidBody2D in session.bodies(): dynamic_shapes += PhysicsServer2D.body_get_shape_count(body.get_rid())
+	for body: RigidBody2D in bodies: dynamic_shapes += PhysicsServer2D.body_get_shape_count(body.get_rid())
 	state.collision_shapes = dynamic_shapes+bridge.hard_surface_shape_count()
 	state.terrain_bodies = bridge._hard_surface_chunk_bodies.size()+(1 if bridge._hard_surface_body.is_valid() else 0)
 	state.owned_bodies = int(state.body_count)+int(state.terrain_bodies)
@@ -604,9 +631,9 @@ func refresh(context: Dictionary) -> void:
 	state.joint_count = joints
 	state.contact_count = contacts
 	_last_report = state
-	if physics_tick != _last_observed_tick:
+	if not _history_sealed and physics_tick != _last_observed_tick:
 		_last_observed_tick = physics_tick
-		var sample_context := context.duplicate(true)
+		var sample_context := {}
 		sample_context.physics_tick = physics_tick
 		sample_context.native_tick = native_tick
 		sample_context.physics_delta = state.physics_delta
@@ -688,6 +715,7 @@ func _overlay_option(enabled: bool,key: String) -> void:
 func new_session() -> void:
 	stop_experiment()
 	laboratory = Laboratory.new()
+	_history_sealed = false
 	_last_observed_tick = -1
 	_message = "Measurement history cleared for a new explicit session."
 

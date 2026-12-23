@@ -10,7 +10,7 @@ const MERCURY_PERIOD: int = 30
 
 static func supports_load(material: int) -> bool:
 	match material:
-		2, 13, 14, 19, 23, 25, 26, 27, 29, 134, 138, 139, 140:
+		2, 13, 14, 19, 23, 25, 26, 27, 29, 134, 138, 139, 140, 203, 207, 211, 213, 233:
 			return true
 		_:
 			return false

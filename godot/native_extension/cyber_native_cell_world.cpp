@@ -21,6 +21,9 @@
 #include <array>
 #include <bit>
 #include <chrono>
+#include <condition_variable>
+#include <exception>
+#include <mutex>
 #include <charconv>
 #include <cstdio>
 #include <cstdlib>
@@ -75,6 +78,8 @@ constexpr double kGranularBearingCorrectionFraction = 0.99;
 
 }  // namespace
 
+#include "structures_worker.inc"
+
 CyberNativeCellWorld::CyberNativeCellWorld(bool gameplay_water) {
     create_world();
     reset_demo_world(gameplay_water);
@@ -107,7 +112,9 @@ Ref<CyberNativeCellWorld> CyberNativeCellWorld::create_material_primitives_world
     return candidate->has_failed() ? Ref<CyberNativeCellWorld>{} : candidate;
 }
 
-CyberNativeCellWorld::~CyberNativeCellWorld() = default;
+CyberNativeCellWorld::~CyberNativeCellWorld() {
+    if (structures_in_flight_) collect_structures();
+}
 
 PackedByteArray CyberNativeCellWorld::presentation_material_domain(
     const PackedByteArray& cells, Vector2i extent, std::int64_t channels) {
@@ -182,16 +189,20 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("mechanical_owner_bind", "request"), &CyberNativeCellWorld::mechanical_owner_bind);
     ClassDB::bind_method(D_METHOD("mechanical_owner_retire", "request"), &CyberNativeCellWorld::mechanical_owner_retire);
     ClassDB::bind_method(D_METHOD("mechanical_interval_begin", "request"), &CyberNativeCellWorld::mechanical_interval_begin);
-    ClassDB::bind_method(D_METHOD("mechanical_segment_prepare", "request"), &CyberNativeCellWorld::mechanical_segment_prepare);
+    ClassDB::bind_method(D_METHOD("mechanical_segment_prepare", "request", "mode"), &CyberNativeCellWorld::mechanical_segment_prepare, DEFVAL(0));
     ClassDB::bind_method(D_METHOD("mechanical_segment_commit", "identity", "poses", "workbench_sample"),
         &CyberNativeCellWorld::mechanical_segment_commit, DEFVAL(Dictionary()));
     ClassDB::bind_method(D_METHOD("mechanical_segment_constrain", "identity", "poses", "compact"),
         &CyberNativeCellWorld::mechanical_segment_constrain, DEFVAL(Array()));
+    ClassDB::bind_method(D_METHOD("mechanical_async_submit", "request"), &CyberNativeCellWorld::mechanical_async_submit);
+    ClassDB::bind_method(D_METHOD("mechanical_async_ready"), &CyberNativeCellWorld::mechanical_async_ready);
     ClassDB::bind_method(D_METHOD("mechanical_interval_complete", "request"), &CyberNativeCellWorld::mechanical_interval_complete);
     ClassDB::bind_method(D_METHOD("mechanical_interval_cancel", "request"), &CyberNativeCellWorld::mechanical_interval_cancel);
     ClassDB::bind_method(D_METHOD("mechanical_interval_status", "include_readback"), &CyberNativeCellWorld::mechanical_interval_status, DEFVAL(true));
     ClassDB::bind_method(D_METHOD("get_material_audition_state"), &CyberNativeCellWorld::get_material_audition_state);
     ClassDB::bind_method(D_METHOD("apply_material_audition", "request"), &CyberNativeCellWorld::apply_material_audition);
+    ClassDB::bind_method(D_METHOD("prepare_workbench_tracked_terrain"), &CyberNativeCellWorld::prepare_workbench_tracked_terrain);
+    ClassDB::bind_method(D_METHOD("workbench_track_surface_crop","origin","size"), &CyberNativeCellWorld::workbench_track_surface_crop);
     ClassDB::bind_method(D_METHOD("mechanical_terrain_command","request"), &CyberNativeCellWorld::mechanical_terrain_command);
     ClassDB::bind_method(D_METHOD("mechanical_terramechanics_configure","origin","size"), &CyberNativeCellWorld::mechanical_terramechanics_configure);
     ClassDB::bind_method(D_METHOD("mechanical_terramechanics_configure_profile","origin","size","consolidated_shear"), &CyberNativeCellWorld::mechanical_terramechanics_configure_profile);
@@ -277,6 +288,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_attach_original_fixture", "bounds", "origin", "cells", "material",
         "angle", "vx", "vy", "omega"), &CyberNativeCellWorld::object_shard_attach_original_fixture);
     ClassDB::bind_method(D_METHOD("object_shard_status"), &CyberNativeCellWorld::object_shard_status);
+    ClassDB::bind_method(D_METHOD("object_shard_sync_snapshot"), &CyberNativeCellWorld::object_shard_sync_snapshot);
     ClassDB::bind_method(D_METHOD("object_shard_snapshot", "include_world", "full_evidence"), &CyberNativeCellWorld::object_shard_snapshot, DEFVAL(true), DEFVAL(true));
     ClassDB::bind_method(D_METHOD("object_shard_workbench_action", "request"), &CyberNativeCellWorld::object_shard_workbench_action);
     ClassDB::bind_method(D_METHOD("object_shard_remove_supports", "request"), &CyberNativeCellWorld::object_shard_remove_supports);
@@ -326,7 +338,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_set_contact_arrest", "enabled", "restitution"),
         &CyberNativeCellWorld::object_shard_set_contact_arrest);
     ClassDB::bind_method(D_METHOD("object_shard_m5_presentation_status", "include_motion"), &CyberNativeCellWorld::object_shard_m5_presentation_status, DEFVAL(false));
-    ClassDB::bind_method(D_METHOD("has_failed"), &CyberNativeCellWorld::has_failed);
+    ClassDB::bind_method(D_METHOD("has_failed"), &CyberNativeCellWorld::published_failure);
     ClassDB::bind_method(D_METHOD("get_attempted_tick_index"),
                          &CyberNativeCellWorld::get_attempted_tick_index);
     ClassDB::bind_method(D_METHOD("emit_disc", "centre_x", "centre_y", "radius",
@@ -352,6 +364,10 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::material_at);
     ClassDB::bind_method(D_METHOD("stored_material_at", "x", "y"),
                          &CyberNativeCellWorld::stored_material_at);
+    ClassDB::bind_method(D_METHOD("stored_paint_value_at", "x", "y"),
+                         &CyberNativeCellWorld::stored_paint_value_at);
+    ClassDB::bind_method(D_METHOD("get_finish_revision"), &CyberNativeCellWorld::get_finish_revision);
+    ClassDB::bind_method(D_METHOD("copy_finish_plane"), &CyberNativeCellWorld::copy_finish_plane);
     ClassDB::bind_method(D_METHOD("capture_stored_material_slice", "region", "first",
                                   "maximum_cells", "protected_regions", "source_allowed"),
                          &CyberNativeCellWorld::capture_stored_material_slice);
@@ -379,6 +395,9 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::diagnostic_hard_surface_packet_stats);
     ClassDB::bind_method(D_METHOD("set_interest_center", "world_cell"),
                          &CyberNativeCellWorld::set_interest_center);
+    ClassDB::bind_method(D_METHOD("set_workbench_regions", "regions"), &CyberNativeCellWorld::set_workbench_regions);
+    ClassDB::bind_method(D_METHOD("applied_workbench_cells"), &CyberNativeCellWorld::applied_workbench_cells);
+    ClassDB::bind_method(D_METHOD("applied_workbench_cell", "point"), &CyberNativeCellWorld::applied_workbench_cell);
     ClassDB::bind_method(D_METHOD("set_simulation_window", "view_origin", "view_size",
                                   "horizontal_buffer", "vertical_buffer"),
                          &CyberNativeCellWorld::set_simulation_window);
@@ -736,10 +755,13 @@ void CyberNativeCellWorld::reset_demo_coupling_parameters() noexcept {
 }
 
 const char* CyberNativeCellWorld::mechanical_world_replacement_refusal() const noexcept {
+    if (structures_in_flight_) return "Structures tick still in flight";
     if ((mechanical_.bound && !mechanical_owner()) ||
         (shard_lab_.is_valid() && shard_owner_thread_ != std::thread::id{} &&
          shard_owner_thread_ != std::this_thread::get_id()))
         return "World replacement requires its exclusive native owner";
+    if (tracked_cargo_loaded())
+        return "Deposit tracked equipment cargo before replacing the Workbench World";
     if (object_shard_m5_ && object_shard_m5_->pending())
         return "M5 pending transfer requires forward completion before World replacement";
     if (shard_lab_.is_valid() && shard_lab_->coordinator_ && shard_lab_->coordinator_->microfragment_active() &&
@@ -815,6 +837,10 @@ Dictionary CyberNativeCellWorld::object_shard_attach_impl(Rect2i bounds,
     if (mechanical_mutation_fenced() || mechanical_.phase == MechanicalPhase::Ready) return refused;
     if (active_resident_handle_ != 0) {
         refused["detail"] = "Persistent Areas requires a structural-body-free World";
+        return refused;
+    }
+    if (tracked_cargo_loaded()) {
+        refused["detail"] = "Deposit tracked equipment cargo before attaching shared Structures";
         return refused;
     }
     if (world_ == nullptr || world_->has_failed() || world_->is_tick_in_progress() ||
@@ -907,6 +933,10 @@ Dictionary CyberNativeCellWorld::object_shard_status() const {
     return status;
 }
 
+Dictionary CyberNativeCellWorld::object_shard_sync_snapshot() {
+    if (!shard_owner()) return {};
+    return shard_lab_->snapshot_impl(false, object_shard_m5_ && object_shard_m5_->pending(), true);
+}
 Dictionary CyberNativeCellWorld::object_shard_snapshot(bool include_world, bool full_evidence) {
     if (!shard_owner()) return {};
     // Aggregate pending() includes every M5 custody barrier, including compact
@@ -1480,10 +1510,13 @@ void CyberNativeCellWorld::emit_disc(std::int64_t centre_x, std::int64_t centre_
                                      std::int64_t radius, std::int64_t material_id,
                                      std::int64_t emission_flags) try {
     if (mechanical_mutation_fenced()) return;
-    if (world_ == nullptr || world_->has_failed() || radius < 0 || radius > 128 || material_id < 0 ||
-        material_id > 255 || !cybersand::valid_material(static_cast<std::uint16_t>(material_id))) {
+    // A paint value is a material ID, or that ID with an authored look in the next byte.
+    if (world_ == nullptr || world_->has_failed() || radius < 0 || radius > 128 ||
+        !cybersand::material_finish::valid_value(material_id)) {
         return;
     }
+    const auto look = static_cast<std::uint8_t>(material_id >> 8);
+    material_id &= 255;
     // Clip the brush's possible intersection before adding offsets to arbitrary
     // int64 input. Even a centre far outside the canvas must not overflow.
     if (centre_x < -radius || centre_y < -radius ||
@@ -1520,7 +1553,9 @@ void CyberNativeCellWorld::emit_disc(std::int64_t centre_x, std::int64_t centre_
                 ? shard_lab_->coordinator_->edit(x,y,{material,state_a,state_b,
                     world_->stored_temperature(x,y)}).outcome==cybersand::object_shard::Outcome::Accepted
                 : world_->set_cell_state(x, y, material, state_a, state_b);
-            if (!written) {
+            const bool dressed = look != 0U && world_->stored_material(x, y) == material &&
+                world_->stored_finish(x, y) != look && world_->set_finish(x, y, look);
+            if (!written && !dressed) {
                 continue;
             }
             changed = true;
@@ -2234,6 +2269,25 @@ std::int64_t CyberNativeCellWorld::stored_material_at(std::int64_t x, std::int64
     return static_cast<std::int64_t>(world_->stored_material(x, y));
 }
 
+std::int64_t CyberNativeCellWorld::stored_paint_value_at(std::int64_t x, std::int64_t y) const {
+    if (world_ == nullptr || !in_bounds(x, y)) return static_cast<std::int64_t>(cybersand::Material::Wall);
+    return static_cast<std::int64_t>(world_->stored_material(x, y)) |
+        (static_cast<std::int64_t>(world_->stored_finish(x, y)) << 8);
+}
+
+std::int64_t CyberNativeCellWorld::get_finish_revision() const {
+    return world_ == nullptr ? 0 : static_cast<std::int64_t>(world_->finish_revision());
+}
+
+PackedByteArray CyberNativeCellWorld::copy_finish_plane() const {
+    PackedByteArray out;
+    if (world_ == nullptr || world_->has_failed()) return out;
+    out.resize(static_cast<std::int64_t>(extent_.x) * extent_.y);
+    world_->copy_finishes({0, 0, extent_.x, extent_.y},
+        {out.ptrw(), static_cast<std::size_t>(out.size())});
+    return out;
+}
+
 Dictionary CyberNativeCellWorld::capture_stored_material_slice(Rect2i region,
     std::int64_t first, std::int64_t maximum_cells, const Array& protected_regions,
     const PackedInt32Array& source_allowed) const try {
@@ -2301,7 +2355,7 @@ Dictionary CyberNativeCellWorld::capture_stored_material_slice(Rect2i region,
             result["checked"] = i;
             return refuse("Source material is protected by this caller's policy.");
         }
-        destination[i] = before;
+        destination[i] = before | (static_cast<std::int32_t>(world_->stored_finish(x, y)) << 8);
     }
     result["checked"] = count;
     result["materials"] = materials;
@@ -2515,7 +2569,8 @@ Dictionary CyberNativeCellWorld::paint_authoring_slice_v1(const Dictionary& requ
         if ((cached ? row_bodies[row_index] : world_->transient_obstacle_at(x,y)) != 0)
             return finish(fail_phase, "Move or remove the body before editing or copying its covered cells.");
         const auto before = static_cast<std::int64_t>(
-            cached ? row_materials[row_index] : world_->stored_material(x,y));
+            cached ? row_materials[row_index] : world_->stored_material(x,y)) |
+            (static_cast<std::int64_t>(world_->stored_finish(x,y)) << 8);
         if (mode == 2 && before != expected_ids[i])
             return finish("invalidated", "A source cell changed after preflight.");
         std::int64_t desired = 0;
@@ -2529,12 +2584,11 @@ Dictionary CyberNativeCellWorld::paint_authoring_slice_v1(const Dictionary& requ
                 return finish(fail_phase, mode == 2 ?
                     "The installed scenario changed its painting permission." :
                     "The installed scenario does not allow this painting tool.");
-            if (desired < 0 || desired >= 256 || material_mask[desired] == 0 ||
-                !cybersand::valid_material(static_cast<std::uint16_t>(desired)))
+            if (!cybersand::material_finish::valid_value(desired) || material_mask[desired & 255] == 0)
                 return finish(fail_phase, "Material is not supported by the loaded native runtime.");
         }
         if (mode != 2) {
-            if (before < 0 || before >= 256 || !source_mask[static_cast<std::size_t>(before)])
+            if (!source_mask[static_cast<std::size_t>(before & 255)])
                 return finish("refused", "Source material is protected by this caller's policy.");
             if (!expected.is_empty() && before != expected_ids[i])
                 return finish("refused", "Undo source material changed; operation was not applied.");
@@ -2542,7 +2596,7 @@ Dictionary CyberNativeCellWorld::paint_authoring_slice_v1(const Dictionary& requ
             ++processed;
         } else {
             if (before != desired) emit_disc(x,y,0,desired);
-            const auto actual = static_cast<std::int64_t>(world_->stored_material(x,y));
+            const auto actual = stored_paint_value_at(x,y);
             out[i] = static_cast<std::int32_t>(actual);
             ++processed;
             if (actual != desired)
@@ -3132,6 +3186,48 @@ void CyberNativeCellWorld::set_interest_center(Vector2i world_cell) try {
     return;
 }
 
+// Worker-owned. A zero result requests the registered Whole fallback. No
+// partial mask is installed on a validation refusal.
+std::int64_t CyberNativeCellWorld::set_workbench_regions(const Array& regions) try {
+    if (!world_ || has_failed() || mechanical_.bound || !simulation_window_enabled_ ||
+        extent_ != Vector2i(8192, 512) || regions.is_empty() ||
+        regions.size() > static_cast<int64_t>(cybersand::World::kMaxSimulationRegions)) return 0;
+    // This contract intentionally excludes PressureFlow and its hybrid gas
+    // topology. Inspect the installed policy, never the UI's staged values.
+    if (!world_->wave_flow_enabled() || world_->config().scheduling_core_size != 64 ||
+        world_->config().bulk_pressure_pockets) return -1;
+    std::array<cybersand::RectI64, cybersand::World::kMaxSimulationRegions> rects;
+    for (int i = 0; i < regions.size(); ++i) {
+        if (regions[i].get_type() != Variant::RECT2I) return 0;
+        const Rect2i r = regions[i];
+        if (r.position.x < 0 || r.position.y < 0 || r.size.x <= 0 || r.size.y <= 0 ||
+            r.position.x > extent_.x - r.size.x || r.position.y > extent_.y - r.size.y) return 0;
+        rects[i] = {r.position.x, r.position.y, r.size.x, r.size.y};
+    }
+    world_->set_simulation_regions({rects.data(), static_cast<std::size_t>(regions.size())});
+    return static_cast<std::int64_t>(world_->simulation_region_core_count()) * 64 * 64;
+} catch (const std::invalid_argument&) {
+    return 0;
+} catch (const std::exception& error) {
+    record_native_failure("set_workbench_regions", error.what());
+    return 0;
+} catch (...) {
+    record_native_failure("set_workbench_regions", "unknown native exception");
+    return 0;
+}
+
+std::int64_t CyberNativeCellWorld::applied_workbench_cells() const {
+    if (!world_ || has_failed() || !world_->completed_tick_index() || extent_ != Vector2i(8192, 512) ||
+        world_->config().scheduling_core_size != 64) return -1;
+    const auto cores = world_->simulation_region_core_count(true);
+    return cores ? static_cast<std::int64_t>(cores) * 4096 : 8192 * 512;
+}
+
+bool CyberNativeCellWorld::applied_workbench_cell(Vector2i point) const {
+    return world_ && !has_failed() && world_->completed_tick_index() &&
+        world_->simulation_includes_cell(point.x, point.y, true);
+}
+
 void CyberNativeCellWorld::set_simulation_window(Vector2i view_origin, Vector2i view_size,
                                                  std::int64_t horizontal_buffer,
                                                  std::int64_t vertical_buffer) try {
@@ -3285,9 +3381,13 @@ std::int64_t CyberNativeCellWorld::get_hard_surface_revision() const {
                : static_cast<std::int64_t>(world_->hard_surface_revision());
 }
 std::int64_t CyberNativeCellWorld::get_tick_index() const {
+    if (structures_in_flight_) return static_cast<std::int64_t>(mechanical_.native_tick);
     return world_ == nullptr ? 0 : static_cast<std::int64_t>(world_->completed_tick_index());
 }
-bool CyberNativeCellWorld::has_failed() const { return world_ == nullptr || world_->has_failed(); }
+// Internal cell access must fail closed when ownership is away. A loan
+// itself is not a failed publication at the script API boundary.
+bool CyberNativeCellWorld::has_failed() const { return !world_ || world_->has_failed(); }
+bool CyberNativeCellWorld::published_failure() const { return !structures_in_flight_ && has_failed(); }
 std::int64_t CyberNativeCellWorld::get_attempted_tick_index() const {
     return world_ == nullptr ? 0 : static_cast<std::int64_t>(world_->tick_index());
 }
@@ -3551,12 +3651,12 @@ bool CyberNativeCellWorld::diagnostic_fill_rect(Vector2i origin, Vector2i size,
     std::int64_t material, std::int64_t state_b) try {
     if (mechanical_mutation_fenced()) return false;
     if (!diagnostic_fixture_ || has_failed() || material < 0 ||
-        material > static_cast<std::int64_t>(cybersand::kLastMaterial) ||
-        !cybersand::valid_material(static_cast<std::uint16_t>(material)) || state_b < 0 || state_b > 255 ||
+        !cybersand::material_finish::valid_value(material) || state_b < 0 || state_b > 255 ||
         size.x < 1 || size.y < 1 || size.x > extent_.x || size.y > extent_.y ||
         !in_bounds(origin.x, origin.y) || !in_bounds(static_cast<std::int64_t>(origin.x) + size.x - 1,
                                                    static_cast<std::int64_t>(origin.y) + size.y - 1)) return false;
-    const auto value = static_cast<cybersand::Material>(material);
+    const auto value = static_cast<cybersand::Material>(material & 255);
+    const auto look = static_cast<std::uint8_t>(material >> 8);
     if (world_->wave_flow_enabled() && value == cybersand::Material::Water && state_b != 0)
         return false; // Do not report success for an unsupported coherent write.
     const auto state_a = value == cybersand::Material::Water
@@ -3564,8 +3664,11 @@ bool CyberNativeCellWorld::diagnostic_fill_rect(Vector2i origin, Vector2i size,
         : static_cast<std::uint16_t>(cybersand::MaterialRules::descriptor(value).initial_state_a);
     for (auto y = origin.y; y < origin.y + size.y; ++y)
         for (auto x = origin.x; x < origin.x + size.x; ++x)
+        {
             (void)world_->set_cell_state(x, y, value, state_a,
                                        static_cast<std::uint8_t>(state_b));
+            if (look != 0U) (void)world_->set_finish(x, y, look);
+        }
     ++revision_;
     return true;
 } catch (const std::exception& error) {
@@ -4242,7 +4345,7 @@ Dictionary CyberNativeCellWorld::get_wave_flow_status() const try {
     out["physical_save_supported"] = world_->physical_state_format_version()!=0U &&
         !config.settled_discovery_enabled;
     out["legacy_owner_save_supported"] = !world_->wave_flow_enabled();
-    out["pixelboats_checkpoint_supported"] = workbench_ != nullptr && !world_->has_failed() &&
+    out["pixelboats_checkpoint_supported"] = workbench_ != nullptr && !world_->has_failed() && !tracked_cargo_loaded() &&
         !mechanical_.bound && !shard_lab_.is_valid() && !object_shard_m5_ &&
         world_->tick_index()==world_->completed_tick_index() &&
         ((world_->wave_flow_enabled() && world_->physical_state_format_version()==6U) ||

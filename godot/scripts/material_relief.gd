@@ -1,0 +1,178 @@
+class_name CyberMaterialRelief
+extends ColorRect
+
+## Opt-in material relief and local light, Vulkan only. It adds one compute pass and one drawable over the
+## finished World picture. Off by default; turning it off removes it. The Compatibility renderer has no
+## RenderingDevice, so there it reports itself unavailable and changes nothing.
+const SOURCE := "res://shaders/material_relief.compute.txt"
+const MARGIN := 80                         # cells beyond the view, so light arrives from just off screen
+const MAX_CELLS := 2100000                 # 1920 x 1080 cells: one pixel each on a full HD screen
+const TILES := 128                         # 2048 cells at 16 a tile; larger canvases are refused
+var host: Node
+var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"still":0.0}         # still: freeze every moving effect, for photographs and tests
+var error := ""
+var frames := 0
+var _device: RenderingDevice
+var _shader: RID
+var _pipeline: RID
+var _sampler: RID
+var _kinds: RID
+var _blank: RID
+var _targets := {}
+var _views := {}
+var _window := Vector2i.ZERO
+var _tiles_ready := false
+
+static func available() -> String:
+	if RenderingServer.get_rendering_device() == null: return "Material relief needs the Mobile or Forward+ renderer (Vulkan). Compatibility is unchanged."
+	return ""
+
+func mount(owner_host: Node) -> bool:
+	host = owner_host
+	error = available()
+	if not error.is_empty(): return false
+	name = "MaterialRelief"
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	material = ShaderMaterial.new()
+	material.shader = load("res://shaders/material_relief.gdshader")
+	material.set_shader_parameter("shading",ImageTexture.create_from_image(CyberMaterialShading.create_image()))
+	for name_: String in ["cue","lit","way","wall","skin","wall_skin"]: _views[name_] = Texture2DRD.new()
+	host.world_view.add_child(self)
+	# The host puts it over the World, its rear planes and its glow, and under every actor and label.
+	RenderingServer.call_on_render_thread(_build)
+	return true
+
+func _build() -> void:
+	_device = RenderingServer.get_rendering_device()
+	var source := RDShaderSource.new()
+	source.language = RenderingDevice.SHADER_LANGUAGE_GLSL
+	source.source_compute = FileAccess.get_file_as_string(SOURCE)
+	var spirv := _device.shader_compile_spirv_from_source(source)
+	if not spirv.compile_error_compute.is_empty():
+		error = "Relief compute shader: "+spirv.compile_error_compute
+		push_error(error)
+		return
+	_shader = _device.shader_create_from_spirv(spirv)
+	_pipeline = _device.compute_pipeline_create(_shader)
+	_sampler = _device.sampler_create(RDSamplerState.new())
+	var table := CyberMaterialShading.create_image()
+	_kinds = _texture(table.get_size(),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT,table.get_data())
+	var none := PackedByteArray()
+	none.resize(1)
+	_blank = _texture(Vector2i.ONE,RenderingDevice.DATA_FORMAT_R8_UNORM,none)
+
+func _texture(size_: Vector2i, format: int, data := PackedByteArray()) -> RID:
+	var f := RDTextureFormat.new()
+	f.width = size_.x; f.height = size_.y; f.format = format
+	f.usage_bits = RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT | RenderingDevice.TEXTURE_USAGE_CAN_UPDATE_BIT | RenderingDevice.TEXTURE_USAGE_CAN_COPY_TO_BIT
+	if data.is_empty(): f.usage_bits |= RenderingDevice.TEXTURE_USAGE_STORAGE_BIT
+	return _device.texture_create(f,RDTextureView.new(),[data] if not data.is_empty() else [])
+
+func _exit_tree() -> void:
+	for view: Texture2DRD in _views.values(): view.texture_rd_rid = RID()
+	RenderingServer.call_on_render_thread(_free.bind(_targets.values()+[_kinds,_blank,_sampler,_pipeline,_shader]))
+
+func _clock() -> float:
+	return 1.0 if float(settings.still) > 0.0 else fmod(Time.get_ticks_msec()/1000.0,3600.0)
+
+func _free(rids: Array) -> void:
+	for rid: RID in rids:
+		if rid.is_valid(): _device.free_rid(rid)
+
+func _process(_delta: float) -> void:
+	var world: ShaderMaterial = host.world_shader
+	if world == null or not error.is_empty(): visible = false; return
+	var extent := Vector2i(world.get_shader_parameter("world_size_px"))
+	var cells := Vector2(world.get_shader_parameter("view_size_px"))
+	var camera: Vector2 = world.get_shader_parameter("camera_origin_px")
+	var source: Texture2D = world.get_shader_parameter("current_world_texture")
+	var looks: Texture2D = world.get_shader_parameter("finish_texture")
+	var lut: Texture2D = world.get_shader_parameter("finish_lut")
+	visible = source != null and lut != null and cells.x*cells.y <= MAX_CELLS and maxi(extent.x,extent.y) <= TILES*16
+	if not visible: return
+	var origin := (Vector2i(camera.floor())-Vector2i.ONE*MARGIN).max(Vector2i.ZERO)/16*16
+	var size_ := (Vector2i(cells.ceil())+Vector2i.ONE*(MARGIN*2+32)).min(extent-origin)
+	var dressed := bool(world.get_shader_parameter("finish_enabled")) and looks != null
+	material.set_shader_parameter("view_rect_uv",world.get_shader_parameter("view_rect_uv"))
+	material.set_shader_parameter("camera",camera)
+	material.set_shader_parameter("view_cells",cells)
+	material.set_shader_parameter("player_origin",world.get_shader_parameter("player_origin_px"))
+	material.set_shader_parameter("player_size",world.get_shader_parameter("player_size_px"))
+	material.set_shader_parameter("window_origin",Vector2(origin))
+	material.set_shader_parameter("window_size",Vector2(size_))
+	material.set_shader_parameter("relief",float(settings.relief))
+	material.set_shader_parameter("surface",float(settings.surface))
+	material.set_shader_parameter("light",float(settings.light))
+	material.set_shader_parameter("ambient",float(settings.ambient))
+	material.set_shader_parameter("mirror",float(settings.mirror))
+	material.set_shader_parameter("foliage",float(settings.foliage))
+	material.set_shader_parameter("clock",_clock())
+	for key: String in ["native_pixel_mapping_enabled","content_screen_origin","content_screen_size","world_zero_screen","world_units_per_screen_pixel"]:
+		material.set_shader_parameter(key,world.get_shader_parameter(key))
+	# The rear planes, when a layered map is open: dressing on the Play grid, walls with their parallax shift.
+	var planes: Dictionary = host.shared_workbench.strata.presenter.relief_planes() if host.shared_workbench != null and is_instance_valid(host.shared_workbench.strata) and is_instance_valid(host.shared_workbench.strata.presenter) else {}
+	var rear: Array = [RID(),RID(),RID(),RID()]
+	var layers := int(dressed)
+	var shift := Vector2.ZERO
+	for i: int in 2:
+		var plane: Dictionary = planes.get(["scripted","effects"][i],{})
+		if plane.is_empty(): continue
+		rear[i*2] = plane.cells.get_rid()
+		layers |= 2 if i == 0 else 8
+		if plane.looks != null:
+			rear[i*2+1] = plane.looks.get_rid()
+			layers |= 4 if i == 0 else 16
+		if i == 1: shift = plane.shift
+	var wall_origin := Vector2i((Vector2(origin)-shift).floor())-Vector2i.ONE
+	material.set_shader_parameter("wall_shift",shift)
+	material.set_shader_parameter("wall_origin",Vector2(wall_origin))
+	material.set_shader_parameter("wall_shown",(layers & 8) != 0)
+	var torch := Vector2.ZERO
+	if float(settings.torch) > 0.0: torch = camera+(host.world_view.get_local_mouse_position()-host.view_content_rect().position)/host.view_content_rect().size*cells
+	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,torch,settings.duplicate()))
+	frames += 1
+
+func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, size_: Vector2i, extent: Vector2i, layers: int, wall_origin: Vector2i, torch: Vector2, how: Dictionary) -> void:
+	if not _pipeline.is_valid(): return
+	var need := Vector2i(maxi(size_.x,_window.x),maxi(size_.y,_window.y))
+	if need != _window or _targets.is_empty():
+		for key: String in ["cue","lit","way","wall","skin","wall_skin"]:
+			var old: RID = _targets.get(key,RID())
+			_targets[key] = _texture(need+Vector2i.ONE*4 if key.begins_with("wall") else need,RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT if key == "wall" else RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
+			_views[key].texture_rd_rid = _targets[key]
+			if old.is_valid(): _device.free_rid(old)          # after the view has let go of it
+			material.set_shader_parameter(key,_views[key])
+		_window = need
+	if not _tiles_ready:
+		for key: String in ["tile_colour","tile_place"]:
+			_targets[key] = _texture(Vector2i(TILES,TILES),RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
+			_device.texture_clear(_targets[key],Color(0,0,0,0),0,1,0,1)
+		_tiles_ready = true
+	var set_: Array[RDUniform] = []
+	var inputs := [RenderingServer.texture_get_rd_texture(source),RenderingServer.texture_get_rd_texture(looks) if layers & 1 else _blank,RenderingServer.texture_get_rd_texture(lut),_kinds]
+	for rid: RID in rear: inputs.append(RenderingServer.texture_get_rd_texture(rid) if rid.is_valid() else _blank)
+	for i: int in inputs.size():
+		if not (inputs[i] as RID).is_valid(): return
+		var u := RDUniform.new()
+		u.uniform_type = RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE; u.binding = i if i < 4 else i+5
+		u.add_id(_sampler); u.add_id(inputs[i]); set_.append(u)
+	for i: int in 8:
+		var u := RDUniform.new()
+		u.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE; u.binding = 4+i if i < 5 else 8+i
+		u.add_id(_targets[["cue","lit","way","tile_colour","tile_place","wall","skin","wall_skin"][i]]); set_.append(u)
+	var bound := UniformSetCacheRD.get_cache(_shader,0,set_)
+	var list := _device.compute_list_begin()
+	_device.compute_list_bind_compute_pipeline(list,_pipeline)
+	_device.compute_list_bind_uniform_set(list,bound,0)
+	for stage: int in ([0]+([3] if layers & 8 else [])+([1,2] if float(how.light) > 0.0 else [])):
+		var area := size_+Vector2i.ONE*3 if stage == 3 else size_
+		var push := PackedInt32Array([origin.x,origin.y,area.x,area.y,extent.x,extent.y,stage,layers]).to_byte_array()
+		push.append_array(PackedFloat32Array([torch.x,torch.y,float(how.torch),float(how.shadow)]).to_byte_array())
+		push.append_array(PackedInt32Array([wall_origin.x,wall_origin.y]).to_byte_array())
+		push.append_array(PackedFloat32Array([0.12 if frames > 3 else 1.0,_clock()]).to_byte_array())
+		_device.compute_list_set_push_constant(list,push,push.size())
+		var across := size_/16+Vector2i.ONE*2 if stage == 1 else area
+		_device.compute_list_dispatch(list,(across.x+7)/8,(across.y+7)/8,1)
+		_device.compute_list_add_barrier(list)
+	_device.compute_list_end()

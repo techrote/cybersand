@@ -58,9 +58,24 @@
             return write_cell(target_x, target_y, Material::Fire, duration, 0, effects);
         }
         if (!is_combustible(target)) return false;
-        const auto burn = std::max(state_b(target_x, target_y), duration);
-        return write_cell(target_x, target_y, target, state_a(target_x, target_y), burn,
-                          effects);
+        // A cell burns once, for as long as its own material lasts.
+        if (state_b(target_x, target_y) != 0U) return false;
+        return write_cell(target_x, target_y, target, state_a(target_x, target_y),
+                          material_lifecycle::fuel_profile(target).burn, effects);
+    };
+    // Fire passed on by a flame, a spark or a burning neighbour. Doused fuel has to
+    // dry first: every offer it refuses costs it one unit of damp, so nothing ticks
+    // while it waits.
+    const auto offer_fire = [this, effects, &ignite, &cursor](std::int64_t target_x, std::int64_t target_y,
+                                                              std::uint8_t loose_duration, bool strong = false) {
+        const auto target = cursor.visible(target_x, target_y);
+        if (!is_combustible(target)) return ignite(target_x, target_y, loose_duration);
+        const auto damp = state_a(target_x, target_y);
+        const auto offer = material_lifecycle::offer_fire(target, damp, state_b(target_x, target_y),
+            deterministic_random(target_x, target_y, 13U), strong);
+        if (offer.dries)
+            (void)write_cell(target_x, target_y, target, static_cast<std::uint16_t>(damp - 1U), 0, effects);
+        return offer.lights && ignite(target_x, target_y, loose_duration);
     };
     const auto fall_as_powder = [this, material, x, y, direction, effects, &cursor]() {
         // Absorption (opt-in, cybersand/absorption.hpp): damp powder slides

@@ -104,7 +104,10 @@ func active() -> bool:
 	return Tiles.contains(current_scenario_id())
 
 func _request_blocked() -> bool:
-	return (not host.pending_microscenario_apply.is_empty()
+	# The Workbench owns its World and never presents these standalone scenes. Installing one there
+	# would replace the authored map behind its back, without the scene's own backdrop or grade.
+	return (host.get("shared_workbench") != null
+		or not host.pending_microscenario_apply.is_empty()
 		or not host.pending_water_apply.is_empty()
 		or not host.pending_water_exit.is_empty()
 		or not host.pending_player_environment_profile.is_empty()

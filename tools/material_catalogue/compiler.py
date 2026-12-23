@@ -60,6 +60,7 @@ living-spore nibblebyte bloomboing lanternsnail coilviper
 crystal-solution wick-fibre reactive-foam edge-weaver memory-mesh nutrient-vein
 broad-oak spire-tree blue-conifer drywood-tree mangrove-tree lattice-tree meadow-grass marsh-reed bramble-shrub climbing-vine carpet-moss giant-kelp floating-fern myco-network tower-fungus fan-coral prism-flora weave-flora lantern-bloom
 giant-redwood banyan-tree weeping-willow umbrella-acacia fern-bracken bamboo-reed water-lily hanging-epiphyte shelf-fungus puffball-colony spiral-coral living-lattice
+slow-match quick-match swell-board fire-char peat-block smother-sand hearthstone chill-stone fusible-plate fusible-beads powder-sieve gas-vent glazed-lining soda-ash shatter-panel cullet rich-loam spent-loam thirst-moss ember-bloom rust-lichen silkling silk desalt-reed delay-cell pair-cell moist-cell thermo-cell load-cell glow-plug shutter-cell shutter-slat auger-head signal-lamp charge-bank swell-clay swollen-clay
 """.split())
 
 CURRENT_MATERIAL_COUNT = len(CURRENT_MATERIAL_NAMES)
@@ -73,8 +74,7 @@ ENUM_DOMAINS = {
         "Fungus", "Seed", "YieldingLiquid", "Steam", "Gunpowder", "Coal", "Metal",
         "Cement", "Spark", "MoltenGlass", "Foam",
         "RenaissanceExotic", "LivingPlant", "LivingSpore", "LivingCritter",
-        "ArtisticMatter", "LivingLaboratory", "Megaflora",
-    ],
+        "ArtisticMatter", "LivingLaboratory", "Megaflora", "Expansion"],
     "DensityMotion": ["None", "Down", "Up"],
     "LateralFlowMode": ["None", "FreeMass", "CellularYield"],
     "VisualStateSource": ["Zero", "StateA", "StateB"],
@@ -331,7 +331,7 @@ def _reference(value: Any, v: _Validator, p: str, valid_ids: set[int]) -> int:
 
 
 def _rule_records(value: Any, v: _Validator, p: str, valid_ids: set[int], *, specialized: bool) -> list[dict]:
-    count = 19 if specialized else 56
+    count = 20 if specialized else 56
     rows = v.array(value, p)
     for i, row in enumerate(rows):
         at = _pointer(p, i)
@@ -352,7 +352,7 @@ def _rule_records(value: Any, v: _Validator, p: str, valid_ids: set[int], *, spe
             v.fail(at + "/supersedes", "schema 1 freezes Current records; new supersession needs separate admission", at + "/id")
         if specialized:
             _reference(row["material"], v, at + "/material", valid_ids)
-            v.integer(row["kernel"], at + "/kernel", 0, 26)
+            v.integer(row["kernel"], at + "/kernel", 0, len(ENUM_DOMAINS["RuleKernel"]) - 1)
             v.string(row["authority_path"], at + "/authority_path")
             v.string(row["represented_semantics"], at + "/represented_semantics")
         else:
@@ -744,6 +744,7 @@ def render_outputs(catalogue: dict) -> dict[str, bytes]:
         "projection_contract": {
             "water_state_a": "active native Water policy normalized_mass; no authored float arithmetic",
             "memory_mesh_165": "native projection: active state_a -> 255; otherwise state_b latch bit 128 -> 128; otherwise 0",
+            "logic_cells_222_226": "native projection: pulse countdown state_a 1-4 -> 255; otherwise tripped state_b, or a delay cell still counting -> 96; otherwise 0",
             "other_state_a": "native uint8 truncation",
             "state_b": "native state_b byte",
             "unknown_id": 0,

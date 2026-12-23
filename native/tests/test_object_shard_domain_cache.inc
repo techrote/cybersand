@@ -96,7 +96,7 @@ void m5_dry_domain_cache_preserves_refusals() {
         CHECK(owner.quantity_ledger().material_cells[id]==0);
         CHECK(c.microfragment_domain()==Outcome::Accepted);
     }
-    CHECK(appended_materials==66);
+    CHECK(appended_materials==103);
     CHECK(owner.completed_tick_index()==tick);
     std::printf("M5_CUMULATIVE_MATERIAL_REFUSALS descriptors=%u scope=PREDICATE_ONLY\n",appended_materials);
 

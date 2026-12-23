@@ -127,6 +127,10 @@ func advance(input: Dictionary, delta: float, material_probe: Callable = Callabl
 	if not str(_rear.fault).is_empty(): fault = "rear section: " + str(_rear.fault)
 	_last_step_usec = Time.get_ticks_usec() - started
 
+func set_visual_belt(enabled: bool) -> void:
+	super.set_visual_belt(enabled)
+	if is_instance_valid(_rear): _rear.set_visual_belt(enabled)
+
 func wheel_contacts() -> Array[Dictionary]:
 	var result: Array[Dictionary] = super.wheel_contacts()
 	for entry: Dictionary in result: entry["section"] = 0

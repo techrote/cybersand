@@ -910,7 +910,7 @@ void lava_wood_ownership_continuity() {
             phased?"phased-wave":"serial",detached?"detached":"grounded",falling?"falling":"trapped",
             static_cast<int>(temperature),static_cast<unsigned long long>(selected),static_cast<unsigned>(actual.state_b),
             static_cast<unsigned>(source.material),static_cast<int>(source.temperature));
-        CHECK(actual.material==Material::Wood && actual.state_a==71 && actual.state_b==64 && actual.temperature==900);
+        CHECK(actual.material==Material::Wood && actual.state_a==71 && actual.state_b==material_lifecycle::fuel_profile(Material::Wood).burn && actual.temperature==900);
         CHECK(source.material==Material::Lava && source.temperature==temperature);
         CHECK(owned_population(c,Material::Lava)==before_lava && before_lava==1);
         CHECK(owned_population(c,Material::Wood)==before_wood && before_wood==1);
@@ -987,7 +987,7 @@ void simultaneous_lava_and_acid_preserve_owner_transactions() {
                     static_cast<std::size_t>(x-bounds.x);
                 survivor=shard->payload(at);
             }
-            CHECK(survivor==Payload(Material::Wood,71,64,900));
+            CHECK(survivor==Payload(Material::Wood,71,material_lifecycle::fuel_profile(Material::Wood).burn,900));
         }
         if(detached)CHECK(c.accounting().external_ignitions==1);
         CHECK(c.after_owner_world_tick().outcome==Outcome::Stale);
@@ -1181,7 +1181,7 @@ void lava_observation_fences_and_inert_controls() {
         const bool ignited=control==Control::Fresh || control==Control::SourceRetired;
         const auto actual=shard->payload(cell);
         CHECK(actual.material==material.material && actual.state_a==71 && actual.temperature==900);
-        CHECK(actual.state_b==(ignited?64:0));
+        CHECK(actual.state_b==(ignited?material_lifecycle::fuel_profile(Material::Wood).burn:0));
         CHECK(c.accounting().external_ignitions==(ignited?1U:0U));
         CHECK(owned_population(c,Material::Lava)==(control==Control::SourceRetired?0U:1U));
         CHECK(c.after_owner_world_tick().outcome==Outcome::Stale);
@@ -1222,10 +1222,13 @@ void burning_world_capture_continues_while_sleeping_and_moving() {
     constexpr std::size_t cell = 4; // Centre of the tight one-cell payload plus port ring.
     CHECK(shard->payload(cell) == captured);
     auto expected = captured;
-    for (unsigned i = 0; i < 12 && expected.material != Material::Empty; ++i) {
+    for (unsigned i = 0; i < 12 && expected.material == Material::Wood; ++i) {
         const auto next_tick = coordinator.world().completed_tick_index() + 1;
-        const auto transition = chemistry::combustible(expected.material, expected.state_a,
+        auto transition = chemistry::combustible(expected.material, expected.state_a,
             expected.state_b, chemistry::lane_due(next_tick, x, y, 2, 191), false);
+        // The last step is terrain's own: one cell in eight leaves Ash, by the same draw.
+        if (transition.write && transition.material == Material::Empty &&
+            chemistry::random(next_tick, x, y, 15) < chemistry::fuel_profile(Material::Wood).ash) transition.material = Material::Ash;
         if (transition.write) expected = {transition.material, transition.state_a, transition.state_b, expected.temperature};
         auto poses = next_poses(coordinator);
         CHECK(poses.size() == 1);
@@ -1237,7 +1240,7 @@ void burning_world_capture_continues_while_sleeping_and_moving() {
         CHECK(shard->bounds() == stable_bounds); // Motion does not reseed logical lanes.
         install_geometry(coordinator);
     }
-    CHECK(expected.material == Material::Empty);
+    CHECK(expected.material == Material::Empty || expected.material == Material::Ash);
     CHECK(shard->counts().structural == 0);
     CHECK(coordinator.accounting().destroyed[static_cast<std::uint8_t>(Material::Wood)] == 1);
     CHECK(coordinator.accounting().created[static_cast<std::uint8_t>(Material::Smoke)] == 0);
@@ -1266,19 +1269,20 @@ void blocked_product_lifetime_and_draining_inventory() {
     for (std::size_t at = 0; at < shard->area(); ++at) if (shard->role(at) == Role::Product) product = at;
     CHECK(product < shard->area());
     if (product >= shard->area()) return;
-    CHECK(shard->payload(product).material == Material::Fire && shard->payload(product).state_a == 32);
+    constexpr unsigned life = material_lifecycle::kWoodFireLifetime;
+    CHECK(shard->payload(product).material == Material::Fire && shard->payload(product).state_a == life);
     CHECK(shard->schedule(product).birth_tick == coordinator.world().completed_tick_index());
     CHECK(shard->schedule(product).next_due_tick > shard->schedule(product).birth_tick);
     const auto birth = shard->schedule(product).birth_tick;
     const auto incarnation = shard->schedule(product).incarnation;
-    for (unsigned tick = 1; tick <= 32; ++tick) {
+    for (unsigned tick = 1; tick <= life; ++tick) {
         sleeping_step(coordinator);
         CHECK(shard->counts().products == 1);
         CHECK(shard->occupied(product) && !shard->structural(product));
         CHECK(coordinator.world().completed_tick_index() == birth + tick);
-        if (tick < 32) {
+        if (tick < life) {
             CHECK(shard->payload(product).material == Material::Fire);
-            CHECK(shard->payload(product).state_a == 32 - tick);
+            CHECK(shard->payload(product).state_a == life - tick);
             CHECK(shard->schedule(product).incarnation == incarnation);
         }
     }
@@ -1357,7 +1361,7 @@ void authentic_fire_output_world_smoke_and_receipt_retirement() {
     CHECK(product < shard->area());
     if (product >= shard->area()) return;
     const auto payload = shard->payload(product);
-    CHECK(payload.material == Material::Fire && payload.state_a == 32);
+    CHECK(payload.material == Material::Fire && payload.state_a == material_lifecycle::kWoodFireLifetime);
     const auto bounds = shard->bounds();
     const auto wx = bounds.x + product % bounds.width, wy = bounds.y + product / bounds.width;
     CHECK(coordinator.edit(wx, wy, {Material::Wall, 0, 0, 200}).outcome == Outcome::Accepted);
@@ -1385,7 +1389,7 @@ void authentic_fire_output_world_smoke_and_receipt_retirement() {
     auto altered = delivered; --altered.expected.state_a;
     CHECK(coordinator.emit(altered).outcome == Outcome::Stale);
     bool world_smoke = false;
-    for (unsigned tick = 0; tick < 40 && !world_smoke; ++tick) {
+    for (unsigned tick = 0; tick < material_lifecycle::kWoodFireLifetime + 8U && !world_smoke; ++tick) {
         sleeping_step(coordinator);
         world_smoke = world_population(coordinator, Material::Smoke) != 0;
     }
@@ -1815,7 +1819,9 @@ void historical_water_exposure_survives_geometry_and_rejects_replacement() {
         } else {
             CHECK(shard->payload(target).state_b == 0);
             CHECK(shard->payload(target).state_a == 177 && shard->payload(target).temperature == 520);
-            CHECK(shard->schedule(target).incarnation == incarnation);
+            // Ten steps from the end it had burnt far enough to stay as char, like a beam in place.
+            CHECK(shard->payload(target).material == Material::CharredTimber);
+            CHECK(shard->schedule(target).incarnation != incarnation);
             CHECK(coordinator.accounting().extinguished == 1 && coordinator.accounting().consumed_exposures == 1);
             CHECK(coordinator.world().quantity_ledger().water_visible == quantity);
             bool current_water = false;
@@ -1908,7 +1914,12 @@ void three_independent_burning_owners() {
         static_cast<std::uint8_t>(3 + 2 * i));
     CHECK(handles[0].id != handles[1].id && handles[1].id != handles[2].id);
     for (unsigned tick = 0; tick < 16; ++tick) sleeping_step(coordinator);
+    // With no transfer budget Ash cannot leave, so it is all that may remain; it then crumbles.
+    const auto ash = coordinator.accounting().created[static_cast<std::uint8_t>(Material::Ash)];
+    CHECK(ash <= 3 && coordinator.registry().inventory_counts().total() == ash);
+    if (ash != 0) for (unsigned tick = 0; tick < 640; ++tick) sleeping_step(coordinator);
     CHECK(coordinator.registry().inventory_counts().total() == 0);
+    CHECK(coordinator.accounting().expired[static_cast<std::uint8_t>(Material::Ash)] == ash);
     CHECK(coordinator.accounting().promoted[static_cast<std::uint8_t>(Material::Wood)] == 3);
     CHECK(coordinator.accounting().destroyed[static_cast<std::uint8_t>(Material::Wood)] == 3);
     CHECK(coordinator.accounting().created[static_cast<std::uint8_t>(Material::Fire)] == 0);

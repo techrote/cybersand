@@ -53,6 +53,25 @@ var _wheel_rows: Array[Dictionary] = []
 var _history: Array[Dictionary] = []
 var _observation: Dictionary = {}
 var _last_input: Dictionary = {}
+# The review launcher selects the physical package at construction. No
+# replacement of mounts while a machine is carrying a load. The reference
+# light and articulated carriers already have adequate reduction.
+const TRAVEL_KITS := {
+	"proteus": {"span": 0.94},
+	"mammoth": {"pad": 9.0},
+	"recovery_crawler": {"span": 0.94, "pad": 9.0},
+	"terraformer": {"pad": 9.0},
+	"grading_dozer": {"pad": 9.0},
+	"excavator": {"pad": 9.0},
+	"front_loader": {"span": 0.94, "pad": 6.0},
+	"precision_excavator": {"span": 0.94, "pad": 9.0, "angle": 36.0, "reach": 0.84},
+	"atlas": {"span": 1.0, "pad": 9.0, "high_lift": true}
+}
+var _travel_kit: Dictionary = {}
+
+var _wrap_belt := OS.get_environment("CYBERSAND_TRACK_WRAP") == "1"
+var _visual_travel := PackedFloat32Array()
+var _trial_enabled := OS.get_environment("CYBERSAND_TRACK_TRIAL") == "1"
 var _belt_omega: float = 0.0
 var _belt_phase: float = 0.0
 var _tread_phase: float = 0.0
@@ -92,6 +111,7 @@ func configure(specification: Dictionary, origin: Vector2, space: RID = RID()) -
 	if not fault.is_empty() or not origin.is_finite():
 		return ERR_INVALID_DATA
 	definition = specification.duplicate(true)
+	_travel_kit = TRAVEL_KITS.get(definition.id,{}) if _trial_enabled and definition.track_architecture == "raycast_virtual" else {}
 	_tick = 0
 	_completed_tick = 0
 	_water_observation.clear()
@@ -150,6 +170,7 @@ func configure(specification: Dictionary, origin: Vector2, space: RID = RID()) -
 
 func _support_span() -> float:
 	var ratio: float = float(definition.get("support_span_ratio", 0.72)) if str(definition.track_architecture)=="raycast_virtual" else 0.72
+	ratio = maxf(float(_travel_kit.get("span",ratio)),ratio)
 	return Vector2(definition.chassis_size).x * ratio
 
 func _make_body(size: Vector2, body_mass: float, origin: Vector2, circle: bool) -> RigidBody2D:
@@ -348,7 +369,13 @@ func advance(input: Dictionary, delta: float, material_probe: Callable = Callabl
 		_terrain_assist_scale = 1.0
 		if _terrain_assist_active:
 			_terrain_assist_scale = DriveAssist.demand_scale(drive,brake,_locomotion_mass(),float(definition.chassis_mass),_completed_tick>0 and _completed_tick==_tick,_wheel_rows,_transport_velocity.dot(_pose(_chassis).x))
-		_raycast_track_tick(drive*_terrain_assist_scale, brake, delta, material_probe)
+		# Work commands keep the normal reduction. Terrain assist governs its
+		# own demand during a haul; do not stack a second speed controller.
+		var travel_drive := not _travel_kit.is_empty() and _approach_run > 0.0 and _traction_control > 0.0 \
+			and not (_brace or _terrain_assist_active or brake or bool(input.get("tool",false)) \
+				or bool(input.get("winch",false)) or bool(input.get("anchor",false)) \
+				or bool(input.get("outriggers",false)) or absf(float(input.get("reel",0.0))) > 0.001)
+		_raycast_track_tick(drive*_terrain_assist_scale, brake, delta, material_probe, travel_drive)
 		_tread_phase = fposmod(_tread_phase+_belt_omega*float(definition.wheel_radius)*delta/VirtualTreads.PITCH,1.0)
 	else:
 		_sampled_track_tick(drive, brake, delta, material_probe)
@@ -605,6 +632,7 @@ func _desired_motor_torque(drive: float, brake: bool, omega: float, count: int =
 func _configure_raycast_track() -> void:
 	if _raycast_track != null: _raycast_track.shutdown()
 	_raycast_track = RaycastTrack.new()
+	_visual_travel.clear()
 	_raycast_rows.clear()
 	_raycast_terrain_rows.clear()
 	_raycast_track.configure(self, _chassis, {
@@ -625,10 +653,12 @@ func _configure_raycast_track() -> void:
 		"drive_slew": definition.get("drive_slew", float(definition.target_speed) * 2.0),
 		"active_suspension": true,
 		"terrain_mu": float(definition.traction),
-		"approach_angle": float(definition.get("approach_angle", 40.0)),
+		"approach_angle": float(definition.get("approach_angle", _travel_kit.get("angle", 40.0))),
+		"high_lift": bool(_travel_kit.get("high_lift",false)),
+		"travel_pad": float(_travel_kit.get("pad",0.0)),
 		"track_width": 3.0})
 
-func _raycast_track_tick(drive: float, brake: bool, delta: float, material_probe: Callable) -> void:
+func _raycast_track_tick(drive: float, brake: bool, delta: float, material_probe: Callable, travel_drive: bool) -> void:
 	var pose: Transform2D = _pose(_chassis)
 	var radius: float = float(definition.wheel_radius)
 	var travel: float = float(definition.suspension_travel)
@@ -654,11 +684,12 @@ func _raycast_track_tick(drive: float, brake: bool, delta: float, material_probe
 		"max_power": maximum_force * float(definition.target_speed),
 		# TRACKED-GROUND-003: optional inclined track runs; 0 is the unchanged model.
 		"approach_run": _approach_run,
-		"approach_reach": float(definition.get("approach_reach", 1.0)),
+		"approach_reach": float(definition.get("approach_reach", _travel_kit.get("reach", 1.0))),
 		# TRACKED-GROUND-002: "coupled" folds run load on native soil into the
 		# end station's terrain row; "rigid" lets runs bear only on rigid supports.
 		"approach_terrain": str(definition.get("approach_terrain", "coupled")),
-		"traction_control": _traction_control}
+		"traction_control": _traction_control,
+		"climb_trial": travel_drive}
 	_raycast_rows = _raycast_track.step(delta, {"left": drive, "right": drive, "brake": 1.0 if brake else 0.0}, Callable(self, "_contact").bind(material_probe), operating)
 	_raycast_terrain_rows = _raycast_track.terrain_rows()
 	var diagnostics: Dictionary = _raycast_track.diagnostics()
@@ -688,6 +719,8 @@ func _raycast_track_tick(drive: float, brake: bool, delta: float, material_probe
 			"dynamic_support": bool(a.dynamic_support)}
 		_applied_traction += traction
 		belt_speed += float(a.belt_speed)
+	if _wrap_belt:
+		VirtualTreads.update_strokes(_visual_travel, _wheel_rows, delta)
 	_belt_omega = belt_speed / float(_mounts.size()) / radius
 	_motor_torque = _applied_traction * radius
 
@@ -865,6 +898,11 @@ func _locomotion_mass() -> float:
 		if is_instance_valid(body) and (body not in _bodies or body in _released): total += body.mass
 	return total
 
+func set_visual_belt(enabled: bool) -> void:
+	_wrap_belt = enabled
+	_visual_travel.clear()
+	queue_redraw()
+
 func wheel_contacts() -> Array[Dictionary]:
 	return _wheel_rows.duplicate(true)
 
@@ -886,7 +924,7 @@ func refresh_observation() -> Dictionary:
 		"linear_velocity": velocity, "angular_velocity": _omega(_chassis),
 		"transport_velocity": _transport_velocity, "travel_speed": _transport_velocity.dot(pose.x),
 		"native_contact_queries": _native_queries, "surface_frame_samples": _surface_frame_samples,
-		"surface_height_samples": _surface_height_samples, "native_contact_query_limit": _mounts.size() * 5,
+		"surface_height_samples": _surface_height_samples, "native_contact_query_limit": (_raycast_track.probe_limit() if _raycast_track != null else _mounts.size()) * 5,
 		"acceleration_estimate": _acceleration, "mass": _assembly_mass(),
 		"chassis_mass": _chassis.mass, "center_of_mass": pose * _chassis.center_of_mass,
 		"assembly_center_of_mass": assembly_center_of_mass(),
@@ -1153,14 +1191,27 @@ func _draw() -> void:
 	for index: int in range(_mounts.size()):
 		var row: Dictionary = _wheel_rows[index]
 		var fallback: Vector2 = pose * (_mounts[index] + Vector2.DOWN * float(definition.suspension_rest))
-		centers.append(local_from_world * Vector2(row.get("center", fallback)))
+		if _wrap_belt and _raycast_track != null:
+			# Wheels stay on their struts in the completed chassis frame. A
+			# change in the terrain normal must not move an axle sideways.
+			var stroke := _visual_travel[index] if index < _visual_travel.size() else float(definition.suspension_rest)
+			centers.append(local_from_world * (pose * (_mounts[index] + Vector2.DOWN * stroke)))
+		else:
+			centers.append(local_from_world * Vector2(row.get("center", fallback)))
 	if centers.size()>1 and _raycast_track!=null:
 		var forward: Vector2=((local_from_world*(pose.origin+pose.x))-(local_from_world*pose.origin)).normalized()
-		var belt: PackedVector2Array=VirtualTreads.outline(centers,forward,radius+1.0)
-		if belt.size()>1:
-			draw_polyline(belt,Color(0.12,0.15,0.17),3.0,false)
-			for mark: Vector4 in VirtualTreads.marks(belt,_tread_phase):
-				draw_line(Vector2(mark.x,mark.y),Vector2(mark.z,mark.w),Color(0.39,0.43,0.45),0.8,false)
+		if _wrap_belt:
+			var mounts_local := PackedVector2Array()
+			for mount: Vector2 in _mounts:
+				mounts_local.append(local_from_world * (pose * mount))
+			VirtualTreads.draw_wrap(self, centers, mounts_local, forward, radius, tint, _tread_phase)
+			radius = minf(radius - 1.55, _mounts[0].distance_to(_mounts[1]) * 0.45)
+		else:
+			var belt: PackedVector2Array=VirtualTreads.outline(centers,forward,radius+1.0)
+			if belt.size()>1:
+				draw_polyline(belt,Color(0.12,0.15,0.17),3.0,false)
+				for mark: Vector4 in VirtualTreads.marks(belt,_tread_phase):
+					draw_line(Vector2(mark.x,mark.y),Vector2(mark.z,mark.w),Color(0.39,0.43,0.45),0.8,false)
 	elif centers.size() > 1 and _linked_track == null:
 		var outline := PackedVector2Array()
 		for center: Vector2 in centers:
@@ -1176,6 +1227,8 @@ func _draw() -> void:
 		draw_arc(center, radius - 0.5, 0.0, TAU, 12, tint.darkened(0.4), 1.0)
 		var angle: float = _pose(_wheels[index]).get_rotation() if index < _wheels.size() else _belt_phase
 		draw_line(center - Vector2.RIGHT.rotated(angle) * (radius - 1.0), center + Vector2.RIGHT.rotated(angle) * (radius - 1.0), tint, 1.0)
+		if _wrap_belt and _raycast_track != null:
+			draw_circle(center, 1.2, tint.lightened(0.22))
 		if show_overlay:
 			draw_line(local_from_world * (pose * _mounts[index]), center, Color(0.35, 0.80, 0.93), 1.0)
 			if bool(row.get("contact", false)):

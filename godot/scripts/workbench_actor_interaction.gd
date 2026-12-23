@@ -11,6 +11,8 @@ const PLACE_TOOL := 6
 var bench: Control
 var settings: Dictionary = DEFAULT_SETTINGS.duplicate()
 var placement: Dictionary = {}
+var stamp_preview: Dictionary = {}
+
 var _source: Dictionary = {}
 var _offset := Vector2.ZERO
 var _overlay: Control

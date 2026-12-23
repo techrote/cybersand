@@ -42,6 +42,69 @@ var _m5_motion_contract: String = "shared_uniform60"
 
 var _compact_capacity: int = 4
 
+const ActorBinding = preload("res://scripts/object_shard_actor_binding.gd")
+var _shared_actors: RefCounted
+var shared_sample: Dictionary = {}
+var shared_result: Dictionary = {}
+var shared_refusal: Dictionary = {}
+var shared_contact_trace_enabled := false
+
+
+func bind_workbench_actors(session: Node) -> Dictionary:
+	# The caller has handed off the existing actor space and removed its
+	# old static terrain. Seed the immutable masks before first discovery.
+	if not _material_boundary() or _interval_phase != "idle" or _interval_id != 0 \
+			or _shared_actors != null or not _material_bodies.is_empty() or _m5_enabled:
+		return {"accepted":false, "reason":"shared_initial_boundary"}
+	if not _same_time(_material_gravity, MATERIAL_GRAVITY) or _m5_motion_contract != "shared_uniform60":
+		return {"accepted":false, "reason":"shared_structures_gravity"}
+	var candidate := ActorBinding.new()
+	var failure := candidate.bind(self, session)
+	if not failure.is_empty():
+		return {"accepted":false, "reason":failure}
+	var sample: Dictionary = candidate.seed(self)
+	if sample.is_empty():
+		return _material_hold("shared_initial_occupancy")
+	_shared_actors = candidate
+	shared_sample = sample
+	return {"accepted":true, "reason":"shared_actors_bound", "session":sample.session,
+		"epoch":sample.epoch, "actor_parts":sample.bodies.size(), "proxies":sample.states.size() / 17}
+
+
+func shared_contact_trace() -> Array:
+	if not _on_owner_thread() or _shared_actors == null: return []
+	return _shared_actors.trace.duplicate(true)
+
+
+func advance_segment(full_evidence: bool = true) -> Dictionary:
+	if _shared_actors != null and _on_owner_thread() and _interval_phase == "prepared":
+		var issue: String = _shared_actors.ready(self, _completed_segments == 0)
+		if not issue.is_empty(): return _interval_refuse(issue)
+	return super.advance_segment(full_evidence)
+
+
+func complete_interval() -> Dictionary:
+	var result: Dictionary = super.complete_interval()
+	if not result.get("accepted",false) or _shared_actors == null: return result
+	# A geometry continuation or a fresh discovery can change occupancy.
+	# Freeze Workbench response at the completed native tick, before either
+	# continuation or rig callback, and keep it paired with that last sample.
+	var response: Dictionary = _completed_hulls if not _completed_hulls.is_empty() else _native_world.workbench_coupling_results()
+	_completed_hulls = {}
+	shared_sample = _shared_actors.complete(self)
+	if shared_sample.is_empty():
+		return _interval_quarantine("shared_actor_completion")
+	if not response.get("valid",false) or response.get("sample_tick",-1) != _native_tick_before \
+			or response.get("session") != shared_sample.session or response.get("epoch") != shared_sample.epoch:
+		return _interval_quarantine("shared_actor_response_frontier")
+	shared_result = response
+	if shared_refusal.get("interval",-1) == _interval_id:
+		result["unsupported_requests"] = shared_refusal.counts.duplicate()
+	result["actor_step"] = _shared_actors.session.tick
+	result["actor_session"] = shared_sample.session
+	result["actor_epoch"] = shared_sample.epoch
+	return result
+
 
 func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
 		gravity: float = MATERIAL_GRAVITY, native_motion_contract: String = "shared_uniform60", compact_capacity: int = 4) -> Dictionary:
@@ -100,10 +163,16 @@ func _material_hold(reason: String, detail: Dictionary = {}) -> Dictionary:
 		"requires_world_replacement":true,"consumed_delta":_consumed_delta}
 
 
-func _read_material_frame(full_evidence: bool = true) -> bool:
+var _installed_grid: Array = []
+
+
+func _read_material_frame(full_evidence: bool = true, frozen_grid: bool = false) -> bool:
 	# This private synchronization frame is never a public/presentation cache.
 	# material_snapshot() always asks native for fresh complete current carriers.
-	_material_frame = _native_world.object_shard_snapshot(false,full_evidence)
+	if frozen_grid and not full_evidence and _native_world.has_method("object_shard_sync_snapshot"):
+		_material_frame = _native_world.object_shard_sync_snapshot()
+	else:
+		_material_frame = _native_world.object_shard_snapshot(false,full_evidence)
 	return (_material_frame.get("ok",false) and int(_material_frame.get("session",0)) == _material_session
 		and int(_material_frame.get("world_incarnation",0)) == _material_incarnation)
 
@@ -117,7 +186,7 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 		return {"accepted":false,"reason":"material_boundary","fault":_material_fault}
 	var deferred: Dictionary = {}
 	for operation: int in range(maximum_operations):
-		if not _read_material_frame(false):
+		if not _read_material_frame(false,true):
 			return _material_hold("native_material_readback")
 		var reabsorption: Dictionary = _material_frame.get("reabsorption",{})
 		if reabsorption.get("present",false):
@@ -169,7 +238,9 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 				_:
 					return _material_hold("unknown_promotion_phase",promotion)
 			continue
-		var terrain: Dictionary = _install_material_terrain()
+		# Normal reconciliation uses the complete live shape validation,
+		# but only a promotion or repair needs per-chunk receipts.
+		var terrain: Dictionary = _install_material_terrain(false)
 		if not terrain.get("accepted",false):
 			return terrain
 		var retained: Dictionary = {}
@@ -189,7 +260,7 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 				continue
 			if str(discovery.get("outcome","")) not in ["Busy","Capacity","Unsupported","UnknownBoundary"]:
 				return _material_hold("native_discovery",discovery)
-			if not _read_material_frame(false):
+			if not _read_material_frame(false,true):
 				return _material_hold("native_discovery_readback")
 			if not _material_frame.admission.get("census_complete",false):
 				continue
@@ -204,6 +275,11 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 
 
 func begin_interval(segment_count: int, interval_delta: float = 1.0 / 60.0) -> Dictionary:
+	if _shared_actors != null and _on_owner_thread():
+		if not _same_time(interval_delta, ActorBinding.DELTA):
+			return _interval_refuse("shared_actors_require_60hz_interval")
+		var issue: String = _shared_actors.ready(self)
+		if not issue.is_empty(): return _interval_refuse(issue)
 	if _m5_enabled and _m5_motion_contract == "shared_uniform60" and int(m5_status().get("motion_active",0)) > 0:
 		var contract: Dictionary = m5_motion_contract()
 		if not contract.get("accepted",false):
@@ -219,7 +295,13 @@ func begin_interval(segment_count: int, interval_delta: float = 1.0 / 60.0) -> D
 	return super.begin_interval(segment_count,interval_delta)
 
 
-func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] = []) -> Dictionary:
+# 0 = legacy API, 1 = native cohort and worker hulls, 2 = also join a
+# motion job per segment (diagnostic only, adds a dependency barrier).
+var worker_mode: int = (2 if "--segment-worker" in OS.get_cmdline_user_args() else 1) \
+	if "--independent-simulation" in OS.get_cmdline_user_args() else 0
+
+
+func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] = [], background: bool = false) -> Dictionary:
 	# A prepared or frozen transfer intentionally differs from its last live
 	# mechanical observation. Refuse before validating or stepping that resource.
 	if _m5_pending:
@@ -244,7 +326,9 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 	if not admitted.get("accepted",false):
 		return admitted
 	for index: int in range(segment_count):
-		var prepared: Dictionary = prepare_segment()
+		var preparing := Time.get_ticks_usec()
+		var prepared: Dictionary = prepare_segment(worker_mode if background else 0)
+		_cost("prepare_usec", Time.get_ticks_usec() - preparing)
 		if not prepared.get("accepted",false):
 			return prepared
 		# This synchronous owner consumes only success/accounting here. Any
@@ -252,6 +336,12 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 		var advanced: Dictionary = advance_segment(false)
 		if not advanced.get("accepted",false):
 			return advanced
+	if background and _native_world.has_method("mechanical_async_submit") and _native_world.mechanical_async_submit(_lease_request()):
+		return {"pending":true,"accepted":false}
+	return finish_material_interval()
+
+
+func finish_material_interval() -> Dictionary:
 	var completed: Dictionary = complete_interval()
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("complete_interval")
@@ -513,6 +603,8 @@ func _trace_motion(phase: String) -> void:
 
 
 func _after_native_segment() -> void:
+	if shared_contact_trace_enabled and _shared_actors != null:
+		_shared_actors.record_segment_contacts(self)
 	_trace_motion("native")
 	if diagnostic_step_observer.is_valid():
 		diagnostic_step_observer.call("native")
@@ -591,6 +683,10 @@ func _after_mechanical_step() -> void:
 
 
 func _before_mechanical_segment() -> void:
+	if _shared_actors != null:
+		shared_sample = {}
+		shared_result = {}
+		_shared_actors.prepare(_completed_segments == 0)
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("before_step")
 	if _supported_rest_enabled:
@@ -926,7 +1022,7 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 		"reason": str(constrained.get("reason", "contact_response_refused")),
 		"native_receipt": constrained, "observation": corrected}
 
-func _native_segment_payload(observation: Dictionary) -> Dictionary:
+func _material_motion_payload(observation: Dictionary) -> Dictionary:
 	var poses: Array = []
 	if (int(observation.get("generation",0)) != _generation
 		or int(observation.get("roster_revision",0)) != _roster_revision
@@ -953,7 +1049,19 @@ func _native_segment_payload(observation: Dictionary) -> Dictionary:
 			"pose_serial":_material_pose_serial,"x":values[offset],"y":values[offset + 1],
 			"rotation":rotation,"vx":values[offset + 3],"vy":values[offset + 4],
 			"angular_velocity":values[offset + 5],"sleeping":values[offset + 9] != 0.0})
-	return {"poses":poses,"workbench_sample":{}}
+	return {"poses":poses}
+
+
+func _native_segment_payload(observation: Dictionary) -> Dictionary:
+	var payload := _material_motion_payload(observation)
+	if payload.is_empty(): return {}
+	var immutable: Dictionary = {}
+	if _shared_actors != null:
+		immutable = _shared_actors.sample(self)
+		if immutable.is_empty():
+			return {} # A step was consumed. Quarantine instead of silently dropping occupancy.
+	payload["workbench_sample"] = immutable
+	return payload
 
 
 # Owner-side witness for a refused commit: every body whose rectangles leave the
@@ -1299,18 +1407,32 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 	return reconciled
 
 
-func _install_material_terrain() -> Dictionary:
+func _install_material_terrain(receipts: bool = true) -> Dictionary:
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("before_terrain")
-	var result: Dictionary = _install_material_terrain_inner()
+	var result: Dictionary = _install_material_terrain_inner(receipts)
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("terrain_install")
 	return result
 
 
-func _install_material_terrain_inner() -> Dictionary:
+func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 	var started: int = Time.get_ticks_usec()
 	var chunks: Array = _material_frame.get("terrain_chunks",[])
+	# Reuse only the completed immutable grid's structural preflight. A new
+	# snapshot can never certify live Rapier state. Read every shape back on
+	# the owner thread even on hits, and use normal installation for edits.
+	if not want_receipts and is_same(chunks,_installed_grid) and chunks.is_read_only() \
+			and _material_terrain.size() == chunks.size():
+		for chunk: Dictionary in chunks:
+			var installed: Dictionary = _material_terrain.get(int(chunk.id),{})
+			if installed.is_empty() or installed.revision != chunk.revision or installed.digest != chunk.digest:
+				return _material_hold("material_terrain_stale")
+			if not _material_shapes_match(installed.node.get_rid(),chunk.rectangles):
+				return _material_hold("material_terrain_current_readback")
+		_terrain_usec = Time.get_ticks_usec() - started
+		return {"accepted":true,"chunks":[]}
+	_installed_grid = []
 	if chunks.size() > MAX_TERRAIN_CHUNKS:
 		return _material_hold("material_terrain_capacity")
 	# The ordinary bridge applies this global ceiling before installing any
@@ -1328,15 +1450,16 @@ func _install_material_terrain_inner() -> Dictionary:
 				"rectangle_count":total_rectangles,"rectangle_capacity":MAX_HARD_SURFACE_RECTANGLES})
 	var receipts: Array = []
 	var present: Dictionary = {}
+	var missing := {}
 	for chunk: Dictionary in chunks:
 		var id: int = int(chunk.id)
 		if present.has(id):
 			return _material_hold("material_terrain_duplicate")
 		present[id] = true
+		# Every rectangle was validated in the complete preflight above.
+		# Always retain the subsequent live PhysicsServer shape comparison.
 		var rectangles: PackedInt32Array = chunk.rectangles
-		if not _valid_material_rectangles(rectangles,4096):
-			return _material_hold("material_terrain_shapes")
-		var previous: Dictionary = _material_terrain.get(id,{})
+		var previous: Dictionary = _material_terrain.get(id,missing)
 		if not previous.is_empty() and (int(chunk.revision) < int(previous.revision)
 			or (int(chunk.revision) == int(previous.revision) and str(chunk.digest) != str(previous.digest))):
 			return _material_hold("material_terrain_stale")
@@ -1365,7 +1488,7 @@ func _install_material_terrain_inner() -> Dictionary:
 		var installed: Dictionary = _material_terrain[id]
 		if not _material_shapes_match(installed.node.get_rid(),rectangles):
 			return _material_hold("material_terrain_current_readback")
-		receipts.append({"id":id,"revision":installed.revision,"digest":installed.digest})
+		if want_receipts: receipts.append({"id":id,"revision":installed.revision,"digest":installed.digest})
 	# Native snapshot() is the complete fixed grid, including empty chunks.
 	# Empty rows replace the old shape set above; absent IDs retire their node.
 	for old_id: Variant in _material_terrain.keys():
@@ -1373,6 +1496,8 @@ func _install_material_terrain_inner() -> Dictionary:
 			var retired: Dictionary = _material_terrain[old_id]
 			retired.node.free()
 			_material_terrain.erase(old_id)
+	if chunks.is_read_only():
+		_installed_grid = chunks
 	_terrain_usec = Time.get_ticks_usec() - started
 	return {"accepted":true,"chunks":receipts}
 
@@ -1867,6 +1992,9 @@ func continue_m5_micro_retirement(stop_after: String = "", max_operations: int =
 
 
 func request_world_support_removal(cells: Array[Vector2i]) -> Dictionary:
+	if _shared_actors != null and not _shared_actors.current(self):
+		return {"accepted":false,"reason":"world_support_stale_shared_session"}
+
 	if not _material_boundary() or _m5_pending or cells.is_empty() or cells.size()>256:
 		return {"accepted":false,"reason":"world_support_completed_owner_boundary_required"}
 	if _m5_enabled and int(m5_status().get("microfragment_count",0))>0:
@@ -1906,7 +2034,13 @@ func request_world_support_removal(cells: Array[Vector2i]) -> Dictionary:
 			woken.append(int(id))
 	refresh_dynamic_states()
 	_publish()
-	var payload: Dictionary = _native_segment_payload(observe())
+	# A paused removal publishes the material wake, without consuming an actor
+	# segment. Sampling the actor bridge here would require a real Rapier step
+	# and can drain controller requests or invalidate the complete pose list.
+	if _shared_actors != null and not _shared_actors.current(self):
+		return _material_hold("world_support_lost_shared_session",receipt)
+	var payload := _material_motion_payload(observe())
+	if payload.is_empty(): return _material_hold("world_support_pose_publication",receipt)
 	var acknowledged: Dictionary = _native_world.object_shard_accept_motion(payload.get("poses",[]))
 	if not acknowledged.get("ok",false):
 		return _material_hold("world_support_wake_publication",{"removal":receipt,"wake":acknowledged})
@@ -2006,6 +2140,11 @@ func _finish_material_retirement() -> void:
 	if (not _material_retirement_pending or _initialized or _stepping or _interval_dispatch
 		or _native_retirement_pending or _native_world != null):
 		return
+	# Base shutdown restores automatic integration. The shared Workbench
+	# graph can outlive us until the next retirement retry. Never give
+	# those actors an automatic step between manual retirement and release.
+	if _shared_actors != null and _material_world_custody != null:
+		PhysicsServer2D.space_set_active(_material_world_custody.space,false)
 	if _m5_micro_destination != null:
 		var retired: Dictionary = _m5_micro_destination.close_after_owner_retirement()
 		if not retired.get("resources_retired",false):
@@ -2019,10 +2158,15 @@ func _finish_material_retirement() -> void:
 		if is_instance_valid(record.node):
 			record.node.free()
 	_material_bodies.clear()
+	_installed_grid = []
 	_material_terrain.clear()
 	_material_frame.clear()
 	_material_host = null
 	_material_world_custody = null
+	_shared_actors = null
+	shared_sample = {}
+	shared_result = {}
+	shared_refusal = {}
 	_material_retirement_pending = false
 
 

@@ -12,7 +12,8 @@ namespace cybersand::material_baseline {
 
 // Finite Workbench authored material layout, not a physical-state checkpoint.
 // The portable payload is exactly two little-endian bytes for each row-major
-// stored ID. Material's current catalogue remains unchanged (including holes).
+// stored ID; the high byte is the authored look (material_finish.hpp), zero by default.
+// Material's current catalogue remains unchanged (including holes).
 inline constexpr std::int32_t kSchema = 1;
 inline constexpr std::int32_t kMinimumSide = 512;
 inline constexpr std::int32_t kMaximumSide = static_cast<std::int32_t>(setup::kMaximumFiniteSetupSide);
@@ -43,8 +44,8 @@ inline void validate(std::span<const std::uint8_t> bytes, std::int32_t width, st
     if (bytes.size() != byte_count(width, height))
         throw std::invalid_argument("Material baseline payload length differs from complete LE16 plane");
     for (std::size_t index = 0; index < bytes.size() / kCellBytes; ++index)
-        if (!valid_material(decode(bytes, index)))
-            throw std::invalid_argument("Material baseline contains an unsupported stored material ID");
+        if (!material_finish::valid_value(decode(bytes, index)))
+            throw std::invalid_argument("Material baseline contains an unsupported stored material ID or look");
 }
 
 // Exclusive external owner only, between ticks. No synchronization is added:
@@ -67,7 +68,7 @@ inline void copy(const World& world, std::span<std::uint8_t> destination,
             if (!valid_material(id))
                 throw std::logic_error("Native stored material is unsupported by the current catalogue");
             destination[offset++] = static_cast<std::uint8_t>(id & 255U);
-            destination[offset++] = static_cast<std::uint8_t>(id >> 8U);
+            destination[offset++] = world.stored_finish(x, y);
         }
     }
 }

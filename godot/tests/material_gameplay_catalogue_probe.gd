@@ -27,4 +27,4 @@ func _initialize() -> void:
 	print("MIG001_CATALOGUE allocated=",catalogue.get("allocated_slots",-1),
 		" paint_ids=",paint.size()," nonempty=",paint.size()-1,
 		" sha256=",FileAccess.get_sha256(output))
-	quit(0 if catalogue.get("allocated_slots",0)==198 and paint.size()==197 and 10 not in paint else 1)
+	quit(0 if catalogue.get("allocated_slots",0)==235 and paint.size()==234 and 10 not in paint else 1)

@@ -3,7 +3,12 @@ extends VBoxContainer
 const FlightWorkbench = preload("res://scripts/pixelflyers/workbench_flight.gd")
 var pixel_flight = FlightWorkbench.new()
 var _flight_status := Label.new()
-var _flight_view := false
+# One shelf, one optional compact view. Only Flight captures painting.
+enum ActivityView { EDIT, BOAT, FLIGHT }
+var _activity_view := ActivityView.EDIT
+var _shelf_was_collapsed := false
+var _flight_view: bool:
+	get: return _activity_view == ActivityView.FLIGHT
 var _flight_lab_button: Button
 var _flight_view_button: Button
 var _flight_reset_button: Button
@@ -33,6 +38,8 @@ var input_policy: Node
 var camera_navigation: Node
 var actions: Node
 var _pending_sandbox_demo := ""
+var _pending_track_course := ""
+
 var _generated_dialog := preload("res://scripts/workbench_generator_dialog.gd").new()
 var _materials_lab_window: Window
 var _materials_lab_panel: Control
@@ -66,6 +73,8 @@ var _pilot_instance_id := 0
 var _pending_pilot_id := -1
 var _pilot_returns: Dictionary = {}
 var _roster_models: Array[String] = []
+var _pilot_by_instance := "--pilot-by-instance" in OS.get_cmdline_user_args()
+
 var _model_ids: Array[String] = []
 var _actor_panel: Window
 var _actor_configuration_button: Button
@@ -86,6 +95,10 @@ var _roster := OptionButton.new()
 var _actor_action: String = ""
 var _liquid_action := false
 var _pending_request_serial := 0
+# A committed but unadopted World cannot be edited through the retained
+# document. Only fresh construction, never a retained patch, clears this.
+var adoption_hold := ""
+var holds: HBoxContainer
 # Presentation receipt only: do not announce a loaded start until its existing
 # owner transaction acknowledges. Failure clears this alongside that request.
 var _authored_load_notice_serial := 0
@@ -93,6 +106,8 @@ var _instances := OptionButton.new()
 var _material := OptionButton.new()
 var _response := OptionButton.new()
 var _camera := OptionButton.new()
+var simulation_scope := preload("res://scripts/workbench_simulation_scope.gd").new()
+
 var _applied_camera_mode := 0
 var _focus_pending: bool = false
 var _brush := SpinBox.new()
@@ -134,6 +149,41 @@ var _last_status_ms := -1000
 var _runtime_label := ""
 var _processor_label := ""
 var workspace_layout: Node
+var scene_composer: RefCounted
+var _start_in_drive := "--drive" in OS.get_cmdline_user_args()
+var _start_in_patterns := "--patterns" in OS.get_cmdline_user_args()
+var _start_in_paint := "--paint-desk" in OS.get_cmdline_user_args()
+var _start_in_playbook := "--playbook" in OS.get_cmdline_user_args()
+
+var _start_in_scene := "--compose" in OS.get_cmdline_user_args() or _start_in_drive
+
+var goal: Control
+var wideworld: Node
+var fieldwork: Control
+
+var frontier: Node
+var test_play: Node
+var run_desk: Control
+var navigator: Control
+var patterns: Control
+
+var layouts: Node
+
+
+var study := preload("res://scripts/workbench_material_study.gd").new()
+
+const Aviary = preload("res://scripts/depth/workbench_aviary.gd")
+const ExemplarMaps = preload("res://scripts/workbench_exemplar_maps.gd")
+
+
+
+var yard: Node
+var playbook: Window
+var helm: Control
+var route: Control
+
+
+
 # WCX/BW-001 experimental Water spray controls (separate owner script).
 var water_lab := preload("res://scripts/workbench_water_lab.gd").new()
 var water_spray := preload("res://scripts/workbench_water_spray_panel.gd").new()
@@ -143,6 +193,8 @@ var reciprocal_panel: Control
 # Created only by the explicit Strata action or a layered document load. The
 # ordinary startup keeps its existing World, presentation and publication path.
 var strata: Node
+var lighting: PopupPanel
+var display: PopupPanel
 # A launcher receipt is emitted only after the existing worker acknowledges the
 # first ordinary canvas. Argument recognition alone is not successful startup.
 var _launch_admission_emitted := false
@@ -320,7 +372,9 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_button(row,"Structures / Mechanics…",func() -> void: host.open_workbench_mechanics())
 	_button(row,"Destruction Workshop (Experimental)…",func() -> void: workspace_layout.request_launcher_exit("destruction_workshop"))
 	_button(row,"Strata Theatre…",open_strata)
-	_button(row,"Water Lab…",water_lab.open)
+	_button(row,"Water Lab…",func() -> void:
+		if pixelboats._pilot_view: pixelboats.open_water_lab()
+		else: water_lab.open())
 	_button(row,"Boating…",pixelboats.open)
 	_flight_lab_button = _button(row,"Flight & Wind Lab…",pixel_flight.open)
 	_flight_view_button = _button(row,"Flight view",func() -> void: set_flight_view(not _flight_view))
@@ -335,6 +389,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_picker(row,_camera,["Free camera","Follow selected","Overview"],func(i: int) -> void: set_camera(i))
 	_button(row,"−",func() -> void: zoom_by(1))
 	_button(row,"+",func() -> void: zoom_by(-1))
+	_button(row,"Display…",func() -> void: display.open()).tooltip_text = "Fullscreen, resolution, cell size and lighting. Alt+Enter toggles fullscreen."
 	_actor_configuration_button = _button(row,"Configuration…",open_actor_composition)
 	_button(row,"Art batches",open_art_batches)
 	_button(row,"Batch Lab…",open_batch_lab)
@@ -416,6 +471,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_details_scroll.add_child(_details)
 	_details.visibility_changed.connect(_details_visibility_changed)
 	_details.hide()
+	simulation_scope.mount(self,_row(_details))
 	row = _row(_details)
 	for key: String in Setup.DEFAULT_OPTIONS:
 		var low := 5.0 if key == "budget" else (1.0 if key == "boost_multiplier" else (0.01 if key in ["mass_multiplier","inertia_multiplier"] else 0.0))
@@ -466,6 +522,11 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		if material_id == 150: _material.add_separator("Living flora")
 		if material_id == 157: _material.add_separator("Living critters")
 		if material_id == 161: _material.add_separator("Experimental laboratory")
+		if material_id == 167: _material.add_separator("Large plants")
+		if material_id == 198: _material.add_separator("Fuses, heat, seals and sieves")
+		if material_id == 214: _material.add_separator("Soil, moss, lichen and silk")
+		if material_id == 222: _material.add_separator("Logic, senses and actuators")
+		if material_id == 233: _material.add_separator("Swelling clay")
 		_material.add_item("%s · %d" % [host.material_name(material_id).capitalize(),material_id],material_id)
 		var play_help: String = MaterialHelp.for_material(material_id)
 		if not play_help.is_empty(): _material.set_item_tooltip(_material.item_count-1,play_help)
@@ -483,6 +544,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	# full status stays readable in the tooltip.
 	_status.max_lines_visible = 2
 	_status.mouse_filter = Control.MOUSE_FILTER_PASS
+	holds = preload("res://scripts/workbench_holds.gd").new()
+	add_child(holds)
 	add_child(_status)
 	_status.theme_changed.connect(_update_status_minimum_height)
 	_performance.name = "WorkbenchPerformance"
@@ -517,8 +580,61 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	actions = preload("res://scripts/workbench_actions.gd").new()
 	add_child(actions)
 	actions.mount(self)
+	study.mount(self)
+
+	actions.register_action("save.receipt","Last save · show or hide location","Select the path, copy it or open its folder after saving.",toggle_save_location)
+
+	goal = preload("res://scripts/workbench_goal.gd").new()
+	goal.mount(self)
+	wideworld = preload("res://scripts/workbench_wideworld_tour.gd").new()
+	wideworld.mount(self)
+	fieldwork = preload("res://scripts/workbench_fieldwork.gd").new()
+	fieldwork.mount(self)
+
+	frontier = preload("res://scripts/workbench_frontier.gd").new()
+	frontier.mount(self)
+
+	yard = preload("res://scripts/workbench_mixed_yard.gd").new()
+	yard.mount(self)
+	actions.register_action("yard.playbook","Playbook · Browse maps",
+		"Find and replay editable challenges by activity, vehicle or tool. Preview before replacing your map.",open_playbook)
+	route = preload("res://scripts/workbench_route.gd").new()
+	route.mount(self)
+	helm = preload("res://scripts/workbench_helm.gd").new()
+	helm.mount(self)
+	register_actor_interpolation()
+
+
 	actions.register_action("tools.pixelflyers","Flight & Wind Lab","Select aircraft, weather and environments; inspect the running flight.",pixel_flight.open)
+	test_play = preload("res://scripts/workbench_test_play.gd").new()
+	test_play.mount(self)
+	run_desk = preload("res://scripts/workbench_runs.gd").new()
+	run_desk.mount(self)
+	layouts = preload("res://scripts/workbench_layout_slots.gd").new()
+	layouts.mount(self)
+	navigator = preload("res://scripts/workbench_navigator.gd").new()
+	navigator.mount(self)
+	actions.register_action("studio.patterns","Patterns · stamp, tile, ribbon","Make reusable material motifs and review batches on a decorative plane.",open_patterns)
+
+
+
+	actions.register_action("paint.recipes","Reaction recipes","Place a working fuse, lock, clock or lift, then add its trigger.",func() -> bool:
+		paint_editor._creative_popup.popup_centered(Vector2i(360,470))
+		return true)
+	actions.register_action("aviary.open","Brass Heron Aviary","Replace the paused map with an editable four-layer Acrobat crossing.",Aviary.open.bind(self))
+	lighting = preload("res://scripts/workbench_lighting_panel.gd").new()
+	lighting.mount(self)
+	display = preload("res://scripts/workbench_display_panel.gd").new()
+	display.mount(self)
+	holds.mount(self)
+	actions.register_action("view.display","Display · fullscreen, resolution, cell size","Window mode, monitor, render resolution, exact cells and actor edge smoothing.",display.open)
+	actions.register_action("view.fullscreen","Display · toggle borderless fullscreen","Alt+Enter",display.toggle_fullscreen)
+	actions.register_action("view.lighting","Lighting · relief, lamp light, night","Opt-in Vulkan lighting. Needs the Mobile or Forward+ renderer.",lighting.open)
+	for map: Array in ExemplarMaps.MAPS: actions.register_action("map."+str(map[0]),"Map · "+str(map[1]),str(map[2]),ExemplarMaps.open.bind(self,str(map[0])))
+
+	actions.register_action("studio.isolate","Compare Play only","Toggle scenery at the current camera. Comparison blocks painting.",compare_play)
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
+	if recovery.is_empty() and test_play.start_child(): return
 	if recovery.is_empty() and get_tree().get_meta("pixelflyers_requested",false):
 		var environment := "aerolab"
 		var aircraft := "pxf_wisp"
@@ -536,13 +652,67 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		get_tree().remove_meta("cybersand_pixelboats_start")
 		get_tree().remove_meta("cybersand_pixelboats_start_model")
 		pixelboats.load_scene.call_deferred(boating_scene,{},Vector2i.ZERO,boating_model)
+	elif recovery.is_empty() and get_tree().has_meta("cybersand_frontier"):
+		var source := str(get_tree().get_meta("cybersand_frontier"))
+		get_tree().remove_meta("cybersand_frontier")
+		frontier.create.call_deferred(source)
+	elif recovery.is_empty() and get_tree().has_meta("cybersand_mixed_yard"):
+		var course := str(get_tree().get_meta("cybersand_mixed_yard"))
+		get_tree().remove_meta("cybersand_mixed_yard")
+		# Direct launch is the same staged pool choice as Structures → Native
+		# workers. Scope it to fresh yard starts. Restores, voyages and authored
+		# starts continue to use their own acknowledged settings.
+		# Only accept the existing explicit choices on the Structures panel.
+		if applied.is_empty() and not host.workbench_water_options.has("workbench_worker_threads"):
+			for arg: String in OS.get_cmdline_user_args():
+				if arg in ["--yard-workers=1","--yard-workers=2","--yard-workers=4","--yard-workers=6"]:
+					host.workbench_water_options["workbench_worker_threads"] = int(arg.get_slice("=",1))
+					break
+		yard.create.call_deferred(course)
+	elif recovery.is_empty() and get_tree().get_meta("cybersand_aviary",false):
+		get_tree().remove_meta("cybersand_aviary")
+		Aviary.open.call_deferred(self)
+	elif recovery.is_empty() and get_tree().get_meta("cybersand_wideworld",false):
+		get_tree().remove_meta("cybersand_wideworld")
+		wideworld.create.call_deferred("--wideworld-buffered" in OS.get_cmdline_user_args(),"--wideworld-signal" in OS.get_cmdline_user_args(),
+			"--meridian" in OS.get_cmdline_user_args() or "--meridian-play" in OS.get_cmdline_user_args() or "--overdue" in OS.get_cmdline_user_args(),
+			"--overdue" in OS.get_cmdline_user_args())
 	elif recovery.is_empty(): new_canvas.call_deferred()
 	else:
 		get_tree().remove_meta("cybersand_pixelboats_start")
 		get_tree().remove_meta("cybersand_pixelboats_start_model")
+		# Replacing Main during recovery must not replay startup dialogs.
+		_start_in_playbook = false
+		if not str(recovery_sources.get("start_name","")).is_empty(): _name.text = recovery_sources.start_name
 		apply.call_deferred(recovery,false,0,false,false,
 			recovery_sources.get("generated_packet",{}),recovery_sources.get("material_baseline",{}),false,
 			{},{},false,{},{},bool(recovery_sources.get("restore_accepted_water",false)))
+
+
+func open_playbook() -> bool:
+	if not is_instance_valid(playbook):
+		playbook = preload("res://scripts/workbench_playbook.gd").new()
+		playbook.mount(self)
+	return playbook.open()
+
+
+func open_patterns() -> bool:
+	if not host.paused or busy() or applied.is_empty(): return refuse("Pause on a ready map to arrange material patterns.")
+	if not navigator.goto("paint"): return false
+	var studio: Control = workspace_layout.studio
+	if not is_instance_valid(patterns):
+		patterns = preload("res://scripts/depth/workbench_patterns.gd").new()
+		studio.left.add_child(patterns)
+		patterns.mount(studio,self)
+	return patterns.open()
+
+
+func register_actor_interpolation() -> void:
+	if not host.has_method("workbench_actor_interpolation_status"): return
+	var active: bool = host.workbench_actor_interpolation_status().enabled
+	actions.register_action("view.actor_smoothing","Toggle actor interpolation · " + ("On" if active else "Off"),
+		"Smooth actor motion between completed poses. Adds up to one turn of visual delay. Paused edits always show exact poses.",
+		host.toggle_workbench_actor_interpolation)
 
 
 func _ensure_art_batches() -> Window:
@@ -590,6 +760,20 @@ func open_architecture_lab() -> void:
 	architecture_lab.popup_centered_clamped(Vector2i(1160,780),0.92)
 
 
+func toggle_save_location() -> bool:
+	var meta := preload("res://scripts/export_path_actions.gd").META
+	var receipt: Control = _status.get_meta(meta,null) if _status.has_meta(meta) else null
+	if not is_instance_valid(receipt): return refuse("Save a start first.")
+	receipt.visible = not receipt.visible
+	return true
+
+
+func compare_play() -> bool:
+	if not is_instance_valid(strata) or not strata.enabled():
+		return refuse("Enable a STRATA layer stack before comparing its Play plane.")
+	return strata.set_play_preview(not strata.presenter.play_preview)
+
+
 func ensure_strata() -> Node:
 	if not is_instance_valid(strata):
 		strata = StrataController.new()
@@ -609,6 +793,10 @@ func open_strata() -> void:
 
 
 func strata_play_edit_reason() -> String:
+	# Copy, Fill and history can start without a new canvas gesture. A held
+	# lease cannot service their captures, even when its last texture is valid.
+	var held := _held_owner_reason()
+	if not held.is_empty(): return held
 	return strata.play_edit_reason() if is_instance_valid(strata) else ""
 
 
@@ -720,15 +908,32 @@ func commit_actor_placement(source: Dictionary, proposed: Dictionary) -> bool:
 
 
 func set_flight_view(enabled: bool) -> void:
-	if enabled==_flight_view: return
 	if enabled and not pixel_flight.has_aircraft(applied): return
+	if enabled or _flight_view:
+		_set_activity_view(ActivityView.FLIGHT if enabled else ActivityView.EDIT)
+
+
+func set_boating_view(enabled: bool) -> void:
+	if enabled or _activity_view == ActivityView.BOAT:
+		_set_activity_view(ActivityView.BOAT if enabled else ActivityView.EDIT)
+
+
+func _set_activity_view(next: ActivityView) -> void:
+	if next == _activity_view or not is_instance_valid(workspace_layout): return
 	_cancel()
-	_flight_view = enabled
-	# Keep the current persistent quick actions, including Water Lab and all
-	# solver access. Only the existing control shelf is collapsed for flight.
-	if workspace_layout != null: workspace_layout.set_collapsed(enabled)
+	if _activity_view == ActivityView.EDIT:
+		_shelf_was_collapsed = workspace_layout.collapsed
+	_activity_view = next
+	# Switching directly between categories must not overwrite the original
+	# shelf state. Explicitly expanding Controls always returns to editing.
+	if next != ActivityView.EDIT:
+		workspace_layout.set_collapsed(true)
+	elif workspace_layout.collapsed:
+		workspace_layout.set_collapsed(_shelf_was_collapsed)
 	if is_instance_valid(_flight_view_button):
-		_flight_view_button.text = "Workbench view" if enabled else "Flight view"
+		_flight_view_button.text = "Workbench view" if _flight_view else "Flight view"
+	pixelboats.show_pilot_view(next == ActivityView.BOAT)
+
 
 func _compact_model_ids() -> Array[String]:
 	# Keep the ordinary paint toolbar compact. The expandable composition panel
@@ -844,7 +1049,7 @@ func set_ambient_overlay(id: int, enabled: bool) -> void:
 
 
 func load_ambient_example(example_id: String) -> bool:
-	if not _editable(): return false
+	if not _editable(true): return false
 	var candidate: Dictionary = preload("res://scripts/ambient/ambient_examples.gd").make(example_id, PackedInt32Array(applied.liquid_policy))
 	if candidate.is_empty(): return refuse("Unknown ambient example.")
 	if not apply(candidate, false, 0, false, false, {}, {}, false): return false
@@ -853,10 +1058,32 @@ func load_ambient_example(example_id: String) -> bool:
 	return true
 
 
+func set_pilot_by_instance(enabled: bool) -> void:
+	# Switching how we browse must not seize control or place an actor.
+	if enabled == _pilot_by_instance: return
+	_pilot_by_instance = enabled
+	_fill_roster()
+	_sync_roster()
+
+
 func _fill_roster() -> void:
+	# A popup from the previous document must not select a row in this one.
+	_roster.get_popup().hide()
 	_roster.clear()
 	_roster_models.clear()
-	_roster.add_item("Observer / no human pilot",0)
+	_roster.add_item("Observer" if _pilot_by_instance else "Observer / no human pilot",0)
+	if _pilot_by_instance:
+		# Authored IDs remain stable when a peer is removed and its slot is
+		# reused. Never use the OptionButton index or model as that identity.
+		for a: Dictionary in applied.get("actors",[]):
+			var model := str(a.model)
+			if not ActorCatalog.supports(model,"human"): continue
+			_roster_models.append(model)
+			_roster.add_item("#%d · %s" % [a.id,ActorCatalog.entry(model).name],int(a.id))
+			_roster.set_item_tooltip(_roster.item_count-1,model)
+		_roster.tooltip_text = "Pilot an installed instance. Use Place to add a model. Observer releases human input."
+		return
+
 	var available := []
 	for index: int in Fleet.count(): available.append(Fleet.stable_id(index))
 	for model: StringName in ActorCatalog.Boats.IDS: available.append(str(model))
@@ -870,18 +1097,39 @@ func _fill_roster() -> void:
 
 
 func _sync_roster() -> void:
+	if pixelboats != null: pixelboats.laboratory.pilot_changed()
+	if _pilot_by_instance:
+		_roster.select(_roster.get_item_index(pilot_id()))
+		return
+
 	var piloted := actor(applied,pilot_id())
 	_roster.select(_roster_models.find(str(piloted.get("model","")))+1)
 
 
 func _roster_changed(index: int) -> void:
+	if _pilot_by_instance:
+		# Restore the admitted choice before the normal busy and hold gates.
+		_sync_roster()
+		if index < 0 or index >= _roster.item_count: return
+		var id := _roster.get_item_id(index)
+		if id == 0:
+			if _editable(): release_pilot()
+		else:
+			pilot_instance(id)
+		return
+
 	_sync_roster()
-	if index == 0: release_pilot()
+	if index == 0:
+		if _editable(): release_pilot()
 	elif index <= _roster_models.size(): pilot_model(_roster_models[index-1])
 
 
 func pilot_id() -> int:
 	return _pilot_instance_id
+
+
+func tracked_pilot() -> bool:
+	return pilot_slot >= 0 and preload("res://scripts/pixeltanks/workbench_tracked_profile.gd").has_model(str(actor(applied,pilot_id()).get("model","")))
 
 
 func pilot_description() -> String:
@@ -903,13 +1151,16 @@ func pilot_instance(id: int) -> bool:
 	var a := actor(applied,id)
 	if a.is_empty() or not ActorCatalog.supports(str(a.model),"human"):
 		return refuse("This actor cannot be piloted.")
-	pixel_flight.cancel_experiment()
-	_cancel()
-	var control := ActorCatalog.control_for(a)
-	if control.source != "human": _pilot_returns[id] = control.duplicate(true)
+	var prior := ActorCatalog.control_for(a)
+	var control := prior.duplicate(true)
 	control.source = "human"
 	control.enabled = true
-	if not set_actor_control(id,control): return false
+	if not _commit_control(id,control): return false
+	# Remember a takeover only after acknowledgement, including a stopped
+	# controller. Re-selecting the same pilot must not overwrite the return.
+	if prior.source != "human" or not prior.enabled: _pilot_returns[id] = prior
+	pixel_flight.cancel_experiment()
+	_cancel()
 	_pilot_instance_id = id
 	pilot_slot = host.physical_actor_session.slot_for_instance(id)
 	select_instance(id)
@@ -925,17 +1176,24 @@ func hand_back_pilot() -> bool:
 	if a.is_empty(): return refuse("No human pilot to hand back.")
 	pixel_flight.cancel_experiment()
 	var control: Dictionary = _pilot_returns.get(id,ActorCatalog.default_control(str(a.model))).duplicate(true)
-	if control.source == "human": control.source = "scripted"
-	control.enabled = true
+	if not _pilot_returns.has(id) and control.source == "human":
+		# Models without a scripted driver can still coast and be reclaimed.
+		control.source = "scripted" if ActorCatalog.supports(str(a.model),"scripted") else "passive"
 	# A fallback hand-back changes producer, never the authored starting item.
 	control.usable_index = ActorCatalog.control_for(a).usable_index
 	if not set_actor_control(id,control): return false
-	_pilot_returns.erase(id)
-	message = "Handed #%d back to %s control without rebuilding its body." % [id,control.source]
+	message = "Handed #%d back to %s control%s." % [id,control.source,"" if control.enabled else " (decisions stopped)"]
 	return true
 
 
 func set_actor_control(id: int, control: Dictionary) -> bool:
+	if not _commit_control(id,control): return false
+	# An explicit controller edit supersedes a previous temporary takeover.
+	_pilot_returns.erase(id)
+	return true
+
+
+func _commit_control(id: int, control: Dictionary) -> bool:
 	if not _editable() or host.physical_actor_session == null: return false
 	var a := actor(applied,id)
 	if a.is_empty(): return refuse("Unknown actor instance.")
@@ -986,7 +1244,7 @@ func submit_actor_policy(id: int, command: Dictionary) -> bool:
 
 
 func load_mixed_actor_workshop() -> bool:
-	if not _editable(): return false
+	if not _editable(true): return false
 	var candidate := Setup.builtin(Setup.MIXED_ACTOR_LABEL,PackedInt32Array(applied.liquid_policy))
 	if candidate.is_empty(): return refuse("Mixed Actor Workshop is unavailable.")
 	if not apply(candidate,false,0,false,false,{},{},false): return false
@@ -1027,12 +1285,39 @@ func refuse(reason: String) -> bool:
 	message = "Refused · " + reason.trim_prefix("MicroScenario rejected; ")
 	return false
 
-func busy() -> bool:
+func busy(replacing: bool = false) -> bool:
+	if not replacing and not adoption_hold.is_empty(): return true
+	# A retained aircraft Apply already owns presentation intents and the
+	# temporary pause while it waits for the native acknowledgement.
+	if pixel_flight.pending.get("operation","") == "apply": return true
 	return (host.has_method(&"persistent_operation_allowed") and not str(host.call(&"persistent_operation_allowed","authoring",{})).is_empty()) \
 		or not host.pending_microscenario_apply.is_empty() or step_pending or host.simulation_worker.has_failed() \
 		or is_flatten_pending() or (paint_editor != null and paint_editor.busy()) \
 		or (reciprocal_panel != null and reciprocal_panel.busy()) \
 		or (pixelboats != null and pixelboats.persistence.busy())
+
+func flight_apply_intent() -> Dictionary:
+	return {"epoch":host._physical_epoch,"generation":host.last_uploaded_world_generation,
+		"session":host.physical_actor_session.get_instance_id() if host.physical_actor_session != null else 0,
+		"pilot":_pending_pilot_id,"action":_actor_action,"liquid":_liquid_action,"view":_saved_view.duplicate()}
+
+func flight_apply_current(prior: Dictionary) -> bool:
+	return _pending_request_serial == 0 and host.pending_microscenario_apply.is_empty() \
+		and prior.epoch == host._physical_epoch and prior.generation == host.last_uploaded_world_generation \
+		and host.physical_actor_session != null and prior.session == host.physical_actor_session.get_instance_id()
+
+func rollback_flight_apply(prior: Dictionary, resume: bool) -> void:
+	# No prepared serial was assigned. The normal completion/refusal path
+	# cannot retire the command's labels, selection and reserved Pilot ID.
+	if not flight_apply_current(prior): return
+	_pending_pilot_id = prior.pilot
+	_actor_action = prior.action
+	_liquid_action = prior.liquid
+	_saved_view = prior.view
+	if resume and host.paused and not busy() and host._workbench_frame_error.is_empty() \
+			and str(host.tower_context.get("workbench_refusal","")).is_empty() \
+			and (pixel_flight.weather == null or not pixel_flight.weather.quarantined):
+		toggle_pause()
 
 func persistent_stage_authoring(authoring: Dictionary) -> void:
 	_pending_generated = authoring.get("generated_packet",{}).duplicate(true)
@@ -1051,15 +1336,36 @@ func persistent_restore_camera(camera: Dictionary) -> void:
 	host.current_view_size = Vector2i(clampi(int(size[0]),1,Setup.MAX_CANVAS_SIDE),clampi(int(size[1]),1,Setup.MAX_CANVAS_SIDE))
 	host.camera_origin = Vector2(origin[0],origin[1])
 
-func _editable() -> bool:
+# Held owners are idle, not busy. Let a fresh Restore or Load replace them,
+# but never feed their unaccepted motion back into edits or pilot changes.
+func _held_owner_reason() -> String:
+	if not adoption_hold.is_empty(): return adoption_hold
+	if not is_instance_valid(host): return "Workbench is not ready."
+	if not host.has_method("workbench_mechanical_active"): return ""
+	if not host._workbench_frame_error.is_empty(): return host._workbench_frame_error
+	if host.workbench_mechanical_active(): return host.workbench_mechanics.fault
+	return ""
+
+func _editable(replacing: bool = false) -> bool:
+	if not replacing:
+		var held := _held_owner_reason()
+		if not held.is_empty(): return refuse(held)
 	if _mechanical_owner_retired(): return refuse("Structures has retired this native World. Restore start before continuing.")
-	if busy() or applied.is_empty():
+	if busy(replacing) or applied.is_empty():
 		return refuse("Wait for the current owner transaction.")
 	return true
 
 func _mechanical_owner_retired() -> bool:
 	return host.has_method("workbench_mechanical_replacement_required") \
 		and not host.workbench_mechanical_active() and host.workbench_mechanical_replacement_required()
+
+func _mechanical_can_advance() -> bool:
+	# A held lease retains custody for Restore start. Its owner no longer
+	# pumps intervals, so even a single accepted Step would never complete.
+	if not host.has_method("workbench_mechanical_active") or not host.workbench_mechanical_active(): return true
+	if host.workbench_mechanics.active(): return true
+	var reason: String = host.workbench_mechanics.fault
+	return refuse((reason if not reason.is_empty() else "Structures is stopping") + ". Restore start before continuing.")
 
 func _flatten_pressed() -> void:
 	if is_flatten_pending():
@@ -1084,6 +1390,9 @@ func _refuse_flatten(reason: String) -> Dictionary:
 	return {"ok":false,"reason":reason}
 
 func request_flatten(capacity_bytes: int = Setup.CanvasLimits.MATERIAL_BYTES) -> Dictionary:
+	if is_instance_valid(frontier) and frontier.queue!=null:
+		return _refuse_flatten("Finish Ridgeline and wait for the producer to close before flattening.")
+
 	if host != null and host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active():
 		return _refuse_flatten("Flatten cannot capture native coherent-material inventory. Save the authored start or restore it to turn Structures off.")
 	if actor_interaction != null: actor_interaction.cancel("flatten")
@@ -1116,6 +1425,7 @@ func request_flatten(capacity_bytes: int = Setup.CanvasLimits.MATERIAL_BYTES) ->
 
 func cancel_flatten(reason: String = "Flatten cancelled; previous authoring history retained.") -> void:
 	if not is_flatten_pending(): return
+	if _flatten_request.get("study",false): study.cancelled(reason)
 	if host != null and is_instance_valid(host) and host.simulation_worker != null:
 		host.simulation_worker.material_capture_cancel(int(_flatten_request.token))
 	_flatten_request = {}
@@ -1148,6 +1458,9 @@ func _poll_flatten() -> void:
 	if not error.is_empty():
 		cancel_flatten("Flatten refused · "+error)
 		return
+	if _flatten_request.get("study",false):
+		study.complete(captured,staged.baseline,candidate)
+		return
 	stage_usec = Time.get_ticks_usec()-stage_usec
 	var adoption_usec := Time.get_ticks_usec()
 	var finished: Dictionary = host.simulation_worker.material_capture_finish(int(_flatten_request.token),true)
@@ -1157,6 +1470,10 @@ func _poll_flatten() -> void:
 	# The complete validated plane already exists. Only authoring references and
 	# history change here; no prepared World, actor API, pause or simulation call.
 	_material_baseline = staged.baseline
+	if is_instance_valid(frontier) and frontier.raw:
+		frontier.raw = false
+		if is_instance_valid(frontier.row): frontier.row.hide()
+
 	_generated_active = {}
 	applied = candidate
 	if paint_editor != null: paint_editor.flattened()
@@ -1180,8 +1497,16 @@ func _poll_flatten() -> void:
 
 func record_pixelboat_experiment_step(snapshot: CyberSimulationSnapshot) -> void:
 	pixelboats.laboratory.record_completed_step(snapshot)
+	if is_instance_valid(helm) and helm.trace.enabled: helm.trace.completed()
+	if is_instance_valid(goal): goal.completed_step()
+	if is_instance_valid(route) and applied.has(Setup.ROUTE_EVENTS): route.completed_step()
+	if is_instance_valid(run_desk) and run_desk.recorder.recording: run_desk.track_step()
+
+
 
 func _exit_tree() -> void:
+	if is_instance_valid(run_desk): run_desk.retire()
+
 	pixelboats.shutdown()
 	if actor_interaction != null: actor_interaction.cancel("closed")
 	cancel_flatten("Flatten cancelled during shutdown; no baseline was adopted.")
@@ -1196,8 +1521,27 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		apply_staged_water: bool = true, pose_overrides: Dictionary = {}, authoring_patch: Dictionary = {},
 		retain_layers: bool = false, checkpoint: Dictionary = {}, saved_bodies: Dictionary = {},
 		restore_accepted_water: bool = false) -> bool:
+	if preserve:
+		var held := _held_owner_reason()
+		if not held.is_empty() and not (holds != null and holds.continuing):
+			# Preserve explicit actor Reset for a cancelled equipment
+			# frame, without authorizing an edit or a stale World transfer.
+			if not adoption_hold.is_empty() or not host._workbench_frame_allows_reset \
+					or reset_id <= 0 or candidate != applied or not pose_overrides.is_empty() \
+					or not authoring_patch.is_empty() or convert_liquid_inventory or resume_play:
+				return refuse(held)
+	if not authoring_patch.is_empty() and not host.simulation_worker.workbench_scope_whole():
+		return refuse("Select Whole canvas in Details before a retained authoring patch.")
+
+	if host.get("physical_actor_session") != null and host.physical_actor_session.has_tracked_cargo():
+		return refuse("Empty the bucket and wait for the material transfer before changing actors or maps.")
+
 	if host.has_method("workbench_mechanical_active") and (host.workbench_mechanical_active() or _mechanical_owner_retired()):
 		if preserve: return refuse("This operation replaces native ownership. End mechanics / Restore start first; ordinary material painting remains available.")
+		# A mechanical restart carries Play only. Prepared decorative Worlds
+		# belong to the current Main and cannot be adopted after its teardown.
+		if is_instance_valid(strata) and strata.borrows_play_palette():
+			return refuse("End mechanics / Restore start before opening a layered Strata document.")
 		if not checkpoint.is_empty() or not saved_bodies.is_empty():
 			return refuse("End mechanics / Restore start before opening a voyage. The saved Water and vessel state have not been replaced.")
 		return host.workbench_restart(candidate,generated_packet,material_baseline,restore_accepted_water)
@@ -1208,7 +1552,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 			generated_packet,material_baseline,apply_staged_water,pose_overrides,authoring_patch,retain_layers,
 			checkpoint,saved_bodies,restore_accepted_water])
 	if is_instance_valid(strata) and strata.authoring_busy(): return refuse("Finish or stop Strata native authoring before replacing its source.")
-	if busy(): return refuse("Wait for the current owner transaction.")
+	if busy(not preserve): return refuse("Wait for the current owner transaction.")
 	var observed: bool = host._owner_gameplay != null
 	var request_serial: int = host._microscenario_request_serial+1
 	var started_usec: int = Time.get_ticks_usec() if observed else 0
@@ -1354,7 +1698,7 @@ func install_generated_start(candidate: Dictionary, packet: Dictionary) -> bool:
 
 func new_canvas() -> bool:
 	if _liquids == null or _liquids.bridge == null: return refuse("Native policy interface unavailable.")
-	if not applied.is_empty() and not host.simulation_worker.has_failed() and not _editable(): return false
+	if not applied.is_empty() and not host.simulation_worker.has_failed() and not _editable(true): return false
 	var size := Vector2i(int(_extent[0].value),int(_extent[1].value))
 	var policy: PackedInt32Array = _liquids.bridge.default_liquid_policy() if applied.is_empty() else PackedInt32Array(applied.liquid_policy)
 	if applied.is_empty(): policy = _owner_test_policy(policy)
@@ -1377,7 +1721,7 @@ func _owner_test_policy(base: PackedInt32Array) -> PackedInt32Array:
 	return base
 
 func load_water_comparison(scene_id: String) -> bool:
-	if not _editable(): return false
+	if not _editable(true): return false
 	if _liquids == null or _liquids.bridge == null: return refuse("Native policy interface unavailable.")
 	var policy: PackedInt32Array = _liquids.requested_policy
 	if policy.is_empty(): policy = PackedInt32Array(applied.liquid_policy)
@@ -1418,8 +1762,13 @@ func load_material_audition_demo(scene_id: String) -> Dictionary:
 	message = "Installing material audition scene. Previous scene and its session profile are replaced."
 	return {"ok":true,"status":"pending","scene_id":scene_id}
 
+func set_simulation_scope(mode: String, margin: Vector2i = Vector2i(128,128)) -> bool:
+	return simulation_scope.select(self,mode,margin)
+
 func installed(candidate: Dictionary) -> void:
 	var installed_request_serial := int(host.pending_microscenario_apply.get("serial",0))
+	var retained_cells := _pending_retain_generated and _pending_request_serial > 0 and _pending_request_serial == installed_request_serial
+	simulation_scope.installed(host,retained_cells)
 	var retained_flight_view := not _saved_view.is_empty()
 	var selected_material: int = int(candidate.material)
 	# Retained-cell settings replace the native owner, not the user's paint
@@ -1459,7 +1808,12 @@ func installed(candidate: Dictionary) -> void:
 	applied = candidate.duplicate(true)
 	pixel_flight.installed.call_deferred(retained_flight_view,installed_request_serial)
 	if is_instance_valid(strata): strata.play_installed()
+	# Never reinterpret an explicit Observer save as "pick any Human".
+	# In installed mode, edits preserve Observer and a removed pilot cannot
+	# transfer control to the next actor that happens to occupy its slot.
+	var choose_initial := _pending_pilot_id < 0 and (not retained_cells or not _pilot_by_instance)
 	var desired_pilot := _pending_pilot_id if _pending_pilot_id >= 0 else _pilot_instance_id
+	if _pilot_by_instance and choose_initial: desired_pilot = int(applied.selected)
 	_pending_pilot_id = -1
 	_pilot_instance_id = 0
 	pilot_slot = -1
@@ -1467,12 +1821,13 @@ func installed(candidate: Dictionary) -> void:
 		var desired := actor(applied,desired_pilot)
 		if not desired.is_empty() and ActorCatalog.control_for(desired).source == "human" and ActorCatalog.control_for(desired).enabled:
 			_pilot_instance_id = desired_pilot
-		else:
+		elif choose_initial:
 			for a: Dictionary in applied.actors:
 				if ActorCatalog.control_for(a).source == "human" and ActorCatalog.control_for(a).enabled:
 					_pilot_instance_id = int(a.id)
 					break
 		pilot_slot = host.physical_actor_session.slot_for_instance(_pilot_instance_id)
+	if host.workbench_toggle_hold: _cancel()
 	var roster_choice := _model.selected
 	_model.clear()
 	_model_ids = _compact_model_ids()
@@ -1501,7 +1856,8 @@ func installed(candidate: Dictionary) -> void:
 		water_spray._update_wave_controls()
 		water_spray._sync_studio_solver()
 	_liquids._refresh_choices()
-	if not _saved_view.is_empty():
+	var had_view := not _saved_view.is_empty()
+	if had_view:
 		host.camera_origin = _saved_view.origin
 		host.current_view_size = _saved_view.size
 		_saved_view.clear()
@@ -1528,6 +1884,9 @@ func installed(candidate: Dictionary) -> void:
 	select_instance(selected_id(),true)
 	if not applied.source.is_empty():
 		host.workbench_source(Vector2i(applied.source[0],applied.source[1]),int(applied.source[2]),"configure")
+	if not had_view and applied.actors.any(func(a:Dictionary)->bool:return str(a.model).begins_with("pixeltank_")):
+		set_camera(2)
+
 	if not _pending_water_comparison.is_empty():
 		_name.text = "water-" + _pending_water_comparison
 		_select_camera_mode(2)
@@ -1556,7 +1915,7 @@ func installed(candidate: Dictionary) -> void:
 	else:
 		message = ("Generated native terrain installed. Place a flyer to explore; save the authored start when ready."
 			if not _generated_active.is_empty() else
-			"Choose a flyer to pilot, or use Place model to add an independent body.")
+			"Use Pilot to switch control." if pilot_id()>0 else "Select an actor to pilot, or use Place model to add one.")
 	var receipt: Dictionary = host.tower_context.get("liquid_construction_receipt",{}).get("workbench_conversion",{})
 	message += _inventory_report(receipt,rounded_on_apply)
 	if not _pending_water_comparison.is_empty():
@@ -1570,6 +1929,11 @@ func installed(candidate: Dictionary) -> void:
 		_select_camera_mode(2)
 		set_camera(2)
 		message = "Mixed Actor Workshop ready. Play, inspect an NPC, Pilot inspected, then Hand back. Paint remains available."
+	if not _pending_track_course.is_empty():
+		_name.text = _pending_track_course
+		_pending_track_course = ""
+		set_camera(2)
+		message = "Track course ready. Pilot the selected crawler or edit the terrain."
 	if not _pending_sandbox_demo.is_empty():
 		_name.text = "actor-sandbox-" + _pending_sandbox_demo
 		_select_camera_mode(2)
@@ -1595,9 +1959,36 @@ func installed(candidate: Dictionary) -> void:
 	if authored_load:
 		message = "Loaded authored start · %s. Applied Water: %s. %s" % [
 			_name.text,_water_identity(host.tower_context),water_lab.AUTHORED_WATER_SCOPE]
-	if is_instance_valid(_actor_panel): _actor_panel.refresh(true)
+	if is_instance_valid(_actor_panel):
+		if not retained_cells: _actor_panel.document_replaced()
+		_actor_panel.refresh(true)
+	if scene_composer != null: scene_composer.installed(retained_cells)
 	if reciprocal_panel != null: reciprocal_panel.native_installed(candidate)
 	pixelboats.installed()
+	fieldwork.installed()
+	wideworld.installed(installed_request_serial,retained_cells)
+	frontier.installed(installed_request_serial,retained_cells)
+
+	yard.installed(installed_request_serial)
+	# Consume one initial view after the document has been installed. An
+	# explicit art destination takes precedence over the general Scene switch.
+	if _start_in_patterns:
+		open_patterns.call_deferred()
+	elif _start_in_paint:
+		navigator.goto.call_deferred("paint")
+	elif _start_in_scene:
+		workspace_layout.open_scene.call_deferred(_start_in_drive)
+	_start_in_scene = false
+	_start_in_paint = false
+	_start_in_patterns = false
+
+	route.installed()
+	# Queue after the initial workspace choice. Later map loads stay in play.
+	if _start_in_playbook:
+		_start_in_playbook = false
+		open_playbook.call_deferred()
+
+
 	if not OS.get_environment("MAT_AUDITION_LAUNCHER_RECEIPT").is_empty():
 		preload("res://tests/support/material_audition_launcher_witness.gd").attach(self)
 	_report_launch_admission()
@@ -1726,7 +2117,14 @@ func _refresh_performance(context: Dictionary) -> void:
 	_performance.text = "FPS %.0f · frame %.2f ms · %s %s · tick %.2f ms · worker step %.2f ms · Water %s\nRender exchange %.2f ms · snapshot copy %.2f ms · upload %.2f ms · workers %s" % [
 		Engine.get_frames_per_second(),host.frame_time_ms,backend,rate,snapshot.simulation_time_ms,snapshot.worker_step_time_ms,_water_identity(context),
 		snapshot.render_exchange_time_ms,snapshot.snapshot_copy_time_ms,host.upload_time_ms,workers]
-	_performance.tooltip_text = _performance.text + "\nTick rate counts completed ticks from the named backend in this World over wall time; paused/preparing shows 0. Tick/worker/render timings are the latest copied sample. Observed worker participation is sampled by Details."
+	if simulation_scope.mode != "whole" or _details.visible:
+		var area := simulation_scope.describe(self)
+		if simulation_scope.mode != "whole": _performance.text = area+" · "+_performance.text
+	var detail := _performance.text
+	if size.x < 1250.0 * float(workspace_layout.text_scale)/100.0:
+		_performance.text = "FPS %.0f · frame %.1f ms · %s %s · tick %.2f ms · workers %s" % [Engine.get_frames_per_second(),host.frame_time_ms,backend,rate,snapshot.simulation_time_ms,workers]
+		if simulation_scope.mode!="whole": _performance.text += "\n"+simulation_scope.status.text
+	_performance.tooltip_text = detail + "\nTick rate counts completed ticks from the named backend in this World over wall time; paused/preparing shows 0. Tick/worker/render timings are the latest copied sample. Observed worker participation is sampled by Details."
 
 
 func _details_visibility_changed() -> void:
@@ -1764,7 +2162,7 @@ func select_instance(id: int, installing: bool = false) -> bool:
 	for key: String in _fields:
 		_fields[key].value = options[key]
 		var fleet_tuning: bool = Fleet.index_for_id(str(a.get("model",""))) >= 0
-		var flight_plant: bool = str(a.get("model","")) in ActorCatalog.Flight.IDS
+		var flight_plant: bool = str(a.get("model","")) in ActorCatalog.Flight.IDS or ActorCatalog.PixelFlyers.has_model(str(a.get("model","")))
 		_fields[key].editable = not a.is_empty() and (fleet_tuning or key == "budget" or (not flight_plant and key in ["mass_multiplier","inertia_multiplier"]))
 	if not a.is_empty():
 		_position[0].value = a.spawn[0]
@@ -1809,17 +2207,19 @@ func pilot_model(model: String) -> bool:
 	if not ActorCatalog.supports(model,"human"): return refuse("Unknown or unpiloted model.")
 	for other: Dictionary in applied.actors:
 		if other.model == model: return pilot_instance(int(other.id))
-	_pending_pilot_id = int(applied.next_id)
+	var requested_id := int(applied.next_id)
 	var current := actor(applied,selected_id())
 	var ok: bool = _replace_actor(model) if not current.is_empty() and current.model != Setup.BARREL else place(model,entered_position())
-	if not ok: _pending_pilot_id = -1
+	if ok: _pending_pilot_id = requested_id
 	return ok
 
 
-func place(model: String, pos: Vector2) -> bool:
+func place(model: String, pos: Vector2, rotation_degrees: float = 0.0) -> bool:
 	if busy() or applied.is_empty(): return refuse("Wait for the current owner transaction.")
 	var next := applied.duplicate(true)
 	next.actors.append(Setup.instance(model,int(next.next_id),pos))
+	if rotation_degrees != 0.0: next.actors.back()["spawn_rotation_degrees"] = rotation_degrees
+
 	next.selected = next.next_id
 	next.next_id = int(next.next_id)+1
 	return _change_actor(next,int(next.selected),"Placed")
@@ -1836,13 +2236,19 @@ func _replace_actor(model: String) -> bool:
 	# A model change keeps the selected instance's applied comparison tuning.
 	# Independent placement and the explicit Defaults action still use defaults.
 	for key: String in old.options:
-		if key == "budget" or (key in ["mass_multiplier","inertia_multiplier"] and model not in ActorCatalog.Flight.IDS) \
-				or Fleet.index_for_id(model) >= 0:
+		if key == "budget" or (key in ["mass_multiplier","inertia_multiplier"] and model not in ActorCatalog.Flight.IDS and not ActorCatalog.PixelFlyers.has_model(model)) \
+				or (Fleet.index_for_id(model) >= 0 and key in Setup.DEFAULT_OPTIONS):
+			replacement.options[key] = old.options[key]
+		elif old.model == model:
 			replacement.options[key] = old.options[key]
 	next.actors[next.actors.find(old)] = replacement
 	next.selected = next.next_id
 	next.next_id = int(next.next_id)+1
 	return _change_actor(next,int(next.selected),"Switched to")
+
+func duplicate_selected(pos: Vector2) -> bool:
+	return preload("res://scripts/workbench_actor_copy.gd").duplicate_selected(self,pos)
+
 
 func remove_selected() -> bool:
 	if not _editable(): return false
@@ -1883,21 +2289,48 @@ func reset_selected() -> bool:
 	if host.simulation_worker.has_failed():
 		if not _generated_active.is_empty() or not _material_baseline.is_empty():
 			return refuse("Native owner failed. Save the settled authored start, then restart the application and Load it.")
-		return host.workbench_restart(applied,{},{},true)
+		return host.workbench_restart(authored_start(),{},{},true,_name.text)
 	if selected_id() == 0: return refuse("Choose a flyer under Pilot or select an instance to reset.")
 	return _change_actor(applied,selected_id(),"Reset")
 
+# A course borrows the helm. The inspector and a temporary producer can
+# change during the voyage, while authored spawns and explicit control edits
+# remain part of the start. _pilot_returns is cleared on explicit reassignment
+# and on actor removal. Never mutate the live assignment while serializing.
+func authored_start() -> Dictionary:
+	if not _pilot_by_instance or applied.get(Setup.ROUTE_EVENTS,[]).is_empty(): return applied
+	var start := applied.duplicate()
+	start.actors = applied.actors.duplicate(true)
+	for a: Dictionary in start.actors:
+		if _pilot_returns.has(int(a.id)):
+			var prior: Dictionary = _pilot_returns[int(a.id)].duplicate(true)
+			prior.usable_index = ActorCatalog.control_for(a).usable_index
+			a.control = prior
+	var first := int(start.route_events[0].actor)
+	var driver := actor(start,first)
+	if pilot_id()>0 and not driver.is_empty():
+		var control := ActorCatalog.control_for(driver)
+		if control.enabled and control.source=="human": start.selected = first
+	return start
+
+
+func restore_structures_start() -> bool:
+	return host.workbench_restart(authored_start(),_generated_active,_material_baseline,true,_name.text)
+
+
 func restore_start() -> bool:
+	var draft := course_draft_block_reason()
+	if not draft.is_empty() and not host.simulation_worker.has_failed(): return refuse(draft)
 	if not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty():
 		return refuse("Wait for the current aircraft transaction before restoring its World.")
 	if applied.is_empty(): return refuse("No starting setup is installed.")
 	if host.has_method("workbench_mechanical_active") and (host.workbench_mechanical_active() or _mechanical_owner_retired()):
-		return host.workbench_restart(applied,_generated_active,_material_baseline,true)
+		return restore_structures_start()
 	if host.simulation_worker.has_failed():
 		if not _generated_active.is_empty() or not _material_baseline.is_empty():
 			return refuse("Native owner failed. Save the settled authored start, then restart the application and Load it.")
-		return host.workbench_restart(applied,{},{},true)
-	return apply(applied,false,0,false,false,_generated_active,_material_baseline,false,{},{},true,{},{},true)
+		return host.workbench_restart(authored_start(),{},{},true,_name.text)
+	return apply(authored_start(),false,0,false,false,_generated_active,_material_baseline,false,{},{},true,{},{},true)
 
 func apply_settings() -> bool:
 	if not _editable(): return false
@@ -1956,6 +2389,12 @@ func apply_liquids() -> bool:
 	return true
 
 func _save_block_reason() -> String:
+	if is_instance_valid(patterns) and patterns.opened and not patterns.proof.plane.is_empty():
+		return "Apply or cancel the pattern preview first. Only applied cells are part of a start."
+
+	if is_instance_valid(frontier) and frontier.raw:
+		return "Finish Ridgeline, then Flatten to retain the visited material plane before saving."
+
 	if host == null or host.simulation_worker == null or applied.is_empty():
 		return "No acknowledged authored start is available to save."
 	if not host.pending_microscenario_apply.is_empty() or step_pending or is_flatten_pending():
@@ -1976,7 +2415,15 @@ func _save_block_reason() -> String:
 				return "Legacy brush execution cannot be confirmed after native failure. Save refused; existing authoring history is retained."
 	return ""
 
+func course_draft_block_reason() -> String:
+	if is_instance_valid(scene_composer) and is_instance_valid(scene_composer.designer) and scene_composer.designer.has_pending_draft():
+		return "Course draft open. In Studio → Course, apply or revert the step first."
+	return ""
+
+
 func save_setup() -> bool:
+	var draft := course_draft_block_reason()
+	if not draft.is_empty(): return refuse(draft)
 	if actor_interaction != null: actor_interaction.cancel("save_authored_start")
 	var blocked := _save_block_reason()
 	if not blocked.is_empty(): return refuse(blocked)
@@ -1996,9 +2443,15 @@ func save_setup() -> bool:
 	if layered:
 		if not strata.save_named(_name.text): return false
 	else:
-		var error := MaterialBaseline.write_named(_name.text,applied,_material_baseline) if not _material_baseline.is_empty() else (
-			GeneratedMaps.write_named(_name.text,applied,_generated_active)
-			if not _generated_active.is_empty() else Setup.write_named(_name.text,applied))
+		var start := authored_start().duplicate()
+		var dressed := false
+		if not _material_baseline.is_empty():
+			for i: int in range(1,_material_baseline.cells.size(),2):
+				if _material_baseline.cells[i] != 0: dressed = true; break
+		Setup.stamp_looks(start,dressed)
+		var error := MaterialBaseline.write_named(_name.text,start,_material_baseline) if not _material_baseline.is_empty() else (
+			GeneratedMaps.write_named(_name.text,start,_generated_active)
+			if not _generated_active.is_empty() else Setup.write_named(_name.text,start))
 		if not error.is_empty(): return refuse(error)
 	preload("res://scripts/export_path_actions.gd").show_for(_status,Setup._path(_name.text))
 	if reciprocal_panel != null:
@@ -2027,7 +2480,7 @@ func _authored_load_feedback(accepted: bool) -> bool:
 	return true
 
 func import_pixelboats_predecessor() -> bool:
-	if not host.simulation_worker.has_failed() and not _editable(): return false
+	if not host.simulation_worker.has_failed() and not _editable(true): return false
 	var result := LegacyPixelboats.read_named(_name.text)
 	if result.has("error"): return refuse(result.error)
 	var accepted: bool = host.workbench_restart(result.setup) if host.simulation_worker.has_failed() else apply(result.setup)
@@ -2037,9 +2490,11 @@ func import_pixelboats_predecessor() -> bool:
 	return true
 
 func load_setup() -> bool:
+	var draft := course_draft_block_reason()
+	if not draft.is_empty() and not host.simulation_worker.has_failed(): return refuse(draft)
 	if not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty():
 		return refuse("Wait for the current aircraft transaction before loading a snapshot.")
-	if not host.simulation_worker.has_failed() and not _editable(): return false
+	if not host.simulation_worker.has_failed() and not _editable(true): return false
 	var layered := StrataDocument.read_named(_name.text)
 	if layered.has("error"): return refuse(layered.error)
 	if layered.get("layered",false):
@@ -2113,7 +2568,7 @@ func load_liquid_lab(ballistic: bool = true, preset_label: String = "") -> bool:
 func load_equipment_start(label: String, ballistic: bool = true, preset_label: String = "") -> bool:
 	if _liquids == null or _liquids.bridge == null: return refuse("Native policy interface unavailable.")
 	if label not in Setup.EQUIPMENT_LABELS: return refuse("Unknown equipment start.")
-	if not host.simulation_worker.has_failed() and not _editable(): return false
+	if not host.simulation_worker.has_failed() and not _editable(true): return false
 	if preset_label.is_empty(): preset_label = EQUIPMENT_PRESETS[label]
 	var policy: PackedInt32Array = _liquids.bridge.default_liquid_policy()
 	var note := ""
@@ -2147,11 +2602,19 @@ func cancel_stroke() -> void:
 	_stream.set_pressed_no_signal(false)
 
 func toggle_pause() -> bool:
+	if is_instance_valid(patterns) and patterns.opened: patterns.close()
+
+	if not adoption_hold.is_empty(): return refuse(adoption_hold)
 	if _mechanical_owner_retired(): return refuse("Structures has retired this native World. Restore start before continuing.")
+	if not _mechanical_can_advance(): return false
 	if applied.is_empty() or busy(): return refuse("Wait for the session.")
 	if not host._workbench_frame_error.is_empty(): return refuse(host._workbench_frame_error)
+	if not host.paused and host.workbench_mechanical_active() and not host.workbench_mechanics.settle_for_pause():
+		return false
 	_cancel()
 	host.paused = not host.paused
+	if not host.paused: message = message.trim_suffix(" Press Play / Pause [P] to enable movement.")
+
 	# Worker cancellation is immediate. Mirror both edges in the session now,
 	# even when Pause and Play occur between two physics callbacks.
 	if host.physical_actor_session != null:
@@ -2161,7 +2624,10 @@ func toggle_pause() -> bool:
 	return true
 
 func step_once() -> bool:
+	if is_instance_valid(patterns) and patterns.opened: patterns.close()
+
 	if not _editable(): return false
+	if not _mechanical_can_advance(): return false
 	if not host._workbench_frame_error.is_empty(): return refuse(host._workbench_frame_error)
 	if not host.paused: return refuse("Pause before requesting one step.")
 	var stopped: String = host.tower_context.get("workbench_refusal","")
@@ -2226,6 +2692,13 @@ func native_step_completion_matches(snapshot: CyberSimulationSnapshot, state: Di
 		and snapshot.tick_index == completed_tick and int(state.get("tick",-1)) == completed_tick \
 		and int(snapshot.lab_context.get("workbench_step_serial",-1)) == step_serial
 
+func cancel_step() -> void:
+	# Release the busy latch for Restore start without acknowledging this
+	# serial. The next request always gets a fresh monotonic identity.
+	step_requested = false
+	step_pending = false
+	_native_step_admission.clear()
+
 func reconcile_step_completion() -> void:
 	if not step_pending:
 		_native_step_admission.clear()
@@ -2233,9 +2706,7 @@ func reconcile_step_completion() -> void:
 	if host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty() \
 		or (host.latest_snapshot != null and host.latest_snapshot.simulation_failed) \
 		or not str(host.tower_context.get("workbench_refusal","")).is_empty():
-		step_requested = false
-		step_pending = false
-		_native_step_admission.clear()
+		cancel_step()
 		refuse(host._workbench_frame_error if not host._workbench_frame_error.is_empty() else str(host.tower_context.get("workbench_refusal","World failed")))
 		return
 	var state: Dictionary = host.simulation_worker.paint_state()
@@ -2248,9 +2719,7 @@ func reconcile_step_completion() -> void:
 		if matches and (str(disposition.get("state",""))=="cancelled" \
 			or (str(disposition.get("state",""))=="completed" and state.get("generation") is int \
 				and int(state.generation)!=int(_native_step_admission.generation))):
-			step_requested = false
-			step_pending = false
-			_native_step_admission.clear()
+			cancel_step()
 			refuse("Native Step retired ("+str(disposition.get("reason","owner changed"))+").")
 			return
 	if int(host.tower_context.get("workbench_step_serial",-1)) == step_serial:
@@ -2260,6 +2729,9 @@ func reconcile_step_completion() -> void:
 		_native_step_admission.clear()
 
 func paint(pos: Vector2i, material: int) -> bool:
+	var held := _held_owner_reason()
+	if not held.is_empty(): return refuse(held)
+
 	if _mechanical_owner_retired(): return refuse("Structures has retired this native World. Restore start before editing.")
 	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active():
 		var admitted: Dictionary = host.workbench_mechanics.brush_admission(pos,int(applied.get("brush",0)))
@@ -2273,7 +2745,8 @@ func paint(pos: Vector2i, material: int) -> bool:
 		var deferred: int = art_batches.executor.defer_manual(pos,material)
 		if deferred != 0: return deferred > 0
 	if busy() or applied.is_empty(): return false
-	if material not in Setup.MATERIALS or not Rect2i(Vector2i.ZERO,Setup.extent_of(applied)).has_point(pos): return false
+	if not CyberMaterialFinish.valid_value(material) \
+			or (CyberMaterialFinish.material_of(material) not in Setup.MATERIALS and (CyberMaterialFinish.material_of(material) in Setup.STAGED_MATERIALS or not Setup._stamp_material(material))) or not Rect2i(Vector2i.ZERO,Setup.extent_of(applied)).has_point(pos): return false
 	var stamp := [pos.x,pos.y,int(applied.brush),material]
 	var new_stamp: bool = applied.edits.is_empty() or applied.edits.back() != stamp
 	var has_baseline := not _generated_active.is_empty() or not _material_baseline.is_empty()
@@ -2326,10 +2799,17 @@ func stream(enabled: bool) -> bool:
 func _set_view(origin: Vector2, size: Vector2i) -> void:
 	if applied.is_empty(): return
 	var extent := Setup.extent_of(applied)
-	host.current_view_size = size.min(extent)
+	# Asked for a different area: keep its centre and show all of it at an exact cell size.
+	var asked := size.min(extent)
+	var same: bool = asked == host.current_view_size
+	host.current_view_size = asked
+	if not same and display != null and display.whole():
+		host.camera_origin = origin
+		display.settle(extent)
+		origin = host.camera_origin
 	host.camera_origin = origin.clamp(Vector2.ZERO,Vector2(extent-host.current_view_size))
-	# Panning/zooming only changes presentation. The Workbench's native active
-	# region is the fixed authored canvas, published once by Main each frame.
+	# Main submits this camera to the optional simulation window each frame.
+	# Whole canvas remains independent of presentation by default.
 
 func focus_selected(presentation: Dictionary = {}) -> void:
 	if presentation.is_empty() and host != null:
@@ -2398,8 +2878,12 @@ func zoom_by(direction: int, local_anchor: Vector2 = Vector2.INF, fine_override:
 	if camera_navigation != null:
 		var fine_size: Vector2i = camera_navigation.zoom_size(direction,extent,fine_override)
 		if fine_size != Vector2i.ZERO: next_size = fine_size
-	if next_size == host.current_view_size: return
-	if camera_navigation != null: camera_navigation.remember_view(true)
+	if display != null and display.whole():
+		if camera_navigation != null: camera_navigation.remember_view(true)
+		next_size = display.step(direction,extent)
+		if next_size == Vector2i.ZERO: return
+	elif next_size == host.current_view_size: return
+	elif camera_navigation != null: camera_navigation.remember_view(true)
 	if not local_anchor.is_finite() or not old_content.has_point(local_anchor):
 		local_anchor = old_content.get_center()
 	var anchor: Vector2 = host.PixelCamera.local_to_world(local_anchor,host.camera_origin,
@@ -2408,7 +2892,8 @@ func zoom_by(direction: int, local_anchor: Vector2 = Vector2.INF, fine_override:
 	_select_camera_mode(0)
 	var step_index := choices.find(next_size)
 	if step_index >= 0: _zoom = mini(step_index,ZOOMS.size()-1)
-	_set_view(host.camera_origin,next_size)
+	if display != null and display.whole(): host.current_view_size = next_size
+	else: _set_view(host.camera_origin,next_size)
 	# Keep the continuous requested camera; presentation rounds only at draw.
 	var origin: Vector2 = host.PixelCamera.origin_for_anchor(anchor,local_anchor,
 		host.current_view_size,host.view_content_rect())
@@ -2471,6 +2956,15 @@ func _input(event: InputEvent) -> void:
 	if modal_input_blocked():
 		_pan = false
 		return
+	if is_instance_valid(patterns) and patterns.active() and patterns.key_input(event):
+		get_viewport().set_input_as_handled()
+		return
+	if scene_composer != null and scene_composer.key_input(event):
+		get_viewport().set_input_as_handled()
+		return
+	if host != null and not applied.is_empty() and host.workbench_toggle_hold_event(event):
+		get_viewport().set_input_as_handled()
+		return
 	if host != null and not applied.is_empty() and pixelflyers_key(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -2479,6 +2973,10 @@ func _input(event: InputEvent) -> void:
 		return
 	if _pan and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		_pan = false
+		get_viewport().set_input_as_handled()
+		return
+	if display != null and event is InputEventKey and event.pressed and not event.echo and event.alt_pressed and event.keycode in [KEY_ENTER,KEY_KP_ENTER]:
+		display.toggle_fullscreen()
 		get_viewport().set_input_as_handled()
 		return
 	# Unregistered Alt chords belong to the window manager/GUI, never paint or
@@ -2571,6 +3069,11 @@ func _world_input(event: InputEvent) -> void:
 	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active() \
 			and host.workbench_mechanics.world_input(event): return
 	if _camera_world_input(event): return
+	var held := _held_owner_reason()
+	if not held.is_empty():
+		refuse(held)
+		return
+
 	if _flight_view: return
 	if _mechanical_owner_retired():
 		refuse("Structures has retired this native World. Restore start before editing.")
@@ -2580,6 +3083,10 @@ func _world_input(event: InputEvent) -> void:
 	# own gesture routing remains unchanged when that separate job is idle.
 	if reciprocal_panel != null and reciprocal_panel.busy(): return
 	if reciprocal_panel != null and reciprocal_panel.world_input(event): return
+	if scene_composer != null and scene_composer.world_input(event): return
+	if is_instance_valid(patterns) and patterns.active() and patterns.world_input(event): return
+
+
 	if is_instance_valid(strata) and strata.world_input(event): return
 	if actor_interaction != null and actor_interaction.world_input(event): return
 	if not applied.is_empty() and paint_editor != null and paint_editor.world_input(event): return
@@ -2611,6 +3118,7 @@ func _world_input(event: InputEvent) -> void:
 		4: place_source(pos)
 
 func update_camera(presentation: Dictionary = {}, delta: float = 0.0) -> void:
+	if not applied.is_empty() and display != null: display.settle(Setup.extent_of(applied))
 	if not applied.is_empty() and _camera.selected == 1 and not _focus_pending and pixelboats.follow_camera(presentation,delta): return
 	if not applied.is_empty() and (_camera.selected == 1 or _focus_pending): focus_selected(presentation)
 
@@ -2661,13 +3169,33 @@ func _request_material_option(id: int) -> void:
 	_refresh_material_options()
 
 
+func _refresh_held_owner(reason: String) -> void:
+	# The rig can be ahead of the last accepted World. In particular, a
+	# gauge refresh would mark boat landmarks visited from that rejected pose.
+	if pixelboats.persistence.busy():
+		pixelboats.persistence._fail("Live voyage capture requires a healthy owner. Restore start.")
+	elif not pixelboats.persistence.restoring.is_empty():
+		pixelboats.persistence.poll()
+	pixelboats.gauges.visible = false
+	_flight_status.visible = false
+	workspace_layout.update_activity(true,true)
+	_status.text = "HELD · " + reason
+	if not reason.contains("Restore start"): _status.text += ". Restore start before continuing."
+	if not message.is_empty() and not message.contains(reason): _status.text += " · " + message
+	_status.tooltip_text = _status.text
+	if _details.is_visible_in_tree():
+		_detail_label.text = _status.text + "\n" + _participation_report(host.latest_snapshot)
+	if _performance.visible: _refresh_performance(host.tower_context)
+
 func _process(_delta: float) -> void:
 	if host == null: return
+	if is_instance_valid(run_desk): run_desk.poll()
+
 	pixel_flight.poll()
+	holds.poll()
 	# Restoring the ordinary shelf also restores canvas editing.
-	if _flight_view and workspace_layout != null and not workspace_layout.collapsed:
-		_flight_view = false
-		_flight_view_button.text = "Flight view"
+	if _activity_view != ActivityView.EDIT and workspace_layout != null and not workspace_layout.collapsed:
+		_set_activity_view(ActivityView.EDIT)
 	if _material_options_pending_sequence > 0 or not _material_options_startup_checked: _refresh_material_options()
 	if actor_interaction != null: actor_interaction.poll()
 	if _ambient_overlay_id > 0 and is_instance_valid(_ambient_overlay):
@@ -2688,6 +3216,7 @@ func _process(_delta: float) -> void:
 		_pending_material_demo = ""
 		_pending_pilot_id = -1
 		_pending_actor_workshop = false
+		_pending_track_course = ""
 		_pending_sandbox_demo = ""
 		_pending_ambient_example = ""
 		_actor_action = ""
@@ -2695,11 +3224,18 @@ func _process(_delta: float) -> void:
 		_saved_view.clear()
 		_sync_roster()
 		refuse(host.microscenario_error if not host.microscenario_error.is_empty() else "The requested change was not installed.")
-	if not _reload_rollback.is_empty() and host.pending_microscenario_apply.is_empty():
+	if not _reload_rollback.is_empty() and host.pending_microscenario_apply.is_empty() and pixel_flight.pending.is_empty():
 		Fleet.restore_registry(_reload_rollback)
 		_reload_rollback.clear()
 	if Time.get_ticks_msec()-_last_status_ms < 150: return
 	_last_status_ms = Time.get_ticks_msec()
+	if not host._workbench_frame_error.is_empty():
+		_refresh_held_owner(host._workbench_frame_error)
+		return
+	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active() \
+			and not host.workbench_mechanics.fault.is_empty():
+		_refresh_held_owner(host.workbench_mechanics.fault)
+		return
 	var cursor: Vector2i = host.world_cell_from_pointer_position(host.world_view.get_local_mouse_position(), true)
 	var context: Dictionary = host.tower_context
 	var source: Dictionary = context.get("workbench_source",{})
@@ -2713,7 +3249,15 @@ func _process(_delta: float) -> void:
 			for a: Dictionary in applied.get("actors",[]):
 				var slot: int = host.physical_actor_session.slot_for_instance(int(a.id))
 				var control := ActorCatalog.control_for(a)
-				labels[slot] = {"text":"#%d %s · %s" % [a.id,a.model,"PILOT" if int(a.id) == pilot_id() else control.source],
+				var role := "PILOT" if int(a.id) == pilot_id() else str(control.source)
+				var caption := "#%d %s · %s" % [a.id,a.model,role]
+				if _pilot_by_instance:
+					# #2 and #4 may be the same model within one label width.
+					# A human-capable peer has no live keyboard authority.
+					if not control.enabled: role = "stopped"
+					elif role == "human": role = "idle"
+					caption = "#%d · %s" % [a.id,role]
+				labels[slot] = {"text":caption,
 					"color":Color("ffd37b") if int(a.id) == pilot_id() else (Color("c4b4ff") if control.source == "policy" else Color("82e3bb")),
 					"selected":int(a.id) == selected_id()}
 		host.physical_actor_overlay.show_actor_labels(labels)
@@ -2723,6 +3267,9 @@ func _process(_delta: float) -> void:
 	# Show a current fault separately. Completed request errors are consumed
 	# once above; an old rejection must not follow later successful actions.
 	var owner_error: String = context.get("workbench_refusal","")
+	if owner_error.is_empty() and gcr.get("valid") == false and gcr.get("reason") == "tracked_surface_unavailable":
+		owner_error = "Tracked terrain unavailable · no body response applied."
+
 	if host.latest_snapshot != null and host.latest_snapshot.simulation_failed:
 		owner_error = host.latest_snapshot.last_tick_error
 	if not owner_error.is_empty() and not reason.contains(owner_error):
@@ -2730,18 +3277,32 @@ func _process(_delta: float) -> void:
 	_status.text = "%s · cell %s · %s · %s   |   source %d inserted / %d blocked" % [
 		state,cursor,str(applied.get("extent","")),reason,int(source.get("inserted",0)),int(source.get("blocked",0))]
 	_status.text += " · pilot " + pilot_description()
+	if tracked_pilot():
+		var drive: Dictionary = actor_observation(pilot_id()).get("pixeltanks",{})
+		var gear: Dictionary = drive.get("equipment",{})
+		_status.text += " · %d contacts · %.1f cells/s · %s" % [drive.get("contact_count",0),drive.get("chassis_speed",0.0),
+			"BRAKE LATCHED [H]" if drive.get("brake_latched",false) else "S brake · H latch"]
+		if not gear.is_empty():
+			_status.text += " · %s · %d cells%s · feet %s" % [gear.kind,gear.get("bucket_cells",0),
+				" pending" if gear.get("material_pending",false) else "", "down" if gear.get("outriggers_deployed",false) else "up"]
+
 	_status.text += " · granular %s · active Water %s" % [gcr.get("response","pending"),_water_identity(context)]
 	_status.tooltip_text = _status.text
-	_flight_status.text = pixel_flight.hud()
-	_flight_status.visible = not _flight_status.text.is_empty()
+	var instruments: bool = workspace_layout.show_instruments()
+	_flight_status.text = pixel_flight.hud() if instruments and workspace_layout.group_visible("instruments") else ""
+	if not _performance.visible: _performance_started_usec = 0
+	_performance.visible = instruments and workspace_layout.group_visible("performance")
+	_flight_status.visible = instruments and not _flight_status.text.is_empty()
 	var flight_keys: bool = pixel_flight.pilot_controls_active()
 	_flight_reset_button.text = "Reset selected" if flight_keys else "Reset selected [R]"
 	_flight_burst_button.text = "Material burst" if flight_keys else "Burst [B]"
-	_refresh_performance(context)
+	if _performance.visible: _refresh_performance(context)
+	elif _details.is_visible_in_tree(): simulation_scope.describe(self)
+	workspace_layout.update_activity(host.paused,host.latest_snapshot != null and host.latest_snapshot.simulation_failed)
 	water_spray.refresh(context)
 	equipment.refresh(context)
 	pixelboats.refresh(context)
-	if _details.visible:
+	if _details.is_visible_in_tree():
 		var selected := body_state(selected_id())
 		var policy: Dictionary = context.get("liquid_solver_policy",{})
 		var assignments := []

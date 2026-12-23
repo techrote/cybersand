@@ -98,6 +98,17 @@ func make_line(op: Dictionary) -> void:
 var pending := PackedInt32Array()
 var pending_material := -1
 var pending_since := 0
+# Preview alone requests operation boundaries. Material grouping, deadlines
+# and the direct executor's native chunk format remain unchanged.
+var trace_operations := false
+var _spans := PackedInt32Array()
+
+func _chunk(points: PackedInt32Array, material: int) -> Dictionary:
+	var result := {"points":points,"material":material}
+	if trace_operations:
+		result.spans = _spans
+		_spans = PackedInt32Array()
+	return result
 
 func exhausted() -> bool:
 	return index >= operations.size() and pending.is_empty()
@@ -117,6 +128,9 @@ func next_chunk(capacity: int = 4096) -> Dictionary:
 		if op.shape == "airbrush" and op.density == 0.0:
 			index += 1
 			continue
+		if trace_operations and (_spans.is_empty() or _spans[-1] != index):
+			_spans.append(points.size())
+			_spans.append(index)
 		var total := 0
 		var width := 0
 		match op.shape:
@@ -154,7 +168,7 @@ func next_chunk(capacity: int = 4096) -> Dictionary:
 					if started-pending_since >= 33000:
 						pending = PackedInt32Array()
 						pending_since = 0
-						return {"points":points,"material":material}
+						return _chunk(points,material)
 				pending = points
 				pending_material = material
 				return {}
@@ -209,4 +223,4 @@ func next_chunk(capacity: int = 4096) -> Dictionary:
 	pending = PackedInt32Array()
 	pending_since = 0
 	if points.is_empty(): return {}
-	return {"points":points,"material":material}
+	return _chunk(points,material)

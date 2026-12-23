@@ -1,0 +1,114 @@
+extends PopupPanel
+
+## Compact control for the opt-in relief and local light. Every slider changes the live picture at once.
+## Nothing here touches the World, a save or the Compatibility renderer.
+const FILE := "user://workbench/lighting.json"
+const NIGHT := {"on":true,"relief":1.0,"light":1.0,"shadow":0.8,"ambient":0.6,"mirror":0.8,"foliage":0.8,"surface":1.0,"torch":0.0}
+const ROWS := [["relief","Relief",1.6,"Grooves, seams and rounded edges on built surfaces"],["light","Lamp light",1.6,"Fire, lava, neon and lit lamps light what is near them"],
+	["shadow","Shadows",1.0,"Solid cells block that light"],["ambient","Daylight",1.0,"Lower it for night: the lamps do the rest"],
+	["mirror","Water mirror",1.0,"Calm liquid reflects what stands above it"],["foliage","Foliage",1.0,"Light through leaves, slow gusts and a faint night glow"],
+	["surface","Texture",1.5,"Each material's own surface: bark, leaves, cast metal, stains, rubbed edges, contact shadow"],
+	["torch","Torch at cursor",1.5,"A warm light that follows the mouse"]]
+var wb: Control
+var values: Dictionary = NIGHT.duplicate()
+var _on := CheckButton.new()
+var _state := Label.new()
+var _sliders := {}
+var notice: HBoxContainer
+
+func mount(bench: Control) -> void:
+	wb = bench
+	# Evaluator launchers ask for lighting. The ordinary project start stays off, and a saved choice wins.
+	var asked := "--lighting" in OS.get_cmdline_user_args()
+	values.on = asked
+	var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(FILE)) if FileAccess.file_exists(FILE) else null
+	if saved is Dictionary:
+		for key: String in NIGHT:
+			if key == "on" and saved.get(key) is bool: values[key] = saved[key]
+			elif key != "on" and saved.get(key) is float: values[key] = clampf(saved[key],0.0,1.6)
+	var box := VBoxContainer.new()
+	add_child(box)
+	var top := HBoxContainer.new()
+	box.add_child(top)
+	_on.text = "Relief and local light"
+	_on.toggled.connect(func(on: bool) -> void: change("on",on))
+	top.add_child(_on)
+	var reset := Button.new()
+	reset.text = "Night defaults"
+	reset.pressed.connect(func() -> void:
+		var on: bool = values.on
+		values = NIGHT.duplicate()
+		values.on = on
+		apply())
+	top.add_child(reset)
+	for row: Array in ROWS:
+		var line := HBoxContainer.new()
+		var label := Label.new()
+		label.text = row[1]
+		label.custom_minimum_size.x = 120
+		line.add_child(label)
+		var slider := HSlider.new()
+		slider.max_value = row[2]
+		slider.step = 0.05
+		slider.custom_minimum_size = Vector2(190,20)
+		slider.tooltip_text = row[3]
+		slider.value_changed.connect(func(v: float) -> void: change(row[0],v))
+		line.add_child(slider)
+		var figure := Label.new()
+		figure.custom_minimum_size.x = 36
+		line.add_child(figure)
+		_sliders[row[0]] = [slider,figure]
+		box.add_child(line)
+	_state.add_theme_font_size_override("font_size",12)
+	box.add_child(_state)
+	wb.add_child(self)
+	apply(false)
+	# Godot changes driver by itself when Vulkan is missing. Say which one is running and what that means.
+	var driver := RenderingServer.get_current_rendering_driver_name()
+	if asked and not CyberMaterialRelief.available().is_empty():
+		_fallback_notice("No Vulkan here, so lighting is off. This is the plain %s picture." % driver)
+	elif asked and driver != "vulkan":
+		_fallback_notice("No Vulkan here. Lighting runs on %s instead and may look or perform differently." % driver)
+
+# Stays until dismissed: the status line is replaced by the next action.
+func _fallback_notice(text: String) -> void:
+	notice = HBoxContainer.new()
+	var label := Label.new()
+	label.text = text
+	notice.add_child(label)
+	var dismiss := Button.new()
+	dismiss.text = "Dismiss"
+	dismiss.focus_mode = Control.FOCUS_NONE
+	dismiss.pressed.connect(notice.hide)
+	notice.add_child(dismiss)
+	wb.add_child(notice)
+
+func change(key: String, value: Variant) -> void:
+	if values.get(key) == value: return
+	values[key] = value
+	apply()
+
+# A map may ask for its own light. It is used only while the user has the pass switched on.
+func suggest(look: Dictionary) -> void:
+	for key: String in NIGHT:
+		if key != "on" and look.has(key): values[key] = float(look[key])
+	apply(false)
+
+func apply(keep: bool = true) -> void:
+	var wanted: Dictionary = values.duplicate() if values.on else {}
+	wanted.erase("on")
+	var reason: String = wb.host.set_material_relief(wanted)
+	_on.set_pressed_no_signal(values.on and reason.is_empty())
+	for key: String in _sliders:
+		_sliders[key][0].set_value_no_signal(values[key])
+		_sliders[key][1].text = "%.2f" % values[key]
+	_state.text = reason if not reason.is_empty() else "Running on %s." % RenderingServer.get_video_adapter_name() if values.on else "Off. The ordinary picture is unchanged."
+	if not values.on and not CyberMaterialRelief.available().is_empty(): _state.text = CyberMaterialRelief.available()
+	if not keep: return
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(FILE.get_base_dir()))
+	var file := FileAccess.open(FILE,FileAccess.WRITE)
+	if file != null: file.store_string(JSON.stringify(values))
+
+func open() -> bool:
+	popup_centered(Vector2i(400,302))
+	return true

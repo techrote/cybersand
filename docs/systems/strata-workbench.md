@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Opt-in four-plane authored composition, native import and construction, presentation-only atmosphere, ownership and versioned persistence
 canonical-for: [workbench-strata-composition, workbench-strata-ownership, workbench-strata-persistence]
-last-reviewed: 2026-11-28
+last-reviewed: 2026-12-21
 related-documents: [strata-authoring.md, strata-environments.md, depth-layers-and-parallax.md, ../architecture/shared-workbench-authoring-data.md, ../operations/strata-workbench-evaluation.md, ../decisions/2026-11-14-owner-authoring-intent.md]
 ---
 
@@ -84,6 +84,16 @@ default for old callers. Workbench extent is 512–2048 cells per axis in multip
 of 64, including rectangular canvases. No scaling or truncation of authored
 material data is hidden in the adapter.
 
+**Local Windows exception, 21 December 2026.** With `--panorama` or
+`--meridian` only, [Meridian](../architecture/workbench-interoperability.md#meridian-and-fieldwork)
+also admits exactly 8192 × 512, the same area as 2048². The native
+diagnostic constructor cannot admit that width. The candidate instead
+prepares each wide decorative plane through the existing actor-free
+Workbench construction bridge, then keeps it static. Paint, Patterns,
+atmospheric regions and named level saves work in that envelope.
+The 2048-stride Import, Compose and Harvest previews refuse the wide
+shape. No file opts its reader in. Reopen with the same option.
+
 The existing play drawable and actor overlays stay in the existing host. While
 enabled, a private material derives its program from the accepted palette shader:
 its copied LUT makes Empty transparent, and a validated final-fragment opacity
@@ -140,13 +150,42 @@ Play uses the existing paint editor and native execution path. The three static
 planes reuse its shape rasterizers and `workbench_paint_editor_executor.gd` for
 native validation, authoritative before/after material readback and bounded
 application. Supported tools are Brush, Eraser, Line, Rectangle, Outline and
-Select/Copy/Paste. Fill remains a Play tool and is explicitly refused on a
-decorative plane. Paste includes Empty and is refused as a whole if out of
+Select/Copy/Paste. In the local [Workbench candidate](../architecture/workbench-interoperability.md)
+Studio also offers Flip H/V, Rotate 90, and Repeat Stamp on the selected
+decorative target with the same explicit Skip Empty option as ordinary paste.
+Fill remains a Play tool and is explicitly refused on a decorative plane.
+Paste includes Empty by default and is refused as a whole if out of
 bounds. Each decorative gesture/copy/paste admits at most 16,384 cells; each
 brush gesture admits at most 1,024 sampled points and radius 0–24. Existing
 native protected-boundary and material-ID checks remain authoritative.
 
 ## History and material state
+### Patterns in Studio
+
+The local [Patterns rail](../architecture/workbench-interoperability.md#patterns-and-copperlight)
+uses the shared plane selection. A personal book contains up to 48 named
+material grids of up to 128×128 cells, with a 4 MiB interchange ceiling.
+Use the profile's book from one process at a time. The existing replacement
+transaction protects an individual save but does not provide a multi-writer
+lock. Grids are exact row-major material IDs. A palette thumbnail is a
+finder. Review uses the active shader on a temporary RG8 texture made
+from the accepted plane, with no modification to its accepted image,
+revision, histories or clocks. This preview represents material identity.
+It does not simulate dynamic state or guarantee an identical auxiliary channel.
+
+An offline recipe has one plane, up to 32 operations and at most 16 KiB
+of JSON. A manual placement or recipe admits 16,384 addressed samples in
+total. Empty and masked samples count against the limit. Later non-empty
+placements take precedence. The proposal is reduced to sorted, unique
+writes, with unchanged positions removed. Apply rechecks the current
+layer, owner, generation, permissions, revision and before IDs. The normal
+layer owner checks the document budget, commits one history entry and
+publishes a new native frame. A failed publication remains a committed
+edit with a stale view. The original recovery instructions still apply.
+No Play authority, simulation ticks or changes to the provider protocol
+are part of this path.
+
+
 
 Play Undo/Redo remains the existing manual/agent history with its normal native
 source fences and simulation invalidation. A layer selection or presentation

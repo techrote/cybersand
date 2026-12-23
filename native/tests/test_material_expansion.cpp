@@ -1,0 +1,129 @@
+// MATERIAL-EXPANSION-23 and authored looks: the rules a World must keep whatever the scene.
+#include "cybersand/world.hpp"
+#include "cybersand/material_baseline.hpp"
+#include "cybersand/material_rules.hpp"
+#include "cybersand/material_expansion.hpp"
+#include "cybersand/material_appearance.hpp"
+#include <cstdio>
+#include <vector>
+using namespace cybersand;
+namespace {
+int checks = 0, failures = 0;
+void check(bool ok, const char* text, int line) { ++checks; if (!ok) { ++failures; std::printf("FAIL %d: %s\n", line, text); } }
+#define CHECK(v) check((v), #v, __LINE__)
+constexpr int N = 64;
+World world() { WorldConfig c; World w(c); w.reserve_region({0, 0, N, N}); return w; }
+void fill(World& w, int x, int y, int width, int height, Material m) {
+    for (int j = y; j < y + height; ++j) for (int i = x; i < x + width; ++i) w.set(i, j, m); }
+int count(const World& w, Material m) { int n = 0; for (int y = 0; y < N; ++y) for (int x = 0; x < N; ++x) n += w.stored_material(x, y) == m; return n; }
+void run(World& w, int ticks) { for (int i = 0; i < ticks; ++i) w.tick(); }
+constexpr std::uint8_t kSoot = 1, kPale = 2, kTarred = 3;
+
+void looks() {
+    static_assert(material_finish::fits(Material::ReinforcedConcrete, kSoot) && !material_finish::fits(Material::SteelPlate, kSoot));
+    static_assert(material_finish::valid_value(58) && material_finish::valid_value(58 | 1 << 8) && !material_finish::valid_value(62 | 1 << 8) && !material_finish::valid_value(58 | 250 << 8));
+    auto w = world();
+    CHECK(!w.set_finish(5, 5, kSoot));                       // nothing there to dress
+    w.set(5, 5, Material::ReinforcedConcrete);
+    const auto plain_hash = w.physical_state_hash();
+    CHECK(w.stored_finish(5, 5) == 0 && w.set_finish(5, 5, kSoot) && w.stored_finish(5, 5) == kSoot);
+    CHECK(!w.set_finish(5, 5, kTarred) && w.stored_finish(5, 5) == kSoot);   // another base's look is refused
+    CHECK(w.physical_state_hash() == plain_hash);            // appearance is not physics
+    w.set(5, 5, Material::ReinforcedConcrete);
+    CHECK(w.stored_finish(5, 5) == 0);                       // the plain material painted over it is plain
+    // the look never comes back to a place it once was
+    w.set_finish(5, 5, kPale); w.set(5, 5, Material::Empty); w.set(5, 5, Material::ReinforcedConcrete); CHECK(w.stored_finish(5, 5) == 0);
+    w.set_finish(5, 5, kPale); w.set(5, 5, Material::RedBrick); CHECK(w.stored_finish(5, 5) == 0);
+    w.set(5, 5, Material::ReinforcedConcrete); CHECK(w.stored_finish(5, 5) == 0);
+    w.set_finish(5, 5, kPale); CHECK(w.set_cell_state(5, 5, Material::ReinforcedConcrete, 0, 0) && w.stored_finish(5, 5) == 0);
+    // burning changes state, not identity, so it keeps its look; what it becomes does not
+    auto f = world(); fill(f, 0, 40, N, 2, Material::Wall); fill(f, 20, 36, 10, 4, Material::OakTimber);
+    for (int y = 36; y < 40; ++y) for (int x = 20; x < 30; ++x) CHECK(f.set_finish(x, y, kTarred));
+    const auto revision = f.finish_revision(); (void)f.set_cell_state(25, 35, Material::Fire, 240, 0); f.set(24, 35, Material::Lava);
+    bool burning = false, stray = false;
+    for (int t = 0; t < 900; ++t) { f.tick(); for (int y = 0; y < N; ++y) for (int x = 0; x < N; ++x) {
+        const auto look = f.stored_finish(x, y); if (look == 0) continue;
+        stray = stray || f.stored_material(x, y) != Material::OakTimber; burning = burning || f.stored_state_b(x, y) != 0; } }
+    CHECK(burning && !stray && f.finish_revision() > revision && count(f, Material::OakTimber) < 40);
+    // one value carries both, and an older plane without looks means exactly what it did
+    std::vector<std::uint8_t> plane(material_baseline::byte_count(512, 512)); plane[0] = 58; plane[1] = kSoot; plane[2] = 58;
+    material_baseline::validate(plane, 512, 512); plane[2] = 62; plane[3] = kSoot;
+    bool refused = false; try { material_baseline::validate(plane, 512, 512); } catch (const std::invalid_argument&) { refused = true; } CHECK(refused);
+}
+void signals_and_gates() {
+    // both sides are needed, in any order, within about two seconds
+    for (int arm = 0; arm < 4; ++arm) {
+        auto w = world(); fill(w, 10, 30, 10, 1, Material::Synaptech); w.set(20, 30, Material::PairCell); fill(w, 21, 30, 10, 1, Material::Synaptech); w.set(20, 31, Material::PairCell); w.set(20, 32, Material::PairCell); w.set(20, 33, Material::MemoryMesh);
+        if (arm & 1) w.set(9, 30, Material::PulseCell);
+        if (arm & 2) w.set(31, 30, Material::PulseCell);
+        run(w, 200); CHECK((w.stored_state_b(20, 33) != 0) == (arm == 3));
+    }
+    // a plug sealed against glass still breaks it, and only when it is told to
+    for (const bool told : {false, true}) {
+        auto g = world(); fill(g, 10, 20, 30, 10, Material::Wall); fill(g, 20, 24, 12, 2, Material::ShatterPanel); g.set(19, 24, Material::GlowPlug); fill(g, 12, 24, 7, 1, Material::Synaptech); if (told) g.set(11, 24, Material::PulseCell);
+        run(g, 200); CHECK((count(g, Material::ShatterPanel) == 24) == !told);
+    }
+    // a load cell feels a body above or below it, once for each visit, and not one that is too far or beside it
+    {
+        auto p = world(); fill(p, 0, 40, N, 1, Material::Wall); p.set(20, 40, Material::LoadCell); p.set(20, 41, Material::Synaptech); p.configure_transient_obstacles({0, 0, N, N});
+        int visits = 0; bool live = false; run(p, 64);
+        for (int t = 0; t < 2100; ++t) {
+            const int phase = t / 300; if (t % 300 == 0) { p.clear_transient_obstacles(); const int bx = phase == 3 ? 24 : 18, by = phase == 1 ? 14 : phase == 6 ? 60 : 30; if (phase != 2 && phase != 5) for (int y = by - 4; y < by; ++y) for (int x = bx; x < bx + 5; ++x) CHECK(p.set_transient_obstacle(x, y, 1)); }
+            (void)p.tick(); const bool now = p.stored_state_a(20, 40) != 0; visits += now && !live; live = now;
+        }
+        CHECK(visits == 3);     // phases 0, 4 (above) and 6 (below). 1 is too high, 2 and 5 are empty, 3 is beside it
+    }
+    // with a glass lens under it, it sees a body anywhere below in the room, and still not above, beside or out of range
+    for (const bool lens : {false, true}) for (const int where : {0, 1, 2}) {
+        auto p = world(); p.set(20, 4, Material::LoadCell); p.set(20, 3, Material::Synaptech); if (lens) p.set(20, 5, Material::Glass); p.configure_transient_obstacles({0, 0, N, N});
+        const int bx = where == 1 ? 26 : 18; for (int y = N - 12; y < N - 8; ++y) for (int x = bx; x < bx + 5; ++x) CHECK(p.set_transient_obstacle(x, where == 2 ? y - (N - 12) + 16 : y, 1));
+        bool live = false; for (int t = 0; t < 120; ++t) { (void)p.tick(); live = live || p.stored_state_a(20, 4) != 0; }
+        CHECK(live == (where == 2 || (lens && where == 0)));
+    }
+    // a shutter with a body pressed into its slats: shut it stays whole, open it leaves nothing behind
+    for (const bool open : {false, true}) {
+        auto p = world(); fill(p, 20, 10, 4, 1, Material::ShutterCell); fill(p, 18, 31, 9, 1, Material::Wall); p.set(22, 9, Material::Synaptech); p.set(22, 8, Material::ThermoCell); p.set(21, 7, Material::Wall); p.set(23, 7, Material::Wall);
+        run(p, 400); CHECK(count(p, Material::ShutterSlat) == 80);     // a new head starts let down
+        p.configure_transient_obstacles({0, 0, N, N}); for (int y = 20; y < 26; ++y) for (int x = 22; x < 30; ++x) CHECK(p.set_transient_obstacle(x, y, 1));
+        run(p, 200); CHECK(count(p, Material::ShutterSlat) == 80); if (open) p.set(22, 7, Material::Lava);
+        run(p, 400); CHECK(count(p, Material::ShutterSlat) == (open ? 0 : 80));
+    }
+    // a lamp fades after a pulse; beside a mesh that remembers one it stays lit, asleep, until an Inhibitor clears the mesh
+    for (const bool mesh : {false, true}) {
+        auto l = world(); fill(l, 10, 30, 10, 1, Material::Synaptech); l.set(20, 30, mesh ? Material::MemoryMesh : Material::Synaptech); fill(l, 21, 27, 7, 6, Material::SignalLamp); l.set(9, 30, Material::ThermoCell); fill(l, 7, 31, 3, 1, Material::Wall); fill(l, 7, 29, 1, 2, Material::Wall); l.set(8, 30, Material::Lava);
+        const auto lit = [&] { int n = 0; for (int y = 27; y < 33; ++y) for (int x = 21; x < 28; ++x) n += l.stored_state_a(x, y) >= 90; return n; };
+        run(l, 24); const int early = lit(); run(l, 1200); CHECK(early > 0 && lit() == (mesh ? 42 : 0)); l.set(8, 30, Material::Empty); run(l, 400); CHECK(l.tick().active_blocks_after == 0);
+        l.set(20, 29, Material::InhibitorCell); run(l, 600); CHECK(lit() == 0);
+    }
+    // a sense gives one pulse for one arrival and arms again after it has gone
+    auto s = world(); fill(s, 0, 40, N, 1, Material::Wall); s.set(20, 39, Material::ThermoCell); int pulses = 0; bool on = false;
+    for (int t = 0; t < 900; ++t) { if (t == 50 || t == 600) s.set(19, 39, Material::Lava); if (t == 200) s.set(19, 39, Material::Empty); s.tick();
+        const bool live = expansion::signals(Material::ThermoCell, s.stored_state_a(20, 39), s.stored_state_b(20, 39)); pulses += live && !on; on = live; }
+    CHECK(pulses == 2);
+    CHECK(project_visual_state(Material::DelayCell, 4, 0) == 255 && project_visual_state(Material::DelayCell, 12, 0) == 96 && project_visual_state(Material::DelayCell, 0, 0) == 0);
+}
+void conservation() {
+    // grain through a sieve: the same number comes out, and it never takes a liquid
+    auto w = world(); fill(w, 0, 50, N, 1, Material::Wall); fill(w, 19, 20, 1, 12, Material::Wall); fill(w, 30, 20, 1, 12, Material::Wall); fill(w, 20, 30, 10, 2, Material::PowderSieve); fill(w, 20, 24, 10, 6, Material::Sand);
+    run(w, 600); CHECK(count(w, Material::Sand) == 60 && count(w, Material::PowderSieve) == 20);
+    auto l = world(); fill(l, 0, 50, N, 1, Material::Wall); fill(l, 19, 20, 1, 12, Material::Wall); fill(l, 30, 20, 1, 12, Material::Wall); fill(l, 20, 30, 10, 2, Material::PowderSieve); fill(l, 20, 24, 10, 6, Material::Brine);
+    run(l, 300); int below = 0; for (int y = 32; y < 50; ++y) for (int x = 0; x < N; ++x) below += l.stored_material(x, y) == Material::Brine; CHECK(below == 0 && count(l, Material::Brine) == 60);
+    // stored heat only falls once its source is gone; stored cold only falls without ice
+    auto h = world(); fill(h, 20, 20, 8, 8, Material::Hearthstone); (void)h.set_cell_state(24, 24, Material::Hearthstone, 240, 0); int last = 240; bool rose = false;
+    for (int t = 0; t < 600; ++t) { h.tick(); int sum = 0; for (int y = 20; y < 28; ++y) for (int x = 20; x < 28; ++x) sum += h.stored_state_a(x, y); rose = rose || sum > last; last = sum; } CHECK(!rose && last > 0);
+    // every litre that is boiled, thawed or cleaned is in the ledger
+    auto q = world(); fill(q, 0, 50, N, 1, Material::Wall); fill(q, 10, 40, 1, 10, Material::Wall); fill(q, 40, 40, 1, 10, Material::Wall); fill(q, 11, 44, 29, 6, Material::Water); fill(q, 20, 46, 6, 4, Material::Hearthstone);
+    for (int y = 46; y < 50; ++y) for (int x = 20; x < 26; ++x) (void)q.set_cell_state(x, y, Material::Hearthstone, 240, 0);
+    fill(q, 30, 45, 1, 5, Material::ChillStone); run(q, 400); CHECK(q.quantity_ledger().water_visible > 0 && !q.has_failed()); (void)q.quantity_ledger();
+    // the bank cannot feed itself round a loop of wire
+    auto b = world(); fill(b, 20, 20, 10, 1, Material::Metal); fill(b, 20, 21, 1, 6, Material::Metal); fill(b, 29, 21, 1, 6, Material::Metal); fill(b, 20, 27, 10, 1, Material::Metal); b.set(24, 20, Material::ChargeBank); b.set(24, 19, Material::PulseCell); run(b, 1500);
+    CHECK(b.stored_state_a(24, 20) <= 192);
+}
+void acid_and_rest() {
+    auto w = world(); fill(w, 10, 30, 30, 10, Material::GlazedLining); fill(w, 14, 26, 20, 10, Material::Acid); run(w, 600); CHECK(count(w, Material::GlazedLining) == 300 - 20 * 6);
+    // idle cells sleep: a wall of every fixed addition does no work and changes nothing
+    auto i = world(); int x = 2; for (std::uint16_t id = 198; id <= 234; ++id) { const auto m = static_cast<Material>(id); if (material_definition(m).state == MaterialState::Solid && m != Material::ShutterCell && m != Material::ShutterSlat && m != Material::SwollenClay) { i.set(x % 60, 4 + x / 60 * 4, m); x += 3; } }
+    run(i, 64); const auto stats = i.tick(); CHECK(stats.active_blocks_after == 0 && stats.moved_cells == 0);
+}
+}  // namespace
+int main() { looks(); signals_and_gates(); conservation(); acid_and_rest(); std::printf("MATERIAL_EXPANSION: %d checks, %d failures\n", checks, failures); return failures != 0; }

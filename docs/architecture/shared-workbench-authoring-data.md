@@ -4,13 +4,31 @@ status: Current
 document-kind: contract
 scope: Shared authored baseline, acknowledged edits, material-only Flatten, standalone persistence and live-session separation
 canonical-for: [shared-workbench-authoring-data, workbench-convergence-plan]
-last-reviewed: 2026-12-14
+last-reviewed: 2026-12-21
 related-documents: [../systems/explore001-generated-playable-maps.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, data-ownership-and-lifetimes.md, liquid-prepared-setup-and-receipts.md, ../operations/github-development-and-release.md]
 ---
 
 # Shared workbench authoring data and convergence
 
 ## Approval and current boundary
+
+**Experimental desktop addition · 21 December 2026.** Optional `surveys`
+stores 1–16 authored material goals. Each carries label, hint, region
+(x, y, width, height), material ID, signed nonzero change, gate rectangle
+or [] and ink ID. Use at most 65,536 measured cells and 2048 per measured
+side. The disjoint gate admits at most 4096 cells. Empty ink erases.
+No sample, temporary run or observed result is a document field. See
+[Meridian and Fieldwork](workbench-interoperability.md#meridian-and-fieldwork).
+
+
+**Local integration candidate, 20 December 2026.** See the
+[interoperability contract](workbench-interoperability.md) for the tracked
+model and optional Setup v2 field `finish_region`. It stores [x,y,width,height]
+in whole cells within the map. Progress is transient. Preserve the field
+through named start reconstruction. It is absent from legacy starts and
+older strict readers reject it. Studio layout and the Wideworld tour are
+presentation state. The map itself is a normal editable start.
+
 
 **Approved, 2026-11-08:** the owner directs incremental convergence of exploratory
 authoring implementations into the ordinary main Shared Workbench. Desktop,
@@ -91,6 +109,14 @@ capacity/failure outcome for the authored record. This requirement is not a clai
 that today's ordinary brush already has the agent bridge's durable receipts.
 
 ## World replacement and stale work
+
+On the [experimental desktop route](workbench-interoperability.md#accepted-turns-and-recovery),
+Main rechecks the current mailbox on adoption. A newer physical generation
+may still carry the old render generation. A lost adoption holds both
+clocks and retains the last authored setup for fresh reconstruction.
+High serials from unrelated generations cannot spend the new owner's
+physics or render receipts.
+
 
 **Current/Approved convergence requirement:** generated install, Load and Restore
 use the existing prepared-World transaction and one owner commit/adoption boundary.

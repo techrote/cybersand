@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-22",
+  "scope": "Additive Reaction Atlas questions. Frozen question sets are unchanged.",
+  "questions": [
+    {
+      "id": "RATLAS-01",
+      "query": "How do I reset a Reaction Atlas grid after painting a trigger?",
+      "canonical": [
+        "operations/reaction-atlas.md"
+      ],
+      "facts": [
+        "Load start restores the authored save.",
+        "Restore start returns to tick 0 but keeps a trigger painted while paused."
+      ],
+      "sources": [
+        "operations/reaction-atlas.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RATLAS-02",
+      "query": "How do I check a material tuning change against the Reaction Atlas baseline?",
+      "canonical": [
+        "operations/reaction-atlas.md"
+      ],
+      "facts": [
+        "Run atlas.py check with a player built from the changed source.",
+        "It compares counts, ticks, verdicts, stages and stored energy per pocket."
+      ],
+      "sources": [
+        "operations/reaction-atlas.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RATLAS-03",
+      "query": "Why does Water not dissolve chalk or rust bare iron in default Workbench?",
+      "canonical": [
+        "operations/material-mechanism-authoring.md",
+        "operations/reaction-atlas.md"
+      ],
+      "facts": [
+        "Wave Flow Water does not start contact rules.",
+        "Nine rules are affected; FreeMass original in Water Lab enables them."
+      ],
+      "sources": [
+        "operations/material-mechanism-authoring.md",
+        "operations/reaction-atlas.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RATLAS-04",
+      "query": "How do I make fire open a gate reliably in a material mechanism?",
+      "canonical": [
+        "operations/material-mechanism-authoring.md"
+      ],
+      "facts": [
+        "Pack gunpowder directly against the target or trap the flames beside it.",
+        "A flame samples one random neighbour about every 120 ticks."
+      ],
+      "sources": [
+        "operations/material-mechanism-authoring.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RATLAS-05",
+      "query": "How far does synaptech carry a signal and how fast in each direction?",
+      "canonical": [
+        "operations/material-mechanism-authoring.md"
+      ],
+      "facts": [
+        "There is no distance limit.",
+        "100 cells take 52 ticks up, 92 left, 104 right and 152 down."
+      ],
+      "sources": [
+        "operations/material-mechanism-authoring.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RATLAS-06",
+      "query": "Why does a branch-vine or tide-kelp seedling never grow after waiting?",
+      "canonical": [
+        "operations/material-mechanism-authoring.md"
+      ],
+      "facts": [
+        "Small living plants spend energy while blocked and die after about 400 ticks.",
+        "Megaflora keep their energy until a root touches ground."
+      ],
+      "sources": [
+        "operations/material-mechanism-authoring.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RATLAS-07",
+      "query": "Which roles does a pulse-cell, synaptech, memory-mesh and edge-weaver circuit need?",
+      "canonical": [
+        "operations/material-mechanism-authoring.md"
+      ],
+      "facts": [
+        "Mesh gates the weaver until a pulse latches it.",
+        "Feed is only needed to refuel the pulse-cell."
+      ],
+      "sources": [
+        "operations/material-mechanism-authoring.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "RATLAS-08",
+      "query": "Which material interactions are ranked first for tuning, and is the work approved?",
+      "canonical": [
+        "operations/material-tuning-backlog.md"
+      ],
+      "facts": [
+        "Water contact rules, wood burning and permanent lava glow lead the list.",
+        "The backlog is Planned and authorizes no native change."
+      ],
+      "sources": [
+        "operations/material-tuning-backlog.md"
+      ],
+      "revision_sensitive": true
+    }
+  ]
+}

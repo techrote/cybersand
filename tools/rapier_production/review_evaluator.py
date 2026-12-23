@@ -256,7 +256,10 @@ def main():
             packaging.clean_generated_products(extracted, manifest['files_sha256'])
             environment = os.environ.copy()
             environment.update(CYBERSAND_LAUNCH_READY_RECEIPT=str(evidence / (label + '-ready.json')),
-                               CYBERSAND_LAUNCH_QUIT_AFTER_READY='0', CYBERSAND_SOURCE_REVISION=args.expected_source)
+                               CYBERSAND_LAUNCH_QUIT_AFTER_READY='0', CYBERSAND_SOURCE_REVISION=args.expected_source,
+                               # Hosted Windows has no Vulkan driver. The lit default is gated by material-lighting-vulkan.yml.
+                               CYBERSAND_EVALUATOR_RENDERER='plain')
+            record['window_review_renderer'] = 'plain, explicit hosted override'
             graphical = window_close.run(extracted, Path(review['unrelated_cwd']),
                 'Godot_v4.7-stable_win64.exe', 'res://main.tscn', evidence,
                 launcher=launcher, ready_marker='WORKBENCH_LAUNCH_READY',
@@ -319,7 +322,8 @@ def main():
                         os.environ[key] = value
             environment = os.environ.copy()
             environment.update(CYBERSAND_LAUNCH_READY_RECEIPT=str(evidence / 'cumulative-ready.json'),
-                               CYBERSAND_LAUNCH_QUIT_AFTER_READY='0', CYBERSAND_SOURCE_REVISION=args.expected_source)
+                               CYBERSAND_LAUNCH_QUIT_AFTER_READY='0', CYBERSAND_SOURCE_REVISION=args.expected_source,
+                               CYBERSAND_EVALUATOR_RENDERER='plain')
             graphical = window_close.run(extracted, Path(review['unrelated_cwd']),
                 'Godot_v4.7-stable_win64.exe', 'res://main.tscn', evidence,
                 launcher=manifest['primary_launcher'], ready_marker='WORKBENCH_LAUNCH_READY',

@@ -118,6 +118,12 @@ func progress() -> Dictionary:
 		"changed": changed, "requested_cells": count, "slices": slices}
 
 
+# Stored material with its authored look, where the runtime has looks.
+func _stored(world: Variant, point: Vector2i) -> int:
+	return int(world.stored_paint_value_at(point.x,point.y)) if world.has_method(&"stored_paint_value_at") \
+		else int(world.stored_material_at(point.x,point.y))
+
+
 func _point(index: int) -> Vector2i:
 	if command.kind == "capture":
 		return _region.position + Vector2i(index % _region.size.x, index / _region.size.x)
@@ -195,10 +201,11 @@ func step(world: Variant, context: Dictionary) -> Dictionary:
 				var material: int = _cells[checked * 3 + 2]
 				if not bool(context.get("erase_allowed" if material == 0 else "paint_allowed", false)):
 					return _finish("refused", "The installed scenario does not allow this painting tool.", context)
-				if material < 0 or material >= 256 or _allowed[material] == 0:
+				if not CyberMaterialFinish.valid_value(material) or _allowed[CyberMaterialFinish.material_of(material)] == 0 \
+						or (material > 255 and not world.has_method(&"stored_paint_value_at")):
 					return _finish("refused", "Material is not supported by the loaded native runtime.", context)
-			var before: int = int(world.stored_material_at(point.x, point.y))
-			if not _source_allowed.is_empty() and before not in _source_allowed:
+			var before: int = _stored(world,point)
+			if not _source_allowed.is_empty() and CyberMaterialFinish.material_of(before) not in _source_allowed:
 				return _finish("refused", "Source material is protected by this caller's policy.", context)
 			if not _expected.is_empty() and before != _expected[checked]:
 				return _finish("refused", "Undo source material changed; operation was not applied.", context)
@@ -214,14 +221,14 @@ func step(world: Variant, context: Dictionary) -> Dictionary:
 			var point: Vector2i = _point(applied)
 			failure = _protection_error(world, point)
 			if not failure.is_empty(): return _finish("invalidated", failure, context)
-			var before: int = int(world.stored_material_at(point.x, point.y))
+			var before: int = _stored(world,point)
 			if before != _before[applied]:
 				return _finish("invalidated", "A source cell changed after preflight.", context)
 			var desired: int = _cells[applied * 3 + 2]
 			if not bool(context.get("erase_allowed" if desired == 0 else "paint_allowed", false)):
 				return _finish("invalidated", "The installed scenario changed its painting permission.", context)
 			if before != desired: world.emit_disc(point.x, point.y, 0, desired)
-			var actual: int = int(world.stored_material_at(point.x, point.y))
+			var actual: int = _stored(world,point)
 			_after[applied] = actual
 			applied += 1
 			if actual != before: changed += 1

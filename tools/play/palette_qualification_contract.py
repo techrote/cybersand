@@ -31,7 +31,8 @@ ORACLE_ASSERTIONS = 1274
 # Independently registered canonical 4x256 RGBAH bytes, unchanged by v3.
 PROGRAM_SHA256 = '6ab9c18f2f2993eda7c552b86a28d639a70fb03e0ffdfb2ae070da5c587bb60d'
 PROGRAM_REGISTRATIONS = {'legacy-132': PROGRAM_SHA256,
-                         'cumulative-198': '95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a'}
+                         'cumulative-198': '95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a',
+                         'expansion-235': 'ac144b9333e82a5bc90f3f5e9f94d1870c7564db5cc66768b4b9ff9fa1b814c3'}
 LEGACY_PREFIX_SHA256 = '027659524fc61843b0d38ce7ce963a891f12d7b48a64a2aa1204b7d15d114389'
 PROGRAM_PROBE_SHA256 = '9a21543c0cdf2105bf8350a94e7526547eed3a71f3062cee85370601f313e93e'
 # The cumulative producers preserve the original 27 guard assertions and add
@@ -39,7 +40,7 @@ PROGRAM_PROBE_SHA256 = '9a21543c0cdf2105bf8350a94e7526547eed3a71f3062cee85370601
 # literal source seals prevent a changed producer from choosing its own count.
 VISUAL_PRODUCERS = {
     'guard': ('a328ae32fa5ae78500e6ccf53c4daa285a7eda7a76bbf87f8a4437258326a00c', 34),
-    'material': ('ab7ab3acd2f0f47892d6e786c77656525df1725f0ea0a3765631078247dd1ec2', 198),
+    'material': ('ab7ab3acd2f0f47892d6e786c77656525df1725f0ea0a3765631078247dd1ec2', 235),
 }
 # The original Main probe observes the ordinary authored program, including its
 # existing mask31 construction. These independently derived exact variants are
@@ -49,6 +50,11 @@ MAIN_DOMAIN_PRODUCERS = {
     'godot/scripts/palette_shader_selector.gd': '2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb',
 }
 MAIN_DOMAIN_PROGRAMS = {
+    'a8a48da3f14ab31a13be5e44eacbc31e73803eb172f37f1129553d62027a1939': {
+        'variant_sha256': '267f6b9f7fa34d5b383c94e87abc4673e0630210ed616496c7e26b97b5c3ad80',
+        'helper_sha256': '5a588dd42de081d8cb2d7ce444c1e600d276d2a6df11286f122b4021adf20223',
+        'selector_sha256': '22a6ef4312de2308ee5527729436a25d2f26e88d30188f55a8e30949d3d2a11b',
+    },
     '919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396': {
         'variant_sha256': '0bff04c9526366ccb766aea540e8d0211837a0c8903a18a07c6f32a08fb09a3a',
         'helper_sha256': '9acccabf7619e4583cb54b9211af3ba208d6b63953ef9cf97648d2c1cc9b56a6',
@@ -75,7 +81,7 @@ VISUAL = (
 )
 SUCCESS = {
  'guard': r'^PALETTE_COMPILE_BOUNDS: PASS$',
- 'material': r'^MATERIAL_PRESENTATION_RENDER: actual pixels passed \(time override, still scenery, anchoring, crossfade endpoints, conditions, all 198 ID slots, invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks\)$',
+ 'material': r'^MATERIAL_PRESENTATION_RENDER: actual pixels passed \(time override, still scenery, anchoring, crossfade endpoints, conditions, all 235 ID slots, invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks\)$',
  'vapour': r'^MATERIAL_VAPOUR_PIPELINE: actual pixels, 26 assertions, 0 failures$',
  'water': r'^WATER_PRESENTATION_RENDER: actual pixels coverage=2/4 at 2x, 8/16 at 4x; oriented right edge passed$',
  'integration': r'^WATER_FEEL_INTEGRATION: 24 policy cases \+ 70 scenario builds/reset/invalid/actions/RG8/authority passed default_hash=.+$',
@@ -677,7 +683,7 @@ def verify_visual_completion(case: dict, log: str, captures: Path, report: dict)
     elif kind == 'material':
         from PIL import Image
         # The source-bound producer paints every allocated slot into 12 columns
-        # of 48x24 swatches. The legacy132 population remains contained in198.
+        # of 48x24 swatches. The legacy 132 and cumulative 198 populations remain contained in 235.
         with Image.open(file(captures, f'material-id-slots-000-{count - 1:03d}.png')) as image:
             require(image.size == (48 * 12, 24 * math.ceil(count / 12)),
                     'Incomplete original material atlas pixels')

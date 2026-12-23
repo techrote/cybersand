@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-21",
+  "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
+  "questions": [
+    {
+      "id": "WB-INDEPENDENT-001",
+      "query": "What does independent Workbench presentation move off Main and how can I toggle actor interpolation?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "The --independent-simulation option can move hull sampling into the exclusive Structures loan.",
+        "Live Rapier remains on Main. The separate process is a headless experiment.",
+        "Use --presentation-interpolate or Toggle actor interpolation in Find for completed poses only."
+      ],
+      "sources": [
+        "../godot/scripts/main.gd::toggle_workbench_actor_interpolation",
+        "../godot/scripts/shared_workbench.gd::register_actor_interpolation",
+        "../godot/tests/test_workbench_independent_handoff.gd::_run"
+      ]
+    },
+    {
+      "id": "WB-DRAW-001",
+      "query": "How does the dedicated Structures worker overlap rendering in Lockflight and what still runs on Main?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "The Windows --structures-async experiment uses one slot for the World and its coordinator.",
+        "Main owns Rapier, acceptance and publication. Drawing can use the preceding accepted poses.",
+        "Pausing drains the loan. A busy slot cannot admit another turn."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_mechanical_controller.gd::_collect_if_ready",
+        "../godot/scripts/workbench_mechanical_material.gd::collect",
+        "../godot/tests/test_structures_worker.gd::sample"
+      ]
+    },
+    {
+      "id": "WB-PACED-001",
+      "query": "Can Lockflight Share Structures use Buffered tiles to speed up the ferry crossing in the Playbook?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Structures requires Whole.",
+        "Reusing a frozen terrain grid retains live collider readback.",
+        "Launchers 01b and 01c request four and six native workers.",
+        "A render staging pool change does not select a different simulation area."
+      ],
+      "sources": [
+        "../godot/scripts/shared_workbench.gd::setup",
+        "../godot/scripts/object_shard_owned_session.gd::_install_material_terrain_inner",
+        "../godot/scripts/workbench_simulation_scope.gd::_can_limit"
+      ]
+    },
+    {
+      "id": "WB-LOCKFLIGHT-001",
+      "query": "How do I open the Playbook and split the reservoir before ferrying Wisp in Lockflight?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "In Drive choose Share Structures, then P.",
+        "Pick shard on the wooden reservoir floor at 232,212.",
+        "Press W to carry Wisp until the course pauses."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_playbook.gd::launch",
+        "../godot/scripts/workbench_lockflight.gd::build",
+        "../godot/scripts/workbench_load_paths.gd::sample_segment"
+      ]
+    },
+    {
+      "id": "WB-MERIDIAN-001",
+      "query": "How do I test a firebreak in Meridian Fieldwork while leaving the Wideworld editor untouched?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Try copy uses a fixed interval and a disposable Whole start.",
+        "Mint marks the measured region.",
+        "Watch measures without a gate."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_fieldwork.gd::try_copy",
+        "../godot/scripts/workbench_test_play.gd::try_survey",
+        "../godot/scripts/workbench_surveys.gd::compare"
+      ]
+    },
+
+    {
+      "id": "WB-PATTERNS-001",
+      "query": "How do I use the Patterns rail to decorate Copperlight or review a local art recipe at the same camera?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Tile repeats on a global grid.",
+        "Original and Preview compare at the same camera.",
+        "Apply commits one reviewed edit."
+      ]
+    },
+    {
+      "id": "WB-DESK-001",
+      "query": "How do I restore the full Workbench toolbar, look up the selected pilot's controls or save a compact Desk layout?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Desk → Full toolbar restores the original controls.",
+        "Use Ctrl+K to search actions or Find to locate parameters and inspect bindings.",
+        "Desk → Saved layouts stores up to 24 named arrangements in the private profile."
+      ]
+    },
+
+    {
+      "id": "WB-RUNS-001",
+      "query": "Where can I compare pilot paths, native tick rate and FPS or see which course stage a Test play child reached?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Runs records on demand. Pause to finish. Pin A for a second drive.",
+        "Native ticks, actor steps and draws are independent.",
+        "A verified child return may be a partial course. Progress stays out of the editor."
+      ]
+    },
+
+    {
+      "id": "WB-DISPATCH-001",
+      "query": "How do I draw a Dispatch course where Scout must actually ride the ferry rather than just arrive beside it?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Open Studio Drive, Course and New while paused. Drag the box and apply the step.",
+        "Board transfers the pilot to the deck after ten loaded steps. Latch the brake on tracked cargo.",
+        "Carry checks actual bearing and travel. Together only checks presence on entry."
+      ]
+    },
+
+    {
+      "id": "WB-TIDEWORKS-001",
+      "query": "How does Studio Drive show the load on a deck at Tideworks and let me switch from the Scout to its ferry?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Drive shows currently applied virtual suspension reactions or direct contact impulses and a rolling travel summary.",
+        "Latch H and transfer to the other actor while the current bearing is live. Take over does not follow a stale contact.",
+        "On Salvage use the tug and inspect the skiff to attach the tow."
+      ]
+    },
+
+    {
+      "id": "WB-CAST-KIT-001",
+      "query": "How can I place the same tuned actors together on a different Workbench map with a cast kit?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Studio Scene and Kits share the existing World. Use the authored spawns of one to sixteen members and choose an anchor.",
+        "Place together assigns fresh consecutive IDs in a single retained change with remapped internal peer references.",
+        "Kits exclude terrain, objectives and transient motion. They live in the current profile."
+      ]
+    },
+
+    {
+      "id": "WB-INSTANCE-PILOT-001",
+      "query": "How do I pilot a second Scout by instance when the Workbench has duplicate models?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Use By instance or --pilot-by-instance and choose the installed instance ID under Actors & sources.",
+        "Twin Scouts supplies a pair. Bucket exchange tests separate cargo owners.",
+        "Inspection does not transfer control. Release held movement and press again after handoff.",
+        "The ordinary model catalogue remains the default."
+      ]
+    },
+    {
+      "id": "WB-OWNERSHIP-001",
+      "query": "When can a shared Structures turn acknowledge Step, and how does Workbench recover after a stale peer or an overtaken replacement?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Four solver segments and native completion are insufficient until final native health and the whole actor batch succeed.",
+        "A refused shared turn retains the old published frontier and prohibits retry. Restore start creates a fresh owner.",
+        "A newer physical generation may still carry the old render payload. A lost adoption holds both serial clocks."
+      ],
+      "sources": [
+        "../godot/scripts/simulation_worker.gd::workbench_mechanical_publish",
+        "../godot/scripts/main.gd::_accept_workbench_publication",
+        "../godot/tests/test_workbench_mechanical_publication.gd"
+      ]
+    },
+    {
+      "id": "WB-SIGNAL-001",
+      "query": "How can the Signal Reach basin stay live while Scout drives elsewhere in Wideworld without running the intervening cells?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Use Basin with Buffered tiles for camera and independent Signal Reach coverage.",
+        "The dark gap pauses cellular sources. Actor covers stay live.",
+        "Zero extra margin retains the 64-cell tile cushion. Whole clears Basin."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_wideworld_tour.gd::set_basin",
+        "../godot/scripts/workbench_simulation_scope.gd::independent",
+        "../godot/tests/test_workbench_signal_gap.gd"
+      ]
+    },
+
+    {
+      "id": "WB-WIDEWORLD-001",
+      "query": "How does Wideworld put Scout Wisp and Inlet Runner on one 8192 × 512 Workbench map and what do the finish region and camera stops measure?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "The eight stops move the camera within one native World.",
+        "The finish rectangle is authored. Scoring uses consecutive physical steps by the active pilot.",
+        "The sampled Scout covers solid ground. Wideworld exceeds the 1024 per-side Structures limit."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_wideworld_tour.gd::create",
+        "../godot/scripts/workbench_goal.gd::completed_step",
+        "../godot/tests/test_workbench_wideworld.gd"
+      ]
+    },
+    {
+      "id": "WB-STUDIO-001",
+      "query": "Where do I select a secondary material, use transparent paste on Play, and check STRATA layer locks in the Studio workspace?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Studio uses A and B material slots. Creative exposes transparent Play paste.",
+        "Only the Play plane has physical authority."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_studio.gd::mount",
+        "../godot/scripts/workbench_paint_editor_controller.gd::paste_at",
+        "../godot/scripts/depth/workbench_strata_controller.gd::tool_layers"
+      ]
+    },
+    {
+      "id": "WB-LEASE-003",
+      "query": "How does Share actor space keep one Rapier stepper while timber falls on the Scout at Transfer Quay?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "The opt-in mixed lease keeps the same prepared actor graph.",
+        "Four solver segments share one native turn.",
+        "Restore start ends the lease."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_mechanical_controller.gd::enable",
+        "../godot/scripts/object_shard_actor_binding.gd::sample"
+      ]
+    },
+    {
+      "id": "WB-TRACK-004",
+      "query": "Where can I drive a PixelTank with the travel kit and use a tracked bucket to move material in Workbench?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Choose PixelTanks in Actors.",
+        "The travel kit is optional on virtual tracks.",
+        "Empty the bucket before rebuilding the roster."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_actor_panel.gd::_propose_course",
+        "../godot/scripts/pixeltanks/workbench_tracked_cargo.gd::consume"
+      ]
+    },
+    {
+      "id": "WB-AREA-005",
+      "query": "How do I pause distant sand, adjust the simulation border, and compare procedural Ridgeline to reading prebuilt tiles in Workbench?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Apply area in Details while paused. Whole canvas is the default.",
+        "Actor envelopes expand the selected rectangle. Structures requires whole.",
+        "Ridgeline stores visited material in one finite World."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_simulation_scope.gd::follow",
+        "../godot/scripts/workbench_frontier.gd::create"
+      ]
+    },
+    {
+      "id": "WB-INTEREST-008",
+      "query": "Does Ridgeline or Wideworld repay GEN006 time debt on re-entry, and when may a page be discarded?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Buffered sources resume without replaying elapsed ticks of the shared World.",
+        "Private producer values can be discarded before offer. Only the worker credits installation.",
+        "GEN006 pays debt by stepping separate complete Worlds."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_frontier_interest.gd::select",
+        "../godot/scripts/persistent_area_clock.gd::plan_background"
+      ]
+    },
+    {
+      "id": "WB-SURFACES-001",
+      "query": "How can I find controls in the Workbench Studio workspace, hide Pilot instruments and get back after Canvas focus?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Open Commands with Ctrl+K then Find controls.",
+        "Workspace → Visible tools controls six groups. Ctrl+Shift+F1 temporarily folds the layout.",
+        "Studio rulers use the current layer transform."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_control_index.gd::collect",
+        "../godot/scripts/workbench_workspace_layout.gd::toggle_canvas"
+      ]
+    },
+    {
+      "id": "WB-AUTHOR-007",
+      "query": "How do Test play and Save material study differ in Studio, and how do I compare the Brass Heron Aviary landing with scenery disabled?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Test play opens a separate disposable Workbench from the authored start.",
+        "Save material study writes material IDs at an acknowledged native tick to a fresh name.",
+        "Use Play only for inspection and Show layers to return."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_test_play.gd::request",
+        "../godot/scripts/workbench_material_study.gd::complete",
+        "../godot/scripts/depth/workbench_strata_controller.gd::set_play_preview"
+      ]
+    },
+    {
+      "id": "WB-EXPEDITION-009",
+      "query": "How do I make The Moon Is Overdue in Wideworld, link Fieldwork and require a powered delivery instead of drift?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "A Fieldwork step links one uniquely named survey and takes its region.",
+        "Require power is optional for a named pilot on Mark, Pause, Pilot and Carry.",
+        "Reset progress alone leaves edits."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_overdue.gd::furnish",
+        "../godot/scripts/workbench_route.gd::survey_finished",
+        "../godot/scripts/workbench_powered_order.gd::sample"
+      ]
+    },
+    {
+      "id": "WB-AUTHOR-008",
+      "query": "How do I reopen an edited Air Mail course in Playbook and keep a borrowed ferry from becoming the starting pilot?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Playbook → My starts searches the current profile by saved name.",
+        "Apply or Revert the pending step before Save or Test play.",
+        "A borrowed ferry returns to its prior controller."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_playbook.gd::_offer_start",
+        "../godot/scripts/shared_workbench.gd::authored_start",
+        "../godot/scripts/workbench_course_designer.gd::has_pending_draft"
+      ]
+    },
+    {
+      "id": "WB-HELM-001",
+      "query": "How do I latch a direction in Drive, cancel a pilot command and trace coasting at a Workbench handoff?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Drive → Toggle hold is opt-in and the Scout brake stays momentary.",
+        "Release all cancels the pilot lease without removing physical drift.",
+        "Trace records movement commands and completed steps locally."
+      ],
+      "sources": [
+        "../godot/scripts/main.gd::workbench_tap",
+        "../godot/scripts/workbench_helm.gd::_release_all",
+        "../godot/scripts/workbench_helm_trace.gd::completed"
+      ]
+    }
+  ]
+}

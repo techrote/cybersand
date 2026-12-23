@@ -138,7 +138,7 @@ vec4 classic_output(vec4 source) {
 }
 
 void fragment() {
-    vec2 point = floor(UV * surface_size) + vec2(0.5);
+    vec2 point = floor(UV * surface_size + vec2(0.002)) + vec2(0.5);    // a pixel centre exactly on a cell edge always goes the same way
     vec4 centre = sample_surface(surface_texture, point);
     vec4 classic = classic_output(centre);
     // The Classic wipe side must not enter a premultiply/unpremultiply roundtrip.

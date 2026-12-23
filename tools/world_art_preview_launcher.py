@@ -49,6 +49,7 @@ FILES = (
     "scripts/palette_material_domain_variant.gd",
     "scripts/palette_compact_program.gd",
     "scripts/material_appearance_lut.gd",
+    "scripts/material_finish.gd",
     "shaders/material_palette.gdshader",
     "shaders/material_emission.gdshader",
     "shaders/glow_composite.gdshader",

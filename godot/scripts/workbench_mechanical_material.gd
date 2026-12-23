@@ -8,6 +8,7 @@ const MAX_WORLD_SIDE: int = 1024
 const MAX_WORLD_CELLS: int = 1048576
 const MAX_SEGMENTS: int = 16
 const MAX_EDIT_CELLS: int = 4096
+const MAX_SUPPORT_CELLS: int = 256
 const COHERENT_MATERIAL_IDS: Array[int] = [1,7,31,40,43,57,58,62,63,64,66,70,71,72]
 
 # Main's existing retirement collector can retain this value after its scene
@@ -54,7 +55,7 @@ var _retirement_requires_replacement: bool = false
 
 
 func initialize(parent: Node, world: Object, bounds: Rect2i,
-		gravity: float = 156.0) -> Dictionary:
+		gravity: float = 156.0, actors: Node = null) -> Dictionary:
 	if not _on_main_thread():
 		return _refuse("main_thread_required")
 	if _lifetime_started:
@@ -82,22 +83,30 @@ func initialize(parent: Node, world: Object, bounds: Rect2i,
 	_world_instance = world.get_instance_id()
 	_world_generation = int(world.get_liquid_policy_session_generation())
 	_bounds = bounds
-	_viewport = SubViewport.new()
-	_viewport.name = "WorkbenchStructuresPhysics"
-	_viewport.world_2d = World2D.new()
-	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	# This is an explicitly owned physics resource, not part of the caller's
-	# presentation scene. A contact callback may close that scene while the sole
-	# owner still owes consumed time and native retirement. Root it independently
-	# from admission so no unsafe query-time reparent is required.
-	parent.get_tree().root.add_child(_viewport)
-	PhysicsServer2D.space_set_active(_viewport.world_2d.space,false)
 	_host = Node2D.new()
 	_host.name = "NativeMaterialRepresentation"
-	_viewport.add_child(_host)
+	if actors != null:
+		# Use the accepted graph's actual space. No viewport, second step
+		# or duplicate terrain. Actors remain rooted with their current owner.
+		var first: RigidBody2D = actors.bodies().front()
+		first.get_viewport().add_child(_host)
+	else:
+		_viewport = SubViewport.new()
+		_viewport.name = "WorkbenchStructuresPhysics"
+		_viewport.world_2d = World2D.new()
+		_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		# This is an explicitly owned physics resource, not part of the caller's
+		# presentation scene. A contact callback may close that scene while the sole
+		# owner still owes consumed time and native retirement. Root it independently
+		# from admission so no unsafe query-time reparent is required.
+		parent.get_tree().root.add_child(_viewport)
+		PhysicsServer2D.space_set_active(_viewport.world_2d.space,false)
+		_viewport.add_child(_host)
 	_owner = MaterialOwner.new()
 	_lifetime_started = true
 	var admitted: Dictionary = _owner.initialize_material_owner(_host,_world,_bounds,gravity)
+	if actors != null and admitted.get("accepted",false):
+		admitted = _owner.bind_workbench_actors(actors)
 	if not admitted.get("accepted",false):
 		var reason: String = str(admitted.get("reason","material_owner_refused"))
 		var retirement: Dictionary = stop()
@@ -177,14 +186,41 @@ func synchronize(discover: bool = true) -> Dictionary:
 	return _record(result)
 
 
-func advance(segments: int = 4, commands: Array[Dictionary] = []) -> Dictionary:
+var _pending_before: int = -1
+var _pending_segments: int = 0
+
+
+func advance(segments: int = 4, commands: Array[Dictionary] = [], background: bool = false) -> Dictionary:
 	if not _boundary():
 		return _refuse("material_boundary")
 	if segments < 1 or segments > MAX_SEGMENTS:
 		return _refuse("mechanical_segment_count")
 	var before: int = int(_world.get_tick_index())
 	_busy = true
-	var result: Dictionary = _owner.run_material_interval(segments,commands)
+	var result: Dictionary = _owner.run_material_interval(segments,commands,background)
+	if result.get("pending",false):
+		_pending_before = before
+		_pending_segments = segments
+		return result
+	return _finish_interval(result,before,segments)
+
+
+func pending() -> bool:
+	return _pending_before >= 0
+
+
+func ready_to_publish() -> bool:
+	return pending() and _current() and _world.mechanical_async_ready()
+
+
+func collect() -> Dictionary:
+	if not pending() or not _current(): return _refuse("stale_interval")
+	var before := _pending_before
+	_pending_before = -1
+	return _finish_interval(_owner.finish_material_interval(),before,_pending_segments)
+
+
+func _finish_interval(result: Dictionary, before: int, segments: int) -> Dictionary:
 	_busy = false
 	if not _refresh_frame():
 		return _hold("material_interval_readback",result)
@@ -215,7 +251,8 @@ func frame(include_world: bool = false) -> Dictionary:
 
 func presentation_bodies() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	if not _current() or _busy:
+	# Only detached, previously accepted rows are readable during a loan.
+	if not _current() or (_busy and not pending()):
 		return result
 	for shard: Dictionary in _frame.get("shards",[]):
 		if not shard.get("has_body",false):
@@ -233,7 +270,7 @@ func body_summary(id: int) -> Dictionary:
 	# The ordinary inspector needs only completed scalar values. Keeping this
 	# separate avoids copying every body's cell payload and terrain roster each
 	# time the inspector label refreshes; the rich detached frame API is retained.
-	if not _current() or _busy or id <= 0:
+	if not _current() or (_busy and not pending()) or id <= 0:
 		return {}
 	var shard: Dictionary = _shard(id)
 	if shard.is_empty():
@@ -247,6 +284,41 @@ func body_summary(id: int) -> Dictionary:
 		"rotation":float(shard.rotation),"vx":float(shard.vx),"vy":float(shard.vy),
 		"sleeping":bool(shard.sleeping),"native_tick":int(_frame.get("tick",-1)),
 		"native_generation":_world_generation}
+
+
+func remove_wall_support(region: Rect2i, source: Dictionary) -> Dictionary:
+	# Match the paused PAINT selection against the real frontier *after* the
+	# worker pump. The native coordinator authenticates all ambient Wall cells,
+	# rejects mixed custody before writing and installs the resulting terrain.
+	if not _boundary(): return _refuse("material_boundary")
+	if not region.has_area() or region.size.x > MAX_SUPPORT_CELLS or region.size.y > MAX_SUPPORT_CELLS \
+			or not _bounds.has_point(region.position) or not _bounds.encloses(region) or region.get_area() > MAX_SUPPORT_CELLS:
+		return _refuse("support_region", "Select 1–256 Wall cells inside this canvas.")
+	var before: int = int(_world.get_tick_index())
+	if int(source.get("tick",-1)) != before or int(source.get("revision",-1)) != int(_world.revision):
+		return _refuse("support_stale", "The World changed. Select the support again.")
+	var cells: Array[Vector2i] = []
+	for y: int in range(region.position.y,region.end.y):
+		for x: int in range(region.position.x,region.end.x):
+			cells.append(Vector2i(x,y))
+	_busy = true
+	var result: Dictionary = _owner.request_world_support_removal(cells)
+	_busy = false
+	result["region"] = region
+	if result.get("requires_world_replacement",false):
+		return _hold(str(result.get("reason","support_installation")),result)
+	if not result.get("accepted",false):
+		if int(result.get("changed_cells",0)) != 0:
+			return _hold("support_partial_change",result)
+		return _record(result)
+	if not result.get("committed",false) or int(result.get("removed_cells",0)) != cells.size() \
+			or int(result.get("changed_cells",0)) != cells.size() or int(_world.get_tick_index()) != before:
+		return _hold("support_receipt_disagreement",result)
+	for cell: Vector2i in cells:
+		if int(_world.stored_material_at(cell.x,cell.y)) != 0:
+			return _hold("support_occupancy_disagreement",result)
+	if not _refresh_frame(): return _hold("support_readback",result)
+	return _record(result)
 
 
 func brush_admission(center: Vector2i, radius: int) -> Dictionary:
@@ -362,6 +434,26 @@ func action(kind: String, id: int = 0, cell: int = -1, segments: int = 4) -> Dic
 			"committed":true,"native_receipt":changed,"continuation":installed,
 			"requires_world_replacement":installed.get("requires_world_replacement",false)})
 	return _record(changed)
+
+
+# The player sees the same automatic cut that Split would request. Only
+# project the selected shard, once, while paused. No World image readback.
+func split_preview(id: int) -> Dictionary:
+	if id <= 0 or not _boundary(): return {}
+	var body := _shard(id)
+	if body.is_empty() or body.width * body.height > MAX_EDIT_CELLS: return {}
+	var plan := _split_plan(body)
+	if plan.is_empty(): return {}
+	return {"generation":body.generation,"geometry":body.geometry_revision,"material":body.material_revision,
+		"cells":plan.cells,"width":body.width,
+		"pose":Transform2D(body.rotation,Vector2(body.position_x,body.position_y))}
+
+
+func current_preview(id: int, preview: Dictionary) -> bool:
+	if id <= 0 or preview.is_empty(): return false
+	var body := _shard(id)
+	return not body.is_empty() and preview.generation==body.generation and preview.geometry==body.geometry_revision \
+		and preview.material==body.material_revision and preview.pose==Transform2D(body.rotation,Vector2(body.position_x,body.position_y))
 
 
 # FRAGMENT-CONTINUITY-005: one Split request cuts the body's ACTUAL structural
@@ -492,6 +584,8 @@ func status() -> Dictionary:
 func stop(defer_viewport_free: bool = false) -> Dictionary:
 	if not _on_main_thread():
 		return _refuse("main_thread_required")
+	# Retirement is a lifecycle barrier. Return the loan without publishing.
+	if pending(): collect()
 	# Main may be leaving SceneTree.root while that parent is removing children.
 	# Removing our sibling viewport immediately from that callback is unsafe.
 	# Once requested, deferred scene retirement remains sticky across retries.
@@ -512,6 +606,8 @@ func stop(defer_viewport_free: bool = false) -> Dictionary:
 			return _record({"accepted":false,"reason":"material_viewport_retirement_pending",
 				"deferred":true,"requires_world_replacement":_retirement_requires_replacement})
 		_viewport.free()
+	elif is_instance_valid(_host):
+		_host.queue_free()
 	_viewport = null
 	_world = null
 	_host = null

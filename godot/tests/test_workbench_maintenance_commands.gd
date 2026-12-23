@@ -3,6 +3,7 @@ extends "res://tests/test_workbench_maintenance_input.gd"
 # Successor interactions run on the actual native Workbench and production GUI
 # routes. Viewport events are not physical keyboard/mouse qualification.
 var command_receipts: Array[Dictionary] = []
+const CommandLibrary = preload("res://scripts/workbench_action_library.gd")
 
 
 func chord(code: Key, ctrl: bool = false, alt: bool = false, shift: bool = false, target: Viewport = root) -> void:
@@ -130,19 +131,44 @@ func camera_modes() -> void:
 		and ui.paint_editor.tool_name()==state_before.tool and ui.applied.actors==state_before.actors,
 		"modified ordinary chords do not pause, pilot, reset, edit, change tools or cycle camera")
 	# Public command palette path: real Ctrl+K, text key events and Enter.
+	var ordinary: RefCounted = actions.library
+	var profile := "user://test-command-stars-%d-%d.json" % [OS.get_process_id(),Time.get_ticks_usec()]
+	actions.library = CommandLibrary.new(profile)
 	chord(KEY_K,true)
 	await process_frame
 	check(actions.palette.visible and actions.search.has_focus(),"Ctrl+K opens focused searchable production Commands")
 	await command_palette_framebuffers()
+	var camera_area := -1
+	for i: int in actions.area.item_count:
+		if actions.area.get_item_text(i) == "Camera": camera_area = i
+	if check(camera_area>0,"camera area discoverable"):
+		actions.area.select(camera_area)
+		actions.area.item_selected.emit(camera_area)
+		check(actions._visible_ids.size()>4 and actions._visible_ids.all(func(id: String) -> bool: return id.begins_with("camera.")),
+			"area filter excludes unrelated results")
+		chord(KEY_PAGEDOWN,false,false,false,actions.palette)
+		check(actions.results.get_selected_items()[0]>0 and actions.search.has_focus(),"page through results without losing search focus")
+		actions.area.select(0)
+		actions.area.item_selected.emit(0)
 	type_query(actions.palette,"fit world")
 	await process_frame
 	check(actions.search.text=="fit world" and actions._visible_ids==["camera.fit_world"],"typed query filters authoritative action catalogue: " + actions.search.text + " / " + str(actions._visible_ids))
+	chord(KEY_D,true,false,false,actions.palette)
+	var restored := CommandLibrary.new(profile)
+	restored.load_profile(actions.entries)
+	check(restored.favorites==["camera.fit_world"] and restored.recent.is_empty(),"Ctrl+D writes only a favorite ID to a fresh profile")
+	if FileAccess.file_exists(profile): DirAccess.remove_absolute(ProjectSettings.globalize_path(profile))
 	chord(KEY_ENTER,false,false,false,actions.palette)
 	await process_frame
 	await process_frame
 	check(not actions.palette.visible and host.current_view_size==Vector2i(1024,1024),"Enter closes discovery then invokes guarded Fit World")
 	chord(KEY_K,true)
 	await process_frame
+	for code: Key in [KEY_1,KEY_2]:
+		chord(code,true,false,false,actions.palette)
+		check(actions._visible_ids==["camera.fit_world"] and actions.search.text.is_empty(),"favorites and session history resolve the dispatched command without restoring search text")
+		chord(code,true,false,false,actions.palette)
+	actions.library = ordinary
 	type_query(actions.palette,"materials lab")
 	check(actions.search.text=="materials lab","second typed query enters search: " + actions.search.text)
 	chord(KEY_ENTER,false,false,false,actions.palette)

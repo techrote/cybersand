@@ -28,7 +28,10 @@ var _scripted_operation := false
 var _experiment_continuation := {}
 var weather: RefCounted
 var _weather_view: Control
+# Display choices do not mutate the atmosphere or the authored start.
+var sky_visible := false
 var weather_visible := true
+var wind_visible := false
 var damage_history: Array = []
 var _impact_damage_times := {}
 var _sky: ColorRect
@@ -116,11 +119,19 @@ func installed(preserve_view: bool = false, request_serial: int = 0) -> void:
 	var metadata: Dictionary = workbench.applied.get("pixelflyers_environment",{})
 	environment = Environments.build(str(metadata.id),Setup.extent_of(workbench.applied),int(metadata.seed)) if not metadata.is_empty() else {}
 	if is_instance_valid(_navigation): _navigation.hide()
-	if has_aircraft(workbench.applied):
-		DisplayServer.window_set_title("CyberSand · PixelFlyers · Draft/HOLD")
+	var aircraft := has_aircraft(workbench.applied)
+	var flight_start := aircraft and not environment.is_empty()
+	if not preserve_view:
+		sky_visible = flight_start
+		if not flight_start: workbench.set_flight_view(false)
+	elif not aircraft:
+		workbench.set_flight_view(false)
+	DisplayServer.window_set_title("CyberSand · PixelFlyers · Draft/HOLD" if flight_start else "CyberSand · Development workbench")
+	if aircraft:
 		_install_weather(preserve_view)
-		# A retained reconstruction keeps the owner\'s camera mode and framing.
-		if not preserve_view:
+		# An actor can join any map. Only a dedicated flight start requests
+		# its own camera and the view that consumes brush input.
+		if flight_start and not preserve_view:
 			if _prepared_camera_zoom>=0:
 				workbench._zoom = _prepared_camera_zoom
 				workbench._set_view(workbench.host.camera_origin,workbench.ZOOMS[_prepared_camera_zoom])
@@ -130,7 +141,6 @@ func installed(preserve_view: bool = false, request_serial: int = 0) -> void:
 			workbench.set_flight_view(true)
 		_prepared_camera_zoom = -1
 	elif not preserve_view:
-		workbench.set_flight_view(false)
 		weather = null
 		damage_history.clear()
 	elif weather!=null and workbench.host.physical_actor_session!=null:
@@ -182,9 +192,13 @@ func _present_weather() -> void:
 		workbench.host.get_node("Layout/World").add_child(_weather_view)
 		_weather_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		workbench.host.get_node("Layout/World").move_child(_weather_view,0)
-	_weather_view.visible = weather_visible
-	_present_sky()
-	if weather_visible:
+	_weather_view.visible = weather_visible or wind_visible
+	_weather_view.clouds_visible = weather_visible
+	_weather_view.particles_visible = weather_visible
+	_weather_view.vectors_visible = wind_visible
+	if sky_visible: _present_sky()
+	elif is_instance_valid(_sky): _sky.hide()
+	if _weather_view.visible:
 		_weather_view.present(weather,Rect2(workbench.host.camera_origin,Vector2(workbench.host.current_view_size)),workbench.host.view_content_rect())
 
 func _present_sky() -> void:
@@ -318,11 +332,21 @@ func snapshot() -> Dictionary:
 func queue(operation: String, values: Dictionary = {}) -> bool:
 	if workbench.busy() or not pending.is_empty(): return workbench.refuse("Wait for the current aircraft transaction.")
 	if not has_aircraft(workbench.applied): return workbench.refuse("Select a PixelFlyers aircraft first.")
+	# Inspection can move while we wait for the native fence. Capture the
+	# intended aircraft in this session before any pause or input handoff.
+	var target := 0
+	if operation not in ["apply","save","impact","environment_reaction"]:
+		target = workbench.pilot_id() if _scripted_operation else workbench.selected_id()
+		if not workbench.actor(workbench.applied,target).has("pixelflyers"):
+			return workbench.refuse("Select a material aircraft.")
 	if not _scripted_operation: cancel_experiment()
 	var resume: bool = not workbench.host.paused
 	if resume and not workbench.toggle_pause(): return false
 	workbench.host.update_worker_frame_state()
 	pending = {"operation":operation,"values":values.duplicate(true),"resume":resume,"scripted":_scripted_operation,"pause_serial":workbench.host.simulation_worker.workbench_pause_request_serial(),"started_usec":Time.get_ticks_usec()}
+	if target > 0:
+		pending.target = target
+		pending.owner = workbench.flight_apply_intent()
 	workbench.message = "Waiting for the completed material-transfer boundary…"
 	return true
 
@@ -330,7 +354,15 @@ func edit(operation: String, values: Dictionary = {}) -> bool:
 	return queue(operation,values)
 
 func queue_apply(arguments: Array) -> bool:
-	return queue("apply",{"arguments":arguments})
+	return queue("apply",{"arguments":arguments,"prior":workbench.flight_apply_intent()})
+
+func _cancel_wait(reason: String) -> void:
+	var request := pending
+	pending = {}
+	if request.operation == "apply":
+		# No acknowledged pause means we cannot safely resume play.
+		workbench.rollback_flight_apply(request.values.prior,false)
+	workbench.refuse(reason)
 
 func poll() -> void:
 	_present_weather()
@@ -353,14 +385,18 @@ func poll() -> void:
 		return
 	var host = workbench.host
 	if host.simulation_worker.has_failed():
-		pending = {}
-		workbench.refuse("The native owner stopped; aircraft edit was not applied.")
+		_cancel_wait("The native owner stopped; aircraft edit was not applied.")
 		return
 	var latest = host.latest_snapshot
 	if latest==null or not latest.paused or int(latest.lab_context.get("workbench_pause_ack_serial",-1))<int(pending.pause_serial):
 		if Time.get_ticks_usec()-int(pending.started_usec)>15000000:
-			pending = {}
-			workbench.refuse("Native pause acknowledgement timed out; aircraft state retained.")
+			_cancel_wait("Native pause acknowledgement timed out; aircraft state retained.")
+		return
+	if pending.operation == "apply" and (not host.paused or not workbench.flight_apply_current(pending.values.prior)):
+		_cancel_wait("The paused actor session changed. Request the edit again.")
+		return
+	if pending.has("target") and (not host.paused or not workbench.flight_apply_current(pending.owner)):
+		_cancel_wait("Aircraft owner changed. The queued edit was not applied.")
 		return
 	host.apply_latest_rigid_body_results(latest)
 	var request := pending
@@ -376,9 +412,14 @@ func poll() -> void:
 		var candidate: Dictionary = arguments[0].duplicate(true)
 		_capture_all(candidate,false)
 		arguments[0] = candidate
-		workbench.callv("apply",arguments)
+		if not workbench.callv("apply",arguments):
+			workbench.rollback_flight_apply(request.values.prior,request.resume)
+		elif request.resume and workbench._pending_request_serial == host.pending_microscenario_apply.get("serial",-1):
+			# A later worker refusal restores the state at request time.
+			# The aircraft pause belongs to this operation.
+			host.pending_microscenario_apply.previous_paused = false
 	else:
-		_commit_edit(str(request.operation),request.values,bool(request.resume))
+		_commit_edit(str(request.operation),request.values,bool(request.resume),int(request.get("target",0)))
 	applying = false
 	_scripted_operation = false
 
@@ -430,12 +471,12 @@ func _capture_all(candidate: Dictionary, motion: bool) -> void:
 			actor.spawn_rotation_degrees = rad_to_deg(wrapf(float(body.rotation),-PI,PI))
 			actor["pixelflyers_motion"] = {"velocity":[body.linear_velocity.x,body.linear_velocity.y],"angular_velocity":body.angular_velocity}
 
-func _commit_edit(operation: String, values: Dictionary, resume: bool) -> bool:
+func _commit_edit(operation: String, values: Dictionary, resume: bool, target: int = 0) -> bool:
 	var candidate: Dictionary = workbench.applied.duplicate(true)
 	_capture_all(candidate,false)
 	if operation=="environment_reaction": return _commit_environment_reactions(candidate,values.get("actors",[]),resume)
 	if operation=="impact": return _commit_impacts(candidate,values.get("actors",[]),resume)
-	var id: int = workbench.selected_id()
+	var id: int = target if target > 0 else workbench.selected_id()
 	var actor: Dictionary = workbench.actor(candidate,id)
 	if actor.is_empty() or not actor.has("pixelflyers"): return workbench.refuse("Select a material aircraft.")
 	var state: Dictionary = actor.pixelflyers
@@ -557,7 +598,7 @@ func _commit_edit(operation: String, values: Dictionary, resume: bool) -> bool:
 				if sibling.has("pixelflyers"): sibling.pixelflyers.atmosphere = state.atmosphere.duplicate(true)
 			candidate["pixelflyers_weather"] = weather.snapshot()
 		workbench.applied = candidate
-		workbench.message = "Applied aircraft %s; live World, geometry, cargo and motion retained." % operation.replace("_"," ")
+		workbench.message = "Applied aircraft %s to #%d; live World, geometry, cargo and motion retained." % [operation.replace("_"," "),id]
 		if resume and workbench.host.paused: workbench.toggle_pause()
 		return true
 	var result: bool = workbench.apply(candidate,true,0,false,resume,{}, {},false)
@@ -728,7 +769,12 @@ func key(event: InputEvent) -> bool:
 	if focus is LineEdit or focus is TextEdit: return false
 	if event.keycode in preload("res://scripts/pixelflyers/input.gd").KEYS: return true
 	if event.keycode==KEY_B or event.keycode==KEY_G:
-		if pilot!=workbench.selected_id(): return false
+		if pilot!=workbench.selected_id():
+			# These keys are already owned by the pilot. Letting them fall
+			# through to Burst or Drain would edit an unrelated World source.
+			if event.pressed and not event.echo:
+				workbench.message = "Inspect the piloted aircraft (#%d) before changing ballast." % pilot
+			return true
 		if event.pressed and not event.echo:
 			var state: Dictionary = snapshot().state
 			edit("ballast",{"value":fmod(float(state.get("ballast",0.0))+1.0,6.0)}) if event.keycode==KEY_B else edit("drop_weight")
@@ -799,7 +845,7 @@ func experimental_input() -> Dictionary:
 		_scripted_operation = true
 		match operation:
 			"dispense": controls["dispense"] = true
-			"ballast": accepted = edit("ballast",{"value":float(snapshot().state.ballast)+float(event.delta)})
+			"ballast": accepted = edit("ballast",{"value":float(session.capture_aircraft_state(experiment.instance_id).ballast)+float(event.delta)})
 			"trim_mass": accepted = edit("trim_mass",{"value":float(event.delta)*10.0})
 			"drop_weight": accepted = edit("drop_weight")
 			"remove_region": accepted = edit("damage_wing")

@@ -1,0 +1,151 @@
+shader_type canvas_item;
+render_mode unshaded;
+// Final step of the opt-in relief: takes the finished picture and lights it with the GPU cues.
+// It adds no outline and moves no edge: a cell is shaded, never relocated.
+uniform sampler2D picture : hint_screen_texture, repeat_disable, filter_nearest;
+uniform sampler2D cue : filter_nearest, repeat_disable;
+uniform sampler2D lit : filter_nearest, repeat_disable;
+uniform sampler2D way : filter_nearest, repeat_disable;
+uniform sampler2D wall : filter_nearest, repeat_disable;
+uniform sampler2D skin : filter_nearest, repeat_disable;
+uniform sampler2D wall_skin : filter_nearest, repeat_disable;
+uniform sampler2D shading : filter_nearest, repeat_disable;
+uniform vec4 view_rect_uv = vec4(0.0, 0.0, 1.0, 1.0);
+uniform vec2 camera = vec2(0.0);
+uniform vec2 view_cells = vec2(480.0, 270.0);
+uniform vec2 window_origin = vec2(0.0);
+uniform vec2 window_size = vec2(1.0);
+// The palette's own pixel mapping, copied each frame, so both agree on which cell a pixel shows.
+uniform bool native_pixel_mapping_enabled = false;
+uniform vec2 content_screen_origin = vec2(0.0);
+uniform vec2 content_screen_size = vec2(1.0);
+uniform vec2 world_zero_screen = vec2(0.0);
+uniform vec2 world_units_per_screen_pixel = vec2(1.0);
+uniform vec2 wall_shift = vec2(0.0);          // cells the back wall sits from the Play grid, a whole number of screen pixels
+uniform vec2 wall_origin = vec2(0.0);
+uniform bool wall_shown = false;
+uniform vec2 player_origin = vec2(-1000.0);  // the sampled player is drawn by the palette itself, over the World
+uniform vec2 player_size = vec2(0.0);
+uniform float relief = 1.0;
+uniform float surface = 1.0;                 // the material's own texture, wear and depth
+uniform float light = 1.0;
+uniform float ambient = 1.0;                 // below 1 the picture waits for its lamps
+uniform float mirror = 0.0;
+uniform float foliage = 0.0;
+uniform float clock = 0.0;
+float noise(vec2 p) { vec3 q = fract(p.xyx * 0.1031); q += dot(q, q.yzx + vec3(33.33)); return fract((q.x + q.y) * q.z); }
+float tone(vec3 c) { return dot(c, vec3(0.30, 0.59, 0.11)); }
+int id_at(ivec2 at, bool back) { return back ? int(texelFetch(wall, at, 0).z) : int(texelFetch(way, at, 0).a * 255.0 + 0.5); }
+void fragment() {
+	vec2 uv = (UV - view_rect_uv.xy) / view_rect_uv.zw;
+	vec3 seen = texture(picture, SCREEN_UV).rgb;
+	COLOR = vec4(seen, 1.0);
+	vec2 point = camera + uv * view_cells;
+	if (native_pixel_mapping_enabled) point = (floor(content_screen_origin + uv * content_screen_size) + vec2(0.5) - world_zero_screen) * world_units_per_screen_pixel;
+	vec2 cell = floor(point), slip = vec2(0.0);
+	ivec2 at = ivec2(cell - window_origin);
+	bool player = all(greaterThanEqual(point, player_origin)) && all(lessThan(point, player_origin + player_size));
+	if (!player && uv.x >= 0.0 && uv.y >= 0.0 && uv.x < 1.0 && uv.y < 1.0 && at.x >= 1 && at.y >= 1 && at.x < int(window_size.x) - 1 && at.y < int(window_size.y) - 1) {
+		vec4 c = texelFetch(cue, at, 0), arriving = texelFetch(lit, at, 0), from = texelFetch(way, at, 0);
+		float covered = 0.0;
+		int id = int(from.a * 255.0 + 0.5); bool back = c.w < -0.5;
+		if (back) {
+			// Nothing of Play here: the pixel belongs to the back wall, which has its own grid.
+			c = vec4(0.0); id = 0; covered = arriving.a; arriving.a = 0.5;
+			if (wall_shown) {
+				cell = floor(point - wall_shift + vec2(0.002)); slip = wall_shift; at = ivec2(cell - wall_origin);
+				vec4 w = texelFetch(wall, at, 0); float shone = floor(w.w * 0.5); id = int(w.z);
+				c = vec4(w.xy, fract(w.z) * 2.0, w.w - shone * 2.0);
+				// One light for the whole wall cell, read at its centre, so the two grids do not beat against each other.
+				if (id != 0) {
+					vec2 middle = cell + slip - window_origin; ivec2 corner = ivec2(floor(middle)); vec2 part = fract(middle); vec4 sum = vec4(0.0); vec3 turn = vec3(0.0); float shade = 0.0;
+					for (int k = 0; k < 4; k++) {
+						ivec2 q = corner + ivec2(k % 2, k / 2); if (texelFetch(cue, q, 0).w > -0.5) continue;
+						float share = (k % 2 == 1 ? part.x : 1.0 - part.x) * (k / 2 == 1 ? part.y : 1.0 - part.y) + 0.0001;
+						vec4 there = texelFetch(lit, q, 0); sum += vec4(there.rgb, 1.0) * share; shade += there.a * share; turn += texelFetch(way, q, 0).xyz * share;
+					}
+					if (sum.a > 0.0) { arriving.rgb = sum.rgb / sum.a; from.xyz = turn / sum.a; covered = shade / sum.a; }
+					arriving.a = abs(shone / 200.0 - 0.5) < 0.004 ? 0.51 : shone / 200.0;
+				}
+			}
+		}
+		float kind = c.w;
+		vec4 body = texelFetch(shading, ivec2(id, 1), 0), tint = texelFetch(shading, ivec2(id, 3), 0), extra = texelFetch(shading, ivec2(id, 4), 0);
+		vec2 pixel = SCREEN_PIXEL_SIZE / world_units_per_screen_pixel;        // one cell, in screen UV
+		vec3 base = seen; vec2 slope = c.xy; float polish = body.y;
+		bool solid = kind > 0.955, leaf = kind > 0.9 && !solid, grain = kind > 0.6 && kind < 0.8, liquid = kind > 0.4 && kind < 0.6, gas = kind > 0.25 && kind < 0.4;
+		vec4 coat = vec4(1.0, 0.0, 0.0, 0.0);
+		if (surface > 0.0 && id != 0) { coat = back ? texelFetch(wall_skin, at, 0) : texelFetch(skin, at, 0); coat.x = mix(1.0, coat.x, surface); coat.yzw *= min(surface, 1.0); }
+		if (coat.z > 0.0) {
+			// Smooth away the palette's speckle, inside this material only, and let the surface below speak.
+			vec2 middle = ((cell + slip + vec2(0.5)) / world_units_per_screen_pixel + world_zero_screen) * SCREEN_PIXEL_SIZE; vec3 all_ = texture(picture, middle).rgb; float n = 1.0;
+			for (int k = 0; k < 8; k++) {
+				ivec2 o = ivec2(k == 0 || k == 4 ? 3 : k == 1 || k == 5 ? -3 : k == 2 || k == 6 ? 1 : -1, k == 2 || k == 7 ? 3 : k == 3 || k == 6 ? -3 : k == 0 || k == 1 ? 1 : -1);
+				if (id_at(at + o, back) == id) { all_ += texture(picture, middle + vec2(o) * pixel).rgb; n += 1.0; }
+			}
+			base = mix(base, all_ / n, coat.z);
+		}
+		float peak = max(base.r, max(base.g, base.b)); if (surface > 0.0 && peak > 0.86 && (solid || leaf || (liquid && arriving.a < 0.4))) base *= mix(1.0, (0.86 + (peak - 0.86) / (1.0 + 2.5 * (peak - 0.86)) * 0.4) / peak, min(surface, 1.0));      // leave room for the texture inside a glare
+		if (coat.z < 0.0) base = mix(tint.rgb, vec3(1.0), coat.z < -2.5 ? 0.55 : coat.z < -1.5 ? 0.35 : 0.1) * min(max(peak, 0.55), 1.05);          // a tube: its gas in the middle, its colour at the glass
+		if (body.x >= 0.0 && id != 0) base *= max(coat.x, 0.0) * (vec3(1.0) + coat.y * vec3(0.22, 0.02, -0.20));
+		if (solid && kind < 0.995 && body.x > 0.0) {
+			// No authored surface table: read the depth of the drawn pattern from the picture, only between cells of one material.
+			vec2 centre = ((cell + slip + vec2(0.5)) / world_units_per_screen_pixel + world_zero_screen) * SCREEN_PIXEL_SIZE; float here = tone(texture(picture, centre).rgb); vec4 h = vec4(here);
+			if (id_at(at + ivec2(1, 0), back) == id) h.x = tone(texture(picture, centre + vec2(pixel.x, 0.0)).rgb);
+			if (id_at(at - ivec2(1, 0), back) == id) h.y = tone(texture(picture, centre - vec2(pixel.x, 0.0)).rgb);
+			if (id_at(at + ivec2(0, 1), back) == id) h.z = tone(texture(picture, centre + vec2(0.0, pixel.y)).rgb);
+			if (id_at(at - ivec2(0, 1), back) == id) h.w = tone(texture(picture, centre - vec2(0.0, pixel.y)).rgb);
+			slope += clamp(vec2(h.x - h.y, h.z - h.w) / (0.22 + here) * 1.5, vec2(-0.9), vec2(0.9)) * body.x * (1.0 - max(coat.z, 0.0));
+		} else if (solid) { slope *= mix(1.0, body.x, 0.5); polish = max(polish, c.z * 0.55); }
+		vec3 normal = normalize(vec3(-slope * relief, 1.0));
+		float gust = 0.0;
+		if (leaf && foliage > 0.0) {
+			// A gust is a slow wave over the whole canvas. It slides colour one cell along inside the
+			// growth, only onto another leaf, so the plant itself never changes shape.
+			gust = sin(cell.x * 0.045 + cell.y * 0.022 - clock * 1.25) * 0.65 + sin(cell.x * 0.017 - clock * 0.62 + 2.0) * 0.5;
+			float push_ = gust + (noise(cell) - 0.5) * 0.7; int slide = push_ > 0.55 ? 1 : push_ < -0.75 ? -1 : 0;
+			float beside = slide == 0 ? 0.0 : back ? mod(texelFetch(wall, at + ivec2(slide, 0), 0).w, 2.0) : texelFetch(cue, at + ivec2(slide, 0), 0).w;
+			if (beside > 0.9 && beside < 0.955) base = texture(picture, SCREEN_UV + vec2(float(slide) * pixel.x, 0.0)).rgb;
+			base *= 1.0 + gust * 0.10 * foliage;
+		}
+		if (liquid && mirror > 0.0 && c.z > 0.5) {
+			// The picture above the surface, folded down, in whole cells and broken by slow ripples.
+			float down = c.z, ripple = floor(sin(cell.y * 0.9 + clock * 2.1) * (0.6 + down * 0.10) + 0.5), high = uv.y - (2.0 * down - 1.0) / view_cells.y;
+			if (high > 0.0) base = mix(base, texture(picture, SCREEN_UV + vec2(ripple, -(2.0 * down - 1.0)) * pixel).rgb * mix(vec3(0.72, 0.9, 1.0), tint.rgb, body.w), mirror * extra.y * 0.8 * (1.0 - down / 31.0));
+			if (id == 16 && down < 3.0) base += (0.5 + 0.5 * cos(cell.x * 0.11 + clock * 0.5 + vec3(0.0, 2.1, 4.2))) * arriving.rgb * 0.35;      // a thin film on Oil
+		}
+		float self = arriving.a > 0.755 ? 1.0 : arriving.a == 0.5 ? 0.5 : arriving.a / 0.74;
+		if (arriving.a > 0.755) base *= 0.35 + 0.65 * (arriving.a - 0.76) / 0.24;
+		vec3 result = base * mix(ambient * (1.0 - 0.24 * coat.w) * (1.0 - 0.6 * covered * min(surface, 1.0)), 1.0, clamp(self, 0.0, 1.0));
+		if (liquid && c.z != 1.0 && surface > 0.0 && arriving.a < 0.4) result *= mix(1.0, c.z == 0.0 ? 0.62 : 1.08 - 0.46 * c.z / 30.0, min(surface, 1.0));       // deep water is darker
+		// A fixed high key from the upper left gives form; it is balanced so a flat face keeps its colour.
+		if (relief > 0.0 && (solid || leaf || grain)) result *= 1.0 + clamp(dot(normal.xy, vec2(-0.42, -0.78)), -0.55, 0.65) * (grain ? 0.8 : leaf ? 0.45 : 0.62) * relief;
+		if (light > 0.0) {
+			vec3 direction = from.xyz; float strength = max(arriving.r, max(arriving.g, arriving.b));
+			vec3 add;
+			if (gas) add = arriving.rgb * (base * 1.2 + vec3(0.16)) * (0.35 + 0.65 * c.z) * tint.a;                       // a cloud takes the colour of its lamp
+			else if (solid || leaf || grain) add = base * 2.3 * arriving.rgb * max(dot(normal, direction), 0.0) * 1.45;
+			else add = (base * 2.3 * 0.72 + vec3(arriving.a == 0.5 ? 0.045 : 0.02)) * arriving.rgb;
+			// Highlight: tight on glass, broad on worn metal, in the metal's own colour.
+			float glint = pow(max(dot(normal, normalize(normalize(direction) + vec3(0.0, 0.0, 1.0))), 0.0), 6.0 + 70.0 * body.z * body.z);
+			if (solid || grain) add += arriving.rgb * mix(vec3(1.0), tint.rgb, body.w) * glint * polish * 0.75;
+			if (extra.x > 0.0) add += arriving.rgb * step(1.0 - 0.10 * extra.x, noise(cell + floor(clock * 1.5 + noise(cell) * 9.0))) * extra.x * 1.4;
+			if (liquid) {
+				float net = 0.5 + 0.5 * sin(cell.x * 0.21 + sin(cell.y * 0.17 + clock * 0.9) * 2.2 + clock * 0.6);
+				add += arriving.rgb * (c.z > 0.5 && c.z < 1.5 ? 0.6 * polish : 0.0) + arriving.rgb * tint.rgb * net * net * 0.16 * tint.a;
+				// Oil and Mercury have almost no colour of their own: they show the light, in slow folds.
+				float fold = 0.5 + 0.5 * sin(cell.y * 0.23 + sin(cell.x * 0.09 + clock * 0.35) * 2.4); add += arriving.rgb * polish * (1.0 - tint.a) * (body.w * (0.25 + 0.55 * fold * fold) + 0.34 * fold * fold);
+			}
+			if (solid && tint.a > 0.0) add += arriving.rgb * tint.rgb * tint.a * 0.22;                                      // glass is lit through
+			if (leaf) {
+				// Thin growth passes light on, warmer and greener than it arrived, whichever way it faces.
+				float dew = step(0.985, noise(cell + vec2(floor(clock * 0.7 + noise(cell) * 9.0), 3.0))) * c.z;
+				add = add * 0.8 + (arriving.rgb * (base * 1.05 + base.g * vec3(0.06, 0.12, 0.01)) * c.z * (0.75 + 0.25 * gust) + arriving.rgb * dew * 0.6) * foliage;
+			}
+			result += add * light * (1.0 - clamp(self, 0.0, 1.0) * step(0.02, abs(arriving.a - 0.5))) * (vec3(1.0) - 0.62 * clamp(result, 0.0, 1.0));
+		}
+		// Keep hue when a cell runs out of range.
+		float top = max(result.r, max(result.g, result.b)); if (top > 1.0) result = mix(result / top, vec3(1.0), clamp((top - 1.0) * 0.35, 0.0, 0.5));
+		COLOR.rgb = result;
+	}
+}

@@ -73,7 +73,7 @@ Outcome Coordinator::capture_fire_ignition(Shard& shard,const BodyView& body) {
                 if (opportunity&0x80000000U) continue;
                 const auto anchor=(opportunity&0x7fffffffU)-1U;
                 const auto anchor_x=wb.x+anchor%wb.width,anchor_y=wb.y+anchor/wb.width;
-                if (!chemistry::lane_due(tick,anchor_x,anchor_y,120,10)) continue;
+                if (!chemistry::lane_due(tick,anchor_x,anchor_y,chemistry::kFireContactPeriod,10)) continue;
                 // Conservative displacement must not re-roll cadence/direction
                 // or multiply one Fire inventory's effect across real segments.
                 const auto offset=chemistry::kNeighbours[chemistry::random(tick,anchor_x,anchor_y,10)%8];
@@ -83,7 +83,7 @@ Outcome Coordinator::capture_fire_ignition(Shard& shard,const BodyView& body) {
                 if (target.x<0 || target.y<0 || target.x>=bounds.width || target.y>=bounds.height) continue;
                 const auto lx=static_cast<std::uint16_t>(target.x),ly=static_cast<std::uint16_t>(target.y);
                 const auto at=static_cast<std::uint32_t>(ly)*bounds.width+lx;
-                if (!shard.structural(at) || shard.payload(at).material!=Material::Wood) continue;
+                if (!shard.structural(at) || !material_mechanical::shard_fuel(shard.payload(at).material)) continue;
                 const auto source=contact::to_local(frame,{static_cast<double>(x)+.5,static_cast<double>(y)+.5});
                 // A Moore sample cannot tunnel through an intervening rigid
                 // cell. Check its short, exact local segment, excluding only

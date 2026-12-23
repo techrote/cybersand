@@ -190,6 +190,7 @@ Dictionary CyberNativeCellWorld::mechanical_interval_status(bool include_readbac
     out["schema"] = "cybersand-native-mechanical-interval-v1";
     out["phase"] = phase;
     out["owner_bound"] = mechanical_.bound;
+    if (structures_in_flight_) out["structures_pending"] = true;
     out["identity"] = mechanical_identity(mechanical_.phase == MechanicalPhase::Prepared);
     out["native_tick"] = get_tick_index();
     out["native_tick_before"] = static_cast<std::int64_t>(mechanical_.native_tick);
@@ -219,8 +220,8 @@ Dictionary CyberNativeCellWorld::mechanical_interval_status(bool include_readbac
     return out;
 }
 
-Dictionary CyberNativeCellWorld::mechanical_result(bool accepted, const char* reason) const {
-    auto out = mechanical_interval_status();
+Dictionary CyberNativeCellWorld::mechanical_result(bool accepted, const char* reason, bool full) const {
+    auto out = mechanical_interval_status(full);
     out["ok"] = accepted;
     out["accepted"] = accepted;
     out["reason"] = reason;
@@ -254,6 +255,7 @@ Dictionary CyberNativeCellWorld::mechanical_owner_bind(const Dictionary& request
 }
 
 Dictionary CyberNativeCellWorld::mechanical_owner_retire(const Dictionary& request) {
+    if (structures_in_flight_) return mechanical_result(false, "structures_pending");
     if (!mechanical_owner()) return mechanical_result(false,"native_owner_thread");
     const bool split_disposal=object_shard_m5_&&object_shard_m5_->micro_split.pending()&&
         object_shard_m5_->micro_split.disposal_requested&&!object_shard_m5_->micro_retirement.pending()&&
@@ -412,7 +414,28 @@ Dictionary CyberNativeCellWorld::mechanical_interval_begin(const Dictionary& req
     return mechanical_result(true, "native_interval_admitted");
 }
 
-Dictionary CyberNativeCellWorld::mechanical_segment_prepare(const Dictionary& request) {
+// Same immutable evidence as mechanical_readback().cohort, compared in
+// native value form. Re-read on both sides of the real solver invocation.
+bool CyberNativeCellWorld::segment_frontier(SegmentFrontier& out) const {
+    if (!shard_owner() || shard_quarantined_ || !world_ || world_->has_failed()) return false;
+    const auto& owner = *shard_lab_->coordinator_;
+    const auto proof = owner.m4_owner_readback();
+    if (!proof.world_available || proof.truncated || proof.quarantined || proof.promotion_pending) return false;
+    out = {};
+    out.revision = owner.world_material_revision();
+    for (std::size_t i = 0; i < proof.copied_count; ++i) {
+        const auto& body = proof.bodies[i];
+        if (body.geometry_pending) return false;
+        if (!body.has_body) continue;
+        auto& pose = out.poses[out.count++];
+        pose = body.pose;
+        pose.shard = body.shard;
+        pose.body_generation = body.body_generation;
+    }
+    return true;
+}
+
+Dictionary CyberNativeCellWorld::mechanical_segment_prepare(const Dictionary& request, int mode) {
     using namespace mechanical_interval_detail;
     if (!exact_keys(request, {"native_lease", "interval_id", "generation", "physics_step", "segment_index"}) ||
         !mechanical_base_matches(request)) return mechanical_result(false, "native_segment_identity");
@@ -422,15 +445,30 @@ Dictionary CyberNativeCellWorld::mechanical_segment_prepare(const Dictionary& re
     if (!integer(request, "physics_step", step, true) || !integer(request, "segment_index", segment) ||
         step != mechanical_.physics_step + 1U || segment != mechanical_.completed_segments ||
         segment >= mechanical_.segment_count) return mechanical_result(false, "native_segment_order");
-    const auto proof = mechanical_readback();
-    if (!proof.get("world_healthy", false) || proof.get("geometry_pending", false) || proof.get("promotion_pending", false))
-        return mechanical_result(false, "native_roster_pending");
+    if (mode < 0 || mode > 2) return mechanical_result(false, "native_segment_mode");
+    mechanical_.parallel_segment = false;
+#ifdef WINDOWS_ENABLED
+    // Reuse the slot created by a successful asynchronous World submission.
+    mechanical_.parallel_segment = mode != 0 && structures_worker_ && !structures_in_flight_ &&
+        shard_owner() && !(object_shard_m5_ && (object_shard_m5_->debris || object_shard_m5_->pending())) &&
+        sleep_load_mode_ == SleepLoadMode::Off && !sleep_load_applied_count_ &&
+        !shard_lab_->coordinator_->microfragment_active();
+#endif
+    mechanical_.dispatch_motion = mechanical_.parallel_segment && mode == 2;
+    if (mechanical_.parallel_segment) {
+        if (!segment_frontier(mechanical_.frontier)) return mechanical_result(false, "native_roster_pending");
+        mechanical_.prepared_material_revision = mechanical_.frontier.revision;
+    } else {
+        const auto proof = mechanical_readback();
+        if (!proof.get("world_healthy", false) || proof.get("geometry_pending", false) || proof.get("promotion_pending", false))
+            return mechanical_result(false, "native_roster_pending");
+        mechanical_.prepared_material_revision = static_cast<std::int64_t>(proof["material_revision"]);
+        // mechanical_readback constructed this detached cohort for this private
+        // call. Retain it until commit; no public response exposes this Array.
+        mechanical_.prepared_cohort = Array(proof["cohort"]);
+    }
     mechanical_.material_effects_committed = mechanical_.material_effects_committed || mechanical_material_changed();
     mechanical_.prepared_revision = revision_;
-    mechanical_.prepared_material_revision = static_cast<std::int64_t>(proof["material_revision"]);
-    // mechanical_readback constructed this detached cohort for this private
-    // call. Retain it until commit; no public response exposes this Array.
-    mechanical_.prepared_cohort = Array(proof["cohort"]);
     mechanical_.prepared_delta = segment + 1U == mechanical_.segment_count
         ? mechanical_.interval_delta - mechanical_.consumed_delta
         : mechanical_.interval_delta / static_cast<double>(mechanical_.segment_count);
@@ -440,7 +478,7 @@ Dictionary CyberNativeCellWorld::mechanical_segment_prepare(const Dictionary& re
         for (std::size_t slot=0;slot<object_shard_m5_->micro_resources.size();++slot)
             object_shard_m5_seed_compact_frontier(slot,true);
     mechanical_.phase = MechanicalPhase::Prepared;
-    return mechanical_result(true, "native_segment_prepared");
+    return mechanical_result(true, "native_segment_prepared", !mechanical_.parallel_segment);
 }
 
 Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& identity,
@@ -454,11 +492,22 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
     mechanical_.consumed_delta += mechanical_.prepared_delta;
     ++mechanical_.physics_step;
     if (!mechanical_world_matches()) return mechanical_hold("native_world_changed_after_mechanics");
-    const auto before = mechanical_readback();
-    if (revision_ != mechanical_.prepared_revision ||
-        static_cast<std::uint64_t>(static_cast<std::int64_t>(before["material_revision"])) != mechanical_.prepared_material_revision ||
-        Array(before["cohort"]) != mechanical_.prepared_cohort)
-        return mechanical_hold("native_prepared_frontier_changed");
+    bool has_proxies = false;
+    if (mechanical_.parallel_segment) {
+        SegmentFrontier current;
+        if (revision_ != mechanical_.prepared_revision || !segment_frontier(current) ||
+            current != mechanical_.frontier)
+            return mechanical_hold("native_prepared_frontier_changed");
+        for (std::size_t id = 1; id <= current_body_high_water_; ++id)
+            has_proxies |= current_bodies_[id].valid;
+    } else {
+        const auto before = mechanical_readback();
+        if (revision_ != mechanical_.prepared_revision ||
+            static_cast<std::uint64_t>(static_cast<std::int64_t>(before["material_revision"])) != mechanical_.prepared_material_revision ||
+            Array(before["cohort"]) != mechanical_.prepared_cohort)
+            return mechanical_hold("native_prepared_frontier_changed");
+        has_proxies = static_cast<std::int64_t>(before["immutable_proxies"]) != 0;
+    }
     if (poses.size() > static_cast<std::int64_t>(cybersand::object_shard::OwnerReadback::kBodySlots))
         return mechanical_hold("native_pose_capacity");
     Dictionary native_result;
@@ -481,7 +530,7 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
         }
         mechanical_.occupancy_committed = true;
         ++mechanical_.committed_native_operations;
-    } else if (static_cast<std::int64_t>(before["immutable_proxies"]) != 0) {
+    } else if (has_proxies) {
         mechanical_.internal_operation = false;
         return mechanical_hold("native_workbench_sample_required");
     }
@@ -490,8 +539,17 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
             mechanical_.internal_operation = false;
             return mechanical_hold("native_motion_claim_frontier");
         }
-        native_result = shard_lab_->coordinator_->microfragment_active()
-            ? object_shard_m5_accept_motion(poses) : object_shard_accept_motion(poses);
+#ifdef WINDOWS_ENABLED
+        if (mechanical_.dispatch_motion) {
+            const auto revision = shard_lab_->coordinator_->world_material_revision();
+            native_result = shard_lab_->advance_native(poses, false, String(), Array(), {}, structures_worker_.get());
+            if (shard_lab_->coordinator_->world_material_revision() != revision) ++revision_;
+        } else
+#endif
+        {
+            native_result = shard_lab_->coordinator_->microfragment_active()
+                ? object_shard_m5_accept_motion(poses) : object_shard_accept_motion(poses);
+        }
         mechanical_.internal_operation = false;
         const auto material_after = shard_lab_->coordinator_->world_material_revision();
         mechanical_.material_effects_committed = mechanical_.material_effects_committed ||
@@ -617,7 +675,14 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
     ++mechanical_.completed_segments;
     mechanical_.phase = mechanical_.completed_segments == mechanical_.segment_count
         ? MechanicalPhase::AwaitingNativeTick : MechanicalPhase::Ready;
-    auto result = mechanical_result(true, "native_segment_committed");
+    auto result = mechanical_result(true, "native_segment_committed", !mechanical_.parallel_segment);
+#ifdef WINDOWS_ENABLED
+    if (mechanical_.dispatch_motion) {
+        result["motion_worker_us"] = structures_worker_->service_us;
+        result["motion_overlap_us"] = structures_worker_->overlap_us;
+        result["motion_join_us"] = structures_worker_->wait_us;
+    }
+#endif
     result["identity"] = identity.duplicate(true);
     // The completed native receipt is a fresh value, with no stored authority
     // behind its arrays. Transfer it into this fresh response without copying
@@ -712,6 +777,68 @@ Dictionary CyberNativeCellWorld::mechanical_segment_constrain(
     return mechanical_hold("native_constraint_exception");
 }
 
+bool CyberNativeCellWorld::mechanical_interval_due(const Dictionary& request) const {
+    return mechanical_interval_detail::exact_keys(request, {"native_lease", "interval_id", "generation"}) &&
+        mechanical_base_matches(request) && mechanical_.phase == MechanicalPhase::AwaitingNativeTick &&
+        mechanical_.completed_segments == mechanical_.segment_count &&
+        std::abs(mechanical_.consumed_delta - mechanical_.interval_delta) <= 1e-12;
+}
+
+bool CyberNativeCellWorld::mechanical_async_submit(const Dictionary& request) {
+#ifdef WINDOWS_ENABLED
+    // The M5 debris and sleep lanes have additional ordered owner callbacks.
+    // Leave them entirely on the existing path.
+    if (!mechanical_interval_due(request) || structures_in_flight_ || !mechanical_world_matches() ||
+        !shard_owner() || (object_shard_m5_ && (object_shard_m5_->debris || object_shard_m5_->pending())) ||
+        sleep_load_mode_ != SleepLoadMode::Off || sleep_load_applied_count_ ||
+        shard_lab_->coordinator_->microfragment_active()) return false;
+    if (!structures_worker_) {
+        try { structures_worker_ = std::make_unique<StructuresWorker>(); }
+        catch (...) { return false; } // Still before admission, safe to use synchronous service.
+    }
+    auto& job = *structures_worker_;
+    std::lock_guard lock(job.mutex);
+    mechanical_cargo_import_allowed_ = false;
+    job.start = std::chrono::steady_clock::now();
+    job.before = shard_lab_->coordinator_->world_material_revision();
+    job.failure = nullptr;
+    job.elapsed = 0;
+    mechanical_.committing_tick = true;
+    try {
+        if (shard_lab_->coordinator_->begin_owner_world_tick().outcome != cybersand::object_shard::Outcome::Accepted)
+            job.failure = "owner tick admission refused";
+        else
+            pixelboat_flooding_before_tick();
+    } catch (...) { job.failure = "owner tick preparation failed"; }
+    mechanical_.committing_tick = false;
+    auto& hulls = job.hulls;
+    hulls.owners_end = hulls.count = hulls.usec = 0;
+    if (!job.failure && mechanical_.parallel_segment && workbench_ && workbench_->valid &&
+        (!mechanical_terrain_ || workbench_->tracked_terrain)) {
+        const auto& sample = workbench_->sample;
+        if (sample.owner_high_water < hulls.owners.size() && sample.proxy_high_water < hulls.proxies.size() &&
+            current_body_high_water_ == sample.proxy_high_water) {
+            hulls.width = extent_.x;
+            hulls.height = extent_.y;
+            hulls.owners_end = sample.owner_high_water + 1;
+            hulls.proxies_end = sample.proxy_high_water + 1;
+            std::copy_n(sample.owners.begin(), hulls.owners_end, hulls.owners.begin());
+            std::copy_n(current_bodies_.begin(), hulls.proxies_end, hulls.proxies.begin());
+            std::copy_n(sample.owner_of.begin(), hulls.proxies_end, hulls.owner_of.begin());
+        }
+    }
+    world_.swap(job.world);
+    shard_lab_->coordinator_.swap(job.coordinator);
+    structures_in_flight_ = true;
+    // A refused admission must be collected as a failed interval, never replayed.
+    job.state = job.failure ? StructuresWorker::State::Complete : StructuresWorker::State::Submitted;
+    job.signal.notify_one();
+    return true;
+#else
+    return false;
+#endif
+}
+
 Dictionary CyberNativeCellWorld::mechanical_interval_complete(const Dictionary& request) {
     using namespace mechanical_interval_detail;
     if (!exact_keys(request, {"native_lease", "interval_id", "generation"}) || !mechanical_base_matches(request))
@@ -720,9 +847,10 @@ Dictionary CyberNativeCellWorld::mechanical_interval_complete(const Dictionary& 
         mechanical_.completed_segments != mechanical_.segment_count ||
         std::abs(mechanical_.consumed_delta - mechanical_.interval_delta) > 1e-12)
         return mechanical_result(false, "native_completion_not_due");
-    if (!mechanical_world_matches()) return mechanical_hold("native_world_changed_before_tick");
+    if (!structures_in_flight_ && !mechanical_world_matches()) return mechanical_hold("native_world_changed_before_tick");
     mechanical_.committing_tick = true;
-    const bool advanced = simulation_tick();
+    const bool collected = structures_in_flight_;
+    const bool advanced = collected ? collect_structures() : simulation_tick();
     mechanical_.committing_tick = false;
     if (!advanced || get_tick_index() != static_cast<std::int64_t>(mechanical_.native_tick + 1U))
         return mechanical_hold("native_semantic_completion_failed");
@@ -730,7 +858,18 @@ Dictionary CyberNativeCellWorld::mechanical_interval_complete(const Dictionary& 
     mechanical_.material_effects_committed = mechanical_.material_effects_committed ||
         revision_ != mechanical_.prepared_revision;
     mechanical_.phase = MechanicalPhase::Complete;
-    return mechanical_result(true, "native_interval_completed");
+    auto completed = mechanical_result(true, "native_interval_completed");
+#ifdef WINDOWS_ENABLED
+    // Consume the private numeric packet only in this call, before the
+    // owner can edit, replace or request a subsequent step.
+    if (collected && structures_worker_->hulls.count > 0) {
+        const auto& hulls = structures_worker_->hulls;
+        completed["hull_response"] = coupling_results(&hulls);
+        completed["hull_count"] = hulls.count;
+        completed["hull_usec"] = hulls.usec;
+    }
+#endif
+    return completed;
 }
 
 Dictionary CyberNativeCellWorld::mechanical_interval_cancel(const Dictionary& request) {

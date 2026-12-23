@@ -219,6 +219,43 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::StateB, // puffball-colony structural role
         VisualStateSource::StateB, // spiral-coral structural role
         VisualStateSource::StateB, // living-lattice structural role
+        VisualStateSource::StateB, // slow-match
+        VisualStateSource::StateB, // quick-match
+        VisualStateSource::Zero, // swell-board
+        VisualStateSource::StateA, // fire-char
+        VisualStateSource::StateB, // peat-block
+        VisualStateSource::StateA, // smother-sand
+        VisualStateSource::StateA, // hearthstone
+        VisualStateSource::StateA, // chill-stone
+        VisualStateSource::Zero, // fusible-plate
+        VisualStateSource::StateA, // fusible-beads
+        VisualStateSource::StateB, // powder-sieve
+        VisualStateSource::StateB, // gas-vent
+        VisualStateSource::Zero, // glazed-lining
+        VisualStateSource::Zero, // soda-ash
+        VisualStateSource::StateA, // shatter-panel
+        VisualStateSource::Zero, // cullet
+        VisualStateSource::StateA, // rich-loam
+        VisualStateSource::Zero, // spent-loam
+        VisualStateSource::StateB, // thirst-moss
+        VisualStateSource::StateB, // ember-bloom
+        VisualStateSource::StateA, // rust-lichen
+        VisualStateSource::StateA, // silkling
+        VisualStateSource::Zero, // silk
+        VisualStateSource::StateA, // desalt-reed
+        VisualStateSource::StateA, // delay-cell
+        VisualStateSource::StateA, // pair-cell
+        VisualStateSource::StateB, // moist-cell
+        VisualStateSource::StateB, // thermo-cell
+        VisualStateSource::StateB, // load-cell
+        VisualStateSource::StateA, // glow-plug
+        VisualStateSource::StateB, // shutter-cell
+        VisualStateSource::Zero, // shutter-slat
+        VisualStateSource::StateB, // auger-head
+        VisualStateSource::StateA, // signal-lamp
+        VisualStateSource::StateA, // charge-bank
+        VisualStateSource::Zero, // swell-clay
+        VisualStateSource::StateB, // swollen-clay
     }};
 
 [[nodiscard]] constexpr std::uint8_t project_visual_state(
@@ -230,6 +267,9 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
     // firing. This projection is never written back into authoritative state.
     if (material == Material::MemoryMesh)
         return state_a != 0U ? 255U : (state_b & 128U) != 0U ? 128U : 0U;
+    // Logic and sense cells: a live pulse is bright, waiting or tripped is half lit.
+    if (material >= Material::DelayCell && material <= Material::LoadCell)
+        return state_a != 0U && state_a <= 4U ? 255U : (state_a != 0U && material == Material::DelayCell) || state_b != 0U ? 96U : 0U;
     switch (kVisualStateSources[index]) {
         case VisualStateSource::StateA:
             return material == Material::Water

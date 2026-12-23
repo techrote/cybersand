@@ -163,7 +163,7 @@ func install(size: int) -> bool:
 	return check(await wait_for(func() -> bool: return not wb.busy() and worker.paint_state().generation > generation and worker.paint_state().paused),"install %d confirmed" % size)
 func test_native() -> void:
 	var palette: PackedInt32Array = worker.paint_materials()
-	check(palette.size()==197 and 0 in palette and 167 in palette and 185 in palette and 197 in palette and 10 not in palette,"full compiled native roster")
+	check(palette.size()==234 and 0 in palette and 167 in palette and 185 in palette and 197 in palette and 234 in palette and 10 not in palette,"full compiled native roster")
 	test_deterministic_native_cancellation(palette)
 	if not await install(512): return
 	var mixed := PackedInt32Array([40,40,2,41,40,3,42,40,58,40,41,0,41,41,16,42,41,81,40,42,13,41,42,131,42,42,1])

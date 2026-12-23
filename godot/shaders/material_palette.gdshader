@@ -485,16 +485,28 @@ BuildGeometry default_build_geometry(vec2 pixel) {
 	return g;
 }
 
-vec4 apply_burn(vec4 colour, vec2 pixel, float condition) {
-	if (condition <= 0.02) return colour;
+// condition is the native burn countdown, so a cell starts at its fuel's full span
+// and falls to zero: a bright front when it catches, then ember cracks in char.
+// Spans mirror fuel_profile().burn in material_lifecycle.hpp.
+float fuel_burn_span(int id) {
+	if (id == 47 || id == 86 || id == 89 || (id >= 92 && id <= 94)) return 72.0;
+	if (id == 90 || id == 91 || id == 97) return 120.0;
+	if ((id >= 83 && id <= 85) || id == 95 || id == 96 || id == 136) return 240.0;
+	return 200.0;
+}
+
+vec4 apply_burn(vec4 colour, int id, vec2 pixel, float condition) {
+	if (condition <= 0.002) return colour;
 	float t = presentation_time();
+	float spent = 1.0 - clamp(condition * 255.0 / fuel_burn_span(id), 0.0, 1.0);
 	float vein = abs(value_noise(pixel / 6.0) - 0.5) + abs(value_noise(pixel / 2.5 + vec2(13.0)) - 0.5) * 0.35;
-	float cracks = 1.0 - smoothstep(0.02, 0.07, vein);
+	float cracks = 1.0 - smoothstep(0.02, 0.11, vein);
 	float pulse = 0.55 + 0.45 * value_noise(pixel / 4.0 + vec2(t * 1.1, t * 0.5));
-	float burn = smoothstep(0.02, 0.6, condition);
+	float front = 1.0 - smoothstep(0.08, 0.42, spent);
+	float charred = smoothstep(0.05, 0.55, spent);
 	vec3 char_colour = vec3(0.07, 0.05, 0.045) * (0.8 + cheap_hash(floor(pixel / 2.0)) * 0.4);
-	colour.rgb = mix(colour.rgb, char_colour, burn * 0.80);
-	colour.rgb = mix(colour.rgb, heat_ramp(0.30 + pulse * 0.55), cracks * burn * pulse);
+	colour.rgb = mix(colour.rgb, char_colour, 0.30 + charred * 0.58);
+	colour.rgb = mix(colour.rgb, heat_ramp(0.34 + pulse * 0.50), max(cracks * pulse * (1.0 - spent * 0.55), front * (0.45 + 0.35 * pulse)));
 	return colour;
 }
 
@@ -1359,7 +1371,7 @@ vec4 apply_building_finish(vec4 colour, int id, vec2 pixel, BuildGeometry g, flo
 	}
 	// End exact id bucket dispatch.
 #endif
-	if (burn_finish) colour = apply_burn(colour, pixel, condition);
+	if (burn_finish) colour = apply_burn(colour, id, pixel, condition);
 	return colour;
 }
 
@@ -1386,7 +1398,7 @@ vec4 apply_exotic_material_finish(vec4 colour, int id, vec2 pixel, float conditi
 		float ribbon = value_noise(pixel / vec2(5.0, 9.0) + vec2(t * wet * 0.04, 0.0));
 		colour.rgb *= 0.86 + ribbon * 0.20;
 		colour.rgb += vec3(0.16, 0.10, 0.025) * smoothstep(0.62, 0.82, ribbon) * (0.35 + wet * 0.65);
-		if (id == 136) colour = apply_burn(colour, pixel, condition);
+		if (id == 136) colour = apply_burn(colour, id, pixel, condition);
 	} else if (id == 137) {
 		float pore = cheap_hash(floor(pixel / 2.0) + vec2(37.0, 8.0));
 		colour.rgb *= 0.82 + pore * 0.16;
@@ -1644,16 +1656,8 @@ vec4 apply_material_flair(
 		float knot = step(0.978, cheap_hash(floor(pixel / vec2(9.0, 4.0))));
 		colour.rgb *= 0.76 + grain * 0.34;
 		colour.rgb *= mix(1.0, 0.54 + triangle_wave(pixel.x / 3.0) * 0.18, knot);
-		if (condition > 0.02) { // burn progress: ember cracks and char
-			float t = presentation_time();
-			float vein = abs(value_noise(pixel / 6.0) - 0.5) + abs(value_noise(pixel / 2.5 + vec2(13.0)) - 0.5) * 0.35;
-			float cracks = 1.0 - smoothstep(0.02, 0.07, vein);
-			float pulse = 0.55 + 0.45 * value_noise(pixel / 4.0 + vec2(t * 1.1, t * 0.5));
-			float burn = smoothstep(0.02, 0.6, condition);
-			vec3 char_colour = vec3(0.07, 0.05, 0.045) * (0.8 + cheap_hash(floor(pixel / 2.0)) * 0.4);
-			colour.rgb = mix(colour.rgb, char_colour, burn * 0.80);
-			colour.rgb = mix(colour.rgb, heat_ramp(0.30 + pulse * 0.55), cracks * burn * pulse);
-		}
+		colour = apply_burn(colour, material_id, pixel, condition);
+
 		colour = colour;
 	
 			break;
@@ -1663,16 +1667,8 @@ vec4 apply_material_flair(
 		float fibre = triangle_wave((pixel.x + pixel.y * 1.65) / 3.0);
 		float course = cheap_hash(floor(pixel / vec2(5.0, 3.0)));
 		colour.rgb *= 0.72 + fibre * 0.28 + course * 0.15;
-		if (condition > 0.02) { // burn progress: ember cracks and char
-			float t = presentation_time();
-			float vein = abs(value_noise(pixel / 6.0) - 0.5) + abs(value_noise(pixel / 2.5 + vec2(13.0)) - 0.5) * 0.35;
-			float cracks = 1.0 - smoothstep(0.02, 0.07, vein);
-			float pulse = 0.55 + 0.45 * value_noise(pixel / 4.0 + vec2(t * 1.1, t * 0.5));
-			float burn = smoothstep(0.02, 0.6, condition);
-			vec3 char_colour = vec3(0.07, 0.05, 0.045) * (0.8 + cheap_hash(floor(pixel / 2.0)) * 0.4);
-			colour.rgb = mix(colour.rgb, char_colour, burn * 0.80);
-			colour.rgb = mix(colour.rgb, heat_ramp(0.30 + pulse * 0.55), cracks * burn * pulse);
-		}
+		colour = apply_burn(colour, material_id, pixel, condition);
+
 		colour = colour;
 	
 			break;
@@ -3442,10 +3438,141 @@ vec4 apply_structured_fill(
 	colour = colour;
 	}
 	}
-	if (burn_finish) colour = apply_burn(colour, pixel, condition);
+	if (burn_finish) colour = apply_burn(colour, material_id, pixel, condition);
 	return colour;
 }
 
+
+// Authored finishes. finish_texture holds one look number per cell and is replaced only
+// when a look is painted or lost; finish_lut holds each look. A number is used only where
+// its own base material is still showing, so a converted cell shows its product's look.
+uniform bool finish_enabled = false;
+uniform sampler2D finish_texture : filter_nearest, repeat_disable;
+uniform sampler2D finish_lut : filter_nearest, repeat_disable;
+const int FIRST_STATE_LOOK = 198;
+const int LAST_STATE_LOOK = 234;            // unallocated IDs above it keep the magenta error colour
+
+vec4 look_texel(int row, int texel) {
+	return texelFetch(finish_lut, ivec2(texel, row), 0);
+}
+
+// The row to draw this cell with, or 0 for the original material programme.
+int look_row(vec2 pixel, int material_id) {
+	if (finish_enabled) {
+		vec2 cell = (clamp(floor(pixel), vec2(0.0), world_size_px - vec2(1.0)) + vec2(0.5)) / world_size_px;
+		int look = int(floor(textureLod(finish_texture, cell, 0.0).r * 255.0 + 0.5));
+		if (look != 0 && int(look_texel(look, 4).g + 0.5) == material_id) return look;
+	}
+	return material_id >= FIRST_STATE_LOOK && material_id <= LAST_STATE_LOOK ? material_id : 0;
+}
+
+// Surface tone, -1 dark to 1 light. Everything is world-anchored and cell-sized.
+float look_surface(int pattern, vec2 p, float size, float rough) {
+	float broad = (fbm3(p / max(size * 1.7, 2.0)) - 0.5) * 2.0 * rough;
+	if (pattern == 1) {
+		float pit = cheap_hash(p + vec2(3.0, 11.0));
+		return broad - step(0.94, pit) * 0.75 + step(pit, 0.03) * 0.45;
+	}
+	if (pattern == 2) {
+		float lane = floor(p.y / size), row = mod(p.y, size);
+		float butt = mod(p.x + cheap_hash(vec2(lane, 5.0)) * 40.0, 34.0);
+		float grain = value_noise(vec2(p.x / 9.0, p.y * 1.3 + lane * 7.0)) - 0.5;
+		return (cheap_hash(vec2(lane, floor((p.x + cheap_hash(vec2(lane, 5.0)) * 40.0) / 34.0))) - 0.5) * 0.7 + grain * 0.8
+			- (row < 1.0 || butt < 1.0 ? 0.9 : 0.0) + (row >= 1.0 && row < 2.0 ? 0.25 : 0.0);
+	}
+	if (pattern == 3) {
+		vec2 q = mod(p, vec2(size * 1.5, size));
+		float seam = q.x < 1.0 || q.y < 1.0 ? -0.95 : 0.0;
+		float bevel = seam == 0.0 && (q.x < 2.0 || q.y < 2.0) ? 0.55 : 0.0;
+		vec2 corner = min(q, vec2(size * 1.5, size) - q + vec2(1.0));
+		float rivet = corner.x == 3.0 && corner.y == 3.0 ? 0.7 : 0.0;
+		return seam + bevel + rivet + broad * 0.5;
+	}
+	if (pattern == 4) {
+		float along = p.x * 0.5 + p.y + (value_noise(p / 11.0) - 0.5) * 5.0;
+		float band = floor(along / size);
+		float stroke = mod(along, size);
+		float present = step(0.45, cheap_hash(vec2(band, floor((p.x - p.y * 0.5) / (size * 2.5)))));
+		return broad * 0.6 + present * (stroke < 1.0 ? 0.9 : stroke < 2.0 ? -0.7 : 0.0);
+	}
+	if (pattern == 5) {
+		float high = max(floor(size * 0.5), 3.0), row = floor(p.y / high);
+		float x = p.x + mod(row, 2.0) * floor(size * 0.5);
+		float joint = mod(p.y, high) < 1.0 || mod(x, size) < 1.0 ? 1.0 : 0.0;
+		return joint > 0.5 ? -0.85 : (cheap_hash(vec2(floor(x / size), row)) - 0.5) * 1.1 + broad * 0.5
+			+ (mod(p.y, high) < 2.0 ? 0.3 : 0.0);
+	}
+	if (pattern == 6) {
+		// Nearest and second-nearest site: flat faces, each lit by its own tilt.
+		vec2 grid = floor(p / size), best = vec2(0.0);
+		float first = 1e6, second = 1e6;
+		for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+			vec2 g = grid + vec2(float(x), float(y));
+			vec2 site = (g + vec2(cheap_hash(g), cheap_hash(g + vec2(19.0, 7.0)))) * size;
+			float d = abs(p.x - site.x) + abs(p.y - site.y) * 1.25;
+			if (d < first) { second = first; first = d; best = g; } else if (d < second) { second = d; }
+		}
+		vec2 tilt = vec2(cheap_hash(best + vec2(2.0, 5.0)), cheap_hash(best + vec2(31.0, 3.0))) * 2.0 - vec2(1.0);
+		return dot(tilt, vec2(-0.55, -0.8)) - (second - first < 1.2 ? 0.55 : 0.0) + broad * 0.25;
+	}
+	if (pattern == 7) return triangle_wave((p.x + p.y * 0.35) / size) * 1.6 - 0.8 + broad * 0.4;
+	if (pattern == 8) {
+		vec2 g = floor(p / size), q = mod(p, vec2(size));
+		float leaf = cheap_hash(g);
+		return (leaf - 0.5) * 1.3 + (q.x + q.y < size * 0.7 ? 0.45 : -0.2) + broad * 0.7;
+	}
+	if (pattern == 9) {
+		float peel = fbm3(p / size + vec2(7.0));
+		float below = fbm3((p + vec2(0.0, 1.0)) / size + vec2(7.0));
+		return peel > 0.57 ? -1.0 : below > 0.57 ? 0.9 : broad * 0.5 + 0.15;
+	}
+	if (pattern == 10) {
+		float row = mod(p.y, size * 2.0);
+		return broad * 0.4 + (row < 1.0 ? 1.0 : row < 3.0 ? 0.7 : row < 4.0 ? -0.8 : 0.0);
+	}
+	if (pattern == 11) return mod(p.x, 2.0) + mod(p.y, 2.0) < 0.5 ? -1.0 : (mod(p.x, size) < 1.0 ? 0.7 : 0.1);
+	if (pattern == 12) return mod(p.y, size) < 1.0 ? -0.95 : mod(p.y, size) < 2.0 ? 0.8 : 0.0;
+	if (pattern == 13) {
+		vec2 q = mod(p, vec2(size));
+		return q.x < 1.0 || q.y < 1.0 ? -0.6 : q.x == floor(size * 0.5) && q.y == floor(size * 0.5) ? 1.0 : broad * 0.3;
+	}
+	return (cheap_hash(p) - 0.5) * 1.6 * max(rough, 0.2) + broad * 0.4;
+}
+
+vec4 look_colour(int row, int material_id, float condition, vec2 pixel, ivec4 near, bool previous_snapshot) {
+	vec4 dark = look_texel(row, 0), mid = look_texel(row, 1), light = look_texel(row, 2);
+	vec4 surface = look_texel(row, 3);
+	int edge = int(look_texel(row, 4).r + 0.5);
+	float tone = look_surface(int(surface.x + 0.5), pixel, surface.y, surface.w) * surface.z;
+	vec4 open = vec4(boundary_strength(material_id, near.x), boundary_strength(material_id, near.y),
+		boundary_strength(material_id, near.z), boundary_strength(material_id, near.w));
+	float lit = max(open.x, open.z * 0.7), shaded = max(open.y, open.w * 0.7);
+	if (edge == 1) tone += lit * 0.75 - shaded * 0.75;
+	else if (edge == 2) tone += max(lit, shaded) * step(0.38, value_noise(pixel / 2.6)) * 1.25;
+	else if (edge == 3) tone = max(lit, shaded) > 0.3 ? -1.0 : tone;
+	else if (edge == 4) tone += open.x * 0.45 - shaded * 0.9 - (fbm3(vec2(pixel.x / 3.0, pixel.y / 14.0)) - 0.35) * 0.7;
+	vec4 colour = tone < 0.0 ? mix(mid, dark, clamp(-tone, 0.0, 1.0)) : mix(mid, light, clamp(tone, 0.0, 1.0));
+	if (edge == 5) {
+		// A bright line outside and a dark one inside: one of them shows on any background.
+		bool outer = max(max(open.x, open.y), max(open.z, open.w)) > 0.0;
+		bool inner = !outer && (sampled_material_id(pixel + vec2(0.0, -2.0), previous_snapshot) != material_id
+			|| sampled_material_id(pixel + vec2(0.0, 2.0), previous_snapshot) != material_id
+			|| sampled_material_id(pixel + vec2(-2.0, 0.0), previous_snapshot) != material_id
+			|| sampled_material_id(pixel + vec2(2.0, 0.0), previous_snapshot) != material_id);
+		if (outer) colour = vec4(light.rgb, 0.96);
+		else if (inner) colour = vec4(dark.rgb, 0.88);
+	}
+	// Live state sits on top of every look: burn, charge, damp or heat stays readable.
+	vec4 range = look_texel(row, 6);
+	if (range.y > range.x) {
+		vec4 live = look_texel(row, 5);
+		float amount = clamp((condition * 255.0 - range.x) / (range.y - range.x), 0.0, 1.0);
+		colour.rgb = mix(colour.rgb, live.rgb * (0.86 + tone * 0.14), amount * 0.85);
+		colour.rgb += live.rgb * live.a * amount * 0.55;
+	}
+	if (is_fuel(material_id)) colour = apply_burn(colour, material_id, pixel, condition);
+	return colour;
+}
 
 // Catalogue colour and program response, before any procedural finish.
 vec4 material_base_colour(int material_id, float condition, vec2 world_pixel, out int flair) {
@@ -3483,6 +3610,15 @@ vec4 material_colour(
 	, bool c006a_neighbours_ready, ivec4 c006a_neighbours
 #endif
 ) {
+	int look = look_row(world_pixel, material_id);
+	if (look != 0) {
+		ivec4 near = ivec4(
+			sampled_material_id(world_pixel + vec2(0.0, -1.0), previous_snapshot),
+			sampled_material_id(world_pixel + vec2(0.0, 1.0), previous_snapshot),
+			sampled_material_id(world_pixel + vec2(-1.0, 0.0), previous_snapshot),
+			sampled_material_id(world_pixel + vec2(1.0, 0.0), previous_snapshot));
+		return look_colour(look, material_id, condition, world_pixel, near, previous_snapshot);
+	}
 	int flair;
 	vec4 colour = material_base_colour(material_id, condition, world_pixel, flair);
 	// Renaissance finishes (including Megaflora) use only their own cell,

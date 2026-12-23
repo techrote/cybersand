@@ -56,7 +56,7 @@ class AuthenticatedSchemaTests(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("c++"), "native metadata compiler is unavailable")
 class CompiledNativeSchemaTests(unittest.TestCase):
-    """Compile the current 198-slot native oracle against changed shadow claims.
+    """Compile the current 235-slot native oracle against changed shadow claims.
 
     The expected schema comes from the separately compiled native definitions,
     never from the candidate header edited by these adversarial cases.
@@ -93,7 +93,7 @@ class CompiledNativeSchemaTests(unittest.TestCase):
                     self.assertEqual(run.returncode, 0, run.stderr)
                     self.assertEqual(json.loads(run.stdout)["status"], "PASS")
 
-    def test_current198_accepts_only_its_registered_schema5(self):
+    def test_current_accepts_only_its_registered_schema5(self):
         root = parity.compatibility.ROOT
         oracle = Path(parity.__file__).with_name("native_oracle.cpp")
         original = (root / parity.CANDIDATE).read_text()

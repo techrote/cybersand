@@ -9,19 +9,23 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bridge import (DOMAIN, canonical_policy, compare_same_domain, compare_stream,
+from bridge import (DOMAIN, LEDGER_ROW, LEDGER_ROW_BYTES, canonical_policy, compare_stream, compare_work,
                     fnv, instrument_world, select_domain, verify_policy)
 from literal_report import write_literal_report
 
 
 class BridgeTests(unittest.TestCase):
     def setUp(self):
-        self.old = hashlib.sha256(canonical_policy(historical=True, gas=0, variant=0)).digest()
-        self.new = hashlib.sha256(canonical_policy(historical=False, gas=0, variant=0)).digest()
+        self.old = hashlib.sha256(canonical_policy(role="historical", gas=0, variant=0)).digest()
+        self.new = hashlib.sha256(canonical_policy(role="candidate", gas=0, variant=0)).digest()
         self.prefix = DOMAIN + struct.pack("<I", 2)
         self.prefix += bytes(5958 - len(self.prefix))
         self.left = self.prefix + self.old + b"authority\0\xff"
-        self.right = self.prefix + self.new + b"authority\0\xff"
+        self.right = self.grow(self.prefix + self.new + b"authority\0\xff")
+
+    @staticmethod
+    def grow(stream, row=bytes(LEDGER_ROW_BYTES)):
+        return stream[:LEDGER_ROW] + row + stream[LEDGER_ROW:]
 
     def compare(self, left=None, right=None, left_hash=None, right_hash=None):
         left = self.left if left is None else left
@@ -45,7 +49,14 @@ class BridgeTests(unittest.TestCase):
             self.compare(left=self.left + self.old, right=self.right + self.new)
         with self.assertRaisesRegex(ValueError, "offset"):
             self.compare(left=self.prefix + b"x" + self.old,
-                         right=self.prefix + b"x" + self.new)
+                         right=self.grow(self.prefix + b"x" + self.new))
+
+    def test_appended_ledger_row_must_be_present_and_zero(self):
+        plain = self.prefix + self.new + b"authority\0\xff"
+        with self.assertRaisesRegex(ValueError, "length"):
+            self.compare(right=plain)
+        with self.assertRaisesRegex(ValueError, "ledger row"):
+            self.compare(right=self.grow(plain, bytes(LEDGER_ROW_BYTES - 1) + b"x"))
 
     def test_wrong_hash_or_domain_refuses(self):
         with self.assertRaisesRegex(ValueError, "actual physical hash"):
@@ -55,29 +66,28 @@ class BridgeTests(unittest.TestCase):
 
     def test_every_registered_policy_is_independent_and_exact(self):
         identities = set()
-        for historical in (False, True):
+        for role in ("historical", "pre", "candidate"):
             for gas in (0, 1):
                 for variant in (0, 1, 2):
-                    raw = canonical_policy(historical=historical, gas=gas, variant=variant)
+                    raw = canonical_policy(role=role, gas=gas, variant=variant)
                     digest = hashlib.sha256(raw).hexdigest()
                     record = {"policy_bytes": raw.hex(), "policy_hash": digest,
                               "hash_version": 2, "hashes": [1] * 40}
-                    self.assertEqual(verify_policy(record, historical=historical,
+                    self.assertEqual(verify_policy(record, role=role,
                                                    gas=gas, variant=variant).hex(), digest)
                     identities.add(digest)
                     record["policy_bytes"] = (raw[:-1] + b"x").hex()
                     with self.assertRaisesRegex(ValueError, "unregistered canonical"):
-                        verify_policy(record, historical=historical, gas=gas, variant=variant)
-        self.assertEqual(len(identities), 12)
+                        verify_policy(record, role=role, gas=gas, variant=variant)
+        self.assertEqual(len(identities), 18)
 
-    def test_same_domain_never_substitutes_identity_or_counts(self):
-        record = {key: 1 for key in ("policy_bytes", "policy_hash", "hash_version", "initial_hash",
-                                   "hashes", "gas_seed_cells", "gas_bfs_cells", "gas_relabel_cells")}
-        compare_same_domain(record, record.copy())
+    def test_work_comparison_never_ignores_counts(self):
+        record = {key: 1 for key in ("hash_version", "gas_seed_cells", "gas_bfs_cells", "gas_relabel_cells")}
+        compare_work(record, record.copy())
         for key in record:
             changed = dict(record, **{key: 2})
-            with self.assertRaisesRegex(ValueError, "literal comparison"):
-                compare_same_domain(record, changed)
+            with self.assertRaisesRegex(ValueError, "work comparison"):
+                compare_work(record, changed)
 
     def test_observer_requires_exact_single_serial_sink(self):
         target = "void hash_byte(std::uint64_t& hash, std::uint8_t byte) noexcept {"
@@ -88,12 +98,12 @@ class BridgeTests(unittest.TestCase):
 
     def test_source_domain_selection_has_no_branch_or_unknown_fallback(self):
         for historical, domain in ((True, "historical"), (False, "expanded")):
-            raw = canonical_policy(historical=historical, gas=0, variant=0)
+            raw = canonical_policy(role="historical" if historical else "candidate", gas=0, variant=0)
             count = 11 if historical else 16
             rows = [struct.unpack("<HBB", raw[86+i*4:90+i*4]) for i in range(count)]
             header = ("kCatalogueDigest{" + ",".join(f"0x{x:02x}" for x in raw[20:52]) + "};\n" +
                       "kCapabilityMatrixDigest{" + ",".join(f"0x{x:02x}" for x in raw[52:84]) + "};\n" +
-                      f"kMaterialDescriptorCount = {132 if historical else 198};\n" +
+                      f"kMaterialDescriptorCount = {132 if historical else 235};\n" +
                       f"array<LiquidRow, {count}> kLiquidRows{{\n" +
                       "\n".join(f'{{{material}, {1 if material == 3 else family}, "name"' for material, family, _ in rows))
             self.assertEqual(select_domain(header), domain)
@@ -108,7 +118,7 @@ class BridgeTests(unittest.TestCase):
             records = {}
             for label in ("historical", "pre", "candidate"):
                 historical = label == "historical"
-                policy = canonical_policy(historical=historical, gas=gas, variant=variant)
+                policy = canonical_policy(role=label, gas=gas, variant=variant)
                 records[label] = {"policy_bytes": policy.hex(), "policy_hash": hashlib.sha256(policy).hexdigest(),
                     "gas": gas, "variant": variant, "workers": workers, "mask": mask, "repetition": repetition,
                     "hash_version": 2, "initial_hash": 3 if historical else 4,

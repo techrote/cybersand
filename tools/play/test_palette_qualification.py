@@ -364,9 +364,9 @@ class OriginalVisualProducerReadback(unittest.TestCase):
             for case in (self.guard, self.material)}}
         self.guard_result = {'assertions': 34, 'failures': 0, 'production_variant': shader()}
         self.material_marker = ('MATERIAL_PRESENTATION_RENDER: actual pixels passed '
-            '(time override, still scenery, anchoring, crossfade endpoints, conditions, all 198 ID slots, '
+            '(time override, still scenery, anchoring, crossfade endpoints, conditions, all 235 ID slots, '
             'invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks)\n')
-        Image.new('RGBA', (576, 408), (40, 60, 80, 255)).save(self.directory / 'material-id-slots-000-197.png')
+        Image.new('RGBA', (576, 480), (40, 60, 80, 255)).save(self.directory / 'material-id-slots-000-234.png')
 
     def guard_log(self, value=None):
         return ('PALETTE_COMPILE_BOUNDS_RESULT ' + json.dumps(self.guard_result if value is None else value)
@@ -395,16 +395,16 @@ class OriginalVisualProducerReadback(unittest.TestCase):
 
     def test_missing_duplicate_and_incorrect_original_markers_refuse(self):
         for case, text in ((self.guard, self.guard_log()), (self.material, self.material_marker)):
-            for changed in ('', text + text, text.replace(': PASS', ': FAIL').replace('all 198', 'all 132')):
+            for changed in ('', text + text, text.replace(': PASS', ': FAIL').replace('all 235', 'all 132')):
                 with self.subTest(kind=case['kind'], changed=changed), self.assertRaises(ValueError):
                     self.check(case, changed)
         packet = self.guard_log().splitlines()[0] + '\n'
         with self.assertRaises(ValueError): self.check(self.guard, packet + self.guard_log())
 
     def test_wrong_material_count_or_unknown_producer_refuses(self):
-        for count in (132, 197, 199):
+        for count in (132, 198, 234, 236):
             with self.subTest(count=count), self.assertRaises(ValueError):
-                self.check(self.material, self.material_marker.replace('all 198', 'all ' + str(count)))
+                self.check(self.material, self.material_marker.replace('all 235', 'all ' + str(count)))
         for case, text in ((self.guard, self.guard_log()), (self.material, self.material_marker)):
             key = 'godot/tests/' + case['script']; original = self.report['source_inputs'][key]
             self.report['source_inputs'][key] = '0' * 64
@@ -412,10 +412,10 @@ class OriginalVisualProducerReadback(unittest.TestCase):
             self.report['source_inputs'][key] = original
 
     def test_legacy_filename_or_incomplete_material_image_refuses(self):
-        path = self.directory / 'material-id-slots-000-197.png'
+        path = self.directory / 'material-id-slots-000-234.png'
         path.rename(self.directory / 'material-id-slots-000-131.png')
         with self.assertRaises(ValueError): self.check(self.material, self.material_marker)
-        for size in ((576, 264), (576, 384), (575, 408), (1, 1)):
+        for size in ((576, 264), (576, 408), (575, 480), (1, 1)):
             Image.new('RGBA', size).save(path)
             with self.subTest(size=size), self.assertRaises(ValueError):
                 self.check(self.material, self.material_marker)

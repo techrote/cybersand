@@ -8,7 +8,7 @@ var host: Control
 var bench: Control
 var checks := 0
 var failures: Array[String] = []
-var output := ""
+var output := OS.get_environment("CYBERSAND_PIXELBOATS_OUTPUT")
 var before := false
 var screenshots: Array[String] = []
 var metrics: Dictionary = {}

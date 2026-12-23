@@ -11,19 +11,87 @@ namespace cybersand::material_lifecycle {
 // OBJECTSHARD-001 shares only these existing decisions. Callers still own
 // admission, neighbourhood reads, pair-reaction precedence, transport,
 // accounting, activity and traversal. This is not a second material engine.
-inline constexpr std::uint16_t kPolicyVersion = 1;
+inline constexpr std::uint16_t kPolicyVersion = 2;
 inline constexpr std::uint64_t kCombustionPeriod = 2;
 inline constexpr std::uint32_t kCombustionStream = 191;
 inline constexpr std::uint64_t kSmokePeriod = 8;
 inline constexpr std::uint32_t kSmokeStream = 193;
-inline constexpr std::uint16_t kWoodFireLifetime = 32;
+inline constexpr std::uint16_t kWoodFireLifetime = 48;
 
 // Shared broad Acid kernel (explicit pair reactions retain precedence).
 [[nodiscard]] constexpr bool acid_susceptible(Material target) noexcept {
-    return target != Material::Empty && target != Material::Wall && target != Material::Acid;
+    // Glazed Lining is the one building surface Acid cannot eat.
+    return target != Material::Empty && target != Material::Wall && target != Material::Acid &&
+        target != Material::GlazedLining;
 }
 [[nodiscard]] constexpr std::uint8_t acid_remaining(std::uint16_t strength) noexcept {
     return strength > 24U ? static_cast<std::uint8_t>(strength - 24U) : std::uint8_t{0};
+}
+
+// How each fuel takes, holds and passes on fire (REACTION-QUALITY-22). One lit cell
+// burns for `burn` lifecycle steps (two ticks each) and is then gone, or Ash. Every
+// kFuelSpreadSteps it offers fire to one random neighbour, which accepts with chance
+// (catches + 1)/256; loose Fire uses the same acceptance. Lava and Spark always light
+// what they touch. Contact never restarts a burn: that kept fuel on Lava for ever.
+inline constexpr std::uint64_t kFireContactPeriod = 40;
+inline constexpr std::uint8_t kFuelSpreadSteps = 4;
+inline constexpr std::uint8_t kCoalSpreadSteps = 32;
+// Doused fuel holds this many refused offers in state_a. Damp reaches onwards
+// through burning fuel, losing kDouseFade a cell, so a pour stops a few cells deep.
+inline constexpr std::uint16_t kDouse = 24;
+inline constexpr std::uint16_t kDouseFade = 6;
+// Fuel had no meaning for state_a before. Larger values are older opaque payloads:
+// they count as dry and are carried through unchanged.
+[[nodiscard]] constexpr std::uint16_t damp_of(std::uint16_t state_a) noexcept {
+    return state_a <= kDouse ? state_a : std::uint16_t{0};
+}
+[[nodiscard]] constexpr std::uint16_t with_damp(std::uint16_t state_a, std::uint16_t damp) noexcept {
+    return state_a <= kDouse ? damp : state_a;
+}
+
+struct FuelProfile {
+    std::uint8_t catches = 199;
+    std::uint8_t burn = 200;
+    std::uint8_t flame = 48;    // lifetime of the flames it gives off
+    std::uint8_t ash = 32;      // chance/256 that a consumed cell leaves Ash
+};
+[[nodiscard]] constexpr FuelProfile fuel_profile(Material material) noexcept {
+    switch (material) {
+        // Kindling: catches at once, races, leaves little.
+        case Material::Thatch: case Material::PaperScreen: case Material::Cardboard:
+        case Material::Wicker: case Material::CedarShingles: case Material::Bamboo:
+            return {255, 72, 32, 16};
+        // Dense timber: slow to take, long to finish.
+        case Material::OakLog: case Material::WalnutPanel: case Material::MahoganyPanel:
+            return {96, 240, 48, 48};
+        // Smoulderers: hard to light, creep, and may go out by themselves.
+        case Material::CharredTimber: case Material::Cork: case Material::MossWall:
+            return {40, 120, 16, 96};
+        // Tar and plastics: slow to take, then long tall flames and no ash.
+        case Material::TarBlock: case Material::AcrylicSheet: case Material::CuredResin:
+            return {96, 240, 120, 0};
+        case Material::Plant: case Material::Fungus: return {255, 48, 32, 0};
+        case Material::Oil: return {255, 64, 32, 0};
+        case Material::Coal: return {255, 160, 240, 0};
+        default: return {};     // Wood, Oak Timber, Pine, Birch, Plywood, Driftwood
+    }
+}
+static_assert(fuel_profile(Material::Wood).burn == 200 && fuel_profile(Material::OakTimber).burn == 200);
+
+// Timber that is put out after burning for a while stays behind as Charred Timber.
+[[nodiscard]] constexpr bool chars(Material material, std::uint8_t burn_left) noexcept {
+    return (material == Material::Wood || material == Material::OakTimber ||
+            (material >= Material::PinePlanks && material <= Material::CedarShingles)) &&
+           burn_left * 4U <= fuel_profile(material).burn * 3U;
+}
+
+struct FireOffer { bool lights = false; bool dries = false; };
+// Shared by loose Fire, Spark, burning neighbours and ObjectShard wood.
+[[nodiscard]] constexpr FireOffer offer_fire(Material fuel, std::uint16_t state_a, std::uint8_t burn,
+                                             std::uint8_t roll, bool strong = false) noexcept {
+    if (burn != 0U) return {};
+    if (damp_of(state_a) != 0U && material_definition(fuel).kernel == RuleKernel::Combustible) return {false, true};
+    return {strong || roll <= fuel_profile(fuel).catches, false};
 }
 
 struct NeighbourOffset {

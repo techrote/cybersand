@@ -1,11 +1,71 @@
 extends RefCounted
 
 const Megaflora = preload("res://scripts/megaflora_help.gd")
+const Expansion = preload("res://scripts/material_expansion_help.gd")
 
 # Presentation-only help for the appended catalogue. Keep the existing material
 # picker and Inspect panel as the owners; unlisted IDs retain their original UI.
 # Text follows the native kernels, including finite resources and local limits.
 const RECIPES: Dictionary = {
+	6: [
+		"Touch one end of a Wood beam for a moment, or trap flames under what should burn.",
+		"A flame lingers on fuel and lights it by contact. After that the fuel carries the fire.",
+		"Flames alone drift up and die in about 4 seconds. Water beside them puts them out.",
+	],
+	7: [
+		"Light one end of a beam and watch the bright front walk along it.",
+		"Each cell burns about 7 seconds, passes fire to what it touches, then leaves a little Ash.",
+		"8 empty cells or 2 of brick stop it. Water leaves it damp a few cells deep; doused Wood stays as Charred Timber.",
+	],
+	8: [
+		"Rest something burnable on it for a slow release.",
+		"Lights every ordinary fuel it touches and heats Molten Glass through about 22 cells.",
+		"Does not light Thermite Brick. Water turns its surface to Stone.",
+	],
+	16: [
+		"Trap it in a tray and add Fire, Spark or a live Metal wire.",
+		"Lights cell by cell across the surface. Aerogel and Wick Fibre take it up.",
+		"Water beneath or beside a burning cell puts that cell out.",
+	],
+	27: [
+		"Fill a trough and light one end: a slow fuse whose length is the delay.",
+		"Embers creep about 3 cells a second, give off flames and turn to Dust.",
+		"A seam of Water or Brine stops it.",
+	],
+	28: [
+		"Draw a one-cell wire. Paint Spark at one end and Water, Oil or Gunpowder at the other.",
+		"The charge fades with distance. At the end it boils Water and sets off volatile loads.",
+		"About 30 cells is the useful limit. Other metals carry nothing. Use Synaptech for long signals.",
+	],
+	34: [
+		"Touch Metal, Synaptech, Memory Mesh or fuel with a cell or two.",
+		"Charges the first Metal it meets, or lights one fuel cell, and is gone.",
+		"Doused fuel refuses it. It lives for a moment only.",
+	],
+	36: [
+		"Pour it into a tray and wait about 15 seconds.",
+		"Sets to Glass from its surfaces inwards. Water sets the touching layer at once.",
+		"Fire or Lava below keeps a pool liquid. Living growth that reaches it burns.",
+	],
+	47: ["Use it as a quick fuse or a roof that should not last.", "Catches at the first flame and races.", "Little is left to burn afterwards. Soaks up a douse like Wood."],
+	83: ["Use a thick log where a fire should take its time.", "Catches slowly and burns about 8 seconds a cell.", "A brief flame may not light it."],
+	90: ["Put it between Wood and something you want to keep.", "Hard to light and creeps when it does. Doused Wood turns into it.", "A long fire still gets through."],
+	91: ["Try it as a fuse that may fail.", "Smoulders slowly and can go out by itself.", "Do not depend on it for timing."],
+	93: ["Make a curtain or a light door.", "Catches at once, burns about 2 seconds a cell.", "Cardboard that holds back Water is wet and will not burn through."],
+	95: ["Use it for a long, tall fire.", "Slow to catch, then burns hard with long flames and no Ash.", "Leaves nothing solid behind."],
+	97: ["Use it as living cover near a fire.", "Hard to light; it may only scorch.", "A strong fire does get through."],
+	99: ["Build a thin wall that Water should wear through slowly.", "Water softens it to Paste, cell by cell.", "A flat bed only grows a skin; a wall slumps and opens."],
+	102: ["Build a 3-cell dam and fill one side with Water.", "Softens quickly and slumps, usually within a second or two of soaking.", "On a floor it seals itself after one layer. Lava bakes its surface to Red Brick."],
+	103: ["Line a Lava channel with it, or let Water eat a wall of it.", "Water makes Paste; Fire and Lava make Terracotta.", "The baked skin protects the rest."],
+	106: ["Plug a tank that should turn salty as it opens.", "Water dissolves it into Brine and loose Salt.", "Still Brine beside it slows the rest."],
+	107: ["Use it as a wall fire should not cross.", "Fire turns it to Dust slowly. Water softens it.", "Its Dust can flash."],
+	108: ["Pour a little Water on it.", "Makes Steam and Cement, which then cures.", "The cured skin stops a flat bed after one layer."],
+	109: ["Build a bank that a flood should wash out.", "Water loosens it to Sand, more slowly than Adobe.", "Loose Sand can choke a narrow opening."],
+	115: ["Hold back Sand or liquid with it and put flames underneath.", "Flames cling and burn it away, wet or dry.", "Lava does not light it. Leave no solid layer between."],
+	116: ["Run a flame or fuse along its underside.", "Turns to Lava where Fire or Spark touches it.", "Lava itself does not start it."],
+	117: ["Mark a waterline with it.", "Water rusts its surface; Brine is quicker.", "The rust protects what is behind, so it still holds water."],
+	124: ["Use it as a window that Water should melt.", "Dissolves fastest of the soft solids. Fire caramelises it.", "A flat bed stops after one layer."],
+	127: ["Plug a hole that should open the moment Fire arrives.", "Burns away almost at once, even with Water above it.", "Any flame opens it."],
 	132: [
 		"Paint low in a closed Wall chamber; add a Spark or Fire inlet.",
 		"Warm-colored gas rises and remains available until ignited.",
@@ -32,8 +92,8 @@ const RECIPES: Dictionary = {
 		"Combustible near heat; it does not flow back into liquid Resin.",
 	],
 	137: [
-		"Place a thin block against Oil or Flammable Vapour.",
-		"Each reacting cell consumes itself and one Oil/Vapour cell to form Resin.",
+		"Lay a block under an Oil spill or Flammable Vapour.",
+		"Drinks one Oil cell per cell, fills from the far side, then sets as Resin.",
 		"Heat makes Ash. It does not store Water or provide thermal insulation.",
 	],
 	138: [
@@ -67,9 +127,9 @@ const RECIPES: Dictionary = {
 		"Blocked tips rest. Inhibitor pauses growth; heat turns it into Ash.",
 	],
 	144: [
-		"Fill a one-cell gap with hard walls left/right or above/below, and add Feed.",
-		"Spends one Feed to become solid Scar Tissue and leaves Nano Waste.",
-		"A lone floor or diagonal anchors will not repair. Inhibitor prevents setting.",
+		"Fill a crack up to 5 cells wide between hard walls and heap Feed on top.",
+		"Swallows Feed and builds one row of Scar Tissue from wall to wall.",
+		"Wider cracks, no Feed or an Inhibitor: it stays a gel. A lone floor will not do.",
 	],
 	145: [
 		"Use Repair Gel and Feed to stitch a gap, or paint a fixed patch directly.",
@@ -89,27 +149,27 @@ const RECIPES: Dictionary = {
 	148: [
 		"Put beside a nano tip, gel, signal path or Grey Goo patch.",
 		"Stops nearby growth, setting and signals; speeds Grey Goo's expiry.",
-		"Living flora lose growth budget while inhibited; mature structures remain.",
+		"Vine, kelp, creeper and climber wait with their energy; erase it and they go on.",
 	],
 	149: [
 		"Paint a small patch against Wood inside a Wall tray.",
 		"Consumes Plant, Fungus, Seed, Wood/Oak Timber, Resin, Cured Resin or Nano Feed.",
-		"Shares finite life; cannot eat Water. Inhibitor stops spread; Acid ends it.",
+		"Holds on to its food. Three cells eat about 55, then die. Inhibitor stops it; Acid ends it.",
 	],
 	150: [
 		"Dab above a ledge with open air overhead; use brush radius zero for one root.",
 		"Builds asymmetric green stems and branches with pale terminal tips.",
-		"Growth is finite. Crowding or Inhibitor spends the remaining local budget.",
+		"Growth is finite. Blocked or inhibited tips wait and keep their energy.",
 	],
 	151: [
 		"Dab beside Water, Brine or existing Tide Kelp, leaving open air above.",
 		"Builds narrow bending fronds and small lateral leaves into empty cells.",
-		"Finite growth; an isolated dry root stops. It never consumes Water.",
+		"Finite growth; a dry root waits until Water or Brine reaches it. It never consumes Water.",
 	],
 	152: [
 		"Dab on top of a solid or powder ledge.",
-		"Grows an attached horizontal runner with small upright leaves.",
-		"Finite growth; walls and missing support stop the tip instead of being erased.",
+		"Runs along the ground, climbs and descends single steps, and raises small leaves.",
+		"Waits at a pool or pit until something fills it. Hot surfaces burn it back.",
 	],
 	153: [
 		"Dab beside a trellis with a clear upward lane and a soil landing bed below.",
@@ -119,12 +179,12 @@ const RECIPES: Dictionary = {
 	154: [
 		"Dab on a ledge with open space above and room between neighboring roots.",
 		"Forms an open branching silhouette with a gentle cyan glow.",
-		"Growth is finite; Inhibitor drains attempts. Heat, Acid or Toxic Sludge kill it.",
+		"Growth is finite; a blocked root sets hard and stays small. Heat, Acid or Toxic Sludge kill it.",
 	],
 	155: [
 		"Dab beside Packed Earth, Sand, Ash, Waste, Wood or Oak Timber.",
 		"Spreads a low network; finite buds build stalks, caps and daughter spores.",
-		"Each fruit spends growth energy. Other timber types are not fertile substrate.",
+		"Without food it starves in about 40 seconds. Other timber types are not fertile substrate.",
 	],
 	156: [
 		"Drop onto Packed Earth, Sand, Ash, Feed, Mycelium, Wood or Oak Timber.",
@@ -138,7 +198,7 @@ const RECIPES: Dictionary = {
 	],
 	158: [
 		"Put beside an active Bloom Climber; give delivered spores a soil landing bed.",
-		"Collects finite pollen, then drops a real Living Spore.",
+		"Takes pollen from an active flower and restarts a spent one, or drops a Living Spore.",
 		"Spends plant growth energy and its own lifespan; spent flowers supply no pollen.",
 	],
 	159: [
@@ -179,13 +239,14 @@ const RECIPES: Dictionary = {
 	166: [
 		"Experimental: draw a conduit from trapped Nano Feed toward a depleted Branchite/plant or Edge Weaver.",
 		"Visible nutrient packets follow the vein. Feed becomes Waste; each hop and growth donation spends resource.",
-		"Finite local transport with dissipation; no distant sensing or global routing. Empty veins rest until contact changes.",
+		"A packet loses about one unit in four cells, so 100 cells still deliver. No distant sensing; empty veins rest.",
 	],
 }
 
 
 static func for_material(material_id: int) -> String:
 	if material_id >= 167 and material_id <= 197: return Megaflora.for_material(material_id)
+	if material_id >= 198: return Expansion.for_material(material_id)
 	var lines: Array = RECIPES.get(material_id,[])
 	if lines.is_empty(): return ""
 	return "Try: %s\nWatch: %s\nLimit: %s" % lines

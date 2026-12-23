@@ -33,11 +33,11 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "f5f4c519f793684a79935fece99f1db3359703de",
-        "run_id": 50553119523,
-        "artifact_id": 17335454302,
-        "zip_sha256": "80a1fbd3b252dd76f28f2c39ed71c37140c8b5bc422ee4e2cc6bc89cab70b5b8",
-        "artifact_name": "cumulative-runtime-native-linux-50553119523-1",
+        "source": "57e80bdca623a168647cd0a0084de482fff52b57",
+        "run_id": 51320978127,
+        "artifact_id": 17658891272,
+        "zip_sha256": "233eb46641b539b8d266b908b552028377690f410116645b732ac21cf6102008",
+        "artifact_name": "cumulative-runtime-native-linux-51320978127-1",
         "manifest_member": "native-candidate.json"
       }
     },
@@ -51,11 +51,11 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "f5f4c519f793684a79935fece99f1db3359703de",
-        "run_id": 50553119523,
-        "artifact_id": 17336202621,
-        "zip_sha256": "7ee8e99829cb1cdb31fbe6f9b546d61fc936edbec19e1917ae76840950f65bf7",
-        "artifact_name": "cumulative-runtime-native-windows-50553119523-1",
+        "source": "57e80bdca623a168647cd0a0084de482fff52b57",
+        "run_id": 51320978127,
+        "artifact_id": 17658235689,
+        "zip_sha256": "d6ecb949a1f491d58a173b001fd1350259b512dd14f3043ccf68b757ad8354e3",
+        "artifact_name": "cumulative-runtime-native-windows-51320978127-1",
         "manifest_member": "native-candidate.json"
       }
     }
@@ -114,5 +114,29 @@
     },
     "scope": "010A genuine S3 producer selection: exact sourceae8c4270, originalrun48937988579/attempt1, authenticated API artifact IDs and complete ZIP SHA256. Current compiled/build inputs and the complete original application registries must independently match. Retained Rapier backend selection remains unchanged. Draft/HOLD; no mainline merge or owner physical acceptance.",
     "retained_at_source": "a9edbee99d3619c029d5c2604d055d0e9b1490bb"
+  },
+  "historical_pre_material_expansion_selection": {
+    "native_source": "f5f4c519f793684a79935fece99f1db3359703de",
+    "native_run_id": 50553119523,
+    "selection_sha256": "b82effe72ce8e44545796c10ae718bb3c5e1f9276632c9968be1a7e975401f78",
+    "platforms": {
+      "linux": {
+        "source": "f5f4c519f793684a79935fece99f1db3359703de",
+        "run_id": 50553119523,
+        "artifact_id": 17335454302,
+        "zip_sha256": "80a1fbd3b252dd76f28f2c39ed71c37140c8b5bc422ee4e2cc6bc89cab70b5b8",
+        "artifact_name": "cumulative-runtime-native-linux-50553119523-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "f5f4c519f793684a79935fece99f1db3359703de",
+        "run_id": 50553119523,
+        "artifact_id": 17336202621,
+        "zip_sha256": "7ee8e99829cb1cdb31fbe6f9b546d61fc936edbec19e1917ae76840950f65bf7",
+        "artifact_name": "cumulative-runtime-native-windows-50553119523-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "198-material runtimes shipped by PR 1067. Superseded by the 235-material builds; no earlier receipt is relabelled."
   }
 }

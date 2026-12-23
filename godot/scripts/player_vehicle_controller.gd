@@ -12,6 +12,8 @@ var _mode: String = "idle"
 var _throttle: float = 0.0
 var _lean: float = 0.0
 var _thrust: float = 0.0
+var _burst_ready: bool = false
+var _grip: Vector2 = Vector2.ZERO
 
 
 func advance(rig, action: Dictionary, dt: float, effort: float) -> void:
@@ -23,6 +25,8 @@ func advance(rig, action: Dictionary, dt: float, effort: float) -> void:
 	_thrust = 0.0
 	if rig.rig_id in [&"stuntbuggy", &"trialsbike"]:
 		_ground_vehicle(rig, action, dt, effort, primary, auxiliary)
+	elif rig.rig_id == &"gyrocube":
+		_cube(rig, action, dt, effort, primary, auxiliary)
 	else:
 		_flight(rig, action, dt, effort, primary, auxiliary)
 	_previous_primary = primary
@@ -100,6 +104,63 @@ func _ground_vehicle(rig, action: Dictionary, dt: float, effort: float,
 				rig._player_joint_targets[str(joint.id)] = -_preload * 1.2
 
 
+# The cube only ever spins; what it is pressed against decides where that takes it. Gripping, it can
+# hold to any side: clockwise runs right along a floor, up a right-hand wall and back along the roof.
+func _cube(rig, action: Dictionary, dt: float, effort: float, primary: bool, auxiliary: bool) -> void:
+	var move: Vector2 = action.get("move", Vector2.ZERO)
+	var velocity: Vector2 = rig._velocities[0]
+	var grounded: bool = not rig._support.is_empty()
+	var near: float = 11.0 if _grip != Vector2.ZERO else 8.5       # a turning cube stands off by its corner
+	var sides: Array[Vector2] = []
+	if grounded: sides.append(Vector2.UP)
+	if float(rig._sensors.get("wall_right", 30.0)) < near: sides.append(Vector2.LEFT)
+	if float(rig._sensors.get("ceiling_distance", 45.0)) < near: sides.append(Vector2.DOWN)
+	if float(rig._sensors.get("wall_left", 30.0)) < near: sides.append(Vector2.RIGHT)
+	var holding: bool = bool(action.get("secondary", false)) and not sides.is_empty()
+	if not holding: _grip = Vector2.ZERO
+	elif _grip not in sides: _grip = sides[0]
+	# Meeting a corner, it carries on round the inside of it.
+	if holding and absf(_lean) > 0.01:
+		var ahead := -Vector2(-_grip.y, _grip.x) * signf(_lean)
+		if ahead in sides: _grip = ahead
+	var face: Vector2 = _grip if holding else Vector2(rig._support.get("normal", Vector2.UP))
+	_mode = "grip" if holding else "roll" if grounded else "air"
+	if holding or grounded: _burst_ready = true
+	rig._angular_target(_lean * (11.0 if holding else 13.0), dt, 90.0 if holding or grounded else 60.0)
+	if (holding or grounded) and (absf(_lean) > 0.01 or holding):
+		var along := Vector2(-face.y, face.x)
+		var target: float = _lean * float(rig._profile.speed) * (0.8 if holding else 1.0) * effort
+		var change: float = clampf(target - velocity.dot(along), -260.0 * dt, 260.0 * dt)
+		rig._apply_rig_impulse(along * change * rig._total_mass)
+		if grounded and not holding: rig._react_support(-along * change * rig._total_mass)
+	if holding:
+		var weight: float = float(rig._profile.gravity)
+		rig._apply_rig_impulse((Vector2.UP * weight - face * (260.0 + 9.0 * maxf(velocity.dot(face), 0.0))) * dt * rig._total_mass)
+	if primary and (grounded or holding) and rig.cooldown <= 0.0:
+		_preload = minf(1.0, _preload + dt / 0.55)
+		_preload_armed = true
+		_mode = "wind"
+	elif _preload_armed and not primary:
+		if rig.cooldown <= 0.0:
+			var way: Vector2 = (face + move * 0.55).normalized() if move.length() > 0.1 else face
+			rig._apply_rig_impulse(way * (56.0 + 84.0 * _preload) * effort * rig._total_mass)
+			rig.cooldown = 0.22
+		_preload = 0.0
+		_preload_armed = false
+	elif primary and not _previous_primary and not grounded and not holding and _burst_ready:
+		var aim: Vector2 = move.normalized() if move.length() > 0.1 else Vector2.UP
+		# The burst replaces falling speed, so it is worth the same at the end of a long drop.
+		rig._apply_rig_impulse((aim * 96.0 - Vector2(0.0, maxf(velocity.y, 0.0)) * 0.9) * effort * rig._total_mass)
+		_burst_ready = false
+		_mode = "burst"
+	if auxiliary and not _previous_auxiliary and not grounded:
+		rig._apply_rig_impulse(Vector2(-velocity.x * 0.5, 190.0) * rig._total_mass)
+		_mode = "slam"
+	var excess: float = velocity.length() - 230.0
+	if excess > 0.0: rig._apply_rig_impulse(-velocity.normalized() * minf(excess, 700.0 * dt) * rig._total_mass)
+	rig._player_wheel_speeds["flywheel"] = (6.0 + 26.0 * _preload) * (signf(_lean) if absf(_lean) > 0.01 else 1.0)
+
+
 func _flight(rig, action: Dictionary, dt: float, effort: float,
 		primary: bool, auxiliary: bool) -> void:
 	var barrel: bool = rig.rig_id == &"jetbarrel"
@@ -114,6 +175,11 @@ func _flight(rig, action: Dictionary, dt: float, effort: float,
 		rig._angular_target(_lean * rotation_speed, dt, rotation_accel)
 	elif brake or not _drift:
 		rig._angular_target(0.0, dt, rotation_accel)
+	# On its back on the ground, turning alone cannot lift it off its own flat side: a small kick does.
+	if absf(_lean) > 0.01 and cos(angle) < 0.2 and velocity.length() < 6.0 and float(rig._sensors.get("ground_distance", 30.0)) < 3.0 and rig.cooldown <= 0.0:
+		rig._apply_rig_impulse(Vector2.UP * 34.0 * rig._total_mass)
+		rig._apply_angular_impulse(0, _lean * 5.0 * rig._inertias[0])
+		rig.cooldown = 0.6
 	if barrel and auxiliary:
 		rig._gyro(0.0, dt, 1.2)
 	var throttle: float = maxf(_throttle, 1.0 if primary else 0.0)
@@ -142,6 +208,8 @@ func cancel() -> void:
 	_throttle = 0.0
 	_lean = 0.0
 	_thrust = 0.0
+	_burst_ready = false
+	_grip = Vector2.ZERO
 
 
 func observation() -> Dictionary:

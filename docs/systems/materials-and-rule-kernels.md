@@ -73,7 +73,8 @@ identity or completion timing.
 | Pair chemistry, thermal/growth/capture checks | 4 ticks | Persistent contacts can react; brief contacts can be missed |
 | Smoke lifetime/crowding | 8 ticks | Coordinate-staggered decay |
 | Ice freezing sample | 16 ticks | Specialized sub-lane after the four-tick thermal gate |
-| Ambient Fire ignition sample | 120 ticks | One sampled neighbor on the due lane |
+| Ambient Fire ignition sample | 40 ticks for fuel, 120 for Dust, Seed and Gunpowder | One sampled neighbor on the due lane; a cell lights once and is never restarted |
+| Fuel-to-fuel spread | Every 4 burn steps (8 ticks), Coal every 32 | One random neighbor, accepted at the rate in `fuel_profile` |
 
 Some waiting rules keep blocks active without a false render write. Persistent
 compact-pair and Ice contacts use a scheduled block wake instead; other specialized
@@ -108,13 +109,14 @@ the reproduced starvation, retained controls and platform limits.
 
 ## Material liveness investigation boundary — 2026-11-04
 
-**Current source; demonstrated cooling omission, no production correction.** In
+**Current source, revised by the [reaction quality pass](../operations/reaction-quality.md).** In
 [`World::update_rule_kernel`](../../native/src/world.cpp), MoltenGlass decrements
 `state_a` on its coordinate-staggered four-tick thermal lane and converts to Glass
-at zero. A visible Fire, Lava or MoltenGlass neighbor instead sets the countdown
-to 180. This predicate does not use stored temperature or include Spark. Repeated
-executed neighbor heating can therefore retain a touching pool; changing that
-law or the 180 value requires a separate gameplay decision.
+at zero. Fire or Lava contact holds the countdown at 180, and that heat reaches
+about 22 cells through other melt in `state_b` until the source goes. Melt alone no
+longer keeps melt hot: exposed cells cool first and each deeper layer follows. This
+predicate does not use stored temperature or include Spark. The investigation below
+describes the earlier law.
 
 The [#354 Phase A investigation](../operations/material-liveness-investigation.md)
 demonstrates an isolated cooling opportunity lost after quiet-block sleep, using
@@ -140,9 +142,9 @@ Exact triggering and writes are in `update_rule_kernel` and
 | Sand, Stone, Dust | Gravity/settling; brace-aware or granular Stone; ignitable Dust |
 | Water | Conserved pairwise mass; [Water contract](water-design.md) owns numeric semantics |
 | Smoke, Steam, Foam | Buoyancy and distinct decay/phase behavior |
-| Fire, Wood, Oil, Coal | Ignition/burn state, emission and selected extinguishing reactions |
+| Fire, Wood, Oil, Coal | One burn per cell, contact spread, per-fuel character, Ash, and damp or char after dousing |
 | Lava, Ice, Glass, Molten Glass | Material/compact-state melting, freezing, cooling and quenching |
-| Acid, Metal, Rust, Spark | Finite corrosion, local charge propagation, reactions with Water |
+| Acid, Metal, Rust, Spark | Finite corrosion, charge over about 30 Metal cells, boiling Water and setting off volatile loads |
 | Plant, Fungus, Seed | Bounded energy/growth, substrate rules, germination, combustion |
 | Cloner, Mite, Rocket | Capture/emission, feeding/movement, payload/launch/trail/impact |
 | Salt, Brine, Sodium, Gunpowder | Dissolution and energetic contact reactions |

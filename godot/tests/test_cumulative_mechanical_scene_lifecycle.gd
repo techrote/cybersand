@@ -41,7 +41,7 @@ func run() -> void:
 				"active scene retires before next recipe"): finish();return
 			check(replaced_world.get_ref() == null,"scene replacement releases previous native World")
 		if not await open_current(): finish();return
-		check(host.simulation_worker.paint_materials().size() == 197,"full native palette survives repeated creation "+scene.id)
+		check(host.simulation_worker.paint_materials().size() == 234,"full native palette survives repeated creation "+scene.id)
 		var requested: int = SCENE_WORKERS[index]
 		if int(host.latest_snapshot.native_worker_request) != requested:
 			controller._workers.select(controller._workers.get_item_index(requested))

@@ -3,6 +3,7 @@ extends Node
 ## The ordinary Workbench join. It borrows the existing play host and owns only
 ## three static decorative native Worlds plus their copied presentation data.
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
+const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
 const Owner = preload("res://scripts/depth/workbench_layer_owner.gd")
 const Presentation = preload("res://scripts/depth/workbench_strata_presentation.gd")
 const LayerPanel = preload("res://scripts/depth/workbench_strata_panel.gd")
@@ -21,6 +22,10 @@ const NativeDistricts = preload("res://scripts/depth/strata_native_districts.gd"
 const MAX_EDIT_CELLS := 16384
 const MAX_STROKE_POINTS := 1024
 const NONPLAY := ["scripted", "effects", "background"]
+const Procedural = preload("res://scripts/workbench_paint_procedural.gd")
+const STAMPS := ["Paste","Flip H","Flip V","Rotate 90","Repeat Stamp"]
+var stamp_version := 0
+
 
 var wb: Control
 var layer_owner: RefCounted = Owner.new()
@@ -95,6 +100,16 @@ func enabled() -> bool:
 	return bool(_document.get("presentation",{}).get("enabled",false)) and is_instance_valid(presenter)
 
 
+# Bounded presentation data for the side rail. Do not copy material runs.
+func tool_layers() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if enabled():
+		for plane: Dictionary in _document.planes:
+			result.append({"id":plane.id, "locked":plane.locked, "visible":plane.visible,
+				"shown":presenter.effective_visible(plane.id)})
+	return result
+
+
 func status_text() -> String:
 	return _status
 
@@ -112,6 +127,9 @@ func _refuse(text: String) -> bool:
 
 
 func _host_admits_strata() -> bool:
+	if is_instance_valid(wb) and is_instance_valid(wb.host) and wb.host.has_method(&"workbench_mechanical_active") and wb.host.workbench_mechanical_active():
+		return _refuse("Restore the Structures start before creating or opening a layered map.")
+
 	# Persistent profiles serialize one continued Play World and an exact
 	# authoring envelope. Decorative Worlds and CYSSTRAT settings have no
 	# admitted continuation codec there, even while layered presentation is off.
@@ -159,8 +177,10 @@ func _refresh_panel() -> void:
 		_indicator.text = "EDIT: %s%s · %s" % [layer.to_upper(),
 			" [LOCKED / HIDDEN]" if enabled() and (bool(row.get("locked",false)) or not presenter.effective_visible(layer)) else "",
 			"play physics" if layer == "play" else "static decoration"]
+		if enabled() and presenter.play_preview: _indicator.text = "PLAY ONLY · inspect"
+
 	if wb != null and wb.paint_editor != null and wb.paint_editor._overlay != null:
-		wb.paint_editor._overlay.visible = not enabled() or active_layer() == "play"
+		wb.paint_editor._overlay.visible = not enabled() or (active_layer()=="play" and not presenter.play_preview)
 
 
 func _prepare(doc: Dictionary) -> bool:
@@ -279,7 +299,16 @@ func _ensure_current() -> bool:
 	return _adopt()
 
 
+func set_play_preview(value: bool) -> bool:
+	if not enabled(): return _refuse("Enable the layer stack to inspect Play.")
+	if value and (wb.busy() or not wb.host.paused or authoring_busy() or not _gesture.is_empty() or wb._camera_gesture_active()):
+		return _refuse("Pause and finish the current gesture or authoring job first.")
+	presenter.isolate_play(value)
+	return _say("Comparison · Play only. Toggle Show layers to resume editing." if value else "Layer display restored.")
+
+
 func set_presentation(patch: Dictionary) -> bool:
+	if enabled() and presenter.play_preview: set_play_preview(false)
 	if wb.busy() or not _pending.is_empty(): return _refuse("Finish the current edit or scene replacement first.")
 	if not _ensure_current(): return false
 	cancel_gesture()
@@ -495,12 +524,13 @@ func save_named(label: String) -> bool:
 	if authoring_busy(): return _refuse("Finish or stop native authoring and its readback before saving.")
 	if not _gesture.is_empty() or not _pending.is_empty() or _apply_serial > 0:
 		return _refuse("Finish or cancel the layer gesture/replacement before saving.")
-	var error := Document.write_named(label,wb.applied,wb._generated_active,wb._material_baseline,layer_owner.document())
+	var error := Document.write_named(label,wb.authored_start(),wb._generated_active,wb._material_baseline,layer_owner.document())
 	if not error.is_empty(): return _refuse(error)
 	return _say("Saved all four authored planes and presentation settings · " + label + ". Undo remains in this session; runtime continuation is not captured.")
 
 
 func play_edit_reason() -> String:
+	if enabled() and presenter.play_preview: return "Play-only inspection. Restore layers before painting."
 	if authoring_busy() and not _authoring._issuing_native: return "Finish or stop the reviewed native authoring job before ordinary Play edits."
 	if not enabled(): return ""
 	if active_layer() != "play": return "The edit target is %s. Select Play to edit its material or use a decorative-plane tool." % active_layer()
@@ -511,6 +541,7 @@ func play_edit_reason() -> String:
 
 
 func _edit_ready(id: String) -> bool:
+	if enabled() and presenter.play_preview: return _refuse("Restore layers before editing.")
 	if authoring_busy(): return _refuse("Finish or stop the reviewed native authoring job before another edit.")
 	if not enabled() or id not in NONPLAY: return _refuse("Enable Strata and select a decorative plane first.")
 	if wb.busy() or not _pending.is_empty(): return _refuse("Wait for the current owner transaction.")
@@ -541,9 +572,22 @@ func _publish(id: String) -> bool:
 	return true
 
 
+func apply_material_proof(id: String, cells: PackedInt32Array, expected: Dictionary) -> bool:
+	if id != active_layer() or id not in NONPLAY or not wb.host.paused or not _edit_ready(id): return false
+	if not expected.get("before") is PackedInt32Array or expected.before.size()*3 != cells.size():
+		return _refuse("The pattern needs a complete before image.")
+	var error: String = _authoring_service()._fence_error(id,expected)
+	if not error.is_empty(): return _refuse(error)
+	return _commit_cells(id,cells,int(expected.generation),expected.before)
+
+
 func edit_cells(id: String, cells: PackedInt32Array) -> bool:
 	if not _edit_ready(id): return false
-	var receipt: Dictionary = layer_owner.paint_cells(id,cells,layer_owner.generation())
+	return _commit_cells(id,cells,layer_owner.generation(),PackedInt32Array())
+
+
+func _commit_cells(id: String, cells: PackedInt32Array, generation: int, before: PackedInt32Array) -> bool:
+	var receipt: Dictionary = layer_owner.paint_cells(id,cells,generation,before)
 	last_edit_receipt = receipt.duplicate(true)
 	if not receipt.get("ok",false): return _refuse(str(receipt.get("error",receipt.get("reason","Native paint refused."))))
 	last_edit_receipt["published"] = _publish(id)
@@ -574,6 +618,8 @@ func _history(action: String) -> bool:
 
 
 func route_editor_action(action: String) -> Dictionary:
+	if enabled() and presenter.play_preview and action!="cancel":
+		return {"handled":true,"ok":_refuse("Restore layers before editing.")}
 	if not enabled() or active_layer() == "play": return {"handled":false}
 	var ok := false
 	match action:
@@ -611,20 +657,47 @@ func copy_selection() -> bool:
 	clipboard["layer"] = id
 	clipboard["generation"] = layer_owner.generation()
 	clipboard["region"] = selection
+	stamp_version += 1
+
 	return _say("Copied %d × %d native %s cells, including Empty." % [selection.size.x,selection.size.y,id])
 
 
-func paste_at(point: Vector2i) -> bool:
+# Both the guide and the release use the same finite plan. Use a single
+# repeat for ordinary paste. The Play clipboard never crosses this boundary.
+func stamp_plan(point: Vector2i, tool: String) -> Dictionary:
+	if tool not in STAMPS or clipboard.is_empty() or int(clipboard.get("generation",-1)) != layer_owner.generation():
+		return Procedural.refuse("Copy a selection from the current composition first.")
+	var params: Dictionary = wb.paint_editor.procedural_options.duplicate()
+	var clip := {"size":clipboard.region.size,"materials":clipboard.materials}
+	var mode := tool
+	if tool=="Paste":
+		mode = "Repeat Stamp"
+		params.scale = 1
+	var result := Procedural.plan(mode,point,point,0,0,Document.extent_of(_document),
+		params,clip,Rect2i(),MAX_EDIT_CELLS)
+	if not result.accepted or not wb.paint_editor._transparent_paste.button_pressed: return result
+	var cells: PackedInt32Array = result.cells
+	var count := 0
+	for i: int in range(0,cells.size(),3):
+		if cells[i+2] == 0: continue
+		if count != i:
+			cells[count] = cells[i]
+			cells[count+1] = cells[i+1]
+			cells[count+2] = cells[i+2]
+		count += 3
+	if count == 0: return Procedural.refuse("Copied only Empty. Nothing to place.")
+	cells.resize(count)
+	result.cells = cells
+	result.count = count / 3
+	return result
+
+
+func paste_at(point: Vector2i, tool: String = "Paste") -> bool:
 	var id := active_layer()
 	if not _edit_ready(id): return false
-	if clipboard.is_empty() or int(clipboard.get("generation",-1)) != layer_owner.generation():
-		return _refuse("Copy a selection from the current composition first.")
-	var region: Rect2i = clipboard.region
-	var plan := Shapes.rectangle(region.position,region.end-Vector2i.ONE,true,Document.extent_of(_document),MAX_EDIT_CELLS)
-	if not plan.accepted: return _refuse(str(plan.error))
-	var paste := Shapes.stamp_materials(plan.cells,clipboard.materials,region.position,point,Document.extent_of(_document),MAX_EDIT_CELLS)
+	var paste := stamp_plan(point,tool)
 	if not paste.accepted: return _refuse(str(paste.error))
-	return edit_cells(id,_triples(paste.cells,0,paste.materials))
+	return edit_cells(id,paste.cells)
 
 
 func _triples(points: PackedInt32Array, material: int, materials: PackedInt32Array = PackedInt32Array()) -> PackedInt32Array:
@@ -683,8 +756,8 @@ func world_input(event: InputEvent) -> bool:
 		if cursor.x < 0 or not _edit_ready(id): return true
 		var tool: String = wb.paint_editor.tool_name()
 		if event.button_index == MOUSE_BUTTON_RIGHT: tool = "Eraser"
-		if tool == "Fill":
-			_refuse("Decorative planes support Brush, Eraser, Line, Rectangle, Outline and bounded Select/Copy/Paste. Fill remains a Play tool.")
+		if tool not in STAMPS and tool not in ["Brush","Eraser","Line","Rectangle","Outline","Select"]:
+			_refuse(tool+" is available on Play. Change target or use a decorative brush, shape or stamp.")
 			return true
 		_gesture = {"layer":id,"generation":layer_owner.generation(),"revision":int(Document.plane(_document,id).revision),
 			"tool":tool,"anchor":cursor,"cursor":cursor,
@@ -706,8 +779,8 @@ func world_input(event: InputEvent) -> bool:
 			selection = region
 			_say("Selected %d × %d on %s. Copy reads authoritative native materials." % [region.size.x,region.size.y,id])
 		return true
-	if saved.tool == "Paste":
-		paste_at(cursor)
+	if saved.tool in STAMPS:
+		paste_at(cursor,saved.tool)
 		return true
 	var extent := Document.extent_of(_document)
 	var plan := {}
@@ -999,8 +1072,10 @@ func add_atmosphere(preset: String, plane: String, region: Rect2i, seed: int) ->
 
 func add_atmosphere_profile(preset: String, plane: String, region: Array, seed: int) -> bool:
 	if region.size() != 4: return _refuse("An effect region needs x, y, width and height.")
-	for component: Variant in region:
-		if not Setup._integer(component, 0, 2048): return _refuse("Effect coordinates must be bounded integer cells.")
+	var wide := not _document.is_empty() and Panorama.admits(Document.extent_of(_document))
+	for i: int in 4:
+		if not Setup._integer(region[i], 0, Panorama.EXTENT.x if wide and i % 2 == 0 else 2048):
+			return _refuse("Effect coordinates must be bounded integer cells.")
 	return add_atmosphere(preset, plane, Rect2i(int(region[0]), int(region[1]), int(region[2]), int(region[3])), seed)
 
 

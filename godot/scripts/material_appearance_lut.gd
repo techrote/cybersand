@@ -5,11 +5,13 @@ extends RefCounted
 # columns are deterministic appearance variants selected from world coordinates.
 # Building this once at startup keeps visual noise out of authoritative Cell
 # state and gives later appearance tooling a resource boundary to replace.
+# By path, so tools that stage this script alone need one more file and no class list.
+const MaterialFinish = preload("res://scripts/material_finish.gd")
 const ATLAS_WIDTH: int = 64
 const ATLAS_HEIGHT: int = 256
 const PROGRAM_WIDTH: int = 4
 const PROGRAM_HEIGHT: int = 256
-const MATERIAL_COUNT: int = 198
+const MATERIAL_COUNT: int = 235
 
 # Texel 3 alpha stores one integer presentation-only flair class. The shader
 # uses it to select a bounded, texture-free procedural finish; zero remains the
@@ -273,6 +275,43 @@ const BASE_RGBA8: Array[int] = [
 	0xD5BEDEFF, # 195 puffball-colony
 	0xEB84A4FF, # 196 spiral-coral
 	0x72EBD1FF, # 197 living-lattice
+	0xC4AA78FF, # 198 slow-match
+	0xD65C46FF, # 199 quick-match
+	0xCECAD6FF, # 200 swell-board
+	0x3A3842FF, # 201 fire-char
+	0x543A2CFF, # 202 peat-block
+	0x78A0C4FF, # 203 smother-sand
+	0x705458FF, # 204 hearthstone
+	0x5C7894FF, # 205 chill-stone
+	0xACB2A0FF, # 206 fusible-plate
+	0xD6C4A0FF, # 207 fusible-beads
+	0x968864FF, # 208 powder-sieve
+	0x78968EFF, # 209 gas-vent
+	0x408074FF, # 210 glazed-lining
+	0xE8ECF0FF, # 211 soda-ash
+	0x96CEBEFF, # 212 shatter-panel
+	0xAADED0FF, # 213 cullet
+	0x483228FF, # 214 rich-loam
+	0xA08A70FF, # 215 spent-loam
+	0x96A054FF, # 216 thirst-moss
+	0x963C3EFF, # 217 ember-bloom
+	0x7EBCB0FF, # 218 rust-lichen
+	0xE8D696FF, # 219 silkling
+	0xE2E6EEFF, # 220 silk
+	0x60B080FF, # 221 desalt-reed
+	0x7060A0FF, # 222 delay-cell
+	0x606EB2FF, # 223 pair-cell
+	0x467AA0FF, # 224 moist-cell
+	0xA85C52FF, # 225 thermo-cell
+	0x9E8E58FF, # 226 load-cell
+	0xBA8254FF, # 227 glow-plug
+	0x607480FF, # 228 shutter-cell
+	0x92A2AAFF, # 229 shutter-slat
+	0xBE9A52FF, # 230 auger-head
+	0x5C6068FF, # 231 signal-lamp
+	0x62567AFF, # 232 charge-bank
+	0xB09680FF, # 233 swell-clay
+	0x80685CFF, # 234 swollen-clay
 ]
 
 # Fractional value range around each canonical colour. These are appearance
@@ -303,6 +342,8 @@ const VALUE_VARIATION: Array[float] = [
 	0.045, 0.085, 0.055, 0.040, 0.035, 0.060,
 	0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06,
 	0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06,
+	# Expansion: quiet bases so live and spent states carry the contrast.
+	0.050, 0.050, 0.050, 0.050, 0.050, 0.090, 0.050, 0.050, 0.050, 0.090, 0.050, 0.050, 0.050, 0.090, 0.050, 0.090, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.090, 0.050,
 ]
 
 
@@ -629,6 +670,13 @@ static func create_program_image() -> Image:
 	_set_flair(program, range(167, 198), FLAIR_PLANT)
 	for luminous_id: int in [172, 183, 184, 185, 196, 197]:
 		_set_program_row(program, luminous_id, Color(0,0,0,0), Vector2(0,1), Vector2(1,1), Vector2(1,1), Vector2(0.06,0.06), Color(0.35,0.65,0.55,FLAIR_PLANT))
+	# Appended materials draw from the look table. Only their light reaches this program, for
+	# the glow pass, over the same condition range that brings in the live colour.
+	for state: Array in MaterialFinish.STATES:
+		if float(state[12]) < 0.3: continue
+		var light := Color.hex(int(state[9]))
+		_set_program_row(program, int(state[0]), Color(0,0,0,0), Vector2(float(state[10])/255.0,float(state[11])/255.0),
+			Vector2(1,1), Vector2(1,1), Vector2(0,float(state[12])), Color(light.r*1.5,light.g*1.5,light.b*1.5,0))
 	return program
 
 

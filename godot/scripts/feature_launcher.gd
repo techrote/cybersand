@@ -24,6 +24,8 @@ var launch_error := ""
 var _launch_status: Label
 
 func _ready() -> void:
+	# Validate a disposable test launch before reading player preferences.
+	if preload("res://scripts/workbench_test_play.gd").route(self): return
 	# Read before Main constructs the next session's SimulationWorker, including
 	# an ordinary return to this launcher. An already constructed worker keeps
 	# its request; saving the preference never changes the active native pool.
@@ -64,6 +66,26 @@ func _ready() -> void:
 		return
 	if first_launch and "--persistent-areas" in OS.get_cmdline_user_args():
 		launch.call_deferred("persistent_areas")
+		return
+	if first_launch:
+		for option: String in OS.get_cmdline_user_args():
+			if option.begins_with("--frontier=") and option.trim_prefix("--frontier=") in preload("res://scripts/workbench_frontier.gd").MODES:
+				get_tree().set_meta("cybersand_frontier",option.trim_prefix("--frontier="))
+				launch.call_deferred("shared_workbench")
+				return
+
+			if option.begins_with("--mixed-yard=") and option.trim_prefix("--mixed-yard=") in preload("res://scripts/workbench_mixed_yard.gd").Maps:
+				get_tree().set_meta("cybersand_mixed_yard",option.trim_prefix("--mixed-yard="))
+				launch.call_deferred("shared_workbench")
+				return
+	if first_launch and "--aviary" in OS.get_cmdline_user_args():
+		get_tree().set_meta("cybersand_aviary",true)
+		launch.call_deferred("shared_workbench")
+		return
+	var world_modes := ["--overdue","--meridian","--meridian-play","--wideworld","--wideworld-buffered","--wideworld-signal"]
+	if first_launch and world_modes.any(func(mode: String) -> bool: return mode in OS.get_cmdline_user_args()):
+		get_tree().set_meta("cybersand_wideworld",true)
+		launch.call_deferred("shared_workbench")
 		return
 	if first_launch and "--workbench" in OS.get_cmdline_user_args():
 		# Retain the existing argument-routing receipt for its current consumers.
@@ -110,7 +132,7 @@ func _build_menu() -> void:
 	column.add_theme_constant_override("separation", 10)
 	scroll.add_child(column)
 	_label(column, "CYBERSAND / PLAY & EXPERIMENT", 30)
-	_label(column, "Choose a feature. F2 returns here; returning closes the current session. Showcase maps start paused. F5 selects 46 articulated Rapier actors or sampled references in the sandbox and showcase maps.", 18)
+	_label(column, "Choose a feature. F2 returns here; returning closes the current session. Showcase maps start paused. F5 selects 47 articulated Rapier actors or sampled references in the sandbox and showcase maps.", 18)
 	_launch_status = Label.new()
 	_launch_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_launch_status.text = launch_error
@@ -132,7 +154,7 @@ func _build_menu() -> void:
 	_button(column, "Grey Area 51 — five-tile concrete bunker", "grey_area_51")
 	_button(column, "Blacksite Nine — connected industrial complex", "blacksite")
 	_button(column, "Neon Reliquary — four showcase districts", "showcase")
-	_button(column, "Actor sandbox — 46 articulated Rapier rigs / F5", "actors")
+	_button(column, "Actor sandbox — 47 articulated Rapier rigs / F5", "actors")
 	_button(column, "Materials sandbox / Experiment Tower — F9", "sandbox")
 	_button(column, "Liquid comparison — solver policies and protected Dam Break", "liquid_comparison")
 	_button(column, "Wave Flow — experimental Water, waves, native workers and real Needle", "wave_flow")

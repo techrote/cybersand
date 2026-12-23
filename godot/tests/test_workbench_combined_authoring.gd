@@ -817,7 +817,7 @@ func run() -> void:
 			if bench._material.is_item_separator(index): continue
 			displayed_palette.append(bench._material.get_item_id(index))
 		var expected_palette := PackedInt32Array()
-		for material_id: int in 198:
+		for material_id: int in 235:
 			if material_id != 10: expected_palette.append(material_id)
 		check(native_palette == expected_palette and displayed_palette == native_palette,
 			"complete PAINT palette retains every native material in order")

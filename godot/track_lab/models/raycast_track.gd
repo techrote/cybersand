@@ -281,12 +281,47 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 	var maximum_brake_power: float = _number("max_brake_power", maximum_brake_force * maximum_speed, 0.0, maximum_brake_force * maximum_speed * 4.0)
 	var span: float = float(_config.get("mount_span", 30.0))
 	var footprint := Vector2(span / float(_mounts.size()), float(_config.get("track_width", 3.0)))
+	# A wide shoe spans the pitch between two adjacent loaded stations.
+	# Never synthesize a support, or a new terrain row, across a void.
+	var pad_width := float(_config.get("travel_pad",0.0))
+	if pad_width > 0.0:
+		footprint = Vector2(span / float(_mounts.size() - 1), pad_width)
 	var drive: float = (left + right) * 0.5
 	var regulated: bool = str(_config.get("drive_controller", "legacy_endpoint")) == "grade_transport"
 	if regulated:
 		_drive_target = move_toward(_drive_target, drive * maximum_speed, _number("drive_slew", maximum_speed * 2.0, 0.0, maximum_speed * 8.0) * dt)
 	else:
 		_drive_target = drive * maximum_speed
+	# A lower reduction exchanges belt speed for force. It cannot
+	# increase the shaft rating, the power budget or the number of contacts.
+	# Project normals into the drive axis: rear-run traction has the
+	# opposite tangent convention and must not be summed as forward force.
+	var travel_drive := bool(_config.get("climb_trial",false))
+	var grip := _grip_scale
+	var ratio := 1.0
+	var trial_belt := _drive_target
+	if travel_drive and regulated and brake == 0.0 and drive * _drive_target > 0.0 \
+			and total_load > 0.0 and mass * gravity > 0.0 and maximum_force > 0.0:
+		var resistance := 0.0
+		for pt: Dictionary in points:
+			resistance -= Vector2(pt.normal).x * float(pt.normal_load) * signf(drive)
+		var weight := mass * gravity
+		var grade_load := maxf(resistance, -pose.x.y * signf(drive) * weight)
+		var progress := Vector2(transport.x,transport.y).dot(pose.x) / _drive_target
+		var activation := smoothstep(0.05,0.25,grade_load / weight) * (1.0 - smoothstep(0.35,0.95,progress))
+		ratio = lerpf(1.0,clampf(0.78 * weight / maximum_force,1.0,4.0),activation)
+		var pitch := -pose.x.y * signf(drive)
+		var rising := maxf(0.0, -transport.z * signf(drive))
+		var high_lift := bool(_config.get("high_lift",false))
+		var unload := smoothstep(0.42,0.70,pitch + rising * 0.18) if high_lift else smoothstep(0.54,0.85,pitch + rising * 0.14)
+		# Roll off the extra tractive effort before unloading the leading end.
+		grip *= 1.0 + 0.32 * activation * (1.0-unload)
+		ratio = lerpf(ratio,1.0,unload)
+		maximum_force *= ratio
+		trial_belt = clampf(_drive_target,-maximum_speed / ratio,maximum_speed / ratio)
+		if high_lift:
+			trial_belt *= 1.0 - unload
+			maximum_force *= 1.0 - unload * 0.9
 	var commands: Array[float] = [drive, drive]
 	var accumulated_force := Vector2.ZERO
 	var accumulated_torque: float = 0.0
@@ -304,10 +339,11 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 		var point: Vector2 = Vector2(sample.position)
 		var speed: float = float(sample.relative_speed)
 		var force: Vector2 = normal * load
+		var pad_grip := grip if bool(sample.displaceable) else _grip_scale
 		for side: int in range(2):
 			var axis: float = commands[side]
 			var commanded_speed: float = axis * maximum_speed
-			var belt: float = _drive_target
+			var belt: float = trial_belt
 			# The rear run's tangent points backward-up, so the same belt motion is
 			# negative along it: reversing climbs a face behind the machine.
 			if int(sample.get("approach_end", 1)) < 0:
@@ -336,10 +372,13 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 				# between the slewed demand and zero. Keep the force and power limits.
 				var control: float = clampf(_number("traction_control", 0.0, 0.0, 1.0), 0.0, 1.0)
 				if control > 0.0 and share > 0.0 and regulated:
-					var available: float = minf(force_limit, maxf(0.0, float(sample.material_mu)) * _grip_scale * load * 0.5)
+					var available: float = minf(force_limit, maxf(0.0, float(sample.material_mu)) * pad_grip * load * 0.5)
 					var direction: float = signf(belt - controlled_speed)
 					var needed: float = (direction * available / (mass * share) + grade) / response
 					var cap: float = controlled_speed + needed * 1.25 + direction
+					# Wide shoes need less surplus slip on yielding ground.
+					if travel_drive and pad_width >= 9.0:
+						cap = controlled_speed + needed * 1.02 + direction * 0.12
 					if (belt - cap) * direction > 0.0:
 						# Grade feedforward or rollback can put the slip cap past zero.
 						# Reduce the slewed demand without reversing or amplifying it.
@@ -348,7 +387,7 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 			else:
 				# Neutral coasts: no hidden target-velocity drag.
 				belt = speed
-			var traction_limit: float = minf(force_limit, maxf(0.0, float(sample.material_mu)) * _grip_scale * load * 0.5)
+			var traction_limit: float = minf(force_limit, maxf(0.0, float(sample.material_mu)) * pad_grip * load * 0.5)
 			var traction: float = clampf(requested, -traction_limit, traction_limit)
 			if _thrown or index == _lost_wheel or not apply_forces:
 				traction = 0.0
@@ -362,7 +401,7 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 			else:
 				brake_power_used += absf(traction) * maxf(absf(speed), absf(float(sample.transport_relative_speed)))
 			var target_rows: Array[Dictionary] = _approach_rows if bool(sample.get("approach", false)) else _rows
-			target_rows.append({"approach": bool(sample.get("approach", false)), "approach_end": int(sample.get("approach_end", 0)), "support": float(sample.get("support", 1.0)), "approach_suppressed": str(sample.get("approach_suppressed", "")), "position": point, "normal": normal, "tangent": tangent, "footprint": footprint, "normal_load": load * 0.5, "traction_requested": requested, "traction_applied": traction, "slip": slip, "relative_speed": speed, "transport_relative_speed": float(sample.transport_relative_speed), "belt_speed": belt, "commanded_speed": commanded_speed, "left_command": left, "right_command": right, "contact_id": index * 2 + side, "station": index, "track_side": "left" if side == 0 else "right", "contact": bool(sample.contact), "geometric_contact": bool(sample.geometric_contact), "out_of_reach": bool(sample.get("out_of_reach",false)), "normal_rejected": bool(sample.normal_rejected), "extension": float(sample.extension), "compression": float(sample.compression), "suspension_travel": float(sample.extension), "saturation": float(sample.extension) <= travel * 0.12 or load >= normal_cap, "spring_force": float(sample.spring_force) * 0.5, "damping_force": float(sample.damping_force) * 0.5, "bump_force": float(sample.bump_force) * 0.5, "terrain_mu": float(sample.material_mu) * _grip_scale, "normal_load_measured": false, "normal_load_source": "unilateral_spring_estimate", "belt_speed_measured": false, "belt_speed_source": "virtual_command_or_free_coast", "traction_source": "applied_impulse", "contact_measured": true, "dynamic_support": is_instance_valid(sample.support_body), "impulse_applied": apply_forces, "native_support": bool(sample.native_support), "displaceable": bool(sample.displaceable), "native_bearing_suppressed": bool(sample.native_bearing_suppressed), "source": str(sample.source), "material_id": int(sample.material_id), "support_distance_offset": float(sample.support_distance_offset)})
+			target_rows.append({"approach": bool(sample.get("approach", false)), "approach_end": int(sample.get("approach_end", 0)), "support": float(sample.get("support", 1.0)), "approach_suppressed": str(sample.get("approach_suppressed", "")), "position": point, "normal": normal, "tangent": tangent, "footprint": footprint, "normal_load": load * 0.5, "traction_requested": requested, "traction_applied": traction, "slip": slip, "relative_speed": speed, "transport_relative_speed": float(sample.transport_relative_speed), "belt_speed": belt, "commanded_speed": commanded_speed, "left_command": left, "right_command": right, "contact_id": index * 2 + side, "station": index, "track_side": "left" if side == 0 else "right", "contact": bool(sample.contact), "geometric_contact": bool(sample.geometric_contact), "out_of_reach": bool(sample.get("out_of_reach",false)), "normal_rejected": bool(sample.normal_rejected), "extension": float(sample.extension), "compression": float(sample.compression), "suspension_travel": float(sample.extension), "saturation": float(sample.extension) <= travel * 0.12 or load >= normal_cap, "spring_force": float(sample.spring_force) * 0.5, "damping_force": float(sample.damping_force) * 0.5, "bump_force": float(sample.bump_force) * 0.5, "terrain_mu": float(sample.material_mu) * pad_grip, "normal_load_measured": false, "normal_load_source": "unilateral_spring_estimate", "belt_speed_measured": false, "belt_speed_source": "virtual_command_or_free_coast", "traction_source": "applied_impulse", "contact_measured": true, "dynamic_support": is_instance_valid(sample.support_body), "impulse_applied": apply_forces, "native_support": bool(sample.native_support), "displaceable": bool(sample.displaceable), "native_bearing_suppressed": bool(sample.native_bearing_suppressed), "source": str(sample.source), "material_id": int(sample.material_id), "support_distance_offset": float(sample.support_distance_offset)})
 		accumulated_force += force
 		accumulated_torque += (point - com).cross(force)
 		if apply_forces and force.length_squared() > FORCE_EPSILON:
@@ -381,6 +420,8 @@ func step(dt: float, command: Dictionary, contact_provider: Callable = Callable(
 		PhysicsServer2D.body_set_state(_chassis.get_rid(), PhysicsServer2D.BODY_STATE_SLEEPING, true)
 	_diag = {"model": MODEL_ID, "fault": "", "ray_count": _mounts.size(), "contact_stations": active_contacts, "footprint_rows": _rows.size(), "normal_rejections": rejected_normals, "suspension_saturated": saturated, "normal_load": total_load, "traction_applied": traction_total, "traction_absolute": traction_absolute, "drive_power_bound_used": power_bound_used, "maximum_slip": max_slip, "quiet_ticks": _quiet_ticks, "sleep_source": "pose_quiescence_and_force_balance", "raw_velocity": linear, "pose_velocity": Vector2(transport.x, transport.y), "damping_velocity_source": "successive_rigid_poses", "sleeping_before": previous_sleep, "wake_requested": should_wake, "lost_wheel": _lost_wheel, "damaged_suspension": _damaged_suspension, "track_thrown": _thrown, "grip_scale": _grip_scale, "normal_load_source": "unilateral_spring_estimate", "belt_speed_source": "virtual_command", "side_profile_yaw_supported": false}
 	_diag.merge({"drive_controller": "grade_transport" if regulated else "legacy_endpoint", "drive_target": _drive_target, "brake_power_bound_used": brake_power_used, "maximum_brake_force": maximum_brake_force, "maximum_brake_power": maximum_brake_power, "suspension_rest": Array(_actuator_rest), "suspension_actuator_work": _actuator_work, "suspension_absorbed_work": _actuator_absorbed_work, "suspension_actuator_power": (_actuator_work + _actuator_absorbed_work) / dt, "suspension_actuator_stalled": _actuator_stalled}, true)
+	if _config.has("climb_trial"):
+		_diag["climb_ratio"] = ratio
 	_diag["explicit_sleep_admitted"] = allow_explicit_sleep
 	var approach_load: float = 0.0
 	var approach_traction: float = 0.0
@@ -470,6 +511,11 @@ func _fuse_approach_terrain() -> void:
 		fused += 1
 	_approach_terrain = {"approach_soil_forwarded": forwarded, "approach_soil_unforwarded": unforwarded,
 		"approach_spanned_rows": fused, "approach_replaced_rows": moved, "terrain_rows": _terrain_rows.size()}
+
+# One ray per strut. Each inclined end can additionally probe one riser.
+# Count live fade-out too. A primary native probe can sample four shoulders.
+func probe_limit() -> int:
+	return _mounts.size() + (4 if _approach_engaged > 0.0 else 0)
 
 func approach_rows() -> Array[Dictionary]:
 	return _approach_rows.duplicate(true)

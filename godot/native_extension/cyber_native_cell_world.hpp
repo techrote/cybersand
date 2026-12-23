@@ -79,10 +79,12 @@ public:
     [[nodiscard]] Dictionary mechanical_owner_bind(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_owner_retire(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_interval_begin(const Dictionary& request);
-    [[nodiscard]] Dictionary mechanical_segment_prepare(const Dictionary& request);
+    [[nodiscard]] Dictionary mechanical_segment_prepare(const Dictionary& request, int mode = 0);
     [[nodiscard]] Dictionary mechanical_segment_constrain(const Dictionary& identity, const Array& poses, const Array& compact=Array());
     [[nodiscard]] Dictionary mechanical_segment_commit(const Dictionary& identity,
         const Array& poses, const Dictionary& workbench_sample = Dictionary());
+    [[nodiscard]] bool mechanical_async_submit(const Dictionary& request);
+    [[nodiscard]] bool mechanical_async_ready() const;
     [[nodiscard]] Dictionary mechanical_interval_complete(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_interval_cancel(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_interval_status(bool include_readback = true) const;
@@ -91,6 +93,7 @@ public:
     [[nodiscard]] Dictionary object_shard_attach_original_fixture(Rect2i bounds, Vector2i origin,
         const Array& cells, std::int64_t material, double angle, double vx, double vy, double omega);
     [[nodiscard]] Dictionary object_shard_status() const;
+    [[nodiscard]] Dictionary object_shard_sync_snapshot();
     [[nodiscard]] Dictionary object_shard_snapshot(bool include_world = true, bool full_evidence = true);
     [[nodiscard]] Dictionary object_shard_workbench_action(const Dictionary& request);
     // Worker-only native edits and exact payload inspections in this SAME World.
@@ -143,6 +146,7 @@ public:
     void object_shard_m5_seed_compact_frontier(std::size_t slot, bool previous_only = false);
     [[nodiscard]] Dictionary object_shard_m5_presentation_status(bool include_motion = false) const;
     [[nodiscard]] bool has_failed() const;
+    [[nodiscard]] bool published_failure() const;
     [[nodiscard]] std::int64_t get_attempted_tick_index() const;
     void emit_disc(std::int64_t centre_x, std::int64_t centre_y,
                    std::int64_t radius, std::int64_t material_id,
@@ -163,6 +167,10 @@ public:
     // Authoritative stored identity, without the transient rigid-body overlay.
     // Editing callers must still check rigid_body_id_at before mutating a cell.
     [[nodiscard]] std::int64_t stored_material_at(std::int64_t x, std::int64_t y) const;
+    // Material ID with the authored look in the next byte; equal to the ID for a plain cell.
+    [[nodiscard]] std::int64_t stored_paint_value_at(std::int64_t x, std::int64_t y) const;
+    [[nodiscard]] std::int64_t get_finish_revision() const;
+    [[nodiscard]] PackedByteArray copy_finish_plane() const;
     // Exclusive owner only. Copies at most 4096 stored IDs after the same
     // ordered protection checks as PAINT; no native storage escapes.
     [[nodiscard]] Dictionary capture_stored_material_slice(Rect2i region,
@@ -181,6 +189,9 @@ public:
     [[nodiscard]] PackedInt32Array get_hard_surface_chunk_rectangles() const;
 
     void set_interest_center(Vector2i world_cell);
+    std::int64_t set_workbench_regions(const Array& regions);
+    [[nodiscard]] std::int64_t applied_workbench_cells() const;
+    [[nodiscard]] bool applied_workbench_cell(Vector2i point) const;
     void set_simulation_window(Vector2i view_origin, Vector2i view_size,
                                std::int64_t horizontal_buffer,
                                std::int64_t vertical_buffer);
@@ -276,6 +287,10 @@ public:
     [[nodiscard]] Dictionary get_liquid_construction_attempt() const;
     // Isolated fresh-world experiment API. Called only by the exclusive owner.
     bool diagnostic_reset(const Dictionary& options);
+    // Ordinary Workbench, at a completed boundary on its exclusive owner.
+    // Uses the existing cell authority; no diagnostic reset or second World.
+    [[nodiscard]] bool prepare_workbench_tracked_terrain();
+    [[nodiscard]] PackedByteArray workbench_track_surface_crop(Vector2i origin, Vector2i size) const;
     [[nodiscard]] Dictionary mechanical_terrain_command(const Dictionary& request);
     [[nodiscard]] bool mechanical_terramechanics_configure(Vector2i origin, Vector2i size);
     [[nodiscard]] bool mechanical_terramechanics_configure_profile(Vector2i origin, Vector2i size, bool consolidated_shear);
@@ -330,6 +345,13 @@ private:
     struct MechanicalMaterialOwner {
         std::uint64_t session{}, id{}, generation{}, material_revision{}, geometry_revision{};
     };
+    struct SegmentFrontier {
+        std::array<cybersand::object_shard::PoseSample, cybersand::object_shard::OwnerReadback::kBodySlots> poses{};
+        std::size_t count{};
+        std::uint64_t revision{};
+        bool operator==(const SegmentFrontier&) const = default;
+    };
+    [[nodiscard]] bool segment_frontier(SegmentFrontier&) const;
     struct MechanicalInterval {
         MechanicalPhase phase{MechanicalPhase::Idle};
         std::thread::id owner{};
@@ -344,6 +366,8 @@ private:
         bool bound{}, material_effects_committed{}, occupancy_committed{}, internal_operation{}, committing_tick{};
         bool material_frontier_recorded{};
         Array prepared_cohort;
+        SegmentFrontier frontier;
+        bool parallel_segment{}, dispatch_motion{};
         String fault;
     };
     MechanicalInterval mechanical_{};
@@ -355,7 +379,7 @@ private:
     [[nodiscard]] bool mechanical_base_matches(const Dictionary& request) const;
     [[nodiscard]] Dictionary mechanical_identity(bool prepared) const;
     [[nodiscard]] Dictionary mechanical_readback() const;
-    [[nodiscard]] Dictionary mechanical_result(bool accepted, const char* reason) const;
+    [[nodiscard]] Dictionary mechanical_result(bool accepted, const char* reason, bool full = true) const;
     [[nodiscard]] Dictionary mechanical_hold(const char* reason);
     [[nodiscard]] Dictionary object_shard_m5_readback(bool full, bool include_motion) const;
 
@@ -411,8 +435,16 @@ private:
     // 1 for every other material and for non-Wave Worlds.
     [[nodiscard]] double water_push_scale(cybersand::Material material, std::int32_t x, std::int32_t y) const;
 
+    struct StructuresWorker;
+    std::unique_ptr<StructuresWorker> structures_worker_;
+    bool structures_in_flight_{};
+    bool collect_structures();
+    bool mechanical_interval_due(const Dictionary& request) const;
     std::unique_ptr<cybersand::World> world_;
     std::unique_ptr<cybersand::MechanicalTerrain> mechanical_terrain_;
+    [[nodiscard]] bool tracked_terrain_access(bool write) const noexcept;
+    [[nodiscard]] bool tracked_cargo_loaded() const noexcept;
+    void retire_tracked_terrain() noexcept;
     std::unique_ptr<cybersand::terramechanics::TerrainLab> terramechanics_;
     std::uint64_t terramechanics_world_id_ = 0;
     std::int64_t terramechanics_last_tick_ = -1;
@@ -618,6 +650,8 @@ private:
         PixelboatFloodConfig flood{};
         // Aircraft cargo/COM changes are separate from boat-owned flooding.
         bool material_geometry = false;
+        // Workbench tools borrow neither the boat nor the aircraft mass law.
+        bool tracked_bucket = false, tracked_foot = false;
     };
     struct WorkbenchSample {
         BodyStates proxies{};
@@ -649,6 +683,10 @@ private:
         }
     };
     struct Workbench {
+        // The commit caller publishes the native owner. A shared Structures
+        // lease can later borrow the read-only support crop on its own thread.
+        std::thread::id owner_thread{};
+        bool tracked_terrain = false;
         String response;
         bool pressure_voyages = false;
         WorkbenchSample sample;
@@ -708,8 +746,30 @@ private:
     void accumulate_workbench_contacts();
     bool authored_entry_normal(std::uint16_t proxy, std::int32_t x, std::int32_t y,
         Vector2& outward, double& penetration) const;
-    Dictionary workbench_body_result(std::size_t id) const;
-    Dictionary workbench_hydromechanics(std::size_t id) const;
+    struct HullResult {
+        cybersand::hydro::Result result{};
+        double low_forward{}, high_forward{}, low_down{}, high_down{}, propulsor{};
+        cybersand::hydro::Vec propulsor_flow{};
+        int row_count{};
+        unsigned unknown_gauges{}, one_sided_rows{}, narrow_cavity_gauges{};
+        bool submerged_support_enclosure{};
+    };
+    // Large rosters retain the ordinary owner calculation. No truncation.
+    struct HullJob {
+        std::array<WorkbenchBody, 33> owners{};
+        std::array<BodyState, 129> proxies{};
+        std::array<std::uint16_t, 129> owner_of{};
+        std::array<HullResult, 33> output{};
+        std::size_t owners_end{}, proxies_end{};
+        int width{}, height{};
+        std::int64_t count{}, usec{};
+    };
+    static HullResult sample_hull(const cybersand::World& world, int width, int height,
+        std::size_t id, const WorkbenchBody& owner, std::span<const BodyState> bodies,
+        std::span<const std::uint16_t> owner_of);
+    Dictionary coupling_results(const HullJob* job) const;
+    Dictionary workbench_body_result(std::size_t id, const HullJob* job) const;
+    Dictionary workbench_hydromechanics(std::size_t id, const HullJob* job) const;
     struct PendingLiquidWorld {
         std::unique_ptr<Workbench> workbench;
         Vector2i extent{kWorldWidth,kWorldHeight};

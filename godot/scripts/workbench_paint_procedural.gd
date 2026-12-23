@@ -6,9 +6,9 @@ extends RefCounted
 const Shapes = preload("res://scripts/workbench_paint_editor_shapes.gd")
 const REGION_TOOLS := ["Gradient","Texture","Pattern","Contour"]
 const PATH_TOOLS := ["Curve","Mirror Line"]
-const STAMP_TOOLS := ["Flip H","Flip V","Rotate 90","Repeat Stamp","Gallery Stamp"]
+const STAMP_TOOLS := ["Flip H","Flip V","Rotate 90","Repeat Stamp","Tile","Gallery Stamp"]
 const TOOLS := ["Curve","Mirror Line","Gradient","Texture","Pattern","Contour",
-	"Flip H","Flip V","Rotate 90","Repeat Stamp","Gallery Stamp","Replace Material"]
+	"Flip H","Flip V","Rotate 90","Repeat Stamp","Tile","Gallery Stamp","Replace Material"]
 const GALLERY := ["Geological strata","Symmetric arch","Industrial bays","Curved viaduct",
 	"Gradient terraces","Branching canopy","Cellular mosaic","Terraced valley"]
 const GALLERY_PALETTES := [[40,39],[43,38],[62,76],[58,43],[98,111],[46,97],[55,70],[56,38]]
@@ -46,7 +46,7 @@ static func _control(a: Vector2i,b: Vector2i,bend: int) -> Vector2:
 
 static func bounds(tool: String,a: Vector2i,b: Vector2i,radius: int,extent: Vector2i,
 		p: Dictionary,clip: Dictionary,selection: Rect2i) -> Rect2i:
-	if tool in REGION_TOOLS or tool=="Replace Material":
+	if tool in REGION_TOOLS or tool in ["Replace Material","Tile"]:
 		return Rect2i(a.min(b),a.max(b)-a.min(b)+Vector2i.ONE)
 	if tool=="Gallery Stamp": return Rect2i(b,STAMP_SIZE)
 	if tool in STAMP_TOOLS:
@@ -181,6 +181,10 @@ static func _stamp(tool: String,area: Rect2i,clip: Dictionary,p: Dictionary,limi
 					sx=y
 					sy=size.y-1-x
 				"Repeat Stamp": sx=x%size.x
+				"Tile":
+					# Locked to the canvas, so neighbouring drags join without a seam.
+					sx=(area.position.x+x)%size.x
+					sy=(area.position.y+y)%size.y
 			var id: int = ids[sy*size.x+sx]
 			if not Shapes._valid_native_material_id(id): return refuse("Copied material is unavailable.")
 			cells[3*i]=area.position.x+x
@@ -246,9 +250,10 @@ static func replace_material(region: Rect2i,ids: PackedInt32Array,source: int,de
 	var cells := PackedInt32Array()
 	var expected := PackedInt32Array()
 	for i: int in range(ids.size()):
-		if ids[i]!=source: continue
+		# Every look of the source material is replaced; the exact value guards the write.
+		if CyberMaterialFinish.material_of(ids[i])!=source: continue
 		cells.append_array([region.position.x+i%region.size.x,region.position.y+i/region.size.x,destination])
-		expected.append(source)
+		expected.append(ids[i])
 	var result: Dictionary = _result(cells,region)
 	if result.get("accepted",false): result.expected_before=expected
 	return result

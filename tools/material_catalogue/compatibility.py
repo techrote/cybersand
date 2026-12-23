@@ -1908,7 +1908,9 @@ def check(root: Path = ROOT, lock_path: Path | None = None,
     reviewed = REVIEWED_TRANSITIONS if transitions is None else transitions
     successor = None
     authored = root / "materials/catalogue/catalogue.json"
-    schema = _catalogue_json(authored.read_bytes()).get("schema_version") if authored.is_file() else None
+    document = _catalogue_json(authored.read_bytes()) if authored.is_file() else {}
+    schema = document.get("schema_version")
+    slots = document.get("native", {}).get("identity", {}).get("allocated_slots")
     # The schema successors replay #807's frozen predecessor. Later valid
     # World transitions cannot retroactively become that predecessor's bytes.
     # Authenticate the entire chain before selecting its historical view.
@@ -1918,7 +1920,11 @@ def check(root: Path = ROOT, lock_path: Path | None = None,
         admitted_transitions(actual_lock, MECHANICAL_DONOR_REVIEW_CHAIN, baseline_repository)
         admitted_transitions(actual_lock, PRESSUREFLOW_DONOR_REVIEW_CHAIN, baseline_repository)
     if schema is not None:
-        if schema == 5:
+        if schema == 5 and slots != 198:
+            # The roster grew without a schema change. Every other slot count is refused there.
+            import expansion_successor
+            successor = expansion_successor.check(root, actual_lock, targets, baseline_repository, sys.modules[__name__])
+        elif schema == 5:
             import botanical_successor
             successor = botanical_successor.check(root, actual_lock, targets, baseline_repository, sys.modules[__name__])
         elif schema == 4:

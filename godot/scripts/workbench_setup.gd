@@ -29,6 +29,23 @@ const DIRECTORY := "user://workbench"
 const BYTE_LIMIT := 1024 * 1024
 const DEFAULT_OPTIONS := {"budget":20.0,"mass_multiplier":1.0,"inertia_multiplier":1.0,
 	"thrust_multiplier":1.0,"torque_multiplier":1.0,"boost_multiplier":2.0}
+# Optional authored Play rectangle [x,y,width,height]. Never stores pilot progress.
+const FINISH_REGION := "finish_region"
+# Only the ordered recipe is authored. Progress, possession and pending
+# actions are always local to a live play session.
+const ROUTE_EVENTS := "route_events"
+const MAX_ROUTE_EVENTS := 16
+const ROUTE_ACTIONS := ["mark","pause","pilot","release","together","board","carry","tow","lift","survey"]
+const ROUTE_KEYS := ["label","actor","region","action","target"]
+# Survey goals travel with the start. Live samples and pass/fail do not.
+const SURVEYS := "surveys"
+const MAX_SURVEYS := 16
+const MAX_SURVEY_SIDE := 2048 # PAINT's native capture rectangle limit.
+const MAX_SURVEY_CELLS := 65536
+const MAX_GATE_CELLS := 4096
+const SURVEY_KEYS := ["label","hint","region","material","change","gate","ink"]
+# Reject control/format characters, line separators and padded labels.
+static var _invalid_route_text := RegEx.create_from_string("[\\p{C}\\p{Zl}\\p{Zp}]|\\A\\p{Zs}|\\p{Zs}\\z")
 const ROOT_KEYS := ["version","extent","actors","next_id","selected","edits","response","liquid_policy",
 	"normalize","rule_radius","source","material","brush","fire"]
 
@@ -78,6 +95,15 @@ const Equipment = preload("res://scripts/workbench_liquid_equipment.gd")
 # Optional root key. Absent = no equipment; a setup without it keeps exactly
 # the Setup-v2 bytes and older builds refuse (never silently drop) one with it.
 const EQUIPMENT_KEY := "equipment"
+# Optional root key: the look catalogue a start was painted with. Present only when some cell
+# carries a look, so a plain start keeps its exact bytes and older builds refuse a dressed one
+# instead of dropping the author's choice.
+const LOOKS_KEY := "material_looks"
+
+static func stamp_looks(setup: Dictionary, dressed_plane: bool = false) -> void:
+	setup.erase(LOOKS_KEY)
+	if dressed_plane or setup.edits.any(func(stamp: Array) -> bool: return int(stamp[-1]) > 255):
+		setup[LOOKS_KEY] = CyberMaterialFinish.VERSION
 const SMOKE := 4
 const FIRE := 6
 const PLANT := 11
@@ -525,8 +551,19 @@ static func _actor_error(a: Variant, size: Vector2i, response: String) -> String
 			+ (["boat"] if a.options.has("boat") else []) \
 			+ (["hydromechanics"] if a.options.has("hydromechanics") else []) \
 			+ (["flotation_damping"] if a.options.has("flotation_damping") else []) \
-			+ (["flotation_pitch_damping"] if a.options.has("flotation_pitch_damping") else [])):
+			+ (["flotation_pitch_damping"] if a.options.has("flotation_pitch_damping") else []) \
+			+ (["support_friction"] if a.options.has("support_friction") else []) \
+			+ (["track_trial"] if a.options.has("track_trial") else [])):
 		return "Missing or unknown body settings."
+	if a.options.has("track_trial") and (not a.options.track_trial is bool \
+			or not ActorCatalog.Tracked.has_model(model) or not model.ends_with("_virtual")):
+		return "Travel kit requires a virtual-track PixelTank and a boolean setting."
+	if a.options.has("support_friction"):
+		if not ActorCatalog.Tracked.has_model(model) or not _number(a.options.support_friction,0.0,1.0) \
+				or not ActorCatalog.Tracked.definition(model).get("tracked_equipment",{}).get("outriggers",false):
+			return "Support friction requires physical outriggers and a value from 0 to 1."
+
+
 	for calm_key: String in ["flotation_damping","flotation_pitch_damping"]:
 		if not a.options.has(calm_key): continue
 		if not a.options.has("hydromechanics") and StringName(model) not in BoatProfile.IDS:
@@ -588,7 +625,9 @@ static func stamp_rows(stamp: Array) -> int:
 static var _extra_stamp_materials: Dictionary = {}
 
 static func _stamp_material(value: Variant) -> bool:
-	if not _integer(value,0,255): return false
+	# A stamp may carry an authored look above its material ID (material_finish.gd).
+	if not _integer(value,0,65535) or not CyberMaterialFinish.valid_value(int(value)): return false
+	value = CyberMaterialFinish.material_of(int(value))
 	if _material(value) or int(value) in STAGED_MATERIALS: return true
 	var id := int(value)
 	if not _extra_stamp_materials.has(id):
@@ -601,8 +640,168 @@ static func _stamp_material(value: Variant) -> bool:
 		_extra_stamp_materials[id] = bool(receipt.get("ok",false))
 	return bool(_extra_stamp_materials[id])
 
+static func valid_finish_region(region: Variant, size: Vector2i) -> bool:
+	return region is Array and region.size() == 4 \
+		and _integer(region[0],0,size.x-1) and _integer(region[1],0,size.y-1) \
+		and _integer(region[2],1,size.x-int(region[0])) and _integer(region[3],1,size.y-int(region[1]))
+
+static func valid_route_label(label: Variant) -> bool:
+	return label is String and label.length() >= 1 and label.length() <= 40 \
+		and _invalid_route_text.search(label) == null
+
+
+static func survey_error(row: Variant, size: Vector2i) -> String:
+	if not _keys(row,SURVEY_KEYS): return "Missing or unknown survey fields."
+	if not row.label is String or row.label.is_empty() or row.label.length() > 48 \
+			or _invalid_route_text.search(row.label) != null:
+		return "Use 1–48 printable characters for the survey name."
+	if not row.hint is String or row.hint.length() > 160 or _invalid_route_text.search(row.hint) != null:
+		return "Use up to 160 printable characters for the hint."
+	if not valid_finish_region(row.region,size):
+		return "Choose a non-empty survey region of whole cells inside the canvas."
+	var region := Rect2i(int(row.region[0]),int(row.region[1]),int(row.region[2]),int(row.region[3]))
+	if region.size.x > MAX_SURVEY_SIDE or region.size.y > MAX_SURVEY_SIDE:
+		return "Each side of a survey region can span up to 2,048 cells."
+	var area := region.get_area()
+	if area > MAX_SURVEY_CELLS: return "Measure up to 65,536 cells per survey."
+	if not _integer(row.change,-area,area) or int(row.change) == 0:
+		return "Choose a nonzero gain or loss of at most %d cells." % area
+	if not _stamp_material(row.material) or not _stamp_material(row.ink):
+		return "Choose native materials for both the survey and its gate."
+	if not row.gate is Array: return "Use a gate rectangle or an empty array."
+	if not row.gate.is_empty():
+		if not valid_finish_region(row.gate,size):
+			return "Choose a gate of whole cells inside the canvas."
+		var gate := Rect2i(int(row.gate[0]),int(row.gate[1]),int(row.gate[2]),int(row.gate[3]))
+		if gate.get_area() > MAX_GATE_CELLS: return "A gate may cover up to 4,096 cells."
+		if gate.intersects(region): return "Keep the gate outside the survey region."
+	return ""
+
+
+static func route_uses_target(action: String) -> bool:
+	return action in ["pilot","together","board","carry","tow","lift"]
+
+
+static func route_action_label(action: String) -> String:
+	match action:
+		"mark": return "Mark progress"
+		"pause": return "Pause"
+		"pilot": return "Pilot another"
+		"release": return "Release pilot"
+		"together": return "Arrive together · pause"
+		"board": return "Board · hand over"
+		"carry": return "Carry · pause"
+		"tow": return "Tow · pause"
+		"survey": return "Fieldwork · survey"
+		"lift": return "Lift · pause"
+	return "Unknown action"
+
+
+static func route_action_hint(action: String) -> String:
+	match action:
+		"mark": return "Enter from outside to mark the checkpoint."
+		"pause": return "Enter from outside to pause."
+		"pilot": return "Enter from outside to switch control to the target."
+		"release": return "Enter from outside to release the pilot."
+		"together": return "Arrive with both centres inside to pause. No contact is required."
+		"board": return "Board and hold steady with both centres inside. Latch tracks with H. Control passes to the carrier."
+		"carry": return "Carry the load at least 8 cells left or right. Both centres must be inside to pause."
+		"tow": return "Attach with T. Tow at least 6 cells left or right. Both centres must be inside under tension to pause."
+		"survey": return "Meet a Fieldwork target during this step. A trial copy earns no credit."
+		"lift": return "Hook the barrel with M and lift with K. Play pauses with the barrel inside, 5 cells or more above pickup."
+	return ""
+
+
+static func route_actor_allowed(action: String, model: String) -> bool:
+	match action:
+		"tow": return StringName(model) in BoatProfile.IDS
+		"lift": return ActorCatalog.Tracked.has_model(model) and \
+			ActorCatalog.Tracked.definition(model).get("tracked_equipment",{}).get("kind","") == "crane"
+	return action in ROUTE_ACTIONS and ActorCatalog.supports(model,"human")
+
+
+static func route_target_allowed(action: String, model: String) -> bool:
+	match action:
+		"pilot","together","board": return ActorCatalog.supports(model,"human")
+		"carry","tow": return ActorCatalog.has_model(model)
+		# The shared grapple registers single, authored reference barrels.
+		"lift": return model == BARREL
+	return false
+
+
+static func _has_route_driver(action: String, actors: Array, target: int) -> bool:
+	for actor: Dictionary in actors:
+		if actor.id != target and route_actor_allowed(action,actor.model): return true
+	return false
+
+
+# Called after validating the entire roster. References are stable instance
+# IDs, never a roster offset, model, or transient physics body number.
+static func route_power_allowed(action: String, model: String) -> bool:
+	return action in ["mark","pause","pilot","carry"] and preload("res://scripts/workbench_powered_order.gd").supports(model)
+
+
+static func _route_error(events: Variant, actors: Array, size: Vector2i, surveys: Array = []) -> String:
+	if not events is Array or events.is_empty() or events.size() > MAX_ROUTE_EVENTS:
+		return "Route events require 1–16 ordered steps. Remove the field to clear the route."
+	var models := {}
+	for actor: Dictionary in actors:
+		models[int(actor.id)] = actor.model
+	for index: int in events.size():
+		var row: Variant = events[index]
+		var prefix := "Route step %d · " % (index+1)
+		if not row is Dictionary: return prefix+"Expected a checkpoint."
+		var expected := ROUTE_KEYS.duplicate()
+		for optional: String in ["powered","brief","reply","survey"]:
+			if row.has(optional): expected.append(optional)
+		if not _keys(row,expected): return prefix+"Missing or unknown fields."
+		for key: String in ["brief","reply"]:
+			if row.has(key) and (not row[key] is String or row[key].is_empty() or row[key].length()>100 \
+					or _invalid_route_text.search(row[key])!=null):
+				return prefix+"Use 1–100 printable characters for the radio message."
+		if not valid_route_label(row.label):
+			return prefix+"Use 1–40 printable characters without padding or line breaks."
+		if not valid_finish_region(row.region,size):
+			return prefix+"Choose a non-empty rectangle of whole cells inside the canvas."
+		if not row.action is String or row.action not in ROUTE_ACTIONS:
+			return prefix+"Unknown action."
+		if not _integer(row.actor,0,2147483646) or (row.actor != 0 and not route_actor_allowed(row.action,models.get(int(row.actor),""))):
+			if row.action == "tow": return prefix+"Choose a boat as the towing actor."
+			if row.action == "lift": return prefix+"Choose a tracked crane as the lifting actor."
+			return prefix+"Choose the current pilot or an existing pilotable actor."
+		if not _integer(row.target,0,2147483646): return prefix+"Invalid target ID."
+		if row.has("powered") and (not row.powered is bool or not row.powered or row.actor==0 \
+				or not route_power_allowed(row.action,models.get(int(row.actor),""))):
+			return prefix+"Powered requires a named driver with propulsion on a Mark, Pause, Pilot or Carry step."
+		if row.action=="survey":
+			if row.actor!=0 or row.target!=0 or not row.get("survey") is String:
+				return prefix+"Link one named Fieldwork target without assigning a driver."
+			if actors.is_empty(): return prefix+"A timed course needs an actor. Use Fieldwork alone on an empty map."
+			var matched := 0
+			for target: Dictionary in surveys:
+				if target.label!=row.survey: continue
+				if PackedInt32Array(target.region)!=PackedInt32Array(row.region):
+					return prefix+"Survey region changed. Unlink the step before editing that target."
+				matched += 1
+			if matched!=1: return prefix+"Keep one survey named “%s”. Unlink this step before renaming or removing it." % row.survey.left(48)
+		elif row.has("survey"): return prefix+"Only a Fieldwork step can name a survey."
+		if route_uses_target(row.action):
+			if row.action != "pilot" and row.actor == row.target: return prefix+"Choose two different actors."
+			if not route_target_allowed(row.action,models.get(int(row.target),"")):
+				if row.action == "lift": return prefix+"Choose a reference barrel for the grapple."
+				if row.action in ["carry","tow"]: return prefix+"Choose an existing cargo actor."
+				return prefix+"Choose an existing pilotable target."
+			if row.actor == 0 and row.action in ["board","carry","tow","lift"] \
+					and not _has_route_driver(row.action,actors,int(row.target)):
+				return prefix+"No other actor can pilot this step. "+route_action_hint(row.action)
+		elif row.target != 0: return prefix+"This action has no target."
+	return ""
+
 static func validate(value: Variant, check_starting_paint: bool = true) -> String:
-	if not value is Dictionary or not _keys(value,ROOT_KEYS + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) \
+	if not value is Dictionary or not _keys(value,ROOT_KEYS + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) + ([LOOKS_KEY] if value.has(LOOKS_KEY) else []) \
+			+ ([FINISH_REGION] if value.has(FINISH_REGION) else []) \
+			+ ([ROUTE_EVENTS] if value.has(ROUTE_EVENTS) else []) \
+			+ ([SURVEYS] if value.has(SURVEYS) else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
 			+ ([Pixelboats.KEY] if value.has(Pixelboats.KEY) else []) \
 			+ (["ambient_authoring"] if value.has("ambient_authoring") else []) + (["pixelflyers_environment"] if value.has("pixelflyers_environment") else []) \
@@ -618,6 +817,15 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 		return "The authored canvas exceeds the 8,388,608-cell construction budget."
 	var size := extent_of(value)
 	if not CanvasLimits.valid(size): return CanvasLimits.error(size)
+	if value.has(FINISH_REGION) and not valid_finish_region(value[FINISH_REGION],size):
+		return "Finish region must be a non-empty rectangle of whole cells inside the canvas."
+	if value.has(SURVEYS):
+		var surveys: Variant = value[SURVEYS]
+		if not surveys is Array or surveys.is_empty() or surveys.size() > MAX_SURVEYS:
+			return "Add 1–16 surveys or remove the field to clear them."
+		for index: int in surveys.size():
+			var problem := survey_error(surveys[index],size)
+			if not problem.is_empty(): return "Survey %d · " % (index+1) + problem
 	if value.has("pixelflyers_weather"):
 		var weather_error := preload("res://scripts/pixelflyers/atmosphere_runtime.gd").validate_snapshot(value.pixelflyers_weather)
 		if not weather_error.is_empty(): return "Invalid shared weather: "+weather_error
@@ -642,6 +850,9 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 		if not error.is_empty(): return error
 		if ids.has(int(a.id)) or a.id >= value.next_id: return "Duplicate or retired instance ID."
 		ids[int(a.id)] = true
+	if value.has(ROUTE_EVENTS):
+		var route_error := _route_error(value[ROUTE_EVENTS],value.actors,size,value.get(SURVEYS,[]))
+		if not route_error.is_empty(): return route_error
 	var capacity_error := ActorCatalog.capacity_error(value.actors,capacity)
 	if not capacity_error.is_empty(): return capacity_error
 	if not _integer(value.selected,0,2147483646) or (value.selected != 0 and not ids.has(int(value.selected))):
@@ -663,6 +874,8 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	if value.has(Pixelboats.KEY):
 		var boating_error := Pixelboats.validate(value[Pixelboats.KEY])
 		if not boating_error.is_empty(): return boating_error
+	if value.has(LOOKS_KEY) and not _integer(value[LOOKS_KEY],1,CyberMaterialFinish.VERSION):
+		return "This start uses a newer material look catalogue."
 	if value.has(EQUIPMENT_KEY):
 		var equipment_error := Equipment.validate(value[EQUIPMENT_KEY],size)
 		if not equipment_error.is_empty(): return "Liquid equipment: " + equipment_error
@@ -799,10 +1012,10 @@ static func compile_rectangles(setup: Dictionary) -> Dictionary:
 		if stamp.size() == 5:
 			for row_y: int in range(int(stamp[1]),int(stamp[1])+int(stamp[3])):
 				if not rows.has(row_y):
-					var blank := PackedByteArray()
+					var blank := PackedInt32Array()
 					blank.resize(size.x)
 					rows[row_y] = blank
-				var box_row: PackedByteArray = rows[row_y]
+				var box_row: PackedInt32Array = rows[row_y]
 				for column: int in range(int(stamp[0]),int(stamp[0])+int(stamp[2])): box_row[column] = int(stamp[4])
 			continue
 		var x := int(stamp[0])
@@ -812,10 +1025,10 @@ static func compile_rectangles(setup: Dictionary) -> Dictionary:
 			var half := floori(sqrt(radius*radius-dy*dy))
 			var row_y := y+dy
 			if not rows.has(row_y):
-				var empty := PackedByteArray()
+				var empty := PackedInt32Array()
 				empty.resize(size.x)
 				rows[row_y] = empty
-			var row: PackedByteArray = rows[row_y]
+			var row: PackedInt32Array = rows[row_y]
 			for column: int in range(maxi(0,x-half),mini(size.x,x+half+1)):
 				row[column] = int(stamp[3])
 	# A run identical (start, width, material) to one ending on the previous
@@ -826,7 +1039,7 @@ static func compile_rectangles(setup: Dictionary) -> Dictionary:
 	var row_keys := rows.keys()
 	row_keys.sort()
 	for y: int in row_keys:
-		var row: PackedByteArray = rows[y]
+		var row: PackedInt32Array = rows[y]
 		var x := 0
 		while x < size.x:
 			var start := x
@@ -891,6 +1104,16 @@ static func canonical_actor_numbers(actor: Dictionary) -> void:
 			actor.control.ambient = ActorCatalog.AmbientProfile.canonicalize(actor.control.ambient)
 
 
+static func canonical_route_numbers(setup: Dictionary) -> void:
+	# Call only after validation. JSON decodes whole numbers as floats.
+	if setup.has(FINISH_REGION):
+		setup[FINISH_REGION] = Array(PackedInt32Array(setup[FINISH_REGION]))
+	for event: Dictionary in setup.get(ROUTE_EVENTS,[]):
+		event.actor = int(event.actor)
+		event.target = int(event.target)
+		event.region = Array(PackedInt32Array(event.region))
+
+
 static func read_named(label: String) -> Dictionary:
 	var path := _path(label)
 	if path.is_empty():
@@ -911,13 +1134,20 @@ static func read_path(path: String) -> Dictionary:
 		return {"error":"Invalid setup JSON at line %d." % parser.get_error_line()}
 	var reason := validate(parser.data)
 	if not reason.is_empty(): return {"error":reason}
-	# JSON numbers decode as floats. Canonicalize integer fields only after
-	# strict validation, before any identity or palette lookup by the host.
-	var setup_data: Dictionary = parser.data
+	return {"setup":canonical_start(parser.data)}
+
+
+# All save envelopes carry Setup-v2. Restore authored integer identities
+# in place only after strict validation of the decoded JSON.
+static func canonical_start(setup_data: Dictionary) -> Dictionary:
 	for key: String in ["version","next_id","selected","rule_radius","material","brush"]:
 		setup_data[key] = int(setup_data[key])
 	for key: String in ["extent","source","liquid_policy"]:
 		setup_data[key] = Array(PackedInt32Array(setup_data[key]))
+	canonical_route_numbers(setup_data)
+	for row: Dictionary in setup_data.get(SURVEYS,[]):
+		for key: String in ["material","change","ink"]: row[key] = int(row[key])
+		for key: String in ["region","gate"]: row[key] = Array(PackedInt32Array(row[key]))
 	for i: int in setup_data.edits.size():
 		setup_data.edits[i] = Array(PackedInt32Array(setup_data.edits[i]))
 	for a: Dictionary in setup_data.actors:
@@ -927,4 +1157,4 @@ static func read_path(path: String) -> Dictionary:
 	if setup_data.has("ambient_authoring"):
 		setup_data["ambient_authoring"] = AmbientAuthoring.canonicalize(setup_data.ambient_authoring)
 	if setup_data.has(Pixelboats.KEY): setup_data[Pixelboats.KEY] = Pixelboats.canonicalize(setup_data[Pixelboats.KEY])
-	return {"setup":setup_data}
+	return setup_data

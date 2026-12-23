@@ -267,6 +267,22 @@ class LinuxCoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "error or skipped"):
             self.verify()
 
+    def test_counted_skipped_cells_pass_but_a_skipped_check_does_not(self):
+        path = self.reports[0]
+        report = json.loads(path.read_text())
+        log = path.parent / report["results"][1]["log"]
+        for text, accepted in (('TILE { "written": 8180, "skipped": 12 }\n', True), ("display check skipped\n", False),
+                               ('{"rendered": "skipped: headless"}\n', False), ('{"tests": 9, "skipped": 3}\n', False),
+                               ("first line\n  SKIP no display\n", False)):
+            log.write_text(text)
+            self.change(lambda report: report["results"][1].update(log_sha256=subject.digest(log)))
+            with self.subTest(text=text):
+                if accepted:
+                    self.assertEqual(self.verify()["case_count"], 2)
+                else:
+                    with self.assertRaisesRegex(ValueError, "error or skipped"):
+                        self.verify()
+
     def test_original_render_cannot_be_replaced_with_headless(self):
         self.change(lambda report: report["results"][1].update(command=["Godot", "--headless"]), index=1)
         with self.assertRaisesRegex(ValueError, "command differs"):

@@ -2307,6 +2307,13 @@ std::uint64_t World::physical_state_hash_impl(Sink hash, std::optional<LiquidSta
             hash_integer(hash, region->max_y);
         }
     }
+    if (has_simulation_regions() || has_simulation_regions(true)) {
+        hash_integer(hash, std::uint32_t{0x49554e31U}); // IUN1, canonical coverage
+        for (const auto* mask : {&interest_masks_->selected, &interest_masks_->applied}) {
+            hash_integer(hash, static_cast<std::uint32_t>(mask->count));
+            if (mask->count) for (const auto word : mask->words) hash_integer(hash, word);
+        }
+    }
     hash_integer(hash, config_.chunk_size);
     hash_integer(hash, static_cast<std::uint8_t>(config_.backend));
     hash_integer(hash, config_.sleep_after_quiet_ticks);
@@ -2673,6 +2680,8 @@ void refuse_state(const char* detail) {
 }  // namespace
 
 std::vector<std::uint8_t> World::save_physical_state() const {
+    if (has_simulation_regions() || has_simulation_regions(true))
+        throw std::logic_error("CYPS stores only rectangular coverage; select Whole and advance a tick before saving");
     if (config_.wave_flow.enabled && config_.wave_flow.hybrid.enabled != 0)
         throw std::logic_error("Wave Hybrid has no registered physical-state continuation");
     if (has_material_primitives())

@@ -46,9 +46,9 @@ static func from_state(keys: Dictionary, base: Dictionary = {}) -> Dictionary:
 	result.boat = boat
 	return result
 
-static func sample(base: Dictionary = {}) -> Dictionary:
+static func sample(base: Dictionary = {}, key_reader: Callable = Callable()) -> Dictionary:
 	var keys: Dictionary = {}
-	for key: int in KEYS: keys[key] = Input.is_physical_key_pressed(key) or Input.is_key_pressed(key)
+	for key: int in KEYS: keys[key] = bool(key_reader.call(key)) if key_reader.is_valid() else (Input.is_physical_key_pressed(key) or Input.is_key_pressed(key))
 	# Authoring shortcuts retain priority even while a vessel is piloted.
 	if bool(keys.get(KEY_CTRL,false)) and (Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_Z)
 			or Input.is_key_pressed(KEY_Y) or Input.is_key_pressed(KEY_O)):

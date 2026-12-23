@@ -6,7 +6,6 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
-import re
 import subprocess
 
 import execution_policy
@@ -82,7 +81,7 @@ def verify(root: Path, *, cases: list, source: str, tree: str, runtime: dict,
             require(digest(log) == row.get("log_sha256"), "Original Linux log changed")
             text = log.read_text(encoding="utf-8", errors="replace")
             require(not runner.case_diagnostic_error(case.name, text, row["returncode"])
-                    and not re.search(r"\bskipped\b|^\s*SKIP\b", text, re.I | re.M),
+                    and not runner.skip_notice(text),
                     "Original Linux log contains an error or skipped check")
             require(isinstance(row.get("command"), list)
                     and row["command"][1:] == verify_godot_shard_command.shard_case_command(
@@ -132,7 +131,7 @@ def main() -> int:
         require(bool(args.custody) == bool(args.execution_plan), "Custody and execution plan must be supplied together")
         custody = godot_attempt_custody.verify_plan(args.custody, args.execution_plan, platform="linux",
             source=args.source_sha, run_id=args.run_id, attempt=args.attempt, shard_count=args.shard_count) if args.custody else None
-        result = verify(args.root, cases=runner.discover_cases(), source=args.source_sha, tree=git("rev-parse", "HEAD^{tree}"),
+        result = verify(args.root, cases=runner.applicable_cases(runner.discover_cases(), "linux"), source=args.source_sha, tree=git("rev-parse", "HEAD^{tree}"),
             runtime=runtime, run_id=args.run_id, attempt=args.attempt, shard_count=args.shard_count, godot_version=args.godot_version,
             tested_inputs=runner.tested_inputs(execution_policy.ROOT),
             readback_output=args.output.parent / "linux-play-readback", custody=custody)

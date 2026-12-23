@@ -56,7 +56,7 @@ static func entry(rig_id: StringName) -> Dictionary:
 			"preparation": "none", "strategy": "none", "power": 0.0,
 			"reason": "4LY training topology is one chassis with no equipment body or mount.",
 			"category": "none", "none_reason": "Equipment changes the frozen physical plant.", "transport_seconds": 0.0}
-	if rig_id in [&"stuntbuggy", &"trialsbike", &"acrobat", &"arcadelander", &"jetbarrel"]:
+	if rig_id in [&"stuntbuggy", &"trialsbike", &"acrobat", &"arcadelander", &"jetbarrel", &"gyrocube"]:
 		return {"version": VERSION, "usable_index": -1, "usable_id": "none",
 			"strategy": "human", "power": 0.8,
 			"reason": "Player movement preset; its compact equipment mount starts empty.",
@@ -75,6 +75,6 @@ static func all() -> Dictionary:
 	var result: Dictionary = {}
 	for rig_id: StringName in LOADOUTS:
 		result[rig_id] = entry(rig_id)
-	for rig_id: StringName in [&"stuntbuggy", &"trialsbike", &"acrobat", &"arcadelander", &"jetbarrel"]:
+	for rig_id: StringName in [&"stuntbuggy", &"trialsbike", &"acrobat", &"arcadelander", &"jetbarrel", &"gyrocube"]:
 		result[rig_id] = entry(rig_id)
 	return result

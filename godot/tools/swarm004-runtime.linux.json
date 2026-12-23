@@ -1,15 +1,15 @@
 {
   "artifact": "godot/tools/gentek_reciprocal",
-  "build_commit": "108592f32add50cfbc125168e8f1a1089f93b9be",
+  "build_commit": "9ffc170608460e23884e8d2c8da66a946ff1c7e1",
   "build_context": {
-    "branch": "integration/cumulative-production-admission-recovery-002",
+    "branch": "claude/full-material-authoring-renderer",
     "host_os": "Linux",
     "job": "linux",
     "machine": "x86_64",
     "repository": "techrote/cybersand",
     "run_attempt": 1,
-    "run_id": 47361202591,
-    "source_commit": "108592f32add50cfbc125168e8f1a1089f93b9be",
+    "run_id": 51351184438,
+    "source_commit": "9ffc170608460e23884e8d2c8da66a946ff1c7e1",
     "workflow": ".github/workflows/cumulative-recovery-reciprocal.yml"
   },
   "bytes": 1562360,
@@ -65,11 +65,11 @@
     "native/experiments/gentek_swarm/tests.cpp": "ad5dea12e3941eab55816d611ab4ca140aba8c18c2d105e3bde64ab98bb69b96",
     "native/include/cybersand/generation_numeric.hpp": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a",
     "native/include/cybersand/generation_spatial.hpp": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2",
-    "native/include/cybersand/material.hpp": "573ddc76efc087bdc589126870b8bc5e251b3dbe59690b9cb75460877ab77dfc",
+    "native/include/cybersand/material.hpp": "9898e4082df0194ac9ba9552b42f9b40bca041273c334eeac60272240ba9e322",
     "native/src/generation_spatial.cpp": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
   },
-  "native_definition_sha256": "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
-  "native_execution_sha256": "b218c2ec57d924f8857553fdbf56eb0c9ea330aab80906e35e93ceebc5847690",
+  "native_definition_sha256": "0d1dd6ee6ff637fd348a8a16090d7ff847ce0d6a62d169d003084fe3c7db1189",
+  "native_execution_sha256": "b49b64f84970dfc54edd594f6de2f299db90459bfe127020fe9f86ddad371f1b",
   "owner_visual_acceptance": "pending",
   "platform": "linux",
   "programme": "GENTEK-SWARM-004-005-MAINLINE",
@@ -78,8 +78,8 @@
   "qualification_scope": "Existing CLI and eight native suites on the actual target OS; one bounded deterministic fixture repeated exactly. Separate graphical and research admission unchanged.",
   "reciprocal_research_acceptance": false,
   "schema": 1,
-  "sha256": "4fb6cc14cbb06deb699b2cfabc9b32ee4b4c4cac169aadd8f684c7b50cac308d",
-  "source": "108592f32add50cfbc125168e8f1a1089f93b9be",
-  "source_commit": "108592f32add50cfbc125168e8f1a1089f93b9be",
-  "source_tree": "3b2c9e1fcd0c6841adad4d7572fe7bb1d18ed4ef"
+  "sha256": "42e11305fc5a1adf86aba0fe94294e62f4f858dcf8b1c7cd2e00f13353b3152a",
+  "source": "9ffc170608460e23884e8d2c8da66a946ff1c7e1",
+  "source_commit": "9ffc170608460e23884e8d2c8da66a946ff1c7e1",
+  "source_tree": "9cfd240eec72a233103f3907c27bcbbe9c230b1f"
 }

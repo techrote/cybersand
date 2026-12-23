@@ -2,6 +2,7 @@
 // strip-parallel Water law. Build targets: make wave-flow-test /
 // wave-flow-sanitize / wave-flow-thread-sanitize.
 #include "cybersand/world.hpp"
+#include "cybersand/marine_water.hpp"
 #include "cybersand/c_api.h"
 #include "cybersand/prepared_world.hpp"
 
@@ -471,21 +472,56 @@ void other_materials_still_interact() {
     check_well_formed(world, n, n, "sand");
 }
 
-void documented_water_owned_chemistry_is_disabled() {
-    // BareIron's contact rule is owned by the Water per-cell kernel. Wave's
-    // experimental limitation is explicit: it must not intermittently run that
-    // kernel (and therefore depend on activity scheduling or worker count).
+void water_reactive_solids_start_their_own_chemistry() {
+    // Wave never runs the per-cell Water kernel, so a solid offers its authored Water
+    // rule itself from the ordinary scheduler. The tick must not depend on worker
+    // count, the Water keeps the mass it holds, and dry solids stay inert.
+    int rusted_at[2] = {0, 0};
     for (const auto workers : {1U, 4U}) {
         World world(config(workers));
         rect(world, 0, 0, 8, 8, Material::Wall);
         world.set(3, 4, Material::Water);
         world.set(4, 4, Material::BareIron);
-        for (int t = 0; t < 300; ++t) (void)world.tick();
-        require(world.stored_material(4, 4) == Material::BareIron,
-                "Wave unexpectedly executed unsupported Water-owned corrosion");
-        require(world.water_quantity({0, 0, 8, 8}) == 255U,
-                "disabled Water-owned chemistry consumed Water");
+        rect(world, 16, 0, 8, 8, Material::Wall);
+        world.set(20, 4, Material::BareIron);
+        const auto mass = world.stored_state_a(3, 4);
+        int t = 0;
+        while (t < 6000 && world.stored_material(4, 4) == Material::BareIron) { (void)world.tick(); ++t; }
+        require(world.stored_material(4, 4) == Material::RustedSteel, "Wave Water did not rust BareIron");
+        require(world.stored_material(3, 4) == Material::Water && world.stored_state_a(3, 4) == mass,
+                "corrosion changed the Water it touched");
+        require(world.stored_material(20, 4) == Material::BareIron, "dry BareIron corroded");
+        rusted_at[workers == 1U ? 0 : 1] = t;
     }
+    require(rusted_at[0] == rusted_at[1], "corrosion depends on worker count");
+    // Every authored Water rule on an inert solid must leave a ledger that closes:
+    // Workbench audits it and stops the World otherwise.
+    for (const auto solid : {Material::ChalkBlock, Material::AdobeBrick, Material::RawClay, Material::RockSaltBlock,
+                             Material::GypsumBoard, Material::QuicklimeBlock, Material::RammedEarth, Material::SugarGlass,
+                             Material::ToxicSludge}) {
+        World world(config(1U));
+        rect(world, 0, 0, 16, 16, Material::Wall);
+        rect(world, 2, 8, 12, 6, solid);
+        rect(world, 2, 2, 12, 6, Material::Water);
+        for (int t = 0; t < 900; ++t) (void)world.tick();
+        require(world.stored_material(2, 8) != solid || world.stored_material(7, 8) != solid, "Water left the solid unchanged");
+        (void)world.quantity_ledger();     // throws unless it closes
+    }
+    // Only Water is offered from the solid side. Brine still acts once, from its own
+    // side: the same pair must take the same tick with Wave on or off.
+    int brine_at[2] = {0, 0};
+    for (const bool wave : {true, false}) {
+        auto options = config(1U);
+        if (!wave) options.wave_flow.enabled = false;
+        World world(options);
+        rect(world, 0, 0, 8, 8, Material::Wall);
+        world.set(3, 4, Material::Brine);
+        world.set(4, 4, Material::BareIron);
+        int t = 0;
+        while (t < 6000 && world.stored_material(4, 4) == Material::BareIron) { (void)world.tick(); ++t; }
+        brine_at[wave ? 0 : 1] = t;
+    }
+    require(brine_at[0] == brine_at[1] && brine_at[0] < 6000, "a solid double-processed a partner that acts itself");
 }
 
 // Spreading changes how many cells hold Water; the native quantity ledger must
@@ -575,6 +611,106 @@ void erasing_support_reactivates_a_dormant_film() {
             "removing support across a chunk seam did not wake the film");
     require(world.water_quantity({0, 0, width, height}) == 1U,
             "reactivated film changed quantity");
+}
+
+void interest_region_union_identity_and_reentry() {
+    constexpr RectI64 camera{0, 0, 64, 256}, basin{320, 0, 64, 256}, gap{128, 0, 64, 256};
+    const std::array islands{camera, basin};
+    const std::array repeated{basin, camera, basin, RectI64{0, 64, 64, 64}};
+    for (const auto workers : {1U, 4U}) {
+        World world(config(workers));
+        box(world, 384, 256);
+        for (const auto x : {32, 150, 350}) {
+            world.set(x, 40, Material::Water);
+            world.set(x + 10, 40, Material::Sand);
+        }
+        const auto quantity = world.water_quantity({0, 0, 384, 256});
+        world.set_simulation_region(camera);
+        const auto single = world.state_hash();
+        world.set_simulation_regions(std::array{camera, camera});
+        require(!world.has_simulation_regions() && world.state_hash() == single,
+                "duplicated rectangle lost the ordinary identity");
+        world.set_simulation_regions(islands);
+        require(world.has_simulation_regions() && world.simulation_region_core_count() == 8 &&
+                    world.simulation_region_core_count(true) == 0 && !world.simulation_includes_cell(150, 40) &&
+                    world.simulation_includes_cell(150, 40, true), "requested/applied coverage conflated");
+        require(!marine_water::observe(world, 150, 40, 1. / 60.).known &&
+                    marine_water::observe(world, 350, 40, 1. / 60.).wet > 0.,
+                "marine observer treated a paused Water sample as live");
+        const auto disjoint = world.state_hash(), physical = world.physical_state_hash();
+        world.set_simulation_region(RectI64{0, 0, 384, 256});
+        require(world.state_hash() != disjoint && world.physical_state_hash() != physical,
+                "disjoint interest aliased its envelope");
+        world.set_simulation_regions(repeated);
+        require(world.state_hash() == disjoint && world.physical_state_hash() == physical,
+                "overlap or ordering changed the canonical union");
+        const auto reject = [&](std::span<const RectI64> invalid) {
+            bool refused = false;
+            try { world.set_simulation_regions(invalid); } catch (const std::invalid_argument&) { refused = true; }
+            require(refused && world.state_hash() == disjoint, "invalid request changed interest");
+        };
+        reject({});
+        reject(std::array{camera, RectI64{65, 64, 64, 64}});
+        reject(std::array{camera, RectI64{8192, 0, 64, 64}});
+        reject(std::array<RectI64, World::kMaxSimulationRegions + 1>{});
+        for (int t = 0; t < 18; ++t) {
+            world.set_simulation_regions(islands);
+            (void)world.tick();
+            require(world.has_simulation_regions(true) && !world.simulation_includes_cell(150, 40, true) &&
+                        world.simulation_region_core_count(true) == 8 &&
+                        world.stored_material(160, 40) == Material::Sand &&
+                        world.stored_material(150, 40) == Material::Water,
+                    "the camera/basin gap ran ordinary or Wave sources");
+        }
+        for (const auto x : {32, 350})
+            require(world.stored_material(x, 40) == Material::Empty &&
+                        world.stored_material(x + 10, 40) == Material::Empty, "selected island failed to advance");
+        world.set_simulation_regions(std::array{camera, basin, gap});
+        require(world.simulation_includes_cell(150, 40) && !world.simulation_includes_cell(150, 40, true),
+                "equal-envelope change lost previous coverage");
+        (void)world.tick();
+        require(world.stored_material(160, 41) == Material::Sand && world.stored_material(150, 41) == Material::Water &&
+                    world.simulation_region_core_count(true) == 12,
+                "re-entry failed to advance exactly once");
+        world.set_simulation_region(std::nullopt);
+        bool refused = false;
+        try { (void)world.save_physical_state(); } catch (const std::logic_error&) { refused = true; }
+        require(refused && world.has_simulation_regions(true), "CYPS silently flattened pending applied coverage");
+        (void)world.tick();
+        require(!world.has_simulation_regions(true) && world.simulation_includes_cell(-1, -1, true) &&
+                    world.water_quantity({0, 0, 384, 256}) == quantity, "Whole left stale exclusions or changed mass");
+    }
+}
+
+void interest_region_mixed_rows_freeze_flux() {
+    for (const int seam : {63, 127}) {
+        World world(config(4));
+        box(world, 256, 256);
+        require(world.set_cell_state(seam, 20, Material::Water, 192, 0), "interest source refused");
+        require(world.set_cell_state(seam + 1, 20, Material::Water, 64, 0), "interest receiver refused");
+        world.set(seam + 12, 144, Material::Water);
+        (void)world.tick();
+        const auto flux = world.wave_flow_flux(seam, 21);
+        const auto receiver = world.stored_state_a(seam + 1, 21);
+        const auto quantity = world.water_quantity({0, 0, 256, 256});
+        require(flux != 0 && receiver != 0U, "interest fixture generated no seam flux");
+        // Top row holds the receiver. The same x resumes in lower bands,
+        // including across the boundary into the next chunk down.
+        world.set_simulation_regions(std::array{RectI64{0, 0, seam + 1, 256},
+            RectI64{seam + 1, 64, 64, 192}, RectI64{192, 0, 64, 256}});
+        const auto paused = world.impart_wave_flow({seam, 21, 1, 1}, 4096);
+        require(paused.paused_faces == 1 && !paused.changed_faces, "driver entered a paused face");
+        for (int t = 0; t < 70; ++t) {
+            (void)world.tick();
+            require(world.wave_flow_flux(seam, 21) == flux && world.stored_state_a(seam + 1, 21) == receiver &&
+                        world.water_quantity({0, 0, 256, 256}) == quantity, "island seam leaked Water or erased flux");
+        }
+        require(world.stored_state_a(seam, 21) == 0 && world.stored_state_a(seam + 12, 145) == 0,
+                "live source or lower band stayed frozen");
+        world.set_simulation_region(RectI64{0, 0, 256, 256});
+        (void)world.tick();
+        require(world.stored_state_a(seam + 1, 21) == 0, "equal envelope did not reopen a paused seam");
+    }
 }
 
 void region_pause_freezes_cells_and_reentry_resumes() {
@@ -1464,11 +1600,13 @@ int main(int argc, char** argv) {
         {"sealed passage equalises", sealed_passage_equalises},
         {"bodies block water and receive contacts", bodies_block_water_and_receive_contacts},
         {"other materials still interact", other_materials_still_interact},
-        {"documented Water-owned chemistry is disabled", documented_water_owned_chemistry_is_disabled},
+        {"water-reactive solids start their own chemistry", water_reactive_solids_start_their_own_chemistry},
         {"ledger population follows spreading", ledger_population_follows_spreading},
         {"chunk capacity is an explicit outcome", chunk_capacity_is_an_explicit_outcome},
         {"tiny drops cross sleep and chunk boundaries", tiny_drops_cross_sleep_and_chunk_boundaries},
         {"erasing support reactivates a dormant film", erasing_support_reactivates_a_dormant_film},
+        {"interest region union identity and reentry", interest_region_union_identity_and_reentry},
+        {"interest region mixed rows freeze flux", interest_region_mixed_rows_freeze_flux},
         {"region pause freezes cells and reentry resumes", region_pause_freezes_cells_and_reentry_resumes},
         {"fixed-seed edits masks and seams conserve", fixed_seed_edits_masks_and_seams_conserve},
         {"physical identity names Wave and substeps", physical_identity_names_wave_and_substeps},
