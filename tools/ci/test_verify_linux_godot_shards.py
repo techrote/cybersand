@@ -272,6 +272,7 @@ class LinuxCoverageTests(unittest.TestCase):
         report = json.loads(path.read_text())
         log = path.parent / report["results"][1]["log"]
         for text, accepted in (('TILE { "written": 8180, "skipped": 12 }\n', True), ("display check skipped\n", False),
+                               ('{"rendered": "skipped: headless"}\n', False), ('{"tests": 9, "skipped": 3}\n', False),
                                ("first line\n  SKIP no display\n", False)):
             log.write_text(text)
             self.change(lambda report: report["results"][1].update(log_sha256=subject.digest(log)))

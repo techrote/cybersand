@@ -205,7 +205,7 @@ def validate_terminal(report, directory):
                     "A probe log is missing or corrupt")
             text = path.read_text(encoding="utf-8", errors="replace")
             require(not runner.case_diagnostic_error(row["name"], text, row["returncode"])
-                    and not runner.SKIP_NOTICE.search(text),
+                    and not runner.skip_notice(text),
                     "Original raw log reports an error or skip")
         rows.extend(row for row in results if row.get("role") == "case")
         imported = runner.Case("import", ("--editor", "--quit"),

@@ -410,9 +410,15 @@ def platform_cases(cases: list[Case], platform: str) -> list[Case]:
             for case in cases]
 
 
-# A skip notice in prose. A receipt that counts skipped cells ("skipped": 12) is a result, not a skipped test.
-# The coverage verifiers reread the original logs with this same rule, so a shard and its verifier cannot disagree.
-SKIP_NOTICE = re.compile(r'(?<!")\bskipped\b|"skipped"(?!\s*:\s*\d)|^\s*SKIP\b', re.IGNORECASE | re.MULTILINE)
+# Any mention of a skip fails a case, quoted or not. The one exception is the map-writer receipt, which counts
+# cells it left alone right after the cells it wrote. A bare "skipped": 3 is still a skipped check.
+SKIP_WORD = re.compile(r"\bskipped\b|^\s*SKIP\b", re.IGNORECASE | re.MULTILINE)
+CELL_RECEIPT = re.compile(r'"written":\s*\d+,\s*"skipped":\s*\d+')
+
+
+def skip_notice(text: str) -> bool:
+    """Shared with the coverage verifiers, so a shard and its verifier cannot disagree about a log."""
+    return SKIP_WORD.search(CELL_RECEIPT.sub("", text)) is not None
 
 
 def applicable_cases(cases: list[Case], platform: str) -> list[Case]:
@@ -1376,7 +1382,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     diagnostic_error = case_diagnostic_error(case.name, output, returncode)
     skip_messages = [
         line for line in output.splitlines()
-        if SKIP_NOTICE.search(line)
+        if skip_notice(line)
     ]
     cleanup_failed = (profile_cleanup["status"] != "removed"
                       or (process_retirement is not None and (not process_retirement["retired"]

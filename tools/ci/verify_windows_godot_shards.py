@@ -323,7 +323,7 @@ def verify(root: Path, source_sha: str, run_id: str, attempt: str,
             require(row.get("log_sha256") == expected_digest, f"original Windows row log seal mismatch: {log_path}")
             log_text = log_path.read_text(encoding="utf-8", errors="replace")
             require(not runner.case_diagnostic_error(row["name"], log_text, row.get("returncode"))
-                    and not runner.SKIP_NOTICE.search(log_text),
+                    and not runner.skip_notice(log_text),
                     f"original Windows log contains an error or skipped check: {log_path}")
         import verify_retained_play_readback
         for row, planned in zip(tests, expected["plans"][index]):

@@ -16,7 +16,7 @@ def go(name):
     if 'faults' not in d: return name, False, [str(d), str(e)]
     black, white = load('plate-black'), load('plate-white'); clean = (load('plate-black-bare').max(2) < 2) & (load('plate-white-bare').min(2) > 253)
     blown = np.zeros_like(clean)
-    through = (white-black).mean(2)/255; solid = clean & (through < .004); part = clean & (through >= .004) & (through < .996); rest = clean & (through >= .996); say = [f"{name}: {d['model']} at {[round(v, 1) for v in d['at']]} tick {d['tick']} on {d['driver']}; pose held {d['held']}; water composition {d['water']}; solid {solid.sum()}, part-covered {part.sum()}, World {rest.sum()} pixels"]; ok = d['held'] and solid.sum()+part.sum() > 500 and d['water'] == (name == 'wet')
+    through = (white-black).mean(2)/255; solid = clean & (through < .004); part = clean & (through >= .004) & (through < .996); rest = clean & (through >= .996); say = [f"{name}: {d['model']} at {[round(v, 1) for v in d['at']]} tick {d['tick']} on {d['driver']}; pose held {d['held']}; water composition {d['water']}; solid {solid.sum()}, part-covered {part.sum()}, World {rest.sum()} pixels"]; ok = (arm == 'compatibility' or d['driver'] == 'vulkan') and d['held'] and solid.sum()+part.sum() > 500 and d['water'] == (name == 'wet')
     off = load('off'); lift = 0
     for a in ['off', 'on', 'again', 'off-old', 'on-old']:
         if a not in d['faults']: continue

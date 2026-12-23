@@ -200,10 +200,14 @@ class EngineProfileIsolationTests(unittest.TestCase):
 
 
 class SkipNoticeTests(unittest.TestCase):
-    def test_counted_cells_are_not_a_skipped_test(self):
-        self.assertIsNone(subject.SKIP_NOTICE.search('TILE { "written": 8180, "skipped": 12, "occupied": 2 }'))
-        for line in ("test skipped", "SKIPPED: no display", "  SKIP headless", '{"status": "skipped"}', '{"skipped": true}'):
-            self.assertIsNotNone(subject.SKIP_NOTICE.search(line), line)
+    def test_only_the_map_writer_receipt_may_count_skipped_cells(self):
+        for line in ('TILE { "checked": 8192, "written": 8180, "skipped": 12, "occupied": 2 }', '{"written":0,"skipped":0}'):
+            self.assertFalse(subject.skip_notice(line), line)
+        for line in ("test skipped", "SKIPPED: no display", "  SKIP headless", "first line\n  skip: second line",
+                     '{"status": "skipped"}', '{"skipped": true}', '{"tests": 10, "skipped": 3}',
+                     '{"rendered": "skipped: headless DisplayServer"}', '"skipped cases": 4',
+                     '{"written": 5, "skipped": 0} then a check was skipped'):
+            self.assertTrue(subject.skip_notice(line), line)
 
 
 class SessionSelectionGraphicsTests(unittest.TestCase):
