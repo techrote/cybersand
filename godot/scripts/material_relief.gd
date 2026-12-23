@@ -9,7 +9,7 @@ const MARGIN := 80                         # cells beyond the view, so light arr
 const MAX_CELLS := 900000                  # zoomed out further than this a groove is below a pixel
 const TILES := 128                         # 2048 cells at 16 a tile; larger canvases are refused
 var host: Node
-var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0}
+var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"still":0.0}         # still: freeze every moving effect, for photographs and tests
 var error := ""
 var frames := 0
 var _device: RenderingDevice
@@ -74,6 +74,9 @@ func _exit_tree() -> void:
 	for view: Texture2DRD in _views.values(): view.texture_rd_rid = RID()
 	RenderingServer.call_on_render_thread(_free.bind(_targets.values()+[_kinds,_blank,_sampler,_pipeline,_shader]))
 
+func _clock() -> float:
+	return 1.0 if float(settings.still) > 0.0 else fmod(Time.get_ticks_msec()/1000.0,3600.0)
+
 func _free(rids: Array) -> void:
 	for rid: RID in rids:
 		if rid.is_valid(): _device.free_rid(rid)
@@ -102,8 +105,9 @@ func _process(_delta: float) -> void:
 	material.set_shader_parameter("ambient",float(settings.ambient))
 	material.set_shader_parameter("mirror",float(settings.mirror))
 	material.set_shader_parameter("foliage",float(settings.foliage))
-	material.set_shader_parameter("clock",Time.get_ticks_msec()/1000.0)
-	material.set_shader_parameter("content_pixels",host.view_content_rect().size*get_global_transform_with_canvas().get_scale())
+	material.set_shader_parameter("clock",_clock())
+	for key: String in ["native_pixel_mapping_enabled","content_screen_origin","content_screen_size","world_zero_screen","world_units_per_screen_pixel"]:
+		material.set_shader_parameter(key,world.get_shader_parameter(key))
 	# The rear planes, when a layered map is open: dressing on the Play grid, walls with their parallax shift.
 	var planes: Dictionary = host.shared_workbench.strata.presenter.relief_planes() if host.shared_workbench != null and is_instance_valid(host.shared_workbench.strata) and is_instance_valid(host.shared_workbench.strata.presenter) else {}
 	var rear: Array = [RID(),RID(),RID(),RID()]
@@ -159,7 +163,7 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		var push := PackedInt32Array([origin.x,origin.y,size_.x,size_.y,extent.x,extent.y,stage,layers]).to_byte_array()
 		push.append_array(PackedFloat32Array([torch.x,torch.y,float(how.torch),float(how.shadow)]).to_byte_array())
 		push.append_array(PackedInt32Array([shift.x,shift.y]).to_byte_array())
-		push.append_array(PackedFloat32Array([0.12 if frames > 3 else 1.0,fmod(Time.get_ticks_msec()/1000.0,3600.0)]).to_byte_array())
+		push.append_array(PackedFloat32Array([0.12 if frames > 3 else 1.0,_clock()]).to_byte_array())
 		_device.compute_list_set_push_constant(list,push,push.size())
 		var across := size_/16+Vector2i.ONE*2 if stage == 1 else size_
 		_device.compute_list_dispatch(list,(across.x+7)/8,(across.y+7)/8,1)

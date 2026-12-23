@@ -12,7 +12,12 @@ uniform vec2 camera = vec2(0.0);
 uniform vec2 view_cells = vec2(480.0, 270.0);
 uniform vec2 window_origin = vec2(0.0);
 uniform vec2 window_size = vec2(1.0);
-uniform vec2 content_pixels = vec2(1.0);     // on-screen size of the World picture
+// The palette's own pixel mapping, copied each frame, so both agree on which cell a pixel shows.
+uniform bool native_pixel_mapping_enabled = false;
+uniform vec2 content_screen_origin = vec2(0.0);
+uniform vec2 content_screen_size = vec2(1.0);
+uniform vec2 world_zero_screen = vec2(0.0);
+uniform vec2 world_units_per_screen_pixel = vec2(1.0);
 uniform float relief = 1.0;
 uniform float light = 1.0;
 uniform float ambient = 1.0;                 // below 1 the picture waits for its lamps
@@ -26,17 +31,18 @@ void fragment() {
 	vec3 seen = texture(picture, SCREEN_UV).rgb;
 	COLOR = vec4(seen, 1.0);
 	vec2 cell = floor(camera + uv * view_cells);
+	if (native_pixel_mapping_enabled) cell = floor((floor(content_screen_origin + uv * content_screen_size) + vec2(0.5) - world_zero_screen) * world_units_per_screen_pixel);
 	ivec2 at = ivec2(cell - window_origin);
 	if (uv.x >= 0.0 && uv.y >= 0.0 && uv.x < 1.0 && uv.y < 1.0 && at.x >= 1 && at.y >= 1 && at.x < int(window_size.x) - 1 && at.y < int(window_size.y) - 1) {
 		vec4 c = texelFetch(cue, at, 0), arriving = texelFetch(lit, at, 0), from = texelFetch(way, at, 0);
 		int id = int(from.a * 255.0 + 0.5); float kind = c.w;
 		vec4 body = texelFetch(shading, ivec2(id, 1), 0), tint = texelFetch(shading, ivec2(id, 3), 0), extra = texelFetch(shading, ivec2(id, 4), 0);
-		vec2 pixel = content_pixels * SCREEN_PIXEL_SIZE / view_cells;        // one cell, in screen UV
+		vec2 pixel = SCREEN_PIXEL_SIZE / world_units_per_screen_pixel;        // one cell, in screen UV
 		vec3 base = seen; vec2 slope = c.xy; float polish = body.y;
 		bool solid = kind > 0.955, leaf = kind > 0.9 && !solid, grain = kind > 0.6 && kind < 0.8, liquid = kind > 0.4 && kind < 0.6, gas = kind > 0.25 && kind < 0.4;
 		if (solid && kind < 0.995 && body.x > 0.0) {
 			// No authored surface table: read the depth of the drawn pattern from the picture, only between cells of one material.
-			vec2 centre = SCREEN_UV + ((cell + vec2(0.5) - camera) / view_cells - uv) * view_cells * pixel; float here = tone(texture(picture, centre).rgb); vec4 h = vec4(here);
+			vec2 centre = ((cell + vec2(0.5)) / world_units_per_screen_pixel + world_zero_screen) * SCREEN_PIXEL_SIZE; float here = tone(texture(picture, centre).rgb); vec4 h = vec4(here);
 			if (int(texelFetch(way, at + ivec2(1, 0), 0).a * 255.0 + 0.5) == id) h.x = tone(texture(picture, centre + vec2(pixel.x, 0.0)).rgb);
 			if (int(texelFetch(way, at - ivec2(1, 0), 0).a * 255.0 + 0.5) == id) h.y = tone(texture(picture, centre - vec2(pixel.x, 0.0)).rgb);
 			if (int(texelFetch(way, at + ivec2(0, 1), 0).a * 255.0 + 0.5) == id) h.z = tone(texture(picture, centre + vec2(0.0, pixel.y)).rgb);

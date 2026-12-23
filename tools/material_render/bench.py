@@ -17,9 +17,10 @@ def run(out, arm, job, n=0, script='bench.gd'):
     return (json.loads(line[6:]) if line else dict(failed=s[-600:])), errs
 if __name__ == '__main__':
     out, mode = sys.argv[1:3]; table = []
-    if mode == 'relief': jobs = [('forward', s, dict(relief=r, light=l, shadow=h)) for s in (sys.argv[3].split(',') if len(sys.argv) > 3 else SCENES) for r, l, h in ((0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0), (1, 1, 1))]
+    full = dict(relief=1, light=1, shadow=1, ambient=.6, mirror=1, foliage=1); far = dict(pan=[0, 0, 700, 1280, 720])
+    if mode == 'relief': jobs = [('forward', s, m) for s in (sys.argv[3].split(',') if len(sys.argv) > 3 else SCENES) for m in ({}, dict(relief=1, light=0), dict(relief=0, light=1), dict(full, shadow=0), full, dict(far), dict(full, **far))]
     if mode == 'compare': jobs = [(a, s, {}) for s in SCENES for a in ARMS]
     for a, s, more in jobs:
-        d, e = run(out, a, {**SCENES[s], **more}, '-'.join(str(v) for v in more.values()) or 0); table.append(dict(arm=a, scene=s, asked=more, **d, errors=e)); f = lambda k, w='warm': d.get(w, {}).get(k, {})
-        print(a, s, more or '', d.get('driver'), d.get('device'), '| open', d.get('open_ms'), 'ms | cold worst', f('frame', 'cold').get('worst'), '| warm frame', f('frame'), '| gpu', f('gpu').get('p50'), f('gpu').get('p99'), '| cpu', f('cpu').get('p50'), '| step', f('native_step').get('p50'), f('native_step').get('p99'), '| refused', repr(d.get('refused')), '| vram', d.get('vram_mb'), d.get('failed', '')[-300:], e, flush=True)
+        d, e = run(out, a, {**SCENES[s], **more}, '-'.join(f'{k}{v}' for k, v in more.items() if k != 'pan')+('-far' if 'pan' in more else '') or 0); table.append(dict(arm=a, scene=s, asked=more, **d, errors=e)); f = lambda k, w='warm': d.get(w, {}).get(k, {})
+        print(a, s, {k: v for k, v in more.items() if k != 'pan'} or 'off', 'FAR' if 'pan' in more else '', d.get('driver'), d.get('device'), '| open', d.get('open_ms'), 'ms | cold worst', f('frame', 'cold').get('worst'), '| warm frame', f('frame'), '| gpu', f('gpu').get('p50'), f('gpu').get('p99'), '| cpu', f('cpu').get('p50'), '| step', f('native_step').get('p50'), f('native_step').get('p99'), '| refused', repr(d.get('refused')), '| vram', d.get('vram_mb'), d.get('failed', '')[-300:], e, flush=True)
     (Path(out)/f'{mode}.json').write_text(json.dumps(table, indent=1))

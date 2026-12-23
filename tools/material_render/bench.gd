@@ -60,7 +60,7 @@ func run() -> void:
 	wb.set_camera(0)
 	var opened := Time.get_ticks_usec()
 	var info := {"method":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"device":RenderingServer.get_video_adapter_name(),"api":RenderingServer.get_video_adapter_api_version(),"vsync":DisplayServer.window_get_vsync_mode(),"open_ms":(opened-boot)/1000}
-	if job.has("relief") and host.has_method("set_material_relief"): info["refused"] = host.set_material_relief({"relief":float(job.relief),"light":float(job.get("light",0)),"shadow":float(job.get("shadow",0)),"ambient":float(job.get("ambient",1)),"mirror":float(job.get("mirror",0)),"foliage":float(job.get("foliage",0)),"torch":float(job.get("torch",0))})
+	if job.has("relief") and host.has_method("set_material_relief"): info["refused"] = host.set_material_relief({"relief":float(job.relief),"light":float(job.get("light",0)),"shadow":float(job.get("shadow",0)),"ambient":float(job.get("ambient",1)),"mirror":float(job.get("mirror",0)),"foliage":float(job.get("foliage",0)),"torch":float(job.get("torch",0)),"still":float(job.get("still",0))})
 	if job.has("ticks"):                     # let a reaction get going before the pictures
 		await pause(false)
 		while int(host.latest_snapshot.tick_index) < int(job.ticks): await process_frame
