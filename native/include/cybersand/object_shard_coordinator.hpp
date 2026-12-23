@@ -1030,6 +1030,11 @@ private:
     // none). With the World revision and composition receipt it proves a plan
     // unchanged since it was last accepted.
     std::vector<std::uint64_t> proposed_rasters_,accepted_rasters_;
+    // Loose pieces' carriers outside hard terrain, before actor overlap.
+    std::vector<World::TransientCompositionCell> carrier_list_;
+    std::vector<std::uint64_t> carrier_rasters_;
+    std::uint64_t carrier_revision_{};
+    bool carrier_list_valid_{};
     [[nodiscard]] bool accepted_plan_current() const noexcept;
     // Previous accepted sparse-mask vacancies, reused only inside the existing
     // displacement radius and global probe budget. No tick-time allocation.

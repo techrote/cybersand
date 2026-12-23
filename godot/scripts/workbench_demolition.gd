@@ -79,6 +79,14 @@ func mount(bench: Control) -> void:
 	if not pending.is_empty():
 		wb.get_tree().remove_meta(META)
 		_adopt(pending)
+	elif "--demolition" in OS.get_cmdline_user_args() and not wb.get_tree().has_meta(&"cybersand_demolition_opened"):
+		wb.get_tree().set_meta(&"cybersand_demolition_opened",true)
+		_open_when_ready.call_deferred()
+
+
+func _open_when_ready() -> void:
+	while is_instance_valid(wb) and wb.is_inside_tree() and (wb.applied.is_empty() or wb.busy() or not wb.host.paused): await wb.get_tree().process_frame
+	if is_instance_valid(wb) and wb.is_inside_tree() and phase == Phase.OFF: open()
 
 
 static func read() -> Dictionary:
@@ -166,6 +174,7 @@ func restart() -> bool:
 
 func leave() -> bool:
 	phase = Phase.OFF
+	if is_instance_valid(wb.workspace_layout): wb.workspace_layout.set_collapsed(false)
 	hide()
 	set_process(false)
 	wb.message = "Shift closed. Structures still owns this World; Restore start to edit from the beginning."
@@ -227,6 +236,8 @@ func _opening() -> void:
 	wb.set_camera(1)
 	if not site.get("lighting",{}).is_empty(): wb.lighting.suggest(site.lighting)
 	restart_usec = Time.get_ticks_usec()-restart_usec if restart_usec > 0 else 0
+	# The paint controls fold away for the job; ▸ Controls brings them back.
+	if is_instance_valid(wb.workspace_layout): wb.workspace_layout.set_collapsed(true)
 	phase = Phase.READY
 	if _autoplay: _play()
 	else: _brief()
@@ -484,7 +495,6 @@ func _build_card() -> void:
 	add_child(_card)
 	_bar = HBoxContainer.new()
 	_bar.add_theme_constant_override("separation",10)
-	_bar.position = Vector2(8,6)
 	_status = Label.new()
 	_status.add_theme_font_size_override("font_size",15)
 	_torch_box = CheckButton.new()
@@ -502,7 +512,14 @@ func _build_card() -> void:
 	for node: Control in [_status,_torch_box,again,board]:
 		if node is BaseButton: node.focus_mode = Control.FOCUS_NONE
 		_bar.add_child(node)
-	add_child(_bar)
+	var plate := PanelContainer.new()
+	var skin := _box(Color("0a1620d0"),TINT)
+	skin.set_content_margin_all(4)
+	skin.content_margin_left = 10
+	plate.add_theme_stylebox_override("panel",skin)
+	plate.position = Vector2(8,6)
+	plate.add_child(_bar)
+	add_child(plate)
 
 
 static func _box(fill: Color, edge: Color) -> StyleBoxFlat:
@@ -608,7 +625,7 @@ func world_input(event: InputEvent) -> bool:
 
 func _process(_delta: float) -> void:
 	if phase == Phase.OPENING: _opening()
-	_bar.visible = phase in [Phase.READY,Phase.PLAYING,Phase.DONE]
+	_bar.get_parent().visible = phase in [Phase.READY,Phase.PLAYING,Phase.DONE]
 	if not running(): return
 	var ctl := _controller()
 	if ctl != null and not ctl.fault.is_empty(): _say("Structures held: "+ctl.fault+" · Backspace restarts.",2000)

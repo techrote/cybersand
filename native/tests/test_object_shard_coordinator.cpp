@@ -2583,6 +2583,31 @@ void m4_native_hard_retirement_preserves_stationary_edit_custody() {
     check_population_balance(attached);
 }
 
+// An actor's conservative mask may cover the member it stands on. That contact
+// must not keep a cut member from coming loose, and the shared cell keeps one
+// owner on each side: the actor in the composed mask, the piece in inventory.
+void member_comes_loose_under_a_standing_actor() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    Coordinator attached(owner,small_config());
+    CHECK(attached.edit(20,30,{Material::Wood}).outcome==Outcome::Accepted);
+    const std::array<World::TransientCompositionCell,2> actor{{{20,29,1},{20,30,1}}};
+    CHECK(attached.set_immutable_occupancy(actor).outcome==Outcome::Accepted);
+    CHECK(owner.transient_obstacle_at(20,30)==1);
+    const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+    if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) return;
+    CHECK(owner.stored_material(20,30)==Material::Empty && owner.transient_obstacle_at(20,30)==1);
+    // Resting under the actor for several segments reuses the accepted plan.
+    const auto before=attached.metrics().plan_reuses;
+    for (int i=0;i<3;++i) CHECK(attached.accept_motion(next_poses(attached)).outcome==Outcome::Accepted);
+    CHECK(attached.metrics().plan_reuses>=before+2);
+    CHECK(attached.set_immutable_occupancy({}).outcome==Outcome::Accepted);
+    CHECK(owner.transient_obstacle_at(20,30)>1);
+    check_population_balance(attached);
+}
+
 void m4_reabsorption_release_refusal_keeps_accepted_edit_custody() {
     World owner;
     owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
@@ -4749,6 +4774,7 @@ int main() {
     m5_witnessed_world_support_withdrawal_preserves_ordinary_custody();
     m4_retained_native_terrain_edits_keep_projected_custody();
     m4_native_hard_retirement_preserves_stationary_edit_custody();
+    member_comes_loose_under_a_standing_actor();
     m4_reabsorption_release_refusal_keeps_accepted_edit_custody();
     m4_returned_inventory_resumes_exact_ordinary_world_chemistry();
     m4_fragmentation_does_not_launder_invalid_sand_entry();

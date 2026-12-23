@@ -348,13 +348,18 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 	return finish_material_interval()
 
 
+var _closing_turn: bool = false
+
+
 func finish_material_interval() -> Dictionary:
 	var completed: Dictionary = complete_interval()
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("complete_interval")
 	if not completed.get("accepted",false):
 		return completed
+	_closing_turn = true
 	var continued: Dictionary = synchronize_population()
+	_closing_turn = false
 	if not continued.get("accepted",false):
 		completed["continuation"] = continued
 		completed["accepted"] = false
@@ -1431,6 +1436,10 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 	# the owner thread even on hits, and use normal installation for edits.
 	if not want_receipts and is_same(chunks,_installed_grid) and chunks.is_read_only() \
 			and _material_terrain.size() == chunks.size():
+		# The same frozen grid was read back shape by shape before this turn's
+		# step. Closing the turn adds no step, so the next read back, before the
+		# next step, is the one that matters.
+		if _closing_turn: return {"accepted":true,"chunks":[]}
 		for chunk: Dictionary in chunks:
 			var installed: Dictionary = _material_terrain.get(int(chunk.id),{})
 			if installed.is_empty() or installed.revision != chunk.revision or installed.digest != chunk.digest:

@@ -288,8 +288,9 @@ void Coordinator::initialize_attached_world(World& owner) {
     protected_motion_relocations_.reserve(kProtectedMotionClaimCapacity);
     proposed_indices_.reserve(shard_occupancy_.capacity());
     index_scratch_.reserve(shard_occupancy_.capacity());
+    carrier_list_.reserve(shard_occupancy_.capacity());
     body_rasters_.resize(bodies_.size());
-    proposed_rasters_.assign(bodies_.size(),0);accepted_rasters_.assign(bodies_.size(),0);
+    proposed_rasters_.assign(bodies_.size(),0);accepted_rasters_.assign(bodies_.size(),0);carrier_rasters_.assign(bodies_.size(),0);
     for (auto& raster:body_rasters_) raster.cells.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);
     vacated_destinations_.reserve(shard_occupancy_.capacity());
     reserved_destination_indices_.reserve(relocations_.capacity());
@@ -4860,9 +4861,37 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
         // Seek over unbounded gaps (e.g. a tiny shard beyond a large vehicle).
         const auto immutable = effective_immutable_occupancy();
         auto cursor = immutable.begin();
-        for (const auto at:proposed_indices_) {
-            const auto x=wb.x+static_cast<std::int64_t>(at%wb.width);
-            const auto y=wb.y+static_cast<std::int64_t>(at/wb.width);
+        // Which carriers need a mutable proxy depends only on the pieces and
+        // the stored World. While both are proved unchanged, keep that list
+        // and test only the actors' new cells against it.
+        // The list names the exact rasters and revision it was built from:
+        // a refused plan may have rebuilt it for poses that never went live.
+        const bool carriers_unchanged=world_unchanged && carrier_list_valid_ &&
+            carrier_revision_==world_material_revision() && carrier_rasters_==proposed_rasters_;
+        if (!carriers_unchanged) {
+            carrier_list_valid_=false;carrier_list_.clear();
+            for (const auto at:proposed_indices_) {
+                const auto x=wb.x+static_cast<std::int64_t>(at%wb.width);
+                const auto y=wb.y+static_cast<std::int64_t>(at/wb.width);
+                // A conservative body raster can share a contact cell with native
+                // hard terrain. That terrain was deliberately retained above and
+                // remains the material/source authority; a mutable Wall proxy must
+                // not freeze its biological dependencies or other native laws.
+                // Keep proposed_mask_ complete for displacement and body geometry.
+                // A later native edit/conversion invalidates the composition witness
+                // and the next owner boundary reserves or relocates the new carrier.
+                if (MaterialRules::is_hard_surface(world_->stored_material(x,y))) continue;
+                if (carrier_list_.size() >= carrier_list_.capacity())
+                    return reject(Outcome::Capacity,"occupancy_plan","shard_occupancy_capacity",at,false);
+                carrier_list_.push_back({x,y,static_cast<std::uint16_t>(kFirstMutableBodyId + proposed_mask_[at] - 1U)});
+            }
+            // A planned relocation still has to write the World below.
+            carrier_list_valid_=relocations_.empty() && !microfragment_active();
+            carrier_revision_=world_material_revision();
+            carrier_rasters_.assign(proposed_rasters_.begin(),proposed_rasters_.end());
+        }
+        for (const auto& carrier:carrier_list_) {
+            const auto x=carrier.x,y=carrier.y;
             // Both disjoint rigid surfaces can conservatively cover one cell.
             // The derived collision union stays occupied; GCR receives that
             // cell's contact ID. This never changes either material inventory.
@@ -4876,20 +4905,10 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
                 ++overlaps;
                 continue;
             }
-            // A conservative body raster can share a contact cell with native
-            // hard terrain. That terrain was deliberately retained above and
-            // remains the material/source authority; a mutable Wall proxy must
-            // not freeze its biological dependencies or other native laws.
-            // Keep proposed_mask_ complete for displacement and body geometry.
-            // A later native edit/conversion invalidates the composition witness
-            // and the next owner boundary reserves or relocates the new carrier.
-            if (MaterialRules::is_hard_surface(world_->stored_material(x,y))) continue;
             if (shard_occupancy_.size() >= shard_occupancy_.capacity())
-                return reject(Outcome::Capacity,"occupancy_plan","shard_occupancy_capacity",at,false);
-            shard_occupancy_.push_back({
-                wb.x + static_cast<std::int64_t>(at % wb.width),
-                wb.y + static_cast<std::int64_t>(at / wb.width),
-                static_cast<std::uint16_t>(kFirstMutableBodyId + proposed_mask_[at] - 1U)});
+                return reject(Outcome::Capacity,"occupancy_plan","shard_occupancy_capacity",
+                    static_cast<std::size_t>(y-wb.y)*wb.width+static_cast<std::size_t>(x-wb.x),false);
+            shard_occupancy_.push_back(carrier);
         }
         // One native ownership transaction, including the GCR domain. A GCR
         // proxy and mutable shard cannot silently claim the same cell.
@@ -6333,7 +6352,7 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
         protected_motion_serial_scratch_.capacity()*sizeof(std::uint64_t)+
         protected_motion_relocations_.capacity()*sizeof(ProtectedMotionRelocation)+
         (bodies_.capacity()+body_backup_.capacity())*sizeof(BodyView)+terrain_.capacity()*sizeof(TerrainChunk)+
-        (immutable_occupancy_.capacity()+immutable_occupancy_backup_.capacity()+shard_occupancy_.capacity()+
+        (immutable_occupancy_.capacity()+immutable_occupancy_backup_.capacity()+shard_occupancy_.capacity()+carrier_list_.capacity()+
             micro_occupancy_.capacity()+micro_composed_immutable_.capacity())*
             sizeof(World::TransientCompositionCell)+
         fragment_placement_.targets.capacity()*sizeof(FragmentPlacementBarrier::Target)+
