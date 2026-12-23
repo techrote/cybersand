@@ -15,7 +15,7 @@ const OpticalConfiguration = preload("res://scripts/depth/strata_optics_configur
 const AuthoringProvenance = preload("res://scripts/depth/strata_authoring_provenance.gd")
 const IDS: Array[String] = ["play", "scripted", "effects", "background"]
 const REAR_IDS: Array[String] = ["background", "effects", "scripted"]
-const HAZE_SHADER: String = "shader_type canvas_item; render_mode unshaded; uniform float haze = 0.0; varying vec4 vertex_colour; void vertex() { vertex_colour = COLOR; } void fragment() { vec4 c = texture(TEXTURE, UV); c.rgb = mix(c.rgb, vec3(0.055,0.105,0.15), haze); COLOR = c * vertex_colour; }"
+const HAZE_SHADER: String = "shader_type canvas_item; render_mode unshaded; uniform float haze = 0.0; varying vec4 vertex_colour; void vertex() { vertex_colour = COLOR; } void fragment() { vec4 c = texture(TEXTURE, (floor(UV / TEXTURE_PIXEL_SIZE + vec2(0.002)) + vec2(0.5)) * TEXTURE_PIXEL_SIZE); c.rgb = mix(c.rgb, vec3(0.055,0.105,0.15), haze); COLOR = c * vertex_colour; }"
 const PLAY_SOURCE_META: StringName = &"strata_play_palette_source"
 const GLOW_SOURCE_META: StringName = &"strata_play_glow_source"
 const PLAY_OPACITY_UNIFORM: StringName = &"strata_play_opacity"
@@ -56,6 +56,7 @@ var _prepared: bool = false
 var _content := Rect2()
 var _origin := Vector2.ZERO
 var _view_size := Vector2.ONE
+var _pixels_per_cell := Vector2.ONE # Framebuffer pixels, so a plane moves in whole ones.
 var _rejected_packets: int = 0
 var _optics = OpticalRenderer.new()
 
@@ -335,12 +336,18 @@ func apply_layer_packet(id: String, packet: Dictionary) -> bool:
 
 func sync_view() -> void:
 	if not is_instance_valid(host) or not is_instance_valid(_view): return
-	# The ordinary renderer floors its camera. Use precisely the accepted view;
-	# no smoothing, independent clock or alternative pan/zoom state is introduced.
-	_origin = Vector2(host.get("camera_origin")).floor()
+	# Play is drawn on a camera snapped to whole screen pixels, not whole cells. Every plane
+	# uses that same camera, and each lands on a whole pixel of its own (see _shift). Flooring
+	# here instead made scenery jump a cell at a time against Play.
+	var mapped: bool = host.has_method("presentation_camera_origin")
+	_origin = host.call("presentation_camera_origin") if mapped else Vector2(host.get("camera_origin")).floor()
 	_view_size = Vector2(host.get("current_view_size"))
 	_content = host.call("view_content_rect")
 	if not _content.has_area() or _view_size.x <= 0.0 or _view_size.y <= 0.0: return
+	_pixels_per_cell = _content.size / _view_size
+	if mapped:
+		var screen: Transform2D = host.call("_world_view_screen_transform")
+		_pixels_per_cell *= Vector2(screen.x.x, screen.y.y)
 	_clip.position = _content.position
 	_clip.size = _content.size
 	for id: String in REAR_IDS:
@@ -351,7 +358,13 @@ func sync_view() -> void:
 	var actor_bounds: Array[Rect2] = []
 	if _optics.actor_reveal_active(): actor_bounds = _presented_actor_bounds()
 	_optics.sync_view(extent, _origin, _view_size,
-		float(_document.get("presentation", {}).get("parallax_strength", 0.75)), _private_shader, actor_bounds)
+		float(_document.get("presentation", {}).get("parallax_strength", 0.75)), _private_shader, actor_bounds, _play_offsets())
+
+
+func _play_offsets() -> Dictionary:
+	var offsets := {}
+	for id: String in REAR_IDS: offsets[id] = _shift(id)
+	return offsets
 
 
 func _presented_actor_bounds() -> Array[Rect2]:
@@ -369,9 +382,7 @@ func screen_to_layer(local_position: Vector2, id: String) -> Vector2:
 	sync_view()
 	if id not in IDS or not local_position.is_finite() or not _content.has_area() or not _content.has_point(local_position): return Vector2(-1, -1)
 	var logical: Vector2 = (local_position - _content.position) / _content.size * _view_size
-	var depth: float = 0.0 if id == "play" else float(_plane(id).get("depth", 0.0))
-	var strength: float = float(_document.get("presentation", {}).get("parallax_strength", 0.75)) * _optics.parallax_scale(id)
-	return Transform.logical_to_layer(logical, Vector2(extent), _view_size, _origin, 1.0, 1.0 - depth, strength)
+	return logical + _origin - _shift(id)
 
 func layer_to_screen(point: Vector2, id: String) -> Vector2:
 	sync_view()
@@ -382,11 +393,12 @@ func layer_to_screen(point: Vector2, id: String) -> Vector2:
 # cells sit from the Play grid at the present camera. Textures only; no copy and no ownership.
 func relief_planes() -> Dictionary:
 	var result := {}
+	sync_view()
 	if not _enabled or play_preview or _view_size.x <= 0.0: return result
 	for id: String in ["scripted","effects"]:
 		if not effective_visible(id) or not _surfaces.has(id): continue
 		var painted: ShaderMaterial = _surfaces[id]._material
-		result[id] = {"cells":_surfaces[id].cell_texture,"shift":-Vector2i((_origin+_logical_for_layer(Vector2.ZERO,id)).round()),
+		result[id] = {"cells":_surfaces[id].cell_texture,"shift":_shift(id),
 			"looks":painted.get_shader_parameter("finish_texture") if bool(painted.get_shader_parameter("finish_enabled")) else null}
 	return result
 
@@ -572,9 +584,16 @@ func _restore_overlays() -> void:
 		if is_instance_valid(entry.node): entry.node.modulate = entry.colour
 
 func _logical_for_layer(point: Vector2, id: String) -> Vector2:
+	return point - _origin + _shift(id)
+
+# How far this plane's cells sit from the Play cells of the same number, in cells. Rounded to a
+# whole framebuffer pixel: a plane then slides as one rigid sheet and its cells keep their widths.
+func _shift(id: String) -> Vector2:
 	var depth: float = 0.0 if id == "play" else float(_plane(id).get("depth", 0.0))
+	if depth == 0.0: return Vector2.ZERO
 	var strength: float = float(_document.get("presentation", {}).get("parallax_strength", 0.75)) * _optics.parallax_scale(id)
-	return Transform.layer_to_logical(point, Vector2(extent), _view_size, _origin, 1.0, 1.0 - depth, strength)
+	var exact: Vector2 = Transform.layer_to_logical(Vector2.ZERO, Vector2(extent), _view_size, _origin, 1.0, 1.0 - depth, strength) + _origin
+	return (exact * _pixels_per_cell).round() / _pixels_per_cell
 
 func _plane(id: String) -> Dictionary:
 	for plane: Dictionary in _document.get("planes", []):

@@ -15,11 +15,12 @@ layout(set = 0, binding = 7, rgba16f) uniform image2D tile_colour; // world-anch
 layout(set = 0, binding = 8, rgba16f) uniform image2D tile_place;  // xy centre inside the tile, z strength
 layout(set = 0, binding = 9) uniform sampler2D dress_cells;  // the dressing plane, exactly on the Play grid
 layout(set = 0, binding = 10) uniform sampler2D dress_looks;
-layout(set = 0, binding = 11) uniform sampler2D wall_cells;  // the back walls, shifted by their parallax
+layout(set = 0, binding = 11) uniform sampler2D wall_cells;  // the back walls, on their own grid: they slide against Play by whole pixels, not cells
 layout(set = 0, binding = 12) uniform sampler2D wall_looks;
+layout(set = 0, binding = 13, rgba32f) uniform image2D wall;  // xy slope, z material + thinness / 2, w kind + 2 * shine in 200ths
 layout(push_constant, std430) uniform Push {
 	ivec2 origin; ivec2 size; ivec2 world; int stage; int layers;      // layers: 1 Play looks, 2 dressing, 4 its looks, 8 walls, 16 their looks
-	vec2 torch; float torch_on; float shadow; ivec2 wall_shift; float settle; float clock;
+	vec2 torch; float torch_on; float shadow; ivec2 wall_origin; float settle; float clock;
 } push;
 const int TILE = 16, REACH = 6;
 const ivec2 STEP[4] = ivec2[](ivec2(1, 0), ivec2(0, 1), ivec2(-1, 0), ivec2(0, -1));
@@ -129,7 +130,13 @@ vec4 trait(int material, int texel) { return texelFetch(shading, ivec2(material,
 float kind_of(int material) { return trait(material, 0).a; }
 bool is_solid(float k) { return k > 0.9; }
 bool is_leaf(float k) { return k > 0.92 && k < 0.98; }
-// The front-most drawn cell: x material, y plane (0 Play, 1 dressing, 2 wall, 3 nothing), z look row, w condition
+// One back-wall cell, in the wall's own coordinates; y is 2, or 3 where the wall is open.
+ivec4 behind(ivec2 q) {
+	if (any(lessThan(q, ivec2(0))) || any(greaterThanEqual(q, push.world))) return ivec4(0, 3, 0, 0);
+	vec2 c = texelFetch(wall_cells, q, 0).rg; int m = byte_of(c.r), look = 0; if (m == 0) return ivec4(0, 3, 0, 0);
+	if (on(16)) look = byte_of(texelFetch(wall_looks, q, 0).r); return ivec4(m, 2, look != 0 ? look : m >= 198 ? m : 0, byte_of(c.g));
+}
+// The front-most cell on the Play grid: x material, y plane (0 Play, 1 dressing, 2 neither), z look row, w condition
 ivec4 front(ivec2 p) {
 	p = clamp(p, ivec2(0), push.world - 1);
 	vec2 c = texelFetch(cells, p, 0).rg; int m = byte_of(c.r), look = 0;
@@ -138,39 +145,40 @@ ivec4 front(ivec2 p) {
 		c = texelFetch(dress_cells, p, 0).rg; m = byte_of(c.r);
 		if (m != 0) { if (on(4)) look = byte_of(texelFetch(dress_looks, p, 0).r); return ivec4(m, 1, look != 0 ? look : m >= 198 ? m : 0, byte_of(c.g)); }
 	}
-	if (on(8)) {
-		ivec2 q = clamp(p + push.wall_shift, ivec2(0), push.world - 1); c = texelFetch(wall_cells, q, 0).rg; m = byte_of(c.r);
-		if (m != 0) { if (on(16)) look = byte_of(texelFetch(wall_looks, q, 0).r); return ivec4(m, 2, look != 0 ? look : m >= 198 ? m : 0, byte_of(c.g)); }
-	}
-	return ivec4(0, 3, 0, 0);
+	return ivec4(0, 2, 0, 0);
 }
+ivec4 cell_of(ivec2 p, bool back) { return back ? behind(p) : front(p); }
 int play_at(ivec2 p) { return byte_of(texelFetch(cells, clamp(p, ivec2(0), push.world - 1), 0).r); }
 float height_at(ivec2 p, int row, vec4 surface) { return look_surface(int(surface.x + 0.5), vec2(p), surface.y, surface.w) * surface.z; }
 
-void surface_stage(ivec2 at) {
-	ivec2 p = push.origin + at; ivec4 f = front(p); float kind = kind_of(f.x); vec4 o = vec4(0.0, 0.0, 0.0, kind);
+vec3 shine(ivec4 f);
+void surface_stage(ivec2 at, bool back) {
+	ivec2 p = (back ? push.wall_origin : push.origin) + at; ivec4 f = cell_of(p, back); float kind = kind_of(f.x); vec4 o = vec4(0.0, 0.0, 0.0, kind);
+	if (!back && f.y == 2) { imageStore(cue, at, vec4(0.0, 0.0, 0.0, -1.0)); return; }          // look at the wall instead
 	if (is_leaf(kind)) {
 		// Leaves: clumps with a rounded face, softened at the outline, and a measure of how thin the growth is.
 		vec2 q = vec2(p); const float E = 0.9;
 		vec2 slope = vec2(value_noise((q + vec2(E, 0.0)) / 4.2) - value_noise((q - vec2(E, 0.0)) / 4.2), value_noise((q + vec2(0.0, E)) / 3.4) - value_noise((q - vec2(0.0, E)) / 3.4)) * 1.5;
 		slope += (vec2(cheap_hash(q), cheap_hash(q + vec2(7.0, 3.0))) - 0.5) * 0.5; float open = 0.0;
-		for (int y = -2; y <= 2; ++y) for (int x = -2; x <= 2; ++x) { float out_ = is_leaf(kind_of(front(p + ivec2(x, y)).x)) ? 0.0 : 1.0; open += out_; slope += vec2(x, y) * out_ * 0.045; }
+		for (int y = -2; y <= 2; ++y) for (int x = -2; x <= 2; ++x) { float out_ = is_leaf(kind_of(cell_of(p + ivec2(x, y), back).x)) ? 0.0 : 1.0; open += out_; slope += vec2(x, y) * out_ * 0.045; }
 		o = vec4(clamp(slope, vec2(-1.4), vec2(1.4)), clamp(0.2 + open / 15.0, 0.0, 1.0), 0.95);
 	} else if (is_solid(kind)) {
 		vec2 slope = vec2(0.0);
 		if (f.z != 0) {
-			vec4 surface = texelFetch(look_lut, ivec2(3, f.z), 0); ivec2 grid = f.y == 2 ? p + push.wall_shift : p;   // the pattern belongs to its own plane
+			vec4 surface = texelFetch(look_lut, ivec2(3, f.z), 0); ivec2 grid = p;
 			float here = height_at(grid, f.z, surface), h[4];
-			for (int k = 0; k < 4; ++k) { ivec4 n = front(p + STEP[k]); h[k] = n.xy == f.xy && n.z == f.z ? height_at(grid + STEP[k], f.z, surface) : here; }
+			for (int k = 0; k < 4; ++k) { ivec4 n = cell_of(p + STEP[k], back); h[k] = n.xy == f.xy && n.z == f.z ? height_at(grid + STEP[k], f.z, surface) : here; }
 			slope = vec2(h[0] - h[2], h[1] - h[3]) * 0.5; o.z = 1.0 - clamp(surface.w * 1.5, 0.0, 0.85);
 		} else o = vec4(0.0, 0.0, 1.0, 0.99);
 		// A silhouette edge is a rounded corner two cells deep. The outline itself does not move.
 		for (int k = 1; k <= 2; ++k) {
 			float w = k == 1 ? 0.6 : 0.28;
-			slope.x += w * float(front(p - ivec2(k, 0)).y > f.y) - w * float(front(p + ivec2(k, 0)).y > f.y);
-			slope.y += w * float(front(p - ivec2(0, k)).y > f.y) - w * float(front(p + ivec2(0, k)).y > f.y);
+			slope.x += w * float(cell_of(p - ivec2(k, 0), back).y > f.y) - w * float(cell_of(p + ivec2(k, 0), back).y > f.y);
+			slope.y += w * float(cell_of(p - ivec2(0, k), back).y > f.y) - w * float(cell_of(p + ivec2(0, k), back).y > f.y);
 		}
-		o.xy = clamp(slope, vec2(-1.6), vec2(1.6)) * (f.y == 2 ? 0.75 : 1.0);
+		o.xy = clamp(slope, vec2(-1.6), vec2(1.6)) * (back ? 0.75 : 1.0);
+	} else if (back) {
+		// loose or liquid scenery is a still picture: no heap, no surface
 	} else if (kind > 0.6) {
 		// A heap of grain is one soft body: its slope is the slope of the pile, three cells deep, plus the grain.
 		vec2 slope = vec2(0.0);
@@ -188,7 +196,10 @@ void surface_stage(ivec2 at) {
 		float n = 0.0; for (int y = -2; y <= 2; ++y) for (int x = -2; x <= 2; ++x) { float k = kind_of(play_at(p + ivec2(x, y))); n += float(k > 0.25 && k < 0.4); }
 		o.z = n / 25.0;                                        // how thick the cloud is here
 	}
-	imageStore(cue, at, o);
+	if (back) {
+		vec3 own = shine(f); float self = f.y == 3 ? 0.0 : f.x >= 77 && f.x <= 80 ? 1.0 : clamp(max(own.r, max(own.g, own.b)) * 1.1, 0.0, 0.74);
+		imageStore(wall, at, vec4(o.xy, float(f.x) + min(o.z, 0.98) * 0.5, o.w + 2.0 * floor(self * 200.0 + 0.5)));
+	} else imageStore(cue, at, o);
 }
 vec3 shine(ivec4 f) {
 	vec3 glow = trait(f.x, 0).rgb;
@@ -258,12 +269,12 @@ void light_stage(ivec2 at) {
 	sum /= 1.0 + 1.35 * max(sum.r, max(sum.g, sum.b));
 	ivec4 f = front(p); vec3 own = shine(f); float self = clamp(max(own.r, max(own.g, own.b)) * 1.1, 0.0, 0.74);
 	if (f.x >= 77 && f.x <= 80) self = 0.76 + 0.24 * (f.y < 2 ? flicker(home) : 1.0);
-	imageStore(lit, at, vec4(sum, f.y == 3 ? 0.5 : abs(self - 0.5) < 0.004 ? 0.51 : self));
+	imageStore(lit, at, vec4(sum, f.y == 2 ? 0.5 : abs(self - 0.5) < 0.004 ? 0.51 : self));
 	imageStore(way, at, vec4(weight > 0.0001 ? from / weight : vec3(0.0, 0.0, 1.0), float(f.x) / 255.0));
 }
 void main() {
 	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
 	if (push.stage == 1) { if (all(lessThan(at, push.size / TILE + 2))) tile_stage(at); return; }
 	if (any(greaterThanEqual(at, push.size))) return;
-	if (push.stage == 0) surface_stage(at); else light_stage(at);
+	if (push.stage == 0) surface_stage(at, false); else if (push.stage == 3) surface_stage(at, true); else light_stage(at);
 }

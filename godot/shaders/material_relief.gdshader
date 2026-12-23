@@ -6,6 +6,7 @@ uniform sampler2D picture : hint_screen_texture, repeat_disable, filter_nearest;
 uniform sampler2D cue : filter_nearest, repeat_disable;
 uniform sampler2D lit : filter_nearest, repeat_disable;
 uniform sampler2D way : filter_nearest, repeat_disable;
+uniform sampler2D wall : filter_nearest, repeat_disable;
 uniform sampler2D shading : filter_nearest, repeat_disable;
 uniform vec4 view_rect_uv = vec4(0.0, 0.0, 1.0, 1.0);
 uniform vec2 camera = vec2(0.0);
@@ -18,6 +19,9 @@ uniform vec2 content_screen_origin = vec2(0.0);
 uniform vec2 content_screen_size = vec2(1.0);
 uniform vec2 world_zero_screen = vec2(0.0);
 uniform vec2 world_units_per_screen_pixel = vec2(1.0);
+uniform vec2 wall_shift = vec2(0.0);          // cells the back wall sits from the Play grid, a whole number of screen pixels
+uniform vec2 wall_origin = vec2(0.0);
+uniform bool wall_shown = false;
 uniform float relief = 1.0;
 uniform float light = 1.0;
 uniform float ambient = 1.0;                 // below 1 the picture waits for its lamps
@@ -26,27 +30,50 @@ uniform float foliage = 0.0;
 uniform float clock = 0.0;
 float noise(vec2 p) { vec3 q = fract(p.xyx * 0.1031); q += dot(q, q.yzx + vec3(33.33)); return fract((q.x + q.y) * q.z); }
 float tone(vec3 c) { return dot(c, vec3(0.30, 0.59, 0.11)); }
+int id_at(ivec2 at, bool back) { return back ? int(texelFetch(wall, at, 0).z) : int(texelFetch(way, at, 0).a * 255.0 + 0.5); }
 void fragment() {
 	vec2 uv = (UV - view_rect_uv.xy) / view_rect_uv.zw;
 	vec3 seen = texture(picture, SCREEN_UV).rgb;
 	COLOR = vec4(seen, 1.0);
-	vec2 cell = floor(camera + uv * view_cells);
-	if (native_pixel_mapping_enabled) cell = floor((floor(content_screen_origin + uv * content_screen_size) + vec2(0.5) - world_zero_screen) * world_units_per_screen_pixel);
+	vec2 point = camera + uv * view_cells;
+	if (native_pixel_mapping_enabled) point = (floor(content_screen_origin + uv * content_screen_size) + vec2(0.5) - world_zero_screen) * world_units_per_screen_pixel;
+	vec2 cell = floor(point), slip = vec2(0.0);
 	ivec2 at = ivec2(cell - window_origin);
 	if (uv.x >= 0.0 && uv.y >= 0.0 && uv.x < 1.0 && uv.y < 1.0 && at.x >= 1 && at.y >= 1 && at.x < int(window_size.x) - 1 && at.y < int(window_size.y) - 1) {
 		vec4 c = texelFetch(cue, at, 0), arriving = texelFetch(lit, at, 0), from = texelFetch(way, at, 0);
-		int id = int(from.a * 255.0 + 0.5); float kind = c.w;
+		int id = int(from.a * 255.0 + 0.5); bool back = c.w < -0.5;
+		if (back) {
+			// Nothing of Play here: the pixel belongs to the back wall, which has its own grid.
+			c = vec4(0.0); id = 0;
+			if (wall_shown) {
+				cell = floor(point - wall_shift + vec2(0.002)); slip = wall_shift; at = ivec2(cell - wall_origin);
+				vec4 w = texelFetch(wall, at, 0); float shone = floor(w.w * 0.5); id = int(w.z);
+				c = vec4(w.xy, fract(w.z) * 2.0, w.w - shone * 2.0);
+				// One light for the whole wall cell, read at its centre, so the two grids do not beat against each other.
+				if (id != 0) {
+					vec2 middle = cell + slip - window_origin; ivec2 corner = ivec2(floor(middle)); vec2 part = fract(middle); vec4 sum = vec4(0.0); vec3 turn = vec3(0.0);
+					for (int k = 0; k < 4; k++) {
+						ivec2 q = corner + ivec2(k % 2, k / 2); if (texelFetch(cue, q, 0).w > -0.5) continue;
+						float share = (k % 2 == 1 ? part.x : 1.0 - part.x) * (k / 2 == 1 ? part.y : 1.0 - part.y) + 0.0001;
+						sum += vec4(texelFetch(lit, q, 0).rgb, 1.0) * share; turn += texelFetch(way, q, 0).xyz * share;
+					}
+					if (sum.a > 0.0) { arriving.rgb = sum.rgb / sum.a; from.xyz = turn / sum.a; }
+					arriving.a = abs(shone / 200.0 - 0.5) < 0.004 ? 0.51 : shone / 200.0;
+				}
+			}
+		}
+		float kind = c.w;
 		vec4 body = texelFetch(shading, ivec2(id, 1), 0), tint = texelFetch(shading, ivec2(id, 3), 0), extra = texelFetch(shading, ivec2(id, 4), 0);
 		vec2 pixel = SCREEN_PIXEL_SIZE / world_units_per_screen_pixel;        // one cell, in screen UV
 		vec3 base = seen; vec2 slope = c.xy; float polish = body.y;
 		bool solid = kind > 0.955, leaf = kind > 0.9 && !solid, grain = kind > 0.6 && kind < 0.8, liquid = kind > 0.4 && kind < 0.6, gas = kind > 0.25 && kind < 0.4;
 		if (solid && kind < 0.995 && body.x > 0.0) {
 			// No authored surface table: read the depth of the drawn pattern from the picture, only between cells of one material.
-			vec2 centre = ((cell + vec2(0.5)) / world_units_per_screen_pixel + world_zero_screen) * SCREEN_PIXEL_SIZE; float here = tone(texture(picture, centre).rgb); vec4 h = vec4(here);
-			if (int(texelFetch(way, at + ivec2(1, 0), 0).a * 255.0 + 0.5) == id) h.x = tone(texture(picture, centre + vec2(pixel.x, 0.0)).rgb);
-			if (int(texelFetch(way, at - ivec2(1, 0), 0).a * 255.0 + 0.5) == id) h.y = tone(texture(picture, centre - vec2(pixel.x, 0.0)).rgb);
-			if (int(texelFetch(way, at + ivec2(0, 1), 0).a * 255.0 + 0.5) == id) h.z = tone(texture(picture, centre + vec2(0.0, pixel.y)).rgb);
-			if (int(texelFetch(way, at - ivec2(0, 1), 0).a * 255.0 + 0.5) == id) h.w = tone(texture(picture, centre - vec2(0.0, pixel.y)).rgb);
+			vec2 centre = ((cell + slip + vec2(0.5)) / world_units_per_screen_pixel + world_zero_screen) * SCREEN_PIXEL_SIZE; float here = tone(texture(picture, centre).rgb); vec4 h = vec4(here);
+			if (id_at(at + ivec2(1, 0), back) == id) h.x = tone(texture(picture, centre + vec2(pixel.x, 0.0)).rgb);
+			if (id_at(at - ivec2(1, 0), back) == id) h.y = tone(texture(picture, centre - vec2(pixel.x, 0.0)).rgb);
+			if (id_at(at + ivec2(0, 1), back) == id) h.z = tone(texture(picture, centre + vec2(0.0, pixel.y)).rgb);
+			if (id_at(at - ivec2(0, 1), back) == id) h.w = tone(texture(picture, centre - vec2(0.0, pixel.y)).rgb);
 			slope += clamp(vec2(h.x - h.y, h.z - h.w) / (0.22 + here) * 1.5, vec2(-0.9), vec2(0.9)) * body.x;
 		} else if (solid) { slope *= mix(1.0, body.x, 0.5); polish = max(polish, c.z * 0.55); }
 		vec3 normal = normalize(vec3(-slope * relief, 1.0));
@@ -56,7 +83,7 @@ void fragment() {
 			// growth, only onto another leaf, so the plant itself never changes shape.
 			gust = sin(cell.x * 0.045 + cell.y * 0.022 - clock * 1.25) * 0.65 + sin(cell.x * 0.017 - clock * 0.62 + 2.0) * 0.5;
 			float push_ = gust + (noise(cell) - 0.5) * 0.7; int slide = push_ > 0.55 ? 1 : push_ < -0.75 ? -1 : 0;
-			float beside = slide == 0 ? 0.0 : texelFetch(cue, at + ivec2(slide, 0), 0).w;
+			float beside = slide == 0 ? 0.0 : back ? mod(texelFetch(wall, at + ivec2(slide, 0), 0).w, 2.0) : texelFetch(cue, at + ivec2(slide, 0), 0).w;
 			if (beside > 0.9 && beside < 0.955) base = texture(picture, SCREEN_UV + vec2(float(slide) * pixel.x, 0.0)).rgb;
 			base *= 1.0 + gust * 0.10 * foliage;
 		}

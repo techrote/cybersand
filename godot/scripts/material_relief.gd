@@ -37,7 +37,7 @@ func mount(owner_host: Node) -> bool:
 	material = ShaderMaterial.new()
 	material.shader = load("res://shaders/material_relief.gdshader")
 	material.set_shader_parameter("shading",ImageTexture.create_from_image(CyberMaterialShading.create_image()))
-	for name_: String in ["cue","lit","way"]: _views[name_] = Texture2DRD.new()
+	for name_: String in ["cue","lit","way","wall"]: _views[name_] = Texture2DRD.new()
 	host.world_view.add_child(self)
 	# Over the World, its rear planes and its glow; under the actors and every label.
 	if is_instance_valid(host.glow_overlay): host.world_view.move_child(self,host.glow_overlay.get_index()+1)
@@ -112,7 +112,7 @@ func _process(_delta: float) -> void:
 	var planes: Dictionary = host.shared_workbench.strata.presenter.relief_planes() if host.shared_workbench != null and is_instance_valid(host.shared_workbench.strata) and is_instance_valid(host.shared_workbench.strata.presenter) else {}
 	var rear: Array = [RID(),RID(),RID(),RID()]
 	var layers := int(dressed)
-	var shift := Vector2i.ZERO
+	var shift := Vector2.ZERO
 	for i: int in 2:
 		var plane: Dictionary = planes.get(["scripted","effects"][i],{})
 		if plane.is_empty(): continue
@@ -122,18 +122,22 @@ func _process(_delta: float) -> void:
 			rear[i*2+1] = plane.looks.get_rid()
 			layers |= 4 if i == 0 else 16
 		if i == 1: shift = plane.shift
+	var wall_origin := Vector2i((Vector2(origin)-shift).floor())-Vector2i.ONE
+	material.set_shader_parameter("wall_shift",shift)
+	material.set_shader_parameter("wall_origin",Vector2(wall_origin))
+	material.set_shader_parameter("wall_shown",(layers & 8) != 0)
 	var torch := Vector2.ZERO
 	if float(settings.torch) > 0.0: torch = camera+(host.world_view.get_local_mouse_position()-host.view_content_rect().position)/host.view_content_rect().size*cells
-	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,shift,torch,settings.duplicate()))
+	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,torch,settings.duplicate()))
 	frames += 1
 
-func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, size_: Vector2i, extent: Vector2i, layers: int, shift: Vector2i, torch: Vector2, how: Dictionary) -> void:
+func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, size_: Vector2i, extent: Vector2i, layers: int, wall_origin: Vector2i, torch: Vector2, how: Dictionary) -> void:
 	if not _pipeline.is_valid(): return
 	var need := Vector2i(maxi(size_.x,_window.x),maxi(size_.y,_window.y))
 	if need != _window or _targets.is_empty():
-		for key: String in ["cue","lit","way"]:
+		for key: String in ["cue","lit","way","wall"]:
 			var old: RID = _targets.get(key,RID())
-			_targets[key] = _texture(need,RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
+			_targets[key] = _texture(need+Vector2i.ONE*4 if key == "wall" else need,RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT if key == "wall" else RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
 			_views[key].texture_rd_rid = _targets[key]
 			if old.is_valid(): _device.free_rid(old)          # after the view has let go of it
 			material.set_shader_parameter(key,_views[key])
@@ -151,21 +155,22 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		var u := RDUniform.new()
 		u.uniform_type = RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE; u.binding = i if i < 4 else i+5
 		u.add_id(_sampler); u.add_id(inputs[i]); set_.append(u)
-	for i: int in 5:
+	for i: int in 6:
 		var u := RDUniform.new()
-		u.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE; u.binding = 4+i
-		u.add_id(_targets[["cue","lit","way","tile_colour","tile_place"][i]]); set_.append(u)
+		u.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE; u.binding = 4+i if i < 5 else 13
+		u.add_id(_targets[["cue","lit","way","tile_colour","tile_place","wall"][i]]); set_.append(u)
 	var bound := UniformSetCacheRD.get_cache(_shader,0,set_)
 	var list := _device.compute_list_begin()
 	_device.compute_list_bind_compute_pipeline(list,_pipeline)
 	_device.compute_list_bind_uniform_set(list,bound,0)
-	for stage: int in ([0,1,2] if float(how.light) > 0.0 else [0]):
-		var push := PackedInt32Array([origin.x,origin.y,size_.x,size_.y,extent.x,extent.y,stage,layers]).to_byte_array()
+	for stage: int in ([0]+([3] if layers & 8 else [])+([1,2] if float(how.light) > 0.0 else [])):
+		var area := size_+Vector2i.ONE*3 if stage == 3 else size_
+		var push := PackedInt32Array([origin.x,origin.y,area.x,area.y,extent.x,extent.y,stage,layers]).to_byte_array()
 		push.append_array(PackedFloat32Array([torch.x,torch.y,float(how.torch),float(how.shadow)]).to_byte_array())
-		push.append_array(PackedInt32Array([shift.x,shift.y]).to_byte_array())
+		push.append_array(PackedInt32Array([wall_origin.x,wall_origin.y]).to_byte_array())
 		push.append_array(PackedFloat32Array([0.12 if frames > 3 else 1.0,_clock()]).to_byte_array())
 		_device.compute_list_set_push_constant(list,push,push.size())
-		var across := size_/16+Vector2i.ONE*2 if stage == 1 else size_
+		var across := size_/16+Vector2i.ONE*2 if stage == 1 else area
 		_device.compute_list_dispatch(list,(across.x+7)/8,(across.y+7)/8,1)
 		_device.compute_list_add_barrier(list)
 	_device.compute_list_end()
