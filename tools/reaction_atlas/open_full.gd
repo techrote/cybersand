@@ -12,6 +12,7 @@ var reset_button: Button
 func run() -> void:
 	await super.run()
 	if panel == null: return
+	if OS.has_environment("ATLAS_LIT"): wb.lighting.change("on",true)
 	base = Baseline.read_named(OS.get_environment("REACTION_ATLAS_GRID")).baseline.cells
 
 func build() -> void:

@@ -5,7 +5,7 @@ document-kind: guide
 scope: What the 22 December 2026 reaction tuning changed on local branch claude/reaction-quality22, what each backlog entry came to, how to replay the evidence, and what stayed as it was
 canonical-for: [reaction-quality-pass, tuned-reaction-rules, reaction-backlog-disposition, reaction-recipes]
 last-reviewed: 2026-12-22
-related-documents: [reaction-atlas.md, material-mechanism-authoring.md, material-tuning-backlog.md, ../systems/materials-and-rule-kernels.md, ../architecture/wave-flow-v1.md]
+related-documents: [full-material-pass.md, reaction-atlas.md, material-mechanism-authoring.md, material-tuning-backlog.md, ../systems/materials-and-rule-kernels.md, ../architecture/wave-flow-v1.md]
 ---
 
 # Reaction quality pass

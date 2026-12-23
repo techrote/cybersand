@@ -940,3 +940,15 @@ Windows qualification from owner NVIDIA acceptance. The
 [SWARM-005 owner guide](../operations/swarm005-workbench-playtest.md) preserves
 its historical two-switch scope. Neither guide authorizes Ready, merge or
 production-default promotion.
+
+## Full material pass, light and display — 2026-12-23
+
+| Question | Canonical route |
+|---|---|
+| Which materials are 198 to 234, and how do senses, lamps and shutters behave? | [Added materials](../operations/full-material-pass.md#which-materials-were-added-and-what-are-they-for) |
+| When does an authored look survive, and when is it lost? | [Looks](../operations/full-material-pass.md#what-is-an-authored-look-and-when-is-it-lost) |
+| Which large maps exist and which rides were proven on them? | [Large maps](../operations/full-material-pass.md#which-large-maps-are-there-and-what-can-i-ride) |
+| Is the Vulkan lighting pass on by default, and what does it need? | [Lighting pass](../architecture/material-light-and-texture.md#what-does-the-lighting-pass-do-and-is-it-on-by-default) |
+| How is the view sized, and how do I get fullscreen? | [Display](../architecture/material-light-and-texture.md#how-big-is-a-cell-on-screen) |
+
+[Full material pass questions](retrieval-questions-full-material.json) are additive.

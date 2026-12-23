@@ -51,4 +51,14 @@ def cmds(out, rev):
         c = build.CMD.replace('@LABEL@', label).replace('@REV@', r).replace('%~dp0player', '%~dp0'+root).replace('Data\\open.gd', 'Data\\open_full.gd')
         if root != 'player': c = c.replace('%~dp0Profile', '%~dp0Profile-before')
         (out/f'{file}.cmd').write_bytes(c.replace('\n', '\r\n').encode())
+        if file.startswith('3') and 'plain' not in file or file[0] in '45': (out/f'{file} (lit).cmd').write_bytes(lit(c, 'set "ATLAS_LIT=1"').replace('\n', '\r\n').encode())
+    (out/'Maps').mkdir(exist_ok=True); shutil.copy(HERE.parent/'exemplar_maps/open_map.gd', out/'Data/open_map.gd')
+    for n, (key, title) in enumerate(MAPS, 1):
+        c = build.CMD.replace('@LABEL@', '').replace('@REV@', rev).replace('%~dp0', '%~dp0..\\').replace('Data\\open.gd', 'Data\\open_map.gd')
+        (out/f'Maps/{n} {title}.cmd').write_bytes(lit(c, f'set "MAP_ID={key}"').replace('\n', '\r\n').encode()); (out/f'Maps/Plain renderer').mkdir(exist_ok=True)
+        (out/f'Maps/Plain renderer/{n} {title}.cmd').write_bytes(c.replace('%~dp0..\\', '%~dp0..\\..\\').replace('set "CYBERSAND_MATERIAL', f'set "MAP_ID={key}"\nset "CYBERSAND_MATERIAL').replace('\n', '\r\n').encode())
+    c = build.CMD.replace('@LABEL@', '').replace('@REV@', rev).replace('Data\\open.gd', 'Data\\open_map.gd'); (out/'Workbench (lit renderer).cmd').write_bytes(lit(c, 'rem').replace('\n', '\r\n').encode()); (out/'Workbench (plain renderer).cmd').write_bytes(c.replace('\n', '\r\n').encode())
+# five for the lit renderer, then the first four
+MAPS = (('blackout', 'Blackout - rooftop buggy'), ('gridlock', 'Gridlock Mine - take the idol'), ('kernel', 'Deep Kernel - straight down'), ('viaduct', 'Warhead Viaduct - tank breakout'), ('reactor', 'Reactor Run - trench flight'), ('nullgarden', 'Null Garden - Afterimage'), ('slagline', 'Slagline - tank'), ('stack', 'Stack Nine - hover craft'), ('blackwater', 'Blackwater Nine - boats (handling unfinished)'))
+def lit(c, more): return c.replace('--rendering-driver opengl3', '--rendering-method forward_plus --rendering-driver vulkan').replace('set "CYBERSAND_MATERIAL', more+'\nset "CYBERSAND_MATERIAL')
 if __name__ == '__main__': main(*sys.argv[2:4]) if sys.argv[1] == 'saves' else cmds(*sys.argv[2:4])

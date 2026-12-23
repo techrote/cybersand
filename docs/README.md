@@ -1125,6 +1125,13 @@ The [reaction quality pass](operations/reaction-quality.md) tunes fire, Water co
 melt, Metal charge, waiting plants and smart matter on a local branch, and gives the
 outcome of every backlog entry. Reaction recipes are in the Creative panel.
 
+## Full material and authoring pass
+
+The [full material pass](operations/full-material-pass.md) adds 37 materials, authored looks,
+reference grids, rooms, a kit and nine large maps on a local branch. The
+[light, texture and display contract](architecture/material-light-and-texture.md) covers the
+opt-in Vulkan pass, scenery alignment, whole-pixel cells and fullscreen.
+
 ## SWARM-006 experimental owner evaluator
 
 The [SWARM-006 Workbench owner guide](operations/swarm006-workbench-playtest.md)

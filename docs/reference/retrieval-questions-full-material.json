@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-23",
+  "scope": "Additive full material pass, light and display questions. Frozen question sets are unchanged.",
+  "questions": [
+    {
+      "id": "FULLMAT-01",
+      "query": "How far can a Load Cell sense a vehicle?",
+      "canonical": [
+        "operations/full-material-pass.md"
+      ],
+      "facts": [
+        "24 cells above or below.",
+        "160 cells straight down with Glass under it."
+      ],
+      "sources": [
+        "operations/full-material-pass.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "FULLMAT-02",
+      "query": "Does a painted authored look survive when the cell moves or joins a shard?",
+      "canonical": [
+        "operations/full-material-pass.md"
+      ],
+      "facts": [
+        "No. Looks are for stationary work.",
+        "A moving cell or shard shows the plain base."
+      ],
+      "sources": [
+        "operations/full-material-pass.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "FULLMAT-03",
+      "query": "Which rides were proven end to end on the Blackout map?",
+      "canonical": [
+        "operations/full-material-pass.md"
+      ],
+      "facts": [
+        "Loose Cannon, Gyrocube and Afterimage.",
+        "Trials Rat was not finished."
+      ],
+      "sources": [
+        "operations/full-material-pass.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "FULLMAT-04",
+      "query": "Does the material lighting pass work on the Compatibility renderer?",
+      "canonical": [
+        "architecture/material-light-and-texture.md"
+      ],
+      "facts": [
+        "It needs Mobile or Forward+.",
+        "Compatibility is unchanged and the panel says so."
+      ],
+      "sources": [
+        "architecture/material-light-and-texture.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "FULLMAT-05",
+      "query": "How does the Workbench choose how many cells the view shows?",
+      "canonical": [
+        "architecture/material-light-and-texture.md"
+      ],
+      "facts": [
+        "A cell takes a whole number of screen pixels.",
+        "A resize keeps the cell size and centre."
+      ],
+      "sources": [
+        "architecture/material-light-and-texture.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "FULLMAT-06",
+      "query": "Why did background scenery shimmer against Play and how is it aligned now?",
+      "canonical": [
+        "architecture/material-light-and-texture.md"
+      ],
+      "facts": [
+        "Rear planes used to floor the camera to whole cells.",
+        "They now use Play's camera and move by whole framebuffer pixels."
+      ],
+      "sources": [
+        "architecture/material-light-and-texture.md"
+      ],
+      "revision_sensitive": true
+    }
+  ]
+}

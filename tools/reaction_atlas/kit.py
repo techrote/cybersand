@@ -6,7 +6,7 @@ import json, re, sys
 from rooms import *
 KIT = Path(__file__).resolve().parents[2]/'godot/data/material_kit'
 def grid(w, h): a = np.zeros((h, w), np.uint16); return a, Canvas(a)
-def _t(name, w, h, use): 
+def _t(name, w, h, use):
     def wrap(f): a, c = grid(w, h); f(c); ITEMS.append((name, True, use, a)); return f
     return wrap
 def _s(name, w, h, use):
