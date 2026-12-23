@@ -5,7 +5,7 @@ import numpy as np
 from pathlib import Path
 from PIL import Image
 out, arm = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else 'forward'; view = [int(v) for v in sys.argv[3:5]] or [480, 270]; N = 24
-lit = dict(relief=1, light=1, shadow=.8, ambient=.6, mirror=0, foliage=0, still=1); arms = [['play', ['play'], {}], ['dressing', ['scripted'], {}], ['wall', ['effects'], {}], ['vista', ['background'], {}]]
+lit = dict(relief=1, light=1, shadow=.8, ambient=.6, mirror=0, foliage=0, surface=1, still=1); arms = [['play', ['play'], {}], ['dressing', ['scripted'], {}], ['wall', ['effects'], {}], ['vista', ['background'], {}]]
 if arm != 'compatibility': arms += [['lit-dressing', ['play', 'scripted'], lit], ['lit-wall', ['play', 'effects'], lit]]
 d, e = bench.run(out, arm, dict(map='kernel', at=[430, 1170], view=view, step=.13, n=N, arms=arms), 'layers', 'layers.gd'); print(d.get('driver', d), e); p = Path(out)/f'{arm}-kernel-layers'; zero = np.array(d['zero'])
 def load(a, i): im = np.array(Image.open(p/f'{a}-{i:02d}.png').convert('RGB')).astype(int); h, w = im.shape[:2]; return im[int(h*.22):int(h*.44), int(w*.40):int(w*.62)] if a == 'lit-wall' else im[h//8:h*7//8, w//8:w*7//8]

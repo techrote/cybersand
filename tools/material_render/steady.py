@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image
 out, name, x, y = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); steps = (0, 1, 3, 7, 16, 41)
 shots = [[x+s, y, 480, 270, f's{s}'] for s in steps]; job = dict(map=name, pan=[0, 0, 0, 480, 270], shots=shots, cool=.3, warm=.5)
-for tag, on in (('plain', {}), ('lit', dict(relief=1, light=1, shadow=1, ambient=.6, still=1))):
+for tag, on in (('plain', {}), ('lit', dict(relief=1, light=1, shadow=1, ambient=.6, surface=1, still=1))):
     d, e = bench.run(out, 'forward', job | on, 'steady-'+tag); p = Path(out)/f'forward-{name}-steady-{tag}'
     def cells(s):
         im = np.array(Image.open(p/f's{s}.png').convert('RGB')).astype(int); h, w = im.shape[:2]; j = ((np.arange(270)+.5)*h/270).astype(int); i = ((np.arange(480)+.5)*w/480).astype(int); return im[j][:, i]

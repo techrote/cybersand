@@ -9,7 +9,7 @@ const MARGIN := 80                         # cells beyond the view, so light arr
 const MAX_CELLS := 2100000                 # 1920 x 1080 cells: one pixel each on a full HD screen
 const TILES := 128                         # 2048 cells at 16 a tile; larger canvases are refused
 var host: Node
-var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"still":0.0}         # still: freeze every moving effect, for photographs and tests
+var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"still":0.0}         # still: freeze every moving effect, for photographs and tests
 var error := ""
 var frames := 0
 var _device: RenderingDevice
@@ -37,7 +37,7 @@ func mount(owner_host: Node) -> bool:
 	material = ShaderMaterial.new()
 	material.shader = load("res://shaders/material_relief.gdshader")
 	material.set_shader_parameter("shading",ImageTexture.create_from_image(CyberMaterialShading.create_image()))
-	for name_: String in ["cue","lit","way","wall"]: _views[name_] = Texture2DRD.new()
+	for name_: String in ["cue","lit","way","wall","skin","wall_skin"]: _views[name_] = Texture2DRD.new()
 	host.world_view.add_child(self)
 	# Over the World, its rear planes and its glow; under the actors and every label.
 	if is_instance_valid(host.glow_overlay): host.world_view.move_child(self,host.glow_overlay.get_index()+1)
@@ -101,6 +101,7 @@ func _process(_delta: float) -> void:
 	material.set_shader_parameter("window_origin",Vector2(origin))
 	material.set_shader_parameter("window_size",Vector2(size_))
 	material.set_shader_parameter("relief",float(settings.relief))
+	material.set_shader_parameter("surface",float(settings.surface))
 	material.set_shader_parameter("light",float(settings.light))
 	material.set_shader_parameter("ambient",float(settings.ambient))
 	material.set_shader_parameter("mirror",float(settings.mirror))
@@ -135,9 +136,9 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	if not _pipeline.is_valid(): return
 	var need := Vector2i(maxi(size_.x,_window.x),maxi(size_.y,_window.y))
 	if need != _window or _targets.is_empty():
-		for key: String in ["cue","lit","way","wall"]:
+		for key: String in ["cue","lit","way","wall","skin","wall_skin"]:
 			var old: RID = _targets.get(key,RID())
-			_targets[key] = _texture(need+Vector2i.ONE*4 if key == "wall" else need,RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT if key == "wall" else RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
+			_targets[key] = _texture(need+Vector2i.ONE*4 if key.begins_with("wall") else need,RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT if key == "wall" else RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
 			_views[key].texture_rd_rid = _targets[key]
 			if old.is_valid(): _device.free_rid(old)          # after the view has let go of it
 			material.set_shader_parameter(key,_views[key])
@@ -155,10 +156,10 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		var u := RDUniform.new()
 		u.uniform_type = RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE; u.binding = i if i < 4 else i+5
 		u.add_id(_sampler); u.add_id(inputs[i]); set_.append(u)
-	for i: int in 6:
+	for i: int in 8:
 		var u := RDUniform.new()
-		u.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE; u.binding = 4+i if i < 5 else 13
-		u.add_id(_targets[["cue","lit","way","tile_colour","tile_place","wall"][i]]); set_.append(u)
+		u.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE; u.binding = 4+i if i < 5 else 8+i
+		u.add_id(_targets[["cue","lit","way","tile_colour","tile_place","wall","skin","wall_skin"][i]]); set_.append(u)
 	var bound := UniformSetCacheRD.get_cache(_shader,0,set_)
 	var list := _device.compute_list_begin()
 	_device.compute_list_bind_compute_pipeline(list,_pipeline)

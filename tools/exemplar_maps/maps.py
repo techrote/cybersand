@@ -9,7 +9,7 @@ def session(out, job, res=None, timeout=280):
     out = Path(out); shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); root = lab_core.player(); shutil.copy(HERE/'session.gd', out/'session.gd')
     env = {k: v for k, v in os.environ.items() if not k.startswith('CYBERSAND_')}
     for q in ('APPDATA', 'LOCALAPPDATA', 'TEMP', 'TMP'): (out/'profile'/q).mkdir(parents=True); env[q] = str(out/'profile'/q)
-    if os.environ.get('MAP_LIT'): job = dict(job, lit=dict(relief=1, light=1, shadow=.8, ambient=.6, mirror=.8, foliage=.8) | json.loads((REPO/f"godot/data/exemplar_maps/{job['map']}.json").read_text('utf8'))['lighting'])
+    if os.environ.get('MAP_LIT'): job = dict(job, lit=dict(relief=1, light=1, shadow=.8, ambient=.6, mirror=.8, foliage=.8, surface=1) | json.loads((REPO/f"godot/data/exemplar_maps/{job['map']}.json").read_text('utf8'))['lighting'])
     env.update(JOB=json.dumps(job), OUT=str(out), CYBERSAND_MATERIAL_PUBLICATION='blit')
     r = lab_core.play([str(root/'Godot_v4.7-stable_win64.exe'), *(['--rendering-method', 'forward_plus', '--rendering-driver', 'vulkan'] if 'lit' in job else ['--rendering-driver', 'opengl3']), '--windowed', '--resolution', '1600x900', '--path', str(root/'godot'), '--script', str(out/'session.gd')], timeout, env=env); s = r.stdout+r.stderr
     (out/'console.log').write_text(s, encoding='utf8'); shutil.rmtree(out/'profile', ignore_errors=True); return s

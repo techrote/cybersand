@@ -7,6 +7,8 @@ uniform sampler2D cue : filter_nearest, repeat_disable;
 uniform sampler2D lit : filter_nearest, repeat_disable;
 uniform sampler2D way : filter_nearest, repeat_disable;
 uniform sampler2D wall : filter_nearest, repeat_disable;
+uniform sampler2D skin : filter_nearest, repeat_disable;
+uniform sampler2D wall_skin : filter_nearest, repeat_disable;
 uniform sampler2D shading : filter_nearest, repeat_disable;
 uniform vec4 view_rect_uv = vec4(0.0, 0.0, 1.0, 1.0);
 uniform vec2 camera = vec2(0.0);
@@ -23,6 +25,7 @@ uniform vec2 wall_shift = vec2(0.0);          // cells the back wall sits from t
 uniform vec2 wall_origin = vec2(0.0);
 uniform bool wall_shown = false;
 uniform float relief = 1.0;
+uniform float surface = 1.0;                 // the material's own texture, wear and depth
 uniform float light = 1.0;
 uniform float ambient = 1.0;                 // below 1 the picture waits for its lamps
 uniform float mirror = 0.0;
@@ -41,23 +44,24 @@ void fragment() {
 	ivec2 at = ivec2(cell - window_origin);
 	if (uv.x >= 0.0 && uv.y >= 0.0 && uv.x < 1.0 && uv.y < 1.0 && at.x >= 1 && at.y >= 1 && at.x < int(window_size.x) - 1 && at.y < int(window_size.y) - 1) {
 		vec4 c = texelFetch(cue, at, 0), arriving = texelFetch(lit, at, 0), from = texelFetch(way, at, 0);
+		float covered = 0.0;
 		int id = int(from.a * 255.0 + 0.5); bool back = c.w < -0.5;
 		if (back) {
 			// Nothing of Play here: the pixel belongs to the back wall, which has its own grid.
-			c = vec4(0.0); id = 0;
+			c = vec4(0.0); id = 0; covered = arriving.a; arriving.a = 0.5;
 			if (wall_shown) {
 				cell = floor(point - wall_shift + vec2(0.002)); slip = wall_shift; at = ivec2(cell - wall_origin);
 				vec4 w = texelFetch(wall, at, 0); float shone = floor(w.w * 0.5); id = int(w.z);
 				c = vec4(w.xy, fract(w.z) * 2.0, w.w - shone * 2.0);
 				// One light for the whole wall cell, read at its centre, so the two grids do not beat against each other.
 				if (id != 0) {
-					vec2 middle = cell + slip - window_origin; ivec2 corner = ivec2(floor(middle)); vec2 part = fract(middle); vec4 sum = vec4(0.0); vec3 turn = vec3(0.0);
+					vec2 middle = cell + slip - window_origin; ivec2 corner = ivec2(floor(middle)); vec2 part = fract(middle); vec4 sum = vec4(0.0); vec3 turn = vec3(0.0); float shade = 0.0;
 					for (int k = 0; k < 4; k++) {
 						ivec2 q = corner + ivec2(k % 2, k / 2); if (texelFetch(cue, q, 0).w > -0.5) continue;
 						float share = (k % 2 == 1 ? part.x : 1.0 - part.x) * (k / 2 == 1 ? part.y : 1.0 - part.y) + 0.0001;
-						sum += vec4(texelFetch(lit, q, 0).rgb, 1.0) * share; turn += texelFetch(way, q, 0).xyz * share;
+						vec4 there = texelFetch(lit, q, 0); sum += vec4(there.rgb, 1.0) * share; shade += there.a * share; turn += texelFetch(way, q, 0).xyz * share;
 					}
-					if (sum.a > 0.0) { arriving.rgb = sum.rgb / sum.a; from.xyz = turn / sum.a; }
+					if (sum.a > 0.0) { arriving.rgb = sum.rgb / sum.a; from.xyz = turn / sum.a; covered = shade / sum.a; }
 					arriving.a = abs(shone / 200.0 - 0.5) < 0.004 ? 0.51 : shone / 200.0;
 				}
 			}
@@ -67,6 +71,20 @@ void fragment() {
 		vec2 pixel = SCREEN_PIXEL_SIZE / world_units_per_screen_pixel;        // one cell, in screen UV
 		vec3 base = seen; vec2 slope = c.xy; float polish = body.y;
 		bool solid = kind > 0.955, leaf = kind > 0.9 && !solid, grain = kind > 0.6 && kind < 0.8, liquid = kind > 0.4 && kind < 0.6, gas = kind > 0.25 && kind < 0.4;
+		vec4 coat = vec4(1.0, 0.0, 0.0, 0.0);
+		if (surface > 0.0 && id != 0) { coat = back ? texelFetch(wall_skin, at, 0) : texelFetch(skin, at, 0); coat.x = mix(1.0, coat.x, surface); coat.yzw *= min(surface, 1.0); }
+		if (coat.z > 0.0) {
+			// Smooth away the palette's speckle, inside this material only, and let the surface below speak.
+			vec2 middle = ((cell + slip + vec2(0.5)) / world_units_per_screen_pixel + world_zero_screen) * SCREEN_PIXEL_SIZE; vec3 all_ = texture(picture, middle).rgb; float n = 1.0;
+			for (int k = 0; k < 8; k++) {
+				ivec2 o = ivec2(k == 0 || k == 4 ? 3 : k == 1 || k == 5 ? -3 : k == 2 || k == 6 ? 1 : -1, k == 2 || k == 7 ? 3 : k == 3 || k == 6 ? -3 : k == 0 || k == 1 ? 1 : -1);
+				if (id_at(at + o, back) == id) { all_ += texture(picture, middle + vec2(o) * pixel).rgb; n += 1.0; }
+			}
+			base = mix(base, all_ / n, coat.z);
+		}
+		float peak = max(base.r, max(base.g, base.b)); if (surface > 0.0 && peak > 0.86 && (solid || leaf || (liquid && arriving.a < 0.4))) base *= mix(1.0, (0.86 + (peak - 0.86) / (1.0 + 2.5 * (peak - 0.86)) * 0.4) / peak, min(surface, 1.0));      // leave room for the texture inside a glare
+		if (coat.z < 0.0) base = mix(tint.rgb, vec3(1.0), coat.z < -2.5 ? 0.55 : coat.z < -1.5 ? 0.35 : 0.1) * min(max(peak, 0.55), 1.05);          // a tube: its gas in the middle, its colour at the glass
+		if (body.x >= 0.0 && id != 0) base *= max(coat.x, 0.0) * (vec3(1.0) + coat.y * vec3(0.22, 0.02, -0.20));
 		if (solid && kind < 0.995 && body.x > 0.0) {
 			// No authored surface table: read the depth of the drawn pattern from the picture, only between cells of one material.
 			vec2 centre = ((cell + slip + vec2(0.5)) / world_units_per_screen_pixel + world_zero_screen) * SCREEN_PIXEL_SIZE; float here = tone(texture(picture, centre).rgb); vec4 h = vec4(here);
@@ -74,7 +92,7 @@ void fragment() {
 			if (id_at(at - ivec2(1, 0), back) == id) h.y = tone(texture(picture, centre - vec2(pixel.x, 0.0)).rgb);
 			if (id_at(at + ivec2(0, 1), back) == id) h.z = tone(texture(picture, centre + vec2(0.0, pixel.y)).rgb);
 			if (id_at(at - ivec2(0, 1), back) == id) h.w = tone(texture(picture, centre - vec2(0.0, pixel.y)).rgb);
-			slope += clamp(vec2(h.x - h.y, h.z - h.w) / (0.22 + here) * 1.5, vec2(-0.9), vec2(0.9)) * body.x;
+			slope += clamp(vec2(h.x - h.y, h.z - h.w) / (0.22 + here) * 1.5, vec2(-0.9), vec2(0.9)) * body.x * (1.0 - max(coat.z, 0.0));
 		} else if (solid) { slope *= mix(1.0, body.x, 0.5); polish = max(polish, c.z * 0.55); }
 		vec3 normal = normalize(vec3(-slope * relief, 1.0));
 		float gust = 0.0;
@@ -95,7 +113,8 @@ void fragment() {
 		}
 		float self = arriving.a > 0.755 ? 1.0 : arriving.a == 0.5 ? 0.5 : arriving.a / 0.74;
 		if (arriving.a > 0.755) base *= 0.35 + 0.65 * (arriving.a - 0.76) / 0.24;
-		vec3 result = base * mix(ambient, 1.0, clamp(self, 0.0, 1.0));
+		vec3 result = base * mix(ambient * (1.0 - 0.24 * coat.w) * (1.0 - 0.6 * covered * min(surface, 1.0)), 1.0, clamp(self, 0.0, 1.0));
+		if (liquid && c.z != 1.0 && surface > 0.0 && arriving.a < 0.4) result *= mix(1.0, c.z == 0.0 ? 0.62 : 1.08 - 0.46 * c.z / 30.0, min(surface, 1.0));       // deep water is darker
 		// A fixed high key from the upper left gives form; it is balanced so a flat face keeps its colour.
 		if (relief > 0.0 && (solid || leaf || grain)) result *= 1.0 + clamp(dot(normal.xy, vec2(-0.42, -0.78)), -0.55, 0.65) * (grain ? 0.8 : leaf ? 0.45 : 0.62) * relief;
 		if (light > 0.0) {

@@ -3,7 +3,7 @@ scrap surface > burning coal seam > gas and fungus > the frozen vault > the floo
 from props import *
 W, H = 1536, 2048; FL = [262, 520, 780, 1040, 1300, 1560, 1866]; RX, LX = (1392, 1486), (50, 144)
 def draw():
-    m = Map('kernel', 'Deep Kernel', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. A/D run, Space jumps, Shift slides. Keep going down.'; m.fog, m.par = .3, .35; m.lighting = dict(ambient=.5, light=1.15, relief=1.1, shadow=.85, mirror=.9, foliage=1.)
+    m = Map('kernel', 'Deep Kernel', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. A/D run, Space jumps, Shift slides. Keep going down.'; m.fog, m.par = .3, .35; m.lighting = dict(ambient=.58, light=1.15, relief=1.1, shadow=.85, mirror=.9, foliage=1.)
     # ---- night over a scrap yard, then rock all the way
     F.rect(0, 0, W, H, DEEP); F.rect(0, 0, W, 320, SYN); F.rect(0, 120, W, 200, 'memory-mesh'); F.rect(0, 200, W, 120, 'myco-network'); F.ell(1180, 110, 62, 62, 'puffball-colony').ell(1160, 98, 52, 52, SYN); skyline(F, 300, 401, 50, 150, 'fire-char', lit=.1); skyline(F, 310, 402, 30, 90, SOOT, lit=.16)
     rock = ('packed-earth', BASALT, ROCK, 'slate', 'cobblestone', BASALT, OBSID); P.rect(0, 236, W, H-236, DEEP)

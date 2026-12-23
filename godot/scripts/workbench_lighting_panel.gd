@@ -3,10 +3,11 @@ extends PopupPanel
 ## Compact control for the opt-in relief and local light. Every slider changes the live picture at once.
 ## Nothing here touches the World, a save or the Compatibility renderer.
 const FILE := "user://workbench/lighting.json"
-const NIGHT := {"on":true,"relief":1.0,"light":1.0,"shadow":0.8,"ambient":0.6,"mirror":0.8,"foliage":0.8,"torch":0.0}
+const NIGHT := {"on":true,"relief":1.0,"light":1.0,"shadow":0.8,"ambient":0.6,"mirror":0.8,"foliage":0.8,"surface":1.0,"torch":0.0}
 const ROWS := [["relief","Relief",1.6,"Grooves, seams and rounded edges on built surfaces"],["light","Lamp light",1.6,"Fire, lava, neon and lit lamps light what is near them"],
 	["shadow","Shadows",1.0,"Solid cells block that light"],["ambient","Daylight",1.0,"Lower it for night: the lamps do the rest"],
 	["mirror","Water mirror",1.0,"Calm liquid reflects what stands above it"],["foliage","Foliage",1.0,"Light through leaves, slow gusts and a faint night glow"],
+	["surface","Texture",1.5,"Each material's own surface: bark, leaves, cast metal, stains, rubbed edges, contact shadow"],
 	["torch","Torch at cursor",1.5,"A warm light that follows the mouse"]]
 var wb: Control
 var values: Dictionary = NIGHT.duplicate()
@@ -87,5 +88,5 @@ func apply(keep: bool = true) -> void:
 	if file != null: file.store_string(JSON.stringify(values))
 
 func open() -> bool:
-	popup_centered(Vector2i(400,275))
+	popup_centered(Vector2i(400,302))
 	return true

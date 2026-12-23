@@ -19,5 +19,5 @@ def draw():
 if __name__ == '__main__':
     m, n = draw(); import lab_core; art.latch = lambda m: None; write(m, lab_core.player()/'godot/data/exemplar_maps'); pages = -(-n//48)
     shots = [[c*576, r*324, 576, 324, f'p{r*2+c}'] for r in range(6) for c in range(2) if r*324 < m.h]
-    on = {} if 'off' in sys.argv else dict(relief=1, light=1, shadow=1, ambient=.55, mirror=1, foliage=1)
+    on = {} if 'off' in sys.argv else dict(relief=1, light=1, shadow=1, ambient=.55, mirror=1, foliage=1, surface=1)
     d, e = bench.run(sys.argv[1], 'forward', dict(map='review', pan=[0, 0, 0, 480, 270], shots=shots, cool=.3, warm=1, ticks=6, **on), 'off' if not on else 'on'); print(d.get('failed', 'ok'), repr(d.get('refused')), e)

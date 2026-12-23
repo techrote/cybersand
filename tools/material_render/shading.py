@@ -46,10 +46,41 @@ G = [  # ids, settings
  # ---- the appended family draws from the look table, which already carries its live light
  ([198, 199], dict(relief=.8)), ([200, 201, 202, 204, 206, 208, 209, 218, 220, 232, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231], dict(relief=.9, polish=.35, gloss=.4)), ([204], dict(relief=1., polish=.1)), ([206, 209, 228, 229, 230], dict(relief=1., polish=.8, gloss=.55, metal=1.)), ([220], dict(relief=.2, polish=.6, through=.7, sparkle=.3)),
 ]
+# The surface each material is made of: pattern, size in cells, depth (how strongly light finds it), tone (light and dark in its
+# colour), flat (how much of the palette's own fine speckle is smoothed away first), macro (broad weathering), wear (rubbed
+# edges, soaked-in grime), hue (warm and cool parts). Patterns are drawn by skin_at() in material_relief.compute.txt.
+P = dict(none=0, bark=1, leaves=2, blades=3, cells=4, veins=5, scales=6, puffs=7, maze=8, brushed=9, cast=10, strata=11, weave=13, concrete=17, grain=18, plasma=19, crystal=21, felt=22, needles=23, tube=24)
+S = [
+ (range(1, 235), 'cast', 9, .10, .07, 0, .22, .25, .1), (range(198, 235), 'none', 4, 0, 0, 0, .25, .3, .1),
+ # masonry keeps its drawn courses; stone gets pits, damp and bruised edges
+ ([1, 38, 39, 40, 41, 42, 43, 48, 57, 102, 104, 116], 'cast', 7, .35, .20, 0, .42, .5, .5), ([49, 13, 100], 'strata', 7, .4, .2, 0, .4, .4, .3), ([31, 58, 99, 107, 108], 'concrete', 9, .55, .24, .35, .5, .55, .35), ([44, 45], 'concrete', 8, .4, .16, 0, .4, .5, .4), ([59, 60, 61], 'cast', 4, .5, .3, .2, .4, .2, .3), ([56, 103, 109, 214, 215, 234], 'strata', 6, .6, .3, .45, .45, .25, .6),
+ ([98, 111], 'veins', 13, .1, .22, .2, .3, .1, .4), ([101], 'crystal', 6, .8, .5, .5, .3, .4, .5), ([106], 'crystal', 5, .7, .28, .4, .25, .3, .4), ([110, 47], 'weave', 3, .4, .16, 0, .35, .2, .4),
+ # timber
+ ([7, 46, 81, 87, 88, 89, 84, 85, 83], 'grain', 4, .45, .26, 0, .35, .4, .7), ([82], 'grain', 5, .3, .12, 0, .25, .2, .3), ([90], 'bark', 4, .9, .55, .4, .3, .5, .4), ([91], 'puffs', 3, .5, .3, .5, .3, .2, .5), ([92, 75], 'weave', 2, .3, .12, 0, .25, .2, .3), ([93, 94], 'brushed', 4, .15, .1, .2, .3, .35, .4), ([95], 'cast', 8, .8, .6, .4, .3, .2, .3), ([162], 'weave', 2, .5, .2, .2, .2, .1, .3),
+ # metal: rolled, brushed, cast; rubbed bright at the corners and stained below them
+ ([28, 62, 68, 69, 113, 114, 115, 119], 'brushed', 5, .22, .16, 0, .32, .8, .25), ([50, 117, 51], 'cast', 5, .5, .26, .3, .45, .8, .7), ([52, 53, 118], 'cast', 6, .4, .2, .2, .35, .7, .6), ([54], 'cast', 5, .45, .28, .3, .5, .7, .9), ([65, 29], 'cast', 4, .9, .45, .35, .6, .6, 1.), ([63, 64, 66, 67, 76], 'brushed', 6, .15, .12, 0, .35, .9, .4),
+ # glass, ice, crystal
+ ([9], 'crystal', 9, .5, .26, .55, .3, .3, .3), ([122], 'crystal', 5, .9, .42, .7, .2, .3, .4), ([205], 'crystal', 7, .8, .5, .7, .2, .2, .5), ([204], 'strata', 8, .6, .3, .4, .3, .3, .5), ([201], 'bark', 5, .8, .45, .4, .3, .4, .4), ([216], 'felt', 3, .9, .45, .75, .3, 0, .7), ([217], 'leaves', 6, .9, .55, .8, .3, 0, .9), ([218], 'puffs', 5, .8, .45, .75, .4, 0, .9), ([221], 'blades', 4, .9, .5, .8, .3, 0, .7), ([220], 'weave', 2, .25, .1, .3, .2, 0, .2), ([124, 121, 125, 137, 141], 'cast', 8, .22, .16, .3, .3, .2, .3), ([105], 'puffs', 6, .4, .12, .4, .25, .1, .2), ([126], 'crystal', 4, .7, .3, .3, .3, .3, .6), ([123], 'crystal', 8, .7, .55, .9, .1, .2, .5), ([127], 'cells', 5, .5, .4, .9, .2, .1, .3),
+ ([73, 130, 128, 129, 74, 131, 120, 35, 71, 72, 55, 70, 112, 96, 136], 'none', 4, 0, 0, 0, .25, .3, .1),
+ # signal matter and smart cells
+ ([146, 165], 'maze', 6, .7, .4, .7, .2, .1, .6), ([147], 'cells', 4, .6, .35, .6, .2, .1, .3), ([145, 148], 'cells', 5, .7, .35, .5, .3, .1, .5), ([5], 'none', 4, 0, 0, 0, .1, 0, 0),
+ # growth. Every plant has its own habit
+ ([11], 'leaves', 5, .8, .5, .85, .3, 0, .8), ([97, 152, 177], 'felt', 3, .9, .5, .8, .4, 0, .7), ([150, 176], 'leaves', 6, .9, .55, .85, .3, 0, .7), ([153], 'leaves', 7, .9, .55, .85, .3, 0, 1.), ([151, 178], 'blades', 5, .8, .5, .85, .3, 0, .7), ([18, 195], 'puffs', 6, 1., .5, .85, .25, 0, .7), ([194], 'scales', 9, .9, .5, .85, .25, 0, .8), ([181], 'scales', 8, .8, .5, .9, .2, 0, .7),
+ ([154, 196], 'maze', 5, .9, .5, .9, .2, 0, .8), ([182], 'veins', 8, 1., .55, .85, .25, 0, .8), ([155, 180], 'veins', 7, 1., .55, .9, .25, 0, .7), ([166], 'veins', 9, 1., .5, .85, .25, 0, .8), ([143, 163, 197], 'cells', 6, .8, .5, .9, .2, 0, .7), ([183], 'crystal', 5, .8, .5, .9, .15, 0, .8), ([184], 'weave', 3, .7, .4, .85, .2, 0, .9), ([185], 'scales', 7, .8, .45, .9, .2, 0, .8),
+ ([167], 'bark', 5, 1., .55, .85, .3, 0, .6), ([170, 189], 'bark', 4, .9, .5, .85, .3, 0, .6), ([186], 'bark', 7, 1., .6, .85, .3, 0, .6), ([171, 187], 'veins', 6, 1., .55, .8, .3, 0, .6), ([168, 169], 'needles', 4, .9, .55, .85, .3, 0, .6), ([172], 'weave', 3, .8, .45, .85, .25, 0, .7), ([173, 174, 190, 191], 'blades', 4, .9, .55, .85, .3, 0, .8), ([175], 'needles', 3, 1., .6, .85, .35, 0, .8), ([188], 'blades', 6, .8, .5, .85, .3, 0, .6), ([179, 192], 'scales', 10, .7, .4, .85, .25, 0, .7), ([193], 'leaves', 4, .9, .5, .85, .3, 0, .9),
+ # light sources have a shape inside the glare
+ ([77, 78, 79], 'tube', 4, 0, .35, 0, 0, 0, .3), ([80], 'none', 4, 0, 0, 0, 0, 0, 0), ([161, 144], 'plasma', 11, 0, .45, .6, 0, 0, .8), ([12, 32, 149, 142, 135], 'plasma', 9, 0, .32, .4, 0, 0, .7), ([3, 24, 21, 33, 16, 20, 30, 6, 8, 36, 17, 34], 'none', 4, 0, 0, 0, 0, 0, 0), ([4, 22, 37, 132, 133], 'none', 4, 0, 0, 0, 0, 0, 0),
+ ([2, 14, 19, 23, 25, 26, 27, 134, 138, 139, 140, 156, 203, 207, 211, 213, 233], 'none', 4, 0, 0, 0, .2, 0, .2), ([15, 157, 158, 159, 160, 164, 219], 'none', 4, 0, 0, 0, 0, 0, 0),
+]
+def skins():
+    out = {i: [0]*8 for i in range(256)}
+    for ids, kind, *v in S:
+        for i in ids: out[i] = [P[kind], *v]
+    return out
 LEAF = {11, 97, 143, 150, 151, 152, 153, 154, 155, *range(166, 198), 216, 217, 221}; NONE = {0, 10}
 def hexed(h): return [int(h[i:i+2], 16)/255 for i in (0, 2, 4)]
 def table():
-    seen, rows = set(), []
+    seen, rows, skin = set(), [], skins()
     for ids, v in G: seen |= set(ids)
     missing = [m['id'] for m in MAT if m['id'] not in seen | NONE]
     for m in MAT:
@@ -61,11 +92,12 @@ def table():
         if i == 6: kind = .2                                    # flame is only light
         g = [c*s['glow'][1] for c in hexed(s['glow'][0])] if s['glow'] else [0, 0, 0]; l = [c*s['live'][1] for c in hexed(s['live'][0])]+[s['live'][2]/255] if s['live'] else [0, 0, 0, 0]
         t = [c/255 for c in m['rgba'][:3]]; top = max(max(t), .01); t = [.12+.88*c/top for c in t]
-        rows.append([*g, kind, s['relief'], s['polish'], s['gloss'], s['metal'], *l, *t, s['through'], s['sparkle'], s['mirror'], 0, 0])
+        rows.append([*g, kind, s['relief'], s['polish'], s['gloss'], s['metal'], *l, *t, s['through'], s['sparkle'], s['mirror'], 0, 0, *skin[i]])
     return rows, missing
 def text(rows):
     L = ['class_name CyberMaterialShading', 'extends RefCounted', '# Generated by tools/material_render/shading.py. How each material answers light in the opt-in relief pass.',
-         '# Five RGBA texels a material: own light and kind; relief, polish, gloss, metal; live light and the state at full; tint and let-through; sparkle, mirror.', '# Kind: 1 fixed solid, 0.95 leaf, 0.7 grain, 0.5 liquid, 0.3 gas, 0.2 flame, 0 nothing.', 'const TEXELS := 5', 'const ROWS: Array = [']
+         '# Seven RGBA texels a material: own light and kind; relief, polish, gloss, metal; live light and the state at full; tint and let-through; sparkle, mirror;',
+         '# pattern, size, depth, tone; flat, macro, wear, hue.', '# Kind: 1 fixed solid, 0.95 leaf, 0.7 grain, 0.5 liquid, 0.3 gas, 0.2 flame, 0 nothing.', 'const TEXELS := 7', 'const ROWS: Array = [']
     L += ['\t['+','.join(f'{v:.3f}'.rstrip('0').rstrip('.') if v else '0' for v in r)+f'], # {m["id"]} {m["name"]}' for r, m in zip(rows, MAT)]
     L += [']', '', 'static func create_image() -> Image:', '\tvar image := Image.create(256,TEXELS,false,Image.FORMAT_RGBAF)', '\tfor id: int in ROWS.size():', '\t\tfor t: int in TEXELS: image.set_pixel(id,t,Color(ROWS[id][t*4],ROWS[id][t*4+1],ROWS[id][t*4+2],ROWS[id][t*4+3]))', '\treturn image', '']
     return '\n'.join(L)
