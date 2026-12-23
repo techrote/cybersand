@@ -159,6 +159,17 @@ class HostedBudgetTests(unittest.TestCase):
         self.assertEqual(units(before), units(after))
         self.assertTrue(any(a.weight != b.weight for a, b in zip(after, before)))
 
+    def test_platform_plan_does_not_depend_on_the_planning_host(self):
+        def shards(platform):
+            return [[(row["name"], row["estimated_seconds"]) for row in shard["cases"]]
+                    for shard in subject.platform_plan(platform)["shards"]]
+        for platform in ("linux", "windows"):
+            with self.subTest(platform=platform):
+                with mock.patch("sys.platform", "win32"):
+                    windows_host = shards(platform)
+                with mock.patch("sys.platform", "linux"):
+                    self.assertEqual(shards(platform), windows_host)
+
     def test_expected_cost_never_plans_a_second_wave_of_jobs(self):
         cases = [runner.Case(str(i), (), 1200, 300) for i in range(4 * scheduling.PARALLEL_JOBS)]
         self.assertEqual(subject.plan(cases, platform="windows")["shard_count"], scheduling.PARALLEL_JOBS)

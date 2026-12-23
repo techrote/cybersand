@@ -1793,7 +1793,7 @@ class ArchitectureContextTests(unittest.TestCase):
                 self.assertEqual((output / (name + "-artifacts") / "case.txt").read_text(), name)
 
     def test_graphical_discovery_windows_intake_and_matrix_agree_without_broadening_scope(self):
-        cases = subject.discover_cases()
+        cases = subject.discover_cases(platform="windows")
         by_name = {case.name: case for case in cases}
         self.assertTrue(all(by_name[name].requires_display for name in context.GRAPHICAL_CASES))
         self.assertFalse(context.windows_applicable(subject.Case("unrelated_render", (), 1200, 1, True)))

@@ -96,12 +96,17 @@ def plan(cases: list[runner.Case], *, platform: str) -> dict:
             for index, shard in enumerate(shards)]}
 
 
+def platform_plan(platform: str) -> dict:
+    """Derive one platform's complete plan from source, whatever host asks for it."""
+    return plan([case for case in runner.discover_cases(platform=platform)
+                 if platform == "linux" or runner.architecture_context.windows_applicable(case)], platform=platform)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    plans = {platform: plan([case for case in runner.discover_cases(platform=platform) if platform == "linux" or runner.architecture_context.windows_applicable(case)], platform=platform)
-             for platform in ("linux", "windows")}
+    plans = {platform: platform_plan(platform) for platform in ("linux", "windows")}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(plans, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     for platform, value in plans.items():
