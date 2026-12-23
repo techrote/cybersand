@@ -127,6 +127,7 @@ func drive(job: Dictionary) -> void:
 		for k: String in held.keys(): key(k,false)
 		for i: int in 14: await process_frame   # the pilot lease wants to see neutral after a pause
 		for k: String in step.get("keys",[]): key(k,true)
+		var hopped := {}
 		var from: int = host.latest_snapshot.tick_index
 		while int(host.latest_snapshot.tick_index)-from < int(step.get("max",600)) and not host.simulation_worker.has_failed():
 			await process_frame
@@ -138,8 +139,21 @@ func drive(job: Dictionary) -> void:
 				seen = wb.route.progress
 				print("MAP step ",seen," tick ",tick," at ",pose().position.round())
 			if tick-said >= int(job.get("say",150)): said = tick; print("MAP t ",tick," pos ",pose().position.round()," rot %.2f" % float(pose().get("rotation",0.0))," keys ",step.get("keys",[]))
+			# "hop":[x,...] taps Space once as each x is passed, "twice" adds the second jump near the top
+			for h: Variant in step.get("hop",[]):
+				if h in hopped: continue
+				var x: float = pose().position.x
+				if (x >= float(h)) == ("D" in step.keys) and absf(x-float(h)) < 40.0:
+					hopped[h] = tick
+					key("Space",true)
+			for h: Variant in hopped:
+				if tick-int(hopped[h]) == 16: key("Space",false)
+				if step.get("twice",false) and tick-int(hopped[h]) == 26: key("Space",true)
+				if step.get("twice",false) and tick-int(hopped[h]) == 40: key("Space",false)
 			if step.has("until") and holds(step.until): break
-		if step.has("fly"): await fly(step,start)
+		if step.has("fly"):
+			await fly(step,start)
+			last = Time.get_ticks_usec()
 		if step.has("shot"):
 			await pause(true)
 			await shot(step.shot,step.get("view",[]))
