@@ -50,6 +50,23 @@ a switch for it. Weight, bite, engine, brake and deck hold are separate numbers.
 | Trials Rat | Charged hop, best climber | The last of the charge flips it |
 | Gyrocrate | Flywheel shoves a 672 cell slab | Keeps shoving after you let go |
 
+## Machine roster
+
+All 47 articulated machines were placed on loose planks and slabs in stock form,
+driven with key presses and restarted. None raised a fault or a hold, and every
+restart gave new bodies. `tools/demolition/evidence/roster.json` has each row.
+
+| Verdict | Machines |
+|---|---|
+| Drives on loose pieces | 46 of 47 |
+| Rests on them, does not roll | Gemini. It moves only on its thrusters, Space and Shift, and is the same on plain floor |
+| Leaves the ground at once, so contact is brief | Luna, Rocketblade, Tricopter, Needlejet, Heavylift, Skimmer |
+| Offered in the shift, overpowered | 11 of these, plus the Scout and Centipede tanks |
+| Holds a loose piece but cannot drag it far | Winchbug |
+
+The tanks were checked separately. Scout and Centipede cannot climb the 14-cell
+spill or the 28-cell block. Loose Cannon and Trials Rat clear both.
+
 ## How it is built
 
 - `tools/demolition/site.py` draws the site as one packed Play sheet, with looks.
