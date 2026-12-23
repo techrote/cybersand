@@ -50,7 +50,7 @@ TREES = ("native", "godot/scripts", "godot/shaders", "materials/catalogue", "doc
          "tools/material_catalogue", "tools/lcb")
 # Written once, after the source commit exists. There is no refresh or working-tree admission.
 SUCCESSOR: dict | None = {
-    "source_commit": "376b5e9d8233ec4d630c811f654354463523a813",
+    "source_commit": "fc30c9bb31719064bcd1b9709a20b32b03878107",
     "inputs_lf_sha256": {
         "docs/reference/liquid-policy-wire-vectors.json":
             "ae1da2ce9a532b4ed49ee6ff87a9a1f8cae0d5880e647e82a34595ddc03ce22a",
@@ -161,7 +161,7 @@ SUCCESSOR: dict | None = {
         "tools/lcb/policy_contract.py":
             "8f4f716e1765567d9bc7f3e5be30f9f23178fa96bc9c77023fc2fb852e791f98",
         "tools/material_catalogue/compiler.py":
-            "d1e3031214396f164f1dd21c15ecf73599b613f9b0b09bad80e5633d64101e60",
+            "b74b5a069af17a0f8634c487142ffa5252f76e03f4d1be2817a6b8d5c4fc6480",
         "tools/material_catalogue/native_capabilities.py":
             "1b20bd467e62e5f64c293ee7cb3f087c3d386a577a62a3bd669fbf857d8a3ccf",
     },

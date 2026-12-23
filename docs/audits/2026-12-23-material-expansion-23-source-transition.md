@@ -8,7 +8,7 @@ scope: Recorded source-only boundary; no execution or acceptance authority
 
 - Mission: **MATERIAL-EXPANSION-23**.
 - Predecessor, main's 198-slot source: `7f34f8d926275ec1faac59af2bec31ccf77c2829`.
-- Reviewed source checkpoint: `376b5e9d8233ec4d630c811f654354463523a813`; tree `f4a81bb5b32fea900666f67d53ac9352bd9dbd30`.
+- Reviewed source checkpoint: `fc30c9bb31719064bcd1b9709a20b32b03878107`; tree `2c7b3518655059f5b536b4add74330121a47129a`.
 - Last native source the predecessor's own chain admits: `b04e220de32c702150799740214baf2d2720a6ac`.
 
 ## What is admitted
@@ -91,5 +91,5 @@ Pins identify reviewed bytes. They are not execution, performance or owner accep
 | `tools/lcb/derive_capability_matrix.py` | `8ccea6c3bca94116e1714fd4a2ae0b3bbef046e604c4ffe734bca46c54b5d5ea` | `8ccea6c3bca94116e1714fd4a2ae0b3bbef046e604c4ffe734bca46c54b5d5ea` |
 | `tools/lcb/native_policy_artifacts.py` | `1eba32bb3e3e80a4d6cb62219287421abee454b32865cde183bd2d451523c230` | `1eba32bb3e3e80a4d6cb62219287421abee454b32865cde183bd2d451523c230` |
 | `tools/lcb/policy_contract.py` | `8f4f716e1765567d9bc7f3e5be30f9f23178fa96bc9c77023fc2fb852e791f98` | `8f4f716e1765567d9bc7f3e5be30f9f23178fa96bc9c77023fc2fb852e791f98` |
-| `tools/material_catalogue/compiler.py` | `0ecf5db60ace5d1793315be317760bab89ca7cfb6a42b322b1ded72da821b748` | `d1e3031214396f164f1dd21c15ecf73599b613f9b0b09bad80e5633d64101e60` |
+| `tools/material_catalogue/compiler.py` | `0ecf5db60ace5d1793315be317760bab89ca7cfb6a42b322b1ded72da821b748` | `b74b5a069af17a0f8634c487142ffa5252f76e03f4d1be2817a6b8d5c4fc6480` |
 | `tools/material_catalogue/native_capabilities.py` | `1b20bd467e62e5f64c293ee7cb3f087c3d386a577a62a3bd669fbf857d8a3ccf` | `1b20bd467e62e5f64c293ee7cb3f087c3d386a577a62a3bd669fbf857d8a3ccf` |
