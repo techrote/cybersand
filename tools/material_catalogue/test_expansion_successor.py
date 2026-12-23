@@ -93,7 +93,7 @@ class SourceBoundary(unittest.TestCase):
         pins.pop("native/new.cpp"); pins["native/src/world.cpp"] = "0" * 64; self.refuse("source pin mismatch")
         pins.update(original)
         for value in (commit[:7], None, "0" * 40):
-            self.route["source_commit"] = value; self.refuse("source")
+            self.route["source_commit"] = value; self.refuse("source|ancestry")
         self.route["source_commit"] = expansion.PREDECESSOR; self.refuse("source")
         with patch.object(expansion, "SUCCESSOR", None): self.refuse("missing complete")
 

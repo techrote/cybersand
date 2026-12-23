@@ -51,12 +51,12 @@ class MegafloraFallbackFacts(unittest.TestCase):
             self.check()
 
     def test_new_grass_does_not_inherit_hard_surface(self):
-        self.replace("cell_world.gd", ", LIVING_LATTICE:", ", LIVING_LATTICE, MEADOW_GRASS:")
+        self.replace("cell_world.gd", ", SWOLLEN_CLAY:", ", SWOLLEN_CLAY, MEADOW_GRASS:")
         with self.assertRaisesRegex(parity.ParityError, "fallback/hard-surface"):
             self.check()
 
     def test_new_hard_tissue_does_not_inherit_granular_support(self):
-        self.replace("interaction_policy.gd", ", 134, 138, 139, 140:", ", 134, 138, 139, 140, 181:")
+        self.replace("interaction_policy.gd", ", 140, 203, 207, 211, 213, 233:", ", 140, 181, 203, 207, 211, 213, 233:")
         with self.assertRaisesRegex(parity.ParityError, "fallback/granular-support"):
             self.check()
 

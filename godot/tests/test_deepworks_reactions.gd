@@ -109,16 +109,16 @@ func _scan(exhibit: Dictionary, cells: PackedByteArray) -> Dictionary:
 	var lower := PackedInt32Array()
 	var sum_y := PackedInt32Array()
 	var mean_y := PackedFloat32Array()
-	counts.resize(132)
-	lower.resize(132)
-	sum_y.resize(132)
-	mean_y.resize(132)
+	counts.resize(235)
+	lower.resize(235)
+	sum_y.resize(235)
+	mean_y.resize(235)
 	var rect: Rect2i = exhibit["observation"]
 	var district_y: int = (int(exhibit["district"]) >> 2) * 256
 	for y: int in range(rect.position.y, rect.end.y):
 		for x: int in range(rect.position.x, rect.end.x):
 			var material: int = cells[(y * 1024 + x) * 2]
-			if material >= 132 or material == 10:
+			if material >= 235 or material == 10:
 				_expect(false, "Invalid native material in copied exhibit packet")
 				continue
 			counts[material] += 1

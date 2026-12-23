@@ -13,11 +13,11 @@ const PaletteSelector = preload("res://scripts/palette_shader_selector.gd")
 # Source edits fail closed until this proof is renewed.
 const PALETTE_PROGRAMS := [
 	# MATERIAL-EXPANSION-23 changes burning and adds authored looks. apply_vapour_trail is unchanged.
-	"c3d20b9e826b813715f72e5c432163dbfd3333177717d1b7e7e7eca0aed262ca", # expansion canonical
-	"4f275ff02e8546ca36033c2f8a082fbe5e195833276a063f544d9682691bb097", # expansion angle_literal
-	"901f63561132c3b09b1ce8eb13e6f7bba9359c7259655dc740a1745292ba8bc0", # expansion angle_full_history_literal
-	"1a754ac6f37d0c79fbe12cb37d395a95550a7986b470aaa19748c03d5ef13e78", # expansion angle_006a
-	"bb20c6f552ef463a75d489dd594bf70275276a9a54accf10b2ed5201fc116dc0", # expansion angle_full_history_006a
+	"a8a48da3f14ab31a13be5e44eacbc31e73803eb172f37f1129553d62027a1939", # expansion canonical
+	"2746915a3eca481c995dfb6116259a4f47d0e5fadc90c815c6ae30a1a95eaac5", # expansion angle_literal
+	"b3a1d37d4d732b70a659868ebc4adbebdeacdb94b858d43f0ea8409676794a13", # expansion angle_full_history_literal
+	"c77d086e16a2a7e3915e5a9b7f98042efa2335bea29b42a68fe64c03a79e3aeb", # expansion angle_006a
+	"ee673ab87c2903aacf07557be75323ec6c8ccd19a90f0a8ebd566c693cefb26a", # expansion angle_full_history_006a
 	# Q9 adds absorption tint and retains the exact zero-strength early return
 	# in apply_vapour_trail. Registration changes no shader or sampling law.
 	"919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396", # cumulative canonical

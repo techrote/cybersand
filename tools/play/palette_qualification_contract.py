@@ -50,9 +50,9 @@ MAIN_DOMAIN_PRODUCERS = {
     'godot/scripts/palette_shader_selector.gd': '2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb',
 }
 MAIN_DOMAIN_PROGRAMS = {
-    'c3d20b9e826b813715f72e5c432163dbfd3333177717d1b7e7e7eca0aed262ca': {
-        'variant_sha256': 'c0bed8f078f976d638f55791de0a3da0b6cabaab5b43d3f228fb3f78dfa76f51',
-        'helper_sha256': '1300f2658ff6aefd0a50384ea5fdd90f676ae501247c9d266c04b3dc657fe230',
+    'a8a48da3f14ab31a13be5e44eacbc31e73803eb172f37f1129553d62027a1939': {
+        'variant_sha256': '267f6b9f7fa34d5b383c94e87abc4673e0630210ed616496c7e26b97b5c3ad80',
+        'helper_sha256': '5a588dd42de081d8cb2d7ce444c1e600d276d2a6df11286f122b4021adf20223',
         'selector_sha256': '22a6ef4312de2308ee5527729436a25d2f26e88d30188f55a8e30949d3d2a11b',
     },
     '919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396': {

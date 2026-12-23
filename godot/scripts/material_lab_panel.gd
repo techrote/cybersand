@@ -651,7 +651,7 @@ func _refresh_candidate(preferred_slot: int = -1) -> void:
 		var rgba: Array = candidate.descriptor.rgba
 		_colour.color = Color8(rgba[0],rgba[1],rgba[2],rgba[3])
 		_hard.button_pressed = candidate.capabilities.hard_surface
-		_hard.disabled = int(candidate.target_id) == 198
+		_hard.disabled = int(candidate.target_id) == 235
 		_granular.button_pressed = candidate.capabilities.granular_support
 		_visual.select(int(candidate.appearance.visual_state_source))
 		var supported: bool = int(candidate.descriptor.kernel) in [18,23,25]
@@ -961,7 +961,7 @@ func _refresh_reaction_fields() -> void:
 		_reaction_fields.probability.value = rule.probability
 		_reaction_fields.match.select(int(rule.match))
 	else:
-		_reaction_report.text = "Duplicate a reactive material (for example Salt) to edit its authored rules. Powder 198 has no admitted pair-rule consumer."
+		_reaction_report.text = "Duplicate a reactive material (for example Salt) to edit its authored rules. The new powder has no admitted pair-rule consumer."
 	for endpoint: String in ["first","second"]:
 		var controls: Dictionary = _effect_fields[endpoint]
 		controls.kind.disabled = rule.is_empty()

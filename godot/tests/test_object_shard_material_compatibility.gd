@@ -47,7 +47,7 @@ func run() -> void:
 					check(material < 167 or material >= 198,"flora excluded from rigid inventory")
 		var point := Vector2i(17,20)
 		check(not world.object_shard_edit_cell(point,10,0,0,213).get("ok",false),"reserved ID refusal")
-		check(not world.object_shard_edit_cell(point,198,0,0,213).get("ok",false),"out-of-catalogue refusal")
+		check(not world.object_shard_edit_cell(point,235,0,0,213).get("ok",false),"out-of-catalogue refusal")
 		check(not world.object_shard_edit_cell(point,7,256,0,213).get("ok",false),"unsupported ordinary state refusal")
 		check(not world.object_shard_edit_cell(point,3,0,0,213).get("ok",false),"invalid Water tuple refusal")
 		check(exact(world.object_shard_inspect_cell(point),167),"refusals preserve original payload")

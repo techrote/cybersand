@@ -3450,6 +3450,7 @@ uniform bool finish_enabled = false;
 uniform sampler2D finish_texture : filter_nearest, repeat_disable;
 uniform sampler2D finish_lut : filter_nearest, repeat_disable;
 const int FIRST_STATE_LOOK = 198;
+const int LAST_STATE_LOOK = 234;            // unallocated IDs above it keep the magenta error colour
 
 vec4 look_texel(int row, int texel) {
 	return texelFetch(finish_lut, ivec2(texel, row), 0);
@@ -3462,7 +3463,7 @@ int look_row(vec2 pixel, int material_id) {
 		int look = int(floor(textureLod(finish_texture, cell, 0.0).r * 255.0 + 0.5));
 		if (look != 0 && int(look_texel(look, 4).g + 0.5) == material_id) return look;
 	}
-	return material_id >= FIRST_STATE_LOOK ? material_id : 0;
+	return material_id >= FIRST_STATE_LOOK && material_id <= LAST_STATE_LOOK ? material_id : 0;
 }
 
 // Surface tone, -1 dark to 1 light. Everything is world-anchored and cell-sized.

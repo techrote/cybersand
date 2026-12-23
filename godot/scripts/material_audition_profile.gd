@@ -5,7 +5,7 @@ extends RefCounted
 const SCHEMA := "cybersand.material-audition.profile"
 const VERSION := 1
 const MAX_BYTES := 65536
-const MAX_MATERIALS := 198
+const MAX_MATERIALS := 235
 const MAX_REACTIONS := 56
 const JsonParser = preload("res://scripts/material_lab_experiment.gd")
 
@@ -58,7 +58,7 @@ static func validate_profile(value: Variant, state: Dictionary) -> Dictionary:
 	if not _integer(value.schema_version,VERSION,VERSION) or not _ascii_id(value.profile_id):
 		return _fail("Use material profile version 1 and a 1–64 character ASCII profile identity (letters, digits, dash, underscore or dot).")
 	if not value.materials is Array or value.materials.size() > MAX_MATERIALS or not value.reactions is Array or value.reactions.size() > MAX_REACTIONS:
-		return _fail("A material profile is limited to 198 material entries and 56 reaction entries.")
+		return _fail("A material profile is limited to 235 material entries and 56 reaction entries.")
 	var out := defaults(str(value.profile_id))
 	var seen := {}
 	for entry: Variant in value.materials:

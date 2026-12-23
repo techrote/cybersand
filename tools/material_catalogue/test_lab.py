@@ -280,7 +280,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual((self.directory / "preset.json").read_bytes(), (self.directory / "preset2.json").read_bytes())
 
     def test_reusable_example_presets_validate_against_the_same_source(self):
-        fixtures = lab.ROOT / "materials/catalogue/fixtures/megaflora-002"
+        fixtures = lab.ROOT / "materials/catalogue/fixtures/expansion-23"
         powder = lab.import_candidate(fixtures / "lab-synthetic-powder-v1.json")
         quench = lab.import_candidate(fixtures / "lab-zero-threshold-quench-v1.json")
         self.assertEqual(powder["candidate"]["target_id"], compiler.SYNTHETIC_MATERIAL_ID)

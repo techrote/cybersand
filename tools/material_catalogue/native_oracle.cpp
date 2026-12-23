@@ -271,7 +271,7 @@ unsigned projection(unsigned id, unsigned state_a, unsigned state_b, unsigned wa
     if (id == 165U) return state_a != 0U ? 255U : (state_b & 128U) != 0U ? 128U : 0U;
     // Logic and sense cells 222-226: a live pulse (countdown 1-4) = 255; a tripped or
     // refractory cell, and a delay cell still counting = 96; idle = 0.
-    if (id >= 222U && id <= 226U)
+    if (id >= 222U && id <= 226U && id < c::kMaterialDefinitions.size())
         return state_a >= 1U && state_a <= 4U ? 255U : state_b != 0U || (id == 222U && state_a != 0U) ? 96U : 0U;
     const auto source = id < c::kVisualStateSources.size() ? c::kVisualStateSources[id] : 0U;
     if (source == 2U) return state_b;

@@ -6,7 +6,7 @@ const MegafloraStarts = preload("res://scripts/megaflora_starts.gd")
 const Appearance = preload("res://scripts/material_appearance_lut.gd")
 const FIRST_FLORA := 167
 const LAST_FLORA := 197
-const ALLOCATED_SLOTS := 198
+const ALLOCATED_SLOTS := 235
 const DEFAULT_PLAY_TICKS := 512
 var direct_native_smoke: Dictionary = {}
 var expected_native_sha256 := ""
@@ -87,7 +87,7 @@ func native_endpoint_smoke(bridge: Variant,policy: PackedInt32Array) -> bool:
 func megaflora_authoring() -> bool:
 	if not await fresh(): return false
 	var ids: PackedInt32Array = worker.paint_materials()
-	check(ids.size()==197 and 0 in ids and LAST_FLORA in ids and 10 not in ids,
+	check(ids.size()==234 and 0 in ids and LAST_FLORA in ids and 10 not in ids,
 		"actual PAINT owner exposes197 valid slots including eraser")
 	var points := PackedInt32Array()
 	for id: int in range(FIRST_FLORA,LAST_FLORA+1): points.append_array(PackedInt32Array([32+(id-FIRST_FLORA)*5,80,id]))

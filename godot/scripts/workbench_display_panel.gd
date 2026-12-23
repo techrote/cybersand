@@ -15,7 +15,7 @@ var values := DEFAULTS.duplicate(true)
 var _mode := OptionButton.new()
 var _screen := OptionButton.new()
 var _size := OptionButton.new()
-var _size_label := Label.new()
+var _size_label: Label
 var _cells := OptionButton.new()
 var _edges := OptionButton.new()
 var _fill := CheckBox.new()
