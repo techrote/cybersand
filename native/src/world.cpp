@@ -4716,7 +4716,17 @@ bool World::update_cell(std::int64_t x, std::int64_t y, JobEffects* effects) {
     // A retained authoritative cell under a transient body mask is reconciled by
     // the bounded body/cell overlap path. It must not execute a cellular kernel
     // using the body occupancy proxy as source or contact authority.
-    if (obstacle_at(x, y) != 0U) return false;
+    if (obstacle_at(x, y) != 0U) {
+        // One exception, which only ever removes: a slat whose shutter has let go of it must not
+        // stay behind, unseen and solid, for as long as something leans on it.
+        if (material == Material::ShutterSlat) {
+            const auto above = stored_material(x, y - 1);
+            if (above != material && !(above == Material::ShutterCell && stored_state_b(x, y - 1) == 1U))
+                return write_cell(x, y, Material::Empty, 0U, 0U, effects, false, false,
+                    {QuantityKind::KernelConversion, quantity_kernel_rule(kMaterialKernels[static_cast<std::uint8_t>(material)])});
+        }
+        return false;
+    }
     const auto kernel = kMaterialKernels[static_cast<std::uint8_t>(material)];
     const KernelReadCursor cursor{*this, source_chunk, source_address, x, y};
     if (behaviour_profile_count_ != 0U) {

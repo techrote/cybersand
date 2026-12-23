@@ -181,11 +181,11 @@ func drive(job: Dictionary) -> void:
 			for h: Variant in step.get("hop",[]):
 				if h in hopped: continue
 				var x: float = pose().position.x
-				if (x >= float(h)) == ("D" in step.keys) and absf(x-float(h)) < 40.0:
+				if (x >= float(h)) == ("D" in step.keys or "W" in step.keys) and absf(x-float(h)) < 40.0:
 					hopped[h] = tick
 					key("Space",true)
 			for h: Variant in hopped:
-				if tick-int(hopped[h]) == 16: key("Space",false)
+				if tick-int(hopped[h]) == int(step.get("hold",16)): key("Space",false)
 				if step.get("twice",false) and tick-int(hopped[h]) == 26: key("Space",true)
 				if step.get("twice",false) and tick-int(hopped[h]) == 40: key("Space",false)
 			# "tap":{key:[period,hold]} presses a key in a steady rhythm

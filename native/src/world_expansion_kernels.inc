@@ -640,8 +640,9 @@ case RuleKernel::Expansion: {
         return changed;
     }
     case Material::ShutterSlat: {
-        const auto above = cursor.visible(x, y - 1);
-        const bool hung = above == material || (above == Material::ShutterCell && state_b(x, y - 1) == 1U);
+        // What really hangs above, not the body that may be pressed over it.
+        const auto above = stored_material(x, y - 1);
+        const bool hung = above == material || (above == Material::ShutterCell && stored_state_b(x, y - 1) == 1U);
         if (!hung) {
             if (!lifecycle_due) return wait();
             return put(x, y, Material::Empty);

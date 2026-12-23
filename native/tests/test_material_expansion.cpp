@@ -80,6 +80,14 @@ void signals_and_gates() {
         bool live = false; for (int t = 0; t < 120; ++t) { (void)p.tick(); live = live || p.stored_state_a(20, 4) != 0; }
         CHECK(live == (where == 2 || (lens && where == 0)));
     }
+    // a shutter with a body pressed into its slats: shut it stays whole, open it leaves nothing behind
+    for (const bool open : {false, true}) {
+        auto p = world(); fill(p, 20, 10, 4, 1, Material::ShutterCell); fill(p, 18, 31, 9, 1, Material::Wall); p.set(22, 9, Material::Synaptech); p.set(22, 8, Material::ThermoCell); p.set(21, 7, Material::Wall); p.set(23, 7, Material::Wall);
+        run(p, 400); CHECK(count(p, Material::ShutterSlat) == 80);     // a new head starts let down
+        p.configure_transient_obstacles({0, 0, N, N}); for (int y = 20; y < 26; ++y) for (int x = 22; x < 30; ++x) CHECK(p.set_transient_obstacle(x, y, 1));
+        run(p, 200); CHECK(count(p, Material::ShutterSlat) == 80); if (open) p.set(22, 7, Material::Lava);
+        run(p, 400); CHECK(count(p, Material::ShutterSlat) == (open ? 0 : 80));
+    }
     // a lamp fades after a pulse; beside a mesh that remembers one it stays lit, asleep, until an Inhibitor clears the mesh
     for (const bool mesh : {false, true}) {
         auto l = world(); fill(l, 10, 30, 10, 1, Material::Synaptech); l.set(20, 30, mesh ? Material::MemoryMesh : Material::Synaptech); fill(l, 21, 27, 7, 6, Material::SignalLamp); l.set(9, 30, Material::ThermoCell); fill(l, 7, 31, 3, 1, Material::Wall); fill(l, 7, 29, 1, 2, Material::Wall); l.set(8, 30, Material::Lava);

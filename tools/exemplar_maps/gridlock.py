@@ -4,7 +4,7 @@ from props import *
 W, H, T = 2048, 1280, 24; FL = [328, 616, 904, 1192]; X0, X1 = 64, 1984; TALL = 186
 def draw():
     m = Map('gridlock', 'Gridlock Mine', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. A/D run, Space jumps twice, Shift slides. Take the idol. Run.'; m.fog, m.par = .25, .35; m.lighting = dict(ambient=.52, light=1.2, relief=1.1, shadow=.85, mirror=.9, foliage=1.)
-    m.ride('gyrocube', 'Winds up, launches, bursts once in the air and rolls up walls. The best climber.'); m.ride('arcadelander', 'Fly it. Quick turns, strong airbrake; tight but the rooms are made for it.'); m.ride('monowheel', 'One wheel, all balance. For people who like trouble.')
+    m.ride('gyrocube', 'Winds up, launches, bursts once in the air and rolls up walls. The best climber.'); m.ride('arcadelander', 'Fly it. Quick turns, strong airbrake; tight but the rooms are made for it.');
     r = rng(5); MS = (DEEP, BASALT, 'slate', DEEP, 'cobblestone', DEEP, 'steel-plate@steel-scored', KILN); F.rect(0, 0, W, H, DEEP)
     q = noise(W, 300, 3, 1.)
     for j in range(0, H, T):                               # square-cut rock: courses of tiles, with seams of plate and brick

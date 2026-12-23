@@ -29,7 +29,7 @@ def draw():
     P.rect(0, L2, W, H-L2, DEEP).rect(10, L2, W-20, 5, WETROAD); C = L2-150
     P.rect(10, C-36, 1810, 36, SOOT).rect(10, C-3, 1810, 3, OXIDE); B.rect(10, C-10, W-20, 170, KILN); [B.rect(x, C, 60, 150, MATTE) for x in range(60, 1980, 130)]; bundle(D, 10, 1820, C+8, 3, 8)
     for x in range(150, 1700, 100): [D.rect(x+j*16, L2-40, 10, 40, ('painted-steel', OXIDE, 'brass-panel')[(x//100+j) % 3]).poly([(x+j*16, L2-40), (x+j*16+10, L2-40), (x+j*16+5, L2-54)], (LR, AM, 'wrought-iron')[(x//100) % 3]) for j in range(4)]
-    [floodlamp(D, x, C+26, (AM, MG, CY)[k % 3], 20) for k, x in enumerate(range(120, 1980, 155))]; sign(D, 1560, C+40, 'ARSENAL 4', AM, 3); sign(D, 960, C+44, 'NO NAKED FLAME', LG if False else MG, 2); ramp(P, 2038, L2-34, 1900, L2, 40, 'asphalt', DEEP, ease=40)
+    [floodlamp(D, x, C+26, (AM, MG, CY)[k % 3], 20) for k, x in enumerate(range(120, 1980, 155))]; sign(D, 1560, C+40, 'ARSENAL 4', AM, 3); sign(D, 960, C+44, 'NO NAKED FLAME', LG if False else MG, 2)
     def sense(x, *to, row=C-14): eye(P, x, C); wire(P, (x, C-3), (x, row)); [wire(P, (x, row), (a, row), (a, b)) for a, b in to]
     # gas racks: one spark, three cages, then the sprinklers
     for x in (1500, 1400, 1300): cage(P, x, C+12, 56, 30); P.rect(x+20, C-3, 14, 9, MATTE); P.rect(x-4, C+13, 1, 1, 'glow-plug'); wire(P, (x-4, C-14), (x-4, C+12))
@@ -38,7 +38,7 @@ def draw():
     [mine(P, x, L2, 46) for x in (1640, 1120, 560, 380)]
     for x in (1080, 1000, 920): curtain(P, x, C+1, 80, 'thermite-brick', 6); sense(x+26, (x-2, C+1), row=C-20)
     # the speed door and the magazine
-    x = 700; P.rect(x-8, C, 28, 40, SOOT).rect(x-10, C+38, 32, 5, BAND).rect(x, C+43, 12, 1, 'shutter-cell').rect(x, C+44, 12, L2-C-44, 'shutter-slat').rect(x+6, C, 1, 43, SYN); sense(840, (x+6, C)); sign(D, 730, C+50, 'FASTER', LR if False else AM, 2)
+    x = 700; P.rect(x-8, C, 28, 40, SOOT).rect(x-10, C+38, 32, 5, BAND).rect(x, C+43, 12, 1, 'shutter-cell').rect(x, C+44, 12, L2-C-44, 'shutter-slat').rect(x+6, C, 1, 43, SYN); sense(990, (x+6, C), row=C-28); sign(D, 730, C+50, 'FASTER', LR if False else AM, 2)
     for n, x in enumerate((590, 500, 410, 320)): pot(P, x, C+1, ('gunpowder', 'oil')[n % 2], 29, 15); sense(x+28, (x, C), row=C-20)
     # last bridge: out over the drop, and the whole rack goes up for you
     P.rect(40, C+34, 200, 3, MATTE); q = neon(P, 52, C+12, 'CLEAR', LG, 3); sense(250, (246, C+2), row=C-26); wire(P, (246, C+2), (246, q), (142, q)); [rockets(P, x, C+36, (CY, MG, AM, CY)) and wire(P, (246, C+34), (246, C+34)) for x in ()]; door(D, 16, L2, 40, 70, haz=True)
@@ -50,4 +50,6 @@ def draw():
 _g = lambda k, until, t=1500, **q: dict(keys=[k], until=until, max=t, **q)
 A = [_g('D', 'x>560', shot='v1'), _g('D', 'x>1000', shot='v2'), _g('D', 'x>1500', shot='v3'), _g('D', 'x>1935'), dict(keys=['S'], until='y>600', max=600, shot='v4'), dict(keys=['S'], max=80)]
 B_ = [_g('A', 'x<1330', shot='v5'), _g('A', 'x<930', shot='v6'), _g('A', 'x<480', shot='v7'), _g('A', 'x<120', 1500, shot='v8')]
-DRIVE = A+B_; LEGS = dict(a=((70, L1-22), A), b=((1960, L2-60), B_))
+DRIVE = A+B_; _w = lambda q: {**q, 'keys': [{'D': 'W', 'A': 'S', 'S': 'Shift'}[k] for k in q['keys']]}
+LEGS = dict(wheels=(None, [_w(q) for q in A+B_]), a=((70, L1-22), A), b=((1960, L2-60), B_))
+LEGS['door'] = ((1100, L2-20), [dict(keys=['S'], max=300, shot='d0'), *[dict(keys=['S'], max=200, shot=f'd{k}') for k in range(1, 5)]]); LEGS['push'] = ((1100, L2-20), [dict(keys=['S'], max=1700, shot='p0')])

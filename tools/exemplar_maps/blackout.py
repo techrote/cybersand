@@ -5,7 +5,7 @@ W, H = 2048, 896
 ROOF = [(0, 300, 330), (344, 640, 350), (670, 960, 330), (1004, 1240, 352), (1284, 1540, 374), (1570, 1800, 356), (1844, 2048, 380)]   # x0, x1, roof row
 def draw():
     m = Map('blackout', 'Blackout', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. W drives, S reverses, A and D lean, Space hops, Shift brakes, C rights you.'; m.fog, m.par = .3, .45; m.lighting = dict(ambient=.42, light=1.35, relief=1., shadow=.7, mirror=1.)
-    m.ride('trialsbike', 'Lighter and quicker. Hold Space before a lip, let go on it.'); m.ride('gyrocube', 'D rolls, Space launches, Space again bursts. Grip the far wall if you come up short.'); m.ride('monowheel', 'D drives. Good luck.'); m.ride('acrobat', 'On foot, two jumps and a glide.'); m.ride('arcadelander', 'Cheating, with style. Fly it and land on the plates.')
+    m.ride('trialsbike', 'The hard way. Hold Space before a lip, let go on it, and lean or it will throw you.'); m.ride('gyrocube', 'D rolls, Space launches, Space again bursts. Grip the far wall if you come up short.'); m.ride('acrobat', 'On foot, two jumps and a glide.'); m.ride('arcadelander', 'Cheating, with style. Fly it and land on the plates.')
     F.rect(0, 0, W, H, SYN); F.rect(0, 180, W, 300, 'memory-mesh'); F.rect(0, 330, W, 600, 'fire-char'); F.ell(300, 130, 56, 56, 'puffball-colony').ell(284, 120, 46, 46, SYN); skyline(F, 620, 91, 220, 430, 'fire-char', lit=.012, neon=False); skyline(F, 700, 92, 120, 320, SOOT, lit=.01, neon=False)
     P.rect(0, H-40, W, 40, WETROAD).rect(0, H-44, W, 4, DEEP); [D.rect(x, H-41, 30, 2, 'wax-block') for x in range(10, W, 70)]
     words = ('NOODLE', 'HOTEL', 'SYNTH', 'PAWN', 'ARCADE', 'CLINIC', 'GRID'); ms = (LA, LR, LG, LA, LR, LG, LA)
@@ -47,3 +47,7 @@ def draw():
 G = lambda until, t=700, **q: dict(keys=['W', 'D'][:1], until=until, max=t, **q)
 DRIVE = [G('x>210', shot='c0')]+[G(f'x>{ROOF[n][0]+90}', 900, shot=f'c{n}') for n in range(1, 6)]+[G('x>1930', 900), dict(keys=['Shift'], max=260, shot='c7')]
 LEGS = {f'r{n}': ((ROOF[n][0]+90, ROOF[n][2]-16), [G(f'x>{ROOF[n+1][0]+80}', 700, shot='j')]) for n in range(6)}
+def alt(key):
+    """the same run for rides that need the hop: hold Space into each lip, let go on it"""
+    lips = [b-30 for a, b, y in ROOF[:-1]]; return [dict(keys=[key], until=f'x>{ROOF[n+1][0]+90}', max=900, hop=[lips[n]], shot=f'c{n}') for n in range(6)]
+LEGS |= dict(bike=(None, alt('W')), cube=(None, alt('D')), foot=(None, [dict(q, twice=True) for q in alt('D')]))

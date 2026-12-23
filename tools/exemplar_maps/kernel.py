@@ -69,7 +69,7 @@ def draw():
     for x in (640, 930): wire(P, (x-1, top+3), (x-1, top+12)); rockets(P, x, top+12, (CY, MG, AM, CY, MG))
     for x in (360, 500, 1080, 1220): wire(P, (x, top+3), (x, top+9)); pot(P, x, top+10)
     P.rect(1366, top, 40, 7, MATTE); door(D, 1420, fl(6, 1420), 40, 62, haz=True)
-    m.ride('gyrocube', 'Winds up, launches, bursts once in the air and rolls up walls.'); m.ride('arcadelander', 'Fly it down. Quick turns and a strong airbrake.'); m.ride('monowheel', 'One wheel, all balance.')
+    m.ride('gyrocube', 'Winds up, launches, bursts once in the air and rolls up walls.'); m.ride('arcadelander', 'Fly it down. Quick turns and a strong airbrake.');
     m.actor('acrobat', 120, FL[0]-24); S = lambda k, x, label, brief, w=70: m.step(label, x-w//2, fl(k, x)-96, w, 100, brief)
     S(0, 1180, 'Into the scrap', 'Run right. Something will salute.'); S(1, 1000, 'Light the seam', 'Left now. The roof burns, then the floor.'); S(2, 700, 'Hold your breath', 'Glass cages, bad air. One touch sets off three.'); S(3, 940, 'Through the ice', 'The wall is only glass. Keep left.'); S(3, 460, 'Past the lava fall', 'Fire into brine. Do not wait to look.')
     S(4, 640, 'Outrun the cistern', 'It empties behind you.'); S(4, 1140, 'Sodium', 'Over the grate, then look back.'); S(5, 900, 'Slag rain', 'All the way left. Do not stop.'); S(5, 230, 'Out of the fire', 'Last drop.'); S(6, 800, 'The kernel', 'Say hello to the machine.'); S(6, 1330, 'Unlocked', 'It was waiting for you.')
