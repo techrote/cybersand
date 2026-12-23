@@ -47,7 +47,7 @@ def draw():
     # ================= 4 FROST: a glass wall, a lava fall into the brine
     for x in range(170, 1390, 34): c = ce(3, x); q = 14+(x*7) % 30; P.poly([(x-7, c-3), (x+7, c-3), (x, c+q)], 'ice') if fl(3, x)-c-q > 62 else None
     [crystals(D, x, fl(3, x)+3, 6, h, x) for x, h in ((220, 60), (430, 90), (700, 70), (930, 100), (1180, 76), (1340, 50))]; [crystals(D, x, ce(3, x)-2, 5, 50, x, up=False) for x in (330, 560, 820, 1060, 1270)]
-    P.rect(1016, ce(3, 1020)-6, 9, fl(3, 1020)-ce(3, 1020)+10, 'shatter-panel'); row = roofed(3, 1080, 90)-14; sense(3, 1150, (1012, row)); wire(P, (1012, row), (1012, ce(3, 1012)+8)); P.rect(1013, ce(3, 1012)+9, 3, 1, 0).rect(1012, ce(3, 1012)+9, 1, 1, 'glow-plug').rect(1013, ce(3, 1012)+9, 3, 1, 'quick-match')
+    P.rect(1016, ce(3, 1020)-6, 9, fl(3, 1020)-ce(3, 1020)+10, 'shatter-panel'); row = roofed(3, 1080, 90)-14; sense(3, 1150, (1012, row)); wire(P, (1012, row), (1012, ce(3, 1012)+8), (1014, ce(3, 1012)+8)); P.rect(1015, ce(3, 1012)+9, 1, 1, 'glow-plug')
     P.rect(560, FL[3]+12, 160, 40, 'glazed-lining').rect(566, FL[3]+8, 148, 38, 'brine'); [P.rect(q, fl(3, q), 1, 4, GRATE) for q in range(558, 722)]; [P.rect(q, fl(3, q)+4, 1, max(FL[3]+8-fl(3, q)-4, 0), 0) for q in range(566, 714)]
     tx = 620; t = roofed(3, tx, 70)-60; c, wy = hopper(P, tx-40, t, 80, 34, 'lava', 12, 'firebrick'); P.rect(c-6, t+34, 12, ce(3, c)-t-30, 'shutter-slat').rect(c-6, ce(3, c)-1, 12, 3, 0); sense(3, 800, (c, wy))
     [P.rect(q, fl(3, q), 14, 3, 'powder-sieve') for q in range(604, 640, 14)]; sign(D, 880, fl(3, 880)-90, 'COLD STORE', CY, 2)
@@ -75,6 +75,6 @@ def draw():
     S(4, 640, 'Outrun the cistern', 'It empties behind you.'); S(4, 1140, 'Sodium', 'Over the grate, then look back.'); S(5, 900, 'Slag rain', 'All the way left. Do not stop.'); S(5, 230, 'Out of the fire', 'Last drop.'); S(6, 800, 'The kernel', 'Say hello to the machine.'); S(6, 1330, 'Unlocked', 'It was waiting for you.')
     m.fx('rain', 'F', 0, 0, W, 300, (.6, .75, .95, .5), 90, 62., .5, (.18, 1.)); m.fx('dust', 'B', 40, 400, 1450, 120, (1., .7, .4, .4), 30, 6., .4, (-.4, .3)); m.fx('haze', 'B', 40, 660, 1450, 120, (.6, .3, .9, .3), 14, 5., .4, (1., 0.)); m.fx('haze', 'B', 40, 930, 1450, 110, (.5, .85, 1., .3), 14, 4., .4, (-1., 0.)); m.fx('steam', 'D', 860, 1230, 140, 70, (.8, .95, 1., .5), 20, 14., .5, (0., -1.)); m.fx('machinery', 'B', 40, 1430, 1450, 130, (1., .6, .2, .7), 40, 18., .6, (.2, -1.)); m.fx('haze', 'B', 40, 1700, 1450, 160, (.4, 1., .5, .3), 16, 5., .45, (1., 0.))
     m.view = [20, 60, 480, 270]; return m
-_go = lambda k, until, t=900, **q: dict(keys=['D' if k % 2 == 0 else 'A'], until=until, max=t, **q)
-R = [[_go(k, 'x>1436' if k % 2 == 0 else 'x<98', 1300, shot=f'k{k}'), dict(keys=[], until=f'y>{FL[k+1]-60}', max=400)] for k in range(6)]+[[_go(6, 'x>800', 900, shot='k6'), _go(6, 'x>1340', 700), dict(keys=[], max=300, shot='k7')]]
+_go = lambda k, until, t=900, **q: dict(keys=['D' if k % 2 == 0 else 'A'], until=until, max=t, unstick=True, **q)
+R = [[_go(k, 'x>1436' if k % 2 == 0 else 'x<98', 2600, shot=f'k{k}'), dict(keys=[], until=f'y>{FL[k+1]-60}', max=400)] for k in range(6)]+[[_go(6, 'x>800', 900, shot='k6'), _go(6, 'x>1340', 700), dict(keys=[], max=300, shot='k7')]]
 DRIVE = sum(R, []); LEGS = {f'g{k}': ((1420 if k % 2 else 110, FL[k]-24), [_go(k, 'x>780' if k % 2 == 0 else 'x<760', 900, shot='mid')]+R[k]) for k in range(7)}

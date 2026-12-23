@@ -75,6 +75,7 @@ func run() -> void:
 	while not ready_now(): await process_frame
 	print("MAP open ms ",Time.get_ticks_msec()-t," paused ",host.paused," pilot ",wb.pilot_id()," route ",wb.route.status()," actors ",wb.applied.actors.size())
 	wb.workspace_layout.set_collapsed(true)
+	if job.has("lit"): print("MAP lighting '",host.set_material_relief(job.lit),"' on ",RenderingServer.get_current_rendering_driver_name())
 	for s: Dictionary in job.get("shots",[]): await shot(s.name,s.view)
 	if job.has("drive"): await drive(job)
 	print("MAP DONE healthy ",not host.simulation_worker.has_failed()," ",wb.message)
@@ -128,6 +129,9 @@ func drive(job: Dictionary) -> void:
 		for i: int in 14: await process_frame   # the pilot lease wants to see neutral after a pause
 		for k: String in step.get("keys",[]): key(k,true)
 		var hopped := {}
+		var anchor: Vector2 = pose().position
+		var since: int = host.latest_snapshot.tick_index
+		var freed := -1
 		var from: int = host.latest_snapshot.tick_index
 		while int(host.latest_snapshot.tick_index)-from < int(step.get("max",600)) and not host.simulation_worker.has_failed():
 			await process_frame
@@ -150,6 +154,14 @@ func drive(job: Dictionary) -> void:
 				if tick-int(hopped[h]) == 16: key("Space",false)
 				if step.get("twice",false) and tick-int(hopped[h]) == 26: key("Space",true)
 				if step.get("twice",false) and tick-int(hopped[h]) == 40: key("Space",false)
+			# "unstick": a player who has gone nowhere for a second taps jump; every such tap is reported
+			if step.get("unstick",false):
+				var here: Vector2 = pose().position
+				var clock: int = host.latest_snapshot.tick_index
+				if here.distance_to(anchor) > 14.0: anchor = here; since = clock
+				elif clock-since > 60 and freed < 0: freed = clock; key("Space",true); print("MAP hop free at ",here.round()," tick ",tick)
+				if freed >= 0 and clock-freed > 14: key("Space",false)
+				if freed >= 0 and clock-freed > 40: freed = -1; since = clock
 			if step.has("until") and holds(step.until): break
 		if step.has("fly"):
 			await fly(step,start)
