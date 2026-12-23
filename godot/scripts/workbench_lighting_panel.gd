@@ -63,11 +63,15 @@ func mount(bench: Control) -> void:
 	box.add_child(_state)
 	wb.add_child(self)
 	apply(false)
+	# Godot changes driver by itself when Vulkan is missing. Say which one is running and what that means.
+	var driver := RenderingServer.get_current_rendering_driver_name()
 	if asked and not CyberMaterialRelief.available().is_empty():
-		_plain_notice("No Vulkan here, so lighting is off. This is the plain %s picture." % RenderingServer.get_current_rendering_driver_name())
+		_fallback_notice("No Vulkan here, so lighting is off. This is the plain %s picture." % driver)
+	elif asked and driver != "vulkan":
+		_fallback_notice("No Vulkan here. Lighting runs on %s instead and may look or perform differently." % driver)
 
 # Stays until dismissed: the status line is replaced by the next action.
-func _plain_notice(text: String) -> void:
+func _fallback_notice(text: String) -> void:
 	notice = HBoxContainer.new()
 	var label := Label.new()
 	label.text = text

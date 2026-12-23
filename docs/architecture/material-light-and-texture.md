@@ -14,8 +14,9 @@ related-documents: [../operations/full-material-pass.md, ../systems/materials-an
 
 An ordinary project start uses Compatibility with this off. **Display… → Lighting…** in the
 Workbench, or the Lighting command, turns it on. Evaluator Workbench launchers start on Vulkan with
-`--lighting`, and a separate plain-renderer launcher opens Compatibility. Without a Vulkan driver the
-Workbench keeps a notice on screen; it never presents the plain picture as the lit one. The Vulkan gate,
+`--lighting`, and a separate plain-renderer launcher opens Compatibility. Without a Vulkan driver
+Godot may switch to Direct3D 12 or to the plain picture; the Workbench then names what is running in a notice
+that stays until dismissed. The Vulkan gate,
 `tools/material_render/gate.py`, is a required check and runs in `material-lighting-vulkan.yml`. It needs the
 Mobile or Forward+ renderer; on Compatibility the panel says so and nothing changes.
 Turning it off removes its node and its textures.

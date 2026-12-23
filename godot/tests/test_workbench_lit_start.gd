@@ -6,7 +6,7 @@ extends "res://tests/test_workbench_session_lifetime.gd"
 func exercise() -> bool:
 	if not await until(paused_publication,"ready"): return false
 	var driver := RenderingServer.get_current_rendering_driver_name()
-	var vulkan := RenderingServer.get_rendering_device() != null
+	var vulkan := RenderingServer.get_rendering_device() != null # any device that can light
 	print("LIT_START ",JSON.stringify({"driver":driver,"adapter":RenderingServer.get_video_adapter_name(),"vulkan":vulkan}))
 	if "--require-vulkan" in OS.get_cmdline_user_args() and not check(vulkan and driver=="vulkan","Vulkan really runs / "+driver): return false
 	check(ui.lighting.values.on,"the launcher's request is the starting choice")
@@ -16,6 +16,7 @@ func exercise() -> bool:
 		check(not ui.lighting._on.button_pressed,"lighting can be switched off")
 		ui.lighting.change("on",true)
 		check(ui.lighting._on.button_pressed,"and on again")
+		check(is_instance_valid(ui.lighting.notice) == (driver!="vulkan"),"another driver is named on screen, Vulkan needs no notice")
 	else:
 		var notice: Control = ui.lighting.notice
 		check(not ui.lighting._on.button_pressed and is_instance_valid(notice) and notice.is_visible_in_tree()

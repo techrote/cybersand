@@ -4,6 +4,7 @@ extends "res://tests/test_workbench_session_lifetime.gd"
 # --presentation-interpolate. Timings end at a real engine post-draw callback.
 # This is a control and picking probe, separate from throughput measurements.
 var _smooth := false
+var _software := RenderingServer.get_video_adapter_name().contains("llvmpipe")
 var _hull: Array[Dictionary] = []
 var _witness := {}
 
@@ -49,7 +50,7 @@ func _leg(label: String, duration: int, thrust: bool, steer: int) -> bool:
 	evidence.append(row)
 	var initial: Vector2 = ui.body_state(1).position
 	var member: int = host.rapier_bridge._members[0].instance_id
-	while physical_tick() < start+duration and Time.get_ticks_usec()-pressed < 10000000:
+	while physical_tick() < start+duration and Time.get_ticks_usec()-pressed < (60000000 if _software else 10000000):
 		await RenderingServer.frame_post_draw
 		var now := Time.get_ticks_usec()
 		if not check(host._actor_window_has_focus() and not host.paused,"focused during "+label): return false
@@ -80,7 +81,8 @@ func _leg(label: String, duration: int, thrust: bool, steer: int) -> bool:
 		row.throttle = boat.throttle
 		# Report the first drawn endpoint carrying the requested actuator sign.
 		# Release waits for steering to go neutral before the throttle finishes slewing.
-		if row.first_response_step < 0 and receipt.step > start and receipt.step==physical_tick() \
+		# A software renderer draws behind the clock, so there the drawn step need not be the newest.
+		if row.first_response_step < 0 and receipt.step > start and (receipt.step==physical_tick() or _software) \
 				and signf(row.torque)==steer and (not thrust or row.throttle>0.0):
 			row.first_response_step = receipt.step
 			row.response_draw_ms = (now-pressed)/1000.0
