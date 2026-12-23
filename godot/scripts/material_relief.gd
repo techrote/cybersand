@@ -22,6 +22,7 @@ var _targets := {}
 var _views := {}
 var _window := Vector2i.ZERO
 var _tiles_ready := false
+var _light := {}
 
 static func available() -> String:
 	if RenderingServer.get_rendering_device() == null: return "Material relief needs the Mobile or Forward+ renderer (Vulkan). Compatibility is unchanged."
@@ -42,6 +43,10 @@ func mount(owner_host: Node) -> bool:
 	# The host puts it over the World, its rear planes and its glow, and under every actor and label.
 	RenderingServer.call_on_render_thread(_build)
 	return true
+
+## What the machines may read of this pass: the lamp colour and direction arriving at each cell of the lit window.
+func arriving_light() -> Dictionary:
+	return _light
 
 func _build() -> void:
 	_device = RenderingServer.get_rendering_device()
@@ -129,6 +134,8 @@ func _process(_delta: float) -> void:
 	material.set_shader_parameter("wall_origin",Vector2(wall_origin))
 	material.set_shader_parameter("wall_shown",(layers & 8) != 0)
 	var torch := Vector2.ZERO
+	_light = {"lit":_views.lit,"way":_views.way,"window_origin":Vector2(origin),"window_size":Vector2(size_),"ambient":float(settings.ambient),"clock":_clock()} if float(settings.light) > 0.0 and frames > 1 else {}
+	if host.physical_actor_overlay != null: host.physical_actor_overlay.receive_light(_light)      # this frame's window, not the last one's
 	if float(settings.torch) > 0.0: torch = camera+(host.world_view.get_local_mouse_position()-host.view_content_rect().position)/host.view_content_rect().size*cells
 	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,torch,settings.duplicate()))
 	frames += 1

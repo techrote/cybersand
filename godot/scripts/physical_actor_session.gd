@@ -1837,6 +1837,16 @@ func accept_equipment_feedback(snapshot_value: Dictionary) -> int:
 	return accepted
 
 
+static var _pristine_craft := {}
+# Cells an aircraft still has. The undamaged count is worked out once for each model.
+static func _craft_cells(runs: Array, model: String = "") -> int:
+	if _pristine_craft.has(model): return _pristine_craft[model]
+	var count := 0
+	for run: Dictionary in runs: count += int(run.size.x*run.size.y)
+	if not model.is_empty(): _pristine_craft[model] = count
+	return count
+
+
 func render_parts(display_frame: Dictionary = {}, presentation_poses: Dictionary = {},
 		require_owner_receipt: bool = false, require_selected_pose: bool = false) -> Array:
 	var result: Array = []
@@ -1854,6 +1864,8 @@ func render_parts(display_frame: Dictionary = {}, presentation_poses: Dictionary
 		var parts: Array = _catalogue[index].parts
 		var actor_bodies: Array[RigidBody2D] = _rigs[index].bodies()
 		var flight: Dictionary = _view(index, false).get("flight", {}) if is_flight_actor(index) else {}
+		var model := str(_definitions[index].model)
+		var first := result.size()
 		for part_index: int in range(actor_bodies.size()):
 			var body: RigidBody2D = actor_bodies[part_index]
 			var body_index: int = _body_offsets[index]+part_index
@@ -1885,6 +1897,9 @@ func render_parts(display_frame: Dictionary = {}, presentation_poses: Dictionary
 				for run: Dictionary in _catalogue[index].material_runs:
 					result.append({"actor_id":index,"part_id":"material_%d" % run_index,"physical_part_id":str(parts[part_index].id),"physical_body_index":body_index,"water_body_index":body_index,"transform":physical_pose*Transform2D(0.0,run.center),"size":run.size,"color":run.color,"shape":"rectangle"})
 					run_index+=1
+				if first < result.size():
+					result[first]["craft_pose"] = physical_pose
+					result[first]["whole"] = _craft_cells(_catalogue[index].material_runs) >= _craft_cells(Aircraft.definition(model).get("material_runs",[]) if not _pristine_craft.has(model) else [],model)
 				continue
 			if str(parts[part_index].get("shape","rectangle"))=="rectangle_union":
 				var shape_index: int=0
@@ -1913,6 +1928,13 @@ func render_parts(display_frame: Dictionary = {}, presentation_poses: Dictionary
 				presented["flight_live"] = bool(flight.get("command_live", false))
 			if _rigs[index] is TrackedRig: _rigs[index].decorate_chassis(presented,part_index)
 			result.append(presented)
+		# Read-only presentation facts for the painted machines: which skin, how fast each part turns, charge, thrust, line.
+		for at: int in range(first,result.size()):
+			var part: Dictionary = result[at]
+			part["model"] = model
+			var body_index: int = int(part.get("physical_body_index",part.get("water_body_index",-1)))-_body_offsets[index]
+			if body_index >= 0: part["spin"] = _rigs[index].part_spin(body_index)
+			if at == first: part["cue"] = _rigs[index].presentation_cue()
 	return result
 
 
