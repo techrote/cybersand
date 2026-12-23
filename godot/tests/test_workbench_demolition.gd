@@ -43,7 +43,7 @@ func exercise() -> bool:
 	node_added.connect(focus)
 	adopt(host)
 	for row: Dictionary in Shift.read().jobs: check(not Shift.cells(Shift.read(),row).is_empty(),"site sheet matches its hash / "+str(row.id))
-	if not check(shift.start("road"),"start / "+str(ui.message)): return false
+	if not check(shift.start("road","pixeltank_scout_virtual",false,true),"start / "+str(ui.message)): return false
 	if not await until(func() -> bool: return shift.phase == Shift.Phase.READY,"site ready"): return false
 	adopt(host)
 	var world: int = host.last_uploaded_world_generation

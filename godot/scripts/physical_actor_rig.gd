@@ -989,7 +989,7 @@ func _apply_locomotion(family: String, buttons: Vector3i, dt: float, effort: flo
 		_apply_rig_impulse(tangent * correction * _total_mass * scale)
 		_react_support(-tangent * correction * _total_mass * scale)
 	if family == "roll":
-		if moving:
+		if moving and _flywheel <= 0.02:
 			_angular_target(_smoothed_move.x * speed / maxf(3.0, _sizes[0].y * 0.5), dt, 45.0)
 	elif family == "hover":
 		var distance: float = float(_sensors.get("ground_distance", MAX_ROPE_LENGTH))
@@ -1139,7 +1139,14 @@ func _spin_flywheel(held: bool, dt: float) -> void:
 	else:
 		_flywheel = maxf(0.0, _flywheel - dt * float(wheel.grind if against else wheel.spin_down))
 	if _flywheel <= 0.0: return
-	_angular_target(_facing_wheel * (4.0 + _flywheel * 14.0), dt, 90.0)
+	# Leaning on something loose, the crate digs in flat and shoves it. Anywhere
+	# else the wheel rolls it. Shift is the way over, never an accident.
+	var ahead: Dictionary = _ray(centre(), centre() + Vector2(_facing_wheel * (_sizes[0].x * 0.72 + 3.0), 0.0))
+	var shoving: bool = ahead.get("collider") is RigidBody2D and not ahead.collider.freeze
+	if shoving:
+		var square: float = roundf(_transforms[0].get_rotation() / (PI * 0.5)) * PI * 0.5
+		_angular_target(clampf((square - _transforms[0].get_rotation()) * 14.0, -8.0, 8.0), dt, 100.0)
+	else: _angular_target(_facing_wheel * (4.0 + _flywheel * 14.0), dt, 90.0)
 	# Wound and held still it only strains; let go, or steer with it, and it drives.
 	if held and absf(_smoothed_move.x) < 0.2: return
 	if _support.is_empty(): return
@@ -1149,7 +1156,7 @@ func _spin_flywheel(held: bool, dt: float) -> void:
 	var target: float = _facing_wheel * float(wheel.speed) * _flywheel
 	var gap: float = target - _velocities[0].dot(tangent)
 	if gap * _facing_wheel <= 0.0: return
-	var push: float = minf(absf(gap) * 14.0, float(wheel.force) * _flywheel) * dt * _facing_wheel
+	var push: float = minf(absf(gap) * 26.0, float(wheel.force) * _flywheel) * dt * _facing_wheel
 	_apply_rig_impulse(tangent * push * _total_mass)
 	_react_support(-tangent * push * _total_mass)
 

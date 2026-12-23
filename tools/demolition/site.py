@@ -92,7 +92,7 @@ JOBS = [dict(id='core', name='Core run', ride='pixeltank_scout_virtual', brief='
 RIDES = [('pixeltank_scout_virtual', 46, 'Scout: tap or hold D for a crawl, keep holding and it cruises, hold past the red and it launches. Shift keeps it in crawl. S stops it dead.'),
          ('gyrocrate', 42, 'Gyrocrate: hold Space to wind the flywheel. It shoves whatever it leans on and keeps shoving after you let go. Steer against it to grind it down, or Shift to spend it on a hop.'),
          ('stuntbuggy', 62, 'Loose Cannon: goes anywhere, at any speed you can hold. W and S drive; the longer you hold, the harder it goes. A and D pitch it. The tyres climb walls. Shift stops it.'),
-         ('trialsbike', 58, 'Trials Rat: the best climber. Hold Space to load the hop, let go to spend it; the last bit of charge throws it over backwards. A and D pitch it.'),
+         ('trialsbike', 44, 'Trials Rat: the best climber. Hold Space to load the hop, let go to spend it; the last bit of charge throws it over backwards. A and D pitch it.'),
          ('pixeltank_centipede_virtual', 40, 'Centipede: two hulls on a hinge. Bends over broken ground, and the back half keeps coming when the front stops.'),
          ('acrobat', 70, 'Afterimage: runs, double jumps and climbs out of anything.'), ('arcadelander', 70, 'Vector Rush: fly the gap, then still ride the cage or drop the shaft.'), ('jetbarrel', 60, 'Barrel Rocket: a heavy jet. The bypass is easy; the landing is not.'),
          ('winchbug', 25, 'Winchbug: aim and Space to hook, Z to reel in. Hauls itself over a jam.'), ('magpie', 30, 'Magpie: hold Shift to clamp, Space to lunge. Walks up a rubble face.'),
