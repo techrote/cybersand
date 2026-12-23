@@ -33,6 +33,10 @@ MAX_CASES_PER_SHARD = 256
 # whole earlier shard, so more shards than this finish later, not sooner.
 PARALLEL_JOBS = 20
 UNKNOWN_SECONDS = 15.0
+# artifact_log_chunks refuses more than 1024 MiB of evidence from one job. Plan
+# below that, because a case may write more than it did when it was measured.
+EVIDENCE_MB_PER_SHARD = 750.0
+UNKNOWN_EVIDENCE_MB = 1.0
 ESTIMATE_MARGIN = 1.5
 
 
@@ -119,17 +123,17 @@ def source_signature(root: Path) -> str:
     return digest.hexdigest()
 
 
-def measured_seconds(platform: str, root: Path = ROOT) -> dict[str, float]:
-    """Committed per-case medians for the target platform; new cases are simply absent."""
+def measured(field: str, platform: str, root: Path = ROOT) -> dict[str, float]:
+    """Committed per-case "seconds" or "evidence_mb" for the target platform; new cases are simply absent."""
     path = root / "tools/ci/godot_case_seconds.json"
     if not path.is_file():
         return {}
     document = performance_history.strict_json(path.read_bytes())
     if document.get("schema") != CASE_SECONDS_SCHEMA:
         raise ValueError("Unsupported Godot case seconds schema")
-    result = document["seconds"]["windows" if platform in ("windows", "win32") else "linux"]
+    result = document[field]["windows" if platform in ("windows", "win32") else "linux"]
     if not all(finite_positive(value) for value in result.values()):
-        raise ValueError("Godot case seconds must be finite and positive")
+        raise ValueError("Godot case estimates must be finite and positive")
     return result
 
 
@@ -209,6 +213,7 @@ def estimate(name: str, fallback: float, profile: dict, *, root: Path = ROOT) ->
 
 def profile_identity(path: Path = PROFILE) -> dict:
     return {"path": path.name, "sha256": execution_telemetry.digest(path),
+            "evidence_mb_per_shard": EVIDENCE_MB_PER_SHARD,
             "case_seconds_sha256": execution_telemetry.digest(CASE_SECONDS),
             "algorithm": ALGORITHM, "target_case_seconds": TARGET_CASE_SECONDS,
             "max_cases_per_shard": MAX_CASES_PER_SHARD, "unknown_seconds": UNKNOWN_SECONDS,

@@ -95,8 +95,12 @@ Most cases also carried the 15-second default estimate, while several real cases
 took 12 to 27 minutes.
 
 - [`godot_case_seconds.json`](../../tools/ci/godot_case_seconds.json) holds the
-  median recorded seconds of every case for each platform. These replace the
-  earlier hand-written hints. A new case keeps the 15-second default until refreshed.
+  median recorded seconds and the largest recorded evidence size of every case for
+  each platform. These replace the earlier hand-written hints. A new case keeps the
+  15-second default until refreshed.
+- A few ObjectShard cases write 500 to 700 MiB of logs. The planner keeps the expected
+  evidence of a shard below 750 MiB, because the unchanged artifact transport refuses
+  more than 1 GiB. This was found when two trial shards exceeded that limit.
 - A shard may hold up to 256 cases. Each case still has its own process, profile,
   log, watchdog and verdict, and both coverage readers still require every case once.
 - The planner prefers at most 20 shards per platform, the workflow's `max-parallel`,
@@ -108,10 +112,10 @@ took 12 to 27 minutes.
   summary, including cases that exit 0 but are recorded as failed or skipped.
 
 One failed shard now reruns more cases than before. Refresh the estimates from the
-downloaded shard artifacts of complete passing runs when the balance drifts:
+unopened shard artifact zips of complete passing runs when the balance drifts:
 
 ```sh
-python3 tools/ci/refresh_godot_case_seconds.py --root <run-a-artifacts> --root <run-b-artifacts>
+python3 tools/ci/refresh_godot_case_seconds.py --root <run-a-zips> --root <run-b-zips>
 ```
 
 ### Complete tested-source ancestry and bounded recovery

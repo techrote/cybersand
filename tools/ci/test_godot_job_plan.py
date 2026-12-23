@@ -145,7 +145,7 @@ class HostedBudgetTests(unittest.TestCase):
             subject.plan(cases[:1], platform="linux")
 
     def test_measured_seconds_preserve_actual_commands_watchdogs_and_dependency_units(self):
-        with mock.patch.object(scheduling, "measured_seconds", return_value={}):
+        with mock.patch.object(scheduling, "measured", return_value={}):
             before = runner.discover_cases()
         after = runner.discover_cases()
         def obligations(cases):
@@ -158,6 +158,20 @@ class HostedBudgetTests(unittest.TestCase):
             return [[c.name for c in unit] for unit in runner.architecture_context.scheduling_units(cases)]
         self.assertEqual(units(before), units(after))
         self.assertTrue(any(a.weight != b.weight for a, b in zip(after, before)))
+
+    def test_large_evidence_is_spread_below_the_upload_limit(self):
+        # Equal cost would otherwise put the two large writers wherever time balances.
+        cases = [runner.Case("big" + str(i), (), 1200, 1, evidence_mb=700) for i in range(3)]
+        cases += [runner.Case("small" + str(i), (), 1200, 300, evidence_mb=1) for i in range(6)]
+        shards, _ = runner.build_shard_plan(cases, 3)
+        self.assertEqual([sum(case.name.startswith("big") for case in shard) for shard in shards], [1, 1, 1])
+        # An estimate never refuses a plan, even when nothing has room.
+        shards, _ = runner.build_shard_plan(cases, 2)
+        self.assertEqual(sum(map(len, shards)), len(cases))
+        for platform in ("linux", "windows"):
+            evidence = {case.name: case.evidence_mb for case in runner.discover_cases(platform=platform)}
+            for shard in subject.platform_plan(platform)["shards"]:
+                self.assertLessEqual(sum(evidence[row["name"]] for row in shard["cases"]), scheduling.EVIDENCE_MB_PER_SHARD)
 
     def test_platform_plan_does_not_depend_on_the_planning_host(self):
         def shards(platform):
@@ -185,7 +199,7 @@ class HostedBudgetTests(unittest.TestCase):
                 cases = runner.applicable_cases(runner.discover_cases(platform=platform), platform)
                 if platform == "windows":
                     cases = [case for case in cases if runner.architecture_context.windows_applicable(case)]
-                measured = scheduling.measured_seconds(platform)
+                measured = scheduling.measured("seconds", platform)
                 known = [case for case in cases if case.name in measured]
                 self.assertTrue(known)
                 for case in known:

@@ -4,7 +4,7 @@
 import argparse
 from collections import Counter
 from contextlib import ExitStack
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 import hashlib
 import json
 import math
@@ -92,6 +92,8 @@ class Case:
     timeout: int
     weight: float
     requires_display: bool = False
+    # Retained evidence, for shard packing only. Not part of a case's identity.
+    evidence_mb: float = field(default=0.0, compare=False)
 
 
 class ShardCapacityError(ValueError):
@@ -417,9 +419,10 @@ def discover_cases(root: Path = ROOT, *, platform: str = sys.platform) -> list[C
             _weight(name, profile=profile, root=root), requires_display=True))
     cases.append(Case("scene", ("--quit-after", "180"), execution_policy.watchdog_seconds("graphical_case_seconds"), _weight("scene", profile=profile, root=root)))
     # Estimates only: a case without a measurement keeps its conservative default.
-    measured = scheduling.measured_seconds(platform, root)
-    cases = [replace(case, weight=measured[case.name] * scheduling.ESTIMATE_MARGIN)
-             if case.name in measured else case for case in cases]
+    seconds = scheduling.measured("seconds", platform, root)
+    evidence = scheduling.measured("evidence_mb", platform, root)
+    cases = [replace(case, weight=seconds[case.name] * scheduling.ESTIMATE_MARGIN if case.name in seconds else case.weight,
+                     evidence_mb=evidence.get(case.name, scheduling.UNKNOWN_EVIDENCE_MB)) for case in cases]
     names = [case.name for case in cases]
     if len(names) != len(set(names)):
         duplicates = sorted(name for name, count in Counter(names).items() if count > 1)
@@ -446,15 +449,22 @@ def build_shard_plan(cases: list[Case], shard_count: int) -> tuple[list[list[Cas
     # Longest-processing-time first balances expected cost. Watchdog admission
     # happens at execution time; summing every rare ceiling caused 150+ jobs.
     assigned_units = [[] for _ in range(shard_count)]
+    evidence = [0.0] * shard_count
     for unit in sorted(units, key=lambda items: (-sum(case.weight for case in items), items[0].name)):
         fitting = [i for i in range(shard_count) if len(shards[i]) + len(unit) <= capacity]
         if not fitting:
             raise ShardCapacityError("Indivisible Architecture component cannot fit shard case capacity")
+        size = sum(case.evidence_mb for case in unit)
+        # Two cases that each write hundreds of megabytes must not share one upload.
+        # This estimate never refuses a plan: with no room left, use the emptiest shard.
+        roomy = [i for i in fitting if evidence[i] + size <= scheduling.EVIDENCE_MB_PER_SHARD]
+        fitting = roomy or [min(fitting, key=lambda i: (evidence[i], i))]
         index = min(fitting,
                     key=lambda i: (totals[i], len(shards[i]), i))
         shards[index].extend(unit)
         assigned_units[index].append(unit)
         totals[index] += sum(case.weight for case in unit)
+        evidence[index] += size
 
     # Sort units, never their members: alphabetical discovery must not put a
     # consumer before its producer or undo the fresh-process reopen sequence.
