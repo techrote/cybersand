@@ -194,6 +194,7 @@ var reciprocal_panel: Control
 # ordinary startup keeps its existing World, presentation and publication path.
 var strata: Node
 var lighting: PopupPanel
+var clearance: Control                       # made the first time it is asked for
 var display: PopupPanel
 # A launcher receipt is emitted only after the existing worker acknowledges the
 # first ordinary canvas. Argument recognition alone is not successful startup.
@@ -630,6 +631,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	actions.register_action("view.display","Display · fullscreen, resolution, cell size","Window mode, monitor, render resolution, exact cells and actor edge smoothing.",display.open)
 	actions.register_action("view.fullscreen","Display · toggle borderless fullscreen","Alt+Enter",display.toggle_fullscreen)
 	actions.register_action("view.lighting","Lighting · relief, lamp light, night","Opt-in Vulkan lighting. Needs the Mobile or Forward+ renderer.",lighting.open)
+	actions.register_action("view.clearance","Clearance · where the selected machine fits","Green is room for the whole machine, amber looks open but is too tight. Paused only; changes nothing.",toggle_clearance)
 	for map: Array in ExemplarMaps.MAPS: actions.register_action("map."+str(map[0]),"Map · "+str(map[1]),str(map[2]),ExemplarMaps.open.bind(self,str(map[0])))
 
 	actions.register_action("studio.isolate","Compare Play only","Toggle scenery at the current camera. Comparison blocks painting.",compare_play)
@@ -1276,6 +1278,13 @@ func actor(setup_data: Dictionary, id: int) -> Dictionary:
 	for a: Dictionary in setup_data.get("actors",[]):
 		if int(a.id) == id: return a
 	return {}
+
+func toggle_clearance() -> bool:
+	if clearance == null:
+		clearance = preload("res://scripts/workbench_clearance.gd").new()
+		clearance.mount(self)
+	return clearance.toggle()
+
 
 func body_state(id: int) -> Dictionary:
 	if id <= 0 or host.physical_actor_session == null: return {}

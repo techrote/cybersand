@@ -108,7 +108,7 @@ func act(step: Dictionary) -> void:
 	if step.has("actor"): actor = int(step.actor)
 	if step.has("set"):
 		for k: String in step.set: host.set(k,step.set[k])
-	if step.has("call"): print("YARD call ",step.call," ",host.callv(step.call,step.get("args",[])))
+	if step.has("call"): print("YARD call ",step.call," ",wb.callv(step.call,step.get("args",[])))
 	if step.has("parts"): print("YARD parts ",JSON.stringify(host.physical_actor_session.render_parts().map(plain)))
 	if step.has("reset"):
 		await pause(true)
