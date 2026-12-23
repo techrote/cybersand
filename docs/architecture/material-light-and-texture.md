@@ -12,8 +12,11 @@ related-documents: [../operations/full-material-pass.md, ../systems/materials-an
 
 ## What does the lighting pass do, and is it on by default?
 
-It is off by default. **Display… → Lighting…** in the Workbench, or the Lighting command,
-turns it on. It needs the
+An ordinary project start uses Compatibility with this off. **Display… → Lighting…** in the
+Workbench, or the Lighting command, turns it on. Evaluator Workbench launchers start on Vulkan with
+`--lighting`, and a separate plain-renderer launcher opens Compatibility. Without a Vulkan driver the
+Workbench keeps a notice on screen; it never presents the plain picture as the lit one. The Vulkan gate,
+`tools/material_render/gate.py`, is a required check and runs in `material-lighting-vulkan.yml`. It needs the
 Mobile or Forward+ renderer; on Compatibility the panel says so and nothing changes.
 Turning it off removes its node and its textures.
 

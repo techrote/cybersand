@@ -10,8 +10,9 @@ SCENES = dict(nullgarden=dict(map='nullgarden', pan=[40, 480, 1500, 480, 270], s
 def run(out, arm, job, n=0, script='bench.gd'):
     p = Path(out)/f"{arm}-{job['map']}-{n}"; shutil.rmtree(p, ignore_errors=True); p.mkdir(parents=True); root = lab_core.player(); [shutil.copy(HERE/f, p/f) for f in ('bench.gd', 'panel.gd', 'layers.gd', 'display.gd', 'order.gd', 'scenes.gd')]; env = {k: v for k, v in os.environ.items() if not k.startswith('CYBERSAND_')}
     for q in ('APPDATA', 'LOCALAPPDATA', 'TEMP', 'TMP'): (p/'profile'/q).mkdir(parents=True); env[q] = str(p/'profile'/q)
+    for q in ('XDG_DATA_HOME', 'XDG_CONFIG_HOME', 'XDG_CACHE_HOME'): env[q] = env['APPDATA']
     env.update(BENCH=json.dumps(job), OUT=str(p), CYBERSAND_MATERIAL_PUBLICATION='blit', **job.get('env', {}))
-    r = lab_core.play([str(root/'Godot_v4.7-stable_win64.exe'), *ARMS[arm], '--disable-vsync', '--windowed', '--resolution', '1600x900', '--path', str(root/'godot'), '--script', str(p/script)], 200, env=env); s = r.stdout+r.stderr
+    r = lab_core.play([lab_core.engine(), *ARMS[arm], '--disable-vsync', '--windowed', '--resolution', '1600x900', '--path', str(root/'godot'), '--script', str(p/script)], int(os.environ.get('BENCH_SECONDS', 200)), env=env); s = r.stdout+r.stderr
     (p/'console.log').write_text(s, encoding='utf8'); shutil.rmtree(p/'profile', ignore_errors=True); line = next((l for l in s.splitlines() if l.startswith('BENCH {')), None)
     errs = sorted({l[:200] for l in s.splitlines() if 'ERROR' in l or 'error(' in l})[:6]
     return (json.loads(line[6:]) if line else dict(failed=s[-600:])), errs

@@ -14,10 +14,13 @@ var values: Dictionary = NIGHT.duplicate()
 var _on := CheckButton.new()
 var _state := Label.new()
 var _sliders := {}
+var notice: HBoxContainer
 
 func mount(bench: Control) -> void:
 	wb = bench
-	values.on = false
+	# Evaluator launchers ask for lighting. The ordinary project start stays off, and a saved choice wins.
+	var asked := "--lighting" in OS.get_cmdline_user_args()
+	values.on = asked
 	var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(FILE)) if FileAccess.file_exists(FILE) else null
 	if saved is Dictionary:
 		for key: String in NIGHT:
@@ -60,6 +63,21 @@ func mount(bench: Control) -> void:
 	box.add_child(_state)
 	wb.add_child(self)
 	apply(false)
+	if asked and not CyberMaterialRelief.available().is_empty():
+		_plain_notice("No Vulkan here, so lighting is off. This is the plain %s picture." % RenderingServer.get_current_rendering_driver_name())
+
+# Stays until dismissed: the status line is replaced by the next action.
+func _plain_notice(text: String) -> void:
+	notice = HBoxContainer.new()
+	var label := Label.new()
+	label.text = text
+	notice.add_child(label)
+	var dismiss := Button.new()
+	dismiss.text = "Dismiss"
+	dismiss.focus_mode = Control.FOCUS_NONE
+	dismiss.pressed.connect(notice.hide)
+	notice.add_child(dismiss)
+	wb.add_child(notice)
 
 func change(key: String, value: Variant) -> void:
 	if values.get(key) == value: return
