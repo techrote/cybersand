@@ -96,7 +96,7 @@ A ride not named in the last column is offered but unproven. Maps are drawn by
 
 ## What is the Gyrocube?
 
-A new player rig (`gyrocube`), separate from the older Gyrocrate so saved scenes
+A new player rig (`gyrocube`), also the eighth choice in the Player Playground. It is separate from the older Gyrocrate so saved scenes
 keep theirs. A and D spin it. Hold Space to wind the flywheel and release to launch;
 Space again in the air spends it on one burst. Shift grips, so it rolls up walls and
 along ceilings. C slams down. Vector Rush and Barrel Rocket can now also right
@@ -110,9 +110,12 @@ control is the unmodified reaction quality build.
 | Check | Result |
 | --- | --- |
 | New kernel family | 401 checks, 0 failures |
+| Main native suite | 215 passed, 51,299 state hashes agree with the per-byte oracle |
 | Every separate native suite against the control | Same exit for all, plus the new suite |
 | Atlas, 592 pockets | 68 differ in counts or timing, all in fire, heat and small life. Three verdicts changed, each from stuck or still running to burnt out |
 | Fire and contact benches | Fire pockets shift within their own scatter; 107 other pockets unchanged |
+| Affected Godot suites, headless, control and candidate side by side | 165 run. 134 pass here. 31 fail or time out in this harness on both builds; their error lines were compared and none is new |
+| Liquid run receipts | The previous generation is frozen byte for byte; a measured MATERIAL-EXPANSION-23 successor is current |
 | Appending the catalogue | With the 198-slot digests put back into this source, every frozen physical-state pin still holds, so only the policy field moved |
 
 ## Design choices

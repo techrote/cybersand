@@ -42,7 +42,7 @@ def main(out, runs):
     one(out, 'Full-Looks', looks.sheet(), 'Every look beside its plain base', 'Left of each row is the plain material. The same row sits on dark rock and on pale concrete.\n\n'+'\n'.join(f'{r[3]}: {r[4]}. {r[5]}' for r in finishes.ROWS))
     a = K.layout(); a[504:, :] = ID['wall']
     one(out, 'Full-Kit', a, 'Material kit and an empty floor', 'Pause, open Creative…, choose Material kit, then Use selected. A stamp is placed with one click. A tile repeats inside the rectangle you drag. Save copy keeps your own.\n\n'+'\n'.join(f"{'Tile' if t else 'Stamp'} · {n}: {u}" for n, t, u, _ in K.ITEMS))
-    hold = grid_holdfire.build(); write(out, 'Full-Fire-Before-After', hold.a, [dict(pocket=i['pocket'], caption=i['p'].caption, title=f"{i['pocket']}  {i['exp'].title}", text='The same save opens in the new build and in ReactionQuality22. Press P in each. Everything here starts by itself.', frame=[i['x']-T, i['y']-T-12, i['w']+2*T, i['h']+2*T+12]) for i in hold.index])
+    hold = grid_holdfire.build(); write(out, 'Full-Fire-Before-After', hold.a, [dict(pocket=i['pocket'], caption=i['p'].caption, title=f"{i['pocket']}  {i['exp'].title}", text='The same cells open in the new build and in ReactionQuality22. Press P in each. Everything here starts by itself.', frame=[i['x']-T, i['y']-T-12, i['w']+2*T, i['h']+2*T+12]) for i in hold.index])
     shutil.rmtree(out/'build-tmp')
 def before(out):
     """the fire comparison, saved by the older player itself (REACTION_ATLAS_PLAYER): a save carries its build's catalogue"""

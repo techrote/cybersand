@@ -847,7 +847,7 @@ func run() -> void:
 		expect(false,"Matching rebuilt native inspector is required: " + str(panel.catalogue.error))
 		finish()
 		return
-	expect(panel.catalogue.materials.size() == 198,"All 198 stable native slots are visible")
+	expect(panel.catalogue.materials.size() == 235,"All 235 stable native slots are visible")
 	for id: int in [3,2,21,36,10]:
 		if not search_select(id): continue
 		expect(panel._property_tree.get_root() != null and panel._property_tree.get_root().get_child_count() >= 10,
