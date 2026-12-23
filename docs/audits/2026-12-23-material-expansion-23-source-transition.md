@@ -8,7 +8,7 @@ scope: Recorded source-only boundary; no execution or acceptance authority
 
 - Mission: **MATERIAL-EXPANSION-23**.
 - Predecessor, main's 198-slot source: `7f34f8d926275ec1faac59af2bec31ccf77c2829`.
-- Reviewed source checkpoint: `fc30c9bb31719064bcd1b9709a20b32b03878107`; tree `2c7b3518655059f5b536b4add74330121a47129a`.
+- Reviewed source checkpoint: `079250cdd60e9a80f3bdf7321abdf33cb72f33b0`; tree `155489f1067af898c47ae7155b01446c27089079`.
 - Last native source the predecessor's own chain admits: `b04e220de32c702150799740214baf2d2720a6ac`.
 
 ## What is admitted
@@ -33,7 +33,7 @@ Pins identify reviewed bytes. They are not execution, performance or owner accep
 
 ## Protected inputs
 
-56 files; 32 differ from the predecessor.
+56 files; 33 differ from the predecessor.
 
 | Protected input | Predecessor LF SHA-256 | Admitted LF SHA-256 |
 | --- | --- | --- |
@@ -42,11 +42,11 @@ Pins identify reviewed bytes. They are not execution, performance or owner accep
 | `docs/reference/liquid-solver-capability-matrix.json` | `67e719b04eef3befd465e3272ec48a2cac5e625259a5116972d2f27470dc6c5f` | `bf50d2cbe39d0ff76fb392242848b2dc13072e8d62e78a5cdb4c968ac0707e7c` |
 | `docs/reference/water-normalization-vectors.json` | `ec6541c726b534a016dba5fd9d5eb22bf2a2ff07d9da9ed4ca802fbb9f1d8c17` | `ec6541c726b534a016dba5fd9d5eb22bf2a2ff07d9da9ed4ca802fbb9f1d8c17` |
 | `godot/scripts/cell_world.gd` | `7c7a94a51a25d5a06eaa7487e328b9df3e8a117db69c930c29881d50bc433f97` | `a2dfe0f0dc813421ac6868b9e8390d80c5121c8d81e446ab26d1f667e35f2343` |
-| `godot/scripts/interaction_policy.gd` | `7f5da5e4f7f850c6899d1208a7d4d4ac1b53aa8fe63703970b6c2cbb3ee9bd47` | `7f5da5e4f7f850c6899d1208a7d4d4ac1b53aa8fe63703970b6c2cbb3ee9bd47` |
+| `godot/scripts/interaction_policy.gd` | `7f5da5e4f7f850c6899d1208a7d4d4ac1b53aa8fe63703970b6c2cbb3ee9bd47` | `6448ce26bad0d2312970be06a4a2a3d952ae23ba7a9e62a4e04dee6309da9e4e` |
 | `godot/scripts/material_appearance_lut.gd` | `99f4fc315141d3fdf2767207ab54cae3380abee832f2cba284211ca883038cee` | `5fdb40b8ee37163ca143b0cf39ccbe5596cedde9e0cf152e1f7392a62f3bce9a` |
 | `godot/scripts/material_finish.gd` | absent | `01212d2d1b701e044c354461f6cf9633714cccecedf442ba45f3363975ea6386` |
 | `godot/scripts/transport_profiles.gd` | `ca36baa34c14cf4d95519cf7b7bc9b46dc9f794bf1882110eae5e7353b4c9b21` | `ca36baa34c14cf4d95519cf7b7bc9b46dc9f794bf1882110eae5e7353b4c9b21` |
-| `godot/shaders/material_palette.gdshader` | `919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396` | `c3d20b9e826b813715f72e5c432163dbfd3333177717d1b7e7e7eca0aed262ca` |
+| `godot/shaders/material_palette.gdshader` | `919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396` | `a8a48da3f14ab31a13be5e44eacbc31e73803eb172f37f1129553d62027a1939` |
 | `materials/catalogue/catalogue.json` | `d5b359741232c6660858f254a26658545279b1c3f2473e895447a88711d6df0f` | `06336fdcbc8d25d442e07cfab4c24566ae84b077cc69c4cfb23014a960dbb1b9` |
 | `native/include/cybersand/botanical_noop_cache.hpp` | `4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939` | `4c01cd94b23fee9f69a6f06aa606ea53a62f30e60b1a49e2bbb1d8b1513ee939` |
 | `native/include/cybersand/interaction_rules.hpp` | `aaffab99ddc7413f82a77de69b9d97aea37bd8cf46211b867ed303a6776448a5` | `8ff3245a08d7ceea1b1f60026c5a6999fc62880174a3e2604108a00c74265d2e` |

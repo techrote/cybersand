@@ -50,7 +50,7 @@ TREES = ("native", "godot/scripts", "godot/shaders", "materials/catalogue", "doc
          "tools/material_catalogue", "tools/lcb")
 # Written once, after the source commit exists. There is no refresh or working-tree admission.
 SUCCESSOR: dict | None = {
-    "source_commit": "fc30c9bb31719064bcd1b9709a20b32b03878107",
+    "source_commit": "079250cdd60e9a80f3bdf7321abdf33cb72f33b0",
     "inputs_lf_sha256": {
         "docs/reference/liquid-policy-wire-vectors.json":
             "ae1da2ce9a532b4ed49ee6ff87a9a1f8cae0d5880e647e82a34595ddc03ce22a",
@@ -63,7 +63,7 @@ SUCCESSOR: dict | None = {
         "godot/scripts/cell_world.gd":
             "a2dfe0f0dc813421ac6868b9e8390d80c5121c8d81e446ab26d1f667e35f2343",
         "godot/scripts/interaction_policy.gd":
-            "7f5da5e4f7f850c6899d1208a7d4d4ac1b53aa8fe63703970b6c2cbb3ee9bd47",
+            "6448ce26bad0d2312970be06a4a2a3d952ae23ba7a9e62a4e04dee6309da9e4e",
         "godot/scripts/material_appearance_lut.gd":
             "5fdb40b8ee37163ca143b0cf39ccbe5596cedde9e0cf152e1f7392a62f3bce9a",
         "godot/scripts/material_finish.gd":
@@ -71,7 +71,7 @@ SUCCESSOR: dict | None = {
         "godot/scripts/transport_profiles.gd":
             "ca36baa34c14cf4d95519cf7b7bc9b46dc9f794bf1882110eae5e7353b4c9b21",
         "godot/shaders/material_palette.gdshader":
-            "c3d20b9e826b813715f72e5c432163dbfd3333177717d1b7e7e7eca0aed262ca",
+            "a8a48da3f14ab31a13be5e44eacbc31e73803eb172f37f1129553d62027a1939",
         "materials/catalogue/catalogue.json":
             "06336fdcbc8d25d442e07cfab4c24566ae84b077cc69c4cfb23014a960dbb1b9",
         "native/include/cybersand/botanical_noop_cache.hpp":
