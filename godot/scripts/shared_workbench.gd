@@ -181,6 +181,7 @@ var yard: Node
 var playbook: Window
 var helm: Control
 var route: Control
+var demolition: Control
 
 
 
@@ -600,6 +601,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		"Find and replay editable challenges by activity, vehicle or tool. Preview before replacing your map.",open_playbook)
 	route = preload("res://scripts/workbench_route.gd").new()
 	route.mount(self)
+	demolition = preload("res://scripts/workbench_demolition.gd").new()
+	demolition.mount(self)
 	helm = preload("res://scripts/workbench_helm.gd").new()
 	helm.mount(self)
 	register_actor_interpolation()
@@ -1500,6 +1503,7 @@ func record_pixelboat_experiment_step(snapshot: CyberSimulationSnapshot) -> void
 	if is_instance_valid(helm) and helm.trace.enabled: helm.trace.completed()
 	if is_instance_valid(goal): goal.completed_step()
 	if is_instance_valid(route) and applied.has(Setup.ROUTE_EVENTS): route.completed_step()
+	if is_instance_valid(demolition) and demolition.running(): demolition.completed_step()
 	if is_instance_valid(run_desk) and run_desk.recorder.recording: run_desk.track_step()
 
 
@@ -2956,6 +2960,9 @@ func _input(event: InputEvent) -> void:
 	if modal_input_blocked():
 		_pan = false
 		return
+	if is_instance_valid(demolition) and demolition.key_input(event):
+		get_viewport().set_input_as_handled()
+		return
 	if is_instance_valid(patterns) and patterns.active() and patterns.key_input(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -3066,6 +3073,7 @@ func _pick(pos: Vector2) -> void:
 
 func _world_input(event: InputEvent) -> void:
 	if modal_input_blocked(): return
+	if is_instance_valid(demolition) and demolition.world_input(event): return
 	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active() \
 			and host.workbench_mechanics.world_input(event): return
 	if _camera_world_input(event): return

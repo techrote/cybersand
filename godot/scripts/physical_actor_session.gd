@@ -1031,6 +1031,8 @@ func hand_over_tracks() -> void:
 	_track_material_allowed = false
 	for slot: int in _track_slots:
 		_rigs[slot]._equipment._material_enabled = false
+	for rig: Node in _rigs:
+		if "live_anchors" in rig: rig.live_anchors = true
 
 
 func _pack_track_tools(packet: Dictionary) -> void:

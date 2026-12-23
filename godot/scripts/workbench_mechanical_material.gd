@@ -456,6 +456,160 @@ func current_preview(id: int, preview: Dictionary) -> bool:
 		and preview.material==body.material_revision and preview.pose==Transform2D(body.rotation,Vector2(body.position_x,body.position_y))
 
 
+# One straight cut through whatever stands at a cell: a fixed member or a loose
+# body. The slot takes the shortest way across, so pointing at a hanger, a post
+# or a slab cuts it through. Rock and other material that cannot break off is
+# never cut, and a member thicker than the reach is refused, not notched.
+const CUT_REACH := 44
+const CUT_WIDTH := 3
+const SCRAP_CELLS := 240 # A loose piece this small is cut up whole. The native ledger debits every cell.
+const CUT_WAYS: Array[Vector2i] = [Vector2i(1,0),Vector2i(0,1),Vector2i(1,1),Vector2i(1,-1)]
+
+
+func _poses() -> Array:
+	var poses: Array = []
+	for shard: Dictionary in _frame.get("shards",[]):
+		if shard.get("owns_inventory",false):
+			poses.append([shard,Transform2D(float(shard.rotation),Vector2(float(shard.position_x),float(shard.position_y))).affine_inverse()])
+	return poses
+
+
+# The foreground owner of a cell: its body id (0 for the World) and material.
+# Same transform and same highest-id order as the native picker, without
+# copying any body.
+func _member_at(cell: Vector2i, poses: Array) -> Vector2i:
+	var found := Vector2i(-1,0)
+	for entry: Array in poses:
+		var shard: Dictionary = entry[0]
+		if int(shard.id) < found.x: continue
+		var local := Vector2i((entry[1] * (Vector2(cell)+Vector2(0.5,0.5))).floor())
+		if local.x < 0 or local.y < 0 or local.x >= int(shard.width) or local.y >= int(shard.height): continue
+		var index: int = local.y*int(shard.width)+local.x
+		if int(shard.roles[index]) != 0:
+			found = Vector2i(int(shard.id),int(shard.materials[index]) if int(shard.roles[index]) == 1 else 0)
+	if found.x > 0: return found
+	var material := int(_world.stored_material_at(cell.x,cell.y))
+	return Vector2i(0,material if material in COHERENT_MATERIAL_IDS else 0)
+
+
+# Every World cell a small loose piece covers, or nothing if it is too big. A
+# turned piece can keep a few aliased cells; it is then only smaller.
+func _scrap(id: int) -> Array:
+	var shard := _shard(id)
+	if shard.is_empty() or int(shard.get("structural",0)) > SCRAP_CELLS: return []
+	var pose := Transform2D(float(shard.rotation),Vector2(float(shard.position_x),float(shard.position_y)))
+	var cells: Dictionary = {}
+	for index: int in range(int(shard.width)*int(shard.height)):
+		if int(shard.roles[index]) == 1:
+			cells[Vector2i((pose*(Vector2(index%int(shard.width),index/int(shard.width))+Vector2(0.5,0.5))).floor())] = true
+	return cells.keys()
+
+
+func cut_plan(at: Vector2i) -> Dictionary:
+	if not _boundary() or not _bounds.has_point(at): return {"reason":"cut_boundary"}
+	var poses := _poses()
+	var member := _member_at(at,poses)
+	if member.y == 0: return {"reason":"nothing_to_cut"}
+	if member.x > 0:
+		var scrap := _scrap(member.x)
+		if not scrap.is_empty():
+			return {"accepted":true,"body_id":member.x,"material":member.y,"cells":scrap,"length":0.0,"from":at,"to":at,"scrap":true}
+	var best: Array = []
+	for way: Vector2i in CUT_WAYS:
+		var ends: Array = []
+		for side: int in [1,-1]:
+			var step := 0
+			while step <= CUT_REACH:
+				var next := at+way*side*(step+1)
+				if not _bounds.has_point(next): break
+				var there := _member_at(next,poses)
+				if there.x != member.x or there.y == 0: break
+				step += 1
+			ends.append(step)
+		var length := float(ends[0]+ends[1]+1)*Vector2(way).length()
+		# A slanted cut must save a clear quarter of the work to be worth its longer edge.
+		var cost := length*(1.0 if way.x == 0 or way.y == 0 else 1.25)
+		if best.is_empty() or cost < float(best[4]): best = [length,way,ends[0],ends[1],cost]
+	if float(best[0]) > CUT_REACH: return {"reason":"too_thick","length":best[0]}
+	# Every cell whose centre lies in the band goes, so no crumbs stay on its edges.
+	var cells: Dictionary = {}
+	var along := Vector2(best[1]).normalized()
+	var first: Vector2i = at-best[1]*int(best[3])
+	var last: Vector2i = at+best[1]*int(best[2])
+	var box := Rect2i(first,Vector2i.ZERO).expand(last).grow(CUT_WIDTH+1).intersection(_bounds)
+	for y: int in range(box.position.y,box.end.y):
+		for x: int in range(box.position.x,box.end.x):
+			var offset := Vector2(x-at.x,y-at.y)
+			if absf(offset.cross(along)) > CUT_WIDTH*0.5: continue
+			var there := _member_at(Vector2i(x,y),poses)
+			if there.x == member.x and there.y != 0: cells[Vector2i(x,y)] = there.y
+	return {"accepted":true,"body_id":member.x,"material":member.y,"cells":cells.keys(),"length":best[0],
+		"from":last,"to":first}
+
+
+# Cut live or paused. One guarded native edit, one geometry rebuild, one custody
+# receipt; the freed pieces are admitted by the ordinary discovery that follows.
+func cut(at: Vector2i) -> Dictionary:
+	var plan := cut_plan(at)
+	if not plan.get("accepted",false):
+		return _refuse(str(plan.reason),{"nothing_to_cut":"Nothing here can be cut. Aim at a beam, post, slab or loose rubble.",
+			"too_thick":"Too thick to cut here."}.get(plan.reason,"Wait for the current turn."))
+	var before: Dictionary = {}
+	for shard: Dictionary in _frame.get("shards",[]): before[int(shard.id)] = true
+	var changed: Dictionary = _erase_owned(int(plan.body_id),plan.cells) if int(plan.body_id) > 0 else _erase_fixed(plan.cells)
+	if not changed.get("ok",false):
+		return _record(changed.merged({"accepted":false,"reason":str(changed.get("outcome","cut_refused"))},true))
+	var installed: Dictionary = synchronize(true)
+	var created: Array[int] = []
+	for shard: Dictionary in _frame.get("shards",[]):
+		if not before.has(int(shard.id)): created.append(int(shard.id))
+	return _record({"accepted":installed.get("accepted",false) or installed.get("deferred",false),"reason":"cut","operation":"cut",
+		"requires_world_replacement":installed.get("requires_world_replacement",false),"body_id":plan.body_id,"material":plan.material,
+		"at":at,"from":plan.from,"to":plan.to,"removed_cells":int(changed.get("removed_cells",changed.get("changed_cells",0))),
+		"native_edit_usec":int(changed.get("native_edit_ns",0))/1000,"new_body_ids":created,"installation":installed})
+
+
+func _edit_identity() -> Dictionary:
+	return {"operation":"erase","native_instance_id":_owner._native_instance,"shard_session":_owner._material_session,
+		"world_incarnation":_owner._material_incarnation}
+
+
+func _erase_fixed(cells: Array) -> Dictionary:
+	return _world.object_shard_workbench_action(_edit_identity().merged({"domain":"terrain","terrain_cells":cells,
+		"position":cells[0],"target":{},"observation":{"world_revision":int(_world.revision)}}))
+
+
+# Every target carries the exact cell it expects. World cells that a turned body
+# maps onto itself go in one batch; nothing is written if any witness moved.
+func _erase_owned(id: int, cells: Array) -> Dictionary:
+	var shard := _shard(id)
+	if shard.is_empty(): return {"ok":false,"outcome":"cut_body_retired"}
+	var pose := Transform2D(float(shard.rotation),Vector2(float(shard.position_x),float(shard.position_y)))
+	var inverse := pose.affine_inverse()
+	var identity := _edit_identity().merged({"session":int(_owner._material_session),"owner_epoch":0,"transport_generation":0})
+	var targets: Array = []
+	var seen: Dictionary = {}
+	var poses := _poses()
+	for cell: Vector2i in cells:
+		var local := Vector2i((inverse * (Vector2(cell)+Vector2(0.5,0.5))).floor())
+		if local.x < 0 or local.y < 0 or local.x >= int(shard.width) or local.y >= int(shard.height): continue
+		var index: int = local.y*int(shard.width)+local.x
+		if seen.has(index) or int(shard.roles[index]) != 1: continue
+		if _member_at(cell,poses).x != id: continue
+		seen[index] = true
+		targets.append({"position":cell,"owner":id,"cell":index,"generation":int(shard.generation),
+			"body_generation":int(shard.body_generation),"geometry_revision":int(shard.geometry_revision),
+			"pose_serial":int(shard.pose_serial),"material_revision":int(shard.material_revision),
+			"incarnation":int(shard.incarnations[index]),"session":identity.session,"owner_epoch":0,
+			"shard_session":identity.shard_session,"world_incarnation":identity.world_incarnation,
+			"transport_generation":0,"publication_sequence":0,
+			"expected":{"material":int(shard.materials[index]),"state_a":int(shard.states_a[index]),
+				"state_b":int(shard.states_b[index]),"temperature":int(shard.temperature[index])}})
+	if targets.is_empty(): return {"ok":false,"outcome":"cut_empty"}
+	return _world.object_shard_workbench_action(identity.merged({"targets":targets,"target":targets[0],
+		"position":targets[0].position,"observation":{"publication_sequence":0}}))
+
+
 # FRAGMENT-CONTINUITY-005: one Split request cuts the body's ACTUAL structural
 # cells, not its carrier frame. A child keeps its parent's carrier, so the old
 # fixed carrier column (width / 2) was empty after the first split and every

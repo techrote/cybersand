@@ -47,6 +47,11 @@ var anchor: Vector2 = Vector2.ZERO
 var rope_length: float = 0.0
 var tension: float = 0.0
 var gripped: bool = false
+# Shared Structures only: a hook or clamp may hold a loose body. Its anchor then
+# rides with that body, and the body receives the opposite of every pull.
+var live_anchors: bool = false
+var _anchor_body: RigidBody2D = null
+var _anchor_local: Vector2 = Vector2.ZERO
 
 var _definition: Dictionary = {}
 var _profile: Dictionary = {}
@@ -1382,11 +1387,11 @@ func cast_rope(direction: Vector2) -> bool:
 	if not configured or direction.length_squared() < 0.00001 or cooldown > 0.0:
 		return false
 	var hit: Dictionary = _ray(centre(), centre() + direction.normalized() * MAX_ROPE_LENGTH)
-	if hit.is_empty() or not _static_hit(hit):
+	if hit.is_empty() or not _holds(hit):
 		return false
 	if _spend(0.04) <= 0.0:
 		return false
-	anchor = hit.position
+	_hold_to(hit)
 	rope_length = clampf(centre().distance_to(anchor), MIN_ROPE_LENGTH, MAX_ROPE_LENGTH)
 	if rig_id == &"lineshank":
 		rope_length *= 0.82
@@ -1410,16 +1415,49 @@ func _attempt_grip() -> bool:
 	var hit: Dictionary = _ray(centre(), centre() + _aim * 18.0)
 	if hit.is_empty() or centre().distance_to(hit.position) > maxf(_sizes[0].x, _sizes[0].y) * 0.6 + 4.0:
 		hit = _support
-	if hit.is_empty() or not _static_hit(hit):
+	if hit.is_empty() or not _holds(hit):
 		return false
 	gripped = true
-	anchor = hit.position
+	_hold_to(hit)
 	_grip_normal = Vector2(hit.normal).normalized()
 	_grip_local_offset = centre() - anchor
 	return true
 
 
+func _holds(hit: Dictionary) -> bool:
+	return _static_hit(hit) or (live_anchors and hit.get("collider") is RigidBody2D and not hit.collider.freeze)
+
+
+func _hold_to(hit: Dictionary) -> void:
+	anchor = hit.position
+	_anchor_body = null if _static_hit(hit) else hit.collider
+	if _anchor_body != null:
+		_anchor_local = Transform2D(PhysicsServer2D.body_get_state(_anchor_body.get_rid(),
+			PhysicsServer2D.BODY_STATE_TRANSFORM)).affine_inverse() * anchor
+
+
+func _pull_on_anchor(impulse: Vector2) -> void:
+	if not is_instance_valid(_anchor_body): return
+	var rid: RID = _anchor_body.get_rid()
+	var pose: Transform2D = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
+	PhysicsServer2D.body_apply_impulse(rid, impulse, anchor - pose.origin)
+	PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING, false)
+
+
+## Id of the loose body the hook or clamp holds, for receipts. Zero for rock.
+func held_body() -> RigidBody2D:
+	return _anchor_body if (rope_attached or gripped) and is_instance_valid(_anchor_body) else null
+
+
 func _apply_attachment_forces(reel: float, dt: float, effort: float) -> void:
+	if (rope_attached or gripped) and live_anchors and not is_same(_anchor_body, null):
+		if is_instance_valid(_anchor_body) and not _anchor_body.freeze:
+			anchor = Transform2D(PhysicsServer2D.body_get_state(_anchor_body.get_rid(),
+				PhysicsServer2D.BODY_STATE_TRANSFORM)) * _anchor_local
+		else:
+			gripped = false
+			release_rope(false)
+			_anchor_body = null
 	if rope_attached:
 		var direction: Vector2 = anchor - centre()
 		var length: float = direction.length()
@@ -1433,6 +1471,7 @@ func _apply_attachment_forces(reel: float, dt: float, effort: float) -> void:
 				var stretch: float = maxf(0.0, length - rope_length - 0.5)
 				tension = clampf(stretch * 38.0 - _velocities[0].dot(direction) * 5.0, 0.0, 500.0) if stretch > 0.0 else 0.0
 				_apply_rig_impulse(direction * tension * _total_mass * dt)
+				_pull_on_anchor(-direction * tension * _total_mass * dt)
 				if not _support.is_empty():
 					_gyro(0.0, dt, 0.5)
 	if gripped:
@@ -1443,12 +1482,13 @@ func _apply_attachment_forces(reel: float, dt: float, effort: float) -> void:
 			var along: float = _smoothed_move.dot(tangent) * float(_profile.get("speed", 42.0)) * 0.45
 			var candidate: Vector2 = anchor + tangent * along * dt
 			var next_contact: Dictionary = _ray(candidate + _grip_normal * 3.0, candidate - _grip_normal * 2.0)
-			if not next_contact.is_empty() and _static_hit(next_contact):
-				anchor = next_contact.position
+			if not next_contact.is_empty() and _holds(next_contact):
+				_hold_to(next_contact)
 				_grip_normal = next_contact.normal
 			var error: Vector2 = anchor + _grip_local_offset - centre()
 			var acceleration: Vector2 = error * 55.0 - _velocities[0] * 9.0 + Vector2.UP * _gravity
 			_apply_rig_impulse(acceleration.limit_length(650.0 * effort) * _total_mass * dt)
+			_pull_on_anchor(-acceleration.limit_length(650.0 * effort) * _total_mass * dt)
 
 
 func _anchor_still_present() -> bool:
@@ -1456,7 +1496,8 @@ func _anchor_still_present() -> bool:
 	if direction.length_squared() < 0.00001:
 		return false
 	var hit: Dictionary = _ray(anchor - direction * 2.5, anchor + direction * 2.5)
-	return not hit.is_empty() and _static_hit(hit) and Vector2(hit.position).distance_to(anchor) <= 3.0
+	return not hit.is_empty() and _holds(hit) and (_anchor_body == null or hit.collider == _anchor_body) \
+		and Vector2(hit.position).distance_to(anchor) <= 3.0
 
 
 func _static_hit(hit: Dictionary) -> bool:

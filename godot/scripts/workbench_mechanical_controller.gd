@@ -401,7 +401,9 @@ func physics_tick() -> void:
 
 
 func _run_turn(single: bool) -> void:
+	var pumping: int = Time.get_ticks_usec()
 	if not _pump(): return
+	material._owner._cost("pump_usec", Time.get_ticks_usec() - pumping)
 	if _actors != null:
 		_actors.set_suspended(false)
 		host.publish_actor_keyboard_input()
@@ -432,9 +434,11 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 		_hold("Mechanical interval held: " + str(last_interval.get("reason","unavailable")))
 		return
 	var sample: Dictionary = material._owner.shared_sample if _actors != null else {}
+	var publishing: int = Time.get_ticks_usec()
 	var published: Dictionary = host.simulation_worker.workbench_mechanical_publish(lease_id,bench.step_serial if single else 0,
 		sample,material._owner.shared_result if _actors!=null else {},
 		_accept_shared_response if _actors != null else Callable())
+	material._owner._cost("publish_usec", Time.get_ticks_usec() - publishing)
 	if not published.get("accepted",false):
 		# The solver did advance. It cannot be rewound, retried or credited
 		# to the player. Retain raw evidence separately from public progress.
@@ -614,6 +618,25 @@ func action(kind: String) -> Dictionary:
 		elif not str(last_action.get("message","")).is_empty():
 			bench.message = "Split refused · " + str(last_action.message)
 	return _publish_action()
+
+# A live cut between two completed turns. It is play, not authoring: the start
+# keeps its uncut structure, so Restore start always brings the whole site back.
+func cut(cell: Vector2i) -> Dictionary:
+	if not active(): return _refuse("Start Structures before cutting.")
+	if material.pending() and not settle_for_pause(): return {"accepted":false,"reason":fault}
+	if not _pump(): return {"accepted":false,"reason":fault}
+	var started := Time.get_ticks_usec()
+	last_action = material.cut(cell)
+	last_action["cut_usec"] = Time.get_ticks_usec()-started
+	if last_action.get("requires_world_replacement",false):
+		_hold("Cut held: "+str(last_action.get("reason","partial material change")))
+		return last_action.duplicate(true)
+	if not last_action.get("accepted",false):
+		bench.refuse(str(last_action.get("message",last_action.get("reason","Cut refused"))))
+		return last_action.duplicate(true)
+	bench.message = "Cut · %d cells" % int(last_action.removed_cells)
+	return _publish_action()
+
 
 func _publish_action() -> Dictionary:
 	var publication: Dictionary = host.simulation_worker.workbench_mechanical_publish(lease_id)

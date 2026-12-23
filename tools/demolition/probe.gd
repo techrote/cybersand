@@ -3,7 +3,7 @@ extends "res://tests/test_workbench_session_lifetime.gd"
 # One scene, the real Workbench, the shared Structures space and key presses.
 # JOB (json): doc edits, actors, drive steps, segments. OUT: folder for receipts and pictures.
 # Nothing here moves a body, writes a cell or answers for the physics.
-var job: Dictionary = JSON.parse_string(OS.get_environment("JOB"))
+var job: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("JOB")))
 var out := OS.get_environment("OUT")
 var ctl: Node
 var rows: Array = []
@@ -14,14 +14,20 @@ var _name_of := {}
 
 func note(kind: String, data: Variant = "") -> void:
 	notes.append({"tick":physical_tick(),"kind":kind,"data":data})
-	print("PROBE ",kind," t",physical_tick()," ",str(data).left(400))
+	print("PROBE ",kind," t",physical_tick()," ",str(data).left(700))
 
 func build() -> Dictionary:
 	if job.has("scene"): return load(str(job.scene)).build(ui.applied.liquid_policy,job.get("options",{}))
 	var size: Array = job.get("extent",[768,512])
 	var doc: Dictionary = Setup.fresh(PackedInt32Array(ui.applied.liquid_policy),Vector2i(size[0],size[1]))
-	for e: Array in job.edits: doc.edits.append(e.map(func(v: Variant) -> int: return int(v)))
-	for a: Array in job.actors: doc.actors.append(Setup.instance(str(a[0]),int(a[1]),Vector2(a[2],a[3])))
+	for e: Array in job.get("edits",[]): doc.edits.append(e.map(func(v: Variant) -> int: return int(v)))
+	for a: Array in job.actors:
+		# A third number stands the machine on that row, whatever its size.
+		var box: Rect2 = Setup.ActorCatalog.bounds(str(a[0]))
+		var actor: Dictionary = Setup.instance(str(a[0]),int(a[1]),Vector2(a[2],float(a[3])-(box.end.y+1 if job.get("stand",false) else 0.0)))
+		preload("res://scripts/workbench_exemplar_maps.gd").hand_over(actor)
+		doc.actors.append(actor)
+	Setup.stamp_looks(doc,job.has("play"))
 	doc.brush = int(job.get("brush",doc.brush))
 	doc.next_id = doc.actors.size()+1
 	doc.selected = 1
@@ -67,6 +73,13 @@ func stations() -> Array:
 			r.append([int(a.id),under,snappedf(w.normal_load,.1),snappedf(w.normal.x,.01),snappedf(w.normal.y,.01),snappedf(w.point.x,.1),snappedf(w.point.y,.1)])
 	return r
 
+# The loose body a hook or clamp holds, its anchor and the line's tension.
+func holding() -> Array:
+	var rig: Node = host.physical_actor_session._rigs[0]
+	if not rig.has_method("held_body"): return []
+	var body: RigidBody2D = rig.held_body()
+	return [ui.demolition._body_id(body) if body != null else 0,rig.rope_attached,rig.gripped,snappedf(rig.anchor.x,.1),snappedf(rig.anchor.y,.1),snappedf(rig.tension,.1)]
+
 func identity() -> Dictionary:
 	var session: Node = host.physical_actor_session
 	var rigs := []
@@ -95,12 +108,43 @@ func _physics_process(delta: float) -> bool:
 		for a: Dictionary in ui.applied.actors:
 			var b: Dictionary = ui.body_state(int(a.id))
 			actors.append([int(a.id),snappedf(b.position.x,.01),snappedf(b.position.y,.01),snappedf(b.rotation,.001),snappedf(b.linear_velocity.x,.1),snappedf(b.linear_velocity.y,.1)])
-		rows.append({"t":_last_tick,"n":native_tick(),"a":actors,"b":bodies(),"c":contacts(),"w":stations(),"us":int(ctl.last_interval.get("public_turn_usec",0)),"ms":snappedf(host.frame_time_ms,.01),"keys":_held.keys(),"q":ctl.throttled_callbacks,"ok":ctl.completed_intervals})
+		rows.append({"t":_last_tick,"n":native_tick(),"a":actors,"b":bodies(),"c":contacts() if not job.get("ledger",false) else [],"w":stations() if not job.get("ledger",false) else [],"h":holding(),"us":int(ctl.last_interval.get("public_turn_usec",0)),"ms":snappedf(host.frame_time_ms,.01),"keys":_held.keys(),"q":ctl.throttled_callbacks,"k":costs() if job.get("ledger",false) else {},"ok":ctl.completed_intervals,"wall":Time.get_ticks_usec()})
+	if rows.size() > 0 and rows.size() % 300 == 0: save()
 	return false
 
 func turns(n: int) -> bool:
 	var from: int = ctl.completed_intervals
 	return await until(func() -> bool: return ctl.completed_intervals >= from+n or not ctl.active() or host.paused,"turns")
+
+func ticks_done() -> int: return ui.demolition.ticks()
+
+# Time the pieces of one turn on the live site, between two turns. Read-only calls only.
+func timed(label: String, call: Callable, times: int = 12) -> void:
+	var all: Array = []
+	for i: int in times:
+		var from := Time.get_ticks_usec(); call.call(); all.append(Time.get_ticks_usec()-from)
+	all.sort()
+	note("cost",[label,all[times/2],all[-1]])
+
+func profile() -> void:
+	var m: RefCounted = ctl.material; var o: RefCounted = m._owner; var w: Object = m._world
+	var shapes := 0
+	for id: Variant in o._material_terrain: shapes += o._material_terrain[id].node.get_child_count()
+	note("size",{"chunks":o._material_terrain.size(),"terrain_shapes":shapes,"bodies":o._material_bodies.size(),"awake":bodies().filter(func(b: Array) -> bool: return b[6] == 0).size(),"body_shapes":o._material_shape_count()})
+	timed("sync snapshot",func() -> void: w.object_shard_sync_snapshot())
+	timed("frame readback",func() -> void: o.material_snapshot(false))
+	timed("terrain check",func() -> void: o._install_material_terrain(false))
+	timed("discovery census",func() -> void: w.object_shard_prepare_next())
+	timed("synchronize all",func() -> void: o.synchronize_population(true))
+	timed("synchronize, no discovery",func() -> void: o.synchronize_population(false))
+	timed("identity check",func() -> void: o._shared_actors.current(o))
+
+func costs() -> Dictionary: return ctl.material._owner.segment_cost_status(true)
+
+func _brief(r: Dictionary) -> Dictionary:
+	var b := {}
+	for k: String in ["accepted","reason","message","body_id","material","at","from","to","removed_cells","new_body_ids","native_edit_usec","cut_usec"]: if r.has(k): b[k] = r[k]
+	return b
 
 func hold(keys: Array) -> void:
 	for k: String in _held.keys():
@@ -121,9 +165,9 @@ func enable() -> bool:
 # The player's own Restore start, then the same Enable and Play again. The old World and actors are gone.
 func restart() -> bool:
 	if not host.paused: ui.toggle_pause(); await until(func() -> bool: return host.paused and not ui.busy(),"pause")
-	var old_host: Object = host
+	var old := host.get_instance_id()
 	if not ui.restore_start(): note("restart refused",ui.message); return false
-	if not await until(func() -> bool: return current_scene != null and is_instance_valid(current_scene) and current_scene != old_host and current_scene.get("shared_workbench") != null,"new main"): return false
+	if not await until(func() -> bool: return current_scene != null and is_instance_valid(current_scene) and current_scene.get_instance_id() != old and current_scene.get("shared_workbench") != null,"new main"): return false
 	host = current_scene; ui = host.shared_workbench; ctl = null; _last_tick = -1
 	if not await until(paused_publication,"restored"): return false
 	if not await enable(): return false
@@ -143,6 +187,14 @@ func play(steps: Array) -> bool:
 			ctl.select_support(); var q: Array = s.withdraw; ui.paint_editor.set_selection(Rect2i(q[0],q[1],q[2],q[3])); note("withdraw",ctl.withdraw_support().get("reason","")); ui.toggle_pause()
 		if s.has("erase"):
 			for q: Array in s.erase: note("erase",[q,ui.paint(Vector2i(int(q[0]),int(q[1])),0),ui.message])
+		# The player's torch, live, between two turns.
+		if s.has("torch"):
+			for q: Array in s.torch:
+				if job.has("shift"): note("torch",{"at":q,"ok":ui.demolition.cut(Vector2i(int(q[0]),int(q[1]))),"said":ui.demolition._notice,"cut":ui.demolition.cuts.back() if not ui.demolition.cuts.is_empty() else {}})
+				else: note("torch",_brief(ctl.cut(Vector2i(int(q[0]),int(q[1])))))
+		if s.has("again"):
+			hold([]); job["old_host"] = host.get_instance_id()
+			if not await again(): return false
 		# A live cut through the same guarded native edit as the brush, not recorded in the start.
 		if s.has("cut"):
 			for q: Array in s.cut:
@@ -152,18 +204,98 @@ func play(steps: Array) -> bool:
 			hold([])
 			note("before",identity())
 			if not await restart(): return false
+		if s.has("profile"): costs(); await turns(120); note("120 turns",costs()); profile()
 		if s.has("identity"): note("identity",identity())
 		hold(s.get("keys",[]))
-		if not await turns(int(s.get("ticks",60))): return false
+		# The first drive key starts the shift, exactly as it does for a player.
+		if job.has("shift") and ui.demolition.phase == ui.demolition.Phase.READY and not await until(func() -> bool: return not host.paused,"first key"): return false
+		# No pointer exists without a window, so a test states the aim the mouse would give.
+		if s.has("aim"): host.physical_actor_session._rigs[host.physical_actor_session.slot_for_instance(ui.pilot_id())]._aim = Vector2(s.aim[0],s.aim[1]).normalized()
+		# Burn every small loose piece in reach, one click each.
+		if s.has("scrap"):
+			for b: Array in bodies():
+				if b[7] > 240: continue
+				var shard: Dictionary = ctl.material._shard(b[0])
+				var spot := Transform2D(shard.rotation,Vector2(shard.position_x,shard.position_y))*Vector2(shard.com_x,shard.com_y)
+				note("scrap",{"body":b[0],"cells":b[7],"at":spot,"ok":ui.demolition.cut(Vector2i(spot.floor())),"said":ui.demolition._notice})
+				await turns(3)
+		# Stop on a column with the same three keys a player has.
+		if s.has("park"):
+			for i: int in int(s.get("ticks",700)):
+				var state: Dictionary = ui.body_state(ui.pilot_id())
+				var off: float = float(s.park)-state.position.x
+				var speed: float = state.linear_velocity.x
+				if absf(off) < 3.0 and absf(speed) < 1.5: break
+				var want := signf(off)
+				if absf(speed) > 6.0 and speed*off > 0.0 and absf(off) < absf(speed)*0.55: want = -want if absf(speed) > 14.0 else 0.0
+				hold(["D"] if want > 0.0 else ["A"] if want < 0.0 else [])
+				if absf(off) < 26.0 and i%4 > 1: hold([])
+				if not await turns(1): break
+			hold([])
+		if s.has("to"):
+			# Hold the keys until the pilot passes a column, or give up after this many turns.
+			var start: float = ui.body_state(ui.pilot_id()).position.x
+			var began: int = ctl.completed_intervals
+			var still := Vector3(start,0.0,began)
+			while ctl.active() and ctl.completed_intervals < began+int(s.get("ticks",600)):
+				if not await turns(1): break
+				var now: Vector2 = ui.body_state(ui.pilot_id()).position
+				if Vector2(still.x,still.y).distance_to(now) > 2.0: still = Vector3(now.x,now.y,ctl.completed_intervals)
+				elif ctl.completed_intervals-int(still.z) > 150:
+					note("stuck",{"at":now,"wanted":s.to})
+					if job.get("stop_when_stuck",true): return true
+					break
+				if (float(s.to)-start)*(float(s.to)-ui.body_state(ui.pilot_id()).position.x) <= 0.0: break
+		elif not s.has("park") and not await turns(int(s.get("ticks",60))): return false
+		if job.has("shift") and ui.demolition.phase == ui.demolition.Phase.DONE: note("done",ticks_done()); return true
 		note("step",{"ticks":s.get("ticks",60),"keys":s.get("keys",[]),"actor":ui.body_state(ui.pilot_id()).position if ui.pilot_id()>0 else 0,"held":ctl.fault,"frame":host._workbench_frame_error})
 		if not ctl.active(): return false
+	return true
+
+func shift_ready() -> bool:
+	if Engine.get_process_frames() % 240 == 0: print("PROBE opening ",[ui.demolition.phase,ui.demolition._tries,ui.busy(),host.paused,ui.message,host.workbench_mechanics.fault if host.workbench_mechanics != null else "-"])
+	return ui.demolition.phase == ui.demolition.Phase.READY
+
+# The whole shift through its own entry: job, ride, first key, clicks, fuse, debrief and Backspace.
+func shift() -> bool:
+	ui.demolition.site = ui.demolition.read()
+	if job.has("spawn"): ui.demolition.site.spawn.pilot = job.spawn # A later part of the route, tested on its own.
+	if not check(ui.demolition.start(str(job.shift[0]),str(job.shift[1])),"shift / "+str(ui.message)): return false
+	if not await until(shift_ready,"site ready"): return false
+	ctl = host.workbench_mechanics
+	note("ready",identity())
+	if job.has("view"): ui.set_camera(0); ui._set_view(Vector2(job.view[0],job.view[1]),Vector2i(job.view[2],job.view[3]))
+	var ok := await play(job.drive)
+	hold([])
+	note("report",ui.demolition.report)
+	return ok
+
+func again() -> bool:
+	note("before",identity())
+	var asked := Time.get_ticks_msec()
+	key(KEY_BACKSPACE,true); key(KEY_BACKSPACE,false)
+	if not await until(func() -> bool: return current_scene != null and is_instance_valid(current_scene) and current_scene.get_instance_id() != job.old_host and current_scene.get("shared_workbench") != null,"new main"): return false
+	host = current_scene; ui = host.shared_workbench; ctl = null; _last_tick = -1
+	if not await until(func() -> bool: return ui.demolition.phase == ui.demolition.Phase.PLAYING,"playing again"): return false
+	ctl = host.workbench_mechanics
+	note("after",identity())
+	note("restart_ms",Time.get_ticks_msec()-asked)
 	return true
 
 func exercise() -> bool:
 	output = out
 	current_scene = host # Restore start reloads the current scene, as it does for a player.
 	node_added.connect(_focus_new_main)
-	if not check(ui.apply(build()),"install / "+str(ui.message)): return false
+	if job.has("shift"):
+		var ok := await shift()
+		save()
+		return ok
+	var sheet := {}
+	if job.has("play"):
+		var raw := FileAccess.get_file_as_bytes(str(job.play))
+		var digest := HashingContext.new(); digest.start(HashingContext.HASH_SHA256); digest.update(raw)
+		sheet = {"schema":1,"extent":Vector2i(job.extent[0],job.extent[1]),"cells":raw,"sha256":digest.finish().hex_encode()}
+	if not check(ui.apply(build(),false,0,false,false,{},sheet,false),"install / "+str(ui.message)): return false
 	if not await until(paused_publication,"installed"): return false
 	if job.has("view"): ui.set_camera(0); ui._set_view(Vector2(job.view[0],job.view[1]),Vector2i(job.view[2],job.view[3]))
 	elif job.get("follow",true): ui.set_camera(1)
@@ -172,7 +304,10 @@ func exercise() -> bool:
 	if not check(ui.toggle_pause(),"play"): return false
 	var ok := await play(job.drive)
 	hold([])
+	save()
+	return ok
+
+func save() -> void:
 	var f := FileAccess.open(out.path_join("run.json"),FileAccess.WRITE)
 	f.store_string(JSON.stringify({"rows":rows,"notes":notes,"fault":ctl.fault,"recoveries":ui.holds.recoveries,"strict":not ui.holds.automatic,"frame_error":host._workbench_frame_error,"last_interval":str(ctl.last_interval).left(3000)}))
 	f.close()
-	return ok

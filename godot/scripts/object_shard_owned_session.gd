@@ -178,6 +178,13 @@ func _read_material_frame(full_evidence: bool = true, frozen_grid: bool = false)
 
 
 func synchronize_population(discover: bool = true, maximum_operations: int = 256) -> Dictionary:
+	var started: int = Time.get_ticks_usec()
+	var result: Dictionary = _synchronize_population(discover, maximum_operations)
+	_cost("synchronize_usec", Time.get_ticks_usec() - started)
+	return result
+
+
+func _synchronize_population(discover: bool, maximum_operations: int) -> Dictionary:
 	if _m5_pending:
 		return {"accepted":false,"reason":"m5_transfer_pending","custody":m5_status()}
 	if _m5_enabled:
