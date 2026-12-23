@@ -67,7 +67,7 @@ void fragment() {
 	vec2 t = UV * sheet_size, across = dFdx(t), down = dFdy(t), wx = dFdx(place), wy = dFdy(place);
 	vec2 per_x = across / (abs(wx.x) > 1e-6 ? wx.x : 1.0), per_y = down / (abs(wy.y) > 1e-6 ? wy.y : 1.0);      // sheet texels for one cell along World x and y
 	float ripple = 0.0;
-	if (under > 0.2 || mirrored) { ripple = sin(place.y * 1.7 + clock * 2.6) * 0.34 + sin(place.y * 0.6 - clock * 1.7) * 0.26; t += per_x * ripple * clamp(mirrored ? 1.4 : under * 0.5, 0.0, 1.4); }
+	if (under > 0.2 || mirrored) { ripple = sin(place.y * 1.3 + clock * 2.6) * 0.22 + sin(place.y * 0.5 - clock * 1.7) * 0.18; t += per_x * ripple * clamp(mirrored ? 1.4 : under * 0.5, 0.0, 1.4); }
 	vec2 w = max(abs(across) + abs(down), vec2(0.0001)); vec4 colour = vec4(0.0), fine = vec4(0.0);
 	for (int k = 0; k < 4; k++) {                    // four taps inside the pixel: turned sprites stay crisp close up and steady far away
 		vec2 o = across * (k == 0 ? -0.125 : k == 1 ? 0.375 : k == 2 ? -0.375 : 0.125) + down * (k == 0 ? -0.375 : k == 1 ? -0.125 : k == 2 ? 0.125 : 0.375);
@@ -94,7 +94,7 @@ void fragment() {
 		if (line > 0.0) {
 			// Below: the liquid's colour closes in with depth, light arrives in slow bands.
 			float deep = 1.0 - exp(-line * 0.085); float net = 0.5 + 0.5 * sin(place.x * 0.7 + sin(place.y * 0.6 + clock) * 1.9 + clock * 0.8);
-			float grey = dot(result, vec3(0.3, 0.59, 0.11)); result = mix(result, vec3(grey), 0.35) * mix(vec3(0.72, 0.86, 0.98), tint, 0.65); result = mix(result, tint * (0.16 + 0.10 * daylight), 0.30 + 0.52 * deep) + tint * net * net * 0.07 * (1.0 - deep);
+			float grey = dot(result, vec3(0.3, 0.59, 0.11)); result = mix(result, vec3(grey), 0.35) * mix(vec3(0.72, 0.86, 0.98), tint, 0.65); result = mix(result * 1.15, tint * (0.17 + 0.10 * daylight), 0.26 + 0.36 * deep) + tint * net * net * 0.08 * (1.0 - 0.7 * deep);
 		} else if (line > -3.2) result *= mix(vec3(0.70, 0.76, 0.86), vec3(1.0), clamp(-line / 3.2, 0.0, 1.0));                  // a wet band just above
 		float broken = 0.5 + 0.5 * sin(floor(place.x * 1.5) * 2.3 + floor(clock * 5.0) * 1.7);
 		if (abs(line) < 0.34 + 0.30 * broken) result = mix(result, mix(tint, vec3(1.0), 0.72) * (0.55 + 0.45 * daylight), 0.82);

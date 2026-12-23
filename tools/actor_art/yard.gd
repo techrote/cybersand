@@ -9,6 +9,10 @@ extends SceneTree
 #  {"set":{"property":value}}                    host presentation property, used for matched on/off pictures
 class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool: return true
+	# Stands in for the pilot's mouse, so a run never takes over the real cursor. Keys are real key presses.
+	var pointed := Vector2.INF
+	func world_position_from_local_point(point: Vector2, strict: bool = false) -> Vector2: return pointed if pointed.is_finite() else super.world_position_from_local_point(point,strict)
+	func world_cell_from_pointer_position(point: Vector2, strict: bool = false) -> Vector2i: return Vector2i(pointed) if pointed.is_finite() else super.world_cell_from_pointer_position(point,strict)
 const Maps = preload("res://scripts/workbench_exemplar_maps.gd")
 var host: Node
 var wb: Control
@@ -91,7 +95,14 @@ func note(tag: String, start: int) -> void:
 	var b := body(actor)
 	if b.is_empty(): return
 	var v: Vector2 = b.get("linear_velocity",b.get("velocity",Vector2.ZERO))
-	trace.append([tag,tick()-start,snappedf(b.position.x,0.1),snappedf(b.position.y,0.1),snappedf(float(b.get("rotation",0.0)),0.01),snappedf(v.x,0.1),snappedf(v.y,0.1)])
+	var slot: int = host.physical_actor_session.slot_for_instance(actor)
+	var rig: Node = host.physical_actor_session._rigs[slot] if slot >= 0 else null
+	var cue: Dictionary = rig.presentation_cue() if rig != null and rig.has_method("presentation_cue") else {}
+	trace.append([tag,tick()-start,snappedf(b.position.x,0.1),snappedf(b.position.y,0.1),snappedf(float(b.get("rotation",0.0)),0.01),snappedf(v.x,0.1),snappedf(v.y,0.1),
+		snappedf(float(cue.get("charge",0.0)),0.01),snappedf(absf(float(cue.get("thrust",0.0))),0.01),int(cue.get("rope") is Vector2),int(bool(b.get("gripped",wb.actor_observation(actor).get("gripped",false))))])
+# Where the pilot's mouse points: World cells from the machine.
+func point(offset: Array) -> void:
+	host.pointed = body(actor).position+Vector2(offset[0],offset[1])
 func act(step: Dictionary) -> void:
 	if step.has("actor"): actor = int(step.actor)
 	if step.has("set"):
@@ -114,6 +125,8 @@ func act(step: Dictionary) -> void:
 	if step.get("follow",false): wb.set_camera(1)
 	await pause(false)
 	for i: int in 14: await process_frame    # a pilot lease wants to see neutral first
+	if step.has("point"): point(step.point)
+	else: host.pointed = Vector2.INF
 	for k: String in step.get("keys",[]): key(k,true)
 	var start := tick()
 	var seen := -1
@@ -129,7 +142,8 @@ func act(step: Dictionary) -> void:
 		if now == seen: continue
 		seen = now
 		for k: String in step.get("tap",{}): key(k,now%int(step.tap[k][0]) < int(step.tap[k][1]))
-		if now%10 == 0: note(str(step.get("name","go")),start)
+		if step.has("point") and now%4 == 0: point(step.point)
+		if now%5 == 0: note(str(step.get("name","go")),start)
 		if step.has("every") and now >= shot*int(step.every):
 			_measure = false
 			if step.has("size") and not step.has("view"): aim(step); await process_frame

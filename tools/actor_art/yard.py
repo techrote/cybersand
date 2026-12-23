@@ -9,7 +9,7 @@ sys.path[:0] = [str(REPO/'tools/exemplar_maps'), str(REPO/'tools/reaction_atlas'
 from art import *
 import art, lab_core
 HERE = Path(__file__).resolve().parent                                   # art.py has its own HERE
-LIT = dict(relief=1, light=1, shadow=.8, ambient=.62, mirror=.8, foliage=.8, surface=1, torch=0)
+LIT = dict(relief=1, light=1, shadow=.8, ambient=.62, mirror=.8, foliage=.8, surface=1, lamps=1, torch=0)
 SETS = dict(
  player='stuntbuggy trialsbike acrobat arcadelander jetbarrel gyrocube', salvage='springjack gyrocrate bellows winchbug magpie skatesail',
  walkers='runner skimmer crawler scout scrabbler ripper groundeffect digger', climbers='copter pouncer dropbot lineshank walljumper clamberer swinger rocketjumper',
@@ -62,6 +62,17 @@ def sheet(out, name, lit):
         for i, im in enumerate(ims): o.paste(im.resize((w, h), Image.LANCZOS), (i % n*w, i//n*h))
         o.save(Path(out)/f'{name}.png')
     return name, said(s)
+def basin(key='yard-basin'):
+    """a lit pool with a slipway: deck left, sloped floor, deck right"""
+    m = yard(key, 768); P, D = m.P, m.D; P.rect(170, FLOOR, 430, 130, 0); y = FLOOR
+    for x in range(170, 330): P.rect(x, FLOOR+round((x-170)*.62), 1, 200, SOOT).rect(x, FLOOR+round((x-170)*.62), 1, 3, PALE)
+    P.rect(330, FLOOR+99, 270, 60, SOOT).rect(330, FLOOR+99, 270, 3, PALE); P.rect(170, FLOOR+22, 430, 77, 'water', ) if False else None
+    k = (P.a == 0); k[:FLOOR+22] = False; k[FLOOR+99:] = False; k[:, :170] = False; k[:, 600:] = False; P.mask(k, 'water'); D.rect(420, FLOOR+80, 60, 4, CY).rect(520, FLOOR+80, 40, 4, AM); return m
+def film(out, name, frames, w=4, size=None):
+    from PIL import Image
+    ims = [Image.open(f).convert('RGB') for f in sorted(Path(out).glob(frames))]
+    if not ims: return
+    a, b = size or (480, round(480*ims[0].height/ims[0].width)); o = Image.new('RGB', (a*w, b*-(-len(ims)//w))); [o.paste(i.resize((a, b), Image.LANCZOS), (k % w*a, k//w*b)) for k, i in enumerate(ims)]; o.save(Path(out).parent/f'{name}.png')
 if __name__ == '__main__':
     art.latch = lambda m: None; lit = '--lit' in sys.argv; a = [v for v in sys.argv[1:] if v != '--lit']
     if a[0] == 'parts':                                                   # the live parts of every machine, for paint.py
@@ -72,6 +83,13 @@ if __name__ == '__main__':
         got = {}
         with ThreadPoolExecutor(3) as ex: [got.update(r) for r in ex.map(live, SETS)]
         (Path(a[1])/'parts.json').write_text(json.dumps(got, indent=0), 'utf8'); print(len(got), 'machines')
+    if a[0] == 'pool':                                                    # Rescue and Amphibian: afloat, driving, forced under
+        def pool(k):
+            m = basin('yard-basin-'+k[-5:].replace('_', '')); m.actor(k, 440, FLOOR+(8 if 'boat' in k else 60) if k != 'pxf_wisp' else 150); write(m, lab_core.player()/'godot/data/exemplar_maps'); d = Path(a[1])/k
+            steps = [dict(ticks=110), dict(shot='a0', size=[160, 90], rise=.5), dict(keys=['W'], ticks=100, name='b', every=25, size=[160, 90]), dict(keys=['S'], ticks=120, name='c', every=30, size=[160, 90]), dict(shot='d0', size=[96, 54], rise=.5), dict(shot='e0', view=[180, 90, 480, 270])]
+            s = job(d, dict(map=m.key, steps=steps), lit); film(d, k, '*.png'); return k, said(s)
+        with ThreadPoolExecutor(3) as ex:
+            for n, s in ex.map(pool, a[2:] or ['pixelboat_rescue', 'pixeltank_amphibian_virtual', 'gyrocrate']): print('==', n); print('\n'.join(l for l in s.splitlines() if 'trace' not in l), flush=True)
     if a[0] == 'sheets':
         size_of()
         with ThreadPoolExecutor(3) as ex:

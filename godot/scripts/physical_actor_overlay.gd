@@ -17,6 +17,7 @@ var _is_water_layer: bool = false
 # Painted machines (actor_art.gd) stand in for the bare shapes wherever a skin exists. "Plain" shows the real colliders.
 var host: Node = null
 var painted: bool = OS.get_environment("CYBERSAND_MACHINE_ART") != "plain"
+var contact_shadows: bool = true
 var art: CyberActorArt = null
 const WATER_COMPOSITION_SHADER = preload("res://shaders/workbench_water_actor_composition.gdshader")
 
@@ -52,6 +53,14 @@ func present(parts: Array, origin: Vector2, view_size: Vector2i, content: Rect2,
 	queue_redraw()
 
 
+# The Lighting panel's switches. A test or a recording that needs the bare shapes sets CYBERSAND_MACHINE_ART=plain.
+func show_machines(as_painted: bool, contact: bool) -> void:
+	painted = as_painted and OS.get_environment("CYBERSAND_MACHINE_ART") != "plain"
+	contact_shadows = contact
+	_present_art()
+	queue_redraw()
+
+
 func _present_art() -> void:
 	if _is_water_layer: return
 	var wanted := painted and not _parts.is_empty() and CyberActorArt.ready_art()
@@ -64,6 +73,7 @@ func _present_art() -> void:
 		art = CyberActorArt.new()
 		add_child(art)
 	art.show()
+	art.shadows = 1.0 if contact_shadows else 0.0
 	var scene := {}
 	var world: ShaderMaterial = host.world_shader if host != null else null
 	if world != null and world.get_shader_parameter("current_world_texture") is Texture2D:

@@ -29,6 +29,7 @@ var _origin := Vector2.ZERO
 var _scale := Vector2.ONE
 var _tone := Color.WHITE
 var _trail := {}
+var lamps: Array[Dictionary] = []     # what this frame's machines shine on the World
 var drawn := {}                       # actor ids painted this frame
 
 static func ready_art() -> bool:
@@ -76,6 +77,7 @@ func _ready() -> void:
 ## World pictures this frame: {cells, world_size} and, with the lighting pass on, {lit, way, window_origin, window_size, ambient}.
 func present(parts: Array, origin: Vector2, view: Vector2, area: Vector2, scene: Dictionary) -> void:
 	drawn.clear()
+	lamps.clear()
 	_points.clear(); _uvs.clear(); _colours.clear(); _indices.clear()
 	_ground_points.clear(); _ground_uvs.clear(); _ground_colours.clear(); _ground_indices.clear()
 	if not ready_art() or view.x <= 0.0 or view.y <= 0.0 or area.x <= 0.0 or area.y <= 0.0:
@@ -212,6 +214,13 @@ func _machine(id: int, look: Dictionary, parts: Array, near: Rect2) -> void:
 				if pose.has(link[0]) and pose.has(link[2]):
 					_between(pose[link[0]]*Vector2(link[1][0],link[1][1]),pose[link[2]]*Vector2(link[3][0],link[3][1]),regions[link[4]],float(link[5]),_pack(1.0))
 			2: _tracks(row[2],look.track)
+	for lamp: Array in look.get("lamps",[]):
+		if not live or not pose.has(lamp[0]): continue
+		var follow := 1.0 if lamp[8] == "power" else thrust if lamp[8] == "thrust" else charge
+		if follow < 0.04: continue
+		var body: Transform2D = pose[lamp[0]]
+		lamps.append({"at":body*Vector2(float(lamp[1])*(turn if lamp[9] else 1.0),lamp[2]),"aim":body.basis_xform(Vector2(float(lamp[3])*(turn if lamp[9] else 1.0),lamp[4])).normalized(),
+			"reach":float(lamp[5]),"cone":float(lamp[6]),"soft":0.22,"colour":Color(str(lamp[7])),"power":follow*float(lamp[10])})
 	if look.has("ring"):                 # charge lamps round the flywheel port light one after another
 		var ring: Array = look.ring
 		for i: int in 9:
@@ -256,7 +265,7 @@ func _plumes(look: Dictionary, pose: Dictionary, thrust: float, charge: float, l
 		var flick := 0.86+0.14*sin(Time.get_ticks_msec()*0.047+float(jet[1][0])*3.0)
 		var from := at*Vector2(jet[1][0],jet[1][1])
 		var to := from+at.basis_xform(Vector2(jet[2][0],jet[2][1]))*float(jet[3])*(0.25+0.75*push)*flick
-		_between(from,to,_data.regions.plume,float(jet[4]),_pack(1.4,0.0,0.35+0.6*push))
+		_between(from,to,_data.regions[jet[6]],float(jet[4]),_pack(1.4,0.0,0.35+0.6*push))
 
 # A damaged craft: only the cells it still has carry their piece of the painting.
 func _broken(parts: Array, region: Array, craft: Transform2D, light: float) -> void:

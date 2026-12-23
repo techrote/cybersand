@@ -9,7 +9,7 @@ const MARGIN := 80                         # cells beyond the view, so light arr
 const MAX_CELLS := 2100000                 # 1920 x 1080 cells: one pixel each on a full HD screen
 const TILES := 128                         # 2048 cells at 16 a tile; larger canvases are refused
 var host: Node
-var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"still":0.0}         # still: freeze every moving effect, for photographs and tests
+var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"lamps":0.0,"still":0.0}         # still: freeze every moving effect, for photographs and tests
 var error := ""
 var frames := 0
 var _device: RenderingDevice
@@ -18,6 +18,8 @@ var _pipeline: RID
 var _sampler: RID
 var _kinds: RID
 var _blank: RID
+var _carried: RID                          # storage buffer: lamps carried by machines
+const MAX_CARRIED := 12
 var _targets := {}
 var _views := {}
 var _window := Vector2i.ZERO
@@ -48,6 +50,19 @@ func mount(owner_host: Node) -> bool:
 func arriving_light() -> Dictionary:
 	return _light
 
+# Headlamps, engine glow and charge light of the painted machines, nearest the view first come first served.
+func _machine_lamps() -> PackedFloat32Array:
+	var rows := PackedFloat32Array([0,0,0,0])
+	var strength := float(settings.lamps)
+	var overlay: Control = host.physical_actor_overlay
+	if strength <= 0.0 or overlay == null or overlay.art == null or not overlay.art.visible: return rows
+	for lamp: Dictionary in overlay.art.lamps:
+		if rows[0] >= MAX_CARRIED: break
+		var colour: Color = lamp.colour*strength*float(lamp.power)
+		rows.append_array([lamp.at.x,lamp.at.y,lamp.reach,lamp.cone,lamp.aim.x,lamp.aim.y,lamp.soft,0,colour.r,colour.g,colour.b,0])
+		rows[0] += 1
+	return rows
+
 func _build() -> void:
 	_device = RenderingServer.get_rendering_device()
 	var source := RDShaderSource.new()
@@ -65,6 +80,9 @@ func _build() -> void:
 	_kinds = _texture(table.get_size(),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT,table.get_data())
 	var none := PackedByteArray()
 	none.resize(1)
+	var dark := PackedByteArray()
+	dark.resize(16+MAX_CARRIED*48)
+	_carried = _device.storage_buffer_create(dark.size(),dark)
 	_blank = _texture(Vector2i.ONE,RenderingDevice.DATA_FORMAT_R8_UNORM,none)
 
 func _texture(size_: Vector2i, format: int, data := PackedByteArray()) -> RID:
@@ -76,7 +94,7 @@ func _texture(size_: Vector2i, format: int, data := PackedByteArray()) -> RID:
 
 func _exit_tree() -> void:
 	for view: Texture2DRD in _views.values(): view.texture_rd_rid = RID()
-	RenderingServer.call_on_render_thread(_free.bind(_targets.values()+[_kinds,_blank,_sampler,_pipeline,_shader]))
+	RenderingServer.call_on_render_thread(_free.bind(_targets.values()+[_kinds,_blank,_carried,_sampler,_pipeline,_shader]))
 
 func _clock() -> float:
 	return 1.0 if float(settings.still) > 0.0 else fmod(Time.get_ticks_msec()/1000.0,3600.0)
@@ -137,10 +155,10 @@ func _process(_delta: float) -> void:
 	_light = {"lit":_views.lit,"way":_views.way,"window_origin":Vector2(origin),"window_size":Vector2(size_),"ambient":float(settings.ambient),"clock":_clock()} if float(settings.light) > 0.0 and frames > 1 else {}
 	if host.physical_actor_overlay != null: host.physical_actor_overlay.receive_light(_light)      # this frame's window, not the last one's
 	if float(settings.torch) > 0.0: torch = camera+(host.world_view.get_local_mouse_position()-host.view_content_rect().position)/host.view_content_rect().size*cells
-	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,torch,settings.duplicate()))
+	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,torch,settings.duplicate(),_machine_lamps()))
 	frames += 1
 
-func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, size_: Vector2i, extent: Vector2i, layers: int, wall_origin: Vector2i, torch: Vector2, how: Dictionary) -> void:
+func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, size_: Vector2i, extent: Vector2i, layers: int, wall_origin: Vector2i, torch: Vector2, how: Dictionary, carried: PackedFloat32Array) -> void:
 	if not _pipeline.is_valid(): return
 	var need := Vector2i(maxi(size_.x,_window.x),maxi(size_.y,_window.y))
 	if need != _window or _targets.is_empty():
@@ -168,6 +186,11 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		var u := RDUniform.new()
 		u.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE; u.binding = 4+i if i < 5 else 8+i
 		u.add_id(_targets[["cue","lit","way","tile_colour","tile_place","wall","skin","wall_skin"][i]]); set_.append(u)
+	var bytes := carried.to_byte_array()
+	_device.buffer_update(_carried,0,bytes.size(),bytes)
+	var held := RDUniform.new()
+	held.uniform_type = RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER; held.binding = 16
+	held.add_id(_carried); set_.append(held)
 	var bound := UniformSetCacheRD.get_cache(_shader,0,set_)
 	var list := _device.compute_list_begin()
 	_device.compute_list_bind_compute_pipeline(list,_pipeline)
