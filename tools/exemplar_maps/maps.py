@@ -4,7 +4,7 @@ maps.py drive NAME OUT          play the map from its start with key presses and
 import sys, os, json, shutil, importlib
 from art import *
 import lab_core
-MAPS = dict(kernel='kernel', gridlock='gridlock', viaduct='viaduct', reactor='reactor', blackout='blackout', blackwater='boats', slagline='tanks', stack='flyers', nullgarden='acrobat', overhang='overhang')
+MAPS = dict(kernel='kernel', gridlock='gridlock', viaduct='viaduct', reactor='reactor', blackout='blackout', blackwater='boats', slagline='tanks', stack='flyers', nullgarden='acrobat', overhang='overhang', tricks='tricks')
 def session(out, job, res=None, timeout=280):
     out = Path(out); shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); root = lab_core.player(); shutil.copy(HERE/'session.gd', out/'session.gd')
     env = {k: v for k, v in os.environ.items() if not k.startswith('CYBERSAND_')}

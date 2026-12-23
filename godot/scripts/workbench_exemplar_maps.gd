@@ -9,6 +9,7 @@ const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 const FOLDER := "res://data/exemplar_maps"
 const MAPS := [
 	["overhang","Overhang · four-machine relay","A city hung over a drowned turbine hall. Roll, sail, drive and fly it: light the circuit and a real pump drains the road. Best with Lighting on."],
+	["tricks","Five Tricks · player rigs","Buggy, bike, runner, lander and barrel: one short signature trick each, handed over by the Course."],
 	["kernel","Deep Kernel · Afterimage","Fall through seven biomes of a dead mine to the machine at the bottom. Best with Lighting on."],
 	["gridlock","Gridlock Mine · Afterimage","Sixteen trapped rooms: market, haul road, hothouse, vault. Take the idol and run."],
 	["viaduct","Warhead Viaduct · tanks","The road behind you is wired to blow, and so is the one below."],
