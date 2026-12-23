@@ -311,7 +311,7 @@ static func fill_connected_reference(
 	# must refuse, not act as false component barriers.
 	for material_id: int in sample_materials:
 		if not _valid_native_material_id(material_id):
-			return _refuse("Connected fill source contains an unknown or reserved native material ID (%d)." % material_id)
+			return _refuse("Connected fill source contains an unknown or reserved native material ID.")
 	var local_seed: Vector2i = seed_cell - sample_origin
 	var seed_index: int = local_seed.y * sample_size.x + local_seed.x
 	var source_material_id: int = sample_materials[seed_index]

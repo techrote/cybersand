@@ -9,7 +9,7 @@ const WORKBENCH_ID := "workbench/blank"
 const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
 const WORKBENCH_MAX_SIDE := 8192
 const WORKBENCH_MAX_CELLS := 8192 * 1024
-const MATERIAL_COUNT: int = 198
+const MATERIAL_COUNT: int = 235
 const MAX_RECORDS: int = 4096
 # Bound for the interactive Workbench only, never controlled scenarios.
 const WORKBENCH_MAX_RECORDS: int = 32768

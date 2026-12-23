@@ -39,7 +39,7 @@ func _locomotion() -> Dictionary:
 
 func _run() -> void:
 	var used: Dictionary = {}
-	_check(Loadouts.all().size() == 46, "all 41 retained and five player actors have explicit equipment policies")
+	_check(Loadouts.all().size() == 47, "all 41 retained and six player actors have explicit equipment policies")
 	var legacy_count: int = 0
 	for id: StringName in Actors.RIG_IDS:
 		var loadout: Dictionary = Loadouts.entry(id)

@@ -335,6 +335,12 @@ func _player_feedback(observation: Dictionary, centre: Vector2, velocity: Vector
 				_charge_holding = true
 				_charge_started = _clock
 			action.primary = _charge_holding
+	elif rig_id == &"gyrocube":
+		# Rolls to and fro, and winds up for a launch now and then.
+		action.move = Vector2(clampf((target_x - centre.x) * 0.06 - velocity.x * 0.008, -1.0, 1.0), 0)
+		if grounded and (blocked or _clock >= _next_pulse):
+			_start_pulse(2.4)
+		action.primary = _clock < _pulse_until
 	elif rig_id == &"acrobat":
 		action.move = Vector2(clampf((target_x - centre.x) * 0.06 - velocity.x * 0.008, -1.0, 1.0), 0)
 		if grounded and (blocked or _clock >= _next_pulse):

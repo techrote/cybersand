@@ -2743,7 +2743,7 @@ func paint(pos: Vector2i, material: int) -> bool:
 		if deferred != 0: return deferred > 0
 	if busy() or applied.is_empty(): return false
 	if not CyberMaterialFinish.valid_value(material) \
-			or (CyberMaterialFinish.material_of(material) not in Setup.MATERIALS and not Setup._stamp_material(material)) or not Rect2i(Vector2i.ZERO,Setup.extent_of(applied)).has_point(pos): return false
+			or (CyberMaterialFinish.material_of(material) not in Setup.MATERIALS and (CyberMaterialFinish.material_of(material) in Setup.STAGED_MATERIALS or not Setup._stamp_material(material))) or not Rect2i(Vector2i.ZERO,Setup.extent_of(applied)).has_point(pos): return false
 	var stamp := [pos.x,pos.y,int(applied.brush),material]
 	var new_stamp: bool = applied.edits.is_empty() or applied.edits.back() != stamp
 	var has_baseline := not _generated_active.is_empty() or not _material_baseline.is_empty()
