@@ -155,15 +155,27 @@ func _brief(r: Dictionary) -> Dictionary:
 	for k: String in ["accepted","reason","message","body_id","material","at","from","to","removed_cells","new_body_ids","native_edit_usec","cut_usec"]: if r.has(k): b[k] = r[k]
 	return b
 
+# Keys the probe did not send. Someone at the desk can reach a focused window.
+var _stray: Array = []
+
+func _on_window_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and not _held.has(OS.get_keycode_string(event.keycode)): _stray.append([physical_tick(),OS.get_keycode_string(event.keycode)])
+	elif event is InputEventMouseButton and event.pressed: _stray.append([physical_tick(),"mouse %d" % event.button_index])
+
 func hold(keys: Array) -> void:
+	if not root.window_input.is_connected(_on_window_input): root.window_input.connect(_on_window_input)
 	for k: String in _held.keys():
 		if k not in keys: key(OS.find_keycode_from_string(k),false); _held.erase(k)
+	# TAKE_FOCUS=1 only when nobody else is using this desktop.
+	if not keys.is_empty() and OS.get_environment("TAKE_FOCUS") == "1" and DisplayServer.get_name() != "headless" and not root.has_focus():
+		root.always_on_top = true
+		root.grab_focus()
 	for k: String in keys:
 		# A window that loses focus drops every held key. Say so, then press again as a person would.
 		if _held.has(k) and not Input.is_key_pressed(OS.find_keycode_from_string(k)):
 			note("key dropped",{"key":k,"window_focus":root.has_focus(),"rearm":host._actor_input_rearm})
 			key(OS.find_keycode_from_string(k),false); _held.erase(k)
-		if not _held.has(k): key(OS.find_keycode_from_string(k),true); _held[k] = true
+		if not _held.has(k): _held[k] = true; key(OS.find_keycode_from_string(k),true)
 
 func enable() -> bool:
 	host.open_workbench_mechanics()
@@ -331,6 +343,10 @@ func shift() -> bool:
 	var ok := await play(job.drive)
 	hold([])
 	note("report",ui.demolition.report)
+	if DisplayServer.get_name() != "headless" and not ui.demolition.report.is_empty():
+		for i in 30: await process_frame
+		await capture("debrief")
+	note("ended",{"phase":ui.demolition.phase,"said":ui.message,"paused":host.paused,"fault":ctl.fault if is_instance_valid(ctl) else "controller gone","live":is_instance_valid(ctl) and ctl.active(),"failed":host.simulation_worker.has_failed(),"stray":_stray})
 	if ui.demolition != null: note("shift events",ui.demolition.events)
 	return ok
 
