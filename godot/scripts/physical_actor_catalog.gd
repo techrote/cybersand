@@ -23,7 +23,7 @@ const RIG_IDS: Array[StringName] = [
 	&"astra", &"claude", &"luna", &"qwen", &"bonsai", &"jev", &"gemini",
 	&"monowheel", &"inchworm", &"pendulum", &"rocker", &"hammerhead", &"rocketblade",
 	&"tandem", &"tricopter", &"tiltrotor", &"heavylift", &"needlejet", &"gyrosled",
-	&"stuntbuggy", &"trialsbike", &"acrobat", &"arcadelander", &"jetbarrel",
+	&"stuntbuggy", &"trialsbike", &"acrobat", &"arcadelander", &"jetbarrel", &"gyrocube",
 ]
 const EXTRA_NAMES: Dictionary = {
 	&"monowheel": "Monowheel", &"inchworm": "Inchworm", &"pendulum": "Pendulum",

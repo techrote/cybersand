@@ -576,8 +576,11 @@ case RuleKernel::Expansion: {
         // or below it, so it serves as a floor plate or as a sensor hung over a lane. Only the body masks are read that far, and they do not change during a tick. Masks do
         // not wake a sleeping cell, so where bodies exist at all the cell keeps watch.
         const bool watching = material == Material::LoadCell && transient_obstacles_->region.width != 0;
+        // Glass set under it is a lens: from a ceiling it then watches the whole height of a room.
         for (int k = 1; watching && !seen && k <= expansion::kPlateReach; ++k)
             seen = obstacle_at(x, y - k) != 0U || obstacle_at(x, y + k) != 0U;
+        if (watching && !seen && cursor.visible(x, y + 1) == Material::Glass)
+            for (int k = expansion::kPlateReach + 1; !seen && k <= expansion::kEyeReach; ++k) seen = obstacle_at(x, y + k) != 0U;
         const auto rest = [&]() { return watching ? wait() : false; };
         if (a != 0U) {
             if (!lifecycle_due) return wait();

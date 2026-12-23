@@ -24,9 +24,9 @@ def draw():
     pockets(P, 9, 26, (60, 330, 1400, 1500), DEEP)
     veins(P, 21, 16, (40, 400, 1450, 230), DEEP, 'coal' if False else 'charred-timber', 9); veins(P, 22, 14, (40, 660, 1450, 220), DEEP, LUMEN, 6); veins(P, 23, 16, (40, 920, 1450, 220), DEEP, QUARTZ, 7, CY); veins(P, 24, 12, (40, 1180, 1450, 220), DEEP, 'copper', 8); veins(P, 25, 14, (40, 1440, 1450, 210), DEEP, GOLD, 7, AM); veins(P, 26, 16, (40, 1700, 1450, 330), DEEP, URAN, 7, 'led-white')
     def sense(k, x, *targets):
-        """gauge hung from the roof of gallery k; its wire runs in the rock above to every target (x, y)"""
-        top = min(ce(k, q) for q in range(max(x-4, 40), min(x+5, 1495)))-8; gauge(P, x, top, fl(k, x)-29); row = min([top]+[t[1] for t in targets])-6 if targets else top
-        wire(P, (x, top-1), (x, row)); [wire(P, (x, row), (tx, row), (tx, ty)) for tx, ty in targets]; return row
+        """ceiling eye in gallery k; its wire runs in the rock just above to every target (x, y)"""
+        top = max(ce(k, q) for q in range(max(x-4, 40), min(x+5, 1495))); eye(P, x, top); row = min([top-5]+[t[1] for t in targets])-4
+        wire(P, (x, top-3), (x, row)); [wire(P, (x, row), (tx, row), (tx, ty)) for tx, ty in targets]; return row
     def roofed(k, x, w=40): return min(ce(k, q) for q in range(max(40, x-w), min(1495, x+w)))
     # ================= 1 SCRAP: rain, a dead crane, the first flare
     y = FL[0]; crane(D, 330, fl(0, 330), 150, 130); mech(D, 640, fl(0, 640)+2, 120); mech(D, 1080, fl(0, 1080)+2, 80, 'painted-steel'); bunker(D, 90, fl(0, 90)+4, 110, 62, 1, 'NIGHT CREW', AM); drill(D, 1300, fl(0, 1300), 170); debris(D, 60, 1380, flo[0][20:], 5); string(D, 200, 120, 640, 130, 40, (AM, WH)); D.rect(200, 118, 3, 140, 'steel-pipe').rect(640, 128, 3, 130, 'steel-pipe'); [D.rect(x, fl(0, x)-60, 3, 60, 'steel-pipe') and floodlamp(D, x+1, fl(0, x)-66, WH) for x in (480, 860, 1220)]
@@ -35,8 +35,7 @@ def draw():
     # ================= 2 COAL: props, a seam that lights under your feet, slung charges
     for x in range(190, 1390, 96): c = ce(1, x); D.rect(x, c-4, 9, fl(1, x)-c+6, TAR).rect(x-14, c-2, 38, 8, TAR).line([(x+8, c+22), (x+24, c+6)], TAR, 5).line([(x, c+22), (x-14, c+6)], TAR, 5); floodlamp(D, x+48, c+18, AM, 16) if x % 192 else None
     for a, b in ((980, 1180), (560, 760), (260, 420)): f0 = max(int(flo[1][a-40:b-40].max()), 0); [P.rect(q, fl(1, q)+3, 1, 9, 'coal').rect(q, fl(1, q), 1, 2, GRATE) for q in range(a, b)]; P.rect(b-4, fl(1, b-4)+1, 2, 3, 'quick-match')
-    row = roofed(1, 1000, 400)-20; sense(1, 1300, (1240, row)); xs = [1236, 1090, 950, 800, 650, 500, 360]; wire(P, (1240, row), (xs[-1], row))
-    for x in xs: wire(P, (x, row), (x, ce(1, x)+1)); pot(P, x, ce(1, x)+2)
+    for n, x in enumerate((1236, 1130, 1040, 950, 850, 750, 650, 560, 460, 360)): t = max(ce(1, x-12), ce(1, x+12)); pot(P, x, t+2, ('gunpowder', 'gunpowder', 'oil')[n % 3], 25, 12); sense(1, x+32, (x, t+1))
     [D.rect(q, fl(1, q)-14, 26, 10, RUST).rect(q+3, fl(1, q)-4, 4, 4, 'tar-block').rect(q+18, fl(1, q)-4, 4, 4, 'tar-block') for q in (1140, 1180, 1220, 700)]; veins(D, 5, 30, (160, 400, 1200, 110), 'packed-earth', 'coal'); sign(D, 1270, fl(1, 1270)-86, 'SEAM 2', AM, 2)
     # ================= 3 FUNGUS: glass gas cages, spore light, an acid bath
     for x, h, r_ in ((210, 84, 34), (300, 54, 20), (520, 96, 40), (760, 70, 26), (900, 100, 44), (1130, 80, 30), (1260, 56, 22)): mushroom(D, x, fl(2, x)+2, h, r_, 'myco-network', 'tower-fungus', LUMEN)
@@ -58,10 +57,10 @@ def draw():
     t = roofed(4, 925, 60)-44; c, wy = dump(P, 895, t, 60, 22, 'sodium'); P.rect(895, t+24, 60, max(ce(4, q) for q in range(895, 955))-t-22, 0); sense(4, 1060, (c, wy)); sign(D, 1250, fl(4, 1250)-90, 'WET SECTION', CY, 1); spine(B, 1330, 1170, 34, 150)
     # ================= 6 SLAG: fire falling from the roof all the way back
     for a, b in ((1040, 1210), (640, 850), (260, 430)): [P.rect(q, fl(5, q)+6, 1, 12, 'firebrick').rect(q, fl(5, q)+5, 1, 7, 'lava').rect(q, fl(5, q)+4, 1, 1, 0).rect(q, fl(5, q), 1, 4, GRATE) for q in range(a, b)]
-    row = roofed(5, 800, 560)-26; sense(5, 1330, (1270, row)); xs = [1260, 1140, 1010, 880, 750, 610, 480, 340]; wire(P, (1270, row), (xs[-1], row))
-    for k, x in enumerate(xs):
-        if k % 2: t = ce(5, x)+1; wire(P, (x, row), (x, t)); pot(P, x, t+1, ('oil', 'gunpowder')[k % 4 == 1], 27, 13)
-        else: t = ce(5, x)+1; wire(P, (x, row), (x, t)); P.rect(x, t+1, 1, 1, 'glow-plug').rect(x-1, t+1, 1, 1, 0).rect(x+1, t+1, 1, 1, 0).rect(x-9, t+2, 19, 9, 'thermite-brick').rect(x-9, t+1, 8, 1, 'thermite-brick').rect(x+2, t+1, 8, 1, 'thermite-brick')
+    for k, x in enumerate((1260, 1160, 1060, 960, 860, 760, 660, 560, 460, 350)):
+        t = max(ce(5, x-12), ce(5, x+12))+1
+        if k % 3 == 2: curtain(P, x, t+1, 44, 'thermite-brick', 5); sense(5, x+24, (x-2, t+1))
+        else: pot(P, x, t+1, ('oil', 'gunpowder')[k % 3], 27, 13); sense(5, x+34, (x, t))
     [gear(D, x, fl(5, x)-44, r_) for x, r_ in ((560, 40), (930, 30))]; [crane(D, x, fl(5, x), 92, 70, RUST, 30) for x in (460, 1080)]; [D.rect(x, fl(5, x)-44, 40, 46, 'firebrick').rect(x+5, fl(5, x)-38, 30, 34, 'broad-oak').ell(x+20, fl(5, x)-14, 12, 9, 'molten-glass') for x in (220, 700, 1240)]; sign(D, 1170, fl(5, 1170)-92, 'SLAG RAIN', AM, 2)
     # ================= 7 THE KERNEL
     y = FL[6]; reactor(D, 800, y-118, 84); [bundle(D, a, b, y-210, 3, a) for a, b in ((150, 660), (940, 1400))]; [crystals(D, x, fl(6, x)+3, 7, h, x, URAN, WH) for x, h in ((230, 80), (430, 60), (1130, 90), (1300, 60))]; [servers(D, x, fl(6, x)+3, 5, 90) for x in (300, 540, 1000, 1180)]
@@ -70,6 +69,7 @@ def draw():
     for x in (640, 930): wire(P, (x-1, top+3), (x-1, top+12)); rockets(P, x, top+12, (CY, MG, AM, CY, MG))
     for x in (360, 500, 1080, 1220): wire(P, (x, top+3), (x, top+9)); pot(P, x, top+10)
     P.rect(1366, top, 40, 7, MATTE); door(D, 1420, fl(6, 1420), 40, 62, haz=True)
+    m.ride('gyrocube', 'Winds up, launches, bursts once in the air and rolls up walls.'); m.ride('arcadelander', 'Fly it down. Quick turns and a strong airbrake.'); m.ride('monowheel', 'One wheel, all balance.')
     m.actor('acrobat', 120, FL[0]-24); S = lambda k, x, label, brief, w=70: m.step(label, x-w//2, fl(k, x)-96, w, 100, brief)
     S(0, 1180, 'Into the scrap', 'Run right. Something will salute.'); S(1, 1000, 'Light the seam', 'Left now. The roof burns, then the floor.'); S(2, 700, 'Hold your breath', 'Glass cages, bad air. One touch sets off three.'); S(3, 940, 'Through the ice', 'The wall is only glass. Keep left.'); S(3, 460, 'Past the lava fall', 'Fire into brine. Do not wait to look.')
     S(4, 640, 'Outrun the cistern', 'It empties behind you.'); S(4, 1140, 'Sodium', 'Over the grate, then look back.'); S(5, 900, 'Slag rain', 'All the way left. Do not stop.'); S(5, 230, 'Out of the fire', 'Last drop.'); S(6, 800, 'The kernel', 'Say hello to the machine.'); S(6, 1330, 'Unlocked', 'It was waiting for you.')
@@ -77,4 +77,4 @@ def draw():
     m.view = [20, 60, 480, 270]; return m
 _go = lambda k, until, t=900, **q: dict(keys=['D' if k % 2 == 0 else 'A'], until=until, max=t, unstick=True, **q)
 R = [[_go(k, 'x>1436' if k % 2 == 0 else 'x<98', 2600, shot=f'k{k}'), dict(keys=[], until=f'y>{FL[k+1]-60}', max=400)] for k in range(6)]+[[_go(6, 'x>800', 900, shot='k6'), _go(6, 'x>1340', 700), dict(keys=[], max=300, shot='k7')]]
-DRIVE = sum(R, []); LEGS = {f'g{k}': ((1420 if k % 2 else 110, FL[k]-24), [_go(k, 'x>780' if k % 2 == 0 else 'x<760', 900, shot='mid')]+R[k]) for k in range(7)}
+DRIVE = sum(R, []); LEGS = {'act': ((1420, FL[1]-24), [_go(1, 'x<1000', shot='s1'), _go(1, 'x<700', shot='s2'), _go(1, 'x<420', shot='s3')]), 'rain': ((1420, FL[5]-24), [_go(5, 'x<1000', shot='s1'), _go(5, 'x<700', shot='s2'), _go(5, 'x<420', shot='s3')]), **{f'g{k}': ((1420 if k % 2 else 110, FL[k]-24), [_go(k, 'x>780' if k % 2 == 0 else 'x<760', 900, shot='mid')]+R[k]) for k in range(7)}}

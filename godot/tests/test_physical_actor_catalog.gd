@@ -38,9 +38,9 @@ func _observation(rig_id: StringName) -> Dictionary:
 
 
 func _run() -> void:
-	_expect(Catalog.RIG_IDS.size() == 46, "expected all 41 retained and five player rigs")
+	_expect(Catalog.RIG_IDS.size() == 47, "expected all 41 retained and six player rigs")
 	_expect(Catalog.rigs_in_set(&"setX").size() == 12, "extra roster must contain twelve entries")
-	_expect(Catalog.rigs_in_set(&"setP") == [&"stuntbuggy", &"trialsbike", &"acrobat", &"arcadelander", &"jetbarrel"], "player roster identities")
+	_expect(Catalog.rigs_in_set(&"setP") == [&"stuntbuggy", &"trialsbike", &"acrobat", &"arcadelander", &"jetbarrel", &"gyrocube"], "player roster identities")
 	var seen: Dictionary = {}
 	var geometry_signatures: Dictionary = {}
 	var mechanisms: Dictionary = {}
@@ -72,7 +72,7 @@ func _run() -> void:
 	_expect(Catalog.entry(&"unknown").is_empty(), "unknown rig silently becomes an actor")
 	_test_feedback()
 	_test_lifetimes()
-	print("PHYSICAL_ACTOR_CATALOG: %d assertions, %d failures; 46 definitions, retained feedback and player controls" % [assertions, failures])
+	print("PHYSICAL_ACTOR_CATALOG: %d assertions, %d failures; 47 definitions, retained feedback and player controls" % [assertions, failures])
 	quit(1 if failures else 0)
 
 

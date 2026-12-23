@@ -32,6 +32,7 @@ func shot(name: String, area: Array = []) -> void:
 	root.get_texture().get_image().get_region(Rect2i(Rect2(s*c.position,c.size*s.get_scale()))).save_png(out.path_join(name+".png"))
 func pose() -> Dictionary: return wb.body_state(actor)
 var actor := 1
+var ride := ""
 func holds(rule: String) -> bool:
 	# "x>370", "y<200", "speed<3" or "step>=2"; several joined by & must all hold.
 	for part: String in rule.split("&"):
@@ -54,6 +55,7 @@ func run() -> void:
 	set_meta("cybersand_feature","shared_workbench")
 	host = load("res://main.tscn").instantiate()
 	host.set_script(FocusHost)
+	if job.has("ride"): ride = str(job.ride)
 	root.add_child(host)
 	current_scene = host
 	while not ready_now():
@@ -64,11 +66,12 @@ func run() -> void:
 	if job.has("spawn"):                    # a test leg: the same map with the pilot set down further on
 		var row: Dictionary = Maps.read(str(job.map))
 		row.actors[0].x = job.spawn[0]; row.actors[0].y = job.spawn[1]
+		if not ride.is_empty(): Maps.with_ride(row,ride)
 		var policy := PackedInt32Array(wb.applied.liquid_policy)
 		if not wb.ensure_strata().load_document(Maps.make(row,policy)): print("MAP FAIL refused: ",wb.message); quit(1); return
 		wb._pending_pilot_id = 1
 		Maps._present.call_deferred(wb,row,wb._pending_request_serial)
-	elif not Maps._install(wb,str(job.map),""): print("MAP FAIL refused: ",wb.message," | ",wb.strata.message if "message" in wb.strata else ""); quit(1); return
+	elif not Maps._install(wb,str(job.map),"",ride): print("MAP FAIL refused: ",wb.message," | ",wb.strata.message if "message" in wb.strata else ""); quit(1); return
 	while wb._name.text != str(job.map):
 		await process_frame
 		if Time.get_ticks_msec()-t > 90000: print("MAP FAIL timeout: ",wb.message); quit(1); return
@@ -154,6 +157,8 @@ func drive(job: Dictionary) -> void:
 				if tick-int(hopped[h]) == 16: key("Space",false)
 				if step.get("twice",false) and tick-int(hopped[h]) == 26: key("Space",true)
 				if step.get("twice",false) and tick-int(hopped[h]) == 40: key("Space",false)
+			# "tap":{key:[period,hold]} presses a key in a steady rhythm
+			for k: String in step.get("tap",{}): key(k,(int(host.latest_snapshot.tick_index)-from)%int(step.tap[k][0]) < int(step.tap[k][1]))
 			# "unstick": a player who has gone nowhere for a second taps jump; every such tap is reported
 			if step.get("unstick",false):
 				var here: Vector2 = pose().position

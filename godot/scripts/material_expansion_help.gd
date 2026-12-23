@@ -89,7 +89,7 @@ const RECIPES: Dictionary = {
 		"It must touch the heat. Smoke does not count; it rearms after the heat has gone."],
 	226: ["Set it in a floor, or hang it over a lane, join a wire, then drive, fly or run past.",
 		"One pulse when powder lands on it, or a vehicle or runner passes within 24 cells above or below.",
-		"It feels bodies through a thin floor. Liquid does not count. It rearms when the load has gone."],
+		"It feels bodies through a thin floor. Glass set under it is a lens: from a ceiling it sees 160 cells down. Liquid does not count. It rearms when the load has gone."],
 	227: ["Join it to a wire and put fuel against it.",
 		"Each pulse throws a flame, lights what it touches and cracks Shatter Panel.",
 		"Starts with a limited number of charges. Oil or Coal beside it reloads twelve."],

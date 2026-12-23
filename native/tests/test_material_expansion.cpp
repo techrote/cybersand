@@ -73,6 +73,13 @@ void signals_and_gates() {
         }
         CHECK(visits == 3);     // phases 0, 4 (above) and 6 (below). 1 is too high, 2 and 5 are empty, 3 is beside it
     }
+    // with a glass lens under it, it sees a body anywhere below in the room, and still not above, beside or out of range
+    for (const bool lens : {false, true}) for (const int where : {0, 1, 2}) {
+        auto p = world(); p.set(20, 4, Material::LoadCell); p.set(20, 3, Material::Synaptech); if (lens) p.set(20, 5, Material::Glass); p.configure_transient_obstacles({0, 0, N, N});
+        const int bx = where == 1 ? 26 : 18; for (int y = N - 12; y < N - 8; ++y) for (int x = bx; x < bx + 5; ++x) CHECK(p.set_transient_obstacle(x, where == 2 ? y - (N - 12) + 16 : y, 1));
+        bool live = false; for (int t = 0; t < 120; ++t) { (void)p.tick(); live = live || p.stored_state_a(20, 4) != 0; }
+        CHECK(live == (where == 2 || (lens && where == 0)));
+    }
     // a lamp fades after a pulse; beside a mesh that remembers one it stays lit, asleep, until an Inhibitor clears the mesh
     for (const bool mesh : {false, true}) {
         auto l = world(); fill(l, 10, 30, 10, 1, Material::Synaptech); l.set(20, 30, mesh ? Material::MemoryMesh : Material::Synaptech); fill(l, 21, 27, 7, 6, Material::SignalLamp); l.set(9, 30, Material::ThermoCell); fill(l, 7, 31, 3, 1, Material::Wall); fill(l, 7, 29, 1, 2, Material::Wall); l.set(8, 30, Material::Lava);

@@ -4,10 +4,15 @@ extends RefCounted
 ## cells, looks, actors and Course are all editable, and nothing here ticks, spawns or draws.
 ## Files are made by tools/exemplar_maps/maps.py.
 const Setup = preload("res://scripts/workbench_setup.gd")
+const ActorCatalog = preload("res://scripts/workbench_actor_catalog.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 const FOLDER := "res://data/exemplar_maps"
 const MAPS := [
 	["kernel","Deep Kernel · Afterimage","Fall through seven biomes of a dead mine to the machine at the bottom. Best with Lighting on."],
+	["gridlock","Gridlock Mine · Afterimage","Sixteen trapped rooms: market, haul road, hothouse, vault. Take the idol and run."],
+	["viaduct","Warhead Viaduct · tanks","The road behind you is wired to blow, and so is the one below."],
+	["reactor","Reactor Run · flyers","Down the coolant trench, round the core, out through the roof while it goes."],
+	["blackout","Blackout · stunt wheels","Jump the rooftops and switch the city back on, one block at a time."],
 	["blackwater","Blackwater Nine · boats","Run a flooded canal city by boat: open the dock, ride the lock surge, light the harbour."],
 	["slagline","Slagline · tanks","Drive a dead motorway through a live foundry. Every gap is closed by a reaction you set off."],
 	["stack","Stack Nine · flyers","Climb two kilometres of tower, storm drain and hive in a hover craft."],
@@ -26,12 +31,23 @@ static func read(id: String) -> Dictionary:
 	row["cells"] = cells
 	return row
 
+# A map lists other machines that can make the trip. The chosen one stands where the first would have stood.
+static func with_ride(row: Dictionary, model: String) -> Dictionary:
+	if model.is_empty() or row.actors.is_empty() or model == str(row.actors[0].model): return row
+	var first: Dictionary = row.actors[0]
+	first.y = float(first.y)+ActorCatalog.bounds(str(first.model)).end.y-ActorCatalog.bounds(model).end.y
+	first.model = model
+	if ActorCatalog.PixelFlyers.has_model(model): first["assist"] = "attitude"
+	else: first.erase("assist")
+	return row
+
 static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	var size := Vector2i(int(row.extent[0]),int(row.extent[1]))
 	var setup: Dictionary = Setup.fresh(policy,size)
 	setup.brush = 4
 	for a: Dictionary in row.actors:
 		var actor: Dictionary = Setup.instance(str(a.model),setup.actors.size()+1,Vector2(a.x,a.y))
+		hand_over(actor)
 		if a.has("angle"): actor["spawn_rotation_degrees"] = float(a.angle)
 		if a.has("assist"): actor.pixelflyers.merge({"assistance":str(a.assist),"unlimited_energy":true,"impact_damage":false,"environment_damage":false},true) # a long climb, not a fuel or repair puzzle
 		setup.actors.append(actor)
@@ -54,6 +70,13 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	return {"layered":true,"setup":Setup.canonical_start(setup),"generated":{},"document":Document.canonical(document),
 		"baseline":{"schema":1,"extent":size,"cells":row.cells,"sha256":str(row.play.sha256)}}
 
+# The older machines arrive running their own demonstration. In a map they are something to drive.
+static func hand_over(actor: Dictionary) -> void:
+	var control: Dictionary = ActorCatalog.control_for(actor)
+	if str(control.source) != "scripted" or not ActorCatalog.supports(str(actor.model),"human"): return
+	control.source = "human"
+	actor["control"] = control
+
 static func open(wb: Control, id: String) -> bool:
 	if wb.applied.is_empty(): return _install(wb,id,"")
 	if not wb.host.paused or wb.busy() or wb._camera_gesture_active():
@@ -63,22 +86,52 @@ static func open(wb: Control, id: String) -> bool:
 	dialog.transient = true
 	dialog.exclusive = true
 	dialog.title = "Open this map?"
-	dialog.dialog_text = "Replace the current map and its layers?\nUnsaved changes will be lost."
 	dialog.ok_button_text = "Open map"
-	dialog.confirmed.connect(_install.bind(wb,id,layers.replacement_fence()),CONNECT_DEFERRED)
+	var box := VBoxContainer.new()
+	var warning := Label.new()
+	warning.text = "Replace the current map and its layers?\nUnsaved changes will be lost."
+	box.add_child(warning)
+	var ride := OptionButton.new()
+	var how := Label.new()
+	how.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	how.custom_minimum_size = Vector2(470,86)
+	how.modulate = Color(0.72,0.79,0.85)
+	var row := read(id)
+	var models: Array[String] = []
+	if not row.has("error") and not row.actors.is_empty():
+		models.append(str(row.actors[0].model))
+		for option: Array in row.get("rides",[]): if ActorCatalog.supports(str(option[0]),"human"): models.append(str(option[0]))
+		for model: String in models: ride.add_item(str(ActorCatalog.definition(model).get("name",model)))
+		var notes := {}
+		for option: Array in row.get("rides",[]): notes[str(option[0])] = str(option[1])
+		var explain := func(i: int) -> void: how.text = str(notes.get(models[i],"The machine this map was built around."))+"\n"+ActorCatalog.Physical.controls_text(StringName(models[i]))
+		ride.item_selected.connect(explain)
+		explain.call(0)
+		var line := HBoxContainer.new()
+		var label := Label.new()
+		label.text = "Ride"
+		line.add_child(label)
+		ride.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		line.add_child(ride)
+		box.add_child(line)
+		box.add_child(how)
+	dialog.add_child(box)
+	var fence: String = layers.replacement_fence()
+	dialog.confirmed.connect(func() -> void: _install(wb,id,fence,models[ride.selected] if not models.is_empty() else ""),CONNECT_DEFERRED)
 	dialog.visibility_changed.connect(func() -> void:
 		if not dialog.visible: dialog.queue_free())
 	wb.add_child(dialog)
 	dialog.popup_centered()
 	return true
 
-static func _install(wb: Control, id: String, fence: String) -> bool:
+static func _install(wb: Control, id: String, fence: String, model: String = "") -> bool:
 	if not is_instance_valid(wb) or not wb.is_inside_tree(): return false
 	var layers: Node = wb.ensure_strata()
 	if not fence.is_empty() and (not wb.host.paused or wb.busy() or wb.modal_input_blocked() or fence != layers.replacement_fence()):
 		return wb.refuse("The map changed. Open it again to confirm.")
 	var row := read(id)
 	if row.has("error"): return wb.refuse(row.error)
+	with_ride(row,model)
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
 	if not wb.applied.is_empty(): policy = PackedInt32Array(wb.applied.liquid_policy)
 	if not layers.load_document(make(row,policy)): return wb.refuse("Map refused: "+str(wb.message))

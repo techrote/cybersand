@@ -75,8 +75,9 @@ class Plane:
         k = s.a == ID[old]; h, w = s.a.shape; g = rng(seed).random((h//scale+2, w//scale+2)) < cover; s.a[k & np.kron(g, np.ones((scale, scale), bool))[:h, :w]] = ID[new]; return s
 class Map:
     def __init__(m, key, title, w, h):
-        m.key, m.title, m.w, m.h = key, title, w, h; m.P, m.D, m.B, m.F = (Plane(w, h) for _ in range(4)); m.actors, m.route, m.air, m.checks = [], [], [], []; m.view = [0, 0, 480, 270]; m.about = ''; m.fog, m.par = .3, .35; m.lighting = dict(ambient=.6)
+        m.key, m.title, m.w, m.h = key, title, w, h; m.P, m.D, m.B, m.F = (Plane(w, h) for _ in range(4)); m.actors, m.route, m.air, m.checks = [], [], [], []; m.view = [0, 0, 480, 270]; m.about = ''; m.fog, m.par = .3, .35; m.lighting = dict(ambient=.6); m.rides = []
     def actor(m, model, x, y, **o): m.actors.append(dict(model=model, x=x, y=y, **o)); return len(m.actors)
+    def ride(m, model, note): m.rides.append([model, note]); return m
     def step(m, label, x, y, w, h, brief='', action='mark', actor=0, target=0):
         r = dict(label=label[:40], region=[int(v) for v in (x, y, w, h)], actor=actor, action=action, target=target)
         if brief: assert len(brief) <= 100, brief; r['brief'] = brief
@@ -304,6 +305,9 @@ def wire(p, *pts): return p.line(list(pts), SYN)
 def gauge(p, x, y0, y1):
     """height gauge hung over a lane: the Load Cell in its tip feels a body within 24 cells. Wire up at (x, y0-1)"""
     p.rect(x-3, y0, 7, y1-y0-3, MATTE).rect(x-5, y1-5, 11, 3, HAZ).rect(x-1, y1-2, 3, 2, HAZ).rect(x, y0, 1, y1-y0-1, SYN).rect(x, y1-1, 1, 1, 'load-cell'); return p
+def eye(p, x, y):
+    """ceiling eye set into a roof whose last solid row is y-1: sees a body anywhere below. Wire up at (x, y-3)"""
+    p.rect(x-4, y-3, 9, 4, MATTE).rect(x-2, y, 5, 1, HAZ).rect(x, y-3, 1, 1, SYN).rect(x, y-2, 1, 1, 'load-cell').rect(x, y-1, 1, 2, 'glass'); return p
 def plate(p, x, y):
     """floor plate flush with row y. Wire on from (x, y+2)"""
     p.rect(x-6, y, 13, 2, HAZ).rect(x, y, 1, 1, 'load-cell').rect(x, y+1, 1, 1, SYN); return p
@@ -345,7 +349,7 @@ def write(m, folder):
     latch(m)
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True); raw = m.P.a.astype('<u2').tobytes(); planes = {k: rects(p.a) for k, p in (('scripted', m.D), ('effects', m.B), ('background', m.F))}
     for k, r in planes.items(): assert len(r) <= 32768, (m.key, k, len(r))
-    d = dict(format='cybersand-exemplar-map', version=1, id=m.key, title=m.title, about=m.about, extent=[m.w, m.h], looks=1, view=m.view, play=dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()), actors=m.actors, route=m.route, fog=m.fog, parallax=m.par, planes=planes, atmosphere=m.air, lighting=m.lighting)
+    d = dict(format='cybersand-exemplar-map', version=1, id=m.key, title=m.title, about=m.about, extent=[m.w, m.h], looks=1, view=m.view, play=dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()), actors=m.actors, route=m.route, fog=m.fog, parallax=m.par, planes=planes, atmosphere=m.air, lighting=m.lighting, rides=m.rides)
     (folder/f'{m.key}.json').write_text(json.dumps(d, separators=(',', ':'))+'\n', 'utf8', newline='\n'); (folder/f'{m.key}.play').write_bytes(zlib.compress(raw, 9))
     return {k: len(v) for k, v in planes.items()}, (folder/f'{m.key}.json').stat().st_size, (folder/f'{m.key}.play').stat().st_size
 def preview(m, path, box=None, k=1):

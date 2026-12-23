@@ -4,6 +4,7 @@
 
 namespace cybersand::expansion {
 inline constexpr int kPlateReach = 24;     // cells above or below a Load Cell in which it feels a body
+inline constexpr int kEyeReach = 160;      // the same, straight down only, for one with Glass under it
 inline constexpr unsigned kPulse = 4U;          // steps a cell stays excited
 inline constexpr unsigned kDelaySteps = 14U;    // Delay Cell: about 30 ticks a cell
 inline constexpr unsigned kHearthActs = 60U;    // heat at which a Hearthstone lights and boils
