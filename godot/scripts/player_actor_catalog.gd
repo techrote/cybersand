@@ -25,7 +25,7 @@ static func controls(id: StringName) -> String:
 		&"acrobat":
 			return "A/D run and steer · Space jump / double jump · hold Shift slide / tap Shift roll\nShift or S + Space bullet jump · C airglide / brake-cancel · mouse aims bullet jump"
 		&"arcadelander":
-			return "W or Space thrust · S reverse thrust · A/D or Q/E rotate\nShift airbrake · C toggle damped / drift flight"
+			return "W or Space thrust · S reverse thrust · A/D or Q/E rotate\nShift airbrake · C toggle damped / drift flight · A or D rights it when it is on its back"
 		&"jetbarrel":
 			return "W or Space body-axis jet · S reverse puff · A/D or Q/E strong rotation\nShift airbrake · C hold upright assist"
 		&"gyrocube":

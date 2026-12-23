@@ -175,6 +175,11 @@ func _flight(rig, action: Dictionary, dt: float, effort: float,
 		rig._angular_target(_lean * rotation_speed, dt, rotation_accel)
 	elif brake or not _drift:
 		rig._angular_target(0.0, dt, rotation_accel)
+	# On its back on the ground, turning alone cannot lift it off its own flat side: a small kick does.
+	if absf(_lean) > 0.01 and cos(angle) < 0.2 and velocity.length() < 6.0 and float(rig._sensors.get("ground_distance", 30.0)) < 3.0 and rig.cooldown <= 0.0:
+		rig._apply_rig_impulse(Vector2.UP * 34.0 * rig._total_mass)
+		rig._apply_angular_impulse(0, _lean * 5.0 * rig._inertias[0])
+		rig.cooldown = 0.6
 	if barrel and auxiliary:
 		rig._gyro(0.0, dt, 1.2)
 	var throttle: float = maxf(_throttle, 1.0 if primary else 0.0)

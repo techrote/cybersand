@@ -83,11 +83,32 @@ func run() -> void:
 	if job.has("drive"): await drive(job)
 	print("MAP DONE healthy ",not host.simulation_worker.has_failed()," ",wb.message)
 	quit(0)
+# Thrust, gravity and drag of the two body-axis craft: point the nose along the push that is needed, then pulse W to match its size.
+const LANDERS := {"arcadelander":[440.0,32.0,1.4],"jetbarrel":[510.0,110.0,0.32]}
+var _model := ""
+var _duty := 0.0
+var _flown := -1
+func _land(b: Dictionary, v: Vector2, want: Vector2) -> void:
+	var k: Array = LANDERS[_model]
+	var push := (want-v)*3.2+want*float(k[2])+Vector2(0,-float(k[1]))
+	push.y = minf(push.y,-float(k[1])*0.25) if absf(push.x) < 60.0 else push.y
+	var turn := wrapf(push.angle()+PI*0.5-float(b.get("rotation",0.0)),-PI,PI)-float(b.get("angular_velocity",0.0))*0.06
+	key("D",turn > 0.10); key("A",turn < -0.10)
+	var tick := int(host.latest_snapshot.tick_index)
+	if tick == _flown: return
+	_flown = tick
+	if tick%30 == 0 and OS.has_environment("MAP_TRACE"): print("MAP land ",tick," at ",(b.position as Vector2).round()," v ",v.round()," want ",want.round()," rot %.2f turn %.2f duty %.2f " % [float(b.get("rotation",0.0)),turn,_duty],held," ",b.keys() if tick < 60 else "")
+	_duty = minf(_duty+clampf(push.length()/float(k[0]),0.0,1.0)*maxf(cos(turn),0.0),2.0)
+	key("W",_duty >= 1.0 or (_duty > 0.35 and held.get("W",false)))
+	if held.get("W",false): _duty -= 1.0
 func fly(step: Dictionary, start: int) -> void:
+	_model = str(wb.actor(wb.applied,actor).get("model",""))
 	# A person's hands on W, A and D, no more: it reads where the craft is and presses keys.
 	for w: Array in step.fly:
 		var from: int = host.latest_snapshot.tick_index
 		var before := pose().position as Vector2
+		var slow := 0
+		var detour := Vector2.INF
 		while int(host.latest_snapshot.tick_index)-from < int(step.get("limit",900)) and not host.simulation_worker.has_failed():
 			await process_frame
 			if host.paused:
@@ -99,8 +120,18 @@ func fly(step: Dictionary, start: int) -> void:
 			var at: Vector2 = b.position
 			var v: Vector2 = b.get("linear_velocity",b.get("velocity",Vector2.ZERO))
 			var gap := Vector2(w[0],w[1])-at
-			if gap.length() < float(w[2] if w.size() > 2 else 26): break
+			# Clipped something: back away from it, level with the way through, then try again.
+			if gap.length() > float(w[2] if w.size() > 2 else 26):
+				slow = slow+1 if v.length() < 9.0 else 0
+				if slow > 50 and detour == Vector2.INF:
+					detour = Vector2(at.x-signf(gap.x)*(45.0+randf()*30.0),w[1]) if absf(gap.x) > 30.0 else Vector2(w[0],at.y-signf(gap.y)*40.0)
+					print("MAP backing off at ",at.round()," tick ",int(host.latest_snapshot.tick_index)-start)
+				if detour != Vector2.INF:
+					if at.distance_to(detour) < 16.0 or slow > 140: detour = Vector2.INF; slow = 0
+					else: gap = detour-at
+			if (Vector2(w[0],w[1])-at).length() < float(w[2] if w.size() > 2 else 26): break
 			var want := gap.limit_length(1.0)*minf(gap.length()*1.3,float(step.get("speed",95)))
+			if LANDERS.has(_model): _land(b,v,want); continue
 			var lean := clampf((want.x-v.x)*0.012,-0.55,0.55)
 			var turn := lean-wrapf(float(b.get("rotation",0.0)),-PI,PI)
 			key("D",turn > 0.05); key("A",turn < -0.05)

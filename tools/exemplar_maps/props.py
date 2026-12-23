@@ -138,3 +138,7 @@ def rockets(p, x, y, ms=(CY, MG, AM)):
 def curtain(p, x, y, h, m='magnesium-plate', w=4):
     """a burning wall: magnesium goes white and fast, thermite turns to lava. Wire to (x-2, y)"""
     p.rect(x, y, w, h, m).rect(x-2, y+1, 1, 1, 'glow-plug').rect(x-1, y+1, 1, 1, 0); return p
+def mine(p, x, y, away, load='gunpowder', w=34):
+    """a slotted grate full of powder, set off by a floor plate a little further along: it goes up at your tail. away: cells from plate to grate, signed"""
+    d = 1 if away > 0 else -1; a = x+away-w//2; e = a-1 if d > 0 else a+w; plate(p, x, y); p.rect(a-2, y, w+4, 11, 'firebrick').rect(a, y+2, w, 7, load); [p.rect(q, y, 3, 2, GRATE_).rect(q+3, y, 2, 2, 0) for q in range(a, a+w-4, 5)]
+    p.rect(e, y+5, 1, 1, 'glow-plug'); wire(p, (x, y+2), (x, y+5), (e-d, y+5)); return p

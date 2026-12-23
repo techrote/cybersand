@@ -54,6 +54,7 @@ def draw():
         if kind == 't': c, t = tank(1, x, 64, w[0], 26); sense(1, x+52, 0, (c, t))
         elif kind == 'm': t = max(rf(1, x), rf(1, x+4)); curtain(P, x, t+1, 60, 'thermite-brick', 5); sense(1, x+24, 0, (x-2, t+1))
         else: t = max(rf(1, x-12), rf(1, x+12)); pot(P, x, t+1, 'gunpowder' if kind == 'p' else 'oil', 25, 12); sense(1, x+34, 0, (x, t))
+    [mine(P, x, FL[1], 44, ('gunpowder', 'oil')[k % 3 == 2]) for k, x in enumerate((1690, 1430, 1060, 850, 440))]
     pit(1, 570, 40, 'lava', 10); pit(1, 1180, 40, 'lava', 10)
     # ======================================== 2 HOTHOUSE, right: growth, gas, a burning bridge
     y = FL[2]; B.rect(X0, y-200, X1-X0, 200, MATTE); [B.rect(x, y-180, 100, 164, 'glazed-lining' if (x//120) % 3 else 'dark-glass@glass-ribbed') for x in range(80, 1960, 120)]; bundle(D, X0, X1, y-178, 3, 4)

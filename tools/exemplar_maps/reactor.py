@@ -25,7 +25,7 @@ def draw():
     q = neon(P, 1660, a+90, 'DOWN', LR, 4) if False else None; sign(D, 1700, b-60, 'DOWN >', AM, 3)
     # ---- 2 coolant trench, back left: it floods as you go
     a, b = A2; B.rect(40, a, 1968, b-a, 'glazed-lining'); [B.rect(x, a, 24, b-a, MATTE) for x in range(120, 1980, 170)]; [pipe(D, [(40, y), (2008, y)], mm, t) for y, mm, t in ((a+20, 'copper-pipe', 14), (a+40, 'steel-pipe', 10), (b-24, 'verdigris-copper', 16))]; lights(1, (CY, MG, CY), 130); sign(D, 1500, a+70, 'COOLANT', CY, 4); [spine(B, x, a, 34, b-a) for x in (1230, 640)]
-    P.rect(200, b-30, 1640, 30, SOOT).rect(206, b-30, 1628, 26, 0).rect(206, b-18, 1628, 14, 'water'); [P.rect(x, b-19, 2, 1, 'tide-kelp') for x in range(260, 1800, 90)]
+    P.rect(200, b-30, 1640, 30, SOOT).rect(206, b-30, 1628, 26, 0).rect(206, b-18, 1628, 14, 'water'); [D.line([(x, b-18), (x+3, b-44), (x-2, b-70)], 'giant-kelp', 3) for x in range(260, 1800, 90)]          # dressing: real kelp would grow shut
     throat(1, 1650, a+50, b-80); throat(1, 1150, a+90, b-50); throat(1, 760, a+30, b-110); throat(1, 380, a+80, b-60)
     for x, load, w, h in ((1740, 'water', 90, 40), (1400, 'sodium', 60, 26), (1000, 'water', 110, 40), (520, 'sodium', 60, 26)): c, t = dump(P, x, a-h-12, w, h, load); P.rect(x, a-10, w, 12, 0); sense(1, x+w+24, (c, t), up=h+26)
     for x in (1560, 1300, 900, 660): cage(P, x, a+14, 56, 30, 'fuel-gas'); P.rect(x+22, a, 12, 9, MATTE); sense(1, x+76, (x-4, a+14)); P.rect(x-4, a+15, 1, 1, 'glow-plug')
@@ -39,6 +39,7 @@ def draw():
     # ---- 4 the stack: straight up through everything, out over the city
     P.rect(1888, 60, 112, A3[0]-60, 0); [P.rect(x, 60, 8, A3[0]-60, KILN) for x in (1880, 2000)]; B.rect(1888, 0, 112, A3[0], KILN); [B.rect(1896, y, 96, 3, OXIDE) for y in range(80, A3[0], 46)]; P.rect(0, 0, W, 60, 0); P.rect(0, 60, 1880, 4, PALE); P.rect(1880, 60, 128, A1[0]-60, 0); P.rect(1880, 60, 8, A1[0]-60, KILN).rect(2000, 60, 8, A3[0]-60, KILN)
     P.rect(1888, A1[0]-8, 112, 8, 0).rect(1888, A1[1], 112, 8, 0).rect(1888, A2[0]-8, 112, 8, 0).rect(1888, A2[1], 112, 8, 0).rect(1888, A3[0]-8, 112, 8, 0)
+    [P.rect(1880, p, 8, q-p, 0).rect(1880, p-4, 8, 4, HAZ).rect(1880, q, 8, 4, HAZ) for p, q in (A1, A2)]     # both lanes open into the stack
     P.rect(1888, A2[1]+4, 112, 4, 'shatter-panel'); sense(2, 1850, (1882, A2[1]+6), up=16); P.rect(1882, A2[1]+6, 5, 1, SYN).rect(1887, A2[1]+6, 1, 1, 'glow-plug'); sign(D, 1902, A3[0]-60, 'UP', LG if False else CY, 4)
     for x in (300, 700, 1100, 1500): rockets(P, x, 50, (CY, MG, AM, CY, MG)); wire(P, (x-2, 57), (x-2, 50), (x-1, 50))
     P.rect(200, 57, 1690, 1, SYN).rect(200, 58, 1690, 2, MATTE); eyex = 1870; P.rect(1872, 20, 128, 5, MATTE); eye(P, 1944, 25); wire(P, (1944, 22), (1944, 19), (1868, 19), (1868, 57)); P.rect(1864, 14, 140, 4, MATTE).rect(1864, 14, 3, 43, MATTE); q = neon(P, 1560, 30, 'CLEAN AIR', LG, 2); wire(P, (1556, 57), (1556, q), (1559, q))
@@ -47,10 +48,10 @@ def draw():
     S(2, 760, 'The core', 'Right. Go round it. Over or under.'); S(2, 1420, 'Meltdown', 'That was you.'); m.step('Up the stack', 1890, 560, 108, 80, 'Straight up. The glass is already going.'); m.step('Clean air', 1890, 24, 108, 60, 'Look back.')
     m.fx('rain', 'F', 0, 0, W, 150, (.6, .75, .95, .4), 40, 60., .4, (.2, 1.)); m.fx('machinery', 'B', 60, A1[0], 1800, 200, (1., .8, .4, .6), 40, 20., .5, (1., .1)); m.fx('steam', 'D', 240, A2[1]-60, 1500, 50, (.7, .95, 1., .5), 30, 14., .5, (0., -1.)); m.fx('haze', 'B', 40, A3[0], 1960, 220, (.4, 1., .5, .35), 20, 6., .5, (1., 0.)); m.fx('beacon', 'D', 1300, A3[0]+10, 560, 20, (1., .2, .2, .9), 5, 3., .7, (0., 1.))
     m.view = [40, 130, 480, 270]; return m
-FA = [(150, 280, 30), (250, 256), (400, 255), (640, 250), (740, 226, 20), (850, 224, 20), (1040, 260), (1200, 300, 24), (1330, 300, 24), (1480, 270), (1560, 256, 20), (1680, 256), (1900, 262), (1945, 330)]
+FA = [(150, 280, 30), (270, 255, 14), (400, 255), (640, 250), (735, 222, 12), (850, 222, 20), (1040, 260), (1195, 300, 14), (1330, 300, 24), (1480, 270), (1555, 254, 14), (1680, 254), (1900, 262), (1945, 330)]
 FB = [(1945, 560), (1850, 618), (1740, 610, 22), (1600, 612, 22), (1400, 640), (1220, 645, 20), (1100, 645, 20), (860, 588, 20), (720, 586, 20), (500, 630), (440, 636, 20), (330, 638, 20), (150, 640), (105, 730)]
 FC = [(110, 900), (190, 965), (260, 962, 20), (380, 964, 20), (560, 1000), (610, 1012, 18), (720, 1012, 18), (860, 930), (1000, 898, 24), (1140, 930), (1300, 956, 20), (1420, 958, 20), (1700, 975), (1900, 975), (1944, 900)]
 FD = [(1944, 640), (1944, 300), (1944, 60, 30), (1944, 36, 30)]
-fl = lambda pts, shot, lim=700: dict(fly=pts, limit=lim, shot=shot, speed=88)
+fl = lambda pts, shot, lim=1500: dict(fly=pts, limit=lim, shot=shot, speed=90)
 DRIVE = [fl(FA[:5], 'r1'), fl(FA[5:9], 'r2'), fl(FA[9:], 'r3'), fl(FB[:6], 'r4'), fl(FB[6:10], 'r5'), fl(FB[10:], 'r6'), fl(FC[:7], 'r7'), fl(FC[7:10], 'r8'), fl(FC[10:], 'r9'), fl(FD[:2], 'ra'), fl(FD[2:], 'rb'), dict(keys=['W'], max=40), dict(keys=[], max=60, shot='rc')]
 LEGS = dict(a=((120, A1[1]-24), DRIVE[:3]), b=((1945, 430), DRIVE[3:6]), c=((105, 800), DRIVE[6:]))

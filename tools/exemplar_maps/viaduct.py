@@ -21,8 +21,9 @@ def draw():
         if kind in 'pd': pot(P, x, G+1, 'gunpowder' if kind == 'p' else 'oil', 27, 13); ev(x+24, x, G)
         elif kind == 'm': curtain(P, x, G+1, 64, 'magnesium-plate', 5); ev(x+20, x-2, G+1)
         else: curtain(P, x, G+1, 64, 'thermite-brick', 5); ev(x+20, x-2, G+1)
+    [mine(P, x, L1, -46, ('gunpowder', 'oil')[k % 3 == 2]) for k, x in enumerate(range(330, 1780, 192))]
     # end of the road: a glass deck, a drop, a sprung net of thatch
-    P.rect(1900, L1, 138, 22, 0).rect(1900, L1, 138, 4, 'shatter-panel'); P.rect(1838, G-60, 200, 10, MATTE); P.rect(1980, G-50, 1, 1, 0); eye(P, 1960, G-50+3); wire(P, (1960, G-50), (1960, G-56), (2032, G-56), (2032, L1+5)); P.rect(2034, G-60, 4, L1-G+70, MATTE); P.rect(2030, L1+5, 4, 3, SOOT).rect(2032, L1+4, 1, 2, SYN); P.rect(2031, L1+4, 1, 1, 'glow-plug'); sign(D, 1912, L1-70, 'STOP HERE', AM, 1)
+    P.rect(1900, L1, 138, 22, 0).rect(1900, L1, 138, 4, 'shatter-panel'); P.rect(1838, G-10, 200, 10, MATTE); eye(P, 1960, G); wire(P, (1960, G-3), (1960, G-6), (2032, G-6), (2032, L1+5)); P.rect(2034, G-10, 4, L1-G+20, MATTE); P.rect(2030, L1+5, 4, 3, SOOT).rect(2032, L1+4, 1, 2, SYN); P.rect(2031, L1+4, 1, 1, 'glow-plug'); sign(D, 1912, L1-70, 'STOP HERE', AM, 1)
     [P.rect(1900+4*k, L1+150+k*0, 2, 1, 0) for k in range(1)]
     # ---- the arsenal, right to left: shells, gas, lava and a door that only likes speed
     P.rect(0, L2, W, H-L2, DEEP).rect(10, L2, W-20, 5, WETROAD); C = L2-150
@@ -34,6 +35,7 @@ def draw():
     for x in (1500, 1400, 1300): cage(P, x, C+12, 56, 30); P.rect(x+20, C-3, 14, 9, MATTE); P.rect(x-4, C+13, 1, 1, 'glow-plug'); wire(P, (x-4, C-14), (x-4, C+12))
     sense(1580, (1296, C-13)); c, t = dump(P, 1180, C-40, 90, 34, 'water'); P.rect(1180, C-4, 90, 6, 0); P.rect(1150, C-52, 150, 6, SOOT); wire(P, (1296, C-14), (1296, C-50), (c, C-50), (c, t)); P.rect(1290, C-50, 5, 1, 'delay-cell')
     # slag line: thermite curtains dropping lava on wet road
+    [mine(P, x, L2, 46) for x in (1640, 1120, 560, 380)]
     for x in (1080, 1000, 920): curtain(P, x, C+1, 80, 'thermite-brick', 6); sense(x+26, (x-2, C+1), row=C-20)
     # the speed door and the magazine
     x = 700; P.rect(x-8, C, 28, 40, SOOT).rect(x-10, C+38, 32, 5, BAND).rect(x, C+43, 12, 1, 'shutter-cell').rect(x, C+44, 12, L2-C-44, 'shutter-slat').rect(x+6, C, 1, 43, SYN); sense(840, (x+6, C)); sign(D, 730, C+50, 'FASTER', LR if False else AM, 2)

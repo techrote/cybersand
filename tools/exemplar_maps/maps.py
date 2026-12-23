@@ -23,6 +23,6 @@ if __name__ == '__main__':
     if mode == 'drive':
         mod = importlib.import_module(MAPS[sys.argv[2]]); legs = {'whole': (None, mod.DRIVE), **getattr(mod, 'LEGS', {})}; pick = sys.argv[4].split(',') if len(sys.argv) > 4 else ['whole']
         from concurrent.futures import ThreadPoolExecutor
-        def go(k): at, steps = legs[k]; return k, session(Path(sys.argv[3])/k, dict(map=sys.argv[2], drive=steps, **(dict(spawn=at) if at else {}), **(dict(ride=os.environ['MAP_RIDE']) if os.environ.get('MAP_RIDE') else {})), timeout=400)
+        def go(k): at, steps = legs[k]; return k, session(Path(sys.argv[3])/k, dict(map=sys.argv[2], drive=steps, **(dict(spawn=at) if at else {}), **(dict(ride=os.environ['MAP_RIDE']) if os.environ.get('MAP_RIDE') else {})), timeout=560)
         with ThreadPoolExecutor(3) as ex:
             for k, s in ex.map(go, pick): print('==', k); print(said(s))
