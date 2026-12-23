@@ -258,7 +258,8 @@ func run() -> void:
 	ui=host.shared_workbench
 	host.world_view.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseButton: paint_events+=1)
-	if not await until(installed,"compact baseline acknowledged"):
+	# Includes the first palette shader compile, which takes about two minutes on a software renderer.
+	if not await until(installed,"compact baseline acknowledged",300000):
 		finish()
 		return
 	var settings := Config.defaults(expedition_route)
