@@ -553,8 +553,11 @@ static func _actor_error(a: Variant, size: Vector2i, response: String) -> String
 			+ (["flotation_damping"] if a.options.has("flotation_damping") else []) \
 			+ (["flotation_pitch_damping"] if a.options.has("flotation_pitch_damping") else []) \
 			+ (["support_friction"] if a.options.has("support_friction") else []) \
+			+ (["tune"] if a.options.has("tune") else []) \
 			+ (["track_trial"] if a.options.has("track_trial") else [])):
 		return "Missing or unknown body settings."
+	if a.options.has("tune") and not preload("res://scripts/workbench_power_tune.gd").valid(model,a.options.tune):
+		return "This machine has no overpowered setup."
 	if a.options.has("track_trial") and (not a.options.track_trial is bool \
 			or not ActorCatalog.Tracked.has_model(model) or not model.ends_with("_virtual")):
 		return "Travel kit requires a virtual-track PixelTank and a boolean setting."

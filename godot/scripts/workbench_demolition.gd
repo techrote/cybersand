@@ -8,6 +8,7 @@ extends Control
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Catalog = preload("res://scripts/workbench_actor_catalog.gd")
 const Maps = preload("res://scripts/workbench_exemplar_maps.gd")
+const PowerTune = preload("res://scripts/workbench_power_tune.gd")
 const SITE := "res://data/demolition/shift.json"
 const META := &"cybersand_demolition_shift"
 const REACH := 200.0
@@ -34,6 +35,9 @@ var report: Dictionary = {}
 var fuse_tick := -1
 var core_tick := -1 # Turn the core was delivered at the lift.
 var _lifting := 0
+var lift := "" # "high" or "low", wherever the core was handed over.
+var _stock := false
+var _power_box: CheckButton
 var aboard := 0
 var restart_usec := 0
 var _fired := 0
@@ -83,7 +87,7 @@ static func read() -> Dictionary:
 
 
 ## The ordinary start for a job. Anyone can open, edit and save it.
-static func build(data: Dictionary, model: String, policy: PackedInt32Array) -> Dictionary:
+static func build(data: Dictionary, model: String, policy: PackedInt32Array, hot: bool = true) -> Dictionary:
 	var doc: Dictionary = Setup.fresh(policy,Vector2i(int(data.extent[0]),int(data.extent[1])))
 	for place: Array in [[model,data.spawn.pilot],[Setup.BARREL,data.spawn.core]]:
 		var feet: float = Catalog.bounds(str(place[0])).end.y
@@ -92,6 +96,7 @@ static func build(data: Dictionary, model: String, policy: PackedInt32Array) -> 
 		if place[0] == Setup.BARREL: # Lying down it rides on a deck; standing it topples.
 			actor["spawn_rotation_degrees"] = 90.0
 			actor.spawn[1] = float(place[1][1])-Catalog.bounds(Setup.BARREL).size.x*0.5-1.0
+		if hot and PowerTune.offers(str(place[0])): actor.options["tune"] = PowerTune.HOT
 		doc.actors.append(actor)
 	doc.next_id = doc.actors.size()+1
 	doc.selected = PILOT
@@ -127,7 +132,7 @@ func open() -> bool:
 	return true
 
 
-func start(job_id: String, model: String = "", play: bool = false) -> bool:
+func start(job_id: String, model: String = "", play: bool = false, stock: bool = false) -> bool:
 	if site.is_empty(): site = read()
 	if site.is_empty(): return wb.refuse("The Demolition Shift site file is missing or from another version.")
 	var chosen: Array = site.jobs.filter(func(row: Dictionary) -> bool: return row.id == job_id)
@@ -135,12 +140,12 @@ func start(job_id: String, model: String = "", play: bool = false) -> bool:
 	if model.is_empty(): model = str(chosen[0].ride)
 	if not Catalog.supports(model,"human"): return wb.refuse("Nobody can drive that machine.")
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
-	var doc := build(site,model,policy)
+	var doc := build(site,model,policy,not stock)
 	var sheet := cells(site,chosen[0])
 	if sheet.is_empty(): return wb.refuse("The site's cells are damaged.")
 	var error := Setup.validate(doc)
 	if not error.is_empty(): return wb.refuse(error)
-	var request := {"job":job_id,"ride":model,"play":play,"asked":Time.get_ticks_usec()}
+	var request := {"job":job_id,"ride":model,"play":play,"stock":stock,"asked":Time.get_ticks_usec()}
 	# A Structures lease ends with its World. The next site is always a new Main,
 	# a new native World, new actors and a new physics space.
 	if wb.host.workbench_mechanical_active() or wb._mechanical_owner_retired():
@@ -156,7 +161,7 @@ func start(job_id: String, model: String = "", play: bool = false) -> bool:
 
 func restart() -> bool:
 	if job.is_empty(): return open()
-	return start(str(job.id),ride,true)
+	return start(str(job.id),ride,true,_stock)
 
 
 func leave() -> bool:
@@ -171,7 +176,9 @@ func _adopt(request: Dictionary) -> void:
 	if site.is_empty(): site = read()
 	_build_card()
 	_choose(str(request.job),str(request.ride))
-	_installed = [job.id,ride]
+	_stock = bool(request.get("stock",false))
+	if is_instance_valid(_power_box): _power_box.set_pressed_no_signal(not _stock)
+	_installed = [job.id,ride,_stock]
 	cuts.clear()
 	events.clear()
 	ridden.clear()
@@ -181,6 +188,7 @@ func _adopt(request: Dictionary) -> void:
 	core_tick = -1
 	aboard = 0
 	_lifting = 0
+	lift = ""
 	_fired = 0
 	_over = 0
 	_tries = 0
@@ -256,15 +264,18 @@ func completed_step() -> void:
 		ridden[body] = int(ridden.get(body,0))+1
 	var core := _position(CORE)-at
 	aboard = aboard+1 if absf(core.x) < 24.0 and core.y < -4.0 and core.y > -21.0 else 0
-	if aboard == 20 and core_tick < 0: _say("Core aboard. Drive gently to the core lift.")
-	# Delivered means carried: the core has rested on the deck, inside the lift
-	# bay, with the machine stopped, for half a second.
-	var parked: bool = aboard > 30 and _zone("lift").has_point(at+core) and Vector2(wb.body_state(PILOT).linear_velocity).length() < 4.0
+	if aboard == 20 and core_tick < 0: _say("Core aboard. It only stays if you are smooth.")
+	# Delivered means brought: for half a second, stopped inside a lift bay, the
+	# core rested on the deck or hung on the machine's own line.
+	var towing: bool = _towing_core()
+	var bay := "high" if _zone("high").has_point(at+core) else "low" if _zone("lift").has_point(at+core) else ""
+	var parked: bool = (aboard > 30 or towing) and not bay.is_empty() and Vector2(wb.body_state(PILOT).linear_velocity).length() < 4.0
 	_lifting = _lifting+1 if parked else 0
-	if _lifting == 30 and core_tick < 0:
+	if _lifting == 30 and (core_tick < 0 or (lift == "low" and bay == "high")):
 		core_tick = tick
-		_note("core",{"at":at+core,"carried":aboard})
-		_say("Core on the lift.")
+		_note("core",{"at":at+core,"carried":aboard,"towed":towing,"lift":bay})
+		lift = bay
+		_say("Core on the high lift." if bay == "high" else "Core on the low lift. The high one pays more.")
 	if fuse_tick < 0 and _zone("fuse").has_point(at):
 		fuse_tick = tick
 		_note("fuse",{"at":at})
@@ -276,6 +287,13 @@ func completed_step() -> void:
 	_over = _over+1 if absf(wrapf(float(state.get("rotation",0.0)),-PI,PI)) > 2.2 and Vector2(state.get("linear_velocity",Vector2.ZERO)).length() < 4.0 else 0
 	if _over == 90 and str(ride).begins_with("pixeltank"): _say("On your roof. Backspace restarts the shift.",9000)
 	if _zone("out").has_point(at) and fuse_tick >= 0: _finish.call_deferred()
+
+
+func _towing_core() -> bool:
+	var session: Node = wb.host.physical_actor_session
+	var pilot: Node = session._rigs[session.slot_for_instance(PILOT)]
+	var core: Node = session._rigs[session.slot_for_instance(CORE)]
+	return pilot.has_method("held_body") and pilot.held_body() != null and pilot.held_body() == core.bodies()[0]
 
 
 ## The fuse is a clock, cut for the machine's cruising pace. Dawdle and the roof
@@ -410,8 +428,8 @@ func _finish() -> void:
 	var medal := ""
 	if not met.values().has(false):
 		var times: Array = job.get("medals",[])
-		medal = ["Gold","Silver","Bronze","Done"][times.reduce(func(sum: int, limit: float) -> int: return sum+int(seconds > limit),0)] if not times.is_empty() else "Done"
-	report = {"job":job.id,"ride":ride,"ticks":ticks(),"seconds":snappedf(seconds,0.1),"met":met,"medal":medal,"kept":kept,"roads":roads,"core":core_tick >= 0,
+		medal = ["Gold","Silver","Bronze","Done"][times.reduce(func(sum: int, limit: float) -> int: return sum+int(seconds > limit),0)] if not times.is_empty() else {"high":"Gold","low":"Silver"}.get(lift,"Done") if "core" in job.goals else "Done"
+	report = {"job":job.id,"ride":ride,"ticks":ticks(),"seconds":snappedf(seconds,0.1),"met":met,"medal":medal,"kept":kept,"roads":roads,"core":core_tick >= 0,"lift":lift,"stock":_stock,
 		"cuts":cuts.duplicate(true),"ridden":ridden.duplicate(),"events":events.duplicate(true)}
 	_debrief()
 
@@ -446,7 +464,12 @@ func _build_card() -> void:
 	var close := Button.new()
 	close.text = "Close"
 	close.pressed.connect(func() -> void: if phase == Phase.OFF: leave() else: _card.hide())
-	for node: Control in [_title,_jobs,_rides,_go,close]:
+	_power_box = CheckButton.new()
+	_power_box.text = "Overpowered"
+	_power_box.button_pressed = not _stock
+	_power_box.tooltip_text = "Off: the stock machine, with its ordinary weight, grip and engine."
+	_power_box.toggled.connect(func(on: bool) -> void: _stock = not on)
+	for node: Control in [_title,_jobs,_rides,_power_box,_go,close]:
 		if node is BaseButton: node.focus_mode = Control.FOCUS_NONE
 		head.add_child(node)
 	_text = Label.new()
@@ -512,8 +535,8 @@ func _brief() -> void:
 
 
 func _pressed() -> void:
-	if phase == Phase.READY and _installed == [job.id,ride]: _play()
-	else: start(str(job.id),ride,phase == Phase.DONE)
+	if phase == Phase.READY and _installed == [job.id,ride,_stock]: _play()
+	else: start(str(job.id),ride,phase == Phase.DONE,_stock)
 
 
 func _debrief() -> void:
@@ -532,7 +555,7 @@ func _debrief() -> void:
 		lines.append("%s: %s" % [row.name,why])
 	var on := 0
 	for turns: int in ridden.values(): on += turns
-	lines.append("Core %s · %d cuts · %.1f s driven on %d loose piece%s" % ["recovered" if report.core else "left behind",cuts.size(),on/60.0,ridden.size(),"" if ridden.size() == 1 else "s"])
+	lines.append("Core %s · %d cuts · %.1f s driven on %d loose piece%s" % ["on the %s lift" % lift if report.core else "left behind",cuts.size(),on/60.0,ridden.size(),"" if ridden.size() == 1 else "s"])
 	_text.text = "\n".join(lines)
 	_card.show()
 
@@ -617,6 +640,7 @@ func _draw() -> void:
 				draw_line(tip,tip-Vector2(corner.x*6.0,0),ink,2)
 				draw_line(tip,tip-Vector2(0,corner.y*6.0),ink,2)
 			if near: _tag(font,middle+Vector2(20,-6),str(row.name),ink,area)
+		_power_bar(place.call(at),scale_px)
 		if _plan.get("accepted",false):
 			var cut_ink := Color("ff6a3dcc")
 			if _plan.get("scrap",false): draw_arc(place.call(Vector2(_plan.from)),16.0,0.0,TAU,24,cut_ink,3.0)
@@ -627,6 +651,21 @@ func _draw() -> void:
 		draw_rect(Rect2(corner,Vector2(width,32)),Color("0a1620ee"))
 		draw_rect(Rect2(corner,Vector2(4,32)),TINT)
 		draw_string(font,corner+Vector2(16,22),_notice,HORIZONTAL_ALIGNMENT_LEFT,-1,18,Color("ffe7b8"))
+
+
+# The bar fills through the crawl and cruise, turns red as the shove comes, and
+# flashes while it is on. It reads the machine; it does not predict anything.
+func _power_bar(middle: Vector2, scale_px: Vector2) -> void:
+	var slot: int = wb.host.physical_actor_session.slot_for_instance(PILOT)
+	if slot < 0 or not wb.host.physical_actor_session._rigs[slot].has_method("power_state"): return
+	var state: Dictionary = wb.host.physical_actor_session._rigs[slot].power_state()
+	if state.is_empty() or float(state.heat) <= 0.01: return
+	var width := 54.0*maxf(1.0,scale_px.x*0.45)
+	var corner := middle+Vector2(-width*0.5,-22.0*scale_px.y)
+	var full := clampf(float(state.heat)*0.5,0.0,1.0)
+	draw_rect(Rect2(corner,Vector2(width,7)),Color("0a1620d8"))
+	draw_rect(Rect2(corner,Vector2(width*full,7)),Color("6de6db").lerp(Color("ff4a2e"),smoothstep(0.36,0.52,full)))
+	draw_line(corner+Vector2(width*0.5,-2),corner+Vector2(width*0.5,9),Color("ffe7b8"),2.0)
 
 
 func _tag(font: Font, at: Vector2, words: String, ink: Color, area: Rect2) -> void:

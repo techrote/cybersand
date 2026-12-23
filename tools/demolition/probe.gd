@@ -26,6 +26,7 @@ func build() -> Dictionary:
 		var box: Rect2 = Setup.ActorCatalog.bounds(str(a[0]))
 		var actor: Dictionary = Setup.instance(str(a[0]),int(a[1]),Vector2(a[2],float(a[3])-(box.end.y+1 if job.get("stand",false) else 0.0)))
 		preload("res://scripts/workbench_exemplar_maps.gd").hand_over(actor)
+		if job.get("hot",false) and preload("res://scripts/workbench_power_tune.gd").offers(str(a[0])): actor.options["tune"] = "hot"
 		doc.actors.append(actor)
 	Setup.stamp_looks(doc,job.has("play"))
 	doc.brush = int(job.get("brush",doc.brush))
@@ -78,7 +79,13 @@ func holding() -> Array:
 	var rig: Node = host.physical_actor_session._rigs[0]
 	if not rig.has_method("held_body"): return []
 	var body: RigidBody2D = rig.held_body()
+	if not "anchor" in rig: return [ui.demolition._body_id(body)]
+	if rig.get("_equipment") is Node and is_instance_valid(rig._equipment): return [-1 if body != null else 0]
 	return [ui.demolition._body_id(body) if body != null else 0,rig.rope_attached,rig.gripped,snappedf(rig.anchor.x,.1),snappedf(rig.anchor.y,.1),snappedf(rig.tension,.1)]
+
+func power() -> float:
+	var rig: Node = host.physical_actor_session._rigs[0]
+	return snappedf(float(rig.power_state().get("heat",0.0)),.01) if rig.has_method("power_state") else 0.0
 
 func identity() -> Dictionary:
 	var session: Node = host.physical_actor_session
@@ -108,7 +115,7 @@ func _physics_process(delta: float) -> bool:
 		for a: Dictionary in ui.applied.actors:
 			var b: Dictionary = ui.body_state(int(a.id))
 			actors.append([int(a.id),snappedf(b.position.x,.01),snappedf(b.position.y,.01),snappedf(b.rotation,.001),snappedf(b.linear_velocity.x,.1),snappedf(b.linear_velocity.y,.1)])
-		rows.append({"t":_last_tick,"n":native_tick(),"a":actors,"b":bodies(),"c":contacts() if not job.get("ledger",false) else [],"w":stations() if not job.get("ledger",false) else [],"h":holding(),"us":int(ctl.last_interval.get("public_turn_usec",0)),"ms":snappedf(host.frame_time_ms,.01),"keys":_held.keys(),"q":ctl.throttled_callbacks,"k":costs() if job.get("ledger",false) else {},"ok":ctl.completed_intervals,"wall":Time.get_ticks_usec()})
+		rows.append({"t":_last_tick,"n":native_tick(),"a":actors,"b":bodies(),"c":contacts() if not job.get("ledger",false) else [],"w":stations() if not job.get("ledger",false) else [],"h":holding(),"p":power(),"us":int(ctl.last_interval.get("public_turn_usec",0)),"ms":snappedf(host.frame_time_ms,.01),"keys":_held.keys(),"q":ctl.throttled_callbacks,"k":costs() if job.get("ledger",false) else {},"ok":ctl.completed_intervals,"wall":Time.get_ticks_usec()})
 	if rows.size() > 0 and rows.size() % 1500 == 0: save()
 	return false
 
@@ -224,7 +231,9 @@ func play(steps: Array) -> bool:
 		# No pointer exists without a window, so a test states the aim the mouse would give.
 		if s.has("aim"):
 			var rig: Node = host.physical_actor_session._rigs[host.physical_actor_session.slot_for_instance(ui.pilot_id())]
-			rig._aim = Vector2(s.aim[0],s.aim[1]).normalized()
+			# "core" points where a player would put the mouse: on the core.
+			var from: Vector2 = rig._equipment._gear.tether_mount_point() if rig.get("_equipment") is Node and is_instance_valid(rig._equipment) else rig.centre()
+			rig._aim = (ui.demolition._position(2)-from).normalized() if s.aim is String else Vector2(s.aim[0],s.aim[1]).normalized()
 			rig._observation = rig._observation.merged({"aim":rig._aim},true)
 		# Burn every small loose piece in reach, one click each.
 		if s.has("scrap"):
@@ -247,7 +256,8 @@ func play(steps: Array) -> bool:
 				var want := signf(off)
 				if absf(speed) > 6.0 and speed*off > 0.0 and absf(off) < absf(speed)*0.55: want = -want if absf(speed) > 14.0 else 0.0
 				hold(["D"] if want > 0.0 else ["A"] if want < 0.0 else [])
-				if absf(off) < 26.0 and i%4 > 1: hold([])
+				if job.has("shift") and absf(off) < 70.0 and not _held.is_empty(): hold(_held.keys()+["Shift"])
+				if absf(off) < 26.0 and i%4 > 2: hold([])
 				if not await turns(1) or host.paused: break
 			hold([])
 		if s.has("to"):
@@ -268,6 +278,9 @@ func play(steps: Array) -> bool:
 				if (float(s.to)-start)*(float(s.to)-ui.body_state(ui.pilot_id()).position.x) <= 0.0: break
 		elif not s.has("park") and not await turns(int(s.get("ticks",60))): return false
 		if job.has("shift") and ui.demolition.phase == ui.demolition.Phase.DONE: note("done",ticks_done()); return true
+		if s.has("aim") and host.physical_actor_session._rigs[0].get("_equipment") is Node:
+			var gear: Node = host.physical_actor_session._rigs[0]._equipment
+			note("line",{"gear":gear._gear != null,"tether":gear._gear._tether if gear._gear != null else {},"why":gear._gear._last_tether_reason if gear._gear != null else "","aim":host.physical_actor_session._rigs[0]._aim,"action":host.physical_actor_session._rigs[0]._action})
 		note("step",{"ticks":s.get("ticks",60),"keys":s.get("keys",[]),"actor":ui.body_state(ui.pilot_id()).position if ui.pilot_id()>0 else 0,"held":ctl.fault,"frame":host._workbench_frame_error})
 		if not ctl.active(): return false
 	return true
@@ -280,7 +293,7 @@ func shift_ready() -> bool:
 func shift() -> bool:
 	ui.demolition.site = ui.demolition.read()
 	if job.has("spawn"): ui.demolition.site.spawn.pilot = job.spawn # A later part of the route, tested on its own.
-	if not check(ui.demolition.start(str(job.shift[0]),str(job.shift[1])),"shift / "+str(ui.message)): return false
+	if not check(ui.demolition.start(str(job.shift[0]),str(job.shift[1]),false,bool(job.get("stock",false))),"shift / "+str(ui.message)): return false
 	if not await until(shift_ready,"site ready"): return false
 	ctl = host.workbench_mechanics
 	note("ready",identity())

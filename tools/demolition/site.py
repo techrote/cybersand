@@ -54,14 +54,14 @@ def draw():
     s0, sn, s1 = 446, 92, 550
     for i in range(sn): y = L1+fall(i, sn, 26); p.rect(s0+i, L1, 1, y-L1, 0).rect(s0+i, y, 1, 4, ROAD)
     p.rect(s0+sn, L1, s1-s0-sn, 26, 0).rect(s0+sn, L1+26, s1-s0-sn, 4, ROAD)
-    for k in range(3): p.rect(s0-14+k*5, 256-k*2, s1-s0+28-k*10, 2, DECK)
-    for x, key, nm in ((s0-2, 'link-a', 'Near link'), (s1-3, 'link-b', 'Far link')): post(p, x, 229, 252, 5, None); mark(key, x+2, 250, nm, 'Cut both links and the deck drops over the sump.')
-    way('drift', 'Lower drift', 385, 630, L1); p.rect(612, L1, 33, 3, 'hazard-stripe')
+    for k in range(3): p.rect(s0-14+k*5, 249-k*2, s1-s0+28-k*10, 2, DECK)
+    for x, key, nm in ((s0-2, 'link-a', 'Near link'), (s1-3, 'link-b', 'Far link')): post(p, x, 226, 245, 5, None); mark(key, x+2, 243, nm, 'Cut both links and the deck drops over the sump.')
+    way('drift', 'Lower drift', 385, 630, L1); p.rect(600, L1, 45, 3, 'hazard-stripe')
     # the core stands on a loose shelf over the lane: park under it, burn the shelf, and it drops onto the deck
-    p.rect(572, 230, 24, 22, 0).rect(568, 230, 4, 18, IRON).rect(596, 230, 4, 18, IRON).rect(570, 246, 5, 2, IRON).rect(593, 246, 5, 2, IRON).rect(572, 243, 24, 3, STEEL); mark('shelf', 584, 244, 'Core shelf', 'Park under it first. The core rides on your deck.')
+    p.rect(392, 230, 24, 22, 0).rect(388, 230, 4, 18, IRON).rect(416, 230, 4, 18, IRON).rect(390, 246, 5, 2, IRON).rect(413, 246, 5, 2, IRON).rect(392, 243, 24, 3, STEEL); mark('shelf', 404, 244, 'Core shelf', 'Park under it first. The core rides on your deck.')
     g0, g1, gn = 717, 860, 215
-    for i in range(gn): x = g1-gn+i; y = L1-fall(i, gn, drop); q = 240 if x < g0 else 110+(x//24 % 3)*4; p.rect(x, q, 1, y-q, 0).rect(x, y, 1, 4, ROAD)
-    p.rect(g0-8, R1, 8, 3, 0).rect(g1, R1, 9, 3, 0); cave(p, g1, 998, R1, 110, 5); road(p, g1+9, 922, R1); p.rect(g0-7, R1, g1-g0+15, 3, PLANK)
+    for i in range(gn): x = g1-gn+i; y = L1-fall(i, gn, drop); q = 240-max(0, x-650)//9*2 if x < g0 else 110+(x//24 % 3)*4; p.rect(x, q, 1, y-q, 0).rect(x, y, 1, 4, ROAD)
+    p.rect(g0-8, R1, 8, 3, 0).rect(g1, R1, 9, 3, 0); cave(p, g1, 998, R1, 110, 5); road(p, g1+9, 922, R1); p.rect(872, R1, 44, 3, 'hazard-stripe'); p.rect(g0-7, R1, g1-g0+15, 3, PLANK)
     mark('plank', (g0+g1)//2, R1+1, 'Loose plank', 'It carries the direct road. Cut it to come up out of the drift.')
     # ---- 3: the spill: too tall for tracks until its step comes down, an easy hop for a wound-up crate
     p.rect(536, R1-14, 48, 14, 'red-brick').rect(536, R1-14, 48, 3, CAP).rect(478, 128, 50, 8, CAP); post(p, 500, 86, 128, 6)
@@ -76,21 +76,21 @@ def draw():
     p.rect(pit[0], R2, pit[1], pit[2], 0).rect(pit[0], R2+pit[2], pit[1], 3, IRON); p.rect(pit[0]+2, 356, pit[1]-4, pit[2], LOAD).rect(pit[0]+2, 356, pit[1]-4, 4, CAP); post(p, pit[0]+pit[1]//2-4, 330, 356, 8, 322)
     S['blast'].append(dict(at=[pit[0]+pit[1]//2, 344], ahead=pit[0]+pit[1]+150)); p.rect(214, 356, 80, 9, CAP); post(p, 250, 330, 356, 6, 322); S['blast'].append(dict(at=[253, 344], clear=253, slack=75))
     way('wall', 'Long wall', 150, 900, R2)
-    S['zones'].update(start=[40, 150, 90, 70], fuse=[c0-70, R2-70, 60, 70], out=[44, R2-80, 80, 80], lift=[620, L1-40, 32, 40]); S['spawn'] = dict(pilot=[92, R1], core=[584, 243])
+    S['zones'].update(start=[40, 150, 90, 70], fuse=[c0-70, R2-70, 60, 70], out=[44, R2-80, 80, 80], lift=[600, L1-40, 46, 40], high=[872, R1-46, 44, 46]); S['spawn'] = dict(pilot=[92, R1], core=[404, 243])
     # ---- light and signs
     for x in (70, 180, 230, 302, 400, 484, 524, 610, 690): lamp(p, x, 104)
-    for x, y in ((400, 246), (498, 246), (640, 246)): lamp(p, x, y, 'neon-cyan')
+    for x, y in ((420, 244), (580, 244)): lamp(p, x, y, 'neon-cyan')
     for x in (800, 900, 968): lamp(p, x, 122, 'neon-amber')
     for x in (900, 790, 683, 577, 460, 320, 180, 84): lamp(p, x, 344, 'neon-magenta' if x > 330 else 'neon-amber' if x > 100 else 'led-white')
-    board(p, 44, 58, 'SHIFT 7'); board(p, 330, 58, 'DIRECT ROAD', 'led-white'); board(p, 600, 295, 'CORE LIFT', 'neon-cyan', 1); board(p, 888, 74, 'CAGE', 'led-white', 2)
+    board(p, 44, 58, 'SHIFT 7'); board(p, 330, 58, 'DIRECT ROAD', 'led-white'); board(p, 598, 295, 'LOW LIFT', 'neon-cyan', 1); board(p, 384, 295, 'CORE', 'neon-cyan', 1); board(p, 852, 240, 'HIGH LIFT', 'neon-cyan', 1); board(p, 888, 74, 'CAGE', 'led-white', 2)
     board(p, 640, 470, 'BLASTING - KEEP MOVING', 'neon-magenta', 2); board(p, 56, 470, 'CLOCK OUT', 'led-white', 1)
     jam = Plane(W, H); jam.a[:] = p.a; q, p = p, jam; p.rect(a-4, 108, b-a+8, 92, 0); plug(R1-2); p.rect(263, R1-2-26, 6, 26, STEEL)
     return q, jam
-JOBS = [dict(id='core', name='Core run', ride='pixeltank_scout_virtual', brief='Drop the deck, cross the sump and carry the core to the lift. Gently: it slides. Leave the plug hanging.', goals=['core', 'plug', 'out']),
+JOBS = [dict(id='core', name='Core run', ride='pixeltank_scout_virtual', brief='Load the core, carry it over the sump and up to the high lift. The low lift is the safe way out. Keep the plug hanging.', goals=['core', 'plug', 'out']),
         dict(id='road', name='Clear the road', ride='pixeltank_scout_virtual', brief='Open the direct road and clock out. Fastest wins; drop what you like.', goals=['direct', 'out'], medals=[75, 95, 130]),
         dict(id='jam', name='Jammed road', ride='pixeltank_scout_virtual', brief='Last shift cut the plug high. Free the road and clock out.', goals=['direct', 'out'], medals=[80, 105, 140], jam=True)]
-RIDES = [('pixeltank_scout_virtual', 46, 'Scout: steady on ramps and rubble. Climbs a ten cell step, no more.'),
-         ('gyrocrate', 42, 'Gyrocrate: hold Space to wind the flywheel, roll in, then Shift to hop. Clears the spill without its step.'),
+RIDES = [('pixeltank_scout_virtual', 46, 'Scout: tap or hold D for a crawl, keep holding and it cruises, hold past the red and it launches. Shift keeps it in crawl. S stops it dead.'),
+         ('gyrocrate', 42, 'Gyrocrate: hold Space to wind the flywheel. It shoves whatever it leans on and keeps shoving after you let go. Steer against it to grind it down, or Shift to spend it on a hop.'),
          ('trialsbike', 70, 'Trials Rat: narrow wheels and a charged hop for broken ground.'), ('stuntbuggy', 60, 'Loose Cannon: fast, bouncy, brakes hard.'),
          ('acrobat', 70, 'Afterimage: runs, double jumps and climbs out of anything.'), ('arcadelander', 70, 'Vector Rush: fly the gap, then still ride the cage or drop the shaft.'), ('jetbarrel', 60, 'Barrel Rocket: a heavy jet. The bypass is easy; the landing is not.'),
          ('winchbug', 25, 'Winchbug: aim and Space to hook, Z to reel in. Hauls itself over a jam.'), ('magpie', 30, 'Magpie: hold Shift to clamp, Space to lunge. Walks up a rubble face.'),
