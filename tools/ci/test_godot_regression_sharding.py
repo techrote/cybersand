@@ -1651,7 +1651,8 @@ class ArchitectureContextTests(unittest.TestCase):
             plan = godot_job_plan.plan(cases, platform=platform)
             shards, totals = subject.build_shard_plan(cases, plan["shard_count"])
             self.assertEqual(Counter(c.name for shard in shards for c in shard), Counter(c.name for c in cases))
-            self.assertEqual(totals, [sum(c.weight for c in shard) for shard in shards])
+            for total, shard in zip(totals, shards, strict=True):
+                self.assertAlmostEqual(total, sum(c.weight for c in shard))
             for shard in shards:
                 self.assertLessEqual(len(shard), subject.scheduling.MAX_CASES_PER_SHARD)
                 # The original Case objects, flags, display bits and complete
@@ -1661,6 +1662,30 @@ class ArchitectureContextTests(unittest.TestCase):
                 containing = [shard for shard in shards if any(c.name in names for c in shard)]
                 self.assertEqual(len(containing), 1)
                 self.assertEqual([c.name for c in containing[0] if c.name in names], list(names))
+
+    def test_failure_summary_names_every_case_that_did_not_pass(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "a.log").write_text("fine\nERROR: first | cause\nERROR: second\n", encoding="utf-8")
+            (root / "b.log").write_text("no display, skipped\n", encoding="utf-8")
+            passed = {"name": "ok", "status": "passed", "returncode": 0, "log": "absent.log"}
+            report = {"results": [passed,
+                {"name": "broken", "status": "failed", "returncode": 1, "log": "a.log"},
+                {"name": "quiet", "status": "failed", "returncode": 0, "log": "b.log", "skip_messages": ["no display, skipped"]},
+                {"name": "lost", "status": "failed", "returncode": None, "log": "gone.log"}],
+                "incomplete_cases": ["later"], "errors": ["runner stopped"]}
+            text = subject.failure_summary(report, root)
+            self.assertIn("| broken | failed | 1 | ERROR: first \\| cause |", text)
+            self.assertIn("| quiet | failed | 0 | no display, skipped |", text)
+            self.assertIn("| lost | failed | None | log unavailable |", text)
+            self.assertIn("runner stopped", text)
+            self.assertIn("1 assigned cases, first later", text)
+            self.assertNotIn("| ok |", text)
+            self.assertEqual(subject.failure_summary({"results": [passed]}, root), "")
+            target = root / "summary.md"
+            with mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(target)}):
+                subject.publish_failure_summary(report, root)
+                self.assertEqual(target.read_text(encoding="utf-8"), text)
 
     def test_partial_component_and_duplicate_case_are_refused(self):
         cases = registered_cases()

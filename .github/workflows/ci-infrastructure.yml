@@ -73,7 +73,7 @@ jobs:
           set -euo pipefail
           mkdir -p build/ci-infrastructure/controls
           python -m pip install --disable-pip-version-check -r tools/requirements-ci-audit.txt
-          for suite in test_godot_job_plan test_godot_scheduling test_godot_regression_sharding test_godot_coverage_contract test_godot_recovery_plan test_verify_linux_godot_shards test_verify_windows_godot_shards test_windows_godot_regressions test_download_godot_custody test_performance_history test_godot_attempt_custody test_verify_checkout_history test_checkout_history_metadata test_materialize_lfs test_godot_timeout_diagnostics test_qualification_scope test_workflow_inventory test_godot_schedule_probe test_compare_godot_schedule_probe test_artifact_log_chunks test_artifact_log_transport_probe; do
+          for suite in test_godot_job_plan test_refresh_godot_case_seconds test_godot_scheduling test_godot_regression_sharding test_godot_coverage_contract test_godot_recovery_plan test_verify_linux_godot_shards test_verify_windows_godot_shards test_windows_godot_regressions test_download_godot_custody test_performance_history test_godot_attempt_custody test_verify_checkout_history test_checkout_history_metadata test_materialize_lfs test_godot_timeout_diagnostics test_qualification_scope test_workflow_inventory test_godot_schedule_probe test_compare_godot_schedule_probe test_artifact_log_chunks test_artifact_log_transport_probe; do
             python "tools/ci/$suite.py" 2>&1 | tee "build/ci-infrastructure/controls/$suite.log"
           done
           python tools/ci/check_ci_provider_policy.py

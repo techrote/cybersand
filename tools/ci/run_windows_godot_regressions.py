@@ -52,6 +52,7 @@ INPUT_SCOPES = (
     "tools/ci/godot_case_process.py", "tools/ci/bounded_campaign_process.py",
     "tools/ci/execution_policy.py", "tools/ci/execution_telemetry.py",
     "tools/ci/godot_scheduling.py", "tools/ci/godot_scheduling_profile.json",
+    "tools/ci/godot_case_seconds.json",
     "tools/ci/performance_history.py",
     "tools/ci/verify_checkout_history.py",
     "tools/ci/play_execution_contract.py",
@@ -412,6 +413,7 @@ def main() -> int:
           report.get("applicable_case_count", 0), "total applicable", flush=True)
     for error in report["errors"]:
         print("ERROR:", error, flush=True)
+    runner.publish_failure_summary(report, output)
     return int(report["status"] != "passed")
 
 

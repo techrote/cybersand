@@ -58,6 +58,9 @@ def plan(cases: list[runner.Case], *, platform: str) -> dict:
     minimum = min(maximum, max(1,
         math.ceil(sum(case.weight for case in cases) / target),
         math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD), critical_capacity))
+    # Prefer one wave of jobs. The loop below still adds shards when case capacity
+    # or the hosted execution boundary needs them.
+    minimum = min(minimum, max(scheduling.PARALLEL_JOBS, math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD)))
     for count in range(minimum, maximum + 1):
         try:
             shards, estimates = runner.build_shard_plan(cases, count)
@@ -97,8 +100,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    cases = runner.discover_cases()
-    plans = {platform: plan([case for case in cases if platform == "linux" or runner.architecture_context.windows_applicable(case)], platform=platform)
+    plans = {platform: plan([case for case in runner.discover_cases(platform=platform) if platform == "linux" or runner.architecture_context.windows_applicable(case)], platform=platform)
              for platform in ("linux", "windows")}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(plans, indent=2, sort_keys=True) + "\n", encoding="utf-8")

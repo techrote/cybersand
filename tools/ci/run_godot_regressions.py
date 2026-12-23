@@ -71,83 +71,6 @@ def tested_inputs(root: Path, *, timeout: float | None = None) -> dict[str, str]
     return {relative: hashlib.sha256((root / relative).read_bytes()).hexdigest()
             for relative in sorted(paths) if relative}
 
-# Approximate weights from the 2026-09-19 Linux CI run. They are scheduling hints,
-# not pass/fail thresholds. Unknown tests deliberately receive a conservative
-# weight so new fixtures are never omitted and are unlikely to overload one shard.
-CASE_WEIGHTS_SECONDS = {
-    # CI-QUALIFICATION-RENAISSANCE-001: provisional upper-platform hints from
-    # clean run 46763740858, tested source 27f017d05ac48d8a915bb1ae66a6d3f4ba9aef9a.
-    # Previously unknown cases above 100s are rounded up to 5s; the existing
-    # 1.5x margin is applied below. These are not a qualified rolling baseline
-    # or acceptance limits. Full process watchdogs and scientific work remain.
-    "test_workbench_water_composition_native": 750.0,
-    "test_architecture_gameplay": 340.0,
-    "test_material_lab_ui": 270.0,
-    "test_material_lab_world": 140.0,
-    "test_persistent_area_advance_recovery": 145.0,
-    "test_persistent_area_hot_recovery": 110.0,
-    # First Linux production-mount probe: 8.043s. This 30s provisional
-    # cross-platform hint is not a Windows measurement or a watchdog change.
-    "test_art_architecture_workbench": 30.0,
-    # MERGEDOWN-RENAISSANCE-001: one Linux Godot4.7 run took 6.331s.
-    # 30s is a conservative provisional cross-platform scheduling hint, not
-    # a measured Windows result or a new timeout; the usual margin applies.
-    "test_ambient_default_off_integration": 30.0,
-    # One Linux Godot4.7 group/ordinary-owner integration run took 6.943s.
-    # This is a provisional scheduling hint, not a Windows measurement or a
-    # change to either the existing operation or complex-fixture watchdog.
-    "test_ambient_living_group_integration": 30.0,
-    # Provisional upper-platform hints from run 41250780110 (one sample per
-    # fixture, 2026-10-31). These correct severe underestimates; they are not a
-    # qualified rolling baseline. A separate 1.5x scheduling margin is applied.
-    "test_wex001_water_body_baseline": 160.0,
-    "test_rem003_player_granular": 105.0,
-    "test_material_appearance_lut": 80.0,
-    "test_exploratory_actor_selection": 75.0,
-    "test_play_pace002_trialsbike": 55.0,
-    "test_play_pace002_acrobat": 55.0,
-    "test_play_pace002_arcadelander": 55.0,
-    "test_play_pace002_jetbarrel": 55.0,
-    "test_play_pace002_stuntbuggy": 55.0,
-    "test_liquid_synchronous_water_reference_body": 50.0,
-    "test_gen007_qualification": 45.0,
-    "test_gen007_reactions": 40.0,
-    "test_microscenario_reference_contract": 45.0,
-    "test_gen007_workbench_render": 40.0,
-    "test_liquid_water_reference_body": 40.0,
-    "test_liquid_trial_body": 40.0,
-    # Prospective 4LY-003 actual-host development cases; these are scheduling
-    # estimates, not actual measured pass/fail thresholds or simulated work.
-    "test_physical_flight_teacher_dev_free": 75.0,
-    "test_physical_flight_teacher_dev_obstacle": 100.0,
-    "test_microscenarios": 120.0,
-    # LCB scenario catalogue: 27 installs plus 1/4-worker 30-tick prefixes
-    # (32 s on a 2026-10-23 Windows workstation; CI hosts are slower).
-    "test_lcb_scenario_catalogue": 60.0,
-    # LCB physics contracts: 43 s on the same workstation (dam ladder to t240 at 1/4 workers).
-    "test_lcb_physics_contracts": 100.0,
-    # LCB-001 pressure reference: 23 s on a 2026-10-24 Windows workstation
-    # (1024Â² gas fixtures at 1/4 workers, two-limb, dam and default goldens).
-    "test_lcb_pressure_reference": 45.0,
-    "test_interaction_policy": 105.0,
-    "profile_scheduler": 40.0,
-    "test_transport_probe": 55.0,
-    "test_interaction_async": 13.0,
-    "test_web_worker_parity": 11.0,
-    "test_cell_world": 10.0,
-    "test_worker_benchmark": 4.0,
-    "test_microscenario_controllers": 3.0,
-    "test_water_feel_controller": 3.0,
-    "test_water_feel_integration": 3.0,
-    "test_physics_async": 2.5,
-    "test_tick_failure_regression": 2.0,
-    "scene": 2.0,
-    "test_experiment_tower": 1.5,
-    "test_web_rapier": 1.5,
-    "profile_native_world": 1.0,
-}
-
-
 def runtime_paths(platform: str = sys.platform) -> tuple[Path, Path]:
     if platform == "win32":
         return (
@@ -341,9 +264,7 @@ def case_diagnostic_error(name: str, output: str, returncode: int | None) -> boo
 
 
 def _weight(name: str, *, profile: dict | None = None, root: Path = ROOT) -> float:
-    fallback = (CASE_WEIGHTS_SECONDS[name] * scheduling.ESTIMATE_MARGIN
-                if name in CASE_WEIGHTS_SECONDS else DEFAULT_UNKNOWN_WEIGHT_SECONDS)
-    return scheduling.estimate(name, fallback, profile or scheduling.load_profile(), root=root)[0]
+    return scheduling.estimate(name, DEFAULT_UNKNOWN_WEIGHT_SECONDS, profile or scheduling.load_profile(), root=root)[0]
 
 
 # These scripts share the explicit-profile Main fixture. Bare invocation has
@@ -495,6 +416,10 @@ def discover_cases(root: Path = ROOT, *, platform: str = sys.platform) -> list[C
             execution_policy.case_seconds(name, True),
             _weight(name, profile=profile, root=root), requires_display=True))
     cases.append(Case("scene", ("--quit-after", "180"), execution_policy.watchdog_seconds("graphical_case_seconds"), _weight("scene", profile=profile, root=root)))
+    # Estimates only: a case without a measurement keeps its conservative default.
+    measured = scheduling.measured_seconds(platform, root)
+    cases = [replace(case, weight=measured[case.name] * scheduling.ESTIMATE_MARGIN)
+             if case.name in measured else case for case in cases]
     names = [case.name for case in cases]
     if len(names) != len(set(names)):
         duplicates = sorted(name for name, count in Counter(names).items() if count > 1)
@@ -623,6 +548,48 @@ def verify_source_built_runtime(directory: Path, source_sha: str, runtime: Path,
 
 def write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def failure_summary(report: dict, directory: Path) -> str:
+    """Name each case that did not pass, with its first error, so nobody has to open the raw logs first."""
+    rows = []
+    for row in report.get("results", []):
+        if row.get("status") == "passed":
+            continue
+        reasons = [str(value) for value in (row.get("timeout_kind"), row.get("launch_error"), row.get("capture_error")) if value]
+        reasons += [str(value) for value in row.get("skip_messages") or []]
+        try:
+            text = (directory / row["log"]).read_text(encoding="utf-8", errors="replace")
+            reasons += [line.strip() for line in text.splitlines() if "ERROR:" in line][:1]
+        except (OSError, KeyError):
+            reasons.append("log unavailable")
+        reason = (reasons or ["no error line"])[0][:300].replace("|", "\\|").replace("`", "'")
+        rows.append(f"| {row.get('name')} | {row.get('status')} | {row.get('returncode')} | {reason} |")
+    errors = [str(value) for value in [report.get("error"), *report.get("errors", [])] if value]
+    missing = report.get("incomplete_cases") or []
+    if not rows and not errors and not missing:
+        return ""
+    lines = ["### Godot cases that did not pass", ""]
+    if rows:
+        lines += ["| Case | Status | Exit | First error |", "|---|---|---|---|", *rows]
+    lines += ["", *(f"- Runner error: {value[:300]}" for value in errors)]
+    if missing:
+        lines.append(f"- Not run: {len(missing)} assigned cases, first {missing[0]}")
+    return "\n".join(lines) + "\n"
+
+
+def publish_failure_summary(report: dict, directory: Path) -> None:
+    text = failure_summary(report, directory)
+    if not text:
+        return
+    print(text, flush=True)
+    target = os.environ.get("GITHUB_STEP_SUMMARY")
+    if target:
+        try:
+            with open(target, "a", encoding="utf-8") as output:
+                output.write(text)
+        except OSError as error:
+            print(f"Job summary unavailable: {error}", flush=True)
 
 
 def mark_incomplete(report: dict, remaining: list[Case], *, reason: str, admission: dict | None = None) -> None:
@@ -1558,6 +1525,8 @@ def main() -> int:
         write_json(args.output / "timings.json", timing)
         print(timing["error"], flush=True)
         return 1
+    finally:
+        publish_failure_summary(timing, args.output)
 
 
 def execute(args, timing: dict, budget: scheduling.ExecutionBudget) -> int:

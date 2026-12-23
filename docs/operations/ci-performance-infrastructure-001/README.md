@@ -26,7 +26,7 @@ identities and must not be substituted for one another.
 
 | Responsibility | Canonical implementation | Behavior |
 |---|---|---|
-| Complete platform plans | `tools/ci/godot_job_plan.py` and `godot_scheduling.py` | Up to 32 cases per hosted producer; longest indivisible fixtures retain reserved capacity |
+| Complete platform plans | `tools/ci/godot_job_plan.py` and `godot_scheduling.py` | Measured per-case estimates, up to 256 cases per hosted producer and one wave of at most 20 jobs per platform where capacity allows; longest indivisible fixtures retain reserved capacity |
 | Original execution contracts | `tools/ci/godot_coverage_contract.py` | Exact case/platform/command/watchdog/display/policy/dependency-unit comparison across layouts |
 | Original case execution | `tools/ci/run_godot_regressions.py` and `run_windows_godot_regressions.py` | Separate process/profile per case and unchanged terminal/readback predicates |
 | Artifact acquisition | `tools/ci/download_godot_custody.py` | Four bounded independent readers, shared collection deadline, immutable provider metadata and archive validation, atomic publication |

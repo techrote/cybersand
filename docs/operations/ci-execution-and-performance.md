@@ -77,14 +77,42 @@ grow to the hosted 256-job matrix limit. The admitted #976 foundation has 2,103
 Linux and 2,067 applicable Windows cases, originally planned in 132 and 130
 shards with a 16-case capacity. The Draft/HOLD
 [CI infrastructure increment](ci-performance-infrastructure-001/README.md)
-raises capacity to 32 while preserving every original execution contract and
-reserving capacity around the longest indivisible fixtures. Its current plan
-uses 67 Linux and 66 Windows shards. These counts are source-derived observations,
+raised capacity to 32 while preserving every original execution contract and
+reserving capacity around the longest indivisible fixtures. Its plan then
+used 67 Linux and 66 Windows shards. These counts are source-derived observations,
 not hard-coded qualification totals or measured campaign speedups. The two
 canonical matrices retain their already-authorized limit of 20 concurrent jobs
 per platform. A failed execution plan must leave both required coverage
 aggregates failed with an explicit missing-plan diagnostic; it cannot become a
 successful skipped gate.
+
+### Measured case estimates and one wave of jobs — 23 December 2026
+
+**Current:** `main` run 51418312341 needed 71 Linux and 70 Windows shards because
+the 32-case cap, not the work, set the count. The repository's 40 hosted runners
+are shared with every other workflow, so its last shard started 33 minutes in.
+Most cases also carried the 15-second default estimate, while several real cases
+took 12 to 27 minutes.
+
+- [`godot_case_seconds.json`](../../tools/ci/godot_case_seconds.json) holds the
+  median recorded seconds of every case for each platform. These replace the
+  earlier hand-written hints. A new case keeps the 15-second default until refreshed.
+- A shard may hold up to 256 cases. Each case still has its own process, profile,
+  log, watchdog and verdict, and both coverage readers still require every case once.
+- The planner prefers at most 20 shards per platform, the workflow's `max-parallel`,
+  because a shard beyond that waits for an earlier one to finish. It exceeds 20 only
+  when case capacity or the hosted execution boundary requires it.
+- At this inventory the plan is 14 Linux and 20 Windows shards. The longest
+  indivisible case, `test_pixelboats_large_world`, bounds the finish time.
+- A shard with failures writes each case, its status and its first error to the job
+  summary, including cases that exit 0 but are recorded as failed or skipped.
+
+One failed shard now reruns more cases than before. Refresh the estimates from the
+downloaded shard artifacts of complete passing runs when the balance drifts:
+
+```sh
+python3 tools/ci/refresh_godot_case_seconds.py --root <run-a-artifacts> --root <run-b-artifacts>
+```
 
 ### Complete tested-source ancestry and bounded recovery
 
@@ -691,6 +719,7 @@ workflow cannot produce a reported-success requirements observation.
 python3 tools/ci/test_execution_policy.py
 python3 tools/ci/test_execution_telemetry.py
 python3 tools/ci/test_godot_job_plan.py
+python3 tools/ci/test_refresh_godot_case_seconds.py
 python3 tools/ci/test_verify_linux_godot_shards.py
 python3 tools/ci/test_performance_history.py
 python3 tools/ci/test_native_watchdogs.py
