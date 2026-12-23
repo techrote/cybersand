@@ -100,7 +100,7 @@ def prepare(args):
     planner = importlib.import_module("godot_job_plan")
     runner = importlib.import_module("run_godot_regressions")
     original = json.loads((args.inputs / "plan/execution-plan.json").read_text())["windows"]
-    derived = planner.platform_plan("windows")
+    derived = planner.plan([c for c in runner.discover_cases() if runner.architecture_context.windows_applicable(c)], platform="windows")
     require({k:v for k,v in original.items() if k != "source"} == {k:v for k,v in derived.items() if k != "source"}, "Complete source plan differs")
     identity = original["source"]
     require(identity["commit"] == SOURCE and identity["tree"] == TREE and identity["run_id"] == str(RUN) and identity["run_attempt"] == "1", "Original plan producer differs")

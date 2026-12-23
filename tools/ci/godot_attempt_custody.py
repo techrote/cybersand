@@ -188,7 +188,6 @@ def shard_attempt(custody, path, root, index, attempt):
 
 def verify_plan(custody_path, plan_path, *, platform, source, run_id, attempt, shard_count):
     import godot_job_plan
-    import run_godot_regressions as runner
     import execution_telemetry
     import execution_policy
 
