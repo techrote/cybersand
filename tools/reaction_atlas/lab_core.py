@@ -168,8 +168,12 @@ def player():
     if not (p/'godot/project.godot').is_file(): raise SystemExit('Set REACTION_ATLAS_PLAYER to a Workbench player folder (a private copy)')
     return p
 
+def engine():
+    return os.environ.get('GODOT_BIN') or str(player()/'Godot_v4.7-stable_win64.exe')
+
 def play(cmd, timeout, **k):
     """Run one player. At most three run at once on this computer, over all atlas tools and their worker processes."""
+    if os.name != 'nt': return subprocess.run(cmd, capture_output=True, text=True, encoding='utf8', errors='replace', timeout=timeout, **k)
     import msvcrt, tempfile, time
     while True:
         for n in range(3):

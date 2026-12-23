@@ -19,6 +19,12 @@ class HostedBudgetTests(unittest.TestCase):
         all_cases = runner.discover_cases()
         for platform in ("linux", "windows"):
             cases = [case for case in all_cases if platform == "linux" or runner.architecture_context.windows_applicable(case)]
+            if platform == "windows":
+                self.assertLessEqual(runner.WINDOWS_ONLY, {case.name for case in cases})
+            else:
+                # Exactly the registered Windows-only cases leave the Linux plan.
+                cases = [case for case in cases if case.name not in runner.WINDOWS_ONLY]
+                self.assertEqual({case.name for case in all_cases} - {case.name for case in cases}, runner.WINDOWS_ONLY)
             result = subject.plan(cases, platform=platform)
             with self.subTest(platform=platform):
                 self.assertEqual(Counter(row["name"] for shard in result["shards"] for row in shard["cases"]),

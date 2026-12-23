@@ -229,6 +229,10 @@ func settle(extent: Vector2i) -> void:
 	if area.x < 8.0 or area.y < 8.0: return
 	var view: Vector2i = wb.host.current_view_size
 	if wb.host.view_cell_pixels > 0.0 and area == _canvas and view == _view: return
+	# Overview means the whole canvas. Refit it when a panel opens or closes instead of cropping.
+	if view == _view and wb._camera.selected == 2:
+		view = extent
+		wb.host.view_cell_pixels = 0.0
 	if wb.host.view_cell_pixels <= 0.0 or view != _view: wb.host.view_cell_pixels = pixels_for(area,view)
 	var middle: Vector2 = wb.host.camera_origin+Vector2(view)*0.5
 	_canvas = area

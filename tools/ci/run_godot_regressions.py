@@ -360,6 +360,7 @@ PERSISTENT_PROFILE_CASES = frozenset({
 # These suites exercise a Workbench opened with launch options. Without them they stop at their
 # first check. run_workbench_interoperability.py holds the longer desktop campaign.
 _PLAYBOOK = ("--pilot-by-instance", "--desk", "--compose", "--playbook", "--panorama")
+_MERIDIAN = ("--pilot-by-instance", "--desk", "--compose", "--drive", "--panorama")
 WORKBENCH_LAUNCH = {
     "test_workbench_author_pair": ("--pilot-by-instance",),
     "test_workbench_course_return": ("--pilot-by-instance",),
@@ -367,6 +368,11 @@ WORKBENCH_LAUNCH = {
     "test_workbench_expedition_studio": ("--pilot-by-instance", "--panorama", "--desk"),
     "test_workbench_fieldwork": ("--pilot-by-instance", "--panorama", "--desk"),
     "test_workbench_harbour_pace": ("--pilot-by-instance", "--arm=plain"),
+    "test_workbench_meridian": _MERIDIAN,
+    "test_workbench_paced_meridian": _MERIDIAN,
+    "test_workbench_paced_lock": ("--pilot-by-instance",),
+    "test_workbench_paced_relay": ("--pilot-by-instance",),
+    "test_workbench_lit_start": ("--lighting",),
     "test_workbench_lockflight": ("--pilot-by-instance", "--desk", "--compose", "--drive", "--panorama", "--playbook"),
     "test_workbench_meridian_start": _PLAYBOOK,
     "test_workbench_overdue": _PLAYBOOK,
@@ -378,7 +384,12 @@ WORKBENCH_LAUNCH = {
 }
 # Measured or drawn output: the pace meter needs the blit publisher, the others real frames.
 WORKBENCH_DISPLAY = frozenset(("test_workbench_course_return", "test_workbench_display_control",
-                               "test_workbench_paced_entry", "test_workbench_render_history"))
+                               "test_workbench_paced_entry", "test_workbench_paced_lock", "test_workbench_paced_meridian",
+                               "test_workbench_paced_relay", "test_workbench_render_history"))
+# The 8192-cell panorama and the Structures worker thread exist only in the Windows application.
+WINDOWS_ONLY = frozenset(("test_structures_worker", "test_workbench_expedition_studio", "test_workbench_fieldwork",
+                          "test_workbench_meridian", "test_workbench_meridian_start", "test_workbench_overdue",
+                          "test_workbench_paced_meridian", "test_workbench_playbook", "test_workbench_toggle_hold"))
 
 
 def _case_requires_display(name: str) -> bool:
@@ -397,6 +408,13 @@ def platform_cases(cases: list[Case], platform: str) -> list[Case]:
         raise ValueError("Unsupported Godot regression target platform: " + platform)
     return [replace(case, timeout=timeout) if creative_gallery_context.registered(case.name) else case
             for case in cases]
+
+
+def applicable_cases(cases: list[Case], platform: str) -> list[Case]:
+    """Discovery lists every case on any host; only planning and execution apply the target platform."""
+    if platform in ("windows", "win32"):
+        return cases
+    return [case for case in cases if case.name not in WINDOWS_ONLY]
 
 
 def discover_cases(root: Path = ROOT, *, platform: str = sys.platform) -> list[Case]:
@@ -1532,7 +1550,7 @@ def main() -> int:
 
 
 def execute(args, timing: dict, budget: scheduling.ExecutionBudget) -> int:
-    cases = discover_cases()
+    cases = applicable_cases(discover_cases(), sys.platform)
     shards, totals = build_shard_plan(cases, args.shard_count)
     assigned = shards[args.shard_index]
     if not assigned:

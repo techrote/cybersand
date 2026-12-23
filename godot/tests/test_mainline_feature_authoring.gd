@@ -9,7 +9,7 @@ const PixelCamera = preload("res://scripts/pixel_camera_transform.gd")
 const FrameCoordinates = preload("res://tests/creative_framebuffer_coordinates.gd")
 const CREATIVE_TOOLS := ["Brush","Eraser","Line","Rectangle","Outline","Select","Fill","Paste","Taper Line",
 	"Curve","Mirror Line","Gradient","Texture","Pattern","Contour","Flip H","Flip V","Rotate 90",
-	"Repeat Stamp","Gallery Stamp","Replace Material"]
+	"Repeat Stamp","Tile","Gallery Stamp","Replace Material"]
 const REGION := Rect2i(64,64,128,128)
 var editor: Control
 var arm := ""
@@ -358,7 +358,7 @@ func _complete_hashes() -> Dictionary:
 func _inventory() -> void:
 	var tools: Array[String] = []
 	for index: int in editor.tools.item_count: tools.append(editor.tools.get_item_text(index))
-	check(tools == Array(CREATIVE_TOOLS),"all 21 selected creative tools preserve names, order and accessibility")
+	check(tools == Array(CREATIVE_TOOLS),"all 22 selected creative tools preserve names, order and accessibility")
 	check(editor.MAX_CELLS == 262144 and editor.MAX_HISTORY == 32 and editor.HISTORY_CELLS == 1048576,
 		"authoring operation and history capacities unchanged")
 	var creative := _button(editor,"Creative…")
