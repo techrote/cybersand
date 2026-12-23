@@ -1132,6 +1132,12 @@ reference grids, rooms, a kit and nine large maps on a local branch. The
 [light, texture and display contract](architecture/material-light-and-texture.md) covers the
 opt-in Vulkan pass, scenery alignment, whole-pixel cells and fullscreen.
 
+## Visual overhaul, city and annexes
+
+The [visual overhaul](operations/visual-overhaul.md) adds the Overhang city, trials and annexes for the whole
+roster, a finished-picture preview and a clearance view. The [machine art contract](architecture/machine-art-and-light.md)
+covers skins, lamp colour, waterlines and loose objects. The [roster status](reference/machine-roster-status.md) lists every machine.
+
 ## SWARM-006 experimental owner evaluator
 
 The [SWARM-006 Workbench owner guide](operations/swarm006-workbench-playtest.md)

@@ -952,3 +952,13 @@ production-default promotion.
 | How is the view sized, and how do I get fullscreen? | [Display](../architecture/material-light-and-texture.md#how-big-is-a-cell-on-screen) |
 
 [Full material pass questions](retrieval-questions-full-material.json) are additive.
+
+## Visual overhaul, machine art and annexes — 2026-12-23
+
+| Question | Canonical route |
+|---|---|
+| How are machines drawn, and does their art affect physics? | [Machine art](../architecture/machine-art-and-light.md#how-is-a-machine-drawn-and-what-stays-authoritative) |
+| How does a machine take lamp colour without looking see-through? | [Lamp colour](../architecture/machine-art-and-light.md#how-does-a-machine-take-light-without-becoming-see-through) |
+| How is Overhang played, and is its water really pumped? | [Overhang](../operations/visual-overhaul.md#what-is-overhang-and-how-is-it-played) |
+| How do I see a stamp before placing it, or check that a machine fits? | [Artist tools](../operations/visual-overhaul.md#what-can-an-artist-do-now-that-was-hard-before) |
+| Which machines work, and which are limited? | [Roster status](machine-roster-status.md) |

@@ -3254,7 +3254,8 @@ func _process(_delta: float) -> void:
 	if host.physical_actor_overlay != null:
 		host.physical_actor_overlay.show_workbench_source(source)
 		var labels := {}
-		if host.physical_actor_session != null:
+		# Names help while authoring. In play the machines speak for themselves unless the Lighting panel says otherwise.
+		if host.physical_actor_session != null and (host.paused or lighting == null or bool(lighting.values.get("names",false))):
 			for a: Dictionary in applied.get("actors",[]):
 				var slot: int = host.physical_actor_session.slot_for_instance(int(a.id))
 				var control := ActorCatalog.control_for(a)

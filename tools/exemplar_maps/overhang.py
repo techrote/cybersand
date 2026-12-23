@@ -136,6 +136,6 @@ SCOUT = [dict(keys=[], max=120, actor=3, shot='s0'), dict(keys=['D'], until='x>5
 WISP = [dict(actor=4, fly=[(1119, 1530), (1200, 1520, 20), (1200, 1400), (1200, 1290), (1200, 1200), (1130, 1130), (1130, 1040), (1190, 980), (1200, 860), (1120, 790), (1120, 640), (1180, 560), (1160, 420), (1100, 260), (1000, 170), (885, 180), (885, 216, 12)], limit=700, strict=True, shot='w1'), dict(keys=[], max=200, shot='w2')]
 DRIVE = GYRO+BOAT+SCOUT+WISP
 # untouched: nobody wakes the power house, so the road must stay drowned and both doors shut
-LEGS = dict(untouched=((640, 346), [dict(pilot=3, keys=['D'], max=1500, shot='u1')]), gyro=(None, GYRO), road=((640, 346), [dict(pilot=2, keys=['W'], until='x>905', max=400), dict(pilot=3, keys=['D'], until='x>560', max=1500, must=True, shot='s1'), _k(['D'], 'x>1026', 1200, shot='s3'), dict(keys=['S'], max=60), dict(pilot=4, **WISP[0]), WISP[1]], dict(spawns={'2': [840, SEA-6]})))
+LEGS = dict(untouched=((640, 346), [dict(pilot=3, keys=['D'], max=1500, shot='u1')]), gyro=(None, GYRO), road=((640, 346), [dict(pilot=2, keys=['W'], until='x>905', max=400), dict(pilot=3, keys=['D'], until='x>560', max=1500, must=True, shot='s1'), _k(['D'], 'x>1026', 1200, shot='s3'), dict(keys=['S'], max=60), dict(pilot=4, **WISP[0]), WISP[1]], dict(spawns={'2': [840, SEA-6]}, restore=True)))
 if __name__ == '__main__':
     m = draw(); preview(m, sys.argv[1]); print(write(m, sys.argv[2] if len(sys.argv) > 2 else REPO/'godot/data/exemplar_maps')); wiring(m)

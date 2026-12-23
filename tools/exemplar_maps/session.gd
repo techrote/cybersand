@@ -4,6 +4,10 @@ extends SceneTree
 # A drive step is {"keys":["W"],"until":"x>370","max":900,"shot":name}; the script never moves a body itself.
 class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool: return true
+	# Stands in for the player's mouse, a little ahead of the machine, so the real cursor cannot steer a carried tool.
+	var pointed := Vector2.INF
+	func world_position_from_local_point(point: Vector2, strict: bool = false) -> Vector2: return pointed if pointed.is_finite() else super.world_position_from_local_point(point,strict)
+	func world_cell_from_pointer_position(point: Vector2, strict: bool = false) -> Vector2i: return Vector2i(pointed) if pointed.is_finite() else super.world_cell_from_pointer_position(point,strict)
 const Maps = preload("res://scripts/workbench_exemplar_maps.gd")
 var host: Node
 var wb: Control
@@ -82,7 +86,9 @@ func run() -> void:
 	wb.workspace_layout.set_collapsed(true)
 	if job.has("lit"): print("MAP lighting '",host.set_material_relief(job.lit),"' on ",RenderingServer.get_current_rendering_driver_name())
 	for s: Dictionary in job.get("shots",[]): await shot(s.name,s.view)
+	if job.get("restore",false): _opening = picture_hash()
 	if job.has("drive"): await drive(job)
+	if job.get("restore",false): await restored(job)
 	print("MAP DONE healthy ",not host.simulation_worker.has_failed()," ",wb.message)
 	quit(0)
 # Thrust, gravity and drag of the two body-axis craft: point the nose along the push that is needed, then pulse W to match its size.
@@ -146,17 +152,43 @@ func fly(step: Dictionary, start: int) -> void:
 			break
 		print("MAP way ",w," at ",(pose().position as Vector2).round()," tick ",int(host.latest_snapshot.tick_index)-start)
 	for k: String in held.keys(): key(k,false)
+# The clean reset: Restore start must bring back every cell and look, every machine to its place and every device closed.
+func picture_hash() -> Array:
+	var cells: Image = host.world_shader.get_shader_parameter("current_world_texture").get_image()
+	cells.convert(Image.FORMAT_R8)
+	return [cells.get_data(),wb.applied.actors.map(func(a: Dictionary) -> Vector2: return wb.body_state(int(a.id)).get("position",Vector2.INF).round())]
+var _opening: Array = []
+func restored(_job: Dictionary) -> void:
+	await pause(true)
+	var played := picture_hash()
+	var changed := 0
+	for i: int in played[0].size(): changed += int(played[0][i] != _opening[0][i])
+	wb.restore_start()
+	for i: int in 60: await process_frame
+	while not ready_now(): await process_frame
+	for i: int in 30: await process_frame
+	var again := picture_hash()
+	var left := 0
+	for i: int in again[0].size(): left += int(again[0][i] != _opening[0][i])
+	var plant: Dictionary = host.latest_snapshot.lab_context.get("workbench_equipment",{})
+	print("MAP RESET cells changed by play ",changed,", still different after Restore start ",left,"; machines home ",again[1] == _opening[1]," ",again[1],"; devices closed ",not plant.get("configured",false) or (not plant.drain.open and not plant.nozzle.on and not plant.valves.any(func(v: Dictionary) -> bool: return v.open) and plant.links.all(func(l: Dictionary) -> bool: return not l.done)),"; course ",wb.route.progress)
+	await shot("restored")
 var _seen := -1
 var _clock := 0
+var _driving := false
 func _process(_d: float) -> bool:
 	var now := Time.get_ticks_usec()
 	if _clock > 0 and now-_clock > 200000: print("MAP hitch %.0f ms at tick %d" % [(now-_clock)/1000.0,int(host.latest_snapshot.tick_index) if host != null and host.latest_snapshot != null else -1])
 	_clock = now
+	if host != null and wb != null and _driving:
+		var b: Dictionary = wb.body_state(actor)
+		if not b.is_empty(): host.pointed = b.position+Vector2(-20.0 if held.get("A",false) else 20.0,-6.0)
 	return false
 func drive(job: Dictionary) -> void:
 	actor = int(job.get("actor",1))
 	wb.route.restart() if wb.route.has_method("restart") else null
 	wb.set_camera(1)
+	_driving = true
 	await pause(false)
 	var frames := PackedFloat32Array()
 	var last := Time.get_ticks_usec()

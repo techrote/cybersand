@@ -10,13 +10,14 @@ const ROWS := [["relief","Relief",1.6,"Grooves, seams and rounded edges on built
 	["surface","Texture",1.5,"Each material's own surface: bark, leaves, cast metal, stains, rubbed edges, contact shadow"],
 	["lamps","Machine lamps",1.6,"Headlamps, engine glow and charge light carried by the machines"],
 	["torch","Torch at cursor",1.5,"A warm light that follows the mouse"]]
-const MACHINES := {"painted":true,"contact":true}      # work without Vulkan too
+const MACHINES := {"painted":true,"contact":true,"names":false}      # work without Vulkan too
 var wb: Control
 var values: Dictionary = NIGHT.merged(MACHINES)
 var _on := CheckButton.new()
 var _state := Label.new()
 var _painted := CheckButton.new()
 var _contact := CheckButton.new()
+var _names := CheckButton.new()
 var _sliders := {}
 var notice: HBoxContainer
 
@@ -62,9 +63,9 @@ func mount(bench: Control) -> void:
 		line.add_child(figure)
 		_sliders[row[0]] = [slider,figure]
 		box.add_child(line)
-	var machines := HBoxContainer.new()
+	var machines := HFlowContainer.new()
 	box.add_child(machines)
-	for row: Array in [[_painted,"Painted machines","Off shows the bare collider shapes","painted"],[_contact,"Contact shadows","Dark where a machine meets the ground, and a landing mark below it","contact"]]:
+	for row: Array in [[_painted,"Painted machines","Off shows the bare collider shapes","painted"],[_contact,"Contact shadows","Dark where a machine meets the ground, and a landing mark below it","contact"],[_names,"Names in play","Name tags always show while paused. This keeps them on while playing","names"]]:
 		row[0].text = row[1]
 		row[0].tooltip_text = row[2]
 		row[0].toggled.connect(func(on: bool) -> void: change(row[3],on))
@@ -106,11 +107,12 @@ func suggest(look: Dictionary) -> void:
 
 func apply(keep: bool = true) -> void:
 	var wanted: Dictionary = values.duplicate() if values.on else {}
-	for key: String in ["on","painted","contact"]: wanted.erase(key)
+	for key: String in ["on"]+MACHINES.keys(): wanted.erase(key)
 	var overlay: Control = wb.host.physical_actor_overlay
 	if overlay != null: overlay.show_machines(values.painted,values.contact)
 	_painted.set_pressed_no_signal(values.painted)
 	_contact.set_pressed_no_signal(values.contact)
+	_names.set_pressed_no_signal(values.names)
 	var reason: String = wb.host.set_material_relief(wanted)
 	_on.set_pressed_no_signal(values.on and reason.is_empty())
 	for key: String in _sliders:
@@ -124,5 +126,5 @@ func apply(keep: bool = true) -> void:
 	if file != null: file.store_string(JSON.stringify(values))
 
 func open() -> bool:
-	popup_centered(Vector2i(400,364))
+	popup_centered(Vector2i(400,398))
 	return true
