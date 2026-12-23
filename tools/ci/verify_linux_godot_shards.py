@@ -6,7 +6,6 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
-import re
 import subprocess
 
 import execution_policy
@@ -82,7 +81,7 @@ def verify(root: Path, *, cases: list, source: str, tree: str, runtime: dict,
             require(digest(log) == row.get("log_sha256"), "Original Linux log changed")
             text = log.read_text(encoding="utf-8", errors="replace")
             require(not runner.case_diagnostic_error(case.name, text, row["returncode"])
-                    and not re.search(r"\bskipped\b|^\s*SKIP\b", text, re.I | re.M),
+                    and not runner.SKIP_NOTICE.search(text),
                     "Original Linux log contains an error or skipped check")
             require(isinstance(row.get("command"), list)
                     and row["command"][1:] == verify_godot_shard_command.shard_case_command(

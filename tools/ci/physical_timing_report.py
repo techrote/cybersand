@@ -77,7 +77,8 @@ def rows_from_json(path: Path, run_id: str, attempt: str) -> list[dict]:
 START = re.compile(r"^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z) Running (\w+), timeout (\d+)s:")
 TIMEOUT = re.compile(r"\bTIMEOUT(?: \([a-z_]+\))? after (\d+(?:\.\d+)?)s")
 OUTCOME = re.compile(r"^(\w+) (passed|timeout|failed|skipped);")
-SKIP = re.compile(r"\bskipped\b|^\s*SKIP\b", re.IGNORECASE)
+# Same meaning as run_godot_regressions.SKIP_NOTICE; this reducer stays import-free.
+SKIP = re.compile(r'(?<!")\bskipped\b|"skipped"(?!\s*:\s*\d)|^\s*SKIP\b', re.IGNORECASE)
 
 
 def historical_log_rows(path: Path, platform: str, run_id: str, attempt: str) -> list[dict]:

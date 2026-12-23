@@ -411,7 +411,8 @@ def platform_cases(cases: list[Case], platform: str) -> list[Case]:
 
 
 # A skip notice in prose. A receipt that counts skipped cells ("skipped": 12) is a result, not a skipped test.
-SKIP_NOTICE = re.compile(r'(?<!")\bskipped\b|"skipped"(?!\s*:\s*\d)|^\s*SKIP\b', re.IGNORECASE)
+# The coverage verifiers reread the original logs with this same rule, so a shard and its verifier cannot disagree.
+SKIP_NOTICE = re.compile(r'(?<!")\bskipped\b|"skipped"(?!\s*:\s*\d)|^\s*SKIP\b', re.IGNORECASE | re.MULTILINE)
 
 
 def applicable_cases(cases: list[Case], platform: str) -> list[Case]:
