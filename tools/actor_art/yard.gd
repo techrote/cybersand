@@ -28,6 +28,7 @@ func _process(_d: float) -> bool:
 	var now := Time.get_ticks_usec()
 	if _measure and _last > 0: gaps.append((now-_last)/1000.0)
 	_last = now
+	for name: String in held: if held[name] and not Input.is_key_pressed(OS.find_keycode_from_string(name)): held[name] = false; key(name,true)      # a focus change lets go of every key
 	return false
 func key(name: String, on: bool) -> void:
 	if held.get(name,false) == on: return

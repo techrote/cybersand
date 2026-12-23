@@ -175,11 +175,17 @@ func restored(_job: Dictionary) -> void:
 	await shot("restored")
 var _seen := -1
 var _clock := 0
+# Godot lets go of every key when any window takes the focus. A person would still be holding it.
+func _hold() -> void:
+	for name: String in held:
+		var code := OS.find_keycode_from_string(name)
+		if held[name] and not Input.is_key_pressed(code): held[name] = false; key(name,true)
 var _driving := false
 func _process(_d: float) -> bool:
 	var now := Time.get_ticks_usec()
 	if _clock > 0 and now-_clock > 200000: print("MAP hitch %.0f ms at tick %d" % [(now-_clock)/1000.0,int(host.latest_snapshot.tick_index) if host != null and host.latest_snapshot != null else -1])
 	_clock = now
+	_hold()
 	if host != null and wb != null and _driving:
 		var b: Dictionary = wb.body_state(actor)
 		if not b.is_empty(): host.pointed = b.position+Vector2(-20.0 if held.get("A",false) else 20.0,-6.0)

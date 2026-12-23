@@ -93,6 +93,5 @@ Windows, TITAN RTX, 2026-12-23, real key presses; the scripts never move a body.
 ## What is unfinished or slow?
 
 - Boats: handling is left to the owner. Rescue stalls bow-down on a long straight, so the power house sits 560 cells from the dock.
-- The scripted Gyrocrate run was stopped once by input that did not register after a pause. It did not repeat with the pointer held steady.
 - True preview and Clearance work on Play while paused, not on rear layers.
 - Not run: DevRig GTX 1650 Super, the hosted CI matrix, a person's own playtest.

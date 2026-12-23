@@ -12,7 +12,6 @@ def drive(name, k):
         lift = {'gemini': ['Space', 'Shift'], 'qwen': ['W', 'Space'], 'copter': ['W', 'Space'], 'groundeffect': ['W', 'Space']}.get(k, ['W'])
         return [*([dict(keys=['C'], max=8), dict(keys=[], max=20)] if k in ('qwen', 'astra') else []), dict(keys=['D'], cruise=dict(y=330, lift=lift), until='step>=2', max=2400, shot='end')]
     keys = ['W'] if k in ('stuntbuggy', 'trialsbike') else ['D']; q = dict(tap=HOP[k]) if k in HOP else {}
-    if k in ('gyrocrate', 'monowheel', 'pendulum', 'gyrosled'): keys = ['D', 'Space']; q = dict(tap={'Shift': [90, 10]})
     return [dict(keys=keys, until='step>=7', max=3600, shot='end', **q)]
 def one(a):
     out, name, k = a; mod = importlib.import_module(name); need = 2 if name == 'updraft' else 7
