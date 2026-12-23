@@ -24,7 +24,7 @@ namespace generated = cybersand::material_catalogue_shadow;
 constexpr RectI64 kRegion{176, 64, 132, 184};
 constexpr RectI64 kInterest{168, 56, 148, 200};
 constexpr RectI64 kWholeWorld{0, 0, demo::kWidth, demo::kHeight};
-constexpr std::size_t kAllocatedSlots = 198;
+constexpr std::size_t kAllocatedSlots = 235;
 std::uint64_t table_checks = 0;
 void require(bool condition, const char* message) {
     ++table_checks;
@@ -55,7 +55,7 @@ template<class Range> void numbers(const Range& values) {
 }
 void verify_tables() {
     require(kMaterialDefinitions.size() == kAllocatedSlots && generated::kMaterialDefinitions.size() == kAllocatedSlots,
-            "World fixture must retain exactly 198 allocated slots");
+            "World fixture must retain exactly 235 allocated slots");
     require(!valid_material(10) && !valid_material(static_cast<std::uint16_t>(kAllocatedSlots)),
             "Reserved/unallocated material identity admitted");
     require(valid_material(167) && valid_material(197), "Appended megaflora identity missing");

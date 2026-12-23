@@ -41,9 +41,9 @@ BUILD_TIMEOUT = 180
 EXECUTE_TIMEOUT = 60
 
 _MATERIAL_ADAPTER = """// EXTERNAL MATERIALS LAB TEST ONLY: generated definitions own this fixture.
-inline constexpr std::array<MaterialDefinition, 198> kMaterialDefinitions = [] {
-    static_assert(material_catalogue_shadow::kMaterialDefinitions.size() == 198);
-    std::array<MaterialDefinition, 198> out{};
+inline constexpr std::array<MaterialDefinition, 235> kMaterialDefinitions = [] {
+    static_assert(material_catalogue_shadow::kMaterialDefinitions.size() == 235);
+    std::array<MaterialDefinition, 235> out{};
     for (std::size_t index = 0; index < out.size(); ++index) {
         const auto& row = material_catalogue_shadow::kMaterialDefinitions[index];
         out[index] = {row.name, static_cast<MaterialState>(row.state), row.density,
@@ -87,8 +87,8 @@ def _source_changes(before: dict, after: dict) -> str:
 def admit(candidate: Any, scenario: Any = None) -> tuple[dict, dict, dict]:
     """Reject unsupported consumers before invoking a compiler."""
     normalized, catalogue, _changes = lab.expand_candidate(candidate)
-    if normalized["target_id"] == 198:
-        lab.fail("/target_id", "World tests retain the 198 allocated native slots. Synthetic 198 is supported by Compile descriptor test only; it is not admitted to a World.")
+    if normalized["target_id"] == lab.compiler.SYNTHETIC_MATERIAL_ID:
+        lab.fail("/target_id", "World tests retain the 235 allocated native slots. The synthetic powder is supported by Compile descriptor test only; it is not admitted to a World.")
     native = lab.baseline()["native"]
     material_id = normalized["target_id"]
     for key in ("hard_surface", "granular_support"):
@@ -154,7 +154,7 @@ def _stage(directory: Path, source: dict[str, bytes], catalogue: dict, *, candid
     if candidate:
         for name, declaration, replacement in (
             ("native/include/cybersand/material.hpp",
-             "inline constexpr std::array<MaterialDefinition, 198> kMaterialDefinitions{{", _MATERIAL_ADAPTER),
+             "inline constexpr std::array<MaterialDefinition, 235> kMaterialDefinitions{{", _MATERIAL_ADAPTER),
             ("native/include/cybersand/interaction_rules.hpp",
              "inline constexpr std::array<PairInteractionRule, 56> kPairInteractionRules{{", _PAIR_ADAPTER),
         ):

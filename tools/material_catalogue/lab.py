@@ -202,7 +202,7 @@ def supported_fields(template_id: int) -> dict:
                       "detail": "Select an existing material template to select its supported mechanism. Kernel, phase, movement, write-radius and state-default changes need a separately qualified contract."},
         "reactions": {"editable": True, "maximum": MAX_REACTIONS,
                       "effects": list(reaction_effects.EFFECT_KINDS),
-                      "detail": "Edit existing owned sparse slots; rule IDs and order are retained. Effects v2 admit non-Water keep_existing and Metal/Combustible state_b only in compiled World tests, with role-preserving matching. Synthetic 198 has no reaction consumer."},
+                      "detail": "Edit existing owned sparse slots; rule IDs and order are retained. Effects v2 admit non-Water keep_existing and Metal/Combustible state_b only in compiled World tests, with role-preserving matching. The synthetic powder has no reaction consumer."},
     }
 
 
@@ -221,8 +221,8 @@ def create_candidate(template_id: int, *, synthetic: bool = False) -> dict:
     template_id = _valid_template(template_id, native)
     boolean(synthetic, "/synthetic")
     if synthetic and template_id != 2:
-        fail("/template_id", "the isolated synthetic-198 fixture uses Sand (ID 2); other new-ID mechanisms are not admitted")
-    target_id = 198 if synthetic else template_id
+        fail("/template_id", "the isolated synthetic-powder fixture uses Sand (ID 2); other new-ID mechanisms are not admitted")
+    target_id = compiler.SYNTHETIC_MATERIAL_ID if synthetic else template_id
     descriptor = copy.deepcopy(native["materials"][template_id])
     descriptor["id"] = target_id
     if synthetic:
@@ -252,10 +252,10 @@ def expand_candidate(candidate: Any) -> tuple[dict, dict, list[dict]]:
         fail("/source_catalogue_sha256", "preset was authored against a different catalogue; duplicate a current template and explicitly reconcile the changes")
     native = source["native"]
     template_id = _valid_template(candidate["template_id"], native)
-    target_id = integer(candidate["target_id"], 1, 198, "/target_id")
-    synthetic = target_id == 198
+    target_id = integer(candidate["target_id"], 1, compiler.SYNTHETIC_MATERIAL_ID, "/target_id")
+    synthetic = target_id == compiler.SYNTHETIC_MATERIAL_ID
     if (not synthetic and target_id != template_id) or (synthetic and template_id != 2):
-        fail("/target_id", "retain the template identity, or use the isolated Sand-derived non-hard powder at 198; this does not allocate a production ID")
+        fail("/target_id", f"retain the template identity, or use the isolated Sand-derived non-hard powder at {compiler.SYNTHETIC_MATERIAL_ID}; this does not allocate a production ID")
     name = candidate["name"]
     if type(name) is not str or not name.strip() or len(name) > 96 or any(ord(char) < 32 for char in name):
         fail("/name", "expected a non-empty display label of at most 96 characters without control characters")
@@ -283,7 +283,7 @@ def expand_candidate(candidate: Any) -> tuple[dict, dict, list[dict]]:
         if caps[key] != old:
             changes.append({"path": "/capabilities/" + key, "before": old, "after": caps[key], "boundary": "candidate-only explicit capability"})
     if synthetic and caps["hard_surface"]:
-        fail("/capabilities/hard_surface", "isolated synthetic powder 198 must be explicitly non-hard; ID ranges do not grant capabilities")
+        fail("/capabilities/hard_surface", "the isolated synthetic powder must be explicitly non-hard; ID ranges do not grant capabilities")
     appearance = fields(candidate["appearance"], ("visual_state_source",), "/appearance")
     integer(appearance["visual_state_source"], 0, 2, "/appearance/visual_state_source")
     before_appearance = native["appearance"][template_id]["visual_state_source"]
@@ -294,7 +294,7 @@ def expand_candidate(candidate: Any) -> tuple[dict, dict, list[dict]]:
     if type(reactions) is not list or len(reactions) > MAX_REACTIONS:
         fail("/reactions", f"expected at most {MAX_REACTIONS} structured sparse rule edits")
     if synthetic and reactions:
-        fail("/reactions", "synthetic 198 is a descriptor/capability fixture only; the accepted compiler does not admit its reaction identity")
+        fail("/reactions", "the synthetic powder is a descriptor/capability fixture only; the accepted compiler does not admit its reaction identity")
     occupied_slots: dict[int, str] = {}
     occupied_ids: dict[str, str] = {}
     for index, edited in enumerate(reactions):
@@ -352,8 +352,8 @@ def expand_candidate(candidate: Any) -> tuple[dict, dict, list[dict]]:
         source["scope"] = "isolated-synthetic"
         native["identity"]["allocated_slots"] = compiler.CURRENT_MATERIAL_COUNT + 1
         native["materials"].append(copy.deepcopy(descriptor))
-        native["capabilities"][198] = copy.deepcopy(native["capabilities"][template_id])
-        native["capabilities"][198]["id"] = 198
+        native["capabilities"][target_id] = copy.deepcopy(native["capabilities"][template_id])
+        native["capabilities"][target_id]["id"] = target_id
     else:
         native["materials"][target_id] = copy.deepcopy(descriptor)
     native["capabilities"][target_id].update(caps)
@@ -665,7 +665,7 @@ def compile_test(candidate: Any, *, output_dir: Path | None = None, diagnostic: 
         source = staging / "candidate-catalogue.json"
         source.write_bytes(canonical(catalogue))
         generated = staging / "generated"
-        compiler.compile_catalogue(source, generated, isolated=normalized["target_id"] == 198)
+        compiler.compile_catalogue(source, generated, isolated=normalized["target_id"] == compiler.SYNTHETIC_MATERIAL_ID)
         expected_input = hashlib.sha256(source.read_bytes()).hexdigest()
         outputs = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(generated.iterdir())}
 

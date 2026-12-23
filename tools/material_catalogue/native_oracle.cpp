@@ -285,7 +285,7 @@ void run_parity(std::ostream& out) {
     // driver. Candidate metadata cannot select its own schema or row bound.
     constexpr auto expected_slots = n::kMaterialDefinitions.size();
     constexpr unsigned expected_schema = expected_slots == 167U ? 3U :
-        expected_slots == 186U ? 4U : expected_slots == 198U ? 5U : 0U;
+        expected_slots == 186U ? 4U : expected_slots == 198U || expected_slots == 235U ? 5U : 0U;
     static_assert(expected_schema != 0U, "parity: unregistered native catalogue cardinality");
     if (c::kProductionAuthority || c::kScope != "current-shadow" || c::kSourceSchemaVersion != expected_schema)
         throw std::runtime_error("parity: candidate schema must match independently authenticated native current-shadow metadata");

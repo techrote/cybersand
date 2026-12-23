@@ -297,17 +297,17 @@ class CatalogueTests(unittest.TestCase):
         self.assertEqual((self.output.read_bytes(), self.output.stat().st_mtime_ns), before)
 
     def isolated_fixture(self):
-        """Private clone of Sand at 198; no production ID allocation is made."""
+        """Private clone of Sand at the first unallocated ID; no production ID allocation is made."""
         changed = copy.deepcopy(self.baseline)
         changed["scope"] = "isolated-synthetic"
         native = changed["native"]
-        native["identity"]["allocated_slots"] = 199
+        native["identity"]["allocated_slots"] = compiler.CURRENT_MATERIAL_COUNT + 1
         material = copy.deepcopy(native["materials"][2])
-        material.update(id=198, name="synthetic-powder")
+        material.update(id=compiler.SYNTHETIC_MATERIAL_ID, name="synthetic-powder")
         native["materials"].append(material)
         capability = copy.deepcopy(native["capabilities"][2])
-        capability.update(id=198, hard_surface=False, pair_participant=False)
-        native["capabilities"][198] = capability
+        capability.update(id=compiler.SYNTHETIC_MATERIAL_ID, hard_surface=False, pair_participant=False)
+        native["capabilities"][compiler.SYNTHETIC_MATERIAL_ID] = capability
         return changed
 
     def test_descriptor_integer_fields_reject_boolean_coercion_and_storage_overflow(self):
@@ -315,7 +315,7 @@ class CatalogueTests(unittest.TestCase):
         attacks = {
             "id": (-1, 256, True, 2.0, "2"),
             "state": (-1, 6, True, 2.0),
-            "kernel": (-1, 34, True, 1.0),
+            "kernel": (-1, 35, True, 1.0),
             "density": (-1, 65536, True, 1600.0, "1600"),
             "initial_state_a": (-1, 256, False, 0.0),
             "initial_state_b": (-1, 256, False, 0.0),
@@ -512,17 +512,17 @@ class CatalogueTests(unittest.TestCase):
             compiler.compile_catalogue(self.source, self.output)
         self.assertEqual(tree_state(self.output), before)
 
-    def test_synthetic198_requires_explicit_namespace_and_isolation_flag(self):
+    def test_synthetic_powder_requires_explicit_namespace_and_isolation_flag(self):
         changed = self.isolated_fixture()
         self.bad(changed)  # Namespace alone cannot opt a caller into a new registry.
         changed["scope"] = "current-shadow"
         self.bad(changed, isolated=True, pointers=("/scope",))
 
-    def test_isolated198_is_an_explicit_nonhard_powder_and_not_stonewall(self):
+    def test_isolated_powder_is_an_explicit_nonhard_powder_and_not_stonewall(self):
         changed = self.isolated_fixture()
         accepted = compiler.load_catalogue(self.write(changed), isolated=True)
-        material = next(r for r in accepted["native"]["materials"] if r["id"] == 198)
-        capability = next(r for r in accepted["native"]["capabilities"] if r["id"] == 198)
+        material = next(r for r in accepted["native"]["materials"] if r["id"] == compiler.SYNTHETIC_MATERIAL_ID)
+        capability = next(r for r in accepted["native"]["capabilities"] if r["id"] == compiler.SYNTHETIC_MATERIAL_ID)
         self.assertEqual((material["name"], material["state"], material["kernel"]), ("synthetic-powder", 2, 1))
         self.assertFalse(capability["hard_surface"])
         compiler.compile_catalogue(self.source, self.output, isolated=True)
@@ -530,13 +530,13 @@ class CatalogueTests(unittest.TestCase):
         for name in ("stone-wall", "StoneWall", "salt-wall", "dry-binder"):
             with self.subTest(experimental_identity=name):
                 changed = self.isolated_fixture()
-                changed["native"]["materials"][198]["name"] = name
-                self.bad(changed, isolated=True, pointers=("/native/materials/198/name",))
+                changed["native"]["materials"][compiler.SYNTHETIC_MATERIAL_ID]["name"] = name
+                self.bad(changed, isolated=True, pointers=(f"/native/materials/{compiler.SYNTHETIC_MATERIAL_ID}/name",))
 
-    def test_synthetic198_cannot_inherit_hard_surface_from_id_range(self):
+    def test_synthetic_powder_cannot_inherit_hard_surface_from_id_range(self):
         changed = self.isolated_fixture()
-        changed["native"]["capabilities"][198]["hard_surface"] = True
-        self.bad(changed, isolated=True, pointers=("/native/capabilities/198/hard_surface",))
+        changed["native"]["capabilities"][compiler.SYNTHETIC_MATERIAL_ID]["hard_surface"] = True
+        self.bad(changed, isolated=True, pointers=(f"/native/capabilities/{compiler.SYNTHETIC_MATERIAL_ID}/hard_surface",))
 
     def test_synthetic_output_cannot_write_inside_repository_even_through_parent_link(self):
         self.write(self.isolated_fixture())
@@ -616,11 +616,11 @@ class CatalogueTests(unittest.TestCase):
                 self.bad(changed, pointers=(f"/native/{table}/0", f"/native/{table}/1"))
 
     def test_further_unallocated_ids_are_not_admitted_by_isolation_flag(self):
-        for material_id in range(199, 205):
+        for material_id in range(compiler.SYNTHETIC_MATERIAL_ID + 1, compiler.SYNTHETIC_MATERIAL_ID + 7):
             with self.subTest(material_id=material_id):
                 changed = self.isolated_fixture()
-                changed["native"]["materials"][198]["id"] = material_id
-                self.bad(changed, isolated=True, pointers=("/native/materials/198/id",))
+                changed["native"]["materials"][compiler.SYNTHETIC_MATERIAL_ID]["id"] = material_id
+                self.bad(changed, isolated=True, pointers=(f"/native/materials/{compiler.SYNTHETIC_MATERIAL_ID}/id",))
 
 if __name__ == "__main__":
     unittest.main()
