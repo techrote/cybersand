@@ -156,7 +156,8 @@ def main() -> int:
                             hashes = {label: record["initial_hash"] if index == 0 else record["hashes"][index - 1]
                                       for label, record in pair.items()}
                             # The roster grew after the pre-integration source, so its literal bytes can
-                            # differ in one place only: the 32-byte policy identity.
+                            # differ in two places only: the 32-byte policy identity and the one
+                            # appended ledger row, which must be zero.
                             earlier = compare_stream(raw["pre"], raw["candidate"],
                                 digests["pre"], digests["candidate"], hashes["pre"], hashes["candidate"])
                             proof = compare_stream(raw["historical"], raw["candidate"],

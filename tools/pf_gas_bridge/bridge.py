@@ -22,6 +22,11 @@ CURRENT_LIQUIDS = OLD_LIQUIDS + (135, 142, 144, 149, 161)
 ROLES = {"historical": (OLD_CATALOGUE, OLD_CAPABILITY, OLD_LIQUIDS, 132),
          "pre": (PRE_CATALOGUE, PRE_CAPABILITY, CURRENT_LIQUIDS, 198),
          "candidate": (CURRENT_CATALOGUE, CURRENT_CAPABILITY, CURRENT_LIQUIDS, 235)}
+# The Water ledger has one flow per rule kernel. Roster 235 appends the Expansion kernel: 16 bytes
+# after the nineteenth row. Domain 24 + version 4 + ledger head 27 + (6 kinds + 56 pairs) * 16
+# + 56 events * 8 + 19 kernels * 16. No such rule runs in this fixture, so the row must stay zero.
+LEDGER_ROW = 24 + 4 + 27 + (6 + 56) * 16 + 56 * 8 + 19 * 16
+LEDGER_ROW_BYTES = 16
 _native_fnv = None
 
 
@@ -97,9 +102,12 @@ def compare_stream(historical: bytes, current: bytes, old_policy: bytes,
             "invalid policy substitution")
     require(historical.startswith(DOMAIN + struct.pack("<I", 2)) and
             current.startswith(DOMAIN + struct.pack("<I", 2)), "unknown physical stream domain")
-    require(len(historical) == len(current), "physical stream length differs")
+    require(len(historical) + LEDGER_ROW_BYTES == len(current), "physical stream length differs")
     require(fnv(historical) == historical_hash and fnv(current) == current_hash,
             "captured bytes do not reproduce actual physical hash")
+    require(current[LEDGER_ROW:LEDGER_ROW + LEDGER_ROW_BYTES] == bytes(LEDGER_ROW_BYTES),
+            "appended ledger row is not zero")
+    whole, current = current, current[:LEDGER_ROW] + current[LEDGER_ROW + LEDGER_ROW_BYTES:]
     require(historical.count(old_policy) == 1 and current.count(current_policy) == 1,
             "physical stream policy occurrence is not unique")
     offset = historical.index(old_policy)
@@ -112,9 +120,9 @@ def compare_stream(historical: bytes, current: bytes, old_policy: bytes,
         position = next(i for i, (a, b) in enumerate(zip(bridged, current)) if a != b)
         raise ValueError(f"non-policy physical byte differs at offset {position}: "
                          f"historical={bridged[position]} current={current[position]}")
-    return {"bytes": len(current), "policy_offset": offset,
+    return {"bytes": len(whole), "appended_zero_ledger_row": LEDGER_ROW, "policy_offset": offset,
             "historical_sha256": hashlib.sha256(historical).hexdigest(),
-            "current_sha256": hashlib.sha256(current).hexdigest(),
+            "current_sha256": hashlib.sha256(whole).hexdigest(),
             "historical_hash": historical_hash, "current_hash": current_hash,
             "policy_substitution_only": True}
 

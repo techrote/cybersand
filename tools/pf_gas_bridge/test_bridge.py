@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bridge import (DOMAIN, canonical_policy, compare_stream, compare_work,
+from bridge import (DOMAIN, LEDGER_ROW, LEDGER_ROW_BYTES, canonical_policy, compare_stream, compare_work,
                     fnv, instrument_world, select_domain, verify_policy)
 from literal_report import write_literal_report
 
@@ -21,7 +21,11 @@ class BridgeTests(unittest.TestCase):
         self.prefix = DOMAIN + struct.pack("<I", 2)
         self.prefix += bytes(5958 - len(self.prefix))
         self.left = self.prefix + self.old + b"authority\0\xff"
-        self.right = self.prefix + self.new + b"authority\0\xff"
+        self.right = self.grow(self.prefix + self.new + b"authority\0\xff")
+
+    @staticmethod
+    def grow(stream, row=bytes(LEDGER_ROW_BYTES)):
+        return stream[:LEDGER_ROW] + row + stream[LEDGER_ROW:]
 
     def compare(self, left=None, right=None, left_hash=None, right_hash=None):
         left = self.left if left is None else left
@@ -45,7 +49,14 @@ class BridgeTests(unittest.TestCase):
             self.compare(left=self.left + self.old, right=self.right + self.new)
         with self.assertRaisesRegex(ValueError, "offset"):
             self.compare(left=self.prefix + b"x" + self.old,
-                         right=self.prefix + b"x" + self.new)
+                         right=self.grow(self.prefix + b"x" + self.new))
+
+    def test_appended_ledger_row_must_be_present_and_zero(self):
+        plain = self.prefix + self.new + b"authority\0\xff"
+        with self.assertRaisesRegex(ValueError, "length"):
+            self.compare(right=plain)
+        with self.assertRaisesRegex(ValueError, "ledger row"):
+            self.compare(right=self.grow(plain, bytes(LEDGER_ROW_BYTES - 1) + b"x"))
 
     def test_wrong_hash_or_domain_refuses(self):
         with self.assertRaisesRegex(ValueError, "actual physical hash"):
