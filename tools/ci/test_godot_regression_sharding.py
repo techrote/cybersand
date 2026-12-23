@@ -201,9 +201,9 @@ class EngineProfileIsolationTests(unittest.TestCase):
 
 class SessionSelectionGraphicsTests(unittest.TestCase):
     def receipt(self, **overrides):
-        result = {"assertions": 95, "failures": 0, "accepted_sessions": 5,
-                  "policy_retaining_resets": 5, "native_refusals": 1,
-                  "graphical_layout_assertions": 5, "window_layout_checked": True,
+        result = {"assertions": 110, "failures": 0, "accepted_sessions": 6,
+                  "policy_retaining_resets": 6, "native_refusals": 1,
+                  "graphical_layout_assertions": 6, "window_layout_checked": True,
                   "actual_window_size": [1920, 1080], "actual_viewport_size": [1920.0, 1080.0]}
         result.update(overrides)
         return "PLAY_UI005_RESULT " + json.dumps(result) + "\n"
@@ -212,10 +212,10 @@ class SessionSelectionGraphicsTests(unittest.TestCase):
         name = "test_play_ui005_session_selection"
         good = self.receipt()
         self.assertFalse(subject.case_diagnostic_error(name, good, 0))
-        for changed in ({"assertions": 90}, {"graphical_layout_assertions": 0},
-                        {"window_layout_checked": False}, {"accepted_sessions": 4},
-                        {"policy_retaining_resets": 4}, {"native_refusals": 0},
-                        {"failures": 1}, {"failures": False}, {"assertions": 95.0},
+        for changed in ({"assertions": 104}, {"graphical_layout_assertions": 0},
+                        {"window_layout_checked": False}, {"accepted_sessions": 5},
+                        {"policy_retaining_resets": 5}, {"native_refusals": 0},
+                        {"failures": 1}, {"failures": False}, {"assertions": 110.0},
                         {"actual_window_size": [1, 1]}, {"actual_viewport_size": [1920, 0]},
                         {"actual_viewport_size": [True, 1080]},
                         {"actual_viewport_size": [float("nan"), 1080]}):

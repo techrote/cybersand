@@ -50,6 +50,12 @@ func mount(bench: Control) -> void:
 	_edges.item_selected.connect(func(i: int) -> void: change("edges",i))
 	var box := VBoxContainer.new()
 	box.add_child(grid)
+	# One toolbar button serves both panels: two would wrap the Canvas row on a small window with large text.
+	var light := Button.new()
+	light.text = "Lighting…"
+	light.tooltip_text = "Relief, lamp light, shadows and night. Vulkan renderers only."
+	light.pressed.connect(func() -> void: hide(); wb.lighting.open.call_deferred())
+	box.add_child(light)
 	_state.add_theme_font_size_override("font_size",12)
 	box.add_child(_state)
 	add_child(box)

@@ -98,6 +98,7 @@ var _pending_request_serial := 0
 # A committed but unadopted World cannot be edited through the retained
 # document. Only fresh construction, never a retained patch, clears this.
 var adoption_hold := ""
+var holds: HBoxContainer
 # Presentation receipt only: do not announce a loaded start until its existing
 # owner transaction acknowledges. Failure clears this alongside that request.
 var _authored_load_notice_serial := 0
@@ -371,8 +372,6 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_button(row,"Structures / Mechanics…",func() -> void: host.open_workbench_mechanics())
 	_button(row,"Destruction Workshop (Experimental)…",func() -> void: workspace_layout.request_launcher_exit("destruction_workshop"))
 	_button(row,"Strata Theatre…",open_strata)
-	_button(row,"Display…",func() -> void: display.open()).tooltip_text = "Fullscreen, resolution, cell size on screen. Alt+Enter toggles fullscreen."
-	_button(row,"Lighting…",func() -> void: lighting.open()).tooltip_text = "Relief, lamp light, shadows and night. Vulkan renderers only."
 	_button(row,"Water Lab…",func() -> void:
 		if pixelboats._pilot_view: pixelboats.open_water_lab()
 		else: water_lab.open())
@@ -390,6 +389,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_picker(row,_camera,["Free camera","Follow selected","Overview"],func(i: int) -> void: set_camera(i))
 	_button(row,"−",func() -> void: zoom_by(1))
 	_button(row,"+",func() -> void: zoom_by(-1))
+	_button(row,"Display…",func() -> void: display.open()).tooltip_text = "Fullscreen, resolution, cell size and lighting. Alt+Enter toggles fullscreen."
 	_actor_configuration_button = _button(row,"Configuration…",open_actor_composition)
 	_button(row,"Art batches",open_art_batches)
 	_button(row,"Batch Lab…",open_batch_lab)
@@ -544,6 +544,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	# full status stays readable in the tooltip.
 	_status.max_lines_visible = 2
 	_status.mouse_filter = Control.MOUSE_FILTER_PASS
+	holds = preload("res://scripts/workbench_holds.gd").new()
+	add_child(holds)
 	add_child(_status)
 	_status.theme_changed.connect(_update_status_minimum_height)
 	_performance.name = "WorkbenchPerformance"
@@ -624,6 +626,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	lighting.mount(self)
 	display = preload("res://scripts/workbench_display_panel.gd").new()
 	display.mount(self)
+	holds.mount(self)
 	actions.register_action("view.display","Display · fullscreen, resolution, cell size","Window mode, monitor, render resolution, exact cells and actor edge smoothing.",display.open)
 	actions.register_action("view.fullscreen","Display · toggle borderless fullscreen","Alt+Enter",display.toggle_fullscreen)
 	actions.register_action("view.lighting","Lighting · relief, lamp light, night","Opt-in Vulkan lighting. Needs the Mobile or Forward+ renderer.",lighting.open)
@@ -1520,7 +1523,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		restore_accepted_water: bool = false) -> bool:
 	if preserve:
 		var held := _held_owner_reason()
-		if not held.is_empty():
+		if not held.is_empty() and not (holds != null and holds.continuing):
 			# Preserve explicit actor Reset for a cancelled equipment
 			# frame, without authorizing an edit or a stale World transfer.
 			if not adoption_hold.is_empty() or not host._workbench_frame_allows_reset \
@@ -2119,7 +2122,7 @@ func _refresh_performance(context: Dictionary) -> void:
 		if simulation_scope.mode != "whole": _performance.text = area+" · "+_performance.text
 	var detail := _performance.text
 	if size.x < 1250.0 * float(workspace_layout.text_scale)/100.0:
-		_performance.text = "FPS %.0f · frame %.1f ms · %s %s · tick %.2f ms · %s" % [Engine.get_frames_per_second(),host.frame_time_ms,backend,rate,snapshot.simulation_time_ms,workers]
+		_performance.text = "FPS %.0f · frame %.1f ms · %s %s · tick %.2f ms · workers %s" % [Engine.get_frames_per_second(),host.frame_time_ms,backend,rate,snapshot.simulation_time_ms,workers]
 		if simulation_scope.mode!="whole": _performance.text += "\n"+simulation_scope.status.text
 	_performance.tooltip_text = detail + "\nTick rate counts completed ticks from the named backend in this World over wall time; paused/preparing shows 0. Tick/worker/render timings are the latest copied sample. Observed worker participation is sampled by Details."
 
@@ -3189,6 +3192,7 @@ func _process(_delta: float) -> void:
 	if is_instance_valid(run_desk): run_desk.poll()
 
 	pixel_flight.poll()
+	holds.poll()
 	# Restoring the ordinary shelf also restores canvas editing.
 	if _activity_view != ActivityView.EDIT and workspace_layout != null and not workspace_layout.collapsed:
 		_set_activity_view(ActivityView.EDIT)

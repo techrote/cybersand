@@ -199,9 +199,10 @@ def case_diagnostic_error(name: str, output: str, returncode: int | None) -> boo
             return True
         if not isinstance(receipt, dict):
             return True
-        counts = {"assertions": 95, "failures": 0, "accepted_sessions": 5,
-                  "policy_retaining_resets": 5, "native_refusals": 1,
-                  "graphical_layout_assertions": 5}
+        # Six playground machines since the Gyrocube; each adds its session, reset and layout check.
+        counts = {"assertions": 110, "failures": 0, "accepted_sessions": 6,
+                  "policy_retaining_resets": 6, "native_refusals": 1,
+                  "graphical_layout_assertions": 6}
         if any(type(receipt.get(key)) is not int or receipt[key] != value for key, value in counts.items()):
             return True
         if receipt.get("window_layout_checked") is not True:
@@ -356,8 +357,32 @@ PERSISTENT_PROFILE_CASES = frozenset({
 })
 
 
+# These suites exercise a Workbench opened with launch options. Without them they stop at their
+# first check. run_workbench_interoperability.py holds the longer desktop campaign.
+_PLAYBOOK = ("--pilot-by-instance", "--desk", "--compose", "--playbook", "--panorama")
+WORKBENCH_LAUNCH = {
+    "test_workbench_author_pair": ("--pilot-by-instance",),
+    "test_workbench_course_return": ("--pilot-by-instance",),
+    "test_workbench_display_control": ("--pilot-by-instance", "--independent-simulation"),
+    "test_workbench_expedition_studio": ("--pilot-by-instance", "--panorama", "--desk"),
+    "test_workbench_fieldwork": ("--pilot-by-instance", "--panorama", "--desk"),
+    "test_workbench_harbour_pace": ("--pilot-by-instance", "--arm=plain"),
+    "test_workbench_lockflight": ("--pilot-by-instance", "--desk", "--compose", "--drive", "--panorama", "--playbook"),
+    "test_workbench_meridian_start": _PLAYBOOK,
+    "test_workbench_overdue": _PLAYBOOK,
+    "test_workbench_paced_entry": ("--pilot-by-instance",),
+    "test_workbench_playbook": _PLAYBOOK,
+    "test_workbench_playbook_roundtrip": _PLAYBOOK,
+    "test_workbench_toggle_hold": _PLAYBOOK,
+    "test_workbench_workspace_audit": ("--pilot-by-instance",),
+}
+# Measured or drawn output: the pace meter needs the blit publisher, the others real frames.
+WORKBENCH_DISPLAY = frozenset(("test_workbench_course_return", "test_workbench_display_control",
+                               "test_workbench_paced_entry", "test_workbench_render_history"))
+
+
 def _case_requires_display(name: str) -> bool:
-    return (name == "test_cumulative_vehicle_navigation" or name.endswith("_render") or name in architecture_context.GRAPHICAL_CASES
+    return (name == "test_cumulative_vehicle_navigation" or name in WORKBENCH_DISPLAY or name.endswith("_render") or name in architecture_context.GRAPHICAL_CASES
             or name in mainline_feature_context.SCRIPTS.values()
             or name == water_dynamics_context.SCRIPT or name in creative_gallery_context.SCRIPTS.values())
 
@@ -389,6 +414,8 @@ def discover_cases(root: Path = ROOT, *, platform: str = sys.platform) -> list[C
         )
         for p in sorted((root / "godot/tests").glob("test_*.gd"))
     ]
+    cases = [replace(case, flags=(*case.flags, "--", *WORKBENCH_LAUNCH[case.name]))
+             if case.name in WORKBENCH_LAUNCH else case for case in cases]
     cases = mainline_feature_context.expand_cases(cases)
     cases = water_dynamics_context.expand_cases(cases)
     cases = creative_gallery_context.expand_cases(cases)
@@ -1197,6 +1224,10 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
                     CYBERSAND_LAUNCH_READY_RECEIPT=str(evidence / "launch-ready.json"),
                     CYBERSAND_LAUNCH_QUIT_AFTER_READY="0",
                 )
+    if case.name in WORKBENCH_DISPLAY:
+        evidence = Path(process_env["CYBERSAND_TEST_ARTIFACT_DIR"])
+        evidence.mkdir(parents=True, exist_ok=True)
+        process_env.update(CYBERSAND_MATERIAL_PUBLICATION="blit", CYBERSAND_PACE_FILE=str(evidence / "pace.json"))
     if case.name == "test_workbench_sample_idle":
         # Exercise the experimental worker wait through its real opt-in switch.
         evidence = Path(process_env["CYBERSAND_TEST_ARTIFACT_DIR"])

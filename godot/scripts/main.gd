@@ -1999,6 +1999,7 @@ func _reconcile_water_exit(context: Dictionary) -> void:
 	if not bool(context.water_exit_request_applied):
 		pending_water_exit.clear()
 	elif not bool(context.get("water_active",true)) and context.has("profile"):
+		if _workbench_world_generation >= 0: _workbench_world_generation = latest_snapshot.physics_world_generation
 		_water_end_blind_session()
 		_liquid_water_active = false
 		if not _liquid_tower_active and not context.get("micro_active",false):
@@ -4703,6 +4704,7 @@ func _reconcile_water_apply(snapshot: CyberSimulationSnapshot) -> void:
 		return
 	var applied: Dictionary=pending_water_apply
 	var recipe: Dictionary=applied.recipe
+	if _workbench_world_generation >= 0: _workbench_world_generation = snapshot.physics_world_generation
 	# Native admission has completed. Retire the old graph on its owning
 	# main thread, before installing the registered Water body layout.
 	_force_sampled_player_for_lab()
@@ -4732,6 +4734,31 @@ func _reconcile_water_apply(snapshot: CyberSimulationSnapshot) -> void:
 func _matches_workbench_world(snapshot: CyberSimulationSnapshot) -> bool:
 	return shared_workbench == null or _workbench_world_generation < 0 or \
 		(snapshot.physics_world_generation == _workbench_world_generation and shared_workbench.adoption_hold.is_empty())
+
+
+# The owner's explicit override: take the World the worker is running now. The
+# frame stays held until the retained rebuild that follows installs new actors.
+func adopt_current_workbench_world() -> bool:
+	var current: CyberSimulationSnapshot = simulation_worker.take_latest_snapshot(-1)
+	if current == null or current.simulation_failed or not current.lab_context.get("micro_active",false) \
+			or current.physics_world_generation != int(simulation_worker.paint_state().get("generation",-1)): return false
+	_workbench_world_generation = current.physics_world_generation
+	shared_workbench.adoption_hold = ""
+	return true
+
+
+# Water Lab replaces the World through its own ticket, not a Workbench adoption receipt.
+# Only the exact Apply or exit this Main is waiting for may pass the generation fence.
+func _matches_water_ticket(snapshot: CyberSimulationSnapshot) -> bool:
+	var context: Dictionary = snapshot.lab_context
+	if pending_water_apply.has("serial"):
+		return bool(context.get("scenario_request_applied",false)) and bool(context.get("water_active",false)) \
+			and int(context.get("scenario_request_serial",0)) == int(pending_water_apply.serial) \
+			and str(context.get("water_policy_hash","")) == str(pending_water_apply.hash) \
+			and snapshot.physics_world_generation > int(pending_water_apply.get("previous_generation",snapshot.physics_world_generation))
+	return int(pending_water_exit.get("request_serial",0)) > 0 \
+		and int(context.get("water_exit_request_serial",0)) == int(pending_water_exit.request_serial) \
+		and bool(context.get("water_exit_request_applied",false)) and not bool(context.get("water_active",true))
 
 
 func _matches_scenario_ack(context: Dictionary) -> bool:
@@ -4765,6 +4792,8 @@ func _accept_workbench_publication(snapshot: CyberSimulationSnapshot, outcome: D
 			return shared_workbench.adoption_hold.is_empty()
 	elif not shared_workbench.adoption_hold.is_empty():
 		return false
+	elif _matches_water_ticket(snapshot):
+		return true
 	# A competing native generation invalidates our retained document even if
 	# its render packet still lags. Confirm this with the actual mailbox, not
 	# object equality (status updates can replace the packet in this World).
@@ -7566,6 +7595,7 @@ func _hold_workbench_frame(message: String, allow_actor_reset: bool = false) -> 
 	_workbench_frame_error = message
 	_workbench_frame_allows_reset = allow_actor_reset
 	_workbench_wait_sample = -1
+	if shared_workbench != null and shared_workbench.holds != null: shared_workbench.holds.noted(not paused)
 	paused = true
 	if physical_actor_session != null: physical_actor_session.set_suspended(true)
 	microscenario_error = message

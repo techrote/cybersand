@@ -12,7 +12,8 @@ related-documents: [../operations/full-material-pass.md, ../systems/materials-an
 
 ## What does the lighting pass do, and is it on by default?
 
-It is off by default. **Lighting…** in the Workbench turns it on. It needs the
+It is off by default. **Display… → Lighting…** in the Workbench, or the Lighting command,
+turns it on. It needs the
 Mobile or Forward+ renderer; on Compatibility the panel says so and nothing changes.
 Turning it off removes its node and its textures.
 

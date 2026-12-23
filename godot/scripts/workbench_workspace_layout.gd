@@ -211,6 +211,7 @@ func mount(workbench: Control) -> void:
 	_move_button("Restore start", row)
 	_move_button("New blank", row)
 	_move_button("Details", row)
+	_move_button("Display…", row)
 	blueprint_toggle = CheckButton.new()
 	blueprint_toggle.name = "BlueprintPreference"
 	blueprint_toggle.text = "Blueprint backdrop"

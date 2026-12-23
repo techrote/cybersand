@@ -119,7 +119,21 @@ Structures off rebuilds the authored start. No thread retains a scene node.
   retains the space, graph and native owner until the callback returns.
 * An overtaken Workbench transaction enters HELD before either serial clock
   consumes the foreign generation. The last accepted document remains
-  available for Restore start or Load. Refusing an uncommitted preparation
+  available for Restore start or Load. The one exception is a Water Lab Apply
+  or exit that this Main requested: its own ticket passes the fence.
+* **Continue anyway** appears beside the status line whenever Workbench is
+  held. It keeps the cells and rebuilds every actor at its current pose
+  through the ordinary retained edit. For an unknown newer World it first
+  takes the World the worker is running, if that is a Workbench canvas of the
+  same size. The document and saved start are unchanged, so Save still writes
+  the authored start.
+* **Recover automatically** does the same without asking after a refused actor
+  turn, at most three times in 30 seconds. It is on by default, kept in
+  `user://workbench-holds.cfg`, and off with `--strict-holds`. Test scripts
+  always start strict so a recovery cannot hide a fault. An unknown World
+  always asks. A stopped native World and a Structures lease have no override;
+  use Restore start. `test_workbench_hold_override.gd` covers these routes.
+* Refusing an uncommitted preparation
   instead keeps the installed owner usable. GEN006 supplies its own operation
   proof and separate Worlds. Wideworld keeps one continuous World.
 
