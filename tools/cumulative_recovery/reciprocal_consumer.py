@@ -20,7 +20,7 @@ import tarfile
 from reciprocal_renewal import renewal
 
 ROOT = renewal.ROOT
-NATIVE_SOURCE = "934d2c302cf5bbbe4a84b49a8c732884aecc5f91"
+NATIVE_SOURCE = "57e80bdca623a168647cd0a0084de482fff52b57"
 ARCHIVE_POLICY = "git-pointer-tar-v1"
 ARCHIVE_GIT_OPTIONS = ("-c", "filter.lfs.process=", "-c", "filter.lfs.smudge=",
                        "-c", "filter.lfs.required=false", "-c", "core.autocrlf=false",
@@ -28,13 +28,13 @@ ARCHIVE_GIT_OPTIONS = ("-c", "filter.lfs.process=", "-c", "filter.lfs.smudge=",
 RUNTIMES = {
     "linux": {
         "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so":
-            "8c251a300a9fd2d8d483dc629273a4cb32e4a31dc248d2e8159bb174c5292a22",
+            "4a2a65f3ceb07fa29ccdc831ede8823c47a53954ce1725817c00816d131ad873",
         "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so":
             "e2be5d38669582939730dc03492c5df9ca200ce93d5d3c489d55d6aa5954fc6e",
     },
     "windows": {
         "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll":
-            "caa4a06bdd7eaa6b885363cb5fcf6ca76336b937920e818156ddb8d6bf088fe4",
+            "c37edfbbd710e4d28fd2edacb6c8b3327f1990280eafe726b2b4e4f7f66b9863",
         "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll":
             "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22",
     },
