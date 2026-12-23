@@ -39,8 +39,7 @@ func mount(owner_host: Node) -> bool:
 	material.set_shader_parameter("shading",ImageTexture.create_from_image(CyberMaterialShading.create_image()))
 	for name_: String in ["cue","lit","way","wall","skin","wall_skin"]: _views[name_] = Texture2DRD.new()
 	host.world_view.add_child(self)
-	# Over the World, its rear planes and its glow; under the actors and every label.
-	if is_instance_valid(host.glow_overlay): host.world_view.move_child(self,host.glow_overlay.get_index()+1)
+	# The host puts it over the World, its rear planes and its glow, and under every actor and label.
 	RenderingServer.call_on_render_thread(_build)
 	return true
 

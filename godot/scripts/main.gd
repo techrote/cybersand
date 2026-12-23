@@ -9992,6 +9992,7 @@ func setup_glow_pipeline() -> void:
 	glow_overlay.texture = glow_viewport.get_texture()
 	glow_overlay.material = glow_composite_shader
 	world_view.add_child(glow_overlay)
+	order_world_layers()
 	set_glow_enabled(glow_enabled)
 	setup_vapour_trail_pipeline()
 	configure_material_textures(glow_source_shader, true)
@@ -9999,6 +10000,39 @@ func setup_glow_pipeline() -> void:
 		"material_program_lut",
 		material_appearance_program
 	)
+
+
+# Everything drawn over the material picture: actors, their labels, targets and outlines.
+const WORLD_FOREGROUND: PackedStringArray = ["MicroScenarioRegions","ActorPrototypeOverlay","UsableOverlay","PlayableCourseOverlay","PhysicalActorOverlay"]
+
+
+# The one owner of drawing order in the World view, back to front:
+#   World and rear planes, material glow, material relief, actor overlays and labels.
+# Glow and relief describe cells. Relief also reads the picture back, so anything drawn before it is
+# shaded with the material behind it; an actor drawn first looks see-through.
+func order_world_layers() -> void:
+	if not is_instance_valid(glow_overlay) or glow_overlay.get_parent() != world_view: return
+	var first := world_view.get_child_count()
+	for layer: String in WORLD_FOREGROUND:
+		var node: Node = world_view.get_node_or_null(layer)
+		if node != null: first = mini(first,node.get_index())
+	if glow_overlay.get_index() > first: world_view.move_child(glow_overlay,first)
+	if is_instance_valid(material_relief) and material_relief.get_parent() == world_view and material_relief.get_index() != glow_overlay.get_index()+1:
+		# Taking out an earlier sibling shifts the glow down one place.
+		world_view.move_child(material_relief,glow_overlay.get_index()+int(material_relief.get_index() > glow_overlay.get_index()))
+
+
+# Empty when the order above holds; otherwise names the first layer out of place.
+func world_layer_fault() -> String:
+	if not is_instance_valid(glow_overlay) or glow_overlay.get_parent() != world_view: return "Material glow is not in the World view"
+	var top: CanvasItem = glow_overlay
+	if is_instance_valid(material_relief):
+		if material_relief.get_parent() != world_view or material_relief.get_index() <= glow_overlay.get_index(): return "Material relief draws before material glow"
+		top = material_relief
+	for layer: String in WORLD_FOREGROUND:
+		var node := world_view.get_node_or_null(layer) as CanvasItem
+		if node != null and (node.z_index < top.z_index or (node.z_index == top.z_index and node.get_index() <= top.get_index())): return "%s draws before %s" % [layer,top.name]
+	return ""
 
 
 # Opt-in relief and local light over the finished picture (Vulkan renderers only). An empty
@@ -10017,6 +10051,7 @@ func set_material_relief(values: Dictionary) -> String:
 			material_relief.free()
 			material_relief = null
 			return reason
+		order_world_layers()
 	material_relief.settings.merge(values,true)
 	return ""
 

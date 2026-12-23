@@ -3,7 +3,7 @@ title: Material light, texture and display sizing
 status: Current
 document-kind: contract
 scope: The opt-in Vulkan pass that gives materials relief, texture and local light, how scenery planes align with Play, and how the Display panel sizes the view and the window
-canonical-for: [material-relief-pass, material-shading-table, workbench-lighting-panel, workbench-display-panel, whole-pixel-cells, strata-plane-alignment]
+canonical-for: [material-relief-pass, material-shading-table, workbench-lighting-panel, workbench-display-panel, whole-pixel-cells, strata-plane-alignment, world-view-draw-order]
 last-reviewed: 2026-12-23
 related-documents: [../operations/full-material-pass.md, ../systems/materials-and-rule-kernels.md]
 ---
@@ -27,7 +27,7 @@ are kept in `user://workbench/lighting.json`. A map may suggest its own values.
 | Lamp light | Fire, lava, neon and lit lamps light what is near, with direction |
 | Shadows | Solid cells block it; glass and leaves pass some in their own colour |
 | Daylight | Lower it for night |
-| Water mirror | Calm liquid shows what stands above it |
+| Water mirror | Calm liquid shows the scenery above it, not machines |
 | Foliage | Light through leaves, slow gusts, dew |
 | Texture | Each material's own surface, wear, stains and contact shadow |
 | Torch at cursor | A light that follows the mouse |
@@ -44,6 +44,23 @@ author chose.
 
 Silhouettes never move: a cell is shaded, not displaced. Moving sand, flame and gas
 get no relief pattern.
+
+## In what order is the World view drawn?
+
+Back to front: World and rear planes, material glow, the lighting pass, then actor
+overlays and their labels. `main.gd::order_world_layers()` is the only owner of that
+order and `WORLD_FOREGROUND` names the overlays. `world_layer_fault()` names the first
+layer out of place, or returns nothing.
+
+The lighting pass reads the picture back and shades each pixel with the material of
+the cell there. A machine drawn before it was shaded as the wall behind it, so wall
+seams crossed its hull and it looked see-through. Machines, labels and markers are
+therefore never lit, tinted by glow or mirrored in water. A boat's proven Water
+composition is part of the actor overlay, so it blends over water that is already lit.
+
+`godot/tests/test_world_layer_order.gd` asserts the order.
+`tools/material_render/order.py` checks the pixels of a tank, a boat, a body and a
+craft with lighting off, on and off, and requires the former order to fail.
 
 ## How do scenery planes stay aligned with Play?
 

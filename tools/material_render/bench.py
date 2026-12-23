@@ -8,9 +8,9 @@ import lab_core
 ARMS = dict(compatibility=['--rendering-method', 'gl_compatibility', '--rendering-driver', 'opengl3'], mobile=['--rendering-method', 'mobile', '--rendering-driver', 'vulkan'], forward=['--rendering-method', 'forward_plus', '--rendering-driver', 'vulkan'])
 SCENES = dict(nullgarden=dict(map='nullgarden', pan=[40, 480, 1500, 480, 270], shots=[[860, 420, 480, 270, 'vat'], [380, 700, 480, 270, 'greenhouse']]), slagline=dict(map='slagline', pan=[40, 440, 1300, 480, 270], shots=[[1000, 420, 480, 270, 'foundry'], [560, 90, 480, 270, 'motorway']]))
 def run(out, arm, job, n=0, script='bench.gd'):
-    p = Path(out)/f"{arm}-{job['map']}-{n}"; shutil.rmtree(p, ignore_errors=True); p.mkdir(parents=True); root = lab_core.player(); [shutil.copy(HERE/f, p/f) for f in ('bench.gd', 'panel.gd', 'layers.gd', 'display.gd')]; env = {k: v for k, v in os.environ.items() if not k.startswith('CYBERSAND_')}
+    p = Path(out)/f"{arm}-{job['map']}-{n}"; shutil.rmtree(p, ignore_errors=True); p.mkdir(parents=True); root = lab_core.player(); [shutil.copy(HERE/f, p/f) for f in ('bench.gd', 'panel.gd', 'layers.gd', 'display.gd', 'order.gd')]; env = {k: v for k, v in os.environ.items() if not k.startswith('CYBERSAND_')}
     for q in ('APPDATA', 'LOCALAPPDATA', 'TEMP', 'TMP'): (p/'profile'/q).mkdir(parents=True); env[q] = str(p/'profile'/q)
-    env.update(BENCH=json.dumps(job), OUT=str(p), CYBERSAND_MATERIAL_PUBLICATION='blit')
+    env.update(BENCH=json.dumps(job), OUT=str(p), CYBERSAND_MATERIAL_PUBLICATION='blit', **job.get('env', {}))
     r = lab_core.play([str(root/'Godot_v4.7-stable_win64.exe'), *ARMS[arm], '--disable-vsync', '--windowed', '--resolution', '1600x900', '--path', str(root/'godot'), '--script', str(p/script)], 200, env=env); s = r.stdout+r.stderr
     (p/'console.log').write_text(s, encoding='utf8'); shutil.rmtree(p/'profile', ignore_errors=True); line = next((l for l in s.splitlines() if l.startswith('BENCH {')), None)
     errs = sorted({l[:200] for l in s.splitlines() if 'ERROR' in l or 'error(' in l})[:6]
