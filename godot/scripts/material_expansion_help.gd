@@ -91,7 +91,7 @@ const RECIPES: Dictionary = {
 		"One pulse when powder lands on it, or a vehicle or runner passes within 24 cells above or below.",
 		"It feels bodies through a thin floor. Liquid does not count. It rearms when the load has gone."],
 	227: ["Join it to a wire and put fuel against it.",
-		"Each pulse throws a flame and lights what it touches.",
+		"Each pulse throws a flame, lights what it touches and cracks Shatter Panel.",
 		"Starts with a limited number of charges. Oil or Coal beside it reloads twelve."],
 	228: ["Draw a row as a shutter head, hang Shutter Slat below, and join a wire on top.",
 		"Each pulse opens or closes the whole row.",

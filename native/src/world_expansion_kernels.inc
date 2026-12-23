@@ -614,6 +614,7 @@ case RuleKernel::Expansion: {
             const auto m = cursor.visible(nx, ny);
             if (m == Material::Empty) (void)put(nx, ny, Material::Fire, 90U);
             else if (m == Material::FuelGas || m == Material::FlammableVapour) (void)put(nx, ny, Material::Fire, 48U);
+            else if (m == Material::ShatterPanel) { if (state_a(nx, ny) == 0U) (void)put(nx, ny, m, 4U); }  // the jolt cracks glass
             else (void)offer_fire(nx, ny, 64U, true);
         }
         return put(x, y, material, a - 1U, 30U);

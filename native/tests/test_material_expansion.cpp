@@ -58,6 +58,11 @@ void signals_and_gates() {
         if (arm & 2) w.set(31, 30, Material::PulseCell);
         run(w, 200); CHECK((w.stored_state_b(20, 33) != 0) == (arm == 3));
     }
+    // a plug sealed against glass still breaks it, and only when it is told to
+    for (const bool told : {false, true}) {
+        auto g = world(); fill(g, 10, 20, 30, 10, Material::Wall); fill(g, 20, 24, 12, 2, Material::ShatterPanel); g.set(19, 24, Material::GlowPlug); fill(g, 12, 24, 7, 1, Material::Synaptech); if (told) g.set(11, 24, Material::PulseCell);
+        run(g, 200); CHECK((count(g, Material::ShatterPanel) == 24) == !told);
+    }
     // a load cell feels a body above or below it, once for each visit, and not one that is too far or beside it
     {
         auto p = world(); fill(p, 0, 40, N, 1, Material::Wall); p.set(20, 40, Material::LoadCell); p.set(20, 41, Material::Synaptech); p.configure_transient_obstacles({0, 0, N, N});

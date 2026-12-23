@@ -7,6 +7,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 const FOLDER := "res://data/exemplar_maps"
 const MAPS := [
+	["kernel","Deep Kernel · Afterimage","Fall through seven biomes of a dead mine to the machine at the bottom. Best with Lighting on."],
 	["blackwater","Blackwater Nine · boats","Run a flooded canal city by boat: open the dock, ride the lock surge, light the harbour."],
 	["slagline","Slagline · tanks","Drive a dead motorway through a live foundry. Every gap is closed by a reaction you set off."],
 	["stack","Stack Nine · flyers","Climb two kilometres of tower, storm drain and hive in a hover craft."],

@@ -75,7 +75,7 @@ class Plane:
         k = s.a == ID[old]; h, w = s.a.shape; g = rng(seed).random((h//scale+2, w//scale+2)) < cover; s.a[k & np.kron(g, np.ones((scale, scale), bool))[:h, :w]] = ID[new]; return s
 class Map:
     def __init__(m, key, title, w, h):
-        m.key, m.title, m.w, m.h = key, title, w, h; m.P, m.D, m.B, m.F = (Plane(w, h) for _ in range(4)); m.actors, m.route, m.air, m.checks = [], [], [], []; m.view = [0, 0, 480, 270]; m.about = ''; m.fog, m.par = .3, .35
+        m.key, m.title, m.w, m.h = key, title, w, h; m.P, m.D, m.B, m.F = (Plane(w, h) for _ in range(4)); m.actors, m.route, m.air, m.checks = [], [], [], []; m.view = [0, 0, 480, 270]; m.about = ''; m.fog, m.par = .3, .35; m.lighting = dict(ambient=.6)
     def actor(m, model, x, y, **o): m.actors.append(dict(model=model, x=x, y=y, **o)); return len(m.actors)
     def step(m, label, x, y, w, h, brief='', action='mark', actor=0, target=0):
         r = dict(label=label[:40], region=[int(v) for v in (x, y, w, h)], actor=actor, action=action, target=target)
@@ -345,7 +345,7 @@ def write(m, folder):
     latch(m)
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True); raw = m.P.a.astype('<u2').tobytes(); planes = {k: rects(p.a) for k, p in (('scripted', m.D), ('effects', m.B), ('background', m.F))}
     for k, r in planes.items(): assert len(r) <= 32768, (m.key, k, len(r))
-    d = dict(format='cybersand-exemplar-map', version=1, id=m.key, title=m.title, about=m.about, extent=[m.w, m.h], looks=1, view=m.view, play=dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()), actors=m.actors, route=m.route, fog=m.fog, parallax=m.par, planes=planes, atmosphere=m.air)
+    d = dict(format='cybersand-exemplar-map', version=1, id=m.key, title=m.title, about=m.about, extent=[m.w, m.h], looks=1, view=m.view, play=dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()), actors=m.actors, route=m.route, fog=m.fog, parallax=m.par, planes=planes, atmosphere=m.air, lighting=m.lighting)
     (folder/f'{m.key}.json').write_text(json.dumps(d, separators=(',', ':'))+'\n', 'utf8', newline='\n'); (folder/f'{m.key}.play').write_bytes(zlib.compress(raw, 9))
     return {k: len(v) for k, v in planes.items()}, (folder/f'{m.key}.json').stat().st_size, (folder/f'{m.key}.play').stat().st_size
 def preview(m, path, box=None, k=1):
