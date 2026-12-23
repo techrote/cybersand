@@ -35,7 +35,8 @@ var clipboard: Dictionary = {}
 var material_id := 2
 # Authored look for the next placement; 0 is the material's own appearance.
 var finish_id := 0
-var _finish_select := OptionButton.new()
+# These controls are made in mount(). An editor that is never mounted must not leak their popups.
+var _finish_select: OptionButton
 var _tools := OptionButton.new()
 var tools: OptionButton = _tools
 var _status := Label.new()
@@ -44,14 +45,14 @@ var _creative_popup: PopupPanel
 var _secondary_select: OptionButton
 var _gallery_select: OptionButton
 var _recipe_select: OptionButton
-var _kit_select := OptionButton.new()
-var _kit_name := LineEdit.new()
+var _kit_select: OptionButton
+var _kit_name: LineEdit
 var _kit: Array[Dictionary] = []
 var _stamp_slots: Array[Dictionary] = [{},{},{},{}]
 var _stamp_slot: int = 0
 var _copy := Button.new()
 var _paste := Button.new()
-var _transparent_paste := CheckBox.new()
+var _transparent_paste: CheckBox
 var _undo_button := Button.new()
 var _redo_button := Button.new()
 var _cancel_button := Button.new()
@@ -82,6 +83,10 @@ var history_notice := ""
 func mount(workbench: Control) -> void:
 	bench = workbench
 	host = bench.host
+	_finish_select = OptionButton.new()
+	_kit_select = OptionButton.new()
+	_kit_name = LineEdit.new()
+	_transparent_paste = CheckBox.new()
 	host.world_view.mouse_exited.connect(_clear_pointer)
 	add_theme_constant_override("h_separation",5)
 	for text: String in TOOLS: _tools.add_item(text)
@@ -391,6 +396,7 @@ func select_finish(finish: int) -> bool:
 	return true
 
 func _refresh_finishes() -> void:
+	if _finish_select == null: return
 	var rows: Array = CyberMaterialFinish.for_base(material_id)
 	_finish_select.visible = not rows.is_empty()
 	_finish_select.clear()
@@ -851,7 +857,7 @@ func paste_at(point: Vector2i) -> bool:
 		clipboard.clear()
 		_say("The source World changed. Copy a new selection.")
 		return false
-	var skip_empty := _transparent_paste.button_pressed
+	var skip_empty: bool = _transparent_paste != null and _transparent_paste.button_pressed
 	return _begin_plan({"tool":"Paste","cursor":point,"clipboard":clipboard.duplicate(true),
 		"skip_empty":skip_empty},"Transparent paste" if skip_empty else "Paste")
 

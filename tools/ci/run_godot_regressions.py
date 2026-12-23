@@ -410,6 +410,10 @@ def platform_cases(cases: list[Case], platform: str) -> list[Case]:
             for case in cases]
 
 
+# A skip notice in prose. A receipt that counts skipped cells ("skipped": 12) is a result, not a skipped test.
+SKIP_NOTICE = re.compile(r'(?<!")\bskipped\b|"skipped"(?!\s*:\s*\d)|^\s*SKIP\b', re.IGNORECASE)
+
+
 def applicable_cases(cases: list[Case], platform: str) -> list[Case]:
     """Discovery lists every case on any host; only planning and execution apply the target platform."""
     if platform in ("windows", "win32"):
@@ -1371,7 +1375,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     diagnostic_error = case_diagnostic_error(case.name, output, returncode)
     skip_messages = [
         line for line in output.splitlines()
-        if re.search(r"\bskipped\b|^\s*SKIP\b", line, flags=re.IGNORECASE)
+        if SKIP_NOTICE.search(line)
     ]
     cleanup_failed = (profile_cleanup["status"] != "removed"
                       or (process_retirement is not None and (not process_retirement["retired"]

@@ -199,6 +199,13 @@ class EngineProfileIsolationTests(unittest.TestCase):
             self.assertTrue(all(Path(value).is_dir() for value in shared.values()))
 
 
+class SkipNoticeTests(unittest.TestCase):
+    def test_counted_cells_are_not_a_skipped_test(self):
+        self.assertIsNone(subject.SKIP_NOTICE.search('TILE { "written": 8180, "skipped": 12, "occupied": 2 }'))
+        for line in ("test skipped", "SKIPPED: no display", "  SKIP headless", '{"status": "skipped"}', '{"skipped": true}'):
+            self.assertIsNotNone(subject.SKIP_NOTICE.search(line), line)
+
+
 class SessionSelectionGraphicsTests(unittest.TestCase):
     def receipt(self, **overrides):
         result = {"assertions": 110, "failures": 0, "accepted_sessions": 6,
