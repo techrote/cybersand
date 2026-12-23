@@ -7,7 +7,18 @@ var _rows: Array[Dictionary] = []
 var _textures: Dictionary = {}
 var _revisions: Dictionary = {}
 
+# func(row) -> Texture2D of row.width x row.height, or null for the flat native colours. Asked once per revision.
+var appearance: Callable = CyberObjectAppearance.texture
+var _pieces := Control.new()        # drawn with the object shader; the selection frame stays outside it
+
 func _ready() -> void:
+	_pieces.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_pieces.show_behind_parent = true
+	_pieces.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_pieces.material = ShaderMaterial.new()
+	(_pieces.material as ShaderMaterial).shader = preload("res://shaders/object_art.gdshader")
+	_pieces.draw.connect(_draw_pieces)
+	add_child(_pieces)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	focus_mode = Control.FOCUS_NONE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -30,7 +41,9 @@ func publish(rows: Array) -> void:
 		var revision: Array = [row.get("generation",0),row.get("material_revision",-1),width,height]
 		if _revisions.get(id,[]) != revision:
 			var image := Image.create_from_data(width,height,false,Image.FORMAT_RGBA8,row.rgba)
-			if not _textures.has(id) or _textures[id].get_size() != Vector2(width,height):
+			var dressed: Variant = appearance.call(row) if appearance.is_valid() else null
+			if dressed is Texture2D and dressed.get_size() == Vector2(width,height): _textures[id] = dressed
+			elif not _textures.has(id) or _textures[id].get_size() != Vector2(width,height):
 				_textures[id] = ImageTexture.create_from_image(image)
 			else:
 				(_textures[id] as ImageTexture).update(image)
@@ -51,16 +64,37 @@ func clear_material() -> void:
 	selected_id = 0
 	queue_redraw()
 
-func _draw() -> void:
-	if host == null or not is_instance_valid(host): return
+func _mapping() -> Transform2D:
+	if host == null or not is_instance_valid(host): return Transform2D(0,Vector2.INF)
 	var content: Rect2 = host.view_content_rect()
-	if not content.has_area() or host.current_view_size.x <= 0 or host.current_view_size.y <= 0: return
+	if not content.has_area() or host.current_view_size.x <= 0 or host.current_view_size.y <= 0: return Transform2D(0,Vector2.INF)
 	var scale: Vector2 = content.size / Vector2(host.current_view_size)
-	var origin: Vector2 = content.position - host.presentation_camera_origin()*scale
-	var mapping := Transform2D(Vector2(scale.x,0),Vector2(0,scale.y),origin)
+	return Transform2D(Vector2(scale.x,0),Vector2(0,scale.y),content.position - host.presentation_camera_origin()*scale)
+
+func _draw_pieces() -> void:
+	var mapping := _mapping()
+	if not mapping.is_finite(): return
+	var paint: ShaderMaterial = _pieces.material
+	var inverse := mapping.affine_inverse()
+	paint.set_shader_parameter("world_origin",inverse*(-get_global_transform().origin))      # the shader sees canvas pixels
+	paint.set_shader_parameter("cells_per_pixel",Vector2(inverse.x.x,inverse.y.y))
+	var relief: Variant = host.get("material_relief")
+	var light: Dictionary = relief.arriving_light() if is_instance_valid(relief) and relief.visible else {}
+	paint.set_shader_parameter("lamps",not light.is_empty())
+	paint.set_shader_parameter("daylight",clampf(float(light.get("ambient",1.0)),0.0,1.0)*0.55+0.45 if not light.is_empty() else 1.0)
+	for key: String in ["lit","way","window_origin","window_size"]: if light.has(key): paint.set_shader_parameter(key,light[key])
+	for row: Dictionary in _rows:
+		_pieces.draw_set_transform_matrix(mapping * row.pose)
+		_pieces.draw_texture_rect(_textures[row.id],Rect2(Vector2.ZERO,row.size),false)
+	_pieces.draw_set_transform_matrix(Transform2D.IDENTITY)
+
+func _draw() -> void:
+	_pieces.queue_redraw()
+	var mapping := _mapping()
+	if not mapping.is_finite(): return
+	var scale := mapping.get_scale()
 	for row: Dictionary in _rows:
 		draw_set_transform_matrix(mapping * row.pose)
-		draw_texture_rect(_textures[row.id],Rect2(Vector2.ZERO,row.size),false)
 		if int(row.id) == selected_id:
 			draw_rect(Rect2(Vector2.ZERO,row.size),Color("f4d97c"),false,1.0/maxf(scale.x,0.001))
 	draw_set_transform_matrix(Transform2D.IDENTITY)

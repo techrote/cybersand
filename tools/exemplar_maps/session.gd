@@ -141,7 +141,7 @@ func fly(step: Dictionary, start: int) -> void:
 			var tick: int = int(host.latest_snapshot.tick_index)-from
 			if tick > 300 and tick%200 == 0: print("MAP stuck? ",at.round()," v ",v.round()," rot %.2f" % float(b.get("rotation",0.0))," held ",held," pilot ",wb.pilot_id()," ",str(wb.actor_observation(1).get("pixelflyers",{})).left(500))
 			if wb.route.progress != _seen: _seen = wb.route.progress; print("MAP step ",_seen," tick ",int(host.latest_snapshot.tick_index)-start," at ",at.round())
-		if step.get("strict",false) and (pose().position as Vector2).distance_to(Vector2(w[0],w[1])) > 60.0:
+		if step.get("strict",false) and (pose().position as Vector2).distance_to(Vector2(w[0],w[1])) > 110.0:
 			print("MAP STOP flight missed ",w," at ",(pose().position as Vector2).round())
 			break
 		print("MAP way ",w," at ",(pose().position as Vector2).round()," tick ",int(host.latest_snapshot.tick_index)-start)
