@@ -74,7 +74,7 @@ def draw():
     p.rect(0, 322, 860, 2, STEEL); pit = (366, 68, 28)
     for x in (842, 736, 630, 524): p.rect(x-44, 356, 88, 9, CAP); p.rect(x-36, 354, 72, 2, 'red-brick'); post(p, x-3, 330, 356, 6, 322); S['blast'].append(dict(at=[x, 344], clear=x))
     p.rect(pit[0], R2, pit[1], pit[2], 0).rect(pit[0], R2+pit[2], pit[1], 3, IRON); p.rect(pit[0]+2, 356, pit[1]-4, pit[2], LOAD).rect(pit[0]+2, 356, pit[1]-4, 4, CAP); post(p, pit[0]+pit[1]//2-4, 330, 356, 8, 322)
-    S['blast'].append(dict(at=[pit[0]+pit[1]//2, 344], ahead=pit[0]+pit[1]+150)); p.rect(214, 356, 80, 9, CAP); post(p, 250, 330, 356, 6, 322); S['blast'].append(dict(at=[253, 344], clear=253, slack=75))
+    S['blast'].append(dict(at=[pit[0]+pit[1]//2, 344], ahead=pit[0]+pit[1]+185)); p.rect(214, 356, 80, 9, CAP); post(p, 250, 330, 356, 6, 322); S['blast'].append(dict(at=[253, 344], clear=253, slack=75))
     way('wall', 'Long wall', 150, 900, R2)
     S['zones'].update(start=[40, 150, 90, 70], fuse=[c0-70, R2-70, 60, 70], out=[44, R2-80, 80, 80], lift=[600, L1-40, 46, 40], high=[872, R1-46, 44, 46]); S['spawn'] = dict(pilot=[92, R1], core=[404, 243])
     # ---- light and signs
@@ -87,11 +87,13 @@ def draw():
     jam = Plane(W, H); jam.a[:] = p.a; q, p = p, jam; p.rect(a-4, 108, b-a+8, 92, 0); plug(R1-2); p.rect(263, R1-2-26, 6, 26, STEEL)
     return q, jam
 JOBS = [dict(id='core', name='Core run', ride='pixeltank_scout_virtual', brief='Load the core, carry it over the sump and up to the high lift. The low lift is the safe way out. Keep the plug hanging.', goals=['core', 'plug', 'out']),
-        dict(id='road', name='Clear the road', ride='pixeltank_scout_virtual', brief='Open the direct road and clock out. Fastest wins; drop what you like.', goals=['direct', 'out'], medals=[75, 95, 130]),
-        dict(id='jam', name='Jammed road', ride='pixeltank_scout_virtual', brief='Last shift cut the plug high. Free the road and clock out.', goals=['direct', 'out'], medals=[80, 105, 140], jam=True)]
+        dict(id='road', name='Clear the road', ride='stuntbuggy', brief='Open the direct road and clock out. Fastest wins; drop what you like.', goals=['direct', 'out'], medals=[45, 60, 90]),
+        dict(id='jam', name='Jammed road', ride='trialsbike', brief='Last shift cut the plug high. Free the road and clock out.', goals=['direct', 'out'], medals=[50, 65, 95], jam=True)]
 RIDES = [('pixeltank_scout_virtual', 46, 'Scout: tap or hold D for a crawl, keep holding and it cruises, hold past the red and it launches. Shift keeps it in crawl. S stops it dead.'),
          ('gyrocrate', 42, 'Gyrocrate: hold Space to wind the flywheel. It shoves whatever it leans on and keeps shoving after you let go. Steer against it to grind it down, or Shift to spend it on a hop.'),
-         ('trialsbike', 70, 'Trials Rat: narrow wheels and a charged hop for broken ground.'), ('stuntbuggy', 60, 'Loose Cannon: fast, bouncy, brakes hard.'),
+         ('stuntbuggy', 62, 'Loose Cannon: goes anywhere, at any speed you can hold. W and S drive; the longer you hold, the harder it goes. A and D pitch it. The tyres climb walls. Shift stops it.'),
+         ('trialsbike', 58, 'Trials Rat: the best climber. Hold Space to load the hop, let go to spend it; the last bit of charge throws it over backwards. A and D pitch it.'),
+         ('pixeltank_centipede_virtual', 40, 'Centipede: two hulls on a hinge. Bends over broken ground, and the back half keeps coming when the front stops.'),
          ('acrobat', 70, 'Afterimage: runs, double jumps and climbs out of anything.'), ('arcadelander', 70, 'Vector Rush: fly the gap, then still ride the cage or drop the shaft.'), ('jetbarrel', 60, 'Barrel Rocket: a heavy jet. The bypass is easy; the landing is not.'),
          ('winchbug', 25, 'Winchbug: aim and Space to hook, Z to reel in. Hauls itself over a jam.'), ('magpie', 30, 'Magpie: hold Shift to clamp, Space to lunge. Walks up a rubble face.'),
          ('bellows', 40, 'Bellows: Shift to inhale, Space to shove off along the mouse.'), ('springjack', 34, 'Springjack: hold Shift to load the pogo, Space to spend it.'), ('skatesail', 60, 'Skatesail: quick on the flat, no climber.')]

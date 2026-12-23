@@ -46,7 +46,7 @@ func _ground_vehicle(rig, action: Dictionary, dt: float, effort: float,
 	var law: Dictionary = {}
 	if not tune.is_empty():
 		if _hot == null: _hot = rig.PowerTune.Throttle.new(rig._profile.tune.throttle)
-		law = _hot.step(effective, velocity.dot(rig._transforms[0].x), float(rig._profile.speed), false, dt)
+		law = _hot.step(effective, velocity.x, float(rig._profile.speed), false, dt)
 		effective = law.drive
 		brake = brake or law.brake > 0.5
 		_heat = law.heat
@@ -77,6 +77,7 @@ func _ground_vehicle(rig, action: Dictionary, dt: float, effort: float,
 			var impulse: Vector2 = tangent * change * rig._total_mass
 			rig._apply_rig_impulse(impulse)
 			rig._react_support(-impulse)
+	if not tune.is_empty() and not brake and absf(effective) > 0.05: _bite_face(rig, tune, signf(effective), effective, dt)
 	if not tune.is_empty() and grounded and _heat > 1.0 and not brake and velocity.length() > 20.0:
 		# The shove always lifts the nose, by the same amount. Lean is the answer.
 		rig._apply_angular_impulse(0, -signf(effective) * float(tune.lift) * (_heat - 1.0) * rig._assembly_inertia * dt)
@@ -126,6 +127,29 @@ func _ground_vehicle(rig, action: Dictionary, dt: float, effort: float,
 		for joint: Dictionary in rig._joints:
 			if str(joint.get("role", "")) == "suspension":
 				rig._player_joint_targets[str(joint.id)] = -_preload * 1.2
+
+
+# A driven tyre pressed into a face drives up it, as a trials tyre does. Crawling
+# noses over a kerb; the shove kicks the whole machine up a wall and off the top.
+# The face gets the opposite push, so loose rubble can be shoved from under you.
+func _bite_face(rig, tune: Dictionary, way: float, effective: float, dt: float) -> void:
+	var half: float = float(rig._sizes[0].x) * 0.5 + 5.0
+	for low: float in [5.0, 1.0]:
+		var from: Vector2 = rig._transforms[0] * Vector2(way * half * 0.5, low)
+		var hit: Dictionary = rig._ray(from, from + Vector2(way * half, 0.0))
+		if hit.is_empty() or absf(Vector2(hit.normal).x) < 0.7: continue
+		var climb: float = float(tune.face) * absf(effective)
+		var rise: float = clampf(climb + rig._velocities[0].y, 0.0, 780.0 * dt)
+		var impulse: Vector2 = Vector2(0.0, -rise) * float(rig._total_mass)
+		rig._apply_rig_impulse(impulse)
+		# The nose follows the tyre up, so a climb opens out instead of stubbing.
+		if wrapf(rig._transforms[0].get_rotation(), -PI, PI) * way > -0.9:
+			rig._angular_target(-way * 3.6, dt, 70.0)
+		if hit.get("collider") is RigidBody2D:
+			var pose: Transform2D = PhysicsServer2D.body_get_state(hit.rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
+			PhysicsServer2D.body_apply_impulse(hit.rid, -impulse, Vector2(hit.position) - pose.origin)
+		_mode = "climb"
+		return
 
 
 # The cube only ever spins; what it is pressed against decides where that takes it. Gripping, it can

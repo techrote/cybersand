@@ -40,7 +40,7 @@ var _stock := false
 var _power_box: CheckButton
 var aboard := 0
 var restart_usec := 0
-var _fired := 0
+var _fired: Array[int] = []
 var _over := 0
 var _baseline: Dictionary = {}
 var _tries := 0
@@ -189,7 +189,7 @@ func _adopt(request: Dictionary) -> void:
 	aboard = 0
 	_lifting = 0
 	lift = ""
-	_fired = 0
+	_fired.clear()
 	_over = 0
 	_tries = 0
 	_autoplay = bool(request.get("play",false))
@@ -280,9 +280,12 @@ func completed_step() -> void:
 		fuse_tick = tick
 		_note("fuse",{"at":at})
 		_say("Fuse lit. Keep moving.")
-	if fuse_tick >= 0 and _fired < site.blast.size() and tick >= _blast_turn(_fired):
-		_blast.call_deferred(_fired)
-		_fired += 1
+	if fuse_tick >= 0:
+		for index: int in site.blast.size():
+			if index in _fired or tick < _blast_turn(index): continue
+			_fired.append(index)
+			_blast.call_deferred(index)
+			break # One cut a turn.
 	var state: Dictionary = wb.body_state(PILOT)
 	_over = _over+1 if absf(wrapf(float(state.get("rotation",0.0)),-PI,PI)) > 2.2 and Vector2(state.get("linear_velocity",Vector2.ZERO)).length() < 4.0 else 0
 	if _over == 90 and str(ride).begins_with("pixeltank"): _say("On your roof. Backspace restarts the shift.",9000)
@@ -311,7 +314,7 @@ func _blast(index: int) -> void:
 	var at: Array = site.blast[index].at
 	var result: Dictionary = _controller().cut(Vector2i(int(at[0]),int(at[1])))
 	_note("blast",{"charge":index+1,"accepted":result.get("accepted",false),"cells":result.get("removed_cells",0),"bodies":result.get("new_body_ids",[]),"usec":result.get("cut_usec",0)})
-	_say("Charge %d of %d" % [index+1,site.blast.size()],900)
+	_say("Charge %d of %d" % [_fired.size(),site.blast.size()],900)
 
 
 ## One torch cut where the player points. The site has two rules and no hidden

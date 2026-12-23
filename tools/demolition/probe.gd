@@ -260,6 +260,30 @@ func play(steps: Array) -> bool:
 				if absf(off) < 26.0 and i%4 > 2: hold([])
 				if not await turns(1) or host.paused: break
 			hold([])
+		# Drive like a person: throttle to a speed, lean to stay level, hop on cue. Keys only.
+		if s.has("ride"):
+			var hops: Array = s.get("hops",[]).duplicate()
+			if job.has("shift") and ui.demolition.phase == ui.demolition.Phase.READY:
+				hold([str(s.go)])
+				if not await until(func() -> bool: return not host.paused,"first key"): return false
+			var calm := 0
+			for i: int in int(s.get("ticks",900)):
+				var state: Dictionary = ui.body_state(ui.pilot_id())
+				var way: float = float(s.get("way",1.0))
+				if (state.position.x-float(s.ride))*way >= 0.0: break
+				var tilt := wrapf(state.rotation,-PI,PI); var spin: float = state.angular_velocity
+				var now: Array = [str(s.go)] if state.linear_velocity.x*way < float(s.speed) else []
+				if bool(s.get("lean",true)):
+					if tilt+spin*0.12 > 0.28: now.append("A")
+					elif tilt+spin*0.12 < -0.34: now.append("D")
+				if not hops.is_empty() and state.position.x*way >= float(hops[0])*way-float(s.get("early",0.0)): now.append("Space")
+				if not hops.is_empty() and state.position.x*way >= float(hops[0])*way: hops.pop_front(); now.erase("Space")
+				calm = calm+1 if absf(tilt) > 1.2 and state.linear_velocity.length() < 14.0 else 0
+				if calm%60 > 24: now = ["C"]
+				hold(now)
+				if not await turns(1) or host.paused: break
+			hold([])
+			s["ticks"] = 1
 		if s.has("to"):
 			# Hold the keys until the pilot passes a column, or give up after this many turns.
 			var start: float = ui.body_state(ui.pilot_id()).position.x

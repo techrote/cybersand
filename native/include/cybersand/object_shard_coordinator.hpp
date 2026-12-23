@@ -1106,6 +1106,7 @@ private:
     void author_scenario(std::uint32_t scenario);
     [[nodiscard]] Result finish(Result result) noexcept;
     [[nodiscard]] bool resident(std::int64_t x, std::int64_t y) const noexcept;
+    [[nodiscard]] bool capture_blocked(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] bool immutable_occupied(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] bool protected_world_edit(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] bool owned_material_at(std::int64_t x, std::int64_t y) const noexcept;

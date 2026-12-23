@@ -362,6 +362,16 @@ bool Coordinator::resident(std::int64_t x, std::int64_t y) const noexcept {
     const auto b = config_.world_bounds;
     return x >= b.x && y >= b.y && x < b.x + b.width && y < b.y + b.height;
 }
+// An actor standing on a member covers its top cells with a conservative mask:
+// a wheel is a full square. That is contact, not occupancy of the material, and
+// the composer already lets a live body and an actor share such a cell. Only
+// another owner's material may keep a cut member from coming loose.
+bool Coordinator::capture_blocked(std::int64_t x, std::int64_t y) const noexcept {
+    const auto id=world_->transient_obstacle_at(x,y);
+    if (id==0) return false;
+    if (!attached_ || id>=kFirstMutableBodyId) return true;
+    return microfragment_active() && id<=kMicrofragmentBodyId && id>kMicrofragmentBodyId-kMicrofragmentSlots;
+}
 bool Coordinator::immutable_occupied(std::int64_t x, std::int64_t y) const noexcept {
     const auto cells=effective_immutable_occupancy();
     const auto found=std::lower_bound(cells.begin(),cells.end(),
@@ -994,7 +1004,7 @@ Outcome Coordinator::capture_component(std::uint32_t root) {
     // carrier allocations; other complete candidates remain selectable.
     for (const auto at:component_) {
         const auto x=b.x+at%w,y=b.y+at/w;const auto p=inspect_world(x,y);
-        if (!material_mechanical::structural_capture_eligible(p) || world_->transient_obstacle_at(x,y))
+        if (!material_mechanical::structural_capture_eligible(p) || capture_blocked(x,y))
             return Outcome::Unsupported;
     }
     Handle handle;
@@ -1005,7 +1015,7 @@ Outcome Coordinator::capture_component(std::uint32_t root) {
     for (const auto at : component_) {
         const auto x = b.x + at % w, y = b.y + at / w;
         const auto p = inspect_world(x,y);
-        if (!material_mechanical::structural_capture_eligible(p) || world_->transient_obstacle_at(x,y)) {
+        if (!material_mechanical::structural_capture_eligible(p) || capture_blocked(x,y)) {
             (void)registry_.cancel_precommit(handle); return Outcome::Unsupported;
         }
         const auto local = static_cast<std::uint32_t>((y-bounds.y)*bounds.width + x-bounds.x);
@@ -2001,7 +2011,7 @@ bool Coordinator::validate_prepared() const noexcept {
     }
     if (!shard || pending_conflict(shard->bounds())) return false;
     for (const auto& c : pending_->cells)
-        if (inspect_world(c.x,c.y)!=c.payload || world_->transient_obstacle_at(c.x,c.y) ||
+        if (inspect_world(c.x,c.y)!=c.payload || capture_blocked(c.x,c.y) ||
             world_->object_shard_mutations_->witness(c.x,c.y)!=c.witness) return false;
     return true;
 }
