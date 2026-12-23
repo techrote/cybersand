@@ -9941,7 +9941,10 @@ func update_status() -> void:
 func setup_glow_pipeline() -> void:
 	# The root canvas uses HDR so emissive palette values can exceed 1.0. Glow
 	# itself is produced in a half-resolution viewport and composited once.
-	get_viewport().use_hdr_2d = true
+	# Compatibility ignores HDR 2D. A Vulkan renderer honours it, and would then convert only the
+	# palette's source_color textures to linear light, so half the picture turned dark. Both stay in one space.
+	var hdr: bool = RenderingServer.get_rendering_device() == null
+	get_viewport().use_hdr_2d = hdr
 	var emission_target: Dictionary = {}
 	if _emission_presentation_reuse_requested:
 		emission_target = _emission_presentation_reuse.create_target(
@@ -9951,7 +9954,7 @@ func setup_glow_pipeline() -> void:
 		glow_viewport.name = "MaterialGlowViewport"
 		glow_viewport.disable_3d = true
 		glow_viewport.transparent_bg = true
-		glow_viewport.use_hdr_2d = true
+		glow_viewport.use_hdr_2d = hdr
 		glow_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		add_child(glow_viewport)
 
@@ -10032,7 +10035,7 @@ func setup_vapour_trail_pipeline() -> void:
 		viewport.name = "MaterialVapourTrail%d" % index
 		viewport.disable_3d = true
 		viewport.transparent_bg = false
-		viewport.use_hdr_2d = true
+		viewport.use_hdr_2d = RenderingServer.get_rendering_device() == null
 		viewport.render_target_clear_mode = SubViewport.CLEAR_MODE_ALWAYS
 		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		viewport.size = current_view_size + Vector2i.ONE

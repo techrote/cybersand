@@ -35,7 +35,7 @@ func sweep(job: Dictionary, seconds: float) -> Dictionary:
 		frame.append((now-last)/1000.0); last = now
 		gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(view))
 		cpu.append(RenderingServer.viewport_get_measured_render_time_cpu(view))
-		step.append(float(host.latest_snapshot.get("native_step_usec") if "native_step_usec" in host.latest_snapshot else 0)/1000.0)
+		step.append(float(host.latest_snapshot.render_worker_step_time_ms))
 		var u := 0.5-0.5*cos(TAU*fmod((now-from)/8e6,1.0))
 		wb._set_view(Vector2(lerpf(pan[0],pan[2],u),pan[1]),Vector2i(int(pan[3]),int(pan[4])))
 	return {"frame":stats(frame),"gpu":stats(gpu),"cpu":stats(cpu),"native_step":stats(step)}
@@ -60,7 +60,11 @@ func run() -> void:
 	wb.set_camera(0)
 	var opened := Time.get_ticks_usec()
 	var info := {"method":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"device":RenderingServer.get_video_adapter_name(),"api":RenderingServer.get_video_adapter_api_version(),"vsync":DisplayServer.window_get_vsync_mode(),"open_ms":(opened-boot)/1000}
-	if job.has("relief") and host.has_method("set_material_relief"): info["relief"] = host.set_material_relief({"relief":float(job.relief),"light":float(job.get("light",0)),"shadow":float(job.get("shadow",0))})
+	if job.has("relief") and host.has_method("set_material_relief"): info["refused"] = host.set_material_relief({"relief":float(job.relief),"light":float(job.get("light",0)),"shadow":float(job.get("shadow",0)),"ambient":float(job.get("ambient",1)),"mirror":float(job.get("mirror",0)),"foliage":float(job.get("foliage",0)),"torch":float(job.get("torch",0))})
+	if job.has("ticks"):                     # let a reaction get going before the pictures
+		await pause(false)
+		while int(host.latest_snapshot.tick_index) < int(job.ticks): await process_frame
+		await pause(true)
 	for s: Array in job.get("shots",[]):
 		wb._set_view(Vector2(s[0],s[1]),Vector2i(int(s[2]),int(s[3])))
 		for i: int in 20: await process_frame

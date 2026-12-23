@@ -192,6 +192,7 @@ var reciprocal_panel: Control
 # Created only by the explicit Strata action or a layered document load. The
 # ordinary startup keeps its existing World, presentation and publication path.
 var strata: Node
+var lighting: PopupPanel
 # A launcher receipt is emitted only after the existing worker acknowledges the
 # first ordinary canvas. Argument recognition alone is not successful startup.
 var _launch_admission_emitted := false
@@ -369,6 +370,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_button(row,"Structures / Mechanics…",func() -> void: host.open_workbench_mechanics())
 	_button(row,"Destruction Workshop (Experimental)…",func() -> void: workspace_layout.request_launcher_exit("destruction_workshop"))
 	_button(row,"Strata Theatre…",open_strata)
+	_button(row,"Lighting…",func() -> void: lighting.open()).tooltip_text = "Relief, lamp light, shadows and night. Vulkan renderers only."
 	_button(row,"Water Lab…",func() -> void:
 		if pixelboats._pilot_view: pixelboats.open_water_lab()
 		else: water_lab.open())
@@ -616,6 +618,9 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		paint_editor._creative_popup.popup_centered(Vector2i(360,470))
 		return true)
 	actions.register_action("aviary.open","Brass Heron Aviary","Replace the paused map with an editable four-layer Acrobat crossing.",Aviary.open.bind(self))
+	lighting = preload("res://scripts/workbench_lighting_panel.gd").new()
+	lighting.mount(self)
+	actions.register_action("view.lighting","Lighting · relief, lamp light, night","Opt-in Vulkan lighting. Needs the Mobile or Forward+ renderer.",lighting.open)
 	for map: Array in ExemplarMaps.MAPS: actions.register_action("map."+str(map[0]),"Map · "+str(map[1]),str(map[2]),ExemplarMaps.open.bind(self,str(map[0])))
 
 	actions.register_action("studio.isolate","Compare Play only","Toggle scenery at the current camera. Comparison blocks painting.",compare_play)

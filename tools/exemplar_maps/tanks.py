@@ -43,7 +43,7 @@ def draw():
     B.rect(14, 316, RX-14, 136, KILN); [room(B, D, x, 330, w, 122, k, x) for x, w, k in ((30, 190, 'store'), (240, 200, 'control'), (470, 230, 'lab'), (730, 190, 'doors'), (950, 220, 'store'), (1200, 270, 'garden'))]
     B.rect(14, 466, RX-14, 116, KILN); [B.rect(x, 474, 60, 106, SOOT) for x in range(40, RX-60, 96)]; [fan(D, x, 512, 24) for x in (360, 660, 1010, 1440)]; pipe(D, [(320, 484), (1180, 484)], t=9); pipe(D, [(560, 484), (560, 540), (700, 540), (700, 580)], t=8); pipe(D, [(1200, 470), (1200, 500), (RX, 500)], 'steel-pipe', 10, 'aluminium-panel')
     for x in (560, 830, 1150): D.rect(x, 520, 54, 60, 'firebrick').rect(x+5, 528, 44, 44, 'broad-oak').ell(x+27, 556, 18, 14, 'shelf-fungus').ell(x+27, 560, 11, 8, 'wax-block').rect(x-4, 514, 62, 6, 'wrought-iron').rect(x+18, 470, 18, 44, 'wrought-iron')
-    for x in range(330, RX-30, 92): lampstrip(D, x, 467, 30, 'wax-block')
+    for x in range(330, RX-30, 92): lampstrip(D, x, 467, 30, AM)
     # a shallow run of lava across the road: enough water turns it to stone right through
     P.rect(1234, L2, 110, 30, SOOT).rect(1240, L2+1, 98, 4, 'lava').rect(1240, L2, 98, 1, 0).rect(1240, L2+5, 98, 25, 'firebrick'); gauge(P, 1420, 467, L2-34); P.rect(1234, 474, 5, 34, MATTE).rect(1339, 474, 5, 34, MATTE).rect(1239, 490, 100, 16, 'water').rect(1234, 506, 50, 3, MATTE).rect(1294, 506, 50, 3, MATTE)
     P.rect(1284, 474, 10, 1, 'shutter-cell').rect(1284, 475, 10, 34, 'shutter-slat'); wire(P, (1420, 466), (1420, 460), (1289, 460), (1289, 473)); sign(D, 1374, 520, 'QUENCH', CY, 2); m.fx('steam', 'D', 1234, 480, 110, 100, (1., .8, .6, .5), 14, 16., .4, (0., -1.))

@@ -26,7 +26,7 @@ def draw():
     y = LV[0]; P.rect(260, y-4, 330, 44, BOARD).rect(268, y-4, 314, 34, 'water'); room(B, D, X0, y-150, 200, 150, 'doors', 1, wall=KILN, panel=SOOT); sign(D, 60, y-120, 'STACK 9', CY, 4); D.rect(70, y-3, 90, 3, HAZ); pipe(D, [(280, y-150), (280, y-60), (560, y-60), (560, y-150)], t=10); fan(D, 420, y-104, 28); [crate(D, 190+k*24, y, 22, 16+k*2) for k in range(3)]; vat(D, 640, y, 60, 110, 2); [lampstrip(D, x, y-149, 40) for x in range(120, 1100, 130)]
     x, t = duct(740, y); P.rect(984, y-150, 30, 76, SOOT).rect(980, y-74, 38, 8, BAND).rect(996, y-66, 6, 1, 'shutter-cell').rect(996, y-65, 6, 65, 'shutter-slat').rect(998, y-153, 1, 87, SYN); wire(P, (x, t), (x, y-153), (998, y-153)); lamp(P, 940, y-140, LG, top=True); wire(P, (944, y-142), (944, y-153)); vines(D, 1020, 1120, y-150, 7, long=60)
     # ================= 1 DRAIN: silk veils, left
-    y = LV[1]; [web(D, q, y-150, q+rng(q).integers(-50, 50), y, q, n=2, t=5) for q in range(220, 1100, 130)]; [eggs(D, q, y, 3, q, 22) for q in (240, 520, 900)]; [lampstrip(D, x, y-149, 40, 'wax-block') for x in range(200, 1100, 180)]
+    y = LV[1]; [web(D, q, y-150, q+rng(q).integers(-50, 50), y, q, n=2, t=5) for q in range(220, 1100, 130)]; [eggs(D, q, y, 3, q, 22) for q in (240, 520, 900)]; [lampstrip(D, x, y-149, 40, AM) for x in range(200, 1100, 180)]
     x, t = duct(960, y)
     for k in range(4): P.rect(780-k*40, y-150, 2, 150, 'silk')
     wire(P, (x, t), (x, y-153), (790, y-153), (790, y-141)); P.rect(790, y-140, 1, 1, 'glow-plug').rect(782, y-139, 8, 1, 'quick-match'); [P.rect(742-k*40, y-139, 38, 1, 'quick-match') for k in range(3)]; [P.rect(q, y-1, 1, 1, 'ember-bloom') for q in range(640, 800, 30)]

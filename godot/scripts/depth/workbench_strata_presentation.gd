@@ -378,6 +378,19 @@ func layer_to_screen(point: Vector2, id: String) -> Vector2:
 	if id not in IDS or not point.is_finite() or not _content.has_area(): return Vector2(-1, -1)
 	return _content.position + _logical_for_layer(point, id) / _view_size * _content.size
 
+# For the opt-in relief pass: the material texture of each visible near plane, and how far its
+# cells sit from the Play grid at the present camera. Textures only; no copy and no ownership.
+func relief_planes() -> Dictionary:
+	var result := {}
+	if not _enabled or play_preview or _view_size.x <= 0.0: return result
+	for id: String in ["scripted","effects"]:
+		if not effective_visible(id) or not _surfaces.has(id): continue
+		var painted: ShaderMaterial = _surfaces[id]._material
+		result[id] = {"cells":_surfaces[id].cell_texture,"shift":-Vector2i((_origin+_logical_for_layer(Vector2.ZERO,id)).round()),
+			"looks":painted.get_shader_parameter("finish_texture") if bool(painted.get_shader_parameter("finish_enabled")) else null}
+	return result
+
+
 func isolate_play(value: bool) -> void:
 	play_preview = value
 	_apply_visibility()

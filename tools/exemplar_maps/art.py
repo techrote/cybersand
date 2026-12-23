@@ -226,13 +226,13 @@ def servers(d, x, y, n, h=44):
 def door(d, x, y, w=22, h=32, m='steel-plate', haz=False):
     d.rect(x-4, y-h-4, w+8, h+4, 'wrought-iron').rect(x, y-h, w, h, m).rect(x+w//2, y-h, 1, h, 'wrought-iron').rect(x+w//2-6, y-h+8, 4, 6, 'dark-glass').rect(x+w//2+3, y-h+8, 4, 6, 'dark-glass')
     if haz: d.rect(x, y-12, w, 7, HAZ)
-    return lampstrip(d, x-2, y-h-12, w+4, 'wax-block')
+    return lampstrip(d, x-2, y-h-12, w+4, AM)
 def room(b, d, x, y, w, h, kind, seed, wall=MATTE, panel='signal-lamp'):
     """back wall of a room whose floor is row y+h. b takes the wall, d the furniture"""
     r = rng(seed); b.rect(x, y, w, h, wall)
     for i in range(x+4, x+w-8, 34): b.rect(i, y+6, 30, h-18, panel)
     b.rect(x, y+h-10, w, 10, SOOT).rect(x, y, w, 5, SOOT)
-    for i in range(x+24, x+w-30, 90): lampstrip(d, i, y+4, 30, ('led-white', 'wax-block')[seed % 2])
+    for i in range(x+24, x+w-30, 90): lampstrip(d, i, y+4, 30, ('led-white', AM)[seed % 2])
     f = y+h; q = x+14
     if kind == 'lab':
         while q < x+w-50:

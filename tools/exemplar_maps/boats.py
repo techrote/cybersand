@@ -36,7 +36,7 @@ def draw():
     sign(D, 790, 432, 'LOCK', CY, 2) if False else None; [D.rect(876+k*3, 560+round(k*1.42)-34, 1, 34, 'painted-steel@paint-oxide') for k in range(0, 72, 5)]
     gauge(P, 780, 398, 494); wire(P, (780, 398), (846, 398), (846, 458)); lamp(P, 850, 430, LR); wire(P, (846, 438), (854, 438))
     # chute cheeks, gantry and the hall over it
-    B.rect(876, 200, 220, 330, SOOT); [B.rect(884+k*54, 214, 46, 300, MATTE) for k in range(4)]; [fan(D, 912+k*76, 290, 30) for k in range(3)]; pipe(D, [(876, 350), (1096, 350)], 'steel-pipe', 12, 'aluminium-panel'); pipe(D, [(990, 350), (990, 470), (1096, 470)], t=9); slab(D, 876, 380, 220, 10); rail(D, 876, 380, 220); sign(D, 930, 232, 'SLUICE 9', AM, 3); [lampstrip(D, 890+k*70, 394, 34, 'wax-block') for k in range(3)]
+    B.rect(876, 200, 220, 330, SOOT); [B.rect(884+k*54, 214, 46, 300, MATTE) for k in range(4)]; [fan(D, 912+k*76, 290, 30) for k in range(3)]; pipe(D, [(876, 350), (1096, 350)], 'steel-pipe', 12, 'aluminium-panel'); pipe(D, [(990, 350), (990, 470), (1096, 470)], t=9); slab(D, 876, 380, 220, 10); rail(D, 876, 380, 220); sign(D, 930, 232, 'SLUICE 9', AM, 3); [lampstrip(D, 890+k*70, 394, 34, AM) for k in range(3)]
     # ---- 4 DROWNED QUARTER: ruins stand in the lower canal, tops well under the keel
     for x, w, h, s in ((1210, 46, 120, 1), (1282, 30, 90, 2), (1360, 60, 150, 3), (1466, 34, 100, 4), (1530, 54, 130, 5), (1622, 36, 96, 6)):
         t = max(800-h, round(668+w*.9)); P.rect(x, t, w, int(bed[x:x+w].max())-t, KILN if s % 2 else SOOT); P.poly([(x-4, t), (x+w/2, t-w*.9), (x+w+4, t)], SOOT if s % 2 else MATTE); P.rect(x-5, t, w+10, 5, PALE)
@@ -56,7 +56,7 @@ def draw():
     P.rect(1690, 392, 30, 120, SOOT).rect(1684, 392, 42, 8, PALE).rect(1684, 504, 42, 8, BAND).rect(1700, 512, 5, 160, 'shatter-panel').rect(1694, 660, 22, 30, BOARD); D.rect(1692, 512, 4, 150, 'steel-plate').rect(1709, 512, 4, 150, 'steel-plate')
     gauge(P, 1640, 446, 581); wire(P, (1640, 446), (1702, 446), (1702, 500)); P.rect(1699, 500, 1, 31, SYN); wire(P, (1702, 500), (1699, 500)); P.rect(1699, 530, 1, 1, 'glow-plug')
     slab(P, 1726, 440, 300, 14); rail(D, 1726, 440, 300); room(B, D, 1726, 338, 298, 102, 'store', 20); slab(D, 1720, 328, 304, 10); room(B, D, 1726, 240, 200, 88, 'control', 21); slab(D, 1720, 230, 212, 10); rail(D, 1720, 328, 304); rail(D, 1720, 230, 212); spine(B, 1930, 140, 40, 188); column(P, 2004, 454, 206, 14); slab(P, 1940, 588, 84, 12); rail(D, 1940, 588, 84); ladder(D, 1950, 454, 134); [crate(D, 1960+k*22, 588, 20, 16) for k in range(2)]
-    [cable(D, x, 454, x+60, 454, 18) for x in range(1740, 1960, 60)]; [lampstrip(D, x, 456, 30, 'wax-block') for x in range(1744, 1980, 62)]
+    [cable(D, x, 454, x+60, 454, 18) for x in range(1740, 1960, 60)]; [lampstrip(D, x, 456, 30, AM) for x in range(1744, 1980, 62)]
     P.rect(1734, 516, 226, 3, MATTE); y = neon(P, 1740, 494, 'SAFE HARBOUR', LG, 3); gauge(P, 1972, 446, 581); wire(P, (1972, 446), (1734, 446), (1734, y), (1739, y)); wire(P, (1734, 480), (1920, 480))
     for x in (1790, 1850, 1910): P.rect(x-7, 470, 15, 3, MATTE).rect(x-7, 462, 2, 8, MATTE).rect(x+6, 462, 2, 8, MATTE).rect(x-4, 465, 9, 5, 'gunpowder').rect(x, 479, 1, 1, SYN).rect(x, 473, 1, 6, SYN).rect(x, 470, 1, 3, 'glow-plug')
     # ---- actors, course, air

@@ -90,4 +90,5 @@ static func _present(wb: Control, row: Dictionary, serial: int) -> void:
 	if not is_instance_valid(wb) or not wb.is_inside_tree() or wb.host._microscenario_request_serial != serial: return
 	wb._name.text = str(row.id)
 	wb._set_view(Vector2(row.view[0],row.view[1]),Vector2i(int(row.view[2]),int(row.view[3])))
+	if row.has("lighting"): wb.lighting.suggest(row.lighting)
 	wb.message = str(row.title)+" · "+str(row.about)

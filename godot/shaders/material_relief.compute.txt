@@ -7,17 +7,22 @@ layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
 layout(set = 0, binding = 0) uniform sampler2D cells;       // material, condition
 layout(set = 0, binding = 1) uniform sampler2D looks;       // authored look
 layout(set = 0, binding = 2) uniform sampler2D look_lut;
-layout(set = 0, binding = 3) uniform sampler2D kinds;       // rgb light colour, a: 1 occludes
-layout(set = 0, binding = 4, rgba16f) uniform image2D cue;  // xy slope, z polish, w has a surface
-layout(set = 0, binding = 5, rgba16f) uniform image2D lit;  // rgb light arriving at the cell
-layout(set = 0, binding = 6, rgba16f) uniform image2D way;  // xyz direction it mostly comes from
+layout(set = 0, binding = 3) uniform sampler2D shading;     // five texels a material, see material_shading.gd
+layout(set = 0, binding = 4, rgba16f) uniform image2D cue;  // xy slope, z: thinness, depth or density, w kind (0.97: use the drawn picture for relief)
+layout(set = 0, binding = 5, rgba16f) uniform image2D lit;  // rgb light arriving, a: 0 lit by others .. 1 shines by itself (0.76..1 carries its flicker), 0.5 vista
+layout(set = 0, binding = 6, rgba16f) uniform image2D way;  // xyz direction it mostly comes from, a material / 255
 layout(set = 0, binding = 7, rgba16f) uniform image2D tile_colour; // world-anchored, one per 16 x 16 cells
 layout(set = 0, binding = 8, rgba16f) uniform image2D tile_place;  // xy centre inside the tile, z strength
+layout(set = 0, binding = 9) uniform sampler2D dress_cells;  // the dressing plane, exactly on the Play grid
+layout(set = 0, binding = 10) uniform sampler2D dress_looks;
+layout(set = 0, binding = 11) uniform sampler2D wall_cells;  // the back walls, shifted by their parallax
+layout(set = 0, binding = 12) uniform sampler2D wall_looks;
 layout(push_constant, std430) uniform Push {
-	ivec2 origin; ivec2 size; ivec2 world; int stage; int has_looks;
-	vec2 torch; float torch_on; float shadow; float settle; float pad0; float pad1; float pad2;
+	ivec2 origin; ivec2 size; ivec2 world; int stage; int layers;      // layers: 1 Play looks, 2 dressing, 4 its looks, 8 walls, 16 their looks
+	vec2 torch; float torch_on; float shadow; ivec2 wall_shift; float settle; float clock;
 } push;
-const int TILE = 16, REACH = 5;
+const int TILE = 16, REACH = 6;
+const ivec2 STEP[4] = ivec2[](ivec2(1, 0), ivec2(0, 1), ivec2(-1, 0), ivec2(0, -1));
 // BEGIN SURFACE
 float cheap_hash(vec2 value) {
 	// Arithmetic-only render hash: cheaper than the previous transcendental
@@ -118,90 +123,143 @@ float look_surface(int pattern, vec2 p, float size, float rough) {
 }
 
 // END SURFACE
-int material_at(ivec2 p) { return int(texelFetch(cells, clamp(p, ivec2(0), push.world - 1), 0).r * 255.0 + 0.5); }
-int row_at(ivec2 p, int material) {
-	if (push.has_looks != 0) { int look = int(texelFetch(looks, clamp(p, ivec2(0), push.world - 1), 0).r * 255.0 + 0.5); if (look != 0) return look; }
-	return material >= 198 ? material : 0;
+int byte_of(float v) { return int(v * 255.0 + 0.5); }
+bool on(int bit) { return (push.layers & bit) != 0; }
+vec4 trait(int material, int texel) { return texelFetch(shading, ivec2(material, texel), 0); }
+float kind_of(int material) { return trait(material, 0).a; }
+bool is_solid(float k) { return k > 0.9; }
+bool is_leaf(float k) { return k > 0.92 && k < 0.98; }
+// The front-most drawn cell: x material, y plane (0 Play, 1 dressing, 2 wall, 3 nothing), z look row, w condition
+ivec4 front(ivec2 p) {
+	p = clamp(p, ivec2(0), push.world - 1);
+	vec2 c = texelFetch(cells, p, 0).rg; int m = byte_of(c.r), look = 0;
+	if (m != 0) { if (on(1)) look = byte_of(texelFetch(looks, p, 0).r); return ivec4(m, 0, look != 0 ? look : m >= 198 ? m : 0, byte_of(c.g)); }
+	if (on(2)) {
+		c = texelFetch(dress_cells, p, 0).rg; m = byte_of(c.r);
+		if (m != 0) { if (on(4)) look = byte_of(texelFetch(dress_looks, p, 0).r); return ivec4(m, 1, look != 0 ? look : m >= 198 ? m : 0, byte_of(c.g)); }
+	}
+	if (on(8)) {
+		ivec2 q = clamp(p + push.wall_shift, ivec2(0), push.world - 1); c = texelFetch(wall_cells, q, 0).rg; m = byte_of(c.r);
+		if (m != 0) { if (on(16)) look = byte_of(texelFetch(wall_looks, q, 0).r); return ivec4(m, 2, look != 0 ? look : m >= 198 ? m : 0, byte_of(c.g)); }
+	}
+	return ivec4(0, 3, 0, 0);
 }
+int play_at(ivec2 p) { return byte_of(texelFetch(cells, clamp(p, ivec2(0), push.world - 1), 0).r); }
 float height_at(ivec2 p, int row, vec4 surface) { return look_surface(int(surface.x + 0.5), vec2(p), surface.y, surface.w) * surface.z; }
-float solid_at(ivec2 p) { return texelFetch(kinds, ivec2(material_at(p), 0), 0).a; }
 
 void surface_stage(ivec2 at) {
-	ivec2 p = push.origin + at;
-	int material = material_at(p), row = row_at(p, material);
-	vec4 out_cue = vec4(0.0);
-	// Grains, liquids and flame never carry a look row that is admitted here, so they stay flat.
-	if (row != 0 && solid_at(p) > 0.5) {
-		vec4 surface = texelFetch(look_lut, ivec2(3, row), 0);
-		float here = height_at(p, row, surface);
-		float right = material_at(p + ivec2(1, 0)) == material ? height_at(p + ivec2(1, 0), row, surface) : here;
-		float below = material_at(p + ivec2(0, 1)) == material ? height_at(p + ivec2(0, 1), row, surface) : here;
-		float left = material_at(p - ivec2(1, 0)) == material ? height_at(p - ivec2(1, 0), row, surface) : here;
-		float above = material_at(p - ivec2(0, 1)) == material ? height_at(p - ivec2(0, 1), row, surface) : here;
-		vec2 slope = vec2(right - left, below - above) * 0.5;
+	ivec2 p = push.origin + at; ivec4 f = front(p); float kind = kind_of(f.x); vec4 o = vec4(0.0, 0.0, 0.0, kind);
+	if (is_leaf(kind)) {
+		// Leaves: clumps with a rounded face, softened at the outline, and a measure of how thin the growth is.
+		vec2 q = vec2(p); const float E = 0.9;
+		vec2 slope = vec2(value_noise((q + vec2(E, 0.0)) / 4.2) - value_noise((q - vec2(E, 0.0)) / 4.2), value_noise((q + vec2(0.0, E)) / 3.4) - value_noise((q - vec2(0.0, E)) / 3.4)) * 1.5;
+		slope += (vec2(cheap_hash(q), cheap_hash(q + vec2(7.0, 3.0))) - 0.5) * 0.5; float open = 0.0;
+		for (int y = -2; y <= 2; ++y) for (int x = -2; x <= 2; ++x) { float out_ = is_leaf(kind_of(front(p + ivec2(x, y)).x)) ? 0.0 : 1.0; open += out_; slope += vec2(x, y) * out_ * 0.045; }
+		o = vec4(clamp(slope, vec2(-1.4), vec2(1.4)), clamp(0.2 + open / 15.0, 0.0, 1.0), 0.95);
+	} else if (is_solid(kind)) {
+		vec2 slope = vec2(0.0);
+		if (f.z != 0) {
+			vec4 surface = texelFetch(look_lut, ivec2(3, f.z), 0); ivec2 grid = f.y == 2 ? p + push.wall_shift : p;   // the pattern belongs to its own plane
+			float here = height_at(grid, f.z, surface), h[4];
+			for (int k = 0; k < 4; ++k) { ivec4 n = front(p + STEP[k]); h[k] = n.xy == f.xy && n.z == f.z ? height_at(grid + STEP[k], f.z, surface) : here; }
+			slope = vec2(h[0] - h[2], h[1] - h[3]) * 0.5; o.z = 1.0 - clamp(surface.w * 1.5, 0.0, 0.85);
+		} else o = vec4(0.0, 0.0, 1.0, 0.99);
 		// A silhouette edge is a rounded corner two cells deep. The outline itself does not move.
 		for (int k = 1; k <= 2; ++k) {
-			float w = k == 1 ? 0.55 : 0.25;
-			slope.x += w * (solid_at(p - ivec2(k, 0)) < 0.5 ? 1.0 : 0.0) - w * (solid_at(p + ivec2(k, 0)) < 0.5 ? 1.0 : 0.0);
-			slope.y += w * (solid_at(p - ivec2(0, k)) < 0.5 ? 1.0 : 0.0) - w * (solid_at(p + ivec2(0, k)) < 0.5 ? 1.0 : 0.0);
+			float w = k == 1 ? 0.6 : 0.28;
+			slope.x += w * float(front(p - ivec2(k, 0)).y > f.y) - w * float(front(p + ivec2(k, 0)).y > f.y);
+			slope.y += w * float(front(p - ivec2(0, k)).y > f.y) - w * float(front(p + ivec2(0, k)).y > f.y);
 		}
-		out_cue = vec4(clamp(slope, vec2(-1.6), vec2(1.6)), 1.0 - clamp(surface.w * 1.6, 0.0, 1.0), 1.0);
+		o.xy = clamp(slope, vec2(-1.6), vec2(1.6)) * (f.y == 2 ? 0.75 : 1.0);
+	} else if (kind > 0.6) {
+		// A heap of grain is one soft body: its slope is the slope of the pile, three cells deep, plus the grain.
+		vec2 slope = vec2(0.0);
+		for (int y = -3; y <= 3; ++y) for (int x = -3; x <= 3; ++x) { float k = kind_of(play_at(p + ivec2(x, y))); if (k < 0.6) slope += vec2(x, y) / (2.0 + float(x * x + y * y)); }
+		o.xy = clamp(slope * 0.24, vec2(-1.2), vec2(1.2)) + (vec2(cheap_hash(vec2(p)), cheap_hash(vec2(p) + vec2(7.0, 3.0))) - 0.5) * 0.55;
+	} else if (kind > 0.4) {
+		// Liquid: how far below its open surface, for the mirror and the bright line. 0 means deep.
+		for (int k = 1; k <= 30; ++k) {
+			float above = kind_of(play_at(max(p - ivec2(0, k), ivec2(0)))); if (above > 0.4 && above < 0.6) continue;
+			if (above < 0.4) o.z = float(k);
+			break;
+		}
+		float l = kind_of(play_at(p - ivec2(1, 0))), r = kind_of(play_at(p + ivec2(1, 0))); o.x = 0.6 * (float(l < 0.4) - float(r < 0.4));
+	} else if (kind > 0.25) {
+		float n = 0.0; for (int y = -2; y <= 2; ++y) for (int x = -2; x <= 2; ++x) { float k = kind_of(play_at(p + ivec2(x, y))); n += float(k > 0.25 && k < 0.4); }
+		o.z = n / 25.0;                                        // how thick the cloud is here
 	}
-	imageStore(cue, at, out_cue);
+	imageStore(cue, at, o);
+}
+vec3 shine(ivec4 f) {
+	vec3 glow = trait(f.x, 0).rgb;
+	if (f.y < 2) { vec4 live = trait(f.x, 2); if (live.a > 0.0 && f.w > 0) glow += live.rgb * clamp(float(f.w) / 255.0 / live.a, 0.0, 1.0); }
+	if (f.z != 0) {
+		vec4 range = texelFetch(look_lut, ivec2(6, f.z), 0), live = texelFetch(look_lut, ivec2(5, f.z), 0);
+		if (range.y > range.x && live.a > 0.05) glow += live.rgb * live.a * clamp((float(f.w) - range.x) / (range.y - range.x), 0.0, 1.0);
+	}
+	return glow;
+}
+// About one tube in fourteen is failing: long steady spells, then a stutter. Fire is left to breathe on its own.
+float flicker(ivec2 tile) {
+	vec2 q = vec2(tile / 3); if (cheap_hash(q + vec2(3.0, 11.0)) > 0.07) return 1.0;
+	float beat = floor(push.clock * 14.0), spell = cheap_hash(q + vec2(floor(push.clock * 0.45), 5.0));
+	return spell < 0.45 ? (cheap_hash(q + vec2(beat, 1.0)) < 0.5 ? 0.25 : 1.0) : 1.0;
 }
 void tile_stage(ivec2 at) {
 	ivec2 tile = push.origin / TILE + at;
 	if (any(greaterThanEqual(tile * TILE, push.world))) return;
 	vec3 colour = vec3(0.0); vec2 centre = vec2(0.0); float total = 0.0;
-	for (int y = 0; y < TILE; y += 1) for (int x = 0; x < TILE; x += 1) {
-		ivec2 p = tile * TILE + ivec2(x, y);
-		vec2 cell = texelFetch(cells, clamp(p, ivec2(0), push.world - 1), 0).rg;
-		int material = int(cell.r * 255.0 + 0.5);
-		vec3 glow = texelFetch(kinds, ivec2(material, 0), 0).rgb;
-		int row = row_at(p, material);
-		if (row != 0) {
-			vec4 range = texelFetch(look_lut, ivec2(6, row), 0), live = texelFetch(look_lut, ivec2(5, row), 0);
-			if (range.y > range.x && live.a > 0.3) glow = live.rgb * live.a * clamp((cell.g * 255.0 - range.x) / (range.y - range.x), 0.0, 1.0);
-		}
-		float s = max(glow.r, max(glow.g, glow.b));
+	for (int y = 0; y < TILE; ++y) for (int x = 0; x < TILE; ++x) {
+		ivec4 f = front(tile * TILE + ivec2(x, y)); if (f.y > 1) continue;                      // back walls and the vista do not light the room
+		vec3 glow = shine(f); float s = max(glow.r, max(glow.g, glow.b));
+		if (f.x >= 77 && f.x <= 80) glow *= flicker(tile);
 		colour += glow; centre += (vec2(x, y) + 0.5) * s; total += s;
 	}
 	vec4 was_colour = imageLoad(tile_colour, tile), was_place = imageLoad(tile_place, tile);
 	centre = total > 0.0 ? centre / total : was_place.xy;
 	// World-anchored and eased, so fire breathes instead of flickering and a pan cannot make light crawl.
-	float ease = push.settle;
-	imageStore(tile_colour, tile, vec4(mix(was_colour.rgb, colour, ease), 0.0));
-	imageStore(tile_place, tile, vec4(mix(was_place.xy, centre, was_place.z > 0.01 ? ease : 1.0), mix(was_place.z, total, ease), 0.0));
+	imageStore(tile_colour, tile, vec4(mix(was_colour.rgb, colour, push.settle), 0.0));
+	imageStore(tile_place, tile, vec4(mix(was_place.xy, centre, was_place.z > 0.01 ? push.settle : 1.0), mix(was_place.z, total, push.settle), 0.0));
 }
-float open_path(vec2 from, vec2 to) {
-	// Few steps, softened: how much of the way is not solid. Leaves both ends alone.
-	vec2 d = to - from; float n = clamp(length(d) / 3.0, 3.0, 18.0), blocked = 0.0;
-	for (float i = 1.5; i < n - 1.0; i += 1.0) blocked += solid_at(ivec2(floor(from + d * (i / n))));
-	return exp(-blocked * 1.1);
+vec3 open_path(vec2 from, vec2 to) {
+	// Few steps, softened. Glass, ice and leaves let part of the light on, in their own colour.
+	// A face is seen from the front, so a body does not hide its own surface: light soaks in and fades with depth.
+	vec2 d = to - from; float n = clamp(length(d) / 3.0, 3.0, 20.0); vec3 pass = vec3(1.0); bool inside = kind_of(play_at(ivec2(floor(from)))) > 0.45;
+	float start = 0.8 + cheap_hash(from) * 0.9;               // breaks the steps into grain instead of rings
+	for (float i = start; i < n - 1.0; i += 1.0) {
+		int m = play_at(ivec2(floor(from + d * (i / n)))); float k = kind_of(m); if (k < 0.45) { inside = false; continue; }
+		if (inside) { pass *= 0.93; continue; }
+		vec4 t = trait(m, 3); float let_on = is_leaf(k) ? 0.55 : k > 0.6 ? t.a : mix(0.9, 1.0, t.a);
+		pass *= mix(vec3(0.30), t.rgb, let_on);
+	}
+	return pass;
 }
 void light_stage(ivec2 at) {
-	ivec2 p = push.origin + at; vec2 here = vec2(p) + 0.5; ivec2 home = p / TILE;
-	vec3 sum = vec3(0.0), from = vec3(0.0);
+	ivec2 p = push.origin + at; vec2 here = vec2(p) + 0.5; ivec2 home = p / TILE; vec3 sum = vec3(0.0), from = vec3(0.0); float weight = 0.0;
 	for (int y = -REACH; y <= REACH; ++y) for (int x = -REACH; x <= REACH; ++x) {
 		ivec2 tile = home + ivec2(x, y);
 		if (any(lessThan(tile, ivec2(0))) || any(greaterThanEqual(tile * TILE, push.world))) continue;
-		vec4 place = imageLoad(tile_place, tile);
-		if (place.z < 0.4) continue;
-		vec2 source = vec2(tile * TILE) + place.xy, d = source - here; float r2 = dot(d, d);
-		float fall = 1.0 / (1.0 + r2 / 190.0); float rim = clamp(1.0 - r2 / float(REACH * TILE * REACH * TILE), 0.0, 1.0); fall *= rim * rim;
+		vec4 place = imageLoad(tile_place, tile); if (place.z < 0.25) continue;
+		vec2 source = vec2(tile * TILE) + place.xy, d = source - here; float r2 = dot(d, d), reach = float(REACH * TILE);
+		float rim = clamp(1.0 - r2 / (reach * reach), 0.0, 1.0), fall = rim * rim / (1.0 + r2 / 520.0);
+		fall *= 0.62 + 0.38 * smoothstep(6.0, 170.0, r2);     // a sign does not drown its own lettering
 		if (fall < 0.004) continue;
-		// A big source is not brighter than the screen: strength saturates.
-		vec3 c = imageLoad(tile_colour, tile).rgb; c *= 1.0 / (6.0 + place.z * 0.30);
-		if (push.shadow > 0.0) fall *= mix(1.0, open_path(here, source), push.shadow);
-		sum += c * fall; from += vec3(d / sqrt(r2 + 60.0), 0.55) * fall * max(c.r, max(c.g, c.b));
+		vec3 c = imageLoad(tile_colour, tile).rgb / (5.0 + place.z * 0.34) * fall;      // a big source is wider, not blinding
+		if (push.shadow > 0.0) c *= mix(vec3(1.0), open_path(here, source), push.shadow);
+		// Lamps hang a little in front of the wall. Each keeps its own direction, so two of them do not add up to a false middle one.
+		float w = max(c.r, max(c.g, c.b)); sum += c; from += normalize(vec3(d, 17.0)) * w; weight += w;
 	}
 	if (push.torch_on > 0.0) {
-		vec2 d = push.torch - here; float r2 = dot(d, d), fall = push.torch_on / (1.0 + r2 / 900.0) * clamp(1.0 - r2 / 22500.0, 0.0, 1.0);
-		if (push.shadow > 0.0 && fall > 0.004) fall *= mix(1.0, open_path(here, push.torch), push.shadow);
-		sum += vec3(1.0, 0.86, 0.66) * fall; from += vec3(d / sqrt(r2 + 60.0), 0.55) * fall;
+		vec2 d = push.torch - here; float r2 = dot(d, d); vec3 c = vec3(1.0, 0.86, 0.66) * push.torch_on / (1.0 + r2 / 900.0) * clamp(1.0 - r2 / 22500.0, 0.0, 1.0);
+		if (push.shadow > 0.0 && c.r > 0.004) c *= mix(vec3(1.0), open_path(here, push.torch), push.shadow);
+		sum += c; from += normalize(vec3(d, 22.0)) * c.r; weight += c.r;
 	}
-	imageStore(lit, at, vec4(sum, 1.0));
-	imageStore(way, at, vec4(length(from) > 0.0001 ? normalize(from) : vec3(0.0, 0.0, 1.0), 1.0));
+	// Soft shoulder by the brightest channel, so strong light keeps its hue and a wall beside a furnace is never blank.
+	sum /= 1.0 + 1.35 * max(sum.r, max(sum.g, sum.b));
+	ivec4 f = front(p); vec3 own = shine(f); float self = clamp(max(own.r, max(own.g, own.b)) * 1.1, 0.0, 0.74);
+	if (f.x >= 77 && f.x <= 80) self = 0.76 + 0.24 * (f.y < 2 ? flicker(home) : 1.0);
+	imageStore(lit, at, vec4(sum, f.y == 3 ? 0.5 : abs(self - 0.5) < 0.004 ? 0.51 : self));
+	imageStore(way, at, vec4(weight > 0.0001 ? from / weight : vec3(0.0, 0.0, 1.0), float(f.x) / 255.0));
 }
 void main() {
 	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
