@@ -23,7 +23,7 @@ float material_at(vec2 p) {
 float air(vec2 p) { return 1.0-step(0.5,material_at(p)); }
 
 void fragment() {
-	vec2 p = camera_origin_px + floor(UV*view_size_px);
+	vec2 p = grey_cell(UV,camera_origin_px,view_size_px);
 	float id = material_at(p);
 	if (id < 0.5 && snapshot_blend < 0.999) {
 		float previous = floor(texture(previous_world_texture,(p+vec2(0.5))/vec2(1024.0)).r*255.0+0.5);

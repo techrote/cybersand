@@ -58,5 +58,6 @@ func run() -> void:
 	overlay.set_water_composition({"enabled":true,"current_texture":picture,"previous_texture":picture,"world_size":Vector2i(8,8)})
 	check(overlay._water_layer.get_parent() == overlay and overlay._water_layer.show_behind_parent and overlay._water_layer.z_index == 0 and host.world_layer_fault().is_empty(),"Water composition belongs to the actor layer")
 	overlay.set_water_composition({})
+	check(not host.blacksite_nine_presentation.launch_grey() and not host.showcase_presentation.launch() and host.pending_microscenario_apply.is_empty(),"standalone scenes cannot replace a Workbench map")
 	print("world layer order: ",checks," checks, ",failures," failures")
 	quit(1 if failures else 0)

@@ -19,7 +19,7 @@ float pool(vec2 p,vec2 centre,vec2 radius) {
 }
 
 void fragment() {
-	vec2 wp = camera_origin_px+floor(UV*view_size_px);
+	vec2 wp = grey_cell(UV,camera_origin_px,view_size_px);
 	vec2 sample_uv = (wp+vec2(0.5))/vec2(1024.0);
 	float current = floor(texture(current_world_texture,sample_uv).r*255.0+0.5);
 	float previous = floor(texture(previous_world_texture,sample_uv).r*255.0+0.5);

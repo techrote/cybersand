@@ -132,7 +132,7 @@ func _build_menu() -> void:
 	column.add_theme_constant_override("separation", 10)
 	scroll.add_child(column)
 	_label(column, "CYBERSAND / PLAY & EXPERIMENT", 30)
-	_label(column, "Choose a feature. F2 returns here; returning closes the current session. Showcase maps start paused. F5 selects 46 articulated Rapier actors or sampled references in the sandbox and showcase maps.", 18)
+	_label(column, "Choose a feature. F2 returns here; returning closes the current session. Showcase maps start paused. F5 selects 47 articulated Rapier actors or sampled references in the sandbox and showcase maps.", 18)
 	_launch_status = Label.new()
 	_launch_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_launch_status.text = launch_error
@@ -154,7 +154,7 @@ func _build_menu() -> void:
 	_button(column, "Grey Area 51 — five-tile concrete bunker", "grey_area_51")
 	_button(column, "Blacksite Nine — connected industrial complex", "blacksite")
 	_button(column, "Neon Reliquary — four showcase districts", "showcase")
-	_button(column, "Actor sandbox — 46 articulated Rapier rigs / F5", "actors")
+	_button(column, "Actor sandbox — 47 articulated Rapier rigs / F5", "actors")
 	_button(column, "Materials sandbox / Experiment Tower — F9", "sandbox")
 	_button(column, "Liquid comparison — solver policies and protected Dam Break", "liquid_comparison")
 	_button(column, "Wave Flow — experimental Water, waves, native workers and real Needle", "wave_flow")

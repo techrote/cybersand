@@ -15,7 +15,8 @@ const HISTORICAL_DEFINITIONS := [
 	"fe62e15412459c22c6f81e479fa1ff2917d7359d747581c9891b83fbf2f75618",
 	"217bfa716e61198f5b3849f2ae14c30e85bc9f623fc1d05438c59df2296ce7f7",
 	"afbae85af2c44f1e539a154fbee622a3ee7533a6caab9ad1f9c5190a8e5803e4",
-	"72779688b897e4707d89ac1f6e692046abbc806bd27b4c129bd77fcd995093a0"]
+	"72779688b897e4707d89ac1f6e692046abbc806bd27b4c129bd77fcd995093a0",
+	"d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840"]
 
 func check(value:bool,label:String)->void:
 	checks+=1
@@ -393,7 +394,7 @@ func _initialize()->void:
 		recovery_saved.input.frame.definition="frameweaver.frontier-growth-v0."+definition
 		recovery_saved.input.mosaic.definition="mosaic.prepared-regions-v0."+definition
 		var inspected:Dictionary=saved_fixture(map_path,recovery_saved)
-		var supports_recovery:bool=definition in [HISTORICAL_DEFINITIONS[4],HISTORICAL_DEFINITIONS[5],Protocol.NATIVE_DEFINITION]
+		var supports_recovery:bool=definition in [HISTORICAL_DEFINITIONS[4],HISTORICAL_DEFINITIONS[5],HISTORICAL_DEFINITIONS[6],Protocol.NATIVE_DEFINITION]
 		check(inspected.ok==supports_recovery,"saved schema6 admission matches the original serializer for "+definition.left(8))
 		if supports_recovery:
 			check(inspected.historical_only and inspected.result==JSON.parse_string(FileAccess.get_file_as_string(map_path+".swarm004-evidence.json")),

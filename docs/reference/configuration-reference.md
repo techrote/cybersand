@@ -984,7 +984,7 @@ for field bounds, material-response ownership and traversal semantics.
 
 ## Exploratory actor selection
 
-**Current desktop:** F5 exposes all 46 articulated Rapier rigs, 29 sampled rigs,
+**Current desktop:** F5 exposes all 47 articulated Rapier rigs, 29 sampled rigs,
 the sampled baseline and the two retained single-body hull trials in the ordinary
 sandbox and five authored exploratory maps. Physical sessions admit at most eight
 actors and 64 parts, with up to eight rigs in a set comparison. Sampled session

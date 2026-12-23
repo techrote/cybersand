@@ -24,6 +24,8 @@ uniform vec2 world_units_per_screen_pixel = vec2(1.0);
 uniform vec2 wall_shift = vec2(0.0);          // cells the back wall sits from the Play grid, a whole number of screen pixels
 uniform vec2 wall_origin = vec2(0.0);
 uniform bool wall_shown = false;
+uniform vec2 player_origin = vec2(-1000.0);  // the sampled player is drawn by the palette itself, over the World
+uniform vec2 player_size = vec2(0.0);
 uniform float relief = 1.0;
 uniform float surface = 1.0;                 // the material's own texture, wear and depth
 uniform float light = 1.0;
@@ -42,7 +44,8 @@ void fragment() {
 	if (native_pixel_mapping_enabled) point = (floor(content_screen_origin + uv * content_screen_size) + vec2(0.5) - world_zero_screen) * world_units_per_screen_pixel;
 	vec2 cell = floor(point), slip = vec2(0.0);
 	ivec2 at = ivec2(cell - window_origin);
-	if (uv.x >= 0.0 && uv.y >= 0.0 && uv.x < 1.0 && uv.y < 1.0 && at.x >= 1 && at.y >= 1 && at.x < int(window_size.x) - 1 && at.y < int(window_size.y) - 1) {
+	bool player = all(greaterThanEqual(point, player_origin)) && all(lessThan(point, player_origin + player_size));
+	if (!player && uv.x >= 0.0 && uv.y >= 0.0 && uv.x < 1.0 && uv.y < 1.0 && at.x >= 1 && at.y >= 1 && at.x < int(window_size.x) - 1 && at.y < int(window_size.y) - 1) {
 		vec4 c = texelFetch(cue, at, 0), arriving = texelFetch(lit, at, 0), from = texelFetch(way, at, 0);
 		float covered = 0.0;
 		int id = int(from.a * 255.0 + 0.5); bool back = c.w < -0.5;

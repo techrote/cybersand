@@ -97,6 +97,8 @@ func _process(_delta: float) -> void:
 	material.set_shader_parameter("view_rect_uv",world.get_shader_parameter("view_rect_uv"))
 	material.set_shader_parameter("camera",camera)
 	material.set_shader_parameter("view_cells",cells)
+	material.set_shader_parameter("player_origin",world.get_shader_parameter("player_origin_px"))
+	material.set_shader_parameter("player_size",world.get_shader_parameter("player_size_px"))
 	material.set_shader_parameter("window_origin",Vector2(origin))
 	material.set_shader_parameter("window_size",Vector2(size_))
 	material.set_shader_parameter("relief",float(settings.relief))

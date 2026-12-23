@@ -62,6 +62,14 @@ composition is part of the actor overlay, so it blends over water that is alread
 `tools/material_render/order.py` checks the pixels of a tank, a boat, a body and a
 craft with lighting off, on and off, and requires the former order to fail.
 
+The older showcase scenes add their own finish, or grade, above the lighting and below
+the actors. Grey Area 51's grade is an opaque concrete skin, so it hides most lighting on
+walls. It is off while a physics-driven machine is present. These scenes are reached from
+the feature menu (F2). They cannot be installed over a Workbench map: a call from inside
+the Workbench is refused. The default player there is drawn by the palette, and the
+lighting pass leaves its pixels alone. `tools/material_render/scenes.py` walks from a lit
+map to the graded scene and back with real keys and clicks, and checks the pixels.
+
 ## How do scenery planes stay aligned with Play?
 
 Play is drawn on a camera snapped to whole screen pixels. Every rear plane uses the

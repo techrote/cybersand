@@ -20,7 +20,7 @@ const PARAMETERS := ["variation","irregularity","clutter","destruction","branchi
 # The suffix is Makefile.reciprocal's hash of its complete C++/header inputs.
 # A changed definition requires a separately qualified bridge; source labels or
 # a successful child exit do not authorize a different Gentek or larger budget.
-const NATIVE_DEFINITION := "d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840"
+const NATIVE_DEFINITION := "0d1dd6ee6ff637fd348a8a16090d7ff847ce0d6a62d169d003084fe3c7db1189"
 # Saved evidence admits only the exact definition/schema pairs emitted by
 # these reviewed serializers. It never authorizes current transport or Apply.
 const SAVED_SWARM004_DEFINITION := "57ff699bf5c9833a2a5e2198ff2ef0b07cfd051069013776e6427f1e9d6694ec"
@@ -31,7 +31,8 @@ const HISTORICAL_DEFINITION_SCHEMAS := {
 	"fe62e15412459c22c6f81e479fa1ff2917d7359d747581c9891b83fbf2f75618":[5],
 	"217bfa716e61198f5b3849f2ae14c30e85bc9f623fc1d05438c59df2296ce7f7":[5],
 	"afbae85af2c44f1e539a154fbee622a3ee7533a6caab9ad1f9c5190a8e5803e4":[5,6],
-	"72779688b897e4707d89ac1f6e692046abbc806bd27b4c129bd77fcd995093a0":[5,6]}
+	"72779688b897e4707d89ac1f6e692046abbc806bd27b4c129bd77fcd995093a0":[5,6],
+	"d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840":[5,6]}
 const NATIVE_IDENTITIES := {
 	"frame":{"gentek":"FRAMEWEAVER","version":0,"fixture":"workbench_territory",
 		"definition":"frameweaver.frontier-growth-v0."+NATIVE_DEFINITION},
