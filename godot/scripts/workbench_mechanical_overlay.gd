@@ -6,6 +6,15 @@ var selected_id: int = 0
 var _rows: Array[Dictionary] = []
 var _textures: Dictionary = {}
 var _revisions: Dictionary = {}
+# Optional appearance. A presentation may set this to
+#   func(row: Dictionary) -> Texture2D
+# and return a texture of row.width x row.height, or null to keep the flat
+# native colours below. The row is a detached completed body. When known,
+# row.authored_origin is the World cell its local (0,0) was authored at, so the
+# start's own cells and looks give each local cell its original appearance after
+# any number of cuts. It is asked once per geometry or material revision and
+# cannot change a body. Mechanics never read it.
+var appearance: Callable = Callable()
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -30,7 +39,9 @@ func publish(rows: Array) -> void:
 		var revision: Array = [row.get("generation",0),row.get("material_revision",-1),width,height]
 		if _revisions.get(id,[]) != revision:
 			var image := Image.create_from_data(width,height,false,Image.FORMAT_RGBA8,row.rgba)
-			if not _textures.has(id) or _textures[id].get_size() != Vector2(width,height):
+			var dressed: Variant = appearance.call(row) if appearance.is_valid() else null
+			if dressed is Texture2D and dressed.get_size() == Vector2(width,height): _textures[id] = dressed
+			elif not _textures.has(id) or not _textures[id] is ImageTexture or appearance.is_valid() or _textures[id].get_size() != Vector2(width,height):
 				_textures[id] = ImageTexture.create_from_image(image)
 			else:
 				(_textures[id] as ImageTexture).update(image)

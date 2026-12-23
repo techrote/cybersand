@@ -115,6 +115,7 @@ func initialize(parent: Node, world: Object, bounds: Rect2i,
 	_active = true
 	if not _refresh_frame():
 		return _hold("material_initial_readback")
+	_remember_origins()
 	return _record({"accepted":true,"reason":"ordinary_workbench_material_owner",
 		"native_instance_id":_world_instance,"native_generation":_world_generation,
 		"same_world":true,"body_count":_body_count(),"bounds":_bounds,
@@ -181,6 +182,7 @@ func synchronize(discover: bool = true) -> Dictionary:
 	_busy = false
 	if not _refresh_frame():
 		return _hold("material_synchronization_readback",result)
+	_remember_origins()
 	if result.get("requires_world_replacement",false):
 		_fault = str(result.get("reason","material_synchronization_held"))
 	return _record(result)
@@ -195,6 +197,7 @@ func advance(segments: int = 4, commands: Array[Dictionary] = [], background: bo
 		return _refuse("material_boundary")
 	if segments < 1 or segments > MAX_SEGMENTS:
 		return _refuse("mechanical_segment_count")
+	_parent = 0
 	var before: int = int(_world.get_tick_index())
 	_busy = true
 	var result: Dictionary = _owner.run_material_interval(segments,commands,background)
@@ -224,6 +227,7 @@ func _finish_interval(result: Dictionary, before: int, segments: int) -> Diction
 	_busy = false
 	if not _refresh_frame():
 		return _hold("material_interval_readback",result)
+	_remember_origins()
 	var after: int = int(_world.get_tick_index())
 	result["native_tick_before"] = before
 	result["native_tick_after"] = after
@@ -263,7 +267,42 @@ func presentation_bodies() -> Array[Dictionary]:
 			"position":Vector2(float(shard.position_x),float(shard.position_y)),
 			"position_x":float(shard.position_x),"position_y":float(shard.position_y),
 			"rotation":float(shard.rotation),"sleeping":bool(shard.sleeping)})
+		if _authored.get(int(shard.id)) != null: result[-1]["authored_origin"] = _authored[int(shard.id)]
 	return result
+
+
+# Where each body's local grid sat in the authored World. A member freed from
+# the World is first seen on its own cells, before any motion. A piece cut from a
+# loose body starts on that body's own grid at a whole-cell offset. A
+# piece whose parent is not known gets none: no origin is better than a wrong one.
+var _authored: Dictionary = {}
+var _parent: int = 0 # The body being cut right now, or zero for the World.
+var _parent_pose := Transform2D.IDENTITY
+var _orphans: bool = false # A cut piece is still waiting for a body slot.
+
+
+func _note_parent(id: int) -> void:
+	var shard := _shard(id) if id > 0 else {}
+	_parent = id if not shard.is_empty() else 0
+	if _parent > 0: _parent_pose = Transform2D(float(shard.rotation),Vector2(float(shard.position_x),float(shard.position_y)))
+
+
+func _remember_origins() -> void:
+	var live: Dictionary = {}
+	var waiting: bool = false
+	for shard: Dictionary in _frame.get("shards",[]):
+		var id: int = int(shard.id)
+		live[id] = true
+		waiting = waiting or shard.get("fragment_deferred",false) or shard.get("split_pending",false)
+		if _authored.has(id) or not shard.get("has_body",false): continue
+		if _parent > 0:
+			var offset: Vector2 = _parent_pose.affine_inverse()*Vector2(float(shard.position_x),float(shard.position_y))
+			var origin: Variant = _authored.get(_parent)
+			_authored[id] = origin+Vector2i(offset.round()) if origin != null and offset.distance_to(offset.round()) < 0.05 else null
+		elif _orphans: _authored[id] = null
+		else: _authored[id] = Vector2i(Vector2(float(shard.position_x),float(shard.position_y)).round())
+	_orphans = waiting
+	for id: int in _authored.keys(): if not live.has(id): _authored.erase(id)
 
 
 func body_summary(id: int) -> Dictionary:
@@ -462,6 +501,7 @@ func current_preview(id: int, preview: Dictionary) -> bool:
 # never cut, and a member thicker than the reach is refused, not notched.
 const CUT_REACH := 44
 const CUT_WIDTH := 3
+var split_in_one := true # Off only to measure the older cell-by-cell Split.
 const SCRAP_CELLS := 240 # A loose piece this small is cut up whole. The native ledger debits every cell.
 const CUT_WAYS: Array[Vector2i] = [Vector2i(1,0),Vector2i(0,1),Vector2i(1,1),Vector2i(1,-1)]
 
@@ -556,10 +596,13 @@ func cut(at: Vector2i) -> Dictionary:
 			"too_thick":"Too thick to cut here."}.get(plan.reason,"Wait for the current turn."))
 	var before: Dictionary = {}
 	for shard: Dictionary in _frame.get("shards",[]): before[int(shard.id)] = true
+	_note_parent(int(plan.body_id))
 	var changed: Dictionary = _erase_owned(int(plan.body_id),plan.cells) if int(plan.body_id) > 0 else _erase_fixed(plan.cells)
 	if not changed.get("ok",false):
+		_parent = 0
 		return _record(changed.merged({"accepted":false,"reason":str(changed.get("outcome","cut_refused"))},true))
 	var installed: Dictionary = synchronize(true)
+	_parent = 0
 	var created: Array[int] = []
 	for shard: Dictionary in _frame.get("shards",[]):
 		if not before.has(int(shard.id)): created.append(int(shard.id))
@@ -581,7 +624,7 @@ func _erase_fixed(cells: Array) -> Dictionary:
 
 # Every target carries the exact cell it expects. World cells that a turned body
 # maps onto itself go in one batch; nothing is written if any witness moved.
-func _erase_owned(id: int, cells: Array) -> Dictionary:
+func _erase_owned(id: int, cells: Array, only: PackedInt32Array = PackedInt32Array()) -> Dictionary:
 	var shard := _shard(id)
 	if shard.is_empty(): return {"ok":false,"outcome":"cut_body_retired"}
 	var pose := Transform2D(float(shard.rotation),Vector2(float(shard.position_x),float(shard.position_y)))
@@ -595,7 +638,7 @@ func _erase_owned(id: int, cells: Array) -> Dictionary:
 		if local.x < 0 or local.y < 0 or local.x >= int(shard.width) or local.y >= int(shard.height): continue
 		var index: int = local.y*int(shard.width)+local.x
 		if seen.has(index) or int(shard.roles[index]) != 1: continue
-		if _member_at(cell,poses).x != id: continue
+		if _member_at(cell,poses).x != id or (not only.is_empty() and index not in only): continue
 		seen[index] = true
 		targets.append({"position":cell,"owner":id,"cell":index,"generation":int(shard.generation),
 			"body_generation":int(shard.body_generation),"geometry_revision":int(shard.geometry_revision),
@@ -632,7 +675,22 @@ func _split(id: int) -> Dictionary:
 	for shard: Dictionary in _frame.get("shards",[]):
 		before_ids[int(shard.id)] = true
 	var structural_before: int = int(original.get("structural",0))
-	var removed: int = 0
+	# The line goes in one witnessed batch with one geometry rebuild. A turned
+	# body can hide a few of its cells from the World grid; those, and the whole
+	# line if the batch is refused, take the single-cell path below.
+	var pose := Transform2D(float(original.rotation),Vector2(float(original.position_x),float(original.position_y)))
+	var line: Array = []
+	for cell: int in plan.cells:
+		line.append(Vector2i((pose*(Vector2(cell%width,cell/width)+Vector2(0.5,0.5))).floor()))
+	_note_parent(id)
+	var batch: Dictionary = _erase_owned(id,line,plan.cells) if split_in_one else {}
+	var removed: int = int(batch.get("removed_cells",0)) if batch.get("ok",false) else 0
+	if batch.get("partial",false): return _hold("material_split_partial",batch)
+	if removed > 0:
+		var fitted: Dictionary = synchronize(false)
+		if not fitted.get("accepted",false):
+			return _record({"accepted":false,"reason":"material_split_partial","committed_cells":removed,"cut":plan.cut,"detail":fitted,
+				"requires_world_replacement":fitted.get("requires_world_replacement",false)})
 	for cell: int in plan.cells:
 		var fresh: Dictionary = _shard(id)
 		if fresh.is_empty() or cell >= fresh.roles.size() or int(fresh.roles[cell]) != 1:
@@ -646,6 +704,7 @@ func _split(id: int) -> Dictionary:
 	if removed == 0:
 		return _refuse("material_split_empty","The chosen cut held no erasable structural cells; nothing changed.")
 	var installed: Dictionary = synchronize(true)
+	_parent = 0
 	installed["committed_cells"] = removed
 	installed["operation"] = "split"
 	installed["cut"] = plan.cut

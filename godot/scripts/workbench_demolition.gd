@@ -207,7 +207,10 @@ func _opening() -> void:
 		return
 	for row: Dictionary in site.keep: _baseline[row.id] = _member_cells(row.region)
 	wb.pilot_instance(PILOT)
-	wb._set_view(_position(PILOT)-Vector2(240,170),Vector2i(480,270))
+	# Fill the pane: 270 cells high, as wide as its shape allows.
+	var pane: Vector2 = wb.host.world_view.size
+	var window := Vector2i(clampi(int(270.0*pane.x/maxf(pane.y,1.0)),480,int(site.extent[0])),270)
+	wb._set_view(_position(PILOT)-Vector2(window)*Vector2(0.5,0.63),window)
 	wb.set_camera(1)
 	if not site.get("lighting",{}).is_empty(): wb.lighting.suggest(site.lighting)
 	restart_usec = Time.get_ticks_usec()-restart_usec if restart_usec > 0 else 0
@@ -410,9 +413,10 @@ func _build_card() -> void:
 	if is_instance_valid(_card): return
 	_card = PanelContainer.new()
 	_card.add_theme_stylebox_override("panel",_box(Color("0a1620f2"),TINT))
-	_card.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	# Low on the screen: the first thing to cut hangs from the roof.
+	_card.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM,Control.PRESET_MODE_MINSIZE,14)
 	_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_card.position.y = 18
+	_card.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	var rows := VBoxContainer.new()
 	rows.add_theme_constant_override("separation",8)
 	var head := HBoxContainer.new()

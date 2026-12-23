@@ -131,6 +131,8 @@ func profile() -> void:
 	var shapes := 0
 	for id: Variant in o._material_terrain: shapes += o._material_terrain[id].node.get_child_count()
 	note("size",{"chunks":o._material_terrain.size(),"terrain_shapes":shapes,"bodies":o._material_bodies.size(),"awake":bodies().filter(func(b: Array) -> bool: return b[6] == 0).size(),"body_shapes":o._material_shape_count()})
+	var native: Dictionary = w.object_shard_snapshot(false,true).get("lifetime_metrics",{})
+	note("native",native)
 	timed("sync snapshot",func() -> void: w.object_shard_sync_snapshot())
 	timed("frame readback",func() -> void: o.material_snapshot(false))
 	timed("terrain check",func() -> void: o._install_material_terrain(false))
@@ -181,7 +183,7 @@ func play(steps: Array) -> bool:
 		if s.has("pilot"): note("pilot",[s.pilot,ui.pilot_instance(int(s.pilot)),ui.message])
 		if s.has("split"):
 			if not host.paused: ui.toggle_pause(); await until(func() -> bool: return host.paused and not ui.busy(),"pause")
-			note("inspect",ctl.inspect(Vector2i(int(s.split[0]),int(s.split[1]))).get("shard",{}).get("id",0)); note("split",ctl.action("split").get("split_outcome",ctl.last_action)); ui.toggle_pause()
+			note("inspect",ctl.inspect(Vector2i(int(s.split[0]),int(s.split[1]))).get("body_id",0)); ctl.material.split_in_one = not s.get("old_split",false); var from := Time.get_ticks_usec(); var cut: Dictionary = ctl.action("split"); note("split usec",[Time.get_ticks_usec()-from,cut.get("committed_cells"),cut.get("new_body_ids"),cut.get("structural_after")]); note("split",cut.get("split_outcome",ctl.last_action)); ui.toggle_pause()
 		if s.has("withdraw"):
 			if not host.paused: ui.toggle_pause(); await until(func() -> bool: return host.paused and not ui.busy(),"pause")
 			ctl.select_support(); var q: Array = s.withdraw; ui.paint_editor.set_selection(Rect2i(q[0],q[1],q[2],q[3])); note("withdraw",ctl.withdraw_support().get("reason","")); ui.toggle_pause()
@@ -204,13 +206,26 @@ func play(steps: Array) -> bool:
 			hold([])
 			note("before",identity())
 			if not await restart(): return false
-		if s.has("profile"): costs(); await turns(120); note("120 turns",costs()); profile()
+		if s.has("profile"): note("before",ctl.material._world.object_shard_snapshot(false,true).get("lifetime_metrics",{})); costs(); await turns(120); note("120 turns",costs()); profile()
+		# Every local cell of every body, looked up at its authored origin, must be the material the start put there.
+		if s.has("origins"):
+			var sheet: Dictionary = ui.demolition.cells(ui.demolition.site,ui.demolition.job); var wide: int = sheet.extent.x
+			for row: Dictionary in ctl.material.presentation_bodies():
+				var shard: Dictionary = ctl.material._shard(row.id); var wrong := 0; var seen := 0
+				for i: int in shard.materials.size():
+					if int(shard.roles[i]) != 1 or not row.has("authored_origin"): continue
+					var at: Vector2i = row.authored_origin+Vector2i(i%int(shard.width),i/int(shard.width)); seen += 1
+					if sheet.cells[2*(at.y*wide+at.x)] != int(shard.materials[i]): wrong += 1
+				note("origin",{"body":row.id,"origin":row.get("authored_origin","none"),"cells":seen,"wrong":wrong})
 		if s.has("identity"): note("identity",identity())
 		hold(s.get("keys",[]))
 		# The first drive key starts the shift, exactly as it does for a player.
-		if job.has("shift") and ui.demolition.phase == ui.demolition.Phase.READY and not await until(func() -> bool: return not host.paused,"first key"): return false
+		if job.has("shift") and not _held.is_empty() and ui.demolition.phase == ui.demolition.Phase.READY and not await until(func() -> bool: return not host.paused,"first key"): return false
 		# No pointer exists without a window, so a test states the aim the mouse would give.
-		if s.has("aim"): host.physical_actor_session._rigs[host.physical_actor_session.slot_for_instance(ui.pilot_id())]._aim = Vector2(s.aim[0],s.aim[1]).normalized()
+		if s.has("aim"):
+			var rig: Node = host.physical_actor_session._rigs[host.physical_actor_session.slot_for_instance(ui.pilot_id())]
+			rig._aim = Vector2(s.aim[0],s.aim[1]).normalized()
+			rig._observation = rig._observation.merged({"aim":rig._aim},true)
 		# Burn every small loose piece in reach, one click each.
 		if s.has("scrap"):
 			for b: Array in bodies():

@@ -434,6 +434,7 @@ struct Metrics {
     std::uint64_t batch_edits{}, batch_requested_cells{}, batch_changed_cells{}, batch_geometry_rebuilds{};
     std::uint64_t batch_target_ns{}, batch_mutation_ns{}, batch_geometry_ns{};
     std::uint64_t world_ns{}, chemistry_ns{}, contact_ns{}, occupancy_ns{}, geometry_ns{}, snapshot_ns{};
+    std::uint64_t raster_replays{}, plan_reuses{};
     std::uint64_t discovery_ns{},terrain_ns{},exchange_ns{},relocation_ns{};
     std::uint64_t maximum_pause_ns{}, maximum_geometry_age{}, maximum_geometry_wait_ns{},maximum_product_age{};
     std::size_t coordinator_bytes{}, world_bytes{}, live_bytes{}, retained_bytes{}, peak_bytes{};
@@ -1010,6 +1011,26 @@ private:
     // Attached-only sparse traversal, bounded by the same raster capacity as
     // shard_occupancy_. The standalone Lab retains its historical allocation.
     std::vector<std::uint32_t> proposed_indices_;
+    std::vector<std::uint32_t> index_scratch_;
+    // Attached-only. The World carriers one body covers are a pure function of
+    // its exact pose and its cells, so a body whose pose and revisions are bit
+    // for bit unchanged replays its last raster instead of testing every cell
+    // again. Never an authority: any mismatch or full buffer rasterises afresh.
+    struct BodyRaster {
+        Handle shard{};
+        std::uint64_t body_generation{},geometry_revision{},material_revision{};
+        double x{},y{},rotation{};
+        std::uint64_t serial{}; // Unique to one rasterisation, never reused.
+        bool valid{};
+        std::vector<std::uint32_t> cells;
+    };
+    std::vector<BodyRaster> body_rasters_;
+    std::uint64_t raster_serial_{};
+    // Which rasterisation of each body slot the live composition holds (zero:
+    // none). With the World revision and composition receipt it proves a plan
+    // unchanged since it was last accepted.
+    std::vector<std::uint64_t> proposed_rasters_,accepted_rasters_;
+    [[nodiscard]] bool accepted_plan_current() const noexcept;
     // Previous accepted sparse-mask vacancies, reused only inside the existing
     // displacement radius and global probe budget. No tick-time allocation.
     std::vector<std::uint32_t> vacated_destinations_;
@@ -1104,6 +1125,7 @@ private:
     void rebuild_terrain();
     [[nodiscard]] Outcome apply_poses(std::span<const PoseSample> poses);
     [[nodiscard]] Outcome rebuild_mask(bool capture_contact);
+    void sort_proposed_indices() noexcept;
     [[nodiscard]] PoseSample contact_origin(const BodyView& body) const noexcept;
     void clear_motion_contacts() noexcept;
     void describe_constrained_owners() noexcept;

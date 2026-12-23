@@ -287,6 +287,10 @@ void Coordinator::initialize_attached_world(World& owner) {
     protected_motion_serial_scratch_.reserve(kProtectedMotionClaimCapacity);
     protected_motion_relocations_.reserve(kProtectedMotionClaimCapacity);
     proposed_indices_.reserve(shard_occupancy_.capacity());
+    index_scratch_.reserve(shard_occupancy_.capacity());
+    body_rasters_.resize(bodies_.size());
+    proposed_rasters_.assign(bodies_.size(),0);accepted_rasters_.assign(bodies_.size(),0);
+    for (auto& raster:body_rasters_) raster.cells.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);
     vacated_destinations_.reserve(shard_occupancy_.capacity());
     reserved_destination_indices_.reserve(relocations_.capacity());
     ingress_exclusion_indices_.reserve(shard_occupancy_.capacity());
@@ -403,7 +407,7 @@ Metrics Coordinator::lifetime_metrics() const noexcept {
     CS_ADD_METRIC(overlap_scratch_cleared_cells);CS_ADD_METRIC(overlap_scratch_dense_fallbacks);
     CS_ADD_METRIC(relocated_cells);CS_ADD_METRIC(relocated_water_cells);CS_ADD_METRIC(relocated_sand_cells);
     CS_ADD_METRIC(relocated_vacated_cells);
-    CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);
+    CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);CS_ADD_METRIC(raster_replays);CS_ADD_METRIC(plan_reuses);
     CS_ADD_METRIC(discovery_ns);CS_ADD_METRIC(terrain_ns);CS_ADD_METRIC(exchange_ns);CS_ADD_METRIC(relocation_ns);
 #undef CS_ADD_METRIC
 #define CS_MAX_METRIC(field) total.field=std::max(total.field,historical_metrics_.field)
@@ -2255,6 +2259,35 @@ void Coordinator::rebuild_terrain() {
 // One derived World mask is shared by all bodies. Contact history is captured
 // before conservative relocation, so a brief Water touch cannot be erased by
 // the mechanical overlap solver before the next combustion opportunity.
+// The World and the composition are what the last accepted plan left behind.
+// The composition receipt expires on every World tick, edit, clear or owner
+// replacement, and the material revision on any stored-cell change.
+bool Coordinator::accepted_plan_current() const noexcept {
+    return attached_ && !microfragment_active() && protected_motion_claims_.empty() &&
+        world_->object_shard_mutations_ && !world_->object_shard_mutations_->exhausted() &&
+        composed_material_revision_==world_material_revision() &&
+        world_->transient_composition_current(accepted_composition_);
+}
+
+// Ascending order of unique carrier indices, the same result as std::sort. Three
+// stable eleven-bit passes cover any admitted World; the scratch is reserved.
+void Coordinator::sort_proposed_indices() noexcept {
+    const auto count=proposed_indices_.size();
+    if (count<512 || index_scratch_.capacity()<count) {
+        std::sort(proposed_indices_.begin(),proposed_indices_.end());
+        return;
+    }
+    index_scratch_.resize(count);
+    const auto largest=*std::max_element(proposed_indices_.begin(),proposed_indices_.end());
+    for (std::uint32_t shift=0;shift<33 && (shift==0 || (static_cast<std::uint64_t>(largest)>>shift)!=0);shift+=11) {
+        std::array<std::uint32_t,2049> starts{};
+        for (const auto value:proposed_indices_) ++starts[((value>>shift)&2047U)+1U];
+        for (std::size_t digit=1;digit<starts.size();++digit) starts[digit]+=starts[digit-1];
+        for (const auto value:proposed_indices_) index_scratch_[starts[(value>>shift)&2047U]++]=value;
+        proposed_indices_.swap(index_scratch_);
+    }
+}
+
 Outcome Coordinator::rebuild_mask(bool capture_contact) {
     const auto micro_merge=merge_microfragment_occupancy();
     if (micro_merge!=Outcome::Accepted) return micro_merge;
@@ -2267,12 +2300,31 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
         // acquires its index before the write, so retry cannot retain ghosts.
         for (const auto at:proposed_indices_) proposed_mask_[at]=0;
         proposed_indices_.clear();
+        std::fill(proposed_rasters_.begin(),proposed_rasters_.end(),0);
     } else std::fill(proposed_mask_.begin(),proposed_mask_.end(),0);
     for (std::size_t slot=0;slot<bodies_.size();++slot) {
         const auto& b=bodies_[slot]; const auto* shard=registry_.find(b.shard);
         if (!shard || !shard->owns_inventory() || !b.has_body) continue;
         if (pending_->present && pending_->reabsorption && pending_->reabsorption_mask_removed && pending_->shard==b.shard)
             continue;
+        auto* raster=attached_ && slot<body_rasters_.size() ? &body_rasters_[slot] : nullptr;
+        if (raster && raster->valid && raster->shard==b.shard && raster->body_generation==b.body_generation &&
+            raster->geometry_revision==shard->geometry().revision && raster->material_revision==shard->material_revision() &&
+            raster->x==b.pose.x && raster->y==b.pose.y && raster->rotation==b.pose.rotation) {
+            const auto id=static_cast<std::uint16_t>(slot+1);
+            for (const auto wi:raster->cells) {
+                if (!proposed_mask_[wi]) {
+                    if (proposed_indices_.size()==proposed_indices_.capacity()) return Outcome::Capacity;
+                    proposed_indices_.push_back(wi);
+                }
+                if (!proposed_mask_[wi] || id<proposed_mask_[wi]) proposed_mask_[wi]=id;
+            }
+            proposed_rasters_[slot]=raster->serial;
+            ++metrics_.raster_replays;
+            continue;
+        }
+        if (raster) {raster->valid=false;raster->cells.clear();}
+        bool recorded=raster!=nullptr;
         const auto sb=shard->bounds(); const auto c=std::cos(b.pose.rotation),s=std::sin(b.pose.rotation);
         for (std::size_t at=0;at<shard->area();++at) if (shard->structural(at) || shard->role(at)==Role::Cargo) {
             const auto lx=static_cast<double>(at%sb.width)+.5,ly=static_cast<double>(at/sb.width)+.5;
@@ -2291,6 +2343,11 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
                 if (!resident(x,y)) return Outcome::NotResident;
                 const auto wi=static_cast<std::size_t>(y-wb.y)*wb.width+static_cast<std::size_t>(x-wb.x);
                 const auto id=static_cast<std::uint16_t>(slot+1);
+                // Neighbouring cells share carriers; record each one once.
+                if (recorded && (raster->cells.empty() || raster->cells.back()!=wi) && proposed_mask_[wi]!=id) {
+                    if (raster->cells.size()==raster->cells.capacity()) recorded=false;
+                    else raster->cells.push_back(static_cast<std::uint32_t>(wi));
+                }
                 if (attached_ && !proposed_mask_[wi]) {
                     if (proposed_indices_.size()==proposed_indices_.capacity()) return Outcome::Capacity;
                     proposed_indices_.push_back(static_cast<std::uint32_t>(wi));
@@ -2301,10 +2358,16 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
                 if (!proposed_mask_[wi] || id<proposed_mask_[wi]) proposed_mask_[wi]=id;
             }
         }
+        if (recorded) {
+            raster->shard=b.shard;raster->body_generation=b.body_generation;
+            raster->geometry_revision=shard->geometry().revision;raster->material_revision=shard->material_revision();
+            raster->x=b.pose.x;raster->y=b.pose.y;raster->rotation=b.pose.rotation;raster->valid=true;
+            raster->serial=++raster_serial_;proposed_rasters_[slot]=raster->serial;
+        } else if (attached_ && slot<proposed_rasters_.size()) proposed_rasters_[slot]=++raster_serial_;
     }
     // Preserve exactly the old row-major relocation priority and the native
     // composer's ordered-input contract, independently of body/shape order.
-    if (attached_) std::sort(proposed_indices_.begin(),proposed_indices_.end());
+    if (attached_) sort_proposed_indices();
     const auto exposure_start=exposures_.size();
     const auto accepted_start=accounting_.accepted_exposures;
     const auto sequence_start=next_exposure_;
@@ -4317,6 +4380,17 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     const auto wb=config_.world_bounds;
     World::TransientCompositionReceipt composed;
     const auto maximum_radius=attached_ ? kAttachedRelocationRadius : kStandaloneRelocationRadius;
+    // Read once, before this plan replaces the composition it is judged by. A
+    // changed actor roster has already swapped immutable_occupancy_, so only a
+    // motion call may keep the whole plan; either may keep unmoved bodies.
+    const bool world_unchanged=accepted_plan_current();
+    if (capture_contact && world_unchanged && !motion_contacts_.applying && proposed_rasters_==accepted_rasters_) {
+        relocations_.clear();protected_motion_relocations_.clear();
+        protected_contact_sweeps_.clear();protected_motion_response_count_=0;
+        vacated_destinations_.clear();
+        ++metrics_.plan_reuses;
+        return Outcome::Accepted;
+    }
     std::uint32_t probes=0;
     std::uint32_t pooled_relocations=0;
     std::size_t vacancy_cursor=0;
@@ -4673,6 +4747,11 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     for (std::size_t entry=0;entry<mask_entries;++entry) {
         const auto at=attached_ ? static_cast<std::size_t>(proposed_indices_[entry]) : entry;
         if (!proposed_mask_[at]) continue;
+        // This body covered this carrier in the accepted plan, which left no
+        // loose material here, and no stored cell has changed since.
+        const auto owner=static_cast<std::size_t>(proposed_mask_[at]-1U);
+        if (world_unchanged && owner<accepted_rasters_.size() && accepted_rasters_[owner]!=0 &&
+            accepted_rasters_[owner]==proposed_rasters_[owner]) continue;
         const auto x=wb.x+static_cast<std::int64_t>(at%wb.width),y=wb.y+static_cast<std::int64_t>(at/wb.width);
         const auto claim=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),
             std::pair{y,x},[](const ProtectedMotionClaim& a,const auto& key) {
@@ -4905,6 +4984,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     if (attached_) {
         accepted_composition_=composed;
         composed_material_revision_=world_material_revision();
+        accepted_rasters_.assign(proposed_rasters_.begin(),proposed_rasters_.end());
     }
     // Publish edit custody only after both the full physical projection and
     // every planned native relocation commit. Failed proposals remain scratch;
@@ -6227,7 +6307,7 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
     const auto memory=registry_.memory_usage();
     metrics_.world_bytes=world_->resident_cell_bytes();
     metrics_.coordinator_bytes=sizeof(Coordinator)+sizeof(Pending)+materials_.capacity()+proposed_mask_.capacity()*sizeof(std::uint16_t)+
-        (proposed_indices_.capacity()+accepted_edit_occupancy_.capacity()+reserved_destination_indices_.capacity()+ingress_exclusion_indices_.capacity())*sizeof(std::uint32_t)+
+        (proposed_indices_.capacity()+index_scratch_.capacity()+body_rasters_.size()*static_cast<std::size_t>(config_.limits.max_area)*2U+accepted_edit_occupancy_.capacity()+reserved_destination_indices_.capacity()+ingress_exclusion_indices_.capacity())*sizeof(std::uint32_t)+
         discovery_->storage_bytes()+
         component_.capacity()*sizeof(std::uint32_t)+exposures_.capacity()*sizeof(Exposure)+
         (ingress_fences_.capacity()+ingress_fences_backup_.capacity()+motion_contacts_.fences.capacity())*sizeof(PocketFence)+
