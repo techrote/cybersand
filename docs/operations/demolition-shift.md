@@ -26,12 +26,13 @@ Open it from **Commands · Demolition Shift · choose a job**, or launch with
 | P | Pause |
 | Hold the drive key | Crawl, then cruise, then a hard shove when the bar turns red |
 | V | Scout: throw the winch line at the pointer, or let go |
+| A or D, on its roof | Buggy and bike: flip back onto the wheels (C also works) |
 | Torch switch | Off gives the mouse back to painting |
 
 - **Core run** (Scout). Drop the deck, load the core, carry it over the sump.
   The low lift is safe. The high lift, up the ramp, pays more.
-- **Clear the road** (Loose Cannon). Open the direct road and get out fast.
-- **Jammed road** (Trials Rat). The plug was cut high. Free the road.
+- **Clear the road** (Loose Cannon). Drop the plug and the step, then get out fast.
+- **Jammed road** (Trials Rat). The plug was cut high. Trim its stump, drop the step.
 
 A loose piece of 240 cells or fewer burns away whole. The site's steel and
 concrete can be cut; its rock cannot.

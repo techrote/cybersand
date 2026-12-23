@@ -11,6 +11,7 @@ var _drift: bool = false
 var _mode: String = "idle"
 var _throttle: float = 0.0
 var _lean: float = 0.0
+var _righting: float = 0.0
 var _thrust: float = 0.0
 var _burst_ready: bool = false
 var _grip: Vector2 = Vector2.ZERO
@@ -82,7 +83,9 @@ func _ground_vehicle(rig, action: Dictionary, dt: float, effort: float,
 		# The shove always lifts the nose, by the same amount. Lean is the answer.
 		rig._apply_angular_impulse(0, -signf(effective) * float(tune.lift) * (_heat - 1.0) * rig._assembly_inertia * dt)
 	# Neutral steering leaves natural rotation; explicit lean remains strong in air.
-	if absf(_lean) > 0.01 and not tune.is_empty():
+	if not tune.is_empty() and _right_self(rig, velocity, dt):
+		_mode = "recover"
+	elif absf(_lean) > 0.01 and not tune.is_empty():
 		rig._angular_target(_lean * float(tune.lean), dt, float(tune.lean_accel))
 	elif absf(_lean) > 0.01:
 		rig._angular_target(_lean * (6.5 if bike else 5.0), dt, 34.0 if bike else 24.0)
@@ -127,6 +130,23 @@ func _ground_vehicle(rig, action: Dictionary, dt: float, effort: float,
 		for joint: Dictionary in rig._joints:
 			if str(joint.get("role", "")) == "suspension":
 				rig._player_joint_targets[str(joint.id)] = -_preload * 1.2
+
+
+# On its roof a wheeled machine has nothing to push with. Holding either lean key
+# kicks it off the ground and turns it wheels down, so a bad landing costs time
+# and not the run. It needs the machine down and slow, so it is no flip trick.
+func _right_self(rig, velocity: Vector2, dt: float) -> bool:
+	var angle: float = wrapf(rig._transforms[0].get_rotation(), -PI, PI)
+	if _righting > 0.0:
+		_righting = 0.0 if absf(angle) < 0.35 else _righting - dt
+		rig._angular_target(clampf(-angle * 9.0, -11.0, 11.0), dt, 160.0)
+		return true
+	if absf(_lean) < 0.01 or absf(angle) < 1.0 or velocity.length() > 30.0 or rig.cooldown > 0.0: return false
+	if float(rig._sensors.get("ground_distance", 30.0)) > 14.0 and rig._support.is_empty(): return false
+	rig._apply_rig_impulse(Vector2.UP * 46.0 * rig._total_mass)
+	rig.cooldown = 0.8
+	_righting = 0.6
+	return true
 
 
 # A driven tyre pressed into a face drives up it, as a trials tyre does. Crawling
@@ -260,6 +280,7 @@ func cancel() -> void:
 	_drift = false
 	_mode = "idle"
 	_throttle = 0.0
+	_righting = 0.0
 	_lean = 0.0
 	_thrust = 0.0
 	_burst_ready = false

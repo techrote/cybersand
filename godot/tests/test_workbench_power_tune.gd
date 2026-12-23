@@ -71,9 +71,49 @@ func carry(full: bool) -> bool:
 		check(int(shift.ridden.get(1,0)) > 60,"across a loose deck")
 	return check(ctl.fault.is_empty() and ui.holds.recoveries == 0,"no hold")
 
+# The road opens when both posts are cut and not before. The step lands a few
+# cells short of the spill, and every machine bridges a dip that narrow.
+func road() -> bool:
+	var way: Dictionary = shift.site.ways.filter(func(row: Dictionary) -> bool: return row.id == "direct")[0]
+	check(not shift.survey(way).open,"the road starts shut")
+	for id: String in ["plug","step"]:
+		var mark: Dictionary = shift.site.marks.filter(func(row: Dictionary) -> bool: return row.id == id)[0]
+		check(ctl.cut(Vector2i(int(mark.at[0]),int(mark.at[1]))).get("accepted",false),"cut the "+id)
+		if not await turns(150): return false
+		check(bool(shift.survey(way).open) == (id == "step"),"after the %s / %s" % [id,shift.survey(way)])
+	return true
+
+# Landing on the roof costs time, not the run: either lean key brings it back.
+func righted(model: String, fix: Key) -> bool:
+	if not check(shift.start("road",model),"start "+model+" / "+str(ui.message)): return false
+	if not await until(func() -> bool: return is_instance_valid(current_scene) and current_scene.get("shared_workbench") != null \
+			and current_scene.shared_workbench.demolition.phase == Shift.Phase.READY and current_scene.shared_workbench.demolition.ride == model,"site ready"): return false
+	adopt(current_scene)
+	key(KEY_S,true)
+	if not await until(func() -> bool: return not host.paused,"first key drives"): return false
+	key(KEY_S,false)
+	if not await turns(20): return false
+	if model == "stuntbuggy" and not await road(): return false
+	key(KEY_SPACE,true)
+	if not await turns(26): return false
+	key(KEY_SPACE,false)
+	key(KEY_A,true)
+	var over := false
+	for i: int in 200:
+		if not await turns(1): return false
+		if absf(wrapf(float(ui.body_state(1).rotation),-PI,PI)) > 2.2: over = true; break
+	key(KEY_A,false)
+	if not check(over,model+" can be turned right over") or not await turns(120): return false
+	key(fix,true)
+	if not await turns(150): return false
+	key(fix,false)
+	if not await turns(60): return false
+	return check(absf(wrapf(float(ui.body_state(1).rotation),-PI,PI)) < 0.5,"%s rights itself / %s" % [model,ui.body_state(1).rotation]) and check(ctl.fault.is_empty(),"no hold")
+
 func exercise() -> bool:
 	current_scene = host
 	node_added.connect(focus)
 	adopt(host)
 	scoped()
-	return await carry(false) and await carry(true)
+	if not await carry(false) or not await carry(true): return false
+	return await righted("stuntbuggy",KEY_A) and await righted("trialsbike",KEY_D)

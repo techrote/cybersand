@@ -413,6 +413,10 @@ func survey(row: Dictionary) -> Dictionary:
 	var level := float(row.y)
 	var gap := 0.0
 	var over: Dictionary = {}
+	# A dip narrower than the gap a machine spans is bridged, not driven down
+	# into, so the next rise counts from the brink and not from the bottom.
+	var brink := level
+	var brink_x := int(row.x[0])
 	for x: int in range(int(row.x[0]),int(row.x[1]),2):
 		var query := PhysicsRayQueryParameters2D.create(Vector2(x+0.5,level-HEADROOM),Vector2(x+0.5,level+18.0),1,skip)
 		query.hit_from_inside = true
@@ -421,9 +425,14 @@ func survey(row: Dictionary) -> Dictionary:
 			gap += 2.0
 			if gap > GAP: return {"open":false,"why":"gap","at":x}
 			continue
-		if Vector2(hit.position).y < level-STEP-0.6: return {"open":false,"why":"blocked","at":x,"body":_body_id(hit.get("collider"))}
+		var top := Vector2(hit.position).y
+		if x-brink_x > GAP: brink = level
+		if top < minf(level,brink)-STEP-0.6: return {"open":false,"why":"blocked","at":x,"body":_body_id(hit.get("collider"))}
 		gap = 0.0
-		level = Vector2(hit.position).y
+		level = top
+		if top <= brink or x-brink_x > GAP:
+			brink = top
+			brink_x = x
 		var id := _body_id(hit.get("collider"))
 		if id > 0: over[id] = true
 	return {"open":true,"over":over.keys()}
