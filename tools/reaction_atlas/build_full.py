@@ -1,6 +1,7 @@
 """Build the full-material evaluator from measured runs.
   build_full.py saves OUT RUNS     saves and guides (needs REACTION_ATLAS_PLAYER; RUNS holds solo-std/solo-adv stages.json)
-  build_full.py cmds OUT           launchers"""
+  build_full.py before OUT         the fire comparison for the older build (point REACTION_ATLAS_PLAYER at it)
+  build_full.py cmds OUT REV       launchers"""
 import sys, build, verify_finish as v, grid_full as F, rooms as R, kit as K, looks, grid_holdfire
 from lab_core import *
 import finishes
@@ -43,11 +44,14 @@ def main(out, runs):
     one(out, 'Full-Kit', a, 'Material kit and an empty floor', 'Pause, open Creative…, choose Material kit, then Use selected. A stamp is placed with one click. A tile repeats inside the rectangle you drag. Save copy keeps your own.\n\n'+'\n'.join(f"{'Tile' if t else 'Stamp'} · {n}: {u}" for n, t, u, _ in K.ITEMS))
     hold = grid_holdfire.build(); write(out, 'Full-Fire-Before-After', hold.a, [dict(pocket=i['pocket'], caption=i['p'].caption, title=f"{i['pocket']}  {i['exp'].title}", text='The same save opens in the new build and in ReactionQuality22. Press P in each. Everything here starts by itself.', frame=[i['x']-T, i['y']-T-12, i['w']+2*T, i['h']+2*T+12]) for i in hold.index])
     shutil.rmtree(out/'build-tmp')
+def before(out):
+    """the fire comparison, saved by the older player itself (REACTION_ATLAS_PLAYER): a save carries its build's catalogue"""
+    out = Path(out); hold = grid_holdfire.build(); guide = json.loads((out/'Data/Full-Fire-Before-After.guide.json').read_text('utf8')); write(out, 'Full-Fire-Before', hold.a, guide['pockets']); shutil.rmtree(out/'build-tmp')
 def cmds(out, rev):
     out = Path(out); old = 'd9059142d4a5ac46f9d3e127dc7fe789c0561ad2'
     for file, label, root, r in (('1 Standard grid', 'Full-Standard', 'player', rev), ('2 Advanced grid', 'Full-Advanced', 'player', rev), ('3 Room - Night Kiln', 'Room-Kiln', 'player', rev), ('3 Room - Night Kiln, plain (before)', 'Room-Kiln-Plain', 'player', rev),
         ('4 Room - Crossed Cistern', 'Room-Cistern', 'player', rev), ('5 Room - Ash Garden', 'Room-Garden', 'player', rev), ('6 Look sheet', 'Full-Looks', 'player', rev), ('7 Material kit', 'Full-Kit', 'player', rev),
-        ('8 Fire, new', 'Full-Fire-Before-After', 'player', rev), ('8 Fire, before (RQ22)', 'Full-Fire-Before-After', 'player-before', old)):
+        ('8 Fire, new', 'Full-Fire-Before-After', 'player', rev), ('8 Fire, before (RQ22)', 'Full-Fire-Before', 'player-before', old)):
         c = build.CMD.replace('@LABEL@', label).replace('@REV@', r).replace('%~dp0player', '%~dp0'+root).replace('Data\\open.gd', 'Data\\open_full.gd')
         if root != 'player': c = c.replace('%~dp0Profile', '%~dp0Profile-before')
         (out/f'{file}.cmd').write_bytes(c.replace('\n', '\r\n').encode())
@@ -61,4 +65,4 @@ def cmds(out, rev):
 # five for the lit renderer, then the first four
 MAPS = (('blackout', 'Blackout - rooftop buggy'), ('gridlock', 'Gridlock Mine - take the idol'), ('kernel', 'Deep Kernel - straight down'), ('viaduct', 'Warhead Viaduct - tank breakout'), ('reactor', 'Reactor Run - trench flight'), ('nullgarden', 'Null Garden - Afterimage'), ('slagline', 'Slagline - tank'), ('stack', 'Stack Nine - hover craft'), ('blackwater', 'Blackwater Nine - boats (handling unfinished)'))
 def lit(c, more): return c.replace('--rendering-driver opengl3', '--rendering-method forward_plus --rendering-driver vulkan').replace('set "CYBERSAND_MATERIAL', more+'\nset "CYBERSAND_MATERIAL')
-if __name__ == '__main__': main(*sys.argv[2:4]) if sys.argv[1] == 'saves' else cmds(*sys.argv[2:4])
+if __name__ == '__main__': dict(saves=main, cmds=cmds, before=before)[sys.argv[1]](*sys.argv[2:4])
