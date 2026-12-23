@@ -321,6 +321,7 @@
   "navigation": [
     "README.md",
     "reference/retrieval-index.md",
+    "operations/demolition-shift.md",
     "operations/owner-playthrough-m5.md",
     "operations/owner-playthrough-refinement-001.md",
     "operations/pixelboats-owner-playthrough-refinement-001.md",

@@ -159,6 +159,10 @@ func hold(keys: Array) -> void:
 	for k: String in _held.keys():
 		if k not in keys: key(OS.find_keycode_from_string(k),false); _held.erase(k)
 	for k: String in keys:
+		# A window that loses focus drops every held key. Say so, then press again as a person would.
+		if _held.has(k) and not Input.is_key_pressed(OS.find_keycode_from_string(k)):
+			note("key dropped",{"key":k,"window_focus":root.has_focus(),"rearm":host._actor_input_rearm})
+			key(OS.find_keycode_from_string(k),false); _held.erase(k)
 		if not _held.has(k): key(OS.find_keycode_from_string(k),true); _held[k] = true
 
 func enable() -> bool:
@@ -305,7 +309,9 @@ func play(steps: Array) -> bool:
 		if s.has("aim") and host.physical_actor_session._rigs[0].get("_equipment") is Node:
 			var gear: Node = host.physical_actor_session._rigs[0]._equipment
 			note("line",{"gear":gear._gear != null,"tether":gear._gear._tether if gear._gear != null else {},"why":gear._gear._last_tether_reason if gear._gear != null else "","aim":host.physical_actor_session._rigs[0]._aim,"action":host.physical_actor_session._rigs[0]._action})
-		note("step",{"ticks":s.get("ticks",60),"keys":s.get("keys",[]),"actor":ui.body_state(ui.pilot_id()).position if ui.pilot_id()>0 else 0,"held":ctl.fault,"frame":host._workbench_frame_error})
+		# The game rightly ignores keys while another window is in front, so such a run proves nothing.
+		if DisplayServer.get_name() != "headless" and not root.has_focus(): note("window not in front: driving input was ignored")
+		note("step",{"ticks":s.get("ticks",60),"keys":s.get("keys",[]),"actor":ui.body_state(ui.pilot_id()).position if ui.pilot_id()>0 else 0,"held":ctl.fault,"frame":host._workbench_frame_error,"focus":root.has_focus(),"rearm":host._actor_input_rearm})
 		if not ctl.active(): return false
 	return true
 
