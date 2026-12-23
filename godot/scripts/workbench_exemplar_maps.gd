@@ -7,6 +7,9 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const ActorCatalog = preload("res://scripts/workbench_actor_catalog.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 const FOLDER := "res://data/exemplar_maps"
+# These turn over as they travel, and a carried tool keeps pointing at the mouse: aimed at the floor it props them up and
+# they stop dead. The maps hand them over with the existing "no tool" loadout. Pick another in Actor settings any time.
+const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 const MAPS := [
 	["overhang","Overhang · four-machine relay","A city hung over a drowned turbine hall. Roll, sail, drive and fly it: light the circuit and a real pump drains the road. Best with Lighting on."],
 	["tricks","Five Tricks · player rigs","Buggy, bike, runner, lander and barrel: one short signature trick each, handed over by the Course."],
@@ -50,6 +53,7 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	for a: Dictionary in row.actors:
 		var actor: Dictionary = Setup.instance(str(a.model),setup.actors.size()+1,Vector2(a.x,a.y))
 		hand_over(actor)
+		if str(a.model) in ROLLERS: actor.control["usable_index"] = -1
 		if a.has("angle"): actor["spawn_rotation_degrees"] = float(a.angle)
 		if a.has("assist"): actor.pixelflyers.merge({"assistance":str(a.assist),"unlimited_energy":true,"impact_damage":false,"environment_damage":false},true) # a long climb, not a fuel or repair puzzle
 		setup.actors.append(actor)

@@ -60,6 +60,24 @@ def _(c): c.rect(0, 0, 2, 7, SILVER).rect(38, 0, 2, 7, SILVER).rect(0, 3, 40, 4,
 def _(c): c.rect(0, 0, 24, 6, BAND).rect(0, 6, 4, 40, MATTE).rect(20, 6, 4, 40, MATTE).rect(4, 5, 16, 1, 'shutter-cell').rect(4, 6, 16, 40, 'shutter-slat').rect(11, 0, 1, 5, SYN)
 @_s('Pulse burner', 22, 12, 'A pulse on the left wire fires the plug and lights the peat. Twelve charges; peat burns for a long time.')
 def _(c): c.rect(0, 8, 22, 4, SOOT).rect(0, 7, 6, 1, SYN).rect(6, 7, 1, 1, 'glow-plug').rect(7, 5, 13, 3, 'peat-block').rect(20, 2, 2, 6, SOOT)
+PALE_, SHEET = 'reinforced-concrete@concrete-worn', 'steel-plate@steel-matte'
+@_t('Hung deck', 32, 14, 'A floor over open air. One tile high. The pale lip is what you stand on; finish each end with a Deck end. It needs a hanger or a wall, or it falls when loose.')
+def _(c): c.rect(0, 0, 32, 14, SOOT).rect(0, 0, 32, 3, PALE_).rect(0, 12, 32, 2, SHEET).rect(31, 3, 1, 9, SHEET)
+@_s('Deck end', 5, 14, 'Caps a Hung deck. Stripes and a lamp say: the floor stops here. Flip H for the other side.')
+def _(c): c.rect(0, 0, 5, 14, 'hazard-stripe').rect(3, 4, 2, 3, 'neon-amber')
+@_s('Bulkhead, 34 clear', 16, 74, 'A doorway with 34 cells of real headroom under the stripe: Scout needs 19, a buggy 20, Wisp 11. Stand its foot on the floor line. Check with Clearance.')
+def _(c): c.rect(0, 0, 16, 40, SHEET).rect(0, 35, 16, 5, 'hazard-stripe').rect(0, 73, 1, 1, SHEET).rect(15, 73, 1, 1, SHEET)
+@_s('Hop step, 8 high', 64, 10, 'The tallest step Gyrocrate takes on a wound hop. Give it 150 cells of level run before and room to roll after.')
+def _(c): c.rect(0, 0, 64, 10, SOOT).rect(0, 0, 64, 3, PALE_).rect(0, 0, 3, 4, 'hazard-stripe')
+@_s('Haul slope, climbs right', 144, 56, 'Rises 40 in 144: about the steepest Scout climbs. One cell a step at 3 in 8 stalls it. Flip H for the other hand.')
+def _(c):
+    for x in range(144): u = x/143; y = round(40*(1-(u*u*(3-2*u)*.35+u*.65))); c.rect(x, y, 1, 16, SOOT).rect(x, y, 1, 3, PALE_)
+@_s('Flooded dip', 288, 60, 'A road that holds water, 36 deep. Set the top row level with the road each side. Drain it with a pump intake on the flat part and it can be driven.')
+def _(c):
+    for x in range(288):
+        u = min(x/110, (287-x)/110, 1.); d = round(40*(u*u*(3-2*u)*.35+u*.65)); c.rect(x, d, 1, 16, SOOT).rect(x, d, 1, 3, PALE_); d > 4 and c.rect(x, 4, 1, d-4, 'water')
+@_s('Flood door header', 60, 24, 'Hang it over the middle of a Flooded dip and put a valve 2 wide and 32 tall in the slot. Link the valve to a dry sill.')
+def _(c): c.rect(0, 0, 60, 8, SHEET).rect(0, 0, 60, 3, PALE_).rect(22, 8, 16, 16, SHEET).rect(22, 19, 16, 5, 'hazard-stripe').rect(26, 10, 8, 7, LR)
 def pack(a):
     left, rects = a.astype(int).copy(), []; H, W = a.shape
     for y in range(H):
