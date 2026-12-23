@@ -71,7 +71,7 @@ def draw():
     # ======================================== 3 THE VAULT, left: gold floor, lava lake, two doors, one last insult
     y = FL[3]; B.rect(X0, y-200, X1-X0, 200, OBSID); [B.rect(x, y-190, 60, 190, 'slate').rect(x+8, y-170, 44, 120, OBSID).text(x+14, y-150, 'XO#'[i % 3], (AM, MG, CY)[i % 3], 5) for i, x in enumerate(range(90, 1950, 118))]
     [column(D, x, y-TALL, TALL, 20, 'marble') for x in range(176, 1950, 236)]; [crystals(D, x, y+2, 6, h, x, URAN, WH) for x, h in ((1500, 60), (980, 46), (420, 64))]; [D.ell(x, y-3, 26, 9, GOLD).ell(x+14, y-6, 14, 8, GOLD) for x in (1430, 1660, 560, 330, 230)]; [lit(3, x, AM) for x in range(180, 1960, 210)]
-    P.rect(1080, y, 330, 24, 'firebrick').rect(1086, y, 318, 18, 0).rect(1086, y+9, 318, 9, 'lava'); [P.rect(x, y-2, 34, 5, 'marble').rect(x+12, y+3, 10, 15, 'marble') for x in (1128, 1206, 1284, 1350)]
+    P.rect(1080, y, 330, 24, 'firebrick').rect(1086, y, 318, 14, 0).rect(1086, y+8, 318, 6, 'lava')          # shallow, so a missed jump costs time and not the run; [P.rect(x, y-2, 34, 16, 'marble') for x in (1128, 1206, 1284, 1350)]
     x = 860; P.rect(x-4, rf(3, x), 20, y-rf(3, x)-64, MATTE).rect(x, y-64, 12, 1, 'shutter-cell').rect(x, y-63, 12, 63, 'shutter-slat'); P.rect(x+6, rf(3, x), 1, y-64-rf(3, x), SYN); sense(3, 1046, 0, (x+6, rf(3, x)))
     row = bus(3); sense(3, 690, 1, (640, bus(3, 1)+2), row=bus(3, 1)); xs = (640, 540, 440, 340); wire(P, (690, bus(3, 1)), (xs[-1], bus(3, 1)))
     for n, x in enumerate(xs): t = max(rf(3, x), rf(3, x+4)); wire(P, (x, bus(3, 1)), (x, t+1)); curtain(P, x+2, t, 74, ('thermite-brick', 'magnesium-plate')[n % 2], 5)
