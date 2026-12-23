@@ -32,6 +32,7 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	for a: Dictionary in row.actors:
 		var actor: Dictionary = Setup.instance(str(a.model),setup.actors.size()+1,Vector2(a.x,a.y))
 		if a.has("angle"): actor["spawn_rotation_degrees"] = float(a.angle)
+		if a.has("assist"): actor.pixelflyers.merge({"assistance":str(a.assist),"unlimited_energy":true,"impact_damage":false,"environment_damage":false},true) # a long climb, not a fuel or repair puzzle
 		setup.actors.append(actor)
 	setup.next_id = setup.actors.size()+1
 	setup.selected = 1 if not setup.actors.is_empty() else 0

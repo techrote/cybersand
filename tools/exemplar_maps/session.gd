@@ -79,6 +79,40 @@ func run() -> void:
 	if job.has("drive"): await drive(job)
 	print("MAP DONE healthy ",not host.simulation_worker.has_failed()," ",wb.message)
 	quit(0)
+func fly(step: Dictionary, start: int) -> void:
+	# A person's hands on W, A and D, no more: it reads where the craft is and presses keys.
+	for w: Array in step.fly:
+		var from: int = host.latest_snapshot.tick_index
+		var before := pose().position as Vector2
+		while int(host.latest_snapshot.tick_index)-from < int(step.get("limit",900)) and not host.simulation_worker.has_failed():
+			await process_frame
+			if host.paused:
+				print("MAP paused itself: ",wb.message)
+				for k: String in held.keys(): key(k,false)
+				await pause(false)
+				for i: int in 14: await process_frame
+			var b := pose()
+			var at: Vector2 = b.position
+			var v: Vector2 = b.get("linear_velocity",b.get("velocity",Vector2.ZERO))
+			var gap := Vector2(w[0],w[1])-at
+			if gap.length() < float(w[2] if w.size() > 2 else 26): break
+			var want := gap.limit_length(1.0)*minf(gap.length()*1.3,float(step.get("speed",95)))
+			var lean := clampf((want.x-v.x)*0.012,-0.55,0.55)
+			var turn := lean-wrapf(float(b.get("rotation",0.0)),-PI,PI)
+			key("D",turn > 0.05); key("A",turn < -0.05)
+			key("W",v.y > want.y-4.0 and absf(wrapf(float(b.get("rotation",0.0)),-PI,PI)) < 1.1)
+			var tick: int = int(host.latest_snapshot.tick_index)-from
+			if tick > 300 and tick%200 == 0: print("MAP stuck? ",at.round()," v ",v.round()," rot %.2f" % float(b.get("rotation",0.0))," held ",held," pilot ",wb.pilot_id()," ",str(wb.actor_observation(1).get("pixelflyers",{})).left(500))
+			if wb.route.progress != _seen: _seen = wb.route.progress; print("MAP step ",_seen," tick ",int(host.latest_snapshot.tick_index)-start," at ",at.round())
+		print("MAP way ",w," at ",(pose().position as Vector2).round()," tick ",int(host.latest_snapshot.tick_index)-start)
+	for k: String in held.keys(): key(k,false)
+var _seen := -1
+var _clock := 0
+func _process(_d: float) -> bool:
+	var now := Time.get_ticks_usec()
+	if _clock > 0 and now-_clock > 200000: print("MAP hitch %.0f ms at tick %d" % [(now-_clock)/1000.0,int(host.latest_snapshot.tick_index) if host != null and host.latest_snapshot != null else -1])
+	_clock = now
+	return false
 func drive(job: Dictionary) -> void:
 	actor = int(job.get("actor",1))
 	wb.route.restart() if wb.route.has_method("restart") else null
@@ -105,6 +139,7 @@ func drive(job: Dictionary) -> void:
 				print("MAP step ",seen," tick ",tick," at ",pose().position.round())
 			if tick-said >= int(job.get("say",150)): said = tick; print("MAP t ",tick," pos ",pose().position.round()," rot %.2f" % float(pose().get("rotation",0.0))," keys ",step.get("keys",[]))
 			if step.has("until") and holds(step.until): break
+		if step.has("fly"): await fly(step,start)
 		if step.has("shot"):
 			await pause(true)
 			await shot(step.shot,step.get("view",[]))
