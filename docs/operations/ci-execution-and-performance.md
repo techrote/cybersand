@@ -108,6 +108,9 @@ took 12 to 27 minutes.
   when case capacity or the hosted execution boundary requires it.
 - At this inventory the plan is 14 Linux and 20 Windows shards. The longest
   indivisible case, `test_pixelboats_large_world`, bounds the finish time.
+- Cases on hosted Windows share one desktop. After each case the runner returns the
+  mouse pointer to its starting position and logs which case moved it, so a case that
+  warps the real pointer cannot change a later case.
 - A shard with failures writes each case, its status and its first error to the job
   summary, including cases that exit 0 but are recorded as failed or skipped.
 

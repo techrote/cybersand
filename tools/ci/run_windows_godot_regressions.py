@@ -275,6 +275,36 @@ def plan_cases(report: dict, cases: list[runner.Case], *, shard_count: int, shar
     return assigned
 
 
+class DesktopPointer:
+    """Return the shared desktop pointer to where the shard started, after every case.
+
+    Cases have separate processes and profiles but one Windows desktop. A case that
+    warps the real pointer otherwise leaves it hovering over the next case's window.
+    Hosted jobs only: a local run must not fight the person using the mouse.
+    """
+
+    def __init__(self, api=None):
+        self.api = api
+        if api is None and sys.platform == "win32" and os.environ.get("GITHUB_ACTIONS") == "true":
+            import ctypes
+            self.api = ctypes.windll.user32
+        self.home = self.position()
+
+    def position(self) -> tuple[int, int] | None:
+        if self.api is None:
+            return None
+        from ctypes import byref, wintypes
+        point = wintypes.POINT()
+        return (point.x, point.y) if self.api.GetCursorPos(byref(point)) else None
+
+    def restore(self, name: str) -> None:
+        current = self.position()
+        if self.home is None or current is None or current == self.home:
+            return
+        restored = bool(self.api.SetCursorPos(*self.home))
+        print(f"Desktop pointer moved by {name}: {self.home} to {current}; restored={restored}", flush=True)
+
+
 def execute_cases(godot: str, output: Path, report: dict, cases: list[runner.Case],
                   *, shard_count: int = 1, shard_index: int = 0,
                   budget: runner.scheduling.ExecutionBudget | None = None) -> None:
@@ -286,9 +316,12 @@ def execute_cases(godot: str, output: Path, report: dict, cases: list[runner.Cas
     runner.water_dynamics_context.bind_suite_identity(contexts, report)
     runner.creative_gallery_context.bind_suite_identity(contexts, report)
 
+    pointer = DesktopPointer()
+
     def run(case: runner.Case, role: str) -> bool:
         record, failed = runner.run_case(godot, case, output, role,
             **runner.context_case_kwargs(case, contexts, report["results"]))
+        pointer.restore(case.name)
         report["results"].append(record)
         report["log_sha256"][record["log"]] = runner.sha256(output / record["log"])
         report["executed_case_count"] = sum(item["role"] == "case" for item in report["results"])

@@ -194,8 +194,15 @@ func run() -> void:
 		check(not worker.persistent_prefetch_request(request_c).get("ok",true),"one speculative owner bounds full reconstructions")
 		if reversal==1:
 			lease = "b".repeat(32)
-			var frozen := await request("freeze",lease,{"expected_generation":int(worker.paint_state().generation)})
-			if not check(frozen.get("ok",false),"explicit transition acquires owner during private preparation"): finish(); return
+			# The owner may still be finishing the previous reversal's queued edit. That refusal
+			# is explicitly retryable, as for the final capture below; any other one still fails.
+			var frozen: Dictionary = {}
+			var freeze_deadline := Time.get_ticks_msec()+30000
+			while Time.get_ticks_msec()<freeze_deadline:
+				frozen = await request("freeze",lease,{"expected_generation":int(worker.paint_state().generation)})
+				if frozen.get("ok",false) or not frozen.get("retryable",false): break
+				await frame()
+			if not check(frozen.get("ok",false),"explicit transition acquires owner during private preparation: "+str(frozen.get("error",""))): finish(); return
 		check(worker.persistent_prefetch_cancel(token),"reversal cancels exact outstanding private token")
 		var cancelled := await await_prediction(token)
 		check(cancelled.get("ok",false) and cancelled.get("status","")=="cancelled","cancelled private World joins and retires without adoption")
