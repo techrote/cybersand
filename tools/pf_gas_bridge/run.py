@@ -21,8 +21,8 @@ import tarfile
 import tempfile
 import time
 
-from bridge import (BASELINE, PRE_INTEGRATION, compare_same_domain, compare_stream,
-                    enable_native_fnv, fnv, instrument_world, require, verify_policy)
+from bridge import (BASELINE, PRE_INTEGRATION, compare_stream, compare_work,
+                    enable_native_fnv, instrument_world, require, verify_policy)
 from literal_report import write_literal_report
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -135,9 +135,9 @@ def main() -> int:
                             (directory / "record.json").write_text(result.stdout, encoding="utf-8")
                             pair[label] = json.loads(result.stdout)
                         records_log.write(json.dumps({"case": case, "records": pair}) + "\n"); records_log.flush()
-                        digests = {label: verify_policy(record, historical=label == "historical",
+                        digests = {label: verify_policy(record, role=label,
                                                        gas=gas, variant=variant) for label, record in pair.items()}
-                        compare_same_domain(pair["pre"], pair["candidate"])
+                        compare_work(pair["pre"], pair["candidate"])
                         for key in ("gas_seed_cells", "gas_bfs_cells", "gas_relabel_cells"):
                             require(pair["historical"][key] == pair["candidate"][key],
                                     f"historical work count differs: {key}, {case}")
@@ -153,14 +153,16 @@ def main() -> int:
                                     "incomplete physical sample files")
                         for index, sample in enumerate(("initial", *[f"tick{i}" for i in range(40)])):
                             raw = {label: (case_dir / label / f"{sample}.bin").read_bytes() for label in pair}
-                            require(raw["pre"] == raw["candidate"], f"same-catalogue physical bytes differ: {case} {sample}")
                             hashes = {label: record["initial_hash"] if index == 0 else record["hashes"][index - 1]
                                       for label, record in pair.items()}
-                            require(fnv(raw["pre"]) == hashes["pre"], "pre-integration physical capture differs")
+                            # The roster grew after the pre-integration source, so its literal bytes can
+                            # differ in one place only: the 32-byte policy identity.
+                            earlier = compare_stream(raw["pre"], raw["candidate"],
+                                digests["pre"], digests["candidate"], hashes["pre"], hashes["candidate"])
                             proof = compare_stream(raw["historical"], raw["candidate"],
                                 digests["historical"], digests["candidate"], hashes["historical"], hashes["candidate"])
                             samples_log.write(json.dumps({"case": case, "sample": sample,
-                                "pre_integration_sha256": hashlib.sha256(raw["pre"]).hexdigest(), **proof}) + "\n")
+                                "pre_integration": earlier, **proof}) + "\n")
                             status["completed_samples"] += 1
                         samples_log.flush()
                         rows.append(case)
@@ -180,7 +182,7 @@ def main() -> int:
         write_literal_report(output)
         status.update(status="PASS", elapsed_seconds=round(time.monotonic() - start, 3),
                       historical_literal_hash_comparison="retained historical failure; not relabelled PASS",
-                      same_catalogue_literal_and_stream_equality="PASS",
+                      pre_integration_policy_substitution_only_stream_equality="PASS",
                       original_405_policy_substitution_only_stream_equality="PASS",
                       worker_parity_and_gas_work_counts="PASS")
         write_json(output / "status.json", status)

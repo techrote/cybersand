@@ -11,10 +11,17 @@ PRE_INTEGRATION = "a0b19ce5944ef4be9ab6a0dd04d975d7e0b21726"
 DOMAIN = b"cybersand-physical-state"
 OLD_CATALOGUE = bytes.fromhex("82b5ab9a6e87ae817072390105052f8a5ac6d0ee22b3301cd973efdfc7fdbad3")
 OLD_CAPABILITY = bytes.fromhex("33c608f875e3d8b5730f1d3b81a54dbeff9579b433e061535610a8bfa276e237")
-CURRENT_CATALOGUE = bytes.fromhex("ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257d")
-CURRENT_CAPABILITY = bytes.fromhex("c957ecf90e193e0ca861a52290630c7bcbdebf74f0bbe7d240f00ac8d3a02f92")
+PRE_CATALOGUE = bytes.fromhex("ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257d")
+PRE_CAPABILITY = bytes.fromhex("c957ecf90e193e0ca861a52290630c7bcbdebf74f0bbe7d240f00ac8d3a02f92")
+# Roster 235 appends materials 198-234. It adds no liquid and changes no liquid row.
+CURRENT_CATALOGUE = bytes.fromhex("008bbca36b6a1276b3835f2ce86786931c811ccd8f227cabe7c130960e2f335d")
+CURRENT_CAPABILITY = bytes.fromhex("8954ae3b85006c07509ba7caa6f264bb62449e5c0865f920da17d2e2265f1d43")
 OLD_LIQUIDS = (3, 8, 12, 16, 20, 21, 24, 30, 32, 33, 36)
 CURRENT_LIQUIDS = OLD_LIQUIDS + (135, 142, 144, 149, 161)
+# Source role: catalogue, capability matrix, liquid rows, material count.
+ROLES = {"historical": (OLD_CATALOGUE, OLD_CAPABILITY, OLD_LIQUIDS, 132),
+         "pre": (PRE_CATALOGUE, PRE_CAPABILITY, CURRENT_LIQUIDS, 198),
+         "candidate": (CURRENT_CATALOGUE, CURRENT_CAPABILITY, CURRENT_LIQUIDS, 235)}
 _native_fnv = None
 
 
@@ -29,11 +36,10 @@ def select_domain(header: str) -> str:
     rows = tuple((int(material), int(family)) for material, family in
                  re.findall(r'\{(\d+),\s*(\d+),\s*"', header))
     count = re.findall(r"array<LiquidRow, (\d+)> kLiquidRows", header)
-    for historical, label in ((True, "historical"), (False, "expanded")):
-        liquids = OLD_LIQUIDS if historical else CURRENT_LIQUIDS
-        if (catalogue == (OLD_CATALOGUE if historical else CURRENT_CATALOGUE) and
-                capability == (OLD_CAPABILITY if historical else CURRENT_CAPABILITY) and
-                descriptors == ["132" if historical else "198"] and count == [str(len(liquids))] and
+    for role, label in (("historical", "historical"), ("candidate", "expanded")):
+        old_catalogue, old_capability, liquids, materials = ROLES[role]
+        if (catalogue == old_catalogue and capability == old_capability and
+                descriptors == [str(materials)] and count == [str(len(liquids))] and
                 rows == tuple((material, 1 if material == 3 else 2) for material in liquids)):
             return label
     raise ValueError("unregistered physical policy domain")
@@ -54,11 +60,9 @@ def require(condition: bool, message: str) -> None:
         raise ValueError(message)
 
 
-def canonical_policy(*, historical: bool, gas: int, variant: int) -> bytes:
+def canonical_policy(*, role: str, gas: int, variant: int) -> bytes:
     require(gas in (0, 1) and variant in (0, 1, 2), "unregistered policy parameters")
-    catalogue, capability, liquids = (
-        (OLD_CATALOGUE, OLD_CAPABILITY, OLD_LIQUIDS) if historical else
-        (CURRENT_CATALOGUE, CURRENT_CAPABILITY, CURRENT_LIQUIDS))
+    catalogue, capability, liquids, _ = ROLES[role]
     value = b"lcb-liquid-policy\0" + struct.pack("<H", 1) + catalogue + capability
     value += struct.pack("<H", len(liquids))
     value += b"".join(struct.pack("<HBB", material, 3 if material == 3 else 2,
@@ -68,8 +72,8 @@ def canonical_policy(*, historical: bool, gas: int, variant: int) -> bytes:
     return value
 
 
-def verify_policy(record: dict, *, historical: bool, gas: int, variant: int) -> bytes:
-    expected = canonical_policy(historical=historical, gas=gas, variant=variant)
+def verify_policy(record: dict, *, role: str, gas: int, variant: int) -> bytes:
+    expected = canonical_policy(role=role, gas=gas, variant=variant)
     require(bytes.fromhex(record["policy_bytes"]) == expected, "unregistered canonical policy bytes")
     digest = hashlib.sha256(expected).digest()
     require(record["policy_hash"] == digest.hex(), "canonical policy SHA256 differs")
@@ -115,10 +119,10 @@ def compare_stream(historical: bytes, current: bytes, old_policy: bytes,
             "policy_substitution_only": True}
 
 
-def compare_same_domain(left: dict, right: dict) -> None:
-    for key in ("policy_bytes", "policy_hash", "hash_version", "initial_hash", "hashes",
-                "gas_seed_cells", "gas_bfs_cells", "gas_relabel_cells"):
-        require(left[key] == right[key], f"same-catalogue literal comparison differs: {key}")
+def compare_work(left: dict, right: dict) -> None:
+    """Hashes of two catalogues always differ; compare_stream proves the bytes behind them."""
+    for key in ("hash_version", "gas_seed_cells", "gas_bfs_cells", "gas_relabel_cells"):
+        require(left[key] == right[key], f"native work comparison differs: {key}")
 
 
 def instrument_world(text: str) -> str:

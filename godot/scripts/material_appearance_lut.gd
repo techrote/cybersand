@@ -5,6 +5,8 @@ extends RefCounted
 # columns are deterministic appearance variants selected from world coordinates.
 # Building this once at startup keeps visual noise out of authoritative Cell
 # state and gives later appearance tooling a resource boundary to replace.
+# By path, so tools that stage this script alone need one more file and no class list.
+const MaterialFinish = preload("res://scripts/material_finish.gd")
 const ATLAS_WIDTH: int = 64
 const ATLAS_HEIGHT: int = 256
 const PROGRAM_WIDTH: int = 4
@@ -670,7 +672,7 @@ static func create_program_image() -> Image:
 		_set_program_row(program, luminous_id, Color(0,0,0,0), Vector2(0,1), Vector2(1,1), Vector2(1,1), Vector2(0.06,0.06), Color(0.35,0.65,0.55,FLAIR_PLANT))
 	# Appended materials draw from the look table. Only their light reaches this program, for
 	# the glow pass, over the same condition range that brings in the live colour.
-	for state: Array in CyberMaterialFinish.STATES:
+	for state: Array in MaterialFinish.STATES:
 		if float(state[12]) < 0.3: continue
 		var light := Color.hex(int(state[9]))
 		_set_program_row(program, int(state[0]), Color(0,0,0,0), Vector2(float(state[10])/255.0,float(state[11])/255.0),

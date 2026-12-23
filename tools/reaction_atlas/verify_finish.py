@@ -1,4 +1,5 @@
-"""verify_finish.py OUT   authored looks through the real picker, mouse, undo, copy, stamp file, save and a fresh process."""
+"""verify_finish.py OUT   authored looks through the real picker, mouse, undo, copy, stamp file, save and a fresh process;
+shipped kit pieces through undo, redo and reopen; one reaction beside its untriggered control, run and reset twice."""
 import sys, verify, build
 from lab_core import *
 def session(out, step, drop=False, plane=None, label='Look-blank', script='finish_session.gd', **more):
@@ -26,7 +27,7 @@ def photograph(out, label, a, views, paint=(), driver='opengl3', step=None, res=
     return {v['name']: out/step/(v['name']+'.png') for v in views}
 if __name__ == '__main__':
     out = Path(sys.argv[1]); shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); blank(out); ok = True
-    for step in ('paint', 'reopen'):
+    for step in ('paint', 'reopen', 'react'):
         r = session(out, step, FINISH_STEP=step, FINISH_WANT=str(out/'paint'/'want.bin'))
         print('##', step, *[l for l in r.splitlines() if l.startswith('LOOK') or 'ERROR' in l or 'FAIL' in l][:60], sep='\n  '); ok &= 'LOOK DONE failures 0' in r
     sys.exit(0 if ok else 1)

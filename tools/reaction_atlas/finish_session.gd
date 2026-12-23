@@ -62,6 +62,9 @@ func run() -> void:
 	await quiet()
 	var editor: Control = wb.paint_editor
 	var whole := Rect2i(20,20,240,135)
+	if OS.get_environment("FINISH_STEP") == "react":
+		await react()
+		print("LOOK DONE failures ",bad); quit(mini(bad,1)); return
 	if OS.get_environment("FINISH_STEP") == "reopen":
 		var want: PackedInt32Array = bytes_to_var(FileAccess.get_file_as_bytes(OS.get_environment("FINISH_WANT")))
 		wb._name.text = "Look-check"
@@ -144,6 +147,23 @@ func run() -> void:
 	editor.undo(); await quiet()
 	await box(Vector2i(100,65),Vector2i(12,12),6)
 	await box(Vector2i(100,85),Vector2i(12,12),6)
+	# ---- a shipped kit piece: placed, undone, redone, then saved with everything else
+	var clear := await cells(whole)
+	editor.refresh_kit()
+	for want_name: String in ["Rimmed window","Lamp that stays lit"]:
+		var at := 0
+		while editor._kit[at].name != want_name: at += 1
+		var piece: Dictionary = editor.Stamps.unpack(editor.Stamps.read(editor._kit[at].path))
+		var spot := Vector2i(182,30) if want_name == "Rimmed window" else Vector2i(182,90)
+		var put := Rect2i(spot,piece.size)
+		say(editor.select_kit(at),"kit "+want_name+" selected")
+		await drag(spot,spot)
+		say(await cells(put) == piece.materials,"kit piece arrives cell for cell, looks included")
+		editor.undo(); await quiet()
+		say(await cells(whole) == clear,"undo removes the kit piece and nothing else")
+		editor.redo(); await quiet()
+		say(await cells(put) == piece.materials,"redo returns the kit piece")
+		clear = await cells(whole)
 	var start := await cells(whole)
 	FileAccess.open(out.path_join("want.bin"),FileAccess.WRITE).store_buffer(var_to_bytes(start))
 	wb._name.text = "Look-check"
@@ -182,3 +202,43 @@ func slice(all: PackedInt32Array, area: Rect2i, part: Rect2i) -> PackedInt32Arra
 	for y: int in part.size.y:
 		for x: int in part.size.x: r.append(all[(part.position.y-area.position.y+y)*area.size.x+part.position.x-area.position.x+x])
 	return r
+func react() -> void:
+	# One reaction recipe twice: the first gets its trigger, the second is the matched control.
+	const Reactions = preload("res://scripts/workbench_reaction_recipes.gd")
+	var stamp: Dictionary = Reactions.stamp(0)
+	var lit := Rect2i(Vector2i(30,30),stamp.size)
+	var control := Rect2i(Vector2i(30,100),stamp.size)
+	for area: Rect2i in [lit,control]:
+		say(wb.paint_editor.select_recipe(0) and wb.paint_editor.paste_at(area.position),str(Reactions.RECIPES[0][0])+" placed")
+		await quiet()
+		say(await cells(area) == stamp.materials,"arrives cell for cell")
+	pick(6,0); wb.paint_editor.select_tool("Rectangle")
+	await drag(lit.position+Vector2i(2,34),lit.position+Vector2i(9,43))
+	var start_lit := await cells(lit)
+	var start_control := await cells(control)
+	say(start_lit != start_control,"only the first has fire in its cup")
+	wb._name.text = "React-check"
+	say(wb.save_setup(),"saved")
+	for run_: int in 2:
+		var from: int = host.latest_snapshot.tick_index
+		await playing(true)
+		while int(host.latest_snapshot.tick_index)-from < 900 and not host.simulation_worker.has_failed(): await process_frame
+		await playing(false)
+		await quiet()
+		var now_lit := await cells(lit)
+		var now_control := await cells(control)
+		print("LOOK run %d: triggered changed %d cells, control changed %d, powder %d and %d" % [run_+1,differ(start_lit,now_lit),differ(start_control,now_control),now_lit.count(26),now_control.count(26)])
+		say(differ(start_lit,now_lit) > 60 and now_lit.count(26) >= 60,"the triggered copy reacted")
+		say(now_control.count(26) == start_control.count(26) and differ(start_control,now_control)*4 < differ(start_lit,now_lit),"the control did not")
+		say(not host.simulation_worker.has_failed(),"World healthy")
+		for i: int in 12: await process_frame
+		await shot(out.path_join("react-%d.png" % run_))
+		var was: int = host.latest_snapshot.physics_world_generation
+		while not wb.load_setup(): await process_frame
+		while host.latest_snapshot.physics_world_generation == was or wb.busy(true): await process_frame
+		await quiet()
+		say(await cells(lit) == start_lit and await cells(control) == start_control,"reset restores both exactly")
+func differ(a: PackedInt32Array, b: PackedInt32Array) -> int:
+	var n := 0
+	for i: int in a.size(): n += int(a[i] != b[i])
+	return n
