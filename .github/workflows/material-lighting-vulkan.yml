@@ -26,6 +26,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
+      max-parallel: 8
       matrix:
         include:
           - {name: tank, jobs: '0'}

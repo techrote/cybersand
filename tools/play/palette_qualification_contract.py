@@ -40,7 +40,7 @@ PROGRAM_PROBE_SHA256 = '9a21543c0cdf2105bf8350a94e7526547eed3a71f3062cee85370601
 # literal source seals prevent a changed producer from choosing its own count.
 VISUAL_PRODUCERS = {
     'guard': ('a328ae32fa5ae78500e6ccf53c4daa285a7eda7a76bbf87f8a4437258326a00c', 34),
-    'material': ('ab7ab3acd2f0f47892d6e786c77656525df1725f0ea0a3765631078247dd1ec2', 198),
+    'material': ('ab7ab3acd2f0f47892d6e786c77656525df1725f0ea0a3765631078247dd1ec2', 235),
 }
 # The original Main probe observes the ordinary authored program, including its
 # existing mask31 construction. These independently derived exact variants are
@@ -81,7 +81,7 @@ VISUAL = (
 )
 SUCCESS = {
  'guard': r'^PALETTE_COMPILE_BOUNDS: PASS$',
- 'material': r'^MATERIAL_PRESENTATION_RENDER: actual pixels passed \(time override, still scenery, anchoring, crossfade endpoints, conditions, all 198 ID slots, invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks\)$',
+ 'material': r'^MATERIAL_PRESENTATION_RENDER: actual pixels passed \(time override, still scenery, anchoring, crossfade endpoints, conditions, all 235 ID slots, invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks\)$',
  'vapour': r'^MATERIAL_VAPOUR_PIPELINE: actual pixels, 26 assertions, 0 failures$',
  'water': r'^WATER_PRESENTATION_RENDER: actual pixels coverage=2/4 at 2x, 8/16 at 4x; oriented right edge passed$',
  'integration': r'^WATER_FEEL_INTEGRATION: 24 policy cases \+ 70 scenario builds/reset/invalid/actions/RG8/authority passed default_hash=.+$',
@@ -683,7 +683,7 @@ def verify_visual_completion(case: dict, log: str, captures: Path, report: dict)
     elif kind == 'material':
         from PIL import Image
         # The source-bound producer paints every allocated slot into 12 columns
-        # of 48x24 swatches. The legacy132 population remains contained in198.
+        # of 48x24 swatches. The legacy 132 and cumulative 198 populations remain contained in 235.
         with Image.open(file(captures, f'material-id-slots-000-{count - 1:03d}.png')) as image:
             require(image.size == (48 * 12, 24 * math.ceil(count / 12)),
                     'Incomplete original material atlas pixels')
