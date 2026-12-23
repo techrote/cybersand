@@ -9989,6 +9989,26 @@ func setup_glow_pipeline() -> void:
 	)
 
 
+# Opt-in relief and local light over the finished picture (Vulkan renderers only). An empty
+# dictionary, or both strengths at zero, removes it. Returns the reason when it cannot run.
+var material_relief: Control
+func set_material_relief(values: Dictionary) -> String:
+	var wanted := float(values.get("relief",0.0)) > 0.0 or float(values.get("light",0.0)) > 0.0
+	if not wanted:
+		if is_instance_valid(material_relief): material_relief.queue_free()
+		material_relief = null
+		return ""
+	if not is_instance_valid(material_relief):
+		material_relief = CyberMaterialRelief.new()
+		if not material_relief.mount(self):
+			var reason: String = material_relief.error
+			material_relief.free()
+			material_relief = null
+			return reason
+	material_relief.settings.merge(values,true)
+	return ""
+
+
 # Single owner of glow state. Desktop/Web input, initialization and level
 # restoration all route here so the flag, overlay and source updates agree.
 func set_glow_enabled(enabled: bool) -> void:

@@ -407,9 +407,8 @@ case RuleKernel::Expansion: {
     case Material::EmberBloom: {
         // b 0 is a dormant bud, 1 a living stem, 2 an open flower.
         if (b == 0U) {
-            if (!heat_neighbour()) return false;
-            if (!contact_chemistry_due) return wait();
-            return put(x, y, material, 20U, 1U);
+            // Woken at the first touch: a flame drifts past faster than the contact lane comes round.
+            return heat_neighbour() ? put(x, y, material, 20U, 1U) : false;
         }
         if (b == 2U) return false;
         if (a == 0U) {
