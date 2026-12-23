@@ -74,6 +74,19 @@ func run() -> void:
 		actors.modulate.a = 0.0
 		await shot("plate-"+tone+"-bare")
 		actors.modulate.a = 1.0
+	# The same with lighting on: a machine takes lamp colour, but from its own cell of light, never from the picture behind it.
+	if not lit.is_empty():
+		var refused: String = host.set_material_relief(lit)
+		if not refused.is_empty(): print("BENCH FAIL ",refused); quit(1); return
+		await process_frame
+		host.world_view.move_child(plate,actors.get_index()-int(plate.get_index() < actors.get_index()))
+		for tone: String in ["black","white"]:
+			plate.color = Color.BLACK if tone == "black" else Color.WHITE
+			await shot("lit-plate-"+tone)
+			actors.modulate.a = 0.0
+			await shot("lit-plate-"+tone+"-bare")
+			actors.modulate.a = 1.0
+		host.set_material_relief({})
 	plate.queue_free()
 	await process_frame
 	for arm: String in ["off","on","again"]+(["off-old","on-old"]):

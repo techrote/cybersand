@@ -27,7 +27,7 @@ def draw():
     # a lake in a hanging bowl for the float plane and the water bomber
     P.rect(980, 880, 300, 60, ROCK).rect(990, 880, 280, 42, 'water'); P.rect(980, 876, 10, 8, PALE).rect(1270, 876, 10, 8, PALE); [cable(D, x, 700, q, 878, 10) for x, q in ((1040, 984), (1220, 1276))]; D.ell(1130, 640, 150, 52, 'paint-bone'.replace('paint-bone', BONE)).ell(1130, 628, 140, 34, 'silk').rect(1050, 690, 160, 16, 'walnut-panel'); [D.rect(x, 694, 9, 6, AM) for x in range(1060, 1200, 18)]; D.poly([(1262, 610), (1300, 578), (1300, 700), (1262, 668)], 'painted-steel@paint-oxide')
     hoop_gate(m, 800, 90, 520, AM, 'OUT'); hoop_gate(m, 1560, 90, 520, CY, 'FAR'); hoop_gate(m, 860, 560, 790, MG, 'HOME') if False else None; hoop_gate(m, 640, 300, 600, 'neon-magenta', 'HOME')
-    m.actor('pxf_wisp', 250, 420, assist='attitude'); [m.ride(k, t) for k, t in FLYERS]
+    m.actor('pxf_wisp', 250, 300, assist='attitude'); [m.ride(k, t) for k, t in FLYERS]
     m.step('Out', 800, 100, 40, 420, 'Through the amber hoop, any height.'); m.step('Far', 1560, 100, 40, 420, 'Then the blue one.'); m.step('Home', 640, 312, 40, 286, 'Turn round. Upside down is allowed.'); m.step('Down', 120, APRON-50, 420, 50, 'Back on the apron, however you like.')
     m.fx('haze', 'F', 0, 640, W, 160, (1., 1., 1., .35), 20, 6., .4, (1., 0.)); m.view = [40, 330, 480, 270]; return m
 FLY = [dict(fly=[(330, 330), (820, 320, 40), (1240, 300, 60), (1590, 300, 40), (1640, 420, 50), (1200, 480, 70), (820, 470, 50), (650, 460, 40), (420, 500, 50), (360, 618, 20)], limit=1500, speed=150, strict=True, shot='f1'), dict(keys=[], max=240, shot='f2')]

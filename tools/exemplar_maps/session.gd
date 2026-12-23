@@ -199,6 +199,8 @@ func drive(job: Dictionary) -> void:
 				if tick-int(hopped[h]) == int(step.get("hold",16)): key("Space",false)
 				if step.get("twice",false) and tick-int(hopped[h]) == 26: key("Space",true)
 				if step.get("twice",false) and tick-int(hopped[h]) == 40: key("Space",false)
+			# "cruise":{"y":330,"lift":["W"]} holds a height by hand: lift below it, let go above it
+			if step.has("cruise"): for k: String in step.cruise.lift: key(k,pose().position.y > float(step.cruise.y) and pose().get("linear_velocity",pose().get("velocity",Vector2.ZERO)).y > -70.0)
 			# "tap":{key:[period,hold]} presses a key in a steady rhythm
 			for k: String in step.get("tap",{}): key(k,(int(host.latest_snapshot.tick_index)-from)%int(step.tap[k][0]) < int(step.tap[k][1]))
 			# "unstick": a player who has gone nowhere for a second taps jump; every such tap is reported

@@ -63,7 +63,7 @@ func show_machines(as_painted: bool, contact: bool) -> void:
 
 func _present_art() -> void:
 	if _is_water_layer: return
-	var wanted := painted and not _parts.is_empty() and CyberActorArt.ready_art()
+	var wanted := painted and _parts.any(func(part: Dictionary) -> bool: return CyberActorArt.paints(str(part.get("model",""))))
 	if not wanted:
 		if art != null and art.visible:
 			art.present([],_origin,_view_size,size,{})
@@ -79,7 +79,8 @@ func _present_art() -> void:
 	if world != null and world.get_shader_parameter("current_world_texture") is Texture2D:
 		scene = {"cells":world.get_shader_parameter("current_world_texture"),"world_size":world.get_shader_parameter("world_size_px")}
 		if is_instance_valid(host.material_relief) and host.material_relief.visible: scene.merge(host.material_relief.arriving_light())
-	scene["clock"] = float(scene.get("clock",fmod(Time.get_ticks_msec()/1000.0,3600.0)))
+	# World time, so a paused World holds its waterline and flames still.
+	scene["clock"] = fmod(float(host.latest_snapshot.tick_index)/60.0,3600.0) if host != null and host.get("latest_snapshot") != null else 0.0
 	art.present(_parts,_origin,_view_size,size,scene)
 
 

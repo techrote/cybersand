@@ -7,10 +7,10 @@ sys.path.insert(0, str(maps.Path(__file__).resolve().parents[1]/'actor_art'))
 HOP = {**{k: {'Space': [40, 22]} for k in 'runner scout crawler rocker stuntbuggy trialsbike acrobat springjack skatesail jev rocketjumper bellows hammerhead ripper scrabbler dropbot walljumper clamberer claude magpie pouncer bonsai inchworm digger'.split()}, **{k: {'Space': [90, 60], 'Shift': [90, 0]} for k in ()}}
 def drive(name, k):
     if name == 'updraft':
-        lift = {'gemini': ['Space', 'Shift', 'D'], 'qwen': ['W', 'D', 'Space'], 'arcadelander': ['W'], 'jetbarrel': ['W', 'C']}.get(k, ['W', 'D'])
-        if k in ('pxf_helix', 'pxf_wisp', 'arcadelander', 'jetbarrel'): return [dict(fly=[(330, 330), (820, 320, 40), (1240, 300, 60), (1590, 300, 40)], limit=1500, speed=110, strict=True)]
+        if k in ('pxf_helix', 'pxf_wisp', 'arcadelander', 'jetbarrel'): return [dict(fly=[(330, 330), (820, 320, 40), (1240, 300, 60), (1640, 300, 40)], limit=1500, speed=110, strict=True)]
         if k.startswith('pxf'): return [dict(keys=['W'], until='step>=2', max=1200, shot='end')]
-        return [dict(keys=lift[:1] if len(lift) < 3 else lift, max=70), dict(keys=lift, until='step>=2', max=1800, shot='end')] if k not in ('groundeffect',) else [dict(keys=lift, until='step>=1', max=900, shot='end')]
+        lift = {'gemini': ['Space', 'Shift'], 'qwen': ['W', 'Space'], 'copter': ['W', 'Space'], 'groundeffect': ['W', 'Space']}.get(k, ['W'])
+        return [*([dict(keys=['C'], max=8), dict(keys=[], max=20)] if k in ('qwen', 'astra') else []), dict(keys=['D'], cruise=dict(y=330, lift=lift), until='step>=2', max=2400, shot='end')]
     keys = ['W'] if k in ('stuntbuggy', 'trialsbike') else ['D']; q = dict(tap=HOP[k]) if k in HOP else {}
     if k in ('gyrocrate', 'monowheel', 'pendulum', 'gyrosled'): keys = ['D', 'Space']; q = dict(tap={'Shift': [90, 10]})
     return [dict(keys=keys, until='step>=7', max=4200, shot='end', **q)]

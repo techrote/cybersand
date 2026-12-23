@@ -29,6 +29,7 @@ var _origin := Vector2.ZERO
 var _scale := Vector2.ONE
 var _tone := Color.WHITE
 var _trail := {}
+var _clock := 0.0
 var lamps: Array[Dictionary] = []     # what this frame's machines shine on the World
 var drawn := {}                       # actor ids painted this frame
 
@@ -83,6 +84,7 @@ func present(parts: Array, origin: Vector2, view: Vector2, area: Vector2, scene:
 	if not ready_art() or view.x <= 0.0 or view.y <= 0.0 or area.x <= 0.0 or area.y <= 0.0:
 		_flush(area)
 		return
+	_clock = float(scene.get("clock",0.0))
 	_origin = origin
 	_scale = area/view
 	var known := scene.get("cells") is Texture2D
@@ -262,7 +264,7 @@ func _plumes(look: Dictionary, pose: Dictionary, thrust: float, charge: float, l
 		var push := thrust if jet[5] == "thrust" else clampf(1.0-charge*4.0,0.0,1.0)*thrust
 		if push < 0.06: continue
 		var at: Transform2D = pose[jet[0]]
-		var flick := 0.86+0.14*sin(Time.get_ticks_msec()*0.047+float(jet[1][0])*3.0)
+		var flick := 0.86+0.14*sin(_clock*47.0+float(jet[1][0])*3.0)
 		var from := at*Vector2(jet[1][0],jet[1][1])
 		var to := from+at.basis_xform(Vector2(jet[2][0],jet[2][1]))*float(jet[3])*(0.25+0.75*push)*flick
 		_between(from,to,_data.regions[jet[6]],float(jet[4]),_pack(1.4,0.0,0.35+0.6*push))
@@ -278,9 +280,9 @@ func _broken(parts: Array, region: Array, craft: Transform2D, light: float) -> v
 
 func _after_image(id: int, start: int, cue: Dictionary) -> void:
 	var speed := Vector2(cue.get("velocity",Vector2.ZERO)).length()
-	var now := Time.get_ticks_msec()
+	var now := int(_clock*1000.0)
 	var trail: Array = _trail.get_or_add(id,[])
-	if trail.is_empty() or now-int(trail[-1][0]) >= 45:
+	if trail.is_empty() or absi(now-int(trail[-1][0])) >= 45:
 		var world := PackedVector2Array()
 		for i: int in range(start,_points.size()): world.append(_points[i]/_scale+_origin)
 		trail.append([now,world,_uvs.slice(start),speed])
