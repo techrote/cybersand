@@ -331,6 +331,7 @@ func shift() -> bool:
 	var ok := await play(job.drive)
 	hold([])
 	note("report",ui.demolition.report)
+	if ui.demolition != null: note("shift events",ui.demolition.events)
 	return ok
 
 func again() -> bool:

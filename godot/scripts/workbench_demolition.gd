@@ -35,6 +35,8 @@ var report: Dictionary = {}
 var fuse_tick := -1
 var core_tick := -1 # Turn the core was delivered at the lift.
 var _lifting := 0
+var _loaded := false
+var _spilled := 0
 var lift := "" # "high" or "low", wherever the core was handed over.
 var _stock := false
 var _power_box: CheckButton
@@ -197,6 +199,8 @@ func _adopt(request: Dictionary) -> void:
 	core_tick = -1
 	aboard = 0
 	_lifting = 0
+	_loaded = false
+	_spilled = 0
 	lift = ""
 	_fired.clear()
 	_over = 0
@@ -279,6 +283,14 @@ func completed_step() -> void:
 	# Delivered means brought: for half a second, stopped inside a lift bay, the
 	# core rested on the deck or hung on the machine's own line.
 	var towing: bool = _towing_core()
+	# Half a second off the deck is a spill, not a bounce. Say it once each time.
+	if aboard > 30: _loaded = true
+	_spilled = _spilled+1 if _loaded and aboard == 0 and not towing and core_tick < 0 else 0
+	if _spilled == 30:
+		_loaded = false
+		_note("spill",{"at":at+core})
+		# The stock setup has no working line.
+		_say("The core is off. Point at it and press V to winch it." if ride == "pixeltank_scout_virtual" and not _stock else "The core is off.")
 	var bay := "high" if _zone("high").has_point(at+core) else "low" if _zone("lift").has_point(at+core) else ""
 	var parked: bool = (aboard > 30 or towing) and not bay.is_empty() and Vector2(wb.body_state(PILOT).linear_velocity).length() < 4.0
 	_lifting = _lifting+1 if parked else 0

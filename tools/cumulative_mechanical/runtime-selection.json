@@ -33,11 +33,11 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "57e80bdca623a168647cd0a0084de482fff52b57",
-        "run_id": 51320978127,
-        "artifact_id": 17658891272,
-        "zip_sha256": "233eb46641b539b8d266b908b552028377690f410116645b732ac21cf6102008",
-        "artifact_name": "cumulative-runtime-native-linux-51320978127-1",
+        "source": "39cf50ea5d094dd5dff7888737734537524457a6",
+        "run_id": 51453747271,
+        "artifact_id": 17715375044,
+        "zip_sha256": "1e241ef4e8d8d89a2613160b827ab1138a79df2e153dd251f4fdb246e2d5fbe7",
+        "artifact_name": "cumulative-runtime-native-linux-51453747271-1",
         "manifest_member": "native-candidate.json"
       }
     },
@@ -51,11 +51,11 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "57e80bdca623a168647cd0a0084de482fff52b57",
-        "run_id": 51320978127,
-        "artifact_id": 17658235689,
-        "zip_sha256": "d6ecb949a1f491d58a173b001fd1350259b512dd14f3043ccf68b757ad8354e3",
-        "artifact_name": "cumulative-runtime-native-windows-51320978127-1",
+        "source": "39cf50ea5d094dd5dff7888737734537524457a6",
+        "run_id": 51453747271,
+        "artifact_id": 17712854231,
+        "zip_sha256": "b7fa2e49aef48d0b2395dc92090d2a87ad898796be32548e7224292ecd410fd8",
+        "artifact_name": "cumulative-runtime-native-windows-51453747271-1",
         "manifest_member": "native-candidate.json"
       }
     }
@@ -138,5 +138,29 @@
       }
     },
     "scope": "198-material runtimes shipped by PR 1067. Superseded by the 235-material builds; no earlier receipt is relabelled."
+  },
+  "historical_pre_demolition_selection": {
+    "native_source": "57e80bdca623a168647cd0a0084de482fff52b57",
+    "native_run_id": 51320978127,
+    "selection_sha256": "7222c49ed00bac117c7833a3166f3da643f07fa9945ba9d55058da4ad3c8067f",
+    "platforms": {
+      "linux": {
+        "source": "57e80bdca623a168647cd0a0084de482fff52b57",
+        "run_id": 51320978127,
+        "artifact_id": 17658891272,
+        "zip_sha256": "233eb46641b539b8d266b908b552028377690f410116645b732ac21cf6102008",
+        "artifact_name": "cumulative-runtime-native-linux-51320978127-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "57e80bdca623a168647cd0a0084de482fff52b57",
+        "run_id": 51320978127,
+        "artifact_id": 17658235689,
+        "zip_sha256": "d6ecb949a1f491d58a173b001fd1350259b512dd14f3043ccf68b757ad8354e3",
+        "artifact_name": "cumulative-runtime-native-windows-51320978127-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "235-material runtimes shipped by PR 1068. Superseded by the ObjectShard raster and plan reuse builds; no earlier receipt is relabelled."
   }
 }

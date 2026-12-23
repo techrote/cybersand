@@ -25,6 +25,7 @@ Open it from **Commands · Demolition Shift · choose a job**, or launch with
 | Backspace | Restart: the uncut site, new pieces, new machine, new physics space |
 | P | Pause |
 | Hold the drive key | Crawl, then cruise, then a hard shove when the bar turns red |
+| V | Scout: throw the winch line at the pointer, or let go |
 | Torch switch | Off gives the mouse back to painting |
 
 - **Core run** (Scout). Drop the deck, load the core, carry it over the sump.
@@ -70,6 +71,29 @@ a switch for it. Weight, bite, engine, brake and deck hold are separate numbers.
   opposite pull. Ordinary maps are unchanged.
 - An unmoved piece keeps its raster, its accepted plan and its carrier list while
   the World revision and composition receipt prove nothing changed.
+
+## Cost
+
+Matched runs on 23 December 2026, headless at a fixed 60 Hz, one at a time on a
+Windows desktop that other work was also using. Both builds share source, compiler, seed, start and
+key presses. The control has only the reuse switched off. Each figure pools two
+runs, ordered control, new, new, control. Every pose matched on every turn.
+
+| Scene | Loose pieces, most | Median turn, ms | 99th percentile, ms | Turns over 16.7 ms |
+|---|---|---|---|---|
+| Scout over one slab | 1 | 6.6 → 6.1 | 12.7 → 14.2 | 0% → 1% |
+| Twelve slabs at rest | 12 | 13.9 → 10.3 | 21.6 → 24.1 | 6% → 9% |
+| Twelve slabs tumbling | 12 | 16.0 → 16.6 | 24.5 → 24.6 | 33% → 48% |
+| Core run, repeated cuts | 6 | 12.5 → 10.0 | 23.8 → 20.2 | 7% → 3% |
+| Buggy route, roof chain and return | 12 | 22.7 → 17.8 | 45.7 → 37.9 | 98% → 57% |
+
+**Tumbling costs more.** When every piece moves every segment there is nothing to
+reuse, and keeping the lists costs about 0.6 ms. The slowest single turns, up to
+180 ms, are cuts that free large pieces. They did not improve in the chain.
+
+Rapier itself takes about 1 ms of a heavy turn. Moving live rubble into native
+cells would therefore not address the main cost, so it was not attempted. The
+raw figures are in `tools/demolition/evidence/matched-cost.json`.
 
 ## Limits
 

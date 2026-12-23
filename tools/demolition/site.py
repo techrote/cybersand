@@ -89,7 +89,7 @@ def draw():
 JOBS = [dict(id='core', name='Core run', ride='pixeltank_scout_virtual', brief='Load the core, carry it over the sump and up to the high lift. The low lift is the safe way out. Keep the plug hanging.', goals=['core', 'plug', 'out']),
         dict(id='road', name='Clear the road', ride='stuntbuggy', brief='Open the direct road and clock out. Fastest wins; drop what you like.', goals=['direct', 'out'], medals=[45, 60, 90]),
         dict(id='jam', name='Jammed road', ride='trialsbike', brief='Last shift cut the plug high. Free the road and clock out.', goals=['direct', 'out'], medals=[50, 65, 95], jam=True)]
-RIDES = [('pixeltank_scout_virtual', 46, 'Scout: tap or hold D for a crawl, keep holding and it cruises, hold past the red and it launches. Shift keeps it in crawl. S stops it dead.'),
+RIDES = [('pixeltank_scout_virtual', 46, 'Scout: tap or hold D for a crawl, keep holding and it cruises, hold past the red and it launches. Shift keeps it in crawl. S stops it dead. If the load goes, point at it and press V for the winch.'),
          ('gyrocrate', 42, 'Gyrocrate: hold Space to wind the flywheel. It shoves whatever it leans on and keeps shoving after you let go. Steer against it to grind it down, or Shift to spend it on a hop.'),
          ('stuntbuggy', 62, 'Loose Cannon: goes anywhere, at any speed you can hold. W and S drive; the longer you hold, the harder it goes. A and D pitch it. The tyres climb walls. Shift stops it.'),
          ('trialsbike', 44, 'Trials Rat: the best climber. Hold Space to load the hop, let go to spend it; the last bit of charge throws it over backwards. A and D pitch it.'),
