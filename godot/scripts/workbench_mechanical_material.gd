@@ -532,28 +532,13 @@ func _member_at(cell: Vector2i, poses: Array) -> Vector2i:
 	return Vector2i(0,material if material in COHERENT_MATERIAL_IDS else 0)
 
 
-# Every World cell a small loose piece covers, or nothing if it is too big. A
-# turned piece can keep a few aliased cells; it is then only smaller.
-func _scrap(id: int) -> Array:
-	var shard := _shard(id)
-	if shard.is_empty() or int(shard.get("structural",0)) > SCRAP_CELLS: return []
-	var pose := Transform2D(float(shard.rotation),Vector2(float(shard.position_x),float(shard.position_y)))
-	var cells: Dictionary = {}
-	for index: int in range(int(shard.width)*int(shard.height)):
-		if int(shard.roles[index]) == 1:
-			cells[Vector2i((pose*(Vector2(index%int(shard.width),index/int(shard.width))+Vector2(0.5,0.5))).floor())] = true
-	return cells.keys()
-
-
 func cut_plan(at: Vector2i) -> Dictionary:
 	if not _boundary() or not _bounds.has_point(at): return {"reason":"cut_boundary"}
 	var poses := _poses()
 	var member := _member_at(at,poses)
 	if member.y == 0: return {"reason":"nothing_to_cut"}
-	if member.x > 0:
-		var scrap := _scrap(member.x)
-		if not scrap.is_empty():
-			return {"accepted":true,"body_id":member.x,"material":member.y,"cells":scrap,"length":0.0,"from":at,"to":at,"scrap":true}
+	if member.x > 0 and int(_shard(member.x).get("structural",0)) <= SCRAP_CELLS:
+		return {"accepted":true,"body_id":member.x,"material":member.y,"cells":_band_cells(member.x),"length":0.0,"from":at,"to":at,"scrap":true}
 	var best: Array = []
 	for way: Vector2i in CUT_WAYS:
 		var ends: Array = []
@@ -583,6 +568,8 @@ func cut_plan(at: Vector2i) -> Dictionary:
 			if absf(offset.cross(along)) > CUT_WIDTH*0.5: continue
 			var there := _member_at(Vector2i(x,y),poses)
 			if there.x == member.x and there.y != 0: cells[Vector2i(x,y)] = there.y
+	if member.x > 0: return {"accepted":true,"body_id":member.x,"material":member.y,"cells":_band_cells(member.x,at,along,box),"length":best[0],
+		"from":last,"to":first}
 	return {"accepted":true,"body_id":member.x,"material":member.y,"cells":cells.keys(),"length":best[0],
 		"from":last,"to":first}
 
@@ -622,26 +609,35 @@ func _erase_fixed(cells: Array) -> Dictionary:
 		"position":cells[0],"target":{},"observation":{"world_revision":int(_world.revision)}}))
 
 
-# Every target carries the exact cell it expects. World cells that a turned body
-# maps onto itself go in one batch; nothing is written if any witness moved.
-func _erase_owned(id: int, cells: Array, only: PackedInt32Array = PackedInt32Array()) -> Dictionary:
+# Local structural cells of one body whose centres lie in a cut band, or all of
+# them. Working on the body's own grid leaves no hidden cell behind a turned cut.
+func _band_cells(id: int, at := Vector2i.ZERO, along := Vector2.ZERO, box := Rect2i()) -> PackedInt32Array:
 	var shard := _shard(id)
-	if shard.is_empty(): return {"ok":false,"outcome":"cut_body_retired"}
 	var pose := Transform2D(float(shard.rotation),Vector2(float(shard.position_x),float(shard.position_y)))
-	var inverse := pose.affine_inverse()
-	var identity := _edit_identity().merged({"session":int(_owner._material_session),"owner_epoch":0,"transport_generation":0})
+	var width := int(shard.width)
+	var result := PackedInt32Array()
+	for index: int in shard.roles.size():
+		if int(shard.roles[index]) != 1: continue
+		if along != Vector2.ZERO:
+			var spot: Vector2 = pose*(Vector2(index%width,index/width)+Vector2(0.5,0.5))
+			if not Rect2(box).has_point(spot) or absf((spot-Vector2(at)-Vector2(0.5,0.5)).cross(along)) > CUT_WIDTH*0.5: continue
+		result.append(index)
+	return result
+
+
+# Every target carries the exact cell it expects. The batch is one geometry
+# rebuild, and nothing is written if any witness moved.
+func _erase_owned(id: int, cells: PackedInt32Array) -> Dictionary:
+	var shard := _shard(id)
+	if shard.is_empty() or cells.is_empty(): return {"ok":false,"outcome":"cut_empty"}
+	var pose := Transform2D(float(shard.rotation),Vector2(float(shard.position_x),float(shard.position_y)))
+	var identity := _edit_identity().merged({"session":int(_owner._material_session),"owner_epoch":0,"transport_generation":0,"local_cells":true})
+	var width := int(shard.width)
 	var targets: Array = []
-	var seen: Dictionary = {}
-	var poses := _poses()
-	for cell: Vector2i in cells:
-		var local := Vector2i((inverse * (Vector2(cell)+Vector2(0.5,0.5))).floor())
-		if local.x < 0 or local.y < 0 or local.x >= int(shard.width) or local.y >= int(shard.height): continue
-		var index: int = local.y*int(shard.width)+local.x
-		if seen.has(index) or int(shard.roles[index]) != 1: continue
-		if _member_at(cell,poses).x != id or (not only.is_empty() and index not in only): continue
-		seen[index] = true
-		targets.append({"position":cell,"owner":id,"cell":index,"generation":int(shard.generation),
-			"body_generation":int(shard.body_generation),"geometry_revision":int(shard.geometry_revision),
+	for index: int in cells:
+		if index < 0 or index >= shard.roles.size() or int(shard.roles[index]) != 1: continue
+		targets.append({"position":Vector2i((pose*(Vector2(index%width,index/width)+Vector2(0.5,0.5))).floor()),"owner":id,"cell":index,
+			"generation":int(shard.generation),"body_generation":int(shard.body_generation),"geometry_revision":int(shard.geometry_revision),
 			"pose_serial":int(shard.pose_serial),"material_revision":int(shard.material_revision),
 			"incarnation":int(shard.incarnations[index]),"session":identity.session,"owner_epoch":0,
 			"shard_session":identity.shard_session,"world_incarnation":identity.world_incarnation,
@@ -675,15 +671,10 @@ func _split(id: int) -> Dictionary:
 	for shard: Dictionary in _frame.get("shards",[]):
 		before_ids[int(shard.id)] = true
 	var structural_before: int = int(original.get("structural",0))
-	# The line goes in one witnessed batch with one geometry rebuild. A turned
-	# body can hide a few of its cells from the World grid; those, and the whole
-	# line if the batch is refused, take the single-cell path below.
-	var pose := Transform2D(float(original.rotation),Vector2(float(original.position_x),float(original.position_y)))
-	var line: Array = []
-	for cell: int in plan.cells:
-		line.append(Vector2i((pose*(Vector2(cell%width,cell/width)+Vector2(0.5,0.5))).floor()))
+	# The line goes in one witnessed batch with one geometry rebuild. If the
+	# batch is refused, nothing was written and the single-cell path below runs.
 	_note_parent(id)
-	var batch: Dictionary = _erase_owned(id,line,plan.cells) if split_in_one else {}
+	var batch: Dictionary = _erase_owned(id,plan.cells) if split_in_one else {}
 	var removed: int = int(batch.get("removed_cells",0)) if batch.get("ok",false) else 0
 	if batch.get("partial",false): return _hold("material_split_partial",batch)
 	if removed > 0:

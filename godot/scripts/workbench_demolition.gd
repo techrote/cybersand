@@ -32,7 +32,8 @@ var events: Array[Dictionary] = []
 var ridden: Dictionary = {} # Live body id -> turns the pilot stood on it.
 var report: Dictionary = {}
 var fuse_tick := -1
-var core_tick := -1 # First turn the core had settled on the pilot's deck.
+var core_tick := -1 # Turn the core was delivered at the lift.
+var _lifting := 0
 var aboard := 0
 var restart_usec := 0
 var _fired := 0
@@ -88,6 +89,9 @@ static func build(data: Dictionary, model: String, policy: PackedInt32Array) -> 
 		var feet: float = Catalog.bounds(str(place[0])).end.y
 		var actor: Dictionary = Setup.instance(str(place[0]),doc.actors.size()+1,Vector2(float(place[1][0]),float(place[1][1])-feet-1.0))
 		Maps.hand_over(actor)
+		if place[0] == Setup.BARREL: # Lying down it rides on a deck; standing it topples.
+			actor["spawn_rotation_degrees"] = 90.0
+			actor.spawn[1] = float(place[1][1])-Catalog.bounds(Setup.BARREL).size.x*0.5-1.0
 		doc.actors.append(actor)
 	doc.next_id = doc.actors.size()+1
 	doc.selected = PILOT
@@ -176,6 +180,7 @@ func _adopt(request: Dictionary) -> void:
 	fuse_tick = -1
 	core_tick = -1
 	aboard = 0
+	_lifting = 0
 	_fired = 0
 	_over = 0
 	_tries = 0
@@ -251,10 +256,15 @@ func completed_step() -> void:
 		ridden[body] = int(ridden.get(body,0))+1
 	var core := _position(CORE)-at
 	aboard = aboard+1 if absf(core.x) < 24.0 and core.y < -4.0 and core.y > -21.0 else 0
-	if aboard == 20 and core_tick < 0:
+	if aboard == 20 and core_tick < 0: _say("Core aboard. Drive gently to the core lift.")
+	# Delivered means carried: the core has rested on the deck, inside the lift
+	# bay, with the machine stopped, for half a second.
+	var parked: bool = aboard > 30 and _zone("lift").has_point(at+core) and Vector2(wb.body_state(PILOT).linear_velocity).length() < 4.0
+	_lifting = _lifting+1 if parked else 0
+	if _lifting == 30 and core_tick < 0:
 		core_tick = tick
-		_note("core",{"at":at+core})
-		_say("Core aboard. Drive gently.")
+		_note("core",{"at":at+core,"carried":aboard})
+		_say("Core on the lift.")
 	if fuse_tick < 0 and _zone("fuse").has_point(at):
 		fuse_tick = tick
 		_note("fuse",{"at":at})
@@ -393,16 +403,15 @@ func _finish() -> void:
 	for row: Dictionary in site.keep: kept[row.id] = float(_member_cells(row.region))/maxf(1.0,float(_baseline[row.id])) >= 0.9
 	var roads: Dictionary = {}
 	for row: Dictionary in site.ways: roads[row.id] = survey(row)
-	var home: bool = _zone("out").grow(24.0).has_point(_position(CORE))
 	var met: Dictionary = {}
 	for goal: String in job.goals:
-		met[goal] = home if goal == "core" else true if goal == "out" else bool(roads[goal].open) if roads.has(goal) else bool(kept.get(goal,false))
+		met[goal] = core_tick >= 0 if goal == "core" else true if goal == "out" else bool(roads[goal].open) if roads.has(goal) else bool(kept.get(goal,false))
 	var seconds := ticks()/60.0
 	var medal := ""
 	if not met.values().has(false):
 		var times: Array = job.get("medals",[])
 		medal = ["Gold","Silver","Bronze","Done"][times.reduce(func(sum: int, limit: float) -> int: return sum+int(seconds > limit),0)] if not times.is_empty() else "Done"
-	report = {"job":job.id,"ride":ride,"ticks":ticks(),"seconds":snappedf(seconds,0.1),"met":met,"medal":medal,"kept":kept,"roads":roads,"core":home,
+	report = {"job":job.id,"ride":ride,"ticks":ticks(),"seconds":snappedf(seconds,0.1),"met":met,"medal":medal,"kept":kept,"roads":roads,"core":core_tick >= 0,
 		"cuts":cuts.duplicate(true),"ridden":ridden.duplicate(),"events":events.duplicate(true)}
 	_debrief()
 
@@ -511,7 +520,7 @@ func _debrief() -> void:
 	_title.text = "%s · %s · %.1f s" % [job.name,report.medal if not str(report.medal).is_empty() else "Not finished",report.seconds]
 	_go.text = "Again"
 	var lines: Array[String] = []
-	var names := {"core":"Core home","out":"Clocked out"}
+	var names := {"core":"Core on the lift","out":"Clocked out"}
 	for row: Dictionary in site.keep+site.ways: names[row.id] = str(row.name)+(" still standing" if site.keep.has(row) else " open")
 	lines.append("Job: "+", ".join(job.goals.map(func(goal: String) -> String: return ("✓ " if report.met[goal] else "✗ ")+str(names[goal]))))
 	var standing: Array = site.keep.filter(func(row: Dictionary) -> bool: return report.kept[row.id]).map(func(row: Dictionary) -> String: return str(row.name))
@@ -577,7 +586,7 @@ func _process(_delta: float) -> void:
 	if not running(): return
 	var ctl := _controller()
 	if ctl != null and not ctl.fault.is_empty(): _say("Structures held: "+ctl.fault+" · Backspace restarts.",2000)
-	var goals: Array = job.goals.map(func(goal: String) -> String: return {"core":"bring the core home","plug":"keep the plug","direct":"open the direct road","out":"clock out"}[goal])
+	var goals: Array = job.goals.map(func(goal: String) -> String: return {"core":"core to the lift","plug":"keep the plug","direct":"open the direct road","out":"clock out"}[goal])
 	_status.text = "%s   %.1f s   %d cuts   %s" % [job.name,ticks()/60.0,cuts.size(),"  ·  ".join(goals)]
 	if phase in [Phase.READY,Phase.PLAYING] and torch and ctl != null and ctl.active() and Engine.get_process_frames() % 4 == 0:
 		var cell: Vector2i = wb.host.world_cell_from_pointer_position(wb.host.world_view.get_local_mouse_position(),true)
@@ -609,7 +618,9 @@ func _draw() -> void:
 				draw_line(tip,tip-Vector2(0,corner.y*6.0),ink,2)
 			if near: _tag(font,middle+Vector2(20,-6),str(row.name),ink,area)
 		if _plan.get("accepted",false):
-			for cell: Vector2i in _plan.cells: draw_rect(Rect2(place.call(Vector2(cell)),scale_px),Color("ff6a3dcc"))
+			var cut_ink := Color("ff6a3dcc")
+			if _plan.get("scrap",false): draw_arc(place.call(Vector2(_plan.from)),16.0,0.0,TAU,24,cut_ink,3.0)
+			else: draw_line(place.call(Vector2(_plan.from)+Vector2(0.5,0.5)),place.call(Vector2(_plan.to)+Vector2(0.5,0.5)),cut_ink,maxf(3.0,3.0*scale_px.x))
 	if Time.get_ticks_msec() < _notice_until and not _card.visible:
 		var width := font.get_string_size(_notice,HORIZONTAL_ALIGNMENT_LEFT,-1,18).x+28
 		var corner := Vector2(area.get_center().x-width/2,area.position.y+44)

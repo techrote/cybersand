@@ -708,6 +708,13 @@ Dictionary CyberObjectShardLab::workbench_batch_action(const Dictionary& request
             if (request.get("target",Variant()).get_type()!=Variant::DICTIONARY ||
                 targets[0].get_type()!=Variant::DICTIONARY || request["target"]!=targets[0])
                 return refusal("InvalidBatchFirstTarget");
+            // A turned body has cells that no World cell centre falls in, so the
+            // visible picker can never name them. A caller editing the body
+            // itself may state its local cells. Every pose, geometry, material
+            // and incarnation witness below still applies to each one.
+            const Variant local_value=request.get("local_cells",false);
+            if (local_value.get_type()!=Variant::BOOL) return refusal("InvalidBatchTargets");
+            const bool local_cells=local_value;
             std::vector<os::ShardEditRequest> copied;
             copied.reserve(static_cast<std::size_t>(targets.size()));
             for (int64_t at=0;at<targets.size();++at) {
@@ -733,7 +740,10 @@ Dictionary CyberObjectShardLab::workbench_batch_action(const Dictionary& request
                 // the documented foreground order in the Workbench overlay.
                 const Vector2i position=target["position"];
                 const auto visible=foreground(position);
-                if (!visible.structural || visible.owner!=parsed.shard.id || visible.cell!=parsed.cell) return refusal("Stale");
+                if (local_cells) {
+                    const auto* owner=coordinator_->registry().find(parsed.shard);
+                    if (!owner || parsed.cell>=owner->area() || !owner->structural(parsed.cell)) return refusal("Stale");
+                } else if (!visible.structural || visible.owner!=parsed.shard.id || visible.cell!=parsed.cell) return refusal("Stale");
                 copied.push_back(parsed);
             }
             const auto applied=coordinator_->act_on_shard_batch(copied,action,selection);

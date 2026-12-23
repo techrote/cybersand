@@ -69,7 +69,7 @@ func stations() -> Array:
 		for w: Dictionary in host.physical_actor_session._rigs[slot]._observation.get("pixeltanks",{}).get("wheels",[]):
 			if not w.get("contact",false): continue
 			var under := 0
-			if w.get("dynamic_support",false): under = int(ctl.material.inspect(Vector2i((Vector2(w.point)-Vector2(w.normal)*0.75).floor())).get("body_id",-1))
+			if w.get("dynamic_support",false): under = ctl.material._member_at(Vector2i((Vector2(w.point)-Vector2(w.normal)*0.75).floor()),ctl.material._poses()).x
 			r.append([int(a.id),under,snappedf(w.normal_load,.1),snappedf(w.normal.x,.01),snappedf(w.normal.y,.01),snappedf(w.point.x,.1),snappedf(w.point.y,.1)])
 	return r
 
@@ -109,7 +109,7 @@ func _physics_process(delta: float) -> bool:
 			var b: Dictionary = ui.body_state(int(a.id))
 			actors.append([int(a.id),snappedf(b.position.x,.01),snappedf(b.position.y,.01),snappedf(b.rotation,.001),snappedf(b.linear_velocity.x,.1),snappedf(b.linear_velocity.y,.1)])
 		rows.append({"t":_last_tick,"n":native_tick(),"a":actors,"b":bodies(),"c":contacts() if not job.get("ledger",false) else [],"w":stations() if not job.get("ledger",false) else [],"h":holding(),"us":int(ctl.last_interval.get("public_turn_usec",0)),"ms":snappedf(host.frame_time_ms,.01),"keys":_held.keys(),"q":ctl.throttled_callbacks,"k":costs() if job.get("ledger",false) else {},"ok":ctl.completed_intervals,"wall":Time.get_ticks_usec()})
-	if rows.size() > 0 and rows.size() % 300 == 0: save()
+	if rows.size() > 0 and rows.size() % 1500 == 0: save()
 	return false
 
 func turns(n: int) -> bool:
@@ -236,6 +236,9 @@ func play(steps: Array) -> bool:
 				await turns(3)
 		# Stop on a column with the same three keys a player has.
 		if s.has("park"):
+			if job.has("shift") and ui.demolition.phase == ui.demolition.Phase.READY:
+				hold(["D"])
+				if not await until(func() -> bool: return not host.paused,"first key"): return false
 			for i: int in int(s.get("ticks",700)):
 				var state: Dictionary = ui.body_state(ui.pilot_id())
 				var off: float = float(s.park)-state.position.x
@@ -245,7 +248,7 @@ func play(steps: Array) -> bool:
 				if absf(speed) > 6.0 and speed*off > 0.0 and absf(off) < absf(speed)*0.55: want = -want if absf(speed) > 14.0 else 0.0
 				hold(["D"] if want > 0.0 else ["A"] if want < 0.0 else [])
 				if absf(off) < 26.0 and i%4 > 1: hold([])
-				if not await turns(1): break
+				if not await turns(1) or host.paused: break
 			hold([])
 		if s.has("to"):
 			# Hold the keys until the pilot passes a column, or give up after this many turns.
@@ -253,7 +256,9 @@ func play(steps: Array) -> bool:
 			var began: int = ctl.completed_intervals
 			var still := Vector3(start,0.0,began)
 			while ctl.active() and ctl.completed_intervals < began+int(s.get("ticks",600)):
-				if not await turns(1): break
+				# Feather the throttle, as a careful driver would.
+				if s.has("speed"): hold(s.get("keys",[]) if absf(ui.body_state(ui.pilot_id()).linear_velocity.x) < float(s.speed) else [])
+				if not await turns(1) or host.paused: break
 				var now: Vector2 = ui.body_state(ui.pilot_id()).position
 				if Vector2(still.x,still.y).distance_to(now) > 2.0: still = Vector3(now.x,now.y,ctl.completed_intervals)
 				elif ctl.completed_intervals-int(still.z) > 150:
