@@ -60,6 +60,7 @@ func run() -> void:
 	var job: Dictionary = JSON.parse_string(OS.get_environment("JOB"))
 	out = OS.get_environment("OUT")
 	root.size = Vector2i(int(job.get("w",1600)),int(job.get("h",900)))
+	root.unfocusable = true; root.mouse_passthrough = true; root.gui_disable_input = true      # a person using this PC must not steer the run
 	set_meta("cybersand_feature","shared_workbench")
 	host = load("res://main.tscn").instantiate()
 	host.set_script(FocusHost)

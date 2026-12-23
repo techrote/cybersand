@@ -125,7 +125,7 @@ void fragment() {
 			vec3 add;
 			if (gas) add = arriving.rgb * (base * 1.2 + vec3(0.16)) * (0.35 + 0.65 * c.z) * tint.a;                       // a cloud takes the colour of its lamp
 			else if (solid || leaf || grain) add = base * 2.3 * arriving.rgb * max(dot(normal, direction), 0.0) * 1.45;
-			else add = (base * 2.3 * 0.72 + vec3(arriving.a == 0.5 ? 0.045 : 0.02)) * arriving.rgb;
+			else add = (base * 2.3 * 0.72 + vec3(arriving.a == 0.5 ? 0.045 : 0.02)) * arriving.rgb * (back && id == 0 ? 0.32 : 1.0);         // the far vista takes a haze of it, not a pool: it is kilometres off
 			// Highlight: tight on glass, broad on worn metal, in the metal's own colour.
 			float glint = pow(max(dot(normal, normalize(normalize(direction) + vec3(0.0, 0.0, 1.0))), 0.0), 6.0 + 70.0 * body.z * body.z);
 			if (solid || grain) add += arriving.rgb * mix(vec3(1.0), tint.rgb, body.w) * glint * polish * 0.75;

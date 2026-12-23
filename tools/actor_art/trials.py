@@ -22,7 +22,7 @@ S = lambda keys, ticks, **o: dict(keys=keys, ticks=ticks, **o)
 HOP, LEAP, SPIN = [S(['Space'], 14), S([], 60)], [S(['Space'], 42), S([], 60)], [S(['D', 'Space'], 95), S(['D', 'Shift'], 20), S([], 60)]
 def moves():
     t = {}
-    for k in 'runner scout crawler rocker'.split(): t[k] = (S(['D'], 90), HOP, dict(rise=5))
+    for k in 'runner scout crawler rocker'.split(): t[k] = (S(['D'], 90), HOP, dict(rise=4))
     for k in 'scrabbler dropbot walljumper clamberer claude magpie'.split(): t[k] = (S(['D'], 90), [S(['Space'], 12, point=[20, -30]), S([], 60)], dict(rise=4))
     for k in 'pouncer bonsai inchworm'.split(): t[k] = (S(['D'], 110), [dict(LEAP[0], point=[20, -30]), LEAP[1]], dict(rise=4))
     for k in 'gyrocrate monowheel pendulum gyrosled'.split(): t[k] = (S(['D'], 90), SPIN, dict(rise=6, charge=.6))
@@ -32,8 +32,9 @@ def moves():
     t.update(ripper=(S(['D'], 90), [S(['D', 'Space'], 40)], dict(speed=45)), hammerhead=(S(['D'], 110), [S(['Shift'], 40), S(['D', 'Space'], 30)], dict(dx=6)), digger=(S(['D'], 90, point=[40, 0]), [S(['D', 'Space'], 90, point=[40, 0])], dict(dx=14)), lineshank=(S([], 20), [S(['Space'], 10, point=[14, -80]), S(['D', 'Z'], 80, point=[14, -80])], dict(rope=1)),
         rocketjumper=(S(['D'], 90), [S(['Space'], 8, point=[0, 40]), S([], 70)], dict(rise=8)), springjack=(S(['D'], 110, tap={'Space': [30, 16]}), [S(['Shift'], 50), S(['Space'], 20), S([], 60)], dict(rise=10)), bellows=(S(['D', 'Space'], 110, point=[30, -20]), [S(['Shift'], 60), S(['Space'], 10, point=[14, -40]), S([], 60)], dict(rise=6)), skatesail=(S(['D'], 90), [S(['D', 'Shift'], 60), S(['D', 'Shift', 'Space'], 14), S(['D', 'Shift'], 50)], dict(speed=45, rise=3)), jev=(S(['D'], 90), [S(['Space'], 8, point=[30, -30]), S(['Shift'], 70)], dict(rise=6)),
         stuntbuggy=(S(['W'], 110), [S(['W', 'Space'], 14), S(['W'], 60)], dict(rise=5, speed=50)), trialsbike=(S(['W'], 110), [S(['W', 'Space'], 34), S(['W', 'A'], 60)], dict(rise=6, speed=50)), acrobat=(S(['D'], 60), [S(['D', 'Space'], 12), S(['D'], 14), S(['D', 'Space'], 12), S(['D'], 50)], dict(rise=16, speed=70)), arcadelander=(S(['W'], 40), [S(['W', 'D'], 12), S(['W'], 40), S(['Shift'], 40)], dict(rise=30, speed=50)), jetbarrel=(S(['W'], 40), [S(['W', 'D'], 10), S(['W', 'C'], 40), S(['C'], 60)], dict(rise=25, speed=50)), gyrocube=(S(['D'], 80), [S(['Space'], 60), S([], 20), S(['W', 'Space'], 12), S([], 50)], dict(rise=16)))
+    t['gemini'] = (S(['Space', 'Shift'], 60), [S(['Space', 'Shift', 'D'], 40), S(['C', 'Space', 'Shift'], 20), S([], 40)], dict(speed=25)); t['lineshank'] = (S(['Space'], 10, point=[14, -80]), [S(['D', 'Z'], 80, point=[14, -80])], dict(rope=1)); t['pxf_zephyr'] = (S(['A'], 40), [S(['D'], 30), S([], 120)], dict(speed=60, dx=60))
     for k in SETS['fleet'].split(): t[k] = (S(['W', 'D'], 90), [S(['D'], 60)], dict(speed=15))
-    for k in (SETS['tanks']+' '+SETS['plant']+' '+SETS['plant2']).split(): t[k] = (S(['D'], 150), [S(['A'], 130), S(['S'], 40)], dict(dx=15))
+    for k in (SETS['tanks']+' '+SETS['plant']+' '+SETS['plant2']).split(): t[k] = (S(['D'], 150), [S(['A'], 260), S(['S'], 40)], dict(dx=15))
     for k in (SETS['flyers']+' '+SETS['air']).split(): t[k] = (S(['W'], 90), [S(['W', 'A'], 24), S(['W'], 60)], dict(speed=60, dx=60))
     for k in (SETS['boats']+' '+SETS['hulls']).split(): t[k] = (S(['W'], 200), [S(['W', 'Ctrl'], 60), S(['Space', 'W'], 50)], dict(dx=25))
     for k in 'pxf_wisp pxf_helix'.split(): t[k] = (S(['W'], 60), [S(['W', 'D'], 14), S(['W'], 40), S(['A'], 20)], dict(speed=25))

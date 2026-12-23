@@ -52,6 +52,7 @@ func run() -> void:
 	var job: Dictionary = JSON.parse_string(OS.get_environment("JOB"))
 	out = OS.get_environment("OUT")
 	root.size = Vector2i(int(job.get("w",1600)),int(job.get("h",900)))
+	root.unfocusable = true; root.mouse_passthrough = true; root.gui_disable_input = true      # a person using this PC must not steer the run
 	set_meta("cybersand_feature","shared_workbench")
 	host = load("res://main.tscn").instantiate()
 	host.set_script(FocusHost)
@@ -66,6 +67,7 @@ func run() -> void:
 	if job.has("spawn"):                    # a test leg: the same map with the pilot set down further on
 		var row: Dictionary = Maps.read(str(job.map))
 		row.actors[0].x = job.spawn[0]; row.actors[0].y = job.spawn[1]
+		for k: String in job.get("spawns",{}): row.actors[int(k)-1].merge({"x":job.spawns[k][0],"y":job.spawns[k][1]},true)
 		if not ride.is_empty(): Maps.with_ride(row,ride)
 		var policy := PackedInt32Array(wb.applied.liquid_policy)
 		if not wb.ensure_strata().load_document(Maps.make(row,policy)): print("MAP FAIL refused: ",wb.message); quit(1); return
@@ -139,6 +141,9 @@ func fly(step: Dictionary, start: int) -> void:
 			var tick: int = int(host.latest_snapshot.tick_index)-from
 			if tick > 300 and tick%200 == 0: print("MAP stuck? ",at.round()," v ",v.round()," rot %.2f" % float(b.get("rotation",0.0))," held ",held," pilot ",wb.pilot_id()," ",str(wb.actor_observation(1).get("pixelflyers",{})).left(500))
 			if wb.route.progress != _seen: _seen = wb.route.progress; print("MAP step ",_seen," tick ",int(host.latest_snapshot.tick_index)-start," at ",at.round())
+		if step.get("strict",false) and (pose().position as Vector2).distance_to(Vector2(w[0],w[1])) > 60.0:
+			print("MAP STOP flight missed ",w," at ",(pose().position as Vector2).round())
+			break
 		print("MAP way ",w," at ",(pose().position as Vector2).round()," tick ",int(host.latest_snapshot.tick_index)-start)
 	for k: String in held.keys(): key(k,false)
 var _seen := -1
@@ -160,6 +165,8 @@ func drive(job: Dictionary) -> void:
 	var said := -999
 	for step: Dictionary in job.drive:
 		for k: String in held.keys(): key(k,false)
+		if step.has("pilot"): wb.pilot_instance(int(step.pilot)); actor = int(step.pilot)
+		if step.has("actor"): actor = int(step.actor)      # the Course has handed over; follow the machine that is now driven
 		for i: int in 14: await process_frame   # the pilot lease wants to see neutral after a pause
 		for k: String in step.get("keys",[]): key(k,true)
 		var hopped := {}
@@ -176,7 +183,11 @@ func drive(job: Dictionary) -> void:
 			if wb.route.progress != seen:
 				seen = wb.route.progress
 				print("MAP step ",seen," tick ",tick," at ",pose().position.round())
-			if tick-said >= int(job.get("say",150)): said = tick; print("MAP t ",tick," pos ",pose().position.round()," rot %.2f" % float(pose().get("rotation",0.0))," keys ",step.get("keys",[]))
+			if tick-said >= int(job.get("say",150)):
+				said = tick
+				var plant: Dictionary = host.latest_snapshot.lab_context.get("workbench_equipment",{})
+				if plant.get("configured",false): print("MAP plant pipe ",int(plant.pipe.stock)/maxi(int(plant.water_unit),1)," drain ",plant.drain.open," nozzle ",plant.nozzle.on," valves ",plant.valves.map(func(v: Dictionary) -> bool: return v.open)," links ",plant.get("links",[]).map(func(l: Dictionary) -> int: return l.held))
+				print("MAP t ",tick," pos ",pose().position.round()," rot %.2f" % float(pose().get("rotation",0.0))," keys ",step.get("keys",[]))
 			# "hop":[x,...] taps Space once as each x is passed, "twice" adds the second jump near the top
 			for h: Variant in step.get("hop",[]):
 				if h in hopped: continue
@@ -199,6 +210,12 @@ func drive(job: Dictionary) -> void:
 				if freed >= 0 and clock-freed > 14: key("Space",false)
 				if freed >= 0 and clock-freed > 40: freed = -1; since = clock
 			if step.has("until") and holds(step.until): break
+		if step.get("must",false) and not holds(step.until):
+			print("MAP input rearm ",host._actor_input_rearm," pilot ",wb.pilot_id()," move ",wb.actor_observation(actor).get("action",{}).get("move")," D ",Input.is_key_pressed(KEY_D)," A ",Input.is_key_pressed(KEY_A)," energy ",wb.actor_observation(actor).get("energy")," sleeping ",host.physical_actor_session._rigs[host.physical_actor_session.slot_for_instance(actor)].bodies()[0].sleeping," modal ",wb.modal_input_blocked())
+			print("MAP STOP waiting for ",step.until," at ",pose().position.round()," tick ",int(host.latest_snapshot.tick_index)-start)
+			await pause(true)
+			await shot("stop")
+			break
 		if step.has("fly"):
 			await fly(step,start)
 			last = Time.get_ticks_usec()
