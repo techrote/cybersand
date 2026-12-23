@@ -58,7 +58,7 @@ void verify_tables() {
             "World fixture must retain exactly 235 allocated slots");
     require(!valid_material(10) && !valid_material(static_cast<std::uint16_t>(kAllocatedSlots)),
             "Reserved/unallocated material identity admitted");
-    require(valid_material(167) && valid_material(197), "Appended megaflora identity missing");
+    require(valid_material(167) && valid_material(234), "Appended identity missing");
     for (std::size_t index = 0; index < kMaterialDefinitions.size(); ++index) {
         const auto& actual = kMaterialDefinitions[index];
         const auto& row = generated::kMaterialDefinitions[index];

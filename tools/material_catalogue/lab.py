@@ -29,6 +29,7 @@ from typing import Any
 
 import compatibility
 import compiler
+import expansion_successor
 import process_owner
 import reaction_effects
 
@@ -94,6 +95,8 @@ SOURCE_FILES = tuple(dict.fromkeys((
     "tools/ci/portable_lld.py",
     "tools/ci/portable_compiler_utf8.py",
     *compatibility.MEGAFLORA_SOURCE_ROLES,
+    "tools/material_catalogue/expansion_successor.py",
+    *sorted(expansion_successor.inputs(compatibility)),
 )))
 
 
@@ -170,7 +173,7 @@ def baseline() -> dict:
 
 
 def _valid_template(material_id: Any, native: dict) -> int:
-    material_id = integer(material_id, 1, 197, "/template_id")
+    material_id = integer(material_id, 1, compiler.CURRENT_MATERIAL_COUNT - 1, "/template_id")
     if not native["materials"][material_id]["valid"]:
         fail("/template_id", "ID 10 is the reserved invalid identity and cannot be authored")
     return material_id
@@ -310,7 +313,7 @@ def expand_candidate(candidate: Any) -> tuple[dict, dict, list[dict]]:
         if template_id not in (original["first"], original["second"]):
             fail(at + "/slot", "this rule is not owned by the selected template; select one of its original participants")
         for key in ("first", "second", "first_product", "second_product"):
-            value = integer(edited[key], 0, 197, at + "/" + key)
+            value = integer(edited[key], 0, compiler.CURRENT_MATERIAL_COUNT - 1, at + "/" + key)
             if not native["materials"][value]["valid"]:
                 fail(at + "/" + key, "reserved invalid ID 10 cannot be a partner or product")
         if target_id not in (edited["first"], edited["second"]):
@@ -646,7 +649,7 @@ def compile_test(candidate: Any, *, output_dir: Path | None = None, diagnostic: 
         diagnostic = {"source": rules[0]["first"], "target": rules[0]["second"], "roll": 0} if rules else {"source": 2, "target": 3, "roll": 0}
     fields(diagnostic, ("source", "target", "roll"), "/diagnostic")
     for key in ("source", "target"):
-        value = integer(diagnostic[key], 0, 197, "/diagnostic/" + key)
+        value = integer(diagnostic[key], 0, compiler.CURRENT_MATERIAL_COUNT - 1, "/diagnostic/" + key)
         if value == 10:
             fail("/diagnostic/" + key, "reserved invalid identity 10 cannot be queried")
     integer(diagnostic["roll"], 0, 255, "/diagnostic/roll")

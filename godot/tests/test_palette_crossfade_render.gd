@@ -13,6 +13,7 @@ const MATERIALS := 132
 const FIXTURE_VERSION := "palette-bounded-crossfade-v4-absorption"
 const PROGRAM_SHA256 := "6ab9c18f2f2993eda7c552b86a28d639a70fb03e0ffdfb2ae070da5c587bb60d"
 const CUMULATIVE_PROGRAM_SHA256 := "95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a"
+const EXPANSION_PROGRAM_SHA256 := "ac144b9333e82a5bc90f3f5e9f94d1870c7564db5cc66768b4b9ff9fa1b814c3"
 const LEGACY_PREFIX_SHA256 := "027659524fc61843b0d38ce7ce963a891f12d7b48a64a2aa1204b7d15d114389"
 const PROBE_SIZE := Vector2i(16, 256)
 const PROGRAM_PROBE_CODE := """shader_type canvas_item;
@@ -100,6 +101,9 @@ func _textures() -> void:
 		198:
 			program_registration = "cumulative-198"
 			registered_program_sha256 = CUMULATIVE_PROGRAM_SHA256
+		235:
+			program_registration = "expansion-235"
+			registered_program_sha256 = EXPANSION_PROGRAM_SHA256
 	_expect(canonical_program.get_size() == Vector2i(4, 256) and canonical_program.get_format() == Image.FORMAT_RGBAH,
 		"canonical program is not the registered HDR image")
 	_expect(_bytes_sha256(canonical_program.get_data()) == registered_program_sha256

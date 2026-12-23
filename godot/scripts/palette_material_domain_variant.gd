@@ -6,7 +6,7 @@ extends RefCounted
 ## samples and current/previous selection remain byte-for-byte unchanged.
 ## A domain certificate must cover both complete sampled material planes. This
 ## source helper alone is never authority to bind its result to live resources.
-const SOURCE_SHA256 := "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396"
+const SOURCE_SHA256 := "c3d20b9e826b813715f72e5c432163dbfd3333177717d1b7e7e7eca0aed262ca"
 const MASK_BYTES := 32
 const FAMILY_COUNT := 5
 const FAMILIES := [

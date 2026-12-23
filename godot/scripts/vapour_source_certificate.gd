@@ -12,6 +12,12 @@ const PaletteSelector = preload("res://scripts/palette_shader_selector.gd")
 # opt-in 006A Water-neighbour transport do not change this body.
 # Source edits fail closed until this proof is renewed.
 const PALETTE_PROGRAMS := [
+	# MATERIAL-EXPANSION-23 changes burning and adds authored looks. apply_vapour_trail is unchanged.
+	"c3d20b9e826b813715f72e5c432163dbfd3333177717d1b7e7e7eca0aed262ca", # expansion canonical
+	"4f275ff02e8546ca36033c2f8a082fbe5e195833276a063f544d9682691bb097", # expansion angle_literal
+	"901f63561132c3b09b1ce8eb13e6f7bba9359c7259655dc740a1745292ba8bc0", # expansion angle_full_history_literal
+	"1a754ac6f37d0c79fbe12cb37d395a95550a7986b470aaa19748c03d5ef13e78", # expansion angle_006a
+	"bb20c6f552ef463a75d489dd594bf70275276a9a54accf10b2ed5201fc116dc0", # expansion angle_full_history_006a
 	# Q9 adds absorption tint and retains the exact zero-strength early return
 	# in apply_vapour_trail. Registration changes no shader or sampling law.
 	"919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396", # cumulative canonical

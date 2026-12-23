@@ -5,7 +5,7 @@ import unittest
 import qualify_conservative_palette as proof
 
 
-SHADER = "919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396"
+SHADER = "c3d20b9e826b813715f72e5c432163dbfd3333177717d1b7e7e7eca0aed262ca"
 
 
 def population():

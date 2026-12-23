@@ -37,12 +37,12 @@ class MegafloraFallbackFacts(unittest.TestCase):
         self.assertEqual(result["retained_fallback_prefix_rows_equal"], 132)
         self.assertEqual(result["palette_rgba8_rows_equal"], 235)
         self.assertEqual(result["valid_identity_id_set_equal"], 234)
-        self.assertEqual(result["hard_surface_ids_equal"], 138)
-        self.assertEqual(result["granular_support_ids_equal"], 13)
+        self.assertEqual(result["hard_surface_ids_equal"], 169)
+        self.assertEqual(result["granular_support_ids_equal"], 18)
         self.assertEqual(result["retained_slush_density"], {"native": 1080, "fallback": 1100})
         self.assertFalse(result["godot_executed"])
         facts = parity._current_fallback_facts(self.root, 235)
-        self.assertEqual([value for value in facts["hard_surface_ids"] if value >= 167],
+        self.assertEqual([value for value in facts["hard_surface_ids"] if 167 <= value < 198],
                          sorted(parity.compatibility.MEGAFLORA_HARD_IDS | {186,187,188,189,191,194,196,197}))
 
     def test_new_tree_hard_surface_omission_is_detected(self):

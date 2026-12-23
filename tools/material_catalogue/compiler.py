@@ -744,6 +744,7 @@ def render_outputs(catalogue: dict) -> dict[str, bytes]:
         "projection_contract": {
             "water_state_a": "active native Water policy normalized_mass; no authored float arithmetic",
             "memory_mesh_165": "native projection: active state_a -> 255; otherwise state_b latch bit 128 -> 128; otherwise 0",
+            "logic_cells_222_226": "native projection: pulse countdown state_a 1-4 -> 255; otherwise tripped state_b, or a delay cell still counting -> 96; otherwise 0",
             "other_state_a": "native uint8 truncation",
             "state_b": "native state_b byte",
             "unknown_id": 0,

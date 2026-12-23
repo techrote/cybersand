@@ -31,7 +31,8 @@ ORACLE_ASSERTIONS = 1274
 # Independently registered canonical 4x256 RGBAH bytes, unchanged by v3.
 PROGRAM_SHA256 = '6ab9c18f2f2993eda7c552b86a28d639a70fb03e0ffdfb2ae070da5c587bb60d'
 PROGRAM_REGISTRATIONS = {'legacy-132': PROGRAM_SHA256,
-                         'cumulative-198': '95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a'}
+                         'cumulative-198': '95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a',
+                         'expansion-235': 'ac144b9333e82a5bc90f3f5e9f94d1870c7564db5cc66768b4b9ff9fa1b814c3'}
 LEGACY_PREFIX_SHA256 = '027659524fc61843b0d38ce7ce963a891f12d7b48a64a2aa1204b7d15d114389'
 PROGRAM_PROBE_SHA256 = '9a21543c0cdf2105bf8350a94e7526547eed3a71f3062cee85370601f313e93e'
 # The cumulative producers preserve the original 27 guard assertions and add
@@ -49,6 +50,11 @@ MAIN_DOMAIN_PRODUCERS = {
     'godot/scripts/palette_shader_selector.gd': '2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb',
 }
 MAIN_DOMAIN_PROGRAMS = {
+    'c3d20b9e826b813715f72e5c432163dbfd3333177717d1b7e7e7eca0aed262ca': {
+        'variant_sha256': 'c0bed8f078f976d638f55791de0a3da0b6cabaab5b43d3f228fb3f78dfa76f51',
+        'helper_sha256': '1300f2658ff6aefd0a50384ea5fdd90f676ae501247c9d266c04b3dc657fe230',
+        'selector_sha256': '22a6ef4312de2308ee5527729436a25d2f26e88d30188f55a8e30949d3d2a11b',
+    },
     '919002df8afc79f7b4ed6f0d8139e84e51a18f7a05ecaf7f5867bcc9fd919396': {
         'variant_sha256': '0bff04c9526366ccb766aea540e8d0211837a0c8903a18a07c6f32a08fb09a3a',
         'helper_sha256': '9acccabf7619e4583cb54b9211af3ba208d6b63953ef9cf97648d2c1cc9b56a6',

@@ -178,17 +178,28 @@ def _require(guard, ok, why):
 
 
 @functools.lru_cache(maxsize=4)
+def _extracted(repository: Path):
+    import compatibility as guard
+    archive = guard._git(repository, "archive", "--format=tar", PREDECESSOR, "--", *TREES)
+    _require(guard, archive.returncode == 0, "predecessor source is unavailable: " + guard._stderr(archive))
+    directory = tempfile.TemporaryDirectory(prefix="catalogue-retained-198-")   # lives as long as this process
+    with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as bundle:
+        bundle.extractall(directory.name, filter="data")
+    return directory
+
+
+def predecessor_root(repository: Path) -> Path:
+    """The 198-slot source as files, for the gates and tests that belong to it. Treat it as read-only."""
+    return Path(_extracted(repository).name)
+
+
+@functools.lru_cache(maxsize=4)
 def _prior(repository: Path, head: str, targets: tuple) -> dict:
     """Every retained gate, on the predecessor's own bytes."""
     import botanical_successor
     import compatibility as guard
-    archive = guard._git(repository, "archive", "--format=tar", PREDECESSOR, "--", *TREES)
-    _require(guard, archive.returncode == 0, "predecessor source is unavailable: " + guard._stderr(archive))
-    with tempfile.TemporaryDirectory(prefix="catalogue-retained-198-") as directory:
-        root = Path(directory)
-        with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as bundle:
-            bundle.extractall(root, filter="data")
-        return botanical_successor.check(root, guard.read_lock(root / guard.LOCK), dict(targets), repository, guard)
+    root = predecessor_root(repository)
+    return botanical_successor.check(root, guard.read_lock(root / guard.LOCK), dict(targets), repository, guard)
 
 
 def facts(before: dict, after: dict, material_before: bytes, material_after: bytes, guard) -> dict:

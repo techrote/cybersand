@@ -256,7 +256,7 @@
       "StateB"
     ]
   },
-  "generator_sha256": "d1e3031214396f164f1dd21c15ecf73599b613f9b0b09bad80e5633d64101e60",
+  "generator_sha256": "b74b5a069af17a0f8634c487142ffa5252f76e03f4d1be2817a6b8d5c4fc6480",
   "generator_version": 5,
   "material_keys": [
     {
@@ -11528,6 +11528,7 @@
   "normalized_source_sha256": "827f6e536a39745899c70350b6a568b4f6e00832c5dbf504a521458c2ccc96ac",
   "production_consumer": null,
   "projection_contract": {
+    "logic_cells_222_226": "native projection: pulse countdown state_a 1-4 -> 255; otherwise tripped state_b, or a delay cell still counting -> 96; otherwise 0",
     "memory_mesh_165": "native projection: active state_a -> 255; otherwise state_b latch bit 128 -> 128; otherwise 0",
     "other_state_a": "native uint8 truncation",
     "state_b": "native state_b byte",

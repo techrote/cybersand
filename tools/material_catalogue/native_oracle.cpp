@@ -266,9 +266,13 @@ unsigned viscosity(unsigned id, unsigned requested) {
     return std::max(1U, (requested * (256U - row.viscosity_index) + 255U) / 256U);
 }
 unsigned projection(unsigned id, unsigned state_a, unsigned state_b, unsigned water_bits) {
-    // Independent expected encoding for the only dual-channel visual state:
+    // Independent expected encoding for the dual-channel visual states. Memory Mesh:
     // active pulse = 255, persistent latch = 128, unlatched = 0.
     if (id == 165U) return state_a != 0U ? 255U : (state_b & 128U) != 0U ? 128U : 0U;
+    // Logic and sense cells 222-226: a live pulse (countdown 1-4) = 255; a tripped or
+    // refractory cell, and a delay cell still counting = 96; idle = 0.
+    if (id >= 222U && id <= 226U)
+        return state_a >= 1U && state_a <= 4U ? 255U : state_b != 0U || (id == 222U && state_a != 0U) ? 96U : 0U;
     const auto source = id < c::kVisualStateSources.size() ? c::kVisualStateSources[id] : 0U;
     if (source == 2U) return state_b;
     if (source == 0U) return 0;
@@ -305,7 +309,7 @@ void run_parity(std::ostream& out) {
         const auto& row = descriptor(id);
         const auto& native_row = n::MaterialRules::descriptor(mat);
         // Covers the out-of-range descriptor fallback, independently of JSON
-        // serialization of the allocated 198 rows.
+        // serialization of the allocated 235 rows.
         if (native_row.name != row.name || static_cast<unsigned>(native_row.state) != row.state ||
             native_row.density != row.density || native_row.rgba != row.rgba || native_row.movable != row.movable ||
             native_row.valid != row.valid || native_row.current_rule_available != row.current_rule_available ||
@@ -360,6 +364,13 @@ void run_parity(std::ostream& out) {
             if (id == 165U && projection(id, 0U, state_b, 8U) != n::project_visual_state(mat, 0U, state_b))
                 mismatch("memory visual latch projection", id, state_b);
             if (id == 165U) ++projection_checks;
+            if (id >= 222U && id <= 226U) {
+                for (const unsigned state_a : {0U, 1U, 4U, 5U, 255U}) {
+                    if (projection(id, state_a, state_b, 8U) != n::project_visual_state(mat, state_a, state_b))
+                        mismatch("logic cell projection", id, state_a, state_b);
+                    ++projection_checks;
+                }
+            }
         }
         for (unsigned target = 0; target < 256U; ++target) {
             const auto target_mat = static_cast<n::Material>(target);
