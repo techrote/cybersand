@@ -2314,6 +2314,8 @@ var selected_paint_slot: int = PAINT_SLOT_SAND
 var selected_material_id: int = CyberCellWorld.SAND
 var view_size_index: int = 0
 var current_view_size: Vector2i = DEFAULT_VIEW_SIZE
+# Framebuffer pixels a cell takes when the view is sized from the canvas; zero stretches the view to fit.
+var view_cell_pixels: float = 0.0
 var simulation_margin_index: int = 1
 var simulation_margin: Vector2i = SIMULATION_MARGIN_PRESETS[simulation_margin_index]
 var paused: bool = false
@@ -8758,6 +8760,13 @@ func view_content_rect() -> Rect2:
 		available_size.y / float(current_view_size.y)
 	)
 	var shown_size: Vector2 = Vector2(current_view_size) * fit_scale
+	if view_cell_pixels > 0.0 and world_view.is_inside_tree():
+		# Exact cells on whole pixels. A view that no longer fits (mid-resize) uses the stretch above for that frame.
+		var screen := _world_view_screen_transform()
+		var exact := Vector2(current_view_size) * view_cell_pixels / Vector2(screen.x.x, screen.y.y)
+		if exact.x <= available_size.x + 0.01 and exact.y <= available_size.y + 0.01:
+			var corner := (screen * ((available_size - exact) * 0.5)).floor()
+			return Rect2((screen.affine_inverse() * corner).max(Vector2.ZERO), exact)
 	return Rect2((available_size - shown_size) * 0.5, shown_size)
 
 

@@ -44,6 +44,7 @@ func run() -> void:
 	var job: Dictionary = JSON.parse_string(OS.get_environment("BENCH"))
 	var out := OS.get_environment("OUT")
 	root.size = Vector2i(1600,900)
+	if job.has("msaa"): root.msaa_2d = int(job.msaa)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	set_meta("cybersand_feature","shared_workbench")
 	host = load("res://main.tscn").instantiate()

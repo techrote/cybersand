@@ -6,7 +6,7 @@ extends ColorRect
 ## RenderingDevice, so there it reports itself unavailable and changes nothing.
 const SOURCE := "res://shaders/material_relief.compute.txt"
 const MARGIN := 80                         # cells beyond the view, so light arrives from just off screen
-const MAX_CELLS := 900000                  # zoomed out further than this a groove is below a pixel
+const MAX_CELLS := 2100000                 # 1920 x 1080 cells: one pixel each on a full HD screen
 const TILES := 128                         # 2048 cells at 16 a tile; larger canvases are refused
 var host: Node
 var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"still":0.0}         # still: freeze every moving effect, for photographs and tests

@@ -193,6 +193,7 @@ var reciprocal_panel: Control
 # ordinary startup keeps its existing World, presentation and publication path.
 var strata: Node
 var lighting: PopupPanel
+var display: PopupPanel
 # A launcher receipt is emitted only after the existing worker acknowledges the
 # first ordinary canvas. Argument recognition alone is not successful startup.
 var _launch_admission_emitted := false
@@ -370,6 +371,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_button(row,"Structures / Mechanics…",func() -> void: host.open_workbench_mechanics())
 	_button(row,"Destruction Workshop (Experimental)…",func() -> void: workspace_layout.request_launcher_exit("destruction_workshop"))
 	_button(row,"Strata Theatre…",open_strata)
+	_button(row,"Display…",func() -> void: display.open()).tooltip_text = "Fullscreen, resolution, cell size on screen. Alt+Enter toggles fullscreen."
 	_button(row,"Lighting…",func() -> void: lighting.open()).tooltip_text = "Relief, lamp light, shadows and night. Vulkan renderers only."
 	_button(row,"Water Lab…",func() -> void:
 		if pixelboats._pilot_view: pixelboats.open_water_lab()
@@ -620,6 +622,10 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	actions.register_action("aviary.open","Brass Heron Aviary","Replace the paused map with an editable four-layer Acrobat crossing.",Aviary.open.bind(self))
 	lighting = preload("res://scripts/workbench_lighting_panel.gd").new()
 	lighting.mount(self)
+	display = preload("res://scripts/workbench_display_panel.gd").new()
+	display.mount(self)
+	actions.register_action("view.display","Display · fullscreen, resolution, cell size","Window mode, monitor, render resolution, exact cells and actor edge smoothing.",display.open)
+	actions.register_action("view.fullscreen","Display · toggle borderless fullscreen","Alt+Enter",display.toggle_fullscreen)
 	actions.register_action("view.lighting","Lighting · relief, lamp light, night","Opt-in Vulkan lighting. Needs the Mobile or Forward+ renderer.",lighting.open)
 	for map: Array in ExemplarMaps.MAPS: actions.register_action("map."+str(map[0]),"Map · "+str(map[1]),str(map[2]),ExemplarMaps.open.bind(self,str(map[0])))
 
@@ -2790,7 +2796,14 @@ func stream(enabled: bool) -> bool:
 func _set_view(origin: Vector2, size: Vector2i) -> void:
 	if applied.is_empty(): return
 	var extent := Setup.extent_of(applied)
-	host.current_view_size = size.min(extent)
+	# Asked for a different area: keep its centre and show all of it at an exact cell size.
+	var asked := size.min(extent)
+	var same: bool = asked == host.current_view_size
+	host.current_view_size = asked
+	if not same and display != null and display.whole():
+		host.camera_origin = origin
+		display.settle(extent)
+		origin = host.camera_origin
 	host.camera_origin = origin.clamp(Vector2.ZERO,Vector2(extent-host.current_view_size))
 	# Main submits this camera to the optional simulation window each frame.
 	# Whole canvas remains independent of presentation by default.
@@ -2862,8 +2875,12 @@ func zoom_by(direction: int, local_anchor: Vector2 = Vector2.INF, fine_override:
 	if camera_navigation != null:
 		var fine_size: Vector2i = camera_navigation.zoom_size(direction,extent,fine_override)
 		if fine_size != Vector2i.ZERO: next_size = fine_size
-	if next_size == host.current_view_size: return
-	if camera_navigation != null: camera_navigation.remember_view(true)
+	if display != null and display.whole():
+		if camera_navigation != null: camera_navigation.remember_view(true)
+		next_size = display.step(direction,extent)
+		if next_size == Vector2i.ZERO: return
+	elif next_size == host.current_view_size: return
+	elif camera_navigation != null: camera_navigation.remember_view(true)
 	if not local_anchor.is_finite() or not old_content.has_point(local_anchor):
 		local_anchor = old_content.get_center()
 	var anchor: Vector2 = host.PixelCamera.local_to_world(local_anchor,host.camera_origin,
@@ -2872,7 +2889,8 @@ func zoom_by(direction: int, local_anchor: Vector2 = Vector2.INF, fine_override:
 	_select_camera_mode(0)
 	var step_index := choices.find(next_size)
 	if step_index >= 0: _zoom = mini(step_index,ZOOMS.size()-1)
-	_set_view(host.camera_origin,next_size)
+	if display != null and display.whole(): host.current_view_size = next_size
+	else: _set_view(host.camera_origin,next_size)
 	# Keep the continuous requested camera; presentation rounds only at draw.
 	var origin: Vector2 = host.PixelCamera.origin_for_anchor(anchor,local_anchor,
 		host.current_view_size,host.view_content_rect())
@@ -2952,6 +2970,10 @@ func _input(event: InputEvent) -> void:
 		return
 	if _pan and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		_pan = false
+		get_viewport().set_input_as_handled()
+		return
+	if display != null and event is InputEventKey and event.pressed and not event.echo and event.alt_pressed and event.keycode in [KEY_ENTER,KEY_KP_ENTER]:
+		display.toggle_fullscreen()
 		get_viewport().set_input_as_handled()
 		return
 	# Unregistered Alt chords belong to the window manager/GUI, never paint or
@@ -3093,6 +3115,7 @@ func _world_input(event: InputEvent) -> void:
 		4: place_source(pos)
 
 func update_camera(presentation: Dictionary = {}, delta: float = 0.0) -> void:
+	if not applied.is_empty() and display != null: display.settle(Setup.extent_of(applied))
 	if not applied.is_empty() and _camera.selected == 1 and not _focus_pending and pixelboats.follow_camera(presentation,delta): return
 	if not applied.is_empty() and (_camera.selected == 1 or _focus_pending): focus_selected(presentation)
 
