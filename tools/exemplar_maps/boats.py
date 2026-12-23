@@ -39,7 +39,7 @@ def draw():
     B.rect(876, 200, 220, 330, SOOT); [B.rect(884+k*54, 214, 46, 300, MATTE) for k in range(4)]; [fan(D, 912+k*76, 290, 30) for k in range(3)]; pipe(D, [(876, 350), (1096, 350)], 'steel-pipe', 12, 'aluminium-panel'); pipe(D, [(990, 350), (990, 470), (1096, 470)], t=9); slab(D, 876, 380, 220, 10); rail(D, 876, 380, 220); sign(D, 930, 232, 'SLUICE 9', AM, 3); [lampstrip(D, 890+k*70, 394, 34, 'wax-block') for k in range(3)]
     # ---- 4 DROWNED QUARTER: ruins stand in the lower canal, tops well under the keel
     for x, w, h, s in ((1210, 46, 120, 1), (1282, 30, 90, 2), (1360, 60, 150, 3), (1466, 34, 100, 4), (1530, 54, 130, 5), (1622, 36, 96, 6)):
-        t = 800-h; P.rect(x, t, w, int(bed[x:x+w].max())-t, KILN if s % 2 else SOOT); P.poly([(x-4, t), (x+w/2, t-w*.9), (x+w+4, t)], SOOT if s % 2 else MATTE); P.rect(x-5, t, w+10, 5, PALE)
+        t = max(800-h, round(668+w*.9)); P.rect(x, t, w, int(bed[x:x+w].max())-t, KILN if s % 2 else SOOT); P.poly([(x-4, t), (x+w/2, t-w*.9), (x+w+4, t)], SOOT if s % 2 else MATTE); P.rect(x-5, t, w+10, 5, PALE)
         for j in range(t+12, 800, 22): [P.rect(i, j, 6, 12, ('uranium-glass', 'neon-cyan', PANE)[(i+j) % 3]) for i in range(x+6, x+w-8, 13)]
     for x in range(1200, 1690, 34): P.rect(x, int(bed[x])-3, 2, 3, MOSS); P.rect(x+9, int(bed[x+9])-1, 1, 1, 'tide-kelp') if x % 68 == 0 else None
     slab(P, 1100, 440, 600, 14); rail(D, 1100, 440, 600); [column(P, x, 454, 40, 16) for x in (1110, 1270, 1420, 1580, 1676)]
@@ -47,17 +47,17 @@ def draw():
     vat(D, 1590, 328, 80, 150, 8); vat(D, 1520, 328, 34, 70, 9, thing='small'); vat(D, 1560, 328, 22, 60, 10, thing='small'); sign(D, 1320, 262, 'DEEP CLINIC', CY, 2); sign(D, 1130, 196, 'KELP CO', LG if False else 'branchite', 3); spine(B, 1240, 130, 40, 208)
     for x in range(1112, 1690, 64): lampstrip(D, x, 456, 26, ('led-white', 'neon-cyan')[x % 2]); D.rect(x+30, 460, 2, 30+(x*3) % 40, 'cable-bundle')
     # sodium hopper drops behind you
-    gauge(P, 1226, 446, 574); wire(P, (1226, 446), (1172, 446), (1172, 500), (1168, 500))
+    gauge(P, 1226, 446, 581); wire(P, (1226, 446), (1172, 446), (1172, 500), (1168, 500))
     P.rect(1130, 454, 4, 34, OXIDE).rect(1164, 454, 4, 34, OXIDE).rect(1134, 484, 30, 2, 'fusible-plate').rect(1134, 460, 30, 24, 'sodium').rect(1134, 486, 30, 1, 'quick-match').rect(1164, 486, 4, 1, 'quick-match').rect(1168, 486, 1, 13, 'quick-match').rect(1168, 499, 1, 1, 'glow-plug').rect(1168, 500, 1, 1, SYN); sign(D, 1112, 506, 'NA+', LR if False else MG, 2)
     # barricade of thatch and board hung across the canal; the plate lights it
     P.rect(1452, 454, 60, 6, SOOT).rect(1476, 460, 10, 128, 'thatch').rect(1474, 500, 14, 4, 'oak-timber').rect(1474, 540, 14, 4, 'oak-timber').rect(1474, 576, 14, 4, 'oak-timber')
-    gauge(P, 1372, 446, 574); wire(P, (1372, 446), (1450, 446), (1450, 500), (1470, 500)); P.rect(1471, 500, 1, 1, 'glow-plug'); P.rect(1471, 548, 1, 1, 'glow-plug'); wire(P, (1450, 500), (1450, 548), (1470, 548)); wire(P, (1450, 548), (1450, 582), (1470, 582)); P.rect(1471, 582, 1, 1, 'glow-plug'); sign(D, 1380, 470, 'CLOSED', MG, 2)
+    gauge(P, 1372, 446, 581); wire(P, (1372, 446), (1450, 446), (1450, 500), (1470, 500)); P.rect(1471, 500, 1, 1, 'glow-plug'); P.rect(1471, 548, 1, 1, 'glow-plug'); wire(P, (1450, 500), (1450, 548), (1470, 548)); wire(P, (1450, 548), (1450, 582), (1470, 582)); P.rect(1471, 582, 1, 1, 'glow-plug'); sign(D, 1380, 470, 'CLOSED', MG, 2)
     # ---- 5 THE SEA WALL and harbour
     P.rect(1690, 392, 30, 120, SOOT).rect(1684, 392, 42, 8, PALE).rect(1684, 504, 42, 8, BAND).rect(1700, 512, 5, 160, 'shatter-panel').rect(1694, 660, 22, 30, BOARD); D.rect(1692, 512, 4, 150, 'steel-plate').rect(1709, 512, 4, 150, 'steel-plate')
-    gauge(P, 1640, 446, 574); wire(P, (1640, 446), (1702, 446), (1702, 500)); P.rect(1699, 500, 1, 31, SYN); wire(P, (1702, 500), (1699, 500)); P.rect(1699, 530, 1, 1, 'glow-plug')
+    gauge(P, 1640, 446, 581); wire(P, (1640, 446), (1702, 446), (1702, 500)); P.rect(1699, 500, 1, 31, SYN); wire(P, (1702, 500), (1699, 500)); P.rect(1699, 530, 1, 1, 'glow-plug')
     slab(P, 1726, 440, 300, 14); rail(D, 1726, 440, 300); room(B, D, 1726, 338, 298, 102, 'store', 20); slab(D, 1720, 328, 304, 10); room(B, D, 1726, 240, 200, 88, 'control', 21); slab(D, 1720, 230, 212, 10); rail(D, 1720, 328, 304); rail(D, 1720, 230, 212); spine(B, 1930, 140, 40, 188); column(P, 2004, 454, 206, 14); slab(P, 1940, 588, 84, 12); rail(D, 1940, 588, 84); ladder(D, 1950, 454, 134); [crate(D, 1960+k*22, 588, 20, 16) for k in range(2)]
     [cable(D, x, 454, x+60, 454, 18) for x in range(1740, 1960, 60)]; [lampstrip(D, x, 456, 30, 'wax-block') for x in range(1744, 1980, 62)]
-    P.rect(1734, 516, 226, 3, MATTE); y = neon(P, 1740, 494, 'SAFE HARBOUR', LG, 3); gauge(P, 1972, 446, 574); wire(P, (1972, 446), (1734, 446), (1734, y), (1739, y)); wire(P, (1734, 480), (1920, 480))
+    P.rect(1734, 516, 226, 3, MATTE); y = neon(P, 1740, 494, 'SAFE HARBOUR', LG, 3); gauge(P, 1972, 446, 581); wire(P, (1972, 446), (1734, 446), (1734, y), (1739, y)); wire(P, (1734, 480), (1920, 480))
     for x in (1790, 1850, 1910): P.rect(x-7, 470, 15, 3, MATTE).rect(x-7, 462, 2, 8, MATTE).rect(x+6, 462, 2, 8, MATTE).rect(x-4, 465, 9, 5, 'gunpowder').rect(x, 479, 1, 1, SYN).rect(x, 473, 1, 6, SYN).rect(x, 470, 1, 3, 'glow-plug')
     # ---- actors, course, air
     m.actor('pixelboat_rescue', 150, 511); m.actor('pixelboat_tug', 1990-150, 500) if False else None
@@ -67,5 +67,7 @@ def draw():
     m.view = [20, 350, 480, 270]; return m
 DRIVE = [dict(keys=['W'], until='x>330', max=700, shot='d1'), dict(keys=['W'], until='x>560', max=900, shot='d2'), dict(keys=['W'], until='x>860', max=900, shot='d3'), dict(keys=['W'], until='x>1130', max=600, shot='d4'),
          dict(keys=['W'], until='x>1300', max=600, shot='d5'), dict(keys=['W'], until='x>1560', max=1800, shot='d6'), dict(keys=['W'], until='x>1760', max=1200, shot='d7'), dict(keys=['W'], until='step>=7', max=900), dict(keys=[], max=300, shot='d8')]
+_look = lambda name, view, t=700: [dict(keys=[], max=t, shot=name, view=view)]
+LEGS = dict(gate=((250, 511), _look('b1', [200, 380, 480, 270], 500)), quay=((459, 511), _look('b2', [360, 300, 480, 270])), lock=((780, 511), _look('b3', [700, 400, 480, 270], 420)), sodium=((1226, 606), _look('b4', [1020, 420, 480, 270], 420)), barrier=((1372, 606), _look('b5', [1240, 420, 480, 270], 900)), wall=((1640, 606), _look('b6', [1520, 420, 480, 270], 420)))
 if __name__ == '__main__':
     m = draw(); preview(m, sys.argv[1]); print(write(m, REPO/'godot/data/exemplar_maps'))
