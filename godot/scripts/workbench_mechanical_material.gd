@@ -690,6 +690,11 @@ func set_crumble_limit(cells: int) -> bool:
 	return _world.has_method("object_shard_set_crumble_limit") and _world.object_shard_set_crumble_limit(cells)
 
 
+# Crumbs that hang on nothing shatter by themselves every so many turns.
+func set_speck_pace(ticks: int) -> bool:
+	return _world.has_method("object_shard_set_speck_pace") and _world.object_shard_set_speck_pace(ticks)
+
+
 # Cells of rubble left of every hundred that break, by what broke them. The rest
 # is destroyed, and booked as such.
 func set_rubble_keep(crushed: int, shed: int, cut: int) -> bool:

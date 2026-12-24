@@ -204,6 +204,8 @@ func _material_hold(reason: String, detail: Dictionary = {}) -> Dictionary:
 var _installed_grid: Array = []
 
 
+var _roster_later := false
+var _roster_due := false
 var _hold_roster := false # Several shapes are being installed; the roster is checked once after the last.
 
 
@@ -220,7 +222,15 @@ func _read_material_frame(full_evidence: bool = true, frozen_grid: bool = false)
 
 func synchronize_population(discover: bool = true, maximum_operations: int = 256) -> Dictionary:
 	var started: int = Time.get_ticks_usec()
+	_roster_later = not _m5_enabled
+	_roster_due = false
 	var result: Dictionary = _synchronize_population(discover, maximum_operations)
+	_roster_later = false
+	if _roster_due:
+		_roster_due = false
+		var roster: Dictionary = _reconcile_material_members()
+		if not roster.get("accepted",false): return roster
+		if result.has("roster"): result.roster = roster_status()
 	_cost("synchronize_usec", Time.get_ticks_usec() - started)
 	return result
 
@@ -1483,6 +1493,9 @@ func _activate_material_body(shard: Dictionary) -> Dictionary:
 	record.native = _cached_native_identity(shard)
 	_material_awake_activations += 1
 	if bool(shard.sleeping): _material_sleep_requests_awakened += 1
+	if _roster_later: # Several may come loose at once; the roster is read back once, after the last.
+		_roster_due = true
+		return {"accepted":true}
 	return _reconcile_material_members()
 
 

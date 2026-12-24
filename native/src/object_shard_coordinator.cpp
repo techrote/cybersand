@@ -434,7 +434,7 @@ Metrics Coordinator::lifetime_metrics() const noexcept {
     CS_ADD_METRIC(relocated_cells);CS_ADD_METRIC(relocated_water_cells);CS_ADD_METRIC(relocated_sand_cells);
     CS_ADD_METRIC(relocated_vacated_cells);
     CS_ADD_METRIC(displacement_blocks);CS_ADD_METRIC(displacement_block_followers);CS_ADD_METRIC(displacement_block_persistent);CS_ADD_METRIC(displacement_block_fallbacks);CS_ADD_METRIC(displacement_block_latched);
-    CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);CS_ADD_METRIC(relief_searches);CS_ADD_METRIC(relief_cells);CS_ADD_METRIC(relief_relocations);CS_ADD_METRIC(sided_relocations);CS_ADD_METRIC(shed_islands);CS_ADD_METRIC(shed_cells);CS_ADD_METRIC(rubble_lost);CS_ADD_METRIC(crowded_relocations);CS_ADD_METRIC(laid_bodies);CS_ADD_METRIC(laid_cells);CS_ADD_METRIC(laid_displaced);CS_ADD_METRIC(crumbled_bodies);CS_ADD_METRIC(crumbled_cells);CS_ADD_METRIC(geometry_deferrals);CS_ADD_METRIC(raster_replays);CS_ADD_METRIC(plan_reuses);
+    CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);CS_ADD_METRIC(relief_searches);CS_ADD_METRIC(relief_cells);CS_ADD_METRIC(relief_relocations);CS_ADD_METRIC(sided_relocations);CS_ADD_METRIC(shed_islands);CS_ADD_METRIC(shed_cells);CS_ADD_METRIC(rubble_lost);CS_ADD_METRIC(shattered_specks);CS_ADD_METRIC(crowded_relocations);CS_ADD_METRIC(laid_bodies);CS_ADD_METRIC(laid_cells);CS_ADD_METRIC(laid_displaced);CS_ADD_METRIC(crumbled_bodies);CS_ADD_METRIC(crumbled_cells);CS_ADD_METRIC(geometry_deferrals);CS_ADD_METRIC(raster_replays);CS_ADD_METRIC(plan_reuses);
     CS_ADD_METRIC(discovery_ns);CS_ADD_METRIC(terrain_ns);CS_ADD_METRIC(exchange_ns);CS_ADD_METRIC(relocation_ns);
 #undef CS_ADD_METRIC
 #define CS_MAX_METRIC(field) total.field=std::max(total.field,historical_metrics_.field)
@@ -6253,6 +6253,8 @@ Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
         if (quarantined_) return last_result_;
         advance_chemistry();
         advance_products_and_exchange();
+        if (speck_pace_!=0 && last_owner_tick_%speck_pace_==0) shatter_specks();
+        if (quarantined_) return last_result_;
         rebuild_terrain();
         // A new outline for one piece costs nearly as much as for all. Together, the
         // rest go with the first that can wait no longer.
@@ -7287,6 +7289,19 @@ std::vector<std::pair<std::int64_t,std::int64_t>> Coordinator::loose_specks(std:
     }
     std::sort(found.begin(),found.end(),[](const auto& p,const auto& q) {return std::pair{p.second,p.first}<std::pair{q.second,q.first};});
     return found;
+}
+
+// Between the World's own step and the next look at its ground, so clearing a few
+// drops takes no edit and no shape exchange of its own.
+void Coordinator::shatter_specks() {
+    for (const auto& [x,y]:loose_specks(kSpeckCells)) {
+        const auto before=inspect_world(x,y);const auto at=static_cast<std::uint64_t>(y-config_.world_bounds.y)*config_.world_bounds.width+static_cast<std::uint64_t>(x-config_.world_bounds.x);
+        const bool kept=survives(RubbleCause::Shed,at);
+        const Payload after=kept ? Payload{material_mechanical::crumb(before.material),0,material_mechanical::crumb_state(before.material),before.temperature} :
+            Payload{Material::Empty,0,0,before.temperature};
+        if (write_authored_world_cell(x,y,after).outcome!=Outcome::Accepted) {(void)quarantine({},"speck write refused after its scan");return;}
+        ++metrics_.shattered_specks;if (!kept) ++metrics_.rubble_lost;
+    }
 }
 
 const Snapshot& Coordinator::snapshot(bool include_world) {

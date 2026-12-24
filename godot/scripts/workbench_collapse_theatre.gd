@@ -52,6 +52,7 @@ var together := true       # Every piece that is due a new outline gets it on th
 var shed := 160            # Parts of this many cells or fewer are rubble from the start, never bodies.
 var rubble := Vector3i(40,30,40) # Cells of rubble left of a hundred crushed, chipped off, cut. The rest is destroyed.
 var _cut_free := {}
+var _specks_alone := false # The engine clears them itself.
 var _bears := {}           # module -> the load its own walls were built to pass on
 var _bear := 0.3           # The share of that they still bear once the floor is loose,
 var _crush := 0.06         # and how much of them goes each turn, times how far they are over it.
@@ -379,6 +380,7 @@ func _opening() -> void:
 	ctl().material.set_geometry_pace(8,together)
 	ctl().material.set_crumble_limit(4096)
 	ctl().material.set_shed_limit(shed)
+	_specks_alone = ctl().material.set_speck_pace(SPECKS_EVERY)
 	ctl().material.set_rubble_keep(rubble.x,rubble.y,rubble.z)
 	ctl().overlap_alone = true # The World steps while the frame before it is drawn.
 	if not ctl().turn_finished.is_connected(_turn_finished): ctl().turn_finished.connect(_turn_finished)
@@ -586,7 +588,7 @@ func _read_joints(tick: int) -> void:
 func _one_edit(tick: int) -> void:
 	# Lamps and windows melt, drip and set in mid-air. One such drop is fixed
 	# ground to the solver and would hold up a floor: it shatters and falls instead.
-	if tick%SPECKS_EVERY == 0 and not pieces.is_empty():
+	if not _specks_alone and tick%SPECKS_EVERY == 0 and not pieces.is_empty():
 		var dropped: Dictionary = ctl().drop_specks()
 		if dropped.get("accepted",false):
 			_note("specks",{"cells":dropped.get("removed_cells",0)})

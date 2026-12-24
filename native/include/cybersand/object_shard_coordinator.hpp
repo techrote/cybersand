@@ -430,7 +430,7 @@ struct Metrics {
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
     std::uint64_t relief_searches{}, relief_cells{}, relief_relocations{};
     std::uint64_t sided_relocations{}, crowded_relocations{};
-    std::uint64_t shed_islands{}, shed_cells{}, rubble_lost{};
+    std::uint64_t shed_islands{}, shed_cells{}, rubble_lost{}, shattered_specks{};
     std::uint64_t laid_bodies{}, laid_cells{}, laid_displaced{}, crumbled_bodies{}, crumbled_cells{}, geometry_deferrals{};
     std::uint64_t relocation_probes{}, relocation_probe_limit_hits{}, protected_contact_reorders{}, contact_arrests{},
         contact_touch_admissions{}, contact_embed_admissions{}, contact_persistent_arrests{},
@@ -698,6 +698,10 @@ public:
     enum class RubbleCause : std::uint8_t { Crushed, Shed, Cut };
     void set_rubble_keep(RubbleCause cause,std::uint32_t percent) noexcept {rubble_keep_[static_cast<std::size_t>(cause)]=std::min(percent,100U);}
     [[nodiscard]] std::uint32_t rubble_keep(RubbleCause cause) const noexcept {return rubble_keep_[static_cast<std::size_t>(cause)];}
+    // Every so many ticks, solid crumbs that hang on nothing (see loose_specks) turn
+    // to rubble by themselves. Zero, the default, leaves them.
+    static constexpr std::uint32_t kSpeckCells = 24;
+    void set_speck_pace(std::uint32_t ticks) noexcept {speck_pace_=attached_ ? ticks : 0U;}
     // A part of at most this many cells that comes off turns to native rubble there
     // and then, and never takes a body. Zero, the default, makes a body of each.
     static constexpr std::uint32_t kMaximumShed = 512;
@@ -1143,6 +1147,8 @@ private:
     bool keep_sides_{};
     std::uint32_t shed_cells_{};
     bool geometry_together_{};
+    std::uint32_t speck_pace_{};
+    void shatter_specks();
     std::array<std::uint32_t,3> rubble_keep_{100,100,100};
     [[nodiscard]] bool survives(RubbleCause cause,std::uint64_t cell) const noexcept;
     Outcome shed_island(Handle handle);
