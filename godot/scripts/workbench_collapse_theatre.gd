@@ -1,0 +1,508 @@
+extends Control
+
+## Collapse Theatre: a tower of real material comes down while its liquids and
+## reactions keep running. Nobody plays it. The viewer watches, pauses, steps,
+## slows it, restarts it, or takes the camera, and the World stays an ordinary
+## editable Workbench World throughout.
+##
+## Nothing here moves a body. It does three things between completed turns:
+##   - asks the load model which joint gives next, and cuts it for real
+##   - breaks a piece along its own crack lines when a blow is hard enough
+##   - hands pieces that have come to rest back to the World
+## Every blow is read from the momentum the pieces really lost.
+const Setup = preload("res://scripts/workbench_setup.gd")
+const Model = preload("res://scripts/workbench_structure_model.gd")
+const FILE := "res://data/collapse/theatre.json"
+const META := &"cybersand_collapse_theatre"
+const TINT := Color("ff8a4c")
+const SLOTS := 16
+const SPEEDS := {"Full speed":60,"Half":30,"Quarter":15,"Tenth":6}
+const BLOW := 9.0          # Cells per second lost in one turn before it counts as a blow.
+const CRACK := 46.0        # The same, before a piece breaks.
+const REST_TURNS := 40     # Still this long before a piece may be laid.
+const LAY_AGAIN := 90      # Turns before a piece that found no room is asked again.
+enum Phase {OFF,OPENING,READY,RUNNING}
+
+var wb: Control
+var data: Dictionary = {}
+var phase := Phase.OFF
+var model: RefCounted
+var show_id := "west"
+var tier := "show"
+var trigger := true        # Off is the control: the same tower with no first failure.
+var events: Array = []
+var pieces := {}           # body id -> what the show knows about it
+var waiting: Array = []    # joints that have given but not been cut: no room for another piece yet
+var laid := 0
+var peak := {"loose":0,"awake":0}
+var history := PackedInt32Array() # loose, awake for each turn
+var directing := true
+var _home := {}            # which module an authored cell belongs to, by joint and by box
+var _seen := -1
+var _tries := 0
+var _next_try := 0
+var _autoplay := false
+var _speed := "Full speed"
+var _prior_hz := -1
+var _view: Array = []
+var _written: Array = []
+var _card: PanelContainer
+var _bar: HBoxContainer
+var _status: Label
+var _notice := ""
+var _notice_until := 0
+
+func mount(bench: Control) -> void:
+	wb = bench
+	name = "CollapseTheatre"
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	process_priority = -10 # The camera is written before Main resolves this frame's mapping.
+	z_index = 45           # Over loose pieces, under paint guides.
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	wb.host.world_view.add_child(self)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	wb.actions.register_action("theatre.open","Collapse Theatre","Watch a tower come down through its own floors, tanks and joints.",open)
+	set_process(false)
+	set_physics_process(false)
+	if wb.get_tree().has_meta(META):
+		var pending: Dictionary = wb.get_tree().get_meta(META)
+		wb.get_tree().remove_meta(META)
+		_adopt(pending)
+	elif "--collapse-theatre" in OS.get_cmdline_user_args() and not wb.get_tree().has_meta(&"cybersand_theatre_opened"):
+		wb.get_tree().set_meta(&"cybersand_theatre_opened",true)
+		_open_when_ready.call_deferred()
+
+
+func _open_when_ready() -> void:
+	while is_instance_valid(wb) and wb.is_inside_tree() and (wb.applied.is_empty() or wb.busy() or not wb.host.paused): await wb.get_tree().process_frame
+	if is_instance_valid(wb) and wb.is_inside_tree() and phase == Phase.OFF: start(show_id,tier,false)
+
+
+static func read() -> Dictionary:
+	var row: Variant = JSON.parse_string(FileAccess.get_file_as_string(FILE))
+	return row if row is Dictionary and row.get("format") == "cybersand-collapse-theatre" and int(row.get("version",0)) == 1 else {}
+
+
+static func build(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
+	var doc: Dictionary = Setup.fresh(policy,Vector2i(int(row.extent[0]),int(row.extent[1])))
+	Setup.stamp_looks(doc,true)
+	doc.brush = 4
+	return doc
+
+
+## The tower's cells and looks, checked against the hash in its file.
+static func cells(row: Dictionary, sheet: String = "") -> Dictionary:
+	var play: Dictionary = row.play if sheet.is_empty() else row.sheets[sheet]
+	var raw := FileAccess.get_file_as_bytes(FILE.get_base_dir().path_join(str(play.file)+".play")).decompress(int(play.bytes),FileAccess.COMPRESSION_DEFLATE)
+	var digest := HashingContext.new()
+	digest.start(HashingContext.HASH_SHA256)
+	if not raw.is_empty(): digest.update(raw)
+	if raw.size() != int(play.bytes) or digest.finish().hex_encode() != str(play.sha256): return {}
+	return {"schema":1,"extent":Vector2i(int(row.extent[0]),int(row.extent[1])),"cells":raw,"sha256":str(play.sha256)}
+
+
+func running() -> bool:
+	return phase != Phase.OFF
+
+
+func ctl() -> Node:
+	return wb.host.workbench_mechanics
+
+
+func ticks() -> int:
+	return ctl().completed_intervals if running() and ctl() != null else 0
+
+
+func open() -> bool:
+	return start(show_id,tier,false)
+
+
+func start(show_name: String, chosen_tier: String = "show", play: bool = true, with_trigger: bool = true) -> bool:
+	if data.is_empty(): data = read()
+	if data.is_empty(): return wb.refuse("The Collapse Theatre file is missing or from another version.")
+	var doc := build(data,wb._liquids.bridge.default_liquid_policy())
+	var sheet := cells(data,"" if not data.get("sheets",{}).has(chosen_tier) else chosen_tier)
+	if sheet.is_empty(): return wb.refuse("The tower's cells are damaged.")
+	var error := Setup.validate(doc)
+	if not error.is_empty(): return wb.refuse(error)
+	var request := {"show":show_name,"tier":chosen_tier,"play":play,"trigger":with_trigger,"speed":_speed}
+	if wb.host.workbench_mechanical_active() or wb._mechanical_owner_retired():
+		wb.get_tree().set_meta(META,request)
+		if wb.host.workbench_restart(doc,{},sheet,false,"collapse-theatre"): return true
+		wb.get_tree().remove_meta(META)
+		return wb.refuse("Could not restart: "+str(wb.host.microscenario_error))
+	if not wb.host.paused and not wb.toggle_pause(): return false
+	if not wb.apply(doc,false,0,false,false,{},sheet,false): return false
+	_adopt(request)
+	return true
+
+
+func restart(play: bool = true) -> bool:
+	return start(show_id,tier,play,trigger)
+
+
+func leave() -> void:
+	phase = Phase.OFF
+	_restore_speed()
+	if is_instance_valid(wb.workspace_layout): wb.workspace_layout.set_collapsed(false)
+	hide()
+	set_process(false)
+	set_physics_process(false)
+	wb.message = "Theatre closed. Structures still owns this World; Restore start to edit from the beginning."
+
+
+func _exit_tree() -> void:
+	_restore_speed() # Engine settings outlive Main.
+
+
+func _adopt(request: Dictionary) -> void:
+	if data.is_empty(): data = read()
+	show_id = str(request.show)
+	tier = str(request.tier)
+	trigger = bool(request.trigger)
+	_autoplay = bool(request.play)
+	_speed = str(request.get("speed","Full speed"))
+	model = Model.build(data)
+	events.clear()
+	pieces.clear()
+	waiting.clear()
+	history.clear()
+	laid = 0
+	peak = {"loose":0,"awake":0}
+	directing = true
+	_written = []
+	_view = []
+	_seen = -1
+	_tries = 0
+	phase = Phase.OPENING
+	_build_bar()
+	show()
+	set_process(true)
+	set_physics_process(true)
+
+
+func _opening() -> void:
+	if wb.applied.is_empty() or wb.busy() or not wb.host.paused: return
+	wb.host.prepare_workbench_mechanics()
+	if not ctl().active():
+		if ctl()._enable_pending or Time.get_ticks_msec() < _next_try: return
+		_next_try = Time.get_ticks_msec()+80
+		_tries += 1
+		if _tries > 60:
+			_say("The tower could not be opened: "+str(wb.message),9000)
+			phase = Phase.OFF
+			return
+		ctl().enable_from_drive()
+		return
+	wb.workspace_layout.set_collapsed(true)
+	wb.set_camera(0)
+	phase = Phase.READY
+	_set_speed(_speed)
+	if _autoplay: play()
+	else: _say("Press Play or P. Middle-drag and wheel take the camera at any time.",6000)
+
+
+func play() -> void:
+	if phase == Phase.READY and wb.toggle_pause():
+		phase = Phase.RUNNING
+		_note("start",{"trigger":trigger})
+
+
+# ---- between completed turns
+
+# Main's own physics callback has already run: the turn is published and no loan
+# is open, so one guarded edit may follow. Never more than one a turn.
+func _physics_process(_delta: float) -> void:
+	if phase not in [Phase.READY,Phase.RUNNING] or ctl() == null or not ctl().active() or ctl().material.pending(): return
+	var tick := ticks()
+	if tick == _seen: return
+	_seen = tick
+	if phase == Phase.READY and not wb.host.paused: phase = Phase.RUNNING
+	_read_pieces(tick)
+	_read_joints(tick)
+	if trigger:
+		for row: Dictionary in data.get("triggers",[]):
+			if int(row.tick) == tick and show_id in row.shows: waiting.append({"joint":str(row.joint),"turn":tick,"why":"first failure","stress":1.0})
+	for row: Dictionary in model.advance():
+		if not waiting.any(func(other: Dictionary) -> bool: return other.joint == row.joint): waiting.append(row)
+	_one_edit(tick)
+
+
+func _shards() -> Array:
+	return ctl().material._frame.get("shards",[]).filter(func(shard: Dictionary) -> bool: return shard.get("has_body",false))
+
+
+# What each piece did in the turn that just completed. A piece that lost speed
+# it had was stopped by something: that is the blow, and whatever part of the
+# standing building it was touching feels it.
+func _read_pieces(tick: int) -> void:
+	var live := {}
+	var awake := 0
+	for shard: Dictionary in _shards():
+		var id := int(shard.id)
+		live[id] = true
+		var speed := Vector2(shard.vx,shard.vy)
+		var pose := Transform2D(float(shard.rotation),Vector2(shard.position_x,shard.position_y))
+		var box := pose*Rect2(0,0,float(shard.width),float(shard.height))
+		if not pieces.has(id):
+			var origin: Variant = ctl().material._authored.get(id)
+			var parent: Dictionary = pieces.get(int(shard.get("parent_id",0)),{})
+			pieces[id] = {"module":_module_at(origin,shard) if origin != null else str(parent.get("module","")),"cracks":0,"speed":speed,"still":0,"asked":-LAY_AGAIN,"born":tick}
+		var piece: Dictionary = pieces[id]
+		var lost: Vector2 = piece.speed+Vector2(0,Model.FALL)-speed
+		piece.speed = speed
+		piece.box = box
+		piece.mass = float(shard.mass)
+		piece.still = piece.still+1 if speed.length() < 0.6 and absf(float(shard.angular_velocity)) < 0.02 else 0
+		piece.blow = lost.length()
+		if not shard.sleeping: awake += 1
+		if piece.blow < BLOW or tick-int(piece.born) < 2: continue
+		var reach := box.grow(4.0)
+		var hit: Array = model.modules.values().filter(func(m: Dictionary) -> bool: return m.held and reach.intersects(m.box))
+		for module: Dictionary in hit: model.strike(module.id,piece.mass*piece.blow/hit.size())
+	for id: int in pieces.keys(): if not live.has(id): pieces.erase(id)
+	peak.loose = maxi(peak.loose,live.size())
+	peak.awake = maxi(peak.awake,awake)
+	history.append(live.size())
+	history.append(awake)
+
+
+func _module_at(origin: Vector2i, shard: Dictionary) -> String:
+	# The authored place of its first own cell says which module a piece is from.
+	var first: int = ctl().material._first_structural_cell(shard)
+	var at := Vector2(origin+Vector2i(first%int(shard.width),first/int(shard.width)))+Vector2(0.5,0.5)
+	for module: Dictionary in model.modules.values(): if module.box.grow(1.0).has_point(at): return module.id
+	return ""
+
+
+static func spread(rects: Array) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for r: Array in rects:
+		for y: int in range(int(r[1]),int(r[1])+int(r[3])):
+			for x: int in range(int(r[0]),int(r[0])+int(r[2])): out.append(Vector2i(x,y))
+	return out
+
+
+# Acid and fire take cells out of a joint. Read the World's own cells, a few
+# joints a turn, and let the rating follow what is left.
+func _read_joints(tick: int) -> void:
+	var world: Object = ctl().material._world
+	for i: int in data.joints.size():
+		if (i+tick)%8 != 0: continue
+		var row: Dictionary = data.joints[i]
+		if not model.joints[row.id].intact: continue
+		var list := spread(row.cells)
+		var whole := 0
+		for cell: Vector2i in list: if int(world.stored_material_at(cell.x,cell.y)) == int(data.get("joint_material",63)): whole += 1
+		model.erode(row.id,float(whole)/list.size())
+
+
+func _one_edit(tick: int) -> void:
+	var room: int = SLOTS-_shards().size()
+	if not waiting.is_empty() and room > 0:
+		var gone: Array = waiting.duplicate()
+		waiting.clear()
+		var list: Array = []
+		for row: Dictionary in gone: list.append_array(spread(_joint_row(row.joint).cells))
+		var result: Dictionary = ctl().sever(list)
+		if result.get("accepted",false) or result.get("reason","") == "nothing_to_cut":
+			for row: Dictionary in gone:
+				var loose: Array = model.release(row)
+				_note("joint",{"joint":row.joint,"why":row.why,"stress":snappedf(row.stress,0.01),"freed":loose,"usec":result.get("cut_usec",0)})
+				if not loose.is_empty(): _say(", ".join(loose.map(func(id: String) -> String: return str(_module_row(id).name)))+" breaks away",1600)
+		elif not result.get("requires_world_replacement",false): waiting = gone
+		return
+	if room > 1:
+		var worst := 0
+		for id: int in pieces:
+			var piece: Dictionary = pieces[id]
+			if piece.get("blow",0.0) < CRACK or tick-int(piece.born) < 4: continue
+			if int(piece.cracks) >= _module_row(piece.module).get("cracks",[]).size(): continue
+			if worst == 0 or piece.blow > pieces[worst].blow: worst = id
+		if worst > 0:
+			var row: Dictionary = _module_row(pieces[worst].module)
+			var result: Dictionary = ctl().crack(worst,spread(row.cracks[int(pieces[worst].cracks)]))
+			var next := int(pieces[worst].cracks)+1
+			pieces[worst].cracks = next
+			if result.get("accepted",false):
+				_note("crack",{"module":row.id,"body":worst,"blow":snappedf(pieces[worst].blow,0.1),"pieces":result.get("new_body_ids",[]),"usec":result.get("cut_usec",0)})
+				for id: int in result.get("new_body_ids",[]):
+					pieces[id] = {"module":row.id,"cracks":next,"speed":pieces[worst].speed,"still":0,"asked":-LAY_AGAIN,"born":tick}
+			return
+	var rest := 0
+	for id: int in pieces:
+		var piece: Dictionary = pieces[id]
+		if int(piece.still) < REST_TURNS or tick-int(piece.asked) < LAY_AGAIN: continue
+		if rest == 0 or piece.box.end.y > pieces[rest].box.end.y: rest = id # The lowest first: the pile is built from below.
+	if rest > 0:
+		pieces[rest].asked = tick
+		var result: Dictionary = ctl().lay(rest)
+		if result.get("accepted",false):
+			laid += 1
+			_note("laid",{"body":rest,"module":pieces[rest].module,"cells":int(pieces[rest].mass),"usec":result.get("cut_usec",0)})
+		else: _note("lay refused",{"body":rest,"reason":result.get("reason","")})
+
+
+func _joint_row(id: String) -> Dictionary:
+	for row: Dictionary in data.joints: if row.id == id: return row
+	return {}
+
+
+func _module_row(id: String) -> Dictionary:
+	for row: Dictionary in data.modules: if row.id == id: return row
+	return {}
+
+
+func _note(kind: String, detail: Dictionary) -> void:
+	events.append(detail.merged({"kind":kind,"tick":ticks()}))
+
+
+func _say(words: String, milliseconds: int = 3200) -> void:
+	_notice = words
+	_notice_until = Time.get_ticks_msec()+milliseconds
+	queue_redraw()
+
+
+# ---- speed. Every turn is still 1/60 s; slow motion runs fewer of them a second
+
+func _set_speed(label: String) -> void:
+	_speed = label
+	if _prior_hz < 0: _prior_hz = Engine.physics_ticks_per_second
+	Engine.physics_ticks_per_second = int(SPEEDS.get(label,60))
+
+
+func _restore_speed() -> void:
+	if _prior_hz > 0: Engine.physics_ticks_per_second = _prior_hz
+	_prior_hz = -1
+
+
+# ---- camera
+
+# The director frames whatever is moving. Anybody else moving the camera since
+# the last write is the viewer taking over, and the director lets go.
+func _direct() -> void:
+	var now := [wb.host.camera_origin,wb.host.current_view_size]
+	if not _written.is_empty() and (now[0].distance_to(_written[0]) > 0.01 or now[1] != _written[1] or wb._camera.selected != 0):
+		directing = false
+		_refresh_bar()
+		return
+	var extent := Vector2(data.extent[0],data.extent[1])
+	var whole := Rect2(Vector2.ZERO,extent)
+	var target := whole
+	var moving: Array = pieces.values().filter(func(p: Dictionary) -> bool: return p.has("box") and p.speed.length() > 6.0)
+	if not moving.is_empty():
+		target = moving[0].box
+		for piece: Dictionary in moving: target = target.merge(piece.box)
+		target = target.grow(70.0)
+	elif not waiting.is_empty() or model.worst().get("stress",0.0) > 1.0:
+		var row := _joint_row(str(model.worst().get("id","")))
+		if not row.is_empty(): target = Rect2(row.cells[0][0],row.cells[0][1],row.cells[0][2],row.cells[0][3]).grow(150.0)
+	# Whole pixels per cell only: a close frame if it fits, or the whole tower.
+	var close := Vector2(extent.x*0.5,extent.y*0.5)
+	var size_ := close if target.size.x < close.x and target.size.y < close.y else extent
+	if _view.is_empty(): _view = [target.get_center(),size_,0]
+	if size_ != _view[1]:
+		_view[2] = int(_view[2])+1
+		if int(_view[2]) > 45: _view = [target.get_center(),size_,0] # Hold a frame before changing it.
+	else: _view[2] = 0
+	_view[0] = Vector2(_view[0]).lerp(target.get_center(),0.045)
+	wb._set_view(Vector2(_view[0])-Vector2(_view[1])*0.5,Vector2i(_view[1]))
+	_written = [wb.host.camera_origin,wb.host.current_view_size]
+
+
+func _process(_delta: float) -> void:
+	if phase == Phase.OPENING: _opening()
+	if phase in [Phase.READY,Phase.RUNNING]:
+		if directing: _direct()
+		if ctl() != null and not ctl().fault.is_empty(): _say("Structures held: "+ctl().fault+" · Restart to watch it again.",2000)
+	_refresh_bar()
+	queue_redraw()
+
+
+# ---- what the viewer sees and presses
+
+func key_input(event: InputEventKey) -> bool:
+	if not running() or not event.pressed or event.echo: return false
+	match event.keycode:
+		KEY_SPACE:
+			if phase == Phase.READY and wb.host.paused: play()
+			else: wb.toggle_pause()
+			return true
+		KEY_BACKSPACE:
+			restart()
+			return true
+		KEY_B,KEY_R: return true # A burst or an actor reset would be somebody else's edit.
+	return false
+
+
+func _build_bar() -> void:
+	if _bar != null: return
+	var plate := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("0a1620e6")
+	style.border_color = TINT
+	style.border_width_left = 4
+	style.set_content_margin_all(6)
+	plate.add_theme_stylebox_override("panel",style)
+	plate.position = Vector2(8,6)
+	add_child(plate)
+	_bar = HBoxContainer.new()
+	_bar.add_theme_constant_override("separation",10)
+	plate.add_child(_bar)
+	_status = Label.new()
+	_bar.add_child(_status)
+	for item: Array in [["Play",func() -> void: play() if phase == Phase.READY and wb.host.paused else wb.toggle_pause()],["Step",func() -> void: wb.step_once()],["Restart",func() -> void: restart()],["Director",func() -> void: directing = true; _written = []; _view = []]]:
+		var button := Button.new()
+		button.name = item[0]
+		button.text = item[0]
+		button.focus_mode = Control.FOCUS_NONE
+		button.pressed.connect(item[1])
+		_bar.add_child(button)
+	var pace := OptionButton.new()
+	pace.name = "Pace"
+	pace.focus_mode = Control.FOCUS_NONE
+	for label: String in SPEEDS: pace.add_item(label)
+	pace.selected = SPEEDS.keys().find(_speed)
+	pace.item_selected.connect(func(index: int) -> void: _set_speed(SPEEDS.keys()[index]))
+	_bar.add_child(pace)
+	var first := CheckButton.new()
+	first.name = "Trigger"
+	first.text = "First failure"
+	first.tooltip_text = "Off restarts the same tower with nothing to set it off. It should simply stand."
+	first.focus_mode = Control.FOCUS_NONE
+	first.toggled.connect(func(on: bool) -> void: if on != trigger: start(show_id,tier,true,on))
+	_bar.add_child(first)
+	var close := Button.new()
+	close.text = "Close"
+	close.focus_mode = Control.FOCUS_NONE
+	close.pressed.connect(leave)
+	_bar.add_child(close)
+
+
+func _refresh_bar() -> void:
+	if _bar == null: return
+	_bar.get_parent().visible = phase in [Phase.READY,Phase.RUNNING]
+	var loose: int = history[-2] if history.size() > 1 else 0
+	var awake: int = history[-1] if history.size() > 1 else 0
+	_status.text = "%5.1f s   %d standing   %d loose, %d moving   %d laid" % [ticks()/60.0,model.held() if model != null else 0,loose,awake,laid]
+	_bar.get_node("Play").text = "Play" if wb.host.paused else "Pause"
+	_bar.get_node("Director").visible = not directing
+	(_bar.get_node("Trigger") as CheckButton).set_pressed_no_signal(trigger)
+
+
+func _draw() -> void:
+	if not running() or wb.applied.is_empty(): return
+	var area: Rect2 = wb.host.view_content_rect()
+	if not area.has_area() or Time.get_ticks_msec() >= _notice_until: return
+	var font := get_theme_default_font()
+	var width := font.get_string_size(_notice,HORIZONTAL_ALIGNMENT_LEFT,-1,18).x+28
+	var corner := Vector2(area.get_center().x-width/2,area.end.y-54)
+	draw_rect(Rect2(corner,Vector2(width,32)),Color("0a1620ee"))
+	draw_rect(Rect2(corner,Vector2(4,32)),TINT)
+	draw_string(font,corner+Vector2(16,22),_notice,HORIZONTAL_ALIGNMENT_LEFT,-1,18,Color("ffe2cc"))
+
+
+## What happened, for the receipts and the debrief.
+func report() -> Dictionary:
+	return {"show":show_id,"tier":tier,"trigger":trigger,"ticks":ticks(),"standing":model.held(),"broken":model.broken.size(),"laid":laid,"peak":peak.duplicate(),
+		"waiting":waiting.size(),"events":events.duplicate(true)}

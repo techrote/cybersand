@@ -1,0 +1,105 @@
+extends SceneTree
+# Runs Collapse Theatre through its own entry points and writes what happened, turn by turn. It presses nothing the
+# viewer could not press and never touches a body or a cell. JOB (json): show, tier, trigger, turns, shots, speed. OUT: folder.
+class FocusHost extends "res://scripts/main.gd":
+	func _actor_window_has_focus() -> bool: return true
+var host: Control
+var ui: Control
+var job: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("JOB")))
+var out := OS.get_environment("OUT")
+var rows: Array = []
+var notes: Array = []
+var _last := -1
+var _wall := 0
+
+func _initialize() -> void: run.call_deferred()
+func note(kind: String, value: Variant = "") -> void:
+	notes.append([kind,value])
+	print("WATCH ",kind," ",str(value).left(1200))
+func until(what: Callable, label: String, ms: int = 40000) -> bool:
+	var end := Time.get_ticks_msec()+ms
+	while not what.call():
+		if Time.get_ticks_msec() > end:
+			note("TIMEOUT",[label,ui.message if ui != null else ""])
+			return false
+		await process_frame
+	return true
+func adopt(node: Node) -> void:
+	if node.name == "Main" and node.get_script() != null and not node is FocusHost: node.set_script(FocusHost)
+func show() -> Control: return ui.theatre
+
+func _physics_process(_delta: float) -> bool:
+	if ui == null or not is_instance_valid(ui) or not ui.theatre.running() or ui.theatre.ctl() == null or not ui.theatre.ctl().active(): return false
+	var tick: int = ui.theatre.ticks()
+	if tick == _last: return false
+	_last = tick
+	var now := Time.get_ticks_usec()
+	var bodies: Array = []
+	for s: Dictionary in ui.theatre._shards(): bodies.append([int(s.id),snappedf(s.position_x,.01),snappedf(s.position_y,.01),snappedf(s.rotation,.001),snappedf(s.vx,.1),snappedf(s.vy,.1),1 if s.sleeping else 0,int(s.structural)])
+	rows.append({"t":tick,"b":bodies,"us":int(ui.theatre.ctl().last_interval.get("public_turn_usec",0)),"gap":now-_wall,"f":Engine.get_process_frames(),"held":ui.theatre.model.held(),
+		"k":ui.theatre.ctl().material._owner.segment_cost_status(true) if job.get("ledger",false) else {}})
+	_wall = now
+	return false
+
+func shot(label: String) -> void:
+	if DisplayServer.get_name() == "headless": return
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(out.path_join(label+".png"))
+
+func census() -> Dictionary:
+	# The World's own published image: what is standing, flowing and burning, by material.
+	var count := {}
+	var image: Image = host.image
+	if image == null: return count
+	var raw := image.get_data()
+	var step := raw.size()/(image.get_width()*image.get_height())
+	for i: int in range(0,raw.size(),step): count[raw[i]] = int(count.get(raw[i],0))+1
+	return count
+
+func run() -> void:
+	root.size = Vector2i(1600,900)
+	set_meta("cybersand_feature","shared_workbench")
+	host = load("res://main.tscn").instantiate()
+	host.set_script(FocusHost)
+	root.add_child(host)
+	current_scene = host
+	node_added.connect(adopt)
+	if await until(func() -> bool: return host.shared_workbench != null and not host.shared_workbench.applied.is_empty() and not host.shared_workbench.busy(),"workbench"):
+		ui = host.shared_workbench
+		if DisplayServer.get_name() != "headless" and OS.get_environment("TAKE_FOCUS") == "1": root.grab_focus()
+		await watch()
+	await finish()
+
+func watch() -> void:
+	var asked := Time.get_ticks_msec()
+	if not ui.theatre.start(str(job.get("show","west")),str(job.get("tier","show")),false,bool(job.get("trigger",true))):
+		note("refused",ui.message)
+		return
+	if not await until(func() -> bool: return ui.theatre.phase >= 2,"open"): return
+	note("open",{"ms":Time.get_ticks_msec()-asked,"loose at rest":ui.theatre._shards().size(),"standing":ui.theatre.model.held(),"message":ui.message})
+	if job.has("speed"): ui.theatre._set_speed(str(job.speed))
+	await shot("0-intact")
+	note("census before",census())
+	ui.theatre.play()
+	var shots: Array = job.get("shots",[])
+	var taken := 0
+	while ui.theatre.ctl().active() and ui.theatre.ticks() < int(job.get("turns",600)):
+		await process_frame
+		if taken < shots.size() and ui.theatre.ticks() >= int(shots[taken]):
+			await shot("%d-t%d" % [taken+1,int(shots[taken])])
+			taken += 1
+	note("census after",census())
+
+func finish() -> void:
+	var fault := "never opened"
+	if ui != null and is_instance_valid(ui) and ui.theatre.ctl() != null:
+		fault = ui.theatre.ctl().fault
+		note("report",ui.theatre.report())
+		if not fault.is_empty(): note("why",str(ui.theatre.ctl().last_interval).left(6000))
+	var file := FileAccess.open(out.path_join("run.json"),FileAccess.WRITE)
+	file.store_string(JSON.stringify({"rows":rows,"notes":notes,"fault":fault}))
+	file.close()
+	host.queue_free()
+	await process_frame
+	await process_frame
+	quit(0 if fault.is_empty() else 1)

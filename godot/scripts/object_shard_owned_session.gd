@@ -1573,7 +1573,7 @@ func request_material_action(id: int, cell: int, operation: String) -> Dictionar
 		var fenced: Dictionary = _m5_operation("edit_barrier",null)
 		if not fenced.get("ok",false):
 			return fenced
-	if not _material_boundary() or operation not in ["erase","ignite","inspect","reabsorb"]:
+	if not _material_boundary() or operation not in ["erase","ignite","inspect","reabsorb","lay"]:
 		return {"accepted":false,"reason":"material_action_boundary"}
 	if not _read_material_frame():
 		return _material_hold("native_action_readback")

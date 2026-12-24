@@ -600,6 +600,64 @@ func cut(at: Vector2i) -> Dictionary:
 		"native_edit_usec":int(changed.get("native_edit_ns",0))/1000,"new_body_ids":created,"installation":installed})
 
 
+# Take a whole set of fixed structural cells out in one native edit and one
+# geometry rebuild, however many joints they belong to. Cells that are already
+# gone are left out; the receipt says how many went.
+func sever(cells: Array) -> Dictionary:
+	if not _boundary(): return _refuse("cut_boundary","Wait for the current turn.")
+	var poses := _poses()
+	var whole: Array = cells.filter(func(cell: Vector2i) -> bool:
+		if not _bounds.has_point(cell): return false
+		var member := _member_at(cell,poses)
+		return member.x == 0 and member.y != 0)
+	if whole.is_empty(): return _refuse("nothing_to_cut")
+	return _edited("sever",_erase_fixed(whole),0,whole.size())
+
+
+# Break one loose piece along cells named by where they were authored, so a
+# crack drawn on the plan is found again on any piece at any angle.
+func crack(id: int, authored: Array) -> Dictionary:
+	if not _boundary(): return _refuse("cut_boundary","Wait for the current turn.")
+	var shard := _shard(id)
+	if shard.is_empty() or _authored.get(id) == null: return _refuse("nothing_to_cut")
+	var origin: Vector2i = _authored[id]
+	var width := int(shard.width)
+	var cells := PackedInt32Array()
+	for cell: Vector2i in authored:
+		var local := cell-origin
+		if local.x < 0 or local.y < 0 or local.x >= width or local.y >= int(shard.height): continue
+		if int(shard.roles[local.y*width+local.x]) == 1: cells.append(local.y*width+local.x)
+	if cells.is_empty(): return _refuse("nothing_to_cut")
+	_note_parent(id)
+	return _edited("crack",_erase_owned(id,cells),id,cells.size())
+
+
+# Hand a piece at rest back to the World, cell for cell, and free its body.
+func lay(id: int) -> Dictionary:
+	if not _boundary(): return _refuse("material_action_boundary")
+	if _shard(id).is_empty(): return _refuse("select_material_body")
+	var staged: Dictionary = _owner.request_material_action(id,_first_structural_cell(_shard(id)),"lay")
+	if not staged.get("ok",false):
+		return _record({"accepted":false,"reason":str(staged.get("outcome",staged.get("reason","native_action_refused"))),"operation":"lay","body_id":id})
+	return _edited("lay",staged,id,0)
+
+
+func _edited(operation: String, changed: Dictionary, id: int, cells: int) -> Dictionary:
+	if not changed.get("ok",false):
+		_parent = 0
+		return _record(changed.merged({"accepted":false,"reason":str(changed.get("outcome","edit_refused")),"operation":operation},true))
+	var before: Dictionary = {}
+	for shard: Dictionary in _frame.get("shards",[]): before[int(shard.id)] = true
+	var installed: Dictionary = synchronize(true)
+	_parent = 0
+	var created: Array[int] = []
+	for shard: Dictionary in _frame.get("shards",[]):
+		if not before.has(int(shard.id)): created.append(int(shard.id))
+	return _record({"accepted":installed.get("accepted",false) or installed.get("deferred",false),"reason":operation,"operation":operation,
+		"requires_world_replacement":installed.get("requires_world_replacement",false),"body_id":id,"removed_cells":cells,
+		"native_edit_usec":int(changed.get("native_edit_ns",0))/1000,"new_body_ids":created,"installation":installed})
+
+
 func _edit_identity() -> Dictionary:
 	return {"operation":"erase","native_instance_id":_owner._native_instance,"shard_session":_owner._material_session,
 		"world_incarnation":_owner._material_incarnation}

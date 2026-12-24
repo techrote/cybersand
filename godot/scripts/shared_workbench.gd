@@ -182,6 +182,7 @@ var playbook: Window
 var helm: Control
 var route: Control
 var demolition: Control
+var theatre: Control
 
 
 
@@ -604,6 +605,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	route.mount(self)
 	demolition = preload("res://scripts/workbench_demolition.gd").new()
 	demolition.mount(self)
+	theatre = preload("res://scripts/workbench_collapse_theatre.gd").new()
+	theatre.mount(self)
 	helm = preload("res://scripts/workbench_helm.gd").new()
 	helm.mount(self)
 	register_actor_interpolation()
@@ -2968,6 +2971,9 @@ func _input(event: InputEvent) -> void:
 		_pan = false
 	if modal_input_blocked():
 		_pan = false
+		return
+	if is_instance_valid(theatre) and theatre.key_input(event):
+		get_viewport().set_input_as_handled()
 		return
 	if is_instance_valid(demolition) and demolition.key_input(event):
 		get_viewport().set_input_as_handled()

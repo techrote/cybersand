@@ -627,19 +627,38 @@ func action(kind: String) -> Dictionary:
 # A live cut between two completed turns. It is play, not authoring: the start
 # keeps its uncut structure, so Restore start always brings the whole site back.
 func cut(cell: Vector2i) -> Dictionary:
+	return _live_edit(func() -> Dictionary: return material.cut(cell),"Cut")
+
+
+# Authored collapses. Each is one guarded edit between two completed turns,
+# with the same publication, custody and refusal rules as a player's cut.
+func sever(cells: Array) -> Dictionary:
+	return _live_edit(func() -> Dictionary: return material.sever(cells),"Sever")
+
+
+func crack(id: int, authored: Array) -> Dictionary:
+	return _live_edit(func() -> Dictionary: return material.crack(id,authored),"Crack")
+
+
+func lay(id: int) -> Dictionary:
+	return _live_edit(func() -> Dictionary: return material.lay(id),"Lay")
+
+
+func _live_edit(edit: Callable, label: String) -> Dictionary:
 	if not active(): return _refuse("Start Structures before cutting.")
 	if material.pending() and not settle_for_pause(): return {"accepted":false,"reason":fault}
 	if not _pump(): return {"accepted":false,"reason":fault}
 	var started := Time.get_ticks_usec()
-	last_action = material.cut(cell)
+	last_action = edit.call()
 	last_action["cut_usec"] = Time.get_ticks_usec()-started
 	if last_action.get("requires_world_replacement",false):
-		_hold("Cut held: "+str(last_action.get("reason","partial material change")))
+		_hold(label+" held: "+str(last_action.get("reason","partial material change")))
 		return last_action.duplicate(true)
 	if not last_action.get("accepted",false):
-		bench.refuse(str(last_action.get("message",last_action.get("reason","Cut refused"))))
+		# A settled piece that finds no room is asked again later; it is not news.
+		if label != "Lay": bench.refuse(str(last_action.get("message",last_action.get("reason","Cut refused"))))
 		return last_action.duplicate(true)
-	bench.message = "Cut · %d cells" % int(last_action.removed_cells)
+	bench.message = "%s · %d cells" % [label,int(last_action.get("removed_cells",0))]
 	return _publish_action()
 
 
