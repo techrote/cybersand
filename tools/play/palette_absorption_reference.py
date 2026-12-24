@@ -13,7 +13,7 @@ import hashlib
 from pathlib import Path
 
 BASELINE_SHA256 = '3d9ee3b04ce6eee03490ad2c4af1f487f208e9ff0db31e6d514127633c2e0fef'
-CANDIDATE_SHA256 = 'a8a48da3f14ab31a13be5e44eacbc31e73803eb172f37f1129553d62027a1939'
+CANDIDATE_SHA256 = 'a4284bd2e3a8cb112620517b6e3edc5651649a653ef0922efd15810910116d63'
 ABSORPTION_REFERENCE_SHA256 = 'd0f717d34a106446a2773f19eeb2af3146fbbde06e156b0952e156aec39c9ef1'
 ABSORBING = (2, 14, 26)
 # Wood, timber, thatch and the combustible building materials.

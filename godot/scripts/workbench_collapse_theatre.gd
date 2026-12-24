@@ -441,8 +441,8 @@ func _turn_finished() -> void:
 	_let_go(model.advance())
 	_one_edit(tick)
 	var steps: int = _substeps() if crew.members.is_empty() else 4 # Machines are tuned for four.
-	ctl().segment_count = 1 if one_update else steps
-	ctl().solver_steps = steps if one_update else 1
+	ctl().segment_count = steps
+	ctl().one_update = one_update
 	if not crew.members.is_empty() and is_instance_valid(wb.host.physical_actor_session): crew.step(wb.host.physical_actor_session,tick,wb.pilot_id())
 
 

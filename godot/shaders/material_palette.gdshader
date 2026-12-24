@@ -1595,8 +1595,7 @@ vec4 apply_material_flair(
 		vec3 rubble = mix(vec3(0.25, 0.24, 0.235), vec3(0.56, 0.545, 0.52), crushed ? bit * 0.55 + lump * 0.45 : bit * 0.22 + lump * 0.38 + broad * 0.40);
 		if (crushed) rubble = mix(rubble, vec3(0.42, 0.23, 0.17), step(0.91, bit) * 0.8);
 		colour.rgb = rubble * (1.0 - step(bit, crushed ? 0.10 : 0.05) * 0.45);
-		return colour;
-	}
+	} else
 	if (material_id >= 167 && material_id <= 197) {
 		colour = apply_megaflora_finish(colour, material_id, pixel, condition);
 	} else

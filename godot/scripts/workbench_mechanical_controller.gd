@@ -10,6 +10,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Retirement = preload("res://scripts/workbench_mechanical_retirement.gd")
 const Span = preload("res://scripts/workbench_structure_span.gd")
 const WORKERS: Array[int] = [1,2,4,6]
+const SHARED_MOST := 4 # Coordinator::kMotionShareMaximum
 const BODIES: Array[int] = [16,24,32,48,64]
 const SEGMENTS: Array[int] = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
 var host: Control
@@ -19,7 +20,10 @@ var lease_id: int = 0
 var generation: int = -1
 var selected_id: int = 0
 var segment_count: int = 4
-var solver_steps: int = 1 # Solver steps inside each segment, seen by the World as one.
+# The solver takes a turn's segments one after another and the World hears of them
+# once, after the last: it moves once a turn itself. Off, it is told of each.
+var one_update: bool = not OS.get_cmdline_user_args().has("--structures-each-segment")
+var _shared_turn: bool = false # How the turn now under way was admitted.
 var body_capacity: int = 48 # Loose pieces at once, from the next time Structures starts.
 var completed_intervals: int = 0
 var completed_segments: int = 0
@@ -182,6 +186,13 @@ func _build_panel() -> void:
 	_draw_budget.tooltip_text = "Allow at most two shared physics turns per process frame. Under overload the simulation can slow down. Uncheck for full catch-up."
 	_draw_budget.button_pressed = true
 	row.add_child(_draw_budget)
+	row = _row(column)
+	var once := CheckBox.new()
+	once.text = "One World update a turn"
+	once.tooltip_text = "On: the segments are solved together and the World makes room for the pieces once, where they end. Off: after every segment, as before, and dearer."
+	once.button_pressed = one_update
+	once.toggled.connect(func(on: bool) -> void: one_update = on)
+	row.add_child(once)
 	_label(column,"One completed interval advances native chemistry, growth and transport once by 1/60 second. Segments subdivide mechanics. Worker changes require a fresh start; they do not mutate the live pool.")
 	row = _row(column)
 	_scenario = OptionButton.new()
@@ -466,8 +477,10 @@ func _run_turn(single: bool) -> void:
 	var lifetime: WeakRef = weakref(self)
 	var commands: Array[Dictionary] = []
 	var overlap: bool = uses_worker() and not single and (_actors == null or host._workbench_actor_frame.has("completed_parts"))
-	material._owner.solver_steps = solver_steps
-	var interval: Dictionary = material.advance(segment_count,commands,overlap)
+	var shared: bool = one_update and commands.is_empty() and segment_count <= SHARED_MOST
+	material._owner.solver_steps = segment_count if shared else 1
+	_shared_turn = shared
+	var interval: Dictionary = material.advance(1 if shared else segment_count,commands,overlap)
 	if lifetime.get_ref() == null or _closing: return
 	if interval.get("pending",false):
 		_pending_started = started
@@ -507,7 +520,7 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 		_hold("Completed interval publication held: " + last_interval.reason)
 		return
 	completed_intervals += int(last_interval.get("native_ticks_advanced",1))
-	completed_segments += int(last_interval.get("completed_segments",segment_count))
+	completed_segments += segment_count if _shared_turn else int(last_interval.get("completed_segments",segment_count))
 	if _actors != null:
 		_actors.publish_shared_bearing()
 		host._workbench_completed_step = _actors.tick
