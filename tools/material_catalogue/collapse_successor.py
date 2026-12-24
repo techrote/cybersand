@@ -24,7 +24,7 @@ import expansion_successor
 MISSION = "COLLAPSE-THEATRE-24"
 PREDECESSOR = "9d186e783008304e1f98d405c36815d993c1ede7"
 RECORD = "docs/audits/2026-12-24-collapse-theatre-24-source-transition.md"
-SOURCE_COMMIT: str | None = "8eed20edf0d9aa021d778439a8137c72e110294b"
+SOURCE_COMMIT: str | None = "14f2192c0d41a9001534be802b640bfa5833a113"
 # Written once, after the source commit exists. A later change needs its own successor.
 CHANGED: dict = {
     "godot/scripts/material_finish.gd":
@@ -42,7 +42,7 @@ CHANGED: dict = {
     "native/src/world_base_kernels.inc":
         "2fedfe1fee53eff676ee01b4fc1c51450d0659d2b8cf3e105ad99c163930520a",
     "native/src/world_wave.inc":
-        "09f035615ba2a925966ce8bf1ef1e7f97ab23f508244b9be27a799955b5e02ed",
+        "96b6d17ee3e9381d59e884588f764eb4d3fd51c1a3f5a9f2a5ca7fed82b92dc8",
 }
 
 

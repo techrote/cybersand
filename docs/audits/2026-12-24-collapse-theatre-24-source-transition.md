@@ -8,7 +8,7 @@ scope: Recorded source-only boundary; no execution or acceptance authority
 
 - Mission: **COLLAPSE-THEATRE-24**.
 - Predecessor, main's 235-slot source: `9d186e783008304e1f98d405c36815d993c1ede7`.
-- Reviewed source checkpoint: `8eed20edf0d9aa021d778439a8137c72e110294b`; tree `7fcda1d08bad83a6b75424b485690d1e0ac0a1c3`.
+- Reviewed source checkpoint: `14f2192c0d41a9001534be802b640bfa5833a113`; tree `1d492d1384cef424629a0b5d892ead8a341e4a17`.
 - Source checkpoint the predecessor's own gate admits: `079250cdd60e9a80f3bdf7321abdf33cb72f33b0`.
 
 ## What is admitted
@@ -39,6 +39,9 @@ files, because that is the source they describe.
 The first three alter how an existing scene can look or settle. The liquid and growth
 choices are neither hashed nor saved in the World; whoever restores one makes them again.
 
+Before it was merged this record was renewed once, from checkpoint `8eed20edf0d9aa021d778439a8137c72e110294b`: the Water walk added
+mask coordinates that could overflow at the far edge of the World, and now compares distances.
+
 ## What this does not claim
 
 Pins identify reviewed bytes. They are not execution, performance or owner acceptance. The
@@ -55,4 +58,4 @@ checks and measurements are in [Collapse Theatre](../operations/collapse-theatre
 | `native/include/cybersand/world.hpp` | `95e810fe645c8390e8a34e382735810617b5db3b7ecb3db06829e3d1585709a2` | `0435ce79dc2df485d19491141174304096d4d636f95151bc44d5ea98e6b41c9c` |
 | `native/src/world.cpp` | `f2a9a766af9f7b559dcddb58c084cb79b0a448575a0e4543b9bc252bdcbc184c` | `67f784ef2234ffaed06de87821dbb097e5e81b63f25bb82170971c688e93f91b` |
 | `native/src/world_base_kernels.inc` | `3b8883510d5c765eadc698c08f99f69a4b89a29a31afa6f79a31697d0893a1bd` | `2fedfe1fee53eff676ee01b4fc1c51450d0659d2b8cf3e105ad99c163930520a` |
-| `native/src/world_wave.inc` | `5b9e681a41debafea48fdef628d06ccd93b51ba95466a8221c3c2844b3de8d29` | `09f035615ba2a925966ce8bf1ef1e7f97ab23f508244b9be27a799955b5e02ed` |
+| `native/src/world_wave.inc` | `5b9e681a41debafea48fdef628d06ccd93b51ba95466a8221c3c2844b3de8d29` | `96b6d17ee3e9381d59e884588f764eb4d3fd51c1a3f5a9f2a5ca7fed82b92dc8` |
