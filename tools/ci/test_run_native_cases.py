@@ -57,6 +57,18 @@ class NativeCaseTests(unittest.TestCase):
                 self.assertNotIn("[pass] c", text, "Nothing new may start after a failure")
                 self.assertNotRegex(text, r"(?m)^\d+ tests passed$")
 
+    def test_named_cases_have_the_machine_to_themselves_and_exist(self):
+        name = next(iter(subject.ALONE))
+        with tempfile.TemporaryDirectory() as shared:
+            body = (f"import pathlib; p = pathlib.Path({shared!r}); m = p / name.replace(' ', '_'); m.touch(); time.sleep(.2); "
+                    f"assert name != {name!r} or len(list(p.iterdir())) == 1; m.unlink()")
+            code, text, _seconds = self.run_binary(["a", "b", name, "c"], body)
+        self.assertEqual(code, 0, text)
+        self.assertEqual([line[7:] for line in text.splitlines() if line.startswith("[pass]")], ["a", "b", name, "c"])
+        registry = (Path(subject.__file__).resolve().parents[2] / "native/tests/test_world.cpp").read_text(encoding="utf-8")
+        for case in subject.ALONE:
+            self.assertEqual(registry.count('{"' + case + '",'), 1)
+
     def test_empty_or_ambiguous_registry_is_refused(self):
         self.assertEqual(self.run_binary(["a", "a"])[0], 1)
 

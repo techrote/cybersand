@@ -5,6 +5,7 @@ The binary lists its registry; every name then runs in its own process with the 
 environment and sanitizer options. Output appears whole and in registry order, followed by
 the same totals a serial run prints, so readers of the log need no change. The first
 failure stops new cases, and any case that does not report exactly one pass is a failure.
+Nothing is retried: a race or sanitizer report seen only under load is still a failure.
 """
 
 import argparse
@@ -15,6 +16,8 @@ import subprocess
 import sys
 import threading
 
+# These assert that real worker threads took part, so they get the machine to themselves.
+ALONE = frozenset({"worker activity publication and observer independence"})
 SUMMARY = re.compile(r"^1 tests passed\n", re.M)
 ORACLE = re.compile(r"^physical hash oracle: (\d+) production hashes compared with "
                     r"the per-byte oracle in this run, 0 differences\n", re.M)
@@ -48,9 +51,11 @@ def main() -> int:
         return process.returncode, good, text
 
     passed = hashes = oracles = 0
+    alone = {name: run(name) for name in names if name in ALONE}
     with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-        for name, future in [(name, pool.submit(run, name)) for name in names]:
-            result = future.result()
+        futures = {name: pool.submit(run, name) for name in names if name not in alone}
+        for name in names:
+            result = alone[name] if name in alone else futures[name].result()
             if result is None:
                 continue
             returncode, good, text = result
