@@ -16,6 +16,7 @@ import traceback
 
 import execution_policy
 import godot_attempt_custody
+import godot_shard_resume
 import verify_godot_shard_command
 import _architecture_campaign_context as architecture_context
 import run_godot_regressions as runner
@@ -256,6 +257,7 @@ def verify(root: Path, source_sha: str, run_id: str, attempt: str,
     observed: list[str] = []
     baseline: dict | None = None
     receipts = []
+    readbacks = []
     for path in manifests:
         payload_bytes = path.read_bytes()
         report = strict_json(payload_bytes)
@@ -271,6 +273,7 @@ def verify(root: Path, source_sha: str, run_id: str, attempt: str,
                 f"wrong run/attempt: {path}")
         seen_indices.add(index)
         verify_source_report(report, path.parent, expected, index)
+        reused = godot_shard_resume.verify("windows", report, path.parent)
         require(report.get("status") == "passed"
                 and report.get("completed") is True
                 and not report.get("errors") and not report.get("source_drift"),
@@ -325,13 +328,13 @@ def verify(root: Path, source_sha: str, run_id: str, attempt: str,
             require(not runner.case_diagnostic_error(row["name"], log_text, row.get("returncode"))
                     and not runner.skip_notice(log_text),
                     f"original Windows log contains an error or skipped check: {log_path}")
-        import verify_retained_play_readback
         for row, planned in zip(tests, expected["plans"][index]):
             case = runner.Case(planned["name"], tuple(planned["flags"]), planned["timeout_seconds"],
                                planned["estimated_seconds"], planned["requires_display"])
             if runner.case_readback_contract(case) is not None:
-                verify_retained_play_readback.verify(case, row, path.parent, source_sha, "Windows",
-                    output_dir=root.parent / "windows-play-readback" / case.name)
+                readbacks.append(lambda case=case, row=row, directory=path.parent: verify_retained_play_readback.verify(
+                    case, row, directory, source_sha, "Windows",
+                    output_dir=root.parent / "windows-play-readback" / case.name))
         identity = {
             name: report.get(name) for name in (
                 "source_commit", "source_tree", "runtime_source_commit",
@@ -354,9 +357,12 @@ def verify(root: Path, source_sha: str, run_id: str, attempt: str,
             "report_sha256": hashlib.sha256(payload_bytes).hexdigest(),
             "case_count": len(assigned),
             "raw_logs_verified": len(records),
+            "reused_cases": len(reused),
             "test_names": assigned,
         })
     require(seen_indices == set(range(shard_count)), "missing Windows shard index")
+    import verify_retained_play_readback
+    verify_retained_play_readback.run_all(readbacks)
     assert baseline is not None
     expected_cases = baseline["applicable_cases"]
     require(Counter(observed) == Counter(expected_cases)

@@ -51,7 +51,8 @@ def rows_from_json(path: Path, run_id: str, attempt: str) -> list[dict]:
         raise ValueError(f"Invalid results array: {path}")
     result = []
     for row in rows:
-        if row.get("role") != "case" or not row.get("name", "").startswith(PREFIXES):
+        # A reused row already belongs to the attempt that executed it.
+        if "reused_from_attempt" in row or row.get("role") != "case" or not row.get("name", "").startswith(PREFIXES):
             continue
         result.append({
             "run_id": identity.get("run_id") or payload.get("run_id") or run_id,

@@ -31,7 +31,7 @@ class RegistrationTests(unittest.TestCase):
         expected.update(stem + f"_case{ordinal:04d}"
                         for stem in runner.m5_original_context.STEMS.values()
                         for ordinal in range(1, runner.m5_original_context.POPULATION + 1))
-        actual = {case.name for case in runner.discover_cases()} - {"scene", "profile_native_world", "profile_scheduler"}
+        actual = {runner.whole_name(case.name) for case in runner.discover_cases()} - {"scene", "profile_native_world", "profile_scheduler"}
         self.assertEqual(expected, actual)
 
     def test_real_display_windows_angle_primary_entry_and_full_deadlines(self):

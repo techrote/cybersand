@@ -9,6 +9,10 @@ const WIDTH := 8192
 const HEIGHT := 1024
 const WALL_LIMIT_MS := 1800000
 const MIN_TICKS := 4000
+const CasePart = preload("res://tests/support/case_part.gd")
+# "--case-part=N/3" sails one leg of the same coast. Legs overlap, so every region
+# crossing of the whole voyage still happens in one of them.
+const LEG_OVERLAP := 160.0
 class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool:
 		return DisplayServer.get_name()=="headless" or super._actor_window_has_focus()
@@ -25,6 +29,8 @@ var start_native := 0
 var start_physical := 0
 var expedition_route := "long_coast"
 var expedition_model: StringName = &"pixelboat_motor"
+var leg := Vector2i.ONE
+var destination_x := float(WIDTH-208)
 var first_x := 0.0
 var furthest_x := 0.0
 var edit_acknowledged := false
@@ -83,6 +89,18 @@ func memory() -> Dictionary:
 				var fields := line.replace("\t"," ").split(" ",false)
 				if fields.size()>=2: out.process_rss_bytes=int(fields[1])*1024
 	return out
+func start_leg() -> bool:
+	# The vessel is authored further along the same world, as a user places it, before Play.
+	var harbour: Vector2 = Setup.point(ui.actor(ui.applied,1).spawn)
+	var stride := (float(WIDTH-208)-harbour.x)/leg.y
+	if leg.x<leg.y: destination_x=harbour.x+stride*leg.x+LEG_OVERLAP
+	if leg.x==1: return true
+	var candidate: Dictionary = ui.applied.duplicate(true)
+	for actor: Dictionary in candidate.actors:
+		if int(actor.id)==1: actor.spawn=[harbour.x+stride*(leg.x-1),harbour.y]
+	if not check(ui.apply(candidate),"leg start admitted / "+str(ui.message)): return false
+	if not await until(installed,"leg start acknowledged",180000): return false
+	return check(is_equal_approx(float(ui.actor(ui.applied,1).spawn[0]),harbour.x+stride*(leg.x-1)),"vessel authored at its leg start")
 func paint_far_edge() -> bool:
 	ui._camera.select(0)
 	ui._zoom=1
@@ -199,7 +217,7 @@ func traverse() -> void:
 			if position.x-progress_x<12.0: recovery_until=tick+120
 			progress_tick=tick
 			progress_x=position.x
-		destination=destination or position.x>=WIDTH-208
+		destination=destination or position.x>=destination_x
 		if destination: release_keys()
 		else:
 			# Ordinary bounded torque, Brace, Kick and Unweight inputs; no
@@ -276,6 +294,13 @@ func run() -> void:
 	if not check(str(ui.actor(ui.applied,1).get("model",""))==str(expedition_model),"exact requested expedition vessel admitted"):
 		finish()
 		return
+	leg=CasePart.selection()
+	if not check(leg!=Vector2i.ZERO and (leg.y==1 or expedition_route=="long_coast"),"valid voyage leg"):
+		finish()
+		return
+	if leg.y>1 and not await start_leg():
+		finish()
+		return
 	check(host.paused,"new world starts paused")
 	if await paint_far_edge():
 		release_keys()
@@ -293,7 +318,7 @@ func finish() -> void:
 	var result := {"suite":"pixelboats_principal_physical_traversal","source_revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
 		"passed":failures.is_empty(),"checks":checks,"failures":failures,"extent":[WIDTH,HEIGHT],"headless":DisplayServer.get_name()=="headless",
 		"route":expedition_route,"vessel":str(expedition_model),
-		"platform":OS.get_name(),"godot":Engine.get_version_info(),"first_x":first_x,"furthest_x":furthest_x,"destination_x":WIDTH-208,
+		"platform":OS.get_name(),"godot":Engine.get_version_info(),"first_x":first_x,"furthest_x":furthest_x,"destination_x":destination_x,"leg":[leg.x,leg.y],
 		"semantic_ticks":native_tick()-start_native,"physical_ticks":physical_tick()-start_physical,"elapsed_usec":elapsed_usec,
 		"semantic_steps_per_second":float(native_tick()-start_native)*1000000.0/elapsed_usec,"render_fps":Engine.get_frames_per_second(),
 		"far_edge_paint_acknowledged":edit_acknowledged,"paint_evidence":paint_evidence,

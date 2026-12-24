@@ -71,7 +71,7 @@ class MakeCleanTests(unittest.TestCase):
                 output.mkdir()
                 for name in expanded:
                     (output / name).write_bytes(b"stale compiler output")
-                object_dirs = ("worldgen-objects", "soliding-objects")
+                object_dirs = ("worldgen-objects", "soliding-objects", "native-test-objects")
                 for name in object_dirs:
                     (output / name / "normal").mkdir(parents=True)
                     (output / name / "normal/source.o").write_bytes(b"stale object")

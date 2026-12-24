@@ -7,6 +7,8 @@ contain source and receipts, never candidate saved worlds or executables.
 """
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
+import contextvars
 import copy
 import hashlib
 import json
@@ -363,11 +365,14 @@ def compile_world_test(candidate: Any, *, scenario: Any = None, output_dir: Path
         # Fail before compilation if staged sources are missing or changed.
         _verify_stage(staging / "reference", reference_stage)
         _verify_stage(staging / "candidate", candidate_stage)
-        reference, reference_build = _build_and_execute(staging / "reference", cxx, msvc, scenario,
-                                                       normalized["target_id"], sanitize)
+        # Two independent staged Worlds: build and run them side by side. Each thread keeps
+        # this request's cancellation context, and the untouched reference reports first.
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            jobs = [pool.submit(contextvars.copy_context().run, _build_and_execute, staging / name, cxx, msvc,
+                                scenario, normalized["target_id"], sanitize) for name in ("reference", "candidate")]
+        reference, reference_build = jobs[0].result()
         _verify_stage(staging / "reference", reference_stage)
-        observed, candidate_build = _build_and_execute(staging / "candidate", cxx, msvc, scenario,
-                                                      normalized["target_id"], sanitize)
+        observed, candidate_build = jobs[1].result()
         _verify_stage(staging / "candidate", candidate_stage)
         identity_after, _ = _source_snapshot()
         if identity_after["digest"] != identity_before["digest"]:
