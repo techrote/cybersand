@@ -283,7 +283,9 @@ func start(show_name: String, chosen_tier: String = "show", play: bool = true, w
 		wb.get_tree().remove_meta(META)
 		return wb.refuse("Could not restart: "+str(wb.host.microscenario_error))
 	if not wb.host.paused and not wb.toggle_pause(): return false
-	if not wb.apply(doc,false,0,false,false,{},sheet,false): return false
+	# The Water settings staged above count only where the World now has another law.
+	var other_law: bool = bool(wb.host.microscenario_liquid_setup.get("workbench_wave_flow",false)) == (law == "pressure")
+	if not wb.apply(doc,false,0,false,false,{},sheet,other_law): return false
 	_adopt(request)
 	return true
 
