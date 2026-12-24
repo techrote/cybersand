@@ -81,17 +81,28 @@ break to turn 700. Same seed, same camera, one run each.
 | Twist, loose pieces allowed | fps | p95 ms | p99 ms | worst ms | floors that never got a slot |
 |---|---|---|---|---|---|
 | 16, before this work | 59.3 | | 42 | 66 | 4 |
-| 16 | 60.0 | 19 | 23 | 29 | 4 |
-| 24 | 58.5 | 23 | 31 | 39 | 1 |
-| 32 | 53.4 | 31 | 37 | 46 | 0 |
-| **48** | 51.1 | 34 | 40 | 45 | 0 |
-| 64 | 50.7 | 33 | 39 | 43 | 0 |
+| 16 | 60.0 | 18 | 21 | 24 | 4 |
+| 24 | 60.0 | 20 | 26 | 32 | 0, after waits of up to 56 turns |
+| 32 | 58.6 | 24 | 29 | 36 | 0 |
+| **48** | 57.0 | 26 | 31 | 35 | 0 |
+| 64 | 57.9 | 25 | 29 | 33 | 0 |
 
 48 is the default: nothing waits, and it leaves room for another fall. At 64 this
-fall is the same fall. Pancake runs at 52.6 fps, Stress at 52.5 and Extreme at
-about 34. **None of the full falls holds a clean 60.** The break-up, two to five
-seconds in, costs about 26 ms a turn; from about five seconds on Twist holds 60.
-Nothing here was measured on a smaller machine.
+fall is the same fall.
+
+| At 48 | fps | p95 ms | p99 ms | worst ms |
+|---|---|---|---|---|
+| Pancake | 54.5 | 27 | 37 | 51 |
+| Stress | 55.7 | 27 | 32 | 39 |
+| Stress on PressureFlow | 53.3 | 30 | 37 | 40 |
+| Extreme | 45.7 | 36 | 44 | 64 |
+| Crew | 43.6 | 32 | 38 | 40 |
+
+**None of the full falls holds a clean 60.** Without v-sync, a frame of Twist's
+break-up, two to five seconds in, takes 15 ms in the middle and 28 at the 95th
+percentile; the long ones are turns in which a floor cracks, is cut or is crushed.
+After that it takes 8. The same code measured 12 and 27 earlier the same day, so
+allow for the machine. Nothing here was measured on a smaller one.
 
 ## How do I change the tower?
 
@@ -109,4 +120,4 @@ piece, every turn. `COLLAPSE_PLAYER` names the player folder.
 - When every slot is taken, a floor that has given way stands until one is free.
   64 is the engine's ceiling.
 - Rubble that lands on a moving piece rides on it as powder, not as weight on it.
-- Water on PressureFlow costs about 4 fps more than Wave Flow here.
+- Water on PressureFlow costs about 2 fps more than Wave Flow here.
