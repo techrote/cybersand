@@ -153,10 +153,12 @@ class NativeShellTests(unittest.TestCase):
                    for label, _, command in commands if "--output-sync=target" in command}
         self.assertEqual(set(grouped), {("tsan", "build-tests-tsan"), ("native-normal", "build-tests"),
                                         ("asan-ubsan", "build-tests-sanitized"),
+                                        ("soliding-asan", "build-soliding-sanitized"),
                                         ("worldgen", "worldgen-test"), ("worldgen-sanitize", "worldgen-sanitize")})
         for command in grouped.values():
             start = command.index("make")
-            self.assertEqual(command[start + 1:-1], ["-j4", "--output-sync=target"])
+            self.assertEqual(command[start + 1:start + 3], ["-j4", "--output-sync=target"])
+            self.assertFalse(any(part.startswith("-") for part in command[start + 3:]))
 
     def test_each_original_command_preserves_error_and_timeout_exit(self):
         for suite, commands in gate.COMMANDS.items():

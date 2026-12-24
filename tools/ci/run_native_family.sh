@@ -71,7 +71,7 @@ case "$suite" in
     # Preserve the resource-characterised settled-region build, followed by
     # the full eight-binary sanitizer contract suite.
     native_command build-settled-regions-sanitized native_compile_seconds /usr/bin/time -v make build/test_settled_regions_sanitized
-    native_command build-soliding-sanitized native_compile_seconds make \
+    native_command build-soliding-sanitized native_compile_seconds make -j4 --output-sync=target \
       build/test_soliding_lifecycle_sanitized \
       build/test_settled_discovery_sanitized \
       build/test_settled_regions_sanitized \
