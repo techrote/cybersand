@@ -133,8 +133,8 @@ class CompilationOwner:
 
 
 def execute(build: dict, jobs: int, evidence: Path) -> tuple[int, dict]:
-    if jobs not in (1, 2):
-        raise ValueError("Native compilation supports the reviewed one/two-driver bounds only")
+    if jobs not in (1, 2, 4):
+        raise ValueError("Native compilation supports the reviewed one, two or four driver bounds only")
     started = time.monotonic()
     records = []
     active = {}
@@ -262,7 +262,7 @@ def execute(build: dict, jobs: int, evidence: Path) -> tuple[int, dict]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--jobs", type=int, choices=(1, 2), required=True)
+    parser.add_argument("--jobs", type=int, choices=(1, 2, 4), required=True)
     parser.add_argument("--evidence-dir", type=Path)
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()

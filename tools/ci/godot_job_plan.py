@@ -37,7 +37,7 @@ def plan(cases: list[runner.Case], *, platform: str) -> dict:
         raise ValueError("An estimated case exceeds the hosted execution boundary")
     runner.validate_shard_plan(cases, [cases])
     units = runner.architecture_context.scheduling_units(cases)
-    largest_unit = max(sum(case.weight for case in unit) for unit in units)
+    largest_unit = max(scheduling.Load().adding(unit).seconds for unit in units)
     if largest_unit > available:
         raise ValueError("An estimated indivisible unit exceeds the hosted execution boundary")
     # No fan-out can execute an indivisible producer/reopen component faster
@@ -51,16 +51,19 @@ def plan(cases: list[runner.Case], *, platform: str) -> dict:
     # force an avoidable tail behind that fixture. The original child deadlines
     # remain independent of these scheduling estimates.
     critical_units = [unit for unit in units if largest_unit > scheduling.TARGET_CASE_SECONDS
-                      and sum(case.weight for case in unit) == largest_unit]
+                      and scheduling.Load().adding(unit).seconds == largest_unit]
     critical_capacity = len(critical_units) + math.ceil(
         (len(cases) - sum(len(unit) for unit in critical_units)) / scheduling.MAX_CASES_PER_SHARD)
     maximum = min(len(cases), 256)
     minimum = min(maximum, max(1,
-        math.ceil(sum(case.weight for case in cases) / target),
+        math.ceil(scheduling.Load().adding(cases).work / target),
         math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD), critical_capacity))
     # Prefer one wave of jobs. The loop below still adds shards when case capacity
     # or the hosted execution boundary needs them.
     minimum = min(minimum, max(scheduling.PARALLEL_JOBS, math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD)))
+    # Leave room to place the few cases whose evidence nearly fills a shard by itself.
+    minimum = min(maximum, max(minimum, math.ceil(
+        sum(case.evidence_mb for case in cases) / (0.8 * scheduling.EVIDENCE_MB_PER_SHARD))))
     for count in range(minimum, maximum + 1):
         try:
             shards, estimates = runner.build_shard_plan(cases, count)

@@ -29,7 +29,7 @@ def owner(path: str, names: set[str]) -> str | None:
     return None
 
 
-def read_shard(path: Path) -> tuple[str, str, dict[str, float], Counter]:
+def read_shard(path: Path) -> tuple[str, str, dict[str, dict], Counter]:
     with zipfile.ZipFile(path) as archive:
         members = archive.infolist()
         found = [member for member in members if member.filename.rsplit("/", 1)[-1] in RECEIPTS]
@@ -39,33 +39,46 @@ def read_shard(path: Path) -> tuple[str, str, dict[str, float], Counter]:
         platform = RECEIPTS[found[0].filename.rsplit("/", 1)[-1]]
         if report.get("status") != "passed" or report.get("completed") is not True:
             raise ValueError(f"Only complete passing shards supply estimates: {path}")
-        seconds = {row["name"]: row["seconds"] for row in report["results"] if row["role"] == "case"}
+        # A reused row belongs to the attempt that executed it, not to this one.
+        rows = {row["name"]: row for row in report["results"]
+                if row["role"] == "case" and "reused_from_attempt" not in row}
         sizes: Counter = Counter()
         for member in members:
-            sizes[owner(member.filename, set(seconds))] += member.file_size
+            sizes[owner(member.filename, set(rows))] += member.file_size
             # A log too large for one upload travels in parts that only the manifest names.
             if member.filename.rsplit("/", 1)[-1] == artifact_log_chunks.MANIFEST:
                 for log in json.loads(archive.read(member))["logs"]:
-                    sizes[owner(log["path"], set(seconds))] += log["bytes"]
+                    sizes[owner(log["path"], set(rows))] += log["bytes"]
     run = report["run_id"] if platform == "windows" else report["identity"]["run_id"]
-    return platform, str(run), seconds, sizes
+    return platform, str(run), rows, sizes
 
 
 def collect(roots: list[Path]) -> dict:
     seconds: dict = {platform: {} for platform in RECEIPTS.values()}
     evidence: dict = {platform: {} for platform in RECEIPTS.values()}
+    cores: dict[str, float] = {}
+    alone = set(scheduling.lane_estimates()[1])
     runs = set()
     for root in roots:
         for path in sorted(root.glob("*.zip")):
             platform, run, shard, sizes = read_shard(path)
             runs.add(run)
-            for name, value in shard.items():
-                seconds[platform].setdefault(name, []).append(value)
+            for name, row in shard.items():
+                seconds[platform].setdefault(name, []).append(row["seconds"])
+                # Only Linux observes a process's processor time. A child compiler is not in it.
+                busy = (row.get("resources") or {}).get("cpu_seconds")
+                if busy and row["seconds"] >= 5:
+                    cores[name] = max(cores.get(name, 0), busy / row["seconds"])
+                if row.get("overlapped_attempt"):
+                    alone.add(name)
                 evidence[platform].setdefault(name, []).append(sizes[name] / 2**20)
     if not all(seconds.values()):
         raise ValueError("Both platforms need original shard receipts")
     # Time balances on the typical run; evidence must fit on the largest one.
     return {"schema": scheduling.CASE_SECONDS_SCHEMA, "source_runs": sorted(runs),
+            "lanes": {name: min(float(scheduling.LANES), round(value * 2) / 2)
+                      for name, value in sorted(cores.items()) if value >= 1.25},
+            "alone": sorted(alone),
             "seconds": {platform: {name: max(0.1, round(statistics.median(values), 1)) for name, values in cases.items()}
                         for platform, cases in seconds.items()},
             "evidence_mb": {platform: {name: round(max(values), 1) for name, values in cases.items()

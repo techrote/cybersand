@@ -3,7 +3,8 @@
 
 import argparse
 from collections import Counter
-from contextlib import ExitStack
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass, field, replace
 import hashlib
 import json
@@ -17,6 +18,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from time import monotonic as _cleanup_clock, sleep as _cleanup_sleep
 
@@ -25,6 +27,7 @@ import godot_process_monitor as process_monitor
 import execution_policy
 import execution_telemetry
 import godot_scheduling as scheduling
+import godot_shard_resume
 import run_art_local_close
 import _architecture_campaign_context as architecture_context
 import workbench_restart_context as restart_context
@@ -92,8 +95,9 @@ class Case:
     timeout: int
     weight: float
     requires_display: bool = False
-    # Retained evidence, for shard packing only. Not part of a case's identity.
+    # Scheduling facts only, never part of a case's identity. Zero lanes means the case runs alone.
     evidence_mb: float = field(default=0.0, compare=False)
+    lanes: float = field(default=0.0, compare=False)
 
 
 class ShardCapacityError(ValueError):
@@ -423,6 +427,10 @@ def discover_cases(root: Path = ROOT, *, platform: str = sys.platform) -> list[C
     evidence = scheduling.measured("evidence_mb", platform, root)
     cases = [replace(case, weight=seconds[case.name] * scheduling.ESTIMATE_MARGIN if case.name in seconds else case.weight,
                      evidence_mb=evidence.get(case.name, scheduling.UNKNOWN_EVIDENCE_MB)) for case in cases]
+    lanes, alone = scheduling.lane_estimates(root)
+    fixed = architecture_context.registered_names(cases)
+    cases = [replace(case, lanes=0.0 if case.requires_display or case.name in fixed or case.name in alone
+                     else lanes.get(case.name, 1.0)) for case in cases]
     names = [case.name for case in cases]
     if len(names) != len(set(names)):
         duplicates = sorted(name for name, count in Counter(names).items() if count > 1)
@@ -450,6 +458,7 @@ def build_shard_plan(cases: list[Case], shard_count: int) -> tuple[list[list[Cas
     # happens at execution time; summing every rare ceiling caused 150+ jobs.
     assigned_units = [[] for _ in range(shard_count)]
     evidence = [0.0] * shard_count
+    loads = [scheduling.Load() for _ in range(shard_count)]
     for unit in sorted(units, key=lambda items: (-sum(case.weight for case in items), items[0].name)):
         fitting = [i for i in range(shard_count) if len(shards[i]) + len(unit) <= capacity]
         if not fitting:
@@ -460,10 +469,11 @@ def build_shard_plan(cases: list[Case], shard_count: int) -> tuple[list[list[Cas
         roomy = [i for i in fitting if evidence[i] + size <= scheduling.EVIDENCE_MB_PER_SHARD]
         fitting = roomy or [min(fitting, key=lambda i: (evidence[i], i))]
         index = min(fitting,
-                    key=lambda i: (totals[i], len(shards[i]), i))
+                    key=lambda i: (loads[i].adding(unit).seconds, totals[i], len(shards[i]), i))
         shards[index].extend(unit)
         assigned_units[index].append(unit)
-        totals[index] += sum(case.weight for case in unit)
+        loads[index] = loads[index].adding(unit)
+        totals[index] = loads[index].seconds
         evidence[index] += size
 
     # Sort units, never their members: alphabetical discovery must not put a
@@ -560,32 +570,39 @@ def write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def first_error(row: dict, directory: Path) -> str:
+    reasons = [str(value) for value in (row.get("timeout_kind"), row.get("launch_error"), row.get("capture_error")) if value]
+    reasons += [str(value) for value in row.get("skip_messages") or []]
+    try:
+        text = (directory / row["log"]).read_text(encoding="utf-8", errors="replace")
+        reasons += [line.strip() for line in text.splitlines() if "ERROR:" in line][:1]
+    except (OSError, KeyError):
+        reasons.append("log unavailable")
+    return (reasons or ["no error line"])[0][:300]
+
+
 def failure_summary(report: dict, directory: Path) -> str:
     """Name each case that did not pass, with its first error, so nobody has to open the raw logs first."""
-    rows = []
-    for row in report.get("results", []):
-        if row.get("status") == "passed":
-            continue
-        reasons = [str(value) for value in (row.get("timeout_kind"), row.get("launch_error"), row.get("capture_error")) if value]
-        reasons += [str(value) for value in row.get("skip_messages") or []]
-        try:
-            text = (directory / row["log"]).read_text(encoding="utf-8", errors="replace")
-            reasons += [line.strip() for line in text.splitlines() if "ERROR:" in line][:1]
-        except (OSError, KeyError):
-            reasons.append("log unavailable")
-        reason = (reasons or ["no error line"])[0][:300].replace("|", "\\|").replace("`", "'")
-        rows.append(f"| {row.get('name')} | {row.get('status')} | {row.get('returncode')} | {reason} |")
+    results = report.get("results", [])
+    lines = []
+    contended = [row for row in results if row.get("overlapped_attempt") and row.get("status") == "passed"]
+    if contended:
+        lines += ["### Godot cases that passed only when run alone", "",
+                  *(f"- {row['name']}: {row['overlapped_attempt']['first_error']}" for row in contended), ""]
+    failed = [row for row in results if row.get("status") != "passed"]
     errors = [str(value) for value in [report.get("error"), *report.get("errors", [])] if value]
     missing = report.get("incomplete_cases") or []
-    if not rows and not errors and not missing:
-        return ""
-    lines = ["### Godot cases that did not pass", ""]
-    if rows:
-        lines += ["| Case | Status | Exit | First error |", "|---|---|---|---|", *rows]
-    lines += ["", *(f"- Runner error: {value[:300]}" for value in errors)]
+    if failed or errors or missing:
+        lines += ["### Godot cases that did not pass", ""]
+    if failed:
+        lines += ["| Case | Status | Exit | First error |", "|---|---|---|---|"]
+    for row in failed:
+        reason = first_error(row, directory).replace("|", "\\|").replace("`", "'")
+        lines.append(f"| {row.get('name')} | {row.get('status')} | {row.get('returncode')} | {reason} |")
+    lines += ["", *(f"- Runner error: {value[:300]}" for value in errors)] if errors else []
     if missing:
-        lines.append(f"- Not run: {len(missing)} assigned cases, first {missing[0]}")
-    return "\n".join(lines) + "\n"
+        lines += ["", f"- Not run: {len(missing)} assigned cases, first {missing[0]}"]
+    return "\n".join(lines) + "\n" if lines else ""
 
 
 def publish_failure_summary(report: dict, directory: Path) -> None:
@@ -600,6 +617,17 @@ def publish_failure_summary(report: dict, directory: Path) -> None:
                 output.write(text)
         except OSError as error:
             print(f"Job summary unavailable: {error}", flush=True)
+
+
+CONSOLE_CHARACTERS = 200_000
+
+
+def console_excerpt(output: str) -> str:
+    """The full log is retained as evidence; hundreds of megabytes do not belong on the CI console."""
+    if len(output) <= CONSOLE_CHARACTERS:
+        return output
+    half = CONSOLE_CHARACTERS // 2
+    return (output[:half] + f"\n[... {len(output) - 2 * half} characters are only in the retained log ...]\n" + output[-half:])
 
 
 def mark_incomplete(report: dict, remaining: list[Case], *, reason: str, admission: dict | None = None) -> None:
@@ -1081,7 +1109,48 @@ def isolated_engine_environment(profile: Path, overrides: dict | None = None) ->
     return result
 
 
-def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
+# Cases may overlap only while their engines run. Everything Python does before and
+# after is serial, so fixtures, receipts and evidence adapters never race.
+_BOOKKEEPING = threading.RLock()
+SHADER_CACHE_VARIABLE = "CYBERSAND_GODOT_SHADER_CACHE"
+
+
+@contextmanager
+def _overlap_allowed():
+    _BOOKKEEPING.release()
+    try:
+        yield
+    finally:
+        _BOOKKEEPING.acquire()
+
+
+def _shader_directory(env: dict[str, str]) -> Path:
+    project = re.search(r'^config/name="([^"]+)"$', (ROOT / "godot/project.godot").read_text(encoding="utf-8"), re.M)
+    if project is None:
+        raise RuntimeError("Godot project has no name")
+    base = Path(env["APPDATA"]) / "Godot" if sys.platform == "win32" else Path(env["XDG_DATA_HOME"]) / "godot"
+    return base / "app_userdata" / project.group(1) / "shader_cache"
+
+
+def _copy_missing(source: Path, target: Path) -> list[Path]:
+    added = []
+    for path in source.rglob("*.cache") if source.is_dir() else ():
+        destination = target / path.relative_to(source)
+        if not destination.exists():
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            partial = destination.with_suffix(".partial")
+            shutil.copyfile(path, partial)
+            os.replace(partial, destination)
+            added.append(destination)
+    return added
+
+
+def run_case(*args, **kwargs) -> tuple[dict, bool]:
+    with _BOOKKEEPING:
+        return _run_case(*args, **kwargs)
+
+
+def _run_case(godot: str, case: Case, output_dir: Path, role: str, *,
              env: dict[str, str] | None = None,
              failed_context_producers: tuple[str, ...] = (),
              restart_writer: dict | None = None,
@@ -1251,6 +1320,11 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         process_env.update(STRATA_PHASE="install", STRATA_EVIDENCE=str(evidence),
                            STRATA_REPORT=str(evidence / "result.json"),
                            STRATA3_TEST_ISOLATED_USERDATA="1")
+    # Every graphical case starts from a private profile, so each one recompiled the same
+    # shaders, for minutes on hosted Windows. Compiled programs are Godot's own cache, keyed
+    # by exact shader source and driver, and hold no settings. Sharing is opt-in per host.
+    shader_store = Path(os.environ[SHADER_CACHE_VARIABLE]) if case.requires_display and os.environ.get(SHADER_CACHE_VARIABLE) else None
+    seeded_shaders = _copy_missing(shader_store, _shader_directory(process_env)) if shader_store else []
     with log_path.open("w", encoding="utf-8") as log, ExitStack() as fixtures:
         try:
             # This registered regression requires a real local HTTP service.
@@ -1294,11 +1368,12 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
                 timeout_observed = now - started
 
             try:
-                timed_out, timeout_kind, capture_error = process_monitor.wait(
-                    process, case.name, case.timeout, started, log_path,
-                    output_dir / (case.name + "-diagnostics"),
-                    on_timeout=observe_timeout, on_sample=observe_resources,
-                )
+                with _overlap_allowed():
+                    timed_out, timeout_kind, capture_error = process_monitor.wait(
+                        process, case.name, case.timeout, started, log_path,
+                        output_dir / (case.name + "-diagnostics"),
+                        on_timeout=observe_timeout, on_sample=observe_resources,
+                    )
                 if timed_out:
                     # Snapshot overhead is recorded separately from the time at
                     # which the independent monitor observed the failing limit.
@@ -1343,6 +1418,10 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
                 "process_retirement": process_retirement, "profile": str(profile),
                 "profile_identity": profile_identity,
             })
+            if shader_store and returncode == 0:
+                _copy_missing(_shader_directory(process_env), shader_store)
+                for path in seeded_shaders:
+                    path.unlink(missing_ok=True)
             if process_retirement is None or process_retirement["retired"]:
                 try:
                     profile_cleanup = cleanup_case_profile(profile, expected_identity=profile_identity)
@@ -1355,7 +1434,7 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     elapsed = time.perf_counter() - started
     elapsed_monotonic = time.monotonic() - started_monotonic
     output = log_path.read_text(encoding="utf-8", errors="replace")
-    print(output, end="", flush=True)
+    print(console_excerpt(output), end="", flush=True)
     diagnostic_error = case_diagnostic_error(case.name, output, returncode)
     skip_messages = [
         line for line in output.splitlines()
@@ -1482,8 +1561,9 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
         # fixture. Preserve its original receipt, then require independent raw
         # packet/owner/deadline validation and all reason-specific controls.
         source = process_env.get("CYBERSAND_SOURCE_REVISION", "")
-        record["independent_evidence"] = (verify_life010_case(case, dict(record), output_dir, source)
-            if contract is LIFE010_READBACK else verify_case_evidence(case, dict(record), output_dir, source, contract))
+        with _overlap_allowed():
+            record["independent_evidence"] = (verify_life010_case(case, dict(record), output_dir, source)
+                if contract is LIFE010_READBACK else verify_case_evidence(case, dict(record), output_dir, source, contract))
         if record["independent_evidence"]["status"] != "passed":
             failed = True
             status = record["status"] = "failed"
@@ -1499,6 +1579,130 @@ def run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     return record, failed
 
 
+CASE_EVIDENCE_SUFFIXES = (".log", ".process.json", ".timeout-diagnostics.txt", "-artifacts", "-diagnostics", "-readback")
+
+
+def set_aside(case: Case, output: Path) -> dict[str, str]:
+    """Keep the overlapped attempt's evidence under its own name before the case runs alone."""
+    moved = {}
+    for suffix in CASE_EVIDENCE_SUFFIXES:
+        source = output / (case.name + suffix)
+        if source.exists():
+            target = output / (case.name + ".overlapped" + suffix)
+            for attempt in range(50):
+                try:
+                    os.replace(source, target)
+                    break
+                except PermissionError:  # A closing Windows handle or scanner; bounded.
+                    if attempt == 49:
+                        raise
+                    time.sleep(0.1)
+            moved[suffix] = target.name
+    return moved
+
+
+def execute_assigned(godot: str, output: Path, report: dict, path: Path, assigned: list[Case], contexts: dict,
+                     budget: scheduling.ExecutionBudget, *, seal=lambda report: None, after_case=lambda case: None,
+                     reused: dict[str, dict] | None = None, lanes: int = 1, keep_going: bool = True) -> bool:
+    """Run every assigned case once and return whether the whole assignment was attempted.
+
+    With one lane this is the original serial order. With more, headless single-process
+    cases overlap up to that many measured cores; graphical, multi-process and
+    timing-critical cases still run alone. Overlap may only save time, never decide a
+    result: a case that fails while overlapped runs again alone, and that run is its result.
+    """
+    done = dict(reused or {})
+    preflight = report["results"][:1]
+    overlapped_failures: dict[str, dict] = {}
+
+    def publish() -> None:
+        report["results"] = [*preflight, *(done[case.name] for case in assigned if case.name in done)]
+        seal(report)
+        write_json(path, report)
+
+    def remaining() -> list[Case]:
+        return [case for case in assigned if case.name not in done]
+
+    def execute(case: Case) -> tuple[dict, bool]:
+        return run_case(godot, case, output, "case", **context_case_kwargs(case, contexts, report["results"]))
+
+    def retired(case: Case, record: dict) -> bool:
+        retirement = record.get("process_retirement")
+        if retirement is None or retirement["retired"]:
+            return True
+        mark_incomplete(report, remaining(), reason="case_process_retirement_failed")
+        write_json(path, report)
+        return False
+
+    def finish(case: Case, record: dict, failed: bool) -> bool:
+        done[case.name] = record
+        publish()
+        if failed:
+            # Annotate at once: nobody should wait for the rest of the shard to see it.
+            print(f"::error title=Godot case failed::{case.name}: {first_error(record, output)}", flush=True)
+        return retired(case, record)
+
+    def alone(case: Case, overlapped: dict | None = None) -> bool:
+        if not admit_case(budget, case, report, remaining(), path):
+            return False
+        record, failed = execute(case)
+        after_case(case)
+        if overlapped is not None:
+            record["overlapped_attempt"] = overlapped
+            print(f"{case.name}: failed while overlapped, {record['status']} alone", flush=True)
+        if not finish(case, record, failed):
+            return False
+        if failed and not keep_going:
+            mark_incomplete(report, remaining(), reason="stopped_after_case_failure")
+            report["completed"] = not remaining()
+            write_json(path, report)
+            return False
+        return True
+
+    publish()
+    overlapping = [case for case in remaining() if lanes > 1 and keep_going and case.lanes]
+    names = {case.name for case in overlapping}
+    for case in remaining():
+        if case.name not in names and not alone(case):
+            return False
+
+    stopped = False
+    waiting = sorted(overlapping, key=lambda case: -case.weight)
+    running: dict = {}
+    with ThreadPoolExecutor(max_workers=lanes) as pool:
+        while waiting or running:
+            for case in list(waiting) if not stopped else ():
+                used = sum(other.lanes for other in running.values())
+                if len(running) >= lanes or (running and used + case.lanes > lanes):
+                    continue
+                if not budget.admission(case.timeout)["admitted"]:
+                    stopped = not admit_case(budget, case, report, remaining(), path)
+                    break
+                waiting.remove(case)
+                running[pool.submit(execute, case)] = case
+            if not running:
+                break
+            for future in wait(running, return_when=FIRST_COMPLETED).done:
+                case = running.pop(future)
+                record, failed = future.result()
+                record["overlapped"] = True
+                if not retired(case, record):
+                    done[case.name] = record
+                    publish()
+                    stopped = True
+                elif failed:
+                    with _BOOKKEEPING:
+                        reason = first_error(record, output)
+                        overlapped_failures[case.name] = {
+                            **{key: record[key] for key in ("status", "returncode", "seconds", "timeout_kind", "log_sha256")},
+                            "first_error": reason, "evidence": set_aside(case, output)}
+                else:
+                    finish(case, record, failed)
+    if stopped:
+        return False
+    return all(alone(case, overlapped_failures[case.name]) for case in assigned if case.name in overlapped_failures)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", required=True)
@@ -1511,6 +1715,10 @@ def main() -> int:
                         help="Verify exact tested source ancestry within the existing metadata allowance")
     parser.add_argument("--execution-seconds", type=float,
                         help="Aggregate runner envelope, separate from every full case watchdog")
+    parser.add_argument("--lanes", type=int, default=1,
+                        help="Cores that overlapping headless cases may share; 1 keeps the serial order")
+    parser.add_argument("--resume-from", type=Path,
+                        help="This shard's evidence from an earlier attempt of the same workflow run")
     parser.add_argument(
         "--keep-going", action="store_true",
         help="Run every assigned case after a test failure; import still fails immediately",
@@ -1626,11 +1834,17 @@ def execute(args, timing: dict, budget: scheduling.ExecutionBudget) -> int:
         )
 
     results = timing["results"]
-    contexts = architecture_context.prepare_contexts(assigned, args.output)
+    timing["identity"] = identity
+    reuse = godot_shard_resume.load(args.resume_from, args.output, "linux", timing,
+                                    architecture_context.scheduling_units(assigned))
+    reused = reuse.rows if reuse else {}
+    contexts = architecture_context.prepare_contexts([case for case in assigned if case.name not in reused], args.output)
+    if reuse:
+        reuse.publish(contexts)
+        timing["reused"] = reuse.summary()
     mainline_feature_context.bind_suite_identity(contexts, identity)
     water_dynamics_context.bind_suite_identity(contexts, identity)
     creative_gallery_context.bind_suite_identity(contexts, identity)
-    timing["identity"] = identity
     write_json(args.output / "timings.json", timing)
 
     # Every isolated shard performs a clean import preflight. In unsharded mode
@@ -1646,26 +1860,10 @@ def execute(args, timing: dict, budget: scheduling.ExecutionBudget) -> int:
         write_json(args.output / "timings.json", timing)
         return 1
 
-    suite_failed = False
-    for index, case in enumerate(assigned):
-        if not admit_case(budget, case, timing, assigned[index:], args.output / "timings.json"):
-            return 1
-        record, failed = run_case(args.godot, case, args.output, "case",
-                                  **context_case_kwargs(case, contexts, results))
-        results.append(record)
-        write_json(args.output / "timings.json", timing)
-        if failed:
-            suite_failed = True
-            retirement = record.get("process_retirement")
-            if retirement is not None and not retirement["retired"]:
-                mark_incomplete(timing, assigned[index + 1:], reason="case_process_retirement_failed")
-                write_json(args.output / "timings.json", timing)
-                return 1
-            if not args.keep_going:
-                mark_incomplete(timing, assigned[index + 1:], reason="stopped_after_case_failure")
-                timing["completed"] = len(results) == len(assigned) + 1
-                write_json(args.output / "timings.json", timing)
-                return 1
+    if not execute_assigned(args.godot, args.output, timing, args.output / "timings.json", assigned, contexts, budget,
+                            reused=reused, lanes=args.lanes, keep_going=args.keep_going):
+        return 1
+    suite_failed = any(row["status"] != "passed" for row in timing["results"])
 
     if budget.remaining() < budget.terminal_reserve:
         mark_incomplete(timing, [], reason="aggregate_terminal_reserve_exhausted")

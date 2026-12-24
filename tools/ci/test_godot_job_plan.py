@@ -32,13 +32,13 @@ class HostedBudgetTests(unittest.TestCase):
                 # The matrix grows with the discovered suite; 24 was a historical
                 # observation, not a safety boundary. Preserve the planner's
                 # expected-cost target, per-shard case cap and hosted matrix limit.
-                largest_unit = max(sum(case.weight for case in unit)
+                largest_unit = max(scheduling.Load().adding(unit).seconds
                                    for unit in runner.architecture_context.scheduling_units(cases))
                 self.assertEqual(result["planning_target_seconds"], max(300, largest_unit))
                 self.assertEqual(result["largest_unit_estimate_seconds"], largest_unit)
                 minimum = max(math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD),
                               min(scheduling.PARALLEL_JOBS,
-                                  math.ceil(sum(case.weight for case in cases) / result["planning_target_seconds"])))
+                                  math.ceil(scheduling.Load().adding(cases).work / result["planning_target_seconds"])))
                 self.assertGreaterEqual(result["shard_count"], min(len(cases), minimum))
                 self.assertLessEqual(result["shard_count"], min(len(cases), 256))
                 self.assertEqual(result["matrix"]["shard"], list(range(result["shard_count"])))
@@ -205,7 +205,7 @@ class HostedBudgetTests(unittest.TestCase):
                 for case in known:
                     self.assertEqual(case.weight, measured[case.name] * scheduling.ESTIMATE_MARGIN)
                 estimates = [s["estimated_seconds"] for s in subject.plan(cases, platform=platform)["shards"]]
-                largest = max(sum(case.weight for case in unit)
+                largest = max(scheduling.Load().adding(unit).seconds
                               for unit in runner.architecture_context.scheduling_units(cases))
                 average = sum(estimates) / len(estimates)
                 self.assertLessEqual(max(estimates), max(largest, average * 1.15))

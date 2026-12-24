@@ -16,6 +16,7 @@ import traceback
 
 import execution_policy
 import godot_attempt_custody
+import godot_shard_resume
 import verify_godot_shard_command
 import _architecture_campaign_context as architecture_context
 import run_godot_regressions as runner
@@ -271,6 +272,7 @@ def verify(root: Path, source_sha: str, run_id: str, attempt: str,
                 f"wrong run/attempt: {path}")
         seen_indices.add(index)
         verify_source_report(report, path.parent, expected, index)
+        reused = godot_shard_resume.verify("windows", report, path.parent)
         require(report.get("status") == "passed"
                 and report.get("completed") is True
                 and not report.get("errors") and not report.get("source_drift"),
@@ -354,6 +356,7 @@ def verify(root: Path, source_sha: str, run_id: str, attempt: str,
             "report_sha256": hashlib.sha256(payload_bytes).hexdigest(),
             "case_count": len(assigned),
             "raw_logs_verified": len(records),
+            "reused_cases": len(reused),
             "test_names": assigned,
         })
     require(seen_indices == set(range(shard_count)), "missing Windows shard index")

@@ -1652,7 +1652,7 @@ class ArchitectureContextTests(unittest.TestCase):
             shards, totals = subject.build_shard_plan(cases, plan["shard_count"])
             self.assertEqual(Counter(c.name for shard in shards for c in shard), Counter(c.name for c in cases))
             for total, shard in zip(totals, shards, strict=True):
-                self.assertAlmostEqual(total, sum(c.weight for c in shard))
+                self.assertAlmostEqual(total, subject.scheduling.Load().adding(shard).seconds)
             for shard in shards:
                 self.assertLessEqual(len(shard), subject.scheduling.MAX_CASES_PER_SHARD)
                 # The original Case objects, flags, display bits and complete

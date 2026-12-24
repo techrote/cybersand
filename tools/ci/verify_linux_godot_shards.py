@@ -10,6 +10,7 @@ import subprocess
 
 import execution_policy
 import godot_attempt_custody
+import godot_shard_resume
 import verify_godot_shard_command
 import run_godot_regressions as runner
 import verify_retained_play_readback
@@ -60,6 +61,7 @@ def verify(root: Path, *, cases: list, source: str, tree: str, runtime: dict,
         require(report.get("status") == "passed" and report.get("completed") is True,
                 "Linux shard did not complete successfully")
         require(report.get("source_drift") == [], "Linux source inputs changed during execution")
+        reused = godot_shard_resume.verify("linux", report, path.parent)
         assigned = plans[index]
         require(report.get("assigned_cases") == [case.name for case in assigned],
                 "Linux source-derived assignment changed")
@@ -92,7 +94,8 @@ def verify(root: Path, *, cases: list, source: str, tree: str, runtime: dict,
                     verify_retained_play_readback.verify(case, row, path.parent, source, "Linux",
                         output_dir=(readback_output / case.name) if readback_output is not None else None)
                 observed.append(case.name)
-        originals.append({"path": str(path.relative_to(root)), "sha256": digest(path), "shard_index": index})
+        originals.append({"path": str(path.relative_to(root)), "sha256": digest(path), "shard_index": index,
+                          "reused_cases": len(reused)})
     require(Counter(observed) == Counter(case.name for case in cases), "Linux complete suite union differs from source")
     return {"schema": "linux-godot-coverage-v1", "status": "passed", "source_sha": source,
         "source_tree": tree, "run_id": run_id, "run_attempt": attempt, "shard_count": shard_count,
