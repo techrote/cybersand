@@ -381,11 +381,12 @@ class BuilderContractTests(unittest.TestCase):
             with self.subTest(builder=name):
                 content = (ROOT / "tools" / name).read_text()
                 self.assertIn('compile_jobs="${CYBERSAND_NATIVE_BUILD_JOBS:-1}"', content)
-                result = subprocess.run(["bash", str(ROOT / "tools" / name)],
-                                        env=dict(os.environ, CYBERSAND_NATIVE_BUILD_JOBS="16"),
-                                        text=True, capture_output=True, timeout=5)
-                self.assertEqual(result.returncode, 2)
-                self.assertIn("must be 1 or 2", result.stderr)
+                for jobs in ("3", "16"):
+                    result = subprocess.run(["bash", str(ROOT / "tools" / name)],
+                                            env=dict(os.environ, CYBERSAND_NATIVE_BUILD_JOBS=jobs),
+                                            text=True, capture_output=True, timeout=5)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertIn("must be 1, 2 or 4", result.stderr)
 
 
 if __name__ == "__main__":
