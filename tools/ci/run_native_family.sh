@@ -30,20 +30,20 @@ native_command() {
 
 case "$suite" in
   tsan)
-    native_command build-tests-tsan native_compile_seconds make build/tests_tsan
-    native_command tests-tsan native_case_seconds env TSAN_OPTIONS=halt_on_error=1 ./build/tests_tsan
+    native_command build-tests-tsan native_compile_seconds make -j4 --output-sync=target build/tests_tsan
+    native_command tests-tsan native_case_seconds env TSAN_OPTIONS=halt_on_error=1 python3 tools/ci/run_native_cases.py ./build/tests_tsan
     ;;
   native-normal)
     native_command c-header-check operation_seconds make c-header-check
-    native_command build-tests native_compile_seconds make build/tests
-    native_command tests native_case_seconds ./build/tests
+    native_command build-tests native_compile_seconds make -j4 --output-sync=target build/tests
+    native_command tests native_case_seconds python3 tools/ci/run_native_cases.py ./build/tests
     native_command shared native_compile_seconds make shared
     native_command build-benchmark native_compile_seconds make build/benchmark
     native_command benchmark native_case_seconds ./build/benchmark
     ;;
   asan-ubsan)
-    native_command build-tests-sanitized native_compile_seconds make build/tests_sanitized
-    native_command tests-sanitized native_case_seconds env ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1 ./build/tests_sanitized
+    native_command build-tests-sanitized native_compile_seconds make -j4 --output-sync=target build/tests_sanitized
+    native_command tests-sanitized native_case_seconds env ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1 python3 tools/ci/run_native_cases.py ./build/tests_sanitized
     ;;
   worldgen)
     python3 tools/ci/check_worldgen_build_inventory.py --output "$output_directory/build-inventory.json"
@@ -52,10 +52,10 @@ case "$suite" in
     awk '/^MemTotal:/ { print }' /proc/meminfo
     mkdir -p build/physics-cli-validation
     native_command physics-characterisation-sanitize native_case_seconds env ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 make physics-characterisation-sanitize 2>&1 | tee build/physics-cli-validation/validation.log
-    # Two prerequisite jobs; the nine test recipe lines remain serial.
+    # Four prerequisite jobs; the nine test recipe lines remain serial.
     # time reports max-child RSS, not concurrent aggregate RSS.
-    native_command worldgen-test native_case_seconds /usr/bin/time -v make -j2 --output-sync=target worldgen-test
-    native_command worldgen-sanitize native_case_seconds env ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1 /usr/bin/time -v make -j2 --output-sync=target worldgen-sanitize
+    native_command worldgen-test native_case_seconds /usr/bin/time -v make -j4 --output-sync=target worldgen-test
+    native_command worldgen-sanitize native_case_seconds env ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1 UBSAN_OPTIONS=halt_on_error=1 /usr/bin/time -v make -j4 --output-sync=target worldgen-sanitize
     ;;
   soliding-normal)
     native_command soliding-test native_case_seconds make soliding-test

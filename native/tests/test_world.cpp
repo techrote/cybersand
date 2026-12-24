@@ -5041,8 +5041,16 @@ int main(int argc, char** argv) {
 
     std::size_t passed = 0;
     std::cout << std::unitbuf;
+    // tools/ci/run_native_cases.py lists the registry, then runs each name in its own process.
+    const std::string_view option = argc > 1 ? argv[1] : "";
+    if (option == "--list") {
+        for (const auto& test : tests) std::cout << test.name << '\n';
+        return 0;
+    }
+    const bool exact = option == "--exact" && argc > 2;
     for (const auto& test : tests) {
-        if (argc > 1 && std::string_view(test.name).find(argv[1]) == std::string_view::npos)
+        if (exact ? test.name != std::string_view(argv[2])
+                  : argc > 1 && std::string_view(test.name).find(option) == std::string_view::npos)
             continue;
         try {
             test.function();

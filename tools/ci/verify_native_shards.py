@@ -28,6 +28,7 @@ INPUTS = {
     "verifier": "tools/ci/verify_native_shards.py",
     "verifier_tests": "tools/ci/test_native_shards.py",
     "native_family": "tools/ci/run_native_family.sh",
+    "native_case_runner": "tools/ci/run_native_cases.py",
     "native_execution_policy": "tools/ci/native_execution_policy.py",
     "command_runner": "tools/ci/run_timed_command.py",
     "execution_policy": "tools/ci/execution_policy.py",

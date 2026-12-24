@@ -14,32 +14,34 @@ PHYSICS_DISPATCH_WORKERS = 8
 MAX_HOSTED_JOB_MINUTES = 360
 
 ASAN = ["env", "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1", "UBSAN_OPTIONS=halt_on_error=1"]
+# Every registered case still runs once and is reported in source order.
+CASES = ["python3", "tools/ci/run_native_cases.py"]
 # The original twenty accepted invocations remain unchanged and in source
 # order. The additive presentation-domain family runs the complete byte oracle
 # normally and under ASan/UBSan; it cannot replace any original family.
 COMMANDS = {
     "tsan": [
-        ("build-tests-tsan", "native_compile_seconds", ["make", "build/tests_tsan"]),
-        ("tests-tsan", "native_case_seconds", ["env", "TSAN_OPTIONS=halt_on_error=1", "./build/tests_tsan"]),
+        ("build-tests-tsan", "native_compile_seconds", ["make", "-j4", "--output-sync=target", "build/tests_tsan"]),
+        ("tests-tsan", "native_case_seconds", ["env", "TSAN_OPTIONS=halt_on_error=1", *CASES, "./build/tests_tsan"]),
     ],
     "native-normal": [
         ("c-header-check", "operation_seconds", ["make", "c-header-check"]),
-        ("build-tests", "native_compile_seconds", ["make", "build/tests"]),
-        ("tests", "native_case_seconds", ["./build/tests"]),
+        ("build-tests", "native_compile_seconds", ["make", "-j4", "--output-sync=target", "build/tests"]),
+        ("tests", "native_case_seconds", [*CASES, "./build/tests"]),
         ("shared", "native_compile_seconds", ["make", "shared"]),
         ("build-benchmark", "native_compile_seconds", ["make", "build/benchmark"]),
         ("benchmark", "native_case_seconds", ["./build/benchmark"]),
     ],
     "asan-ubsan": [
-        ("build-tests-sanitized", "native_compile_seconds", ["make", "build/tests_sanitized"]),
-        ("tests-sanitized", "native_case_seconds", [*ASAN, "./build/tests_sanitized"]),
+        ("build-tests-sanitized", "native_compile_seconds", ["make", "-j4", "--output-sync=target", "build/tests_sanitized"]),
+        ("tests-sanitized", "native_case_seconds", [*ASAN, *CASES, "./build/tests_sanitized"]),
     ],
     "worldgen": [
         ("physics-characterisation-sanitize", "native_case_seconds", [
             "env", "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
             "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1", "make", "physics-characterisation-sanitize"]),
-        ("worldgen-test", "native_case_seconds", ["/usr/bin/time", "-v", "make", "-j2", "--output-sync=target", "worldgen-test"]),
-        ("worldgen-sanitize", "native_case_seconds", [*ASAN, "/usr/bin/time", "-v", "make", "-j2", "--output-sync=target", "worldgen-sanitize"]),
+        ("worldgen-test", "native_case_seconds", ["/usr/bin/time", "-v", "make", "-j4", "--output-sync=target", "worldgen-test"]),
+        ("worldgen-sanitize", "native_case_seconds", [*ASAN, "/usr/bin/time", "-v", "make", "-j4", "--output-sync=target", "worldgen-sanitize"]),
     ],
     "soliding-normal": [
         (target, "native_case_seconds", ["make", target]) for target in (
