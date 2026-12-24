@@ -6,7 +6,15 @@ extends RefCounted
 const MAX_SHAPES: int = 1024
 
 
+static var _native_reader: int = 0 # Whether this library reads rectangles itself: 1 yes, 2 no.
+
+
 static func configuration(rid: RID, body: RigidBody2D = null) -> Array:
+	if _native_reader == 0:
+		_native_reader = 1 if ClassDB.class_exists(&"CyberNativeCellWorld") and ClassDB.class_has_method(&"CyberNativeCellWorld",&"body_configuration") else 2
+	if _native_reader == 1:
+		var read: Array = ClassDB.class_call_static(&"CyberNativeCellWorld",&"body_configuration",rid,body if is_instance_valid(body) else null)
+		if not read.is_empty(): return read
 	var shapes: Array = []
 	for index: int in range(PhysicsServer2D.body_get_shape_count(rid)):
 		var shape: RID = PhysicsServer2D.body_get_shape(rid, index)

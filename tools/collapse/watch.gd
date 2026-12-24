@@ -123,6 +123,32 @@ func watch() -> void:
 			await shot("%d-t%d" % [taken+1,int(shots[taken])])
 			taken += 1
 	note("census after",census())
+	if job.get("bench",false): bench()
+
+# What one call of each kind costs on the World as it stands.
+func bench() -> void:
+	var owner: Object = ui.theatre.ctl().material._owner
+	var world: Object = owner._native_world
+	var timed := func(label: String, times: int, what: Callable) -> void:
+		var began := Time.get_ticks_usec()
+		for i: int in times: what.call()
+		note("bench",[label,snappedf(float(Time.get_ticks_usec()-began)/times,0.1)])
+	timed.call("sync snapshot",200,func() -> void: world.object_shard_sync_snapshot())
+	timed.call("presentation snapshot",200,func() -> void: world.object_shard_presentation_snapshot())
+	timed.call("full snapshot",50,func() -> void: world.object_shard_snapshot(false,true))
+	timed.call("nothing to discover",200,func() -> void: world.object_shard_prepare_next())
+	timed.call("roster",50,func() -> void: owner._reconcile_material_members())
+	timed.call("terrain read back",50,func() -> void: owner._terrain_read = false; owner._terrain_read_back())
+	timed.call("interval status",200,func() -> void: world.mechanical_interval_status(false))
+	timed.call("roster status",200,func() -> void: owner.roster_status())
+	for id: int in owner._material_bodies:
+		var record: Dictionary = owner._material_bodies[id]
+		if not record.active: continue
+		var rects: PackedInt32Array = record.rectangles
+		timed.call("shapes match %d" % (rects.size()/4),20,func() -> void: owner._material_shapes_match(record.node.get_rid(),rects))
+		var shapes: Array = record.node.get_children().filter(func(child: Node) -> bool: return child is CollisionShape2D)
+		timed.call("move %d shapes" % shapes.size(),2,func() -> void:
+			for shape: CollisionShape2D in shapes: shape.position += Vector2(0,0.25))
 
 func finish() -> void:
 	var fault := "never opened"

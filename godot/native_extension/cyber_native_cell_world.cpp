@@ -13,6 +13,8 @@
 
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/object.hpp>
+#include <godot_cpp/classes/collision_shape2d.hpp>
+#include <godot_cpp/classes/physics_server2d.hpp>
 #include <godot_cpp/classes/project_settings.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <godot_cpp/variant/rect2i.hpp>
@@ -290,6 +292,8 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_status"), &CyberNativeCellWorld::object_shard_status);
     ClassDB::bind_method(D_METHOD("object_shard_sync_snapshot"), &CyberNativeCellWorld::object_shard_sync_snapshot);
     ClassDB::bind_method(D_METHOD("object_shard_presentation_snapshot"), &CyberNativeCellWorld::object_shard_presentation_snapshot);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("body_shapes_match", "body", "rectangles"), &CyberNativeCellWorld::body_shapes_match);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("body_configuration", "body", "node"), &CyberNativeCellWorld::body_configuration);
     ClassDB::bind_method(D_METHOD("object_shard_snapshot", "include_world", "full_evidence"), &CyberNativeCellWorld::object_shard_snapshot, DEFVAL(true), DEFVAL(true));
     ClassDB::bind_method(D_METHOD("object_shard_workbench_action", "request"), &CyberNativeCellWorld::object_shard_workbench_action);
     ClassDB::bind_method(D_METHOD("object_shard_remove_supports", "request"), &CyberNativeCellWorld::object_shard_remove_supports);
@@ -939,6 +943,52 @@ Dictionary CyberNativeCellWorld::object_shard_status() const {
 Dictionary CyberNativeCellWorld::object_shard_sync_snapshot() {
     if (!shard_owner()) return {};
     return shard_lab_->snapshot_impl(false, object_shard_m5_ && object_shard_m5_->pending(), true);
+}
+// The same comparison the owner makes in script, of every live shape.
+bool CyberNativeCellWorld::body_shapes_match(const RID& body, const PackedInt32Array& rectangles) {
+    auto* const server = PhysicsServer2D::get_singleton();
+    const auto count = static_cast<std::int32_t>(rectangles.size() / 4);
+    if (server == nullptr || server->body_get_shape_count(body) != count) return false;
+    const auto* rect = rectangles.ptr();
+    for (std::int32_t index = 0; index < count; ++index, rect += 4) {
+        const auto shape = server->body_get_shape(body, index);
+        const auto half = Vector2(static_cast<real_t>(rect[2]), static_cast<real_t>(rect[3])) * static_cast<real_t>(0.5);
+        const Transform2D pose(0.0, Vector2(static_cast<real_t>(rect[0]), static_cast<real_t>(rect[1])) + half);
+        if (server->shape_get_type(shape) != PhysicsServer2D::SHAPE_RECTANGLE ||
+            !Vector2(server->shape_get_data(shape)).is_equal_approx(half) ||
+            !server->body_get_shape_transform(body, index).is_equal_approx(pose)) return false;
+    }
+    return true;
+}
+// Mass properties, shape identities, sizes and places, and the node's enabled
+// slots, as values to compare. Empty when a shape is not a rectangle.
+Array CyberNativeCellWorld::body_configuration(const RID& body, Object* node) {
+    auto* const server = PhysicsServer2D::get_singleton();
+    if (server == nullptr) return {};
+    const auto count = server->body_get_shape_count(body);
+    PackedInt64Array shapes, slots;
+    PackedFloat32Array places;
+    shapes.resize(count); places.resize(std::int64_t{8} * count);
+    auto* id = shapes.ptrw(); auto* place = places.ptrw();
+    for (std::int32_t index = 0; index < count; ++index) {
+        const auto shape = server->body_get_shape(body, index);
+        if (server->shape_get_type(shape) != PhysicsServer2D::SHAPE_RECTANGLE) return {};
+        *id++ = shape.get_id();
+        const Vector2 half = server->shape_get_data(shape);
+        const auto pose = server->body_get_shape_transform(body, index);
+        for (const auto value : {half.x, half.y, pose.columns[0].x, pose.columns[0].y, pose.columns[1].x, pose.columns[1].y, pose.columns[2].x, pose.columns[2].y})
+            *place++ = static_cast<float>(value);
+    }
+    if (auto* const parent = Object::cast_to<Node>(node)) for (std::int32_t index = 0; index < parent->get_child_count(); ++index)
+        if (auto* const child = Object::cast_to<CollisionShape2D>(parent->get_child(index))) {
+            slots.push_back(static_cast<std::int64_t>(child->get_instance_id())); slots.push_back(child->is_disabled() ? 1 : 0);
+        }
+    Array result;
+    result.push_back(server->body_get_param(body, PhysicsServer2D::BODY_PARAM_MASS));
+    result.push_back(server->body_get_param(body, PhysicsServer2D::BODY_PARAM_INERTIA));
+    result.push_back(server->body_get_param(body, PhysicsServer2D::BODY_PARAM_CENTER_OF_MASS));
+    result.push_back(shapes); result.push_back(places); result.push_back(slots);
+    return result;
 }
 // Every piece with its cells, frozen and shared between equal reads: for the one
 // reader that draws them each turn. It carries no ledger or metrics.

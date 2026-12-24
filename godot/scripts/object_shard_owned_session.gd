@@ -1265,6 +1265,8 @@ func _new_material_shapes(rectangles: PackedInt32Array) -> Array[CollisionShape2
 
 
 func _material_shapes_match(rid: RID, rectangles: PackedInt32Array) -> bool:
+	if _reads_shapes < 0: _reads_shapes = 1 if is_instance_valid(_native_world) and _native_world.has_method("body_shapes_match") else 0
+	if _reads_shapes == 1: return _native_world.body_shapes_match(rid,rectangles)
 	if PhysicsServer2D.body_get_shape_count(rid) != rectangles.size() / 4:
 		return false
 	for index: int in range(rectangles.size() / 4):
@@ -1277,6 +1279,46 @@ func _material_shapes_match(rid: RID, rectangles: PackedInt32Array) -> bool:
 			or not PhysicsServer2D.body_get_shape_transform(rid,index).is_equal_approx(pose)):
 			return false
 	return true
+
+
+var _reads_shapes: int = -1
+
+
+# Put the solver's shapes where the cover now wants them. A nibble changes a few
+# rectangles of a hundred, and every change costs the whole body a rebuild, so
+# whatever stays keeps its slot. record.placed is the cover in slot order.
+func _place_rectangles(node: RigidBody2D, record: Dictionary, rectangles: PackedInt32Array) -> void:
+	var standing: Array = node.get_children().filter(func(child: Node) -> bool: return child is CollisionShape2D)
+	var placed: PackedInt32Array = record.placed
+	if standing.size() * 4 != placed.size():
+		for previous: Node in standing: previous.free()
+		standing.clear()
+		placed.clear()
+	var slots: Dictionary = {}
+	for at: int in range(0,placed.size(),4): slots[Vector4i(placed[at],placed[at+1],placed[at+2],placed[at+3])] = at / 4
+	var fresh: Array[Vector4i] = []
+	for at: int in range(0,rectangles.size(),4):
+		var rect := Vector4i(rectangles[at],rectangles[at+1],rectangles[at+2],rectangles[at+3])
+		if not slots.erase(rect): fresh.append(rect)
+	var spare: Array = slots.values()
+	spare.sort()
+	for index: int in mini(spare.size(),fresh.size()):
+		var slot: int = spare[index]
+		var rect: Vector4i = fresh[index]
+		var size := Vector2(rect.z,rect.w)
+		if placed[slot*4+2] != rect.z or placed[slot*4+3] != rect.w: (standing[slot].shape as RectangleShape2D).size = size
+		standing[slot].position = Vector2(rect.x,rect.y) + size * 0.5
+		for part: int in 4: placed[slot*4+part] = rect[part]
+	for index: int in range(spare.size()-1,fresh.size()-1,-1):
+		var slot: int = spare[index]
+		standing[slot].free()
+		for part: int in 4: placed.remove_at(slot*4)
+	if fresh.size() > spare.size():
+		var added := PackedInt32Array()
+		for index: int in range(spare.size(),fresh.size()): added.append_array(PackedInt32Array([fresh[index].x,fresh[index].y,fresh[index].z,fresh[index].w]))
+		for shape: CollisionShape2D in _new_material_shapes(added): node.add_child(shape)
+		placed.append_array(added)
+	record.placed = placed
 
 
 func _material_mass_matches(node: RigidBody2D, shard: Dictionary) -> bool:
@@ -1331,7 +1373,7 @@ func _reserve_material_body(shard: Dictionary) -> Dictionary:
 		node.free()
 		return _material_hold("material_reservation_readback")
 	_material_bodies[id] = {"node":node,"active":false,"revision":int(shard.geometry_revision),
-		"rectangles":rectangles.duplicate(),"native":_cached_native_identity(shard),
+		"rectangles":rectangles.duplicate(),"placed":rectangles.duplicate(),"native":_cached_native_identity(shard),
 		"rotation":float(shard.rotation),"wrapped_rotation":node.transform.get_rotation()}
 	_material_pose_serial = maxi(_material_pose_serial,int(shard.pose_serial))
 	return {"accepted":true,"reason":"material_reserved"}
@@ -1371,7 +1413,7 @@ func _activate_material_body(shard: Dictionary) -> Dictionary:
 		_material_host.add_child(node)
 		if not _install_material_mass(node,shard):
 			return _material_hold("material_activation_mass")
-	if not _material_mass_matches(node,shard) or not _material_shapes_match(node.get_rid(),shard.rectangles):
+	if not _material_mass_matches(node,shard) or record.rectangles != shard.rectangles or not _material_shapes_match(node.get_rid(),record.placed):
 		return _material_hold("material_activation_geometry")
 	var velocity := Vector2(float(shard.vx),float(shard.vy))
 	var angular: float = float(shard.angular_velocity)
@@ -1472,25 +1514,13 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 	var old_com: Vector2 = PhysicsServer2D.body_get_param(rid,PhysicsServer2D.BODY_PARAM_CENTER_OF_MASS)
 	var shapes_changed: bool = rectangles != record.rectangles
 	var mass_changed: bool = not _material_mass_matches(node,shard)
-	if shapes_changed:
-		# Edit the rectangles that differ. A nibble usually moves a few of them,
-		# and every shape is still read back from the solver below.
-		var standing: Array = node.get_children().filter(func(child: Node) -> bool: return child is CollisionShape2D)
-		var wanted: int = rectangles.size() / 4
-		var before: PackedInt32Array = record.rectangles
-		if standing.size() * 4 != before.size():
-			for previous: Node in standing: previous.free()
-			standing.clear()
-		for index: int in mini(standing.size(),wanted):
-			var at: int = index * 4
-			if before[at] == rectangles[at] and before[at+1] == rectangles[at+1] and before[at+2] == rectangles[at+2] and before[at+3] == rectangles[at+3]: continue
-			var size := Vector2(rectangles[at+2],rectangles[at+3])
-			if before[at+2] != rectangles[at+2] or before[at+3] != rectangles[at+3]: (standing[index].shape as RectangleShape2D).size = size
-			standing[index].position = Vector2(rectangles[at],rectangles[at+1]) + size * 0.5
-		for index: int in range(standing.size()-1,wanted-1,-1): standing[index].free()
-		if wanted > standing.size():
-			for fresh: CollisionShape2D in _new_material_shapes(rectangles.slice(standing.size() * 4)): node.add_child(fresh)
-	if ((shapes_changed or mass_changed) and not _install_material_mass(node,shard)) or not _material_shapes_match(rid,rectangles):
+	if shapes_changed and _m5_enabled:
+		for previous: Node in node.get_children():
+			if previous is CollisionShape2D: previous.free()
+		for fresh: CollisionShape2D in _new_material_shapes(rectangles): node.add_child(fresh)
+		record.placed = rectangles.duplicate()
+	elif shapes_changed: _place_rectangles(node,record,rectangles)
+	if ((shapes_changed or mass_changed) and not _install_material_mass(node,shard)) or not _material_shapes_match(rid,record.placed):
 		return _material_hold("material_geometry_readback_after_mutation")
 	if shapes_changed or mass_changed:
 		var shift: Vector2 = pose.basis_xform(Vector2(float(shard.com_x),float(shard.com_y)) - old_com)
@@ -1646,7 +1676,7 @@ func _synchronize_reabsorption(value: Dictionary) -> Dictionary:
 		var node: RigidBody2D = record.node
 		var expected := Transform2D(float(shard.rotation),Vector2(float(shard.position_x),float(shard.position_y)))
 		var actual: Transform2D = PhysicsServer2D.body_get_state(node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
-		if not expected.is_equal_approx(actual) or not _material_shapes_match(node.get_rid(),shard.rectangles):
+		if not expected.is_equal_approx(actual) or record.rectangles != shard.rectangles or not _material_shapes_match(node.get_rid(),record.placed):
 			return _material_hold("reabsorption_pose_changed")
 		node.freeze = true
 		node.collision_layer = 0
