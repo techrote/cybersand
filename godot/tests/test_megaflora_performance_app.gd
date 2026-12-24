@@ -201,6 +201,8 @@ func damage_and_recover() -> bool:
 	for step: int in range(int(fixture.literal_rest_steps)):
 		if not await literal_step("mature-after-cut",true): return false
 	progress_observation("recovered-screenshot",true)
+	# A completed step is published just before the owner reports itself paused again.
+	if not await pause_ack(): return false
 	return await laboratory_screenshot("performance-recovered")
 
 func live_edit_and_reopen() -> bool:
@@ -257,6 +259,8 @@ func exercise() -> bool:
 	for step: int in range(int(fixture.literal_rest_steps)):
 		if not await literal_step("mature-before-cut",true): return false
 	progress_observation("settled-screenshot",true)
+	# A completed step is published just before the owner reports itself paused again.
+	if not await pause_ack(): return false
 	if not await laboratory_screenshot("performance-settled"): return false
 	if not await damage_and_recover(): return false
 	return await live_edit_and_reopen()
