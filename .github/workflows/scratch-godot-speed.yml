@@ -10,7 +10,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-2022]
-        what: [voyage, "test_palette_material_domain_render,test_palette_material_domain_masks_batch5_render", "test_workbench_canvas,test_pixelboats_large_world_display,test_workbench_display_control", "test_megaflora_performance_app"]
+        what: [voyage, "test_palette_material_domain_render,test_palette_material_domain_masks_batch5_render", "test_workbench_canvas,test_pixelboats_large_world_display,test_workbench_display_control"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     defaults: {run: {shell: bash}}
@@ -25,7 +25,7 @@ jobs:
             curl -fsSL -o g.zip https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip; unzip -q g.zip -d "$RUNNER_TEMP/g"; chmod +x "$RUNNER_TEMP"/g/Godot*
             bash tools/ci/prepare_linux_display.sh; echo "G=$(ls "$RUNNER_TEMP"/g/Godot*)" >> "$GITHUB_ENV"
           else
-            curl -fsSL -o g.zip https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip; unzip -q g.zip -d "$RUNNER_TEMP/g"; echo "G=$(cygpath -m "$RUNNER_TEMP")/g/Godot_v4.7-stable_win64_console.exe" >> "$GITHUB_ENV"
+            curl -fsSL -o g.zip https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip; python -m zipfile -e g.zip "$(cygpath -m "$RUNNER_TEMP")/g"; echo "G=$(cygpath -m "$RUNNER_TEMP")/g/Godot_v4.7-stable_win64_console.exe" >> "$GITHUB_ENV"
           fi
       - name: Probe
         env: {LIBGL_ALWAYS_SOFTWARE: "1", LP_NUM_THREADS: "2", GALLIVM_PERF: nopt, PYTHONUTF8: "1"}
