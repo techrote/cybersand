@@ -1579,6 +1579,8 @@ def _run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     return record, failed
 
 
+# Added to a finished row by the scheduler; the engine receipt sealed beside it predates them.
+SCHEDULING_KEYS = frozenset({"overlapped", "overlapped_attempt", godot_shard_resume.KEY})
 CASE_EVIDENCE_SUFFIXES = (".log", ".process.json", ".timeout-diagnostics.txt", "-artifacts", "-diagnostics", "-readback")
 
 

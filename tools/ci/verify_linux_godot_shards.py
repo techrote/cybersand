@@ -45,6 +45,7 @@ def verify(root: Path, *, cases: list, source: str, tree: str, runtime: dict,
     seen = set()
     observed = []
     originals = []
+    readbacks = []
     for path in paths:
         report = strict_json(path.read_text(encoding="utf-8"))
         require(isinstance(report, dict), "Invalid original Linux report")
@@ -91,11 +92,13 @@ def verify(root: Path, *, cases: list, source: str, tree: str, runtime: dict,
                     "Linux original command differs from source")
             if offset:
                 if runner.case_readback_contract(case) is not None:
-                    verify_retained_play_readback.verify(case, row, path.parent, source, "Linux",
-                        output_dir=(readback_output / case.name) if readback_output is not None else None)
+                    readbacks.append(lambda case=case, row=row, directory=path.parent: verify_retained_play_readback.verify(
+                        case, row, directory, source, "Linux",
+                        output_dir=(readback_output / case.name) if readback_output is not None else None))
                 observed.append(case.name)
         originals.append({"path": str(path.relative_to(root)), "sha256": digest(path), "shard_index": index,
                           "reused_cases": len(reused)})
+    verify_retained_play_readback.run_all(readbacks)
     require(Counter(observed) == Counter(case.name for case in cases), "Linux complete suite union differs from source")
     return {"schema": "linux-godot-coverage-v1", "status": "passed", "source_sha": source,
         "source_tree": tree, "run_id": run_id, "run_attempt": attempt, "shard_count": shard_count,
