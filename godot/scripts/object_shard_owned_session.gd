@@ -3,7 +3,8 @@ extends "res://scripts/mechanical_interval_session.gd"
 # Main-thread opt-in consumer of the production owner. The native World keeps
 # every material identity and transaction. Scene nodes/resources represent its
 # completed ownership receipts; this adapter never advances a separate solver.
-const MAX_MATERIAL_BODIES: int = 16
+const ORDINARY_BODIES: int = 16 # What an owner has unless it asks for more, up to the native limit.
+const MAX_MATERIAL_BODIES: int = 64
 const MAX_MATERIAL_SHAPES: int = 512
 const MAX_TERRAIN_CHUNKS: int = 256
 const MATERIAL_GRAVITY: float = 156.0
@@ -41,6 +42,7 @@ var _m5_motion_contract: String = "shared_uniform60"
 
 
 var _compact_capacity: int = 4
+var _body_capacity: int = ORDINARY_BODIES
 
 const ActorBinding = preload("res://scripts/object_shard_actor_binding.gd")
 var _shared_actors: RefCounted
@@ -107,7 +109,8 @@ func complete_interval() -> Dictionary:
 
 
 func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
-		gravity: float = MATERIAL_GRAVITY, native_motion_contract: String = "shared_uniform60", compact_capacity: int = 4) -> Dictionary:
+		gravity: float = MATERIAL_GRAVITY, native_motion_contract: String = "shared_uniform60", compact_capacity: int = 4,
+		body_capacity: int = ORDINARY_BODIES) -> Dictionary:
 	if _material_lifetime_started or not _material_fault.is_empty():
 		return {"accepted":false,"reason":"material_owner_single_lifetime"}
 	if not _on_owner_thread() or not is_instance_valid(host) or not host.is_inside_tree():
@@ -122,13 +125,18 @@ func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
 		return {"accepted":false,"reason":"native_motion_contract"}
 	var status: Dictionary = world.object_shard_status()
 	if not status.get("attached",false):
-		var attached: Dictionary = world.object_shard_attach(bounds, compact_capacity)
+		var attached: Dictionary = world.object_shard_attach(bounds, compact_capacity) if body_capacity == ORDINARY_BODIES \
+			else world.object_shard_attach(bounds, compact_capacity, body_capacity)
 		if not attached.get("ok",false):
 			return {"accepted":false,"reason":"native_attachment","native_receipt":attached}
 		status = world.object_shard_status()
 	if compact_capacity not in [4,8,16] or int(status.get("compact_slots", -1)) != compact_capacity:
 		return {"accepted":false,"reason":"compact_capacity_mismatch"}
 	_compact_capacity = compact_capacity
+	if body_capacity < ORDINARY_BODIES or body_capacity > MAX_MATERIAL_BODIES or int(status.get("max_bodies",-1)) != body_capacity:
+		return {"accepted":false,"reason":"body_capacity_mismatch"}
+	_body_capacity = body_capacity
+	roster_shape_capacity = MemberRoster.MAX_SHAPES * body_capacity / ORDINARY_BODIES
 	if int(status.get("active_bodies",0)) != 0 or status.get("promotion_pending",false):
 		return {"accepted":false,"reason":"existing_material_population_requires_reconstruction"}
 	var no_bodies: Array[RigidBody2D] = []
@@ -924,7 +932,7 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 	var responses: Array = receipt.get("contact_responses", [])
 	var poses: Array = payload.get("poses", []).duplicate(true)
 	var states: PackedFloat64Array = observation.get("states", PackedFloat64Array()).duplicate()
-	if (responses.is_empty() or responses.size() > MAX_MATERIAL_BODIES + 4
+	if (responses.is_empty() or responses.size() > _body_capacity + 4
 			or states.size() != observation.get("body_ids", PackedInt64Array()).size() * 10):
 		return {"accepted": false, "reason": "contact_response_roster"}
 	var by_id: Dictionary = {}
@@ -1378,9 +1386,9 @@ func _reserve_material_body(shard: Dictionary) -> Dictionary:
 	var rectangles: PackedInt32Array = shard.rectangles
 	if _material_bodies.has(id) or rectangles.is_empty():
 		return _material_hold("material_reservation_identity")
-	if (_material_bodies.size() >= MAX_MATERIAL_BODIES
+	if (_material_bodies.size() >= _body_capacity
 		or not _valid_material_rectangles(rectangles,MAX_MATERIAL_SHAPES)
-		or _material_shape_count() + rectangles.size() / 4 > MemberRoster.MAX_SHAPES):
+		or _material_shape_count() + rectangles.size() / 4 > roster_shape_capacity):
 		return _cancel_material_precommit(shard,"material_reservation_capacity")
 	var node := RigidBody2D.new()
 	node.name = "CoherentMaterial_%d" % id
@@ -1428,7 +1436,7 @@ func _cancel_material_precommit(shard: Dictionary, reason: String) -> Dictionary
 		return _material_hold("material_precommit_cancellation",receipt)
 	return {"accepted":false,"deferred":true,"reason":reason,"native_receipt":receipt,
 		"material_effects_committed":false,"shape_count":_material_shape_count(),
-		"shape_capacity":MemberRoster.MAX_SHAPES}
+		"shape_capacity":roster_shape_capacity}
 
 
 func _activate_material_body(shard: Dictionary) -> Dictionary:
@@ -1514,7 +1522,7 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 		return _material_hold("material_stale_geometry")
 	var rectangles: PackedInt32Array = shard.rectangles
 	if (not _valid_material_rectangles(rectangles,MAX_MATERIAL_SHAPES)
-		or _material_shape_count(id) + rectangles.size() / 4 > MemberRoster.MAX_SHAPES):
+		or _material_shape_count(id) + rectangles.size() / 4 > roster_shape_capacity):
 		return _material_hold("material_geometry_capacity_after_native_mutation")
 	if rectangles.is_empty():
 		if _m5_enabled:

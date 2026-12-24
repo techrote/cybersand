@@ -3,7 +3,7 @@ extends RefCounted
 # Implementation helper called only by the leased mechanical owner. It never
 # advances a solver or owns a second space. Scene references remain main-thread
 # local; commands and published roster records contain values only.
-const MAX_SHAPES: int = 1024
+const MAX_SHAPES: int = 1024 # An owner of more bodies than usual raises its own roster_shape_capacity.
 
 
 static var _native_reader: int = 0 # Whether this library reads rectangles itself: 1 yes, 2 no.
@@ -78,7 +78,7 @@ static func reconcile(owner: RefCounted, expected_generation: int, expected_revi
 		var count: int = PhysicsServer2D.body_get_shape_count(rid)
 		shape_count += count
 		if (not pose.is_finite() or not velocity.is_finite() or not is_finite(omega)
-				or not is_finite(mass) or mass <= 0.0 or count == 0 or shape_count > MAX_SHAPES):
+				or not is_finite(mass) or mass <= 0.0 or count == 0 or shape_count > owner.roster_shape_capacity):
 			return owner._refuse_command("member_properties")
 		var actual: Array = configuration(rid, body)
 		if owner._logical_slots.has(member.logical_id):

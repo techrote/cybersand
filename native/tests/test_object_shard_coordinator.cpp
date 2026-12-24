@@ -2848,6 +2848,83 @@ void overdue_split_waits_while_losses_share_a_shape() {
     check_population_balance(attached);
 }
 
+// Glass that set in mid-air and a plug of lagging are fixed ground to the solver.
+// They are named; what touches the ground, or is a piece's own material, is not.
+void loose_specks_are_only_crumbs_on_nothing() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    Coordinator attached(owner,small_config());
+    bool authored=true;
+    const auto put=[&](int x,int y,int w,int h,Material m) {for (int j=y;j<y+h;++j) for (int i=x;i<x+w;++i) authored=attached.edit(i,j,{m}).outcome==Outcome::Accepted && authored;};
+    put(0,80,128,4,Material::Wall);
+    put(20,20,1,1,Material::Glass);            // A drop.
+    put(62,30,6,3,Material::Insulation);       // A plug, across a tile edge.
+    put(40,79,2,1,Material::Glass);            // Stands on the ground.
+    put(90,20,8,8,Material::Glass);            // Too much to be a speck.
+    put(100,50,3,2,Material::Concrete);        // A piece, not a crumb.
+    put(20,60,1,1,Material::Glass);put(21,61,1,1,Material::Concrete); // Touches a piece at a corner.
+    CHECK(authored);
+    CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+    CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+    const auto specks=attached.loose_specks(24);
+    CHECK(specks.size()==19 && specks.front().first==20 && specks.front().second==20);
+    for (std::size_t i=1;i<specks.size();++i) CHECK(specks[i].first>=62 && specks[i].first<68 && specks[i].second>=30 && specks[i].second<33);
+    CHECK(attached.loose_specks(17).size()==1 && attached.loose_specks(0).empty());
+}
+
+// Crushed masonry runs like a powder. Stone that was built keeps standing.
+void crushed_stone_slumps_and_built_stone_stands() {
+    for (const auto state:{std::uint8_t{0},material_mechanical::kStoneRubble}) {
+        World owner;
+        owner.reserve_region({0,0,96,64});owner.set_simulation_region(RectI64{0,0,96,64});
+        for (int x=0;x<96;++x) owner.set(x,60,Material::Wall);
+        for (int y=36;y<60;++y) for (int x=46;x<49;++x) CHECK(owner.set_cell_state(x,y,Material::Stone,0,state));
+        for (int i=0;i<120;++i) (void)owner.tick();
+        int wide=0,tall=0,count=0;
+        for (int x=0;x<96;++x) {int n=0;for (int y=0;y<60;++y) n+=owner.stored_material(x,y)==Material::Stone;count+=n;wide+=n>0;tall=std::max(tall,n);}
+        CHECK(count==72);
+        CHECK(state==0 ? wide==3 && tall==24 : wide>=9 && tall<=12);
+    }
+}
+
+// Pieces are drawn into the mask by the World's idle workers. One or many, the
+// mask, the cells moved aside for it and every receipt are the same.
+void workers_draw_the_same_mask() {
+    std::array<std::uint64_t,2> marks{};
+    for (std::size_t run=0;run<2;++run) {
+        WorldConfig setup;setup.worker_threads=run==0 ? 1U : 4U;
+        World owner(setup);
+        owner.reserve_region({-32,-32,576,448});owner.reserve_temperature_region({-32,-32,576,448});
+        owner.set_simulation_region(RectI64{0,0,512,384});owner.configure_transient_obstacles({0,0,512,384},true);
+        (void)owner.tick();
+        auto config=small_config();config.world_bounds={0,0,512,384};config.limits.max_shards=8;config.limits.max_total_area=32768;
+        Coordinator attached(owner,config);
+        bool authored=true;
+        for (int n=0;n<8;++n) for (int y=0;y<30;++y) for (int x=0;x<100;++x)
+            authored=attached.edit(20+(n%4)*120+x,60+(n/4)*120+y,{Material::Concrete}).outcome==Outcome::Accepted && authored;
+        for (int y=40;y<340;y+=3) for (int x=4;x<508;x+=3) if (owner.stored_material(x,y)==Material::Empty)
+            authored=attached.edit(x,y,{Material::Sand}).outcome==Outcome::Accepted && authored;
+        CHECK(authored);
+        for (int n=0;n<8;++n) {const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) return;}
+        std::uint64_t mark=1469598103934665603ULL;
+        const auto note=[&](std::uint64_t value) {mark=(mark^value)*1099511628211ULL;};
+        for (int step=0;step<12;++step) {
+            auto poses=next_poses(attached);
+            for (std::size_t i=0;i<poses.size();++i) {poses[i].rotation+=.02+.003*static_cast<double>(i);poses[i].y+=.4;}
+            CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+            CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+            for (int y=0;y<384;++y) for (int x=0;x<512;++x) note(owner.transient_obstacle_at(x,y)*256ULL+static_cast<std::uint64_t>(owner.stored_material(x,y)));
+            note(attached.metrics().relocated_cells);
+        }
+        CHECK(attached.metrics().relocated_cells>100);
+        marks[run]=mark;
+    }
+    CHECK(marks[0]==marks[1]);
+}
+
 void only_a_scrap_crumbles_and_every_cell_is_booked() {
     for (const bool large:{false,true}) {
         World owner;
@@ -5150,6 +5227,9 @@ int main() {
     m4_native_hard_retirement_preserves_stationary_edit_custody();
     member_comes_loose_under_a_standing_actor();
     settled_piece_is_laid_at_any_angle_and_wakes_when_undermined();
+    loose_specks_are_only_crumbs_on_nothing();
+    crushed_stone_slumps_and_built_stone_stands();
+    workers_draw_the_same_mask();
     only_a_scrap_crumbles_and_every_cell_is_booked();
     crushed_floor_becomes_rubble_between_its_neighbours();
     drawn_cells_are_exactly_the_overlapped_ones();

@@ -106,6 +106,16 @@ func exercise() -> bool:
 		check(before.cells-after.cells == after.gone-before.gone,"%d solid cells at the start, %d now: the ledgers name %d of the %d that went, %d of them rubble" % [before.cells,after.cells,after.gone-before.gone,before.cells-after.cells,rubble])
 		check(show_.wb.host.workbench_mechanical_active() and ctl.overlap_alone,"one shared World, stepped by the same owner")
 	check(runs[0] == runs[1] and runs[0].size() > 8,"the same collapse the second time, %d pieces to a thousandth of a cell" % runs[0].size())
+	# Nothing solid may hang in the air by itself: the solver would rest a floor on it.
+	ctl.drop_specks()
+	check(ctl.material._world.object_shard_loose_specks(24).is_empty(),"no crumb is left hanging in the air")
+	# Another fall is another collapse of the same building, and it is a numbered one.
+	var next: int = host.get_instance_id()
+	if not check(show_.start("west","show",true,1),"start another fall / "+str(ui.message)): return false
+	host = null
+	if not await opened(next): return false
+	if not await turns(330): return false
+	check(show_.report().fall == 1 and poses() != runs[0],"another fall comes down differently")
 	# Winding is the same run, faster; and it hands the pace back.
 	show_.wind(360)
 	if not await until(func() -> bool: return show_.ticks() >= 360 and show_._wind_to < 0,"wind forward"): return false

@@ -16,7 +16,7 @@ const Coherent: Array = preload("res://scripts/workbench_mechanical_material.gd"
 const FILE := "res://data/collapse/theatre.json"
 const META := &"cybersand_collapse_theatre"
 const TINT := Color("ff8a4c")
-const SLOTS := 16
+const BODIES := 16         # Loose pieces at once, unless the show or the viewer says otherwise.
 const SPARE := 2           # Slots no floor is released into: a floor being crushed is two pieces for a moment.
 const HANG := 36           # Rows a piece may be taller than its room: the column that still hangs from it.
 const SPEEDS := {"Full speed":60,"Half":30,"Quarter":15,"Tenth":6}
@@ -37,6 +37,9 @@ var phase := Phase.OFF
 var model: RefCounted
 var show_id := "west"
 var tier := "show"
+var slots := BODIES       # What this World was opened with.
+var bodies := 0            # What the viewer asked for. 0 leaves it to the tier.
+var waits := PackedInt32Array() # Turns each failed floor stood before a body was free for it.
 var fall := 0              # 0 is the tower as drawn. Any other number is another one, a little stronger here and weaker there.
 var events: Array = []
 var pieces := {}           # body id -> what the show knows about it
@@ -101,6 +104,7 @@ func _open_when_ready() -> void:
 		if word.begins_with("--theatre-show="): show_id = word.trim_prefix("--theatre-show=")
 		if word.begins_with("--theatre-tier="): tier = word.trim_prefix("--theatre-tier=")
 		if word.begins_with("--theatre-fall="): fall = int(word.trim_prefix("--theatre-fall="))
+		if word.begins_with("--theatre-bodies="): bodies = int(word.trim_prefix("--theatre-bodies="))
 	if is_instance_valid(wb) and wb.is_inside_tree() and phase == Phase.OFF: start(show_id,tier,"--theatre-play" in OS.get_cmdline_user_args(),fall)
 
 
@@ -250,7 +254,7 @@ func start(show_name: String, chosen_tier: String = "show", play: bool = true, w
 	sheet = dress(data,sheet,show_name,chosen_tier)
 	var error := Setup.validate(doc)
 	if not error.is_empty(): return wb.refuse(error)
-	var request := {"show":show_name,"tier":chosen_tier,"play":play,"fall":which,"speed":_speed}
+	var request := {"show":show_name,"tier":chosen_tier,"play":play,"fall":which,"speed":_speed,"bodies":bodies}
 	if wb.host.workbench_mechanical_active() or wb._mechanical_owner_retired():
 		wb.get_tree().set_meta(META,request)
 		if wb.host.workbench_restart(doc,{},sheet,false,"collapse-theatre"): return true
@@ -287,12 +291,15 @@ func _adopt(request: Dictionary) -> void:
 	show_id = str(request.show)
 	tier = str(request.tier)
 	fall = int(request.get("fall",0))
+	bodies = int(request.get("bodies",0))
+	slots = bodies if bodies > 0 else int(choice(data.tiers,tier).get("bodies",BODIES))
 	_autoplay = bool(request.play)
 	_speed = str(request.get("speed","Full speed"))
 	model = Model.build(data)
 	events.clear()
 	pieces.clear()
 	waiting.clear()
+	waits.clear()
 	_cut_free.clear()
 	_strain.clear()
 	_crushed_at = -CRUSH_APART
@@ -337,12 +344,14 @@ func _opening() -> void:
 		if ctl()._enable_pending or Time.get_ticks_msec() < _next_try: return
 		_next_try = Time.get_ticks_msec()+80
 		_tries += 1
+		ctl().set_body_capacity(slots)
 		if _tries > 60:
 			_say("The tower could not be opened: "+str(wb.message),9000)
 			phase = Phase.OFF
 			return
 		ctl().enable_from_drive()
 		return
+	slots = int(ctl().material._owner._body_capacity) # What the World really has.
 	ctl().material.set_geometry_pace(8)
 	ctl().material.set_crumble_limit(4096)
 	ctl().overlap_alone = true # The World steps while the frame before it is drawn.
@@ -556,13 +565,14 @@ func _one_edit(tick: int) -> void:
 		if dropped.get("accepted",false):
 			_note("specks",{"cells":dropped.get("removed_cells",0)})
 			return
-	var room: int = SLOTS-_shards().size()
+	var room: int = slots-_shards().size()
 	if not waiting.is_empty():
 		# One batch, one geometry rebuild, however much goes at once. A floor
 		# that has given way keeps its columns until a body is free for it: the
 		# highest go first, and nothing is ever left hanging in the air.
 		var list: Array = []
 		var freed: Array = []
+		var stood: Array = []
 		var kept: Array = []
 		var space := _space()
 		for row: Dictionary in waiting:
@@ -574,12 +584,14 @@ func _one_edit(tick: int) -> void:
 				list.append_array(spread(row.cells))
 				for id: String in row.loose: list.append_array(_touching(id))
 				freed.append_array(row.loose)
+				for id: String in row.loose: stood.append(tick-int(row.since))
 		if not list.is_empty():
 			var result: Dictionary = ctl().sever(list,true)
 			if result.get("accepted",false) or result.get("reason","") == "nothing_to_cut":
 				waiting = kept
 				for id: String in freed: _cut_free[id] = tick
-				_note("cut",{"cells":result.get("removed_cells",0),"gone":freed,"usec":result.get("cut_usec",0)})
+				waits.append_array(PackedInt32Array(stood))
+				_note("cut",{"cells":result.get("removed_cells",0),"gone":freed,"waited":stood,"usec":result.get("cut_usec",0)})
 			else: _note("cut refused",{"reason":result.get("reason","")})
 			return
 	# Scraps that acid, fire and cracks leave are not worth a body each.
@@ -888,6 +900,14 @@ func _build_bar() -> void:
 		pick.tooltip_text = "Choosing one restarts the tower."
 		pick.item_selected.connect(func(index: int) -> void: start(list[1][index].id if list[0] == "Show" else show_id,list[1][index].id if list[0] == "Tier" else tier,true))
 		_bar.add_child(pick)
+	var many := OptionButton.new()
+	many.name = "Bodies"
+	many.focus_mode = Control.FOCUS_NONE
+	many.tooltip_text = "How many pieces may be loose at once. A floor that fails while all are taken stands until one is free. Choosing restarts the tower."
+	for count: int in ctl().BODIES: many.add_item("%d loose" % count,count)
+	many.select(maxi(0,ctl().BODIES.find(slots)))
+	many.item_selected.connect(func(index: int) -> void: bodies = many.get_item_id(index); restart())
+	_bar.add_child(many)
 	_status = Label.new()
 	_bar.add_child(_status)
 	for item: Array in [["Play",func() -> void: play() if phase == Phase.READY and wb.host.paused else wb.toggle_pause()],["Step",func() -> void: wb.step_once()],["Restart",func() -> void: restart()],["Another fall",func() -> void: start(show_id,tier,true,fall+1)],["Director",func() -> void: directing = true; _written = []; _view = []]]:
@@ -965,7 +985,7 @@ func _draw_strip() -> void:
 	var step := maxi(1,int(span/box.size.x))
 	for which: int in 2: # Every loose piece, and brighter the ones still moving.
 		var hill := PackedVector2Array([Vector2(box.position.x,box.end.y)])
-		for turn: int in range(0,history.size()/2,step): hill.append(place.call(float(turn),float(history[turn*2+which])/SLOTS))
+		for turn: int in range(0,history.size()/2,step): hill.append(place.call(float(turn),float(history[turn*2+which])/slots))
 		hill.append(Vector2(hill[-1].x,box.end.y))
 		if peak.loose > 0 and hill.size() > 4:
 			for i: int in range(1,hill.size()-2):
@@ -1001,5 +1021,6 @@ func _draw_strip() -> void:
 
 ## What happened, for the receipts and the debrief.
 func report() -> Dictionary:
-	return {"show":show_id,"tier":tier,"fall":fall,"ticks":ticks(),"standing":model.held(),"broken":model.broken.size(),"laid":laid,"crumbled":crumbled,"peak":peak.duplicate(),
+	return {"show":show_id,"tier":tier,"fall":fall,"ticks":ticks(),"standing":model.held(),"broken":model.broken.size(),"laid":laid,"crumbled":crumbled,"peak":peak.duplicate(),"bodies":slots,"waits":Array(waits),
+		"still_waiting":waiting.map(func(row: Dictionary) -> int: return ticks()-int(row.since) if not row.loose.is_empty() else -1).filter(func(turns: int) -> bool: return turns >= 0),
 		"waiting":waiting.size(),"events":events.duplicate(true)}

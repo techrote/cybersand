@@ -55,7 +55,7 @@ var _retirement_requires_replacement: bool = false
 
 
 func initialize(parent: Node, world: Object, bounds: Rect2i,
-		gravity: float = 156.0, actors: Node = null) -> Dictionary:
+		gravity: float = 156.0, actors: Node = null, body_capacity: int = MaterialOwner.ORDINARY_BODIES) -> Dictionary:
 	if not _on_main_thread():
 		return _refuse("main_thread_required")
 	if _lifetime_started:
@@ -105,7 +105,7 @@ func initialize(parent: Node, world: Object, bounds: Rect2i,
 	_owner = MaterialOwner.new()
 	_owner.canvas_frame = true
 	_lifetime_started = true
-	var admitted: Dictionary = _owner.initialize_material_owner(_host,_world,_bounds,gravity)
+	var admitted: Dictionary = _owner.initialize_material_owner(_host,_world,_bounds,gravity,"shared_uniform60",4,body_capacity)
 	if actors != null and admitted.get("accepted",false):
 		admitted = _owner.bind_workbench_actors(actors)
 	if not admitted.get("accepted",false):

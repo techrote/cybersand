@@ -243,7 +243,7 @@ struct MotionDiagnostic {
     bool contact_history_pending{}, contact_history_blocked{}, contact_history_committed{};
     std::uint32_t contact_history_exposures{}, contact_history_fences{}, contact_history_segments{};
     std::uint32_t contact_history_constrained_count{};
-    std::array<std::uint64_t, 16> contact_history_constrained_owners{};
+    std::array<std::uint64_t, kMaximumShards> contact_history_constrained_owners{};
     std::uint64_t contact_history_origin_pose_serial{};
     std::uint64_t material_revision_before{},material_revision_after{},semantic_tick_before{},semantic_tick_after{};
     const char* stage{"none"};
@@ -407,7 +407,9 @@ struct BodyView {
 // snapshot, borrowed storage span, RID or permission to tick. Ordinary M3
 // snapshot semantics and mutable storage remain unchanged.
 struct OwnerReadback {
-    static constexpr std::size_t kBodySlots = 16;
+    // The most one owner can be configured for. How many it has is
+    // Config::limits.max_shards; nothing loops over slots it was not given.
+    static constexpr std::size_t kBodySlots = kMaximumShards;
     std::uint64_t session{}, world_incarnation{}, tick{};
     std::uint32_t active_count{}, copied_count{};
     bool world_available{}, paused{}, quarantined{}, promotion_pending{}, truncated{};

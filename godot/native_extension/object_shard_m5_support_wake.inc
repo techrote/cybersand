@@ -47,8 +47,8 @@ const char* capture_support_wake(const os::Coordinator& c,const ObjectShardM5Sta
     Array resources,full_physical,compact_physical;
     if(const auto* failure=native_edit_cohort(c,state,request,full,compact,resources,
             full_physical,compact_physical,false))return failure;
-    constexpr std::size_t capacity=16+os::kMicrofragmentSlots;
-    std::array<RID,capacity> rids{};std::array<std::uint64_t,16> objects{};
+    constexpr std::size_t capacity=os::OwnerReadback::kBodySlots+os::kMicrofragmentSlots;
+    std::array<RID,capacity> rids{};std::array<std::uint64_t,os::OwnerReadback::kBodySlots> objects{};
     std::array<bool,capacity> sleeping{},incomplete{};
     std::array<std::array<bool,capacity>,capacity> edges{};
     auto* server=PhysicsServer2D::get_singleton();if(!server)return "cut_support_backend_missing";
@@ -97,12 +97,12 @@ const char* capture_support_wake(const os::Coordinator& c,const ObjectShardM5Sta
 }
 
 struct SupportWakePlan {
-    static constexpr std::size_t capacity=16+os::kMicrofragmentSlots;
+    static constexpr std::size_t capacity=os::OwnerReadback::kBodySlots+os::kMicrofragmentSlots;
     std::array<RID,capacity> rids{};
     std::array<Transform2D,capacity> transforms{};
     std::array<Vector2,capacity> velocities{};
     std::array<double,capacity> angular{};
-    std::array<os::PoseSample,16> full{};
+    std::array<os::PoseSample,os::OwnerReadback::kBodySlots> full{};
     std::size_t count{};
 };
 

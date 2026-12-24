@@ -5,7 +5,7 @@ extends RefCounted
 # ObjectShard owner has the one PhysicsServer lease and one native interval.
 const Capacity = preload("res://scripts/workbench_sandbox_capacity.gd")
 # Match Coordinator::kFirstMutableBodyId and all supported compact profiles.
-const MAX_IMMUTABLE_PROXIES := Capacity.MAX_BODIES - 16 - 16
+const MAX_IMMUTABLE_PROXIES := Capacity.MAX_BODIES - 64 - 16 # Numbers kept for loose pieces and compact fragments.
 const DELTA := 1.0 / 60.0
 const TRACE_LIMIT := 128
 

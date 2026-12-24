@@ -10,6 +10,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Retirement = preload("res://scripts/workbench_mechanical_retirement.gd")
 const Span = preload("res://scripts/workbench_structure_span.gd")
 const WORKERS: Array[int] = [1,2,4,6]
+const BODIES: Array[int] = [16,24,32,48,64]
 const SEGMENTS: Array[int] = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
 var host: Control
 var bench: Control
@@ -18,6 +19,7 @@ var lease_id: int = 0
 var generation: int = -1
 var selected_id: int = 0
 var segment_count: int = 4
+var body_capacity: int = 16 # Loose pieces at once, from the next time Structures starts.
 var completed_intervals: int = 0
 var completed_segments: int = 0
 var last_interval: Dictionary = {}
@@ -33,6 +35,7 @@ var _last_frame := -1
 var _opportunities := 0
 var throttled_callbacks := 0
 var _segments: OptionButton
+var _bodies: OptionButton
 var _enable: Button
 var _mixed: CheckButton
 var _actors: Node
@@ -158,6 +161,13 @@ func _build_panel() -> void:
 	_segments.select(SEGMENTS.find(segment_count))
 	_segments.item_selected.connect(func(index: int) -> void: segment_count = _segments.get_item_id(index))
 	row.add_child(_segments)
+	_label(row,"Loose pieces")
+	_bodies = OptionButton.new()
+	_bodies.tooltip_text = "How many separate pieces may be loose at once. More fall together and cost more a turn. Applies the next time Structures starts."
+	for value: int in BODIES: _bodies.add_item(str(value),value)
+	_bodies.item_selected.connect(func(index: int) -> void: body_capacity = _bodies.get_item_id(index))
+	row.add_child(_bodies)
+	set_body_capacity(body_capacity)
 	row = _row(column)
 	_label(row,"Native workers for next start")
 	_workers = OptionButton.new()
@@ -288,7 +298,7 @@ func enable() -> Dictionary:
 		start.convert(Image.FORMAT_R8)
 		_overlay.layer.adopt_start(acquired.world,extent,start.get_data())
 	material = MaterialComponent.new()
-	var installed: Dictionary = material.initialize(host,acquired.world,Rect2i(Vector2i.ZERO,extent),156.0,_actors)
+	var installed: Dictionary = material.initialize(host,acquired.world,Rect2i(Vector2i.ZERO,extent),156.0,_actors,body_capacity)
 	if not installed.get("accepted",false):
 		_hold("Material admission refused: " + str(installed.get("reason","unavailable")))
 		return installed
@@ -356,6 +366,13 @@ var worker_late: int = 0
 # A scenario without actors may let the World step while a frame is drawn. What
 # it does between turns then belongs in turn_finished, where no loan is open.
 var overlap_alone: bool = false
+
+
+func set_body_capacity(count: int) -> void:
+	body_capacity = count if count in BODIES else BODIES[0]
+	if _bodies != null: _bodies.select(BODIES.find(body_capacity))
+
+
 var turns_a_frame: int = 1 # More only while such a scenario is winding forward to a moment.
 signal turn_finished
 

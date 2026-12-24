@@ -98,6 +98,7 @@ func run() -> void:
 
 func watch() -> void:
 	var asked := Time.get_ticks_msec()
+	ui.theatre.bodies = int(job.get("bodies",0))
 	if not ui.theatre.start(str(job.get("show","west")),str(job.get("tier","show")),false,int(job.get("fall",0))):
 		note("refused",ui.message)
 		return
