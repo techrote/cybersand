@@ -235,6 +235,10 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 	return result
 
 
+func _shed(discovery: Dictionary) -> bool:
+	return discovery.get("ok",false) and str(discovery.get("detail","")).begins_with("small ")
+
+
 func _synchronize_population(discover: bool, maximum_operations: int) -> Dictionary:
 	if _m5_pending:
 		return {"accepted":false,"reason":"m5_transfer_pending","custody":m5_status()}
@@ -338,16 +342,22 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 					return retired
 		if discover:
 			var discovery: Dictionary = _native_world.object_shard_prepare_next()
-			# A census in progress changes nothing a frame would show.
+			# A census in progress changes nothing a frame would show. A small part
+			# that turns to rubble asks nothing of the solver: one frame, read after
+			# the last of them, shows them all.
 			var steps: int = 0
-			while steps < 200 and str(discovery.get("detail","")).begins_with("Discovering"):
+			var shed: bool = false
+			while str(discovery.get("detail","")).begins_with("Discovering") or _shed(discovery):
+				shed = shed or _shed(discovery)
 				steps += 1
+				if steps >= 200: break
 				discovery = _native_world.object_shard_prepare_next()
 			if discovery.get("ok",false):
 				continue
 			if str(discovery.get("detail","")).begins_with("Survey waits"): discover = false
 			if str(discovery.get("outcome","")) not in ["Busy","Capacity","Unsupported","UnknownBoundary"]:
 				return _material_hold("native_discovery",discovery)
+			if shed: continue
 			# This frame already said that nothing is waiting and nothing changed.
 			var known: Dictionary = _material_frame.admission
 			if steps == 0 and _terrain_read_back() and str(discovery.get("outcome","")) == "Busy" and known.get("census_complete",false) \

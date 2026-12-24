@@ -1143,7 +1143,9 @@ private:
     std::vector<std::uint16_t> relief_root_;  // the source whose search reached this cell
     std::vector<std::uint32_t> relief_seen_,relief_level_,relief_later_,relief_exits_;
     std::vector<ReliefSource> relief_sources_,grain_sources_;
-    static constexpr std::uint32_t kGrainHeap=2048; // Cells of grain one trapped group may search.
+    // Cells of grain a trapped group may search, for each cell it has to place and 34
+    // more: enough to cross a small room, too little to walk a heap for a pebble.
+    static constexpr std::uint32_t kGrainHeap=24;
     std::vector<std::uint32_t> crowded_; // Displaced cells with no room on their own side, this plan.
     bool keep_sides_{};
     std::uint32_t shed_cells_{};
@@ -1158,7 +1160,7 @@ private:
     Outcome shed_island(Handle handle);
     Outcome shed_component(std::uint32_t root);
     std::uint32_t relief_group(std::uint32_t source) noexcept;
-    Outcome relieve_displacement(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate,bool one_side,std::uint32_t group_limit=UINT32_MAX);
+    Outcome relieve_displacement(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate,bool one_side,std::uint32_t reach=0);
     void clear_relief() noexcept;
     std::vector<std::uint8_t> reserved_destinations_;
     std::vector<std::uint8_t> ingress_exclusion_;

@@ -5719,8 +5719,9 @@ std::uint32_t Coordinator::relief_group(std::uint32_t source) noexcept {
 // is squeezed in, as before; a larger one refuses and the body has to stop.
 // With one_side, a cell is searched for from where its wall would have carried it
 // and no wall is passed at all; what finds no room is left in crowded_ instead.
-// A group that has walked group_limit cells stops there and counts as crowded.
-Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate,bool one_side,std::uint32_t group_limit) {
+// With reach, a group that has walked that many cells for each it has to place
+// stops there and counts as crowded.
+Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate,bool one_side,std::uint32_t reach) {
     const auto wb=config_.world_bounds;
     const auto width=static_cast<std::int64_t>(wb.width),height=static_cast<std::int64_t>(wb.height);
     ++metrics_.relief_searches;
@@ -5787,7 +5788,7 @@ Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& r
         }
         const auto at=relief_level_.back();relief_level_.pop_back();
         const auto x=cell_x(at),y=cell_y(at);const std::uint32_t root=relief_root_[at];
-        if (relief_sources_[relief_group(root)].cells>=group_limit) continue;
+        if (const auto& group=relief_sources_[relief_group(root)];reach!=0 && group.cells>=static_cast<std::uint64_t>(reach)*(34U+group.waiting)) continue;
         for (std::uint8_t way=0;way<4 && deficit;++way) {
             const auto nx=x+step_x[way],ny=y+step_y[way];
             if (nx<wb.x || ny<wb.y || nx>=wb.x+width || ny>=wb.y+height) continue;
