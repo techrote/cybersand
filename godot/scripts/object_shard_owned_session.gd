@@ -361,9 +361,16 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 				steps += 1
 				if steps >= 200: break
 				discovery = _native_world.object_shard_prepare_next()
+			_cost("survey_steps", steps) # What the World's worker had not already done.
 			if discovery.get("ok",false):
 				continue
-			if str(discovery.get("detail","")).begins_with("Survey waits"): discover = false
+			if str(discovery.get("detail","")).begins_with("Survey waits"):
+				discover = false
+				# Small losses are waiting to be looked into together. This frame stands.
+				if not shed and steps == 0 and _terrain_read_back():
+					return {"accepted":true,"reason":"material_population_current","operations":operation + 1,
+						"body_count":_material_bodies.size(),"roster":roster_status(),
+						"native_tick":int(_material_frame.tick),"admission":_material_frame.admission.duplicate(true),"deferred_admission":deferred}
 			if str(discovery.get("outcome","")) not in ["Busy","Capacity","Unsupported","UnknownBoundary"]:
 				return _material_hold("native_discovery",discovery)
 			if shed: continue
@@ -1366,7 +1373,7 @@ static func _gone(before: PackedInt32Array, after: PackedInt32Array, pose: Trans
 var steady_shapes: bool = false
 
 
-func _place_rectangles(node: RigidBody2D, record: Dictionary, rectangles: PackedInt32Array) -> void:
+func _place_rectangles(node: PhysicsBody2D, record: Dictionary, rectangles: PackedInt32Array) -> void:
 	var standing: Array = node.get_children().filter(func(child: Node) -> bool: return child is CollisionShape2D)
 	var placed: PackedInt32Array = record.placed
 	if not steady_shapes or _m5_enabled:
@@ -1723,7 +1730,18 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 			_cost("terrain_rebuilt_chunks", 1)
 			if not previous.is_empty() and str(chunk.digest) == str(previous.digest):
 				_cost("terrain_rebuilt_same_digest", 1)
-			var node := StaticBody2D.new()
+			var before: PackedInt32Array = previous.get("rectangles",PackedInt32Array())
+			var steady: bool = steady_shapes and not _m5_enabled and not previous.is_empty() and not rectangles.is_empty()
+			var node: StaticBody2D = previous.node if steady else StaticBody2D.new()
+			if steady:
+				# No step comes between, so the tile may change where it stands. What
+				# stays keeps its slot, and what rests on it keeps its contacts.
+				_place_rectangles(node,previous,rectangles)
+				if not _material_shapes_match(node.get_rid(),previous.placed): return _material_hold("material_terrain_readback")
+				previous.merge({"revision":int(chunk.revision),"digest":str(chunk.digest),"rectangles":rectangles},true)
+				_wake_near(_gone(before,rectangles))
+				if want_receipts: receipts.append({"id":id,"revision":previous.revision,"digest":previous.digest})
+				continue
 			node.name = "NativeTerrain_%d" % id
 			node.collision_layer = 0
 			node.collision_mask = 0
@@ -1740,10 +1758,10 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 			node.collision_mask = 1
 			if not previous.is_empty():
 				previous.node.free()
-			_material_terrain[id] = {"node":node,"revision":int(chunk.revision),"digest":str(chunk.digest),"rectangles":rectangles}
-			if not previous.is_empty(): _wake_near(_gone(previous.rectangles,rectangles))
+			_material_terrain[id] = {"node":node,"revision":int(chunk.revision),"digest":str(chunk.digest),"rectangles":rectangles,"placed":rectangles.duplicate()}
+			if not previous.is_empty(): _wake_near(_gone(before,rectangles))
 		var installed: Dictionary = _material_terrain[id]
-		if not _material_shapes_match(installed.node.get_rid(),rectangles):
+		if not _material_shapes_match(installed.node.get_rid(),installed.placed):
 			return _material_hold("material_terrain_current_readback")
 		if want_receipts: receipts.append({"id":id,"revision":installed.revision,"digest":installed.digest})
 	# Native snapshot() is the complete fixed grid, including empty chunks.
@@ -1778,7 +1796,7 @@ func _terrain_read_back() -> bool:
 			var installed: Dictionary = _material_terrain.get(int(chunk.id),{})
 			if installed.is_empty() or installed.revision != chunk.revision or installed.digest != chunk.digest: return false
 			_terrain_bodies.append(installed.node.get_rid())
-			_terrain_covers.append(chunk.rectangles)
+			_terrain_covers.append(installed.placed)
 		_terrain_listed = _installed_grid
 	if _reads_shapes == 1:
 		if _native_world.bodies_shapes_mismatch(_terrain_bodies,_terrain_covers) >= 0: return false

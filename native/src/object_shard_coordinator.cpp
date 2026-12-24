@@ -555,10 +555,10 @@ Result Coordinator::edit(std::int64_t x, std::int64_t y, Payload value) {
     return write_authored_world_cell(x,y,value);
 }
 Result Coordinator::write_authored_world_cell(std::int64_t x,std::int64_t y,Payload value) {
-    survey_now_=true;
     if (inspect_world(x,y) == value) return finish({Outcome::Accepted,{},0,Phase::Empty,"unchanged World cell"});
     // All cell/temperature storage is reserved at construction.
     const auto before=world_->stored_material(x,y);
+    if (structural_material_supported(before)) survey_now_=true; // Only a loss can set something loose.
     const bool changed=world_->set_cell_state(x,y,value.material,value.state_a,value.state_b);
     if (!changed) {
         // False can mean an unchanged tuple (temperature-only edit), or a
@@ -2188,12 +2188,12 @@ void Coordinator::refresh_admission(std::uint32_t work) {
 // A bite out of something that stands sets off a survey of all of it. With a pace
 // set, bites are surveyed together; an edit or a waiting part never waits.
 bool Coordinator::survey_waits() const noexcept {
-    return geometry_pace_!=0 && !survey_now_ && admission_.census_complete && admission_.eligible==0 && !discovery_->dirty() &&
+    return geometry_pace_!=0 && !survey_now_ && discovery_->complete() && admission_.eligible==0 &&
         world_->object_shard_mutations_->pending()!=0 && last_owner_tick_-survey_tick_<geometry_pace_/2U;
 }
 
 std::uint32_t Coordinator::survey_step() {
-    if (admission_.census_complete || !survey_now_) survey_tick_=last_owner_tick_;
+    if (discovery_->complete() || !survey_now_) survey_tick_=last_owner_tick_;
     ++admission_calls_;
     std::uint32_t work=0;std::int64_t x{},y{};
     const auto b=config_.world_bounds;
@@ -2201,7 +2201,9 @@ std::uint32_t Coordinator::survey_step() {
         const auto changed=static_cast<std::uint32_t>((y-b.y)*b.width+x-b.x);
         const bool structural=structural_material_supported(world_->stored_material(x,y));
         discovery_->structure_changed(changed,structural);
-        if (structural || !discovery_->peel(changed)) discovery_->invalidate(changed);
+        const auto known=structural ? discovery_->graft(changed,[&](std::uint32_t at) {
+                return structural_material_supported(world_->stored_material(b.x+at%b.width,b.y+at/b.width));}) : discovery_->peel(changed);
+        if (!known) discovery_->invalidate(changed);
         ++work;
     }
     if (world_->object_shard_mutations_->pending()==0) {
@@ -2218,7 +2220,7 @@ std::uint32_t Coordinator::survey_step() {
 // The search for loose parts, as far as it goes without choosing one. Whoever has the
 // World after its tick may do it there, so that the owner finds it done.
 void Coordinator::survey_ahead() {
-    if (!attached_ || geometry_pace_==0 || quarantined_ || paused() || world_->has_failed() || world_->is_tick_in_progress() ||
+    if (!attached_ || geometry_pace_==0 || quarantined_ || pending_->present || world_->has_failed() || world_->is_tick_in_progress() ||
         world_->completed_tick_index()==0 || world_->object_shard_mutations_->exhausted()) return;
     ScopedTime timing{metrics_.discovery_ns};
     constexpr int kSteps=200;

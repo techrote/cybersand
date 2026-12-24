@@ -3,6 +3,7 @@
 #include "cybersand/object_shard.hpp"
 #include <algorithm>
 #include <array>
+#include <utility>
 #include <cstdint>
 #include <limits>
 #include <span>
@@ -80,7 +81,7 @@ public:
         std::fill(laid_.begin(), laid_.end(), std::uint8_t{0});
         roots_.clear(); frontier_.clear(); head_ = count_ = cursor_ = 0;
         active_ = false; generation_ = 0; exhausted_ = false; dirty_ = true;
-        completed_ = invalidations_ = interrupted_ = visited_ = peeled_ = 0;
+        completed_ = invalidations_ = interrupted_ = visited_ = peeled_ = grafted_ = 0;
     }
     void invalidate(std::uint32_t at) noexcept {
         if (at >= labels_.size()) return;
@@ -132,11 +133,33 @@ public:
             ++beside;
             joined += member(ring[(i + 1) % 8]) && member(ring[(i + 2) % 8]);
         }
-        if (beside == 0 || beside > joined + 1) return false;
+        if (beside == 0 || (beside > joined + 1 && !joined_nearby(at, member))) return false;
         labels_[at] = kNone; candidates_[at].first_eligible = 0; --c.cells;
         ++peeled_; dirty_ = true;
         return true;
     }
+    // The other way round: a cell more on a part that stands on the edge of the World
+    // is one more of its members, as long as nothing else touches it there.
+    template<class Structural>
+    [[nodiscard]] bool graft(std::uint32_t at, Structural structural) noexcept {
+        if (!rooted_architecture_ || at >= labels_.size()) return false;
+        if (current_label(at)) return true; // Still there, of another material.
+        std::uint32_t root = kNone; bool clear = true;
+        visit_neighbours(at, [&](std::uint32_t next) {
+            if (!structural(next)) return;
+            if (!current_label(next) || (root != kNone && labels_[next] != root)) { clear = false; return; }
+            root = labels_[next];
+        });
+        if (!clear || root == kNone || candidates_[root].reason != AdmissionReason::UnknownBoundary) return false;
+        auto& c = candidates_[root];
+        labels_[at] = root; generations_[at] = c.generation; ++c.cells;
+        c.canonical = std::min(c.canonical, at);
+        const auto x = static_cast<std::uint16_t>(at % bounds_.width), y = static_cast<std::uint16_t>(at / bounds_.width);
+        c.min_x = std::min(c.min_x, x); c.max_x = std::max(c.max_x, x); c.min_y = std::min(c.min_y, y); c.max_y = std::max(c.max_y, y);
+        ++grafted_; dirty_ = true;
+        return true;
+    }
+    [[nodiscard]] std::uint64_t grafted_cells() const noexcept { return grafted_; }
     [[nodiscard]] std::uint64_t peeled_cells() const noexcept { return peeled_; }
     [[nodiscard]] bool laid(std::uint32_t at) const noexcept { return at < laid_.size() && laid_[at] != 0; }
     template<class MaterialAt>
@@ -274,6 +297,34 @@ private:
     template<class Visitor> void visit_neighbours_and_self(std::uint32_t at, Visitor visitor) noexcept {
         visitor(at); visit_neighbours(at, visitor);
     }
+    // Do the members beside a lost cell still reach each other within a few cells of it?
+    template<class Member> [[nodiscard]] bool joined_nearby(std::uint32_t at, Member member) const noexcept {
+        constexpr int kReach = 12, kSide = 2 * kReach + 1;
+        const auto width = static_cast<int>(bounds_.width), height = static_cast<int>(bounds_.height);
+        const int cx = static_cast<int>(at) % width, cy = static_cast<int>(at) / width;
+        std::array<std::uint8_t, kSide * kSide> seen{};
+        std::array<std::uint16_t, kSide * kSide> stack{};
+        const auto cell = [&](int local) { return (cy + local / kSide - kReach) * width + cx + local % kSide - kReach; };
+        const auto usable = [&](int lx, int ly) {
+            if (lx < 0 || ly < 0 || lx >= kSide || ly >= kSide) return false;
+            const int x = cx + lx - kReach, y = cy + ly - kReach;
+            return x >= 0 && y >= 0 && x < width && y < height && (lx != kReach || ly != kReach) && !seen[static_cast<std::size_t>(ly * kSide + lx)] &&
+                member(static_cast<std::uint32_t>(y * width + x));
+        };
+        constexpr int kCentre = kReach * kSide + kReach;
+        const std::array<int, 4> beside{kCentre - 1, kCentre + 1, kCentre - kSide, kCentre + kSide};
+        std::size_t count = 0;
+        for (const int start : beside) if (usable(start % kSide, start / kSide)) { seen[static_cast<std::size_t>(start)] = 1; stack[count++] = static_cast<std::uint16_t>(start); break; }
+        while (count != 0) {
+            const int local = stack[--count], lx = local % kSide, ly = local / kSide;
+            for (const auto& [dx, dy] : {std::pair{-1, 0}, std::pair{1, 0}, std::pair{0, -1}, std::pair{0, 1}})
+                if (usable(lx + dx, ly + dy)) { const int next = local + dy * kSide + dx; seen[static_cast<std::size_t>(next)] = 1; stack[count++] = static_cast<std::uint16_t>(next); }
+        }
+        return std::all_of(beside.begin(), beside.end(), [&](int local) {
+            const int x = cx + local % kSide - kReach, y = cy + local / kSide - kReach;
+            return x < 0 || y < 0 || x >= width || y >= height || seen[static_cast<std::size_t>(local)] || !member(static_cast<std::uint32_t>(cell(local)));
+        });
+    }
     [[nodiscard]] bool current_label(std::uint32_t cell) const noexcept {
         const auto root = labels_[cell];
         return root != kNone && candidates_[root].valid && candidates_[root].generation == generations_[cell];
@@ -303,7 +354,7 @@ private:
     std::size_t head_{}, count_{}, cursor_{};
     std::uint32_t root_{}, generation_{};
     bool active_{}, exhausted_{}, dirty_{true};
-    std::uint64_t completed_{}, invalidations_{}, interrupted_{}, visited_{}, peeled_{};
+    std::uint64_t completed_{}, invalidations_{}, interrupted_{}, visited_{}, peeled_{}, grafted_{};
 };
 
 } // namespace cybersand::object_shard
