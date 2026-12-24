@@ -454,7 +454,9 @@ Dictionary CyberNativeCellWorld::mechanical_segment_prepare(const Dictionary& re
         sleep_load_mode_ == SleepLoadMode::Off && !sleep_load_applied_count_ &&
         !shard_lab_->coordinator_->microfragment_active();
 #endif
-    mechanical_.dispatch_motion = mechanical_.parallel_segment && mode == 2;
+    if (!structures_in_flight_ && shard_owner() && !(object_shard_m5_ && (object_shard_m5_->debris || object_shard_m5_->pending())) &&
+        sleep_load_mode_ == SleepLoadMode::Off && !sleep_load_applied_count_ && !shard_lab_->coordinator_->microfragment_active()) mechanical_.parallel_segment = true;
+    mechanical_.dispatch_motion = mechanical_.parallel_segment && mode == 2 && structures_worker_;
     if (mechanical_.parallel_segment) {
         if (!segment_frontier(mechanical_.frontier)) return mechanical_result(false, "native_roster_pending");
         mechanical_.prepared_material_revision = mechanical_.frontier.revision;

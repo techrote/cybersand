@@ -1420,6 +1420,8 @@ bool CyberNativeCellWorld::compose_shard_with_workbench_occupancy() {
     gcr.erase(std::unique(gcr.begin(), gcr.end(), [](const auto& a, const auto& b) {
         return a.x == b.x && a.y == b.y;
     }), gcr.end());
+    if (mechanical_.internal_operation)
+        return shard_lab_->coordinator_->stage_immutable_occupancy(gcr).outcome == cybersand::object_shard::Outcome::Accepted;
     return shard_lab_->coordinator_->set_immutable_occupancy(gcr).outcome ==
         cybersand::object_shard::Outcome::Accepted;
 }

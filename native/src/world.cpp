@@ -3028,7 +3028,7 @@ void World::configure_transient_obstacles(RectI64 region, bool reserve_full_occu
 World::TransientCompositionReceipt World::compose_transient_obstacles(
     std::span<const TransientCompositionCell> immutable_gcr,
     std::span<const TransientCompositionCell> mutable_shards,
-    std::uint16_t first_shard_body_id) {
+    std::uint16_t first_shard_body_id, bool ordered_by_owner) {
     TransientCompositionReceipt receipt{};
     // The one World owner must call this only between ticks, after collecting
     // *both* sources. Nothing is written during admission, including on overlap.
@@ -3085,6 +3085,17 @@ World::TransientCompositionReceipt World::compose_transient_obstacles(
         }
         return true;
     };
+    // Both lists come from the one coordinator that sorted and separated them,
+    // so the pass that writes them can also be the pass that checks them.
+    if (ordered_by_owner && !pressure_ && !settled_discovery_ && state.body_ids.size()==static_cast<std::size_t>(state.region.width)*static_cast<std::size_t>(state.region.height)) {
+        if (!compose_ordered(immutable_gcr, mutable_shards)) return receipt;
+        state.composition_live = true;
+        receipt.revision = ++state.composition_revision;
+        receipt.gcr_cells = immutable_gcr.size();
+        receipt.shard_cells = mutable_shards.size();
+        receipt.outcome = TransientCompositionOutcome::Applied;
+        return receipt;
+    }
     if (!valid_list(immutable_gcr, false) || !valid_list(mutable_shards, true))
         return receipt;
     std::size_t g = 0, s = 0;
@@ -3128,6 +3139,129 @@ World::TransientCompositionReceipt World::compose_transient_obstacles(
     receipt.shard_cells = mutable_shards.size();
     receipt.outcome = TransientCompositionOutcome::Applied;
     return receipt;
+}
+
+// Same final mask, contact reset and wake set as clear + set of every cell.
+// Wakes are idempotent inside one owner call, so each touched activity block is
+// woken once: "own" blocks hold a masked cell, "near" blocks touch one.
+bool World::compose_ordered(std::span<const TransientCompositionCell> immutable_gcr,
+                         std::span<const TransientCompositionCell> mutable_shards) {
+    auto& state = *transient_obstacles_;
+    const auto width = static_cast<std::size_t>(state.region.width);
+    const auto block = static_cast<std::int64_t>(config_.activity_block_size);
+    const auto rx = state.region.x, ry = state.region.y;
+    const auto bx0 = floor_div(rx - 1, block), by0 = floor_div(ry - 1, block);
+    const auto bw = static_cast<std::size_t>(floor_div(rx + state.region.width, block) - bx0 + 1);
+    const auto bh = static_cast<std::size_t>(floor_div(ry + state.region.height, block) - by0 + 1);
+    static thread_local std::vector<std::uint8_t> marks;
+    marks.assign(bw * bh, 0U);
+    const auto run = [&](std::int64_t x0, std::int64_t x1, std::int64_t y) {
+        const auto row = static_cast<std::size_t>(floor_div(y, block) - by0) * bw;
+        const auto a = static_cast<std::size_t>(floor_div(x0, block) - bx0), b = static_cast<std::size_t>(floor_div(x1, block) - bx0);
+        for (auto i = a; i <= b; ++i) marks[row + i] |= 1U;
+        const auto na = static_cast<std::size_t>(floor_div(x0 - 1, block) - bx0), nb = static_cast<std::size_t>(floor_div(x1 + 1, block) - bx0);
+        const auto r0 = static_cast<std::size_t>(floor_div(y - 1, block) - by0), r1 = static_cast<std::size_t>(floor_div(y + 1, block) - by0);
+        for (auto r = r0; r <= r1; ++r) for (auto i = na; i <= nb; ++i) marks[r * bw + i] |= 2U;
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+        invalidate_botanical_noops(x0, y, x1, y);
+#endif
+    };
+    const bool columns = width == state.wave_column_first_row.size() && width == state.wave_column_last_row.size();
+    std::size_t start = 0, last = 0; bool open = false;
+    const auto close = [&] { if (open) run(rx + static_cast<std::int64_t>(start % width), rx + static_cast<std::int64_t>(last % width), ry + static_cast<std::int64_t>(start / width)); };
+    for (const auto index : state.occupied_indices) {
+        state.body_ids[index] = 0U;
+        if (columns) { const auto c = index % width; state.wave_column_first_row[c] = std::numeric_limits<std::uint64_t>::max(); state.wave_column_last_row[c] = 0U; }
+        if (open && index == last + 1 && index % width != 0) { last = index; continue; }
+        close(); start = last = index; open = true;
+    }
+    close(); open = false;
+    state.occupied_indices.clear();
+    state.reset_contacts();
+    reset_ballistic_body_impulses();
+    state.occupied_indices.resize(immutable_gcr.size() + mutable_shards.size());
+    auto* out = state.occupied_indices.data();
+    bool fine = true;
+    const auto put = [&](std::span<const TransientCompositionCell> cells) {
+        std::int64_t sx = 0, ex = 0, sy = 0; bool live = false;
+        std::uint16_t high = state.body_high_water;
+        for (const auto& cell : cells) {
+            const auto lx = static_cast<std::uint64_t>(cell.x - rx), ly = static_cast<std::uint64_t>(cell.y - ry);
+            const auto index = static_cast<std::size_t>(ly) * width + static_cast<std::size_t>(lx);
+            if (lx >= width || index >= state.body_ids.size() || state.body_ids[index] != 0U) { fine = false; return; }
+            state.body_ids[index] = cell.body_id; *out++ = index; high = std::max(high, cell.body_id);
+            if (live && cell.y == sy && cell.x == ex + 1) { ex = cell.x; continue; }
+            if (live) run(sx, ex, sy);
+            sx = ex = cell.x; sy = cell.y; live = true;
+        }
+        if (live) run(sx, ex, sy);
+        state.body_high_water = high;
+    };
+    put(immutable_gcr); if (fine) put(mutable_shards);
+    if (!fine) { quarantine_external_coupling(); return false; }
+    for (std::size_t r = 0; r < bh; ++r) for (std::size_t c = 0; c < bw; ++c) {
+        const auto mark = marks[r * bw + c];
+        if (mark == 0U) continue;
+        const auto x = (bx0 + static_cast<std::int64_t>(c)) * block, y = (by0 + static_cast<std::int64_t>(r)) * block;
+        const auto at = address(x, y);
+        auto* chunk = find_chunk(at.chunk);
+        if (chunk == nullptr) continue;
+        if ((mark & 1U) != 0U) { wake_wave_chunk(*chunk); keep_cell_active(x, y, nullptr); }
+        if ((mark & 2U) == 0U || chunk->non_empty_cell_count == 0) continue;
+        auto& b = chunk->activity_blocks[static_cast<std::size_t>(at.local_y / config_.activity_block_size) *
+            static_cast<std::size_t>(chunk->activity_blocks_per_axis) + static_cast<std::size_t>(at.local_x / config_.activity_block_size)];
+        if (!b.active) record_physics(PhysicsEvent::BlockWake, Material::Empty, Material::Empty, 0, 0, nullptr);
+        b.active = true; b.quiet_ticks = 0; chunk->active = true;
+    }
+    return true;
+}
+
+void World::hard_rows(std::int64_t x, std::int64_t y, std::array<std::uint64_t, 64>& out) const {
+    static const auto hard = [] { std::array<std::uint8_t, 256> t{}; for (std::size_t m = 0; m < kMaterialDefinitions.size(); ++m) t[m] = MaterialRules::is_hard_surface(static_cast<Material>(m)) ? 1U : 0U; return t; }();
+    for (std::int64_t row = 0; row < 64; ++row) {
+        std::uint64_t word = 0;
+        for (std::int64_t done = 0; done < 64;) {
+            const auto at = address(x + done, y + row);
+            const auto run = std::min<std::int64_t>(64 - done, config_.chunk_size - at.local_x);
+            const auto* chunk = find_chunk(at.chunk);
+            if (chunk != nullptr && chunk->non_empty_cell_count != 0U) {
+                const auto* cells = chunk->cells.data() + at.index;
+                for (std::int64_t i = 0; i < run; ++i) word |= static_cast<std::uint64_t>(hard[static_cast<std::uint8_t>(cells[i].material_value())]) << (done + i);
+            }
+            done += run;
+        }
+        out[static_cast<std::size_t>(row)] = word;
+    }
+}
+
+std::int64_t World::next_in_row(std::int64_t x, std::int64_t last, std::int64_t y, Material material) const {
+    while (x <= last) {
+        const auto at = address(x, y);
+        const auto run = std::min<std::int64_t>(last - x + 1, config_.chunk_size - at.local_x);
+        const auto* chunk = find_chunk(at.chunk);
+        if (chunk != nullptr && chunk->non_empty_cell_count != 0U) {
+            const auto* cells = chunk->cells.data() + at.index;
+            for (std::int64_t i = 0; i < run; ++i) if (cells[i].material_value() == material) return x + i;
+        }
+        x += run;
+    }
+    return last + 1;
+}
+
+void World::read_materials(std::span<const std::uint32_t> indices, RectI64 region, std::vector<std::uint8_t>& out) const {
+    out.resize(indices.size());
+    const auto width = static_cast<std::uint32_t>(region.width);
+    std::size_t i = 0;
+    while (i < indices.size()) {
+        const auto first = indices[i];
+        const auto x = region.x + static_cast<std::int64_t>(first % width), y = region.y + static_cast<std::int64_t>(first / width);
+        const auto at = address(x, y);
+        const auto* chunk = find_chunk(at.chunk);
+        const auto room = std::min<std::uint32_t>(static_cast<std::uint32_t>(config_.chunk_size - at.local_x), width - first % width);
+        const auto* cells = chunk == nullptr || chunk->non_empty_cell_count == 0U ? nullptr : chunk->cells.data() + at.index;
+        for (; i < indices.size() && indices[i] - first < room; ++i)
+            out[i] = cells == nullptr ? std::uint8_t{0} : static_cast<std::uint8_t>(cells[indices[i] - first].material_value());
+    }
 }
 
 bool World::transient_composition_current(

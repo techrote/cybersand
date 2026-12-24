@@ -196,6 +196,9 @@ func _material_hold(reason: String, detail: Dictionary = {}) -> Dictionary:
 var _installed_grid: Array = []
 
 
+var _hold_roster := false # Several shapes are being installed; the roster is checked once after the last.
+
+
 func _read_material_frame(full_evidence: bool = true, frozen_grid: bool = false) -> bool:
 	# This private synchronization frame is never a public/presentation cache.
 	# material_snapshot() always asks native for fresh complete current carriers.
@@ -232,7 +235,29 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 				return returned
 			continue
 		var changed: bool = false
-		# Each piece acknowledges its own shape, so one frame serves them all.
+		# Each piece acknowledges its own shape, so one frame and one roster
+		# check serve them all. A retirement keeps its own place in the order.
+		var batch: Array = []
+		if not _m5_enabled:
+			for shard: Dictionary in _material_frame.shards:
+				if not _material_bodies.has(int(shard.id)) or not shard.get("geometry_pending",false): continue
+				if shard.rectangles.is_empty(): break
+				batch.append(shard)
+		if batch.size() > 1:
+			_hold_roster = true
+			var refused: Dictionary = {}
+			for shard: Dictionary in batch:
+				var placed: Dictionary = _install_material_geometry(shard)
+				if not placed.get("accepted",false):
+					refused = placed
+					break
+			_hold_roster = false
+			if not refused.is_empty(): return refused
+			var together: Dictionary = _reconcile_material_members()
+			if not together.get("accepted",false): return together
+			for shard: Dictionary in batch:
+				if not _ack_material(shard,"GeometryInstalled"): return _material_hold("native_geometry_acknowledgement")
+			continue
 		for shard: Dictionary in _material_frame.shards:
 			if _material_bodies.has(int(shard.id)) and shard.get("geometry_pending",false):
 				var installed: Dictionary = _install_material_geometry(shard)
@@ -242,7 +267,7 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 				if not _ack_material(shard,kind):
 					return _material_hold("native_geometry_acknowledgement")
 				changed = true
-				if installed.get("retired",false): break
+				break
 		if changed:
 			continue
 		var promotion: Dictionary = _material_frame.promotion
@@ -294,10 +319,22 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 					return retired
 		if discover:
 			var discovery: Dictionary = _native_world.object_shard_prepare_next()
+			# A census in progress changes nothing a frame would show.
+			var steps: int = 0
+			while steps < 200 and str(discovery.get("detail","")).begins_with("Discovering"):
+				steps += 1
+				discovery = _native_world.object_shard_prepare_next()
 			if discovery.get("ok",false):
 				continue
 			if str(discovery.get("outcome","")) not in ["Busy","Capacity","Unsupported","UnknownBoundary"]:
 				return _material_hold("native_discovery",discovery)
+			# This frame already said that nothing is waiting and nothing changed.
+			var known: Dictionary = _material_frame.admission
+			if steps == 0 and str(discovery.get("outcome","")) == "Busy" and known.get("census_complete",false) \
+					and int(known.get("pending_mutations",1)) == 0 and int(known.get("eligible",1)) == 0:
+				return {"accepted":true,"reason":"material_population_current","operations":operation + 1,
+					"body_count":_material_bodies.size(),"roster":roster_status(),
+					"native_tick":int(_material_frame.tick),"admission":known.duplicate(true),"deferred_admission":deferred}
 			if not _read_material_frame(false,true):
 				return _material_hold("native_discovery_readback")
 			if not _material_frame.admission.get("census_complete",false):
@@ -1461,7 +1498,7 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 	record.revision = int(shard.geometry_revision)
 	record.rectangles = rectangles.duplicate()
 	record.native = _cached_native_identity(shard)
-	var reconciled: Dictionary = _reconcile_material_members()
+	var reconciled: Dictionary = {"accepted":true} if _hold_roster else _reconcile_material_members()
 	_geometry_usec = Time.get_ticks_usec() - started
 	return reconciled
 

@@ -51,6 +51,8 @@ Outcome Coordinator::capture_fire_ignition(Shard& shard,const BodyView& body) {
                 static_cast<double>(UINT32_MAX),std::max(1.0,std::ceil(sweep.corner_motion/envelope.sample_spacing))+1.0));
         return sweep.outcome;
     }
+    const auto* physical=this->body(shard.handle()); // Nothing here that Fire could light.
+    if (physical && !facts(shard,static_cast<std::size_t>(physical-bodies_.data())).fuel) return Outcome::Accepted;
     const auto tick=world_->completed_tick_index()+1;
     const auto wb=config_.world_bounds;
     for (std::uint16_t sample=0;sample<sweep.samples;++sample) {
@@ -67,8 +69,7 @@ Outcome Coordinator::capture_fire_ignition(Shard& shard,const BodyView& body) {
         candidates.max_y=std::min(candidates.max_y,wb.y+wb.height-1);
         ++metrics_.sweep_samples;
         for (auto y=candidates.min_y;y<=candidates.max_y;++y)
-            for (auto x=candidates.min_x;x<=candidates.max_x;++x) {
-                if (world_->stored_material(x,y)!=Material::Fire) continue;
+            for (auto x=candidates.min_x;(x=world_->next_in_row(x,candidates.max_x,y,Material::Fire))<=candidates.max_x;++x) {
                 auto& opportunity=fire_opportunity(x,y);
                 if (opportunity&0x80000000U) continue;
                 const auto anchor=(opportunity&0x7fffffffU)-1U;

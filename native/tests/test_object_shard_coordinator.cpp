@@ -2688,6 +2688,105 @@ void settled_piece_is_laid_at_any_angle_and_wakes_when_undermined() {
 
 // A scrap becomes powder where it is, moving or not, one cell for one, and the
 // books show what turned into what. A real piece is refused.
+// The World cells a piece covers are found row by row from its clearance map.
+// They must be exactly those the square-by-square overlap test names, for a
+// ragged piece with holes at every angle, also when its material changes.
+void drawn_cells_are_exactly_the_overlapped_ones() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    Coordinator attached(owner,small_config());
+    bool authored=true;
+    // Full rows and one full column hold it together; the rest has holes, and
+    // two solid blocks give the clearance something to be deep in.
+    const auto part=[](int x,int y) {
+        return y%5==0 || x==0 || (x>=4 && x<13 && y<9) || (x>=20 && y>7) || ((x*x*3+y*7+x*y)%4!=0 && (y%5==1 || y%5==4));
+    };
+    for (int y=0;y<16;++y) for (int x=0;x<30;++x) if (part(x,y))
+        authored=attached.edit(48+x,38+y,{Material::Concrete}).outcome==Outcome::Accepted && authored;
+    CHECK(authored);
+    const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+    if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) return;
+    std::uint32_t random=24;const auto roll=[&] {random=random*1664525U+1013904223U;return static_cast<double>(random>>8)/16777216.;};
+    unsigned wrong=0,covered=0,refused=0;
+    for (int step=0;step<320;++step) {
+        if (step%40==39) { // Lose some cells: the map has to follow.
+            auto cells=batch_witnesses(attached,loose.shard);cells.resize(1);
+            CHECK(attached.act_on_shard_batch(cells,ShardAction::Erase).result.outcome==Outcome::Accepted);
+            install_geometry(attached);
+        }
+        const auto* shard=attached.registry().find(loose.shard);
+        auto poses=next_poses(attached);auto& pose=poses[0];
+        const auto w=shard->bounds().width,h=shard->bounds().height;
+        // Quarter turns land exactly on the grid; the others never do.
+        if (step<8) pose.x+=step%2 ? .5 : 1.;
+        else if (step<40) pose.rotation+=1.5707963267948966/16;
+        else {pose.rotation+=.17*roll()-.03;pose.x+=roll()-.5;pose.y+=roll()-.5;}
+        // Keep the middle of the piece in the middle of the World.
+        const auto c=std::cos(pose.rotation),n=std::sin(pose.rotation);
+        const auto mx=pose.x+c*w*.5-n*h*.5,my=pose.y+n*w*.5+c*h*.5;
+        if (step>=8) {pose.x+=std::clamp(64.-mx,-.5,.5);pose.y+=std::clamp(48.-my,-.5,.5);}
+        if (attached.accept_motion(poses).outcome!=Outcome::Accepted) {++refused;continue;}
+        const auto shown=attached.m4_owner_readback().bodies[0].pose;
+        std::array<std::uint8_t,128*96> expected{};
+        const auto half=(std::abs(std::cos(shown.rotation))+std::abs(std::sin(shown.rotation)))*.5+.5;
+        const auto cs=std::cos(shown.rotation),sn=std::sin(shown.rotation);
+        for (std::size_t at=0;at<shard->area();++at) if (shard->structural(at)) {
+            const auto lx=static_cast<double>(at%w)+.5,ly=static_cast<double>(at/w)+.5;
+            const auto cx=shown.x+cs*lx-sn*ly,cy=shown.y+sn*lx+cs*ly;
+            for (int y=static_cast<int>(cy)-2;y<=static_cast<int>(cy)+2;++y) for (int x=static_cast<int>(cx)-2;x<=static_cast<int>(cx)+2;++x) {
+                const auto dx=x+.5-cx,dy=y+.5-cy;
+                if (std::abs(dx)<half && std::abs(dy)<half && std::abs(dx*cs+dy*sn)<half && std::abs(-dx*sn+dy*cs)<half)
+                    expected[static_cast<std::size_t>(y*128+x)]=1;
+            }
+        }
+        for (int y=0;y<96;++y) for (int x=0;x<128;++x) {
+            const bool drawn=owner.transient_obstacle_at(x,y)!=0;
+            covered+=drawn;wrong+=drawn!=(expected[static_cast<std::size_t>(y*128+x)]!=0);
+        }
+    }
+    CHECK(wrong==0);CHECK(refused==0 && covered>60000);
+    if (wrong || refused || covered<=60000) std::fprintf(stderr,"Drawn cells: %u wrong, %u moves refused, %u covered\n",wrong,refused,covered);
+    check_population_balance(attached);
+}
+
+// A piece in two islands with no body slot free stays one piece until there is.
+// Losing a few more cells meanwhile must not turn its overdue split into a fault.
+void overdue_split_waits_while_losses_share_a_shape() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    auto config=small_config();config.limits.max_shards=1;
+    Coordinator attached(owner,config);attached.set_geometry_pace(8);
+    bool authored=true;
+    for (int y=40;y<46;++y) for (int x=40;x<64;++x) authored=attached.edit(x,y,{Material::PaintedSteel}).outcome==Outcome::Accepted && authored;
+    CHECK(authored);
+    const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+    if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) return;
+    for (int x=36;x<68;++x) for (int y:{37,38,48,49}) authored=attached.edit(x,y,{Material::BasaltColumns}).outcome==Outcome::Accepted && authored;
+    for (int y=39;y<48;++y) for (int x=38;x<66;++x) if (!owner.transient_obstacle_at(x,y) && owner.stored_material(x,y)==Material::Empty)
+        authored=attached.edit(x,y,{Material::Acid,255,0,200}).outcome==Outcome::Accepted && authored;
+    CHECK(authored);
+    auto cells=batch_witnesses(attached,loose.shard);
+    const auto width=attached.registry().find(loose.shard)->bounds().width;
+    std::erase_if(cells,[&](const auto& cell) {return cell.cell%width!=12;});
+    CHECK(cells.size()==6 && attached.act_on_shard_batch(cells,ShardAction::Erase).result.outcome==Outcome::Accepted);
+    install_geometry(attached);
+    CHECK(attached.registry().find(loose.shard)->geometry().split_pending);
+    unsigned refused=0;
+    for (int tick=0;tick<60;++tick) {
+        CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+        CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+        install_geometry(attached);
+        refused+=attached.prepare_next().outcome==Outcome::Fenced;
+    }
+    CHECK(refused==0 && !attached.paused());
+    CHECK(attached.registry().find(loose.shard)->counts().structural<138); // The Acid did eat into it.
+    check_population_balance(attached);
+}
+
 void only_a_scrap_crumbles_and_every_cell_is_booked() {
     for (const bool large:{false,true}) {
         World owner;
@@ -4991,6 +5090,8 @@ int main() {
     member_comes_loose_under_a_standing_actor();
     settled_piece_is_laid_at_any_angle_and_wakes_when_undermined();
     only_a_scrap_crumbles_and_every_cell_is_booked();
+    drawn_cells_are_exactly_the_overlapped_ones();
+    overdue_split_waits_while_losses_share_a_shape();
     m4_reabsorption_release_refusal_keeps_accepted_edit_custody();
     m4_returned_inventory_resumes_exact_ordinary_world_chemistry();
     m4_fragmentation_does_not_launder_invalid_sand_entry();

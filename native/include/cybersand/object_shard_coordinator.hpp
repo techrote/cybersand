@@ -1,6 +1,7 @@
 #pragma once
 
 #include "cybersand/object_shard.hpp"
+#include "cybersand/object_shard_contact.hpp"
 #include "cybersand/object_shard_discovery.hpp"
 #include "cybersand/world.hpp"
 #include <array>
@@ -558,6 +559,7 @@ public:
     [[nodiscard]] Result after_owner_world_tick(std::span<const PoseSample> poses = {});
     // GCR owner supplies exact immutable occupancy as a copy before contact.
     // No raw World, node or RID aliases cross this API.
+    [[nodiscard]] Result stage_immutable_occupancy(std::span<const World::TransientCompositionCell> cells);
     [[nodiscard]] Result set_immutable_occupancy(
         std::span<const World::TransientCompositionCell> cells);
     // Ordered, detached value claims from an owner-local native motion lane.
@@ -1060,10 +1062,20 @@ private:
     // unchanged since it was last accepted.
     std::vector<std::uint64_t> proposed_rasters_,accepted_rasters_;
     // Loose pieces' carriers outside hard terrain, before actor overlap.
-    std::vector<World::TransientCompositionCell> carrier_list_;
-    std::vector<std::uint64_t> carrier_rasters_;
-    std::uint64_t carrier_revision_{};
-    bool carrier_list_valid_{};
+    bool immutable_staged_{},immutable_fresh_{};
+    std::vector<std::array<std::uint64_t,64>> tile_rows_;
+    std::vector<std::uint8_t> entry_material_;
+    std::vector<std::uint64_t> mask_words_;
+    struct BodyFacts {
+        Handle shard{};std::uint64_t revision{};bool fuel{};
+        std::vector<std::int8_t> clearance;
+        std::vector<contact::PocketOpening> openings;
+        std::vector<std::uint32_t> pockets;
+    };
+    std::vector<BodyFacts> facts_;
+    [[nodiscard]] const BodyFacts& facts(const Shard& shard,std::size_t slot);
+    void flush_staged_immutable();
+    [[nodiscard]] Outcome raster_inverse(const Shard& shard,const BodyView& b,std::size_t slot,BodyRaster& raster);
     [[nodiscard]] bool accepted_plan_current() const noexcept;
     // Previous accepted sparse-mask vacancies, reused only inside the existing
     // displacement radius and global probe budget. No tick-time allocation.
@@ -1178,7 +1190,6 @@ private:
     void rebuild_terrain();
     [[nodiscard]] Outcome apply_poses(std::span<const PoseSample> poses);
     [[nodiscard]] Outcome rebuild_mask(bool capture_contact);
-    void sort_proposed_indices() noexcept;
     [[nodiscard]] PoseSample contact_origin(const BodyView& body) const noexcept;
     void clear_motion_contacts() noexcept;
     void describe_constrained_owners() noexcept;

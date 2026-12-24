@@ -512,10 +512,20 @@ public:
         std::uint64_t world_token{}, revision{}, completed_tick{};
         std::size_t gcr_cells{}, shard_cells{};
     };
+    // The same mask, contact reset and wake set as clear followed by set, in one
+    // pass, for a caller whose two lists are already sorted and disjoint.
+    [[nodiscard]] bool compose_ordered(std::span<const TransientCompositionCell> immutable_gcr,
+        std::span<const TransientCompositionCell> mutable_shards);
+    // One bit a cell for a 64x64 tile: is it hard surface?
+    void hard_rows(std::int64_t x,std::int64_t y,std::array<std::uint64_t,64>& out) const;
+    // First x in [x,last] of row y holding `material`; last+1 when there is none.
+    [[nodiscard]] std::int64_t next_in_row(std::int64_t x,std::int64_t last,std::int64_t y,Material material) const;
+    // Materials of ascending row-major cells of `region`.
+    void read_materials(std::span<const std::uint32_t> indices,RectI64 region,std::vector<std::uint8_t>& out) const;
     [[nodiscard]] TransientCompositionReceipt compose_transient_obstacles(
         std::span<const TransientCompositionCell> immutable_gcr,
         std::span<const TransientCompositionCell> mutable_shards,
-        std::uint16_t first_shard_body_id);
+        std::uint16_t first_shard_body_id, bool ordered_by_owner = false);
     // A legacy GCR or Lab clear/set invalidates even an earlier successful
     // composition receipt. Does not borrow the mask or its scratch storage.
     [[nodiscard]] bool transient_composition_current(

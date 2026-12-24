@@ -13,6 +13,8 @@ var _last := -1
 var _wall := 0
 
 func _initialize() -> void: run.call_deferred()
+var _native_next := 0
+
 func note(kind: String, value: Variant = "") -> void:
 	notes.append([kind,value])
 	print("WATCH ",kind," ",str(value).left(1200))
@@ -85,6 +87,9 @@ func watch() -> void:
 	var taken := 0
 	while ui.theatre.ctl().active() and ui.theatre.ticks() < int(job.get("turns",600)):
 		await process_frame
+		if job.has("native") and ui.theatre.ticks() >= _native_next:
+			_native_next = ui.theatre.ticks()+int(job.native)
+			note("native %d" % ui.theatre.ticks(),ui.theatre.ctl().material._owner._native_world.object_shard_snapshot(false,true).get("metrics",{}))
 		if taken < shots.size() and ui.theatre.ticks() >= int(shots[taken]):
 			await shot("%d-t%d" % [taken+1,int(shots[taken])])
 			taken += 1
