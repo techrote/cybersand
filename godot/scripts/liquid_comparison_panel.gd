@@ -28,6 +28,7 @@ var session_picker: OptionButton
 var geometry_picker: OptionButton
 var damping_numerator: SpinBox
 var normalize_water: CheckBox
+var quick_liquids: CheckBox
 var apply_button: Button
 var dam_button: Button
 var control_button: Button
@@ -111,6 +112,13 @@ func setup(controller: Control, selection_only: bool = false) -> void:
 	normalize_water.tooltip_text = "Explicit water-normalize-v1: final Water cells round at one-half of the native maximum. The receipt records exact Water added and removed, including zero net change. Check this for both comparator arms when matching whole-cell setups."
 	normalize_water.toggled.connect(func(_enabled: bool) -> void: _dirty = true; _refusal = "")
 	add_child(normalize_water)
+	if host.get("shared_workbench") != null or host.get_tree().get_meta("cybersand_feature","") == "shared_workbench":
+		quick_liquids = CheckBox.new()
+		quick_liquids.text = "Quick liquids: oil, acid, lava and their like fall fast and find their level"
+		quick_liquids.tooltip_text = "Applies at once, to this World and those you load after it. Off: one cell a turn and no pressure, as before. Water follows its own law, chosen above."
+		quick_liquids.button_pressed = true
+		quick_liquids.toggled.connect(func(on: bool) -> void: host.simulation_worker.set_quick_liquids(on))
+		add_child(quick_liquids)
 	var actions := HFlowContainer.new()
 	add_child(actions)
 	apply_button = _button(actions, "Apply & rebuild active", apply_active)

@@ -536,6 +536,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_brush.min_value = 0
 	_brush.tooltip_text = "Radius in cells. Zero paints one cell; [ and ] adjust width."
 	_liquids = host.playable_session_panel.policy_editor
+	host.simulation_worker.set_quick_liquids(true)
 	_liquids.reparent(water_lab.pages["advanced"])
 	_liquids.use_one_shot_normalization()
 	_liquids.water_family_selected.connect(water_spray.stage_advanced_water_family)

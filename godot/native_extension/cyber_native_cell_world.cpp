@@ -351,6 +351,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_set_shed_limit", "cells"), &CyberNativeCellWorld::object_shard_set_shed_limit);
     ClassDB::bind_method(D_METHOD("object_shard_set_rubble_keep", "crushed", "shed", "cut"), &CyberNativeCellWorld::object_shard_set_rubble_keep);
     ClassDB::bind_method(D_METHOD("set_swift_fall", "material", "fall", "level"), &CyberNativeCellWorld::set_swift_fall);
+    ClassDB::bind_method(D_METHOD("set_head_flow", "material", "readiness"), &CyberNativeCellWorld::set_head_flow);
     ClassDB::bind_method(D_METHOD("set_growth_fall", "every_ticks"), &CyberNativeCellWorld::set_growth_fall);
     ClassDB::bind_method(D_METHOD("set_growth_anchor", "extent", "cells"), &CyberNativeCellWorld::set_growth_anchor);
     ClassDB::bind_method(D_METHOD("object_shard_set_speck_pace", "ticks"), &CyberNativeCellWorld::object_shard_set_speck_pace);
@@ -1551,6 +1552,11 @@ bool CyberNativeCellWorld::set_swift_fall(int material, int fall, int level) {
     if (world_ == nullptr || world_->has_failed() || material <= 0 || material > 255 || fall < 0 || level < 0 ||
         fall > cybersand::World::kSwiftReach || level > cybersand::World::kSwiftReach || !cybersand::valid_material(static_cast<std::uint16_t>(material))) return false;
     return world_->set_swift_fall(static_cast<cybersand::Material>(material), static_cast<std::uint8_t>(fall), static_cast<std::uint8_t>(level));
+}
+bool CyberNativeCellWorld::set_head_flow(int material, int readiness) {
+    if (world_ == nullptr || world_->has_failed() || material <= 0 || material > 255 || readiness < 0 ||
+        readiness > cybersand::World::kHeadFlowMaximum || !cybersand::valid_material(static_cast<std::uint16_t>(material))) return false;
+    return world_->set_head_flow(static_cast<cybersand::Material>(material), static_cast<std::uint8_t>(readiness));
 }
 bool CyberNativeCellWorld::set_growth_fall(int every_ticks) {
     return world_ != nullptr && !world_->has_failed() && every_ticks >= 0 && every_ticks <= 600 &&

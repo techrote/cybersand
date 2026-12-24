@@ -61,7 +61,7 @@ void same_water(const Setting& s) {
     std::array<Slab, 6> slabs{};
     for (auto& b : slabs) b = {static_cast<int>(dice(190)) + 5, static_cast<int>(dice(90)), 12 + static_cast<int>(dice(38)), 5 + static_cast<int>(dice(14)), static_cast<int>(dice(3)) - 1, 1 + static_cast<int>(dice(2)), 0};
     const auto water = whole->water_quantity({0, 0, 256, 192});
-    std::uint64_t moved = 0;
+    std::uint64_t moved = 0, history = 0;
     for (int tick = 1; tick <= 260; ++tick) {
         for (int part = 0; part < 2; ++part) {
             std::vector<World::TransientCompositionCell> cells;
@@ -86,10 +86,12 @@ void same_water(const Setting& s) {
             check(a.outcome == World::TransientCompositionOutcome::Applied && b.outcome == a.outcome, "mask composed");
         }
         (void)edges->tick(); (void)whole->tick();
+        history = (history ^ whole->physical_state_hash()) * 1099511628211ULL;
         check(edges->state_hash() == whole->state_hash() && edges->physical_state_hash() == whole->physical_state_hash(),
               "turn " + std::to_string(tick) + " differs, seed " + std::to_string(s.seed) + " variant " + std::to_string(s.variant));
     }
     check(whole->water_quantity({0, 0, 256, 192}) == water, "Water is conserved");
+    std::cout << "variant " << s.variant << " gas " << s.gas << " bulk " << s.bulk << " seed " << s.seed << " state " << history << '\n'; // For a differential run.
     check(moved > 1000, "slabs moved");
 }
 }

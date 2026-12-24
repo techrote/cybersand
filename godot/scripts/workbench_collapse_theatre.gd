@@ -32,9 +32,8 @@ const MIX_EVERY := 10
 const SPECKS_EVERY := 6
 const GROWTH_EVERY := 6
 const STRIP := [["rubble",[13,29,213,134],Color("d8d0c0")],["water",[3],Color("4aa3ff")],["acid",[12],Color("b7ff3c")],["fire, lava",[6,8,34],Color("ff7a2e")],["smoke",[4,22],Color("8c93a8")]]
-# Material, cells a turn it may fall, cells it may level. Lava, acid, oil, brine,
-# sludge, quicksilver, molten glass and slush; then stone rubble, rust, cullet and ash.
-const SWIFT := [[8,4,2],[12,5,6],[16,5,6],[24,5,6],[32,4,3],[33,6,8],[36,3,1],[21,4,2],[13,5,0],[29,5,0],[213,5,0],[134,2,0]]
+const QuickLiquids = preload("res://scripts/quick_liquids.gd")
+const LOOSE := [[13,5],[29,5],[213,5],[134,2]] # Stone rubble, rust, cullet and ash: cells a turn each may fall.
 enum Phase {OFF,OPENING,READY,RUNNING}
 
 var wb: Control
@@ -399,7 +398,8 @@ func _opening() -> void:
 	ctl().material.set_crumble_limit(4096)
 	ctl().material.set_shed_limit(shed)
 	_specks_alone = ctl().material.set_speck_pace(SPECKS_EVERY)
-	if swift: for row: Array in SWIFT: ctl().material._world.set_swift_fall(row[0],row[1],row[2])
+	QuickLiquids.apply(ctl().material._world,swift,swift)
+	for row: Array in LOOSE: ctl().material._world.set_swift_fall(row[0],row[1] if swift else 0,0)
 	ctl().material.set_rubble_keep(rubble.x,rubble.y,rubble.z)
 	_stood = ctl().material._world.get_cells() # What was here before anything fell.
 	_apply_growth()

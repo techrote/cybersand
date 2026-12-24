@@ -5337,6 +5337,140 @@ void World::advance_swift() {
     }
 }
 
+bool World::set_head_flow(Material material, std::uint8_t readiness) {
+    const auto index = static_cast<std::size_t>(material);
+    if (tick_in_progress_ || index >= head_flow_.size() || readiness > kHeadFlowMaximum ||
+        (material == Material::Water && wave_ == nullptr) ||
+        (readiness != 0U && kMaterialDefinitions[index].state != MaterialState::Liquid)) return false;
+    // A liquid that keeps its own momentum would be carried twice.
+    if (const auto law = config_.liquid_solver_policy.assignment(static_cast<std::uint16_t>(material));
+        readiness != 0U && law && law->family == LiquidSolverFamily::InertialCellularV1) return false;
+    head_flow_[index] = readiness;
+    head_flow_enabled_ = std::any_of(head_flow_.begin(), head_flow_.end(), [](auto each) { return each != 0U; });
+    return true;
+}
+
+void World::scan_head_runs(HeadScan& scan) const {
+    scan.runs.clear();
+    scan.awake = scan.chunk->active;
+    const auto size = config_.chunk_size;
+    const auto stride = static_cast<std::size_t>(size);
+    const auto origin_x = scan.coord.x * size, origin_y = scan.coord.y * size;
+    const auto* below = find_chunk({scan.coord.x, scan.coord.y + 1});
+    const bool masks = !transient_obstacles_->occupied_indices.empty();
+    for (std::int32_t ly = 0; ly < size; ++ly) {
+        const auto* row = scan.chunk->cells.data() + static_cast<std::size_t>(ly) * stride;
+        unsigned any = 0;
+        for (std::int32_t lx = 0; lx < size; ++lx) any |= head_flow_[static_cast<std::uint8_t>(row[lx].material_value())];
+        if (any == 0U) continue;
+        const auto* under = ly + 1 < size ? row + stride : below != nullptr ? below->cells.data() : nullptr;
+        const auto y = origin_y + ly;
+        bool open = false;
+        for (std::int32_t lx = 0; lx < size; ++lx) {
+            const auto material = row[lx].material_value();
+            // What is falling presses on nothing, so it neither feeds nor fills.
+            const bool rests = head_flow_[static_cast<std::uint8_t>(material)] != 0U && under != nullptr &&
+                (under[lx].material_value() != Material::Empty || (masks && obstacle_at(origin_x + lx, y + 1) != 0U)) &&
+                !(masks && obstacle_at(origin_x + lx, y) != 0U);
+            if (rests && open && scan.runs.back().material == material) { scan.runs.back().x1 = origin_x + lx; continue; }
+            open = rests;
+            if (rests) scan.runs.push_back({y, origin_x + lx, origin_x + lx, 0U, material});
+        }
+    }
+}
+
+// Within one liquid the parcels are interchangeable, so what flows through a body
+// need not be moved through it: a cell off its highest surface goes straight to its
+// lowest opening. Bodies are found afresh each tick, from runs of cells joined row
+// to row, and only while some part of one is awake.
+void World::advance_head_flow() {
+    if (!simulation_region_) return;
+    bool present = false;
+    for (std::size_t m = 1; m < head_flow_.size(); ++m) present = present || (head_flow_[m] != 0U && quantity_.material_cells[m] != 0U);
+    if (!present) return;
+    const auto area = *simulation_region_;
+    const auto size = static_cast<std::int64_t>(config_.chunk_size);
+    std::size_t used = 0;
+    for (auto cy = floor_div(area.y, size); cy <= floor_div(area.y + area.height - 1, size); ++cy)
+        for (auto cx = floor_div(area.x, size); cx <= floor_div(area.x + area.width - 1, size); ++cx) {
+            const auto* chunk = find_chunk({cx, cy});
+            if (chunk == nullptr || chunk->non_empty_cell_count == 0U) continue;
+            if (used == head_scans_.size()) head_scans_.emplace_back();
+            head_scans_[used].chunk = chunk;
+            head_scans_[used++].coord = {cx, cy};
+        }
+    struct Batch { const World* world; HeadScan* scans; } batch{this, head_scans_.data()};
+    if (parallel_ != nullptr && parallel_->pool != nullptr && used >= config_.parallel_job_threshold)
+        parallel_->pool->dispatch(used, &batch, [](void* ptr, std::size_t i) noexcept { auto& b = *static_cast<Batch*>(ptr); b.world->scan_head_runs(b.scans[i]); });
+    else for (std::size_t i = 0; i < used; ++i) scan_head_runs(head_scans_[i]);
+    bool awake = false;
+    for (std::size_t i = 0; i < used; ++i) awake = awake || (head_scans_[i].awake && !head_scans_[i].runs.empty());
+    if (!awake) return;
+
+    // Row by row across the chunks, joined where one chunk's run goes on in the next.
+    auto& runs = head_runs_;
+    runs.clear();
+    const auto root = [&](std::uint32_t i) { while (runs[i].parent != i) { runs[i].parent = runs[runs[i].parent].parent; i = runs[i].parent; } return i; };
+    std::size_t previous = 0, current = 0; // First runs of the row above and of this one.
+    std::vector<std::size_t>& at = head_cursor_;
+    for (std::size_t first = 0; first < used;) {
+        auto last = first;
+        while (last < used && head_scans_[last].coord.y == head_scans_[first].coord.y) ++last;
+        at.assign(last - first, 0U);
+        for (std::int64_t y = head_scans_[first].coord.y * size; y < (head_scans_[first].coord.y + 1) * size; ++y) {
+            previous = current; current = runs.size();
+            for (std::size_t s = first; s < last; ++s)
+                for (auto& next = at[s - first]; next < head_scans_[s].runs.size() && head_scans_[s].runs[next].y == y; ++next) {
+                    const auto& run = head_scans_[s].runs[next];
+                    if (runs.size() > current && runs.back().x1 + 1 == run.x0 && runs.back().material == run.material) runs.back().x1 = run.x1;
+                    else { runs.push_back(run); runs.back().parent = static_cast<std::uint32_t>(runs.size() - 1U); }
+                }
+            for (std::size_t a = previous, b = current; a < current && b < runs.size();) {
+                if (runs[a].y + 1 == y && runs[a].material == runs[b].material && runs[a].x0 <= runs[b].x1 && runs[b].x0 <= runs[a].x1) {
+                    const auto p = root(static_cast<std::uint32_t>(a)), q = root(static_cast<std::uint32_t>(b));
+                    runs[std::max(p, q)].parent = std::min(p, q);
+                }
+                runs[a].x1 < runs[b].x1 ? ++a : ++b;
+            }
+        }
+        first = last;
+    }
+
+    const auto inside = [&](std::int64_t x, std::int64_t y) { return x >= area.x && y >= area.y && x < area.x + area.width && y < area.y + area.height; };
+    head_sources_.clear(); head_outlets_.clear();
+    for (std::uint32_t i = 0; i < runs.size(); ++i) {
+        const auto& run = runs[i];
+        const auto body = root(i);
+        for (auto x = run.x0; x <= run.x1; ++x) if (inside(x, run.y - 1) && get(x, run.y - 1) == Material::Empty) {
+            head_sources_.push_back({body, run.y, x});
+            head_outlets_.push_back({body, run.y - 1, x});
+        }
+        for (const auto x : {run.x0 - 1, run.x1 + 1}) if (inside(x, run.y) && get(x, run.y) == Material::Empty) head_outlets_.push_back({body, run.y, x});
+    }
+    std::sort(head_sources_.begin(), head_sources_.end(), [](const auto& a, const auto& b) { return a.body != b.body ? a.body < b.body : a.y != b.y ? a.y < b.y : a.x < b.x; });
+    std::sort(head_outlets_.begin(), head_outlets_.end(), [](const auto& a, const auto& b) { return a.body != b.body ? a.body < b.body : a.y != b.y ? a.y > b.y : a.x < b.x; });
+    std::size_t s = 0;
+    for (std::size_t o = 0; o < head_outlets_.size(); ++o) {
+        const auto& to = head_outlets_[o];
+        while (s < head_sources_.size() && head_sources_[s].body < to.body) ++s;
+        if (s == head_sources_.size()) break;
+        const auto& from = head_sources_[s];
+        const auto drop = to.y - from.y;
+        if (from.body != to.body || drop < 2) continue;
+        const auto material = runs[from.body].material;
+        keep_cell_active(from.x, from.y, nullptr);
+        // As from a hole in a tank, the speed goes with the root of the drop.
+        auto mixed = static_cast<std::uint64_t>(to.x) * 0x9e3779b97f4a7c15ULL ^ (tick_index_ + static_cast<std::uint64_t>(to.y) * 977U) * 0xbf58476d1ce4e5b9ULL;
+        mixed ^= mixed >> 29U; mixed *= 0x94d049bb133111ebULL; mixed ^= mixed >> 32U;
+        const auto speed = static_cast<std::uint64_t>(head_flow_[static_cast<std::size_t>(material)]);
+        if (speed * speed * static_cast<std::uint64_t>(drop) < (mixed % 64U) * (mixed % 64U)) continue;
+        if (stored_material(from.x, from.y) != material || get(to.x, to.y) != Material::Empty) { ++s; continue; }
+        move_cell(from.x, from.y, to.x, to.y, false, nullptr);
+        ++head_moves_;
+        ++s;
+    }
+}
+
 bool World::set_growth_fall(std::uint32_t every_ticks) {
     if (tick_in_progress_) return false;
     growth_pace_ = every_ticks;
@@ -5448,6 +5582,7 @@ void World::drop_growth() {
 
 void World::finish_tick(TickStats& stats) {
     if (swift_enabled_) advance_swift();
+    if (head_flow_enabled_) advance_head_flow();
     if (growth_pace_ != 0) drop_growth();
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     // Serial requests alone need this cold-header walk. In particular, ordinary

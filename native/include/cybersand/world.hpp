@@ -522,6 +522,15 @@ public:
     static constexpr std::uint8_t kSwiftReach = 8;
     bool set_swift_fall(Material material, std::uint8_t fall, std::uint8_t level);
     [[nodiscard]] std::uint8_t swift_fall(Material material) const noexcept { return swift_fall_[static_cast<std::size_t>(material) % swift_fall_.size()]; }
+    // How readily a whole-cell liquid finds its own level, 0 to 32: 0, the default,
+    // leaves it to creep. Otherwise the highest surface of a connected body feeds its
+    // lowest open side or surface, faster the greater the drop between them, so that
+    // it levels, fills the other arm of a pipe and pours from a hole under pressure.
+    // Water has laws of its own for this. Neither hashed nor saved.
+    static constexpr std::uint8_t kHeadFlowMaximum = 32;
+    bool set_head_flow(Material material, std::uint8_t readiness);
+    [[nodiscard]] std::uint8_t head_flow(Material material) const noexcept { return head_flow_[static_cast<std::size_t>(material) % head_flow_.size()]; }
+    [[nodiscard]] std::uint64_t head_flow_moves() const noexcept { return head_moves_; }
     // Soft growth (plants, fungi, moss, kelp) that touches nothing firm falls, looked
     // for every so many ticks. 0, the default, leaves it where it grew. A choice of
     // this running World, like the one above: neither hashed nor saved.
@@ -1121,6 +1130,19 @@ private:
     std::vector<SwiftStep> swift_serial_, swift_scratch_;
     bool swift_enabled_ = false;
     void advance_swift();
+    // One row's stretch of a liquid that rests on something. parent links a body.
+    struct HeadRun { std::int64_t y = 0, x0 = 0, x1 = 0; std::uint32_t parent = 0; Material material{}; };
+    struct HeadScan { const Chunk* chunk = nullptr; ChunkCoord coord{}; std::vector<HeadRun> runs; bool awake = false; };
+    struct HeadEnd { std::uint32_t body = 0; std::int64_t y = 0, x = 0; };
+    std::array<std::uint8_t, 256> head_flow_{};
+    std::vector<HeadScan> head_scans_;
+    std::vector<HeadRun> head_runs_;
+    std::vector<HeadEnd> head_sources_, head_outlets_;
+    std::vector<std::size_t> head_cursor_;
+    std::uint64_t head_moves_ = 0;
+    bool head_flow_enabled_ = false;
+    void advance_head_flow();
+    void scan_head_runs(HeadScan& scan) const;
     std::uint32_t growth_pace_ = 0;
     RectI64 growth_anchor_region_{};
     std::vector<std::uint8_t> growth_anchor_, growth_cells_, growth_seen_;
