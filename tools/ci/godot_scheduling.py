@@ -33,7 +33,8 @@ MAX_CASES_PER_SHARD = 512
 # The workflow's max-parallel for each platform. A shard beyond it waits for a
 # whole earlier shard, so more shards than this finish later, not sooner.
 # Windows has more work, so it gets more of the 40 hosted slots.
-PARALLEL_JOBS = {"linux": 18, "windows": 22}
+# One slot stays free for the graphical smoke job that runs beside the shards.
+PARALLEL_JOBS = {"linux": 17, "windows": 22}
 UNKNOWN_SECONDS = 15.0
 # artifact_log_chunks refuses more than 1024 MiB of evidence from one job. Plan
 # below that, because a case may write more than it did when it was measured.

@@ -94,7 +94,7 @@ hosted Windows compiled the same shaders again for nearly every graphical case, 
 every shard waited for a pinned library to be rebuilt.
 
 - **Shards.** [`godot_case_seconds.json`](../../tools/ci/godot_case_seconds.json) holds measured
-  seconds, evidence size and busy cores per case. The planner prefers one wave of jobs: 18
+  seconds, evidence size and busy cores per case. The planner prefers one wave of jobs: 17
   Linux and 22 Windows, the workflow's `max-parallel`. It keeps a shard's expected evidence
   below 750 MiB, because the unchanged artifact transport refuses more than 1 GiB.
 - **Overlap.** Headless single-process cases share up to three cores. Graphical, linked and
@@ -410,7 +410,7 @@ not establish an end-to-end turnaround percentage.
 
 ## Shared capacity and concurrency
 
-The GDExtension Linux and Windows regression matrices use `max-parallel` 18
+The GDExtension Linux and Windows regression matrices use `max-parallel` 17
 and 22, divided by measured work and following the owner's admission-013 instruction to prioritize
 elapsed completion of the complete population with 40 standard hosted slots.
 These two matrices can request 40 slots; Native's six families and auxiliary
