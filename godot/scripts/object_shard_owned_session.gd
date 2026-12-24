@@ -288,7 +288,7 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 					if not _ack_material(shard,"PhysicsReserved"):
 						return _material_hold("native_reservation_acknowledgement")
 				"CommittedInactive":
-					var terrain: Dictionary = _install_material_terrain()
+					var terrain: Dictionary = _install_required_terrain(promotion.chunks)
 					if not terrain.get("accepted",false):
 						return terrain
 					if not _ack_material(shard,"TerrainInstalled",{"chunks":_required_chunks(promotion.chunks,terrain.chunks)}):
@@ -1569,6 +1569,24 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 	return reconciled
 
 
+# A cut asks for receipts of the few chunks it opened. Replace what changed, read
+# every collider back once, and sign for the ones asked about.
+func _install_required_terrain(required: Array) -> Dictionary:
+	if _m5_enabled or not _material_frame.get("terrain_chunks",[]).is_read_only(): return _install_material_terrain()
+	var terrain: Dictionary = _install_material_terrain(false)
+	if not terrain.get("accepted",false): return terrain
+	var closing: bool = _closing_turn
+	_closing_turn = false # A signature needs the solver's own answer, closing or not.
+	var standing: bool = _terrain_read_back()
+	_closing_turn = closing
+	if not standing: return _material_hold("material_terrain_current_readback")
+	var receipts: Array = []
+	for wanted: Dictionary in required:
+		var installed: Dictionary = _material_terrain.get(int(wanted.id),{})
+		if not installed.is_empty(): receipts.append({"id":int(wanted.id),"revision":installed.revision,"digest":installed.digest})
+	return {"accepted":true,"chunks":receipts}
+
+
 func _install_material_terrain(receipts: bool = true) -> Dictionary:
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("before_terrain")
@@ -1740,7 +1758,7 @@ func _synchronize_reabsorption(value: Dictionary) -> Dictionary:
 			var retired: Dictionary = _retire_material_body(id)
 			if not retired.get("accepted",false):
 				return retired
-		var terrain: Dictionary = _install_material_terrain()
+		var terrain: Dictionary = _install_required_terrain(value.chunks)
 		if not terrain.get("accepted",false):
 			return terrain
 		if not _ack_material(value,"ReabsorptionComplete",{"chunks":_required_chunks(value.chunks,terrain.chunks)}):

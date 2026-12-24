@@ -1,5 +1,5 @@
 """watch.py OUT [key=value ...] : one Collapse Theatre run in a private profile, headless or lit, with receipts.
-  show=west|crown|control tier=show|stress turns=600 shots=60,200,400 lit=1 ledger=1 movie=1 speed=Half timeout=100   Needs COLLAPSE_PLAYER."""
+  show=west|crown|control tier=show|stress turns=600 shots=60,200,400 lit=1 ledger=1 movie=1 flat=1 speed=Half timeout=100   Needs COLLAPSE_PLAYER."""
 import json, os, shutil, subprocess, sys, statistics as st
 from pathlib import Path
 HERE = Path(__file__).resolve().parent

@@ -297,7 +297,7 @@ void Coordinator::initialize_attached_world(World& owner) {
     protected_motion_relocations_.reserve(kProtectedMotionClaimCapacity);
     proposed_indices_.reserve(shard_occupancy_.capacity());
     index_scratch_.reserve(shard_occupancy_.capacity());
-    body_rasters_.resize(bodies_.size());
+    body_rasters_.resize(bodies_.size());raster_verdicts_.resize(bodies_.size());raster_jobs_.reserve(bodies_.size());
     proposed_rasters_.assign(bodies_.size(),0);accepted_rasters_.assign(bodies_.size(),0);
     for (auto& raster:body_rasters_) raster.cells.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);
     for (auto& f:facts_) {f.cells.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);f.runs.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);}
@@ -2619,8 +2619,39 @@ Outcome Coordinator::raster_inverse(const Shard& shard,const BodyView& b,std::si
     }
     raster.shard=b.shard;raster.body_generation=b.body_generation;
     raster.geometry_revision=shard.geometry().revision;raster.material_revision=shard.material_revision();
-    raster.x=b.pose.x;raster.y=b.pose.y;raster.rotation=b.pose.rotation;raster.valid=true;raster.serial=++raster_serial_;
+    raster.x=b.pose.x;raster.y=b.pose.y;raster.rotation=b.pose.rotation;raster.valid=true;
     return Outcome::Accepted;
+}
+
+// Every body whose pose or cells changed draws its own list, touching nothing
+// another body reads, so the idle World's workers can draw them side by side.
+// Merging stays in slot order on the owner, so the mask is the same either way.
+void Coordinator::draw_rasters() {
+    raster_jobs_.clear();
+    std::size_t area=0;
+    for (std::size_t slot=0;slot<body_rasters_.size();++slot) {
+        raster_verdicts_[slot]=Outcome::Accepted;
+        const auto& b=bodies_[slot]; const auto* shard=registry_.find(b.shard); auto& raster=body_rasters_[slot];
+        if (!shard || !shard->owns_inventory() || !b.has_body || raster_current(raster,*shard,b)) continue;
+        if (pending_->present && pending_->reabsorption && pending_->reabsorption_mask_removed && pending_->shard==b.shard)
+            continue;
+        raster.valid=false;raster.serial=0;raster.cells.clear();
+        (void)facts(*shard,slot); // May allocate, so it is settled before any worker starts.
+        raster_jobs_.push_back(static_cast<std::uint32_t>(slot));area+=shard->area();
+    }
+    const auto draw=[](void* self,std::size_t job) noexcept {
+        auto& owner=*static_cast<Coordinator*>(self);const auto slot=owner.raster_jobs_[job];const auto& b=owner.bodies_[slot];
+        owner.raster_verdicts_[slot]=owner.raster_inverse(*owner.registry_.find(b.shard),b,slot,owner.body_rasters_[slot]);
+    };
+    constexpr std::size_t kWorthSharing=12288;
+    if (raster_jobs_.size()>1 && area>=kWorthSharing && world_->run_owner_tasks(raster_jobs_.size(),this,draw)) return;
+    for (std::size_t job=0;job<raster_jobs_.size();++job) draw(this,job);
+}
+
+bool Coordinator::raster_current(const BodyRaster& raster,const Shard& shard,const BodyView& b) noexcept {
+    return raster.valid && raster.shard==b.shard && raster.body_generation==b.body_generation &&
+        raster.geometry_revision==shard.geometry().revision && raster.material_revision==shard.material_revision() &&
+        raster.x==b.pose.x && raster.y==b.pose.y && raster.rotation==b.pose.rotation;
 }
 
 Outcome Coordinator::rebuild_mask(bool capture_contact) {
@@ -2637,15 +2668,15 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
         proposed_indices_.clear();
         std::fill(proposed_rasters_.begin(),proposed_rasters_.end(),0);
     } else std::fill(proposed_mask_.begin(),proposed_mask_.end(),0);
+    if (attached_) draw_rasters();
     for (std::size_t slot=0;slot<bodies_.size();++slot) {
         const auto& b=bodies_[slot]; const auto* shard=registry_.find(b.shard);
         if (!shard || !shard->owns_inventory() || !b.has_body) continue;
         if (pending_->present && pending_->reabsorption && pending_->reabsorption_mask_removed && pending_->shard==b.shard)
             continue;
         auto* raster=attached_ && slot<body_rasters_.size() ? &body_rasters_[slot] : nullptr;
-        if (raster && raster->valid && raster->shard==b.shard && raster->body_generation==b.body_generation &&
-            raster->geometry_revision==shard->geometry().revision && raster->material_revision==shard->material_revision() &&
-            raster->x==b.pose.x && raster->y==b.pose.y && raster->rotation==b.pose.rotation) {
+        // A list drawn just now has no serial until the owner takes it, in slot order.
+        if (raster && raster->serial && raster_current(*raster,*shard,b)) {
             const auto id=static_cast<std::uint16_t>(slot+1);
             for (const auto wi:raster->cells) {
                 if (!proposed_mask_[wi]) {
@@ -2658,13 +2689,13 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
             ++metrics_.raster_replays;
             continue;
         }
-        if (raster) {raster->valid=false;raster->cells.clear();}
         if (raster) {
-            const auto verdict=raster_inverse(*shard,b,slot,*raster);
+            const auto verdict=raster_verdicts_[slot];
             // Leaving the region is refused by the original loop, which also names
             // the first cell it met; that order is part of the receipt.
             if (verdict==Outcome::Capacity) return verdict;
             if (verdict==Outcome::Accepted) {
+                raster->serial=++raster_serial_;
                 // Slots ascend, so the first owner of a shared cell is the lowest.
                 const auto id=static_cast<std::uint16_t>(slot+1);
                 for (const auto wi:raster->cells) {
@@ -6517,7 +6548,8 @@ void Coordinator::advance_acid() {
     // the original global row-major order, including sources competing for one
     // target; separate per-body loops would change which Acid pays the debit.
     const auto wb=acid_scan_bounds();
-    for (auto y=wb.y;y<wb.y+wb.height;++y) for (auto x=wb.x;x<wb.x+wb.width;++x) {
+    for (auto y=wb.y;y<wb.y+wb.height;++y) for (auto x=journal.next_acid(wb.x,wb.x+wb.width,y);x<wb.x+wb.width;
+            x=journal.next_acid(x+1,wb.x+wb.width,y)) {
         const auto candidate=journal.take_acid(x,y,tick);
         if (!candidate) continue;
         const auto source=inspect_world(x,y);
@@ -7092,7 +7124,8 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
     const auto memory=registry_.memory_usage();
     metrics_.world_bytes=world_->resident_cell_bytes();
     metrics_.coordinator_bytes=sizeof(Coordinator)+sizeof(Pending)+materials_.capacity()+proposed_mask_.capacity()*sizeof(std::uint16_t)+
-        (proposed_indices_.capacity()+index_scratch_.capacity()+body_rasters_.size()*static_cast<std::size_t>(config_.limits.max_area)*2U+accepted_edit_occupancy_.capacity()+reserved_destination_indices_.capacity()+ingress_exclusion_indices_.capacity())*sizeof(std::uint32_t)+
+        raster_verdicts_.capacity()*sizeof(Outcome)+
+        (raster_jobs_.capacity()+proposed_indices_.capacity()+index_scratch_.capacity()+body_rasters_.size()*static_cast<std::size_t>(config_.limits.max_area)*2U+accepted_edit_occupancy_.capacity()+reserved_destination_indices_.capacity()+ingress_exclusion_indices_.capacity())*sizeof(std::uint32_t)+
         discovery_->storage_bytes()+
         component_.capacity()*sizeof(std::uint32_t)+exposures_.capacity()*sizeof(Exposure)+
         (ingress_fences_.capacity()+ingress_fences_backup_.capacity()+motion_contacts_.fences.capacity())*sizeof(PocketFence)+

@@ -511,7 +511,8 @@ func _poses() -> Array:
 	var poses: Array = []
 	for shard: Dictionary in _frame.get("shards",[]):
 		if shard.get("owns_inventory",false):
-			poses.append([shard,Transform2D(float(shard.rotation),Vector2(float(shard.position_x),float(shard.position_y))).affine_inverse()])
+			var pose := Transform2D(float(shard.rotation),Vector2(float(shard.position_x),float(shard.position_y)))
+			poses.append([shard,pose.affine_inverse(),(pose*Rect2(0,0,int(shard.width),int(shard.height))).grow(1.0)])
 	return poses
 
 
@@ -520,10 +521,12 @@ func _poses() -> Array:
 # copying any body.
 func _member_at(cell: Vector2i, poses: Array) -> Vector2i:
 	var found := Vector2i(-1,0)
+	var centre := Vector2(cell)+Vector2(0.5,0.5)
 	for entry: Array in poses:
+		if not (entry[2] as Rect2).has_point(centre): continue
 		var shard: Dictionary = entry[0]
 		if int(shard.id) < found.x: continue
-		var local := Vector2i((entry[1] * (Vector2(cell)+Vector2(0.5,0.5))).floor())
+		var local := Vector2i((entry[1] * centre).floor())
 		if local.x < 0 or local.y < 0 or local.x >= int(shard.width) or local.y >= int(shard.height): continue
 		var index: int = local.y*int(shard.width)+local.x
 		if int(shard.roles[index]) != 0:

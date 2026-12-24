@@ -1065,6 +1065,8 @@ private:
         std::vector<std::uint32_t> cells;
     };
     std::vector<BodyRaster> body_rasters_;
+    std::vector<Outcome> raster_verdicts_; // One a slot, from the last draw_rasters.
+    std::vector<std::uint32_t> raster_jobs_;
     std::uint64_t raster_serial_{};
     // Which rasterisation of each body slot the live composition holds (zero:
     // none). With the World revision and composition receipt it proves a plan
@@ -1087,6 +1089,8 @@ private:
     std::vector<BodyFacts> facts_;
     [[nodiscard]] const BodyFacts& facts(const Shard& shard,std::size_t slot);
     void flush_staged_immutable();
+    void draw_rasters();
+    [[nodiscard]] static bool raster_current(const BodyRaster& raster,const Shard& shard,const BodyView& b) noexcept;
     [[nodiscard]] Outcome raster_inverse(const Shard& shard,const BodyView& b,std::size_t slot,BodyRaster& raster);
     [[nodiscard]] bool accepted_plan_current() const noexcept;
     // Previous accepted sparse-mask vacancies, reused only inside the existing

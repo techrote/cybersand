@@ -213,6 +213,8 @@ public:
     }
     [[nodiscard]] std::size_t area() const noexcept { return cells_.size(); }
     [[nodiscard]] Counts counts() const noexcept { return counts_; }
+    // The next payload_digest() reads every cell. Different shards may do so at once.
+    [[nodiscard]] bool payload_digest_due() const noexcept { return payload_digest_dirty_; }
     [[nodiscard]] std::uint64_t captured_tick() const noexcept { return captured_tick_; }
     [[nodiscard]] std::uint64_t material_revision() const noexcept { return material_revision_; }
     [[nodiscard]] std::uint64_t topology_revision() const noexcept { return topology_revision_; }

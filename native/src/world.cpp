@@ -3142,6 +3142,12 @@ World::TransientCompositionReceipt World::compose_transient_obstacles(
     return receipt;
 }
 
+bool World::run_owner_tasks(std::size_t count, void* context, void (*task)(void*, std::size_t) noexcept) const {
+    if (tick_failed_ || tick_in_progress_ || parallel_ == nullptr || parallel_->pool == nullptr) return false;
+    parallel_->pool->dispatch(count, context, task);
+    return true;
+}
+
 // Same final mask, contact reset and wake set as clear + set of every cell.
 // Wakes are idempotent inside one owner call, so each touched activity block is
 // woken once: "own" blocks hold a masked cell, "near" blocks touch one.

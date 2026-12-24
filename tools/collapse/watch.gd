@@ -108,8 +108,11 @@ func watch() -> void:
 	note("census before",census())
 	if DisplayServer.get_name() != "headless": measure()
 	if job.has("vsync"): DisplayServer.window_set_vsync_mode(int(job.vsync))
+	if job.get("flat",false): DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	ui.theatre.handback = str(job.get("handback","all"))
 	ui.theatre.play()
+	if job.get("flat",false): Engine.physics_ticks_per_second = 1000 # As fast as it goes, still one turn a drawn frame: what a turn and its picture really cost.
+	if job.get("flat",false): Engine.max_physics_steps_per_frame = 1
 	var shots: Array = job.get("shots",[])
 	var taken := 0
 	while ui.theatre.ctl().active() and ui.theatre.ticks() < int(job.get("turns",600)):

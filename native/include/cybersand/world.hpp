@@ -512,6 +512,10 @@ public:
         std::uint64_t world_token{}, revision{}, completed_tick{};
         std::size_t gcr_cells{}, shard_cells{};
     };
+    // Lends the workers to the exclusive owner between ticks. The tasks may read
+    // this World and must write nothing in it. False, with nothing run, when there
+    // are no workers or a tick holds them.
+    [[nodiscard]] bool run_owner_tasks(std::size_t count, void* context, void (*task)(void*, std::size_t) noexcept) const;
     // The same mask, contact reset and wake set as clear followed by set, in one
     // pass, for a caller whose two lists are already sorted and disjoint.
     [[nodiscard]] bool compose_ordered(std::span<const TransientCompositionCell> immutable_gcr,

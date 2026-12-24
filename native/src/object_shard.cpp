@@ -13,12 +13,22 @@ constexpr std::uint64_t kHashOffset = 1469598103934665603ULL;
 constexpr std::uint64_t kHashPrime = 1099511628211ULL;
 constexpr std::uint64_t kNever = std::numeric_limits<std::uint64_t>::max();
 constexpr std::uint32_t kNoShape = std::numeric_limits<std::uint32_t>::max();
+// kHashPrime to the n.
+constexpr auto kHashPrimes = [] {
+    std::array<std::uint64_t, 9> powers{1};
+    for (std::size_t n = 1; n < powers.size(); ++n) powers[n] = powers[n - 1] * kHashPrime;
+    return powers;
+}();
+// Eight bytes, low first. A zero byte only multiplies, so the zero bytes above
+// the value's highest are taken in one step with the same result.
 void hash_value(std::uint64_t& hash, std::uint64_t value) noexcept {
-    for (unsigned byte = 0; byte < 8; ++byte) {
+    std::size_t left = 8;
+    for (; value > 255U; value >>= 8U, --left) {
         hash ^= value & 255U;
         hash *= kHashPrime;
-        value >>= 8U;
     }
+    hash ^= value;
+    hash *= kHashPrimes[left];
 }
 bool bit(std::span<const std::uint64_t> words, std::size_t index) noexcept {
     return index / 64U < words.size() && ((words[index / 64U] >> (index % 64U)) & 1U) != 0;

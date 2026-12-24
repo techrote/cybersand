@@ -895,6 +895,70 @@ Dictionary CyberObjectShardLab::snapshot(bool include_world, bool full_evidence)
     return snapshot_impl(include_world, full_evidence, false);
 }
 
+// Everything a snapshot reads cell by cell: each piece's payload digest, and the
+// per-cell lists of the pieces that changed. Godot storage is made and stored by
+// the owner; the World's idle workers only fill plain memory, a piece each.
+void CyberObjectShardLab::fill_carriers(std::span<const os::Shard> shards, bool lists) {
+    struct Job {
+        const os::Shard* shard; std::size_t slot; bool lists;
+        PackedByteArray materials, pixels, render;
+        PackedInt32Array states_a, states_b, temperature, roles, incarnations;
+        std::uint8_t *to_material, *to_pixel, *to_render;
+        std::int32_t *to_a, *to_b, *to_temperature, *to_role, *to_incarnation;
+    };
+    struct Work { std::vector<Job> jobs; decltype(coordinator_->world().config().water_experiment_policy) policy; };
+    Work work{{}, coordinator_->world().config().water_experiment_policy};
+    work.jobs.reserve(shards.size());
+    std::size_t cells = 0;
+    for (std::size_t slot = 0; slot < shards.size(); ++slot) {
+        const auto& shard = shards[slot];
+        if (shard.phase() == os::Phase::Empty || shard.phase() == os::Phase::Retired) continue;
+        const auto& cached = carrier_cache_[slot];
+        const bool stale = lists && (cached.handle != shard.handle() || cached.material_revision != shard.material_revision());
+        if (!stale && !shard.payload_digest_due()) continue;
+        Job job{}; job.shard = &shard; job.slot = slot; job.lists = stale;
+        if (stale) {
+            const auto area = static_cast<std::int64_t>(shard.area());
+            job.materials.resize(area); job.pixels.resize(area * 4); job.render.resize(area * 2);
+            for (auto* list : {&job.states_a, &job.states_b, &job.temperature, &job.roles, &job.incarnations}) list->resize(area);
+            job.to_material = job.materials.ptrw(); job.to_pixel = job.pixels.ptrw(); job.to_render = job.render.ptrw();
+            job.to_a = job.states_a.ptrw(); job.to_b = job.states_b.ptrw(); job.to_temperature = job.temperature.ptrw();
+            job.to_role = job.roles.ptrw(); job.to_incarnation = job.incarnations.ptrw();
+        }
+        cells += shard.area();
+        work.jobs.push_back(std::move(job));
+    }
+    if (work.jobs.empty()) return;
+    const auto fill = [](void* context, std::size_t index) noexcept {
+        const auto& all = *static_cast<const Work*>(context); const auto& job = all.jobs[index]; const auto& shard = *job.shard;
+        (void)shard.payload_digest();
+        if (!job.lists) return;
+        for (std::size_t at = 0; at < shard.area(); ++at) {
+            const auto cell = shard.payload(at);
+            job.to_material[at] = static_cast<std::uint8_t>(cell.material);
+            // The ordinary palette consumes material + projected visual
+            // condition. Reuse that read-only contract for owned cells;
+            // raw state_a is not a universal condition channel.
+            job.to_render[at * 2] = static_cast<std::uint8_t>(cell.material);
+            job.to_render[at * 2 + 1] = cybersand::project_visual_state(cell.material, cell.state_a, cell.state_b, all.policy);
+            job.to_a[at] = cell.state_a; job.to_b[at] = cell.state_b;
+            job.to_temperature[at] = cell.temperature; job.to_role[at] = static_cast<std::int32_t>(shard.role(at));
+            job.to_incarnation[at] = static_cast<std::int32_t>(shard.schedule(at).incarnation);
+            rgba(job.to_pixel + at * 4, cell.material, cell.state_b, true);
+        }
+    };
+    constexpr std::size_t kWorthSharing = 8192;
+    if (work.jobs.size() < 2 || cells < kWorthSharing || !coordinator_->world().run_owner_tasks(work.jobs.size(), &work, fill))
+        for (std::size_t index = 0; index < work.jobs.size(); ++index) fill(&work, index);
+    for (const auto& job : work.jobs) if (job.lists) {
+        Dictionary carriers;
+        carriers["materials"] = job.materials; carriers["rgba"] = job.pixels; carriers["render_cells"] = job.render;
+        carriers["states_a"] = job.states_a; carriers["states_b"] = job.states_b; carriers["temperature"] = job.temperature;
+        carriers["roles"] = job.roles; carriers["incarnations"] = job.incarnations;
+        carrier_cache_[job.slot] = {job.shard->handle(), job.shard->material_revision(), carriers};
+    }
+}
+
 Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evidence, bool shared_grid, bool frozen) {
     if (!owned()) return refusal("Fenced");
     try {
@@ -979,6 +1043,7 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
         output["reabsorption"]=reabsorption;
         Array shards;
         if (source.shards.size()>carrier_cache_.size()) return fail("CarrierSnapshotCapacity");
+        fill_carriers(source.shards, full_evidence);
         std::size_t slot=0;
         for (const auto& shard : source.shards) {
             auto& cached=carrier_cache_[slot++];
@@ -1059,37 +1124,6 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
             }
             row["rectangles"] = rectangles;
             if (full_evidence) {
-                if (cached.handle!=handle || cached.material_revision!=shard.material_revision()) {
-                PackedInt32Array states_a, states_b, temperature, roles, incarnations;
-                PackedByteArray cell_materials, cell_pixels, render_cells;
-                const auto area = static_cast<std::int64_t>(shard.area());
-                cell_materials.resize(area); cell_pixels.resize(area * 4); render_cells.resize(area * 2);
-                for (auto* list : {&states_a, &states_b, &temperature, &roles, &incarnations}) list->resize(area);
-                auto* const to_material = cell_materials.ptrw(); auto* const to_pixel = cell_pixels.ptrw(); auto* const to_render = render_cells.ptrw();
-                auto* const to_a = states_a.ptrw(); auto* const to_b = states_b.ptrw(); auto* const to_temperature = temperature.ptrw();
-                auto* const to_role = roles.ptrw(); auto* const to_incarnation = incarnations.ptrw();
-                for (std::size_t index = 0; index < shard.area(); ++index) {
-                    const auto cell = shard.payload(index);
-                    to_material[index] = static_cast<std::uint8_t>(cell.material);
-                    // The ordinary palette consumes material + projected visual
-                    // condition. Reuse that read-only contract for owned cells;
-                    // raw state_a is not a universal condition channel.
-                    to_render[index * 2] = static_cast<std::uint8_t>(cell.material);
-                    to_render[index * 2 + 1] = cybersand::project_visual_state(
-                        cell.material, cell.state_a, cell.state_b,
-                        coordinator_->world().config().water_experiment_policy);
-                    to_a[index] = cell.state_a; to_b[index] = cell.state_b;
-                    to_temperature[index] = cell.temperature; to_role[index] = static_cast<std::int32_t>(shard.role(index));
-                    to_incarnation[index] = static_cast<std::int32_t>(shard.schedule(index).incarnation);
-                    rgba(to_pixel + index * 4, cell.material, cell.state_b, true);
-                }
-                Dictionary carriers;
-                carriers["materials"] = cell_materials; carriers["rgba"] = cell_pixels;
-                carriers["render_cells"] = render_cells;
-                carriers["states_a"] = states_a; carriers["states_b"] = states_b; carriers["temperature"] = temperature;
-                carriers["roles"] = roles; carriers["incarnations"] = incarnations;
-                cached={handle,shard.material_revision(),carriers};
-                }
                 // Variant-held packed arrays can retain the same mutable wrapper
                 // across Dictionary publication. Copy each carrier at this public
                 // boundary: caller fill()/resize() must not poison the native cache

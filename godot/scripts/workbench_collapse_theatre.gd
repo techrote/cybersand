@@ -322,6 +322,7 @@ func _adopt(request: Dictionary) -> void:
 	_shot = {}
 	_happened = {"start":0}
 	_seen = -1
+	_seen_shards = null
 	_tries = 0
 	phase = Phase.OPENING
 	if _card != null: _card.hide()
@@ -370,24 +371,40 @@ func _turn_finished() -> void:
 	if phase not in [Phase.READY,Phase.RUNNING] or ctl() == null or not ctl().active() or ctl().material.pending(): return
 	var tick := ticks()
 	if tick == _seen: return
+	think() # Of the turn before, if no frame has been drawn since.
 	_seen = tick
 	if phase == Phase.READY and not wb.host.paused: phase = Phase.RUNNING
 	if tick%MIX_EVERY == 0: _read_mix()
 	if _wind_to >= 0 and tick >= _wind_to: _arrived()
-	_read_pieces(tick)
 	_read_joints(tick)
-	_let_go(model.advance())
 	_one_edit(tick)
 	ctl().segment_count = _substeps()
+	_seen_shards = _shards()
+	_seen_origins = ctl().material._authored.duplicate()
+
+
+# What the last completed turn did to every piece and joint, and what gives next.
+# It reads nothing but that turn's own frozen rows, so it is done while the World
+# is already stepping, and what it decides is cut at the next boundary. Once a
+# turn, in order, whether or not a frame was drawn in between.
+var _seen_shards: Variant = null
+var _seen_origins := {}
+
+
+func think() -> void:
+	if _seen_shards == null: return
+	_read_pieces(_seen)
+	_let_go(model.advance())
+	_seen_shards = null
 
 
 # A turn is one sixtieth of a second however it is divided. Divide it so that no
-# corner of the fastest piece crosses more than about a cell and a half a step,
-# with room for what one more turn of falling adds.
+# corner of the fastest piece crosses more than about two cells and a half a step,
+# with room for what one more turn of falling adds. The engine's own limit is four.
 func _substeps() -> int:
 	var fastest := 0.0
 	for piece: Dictionary in pieces.values(): if float(piece.get("mass",0.0)) > SCRAP: fastest = maxf(fastest,float(piece.get("reach",0.0)))
-	return 1 if fastest < 90.0 else 2 if fastest < 210.0 else 4
+	return 1 if fastest < 120.0 else 2 if fastest < 280.0 else 3 if fastest < 420.0 else 4
 
 
 func _shards() -> Array:
@@ -442,14 +459,14 @@ func _arrived() -> void:
 func _read_pieces(tick: int) -> void:
 	var live := {}
 	var awake := 0
-	for shard: Dictionary in _shards():
+	for shard: Dictionary in _seen_shards:
 		var id := int(shard.id)
 		live[id] = true
 		var speed := Vector2(shard.vx,shard.vy)
 		var pose := Transform2D(float(shard.rotation),Vector2(shard.position_x,shard.position_y))
 		var box := pose*Rect2(0,0,float(shard.width),float(shard.height))
 		if not pieces.has(id):
-			var origin: Variant = ctl().material._authored.get(id)
+			var origin: Variant = _seen_origins.get(id)
 			var parent: Dictionary = pieces.get(int(shard.get("parent_id",0)),{})
 			pieces[id] = {"module":_module_at(origin,shard) if origin != null else str(parent.get("module","")),"cracks":0,"speed":speed,"still":0,"asked":-LAY_AGAIN,"born":tick}
 		var piece: Dictionary = pieces[id]
@@ -675,9 +692,9 @@ func _let_go(gone: Array) -> void:
 		else: burst.append_array(pair[1])
 	for id: String in loose:
 		for tie: Dictionary in data.joints: if tie.get("kind","") == "tie" and id in [tie.a,tie.b]: own[id].append_array(tie.cells)
-	if not burst.is_empty(): waiting.append({"cells":burst,"loose":[],"since":ticks()})
+	if not burst.is_empty(): waiting.append({"cells":burst,"loose":[],"since":_seen})
 	loose.sort_custom(func(p: String, q: String) -> bool: return model.modules[p].box.position.y < model.modules[q].box.position.y)
-	for id: String in loose: waiting.append({"cells":own[id],"loose":[id],"since":ticks()})
+	for id: String in loose: waiting.append({"cells":own[id],"loose":[id],"since":_seen})
 	if not loose.is_empty(): _say(", ".join(loose.slice(0,3).map(func(id: String) -> String: return str(_module_row(id).name)))+(" and %d more" % (loose.size()-3) if loose.size() > 3 else "")+(" gives" if loose.size() == 1 else " give")+" way",1600)
 
 
@@ -759,11 +776,11 @@ func _module_row(id: String) -> Dictionary:
 
 
 func _note(kind: String, detail: Dictionary) -> void:
-	if kind == "eaten" and not _happened.has("eaten"): _happened["eaten"] = ticks()
+	if kind == "eaten" and not _happened.has("eaten"): _happened["eaten"] = _seen
 	for id: String in detail.get("freed",[]):
 		var event := "plaza" if id.begins_with("plaza") else "freed"
-		if not _happened.has(event): _happened[event] = ticks()
-	events.append(detail.merged({"kind":kind,"tick":ticks()}))
+		if not _happened.has(event): _happened[event] = _seen
+	events.append(detail.merged({"kind":kind,"tick":maxi(_seen,0)}))
 
 
 func _say(words: String, milliseconds: int = 3200) -> void:
@@ -824,6 +841,7 @@ func _direct() -> void:
 func _process(_delta: float) -> void:
 	if phase == Phase.OPENING: _opening()
 	if phase in [Phase.READY,Phase.RUNNING]:
+		think()
 		if directing: _direct()
 		if ctl() != null and not ctl().fault.is_empty(): _say("Structures held: "+ctl().fault+" · Restart to watch it again.",2000)
 	_refresh_bar()

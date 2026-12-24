@@ -54,7 +54,8 @@ void Coordinator::advance_lava() {
         candidates.min_y=std::max(candidates.min_y,wb.y);
         candidates.max_x=std::min(candidates.max_x,wb.x+wb.width-1);
         candidates.max_y=std::min(candidates.max_y,wb.y+wb.height-1);
-        for(auto y=candidates.min_y;y<=candidates.max_y;++y) for(auto x=candidates.min_x;x<=candidates.max_x;++x) {
+        for(auto y=candidates.min_y;y<=candidates.max_y;++y) for(auto x=journal.next_lava(candidates.min_x,candidates.max_x+1,y);
+                x<=candidates.max_x;x=journal.next_lava(x+1,candidates.max_x+1,y)) {
             const auto event=journal.take_lava(x,y,tick);if(!event)continue;
             const auto offset=chemistry::kNeighbours[event-1U];
             const auto tx=x+offset.x,ty=y+offset.y;
