@@ -3043,9 +3043,13 @@ void m4_displacement_radius_and_work_refuse_before_any_material_move() {
         if (!limited_work) {
             for (int y=0;y<96;++y) for (int x=0;x<128;++x)
                 authored=attached.edit(x,y,{Material::Water,amount,0,200}).outcome==Outcome::Accepted && authored;
-            // An Empty destination exists, but lies beyond the declared 64-cell
-            // attached search radius. The solver may not teleport to it.
+            // An Empty destination exists, but beyond the 64-cell seepage radius
+            // and inside a closed box. The solver may not teleport to it.
             authored=attached.edit(100,30,empty()).outcome==Outcome::Accepted && authored;
+            // The liquid is not connected to it either: a push through the
+            // liquid may reach any distance, but never through a wall.
+            for (int y=29;y<32;++y) for (int x=99;x<102;++x) if (x!=100 || y!=30)
+                authored=attached.edit(x,y,{Material::Wall}).outcome==Outcome::Accepted && authored;
         }
         for (int y=30;y<33;++y) for (int x=30;x<33;++x)
             authored=attached.edit(x,y,{Material::Wood,47,0,231}).outcome==Outcome::Accepted && authored;
@@ -3114,6 +3118,85 @@ void m4_displacement_radius_and_work_refuse_before_any_material_move() {
     CHECK(retained.x==original.x && retained.y==original.y && retained.pose_serial==original.pose_serial);
     CHECK(standalone.metrics().relocated_cells==0 && !standalone.world().has_failed());
     check_population_balance(standalone);
+}
+
+// A body resting on the floor of a deep tank shifts by a fraction of a cell. It
+// newly covers a column of liquid whose only room is the surface, further away
+// than the seepage radius. The liquid it pushes is connected to that surface,
+// so the surface rises and nothing else changes. Two liquids keep their order.
+void deep_liquid_rises_when_a_sunk_body_shifts() {
+    struct Case {Material lower,upper;int split;bool closed;};
+    for (const auto& c:{Case{Material::Water,Material::Water,0,false},Case{Material::Oil,Material::Oil,0,false},
+            Case{Material::Acid,Material::Acid,0,false},Case{Material::Water,Material::Oil,60,false},
+            Case{Material::Water,Material::Water,0,true}}) {
+        WorldConfig wc;wc.backend=SimulationBackend::SerialInPlace;wc.worker_threads=1;
+        World owner(wc);
+        const RectI64 domain{0,0,128,160};
+        owner.reserve_region({-32,-32,192,224});owner.reserve_temperature_region({-32,-32,192,224});
+        owner.set_simulation_region(domain);owner.configure_transient_obstacles(domain,true);
+        (void)owner.tick();
+        auto config=small_config();config.world_bounds={0,0,128,160};
+        Coordinator attached(owner,config);
+        const auto amount=static_cast<std::uint16_t>(owner.config().water_experiment_policy.maximum());
+        const auto fill=[&](int x,int y,Material m) {
+            return attached.edit(x,y,{m,static_cast<std::uint16_t>(m==Material::Water ? amount : m==Material::Wall ? 0 : 255),0,200}).outcome==Outcome::Accepted;
+        };
+        bool authored=true;
+        for (int y=0;y<160;++y) for (const int x:{0,127}) authored=fill(x,y,Material::Wall) && authored;
+        for (int x=1;x<127;++x) authored=fill(x,159,Material::Wall) && authored;
+        if (c.closed) for (int x=1;x<127;++x) authored=fill(x,39,Material::Wall) && authored;
+        for (int y=40;y<159;++y) for (int x=1;x<127;++x) if (x<50 || x>=62 || y<150)
+            authored=fill(x,y,y<c.split ? c.upper : c.lower) && authored;
+        for (int y=150;y<158;++y) for (int x=50;x<62;++x) authored=fill(x,y,Material::Wall) && authored;
+        CHECK(authored);
+        // The tank is Wall too, so only the loose block may be discovered.
+        const auto prepared=discover(attached);CHECK(prepared.outcome==Outcome::Accepted);
+        if (prepared.outcome!=Outcome::Accepted) continue;
+        CHECK(activate(attached,prepared.shard));
+        const auto before=owner.quantity_ledger();
+        const auto surface=[&](Material m) {
+            int cells=0;for (int y=0;y<40;++y) for (int x=1;x<127;++x) cells+=owner.stored_material(x,y)==m;return cells;
+        };
+        // The boundary may bulge. A heavier cell on top of a lighter one means
+        // that a parcel jumped through the layer above it.
+        const auto inverted=[&]() {
+            int cells=0;for (int y=0;y<158;++y) for (int x=1;x<127;++x)
+                cells+=owner.stored_material(x,y)==c.lower && owner.stored_material(x,y+1)==c.upper;
+            return cells;
+        };
+        auto poses=next_poses(attached);poses[0].x+=.25;poses[0].y+=.25;
+        const auto result=attached.accept_motion(poses);
+        if (c.closed) {
+            // No way out at all: refused before anything moves, and cheaply.
+            CHECK(result.outcome==Outcome::DestinationUnavailable);
+            const auto refused=attached.motion_diagnostic();
+            CHECK(refused.recoverable && refused.precommit_refusal && !refused.material_committed);
+            CHECK(std::string_view(refused.predicate)=="no_destination_within_radius");
+            CHECK(refused.relocation_probes<80'000);
+            CHECK(owner.quantity_ledger().material_cells==before.material_cells);
+            check_population_balance(attached);
+            continue;
+        }
+        CHECK(result.outcome==Outcome::Accepted);
+        if (result.outcome!=Outcome::Accepted) {
+            std::fprintf(stderr,"Deep liquid %d refused: %s at %lld,%lld\n",static_cast<int>(c.lower),
+                attached.motion_diagnostic().predicate,static_cast<long long>(attached.motion_diagnostic().source_x),
+                static_cast<long long>(attached.motion_diagnostic().source_y));
+            continue;
+        }
+        const auto after=owner.quantity_ledger();
+        CHECK(after.material_cells==before.material_cells && after.water_visible==before.water_visible &&
+            after.water_overfill==before.water_overfill);
+        const auto& metrics=attached.metrics();
+        CHECK(metrics.relief_searches>0 && metrics.relief_relocations>0 && metrics.relocation_probes<80'000);
+        CHECK(surface(c.split ? c.upper : c.lower)>0);
+        if (c.split) {
+            // Water pushed from below stays below: oil rises, one layer each.
+            CHECK(surface(c.lower)==0 && inverted()==0);
+            CHECK(metrics.relief_relocations>=2);
+        }
+        check_population_balance(attached);
+    }
 }
 
 // These are native transactions supplied with explicit pose samples, not Rapier
@@ -3531,17 +3614,16 @@ void m4_vacancy_pool_keeps_the_exact_radius_boundary() {
         const auto previous=attached.m4_owner_readback().bodies[0].pose;
         auto motion=next_poses(attached);motion[0].y+=1;
         const auto result=attached.accept_motion(motion);
-        CHECK(result.outcome==(height==64 ? Outcome::Accepted : Outcome::DestinationUnavailable));
-        if (height==64) {
-            CHECK(attached.metrics().relocated_vacated_cells==3);
-            for (int x=30;x<33;++x) CHECK(owner.stored_material(x,10)==Material::Water);
-        } else {
-            CHECK(attached.motion_diagnostic().recoverable && attached.motion_diagnostic().occupancy_unchanged);
-            CHECK(attached.world_material_revision()==revision && attached.metrics().relocated_cells==0);
-            const auto retained=attached.m4_owner_readback().bodies[0].pose;
-            CHECK(retained.y==previous.y && retained.pose_serial==previous.pose_serial);
-            for (int x=30;x<33;++x) CHECK(owner.stored_material(x,10)==Material::Empty);
-        }
+        // The pool itself never reaches past 64 cells. One cell further, the
+        // water in front of the body still flows round it into its wake,
+        // because the two are connected; only the way it got there differs.
+        CHECK(result.outcome==Outcome::Accepted);
+        CHECK(attached.world_material_revision()!=revision && attached.metrics().relocated_cells==3);
+        CHECK(attached.metrics().relocated_vacated_cells==(height==64 ? 3U : 0U));
+        CHECK(attached.metrics().relief_relocations==(height==64 ? 0U : 3U));
+        for (int x=30;x<33;++x) CHECK(owner.stored_material(x,10)==Material::Water);
+        const auto moved=attached.m4_owner_readback().bodies[0].pose;
+        CHECK(moved.y==previous.y+1 && moved.pose_serial==motion[0].pose_serial);
         const auto ledger=owner.quantity_ledger();
         CHECK(ledger.material_cells==baseline.material_cells && ledger.water_visible==baseline.water_visible);
         check_population_balance(attached);
@@ -4764,6 +4846,7 @@ int main() {
     m4_reabsorption_scratch_cannot_change_later_material_displacement();
     m4_attached_displacement_crosses_original_mixed_pool_with_exact_inventory();
     m4_displacement_radius_and_work_refuse_before_any_material_move();
+    deep_liquid_rises_when_a_sunk_body_shifts();
     m4_dense_refusal_boundary_is_repeatable_and_conservative();
     m4_dense_displacement_reuses_vacated_cells_within_the_same_budget();
     m4_constraint_keeps_actual_excursion_contacts_and_closes_capacity_failure();

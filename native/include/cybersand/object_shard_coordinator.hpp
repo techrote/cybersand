@@ -422,6 +422,7 @@ struct Metrics {
     std::uint64_t chemistry_cells{}, products_created{}, output_blocked{}, sand_ingested{};
     std::uint64_t exposure_overflows{}, stale_messages{}, mask_cells{}, sweep_samples{},ingress_blocked{};
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
+    std::uint64_t relief_searches{}, relief_cells{}, relief_relocations{};
     std::uint64_t relocation_probes{}, relocation_probe_limit_hits{}, protected_contact_reorders{}, contact_arrests{},
         contact_touch_admissions{}, contact_embed_admissions{}, contact_persistent_arrests{},
         contact_cascade_arrests{}, chain_split_roundings{}, support_reactions_delivered{}, support_reactions_reverted{},
@@ -1045,6 +1046,23 @@ private:
         std::uint32_t protected_contact{UINT32_MAX};
     };
     std::vector<Relocation> relocations_;
+    // Relief search for displaced cells with no room beside them. They follow
+    // the connected movable material they push, up first, to its free surface.
+    // One search serves the whole plan and charges the shared probe budget.
+    static constexpr int kNearRelocationRadius = 8;
+    static constexpr std::size_t kReliefSources = 65'535;
+    static constexpr std::uint32_t kSeepageCells = 64;
+    static constexpr int kReliefChain = 8;
+    struct ReliefSource {
+        std::uint32_t at{},parent{},next{UINT32_MAX},tail{},cursor{},waiting{},exits{},cells{};
+    };
+    std::vector<std::uint8_t> relief_step_;   // 0 unseen, else 1 + direction walked, 5 for a source
+    std::vector<std::uint16_t> relief_root_;  // the source whose search reached this cell
+    std::vector<std::uint32_t> relief_seen_,relief_level_,relief_later_,relief_exits_;
+    std::vector<ReliefSource> relief_sources_;
+    std::uint32_t relief_group(std::uint32_t source) noexcept;
+    Outcome relieve_displacement(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate);
+    void clear_relief() noexcept;
     std::vector<std::uint8_t> reserved_destinations_;
     std::vector<std::uint8_t> ingress_exclusion_;
     // Derived marks retire after every attempted plan, including a refused
