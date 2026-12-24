@@ -5,7 +5,7 @@ name: Full coast voyage (after merge)
 # waiting for it: the committed runtime is used, so it needs no build.
 on:
   push:
-    branches: [main]
+    branches: [scratch/full-voyage]
   workflow_dispatch:
 
 permissions:
