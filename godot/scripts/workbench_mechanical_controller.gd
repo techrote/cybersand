@@ -23,6 +23,9 @@ var segment_count: int = 4
 # The solver takes a turn's segments one after another and the World hears of them
 # once, after the last: it moves once a turn itself. Off, it is told of each.
 var one_update: bool = not OS.get_cmdline_user_args().has("--structures-each-segment")
+# How often a turn the World is told: the owner's own step count goes up by this.
+func updates_a_turn() -> int:
+	return 1 if one_update and segment_count <= SHARED_MOST else segment_count
 var _shared_turn: bool = false # How the turn now under way was admitted.
 var body_capacity: int = 48 # Loose pieces at once, from the next time Structures starts.
 var completed_intervals: int = 0
@@ -477,7 +480,7 @@ func _run_turn(single: bool) -> void:
 	var lifetime: WeakRef = weakref(self)
 	var commands: Array[Dictionary] = []
 	var overlap: bool = uses_worker() and not single and (_actors == null or host._workbench_actor_frame.has("completed_parts"))
-	var shared: bool = one_update and commands.is_empty() and segment_count <= SHARED_MOST
+	var shared: bool = updates_a_turn() == 1 and segment_count > 1 and commands.is_empty()
 	material._owner.solver_steps = segment_count if shared else 1
 	_shared_turn = shared
 	var interval: Dictionary = material.advance(1 if shared else segment_count,commands,overlap)

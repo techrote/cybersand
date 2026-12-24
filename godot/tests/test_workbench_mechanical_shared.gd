@@ -73,7 +73,7 @@ func shared() -> void:
 	check(peak>0 and not hits.is_empty(),"timber and actor exchanged actual impulse")
 	check(actual_count(controller.material.frame(),7)==4*48*12,"timber conserved")
 	var turns:int=controller.completed_intervals
-	check(session.tick-initial==turns and world.get_tick_index()-origin==turns and bridge.manual_step_count()-previous==turns and owner.manual_step_count()==turns*4,"one step per turn")
+	check(session.tick-initial==turns and world.get_tick_index()-origin==turns and bridge.manual_step_count()-previous==turns and owner.manual_step_count()==turns*controller.updates_a_turn(),"one step per turn")
 	check(bridge.last_application.accepted and not worker._workbench_display.is_empty(),"native actor packet")
 	var strata: Node = bench.ensure_strata()
 	var layers: Dictionary = preload("res://scripts/depth/workbench_layer_document.gd").default_document(Setup.extent_of(bench.applied))

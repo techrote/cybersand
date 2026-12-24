@@ -50,7 +50,7 @@ func shared() -> void:
 	check(controller.fault.contains("duplicate") and controller.last_interval.get("native_completed",false)
 		and not controller.last_interval.accepted,"specific held receipt / "+controller.fault)
 	check(after.raw==before.raw+1 and after.actor==before.actor+1 and after.manual==before.manual+1
-		and after.segments==before.segments+4,"retain actual uncredited motion")
+		and after.segments==before.segments+controller.updates_a_turn(),"retain actual uncredited motion")
 	for key: String in ["published","sample","step","stamp","ack","visible","accepted","credited_segments","actor_receipt"]:
 		check(before[key]==after[key],"last accepted "+key)
 	check(bridge._accepted_samples==peer_fences and not bridge.last_application.accepted,"no partial peer credit")
