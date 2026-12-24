@@ -48,6 +48,9 @@ var _autoplay := false
 var _speed := "Full speed"
 var _prior_hz := -1
 var _view: Array = []
+var _shot: Dictionary = {}
+var _quiet := 0
+var _happened := {}      # event -> the turn it first happened; the camera cuts on these
 var _written: Array = []
 var _card: PanelContainer
 var _bar: HBoxContainer
@@ -176,6 +179,8 @@ func _adopt(request: Dictionary) -> void:
 	directing = true
 	_written = []
 	_view = []
+	_shot = {}
+	_happened = {"start":0}
 	_seen = -1
 	_tries = 0
 	phase = Phase.OPENING
@@ -261,10 +266,33 @@ func _read_pieces(tick: int) -> void:
 		var hit: Array = model.modules.values().filter(func(m: Dictionary) -> bool: return m.held and reach.intersects(m.box))
 		for module: Dictionary in hit: model.strike(module.id,piece.mass*piece.blow/hit.size())
 	for id: int in pieces.keys(): if not live.has(id): pieces.erase(id)
+	_read_piles()
 	peak.loose = maxi(peak.loose,live.size())
 	peak.awake = maxi(peak.awake,awake)
 	history.append(live.size())
 	history.append(awake)
+	_quiet = _quiet+1 if awake <= 2 and _happened.has("freed") else 0
+	if _quiet == 60 and not _happened.has("quiet"): _happened["quiet"] = tick
+
+
+# What lies on what, from the top down. A pile's whole weight ends on whatever
+# is still standing under it, and only a piece with nothing loose under it can
+# be laid.
+func _read_piles() -> void:
+	for module: Dictionary in model.modules.values(): module.rest = 0.0
+	var down: Array = pieces.values()
+	down.sort_custom(func(p: Dictionary, q: Dictionary) -> bool: return p.box.get_center().y < q.box.get_center().y)
+	for piece: Dictionary in down: piece.pile = piece.mass
+	for i: int in down.size():
+		var piece: Dictionary = down[i]
+		var reach: Rect2 = piece.box.grow(2.0)
+		var under: Array = []
+		for j: int in range(i+1,down.size()): if reach.intersects(down[j].box): under.append(down[j])
+		piece.on_loose = not under.is_empty()
+		var standing: Array = model.modules.values().filter(func(m: Dictionary) -> bool: return m.held and m.box.get_center().y > piece.box.get_center().y and reach.intersects(m.box))
+		var share: float = piece.pile/maxi(1,under.size()+standing.size())
+		for other: Dictionary in under: other.pile += share
+		for module: Dictionary in standing: module.rest += share
 
 
 func _module_at(origin: Vector2i, shard: Dictionary) -> String:
@@ -348,7 +376,7 @@ func _one_edit(tick: int) -> void:
 	var rest := 0
 	for id: int in pieces:
 		var piece: Dictionary = pieces[id]
-		if int(piece.still) < REST_TURNS or tick-int(piece.asked) < LAY_AGAIN: continue
+		if int(piece.still) < REST_TURNS or piece.get("on_loose",true) or tick-int(piece.asked) < LAY_AGAIN: continue
 		if rest == 0 or piece.box.end.y > pieces[rest].box.end.y: rest = id # The lowest first: the pile is built from below.
 	if rest > 0:
 		pieces[rest].asked = tick
@@ -370,13 +398,24 @@ func _let_go(gone: Array) -> void:
 		var after: Dictionary = model.release(row)
 		loose.append_array(after.loose)
 		_note("joint",{"joint":row.joint,"why":row.why,"stress":snappedf(row.stress,0.01),"freed":after.loose})
-		for foot: String in after.feet: # These columns hang from the floor above now.
+		# Columns that stood on a floor that has gone burst as well. One a floor
+		# only loses its foot: it hangs there and decides which way that floor tips.
+		var hangs := {}
+		for foot: String in after.feet:
+			var above: String = model.joints[foot].a
 			var r: Array = _joint_row(foot).cells[0]
-			cells_.append([r[0],int(r[1])+int(r[3])-3,r[2],3])
+			if not hangs.has(above) and (order_of(above)+order_of(foot))%3 == 0:
+				hangs[above] = true
+				cells_.append([r[0],int(r[1])+int(r[3])-3,r[2],3])
+			else: cells_.append(r)
 		for id: String in after.loose:
 			for tie: Dictionary in data.joints: if tie.get("kind","") == "tie" and id in [tie.a,tie.b]: cells_.append_array(tie.cells)
+	if not loose.is_empty(): _note("loose",{"freed":loose})
 	waiting.append({"cells":cells_,"loose":loose,"joints":gone.map(func(row: Dictionary) -> String: return row.joint)})
 	if not loose.is_empty(): _say(", ".join(loose.map(func(id: String) -> String: return str(_module_row(id).name)))+(" breaks" if loose.size() == 1 else " break")+" away",1600)
+
+
+static func order_of(id: String) -> int: return absi(hash(id))%7
 
 
 # A column that fails bursts from end to end. When the last columns under a
@@ -411,6 +450,10 @@ func _module_row(id: String) -> Dictionary:
 
 
 func _note(kind: String, detail: Dictionary) -> void:
+	if kind == "eaten" and not _happened.has("eaten"): _happened["eaten"] = ticks()
+	for id: String in detail.get("freed",[]):
+		var event := "plaza" if id.begins_with("plaza") else "freed"
+		if not _happened.has(event): _happened[event] = ticks()
 	events.append(detail.merged({"kind":kind,"tick":ticks()}))
 
 
@@ -443,26 +486,29 @@ func _direct() -> void:
 		directing = false
 		_refresh_bar()
 		return
-	var extent := Vector2(data.extent[0],data.extent[1])
-	var whole := Rect2(Vector2.ZERO,extent)
-	var target := whole
-	var moving: Array = pieces.values().filter(func(p: Dictionary) -> bool: return p.has("box") and p.speed.length() > 6.0)
-	if not moving.is_empty():
-		target = moving[0].box
-		for piece: Dictionary in moving: target = target.merge(piece.box)
-		target = target.grow(70.0)
-	elif not waiting.is_empty() or model.worst().get("stress",0.0) > 1.0:
-		var row := _joint_row(str(model.worst().get("id","")))
-		if not row.is_empty(): target = Rect2(row.cells[0][0],row.cells[0][1],row.cells[0][2],row.cells[0][3]).grow(150.0)
-	# Whole pixels per cell only: a close frame if it fits, or the whole tower.
-	var close := Vector2(extent.x*0.5,extent.y*0.5)
-	var size_ := close if target.size.x < close.x and target.size.y < close.y else extent
-	if _view.is_empty(): _view = [target.get_center(),size_,0]
-	if size_ != _view[1]:
-		_view[2] = int(_view[2])+1
-		if int(_view[2]) > 45: _view = [target.get_center(),size_,0] # Hold a frame before changing it.
-	else: _view[2] = 0
-	_view[0] = Vector2(_view[0]).lerp(target.get_center(),0.045)
+	var shot: Dictionary = {}
+	var tick := ticks()
+	for row: Dictionary in data.get("shots",[]): # The last one whose event has happened and whose wait is over.
+		if _happened.has(row.on) and tick >= int(_happened[row.on])+int(row.wait) and (shot.is_empty() or int(_happened[row.on])+int(row.wait) >= int(_happened[shot.on])+int(shot.wait)): shot = row
+	if shot.is_empty(): shot = {"on":"start","wait":0,"at":[data.extent[0]*0.5,data.extent[1]*0.5],"scale":1}
+	var target := Vector2(shot.at[0],shot.at[1])
+	var close := float(shot.scale)
+	# A close frame follows whatever is moving most near it.
+	if close > 1.0:
+		var sum := Vector2.ZERO
+		var weight := 0.0
+		for piece: Dictionary in pieces.values():
+			if not piece.has("box") or piece.box.get_center().distance_to(target) > 260.0: continue
+			var pull: float = piece.mass*minf(piece.speed.length(),90.0)
+			sum += piece.box.get_center()*pull
+			weight += pull
+		if weight > 40000.0: target = target.lerp(sum/weight,0.65)
+	var size_: Vector2 = (wb.host.world_view.size/close).ceil() if close > 1.0 else Vector2(data.extent[0],data.extent[1])
+	if _shot != shot:
+		_shot = shot
+		_view = [target,size_]
+		if shot.has("say"): _say(str(shot.say),4200)
+	_view = [Vector2(_view[0]).lerp(target,0.05),size_]
 	wb._set_view(Vector2(_view[0])-Vector2(_view[1])*0.5,Vector2i(_view[1]))
 	_written = [wb.host.camera_origin,wb.host.current_view_size]
 

@@ -15,6 +15,10 @@ STRUCT = {1, 7, 31, 40, 43, 57, 58, 62, 63, 64, 66, 70, 71, 72}      # what a lo
 SLAB, COL, WALL, CLAD, JOINT = PALE, BOARD, LIME, 'painted-steel@paint-midnight', 'painted-steel@paint-signal'
 WARM, COOL, DARK = 'dark-glass@glass-lit', 'dark-glass@glass-lit-cool', PANE
 SAFETY = 1.32
+# Where the director looks. A shot begins when its event has happened and `wait` turns have passed; the newest one holds.
+SHOTS = [dict(on='start', wait=0, at=[512, 352], scale=1, say='22 floors and rooms, 64 columns and ties. Nothing here is on a timer.'), dict(on='start', wait=55, at=[440, 500], scale=3, say='Acid eats through a plug, one cell at a time.'),
+         dict(on='eaten', wait=0, at=[452, 520], scale=3, say='The columns under the acid room are being eaten.'), dict(on='freed', wait=0, at=[430, 440], scale=2), dict(on='freed', wait=48, at=[512, 352], scale=1),
+         dict(on='plaza', wait=20, at=[330, 540], scale=2, say='The plaza gives way into the metro.'), dict(on='plaza', wait=170, at=[512, 352], scale=1), dict(on='quiet', wait=0, at=[400, 560], scale=2), dict(on='quiet', wait=260, at=[512, 352], scale=1)]
 class Tower:
     def __init__(s): s.p = Plane(W, H); s.modules, s.joints, s.zones, s.g = [], [], {}, rng(24)
     # ---- parts
@@ -52,7 +56,7 @@ class Tower:
         a, b = x+C, x+w-C; cells = ((a, x+mid), (x+mid+5, b)) if mid else ((a, b),)
         for i, (q, t) in enumerate(cells): s.room(q, y+T, t-q, room, kinds[i % len(kinds)], seed*31+i)
         for i in range(2 if w > 90 else 1): n = 2 if w > 90 else 1; s.lamp(a+(b-a)*(2*i+1)//(2*n), bot+T, COOL if r.random() < .6 else WARM, 12)
-        c = x+w//2+(9 if mid and abs(mid-w//2) < 8 else 0); m['cracks'] = [[[c, y, 2, T], [c, bot, 2, T]], [[x+w-C, y+T+room//2, C, 2], [x+C+10, y, 2, T]]]
+        c = x+w//2+(9 if mid and abs(mid-w//2) < 8 else 0); m['cracks'] = [[[c, y, 2, h]], [[x+w//4, y, 2, h], [x+w*3//4+4, y, 2, h]]]     # a floor breaks in two, then each half again
         for i, q in enumerate(legs):
             c = [x+q, y+h, C, leg]; p.rect(*c, COL).rect(c[0], c[1], C, 2, JOINT).rect(c[0], c[1]+leg-2, C, 2, JOINT); s.joints.append(dict(id=f'{key}.{i}', a=key, b=under, kind='stand', cells=[c]))
         return m
@@ -77,7 +81,7 @@ def draw():
     for i, (a, w) in enumerate(((mx0+4, 130), (mx0+138, 130))):
         k = f'plaza{i}'; p.rect(a-4, GROUND, w+8, 8, 0); m = s.module(k, 'Plaza deck', a, GROUND, w, 14); p.rect(a, GROUND, w, 5, SLAB).rect(a, GROUND+5, w, 3, CONC)
         for q in range(a+16, a+w-12, 32): p.rect(q, GROUND+8, 4, 6, MATTE)
-        m['cracks'] = [[[a+w//2, GROUND, 2, 14]], [[a+w//4, GROUND, 2, 14]]]; s.joint(k+'.l', k, 'ground', [[a-4, GROUND+2, 4, 4]]); s.joint(k+'.r', k, 'ground', [[a+w, GROUND+2, 4, 4]])
+        m['cracks'] = [[[a+w//2, GROUND, 2, 14]], [[a+w//4, GROUND, 2, 14], [a+w*3//4, GROUND, 2, 14]]]; s.joint(k+'.l', k, 'ground', [[a-4, GROUND+2, 4, 4]]); s.joint(k+'.r', k, 'ground', [[a+w, GROUND+2, 4, 4]])
     # ---- the shaft: two bays wide, five modules high, one open storey under every room box
     L, R, BW, P = 396, 518, 119, 76; ROOM, LEG = 32, 32
     KIND = [['store', 'plant'], ['office', 'store'], ['office', 'home'], ['home', 'bath'], ['home', 'office']]
@@ -96,20 +100,20 @@ def draw():
     m = s.module('crown', 'Crown tank', cx, ct-CL-40, cw, 40); base = ct-CL
     p.rect(cx, base-40, 5, 40, EDGE).rect(cx+cw-5, base-40, 5, 40, EDGE).rect(cx, base-5, cw, 5, EDGE).rect(cx, base-42, cw, 2, OXIDE).rect(cx+5, base-37, cw-10, 32, 'water')
     p.rect(502, base-88, 3, 46, OXIDE).rect(498, base-62, 11, 2, OXIDE).rect(500, base-76, 7, 2, OXIDE); m['box'] = [cx, base-88, cw, 88]
-    m['cracks'] = [[[cx+cw//2, base-5, 2, 5], [cx+cw//2, base-42, 2, 2]], [[cx, base-22, 5, 2]]]
+    m['cracks'] = [[[cx+cw//2, base-88, 2, 88]], [[cx+cw//4, base-42, 2, 42], [cx+cw*3//4, base-42, 2, 42]]]
     for i, (q, u) in enumerate(((cx+4, 'U1L'), (cx+cw-14, 'U1R'))): p.rect(q, base, 10, CL, JOINT); s.joints.append(dict(id=f'crown.{i}', a='crown', b=u, kind='stand', cells=[[q, base, 10, CL]]))
     # ---- the pod: a machine room hung off the west face, held only by its ties
     px, pw, py = 322, 70, GROUND-P*3-20
     m = s.module('pod', 'Hung plant room', px, py, pw, 64); p.rect(px, py, pw, 5, SLAB).rect(px, py+59, pw, 5, SLAB).rect(px, py+5, 5, 54, CLAD).rect(px+pw-5, py+5, 5, 54, COL).rect(px, py+12, 5, 18, WARM); s.lamp(px+22, py+5, WARM)
     # fuel beside a furnace, one wall between them. The furnace is lined with Wall, which nothing in here melts or eats
     p.rect(px+5, py+33, 30, 26, MATTE).rect(px+7, py+35, 26, 22, 'oil').rect(px+35, py+37, 26, 22, 'wall').rect(px+38, py+44, 20, 12, 'lava').rect(px+35, py+33, 3, 26, 'wall')
-    m['cracks'] = [[[px+33, py, 5, 5], [px+33, py+33, 5, 31]], [[px, py+44, 7, 2]]]; s.joint('pod-L2', 'pod', 'L2', [[px+pw, GROUND-P*3+39, 4, 5]], 'tie'); s.joint('pod-L3', 'pod', 'L3', [[px+pw-5, GROUND-P*4+38, 9, 6]], 'tie'); p.rect(px+pw-5, GROUND-P*4+44, 5, py-(GROUND-P*4+44), COL)
+    m['cracks'] = [[[px+33, py, 5, 64]], [[px+16, py, 2, 64], [px+pw-14, py, 2, 64]]]; s.joint('pod-L2', 'pod', 'L2', [[px+pw, GROUND-P*3+39, 4, 5]], 'tie'); s.joint('pod-L3', 'pod', 'L3', [[px+pw-5, GROUND-P*4+38, 9, 6]], 'tie'); p.rect(px+pw-5, GROUND-P*4+44, 5, py-(GROUND-P*4+44), COL)
     # ---- the annex: a lower block across a service gap, joined by a bridge, with the fuel tank on its roof
     A, AW, AP = 716, 112, 72
     for k in range(3): s.bay(f'A{k}', f'Annex floor {2*k+1}', A, GROUND-AP*(k+1), AW, 30, 30, KIND[(k+1) % 5], 'r', 50, 60+k, f'A{k-1}' if k else 'ground', (0, 50, AW-8))
     by = GROUND-P*3+10; m = s.module('bridge', 'Skybridge', R+BW+4, by, A-R-BW-8, 34); bw = A-R-BW-8; bx = R+BW+4
     p.rect(bx, by, bw, 4, CLAD).rect(bx, by+29, bw, 5, SLAB); [p.rect(q, by+4, 3, 25, EDGE) for q in range(bx, bx+bw-2, 15)]; [p.rect(q+3, by+8, 12, 14, COOL if (q//15) % 3 else WARM) for q in range(bx, bx+bw-14, 15)]
-    m['cracks'] = [[[bx+bw//2, by, 2, 4], [bx+bw//2, by+29, 2, 5], [bx+bw//2, by+8, 2, 14]]]; s.joint('bridge-R2', 'bridge', 'R2', [[bx-4, by+29, 4, 5]], 'tie'); s.joint('bridge-A2', 'bridge', 'A2', [[bx+bw, by+29, 4, 5]], 'tie')
+    m['cracks'] = [[[bx+bw//2, by, 2, 34]], [[bx+bw//4, by, 2, 34], [bx+bw*3//4, by, 2, 34]]]; s.joint('bridge-R2', 'bridge', 'R2', [[bx-4, by+29, 4, 5]], 'tie'); s.joint('bridge-A2', 'bridge', 'A2', [[bx+bw, by+29, 4, 5]], 'tie')
     lab(s, L, GROUND-P*2+44)
     return s
 def finish(s):
@@ -148,7 +152,7 @@ def finish(s):
     return bad
 if __name__ == '__main__':
     s = draw(); bad = finish(s); raw = s.p.a.astype('<u2').tobytes(); OUT.mkdir(parents=True, exist_ok=True); (OUT/'theatre.play').write_bytes(zlib.compress(raw, 9))
-    d = dict(format='cybersand-collapse-theatre', version=1, id='theatre', title='Collapse Theatre', extent=[W, H], ground=GROUND, modules=s.modules, joints=s.joints, play=dict(file='theatre', bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()))
+    d = dict(format='cybersand-collapse-theatre', version=1, id='theatre', title='Collapse Theatre', extent=[W, H], ground=GROUND, shots=SHOTS, modules=s.modules, joints=s.joints, play=dict(file='theatre', bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()))
     (OUT/'theatre.json').write_text(json.dumps(d, separators=(',', ':'))+'\n', 'utf8', newline='\n')
     print(len(s.modules), 'modules', sum(m['mass'] for m in s.modules), 'cells in them;', len(s.joints), 'joints;', (OUT/'theatre.play').stat().st_size, 'bytes'); print('\n'.join('  ! '+b for b in bad) or '  every module is one piece and small enough')
     if len(sys.argv) > 1:

@@ -29,7 +29,7 @@ static func build(data: Dictionary) -> RefCounted:
 	var model: RefCounted = load("res://scripts/workbench_structure_model.gd").new()
 	for row: Dictionary in data.modules:
 		model.modules[str(row.id)] = {"id":str(row.id),"box":Rect2(row.box[0],row.box[1],row.box[2],row.box[3]),"mass":float(row.mass),
-			"held":true,"load":0.0,"hit":0.0,"side":0.0}
+			"held":true,"load":0.0,"hit":0.0,"side":0.0,"rest":0.0}
 	for row: Dictionary in data.joints:
 		model.joints[str(row.id)] = {"id":str(row.id),"a":str(row.a),"b":str(row.b),"stand":str(row.get("kind","stand")) == "stand",
 			"rating":float(row.rating),"whole":1.0,"left":1.0,"stress":0.0,"intact":true}
@@ -94,7 +94,7 @@ func _carry() -> void:
 	for id: String in order:
 		var module: Dictionary = modules[id]
 		if not module.held: continue
-		module.load = module.mass+module.hit+module.side+float(passed.get(id,0.0))
+		module.load = module.mass+module.rest+module.hit+module.side+float(passed.get(id,0.0))
 		module.hit *= IMPACT_FADE
 		var stands := supports(id,true)
 		var ties := supports(id,false)
