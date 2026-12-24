@@ -136,6 +136,8 @@ public:
     [[nodiscard]] Dictionary object_shard_set_contact_arrest(bool enabled, double restitution);
     [[nodiscard]] bool object_shard_set_geometry_pace(int ticks);
     [[nodiscard]] bool object_shard_keep_sides(bool enabled);
+    [[nodiscard]] bool object_shard_set_rubble_keep(int crushed, int shed, int cut);
+    [[nodiscard]] bool object_shard_set_shed_limit(int cells);
     [[nodiscard]] bool object_shard_set_crumble_limit(int cells);
     // OBJECTSHARD-RECIPROCAL-SUPPORT-001: 0 off, 1 shadow, 2 deliver (default 0).
     [[nodiscard]] Dictionary object_shard_set_support_reaction(int mode);

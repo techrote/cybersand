@@ -690,6 +690,17 @@ func set_crumble_limit(cells: int) -> bool:
 	return _world.has_method("object_shard_set_crumble_limit") and _world.object_shard_set_crumble_limit(cells)
 
 
+# Cells of rubble left of every hundred that break, by what broke them. The rest
+# is destroyed, and booked as such.
+func set_rubble_keep(crushed: int, shed: int, cut: int) -> bool:
+	return _world.has_method("object_shard_set_rubble_keep") and _world.object_shard_set_rubble_keep(crushed,shed,cut)
+
+
+# Parts of at most this many cells turn to rubble as they come off. See set_shed_limit.
+func set_shed_limit(cells: int) -> bool:
+	return _world.has_method("object_shard_set_shed_limit") and _world.object_shard_set_shed_limit(cells)
+
+
 func _erase_fixed(cells: Array, operation: String = "erase") -> Dictionary:
 	return _world.object_shard_workbench_action({"operation":operation}.merged(_edit_identity()).merged({"domain":"terrain","terrain_cells":cells,
 		"position":cells[0],"target":{},"observation":{"world_revision":int(_world.revision)}}))

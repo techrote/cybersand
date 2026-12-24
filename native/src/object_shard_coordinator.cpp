@@ -133,7 +133,7 @@ contact::Pose contact_pose(const PoseSample& p) noexcept {return {p.x,p.y,p.rota
 }
 
 struct Coordinator::Pending {
-    struct Captured { std::int64_t x{}, y{}; std::uint32_t local{}; Payload payload{}; std::uint64_t witness{}; };
+    struct Captured { std::int64_t x{}, y{}; std::uint32_t local{}; Payload payload{}; std::uint64_t witness{}; bool lost{}; };
     bool present{};
     bool reabsorption{}, world_committed{}, reabsorption_mask_removed{};
     Handle shard{};
@@ -434,7 +434,7 @@ Metrics Coordinator::lifetime_metrics() const noexcept {
     CS_ADD_METRIC(relocated_cells);CS_ADD_METRIC(relocated_water_cells);CS_ADD_METRIC(relocated_sand_cells);
     CS_ADD_METRIC(relocated_vacated_cells);
     CS_ADD_METRIC(displacement_blocks);CS_ADD_METRIC(displacement_block_followers);CS_ADD_METRIC(displacement_block_persistent);CS_ADD_METRIC(displacement_block_fallbacks);CS_ADD_METRIC(displacement_block_latched);
-    CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);CS_ADD_METRIC(relief_searches);CS_ADD_METRIC(relief_cells);CS_ADD_METRIC(relief_relocations);CS_ADD_METRIC(sided_relocations);CS_ADD_METRIC(crowded_relocations);CS_ADD_METRIC(laid_bodies);CS_ADD_METRIC(laid_cells);CS_ADD_METRIC(laid_displaced);CS_ADD_METRIC(crumbled_bodies);CS_ADD_METRIC(crumbled_cells);CS_ADD_METRIC(geometry_deferrals);CS_ADD_METRIC(raster_replays);CS_ADD_METRIC(plan_reuses);
+    CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);CS_ADD_METRIC(relief_searches);CS_ADD_METRIC(relief_cells);CS_ADD_METRIC(relief_relocations);CS_ADD_METRIC(sided_relocations);CS_ADD_METRIC(shed_islands);CS_ADD_METRIC(shed_cells);CS_ADD_METRIC(rubble_lost);CS_ADD_METRIC(crowded_relocations);CS_ADD_METRIC(laid_bodies);CS_ADD_METRIC(laid_cells);CS_ADD_METRIC(laid_displaced);CS_ADD_METRIC(crumbled_bodies);CS_ADD_METRIC(crumbled_cells);CS_ADD_METRIC(geometry_deferrals);CS_ADD_METRIC(raster_replays);CS_ADD_METRIC(plan_reuses);
     CS_ADD_METRIC(discovery_ns);CS_ADD_METRIC(terrain_ns);CS_ADD_METRIC(exchange_ns);CS_ADD_METRIC(relocation_ns);
 #undef CS_ADD_METRIC
 #define CS_MAX_METRIC(field) total.field=std::max(total.field,historical_metrics_.field)
@@ -958,7 +958,11 @@ BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::
         const auto& r=targets[selected[at]];
         auto value=action==ShardAction::Erase ? Payload{Material::Empty,0,0,config_.limits.ambient_temperature} : r.expected;
         if (action==ShardAction::Ignite) value.state_b=240;
-        if (action==ShardAction::Crumble) value={material_mechanical::crumb(r.expected.material),0,material_mechanical::crumb_state(r.expected.material),r.expected.temperature};
+        if (action==ShardAction::Crumble) {
+            const auto at=static_cast<std::uint64_t>(r.y-config_.world_bounds.y)*config_.world_bounds.width+static_cast<std::uint64_t>(r.x-config_.world_bounds.x);
+            if (survives(RubbleCause::Cut,at)) value={material_mechanical::crumb(r.expected.material),0,material_mechanical::crumb_state(r.expected.material),r.expected.temperature};
+            else {value={Material::Empty,0,0,config_.limits.ambient_temperature};++metrics_.rubble_lost;}
+        }
         const auto material=static_cast<std::uint8_t>(r.expected.material);
         const auto accounted_before=accounting_.authored_destroyed[material];
         Outcome committed=Outcome::Quarantined;
@@ -1007,6 +1011,76 @@ bool Coordinator::pending_conflict(Bounds bounds) const noexcept {
         if (explosion.x+explosion.radius>=bounds.x && explosion.x-explosion.radius<bounds.x+bounds.width &&
             explosion.y+explosion.radius>=bounds.y && explosion.y-explosion.radius<bounds.y+bounds.height) return true;
     return false;
+}
+
+// The same cell of the same piece always meets the same fate, on any machine.
+bool Coordinator::survives(RubbleCause cause,std::uint64_t cell) const noexcept {
+    const auto keep=rubble_keep_[static_cast<std::size_t>(cause)];
+    if (keep>=100U) return true;
+    auto mixed=cell+0x9e3779b97f4a7c15ULL*(static_cast<std::uint64_t>(cause)+1U);
+    mixed=(mixed^(mixed>>30U))*0xbf58476d1ce4e5b9ULL;mixed=(mixed^(mixed>>27U))*0x94d049bb133111ebULL;
+    return (mixed^(mixed>>31U))%100U<keep;
+}
+
+// An island too small to be worth a body never becomes one. Its cells turn to
+// rubble in place, cell for cell, and are let go into the World like any other
+// product of the piece, wherever each of them then is.
+Outcome Coordinator::shed_island(Handle handle) {
+    auto* shard=registry_.find(handle);auto* physical=body(handle);
+    if (!shard || !physical || !physical->has_body || physical->geometry_pending || paused()) return Outcome::Busy;
+    FragmentCapture island;
+    const auto tick=world_->completed_tick_index();
+    if (const auto captured=registry_.capture_fragment(handle,tick,island);captured!=Outcome::Accepted) return captured;
+    const auto rubble=[](const Payload& before) {
+        return Payload{material_mechanical::crumb(before.material),0,material_mechanical::crumb_state(before.material),before.temperature};
+    };
+    const auto own=[&](const FragmentAtom& atom) {
+        return static_cast<std::size_t>(island.bounds.y-shard->bounds().y+atom.local_index/island.bounds.width)*shard->bounds().width+
+            static_cast<std::size_t>(island.bounds.x-shard->bounds().x+atom.local_index%island.bounds.width);
+    };
+    std::uint32_t solid=0;
+    for (const auto& atom:island.atoms) {
+        if (atom.role==Role::Cargo) return Outcome::Unsupported; // Lodged material keeps its pocket.
+        if (atom.role!=Role::Structural) continue;
+        if (++solid>shed_cells_ || material_mechanical::crumb(atom.payload.material)==Material::Empty ||
+            shard->validate_cell_write(own(atom),rubble(atom.payload),Role::Product,tick)!=Outcome::Accepted) return Outcome::Unsupported;
+    }
+    if (!solid) return Outcome::Unsupported;
+    const auto mass=shard->geometry().mass;
+    for (const auto& atom:island.atoms) if (atom.role==Role::Structural) {
+        const bool kept=survives(RubbleCause::Shed,own(atom)+handle.id*0x100000000ULL);
+        const auto after=kept ? rubble(atom.payload) : Payload{Material::Empty,0,0,atom.payload.temperature};
+        if (!kept) ++metrics_.rubble_lost;
+        if (shard->set_cell(own(atom),after,kept ? Role::Product : Role::Empty,tick)!=Outcome::Accepted) {quarantined_=true;(void)registry_.quarantine(handle);return Outcome::Quarantined;}
+        record_transition(atom.payload,after,false);
+    }
+    if (registry_.rebuild_geometry(handle,tick)!=Outcome::Accepted) {quarantined_=true;(void)registry_.quarantine(handle);return Outcome::Quarantined;}
+    preserve_material_point_velocity(handle,mass);
+    physical->geometry_pending=true;physical->geometry_pending_tick=tick;physical->geometry_pending_ns=now_ns();
+    ++metrics_.shed_islands;metrics_.shed_cells+=solid;
+    return Outcome::Accepted;
+}
+
+Outcome Coordinator::shed_component(std::uint32_t root) {
+    const auto& candidate=discovery_->candidate(root);
+    if (!candidate.valid || candidate.reason!=AdmissionReason::Ready || !discovery_->members(root,component_)) return Outcome::Stale;
+    if (component_.size()>shed_cells_) return Outcome::Unsupported;
+    const auto b=config_.world_bounds;
+    for (const auto at:component_) {
+        const auto x=b.x+at%b.width,y=b.y+at/b.width;const auto p=inspect_world(x,y);
+        if (!material_mechanical::structural_capture_eligible(p) || capture_blocked(x,y) ||
+            material_mechanical::crumb(p.material)==Material::Empty) return Outcome::Unsupported;
+    }
+    for (const auto at:component_) {
+        const auto x=b.x+at%b.width,y=b.y+at/b.width;const auto p=inspect_world(x,y);
+        const bool kept=survives(RubbleCause::Shed,at);if (!kept) ++metrics_.rubble_lost;
+        if (write_authored_world_cell(x,y,kept ? Payload{material_mechanical::crumb(p.material),0,material_mechanical::crumb_state(p.material),p.temperature} :
+                Payload{Material::Empty,0,0,p.temperature}).outcome!=Outcome::Accepted) {
+            quarantined_=true;return Outcome::Quarantined;
+        }
+    }
+    ++metrics_.shed_islands;metrics_.shed_cells+=component_.size();
+    return Outcome::Accepted;
 }
 
 Outcome Coordinator::capture_component(std::uint32_t root) {
@@ -1817,6 +1891,14 @@ Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request,bool l
         return false;
     };
     for (std::uint32_t at=0;at<shard->area();++at) if (shard->occupied(at)) {
+        if (crumble && !survives(RubbleCause::Crushed,at+shard->handle().id*0x100000000ULL)) {
+            // Ground too fine to matter: it needs no place in the World.
+            const auto value=shard->payload(at);
+            const auto admitted=shard->validate_cell_write(at,{Material::Empty,0,0,value.temperature},Role::Empty,tick);
+            if (admitted!=Outcome::Accepted) return admitted;
+            pending_->cells.push_back({0,0,at,value,0,true});
+            continue;
+        }
         auto [x,y]=place(static_cast<std::int64_t>(at%shard->bounds().width),static_cast<std::int64_t>(at/shard->bounds().width));
         if (crumble && !free_for(x,y) && !beside(x,y)) return Outcome::DestinationUnavailable;
         if (!resident(x,y)) return Outcome::NotResident;
@@ -1911,8 +1993,8 @@ bool Coordinator::validate_reabsorption() const noexcept {
         physical->pose.pose_serial!=pending_->parent_pose_serial) return false;
     for (const auto& move:pending_->displaced)
         if (inspect_world(move.from_x,move.from_y)!=move.payload || inspect_world(move.to_x,move.to_y).material!=Material::Empty) return false;
-    for (const auto& cell:pending_->cells)
-        if ((!pending_->laying && inspect_world(cell.x,cell.y).material!=Material::Empty) ||
+    for (const auto& cell:pending_->cells) if (cell.lost ? shard->payload(cell.local)!=cell.payload :
+            (!pending_->laying && inspect_world(cell.x,cell.y).material!=Material::Empty) ||
             world_witness(cell.x,cell.y)!=cell.witness || shard->payload(cell.local)!=cell.payload)
             return false;
     return true;
@@ -1941,6 +2023,13 @@ Outcome Coordinator::commit_reabsorption() {
         }
     metrics_.laid_displaced+=pending_->displaced.size();
     for (const auto& cell:pending_->cells) {
+        if (cell.lost) {
+            if (shard->set_cell(cell.local,{Material::Empty,0,0,cell.payload.temperature},Role::Empty,tick)!=Outcome::Accepted) {
+                (void)registry_.quarantine(pending_->shard);quarantined_=true;return Outcome::Quarantined;
+            }
+            ++accounting_.destroyed[static_cast<std::uint8_t>(cell.payload.material)];++metrics_.rubble_lost;
+            continue;
+        }
         bool credited=false,debited=false;
         try {
             // A crumb keeps its cell and its heat; what the solid was is gone.
@@ -1980,6 +2069,7 @@ Outcome Coordinator::commit_reabsorption() {
     rebuild_terrain();pending_->terrain.clear();
     const auto bounds=config_.world_bounds;const auto columns=(bounds.width+63U)/64U;
     for (const auto& cell:pending_->cells) {
+        if (cell.lost) continue;
         const auto tile=static_cast<std::uint32_t>((cell.y-bounds.y)/64)*columns+
             static_cast<std::uint32_t>((cell.x-bounds.x)/64);
         if (std::find_if(pending_->terrain.begin(),pending_->terrain.end(),[&](const auto& value){return value.id==tile;})==pending_->terrain.end())
@@ -2105,6 +2195,11 @@ Result Coordinator::prepare_next() {
     if (attached_) for (const auto& shard:registry_.shards()) {
         // Losses still waiting for their new shape are waiting for its islands too.
         if (shard.phase()!=Phase::Active || !shard.geometry().split_pending || shard.geometry_dirty()) continue;
+        if (shed_cells_!=0) {
+            const auto shed=shed_island(shard.handle());
+            if (shed==Outcome::Accepted) return finish({shed,shard.handle(),0,shard.phase(),"small island turned to rubble; no body needed"});
+            if (shed==Outcome::Quarantined) return finish({shed,shard.handle(),0,shard.phase(),"rubble commit failed; inventory retained"});
+        }
         if (std::none_of(bodies_.begin(),bodies_.end(),[](const auto& value) {return value.shard.id==0;})) {
             // No body slot for the island: do not work out again which it is.
             ++metrics_.fragment_refusals;
@@ -2166,6 +2261,8 @@ Result Coordinator::prepare_next() {
         return finish({Outcome::Busy,{},0,Phase::Empty,"complete candidates await bounded live-admission retry"});
     }
     discovery_->retry(root);
+    if (shed_cells_!=0 && shed_component(root)==Outcome::Accepted)
+        return finish({Outcome::Accepted,{},0,Phase::Empty,"small detached part turned to rubble where it was"});
     const auto result=capture_component(root);
     if (result==Outcome::Accepted) {
         refresh_admission(work);
@@ -6953,8 +7050,9 @@ void Coordinator::automatic_ingress(bool transfer) {
 void Coordinator::advance_products_and_exchange() {
     ScopedTime timing{metrics_.exchange_ns};
     const auto tick=world_->completed_tick_index();
-    const auto quota=config_.transfer_budget==0 ? 0U : std::max(1U,config_.transfer_budget/config_.limits.max_shards);
-    std::uint32_t remaining=config_.transfer_budget;
+    // Rubble of a shed island leaves at once: it has nothing left to ride on.
+    const auto quota=shed_cells_!=0 ? shed_cells_ : config_.transfer_budget==0 ? 0U : std::max(1U,config_.transfer_budget/config_.limits.max_shards);
+    std::uint32_t remaining=shed_cells_!=0 ? std::max(config_.transfer_budget,4U*shed_cells_) : config_.transfer_budget;
     for (auto& b:bodies_) {
         auto* shard=registry_.find(b.shard);
         if (!shard || !shard->chemistry_allowed()) continue;

@@ -344,6 +344,8 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_support_reaction_status", "full"),
         &CyberNativeCellWorld::object_shard_support_reaction_status, DEFVAL(false));
     ClassDB::bind_method(D_METHOD("object_shard_set_geometry_pace", "ticks"), &CyberNativeCellWorld::object_shard_set_geometry_pace);
+    ClassDB::bind_method(D_METHOD("object_shard_set_shed_limit", "cells"), &CyberNativeCellWorld::object_shard_set_shed_limit);
+    ClassDB::bind_method(D_METHOD("object_shard_set_rubble_keep", "crushed", "shed", "cut"), &CyberNativeCellWorld::object_shard_set_rubble_keep);
     ClassDB::bind_method(D_METHOD("object_shard_keep_sides", "enabled"), &CyberNativeCellWorld::object_shard_keep_sides);
     ClassDB::bind_method(D_METHOD("object_shard_set_crumble_limit", "cells"), &CyberNativeCellWorld::object_shard_set_crumble_limit);
     ClassDB::bind_method(D_METHOD("object_shard_set_contact_arrest", "enabled", "restitution"),
@@ -1438,6 +1440,21 @@ Dictionary CyberNativeCellWorld::object_shard_support_reaction_status(bool full)
 bool CyberNativeCellWorld::object_shard_set_geometry_pace(int ticks) {
     if (!shard_owner() || ticks<0) return false;
     shard_lab_->coordinator_->set_geometry_pace(static_cast<std::uint32_t>(ticks));
+    return true;
+}
+bool CyberNativeCellWorld::object_shard_set_shed_limit(int cells) {
+    if (mechanical_mutation_fenced() || !shard_owner() || cells<0) return false;
+    shard_lab_->coordinator_->set_shed_limit(static_cast<std::uint32_t>(cells));
+    return true;
+}
+bool CyberNativeCellWorld::object_shard_set_rubble_keep(int crushed, int shed, int cut) {
+    if (mechanical_mutation_fenced() || !shard_owner()) return false;
+    for (const int percent:{crushed,shed,cut}) if (percent<0 || percent>100) return false;
+    using Cause=cybersand::object_shard::Coordinator::RubbleCause;
+    auto& owner=*shard_lab_->coordinator_;
+    owner.set_rubble_keep(Cause::Crushed,static_cast<std::uint32_t>(crushed));
+    owner.set_rubble_keep(Cause::Shed,static_cast<std::uint32_t>(shed));
+    owner.set_rubble_keep(Cause::Cut,static_cast<std::uint32_t>(cut));
     return true;
 }
 bool CyberNativeCellWorld::object_shard_keep_sides(bool enabled) {

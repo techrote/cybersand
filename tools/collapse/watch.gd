@@ -100,6 +100,8 @@ func watch() -> void:
 	var asked := Time.get_ticks_msec()
 	ui.theatre.bodies = int(job.get("bodies",0))
 	ui.theatre.water = str(job.get("water",""))
+	ui.theatre.shed = int(job.get("shed",ui.theatre.shed))
+	if job.has("rubble"): ui.theatre.rubble = Vector3i(int(job.rubble),int(job.rubble),int(job.rubble))
 	if not ui.theatre.start(str(job.get("show","west")),str(job.get("tier","show")),false,int(job.get("fall",0))):
 		note("refused",ui.message)
 		return

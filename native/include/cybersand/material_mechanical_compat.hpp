@@ -66,7 +66,8 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
 }
 // What a detached body may give back to the World: flame, smoke and the ash of its own wood.
 [[nodiscard]] constexpr bool shard_product(Material m) noexcept {
-    return m == Material::Fire || m == Material::Smoke || m == Material::Ash;
+    return m == Material::Fire || m == Material::Smoke || m == Material::Ash ||
+        m == Material::Stone || m == Material::Rust || m == Material::Cullet; // Rubble of a shed island.
 }
 // What a scrap too small to matter as a body crumbles into, one cell for one:
 // masonry to stone rubble, steel to rust, glass to cullet, timber to ash. These

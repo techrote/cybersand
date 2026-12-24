@@ -47,6 +47,8 @@ var events: Array = []
 var pieces := {}           # body id -> what the show knows about it
 var waiting: Array = []    # {"cells","loose","since"}: given way, still standing until a body is free for the piece
 var handback := "all"     # For matched measurements only: "lay" never makes rubble of a piece, "none" never returns one.
+var shed := 160            # Parts of this many cells or fewer are rubble from the start, never bodies.
+var rubble := Vector3i(40,30,40) # Cells of rubble left of a hundred crushed, chipped off, cut. The rest is destroyed.
 var _cut_free := {}
 var _bears := {}           # module -> the load its own walls were built to pass on
 var _bear := 0.3           # The share of that they still bear once the floor is loose,
@@ -374,6 +376,8 @@ func _opening() -> void:
 	slots = int(ctl().material._owner._body_capacity) # What the World really has.
 	ctl().material.set_geometry_pace(8)
 	ctl().material.set_crumble_limit(4096)
+	ctl().material.set_shed_limit(shed)
+	ctl().material.set_rubble_keep(rubble.x,rubble.y,rubble.z)
 	ctl().overlap_alone = true # The World steps while the frame before it is drawn.
 	if not ctl().turn_finished.is_connected(_turn_finished): ctl().turn_finished.connect(_turn_finished)
 	wb.workspace_layout.set_collapsed(true)

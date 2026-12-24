@@ -430,6 +430,7 @@ struct Metrics {
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
     std::uint64_t relief_searches{}, relief_cells{}, relief_relocations{};
     std::uint64_t sided_relocations{}, crowded_relocations{};
+    std::uint64_t shed_islands{}, shed_cells{}, rubble_lost{};
     std::uint64_t laid_bodies{}, laid_cells{}, laid_displaced{}, crumbled_bodies{}, crumbled_cells{}, geometry_deferrals{};
     std::uint64_t relocation_probes{}, relocation_probe_limit_hits{}, protected_contact_reorders{}, contact_arrests{},
         contact_touch_admissions{}, contact_embed_admissions{}, contact_persistent_arrests{},
@@ -691,6 +692,17 @@ public:
     // A show that crushes whole floors raises it; every cell is still one grain.
     void set_crumble_limit(std::uint32_t cells) noexcept {crumble_cells_=std::max(cells,kCrumbleCells);}
     [[nodiscard]] std::uint32_t crumble_limit() const noexcept {return crumble_cells_;}
+    // How much of a broken solid is left as rubble, in cells out of a hundred, by
+    // what broke it. The rest is gone for good and booked as destroyed. A hundred,
+    // the default, leaves a grain for every cell.
+    enum class RubbleCause : std::uint8_t { Crushed, Shed, Cut };
+    void set_rubble_keep(RubbleCause cause,std::uint32_t percent) noexcept {rubble_keep_[static_cast<std::size_t>(cause)]=std::min(percent,100U);}
+    [[nodiscard]] std::uint32_t rubble_keep(RubbleCause cause) const noexcept {return rubble_keep_[static_cast<std::size_t>(cause)];}
+    // A part of at most this many cells that comes off turns to native rubble there
+    // and then, and never takes a body. Zero, the default, makes a body of each.
+    static constexpr std::uint32_t kMaximumShed = 512;
+    void set_shed_limit(std::uint32_t cells) noexcept {shed_cells_=attached_ ? std::min(cells,kMaximumShed) : 0U;}
+    [[nodiscard]] std::uint32_t shed_limit() const noexcept {return shed_cells_;}
     // Solid World cells that touch no other solid and are no part of any piece, in
     // groups of at most `limit`: a drop of glass that set in mid-air, a crumb of
     // lagging. Each is fixed ground to the solver, so one can hold up a floor. Read
@@ -1129,6 +1141,11 @@ private:
     std::vector<ReliefSource> relief_sources_;
     std::vector<std::uint32_t> crowded_; // Displaced cells with no room on their own side, this plan.
     bool keep_sides_{};
+    std::uint32_t shed_cells_{};
+    std::array<std::uint32_t,3> rubble_keep_{100,100,100};
+    [[nodiscard]] bool survives(RubbleCause cause,std::uint64_t cell) const noexcept;
+    Outcome shed_island(Handle handle);
+    Outcome shed_component(std::uint32_t root);
     std::uint32_t relief_group(std::uint32_t source) noexcept;
     Outcome relieve_displacement(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate,bool one_side);
     void clear_relief() noexcept;
