@@ -958,7 +958,7 @@ BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::
         const auto& r=targets[selected[at]];
         auto value=action==ShardAction::Erase ? Payload{Material::Empty,0,0,config_.limits.ambient_temperature} : r.expected;
         if (action==ShardAction::Ignite) value.state_b=240;
-        if (action==ShardAction::Crumble) value={material_mechanical::crumb(r.expected.material),0,0,r.expected.temperature};
+        if (action==ShardAction::Crumble) value={material_mechanical::crumb(r.expected.material),0,material_mechanical::crumb_state(r.expected.material),r.expected.temperature};
         const auto material=static_cast<std::uint8_t>(r.expected.material);
         const auto accounted_before=accounting_.authored_destroyed[material];
         Outcome committed=Outcome::Quarantined;
@@ -1944,7 +1944,7 @@ Outcome Coordinator::commit_reabsorption() {
         bool credited=false,debited=false;
         try {
             // A crumb keeps its cell and its heat; what the solid was is gone.
-            credited=pending_->crumbling ? world_->write_cell(cell.x,cell.y,material_mechanical::crumb(cell.payload.material),0,0,nullptr,false) :
+            credited=pending_->crumbling ? world_->write_cell(cell.x,cell.y,material_mechanical::crumb(cell.payload.material),0,material_mechanical::crumb_state(cell.payload.material),nullptr,false) :
                 world_->write_cell(cell.x,cell.y,cell.payload.material,cell.payload.state_a,cell.payload.state_b,nullptr,false);
             if (!credited) throw std::logic_error("reserved reabsorption destination changed");
             world_->set_temperature(cell.x,cell.y,cell.payload.temperature);
@@ -7040,6 +7040,37 @@ Result Coordinator::reset(std::uint32_t scenario,std::uint64_t seed) {
     retired_transaction_=next_transaction_-1;
     initialize_world();
     return finish({});
+}
+
+std::vector<std::pair<std::int64_t,std::int64_t>> Coordinator::loose_specks(std::uint32_t limit) const {
+    std::vector<std::pair<std::int64_t,std::int64_t>> found,group;
+    if (!attached_ || limit==0) return found;
+    const auto b=config_.world_bounds;
+    const auto hard=[&](std::int64_t x,std::int64_t y) {return resident(x,y) && MaterialRules::is_hard_surface(world_->stored_material(x,y));};
+    std::array<std::uint64_t,64> rows;
+    for (const auto& tile:terrain_) {
+        if (tile.rectangles.empty()) continue;
+        world_->hard_rows(tile.x,tile.y,rows);
+        for (int y=0;y<64;++y) for (auto bits=rows[static_cast<std::size_t>(y)];bits;bits&=bits-1) {
+            const auto x0=tile.x+std::countr_zero(bits),y0=tile.y+y;
+            // Only a cell with nothing solid before it in reading order can start a
+            // group, and only one that may crumble but is no piece's material.
+            if (!resident(x0,y0) || hard(x0-1,y0) || hard(x0,y0-1) || hard(x0-1,y0-1) || hard(x0+1,y0-1)) continue;
+            group.assign(1,{x0,y0});bool speck=x0>b.x && y0>b.y && x0+1<b.x+b.width && y0+1<b.y+b.height;
+            for (std::size_t next=0;next<group.size() && speck;++next) {
+                const auto [x,y1]=group[next];const auto material=world_->stored_material(x,y1);
+                speck=!material_mechanical::structural_supported(material) && material_mechanical::crumb(material)!=Material::Empty;
+                for (std::int64_t dy=-1;dy<=1 && speck;++dy) for (std::int64_t dx=-1;dx<=1 && speck;++dx) {
+                    const std::pair<std::int64_t,std::int64_t> at{x+dx,y1+dy};
+                    if (!hard(at.first,at.second) || std::find(group.begin(),group.end(),at)!=group.end()) continue;
+                    if (group.size()==limit) speck=false; else group.push_back(at);
+                }
+            }
+            if (speck) for (const auto& at:group) if (std::find(found.begin(),found.end(),at)==found.end()) found.push_back(at);
+        }
+    }
+    std::sort(found.begin(),found.end(),[](const auto& p,const auto& q) {return std::pair{p.second,p.first}<std::pair{q.second,q.first};});
+    return found;
 }
 
 const Snapshot& Coordinator::snapshot(bool include_world) {

@@ -76,10 +76,17 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     case Material::Wood: case Material::CharredTimber: return Material::Ash;
     case Material::SteelPlate: case Material::PaintedSteel: case Material::CorrugatedSteel:
     case Material::SteelGrating: return Material::Rust;
-    case Material::ChemicalGlass: case Material::DarkGlass: return Material::Cullet;
+    case Material::ChemicalGlass: case Material::DarkGlass: case Material::Glass: return Material::Cullet;
+    case Material::Insulation: return Material::Ash;
     default: return structural_supported(m) ? Material::Stone : Material::Empty;
     }
 }
+// Stone falls straight down and never sideways, so it stacks into columns: right
+// for a bed of it, wrong for rubble. Rubble carries this state, and the Stone rule
+// lets such a grain fall and slide like any other powder. Painted Stone (0) and
+// Stone made by events (1) keep the rule they had.
+inline constexpr std::uint8_t kStoneRubble = 2U;
+[[nodiscard]] constexpr std::uint8_t crumb_state(Material m) noexcept { return crumb(m) == Material::Stone ? kStoneRubble : 0U; }
 // Detached wood burns under the shared fuel law; doused wood stays as Charred Timber.
 [[nodiscard]] constexpr bool shard_fuel(Material m) noexcept {
     return m == Material::Wood || m == Material::CharredTimber;

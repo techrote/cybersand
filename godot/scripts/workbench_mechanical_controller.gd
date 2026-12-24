@@ -655,6 +655,10 @@ func crack(id: int, authored: Array) -> Dictionary:
 	return _live_edit(func() -> Dictionary: return material.crack(id,authored),"Crack")
 
 
+func drop_specks() -> Dictionary:
+	return _live_edit(func() -> Dictionary: return material.drop_specks(),"Lay")
+
+
 func lay(id: int, crumble: bool = false) -> Dictionary:
 	return _live_edit(func() -> Dictionary: return material.lay(id,crumble),"Lay")
 

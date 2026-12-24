@@ -23,9 +23,10 @@ SHOTS = [dict(on='start', wait=0, at=[512, 352], scale=1, say='22 floors and roo
          dict(on='plaza', wait=20, at=[330, 540], scale=2, say='The plaza gives way into the metro.'), dict(on='plaza', wait=170, at=[512, 352], scale=1), dict(on='quiet', wait=0, at=[400, 560], scale=2), dict(on='quiet', wait=260, at=[512, 352], scale=1)]
 # One tower, several first failures. A swap changes one material for another inside one box: [x, y, w, h], from, to.
 # bear and crush: how much of its designed load a floor still bears once it is loose, and how fast its walls go beyond that.
-SHOWS = [('west', 'Twist', 'Acid takes the west columns near the ground. The west side goes first and twists the rest.', lambda z: [], .22, .08),
-         ('crown', 'Pancake', 'Acid takes the columns under the top floors. They come down on everything below.', lambda z: [(z['west'], 'acid', 'water'), (z['crown'], 'water', 'acid')], .40, .05),
-         ('control', 'Control', 'The same tower with water where the acid was. Nothing should happen.', lambda z: [(z['west'], 'acid', 'water')], .30, .06)]
+# impact: the share of a blow that arrives as load on what still stands. Floors flex.
+SHOWS = [('west', 'Twist', 'Acid takes the west columns near the ground. The west side goes first and twists the rest.', lambda z: [], .30, .06, .20),
+         ('crown', 'Pancake', 'Acid takes the columns under the top floors. They come down on everything below.', lambda z: [(z['west'], 'acid', 'water'), (z['crown'], 'water', 'acid')], .60, .05, .30),
+         ('control', 'Control', 'The same tower with water where the acid was. Nothing should happen.', lambda z: [(z['west'], 'acid', 'water')], .30, .06, .20)]
 TIERS = [('show', 'Show', 'The tuned scene.', lambda z: []),
          ('stress', 'Stress', 'Harder on purpose: both acid rooms, a flooded metro and a full roof pool.', lambda z: [(z['west'], 'water', 'acid'), (z['crown'], 'water', 'acid'), (z['metro'], None, 'water'), (z['pool'], None, 'water')])]
 class Tower:
@@ -177,7 +178,7 @@ if __name__ == '__main__':
     s = draw(); bad = finish(s); raw = s.p.a.astype('<u2').tobytes(); OUT.mkdir(parents=True, exist_ok=True); (OUT/'theatre.play').write_bytes(zlib.compress(raw, 9))
     ids = lambda m: ID[m] if m else 0
     flat = lambda rows: [[*map(int, at), int(ids(a)), int(ids(b))] for at, a, b in rows]
-    shows = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones)), bear=b, crush=c) for k, n, t, sw, b, c in SHOWS]; tiers = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones))) for k, n, t, sw in TIERS]
+    shows = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones)), bear=b, crush=c, impact=i) for k, n, t, sw, b, c, i in SHOWS]; tiers = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones))) for k, n, t, sw in TIERS]
     d = dict(format='cybersand-collapse-theatre', version=1, id='theatre', title='Collapse Theatre', extent=[W, H], ground=GROUND, shots=SHOTS, shows=shows, tiers=tiers, modules=s.modules, joints=s.joints, play=dict(file='theatre', bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()))
     (OUT/'theatre.json').write_text(json.dumps(d, separators=(',', ':'))+'\n', 'utf8', newline='\n')
     print(len(s.modules), 'modules', sum(m['mass'] for m in s.modules), 'cells in them;', len(s.joints), 'joints;', (OUT/'theatre.play').stat().st_size, 'bytes'); print('\n'.join('  ! '+b for b in bad) or '  every module is one piece and small enough')

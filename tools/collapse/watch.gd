@@ -98,7 +98,7 @@ func run() -> void:
 
 func watch() -> void:
 	var asked := Time.get_ticks_msec()
-	if not ui.theatre.start(str(job.get("show","west")),str(job.get("tier","show")),false):
+	if not ui.theatre.start(str(job.get("show","west")),str(job.get("tier","show")),false,int(job.get("fall",0))):
 		note("refused",ui.message)
 		return
 	if not await until(func() -> bool: return ui.theatre.phase >= 2,"open"): return
@@ -127,6 +127,7 @@ func watch() -> void:
 	note("census after",census())
 	if job.get("bench",false): bench()
 	if job.has("wind"): await rewind(int(job.wind))
+	if job.has("touching"): touching()
 
 # Click back to an earlier moment through the viewer's own strip, and compare
 # every piece there with what it was the first time.
@@ -144,6 +145,35 @@ func rewind(turn: int) -> void:
 	for s: Dictionary in ui.theatre._shards(): again.append([int(s.id),snappedf(s.position_x,.01),snappedf(s.position_y,.01),snappedf(s.rotation,.001),snappedf(s.vx,.1),snappedf(s.vy,.1),1 if s.sleeping else 0,int(s.structural)])
 	note("wound back",{"to":turn,"at":ui.theatre.ticks(),"ms":Time.get_ticks_msec()-began,"pieces":again.size(),"same":not first.is_empty() and str(first[0].b) == str(again)})
 	await shot("wound-back")
+
+# What each loose piece rests against, asked of the solver: another piece, a
+# terrain tile or the canvas frame.
+func touching() -> void:
+	var owner: Object = ui.theatre.ctl().material._owner
+	var names := {}
+	for id: int in owner._material_bodies: names[owner._material_bodies[id].node.get_rid()] = id
+	for tile: int in owner._material_terrain: names[owner._material_terrain[tile].node.get_rid()] = "terrain %d" % tile
+	var space: PhysicsDirectSpaceState2D = PhysicsServer2D.space_get_direct_state(owner._space)
+	for id: int in owner._material_bodies:
+		var node: RigidBody2D = owner._material_bodies[id].node
+		var hits := {}
+		var under := {}
+		for index: int in PhysicsServer2D.body_get_shape_count(node.get_rid()):
+			var query := PhysicsShapeQueryParameters2D.new()
+			query.shape_rid = PhysicsServer2D.body_get_shape(node.get_rid(),index)
+			query.transform = Transform2D(PhysicsServer2D.body_get_state(node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)).translated(Vector2(0,0.5))*PhysicsServer2D.body_get_shape_transform(node.get_rid(),index)
+			query.collision_mask = 0xffffffff
+			query.exclude = [node.get_rid()]
+			for hit: Dictionary in space.intersect_shape(query,16):
+				var name_: Variant = names.get(hit.rid,str(hit.collider))
+				hits[name_] = true
+				if name_ is String and name_.begins_with("terrain"): # Which solid cells, and of what.
+					var tile: Dictionary = owner._material_terrain[int(name_.trim_prefix("terrain "))]
+					var place: Transform2D = PhysicsServer2D.body_get_shape_transform(hit.rid,hit.shape)
+					var half: Vector2 = PhysicsServer2D.shape_get_data(PhysicsServer2D.body_get_shape(hit.rid,hit.shape))
+					var corner := Vector2i((place.origin-half).round())
+					under["%d,%d %dx%d of %d" % [corner.x,corner.y,int(half.x*2),int(half.y*2),int(owner._native_world.stored_material_at(corner.x,corner.y))]] = true
+		note("touching %d" % id,{"on":hits.keys(),"solid":under.keys(),"asleep":node.sleeping,"islands":ui.theatre.ctl().material._shard(id).get("islands",0),"box":Rect2(node.position,Vector2(ui.theatre.ctl().material._shard(id).width,ui.theatre.ctl().material._shard(id).height)),"cells":int(ui.theatre.ctl().material._shard(id).structural)})
 
 # What one call of each kind costs on the World as it stands.
 func bench() -> void:

@@ -672,6 +672,15 @@ func set_geometry_pace(ticks: int) -> bool:
 	return true
 
 
+# Solid crumbs that hang on nothing: glass that set in mid-air, a fleck of lagging.
+# The solver takes each for fixed ground. They shatter where they are, and fall.
+func drop_specks(limit: int = 24) -> Dictionary:
+	if not _boundary(): return _refuse("cut_boundary","Wait for the current turn.")
+	var cells: Array = _world.object_shard_loose_specks(limit) if _world.has_method("object_shard_loose_specks") else []
+	if cells.is_empty(): return _refuse("nothing_to_cut")
+	return _edited("specks",_erase_fixed(cells.slice(0,256),"crumble"),0,mini(cells.size(),256))
+
+
 # How large a piece may be ground to rubble. A scrap unless a show asks for more.
 func set_crumble_limit(cells: int) -> bool:
 	return _world.has_method("object_shard_set_crumble_limit") and _world.object_shard_set_crumble_limit(cells)

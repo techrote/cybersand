@@ -15,7 +15,7 @@ keep running. You watch; nobody plays. It is an ordinary editable Structures
 World the whole time: pause it and paint, cut or inspect as usual.
 
 Open it from **Commands · Collapse Theatre**, or launch with `--collapse-theatre`
-(`--theatre-show=west|crown|control`, `--theatre-tier=show|stress`).
+(`--theatre-show=west|crown|control`, `--theatre-tier=show|stress`, and `--theatre-play` to begin at once).
 
 ## How do I watch it?
 

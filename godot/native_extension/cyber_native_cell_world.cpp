@@ -292,6 +292,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_status"), &CyberNativeCellWorld::object_shard_status);
     ClassDB::bind_method(D_METHOD("object_shard_sync_snapshot"), &CyberNativeCellWorld::object_shard_sync_snapshot);
     ClassDB::bind_method(D_METHOD("get_material_counts", "materials"), &CyberNativeCellWorld::get_material_counts);
+    ClassDB::bind_method(D_METHOD("object_shard_loose_specks", "limit"), &CyberNativeCellWorld::object_shard_loose_specks);
     ClassDB::bind_method(D_METHOD("object_shard_presentation_snapshot"), &CyberNativeCellWorld::object_shard_presentation_snapshot);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("body_shapes_match", "body", "rectangles"), &CyberNativeCellWorld::body_shapes_match);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("bodies_shapes_mismatch", "bodies", "covers"), &CyberNativeCellWorld::bodies_shapes_mismatch);
@@ -946,6 +947,14 @@ Dictionary CyberNativeCellWorld::object_shard_status() const {
 Dictionary CyberNativeCellWorld::object_shard_sync_snapshot() {
     if (!shard_owner()) return {};
     return shard_lab_->snapshot_impl(false, object_shard_m5_ && object_shard_m5_->pending(), true);
+}
+// Fixed crumbs that hang on nothing, as cells. See Coordinator::loose_specks.
+Array CyberNativeCellWorld::object_shard_loose_specks(int limit) const {
+    Array cells;
+    if (limit <= 0 || limit > 64 || !shard_owner() || world_ == nullptr || world_->is_tick_in_progress()) return cells;
+    for (const auto& [x, y] : shard_lab_->coordinator_->loose_specks(static_cast<std::uint32_t>(limit)))
+        cells.push_back(Vector2i(static_cast<std::int32_t>(x), static_cast<std::int32_t>(y)));
+    return cells;
 }
 PackedInt64Array CyberNativeCellWorld::get_material_counts(const PackedInt32Array& materials) const {
     PackedInt64Array result;

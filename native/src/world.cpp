@@ -1,3 +1,4 @@
+#include "cybersand/material_mechanical_compat.hpp"
 #include "cybersand/world.hpp"
 #include "cybersand/absorption.hpp"
 #include "cybersand/bit_rows.hpp"

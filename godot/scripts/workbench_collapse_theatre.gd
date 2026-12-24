@@ -27,6 +27,7 @@ const SCRAP := 64.0       # Cells. Native crumbles nothing larger.
 const LAY_AGAIN := 90      # Turns before a piece that found no room is asked again.
 const CRUSH_APART := 7     # Turns between two floors being crushed: one edit at a time, and the eye can follow.
 const MIX_EVERY := 10
+const SPECKS_EVERY := 6
 const STRIP := [["rubble",[13,29,213,134],Color("d8d0c0")],["water",[3],Color("4aa3ff")],["acid",[12],Color("b7ff3c")],["fire, lava",[6,8,34],Color("ff7a2e")],["smoke",[4,22],Color("8c93a8")]]
 enum Phase {OFF,OPENING,READY,RUNNING}
 
@@ -36,6 +37,7 @@ var phase := Phase.OFF
 var model: RefCounted
 var show_id := "west"
 var tier := "show"
+var fall := 0              # 0 is the tower as drawn. Any other number is another one, a little stronger here and weaker there.
 var events: Array = []
 var pieces := {}           # body id -> what the show knows about it
 var waiting: Array = []    # {"cells","loose","since"}: given way, still standing until a body is free for the piece
@@ -67,6 +69,8 @@ var _happened := {}      # event -> the turn it first happened; the camera cuts 
 var _written: Array = []
 var _card: PanelContainer
 var _bar: HBoxContainer
+var _sheet: Control
+var _sheet_shows: Array = []
 var _status: Label
 var _notice := ""
 var _notice_until := 0
@@ -96,7 +100,8 @@ func _open_when_ready() -> void:
 	for word: String in OS.get_cmdline_user_args():
 		if word.begins_with("--theatre-show="): show_id = word.trim_prefix("--theatre-show=")
 		if word.begins_with("--theatre-tier="): tier = word.trim_prefix("--theatre-tier=")
-	if is_instance_valid(wb) and wb.is_inside_tree() and phase == Phase.OFF: start(show_id,tier,false)
+		if word.begins_with("--theatre-fall="): fall = int(word.trim_prefix("--theatre-fall="))
+	if is_instance_valid(wb) and wb.is_inside_tree() and phase == Phase.OFF: start(show_id,tier,"--theatre-play" in OS.get_cmdline_user_args(),fall)
 
 
 static func read() -> Dictionary:
@@ -235,7 +240,7 @@ func _put_card_away() -> void:
 	if not running(): hide()
 
 
-func start(show_name: String, chosen_tier: String = "show", play: bool = true) -> bool:
+func start(show_name: String, chosen_tier: String = "show", play: bool = true, which: int = 0) -> bool:
 	if data.is_empty(): data = read()
 	if data.is_empty(): return wb.refuse("The Collapse Theatre file is missing or from another version.")
 	var doc := build(data,wb._liquids.bridge.default_liquid_policy())
@@ -245,7 +250,7 @@ func start(show_name: String, chosen_tier: String = "show", play: bool = true) -
 	sheet = dress(data,sheet,show_name,chosen_tier)
 	var error := Setup.validate(doc)
 	if not error.is_empty(): return wb.refuse(error)
-	var request := {"show":show_name,"tier":chosen_tier,"play":play,"speed":_speed}
+	var request := {"show":show_name,"tier":chosen_tier,"play":play,"fall":which,"speed":_speed}
 	if wb.host.workbench_mechanical_active() or wb._mechanical_owner_retired():
 		wb.get_tree().set_meta(META,request)
 		if wb.host.workbench_restart(doc,{},sheet,false,"collapse-theatre"): return true
@@ -258,7 +263,7 @@ func start(show_name: String, chosen_tier: String = "show", play: bool = true) -
 
 
 func restart(play: bool = true) -> bool:
-	return start(show_id,tier,play)
+	return start(show_id,tier,play,fall)
 
 
 func leave() -> void:
@@ -281,6 +286,7 @@ func _adopt(request: Dictionary) -> void:
 	if data.is_empty(): data = read()
 	show_id = str(request.show)
 	tier = str(request.tier)
+	fall = int(request.get("fall",0))
 	_autoplay = bool(request.play)
 	_speed = str(request.get("speed","Full speed"))
 	model = Model.build(data)
@@ -291,8 +297,15 @@ func _adopt(request: Dictionary) -> void:
 	_strain.clear()
 	_crushed_at = -CRUSH_APART
 	_bears.clear()
+	model.impact = float(choice(data.shows,show_id).get("impact",Model.IMPACT))
 	_bear = float(choice(data.shows,show_id).get("bear",_bear))
 	_crush = float(choice(data.shows,show_id).get("crush",_crush))
+	model.vary(fall)
+	if fall > 0:
+		# Tough floors stay whole and end up leaning on each other. Weak ones are ground to a heap.
+		var chance := RandomNumberGenerator.new()
+		chance.seed = hash("floors %d" % fall)
+		_bear *= pow(2.0,chance.randf_range(-0.6,1.6))
 	for row: Dictionary in data.modules:
 		if not row.has("crush"): continue
 		_bears[row.id] = 0.0
@@ -337,6 +350,7 @@ func _opening() -> void:
 	wb.workspace_layout.set_collapsed(true)
 	wb.set_camera(0)
 	phase = Phase.READY
+	ctl()._overlay.layer.warm()
 	_set_speed(_speed)
 	if _autoplay: play()
 	else: _say("Press Play or P. Middle-drag and wheel take the camera at any time.",6000)
@@ -345,7 +359,7 @@ func _opening() -> void:
 func play() -> void:
 	if phase == Phase.READY and wb.toggle_pause():
 		phase = Phase.RUNNING
-		_note("start",{"show":show_id,"tier":tier})
+		_note("start",{"show":show_id,"tier":tier,"fall":fall})
 
 
 # ---- between completed turns
@@ -372,8 +386,8 @@ func _turn_finished() -> void:
 # with room for what one more turn of falling adds.
 func _substeps() -> int:
 	var fastest := 0.0
-	for piece: Dictionary in pieces.values(): fastest = maxf(fastest,float(piece.get("reach",0.0)))
-	return 1 if fastest < 60.0 else 2 if fastest < 180.0 else 4
+	for piece: Dictionary in pieces.values(): if float(piece.get("mass",0.0)) > SCRAP: fastest = maxf(fastest,float(piece.get("reach",0.0)))
+	return 1 if fastest < 90.0 else 2 if fastest < 210.0 else 4
 
 
 func _shards() -> Array:
@@ -399,7 +413,7 @@ func _read_mix() -> void:
 
 func wind(tick: int) -> void:
 	if tick <= ticks():
-		if not start(show_id,tier,true): return
+		if not start(show_id,tier,true,fall): return
 		if wb.get_tree().has_meta(META): wb.get_tree().get_meta(META).wind_to = tick
 		else: _wind_to = tick
 	else:
@@ -490,7 +504,7 @@ func _read_piles() -> void:
 		# A loose floor under too much weight loses its walls a little every turn,
 		# faster the more there is. Only what lies on something is under any.
 		if piece.get("crushed",false) or not _bears.has(piece.module) or (under.is_empty() and standing.is_empty() and int(piece.still) < 4): continue
-		var over: float = (piece.pile-piece.mass+piece.force/Model.FALL*Model.IMPACT)/(_bears[piece.module]*_bear)-1.0
+		var over: float = (piece.pile-piece.mass+piece.force/Model.FALL*model.impact)/(_bears[piece.module]*_bear)-1.0
 		if over > 0.0: piece.strain = float(piece.get("strain",0.0))+_crush*minf(over,4.0)
 		if float(piece.get("strain",0.0)) >= 1.0: _strain.append(piece)
 
@@ -535,6 +549,13 @@ func _read_joints(tick: int) -> void:
 
 
 func _one_edit(tick: int) -> void:
+	# Lamps and windows melt, drip and set in mid-air. One such drop is fixed
+	# ground to the solver and would hold up a floor: it shatters and falls instead.
+	if tick%SPECKS_EVERY == 0 and not pieces.is_empty():
+		var dropped: Dictionary = ctl().drop_specks()
+		if dropped.get("accepted",false):
+			_note("specks",{"cells":dropped.get("removed_cells",0)})
+			return
 	var room: int = SLOTS-_shards().size()
 	if not waiting.is_empty():
 		# One batch, one geometry rebuild, however much goes at once. A floor
@@ -807,6 +828,10 @@ func _process(_delta: float) -> void:
 		if ctl() != null and not ctl().fault.is_empty(): _say("Structures held: "+ctl().fault+" · Restart to watch it again.",2000)
 	_refresh_bar()
 	queue_redraw()
+	var now := [ticks()/6,_pointer,_wind_to,_strip()]
+	if _sheet != null and now != _sheet_shows:
+		_sheet_shows = now
+		_sheet.queue_redraw()
 
 
 # ---- what the viewer sees and presses
@@ -845,6 +870,11 @@ func _build_bar() -> void:
 	plate.add_theme_stylebox_override("panel",style)
 	plate.position = Vector2(8,6)
 	add_child(plate)
+	_sheet = Control.new()
+	_sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sheet.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_sheet.draw.connect(func() -> void: if running() and wb.host.view_content_rect().has_area(): _draw_strip())
+	add_child(_sheet)
 	_bar = HBoxContainer.new()
 	_bar.add_theme_constant_override("separation",10)
 	plate.add_child(_bar)
@@ -860,7 +890,7 @@ func _build_bar() -> void:
 		_bar.add_child(pick)
 	_status = Label.new()
 	_bar.add_child(_status)
-	for item: Array in [["Play",func() -> void: play() if phase == Phase.READY and wb.host.paused else wb.toggle_pause()],["Step",func() -> void: wb.step_once()],["Restart",func() -> void: restart()],["Director",func() -> void: directing = true; _written = []; _view = []]]:
+	for item: Array in [["Play",func() -> void: play() if phase == Phase.READY and wb.host.paused else wb.toggle_pause()],["Step",func() -> void: wb.step_once()],["Restart",func() -> void: restart()],["Another fall",func() -> void: start(show_id,tier,true,fall+1)],["Director",func() -> void: directing = true; _written = []; _view = []]]:
 		var button := Button.new()
 		button.name = item[0]
 		button.text = item[0]
@@ -886,7 +916,7 @@ func _refresh_bar() -> void:
 	_bar.get_parent().visible = phase in [Phase.READY,Phase.RUNNING]
 	var loose: int = history[-2] if history.size() > 1 else 0
 	var awake: int = history[-1] if history.size() > 1 else 0
-	_status.text = "%5.1f s   %d standing   %d loose, %d moving   %d laid" % [ticks()/60.0,model.held() if model != null else 0,loose,awake,laid]
+	_status.text = ("Fall %d   " % fall if fall > 0 else "")+"%5.1f s   %d standing   %d loose, %d moving   %d laid" % [ticks()/60.0,model.held() if model != null else 0,loose,awake,laid]
 	_bar.get_node("Play").text = "Play" if wb.host.paused else "Pause"
 	_bar.get_node("Director").visible = not directing
 	for list: Array in [["Show",data.get("shows",[]),show_id],["Tier",data.get("tiers",[]),tier]]:
@@ -896,7 +926,6 @@ func _refresh_bar() -> void:
 func _draw() -> void:
 	if not running() or wb.applied.is_empty(): return
 	var area: Rect2 = wb.host.view_content_rect()
-	if area.has_area(): _draw_strip()
 	if not area.has_area() or Time.get_ticks_msec() >= _notice_until: return
 	var font := get_theme_default_font()
 	var width := font.get_string_size(_notice,HORIZONTAL_ALIGNMENT_LEFT,-1,18).x+28
@@ -924,13 +953,14 @@ func _turn_at(x: float) -> int:
 	return clampi(int((x-box.position.x)/box.size.x*_span()),0,_span())
 
 
+# On a sheet of its own: it changes a few times a second, the captions every frame.
 func _draw_strip() -> void:
 	var plate := _strip()
 	var box := plate.grow_individual(-8,-48,-8,-6)
 	var span := float(_span())
 	var font := get_theme_default_font()
-	draw_rect(plate,Color("0a1620d8"))
-	draw_rect(Rect2(plate.position,Vector2(4,plate.size.y)),TINT)
+	_sheet.draw_rect(plate,Color("0a1620d8"))
+	_sheet.draw_rect(Rect2(plate.position,Vector2(4,plate.size.y)),TINT)
 	var place := func(turn: float, share: float) -> Vector2: return Vector2(box.position.x+turn/span*box.size.x,box.end.y-share*box.size.y)
 	var step := maxi(1,int(span/box.size.x))
 	for which: int in 2: # Every loose piece, and brighter the ones still moving.
@@ -940,7 +970,7 @@ func _draw_strip() -> void:
 		if peak.loose > 0 and hill.size() > 4:
 			for i: int in range(1,hill.size()-2):
 				var wide := hill[i+1].x-hill[i].x
-				draw_rect(Rect2(hill[i],Vector2(wide,box.end.y-hill[i].y)),Color(TINT,0.28))
+				_sheet.draw_rect(Rect2(hill[i],Vector2(wide,box.end.y-hill[i].y)),Color(TINT,0.28))
 	var groups := STRIP.size()
 	var samples := mix.size()/groups
 	var x := plate.position.x+12
@@ -950,26 +980,26 @@ func _draw_strip() -> void:
 		for i: int in samples: top = maxi(top,mix[i*groups+group])
 		var line := PackedVector2Array()
 		for i: int in samples: line.append(place.call(float((i+1)*MIX_EVERY),float(mix[i*groups+group])/top))
-		if line.size() > 1: draw_polyline(line,STRIP[group][2],1.5,true)
+		if line.size() > 1: _sheet.draw_polyline(line,STRIP[group][2],1.5,true)
 		var words := "%s %d" % [STRIP[group][0],mix[-groups+group] if samples > 0 else 0]
 		var long := font.get_string_size(words,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
 		if x+long > plate.end.x-6:
 			x = plate.position.x+12
 			y += 15
-		draw_string(font,Vector2(x,y),words,HORIZONTAL_ALIGNMENT_LEFT,-1,12,STRIP[group][2])
+		_sheet.draw_string(font,Vector2(x,y),words,HORIZONTAL_ALIGNMENT_LEFT,-1,12,STRIP[group][2])
 		x += long+14
 	for event: Dictionary in events:
 		var colour: Color = {"joint":Color("ffe2cc"),"crushed":Color("ff5a3c"),"laid":Color("7fe3a0")}.get(event.kind,Color.TRANSPARENT)
-		if colour.a > 0.0: draw_rect(Rect2(place.call(float(event.tick),1.0)-Vector2(1,2),Vector2(2,5)),colour)
+		if colour.a > 0.0: _sheet.draw_rect(Rect2(place.call(float(event.tick),1.0)-Vector2(1,2),Vector2(2,5)),colour)
 	if _pointer.x >= 0:
 		var turn := _turn_at(_pointer.x)
-		draw_line(Vector2(_pointer.x,box.position.y),Vector2(_pointer.x,box.end.y),Color.WHITE)
+		_sheet.draw_line(Vector2(_pointer.x,box.position.y),Vector2(_pointer.x,box.end.y),Color.WHITE)
 		var words := "%.1f s · click to %s" % [turn/60.0,"see it again" if turn <= ticks() else "wind forward"]
-		draw_string(font,Vector2(plate.position.x+6,plate.position.y-6),words,HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color.WHITE)
-	if _wind_to >= 0: draw_string(font,Vector2(plate.position.x+6,plate.position.y-22),"Winding to %.1f s …" % (_wind_to/60.0),HORIZONTAL_ALIGNMENT_LEFT,-1,14,TINT)
+		_sheet.draw_string(font,Vector2(plate.position.x+6,plate.position.y-6),words,HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color.WHITE)
+	if _wind_to >= 0: _sheet.draw_string(font,Vector2(plate.position.x+6,plate.position.y-22),"Winding to %.1f s …" % (_wind_to/60.0),HORIZONTAL_ALIGNMENT_LEFT,-1,14,TINT)
 
 
 ## What happened, for the receipts and the debrief.
 func report() -> Dictionary:
-	return {"show":show_id,"tier":tier,"ticks":ticks(),"standing":model.held(),"broken":model.broken.size(),"laid":laid,"crumbled":crumbled,"peak":peak.duplicate(),
+	return {"show":show_id,"tier":tier,"fall":fall,"ticks":ticks(),"standing":model.held(),"broken":model.broken.size(),"laid":laid,"crumbled":crumbled,"peak":peak.duplicate(),
 		"waiting":waiting.size(),"events":events.duplicate(true)}

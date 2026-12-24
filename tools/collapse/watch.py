@@ -1,5 +1,5 @@
 """watch.py OUT [key=value ...] : one Collapse Theatre run in a private profile, headless or lit, with receipts.
-  show=west|crown|control tier=show|stress turns=600 shots=60,200,400 lit=1 ledger=1 speed=Half timeout=100   Needs COLLAPSE_PLAYER."""
+  show=west|crown|control tier=show|stress turns=600 shots=60,200,400 lit=1 ledger=1 movie=1 speed=Half timeout=100   Needs COLLAPSE_PLAYER."""
 import json, os, shutil, subprocess, sys, statistics as st
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -8,7 +8,7 @@ def run(out, timeout=100, lit=False, fixed=True, extra=(), **job):
     e = {k: v for k, v in os.environ.items() if not k.startswith('CYBERSAND_')}
     for q in ('APPDATA', 'LOCALAPPDATA', 'TEMP', 'TMP'): (out/'profile'/q).mkdir(parents=True); e[q] = str(out/'profile'/q)
     shutil.copy(HERE/'watch.gd', out/'watch.gd'); (out/'job.json').write_text(json.dumps(job), 'utf8'); e.update(JOB=(out/'job.json').as_posix(), OUT=out.as_posix(), CYBERSAND_MATERIAL_PUBLICATION='blit')
-    draw = ['--rendering-method', 'forward_plus', '--rendering-driver', 'vulkan', '--windowed', '--resolution', '1600x900'] if lit else ['--headless', *(['--fixed-fps', '60'] if fixed else [])]
+    draw = ['--rendering-method', 'forward_plus', '--rendering-driver', 'vulkan', '--windowed', '--resolution', '1600x900', *(['--write-movie', str(out/'film.avi'), '--fixed-fps', '60'] if job.get('movie') else [])] if lit else ['--headless', *(['--fixed-fps', '60'] if fixed else [])]
     with open(out/'console.log', 'w', encoding='utf8') as log:
         q = subprocess.Popen([str(player/'Godot_v4.7-stable_win64.exe'), *draw, '--audio-driver', 'Dummy', '--path', str(player/'godot'), '--script', str(out/'watch.gd'), '--', '--pilot-by-instance', *(['--lighting'] if lit else []), *extra], stdout=log, stderr=subprocess.STDOUT, env=e)
         try: q.wait(timeout)

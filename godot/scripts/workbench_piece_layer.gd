@@ -30,6 +30,19 @@ func ready_to_draw() -> bool:
 		_shader.code = code
 	return host.world_shader is ShaderMaterial
 
+# Drawing the first loose piece compiles its shader, a third of a second on a
+# fresh start. Draw a clear speck ahead of time, while nothing is moving yet.
+func warm() -> void:
+	if _speck != null or not ready_to_draw(): return
+	_speck = _new_piece(0).node
+	var empty := Image.create_empty(2,2,false,Image.FORMAT_RG8)
+	_speck.texture = ImageTexture.create_from_image(empty)
+	(_speck.material as ShaderMaterial).set_shader_parameter("piece_cells",_speck.texture)
+	(_speck.material as ShaderMaterial).set_shader_parameter("piece_size",Vector2i(2,2))
+	get_tree().create_timer(0.5).timeout.connect(_speck.queue_free)
+var _speck: Sprite2D
+
+
 func clear() -> void:
 	for piece: Dictionary in _pieces.values(): piece.node.queue_free()
 	_pieces.clear()

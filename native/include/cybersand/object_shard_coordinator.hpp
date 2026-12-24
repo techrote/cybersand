@@ -688,6 +688,11 @@ public:
     // A show that crushes whole floors raises it; every cell is still one grain.
     void set_crumble_limit(std::uint32_t cells) noexcept {crumble_cells_=std::max(cells,kCrumbleCells);}
     [[nodiscard]] std::uint32_t crumble_limit() const noexcept {return crumble_cells_;}
+    // Solid World cells that touch no other solid and are no part of any piece, in
+    // groups of at most `limit`: a drop of glass that set in mid-air, a crumb of
+    // lagging. Each is fixed ground to the solver, so one can hold up a floor. Read
+    // only; row order.
+    [[nodiscard]] std::vector<std::pair<std::int64_t,std::int64_t>> loose_specks(std::uint32_t limit) const;
     [[nodiscard]] Result set_contact_arrest(bool enabled,double restitution,std::uint32_t limit=kContactArrestLimit);
     // Displacement block, armed by the one caller that can restore the solver's
     // pose afterwards (mechanical_segment_commit). An owner whose attempted pose

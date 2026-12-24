@@ -24,6 +24,7 @@ var joints := {}
 var order: Array = []      # Held modules, highest first.
 var broken: Array = []     # {"joint","turn","why","stress"} in the order they went.
 var turn := 0
+var impact := IMPACT       # A show may say its floors are stiffer or softer.
 
 static func build(data: Dictionary) -> RefCounted:
 	var model: RefCounted = load("res://scripts/workbench_structure_model.gd").new()
@@ -41,6 +42,18 @@ static func build(data: Dictionary) -> RefCounted:
 	return model
 
 
+## No two buildings are built alike. Another fall of the same tower has every
+## joint a little stronger or weaker than drawn, never so weak that it falls by
+## itself. Fall 0 is the drawing. The same number is the same building.
+func vary(fall: int, spread: float = 0.09) -> void:
+	if fall <= 0: return
+	var chance := RandomNumberGenerator.new()
+	chance.seed = hash("collapse %d" % fall)
+	var names: Array = joints.keys()
+	names.sort()
+	for id: String in names: joints[id].rating *= 1.0+chance.randf_range(-spread,spread)
+
+
 func _carrier(id: String) -> bool:
 	return id == GROUND or (modules.has(id) and modules[id].held)
 
@@ -53,7 +66,7 @@ func supports(id: String, stand: bool) -> Array:
 ## A blow of momentum (cells of mass times cells per second lost in one turn)
 ## landing on a module. It arrives as extra load and fades over a few turns.
 func strike(id: String, momentum: float) -> void:
-	if modules.has(id) and modules[id].held: modules[id].hit += momentum/FALL*IMPACT
+	if modules.has(id) and modules[id].held: modules[id].hit += momentum/FALL*impact
 
 
 ## How much of a joint's own material is still there, 0 to 1. Acid and fire

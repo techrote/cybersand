@@ -1284,6 +1284,28 @@ func _material_shapes_match(rid: RID, rectangles: PackedInt32Array) -> bool:
 var _reads_shapes: int = -1
 
 
+# A collider that is switched off before it is removed takes its contacts with it,
+# and the solver wakes nobody: what lay asleep on it stays in the air. Wake every
+# piece that touches a rectangle which is no longer there.
+func _wake_near(gone: Array[Rect2], except: int = -1) -> void:
+	if _m5_enabled or gone.is_empty(): return
+	for id: Variant in _material_bodies:
+		var record: Dictionary = _material_bodies[id]
+		if int(id) == except or not record.active or not record.node.sleeping: continue
+		var pose: Transform2D = PhysicsServer2D.body_get_state(record.node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var box: Rect2 = (pose * Rect2(0,0,record.native.width,record.native.height)).grow(2.0)
+		if gone.any(func(rect: Rect2) -> bool: return box.intersects(rect)): record.node.sleeping = false
+
+
+static func _gone(before: PackedInt32Array, after: PackedInt32Array, pose: Transform2D = Transform2D.IDENTITY) -> Array[Rect2]:
+	var kept: Dictionary = {}
+	for at: int in range(0,after.size(),4): kept[Vector4i(after[at],after[at+1],after[at+2],after[at+3])] = true
+	var out: Array[Rect2] = []
+	for at: int in range(0,before.size(),4):
+		if not kept.has(Vector4i(before[at],before[at+1],before[at+2],before[at+3])): out.append(pose*Rect2(before[at],before[at+1],before[at+2],before[at+3]))
+	return out
+
+
 # A nibble changes a few rectangles of a hundred, and every change costs the
 # whole body a rebuild. With steady shapes whatever stays keeps its slot, and
 # record.placed is the cover in slot order. Off, slot and rectangle order are one,
@@ -1473,6 +1495,8 @@ func _reconcile_material_members() -> Dictionary:
 func _retire_material_body(id: int) -> Dictionary:
 	var record: Dictionary = _material_bodies[id]
 	record.active = false
+	if is_instance_valid(record.node) and PhysicsServer2D.body_get_space(record.node.get_rid()).is_valid():
+		_wake_near([PhysicsServer2D.body_get_state(record.node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)*Rect2(0,0,record.native.width,record.native.height)] as Array[Rect2],id)
 	var retired: Dictionary = _reconcile_material_members()
 	if not retired.get("accepted",false):
 		return retired
@@ -1523,7 +1547,9 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 	var old_com: Vector2 = PhysicsServer2D.body_get_param(rid,PhysicsServer2D.BODY_PARAM_CENTER_OF_MASS)
 	var shapes_changed: bool = rectangles != record.rectangles
 	var mass_changed: bool = not _material_mass_matches(node,shard)
-	if shapes_changed: _place_rectangles(node,record,rectangles)
+	if shapes_changed:
+		_place_rectangles(node,record,rectangles)
+		_wake_near(_gone(record.rectangles,rectangles,pose),id)
 	if ((shapes_changed or mass_changed) and not _install_material_mass(node,shard)) or not _material_shapes_match(rid,record.placed):
 		return _material_hold("material_geometry_readback_after_mutation")
 	if shapes_changed or mass_changed:
@@ -1627,7 +1653,8 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 			node.collision_mask = 1
 			if not previous.is_empty():
 				previous.node.free()
-			_material_terrain[id] = {"node":node,"revision":int(chunk.revision),"digest":str(chunk.digest)}
+			_material_terrain[id] = {"node":node,"revision":int(chunk.revision),"digest":str(chunk.digest),"rectangles":rectangles}
+			if not previous.is_empty(): _wake_near(_gone(previous.rectangles,rectangles))
 		var installed: Dictionary = _material_terrain[id]
 		if not _material_shapes_match(installed.node.get_rid(),rectangles):
 			return _material_hold("material_terrain_current_readback")
@@ -1698,6 +1725,7 @@ func _synchronize_reabsorption(value: Dictionary) -> Dictionary:
 		node.collision_layer = 0
 		node.collision_mask = 0
 		record.active = false
+		_wake_near([actual*Rect2(0,0,record.native.width,record.native.height)] as Array[Rect2],id)
 		var removed: Dictionary = _reconcile_material_members()
 		if not removed.get("accepted",false):
 			return removed
