@@ -167,6 +167,13 @@ def scheduling_units(cases):
     return units
 
 
+def registered_names(cases) -> set[str]:
+    """Cases that share files, a profile or a process order with another case."""
+    return {name for _component, names, _paths in COMPONENTS for name in names}.union(*(
+        {case.name for case in cases if adapter.registered(case.name)}
+        for adapter in (mainline_feature_context, water_dynamics_context, creative_gallery_context)))
+
+
 def prepare_contexts(cases, output: Path) -> dict[str, dict[str, str]]:
     """Create fresh directories only; producers must create every input file."""
     scheduling_units(cases)  # Refuse a missing producer before creating context.

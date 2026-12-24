@@ -74,9 +74,10 @@ class NativeEvidenceTests(unittest.TestCase):
                 report = {"invocations": [{"name": "control", "stdout_sha256": gate.digest(b'{}\n'),
                                            "stderr_sha256": gate.digest(b"")}]}
                 outputs["physics-cli-validation/sanitized/results.json"] = json.dumps(report).encode()
+            if suite in gate.SUITE_SHOWCASES:
                 outputs.update({name:(f"source_sha={self.source} run_id=1234 run_attempt=1 "
                                       f"binary={Path(name).stem}\noriginal showcase stdout/stderr\n").encode()
-                                for name in gate.SHOWCASE_OUTPUTS})
+                                for name in gate.SUITE_SHOWCASES[suite]})
             elif suite == "soliding-normal":
                 outputs = {name: b'{}\n' for name in gate.STAGE_OUTPUTS}
             for name, data in outputs.items():
@@ -138,7 +139,7 @@ class NativeEvidenceTests(unittest.TestCase):
         self.assertEqual(report["status"], "passed")
         self.assertEqual(report["errors"], [])
         self.assertEqual(set(report["received_suites"]), gate.SUITES)
-        self.assertEqual(len(report["original_evidence"]), 7)
+        self.assertEqual(len(report["original_evidence"]), 8)
         self.assertEqual(report["expected_native_case_count"], 2)
         self.assertEqual(report["expected_presentation_domain_checks_per_execution"], 66354)
         self.assertEqual(report["expected_presentation_domain_executions"], 2)
@@ -330,7 +331,7 @@ class NativeEvidenceTests(unittest.TestCase):
         self.assert_failed(self.verify(), "did not complete naturally and successfully")
 
     def test_missing_or_corrupted_retained_scientific_outputs_remain_red(self):
-        for suite in ("worldgen", "soliding-normal"):
+        for suite in ("worldgen", "worldgen-sanitize", "soliding-normal"):
             receipt = json.loads(self.receipts[suite].read_text())
             for name in receipt["scientific_outputs"]:
                 path = self.receipts[suite].parents[2] / name
@@ -352,8 +353,8 @@ class NativeEvidenceTests(unittest.TestCase):
         path.write_text(json.dumps(receipt))
         self.assert_failed(self.verify(), "invocation output is absent or differs")
 
-    def reseal_worldgen_outputs(self):
-        path = self.receipts["worldgen"]
+    def reseal_worldgen_outputs(self, suite="worldgen"):
+        path = self.receipts[suite]
         receipt = json.loads(path.read_text())
         receipt["scientific_outputs"] = gate.scientific_inventory(path.parents[2])
         path.write_text(json.dumps(receipt))
@@ -361,19 +362,20 @@ class NativeEvidenceTests(unittest.TestCase):
     def test_exact_fourteen_showcase_logs_cannot_be_omitted_after_resealing(self):
         self.assertEqual(len(gate.SHOWCASE_OUTPUTS), 14)
         self.assertEqual(self.verify()["status"], "passed")
-        root = self.receipts["worldgen"].parents[2]
-        for name in sorted(gate.SHOWCASE_OUTPUTS):
-            with self.subTest(name=name):
-                path = root / name
-                original = path.read_bytes()
-                path.unlink()
-                self.reseal_worldgen_outputs()
-                self.assert_failed(self.verify(), "Required fourteen raw showcase logs")
-                path.write_bytes(original)
-                self.reseal_worldgen_outputs()
+        self.assertEqual([len(names) for names in gate.SUITE_SHOWCASES.values()], [7, 7])
+        for suite, names in gate.SUITE_SHOWCASES.items():
+            for name in sorted(names):
+                with self.subTest(suite=suite, name=name):
+                    path = self.receipts[suite].parents[2] / name
+                    original = path.read_bytes()
+                    path.unlink()
+                    self.reseal_worldgen_outputs(suite)
+                    self.assert_failed(self.verify(), "Required seven raw showcase logs")
+                    path.write_bytes(original)
+                    self.reseal_worldgen_outputs(suite)
 
     def test_resealed_stale_or_wrong_showcase_identity_and_empty_payload_are_rejected(self):
-        path = self.receipts["worldgen"].parents[2] / sorted(gate.SHOWCASE_OUTPUTS)[0]
+        path = self.receipts["worldgen"].parents[2] / sorted(gate.SUITE_SHOWCASES["worldgen"])[0]
         original = path.read_bytes()
         for before, after in ((self.source.encode(), b"c" * 40), (b"run_id=1234", b"run_id=9999"),
                               (b"run_attempt=1", b"run_attempt=2"),
@@ -387,11 +389,15 @@ class NativeEvidenceTests(unittest.TestCase):
         self.reseal_worldgen_outputs()
 
     def test_resealed_extra_showcase_log_is_rejected(self):
-        root = self.receipts["worldgen"].parents[2]
-        extra = root / "worldgen-showcase-logs/test_unregistered.log"
-        extra.write_bytes((root / sorted(gate.SHOWCASE_OUTPUTS)[0]).read_bytes())
-        self.reseal_worldgen_outputs()
-        self.assert_failed(self.verify(), "Unexpected or missing worldgen scientific output")
+        for suite, names in gate.SUITE_SHOWCASES.items():
+            with self.subTest(suite=suite):
+                root = self.receipts[suite].parents[2]
+                extra = root / "worldgen-showcase-logs/test_unregistered.log"
+                extra.write_bytes((root / sorted(names)[0]).read_bytes())
+                self.reseal_worldgen_outputs(suite)
+                self.assert_failed(self.verify(), "Unexpected or missing worldgen scientific output")
+                extra.unlink()
+                self.reseal_worldgen_outputs(suite)
 
     def test_worldgen_verification_requires_explicit_context_not_reader_environment(self):
         root = self.receipts["worldgen"].parents[2]

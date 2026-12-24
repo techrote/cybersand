@@ -30,6 +30,17 @@ FULL_WORKFLOW = ROOT / ".github/workflows/cumulative-foundation-full-002.yml"
 ORIGINAL_SUITES = ("tsan", "native-normal", "asan-ubsan", "worldgen", "soliding-normal", "soliding-asan")
 
 
+
+def serial_command(command, label):
+    """The original command, before its compiler runs or registered cases could overlap."""
+    result = [part for part in command if part not in native_policy.CASES]
+    if "--output-sync=target" in result:
+        index = result.index("--output-sync=target")
+        # World generation already grouped output, with two jobs instead of four.
+        result[index - 1:index + 1] = ["-j2", "--output-sync=target"] if label.startswith("worldgen") else []
+    return result
+
+
 class NativeShellTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="native-watchdog-control-")
@@ -110,7 +121,7 @@ class NativeShellTests(unittest.TestCase):
 
     def test_all_twenty_policy_invocations_and_environments_are_preserved(self):
         count = 0
-        for suite in ORIGINAL_SUITES:
+        for suite in (*ORIGINAL_SUITES, "worldgen-sanitize"):
             expected = gate.COMMANDS[suite]
             with self.subTest(suite=suite):
                 result, rows = self.execute(suite)
@@ -137,14 +148,17 @@ class NativeShellTests(unittest.TestCase):
         for row in rows:
             self.assertEqual(row["timeout_seconds"], execution_policy.watchdog_seconds("native_case_seconds"))
 
-    def test_only_two_worldgen_commands_group_output_under_the_same_two_job_cap(self):
-        grouped = [(suite, label) for suite, commands in gate.COMMANDS.items()
-                   for label, _, command in commands if "--output-sync=target" in command]
-        self.assertEqual(grouped, [("worldgen", "worldgen-test"), ("worldgen", "worldgen-sanitize")])
-        for label, _, command in gate.COMMANDS["worldgen"]:
-            if label in {"worldgen-test", "worldgen-sanitize"}:
-                self.assertEqual(command[command.index("make"):],
-                                 ["make", "-j2", "--output-sync=target", label])
+    def test_every_overlapping_build_groups_output_under_the_four_job_cap(self):
+        grouped = {(suite, label): command for suite, commands in gate.COMMANDS.items()
+                   for label, _, command in commands if "--output-sync=target" in command}
+        self.assertEqual(set(grouped), {("tsan", "build-tests-tsan"), ("native-normal", "build-tests"),
+                                        ("asan-ubsan", "build-tests-sanitized"),
+                                        ("soliding-asan", "build-soliding-sanitized"),
+                                        ("worldgen", "worldgen-test"), ("worldgen-sanitize", "worldgen-sanitize")})
+        for command in grouped.values():
+            start = command.index("make")
+            self.assertEqual(command[start + 1:start + 3], ["-j4", "--output-sync=target"])
+            self.assertFalse(any(part.startswith("-") for part in command[start + 3:]))
 
     def test_each_original_command_preserves_error_and_timeout_exit(self):
         for suite, commands in gate.COMMANDS.items():
@@ -203,8 +217,18 @@ class NativeShellTests(unittest.TestCase):
 class NativePolicyTests(unittest.TestCase):
     def test_additive_family_preserves_exact_original_commands_and_all_budgets(self):
         policy = execution_policy.validate_policy(json.loads(execution_policy.POLICY_PATH.read_text()))
-        inventory = native_policy.budget_inventory(policy)["families"]
+        # World generation's sanitizer command moved to its own job. Joined again, the
+        # family's commands, order and budgets must be the original ones.
+        joined = {suite: list(commands) for suite, commands in native_policy.COMMANDS.items()}
+        joined["worldgen"] += joined.pop("worldgen-sanitize")
+        with mock.patch.dict(native_policy.COMMANDS, joined, clear=True):
+            inventory = native_policy.budget_inventory(policy)["families"]
         original = {suite: inventory[suite] for suite in ORIGINAL_SUITES}
+        # Overlap is scheduling. Without it, every program, argument, sanitizer
+        # environment and budget must still be the original one.
+        for row in original.values():
+            for command in row["commands"]:
+                command["command"] = serial_command(command["command"], command["label"])
         # Captured before the additive family from d2dc919f; covers all command
         # arguments, sanitizer environments, child/family and hosted budgets.
         fingerprint = hashlib.sha256(json.dumps(original, sort_keys=True, separators=(",", ":")).encode()).hexdigest()

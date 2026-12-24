@@ -1,5 +1,6 @@
 """Broad Water routing/receipt controls; synthetic data is not application evidence."""
 from copy import deepcopy
+from dataclasses import replace
 import json
 from pathlib import Path
 import struct
@@ -121,7 +122,8 @@ class RegistrationTests(unittest.TestCase):
             if runner.creative_gallery_context.registered(case.name):
                 self.assertEqual((original.timeout, case.timeout), (780, 600))
             else:
-                self.assertEqual(original, case)
+                # Estimates are measured per platform; every execution term must agree.
+                self.assertEqual(replace(original, weight=case.weight), case)
         pair = [case for case in linux if runner.creative_gallery_context.registered(case.name)]
         # Explicit intended-platform admission must also work on a Linux planner
         # given already discovered Linux cases, as in the hosted matrix builder.

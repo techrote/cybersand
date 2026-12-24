@@ -52,6 +52,7 @@ INPUT_SCOPES = (
     "tools/ci/godot_case_process.py", "tools/ci/bounded_campaign_process.py",
     "tools/ci/execution_policy.py", "tools/ci/execution_telemetry.py",
     "tools/ci/godot_scheduling.py", "tools/ci/godot_scheduling_profile.json",
+    "tools/ci/godot_case_seconds.json", "tools/ci/godot_shard_resume.py",
     "tools/ci/performance_history.py",
     "tools/ci/verify_checkout_history.py",
     "tools/ci/play_execution_contract.py",
@@ -274,45 +275,83 @@ def plan_cases(report: dict, cases: list[runner.Case], *, shard_count: int, shar
     return assigned
 
 
+class DesktopPointer:
+    """Return the shared desktop pointer to where the shard started, after every case.
+
+    Cases have separate processes and profiles but one Windows desktop. A case that
+    warps the real pointer otherwise leaves it hovering over the next case's window.
+    Hosted jobs only: a local run must not fight the person using the mouse.
+    """
+
+    def __init__(self, api=None):
+        self.api = api
+        if api is None and sys.platform == "win32" and os.environ.get("GITHUB_ACTIONS") == "true":
+            import ctypes
+            self.api = ctypes.windll.user32
+        self.home = self.position()
+
+    def position(self) -> tuple[int, int] | None:
+        if self.api is None:
+            return None
+        from ctypes import byref, wintypes
+        point = wintypes.POINT()
+        return (point.x, point.y) if self.api.GetCursorPos(byref(point)) else None
+
+    def restore(self, name: str) -> None:
+        current = self.position()
+        if self.home is None or current is None or current == self.home:
+            return
+        restored = bool(self.api.SetCursorPos(*self.home))
+        print(f"Desktop pointer moved by {name}: {self.home} to {current}; restored={restored}", flush=True)
+
+
 def execute_cases(godot: str, output: Path, report: dict, cases: list[runner.Case],
                   *, shard_count: int = 1, shard_index: int = 0,
-                  budget: runner.scheduling.ExecutionBudget | None = None) -> None:
+                  budget: runner.scheduling.ExecutionBudget | None = None,
+                  lanes: int = 1, resume_from: Path | None = None) -> None:
     budget = budget or runner.scheduling.ExecutionBudget()
     assigned = plan_cases(report, cases, shard_count=shard_count, shard_index=shard_index)
     report["execution_budget"] = budget.metadata()
-    contexts = runner.architecture_context.prepare_contexts(assigned, output)
+    reuse = runner.godot_shard_resume.load(resume_from, output, "windows", report,
+                                           runner.architecture_context.scheduling_units(assigned))
+    reused = reuse.rows if reuse else {}
+    contexts = runner.architecture_context.prepare_contexts([case for case in assigned if case.name not in reused], output)
+    if reuse:
+        reuse.publish(contexts)
+        report["reused"] = reuse.summary()
     runner.mainline_feature_context.bind_suite_identity(contexts, report)
     runner.water_dynamics_context.bind_suite_identity(contexts, report)
     runner.creative_gallery_context.bind_suite_identity(contexts, report)
 
-    def run(case: runner.Case, role: str) -> bool:
-        record, failed = runner.run_case(godot, case, output, role,
-            **runner.context_case_kwargs(case, contexts, report["results"]))
-        report["results"].append(record)
-        report["log_sha256"][record["log"]] = runner.sha256(output / record["log"])
-        report["executed_case_count"] = sum(item["role"] == "case" for item in report["results"])
-        if failed:
-            report["status"] = "failed"
-        runner.write_json(output / "windows-execution.json", report)
-        retirement = record.get("process_retirement")
-        if retirement is not None and not retirement["retired"]:
-            raise RuntimeError("Owned Windows case processes did not retire; original case receipt retained")
-        return failed
+    pointer = DesktopPointer()
+    path = output / "windows-execution.json"
 
-    runner.write_json(output / "windows-execution.json", report)
+    def seal(report: dict) -> None:
+        report["log_sha256"] = {row["log"]: row.get("log_sha256") or runner.sha256(output / row["log"])
+                                for row in report["results"]}
+        report["executed_case_count"] = sum(row["role"] == "case" for row in report["results"])
+        if any(row["status"] != "passed" for row in report["results"]):
+            report["status"] = "failed"
+
+    runner.write_json(path, report)
     import_case = runner.Case("import", ("--editor", "--quit"), execution_policy.watchdog_seconds("godot_import_seconds"), 3.0)
-    if not runner.admit_case(budget, import_case, report, assigned, output / "windows-execution.json", readback=False):
+    if not runner.admit_case(budget, import_case, report, assigned, path, readback=False):
         return
-    if run(import_case, "preflight"):
+    record, failed = runner.run_case(godot, import_case, output, "preflight")
+    report["results"].append(record)
+    seal(report)
+    runner.write_json(path, report)
+    if failed:
         runner.mark_incomplete(report, assigned, reason="import_failed")
-        runner.write_json(output / "windows-execution.json", report)
+        runner.write_json(path, report)
         return
     # Always finish the applicable scope after a case fails, preserving each
     # original timeout and strict error/skip semantics from the shared runner.
-    for index, case in enumerate(assigned):
-        if not runner.admit_case(budget, case, report, assigned[index:], output / "windows-execution.json"):
-            return
-        run(case, "case")
+    if not runner.execute_assigned(godot, output, report, path, assigned, contexts, budget, seal=seal,
+                                   after_case=lambda case: pointer.restore(case.name), reused=reused, lanes=lanes):
+        if report.get("incomplete_reason") == "case_process_retirement_failed":
+            raise RuntimeError("Owned Windows case processes did not retire; original case receipt retained")
+        return
     if budget.remaining() < budget.terminal_reserve:
         runner.mark_incomplete(report, [], reason="aggregate_terminal_reserve_exhausted")
         runner.write_json(output / "windows-execution.json", report)
@@ -336,6 +375,10 @@ def main() -> int:
                         help="Verify exact tested source ancestry within the existing metadata allowance")
     parser.add_argument("--execution-seconds", type=float,
                         help="Aggregate runner envelope, separate from every full case watchdog")
+    parser.add_argument("--lanes", type=int, default=1,
+                        help="Cores that overlapping headless cases may share; 1 keeps the serial order")
+    parser.add_argument("--resume-from", type=Path,
+                        help="This shard's evidence from an earlier attempt of the same workflow run")
     parser.add_argument("--architecture-arm", choices=("original", "observed"),
                         help="Focused four-case Architecture component; observed arm uses existing read-only probe")
     args = parser.parse_args()
@@ -387,7 +430,8 @@ def main() -> int:
         # that independent expected digest for the original botanical fixtures.
         os.environ.update(runner.native_qualification_environment(report["cybersand_runtime"]["sha256"], source))
         execute_cases(str(godot), output, report, cases,
-                      shard_count=args.shard_count, shard_index=args.shard_index, budget=budget)
+                      shard_count=args.shard_count, shard_index=args.shard_index, budget=budget,
+                      lanes=args.lanes, resume_from=args.resume_from)
         with metadata_budget():
             after = tested_inputs(ROOT)
             report["source_drift"] = sorted(
@@ -412,6 +456,7 @@ def main() -> int:
           report.get("applicable_case_count", 0), "total applicable", flush=True)
     for error in report["errors"]:
         print("ERROR:", error, flush=True)
+    runner.publish_failure_summary(report, output)
     return int(report["status"] != "passed")
 
 

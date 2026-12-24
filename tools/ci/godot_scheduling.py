@@ -4,6 +4,7 @@ The committed snapshot is optional evidence, never a live service dependency.
 Changing estimates cannot change any correctness watchdog or case inventory.
 """
 
+import dataclasses
 import functools
 import hashlib
 import math
@@ -19,13 +20,32 @@ import performance_history
 
 ROOT = execution_policy.ROOT
 PROFILE = ROOT / "tools/ci/godot_scheduling_profile.json"
-ALGORITHM = "expected-cost-lpt-v4-setup-amortized"
+CASE_SECONDS = ROOT / "tools/ci/godot_case_seconds.json"
+CASE_SECONDS_SCHEMA = "godot-case-seconds-v1"
+ALGORITHM = "expected-elapsed-lpt-v6-overlapping-cases"
 TARGET_CASE_SECONDS = 300
 # Each case retains its own process, profile, full watchdog and original
 # terminal/log checks. Amortize checkout, runtime transfer and clean import
-# across up to 32 cases; indivisible producer/reopen units still stay together.
-MAX_CASES_PER_SHARD = 32
+# across many cases; indivisible producer/reopen units still stay together.
+# Measured seconds balance shards, so this is only a ceiling. A low cap made
+# about 70 jobs per platform wait for 40 hosted runners.
+MAX_CASES_PER_SHARD = 512
+# The workflow's max-parallel for each platform. A shard beyond it waits for a
+# whole earlier shard, so more shards than this finish later, not sooner.
+# Windows has more work, so it gets more of the 40 hosted slots.
+# One slot stays free for the graphical smoke job that runs beside the shards.
+PARALLEL_JOBS = {"linux": 17, "windows": 22}
 UNKNOWN_SECONDS = 15.0
+# artifact_log_chunks refuses more than 1024 MiB of evidence from one job. Plan
+# below that, because a case may write more than it did when it was measured.
+EVIDENCE_MB_PER_SHARD = 750.0
+# A hosted runner has four logical CPUs on two physical cores, and most cases keep about
+# one busy. Three lanes finish as much as four with far less slowdown of each case.
+# Committed seconds of overlapping cases are measured while overlapped, so lanes are
+# nearly full until the last cases; LANE_USE is that observed fill.
+LANES = 3
+LANE_USE = 0.85
+UNKNOWN_EVIDENCE_MB = 1.0
 ESTIMATE_MARGIN = 1.5
 
 
@@ -112,6 +132,65 @@ def source_signature(root: Path) -> str:
     return digest.hexdigest()
 
 
+def measured(field: str, platform: str, root: Path = ROOT) -> dict[str, float]:
+    """Committed per-case "seconds" or "evidence_mb" for the target platform; new cases are simply absent."""
+    path = root / "tools/ci/godot_case_seconds.json"
+    if not path.is_file():
+        return {}
+    document = performance_history.strict_json(path.read_bytes())
+    if document.get("schema") != CASE_SECONDS_SCHEMA:
+        raise ValueError("Unsupported Godot case seconds schema")
+    result = document[field]["windows" if platform in ("windows", "win32") else "linux"]
+    if not all(finite_positive(value) for value in result.values()):
+        raise ValueError("Godot case estimates must be finite and positive")
+    return result
+
+
+def lane_estimates(root: Path = ROOT) -> tuple[dict[str, float], frozenset[str]]:
+    """Measured busy cores per case, and the cases that failed while overlapped but passed alone."""
+    path = root / "tools/ci/godot_case_seconds.json"
+    if not path.is_file():
+        return {}, frozenset()
+    document = performance_history.strict_json(path.read_bytes())
+    lanes, alone = document.get("lanes", {}), document.get("alone", [])
+    if not all(finite_positive(value) for value in lanes.values()):
+        raise ValueError("Godot case lanes must be finite and positive")
+    return lanes, frozenset(alone)
+
+
+@dataclasses.dataclass(frozen=True, slots=True)
+class Load:
+    """Expected elapsed seconds of a shard: its serial cases, then its overlapping ones."""
+    serial: float = 0.0
+    overlapping: float = 0.0
+    longest: float = 0.0
+
+    def adding(self, cases) -> "Load":
+        load = self
+        for case in cases:
+            load = (Load(load.serial, load.overlapping + case.weight * min(case.lanes, LANES),
+                              max(load.longest, case.weight)) if case.lanes
+                    else Load(load.serial + case.weight, load.overlapping, load.longest))
+        return load
+
+    def seconds_with(self, other: "Load") -> float:
+        overlapping = (self.overlapping + other.overlapping) / (LANES * LANE_USE)
+        longest = self.longest if self.longest > other.longest else other.longest
+        return self.serial + other.serial + (longest if longest > overlapping else overlapping)
+
+    @property
+    def seconds(self) -> float:
+        return self.seconds_with(EMPTY_LOAD)
+
+    @property
+    def work(self) -> float:
+        """Divisible share of a complete suite, before any one case limits a shard."""
+        return self.serial + self.overlapping / (LANES * LANE_USE)
+
+
+EMPTY_LOAD = Load()
+
+
 def load_profile(path: Path = PROFILE) -> dict:
     try:
         result = performance_history.strict_json(path.read_bytes())
@@ -188,6 +267,9 @@ def estimate(name: str, fallback: float, profile: dict, *, root: Path = ROOT) ->
 
 def profile_identity(path: Path = PROFILE) -> dict:
     return {"path": path.name, "sha256": execution_telemetry.digest(path),
+            "lanes": LANES, "lane_use": LANE_USE,
+            "evidence_mb_per_shard": EVIDENCE_MB_PER_SHARD,
+            "case_seconds_sha256": execution_telemetry.digest(CASE_SECONDS),
             "algorithm": ALGORITHM, "target_case_seconds": TARGET_CASE_SECONDS,
             "max_cases_per_shard": MAX_CASES_PER_SHARD, "unknown_seconds": UNKNOWN_SECONDS,
             "estimate_margin": ESTIMATE_MARGIN}

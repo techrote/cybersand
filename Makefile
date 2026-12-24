@@ -67,8 +67,32 @@ all: test benchmark shared
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
 
-$(BUILD_DIR)/tests: $(CORE_SOURCES) $(CORE_HEADERS) $(TEST_SOURCES) $(TEST_HEADERS) | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) $(DEBUG_FLAGS) $(PHYSICAL_HASH_ORACLE_FLAGS) $(CORE_SOURCES) $(TEST_SOURCES) -o $@
+# One object per source, so the long compiler runs of these three binaries can overlap.
+# Flags, sources and link order are those of the former single command.
+NATIVE_TEST_OBJECTS := $(patsubst %.cpp,%.o,$(CORE_SOURCES) $(TEST_SOURCES))
+NATIVE_TEST_SAN_FLAGS := -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined
+NATIVE_TEST_TSAN_FLAGS := -O1 -g -fno-omit-frame-pointer -fsanitize=thread
+
+$(BUILD_DIR)/native-test-objects/debug/%.o: %.cpp $(CORE_HEADERS) $(TEST_HEADERS) Makefile
+	@mkdir -p $(@D)
+	$(CXX) $(COMMON_FLAGS) $(DEBUG_FLAGS) $(PHYSICAL_HASH_ORACLE_FLAGS) -c $< -o $@
+
+$(BUILD_DIR)/native-test-objects/sanitized/%.o: %.cpp $(CORE_HEADERS) $(TEST_HEADERS) Makefile
+	@mkdir -p $(@D)
+	$(CXX) $(COMMON_FLAGS) $(NATIVE_TEST_SAN_FLAGS) $(PHYSICAL_HASH_ORACLE_FLAGS) -c $< -o $@
+
+$(BUILD_DIR)/native-test-objects/tsan/%.o: %.cpp $(CORE_HEADERS) $(TEST_HEADERS) Makefile
+	@mkdir -p $(@D)
+	$(CXX) $(COMMON_FLAGS) $(NATIVE_TEST_TSAN_FLAGS) $(PHYSICAL_HASH_ORACLE_FLAGS) -c $< -o $@
+
+$(BUILD_DIR)/tests: $(addprefix $(BUILD_DIR)/native-test-objects/debug/,$(NATIVE_TEST_OBJECTS)) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) $(DEBUG_FLAGS) $^ -o $@
+
+$(BUILD_DIR)/tests_sanitized: $(addprefix $(BUILD_DIR)/native-test-objects/sanitized/,$(NATIVE_TEST_OBJECTS)) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) $(NATIVE_TEST_SAN_FLAGS) $^ -o $@
+
+$(BUILD_DIR)/tests_tsan: $(addprefix $(BUILD_DIR)/native-test-objects/tsan/,$(NATIVE_TEST_OBJECTS)) | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) $(NATIVE_TEST_TSAN_FLAGS) $^ -o $@
 
 $(BUILD_DIR)/benchmark: $(SIMULATION_SOURCES) $(CORE_HEADERS) $(BENCH_SOURCES) | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) $(RELEASE_FLAGS) $(SIMULATION_SOURCES) $(BENCH_SOURCES) -o $@
@@ -93,9 +117,6 @@ $(BUILD_DIR)/render_copy_benchmark: $(CORE_SOURCES) $(CORE_HEADERS) native/bench
 
 $(BUILD_DIR)/libcybersand.so: $(CORE_SOURCES) $(CORE_HEADERS) | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) $(RELEASE_FLAGS) -DCYBERSAND_BUILD_SHARED -fPIC -shared $(CORE_SOURCES) -o $@
-
-$(BUILD_DIR)/tests_sanitized: $(CORE_SOURCES) $(CORE_HEADERS) $(TEST_SOURCES) $(TEST_HEADERS) | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined $(PHYSICAL_HASH_ORACLE_FLAGS) $(CORE_SOURCES) $(TEST_SOURCES) -o $@
 
 # MEGAFLORA-PERFORMANCE-001: exact compact-epoch wrap, edit and restore coverage.
 # The verification macro scans every skipped chunk at wrap; production omits it.
@@ -449,9 +470,6 @@ physics-characterisation-test: $(BUILD_DIR)/physics_characterisation
 physics-characterisation-sanitize: $(BUILD_DIR)/physics_characterisation_sanitized
 	python3 tools/physics/test_characterisation_cli.py --executable $< --output $(BUILD_DIR)/physics-cli-validation/sanitized
 
-$(BUILD_DIR)/tests_tsan: $(CORE_SOURCES) $(CORE_HEADERS) $(TEST_SOURCES) $(TEST_HEADERS) | $(BUILD_DIR)
-	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=thread $(PHYSICAL_HASH_ORACLE_FLAGS) $(CORE_SOURCES) $(TEST_SOURCES) -o $@
-
 .PHONY: soliding-configuration-force
 soliding-configuration-force:
 
@@ -722,7 +740,7 @@ clean:
 		test_botanical_noop_cache test_botanical_noop_cache_sanitized \
 		test_epoch_clear_certificate test_epoch_clear_certificate_sanitized \
 		test_cumulative_mechanical_native test_cumulative_mechanical_native_sanitized)
-	rm -rf $(BUILD_DIR)/worldgen-objects $(BUILD_DIR)/soliding-objects $(BUILD_DIR)/objectshard-objects
+	rm -rf $(BUILD_DIR)/worldgen-objects $(BUILD_DIR)/soliding-objects $(BUILD_DIR)/objectshard-objects $(BUILD_DIR)/native-test-objects
 
 $(BUILD_DIR)/test_generation_typed: $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_typed_fields.o $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_spatial.o $(CORE_HEADERS) native/tests/test_generation_typed.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -pthread -Werror $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_typed_fields.o $(BUILD_DIR)/worldgen-objects/normal-threaded/generation_spatial.o native/tests/test_generation_typed.cpp -o $@

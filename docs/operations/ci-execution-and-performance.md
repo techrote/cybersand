@@ -77,14 +77,53 @@ grow to the hosted 256-job matrix limit. The admitted #976 foundation has 2,103
 Linux and 2,067 applicable Windows cases, originally planned in 132 and 130
 shards with a 16-case capacity. The Draft/HOLD
 [CI infrastructure increment](ci-performance-infrastructure-001/README.md)
-raises capacity to 32 while preserving every original execution contract and
-reserving capacity around the longest indivisible fixtures. Its current plan
-uses 67 Linux and 66 Windows shards. These counts are source-derived observations,
+raised capacity to 32 while preserving every original execution contract and
+reserving capacity around the longest indivisible fixtures. Its plan then
+used 67 Linux and 66 Windows shards. These counts are source-derived observations,
 not hard-coded qualification totals or measured campaign speedups. The two
 canonical matrices retain their already-authorized limit of 20 concurrent jobs
 per platform. A failed execution plan must leave both required coverage
 aggregates failed with an explicit missing-plan diagnostic; it cannot become a
 successful skipped gate.
+
+### Overlapping cases, warm caches and cheap reruns — 24 December 2026
+
+**Current:** `main` run 51418312341 took 61 minutes and 1,001 runner minutes. A 32-case cap
+made 141 jobs wait for 40 shared runners, each four-core runner ran one case at a time,
+hosted Windows compiled the same shaders again for nearly every graphical case, and
+every shard waited for a pinned library to be rebuilt.
+
+- **Shards.** [`godot_case_seconds.json`](../../tools/ci/godot_case_seconds.json) holds measured
+  seconds, evidence size and busy cores per case. The planner prefers one wave of jobs: 17
+  Linux and 22 Windows, the workflow's `max-parallel`. It keeps a shard's expected evidence
+  below 750 MiB, because the unchanged artifact transport refuses more than 1 GiB.
+- **Overlap.** Headless single-process cases share up to three cores. Graphical, linked and
+  listed `alone` cases run alone. Overlap never decides a failure: such a case runs again
+  alone, that run is its result, and the job summary names it. Add it to `alone` by
+  refreshing the estimates.
+- **Split cases.** `SPLIT_CASES` deals the independent items of a long fixture to several
+  cases by position (`godot/tests/support/case_part.gd`), so a new item always runs once.
+  The coast voyage runs as three overlapping legs; `full-coast-voyage.yml` keeps the
+  uninterrupted voyage on every push to `main`, where nobody waits for it.
+- **Caches.** SCons reuses `godot-cpp` objects only for identical source, headers and command;
+  the CyberSand extension is always compiled fresh. Each shard keeps the shaders it compiled.
+  Godot reuses one only for its exact source, options and driver.
+- **Reruns.** *Re-run failed jobs* repeats only what did not pass.
+  [`godot_shard_resume.py`](../../tools/ci/godot_shard_resume.py) reuses a case only from the same
+  run, source, runtime and assignment, and keeps the original receipt beside it. Both coverage
+  readers check every reused row against that receipt. *Re-run all jobs* repeats everything.
+- **Failures** are annotated as soon as they are decided and listed in the job summary.
+- **Desktop.** Hosted Windows cases share one desktop, so the runner returns the mouse
+  pointer to its starting position after each case that runs alone.
+- **Documentation.** The material catalogue tests run in two jobs through
+  [`run_unittests_parallel.py`](../../tools/ci/run_unittests_parallel.py), which fails unless every
+  assigned test ran exactly once.
+
+Refresh the estimates from the unopened shard artifact zips of a complete passing run:
+
+```sh
+python3 tools/ci/refresh_godot_case_seconds.py --root <run-zips>
+```
 
 ### Complete tested-source ancestry and bounded recovery
 
@@ -161,8 +200,13 @@ runtime custody and historical lock are unchanged. This is an acquisition
 route correction, not a new engine or permission to omit any case. Original
 failed campaigns remain failed; actual resulting-source runs are required.
 
-The six Native families retain the same 20 command obligations and scientific
-inputs; the two worldgen commands add output grouping as described below.
+The original Native families retain the same 20 command obligations and scientific
+inputs. **Current (24 December 2026):** the sanitized world-generation command runs in
+its own `worldgen-sanitize` job, the three registry binaries compile one object per source
+with four jobs, and [`run_native_cases.py`](../../tools/ci/run_native_cases.py) runs their 215
+registered cases side by side. It reports them in source order with a serial run's totals, so
+the independent reader is unchanged. A control removes only this scheduling and requires the
+original command and budget fingerprint. The paragraphs below describe the joined family.
 [Their planner](../../tools/ci/native_execution_policy.py) derives
 180/350/180/333/284/223-minute parents for TSan, normal, ASan, worldgen,
 soliding-normal and soliding-ASan respectively. The physics CLI inventory still
@@ -371,8 +415,8 @@ not establish an end-to-end turnaround percentage.
 
 ## Shared capacity and concurrency
 
-The GDExtension Linux and Windows regression matrices each use
-`max-parallel: 20`, following the owner's admission-013 instruction to prioritize
+The GDExtension Linux and Windows regression matrices use `max-parallel` 17
+and 22, divided by measured work and following the owner's admission-013 instruction to prioritize
 elapsed completion of the complete population with 40 standard hosted slots.
 These two matrices can request 40 slots; Native's six families and auxiliary
 jobs compete for the same account capacity. Matrix limits do not create an
@@ -691,6 +735,9 @@ workflow cannot produce a reported-success requirements observation.
 python3 tools/ci/test_execution_policy.py
 python3 tools/ci/test_execution_telemetry.py
 python3 tools/ci/test_godot_job_plan.py
+python3 tools/ci/test_refresh_godot_case_seconds.py
+python3 tools/ci/test_godot_shard_execution.py
+python3 tools/ci/test_run_unittests_parallel.py
 python3 tools/ci/test_verify_linux_godot_shards.py
 python3 tools/ci/test_performance_history.py
 python3 tools/ci/test_native_watchdogs.py

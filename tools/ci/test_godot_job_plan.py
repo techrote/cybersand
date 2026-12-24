@@ -32,12 +32,13 @@ class HostedBudgetTests(unittest.TestCase):
                 # The matrix grows with the discovered suite; 24 was a historical
                 # observation, not a safety boundary. Preserve the planner's
                 # expected-cost target, per-shard case cap and hosted matrix limit.
-                largest_unit = max(sum(case.weight for case in unit)
+                largest_unit = max(scheduling.Load().adding(unit).seconds
                                    for unit in runner.architecture_context.scheduling_units(cases))
-                self.assertEqual(result["planning_target_seconds"], max(300, largest_unit))
+                self.assertEqual(result["planning_target_seconds"], max(300, 0.7 * largest_unit))
                 self.assertEqual(result["largest_unit_estimate_seconds"], largest_unit)
                 minimum = max(math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD),
-                              math.ceil(sum(case.weight for case in cases) / result["planning_target_seconds"]))
+                              min(scheduling.PARALLEL_JOBS[platform],
+                                  math.ceil(scheduling.Load().adding(cases).work / result["planning_target_seconds"])))
                 self.assertGreaterEqual(result["shard_count"], min(len(cases), minimum))
                 self.assertLessEqual(result["shard_count"], min(len(cases), 256))
                 self.assertEqual(result["matrix"]["shard"], list(range(result["shard_count"])))
@@ -56,8 +57,12 @@ class HostedBudgetTests(unittest.TestCase):
                 self.assertLessEqual(result["execution_minutes"] * 60 + result["setup_artifact_seconds"]
                     + result["aggregate_headroom_seconds"], result["job_minutes"] * 60)
 
-    def test_growing_inventory_can_require_more_than_24_shards(self):
-        cases = [runner.Case(str(i), (), 1200, 15) for i in range(800)]
+    def test_growing_inventory_can_require_more_than_one_wave(self):
+        # Case capacity, not expected cost, is what may exceed the parallel limit.
+        cap = mock.patch.object(scheduling, "MAX_CASES_PER_SHARD", 20)
+        cap.start()
+        self.addCleanup(cap.stop)
+        cases = [runner.Case(str(i), (), 1200, 15) for i in range(40 * 20)]
         result = subject.plan(cases, platform="linux")
         self.assertEqual(result["shard_count"], 40)
         self.assertEqual(Counter(row["name"] for shard in result["shards"] for row in shard["cases"]),
@@ -67,7 +72,7 @@ class HostedBudgetTests(unittest.TestCase):
         self.assertTrue(all(shard["largest_case_allowance_seconds"] == subject.case_allowance(cases[0])
                             for shard in result["shards"]))
         for shard in result["shards"]:
-            self.assertEqual(len(shard["cases"]), 20)
+            self.assertEqual(len(shard["cases"]), scheduling.MAX_CASES_PER_SHARD)
             self.assertTrue(all(row["timeout_seconds"] == 1200 for row in shard["cases"]))
 
     def test_cannot_shorten_a_child_to_fit_a_small_parent(self):
@@ -103,8 +108,8 @@ class HostedBudgetTests(unittest.TestCase):
         cases += [runner.Case("ordinary_" + str(i), (str(i),), 1200, 100) for i in range(8)]
         result = subject.plan(cases, platform="linux")
         self.assertEqual(result["largest_unit_estimate_seconds"], 400)
-        self.assertEqual(result["planning_target_seconds"], 400)
-        self.assertEqual(result["shard_count"], 3)
+        self.assertEqual(result["planning_target_seconds"], 300)
+        self.assertEqual(result["shard_count"], 4)
         self.assertEqual(result["expected_case_seconds"], 1200)
         containing = [s for s in result["shards"] if any(c["name"] == "test_batch_lab_provider" for c in s["cases"])]
         self.assertEqual(len(containing), 1)
@@ -115,22 +120,22 @@ class HostedBudgetTests(unittest.TestCase):
 
     def test_long_atomic_case_does_not_count_as_several_parallel_jobs(self):
         cases = [runner.Case("long", (), 3940, 1200)]
-        cases += [runner.Case("short_" + str(i), (), 1200, 15) for i in range(31)]
+        cases += [runner.Case("short_" + str(i), (), 1200, 1) for i in range(scheduling.MAX_CASES_PER_SHARD - 1)]
         result = subject.plan(cases, platform="linux")
         self.assertEqual(result["shard_count"], 2)
-        self.assertEqual(result["expected_case_seconds"], 1665)
-        self.assertEqual(sorted(len(shard["cases"]) for shard in result["shards"]), [1, 31])
+        self.assertEqual(result["expected_case_seconds"], 1200 + scheduling.MAX_CASES_PER_SHARD - 1)
+        self.assertEqual(sorted(len(shard["cases"]) for shard in result["shards"]), [1, scheduling.MAX_CASES_PER_SHARD - 1])
         self.assertEqual(result["expected_critical_shard_seconds"], 1200)
-        self.assertEqual(sum(c["timeout_seconds"] for s in result["shards"] for c in s["cases"]), 3940 + 31 * 1200)
+        self.assertEqual(sum(c["timeout_seconds"] for s in result["shards"] for c in s["cases"]), 3940 + (scheduling.MAX_CASES_PER_SHARD - 1) * 1200)
         # Fill the ordinary bin; the next case must not collect behind the long
         # fixture, even though that bin's numerical case capacity is unused.
-        cases.append(runner.Case("new_unknown", (), 1200, scheduling.UNKNOWN_SECONDS))
+        cases.append(runner.Case("new_unknown", (), 1200, 1))
         extended = subject.plan(cases, platform="linux")
         self.assertEqual(extended["shard_count"], 2)
-        cases.append(runner.Case("next_unknown", (), 1200, scheduling.UNKNOWN_SECONDS))
+        cases.append(runner.Case("next_unknown", (), 1200, 1))
         extended = subject.plan(cases, platform="linux")
         self.assertEqual(extended["shard_count"], 3)
-        self.assertEqual(sum(len(s["cases"]) for s in extended["shards"]), 34)
+        self.assertEqual(sum(len(s["cases"]) for s in extended["shards"]), scheduling.MAX_CASES_PER_SHARD + 2)
         self.assertTrue(all(len(s["cases"]) <= scheduling.MAX_CASES_PER_SHARD for s in extended["shards"]))
 
     def test_indivisible_estimate_cannot_overrun_execution_boundary(self):
@@ -141,12 +146,8 @@ class HostedBudgetTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Incomplete Architecture context"):
             subject.plan(cases[:1], platform="linux")
 
-    def test_provisional_hints_preserve_actual_commands_watchdogs_and_dependency_units(self):
-        names = {"test_workbench_water_composition_native", "test_architecture_gameplay",
-                 "test_material_lab_ui", "test_material_lab_world", "test_persistent_area_advance_recovery",
-                 "test_persistent_area_hot_recovery"}
-        prior = {name: value for name, value in runner.CASE_WEIGHTS_SECONDS.items() if name not in names}
-        with mock.patch.dict(runner.CASE_WEIGHTS_SECONDS, prior, clear=True):
+    def test_measured_seconds_preserve_actual_commands_watchdogs_and_dependency_units(self):
+        with mock.patch.object(scheduling, "measured", return_value={}):
             before = runner.discover_cases()
         after = runner.discover_cases()
         def obligations(cases):
@@ -158,8 +159,58 @@ class HostedBudgetTests(unittest.TestCase):
         def units(cases):
             return [[c.name for c in unit] for unit in runner.architecture_context.scheduling_units(cases)]
         self.assertEqual(units(before), units(after))
-        changed = {a.name for a, b in zip(after, before) if a.weight != b.weight}
-        self.assertEqual(changed, names)
+        self.assertTrue(any(a.weight != b.weight for a, b in zip(after, before)))
+
+    def test_large_evidence_is_spread_below_the_upload_limit(self):
+        # Equal cost would otherwise put the two large writers wherever time balances.
+        cases = [runner.Case("big" + str(i), (), 1200, 1, evidence_mb=700) for i in range(3)]
+        cases += [runner.Case("small" + str(i), (), 1200, 300, evidence_mb=1) for i in range(6)]
+        shards, _ = runner.build_shard_plan(cases, 3)
+        self.assertEqual([sum(case.name.startswith("big") for case in shard) for shard in shards], [1, 1, 1])
+        # An estimate never refuses a plan, even when nothing has room.
+        shards, _ = runner.build_shard_plan(cases, 2)
+        self.assertEqual(sum(map(len, shards)), len(cases))
+        for platform in ("linux", "windows"):
+            evidence = {case.name: case.evidence_mb for case in runner.discover_cases(platform=platform)}
+            for shard in subject.platform_plan(platform)["shards"]:
+                self.assertLessEqual(sum(evidence[row["name"]] for row in shard["cases"]), scheduling.EVIDENCE_MB_PER_SHARD)
+
+    def test_platform_plan_does_not_depend_on_the_planning_host(self):
+        def shards(platform):
+            return [[(row["name"], row["estimated_seconds"]) for row in shard["cases"]]
+                    for shard in subject.platform_plan(platform)["shards"]]
+        for platform in ("linux", "windows"):
+            with self.subTest(platform=platform):
+                with mock.patch("sys.platform", "win32"):
+                    windows_host = shards(platform)
+                with mock.patch("sys.platform", "linux"):
+                    self.assertEqual(shards(platform), windows_host)
+
+    def test_expected_cost_never_plans_a_second_wave_of_jobs(self):
+        cases = [runner.Case(str(i), (), 1200, 300) for i in range(4 * 26)]
+        self.assertEqual(subject.plan(cases, platform="windows")["shard_count"], scheduling.PARALLEL_JOBS["windows"])
+        # Work that cannot fit one wave inside the hosted boundary still gets more jobs.
+        cases = [runner.Case(str(i), (), 1200, 7000) for i in range(3 * 26)]
+        self.assertGreater(subject.plan(cases, platform="windows")["shard_count"], scheduling.PARALLEL_JOBS["windows"])
+        source = (execution_policy.ROOT / ".github/workflows/gdextension.yml").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"^      max-parallel: ([0-9]+)$", source, re.M), [str(scheduling.PARALLEL_JOBS[name]) for name in ("windows", "linux")])
+
+    def test_committed_case_seconds_balance_each_platform(self):
+        for platform in ("linux", "windows"):
+            with self.subTest(platform=platform):
+                cases = runner.applicable_cases(runner.discover_cases(platform=platform), platform)
+                if platform == "windows":
+                    cases = [case for case in cases if runner.architecture_context.windows_applicable(case)]
+                measured = scheduling.measured("seconds", platform)
+                known = [case for case in cases if case.name in measured]
+                self.assertTrue(known)
+                for case in known:
+                    self.assertEqual(case.weight, measured[case.name] * scheduling.ESTIMATE_MARGIN)
+                estimates = [s["estimated_seconds"] for s in subject.plan(cases, platform=platform)["shards"]]
+                largest = max(scheduling.Load().adding(unit).seconds
+                              for unit in runner.architecture_context.scheduling_units(cases))
+                average = sum(estimates) / len(estimates)
+                self.assertLessEqual(max(estimates), max(largest, average * 1.15))
 
     def test_many_cheap_cases_cannot_all_collect_behind_expensive_bins(self):
         cases = [runner.Case("heavy" + str(i), (), 3940, 300) for i in range(16)]

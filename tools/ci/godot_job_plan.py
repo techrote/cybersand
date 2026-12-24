@@ -37,7 +37,7 @@ def plan(cases: list[runner.Case], *, platform: str) -> dict:
         raise ValueError("An estimated case exceeds the hosted execution boundary")
     runner.validate_shard_plan(cases, [cases])
     units = runner.architecture_context.scheduling_units(cases)
-    largest_unit = max(sum(case.weight for case in unit) for unit in units)
+    largest_unit = max(scheduling.Load().adding(unit).seconds for unit in units)
     if largest_unit > available:
         raise ValueError("An estimated indivisible unit exceeds the hosted execution boundary")
     # No fan-out can execute an indivisible producer/reopen component faster
@@ -45,19 +45,30 @@ def plan(cases: list[runner.Case], *, platform: str) -> dict:
     # setup/import jobs without splitting it. Preserve its full estimate, but
     # use the unavoidable unit cost as the lower bound on the target makespan.
     # Case capacity and the independent full-watchdog admission still apply.
-    target = max(scheduling.TARGET_CASE_SECONDS, largest_unit)
+    # Aim the other shards below that unit, so ordinary variation between hosted
+    # machines does not make them the last to finish. Only one wave is ever planned.
+    target = max(scheduling.TARGET_CASE_SECONDS, 0.7 * largest_unit)
     # A long indivisible fixture already fixes the earliest possible completion.
     # Reserve its bin when coalescing cheap cases so the larger case cap cannot
     # force an avoidable tail behind that fixture. The original child deadlines
     # remain independent of these scheduling estimates.
     critical_units = [unit for unit in units if largest_unit > scheduling.TARGET_CASE_SECONDS
-                      and sum(case.weight for case in unit) == largest_unit]
+                      and scheduling.Load().adding(unit).seconds == largest_unit]
     critical_capacity = len(critical_units) + math.ceil(
         (len(cases) - sum(len(unit) for unit in critical_units)) / scheduling.MAX_CASES_PER_SHARD)
     maximum = min(len(cases), 256)
     minimum = min(maximum, max(1,
-        math.ceil(sum(case.weight for case in cases) / target),
+        # A critical unit fills one shard by itself, not several target-sized ones.
+        len(critical_units) + math.ceil(scheduling.Load().adding(
+            [case for unit in units if unit not in critical_units for case in unit]).work / target),
         math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD), critical_capacity))
+    # Prefer one wave of jobs. The loop below still adds shards when case capacity
+    # or the hosted execution boundary needs them.
+    minimum = min(minimum, max(scheduling.PARALLEL_JOBS[platform], math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD)))
+    # Leave room to place the few cases whose evidence nearly fills a shard by itself.
+    minimum = min(maximum, max(minimum, math.ceil(
+        sum(case.evidence_mb for case in cases) / (0.8 * scheduling.EVIDENCE_MB_PER_SHARD))))
+    minimum = min(maximum, max(minimum, math.ceil(scheduling.Load().adding(cases).work / available)))
     for count in range(minimum, maximum + 1):
         try:
             shards, estimates = runner.build_shard_plan(cases, count)
@@ -93,13 +104,17 @@ def plan(cases: list[runner.Case], *, platform: str) -> dict:
             for index, shard in enumerate(shards)]}
 
 
+def platform_plan(platform: str) -> dict:
+    """Derive one platform's complete plan from source, whatever host asks for it."""
+    return plan([case for case in runner.discover_cases(platform=platform)
+                 if platform == "linux" or runner.architecture_context.windows_applicable(case)], platform=platform)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    cases = runner.discover_cases()
-    plans = {platform: plan([case for case in cases if platform == "linux" or runner.architecture_context.windows_applicable(case)], platform=platform)
-             for platform in ("linux", "windows")}
+    plans = {platform: platform_plan(platform) for platform in ("linux", "windows")}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(plans, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     for platform, value in plans.items():
