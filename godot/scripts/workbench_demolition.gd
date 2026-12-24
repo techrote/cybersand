@@ -5,6 +5,7 @@ extends Control
 ## fuse and reads the result back. It never moves a body, writes a cell or
 ## decides an outcome: supports, crossings and cargo are measured in the shared
 ## native World and its one Rapier space. Site data: tools/demolition/site.py.
+const Charges = preload("res://scripts/workbench_charges.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Catalog = preload("res://scripts/workbench_actor_catalog.gd")
 const Maps = preload("res://scripts/workbench_exemplar_maps.gd")
@@ -15,6 +16,8 @@ const REACH := 200.0
 const STEP := 10.0 # Tallest step the tracked machines climb.
 const GAP := 14.0
 const HEADROOM := 30.0
+const CREDIT_TURNS := 30
+const CUT_REFUSALS := {"nothing_to_cut":"Nothing here can be cut. Aim at a beam, post, slab or loose rubble.","too_thick":"Too thick to cut here."}
 const FALL_TICKS := 61.0 # Roof to road on the long wall.
 const PILOT := 1
 const CORE := 2
@@ -42,7 +45,9 @@ var _stock := false
 var _power_box: CheckButton
 var aboard := 0
 var restart_usec := 0
-var _fired: Array[int] = []
+var _charges := Charges.new()
+var _towed := false
+var _credit := 0 # Turns the core has sat still in a lift bay, for the ring on screen.
 var _over := 0
 var _baseline: Dictionary = {}
 var _tries := 0
@@ -202,7 +207,9 @@ func _adopt(request: Dictionary) -> void:
 	_loaded = false
 	_spilled = 0
 	lift = ""
-	_fired.clear()
+	_charges = Charges.new(site.blast.size())
+	_towed = false
+	_credit = 0
 	_over = 0
 	_tries = 0
 	_autoplay = bool(request.get("play",false))
@@ -294,24 +301,29 @@ func completed_step() -> void:
 	var bay := "high" if _zone("high").has_point(at+core) else "low" if _zone("lift").has_point(at+core) else ""
 	var parked: bool = (aboard > 30 or towing) and not bay.is_empty() and Vector2(wb.body_state(PILOT).linear_velocity).length() < 4.0
 	_lifting = _lifting+1 if parked else 0
-	if _lifting == 30 and (core_tick < 0 or (lift == "low" and bay == "high")):
+	var owed: bool = core_tick < 0 or (lift == "low" and bay == "high")
+	_credit = _lifting if owed else 0
+	if towing != _towed:
+		_towed = towing
+		_note("line",{"on":towing,"at":at+core})
+		if owed: _say("Line on the core. Haul it into a lift bay and stop." if towing else "Line off the core.")
+	if _lifting == CREDIT_TURNS and (core_tick < 0 or (lift == "low" and bay == "high")):
 		core_tick = tick
 		_note("core",{"at":at+core,"carried":aboard,"towed":towing,"lift":bay})
 		lift = bay
-		_say("Core on the high lift." if bay == "high" else "Core on the low lift. The high one pays more.")
+		_say("Core delivered: high lift." if bay == "high" else "Core delivered: low lift. The high one pays more.")
 	if fuse_tick < 0 and _zone("fuse").has_point(at):
 		fuse_tick = tick
 		_note("fuse",{"at":at})
 		_say("Fuse lit. Keep moving.")
 	if fuse_tick >= 0:
-		for index: int in site.blast.size():
-			var charge: Dictionary = site.blast[index]
+		var index := _charges.due(tick,func(i: int) -> bool:
+			var charge: Dictionary = site.blast[i]
 			# The keystone fills the pit ahead. A machine that outruns the clock drops it early.
-			var outrun: bool = charge.has("ahead") and at.x < float(charge.ahead)
-			if index in _fired or (tick < _blast_turn(index) and not outrun): continue
-			_fired.append(index)
+			return tick >= _blast_turn(i) or (charge.has("ahead") and at.x < float(charge.ahead)))
+		if index >= 0:
+			_charges.wait(index,tick)
 			_blast.call_deferred(index)
-			break # One cut a turn.
 	var state: Dictionary = wb.body_state(PILOT)
 	_over = _over+1 if absf(wrapf(float(state.get("rotation",0.0)),-PI,PI)) > 2.2 and Vector2(state.get("linear_velocity",Vector2.ZERO)).length() < 4.0 else 0
 	if _over == 90 and str(ride).begins_with("pixeltank"): _say("On your roof. Backspace restarts the shift.",9000)
@@ -339,8 +351,15 @@ func _blast(index: int) -> void:
 	if phase != Phase.PLAYING or not _controller().active(): return
 	var at: Array = site.blast[index].at
 	var result: Dictionary = _controller().cut(Vector2i(int(at[0]),int(at[1])))
-	_note("blast",{"charge":index+1,"accepted":result.get("accepted",false),"cells":result.get("removed_cells",0),"bodies":result.get("new_body_ids",[]),"usec":result.get("cut_usec",0)})
-	_say("Charge %d of %d" % [_fired.size(),site.blast.size()],900)
+	var before: int = _charges.rows[index].state
+	var state := _charges.settle(index,ticks(),result)
+	_note("blast",{"charge":index+1,"state":["waiting","fired","cleared","dud"][state],"accepted":result.get("accepted",false),"reason":str(result.get("reason","")),
+		"tries":_charges.rows[index].tries,"cells":result.get("removed_cells",0),"bodies":result.get("new_body_ids",[]),"usec":result.get("cut_usec",0)})
+	if before != Charges.WAITING: return
+	match state:
+		Charges.FIRED: _say("Charge %d of %d" % [_charges.count(Charges.FIRED),site.blast.size()],900)
+		Charges.CLEARED: _say("Charge %d: already cleared" % (index+1),1500)
+		Charges.DUD: _say("Charge %d did not go off" % (index+1),2500)
 
 
 ## One torch cut where the player points. The site has two rules and no hidden
@@ -353,7 +372,11 @@ func cut(cell: Vector2i) -> bool:
 		if row.has("aboard") and absf(cell.x-float(row.at[0])) < 12.0 and cell.y < int(row.at[1])+60:
 			var box: Array = row.aboard
 			if not Rect2(box[0],box[1],box[2],box[3]).has_point(at): return _refuse("Drive onto the cage until you touch its post.")
-	if phase == Phase.READY: _play()
+	# The clock starts with the first thing that happens, not the first click.
+	if phase == Phase.READY:
+		var plan: Dictionary = _controller().material.cut_plan(cell)
+		if not plan.get("accepted",false): return _refuse(CUT_REFUSALS.get(plan.get("reason",""),"Not ready to cut yet. Try again."))
+		_play()
 	var result: Dictionary = _controller().cut(cell)
 	if not result.get("accepted",false): return _refuse(str(result.get("message",result.get("reason","Cut refused."))))
 	cuts.append({"tick":ticks(),"at":[cell.x,cell.y],"cells":result.removed_cells,"body":result.body_id,"new":result.new_body_ids,"usec":result.get("cut_usec",0),"mark":_mark_at(cell)})
@@ -685,6 +708,7 @@ func _draw() -> void:
 				draw_line(tip,tip-Vector2(0,corner.y*6.0),ink,2)
 			if near: _tag(font,middle+Vector2(20,-6),str(row.name),ink,area)
 		_power_bar(place.call(at),scale_px)
+		if "core" in job.goals: _core_mark(font,place,scale_px,area)
 		if _plan.get("accepted",false):
 			var cut_ink := Color("ff6a3dcc")
 			if _plan.get("scrap",false): draw_arc(place.call(Vector2(_plan.from)),16.0,0.0,TAU,24,cut_ink,3.0)
@@ -710,6 +734,26 @@ func _power_bar(middle: Vector2, scale_px: Vector2) -> void:
 	draw_rect(Rect2(corner,Vector2(width,7)),Color("0a1620d8"))
 	draw_rect(Rect2(corner,Vector2(width*full,7)),Color("6de6db").lerp(Color("ff4a2e"),smoothstep(0.36,0.52,full)))
 	draw_line(corner+Vector2(width*0.5,-2),corner+Vector2(width*0.5,9),Color("ffe7b8"),2.0)
+
+
+# Where the core is, what holds it, and how close it is to counting. The ring
+# fills only while the core sits still in a bay; it empties when it moves.
+func _core_mark(font: Font, place: Callable, scale_px: Vector2, area: Rect2) -> void:
+	var core := _position(CORE)
+	var bay: String = "high" if _zone("high").has_point(core) else "lift" if _zone("lift").has_point(core) else ""
+	var done: bool = core_tick >= 0 and not (lift == "low" and bay == "high")
+	var ink := Color("6de6db") if not bay.is_empty() or done else TINT
+	for key: String in ["lift","high"]:
+		if core_tick >= 0 and (key == "lift" or lift == "high"): continue
+		var box := _zone(key)
+		var spot := Rect2(place.call(box.position),box.size*scale_px)
+		if area.intersects(spot): draw_rect(spot,Color(ink if key == bay else TINT,0.9 if key == bay else 0.3),false,2.0)
+	var middle: Vector2 = place.call(core)
+	if not area.grow(-8).has_point(middle): return
+	if _towed or not bay.is_empty() or done:
+		var words := "Delivered" if done else "Hold still" if not bay.is_empty() and (_towed or aboard > 0) else "Set it on the deck or hook it" if not bay.is_empty() else "Hooked"
+		_tag(font,middle+Vector2(16,26),words,ink,area)
+	if _credit > 0 and not done: draw_arc(middle,15.0,-PI*0.5,-PI*0.5+TAU*float(_credit)/CREDIT_TURNS,24,ink,4.0)
 
 
 func _tag(font: Font, at: Vector2, words: String, ink: Color, area: Rect2) -> void:
