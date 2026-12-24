@@ -1,0 +1,473 @@
+{
+  "source": "047a8d743f8f362712f8b4ebbdf8de6c606a5ba2",
+  "render": "OpenGL Compatibility GTX 1650 SUPER",
+  "ticks": [
+    0,
+    8,
+    32,
+    96
+  ],
+  "results": {
+    "FirebrickDry": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "104": 312,
+          "28": 1257
+        },
+        {
+          "104": 312,
+          "28": 1257
+        },
+        {
+          "104": 312,
+          "28": 1257
+        },
+        {
+          "104": 312,
+          "28": 1257
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lava_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": false
+    },
+    "FirebrickLava": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "104": 312,
+          "28": 1257,
+          "8": 1047
+        },
+        {
+          "104": 312,
+          "28": 1257,
+          "8": 1047
+        },
+        {
+          "104": 312,
+          "28": 1257,
+          "8": 1047
+        },
+        {
+          "104": 312,
+          "28": 1257,
+          "8": 1047
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lava_cells": [
+        1047,
+        1047,
+        1047,
+        1047
+      ],
+      "water_or_crop_changed": false
+    },
+    "IndustrialBrickDry": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "28": 1257,
+          "57": 312
+        },
+        {
+          "28": 1257,
+          "57": 312
+        },
+        {
+          "28": 1257,
+          "57": 312
+        },
+        {
+          "28": 1257,
+          "57": 312
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lava_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": false
+    },
+    "IndustrialBrickLava": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "28": 1257,
+          "57": 312,
+          "8": 1047
+        },
+        {
+          "28": 1257,
+          "57": 312,
+          "8": 1047
+        },
+        {
+          "28": 1257,
+          "57": 312,
+          "8": 1047
+        },
+        {
+          "28": 1257,
+          "57": 312,
+          "8": 1047
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lava_cells": [
+        1047,
+        1047,
+        1047,
+        1047
+      ],
+      "water_or_crop_changed": false
+    },
+    "WallDry": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "1": 312,
+          "28": 1257
+        },
+        {
+          "1": 312,
+          "28": 1257
+        },
+        {
+          "1": 312,
+          "28": 1257
+        },
+        {
+          "1": 312,
+          "28": 1257
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lava_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": false
+    },
+    "WallLava": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "1": 312,
+          "28": 1257,
+          "8": 1047
+        },
+        {
+          "1": 312,
+          "28": 1257,
+          "8": 1047
+        },
+        {
+          "1": 312,
+          "28": 1257,
+          "8": 1047
+        },
+        {
+          "1": 312,
+          "28": 1257,
+          "8": 1047
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lava_cells": [
+        1047,
+        1047,
+        1047,
+        1047
+      ],
+      "water_or_crop_changed": false
+    }
+  },
+  "frames": {
+    "FirebrickDry-t00.png": "ccdc4958bceda00991aa3f26c23270193ffc75b209c08abd2160b3d022bc7dfc",
+    "FirebrickDry-t08.png": "9684e5d46c4560d3500957dad2998bf8d2c3fd267fa74505852320e8a07afa20",
+    "FirebrickDry-t32.png": "b2dbfca4c3c42e939d87ffdc4e1e89453c718f9cc9915eefac6e436892e0aa57",
+    "FirebrickDry-t96.png": "99604b7e4a01fd897cebbb7d0675bd920110467bbaf2090a5b928cd547a0f97a",
+    "FirebrickLava-t00.png": "b683dc88551277c18e4e57e864f9dd3722efa461a225d59e1917b9830b6d05a6",
+    "FirebrickLava-t08.png": "256b4a9bdb59b456865f87164828062fcc8a63fb5cdaeccacdd15bbe8c34e52f",
+    "FirebrickLava-t32.png": "3b645b59293f7384eee10e73c941df39fde1df204277a67c9c38c47aa40f081a",
+    "FirebrickLava-t96.png": "29aef52fb69d30c73877937cc293135718144798d39883c63399df54c75a69df",
+    "IndustrialBrickDry-t00.png": "45c3b7617751f3d3275cc265d38886eaead9456739fdd1f03b36f0af6133c623",
+    "IndustrialBrickDry-t08.png": "75e6b798a9eb6afdc29fa25db2abd5bbdf7e98b30990298ee65fed660c2d5ca3",
+    "IndustrialBrickDry-t32.png": "cdc55e623ac05b19c65ab040a9bf0c27951b8894c129c78844c97eeac4c439c9",
+    "IndustrialBrickDry-t96.png": "7a37bb9394105547127add2517ec0cd9d67ee4416d1b2554bd92c185235638aa",
+    "IndustrialBrickLava-t00.png": "44c44d7db4e7222a9687e2ef4ad5afc6263bffa8d9fc77bfc608350c569a4364",
+    "IndustrialBrickLava-t08.png": "68f7e77b89deeb260da56ce8403d753685434015f73acf2caa119d620d589ccd",
+    "IndustrialBrickLava-t32.png": "bf12a8721d41f8739aa2888c12a6766616ac30e183e549bdaca79910e74c1326",
+    "IndustrialBrickLava-t96.png": "5e1b21d0ef98af7d99dc77976ed85e65fa6399af7beeb370df21c1d0a3c8c907",
+    "WallDry-t00.png": "59be595f8fdbbd03673d30e4d7f61290babfa458d28f7c2243dbf3ad51e46b18",
+    "WallDry-t08.png": "03ed6eacaa4d3e1bd2a6a70588ca1355a68cd2ee8d186ea746b0c9b284fe3cbe",
+    "WallDry-t32.png": "5de59532a883e63eac6483ba119d5643b5636e923b2a5d424257e87c9380df6d",
+    "WallDry-t96.png": "7cbf84a49bf5b21f76aac8bc1cd912076e4d135575c4daa0ecc8f9390aec60f1",
+    "WallLava-t00.png": "35f935f945d5cbfb9ba040b9e1c018d296721c28ae790a3e4ad6eb3ba994f61a",
+    "WallLava-t08.png": "5ce2c854ab893b003376b7563846431ff30dbda11d11c18006f9aaf3b7756243",
+    "WallLava-t32.png": "f050dc66670cc6ecaa9b0c1f7b0b15cd3a7fe5de7fa886983c2e09af46eac9c4",
+    "WallLava-t96.png": "c67ad4b9326c93df26d3448694351c51c1fee557ff52a382cc044f508df7b31f"
+  },
+  "exact_reset_and_headless_render_parity": true,
+  "visual_notes": {
+    "FirebrickDry": "Buff staggered joints stand unchanged.",
+    "FirebrickLava": "Buff brick silhouette and joints remain intact at the lava surface; no new material cells observed.",
+    "IndustrialBrickDry": "Dark red brick joints are distinguishable from the buff Firebrick.",
+    "IndustrialBrickLava": "Dark red brick silhouette remains intact at the lava surface; no new material cells observed.",
+    "WallDry": "Cool blue-grey wall reference retains the same shape.",
+    "WallLava": "Wall reference also remains intact against lava."
+  }
+}

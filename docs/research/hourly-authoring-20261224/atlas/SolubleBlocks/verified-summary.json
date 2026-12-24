@@ -1,0 +1,437 @@
+{
+  "source": "047a8d743f8f362712f8b4ebbdf8de6c606a5ba2",
+  "render": "OpenGL Compatibility GTX 1650 SUPER",
+  "ticks": [
+    0,
+    8,
+    32,
+    96
+  ],
+  "results": {
+    "RockSaltDry": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "106": 312,
+          "28": 1257
+        },
+        {
+          "106": 312,
+          "28": 1257
+        },
+        {
+          "106": 312,
+          "28": 1257
+        },
+        {
+          "106": 312,
+          "28": 1257
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": false
+    },
+    "RockSaltWet": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "106": 312,
+          "28": 1257,
+          "3": 1047
+        },
+        {
+          "106": 312,
+          "28": 1257,
+          "3": 1047
+        },
+        {
+          "106": 312,
+          "28": 1257,
+          "3": 1049
+        },
+        {
+          "106": 312,
+          "28": 1257,
+          "3": 1063
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        1047,
+        1047,
+        1049,
+        1063
+      ],
+      "right_water": [
+        364,
+        364,
+        364,
+        375
+      ],
+      "water_or_crop_changed": true
+    },
+    "SugarGlassDry": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "124": 312,
+          "28": 1257
+        },
+        {
+          "124": 312,
+          "28": 1257
+        },
+        {
+          "124": 312,
+          "28": 1257
+        },
+        {
+          "124": 312,
+          "28": 1257
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": false
+    },
+    "SugarGlassWet": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "124": 312,
+          "28": 1257,
+          "3": 1047
+        },
+        {
+          "124": 312,
+          "28": 1257,
+          "3": 1047
+        },
+        {
+          "124": 312,
+          "28": 1257,
+          "3": 1049
+        },
+        {
+          "124": 312,
+          "28": 1257,
+          "3": 1063
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        1047,
+        1047,
+        1049,
+        1063
+      ],
+      "right_water": [
+        364,
+        364,
+        364,
+        375
+      ],
+      "water_or_crop_changed": true
+    },
+    "WallDry": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "1": 312,
+          "28": 1257
+        },
+        {
+          "1": 312,
+          "28": 1257
+        },
+        {
+          "1": 312,
+          "28": 1257
+        },
+        {
+          "1": 312,
+          "28": 1257
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": false
+    },
+    "WallWet": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "1": 312,
+          "28": 1257,
+          "3": 1047
+        },
+        {
+          "1": 312,
+          "28": 1257,
+          "3": 1047
+        },
+        {
+          "1": 312,
+          "28": 1257,
+          "3": 1049
+        },
+        {
+          "1": 312,
+          "28": 1257,
+          "3": 1063
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        1047,
+        1047,
+        1049,
+        1063
+      ],
+      "right_water": [
+        364,
+        364,
+        364,
+        375
+      ],
+      "water_or_crop_changed": true
+    }
+  },
+  "frames": {
+    "RockSaltDry-t00.png": "183bb3e54522d7f7a1fb69b249c2f262f9787c9f3a6385c09cf60859602fb9f2",
+    "RockSaltDry-t08.png": "dd7f135f34d1d685826c10d952390d1591422ed1fd065efd3fe277b86740bd18",
+    "RockSaltDry-t32.png": "70812fa024c66a6c540588bf134c601d840190f64382f56bb2c0e1d0af7b0449",
+    "RockSaltDry-t96.png": "ce3b1c10050871057dd676b13aa8256b52bbe1dee8f6df25d41911b75ee243e1",
+    "RockSaltWet-t00.png": "eec3b88c89f86b921ec18d48868abf509be4e5efa535d025475f612cdfa7dd98",
+    "RockSaltWet-t08.png": "865e06eb5c52b87985d6b162dd98e1c64ac21126bf33aded82713ebae59db7ac",
+    "RockSaltWet-t32.png": "7ed9f1b972f208b93a5b5955431d7c77b53d28147e11b299edf998e2228490d6",
+    "RockSaltWet-t96.png": "c42334e40e93bb85e2f79302cf9cb0716faad205172d786ffc84db0bf51a3a36",
+    "SugarGlassDry-t00.png": "80da263b74a0e51daeef01fe3ef7f49f90cf4f94039e07bd2677366a787611b7",
+    "SugarGlassDry-t08.png": "8325839dee13bc1a4342e423a0fc5d7dee33f328db022f05f026e876b1ef0800",
+    "SugarGlassDry-t32.png": "42bc6a50b7b5485887c1b445c2feda00d547d6f5cd053129775fb473a157f3c2",
+    "SugarGlassDry-t96.png": "e78a569de68289fca403970ac5c71abee29e8057f2a80e39603d045d95dc3d77",
+    "SugarGlassWet-t00.png": "ed3b5678b94126fc0276a18e8b7df1f01b6a08539ab7985d02ac88b44f78f665",
+    "SugarGlassWet-t08.png": "4f928487bf6ce5141a6e14489a93004e6f502d53830779a8d57eeaded5f1f713",
+    "SugarGlassWet-t32.png": "98c9afed4bf56c7585546b0acdbafe31b4561bb7755efa08b36f2575eaaab591",
+    "SugarGlassWet-t96.png": "346701cfbf09a487fbc05ebf53225a300393aaad1f524907fe05afa4d966047a",
+    "WallDry-t00.png": "5ebc1e22df0ed3691e31d3b88e0cae0577a1f86ffdccc1c77c0c9fa35bbe8d7e",
+    "WallDry-t08.png": "1474456e271f778173a5421c2ca551928c93dfba2c65a0d7920888dadfaa0f23",
+    "WallDry-t32.png": "2b9a91ee03341219838a14cc74412b7a802382b0e64c631d62dcc2a2cfda1d70",
+    "WallDry-t96.png": "96ebe1d69b05740ead4a38d925204609814c37fc09790dc721f2981546945fa0",
+    "WallWet-t00.png": "37ebdd208af4beb62e2b0af87d69deaa471d700b31b9e911b855bedd16edd382",
+    "WallWet-t08.png": "04a1b26fe51d109de71652dd5c7e60b2acefc8a5c4a4d4d6471122a4275cf96a",
+    "WallWet-t32.png": "433d6e1d0cd8894115b3b72d4518d1aa9def61609d455435781f9ce9fe10d88d",
+    "WallWet-t96.png": "8fa1470e499bacda89d15ef84dfb9035f96cf7fc3dc903d4cebb65d7de79e885"
+  },
+  "exact_reset_and_headless_render_parity": true,
+  "visual_notes": {
+    "RockSaltDry": "Pink mottled block keeps the same silhouette in all dry captures.",
+    "RockSaltWet": "Pink block retains all 312 cells and exact mask at each sampled tick despite visibly contacting shallow Wave Flow. No brine or other product in crop; same occupied-water counts as wet wall.",
+    "SugarGlassDry": "Pale amber flecks are visible; the dry sample edges hold throughout.",
+    "SugarGlassWet": "Amber block retains all 312 cells and exact mask; water shifts around the edges, matching wet wall occupied-cell counts. No conversion observed through t96.",
+    "WallDry": "Dark rectangular wall pattern and all visible fixture pieces stay fixed.",
+    "WallWet": "Wall shape is unchanged; water surface shifts as in both wet test cases."
+  }
+}

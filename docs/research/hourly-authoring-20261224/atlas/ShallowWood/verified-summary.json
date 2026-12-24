@@ -1,0 +1,317 @@
+{
+  "source": "047a8d743f8f362712f8b4ebbdf8de6c606a5ba2",
+  "render": "OpenGL Compatibility GTX 1650 SUPER",
+  "ticks": [
+    0,
+    8,
+    32,
+    96
+  ],
+  "results": {
+    "PlywoodDry": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": false
+    },
+    "PlywoodWet": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        1047,
+        1047,
+        1049,
+        1063
+      ],
+      "right_water": [
+        364,
+        364,
+        364,
+        375
+      ],
+      "water_or_crop_changed": true
+    },
+    "DriftwoodDry": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": false
+    },
+    "DriftwoodWet": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        1047,
+        1047,
+        1049,
+        1063
+      ],
+      "right_water": [
+        364,
+        364,
+        364,
+        375
+      ],
+      "water_or_crop_changed": true
+    },
+    "WallDry": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": false
+    },
+    "WallWet": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        1047,
+        1047,
+        1049,
+        1063
+      ],
+      "right_water": [
+        364,
+        364,
+        364,
+        375
+      ],
+      "water_or_crop_changed": true
+    }
+  },
+  "frames": {
+    "PlywoodDry-t00.png": "de9bcfc47886965501567f8818e3ef69b2cabe48af2dd87403dc8e68243ba006",
+    "PlywoodDry-t08.png": "c2b7113a14b6956a546cf59eb59a920595c1524d99c419bd9a42313dc4525074",
+    "PlywoodDry-t32.png": "ee0b312e734aaf54af4f8f9af54cc6d03aada63655252c6a58df0a4b57c0bad6",
+    "PlywoodDry-t96.png": "ed7cacb71aaa00ba7a8893b7d291ce1a12d35a223d00cab690420e38302fb63b",
+    "PlywoodWet-t00.png": "c08d22f7f25cfe817495062428c1003555d194e49925d7e7f8b61cb1b4dba757",
+    "PlywoodWet-t08.png": "2f023c448b9b729c621c95e5ff1e0fd3c9c919649d4200169e0dc46644452c5c",
+    "PlywoodWet-t32.png": "47863cc4da67c7ebfada40dad97d6383adccbd3ff8b741c74fbc6c15299da357",
+    "PlywoodWet-t96.png": "dac54aacc021b427df409460a81ecc9f93be2f43513beb8d5be6f5881077f6e8",
+    "DriftwoodDry-t00.png": "0a50cc1eae1d4f5b3e8ee22c00be93439093c5b2503f249c425ff306d37e4df6",
+    "DriftwoodDry-t08.png": "fd4e651ba56861497ac266982b753d6aa4152c2bc80cda2884b998fd953f9135",
+    "DriftwoodDry-t32.png": "05fcd851a1fbb38d6f9f50a27b35e02f86ae9b72f7943102c3e12cab0d3a7949",
+    "DriftwoodDry-t96.png": "1e42e933aa11af85aeff525fcc982d310ab6b519aab4d156dcdc412af49b3bde",
+    "DriftwoodWet-t00.png": "801642aa8e14a622afbf1193082ae0d81dc6aa0c3ef16a8a3f9d7c6578ca222e",
+    "DriftwoodWet-t08.png": "36d1db193164705d40efc9dc28274dbde4f3352b2288103b3a0dffeb816d09ee",
+    "DriftwoodWet-t32.png": "3593c6d4568c3e464281501c29b6739269670fefe92efea5001822065d31d3db",
+    "DriftwoodWet-t96.png": "160b53603c8a22939aef9b55923609b561cbe12c7b93b4246d2cd94ce33024d8",
+    "WallDry-t00.png": "94dd2470092e80550c7ade1976b13c1a5cfd65139330e0859b40908e8edcef61",
+    "WallDry-t08.png": "d835908019195addc41b15c9c3a5f298e0f0faef27cbb31fb1ce90f410af9f63",
+    "WallDry-t32.png": "de480c535c78e2cdd1f33715eca6b6ad74ff311d074ffa269b0f726674ca955d",
+    "WallDry-t96.png": "b547a6195e5805f3472e82f5ec6abe0c4ac535a77af0625f9dbf217645b86b39",
+    "WallWet-t00.png": "896684941edc2353823da358baba73cbf8c0ada4ed3ca1203082b10e3629e0e8",
+    "WallWet-t08.png": "ead0914b83f156c5beaa7945b43d7dd0c975d8455be978d84ca1aa22d1734cc1",
+    "WallWet-t32.png": "013fdf7dcce024cd72c3433f45f370e8fd2b36e387cde5559a281a945a984b55",
+    "WallWet-t96.png": "33dd2b862893766b4826d1ed4868c0befbbed512b054618304522176e4bf8b62"
+  },
+  "exact_reset_and_headless_render_parity": true,
+  "visual_notes": {
+    "PlywoodDry": "Warm honey-grain with obvious vertical veneer seam.",
+    "PlywoodWet": "Warm veneer stays in place while a brighter blue waterline forms under it; not a floating body.",
+    "DriftwoodDry": "Gray-brown mottling, darker pores and a serrated grain. Unsupported painted cells stay in place.",
+    "DriftwoodWet": "Weathered gray-brown profile stays fixed like the wall control; ripples move around the lower edge.",
+    "WallDry": "Cool charcoal block joints distinguish masonry from both woods.",
+    "WallWet": "The brick silhouette is fixed while the same shallow ripples develop."
+  }
+}

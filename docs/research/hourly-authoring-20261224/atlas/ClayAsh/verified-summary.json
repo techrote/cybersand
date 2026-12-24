@@ -1,0 +1,317 @@
+{
+  "source": "047a8d743f8f362712f8b4ebbdf8de6c606a5ba2",
+  "render": "OpenGL Compatibility GTX 1650 SUPER",
+  "ticks": [
+    0,
+    8,
+    32,
+    96
+  ],
+  "results": {
+    "RawClayDry": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": false
+    },
+    "RawClayWet": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        1047,
+        1047,
+        1049,
+        1063
+      ],
+      "right_water": [
+        364,
+        364,
+        364,
+        375
+      ],
+      "water_or_crop_changed": true
+    },
+    "AshDry": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "material_changed": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          78.8077
+        ],
+        [
+          77.2981,
+          79.6282
+        ],
+        [
+          77.2981,
+          79.6282
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": true
+    },
+    "AshWet": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "material_changed": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1795,
+          70.9038
+        ],
+        [
+          77.1795,
+          70.9038
+        ],
+        [
+          77.1795,
+          70.9038
+        ]
+      ],
+      "water_cells": [
+        1047,
+        1047,
+        1047,
+        1064
+      ],
+      "right_water": [
+        364,
+        364,
+        364,
+        380
+      ],
+      "water_or_crop_changed": true
+    },
+    "WallDry": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": false
+    },
+    "WallWet": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        1047,
+        1047,
+        1049,
+        1063
+      ],
+      "right_water": [
+        364,
+        364,
+        364,
+        375
+      ],
+      "water_or_crop_changed": true
+    }
+  },
+  "frames": {
+    "RawClayDry-t00.png": "492b7b46a4372da2dbb2ec9611d1fac87dd1c58eaccd6120bffcdcbdf17f6437",
+    "RawClayDry-t08.png": "3543acc6587ec52686dba1eb70c7254ff77e943e0f058f782cb0261ba737b816",
+    "RawClayDry-t32.png": "7e768f2ec6b6482a6f7accfb5b9e3cec8e9b1e2b1d7fb8d552da428963617b67",
+    "RawClayDry-t96.png": "462d469576408a1e974e550287b1b5567ab14913faabd4bea1fdb6500ebac037",
+    "RawClayWet-t00.png": "7d336fa1ef3f2e7d0e9ecbeedf19e501c435333a4b7d6fab27f15df4d4169f06",
+    "RawClayWet-t08.png": "813acf44a6835194ea75fa27270294f0e9f09e903de1d4d29ec66adb191075e6",
+    "RawClayWet-t32.png": "03aa1924e0bf3af7307ee54d6eedfcc668a88699927e3a510ee6e14c3c8e4099",
+    "RawClayWet-t96.png": "450a04185ef8e0f7b030b8a7c65a81fd130d8000b7069286b42ebd7cf38a6b44",
+    "AshDry-t00.png": "9ec4d4c0bdad5420fa228657cb2a7ba9d3f8230ee8a95c3d4bdb92060d1c3cb7",
+    "AshDry-t08.png": "e0c752ead8f50c11733c61c330021be1b0113822a71ac2e74fdee88114270cfa",
+    "AshDry-t32.png": "582af6243d8ef647669ce2afa50c1cd05fae71be9d65df1e550b4b7339f356b7",
+    "AshDry-t96.png": "bbb80186b4ad9bd1ed1870980a8b345c045dd28842a530531b6e034ddf0f786c",
+    "AshWet-t00.png": "7dd3bbacc9709f4283023cf981c8be5db7dd276ff812f5b470d13f2fbf0a6aec",
+    "AshWet-t08.png": "7a73d265ef6541c495a65f85abf3362a7aa507c2889c3b3600052e04742247e8",
+    "AshWet-t32.png": "f0c5bc528f65f01f359883a71857da49702504bbf930e4b5266091e3d38cb8fa",
+    "AshWet-t96.png": "53c1ea88fa7d93ee68babf1583edeccb009f33c5f7ae370ddb84de1d40d8e67e",
+    "WallDry-t00.png": "73ab7669e0db71dd08fc6f9eb17b7df6f81317b898ec1f82aabcf5cf7ea9c12b",
+    "WallDry-t08.png": "e13d54e6b123b6dc732cd7fcd29220593005c455be81f91506815c7cfe142491",
+    "WallDry-t32.png": "1cef519194fef7ed7dd3cc3d7e005909efcf7bf09f6eba4d056be127f61018e1",
+    "WallDry-t96.png": "7273ba58265cf789d528fc0cc45f1e227d995586814caabf3b59f073d69a9985",
+    "WallWet-t00.png": "109c4f7da77d57f6683f00b5fb1176fc0c3fcc4e44c6bcb7ce428d6ae9d9d64b",
+    "WallWet-t08.png": "f76e31d6fdb0ed5fd459a5139351eaa2d0982032c5a328b7eca1ae5bf86b77c4",
+    "WallWet-t32.png": "5e03c8c0864e16b9ca49521eec0781f660fcb881a6f7e52668091eb51ca69a49",
+    "WallWet-t96.png": "69e94b9bc699910bc3c788f3edf9402d471cb8f75edbb7b70c9fb610e914b0b5"
+  },
+  "exact_reset_and_headless_render_parity": true,
+  "visual_notes": {
+    "RawClayDry": "The terracotta silhouette stays suspended and unchanged.",
+    "RawClayWet": "Clay remains fixed at the surface; this test does not establish infiltration.",
+    "AshDry": "Ash settles onto the trough as a broad triangular pile; centroid descends 8.82 cells.",
+    "AshWet": "With shallow water, ash reshapes at the surface and its centroid descends only 0.10 cells here. Not a mass or buoyancy coefficient claim.",
+    "WallDry": "Dark brick silhouette remains static as the negative control.",
+    "WallWet": "Wall silhouette stays fixed as the water surface redistributes."
+  }
+}

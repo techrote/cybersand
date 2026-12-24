@@ -1,0 +1,461 @@
+{
+  "source": "047a8d743f8f362712f8b4ebbdf8de6c606a5ba2",
+  "render": "OpenGL Compatibility GTX 1650 SUPER",
+  "ticks": [
+    0,
+    8,
+    32,
+    96
+  ],
+  "results": {
+    "MeadowGrassDry": {
+      "material_cells": [
+        4,
+        219,
+        983,
+        1561
+      ],
+      "crop_material_counts": [
+        {
+          "173": 4,
+          "28": 1072,
+          "56": 648
+        },
+        {
+          "173": 219,
+          "28": 1072,
+          "56": 570
+        },
+        {
+          "173": 983,
+          "28": 1072,
+          "56": 490
+        },
+        {
+          "173": 1561,
+          "28": 1072,
+          "56": 489
+        }
+      ],
+      "material_changed": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "material_center": [
+        [
+          77.5,
+          78.0
+        ],
+        [
+          76.7352,
+          76.6347
+        ],
+        [
+          78.7172,
+          71.2818
+        ],
+        [
+          84.0858,
+          64.706
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": true
+    },
+    "MeadowGrassWet": {
+      "material_cells": [
+        4,
+        82,
+        162,
+        163
+      ],
+      "crop_material_counts": [
+        {
+          "173": 4,
+          "28": 1072,
+          "3": 404,
+          "56": 648
+        },
+        {
+          "173": 82,
+          "28": 1072,
+          "3": 426,
+          "56": 570
+        },
+        {
+          "173": 162,
+          "28": 1072,
+          "3": 454,
+          "56": 490
+        },
+        {
+          "173": 163,
+          "28": 1072,
+          "3": 467,
+          "56": 489
+        }
+      ],
+      "material_changed": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "material_center": [
+        [
+          77.5,
+          78.0
+        ],
+        [
+          78.7805,
+          79.3537
+        ],
+        [
+          78.6914,
+          79.6049
+        ],
+        [
+          79.0368,
+          79.6012
+        ]
+      ],
+      "water_cells": [
+        404,
+        426,
+        454,
+        467
+      ],
+      "right_water": [
+        6,
+        24,
+        69,
+        127
+      ],
+      "water_or_crop_changed": true
+    },
+    "MarshReedDry": {
+      "material_cells": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "crop_material_counts": [
+        {
+          "174": 4,
+          "28": 1072,
+          "56": 648
+        },
+        {
+          "174": 4,
+          "28": 1072,
+          "56": 648
+        },
+        {
+          "174": 4,
+          "28": 1072,
+          "56": 648
+        },
+        {
+          "174": 4,
+          "28": 1072,
+          "56": 648
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.5,
+          78.0
+        ],
+        [
+          77.5,
+          78.0
+        ],
+        [
+          77.5,
+          78.0
+        ],
+        [
+          77.5,
+          78.0
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": false
+    },
+    "MarshReedWet": {
+      "material_cells": [
+        4,
+        82,
+        162,
+        163
+      ],
+      "crop_material_counts": [
+        {
+          "174": 4,
+          "28": 1072,
+          "3": 404,
+          "56": 648
+        },
+        {
+          "174": 82,
+          "28": 1072,
+          "3": 426,
+          "56": 570
+        },
+        {
+          "174": 162,
+          "28": 1072,
+          "3": 454,
+          "56": 490
+        },
+        {
+          "174": 163,
+          "28": 1072,
+          "3": 467,
+          "56": 489
+        }
+      ],
+      "material_changed": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "material_center": [
+        [
+          77.5,
+          78.0
+        ],
+        [
+          78.7805,
+          79.3537
+        ],
+        [
+          78.6914,
+          79.6049
+        ],
+        [
+          79.0368,
+          79.6012
+        ]
+      ],
+      "water_cells": [
+        404,
+        426,
+        454,
+        467
+      ],
+      "right_water": [
+        6,
+        24,
+        69,
+        127
+      ],
+      "water_or_crop_changed": true
+    },
+    "GiantKelpDry": {
+      "material_cells": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "crop_material_counts": [
+        {
+          "178": 4,
+          "28": 1072,
+          "56": 648
+        },
+        {
+          "178": 4,
+          "28": 1072,
+          "56": 648
+        },
+        {
+          "178": 4,
+          "28": 1072,
+          "56": 648
+        },
+        {
+          "178": 4,
+          "28": 1072,
+          "56": 648
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.5,
+          78.0
+        ],
+        [
+          77.5,
+          78.0
+        ],
+        [
+          77.5,
+          78.0
+        ],
+        [
+          77.5,
+          78.0
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": false
+    },
+    "GiantKelpWet": {
+      "material_cells": [
+        4,
+        82,
+        162,
+        163
+      ],
+      "crop_material_counts": [
+        {
+          "178": 4,
+          "28": 1072,
+          "3": 404,
+          "56": 648
+        },
+        {
+          "178": 82,
+          "28": 1072,
+          "3": 426,
+          "56": 570
+        },
+        {
+          "178": 162,
+          "28": 1072,
+          "3": 454,
+          "56": 490
+        },
+        {
+          "178": 163,
+          "28": 1072,
+          "3": 467,
+          "56": 489
+        }
+      ],
+      "material_changed": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "material_center": [
+        [
+          77.5,
+          78.0
+        ],
+        [
+          78.7805,
+          79.3537
+        ],
+        [
+          78.6914,
+          79.6049
+        ],
+        [
+          79.0368,
+          79.6012
+        ]
+      ],
+      "water_cells": [
+        404,
+        426,
+        454,
+        467
+      ],
+      "right_water": [
+        6,
+        24,
+        69,
+        127
+      ],
+      "water_or_crop_changed": true
+    }
+  },
+  "frames": {
+    "MeadowGrassDry-t00.png": "c9ef6de9ab06e6633bd5943b1a95221d4b2aaf1b6c50008b9e821af0e8c63e79",
+    "MeadowGrassDry-t08.png": "1b76db3d99dd550599e9e49eebd0c370ae94e9886a82e7e57974cd0a641cb2a2",
+    "MeadowGrassDry-t32.png": "b6d5475bfc9d2dc880eaabb63e8aed1f7aff2a7b2261fe406f1da2552564945e",
+    "MeadowGrassDry-t96.png": "68677beb272afa1368d7bc192b00ffeb56c7a4a2e0f7dc3b929013fd0ed44847",
+    "MeadowGrassWet-t00.png": "1c92e2767815f7e98aa68d6c4474f2b8c2c649ec0fb5970167fe1099aec29561",
+    "MeadowGrassWet-t08.png": "e32c069d02fb7e80bb212d4983b7acc8e4e34517834d1c5ff434c0e9f0d73cb3",
+    "MeadowGrassWet-t32.png": "b1fd8be17887847a02c18777a893e7b81dd8166a3e8ca5a6e38ad8bdb729bf7d",
+    "MeadowGrassWet-t96.png": "32809a2af247af52537f1e03418d99a02e1d9db66fb59f75b0010543d986715c",
+    "MarshReedDry-t00.png": "d269662b79dfef857b7ef292eec1450a5e658321d0e9e8ae309802aba0d17166",
+    "MarshReedDry-t08.png": "5142708592563944ebe6e888cf7e9f3e2430bed4863a82cc4f7a0337db456e6f",
+    "MarshReedDry-t32.png": "f39300f130df27f0fc924f3c7ac5fe3535ae3c0280011b06882efabddc0182a8",
+    "MarshReedDry-t96.png": "4fc77e5450e1a8c9bf81c796b454614f1ca28176ae5e991fa3b780020264ecb0",
+    "MarshReedWet-t00.png": "6ba96d3cca24b4199dde65b325898f7c245701a00cfab5e8622512025b65011b",
+    "MarshReedWet-t08.png": "6712114e1fa3b3b58933c85a712516e13a422e27d9c638089b6e03c048148348",
+    "MarshReedWet-t32.png": "ff1bf4df60479562743de0502bc53777fd45ffd5f9ca333b39d8e5fb7a3c6f56",
+    "MarshReedWet-t96.png": "657dfe689e8639a7374a31e2a01d47ad2001fe769127da3458bafc065d648eac",
+    "GiantKelpDry-t00.png": "94db22ccacb84399471c9e8d8b57f3d9fb18fa8aebd6e1e1a43e223f7657ebc1",
+    "GiantKelpDry-t08.png": "06776c6b055a022237ed252d0a4225a98f49cef0d5e44dd95853e980913f6434",
+    "GiantKelpDry-t32.png": "1c30e9c1788dae0b87e0e8c059fc20e5334c597130a8900af25df03988558558",
+    "GiantKelpDry-t96.png": "91b5d87a4cc444d54d413a14a0fd26210d5114b43c6eb6bed9055dda67ce41a0",
+    "GiantKelpWet-t00.png": "7400402aaa734e9f759c992b99af99615e56cd8d456d8325dccda9f0b9fe7eca",
+    "GiantKelpWet-t08.png": "099568bb61865cf3417b962f125efbb2ae7871f4da1234104a2f8bdbfca0577f",
+    "GiantKelpWet-t32.png": "965d6d47165a1dd8dd733e41d84e9d8b810a645ac7cbe26cdc3c09b68a3e3c6a",
+    "GiantKelpWet-t96.png": "6c6b018f0850d02e2dc0ef2cd2be133c3b8cb0d6168918700cb5ca3cc844a87b"
+  },
+  "exact_reset_and_headless_render_parity": true,
+  "visual_notes": {
+    "MeadowGrassDry": "Tall bright green blades fill the bank by t96; 1,561 cells in the sampled crop.",
+    "MeadowGrassWet": "Shallow water restricts this start to low growth; 163 cells at t96.",
+    "MarshReedDry": "Four original cells remain; no visible shoots.",
+    "MarshReedWet": "Wet start spreads to 163 cells along/under the shallow bank; no emergent culms in this setup.",
+    "GiantKelpDry": "Four original cells remain; no visible shoots.",
+    "GiantKelpWet": "Wet start spreads to 163 cells along/under the shallow bank; no tall fronds in this setup."
+  }
+}

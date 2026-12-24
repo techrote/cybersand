@@ -1,0 +1,437 @@
+{
+  "source": "047a8d743f8f362712f8b4ebbdf8de6c606a5ba2",
+  "render": "OpenGL Compatibility GTX 1650 SUPER",
+  "ticks": [
+    0,
+    8,
+    32,
+    96
+  ],
+  "results": {
+    "PackedSnowDry": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "105": 312,
+          "28": 1257
+        },
+        {
+          "105": 312,
+          "28": 1257
+        },
+        {
+          "105": 312,
+          "28": 1257
+        },
+        {
+          "105": 312,
+          "28": 1257
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": false
+    },
+    "PackedSnowWet": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "105": 312,
+          "28": 1257,
+          "3": 1047
+        },
+        {
+          "105": 312,
+          "28": 1257,
+          "3": 1047
+        },
+        {
+          "105": 312,
+          "28": 1257,
+          "3": 1049
+        },
+        {
+          "105": 312,
+          "28": 1257,
+          "3": 1063
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        1047,
+        1047,
+        1049,
+        1063
+      ],
+      "right_water": [
+        364,
+        364,
+        364,
+        375
+      ],
+      "water_or_crop_changed": true
+    },
+    "SlushDry": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "21": 312,
+          "28": 1257
+        },
+        {
+          "21": 312,
+          "28": 1257
+        },
+        {
+          "21": 312,
+          "28": 1257
+        },
+        {
+          "21": 312,
+          "28": 1257
+        }
+      ],
+      "material_changed": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          78.8077
+        ],
+        [
+          77.2468,
+          80.1378
+        ],
+        [
+          77.2821,
+          81.0064
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": true
+    },
+    "SlushWet": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "21": 312,
+          "28": 1257,
+          "3": 1047
+        },
+        {
+          "21": 312,
+          "28": 1257,
+          "3": 1076
+        },
+        {
+          "21": 312,
+          "28": 1257,
+          "3": 1095
+        },
+        {
+          "21": 312,
+          "28": 1257,
+          "3": 1104
+        }
+      ],
+      "material_changed": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          78.8077
+        ],
+        [
+          77.2981,
+          79.6282
+        ],
+        [
+          77.2981,
+          79.6282
+        ]
+      ],
+      "water_cells": [
+        1047,
+        1076,
+        1095,
+        1104
+      ],
+      "right_water": [
+        364,
+        364,
+        374,
+        450
+      ],
+      "water_or_crop_changed": true
+    },
+    "WallDry": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "1": 312,
+          "28": 1257
+        },
+        {
+          "1": 312,
+          "28": 1257
+        },
+        {
+          "1": 312,
+          "28": 1257
+        },
+        {
+          "1": 312,
+          "28": 1257
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "right_water": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "water_or_crop_changed": false
+    },
+    "WallWet": {
+      "material_cells": [
+        312,
+        312,
+        312,
+        312
+      ],
+      "crop_material_counts": [
+        {
+          "1": 312,
+          "28": 1257,
+          "3": 1047
+        },
+        {
+          "1": 312,
+          "28": 1257,
+          "3": 1047
+        },
+        {
+          "1": 312,
+          "28": 1257,
+          "3": 1049
+        },
+        {
+          "1": 312,
+          "28": 1257,
+          "3": 1063
+        }
+      ],
+      "material_changed": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "material_center": [
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ],
+        [
+          77.1923,
+          70.8077
+        ]
+      ],
+      "water_cells": [
+        1047,
+        1047,
+        1049,
+        1063
+      ],
+      "right_water": [
+        364,
+        364,
+        364,
+        375
+      ],
+      "water_or_crop_changed": true
+    }
+  },
+  "frames": {
+    "PackedSnowDry-t00.png": "c28ecfc3fd5bccf522209a835312af6ecf32ab31a4fbec3d5ae0925833cbf20d",
+    "PackedSnowDry-t08.png": "308404fcfa65fd76b7545c79ccec3a631ea70ba4cfb1e3cd7c7abf0fc81ef134",
+    "PackedSnowDry-t32.png": "589e06674ac5a46ef9073648d548f71ca6ece618027a8b2a4a2c85158950445e",
+    "PackedSnowDry-t96.png": "cf7ab87adf62b9b85de9ab70000fb3ddb718e498f41bab06880f085ec83e493c",
+    "PackedSnowWet-t00.png": "999d9a832592c47642beace193727efa79df9e06da97e4a5acf3d6c557675d92",
+    "PackedSnowWet-t08.png": "4059f7fa5ae63068344e4f04f3635f931d633938888d4163c31d727cbc31e8bd",
+    "PackedSnowWet-t32.png": "5162064d0c98d5923d7e5fec42e0418dccc1e86fc5e2ed65f8b4677bcea3a237",
+    "PackedSnowWet-t96.png": "a724e1991807ab5b7fb5941ec872a4386b00c11dfa363a8c851cb7f8d828db12",
+    "SlushDry-t00.png": "7b74f8d40caf836073008aa6ab079a350aba792466394605b20c67be191cc92d",
+    "SlushDry-t08.png": "a93998e4014ba55c981a15f96eb92ce6d4a1127e63efc40fe0ebad2ae63b2d68",
+    "SlushDry-t32.png": "abd629d44250e21d1b6a2be072993f108df8bca6664d628f6e6b6f0be32103b3",
+    "SlushDry-t96.png": "975f0801c1b007c3f051eef2ed4cba61253348248307dd34649f09852cdc7dd3",
+    "SlushWet-t00.png": "63f6b65ea8728eb7ad80ff77cb1e3d68cd99e6f350ddf9b16fd4cc5cc86424a7",
+    "SlushWet-t08.png": "68cf0da5365fa646aa7c25b6c1e67f253362b603010f102fa30426c87aa468d8",
+    "SlushWet-t32.png": "a1d81196b7e516de1e8230a1a8b611d0098ced99d580ebb944035048078efde5",
+    "SlushWet-t96.png": "0899f96aca94c0f2b7b28c2aa0d4c055b676658202693e480691b30bc16a83cd",
+    "WallDry-t00.png": "9d3be2b1fa5c012e845a0cc422f6b1d6c10076a6ec97a3e0264ad0f455c1311c",
+    "WallDry-t08.png": "0e6b037911597c7a238e2b6eae80b46e2ae4c6408fc27cd2e4994f21a9092949",
+    "WallDry-t32.png": "a0b9b24880f2ab76953d44ee3e3bf2f6e8a464da003ae4c80f721e9bcf65cb6e",
+    "WallDry-t96.png": "9aca2902242e7cda7ef91cd11f66419b17d1d6b81a034649c83d5f40f1c3b8f1",
+    "WallWet-t00.png": "2b4e8ada0c63844c2355797d866f8785a87a2dffd28e1589165bad71641afffc",
+    "WallWet-t08.png": "e2830341b56aa51ceb7ce07276fc125d91abc4eb2ff3c15a70532802adf53c57",
+    "WallWet-t32.png": "0218009db86ab5ddff692f7a4124847446145f9f1135c4cbb878d501856dc048",
+    "WallWet-t96.png": "9679c82f82561bb46b461d51647f5e3b3a3ec92b04381fb6ef9f8f121d09a1f6"
+  },
+  "exact_reset_and_headless_render_parity": true,
+  "visual_notes": {
+    "PackedSnowDry": "White block retains exact shape above empty basin.",
+    "WallWet": "Wall shape stays fixed; water surface remains nearly level compared with wet Slush.",
+    "PackedSnowWet": "White block retains exact shape when water meets its bottom half.",
+    "SlushDry": "Blue granular material spreads as a low pile.",
+    "WallDry": "Dry wall retains shape.",
+    "SlushWet": "Material packs into a steeper submerged pile, separate from the blue water."
+  }
+}
