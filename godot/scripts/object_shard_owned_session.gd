@@ -424,6 +424,9 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 			"sequence":_accepted_sequence + 1,"target_step":_manual_step_count + 1,"commands":commands})
 		if not submitted.get("accepted",false):
 			return submitted
+	if solver_steps != _shared_steps:
+		if not _native_world.object_shard_set_motion_share(solver_steps): return {"accepted":false,"reason":"native_motion_share"}
+		_shared_steps = solver_steps
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("before_begin")
 	var admitted: Dictionary = begin_interval(segment_count)
@@ -448,6 +451,7 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 
 
 var _closing_turn: bool = false
+var _shared_steps: int = 1 # The solver steps native was last told one motion stands for.
 
 
 func finish_material_interval() -> Dictionary:

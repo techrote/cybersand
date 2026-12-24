@@ -440,8 +440,7 @@ Result Coordinator::accept_motion_with_micro(std::span<const PoseSample> poses,
                 std::isfinite(radius) && radius>0 && std::isfinite(rotation_radius) && rotation_radius>0};
             return domain;
         }();
-        const auto compact_envelope=contact::motion_envelope(compact_domain,
-            config_.max_translation_per_step,config_.max_rotation_per_step);
+        const auto compact_envelope=motion_envelope(compact_domain);
         const auto compact_sweep=contact::plan_sweep(
             {before.x,before.y,before.rotation},
             {observation.x,observation.y,observation.rotation},

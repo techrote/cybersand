@@ -46,6 +46,7 @@ var slots := BODIES       # What this World was opened with.
 var bodies := 0            # What the viewer asked for. 0 leaves it to the tier.
 var waits := PackedInt32Array() # Turns each failed floor stood before a body was free for it.
 var water := ""            # The viewer's choice of Water law, or the tier's.
+var one_update := true     # The solver may take several steps a turn; the World hears of them once.
 var fall := 0              # 0 is the tower as drawn. Any other number is another one, a little stronger here and weaker there.
 var events: Array = []
 var pieces := {}           # body id -> what the show knows about it
@@ -437,7 +438,9 @@ func _turn_finished() -> void:
 	_read_joints(tick)
 	_let_go(model.advance())
 	_one_edit(tick)
-	if crew.members.is_empty(): ctl().segment_count = _substeps() # Machines keep their own four.
+	if crew.members.is_empty(): # Machines keep their own four.
+		ctl().segment_count = 1 if one_update else _substeps()
+		ctl().solver_steps = _substeps() if one_update else 1
 	elif is_instance_valid(wb.host.physical_actor_session): crew.step(wb.host.physical_actor_session,tick,wb.pilot_id())
 
 

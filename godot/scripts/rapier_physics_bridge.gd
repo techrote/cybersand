@@ -887,11 +887,17 @@ func _destroy_chunk_hard_surface_colliders() -> void:
 	_pending_hard_surface_chunks = 0
 
 
+## Solver steps inside one step of this bridge. They share its time and no one sees
+## between them, so a force put on for one step would end after the first: only for
+## a space that carries no such forces.
+var solver_steps: int = 1
+
+
 func step() -> void:
 	if not _initialized:
 		return
 	var step_start_usec: int = Time.get_ticks_usec()
-	ClassDB.class_call_static(EXPECTED_SERVER_CLASS, &"space_step", _space, fixed_delta())
+	for _part: int in solver_steps: ClassDB.class_call_static(EXPECTED_SERVER_CLASS, &"space_step", _space, fixed_delta()/solver_steps)
 	_last_step_time_ms = float(Time.get_ticks_usec() - step_start_usec) / 1000.0
 	_manual_step_count += 1
 

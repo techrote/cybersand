@@ -701,6 +701,15 @@ public:
     // Every so many ticks, solid crumbs that hang on nothing (see loose_specks) turn
     // to rubble by themselves. Zero, the default, leaves them.
     static constexpr std::uint32_t kSpeckCells = 24;
+    // How many solver steps one accepted motion stands for. A turn may be solved in
+    // several steps and told to the World once; a piece may then have come that
+    // much further. 1, the default, is one step for one motion.
+    static constexpr std::uint32_t kMotionShareMaximum=4;
+    bool set_motion_share(std::uint32_t steps) noexcept {
+        if (!attached_ || steps==0 || steps>kMotionShareMaximum) return false;
+        motion_share_=steps;return true;
+    }
+    [[nodiscard]] std::uint32_t motion_share() const noexcept {return motion_share_;}
     void set_speck_pace(std::uint32_t ticks) noexcept {speck_pace_=attached_ ? ticks : 0U;}
     // A part of at most this many cells that comes off turns to native rubble there
     // and then, and never takes a body. Zero, the default, makes a body of each.
@@ -1155,6 +1164,8 @@ private:
     std::uint64_t survey_tick_{};
     std::uint32_t speck_pace_{};
     void shatter_specks();
+    std::uint32_t motion_share_{1};
+    [[nodiscard]] contact::Envelope motion_envelope(const contact::MotionDomain& domain) const noexcept;
     std::array<std::uint32_t,3> rubble_keep_{100,100,100};
     [[nodiscard]] bool survives(RubbleCause cause,std::uint64_t cell) const noexcept;
     Outcome shed_island(Handle handle);

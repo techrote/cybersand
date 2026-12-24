@@ -105,6 +105,7 @@ func watch() -> void:
 	ui.theatre.together = int(job.get("together",int(ui.theatre.together))) != 0
 	ui.theatre.swift = int(job.get("swift",1)) != 0
 	ui.theatre.crewed = int(job.get("crewed",1)) != 0
+	ui.theatre.one_update = int(job.get("one",1)) != 0
 	ui.theatre.idle = int(job.get("idle",0)) != 0
 	if job.has("rubble"): ui.theatre.rubble = Vector3i(int(job.rubble),int(job.rubble),int(job.rubble))
 	if not ui.theatre.start(str(job.get("show","west")),str(job.get("tier","show")),false,int(job.get("fall",0))):

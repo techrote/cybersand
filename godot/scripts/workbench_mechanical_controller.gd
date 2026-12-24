@@ -19,6 +19,7 @@ var lease_id: int = 0
 var generation: int = -1
 var selected_id: int = 0
 var segment_count: int = 4
+var solver_steps: int = 1 # Solver steps inside each segment, seen by the World as one. Machines need 1: they push every step.
 var body_capacity: int = 48 # Loose pieces at once, from the next time Structures starts.
 var completed_intervals: int = 0
 var completed_segments: int = 0
@@ -453,6 +454,7 @@ func _run_turn(single: bool) -> void:
 	var lifetime: WeakRef = weakref(self)
 	var commands: Array[Dictionary] = []
 	var overlap: bool = uses_worker() and not single and (_actors == null or host._workbench_actor_frame.has("completed_parts"))
+	material._owner.solver_steps = solver_steps if _actors == null else 1
 	var interval: Dictionary = material.advance(segment_count,commands,overlap)
 	if lifetime.get_ref() == null or _closing: return
 	if interval.get("pending",false):

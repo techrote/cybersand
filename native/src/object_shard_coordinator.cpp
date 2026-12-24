@@ -5014,8 +5014,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
             d.shard=b.shard;d.before=b.previous_pose;d.attempted=b.pose;
             if (const auto* shard=registry_.find(b.shard)) {
                 const auto domain=contact::motion_domain(*shard);
-                const auto envelope=contact::motion_envelope(domain,
-                    config_.max_translation_per_step,config_.max_rotation_per_step);
+                const auto envelope=motion_envelope(domain);
                 const auto sweep=contact::plan_sweep(contact_pose(b.previous_pose),contact_pose(b.pose),domain,envelope);
                 d.translation=sweep.translation;d.rotation=sweep.rotation;d.corner_travel=sweep.corner_motion;
                 d.translation_limit=envelope.max_translation;d.rotation_limit=envelope.max_rotation;
@@ -5905,6 +5904,16 @@ Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& r
     return Outcome::Accepted;
 }
 
+contact::Envelope Coordinator::motion_envelope(const contact::MotionDomain& domain) const noexcept {
+    auto result=contact::motion_envelope(domain,config_.max_translation_per_step,config_.max_rotation_per_step);
+    if (motion_share_==1U) return result;
+    result.max_translation*=motion_share_;
+    result.max_corner_motion*=motion_share_;
+    result.max_rotation=std::min(contact::kMaximumObservedRotation,result.max_rotation*motion_share_);
+    result.max_samples=static_cast<std::uint16_t>(result.max_samples*motion_share_);
+    return result;
+}
+
 Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
     std::size_t required=0;
     for (const auto& b:bodies_) if (b.has_body) ++required;
@@ -5932,8 +5941,7 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
             !std::isfinite(p.vx) || !std::isfinite(p.vy) || !std::isfinite(p.angular_velocity))
             return refuse(Outcome::Stale,"finite_pose_and_velocity",&p);
         const auto domain=contact::motion_domain(*shard);
-        const auto envelope=contact::motion_envelope(domain,
-            config_.max_translation_per_step,config_.max_rotation_per_step);
+        const auto envelope=motion_envelope(domain);
         const auto sweep=contact::plan_sweep(contact_pose(b->pose),contact_pose(p),domain,envelope);
         if (sweep.outcome!=Outcome::Accepted && displacement_block_enabled_ && domain.valid && sweep.outcome!=Outcome::Invalid &&
             !microfragment_active() && !motion_contacts_.applying) {
@@ -6657,8 +6665,7 @@ Outcome Coordinator::capture_water(Shard& shard,const BodyView& body) {
     const auto started=now_ns();
     const auto bounds=shard.bounds();
     const auto domain=contact::motion_domain(shard);
-    const auto envelope=contact::motion_envelope(domain,
-        config_.max_translation_per_step,config_.max_rotation_per_step);
+    const auto envelope=motion_envelope(domain);
     const auto before=contact_pose(body.previous_pose),after=contact_pose(body.pose);
     const auto sweep=contact::plan_sweep(before,after,domain,envelope);
     if (sweep.outcome!=Outcome::Accepted) return sweep.outcome;
@@ -7069,7 +7076,7 @@ void Coordinator::automatic_ingress(bool transfer) {
                     if (!resident(wx,wy) || world_->stored_material(wx,wy)!=Material::Sand) continue;
                     const auto witness=contact::sand_pocket_witness(*shard,contact_pose(contact_origin(b)),contact_pose(b.pose),
                         {static_cast<double>(wx)+.5,static_cast<double>(wy)+.5},
-                        contact::motion_envelope(domain,config_.max_translation_per_step,config_.max_rotation_per_step),domain);
+                        motion_envelope(domain),domain);
                     if (witness.outcome!=Outcome::Accepted || witness.slot!=at) {
                         const auto local=contact::to_local(frame,{static_cast<double>(wx)+.5,static_cast<double>(wy)+.5});
                         if (witness.outcome==Outcome::DestinationUnavailable &&
@@ -7169,7 +7176,7 @@ Result Coordinator::ingest(const TransferRequest& r) {
     const auto domain=contact::motion_domain(*shard);
     const auto witness=contact::sand_pocket_witness(*shard,contact_pose(b->previous_pose),contact_pose(b->pose),
         {static_cast<double>(r.world_x)+.5,static_cast<double>(r.world_y)+.5},
-        contact::motion_envelope(domain,config_.max_translation_per_step,config_.max_rotation_per_step),domain);
+        motion_envelope(domain),domain);
     if (witness.outcome!=Outcome::Accepted || witness.slot!=r.cell || witness.incarnation!=r.incarnation) {
         const auto local=contact::to_local(contact::frame(contact_pose(b->pose)),
             {static_cast<double>(r.world_x)+.5,static_cast<double>(r.world_y)+.5});

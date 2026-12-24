@@ -28,8 +28,7 @@ Outcome Coordinator::capture_fire_ignition(Shard& shard,const BodyView& body) {
     // Use the same occupied-carrier/COM domain and unchanged work bounds as
     // motion admission and Water contact; this changes no Fire material law.
     const auto domain=contact::motion_domain(shard);
-    const auto envelope=contact::motion_envelope(domain,
-        config_.max_translation_per_step,config_.max_rotation_per_step);
+    const auto envelope=motion_envelope(domain);
     const auto before=contact_pose(body.previous_pose),after=contact_pose(body.pose);
     const auto sweep=contact::plan_sweep(before,after,domain,envelope);
     if (sweep.outcome!=Outcome::Accepted) {

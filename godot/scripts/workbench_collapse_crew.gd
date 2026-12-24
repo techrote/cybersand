@@ -76,7 +76,7 @@ func _controls(member: Dictionary, task: Dictionary, state: Dictionary) -> Dicti
 			var speed := Vector2(state.linear_velocity)
 			var most := float(task.get("force",220.0))
 			# Height first: a push that climbs over what it should push is no push.
-			var push := Vector2(clampf(off.x*2.0-speed.x*1.6,-most,most),clampf(off.y*9.0-speed.y*5.0,-220.0,220.0)-float(state.gravity))
+			var push := Vector2(clampf(off.x*2.0-speed.x*1.6,-most,most),clampf(off.y*5.0-speed.y*5.0,-260.0,220.0)-float(state.gravity))
 			var lean: float = angle_difference(float(state.rotation)-PI*0.5,push.angle())
 			return {"pixelflyers":{"thrust":clampf(push.length()/(380.0*float(member.get("stronger",1.0))/float(member.get("heavier",1.0))),0.0,1.0) if absf(lean) < 1.3 else 0.0,
 				"torque":clampf(lean*3.0-float(state.angular_velocity)*0.6,-1.0,1.0)}}

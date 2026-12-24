@@ -48,14 +48,20 @@ TIERS = [('show', 'Show', 'The tuned scene.', lambda z: []),
          ('stress', 'Stress', 'Harder on purpose: both acid rooms, a flooded metro and a full roof pool.', lambda z: [(z['west'], 'water', 'acid'), (z['crown'], 'water', 'acid'), (z['metro'], None, 'water'), (z['pool'], None, 'water')]),
          ('extreme', 'Extreme', 'Acid, lava, oil, powder, sodium and gas in room after room, and things growing in the rest.', extreme)]
 # Machines in the wreck, each holding the controls a player would. Turns count from Play.
-CREW = [dict(name='Scout', model='pixeltank_scout_virtual', kind='tracks', tune='hot', at=[318, GROUND], stands=True, say='Goes down with the plaza, is buried, and digs itself out.',
-             program=[{'from': 430, 'until': 620, 'do': 'drive left', 'way': [-1, 0]}, {'from': 620, 'until': 820, 'do': 'drive right', 'way': [1, 0]}, {'from': 820, 'until': 9999, 'do': 'drive left', 'way': [-1, 0]}]),
-        dict(name='Gyrocrate', model='gyrocrate', kind='flywheel', tune='hot', at=[676, GROUND], stands=True, say='Caught under the skybridge. Winds up and grinds against the jam.',
-             program=[{'from': 380, 'until': 600, 'do': 'twist right', 'way': [1, 0]}, {'from': 600, 'until': 820, 'do': 'twist left', 'way': [-1, 0]}, {'from': 820, 'until': 9999, 'do': 'twist right', 'way': [1, 0]}]),
-        dict(name='Wisp', model='pxf_wisp', kind='lander', heavier=40, stronger=60, at=[190, 400], say='Leans on a slab under full thrust.',
-             program=[{'from': 0, 'until': 400, 'do': 'hover', 'to': [190, 400]}, {'from': 400, 'until': 480, 'do': 'line up', 'to': [250, 490]}, {'from': 480, 'until': 9999, 'do': 'push right', 'to': [900, 505], 'force': 460}]),
-        dict(name='Surveyor', model='surveyor', kind='hover', at=[676, 480], say='Holds its post under the skybridge until the skybridge comes down on it.',
-             program=[{'from': 0, 'until': 9999, 'do': 'hold post', 'to': [676, 480]}])]
+def turns(first, *steps, rounds=9):
+    """a program that goes round and round: each step is (turns it lasts, what it does)"""
+    out, t = [], first
+    for _ in range(rounds):
+        for n, step in steps: out.append({'from': t, 'until': t+n, **step}); t += n
+    return out
+CREW = [dict(name='Scout', model='pixeltank_scout_virtual', kind='tracks', tune='hot', at=[250, GROUND], stands=True, say='Goes down with the plaza, is buried, and digs itself out.',
+             program=turns(330, (80, {'do': 'drive left', 'way': [-1, 0]}), (55, {'do': 'drive right', 'way': [1, 0]}))),
+        dict(name='Gyrocrate', model='gyrocrate', kind='flywheel', tune='hot', at=[852, GROUND], stands=True, say='Caught where the annex lands. Winds up and grinds into the jam.',
+             program=turns(300, (120, {'do': 'twist left', 'way': [-1, 0]}), (35, {'do': 'twist right', 'way': [1, 0]}))),
+        dict(name='Wisp', model='pxf_wisp', kind='lander', heavier=160, stronger=240, at=[190, 400], say='Rams the wreck, backs off, and rams it again.',
+             program=[{'from': 0, 'until': 330, 'do': 'hover', 'to': [190, 400]}, {'from': 330, 'until': 440, 'do': 'line up', 'to': [240, 500]}]+turns(440, (115, {'do': 'push right', 'to': [900, 500], 'force': 460}), (75, {'do': 'back off', 'to': [225, 480]}))),
+        dict(name='Surveyor', model='surveyor', kind='hover', at=[866, 505], say='Holds its post beside the annex while the annex comes down on it.',
+             program=[{'from': 0, 'until': 9999, 'do': 'hold post', 'to': [866, 505]}])]
 class Tower:
     def __init__(s): s.p = Plane(W, H); s.modules, s.joints, s.zones, s.g = [], [], {}, rng(24)
     # ---- parts
