@@ -47,6 +47,8 @@ var events: Array = []
 var pieces := {}           # body id -> what the show knows about it
 var waiting: Array = []    # {"cells","loose","since"}: given way, still standing until a body is free for the piece
 var handback := "all"     # For matched measurements only: "lay" never makes rubble of a piece, "none" never returns one.
+var slices := [140.0,330.0,540.0] # Corner speeds, in cells a second, above which a turn is cut in two, three and four.
+var together := true       # Every piece that is due a new outline gets it on the same turn.
 var shed := 160            # Parts of this many cells or fewer are rubble from the start, never bodies.
 var rubble := Vector3i(40,30,40) # Cells of rubble left of a hundred crushed, chipped off, cut. The rest is destroyed.
 var _cut_free := {}
@@ -374,7 +376,7 @@ func _opening() -> void:
 		ctl().enable_from_drive()
 		return
 	slots = int(ctl().material._owner._body_capacity) # What the World really has.
-	ctl().material.set_geometry_pace(8)
+	ctl().material.set_geometry_pace(8,together)
 	ctl().material.set_crumble_limit(4096)
 	ctl().material.set_shed_limit(shed)
 	ctl().material.set_rubble_keep(rubble.x,rubble.y,rubble.z)
@@ -420,7 +422,7 @@ func _turn_finished() -> void:
 func _substeps() -> int:
 	var fastest := 0.0
 	for piece: Dictionary in pieces.values(): if float(piece.get("mass",0.0)) > SCRAP: fastest = maxf(fastest,float(piece.get("reach",0.0)))
-	return 1 if fastest < 90.0 else 2 if fastest < 210.0 else 4
+	return 1 if fastest < slices[0] else 2 if fastest < slices[1] else 3 if fastest < slices[2] else 4
 
 
 func _shards() -> Array:

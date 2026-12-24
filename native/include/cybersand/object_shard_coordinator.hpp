@@ -686,7 +686,7 @@ public:
     // only the solver's outline and mass lag. Zero, the default, waits for none.
     static constexpr std::uint32_t kGeometryNibble = 12;
     static constexpr std::uint32_t kMaximumGeometryPace = 15;
-    void set_geometry_pace(std::uint32_t ticks) noexcept {geometry_pace_=std::min(ticks,kMaximumGeometryPace);}
+    void set_geometry_pace(std::uint32_t ticks,bool together=false) noexcept {geometry_pace_=std::min(ticks,kMaximumGeometryPace);geometry_together_=together;}
     [[nodiscard]] std::uint32_t geometry_pace() const noexcept {return geometry_pace_;}
     // The largest piece that may be ground to rubble. The default is a scrap.
     // A show that crushes whole floors raises it; every cell is still one grain.
@@ -1142,6 +1142,7 @@ private:
     std::vector<std::uint32_t> crowded_; // Displaced cells with no room on their own side, this plan.
     bool keep_sides_{};
     std::uint32_t shed_cells_{};
+    bool geometry_together_{};
     std::array<std::uint32_t,3> rubble_keep_{100,100,100};
     [[nodiscard]] bool survives(RubbleCause cause,std::uint64_t cell) const noexcept;
     Outcome shed_island(Handle handle);

@@ -343,7 +343,7 @@ void CyberNativeCellWorld::_bind_methods() {
         &CyberNativeCellWorld::object_shard_set_support_reaction);
     ClassDB::bind_method(D_METHOD("object_shard_support_reaction_status", "full"),
         &CyberNativeCellWorld::object_shard_support_reaction_status, DEFVAL(false));
-    ClassDB::bind_method(D_METHOD("object_shard_set_geometry_pace", "ticks"), &CyberNativeCellWorld::object_shard_set_geometry_pace);
+    ClassDB::bind_method(D_METHOD("object_shard_set_geometry_pace", "ticks", "together"), &CyberNativeCellWorld::object_shard_set_geometry_pace, DEFVAL(false));
     ClassDB::bind_method(D_METHOD("object_shard_set_shed_limit", "cells"), &CyberNativeCellWorld::object_shard_set_shed_limit);
     ClassDB::bind_method(D_METHOD("object_shard_set_rubble_keep", "crushed", "shed", "cut"), &CyberNativeCellWorld::object_shard_set_rubble_keep);
     ClassDB::bind_method(D_METHOD("object_shard_keep_sides", "enabled"), &CyberNativeCellWorld::object_shard_keep_sides);
@@ -1437,9 +1437,9 @@ Dictionary CyberNativeCellWorld::object_shard_support_reaction_status(bool full)
     return d;
 }
 
-bool CyberNativeCellWorld::object_shard_set_geometry_pace(int ticks) {
+bool CyberNativeCellWorld::object_shard_set_geometry_pace(int ticks, bool together) {
     if (!shard_owner() || ticks<0) return false;
-    shard_lab_->coordinator_->set_geometry_pace(static_cast<std::uint32_t>(ticks));
+    shard_lab_->coordinator_->set_geometry_pace(static_cast<std::uint32_t>(ticks),together);
     return true;
 }
 bool CyberNativeCellWorld::object_shard_set_shed_limit(int cells) {

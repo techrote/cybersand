@@ -670,8 +670,8 @@ func _edit_identity() -> Dictionary:
 
 
 # Off unless a show asks for it. See Coordinator::set_geometry_pace.
-func set_geometry_pace(ticks: int) -> bool:
-	if not _world.has_method("object_shard_set_geometry_pace") or not _world.object_shard_set_geometry_pace(ticks): return false
+func set_geometry_pace(ticks: int, together: bool = false) -> bool:
+	if not _world.has_method("object_shard_set_geometry_pace") or not (_world.object_shard_set_geometry_pace(ticks,true) if together else _world.object_shard_set_geometry_pace(ticks)): return false
 	_owner.steady_shapes = ticks > 0
 	return true
 
