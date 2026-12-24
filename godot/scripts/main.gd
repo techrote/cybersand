@@ -7129,6 +7129,7 @@ func setup_actor_prototypes() -> void:
 	playable_course_overlay.clear_course()
 	physical_actor_overlay = PhysicalOverlay.new()
 	physical_actor_overlay.name = "PhysicalActorOverlay"
+	physical_actor_overlay.host = self
 	$Layout/World.add_child(physical_actor_overlay)
 
 

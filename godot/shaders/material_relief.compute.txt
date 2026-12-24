@@ -20,6 +20,7 @@ layout(set = 0, binding = 12) uniform sampler2D wall_looks;
 layout(set = 0, binding = 13, rgba32f) uniform image2D wall;  // xy slope, z material + thinness / 2, w kind + 2 * shine in 200ths
 layout(set = 0, binding = 14, rgba16f) uniform image2D skin;       // Play grid: tone, warmth, smoothing, soaked-in dark
 layout(set = 0, binding = 15, rgba16f) uniform image2D wall_skin;  // the same for the back wall
+layout(set = 0, binding = 16, std430) readonly buffer Lamps { vec4 count; vec4 row[]; } lamps;       // carried by machines, three rows each: place, reach, cone | aim, softness | colour
 layout(push_constant, std430) uniform Push {
 	ivec2 origin; ivec2 size; ivec2 world; int stage; int layers;      // layers: 1 Play looks, 2 dressing, 4 its looks, 8 walls, 16 their looks
 	vec2 torch; float torch_on; float shadow; ivec2 wall_origin; float settle; float clock;
@@ -355,6 +356,13 @@ void light_stage(ivec2 at) {
 		vec2 d = push.torch - here; float r2 = dot(d, d); vec3 c = vec3(1.0, 0.86, 0.66) * push.torch_on / (1.0 + r2 / 900.0) * clamp(1.0 - r2 / 22500.0, 0.0, 1.0);
 		if (push.shadow > 0.0 && c.r > 0.004) c *= mix(vec3(1.0), open_path(here, push.torch), push.shadow);
 		sum += c; from += normalize(vec3(d, 22.0)) * c.r; weight += c.r;
+	}
+	for (int i = 0; i < int(lamps.count.x); ++i) {
+		vec4 a = lamps.row[i * 3], b = lamps.row[i * 3 + 1]; vec2 d = a.xy - here; float r2 = dot(d, d); if (r2 >= a.z * a.z) continue;
+		float rim = 1.0 - r2 / (a.z * a.z), beam = a.w < -1.0 ? 1.0 : smoothstep(a.w, a.w + b.z, dot(-d, b.xy) / max(sqrt(r2), 0.5)); beam = max(beam, 0.5 * clamp(1.0 - r2 / 130.0, 0.0, 1.0));
+		vec3 c = lamps.row[i * 3 + 2].rgb * rim * rim / (1.0 + r2 / 1500.0) * beam; float w = max(c.r, max(c.g, c.b)); if (w < 0.004) continue;
+		if (push.shadow > 0.0) c *= mix(vec3(1.0), open_path(here, a.xy), push.shadow);
+		w = max(c.r, max(c.g, c.b)); sum += c; from += normalize(vec3(d, 15.0)) * w; weight += w;
 	}
 	// Soft shoulder by the brightest channel, so strong light keeps its hue and a wall beside a furnace is never blank.
 	sum /= 1.0 + 1.35 * max(sum.r, max(sum.g, sum.b));

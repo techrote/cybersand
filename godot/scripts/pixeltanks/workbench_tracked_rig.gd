@@ -316,6 +316,7 @@ func decorate_chassis(part: Dictionary, part_index: int = 0) -> void:
 	part["radius"] = float(section.definition.wheel_radius)
 	part["phase"] = section._belt_phase
 	part["tread_phase"] = section._tread_phase
+	part["belt_rate"] = section._belt_omega
 	part["bevel"] = section._chassis_bevel()
 	part["trial"] = section._trial_enabled
 

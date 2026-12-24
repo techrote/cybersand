@@ -349,7 +349,7 @@ def write(m, folder):
     latch(m)
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True); raw = m.P.a.astype('<u2').tobytes(); planes = {k: rects(p.a) for k, p in (('scripted', m.D), ('effects', m.B), ('background', m.F))}
     for k, r in planes.items(): assert len(r) <= 32768, (m.key, k, len(r))
-    d = dict(format='cybersand-exemplar-map', version=1, id=m.key, title=m.title, about=m.about, extent=[m.w, m.h], looks=1, view=m.view, play=dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()), actors=m.actors, route=m.route, fog=m.fog, parallax=m.par, planes=planes, atmosphere=m.air, lighting=m.lighting, rides=m.rides)
+    d = dict(format='cybersand-exemplar-map', version=1, id=m.key, title=m.title, about=m.about, extent=[m.w, m.h], looks=1, view=m.view, play=dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()), actors=m.actors, route=m.route, fog=m.fog, **({'equipment': m.equipment} if getattr(m, 'equipment', None) else {}), parallax=m.par, planes=planes, atmosphere=m.air, lighting=m.lighting, rides=m.rides)
     (folder/f'{m.key}.json').write_text(json.dumps(d, separators=(',', ':'))+'\n', 'utf8', newline='\n'); (folder/f'{m.key}.play').write_bytes(zlib.compress(raw, 9))
     return {k: len(v) for k, v in planes.items()}, (folder/f'{m.key}.json').stat().st_size, (folder/f'{m.key}.play').stat().st_size
 def preview(m, path, box=None, k=1):

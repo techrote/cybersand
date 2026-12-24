@@ -32,9 +32,10 @@ are kept in `user://workbench/lighting.json`. A map may suggest its own values.
 | Lamp light | Fire, lava, neon and lit lamps light what is near, with direction |
 | Shadows | Solid cells block it; glass and leaves pass some in their own colour |
 | Daylight | Lower it for night |
-| Water mirror | Calm liquid shows the scenery above it, not machines |
+| Water mirror | Calm liquid shows the scenery above it. Machines draw their own reflection |
 | Foliage | Light through leaves, slow gusts, dew |
 | Texture | Each material's own surface, wear, stains and contact shadow |
+| Machine lamps | Headlamps, engine glow and charge light carried by the machines |
 | Torch at cursor | A light that follows the mouse |
 
 ## Where does each material's response come from?
@@ -60,8 +61,10 @@ layer out of place, or returns nothing.
 The lighting pass reads the picture back and shades each pixel with the material of
 the cell there. A machine drawn before it was shaded as the wall behind it, so wall
 seams crossed its hull and it looked see-through. Machines, labels and markers are
-therefore never lit, tinted by glow or mirrored in water. A boat's proven Water
-composition is part of the actor overlay, so it blends over water that is already lit.
+therefore never shaded by this pass. Machines take lamp colour in their own shader, from the
+light arriving at their cell and never from the picture behind them; see
+[machine art](machine-art-and-light.md). A boat's proven Water composition is part of the
+actor overlay, so it blends over water that is already lit.
 
 `godot/tests/test_world_layer_order.gd` asserts the order.
 `tools/material_render/order.py` checks the pixels of a tank, a boat, a body and a

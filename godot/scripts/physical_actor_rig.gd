@@ -1958,6 +1958,22 @@ func _publish_observation() -> void:
 			"capabilities": _flight_capabilities.duplicate(true), "controller": _flight_controller.observation()}
 
 
+## Copied motion facts for drawing only. Reading them changes nothing.
+func part_spin(index: int) -> float:
+	return _angular_velocities[index] if index < _angular_velocities.size() else 0.0
+
+
+func presentation_cue() -> Dictionary:
+	var thrust := 0.0
+	if _boat_controller != null: thrust = float(_boat_controller.throttle)
+	elif _player_controller != null: thrust = float(_player_controller.observation().get("thrust",0.0))
+	elif _flight_controller != null: thrust = clampf(_last_impulse.length()*60.0/maxf(_total_mass*_gravity*1.6,0.001),0.0,1.0)
+	elif str(_profile.get("movement","")) in ["flight","hover"] or _flight_mode:
+		thrust = clampf(0.42+0.58*maxf(_smoothed_move.length(),1.0 if bool(_action.get("primary",false)) else 0.0),0.0,1.0) if _power_enabled else 0.0
+	return {"charge":charge,"thrust":thrust,"facing":_facing,"live":_power_enabled,"rope":anchor if rope_attached else null,
+		"velocity":_velocities[0] if not _velocities.is_empty() else Vector2.ZERO}
+
+
 func observation() -> Dictionary:
 	var result: Dictionary = _observation.duplicate(true)
 	result["fault"] = fault

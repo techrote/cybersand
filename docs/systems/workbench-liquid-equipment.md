@@ -38,6 +38,12 @@ remains the authority and closes by itself.
 | Nozzle | `[x, y, angle°, speed cells/tick, emissions per tick]`, speed 0.5–6, rate 1–8 | Finite directed source. In a World built with ballistic Water and with a dry muzzle it fires native ballistic parcels along the aim (real momentum, #406 owner). Otherwise it injects one whole Water cell at the muzzle **at rest** and the active solver moves it. **Under Water** it tops up a partial cell, or places the new cell on the free surface above (climb ≤ 64 rows, then the lowest open spot within a spread set by nozzle speed): exact volume and a rising level, but no local pressure jet. Speed ≤ 1 spreads over 6 columns; faster spreads less, and from 3 cells/tick it stacks a rising fountain column on the muzzle (owner-requested effect). |
 | Pipe | `supply` (0–20000 cells), `pump` (bool), `pipe_capacity` (1–20000 cells, ≥ supply) | The nozzle draws only from the pipe. With the pump on, drained Water enters the pipe instead of leaving the World, so native Water + pipe is constant: a closed circulation loop. A full pipe stops the drain (`pipe_full`); it never deletes the excess. Without the pump the drain is a sink and the supply is finite. |
 
+**Links** (optional key `links`, up to eight rows `{when, at, do}`) let the World work a device: `lit` when a
+Signal Lamp cell inside `at` is lit, `wet` when Water fills three quarters of it, `dry` when none is left.
+`do` is `drain`, `nozzle` or `valve N`. The state must hold for five samples, six ticks apart. A link then acts
+once; a hand command still wins afterwards, and a restored World starts with every link waiting. An older build
+refuses a file with links rather than dropping them.
+
 Inertial cellular flow, injected resting cells and ballistic parcels remain
 three distinct mechanisms; the receipt states the nozzle mode explicitly.
 

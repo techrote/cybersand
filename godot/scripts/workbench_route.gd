@@ -358,8 +358,10 @@ func _draw() -> void:
 		var zone := _region()
 		var scale_px := area.size / Vector2(cells)
 		var screen := Rect2(area.position+(zone.position-wb.host.presentation_camera_origin())*scale_px,zone.size*scale_px)
-		if screen.intersects(area):
-			draw_rect(screen.intersection(area),Color(ink,0.13))
+		# A band across most of the World is passed, not aimed at: painting it would only cover the view. Paused, its edges show for editing.
+		var band: bool = zone.size.x*2.0 > Setup.extent_of(wb.applied).x
+		if screen.intersects(area) and not (band and not wb.host.paused):
+			if not band: draw_rect(screen.intersection(area),Color(ink,0.13))
 			for edge: Vector2 in [screen.position,screen.end]:
 				var visible_box := screen.intersection(area)
 				if edge.x >= area.position.x and edge.x <= area.end.x:

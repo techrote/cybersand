@@ -66,7 +66,13 @@ func pick(text: String) -> bool:
 	await click(button,root)
 	return true
 func overlay_of(name: String) -> Control: return host.physical_actor_overlay if name == "hull" else host.actor_prototype_overlay
-func plates(name: String) -> void:
+func plates(name: String, lit: Dictionary = {}) -> void:
+	for state_: String in ["","lit-"]:
+		host.set_material_relief(lit if state_ == "lit-" else {})
+		for i: int in 4: await process_frame
+		await _plates(state_+name)
+func _plates(tag: String) -> void:
+	var name := tag.trim_prefix("lit-")
 	# The actor overlay over plain black and white: each pixel's own colour and coverage.
 	var actors: Control = overlay_of(name)
 	var plate := ColorRect.new()
@@ -76,9 +82,9 @@ func plates(name: String) -> void:
 	for tone: String in ["black","white"]:
 		plate.color = Color.BLACK if tone == "black" else Color.WHITE
 		host.world_view.move_child(plate,actors.get_index()-int(plate.get_index() < actors.get_index()))
-		await shot(name+"-plate-"+tone)
+		await shot(tag+"-plate-"+tone)
 		actors.modulate.a = 0.0
-		await shot(name+"-plate-"+tone+"-bare")
+		await shot(tag+"-plate-"+tone+"-bare")
 		actors.modulate.a = 1.0
 	plate.queue_free()
 	await process_frame
@@ -145,7 +151,7 @@ func run() -> void:
 		Engine.time_scale = 0.0
 		host.set_material_relief(job.lit)
 		p.atmosphere_button.button_pressed = true
-		await plates(model)
+		await plates(model,job.lit)
 		if not await arms(model,job.lit): return
 	Engine.time_scale = 1.0
 	await key(KEY_F2)

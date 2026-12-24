@@ -4,7 +4,7 @@ maps.py drive NAME OUT          play the map from its start with key presses and
 import sys, os, json, shutil, importlib
 from art import *
 import lab_core
-MAPS = dict(kernel='kernel', gridlock='gridlock', viaduct='viaduct', reactor='reactor', blackout='blackout', blackwater='boats', slagline='tanks', stack='flyers', nullgarden='acrobat')
+MAPS = dict(kernel='kernel', gridlock='gridlock', viaduct='viaduct', reactor='reactor', blackout='blackout', blackwater='boats', slagline='tanks', stack='flyers', nullgarden='acrobat', overhang='overhang', tricks='tricks', updraft='updraft', salvage='salvage')
 def session(out, job, res=None, timeout=280):
     out = Path(out); shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); root = lab_core.player(); shutil.copy(HERE/'session.gd', out/'session.gd')
     env = {k: v for k, v in os.environ.items() if not k.startswith('CYBERSAND_')}
@@ -23,6 +23,6 @@ if __name__ == '__main__':
     if mode == 'drive':
         mod = importlib.import_module(MAPS[sys.argv[2]]); legs = {'whole': (None, mod.DRIVE), **getattr(mod, 'LEGS', {})}; pick = sys.argv[4].split(',') if len(sys.argv) > 4 else ['whole']
         from concurrent.futures import ThreadPoolExecutor
-        def go(k): at, steps = legs[k]; return k, session(Path(sys.argv[3])/k, dict(map=sys.argv[2], drive=steps, **(dict(spawn=at) if at else {}), **(dict(ride=os.environ['MAP_RIDE']) if os.environ.get('MAP_RIDE') else {})), timeout=560)
+        def go(k): at, steps, *more = legs[k]; return k, session(Path(sys.argv[3])/k, dict(map=sys.argv[2], say=int(os.environ.get("MAP_SAY", 150)), drive=steps, **(dict(spawn=at) if at else {}), **(more[0] if more else {}), **(dict(ride=os.environ['MAP_RIDE']) if os.environ.get('MAP_RIDE') else {})), timeout=560)
         with ThreadPoolExecutor(3) as ex:
             for k, s in ex.map(go, pick): print('==', k); print(said(s))

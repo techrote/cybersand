@@ -264,6 +264,7 @@ func presentation_bodies() -> Array[Dictionary]:
 		result.append({"id":int(shard.id),"generation":int(shard.generation),"has_body":true,
 			"material_revision":int(shard.material_revision),"geometry_revision":int(shard.geometry_revision),
 			"width":int(shard.width),"height":int(shard.height),"rgba":shard.rgba.duplicate(),
+			"cells":shard.materials.duplicate(),
 			"position":Vector2(float(shard.position_x),float(shard.position_y)),
 			"position_x":float(shard.position_x),"position_y":float(shard.position_y),
 			"rotation":float(shard.rotation),"sleeping":bool(shard.sleeping)})

@@ -69,7 +69,7 @@ plain base again. Older scenes open with no looks.
 | Standard grid, 42 pockets | `tools/reaction_atlas/grid_full.py standard` | Labels hold at 24 positions |
 | Advanced grid, 36 pockets | `grid_full.py advanced` | Labels hold at 24 positions |
 | Night Kiln, Crossed Cistern, Ash Garden | `tools/reaction_atlas/rooms.py` | Each runs as drawn and at two shifts; every listed interruption stops the last stage |
-| Kit: 20 stamps and tiles | `godot/data/material_kit`, Creative panel | Paint, reopen, stamp and tile are cell-exact |
+| Kit: 27 stamps and tiles | `godot/data/material_kit`, Creative panel | Paint, reopen, stamp and tile are cell-exact |
 
 Each pocket has Run and Reset. They are ordinary paint edits; the reader judges the
 result.
