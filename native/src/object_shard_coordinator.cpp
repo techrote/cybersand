@@ -5399,24 +5399,33 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
                     if (dx*dx+dy*dy==d) cells[n++]={static_cast<std::int8_t>(dx),static_cast<std::int8_t>(dy)};
                 return cells;
             }();
-            std::uint32_t seed=UINT32_MAX;
+            const auto cell_of=[&](std::int64_t tx,std::int64_t ty) {return static_cast<std::size_t>(ty-wb.y)*wb.width+static_cast<std::size_t>(tx-wb.x);};
+            const auto same_side=[&](std::int64_t tx,std::int64_t ty) {
+                return clear(own,contact::to_local(here,{static_cast<double>(tx)+.5,static_cast<double>(ty)+.5}));
+            };
+            // Whether a cell is free is one look; whether a wall lies between is several.
             for (const auto& [dx,dy]:around) {
-                ++probes;++metrics_.relocation_probes;
                 const auto tx=cx+dx,ty=cy+dy;
-                if (!open(tx,ty) || !clear(own,contact::to_local(here,{static_cast<double>(tx)+.5,static_cast<double>(ty)+.5}))) continue;
-                const auto dest=static_cast<std::size_t>(ty-wb.y)*wb.width+static_cast<std::size_t>(tx-wb.x);
-                if (seed==UINT32_MAX) seed=static_cast<std::uint32_t>(dest);
-                if (world_->stored_material(tx,ty)!=Material::Empty || reserved_destinations_[dest] || ingress_exclusion_[dest]) continue;
+                ++probes;++metrics_.relocation_probes;
+                if (!resident(tx,ty) || world_->stored_material(tx,ty)!=Material::Empty) continue;
+                const auto dest=cell_of(tx,ty);
+                if (proposed_mask_[dest] || reserved_destinations_[dest] || ingress_exclusion_[dest] ||
+                    immutable_occupied(tx,ty) || !same_side(tx,ty)) continue;
                 mark(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_,dest);
                 relocations_.push_back({x,y,tx,ty,payload});found=true;++metrics_.sided_relocations;
                 break;
             }
-            // A liquid searches all the way to its surface: what seeps through a wall is
-            // seen. A grain deep in a heap would walk the whole heap for nothing.
-            if (!found && seed!=UINT32_MAX && material_definition(material).lateral_flow!=LateralFlowMode::None && relief_sources_.size()<relief_sources_.capacity()) {
-                ReliefSource source{};source.at=static_cast<std::uint32_t>(at);source.seed=seed;
-                relief_sources_.push_back(source);found=true;
-            }
+            // A liquid with no free cell beside it searches all the way to its surface:
+            // what seeps through a wall is seen. A grain deep in a heap would walk the
+            // whole heap for nothing.
+            if (!found && material_definition(material).lateral_flow!=LateralFlowMode::None && relief_sources_.size()<relief_sources_.capacity())
+                for (const auto& [dx,dy]:around) {
+                    const auto tx=cx+dx,ty=cy+dy;
+                    if (!open(tx,ty) || !same_side(tx,ty)) continue;
+                    ReliefSource source{};source.at=static_cast<std::uint32_t>(at);source.seed=static_cast<std::uint32_t>(cell_of(tx,ty));
+                    relief_sources_.push_back(source);found=true;
+                    break;
+                }
             if (!found) crowded_.push_back(static_cast<std::uint32_t>(at));
             continue;
         }
