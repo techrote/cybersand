@@ -1,0 +1,18 @@
+{
+  "play_sha256": "9b2af2e11b021693c0608d18983bdecf73eeaf389b830bb108cb6dab8ee2727a",
+  "world_extent": [
+    8192,
+    512
+  ],
+  "background_only": true,
+  "added_cells": 181,
+  "bounds": [
+    6620,
+    331,
+    6701,
+    347
+  ],
+  "both_existing_tiles": true,
+  "stock_deck_cells": "all 87 cells y323 occupied",
+  "note": "New service gantry detail authored for real geometry; not a translated compact annex and no Play edited."
+}
