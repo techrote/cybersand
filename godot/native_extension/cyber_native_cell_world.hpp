@@ -97,6 +97,7 @@ public:
     [[nodiscard]] Dictionary object_shard_presentation_snapshot();
     // Main-thread reads of the physics server itself, shape by shape.
     [[nodiscard]] static bool body_shapes_match(const RID& body, const PackedInt32Array& rectangles);
+    [[nodiscard]] static std::int64_t bodies_shapes_mismatch(const Array& bodies, const Array& covers);
     [[nodiscard]] static Array body_configuration(const RID& body, Object* node);
     [[nodiscard]] Dictionary object_shard_snapshot(bool include_world = true, bool full_evidence = true);
     [[nodiscard]] Dictionary object_shard_workbench_action(const Dictionary& request);

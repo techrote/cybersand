@@ -2087,6 +2087,12 @@ Result Coordinator::prepare_next() {
     if (attached_) for (const auto& shard:registry_.shards()) {
         // Losses still waiting for their new shape are waiting for its islands too.
         if (shard.phase()!=Phase::Active || !shard.geometry().split_pending || shard.geometry_dirty()) continue;
+        if (std::none_of(bodies_.begin(),bodies_.end(),[](const auto& value) {return value.shard.id==0;})) {
+            // No body slot for the island: do not work out again which it is.
+            ++metrics_.fragment_refusals;
+            if (auto* physical=body(shard.handle())) physical->fragment_deferred=true;
+            continue;
+        }
         const auto fragmented=capture_fragment(shard.handle());
         if (fragmented==Outcome::Accepted) return finish({fragmented,pending_->shard,pending_->transaction,
             Phase::Prepared,"disconnected island staged; parent retains inventory until physical reservation"});

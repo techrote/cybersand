@@ -1645,14 +1645,26 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 # Every terrain collider as the solver has it, once before each step. Closing a
 # turn adds no step, so the next read back is the one that matters.
 var _terrain_read: bool = false
+var _terrain_listed: Array = [] # The grid the two lists below name, chunk by chunk.
+var _terrain_bodies: Array[RID] = []
+var _terrain_covers: Array[PackedInt32Array] = []
 
 
 func _terrain_read_back() -> bool:
 	if _closing_turn or _terrain_read: return true
-	for chunk: Dictionary in _installed_grid:
-		var installed: Dictionary = _material_terrain.get(int(chunk.id),{})
-		if installed.is_empty() or installed.revision != chunk.revision or installed.digest != chunk.digest: return false
-		if not _material_shapes_match(installed.node.get_rid(),chunk.rectangles): return false
+	if not is_same(_terrain_listed,_installed_grid):
+		_terrain_listed = []
+		_terrain_bodies.clear()
+		_terrain_covers.clear()
+		for chunk: Dictionary in _installed_grid:
+			var installed: Dictionary = _material_terrain.get(int(chunk.id),{})
+			if installed.is_empty() or installed.revision != chunk.revision or installed.digest != chunk.digest: return false
+			_terrain_bodies.append(installed.node.get_rid())
+			_terrain_covers.append(chunk.rectangles)
+		_terrain_listed = _installed_grid
+	if _reads_shapes == 1:
+		if _native_world.bodies_shapes_mismatch(_terrain_bodies,_terrain_covers) >= 0: return false
+	else: for index: int in _terrain_bodies.size(): if not _material_shapes_match(_terrain_bodies[index],_terrain_covers[index]): return false
 	_terrain_read = true
 	return true
 

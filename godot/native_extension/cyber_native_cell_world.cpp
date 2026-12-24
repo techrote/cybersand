@@ -293,6 +293,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_sync_snapshot"), &CyberNativeCellWorld::object_shard_sync_snapshot);
     ClassDB::bind_method(D_METHOD("object_shard_presentation_snapshot"), &CyberNativeCellWorld::object_shard_presentation_snapshot);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("body_shapes_match", "body", "rectangles"), &CyberNativeCellWorld::body_shapes_match);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("bodies_shapes_mismatch", "bodies", "covers"), &CyberNativeCellWorld::bodies_shapes_mismatch);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("body_configuration", "body", "node"), &CyberNativeCellWorld::body_configuration);
     ClassDB::bind_method(D_METHOD("object_shard_snapshot", "include_world", "full_evidence"), &CyberNativeCellWorld::object_shard_snapshot, DEFVAL(true), DEFVAL(true));
     ClassDB::bind_method(D_METHOD("object_shard_workbench_action", "request"), &CyberNativeCellWorld::object_shard_workbench_action);
@@ -959,6 +960,13 @@ bool CyberNativeCellWorld::body_shapes_match(const RID& body, const PackedInt32A
             !server->body_get_shape_transform(body, index).is_equal_approx(pose)) return false;
     }
     return true;
+}
+// Index of the first body whose live shapes are not its cover, or -1.
+std::int64_t CyberNativeCellWorld::bodies_shapes_mismatch(const Array& bodies, const Array& covers) {
+    if (bodies.size() != covers.size()) return 0;
+    for (std::int64_t index = 0; index < bodies.size(); ++index)
+        if (!body_shapes_match(bodies[index], covers[index])) return index;
+    return -1;
 }
 // Mass properties, shape identities, sizes and places, and the node's enabled
 // slots, as values to compare. Empty when a shape is not a rectangle.
