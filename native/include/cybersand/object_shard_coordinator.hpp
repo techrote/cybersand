@@ -193,6 +193,9 @@ struct ContactArrest {
     // Slide arrest: `arrested` holds the revalidated slide pose, not the
     // previous pose; cleared when it falls back to the exact previous pose.
     bool slid{};
+    // Displacement block: no legal place for the material in front of the owner
+    // (or it followed such an owner). Exact previous pose, velocity only reduced.
+    bool confined{};
 };
 // OBJECTSHARD-SUPPORTED-REST-001: a validated rest certificate. While it is
 // active its owner sleeps in the backend; it is checked at every motion call
@@ -430,6 +433,8 @@ struct Metrics {
         shared_wedge_excitations{}, shared_wedge_retained{}, shared_wedge_compositions{}, shared_wedge_energy_refusals{},
         rubble_pair_resolutions{}, rubble_pair_separating{}, rubble_pair_energy_refusals{},
         coupled_slide_arrests{}, coupled_slide_fallbacks{};
+    std::uint64_t displacement_blocks{}, displacement_block_followers{}, displacement_block_persistent{},
+        displacement_block_fallbacks{}, displacement_block_latched{};
     std::uint64_t overlap_scratch_cleared_cells{}, overlap_scratch_dense_fallbacks{};
     std::uint64_t relocated_cells{}, relocated_water_cells{}, relocated_sand_cells{}, relocated_vacated_cells{};
     std::uint64_t fragments{}, fragment_refusals{}, reabsorptions{};
@@ -669,6 +674,19 @@ public:
     // finite inelastic impulse (restitution in [0,1]) instead of refusing the
     // cohort; at most limit (<= kContactArrestLimit) owners per segment.
     [[nodiscard]] Result set_contact_arrest(bool enabled,double restitution,std::uint32_t limit=kContactArrestLimit);
+    // Displacement block, armed by the one caller that can restore the solver's
+    // pose afterwards (mechanical_segment_commit). An owner whose attempted pose
+    // has no legal place for the loose material in front of it, leaves the
+    // resident region or exceeds the motion envelope stays at its exact previous
+    // accepted pose with less velocity, and the complete cohort is planned again
+    // under unchanged rules. Every round blocks at least one more owner; the last
+    // resort blocks them all, which is the composition that is already live.
+    void set_displacement_block(bool enabled) noexcept {displacement_block_enabled_=enabled && attached_;}
+    [[nodiscard]] bool displacement_block_enabled() const noexcept {return displacement_block_enabled_;}
+    static constexpr double kDisplacementBlockRetained=0.5;
+    // Candidate work of one call may reach this many ordinary plan budgets
+    // before the remaining movers are blocked together instead of one by one.
+    static constexpr std::uint64_t kDisplacementBlockBudgets=2;
     void set_chain_split_rounding(bool enabled) noexcept {chain_split_rounding_=enabled;}
     [[nodiscard]] bool chain_split_rounding() const noexcept {return chain_split_rounding_;}
     [[nodiscard]] bool contact_arrest_enabled() const noexcept { return contact_arrest_enabled_; }
@@ -1255,9 +1273,15 @@ private:
     // response (which may already carry a replanned chain response).
     void apply_arrest_velocity(ContactArrest& arrest,double vx,double vy,double w) noexcept;
     ArrestCandidate arrest_candidate_{};
-    std::array<ContactArrest,kContactArrestLimit> contact_arrests_{};
+    std::array<ContactArrest,OwnerReadback::kBodySlots+kMicrofragmentSlots> contact_arrests_{};
     std::uint32_t contact_arrest_count_{};
     bool contact_arrest_enabled_{};
+    bool displacement_block_enabled_{};
+    // Owners blocked at two calls in a row stay where they are until the next
+    // World tick: nothing else can open a place for that material, so the later
+    // segments of this tick need no second search. Slot order of bodies_.
+    struct BlockLatch {std::uint64_t shard_id{},tick{};};
+    std::array<BlockLatch,OwnerReadback::kBodySlots> block_latches_{};
     // OBJECTSHARD-SPLIT-ROUNDING-001: momentum-exact split fallback after every
     // incumbent chain quantization candidate refuses (default on).
     bool chain_split_rounding_{true};
@@ -1272,6 +1296,9 @@ private:
     [[nodiscard]] Outcome arrest_jammed_owner() noexcept;
     [[nodiscard]] Outcome arrest_owner(const ArrestCandidate& candidate) noexcept;
     [[nodiscard]] Outcome close_arrest_overlaps() noexcept;
+    [[nodiscard]] bool blockable_refusal(Outcome result) const noexcept;
+    [[nodiscard]] bool block_owner(const Handle& shard,std::int64_t source_x,std::int64_t source_y,bool follower) noexcept;
+    void block_every_moved_owner(std::int64_t source_x,std::int64_t source_y) noexcept;
     void revert_slide(ContactArrest& arrest) noexcept;
     [[nodiscard]] bool revert_slides() noexcept;
     void publish_contact_arrests() noexcept;

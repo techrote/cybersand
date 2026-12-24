@@ -103,6 +103,7 @@ func initialize(parent: Node, world: Object, bounds: Rect2i,
 		PhysicsServer2D.space_set_active(_viewport.world_2d.space,false)
 		_viewport.add_child(_host)
 	_owner = MaterialOwner.new()
+	_owner.canvas_frame = true
 	_lifetime_started = true
 	var admitted: Dictionary = _owner.initialize_material_owner(_host,_world,_bounds,gravity)
 	if actors != null and admitted.get("accepted",false):

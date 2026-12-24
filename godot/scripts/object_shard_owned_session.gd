@@ -143,11 +143,41 @@ func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
 	_m5_motion_contract = native_motion_contract
 	_material_session = int(status.session)
 	_material_incarnation = int(status.world_incarnation)
+	if canvas_frame: _install_canvas_frame()
 	var bound: Dictionary = bind_native_world(world)
 	if not bound.get("accepted",false):
 		shutdown()
 		return bound
 	return synchronize_population(false)
+
+
+# The cells end at the canvas edge, so a loose piece must rest there too. One
+# cell inside the edge keeps its conservative raster on the canvas. Only loose
+# pieces meet this frame; actors keep their own rules at the edge.
+# The ordinary Workbench asks for it. The M5 routes read back mask 1 exactly.
+var canvas_frame: bool = false
+const FRAME_LAYER: int = 1 << 19
+const FRAME_DEPTH: float = 256.0
+
+
+func _install_canvas_frame() -> void:
+	var frame := StaticBody2D.new()
+	frame.name = "CanvasFrame"
+	frame.collision_layer = FRAME_LAYER
+	frame.collision_mask = 0
+	var inner := Rect2(_material_bounds).grow(-1.0)
+	var outer := inner.grow(FRAME_DEPTH)
+	for side: Rect2 in [Rect2(outer.position,Vector2(outer.size.x,FRAME_DEPTH)),
+			Rect2(Vector2(outer.position.x,inner.end.y),Vector2(outer.size.x,FRAME_DEPTH)),
+			Rect2(Vector2(outer.position.x,inner.position.y),Vector2(FRAME_DEPTH,inner.size.y)),
+			Rect2(Vector2(inner.end.x,inner.position.y),Vector2(FRAME_DEPTH,inner.size.y))]:
+		var collision := CollisionShape2D.new()
+		var shape := RectangleShape2D.new()
+		shape.size = side.size
+		collision.shape = shape
+		collision.position = side.get_center()
+		frame.add_child(collision)
+	_material_host.add_child(frame)
 
 
 func _material_boundary() -> bool:
@@ -709,8 +739,6 @@ func _before_mechanical_segment() -> void:
 				_rest_asleep_before.append(slot)
 	_rewind_transforms.clear()
 	_rewind_rotations.clear()
-	if not _contact_arrest_enabled:
-		return
 	_rewind_transforms.assign(_transforms)
 	for id: int in _material_bodies:
 		var body: Dictionary = _material_bodies[id]
@@ -896,7 +924,7 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 		if rewind:
 			# Native accepted the exact previous pose; the solver still holds the
 			# submitted one. Restore only the transform recorded before the step.
-			if (not _contact_arrest_enabled or response.get("submitted_x") != pose.get("x")
+			if (not (_contact_arrest_enabled or response.get("confined",false)) or response.get("submitted_x") != pose.get("x")
 					or response.get("submitted_y") != pose.get("y") or response.get("submitted_rotation") != pose.get("rotation")
 					or response.get("submitted_vx") != pose.get("vx") or response.get("submitted_vy") != pose.get("vy")
 					or response.get("submitted_angular_velocity") != pose.get("angular_velocity")):
@@ -949,13 +977,19 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 		plans.append(full_plan)
 	# Native carriers have already moved under one bounded transaction. Install
 	# their authenticated terrain census before admitting another solver step.
-	cost_start = Time.get_ticks_usec()
-	if not _read_material_frame(false):
-		return {"accepted": false, "reason": "contact_response_material_frame"}
-	_cost("recovery_frame_usec", Time.get_ticks_usec() - cost_start)
-	cost_start = Time.get_ticks_usec()
-	var terrain: Dictionary = _install_material_terrain()
-	_cost("recovery_terrain_usec", Time.get_ticks_usec() - cost_start)
+	# A displacement block moves no debris claim, so the terrain is the same.
+	var terrain: Dictionary = {"accepted":true}
+	var blocks_only: bool = receipt.get("claim_relocations", []).is_empty() and responses.all(
+		func(response: Dictionary) -> bool: return bool(response.get("confined", false)))
+	_cost("displacement_blocks", responses.size() if blocks_only else 0)
+	if not blocks_only:
+		cost_start = Time.get_ticks_usec()
+		if not _read_material_frame(false):
+			return {"accepted": false, "reason": "contact_response_material_frame"}
+		_cost("recovery_frame_usec", Time.get_ticks_usec() - cost_start)
+		cost_start = Time.get_ticks_usec()
+		terrain = _install_material_terrain()
+		_cost("recovery_terrain_usec", Time.get_ticks_usec() - cost_start)
 	if receipt.get("claim_relocations", []).is_empty():
 		_cost("responses_without_relocation", 1)
 	if not terrain.get("accepted", false):
@@ -1303,7 +1337,7 @@ func _activate_material_body(shard: Dictionary) -> Dictionary:
 	var angular: float = float(shard.angular_velocity)
 	node.freeze = false
 	node.collision_layer = 1
-	node.collision_mask = 1
+	node.collision_mask = 1 | (FRAME_LAYER if canvas_frame else 0)
 	node.linear_velocity = velocity
 	node.angular_velocity = angular
 	# FRAGMENT-CONTACT-004 (TIMBER-337): with the selected Rapier backend, a body
@@ -1318,7 +1352,7 @@ func _activate_material_body(shard: Dictionary) -> Dictionary:
 	if (PhysicsServer2D.body_get_mode(rid) != PhysicsServer2D.BODY_MODE_RIGID
 		or PhysicsServer2D.body_get_space(rid) != _space
 		or PhysicsServer2D.body_get_collision_layer(rid) != 1
-		or PhysicsServer2D.body_get_collision_mask(rid) != 1
+		or PhysicsServer2D.body_get_collision_mask(rid) != node.collision_mask
 		or bool(PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_SLEEPING))
 		or not Vector2(PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)).is_equal_approx(velocity)
 		or not is_equal_approx(float(PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)),angular)):

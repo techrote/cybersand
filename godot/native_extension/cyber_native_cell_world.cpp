@@ -870,6 +870,7 @@ Dictionary CyberNativeCellWorld::object_shard_attach_impl(Rect2i bounds,
         config.limits.max_area=16384;
         config.limits.max_total_area=static_cast<std::uint32_t>(std::min<std::size_t>(65536,config.world_bounds.area()));
         config.limits.max_shapes=512;
+        config.limits.coarsen_cover=true;
         config.original_initial=std::move(original);
         shard_gcr_mask_.assign(static_cast<std::size_t>(extent_.x)*extent_.y,0);
         shard_gcr_cells_.reserve(shard_gcr_mask_.size());

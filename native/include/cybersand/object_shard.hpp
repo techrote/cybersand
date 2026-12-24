@@ -63,6 +63,7 @@ struct Limits {
     std::uint32_t max_area{4'096};
     std::uint32_t max_total_area{12'288};
     std::uint32_t max_shapes{256};
+    bool coarsen_cover{}; // Over max_shapes, bridge pits in the collision cover instead of refusing.
     bool temperature_storage{true};
     std::int16_t ambient_temperature{200};
     std::uint32_t compact_slots{kDefaultMicrofragmentSlots};
@@ -250,7 +251,7 @@ private:
     Outcome rebuild_geometry(GeometryScratch& scratch, std::uint64_t tick,
         bool prepared_cover = false) noexcept;
     Outcome build_shape_cover(GeometryScratch& scratch, std::size_t erased_cell,
-        std::span<const std::uint8_t> excluded = {}) const noexcept;
+        std::span<const std::uint8_t> excluded = {}, std::size_t bridge = 0) const noexcept;
     void clear_inventory() noexcept;
     void refresh_surface(std::size_t index) noexcept;
     void refresh_neighbor_surfaces(std::size_t index) noexcept;
@@ -269,6 +270,7 @@ private:
     bool authoritative_{}, geometry_dirty_{};
     std::int16_t ambient_temperature_{200};
     std::uint32_t max_shapes_{};
+    bool coarsen_cover_{};
     Counts counts_{};
     std::vector<detail::PrecisionStorage> cells_;
     std::vector<Role> roles_;

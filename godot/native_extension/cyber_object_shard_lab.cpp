@@ -241,6 +241,7 @@ Dictionary metrics_value(const os::Metrics& value) {
     COPY_METRIC(contact_touch_admissions); COPY_METRIC(contact_embed_admissions); COPY_METRIC(contact_persistent_arrests); COPY_METRIC(contact_cascade_arrests);
     COPY_METRIC(relocated_cells); COPY_METRIC(relocated_water_cells); COPY_METRIC(relocated_sand_cells);
     COPY_METRIC(relocated_vacated_cells);
+    COPY_METRIC(displacement_blocks); COPY_METRIC(displacement_block_followers); COPY_METRIC(displacement_block_persistent); COPY_METRIC(displacement_block_fallbacks); COPY_METRIC(displacement_block_latched);
     COPY_METRIC(overlap_scratch_cleared_cells); COPY_METRIC(overlap_scratch_dense_fallbacks);
     COPY_METRIC(sweep_samples); COPY_METRIC(world_ns); COPY_METRIC(chemistry_ns);
     COPY_METRIC(contact_ns); COPY_METRIC(occupancy_ns); COPY_METRIC(geometry_ns); COPY_METRIC(raster_replays); COPY_METRIC(plan_reuses);

@@ -2916,6 +2916,7 @@ void m4_sparse_overlap_scratch_matches_dense_pockets_and_refused_plans() {
 #include "test_object_shard_shared_wedge.inc"
 #include "test_object_shard_supported_rest.inc"
 #include "test_object_shard_rubble_coupling.inc"
+#include "test_object_shard_displacement_block.inc"
 
 void m5_protected_motion_claim_contact_is_recoverable_and_generation_safe() {
     World world;
@@ -4925,6 +4926,10 @@ int main() {
     m4_attached_displacement_crosses_original_mixed_pool_with_exact_inventory();
     m4_displacement_radius_and_work_refuse_before_any_material_move();
     deep_liquid_rises_when_a_sunk_body_shifts();
+    displacement_block_stops_a_sealed_owner_and_nothing_else();
+    displacement_block_leaves_free_owners_moving_and_carries_followers();
+    displacement_block_bounds_its_search_and_repeats_exactly();
+    displacement_block_covers_the_region_edge_the_envelope_and_the_probe_budget();
     m4_dense_refusal_boundary_is_repeatable_and_conservative();
     m4_dense_displacement_reuses_vacated_cells_within_the_same_budget();
     m4_constraint_keeps_actual_excursion_contacts_and_closes_capacity_failure();

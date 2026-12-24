@@ -428,6 +428,7 @@ Metrics Coordinator::lifetime_metrics() const noexcept {
     CS_ADD_METRIC(overlap_scratch_cleared_cells);CS_ADD_METRIC(overlap_scratch_dense_fallbacks);
     CS_ADD_METRIC(relocated_cells);CS_ADD_METRIC(relocated_water_cells);CS_ADD_METRIC(relocated_sand_cells);
     CS_ADD_METRIC(relocated_vacated_cells);
+    CS_ADD_METRIC(displacement_blocks);CS_ADD_METRIC(displacement_block_followers);CS_ADD_METRIC(displacement_block_persistent);CS_ADD_METRIC(displacement_block_fallbacks);CS_ADD_METRIC(displacement_block_latched);
     CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);CS_ADD_METRIC(relief_searches);CS_ADD_METRIC(relief_cells);CS_ADD_METRIC(relief_relocations);CS_ADD_METRIC(laid_bodies);CS_ADD_METRIC(laid_cells);CS_ADD_METRIC(laid_displaced);CS_ADD_METRIC(raster_replays);CS_ADD_METRIC(plan_reuses);
     CS_ADD_METRIC(discovery_ns);CS_ADD_METRIC(terrain_ns);CS_ADD_METRIC(exchange_ns);CS_ADD_METRIC(relocation_ns);
 #undef CS_ADD_METRIC
@@ -2474,7 +2475,13 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
                 // no fitted shrinkage of physical occupancy.
                 if (std::abs(dx)>=half+.5 || std::abs(dy)>=half+.5 ||
                     std::abs(dx*c+dy*s)>=half+.5 || std::abs(-dx*s+dy*c)>=half+.5) continue;
-                if (!resident(x,y)) return Outcome::NotResident;
+                if (!resident(x,y)) {
+                    auto& d=motion_diagnostic_;
+                    d.valid=true;d.stage="occupancy_raster";d.predicate="outside_resident_region";
+                    d.precommit_refusal=true;d.contact_rolled_back=true;
+                    d.shard=b.shard;d.before=b.previous_pose;d.attempted=b.pose;d.source_x=x;d.source_y=y;
+                    return Outcome::NotResident;
+                }
                 const auto wi=static_cast<std::size_t>(y-wb.y)*wb.width+static_cast<std::size_t>(x-wb.x);
                 const auto id=static_cast<std::uint16_t>(slot+1);
                 // Neighbouring cells share carriers; record each one once.
@@ -3073,7 +3080,7 @@ Outcome Coordinator::close_arrest_overlaps() noexcept {
     struct Member {
         std::uint32_t compact_slot{UINT32_MAX};Handle shard{};
         contact::Pose now{},previous{},submitted{};
-        std::span<const Rect> shapes{};bool arrested{};
+        std::span<const Rect> shapes{};bool arrested{},confined{};
     };
     std::array<Member,OwnerReadback::kBodySlots+kMicrofragmentSlots> members{};
     std::size_t member_count=0;
@@ -3093,7 +3100,8 @@ Outcome Coordinator::close_arrest_overlaps() noexcept {
                 shard->geometry().shapes,false};
             for (std::uint32_t at=0;at<contact_arrest_count_;++at)
                 if (contact_arrests_[at].compact_slot==UINT32_MAX && contact_arrests_[at].shard==b.shard) {
-                    m.arrested=true;m.submitted=contact_pose(contact_arrests_[at].submitted);
+                    m.arrested=true;m.confined=contact_arrests_[at].confined;
+                    m.submitted=contact_pose(contact_arrests_[at].submitted);
                 }
         }
         for (std::uint32_t slot=0;slot<kMicrofragmentSlots;++slot) {
@@ -3136,13 +3144,25 @@ Outcome Coordinator::close_arrest_overlaps() noexcept {
         }
         return true;
     };
+    // Circles first: the exact test is rectangles times rectangles, and a cut or
+    // corroded piece can hold hundreds.
+    const auto apart=[&](const Member& a,const Member& b) {
+        const auto reach=[](const Member& m) {
+            double r=0;
+            for (const auto s:m.shapes) r=std::max({r,contact::magnitude(double(s.x)+s.width,double(s.y)+s.height)});
+            return r;
+        };
+        // Every local rectangle lies in the positive quadrant of its pose origin.
+        const double far=reach(a)+reach(b);
+        return contact::magnitude(a.now.x-b.now.x,a.now.y-b.now.y)>far;
+    };
     for (;;) {
         collect();
         bool cascaded=false;
         for (std::size_t i=0;i<member_count && !cascaded;++i) {
             if (!members[i].arrested) continue;
             for (std::size_t j=0;j<member_count && !cascaded;++j) {
-                if (j==i) continue;
+                if (j==i || apart(members[i],members[j])) continue;
                 Overlap now{},submitted{},previous{};
                 if (!overlap(members[i].now,members[i].shapes,members[j].now,members[j].shapes,now))
                     return refuse(Outcome::Capacity,"contact_arrest_overlap_budget");
@@ -3156,6 +3176,14 @@ Outcome Coordinator::close_arrest_overlaps() noexcept {
                 motion_diagnostic_.arrest_overlap_owner=members[j].compact_slot!=UINT32_MAX ?
                     (std::uint64_t{1}<<63)|members[j].compact_slot : members[j].shard.id;
                 if (members[j].arrested) return refuse(Outcome::Unsupported,"contact_arrest_induced_overlap");
+                if (members[i].confined) {
+                    // B met A where A no longer is. B keeps its velocity for the
+                    // solver to share with A at the next real contact.
+                    if (members[j].compact_slot!=UINT32_MAX || !block_owner(members[j].shard,
+                        static_cast<std::int64_t>(std::floor(now.cx)),static_cast<std::int64_t>(std::floor(now.cy)),true))
+                        return refuse(Outcome::Unsupported,"contact_arrest_induced_overlap");
+                    cascaded=true;continue;
+                }
                 if (contact_arrest_count_>=contact_arrest_limit_)
                     return refuse(Outcome::Capacity,"contact_arrest_overlap_capacity");
                 // B is stopped by A: its contact normal points from B to A.
@@ -3168,6 +3196,65 @@ Outcome Coordinator::close_arrest_overlaps() noexcept {
         }
         if (!cascaded) return Outcome::Accepted;
     }
+}
+
+bool Coordinator::blockable_refusal(Outcome result) const noexcept {
+    if (!displacement_block_enabled_ || !attached_ || result==Outcome::Accepted || result==Outcome::Quarantined ||
+        motion_contacts_.applying || microfragment_active()) return false;
+    const auto& d=motion_diagnostic_;
+    // Precommit only: nothing was written and the source owner is named.
+    if (!d.valid || !d.precommit_refusal || d.composition_attempted || !d.shard.id) return false;
+    const auto stage=std::string_view(d.stage);
+    return stage=="displacement_plan" || stage=="occupancy_raster";
+}
+
+// The exact previous accepted pose, whose carriers the live composition already
+// holds, so a blocked owner can never be the one without a destination again.
+// First block: half the velocity (a transient jam brakes). Blocked at the
+// previous accepted call too: rest, so gravity it cannot use never builds up.
+// A follower keeps its velocity once; the solver shares it at the next contact.
+bool Coordinator::block_owner(const Handle& shard,std::int64_t source_x,std::int64_t source_y,bool follower) noexcept {
+    auto* full=body(shard);const auto* owner=registry_.find(shard);
+    if (!full || !full->has_body || !owner || contact_arrest_count_==contact_arrests_.size() ||
+        arrest_current_count_==arrest_current_.size()) return false;
+    for (std::uint32_t at=0;at<contact_arrest_count_;++at)
+        if (contact_arrests_[at].compact_slot==UINT32_MAX && contact_arrests_[at].shard==shard) return false;
+    const auto& mass=owner->geometry().mass;
+    const double m=static_cast<float>(mass.mass),inertia=static_cast<float>(mass.inertia);
+    if (!std::isfinite(m) || !std::isfinite(inertia) || m<=0 || inertia<=0) return false;
+    const auto energy=[&](double x,double y,double w){return .5*m*(x*x+y*y)+.5*inertia*w*w;};
+    const auto submitted=full->pose;const auto& origin=full->previous_pose;
+    const bool persistent=std::find(arrest_previous_.begin(),arrest_previous_.begin()+arrest_previous_count_,shard.id)!=
+        arrest_previous_.begin()+arrest_previous_count_;
+    const double keep=persistent ? 0.0 : follower ? 1.0 : kDisplacementBlockRetained;
+    ContactArrest arrest{};
+    arrest.shard=shard;arrest.confined=true;arrest.persistent=persistent;arrest.submitted=submitted;
+    arrest.source_x=source_x;arrest.source_y=source_y;arrest.mass=m;arrest.inertia=inertia;
+    auto pose=submitted;
+    pose.x=origin.x;pose.y=origin.y;pose.rotation=origin.rotation;pose.sleeping=false;
+    // Halving a binary32 value is exact; so are one and zero.
+    pose.vx=static_cast<float>(submitted.vx*keep);pose.vy=static_cast<float>(submitted.vy*keep);
+    pose.angular_velocity=static_cast<float>(submitted.angular_velocity*keep);
+    arrest.energy_before=energy(submitted.vx,submitted.vy,submitted.angular_velocity);
+    arrest.energy_after=energy(pose.vx,pose.vy,pose.angular_velocity);
+    if (!std::isfinite(arrest.energy_after) || arrest.energy_after>arrest.energy_before) return false;
+    arrest.arrested=pose;full->pose=pose;
+    arrest_current_memory_[arrest_current_count_]={};arrest_current_rest_[arrest_current_count_]={};
+    arrest_current_[arrest_current_count_++]=shard.id;
+    contact_arrests_[contact_arrest_count_++]=arrest;
+    ++metrics_.displacement_blocks;if (follower) ++metrics_.displacement_block_followers;
+    if (persistent) {
+        ++metrics_.displacement_block_persistent;
+        const auto slot=static_cast<std::size_t>(full-bodies_.data());
+        if (!follower && slot<block_latches_.size()) block_latches_[slot]={shard.id,world_->completed_tick_index()+1};
+    }
+    return true;
+}
+
+void Coordinator::block_every_moved_owner(std::int64_t source_x,std::int64_t source_y) noexcept {
+    ++metrics_.displacement_block_fallbacks;
+    for (auto& b:bodies_) if (b.has_body && (b.pose.x!=b.previous_pose.x || b.pose.y!=b.previous_pose.y ||
+        b.pose.rotation!=b.previous_pose.rotation)) (void)block_owner(b.shard,source_x,source_y,false);
 }
 
 void Coordinator::restore_contact_arrests() noexcept {
@@ -5378,6 +5465,8 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
         return outcome;
     };
     if (poses.size()!=required) return refuse(Outcome::Stale,"complete_body_roster");
+    std::array<Handle,OwnerReadback::kBodySlots> over_envelope{};
+    std::size_t over_envelope_count=0;
     for (const auto& p:poses) {
         auto* b=body(p.shard); const auto* shard=registry_.find(p.shard);
         if (!b || !shard || !b->has_body) return refuse(Outcome::Stale,"active_body_identity",&p);
@@ -5391,7 +5480,10 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
         const auto envelope=contact::motion_envelope(domain,
             config_.max_translation_per_step,config_.max_rotation_per_step);
         const auto sweep=contact::plan_sweep(contact_pose(b->pose),contact_pose(p),domain,envelope);
-        if (sweep.outcome!=Outcome::Accepted) {
+        if (sweep.outcome!=Outcome::Accepted && displacement_block_enabled_ && domain.valid && sweep.outcome!=Outcome::Invalid &&
+            !microfragment_active() && !motion_contacts_.applying) {
+            over_envelope[over_envelope_count++]=p.shard;
+        } else if (sweep.outcome!=Outcome::Accepted) {
             const char* predicate=!domain.valid || sweep.outcome==Outcome::Invalid ? "valid_motion_domain" :
                 sweep.translation>envelope.max_translation ? "translation_limit" :
                 sweep.rotation>envelope.max_rotation ? "rotation_limit" :
@@ -5423,6 +5515,20 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
     const auto previous_held=rest_status_.held_owner_calls;
     if (supported_rest_mode_ || std::any_of(rest_certificates_.begin(),rest_certificates_.end(),
         [](const RestCertificate& cert){return cert.active;})) validate_rest_certificates(rest_drops,rest_drop_count);
+    const auto probes_before=metrics_.relocation_probes;
+    for (std::size_t at=0;at<over_envelope_count;++at) {
+        const auto pose=body(over_envelope[at])->pose;
+        (void)block_owner(over_envelope[at],static_cast<std::int64_t>(std::floor(pose.x)),static_cast<std::int64_t>(std::floor(pose.y)),false);
+    }
+    if (displacement_block_enabled_) for (std::size_t slot=0;slot<bodies_.size() && slot<block_latches_.size();++slot) {
+        const auto& b=bodies_[slot];const auto& latch=block_latches_[slot];
+        if (!b.has_body || latch.shard_id!=b.shard.id || latch.tick!=world_->completed_tick_index()+1 ||
+            (b.pose.x==b.previous_pose.x && b.pose.y==b.previous_pose.y && b.pose.rotation==b.previous_pose.rotation)) continue;
+        if (block_owner(b.shard,static_cast<std::int64_t>(std::floor(b.pose.x)),static_cast<std::int64_t>(std::floor(b.pose.y)),false))
+            ++metrics_.displacement_block_latched;
+    }
+    if (contact_arrest_count_ && close_arrest_overlaps()!=Outcome::Accepted) block_every_moved_owner(0,0);
+    motion_diagnostic_={};
     auto result=rebuild_mask(true);
     // Opt-in jam response: a packed contact with no admissible chain arrests
     // its owner at the exact previous accepted pose, then the complete cohort
@@ -5432,6 +5538,7 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
             std::string_view(motion_diagnostic_.predicate)=="contact_chain_destination_unavailable" &&
             motion_diagnostic_.chain_support_proven;
     };
+    std::uint32_t last_blocks=contact_arrest_count_;
     for (;;) {
         while (contact_arrest_enabled_ && attached_ && arrestable() &&
                arrest_candidate_.valid && contact_arrest_count_<contact_arrest_limit_) {
@@ -5445,7 +5552,21 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
         // A slide pose that the re-plan refused (for any reason) is not
         // admitted: every slid owner takes the existing stop and the cohort is
         // planned once more. Each arrest slides at most once, so this ends.
-        if (result==Outcome::Accepted || result==Outcome::Quarantined || !revert_slides()) break;
+        if (result==Outcome::Accepted || result==Outcome::Quarantined) break;
+        if (blockable_refusal(result)) {
+            const auto refused=motion_diagnostic_;
+            // The provisional contact history belongs to a pose that is given up.
+            clear_motion_contacts();
+            const bool spent=metrics_.relocation_probes-probes_before>=kDisplacementBlockBudgets*config_.relocation_probe_budget;
+            if (spent || !block_owner(refused.shard,refused.source_x,refused.source_y,false) ||
+                close_arrest_overlaps()!=Outcome::Accepted)
+                block_every_moved_owner(refused.source_x,refused.source_y);
+            const auto blocks=contact_arrest_count_;
+            motion_diagnostic_={};motion_diagnostic_.contact_arrests=blocks;
+            if (blocks!=last_blocks) {last_blocks=blocks;result=rebuild_mask(true);continue;}
+            motion_diagnostic_=refused;break;
+        }
+        if (!revert_slides()) break;
         const auto closure=close_arrest_overlaps();
         if (closure!=Outcome::Accepted) {result=closure;break;}
         const auto arrests=contact_arrest_count_;
