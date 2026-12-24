@@ -2106,8 +2106,10 @@ Result Coordinator::prepare_next() {
     const auto b=config_.world_bounds;
     while (work<config_.discovery_budget && world_->object_shard_mutations_->pop(x,y)) {
         const auto changed=static_cast<std::uint32_t>((y-b.y)*b.width+x-b.x);
-        discovery_->structure_changed(changed,structural_material_supported(world_->stored_material(x,y)));
-        discovery_->invalidate(changed);++work;
+        const bool structural=structural_material_supported(world_->stored_material(x,y));
+        discovery_->structure_changed(changed,structural);
+        if (structural || !discovery_->peel(changed)) discovery_->invalidate(changed);
+        ++work;
     }
     if (world_->object_shard_mutations_->pending()==0) {
         const auto before=discovery_->visited_cells();

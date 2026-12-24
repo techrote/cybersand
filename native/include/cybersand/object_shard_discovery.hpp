@@ -80,7 +80,7 @@ public:
         std::fill(laid_.begin(), laid_.end(), std::uint8_t{0});
         roots_.clear(); frontier_.clear(); head_ = count_ = cursor_ = 0;
         active_ = false; generation_ = 0; exhausted_ = false; dirty_ = true;
-        completed_ = invalidations_ = interrupted_ = visited_ = 0;
+        completed_ = invalidations_ = interrupted_ = visited_ = peeled_ = 0;
     }
     void invalidate(std::uint32_t at) noexcept {
         if (at >= labels_.size()) return;
@@ -110,6 +110,34 @@ public:
         laid_[at] = 0;
         visit_neighbours(at, [&](std::uint32_t next) { if (laid_[next] == kLaid) laid_[next] = kDisturbed; });
     }
+    // Fire and acid mostly take cells from the surface of parts that stand on
+    // the edge of the World. If what surrounds the lost cell still touches
+    // itself around it, nothing came apart, and walking the whole part again
+    // would only find the same part. Every other loss takes the full search:
+    // membership is what this census knows, so a neighbour whose own loss is
+    // still waiting counts as present until its turn comes.
+    [[nodiscard]] bool peel(std::uint32_t at) noexcept {
+        if (!rooted_architecture_ || at >= labels_.size() || !current_label(at)) return false;
+        const auto root = labels_[at];
+        auto& c = candidates_[root];
+        const auto width = static_cast<std::uint32_t>(bounds_.width);
+        const auto x = at % width, y = at / width;
+        if (c.reason != AdmissionReason::UnknownBoundary || at == root || at == c.canonical ||
+            x <= c.min_x || x >= c.max_x || y <= c.min_y || y >= c.max_y) return false;
+        const auto member = [&](std::uint32_t cell) { return current_label(cell) && labels_[cell] == root; };
+        const std::array<std::uint32_t, 8> ring{at - width, at - width + 1, at + 1, at + width + 1,
+            at + width, at + width - 1, at - 1, at - width - 1};
+        unsigned beside = 0, joined = 0;
+        for (unsigned i = 0; i < 8; i += 2) if (member(ring[i])) {
+            ++beside;
+            joined += member(ring[(i + 1) % 8]) && member(ring[(i + 2) % 8]);
+        }
+        if (beside == 0 || beside > joined + 1) return false;
+        labels_[at] = kNone; candidates_[at].first_eligible = 0; --c.cells;
+        ++peeled_; dirty_ = true;
+        return true;
+    }
+    [[nodiscard]] std::uint64_t peeled_cells() const noexcept { return peeled_; }
     [[nodiscard]] bool laid(std::uint32_t at) const noexcept { return at < laid_.size() && laid_[at] != 0; }
     template<class MaterialAt>
     std::uint32_t advance(std::uint32_t budget, std::uint64_t admission_epoch, MaterialAt material_at) noexcept {
@@ -275,7 +303,7 @@ private:
     std::size_t head_{}, count_{}, cursor_{};
     std::uint32_t root_{}, generation_{};
     bool active_{}, exhausted_{}, dirty_{true};
-    std::uint64_t completed_{}, invalidations_{}, interrupted_{}, visited_{};
+    std::uint64_t completed_{}, invalidations_{}, interrupted_{}, visited_{}, peeled_{};
 };
 
 } // namespace cybersand::object_shard

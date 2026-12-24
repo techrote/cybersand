@@ -53,7 +53,21 @@ func _physics_process(_delta: float) -> bool:
 	rows.append({"t":tick,"b":bodies,"us":int(ui.theatre.ctl().last_interval.get("public_turn_usec",0)),"gap":now-_wall,"f":Engine.get_process_frames(),"held":ui.theatre.model.held(),
 		"k":ui.theatre.ctl().material._owner.segment_cost_status(true) if job.get("ledger",false) else {}})
 	_wall = now
+	if _timer != null: _sort_costs(int(rows[-1].us))
 	return false
+
+# Developer profile: only when the player's scripts carry the function timer.
+var _timer: Variant = load("res://scripts/t9.gd") if ResourceLoader.exists("res://scripts/t9.gd") else null
+var _before := [{},{}]
+var costs := {"slow":[0,{},{}],"other":[0,{},{}]}
+func _sort_costs(usec: int) -> void:
+	var into: Array = costs["slow" if usec > 17000 else "other"]
+	if _last > 200:
+		into[0] += 1
+		for name: String in _timer.own:
+			into[1][name] = into[1].get(name,0)+_timer.own[name]-_before[0].get(name,0)
+			into[2][name] = into[2].get(name,0)+_timer.calls[name]-_before[1].get(name,0)
+	_before = [_timer.own.duplicate(),_timer.calls.duplicate()]
 
 func shot(label: String) -> void:
 	if DisplayServer.get_name() == "headless": return
@@ -61,13 +75,11 @@ func shot(label: String) -> void:
 	root.get_texture().get_image().save_png(out.path_join(label+".png"))
 
 func census() -> Dictionary:
-	# The World's own published image: what is standing, flowing and burning, by material.
-	var count := {}
-	var image: Image = host.image
-	if image == null: return count
-	var raw := image.get_data()
-	var step := raw.size()/(image.get_width()*image.get_height())
-	for i: int in range(0,raw.size(),step): count[raw[i]] = int(count.get(raw[i],0))+1
+	# The World's own ledger at this turn: cells of each material, wherever they are.
+	var native: Dictionary = ui.theatre.ctl().material._owner._native_world.object_shard_snapshot(false,true) if ui.theatre.ctl() != null and ui.theatre.ctl().active() else {}
+	var count := {"tick":int(native.get("tick",-1))}
+	var cells: PackedInt64Array = native.get("world_material_counts",PackedInt64Array())
+	for id: int in cells.size(): if cells[id] != 0: count[id] = cells[id]
 	return count
 
 func run() -> void:
@@ -122,7 +134,7 @@ func finish() -> void:
 			note("action",str(ui.theatre.ctl().last_action).left(6000))
 			note("native",str(ui.theatre.ctl().material._owner._native_world.object_shard_status() if ui.theatre.ctl().material._owner._native_world.has_method("object_shard_status") else "").left(4000))
 	var file := FileAccess.open(out.path_join("run.json"),FileAccess.WRITE)
-	file.store_string(JSON.stringify({"rows":rows,"frames":frames,"notes":notes,"fault":fault}))
+	file.store_string(JSON.stringify({"rows":rows,"frames":frames,"costs":costs,"notes":notes,"fault":fault}))
 	file.close()
 	host.queue_free()
 	await process_frame
