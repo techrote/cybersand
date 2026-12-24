@@ -114,7 +114,7 @@ func sample(owner: RefCounted) -> Dictionary:
 			or _bridge._serial != _next_serial or packet.states.size() != _proxy_count * 17 \
 			or packet.geometry.size() != _proxy_count * 4 or packet.bodies.size() != _actor_rids.size():
 		return {}
-	session.observe_shared_bearing(_actor_step + 1, owner._completed_segments)
+	observe_bearing(owner)
 	if final:
 		# Native workbench_body_result() integrates hydromechanical impulses
 		# once at the semantic boundary. Keep this 1/60 duration intact.
@@ -168,6 +168,10 @@ func complete(owner: RefCounted) -> Dictionary:
 	return result
 
 
+func observe_bearing(owner: RefCounted) -> void:
+	session.observe_shared_bearing(_actor_step + 1, owner.solver_segment())
+
+
 # Keep contact evidence provisional until all segments and the native tick
 # have committed. A refused interval has no accepted actor motion to report.
 func record_segment_contacts(owner: RefCounted) -> void:
@@ -184,7 +188,7 @@ func record_segment_contacts(owner: RefCounted) -> void:
 			var member: Dictionary = _bridge._members[_actor_rids[peer]]
 			_segment_contacts.append({"interval":owner._interval_id, "solver_step":owner.manual_step_count(),
 				"native_tick":owner._native_tick_before + 1, "actor_step":_actor_step + 1,
-				"segment":owner._completed_segments, "delta":owner._segment_delta,
+				"segment":owner.solver_segment(), "delta":owner.solver_segment_delta(),
 				"material_id":id, "material_rid":rid.get_id(), "material_position":direct.transform.origin,
 				"material_velocity":direct.linear_velocity, "actor_id":member.actor_instance_id,
 				"part":member.part_index, "actor_rid":peer.get_id(), "actor_position":actor.transform.origin,

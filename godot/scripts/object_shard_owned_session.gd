@@ -476,6 +476,28 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 
 var _closing_turn: bool = false
 var _settled := PackedInt64Array() # What native had answered when the last turn closed.
+# Which of the turn's solver steps has just been taken, counted from one, and how long
+# each is. The same numbers whether the World is told of each or of all together.
+var _solver_part: int = 0
+
+
+func solver_segment() -> int:
+	return _completed_segments * solver_steps + _solver_part
+
+
+func solver_segment_delta() -> float:
+	return _segment_delta / solver_steps
+
+
+func _between_solver_steps(part: int) -> void:
+	if _shared_actors == null or not (shared_contact_trace_enabled or _shared_actors.session.reads_segments()): return
+	_solver_part = part
+	ClassDB.class_call_static(EXPECTED_SERVER_CLASS, &"space_flush_queries", _space)
+	if shared_contact_trace_enabled: _shared_actors.record_segment_contacts(self)
+	_shared_actors.observe_bearing(self)
+	_solver_part = 0
+
+
 var _shared_steps: int = 1 # The solver steps native was last told one motion stands for.
 
 

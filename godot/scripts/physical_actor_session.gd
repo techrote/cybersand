@@ -1712,6 +1712,10 @@ func _fault_flight_step(reason: String) -> void:
 			_fallback_reasons[index] = "step_fault"
 
 
+func reads_segments() -> bool:
+	return _load_paths != null
+
+
 func observe_shared_bearing(step: int, segment: int) -> void:
 	if _load_paths != null: _load_paths.sample_segment(step, segment)
 
