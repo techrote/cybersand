@@ -305,7 +305,10 @@ func completed_step() -> void:
 		_say("Fuse lit. Keep moving.")
 	if fuse_tick >= 0:
 		for index: int in site.blast.size():
-			if index in _fired or tick < _blast_turn(index): continue
+			var charge: Dictionary = site.blast[index]
+			# The keystone fills the pit ahead. A machine that outruns the clock drops it early.
+			var outrun: bool = charge.has("ahead") and at.x < float(charge.ahead)
+			if index in _fired or (tick < _blast_turn(index) and not outrun): continue
 			_fired.append(index)
 			_blast.call_deferred(index)
 			break # One cut a turn.

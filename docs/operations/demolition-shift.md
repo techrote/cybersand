@@ -37,6 +37,21 @@ Open it from **Commands · Demolition Shift · choose a job**, or launch with
 A loose piece of 240 cells or fewer burns away whole. The site's steel and
 concrete can be cut; its rock cannot.
 
+## Runs that win
+
+Scripted key presses, 23 December 2026, headless. Nobody has played these yet.
+
+| Job | Machine | Route | Result |
+|---|---|---|---|
+| Core run | Scout | Low lift | Silver, 69.3 s |
+| Core run | Scout | Plank ramp, high lift | Gold, 77.0 s |
+| Clear the road | Loose Cannon | Plug and step cut | Gold, 36.2 s |
+| Clear the road | Scout | Plug and step cut, D and A held flat | Gold, 31.8 s |
+| Jammed road | Trials Rat | Stump trimmed, step cut | Gold, 45.1 s |
+
+Leaving the step up counts as a road not opened. A Scout that crawls along the
+long wall gets pinned under a roof slab. It can cut the slab apart and climb out.
+
 ## Overpowered machines
 
 `"tune":"hot"` in an actor's saved options swaps in the setup from
@@ -92,7 +107,7 @@ spill or the 28-cell block. Loose Cannon and Trials Rat clear both.
 
 ## Cost
 
-Matched runs on 23 December 2026, headless at a fixed 60 Hz, one at a time on a
+Matched runs on 23 December 2026, before the last site and fuse changes, headless at a fixed 60 Hz, one at a time on a
 Windows desktop that other work was also using. Both builds share source, compiler, seed, start and
 key presses. The control has only the reuse switched off. Each figure pools two
 runs, ordered control, new, new, control. Every pose matched on every turn.
