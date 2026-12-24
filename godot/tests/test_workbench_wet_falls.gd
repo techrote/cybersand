@@ -22,7 +22,7 @@ const CASES := {
 	"packed-sand":{"slabs":[[371,341]],"liquid":2,"pool":[340,330,120,69],"lid":[336,320,128,10],"walls":[[336,330,4,70,1],[460,330,4,70,1]],"turns":120},
 	"packed-water":{"slabs":[[371,341]],"liquid":3,"pool":[340,330,120,69],"lid":[336,320,128,10],"walls":[[336,330,4,70,1],[460,330,4,70,1]],"turns":120},
 	# Off the bottom of the canvas: it rests on the World's own edge.
-	"edge":{"slabs":[[371,430]],"liquid":0,"floor":[[0,0,4,512,1],[764,0,4,512,1],[60,400,180,60,1]],"turns":160}}
+	"edge":{"slabs":[[371,430]],"liquid":0,"floor":[[0,0,4,512,1],[764,0,4,512,1],[4,400,236,60,1]],"turns":160}}
 const ALONE := ["dry","water","oil","acid","packed-sand","packed-water","edge"]
 var ctl: Node
 
