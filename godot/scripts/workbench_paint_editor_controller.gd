@@ -200,7 +200,7 @@ func _mount_creative_options() -> void:
 	panel.add_child(_transparent_paste)
 	var honest := CheckBox.new()
 	honest.text = "Show the finished picture before placing"
-	honest.tooltip_text = "While paused, brush, line and Paste on Play are drawn by the World's own shaders, with its lamps and shadows. Off shows tints by material number."
+	honest.tooltip_text = "While paused, brush, line and Paste on Play are drawn by the World's own shaders, with its lamps and shadows. Off shows tints by material number, as Windows without an OpenGL driver always does."
 	honest.button_pressed = true
 	honest.toggled.connect(func(enabled: bool) -> void:
 		if _overlay != null: _overlay.true_preview.on = enabled)

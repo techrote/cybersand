@@ -137,6 +137,15 @@ the end of the frame, so the result depended on how many turns shared a frame.
 - Laid pieces that touch become one part of the World. Something that must still
   fall has to be parted from them first.
 
+## What differs on Windows without an OpenGL driver?
+
+Windows then draws through ANGLE, which rewrites each shader for Direct3D. A palette
+programme takes it half a minute or more to compile, inside one frame, so the World alone
+gets one there. Loose pieces keep the plain shaded pictures instead of the World's own
+grain and looks, and the brush preview shows tints instead of the finished picture. The
+motion, the materials and the rules are the same. The driver name decides it
+(`CyberPaletteShader.uses_bounded_crossfade`); OpenGL and Vulkan are not affected.
+
 ## Which tests hold this?
 
 - `native/tests/test_object_shard_coordinator.cpp`: rising liquid, laying at any

@@ -3,6 +3,8 @@ extends RefCounted
 ## The picture you will get, before you paint it. While the World is paused, a copy of its cell and look textures gets the
 ## stamp or dab and the World's own shaders draw the copy: same palette, looks, lamps, shadows, relief and water.
 ## Nothing is written to the World, a file or Undo. The real textures go back the moment the preview ends.
+## Not on Windows' ANGLE fallback: the World's short palette there is proved for the World's own textures only, and
+## lending it another picture makes the driver compile the whole palette, up to a minute inside one frame.
 var on := true
 var _shader: ShaderMaterial
 var _view: TextureRect              # the node that carries the same picture
@@ -49,7 +51,7 @@ func _begin(shader: ShaderMaterial) -> bool:
 
 ## cells: [[Vector2i, paint value], ...] or a clipboard {size, materials} put down at `at`. Value 0 clears, or is skipped.
 func show(view: TextureRect, glow: ShaderMaterial, shader: ShaderMaterial, clip: Dictionary, at: Vector2i, skip_empty: bool, revision: Variant) -> bool:
-	if not on or shader == null or clip.is_empty(): end(); return false
+	if not on or shader == null or clip.is_empty() or CyberPaletteShader.uses_bounded_crossfade(): end(); return false
 	# A real change of the World (an edit landed, another map opened) starts again from the new pictures.
 	if active() and (shader != _shader or _shader.get_shader_parameter("current_world_texture") != _shown.get("current_world_texture") or (not _key.is_empty() and _key[3] != revision)): end()
 	var key := [clip,at,skip_empty,revision]

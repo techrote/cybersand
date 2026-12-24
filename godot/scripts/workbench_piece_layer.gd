@@ -21,8 +21,16 @@ func adopt_start(world: Object, extent: Vector2i, cells: PackedByteArray) -> voi
 	var looks: PackedByteArray = world.copy_finish_plane() if world.get_finish_revision() > 0 else PackedByteArray()
 	_start_looks = ImageTexture.create_from_image(Image.create_from_data(extent.x,extent.y,false,Image.FORMAT_R8,looks)) if looks.size() == extent.x*extent.y else null
 
-# False when the World's programme cannot be adapted. The caller then keeps its own pictures.
+# Windows without a working OpenGL driver draws through ANGLE, which rewrites each
+# shader for Direct3D. A second palette programme took it from half a minute to more
+# than a minute, inside one frame. Pieces keep the plain pictures there.
+static func translated() -> bool:
+	return CyberPaletteShader.uses_bounded_crossfade()
+
+# False when the World's programme cannot be adapted, or would cost too much to
+# compile here. The caller then keeps its own pictures.
 func ready_to_draw() -> bool:
+	if translated(): return false
 	if _shader == null:
 		var code: String = PieceShader.code()
 		if code.is_empty(): return false
