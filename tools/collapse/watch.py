@@ -1,5 +1,5 @@
 """watch.py OUT [key=value ...] : one Collapse Theatre run in a private profile, headless or lit, with receipts.
-  show=west tier=show trigger=1 turns=600 shots=60,200,400 lit=1 ledger=1 speed=Half timeout=100   Needs COLLAPSE_PLAYER."""
+  show=west|crown|control tier=show|stress turns=600 shots=60,200,400 lit=1 ledger=1 speed=Half timeout=100   Needs COLLAPSE_PLAYER."""
 import json, os, shutil, subprocess, sys, statistics as st
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -26,5 +26,5 @@ def tell(d):
     for e in ev[:int(os.environ.get('EVENTS', '40'))]: print('  t%-4d %s' % (e['tick'], {k: v for k, v in e.items() if k not in ('tick',)}))
     if d['fault']: print(str(N.get('why'))[:1500])
 if __name__ == '__main__':
-    k = dict(a.split('=', 1) for a in sys.argv[2:]); lit = k.pop('lit', '0') == '1'; t = int(k.pop('timeout', '100')); job = {q: (v if q in ('show', 'tier', 'speed') else [int(i) for i in v.split(',')] if q == 'shots' else bool(int(v)) if q in ('trigger', 'ledger') else int(v)) for q, v in k.items()}
+    k = dict(a.split('=', 1) for a in sys.argv[2:]); lit = k.pop('lit', '0') == '1'; t = int(k.pop('timeout', '100')); job = {q: (v if q in ('show', 'tier', 'speed') else [int(i) for i in v.split(',')] if q == 'shots' else bool(int(v)) if q in ('ledger',) else int(v)) for q, v in k.items()}
     tell(run(sys.argv[1], t, lit, **job))

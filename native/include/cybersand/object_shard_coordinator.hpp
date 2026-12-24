@@ -684,6 +684,10 @@ public:
     static constexpr std::uint32_t kMaximumGeometryPace = 15;
     void set_geometry_pace(std::uint32_t ticks) noexcept {geometry_pace_=std::min(ticks,kMaximumGeometryPace);}
     [[nodiscard]] std::uint32_t geometry_pace() const noexcept {return geometry_pace_;}
+    // The largest piece that may be ground to rubble. The default is a scrap.
+    // A show that crushes whole floors raises it; every cell is still one grain.
+    void set_crumble_limit(std::uint32_t cells) noexcept {crumble_cells_=std::max(cells,kCrumbleCells);}
+    [[nodiscard]] std::uint32_t crumble_limit() const noexcept {return crumble_cells_;}
     [[nodiscard]] Result set_contact_arrest(bool enabled,double restitution,std::uint32_t limit=kContactArrestLimit);
     // Displacement block, armed by the one caller that can restore the solver's
     // pose afterwards (mechanical_segment_commit). An owner whose attempted pose
@@ -1095,7 +1099,8 @@ private:
     static constexpr int kNearRelocationRadius = 8;
     static constexpr std::size_t kReliefSources = 65'535;
     static constexpr std::uint32_t kSeepageCells = 64;
-    static constexpr std::uint32_t kCrumbleCells = 64;
+    static constexpr std::uint32_t kCrumbleCells = 64, kCrumbleReach = 12;
+    std::uint32_t crumble_cells_{kCrumbleCells};
     static constexpr int kReliefChain = 8;
     struct ReliefSource {
         std::uint32_t at{},parent{},next{UINT32_MAX},tail{},cursor{},waiting{},exits{},cells{};

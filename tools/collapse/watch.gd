@@ -1,6 +1,6 @@
 extends SceneTree
 # Runs Collapse Theatre through its own entry points and writes what happened, turn by turn. It presses nothing the
-# viewer could not press and never touches a body or a cell. JOB (json): show, tier, trigger, turns, shots, speed. OUT: folder.
+# viewer could not press and never touches a body or a cell. JOB (json): show, tier, turns, shots, speed. OUT: folder.
 class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool: return true
 var host: Control
@@ -98,7 +98,7 @@ func run() -> void:
 
 func watch() -> void:
 	var asked := Time.get_ticks_msec()
-	if not ui.theatre.start(str(job.get("show","west")),str(job.get("tier","show")),false,bool(job.get("trigger",true))):
+	if not ui.theatre.start(str(job.get("show","west")),str(job.get("tier","show")),false):
 		note("refused",ui.message)
 		return
 	if not await until(func() -> bool: return ui.theatre.phase >= 2,"open"): return
@@ -118,6 +118,7 @@ func watch() -> void:
 			if ResourceLoader.exists("res://scripts/t9.gd"):
 				var timer: Variant = load("res://scripts/t9.gd")
 				note("script %d" % ui.theatre.ticks(),[timer.own.duplicate(),timer.all.duplicate(),timer.calls.duplicate()])
+			note("admission %d" % ui.theatre.ticks(),ui.theatre.ctl().material._owner._native_world.object_shard_snapshot(false,true).get("admission",{}))
 			note("native %d" % ui.theatre.ticks(),ui.theatre.ctl().material._owner._native_world.object_shard_snapshot(false,true).get("metrics",{}))
 		if taken < shots.size() and ui.theatre.ticks() >= int(shots[taken]):
 			await shot("%d-t%d" % [taken+1,int(shots[taken])])

@@ -17,12 +17,15 @@ const FILE := "res://data/collapse/theatre.json"
 const META := &"cybersand_collapse_theatre"
 const TINT := Color("ff8a4c")
 const SLOTS := 16
+const SPARE := 2           # Slots no floor is released into: a floor being crushed is two pieces for a moment.
+const HANG := 36           # Rows a piece may be taller than its room: the column that still hangs from it.
 const SPEEDS := {"Full speed":60,"Half":30,"Quarter":15,"Tenth":6}
 const BLOW := 9.0          # Cells per second lost in one turn before it counts as a blow.
 const CRACK := 46.0        # The same, before a piece breaks.
 const REST_TURNS := 40     # Still this long before a piece may be laid.
 const SCRAP := 64.0       # Cells. Native crumbles nothing larger.
 const LAY_AGAIN := 90      # Turns before a piece that found no room is asked again.
+const CRUSH_APART := 7     # Turns between two floors being crushed: one edit at a time, and the eye can follow.
 enum Phase {OFF,OPENING,READY,RUNNING}
 
 var wb: Control
@@ -31,11 +34,15 @@ var phase := Phase.OFF
 var model: RefCounted
 var show_id := "west"
 var tier := "show"
-var trigger := true        # Off is the control: the same tower with no first failure.
 var events: Array = []
 var pieces := {}           # body id -> what the show knows about it
 var waiting: Array = []    # {"cells","loose","since"}: given way, still standing until a body is free for the piece
 var _cut_free := {}
+var _bears := {}           # module -> the load its own walls were built to pass on
+var _bear := 0.3           # The share of that they still bear once the floor is loose,
+var _crush := 0.06         # and how much of them goes each turn, times how far they are over it.
+var _strain: Array = []    # loose floors whose walls are gone this turn, by weight on them
+var _crushed_at := -CRUSH_APART
 var laid := 0
 var crumbled := 0
 var peak := {"loose":0,"awake":0}
@@ -81,6 +88,9 @@ func mount(bench: Control) -> void:
 
 func _open_when_ready() -> void:
 	while is_instance_valid(wb) and wb.is_inside_tree() and (wb.applied.is_empty() or wb.busy() or not wb.host.paused): await wb.get_tree().process_frame
+	for word: String in OS.get_cmdline_user_args():
+		if word.begins_with("--theatre-show="): show_id = word.trim_prefix("--theatre-show=")
+		if word.begins_with("--theatre-tier="): tier = word.trim_prefix("--theatre-tier=")
 	if is_instance_valid(wb) and wb.is_inside_tree() and phase == Phase.OFF: start(show_id,tier,false)
 
 
@@ -97,14 +107,42 @@ static func build(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 
 
 ## The tower's cells and looks, checked against the hash in its file.
-static func cells(row: Dictionary, sheet: String = "") -> Dictionary:
-	var play: Dictionary = row.play if sheet.is_empty() else row.sheets[sheet]
+static func cells(row: Dictionary) -> Dictionary:
+	var play: Dictionary = row.play
 	var raw := FileAccess.get_file_as_bytes(FILE.get_base_dir().path_join(str(play.file)+".play")).decompress(int(play.bytes),FileAccess.COMPRESSION_DEFLATE)
 	var digest := HashingContext.new()
 	digest.start(HashingContext.HASH_SHA256)
 	if not raw.is_empty(): digest.update(raw)
 	if raw.size() != int(play.bytes) or digest.finish().hex_encode() != str(play.sha256): return {}
 	return {"schema":1,"extent":Vector2i(int(row.extent[0]),int(row.extent[1])),"cells":raw,"sha256":str(play.sha256)}
+
+
+## A show and a tier are the same drawing with a few boxes of one material
+## swapped for another: which acid room is loaded, what is flooded.
+static func dress(row: Dictionary, sheet: Dictionary, show_name: String, tier_name: String) -> Dictionary:
+	var raw: PackedByteArray = sheet.cells.duplicate()
+	var width: int = sheet.extent.x
+	var changed := 0
+	for list: Array in [row.shows,row.tiers]:
+		for choice: Dictionary in list:
+			if choice.id != (show_name if list == row.shows else tier_name): continue
+			for swap: Array in choice.swaps:
+				for y: int in range(int(swap[1]),int(swap[1])+int(swap[3])):
+					for x: int in range(int(swap[0]),int(swap[0])+int(swap[2])):
+						var at := (y*width+x)*2
+						if raw[at] != int(swap[4]): continue
+						raw.encode_u16(at,int(swap[5]))
+						changed += 1
+	if changed == 0: return sheet
+	var digest := HashingContext.new()
+	digest.start(HashingContext.HASH_SHA256)
+	digest.update(raw)
+	return sheet.merged({"cells":raw,"sha256":digest.finish().hex_encode()},true)
+
+
+static func choice(list: Array, id: String) -> Dictionary:
+	for row: Dictionary in list: if row.id == id: return row
+	return {}
 
 
 func running() -> bool:
@@ -123,15 +161,17 @@ func open() -> bool:
 	return start(show_id,tier,false)
 
 
-func start(show_name: String, chosen_tier: String = "show", play: bool = true, with_trigger: bool = true) -> bool:
+func start(show_name: String, chosen_tier: String = "show", play: bool = true) -> bool:
 	if data.is_empty(): data = read()
 	if data.is_empty(): return wb.refuse("The Collapse Theatre file is missing or from another version.")
 	var doc := build(data,wb._liquids.bridge.default_liquid_policy())
-	var sheet := cells(data,"" if not data.get("sheets",{}).has(chosen_tier) else chosen_tier)
+	if choice(data.shows,show_name).is_empty() or choice(data.tiers,chosen_tier).is_empty(): return wb.refuse("No such show: "+show_name+", "+chosen_tier)
+	var sheet := cells(data)
 	if sheet.is_empty(): return wb.refuse("The tower's cells are damaged.")
+	sheet = dress(data,sheet,show_name,chosen_tier)
 	var error := Setup.validate(doc)
 	if not error.is_empty(): return wb.refuse(error)
-	var request := {"show":show_name,"tier":chosen_tier,"play":play,"trigger":with_trigger,"speed":_speed}
+	var request := {"show":show_name,"tier":chosen_tier,"play":play,"speed":_speed}
 	if wb.host.workbench_mechanical_active() or wb._mechanical_owner_retired():
 		wb.get_tree().set_meta(META,request)
 		if wb.host.workbench_restart(doc,{},sheet,false,"collapse-theatre"): return true
@@ -144,7 +184,7 @@ func start(show_name: String, chosen_tier: String = "show", play: bool = true, w
 
 
 func restart(play: bool = true) -> bool:
-	return start(show_id,tier,play,trigger)
+	return start(show_id,tier,play)
 
 
 func leave() -> void:
@@ -167,7 +207,6 @@ func _adopt(request: Dictionary) -> void:
 	if data.is_empty(): data = read()
 	show_id = str(request.show)
 	tier = str(request.tier)
-	trigger = bool(request.trigger)
 	_autoplay = bool(request.play)
 	_speed = str(request.get("speed","Full speed"))
 	model = Model.build(data)
@@ -175,6 +214,15 @@ func _adopt(request: Dictionary) -> void:
 	pieces.clear()
 	waiting.clear()
 	_cut_free.clear()
+	_strain.clear()
+	_crushed_at = -CRUSH_APART
+	_bears.clear()
+	_bear = float(choice(data.shows,show_id).get("bear",_bear))
+	_crush = float(choice(data.shows,show_id).get("crush",_crush))
+	for row: Dictionary in data.modules:
+		if not row.has("crush"): continue
+		_bears[row.id] = 0.0
+		for joint: Dictionary in data.joints: if joint.a == row.id and joint.get("kind","stand") == "stand": _bears[row.id] += float(joint.rating)
 	history.clear()
 	laid = 0
 	crumbled = 0
@@ -206,6 +254,7 @@ func _opening() -> void:
 		ctl().enable_from_drive()
 		return
 	ctl().material.set_geometry_pace(8)
+	ctl().material.set_crumble_limit(4096)
 	ctl().overlap_alone = true # The World steps while the frame before it is drawn.
 	if not ctl().turn_finished.is_connected(_turn_finished): ctl().turn_finished.connect(_turn_finished)
 	wb.workspace_layout.set_collapsed(true)
@@ -219,7 +268,7 @@ func _opening() -> void:
 func play() -> void:
 	if phase == Phase.READY and wb.toggle_pause():
 		phase = Phase.RUNNING
-		_note("start",{"trigger":trigger})
+		_note("start",{"show":show_id,"tier":tier})
 
 
 # ---- between completed turns
@@ -277,10 +326,7 @@ func _read_pieces(tick: int) -> void:
 		piece.blow = lost.length()
 		piece.reach = speed.length()+absf(float(shard.angular_velocity))*Vector2(shard.width,shard.height).length()*0.5
 		if not shard.sleeping: awake += 1
-		if piece.blow < BLOW or tick-int(piece.born) < 2: continue
-		var reach := box.grow(4.0)
-		var hit: Array = model.modules.values().filter(func(m: Dictionary) -> bool: return m.held and reach.intersects(m.box))
-		for module: Dictionary in hit: model.strike(module.id,piece.mass*piece.blow/hit.size())
+		piece.push = piece.mass*piece.blow if piece.blow >= BLOW and tick-int(piece.born) >= 2 else 0.0
 	for id: int in pieces.keys(): if not live.has(id): pieces.erase(id)
 	_read_piles()
 	peak.loose = maxi(peak.loose,live.size())
@@ -298,17 +344,34 @@ func _read_piles() -> void:
 	for module: Dictionary in model.modules.values(): module.rest = 0.0
 	var down: Array = pieces.values()
 	down.sort_custom(func(p: Dictionary, q: Dictionary) -> bool: return p.box.get_center().y < q.box.get_center().y)
-	for piece: Dictionary in down: piece.pile = piece.mass
+	for piece: Dictionary in down:
+		piece.pile = piece.mass
+		piece.force = float(piece.get("push",0.0))
+	_strain.clear()
 	for i: int in down.size():
 		var piece: Dictionary = down[i]
 		var reach: Rect2 = piece.box.grow(2.0)
 		var under: Array = []
 		for j: int in range(i+1,down.size()): if reach.intersects(down[j].box): under.append(down[j])
 		piece.on_loose = not under.is_empty()
+		piece.on_held = model.modules.values().any(func(m: Dictionary) -> bool: return m.held and reach.intersects(m.box))
 		var standing: Array = model.modules.values().filter(func(m: Dictionary) -> bool: return m.held and m.box.get_center().y > piece.box.get_center().y and reach.intersects(m.box))
 		var share: float = piece.pile/maxi(1,under.size()+standing.size())
-		for other: Dictionary in under: other.pile += share
-		for module: Dictionary in standing: module.rest += share
+		# A blow goes the same way as the weight: through whatever lies between to
+		# whatever still stands.
+		var blow: float = piece.force/maxi(1,under.size()+standing.size())
+		for other: Dictionary in under:
+			other.pile += share
+			other.force += blow
+		for module: Dictionary in standing:
+			module.rest += share
+			if blow > 0.0: model.strike(module.id,blow)
+		# A loose floor under too much weight loses its walls a little every turn,
+		# faster the more there is. Only what lies on something is under any.
+		if piece.get("crushed",false) or not _bears.has(piece.module) or (under.is_empty() and standing.is_empty() and int(piece.still) < 4): continue
+		var over: float = (piece.pile-piece.mass+piece.force/Model.FALL*Model.IMPACT)/(_bears[piece.module]*_bear)-1.0
+		if over > 0.0: piece.strain = float(piece.get("strain",0.0))+_crush*minf(over,4.0)
+		if float(piece.get("strain",0.0)) >= 1.0: _strain.append(piece)
 
 
 func _module_at(origin: Vector2i, shard: Dictionary) -> String:
@@ -359,10 +422,15 @@ func _one_edit(tick: int) -> void:
 		var list: Array = []
 		var freed: Array = []
 		var kept: Array = []
+		var space := _space()
 		for row: Dictionary in waiting:
-			if freed.size()+row.loose.size() > room-_unborn(tick): kept.append(row)
+			var need := 0
+			for id: String in row.loose: need += _space_for(id)
+			if freed.size()+row.loose.size() > room-SPARE-_unborn(tick) or need > space: kept.append(row)
 			else:
+				space -= need
 				list.append_array(spread(row.cells))
+				for id: String in row.loose: list.append_array(_touching(id))
 				freed.append_array(row.loose)
 		if not list.is_empty():
 			var result: Dictionary = ctl().sever(list,true)
@@ -378,6 +446,31 @@ func _one_edit(tick: int) -> void:
 		if scrap.mass > SCRAP or tick-int(scrap.born) < 2 or tick-int(scrap.asked) < 20: continue
 		scrap.asked = tick
 		if ctl().lay(id,true).get("accepted",false): crumbled += 1
+		return
+	# A crushed floor: cut under its top slab, then grind up everything below that.
+	# The slab stays a piece. Every other cell becomes a grain of rubble where it was.
+	for id: int in pieces:
+		var ground: Dictionary = pieces[id]
+		if int(ground.get("grind",0)) <= 0: continue
+		ground.grind = int(ground.grind)-1
+		var result: Dictionary = ctl().lay(id,true)
+		if result.get("accepted",false):
+			crumbled += 1
+			_note("crushed",{"module":ground.module,"cells":int(ground.mass),"usec":result.get("cut_usec",0)})
+			return
+		if int(ground.grind) == 0: _note("crush refused",{"module":ground.module,"reason":result.get("reason","")})
+	if room > 0 and not _strain.is_empty() and tick-_crushed_at >= CRUSH_APART:
+		_strain.sort_custom(func(p: Dictionary, q: Dictionary) -> bool: return p.pile > q.pile or (p.pile == q.pile and p.module < q.module))
+		var piece: Dictionary = _strain[0]
+		var id: int = pieces.find_key(piece)
+		piece.crushed = true
+		_crushed_at = tick
+		var result: Dictionary = ctl().crack(id,spread(_module_row(piece.module).crush))
+		if result.get("accepted",false):
+			var slabs: Array = result.get("new_body_ids",[])
+			piece.grind = 12
+			_note("crush",{"module":piece.module,"pile":int(piece.pile),"pieces":slabs,"usec":result.get("cut_usec",0)})
+			for slab: int in slabs: pieces[slab] = {"module":piece.module,"cracks":int(piece.cracks),"crushed":true,"speed":piece.speed,"still":0,"asked":-LAY_AGAIN,"born":tick}
 		return
 	if room > 2 and waiting.is_empty() and _unborn(tick) == 0:
 		var worst := 0
@@ -399,7 +492,8 @@ func _one_edit(tick: int) -> void:
 	var rest := 0
 	for id: int in pieces:
 		var piece: Dictionary = pieces[id]
-		if int(piece.still) < REST_TURNS or piece.get("on_loose",true) or tick-int(piece.asked) < LAY_AGAIN: continue
+		# Laid against a floor that may still fall, it would become one with it.
+		if int(piece.still) < REST_TURNS or piece.get("on_loose",true) or piece.get("on_held",true) or tick-int(piece.asked) < LAY_AGAIN: continue
 		if rest == 0 or piece.box.end.y > pieces[rest].box.end.y: rest = id # The lowest first: the pile is built from below.
 	if rest > 0:
 		pieces[rest].asked = tick
@@ -443,6 +537,42 @@ func _let_go(gone: Array) -> void:
 	loose.sort_custom(func(p: String, q: String) -> bool: return model.modules[p].box.position.y < model.modules[q].box.position.y)
 	for id: String in loose: waiting.append({"cells":own[id],"loose":[id],"since":ticks()})
 	if not loose.is_empty(): _say(", ".join(loose.slice(0,3).map(func(id: String) -> String: return str(_module_row(id).name)))+(" and %d more" % (loose.size()-3) if loose.size() > 3 else "")+(" gives" if loose.size() == 1 else " give")+" way",1600)
+
+
+# Wreckage that has come to rest against a floor holds on to it, the way any two
+# coherent cells do. A floor that falls has to be parted from it: the row or
+# column of cells just outside its box, except what is building.
+func _touching(id: String) -> Array[Vector2i]:
+	var world: Object = ctl().material._world
+	var box := Rect2i(model.modules[id].box)
+	var out: Array[Vector2i] = []
+	var ring: Array[Vector2i] = []
+	for x: int in range(box.position.x,box.end.x): ring.append(Vector2i(x,box.position.y-1))
+	for y: int in range(box.position.y,box.end.y): ring.append_array([Vector2i(box.position.x-1,y),Vector2i(box.end.x,y)] as Array[Vector2i])
+	for cell: Vector2i in ring:
+		if cell.x < 0 or cell.y < 0 or cell.x >= int(data.extent[0]) or not int(world.stored_material_at(cell.x,cell.y)) in Coherent or _authored_at(cell): continue
+		out.append(cell)
+	return out
+
+
+func _authored_at(cell: Vector2i) -> bool:
+	for module: Dictionary in model.modules.values(): if module.held and Rect2i(module.box).has_point(cell): return true
+	for row: Dictionary in data.joints: if model.joints[row.id].intact: for r: Array in row.cells: if Rect2i(int(r[0]),int(r[1]),int(r[2]),int(r[3])).has_point(cell): return true
+	return false
+
+
+# The engine admits a piece by its bounding box as well as by the slot it takes.
+# A floor keeps its columns until both are certain.
+func _space_for(id: String) -> int:
+	var box: Rect2 = model.modules[id].box
+	return int((box.size.x+2)*(box.size.y+HANG))
+
+
+func _space() -> int:
+	var used := 0
+	for shard: Dictionary in _shards(): used += int(shard.width)*int(shard.height)
+	for id: String in _cut_free: used += _space_for(id)
+	return int(ctl().material._owner._native_world.object_shard_status().get("max_total_area",65536))-used
 
 
 # Floors cut free whose piece has not been admitted as a body yet.
@@ -525,7 +655,7 @@ func _direct() -> void:
 		return
 	var shot: Dictionary = {}
 	var tick := ticks()
-	for row: Dictionary in data.get("shots",[]): # The last one whose event has happened and whose wait is over.
+	for row: Dictionary in data.get("shots",[]).filter(func(r: Dictionary) -> bool: return not r.has("show") or show_id in r.show): # The last one whose event has happened and whose wait is over.
 		if _happened.has(row.on) and tick >= int(_happened[row.on])+int(row.wait) and (shot.is_empty() or int(_happened[row.on])+int(row.wait) >= int(_happened[shot.on])+int(shot.wait)): shot = row
 	if shot.is_empty(): shot = {"on":"start","wait":0,"at":[data.extent[0]*0.5,data.extent[1]*0.5],"scale":1}
 	var target := Vector2(shot.at[0],shot.at[1])
@@ -561,8 +691,8 @@ func _process(_delta: float) -> void:
 
 # ---- what the viewer sees and presses
 
-func key_input(event: InputEventKey) -> bool:
-	if not running() or not event.pressed or event.echo: return false
+func key_input(event: InputEvent) -> bool:
+	if not running() or not event is InputEventKey or not event.pressed or event.echo: return false
 	match event.keycode:
 		KEY_SPACE:
 			if phase == Phase.READY and wb.host.paused: play()
@@ -589,6 +719,16 @@ func _build_bar() -> void:
 	_bar = HBoxContainer.new()
 	_bar.add_theme_constant_override("separation",10)
 	plate.add_child(_bar)
+	for list: Array in [["Show",data.shows],["Tier",data.tiers]]:
+		var pick := OptionButton.new()
+		pick.name = list[0]
+		pick.focus_mode = Control.FOCUS_NONE
+		for row: Dictionary in list[1]:
+			pick.add_item(row.name)
+			pick.set_item_tooltip(pick.item_count-1,row.hint)
+		pick.tooltip_text = "Choosing one restarts the tower."
+		pick.item_selected.connect(func(index: int) -> void: start(list[1][index].id if list[0] == "Show" else show_id,list[1][index].id if list[0] == "Tier" else tier,true))
+		_bar.add_child(pick)
 	_status = Label.new()
 	_bar.add_child(_status)
 	for item: Array in [["Play",func() -> void: play() if phase == Phase.READY and wb.host.paused else wb.toggle_pause()],["Step",func() -> void: wb.step_once()],["Restart",func() -> void: restart()],["Director",func() -> void: directing = true; _written = []; _view = []]]:
@@ -605,13 +745,6 @@ func _build_bar() -> void:
 	pace.selected = SPEEDS.keys().find(_speed)
 	pace.item_selected.connect(func(index: int) -> void: _set_speed(SPEEDS.keys()[index]))
 	_bar.add_child(pace)
-	var first := CheckButton.new()
-	first.name = "Trigger"
-	first.text = "First failure"
-	first.tooltip_text = "Off restarts the same tower with nothing to set it off. It should simply stand."
-	first.focus_mode = Control.FOCUS_NONE
-	first.toggled.connect(func(on: bool) -> void: if on != trigger: start(show_id,tier,true,on))
-	_bar.add_child(first)
 	var close := Button.new()
 	close.text = "Close"
 	close.focus_mode = Control.FOCUS_NONE
@@ -627,7 +760,8 @@ func _refresh_bar() -> void:
 	_status.text = "%5.1f s   %d standing   %d loose, %d moving   %d laid" % [ticks()/60.0,model.held() if model != null else 0,loose,awake,laid]
 	_bar.get_node("Play").text = "Play" if wb.host.paused else "Pause"
 	_bar.get_node("Director").visible = not directing
-	(_bar.get_node("Trigger") as CheckButton).set_pressed_no_signal(trigger)
+	for list: Array in [["Show",data.get("shows",[]),show_id],["Tier",data.get("tiers",[]),tier]]:
+		for index: int in list[1].size(): if list[1][index].id == list[2]: (_bar.get_node(list[0]) as OptionButton).selected = index
 
 
 func _draw() -> void:
@@ -644,5 +778,5 @@ func _draw() -> void:
 
 ## What happened, for the receipts and the debrief.
 func report() -> Dictionary:
-	return {"show":show_id,"tier":tier,"trigger":trigger,"ticks":ticks(),"standing":model.held(),"broken":model.broken.size(),"laid":laid,"crumbled":crumbled,"peak":peak.duplicate(),
+	return {"show":show_id,"tier":tier,"ticks":ticks(),"standing":model.held(),"broken":model.broken.size(),"laid":laid,"crumbled":crumbled,"peak":peak.duplicate(),
 		"waiting":waiting.size(),"events":events.duplicate(true)}

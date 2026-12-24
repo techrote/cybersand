@@ -15,7 +15,7 @@ extends RefCounted
 ## overloaded, and the building stands for ever.
 const GROUND := "ground"
 const YIELD := 0.045       # How much of an overloaded joint goes per turn, times its overload.
-const IMPACT := 0.10       # Share of a blow that arrives as load. Floors flex; joints do not see all of it.
+const IMPACT := 0.20       # Share of a blow that arrives as load. Floors flex; joints do not see all of it.
 const IMPACT_FADE := 0.72  # What is left of a blow a turn later.
 const FALL := 156.0/60.0   # Cells per second gained in one turn of free fall.
 

@@ -1284,12 +1284,21 @@ func _material_shapes_match(rid: RID, rectangles: PackedInt32Array) -> bool:
 var _reads_shapes: int = -1
 
 
-# Put the solver's shapes where the cover now wants them. A nibble changes a few
-# rectangles of a hundred, and every change costs the whole body a rebuild, so
-# whatever stays keeps its slot. record.placed is the cover in slot order.
+# A nibble changes a few rectangles of a hundred, and every change costs the
+# whole body a rebuild. With steady shapes whatever stays keeps its slot, and
+# record.placed is the cover in slot order. Off, slot and rectangle order are one,
+# as the compact route requires.
+var steady_shapes: bool = false
+
+
 func _place_rectangles(node: RigidBody2D, record: Dictionary, rectangles: PackedInt32Array) -> void:
 	var standing: Array = node.get_children().filter(func(child: Node) -> bool: return child is CollisionShape2D)
 	var placed: PackedInt32Array = record.placed
+	if not steady_shapes or _m5_enabled:
+		for previous: Node in standing: previous.free()
+		for fresh: CollisionShape2D in _new_material_shapes(rectangles): node.add_child(fresh)
+		record.placed = rectangles.duplicate()
+		return
 	if standing.size() * 4 != placed.size():
 		for previous: Node in standing: previous.free()
 		standing.clear()
@@ -1514,12 +1523,7 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 	var old_com: Vector2 = PhysicsServer2D.body_get_param(rid,PhysicsServer2D.BODY_PARAM_CENTER_OF_MASS)
 	var shapes_changed: bool = rectangles != record.rectangles
 	var mass_changed: bool = not _material_mass_matches(node,shard)
-	if shapes_changed and _m5_enabled:
-		for previous: Node in node.get_children():
-			if previous is CollisionShape2D: previous.free()
-		for fresh: CollisionShape2D in _new_material_shapes(rectangles): node.add_child(fresh)
-		record.placed = rectangles.duplicate()
-	elif shapes_changed: _place_rectangles(node,record,rectangles)
+	if shapes_changed: _place_rectangles(node,record,rectangles)
 	if ((shapes_changed or mass_changed) and not _install_material_mass(node,shard)) or not _material_shapes_match(rid,record.placed):
 		return _material_hold("material_geometry_readback_after_mutation")
 	if shapes_changed or mass_changed:
@@ -1753,6 +1757,10 @@ func _m5_operation(operation: String, node: Object, extra: Dictionary = {}, full
 	var request: Dictionary = {"native_instance_id":_native_instance,"owner_generation":_generation,
 		"world_incarnation":_material_incarnation,"transaction":_m5_transaction}
 	request.merge(extra,true)
+	if steady_shapes: # This route names shapes by their rectangle's place in the cover.
+		steady_shapes = false
+		for record: Dictionary in _material_bodies.values():
+			if record.placed != record.rectangles: _place_rectangles(record.node,record,record.rectangles)
 	var terrain: Array = []
 	if operation in ["terrain","micro_retire_terrain","native_edit_terrain"] or operation.begins_with("micro_split_"):
 		for id: Variant in _material_terrain:

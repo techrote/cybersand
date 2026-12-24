@@ -679,7 +679,7 @@ Result Coordinator::act_on_shard(const ShardEditRequest& r, ShardAction action) 
         return done(Outcome::Unsupported,"unsupported material capability version");
     if (action==ShardAction::Inspect)
         return done(Outcome::Accepted,"exact native owned-cell observation acknowledged; no mutation");
-    if (action==ShardAction::Crumble && shard->counts().total()>kCrumbleCells)
+    if (action==ShardAction::Crumble && shard->counts().total()>crumble_cells_)
         return done(Outcome::Unsupported,"only a scrap crumbles; a larger piece stays a body or is laid");
     if (action==ShardAction::Lay || action==ShardAction::Crumble) {
         const auto prepared=prepare_reabsorption(r,true,action==ShardAction::Crumble);
@@ -1797,10 +1797,28 @@ Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request,bool l
             }
             if (found) break;
         }
-        if (!found) return Outcome::DestinationUnavailable;
+        if (!found && !crumble) return Outcome::DestinationUnavailable;
+        if (!found) shift_x=shift_y=0;
     }
+    // A piece crushed between others shares its outermost carriers with them.
+    // Those grains come down beside where they were, never further than the reach.
+    const auto free_for=[&](std::int64_t x,std::int64_t y) {
+        if (!resident(x,y)) return false;
+        const auto index=static_cast<std::size_t>(y-config_.world_bounds.y)*config_.world_bounds.width+static_cast<std::size_t>(x-config_.world_bounds.x);
+        const auto obstacle=world_->transient_obstacle_at(x,y);
+        return !reserved_destinations_[index] && !relief_step_[index] && !immutable_occupied(x,y) && (!obstacle || obstacle==own_id) && standing(x,y);
+    };
+    const auto beside=[&](std::int64_t& x,std::int64_t& y) {
+        for (std::int64_t reach=1;reach<=kCrumbleReach;++reach)
+            for (std::int64_t dy=reach;dy>=-reach;--dy) for (std::int64_t dx=-reach;dx<=reach;++dx) {
+                if (std::max(std::abs(dx),std::abs(dy))!=reach || !free_for(x+dx,y+dy) || inspect_world(x+dx,y+dy).material!=Material::Empty) continue;
+                x+=dx;y+=dy;return true;
+            }
+        return false;
+    };
     for (std::uint32_t at=0;at<shard->area();++at) if (shard->occupied(at)) {
-        const auto [x,y]=place(static_cast<std::int64_t>(at%shard->bounds().width),static_cast<std::int64_t>(at/shard->bounds().width));
+        auto [x,y]=place(static_cast<std::int64_t>(at%shard->bounds().width),static_cast<std::int64_t>(at/shard->bounds().width));
+        if (crumble && !free_for(x,y) && !beside(x,y)) return Outcome::DestinationUnavailable;
         if (!resident(x,y)) return Outcome::NotResident;
         const auto index=static_cast<std::size_t>(y-config_.world_bounds.y)*config_.world_bounds.width+
             static_cast<std::size_t>(x-config_.world_bounds.x);

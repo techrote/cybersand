@@ -667,7 +667,14 @@ func _edit_identity() -> Dictionary:
 
 # Off unless a show asks for it. See Coordinator::set_geometry_pace.
 func set_geometry_pace(ticks: int) -> bool:
-	return _world.has_method("object_shard_set_geometry_pace") and _world.object_shard_set_geometry_pace(ticks)
+	if not _world.has_method("object_shard_set_geometry_pace") or not _world.object_shard_set_geometry_pace(ticks): return false
+	_owner.steady_shapes = ticks > 0
+	return true
+
+
+# How large a piece may be ground to rubble. A scrap unless a show asks for more.
+func set_crumble_limit(cells: int) -> bool:
+	return _world.has_method("object_shard_set_crumble_limit") and _world.object_shard_set_crumble_limit(cells)
 
 
 func _erase_fixed(cells: Array, operation: String = "erase") -> Dictionary:

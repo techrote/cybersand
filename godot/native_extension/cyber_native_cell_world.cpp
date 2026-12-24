@@ -342,6 +342,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_support_reaction_status", "full"),
         &CyberNativeCellWorld::object_shard_support_reaction_status, DEFVAL(false));
     ClassDB::bind_method(D_METHOD("object_shard_set_geometry_pace", "ticks"), &CyberNativeCellWorld::object_shard_set_geometry_pace);
+    ClassDB::bind_method(D_METHOD("object_shard_set_crumble_limit", "cells"), &CyberNativeCellWorld::object_shard_set_crumble_limit);
     ClassDB::bind_method(D_METHOD("object_shard_set_contact_arrest", "enabled", "restitution"),
         &CyberNativeCellWorld::object_shard_set_contact_arrest);
     ClassDB::bind_method(D_METHOD("object_shard_m5_presentation_status", "include_motion"), &CyberNativeCellWorld::object_shard_m5_presentation_status, DEFVAL(false));
@@ -875,7 +876,7 @@ Dictionary CyberNativeCellWorld::object_shard_attach_impl(Rect2i bounds,
         config.limits.max_shards=16;
         config.limits.compact_slots=static_cast<std::uint32_t>(compact_slots);
         config.limits.max_area=16384;
-        config.limits.max_total_area=static_cast<std::uint32_t>(std::min<std::size_t>(65536,config.world_bounds.area()));
+        config.limits.max_total_area=static_cast<std::uint32_t>(std::min<std::size_t>(131072,config.world_bounds.area()));
         config.limits.max_shapes=512;
         config.limits.coarsen_cover=true;
         config.original_initial=std::move(original);
@@ -1408,6 +1409,12 @@ Dictionary CyberNativeCellWorld::object_shard_support_reaction_status(bool full)
 bool CyberNativeCellWorld::object_shard_set_geometry_pace(int ticks) {
     if (!shard_owner() || ticks<0) return false;
     shard_lab_->coordinator_->set_geometry_pace(static_cast<std::uint32_t>(ticks));
+    return true;
+}
+
+bool CyberNativeCellWorld::object_shard_set_crumble_limit(int cells) {
+    if (!shard_owner() || cells<0) return false;
+    shard_lab_->coordinator_->set_crumble_limit(static_cast<std::uint32_t>(cells));
     return true;
 }
 

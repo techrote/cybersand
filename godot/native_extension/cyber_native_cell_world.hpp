@@ -132,6 +132,7 @@ public:
     [[nodiscard]] Dictionary object_shard_debris_sleep_load_status(bool full = false) const;
     [[nodiscard]] Dictionary object_shard_set_contact_arrest(bool enabled, double restitution);
     [[nodiscard]] bool object_shard_set_geometry_pace(int ticks);
+    [[nodiscard]] bool object_shard_set_crumble_limit(int cells);
     // OBJECTSHARD-RECIPROCAL-SUPPORT-001: 0 off, 1 shadow, 2 deliver (default 0).
     [[nodiscard]] Dictionary object_shard_set_support_reaction(int mode);
     [[nodiscard]] Dictionary object_shard_support_reaction_status(bool full = false) const;

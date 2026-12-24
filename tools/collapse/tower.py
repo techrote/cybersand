@@ -16,9 +16,18 @@ SLAB, COL, WALL, CLAD, JOINT = PALE, BOARD, LIME, 'painted-steel@paint-midnight'
 WARM, COOL, DARK = 'dark-glass@glass-lit', 'dark-glass@glass-lit-cool', PANE
 SAFETY = 1.32
 # Where the director looks. A shot begins when its event has happened and `wait` turns have passed; the newest one holds.
-SHOTS = [dict(on='start', wait=0, at=[512, 352], scale=1, say='22 floors and rooms, 64 columns and ties. Nothing here is on a timer.'), dict(on='start', wait=55, at=[440, 500], scale=3, say='Acid eats through a plug, one cell at a time.'),
-         dict(on='eaten', wait=0, at=[452, 520], scale=3, say='The columns under the acid room are being eaten.'), dict(on='freed', wait=0, at=[430, 440], scale=2), dict(on='freed', wait=48, at=[512, 352], scale=1),
+SHOTS = [dict(on='start', wait=0, at=[512, 352], scale=1, say='22 floors and rooms, 64 columns and ties. Nothing here is on a timer.'),
+         dict(on='start', wait=55, at=[440, 500], scale=3, say='Acid eats through a plug, one cell at a time.', show=['west']), dict(on='start', wait=55, at=[467, 220], scale=3, say='Acid eats through a plug, under the top floors.', show=['crown']),
+         dict(on='eaten', wait=0, at=[452, 520], scale=3, say='The columns under the acid room are being eaten.', show=['west']), dict(on='eaten', wait=0, at=[467, 224], scale=3, say='The columns under the top floors are being eaten.', show=['crown']),
+         dict(on='freed', wait=0, at=[430, 440], scale=2, show=['west']), dict(on='freed', wait=0, at=[500, 200], scale=2, show=['crown']), dict(on='freed', wait=48, at=[512, 352], scale=1),
          dict(on='plaza', wait=20, at=[330, 540], scale=2, say='The plaza gives way into the metro.'), dict(on='plaza', wait=170, at=[512, 352], scale=1), dict(on='quiet', wait=0, at=[400, 560], scale=2), dict(on='quiet', wait=260, at=[512, 352], scale=1)]
+# One tower, several first failures. A swap changes one material for another inside one box: [x, y, w, h], from, to.
+# bear and crush: how much of its designed load a floor still bears once it is loose, and how fast its walls go beyond that.
+SHOWS = [('west', 'Twist', 'Acid takes the west columns near the ground. The west side goes first and twists the rest.', lambda z: [], .22, .08),
+         ('crown', 'Pancake', 'Acid takes the columns under the top floors. They come down on everything below.', lambda z: [(z['west'], 'acid', 'water'), (z['crown'], 'water', 'acid')], .30, .06),
+         ('control', 'Control', 'The same tower with water where the acid was. Nothing should happen.', lambda z: [(z['west'], 'acid', 'water')], .30, .06)]
+TIERS = [('show', 'Show', 'The tuned scene.', lambda z: []),
+         ('stress', 'Stress', 'Harder on purpose: both acid rooms, a flooded metro and a full roof pool.', lambda z: [(z['west'], 'water', 'acid'), (z['crown'], 'water', 'acid'), (z['metro'], None, 'water'), (z['pool'], None, 'water')])]
 class Tower:
     def __init__(s): s.p = Plane(W, H); s.modules, s.joints, s.zones, s.g = [], [], {}, rng(24)
     # ---- parts
@@ -57,16 +66,18 @@ class Tower:
         for i, (q, t) in enumerate(cells): s.room(q, y+T, t-q, room, kinds[i % len(kinds)], seed*31+i)
         for i in range(2 if w > 90 else 1): n = 2 if w > 90 else 1; s.lamp(a+(b-a)*(2*i+1)//(2*n), bot+T, COOL if r.random() < .6 else WARM, 12)
         c = x+w//2+(9 if mid and abs(mid-w//2) < 8 else 0); m['cracks'] = [[[c, y, 2, h]], [[x+w//4, y, 2, h], [x+w*3//4+4, y, 2, h]]]     # a floor breaks in two, then each half again
+        m['crush'] = [[x, y+T+6, w, 2]]                                       # and under too much weight its walls go, just below the top slab
         for i, q in enumerate(legs):
             c = [x+q, y+h, C, leg]; p.rect(*c, COL).rect(c[0], c[1], C, 2, JOINT).rect(c[0], c[1]+leg-2, C, 2, JOINT); s.joints.append(dict(id=f'{key}.{i}', a=key, b=under, kind='stand', cells=[c]))
         return m
     def tie(s, a, b, x, ys, w=2, h=5): s.joint(f'{a}-{b}', a, b, [[x, y, w, h] for y in ys], 'tie')
-def lab(s, x, y):
-    """the acid room under West floor 3: a hung vat, a slow plug, and a bund that holds the spill against two columns.
-    Only Wall is safe from acid here, so the vat, the bund and the skin of the deck are Wall"""
-    p, f = s.p, y+32                                                                  # f: top of the deck below
-    p.rect(x, f, 64, 2, 'wall').rect(x+61, f-9, 3, 9, 'wall').rect(x+8, y+4, 40, 13, 'wall').rect(x+11, y+4, 34, 10, 'acid').rect(x+8, y, 3, 4, 'wall').rect(x+45, y, 3, 4, 'wall')
-    p.rect(x+25, y+14, 6, 3, 'insulation')
+def lab(s, key, x, y, w, drop, vat, acid):
+    """an acid room in an open storey: a hung vat, a slow plug, and a bund that holds the spill against the columns.
+    Only Wall is safe from acid here, so the vat, the bund and the skin of the deck are Wall. Which room holds acid
+    and which holds as much plain water is the show's choice; see SHOWS"""
+    p, f, v = s.p, y+drop, x+vat                                                      # f: top of the deck below
+    p.rect(x, f, w, 2, 'wall').rect(x+w-3, f-9, 3, 9, 'wall').rect(v, y+4, 40, 13, 'wall').rect(v+3, y+4, 34, 10, 'acid' if acid else 'water').rect(v, y, 3, 4, 'wall').rect(v+37, y, 3, 4, 'wall')
+    p.rect(v+17, y+14, 6, 3, 'insulation'); s.zones[key] = [v+3, y+4, 34, 10]
 def draw():
     s = Tower(); p = s.p
     # ---- ground: bedrock that never breaks, a concrete apron tied to the edge, and the metro under the plaza
@@ -114,7 +125,10 @@ def draw():
     by = GROUND-P*3+10; m = s.module('bridge', 'Skybridge', R+BW+4, by, A-R-BW-8, 34); bw = A-R-BW-8; bx = R+BW+4
     p.rect(bx, by, bw, 4, CLAD).rect(bx, by+29, bw, 5, SLAB); [p.rect(q, by+4, 3, 25, EDGE) for q in range(bx, bx+bw-2, 15)]; [p.rect(q+3, by+8, 12, 14, COOL if (q//15) % 3 else WARM) for q in range(bx, bx+bw-14, 15)]
     m['cracks'] = [[[bx+bw//2, by, 2, 34]], [[bx+bw//4, by, 2, 34], [bx+bw*3//4, by, 2, 34]]]; s.joint('bridge-R2', 'bridge', 'R2', [[bx-4, by+29, 4, 5]], 'tie'); s.joint('bridge-A2', 'bridge', 'A2', [[bx+bw, by+29, 4, 5]], 'tie')
-    lab(s, L, GROUND-P*2+44)
+    # ---- a roof pool on the annex, dry except in the stress tier
+    pt = GROUND-AP*3; p.rect(A, pt-16, 4, 16, COL).rect(A+AW-4, pt-16, 4, 16, COL); s.zones['pool'] = [A+4, pt-13, AW-8, 13]; s.zones['metro'] = [mx0, my-26, 150, 22]
+    lab(s, 'west', L, GROUND-P*2+44, 64, 32, 8, True); lab(s, 'crown', U-4, top-28, 79, 28, 25, False)
+    p.rect(U-4, top-6, 3, 6, 'wall')                                          # a low lip on the weather side: most of the spill stays in
     return s
 def finish(s):
     """weights and ratings from the finished drawing; nothing is typed in"""
@@ -141,6 +155,15 @@ def finish(s):
         if (b[2]+2)*(b[3]+2) > 16384: bad.append(f"{m['id']}: bounding box {b[2]}x{b[3]} is too big to come loose")
     left = body & (lab == 0)
     if left.any(): ys, xs = np.nonzero(left); bad.append(f'{int(left.sum())} structural cells belong to no module, first at {xs[0]},{ys[0]}')
+    # a column may hang from the floor above for a while, so nothing but that floor may touch its side
+    name = {i+2: m['id'] for i, m in enumerate(s.modules)}
+    for j in s.joints:
+        if j['kind'] == 'stand':
+            for x, y, w, h in j['cells']:
+                if h < 9: continue
+                for q in (x-1, x+w):
+                    near = {name.get(int(v), 'the ground') for v in np.unique(lab[y:y+h-3, q])[1 if lab[y:y+h-3, q].min() == 0 else 0:]}-{j['a']}
+                    if near: bad.append(f"{j['id']}: its side touches {sorted(near)}")
     mass = {m['id']: m['mass'] for m in s.modules}; top = {m['id']: m['box'][1] for m in s.modules}; load = dict(mass)
     for m in sorted(s.modules, key=lambda m: m['box'][1]):
         legs = [j for j in s.joints if j['a'] == m['id'] and j['kind'] == 'stand']; wide = sum(c[2] for j in legs for c in j['cells']) or 1
@@ -152,7 +175,10 @@ def finish(s):
     return bad
 if __name__ == '__main__':
     s = draw(); bad = finish(s); raw = s.p.a.astype('<u2').tobytes(); OUT.mkdir(parents=True, exist_ok=True); (OUT/'theatre.play').write_bytes(zlib.compress(raw, 9))
-    d = dict(format='cybersand-collapse-theatre', version=1, id='theatre', title='Collapse Theatre', extent=[W, H], ground=GROUND, shots=SHOTS, modules=s.modules, joints=s.joints, play=dict(file='theatre', bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()))
+    ids = lambda m: ID[m] if m else 0
+    flat = lambda rows: [[*map(int, at), int(ids(a)), int(ids(b))] for at, a, b in rows]
+    shows = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones)), bear=b, crush=c) for k, n, t, sw, b, c in SHOWS]; tiers = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones))) for k, n, t, sw in TIERS]
+    d = dict(format='cybersand-collapse-theatre', version=1, id='theatre', title='Collapse Theatre', extent=[W, H], ground=GROUND, shots=SHOTS, shows=shows, tiers=tiers, modules=s.modules, joints=s.joints, play=dict(file='theatre', bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()))
     (OUT/'theatre.json').write_text(json.dumps(d, separators=(',', ':'))+'\n', 'utf8', newline='\n')
     print(len(s.modules), 'modules', sum(m['mass'] for m in s.modules), 'cells in them;', len(s.joints), 'joints;', (OUT/'theatre.play').stat().st_size, 'bytes'); print('\n'.join('  ! '+b for b in bad) or '  every module is one piece and small enough')
     if len(sys.argv) > 1:
