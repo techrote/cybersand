@@ -19,7 +19,7 @@ var lease_id: int = 0
 var generation: int = -1
 var selected_id: int = 0
 var segment_count: int = 4
-var solver_steps: int = 1 # Solver steps inside each segment, seen by the World as one. Machines need 1: they push every step.
+var solver_steps: int = 1 # Solver steps inside each segment, seen by the World as one.
 var body_capacity: int = 48 # Loose pieces at once, from the next time Structures starts.
 var completed_intervals: int = 0
 var completed_segments: int = 0
@@ -379,10 +379,22 @@ var turns_a_frame: int = 1 # More only while such a scenario is winding forward 
 signal turn_finished
 
 
+# Machines may be watched too. While nobody has one, a turn need not answer a hand:
+# the World may step beside the picture, and a late turn is drawn, not doubled.
+var spectated: bool = false:
+	set(value):
+		spectated = value
+		if value and _actors != null and not _actors.suspending.is_connected(settle_for_pause): _actors.suspending.connect(settle_for_pause)
+
+
+func _nobody_drives() -> bool:
+	return _actors == null or (spectated and bench.pilot_id() == 0)
+
+
 func uses_worker() -> bool:
 	if not active(): return false
-	if _actors != null: return _background
-	return overlap_alone and OS.get_name() == "Windows" and DisplayServer.get_name() != "headless"
+	if not _nobody_drives(): return _background
+	return (overlap_alone or (_actors != null and _background)) and OS.get_name() == "Windows" and DisplayServer.get_name() != "headless"
 
 
 func has_provisional_step() -> bool:
@@ -407,12 +419,12 @@ func physics_tick() -> void:
 	if material.pending():
 		# A long frame owes several physics ticks at once. Waiting in the second for
 		# the World step the first began would leave nothing to draw beside.
-		if _actors == null and turns_a_frame <= 1 and _pending_frame == Engine.get_process_frames() and DisplayServer.get_name() != "headless":
+		if _nobody_drives() and turns_a_frame <= 1 and _pending_frame == Engine.get_process_frames() and DisplayServer.get_name() != "headless":
 			throttled_callbacks += 1
 			return
 		# Alone, the World step is the only thing this turn waits for, and it is
 		# nearly done: waiting costs less than drawing the same turn again.
-		if _actors == null: _finish_turn(material.collect(),false,_pending_started,weakref(self))
+		if _nobody_drives(): _finish_turn(material.collect(),false,_pending_started,weakref(self))
 		else: _collect_if_ready()
 		if not active(): return
 		if material.pending():
@@ -436,7 +448,7 @@ func physics_tick() -> void:
 			_opportunities = 0
 		# Over budget, a scene with nobody to control slows down rather than skip:
 		# every turn it takes is drawn.
-		if _opportunities >= (turns_a_frame if _actors == null and uses_worker() else 2):
+		if _opportunities >= (turns_a_frame if _nobody_drives() and uses_worker() else 2):
 			throttled_callbacks += 1
 			return
 		_opportunities += 1
@@ -454,7 +466,7 @@ func _run_turn(single: bool) -> void:
 	var lifetime: WeakRef = weakref(self)
 	var commands: Array[Dictionary] = []
 	var overlap: bool = uses_worker() and not single and (_actors == null or host._workbench_actor_frame.has("completed_parts"))
-	material._owner.solver_steps = solver_steps if _actors == null else 1
+	material._owner.solver_steps = solver_steps
 	var interval: Dictionary = material.advance(segment_count,commands,overlap)
 	if lifetime.get_ref() == null or _closing: return
 	if interval.get("pending",false):

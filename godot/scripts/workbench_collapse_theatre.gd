@@ -316,6 +316,7 @@ func leave() -> void:
 	set_process(false)
 	if ctl() != null:
 		ctl().overlap_alone = false
+		ctl().spectated = false
 		if ctl().turn_finished.is_connected(_turn_finished): ctl().turn_finished.disconnect(_turn_finished)
 	wb.message = "Theatre closed. Structures still owns this World; Restore start to edit from the beginning."
 
@@ -404,6 +405,7 @@ func _opening() -> void:
 	ctl().material.set_rubble_keep(rubble.x,rubble.y,rubble.z)
 	_stood = ctl().material._world.get_cells() # What was here before anything fell.
 	_apply_growth()
+	ctl().spectated = true
 	ctl().overlap_alone = true # The World steps while the frame before it is drawn.
 	if not ctl().turn_finished.is_connected(_turn_finished): ctl().turn_finished.connect(_turn_finished)
 	wb.workspace_layout.set_collapsed(true)
@@ -438,10 +440,10 @@ func _turn_finished() -> void:
 	_read_joints(tick)
 	_let_go(model.advance())
 	_one_edit(tick)
-	if crew.members.is_empty(): # Machines keep their own four.
-		ctl().segment_count = 1 if one_update else _substeps()
-		ctl().solver_steps = _substeps() if one_update else 1
-	elif is_instance_valid(wb.host.physical_actor_session): crew.step(wb.host.physical_actor_session,tick,wb.pilot_id())
+	var steps: int = _substeps() if crew.members.is_empty() else 4 # Machines are tuned for four.
+	ctl().segment_count = 1 if one_update else steps
+	ctl().solver_steps = steps if one_update else 1
+	if not crew.members.is_empty() and is_instance_valid(wb.host.physical_actor_session): crew.step(wb.host.physical_actor_session,tick,wb.pilot_id())
 
 
 # A turn is one sixtieth of a second however it is divided. Divide it so that no
