@@ -345,6 +345,7 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 				discovery = _native_world.object_shard_prepare_next()
 			if discovery.get("ok",false):
 				continue
+			if str(discovery.get("detail","")).begins_with("Survey waits"): discover = false
 			if str(discovery.get("outcome","")) not in ["Busy","Capacity","Unsupported","UnknownBoundary"]:
 				return _material_hold("native_discovery",discovery)
 			# This frame already said that nothing is waiting and nothing changed.

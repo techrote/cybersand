@@ -1147,6 +1147,9 @@ private:
     bool keep_sides_{};
     std::uint32_t shed_cells_{};
     bool geometry_together_{};
+    std::vector<std::uint64_t> terrain_since_; // One after the tick a tile first differed from its cover, or 0.
+    bool terrain_waits_{},survey_now_{true};
+    std::uint64_t survey_tick_{};
     std::uint32_t speck_pace_{};
     void shatter_specks();
     std::array<std::uint32_t,3> rubble_keep_{100,100,100};
@@ -1239,7 +1242,7 @@ private:
     void refresh_admission(std::uint32_t work);
     [[nodiscard]] bool validate_prepared() const noexcept;
     [[nodiscard]] Outcome commit_prepared();
-    void rebuild_terrain();
+    void rebuild_terrain(bool bites_may_wait=false);
     [[nodiscard]] Outcome apply_poses(std::span<const PoseSample> poses);
     [[nodiscard]] Outcome rebuild_mask(bool capture_contact);
     [[nodiscard]] PoseSample contact_origin(const BodyView& body) const noexcept;

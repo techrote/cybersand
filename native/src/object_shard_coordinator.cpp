@@ -302,7 +302,7 @@ void Coordinator::initialize_attached_world(World& owner) {
     for (auto& raster:body_rasters_) raster.cells.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);
     for (auto& f:facts_) {f.cells.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);f.runs.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);}
     entry_material_.reserve(shard_occupancy_.capacity());
-    mask_words_.assign((static_cast<std::size_t>(region.area())+63U)/64U,0);tile_rows_.assign(terrain_.size(),{});
+    mask_words_.assign((static_cast<std::size_t>(region.area())+63U)/64U,0);tile_rows_.assign(terrain_.size(),{});terrain_since_.assign(terrain_.size(),0);
     vacated_destinations_.reserve(shard_occupancy_.capacity());
     reserved_destination_indices_.reserve(relocations_.capacity());
     ingress_exclusion_indices_.reserve(shard_occupancy_.capacity());
@@ -555,6 +555,7 @@ Result Coordinator::edit(std::int64_t x, std::int64_t y, Payload value) {
     return write_authored_world_cell(x,y,value);
 }
 Result Coordinator::write_authored_world_cell(std::int64_t x,std::int64_t y,Payload value) {
+    survey_now_=true;
     if (inspect_world(x,y) == value) return finish({Outcome::Accepted,{},0,Phase::Empty,"unchanged World cell"});
     // All cell/temperature storage is reserved at construction.
     const auto before=world_->stored_material(x,y);
@@ -2216,6 +2217,12 @@ Result Coordinator::prepare_next() {
         // A refused split retains its complete compound body and continues
         // play. Another smaller detached World component may still fit.
     }
+    // A bite out of something that stands sets off a survey of all of it. With a pace
+    // set, bites are surveyed together; an edit or a waiting part never waits.
+    if (geometry_pace_!=0 && !survey_now_ && admission_.census_complete && admission_.eligible==0 && !discovery_->dirty() &&
+        world_->object_shard_mutations_->pending()!=0 && last_owner_tick_-survey_tick_<geometry_pace_/2U)
+        return finish({Outcome::Busy,{},0,Phase::Empty,"Survey waits for more bites"});
+    if (admission_.census_complete || !survey_now_) survey_tick_=last_owner_tick_;
     if (admission_calls_>std::numeric_limits<std::uint64_t>::max()-9) return finish({Outcome::GenerationExhausted});
     ++admission_calls_;
     const bool cached=admission_.census_complete && !discovery_->dirty() &&
@@ -2240,6 +2247,7 @@ Result Coordinator::prepare_next() {
     refresh_admission(work);
     if (discovery_->exhausted()) return finish({Outcome::GenerationExhausted});
     if (!admission_.census_complete) return finish({Outcome::Busy,{},0,Phase::Empty,"Discovering: bounded complete-component census in progress"});
+    survey_now_=false;
     if (admission_.reason==AdmissionReason::BodySlots || admission_.reason==AdmissionReason::TotalArea) {
         const bool unchanged=cached && old_slots==admission_slots_ && old_area==admission_area_;
         if (unchanged) ++admission_.cached_capacity_calls;
@@ -2518,9 +2526,11 @@ Result Coordinator::cancel(std::uint64_t transaction) {
     return remember({result==Outcome::Accepted ? Outcome::Cancelled : result,h,transaction,Phase::Retired},0);
 }
 
-void Coordinator::rebuild_terrain() {
+void Coordinator::rebuild_terrain(bool bites_may_wait) {
     const auto source_revision=world_->hard_surface_revision();
-    if (terrain_source_revision_==source_revision &&
+    const auto now=world_->completed_tick_index();
+    bool waiting=false;
+    if (terrain_source_revision_==source_revision && !terrain_waits_ &&
         terrain_claim_geometry_revision_==protected_claim_geometry_revision_) return;
     const auto start=now_ns(); const auto bounds=config_.world_bounds;
     const auto columns=(bounds.width+63U)/64U;
@@ -2530,7 +2540,20 @@ void Coordinator::rebuild_terrain() {
         if (attached_ && protected_motion_claims_.empty() && bounds.width%64==0 && bounds.height%64==0) {
             std::array<std::uint64_t,64> rows;
             world_->hard_rows(tile.x,tile.y,rows);
-            if (tile.identity.revision && rows==tile_rows_[index]) continue;
+            if (tile.identity.revision && rows==tile_rows_[index]) {terrain_since_[index]=0;continue;}
+            if (bites_may_wait && geometry_pace_!=0 && tile.identity.revision) {
+                // Acid takes a cell or two off the ground a tick. As with a piece,
+                // the old outline serves until there is more of it or it is old.
+                int lost=0;bool only_lost=true;
+                for (std::size_t y=0;y<rows.size() && only_lost;++y) {
+                    only_lost=(rows[y]&~tile_rows_[index][y])==0;lost+=std::popcount(tile_rows_[index][y]&~rows[y]);
+                }
+                if (only_lost && lost<=static_cast<int>(kGeometryNibble)) {
+                    if (!terrain_since_[index]) terrain_since_[index]=now+1;
+                    if (now+1-terrain_since_[index]<geometry_pace_) {waiting=true;continue;}
+                }
+            }
+            terrain_since_[index]=0;
             tile_rows_[index]=rows;
         }
         std::uint64_t digest=1469598103934665603ULL;
@@ -2568,6 +2591,7 @@ void Coordinator::rebuild_terrain() {
         }
     }
     metrics_.terrain_ns+=now_ns()-start;
+    terrain_waits_=waiting;
     terrain_source_revision_=source_revision;
     terrain_claim_geometry_revision_=protected_claim_geometry_revision_;
 }
@@ -6264,7 +6288,7 @@ Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
         advance_products_and_exchange();
         if (speck_pace_!=0 && last_owner_tick_%speck_pace_==0) shatter_specks();
         if (quarantined_) return last_result_;
-        rebuild_terrain();
+        rebuild_terrain(true);
         // A new outline for one piece costs nearly as much as for all. Together, the
         // rest go with the first that can wait no longer.
         bool all_wait=geometry_together_ && geometry_pace_!=0;
@@ -7325,7 +7349,7 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
     // Edits can precede the next discovery pass. Never label an old catalogue
     // complete while new topology invalidations are waiting in World.
     refresh_admission(admission_.work_last);
-    rebuild_terrain();
+    rebuild_terrain(true);
     if (include_world) for (std::size_t at=0;at<materials_.size();++at)
         materials_[at]=static_cast<std::uint8_t>(world_->stored_material(b.x+static_cast<std::int64_t>(at%b.width),
             b.y+static_cast<std::int64_t>(at/b.width)));
