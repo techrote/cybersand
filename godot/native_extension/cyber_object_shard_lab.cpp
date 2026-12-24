@@ -969,8 +969,11 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
         const auto& source = coordinator_->snapshot(include_world);
         // A synchronization projection is only an export optimization. Native
         // snapshot construction and every fresh authoritative observation still
-        // run. Aggregate pause/quarantine forces complete payload evidence.
-        full_evidence = full_evidence || include_world || source.paused || source.quarantined;
+        // run. Aggregate pause/quarantine forces complete payload evidence, but for
+        // the owner's own reads between the steps of admitting a piece: a crack makes
+        // a dozen of those, and copying every cell of every piece each time was most
+        // of its hitch. Transfer custody asks for complete evidence by itself.
+        full_evidence = full_evidence || include_world || source.quarantined || (source.paused && !shared_grid);
         Dictionary output;
         output["ok"] = !source.quarantined;
         output["session"] = static_cast<std::int64_t>(source.session);

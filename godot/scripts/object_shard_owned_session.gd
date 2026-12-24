@@ -315,6 +315,15 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 						return terrain
 					if not _ack_material(shard,"TerrainInstalled",{"chunks":_required_chunks(promotion.chunks,terrain.chunks)}):
 						return _material_hold("native_terrain_acknowledgement")
+					if not _m5_enabled:
+						# That receipt changed the piece's phase and nothing else in its row,
+						# so it can be set moving on the same reading.
+						var ready: Dictionary = shard.duplicate()
+						ready["lifecycle"] = "ReadyToActivate"
+						var moving: Dictionary = _activate_material_body(ready)
+						if not moving.get("accepted",false): return moving
+						if not _ack_material(ready,"BodyActivated"):
+							return _material_hold("native_activation_acknowledgement")
 				"ReadyToActivate", "MaskApplied":
 					var activated: Dictionary = _activate_material_body(shard)
 					if not activated.get("accepted",false):

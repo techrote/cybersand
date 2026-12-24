@@ -64,8 +64,11 @@ func projection(value: Dictionary, label: String, forced_full: bool = false) -> 
 			check(shard.has(field), label + ": public full carrier " + field)
 	if value.world.has_method("object_shard_sync_snapshot"):
 		var sync: Dictionary = value.world.object_shard_sync_snapshot()
-		check(stable_fields(sync) == stable_fields(expected), label + ": frozen read agrees with detached evidence")
-		check(sync.terrain_chunks.is_read_only() != forced_full, label + ": custody requests detached terrain")
+		# A pause for the owner's own reshaping is not custody: its frozen read stays
+		# small, while everybody else's read of the same moment is complete.
+		var custody: bool = forced_full and label != "geometry-install-pending"
+		check(stable_fields(sync) == stable_fields(full if custody else expected_projection(full)), label + ": frozen read agrees with detached evidence")
+		check(sync.terrain_chunks.is_read_only() != custody, label + ": custody requests detached terrain")
 	var returned: Dictionary = plain(actual)
 	var before: Dictionary = plain(stable_fields(full))
 	# Existing native adapter foreign-thread refusal contract; the worker only
