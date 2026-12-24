@@ -6081,15 +6081,9 @@ Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
         advance_chemistry();
         advance_products_and_exchange();
         rebuild_terrain();
-        // A new outline for one piece costs nearly as much as for all, so when one
-        // can wait no longer, the rest go with it.
-        bool all_wait=geometry_pace_!=0;
-        for (const auto& shard : registry_.shards())
-            if (all_wait && shard.owns_inventory() && shard.geometry_dirty()) all_wait=geometry_may_wait(shard);
         for (const auto& shard : registry_.shards())
             if (shard.owns_inventory() && shard.geometry_dirty()) {
-                if (all_wait) {++metrics_.geometry_deferrals;continue;}
-                if (const auto* b=body(shard.handle())) geometry_waits_[static_cast<std::size_t>(b-bodies_.data())].waiting=false;
+                if (geometry_may_wait(shard)) {++metrics_.geometry_deferrals;continue;}
                 const auto previous_mass=shard.geometry().mass;
                 const auto result = registry_.rebuild_geometry(shard.handle(), last_owner_tick_);
                 if (result != Outcome::Accepted) return quarantine(shard.handle(),
