@@ -2312,7 +2312,11 @@ Result Coordinator::apply_geometry_ack(const Acknowledgement& a) {
         return finish({Outcome::Stale,a.shard,a.transaction,shard->phase(),"stale geometry receipt"});
     const auto result=shard->acknowledge_geometry(a.geometry_revision,a.mask_digest,a.shape_digest);
     if (result==Outcome::Accepted) {
-        if (rebuild_mask(false)!=Outcome::Accepted) return quarantine(a.shard,"new geometry mask application failed");
+        // The mask already reads every piece's own cells, so of several receipts due
+        // together only the last needs to lay it; no tick starts before that one.
+        const bool last=!geometry_pace_ || std::none_of(bodies_.begin(),bodies_.end(),
+            [&](const BodyView& other) {return &other!=b && other.geometry_pending;});
+        if (last && rebuild_mask(false)!=Outcome::Accepted) return quarantine(a.shard,"new geometry mask application failed");
         b->geometry_pending=false; b->pose.geometry_revision=geometry.revision;
         if (b->geometry_pending_ns) metrics_.maximum_geometry_wait_ns=std::max(metrics_.maximum_geometry_wait_ns,now_ns()-b->geometry_pending_ns);
         metrics_.maximum_geometry_age=std::max(metrics_.maximum_geometry_age,world_->completed_tick_index()-b->geometry_pending_tick);
@@ -6077,9 +6081,15 @@ Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
         advance_chemistry();
         advance_products_and_exchange();
         rebuild_terrain();
+        // A new outline for one piece costs nearly as much as for all, so when one
+        // can wait no longer, the rest go with it.
+        bool all_wait=geometry_pace_!=0;
+        for (const auto& shard : registry_.shards())
+            if (all_wait && shard.owns_inventory() && shard.geometry_dirty()) all_wait=geometry_may_wait(shard);
         for (const auto& shard : registry_.shards())
             if (shard.owns_inventory() && shard.geometry_dirty()) {
-                if (geometry_may_wait(shard)) {++metrics_.geometry_deferrals;continue;}
+                if (all_wait) {++metrics_.geometry_deferrals;continue;}
+                if (const auto* b=body(shard.handle())) geometry_waits_[static_cast<std::size_t>(b-bodies_.data())].waiting=false;
                 const auto previous_mass=shard.geometry().mass;
                 const auto result = registry_.rebuild_geometry(shard.handle(), last_owner_tick_);
                 if (result != Outcome::Accepted) return quarantine(shard.handle(),

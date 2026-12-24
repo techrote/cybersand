@@ -895,6 +895,10 @@ Dictionary CyberObjectShardLab::snapshot(bool include_world, bool full_evidence)
     return snapshot_impl(include_world, full_evidence, false);
 }
 
+// A piece's row has some forty keys and is made for every piece every turn. Each
+// key is made once and kept for the life of the library.
+#define ROW_KEY(name) ([]() -> const Variant& { static const Variant* const key = new Variant(String(#name)); return *key; }())
+
 // Everything a snapshot reads cell by cell: each piece's payload digest, and the
 // per-cell lists of the pieces that changed. Godot storage is made and stored by
 // the owner; the World's idle workers only fill plain memory, a piece each.
@@ -1069,52 +1073,52 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
             const bool share = frozen || (shared_grid && !full_evidence);
             if (share && kept.key == key && !kept.row.is_empty()) { shards.push_back(kept.row); continue; }
             Dictionary row;
-            row["session"] = static_cast<std::int64_t>(handle.session);
-            row["id"] = static_cast<std::int64_t>(handle.id); row["generation"] = static_cast<std::int64_t>(handle.generation);
-            row["transaction"] = static_cast<std::int64_t>(body ? body->transaction : source.promotion.transaction);
-            row["lifecycle"] = os::phase_name(shard.phase()); row["owns_inventory"] = shard.owns_inventory();
-            row["origin_x"] = bounds.x; row["origin_y"] = bounds.y;
-            row["width"] = bounds.width; row["height"] = bounds.height;
-            row["body_generation"] = static_cast<std::int64_t>(body && body->body_generation ? body->body_generation : handle.generation);
-            row["pose_serial"] = static_cast<std::int64_t>(body ? body->pose.pose_serial : 0);
+            row[ROW_KEY(session)] = static_cast<std::int64_t>(handle.session);
+            row[ROW_KEY(id)] = static_cast<std::int64_t>(handle.id); row[ROW_KEY(generation)] = static_cast<std::int64_t>(handle.generation);
+            row[ROW_KEY(transaction)] = static_cast<std::int64_t>(body ? body->transaction : source.promotion.transaction);
+            row[ROW_KEY(lifecycle)] = os::phase_name(shard.phase()); row[ROW_KEY(owns_inventory)] = shard.owns_inventory();
+            row[ROW_KEY(origin_x)] = bounds.x; row[ROW_KEY(origin_y)] = bounds.y;
+            row[ROW_KEY(width)] = bounds.width; row[ROW_KEY(height)] = bounds.height;
+            row[ROW_KEY(body_generation)] = static_cast<std::int64_t>(body && body->body_generation ? body->body_generation : handle.generation);
+            row[ROW_KEY(pose_serial)] = static_cast<std::int64_t>(body ? body->pose.pose_serial : 0);
             // A draining domain keeps its last physical release anchor after
             // its RID retires. Capture coordinates never regain pose authority.
-            row["position_x"] = body ? body->pose.x : static_cast<double>(bounds.x);
-            row["position_y"] = body ? body->pose.y : static_cast<double>(bounds.y);
-            row["rotation"] = body ? body->pose.rotation : 0.0;
-            row["vx"] = body ? body->pose.vx : 0.0;
-            row["vy"] = body ? body->pose.vy : 0.0;
-            row["angular_velocity"] = body ? body->pose.angular_velocity : 0.0;
-            row["sleeping"] = body && body->pose.sleeping;
-            row["fragment"] = body && body->source_parent.id != 0;
-            row["fragment_deferred"] = body && body->fragment_deferred;
-            row["source_parent_id"] = static_cast<std::int64_t>(body ? body->source_parent.id : 0);
-            row["has_body"] = body && body->has_body;
-            row["geometry_pending"] = body && body->geometry_pending;
-            row["ingress_fenced"] = body && body->ingress_fenced;
-            row["material_revision"] = static_cast<std::int64_t>(shard.material_revision());
-            row["topology_revision"] = static_cast<std::int64_t>(shard.topology_revision());
-            row["geometry_revision"] = static_cast<std::int64_t>(geometry.revision);
-            row["applied_physics_revision"] = static_cast<std::int64_t>(shard.applied_physics_revision());
-            row["payload_digest"] = number(shard.payload_digest());
-            row["geometry_digest"] = number(geometry.shape_digest);
-            row["mask_digest"] = number(geometry.mask_digest); row["shape_digest"] = number(geometry.shape_digest);
-            row["mass"] = geometry.mass.mass; row["com_x"] = geometry.mass.com_x; row["com_y"] = geometry.mass.com_y;
-            row["inertia"] = geometry.mass.inertia; row["split_pending"] = geometry.split_pending;
+            row[ROW_KEY(position_x)] = body ? body->pose.x : static_cast<double>(bounds.x);
+            row[ROW_KEY(position_y)] = body ? body->pose.y : static_cast<double>(bounds.y);
+            row[ROW_KEY(rotation)] = body ? body->pose.rotation : 0.0;
+            row[ROW_KEY(vx)] = body ? body->pose.vx : 0.0;
+            row[ROW_KEY(vy)] = body ? body->pose.vy : 0.0;
+            row[ROW_KEY(angular_velocity)] = body ? body->pose.angular_velocity : 0.0;
+            row[ROW_KEY(sleeping)] = body && body->pose.sleeping;
+            row[ROW_KEY(fragment)] = body && body->source_parent.id != 0;
+            row[ROW_KEY(fragment_deferred)] = body && body->fragment_deferred;
+            row[ROW_KEY(source_parent_id)] = static_cast<std::int64_t>(body ? body->source_parent.id : 0);
+            row[ROW_KEY(has_body)] = body && body->has_body;
+            row[ROW_KEY(geometry_pending)] = body && body->geometry_pending;
+            row[ROW_KEY(ingress_fenced)] = body && body->ingress_fenced;
+            row[ROW_KEY(material_revision)] = static_cast<std::int64_t>(shard.material_revision());
+            row[ROW_KEY(topology_revision)] = static_cast<std::int64_t>(shard.topology_revision());
+            row[ROW_KEY(geometry_revision)] = static_cast<std::int64_t>(geometry.revision);
+            row[ROW_KEY(applied_physics_revision)] = static_cast<std::int64_t>(shard.applied_physics_revision());
+            row[ROW_KEY(payload_digest)] = number(shard.payload_digest());
+            row[ROW_KEY(geometry_digest)] = number(geometry.shape_digest);
+            row[ROW_KEY(mask_digest)] = number(geometry.mask_digest); row[ROW_KEY(shape_digest)] = number(geometry.shape_digest);
+            row[ROW_KEY(mass)] = geometry.mass.mass; row[ROW_KEY(com_x)] = geometry.mass.com_x; row[ROW_KEY(com_y)] = geometry.mass.com_y;
+            row[ROW_KEY(inertia)] = geometry.mass.inertia; row[ROW_KEY(split_pending)] = geometry.split_pending;
             const auto motion=os::contact::motion_domain(shard);
-            row["motion_contract"]="material-com-reference-v1";
-            row["motion_reference_x"]=motion.reference.x;row["motion_reference_y"]=motion.reference.y;
-            row["motion_radius"]=motion.valid ? motion.radius : 0.0;
-            row["motion_rotation_radius"]=motion.valid ? motion.rotation_radius : 0.0;
-            row["motion_material_revision"]=static_cast<std::int64_t>(shard.material_revision());
-            row["motion_geometry_revision"]=static_cast<std::int64_t>(geometry.revision);
-            row["islands"] = geometry.islands;
+            row[ROW_KEY(motion_contract)]="material-com-reference-v1";
+            row[ROW_KEY(motion_reference_x)]=motion.reference.x;row[ROW_KEY(motion_reference_y)]=motion.reference.y;
+            row[ROW_KEY(motion_radius)]=motion.valid ? motion.radius : 0.0;
+            row[ROW_KEY(motion_rotation_radius)]=motion.valid ? motion.rotation_radius : 0.0;
+            row[ROW_KEY(motion_material_revision)]=static_cast<std::int64_t>(shard.material_revision());
+            row[ROW_KEY(motion_geometry_revision)]=static_cast<std::int64_t>(geometry.revision);
+            row[ROW_KEY(islands)] = geometry.islands;
             const auto counts = shard.counts();
-            row["structural"] = counts.structural; row["products"] = counts.products; row["cargo"] = counts.cargo;
+            row[ROW_KEY(structural)] = counts.structural; row[ROW_KEY(products)] = counts.products; row[ROW_KEY(cargo)] = counts.cargo;
             if (body && body->pocket_open) {
                 const auto opening = os::contact::pocket_opening(shard, body->pocket_cell);
                 if (opening.outcome == os::Outcome::Accepted)
-                    row["pocket"] = Rect2i(opening.min_x, opening.row, opening.max_x - opening.min_x, 1);
+                    row[ROW_KEY(pocket)] = Rect2i(opening.min_x, opening.row, opening.max_x - opening.min_x, 1);
             }
             PackedInt32Array rectangles;
             rectangles.resize(static_cast<std::int64_t>(geometry.shapes.size() * 4));
@@ -1122,7 +1126,7 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
             for (const auto& rect : geometry.shapes) {
                 *rectangle++ = rect.x; *rectangle++ = rect.y; *rectangle++ = rect.width; *rectangle++ = rect.height;
             }
-            row["rectangles"] = rectangles;
+            row[ROW_KEY(rectangles)] = rectangles;
             if (full_evidence) {
                 // Variant-held packed arrays can retain the same mutable wrapper
                 // across Dictionary publication. Copy each carrier at this public

@@ -678,7 +678,7 @@ public:
     // Corrosion and fire take a cell or two off a piece every tick, and a new
     // collision cover replaces every shape it has. With a pace set, losses of at
     // most kGeometryNibble cells wait up to that many ticks and are covered
-    // together. Cells, inventory, occupancy and chemistry are exact throughout;
+    // together, every piece's with the first that is due. Cells, inventory, occupancy and chemistry are exact throughout;
     // only the solver's outline and mass lag. Zero, the default, waits for none.
     static constexpr std::uint32_t kGeometryNibble = 12;
     static constexpr std::uint32_t kMaximumGeometryPace = 15;
