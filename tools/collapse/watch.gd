@@ -103,6 +103,7 @@ func watch() -> void:
 	ui.theatre.shed = int(job.get("shed",ui.theatre.shed))
 	if job.has("slices"): ui.theatre.slices = [[90.0,210.0,210.0],[120.0,280.0,420.0],[140.0,330.0,540.0],[200.0,420.0,700.0]][int(job.slices)]
 	ui.theatre.together = int(job.get("together",int(ui.theatre.together))) != 0
+	ui.theatre.swift = int(job.get("swift",1)) != 0
 	if job.has("rubble"): ui.theatre.rubble = Vector3i(int(job.rubble),int(job.rubble),int(job.rubble))
 	if not ui.theatre.start(str(job.get("show","west")),str(job.get("tier","show")),false,int(job.get("fall",0))):
 		note("refused",ui.message)

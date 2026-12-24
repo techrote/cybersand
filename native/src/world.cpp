@@ -506,6 +506,7 @@ struct World::JobEffects {
     std::uint64_t pf_contact_loss = 0;
     std::uint64_t pf_relief_cells = 0;
     InertialLedger inertial{};
+    std::vector<SwiftStep> swift; // Bounded: past its reserve a cell keeps its one ordinary step.
 
     static std::size_t activity_slot_capacity(const WorldConfig& config) {
         const auto span = static_cast<std::size_t>(config.scheduling_core_size) +
@@ -4303,6 +4304,11 @@ bool World::try_move(Material material, std::int64_t x, std::int64_t y, std::int
         move_cell(x, y, target_x, target_y, false, effects);
         // Only a completed physical move can supply disturbance. Epoch/activity
         // changes from reactions or lifecycle writes never enter this hook.
+        if (swift_enabled_ && swift_fall_[static_cast<std::size_t>(material)] != 0U) {
+            auto& steps = effects != nullptr ? effects->swift : swift_serial_;
+            if (effects == nullptr || steps.size() < steps.capacity())
+                steps.push_back({target_x, target_y, material, static_cast<std::int8_t>(target_y == y ? target_x - x : 0)});
+        }
         if(get(target_x,target_y)==material && get(x,y)==Material::Empty)
             mix_after_motion(material,x,y,target_x,target_y,moved_mass,effects);
         return true;
@@ -5254,7 +5260,52 @@ void World::refresh_resident_order() {
 #endif
 }
 
+bool World::set_swift_fall(Material material, std::uint8_t fall, std::uint8_t level) {
+    const auto index = static_cast<std::size_t>(material);
+    if (tick_in_progress_ || index >= swift_fall_.size() || fall > kSwiftReach || level > kSwiftReach) return false;
+    swift_fall_[index] = fall > 1U || level > 1U ? std::max<std::uint8_t>(fall, 1U) : 0U;
+    swift_level_[index] = level;
+    swift_enabled_ = std::any_of(swift_fall_.begin(), swift_fall_.end(), [](auto speed) { return speed != 0U; });
+    return true;
+}
+
+// The cell rules move matter one cell a tick, which is slower than anything heavy
+// falls. A swift material that its own rule has just moved goes on in the same
+// direction: down through open space, a little unevenly so that a sheet breaks up
+// into drops, or along the surface that carries it until it finds an edge. Nothing
+// is swapped or pushed, so every step is one the ordinary rule could have taken.
+void World::advance_swift() {
+    swift_scratch_.clear();
+    if (parallel_ != nullptr)
+        for (std::size_t i = 0; i < active_core_scratch_.size() && i < parallel_->results.size(); ++i) {
+            const auto& steps = parallel_->results[i].effects.swift;
+            swift_scratch_.insert(swift_scratch_.end(), steps.begin(), steps.end());
+        }
+    swift_scratch_.insert(swift_scratch_.end(), swift_serial_.begin(), swift_serial_.end());
+    swift_serial_.clear();
+    // The lowest first, so a column falls as one and does not queue behind itself.
+    std::sort(swift_scratch_.begin(), swift_scratch_.end(), [](const SwiftStep& a, const SwiftStep& b) {
+        return a.y != b.y ? a.y > b.y : a.x != b.x ? a.x < b.x : a.along < b.along;
+    });
+    for (const auto& step : swift_scratch_) {
+        if (stored_material(step.x, step.y) != step.material) continue;
+        const auto index = static_cast<std::size_t>(step.material);
+        auto x = step.x, y = step.y;
+        if (step.along != 0) {
+            for (int left = static_cast<int>(swift_level_[index]) - 1; left > 0 && get(x, y + 1) != Material::Empty &&
+                    get(x + step.along, y) == Material::Empty; --left) x += step.along;
+        } else {
+            const auto speed = static_cast<std::uint64_t>(swift_fall_[index]);
+            auto mixed = static_cast<std::uint64_t>(x) * 0x9e3779b97f4a7c15ULL ^ (tick_index_ + static_cast<std::uint64_t>(y)) * 0xbf58476d1ce4e5b9ULL;
+            mixed ^= mixed >> 29U; mixed *= 0x94d049bb133111ebULL; mixed ^= mixed >> 32U;
+            for (auto left = speed - 1U - mixed % ((speed + 1U) / 2U); left > 0U && left < speed && get(x, y + 1) == Material::Empty; --left) ++y;
+        }
+        if (x != step.x || y != step.y) move_cell(step.x, step.y, x, y, false, nullptr);
+    }
+}
+
 void World::finish_tick(TickStats& stats) {
+    if (swift_enabled_) advance_swift();
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     // Serial requests alone need this cold-header walk. In particular, ordinary
     // and phased dormant Worlds do not read every chunk's optional cache tail.
@@ -5912,6 +5963,8 @@ TickStats World::tick_phased() {
             auto& result = parallel_->results[core_index];
             result.stats = {};
             result.effects.reset();
+            result.effects.swift.clear();
+            if (swift_enabled_ && result.effects.swift.capacity() == 0U) result.effects.swift.reserve(kSwiftStepsPerJob);
             result.effects.prepare_activity(scheduler_geometry_.core_rect(core), config_);
             ++stats.phase_jobs[phase];
         }

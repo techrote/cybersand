@@ -30,6 +30,9 @@ const CRUSH_APART := 7     # Turns between two floors being crushed: one edit at
 const MIX_EVERY := 10
 const SPECKS_EVERY := 6
 const STRIP := [["rubble",[13,29,213,134],Color("d8d0c0")],["water",[3],Color("4aa3ff")],["acid",[12],Color("b7ff3c")],["fire, lava",[6,8,34],Color("ff7a2e")],["smoke",[4,22],Color("8c93a8")]]
+# Material, cells a turn it may fall, cells it may level. Lava, acid, oil, brine,
+# sludge, quicksilver, molten glass and slush; then stone rubble, rust, cullet and ash.
+const SWIFT := [[8,4,2],[12,5,6],[16,5,6],[24,5,6],[32,4,3],[33,6,8],[36,3,1],[21,4,2],[13,5,0],[29,5,0],[213,5,0],[134,2,0]]
 enum Phase {OFF,OPENING,READY,RUNNING}
 
 var wb: Control
@@ -51,6 +54,7 @@ var slices := [140.0,330.0,540.0] # Corner speeds, in cells a second, above whic
 var together := true       # Every piece that is due a new outline gets it on the same turn.
 var shed := 160            # Parts of this many cells or fewer are rubble from the start, never bodies.
 var rubble := Vector3i(40,30,40) # Cells of rubble left of a hundred crushed, chipped off, cut. The rest is destroyed.
+var swift := true          # Liquids and rubble fall several cells a turn, as fast as what they fall with.
 var _cut_free := {}
 var _specks_alone := false # The engine clears them itself.
 var _bears := {}           # module -> the load its own walls were built to pass on
@@ -381,6 +385,7 @@ func _opening() -> void:
 	ctl().material.set_crumble_limit(4096)
 	ctl().material.set_shed_limit(shed)
 	_specks_alone = ctl().material.set_speck_pace(SPECKS_EVERY)
+	if swift: for row: Array in SWIFT: ctl().material._world.set_swift_fall(row[0],row[1],row[2])
 	ctl().material.set_rubble_keep(rubble.x,rubble.y,rubble.z)
 	ctl().overlap_alone = true # The World steps while the frame before it is drawn.
 	if not ctl().turn_finished.is_connected(_turn_finished): ctl().turn_finished.connect(_turn_finished)

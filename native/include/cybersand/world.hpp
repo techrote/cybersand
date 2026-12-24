@@ -515,6 +515,13 @@ public:
     // Lends the workers to the exclusive owner between ticks. The tasks may read
     // this World and must write nothing in it. False, with nothing run, when there
     // are no workers or a tick holds them.
+    // Cells a tick a falling cell of this material may cover, and cells along a
+    // surface when it levels. 0 or 1 leaves the ordinary single step. A choice of
+    // this running World only: it is neither hashed nor saved, so whoever restores
+    // one makes it again.
+    static constexpr std::uint8_t kSwiftReach = 8;
+    bool set_swift_fall(Material material, std::uint8_t fall, std::uint8_t level);
+    [[nodiscard]] std::uint8_t swift_fall(Material material) const noexcept { return swift_fall_[static_cast<std::size_t>(material) % swift_fall_.size()]; }
     [[nodiscard]] bool run_owner_tasks(std::size_t count, void* context, void (*task)(void*, std::size_t) noexcept) const;
     // The same mask, contact reset and wake set as clear followed by set, in one
     // pass, for a caller whose two lists are already sorted and disjoint.
@@ -1100,6 +1107,12 @@ private:
     void wake_cell_neighborhood(std::int64_t x, std::int64_t y,
                                 bool reconcile_discovery = true);
     void keep_cell_active(std::int64_t x, std::int64_t y, JobEffects* effects) noexcept;
+    struct SwiftStep { std::int64_t x = 0, y = 0; Material material{}; std::int8_t along = 0; };
+    static constexpr std::size_t kSwiftStepsPerJob = 1024;
+    std::array<std::uint8_t, 256> swift_fall_{}, swift_level_{};
+    std::vector<SwiftStep> swift_serial_, swift_scratch_;
+    bool swift_enabled_ = false;
+    void advance_swift();
     void schedule_interaction_wake(std::int64_t x, std::int64_t y, std::uint64_t due,
                                    JobEffects* effects) noexcept;
     void schedule_pending_reaction_wake(Material material, std::int64_t x,

@@ -140,6 +140,7 @@ public:
     [[nodiscard]] bool object_shard_set_geometry_pace(int ticks, bool together = false);
     [[nodiscard]] bool object_shard_keep_sides(bool enabled);
     [[nodiscard]] bool object_shard_set_speck_pace(int ticks);
+    [[nodiscard]] bool set_swift_fall(int material, int fall, int level);
     [[nodiscard]] bool object_shard_set_rubble_keep(int crushed, int shed, int cut);
     [[nodiscard]] bool object_shard_set_shed_limit(int cells);
     [[nodiscard]] bool object_shard_set_crumble_limit(int cells);

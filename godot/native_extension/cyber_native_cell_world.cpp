@@ -350,6 +350,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_set_geometry_pace", "ticks", "together"), &CyberNativeCellWorld::object_shard_set_geometry_pace, DEFVAL(false));
     ClassDB::bind_method(D_METHOD("object_shard_set_shed_limit", "cells"), &CyberNativeCellWorld::object_shard_set_shed_limit);
     ClassDB::bind_method(D_METHOD("object_shard_set_rubble_keep", "crushed", "shed", "cut"), &CyberNativeCellWorld::object_shard_set_rubble_keep);
+    ClassDB::bind_method(D_METHOD("set_swift_fall", "material", "fall", "level"), &CyberNativeCellWorld::set_swift_fall);
     ClassDB::bind_method(D_METHOD("object_shard_set_speck_pace", "ticks"), &CyberNativeCellWorld::object_shard_set_speck_pace);
     ClassDB::bind_method(D_METHOD("object_shard_keep_sides", "enabled"), &CyberNativeCellWorld::object_shard_keep_sides);
     ClassDB::bind_method(D_METHOD("object_shard_set_crumble_limit", "cells"), &CyberNativeCellWorld::object_shard_set_crumble_limit);
@@ -1543,6 +1544,11 @@ bool CyberNativeCellWorld::object_shard_set_rubble_keep(int crushed, int shed, i
     owner.set_rubble_keep(Cause::Shed,static_cast<std::uint32_t>(shed));
     owner.set_rubble_keep(Cause::Cut,static_cast<std::uint32_t>(cut));
     return true;
+}
+bool CyberNativeCellWorld::set_swift_fall(int material, int fall, int level) {
+    if (world_ == nullptr || world_->has_failed() || material <= 0 || material > 255 || fall < 0 || level < 0 ||
+        fall > cybersand::World::kSwiftReach || level > cybersand::World::kSwiftReach || !cybersand::valid_material(static_cast<std::uint16_t>(material))) return false;
+    return world_->set_swift_fall(static_cast<cybersand::Material>(material), static_cast<std::uint8_t>(fall), static_cast<std::uint8_t>(level));
 }
 bool CyberNativeCellWorld::object_shard_set_speck_pace(int ticks) {
     if (mechanical_mutation_fenced() || !shard_owner() || ticks<0) return false;
