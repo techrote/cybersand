@@ -58,7 +58,9 @@ def plan(cases: list[runner.Case], *, platform: str) -> dict:
         (len(cases) - sum(len(unit) for unit in critical_units)) / scheduling.MAX_CASES_PER_SHARD)
     maximum = min(len(cases), 256)
     minimum = min(maximum, max(1,
-        math.ceil(scheduling.Load().adding(cases).work / target),
+        # A critical unit fills one shard by itself, not several target-sized ones.
+        len(critical_units) + math.ceil(scheduling.Load().adding(
+            [case for unit in units if unit not in critical_units for case in unit]).work / target),
         math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD), critical_capacity))
     # Prefer one wave of jobs. The loop below still adds shards when case capacity
     # or the hosted execution boundary needs them.
@@ -66,6 +68,7 @@ def plan(cases: list[runner.Case], *, platform: str) -> dict:
     # Leave room to place the few cases whose evidence nearly fills a shard by itself.
     minimum = min(maximum, max(minimum, math.ceil(
         sum(case.evidence_mb for case in cases) / (0.8 * scheduling.EVIDENCE_MB_PER_SHARD))))
+    minimum = min(maximum, max(minimum, math.ceil(scheduling.Load().adding(cases).work / available)))
     for count in range(minimum, maximum + 1):
         try:
             shards, estimates = runner.build_shard_plan(cases, count)

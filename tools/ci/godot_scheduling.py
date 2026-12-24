@@ -157,7 +157,7 @@ def lane_estimates(root: Path = ROOT) -> tuple[dict[str, float], frozenset[str]]
     return lanes, frozenset(alone)
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=True, slots=True)
 class Load:
     """Expected elapsed seconds of a shard: its serial cases, then its overlapping ones."""
     serial: float = 0.0
@@ -172,14 +172,22 @@ class Load:
                     else Load(load.serial + case.weight, load.overlapping, load.longest))
         return load
 
+    def seconds_with(self, other: "Load") -> float:
+        overlapping = (self.overlapping + other.overlapping) / (LANES * LANE_USE)
+        longest = self.longest if self.longest > other.longest else other.longest
+        return self.serial + other.serial + (longest if longest > overlapping else overlapping)
+
     @property
     def seconds(self) -> float:
-        return self.serial + max(self.longest, self.overlapping / (LANES * LANE_USE))
+        return self.seconds_with(EMPTY_LOAD)
 
     @property
     def work(self) -> float:
         """Divisible share of a complete suite, before any one case limits a shard."""
         return self.serial + self.overlapping / (LANES * LANE_USE)
+
+
+EMPTY_LOAD = Load()
 
 
 def load_profile(path: Path = PROFILE) -> dict:

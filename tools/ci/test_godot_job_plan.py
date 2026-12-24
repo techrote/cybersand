@@ -59,8 +59,10 @@ class HostedBudgetTests(unittest.TestCase):
 
     def test_growing_inventory_can_require_more_than_one_wave(self):
         # Case capacity, not expected cost, is what may exceed the parallel limit.
-        count = 40 * scheduling.MAX_CASES_PER_SHARD
-        cases = [runner.Case(str(i), (), 1200, 15) for i in range(count)]
+        cap = mock.patch.object(scheduling, "MAX_CASES_PER_SHARD", 20)
+        cap.start()
+        self.addCleanup(cap.stop)
+        cases = [runner.Case(str(i), (), 1200, 15) for i in range(40 * 20)]
         result = subject.plan(cases, platform="linux")
         self.assertEqual(result["shard_count"], 40)
         self.assertEqual(Counter(row["name"] for shard in result["shards"] for row in shard["cases"]),

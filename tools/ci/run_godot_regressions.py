@@ -487,12 +487,13 @@ def build_shard_plan(cases: list[Case], shard_count: int) -> tuple[list[list[Cas
         if not fitting:
             raise ShardCapacityError("Indivisible Architecture component cannot fit shard case capacity")
         size = sum(case.evidence_mb for case in unit)
+        added = scheduling.Load().adding(unit)
         # Two cases that each write hundreds of megabytes must not share one upload.
         # This estimate never refuses a plan: with no room left, use the emptiest shard.
         roomy = [i for i in fitting if evidence[i] + size <= scheduling.EVIDENCE_MB_PER_SHARD]
         fitting = roomy or [min(fitting, key=lambda i: (evidence[i], i))]
         index = min(fitting,
-                    key=lambda i: (loads[i].adding(unit).seconds, totals[i], len(shards[i]), i))
+                    key=lambda i: (loads[i].seconds_with(added), totals[i], len(shards[i]), i))
         shards[index].extend(unit)
         assigned_units[index].append(unit)
         loads[index] = loads[index].adding(unit)

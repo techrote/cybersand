@@ -835,7 +835,7 @@ jobs:
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" tools/check_linux_runtime_floor.sh
 
       - name: Prepare exact Godot runtime
-        timeout-minutes: 20
+        timeout-minutes: 18
         run: |
           godot_download_seconds="$(python3 tools/ci/execution_policy.py seconds dependency_prepare_seconds)"
           timeout "$godot_download_seconds" curl --fail --location --retry 3 --retry-all-errors --retry-delay 2 --retry-max-time "$godot_download_seconds" --output "$RUNNER_TEMP/godot.zip" "$GODOT_URL"
