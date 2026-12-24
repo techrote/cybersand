@@ -127,34 +127,48 @@ func _room(list: Array) -> float:
 	return list.reduce(func(sum: float, joint: Dictionary) -> float: return sum+_rating(joint),0.0)
 
 
-## The caller has cut this joint. Returns the modules nothing holds any more.
-func release(row: Dictionary) -> Array:
+## This joint has let go. Returns {"loose": modules nothing carries any more,
+## "feet": columns that stood on one of those and now hang from what is above}.
+func release(row: Dictionary) -> Dictionary:
 	var joint: Dictionary = joints[row.joint]
-	if not joint.intact: return []
+	if not joint.intact: return {"loose":[],"feet":[]}
 	joint.intact = false
 	joint.stress = 0.0
 	broken.append(row)
 	return fall()
 
 
-## Held means a path of intact joints to the ground, whatever the load says.
-func fall() -> Array:
-	var reached := {}
-	var open: Array = [GROUND]
-	while not open.is_empty():
-		var at: String = open.pop_back()
-		for joint: Dictionary in joints.values():
-			if not joint.intact or (joint.a != at and joint.b != at): continue
-			var next: String = joint.b if joint.a == at else joint.a
-			if next == GROUND or reached.has(next) or not modules[next].held: continue
-			reached[next] = true
-			open.append(next)
-	var loose: Array = []
-	for id: String in order:
-		if modules[id].held and not reached.has(id):
+## A module is held while something carries it: a column with its foot on a held
+## module, or a tie to one. A column cannot pull, so nothing hangs from the
+## columns of the floor above. Losing one floor can free the next in the same
+## breath; the ties decide how far that runs.
+func fall() -> Dictionary:
+	var out := {"loose":[],"feet":[]}
+	var again := true
+	while again:
+		again = false
+		var reached := {}
+		var open: Array = [GROUND]
+		while not open.is_empty():
+			var at: String = open.pop_back()
+			for joint: Dictionary in joints.values():
+				if not joint.intact: continue
+				var next: String = joint.a if joint.b == at else joint.b if joint.a == at and not joint.stand else ""
+				if next.is_empty() or next == GROUND or reached.has(next) or not modules[next].held: continue
+				reached[next] = true
+				open.append(next)
+		for id: String in order:
+			if not modules[id].held or reached.has(id): continue
 			modules[id].held = false
-			loose.append(id)
-	return loose
+			out.loose.append(id)
+			for joint: Dictionary in joints.values():
+				if not joint.intact: continue
+				if joint.stand and joint.b == id:
+					joint.intact = false
+					out.feet.append(joint.id)
+					again = true
+				elif not joint.stand and (joint.a == id or joint.b == id): joint.intact = false
+	return out
 
 
 func held() -> int:

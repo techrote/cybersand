@@ -2686,6 +2686,54 @@ void settled_piece_is_laid_at_any_angle_and_wakes_when_undermined() {
     }
 }
 
+// A scrap becomes powder where it is, moving or not, one cell for one, and the
+// books show what turned into what. A real piece is refused.
+void only_a_scrap_crumbles_and_every_cell_is_booked() {
+    for (const bool large:{false,true}) {
+        World owner;
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+        (void)owner.tick();
+        Coordinator attached(owner,small_config());
+        const auto amount=static_cast<std::uint16_t>(owner.config().water_experiment_policy.maximum());
+        const std::array<Material,4> made{Material::Concrete,Material::PaintedSteel,Material::DarkGlass,Material::Wood};
+        const std::array<Material,4> left{Material::Stone,Material::Rust,Material::Cullet,Material::Ash};
+        bool authored=true;
+        for (int y=30;y<(large ? 40 : 32);++y) for (int x=40;x<48;++x)
+            authored=attached.edit(x,y,{made[static_cast<std::size_t>(x-40)/2],0,0,320}).outcome==Outcome::Accepted && authored;
+        for (int y=26;y<48;++y) for (int x=36;x<52;++x) if (owner.stored_material(x,y)==Material::Empty)
+            authored=attached.edit(x,y,{Material::Water,amount,0,200}).outcome==Outcome::Accepted && authored;
+        CHECK(authored);
+        const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+        if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) continue;
+        auto poses=next_poses(attached);poses[0].rotation+=.2;poses[0].y+=.6;poses[0].vy=90;
+        CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+        const auto water=owner.quantity_ledger().material_cells[static_cast<std::size_t>(Material::Water)];
+        const auto staged=attached.act_on_shard(batch_witnesses(attached,loose.shard).front(),ShardAction::Crumble);
+        if (large) {CHECK(staged.outcome==Outcome::Unsupported && !attached.paused());continue;}
+        CHECK(staged.outcome==Outcome::Accepted);
+        if (staged.outcome!=Outcome::Accepted) continue;
+        const auto ack=[&](AckKind kind) {
+            const auto view=attached.snapshot(false).reabsorption;
+            return Acknowledgement{view.shard,view.transaction,view.body_generation,view.payload_digest,
+                view.geometry_revision,view.mask_digest,view.shape_digest,kind,
+                kind==AckKind::ReabsorptionComplete ? view.terrain : std::span<const TerrainReceipt>{}};
+        };
+        CHECK(attached.acknowledge(ack(AckKind::ReabsorptionFrozen)).outcome==Outcome::Accepted);
+        CHECK(attached.acknowledge(ack(AckKind::ReabsorptionComplete)).outcome==Outcome::Accepted);
+        CHECK(attached.m4_owner_readback().active_count==0 && attached.metrics().crumbled_cells==16);
+        for (std::size_t i=0;i<made.size();++i) CHECK(world_population(attached,made[i])==0 && world_population(attached,left[i])==4);
+        CHECK(owner.quantity_ledger().material_cells[static_cast<std::size_t>(Material::Water)]==water);
+        check_population_balance(attached);
+        CHECK(discover(attached).outcome!=Outcome::Accepted);
+        for (int i=0;i<20;++i) {
+            CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+        }
+        CHECK(world_population(attached,Material::Stone)==4 && world_population(attached,Material::Rust)==4);
+    }
+}
+
 void m4_reabsorption_release_refusal_keeps_accepted_edit_custody() {
     World owner;
     owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
@@ -4942,6 +4990,7 @@ int main() {
     m4_native_hard_retirement_preserves_stationary_edit_custody();
     member_comes_loose_under_a_standing_actor();
     settled_piece_is_laid_at_any_angle_and_wakes_when_undermined();
+    only_a_scrap_crumbles_and_every_cell_is_booked();
     m4_reabsorption_release_refusal_keeps_accepted_edit_custody();
     m4_returned_inventory_resumes_exact_ordinary_world_chemistry();
     m4_fragmentation_does_not_launder_invalid_sand_entry();

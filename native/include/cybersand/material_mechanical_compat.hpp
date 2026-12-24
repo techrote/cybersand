@@ -68,6 +68,18 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
 [[nodiscard]] constexpr bool shard_product(Material m) noexcept {
     return m == Material::Fire || m == Material::Smoke || m == Material::Ash;
 }
+// What a scrap too small to matter as a body crumbles into, one cell for one:
+// masonry to stone rubble, steel to rust, glass to cullet, timber to ash. These
+// are ordinary falling powders; from then on the World's own laws move them.
+[[nodiscard]] constexpr Material crumb(Material m) noexcept {
+    switch (m) {
+    case Material::Wood: case Material::CharredTimber: return Material::Ash;
+    case Material::SteelPlate: case Material::PaintedSteel: case Material::CorrugatedSteel:
+    case Material::SteelGrating: return Material::Rust;
+    case Material::ChemicalGlass: case Material::DarkGlass: return Material::Cullet;
+    default: return structural_supported(m) ? Material::Stone : Material::Empty;
+    }
+}
 // Detached wood burns under the shared fuel law; doused wood stays as Charred Timber.
 [[nodiscard]] constexpr bool shard_fuel(Material m) noexcept {
     return m == Material::Wood || m == Material::CharredTimber;

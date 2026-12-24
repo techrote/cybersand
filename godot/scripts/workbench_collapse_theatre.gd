@@ -12,6 +12,7 @@ extends Control
 ## Every blow is read from the momentum the pieces really lost.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Model = preload("res://scripts/workbench_structure_model.gd")
+const Coherent: Array = preload("res://scripts/workbench_mechanical_material.gd").COHERENT_MATERIAL_IDS
 const FILE := "res://data/collapse/theatre.json"
 const META := &"cybersand_collapse_theatre"
 const TINT := Color("ff8a4c")
@@ -20,6 +21,7 @@ const SPEEDS := {"Full speed":60,"Half":30,"Quarter":15,"Tenth":6}
 const BLOW := 9.0          # Cells per second lost in one turn before it counts as a blow.
 const CRACK := 46.0        # The same, before a piece breaks.
 const REST_TURNS := 40     # Still this long before a piece may be laid.
+const SCRAP := 64.0       # Cells. Native crumbles nothing larger.
 const LAY_AGAIN := 90      # Turns before a piece that found no room is asked again.
 enum Phase {OFF,OPENING,READY,RUNNING}
 
@@ -32,8 +34,9 @@ var tier := "show"
 var trigger := true        # Off is the control: the same tower with no first failure.
 var events: Array = []
 var pieces := {}           # body id -> what the show knows about it
-var waiting: Array = []    # joints that have given but not been cut: no room for another piece yet
+var waiting: Array = []    # {"cells","loose","joints"}: given way, not cut yet because no body is free for the piece
 var laid := 0
+var crumbled := 0
 var peak := {"loose":0,"awake":0}
 var history := PackedInt32Array() # loose, awake for each turn
 var directing := true
@@ -168,6 +171,7 @@ func _adopt(request: Dictionary) -> void:
 	waiting.clear()
 	history.clear()
 	laid = 0
+	crumbled = 0
 	peak = {"loose":0,"awake":0}
 	directing = true
 	_written = []
@@ -220,11 +224,7 @@ func _physics_process(_delta: float) -> void:
 	if phase == Phase.READY and not wb.host.paused: phase = Phase.RUNNING
 	_read_pieces(tick)
 	_read_joints(tick)
-	if trigger:
-		for row: Dictionary in data.get("triggers",[]):
-			if int(row.tick) == tick and show_id in row.shows: waiting.append({"joint":str(row.joint),"turn":tick,"why":"first failure","stress":1.0})
-	for row: Dictionary in model.advance():
-		if not waiting.any(func(other: Dictionary) -> bool: return other.joint == row.joint): waiting.append(row)
+	_let_go(model.advance())
 	_one_edit(tick)
 
 
@@ -284,33 +284,49 @@ static func spread(rects: Array) -> Array[Vector2i]:
 
 
 # Acid and fire take cells out of a joint. Read the World's own cells, a few
-# joints a turn, and let the rating follow what is left.
+# joints a turn: a column is as strong as the thinnest row left in it.
 func _read_joints(tick: int) -> void:
 	var world: Object = ctl().material._world
 	for i: int in data.joints.size():
-		if (i+tick)%8 != 0: continue
+		if (i+tick)%16 != 0: continue
 		var row: Dictionary = data.joints[i]
-		if not model.joints[row.id].intact: continue
-		var list := spread(row.cells)
-		var whole := 0
-		for cell: Vector2i in list: if int(world.stored_material_at(cell.x,cell.y)) == int(data.get("joint_material",63)): whole += 1
-		model.erode(row.id,float(whole)/list.size())
+		var joint: Dictionary = model.joints[row.id]
+		if not joint.intact: continue
+		var thinnest := 1.0
+		for r: Array in row.cells:
+			var lines: int = int(r[3]) if joint.stand else int(r[2])
+			var across: int = int(r[2]) if joint.stand else int(r[3])
+			for line: int in lines:
+				var left := 0
+				for step: int in across:
+					var cell := Vector2i(int(r[0])+(step if joint.stand else line),int(r[1])+(line if joint.stand else step))
+					if int(world.stored_material_at(cell.x,cell.y)) in Coherent: left += 1
+				thinnest = minf(thinnest,float(left)/across)
+		if thinnest < joint.whole-0.2 or (thinnest <= 0.02 and joint.whole > 0.02): _note("eaten",{"joint":row.id,"left":snappedf(thinnest,0.01)})
+		model.erode(row.id,thinnest)
 
 
 func _one_edit(tick: int) -> void:
 	var room: int = SLOTS-_shards().size()
 	if not waiting.is_empty() and room > 0:
-		var gone: Array = waiting.duplicate()
-		waiting.clear()
+		# One batch, one geometry rebuild, however much went at once.
 		var list: Array = []
-		for row: Dictionary in gone: list.append_array(spread(_joint_row(row.joint).cells))
-		var result: Dictionary = ctl().sever(list)
+		var freed: Array = []
+		for row: Dictionary in waiting:
+			list.append_array(spread(row.cells))
+			freed.append_array(row.loose)
+		var result: Dictionary = ctl().sever(list,true)
 		if result.get("accepted",false) or result.get("reason","") == "nothing_to_cut":
-			for row: Dictionary in gone:
-				var loose: Array = model.release(row)
-				_note("joint",{"joint":row.joint,"why":row.why,"stress":snappedf(row.stress,0.01),"freed":loose,"usec":result.get("cut_usec",0)})
-				if not loose.is_empty(): _say(", ".join(loose.map(func(id: String) -> String: return str(_module_row(id).name)))+" breaks away",1600)
-		elif not result.get("requires_world_replacement",false): waiting = gone
+			waiting.clear()
+			_note("cut",{"cells":result.get("removed_cells",0),"freed":freed,"usec":result.get("cut_usec",0)})
+		else: _note("cut refused",{"reason":result.get("reason","")})
+		return
+	# Scraps that acid, fire and cracks leave are not worth a body each.
+	for id: int in pieces:
+		var scrap: Dictionary = pieces[id]
+		if scrap.mass > SCRAP or tick-int(scrap.born) < 2 or tick-int(scrap.asked) < 20: continue
+		scrap.asked = tick
+		if ctl().lay(id,true).get("accepted",false): crumbled += 1
 		return
 	if room > 1:
 		var worst := 0
@@ -341,6 +357,47 @@ func _one_edit(tick: int) -> void:
 			laid += 1
 			_note("laid",{"body":rest,"module":pieces[rest].module,"cells":int(pieces[rest].mass),"usec":result.get("cut_usec",0)})
 		else: _note("lay refused",{"body":rest,"reason":result.get("reason","")})
+
+
+# Joints that gave this turn, and everything that follows at once from it. What
+# has to be cut is worked out here; the cut itself waits for its turn.
+func _let_go(gone: Array) -> void:
+	if gone.is_empty(): return
+	var cells_: Array = []
+	var loose: Array = []
+	for row: Dictionary in gone: cells_.append_array(_break(row,gone))
+	for row: Dictionary in gone:
+		var after: Dictionary = model.release(row)
+		loose.append_array(after.loose)
+		_note("joint",{"joint":row.joint,"why":row.why,"stress":snappedf(row.stress,0.01),"freed":after.loose})
+		for foot: String in after.feet: # These columns hang from the floor above now.
+			var r: Array = _joint_row(foot).cells[0]
+			cells_.append([r[0],int(r[1])+int(r[3])-3,r[2],3])
+		for id: String in after.loose:
+			for tie: Dictionary in data.joints: if tie.get("kind","") == "tie" and id in [tie.a,tie.b]: cells_.append_array(tie.cells)
+	waiting.append({"cells":cells_,"loose":loose,"joints":gone.map(func(row: Dictionary) -> String: return row.joint)})
+	if not loose.is_empty(): _say(", ".join(loose.map(func(id: String) -> String: return str(_module_row(id).name)))+(" breaks" if loose.size() == 1 else " break")+" away",1600)
+
+
+# A column that fails bursts from end to end. When the last columns under a
+# module go together, the one furthest from the weakest punches through at the
+# top instead. It stays standing, and what it carried has to go round it.
+func _break(row: Dictionary, gone: Array) -> Array:
+	var joint: Dictionary = model.joints[row.joint]
+	var own: Array = _joint_row(row.joint).cells
+	if not joint.stand or row.why == "eaten through": return own
+	var stands: Array = model.joints.values().filter(func(j: Dictionary) -> bool: return j.stand and j.a == joint.a)
+	if stands.size() < 2 or stands.any(func(j: Dictionary) -> bool: return j.intact and not gone.any(func(g: Dictionary) -> bool: return g.joint == j.id)): return own
+	var weakest: Dictionary = stands.reduce(func(p: Dictionary, q: Dictionary) -> Dictionary: return q if q.whole < p.whole or (q.intact != p.intact and not q.intact) else p)
+	var from: float = _joint_row(weakest.id).cells[0][0]
+	var pivot := ""
+	var furthest := -1.0
+	for j: Dictionary in stands:
+		var away := absf(float(_joint_row(j.id).cells[0][0])-from)
+		if j.intact and away > furthest:
+			furthest = away
+			pivot = j.id
+	return [[own[0][0],own[0][1],own[0][2],3]] if pivot == row.joint and pivot != weakest.id else own
 
 
 func _joint_row(id: String) -> Dictionary:
@@ -504,5 +561,5 @@ func _draw() -> void:
 
 ## What happened, for the receipts and the debrief.
 func report() -> Dictionary:
-	return {"show":show_id,"tier":tier,"trigger":trigger,"ticks":ticks(),"standing":model.held(),"broken":model.broken.size(),"laid":laid,"peak":peak.duplicate(),
+	return {"show":show_id,"tier":tier,"trigger":trigger,"ticks":ticks(),"standing":model.held(),"broken":model.broken.size(),"laid":laid,"crumbled":crumbled,"peak":peak.duplicate(),
 		"waiting":waiting.size(),"events":events.duplicate(true)}

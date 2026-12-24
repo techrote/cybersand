@@ -147,7 +147,7 @@ struct Coordinator::Pending {
     // its cells moves into cells its own body raster leaves free.
     struct Displaced { std::int64_t from_x{},from_y{},to_x{},to_y{}; Payload payload{}; };
     std::vector<Displaced> displaced;
-    bool laying{};
+    bool laying{},crumbling{};
     std::vector<TerrainReceipt> terrain;
     std::vector<PocketFence> fragment_fences;
     std::array<std::uint64_t, 3> acknowledgements{};
@@ -429,7 +429,7 @@ Metrics Coordinator::lifetime_metrics() const noexcept {
     CS_ADD_METRIC(relocated_cells);CS_ADD_METRIC(relocated_water_cells);CS_ADD_METRIC(relocated_sand_cells);
     CS_ADD_METRIC(relocated_vacated_cells);
     CS_ADD_METRIC(displacement_blocks);CS_ADD_METRIC(displacement_block_followers);CS_ADD_METRIC(displacement_block_persistent);CS_ADD_METRIC(displacement_block_fallbacks);CS_ADD_METRIC(displacement_block_latched);
-    CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);CS_ADD_METRIC(relief_searches);CS_ADD_METRIC(relief_cells);CS_ADD_METRIC(relief_relocations);CS_ADD_METRIC(laid_bodies);CS_ADD_METRIC(laid_cells);CS_ADD_METRIC(laid_displaced);CS_ADD_METRIC(raster_replays);CS_ADD_METRIC(plan_reuses);
+    CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);CS_ADD_METRIC(relief_searches);CS_ADD_METRIC(relief_cells);CS_ADD_METRIC(relief_relocations);CS_ADD_METRIC(laid_bodies);CS_ADD_METRIC(laid_cells);CS_ADD_METRIC(laid_displaced);CS_ADD_METRIC(crumbled_bodies);CS_ADD_METRIC(crumbled_cells);CS_ADD_METRIC(raster_replays);CS_ADD_METRIC(plan_reuses);
     CS_ADD_METRIC(discovery_ns);CS_ADD_METRIC(terrain_ns);CS_ADD_METRIC(exchange_ns);CS_ADD_METRIC(relocation_ns);
 #undef CS_ADD_METRIC
 #define CS_MAX_METRIC(field) total.field=std::max(total.field,historical_metrics_.field)
@@ -674,8 +674,10 @@ Result Coordinator::act_on_shard(const ShardEditRequest& r, ShardAction action) 
         return done(Outcome::Unsupported,"unsupported material capability version");
     if (action==ShardAction::Inspect)
         return done(Outcome::Accepted,"exact native owned-cell observation acknowledged; no mutation");
-    if (action==ShardAction::Lay) {
-        const auto prepared=prepare_reabsorption(r,true);
+    if (action==ShardAction::Crumble && shard->counts().total()>kCrumbleCells)
+        return done(Outcome::Unsupported,"only a scrap crumbles; a larger piece stays a body or is laid");
+    if (action==ShardAction::Lay || action==ShardAction::Crumble) {
+        const auto prepared=prepare_reabsorption(r,true,action==ShardAction::Crumble);
         if (prepared==Outcome::Accepted) {
             pending_->action_fingerprint=fingerprint;
             return done(prepared,"settled body staged to be laid into the World; physical freeze acknowledgement required");
@@ -859,7 +861,7 @@ BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::
     out.stats.requested_cells=static_cast<std::uint32_t>(std::min<std::size_t>(targets.size(),UINT32_MAX));
     if (targets.empty() || targets.size()>kMaximumEditCells ||
         (support_withdrawal && targets.size()>256) || !valid_selection(selection) ||
-        (action!=ShardAction::Erase && action!=ShardAction::Ignite)) {
+        (action!=ShardAction::Erase && action!=ShardAction::Ignite && action!=ShardAction::Crumble)) {
         out.result=finish({targets.size()>kMaximumEditCells ? Outcome::Capacity : Outcome::Invalid,
             {},0,Phase::Empty,"bounded World batch requires 1..4096 targets and a supported selection"});return out;
     }
@@ -902,7 +904,11 @@ BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::
     for (std::size_t at=0;at<targets.size();++at) {
         const auto& r=targets[at];ordered[at]=static_cast<std::uint32_t>(at);
         if (!resident(r.x,r.y)) return done(Outcome::NotResident,"World batch crosses residency boundary");
-        if (owned_material_at(r.x,r.y) || (!support_withdrawal && protected_world_edit(r.x,r.y)))
+        // A failing column is nearly always touched by something. A body's
+        // conservative raster shares contact cells with hard terrain without
+        // owning them, and the next plan moves the powder out of its way.
+        const bool taken=action==ShardAction::Crumble ? immutable_occupied(r.x,r.y) : !support_withdrawal && protected_world_edit(r.x,r.y);
+        if (owned_material_at(r.x,r.y) || taken)
             return done(Outcome::DestinationUnavailable,"World batch intersects protected physical or visible material ownership");
         if (support_withdrawal) {
             // This is removal of an actual inert World support, not permission
@@ -928,6 +934,7 @@ BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::
         ++out.stats.unique_cells;
         if (r.expected.material==Material::Empty ||
             (selection.material_filter>=0 && static_cast<int>(r.expected.material)!=selection.material_filter) ||
+            (action==ShardAction::Crumble && material_mechanical::crumb(r.expected.material)==Material::Empty) ||
             (action==ShardAction::Ignite && (!material_mechanical::shard_fuel(r.expected.material) || r.expected.state_b!=0))) continue;
         ++out.stats.eligible_cells;
         if (edit_selected(selection,r.x,r.y)) selected[selected_count++]=ordered[at];
@@ -939,17 +946,18 @@ BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::
     // Every slot already resides in the fixed journal, so no queue allocation
     // or additional capacity is needed after this generation preflight.
     if (!world_->object_shard_mutations_->can_observe(2ULL*selected_count,
-            action==ShardAction::Erase ? selected_count : 0))
+            action==ShardAction::Ignite ? 0 : selected_count))
         return done(Outcome::GenerationExhausted,"World batch would exhaust material witness generations");
     const auto mutation_start=now_ns();
     for (std::uint32_t at=0;at<selected_count;++at) {
         const auto& r=targets[selected[at]];
         auto value=action==ShardAction::Erase ? Payload{Material::Empty,0,0,config_.limits.ambient_temperature} : r.expected;
         if (action==ShardAction::Ignite) value.state_b=240;
+        if (action==ShardAction::Crumble) value={material_mechanical::crumb(r.expected.material),0,0,r.expected.temperature};
         const auto material=static_cast<std::uint8_t>(r.expected.material);
         const auto accounted_before=accounting_.authored_destroyed[material];
         Outcome committed=Outcome::Quarantined;
-        try {committed=support_withdrawal ? write_authored_world_cell(r.x,r.y,value).outcome : edit(r.x,r.y,value).outcome;}
+        try {committed=support_withdrawal || action==ShardAction::Crumble ? write_authored_world_cell(r.x,r.y,value).outcome : edit(r.x,r.y,value).outcome;}
         catch (...) {
             // Even an unexpected exception after the tuple debit must retain
             // the actual prefix and cannot escape as a no-effect refusal.
@@ -1671,7 +1679,9 @@ Outcome Coordinator::capture_fragment(Handle parent_handle) {
 // lost, doubled or resampled, and no cell ends more than about one from where
 // the body showed it. The piece may shift by up to two cells to find a place
 // where every cell is free, and it has to stand on fixed ground there.
-Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request,bool lay) {
+// Crumbling is the same exchange for a scrap in any motion: its cells become
+// loose powder where they are and need no ground.
+Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request,bool lay,bool crumble) {
     if (!attached_) return Outcome::Unsupported;
     auto* shard=registry_.find(request.shard);auto* physical=body(request.shard);
     if (!shard || !physical || !physical->has_body || shard->phase()!=Phase::Active)
@@ -1679,7 +1689,7 @@ Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request,bool l
     const auto& pose=physical->pose;
     // Explicit authoring conversion to the cellular grid, never automatic
     // disposal of a moving body. No arbitrary-angle many-to-one rasterization.
-    if (contact::magnitude(pose.vx,pose.vy)>.25 || std::abs(pose.angular_velocity)>.01)
+    if (!crumble && (contact::magnitude(pose.vx,pose.vy)>.25 || std::abs(pose.angular_velocity)>.01))
         return Outcome::Busy;
     constexpr double half_pi=1.57079632679489661923;
     const auto angle=std::remainder(pose.rotation,4.*half_pi);
@@ -1714,7 +1724,7 @@ Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request,bool l
     const auto count=shard->counts().total();
     if (shard->material_revision()>UINT64_MAX-count || shard->topology_revision()>UINT64_MAX-count)
         return Outcome::GenerationExhausted;
-    pending_->cells.clear();pending_->terrain.clear();pending_->fragment_fences.clear();pending_->displaced.clear();pending_->laying=lay;
+    pending_->cells.clear();pending_->terrain.clear();pending_->fragment_fences.clear();pending_->displaced.clear();pending_->laying=lay;pending_->crumbling=crumble;
     // Authoring shares this scratch but does not append sparse touched indices.
     // Fence the next reset before any marks or early refusal can escape here.
     reserved_destinations_dense_=true;
@@ -1758,7 +1768,7 @@ Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request,bool l
                 for (const std::int64_t dx:{std::int64_t{0},std::int64_t{1},std::int64_t{-1},std::int64_t{2},std::int64_t{-2}}) {
                     if (std::abs(dx)+std::abs(dy)!=reach) continue;
                     shift_x=dx;shift_y=dy;
-                    if (fits() && stands()) {found=true;break;}
+                    if (fits() && (crumble || stands())) {found=true;break;}
                 }
                 if (found) break;
             }
@@ -1887,14 +1897,16 @@ Outcome Coordinator::commit_reabsorption() {
     for (const auto& cell:pending_->cells) {
         bool credited=false,debited=false;
         try {
-            credited=world_->write_cell(cell.x,cell.y,cell.payload.material,cell.payload.state_a,cell.payload.state_b,nullptr,false);
+            // A crumb keeps its cell and its heat; what the solid was is gone.
+            credited=pending_->crumbling ? world_->write_cell(cell.x,cell.y,material_mechanical::crumb(cell.payload.material),0,0,nullptr,false) :
+                world_->write_cell(cell.x,cell.y,cell.payload.material,cell.payload.state_a,cell.payload.state_b,nullptr,false);
             if (!credited) throw std::logic_error("reserved reabsorption destination changed");
             world_->set_temperature(cell.x,cell.y,cell.payload.temperature);
             debited=shard->set_cell(cell.local,{Material::Empty,0,0,cell.payload.temperature},Role::Empty,tick)==Outcome::Accepted;
             if (!debited) throw std::logic_error("reserved reabsorption source changed");
         } catch (...) {
             const auto actual=inspect_world(cell.x,cell.y);
-            credited=actual.material==cell.payload.material && actual.state_a==cell.payload.state_a && actual.state_b==cell.payload.state_b;
+            credited=!pending_->crumbling && actual.material==cell.payload.material && actual.state_a==cell.payload.state_a && actual.state_b==cell.payload.state_b;
             if (credited) {
                 world_->set_temperature(cell.x,cell.y,cell.payload.temperature);
                 if (!debited) debited=shard->set_cell(cell.local,{Material::Empty,0,0,cell.payload.temperature},Role::Empty,tick)==Outcome::Accepted;
@@ -1903,9 +1915,16 @@ Outcome Coordinator::commit_reabsorption() {
             (void)registry_.quarantine(pending_->shard);quarantined_=true;
             return Outcome::Quarantined;
         }
-        ++accounting_.emitted[static_cast<std::uint8_t>(cell.payload.material)];
+        const auto returned=pending_->crumbling ? material_mechanical::crumb(cell.payload.material) : cell.payload.material;
+        ++accounting_.emitted[static_cast<std::uint8_t>(returned)];
+        if (pending_->crumbling) {
+            ++accounting_.destroyed[static_cast<std::uint8_t>(cell.payload.material)];
+            ++accounting_.created[static_cast<std::uint8_t>(returned)];
+        }
     }
-    if (pending_->laying) {
+    if (pending_->crumbling) {
+        ++metrics_.crumbled_bodies;metrics_.crumbled_cells+=pending_->cells.size();
+    } else if (pending_->laying) {
         ++metrics_.laid_bodies;metrics_.laid_cells+=pending_->cells.size();
         for (const auto& cell:pending_->cells) discovery_->lay(static_cast<std::uint32_t>(
             static_cast<std::size_t>(cell.y-config_.world_bounds.y)*config_.world_bounds.width+

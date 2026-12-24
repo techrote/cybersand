@@ -604,7 +604,8 @@ func cut(at: Vector2i) -> Dictionary:
 # Take a whole set of fixed structural cells out in one native edit and one
 # geometry rebuild, however many joints they belong to. Cells that are already
 # gone are left out; the receipt says how many went.
-func sever(cells: Array) -> Dictionary:
+# With `crumble` they turn to rubble where they are, one cell for one.
+func sever(cells: Array, crumble: bool = false) -> Dictionary:
 	if not _boundary(): return _refuse("cut_boundary","Wait for the current turn.")
 	var poses := _poses()
 	var whole: Array = cells.filter(func(cell: Vector2i) -> bool:
@@ -612,7 +613,7 @@ func sever(cells: Array) -> Dictionary:
 		var member := _member_at(cell,poses)
 		return member.x == 0 and member.y != 0)
 	if whole.is_empty(): return _refuse("nothing_to_cut")
-	return _edited("sever",_erase_fixed(whole),0,whole.size())
+	return _edited("sever",_erase_fixed(whole,"crumble" if crumble else "erase"),0,whole.size())
 
 
 # Break one loose piece along cells named by where they were authored, so a
@@ -634,13 +635,14 @@ func crack(id: int, authored: Array) -> Dictionary:
 
 
 # Hand a piece at rest back to the World, cell for cell, and free its body.
-func lay(id: int) -> Dictionary:
+# A scrap crumbles instead: loose native rubble, moving or not.
+func lay(id: int, crumble: bool = false) -> Dictionary:
 	if not _boundary(): return _refuse("material_action_boundary")
 	if _shard(id).is_empty(): return _refuse("select_material_body")
-	var staged: Dictionary = _owner.request_material_action(id,_first_structural_cell(_shard(id)),"lay")
+	var staged: Dictionary = _owner.request_material_action(id,_first_structural_cell(_shard(id)),"crumble" if crumble else "lay")
 	if not staged.get("ok",false):
-		return _record({"accepted":false,"reason":str(staged.get("outcome",staged.get("reason","native_action_refused"))),"operation":"lay","body_id":id})
-	return _edited("lay",staged,id,0)
+		return _record({"accepted":false,"reason":str(staged.get("outcome",staged.get("reason","native_action_refused"))),"operation":"crumble" if crumble else "lay","body_id":id})
+	return _edited("crumble" if crumble else "lay",staged,id,0)
 
 
 func _edited(operation: String, changed: Dictionary, id: int, cells: int) -> Dictionary:
@@ -664,8 +666,8 @@ func _edit_identity() -> Dictionary:
 		"world_incarnation":_owner._material_incarnation}
 
 
-func _erase_fixed(cells: Array) -> Dictionary:
-	return _world.object_shard_workbench_action(_edit_identity().merged({"domain":"terrain","terrain_cells":cells,
+func _erase_fixed(cells: Array, operation: String = "erase") -> Dictionary:
+	return _world.object_shard_workbench_action({"operation":operation}.merged(_edit_identity()).merged({"domain":"terrain","terrain_cells":cells,
 		"position":cells[0],"target":{},"observation":{"world_revision":int(_world.revision)}}))
 
 

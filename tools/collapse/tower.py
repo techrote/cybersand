@@ -1,10 +1,11 @@
-"""tower.py [preview.png] : draws the Collapse Theatre tower as real materials and writes godot/data/collapse/theatre.json + .play
+"""tower.py [preview.png] : draws the Collapse Theatre tower as real materials and writes godot/data/collapse/
 
-The building is modules on joints. A module is one coherent piece of building, small enough to come loose (at most 16384
-cells of bounding box); a joint is a short band of steel plate between two modules and the only thing connecting them.
+The building is modules on joints. A module is one coherent room box, small enough to come loose (at most 16384 cells of
+bounding box). A joint is what carries it: the columns of the open storey underneath, or a steel tie to its neighbour.
+A joint that fails turns to rubble cell for cell, so what stood on it really has a storey to fall.
 Ratings are worked out here from the finished drawing: each joint carries its share of the weight above it with SAFETY to
 spare, so the building stands until something takes a joint away. Which joint goes next is decided while it runs, by
-workbench_structure_model.gd. Nothing in this file says when anything falls."""
+workbench_structure_model.gd. Nothing in this file says when anything falls: the first failure is acid eating a column."""
 import json, sys, zlib, hashlib
 from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]/'exemplar_maps')]
@@ -13,7 +14,7 @@ OUT = REPO/'godot/data/collapse'; W, H, GROUND = 1024, 704, 620
 STRUCT = {1, 7, 31, 40, 43, 57, 58, 62, 63, 64, 66, 70, 71, 72}      # what a loose piece can be made of
 SLAB, COL, WALL, CLAD, JOINT = PALE, BOARD, LIME, 'painted-steel@paint-midnight', 'painted-steel@paint-signal'
 WARM, COOL, DARK = 'dark-glass@glass-lit', 'dark-glass@glass-lit-cool', PANE
-SAFETY = 1.9
+SAFETY = 1.32
 class Tower:
     def __init__(s): s.p = Plane(W, H); s.modules, s.joints, s.zones, s.g = [], [], {}, rng(24)
     # ---- parts
@@ -38,33 +39,30 @@ class Tower:
         n = max(1, w//40)
         for i in range(n):
             if r.random() < .86: s.lamp(x+w*(2*i+1)//(2*n), y, WARM if kind in ('home', 'bath') else COOL if r.random() < .7 else WARM)
-    def bay(s, key, name, x, y, w, storeys, h, kinds, face='', mid=None, seed=0):
-        """a frame of slabs and columns; `face` is the side that shows cladding and windows"""
-        p, T, C = s.p, 6, 8; m = s.module(key, name, x, y, w, storeys*h-2)
-        for k in range(storeys):
-            top = y+k*h; bot = top+h-(2 if k == storeys-1 else 0)
-            p.rect(x, top, w, T, SLAB).rect(x, top+T-1, w, 1, MATTE)
-            for cx in (x, x+w-C): p.rect(cx, top+T, C, bot-top-T, COL)
-            if face:
-                fx = x if face == 'l' else x+w-C
-                p.rect(fx, top+T, C, bot-top-T, 0).rect(fx+(0 if face == 'l' else C-3), top+T, 3, bot-top-T, CLAD).rect(fx+(3 if face == 'l' else 0), top+T, 5, 4, COL).rect(fx+(3 if face == 'l' else 0), bot-7, 5, 7, COL)
-                p.rect(fx+(0 if face == 'l' else C-3), top+T+5, 3, bot-top-T-13, WARM if s.g.random() < .62 else DARK)
-            if mid: p.rect(x+mid, top+T, 5, bot-top-T, WALL).rect(x+mid, bot-17, 5, 17, 0) if k % 2 else p.rect(x+mid, top+T, 5, bot-top-T, WALL)
-            last = k == storeys-1; floor = bot if not last else bot
-            if not last: # rooms need a floor of their own; the lowest storey stands open on the module below
-                a = x+C; b = x+w-C; cut = x+mid if mid else None
-                for i, (ra, rb) in enumerate(((a, cut), (cut+5, b)) if cut else ((a, b),)): s.room(ra, top+T, rb-ra, floor-top-T, kinds[(k*2+i) % len(kinds)], seed*31+k*7+i)
-            else:
-                a = x+C; b = x+w-C; n = 2 if w > 90 else 1
-                for i in range(n): s.lamp(a+(b-a)*(2*i+1)//(2*n), top+T, COOL if s.g.random() < .6 else WARM, 12)
-        c = x+w//2+(3 if mid and abs(mid-w//2) < 5 else 0)
-        m['cracks'] = [[[c+7, y+k*h, 2, T] for k in range(storeys)]+([[x, y+h+T+6, C, 2]] if storeys > 1 else []), [[x+w-C, y+T+8, C, 2], [x+w//4, y, 2, T]]]
+    def bay(s, key, name, x, y, w, room, leg, kinds, face='', mid=None, seed=0, under=None, legs=()):
+        """a room box, slab over room over slab, standing on the columns of the open storey below it"""
+        p, T, C = s.p, 6, 8; h = 2*T+room; m = s.module(key, name, x, y, w, h); bot = y+h-T; r = rng(seed)
+        for top in (y, bot): p.rect(x, top, w, T, SLAB).rect(x, top+T-1, w, 1, MATTE)
+        for cx in (x, x+w-C): p.rect(cx, y+T, C, room, COL)
+        if face:
+            o = x if face == 'l' else x+w-3; i = x+3 if face == 'l' else x+w-C
+            p.rect(i, y+T, 5, room, 0).rect(o, y+T, 3, room, CLAD).rect(i, y+T, 5, 4, COL).rect(i, bot-6, 5, 6, COL).rect(o, y+T+5, 3, room-12, WARM if r.random() < .7 else DARK)
+            p.rect(o, bot+T, 3, 13, CLAD).rect(o, bot+T+2, 3, 11, COOL if r.random() < .6 else DARK)      # curtain wall hung over the open storey
+        if mid: p.rect(x+mid, y+T, 5, room, WALL)
+        a, b = x+C, x+w-C; cells = ((a, x+mid), (x+mid+5, b)) if mid else ((a, b),)
+        for i, (q, t) in enumerate(cells): s.room(q, y+T, t-q, room, kinds[i % len(kinds)], seed*31+i)
+        for i in range(2 if w > 90 else 1): n = 2 if w > 90 else 1; s.lamp(a+(b-a)*(2*i+1)//(2*n), bot+T, COOL if r.random() < .6 else WARM, 12)
+        c = x+w//2+(9 if mid and abs(mid-w//2) < 8 else 0); m['cracks'] = [[[c, y, 2, T], [c, bot, 2, T]], [[x+w-C, y+T+room//2, C, 2], [x+C+10, y, 2, T]]]
+        for i, q in enumerate(legs):
+            c = [x+q, y+h, C, leg]; p.rect(*c, COL).rect(c[0], c[1], C, 2, JOINT).rect(c[0], c[1]+leg-2, C, 2, JOINT); s.joints.append(dict(id=f'{key}.{i}', a=key, b=under, kind='stand', cells=[c]))
         return m
-    def stand(s, a, b, xs, y, w=8): s.joint(f'{a}>{b}', a, b, [[x, y, w, 2] for x in xs])
-    def legs(s, a, b, xs, y, w=8):
-        """one joint a column, so they can go one after another"""
-        for i, x in enumerate(xs): s.joint(f'{a}.{i}', a, b, [[x, y, w, 2]])
     def tie(s, a, b, x, ys, w=2, h=5): s.joint(f'{a}-{b}', a, b, [[x, y, w, h] for y in ys], 'tie')
+def lab(s, x, y):
+    """the acid room under West floor 3: a hung vat, a slow plug, and a bund that holds the spill against two columns.
+    Only Wall is safe from acid here, so the vat, the bund and the skin of the deck are Wall"""
+    p, f = s.p, y+32                                                                  # f: top of the deck below
+    p.rect(x, f, 64, 2, 'wall').rect(x+61, f-9, 3, 9, 'wall').rect(x+8, y+4, 40, 13, 'wall').rect(x+11, y+4, 34, 10, 'acid').rect(x+8, y, 3, 4, 'wall').rect(x+45, y, 3, 4, 'wall')
+    p.rect(x+25, y+14, 6, 3, 'insulation')
 def draw():
     s = Tower(); p = s.p
     # ---- ground: bedrock that never breaks, a concrete apron tied to the edge, and the metro under the plaza
@@ -80,38 +78,39 @@ def draw():
         k = f'plaza{i}'; p.rect(a-4, GROUND, w+8, 8, 0); m = s.module(k, 'Plaza deck', a, GROUND, w, 14); p.rect(a, GROUND, w, 5, SLAB).rect(a, GROUND+5, w, 3, CONC)
         for q in range(a+16, a+w-12, 32): p.rect(q, GROUND+8, 4, 6, MATTE)
         m['cracks'] = [[[a+w//2, GROUND, 2, 14]], [[a+w//4, GROUND, 2, 14]]]; s.joint(k+'.l', k, 'ground', [[a-4, GROUND+2, 4, 4]]); s.joint(k+'.r', k, 'ground', [[a+w, GROUND+2, 4, 4]])
-    # ---- the shaft: two bays wide, five modules high, each module two storeys of 38
-    L, R, BW, SH = 396, 518, 119, 38; rows = []
+    # ---- the shaft: two bays wide, five modules high, one open storey under every room box
+    L, R, BW, P = 396, 518, 119, 76; ROOM, LEG = 32, 32
     KIND = [['store', 'plant'], ['office', 'store'], ['office', 'home'], ['home', 'bath'], ['home', 'office']]
     for k in range(5):
-        y0 = GROUND-76*(k+1)
-        s.bay(f'L{k}', f'West bay {2*k+1}-{2*k+2}', L, y0, BW, 2, SH, KIND[k], 'l', 52, 10+k); s.bay(f'R{k}', f'East bay {2*k+1}-{2*k+2}', R, y0, BW, 2, SH, KIND[(k+2) % 5], 'r', 60, 20+k)
-        for side, x in (('L', L), ('R', R)): s.legs(f'{side}{k}', f'{side}{k-1}' if k else 'ground', (x, x+52, x+BW-8) if side == 'L' else (x, x+60, x+BW-8), y0+74)
+        y0 = GROUND-P*(k+1); lo = 'ground' if k == 0 else None
+        s.bay(f'L{k}', f'West floor {2*k+1}', L, y0, BW, ROOM, LEG, KIND[k], 'l', 52, 10+k, lo or f'L{k-1}', (0, 52, BW-8)); s.bay(f'R{k}', f'East floor {2*k+1}', R, y0, BW, ROOM, LEG, KIND[(k+2) % 5], 'r', 60, 20+k, lo or f'R{k-1}', (0, 60, BW-8))
         s.tie(f'L{k}', f'R{k}', L+BW, (y0, y0+38), R-L-BW, 5)
     # ---- setback: narrower, off centre, so the skyline steps
-    U, UW = 424, 86; top = GROUND-380
+    U, UW, UP = 424, 86, 66; top = GROUND-5*P
     for k in range(2):
-        y0 = top-68*(k+1)
-        for i, x in enumerate((U, U+UW+2)):
-            key = f'U{k}{"LR"[i]}'; s.bay(key, f'Upper floor {11+k*2}', x, y0, UW, 2, 34, KIND[(k+i*2) % 5], 'lr'[i], None, 40+k*2+i); s.legs(key, f'U{k-1}{"LR"[i]}' if k else ('L4', 'R4')[i], (x, x+UW-8), y0+66)
-        s.tie(f'U{k}L', f'U{k}R', U+UW, (y0, y0+34))
+        y0 = top-UP*(k+1)
+        for i, x in enumerate((U, U+UW+2)): s.bay(f'U{k}{"LR"[i]}', f'Upper floor {11+k*2}', x, y0, UW, 26, 28, KIND[(k+i*2) % 5], 'lr'[i], None, 40+k*2+i, f'U{k-1}{"LR"[i]}' if k else ('L4', 'R4')[i], (0, UW-8))
+        s.tie(f'U{k}L', f'U{k}R', U+UW, (y0, y0+32), 2, 5)
     # ---- crown: the water tank, the sign and the mast
-    ct = top-136; cx, cw = 448, 112
-    m = s.module('crown', 'Crown tank', cx, ct-44, cw, 42); p.rect(cx, ct-44, 4, 42, EDGE).rect(cx+cw-4, ct-44, 4, 42, EDGE).rect(cx, ct-6, cw, 4, EDGE); p.rect(cx+4, ct-36, cw-8, 30, 'water')
-    p.rect(cx+14, ct-6, 6, 2, MATTE); m['cracks'] = [[[cx+cw//2, ct-6, 2, 4]], [[cx, ct-26, 4, 2]]]; s.legs('crown', 'U1L', (cx+6,), ct-2); s.joint('crown>U1R', 'crown', 'U1R', [[cx+cw-14, ct-2, 8, 2]])
-    m = s.module('mast', 'Mast', 498, ct-92, 12, 46); p.rect(502, ct-92, 3, 90-44, OXIDE).rect(498, ct-60, 12, 2, OXIDE).rect(500, ct-76, 8, 2, OXIDE).rect(cx, ct-46, cw, 2, OXIDE); s.modules.pop(); p.rect(502, ct-46, 3, 2, OXIDE)
-    s.modules[-1]['box'] = [cx, ct-92, cw, 90]
+    ct = top-2*UP; cx, cw, CL = 440, 128, 14                                  # tank bottom stands CL above the top deck
+    m = s.module('crown', 'Crown tank', cx, ct-CL-40, cw, 40); base = ct-CL
+    p.rect(cx, base-40, 5, 40, EDGE).rect(cx+cw-5, base-40, 5, 40, EDGE).rect(cx, base-5, cw, 5, EDGE).rect(cx, base-42, cw, 2, OXIDE).rect(cx+5, base-37, cw-10, 32, 'water')
+    p.rect(502, base-88, 3, 46, OXIDE).rect(498, base-62, 11, 2, OXIDE).rect(500, base-76, 7, 2, OXIDE); m['box'] = [cx, base-88, cw, 88]
+    m['cracks'] = [[[cx+cw//2, base-5, 2, 5], [cx+cw//2, base-42, 2, 2]], [[cx, base-22, 5, 2]]]
+    for i, (q, u) in enumerate(((cx+4, 'U1L'), (cx+cw-14, 'U1R'))): p.rect(q, base, 10, CL, JOINT); s.joints.append(dict(id=f'crown.{i}', a='crown', b=u, kind='stand', cells=[[q, base, 10, CL]]))
     # ---- the pod: a machine room hung off the west face, held only by its ties
-    px, pw, py = 324, 68, GROUND-76*3-30
-    m = s.module('pod', 'Hung plant room', px, py, pw, 58); p.rect(px, py, pw, 5, SLAB).rect(px, py+53, pw, 5, SLAB).rect(px, py+5, 5, 48, CLAD).rect(px+pw-5, py+5, 5, 48, COL).rect(px, py+14, 5, 26, WARM); s.room(px+5, py+5, pw-10, 48, 'plant', 71)
-    m['cracks'] = [[[px+pw//2, py, 2, 5], [px+pw//2, py+53, 2, 5]], [[px+pw-5, py+26, 5, 2]]]; s.joint('pod-L2', 'pod', 'L2', [[px+pw, py+53, 4, 5]], 'tie'); s.joint('pod-L3', 'pod', 'L3', [[px+pw, py, 4, 5]], 'tie')
+    px, pw, py = 322, 70, GROUND-P*3-20
+    m = s.module('pod', 'Hung plant room', px, py, pw, 64); p.rect(px, py, pw, 5, SLAB).rect(px, py+59, pw, 5, SLAB).rect(px, py+5, 5, 54, CLAD).rect(px+pw-5, py+5, 5, 54, COL).rect(px, py+12, 5, 18, WARM); s.lamp(px+22, py+5, WARM)
+    # fuel beside a furnace, one wall between them. The furnace is lined with Wall, which nothing in here melts or eats
+    p.rect(px+5, py+33, 30, 26, MATTE).rect(px+7, py+35, 26, 22, 'oil').rect(px+35, py+37, 26, 22, 'wall').rect(px+38, py+44, 20, 12, 'lava').rect(px+35, py+33, 3, 26, 'wall')
+    m['cracks'] = [[[px+33, py, 5, 5], [px+33, py+33, 5, 31]], [[px, py+44, 7, 2]]]; s.joint('pod-L2', 'pod', 'L2', [[px+pw, GROUND-P*3+39, 4, 5]], 'tie'); s.joint('pod-L3', 'pod', 'L3', [[px+pw-5, GROUND-P*4+38, 9, 6]], 'tie'); p.rect(px+pw-5, GROUND-P*4+44, 5, py-(GROUND-P*4+44), COL)
     # ---- the annex: a lower block across a service gap, joined by a bridge, with the fuel tank on its roof
-    A, AW = 716, 112
-    for k in range(3):
-        y0 = GROUND-72*(k+1); s.bay(f'A{k}', f'Annex {k+1}', A, y0, AW, 2, 36, KIND[(k+1) % 5], 'r', 50, 60+k); s.legs(f'A{k}', f'A{k-1}' if k else 'ground', (A, A+50, A+AW-8), y0+70)
-    by = GROUND-76*3+38; m = s.module('bridge', 'Skybridge', R+BW+4, by, A-R-BW-8, 34); bw = A-R-BW-8; bx = R+BW+4
+    A, AW, AP = 716, 112, 72
+    for k in range(3): s.bay(f'A{k}', f'Annex floor {2*k+1}', A, GROUND-AP*(k+1), AW, 30, 30, KIND[(k+1) % 5], 'r', 50, 60+k, f'A{k-1}' if k else 'ground', (0, 50, AW-8))
+    by = GROUND-P*3+10; m = s.module('bridge', 'Skybridge', R+BW+4, by, A-R-BW-8, 34); bw = A-R-BW-8; bx = R+BW+4
     p.rect(bx, by, bw, 4, CLAD).rect(bx, by+29, bw, 5, SLAB); [p.rect(q, by+4, 3, 25, EDGE) for q in range(bx, bx+bw-2, 15)]; [p.rect(q+3, by+8, 12, 14, COOL if (q//15) % 3 else WARM) for q in range(bx, bx+bw-14, 15)]
     m['cracks'] = [[[bx+bw//2, by, 2, 4], [bx+bw//2, by+29, 2, 5], [bx+bw//2, by+8, 2, 14]]]; s.joint('bridge-R2', 'bridge', 'R2', [[bx-4, by+29, 4, 5]], 'tie'); s.joint('bridge-A2', 'bridge', 'A2', [[bx+bw, by+29, 4, 5]], 'tie')
+    lab(s, L, GROUND-P*2+44)
     return s
 def finish(s):
     """weights and ratings from the finished drawing; nothing is typed in"""
@@ -149,7 +148,7 @@ def finish(s):
     return bad
 if __name__ == '__main__':
     s = draw(); bad = finish(s); raw = s.p.a.astype('<u2').tobytes(); OUT.mkdir(parents=True, exist_ok=True); (OUT/'theatre.play').write_bytes(zlib.compress(raw, 9))
-    d = dict(format='cybersand-collapse-theatre', version=1, id='theatre', title='Collapse Theatre', extent=[W, H], ground=GROUND, joint_material=ID[JOINT] & 255, triggers=[dict(tick=90, joint='L1>L0.0'.replace('L1>L0', 'L1'), shows=['west'])], modules=s.modules, joints=s.joints, play=dict(file='theatre', bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()))
+    d = dict(format='cybersand-collapse-theatre', version=1, id='theatre', title='Collapse Theatre', extent=[W, H], ground=GROUND, modules=s.modules, joints=s.joints, play=dict(file='theatre', bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()))
     (OUT/'theatre.json').write_text(json.dumps(d, separators=(',', ':'))+'\n', 'utf8', newline='\n')
     print(len(s.modules), 'modules', sum(m['mass'] for m in s.modules), 'cells in them;', len(s.joints), 'joints;', (OUT/'theatre.play').stat().st_size, 'bytes'); print('\n'.join('  ! '+b for b in bad) or '  every module is one piece and small enough')
     if len(sys.argv) > 1:

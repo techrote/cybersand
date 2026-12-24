@@ -426,7 +426,7 @@ struct Metrics {
     std::uint64_t exposure_overflows{}, stale_messages{}, mask_cells{}, sweep_samples{},ingress_blocked{};
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
     std::uint64_t relief_searches{}, relief_cells{}, relief_relocations{};
-    std::uint64_t laid_bodies{}, laid_cells{}, laid_displaced{};
+    std::uint64_t laid_bodies{}, laid_cells{}, laid_displaced{}, crumbled_bodies{}, crumbled_cells{};
     std::uint64_t relocation_probes{}, relocation_probe_limit_hits{}, protected_contact_reorders{}, contact_arrests{},
         contact_touch_admissions{}, contact_embed_admissions{}, contact_persistent_arrests{},
         contact_cascade_arrests{}, chain_split_roundings{}, support_reactions_delivered{}, support_reactions_reverted{},
@@ -493,7 +493,7 @@ struct ShardEditRequest {
     Payload expected{};
     std::uint32_t capability_version{kCapabilityVersion};
 };
-enum class ShardAction : std::uint8_t { Erase, Ignite, Inspect, Reabsorb, Lay };
+enum class ShardAction : std::uint8_t { Erase, Ignite, Inspect, Reabsorb, Lay, Crumble };
 struct EditSelection {
     std::uint32_t probability_ppm{1'000'000};
     std::uint64_t seed{};
@@ -1071,6 +1071,7 @@ private:
     static constexpr int kNearRelocationRadius = 8;
     static constexpr std::size_t kReliefSources = 65'535;
     static constexpr std::uint32_t kSeepageCells = 64;
+    static constexpr std::uint32_t kCrumbleCells = 64;
     static constexpr int kReliefChain = 8;
     struct ReliefSource {
         std::uint32_t at{},parent{},next{UINT32_MAX},tail{},cursor{},waiting{},exits{},cells{};
@@ -1157,7 +1158,7 @@ private:
     void preserve_material_point_velocity(Handle handle, MassProperties previous) noexcept;
     [[nodiscard]] Outcome capture_component(std::uint32_t root);
     [[nodiscard]] Outcome capture_fragment(Handle parent);
-    Outcome prepare_reabsorption(const ShardEditRequest& request,bool lay=false);
+    Outcome prepare_reabsorption(const ShardEditRequest& request,bool lay=false,bool crumble=false);
     [[nodiscard]] bool validate_reabsorption() const noexcept;
     [[nodiscard]] Outcome commit_reabsorption();
     [[nodiscard]] Result acknowledge_reabsorption(const Acknowledgement& receipt);

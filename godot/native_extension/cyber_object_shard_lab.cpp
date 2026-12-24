@@ -236,7 +236,7 @@ Dictionary metrics_value(const os::Metrics& value) {
     COPY_METRIC(composed_overlap_cells); COPY_METRIC(composed_reuses); COPY_METRIC(fragments); COPY_METRIC(fragment_refusals); COPY_METRIC(reabsorptions);
     COPY_METRIC(batch_edits); COPY_METRIC(batch_requested_cells); COPY_METRIC(batch_changed_cells); COPY_METRIC(batch_geometry_rebuilds);
     COPY_METRIC(batch_target_ns); COPY_METRIC(batch_mutation_ns); COPY_METRIC(batch_geometry_ns);
-    COPY_METRIC(relief_searches); COPY_METRIC(relief_cells); COPY_METRIC(relief_relocations); COPY_METRIC(laid_bodies); COPY_METRIC(laid_cells); COPY_METRIC(laid_displaced); COPY_METRIC(relocation_probes); COPY_METRIC(relocation_probe_limit_hits); COPY_METRIC(protected_contact_reorders); COPY_METRIC(contact_arrests); COPY_METRIC(chain_split_roundings); COPY_METRIC(support_reactions_delivered); COPY_METRIC(support_reactions_reverted);
+    COPY_METRIC(relief_searches); COPY_METRIC(relief_cells); COPY_METRIC(relief_relocations); COPY_METRIC(laid_bodies); COPY_METRIC(laid_cells); COPY_METRIC(laid_displaced); COPY_METRIC(crumbled_bodies); COPY_METRIC(crumbled_cells); COPY_METRIC(relocation_probes); COPY_METRIC(relocation_probe_limit_hits); COPY_METRIC(protected_contact_reorders); COPY_METRIC(contact_arrests); COPY_METRIC(chain_split_roundings); COPY_METRIC(support_reactions_delivered); COPY_METRIC(support_reactions_reverted);
     COPY_METRIC(shared_wedge_excitations); COPY_METRIC(shared_wedge_retained); COPY_METRIC(shared_wedge_compositions); COPY_METRIC(shared_wedge_energy_refusals);
     COPY_METRIC(contact_touch_admissions); COPY_METRIC(contact_embed_admissions); COPY_METRIC(contact_persistent_arrests); COPY_METRIC(contact_cascade_arrests);
     COPY_METRIC(relocated_cells); COPY_METRIC(relocated_water_cells); COPY_METRIC(relocated_sand_cells);
@@ -603,6 +603,7 @@ Dictionary CyberObjectShardLab::workbench_action(const Dictionary& request) {
     else if (operation=="inspect") action=os::ShardAction::Inspect;
     else if (operation=="reabsorb") action=os::ShardAction::Reabsorb;
     else if (operation=="lay") action=os::ShardAction::Lay;
+    else if (operation=="crumble") action=os::ShardAction::Crumble;
     else return refusal("UnsupportedAction");
     Dictionary target,receipt;
     if (request.has("targets") || request.has("terrain_cells")) {
@@ -632,7 +633,7 @@ Dictionary CyberObjectShardLab::workbench_action(const Dictionary& request) {
     for (const auto* key:{"session","world_generation","transport_generation","owner_epoch",
         "shard_session","world_incarnation","action_id","port_generation","operation","position"})
         receipt[key]=request.get(key,Variant());
-    if (action==os::ShardAction::Reabsorb || action==os::ShardAction::Lay) {
+    if (!request.has("terrain_cells") && (action==os::ShardAction::Reabsorb || action==os::ShardAction::Lay || action==os::ShardAction::Crumble)) {
         receipt["staged"]=receipt.get("ok",false);receipt["applied"]=false;
         if (static_cast<bool>(receipt.get("ok",false))) reabsorption_receipt_=receipt.duplicate(true);
     }
@@ -640,7 +641,8 @@ Dictionary CyberObjectShardLab::workbench_action(const Dictionary& request) {
 }
 
 Dictionary CyberObjectShardLab::workbench_batch_action(const Dictionary& request,os::ShardAction action) {
-    if (action!=os::ShardAction::Erase && action!=os::ShardAction::Ignite) return refusal("UnsupportedAction");
+    if (action!=os::ShardAction::Erase && action!=os::ShardAction::Ignite &&
+        (action!=os::ShardAction::Crumble || !request.has("terrain_cells"))) return refusal("UnsupportedAction");
     os::EditSelection selection;
     if (!read_selection(request,selection)) return refusal("InvalidBatchSelection");
     const Variant domain=request.get("domain",String());

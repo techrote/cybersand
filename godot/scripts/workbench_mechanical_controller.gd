@@ -632,16 +632,16 @@ func cut(cell: Vector2i) -> Dictionary:
 
 # Authored collapses. Each is one guarded edit between two completed turns,
 # with the same publication, custody and refusal rules as a player's cut.
-func sever(cells: Array) -> Dictionary:
-	return _live_edit(func() -> Dictionary: return material.sever(cells),"Sever")
+func sever(cells: Array, crumble: bool = false) -> Dictionary:
+	return _live_edit(func() -> Dictionary: return material.sever(cells,crumble),"Sever")
 
 
 func crack(id: int, authored: Array) -> Dictionary:
 	return _live_edit(func() -> Dictionary: return material.crack(id,authored),"Crack")
 
 
-func lay(id: int) -> Dictionary:
-	return _live_edit(func() -> Dictionary: return material.lay(id),"Lay")
+func lay(id: int, crumble: bool = false) -> Dictionary:
+	return _live_edit(func() -> Dictionary: return material.lay(id,crumble),"Lay")
 
 
 func _live_edit(edit: Callable, label: String) -> Dictionary:
