@@ -59,22 +59,22 @@ three yard gates are plain flat road. A low number there is a limit of the machi
 | Machine | Spawns | Pilots | Signature move, measured | Resets | Annex gates | Note |
 | --- | --- | --- | --- | --- | --- | --- |
 | Loose Cannon (`stuntbuggy`) | yes | yes | rose 5 cells, reached 91 cells/s | yes | 4 of 7 |  |
-| Trials Rat (`trialsbike`) | yes | yes | rose 13 cells, reached 102 cells/s | yes | 4 of 7 |  |
+| Trials Rat (`trialsbike`) | yes | yes | rose 13 cells, reached 102 cells/s | yes | 5 of 7 |  |
 | Afterimage (`acrobat`) | yes | yes | rose 17 cells, reached 115 cells/s | yes | 7 of 7 |  |
 | Vector Rush (`arcadelander`) | yes | yes | rose 186 cells, reached 178 cells/s | yes | 2 of 2 |  |
 | Barrel Rocket (`jetbarrel`) | yes | yes | rose 200 cells, reached 161 cells/s | yes | 2 of 2 |  |
-| Gyrocube (`gyrocube`) | yes | yes | rose 47 cells | yes | 1 of 7 | As Gyrocrate |
+| Gyrocube (`gyrocube`) | yes | yes | rose 47 cells | yes | 7 of 7 | As Gyrocrate |
 
 ## Salvage
 
 | Machine | Spawns | Pilots | Signature move, measured | Resets | Annex gates | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| Springjack (`springjack`) | yes | yes | rose 15 cells | yes | 4 of 7 |  |
-| Gyrocrate (`gyrocrate`) | yes | yes | rose 32 cells, charged to 1.0 | yes | 1 of 7 | Stops dead if it carries a tool aimed at the floor; the maps hand it over without one |
+| Springjack (`springjack`) | yes | yes | rose 15 cells | yes | 7 of 7 |  |
+| Gyrocrate (`gyrocrate`) | yes | yes | rose 32 cells, charged to 1.0 | yes | 4 of 7 | Stops dead if it carries a tool aimed at the floor; the maps hand it over without one |
 | Bellows (`bellows`) | yes | yes | rose 25 cells | yes | 7 of 7 |  |
-| Winchbug (`winchbug`) | yes | yes | held its line | yes | 1 of 7 | Tips over and has no self-right key |
+| Winchbug (`winchbug`) | yes | yes | held its line | yes | 3 of 7 | Tips over and has no self-right key |
 | Magpie (`magpie`) | yes | yes | rose 19 cells | yes | 4 of 7 |  |
-| Skatesail (`skatesail`) | yes | yes | reached 67 cells/s, rose 9 cells | yes | 4 of 7 |  |
+| Skatesail (`skatesail`) | yes | yes | reached 67 cells/s, rose 9 cells | yes | 3 of 7 |  |
 
 ## Tracked
 
@@ -82,13 +82,13 @@ three yard gates are plain flat road. A low number there is a limit of the machi
 | --- | --- | --- | --- | --- | --- | --- |
 | Scout, virtual tracks (`pixeltank_scout_virtual`) | yes | yes | moved 35 cells | yes | 7 of 7 |  |
 | Scout crawler (`pixeltank_scout`) | yes | yes | moved 46 cells | yes | 4 of 7 |  |
-| Mammoth, virtual tracks (`pixeltank_mammoth_virtual`) | yes | yes | moved 34 cells | yes | 3 of 7 |  |
+| Mammoth, virtual tracks (`pixeltank_mammoth_virtual`) | yes | yes | moved 34 cells | yes | 5 of 7 |  |
 | Terraformer, virtual tracks (`pixeltank_terraformer_virtual`) | yes | yes | moved 28 cells | yes | 3 of 7 |  |
 | Proteus, virtual tracks (`pixeltank_proteus_virtual`) | yes | yes | moved 67 cells | yes | 6 of 7 |  |
-| Amphibian, virtual tracks (`pixeltank_amphibian_virtual`) | yes | yes | moved 59 cells | yes | 3 of 7 |  |
+| Amphibian, virtual tracks (`pixeltank_amphibian_virtual`) | yes | yes | moved 59 cells | yes | 7 of 7 |  |
 | Centipede, virtual tracks (`pixeltank_centipede_virtual`) | yes | yes | moved 40 cells | yes | 7 of 7 |  |
 | Excavator, virtual tracks (`pixeltank_excavator_virtual`) | yes | yes | moved 20 cells | yes | 2 of 7 |  |
-| Atlas, virtual tracks (`pixeltank_atlas_virtual`) | yes | yes | moved 60 cells | yes | 0 of 7 |  |
+| Atlas, virtual tracks (`pixeltank_atlas_virtual`) | yes | yes | moved 60 cells | yes | 3 of 7 |  |
 | Grading Dozer, virtual tracks (`pixeltank_grading_dozer_virtual`) | yes | yes | moved 17 cells | yes | 3 of 7 |  |
 | Front Loader, virtual tracks (`pixeltank_front_loader_virtual`) | yes | yes | moved 16 cells | yes | 3 of 7 |  |
 | Precision Excavator, virtual tracks (`pixeltank_precision_excavator_virtual`) | yes | yes | moved 42 cells | yes | 2 of 7 |  |
@@ -112,33 +112,33 @@ three yard gates are plain flat road. A low number there is a limit of the machi
 
 | Machine | Spawns | Pilots | Signature move, measured | Resets | Annex gates | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| Runner (`runner`) | yes | yes | rose 15 cells | yes | 1 of 7 |  |
+| Runner (`runner`) | yes | yes | rose 15 cells | yes | 4 of 7 |  |
 | Skimmer (`skimmer`) | yes | yes | reached 62 cells/s | yes | 2 of 2 |  |
 | Crawler (`crawler`) | yes | yes | rose 5 cells | yes | 1 of 7 |  |
 | Scout (`scout`) | yes | yes | rose 17 cells | yes | 4 of 7 |  |
 | Scrabbler (`scrabbler`) | yes | yes | rose 19 cells | yes | 5 of 7 |  |
-| Ripper (`ripper`) | yes | yes | reached 78 cells/s | yes | 4 of 7 |  |
+| Ripper (`ripper`) | yes | yes | reached 78 cells/s | yes | 3 of 7 |  |
 | GroundEffect (`groundeffect`) | yes | yes | reached 104 cells/s | yes | 0 of 2 |  |
-| Digger (`digger`) | yes | yes | moved 45 cells | yes | 3 of 7 |  |
+| Digger (`digger`) | yes | yes | moved 45 cells | yes | 5 of 7 |  |
 | Copter (`copter`) | yes | yes | reached 207 cells/s | yes | 0 of 2 |  |
 | Pouncer (`pouncer`) | yes | yes | rose 21 cells | yes | 4 of 7 |  |
-| Dropbot (`dropbot`) | yes | yes | rose 21 cells | yes | 5 of 7 |  |
+| Dropbot (`dropbot`) | yes | yes | rose 21 cells | yes | 4 of 7 |  |
 | Lineshank (`lineshank`) | yes | yes | held its line | yes | 3 of 7 | Cannot walk: it moves only on its line |
-| Walljumper (`walljumper`) | yes | yes | rose 24 cells | yes | 3 of 7 |  |
+| Walljumper (`walljumper`) | yes | yes | rose 24 cells | yes | 5 of 7 |  |
 | Clamberer (`clamberer`) | yes | yes | rose 8 cells | yes | 3 of 7 |  |
-| Swinger (`swinger`) | yes | yes | held its line | yes | 1 of 7 |  |
-| Rocketjumper (`rocketjumper`) | yes | yes | rose 28 cells | yes | 3 of 7 |  |
+| Swinger (`swinger`) | yes | yes | held its line | yes | 3 of 7 |  |
+| Rocketjumper (`rocketjumper`) | yes | yes | rose 28 cells | yes | 4 of 7 |  |
 | Astra / Vector (`astra`) | yes | yes | reached 64 cells/s | yes | 0 of 2 |  |
-| Claude / Contour (`claude`) | yes | yes | rose 8 cells | yes | 4 of 7 |  |
+| Claude / Contour (`claude`) | yes | yes | rose 8 cells | yes | 5 of 7 |  |
 | Luna / Pulse (`luna`) | yes | yes | reached 48 cells/s | yes | 2 of 2 |  |
 | Qwen / Switchboard (`qwen`) | yes | yes | reached 35 cells/s | yes | 2 of 2 |  |
-| Bonsai / Root (`bonsai`) | yes | yes | rose 20 cells | yes | 5 of 7 |  |
+| Bonsai / Root (`bonsai`) | yes | yes | rose 20 cells | yes | 4 of 7 |  |
 | Jev / Jolt (`jev`) | yes | yes | rose 12 cells | yes | 7 of 7 |  |
 | Gemini / Duet (`gemini`) | yes | yes | reached 173 cells/s | yes | 2 of 2 |  |
 | Monowheel (`monowheel`) | yes | yes | rose 32 cells, charged to 1.0 | yes | 7 of 7 | As Gyrocrate |
 | Inchworm (`inchworm`) | yes | yes | rose 29 cells | yes | 4 of 7 |  |
-| Pendulum (`pendulum`) | yes | yes | rose 28 cells, charged to 1.0 | yes | 3 of 7 |  |
-| Rocker (`rocker`) | yes | yes | rose 8 cells | yes | 3 of 7 |  |
+| Pendulum (`pendulum`) | yes | yes | rose 28 cells, charged to 1.0 | yes | 7 of 7 |  |
+| Rocker (`rocker`) | yes | yes | rose 8 cells | yes | 4 of 7 |  |
 | Hammerhead (`hammerhead`) | yes | yes | moved 13 cells | yes | 4 of 7 |  |
 | Rocketblade (`rocketblade`) | yes | yes | reached 123 cells/s | yes | 2 of 2 |  |
 | Tandem (`tandem`) | yes | yes | reached 110 cells/s | yes | 2 of 2 |  |

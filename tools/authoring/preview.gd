@@ -17,6 +17,8 @@ func shot(name: String) -> Image:
 	var picture := root.get_texture().get_image().get_region(Rect2i(Rect2(s*c.position,c.size*s.get_scale())))
 	picture.save_png(out.path_join(name+".png"))
 	return picture
+# The exact cells and looks, not a picture of them.
+func cells(name: String) -> void: host.world_shader.get_shader_parameter("current_world_texture").get_image().save_png(out.path_join(name+"-cells.png"))
 func settle() -> void:
 	for i: int in 400:
 		await process_frame
@@ -35,8 +37,17 @@ func run() -> void:
 		await process_frame
 		wb = host.shared_workbench
 	while not host.paused: wb.toggle_pause(); await process_frame
-	Maps._install(wb,str(job.map),"","")
-	while wb._name.text != str(job.map) or not ready_now(): await process_frame
+	if job.has("reopen"):
+		# A fresh process with nothing but the saved file.
+		wb._name.text = str(job.reopen)
+		var loaded: bool = wb.load_setup()
+		for i: int in 240: await process_frame
+		while not ready_now(): await process_frame
+		while not host.paused: wb.toggle_pause(); await process_frame
+		print("PREVIEW reopened ",loaded," ",wb.message)
+	else:
+		Maps._install(wb,str(job.map),"","")
+		while wb._name.text != str(job.map) or not ready_now(): await process_frame
 	wb.workspace_layout.set_collapsed(true)
 	if job.has("lit"): print("PREVIEW lit '",host.set_material_relief(job.lit.merged({"still":1.0})),"'")
 	wb.set_camera(0)
@@ -46,6 +57,13 @@ func run() -> void:
 	wb._tool.select(0)
 	var result := {}
 	print("PREVIEW state paused ",host.paused," play ",editor._overlay._on_play()," layers ",wb.strata.active_layer()," tool ",editor.tool_name())
+	if job.has("reopen"):
+		editor._overlay.hide()
+		await shot("reopened")
+		cells("reopened")
+		print("PREVIEW ",JSON.stringify({"reopened":{"accepted":true}}))
+		quit(0)
+		return
 	for step: Dictionary in job.steps:
 		var at := Vector2i(int(step.at[0]),int(step.at[1]))
 		editor._overlay.hide()
@@ -91,6 +109,13 @@ func run() -> void:
 		await settle()
 		var undone := await shot(step.name+"-5-undone")
 		overlay.show()
+		if job.has("save"): editor.redo(); await settle()
 		result[step.name] = {"accepted":ok,"first_ms":first,"build_ms":cost/1000.0,"updates":count,"landed_ms":landed,"message":wb.message}
+	if job.has("save"):
+		editor._overlay.hide()
+		await shot("kept")
+		cells("kept")
+		wb._name.text = str(job.save)
+		result["save"] = {"accepted":wb.save_setup(),"message":wb.message}
 	print("PREVIEW ",JSON.stringify(result))
 	quit(0)

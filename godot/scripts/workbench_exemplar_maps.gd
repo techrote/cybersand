@@ -13,6 +13,8 @@ const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 const MAPS := [
 	["overhang","Overhang · four-machine relay","A city hung over a drowned turbine hall. Roll, sail, drive and fly it: light the circuit and a real pump drains the road. Best with Lighting on."],
 	["tricks","Five Tricks · player rigs","Buggy, bike, runner, lander and barrel: one short signature trick each, handed over by the Course."],
+	["updraft","Updraft · every flyer","Pads, hoops and open sky for the whole flying roster. Choose another craft under Ride."],
+	["salvage","Salvage Yard · every ground machine","A flat road, then slopes, drops, sand and a jump. Choose another machine under Ride."],
 	["kernel","Deep Kernel · Afterimage","Fall through seven biomes of a dead mine to the machine at the bottom. Best with Lighting on."],
 	["gridlock","Gridlock Mine · Afterimage","Sixteen trapped rooms: market, haul road, hothouse, vault. Take the idol and run."],
 	["viaduct","Warhead Viaduct · tanks","The road behind you is wired to blow, and so is the one below."],

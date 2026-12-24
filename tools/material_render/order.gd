@@ -26,6 +26,11 @@ func old_order(on: bool) -> void:
 		host.world_view.move_child(host.glow_overlay,at)
 		if is_instance_valid(host.material_relief): host.world_view.move_child(host.material_relief,at)
 	else: host.order_world_layers()
+# Everything about the machine except the counter that ticks when a window takes the focus and the keys are let go.
+func held_state() -> String:
+	var state: Dictionary = wb.body_state(1).duplicate()
+	state.erase("control_generation")
+	return str(state)
 func run() -> void:
 	var job: Dictionary = JSON.parse_string(OS.get_environment("BENCH"))
 	out = OS.get_environment("OUT")
@@ -61,7 +66,7 @@ func run() -> void:
 	var actors: Control = host.physical_actor_overlay
 	var lit: Dictionary = job.lit
 	var info := {"driver":RenderingServer.get_current_rendering_driver_name(),"model":wb.body_state(1).model,"at":[at.x,at.y],"tick":host.latest_snapshot.tick_index,"faults":{}}
-	var pose := str(wb.body_state(1))
+	var pose := held_state()
 	# The overlay over plain black and plain white gives each pixel's own colour and coverage.
 	var plate := ColorRect.new()
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -103,6 +108,11 @@ func run() -> void:
 	old_order(false)
 	info.order = host.world_view.get_children().map(func(n: Node) -> String: return str(n.name))
 	info.water = is_instance_valid(actors._water_layer) and actors._water_layer.visible and not actors._water_layer._parts.is_empty()
-	info.held = pose == str(wb.body_state(1)) and info.tick == host.latest_snapshot.tick_index
+	info.held = pose == held_state() and info.tick == host.latest_snapshot.tick_index
+	if not info.held:
+		var now := held_state()
+		var i := 0
+		while i < mini(pose.length(),now.length()) and pose[i] == now[i]: i += 1
+		print("BENCH moved: tick ",info.tick," to ",host.latest_snapshot.tick_index," paused ",host.paused,"; first change ",pose.substr(maxi(i-60,0),110)," | ",now.substr(maxi(i-60,0),110))
 	print("BENCH ",JSON.stringify(info))
 	quit(0)

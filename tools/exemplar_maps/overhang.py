@@ -66,7 +66,7 @@ def haul(m):
     # garage
     B.rect(78, 1548, 128, 92, KILN); [door(D, x, ROAD, 26, 34, haz=True) for x in (96, 150)]; P.rect(78, 1536, 130, 12, SOOT).rect(78, 1536, 130, 3, LIP2).rect(192, 1548, 14, 36, SHEET).rect(192, 1580, 14, 5, HAZ); [lampstrip(D, x, 1549, 34, AM) for x in (92, 146)]; sign(D, 100, 1562, 'HAUL', AM, 3); hang(m, (84, 200), 1536, 1480, False)
     # the crate's way down: landing, second run, a shaft beside the garage, a grid that tracks could bridge
-    P.rect(690, 1316, 144, 16, SOOT).rect(690, 1316, 144, 3, PALE).rect(828, 1282, 6, 36, SHEET).rect(828, 1282, 6, 5, HAZ); slope(m, 690, 1316, 108, 1482, 14); P.rect(100, 1482, 8, 14, HAZ).rect(100, 1486, 2, 3, AM); hang(m, (300, 480, 660, 822), 1330, 1226, False)
+    P.rect(690, 1316, 250, 16, SOOT).rect(690, 1316, 250, 3, PALE).rect(934, 1266, 6, 52, SHEET).rect(934, 1266, 6, 5, HAZ); slope(m, 690, 1316, 108, 1482, 14); P.rect(100, 1482, 8, 14, HAZ).rect(100, 1486, 2, 3, AM); hang(m, (300, 480, 660, 822), 1330, 1226, False)
     for x in range(150, 690, 78): y = round(1482-(x-108)*166/582); D.rect(x, y-30, 2, 30, 'wrought-iron').rect(x-4, y-32, 10, 3, AM); D.poly([(x, y+14), (x+16, y+9), (x+12, y+27), (x+4, y+27)], OXIDE)
     P.rect(34, ROAD, 36, 16, 0).rect(70, ROAD, 6, 16, HAZ).rect(70, ROAD+4, 2, 3, CY); lampstrip(D, 42, ROAD+18, 26, CY); P.rect(34, 1716, 120, 12, SOOT).rect(34, 1716, 120, 3, PALE).rect(149, 1716, 5, 12, HAZ).rect(152, 1720, 2, 3, CY); sign(D, 84, 1690, 'DOCK', CY, 1); [D.rect(47, y, 16, 2, CY) for y in range(1506, 1636, 18)]
 def tank(m):
@@ -86,7 +86,7 @@ def freight(m):
     D.rect(1102, UP-3, 40, 3, HAZ); sign(D, 1104, 1486, 'WISP', CY, 2); D.rect(1170, UP-3, 60, 3, HAZ)
 def works(m):
     """flywheel hall and the two ways into it"""
-    P, D, B = m.P, m.D, m.B; B.rect(110, 560, 800, 204, KILN); [B.rect(x, 572, 56, 180, SOOT) for x in range(124, 890, 78)]; P.rect(100, 548, 14, 216, SOOT).rect(906, 548, 14, 216, SOOT).rect(100, 756, 460, 16, SOOT).rect(100, 756, 460, 3, PALE).rect(622, 756, 298, 16, SOOT).rect(622, 756, 298, 3, PALE)
+    P, D, B = m.P, m.D, m.B; B.rect(110, 560, 800, 204, KILN); [B.rect(x, 572, 56, 180, SOOT) for x in range(124, 890, 78)]; P.rect(100, 548, 14, 216, SOOT).rect(906, 440, 14, 324, SOOT).rect(906, 440, 14, 5, HAZ).rect(100, 756, 460, 16, SOOT).rect(100, 756, 460, 3, PALE).rect(622, 756, 298, 16, SOOT).rect(622, 756, 298, 3, PALE)
     P.rect(555, 756, 5, 16, HAZ).rect(622, 756, 5, 16, HAZ).rect(558, 760, 2, 3, AM).rect(622, 760, 2, 3, AM)
     gear(B, 520, 668, 74, RUST); gear(B, 636, 716, 34, 'brass-panel'); gear(B, 402, 724, 30, OXIDE); fan(D, 820, 610, 26); fan(D, 180, 610, 26); bundle(D, 120, 900, 552, 2, 4); [lampstrip(D, x, 570, 40, AM) for x in (240, 440, 700)]
     deck(m, 236, 596, 236, 12); deck(m, 738, 610, 162, 12, ends='left'); hang(m, (250, 460), 596, 548); hang(m, (752, 880), 610, 548); D.rect(560, 772, 62, 3, HAZ); [crate(D, x, 756, 24, 18, 'rusted-steel') for x in (150, 176, 860)]; sign(D, 300, 640, 'WORKS 4', AM, 3); rail(D, 640, 756, 210, 'wrought-iron')
@@ -125,7 +125,8 @@ def draw():
         links=[dict(when='lit', at=[PH-4, 1622, 9, 7], do='drain'), dict(when='lit', at=[PH-4, 1622, 9, 7], do='nozzle'), dict(when='dry', at=[430, ROAD+DIP-6, 16, 4], do='valve 0'), dict(when='wet', at=[x+4, y+h-46, 16, 4], do='valve 1')])
     m.actor('gyrocrate', 640, 346); m.actor('pixelboat_rescue', 330, SEA-6); m.actor('pixeltank_scout_virtual', 136, ROAD-13); m.actor('pxf_wisp', 1119, UP-6, assist='attitude')
     S = lambda label, x, y, w, h, brief, actor=1, action='mark', target=0: m.step(label, x, y, w, h, brief, action, actor, target)
-    S('Off the terrace', 330, 404, 96, 50, 'A rolls left. Hold Space to wind up, Shift hops. D back along the street.'); S('Through the works', 540, 690, 100, 70, 'Either way in. Drop through the lit hatch.'); S('The long run', 560, 1130, 120, 80, 'Let it roll.'); S('Mind the flood', 34, 1560, 44, 70, 'The haul road is drowned and its door is shut. Down the shaft.')
+    # the first three are bands right across the city: whichever way the crate falls, it passes them, so no line down can strand the Course
+    S('Off the terrace', 34, 404, 1212, 50, 'A rolls left. Hold Space to wind up, Shift hops. D back along the street.'); S('Through the works', 34, 690, 1212, 70, 'Either way in. Drop through the lit hatch.'); S('The long run', 34, 1130, 1212, 80, 'Let it roll.'); S('Mind the flood', 34, 1560, 44, 70, 'The haul road is drowned and its door is shut. Down the shaft.')
     S('Take the boat', 156, 1766, 74, 58, 'Along the quay to the water.', 1, 'pilot', 2); S('Wake the power house', PH, 1796, 60, 64, 'W ahead. The eye in the roof is looking for a hull.', 2, 'pilot', 3); S('Drive the drained road', 560, 1590, 90, 60, 'Watch the water fall. The door lifts when its sill is dry.', 3); S('Open the hangar', 1010, UP-48, 44, 46, 'Up the hill. The gate waits for a full header tank.', 3, 'pilot', 4); S('Bring it home', 800, 160, 170, 74, 'Climb the wind side and land on the pad.', 4)
     m.fx('rain', 'F', 0, 0, W, 1000, (.6, .7, .95, .45), 90, 60., .5, (.12, 1.)); m.fx('haze', 'B', 34, 1690, 1200, 160, (.3, .85, .85, .3), 14, 6., .4, (1., 0.)); m.fx('haze', 'B', 110, 640, 800, 120, (1., .6, .3, .3), 12, 6., .35, (-1., 0.)); m.fx('machinery', 'B', 300, 600, 420, 150, (1., .7, .3, .6), 24, 14., .5, (.1, -1.)); m.fx('beacon', 'D', 100, 90, 1100, 40, (1., .25, .3, .9), 6, 2., .6, (0., 1.)); m.fx('steam', 'D', 880, 1100, 220, 60, (.8, .9, 1., .4), 14, 12., .4, (0., -1.))
     m.view = [400, 190, 480, 270]; return m
@@ -136,6 +137,11 @@ SCOUT = [dict(keys=[], max=120, actor=3, shot='s0'), dict(keys=['D'], until='x>5
 WISP = [dict(actor=4, fly=[(1119, 1530), (1200, 1520, 20), (1200, 1400), (1200, 1290), (1200, 1200), (1130, 1130), (1130, 1040), (1190, 980), (1200, 860), (1120, 790), (1120, 640), (1180, 560), (1160, 420), (1100, 260), (1000, 170), (885, 180), (885, 216, 12)], limit=700, strict=True, shot='w1'), dict(keys=[], max=200, shot='w2')]
 DRIVE = GYRO+BOAT+SCOUT+WISP
 # untouched: nobody wakes the power house, so the road must stay drowned and both doors shut
-LEGS = dict(untouched=((640, 346), [dict(pilot=3, keys=['D'], max=1500, shot='u1')]), gyro=(None, GYRO), road=((640, 346), [dict(pilot=2, keys=['W'], until='x>905', max=400), dict(pilot=3, keys=['D'], until='x>560', max=1500, must=True, shot='s1'), _k(['D'], 'x>1026', 1200, shot='s3'), dict(keys=['S'], max=60), dict(pilot=4, **WISP[0]), WISP[1]], dict(spawns={'2': [840, SEA-6]}, restore=True)))
+# the lines nobody planned: off the wrong side of the crown, back off the street, past the gallery
+_w = lambda k, until, t=600, **q: dict(keys=k, until=until, max=t, **q)
+DOWN = [_w(['A'], 'x<120&y>1050', 900), _w(['D'], 'y>1290', 1500), _w(['A'], 'y>1700', 1800), _w(['D'], 'step>=5', 700, shot='end')]
+WRONG = dict(wrongside=(None, [_w(['D'], 'y>590', 500, shot='w1'), _w(['A'], 'y>780', 900, shot='w2')]+DOWN), backoff=(None, GYRO[:2]+[_w(['A'], 'x<400&y>560', 600, shot='w1'), _w(['D'], 'y>780', 700, shot='w2')]+DOWN), overshoot=(None, GYRO[:4]+[_w(['A'], 'x<600&y>780', 900), _w(['D'], 'y>1290', 900, shot='w1'), _w(['A'], 'y>1700', 1800, shot='w2'), _w(['D'], 'step>=5', 700, shot='end')]))
+WRONG['wild'] = (None, [_w(['A'], 'x<470', 300), _w(['D', 'Space'], 'x>690', 500), _w(['D', 'Shift'], 'y>560', 400, shot='w1'), _w(['A'], 'y>780', 900, shot='w2')]+DOWN)      # wound up and hopped off the east edge at full tilt
+LEGS = dict(WRONG, untouched=((640, 346), [dict(pilot=3, keys=['D'], max=1500, shot='u1')]), gyro=(None, GYRO), road=((640, 346), [dict(pilot=2, keys=['W'], until='x>905', max=400), dict(pilot=3, keys=['D'], until='x>560', max=1500, must=True, shot='s1'), _k(['D'], 'x>1026', 1200, shot='s3'), dict(keys=['S'], max=60), dict(pilot=4, **WISP[0]), WISP[1]], dict(spawns={'2': [840, SEA-6]}, restore=True)))
 if __name__ == '__main__':
     m = draw(); preview(m, sys.argv[1]); print(write(m, sys.argv[2] if len(sys.argv) > 2 else REPO/'godot/data/exemplar_maps')); wiring(m)
