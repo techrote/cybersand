@@ -205,7 +205,7 @@ if __name__ == '__main__':
     s = draw(); bad = finish(s); raw = s.p.a.astype('<u2').tobytes(); OUT.mkdir(parents=True, exist_ok=True); (OUT/'theatre.play').write_bytes(zlib.compress(raw, 9))
     ids = lambda m: ID[m] if m else 0
     flat = lambda rows: [[*map(int, at), int(ids(a)), int(ids(b))] for at, a, b in rows]
-    shows = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones)), bear=b, crush=c, impact=i) for k, n, t, sw, b, c, i in SHOWS]; tiers = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones)), **({'crew': CREW} if k == 'crew' else {}), **({'bodies': 64} if k == 'extreme' else {})) for k, n, t, sw in TIERS]
+    shows = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones)), bear=b, crush=c, impact=i) for k, n, t, sw, b, c, i in SHOWS]; tiers = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones)), **({'crew': CREW} if k == 'crew' else {})) for k, n, t, sw in TIERS]
     d = dict(format='cybersand-collapse-theatre', version=1, id='theatre', title='Collapse Theatre', extent=[W, H], ground=GROUND, shots=SHOTS, shows=shows, tiers=tiers, modules=s.modules, joints=s.joints, play=dict(file='theatre', bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()))
     (OUT/'theatre.json').write_text(json.dumps(d, separators=(',', ':'))+'\n', 'utf8', newline='\n')
     print(len(s.modules), 'modules', sum(m['mass'] for m in s.modules), 'cells in them;', len(s.joints), 'joints;', (OUT/'theatre.play').stat().st_size, 'bytes'); print('\n'.join('  ! '+b for b in bad) or '  every module is one piece and small enough')
