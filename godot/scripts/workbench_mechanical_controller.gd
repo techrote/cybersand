@@ -356,6 +356,7 @@ var worker_late: int = 0
 # A scenario without actors may let the World step while a frame is drawn. What
 # it does between turns then belongs in turn_finished, where no loan is open.
 var overlap_alone: bool = false
+var turns_a_frame: int = 1 # More only while such a scenario is winding forward to a moment.
 signal turn_finished
 
 
@@ -411,7 +412,7 @@ func physics_tick() -> void:
 			_opportunities = 0
 		# Over budget, a scene with nobody to control slows down rather than skip:
 		# every turn it takes is drawn.
-		if _opportunities >= (1 if _actors == null and uses_worker() else 2):
+		if _opportunities >= (turns_a_frame if _actors == null and uses_worker() else 2):
 			throttled_callbacks += 1
 			return
 		_opportunities += 1

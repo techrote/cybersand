@@ -95,6 +95,8 @@ public:
     [[nodiscard]] Dictionary object_shard_status() const;
     [[nodiscard]] Dictionary object_shard_sync_snapshot();
     [[nodiscard]] Dictionary object_shard_presentation_snapshot();
+    // Cells of each named material in the World now, from its own ledger.
+    [[nodiscard]] PackedInt64Array get_material_counts(const PackedInt32Array& materials) const;
     // Main-thread reads of the physics server itself, shape by shape.
     [[nodiscard]] static bool body_shapes_match(const RID& body, const PackedInt32Array& rectangles);
     [[nodiscard]] static std::int64_t bodies_shapes_mismatch(const Array& bodies, const Array& covers);

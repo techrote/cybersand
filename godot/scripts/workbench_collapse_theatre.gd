@@ -26,6 +26,8 @@ const REST_TURNS := 40     # Still this long before a piece may be laid.
 const SCRAP := 64.0       # Cells. Native crumbles nothing larger.
 const LAY_AGAIN := 90      # Turns before a piece that found no room is asked again.
 const CRUSH_APART := 7     # Turns between two floors being crushed: one edit at a time, and the eye can follow.
+const MIX_EVERY := 10
+const STRIP := [["rubble",[13,29,213,134],Color("d8d0c0")],["water",[3],Color("4aa3ff")],["acid",[12],Color("b7ff3c")],["fire, lava",[6,8,34],Color("ff7a2e")],["smoke",[4,22],Color("8c93a8")]]
 enum Phase {OFF,OPENING,READY,RUNNING}
 
 var wb: Control
@@ -47,6 +49,8 @@ var laid := 0
 var crumbled := 0
 var peak := {"loose":0,"awake":0}
 var history := PackedInt32Array() # loose, awake for each turn
+var mix := PackedInt32Array()     # cells of each STRIP material group, every MIX_EVERY turns
+var _wind_to := -1                # The turn being wound forward to, after which it pauses.
 var directing := true
 var _home := {}            # which module an authored cell belongs to, by joint and by box
 var _seen := -1
@@ -224,6 +228,8 @@ func _adopt(request: Dictionary) -> void:
 		_bears[row.id] = 0.0
 		for joint: Dictionary in data.joints: if joint.a == row.id and joint.get("kind","stand") == "stand": _bears[row.id] += float(joint.rating)
 	history.clear()
+	mix.clear()
+	_wind_to = int(request.get("wind_to",-1))
 	laid = 0
 	crumbled = 0
 	peak = {"loose":0,"awake":0}
@@ -281,6 +287,8 @@ func _turn_finished() -> void:
 	if tick == _seen: return
 	_seen = tick
 	if phase == Phase.READY and not wb.host.paused: phase = Phase.RUNNING
+	if tick%MIX_EVERY == 0: _read_mix()
+	if _wind_to >= 0 and tick >= _wind_to: _arrived()
 	_read_pieces(tick)
 	_read_joints(tick)
 	_let_go(model.advance())
@@ -299,6 +307,48 @@ func _substeps() -> int:
 
 func _shards() -> Array:
 	return ctl().material._frame.get("shards",[]).filter(func(shard: Dictionary) -> bool: return shard.get("has_body",false))
+
+
+func _read_mix() -> void:
+	var ids := PackedInt32Array()
+	for row: Array in STRIP: ids.append_array(PackedInt32Array(row[1]))
+	var counts: PackedInt64Array = ctl().material._world.get_material_counts(ids)
+	if counts.size() != ids.size(): return
+	var at := 0
+	for row: Array in STRIP:
+		var sum := 0
+		for id: int in row[1]:
+			sum += counts[at]
+			at += 1
+		mix.append(sum)
+
+
+# ---- winding. The same start always gives the same collapse, whatever the frame
+# rate, so any moment can be had again by running up to it quickly.
+
+func wind(tick: int) -> void:
+	if tick <= ticks():
+		if not start(show_id,tier,true): return
+		if wb.get_tree().has_meta(META): wb.get_tree().get_meta(META).wind_to = tick
+		else: _wind_to = tick
+	else:
+		_wind_to = tick
+		if phase == Phase.READY: play()
+		elif wb.host.paused: wb.toggle_pause()
+		_set_pace()
+
+
+func _set_pace() -> void:
+	if ctl() != null: ctl().turns_a_frame = 8 if _wind_to >= 0 else 1
+	if _prior_hz < 0: _prior_hz = Engine.physics_ticks_per_second
+	Engine.physics_ticks_per_second = 480 if _wind_to >= 0 else int(SPEEDS.get(_speed,60))
+
+
+func _arrived() -> void:
+	_wind_to = -1
+	_set_pace()
+	if not wb.host.paused: wb.toggle_pause()
+	_say("%.1f s · Play carries on from here" % (ticks()/60.0),2600)
 
 
 # What each piece did in the turn that just completed. A piece that lost speed
@@ -634,8 +684,7 @@ func _say(words: String, milliseconds: int = 3200) -> void:
 
 func _set_speed(label: String) -> void:
 	_speed = label
-	if _prior_hz < 0: _prior_hz = Engine.physics_ticks_per_second
-	Engine.physics_ticks_per_second = int(SPEEDS.get(label,60))
+	_set_pace()
 
 
 func _restore_speed() -> void:
@@ -692,6 +741,12 @@ func _process(_delta: float) -> void:
 # ---- what the viewer sees and presses
 
 func key_input(event: InputEvent) -> bool:
+	if running() and event is InputEventMouse:
+		var at: Vector2 = get_global_transform_with_canvas().affine_inverse()*event.position
+		_pointer = at if _strip().has_point(at) else Vector2(-1,-1)
+		if _pointer.x < 0 or not event is InputEventMouseButton or event.button_index != MOUSE_BUTTON_LEFT: return false
+		if event.pressed and _wind_to < 0: wind(maxi(1,_turn_at(at.x)))
+		return true
 	if not running() or not event is InputEventKey or not event.pressed or event.echo: return false
 	match event.keycode:
 		KEY_SPACE:
@@ -767,6 +822,7 @@ func _refresh_bar() -> void:
 func _draw() -> void:
 	if not running() or wb.applied.is_empty(): return
 	var area: Rect2 = wb.host.view_content_rect()
+	if area.has_area(): _draw_strip()
 	if not area.has_area() or Time.get_ticks_msec() >= _notice_until: return
 	var font := get_theme_default_font()
 	var width := font.get_string_size(_notice,HORIZONTAL_ALIGNMENT_LEFT,-1,18).x+28
@@ -774,6 +830,69 @@ func _draw() -> void:
 	draw_rect(Rect2(corner,Vector2(width,32)),Color("0a1620ee"))
 	draw_rect(Rect2(corner,Vector2(4,32)),TINT)
 	draw_string(font,corner+Vector2(16,22),_notice,HORIZONTAL_ALIGNMENT_LEFT,-1,18,Color("ffe2cc"))
+
+
+# ---- the strip: what was loose, what it was made into, and what went when
+
+var _pointer := Vector2(-1,-1)
+
+
+func _strip() -> Rect2:
+	var area: Rect2 = wb.host.view_content_rect()
+	return Rect2(8,area.end.y-116,252,108)
+
+
+func _span() -> int: return maxi(900,ticks()+60)
+
+
+func _turn_at(x: float) -> int:
+	var box := _strip().grow_individual(-8,0,-8,0)
+	return clampi(int((x-box.position.x)/box.size.x*_span()),0,_span())
+
+
+func _draw_strip() -> void:
+	var plate := _strip()
+	var box := plate.grow_individual(-8,-48,-8,-6)
+	var span := float(_span())
+	var font := get_theme_default_font()
+	draw_rect(plate,Color("0a1620d8"))
+	draw_rect(Rect2(plate.position,Vector2(4,plate.size.y)),TINT)
+	var place := func(turn: float, share: float) -> Vector2: return Vector2(box.position.x+turn/span*box.size.x,box.end.y-share*box.size.y)
+	var step := maxi(1,int(span/box.size.x))
+	for which: int in 2: # Every loose piece, and brighter the ones still moving.
+		var hill := PackedVector2Array([Vector2(box.position.x,box.end.y)])
+		for turn: int in range(0,history.size()/2,step): hill.append(place.call(float(turn),float(history[turn*2+which])/SLOTS))
+		hill.append(Vector2(hill[-1].x,box.end.y))
+		if peak.loose > 0 and hill.size() > 4:
+			for i: int in range(1,hill.size()-2):
+				var wide := hill[i+1].x-hill[i].x
+				draw_rect(Rect2(hill[i],Vector2(wide,box.end.y-hill[i].y)),Color(TINT,0.28))
+	var groups := STRIP.size()
+	var samples := mix.size()/groups
+	var x := plate.position.x+12
+	var y := plate.position.y+13
+	for group: int in groups:
+		var top := 1
+		for i: int in samples: top = maxi(top,mix[i*groups+group])
+		var line := PackedVector2Array()
+		for i: int in samples: line.append(place.call(float((i+1)*MIX_EVERY),float(mix[i*groups+group])/top))
+		if line.size() > 1: draw_polyline(line,STRIP[group][2],1.5,true)
+		var words := "%s %d" % [STRIP[group][0],mix[-groups+group] if samples > 0 else 0]
+		var long := font.get_string_size(words,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
+		if x+long > plate.end.x-6:
+			x = plate.position.x+12
+			y += 15
+		draw_string(font,Vector2(x,y),words,HORIZONTAL_ALIGNMENT_LEFT,-1,12,STRIP[group][2])
+		x += long+14
+	for event: Dictionary in events:
+		var colour: Color = {"joint":Color("ffe2cc"),"crushed":Color("ff5a3c"),"laid":Color("7fe3a0")}.get(event.kind,Color.TRANSPARENT)
+		if colour.a > 0.0: draw_rect(Rect2(place.call(float(event.tick),1.0)-Vector2(1,2),Vector2(2,5)),colour)
+	if _pointer.x >= 0:
+		var turn := _turn_at(_pointer.x)
+		draw_line(Vector2(_pointer.x,box.position.y),Vector2(_pointer.x,box.end.y),Color.WHITE)
+		var words := "%.1f s · click to %s" % [turn/60.0,"see it again" if turn <= ticks() else "wind forward"]
+		draw_string(font,Vector2(plate.position.x+6,plate.position.y-6),words,HORIZONTAL_ALIGNMENT_LEFT,-1,14,Color.WHITE)
+	if _wind_to >= 0: draw_string(font,Vector2(plate.position.x+6,plate.position.y-22),"Winding to %.1f s …" % (_wind_to/60.0),HORIZONTAL_ALIGNMENT_LEFT,-1,14,TINT)
 
 
 ## What happened, for the receipts and the debrief.

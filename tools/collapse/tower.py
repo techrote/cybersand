@@ -24,7 +24,7 @@ SHOTS = [dict(on='start', wait=0, at=[512, 352], scale=1, say='22 floors and roo
 # One tower, several first failures. A swap changes one material for another inside one box: [x, y, w, h], from, to.
 # bear and crush: how much of its designed load a floor still bears once it is loose, and how fast its walls go beyond that.
 SHOWS = [('west', 'Twist', 'Acid takes the west columns near the ground. The west side goes first and twists the rest.', lambda z: [], .22, .08),
-         ('crown', 'Pancake', 'Acid takes the columns under the top floors. They come down on everything below.', lambda z: [(z['west'], 'acid', 'water'), (z['crown'], 'water', 'acid')], .30, .06),
+         ('crown', 'Pancake', 'Acid takes the columns under the top floors. They come down on everything below.', lambda z: [(z['west'], 'acid', 'water'), (z['crown'], 'water', 'acid')], .40, .05),
          ('control', 'Control', 'The same tower with water where the acid was. Nothing should happen.', lambda z: [(z['west'], 'acid', 'water')], .30, .06)]
 TIERS = [('show', 'Show', 'The tuned scene.', lambda z: []),
          ('stress', 'Stress', 'Harder on purpose: both acid rooms, a flooded metro and a full roof pool.', lambda z: [(z['west'], 'water', 'acid'), (z['crown'], 'water', 'acid'), (z['metro'], None, 'water'), (z['pool'], None, 'water')])]

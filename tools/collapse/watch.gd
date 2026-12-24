@@ -125,6 +125,24 @@ func watch() -> void:
 			taken += 1
 	note("census after",census())
 	if job.get("bench",false): bench()
+	if job.has("wind"): await rewind(int(job.wind))
+
+# Click back to an earlier moment through the viewer's own strip, and compare
+# every piece there with what it was the first time.
+func rewind(turn: int) -> void:
+	var first: Array = rows.filter(func(row: Dictionary) -> bool: return int(row.t) == turn)
+	var old: Control = host
+	var began := Time.get_ticks_msec()
+	ui.theatre.wind(turn)
+	_last = 1 << 30
+	if not await until(func() -> bool:
+		for node: Node in root.get_children(): if node is FocusHost and node != old and is_instance_valid(node) and not node.is_queued_for_deletion(): host = node
+		return host != old and host.shared_workbench != null and host.shared_workbench.theatre != null and host.shared_workbench.theatre.running() and host.paused and host.shared_workbench.theatre.ticks() >= turn,"wound back",60000): return
+	ui = host.shared_workbench
+	var again: Array = []
+	for s: Dictionary in ui.theatre._shards(): again.append([int(s.id),snappedf(s.position_x,.01),snappedf(s.position_y,.01),snappedf(s.rotation,.001),snappedf(s.vx,.1),snappedf(s.vy,.1),1 if s.sleeping else 0,int(s.structural)])
+	note("wound back",{"to":turn,"at":ui.theatre.ticks(),"ms":Time.get_ticks_msec()-began,"pieces":again.size(),"same":not first.is_empty() and str(first[0].b) == str(again)})
+	await shot("wound-back")
 
 # What one call of each kind costs on the World as it stands.
 func bench() -> void:

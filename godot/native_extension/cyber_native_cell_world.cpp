@@ -291,6 +291,7 @@ void CyberNativeCellWorld::_bind_methods() {
         "angle", "vx", "vy", "omega"), &CyberNativeCellWorld::object_shard_attach_original_fixture);
     ClassDB::bind_method(D_METHOD("object_shard_status"), &CyberNativeCellWorld::object_shard_status);
     ClassDB::bind_method(D_METHOD("object_shard_sync_snapshot"), &CyberNativeCellWorld::object_shard_sync_snapshot);
+    ClassDB::bind_method(D_METHOD("get_material_counts", "materials"), &CyberNativeCellWorld::get_material_counts);
     ClassDB::bind_method(D_METHOD("object_shard_presentation_snapshot"), &CyberNativeCellWorld::object_shard_presentation_snapshot);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("body_shapes_match", "body", "rectangles"), &CyberNativeCellWorld::body_shapes_match);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("bodies_shapes_mismatch", "bodies", "covers"), &CyberNativeCellWorld::bodies_shapes_mismatch);
@@ -945,6 +946,14 @@ Dictionary CyberNativeCellWorld::object_shard_status() const {
 Dictionary CyberNativeCellWorld::object_shard_sync_snapshot() {
     if (!shard_owner()) return {};
     return shard_lab_->snapshot_impl(false, object_shard_m5_ && object_shard_m5_->pending(), true);
+}
+PackedInt64Array CyberNativeCellWorld::get_material_counts(const PackedInt32Array& materials) const {
+    PackedInt64Array result;
+    if (world_ == nullptr || world_->has_failed() || world_->is_tick_in_progress()) return result;
+    const auto& cells = world_->quantity_ledger().material_cells;
+    for (std::int64_t i = 0; i < materials.size(); ++i)
+        result.push_back(materials[i] >= 0 && static_cast<std::size_t>(materials[i]) < cells.size() ? static_cast<std::int64_t>(cells[static_cast<std::size_t>(materials[i])]) : 0);
+    return result;
 }
 // The same comparison the owner makes in script, of every live shape.
 bool CyberNativeCellWorld::body_shapes_match(const RID& body, const PackedInt32Array& rectangles) {
