@@ -5304,8 +5304,98 @@ void World::advance_swift() {
     }
 }
 
+bool World::set_growth_fall(std::uint32_t every_ticks) {
+    if (tick_in_progress_) return false;
+    growth_pace_ = every_ticks;
+    falling_growth_.clear();
+    return true;
+}
+
+bool World::set_growth_anchor(RectI64 region, std::span<const std::uint8_t> cells) {
+    if (tick_in_progress_) return false;
+    if (cells.empty()) { growth_anchor_.clear(); growth_anchor_region_ = {}; return true; }
+    if (region.width <= 0 || region.height <= 0 || region.width > 16384 || region.height > 16384 ||
+        cells.size() != static_cast<std::size_t>(region.width) * static_cast<std::size_t>(region.height)) return false;
+    growth_anchor_.assign(cells.begin(), cells.end());
+    growth_anchor_region_ = region;
+    return true;
+}
+
+// Soft growth holds on to walls, floors and soil, to whatever it lies on and to the
+// anchor layer behind it, never to air. Every so many ticks each patch is followed
+// from cell to cell, and one that has lost every hold lets go. Until the next look
+// its cells fall together, so it keeps its shape until it lands.
+void World::drop_growth() {
+    static const auto soft = [] {
+        std::array<std::uint8_t, 256> kinds{};
+        for (std::size_t m = 1; m < kMaterialDefinitions.size(); ++m) {
+            const auto& d = kMaterialDefinitions[m];
+            const bool grows = d.kernel == RuleKernel::Plant || d.kernel == RuleKernel::Fungus ||
+                d.kernel == RuleKernel::LivingPlant || d.kernel == RuleKernel::Megaflora;
+            kinds[m] = d.valid && grows && d.state == MaterialState::Solid && !d.movable &&
+                !MaterialRules::is_hard_surface(static_cast<Material>(m));
+        }
+        return kinds;
+    }();
+    const bool look = tick_index_ % growth_pace_ == 0;
+    if (!look && falling_growth_.empty()) return;
+    std::uint64_t population = 0;
+    for (std::size_t m = 1; m < kMaterialDefinitions.size(); ++m) if (soft[m]) population += quantity_.material_cells[m];
+    if (population == 0 || !simulation_region_) { falling_growth_.clear(); return; }
+    const auto area = *simulation_region_;
+    const auto width = area.width;
+    if (look) {
+        falling_growth_.clear();
+        growth_cells_.resize(static_cast<std::size_t>(width) * static_cast<std::size_t>(area.height));
+        copy_material_cells(area, growth_cells_, static_cast<std::size_t>(width));
+        growth_seen_.assign(growth_cells_.size(), 0);
+        const auto anchored = [&](std::int64_t x, std::int64_t y) {
+            const auto ax = area.x + x - growth_anchor_region_.x, ay = area.y + y - growth_anchor_region_.y;
+            return !growth_anchor_.empty() && ax >= 0 && ay >= 0 && ax < growth_anchor_region_.width && ay < growth_anchor_region_.height &&
+                growth_anchor_[static_cast<std::size_t>(ay * growth_anchor_region_.width + ax)] != 0;
+        };
+        for (std::uint32_t start = 0; start < growth_cells_.size(); ++start) {
+            if (!soft[growth_cells_[start]] || growth_seen_[start]) continue;
+            const auto first = falling_growth_.size();
+            falling_growth_.push_back(start);
+            growth_seen_[start] = 1;
+            bool held = false;
+            for (auto next = first; next < falling_growth_.size(); ++next) {
+                const auto at = falling_growth_[next];
+                const auto x = static_cast<std::int64_t>(at) % width, y = static_cast<std::int64_t>(at) / width;
+                held = held || anchored(x, y);
+                for (int dy = -1; dy <= 1; ++dy) for (int dx = -1; dx <= 1; ++dx) {
+                    const auto nx = x + dx, ny = y + dy;
+                    if (nx < 0 || ny < 0 || nx >= width || ny >= area.height) { held = true; continue; }
+                    const auto beside = static_cast<std::uint32_t>(ny * width + nx);
+                    const auto material = growth_cells_[beside];
+                    if (soft[material]) {
+                        if (!growth_seen_[beside]) { growth_seen_[beside] = 1; falling_growth_.push_back(beside); }
+                    } else if (!held) {
+                        const auto state = kMaterialDefinitions[material].state;
+                        held = material == 0 ? transient_obstacle_at(area.x + nx, area.y + ny) != 0 :
+                            MaterialRules::is_hard_surface(static_cast<Material>(material)) ||
+                            (dy == 1 && (state == MaterialState::Solid || state == MaterialState::Powder || state == MaterialState::Liquid));
+                    }
+                }
+            }
+            if (held) falling_growth_.resize(first);
+        }
+        // The lowest first, so that a patch moves as one.
+        std::sort(falling_growth_.begin(), falling_growth_.end(), std::greater<>{});
+    }
+    constexpr int kGrowthFall = 4;
+    for (int step = 0; step < kGrowthFall; ++step) for (auto& at : falling_growth_) {
+        const auto x = area.x + static_cast<std::int64_t>(at) % width, y = area.y + static_cast<std::int64_t>(at) / width;
+        if (y + 1 >= area.y + area.height || !soft[static_cast<std::uint8_t>(stored_material(x, y))] || get(x, y + 1) != Material::Empty) continue;
+        move_cell(x, y, x, y + 1, false, nullptr);
+        at += static_cast<std::uint32_t>(width);
+    }
+}
+
 void World::finish_tick(TickStats& stats) {
     if (swift_enabled_) advance_swift();
+    if (growth_pace_ != 0) drop_growth();
 #if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
     // Serial requests alone need this cold-header walk. In particular, ordinary
     // and phased dormant Worlds do not read every chunk's optional cache tail.

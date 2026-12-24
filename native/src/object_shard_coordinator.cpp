@@ -309,7 +309,7 @@ void Coordinator::initialize_attached_world(World& owner) {
     relief_step_.assign(region.area(),0);relief_root_.assign(region.area(),0);
     const auto relief=std::min<std::size_t>(region.area(),config_.relocation_probe_budget/4U+1U);
     relief_seen_.reserve(relief);relief_level_.reserve(relief);relief_later_.reserve(relief);relief_exits_.reserve(relief);
-    relief_sources_.reserve(std::min(relocations_.capacity(),kReliefSources));crowded_.reserve(relief_sources_.capacity());
+    relief_sources_.reserve(std::min(relocations_.capacity(),kReliefSources));grain_sources_.reserve(relief_sources_.capacity());crowded_.reserve(2U*relief_sources_.capacity());
     // This watch listens to the *existing* World and its real native tick.
     owner.enable_object_shard_mutation_watch({region.x, region.y, region.width, region.height});
     last_owner_tick_ = owner.completed_tick_index();
@@ -5048,7 +5048,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     };
     clear_marks(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_);
     clear_marks(ingress_exclusion_,ingress_exclusion_indices_,ingress_exclusion_dense_);
-    relocations_.clear();relief_sources_.clear();
+    relocations_.clear();relief_sources_.clear();grain_sources_.clear();
     protected_motion_relocations_.clear();
     // Claims have distinct serials and keep their validated coordinate order
     // throughout planning. Only the sweep list rotates on a retry. Use claim
@@ -5439,15 +5439,15 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
                 relocations_.push_back({x,y,tx,ty,payload});found=true;++metrics_.sided_relocations;
                 break;
             }
-            // A liquid with no free cell beside it searches all the way to its surface:
-            // what seeps through a wall is seen. A grain deep in a heap would walk the
-            // whole heap for nothing.
-            if (!found && material_definition(material).lateral_flow!=LateralFlowMode::None && relief_sources_.size()<relief_sources_.capacity())
+            // What has no free cell beside it searches to its surface: a liquid all the
+            // way, a grain in a second search that gives up on a large heap.
+            auto& deep=material_definition(material).lateral_flow!=LateralFlowMode::None ? relief_sources_ : grain_sources_;
+            if (!found && deep.size()<deep.capacity())
                 for (const auto& [dx,dy]:around) {
                     const auto tx=cx+dx,ty=cy+dy;
                     if (!open(tx,ty) || !same_side(tx,ty)) continue;
                     ReliefSource source{};source.at=static_cast<std::uint32_t>(at);source.seed=static_cast<std::uint32_t>(cell_of(tx,ty));
-                    relief_sources_.push_back(source);found=true;
+                    deep.push_back(source);found=true;
                     break;
                 }
             if (!found) crowded_.push_back(static_cast<std::uint32_t>(at));
@@ -5528,6 +5528,13 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     if (!relief_sources_.empty()) {
         std::uint32_t refused_at=0;const char* predicate="none";
         const auto relieved=relieve_displacement(probes,refused_at,predicate,keep_sides_ && attached_ && !everywhere);
+        clear_relief();
+        if (relieved!=Outcome::Accepted) return reject(relieved,"displacement_plan",predicate,refused_at,true);
+    }
+    if (!grain_sources_.empty()) {
+        relief_sources_.swap(grain_sources_);
+        std::uint32_t refused_at=0;const char* predicate="none";
+        const auto relieved=relieve_displacement(probes,refused_at,predicate,true,kGrainHeap);
         clear_relief();
         if (relieved!=Outcome::Accepted) return reject(relieved,"displacement_plan",predicate,refused_at,true);
     }
@@ -5712,7 +5719,8 @@ std::uint32_t Coordinator::relief_group(std::uint32_t source) noexcept {
 // is squeezed in, as before; a larger one refuses and the body has to stop.
 // With one_side, a cell is searched for from where its wall would have carried it
 // and no wall is passed at all; what finds no room is left in crowded_ instead.
-Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate,bool one_side) {
+// A group that has walked group_limit cells stops there and counts as crowded.
+Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate,bool one_side,std::uint32_t group_limit) {
     const auto wb=config_.world_bounds;
     const auto width=static_cast<std::int64_t>(wb.width),height=static_cast<std::int64_t>(wb.height);
     ++metrics_.relief_searches;
@@ -5779,6 +5787,7 @@ Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& r
         }
         const auto at=relief_level_.back();relief_level_.pop_back();
         const auto x=cell_x(at),y=cell_y(at);const std::uint32_t root=relief_root_[at];
+        if (relief_sources_[relief_group(root)].cells>=group_limit) continue;
         for (std::uint8_t way=0;way<4 && deficit;++way) {
             const auto nx=x+step_x[way],ny=y+step_y[way];
             if (nx<wb.x || ny<wb.y || nx>=wb.x+width || ny>=wb.y+height) continue;

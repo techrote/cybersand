@@ -351,6 +351,8 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_set_shed_limit", "cells"), &CyberNativeCellWorld::object_shard_set_shed_limit);
     ClassDB::bind_method(D_METHOD("object_shard_set_rubble_keep", "crushed", "shed", "cut"), &CyberNativeCellWorld::object_shard_set_rubble_keep);
     ClassDB::bind_method(D_METHOD("set_swift_fall", "material", "fall", "level"), &CyberNativeCellWorld::set_swift_fall);
+    ClassDB::bind_method(D_METHOD("set_growth_fall", "every_ticks"), &CyberNativeCellWorld::set_growth_fall);
+    ClassDB::bind_method(D_METHOD("set_growth_anchor", "extent", "cells"), &CyberNativeCellWorld::set_growth_anchor);
     ClassDB::bind_method(D_METHOD("object_shard_set_speck_pace", "ticks"), &CyberNativeCellWorld::object_shard_set_speck_pace);
     ClassDB::bind_method(D_METHOD("object_shard_keep_sides", "enabled"), &CyberNativeCellWorld::object_shard_keep_sides);
     ClassDB::bind_method(D_METHOD("object_shard_set_crumble_limit", "cells"), &CyberNativeCellWorld::object_shard_set_crumble_limit);
@@ -1549,6 +1551,14 @@ bool CyberNativeCellWorld::set_swift_fall(int material, int fall, int level) {
     if (world_ == nullptr || world_->has_failed() || material <= 0 || material > 255 || fall < 0 || level < 0 ||
         fall > cybersand::World::kSwiftReach || level > cybersand::World::kSwiftReach || !cybersand::valid_material(static_cast<std::uint16_t>(material))) return false;
     return world_->set_swift_fall(static_cast<cybersand::Material>(material), static_cast<std::uint8_t>(fall), static_cast<std::uint8_t>(level));
+}
+bool CyberNativeCellWorld::set_growth_fall(int every_ticks) {
+    return world_ != nullptr && !world_->has_failed() && every_ticks >= 0 && every_ticks <= 600 &&
+        world_->set_growth_fall(static_cast<std::uint32_t>(every_ticks));
+}
+bool CyberNativeCellWorld::set_growth_anchor(const Vector2i& extent, const PackedByteArray& cells) {
+    if (world_ == nullptr || world_->has_failed()) return false;
+    return world_->set_growth_anchor({0, 0, extent.x, extent.y}, {cells.ptr(), static_cast<std::size_t>(cells.size())});
 }
 bool CyberNativeCellWorld::object_shard_set_speck_pace(int ticks) {
     if (mechanical_mutation_fenced() || !shard_owner() || ticks<0) return false;

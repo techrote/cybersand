@@ -522,6 +522,14 @@ public:
     static constexpr std::uint8_t kSwiftReach = 8;
     bool set_swift_fall(Material material, std::uint8_t fall, std::uint8_t level);
     [[nodiscard]] std::uint8_t swift_fall(Material material) const noexcept { return swift_fall_[static_cast<std::size_t>(material) % swift_fall_.size()]; }
+    // Soft growth (plants, fungi, moss, kelp) that touches nothing firm falls, looked
+    // for every so many ticks. 0, the default, leaves it where it grew. A choice of
+    // this running World, like the one above: neither hashed nor saved.
+    bool set_growth_fall(std::uint32_t every_ticks);
+    [[nodiscard]] std::uint32_t growth_fall() const noexcept { return growth_pace_; }
+    // Cells of another layer that growth in front of them holds on to: one byte a
+    // cell, row by row, nonzero to hold. An empty span takes the layer away.
+    bool set_growth_anchor(RectI64 region, std::span<const std::uint8_t> cells);
     [[nodiscard]] bool run_owner_tasks(std::size_t count, void* context, void (*task)(void*, std::size_t) noexcept) const;
     // The same mask, contact reset and wake set as clear followed by set, in one
     // pass, for a caller whose two lists are already sorted and disjoint.
@@ -1113,6 +1121,11 @@ private:
     std::vector<SwiftStep> swift_serial_, swift_scratch_;
     bool swift_enabled_ = false;
     void advance_swift();
+    std::uint32_t growth_pace_ = 0;
+    RectI64 growth_anchor_region_{};
+    std::vector<std::uint8_t> growth_anchor_, growth_cells_, growth_seen_;
+    std::vector<std::uint32_t> falling_growth_;
+    void drop_growth();
     void schedule_interaction_wake(std::int64_t x, std::int64_t y, std::uint64_t due,
                                    JobEffects* effects) noexcept;
     void schedule_pending_reaction_wake(Material material, std::int64_t x,

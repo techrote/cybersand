@@ -2874,6 +2874,32 @@ void loose_specks_are_only_crumbs_on_nothing() {
     CHECK(attached.loose_specks(17).size()==1 && attached.loose_specks(0).empty());
 }
 
+// Growth whose room has gone falls as a patch. Growth that still holds on stays, and
+// so does growth in front of an anchor layer.
+void unattached_growth_falls_and_rooted_growth_stays() {
+    for (const int way:{0,1,2}) { // Off, falls, clings to a layer behind the left half.
+        World owner;
+        owner.reserve_region({-32,-32,192,160});owner.set_simulation_region(RectI64{0,0,128,96});
+        const auto put=[&](int x,int y,int w,int h,Material m) {for (int j=y;j<y+h;++j) for (int i=x;i<x+w;++i) owner.set(i,j,m);};
+        put(0,80,128,4,Material::Wall);put(80,20,20,3,Material::Wall);
+        put(20,20,9,4,Material::Plant);   // In the air, in front of the layer.
+        put(104,20,9,4,Material::Plant);  // In the air, with nothing behind it.
+        put(84,23,9,4,Material::Plant);   // Hangs from a ledge.
+        put(50,76,9,4,Material::Plant);   // Stands on the ground.
+        CHECK(owner.growth_fall()==0U);
+        if (way>0) CHECK(owner.set_growth_fall(6));
+        std::vector<std::uint8_t> layer(128U*96U);
+        for (std::size_t at=0;at<layer.size();++at) layer[at]=at%128U<64U;
+        CHECK(!owner.set_growth_anchor({0,0,64,96},layer));
+        if (way==2) CHECK(owner.set_growth_anchor({0,0,128,96},layer));
+        for (int i=0;i<40;++i) (void)owner.tick();
+        const auto count=[&](int x,int y,int w,int h) {int n=0;for (int j=y;j<y+h;++j) for (int i=x;i<x+w;++i) n+=owner.stored_material(i,j)==Material::Plant;return n;};
+        CHECK(way==1 ? count(16,16,18,40)==0 && count(16,70,18,10)>=30 : count(16,16,18,12)>=30);
+        CHECK(way!=0 ? count(100,16,18,40)==0 && count(100,70,18,10)>=30 : count(100,16,18,12)>=30);
+        CHECK(count(80,23,18,8)>=30 && count(46,72,18,8)>=30);
+    }
+}
+
 // Crushed masonry runs like a powder. Stone that was built keeps standing.
 void crushed_stone_slumps_and_built_stone_stands() {
     for (const auto state:{std::uint8_t{0},material_mechanical::kStoneRubble}) {
@@ -2926,6 +2952,7 @@ void a_falling_chamber_keeps_its_liquid() {
             }
         }
         CHECK(world_population(attached,liquid)==all);
+        if ((escaped==0)!=keep) std::printf("CHAMBER keep=%d liquid=%d escaped=%d sided=%d crowded=%d\n",int(keep),int(liquid),int(escaped),int(attached.metrics().sided_relocations),int(attached.metrics().crowded_relocations));
         CHECK(keep ? escaped==0 : escaped>0);
         if (keep) CHECK(attached.metrics().sided_relocations>200 && attached.metrics().crowded_relocations==0);
     }
@@ -5270,6 +5297,7 @@ int main() {
     member_comes_loose_under_a_standing_actor();
     settled_piece_is_laid_at_any_angle_and_wakes_when_undermined();
     loose_specks_are_only_crumbs_on_nothing();
+    unattached_growth_falls_and_rooted_growth_stays();
     crushed_stone_slumps_and_built_stone_stands();
     a_falling_chamber_keeps_its_liquid();
     workers_draw_the_same_mask();

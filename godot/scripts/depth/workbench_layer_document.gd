@@ -27,6 +27,8 @@ const MAX_REVISION := 2147483647
 const SCENE_KEYS := ["format", "version", "extent", "content_domain", "presentation", "planes"]
 const EXTENSION_KEYS := ["atmosphere", "authoring"]
 const PRESENTATION_KEYS := ["enabled", "mode", "active", "solo", "parallax_strength", "fog_strength"]
+# What soft growth in the air does: absent, it stays. "falls", or a layer it clings to.
+const GROWTH_RULES := ["falls", "scripted", "effects", "background"]
 const PLANE_KEYS := ["id", "revision", "bounds", "visible", "locked", "opacity", "depth", "clock", "rectangles"]
 const CLOCK_KEYS := ["mode", "rate_hz", "paused"]
 const MANIFEST_KEYS := ["format", "version", "starting_setup", "scene", "play_source"]
@@ -114,13 +116,15 @@ static func validate(document: Variant) -> String:
 		var optical_error: String = Optics.validate(document.optics)
 		if not optical_error.is_empty(): return optical_error
 	var presentation: Variant = document.presentation
-	if not Setup._keys(presentation, PRESENTATION_KEYS) \
+	var shown: Array = PRESENTATION_KEYS + ["growth"] if presentation is Dictionary and presentation.has("growth") else PRESENTATION_KEYS
+	if not Setup._keys(presentation, shown) \
 			or not presentation.enabled is bool or not presentation.mode is String \
 			or presentation.mode not in ["flat", "stack"] \
 			or not presentation.active is String or presentation.active not in IDS \
 			or not presentation.solo is String or presentation.solo not in IDS + [""] \
 			or not Setup._number(presentation.parallax_strength, 0.0, 2.0) \
-			or not Setup._number(presentation.fog_strength, 0.0, 1.0):
+			or not Setup._number(presentation.fog_strength, 0.0, 1.0) \
+			or presentation.get("growth","falls") not in GROWTH_RULES:
 		return "Unsupported Strata presentation settings."
 	if not document.planes is Array or document.planes.size() != IDS.size():
 		return "A Strata scene must declare exactly four planes."

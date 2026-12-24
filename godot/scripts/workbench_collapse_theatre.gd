@@ -30,6 +30,7 @@ const LAY_AGAIN := 90      # Turns before a piece that found no room is asked ag
 const CRUSH_APART := 7     # Turns between two floors being crushed: one edit at a time, and the eye can follow.
 const MIX_EVERY := 10
 const SPECKS_EVERY := 6
+const GROWTH_EVERY := 6
 const STRIP := [["rubble",[13,29,213,134],Color("d8d0c0")],["water",[3],Color("4aa3ff")],["acid",[12],Color("b7ff3c")],["fire, lava",[6,8,34],Color("ff7a2e")],["smoke",[4,22],Color("8c93a8")]]
 # Material, cells a turn it may fall, cells it may level. Lava, acid, oil, brine,
 # sludge, quicksilver, molten glass and slush; then stone rubble, rust, cullet and ash.
@@ -61,6 +62,8 @@ var crewed := true         # For measurements: the same tier without its machine
 var idle := false          # The same, with nobody at the controls.
 var _cut_free := {}
 var _specks_alone := false # The engine clears them itself.
+var _stood := PackedByteArray()
+var growth_clings := true # Plants hang on where the building stood; else they fall with their floor.
 var _bears := {}           # module -> the load its own walls were built to pass on
 var _bear := 0.3           # The share of that they still bear once the floor is loose,
 var _crush := 0.06         # and how much of them goes each turn, times how far they are over it.
@@ -396,6 +399,8 @@ func _opening() -> void:
 	_specks_alone = ctl().material.set_speck_pace(SPECKS_EVERY)
 	if swift: for row: Array in SWIFT: ctl().material._world.set_swift_fall(row[0],row[1],row[2])
 	ctl().material.set_rubble_keep(rubble.x,rubble.y,rubble.z)
+	_stood = ctl().material._world.get_cells() # What was here before anything fell.
+	_apply_growth()
 	ctl().overlap_alone = true # The World steps while the frame before it is drawn.
 	if not ctl().turn_finished.is_connected(_turn_finished): ctl().turn_finished.connect(_turn_finished)
 	wb.workspace_layout.set_collapsed(true)
@@ -971,6 +976,14 @@ func _build_bar() -> void:
 		button.focus_mode = Control.FOCUS_NONE
 		button.pressed.connect(item[1])
 		_bar.add_child(button)
+	var green := CheckButton.new()
+	green.name = "Growth"
+	green.text = "Growth clings"
+	green.focus_mode = Control.FOCUS_NONE
+	green.tooltip_text = "On: plants, moss and fungi hang on where the building stood, as if rooted behind it. Off: what has lost its floor falls."
+	green.button_pressed = growth_clings
+	green.toggled.connect(func(on: bool) -> void: growth_clings = on; _apply_growth())
+	_bar.add_child(green)
 	var pace := OptionButton.new()
 	pace.name = "Pace"
 	pace.focus_mode = Control.FOCUS_NONE
@@ -985,6 +998,14 @@ func _build_bar() -> void:
 	_bar.add_child(close)
 
 
+func _apply_growth() -> void:
+	if not ctl().active(): return
+	var world: Object = ctl().material._world
+	if growth_clings: world.set_growth_anchor(Setup.extent_of(wb.applied),_stood)
+	else: world.set_growth_anchor(Vector2i.ZERO,PackedByteArray())
+	world.set_growth_fall(GROWTH_EVERY)
+
+
 func _refresh_bar() -> void:
 	if _bar == null: return
 	# Every new text is laid out again with the whole bar: ten times a second reads as well as sixty.
@@ -997,6 +1018,7 @@ func _refresh_bar() -> void:
 	_status.text = ("Fall %d   " % fall if fall > 0 else "")+"%5.1f s   %d standing   %d loose, %d moving   %d laid" % [ticks()/60.0,model.held() if model != null else 0,loose,awake,laid]
 	_bar.get_node("Play").text = "Play" if wb.host.paused else "Pause"
 	_bar.get_node("Director").visible = not directing
+	_bar.get_node("Growth").visible = tier == "extreme"
 	for list: Array in [["Show",data.get("shows",[]),show_id],["Tier",data.get("tiers",[]),tier]]:
 		for index: int in list[1].size(): if list[1][index].id == list[2]: (_bar.get_node(list[0]) as OptionButton).selected = index
 
