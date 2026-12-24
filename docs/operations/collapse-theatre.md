@@ -48,10 +48,11 @@ crushed and pieces that came to rest.
 
 And in the second list:
 
-- **Crew.** Four machines push back at the wreck. A Scout is caught by it and tries
-  to drive out, a Gyrocrate twists against a jam, a heavy Wisp leans on a slab, and
-  a Surveyor holds its post while wreckage lands on it. They have their ordinary
-  engines and nothing else: the wreck stops, shoves and buries them.
+- **Crew.** Four machines push back at the wreck. A Scout goes down with the plaza and
+  tries to drive out, a Gyrocrate grinds into the jam where the annex lands, a heavy
+  Wisp rams the heap, and a Surveyor holds its post beside the annex while it falls.
+  A driver only holds the controls a player would. The wreck mostly wins: it stops,
+  shoves and buries them.
 - **Stress.** Both acid rooms at once, a flooded metro and a full roof pool.
 - **Extreme.** Acid, lava, oil, gunpowder, sodium, coal and gas in fourteen rooms,
   things growing in the rest, and four hard species rooted beside the annex.
