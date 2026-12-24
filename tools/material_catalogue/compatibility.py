@@ -11,6 +11,8 @@ authenticated against retained Git history; the lock itself never changes.
 from __future__ import annotations
 
 import argparse
+import contextlib
+import contextvars
 import copy
 import hashlib
 import json
@@ -1086,7 +1088,116 @@ def build_lock(sources: dict[str, bytes]) -> dict:
             "experimental_claims": expected_claims()}
 
 
+class _History:
+    """One read-only view of a repository's history, for the length of one check.
+
+    A check asks over 1,600 questions about retained commits. As one Git process each,
+    that took a minute per Materials Lab action on Windows. Here a single `cat-file`
+    serves file contents and one `rev-list` answers ancestry. HEAD is read once, so a
+    check describes a single commit. Any question this view cannot answer exactly
+    returns None, and the caller runs the original Git command.
+    """
+
+    def __init__(self, repository: Path):
+        self.repository = repository
+        self.head = self._read("rev-parse", "--verify", "HEAD^{commit}").decode().strip()
+        self.parents: dict[str, list[str]] = {}
+        for line in self._read("rev-list", "--parents", self.head).decode().splitlines():
+            commit, *parents = line.split()
+            self.parents[commit] = parents
+        self.reachable: dict[str, frozenset[str]] = {}
+        self.blobs: dict[str, bytes | None] = {}
+        self.process = subprocess.Popen(
+            ["git", "-C", str(repository), "cat-file", "--batch"], stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=git_environment())
+
+    def _read(self, *arguments: str) -> bytes:
+        return subprocess.run(["git", "-C", str(self.repository), *arguments], check=True,
+                              capture_output=True, timeout=30, env=git_environment()).stdout
+
+    def close(self) -> None:
+        self.process.stdin.close()
+        try:
+            self.process.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            self.process.kill()
+            self.process.wait()
+        self.process.stdout.close()
+
+    def _commit(self, name: str) -> str | None:
+        name = self.head if name == "HEAD" else name
+        return name if name in self.parents else None
+
+    def is_ancestor(self, older: str, newer: str) -> bool | None:
+        older, newer = self._commit(older), self._commit(newer)
+        if older is None or newer is None:
+            return None
+        if newer not in self.reachable:
+            seen, pending = {newer}, [newer]
+            while pending:
+                for parent in self.parents.get(pending.pop(), ()):
+                    if parent not in seen:
+                        seen.add(parent)
+                        pending.append(parent)
+            self.reachable[newer] = frozenset(seen)
+        return older in self.reachable[newer]
+
+    def show(self, specification: str) -> bytes | None:
+        commit, separator, name = specification.partition(":")
+        commit = self._commit(commit)
+        if commit is None or not separator or not name or "\n" in name:
+            return None
+        key = commit + ":" + name
+        if key not in self.blobs:
+            self.process.stdin.write(key.encode("utf-8") + b"\n")
+            self.process.stdin.flush()
+            header = self.process.stdout.readline().split()
+            self.blobs[key] = None
+            if len(header) == 3 and header[2].isdigit():
+                data = self.process.stdout.read(int(header[2]))
+                complete = len(data) == int(header[2]) and self.process.stdout.read(1) == b"\n"
+                if complete and header[1] == b"blob":
+                    self.blobs[key] = data
+        return self.blobs[key]
+
+    def answer(self, arguments: tuple[str, ...]) -> tuple[int, bytes] | None:
+        if len(arguments) == 2 and arguments[0] == "show":
+            data = self.show(arguments[1])
+            return None if data is None else (0, data)
+        if len(arguments) == 4 and arguments[:2] == ("merge-base", "--is-ancestor"):
+            found = self.is_ancestor(*arguments[2:])
+            return None if found is None else (0 if found else 1, b"")
+        return None
+
+
+_HISTORY: contextvars.ContextVar[_History | None] = contextvars.ContextVar("retained_history", default=None)
+
+
+@contextlib.contextmanager
+def _retained_history(repository: Path):
+    """Share one history view inside a check; without it every question runs Git directly."""
+    try:
+        history = _History(repository)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        yield  # An unusual repository keeps the original commands and their errors.
+        return
+    token = _HISTORY.set(history)
+    try:
+        yield
+    finally:
+        _HISTORY.reset(token)
+        history.close()
+
+
 def _git(repository: Path, *arguments: str) -> subprocess.CompletedProcess:
+    history = _HISTORY.get()
+    if history is not None and history.repository == repository:
+        try:
+            answered = history.answer(arguments)
+        except (OSError, ValueError):
+            answered = None
+        if answered is not None:
+            return subprocess.CompletedProcess(arguments, answered[0], answered[1], b"")
     try:
         return subprocess.run(["git", "-C", str(repository), *arguments],
                               capture_output=True, timeout=30, env=git_environment())
@@ -1897,6 +2008,11 @@ def megaflora_catalogue_successor(root: Path, lock: dict, targets: dict[str, str
 
 def check(root: Path = ROOT, lock_path: Path | None = None,
           baseline_repository: Path = ROOT, transitions=None) -> dict:
+    with _retained_history(baseline_repository):
+        return _check(root, lock_path, baseline_repository, transitions)
+
+
+def _check(root: Path, lock_path: Path | None, baseline_repository: Path, transitions) -> dict:
     path = lock_path or root / LOCK
     actual_lock = read_lock(path)
     baseline = retained_sources(baseline_repository)

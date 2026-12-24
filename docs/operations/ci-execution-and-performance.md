@@ -115,7 +115,7 @@ every shard waited for a pinned library to be rebuilt.
 - **Failures** are annotated as soon as they are decided and listed in the job summary.
 - **Desktop.** Hosted Windows cases share one desktop, so the runner returns the mouse
   pointer to its starting position after each case that runs alone.
-- **Documentation.** The material catalogue tests run in three jobs through
+- **Documentation.** The material catalogue tests run in two jobs through
   [`run_unittests_parallel.py`](../../tools/ci/run_unittests_parallel.py), which fails unless every
   assigned test ran exactly once.
 
@@ -410,8 +410,8 @@ not establish an end-to-end turnaround percentage.
 
 ## Shared capacity and concurrency
 
-The GDExtension Linux and Windows regression matrices each use
-`max-parallel: 20`, following the owner's admission-013 instruction to prioritize
+The GDExtension Linux and Windows regression matrices use `max-parallel` 18
+and 22, divided by measured work and following the owner's admission-013 instruction to prioritize
 elapsed completion of the complete population with 40 standard hosted slots.
 These two matrices can request 40 slots; Native's six families and auxiliary
 jobs compete for the same account capacity. Matrix limits do not create an

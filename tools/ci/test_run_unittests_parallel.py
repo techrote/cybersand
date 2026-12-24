@@ -59,8 +59,8 @@ class RunnerTests(unittest.TestCase):
         groups = subject.discover(directory, "test_*.py")
         seconds = json.loads((directory / "test_class_seconds.json").read_text())["seconds"]
         self.assertLessEqual(set(seconds), set(groups), "Measured class no longer exists")
-        shards = subject.plan(groups, seconds, 3)
-        self.assertEqual(shards, subject.plan(groups, seconds, 3))
+        shards = subject.plan(groups, seconds, 2)
+        self.assertEqual(shards, subject.plan(groups, seconds, 2))
         self.assertEqual(Counter(test for shard in shards for _cost, _name, tests in shard for test in tests),
                          Counter(test for tests in groups.values() for test in tests))
 
