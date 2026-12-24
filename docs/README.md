@@ -238,7 +238,8 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 **Demolition Shift — Experimental:** [play, machines, site and limits](operations/demolition-shift.md) for the shared-Structures demolition jobs in [PR #1069](https://github.com/techrote/cybersand/pull/1069).
 
 **Collapse Theatre — Experimental:** [watch, shows, cost and limits](operations/collapse-theatre.md) for the falling tower, and
-[ObjectShard under collapse](architecture/objectshard-under-collapse.md) for the engine work behind it.
+[ObjectShard under collapse](architecture/objectshard-under-collapse.md) and
+[quick liquids and growth in mid-air](architecture/quick-liquids.md) for the engine work behind it.
 
 **Cumulative mechanical reconciliation — Draft/HOLD:** [ordinary Workbench](architecture/cumulative-workbench-mechanics.md), [material ownership](architecture/workbench-mechanical-material.md), and [owner evaluation](operations/cumulative-mechanical-owner-evaluation.md) in [PR #894](https://github.com/techrote/cybersand/pull/894). No production default or owner acceptance change.
 

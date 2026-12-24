@@ -973,5 +973,8 @@ production-default promotion.
 | What happens to a loose piece that is really jammed? | [Jams](../architecture/objectshard-under-collapse.md#what-happens-to-a-piece-that-really-is-jammed) |
 | Can a loose piece go back to the World at any angle, or become rubble? | [Going back](../architecture/objectshard-under-collapse.md#how-does-a-piece-go-back-to-the-world) |
 | How many loose pieces can there be, and how large? | [Limits](../architecture/objectshard-under-collapse.md#what-are-the-limits) |
+| How do I make oil, acid or lava fall fast and find their level? | [Quick liquids](../architecture/quick-liquids.md#why-did-oil-acid-and-lava-look-slow) |
+| How do plants cling to a Strata layer, or fall when their floor goes? | [Growth in mid-air](../architecture/quick-liquids.md#what-does-growth-do-when-its-room-has-gone) |
+| How much of what breaks is left as rubble? | [Going back](../architecture/objectshard-under-collapse.md#how-does-a-piece-go-back-to-the-world) |
 
 [Collapse Theatre questions](retrieval-questions-collapse-theatre.json) are additive.

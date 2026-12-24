@@ -103,6 +103,51 @@
         "architecture/objectshard-under-collapse.md"
       ],
       "revision_sensitive": true
+    },
+    {
+      "id": "COLLAPSE-08",
+      "query": "How do I let quick liquids such as oil, acid and lava find their level through a connected pipe?",
+      "canonical": [
+        "architecture/quick-liquids.md"
+      ],
+      "facts": [
+        "set_head_flow lets a connected body find its level.",
+        "Off by default in a World; the Workbench turns it on for eight liquids."
+      ],
+      "sources": [
+        "architecture/quick-liquids.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "COLLAPSE-09",
+      "query": "How can growth in mid-air cling to a Strata layer as an anchor instead of falling?",
+      "canonical": [
+        "architecture/quick-liquids.md"
+      ],
+      "facts": [
+        "Growth in mid-air in the Strata panel: Stays, Falls or Clings to a layer.",
+        "Saved with the map as presentation.growth."
+      ],
+      "sources": [
+        "architecture/quick-liquids.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "COLLAPSE-10",
+      "query": "What share of broken material does set_rubble_keep leave as rubble, and what happens to the rest?",
+      "canonical": [
+        "architecture/objectshard-under-collapse.md"
+      ],
+      "facts": [
+        "A share per cause: crushed, shed or cut.",
+        "The rest is destroyed and counted."
+      ],
+      "sources": [
+        "architecture/objectshard-under-collapse.md"
+      ],
+      "revision_sensitive": true
     }
   ]
 }

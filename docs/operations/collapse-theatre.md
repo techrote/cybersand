@@ -1,6 +1,6 @@
 ---
 title: Collapse Theatre
-status: Experimental
+status: Current
 document-kind: guide
 scope: Draft branch claude/collapse-theatre; scripted runs only, owner viewing still outstanding
 canonical-for: [collapse-theatre]
@@ -15,7 +15,8 @@ keep running. You watch; nobody plays. It is an ordinary editable Structures
 World the whole time: pause it and paint, cut or inspect as usual.
 
 Open it from **Commands · Collapse Theatre**, or launch with `--collapse-theatre`
-(`--theatre-show=west|crown|control`, `--theatre-tier=show|stress`, and `--theatre-play` to begin at once).
+(`--theatre-show=west|crown|control`, `--theatre-tier=show|crew|stress|extreme`,
+`--theatre-water=wave|pressure`, `--theatre-bodies=16..64`, and `--theatre-play` to begin at once).
 
 ## How do I watch it?
 
@@ -25,7 +26,10 @@ Open it from **Commands · Collapse Theatre**, or launch with `--collapse-theatr
 | Step | One turn |
 | Backspace or Restart | The same tower from the start |
 | First list | Twist, Pancake or Control |
-| Second list | Show, or the harder Stress |
+| Second list | Show, Crew, Stress or Extreme |
+| Loose pieces | 16 to 64 at once. 48 unless you choose |
+| Another fall | The same tower, a little stronger here and weaker there, so it falls another way. Each number is always the same fall |
+| Growth clings | Extreme only. On: plants keep hanging where the building stood. Off: what has lost its floor falls |
 | Full speed list | Half, quarter, tenth. Every turn is still 1/60 s |
 | Wheel, middle drag | Take the camera. **Director** gives it back |
 | The strip, bottom left | Click any moment to see it again, or to wind forward |
@@ -41,8 +45,16 @@ crushed and pieces that came to rest.
 - **Pancake.** Acid takes a column under the top floors. They land on the block
   below and break it from the top down. The upper storeys fold out over the plaza.
 - **Control.** The same drawing with water where the acid was. Nothing happens.
-- **Stress** (second list). Both acid rooms at once, a flooded metro and a full
-  roof pool. Harder on purpose, and slower.
+
+And in the second list:
+
+- **Crew.** Four machines push back at the wreck. A Scout is caught by it and tries
+  to drive out, a Gyrocrate twists against a jam, a heavy Wisp leans on a slab, and
+  a Surveyor holds its post while wreckage lands on it. They have their ordinary
+  engines and nothing else: the wreck stops, shoves and buries them.
+- **Stress.** Both acid rooms at once, a flooded metro and a full roof pool.
+- **Extreme.** Acid, lava, oil, gunpowder, sodium, coal and gas in fourteen rooms,
+  things growing in the rest, and four hard species rooted beside the annex.
 
 ## What is decided, and by what?
 
@@ -54,13 +66,31 @@ crushed and pieces that came to rest.
 | Physics | Every loose piece, from the moment it is cut free |
 
 Nothing is on a timer, no piece is moved by the show, and nothing is decoration.
-A joint that fails becomes rubble cell for cell. A loose floor with too much on it
-is cut under its top slab, and the rest of it is ground to rubble where it lies.
+A loose floor with too much on it is cut under its top slab, and the rest of it is
+ground to rubble where it lies. Of every hundred cells that break, 40 are left as
+rubble if they were crushed or cut and 30 if they came off as crumbs. The rest is
+destroyed and booked as destroyed (`rubble_lost`); left whole, it buried the wreck.
 The same start gives the same collapse to a thousandth of a cell at any frame rate.
 
 ## What does it cost?
 
-PERF
+Measured on a TITAN RTX and a Ryzen 5 5600X, lit Vulkan, v-sync on, from the first
+break to turn 700. Same seed, same camera, one run each.
+
+| Twist, loose pieces allowed | fps | p95 ms | p99 ms | worst ms | floors that never got a slot |
+|---|---|---|---|---|---|
+| 16, before this work | 59.3 | | 42 | 66 | 4 |
+| 16 | 60.0 | 19 | 23 | 29 | 4 |
+| 24 | 58.5 | 23 | 31 | 39 | 1 |
+| 32 | 53.4 | 31 | 37 | 46 | 0 |
+| **48** | 51.1 | 34 | 40 | 45 | 0 |
+| 64 | 50.7 | 33 | 39 | 43 | 0 |
+
+48 is the default: nothing waits, and it leaves room for another fall. At 64 this
+fall is the same fall. Pancake runs at 52.6 fps, Stress at 52.5 and Extreme at
+about 34. **None of the full falls holds a clean 60.** The break-up, two to five
+seconds in, costs about 26 ms a turn; from about five seconds on Twist holds 60.
+Nothing here was measured on a smaller machine.
 
 ## How do I change the tower?
 
@@ -74,7 +104,8 @@ piece, every turn. `COLLAPSE_PLAYER` names the player folder.
 
 ## What is still open?
 
-- Nobody has watched it but the test runs.
-- Sixteen pieces is the engine's ceiling. When all are taken, a floor that has
-  given way keeps its columns until one is free, so the east side can lag.
-- Rubble is ordinary powder and stands in steep spires.
+- The break-up misses 60 Hz at 48 pieces, and Extreme misses it throughout.
+- When every slot is taken, a floor that has given way stands until one is free.
+  64 is the engine's ceiling.
+- Rubble that lands on a moving piece rides on it as powder, not as weight on it.
+- Water on PressureFlow costs about 4 fps more than Wave Flow here.

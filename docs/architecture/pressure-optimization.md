@@ -486,3 +486,20 @@ their source, scene, compiler, workers and configuration; the selected final
 spike/restore correction deliberately retains the recorded cost trade-offs.
 Fresh Linux/Windows runtime and final-head gates must qualify the actual
 published source before mainline admission; older local DLL results do not.
+
+## Moving pieces and dry rows (24 December 2026)
+
+Two costs that grew with moving pieces, removed without changing a result:
+
+- Composing the mask revoked every proof under every masked cell, twice a segment. The
+  coordinator's ordered composition now compares old and new cover and renews only the
+  cells whose cover changed. In a flooded tower with 41 pieces that part fell from 7.1
+  to 1.2 ms a turn, and the slowest hundredth of turns from 37 to 28 ms.
+- The bulk passes ask each row once whether it holds Water before asking anything of
+  its cells.
+
+`native/tests/test_pressure_mask_compose.cpp` runs both compositions side by side over
+all three variants, with gas and bulk on and off, and compares the physical hash every
+tick. Its printed histories also match the library before the change. A 420-turn tower
+collapse was the same cell for cell. On screen that scene went from 43.5 to 49.9 fps,
+against 54.0 on Wave Flow.

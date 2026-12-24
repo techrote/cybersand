@@ -1,9 +1,9 @@
 ---
 title: ObjectShard under collapse
-status: Experimental
-document-kind: architecture
+status: Current
+document-kind: contract
 scope: Shared Structures in the Workbench; draft branch claude/collapse-theatre
-canonical-for: [objectshard-collapse, displaced-liquid, displacement-block, laying-and-crumbling]
+canonical-for: [objectshard-collapse, displaced-liquid, displacement-block, laying-and-crumbling, loose-piece-capacity, rubble-share]
 last-reviewed: 2026-12-24
 related-documents: [workbench-mechanical-material.md, cumulative-workbench-mechanics.md, ../operations/collapse-theatre.md]
 ---
@@ -29,6 +29,18 @@ cells as it has cells to place. Between two liquids each layer moves up by one,
 so no parcel passes through another. Nothing crosses a wall or another piece.
 The search shares the plan's probe budget.
 
+## Why did lava leak out of a falling chamber?
+
+A chamber falls faster than the lava in it, so its ceiling pushes lava down and its
+floor drops away. The old rule sent a displaced cell to any cell the piece had just
+left, up to 64 away, and that was often outside. With `set_keep_sides` (on for
+ordinary Structures) a displaced cell is carried along by the face that reached it
+and takes the nearest free cell on the same side of the wall, in the piece's own
+frame. A liquid with no room beside it searches to its surface. A grain does the
+same within a bound that grows with how much must be placed, so that a pebble does
+not walk a whole heap. What still finds no room uses the old rule (`crowded_relocations`),
+so keeping sides can never bring the freeze back.
+
 ## What happens to a piece that really is jammed?
 
 It stops; the World does not. When a pose has no legal place for the material in
@@ -45,14 +57,28 @@ pocket still refuses; the native test that expected it still does.
 |---|---|---|
 | Return (unchanged) | At rest, on a quarter turn | Cells go back exactly where they are |
 | Lay | At rest at any angle, on hard ground | Three shears turn the piece onto the grid, one cell for one. Loose material in its way moves into the cells its body gives up. It is marked laid: it stays put although nothing ties it down, until a cell of it or beside it goes |
+| Shed | A part of at most `set_shed_limit` cells comes off | It never becomes a piece: it turns to rubble where it is |
+| Speck | Crumbs hang on nothing | Every `set_speck_pace` ticks they shatter |
 | Crumble | 64 cells or fewer, moving or not | Each cell becomes a grain: masonry to Stone, steel to Rust, glass to Cullet, timber to Ash |
 
-All three are the same acknowledged transaction: the body is frozen, the World
+Returning, laying and crumbling are the same acknowledged transaction: the body is frozen, the World
 is written, the terrain is read back, and only then is the body slot released.
 Laying and crumbling happen only when something asks for them. A show may raise
 the size limit with `object_shard_set_crumble_limit`; cells under a neighbour's
 mask then come down at most 12 cells from where they were, or the whole request
 is refused.
+
+`set_rubble_keep` sets how many cells of every hundred that break are left as rubble,
+by what broke them: crushed, shed or cut. The rest is destroyed and counted. It is
+100 everywhere but in the theatre. Rubble made this way is Stone in state 2, which
+runs like a powder; built Stone keeps standing.
+
+## How many pieces may be loose?
+
+16 to 64, chosen when Structures starts (**Loose pieces**, or `body_slots` in
+`object_shard_attach`). Structures starts with 48. The arrays are sized once for the
+ceiling (`OwnerReadback::kBodySlots`); the bounding-box total, transfer and exposure
+budgets grow with the choice. The M5 laboratories still ask for 16.
 
 ## What makes many pieces affordable?
 
@@ -83,14 +109,17 @@ These are opt-in, because they do change a result or a contract:
   the World step on its worker while the frame before it is drawn. Work between
   turns then belongs in `turn_finished`.
 
+- With a pace set, every piece that is due reshapes on the same turn, and small bites
+  out of the ground wait for it too. A survey for loose parts waits half a pace.
+- Several small parts that turn to rubble in a row share one read of the pieces.
+
 A pose set on a loose piece now reaches the solver at once. Before, it arrived at
 the end of the frame, so the result depended on how many turns shared a frame.
 
 ## What are the limits?
 
-- 16 loose pieces, 16,384 cells of bounding box each.
-- 131,072 cells of bounding box together. It was 65,536, which nine tower floors
-  used up while seven body slots were free.
+- 64 loose pieces, 16,384 cells of bounding box each.
+- 131,072 cells of bounding box together for every 16 pieces allowed.
 - A cover of more than 512 rectangles bridges small pits instead of failing the
   World. Cells, mass and occupancy stay exact; only the solver's outline is coarser.
 - Loose pieces rest on the canvas edge instead of leaving it.
@@ -104,5 +133,10 @@ the end of the frame, so the result depended on how many turns shared a frame.
   square-by-square reference, overdue splits; `…_displacement_block.inc`: jams.
 - `native/tests/test_object_shard_admission.cpp`: the surface shortcut against a
   full search and a plain flood fill.
+- The same file: `a_falling_chamber_keeps_its_liquid`, `workers_draw_the_same_mask`,
+  `loose_specks_are_only_crumbs_on_nothing`, `crushed_stone_slumps_and_built_stone_stands`.
+- `godot/tests/test_workbench_rubble_forces.gd` (`--case=shove|thrust|torque|struck|buried`):
+  a machine moves the wreck and the wreck moves, stops or buries the machine, each
+  against the same run without the other.
 - `godot/tests/test_workbench_wet_falls.gd`: one, eight and twelve slabs into
   liquid, twice each, with a later cut (`--case=eight`, `--case=twelve`).
