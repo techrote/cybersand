@@ -962,3 +962,16 @@ production-default promotion.
 | How is Overhang played, and is its water really pumped? | [Overhang](../operations/visual-overhaul.md#what-is-overhang-and-how-is-it-played) |
 | How do I see a stamp before placing it, or check that a machine fits? | [Artist tools](../operations/visual-overhaul.md#what-can-an-artist-do-now-that-was-hard-before) |
 | Which machines work, and which are limited? | [Roster status](machine-roster-status.md) |
+
+## Collapse Theatre and ObjectShard under load — 2026-12-24
+
+| Question | Canonical route |
+|---|---|
+| How do I watch the tower fall, slow it down or see a moment again? | [Watching](../operations/collapse-theatre.md#how-do-i-watch-it) |
+| Is the collapse scripted? | [What decides what](../operations/collapse-theatre.md#what-is-decided-and-by-what) |
+| Why did a slab in deep water stop the World, and what happens now? | [Displaced liquid](../architecture/objectshard-under-collapse.md#why-did-a-slab-in-deep-water-stop-the-world) |
+| What happens to a loose piece that is really jammed? | [Jams](../architecture/objectshard-under-collapse.md#what-happens-to-a-piece-that-really-is-jammed) |
+| Can a loose piece go back to the World at any angle, or become rubble? | [Going back](../architecture/objectshard-under-collapse.md#how-does-a-piece-go-back-to-the-world) |
+| How many loose pieces can there be, and how large? | [Limits](../architecture/objectshard-under-collapse.md#what-are-the-limits) |
+
+[Collapse Theatre questions](retrieval-questions-collapse-theatre.json) are additive.

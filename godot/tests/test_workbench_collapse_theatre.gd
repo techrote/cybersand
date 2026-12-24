@@ -68,6 +68,11 @@ func exercise() -> bool:
 			differ += 1
 			if west.cells[at] != 12 or control.cells[at] != 3: differ = -1000000
 	check(differ > 100,"the control is the same drawing with water for acid, %d cells" % differ)
+	# The command asks before it replaces anything.
+	var mine: Dictionary = ui.applied.duplicate(true)
+	check(show_.open() and show_._card.visible and ui.applied == mine and not show_.running(),"the command shows a card and changes nothing")
+	show_._put_card_away()
+	check(not show_.visible and ui.applied == mine,"keeping the map keeps it")
 	var hz := Engine.physics_ticks_per_second
 	if not check(show_.start("control","show",true),"open the control / "+str(ui.message)): return false
 	if not await opened(0) or not await turns(420): return false

@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-24",
+  "scope": "Additive Collapse Theatre and ObjectShard load questions. Frozen question sets are unchanged.",
+  "questions": [
+    {
+      "id": "COLLAPSE-01",
+      "query": "How do I see an earlier moment of the tower collapse again?",
+      "canonical": [
+        "operations/collapse-theatre.md"
+      ],
+      "facts": [
+        "Click it on the strip at the bottom left.",
+        "The same start gives the same collapse at any frame rate."
+      ],
+      "sources": [
+        "operations/collapse-theatre.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "COLLAPSE-02",
+      "query": "What brings down the Collapse Theatre tower, and is it on a timer?",
+      "canonical": [
+        "operations/collapse-theatre.md"
+      ],
+      "facts": [
+        "Acid eats a column; nothing is on a timer.",
+        "The load model decides which joint gives next."
+      ],
+      "sources": [
+        "operations/collapse-theatre.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "COLLAPSE-03",
+      "query": "What does the Collapse Theatre control show do?",
+      "canonical": [
+        "operations/collapse-theatre.md"
+      ],
+      "facts": [
+        "Water stands where the acid was and nothing happens."
+      ],
+      "sources": [
+        "operations/collapse-theatre.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "COLLAPSE-04",
+      "query": "Why did a slab sinking in deep liquid hold the World?",
+      "canonical": [
+        "architecture/objectshard-under-collapse.md"
+      ],
+      "facts": [
+        "The planner looked for an empty cell within 64 cells, and the free surface was further away."
+      ],
+      "sources": [
+        "architecture/objectshard-under-collapse.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "COLLAPSE-05",
+      "query": "What happens to a jammed loose piece that has no place for displaced material?",
+      "canonical": [
+        "architecture/objectshard-under-collapse.md"
+      ],
+      "facts": [
+        "That piece goes back to its last committed pose; the World goes on."
+      ],
+      "sources": [
+        "architecture/objectshard-under-collapse.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "COLLAPSE-06",
+      "query": "Can a settled loose piece be laid back into the World at any angle?",
+      "canonical": [
+        "architecture/objectshard-under-collapse.md"
+      ],
+      "facts": [
+        "Yes, cell for cell, on hard ground.",
+        "It stays until a cell of it or beside it goes."
+      ],
+      "sources": [
+        "architecture/objectshard-under-collapse.md"
+      ],
+      "revision_sensitive": true
+    },
+    {
+      "id": "COLLAPSE-07",
+      "query": "What is the aggregate bounding area limit for loose ObjectShard pieces?",
+      "canonical": [
+        "architecture/objectshard-under-collapse.md"
+      ],
+      "facts": [
+        "131,072 cells; it was 65,536."
+      ],
+      "sources": [
+        "architecture/objectshard-under-collapse.md"
+      ],
+      "revision_sensitive": true
+    }
+  ]
+}

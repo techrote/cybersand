@@ -108,6 +108,7 @@ func watch() -> void:
 	note("census before",census())
 	if DisplayServer.get_name() != "headless": measure()
 	if job.has("vsync"): DisplayServer.window_set_vsync_mode(int(job.vsync))
+	ui.theatre.handback = str(job.get("handback","all"))
 	ui.theatre.play()
 	var shots: Array = job.get("shots",[])
 	var taken := 0

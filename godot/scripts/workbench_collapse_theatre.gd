@@ -39,6 +39,7 @@ var tier := "show"
 var events: Array = []
 var pieces := {}           # body id -> what the show knows about it
 var waiting: Array = []    # {"cells","loose","since"}: given way, still standing until a body is free for the piece
+var handback := "all"     # For matched measurements only: "lay" never makes rubble of a piece, "none" never returns one.
 var _cut_free := {}
 var _bears := {}           # module -> the load its own walls were built to pass on
 var _bear := 0.3           # The share of that they still bear once the floor is loose,
@@ -161,8 +162,77 @@ func ticks() -> int:
 	return ctl().completed_intervals if running() and ctl() != null else 0
 
 
+## The command. It says what it is about to replace and waits for an answer.
 func open() -> bool:
-	return start(show_id,tier,false)
+	if data.is_empty(): data = read()
+	if data.is_empty(): return wb.refuse("The Collapse Theatre file is missing or from another version.")
+	_build_card()
+	_card.show()
+	show()
+	return true
+
+
+func _build_card() -> void:
+	if _card != null: return
+	_card = PanelContainer.new()
+	_card.name = "Card"
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("0a1620f2")
+	style.border_color = TINT
+	style.border_width_top = 4
+	style.set_content_margin_all(14)
+	_card.add_theme_stylebox_override("panel",style)
+	_card.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_card.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_card.grow_vertical = Control.GROW_DIRECTION_BOTH
+	add_child(_card)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation",8)
+	_card.add_child(column)
+	var title := Label.new()
+	title.text = "Collapse Theatre"
+	title.add_theme_font_size_override("font_size",22)
+	column.add_child(title)
+	var about := Label.new()
+	about.custom_minimum_size.x = 430
+	about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(about)
+	var picks := HBoxContainer.new()
+	picks.add_theme_constant_override("separation",8)
+	column.add_child(picks)
+	var chosen := {"Show":show_id,"Tier":tier}
+	var tell := func() -> void: about.text = str(choice(data.shows,chosen.Show).hint)+"\n"+str(choice(data.tiers,chosen.Tier).hint)
+	for list: Array in [["Show",data.shows],["Tier",data.tiers]]:
+		var pick := OptionButton.new()
+		pick.name = list[0]
+		pick.focus_mode = Control.FOCUS_NONE
+		for row: Dictionary in list[1]:
+			pick.add_item(row.name)
+			if row.id == chosen[list[0]]: pick.selected = pick.item_count-1
+		pick.item_selected.connect(func(index: int) -> void:
+			chosen[list[0]] = list[1][index].id
+			tell.call())
+		picks.add_child(pick)
+	tell.call()
+	var warning := Label.new()
+	warning.text = "The tower replaces the map that is open now. Save it first if you want it back."
+	warning.add_theme_color_override("font_color",Color("ffd9a8"))
+	column.add_child(warning)
+	var buttons := HBoxContainer.new()
+	buttons.add_theme_constant_override("separation",8)
+	column.add_child(buttons)
+	for item: Array in [["Replace the map and open",func() -> void: if start(chosen.Show,chosen.Tier,false) and is_instance_valid(_card): _card.hide()],["Keep my map",func() -> void: _put_card_away()]]:
+		var button := Button.new()
+		button.name = str(item[0]).get_slice(" ",0)
+		button.text = item[0]
+		button.focus_mode = Control.FOCUS_NONE
+		button.pressed.connect(item[1])
+		buttons.add_child(button)
+
+
+func _put_card_away() -> void:
+	_card.hide()
+	if not running(): hide()
 
 
 func start(show_name: String, chosen_tier: String = "show", play: bool = true) -> bool:
@@ -241,6 +311,7 @@ func _adopt(request: Dictionary) -> void:
 	_seen = -1
 	_tries = 0
 	phase = Phase.OPENING
+	if _card != null: _card.hide()
 	_build_bar()
 	show()
 	set_process(true)
@@ -491,7 +562,7 @@ func _one_edit(tick: int) -> void:
 			else: _note("cut refused",{"reason":result.get("reason","")})
 			return
 	# Scraps that acid, fire and cracks leave are not worth a body each.
-	for id: int in pieces:
+	for id: int in pieces if handback == "all" else {}:
 		var scrap: Dictionary = pieces[id]
 		if scrap.mass > SCRAP or tick-int(scrap.born) < 2 or tick-int(scrap.asked) < 20: continue
 		scrap.asked = tick
@@ -509,7 +580,7 @@ func _one_edit(tick: int) -> void:
 			_note("crushed",{"module":ground.module,"cells":int(ground.mass),"usec":result.get("cut_usec",0)})
 			return
 		if int(ground.grind) == 0: _note("crush refused",{"module":ground.module,"reason":result.get("reason","")})
-	if room > 0 and not _strain.is_empty() and tick-_crushed_at >= CRUSH_APART:
+	if handback == "all" and room > 0 and not _strain.is_empty() and tick-_crushed_at >= CRUSH_APART:
 		_strain.sort_custom(func(p: Dictionary, q: Dictionary) -> bool: return p.pile > q.pile or (p.pile == q.pile and p.module < q.module))
 		var piece: Dictionary = _strain[0]
 		var id: int = pieces.find_key(piece)
@@ -545,7 +616,7 @@ func _one_edit(tick: int) -> void:
 		# Laid against a floor that may still fall, it would become one with it.
 		if int(piece.still) < REST_TURNS or piece.get("on_loose",true) or piece.get("on_held",true) or tick-int(piece.asked) < LAY_AGAIN: continue
 		if rest == 0 or piece.box.end.y > pieces[rest].box.end.y: rest = id # The lowest first: the pile is built from below.
-	if rest > 0:
+	if rest > 0 and handback != "none":
 		pieces[rest].asked = tick
 		var result: Dictionary = ctl().lay(rest)
 		if result.get("accepted",false):
@@ -741,6 +812,9 @@ func _process(_delta: float) -> void:
 # ---- what the viewer sees and presses
 
 func key_input(event: InputEvent) -> bool:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE and _card != null and _card.visible:
+		_put_card_away()
+		return true
 	if running() and event is InputEventMouse:
 		var at: Vector2 = get_global_transform_with_canvas().affine_inverse()*event.position
 		_pointer = at if _strip().has_point(at) else Vector2(-1,-1)

@@ -49,6 +49,12 @@ Scripted key presses, 23 December 2026, headless. Nobody has played these yet.
 | Clear the road | Scout | Plug and step cut, D and A held flat | Gold, 31.8 s |
 | Jammed road | Trials Rat | Stump trimmed, step cut | Gold, 45.1 s |
 
+The clock starts with the first cut that goes through, or the first drive key. A
+refused click does not start it. A charge counts only what its cut really removed:
+if the post is already gone the job says *cleared*, and a charge that is refused
+for a moment tries again. While towing, the job says when the line has caught, when
+the core sits in the low lift, and when it is credited.
+
 Leaving the step up counts as a road not opened. A Scout that crawls along the
 long wall gets pinned under a roof slab. It can cut the slab apart and climb out.
 
@@ -102,8 +108,11 @@ spill or the 28-cell block. Loose Cannon and Trials Rat clear both.
   square mask kept it fixed until the machine drove away.
 - Winch and clamp can hold a loose piece in shared Structures, with an equal and
   opposite pull. Ordinary maps are unchanged.
-- An unmoved piece keeps its raster, its accepted plan and its carrier list while
-  the World revision and composition receipt prove nothing changed.
+- An unmoved piece keeps its raster and its accepted plan while the World revision
+  and composition receipt prove nothing changed.
+- Loose pieces are drawn with the World's own finish and light, also on the faces a
+  cut opens. Deep liquid and jams no longer stop the World; see
+  [ObjectShard under collapse](../architecture/objectshard-under-collapse.md).
 
 ## Cost
 
