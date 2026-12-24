@@ -666,6 +666,11 @@ func _edit_identity() -> Dictionary:
 		"world_incarnation":_owner._material_incarnation}
 
 
+# Off unless a show asks for it. See Coordinator::set_geometry_pace.
+func set_geometry_pace(ticks: int) -> bool:
+	return _world.has_method("object_shard_set_geometry_pace") and _world.object_shard_set_geometry_pace(ticks)
+
+
 func _erase_fixed(cells: Array, operation: String = "erase") -> Dictionary:
 	return _world.object_shard_workbench_action({"operation":operation}.merged(_edit_identity()).merged({"domain":"terrain","terrain_cells":cells,
 		"position":cells[0],"target":{},"observation":{"world_revision":int(_world.revision)}}))

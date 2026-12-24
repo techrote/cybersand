@@ -426,7 +426,7 @@ struct Metrics {
     std::uint64_t exposure_overflows{}, stale_messages{}, mask_cells{}, sweep_samples{},ingress_blocked{};
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
     std::uint64_t relief_searches{}, relief_cells{}, relief_relocations{};
-    std::uint64_t laid_bodies{}, laid_cells{}, laid_displaced{}, crumbled_bodies{}, crumbled_cells{};
+    std::uint64_t laid_bodies{}, laid_cells{}, laid_displaced{}, crumbled_bodies{}, crumbled_cells{}, geometry_deferrals{};
     std::uint64_t relocation_probes{}, relocation_probe_limit_hits{}, protected_contact_reorders{}, contact_arrests{},
         contact_touch_admissions{}, contact_embed_admissions{}, contact_persistent_arrests{},
         contact_cascade_arrests{}, chain_split_roundings{}, support_reactions_delivered{}, support_reactions_reverted{},
@@ -673,6 +673,15 @@ public:
     // native chain arrests the owner at its exact previous accepted pose with a
     // finite inelastic impulse (restitution in [0,1]) instead of refusing the
     // cohort; at most limit (<= kContactArrestLimit) owners per segment.
+    // Corrosion and fire take a cell or two off a piece every tick, and a new
+    // collision cover replaces every shape it has. With a pace set, losses of at
+    // most kGeometryNibble cells wait up to that many ticks and are covered
+    // together. Cells, inventory, occupancy and chemistry are exact throughout;
+    // only the solver's outline and mass lag. Zero, the default, waits for none.
+    static constexpr std::uint32_t kGeometryNibble = 12;
+    static constexpr std::uint32_t kMaximumGeometryPace = 15;
+    void set_geometry_pace(std::uint32_t ticks) noexcept {geometry_pace_=std::min(ticks,kMaximumGeometryPace);}
+    [[nodiscard]] std::uint32_t geometry_pace() const noexcept {return geometry_pace_;}
     [[nodiscard]] Result set_contact_arrest(bool enabled,double restitution,std::uint32_t limit=kContactArrestLimit);
     // Displacement block, armed by the one caller that can restore the solver's
     // pose afterwards (mechanical_segment_commit). An owner whose attempted pose
@@ -1281,6 +1290,10 @@ private:
     // Owners blocked at two calls in a row stay where they are until the next
     // World tick: nothing else can open a place for that material, so the later
     // segments of this tick need no second search. Slot order of bodies_.
+    std::uint32_t geometry_pace_{};
+    struct GeometryWait {std::uint64_t shard_id{},since{};std::uint32_t covered{};bool waiting{};};
+    std::array<GeometryWait,OwnerReadback::kBodySlots> geometry_waits_{};
+    [[nodiscard]] bool geometry_may_wait(const Shard& shard) noexcept;
     struct BlockLatch {std::uint64_t shard_id{},tick{};};
     std::array<BlockLatch,OwnerReadback::kBodySlots> block_latches_{};
     // OBJECTSHARD-SPLIT-ROUNDING-001: momentum-exact split fallback after every

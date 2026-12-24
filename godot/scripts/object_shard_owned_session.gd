@@ -232,6 +232,7 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 				return returned
 			continue
 		var changed: bool = false
+		# Each piece acknowledges its own shape, so one frame serves them all.
 		for shard: Dictionary in _material_frame.shards:
 			if _material_bodies.has(int(shard.id)) and shard.get("geometry_pending",false):
 				var installed: Dictionary = _install_material_geometry(shard)
@@ -241,7 +242,7 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 				if not _ack_material(shard,kind):
 					return _material_hold("native_geometry_acknowledgement")
 				changed = true
-				break
+				if installed.get("retired",false): break
 		if changed:
 			continue
 		var promotion: Dictionary = _material_frame.promotion
@@ -1432,11 +1433,23 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 	var shapes_changed: bool = rectangles != record.rectangles
 	var mass_changed: bool = not _material_mass_matches(node,shard)
 	if shapes_changed:
-		for previous: Node in node.get_children():
-			if previous is CollisionShape2D:
-				previous.free()
-		for fresh: CollisionShape2D in _new_material_shapes(rectangles):
-			node.add_child(fresh)
+		# Edit the rectangles that differ. A nibble usually moves a few of them,
+		# and every shape is still read back from the solver below.
+		var standing: Array = node.get_children().filter(func(child: Node) -> bool: return child is CollisionShape2D)
+		var wanted: int = rectangles.size() / 4
+		var before: PackedInt32Array = record.rectangles
+		if standing.size() * 4 != before.size():
+			for previous: Node in standing: previous.free()
+			standing.clear()
+		for index: int in mini(standing.size(),wanted):
+			var at: int = index * 4
+			if before[at] == rectangles[at] and before[at+1] == rectangles[at+1] and before[at+2] == rectangles[at+2] and before[at+3] == rectangles[at+3]: continue
+			var size := Vector2(rectangles[at+2],rectangles[at+3])
+			if before[at+2] != rectangles[at+2] or before[at+3] != rectangles[at+3]: (standing[index].shape as RectangleShape2D).size = size
+			standing[index].position = Vector2(rectangles[at],rectangles[at+1]) + size * 0.5
+		for index: int in range(standing.size()-1,wanted-1,-1): standing[index].free()
+		if wanted > standing.size():
+			for fresh: CollisionShape2D in _new_material_shapes(rectangles.slice(standing.size() * 4)): node.add_child(fresh)
 	if ((shapes_changed or mass_changed) and not _install_material_mass(node,shard)) or not _material_shapes_match(rid,rectangles):
 		return _material_hold("material_geometry_readback_after_mutation")
 	if shapes_changed or mass_changed:

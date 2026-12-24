@@ -335,6 +335,7 @@ void CyberNativeCellWorld::_bind_methods() {
         &CyberNativeCellWorld::object_shard_set_support_reaction);
     ClassDB::bind_method(D_METHOD("object_shard_support_reaction_status", "full"),
         &CyberNativeCellWorld::object_shard_support_reaction_status, DEFVAL(false));
+    ClassDB::bind_method(D_METHOD("object_shard_set_geometry_pace", "ticks"), &CyberNativeCellWorld::object_shard_set_geometry_pace);
     ClassDB::bind_method(D_METHOD("object_shard_set_contact_arrest", "enabled", "restitution"),
         &CyberNativeCellWorld::object_shard_set_contact_arrest);
     ClassDB::bind_method(D_METHOD("object_shard_m5_presentation_status", "include_motion"), &CyberNativeCellWorld::object_shard_m5_presentation_status, DEFVAL(false));
@@ -1336,6 +1337,12 @@ Dictionary CyberNativeCellWorld::object_shard_support_reaction_status(bool full)
     d["recent_outcomes"]=counts;
     if (full) d["recent"]=rows;
     return d;
+}
+
+bool CyberNativeCellWorld::object_shard_set_geometry_pace(int ticks) {
+    if (!shard_owner() || ticks<0) return false;
+    shard_lab_->coordinator_->set_geometry_pace(static_cast<std::uint32_t>(ticks));
+    return true;
 }
 
 Dictionary CyberNativeCellWorld::object_shard_set_contact_arrest(bool enabled, double restitution) {

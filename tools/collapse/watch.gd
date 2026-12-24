@@ -95,7 +95,10 @@ func finish() -> void:
 	if ui != null and is_instance_valid(ui) and ui.theatre.ctl() != null:
 		fault = ui.theatre.ctl().fault
 		note("report",ui.theatre.report())
-		if not fault.is_empty(): note("why",str(ui.theatre.ctl().last_interval).left(6000))
+		if not fault.is_empty():
+			note("why",str(ui.theatre.ctl().last_interval).left(6000))
+			note("action",str(ui.theatre.ctl().last_action).left(6000))
+			note("native",str(ui.theatre.ctl().material._owner._native_world.object_shard_status() if ui.theatre.ctl().material._owner._native_world.has_method("object_shard_status") else "").left(4000))
 	var file := FileAccess.open(out.path_join("run.json"),FileAccess.WRITE)
 	file.store_string(JSON.stringify({"rows":rows,"notes":notes,"fault":fault}))
 	file.close()

@@ -34,7 +34,8 @@ var tier := "show"
 var trigger := true        # Off is the control: the same tower with no first failure.
 var events: Array = []
 var pieces := {}           # body id -> what the show knows about it
-var waiting: Array = []    # {"cells","loose","joints"}: given way, not cut yet because no body is free for the piece
+var waiting: Array = []    # {"cells","loose","since"}: given way, still standing until a body is free for the piece
+var _cut_free := {}
 var laid := 0
 var crumbled := 0
 var peak := {"loose":0,"awake":0}
@@ -172,6 +173,7 @@ func _adopt(request: Dictionary) -> void:
 	events.clear()
 	pieces.clear()
 	waiting.clear()
+	_cut_free.clear()
 	history.clear()
 	laid = 0
 	crumbled = 0
@@ -203,6 +205,7 @@ func _opening() -> void:
 			return
 		ctl().enable_from_drive()
 		return
+	ctl().material.set_geometry_pace(8)
 	wb.workspace_layout.set_collapsed(true)
 	wb.set_camera(0)
 	phase = Phase.READY
@@ -336,19 +339,26 @@ func _read_joints(tick: int) -> void:
 
 func _one_edit(tick: int) -> void:
 	var room: int = SLOTS-_shards().size()
-	if not waiting.is_empty() and room > 0:
-		# One batch, one geometry rebuild, however much went at once.
+	if not waiting.is_empty():
+		# One batch, one geometry rebuild, however much goes at once. A floor
+		# that has given way keeps its columns until a body is free for it: the
+		# highest go first, and nothing is ever left hanging in the air.
 		var list: Array = []
 		var freed: Array = []
+		var kept: Array = []
 		for row: Dictionary in waiting:
-			list.append_array(spread(row.cells))
-			freed.append_array(row.loose)
-		var result: Dictionary = ctl().sever(list,true)
-		if result.get("accepted",false) or result.get("reason","") == "nothing_to_cut":
-			waiting.clear()
-			_note("cut",{"cells":result.get("removed_cells",0),"freed":freed,"usec":result.get("cut_usec",0)})
-		else: _note("cut refused",{"reason":result.get("reason","")})
-		return
+			if freed.size()+row.loose.size() > room-_unborn(tick): kept.append(row)
+			else:
+				list.append_array(spread(row.cells))
+				freed.append_array(row.loose)
+		if not list.is_empty():
+			var result: Dictionary = ctl().sever(list,true)
+			if result.get("accepted",false) or result.get("reason","") == "nothing_to_cut":
+				waiting = kept
+				for id: String in freed: _cut_free[id] = tick
+				_note("cut",{"cells":result.get("removed_cells",0),"gone":freed,"usec":result.get("cut_usec",0)})
+			else: _note("cut refused",{"reason":result.get("reason","")})
+			return
 	# Scraps that acid, fire and cracks leave are not worth a body each.
 	for id: int in pieces:
 		var scrap: Dictionary = pieces[id]
@@ -356,7 +366,7 @@ func _one_edit(tick: int) -> void:
 		scrap.asked = tick
 		if ctl().lay(id,true).get("accepted",false): crumbled += 1
 		return
-	if room > 1:
+	if room > 2 and waiting.is_empty() and _unborn(tick) == 0:
 		var worst := 0
 		for id: int in pieces:
 			var piece: Dictionary = pieces[id]
@@ -391,28 +401,42 @@ func _one_edit(tick: int) -> void:
 # has to be cut is worked out here; the cut itself waits for its turn.
 func _let_go(gone: Array) -> void:
 	if gone.is_empty(): return
-	var cells_: Array = []
+	var burst: Array = [] # Joints that failed under something that still stands on others.
+	var own := {}         # What must be cut for each floor that nothing carries any more.
 	var loose: Array = []
-	for row: Dictionary in gone: cells_.append_array(_break(row,gone))
+	var broken_: Array = gone.map(func(row: Dictionary) -> Array: return [_joint_row(row.joint),_break(row,gone)])
 	for row: Dictionary in gone:
 		var after: Dictionary = model.release(row)
 		loose.append_array(after.loose)
 		_note("joint",{"joint":row.joint,"why":row.why,"stress":snappedf(row.stress,0.01),"freed":after.loose})
+		for id: String in after.loose: own[id] = []
 		# Columns that stood on a floor that has gone burst as well. One a floor
 		# only loses its foot: it hangs there and decides which way that floor tips.
 		var hangs := {}
 		for foot: String in after.feet:
 			var above: String = model.joints[foot].a
 			var r: Array = _joint_row(foot).cells[0]
-			if not hangs.has(above) and (order_of(above)+order_of(foot))%3 == 0:
-				hangs[above] = true
-				cells_.append([r[0],int(r[1])+int(r[3])-3,r[2],3])
-			else: cells_.append(r)
-		for id: String in after.loose:
-			for tie: Dictionary in data.joints: if tie.get("kind","") == "tie" and id in [tie.a,tie.b]: cells_.append_array(tie.cells)
-	if not loose.is_empty(): _note("loose",{"freed":loose})
-	waiting.append({"cells":cells_,"loose":loose,"joints":gone.map(func(row: Dictionary) -> String: return row.joint)})
-	if not loose.is_empty(): _say(", ".join(loose.map(func(id: String) -> String: return str(_module_row(id).name)))+(" breaks" if loose.size() == 1 else " break")+" away",1600)
+			var hang: bool = not hangs.has(above) and (order_of(above)+order_of(foot))%3 == 0
+			if hang: hangs[above] = true
+			var cut: Array = [r[0],int(r[1])+int(r[3])-3,r[2],3] if hang else r
+			# If the floor above goes too it goes first, and takes them with it.
+			own[above if own.has(above) else model.joints[foot].b].append(cut)
+	for pair: Array in broken_:
+		if own.has(pair[0].a): own[pair[0].a].append_array(pair[1])
+		else: burst.append_array(pair[1])
+	for id: String in loose:
+		for tie: Dictionary in data.joints: if tie.get("kind","") == "tie" and id in [tie.a,tie.b]: own[id].append_array(tie.cells)
+	if not burst.is_empty(): waiting.append({"cells":burst,"loose":[],"since":ticks()})
+	loose.sort_custom(func(p: String, q: String) -> bool: return model.modules[p].box.position.y < model.modules[q].box.position.y)
+	for id: String in loose: waiting.append({"cells":own[id],"loose":[id],"since":ticks()})
+	if not loose.is_empty(): _say(", ".join(loose.slice(0,3).map(func(id: String) -> String: return str(_module_row(id).name)))+(" and %d more" % (loose.size()-3) if loose.size() > 3 else "")+(" gives" if loose.size() == 1 else " give")+" way",1600)
+
+
+# Floors cut free whose piece has not been admitted as a body yet.
+func _unborn(tick: int) -> int:
+	for piece: Dictionary in pieces.values(): _cut_free.erase(piece.module)
+	for id: String in _cut_free.keys(): if tick-int(_cut_free[id]) > 30: _cut_free.erase(id)
+	return _cut_free.size()
 
 
 static func order_of(id: String) -> int: return absi(hash(id))%7

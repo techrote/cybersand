@@ -429,7 +429,7 @@ Metrics Coordinator::lifetime_metrics() const noexcept {
     CS_ADD_METRIC(relocated_cells);CS_ADD_METRIC(relocated_water_cells);CS_ADD_METRIC(relocated_sand_cells);
     CS_ADD_METRIC(relocated_vacated_cells);
     CS_ADD_METRIC(displacement_blocks);CS_ADD_METRIC(displacement_block_followers);CS_ADD_METRIC(displacement_block_persistent);CS_ADD_METRIC(displacement_block_fallbacks);CS_ADD_METRIC(displacement_block_latched);
-    CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);CS_ADD_METRIC(relief_searches);CS_ADD_METRIC(relief_cells);CS_ADD_METRIC(relief_relocations);CS_ADD_METRIC(laid_bodies);CS_ADD_METRIC(laid_cells);CS_ADD_METRIC(laid_displaced);CS_ADD_METRIC(crumbled_bodies);CS_ADD_METRIC(crumbled_cells);CS_ADD_METRIC(raster_replays);CS_ADD_METRIC(plan_reuses);
+    CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);CS_ADD_METRIC(relief_searches);CS_ADD_METRIC(relief_cells);CS_ADD_METRIC(relief_relocations);CS_ADD_METRIC(laid_bodies);CS_ADD_METRIC(laid_cells);CS_ADD_METRIC(laid_displaced);CS_ADD_METRIC(crumbled_bodies);CS_ADD_METRIC(crumbled_cells);CS_ADD_METRIC(geometry_deferrals);CS_ADD_METRIC(raster_replays);CS_ADD_METRIC(plan_reuses);
     CS_ADD_METRIC(discovery_ns);CS_ADD_METRIC(terrain_ns);CS_ADD_METRIC(exchange_ns);CS_ADD_METRIC(relocation_ns);
 #undef CS_ADD_METRIC
 #define CS_MAX_METRIC(field) total.field=std::max(total.field,historical_metrics_.field)
@@ -1682,6 +1682,8 @@ Outcome Coordinator::capture_fragment(Handle parent_handle) {
 // Crumbling is the same exchange for a scrap in any motion: its cells become
 // loose powder where they are and need no ground.
 Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request,bool lay,bool crumble) {
+    // Scratch marks shared with the relief search never outlive this call.
+    struct Marks {Coordinator& owner;Marks(Coordinator& o) noexcept:owner(o) {o.clear_relief();}~Marks() {owner.clear_relief();}} marks(*this);
     if (!attached_) return Outcome::Unsupported;
     auto* shard=registry_.find(request.shard);auto* physical=body(request.shard);
     if (!shard || !physical || !physical->has_body || shard->phase()!=Phase::Active)
@@ -1739,10 +1741,26 @@ Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request,bool l
     };
     if (lay) {
         if (!shard->owns_inventory() || shard->counts().total()!=shard->counts().structural) return Outcome::Unsupported;
+        if (shard->geometry_dirty() && !crumble) return Outcome::Busy; // Still losing cells: not at rest.
+        // The composed mask names one owner a cell, but two rasters may share
+        // it. Once this body's mask is withdrawn the other one's still stands
+        // there, so none of its cells can be promised to anything.
+        for (std::size_t slot=0;slot<bodies_.size();++slot) {
+            const auto& other=bodies_[slot];
+            if (!other.has_body || other.shard==request.shard) continue;
+            if (slot>=body_rasters_.size() || !body_rasters_[slot].valid || body_rasters_[slot].shard!=other.shard) return Outcome::Busy;
+            for (const auto index:body_rasters_[slot].cells) {
+                if (relief_step_[index]) continue;
+                if (relief_seen_.size()==relief_seen_.capacity()) return Outcome::Capacity;
+                relief_step_[index]=6;relief_seen_.push_back(index);
+            }
+        }
         const auto fits=[&] {
             for (std::uint32_t at=0;at<shard->area();++at) if (shard->occupied(at)) {
                 const auto [x,y]=place(at%width,at/width);
                 if (!resident(x,y) || immutable_occupied(x,y) || !standing(x,y)) return false;
+                if (relief_step_[static_cast<std::size_t>(y-config_.world_bounds.y)*config_.world_bounds.width+
+                    static_cast<std::size_t>(x-config_.world_bounds.x)]) return false;
                 const auto obstacle=world_->transient_obstacle_at(x,y);
                 if (obstacle && obstacle!=own_id) return false;
             }
@@ -1808,7 +1826,7 @@ Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request,bool l
                 if (next==pending_->displaced.size()) break;
                 const auto x=config_.world_bounds.x+static_cast<std::int64_t>(index%config_.world_bounds.width);
                 const auto y=config_.world_bounds.y+static_cast<std::int64_t>(index/config_.world_bounds.width);
-                if (reserved_destinations_[index] || immutable_occupied(x,y) || world_->transient_obstacle_at(x,y)!=own_id ||
+                if (reserved_destinations_[index] || relief_step_[index] || immutable_occupied(x,y) || world_->transient_obstacle_at(x,y)!=own_id ||
                     world_->stored_material(x,y)!=Material::Empty) continue;
                 auto& move=pending_->displaced[next++];move.to_x=x;move.to_y=y;
             }
@@ -5855,6 +5873,7 @@ Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
         rebuild_terrain();
         for (const auto& shard : registry_.shards())
             if (shard.owns_inventory() && shard.geometry_dirty()) {
+                if (geometry_may_wait(shard)) {++metrics_.geometry_deferrals;continue;}
                 const auto previous_mass=shard.geometry().mass;
                 const auto result = registry_.rebuild_geometry(shard.handle(), last_owner_tick_);
                 if (result != Outcome::Accepted) return quarantine(shard.handle(),
@@ -5870,6 +5889,24 @@ Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
         return quarantine({}, "owner post-tick shard service failed");
     }
     return finish({});
+}
+
+// Whether this piece's losses are still small and recent enough to be covered
+// together with the next ones.
+bool Coordinator::geometry_may_wait(const Shard& shard) noexcept {
+    if (!geometry_pace_ || !attached_) return false;
+    const auto* physical=body(shard.handle());
+    if (!physical || !physical->has_body || physical->geometry_pending || shard.phase()!=Phase::Active) return false;
+    auto& wait=geometry_waits_[static_cast<std::size_t>(physical-bodies_.data())];
+    const auto left=shard.counts().structural;
+    if (wait.shard_id!=shard.handle().id) wait={shard.handle().id,0,0,false};
+    if (!wait.waiting) {
+        // The cover in force knows how many cells it was built for.
+        wait.waiting=true;wait.since=last_owner_tick_;wait.covered=static_cast<std::uint32_t>(std::llround(shard.geometry().mass.mass));
+    }
+    if (left>=64U && wait.covered>=left && wait.covered-left<=kGeometryNibble && last_owner_tick_-wait.since<geometry_pace_) return true;
+    wait.waiting=false;
+    return false;
 }
 
 std::uint16_t Coordinator::body_occupancy_id(Handle handle) const noexcept {
