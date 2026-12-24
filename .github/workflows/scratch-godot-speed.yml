@@ -1,0 +1,33 @@
+name: scratch godot speed probe
+on:
+  push:
+    branches: [scratch/godot-speed]
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+        what: [voyage, "test_palette_material_domain_render,test_palette_material_domain_masks_batch5_render", "test_workbench_canvas,test_pixelboats_large_world_display,test_workbench_display_control", "test_megaflora_performance_app"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Prepare
+        run: |
+          nproc; git lfs pull --include "godot/addons/**/bin/*" || true; ls -la godot/addons/cybersand_native/bin
+          if [ "$RUNNER_OS" = Linux ]; then
+            curl -fsSL -o g.zip https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip; unzip -q g.zip -d "$RUNNER_TEMP/g"; chmod +x "$RUNNER_TEMP"/g/Godot*
+            bash tools/ci/prepare_linux_display.sh; echo "G=$(ls "$RUNNER_TEMP"/g/Godot*)" >> "$GITHUB_ENV"
+          else
+            curl -fsSL -o g.zip https://github.com/godotengine/godot-builds/releases/download/4.7-stable/Godot_v4.7-stable_win64.exe.zip; unzip -q g.zip -d "$RUNNER_TEMP/g"; echo "G=$(cygpath -m "$RUNNER_TEMP")/g/Godot_v4.7-stable_win64_console.exe" >> "$GITHUB_ENV"
+          fi
+      - name: Probe
+        env: {LIBGL_ALWAYS_SOFTWARE: "1", LP_NUM_THREADS: "2", GALLIVM_PERF: nopt, PYTHONUTF8: "1"}
+        run: |
+          W=""; P=python; if [ "$RUNNER_OS" = Linux ]; then W='xvfb-run -a'; P=python3; fi
+          "$G" --headless --path godot --editor --quit > import.log 2>&1 || true
+          $W $P tools/scratch/exp.py "$G" "${{ matrix.what }}"
