@@ -14,8 +14,8 @@ expected_ld_fragment="2.42"
 expected_library_sha="b99b8868348f0018b9cdbbb186c10dabad13610e537945290e91b69040c7e5e0"
 expected_output_sha="bf58b2bf4e6ffb639ce847e6f2eb920f89c69f98fe212eed27ba2aede2ddf677"
 compile_jobs="${CYBERSAND_NATIVE_BUILD_JOBS:-1}"
-if [[ "$compile_jobs" != "1" && "$compile_jobs" != "2" && "$compile_jobs" != "4" ]]; then
-    echo "CYBERSAND_NATIVE_BUILD_JOBS must be 1, 2 or 4" >&2
+if [[ "$compile_jobs" != "1" && "$compile_jobs" != "2" ]]; then
+    echo "CYBERSAND_NATIVE_BUILD_JOBS must be 1 or 2" >&2
     exit 2
 fi
 

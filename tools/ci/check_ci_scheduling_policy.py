@@ -49,8 +49,9 @@ RUN_ISOLATED_CAMPAIGNS = {
 # populations to use the owner's stated 40 hosted slots. Keep this bound local
 # to their two matrices; every other workflow retains its original 1..8 limit.
 MATRIX_PARALLEL_LIMITS = {
-    ("gdextension.yml", "linux-regression"): 20,
-    ("gdextension.yml", "windows-regression"): 20,
+    # The same 40 slots, divided by measured work: Windows needs nearly twice as much.
+    ("gdextension.yml", "linux-regression"): 14,
+    ("gdextension.yml", "windows-regression"): 26,
 }
 
 

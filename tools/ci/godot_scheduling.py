@@ -32,15 +32,18 @@ TARGET_CASE_SECONDS = 300
 MAX_CASES_PER_SHARD = 512
 # The workflow's max-parallel for each platform. A shard beyond it waits for a
 # whole earlier shard, so more shards than this finish later, not sooner.
-PARALLEL_JOBS = 20
+# Windows has nearly twice the work, so it gets more of the 40 hosted slots.
+PARALLEL_JOBS = {"linux": 14, "windows": 26}
 UNKNOWN_SECONDS = 15.0
 # artifact_log_chunks refuses more than 1024 MiB of evidence from one job. Plan
 # below that, because a case may write more than it did when it was measured.
 EVIDENCE_MB_PER_SHARD = 750.0
-# A hosted runner has four logical CPUs and most cases keep about one busy.
-# Overlapping cases slow each other down, so four lanes do not finish four times sooner.
-LANES = 4
-LANE_SPEEDUP = 2.5
+# A hosted runner has four logical CPUs on two physical cores, and most cases keep about
+# one busy. Three lanes finish as much as four with far less slowdown of each case.
+# Committed seconds of overlapping cases are measured while overlapped, so lanes are
+# nearly full until the last cases; LANE_USE is that observed fill.
+LANES = 3
+LANE_USE = 0.85
 UNKNOWN_EVIDENCE_MB = 1.0
 ESTIMATE_MARGIN = 1.5
 
@@ -164,18 +167,19 @@ class Load:
     def adding(self, cases) -> "Load":
         load = self
         for case in cases:
-            load = (Load(load.serial, load.overlapping + case.weight, max(load.longest, case.weight)) if case.lanes
+            load = (Load(load.serial, load.overlapping + case.weight * min(case.lanes, LANES),
+                              max(load.longest, case.weight)) if case.lanes
                     else Load(load.serial + case.weight, load.overlapping, load.longest))
         return load
 
     @property
     def seconds(self) -> float:
-        return self.serial + max(self.longest, self.overlapping / LANE_SPEEDUP)
+        return self.serial + max(self.longest, self.overlapping / (LANES * LANE_USE))
 
     @property
     def work(self) -> float:
         """Divisible share of a complete suite, before any one case limits a shard."""
-        return self.serial + self.overlapping / LANE_SPEEDUP
+        return self.serial + self.overlapping / (LANES * LANE_USE)
 
 
 def load_profile(path: Path = PROFILE) -> dict:
@@ -254,7 +258,7 @@ def estimate(name: str, fallback: float, profile: dict, *, root: Path = ROOT) ->
 
 def profile_identity(path: Path = PROFILE) -> dict:
     return {"path": path.name, "sha256": execution_telemetry.digest(path),
-            "lanes": LANES, "lane_speedup": LANE_SPEEDUP,
+            "lanes": LANES, "lane_use": LANE_USE,
             "evidence_mb_per_shard": EVIDENCE_MB_PER_SHARD,
             "case_seconds_sha256": execution_telemetry.digest(CASE_SECONDS),
             "algorithm": ALGORITHM, "target_case_seconds": TARGET_CASE_SECONDS,

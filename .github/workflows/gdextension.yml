@@ -239,7 +239,7 @@ jobs:
           SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
           SCONS_JOBS: ${{ steps.build_capacity.outputs.scons_jobs }}
           # Same-worker ABBA proof preserves full runtime bytes and build inputs.
-          CYBERSAND_NATIVE_BUILD_JOBS: "4"
+          CYBERSAND_NATIVE_BUILD_JOBS: "2"
           CYBERSAND_NATIVE_BUILD_EVIDENCE: build/build-timing/extension-linux/compilation
           CYBERSAND_REAL_CXX: /usr/bin/g++-13
           LINUX_CXX: /usr/bin/g++-13
@@ -389,7 +389,7 @@ jobs:
           SCONS_PYTHON: ${{ runner.temp }}/scons/bin/python
           SCONS_JOBS: ${{ steps.build_capacity.outputs.scons_jobs }}
           # Bounded extension compilation only; matrix and SCons caps are separate.
-          CYBERSAND_NATIVE_BUILD_JOBS: "4"
+          CYBERSAND_NATIVE_BUILD_JOBS: "2"
           CYBERSAND_NATIVE_BUILD_EVIDENCE: build/build-timing/extension-windows/compilation
           LLVM_MINGW_ROOT: ${{ runner.temp }}/llvm-mingw
           WINDOWS_CXX: ${{ runner.temp }}/llvm-mingw/bin/x86_64-w64-mingw32-g++
@@ -469,7 +469,7 @@ jobs:
     timeout-minutes: ${{ fromJSON(needs.execution-plan.outputs.windows_job_minutes) }}
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 26
       matrix: ${{ fromJSON(needs.execution-plan.outputs.windows_matrix) }}
     defaults:
       run:
@@ -486,7 +486,7 @@ jobs:
       # long paths here before checkout, inside its unchanged 20-minute allowance.
       # All setup/retention steps still fit the original 70-minute reserve.
       - name: Download official Windows Godot archive
-        timeout-minutes: 20
+        timeout-minutes: 18
         run: |
           set -euo pipefail
           git config --global core.longpaths true
@@ -582,13 +582,24 @@ jobs:
           python tools/ci/godot_shard_resume.py --platform windows --shard ${{ matrix.shard }} \
             --job-prefix "${{ inputs.custody_job_prefix }}" --destination build/previous-shard
 
+      - name: Restore shaders this shard compiled in an earlier run
+        # Godot reuses a program only for its exact source, options and driver, and
+        # compiles anything else. Hosted Windows otherwise spends minutes per case on it.
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        timeout-minutes: 2
+        with:
+          path: ${{ runner.temp }}/godot-shaders
+          key: godot-shaders-v1-windows-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: |
+            godot-shaders-v1-windows-${{ matrix.shard }}-
+
       - name: Verify retained runtime and execute every applicable Windows case
         timeout-minutes: ${{ fromJSON(needs.execution-plan.outputs.windows_execution_minutes) }}
         env:
           CYBERSAND_GODOT_SHADER_CACHE: ${{ runner.temp }}/godot-shaders
         run: |
           set -euo pipefail
-          python tools/ci/run_windows_godot_regressions.py --verify-checkout-history --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source-sha "$GITHUB_SHA" --output "build/godot-regressions/windows-${{ matrix.shard }}" --shard-count ${{ needs.execution-plan.outputs.windows_shard_count }} --shard-index ${{ matrix.shard }} --lanes 4 --resume-from build/previous-shard
+          python tools/ci/run_windows_godot_regressions.py --verify-checkout-history --native-candidate build/windows-candidate --godot-archive "$RUNNER_TEMP/godot-windows.zip" --expected-source-sha "$GITHUB_SHA" --output "build/godot-regressions/windows-${{ matrix.shard }}" --shard-count ${{ needs.execution-plan.outputs.windows_shard_count }} --shard-index ${{ matrix.shard }} --lanes 3 --resume-from build/previous-shard
 
       - name: Prove internal watchdog observes a synchronously blocked Windows main thread
         if: matrix.shard == 0
@@ -788,7 +799,7 @@ jobs:
     timeout-minutes: ${{ fromJSON(needs.execution-plan.outputs.linux_job_minutes) }}
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 14
       matrix: ${{ fromJSON(needs.execution-plan.outputs.linux_matrix) }}
     steps:
       - name: Check out exact source
@@ -855,6 +866,17 @@ jobs:
           python3 tools/ci/godot_shard_resume.py --platform linux --shard ${{ matrix.shard }} \
             --job-prefix "${{ inputs.custody_job_prefix }}" --destination build/previous-shard
 
+      - name: Restore shaders this shard compiled in an earlier run
+        # Godot reuses a program only for its exact source, options and driver, and
+        # compiles anything else. Hosted Windows otherwise spends minutes per case on it.
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        timeout-minutes: 2
+        with:
+          path: ${{ runner.temp }}/godot-shaders
+          key: godot-shaders-v1-linux-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: |
+            godot-shaders-v1-linux-${{ matrix.shard }}-
+
       - name: Run isolated regression shard with actual rendered-pixel tests
         timeout-minutes: ${{ fromJSON(needs.execution-plan.outputs.linux_execution_minutes) }}
         env:
@@ -864,7 +886,7 @@ jobs:
           CYBERSAND_GODOT_SHADER_CACHE: ${{ runner.temp }}/godot-shaders
           CYBERSAND_PRESENTATION_EVIDENCE: ${{ github.workspace }}/build/godot-regressions/shard-${{ matrix.shard }}/presentation
         run: |
-          timeout "${{ needs.execution-plan.outputs.linux_execution_seconds }}" xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" python3 tools/ci/run_godot_regressions.py --verify-checkout-history --godot "$GODOT_BIN" --runtime-artifact build/linux-runtime --output "build/godot-regressions/shard-${{ matrix.shard }}" --shard-count ${{ needs.execution-plan.outputs.linux_shard_count }} --shard-index "${{ matrix.shard }}" --lanes 4 --resume-from build/previous-shard --keep-going
+          timeout "${{ needs.execution-plan.outputs.linux_execution_seconds }}" xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24 -nolisten tcp" python3 tools/ci/run_godot_regressions.py --verify-checkout-history --godot "$GODOT_BIN" --runtime-artifact build/linux-runtime --output "build/godot-regressions/shard-${{ matrix.shard }}" --shard-count ${{ needs.execution-plan.outputs.linux_shard_count }} --shard-index "${{ matrix.shard }}" --lanes 3 --resume-from build/previous-shard --keep-going
           python3 tools/ci/readback_4ly003_development.py --regression-output "build/godot-regressions/shard-${{ matrix.shard }}" --expect-source-sha "$(git rev-parse HEAD)"
           git diff --exit-code -- .             ':!godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so'             ':!godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so'
 

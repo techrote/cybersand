@@ -45,7 +45,9 @@ def plan(cases: list[runner.Case], *, platform: str) -> dict:
     # setup/import jobs without splitting it. Preserve its full estimate, but
     # use the unavoidable unit cost as the lower bound on the target makespan.
     # Case capacity and the independent full-watchdog admission still apply.
-    target = max(scheduling.TARGET_CASE_SECONDS, largest_unit)
+    # Aim the other shards below that unit, so ordinary variation between hosted
+    # machines does not make them the last to finish. Only one wave is ever planned.
+    target = max(scheduling.TARGET_CASE_SECONDS, 0.7 * largest_unit)
     # A long indivisible fixture already fixes the earliest possible completion.
     # Reserve its bin when coalescing cheap cases so the larger case cap cannot
     # force an avoidable tail behind that fixture. The original child deadlines
@@ -60,7 +62,7 @@ def plan(cases: list[runner.Case], *, platform: str) -> dict:
         math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD), critical_capacity))
     # Prefer one wave of jobs. The loop below still adds shards when case capacity
     # or the hosted execution boundary needs them.
-    minimum = min(minimum, max(scheduling.PARALLEL_JOBS, math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD)))
+    minimum = min(minimum, max(scheduling.PARALLEL_JOBS[platform], math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD)))
     # Leave room to place the few cases whose evidence nearly fills a shard by itself.
     minimum = min(maximum, max(minimum, math.ceil(
         sum(case.evidence_mb for case in cases) / (0.8 * scheduling.EVIDENCE_MB_PER_SHARD))))

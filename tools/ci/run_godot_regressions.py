@@ -319,6 +319,28 @@ WINDOWS_ONLY = frozenset(("test_structures_worker", "test_workbench_expedition_s
                           "test_workbench_paced_meridian", "test_workbench_playbook", "test_workbench_toggle_hold"))
 
 
+# Independent items of one long fixture, dealt by position (support/case_part.gd). Each part
+# is its own case, so the parts run at the same time instead of holding up the whole suite.
+SPLIT_CASES = {"test_megaflora002_app": 4, "test_pixelboats_maritime_science": 3, "test_pixelboats_large_world": 3}
+
+
+def split_cases(cases: list[Case]) -> list[Case]:
+    result = []
+    for case in cases:
+        parts = SPLIT_CASES.get(case.name, 1)
+        separator = () if "--" in case.flags else ("--",)
+        result += [case] if parts == 1 else [
+            replace(case, name=f"{case.name}_part{part}", flags=(*case.flags, *separator, f"--case-part={part}/{parts}"))
+            for part in range(1, parts + 1)]
+    return result
+
+
+def whole_name(name: str) -> str:
+    """The fixture a split case belongs to."""
+    base = re.sub(r"_part[0-9]+$", "", name)
+    return base if base in SPLIT_CASES else name
+
+
 def _case_requires_display(name: str) -> bool:
     return (name == "test_cumulative_vehicle_navigation" or name in WORKBENCH_DISPLAY or name.endswith("_render") or name in architecture_context.GRAPHICAL_CASES
             or name in mainline_feature_context.SCRIPTS.values()
@@ -372,6 +394,7 @@ def discover_cases(root: Path = ROOT, *, platform: str = sys.platform) -> list[C
     ]
     cases = [replace(case, flags=(*case.flags, "--", *WORKBENCH_LAUNCH[case.name]))
              if case.name in WORKBENCH_LAUNCH else case for case in cases]
+    cases = split_cases(cases)
     cases = mainline_feature_context.expand_cases(cases)
     cases = water_dynamics_context.expand_cases(cases)
     cases = creative_gallery_context.expand_cases(cases)
@@ -1261,7 +1284,7 @@ def _run_case(godot: str, case: Case, output_dir: Path, role: str, *,
     m5_original_before = None
     if m5_original_context.registered(case.name):
         m5_original_before = m5_original_context.begin(case.name, process_env, output_dir, ROOT)
-    if case.name in {"test_megaflora_app", "test_megaflora002_app",
+    if whole_name(case.name) in {"test_megaflora_app", "test_megaflora002_app",
                      "test_megaflora_performance_app", "test_material_convergence_legacy_app"}:
         # Their source/native pins have already been admitted by the external
         # build provenance check. Retain the fixtures' original observations

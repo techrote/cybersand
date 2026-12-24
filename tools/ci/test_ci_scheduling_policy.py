@@ -121,7 +121,7 @@ class SchedulingPolicyTests(unittest.TestCase):
         self.assertEqual(check(report), [])
         for job in selected:
             original = job['strategy']['max-parallel']
-            job['strategy']['max-parallel'] = '21'
+            job['strategy']['max-parallel'] = str(int(original) + 1)
             self.assertTrue(check(report))
             job['strategy']['max-parallel'] = original
         for filename, job_id in [('example.yml', 'linux-regression'), ('gdextension.yml', 'unrelated')]:

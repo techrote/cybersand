@@ -34,10 +34,10 @@ class HostedBudgetTests(unittest.TestCase):
                 # expected-cost target, per-shard case cap and hosted matrix limit.
                 largest_unit = max(scheduling.Load().adding(unit).seconds
                                    for unit in runner.architecture_context.scheduling_units(cases))
-                self.assertEqual(result["planning_target_seconds"], max(300, largest_unit))
+                self.assertEqual(result["planning_target_seconds"], max(300, 0.7 * largest_unit))
                 self.assertEqual(result["largest_unit_estimate_seconds"], largest_unit)
                 minimum = max(math.ceil(len(cases) / scheduling.MAX_CASES_PER_SHARD),
-                              min(scheduling.PARALLEL_JOBS,
+                              min(scheduling.PARALLEL_JOBS[platform],
                                   math.ceil(scheduling.Load().adding(cases).work / result["planning_target_seconds"])))
                 self.assertGreaterEqual(result["shard_count"], min(len(cases), minimum))
                 self.assertLessEqual(result["shard_count"], min(len(cases), 256))
@@ -106,8 +106,8 @@ class HostedBudgetTests(unittest.TestCase):
         cases += [runner.Case("ordinary_" + str(i), (str(i),), 1200, 100) for i in range(8)]
         result = subject.plan(cases, platform="linux")
         self.assertEqual(result["largest_unit_estimate_seconds"], 400)
-        self.assertEqual(result["planning_target_seconds"], 400)
-        self.assertEqual(result["shard_count"], 3)
+        self.assertEqual(result["planning_target_seconds"], 300)
+        self.assertEqual(result["shard_count"], 4)
         self.assertEqual(result["expected_case_seconds"], 1200)
         containing = [s for s in result["shards"] if any(c["name"] == "test_batch_lab_provider" for c in s["cases"])]
         self.assertEqual(len(containing), 1)
@@ -185,13 +185,13 @@ class HostedBudgetTests(unittest.TestCase):
                     self.assertEqual(shards(platform), windows_host)
 
     def test_expected_cost_never_plans_a_second_wave_of_jobs(self):
-        cases = [runner.Case(str(i), (), 1200, 300) for i in range(4 * scheduling.PARALLEL_JOBS)]
-        self.assertEqual(subject.plan(cases, platform="windows")["shard_count"], scheduling.PARALLEL_JOBS)
+        cases = [runner.Case(str(i), (), 1200, 300) for i in range(4 * 26)]
+        self.assertEqual(subject.plan(cases, platform="windows")["shard_count"], scheduling.PARALLEL_JOBS["windows"])
         # Work that cannot fit one wave inside the hosted boundary still gets more jobs.
-        cases = [runner.Case(str(i), (), 1200, 7000) for i in range(3 * scheduling.PARALLEL_JOBS)]
-        self.assertGreater(subject.plan(cases, platform="windows")["shard_count"], scheduling.PARALLEL_JOBS)
+        cases = [runner.Case(str(i), (), 1200, 7000) for i in range(3 * 26)]
+        self.assertGreater(subject.plan(cases, platform="windows")["shard_count"], scheduling.PARALLEL_JOBS["windows"])
         source = (execution_policy.ROOT / ".github/workflows/gdextension.yml").read_text(encoding="utf-8")
-        self.assertEqual(re.findall(r"^      max-parallel: ([0-9]+)$", source, re.M), [str(scheduling.PARALLEL_JOBS)] * 2)
+        self.assertEqual(re.findall(r"^      max-parallel: ([0-9]+)$", source, re.M), [str(scheduling.PARALLEL_JOBS[name]) for name in ("windows", "linux")])
 
     def test_committed_case_seconds_balance_each_platform(self):
         for platform in ("linux", "windows"):
