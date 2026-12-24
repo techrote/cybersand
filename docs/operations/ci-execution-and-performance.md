@@ -161,8 +161,13 @@ runtime custody and historical lock are unchanged. This is an acquisition
 route correction, not a new engine or permission to omit any case. Original
 failed campaigns remain failed; actual resulting-source runs are required.
 
-The six Native families retain the same 20 command obligations and scientific
-inputs; the two worldgen commands add output grouping as described below.
+The original Native families retain the same 20 command obligations and scientific
+inputs. **Current (24 December 2026):** the sanitized world-generation command runs in
+its own `worldgen-sanitize` job, the three registry binaries compile one object per source
+with four jobs, and [`run_native_cases.py`](../../tools/ci/run_native_cases.py) runs their 215
+registered cases side by side. It reports them in source order with a serial run's totals, so
+the independent reader is unchanged. A control removes only this scheduling and requires the
+original command and budget fingerprint. The paragraphs below describe the joined family.
 [Their planner](../../tools/ci/native_execution_policy.py) derives
 180/350/180/333/284/223-minute parents for TSan, normal, ASan, worldgen,
 soliding-normal and soliding-ASan respectively. The physics CLI inventory still

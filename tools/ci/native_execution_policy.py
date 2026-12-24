@@ -41,6 +41,9 @@ COMMANDS = {
             "env", "ASAN_OPTIONS=detect_leaks=0:strict_string_checks=1",
             "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1", "make", "physics-characterisation-sanitize"]),
         ("worldgen-test", "native_case_seconds", ["/usr/bin/time", "-v", "make", "-j4", "--output-sync=target", "worldgen-test"]),
+    ],
+    # Its own job: together with the commands above it was the longest family by far.
+    "worldgen-sanitize": [
         ("worldgen-sanitize", "native_case_seconds", [*ASAN, "/usr/bin/time", "-v", "make", "-j4", "--output-sync=target", "worldgen-sanitize"]),
     ],
     "soliding-normal": [

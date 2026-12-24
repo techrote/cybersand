@@ -121,7 +121,7 @@ class NativeShellTests(unittest.TestCase):
 
     def test_all_twenty_policy_invocations_and_environments_are_preserved(self):
         count = 0
-        for suite in ORIGINAL_SUITES:
+        for suite in (*ORIGINAL_SUITES, "worldgen-sanitize"):
             expected = gate.COMMANDS[suite]
             with self.subTest(suite=suite):
                 result, rows = self.execute(suite)
@@ -153,7 +153,7 @@ class NativeShellTests(unittest.TestCase):
                    for label, _, command in commands if "--output-sync=target" in command}
         self.assertEqual(set(grouped), {("tsan", "build-tests-tsan"), ("native-normal", "build-tests"),
                                         ("asan-ubsan", "build-tests-sanitized"),
-                                        ("worldgen", "worldgen-test"), ("worldgen", "worldgen-sanitize")})
+                                        ("worldgen", "worldgen-test"), ("worldgen-sanitize", "worldgen-sanitize")})
         for command in grouped.values():
             start = command.index("make")
             self.assertEqual(command[start + 1:-1], ["-j4", "--output-sync=target"])
@@ -215,7 +215,12 @@ class NativeShellTests(unittest.TestCase):
 class NativePolicyTests(unittest.TestCase):
     def test_additive_family_preserves_exact_original_commands_and_all_budgets(self):
         policy = execution_policy.validate_policy(json.loads(execution_policy.POLICY_PATH.read_text()))
-        inventory = native_policy.budget_inventory(policy)["families"]
+        # World generation's sanitizer command moved to its own job. Joined again, the
+        # family's commands, order and budgets must be the original ones.
+        joined = {suite: list(commands) for suite, commands in native_policy.COMMANDS.items()}
+        joined["worldgen"] += joined.pop("worldgen-sanitize")
+        with mock.patch.dict(native_policy.COMMANDS, joined, clear=True):
+            inventory = native_policy.budget_inventory(policy)["families"]
         original = {suite: inventory[suite] for suite in ORIGINAL_SUITES}
         # Overlap is scheduling. Without it, every program, argument, sanitizer
         # environment and budget must still be the original one.
