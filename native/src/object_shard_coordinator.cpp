@@ -300,7 +300,7 @@ void Coordinator::initialize_attached_world(World& owner) {
     body_rasters_.resize(bodies_.size());
     proposed_rasters_.assign(bodies_.size(),0);accepted_rasters_.assign(bodies_.size(),0);
     for (auto& raster:body_rasters_) raster.cells.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);
-    for (auto& f:facts_) f.clearance.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);
+    for (auto& f:facts_) {f.cells.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);f.runs.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);}
     entry_material_.reserve(shard_occupancy_.capacity());
     mask_words_.assign((static_cast<std::size_t>(region.area())+63U)/64U,0);tile_rows_.assign(terrain_.size(),{});
     vacated_destinations_.reserve(shard_occupancy_.capacity());
@@ -2463,38 +2463,55 @@ bool Coordinator::accepted_plan_current() const noexcept {
 const Coordinator::BodyFacts& Coordinator::facts(const Shard& shard,std::size_t slot) {
     auto& f=facts_[slot];
     if (f.shard==shard.handle() && f.revision==shard.material_revision()) return f;
-    const int w=shard.bounds().width,h=shard.bounds().height;const auto area=shard.area();
-    f.fuel=false;f.openings.clear();f.pockets.clear();
-    for (std::size_t at=0;at<area;++at) {
-        if (material_mechanical::shard_fuel(shard.payload(at).material)) f.fuel=true;
-        if (shard.structural(at)) continue;
+    const std::size_t w=shard.bounds().width,h=shard.bounds().height,area=shard.area();
+    const auto structural=shard.structural_mask(),occupied=shard.occupied_mask();
+    const auto each=[](std::span<const std::uint64_t> mask,const auto& visit) {
+        for (std::size_t word=0;word<mask.size();++word)
+            for (auto bits=mask[word];bits;bits&=bits-1) visit(word*64+static_cast<std::size_t>(std::countr_zero(bits)));
+    };
+    f.fuel=f.burning=false;
+    each(occupied,[&](std::size_t at) {
+        const auto cell=shard.payload(at);
+        if (material_mechanical::shard_fuel(cell.material)) {f.fuel=true;f.burning=f.burning || cell.state_b!=0;}
+    });
+    // A pocket needs a structural floor and its whole column open above it, so
+    // the only candidate in a column stands on the column's topmost cell.
+    f.openings.clear();f.pockets.clear();
+    for (std::size_t x=0;x<w;++x) {
+        std::size_t floor=x;
+        while (floor<area && !(structural[floor/64]>>(floor%64)&1U)) floor+=w;
+        if (floor>=area || floor<w) continue;
+        const auto at=floor-w;
         const auto opening=contact::pocket_opening(shard,at,false);
         if (opening.outcome!=Outcome::Accepted) continue;
-        if (at%w==opening.min_x) f.openings.push_back(opening);
+        if (x==opening.min_x) f.openings.push_back(opening);
         if (!shard.occupied(at) && contact::pocket_opening(shard,at).outcome==Outcome::Accepted)
             f.pockets.push_back(static_cast<std::uint32_t>(at));
     }
+    // Both lists are read in cell order.
+    std::sort(f.pockets.begin(),f.pockets.end());
+    std::sort(f.openings.begin(),f.openings.end(),[](const auto& p,const auto& q) {return std::pair{p.row,p.min_x}<std::pair{q.row,q.min_x};});
     if (attached_) {
-        // Chebyshev clearance with a margin of two cells: n>0 is n cells deep in
-        // the material, n<0 is n cells away from it.
-        const int stride=w+4,rows=h+4;constexpr int kFar=100;
-        f.clearance.assign(static_cast<std::size_t>(stride)*rows,-kFar);
-        for (std::size_t at=0;at<area;++at) if (shard.structural(at) || shard.role(at)==Role::Cargo)
-            f.clearance[(at/w+2)*static_cast<std::size_t>(stride)+at%w+2]=kFar;
-        auto* const map=f.clearance.data();
-        const auto relax=[&](int x,int y,int step) {
-            auto& cell=map[y*stride+x];const bool solid=cell>0;int best=solid?cell:-cell;
-            const auto look=[&](int nx,int ny) {
-                int value=0; // Beyond the margin there is no material.
-                if (nx<0 || ny<0 || nx>=stride || ny>=rows) {if (!solid) return;}
-                else {const int other=map[ny*stride+nx];if ((other>0)==solid) value=solid?other:-other;}
-                best=std::min(best,value+1);
-            };
-            look(x-step,y);look(x-step,y-step);look(x,y-step);look(x+step,y-step);
-            cell=static_cast<std::int8_t>(solid?best:-best);
+        // With a margin of two cells: the material, the cells touching it, and
+        // open space; and for the first and last how far they go on each way.
+        const auto stride=w+4,rows=h+4,size=stride*rows;
+        f.cells.assign(size,kOpen);
+        const auto solid=[&](std::size_t at) {
+            auto* cell=f.cells.data()+(at/w+1)*stride+at%w+1;
+            for (int row=0;row<3;++row,cell+=stride) for (int i=0;i<3;++i) if (cell[i]==kOpen) cell[i]=kEdge;
+            cell[1-2*static_cast<std::ptrdiff_t>(stride)]=kSolid;
         };
-        for (int y=0;y<rows;++y) for (int x=0;x<stride;++x) relax(x,y,1);
-        for (int y=rows;y--;) for (int x=stride;x--;) relax(x,y,-1);
+        each(structural,solid);
+        if (shard.counts().cargo) for (std::size_t at=0;at<area;++at) if (shard.role(at)==Role::Cargo) solid(at);
+        f.runs.resize(size);
+        for (std::size_t at=0;at<size;++at) {
+            f.runs[at].left=static_cast<std::uint16_t>(at%stride && f.cells[at-1]==f.cells[at] ? f.runs[at-1].left+1 : 1);
+            f.runs[at].up=static_cast<std::uint16_t>(at>=stride && f.cells[at-stride]==f.cells[at] ? f.runs[at-stride].up+1 : 1);
+        }
+        for (auto at=size;at--;) {
+            f.runs[at].right=static_cast<std::uint16_t>((at+1)%stride && f.cells[at+1]==f.cells[at] ? f.runs[at+1].right+1 : 1);
+            f.runs[at].down=static_cast<std::uint16_t>(at+stride<size && f.cells[at+stride]==f.cells[at] ? f.runs[at+stride].down+1 : 1);
+        }
     }
     f.shard=shard.handle();f.revision=shard.material_revision();
     return f;
@@ -2502,13 +2519,13 @@ const Coordinator::BodyFacts& Coordinator::facts(const Shard& shard,std::size_t 
 
 // World cells covered by one body, in row order. A cell whose centre lies in an
 // occupied local cell always passes the per-cell test below; only cells centred
-// outside the material need the original test, against at most nine squares. One
-// World step moves a centre by at most one local cell along either axis, so
-// clearance says how many following cells share the answer.
+// outside the material need the original test, against at most nine squares.
+// A row crosses the piece in straight lines, so the following cells share the
+// answer until the line leaves this strip of equal local cells.
 Outcome Coordinator::raster_inverse(const Shard& shard,const BodyView& b,std::size_t slot,BodyRaster& raster) {
     const auto sb=shard.bounds(); const auto wb=config_.world_bounds;
     const int w=sb.width,h=sb.height;
-    const auto* const map=facts(shard,slot).clearance.data();
+    const auto& known=facts(shard,slot);const auto* const map=known.cells.data();const auto* const runs=known.runs.data();
     const auto c=std::cos(b.pose.rotation),s=std::sin(b.pose.rotation);
     const auto half=(std::abs(c)+std::abs(s))*.5;
     // Reach of the acceptance test in local cells, plus rounding room.
@@ -2519,6 +2536,9 @@ Outcome Coordinator::raster_inverse(const Shard& shard,const BodyView& b,std::si
     }
     const auto y0=static_cast<std::int64_t>(std::floor(lowy-1)),y1=static_cast<std::int64_t>(std::floor(highy+1));
     const int stride=w+4;
+    // Steps until a centre moves out of a strip along x or y of the piece.
+    const bool lengthwise=std::abs(c)>=std::abs(s);
+    const double per_x=c!=0 ? 1./std::abs(c) : 1e300,per_y=s!=0 ? 1./std::abs(s) : 1e300;
     for (auto y=y0;y<=y1;++y) {
         const auto dy=static_cast<double>(y)+.5-b.pose.y;
         // local = (c*dx+s*dy, -s*dx+c*dy); clip dx to the widened local box.
@@ -2538,15 +2558,23 @@ Outcome Coordinator::raster_inverse(const Shard& shard,const BodyView& b,std::si
             const auto lx=c*dx+s*dy,ly=-s*dx+c*dy;
             if (lx<-1.5 || ly<-1.5 || lx>=w+1.5 || ly>=h+1.5) {++x;continue;}
             const auto ix=static_cast<int>(lx+2)-2,iy=static_cast<int>(ly+2)-2;
-            const int clear=map[(iy+2)*stride+ix+2];
+            const auto index=(iy+2)*stride+ix+2;
+            const auto kind=map[index];
             std::int64_t run=1;
-            if (clear>0) run=std::min<std::int64_t>(clear,x1-x+1);
-            else if (clear<-1) {x+=-clear-1;continue;}
-            else {
+            if (kind!=kEdge) {
+                const auto& strip=runs[index];
+                const double before_x=lengthwise ? strip.left-1 : 0,after_x=lengthwise ? strip.right : 1;
+                const double before_y=lengthwise ? 0 : strip.up-1,after_y=lengthwise ? 1 : strip.down;
+                const auto along=c!=0 ? (c>0 ? ix+after_x-lx : lx-ix+before_x)*per_x : 1e300;
+                const auto across=s!=0 ? (s<0 ? iy+after_y-ly : ly-iy+before_y)*per_y : 1e300;
+                run=std::min(x1-x+1,static_cast<std::int64_t>(std::max(0.,std::min({along,across,1e6})-1e-7))+1);
+            }
+            if (kind==kOpen) {x+=run;continue;}
+            if (kind==kEdge) {
                 bool covered=false;
                 // Exactly on a cell edge the centre belongs to either square; both pass.
                 for (int j=std::max(0,iy-1);j<=std::min(h-1,iy+1) && !covered;++j) for (int i=std::max(0,ix-1);i<=std::min(w-1,ix+1) && !covered;++i) {
-                    if (map[(j+2)*stride+i+2]<=0) continue;
+                    if (map[(j+2)*stride+i+2]!=kSolid) continue;
                     if (std::abs(i+.5-lx)>reach || std::abs(j+.5-ly)>reach) continue;
                     const auto cx=b.pose.x+c*(static_cast<double>(i)+.5)-s*(static_cast<double>(j)+.5),cy=b.pose.y+s*(static_cast<double>(i)+.5)+c*(static_cast<double>(j)+.5);
                     const auto ex=static_cast<double>(x)+.5-cx,ey=static_cast<double>(y)+.5-cy;
@@ -6349,8 +6377,9 @@ Outcome Coordinator::capture_water(Shard& shard,const BodyView& body) {
     const auto before=contact_pose(body.previous_pose),after=contact_pose(body.pose);
     const auto sweep=contact::plan_sweep(before,after,domain,envelope);
     if (sweep.outcome!=Outcome::Accepted) return sweep.outcome;
-    const auto* physical=this->body(shard.handle()); // Only fuel burns, and only what burns can be put out.
-    if (physical && !facts(shard,static_cast<std::size_t>(physical-bodies_.data())).fuel) {
+    const auto* physical=this->body(shard.handle()); // Only what burns, or is about to, can be put out.
+    if (physical && !facts(shard,static_cast<std::size_t>(physical-bodies_.data())).burning &&
+        std::none_of(exposures_.begin(),exposures_.end(),[&](const auto& e) {return e.kind==ExposureKind::FireIgnition && !e.consumed && e.shard==shard.handle();})) {
         metrics_.contact_ns+=now_ns()-started;
         return Outcome::Accepted;
     }
@@ -7018,7 +7047,7 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
         reserved_destinations_.capacity()+ingress_exclusion_.capacity()+relocations_.capacity()*sizeof(Relocation)+
         vacated_destinations_.capacity()*sizeof(std::uint32_t)+
         entry_material_.capacity()+mask_words_.capacity()*sizeof(std::uint64_t)+tile_rows_.capacity()*sizeof(tile_rows_[0])+
-        facts_.size()*(sizeof(BodyFacts)+static_cast<std::size_t>(config_.limits.max_area)*4U)+
+        facts_.size()*(sizeof(BodyFacts)+static_cast<std::size_t>(config_.limits.max_area)*(4U+2U*sizeof(BodyFacts::Run)))+
         relief_step_.capacity()+relief_root_.capacity()*sizeof(std::uint16_t)+relief_sources_.capacity()*sizeof(ReliefSource)+
         (relief_seen_.capacity()+relief_level_.capacity()+relief_later_.capacity()+relief_exits_.capacity())*sizeof(std::uint32_t)+
         protected_contact_sweeps_.capacity()*sizeof(ProtectedContactSweep)+

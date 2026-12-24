@@ -222,6 +222,7 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 		return {"accepted":false,"reason":"m5_transfer_pending","custody":m5_status()}
 	if _m5_enabled:
 		discover = false
+	_terrain_read = false
 	if not _material_boundary() or maximum_operations < 1 or maximum_operations > 512:
 		return {"accepted":false,"reason":"material_boundary","fault":_material_fault}
 	var deferred: Dictionary = {}
@@ -330,7 +331,7 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 				return _material_hold("native_discovery",discovery)
 			# This frame already said that nothing is waiting and nothing changed.
 			var known: Dictionary = _material_frame.admission
-			if steps == 0 and str(discovery.get("outcome","")) == "Busy" and known.get("census_complete",false) \
+			if steps == 0 and _terrain_read_back() and str(discovery.get("outcome","")) == "Busy" and known.get("census_complete",false) \
 					and int(known.get("pending_mutations",1)) == 0 and int(known.get("eligible",1)) == 0:
 				return {"accepted":true,"reason":"material_population_current","operations":operation + 1,
 					"body_count":_material_bodies.size(),"roster":roster_status(),
@@ -339,6 +340,7 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 				return _material_hold("native_discovery_readback")
 			if not _material_frame.admission.get("census_complete",false):
 				continue
+		if not _terrain_read_back(): return _material_hold("material_terrain_current_readback")
 		return {"accepted":true,"reason":"material_population_current","operations":operation + 1,
 			"body_count":_material_bodies.size(),"roster":roster_status(),
 			"native_tick":int(_material_frame.tick),"admission":_material_frame.admission.duplicate(true),
@@ -1386,6 +1388,7 @@ func _activate_material_body(shard: Dictionary) -> Dictionary:
 	# request is replaced by awake activation. Rapier decides subsequent sleep;
 	# no owner mutation may invalidate the completed sample or native payload.
 	node.sleeping = false
+	if not _m5_enabled: node.force_update_transform()
 	var rid: RID = node.get_rid()
 	if (PhysicsServer2D.body_get_mode(rid) != PhysicsServer2D.BODY_MODE_RIGID
 		or PhysicsServer2D.body_get_space(rid) != _space
@@ -1495,6 +1498,9 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 		node.linear_velocity = velocity + Vector2(-shift.y,shift.x) * angular
 		node.angular_velocity = angular
 		node.sleeping = false
+		# A node's transform otherwise reaches the solver at the end of the frame:
+		# before or after the next step, depending on how many turns share it.
+		if not _m5_enabled: node.force_update_transform()
 	record.revision = int(shard.geometry_revision)
 	record.rectangles = rectangles.duplicate()
 	record.native = _cached_native_identity(shard)
@@ -1523,15 +1529,13 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 		# The same frozen grid was read back shape by shape before this turn's
 		# step. Closing the turn adds no step, so the next read back, before the
 		# next step, is the one that matters.
-		if _closing_turn: return {"accepted":true,"chunks":[]}
-		for chunk: Dictionary in chunks:
-			var installed: Dictionary = _material_terrain.get(int(chunk.id),{})
-			if installed.is_empty() or installed.revision != chunk.revision or installed.digest != chunk.digest:
-				return _material_hold("material_terrain_stale")
-			if not _material_shapes_match(installed.node.get_rid(),chunk.rectangles):
-				return _material_hold("material_terrain_current_readback")
+		if not _terrain_read_back(): return _material_hold("material_terrain_current_readback")
 		_terrain_usec = Time.get_ticks_usec() - started
 		return {"accepted":true,"chunks":[]}
+	# Native replaces only the rows that changed. An identical frozen row was
+	# checked and installed as it stands; the whole set is still read back once
+	# before the next step.
+	var standing: Array = _installed_grid if not want_receipts and _installed_grid.size() == chunks.size() and chunks.is_read_only() else []
 	_installed_grid = []
 	if chunks.size() > MAX_TERRAIN_CHUNKS:
 		return _material_hold("material_terrain_capacity")
@@ -1540,9 +1544,10 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 	# this owner is enabled in the ordinary Workbench. Preflight the complete
 	# successor so an oversized publication cannot partially replace colliders.
 	var total_rectangles: int = 0
-	for chunk: Dictionary in chunks:
+	for index: int in chunks.size():
+		var chunk: Dictionary = chunks[index]
 		var rectangles: PackedInt32Array = chunk.rectangles
-		if not _valid_material_rectangles(rectangles,4096):
+		if (standing.is_empty() or not is_same(chunk,standing[index])) and not _valid_material_rectangles(rectangles,4096):
 			return _material_hold("material_terrain_shapes")
 		total_rectangles += rectangles.size() / 4
 		if total_rectangles > MAX_HARD_SURFACE_RECTANGLES:
@@ -1551,8 +1556,12 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 	var receipts: Array = []
 	var present: Dictionary = {}
 	var missing := {}
-	for chunk: Dictionary in chunks:
+	for index: int in chunks.size():
+		var chunk: Dictionary = chunks[index]
 		var id: int = int(chunk.id)
+		if not standing.is_empty() and is_same(chunk,standing[index]):
+			present[id] = true
+			continue
 		if present.has(id):
 			return _material_hold("material_terrain_duplicate")
 		present[id] = true
@@ -1598,8 +1607,24 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 			_material_terrain.erase(old_id)
 	if chunks.is_read_only():
 		_installed_grid = chunks
+		_terrain_read = false
 	_terrain_usec = Time.get_ticks_usec() - started
 	return {"accepted":true,"chunks":receipts}
+
+
+# Every terrain collider as the solver has it, once before each step. Closing a
+# turn adds no step, so the next read back is the one that matters.
+var _terrain_read: bool = false
+
+
+func _terrain_read_back() -> bool:
+	if _closing_turn or _terrain_read: return true
+	for chunk: Dictionary in _installed_grid:
+		var installed: Dictionary = _material_terrain.get(int(chunk.id),{})
+		if installed.is_empty() or installed.revision != chunk.revision or installed.digest != chunk.digest: return false
+		if not _material_shapes_match(installed.node.get_rid(),chunk.rectangles): return false
+	_terrain_read = true
+	return true
 
 
 func _required_chunks(required: Array, installed: Array) -> Array:
@@ -2200,6 +2225,13 @@ func material_snapshot(include_world: bool = false) -> Dictionary:
 	if not _on_owner_thread() or not _native_is_current():
 		return {}
 	return _native_world.object_shard_snapshot(include_world)
+
+
+# The frozen rows this Workbench draws and picks from. Not for editing.
+func presentation_snapshot() -> Dictionary:
+	if not _on_owner_thread() or not _native_is_current(): return {}
+	if not _native_world.has_method("object_shard_presentation_snapshot"): return _native_world.object_shard_snapshot(false)
+	return _native_world.object_shard_presentation_snapshot()
 
 
 func material_diagnostics() -> Dictionary:

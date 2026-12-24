@@ -1067,11 +1067,14 @@ private:
     std::vector<std::uint8_t> entry_material_;
     std::vector<std::uint64_t> mask_words_;
     struct BodyFacts {
-        Handle shard{};std::uint64_t revision{};bool fuel{};
-        std::vector<std::int8_t> clearance;
+        struct Run {std::uint16_t left,right,up,down;}; // Equal cells each way, itself included.
+        Handle shard{};std::uint64_t revision{};bool fuel{},burning{};
+        std::vector<std::uint8_t> cells;
+        std::vector<Run> runs;
         std::vector<contact::PocketOpening> openings;
         std::vector<std::uint32_t> pockets;
     };
+    static constexpr std::uint8_t kOpen=0,kEdge=1,kSolid=2;
     std::vector<BodyFacts> facts_;
     [[nodiscard]] const BodyFacts& facts(const Shard& shard,std::size_t slot);
     void flush_staged_immutable();

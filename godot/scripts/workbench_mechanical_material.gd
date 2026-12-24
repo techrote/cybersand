@@ -160,7 +160,7 @@ func _hold(reason: String, detail: Dictionary = {}) -> Dictionary:
 func _refresh_frame() -> bool:
 	if not _current():
 		return false
-	var current: Dictionary = _owner.material_snapshot(false)
+	var current: Dictionary = _owner.presentation_snapshot()
 	if not current.get("ok",false):
 		return false
 	_frame = current
@@ -249,9 +249,8 @@ func frame(include_world: bool = false) -> Dictionary:
 		return {}
 	# Ordinary presentation uses the Workbench's existing native publication.
 	# The optional full image is only for an explicit inspection request.
-	if include_world:
-		return _owner.material_snapshot(true)
-	return _frame.duplicate(true)
+	# Anyone else gets a complete observation of the same boundary, of their own.
+	return _owner.material_snapshot(include_world)
 
 
 func presentation_bodies() -> Array[Dictionary]:

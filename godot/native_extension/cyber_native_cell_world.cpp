@@ -289,6 +289,7 @@ void CyberNativeCellWorld::_bind_methods() {
         "angle", "vx", "vy", "omega"), &CyberNativeCellWorld::object_shard_attach_original_fixture);
     ClassDB::bind_method(D_METHOD("object_shard_status"), &CyberNativeCellWorld::object_shard_status);
     ClassDB::bind_method(D_METHOD("object_shard_sync_snapshot"), &CyberNativeCellWorld::object_shard_sync_snapshot);
+    ClassDB::bind_method(D_METHOD("object_shard_presentation_snapshot"), &CyberNativeCellWorld::object_shard_presentation_snapshot);
     ClassDB::bind_method(D_METHOD("object_shard_snapshot", "include_world", "full_evidence"), &CyberNativeCellWorld::object_shard_snapshot, DEFVAL(true), DEFVAL(true));
     ClassDB::bind_method(D_METHOD("object_shard_workbench_action", "request"), &CyberNativeCellWorld::object_shard_workbench_action);
     ClassDB::bind_method(D_METHOD("object_shard_remove_supports", "request"), &CyberNativeCellWorld::object_shard_remove_supports);
@@ -938,6 +939,13 @@ Dictionary CyberNativeCellWorld::object_shard_status() const {
 Dictionary CyberNativeCellWorld::object_shard_sync_snapshot() {
     if (!shard_owner()) return {};
     return shard_lab_->snapshot_impl(false, object_shard_m5_ && object_shard_m5_->pending(), true);
+}
+// Every piece with its cells, frozen and shared between equal reads: for the one
+// reader that draws them each turn. It carries no ledger or metrics.
+Dictionary CyberNativeCellWorld::object_shard_presentation_snapshot() {
+    if (!shard_owner()) return {};
+    if (object_shard_m5_ && object_shard_m5_->pending()) return shard_lab_->snapshot(false, true);
+    return shard_lab_->snapshot_impl(false, true, true, true);
 }
 Dictionary CyberNativeCellWorld::object_shard_snapshot(bool include_world, bool full_evidence) {
     if (!shard_owner()) return {};

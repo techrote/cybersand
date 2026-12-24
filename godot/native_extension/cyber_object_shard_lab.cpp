@@ -9,6 +9,7 @@
 #include <godot_cpp/variant/rect2i.hpp>
 #include <godot_cpp/variant/transform2d.hpp>
 #include <algorithm>
+#include <bit>
 #include <charconv>
 #include <cmath>
 #include <limits>
@@ -894,7 +895,7 @@ Dictionary CyberObjectShardLab::snapshot(bool include_world, bool full_evidence)
     return snapshot_impl(include_world, full_evidence, false);
 }
 
-Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evidence, bool shared_grid) {
+Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evidence, bool shared_grid, bool frozen) {
     if (!owned()) return refusal("Fenced");
     try {
         const auto& source = coordinator_->snapshot(include_world);
@@ -941,7 +942,7 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
         const Array grid = export_terrain(source.terrain_chunks, source.session, source.world_incarnation);
         // Public evidence, including every pending custody barrier, remains
         // independently editable. Only the private sync uses frozen containers.
-        output["terrain_chunks"] = shared_grid && !full_evidence ? grid : grid.duplicate(true);
+        output["terrain_chunks"] = frozen || (shared_grid && !full_evidence) ? grid : grid.duplicate(true);
         Dictionary promotion;
         promotion["present"] = source.promotion.present;
         if (source.promotion.present) {
@@ -987,6 +988,21 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
             for (const auto& candidate : source.bodies) if (candidate.shard == handle) { body = &candidate; break; }
             const auto bounds = shard.bounds();
             const auto& geometry = shard.geometry();
+            // Within one synchronization most pieces are read several times and
+            // change once. Every value below comes from these words, so an equal
+            // key is an equal row. Only frozen rows are ever shared.
+            const RowKey key{handle.session, handle.id, handle.generation, static_cast<std::uint64_t>(shard.phase()) | (shard.owns_inventory() ? 256U : 0U),
+                body ? body->transaction : source.promotion.transaction, body ? body->body_generation + 1U : 0U,
+                body ? body->pose.pose_serial : 0U, std::bit_cast<std::uint64_t>(body ? body->pose.x : 0.0), std::bit_cast<std::uint64_t>(body ? body->pose.y : 0.0),
+                std::bit_cast<std::uint64_t>(body ? body->pose.rotation : 0.0), std::bit_cast<std::uint64_t>(body ? body->pose.vx : 0.0),
+                std::bit_cast<std::uint64_t>(body ? body->pose.vy : 0.0), std::bit_cast<std::uint64_t>(body ? body->pose.angular_velocity : 0.0),
+                body ? body->source_parent.id : 0U,
+                !body ? 0U : (body->pose.sleeping ? 1U : 0U) | (body->fragment_deferred ? 2U : 0U) | (body->has_body ? 4U : 0U) | (body->geometry_pending ? 8U : 0U) |
+                    (body->ingress_fenced ? 16U : 0U) | (body->pocket_open ? 32U + (std::uint64_t{body->pocket_cell} << 8U) : 0U),
+                shard.material_revision(), shard.topology_revision(), geometry.revision, shard.applied_physics_revision(), shard.payload_digest()};
+            auto& kept = (frozen ? presentation_rows_ : sync_rows_)[slot - 1];
+            const bool share = frozen || (shared_grid && !full_evidence);
+            if (share && kept.key == key && !kept.row.is_empty()) { shards.push_back(kept.row); continue; }
             Dictionary row;
             row["session"] = static_cast<std::int64_t>(handle.session);
             row["id"] = static_cast<std::int64_t>(handle.id); row["generation"] = static_cast<std::int64_t>(handle.generation);
@@ -1036,31 +1052,36 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
                     row["pocket"] = Rect2i(opening.min_x, opening.row, opening.max_x - opening.min_x, 1);
             }
             PackedInt32Array rectangles;
+            rectangles.resize(static_cast<std::int64_t>(geometry.shapes.size() * 4));
+            auto* rectangle = rectangles.ptrw();
             for (const auto& rect : geometry.shapes) {
-                rectangles.push_back(rect.x); rectangles.push_back(rect.y);
-                rectangles.push_back(rect.width); rectangles.push_back(rect.height);
+                *rectangle++ = rect.x; *rectangle++ = rect.y; *rectangle++ = rect.width; *rectangle++ = rect.height;
             }
             row["rectangles"] = rectangles;
             if (full_evidence) {
                 if (cached.handle!=handle || cached.material_revision!=shard.material_revision()) {
                 PackedInt32Array states_a, states_b, temperature, roles, incarnations;
                 PackedByteArray cell_materials, cell_pixels, render_cells;
-                cell_materials.resize(shard.area()); cell_pixels.resize(shard.area() * 4);
-                render_cells.resize(shard.area() * 2);
+                const auto area = static_cast<std::int64_t>(shard.area());
+                cell_materials.resize(area); cell_pixels.resize(area * 4); render_cells.resize(area * 2);
+                for (auto* list : {&states_a, &states_b, &temperature, &roles, &incarnations}) list->resize(area);
+                auto* const to_material = cell_materials.ptrw(); auto* const to_pixel = cell_pixels.ptrw(); auto* const to_render = render_cells.ptrw();
+                auto* const to_a = states_a.ptrw(); auto* const to_b = states_b.ptrw(); auto* const to_temperature = temperature.ptrw();
+                auto* const to_role = roles.ptrw(); auto* const to_incarnation = incarnations.ptrw();
                 for (std::size_t index = 0; index < shard.area(); ++index) {
                     const auto cell = shard.payload(index);
-                    cell_materials.ptrw()[index] = static_cast<std::uint8_t>(cell.material);
+                    to_material[index] = static_cast<std::uint8_t>(cell.material);
                     // The ordinary palette consumes material + projected visual
                     // condition. Reuse that read-only contract for owned cells;
                     // raw state_a is not a universal condition channel.
-                    render_cells.ptrw()[index * 2] = static_cast<std::uint8_t>(cell.material);
-                    render_cells.ptrw()[index * 2 + 1] = cybersand::project_visual_state(
+                    to_render[index * 2] = static_cast<std::uint8_t>(cell.material);
+                    to_render[index * 2 + 1] = cybersand::project_visual_state(
                         cell.material, cell.state_a, cell.state_b,
                         coordinator_->world().config().water_experiment_policy);
-                    states_a.push_back(cell.state_a); states_b.push_back(cell.state_b);
-                    temperature.push_back(cell.temperature); roles.push_back(static_cast<std::int32_t>(shard.role(index)));
-                    incarnations.push_back(static_cast<std::int32_t>(shard.schedule(index).incarnation));
-                    rgba(cell_pixels.ptrw() + index * 4, cell.material, cell.state_b, true);
+                    to_a[index] = cell.state_a; to_b[index] = cell.state_b;
+                    to_temperature[index] = cell.temperature; to_role[index] = static_cast<std::int32_t>(shard.role(index));
+                    to_incarnation[index] = static_cast<std::int32_t>(shard.schedule(index).incarnation);
+                    rgba(to_pixel + index * 4, cell.material, cell.state_b, true);
                 }
                 Dictionary carriers;
                 carriers["materials"] = cell_materials; carriers["rgba"] = cell_pixels;
@@ -1073,16 +1094,19 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
                 // across Dictionary publication. Copy each carrier at this public
                 // boundary: caller fill()/resize() must not poison the native cache
                 // or a separately completed material observation.
+                if (frozen) {row.merge(cached.values);} else {
                 for (const char* name : {"materials", "rgba", "render_cells"})
                     row[name] = PackedByteArray(cached.values[name]).duplicate();
                 for (const char* name : {"states_a", "states_b", "temperature", "roles", "incarnations"})
                     row[name] = PackedInt32Array(cached.values[name]).duplicate();
+                }
             }
+            if (share) { row.make_read_only(); kept.key = key; kept.row = row; }
             shards.push_back(row);
         }
         output["shards"] = shards;
-        if (!full_evidence) {
-            output["evidence_scope"] = "synchronization";
+        if (!full_evidence || frozen) {
+            output["evidence_scope"] = frozen ? "presentation" : "synchronization";
             return output;
         }
         Dictionary accounting;

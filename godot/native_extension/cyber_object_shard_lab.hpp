@@ -69,7 +69,7 @@ private:
     std::vector<cybersand::object_shard::TerrainChunk> terrain_values_;
     std::uint64_t terrain_session_{}, terrain_incarnation_{};
     Array terrain_export_;
-    [[nodiscard]] Dictionary snapshot_impl(bool include_world, bool full_evidence, bool shared_grid);
+    [[nodiscard]] Dictionary snapshot_impl(bool include_world, bool full_evidence, bool shared_grid, bool frozen = false);
     [[nodiscard]] Array export_terrain(std::span<const cybersand::object_shard::TerrainChunk> chunks,
         std::uint64_t session, std::uint64_t incarnation);
     struct CarrierCache {
@@ -78,6 +78,9 @@ private:
         Dictionary values;
     };
     std::array<CarrierCache, cybersand::object_shard::OwnerReadback::kBodySlots> carrier_cache_{};
+    using RowKey = std::array<std::uint64_t, 20>;
+    struct RowCache { RowKey key{}; Dictionary row; };
+    std::array<RowCache, cybersand::object_shard::OwnerReadback::kBodySlots> sync_rows_{}, presentation_rows_{};
     [[nodiscard]] bool owned() const noexcept;
     [[nodiscard]] Dictionary refusal(const char* reason) const;
     [[nodiscard]] Dictionary result(const cybersand::object_shard::Result& value) const;

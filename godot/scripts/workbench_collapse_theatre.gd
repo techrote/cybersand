@@ -70,7 +70,6 @@ func mount(bench: Control) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	wb.actions.register_action("theatre.open","Collapse Theatre","Watch a tower come down through its own floors, tanks and joints.",open)
 	set_process(false)
-	set_physics_process(false)
 	if wb.get_tree().has_meta(META):
 		var pending: Dictionary = wb.get_tree().get_meta(META)
 		wb.get_tree().remove_meta(META)
@@ -154,7 +153,9 @@ func leave() -> void:
 	if is_instance_valid(wb.workspace_layout): wb.workspace_layout.set_collapsed(false)
 	hide()
 	set_process(false)
-	set_physics_process(false)
+	if ctl() != null:
+		ctl().overlap_alone = false
+		if ctl().turn_finished.is_connected(_turn_finished): ctl().turn_finished.disconnect(_turn_finished)
 	wb.message = "Theatre closed. Structures still owns this World; Restore start to edit from the beginning."
 
 
@@ -189,7 +190,6 @@ func _adopt(request: Dictionary) -> void:
 	_build_bar()
 	show()
 	set_process(true)
-	set_physics_process(true)
 
 
 func _opening() -> void:
@@ -206,6 +206,8 @@ func _opening() -> void:
 		ctl().enable_from_drive()
 		return
 	ctl().material.set_geometry_pace(8)
+	ctl().overlap_alone = true # The World steps while the frame before it is drawn.
+	if not ctl().turn_finished.is_connected(_turn_finished): ctl().turn_finished.connect(_turn_finished)
 	wb.workspace_layout.set_collapsed(true)
 	wb.set_camera(0)
 	phase = Phase.READY
@@ -222,9 +224,9 @@ func play() -> void:
 
 # ---- between completed turns
 
-# Main's own physics callback has already run: the turn is published and no loan
-# is open, so one guarded edit may follow. Never more than one a turn.
-func _physics_process(_delta: float) -> void:
+# The turn is published and no loan is open, so one guarded edit may follow.
+# Never more than one a turn.
+func _turn_finished() -> void:
 	if phase not in [Phase.READY,Phase.RUNNING] or ctl() == null or not ctl().active() or ctl().material.pending(): return
 	var tick := ticks()
 	if tick == _seen: return
@@ -234,6 +236,16 @@ func _physics_process(_delta: float) -> void:
 	_read_joints(tick)
 	_let_go(model.advance())
 	_one_edit(tick)
+	ctl().segment_count = _substeps()
+
+
+# A turn is one sixtieth of a second however it is divided. Divide it so that no
+# corner of the fastest piece crosses more than about a cell and a half a step,
+# with room for what one more turn of falling adds.
+func _substeps() -> int:
+	var fastest := 0.0
+	for piece: Dictionary in pieces.values(): fastest = maxf(fastest,float(piece.get("reach",0.0)))
+	return 1 if fastest < 60.0 else 2 if fastest < 180.0 else 4
 
 
 func _shards() -> Array:
@@ -263,6 +275,7 @@ func _read_pieces(tick: int) -> void:
 		piece.mass = float(shard.mass)
 		piece.still = piece.still+1 if speed.length() < 0.6 and absf(float(shard.angular_velocity)) < 0.02 else 0
 		piece.blow = lost.length()
+		piece.reach = speed.length()+absf(float(shard.angular_velocity))*Vector2(shard.width,shard.height).length()*0.5
 		if not shard.sleeping: awake += 1
 		if piece.blow < BLOW or tick-int(piece.born) < 2: continue
 		var reach := box.grow(4.0)

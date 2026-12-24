@@ -3167,11 +3167,17 @@ bool World::compose_ordered(std::span<const TransientCompositionCell> immutable_
 #endif
     };
     const bool columns = width == state.wave_column_first_row.size() && width == state.wave_column_last_row.size();
+    if (columns && state.occupied_indices.size() > width) {
+        std::fill(state.wave_column_first_row.begin(), state.wave_column_first_row.end(), std::numeric_limits<std::uint64_t>::max());
+        std::fill(state.wave_column_last_row.begin(), state.wave_column_last_row.end(), 0U);
+    } else if (columns) for (const auto index : state.occupied_indices) {
+        state.wave_column_first_row[index % width] = std::numeric_limits<std::uint64_t>::max();
+        state.wave_column_last_row[index % width] = 0U;
+    }
     std::size_t start = 0, last = 0; bool open = false;
     const auto close = [&] { if (open) run(rx + static_cast<std::int64_t>(start % width), rx + static_cast<std::int64_t>(last % width), ry + static_cast<std::int64_t>(start / width)); };
     for (const auto index : state.occupied_indices) {
         state.body_ids[index] = 0U;
-        if (columns) { const auto c = index % width; state.wave_column_first_row[c] = std::numeric_limits<std::uint64_t>::max(); state.wave_column_last_row[c] = 0U; }
         if (open && index == last + 1 && index % width != 0) { last = index; continue; }
         close(); start = last = index; open = true;
     }

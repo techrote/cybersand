@@ -14,6 +14,18 @@ var _wall := 0
 
 func _initialize() -> void: run.call_deferred()
 var _native_next := 0
+var frames: Array = [] # [turn, wall, process, physics, CPU to record it, CPU to submit it, GPU] in microseconds, one a drawn frame
+var _drawn := 0
+
+func measure() -> void:
+	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(),true)
+	RenderingServer.frame_post_draw.connect(func() -> void:
+		var now := Time.get_ticks_usec()
+		var turn: int = ui.theatre.ticks() if ui != null and is_instance_valid(ui) and ui.theatre.running() and ui.theatre.ctl() != null else -1
+		var view := root.get_viewport_rid()
+		frames.append([turn,now-_drawn,int(Performance.get_monitor(Performance.TIME_PROCESS)*1e6),int(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)*1e6),
+			int(RenderingServer.viewport_get_measured_render_time_cpu(view)*1000),int(RenderingServer.get_frame_setup_time_cpu()*1000),int(RenderingServer.viewport_get_measured_render_time_gpu(view)*1000)])
+		_drawn = now)
 
 func note(kind: String, value: Variant = "") -> void:
 	notes.append([kind,value])
@@ -82,6 +94,8 @@ func watch() -> void:
 	if job.has("speed"): ui.theatre._set_speed(str(job.speed))
 	await shot("0-intact")
 	note("census before",census())
+	if DisplayServer.get_name() != "headless": measure()
+	if job.has("vsync"): DisplayServer.window_set_vsync_mode(int(job.vsync))
 	ui.theatre.play()
 	var shots: Array = job.get("shots",[])
 	var taken := 0
@@ -89,6 +103,9 @@ func watch() -> void:
 		await process_frame
 		if job.has("native") and ui.theatre.ticks() >= _native_next:
 			_native_next = ui.theatre.ticks()+int(job.native)
+			if ResourceLoader.exists("res://scripts/t9.gd"):
+				var timer: Variant = load("res://scripts/t9.gd")
+				note("script %d" % ui.theatre.ticks(),[timer.own.duplicate(),timer.all.duplicate(),timer.calls.duplicate()])
 			note("native %d" % ui.theatre.ticks(),ui.theatre.ctl().material._owner._native_world.object_shard_snapshot(false,true).get("metrics",{}))
 		if taken < shots.size() and ui.theatre.ticks() >= int(shots[taken]):
 			await shot("%d-t%d" % [taken+1,int(shots[taken])])
@@ -105,7 +122,7 @@ func finish() -> void:
 			note("action",str(ui.theatre.ctl().last_action).left(6000))
 			note("native",str(ui.theatre.ctl().material._owner._native_world.object_shard_status() if ui.theatre.ctl().material._owner._native_world.has_method("object_shard_status") else "").left(4000))
 	var file := FileAccess.open(out.path_join("run.json"),FileAccess.WRITE)
-	file.store_string(JSON.stringify({"rows":rows,"notes":notes,"fault":fault}))
+	file.store_string(JSON.stringify({"rows":rows,"frames":frames,"notes":notes,"fault":fault}))
 	file.close()
 	host.queue_free()
 	await process_frame

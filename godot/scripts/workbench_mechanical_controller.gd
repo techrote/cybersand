@@ -353,8 +353,16 @@ var worker_submissions: int = 0
 var worker_late: int = 0
 
 
+# A scenario without actors may let the World step while a frame is drawn. What
+# it does between turns then belongs in turn_finished, where no loan is open.
+var overlap_alone: bool = false
+signal turn_finished
+
+
 func uses_worker() -> bool:
-	return _background and active() and _actors != null
+	if not active(): return false
+	if _actors != null: return _background
+	return overlap_alone and OS.get_name() == "Windows" and DisplayServer.get_name() != "headless"
 
 
 func has_provisional_step() -> bool:
@@ -377,7 +385,10 @@ func _collect_if_ready() -> void:
 func physics_tick() -> void:
 	if not active(): return
 	if material.pending():
-		_collect_if_ready()
+		# Alone, the World step is the only thing this turn waits for, and it is
+		# nearly done: waiting costs less than drawing the same turn again.
+		if _actors == null: _finish_turn(material.collect(),false,_pending_started,weakref(self))
+		else: _collect_if_ready()
 		if not active(): return
 		if material.pending():
 			worker_late += 1
@@ -398,7 +409,9 @@ func physics_tick() -> void:
 		if _last_frame != frame:
 			_last_frame = frame
 			_opportunities = 0
-		if _opportunities >= 2:
+		# Over budget, a scene with nobody to control slows down rather than skip:
+		# every turn it takes is drawn.
+		if _opportunities >= (1 if _actors == null and uses_worker() else 2):
 			throttled_callbacks += 1
 			return
 		_opportunities += 1
@@ -415,7 +428,7 @@ func _run_turn(single: bool) -> void:
 	var started: int = Time.get_ticks_usec()
 	var lifetime: WeakRef = weakref(self)
 	var commands: Array[Dictionary] = []
-	var overlap: bool = uses_worker() and not single and host._workbench_actor_frame.has("completed_parts")
+	var overlap: bool = uses_worker() and not single and (_actors == null or host._workbench_actor_frame.has("completed_parts"))
 	var interval: Dictionary = material.advance(segment_count,commands,overlap)
 	if lifetime.get_ref() == null or _closing: return
 	if interval.get("pending",false):
@@ -471,6 +484,7 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 		if single: _actors.set_suspended(true)
 	if single: bench.step_requested = false
 	_presentation_dirty = true
+	turn_finished.emit()
 
 func _accept_shared_response(serial: int, packet: Dictionary) -> String:
 	if not active() or not is_instance_valid(_actors) or _actors != host.physical_actor_session:
@@ -772,7 +786,7 @@ func _refresh_controls() -> void:
 			selected.id,selected.get("structural",0),selected.get("mass",0.0),selected.get("inertia",0.0),
 			selected.get("geometry_revision",0),selected.get("applied_physics_revision",0),"sleeping" if selected.get("sleeping",false) else "awake"]
 	if _diagnostics != null and _diagnostics.button_pressed:
-		if _background:
+		if uses_worker():
 			_inspector.text += "\nStructures worker · %d sent · %d busy callbacks" % [worker_submissions,worker_late]
 		_inspector.text += "\nShared catch-up callbacks skipped %d" % throttled_callbacks
 		_inspector.text += "\nWorld generation %d · lease %d · native workers %s\nLast interval %s µs · last outcome %s" % [
