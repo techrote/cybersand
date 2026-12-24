@@ -86,39 +86,43 @@ per platform. A failed execution plan must leave both required coverage
 aggregates failed with an explicit missing-plan diagnostic; it cannot become a
 successful skipped gate.
 
-### Measured case estimates and one wave of jobs — 23 December 2026
+### Overlapping cases, warm caches and cheap reruns — 24 December 2026
 
-**Current:** `main` run 51418312341 needed 71 Linux and 70 Windows shards because
-the 32-case cap, not the work, set the count. The repository's 40 hosted runners
-are shared with every other workflow, so its last shard started 33 minutes in.
-Most cases also carried the 15-second default estimate, while several real cases
-took 12 to 27 minutes.
+**Current:** `main` run 51418312341 took 61 minutes and 1,001 runner minutes. A 32-case cap
+made 141 jobs wait for 40 shared runners, each four-core runner ran one case at a time,
+hosted Windows compiled the same shaders again for nearly every graphical case, and
+every shard waited for a pinned library to be rebuilt.
 
-- [`godot_case_seconds.json`](../../tools/ci/godot_case_seconds.json) holds the
-  median recorded seconds and the largest recorded evidence size of every case for
-  each platform. These replace the earlier hand-written hints. A new case keeps the
-  15-second default until refreshed.
-- A few ObjectShard cases write 500 to 700 MiB of logs. The planner keeps the expected
-  evidence of a shard below 750 MiB, because the unchanged artifact transport refuses
-  more than 1 GiB. This was found when two trial shards exceeded that limit.
-- A shard may hold up to 256 cases. Each case still has its own process, profile,
-  log, watchdog and verdict, and both coverage readers still require every case once.
-- The planner prefers at most 20 shards per platform, the workflow's `max-parallel`,
-  because a shard beyond that waits for an earlier one to finish. It exceeds 20 only
-  when case capacity or the hosted execution boundary requires it.
-- At this inventory the plan is 14 Linux and 20 Windows shards. The longest
-  indivisible case, `test_pixelboats_large_world`, bounds the finish time.
-- Cases on hosted Windows share one desktop. After each case the runner returns the
-  mouse pointer to its starting position and logs which case moved it, so a case that
-  warps the real pointer cannot change a later case.
-- A shard with failures writes each case, its status and its first error to the job
-  summary, including cases that exit 0 but are recorded as failed or skipped.
+- **Shards.** [`godot_case_seconds.json`](../../tools/ci/godot_case_seconds.json) holds measured
+  seconds, evidence size and busy cores per case. The planner prefers one wave of jobs: 18
+  Linux and 22 Windows, the workflow's `max-parallel`. It keeps a shard's expected evidence
+  below 750 MiB, because the unchanged artifact transport refuses more than 1 GiB.
+- **Overlap.** Headless single-process cases share up to three cores. Graphical, linked and
+  listed `alone` cases run alone. Overlap never decides a failure: such a case runs again
+  alone, that run is its result, and the job summary names it. Add it to `alone` by
+  refreshing the estimates.
+- **Split cases.** `SPLIT_CASES` deals the independent items of a long fixture to several
+  cases by position (`godot/tests/support/case_part.gd`), so a new item always runs once.
+  The coast voyage runs as three overlapping legs; `full-coast-voyage.yml` keeps the
+  uninterrupted voyage on every push to `main`, where nobody waits for it.
+- **Caches.** SCons reuses `godot-cpp` objects only for identical source, headers and command;
+  the CyberSand extension is always compiled fresh. Each shard keeps the shaders it compiled.
+  Godot reuses one only for its exact source, options and driver.
+- **Reruns.** *Re-run failed jobs* repeats only what did not pass.
+  [`godot_shard_resume.py`](../../tools/ci/godot_shard_resume.py) reuses a case only from the same
+  run, source, runtime and assignment, and keeps the original receipt beside it. Both coverage
+  readers check every reused row against that receipt. *Re-run all jobs* repeats everything.
+- **Failures** are annotated as soon as they are decided and listed in the job summary.
+- **Desktop.** Hosted Windows cases share one desktop, so the runner returns the mouse
+  pointer to its starting position after each case that runs alone.
+- **Documentation.** The material catalogue tests run in three jobs through
+  [`run_unittests_parallel.py`](../../tools/ci/run_unittests_parallel.py), which fails unless every
+  assigned test ran exactly once.
 
-One failed shard now reruns more cases than before. Refresh the estimates from the
-unopened shard artifact zips of complete passing runs when the balance drifts:
+Refresh the estimates from the unopened shard artifact zips of a complete passing run:
 
 ```sh
-python3 tools/ci/refresh_godot_case_seconds.py --root <run-a-zips> --root <run-b-zips>
+python3 tools/ci/refresh_godot_case_seconds.py --root <run-zips>
 ```
 
 ### Complete tested-source ancestry and bounded recovery
@@ -727,6 +731,8 @@ python3 tools/ci/test_execution_policy.py
 python3 tools/ci/test_execution_telemetry.py
 python3 tools/ci/test_godot_job_plan.py
 python3 tools/ci/test_refresh_godot_case_seconds.py
+python3 tools/ci/test_godot_shard_execution.py
+python3 tools/ci/test_run_unittests_parallel.py
 python3 tools/ci/test_verify_linux_godot_shards.py
 python3 tools/ci/test_performance_history.py
 python3 tools/ci/test_native_watchdogs.py

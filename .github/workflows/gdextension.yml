@@ -469,7 +469,7 @@ jobs:
     timeout-minutes: ${{ fromJSON(needs.execution-plan.outputs.windows_job_minutes) }}
     strategy:
       fail-fast: false
-      max-parallel: 26
+      max-parallel: 22
       matrix: ${{ fromJSON(needs.execution-plan.outputs.windows_matrix) }}
     defaults:
       run:
@@ -799,7 +799,7 @@ jobs:
     timeout-minutes: ${{ fromJSON(needs.execution-plan.outputs.linux_job_minutes) }}
     strategy:
       fail-fast: false
-      max-parallel: 14
+      max-parallel: 18
       matrix: ${{ fromJSON(needs.execution-plan.outputs.linux_matrix) }}
     steps:
       - name: Check out exact source

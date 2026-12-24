@@ -57,7 +57,8 @@ def collect(roots: list[Path]) -> dict:
     seconds: dict = {platform: {} for platform in RECEIPTS.values()}
     evidence: dict = {platform: {} for platform in RECEIPTS.values()}
     cores: dict[str, float] = {}
-    alone = set(scheduling.lane_estimates()[1])
+    committed, alone = scheduling.lane_estimates()
+    alone = set(alone)
     runs = set()
     for root in roots:
         for path in sorted(root.glob("*.zip")):
@@ -67,7 +68,7 @@ def collect(roots: list[Path]) -> dict:
                 seconds[platform].setdefault(name, []).append(row["seconds"])
                 # Only Linux observes a process's processor time. A child compiler is not in it.
                 busy = (row.get("resources") or {}).get("cpu_seconds")
-                if busy and row["seconds"] >= 5:
+                if busy and row["seconds"] >= 5 and not row.get("overlapped"):  # Sharing hides real demand.
                     cores[name] = max(cores.get(name, 0), busy / row["seconds"])
                 if row.get("overlapped_attempt"):
                     alone.add(name)
@@ -76,8 +77,9 @@ def collect(roots: list[Path]) -> dict:
         raise ValueError("Both platforms need original shard receipts")
     # Time balances on the typical run; evidence must fit on the largest one.
     return {"schema": scheduling.CASE_SECONDS_SCHEMA, "source_runs": sorted(runs),
-            "lanes": {name: min(float(scheduling.LANES), round(value * 2) / 2)
-                      for name, value in sorted(cores.items()) if value >= 1.25},
+            "lanes": {name: value for name, value in sorted({**{
+                name: value for name, value in committed.items() if name in seconds["linux"] and name not in cores},
+                **{name: round(value * 2) / 2 for name, value in cores.items() if value >= 1.25}}.items())},
             "alone": sorted(alone),
             "seconds": {platform: {name: max(0.1, round(statistics.median(values), 1)) for name, values in cases.items()}
                         for platform, cases in seconds.items()},

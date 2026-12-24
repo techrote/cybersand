@@ -115,8 +115,8 @@ jobs:
         run: |
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/material_catalogue/compatibility.py --check
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/material_catalogue/compiler.py --check
-          # Aggregate suite compiles and executes multiple independent native Worlds.
-          timeout "$(python3 tools/ci/execution_policy.py seconds native_suite_seconds)" python3 -m unittest discover -s tools/material_catalogue -p 'test_*.py'
+          # The complete test suite runs in the material-catalogue jobs below.
+          python3 tools/ci/test_run_unittests_parallel.py
           timeout "$(python3 tools/ci/execution_policy.py seconds operation_seconds)" python3 tools/material_catalogue/check_native_parity.py --output build/material-catalogue/native-parity.json
       - name: Check LCB scenario definitions and registry are source-derived
         run: |
@@ -167,3 +167,27 @@ jobs:
           path: workspace/source/build/material-catalogue/
           if-no-files-found: ignore
           retention-days: 90
+
+  material-catalogue:
+    # The same discovered tests as one process ran for half an hour. Every share
+    # proves that each of its tests ran once; the control above proves the shares
+    # together are the complete directory.
+    name: material catalogue tests ${{ matrix.share }}/3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        share: [1, 2, 3]
+    steps:
+      - name: Check out current source and complete audited history
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          lfs: true
+          fetch-depth: 0
+      - name: Run this share of the material catalogue tests
+        run: |
+          timeout "$(python3 tools/ci/execution_policy.py seconds native_suite_seconds)" \
+            python3 tools/ci/run_unittests_parallel.py tools/material_catalogue \
+            --seconds tools/material_catalogue/test_class_seconds.json --shard "${{ matrix.share }}/3"
