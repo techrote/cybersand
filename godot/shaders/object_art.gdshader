@@ -12,11 +12,12 @@ uniform vec2 world_origin = vec2(0.0);
 uniform vec2 cells_per_pixel = vec2(1.0);          // overlay pixels to World cells
 varying vec2 place;
 void vertex() { place = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy; }
-float there(sampler2D from, vec2 uv) { return uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0 ? 0.0 : textureLod(from, uv, 0.0).a; }
+float within(vec2 uv, float alpha) { return uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0 ? 0.0 : alpha; } // The engine reports an error when TEXTURE is handed to a function.
 void fragment() {
 	vec4 own = texture(TEXTURE, UV); if (own.a < 0.01) discard;
 	vec2 step_ = TEXTURE_PIXEL_SIZE, middle = (floor(UV / step_) + vec2(0.5)) * step_;
-	vec2 slope = vec2(there(TEXTURE, middle - vec2(step_.x, 0.0)) - there(TEXTURE, middle + vec2(step_.x, 0.0)), there(TEXTURE, middle - vec2(0.0, step_.y)) - there(TEXTURE, middle + vec2(0.0, step_.y)));
+	vec2 l = middle - vec2(step_.x, 0.0), r = middle + vec2(step_.x, 0.0), u = middle - vec2(0.0, step_.y), d = middle + vec2(0.0, step_.y);
+	vec2 slope = vec2(within(l, textureLod(TEXTURE, l, 0.0).a) - within(r, textureLod(TEXTURE, r, 0.0).a), within(u, textureLod(TEXTURE, u, 0.0).a) - within(d, textureLod(TEXTURE, d, 0.0).a));
 	vec2 t = UV / step_, across = dFdx(t), down = dFdy(t), wx = dFdx(place), wy = dFdy(place);
 	vec2 px = across / (abs(wx.x) > 1e-6 ? wx.x : 1.0), py = down / (abs(wy.y) > 1e-6 ? wy.y : 1.0), tilt = -slope * 0.55;
 	tilt = vec2(dot(px, tilt) / max(length(px), 1e-4), dot(py, tilt) / max(length(py), 1e-4)); vec3 n = normalize(vec3(tilt, 1.0));
