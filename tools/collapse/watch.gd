@@ -104,6 +104,8 @@ func watch() -> void:
 	if job.has("slices"): ui.theatre.slices = [[90.0,210.0,210.0],[120.0,280.0,420.0],[140.0,330.0,540.0],[200.0,420.0,700.0]][int(job.slices)]
 	ui.theatre.together = int(job.get("together",int(ui.theatre.together))) != 0
 	ui.theatre.swift = int(job.get("swift",1)) != 0
+	ui.theatre.crewed = int(job.get("crewed",1)) != 0
+	ui.theatre.idle = int(job.get("idle",0)) != 0
 	if job.has("rubble"): ui.theatre.rubble = Vector3i(int(job.rubble),int(job.rubble),int(job.rubble))
 	if not ui.theatre.start(str(job.get("show","west")),str(job.get("tier","show")),false,int(job.get("fall",0))):
 		note("refused",ui.message)
@@ -223,7 +225,7 @@ func finish() -> void:
 			note("action",str(ui.theatre.ctl().last_action).left(6000))
 			note("native",str(ui.theatre.ctl().material._owner._native_world.object_shard_status() if ui.theatre.ctl().material._owner._native_world.has_method("object_shard_status") else "").left(4000))
 	var file := FileAccess.open(out.path_join("run.json"),FileAccess.WRITE)
-	file.store_string(JSON.stringify({"rows":rows,"frames":frames,"costs":costs,"notes":notes,"fault":fault}))
+	file.store_string(JSON.stringify({"crew":ui.theatre.crew.log if ui != null else [],"refused":ui.theatre.crew.refused if ui != null else {},"rows":rows,"frames":frames,"costs":costs,"notes":notes,"fault":fault}))
 	file.close()
 	host.queue_free()
 	await process_frame

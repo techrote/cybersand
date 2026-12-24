@@ -28,7 +28,17 @@ SHOWS = [('west', 'Twist', 'Acid takes the west columns near the ground. The wes
          ('crown', 'Pancake', 'Acid takes the columns under the top floors. They come down on everything below.', lambda z: [(z['west'], 'acid', 'water'), (z['crown'], 'water', 'acid')], .90, .05, .30),
          ('control', 'Control', 'The same tower with water where the acid was. Nothing should happen.', lambda z: [(z['west'], 'acid', 'water')], .30, .06, .20)]
 TIERS = [('show', 'Show', 'The tuned scene.', lambda z: []),
+         ('crew', 'Crew', 'The same tower with four machines in it, pushing back at what falls on them.', lambda z: []),
          ('stress', 'Stress', 'Harder on purpose: both acid rooms, a flooded metro and a full roof pool.', lambda z: [(z['west'], 'water', 'acid'), (z['crown'], 'water', 'acid'), (z['metro'], None, 'water'), (z['pool'], None, 'water')])]
+# Machines in the wreck, each holding the controls a player would. Turns count from Play.
+CREW = [dict(name='Scout', model='pixeltank_scout_virtual', kind='tracks', tune='hot', at=[262, GROUND], stands=True, say='Goes down with the plaza, is buried, and digs itself out.',
+             program=[{'from': 430, 'until': 620, 'do': 'drive left', 'way': [-1, 0]}, {'from': 620, 'until': 820, 'do': 'drive right', 'way': [1, 0]}, {'from': 820, 'until': 9999, 'do': 'drive left', 'way': [-1, 0]}]),
+        dict(name='Gyrocrate', model='gyrocrate', kind='flywheel', tune='hot', at=[676, GROUND], stands=True, say='Caught under the skybridge. Winds up and grinds against the jam.',
+             program=[{'from': 380, 'until': 600, 'do': 'twist right', 'way': [1, 0]}, {'from': 600, 'until': 820, 'do': 'twist left', 'way': [-1, 0]}, {'from': 820, 'until': 9999, 'do': 'twist right', 'way': [1, 0]}]),
+        dict(name='Wisp', model='pxf_wisp', kind='lander', heavier=40, stronger=60, at=[190, 400], say='Leans on a slab under full thrust.',
+             program=[{'from': 0, 'until': 400, 'do': 'hover', 'to': [190, 400]}, {'from': 400, 'until': 480, 'do': 'line up', 'to': [250, 490]}, {'from': 480, 'until': 9999, 'do': 'push right', 'to': [900, 505], 'force': 460}]),
+        dict(name='Surveyor', model='surveyor', kind='hover', at=[655, 330], say='Holds its post beside the tower while the tower comes down past it, and on it.',
+             program=[{'from': 0, 'until': 9999, 'do': 'hold post', 'to': [655, 330]}])]
 class Tower:
     def __init__(s): s.p = Plane(W, H); s.modules, s.joints, s.zones, s.g = [], [], {}, rng(24)
     # ---- parts
@@ -178,7 +188,7 @@ if __name__ == '__main__':
     s = draw(); bad = finish(s); raw = s.p.a.astype('<u2').tobytes(); OUT.mkdir(parents=True, exist_ok=True); (OUT/'theatre.play').write_bytes(zlib.compress(raw, 9))
     ids = lambda m: ID[m] if m else 0
     flat = lambda rows: [[*map(int, at), int(ids(a)), int(ids(b))] for at, a, b in rows]
-    shows = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones)), bear=b, crush=c, impact=i) for k, n, t, sw, b, c, i in SHOWS]; tiers = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones))) for k, n, t, sw in TIERS]
+    shows = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones)), bear=b, crush=c, impact=i) for k, n, t, sw, b, c, i in SHOWS]; tiers = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones)), **({'crew': CREW} if k == 'crew' else {})) for k, n, t, sw in TIERS]
     d = dict(format='cybersand-collapse-theatre', version=1, id='theatre', title='Collapse Theatre', extent=[W, H], ground=GROUND, shots=SHOTS, shows=shows, tiers=tiers, modules=s.modules, joints=s.joints, play=dict(file='theatre', bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()))
     (OUT/'theatre.json').write_text(json.dumps(d, separators=(',', ':'))+'\n', 'utf8', newline='\n')
     print(len(s.modules), 'modules', sum(m['mass'] for m in s.modules), 'cells in them;', len(s.joints), 'joints;', (OUT/'theatre.play').stat().st_size, 'bytes'); print('\n'.join('  ! '+b for b in bad) or '  every module is one piece and small enough')

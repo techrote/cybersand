@@ -12,6 +12,7 @@ extends Control
 ## Every blow is read from the momentum the pieces really lost.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Model = preload("res://scripts/workbench_structure_model.gd")
+const Crew = preload("res://scripts/workbench_collapse_crew.gd")
 const Coherent: Array = preload("res://scripts/workbench_mechanical_material.gd").COHERENT_MATERIAL_IDS
 const FILE := "res://data/collapse/theatre.json"
 const META := &"cybersand_collapse_theatre"
@@ -55,6 +56,9 @@ var together := true       # Every piece that is due a new outline gets it on th
 var shed := 160            # Parts of this many cells or fewer are rubble from the start, never bodies.
 var rubble := Vector3i(40,30,40) # Cells of rubble left of a hundred crushed, chipped off, cut. The rest is destroyed.
 var swift := true          # Liquids and rubble fall several cells a turn, as fast as what they fall with.
+var crew: RefCounted = Crew.new()
+var crewed := true         # For measurements: the same tier without its machines.
+var idle := false          # The same, with nobody at the controls.
 var _cut_free := {}
 var _specks_alone := false # The engine clears them itself.
 var _bears := {}           # module -> the load its own walls were built to pass on
@@ -262,6 +266,7 @@ func start(show_name: String, chosen_tier: String = "show", play: bool = true, w
 	if data.is_empty(): return wb.refuse("The Collapse Theatre file is missing or from another version.")
 	var law: String = water if not water.is_empty() else str(choice(data.tiers,chosen_tier).get("water","wave"))
 	var doc := build(data,_water_policy(law))
+	Crew.enlist(doc,choice(data.tiers,chosen_tier).get("crew",[]) if crewed else [])
 	if choice(data.shows,show_name).is_empty() or choice(data.tiers,chosen_tier).is_empty(): return wb.refuse("No such show: "+show_name+", "+chosen_tier)
 	var sheet := cells(data)
 	if sheet.is_empty(): return wb.refuse("The tower's cells are damaged.")
@@ -329,6 +334,8 @@ func _adopt(request: Dictionary) -> void:
 	pieces.clear()
 	waiting.clear()
 	waits.clear()
+	crew.muster(choice(data.tiers,tier).get("crew",[]) if crewed else [])
+	if idle: for member: Dictionary in crew.members: member.program = [] if member.kind in ["tracks","flywheel"] else member.program.slice(0,1).map(func(row: Dictionary) -> Dictionary: return row.merged({"until":99999},true))
 	_cut_free.clear()
 	_strain.clear()
 	_crushed_at = -CRUSH_APART
@@ -368,12 +375,14 @@ func _adopt(request: Dictionary) -> void:
 
 func _opening() -> void:
 	if wb.applied.is_empty() or wb.busy() or not wb.host.paused: return
+	if not crew.members.is_empty() and wb.host.physical_actor_session == null: return
 	wb.host.prepare_workbench_mechanics()
 	if not ctl().active():
 		if ctl()._enable_pending or Time.get_ticks_msec() < _next_try: return
 		_next_try = Time.get_ticks_msec()+80
 		_tries += 1
 		ctl().set_body_capacity(slots)
+		if ctl()._mixed != null: ctl()._mixed.button_pressed = not crew.members.is_empty()
 		if _tries > 60:
 			_say("The tower could not be opened: "+str(wb.message),9000)
 			phase = Phase.OFF
@@ -391,6 +400,7 @@ func _opening() -> void:
 	if not ctl().turn_finished.is_connected(_turn_finished): ctl().turn_finished.connect(_turn_finished)
 	wb.workspace_layout.set_collapsed(true)
 	wb.set_camera(0)
+	if not crew.members.is_empty(): wb.release_pilot() # The idle keyboard would hold one of them still.
 	phase = Phase.READY
 	ctl()._overlay.layer.warm()
 	_set_speed(_speed)
@@ -420,7 +430,8 @@ func _turn_finished() -> void:
 	_read_joints(tick)
 	_let_go(model.advance())
 	_one_edit(tick)
-	ctl().segment_count = _substeps()
+	if crew.members.is_empty(): ctl().segment_count = _substeps() # Machines keep their own four.
+	elif is_instance_valid(wb.host.physical_actor_session): crew.step(wb.host.physical_actor_session,tick,wb.pilot_id())
 
 
 # A turn is one sixtieth of a second however it is divided. Divide it so that no
