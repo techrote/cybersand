@@ -9,12 +9,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2022]
+        os: [windows-2022]
         what: [voyage, "test_palette_material_domain_render,test_palette_material_domain_masks_batch5_render", "test_workbench_canvas,test_pixelboats_large_world_display,test_workbench_display_control", "test_megaflora_performance_app"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     defaults: {run: {shell: bash}}
     steps:
+      - if: runner.os == 'Windows'
+        run: git config --global core.longpaths true
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Prepare
         run: |
