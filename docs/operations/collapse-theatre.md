@@ -49,8 +49,8 @@ crushed and pieces that came to rest.
 And in the second list:
 
 - **Crew.** Four machines push back at the wreck. A Scout goes down with the plaza and
-  tries to drive out, a Gyrocrate grinds into the jam where the annex lands, a heavy
-  Wisp rams the heap, and a Surveyor holds its post beside the annex while it falls.
+  tries to drive out, a Gyrocrate grinds against the jam under the skybridge, a heavy
+  Wisp rams the heap, and a Surveyor is swatted off its post by the hung plant room.
   A driver only holds the controls a player would. The wreck mostly wins: it stops,
   shoves and buries them.
 - **Stress.** Both acid rooms at once, a flooded metro and a full roof pool.
