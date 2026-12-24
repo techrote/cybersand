@@ -416,9 +416,17 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 		var compact_ready: Dictionary = _m5_micro_destination.validate_before_interval()
 		if not compact_ready.get("accepted",false):
 			return compact_ready
-	var synchronized: Dictionary = synchronize_population()
-	if not synchronized.get("accepted",false):
-		return synchronized
+	# The last turn closed on exactly this: every piece placed, every part looked for.
+	# If nothing was asked of native since, only the solver's own answer is still due.
+	var settled: bool = not _settled.is_empty() and not _m5_enabled and _native_world.object_shard_answers() == _settled
+	_settled = PackedInt64Array()
+	if settled:
+		_terrain_read = false
+		if not _terrain_read_back(): return _material_hold("material_terrain_current_readback")
+	else:
+		var synchronized: Dictionary = synchronize_population()
+		if not synchronized.get("accepted",false):
+			return synchronized
 	if not commands.is_empty():
 		var submitted: Dictionary = submit_commands({"generation":_generation,"roster_revision":_roster_revision,
 			"sequence":_accepted_sequence + 1,"target_step":_manual_step_count + 1,"commands":commands})
@@ -451,6 +459,7 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 
 
 var _closing_turn: bool = false
+var _settled := PackedInt64Array() # What native had answered when the last turn closed.
 var _shared_steps: int = 1 # The solver steps native was last told one motion stands for.
 
 
@@ -467,6 +476,8 @@ func finish_material_interval() -> Dictionary:
 		completed["continuation"] = continued
 		completed["accepted"] = false
 		completed["reason"] = "completed_interval_population_pending"
+	elif str(continued.get("reason","")) == "material_population_current" and _native_world.has_method("object_shard_answers"):
+		_settled = _native_world.object_shard_answers()
 	return completed
 
 

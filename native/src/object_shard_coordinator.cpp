@@ -416,7 +416,7 @@ std::uint64_t Coordinator::world_material_revision() const noexcept {
     return world_ && world_->object_shard_mutations_ ? world_->object_shard_mutations_->revision() : 0;
 }
 Result Coordinator::finish(Result r) noexcept {
-    last_result_ = r;
+    last_result_ = r;++answers_;
     if (r.outcome != Outcome::Accepted && r.outcome != Outcome::Anchored && r.outcome != Outcome::Busy) ++metrics_.refusals;
     return r;
 }
@@ -2185,6 +2185,50 @@ void Coordinator::refresh_admission(std::uint32_t work) {
     discovery_->clear_dirty();
 }
 
+// A bite out of something that stands sets off a survey of all of it. With a pace
+// set, bites are surveyed together; an edit or a waiting part never waits.
+bool Coordinator::survey_waits() const noexcept {
+    return geometry_pace_!=0 && !survey_now_ && admission_.census_complete && admission_.eligible==0 && !discovery_->dirty() &&
+        world_->object_shard_mutations_->pending()!=0 && last_owner_tick_-survey_tick_<geometry_pace_/2U;
+}
+
+std::uint32_t Coordinator::survey_step() {
+    if (admission_.census_complete || !survey_now_) survey_tick_=last_owner_tick_;
+    ++admission_calls_;
+    std::uint32_t work=0;std::int64_t x{},y{};
+    const auto b=config_.world_bounds;
+    while (work<config_.discovery_budget && world_->object_shard_mutations_->pop(x,y)) {
+        const auto changed=static_cast<std::uint32_t>((y-b.y)*b.width+x-b.x);
+        const bool structural=structural_material_supported(world_->stored_material(x,y));
+        discovery_->structure_changed(changed,structural);
+        if (structural || !discovery_->peel(changed)) discovery_->invalidate(changed);
+        ++work;
+    }
+    if (world_->object_shard_mutations_->pending()==0) {
+        const auto before=discovery_->visited_cells();
+        work+=discovery_->advance(config_.discovery_budget-work,metrics_.promotions,[&](std::uint32_t at) {
+            return world_->stored_material(b.x+at%b.width,b.y+at/b.width);
+        });
+        metrics_.discovered_cells+=discovery_->visited_cells()-before;
+    }
+    refresh_admission(work);
+    return work;
+}
+
+// The search for loose parts, as far as it goes without choosing one. Whoever has the
+// World after its tick may do it there, so that the owner finds it done.
+void Coordinator::survey_ahead() {
+    if (!attached_ || geometry_pace_==0 || quarantined_ || paused() || world_->has_failed() || world_->is_tick_in_progress() ||
+        world_->completed_tick_index()==0 || world_->object_shard_mutations_->exhausted()) return;
+    ScopedTime timing{metrics_.discovery_ns};
+    constexpr int kSteps=200;
+    for (int step=0;step<kSteps;++step) {
+        if (survey_waits() || admission_calls_>std::numeric_limits<std::uint64_t>::max()-9 || discovery_->exhausted()) return;
+        if (admission_.census_complete && !discovery_->dirty() && world_->object_shard_mutations_->pending()==0) return;
+        (void)survey_step();
+    }
+}
+
 Result Coordinator::prepare_next() {
     ScopedTime timing{metrics_.discovery_ns};
     if (next_transaction_==std::numeric_limits<std::uint64_t>::max()) return finish({Outcome::GenerationExhausted});
@@ -2217,34 +2261,12 @@ Result Coordinator::prepare_next() {
         // A refused split retains its complete compound body and continues
         // play. Another smaller detached World component may still fit.
     }
-    // A bite out of something that stands sets off a survey of all of it. With a pace
-    // set, bites are surveyed together; an edit or a waiting part never waits.
-    if (geometry_pace_!=0 && !survey_now_ && admission_.census_complete && admission_.eligible==0 && !discovery_->dirty() &&
-        world_->object_shard_mutations_->pending()!=0 && last_owner_tick_-survey_tick_<geometry_pace_/2U)
-        return finish({Outcome::Busy,{},0,Phase::Empty,"Survey waits for more bites"});
-    if (admission_.census_complete || !survey_now_) survey_tick_=last_owner_tick_;
+    if (survey_waits()) return finish({Outcome::Busy,{},0,Phase::Empty,"Survey waits for more bites"});
     if (admission_calls_>std::numeric_limits<std::uint64_t>::max()-9) return finish({Outcome::GenerationExhausted});
-    ++admission_calls_;
     const bool cached=admission_.census_complete && !discovery_->dirty() &&
         world_->object_shard_mutations_->pending()==0;
     const auto old_slots=admission_slots_,old_area=admission_area_;
-    std::uint32_t work=0;std::int64_t x{},y{};
-    const auto b=config_.world_bounds;
-    while (work<config_.discovery_budget && world_->object_shard_mutations_->pop(x,y)) {
-        const auto changed=static_cast<std::uint32_t>((y-b.y)*b.width+x-b.x);
-        const bool structural=structural_material_supported(world_->stored_material(x,y));
-        discovery_->structure_changed(changed,structural);
-        if (structural || !discovery_->peel(changed)) discovery_->invalidate(changed);
-        ++work;
-    }
-    if (world_->object_shard_mutations_->pending()==0) {
-        const auto before=discovery_->visited_cells();
-        work+=discovery_->advance(config_.discovery_budget-work,metrics_.promotions,[&](std::uint32_t at) {
-            return world_->stored_material(b.x+at%b.width,b.y+at/b.width);
-        });
-        metrics_.discovered_cells+=discovery_->visited_cells()-before;
-    }
-    refresh_admission(work);
+    const auto work=survey_step();
     if (discovery_->exhausted()) return finish({Outcome::GenerationExhausted});
     if (!admission_.census_complete) return finish({Outcome::Busy,{},0,Phase::Empty,"Discovering: bounded complete-component census in progress"});
     survey_now_=false;

@@ -705,6 +705,10 @@ public:
     // several steps and told to the World once; a piece may then have come that
     // much further. 1, the default, is one step for one motion.
     static constexpr std::uint32_t kMotionShareMaximum=4;
+    void survey_ahead();
+    // Goes up with every call that was answered here. Equal numbers, an equal World
+    // revision: nothing was asked of this owner in between.
+    [[nodiscard]] std::uint64_t answers() const noexcept {return answers_;}
     bool set_motion_share(std::uint32_t steps) noexcept {
         if (!attached_ || steps==0 || steps>kMotionShareMaximum) return false;
         motion_share_=steps;return true;
@@ -1164,6 +1168,9 @@ private:
     std::uint64_t survey_tick_{};
     std::uint32_t speck_pace_{};
     void shatter_specks();
+    std::uint64_t answers_{};
+    [[nodiscard]] bool survey_waits() const noexcept;
+    std::uint32_t survey_step();
     std::uint32_t motion_share_{1};
     [[nodiscard]] contact::Envelope motion_envelope(const contact::MotionDomain& domain) const noexcept;
     std::array<std::uint32_t,3> rubble_keep_{100,100,100};

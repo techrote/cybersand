@@ -354,6 +354,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_head_flow", "material", "readiness"), &CyberNativeCellWorld::set_head_flow);
     ClassDB::bind_method(D_METHOD("set_growth_fall", "every_ticks"), &CyberNativeCellWorld::set_growth_fall);
     ClassDB::bind_method(D_METHOD("set_growth_anchor", "extent", "cells"), &CyberNativeCellWorld::set_growth_anchor);
+    ClassDB::bind_method(D_METHOD("object_shard_answers"), &CyberNativeCellWorld::object_shard_answers);
     ClassDB::bind_method(D_METHOD("object_shard_set_motion_share", "steps"), &CyberNativeCellWorld::object_shard_set_motion_share);
     ClassDB::bind_method(D_METHOD("object_shard_set_speck_pace", "ticks"), &CyberNativeCellWorld::object_shard_set_speck_pace);
     ClassDB::bind_method(D_METHOD("object_shard_keep_sides", "enabled"), &CyberNativeCellWorld::object_shard_keep_sides);
@@ -1566,6 +1567,16 @@ bool CyberNativeCellWorld::set_growth_fall(int every_ticks) {
 bool CyberNativeCellWorld::set_growth_anchor(const Vector2i& extent, const PackedByteArray& cells) {
     if (world_ == nullptr || world_->has_failed()) return false;
     return world_->set_growth_anchor({0, 0, extent.x, extent.y}, {cells.ptr(), static_cast<std::size_t>(cells.size())});
+}
+PackedInt64Array CyberNativeCellWorld::object_shard_answers() const {
+    PackedInt64Array result;
+    if (!shard_owner() || structures_in_flight_) return result;
+    const auto& owner = *shard_lab_->coordinator_;
+    result.push_back(static_cast<std::int64_t>(owner.answers()));
+    result.push_back(static_cast<std::int64_t>(owner.world_material_revision()));
+    result.push_back(static_cast<std::int64_t>(revision_));
+    result.push_back(static_cast<std::int64_t>(world_->completed_tick_index()));
+    return result;
 }
 bool CyberNativeCellWorld::object_shard_set_motion_share(int steps) {
     return !mechanical_mutation_fenced() && shard_owner() && steps>0 &&
