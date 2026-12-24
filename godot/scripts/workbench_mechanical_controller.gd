@@ -359,6 +359,7 @@ func _pump() -> bool:
 
 var _background: bool = OS.get_name() == "Windows" and (OS.get_cmdline_user_args().has("--structures-async") or OS.get_cmdline_user_args().has("--independent-simulation")) and DisplayServer.get_name() != "headless"
 var _pending_started: int = 0
+var _pending_frame: int = -1 # The drawn frame whose physics tick handed the World step over.
 var worker_submissions: int = 0
 var worker_late: int = 0
 
@@ -403,6 +404,11 @@ func _collect_if_ready() -> void:
 func physics_tick() -> void:
 	if not active(): return
 	if material.pending():
+		# A long frame owes several physics ticks at once. Waiting in the second for
+		# the World step the first began would leave nothing to draw beside.
+		if _actors == null and turns_a_frame <= 1 and _pending_frame == Engine.get_process_frames() and DisplayServer.get_name() != "headless":
+			throttled_callbacks += 1
+			return
 		# Alone, the World step is the only thing this turn waits for, and it is
 		# nearly done: waiting costs less than drawing the same turn again.
 		if _actors == null: _finish_turn(material.collect(),false,_pending_started,weakref(self))
@@ -451,6 +457,7 @@ func _run_turn(single: bool) -> void:
 	if lifetime.get_ref() == null or _closing: return
 	if interval.get("pending",false):
 		_pending_started = started
+		_pending_frame = Engine.get_process_frames()
 		worker_submissions += 1
 		if not RenderingServer.frame_post_draw.is_connected(_collect_if_ready):
 			RenderingServer.frame_post_draw.connect(_collect_if_ready)

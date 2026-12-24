@@ -344,6 +344,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_support_reaction_status", "full"),
         &CyberNativeCellWorld::object_shard_support_reaction_status, DEFVAL(false));
     ClassDB::bind_method(D_METHOD("object_shard_set_geometry_pace", "ticks"), &CyberNativeCellWorld::object_shard_set_geometry_pace);
+    ClassDB::bind_method(D_METHOD("object_shard_keep_sides", "enabled"), &CyberNativeCellWorld::object_shard_keep_sides);
     ClassDB::bind_method(D_METHOD("object_shard_set_crumble_limit", "cells"), &CyberNativeCellWorld::object_shard_set_crumble_limit);
     ClassDB::bind_method(D_METHOD("object_shard_set_contact_arrest", "enabled", "restitution"),
         &CyberNativeCellWorld::object_shard_set_contact_arrest);
@@ -1438,6 +1439,11 @@ bool CyberNativeCellWorld::object_shard_set_geometry_pace(int ticks) {
     if (!shard_owner() || ticks<0) return false;
     shard_lab_->coordinator_->set_geometry_pace(static_cast<std::uint32_t>(ticks));
     return true;
+}
+bool CyberNativeCellWorld::object_shard_keep_sides(bool enabled) {
+    if (mechanical_mutation_fenced() || !shard_owner() || !shard_lab_->coordinator_) return false;
+    shard_lab_->coordinator_->set_keep_sides(enabled);
+    return shard_lab_->coordinator_->keep_sides()==enabled;
 }
 
 bool CyberNativeCellWorld::object_shard_set_crumble_limit(int cells) {

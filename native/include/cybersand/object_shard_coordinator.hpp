@@ -429,6 +429,7 @@ struct Metrics {
     std::uint64_t exposure_overflows{}, stale_messages{}, mask_cells{}, sweep_samples{},ingress_blocked{};
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
     std::uint64_t relief_searches{}, relief_cells{}, relief_relocations{};
+    std::uint64_t sided_relocations{}, crowded_relocations{};
     std::uint64_t laid_bodies{}, laid_cells{}, laid_displaced{}, crumbled_bodies{}, crumbled_cells{}, geometry_deferrals{};
     std::uint64_t relocation_probes{}, relocation_probe_limit_hits{}, protected_contact_reorders{}, contact_arrests{},
         contact_touch_admissions{}, contact_embed_admissions{}, contact_persistent_arrests{},
@@ -703,6 +704,12 @@ public:
     // accepted pose with less velocity, and the complete cohort is planned again
     // under unchanged rules. Every round blocks at least one more owner; the last
     // resort blocks them all, which is the composition that is already live.
+    // Loose material a moving wall runs into stays on the side it was on: a full
+    // chamber falls with what is in it. Off, it goes to whatever space the bodies
+    // have just left, which may be behind the wall. Only when its own side has no
+    // room at all does it still go there. The compact debris route keeps the default.
+    void set_keep_sides(bool enabled) noexcept {keep_sides_=enabled && attached_;}
+    [[nodiscard]] bool keep_sides() const noexcept {return keep_sides_;}
     void set_displacement_block(bool enabled) noexcept {displacement_block_enabled_=enabled && attached_;}
     [[nodiscard]] bool displacement_block_enabled() const noexcept {return displacement_block_enabled_;}
     static constexpr double kDisplacementBlockRetained=0.5;
@@ -1114,14 +1121,16 @@ private:
     std::uint32_t crumble_cells_{kCrumbleCells};
     static constexpr int kReliefChain = 8;
     struct ReliefSource {
-        std::uint32_t at{},parent{},next{UINT32_MAX},tail{},cursor{},waiting{},exits{},cells{};
+        std::uint32_t at{},seed{},parent{},next{UINT32_MAX},tail{},cursor{},waiting{},exits{},cells{};
     };
     std::vector<std::uint8_t> relief_step_;   // 0 unseen, else 1 + direction walked, 5 for a source
     std::vector<std::uint16_t> relief_root_;  // the source whose search reached this cell
     std::vector<std::uint32_t> relief_seen_,relief_level_,relief_later_,relief_exits_;
     std::vector<ReliefSource> relief_sources_;
+    std::vector<std::uint32_t> crowded_; // Displaced cells with no room on their own side, this plan.
+    bool keep_sides_{};
     std::uint32_t relief_group(std::uint32_t source) noexcept;
-    Outcome relieve_displacement(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate);
+    Outcome relieve_displacement(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate,bool one_side);
     void clear_relief() noexcept;
     std::vector<std::uint8_t> reserved_destinations_;
     std::vector<std::uint8_t> ingress_exclusion_;

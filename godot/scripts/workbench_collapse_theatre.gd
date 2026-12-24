@@ -16,6 +16,7 @@ const Coherent: Array = preload("res://scripts/workbench_mechanical_material.gd"
 const FILE := "res://data/collapse/theatre.json"
 const META := &"cybersand_collapse_theatre"
 const TINT := Color("ff8a4c")
+const BODY_CHOICES: Array[int] = [16,24,32,48,64]
 const BODIES := 16         # Loose pieces at once, unless the show or the viewer says otherwise.
 const SPARE := 2           # Slots no floor is released into: a floor being crushed is two pieces for a moment.
 const HANG := 36           # Rows a piece may be taller than its room: the column that still hangs from it.
@@ -40,6 +41,7 @@ var tier := "show"
 var slots := BODIES       # What this World was opened with.
 var bodies := 0            # What the viewer asked for. 0 leaves it to the tier.
 var waits := PackedInt32Array() # Turns each failed floor stood before a body was free for it.
+var water := ""            # The viewer's choice of Water law, or the tier's.
 var fall := 0              # 0 is the tower as drawn. Any other number is another one, a little stronger here and weaker there.
 var events: Array = []
 var pieces := {}           # body id -> what the show knows about it
@@ -74,6 +76,7 @@ var _card: PanelContainer
 var _bar: HBoxContainer
 var _sheet: Control
 var _sheet_shows: Array = []
+var _bar_shows: Array = []
 var _status: Label
 var _notice := ""
 var _notice_until := 0
@@ -104,6 +107,7 @@ func _open_when_ready() -> void:
 		if word.begins_with("--theatre-show="): show_id = word.trim_prefix("--theatre-show=")
 		if word.begins_with("--theatre-tier="): tier = word.trim_prefix("--theatre-tier=")
 		if word.begins_with("--theatre-fall="): fall = int(word.trim_prefix("--theatre-fall="))
+		if word.begins_with("--theatre-water="): water = word.trim_prefix("--theatre-water=")
 		if word.begins_with("--theatre-bodies="): bodies = int(word.trim_prefix("--theatre-bodies="))
 	if is_instance_valid(wb) and wb.is_inside_tree() and phase == Phase.OFF: start(show_id,tier,"--theatre-play" in OS.get_cmdline_user_args(),fall)
 
@@ -247,14 +251,15 @@ func _put_card_away() -> void:
 func start(show_name: String, chosen_tier: String = "show", play: bool = true, which: int = 0) -> bool:
 	if data.is_empty(): data = read()
 	if data.is_empty(): return wb.refuse("The Collapse Theatre file is missing or from another version.")
-	var doc := build(data,wb._liquids.bridge.default_liquid_policy())
+	var law: String = water if not water.is_empty() else str(choice(data.tiers,chosen_tier).get("water","wave"))
+	var doc := build(data,_water_policy(law))
 	if choice(data.shows,show_name).is_empty() or choice(data.tiers,chosen_tier).is_empty(): return wb.refuse("No such show: "+show_name+", "+chosen_tier)
 	var sheet := cells(data)
 	if sheet.is_empty(): return wb.refuse("The tower's cells are damaged.")
 	sheet = dress(data,sheet,show_name,chosen_tier)
 	var error := Setup.validate(doc)
 	if not error.is_empty(): return wb.refuse(error)
-	var request := {"show":show_name,"tier":chosen_tier,"play":play,"fall":which,"speed":_speed,"bodies":bodies}
+	var request := {"show":show_name,"tier":chosen_tier,"play":play,"fall":which,"speed":_speed,"bodies":bodies,"water":water}
 	if wb.host.workbench_mechanical_active() or wb._mechanical_owner_retired():
 		wb.get_tree().set_meta(META,request)
 		if wb.host.workbench_restart(doc,{},sheet,false,"collapse-theatre"): return true
@@ -264,6 +269,20 @@ func start(show_name: String, chosen_tier: String = "show", play: bool = true, w
 	if not wb.apply(doc,false,0,false,false,{},sheet,false): return false
 	_adopt(request)
 	return true
+
+
+# Which law moves the Water. Wave Flow is the ordinary one. "pressure" is
+# PressureFlow with bulk transport: whole falling runs drop together, and air is
+# trapped, squeezed and drawn out as a gas of its own.
+func _water_policy(law: String) -> PackedInt32Array:
+	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
+	var options: Dictionary = wb.host.workbench_water_options
+	if law == "pressure":
+		for choice_: Dictionary in wb._liquids.bridge.liquid_policy_assignment_choices(policy,Setup.WATER):
+			if str(choice_.get("family","")) == "pressure_flow_v1" and str(choice_.get("variant","")) == "cached_dormant" and bool(choice_.get("accepted",false)): policy = PackedInt32Array(choice_.request)
+		options.merge({"workbench_wave_flow":false,"workbench_ballistic":true,"pressure_bulk_transport":true,"pressure_bulk_ballistic_pour":8,"pressure_bulk_inertia":true,"pressure_gas_cadence":4,"pressure_gas_atmosphere_recheck":8},true)
+	else: options["workbench_wave_flow"] = true
+	return policy
 
 
 func restart(play: bool = true) -> bool:
@@ -292,6 +311,7 @@ func _adopt(request: Dictionary) -> void:
 	tier = str(request.tier)
 	fall = int(request.get("fall",0))
 	bodies = int(request.get("bodies",0))
+	water = str(request.get("water",""))
 	slots = bodies if bodies > 0 else int(choice(data.tiers,tier).get("bodies",BODIES))
 	_autoplay = bool(request.play)
 	_speed = str(request.get("speed","Full speed"))
@@ -904,8 +924,8 @@ func _build_bar() -> void:
 	many.name = "Bodies"
 	many.focus_mode = Control.FOCUS_NONE
 	many.tooltip_text = "How many pieces may be loose at once. A floor that fails while all are taken stands until one is free. Choosing restarts the tower."
-	for count: int in ctl().BODIES: many.add_item("%d loose" % count,count)
-	many.select(maxi(0,ctl().BODIES.find(slots)))
+	for count: int in BODY_CHOICES: many.add_item("%d loose" % count,count)
+	many.select(maxi(0,BODY_CHOICES.find(slots)))
 	many.item_selected.connect(func(index: int) -> void: bodies = many.get_item_id(index); restart())
 	_bar.add_child(many)
 	_status = Label.new()
@@ -933,6 +953,10 @@ func _build_bar() -> void:
 
 func _refresh_bar() -> void:
 	if _bar == null: return
+	# Every new text is laid out again with the whole bar: ten times a second reads as well as sixty.
+	var now := [phase,wb.host.paused,directing,show_id,tier,ticks()/6 if not wb.host.paused else ticks()]
+	if now == _bar_shows: return
+	_bar_shows = now
 	_bar.get_parent().visible = phase in [Phase.READY,Phase.RUNNING]
 	var loose: int = history[-2] if history.size() > 1 else 0
 	var awake: int = history[-1] if history.size() > 1 else 0

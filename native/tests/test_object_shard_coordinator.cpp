@@ -2889,6 +2889,48 @@ void crushed_stone_slumps_and_built_stone_stands() {
     }
 }
 
+// A closed chamber half full of Lava falls faster than Lava does, and sways. What
+// is in it stays in it, and what lies outside is pushed aside, not let in.
+void a_falling_chamber_keeps_its_liquid() {
+    for (const bool keep:{false,true}) for (const auto liquid:{Material::Lava,Material::Oil,Material::Sand}) {
+        World owner;
+        owner.reserve_region({-32,-32,320,448});owner.reserve_temperature_region({-32,-32,320,448});
+        owner.set_simulation_region(RectI64{0,0,256,384});owner.configure_transient_obstacles({0,0,256,384},true);
+        (void)owner.tick();
+        auto config=small_config();config.world_bounds={0,0,256,384};
+        Coordinator attached(owner,config);attached.set_keep_sides(keep);
+        bool authored=true;
+        for (int y=20;y<56;++y) for (int x=100;x<148;++x) {
+            const bool wall=y<23 || y>=53 || x<103 || x>=145;
+            if (wall) authored=attached.edit(x,y,{Material::PaintedSteel}).outcome==Outcome::Accepted && authored;
+            else if (y>=34) authored=attached.edit(x,y,{liquid}).outcome==Outcome::Accepted && authored;
+        }
+        CHECK(authored);
+        const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+        if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) return;
+        const auto all=world_population(attached,liquid);CHECK(all==42*19);
+        std::uint64_t escaped=0;
+        for (int turn=0;turn<60;++turn) {
+            for (int part=0;part<2;++part) {
+                auto poses=next_poses(attached);
+                poses[0].y+=std::min(2.6,.05*turn);poses[0].x+=turn%30<15 ? .5 : -.5;poses[0].rotation+=turn%40<20 ? .006 : -.006;
+                CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+            }
+            CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+            const auto pose=attached.m4_owner_readback().bodies[0].pose;const auto frame=contact::frame({pose.x,pose.y,pose.rotation});
+            escaped=0;
+            for (int y=0;y<384;++y) for (int x=0;x<256;++x) if (owner.stored_material(x,y)==liquid) {
+                const auto local=contact::to_local(frame,{x+.5,y+.5});
+                escaped+=local.x<1 || local.y<1 || local.x>=47 || local.y>=35;
+            }
+        }
+        CHECK(world_population(attached,liquid)==all);
+        CHECK(keep ? escaped==0 : escaped>0);
+        if (keep) CHECK(attached.metrics().sided_relocations>200 && attached.metrics().crowded_relocations==0);
+    }
+}
+
 // Pieces are drawn into the mask by the World's idle workers. One or many, the
 // mask, the cells moved aside for it and every receipt are the same.
 void workers_draw_the_same_mask() {
@@ -5229,6 +5271,7 @@ int main() {
     settled_piece_is_laid_at_any_angle_and_wakes_when_undermined();
     loose_specks_are_only_crumbs_on_nothing();
     crushed_stone_slumps_and_built_stone_stands();
+    a_falling_chamber_keeps_its_liquid();
     workers_draw_the_same_mask();
     only_a_scrap_crumbles_and_every_cell_is_booked();
     crushed_floor_becomes_rubble_between_its_neighbours();

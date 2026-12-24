@@ -26,5 +26,5 @@ def tell(d):
     for e in ev[:int(os.environ.get('EVENTS', '40'))]: print('  t%-4d %s' % (e['tick'], {k: v for k, v in e.items() if k not in ('tick',)}))
     if d['fault']: print(str(N.get('why'))[:1500])
 if __name__ == '__main__':
-    k = dict(a.split('=', 1) for a in sys.argv[2:]); lit = k.pop('lit', '0') == '1'; t = int(k.pop('timeout', '100')); job = {q: (v if q in ('show', 'tier', 'speed', 'handback') else [int(i) for i in v.split(',')] if q == 'shots' else bool(int(v)) if q in ('ledger',) else int(v)) for q, v in k.items()}
+    k = dict(a.split('=', 1) for a in sys.argv[2:]); lit = k.pop('lit', '0') == '1'; t = int(k.pop('timeout', '100')); job = {q: (v if q in ('show', 'tier', 'speed', 'handback', 'water') else [int(i) for i in v.split(',')] if q == 'shots' else bool(int(v)) if q in ('ledger',) else int(v)) for q, v in k.items()}
     tell(run(sys.argv[1], t, lit, **job))

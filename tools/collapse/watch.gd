@@ -34,7 +34,7 @@ func until(what: Callable, label: String, ms: int = 40000) -> bool:
 	var end := Time.get_ticks_msec()+ms
 	while not what.call():
 		if Time.get_ticks_msec() > end:
-			note("TIMEOUT",[label,ui.message if ui != null else ""])
+			note("TIMEOUT",[label,ui.message if ui != null else "",str(host.get("microscenario_error")) if host != null else ""])
 			return false
 		await process_frame
 	return true
@@ -99,6 +99,7 @@ func run() -> void:
 func watch() -> void:
 	var asked := Time.get_ticks_msec()
 	ui.theatre.bodies = int(job.get("bodies",0))
+	ui.theatre.water = str(job.get("water",""))
 	if not ui.theatre.start(str(job.get("show","west")),str(job.get("tier","show")),false,int(job.get("fall",0))):
 		note("refused",ui.message)
 		return
@@ -111,6 +112,9 @@ func watch() -> void:
 	if job.has("vsync"): DisplayServer.window_set_vsync_mode(int(job.vsync))
 	if job.get("flat",false): DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	ui.theatre.handback = str(job.get("handback","all"))
+	if job.get("wide",0): # One fixed view of the whole canvas, for comparing falls that differ.
+		ui.theatre.directing = false
+		ui._set_view(Vector2.ZERO,Vector2i(ui.theatre.data.extent[0],ui.theatre.data.extent[1]))
 	ui.theatre.play()
 	if job.get("flat",false): Engine.physics_ticks_per_second = 1000 # As fast as it goes, still one turn a drawn frame: what a turn and its picture really cost.
 	if job.get("flat",false): Engine.max_physics_steps_per_frame = 1

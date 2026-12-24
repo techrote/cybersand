@@ -114,6 +114,7 @@ func initialize(parent: Node, world: Object, bounds: Rect2i,
 		return _record({"accepted":false,"reason":reason,"native_receipt":admitted,
 			"retirement":retirement,"requires_world_replacement":retirement.get("requires_world_replacement",false)})
 	_active = true
+	if _world.has_method("object_shard_keep_sides"): _world.object_shard_keep_sides(true)
 	if not _refresh_frame():
 		return _hold("material_initial_readback")
 	_remember_origins()
