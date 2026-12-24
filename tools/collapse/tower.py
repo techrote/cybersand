@@ -27,18 +27,35 @@ SHOTS = [dict(on='start', wait=0, at=[512, 352], scale=1, say='22 floors and roo
 SHOWS = [('west', 'Twist', 'Acid takes the west columns near the ground. The west side goes first and twists the rest.', lambda z: [], .30, .06, .20),
          ('crown', 'Pancake', 'Acid takes the columns under the top floors. They come down on everything below.', lambda z: [(z['west'], 'acid', 'water'), (z['crown'], 'water', 'acid')], .90, .05, .30),
          ('control', 'Control', 'The same tower with water where the acid was. Nothing should happen.', lambda z: [(z['west'], 'acid', 'water')], .30, .06, .20)]
+def fill(k, side, depth, mat, up=0):
+    """material standing in the empty part of one room: k is a module of the shaft or the setback, side its left or right cell"""
+    if k[0] == 'U': x, y, w, room = 424+(88 if k[2] == 'R' else 0)+8, GROUND-5*76-66*(int(k[1])+1)+6, 70, 26
+    else:
+        n = int(k[1]); y, room = GROUND-76*(n+1)+6, 32; x, w = (396+(8 if side == 'l' else 57), 44 if side == 'l' else 54) if k[0] == 'L' else (518+(8 if side == 'l' else 65), 52 if side == 'l' else 46)
+    return [x, y+room-depth-up, w, depth], None, mat
+def extreme(z):
+    """everything at once. Growth is of kinds that are soft: a hard one would hold up whatever falls past it, so those stand on the ground"""
+    rooms = [('L1', 'l', 10, 'acid'), ('R3', 'r', 10, 'acid'), ('U1R', 'l', 7, 'acid'), ('R1', 'l', 9, 'lava'), ('L3', 'r', 9, 'lava'), ('U0L', 'l', 6, 'lava'),
+             ('R2', 'l', 14, 'oil'), ('R2', 'r', 14, 'oil'), ('L2', 'l', 12, 'oil'), ('U1L', 'l', 9, 'oil'), ('R4', 'l', 8, 'gunpowder'), ('L4', 'r', 6, 'sodium'), ('R0', 'r', 9, 'coal'), ('U0R', 'l', 18, 'fuel-gas')]
+    green = [('L2', 'r', 'carpet-moss', 'water-lily'), ('R1', 'r', 'fungus', 'fern-bracken'), ('R0', 'l', 'plant', 'marsh-reed'), ('L0', 'l', 'myco-network', 'puffball-colony'), ('L0', 'r', 'carpet-moss', 'giant-kelp'), ('L4', 'l', 'plant', 'lantern-bloom')]
+    out = [fill(*r) for r in rooms]
+    for k, side, low, high in green: out += [fill(k, side, 2, low), fill(k, side, 3, 'water', 2), fill(k, side, 3, high, 5)]
+    for i, (low, high) in enumerate((('carpet-moss', 'plant'), ('fungus', 'fern-bracken'), ('plant', 'hanging-epiphyte'))): y = GROUND-[14, 86, 158][i]; out += [([724, y, 96, 3], None, low), ([724, y-4, 96, 4], None, 'water'), ([724, y-8, 96, 4], None, high)]
+    for i, kind in enumerate(('bamboo-reed', 'tower-fungus', 'mangrove-tree', 'climbing-vine')): out += [([844+i*42, GROUND-3, 30, 3], None, 'rich-loam'), ([852+i*42, GROUND-7, 5, 4], None, kind), ([844+i*42, GROUND-6, 30, 3], None, 'water')]
+    return out+[(z['west'], 'water', 'acid'), (z['crown'], 'water', 'acid'), (z['metro'], None, 'water'), (z['pool'], None, 'water')]
 TIERS = [('show', 'Show', 'The tuned scene.', lambda z: []),
          ('crew', 'Crew', 'The same tower with four machines in it, pushing back at what falls on them.', lambda z: []),
-         ('stress', 'Stress', 'Harder on purpose: both acid rooms, a flooded metro and a full roof pool.', lambda z: [(z['west'], 'water', 'acid'), (z['crown'], 'water', 'acid'), (z['metro'], None, 'water'), (z['pool'], None, 'water')])]
+         ('stress', 'Stress', 'Harder on purpose: both acid rooms, a flooded metro and a full roof pool.', lambda z: [(z['west'], 'water', 'acid'), (z['crown'], 'water', 'acid'), (z['metro'], None, 'water'), (z['pool'], None, 'water')]),
+         ('extreme', 'Extreme', 'Acid, lava, oil, powder, sodium and gas in room after room, and things growing in the rest.', extreme)]
 # Machines in the wreck, each holding the controls a player would. Turns count from Play.
-CREW = [dict(name='Scout', model='pixeltank_scout_virtual', kind='tracks', tune='hot', at=[262, GROUND], stands=True, say='Goes down with the plaza, is buried, and digs itself out.',
+CREW = [dict(name='Scout', model='pixeltank_scout_virtual', kind='tracks', tune='hot', at=[318, GROUND], stands=True, say='Goes down with the plaza, is buried, and digs itself out.',
              program=[{'from': 430, 'until': 620, 'do': 'drive left', 'way': [-1, 0]}, {'from': 620, 'until': 820, 'do': 'drive right', 'way': [1, 0]}, {'from': 820, 'until': 9999, 'do': 'drive left', 'way': [-1, 0]}]),
         dict(name='Gyrocrate', model='gyrocrate', kind='flywheel', tune='hot', at=[676, GROUND], stands=True, say='Caught under the skybridge. Winds up and grinds against the jam.',
              program=[{'from': 380, 'until': 600, 'do': 'twist right', 'way': [1, 0]}, {'from': 600, 'until': 820, 'do': 'twist left', 'way': [-1, 0]}, {'from': 820, 'until': 9999, 'do': 'twist right', 'way': [1, 0]}]),
         dict(name='Wisp', model='pxf_wisp', kind='lander', heavier=40, stronger=60, at=[190, 400], say='Leans on a slab under full thrust.',
              program=[{'from': 0, 'until': 400, 'do': 'hover', 'to': [190, 400]}, {'from': 400, 'until': 480, 'do': 'line up', 'to': [250, 490]}, {'from': 480, 'until': 9999, 'do': 'push right', 'to': [900, 505], 'force': 460}]),
-        dict(name='Surveyor', model='surveyor', kind='hover', at=[655, 330], say='Holds its post beside the tower while the tower comes down past it, and on it.',
-             program=[{'from': 0, 'until': 9999, 'do': 'hold post', 'to': [655, 330]}])]
+        dict(name='Surveyor', model='surveyor', kind='hover', at=[676, 480], say='Holds its post under the skybridge until the skybridge comes down on it.',
+             program=[{'from': 0, 'until': 9999, 'do': 'hold post', 'to': [676, 480]}])]
 class Tower:
     def __init__(s): s.p = Plane(W, H); s.modules, s.joints, s.zones, s.g = [], [], {}, rng(24)
     # ---- parts
@@ -188,7 +205,7 @@ if __name__ == '__main__':
     s = draw(); bad = finish(s); raw = s.p.a.astype('<u2').tobytes(); OUT.mkdir(parents=True, exist_ok=True); (OUT/'theatre.play').write_bytes(zlib.compress(raw, 9))
     ids = lambda m: ID[m] if m else 0
     flat = lambda rows: [[*map(int, at), int(ids(a)), int(ids(b))] for at, a, b in rows]
-    shows = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones)), bear=b, crush=c, impact=i) for k, n, t, sw, b, c, i in SHOWS]; tiers = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones)), **({'crew': CREW} if k == 'crew' else {})) for k, n, t, sw in TIERS]
+    shows = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones)), bear=b, crush=c, impact=i) for k, n, t, sw, b, c, i in SHOWS]; tiers = [dict(id=k, name=n, hint=t, swaps=flat(sw(s.zones)), **({'crew': CREW} if k == 'crew' else {}), **({'bodies': 64} if k == 'extreme' else {})) for k, n, t, sw in TIERS]
     d = dict(format='cybersand-collapse-theatre', version=1, id='theatre', title='Collapse Theatre', extent=[W, H], ground=GROUND, shots=SHOTS, shows=shows, tiers=tiers, modules=s.modules, joints=s.joints, play=dict(file='theatre', bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()))
     (OUT/'theatre.json').write_text(json.dumps(d, separators=(',', ':'))+'\n', 'utf8', newline='\n')
     print(len(s.modules), 'modules', sum(m['mass'] for m in s.modules), 'cells in them;', len(s.joints), 'joints;', (OUT/'theatre.play').stat().st_size, 'bytes'); print('\n'.join('  ! '+b for b in bad) or '  every module is one piece and small enough')
