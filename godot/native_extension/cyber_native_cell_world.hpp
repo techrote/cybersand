@@ -102,6 +102,9 @@ public:
     [[nodiscard]] static bool body_shapes_match(const RID& body, const PackedInt32Array& rectangles);
     [[nodiscard]] static std::int64_t bodies_shapes_mismatch(const Array& bodies, const Array& covers);
     [[nodiscard]] static Array body_configuration(const RID& body, Object* node);
+    [[nodiscard]] static Dictionary terrain_changes(const Array& chunks, const Array& standing, int maximum);
+    [[nodiscard]] static Dictionary roster_read(const Array& members, const RID& space, const Dictionary& known, std::int64_t maximum_shapes);
+    [[nodiscard]] static PackedInt32Array pile_contacts(const PackedFloat32Array& boxes, const PackedFloat32Array& fixed, double reach);
     [[nodiscard]] Dictionary object_shard_snapshot(bool include_world = true, bool full_evidence = true);
     [[nodiscard]] Dictionary object_shard_workbench_action(const Dictionary& request);
     // Worker-only native edits and exact payload inspections in this SAME World.

@@ -6,6 +6,7 @@ extends RefCounted
 const MAX_SHAPES: int = 1024 # An owner of more bodies than usual raises its own roster_shape_capacity.
 
 
+static var _reads_roster: int = -1 # Whether this library makes the member checks itself.
 static var _native_reader: int = 0 # Whether this library reads rectangles itself: 1 yes, 2 no.
 
 
@@ -56,7 +57,26 @@ static func reconcile(owner: RefCounted, expected_generation: int, expected_revi
 	var revisions: Dictionary = {}
 	var configurations: Dictionary = {}
 	var shape_count: int = 0
-	for member: Dictionary in members:
+	if _reads_roster < 0:
+		_reads_roster = 1 if ClassDB.class_exists(&"CyberNativeCellWorld") and ClassDB.class_has_method(&"CyberNativeCellWorld",&"roster_read") else 0
+	var read: Dictionary = {}
+	if _reads_roster == 1:
+		# The same checks as below, made of every member in one call.
+		read = ClassDB.class_call_static(&"CyberNativeCellWorld",&"roster_read",members,owner._space,{"slots":owner._logical_slots,"rids":owner._body_rids,
+			"sizes":owner._body_sizes,"revisions":owner._geometry_revisions,"configurations":owner._member_configurations,"maximum_id":owner.MAX_ID},owner.roster_shape_capacity)
+		if read.has("refused") and read.refused != "not_read":
+			if read.fault: owner._cohort_fault = "geometry_revision_pending"
+			return owner._refuse_command(read.refused)
+	if read.has("bodies"):
+		bodies.assign(read.bodies)
+		rids.assign(read.rids)
+		ids = read.ids
+		sizes = read.sizes
+		slots = read.slots
+		rid_slots = read.rid_slots
+		revisions = read.revisions
+		configurations = read.configurations
+	else: for member: Dictionary in members:
 		if not owner._exact_keys(member, ["logical_id", "node", "size", "geometry_revision"]):
 			return owner._refuse_command("member_schema")
 		if (typeof(member.logical_id) != TYPE_INT or member.logical_id <= 0 or member.logical_id > owner.MAX_ID

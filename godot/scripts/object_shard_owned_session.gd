@@ -1643,7 +1643,20 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 	# this owner is enabled in the ordinary Workbench. Preflight the complete
 	# successor so an oversized publication cannot partially replace colliders.
 	var total_rectangles: int = 0
-	for index: int in chunks.size():
+	var rows: Array = range(chunks.size())
+	var whole: bool = true
+	var looked: bool = not _m5_enabled and _native_world.has_method("terrain_changes")
+	if looked:
+		var look: Dictionary = _native_world.terrain_changes(chunks,standing,4096)
+		if not look.sound: return _material_hold("material_terrain_shapes")
+		total_rectangles = int(look.rectangles)
+		if total_rectangles > MAX_HARD_SURFACE_RECTANGLES:
+			return _material_hold("material_terrain_global_capacity",{
+				"rectangle_count":total_rectangles,"rectangle_capacity":MAX_HARD_SURFACE_RECTANGLES})
+		if not standing.is_empty() and look.same_grid: # The same tiles in the same order: only what changed needs a look.
+			rows = Array(look.changed)
+			whole = false
+	else: for index: int in chunks.size():
 		var chunk: Dictionary = chunks[index]
 		var rectangles: PackedInt32Array = chunk.rectangles
 		if (standing.is_empty() or not is_same(chunk,standing[index])) and not _valid_material_rectangles(rectangles,4096):
@@ -1655,7 +1668,7 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 	var receipts: Array = []
 	var present: Dictionary = {}
 	var missing := {}
-	for index: int in chunks.size():
+	for index: int in rows:
 		var chunk: Dictionary = chunks[index]
 		var id: int = int(chunk.id)
 		if not standing.is_empty() and is_same(chunk,standing[index]):
@@ -1700,7 +1713,7 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 		if want_receipts: receipts.append({"id":id,"revision":installed.revision,"digest":installed.digest})
 	# Native snapshot() is the complete fixed grid, including empty chunks.
 	# Empty rows replace the old shape set above; absent IDs retire their node.
-	for old_id: Variant in _material_terrain.keys():
+	for old_id: Variant in _material_terrain.keys() if whole else []:
 		if not present.has(old_id):
 			var retired: Dictionary = _material_terrain[old_id]
 			retired.node.free()

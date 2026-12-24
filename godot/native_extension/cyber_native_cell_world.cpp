@@ -15,6 +15,7 @@
 #include <godot_cpp/core/object.hpp>
 #include <godot_cpp/classes/collision_shape2d.hpp>
 #include <godot_cpp/classes/physics_server2d.hpp>
+#include <godot_cpp/classes/rigid_body2d.hpp>
 #include <godot_cpp/classes/project_settings.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 #include <godot_cpp/variant/rect2i.hpp>
@@ -297,6 +298,9 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("body_shapes_match", "body", "rectangles"), &CyberNativeCellWorld::body_shapes_match);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("bodies_shapes_mismatch", "bodies", "covers"), &CyberNativeCellWorld::bodies_shapes_mismatch);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("body_configuration", "body", "node"), &CyberNativeCellWorld::body_configuration);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("terrain_changes", "chunks", "standing", "maximum"), &CyberNativeCellWorld::terrain_changes);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("roster_read", "members", "space", "known", "maximum_shapes"), &CyberNativeCellWorld::roster_read);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("pile_contacts", "boxes", "fixed", "reach"), &CyberNativeCellWorld::pile_contacts);
     ClassDB::bind_method(D_METHOD("object_shard_snapshot", "include_world", "full_evidence"), &CyberNativeCellWorld::object_shard_snapshot, DEFVAL(true), DEFVAL(true));
     ClassDB::bind_method(D_METHOD("object_shard_workbench_action", "request"), &CyberNativeCellWorld::object_shard_workbench_action);
     ClassDB::bind_method(D_METHOD("object_shard_remove_supports", "request"), &CyberNativeCellWorld::object_shard_remove_supports);
@@ -1000,6 +1004,88 @@ std::int64_t CyberNativeCellWorld::bodies_shapes_mismatch(const Array& bodies, c
     for (std::int64_t index = 0; index < bodies.size(); ++index)
         if (!body_shapes_match(bodies[index], covers[index])) return index;
     return -1;
+}
+// Which rows of a terrain grid are not the very rows that stand installed, how many
+// rectangles the whole grid has, and whether every new row is well formed. The
+// installer then touches only those rows.
+Dictionary CyberNativeCellWorld::terrain_changes(const Array& chunks, const Array& standing, int maximum) {
+    Dictionary look; PackedInt32Array changed; std::int64_t total = 0; bool sound = true, same_grid = standing.size() == chunks.size();
+    for (std::int64_t index = 0; index < chunks.size(); ++index) {
+        const Dictionary chunk = chunks[index]; const PackedInt32Array cover = chunk["rectangles"];
+        total += cover.size() / 4;
+        if (same_grid && UtilityFunctions::is_same(chunks[index], standing[index])) continue;
+        if (standing.size() == chunks.size() && static_cast<std::int64_t>(Dictionary(standing[index])["id"]) != static_cast<std::int64_t>(chunk["id"])) same_grid = false;
+        changed.push_back(static_cast<std::int32_t>(index));
+        sound = sound && cover.size() % 4 == 0 && cover.size() / 4 <= maximum;
+        const auto* rect = cover.ptr();
+        for (std::int64_t at = 0; at + 3 < cover.size() && sound; at += 4) sound = rect[at + 2] > 0 && rect[at + 3] > 0;
+    }
+    look["changed"] = changed; look["rectangles"] = total; look["sound"] = sound; look["same_grid"] = same_grid;
+    return look;
+}
+// The member checks of the roster (mechanical_member_roster.gd), every one against
+// the live solver, in one call. "refused" names the first that fails.
+Dictionary CyberNativeCellWorld::roster_read(const Array& members, const RID& space, const Dictionary& known, std::int64_t maximum_shapes) {
+    auto* const server = PhysicsServer2D::get_singleton(); Dictionary out;
+    const auto refuse = [&](const char* reason, bool fault = false) { out.clear(); out["refused"] = reason; out["fault"] = fault; return out; };
+    if (server == nullptr) return refuse("member_space");
+    const Dictionary slots_before = known["slots"], revisions_before = known["revisions"], configurations_before = known["configurations"];
+    const Array rids_before = known["rids"]; const PackedVector2Array sizes_before = known["sizes"];
+    const std::int64_t maximum_id = known["maximum_id"];
+    Array bodies, rids; PackedInt64Array ids; PackedVector2Array sizes; Dictionary slots, rid_slots, revisions, configurations; std::int64_t shapes = 0;
+    static const char* const names[]{"logical_id", "node", "size", "geometry_revision"};
+    for (std::int64_t index = 0; index < members.size(); ++index) {
+        if (members[index].get_type() != Variant::DICTIONARY) return refuse("member_schema");
+        const Dictionary member = members[index];
+        if (member.size() != 4) return refuse("member_schema");
+        for (const auto* name : names) if (!member.has(name)) return refuse("member_schema");
+        const Variant id = member["logical_id"], revision = member["geometry_revision"], size = member["size"], held = member["node"];
+        auto* const body = Object::cast_to<RigidBody2D>(held.get_validated_object());
+        if (id.get_type() != Variant::INT || static_cast<std::int64_t>(id) <= 0 || static_cast<std::int64_t>(id) > maximum_id || slots.has(id) ||
+            revision.get_type() != Variant::INT || static_cast<std::int64_t>(revision) < 0 || static_cast<std::int64_t>(revision) > maximum_id ||
+            body == nullptr || size.get_type() != Variant::VECTOR2 || !Vector2(size).is_finite() || Vector2(size).x <= 0 || Vector2(size).y <= 0)
+            return refuse("member_identity");
+        const RID rid = body->get_rid();
+        if (!body->is_inside_tree() || !rid.is_valid() || rid_slots.has(rid) || server->body_get_space(rid) != space) return refuse("member_space");
+        const Transform2D pose = server->body_get_state(rid, PhysicsServer2D::BODY_STATE_TRANSFORM);
+        const Vector2 velocity = server->body_get_state(rid, PhysicsServer2D::BODY_STATE_LINEAR_VELOCITY);
+        const double omega = server->body_get_state(rid, PhysicsServer2D::BODY_STATE_ANGULAR_VELOCITY);
+        const double mass = server->body_get_param(rid, PhysicsServer2D::BODY_PARAM_MASS);
+        const auto count = server->body_get_shape_count(rid); shapes += count;
+        if (!pose.is_finite() || !velocity.is_finite() || !std::isfinite(omega) || !std::isfinite(mass) || mass <= 0 || count == 0 || shapes > maximum_shapes)
+            return refuse("member_properties");
+        const Array actual = body_configuration(rid, body);
+        if (actual.is_empty()) return refuse("not_read"); // Not all rectangles: the script reads it.
+        if (slots_before.has(id)) {
+            const std::int64_t slot = slots_before[id], previous = revisions_before[id];
+            const bool changed = rid != RID(rids_before[slot]) || Vector2(size) != sizes_before[slot] || Variant(actual) != configurations_before.get(id, Array());
+            if (static_cast<std::int64_t>(revision) < previous || (changed && static_cast<std::int64_t>(revision) <= previous))
+                return refuse("stale_geometry_revision", changed);
+        }
+        slots[id] = index; rid_slots[rid] = index; bodies.push_back(body); rids.push_back(rid); ids.push_back(id); sizes.push_back(size);
+        revisions[id] = revision; configurations[id] = actual;
+    }
+    out["bodies"] = bodies; out["rids"] = rids; out["ids"] = ids; out["sizes"] = sizes; out["slots"] = slots; out["rid_slots"] = rid_slots;
+    out["revisions"] = revisions; out["configurations"] = configurations;
+    return out;
+}
+// Boxes as x, y, width, height. For each, the later boxes it meets within reach,
+// then the fixed ones, each list led by its length.
+PackedInt32Array CyberNativeCellWorld::pile_contacts(const PackedFloat32Array& boxes, const PackedFloat32Array& fixed, double reach) {
+    PackedInt32Array met; const auto count = boxes.size() / 4, others = fixed.size() / 4; const auto* a = boxes.ptr(); const auto* f = fixed.ptr();
+    const auto grow = static_cast<float>(reach);
+    const auto touch = [&](const float* p, const float* q) { // As Rect2.grow(reach).intersects(), to the last bit.
+        const float x = p[0] - grow, y = p[1] - grow, right = x + (p[2] + grow * 2), bottom = y + (p[3] + grow * 2);
+        return !(x >= q[0] + q[2] || right <= q[0] || y >= q[1] + q[3] || bottom <= q[1]);
+    };
+    for (std::int64_t i = 0; i < count; ++i) {
+        auto at = met.size(); met.push_back(0);
+        for (std::int64_t j = i + 1; j < count; ++j) if (touch(a + i * 4, a + j * 4)) met.push_back(static_cast<std::int32_t>(j));
+        met.set(at, static_cast<std::int32_t>(met.size() - at - 1)); at = met.size(); met.push_back(0);
+        for (std::int64_t j = 0; j < others; ++j) if (touch(a + i * 4, f + j * 4)) met.push_back(static_cast<std::int32_t>(j));
+        met.set(at, static_cast<std::int32_t>(met.size() - at - 1));
+    }
+    return met;
 }
 // Mass properties, shape identities, sizes and places, and the node's enabled
 // slots, as values to compare. Empty when a shape is not a rectangle.

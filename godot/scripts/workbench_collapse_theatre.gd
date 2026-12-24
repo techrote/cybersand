@@ -17,7 +17,7 @@ const FILE := "res://data/collapse/theatre.json"
 const META := &"cybersand_collapse_theatre"
 const TINT := Color("ff8a4c")
 const BODY_CHOICES: Array[int] = [16,24,32,48,64]
-const BODIES := 16         # Loose pieces at once, unless the show or the viewer says otherwise.
+const BODIES := 48         # Loose pieces at once, unless the show or the viewer says otherwise.
 const SPARE := 2           # Slots no floor is released into: a floor being crushed is two pieces for a moment.
 const HANG := 36           # Rows a piece may be taller than its room: the column that still hangs from it.
 const SPEEDS := {"Full speed":60,"Half":30,"Quarter":15,"Tenth":6}
@@ -520,14 +520,24 @@ func _read_piles() -> void:
 		piece.pile = piece.mass
 		piece.force = float(piece.get("push",0.0))
 	_strain.clear()
+	# Which boxes meet is asked of every pair; the engine looks them all up at once.
+	var boxes := PackedFloat32Array()
+	for piece: Dictionary in down: boxes.append_array(PackedFloat32Array([piece.box.position.x,piece.box.position.y,piece.box.size.x,piece.box.size.y]))
+	var held_: Array = model.modules.values().filter(func(m: Dictionary) -> bool: return m.held)
+	var fixed := PackedFloat32Array()
+	for module: Dictionary in held_: fixed.append_array(PackedFloat32Array([module.box.position.x,module.box.position.y,module.box.size.x,module.box.size.y]))
+	var met: PackedInt32Array = ctl().material._world.pile_contacts(boxes,fixed,2.0)
+	var next := 0
 	for i: int in down.size():
 		var piece: Dictionary = down[i]
-		var reach: Rect2 = piece.box.grow(2.0)
 		var under: Array = []
-		for j: int in range(i+1,down.size()): if reach.intersects(down[j].box): under.append(down[j])
+		for at: int in range(next+1,next+1+met[next]): under.append(down[met[at]])
+		next += met[next]+1
 		piece.on_loose = not under.is_empty()
-		piece.on_held = model.modules.values().any(func(m: Dictionary) -> bool: return m.held and reach.intersects(m.box))
-		var standing: Array = model.modules.values().filter(func(m: Dictionary) -> bool: return m.held and m.box.get_center().y > piece.box.get_center().y and reach.intersects(m.box))
+		piece.on_held = met[next] > 0
+		var standing: Array = []
+		for at: int in range(next+1,next+1+met[next]): if held_[met[at]].box.get_center().y > piece.box.get_center().y: standing.append(held_[met[at]])
+		next += met[next]+1
 		var share: float = piece.pile/maxi(1,under.size()+standing.size())
 		# A blow goes the same way as the weight: through whatever lies between to
 		# whatever still stands.
