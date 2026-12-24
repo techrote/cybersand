@@ -85,8 +85,11 @@ func exercise() -> bool:
 		host = null
 		if not await opened(old): return false
 		var before: Dictionary = solids()
+		# Several turns may share a frame, so the picture is taken at the turn itself, not when the wait notices it.
+		var at_turn: Array = []
+		ctl.turn_finished.connect(func() -> void: if show_.ticks() == 330: at_turn.assign(poses()))
 		if not await turns(330): return false
-		runs.append(poses())
+		runs.append(at_turn)
 		if go == 1: break
 		var native: Dictionary = ctl.material._world.object_shard_snapshot(false,true)
 		check(show_.model.held() < 12 and show_.peak.loose >= 12,"it comes down: %d standing, %d loose at once" % [show_.model.held(),show_.peak.loose])
