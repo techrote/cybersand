@@ -71,7 +71,7 @@ SUCCESSOR: dict | None = {
         "godot/scripts/transport_profiles.gd":
             "ca36baa34c14cf4d95519cf7b7bc9b46dc9f794bf1882110eae5e7353b4c9b21",
         "godot/shaders/material_palette.gdshader":
-            "a4284bd2e3a8cb112620517b6e3edc5651649a653ef0922efd15810910116d63",
+            "a8a48da3f14ab31a13be5e44eacbc31e73803eb172f37f1129553d62027a1939",
         "materials/catalogue/catalogue.json":
             "06336fdcbc8d25d442e07cfab4c24566ae84b077cc69c4cfb23014a960dbb1b9",
         "native/include/cybersand/botanical_noop_cache.hpp":

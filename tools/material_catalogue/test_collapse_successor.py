@@ -1,0 +1,78 @@
+"""Adverse controls for the COLLAPSE-THEATRE-24 source successor. They exercise refusal, not native behaviour."""
+import copy
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import collapse_successor as collapse
+import compatibility as guard
+import expansion_successor as expansion
+
+CATALOGUE = "materials/catalogue/catalogue.json"
+
+
+class SourceBoundary(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="collapse-guard-")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        for name in (*expansion.inputs(guard), str(guard.LOCK)):
+            target = self.root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((guard.ROOT / name).read_bytes())
+        self.changed = copy.deepcopy(collapse.CHANGED)
+        patcher = patch.object(collapse, "CHANGED", self.changed)
+        patcher.start(); self.addCleanup(patcher.stop)
+
+    def check(self): return guard.check(self.root, baseline_repository=guard.ROOT)
+
+    def refuse(self, message):
+        with self.assertRaisesRegex(guard.CompatibilityError, message): self.check()
+
+    def test_committed_source_passes_over_the_unchanged_expansion_gate(self):
+        value = self.check()["identity_successor"]
+        prior = value["prior_identity_successor"]
+        self.assertEqual((value["mission"], prior["mission"], prior["prior_identity_successor"]["mission"]),
+                         ("COLLAPSE-THEATRE-24", "MATERIAL-EXPANSION-23", "MEGAFLORA-002"))
+        self.assertEqual((value["retained_material_rows"], value["appended_ids"], value["additional_cell_bytes"]), (235, [], 0))
+        self.assertEqual(value["changed_inputs"], sorted(collapse.CHANGED))
+        self.assertFalse(value["runtime_execution"])
+
+    def test_the_predecessor_alone_is_no_longer_the_current_source(self):
+        for name in self.changed:
+            path = self.root / name; original = path.read_bytes()
+            path.write_bytes((collapse.predecessor_root(guard.ROOT) / name).read_bytes())
+            with self.subTest(name=name): self.refuse("unreviewed source-byte drift")
+            path.write_bytes(original)
+
+    def test_changed_and_unchanged_inputs_are_both_exact(self):
+        for name in ("native/src/world.cpp", "native/src/world_wave.inc", CATALOGUE,
+                     "native/include/cybersand/material.hpp", "native/src/world_expansion_kernels.inc", expansion.READERS[1]):
+            path = self.root / name; original = path.read_bytes()
+            path.write_bytes(original + b"\n")
+            with self.subTest(name=name): self.refuse("unreviewed source-byte drift")
+            path.write_bytes(original)
+        (self.root / "native/extra.cpp").write_text('#include "cybersand/material_capabilities.hpp"\n')
+        self.refuse("unadmitted capability consumer")
+        (self.root / "native/extra.cpp").unlink()
+        (self.root / "native/src/world_megaflora.inc").unlink()
+        self.refuse("regular source required")
+
+    def test_pins_and_checkpoint_cannot_be_forged(self):
+        original, world = dict(self.changed), "native/src/world.cpp"
+        self.changed[world] = "0" * 64; self.refuse("source pin mismatch")
+        self.changed.update(original); self.changed["native/new.cpp"] = "0" * 64; self.refuse("protected inventory")
+        self.changed.pop("native/new.cpp"); self.changed.pop(world); self.refuse("source pin mismatch")
+        self.changed.update(original)
+        self.changed[CATALOGUE] = expansion.SUCCESSOR["inputs_lf_sha256"][CATALOGUE]; self.refuse("equal to the predecessor")
+        self.changed.pop(CATALOGUE)
+        for value in (collapse.SOURCE_COMMIT[:7], None, "0" * 40, collapse.PREDECESSOR):
+            with self.subTest(commit=value), patch.object(collapse, "SOURCE_COMMIT", value): self.refuse("source|ancestry")
+
+    def test_the_record_must_name_every_change(self):
+        with patch.object(collapse, "RECORD", expansion.RECORD): self.refuse("committed record omits")
+
+
+if __name__ == "__main__":
+    unittest.main()
