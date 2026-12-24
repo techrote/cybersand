@@ -282,6 +282,11 @@ func enable() -> Dictionary:
 		host._close_physical_actors()
 		host._close_prepared_reference_bodies()
 		host.rapier_bridge.shutdown()
+	# The authored picture, before admission takes floating members out of it.
+	if _overlay != null and host.image != null and host.image.get_size() == extent:
+		var start: Image = host.image.duplicate()
+		start.convert(Image.FORMAT_R8)
+		_overlay.layer.adopt_start(acquired.world,extent,start.get_data())
 	material = MaterialComponent.new()
 	var installed: Dictionary = material.initialize(host,acquired.world,Rect2i(Vector2i.ZERO,extent),156.0,_actors)
 	if not installed.get("accepted",false):
@@ -388,7 +393,7 @@ func physics_tick() -> void:
 		return
 	# Bound catch-up locally, before admitting a turn. Never drop an
 	# accepted interval, a single Step or an intermediate Rapier segment.
-	if not single and _actors != null and _draw_budget != null and _draw_budget.button_pressed and DisplayServer.get_name() != "headless":
+	if not single and _draw_budget != null and _draw_budget.button_pressed and DisplayServer.get_name() != "headless":
 		var frame := Engine.get_process_frames()
 		if _last_frame != frame:
 			_last_frame = frame
@@ -489,7 +494,7 @@ func _refresh_presentation() -> void:
 	if material == null or _overlay == null: return
 	var rows: Array = material.presentation_bodies()
 	_overlay.selected_id = selected_id
-	_overlay.publish(rows)
+	_overlay.publish(rows,completed_intervals)
 	_presentation_dirty = false
 
 func inspect(cell: Vector2i) -> Dictionary:

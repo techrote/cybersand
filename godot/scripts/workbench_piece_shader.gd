@@ -1,0 +1,136 @@
+extends RefCounted
+## The World's own palette program, reading one loose piece instead of the World.
+## Derived from material_palette.gdshader at load, so there is one material programme, not two.
+const PALETTE := "res://shaders/material_palette.gdshader"
+const Domain = preload("res://scripts/palette_material_domain_variant.gd")
+const HEAD := """
+// ---- loose piece variant (workbench_piece_shader.gd)
+uniform sampler2D piece_cells : filter_nearest, repeat_disable;    // RG8, the native render_cells: material, projected condition
+uniform ivec2 piece_size = ivec2(1);
+uniform ivec2 piece_origin = ivec2(0);      // World cell where local (0,0) was authored
+"""
+const AT := """{
+	ivec2 at = ivec2(floor(pixel)) - piece_origin;
+	if (at.x < 0 || at.y < 0 || at.x >= piece_size.x || at.y >= piece_size.y) return 0;
+	return int(floor(texelFetch(piece_cells, at, 0).r * 255.0 + 0.5));
+}"""
+const TAIL := """
+uniform sampler2D start_cells : filter_nearest, repeat_disable;    // R8, World extent: the authored start's materials
+uniform sampler2D shading : filter_nearest, repeat_disable;        // CyberMaterialShading, seven texels a material
+uniform sampler2D piece_lit : filter_nearest, repeat_disable;
+uniform sampler2D piece_way : filter_nearest, repeat_disable;
+uniform bool piece_placed = false;          // false: the origin is not known. No looks and no fresh faces
+uniform vec2 pose_origin = vec2(0.0);       // World cells, this frame's drawn pose
+uniform vec2 pose_axis = vec2(1.0, 0.0);
+uniform bool piece_lamps = false;
+uniform vec2 piece_window_origin = vec2(0.0);
+uniform vec2 piece_window_size = vec2(1.0);
+uniform float piece_relief = 0.0;                 // the lighting panel's own strengths; all zero on Compatibility
+uniform float piece_surface = 0.0;
+uniform float piece_light = 0.0;
+uniform float piece_ambient = 1.0;
+uniform float piece_fresh_strength = 1.0;
+vec2 turned(vec2 v) { return v.x * pose_axis + v.y * vec2(-pose_axis.y, pose_axis.x); }
+// 1 on a face a cut or break exposed, less one cell further in: the start had solid matter there and this piece does not.
+float fresh_face(ivec2 authored) {
+	if (!piece_placed) return 0.0;
+	float seen = 0.0; ivec2 last = ivec2(world_size_px) - ivec2(1);
+	for (int r = 1; r <= 2; r++) for (int k = 0; k < 4; k++) {
+		ivec2 to = authored + (k == 0 ? ivec2(1, 0) : k == 1 ? ivec2(-1, 0) : k == 2 ? ivec2(0, 1) : ivec2(0, -1)) * r;
+		if (to.x < 0 || to.y < 0 || to.x > last.x || to.y > last.y || sampled_material_id(vec2(to), false) != 0) continue;
+		if (is_relief_solid(int(floor(texelFetch(start_cells, to, 0).r * 255.0 + 0.5)))) seen = max(seen, r == 1 ? 1.0 : 0.5);
+	}
+	return seen;
+}
+// The four surfaces a coherent material can have, from skin_at in material_relief.compute.txt.
+vec2 piece_skin(int k, vec2 p, float s) {
+	if (k == 9) { float n = value_noise(vec2(p.x / (s * 5.0), p.y * 0.9)); return vec2((n - 0.5) * 1.5 + (cheap_hash(vec2(floor(p.x / (s * 3.0)), p.y)) > 0.965 ? 0.9 : 0.0), value_noise(p / (s * 4.0)) - 0.5); }
+	if (k == 10) { float n = fbm3(p / s); return vec2((n - 0.5) * 2.4 - (cheap_hash(p + vec2(8.0, 2.0)) > 0.965 ? 0.7 : 0.0), value_noise(p / (s * 1.8) + vec2(3.0, 60.0)) - 0.5); }
+	if (k == 17) {
+		float n = fbm3(p / (s * 1.6)), pore = cheap_hash(p + vec2(31.0, 2.0)), crack = abs(fbm3(p / (s * 3.6) + vec2(12.0, 80.0)) - 0.5); vec2 t = mod(p, vec2(s * 5.0, s * 4.0)) - vec2(4.0, 4.0);
+		return vec2((n - 0.5) * 1.5 - (pore > 0.975 ? 0.9 : 0.0) - (crack < 0.006 ? 1.0 : 0.0) - (dot(t, t) < 3.0 ? 0.8 : 0.0) - (mod(p.y, s * 4.0) < 1.0 ? 0.45 : 0.0), value_noise(p / vec2(s * 0.7, s * 4.0)) - 0.5);
+	}
+	if (k == 18) { float y = p.y + (value_noise(vec2(p.x / (s * 5.0), p.y / (s * 2.0))) - 0.5) * s * 3.0, r = value_noise(vec2(p.x / (s * 7.0), y * 0.75)); return vec2((r - 0.5) * 1.9, value_noise(vec2(p.x / (s * 8.0), y / 3.0)) - 0.5); }
+	return vec2(0.0);
+}
+void fragment() {
+	ivec2 local = clamp(ivec2(floor(UV * vec2(piece_size))), ivec2(0), piece_size - ivec2(1));
+	vec2 own = texelFetch(piece_cells, local, 0).rg;
+	int id = int(floor(own.r * 255.0 + 0.5));
+	if (id == 0) discard;
+	ivec2 authored = piece_origin + local;
+	vec2 cell = vec2(authored);
+	vec4 colour = material_colour(id, own.g, cell, false);
+	bool hard = is_relief_solid(id) || id >= FIRST_STATE_LOOK;
+	float raw = hard ? fresh_face(authored) * piece_fresh_strength : 0.0;
+	if (raw > 0.0) {
+		// Bare matter: the catalogue colour with no paint, seam or weather, a little pale and rough.
+		int flair; vec4 bare = material_base_colour(id, own.g, cell, flair);
+		bare.rgb *= 1.20 + (cheap_hash(cell + vec2(91.0, 17.0)) - 0.5) * 0.45;
+		colour.rgb = mix(colour.rgb, bare.rgb, raw * step(own.g, 0.002));
+	}
+	vec3 base = colour.rgb;
+	if (piece_relief > 0.0 || piece_light > 0.0) {
+		vec4 body = texelFetch(shading, ivec2(id, 1), 0), tint = texelFetch(shading, ivec2(id, 3), 0), a = texelFetch(shading, ivec2(id, 5), 0), b = texelFetch(shading, ivec2(id, 6), 0);
+		vec2 slope = vec2(0.0); int look = look_row(cell, id); float tone = 1.0, warm = 0.0;
+		for (int k = 1; k <= 2; k++) {
+			float w = k == 1 ? 0.6 : 0.28;
+			slope.x += w * float(sampled_material_id(cell - vec2(float(k), 0.0), false) == 0) - w * float(sampled_material_id(cell + vec2(float(k), 0.0), false) == 0);
+			slope.y += w * float(sampled_material_id(cell - vec2(0.0, float(k)), false) == 0) - w * float(sampled_material_id(cell + vec2(0.0, float(k)), false) == 0);
+		}
+		if (piece_surface > 0.0 && hard) {
+			int k = look != 0 && look != id ? 0 : int(a.x + 0.5);
+			if (k > 0) {
+				vec2 h = piece_skin(k, cell, a.y); tone += h.x * a.w; warm = h.y * b.w;
+				slope += vec2(piece_skin(k, cell + vec2(1.0, 0.0), a.y).x - piece_skin(k, cell - vec2(1.0, 0.0), a.y).x, piece_skin(k, cell + vec2(0.0, 1.0), a.y).x - piece_skin(k, cell - vec2(0.0, 1.0), a.y).x) * 0.5 * a.z;
+			}
+			tone *= 1.0 + b.y * ((fbm3(cell / 47.0 + vec2(float(id))) - 0.5) * 1.5 + (value_noise(cell / 13.0 + vec2(float(id), 9.0)) - 0.5) * 0.5);
+			tone = mix(1.0, tone, piece_surface * (1.0 - raw));
+			base *= max(tone, 0.0) * (vec3(1.0) + warm * min(piece_surface, 1.0) * vec3(0.22, 0.02, -0.20));
+		}
+		vec3 normal = normalize(vec3(-turned(clamp(slope, vec2(-1.6), vec2(1.6)) * mix(1.0, body.x, 0.5)) * piece_relief, 1.0));
+		vec3 result = base * piece_ambient;
+		result *= 1.0 + clamp(dot(normal.xy, vec2(-0.42, -0.78)), -0.55, 0.65) * 0.62 * piece_relief;
+		if (piece_lamps && piece_light > 0.0) {
+			// The light arriving at the World cell under this cell's own centre, so a cell is piece_lit as one.
+			ivec2 q = ivec2(clamp(pose_origin + turned(vec2(local) + vec2(0.5)) - piece_window_origin, vec2(1.0), piece_window_size - vec2(2.0)));
+			vec3 arriving = texelFetch(piece_lit, q, 0).rgb, direction = texelFetch(piece_way, q, 0).xyz;
+			vec3 add = base * 2.3 * arriving * max(dot(normal, direction), 0.0) * 1.45;
+			float glint = pow(max(dot(normal, normalize(normalize(direction + vec3(0.0, 0.0, 0.0001)) + vec3(0.0, 0.0, 1.0))), 0.0), 6.0 + 70.0 * body.z * body.z);
+			add += arriving * mix(vec3(1.0), tint.rgb, body.w) * glint * body.y * 0.75;
+			if (tint.a > 0.0) add += arriving * tint.rgb * tint.a * 0.22;
+			result += add * piece_light * (vec3(1.0) - 0.62 * clamp(result, 0.0, 1.0));
+		}
+		float top = max(result.r, max(result.g, result.b)); if (top > 1.0) result = mix(result / top, vec3(1.0), clamp((top - 1.0) * 0.35, 0.0, 0.5));
+		base = result;
+	}
+	COLOR = vec4(base, colour.a);
+}
+"""
+
+static func _swap(code: String, signature: String, body: String) -> String:
+	var at := code.find(signature)
+	if at < 0 or code.find(signature,at+1) >= 0: return ""
+	var from := code.find("{",at); var depth := 0; var i := from
+	while i < code.length():
+		if code[i] == "{": depth += 1
+		elif code[i] == "}":
+			depth -= 1
+			if depth == 0: return code.substr(0,from)+body+code.substr(i+1)
+		i += 1
+	return ""
+
+static func code(lean: bool = true) -> String:
+	var source: Shader = load(PALETTE)
+	var text: String = source.get_meta(&"cyber_palette_source",source).code
+	# A loose piece is wall, wood, stone, steel, glass and what they burn or rust to: IDs 81-197 cannot be on it.
+	if lean:
+		var smaller: String = Domain.transform(text,31)
+		if not smaller.is_empty(): text = smaller
+	text = _swap(text,"int sampled_material_id(vec2 pixel, bool previous_snapshot)",AT)
+	if text.is_empty(): return ""
+	var cut := text.find("void fragment() {")
+	if cut < 0: return ""
+	text = text.substr(0,cut)+TAIL
+	var first := text.find("uniform ")
+	return text.substr(0,first)+HEAD+text.substr(first)

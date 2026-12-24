@@ -1,0 +1,89 @@
+extends Control
+## Loose pieces drawn by the World's own material programme. Grain, courses and
+## looks are read at the cell each piece was authored at, so a beam keeps its
+## finish through any number of cuts, and a face a cut exposed shows bare matter.
+## Pictures only: it reads detached completed rows and gives nothing back.
+const PieceShader = preload("res://scripts/workbench_piece_shader.gd")
+const MAX_TRAVEL := 8.0          # cells a turn; the same limits as workbench_actor_interpolation.gd
+const MAX_TURN := PI*0.5
+var host: Control
+var between_turns := true        # draw between two completed turns, one turn behind. Off draws the last completed pose
+var _shader: Shader
+var _start_cells: ImageTexture
+var _start_looks: ImageTexture
+var _shading: ImageTexture
+var _pieces := {}                # id -> {node, mat, tex, rev, from, to, size}
+var uploads := 0
+
+# Called once, before Structures takes the World, while every member is still in place.
+func adopt_start(world: Object, extent: Vector2i, cells: PackedByteArray) -> void:
+	_start_cells = ImageTexture.create_from_image(Image.create_from_data(extent.x,extent.y,false,Image.FORMAT_R8,cells))
+	var looks: PackedByteArray = world.copy_finish_plane() if world.get_finish_revision() > 0 else PackedByteArray()
+	_start_looks = ImageTexture.create_from_image(Image.create_from_data(extent.x,extent.y,false,Image.FORMAT_R8,looks)) if looks.size() == extent.x*extent.y else null
+
+# False when the World's programme cannot be adapted. The caller then keeps its own pictures.
+func ready_to_draw() -> bool:
+	if _shader == null:
+		var code: String = PieceShader.code()
+		if code.is_empty(): return false
+		_shader = Shader.new()
+		_shader.code = code
+	return host.world_shader is ShaderMaterial
+
+func clear() -> void:
+	for piece: Dictionary in _pieces.values(): piece.node.queue_free()
+	_pieces.clear()
+
+func _new_piece(_id: int) -> Dictionary:
+	if _shading == null: _shading = ImageTexture.create_from_image(CyberMaterialShading.create_image())
+	var mat := ShaderMaterial.new(); mat.shader = _shader
+	var world: ShaderMaterial = host.world_shader
+	for key: String in ["material_lut","material_program_lut","material_lut_size","finish_lut","world_size_px"]: mat.set_shader_parameter(key,world.get_shader_parameter(key))
+	mat.set_shader_parameter("shading",_shading)
+	var node := Sprite2D.new(); node.centered = false; node.material = mat; node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(node)
+	return {"node":node,"mat":mat,"tex":null,"rev":[],"from":Transform2D.IDENTITY,"to":Transform2D.IDENTITY,"turn":-1}
+
+# rows: material.presentation_bodies() with "render_cells" added. turn: completed_intervals.
+func publish(rows: Array, turn: int) -> void:
+	var live := {}
+	for row: Dictionary in rows:
+		var id := int(row.id); live[id] = true
+		var p: Dictionary = _pieces.get(id,{})
+		if p.is_empty(): p = _new_piece(id); _pieces[id] = p
+		var pose := Transform2D(float(row.rotation),Vector2(row.position_x,row.position_y))
+		p.from = p.to if p.turn == turn-1 else pose
+		p.to = pose; p.turn = turn
+		if p.from.origin.distance_to(pose.origin) > MAX_TRAVEL or absf(angle_difference(p.from.get_rotation(),pose.get_rotation())) > MAX_TURN: p.from = pose
+		var rev := [row.generation,row.material_revision,row.width,row.height]
+		if p.rev == rev: continue
+		var size_ := Vector2i(row.width,row.height)
+		var image := Image.create_from_data(size_.x,size_.y,false,Image.FORMAT_RG8,row.render_cells)
+		if p.tex != null and Vector2i(p.tex.get_size()) == size_: p.tex.update(image)
+		else:
+			p.tex = ImageTexture.create_from_image(image); p.node.texture = p.tex
+			p.mat.set_shader_parameter("piece_cells",p.tex); p.mat.set_shader_parameter("piece_size",size_)
+		uploads += 1
+		p.rev = rev
+		var placed: bool = row.has("authored_origin") and _start_cells != null
+		p.mat.set_shader_parameter("piece_placed",placed)
+		p.mat.set_shader_parameter("piece_origin",row.authored_origin if placed else Vector2i.ZERO)
+		p.mat.set_shader_parameter("start_cells",_start_cells)
+		p.mat.set_shader_parameter("finish_texture",_start_looks); p.mat.set_shader_parameter("finish_enabled",placed and _start_looks != null)
+	for id: int in _pieces.keys():
+		if not live.has(id): _pieces[id].node.queue_free(); _pieces.erase(id)
+
+# Once a drawn frame. No canvas command is rebuilt: a node transform and two uniforms a piece.
+func frame(mapping: Transform2D, running: bool) -> void:
+	var u := Engine.get_physics_interpolation_fraction() if running and between_turns else 1.0
+	var relief: Variant = host.get("material_relief")
+	var shown: bool = is_instance_valid(relief) and relief.visible
+	var arriving: Dictionary = relief.arriving_light() if shown else {}
+	for p: Dictionary in _pieces.values():
+		var a: Transform2D = p.from; var b: Transform2D = p.to
+		var pose := Transform2D(lerp_angle(a.get_rotation(),b.get_rotation(),u),a.origin.lerp(b.origin,u)) if u < 1.0 else b
+		p.node.transform = mapping*pose
+		p.mat.set_shader_parameter("pose_origin",pose.origin); p.mat.set_shader_parameter("pose_axis",pose.x)
+		p.mat.set_shader_parameter("piece_lamps",not arriving.is_empty())
+		for key: String in ["relief","surface","light","ambient"]: p.mat.set_shader_parameter("piece_"+key,float(relief.settings[key]) if shown else (1.0 if key == "ambient" else 0.0))
+		for key: String in ["lit","way","window_origin","window_size"]: if arriving.has(key): p.mat.set_shader_parameter("piece_"+key,arriving[key])
