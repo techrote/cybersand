@@ -112,6 +112,17 @@ These are opt-in, because they do change a result or a contract:
 - With a pace set, every piece that is due reshapes on the same turn, and small bites
   out of the ground wait for it too. A survey for loose parts waits half a pace.
 - Several small parts that turn to rubble in a row share one read of the pieces.
+- **One World update a turn** (Structures panel, on). The solver still takes its
+  segments one after another, but the World makes room for the pieces once, where
+  they end (`object_shard_set_motion_share`), because it moves once a turn itself.
+  Two scripted mine routes ended in the same poses either way, for 20 to 30% less a
+  turn. `--structures-each-segment` or the switch puts the old way back. A piece that
+  is jammed goes back to where the turn began, not the segment.
+
+The survey for loose parts keeps a record of what stands. A cell lost from it or added
+to it changes the record in place when the cells around it settle the matter; before,
+either walked the whole bedrock again, about 100,000 cells. What is left to walk runs on
+the World's worker after its tick. Small losses wait for each other for half the pace.
 
 A pose set on a loose piece now reaches the solver at once. Before, it arrived at
 the end of the frame, so the result depended on how many turns shared a frame.
@@ -131,8 +142,8 @@ the end of the frame, so the result depended on how many turns shared a frame.
 - `native/tests/test_object_shard_coordinator.cpp`: rising liquid, laying at any
   angle, crumbling, crushing between neighbours, drawn cells against a
   square-by-square reference, overdue splits; `…_displacement_block.inc`: jams.
-- `native/tests/test_object_shard_admission.cpp`: the surface shortcut against a
-  full search and a plain flood fill.
+- `native/tests/test_object_shard_admission.cpp`: the record kept in place, with cells
+  lost and gained, against a full search and a plain flood fill.
 - The same file: `a_falling_chamber_keeps_its_liquid`, `workers_draw_the_same_mask`,
   `loose_specks_are_only_crumbs_on_nothing`, `crushed_stone_slumps_and_built_stone_stands`.
 - `godot/tests/test_workbench_rubble_forces.gd` (`--case=shove|thrust|torque|struck|buried`):
