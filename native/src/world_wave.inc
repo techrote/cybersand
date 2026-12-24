@@ -938,7 +938,8 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
         std::int32_t trim = 0;
         const std::int32_t claim = static_cast<std::int32_t>(inert_top) * size;
 #else
-        std::int32_t trim = windowed ? first_liquid[k] : static_cast<std::int32_t>(inert_top) * size;
+        std::int32_t trim = static_cast<std::int32_t>(inert_top) * size;
+        if (windowed) trim = first_liquid[k];
         constexpr std::int32_t claim = 0;
 #endif
         // A fresh gather fact, never a retained certificate: without Water or
@@ -1399,8 +1400,10 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
             rows_to = std::max(rows_to, body_to[k]);
         }
         const auto& bodies = *transient_obstacles_;
-        const bool direct = mask.width > 0 && mask.height > 0 && origin_x + first_x >= mask.x &&
-            origin_x + last_x <= mask.x + mask.width &&
+        // Distances, not end coordinates: a mask may reach the last cell there is.
+        const auto beyond = [](std::int64_t at, std::int64_t from) { return static_cast<std::uint64_t>(at) - static_cast<std::uint64_t>(from); };
+        const bool direct = mask.width >= columns && mask.height > 0 && origin_x + first_x >= mask.x &&
+            beyond(origin_x + first_x, mask.x) <= static_cast<std::uint64_t>(mask.width - columns) &&
             bodies.body_ids.size() == static_cast<std::size_t>(mask.width) * static_cast<std::size_t>(mask.height);
         for (std::uint32_t c = 0; c < task.count; ++c) {
             auto& chunk = *entries[c].chunk;
@@ -1420,7 +1423,7 @@ void World::wave_column_task_impl(std::size_t task_index) noexcept {
                 for (std::int32_t k = 0; k < columns; ++k) solid[k] = cells[k].material_value() != Material::Empty ? 1 : 0;
                 if (r >= rows_from && r < rows_to) {
                     const auto y = origin_y + r;
-                    if (direct && y >= mask.y && y < mask.y + mask.height) {
+                    if (direct && y >= mask.y && beyond(y, mask.y) < static_cast<std::uint64_t>(mask.height)) {
                         const auto* ids = bodies.body_ids.data() + static_cast<std::size_t>(y - mask.y) * static_cast<std::size_t>(mask.width) +
                                           static_cast<std::size_t>(origin_x + first_x - mask.x);
                         for (std::int32_t k = 0; k < columns; ++k) solid[k] = static_cast<std::uint8_t>(solid[k] | (ids[k] != 0U));
