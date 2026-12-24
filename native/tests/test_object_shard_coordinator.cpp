@@ -2608,6 +2608,84 @@ void member_comes_loose_under_a_standing_actor() {
     check_population_balance(attached);
 }
 
+// A settled piece at any angle goes back to the World cell for cell. It stays
+// where it was laid although nothing ties it down, liquid in its way moves into
+// the cells its body gives up, and losing its support frees the whole piece.
+void settled_piece_is_laid_at_any_angle_and_wakes_when_undermined() {
+    for (const double lean:{0.,.12,-.21,.33,.6,1.5707963267948966+.18}) for (const bool wet:{false,true}) {
+        World owner;
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+        (void)owner.tick();
+        Coordinator attached(owner,small_config());
+        const auto amount=static_cast<std::uint16_t>(owner.config().water_experiment_policy.maximum());
+        bool authored=true;
+        for (int y=20;y<26;++y) for (int x=40;x<64;++x)
+            authored=attached.edit(x,y,{x<52 ? Material::Wood : Material::RedBrick,static_cast<std::uint16_t>((x*7+y)%200),0,static_cast<std::int16_t>(200+x-y)}).outcome==Outcome::Accepted && authored;
+        CHECK(authored);
+        const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+        if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) continue;
+        // Turn it in bounded steps, then build the ground up to it: basalt is
+        // hard but never cohesive, so nothing here can tie the piece down.
+        for (int step=0;step<16;++step) {
+            auto poses=next_poses(attached);poses[0].rotation+=lean/16;poses[0].y+=1.;
+            CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+        }
+        auto rest=next_poses(attached);rest[0].vx=rest[0].vy=rest[0].angular_velocity=0;
+        CHECK(attached.accept_motion(rest).outcome==Outcome::Accepted);
+        std::array<int,128> floor{};floor.fill(0);
+        for (int x=0;x<128;++x) for (int y=0;y<95;++y) if (owner.transient_obstacle_at(x,y)) floor[x]=y+1;
+        for (int x=0;x<128;++x) if (floor[x]) for (int y=floor[x];y<96;++y)
+            authored=attached.edit(x,y,{Material::BasaltColumns}).outcome==Outcome::Accepted && authored;
+        if (wet) for (int y=20;y<90;++y) for (int x=34;x<100;++x)
+            if (!owner.transient_obstacle_at(x,y) && owner.stored_material(x,y)==Material::Empty)
+                authored=attached.edit(x,y,{Material::Water,amount,0,200}).outcome==Outcome::Accepted && authored;
+        CHECK(authored);
+        const auto wood=owned_population(attached,Material::Wood),brick=owned_population(attached,Material::RedBrick);
+        const auto water=owner.quantity_ledger().material_cells[static_cast<std::size_t>(Material::Water)];
+        const auto shown=attached.m4_owner_readback().bodies[0].pose;
+        const auto staged=attached.act_on_shard(batch_witnesses(attached,loose.shard).front(),ShardAction::Lay);
+        CHECK(staged.outcome==Outcome::Accepted);
+        if (staged.outcome!=Outcome::Accepted) {std::fprintf(stderr,"Lay %g %d refused: %s\n",lean,wet,staged.detail);continue;}
+        const auto ack=[&](AckKind kind) {
+            const auto view=attached.snapshot(false).reabsorption;
+            return Acknowledgement{view.shard,view.transaction,view.body_generation,view.payload_digest,
+                view.geometry_revision,view.mask_digest,view.shape_digest,kind,
+                kind==AckKind::ReabsorptionComplete ? view.terrain : std::span<const TerrainReceipt>{}};
+        };
+        CHECK(attached.acknowledge(ack(AckKind::ReabsorptionFrozen)).outcome==Outcome::Accepted);
+        CHECK(attached.acknowledge(ack(AckKind::ReabsorptionComplete)).outcome==Outcome::Accepted);
+        CHECK(attached.m4_owner_readback().active_count==0 && !attached.paused());
+        CHECK(attached.metrics().laid_bodies==1 && attached.metrics().laid_cells==144);
+        CHECK(world_population(attached,Material::Wood)==wood && world_population(attached,Material::RedBrick)==brick);
+        CHECK(owner.quantity_ledger().material_cells[static_cast<std::size_t>(Material::Water)]==water);
+        if (!wet) CHECK(attached.metrics().laid_displaced==0);
+        // Every cell lies within its own turned square, two cells of play at most.
+        const auto c=std::cos(shown.rotation),n=std::sin(shown.rotation);
+        double furthest=0;
+        for (int y=0;y<96;++y) for (int x=0;x<128;++x) {
+            const auto m=owner.stored_material(x,y);
+            if (m!=Material::Wood && m!=Material::RedBrick) continue;
+            const auto dx=x+.5-shown.x,dy=y+.5-shown.y,lx=c*dx+n*dy,ly=-n*dx+c*dy;
+            furthest=std::max({furthest,-lx,lx-26.,-ly,ly-8.});
+        }
+        CHECK(furthest<4.5);
+        // Nothing ties it down, and still it waits.
+        for (int i=0;i<4;++i) CHECK(discover(attached).outcome!=Outcome::Accepted);
+        CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+        CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+        CHECK(attached.m4_owner_readback().active_count==0);
+        // Take one cell out of it: what is left is one loose piece again.
+        int cut_x=-1,cut_y=-1;
+        for (int y=0;y<96 && cut_x<0;++y) for (int x=0;x<128 && cut_x<0;++x)
+            if (owner.stored_material(x,y)==Material::Wood || owner.stored_material(x,y)==Material::RedBrick) {cut_x=x;cut_y=y;}
+        CHECK(attached.edit(cut_x,cut_y,empty()).outcome==Outcome::Accepted);
+        const auto woken=discover(attached);
+        CHECK(woken.outcome==Outcome::Accepted);
+        check_population_balance(attached);
+    }
+}
+
 void m4_reabsorption_release_refusal_keeps_accepted_edit_custody() {
     World owner;
     owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
@@ -4858,6 +4936,7 @@ int main() {
     m4_retained_native_terrain_edits_keep_projected_custody();
     m4_native_hard_retirement_preserves_stationary_edit_custody();
     member_comes_loose_under_a_standing_actor();
+    settled_piece_is_laid_at_any_angle_and_wakes_when_undermined();
     m4_reabsorption_release_refusal_keeps_accepted_edit_custody();
     m4_returned_inventory_resumes_exact_ordinary_world_chemistry();
     m4_fragmentation_does_not_launder_invalid_sand_entry();

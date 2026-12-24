@@ -60,7 +60,7 @@ public:
         Material material{Material::Empty};
         AdmissionReason reason{AdmissionReason::None};
         AdmissionReason blocked_reason{AdmissionReason::None};
-        bool valid{}, anchored{}, unknown_boundary{};
+        bool valid{}, anchored{}, unknown_boundary{}, laid{}, disturbed{};
         [[nodiscard]] std::uint32_t bbox_area() const noexcept {
             return (static_cast<std::uint32_t>(max_x) - min_x + 3U) *
                 (static_cast<std::uint32_t>(max_y) - min_y + 3U);
@@ -69,7 +69,7 @@ public:
     ComponentDiscovery(Bounds bounds, Limits limits, bool rooted_architecture = false)
         : bounds_(bounds), limits_(limits), rooted_architecture_(rooted_architecture), labels_(bounds.area(), kNone),
           generations_(bounds.area()), queued_(bounds.area()), queue_(bounds.area()),
-          candidates_(bounds.area()) {
+          candidates_(bounds.area()), laid_(bounds.area()) {
         frontier_.reserve(bounds.area()); roots_.reserve(bounds.area());
     }
     void reset() noexcept {
@@ -77,6 +77,7 @@ public:
         std::fill(generations_.begin(), generations_.end(), 0);
         std::fill(queued_.begin(), queued_.end(), 0);
         std::fill(candidates_.begin(), candidates_.end(), Candidate{});
+        std::fill(laid_.begin(), laid_.end(), std::uint8_t{0});
         roots_.clear(); frontier_.clear(); head_ = count_ = cursor_ = 0;
         active_ = false; generation_ = 0; exhausted_ = false; dirty_ = true;
         completed_ = invalidations_ = interrupted_ = visited_ = 0;
@@ -100,6 +101,16 @@ public:
         });
         dirty_ = true;
     }
+    // A settled piece was handed back to the World cell by cell. It stays put,
+    // although nothing ties it to the ground, until a structural cell of it or
+    // beside it goes away. Then the whole piece is a candidate again.
+    void lay(std::uint32_t at) noexcept { if (at < laid_.size()) laid_[at] = kLaid; }
+    void structure_changed(std::uint32_t at, bool structural) noexcept {
+        if (at >= laid_.size() || structural) return;
+        laid_[at] = 0;
+        visit_neighbours(at, [&](std::uint32_t next) { if (laid_[next] == kLaid) laid_[next] = kDisturbed; });
+    }
+    [[nodiscard]] bool laid(std::uint32_t at) const noexcept { return at < laid_.size() && laid_[at] != 0; }
     template<class MaterialAt>
     std::uint32_t advance(std::uint32_t budget, std::uint64_t admission_epoch, MaterialAt material_at) noexcept {
         std::uint32_t used = 0;
@@ -129,6 +140,8 @@ public:
             auto& candidate = candidates_[root_];
             ++candidate.cells;
             candidate.canonical = std::min(candidate.canonical, at);
+            candidate.laid = candidate.laid || laid_[at] != 0;
+            candidate.disturbed = candidate.disturbed || laid_[at] == kDisturbed;
             const auto x = static_cast<std::uint16_t>(at % bounds_.width);
             const auto y = static_cast<std::uint16_t>(at / bounds_.width);
             candidate.min_x = std::min(candidate.min_x, x); candidate.max_x = std::max(candidate.max_x, x);
@@ -147,7 +160,7 @@ public:
             if (cursor_ == frontier_.size()) {
                 candidate.valid = true;
                 candidate.reason = candidate.unknown_boundary ? AdmissionReason::UnknownBoundary :
-                    candidate.anchored ? AdmissionReason::Anchored :
+                    candidate.anchored || (candidate.laid && !candidate.disturbed) ? AdmissionReason::Anchored :
                     candidate.cells > limits_.max_area ? AdmissionReason::ComponentCells :
                     candidate.bbox_area() > limits_.max_area ? AdmissionReason::BoundingBox : AdmissionReason::Ready;
                 if (candidate.reason == AdmissionReason::Ready && candidate.first_eligible == 0)
@@ -214,10 +227,11 @@ public:
     [[nodiscard]] std::size_t storage_bytes() const noexcept {
         return sizeof(*this) + (labels_.capacity() + generations_.capacity() + queue_.capacity() +
             frontier_.capacity() + roots_.capacity()) * sizeof(std::uint32_t) + queued_.capacity() +
-            candidates_.capacity() * sizeof(Candidate);
+            candidates_.capacity() * sizeof(Candidate) + laid_.capacity();
     }
     static constexpr std::uint32_t kNone = std::numeric_limits<std::uint32_t>::max();
 private:
+    static constexpr std::uint8_t kLaid = 1, kDisturbed = 2;
     [[nodiscard]] bool cohesive(Material value) const noexcept {
         return rooted_architecture_ ? structural_material_supported(value) :
             value == Material::Wood || value == Material::RedBrick;
@@ -257,6 +271,7 @@ private:
     std::vector<std::uint8_t> queued_;
     std::vector<std::uint32_t> queue_, frontier_, roots_;
     std::vector<Candidate> candidates_;
+    std::vector<std::uint8_t> laid_;
     std::size_t head_{}, count_{}, cursor_{};
     std::uint32_t root_{}, generation_{};
     bool active_{}, exhausted_{}, dirty_{true};

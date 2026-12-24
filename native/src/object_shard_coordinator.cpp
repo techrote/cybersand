@@ -143,6 +143,11 @@ struct Coordinator::Pending {
     std::uint64_t source_mask_digest{}, source_shape_digest{}, source_body_generation{}, action_fingerprint{};
     std::uint64_t transaction{}, payload_digest{}, captured_tick{}, watch_incarnation{}, watch_revision{};
     std::vector<Captured> cells;
+    // A settled piece laid back into the World. Movable material standing in
+    // its cells moves into cells its own body raster leaves free.
+    struct Displaced { std::int64_t from_x{},from_y{},to_x{},to_y{}; Payload payload{}; };
+    std::vector<Displaced> displaced;
+    bool laying{};
     std::vector<TerrainReceipt> terrain;
     std::vector<PocketFence> fragment_fences;
     std::array<std::uint64_t, 3> acknowledgements{};
@@ -220,6 +225,7 @@ Coordinator::Coordinator(Config config, World* owner_world)
     ingress_proposals_.reserve(config_.transfer_budget);
     bodies_.resize(config_.limits.max_shards); body_backup_.resize(config_.limits.max_shards);
     pending_->cells.reserve(config_.limits.max_area);
+    pending_->displaced.reserve(config_.limits.max_area);
     const auto tiles = ((config_.world_bounds.width + 63U) / 64U) * ((config_.world_bounds.height + 63U) / 64U);
     pending_->terrain.reserve(tiles); terrain_.resize(tiles); terrain_scratch_.resize(4096);
     for (auto& tile : terrain_) tile.rectangles.reserve(4096);
@@ -422,7 +428,7 @@ Metrics Coordinator::lifetime_metrics() const noexcept {
     CS_ADD_METRIC(overlap_scratch_cleared_cells);CS_ADD_METRIC(overlap_scratch_dense_fallbacks);
     CS_ADD_METRIC(relocated_cells);CS_ADD_METRIC(relocated_water_cells);CS_ADD_METRIC(relocated_sand_cells);
     CS_ADD_METRIC(relocated_vacated_cells);
-    CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);CS_ADD_METRIC(relief_searches);CS_ADD_METRIC(relief_cells);CS_ADD_METRIC(relief_relocations);CS_ADD_METRIC(raster_replays);CS_ADD_METRIC(plan_reuses);
+    CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);CS_ADD_METRIC(relief_searches);CS_ADD_METRIC(relief_cells);CS_ADD_METRIC(relief_relocations);CS_ADD_METRIC(laid_bodies);CS_ADD_METRIC(laid_cells);CS_ADD_METRIC(laid_displaced);CS_ADD_METRIC(raster_replays);CS_ADD_METRIC(plan_reuses);
     CS_ADD_METRIC(discovery_ns);CS_ADD_METRIC(terrain_ns);CS_ADD_METRIC(exchange_ns);CS_ADD_METRIC(relocation_ns);
 #undef CS_ADD_METRIC
 #define CS_MAX_METRIC(field) total.field=std::max(total.field,historical_metrics_.field)
@@ -667,6 +673,14 @@ Result Coordinator::act_on_shard(const ShardEditRequest& r, ShardAction action) 
         return done(Outcome::Unsupported,"unsupported material capability version");
     if (action==ShardAction::Inspect)
         return done(Outcome::Accepted,"exact native owned-cell observation acknowledged; no mutation");
+    if (action==ShardAction::Lay) {
+        const auto prepared=prepare_reabsorption(r,true);
+        if (prepared==Outcome::Accepted) {
+            pending_->action_fingerprint=fingerprint;
+            return done(prepared,"settled body staged to be laid into the World; physical freeze acknowledgement required");
+        }
+        return done(prepared,"laying requires a body at rest on fixed ground with room for every one of its cells");
+    }
     if (action==ShardAction::Reabsorb) {
         const auto prepared=prepare_reabsorption(r);
         if (prepared==Outcome::Accepted) {
@@ -1651,7 +1665,12 @@ Outcome Coordinator::capture_fragment(Handle parent_handle) {
     return Outcome::Accepted;
 }
 
-Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request) {
+// Laying a piece into the World at any angle. A turn is three shears by whole
+// cells, which sends every cell of the lattice to exactly one other: nothing is
+// lost, doubled or resampled, and no cell ends more than about one from where
+// the body showed it. The piece may shift by up to two cells to find a place
+// where every cell is free, and it has to stand on fixed ground there.
+Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request,bool lay) {
     if (!attached_) return Outcome::Unsupported;
     auto* shard=registry_.find(request.shard);auto* physical=body(request.shard);
     if (!shard || !physical || !physical->has_body || shard->phase()!=Phase::Active)
@@ -1664,34 +1683,101 @@ Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request) {
     constexpr double half_pi=1.57079632679489661923;
     const auto angle=std::remainder(pose.rotation,4.*half_pi);
     const auto quadrant=static_cast<int>(std::llround(angle/half_pi));
-    if (std::abs(angle-quadrant*half_pi)>.001) return Outcome::Unsupported;
+    const auto lean=angle-quadrant*half_pi;
+    if (!lay && std::abs(lean)>.001) return Outcome::Unsupported;
     const auto origin_x=static_cast<std::int64_t>(std::llround(pose.x));
     const auto origin_y=static_cast<std::int64_t>(std::llround(pose.y));
     const auto turn=(quadrant+4)%4;
+    // Shears act about a lattice corner near the middle of the piece.
+    const auto pivot_x=static_cast<std::int64_t>(shard->bounds().width/2),pivot_y=static_cast<std::int64_t>(shard->bounds().height/2);
+    const auto cosine=std::cos(pose.rotation),sine=std::sin(pose.rotation);
+    const auto centre_x=std::llround(pose.x+cosine*static_cast<double>(pivot_x)-sine*static_cast<double>(pivot_y));
+    const auto centre_y=std::llround(pose.y+sine*static_cast<double>(pivot_x)+cosine*static_cast<double>(pivot_y));
+    const auto across=-std::tan(lean*.5),down=std::sin(lean);
+    std::int64_t shift_x=0,shift_y=0;
+    const auto place=[&](std::int64_t lx,std::int64_t ly) -> std::pair<std::int64_t,std::int64_t> {
+        if (!lay) return {origin_x+(turn==0 ? lx : turn==1 ? -ly-1 : turn==2 ? -lx-1 : ly),
+            origin_y+(turn==0 ? ly : turn==1 ? lx : turn==2 ? -ly-1 : -lx-1)};
+        const auto u=lx-pivot_x,v=ly-pivot_y;
+        auto x=turn==0 ? u : turn==1 ? -v-1 : turn==2 ? -u-1 : v;
+        auto y=turn==0 ? v : turn==1 ? u : turn==2 ? -v-1 : -u-1;
+        // Cell centres sit half a cell past their corner on both axes.
+        x+=std::llround(across*(static_cast<double>(y)+.5));
+        y+=std::llround(down*(static_cast<double>(x)+.5));
+        x+=std::llround(across*(static_cast<double>(y)+.5));
+        return {static_cast<std::int64_t>(centre_x)+x+shift_x,static_cast<std::int64_t>(centre_y)+y+shift_y};
+    };
     const auto tick=world_->completed_tick_index();
     for (const auto& exposure:exposures_) if (exposure.shard==request.shard &&
         !exposure.consumed && exposure.expiry_tick>=tick) return Outcome::PendingEvent;
     const auto count=shard->counts().total();
     if (shard->material_revision()>UINT64_MAX-count || shard->topology_revision()>UINT64_MAX-count)
         return Outcome::GenerationExhausted;
-    pending_->cells.clear();pending_->terrain.clear();pending_->fragment_fences.clear();
+    pending_->cells.clear();pending_->terrain.clear();pending_->fragment_fences.clear();pending_->displaced.clear();pending_->laying=lay;
     // Authoring shares this scratch but does not append sparse touched indices.
     // Fence the next reset before any marks or early refusal can escape here.
     reserved_destinations_dense_=true;
     std::fill(reserved_destinations_.begin(),reserved_destinations_.end(),std::uint8_t{0});
     const auto own_id=static_cast<std::uint16_t>(kFirstMutableBodyId+(physical-bodies_.data()));
+    const auto width=static_cast<std::int64_t>(shard->bounds().width);
+    const auto standing=[&](std::int64_t x,std::int64_t y) {
+        // What may stand in a cell until the piece takes it: nothing, or loose
+        // material that has somewhere to go.
+        const auto material=inspect_world(x,y).material;
+        return material==Material::Empty || (lay && !MaterialRules::is_hard_surface(material));
+    };
+    if (lay) {
+        if (!shard->owns_inventory() || shard->counts().total()!=shard->counts().structural) return Outcome::Unsupported;
+        const auto fits=[&] {
+            for (std::uint32_t at=0;at<shard->area();++at) if (shard->occupied(at)) {
+                const auto [x,y]=place(at%width,at/width);
+                if (!resident(x,y) || immutable_occupied(x,y) || !standing(x,y)) return false;
+                const auto obstacle=world_->transient_obstacle_at(x,y);
+                if (obstacle && obstacle!=own_id) return false;
+            }
+            return true;
+        };
+        // It has to stand: hard ground directly below cells on both sides of
+        // its centre of mass, or the World would hold up a piece in mid-air.
+        const auto stands=[&] {
+            const auto& mass=shard->geometry().mass;
+            const auto middle=pose.x+cosine*mass.com_x-sine*mass.com_y+static_cast<double>(shift_x);
+            double low=1e9,high=-1e9;
+            for (std::uint32_t at=0;at<shard->area();++at) if (shard->occupied(at)) {
+                const auto [x,y]=place(at%width,at/width);
+                if (!resident(x,y+1) || world_->transient_obstacle_at(x,y+1)==own_id) continue;
+                if (!MaterialRules::is_hard_surface(world_->stored_material(x,y+1))) continue;
+                low=std::min(low,static_cast<double>(x));high=std::max(high,static_cast<double>(x)+1.);
+            }
+            return low<=middle+1. && high>=middle-1. && high>low;
+        };
+        bool found=false;
+        for (const std::int64_t reach:{0,1,2,3}) {
+            for (const std::int64_t dy:{std::int64_t{0},std::int64_t{1},std::int64_t{2},std::int64_t{-1},std::int64_t{-2}}) {
+                for (const std::int64_t dx:{std::int64_t{0},std::int64_t{1},std::int64_t{-1},std::int64_t{2},std::int64_t{-2}}) {
+                    if (std::abs(dx)+std::abs(dy)!=reach) continue;
+                    shift_x=dx;shift_y=dy;
+                    if (fits() && stands()) {found=true;break;}
+                }
+                if (found) break;
+            }
+            if (found) break;
+        }
+        if (!found) return Outcome::DestinationUnavailable;
+    }
     for (std::uint32_t at=0;at<shard->area();++at) if (shard->occupied(at)) {
-        const auto lx=static_cast<std::int64_t>(at%shard->bounds().width);
-        const auto ly=static_cast<std::int64_t>(at/shard->bounds().width);
-        const auto x=origin_x+(turn==0 ? lx : turn==1 ? -ly-1 : turn==2 ? -lx-1 : ly);
-        const auto y=origin_y+(turn==0 ? ly : turn==1 ? lx : turn==2 ? -ly-1 : -lx-1);
+        const auto [x,y]=place(static_cast<std::int64_t>(at%shard->bounds().width),static_cast<std::int64_t>(at/shard->bounds().width));
         if (!resident(x,y)) return Outcome::NotResident;
         const auto index=static_cast<std::size_t>(y-config_.world_bounds.y)*config_.world_bounds.width+
             static_cast<std::size_t>(x-config_.world_bounds.x);
         const auto obstacle=world_->transient_obstacle_at(x,y);
         if (reserved_destinations_[index] || immutable_occupied(x,y) ||
-            (obstacle && obstacle!=own_id) || inspect_world(x,y).material!=Material::Empty)
+            (obstacle && obstacle!=own_id) || !standing(x,y))
             return Outcome::DestinationUnavailable;
+        if (lay && inspect_world(x,y).material!=Material::Empty) {
+            if (pending_->displaced.size()==pending_->displaced.capacity()) return Outcome::Capacity;
+            pending_->displaced.push_back({x,y,0,0,inspect_world(x,y)});
+        }
         const auto value=shard->payload(at);
         // Registry capacity is wider than the World authoring domain. Refuse
         // before committing any native credit or retiring source inventory.
@@ -1700,6 +1786,22 @@ Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request) {
         if (admitted!=Outcome::Accepted) return admitted;
         reserved_destinations_[index]=1;
         pending_->cells.push_back({x,y,at,value,world_witness(x,y)});
+    }
+    if (!pending_->displaced.empty()) {
+        // The body's raster always covers more cells than the body has, so the
+        // cells it gives up can take what stands in the way.
+        const auto slot=static_cast<std::size_t>(physical-bodies_.data());
+        std::size_t next=0;
+        if (slot<body_rasters_.size() && body_rasters_[slot].valid && body_rasters_[slot].shard==request.shard)
+            for (const auto index:body_rasters_[slot].cells) {
+                if (next==pending_->displaced.size()) break;
+                const auto x=config_.world_bounds.x+static_cast<std::int64_t>(index%config_.world_bounds.width);
+                const auto y=config_.world_bounds.y+static_cast<std::int64_t>(index/config_.world_bounds.width);
+                if (reserved_destinations_[index] || immutable_occupied(x,y) || world_->transient_obstacle_at(x,y)!=own_id ||
+                    world_->stored_material(x,y)!=Material::Empty) continue;
+                auto& move=pending_->displaced[next++];move.to_x=x;move.to_y=y;
+            }
+        if (next!=pending_->displaced.size()) return Outcome::DestinationUnavailable;
     }
     // Shared conservative cells can hide a second shard behind a lower slot
     // in the derived union. Check every other physical carrier's actual square
@@ -1750,8 +1852,10 @@ bool Coordinator::validate_reabsorption() const noexcept {
         shard->payload_digest()!=pending_->payload_digest || shard->material_revision()!=pending_->parent_material_revision ||
         shard->geometry().revision!=pending_->parent_geometry_revision ||
         physical->pose.pose_serial!=pending_->parent_pose_serial) return false;
+    for (const auto& move:pending_->displaced)
+        if (inspect_world(move.from_x,move.from_y)!=move.payload || inspect_world(move.to_x,move.to_y).material!=Material::Empty) return false;
     for (const auto& cell:pending_->cells)
-        if (inspect_world(cell.x,cell.y).material!=Material::Empty ||
+        if ((!pending_->laying && inspect_world(cell.x,cell.y).material!=Material::Empty) ||
             world_witness(cell.x,cell.y)!=cell.witness || shard->payload(cell.local)!=cell.payload)
             return false;
     return true;
@@ -1772,6 +1876,13 @@ Outcome Coordinator::commit_reabsorption() {
         if (released==Outcome::Quarantined) quarantined_=true;
         return released;
     }
+    for (const auto& move:pending_->displaced)
+        if (!world_->relocate_stored_cell(move.from_x,move.from_y,move.to_x,move.to_y) ||
+            inspect_world(move.to_x,move.to_y)!=move.payload) {
+            (void)registry_.quarantine(pending_->shard);quarantined_=true;
+            return Outcome::Quarantined;
+        }
+    metrics_.laid_displaced+=pending_->displaced.size();
     for (const auto& cell:pending_->cells) {
         bool credited=false,debited=false;
         try {
@@ -1792,6 +1903,12 @@ Outcome Coordinator::commit_reabsorption() {
             return Outcome::Quarantined;
         }
         ++accounting_.emitted[static_cast<std::uint8_t>(cell.payload.material)];
+    }
+    if (pending_->laying) {
+        ++metrics_.laid_bodies;metrics_.laid_cells+=pending_->cells.size();
+        for (const auto& cell:pending_->cells) discovery_->lay(static_cast<std::uint32_t>(
+            static_cast<std::size_t>(cell.y-config_.world_bounds.y)*config_.world_bounds.width+
+            static_cast<std::size_t>(cell.x-config_.world_bounds.x)));
     }
     pending_->world_committed=true;physical->geometry_pending=false;
     rebuild_terrain();pending_->terrain.clear();
@@ -1939,7 +2056,9 @@ Result Coordinator::prepare_next() {
     std::uint32_t work=0;std::int64_t x{},y{};
     const auto b=config_.world_bounds;
     while (work<config_.discovery_budget && world_->object_shard_mutations_->pop(x,y)) {
-        discovery_->invalidate(static_cast<std::uint32_t>((y-b.y)*b.width+x-b.x));++work;
+        const auto changed=static_cast<std::uint32_t>((y-b.y)*b.width+x-b.x);
+        discovery_->structure_changed(changed,structural_material_supported(world_->stored_material(x,y)));
+        discovery_->invalidate(changed);++work;
     }
     if (world_->object_shard_mutations_->pending()==0) {
         const auto before=discovery_->visited_cells();
@@ -6558,7 +6677,7 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
         motion_contacts_.exposures.capacity()*sizeof(Exposure)+motion_contacts_.actual.capacity()*sizeof(PoseSample)+
         fire_opportunities_.capacity()*sizeof(std::uint32_t)+
         ingress_proposals_.capacity()*sizeof(TransferRequest)+
-        receipts_.capacity()*sizeof(Receipt)+pending_->cells.capacity()*sizeof(Pending::Captured)+
+        receipts_.capacity()*sizeof(Receipt)+pending_->cells.capacity()*sizeof(Pending::Captured)+pending_->displaced.capacity()*sizeof(Pending::Displaced)+
         pending_->terrain.capacity()*sizeof(TerrainReceipt)+pending_->fragment_fences.capacity()*sizeof(PocketFence)+terrain_scratch_.capacity()+
         reserved_destinations_.capacity()+ingress_exclusion_.capacity()+relocations_.capacity()*sizeof(Relocation)+
         vacated_destinations_.capacity()*sizeof(std::uint32_t)+
