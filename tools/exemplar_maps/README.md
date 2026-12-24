@@ -13,3 +13,4 @@ Large authored maps, drawn from code and opened as ordinary Workbench starts.
 
 `maps.py shots`, `drive` and `rides.py` need `REACTION_ATLAS_PLAYER` to point at a player holding these files.
 The driver never moves a body. It taps jump when it has been stuck for a second and prints `hop free` each time.
+- `build_evaluator.py OUT CAPTURES` packages the committed HEAD for Windows and refuses to finish unless every script loads (`load_all.gd`).
