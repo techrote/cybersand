@@ -162,14 +162,20 @@ func _on_window_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and not _held.has(OS.get_keycode_string(event.keycode)): _stray.append([physical_tick(),OS.get_keycode_string(event.keycode)])
 	elif event is InputEventMouseButton and event.pressed: _stray.append([physical_tick(),"mouse %d" % event.button_index])
 
+# TAKE_FOCUS=1 only when nobody else is using this desktop. Focus must arrive
+# before a key is pressed, or the game rightly waits for a fresh press.
+func take_focus() -> void:
+	if OS.get_environment("TAKE_FOCUS") != "1" or DisplayServer.get_name() == "headless" or root.has_focus(): return
+	root.always_on_top = true
+	for i: int in 120:
+		if root.has_focus(): return
+		if i % 30 == 0: root.grab_focus()
+		await process_frame
+
 func hold(keys: Array) -> void:
 	if not root.window_input.is_connected(_on_window_input): root.window_input.connect(_on_window_input)
 	for k: String in _held.keys():
 		if k not in keys: key(OS.find_keycode_from_string(k),false); _held.erase(k)
-	# TAKE_FOCUS=1 only when nobody else is using this desktop.
-	if not keys.is_empty() and OS.get_environment("TAKE_FOCUS") == "1" and DisplayServer.get_name() != "headless" and not root.has_focus():
-		root.always_on_top = true
-		root.grab_focus()
 	for k: String in keys:
 		# A window that loses focus drops every held key. Say so, then press again as a person would.
 		if _held.has(k) and not Input.is_key_pressed(OS.find_keycode_from_string(k)):
@@ -202,6 +208,7 @@ func restart() -> bool:
 
 func play(steps: Array) -> bool:
 	for s: Dictionary in steps:
+		await take_focus()
 		if s.has("shot"): await capture(str(s.shot))
 		if s.has("pilot"): note("pilot",[s.pilot,ui.pilot_instance(int(s.pilot)),ui.message])
 		if s.has("split"):
