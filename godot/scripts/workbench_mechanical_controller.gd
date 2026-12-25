@@ -542,12 +542,13 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 	if single: bench.step_requested = false
 	_presentation_dirty = true
 	if strength: _give_way()
+	if _walls != null: _walls.turn(completed_intervals)
 	turn_finished.emit()
 
 # ---- the collapse preset. One place for how a World that is coming down is solved, so
 # that the Collapse Theatre, a tower and any other map behave alike.
 const Quick = preload("res://scripts/quick_liquids.gd")
-const COLLAPSE := {"geometry_pace":8,"together":true,"crumble":4096,"shed":160,"specks":6,"rubble":[40,30,40],"quick":true,"vent":true,"intake":[60000,2],"one_update":true,"slices":[140.0,330.0,540.0],
+const COLLAPSE := {"geometry_pace":8,"together":true,"crumble":4096,"shed":160,"specks":6,"rubble":[40,30,40],"quick":true,"vent":true,"burst":150.0,"intake":[60000,2],"one_update":true,"slices":[140.0,330.0,540.0],
 	"loose":[[13,5],[29,5],[213,5],[134,2],[14,3]]} # Stone rubble, rust, cullet, ash and dust: cells a turn each may fall.
 const SCRAP := 64.0        # Cells. What is lighter does not set the pace of the solver.
 var collapse := {}         # The preset in use, or nothing.
@@ -564,6 +565,7 @@ func use_collapse(changes: Dictionary = {}) -> bool:
 	material.set_rubble_keep(collapse.rubble[0],collapse.rubble[1],collapse.rubble[2])
 	material.set_vent(collapse.vent)
 	material.set_intake(collapse.intake[0],collapse.intake[1])
+	material.set_burst(collapse.burst)
 	return specks
 
 
@@ -609,11 +611,55 @@ func _give_way() -> void:
 		for i: int in 3: world.object_shard_strike(Vector2(box.position.x+box.size.x*(0.2+0.3*i),box.end.y+2.0),weight/3.0)
 	_speeds = now
 	if not collapse.is_empty(): fit_steps(fastest,_actors != null)
+	_burst(world)
 	var cells: PackedInt32Array = world.object_shard_fractures(FRACTURES)
 	if cells.is_empty(): return
 	var list: Array = []
 	for i: int in range(0,cells.size(),2): list.append(Vector2i(cells[i],cells[i+1]))
 	if sever(list,true).get("accepted",false): gave += cells.size()/32
+
+
+# What burns too fast for its place goes off like a click with the blast tool, and leans on
+# what stands around it. Two a turn at most: a vessel goes up in a row of them.
+const BURSTS := 2
+var bursts := 0
+# The layers drawn behind Play go down with it.
+const BackWalls = preload("res://scripts/depth/strata_wear.gd")
+var _walls: Node
+
+## Holes in what stands there and in the layers behind it. `reach` in cells.
+func hit_walls(at: Vector2, reach: float) -> void:
+	if _walls != null: _walls.hit(at,reach)
+
+
+func back_walls(on: bool) -> void:
+	if _walls != null:
+		_walls.retire()
+		_walls = null
+	if not on or not active(): return
+	_walls = BackWalls.new()
+	_walls.name = "BackWalls"
+	add_child(_walls)
+	if not _walls.begin(bench,material._world):
+		_walls.queue_free()
+		_walls = null
+
+
+func _burst(world: Object) -> void:
+	if float(collapse.get("burst",0.0)) <= 0.0 or not world.has_method("object_shard_bursts"): return
+	var hot: PackedInt32Array = world.object_shard_bursts(BURSTS)
+	var size: Vector2i = host.world_extent
+	for i: int in range(0,hot.size(),3):
+		var at := Vector2i(hot[i],hot[i+1])
+		var reach := clampi(roundi(sqrt(float(hot[i+2]))*1.1),8,26)
+		var cells: Array[Vector2i] = []
+		for y: int in range(maxi(0,at.y-reach),mini(size.y,at.y+reach+1)):
+			for x: int in range(maxi(0,at.x-reach),mini(size.x,at.x+reach+1)):
+				if Vector2i(x,y).distance_squared_to(at) <= reach*reach: cells.append(Vector2i(x,y))
+		bursts += 1
+		hit_walls(Vector2(at),reach*0.85)
+		if sever(cells,true).get("accepted",false):
+			for side: Vector2 in [Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]: world.object_shard_strike(Vector2(at)+side*(reach+6.0),float(hot[i+2])*8.0)
 
 
 func _accept_shared_response(serial: int, packet: Dictionary) -> String:

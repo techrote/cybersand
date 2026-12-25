@@ -34,7 +34,8 @@ func exercise() -> bool:
 	return true
 
 
-func stands_and_falls(id: String) -> bool:
+## Opens a world and hands it to the shared settings, running.
+func awake_in(id: String) -> bool:
 	take(host)
 	var row := Maps.read(id)
 	if not check(not row.is_empty(),id+" is installed"): return false
@@ -49,6 +50,11 @@ func stands_and_falls(id: String) -> bool:
 	ctl = host.workbench_mechanics
 	check(ctl.collapse == ctl.COLLAPSE,id+" runs on the shared collapse settings")
 	if host.paused: ui.toggle_pause()
+	return true
+
+
+func stands_and_falls(id: String) -> bool:
+	if not await awake_in(id): return false
 	await spend(90)
 	check(ctl.fault.is_empty() and ctl.gave == 0 and loose() == 0,"%s stands untouched: %d gave, %d loose %s" % [id,ctl.gave,loose(),ctl.fault])
 	ctl.settle_for_pause()
@@ -59,6 +65,11 @@ func stands_and_falls(id: String) -> bool:
 	await spend(60)
 	check(ctl.fault.is_empty() and loose() > 0,"%s comes down: %d gave, %d loose %s" % [id,ctl.gave,loose(),ctl.fault])
 	ctl.settle_for_pause()
+	return await lets_go(id)
+
+
+func lets_go(id: String) -> bool:
+	var size: Vector2i = Setup_.extent_of(ui.applied)
 	# Switching it off puts the map back as drawn, in a World and a scene of its own.
 	ui.breakable.want(false)
 	if not await until(func() -> bool: return is_instance_valid(current_scene) and current_scene.get("shared_workbench") != null \

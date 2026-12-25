@@ -404,6 +404,40 @@ func relief_planes() -> Dictionary:
 	return result
 
 
+# ---- back walls. Session only: neither the document nor its accepted planes change.
+const Falling = preload("res://scripts/depth/strata_falling.gd")
+var _worn := {} # id -> {"whole": the cells as accepted, "packets", "pieces": what falls}
+
+## Cuts `rectangles` out of a rear layer and lets `pieces` of the same picture fall from it.
+func wear_layer(id: String, rectangles: PackedInt32Array, cells: PackedByteArray, pieces: PackedInt32Array, turn: int) -> void:
+	if not _surfaces.has(id): return
+	var surface: CyberDepthLayerSurface = _surfaces[id]
+	if not _worn.has(id):
+		var falling := Falling.new()
+		falling.name = "Falling_"+id
+		_drawables[id].add_child(falling)
+		falling.mount(surface,extent)
+		_worn[id] = {"whole":surface.cell_image.duplicate(),"packets":surface.accepted_packets,"pieces":falling}
+	surface.cut_cells(rectangles,cells)
+	if not _drawables[id].visible: surface.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	_worn[id].pieces.drop(pieces,turn)
+
+
+func worn_turn(turn: int) -> void:
+	for id: String in _worn: _worn[id].pieces.advance(turn,_drawables[id].size/Vector2(extent),float(_optics.classic_haze(id)))
+
+
+## Whether a newer plane has been accepted since it began to wear.
+func wear_is_stale(id: String) -> bool: return _worn.has(id) and _worn[id].packets != _surfaces[id].accepted_packets
+
+
+func mend_layers() -> void:
+	for id: String in _worn:
+		if not wear_is_stale(id): _surfaces[id].restore_cells(_worn[id].whole)
+		_worn[id].pieces.queue_free()
+	_worn.clear()
+
+
 func isolate_play(value: bool) -> void:
 	play_preview = value
 	_apply_visibility()

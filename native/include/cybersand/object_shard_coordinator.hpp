@@ -5,6 +5,7 @@
 #include "cybersand/object_shard_strain.hpp"
 #include "cybersand/object_shard_contact.hpp"
 #include "cybersand/object_shard_discovery.hpp"
+#include "cybersand/object_shard_mutation.hpp"
 #include "cybersand/world.hpp"
 #include <array>
 #include <bitset>
@@ -734,6 +735,13 @@ public:
     void strain_strike(std::int64_t x,std::int64_t y,float weight) {strain_stands();if (strength_) strain_.strike(x,y,weight);}
     void strain_stands() {beside_.wait();strain_.settled();} // An edit or a blow ends the settling.
     void strain_taken() noexcept {strain_.taken();}
+    // What stands on the canvas right now, one bit a cell, 64 by 64 a tile. Loose pieces are not in it.
+    [[nodiscard]] std::span<const std::array<std::uint64_t,64>> standing_rows() const noexcept {return tile_rows_;}
+    void set_burst(float at) {if (world_ && world_->object_shard_mutations_) world_->object_shard_mutations_->set_burst(at);}
+    [[nodiscard]] std::span<const MutationJournal::Burst> take_bursts() {
+        if (world_ && world_->object_shard_mutations_) world_->object_shard_mutations_->take_bursts(bursts_); else bursts_.clear();
+        return bursts_;
+    }
     // Cells to break so that loose parts too large for one piece come down in several.
     [[nodiscard]] std::vector<std::pair<std::int64_t,std::int64_t>> oversize_seams() const;
     void set_speck_pace(std::uint32_t ticks) noexcept {speck_pace_=attached_ ? ticks : 0U;}
@@ -1090,6 +1098,7 @@ private:
     [[nodiscard]] Result apply_geometry_ack(const Acknowledgement& receipt);
     void answer_strain();
     StrainField strain_;
+    std::vector<MutationJournal::Burst> bursts_;
     // One helper for work that reads and writes only its own values, done beside the owner's
     // next steps. It touches no World, no Godot API and no other member. Declared after what
     // it works on, so it is joined first.

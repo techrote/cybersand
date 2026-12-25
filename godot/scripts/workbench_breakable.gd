@@ -17,6 +17,7 @@ const TOOLS := ["Click blasts","Click cuts","Click paints"]
 var wb: Control
 var wanted := false
 var awake := false         # This World is live, with strength on.
+var back_walls := true     # The layers drawn behind Play go down with it, as the map has it in STRATA.
 var growth_clings := true  # Plants hang on where they grew; else they fall with what bore them.
 var radius := 14
 var tool := 0
@@ -106,6 +107,7 @@ func _ready_now() -> void:
 	else: world.set_growth_anchor(Vector2i.ZERO,PackedByteArray())
 	world.set_growth_fall(GROWTH_EVERY)
 	awake = ctl().set_strength(true)
+	ctl().back_walls(awake and back_walls)
 	ctl().spectated = wb.pilot_id() <= 0
 	ctl().overlap_alone = wb.pilot_id() <= 0
 	ctl()._overlay.layer.warm()
@@ -124,7 +126,9 @@ func blast(at: Vector2i) -> bool:
 		for x: int in range(maxi(0,at.x-radius),mini(size.x,at.x+radius+1)):
 			if Vector2(x,y).distance_squared_to(Vector2(at)) <= float(radius*radius): cells.append(Vector2i(x,y))
 	var done: Dictionary = ctl().sever(cells,true)
-	if done.get("accepted",false): blasts += 1
+	if done.get("accepted",false):
+		blasts += 1
+		ctl().hit_walls(Vector2(at),radius*0.85)
 	return done.get("accepted",false)
 
 
@@ -193,5 +197,14 @@ func _build() -> void:
 	again.focus_mode = Control.FOCUS_NONE
 	again.pressed.connect(func() -> void: wb.restore_structures_start())
 	row.add_child(again)
+	var walls := CheckBox.new()
+	walls.text = "Back walls"
+	walls.button_pressed = back_walls
+	walls.focus_mode = Control.FOCUS_NONE
+	walls.tooltip_text = "The layers behind come down with what they were drawn around. STRATA says which, and what is kept. Off mends them."
+	walls.toggled.connect(func(on: bool) -> void:
+		back_walls = on
+		if awake: ctl().back_walls(on))
+	row.add_child(walls)
 	_status = Label.new()
 	row.add_child(_status)

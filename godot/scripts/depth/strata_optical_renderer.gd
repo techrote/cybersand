@@ -42,6 +42,11 @@ func register_plane(id: String, drawable: TextureRect) -> void:
 	_classic[id] = drawable.material
 
 
+func classic_haze(id: String) -> float:
+	var value: Variant = _classic[id].get_shader_parameter("haze") if _classic.has(id) else null
+	return float(value) if value != null else 0.0
+
+
 func set_classic_haze(id: String, value: float) -> void:
 	if not _classic.has(id): return
 	_classic[id].set_shader_parameter("haze", value)

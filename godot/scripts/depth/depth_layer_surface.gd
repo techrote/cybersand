@@ -171,6 +171,36 @@ func apply_packet(packet: Dictionary) -> bool:
 		bake_requests += 1
 	return true
 
+## Cuts away part of an accepted plane for as long as it lives, without a new revision: what
+## was accepted is unchanged, and the next packet or restore_cells() brings it all back.
+func cut_cells(rectangles: PackedInt32Array, cells: PackedByteArray) -> void:
+	for offset: int in range(0,rectangles.size(),META_STRIDE):
+		var size_ := Vector2i(rectangles[offset+2],rectangles[offset+3])
+		var from: int = rectangles[offset+4]
+		cell_image.blit_rect(Image.create_from_data(size_.x,size_.y,false,Image.FORMAT_RG8,cells.slice(from,from+size_.x*size_.y*2)),
+			Rect2i(Vector2i.ZERO,size_),Vector2i(rectangles[offset],rectangles[offset+1]))
+	_show_cells()
+
+
+func restore_cells(whole: Image) -> void:
+	cell_image.blit_rect(whole,Rect2i(Vector2i.ZERO,native_size),Vector2i.ZERO)
+	_show_cells()
+
+
+func _show_cells() -> void:
+	cell_texture.update(cell_image if RenderingServer.is_on_render_thread() else cell_image.duplicate())
+	upload_count += 1
+	uploaded_bytes += native_size.x*native_size.y*2
+	if render_target_update_mode != SubViewport.UPDATE_ALWAYS: render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+## Shows the same picture as another surface of the same size, which may be cut afterwards.
+func copy_of(other: CyberDepthLayerSurface) -> void:
+	cell_image = other.cell_image.duplicate()
+	for named: String in ["finish_texture","finish_enabled"]: _material.set_shader_parameter(named,other._material.get_shader_parameter(named))
+	_show_cells()
+
+
 func set_render_enabled(enabled: bool) -> void:
 	render_enabled = enabled and not static_bake
 	# Pausing before the first draw must still bake the latest admitted packet.

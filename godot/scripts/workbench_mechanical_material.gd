@@ -704,6 +704,10 @@ func set_intake(area: int, pieces: int = 0) -> void:
 	_owner.intake_area = area; _owner.intake_pieces = pieces
 
 
+# Gas, powder or dust that catches fire this fast in one place breaks what is around it; 0 for never.
+func set_burst(heat: float) -> bool: return _world.has_method("object_shard_set_burst") and _world.object_shard_set_burst(heat)
+
+
 # What a moving piece leaves no room for escapes, instead of holding the piece where it is.
 func set_vent(on: bool) -> bool: return _world.has_method("object_shard_set_vent") and _world.object_shard_set_vent(on)
 

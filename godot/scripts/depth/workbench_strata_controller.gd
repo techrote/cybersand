@@ -185,6 +185,33 @@ func set_growth(rule: String) -> bool:
 	return set_presentation({"growth":rule})
 
 
+## What the layers behind Play do once Play breaks, and which areas of them never fall. Neither
+## changes a cell of any layer, so both may be set while Play is breaking, and hold at once.
+func set_back_walls(rule: String) -> bool:
+	return _set_walls({"back_walls":rule},"Back walls: "+{"near":"all but the farthest layer fall with Play.","scripted":"only Rear architecture falls with Play.","all":"every rear layer falls with Play."}.get(rule,"they stay as drawn."))
+
+
+func clear_kept_walls() -> bool: return _set_walls({"keep_walls":[]},"No area of the rear layers is kept back.")
+
+
+func _set_walls(patch: Dictionary, said: String) -> bool:
+	if not has_document(): return _refuse("Open or create a layered map first.")
+	if wb.busy() or not _pending.is_empty(): return _refuse("Finish the current edit or scene replacement first.")
+	if not layer_owner.set_presentation(patch): return _refuse("Unsupported back wall settings; the previous ones are retained.")
+	_document = layer_owner.document()
+	var live: Node = wb.host.workbench_mechanics
+	if live != null and live.active() and live.strength: live.back_walls(wb.breakable == null or wb.breakable.back_walls)
+	_refresh_panel()
+	return _say(said)
+
+
+func keep_wall(area: Rect2i) -> bool:
+	if not area.has_area(): return _say("Select an area of a rear layer first.")
+	var kept: Array = _document.get("presentation",{}).get("keep_walls",[]).duplicate(true)
+	kept.append([area.position.x,area.position.y,area.size.x,area.size.y])
+	return _set_walls({"keep_walls":kept},"This area of the rear layers stays when Play breaks. %d kept." % kept.size())
+
+
 func _refresh_panel() -> void:
 	_sync_growth()
 	_history_state = layer_owner.stats().get("layers",{}) if _layer_ready else {}

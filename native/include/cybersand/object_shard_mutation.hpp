@@ -36,6 +36,7 @@ public:
         }
         revisions_[at] = ++revision_;
         if (materials_[at] != material) {
+            if (material == Material::Fire && burst_at_ != 0.F) note_burst(x, y, materials_[at]);
             const auto previous = topology_class(materials_[at]);
             if (hard(materials_[at]) != hard(material)) tiles_[tile(at)] = 1;
             materials_[at] = material;
@@ -90,6 +91,30 @@ public:
                 queue_[(head_ + count_) % queue_.size()] = static_cast<std::uint32_t>(i);
                 ++count_;
             }
+        }
+    }
+    // What burns so fast that it breaks things. Every cell of gas, vapour, dust or powder
+    // that catches fire adds to the heat of its place; the heat fades within some turns, so a
+    // flame that creeps along never gets there. 0 for no bursts at all.
+    struct Burst { std::int64_t x{}, y{}; float heat{}; };
+    void set_burst(float at) { burst_at_ = at; heat_.assign(at == 0.F ? 0U : heat_columns() * ((height_ + 31U) / 32U), {}); }
+    // Once a turn: the places hot enough, hottest first, which start again from nothing.
+    void take_bursts(std::vector<Burst>& out) {
+        out.clear();
+        for (std::size_t i = 0; i < heat_.size(); ++i) {
+            auto& h = heat_[i];
+            if (h.sum <= 0.F) continue;
+            if (h.sum >= burst_at_) { out.push_back({x_ + static_cast<std::int64_t>(h.x / h.sum), y_ + static_cast<std::int64_t>(h.y / h.sum), h.sum}); h = {}; continue; }
+            h.sum *= 0.85F; h.x *= 0.85F; h.y *= 0.85F;
+            if (h.sum < 0.5F) h = {};
+        }
+        std::stable_sort(out.begin(), out.end(), [](const Burst& a, const Burst& b) { return a.heat > b.heat; });
+    }
+    [[nodiscard]] static constexpr float burst_heat(Material material) noexcept {
+        switch (material) {
+        case Material::Gunpowder: return 3.F;
+        case Material::FuelGas: case Material::FlammableVapour: case Material::Dust: return 1.F;
+        default: return 0.F;
         }
     }
     // Whether a hard cell came or went in this 64 by 64 tile since it was last asked.
@@ -199,6 +224,17 @@ public:
             queue_.capacity() * sizeof(std::uint32_t) + acid_.capacity() + lava_.capacity() + tiles_.capacity();
     }
 private:
+    struct Heat { float sum{}, x{}, y{}; };
+    [[nodiscard]] std::size_t heat_columns() const noexcept { return (width_ + 31U) / 32U; }
+    void note_burst(std::int64_t x, std::int64_t y, Material fuel) noexcept {
+        const auto heat = burst_heat(fuel);
+        if (heat == 0.F) return;
+        const auto lx = static_cast<std::size_t>(x - x_), ly = static_cast<std::size_t>(y - y_);
+        auto& h = heat_[ly / 32U * heat_columns() + lx / 32U];
+        h.sum += heat; h.x += heat * static_cast<float>(lx); h.y += heat * static_cast<float>(ly);
+    }
+    float burst_at_{};
+    std::vector<Heat> heat_;
     friend struct MutationJournalTestAccess;
     static bool hard(Material material) noexcept {
         static const auto table = [] {
