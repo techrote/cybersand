@@ -156,6 +156,7 @@ public:
     [[nodiscard]] bool set_swift_fall(int material, int fall, int level);
     [[nodiscard]] bool set_head_flow(int material, int readiness);
     [[nodiscard]] bool set_growth_fall(int every_ticks);
+    [[nodiscard]] bool set_wave_settling(int after_ticks);
     [[nodiscard]] bool set_growth_anchor(const Vector2i& extent, const PackedByteArray& cells);
     [[nodiscard]] bool object_shard_set_rubble_keep(int crushed, int shed, int cut);
     [[nodiscard]] bool object_shard_set_shed_limit(int cells);

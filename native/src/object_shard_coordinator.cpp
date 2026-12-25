@@ -299,7 +299,7 @@ void Coordinator::initialize_attached_world(World& owner) {
     proposed_indices_.reserve(shard_occupancy_.capacity());
     index_scratch_.reserve(shard_occupancy_.capacity()+kProtectedMotionClaimCapacity);
     body_rasters_.resize(bodies_.size());raster_verdicts_.resize(bodies_.size());raster_jobs_.reserve(bodies_.size());
-    proposed_rasters_.assign(bodies_.size(),0);accepted_rasters_.assign(bodies_.size(),0);
+    proposed_rasters_.assign(bodies_.size(),0);accepted_rasters_.assign(bodies_.size(),0);painted_rasters_.assign(bodies_.size(),0);still_.assign(bodies_.size(),0);painted_=false;
     // A slot starts with room for a usual piece. One born larger grows it once, at its birth.
     const auto usual=static_cast<std::size_t>(std::min(config_.limits.max_area,kUsualPieceArea));
     for (auto& raster:body_rasters_) raster.runs.reserve(usual);
@@ -2852,7 +2852,7 @@ void Coordinator::clear_painted() noexcept {
         std::fill_n(proposed_mask_.data()+at,std::min<std::size_t>(64,proposed_mask_.size()-at),std::uint16_t{0});
         mask_words_[word]=0;
     }
-    mask_low_=UINT32_MAX;mask_high_=0;
+    mask_low_=UINT32_MAX;mask_high_=0;painted_=false;
     proposed_indices_.clear();band_count_=0;
 }
 
@@ -2915,11 +2915,24 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
     if (attached_) {
         // Includes a previously refused partial raster: every nonzero entry
         // acquires its index before the write, so retry cannot retain ghosts.
-        clear_painted();
         std::fill(proposed_rasters_.begin(),proposed_rasters_.end(),0);
     } else std::fill(proposed_mask_.begin(),proposed_mask_.end(),0);
-    if (attached_) draw_rasters();
-    for (std::size_t slot=0;slot<bodies_.size();++slot) {
+    bool standing=false;
+    if (attached_) {
+        draw_rasters();
+        standing=painted_;
+        for (std::size_t slot=0;standing && slot<bodies_.size();++slot) {
+            const auto& b=bodies_[slot];const auto* shard=registry_.find(b.shard);
+            const bool absent=!shard || !shard->owns_inventory() || !b.has_body ||
+                (pending_->present && pending_->reabsorption && pending_->reabsorption_mask_removed && pending_->shard==b.shard);
+            const auto serial=absent ? 0U : slot<body_rasters_.size() && raster_current(body_rasters_[slot],*shard,b) ? body_rasters_[slot].serial : UINT64_MAX;
+            standing=painted_rasters_[slot]==serial && (absent || serial!=0U);
+            if (standing && !absent) ++metrics_.raster_replays;
+        }
+        if (standing) proposed_rasters_.assign(painted_rasters_.begin(),painted_rasters_.end());
+        else clear_painted();
+    }
+    for (std::size_t slot=0;!standing && slot<bodies_.size();++slot) {
         const auto& b=bodies_[slot]; const auto* shard=registry_.find(b.shard);
         if (!shard || !shard->owns_inventory() || !b.has_body) continue;
         if (pending_->present && pending_->reabsorption && pending_->reabsorption_mask_removed && pending_->shard==b.shard)
@@ -2990,7 +3003,10 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
             raster->serial=++raster_serial_;proposed_rasters_[slot]=raster->serial;
         } else if (attached_ && slot<proposed_rasters_.size()) proposed_rasters_[slot]=++raster_serial_;
     }
-    if (attached_ && !list_painted()) return Outcome::Capacity;
+    if (attached_ && !standing) {
+        if (!list_painted()) return Outcome::Capacity;
+        painted_rasters_.assign(proposed_rasters_.begin(),proposed_rasters_.end());painted_=true;
+    }
     const auto exposure_start=exposures_.size();
     const auto accepted_start=accounting_.accepted_exposures;
     const auto sequence_start=next_exposure_;
@@ -5737,9 +5753,11 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
         share(band_count_,place);
         // One native ownership transaction, including the GCR domain. A GCR
         // proxy and mutable shard cannot silently claim the same cell.
+        for (std::size_t slot=0;slot<still_.size();++slot)
+            still_[slot]=accepted_rasters_[slot]!=0 && accepted_rasters_[slot]==proposed_rasters_[slot] && world_->transient_mask_stands(accepted_composition_);
         motion_diagnostic_.composition_attempted=true;
         composed = world_->compose_transient_obstacles(effective_immutable_occupancy(),
-            shard_occupancy_, kFirstMutableBodyId, true);
+            shard_occupancy_, kFirstMutableBodyId, true, still_);
         motion_diagnostic_.composition_outcome=static_cast<std::int32_t>(composed.outcome);
         motion_diagnostic_.occupancy_committed=composed.outcome==World::TransientCompositionOutcome::Applied ||
             composed.outcome==World::TransientCompositionOutcome::Quarantined;

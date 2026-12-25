@@ -8966,7 +8966,7 @@ func _capture_previous_presentation_occupancy(rectangles: PackedInt32Array) -> v
 # before writing this frame, keeping the whole off-camera history intact.
 # Never mutate a retained Image or assume a GPU slot is a CPU copy.
 func _refresh_private_history(source_id: int) -> bool:
-	if source_id == 0 or shared_workbench == null or _material_blit_publisher == null \
+	if source_id == 0 or shared_workbench == null \
 			or _legacy_render_cadence() or _presentation_previous_unknown \
 			or world_extent.x * world_extent.y < 1048576 or _presentation_previous_image == null \
 			or image.get_instance_id() != source_id or _presentation_previous_image.get_instance_id() != _history_target_id \
@@ -9255,10 +9255,11 @@ func finish_texture_upload(world_revision: int, start_usec: int) -> void:
 	# Wideworld has a real crew but no maritime scene descriptor. Retaining
 	# full byte arrays here would force another world-sized copy on mutation.
 	# The exact two CPU images remain available for every contact test.
-	var large_crew := next_shape.x * next_shape.y >= 1048576 and _material_blit_publisher != null \
+	# None of this depends on which publisher owns the GPU pair.
+	var large_crew := next_shape.x * next_shape.y >= 1048576 \
 		and shared_workbench != null and shared_workbench.has_method("pilot_id") and not _legacy_render_cadence()
 	var compare_full_contents := not (_flight_pacing or maritime_owner or large_crew) or paused or shared_workbench == null \
-		or physical_actor_session == null or next_shape.x * next_shape.y <= PRESENTATION_FRAME_SCAN_BUDGET
+		or (physical_actor_session == null and not large_crew) or next_shape.x * next_shape.y <= PRESENTATION_FRAME_SCAN_BUDGET
 	# Both immutable images already exist for bounded contact crops. On the
 	# large active path the optional byte arrays would retain/release another
 	# world-sized allocation merely to accelerate pixel reads on a fallback.
@@ -9365,9 +9366,13 @@ func update_render_texture() -> void:
 	# RenderingServer may retain this Image until a separate render owner
 	# executes the queued upload. Main mutates image on the next publication;
 	# give the queue an immutable snapshot, just as the blit staging path does.
-	var vapour_payload: Image = image.duplicate()
+	# On the render thread itself the update has taken its copy before it returns, so a
+	# second one of the whole World would only be thrown away. A certificate still needs
+	# a payload of its own to vouch for.
+	var certified: bool = _vapour_certificate_owner_supported()
+	var vapour_payload: Image = image.duplicate() if certified or not RenderingServer.is_on_render_thread() else image
 	var vapour_token: int = _vapour_source_certificate.begin_publication(texture, image, vapour_payload,
-		_vapour_certificate_owner_supported())
+		certified)
 	(texture as ImageTexture).update(vapour_payload)
 	_vapour_source_certificate.finish_publication(vapour_token, texture, image,
 		_vapour_certificate_owner_supported())

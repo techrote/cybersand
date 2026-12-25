@@ -362,6 +362,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_swift_fall", "material", "fall", "level"), &CyberNativeCellWorld::set_swift_fall);
     ClassDB::bind_method(D_METHOD("set_head_flow", "material", "readiness"), &CyberNativeCellWorld::set_head_flow);
     ClassDB::bind_method(D_METHOD("set_growth_fall", "every_ticks"), &CyberNativeCellWorld::set_growth_fall);
+    ClassDB::bind_method(D_METHOD("set_wave_settling", "after_ticks"), &CyberNativeCellWorld::set_wave_settling);
     ClassDB::bind_method(D_METHOD("set_growth_anchor", "extent", "cells"), &CyberNativeCellWorld::set_growth_anchor);
     ClassDB::bind_method(D_METHOD("object_shard_answers"), &CyberNativeCellWorld::object_shard_answers);
     ClassDB::bind_method(D_METHOD("object_shard_set_motion_share", "steps"), &CyberNativeCellWorld::object_shard_set_motion_share);
@@ -1583,6 +1584,11 @@ bool CyberNativeCellWorld::set_head_flow(int material, int readiness) {
 bool CyberNativeCellWorld::set_growth_fall(int every_ticks) {
     return world_ != nullptr && !world_->has_failed() && every_ticks >= 0 && every_ticks <= 600 &&
         world_->set_growth_fall(static_cast<std::uint32_t>(every_ticks));
+}
+
+bool CyberNativeCellWorld::set_wave_settling(int after_ticks) {
+    return world_ != nullptr && !world_->has_failed() && after_ticks >= 0 && after_ticks <= 600 &&
+        world_->set_wave_settling(static_cast<std::uint32_t>(after_ticks));
 }
 bool CyberNativeCellWorld::set_growth_anchor(const Vector2i& extent, const PackedByteArray& cells) {
     if (world_ == nullptr || world_->has_failed()) return false;

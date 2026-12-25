@@ -79,6 +79,8 @@ struct World::WaveChunk {
     // is where new Water can be. `dry_settled`: one solve has retired the flux its last
     // Water left behind. `border`: something changed where a neighbour's Water can feel it.
     bool liquid = true, dry_settled = false, border = true, stirs = false;
+    // The tick a body last moved here: until a while after it, waves keep all their life.
+    std::uint64_t stirred = 0;
     static constexpr std::int32_t kFeels = 2;
     std::int32_t new_min_x = 0, new_min_y = 0, new_max_x = 1 << 20, new_max_y = 1 << 20;
     void written(std::int32_t x0, std::int32_t y0, std::int32_t x1, std::int32_t y1) noexcept {
@@ -636,10 +638,18 @@ void World::wake_wave_chunk(Chunk& chunk) noexcept {
 }
 
 // A body that covers or leaves a chunk wakes it without writing a cell in it.
+bool World::set_wave_settling(std::uint32_t after_ticks) {
+    if (tick_in_progress_ || wave_ == nullptr) return false;
+    wave_settle_after_ = after_ticks;
+    for (auto& [at, chunk] : chunks_) if (chunk->wave != nullptr) chunk->wave->stirred = tick_index_;
+    return true;
+}
+
 void World::wake_wave_chunk_for_body(Chunk& chunk) noexcept {
     if (chunk.wave == nullptr) return;
     chunk.wave->wake();
     chunk.wave->border = true;
+    chunk.wave->stirred = tick_index_;
 }
 
 void World::wave_column_task(std::size_t task_index) noexcept {
@@ -1638,6 +1648,15 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
         auto& chunk = *state.sorted[task.first + c].chunk;
         auto& wave = *chunk.wave;
         const auto* right = wave.right;
+        // Lively Water loses next to nothing and would slosh for ever. Where nothing has
+        // moved through it for a while, waves lose a little more, and so end.
+        const bool rested = wave_settle_after_ != 0U && tick_index_ > wave.stirred + wave_settle_after_;
+        const auto damp_shift = rested ? std::min(config_.wave_flow.damp_shift, kSettleDampShift) : config_.wave_flow.damp_shift;
+        const auto calm_damp_shift = rested ? std::min(config_.wave_flow.calm_damp_shift, P::kCalmDampShift) : config_.wave_flow.calm_damp_shift;
+        const auto calm = rested ? std::max(config_.wave_flow.calm, P::kCalm) : config_.wave_flow.calm;
+        const auto stick = rested ? std::max(config_.wave_flow.stick, kSettleStick) : config_.wave_flow.stick;
+        // Heads this close count as level: a thirtieth of a cell, which nobody can see.
+        const auto rest_head = rested ? std::max(config_.wave_flow.rest_head, kSettleHead) : config_.wave_flow.rest_head;
         // Interior faces of a clean half are Empty|Empty with zero flux.
         const auto start_x = wave.clean[task.half] ? last_x - 1 : first_x;
         // Faces whose two columns are both dry (and not reset since) are skipped.
@@ -1879,7 +1898,7 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                 // absorbed instead of ringing at the solver's low damping.
                 const auto speed = std::abs(previous);
                 const auto damping = previous == 0 ? 0
-                    : (previous > 0 ? 1 : -1) * std::max(1, speed >> (speed < config_.wave_flow.calm ? config_.wave_flow.calm_damp_shift : config_.wave_flow.damp_shift));
+                    : (previous > 0 ? 1 : -1) * std::max(1, speed >> (speed < calm ? calm_damp_shift : damp_shift));
                 auto gain = code == WaveChunk::kGainConfined ? tuning.gain_confined : tuning.gain;
                 // Depth class two starts at three responding rows in each
                 // stack. A dry or thin advancing front always uses ordinary gain.
@@ -1917,7 +1936,7 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                 // Rest rule: one unit cannot level a one-unit step (it only
                 // flips it), so a small flux across such a step is discarded.
                 // Larger flux retains its wave inertia until damping calms it.
-                if (a != 0 && b != 0 && std::abs(head) <= config_.wave_flow.rest_head && std::abs(flux) < config_.wave_flow.stick) flux = 0;
+                if (a != 0 && b != 0 && std::abs(head) <= rest_head && std::abs(flux) < stick) flux = 0;
                 // A resting exposed stack can discharge under its own head even
                 // when the ordinary restoring gain is zero. Dry and blocked
                 // receivers still go through the open-face test below.

@@ -1170,6 +1170,11 @@ private:
     std::uint64_t room_plan_{};
     [[nodiscard]] bool room_near(std::int64_t x,std::int64_t y,int radius);
     [[nodiscard]] bool list_painted();
+    // The rasterisations the painted list was made of, while it stands. Bodies that all lie
+    // still need no second painting.
+    std::vector<std::uint64_t> painted_rasters_;
+    bool painted_{};
+    std::vector<std::uint8_t> still_; // By body slot: covers what it covered when last accepted.
     std::vector<Outcome> raster_verdicts_; // One a slot, from the last draw_rasters.
     std::vector<std::uint32_t> raster_jobs_;
     std::uint64_t raster_serial_{};

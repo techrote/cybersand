@@ -3051,7 +3051,7 @@ void World::configure_transient_obstacles(RectI64 region, bool reserve_full_occu
 World::TransientCompositionReceipt World::compose_transient_obstacles(
     std::span<const TransientCompositionCell> immutable_gcr,
     std::span<const TransientCompositionCell> mutable_shards,
-    std::uint16_t first_shard_body_id, bool ordered_by_owner) {
+    std::uint16_t first_shard_body_id, bool ordered_by_owner, std::span<const std::uint8_t> still) {
     TransientCompositionReceipt receipt{};
     // The one World owner must call this only between ticks, after collecting
     // *both* sources. Nothing is written during admission, including on overlap.
@@ -3111,7 +3111,7 @@ World::TransientCompositionReceipt World::compose_transient_obstacles(
     // Both lists come from the one coordinator that sorted and separated them,
     // so the pass that writes them can also be the pass that checks them.
     if (ordered_by_owner && !settled_discovery_ && state.body_ids.size()==static_cast<std::size_t>(state.region.width)*static_cast<std::size_t>(state.region.height)) {
-        if (!compose_ordered(immutable_gcr, mutable_shards)) return receipt;
+        if (!compose_ordered(immutable_gcr, mutable_shards, first_shard_body_id, still)) return receipt;
         state.composition_live = true;
         receipt.revision = ++state.composition_revision;
         receipt.gcr_cells = immutable_gcr.size();
@@ -3174,7 +3174,12 @@ bool World::run_owner_tasks(std::size_t count, void* context, void (*task)(void*
 // Wakes are idempotent inside one owner call, so each touched activity block is
 // woken once: "own" blocks hold a masked cell, "near" blocks touch one.
 bool World::compose_ordered(std::span<const TransientCompositionCell> immutable_gcr,
-                         std::span<const TransientCompositionCell> mutable_shards) {
+                         std::span<const TransientCompositionCell> mutable_shards,
+                         std::uint16_t first_shard_body_id, std::span<const std::uint8_t> still) {
+    const auto at_rest = [still, first_shard_body_id](std::uint16_t id) {
+        return id >= first_shard_body_id && static_cast<std::size_t>(id - first_shard_body_id) < still.size() &&
+            still[static_cast<std::size_t>(id - first_shard_body_id)] != 0U;
+    };
     auto& state = *transient_obstacles_;
     const auto width = static_cast<std::size_t>(state.region.width);
     const auto block = static_cast<std::int64_t>(config_.activity_block_size);
@@ -3252,7 +3257,9 @@ bool World::compose_ordered(std::span<const TransientCompositionCell> immutable_
             const auto close = [&] { if (open) run(rx + static_cast<std::int64_t>(start % width), rx + static_cast<std::int64_t>(last % width), ry + static_cast<std::int64_t>(start / width)); };
             for (const auto index : cells) {
                 if (!whole && index >= end_index) break;
+                const bool rest = at_rest(state.body_ids[index]);
                 state.body_ids[index] = 0U;
+                if (rest) continue;
                 if (open && index == last + 1 && index % width != 0) { last = index; continue; }
                 close(); start = last = index; open = true;
             }
@@ -3273,6 +3280,7 @@ bool World::compose_ordered(std::span<const TransientCompositionCell> immutable_
                 const auto index = static_cast<std::size_t>(ly) * width + static_cast<std::size_t>(lx);
                 if (lx >= width || index >= state.body_ids.size() || state.body_ids[index] != 0U) { band.fine = false; return; }
                 state.body_ids[index] = cell.body_id; *out++ = index; high = std::max(high, cell.body_id);
+                if (at_rest(cell.body_id)) continue;
                 if (live && cell.y == sy && cell.x == ex + 1) { ex = cell.x; continue; }
                 if (live) run(sx, ex, sy);
                 sx = ex = cell.x; sy = cell.y; live = true;
@@ -3429,6 +3437,13 @@ void World::read_materials(std::span<const std::uint32_t> indices, RectI64 regio
         for (; i < indices.size() && indices[i] - first < room; ++i)
             out[i] = cells == nullptr ? std::uint8_t{0} : static_cast<std::uint8_t>(cells[indices[i] - first].material_value());
     }
+}
+
+bool World::transient_mask_stands(const TransientCompositionReceipt& receipt) const noexcept {
+    const auto& state = *transient_obstacles_;
+    return !tick_failed_ && state.composition_live && receipt.outcome == TransientCompositionOutcome::Applied &&
+        receipt.world_token != 0 && receipt.world_token == state.world_token &&
+        receipt.revision != 0 && receipt.revision == state.composition_revision;
 }
 
 bool World::transient_composition_current(
@@ -5120,6 +5135,11 @@ void World::begin_tick(TickStats& stats) {
     NativePhaseTimer begin_timer(stats.native_work.begin_ns);
 #endif
     ++tick_index_;
+    // Whether a cell of each material could have a rule to run, whatever its state is.
+    for (std::size_t m = 0; m < may_run_.size(); ++m) {
+        const auto material = static_cast<Material>(m);
+        may_run_[m] = rule_is_active(material, 1U, 1U) || rule_is_active(material, 0U, 0U) ? 1U : 0U;
+    }
     update_epoch_ = static_cast<std::uint8_t>(update_epoch_ + 1U);
     const bool epoch_wrapped = update_epoch_ == 0;
     if (epoch_wrapped) {
@@ -5958,6 +5978,16 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
             const auto world_y = first_address.chunk.y * config_.chunk_size + local_y;
             const bool left_to_right =
                 ((static_cast<std::uint64_t>(world_y) + tick_index_) & 1ULL) == 0;
+            // Only this job writes here, so a row that starts with nothing to run stays so.
+            const auto* const row = chunk->cells.data() + static_cast<std::size_t>(local_y) * static_cast<std::size_t>(config_.chunk_size);
+            std::uint8_t any = 0;
+            for (auto x = first_address.local_x; x <= last_address.local_x; ++x) any |= may_run_[static_cast<std::uint8_t>(row[x].material_value())];
+            if (any == 0U) {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+                stats.native_work.scanned_cells += static_cast<std::uint64_t>(rect.width);
+#endif
+                continue;
+            }
             for (std::int32_t step = 0; step < static_cast<std::int32_t>(rect.width); ++step) {
                 const auto local_x = left_to_right ? first_address.local_x + step
                                                   : last_address.local_x - step;
@@ -5968,7 +5998,7 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
                 ++stats.native_work.scanned_cells;
 #endif
-                if (cell.epoch_value() == update_epoch_ ||
+                if (may_run_[static_cast<std::uint8_t>(cell.material_value())] == 0U || cell.epoch_value() == update_epoch_ ||
                     !rule_is_active(cell.material_value(), cell.state_a_value(), cell.state_b_value())) {
                     continue;
                 }

@@ -536,15 +536,21 @@ public:
     // for every so many ticks. 0, the default, leaves it where it grew. A choice of
     // this running World, like the one above: neither hashed nor saved.
     bool set_growth_fall(std::uint32_t every_ticks);
+    // Water that no body has moved through for this many ticks loses its waves; 0 keeps
+    // them for as long as its own damping does. A setting of a running World, like the rest.
+    bool set_wave_settling(std::uint32_t after_ticks);
     [[nodiscard]] std::uint32_t growth_fall() const noexcept { return growth_pace_; }
     // Cells of another layer that growth in front of them holds on to: one byte a
     // cell, row by row, nonzero to hold. An empty span takes the layer away.
     bool set_growth_anchor(RectI64 region, std::span<const std::uint8_t> cells);
     [[nodiscard]] bool run_owner_tasks(std::size_t count, void* context, void (*task)(void*, std::size_t) noexcept) const;
     // The same mask, contact reset and wake set as clear followed by set, in one
-    // pass, for a caller whose two lists are already sorted and disjoint.
+    // pass, for a caller whose two lists are already sorted and disjoint. A body it
+    // names still (by its place after the first shard id) covers exactly the cells it
+    // covered before: they are written again but wake nothing.
     [[nodiscard]] bool compose_ordered(std::span<const TransientCompositionCell> immutable_gcr,
-        std::span<const TransientCompositionCell> mutable_shards);
+        std::span<const TransientCompositionCell> mutable_shards,
+        std::uint16_t first_shard_body_id, std::span<const std::uint8_t> still);
     // One bit a cell for a 64x64 tile: is it hard surface?
     void hard_rows(std::int64_t x,std::int64_t y,std::array<std::uint64_t,64>& out) const;
     // For general strength: the 64 materials of an 8 by 8 block, and the weight of what is
@@ -559,9 +565,13 @@ public:
     [[nodiscard]] TransientCompositionReceipt compose_transient_obstacles(
         std::span<const TransientCompositionCell> immutable_gcr,
         std::span<const TransientCompositionCell> mutable_shards,
-        std::uint16_t first_shard_body_id, bool ordered_by_owner = false);
+        std::uint16_t first_shard_body_id, bool ordered_by_owner = false,
+        std::span<const std::uint8_t> still = {});
     // A legacy GCR or Lab clear/set invalidates even an earlier successful
     // composition receipt. Does not borrow the mask or its scratch storage.
+    // Whether the mask is still cell for cell what this receipt put there, however many
+    // ticks ago. It says nothing about contacts, which every tick renews.
+    [[nodiscard]] bool transient_mask_stands(const TransientCompositionReceipt& receipt) const noexcept;
     [[nodiscard]] bool transient_composition_current(
         const TransientCompositionReceipt& receipt) const noexcept;
 
@@ -1151,6 +1161,9 @@ private:
     void advance_head_flow();
     void scan_head_runs(HeadScan& scan) const;
     std::uint32_t growth_pace_ = 0;
+    std::uint32_t wave_settle_after_ = 0;
+    static constexpr std::int32_t kSettleDampShift = 8, kSettleStick = 2048, kSettleHead = 8;
+    std::array<std::uint8_t, 256> may_run_{}; // By material, renewed every tick.
     RectI64 growth_anchor_region_{};
     std::vector<std::uint8_t> growth_anchor_, growth_seen_;
     std::vector<std::uint32_t> growth_marked_; // Every cell whose growth_seen_ may not be zero.
