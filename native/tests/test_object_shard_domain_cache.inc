@@ -79,12 +79,15 @@ void m5_dry_domain_cache_preserves_refusals() {
     // compact admission even outside the watched rectangle and after a cached
     // Accepted dry read. This is a native predicate/census test, not new
     // chemistry admission or a physical Rapier witness.
-    unsigned appended_materials=0;
+    unsigned appended_materials=0,appended_structural=0;
     for (std::uint16_t id=132;id<=static_cast<std::uint16_t>(kLastMaterial);++id) {
         if (!valid_material(id)) continue;
         ++appended_materials;
         const auto material=static_cast<Material>(id);
-        CHECK(!structural_material_supported(material));
+        // Anything hard that stays where it is put can break loose, but for what grows and what copies.
+        const auto& row=material_definition(material);
+        const bool breaks=MaterialRules::is_hard_surface(material) && !row.movable && row.kernel!=RuleKernel::Megaflora && row.kernel!=RuleKernel::Cloner;
+        CHECK(structural_material_supported(material)==breaks);appended_structural+=breaks ? 1U : 0U;
         CHECK(c.microfragment_domain()==Outcome::Accepted);
         const auto frontier=owner.stored_mutation_frontier();
         owner.set(-20,-20,material);
@@ -96,7 +99,7 @@ void m5_dry_domain_cache_preserves_refusals() {
         CHECK(owner.quantity_ledger().material_cells[id]==0);
         CHECK(c.microfragment_domain()==Outcome::Accepted);
     }
-    CHECK(appended_materials==103);
+    CHECK(appended_materials==103);CHECK(appended_structural==48);
     CHECK(owner.completed_tick_index()==tick);
     std::printf("M5_CUMULATIVE_MATERIAL_REFUSALS descriptors=%u scope=PREDICATE_ONLY\n",appended_materials);
 

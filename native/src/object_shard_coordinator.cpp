@@ -312,7 +312,7 @@ void Coordinator::initialize_attached_world(World& owner) {
     relief_step_.assign(region.area(),0);relief_root_.assign(region.area(),0);
     const auto relief=std::min<std::size_t>(region.area(),config_.relocation_probe_budget/4U+1U);
     relief_seen_.reserve(relief);relief_level_.reserve(relief);relief_later_.reserve(relief);relief_exits_.reserve(relief);
-    relief_sources_.reserve(std::min(relocations_.capacity(),kReliefSources));grain_sources_.reserve(relief_sources_.capacity());crowded_.reserve(2U*relief_sources_.capacity());
+    relief_sources_.reserve(std::min(relocations_.capacity(),kReliefSources));grain_sources_.reserve(relief_sources_.capacity());crowded_.reserve(2U*relief_sources_.capacity());overlap_centres_.reserve(kMaximumShapes);
     // This watch listens to the *existing* World and its real native tick.
     owner.enable_object_shard_mutation_watch({region.x, region.y, region.width, region.height});
     last_owner_tick_ = owner.completed_tick_index();
@@ -2214,7 +2214,7 @@ std::uint32_t Coordinator::survey_step() {
         discovery_->structure_changed(changed,structural);
         const auto known=structural ? discovery_->graft(changed,[&](std::uint32_t at) {
                 return structural_material_supported(world_->stored_material(b.x+at%b.width,b.y+at/b.width));}) : discovery_->peel(changed);
-        if (!known) discovery_->invalidate(changed);
+        if (!known) discovery_->change(changed,structural);
         ++work;
     }
     if (world_->object_shard_mutations_->pending()==0) {
@@ -2311,7 +2311,7 @@ Result Coordinator::prepare_next() {
         refresh_admission(work);
         return finish({result,pending_->shard,pending_->transaction,Phase::Prepared,"complete priority-selected component"});
     }
-    if (result==Outcome::Stale) discovery_->invalidate(root);
+    if (result==Outcome::Stale) discovery_->invalidate(discovery_->candidate(root).canonical);
     const auto reason=result==Outcome::PendingEvent ? AdmissionReason::PendingEvent :
         result==Outcome::Unsupported ? AdmissionReason::Obstructed :
         result==Outcome::Capacity && discovery_->candidate(root).reason==AdmissionReason::Ready ? AdmissionReason::StorageCapacity :
@@ -2586,6 +2586,15 @@ void Coordinator::rebuild_terrain(bool bites_may_wait) {
         tile.y=bounds.y+static_cast<std::int64_t>(index/columns)*64;
         if (attached_ && protected_motion_claims_.empty() && bounds.width%64==0 && bounds.height%64==0) {
             std::array<std::uint64_t,64> rows;
+            // Nothing hard came or went here, and no bite is waiting for its outline.
+            const bool touched=!world_->object_shard_mutations_ || world_->object_shard_mutations_->take_tile(index);
+            if (!touched && tile.identity.revision && !terrain_since_[index] && terrain_claim_geometry_revision_==protected_claim_geometry_revision_) {
+#if defined(CYBERSAND_OBJECT_SHARD_VERIFY_TERRAIN)
+                world_->hard_rows(tile.x,tile.y,rows);
+                if (rows!=tile_rows_[index]) std::terminate();
+#endif
+                continue;
+            }
             world_->hard_rows(tile.x,tile.y,rows);
             if (tile.identity.revision && rows==tile_rows_[index]) {terrain_since_[index]=0;continue;}
             if (bites_may_wait && geometry_pace_!=0 && tile.identity.revision) {
@@ -3555,11 +3564,22 @@ Outcome Coordinator::close_arrest_overlaps() noexcept {
     const auto overlap=[&](contact::Pose pa,std::span<const Rect> sa,contact::Pose pb,std::span<const Rect> sb,Overlap& out) {
         out={};
         const auto fa=contact::frame(pa),fb=contact::frame(pb);
-        for (const auto ra:sa) for (const auto rb:sb) {
+        overlap_centres_.clear();
+        for (const auto rb:sb) {
+            const auto c=contact::to_world(fb,{rb.x+rb.width*.5,rb.y+rb.height*.5});
+            overlap_centres_.push_back({c.x,c.y,.5*contact::magnitude(rb.width,rb.height)});
+        }
+        for (const auto ra:sa) {
+            const auto ca=contact::to_world(fa,{ra.x+ra.width*.5,ra.y+ra.height*.5});
+            const auto round=.5*contact::magnitude(ra.width,ra.height);
+        for (std::size_t at=0;at<sb.size();++at) {
+            // Circles around the two that do not meet: neither do they.
+            const auto& other=overlap_centres_[at];const auto rb=sb[at];
+            const auto gx=other[0]-ca.x,gy=other[1]-ca.y,reach=round+other[2]+1e-6;
+            if (gx*gx+gy*gy>reach*reach) continue;
             if (work==config_.relocation_probe_budget) return false;
             ++work;++metrics_.relocation_probes;
-            const auto ca=contact::to_world(fa,{ra.x+ra.width*.5,ra.y+ra.height*.5});
-            const auto cb=contact::to_world(fb,{rb.x+rb.width*.5,rb.y+rb.height*.5});
+            const contact::Vec cb{other[0],other[1]};
             const std::array<contact::Vec,4> axes{{{fa.cosine,fa.sine},{-fa.sine,fa.cosine},
                 {fb.cosine,fb.sine},{-fb.sine,fb.cosine}}};
             double least=std::numeric_limits<double>::infinity();contact::Vec normal{};
@@ -3572,6 +3592,7 @@ Outcome Coordinator::close_arrest_overlaps() noexcept {
                 if (amount<least) {least=amount;normal=distance<0 ? contact::Vec{-n.x,-n.y} : n;}
             }
             if (least>out.depth) out={least,normal.x,normal.y,(ca.x+cb.x)*.5,(ca.y+cb.y)*.5};
+        }
         }
         return true;
     };
@@ -5586,7 +5607,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     }
     return Outcome::Accepted;
     };
-    if (const auto placed=displace();placed!=Outcome::Accepted) return placed;
+        if (const auto placed=displace();placed!=Outcome::Accepted) return placed;
     if (!crowded_.empty()) {
         metrics_.crowded_relocations+=crowded_.size();
         everywhere=true;
@@ -6320,6 +6341,8 @@ void Coordinator::set_strength(bool on) {
 // What changed since the last answer: structure, by comparing rows of hard cells; loose
 // matter, wherever a chunk is awake; and pieces, where they lie now and where they lay.
 void Coordinator::answer_strain() {
+    if (strain_.busy()) {strain_.go_on();return;} // The rest of an answer that is under way.
+    if (strain_.answers()!=0 && world_->completed_tick_index()%kStrainEvery!=0) return;
     const auto b=config_.world_bounds;const auto columns=static_cast<std::size_t>((b.width+63)/64);
     for (std::size_t tile=0;tile<strain_rows_.size();++tile) {
         const auto tx=b.x+static_cast<std::int64_t>(tile%columns)*64,ty=b.y+static_cast<std::int64_t>(tile/columns)*64;
@@ -6336,7 +6359,8 @@ void Coordinator::answer_strain() {
     world_->masked_blocks(strain_bodies_);
     for (const auto at:strain_bodies_) place(at);
     if (strain_.answers()!=0 && !strain_.waiting()) return;
-    strain_.answer([&](std::int64_t x,std::int64_t y,std::array<Material,64>& cells) {return world_->strain_block(x,y,cells);});
+    const auto read=[&](std::int64_t x,std::int64_t y,std::array<Material,64>& cells) {return world_->strain_block(x,y,cells);};
+    if (strain_.answers()==0) strain_.answer(read); else strain_.begin(read);
 }
 
 Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
@@ -7390,7 +7414,13 @@ Result Coordinator::reset(std::uint32_t scenario,std::uint64_t seed) {
 
 std::vector<std::pair<std::int64_t,std::int64_t>> Coordinator::loose_specks(std::uint32_t limit) const {
     std::vector<std::pair<std::int64_t,std::int64_t>> found,group;
-    if (!attached_ || limit==0) return found;
+    // A crumb that is itself a loose part needs no looking for: the census finds it.
+    static const bool some=[] {
+        for (std::size_t m=0;m<kMaterialDefinitions.size();++m) if (const auto material=static_cast<Material>(m);
+            !material_mechanical::structural_supported(material) && material_mechanical::crumb(material)!=Material::Empty) return true;
+        return false;
+    }();
+    if (!some || !attached_ || limit==0) return found;
     const auto b=config_.world_bounds;
     const auto hard=[&](std::int64_t x,std::int64_t y) {return resident(x,y) && MaterialRules::is_hard_surface(world_->stored_material(x,y));};
     std::array<std::uint64_t,64> rows;

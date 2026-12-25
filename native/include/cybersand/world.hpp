@@ -991,6 +991,7 @@ private:
     void wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::int32_t ly, std::int32_t begin_x,
                                std::int32_t end_x, std::int64_t origin_x, std::int64_t y) noexcept;
     void wake_wave_chunk(Chunk& chunk) noexcept;
+    void wake_wave_chunk_for_body(Chunk& chunk) noexcept;
     void reset_wave_cell(std::int64_t x, std::int64_t y) noexcept;
     void apply_wave_population(std::int64_t delta);
     void apply_pressure_bulk_quantity(std::int64_t population, std::int64_t visible_to_overfill);
@@ -1138,14 +1139,14 @@ private:
     void advance_swift();
     // One row's stretch of a liquid that rests on something. parent links a body.
     struct HeadRun { std::int64_t y = 0, x0 = 0, x1 = 0; std::uint32_t parent = 0; Material material{}; };
-    struct HeadScan { const Chunk* chunk = nullptr; ChunkCoord coord{}; std::vector<HeadRun> runs; bool awake = false; };
+    struct HeadScan { const Chunk* chunk = nullptr; ChunkCoord coord{}; std::vector<HeadRun> runs; bool awake = false, current = false; };
     struct HeadEnd { std::uint32_t body = 0; std::int64_t y = 0, x = 0; };
     std::array<std::uint8_t, 256> head_flow_{};
     std::vector<HeadScan> head_scans_;
     std::vector<HeadRun> head_runs_;
     std::vector<HeadEnd> head_sources_, head_outlets_;
     std::vector<std::size_t> head_cursor_;
-    std::uint64_t head_moves_ = 0;
+    std::uint64_t head_moves_ = 0, head_scan_tick_ = 0;
     bool head_flow_enabled_ = false;
     void advance_head_flow();
     void scan_head_runs(HeadScan& scan) const;

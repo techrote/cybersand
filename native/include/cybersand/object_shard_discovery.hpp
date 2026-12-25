@@ -70,7 +70,7 @@ public:
     ComponentDiscovery(Bounds bounds, Limits limits, bool rooted_architecture = false)
         : bounds_(bounds), limits_(limits), rooted_architecture_(rooted_architecture), labels_(bounds.area(), kNone),
           generations_(bounds.area()), queued_(bounds.area()), queue_(bounds.area()),
-          candidates_(bounds.area()), laid_(bounds.area()) {
+          candidates_(bounds.area()), laid_(bounds.area()), lowest_(bounds.height, kNone) {
         frontier_.reserve(bounds.area()); roots_.reserve(bounds.area());
     }
     void reset() noexcept {
@@ -79,7 +79,7 @@ public:
         std::fill(queued_.begin(), queued_.end(), 0);
         std::fill(candidates_.begin(), candidates_.end(), Candidate{});
         std::fill(laid_.begin(), laid_.end(), std::uint8_t{0});
-        roots_.clear(); frontier_.clear(); head_ = count_ = cursor_ = 0;
+        roots_.clear(); frontier_.clear(); cut_.clear(); grown_.clear(); head_ = count_ = cursor_ = 0;
         active_ = false; generation_ = 0; exhausted_ = false; dirty_ = true;
         completed_ = invalidations_ = interrupted_ = visited_ = peeled_ = grafted_ = 0;
     }
@@ -93,14 +93,28 @@ public:
         // all five seeds is what prevents a cut from losing one of its arms.
         visit_neighbours_and_self(at, [&](std::uint32_t cell) {
             if (active_ && labels_[cell] == root_ && generations_[cell] == generation_) {
-                const auto old_root = root_;
                 active_ = false; frontier_.clear(); cursor_ = 0; ++interrupted_;
-                enqueue(old_root);
+                enqueue(seed_);
             }
             invalidate_label(cell);
             enqueue(cell);
         });
         dirty_ = true;
+    }
+    // A change that neither peel nor graft could settle on the spot. Walking a part
+    // that stands on the edge of the World again after every loss costs as much as the
+    // World is large, so the change is only noted, and settle() asks what it did.
+    void change(std::uint32_t at, bool structural) noexcept {
+        if (at >= labels_.size()) return;
+        if (!rooted_architecture_) { invalidate(at); return; }
+        ++invalidations_; dirty_ = true;
+        if (structural) { grown_.push_back(at); return; }
+        cut_.push_back(at);
+        if (!current_label(at)) return;
+        auto& c = candidates_[labels_[at]];
+        if (c.reason == AdmissionReason::UnknownBoundary && c.cells > 1) --c.cells;
+        else invalidate_label(at); // A loose part is looked at again as a whole.
+        labels_[at] = kNone;
     }
     // A settled piece was handed back to the World cell by cell. It stays put,
     // although nothing ties it to the ground, until a structural cell of it or
@@ -118,7 +132,9 @@ public:
     // membership is what this census knows, so a neighbour whose own loss is
     // still waiting counts as present until its turn comes.
     [[nodiscard]] bool peel(std::uint32_t at) noexcept {
-        if (!rooted_architecture_ || at >= labels_.size() || !current_label(at)) return false;
+        // Beside a cut whose walk is still to come, a cell that hangs by one side may be
+        // where that walk would have started. It becomes part of the cut.
+        if (!rooted_architecture_ || at >= labels_.size() || !current_label(at) || !cut_.empty()) return false;
         const auto root = labels_[at];
         auto& c = candidates_[root];
         const auto width = static_cast<std::uint32_t>(bounds_.width);
@@ -159,12 +175,14 @@ public:
         ++grafted_; dirty_ = true;
         return true;
     }
+    // The part a cell belongs to, or kNone. Parts that stand may share a number.
+    [[nodiscard]] std::uint32_t part_of(std::uint32_t at) const noexcept { return at < labels_.size() && current_label(at) ? labels_[at] : kNone; }
     [[nodiscard]] std::uint64_t grafted_cells() const noexcept { return grafted_; }
     [[nodiscard]] std::uint64_t peeled_cells() const noexcept { return peeled_; }
     [[nodiscard]] bool laid(std::uint32_t at) const noexcept { return at < laid_.size() && laid_[at] != 0; }
     template<class MaterialAt>
     std::uint32_t advance(std::uint32_t budget, std::uint64_t admission_epoch, MaterialAt material_at) noexcept {
-        std::uint32_t used = 0;
+        std::uint32_t used = settle(admission_epoch, material_at);
         while (used < budget && !exhausted_) {
             if (!active_) {
                 if (count_ == 0) break;
@@ -175,10 +193,11 @@ public:
                 const auto material = material_at(seed);
                 if (!cohesive(material)) continue;
                 if (generation_ == std::numeric_limits<std::uint32_t>::max()) { exhausted_ = true; break; }
-                ++generation_; root_ = seed; cursor_ = 0; frontier_.clear(); active_ = true;
-                const auto age = candidates_[seed].first_eligible;
-                candidates_[seed] = {};
-                auto& candidate = candidates_[seed];
+                seed_ = seed; root_ = free_name(seed);
+                ++generation_; cursor_ = 0; frontier_.clear(); active_ = true;
+                const auto age = root_ == seed ? candidates_[root_].first_eligible : 0;
+                candidates_[root_] = {};
+                auto& candidate = candidates_[root_];
                 candidate.first_eligible = age;
                 candidate.generation = generation_; candidate.material = material;
                 candidate.canonical = seed;
@@ -189,16 +208,7 @@ public:
             if (used == budget) break;
             const auto at = frontier_[cursor_++]; ++used; ++visited_;
             auto& candidate = candidates_[root_];
-            ++candidate.cells;
-            candidate.canonical = std::min(candidate.canonical, at);
-            candidate.laid = candidate.laid || laid_[at] != 0;
-            candidate.disturbed = candidate.disturbed || laid_[at] == kDisturbed;
-            const auto x = static_cast<std::uint16_t>(at % bounds_.width);
-            const auto y = static_cast<std::uint16_t>(at / bounds_.width);
-            candidate.min_x = std::min(candidate.min_x, x); candidate.max_x = std::max(candidate.max_x, x);
-            candidate.min_y = std::min(candidate.min_y, y); candidate.max_y = std::max(candidate.max_y, y);
-            candidate.unknown_boundary = candidate.unknown_boundary || x == 0 || y == 0 ||
-                x + 1U == bounds_.width || y + 1U == bounds_.height;
+            count_in(candidate, at);
             visit_neighbours(at, [&](std::uint32_t next) {
                 const auto material = material_at(next);
                 candidate.anchored = candidate.anchored || (!rooted_architecture_ && material == Material::Wall);
@@ -209,22 +219,15 @@ public:
                 }
             });
             if (cursor_ == frontier_.size()) {
-                candidate.valid = true;
-                candidate.reason = candidate.unknown_boundary ? AdmissionReason::UnknownBoundary :
-                    candidate.anchored || (candidate.laid && !candidate.disturbed) ? AdmissionReason::Anchored :
-                    candidate.cells > limits_.max_area ? AdmissionReason::ComponentCells :
-                    candidate.bbox_area() > limits_.max_area ? AdmissionReason::BoundingBox : AdmissionReason::Ready;
-                if (candidate.reason == AdmissionReason::Ready && candidate.first_eligible == 0)
-                    candidate.first_eligible = admission_epoch + 1;
-                candidate.position = static_cast<std::uint32_t>(roots_.size()); roots_.push_back(root_);
-                active_ = false; ++completed_; dirty_ = true;
+                list(root_, admission_epoch);
+                active_ = false;
             }
         }
         return used;
     }
-    [[nodiscard]] bool complete() const noexcept { return count_ == 0 && !active_; }
+    [[nodiscard]] bool complete() const noexcept { return count_ == 0 && !active_ && cut_.empty() && grown_.empty(); }
     [[nodiscard]] bool exhausted() const noexcept { return exhausted_; }
-    [[nodiscard]] std::uint32_t pending() const noexcept { return static_cast<std::uint32_t>(count_); }
+    [[nodiscard]] std::uint32_t pending() const noexcept { return static_cast<std::uint32_t>(count_ + cut_.size() + grown_.size()); }
     [[nodiscard]] std::uint32_t frontier_pending() const noexcept {
         return active_ ? static_cast<std::uint32_t>(frontier_.size() - cursor_) : 0;
     }
@@ -277,7 +280,7 @@ public:
     }
     [[nodiscard]] std::size_t storage_bytes() const noexcept {
         return sizeof(*this) + (labels_.capacity() + generations_.capacity() + queue_.capacity() +
-            frontier_.capacity() + roots_.capacity()) * sizeof(std::uint32_t) + queued_.capacity() +
+            frontier_.capacity() + roots_.capacity() + lowest_.capacity() + cut_.capacity() + grown_.capacity()) * sizeof(std::uint32_t) + queued_.capacity() +
             candidates_.capacity() * sizeof(Candidate) + laid_.capacity();
     }
     static constexpr std::uint32_t kNone = std::numeric_limits<std::uint32_t>::max();
@@ -286,6 +289,134 @@ private:
     [[nodiscard]] bool cohesive(Material value) const noexcept {
         return rooted_architecture_ ? structural_material_supported(value) :
             value == Material::Wood || value == Material::RedBrick;
+    }
+    void count_in(Candidate& candidate, std::uint32_t at) const noexcept {
+        ++candidate.cells;
+        candidate.canonical = std::min(candidate.canonical, at);
+        candidate.laid = candidate.laid || laid_[at] != 0;
+        candidate.disturbed = candidate.disturbed || laid_[at] == kDisturbed;
+        const auto x = static_cast<std::uint16_t>(at % bounds_.width);
+        const auto y = static_cast<std::uint16_t>(at / bounds_.width);
+        candidate.min_x = std::min(candidate.min_x, x); candidate.max_x = std::max(candidate.max_x, x);
+        candidate.min_y = std::min(candidate.min_y, y); candidate.max_y = std::max(candidate.max_y, y);
+        candidate.unknown_boundary = candidate.unknown_boundary || on_edge(at);
+    }
+    void list(std::uint32_t root, std::uint64_t admission_epoch) noexcept {
+        auto& candidate = candidates_[root];
+        candidate.valid = true;
+        candidate.reason = candidate.unknown_boundary ? AdmissionReason::UnknownBoundary :
+            candidate.anchored || (candidate.laid && !candidate.disturbed) ? AdmissionReason::Anchored :
+            candidate.cells > limits_.max_area ? AdmissionReason::ComponentCells :
+            candidate.bbox_area() > limits_.max_area ? AdmissionReason::BoundingBox : AdmissionReason::Ready;
+        if (candidate.reason == AdmissionReason::Ready && candidate.first_eligible == 0)
+            candidate.first_eligible = admission_epoch + 1;
+        candidate.position = static_cast<std::uint32_t>(roots_.size()); roots_.push_back(root);
+        ++completed_; dirty_ = true;
+    }
+    [[nodiscard]] bool on_edge(std::uint32_t at) const noexcept {
+        const auto x = at % static_cast<std::uint32_t>(bounds_.width), y = at / static_cast<std::uint32_t>(bounds_.width);
+        return x == 0 || y == 0 || x + 1U == bounds_.width || y + 1U == bounds_.height;
+    }
+    [[nodiscard]] bool grounded(std::uint32_t at) const noexcept {
+        return current_label(at) && candidates_[labels_[at]].reason == AdmissionReason::UnknownBoundary;
+    }
+    // A part goes by the number of one of its cells. A part that lost that cell keeps
+    // the number, so a new part there takes the next one nobody uses.
+    [[nodiscard]] std::uint32_t free_name(std::uint32_t at) const noexcept {
+        while (candidates_[at].valid) at = at + 1U < candidates_.size() ? at + 1U : 0U;
+        return at;
+    }
+    // What all the noted changes did, once every one of them is known. New cells join
+    // the part that stands on the edge of the World if they touch it, and are a part of
+    // their own if not. Beside each lost cell the question is whether what is left still
+    // reaches the edge: the walk goes down first and stops at the edge or where an earlier
+    // walk went, so a standing part costs one path and a loose one its own size. Several
+    // parts that stand may come to share a number; nothing tells them apart by it.
+    template<class MaterialAt>
+    std::uint32_t settle(std::uint64_t admission_epoch, MaterialAt material_at) noexcept {
+        if (cut_.empty() && grown_.empty()) return 0;
+        const auto structural = [&](std::uint32_t at) { return cohesive(material_at(at)); };
+        // A search still under way looks for cells without a part, as this does. Take it over.
+        if (active_) { active_ = false; cursor_ = 0; ++interrupted_; grown_.push_back(seed_); }
+        for (; count_ != 0; --count_) {
+            const auto seed = queue_[head_];
+            head_ = (head_ + 1) % queue_.size(); queued_[seed] = 0; grown_.push_back(seed);
+        }
+        std::uint32_t work = 0;
+        const auto name_part = [&] { // Everything in the frontier is one part of its own.
+            if (generation_ == std::numeric_limits<std::uint32_t>::max()) { exhausted_ = true; return; }
+            ++generation_;
+            const auto root = free_name(frontier_.front());
+            candidates_[root] = {};
+            auto& c = candidates_[root];
+            c.generation = generation_; c.material = material_at(frontier_.front()); c.canonical = frontier_.front();
+            c.min_x = c.max_x = static_cast<std::uint16_t>(c.canonical % bounds_.width);
+            c.min_y = c.max_y = static_cast<std::uint16_t>(c.canonical / bounds_.width);
+            for (const auto at : frontier_) { count_in(c, at); labels_[at] = root; generations_[at] = generation_; }
+            list(root, admission_epoch);
+        };
+        // Cells without a part, new or left over when a loose part lost one.
+        const auto adopt = [&](std::uint32_t start) {
+            if (exhausted_ || current_label(start) || !structural(start)) return;
+            frontier_.clear(); std::uint32_t ground = kNone;
+            queued_[start] = 1; frontier_.push_back(start);
+            for (std::size_t i = 0; i < frontier_.size(); ++i) visit_neighbours(frontier_[i], [&](std::uint32_t next) {
+                if (queued_[next] || !structural(next)) return;
+                if (grounded(next)) { if (ground == kNone) ground = labels_[next]; return; }
+                invalidate_label(next); queued_[next] = 1; frontier_.push_back(next);
+            });
+            for (const auto at : frontier_) queued_[at] = 0;
+            work += static_cast<std::uint32_t>(frontier_.size()); visited_ += frontier_.size();
+            if (ground == kNone) { name_part(); return; }
+            auto& c = candidates_[ground];
+            for (const auto at : frontier_) { count_in(c, at); labels_[at] = ground; generations_[at] = c.generation; }
+        };
+        for (const auto at : grown_) adopt(at);
+        for (const auto at : cut_) visit_neighbours(at, adopt);
+        grown_.clear();
+        // Walked and known to reach the edge: 2. Walked just now: 1. Rows are stacks of
+        // cells, linked through the idle queue, so the lowest cell is always at hand.
+        constexpr std::uint8_t kNow = 1, kReaches = 2;
+        reached_.clear();
+        const auto stands = [&](std::uint32_t start) {
+            if (exhausted_ || queued_[start] || !grounded(start)) return;
+            const auto width = static_cast<std::uint32_t>(bounds_.width);
+            frontier_.clear(); std::uint32_t row = start / width, top = row; bool edge = false;
+            const auto put = [&](std::uint32_t at) {
+                const auto y = at / width;
+                queued_[at] = kNow; frontier_.push_back(at);
+                queue_[at] = lowest_[y]; lowest_[y] = at; row = std::max(row, y); top = std::min(top, y);
+            };
+            put(start);
+            std::uint32_t bottom = row;
+            while (!edge) {
+                while (row > top && lowest_[row] == kNone) --row;
+                const auto at = lowest_[row];
+                if (at == kNone) break;
+                lowest_[row] = queue_[at];
+                if (on_edge(at)) { edge = true; break; }
+                visit_neighbours(at, [&](std::uint32_t next) {
+                    if (queued_[next] == kReaches) edge = true;
+                    else if (!queued_[next] && grounded(next)) put(next);
+                });
+                bottom = std::max(bottom, row);
+            }
+            for (auto y = top; y <= bottom; ++y) lowest_[y] = kNone;
+            work += static_cast<std::uint32_t>(frontier_.size()); visited_ += frontier_.size();
+            if (edge) {
+                for (const auto at : frontier_) { queued_[at] = kReaches; reached_.push_back(at); }
+                return;
+            }
+            for (const auto at : frontier_) {
+                queued_[at] = 0;
+                if (auto& from = candidates_[labels_[at]]; from.cells > 1) --from.cells; else invalidate_label(at);
+            }
+            name_part();
+        };
+        for (const auto at : cut_) visit_neighbours(at, stands);
+        for (const auto at : reached_) queued_[at] = 0;
+        cut_.clear();
+        return work;
     }
     template<class Visitor> void visit_neighbours(std::uint32_t at, Visitor visitor) noexcept {
         const auto width = static_cast<std::uint32_t>(bounds_.width);
@@ -351,8 +482,9 @@ private:
     std::vector<std::uint32_t> queue_, frontier_, roots_;
     std::vector<Candidate> candidates_;
     std::vector<std::uint8_t> laid_;
+    std::vector<std::uint32_t> lowest_, cut_, grown_, reached_;
     std::size_t head_{}, count_{}, cursor_{};
-    std::uint32_t root_{}, generation_{};
+    std::uint32_t root_{}, seed_{}, generation_{};
     bool active_{}, exhausted_{}, dirty_{true};
     std::uint64_t completed_{}, invalidations_{}, interrupted_{}, visited_{}, peeled_{}, grafted_{};
 };

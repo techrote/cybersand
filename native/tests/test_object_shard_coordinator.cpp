@@ -2625,7 +2625,7 @@ void settled_piece_is_laid_at_any_angle_and_wakes_when_undermined() {
         CHECK(authored);
         const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
         if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) continue;
-        // Turn it in bounded steps, then build the ground up to it: basalt is
+        // Turn it in bounded steps, then build the ground up to it: living wood is
         // hard but never cohesive, so nothing here can tie the piece down.
         for (int step=0;step<16;++step) {
             auto poses=next_poses(attached);poses[0].rotation+=lean/16;poses[0].y+=1.;
@@ -2636,7 +2636,7 @@ void settled_piece_is_laid_at_any_angle_and_wakes_when_undermined() {
         std::array<int,128> floor{};floor.fill(0);
         for (int x=0;x<128;++x) for (int y=0;y<95;++y) if (owner.transient_obstacle_at(x,y)) floor[x]=y+1;
         for (int x=0;x<128;++x) if (floor[x]) for (int y=floor[x];y<96;++y)
-            authored=attached.edit(x,y,{Material::BasaltColumns}).outcome==Outcome::Accepted && authored;
+            authored=attached.edit(x,y,{Material::GiantRedwood}).outcome==Outcome::Accepted && authored;
         if (wet) for (int y=20;y<90;++y) for (int x=34;x<100;++x)
             if (!owner.transient_obstacle_at(x,y) && owner.stored_material(x,y)==Material::Empty)
                 authored=attached.edit(x,y,{Material::Water,amount,0,200}).outcome==Outcome::Accepted && authored;
@@ -2848,9 +2848,10 @@ void overdue_split_waits_while_losses_share_a_shape() {
     check_population_balance(attached);
 }
 
-// Glass that set in mid-air and a plug of lagging are fixed ground to the solver.
-// They are named; what touches the ground, or is a piece's own material, is not.
-void loose_specks_are_only_crumbs_on_nothing() {
+// Glass that set in mid-air and a plug of lagging used to be fixed ground that had to
+// be looked for. They are loose parts like any other now, so nothing is left to name,
+// and what stands on the ground or grows is still not one.
+void crumbs_on_nothing_are_loose_parts() {
     World owner;
     owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
     owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
@@ -2862,16 +2863,17 @@ void loose_specks_are_only_crumbs_on_nothing() {
     put(20,20,1,1,Material::Glass);            // A drop.
     put(62,30,6,3,Material::Insulation);       // A plug, across a tile edge.
     put(40,79,2,1,Material::Glass);            // Stands on the ground.
-    put(90,20,8,8,Material::Glass);            // Too much to be a speck.
+    put(90,20,8,8,Material::GiantRedwood);     // Alive: it stays.
     put(100,50,3,2,Material::Concrete);        // A piece, not a crumb.
     put(20,60,1,1,Material::Glass);put(21,61,1,1,Material::Concrete); // Touches a piece at a corner.
     CHECK(authored);
     CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
     CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
-    const auto specks=attached.loose_specks(24);
-    CHECK(specks.size()==19 && specks.front().first==20 && specks.front().second==20);
-    for (std::size_t i=1;i<specks.size();++i) CHECK(specks[i].first>=62 && specks[i].first<68 && specks[i].second>=30 && specks[i].second<33);
-    CHECK(attached.loose_specks(17).size()==1 && attached.loose_specks(0).empty());
+    CHECK(attached.loose_specks(24).empty());
+    (void)discover(attached);
+    const auto census=attached.snapshot(false).admission;
+    // The drop, the plug, the piece, and the two that only meet at a corner.
+    CHECK(census.census_complete && census.eligible==5 && census.components==6 && census.unknown_boundary==1);
 }
 
 // Growth whose room has gone falls as a patch. Growth that still holds on stays, and
@@ -5296,7 +5298,7 @@ int main() {
     m4_native_hard_retirement_preserves_stationary_edit_custody();
     member_comes_loose_under_a_standing_actor();
     settled_piece_is_laid_at_any_angle_and_wakes_when_undermined();
-    loose_specks_are_only_crumbs_on_nothing();
+    crumbs_on_nothing_are_loose_parts();
     unattached_growth_falls_and_rooted_growth_stays();
     crushed_stone_slumps_and_built_stone_stands();
     a_falling_chamber_keeps_its_liquid();

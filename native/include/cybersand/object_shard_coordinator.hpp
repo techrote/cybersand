@@ -725,7 +725,7 @@ public:
     // thread that ran the tick, and only while something changed.
     static constexpr std::uint32_t kStrainEvery = 4;
     void set_strength(bool on);
-    void strain_tick() {if (strength_ && !quarantined_ && world_->completed_tick_index()%kStrainEvery==0) answer_strain();}
+    void strain_tick() {if (strength_ && !quarantined_) answer_strain();}
     [[nodiscard]] const StrainField& strain() const noexcept {return strain_;}
     void strain_strike(std::int64_t x,std::int64_t y,float weight) {if (strength_) strain_.strike(x,y,weight);}
     void strain_taken() noexcept {strain_.taken();}
@@ -1180,6 +1180,7 @@ private:
     // more: enough to cross a small room, too little to walk a heap for a pebble.
     static constexpr std::uint32_t kGrainHeap=24;
     std::vector<std::uint32_t> crowded_; // Displaced cells with no room on their own side, this plan.
+    std::vector<std::array<double,3>> overlap_centres_; // Of one piece's rectangles in the World, with the radius around each.
     bool keep_sides_{};
     std::uint32_t shed_cells_{};
     bool geometry_together_{};

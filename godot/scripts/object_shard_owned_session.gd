@@ -1794,6 +1794,15 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 			retired.node.free()
 			_material_terrain.erase(old_id)
 	if chunks.is_read_only():
+		# The lists for the read back name every tile of the World. When the grid they
+		# name differs from this one in a few rows, only those rows are written again.
+		if not whole and is_same(_terrain_listed,standing) and _terrain_bodies.size() == chunks.size():
+			for index: int in rows:
+				var installed: Dictionary = _material_terrain.get(int(chunks[index].id),missing)
+				if installed.is_empty(): return _material_hold("material_terrain_current_readback")
+				_terrain_bodies[index] = installed.node.get_rid()
+				_terrain_covers[index] = installed.placed
+			_terrain_listed = chunks
 		_installed_grid = chunks
 		_terrain_read = false
 	_terrain_usec = Time.get_ticks_usec() - started

@@ -2421,7 +2421,7 @@ void World::mark_cell_dirty(Chunk& chunk, std::int32_t local_x, std::int32_t loc
             static_cast<std::size_t>(local_x);
         object_shard_mutations_->observe(x, y, chunk.cells[at].material_value());
     }
-    wake_wave_chunk(chunk);
+    if (chunk.wave != nullptr) { chunk.wave->wake(); chunk.wave->written(local_x, local_y, local_x, local_y); }
     if (chunk.pressure != nullptr)
         invalidate_pressure_input(chunk.pressure->coordinate, local_x, local_y, local_x, local_y, false);
     const auto block_x = local_x / config_.activity_block_size;
@@ -3254,7 +3254,7 @@ bool World::compose_ordered(std::span<const TransientCompositionCell> immutable_
         const auto at = address(x, y);
         auto* chunk = find_chunk(at.chunk);
         if (chunk == nullptr) continue;
-        if ((mark & 1U) != 0U) { wake_wave_chunk(*chunk); keep_cell_active(x, y, nullptr); }
+        if ((mark & 1U) != 0U) { wake_wave_chunk_for_body(*chunk); keep_cell_active(x, y, nullptr); }
         if ((mark & 2U) == 0U || chunk->non_empty_cell_count == 0) continue;
         auto& b = chunk->activity_blocks[static_cast<std::size_t>(at.local_y / config_.activity_block_size) *
             static_cast<std::size_t>(chunk->activity_blocks_per_axis) + static_cast<std::size_t>(at.local_x / config_.activity_block_size)];
@@ -3392,7 +3392,7 @@ void World::clear_transient_obstacles() {
                              at.local_x, config_.activity_block_size, config_.chunk_size);
             invalidate_pressure_input(at.chunk, at.local_x, at.local_y, at.local_x, at.local_y, true);
             // A mask change has no material write to wake its own block.
-            if (auto* masked = find_chunk(at.chunk); masked != nullptr) wake_wave_chunk(*masked);
+            if (auto* masked = find_chunk(at.chunk); masked != nullptr) wake_wave_chunk_for_body(*masked);
             keep_cell_active(state.region.x + local_x, state.region.y + local_y, nullptr);
             wake_cell_neighborhood(state.region.x + local_x, state.region.y + local_y);
             witness_discovery_mask_cell(
@@ -3462,7 +3462,7 @@ bool World::set_transient_obstacle(std::int64_t x, std::int64_t y,
         state.compose_run.remember(x, y, at.local_x, config_.activity_block_size, config_.chunk_size);
     invalidate_pressure_input(at.chunk, at.local_x, at.local_y, at.local_x, at.local_y, true);
     state.occupied_indices.push_back(index);
-    if (auto* masked = find_chunk(at.chunk); masked != nullptr) wake_wave_chunk(*masked);
+    if (auto* masked = find_chunk(at.chunk); masked != nullptr) wake_wave_chunk_for_body(*masked);
     keep_cell_active(x, y, nullptr);
     wake_cell_neighborhood(x, y);
     witness_discovery_mask_cell(x, y, true);
@@ -4115,6 +4115,7 @@ void World::clear() {
     tick_failed_ = false;
     clear_transient_obstacles();
     chunks_.clear();
+    head_scans_.clear();
     resident_order_.clear();
     resident_order_stale_ = true;
     std::fill(chunk_directory_.begin(), chunk_directory_.end(), nullptr);
@@ -5384,11 +5385,22 @@ bool World::set_head_flow(Material material, std::uint8_t readiness) {
     if (const auto law = config_.liquid_solver_policy.assignment(static_cast<std::uint16_t>(material));
         readiness != 0U && law && law->family == LiquidSolverFamily::InertialCellularV1) return false;
     head_flow_[index] = readiness;
+    head_scans_.clear();
     head_flow_enabled_ = std::any_of(head_flow_.begin(), head_flow_.end(), [](auto each) { return each != 0U; });
     return true;
 }
 
 void World::scan_head_runs(HeadScan& scan) const {
+    if (scan.current) {
+        scan.awake = false;
+#if defined(CYBERSAND_HEAD_FLOW_VERIFY_KEPT)
+        HeadScan again; again.chunk = scan.chunk; again.coord = scan.coord;
+        scan_head_runs(again);
+        if (again.runs.size() != scan.runs.size() || !std::equal(again.runs.begin(), again.runs.end(), scan.runs.begin(),
+                [](const HeadRun& a, const HeadRun& b) { return a.y == b.y && a.x0 == b.x0 && a.x1 == b.x1 && a.material == b.material; })) std::terminate();
+#endif
+        return;
+    }
     scan.runs.clear();
     scan.awake = scan.chunk->active;
     const auto size = config_.chunk_size;
@@ -5428,14 +5440,21 @@ void World::advance_head_flow() {
     if (!present) return;
     const auto area = *simulation_region_;
     const auto size = static_cast<std::int64_t>(config_.chunk_size);
+    // Nothing was written in a chunk that sleeps, so what it held last tick it still holds.
+    const bool kept = head_scan_tick_ + 1U == tick_index_;
+    head_scan_tick_ = tick_index_;
     std::size_t used = 0;
     for (auto cy = floor_div(area.y, size); cy <= floor_div(area.y + area.height - 1, size); ++cy)
         for (auto cx = floor_div(area.x, size); cx <= floor_div(area.x + area.width - 1, size); ++cx) {
             const auto* chunk = find_chunk({cx, cy});
             if (chunk == nullptr || chunk->non_empty_cell_count == 0U) continue;
             if (used == head_scans_.size()) head_scans_.emplace_back();
-            head_scans_[used].chunk = chunk;
-            head_scans_[used++].coord = {cx, cy};
+            auto& scan = head_scans_[used++];
+            const auto still = [](const Chunk* c) { return c == nullptr || (!c->active && !c->changed_this_tick); };
+            // Its lowest row rests on the chunk below; pieces that come or go wake what they cover.
+            scan.current = kept && scan.chunk == chunk && scan.coord == ChunkCoord{cx, cy} && still(chunk) && still(find_chunk({cx, cy + 1}));
+            scan.chunk = chunk;
+            scan.coord = {cx, cy};
         }
     struct Batch { const World* world; HeadScan* scans; } batch{this, head_scans_.data()};
     if (parallel_ != nullptr && parallel_->pool != nullptr && used >= config_.parallel_job_threshold)
@@ -6031,7 +6050,10 @@ void World::merge_job_effects(const JobEffects& effects) {
                         effect.chunk.y * config_.chunk_size + y, chunk->cells[at].material_value());
                 }
         }
-        if (chunk->wave != nullptr) chunk->wave->wake(effect.minimum_x, effect.maximum_x);
+        if (chunk->wave != nullptr) {
+            chunk->wave->wake(effect.minimum_x, effect.maximum_x);
+            chunk->wave->written(effect.minimum_x, effect.minimum_y, effect.maximum_x, effect.maximum_y);
+        }
         if (!hard_surface_full_refresh_required_) {
             for (std::size_t word = 0; word < kHardSurfaceDirtyWordCount; ++word)
                 chunk->hard_surface_dirty_tiles[word] |=

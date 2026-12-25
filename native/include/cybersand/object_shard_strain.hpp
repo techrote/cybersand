@@ -77,7 +77,7 @@ public:
         blocks_.assign(n, {}); dirty_.assign(n, 1U); queue_.clear(); queue_.reserve(n);
         for (std::size_t i = 0; i < n; ++i) queue_.push_back(static_cast<std::uint32_t>(i));
         for (auto& side : sides_) side.assign(n, {});
-        drawn_ = false; answers_ = 0;
+        drawn_ = false; answers_ = 0; stage_ = 0U;
     }
     [[nodiscard]] bool ready() const noexcept { return !blocks_.empty(); }
     void touch(std::int64_t x, std::int64_t y) {
@@ -108,9 +108,19 @@ public:
 
     void answer(const Reader& read) {
         if (!ready()) return;
-        read_blocks(read); number_nodes(); join(); measure_depth(); find_way(); carry(); judge();
-        ++answers_;
+        begin(read);
+        while (busy()) go_on();
     }
+    // The same answer in four parts of like cost, for an owner that would rather spend a
+    // little every turn. Only the first part looks at the World; what changes after it is
+    // for the next answer.
+    void begin(const Reader& read) { if (!ready() || stage_ != 0U) return; read_blocks(read); number_nodes(); stage_ = 1U; }
+    void go_on() {
+        if (stage_ == 1U) { join(); measure_depth(); stage_ = 2U; }
+        else if (stage_ == 2U) { find_way(); stage_ = 3U; }
+        else if (stage_ == 3U) { carry(); judge(); ++answers_; stage_ = 0U; }
+    }
+    [[nodiscard]] bool busy() const noexcept { return stage_ != 0U; }
 
 private:
     struct Block {
@@ -315,7 +325,7 @@ private:
     std::array<std::vector<Side>, 2> sides_; std::vector<Node> nodes_; std::vector<Edge> edges_;
     std::vector<float> above_, run_; std::vector<std::uint32_t> section_of_; std::vector<Section> sections_; std::array<std::vector<std::uint32_t>, 6> rings_;
     std::vector<Fracture> fractures_;
-    std::uint64_t answers_{}; float worst_{}; bool drawn_{}, yielding_{};
+    std::uint64_t answers_{}; float worst_{}; bool drawn_{}, yielding_{}; std::uint8_t stage_{};
 };
 
 } // namespace cybersand::object_shard

@@ -480,7 +480,8 @@ void maximum_batch_and_single_cell_equivalence() {
     Registry registry(limits);Handle handle;
     CHECK(registry.prepare({0,0,66,66},0,handle)==Outcome::Accepted);
     auto* shard=registry.find(handle);
-    std::array<std::uint32_t,kMaximumEditCells> cells{};
+    static_assert(kMaximumEditCells>=64*64);
+    std::array<std::uint32_t,64*64> cells{};
     for (std::uint32_t y=1;y<=64;++y) for (std::uint32_t x=1;x<=64;++x) {
         const auto cell=y*66+x;cells[(y-1)*64+x-1]=cell;
         CHECK(shard->set_cell(cell,wood(),Role::Structural,0)==Outcome::Accepted);

@@ -1,8 +1,10 @@
 #pragma once
 
 #include "cybersand/material.hpp"
+#include "cybersand/material_rules.hpp"
 #include "cybersand/object_shard.hpp"
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstring>
 #include <limits>
@@ -23,7 +25,7 @@ public:
           revisions_(checked_area(width, height)),
           materials_(revisions_.size(), Material::Empty),
           queued_(revisions_.size()), queue_(revisions_.size()), acid_(revisions_.size()),
-          lava_(revisions_.size()) {}
+          lava_(revisions_.size()), tiles_(static_cast<std::size_t>((width + 63U) / 64U) * ((height + 63U) / 64U), 1U) {}
 
     void observe(std::int64_t x, std::int64_t y, Material material) noexcept {
         if (!contains(x, y)) return;
@@ -35,6 +37,7 @@ public:
         revisions_[at] = ++revision_;
         if (materials_[at] != material) {
             const auto previous = topology_class(materials_[at]);
+            if (hard(materials_[at]) != hard(material)) tiles_[tile(at)] = 1;
             materials_[at] = material;
             // Fire/Smoke/Sand motion is still payload-observed, but it cannot
             // create a Wood bond or remove a scenery anchor. Such movement
@@ -78,6 +81,7 @@ public:
         else ++incarnation_;
         if (topology_revision_ == std::numeric_limits<std::uint64_t>::max()) exhausted_ = true;
         else ++topology_revision_;
+        std::fill(tiles_.begin(), tiles_.end(), std::uint8_t{1});
         for (std::size_t i = 0; i < revisions_.size(); ++i) {
             if (revision_ == std::numeric_limits<std::uint64_t>::max()) { exhausted_ = true; break; }
             revisions_[i] = ++revision_;
@@ -87,6 +91,11 @@ public:
                 ++count_;
             }
         }
+    }
+    // Whether a hard cell came or went in this 64 by 64 tile since it was last asked.
+    [[nodiscard]] bool take_tile(std::size_t index) noexcept {
+        if (index >= tiles_.size()) return true;
+        const bool changed = tiles_[index] != 0; tiles_[index] = 0; return changed;
     }
     void reset_empty() noexcept {
         std::fill(materials_.begin(),materials_.end(),Material::Empty);
@@ -187,10 +196,21 @@ public:
     [[nodiscard]] std::size_t storage_bytes() const noexcept {
         return revisions_.capacity() * sizeof(std::uint64_t) +
             materials_.capacity() * sizeof(Material) + queued_.capacity() +
-            queue_.capacity() * sizeof(std::uint32_t) + acid_.capacity() + lava_.capacity();
+            queue_.capacity() * sizeof(std::uint32_t) + acid_.capacity() + lava_.capacity() + tiles_.capacity();
     }
 private:
     friend struct MutationJournalTestAccess;
+    static bool hard(Material material) noexcept {
+        static const auto table = [] {
+            std::array<bool, 256> t{};
+            for (std::size_t m = 0; m < kMaterialDefinitions.size(); ++m) t[m] = MaterialRules::is_hard_surface(static_cast<Material>(m));
+            return t;
+        }();
+        return table[static_cast<std::uint8_t>(material)];
+    }
+    [[nodiscard]] std::size_t tile(std::size_t at) const noexcept {
+        return at / width_ / 64U * ((width_ + 63U) / 64U) + at % width_ / 64U;
+    }
     static std::uint8_t topology_class(Material material) noexcept {
         if (material == Material::Wood) return 1;
         if (material == Material::RedBrick) return 2;
@@ -244,6 +264,7 @@ private:
     std::vector<std::uint8_t> lava_;
     std::uint64_t lava_tick_{};
     std::uint16_t lava_first_mutable_id_{1};
+    std::vector<std::uint8_t> tiles_;
     std::size_t head_{}, count_{};
 };
 

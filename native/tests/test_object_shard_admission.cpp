@@ -498,7 +498,7 @@ void lost_surface_cells_leave_the_same_catalogue() {
             for (const auto at:lost) {
                 const bool here=solid[at]!=0;
                 quick.structure_changed(at,here);full.structure_changed(at,here);
-                if (!(here ? quick.graft(at,[&](std::uint32_t next) {return solid[next]!=0;}) : quick.peel(at))) quick.invalidate(at);
+                if (!(here ? quick.graft(at,[&](std::uint32_t next) {return solid[next]!=0;}) : quick.peel(at))) quick.change(at,here);
                 full.invalidate(at);
             }
             settle();
@@ -507,24 +507,33 @@ void lost_surface_cells_leave_the_same_catalogue() {
                 for (const auto root:from.roots()) {const auto& c=from.candidate(root);out.push_back({c.canonical,c.cells,c.min_x,c.min_y,c.max_x,c.max_y,static_cast<std::uint32_t>(c.reason)});}
                 std::sort(out.begin(),out.end());return out;
             };
-            CHECK(listed(quick)==listed(full));
+            // What stands may share a number, so only its cells are compared, below.
+            const auto loose=[&](const ComponentDiscovery& from) {
+                auto rows=listed(from);std::erase_if(rows,[](const auto& row) {return row[6]==static_cast<std::uint32_t>(AdmissionReason::UnknownBoundary);});return rows;
+            };
+            CHECK(loose(quick)==loose(full));
+            std::uint32_t standing=0,counted=0,wrong=0;
+            for (const auto root:quick.roots()) if (quick.candidate(root).reason==AdmissionReason::UnknownBoundary) counted+=quick.candidate(root).cells;
             std::vector<std::array<std::uint32_t,2>> found,reference;
-            for (const auto root:quick.roots()) found.push_back({quick.candidate(root).canonical,quick.candidate(root).cells});
+            for (const auto root:quick.roots()) if (quick.candidate(root).reason!=AdmissionReason::UnknownBoundary) found.push_back({quick.candidate(root).canonical,quick.candidate(root).cells});
             std::sort(found.begin(),found.end());
             std::vector<std::uint8_t> seen(W*H);std::vector<std::uint32_t> open;
             for (std::uint32_t start=0;start<W*H;++start) if (solid[start] && !seen[start]) {
-                open.assign(1,start);seen[start]=1;std::uint32_t cells=0;
+                open.assign(1,start);seen[start]=1;std::uint32_t cells=0;bool edge=false;std::vector<std::uint32_t> whole;
                 while (!open.empty()) {
-                    const auto at=open.back();open.pop_back();++cells;
+                    const auto at=open.back();open.pop_back();++cells;whole.push_back(at);
+                    edge=edge || at%W==0 || at%W+1==W || at<W || at+W>=W*H;
                     const auto visit=[&](std::uint32_t next) {if (solid[next] && !seen[next]) {seen[next]=1;open.push_back(next);}};
                     if (at%W) visit(at-1);
                     if (at%W+1<W) visit(at+1);
                     if (at>=W) visit(at-W);
                     if (at+W<W*H) visit(at+W);
                 }
-                reference.push_back({start,cells});
+                for (const auto at:whole) {const auto part=quick.part_of(at);wrong+=part==ComponentDiscovery::kNone || (quick.candidate(part).reason==AdmissionReason::UnknownBoundary)!=edge;}
+                if (edge) standing+=cells; else reference.push_back({start,cells});
             }
-            CHECK(found==reference);
+            for (std::uint32_t at=0;at<W*H;++at) wrong+=!solid[at] && quick.part_of(at)!=ComponentDiscovery::kNone;
+            CHECK(found==reference);CHECK(wrong==0);CHECK(standing==counted);
         }
         peeled+=quick.peeled_cells();grafted+=quick.grafted_cells();
     }

@@ -3818,8 +3818,9 @@ bool CyberNativeCellWorld::diagnostic_reset(const Dictionary& options) {
         if (options.has("mechanical_world") && options["mechanical_world"].get_type() != Variant::BOOL)
             throw std::invalid_argument("mechanical_world must be boolean");
         const bool mechanical_world = options.get("mechanical_world",false);
-        const auto maximum_width = mechanical_world ? 8192 : 2048;
-        if (extent.x < 64 || extent.y < 64 || extent.x > maximum_width || extent.y > 2048 ||
+        // The area is the limit, whichever way round the canvas lies. A layer of a map is as wide as its map.
+        constexpr std::int32_t kLongestSide = 8192;
+        if (extent.x < 64 || extent.y < 64 || extent.x > kLongestSide || extent.y > kLongestSide ||
             static_cast<std::int64_t>(extent.x)*extent.y > 16'777'216)
             throw std::invalid_argument("extent outside admitted diagnostic/mechanical canvas");
         auto mechanical_owner = mechanical_world

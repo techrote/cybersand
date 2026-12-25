@@ -73,6 +73,20 @@ struct World::WaveChunk {
     bool right_paused = false;
     std::uint32_t quiet = 0;
     bool woken = true;
+    // Derived, never hashed or serialized. A chunk with no Water in it or around it
+    // has nothing to solve (Oil is only ever a lid on Water). `liquid` says whether it
+    // held any when last looked at; the box says where cells were written since, which
+    // is where new Water can be. `dry_settled`: one solve has retired the flux its last
+    // Water left behind. `border`: something changed where a neighbour's Water can feel it.
+    bool liquid = true, dry_settled = false, border = true, stirs = false;
+    static constexpr std::int32_t kFeels = 2;
+    std::int32_t new_min_x = 0, new_min_y = 0, new_max_x = 1 << 20, new_max_y = 1 << 20;
+    void written(std::int32_t x0, std::int32_t y0, std::int32_t x1, std::int32_t y1) noexcept {
+        new_min_x = std::min(new_min_x, x0); new_min_y = std::min(new_min_y, y0);
+        new_max_x = std::max(new_max_x, x1); new_max_y = std::max(new_max_y, y1);
+        const auto side = static_cast<std::int32_t>(dry.size());
+        border = border || x0 < kFeels || y0 < kFeels || x1 >= side - kFeels || y1 >= side - kFeels;
+    }
     bool active = false;
     bool solve = false;
     // Derived tick-local selected-core intersection, exclusive maxima.
@@ -129,6 +143,7 @@ struct World::WaveChunk {
         std::numeric_limits<std::uint64_t>::max(), std::numeric_limits<std::uint64_t>::max()};
     std::array<WaveHalf, 2> half{};
 
+    // The owner says which cells were written, if any; an unknown wake may be anything.
     void wake(std::int32_t minimum_x = -1, std::int32_t maximum_x = -1) noexcept {
         const bool exact = dry.size() <= 128U && minimum_x >= 0 &&
                            maximum_x >= minimum_x && static_cast<std::size_t>(maximum_x) < dry.size();
@@ -202,6 +217,7 @@ struct World::WaveState {
         }
     };
     std::vector<Entry> sorted;
+    std::vector<WaveChunk*> skipped;
     std::vector<ChunkCoord> grow;
     std::vector<Task> tasks;
     std::vector<Scratch> scratch;
@@ -459,6 +475,7 @@ WaveFlowImpulseResult World::impart_wave_flow(RectI64 faces, std::int32_t delta_
             ++result.changed_faces;
             wake_wave_chunk(*a);
             wake_wave_chunk(*b);
+            a->wave->dry_settled = b->wave->dry_settled = false;
         }
     }
     return result;
@@ -615,6 +632,14 @@ void World::reset_wave_cell(std::int64_t x, std::int64_t y) noexcept {
 void World::wake_wave_chunk(Chunk& chunk) noexcept {
     if (chunk.wave == nullptr) return;
     chunk.wave->wake();
+    chunk.wave->written(0, 0, config_.chunk_size - 1, config_.chunk_size - 1);
+}
+
+// A body that covers or leaves a chunk wakes it without writing a cell in it.
+void World::wake_wave_chunk_for_body(Chunk& chunk) noexcept {
+    if (chunk.wave == nullptr) return;
+    chunk.wave->wake();
+    chunk.wave->border = true;
 }
 
 void World::wave_column_task(std::size_t task_index) noexcept {
@@ -2505,8 +2530,56 @@ void World::advance_wave_flow(TickStats& stats) {
                 solve = other != nullptr && other->wave->active;
             }
         wave.solve = solve;
-        if (solve) state.sorted.push_back({coord, chunk.get()});
     }
+    // What falls through dry air wakes every chunk it crosses. Without Water in a
+    // chunk or beside it, a solve would only age it: do just that.
+    auto& skipped = state.skipped; skipped.clear();
+    const auto holds_liquid = [&](const Chunk* chunk) {
+        if (chunk == nullptr || chunk->non_empty_cell_count == 0U) return false;
+        auto& wave = *chunk->wave;
+        // A chunk that was wet is looked at whole now and then; a dry one where it was written.
+        const bool whole = wave.liquid && (tick_index_ + static_cast<std::uint64_t>(chunk->coordinate.x * 7 + chunk->coordinate.y)) % 32U == 0U;
+        if (whole || (!wave.liquid && wave.new_min_x <= wave.new_max_x)) {
+            const auto x0 = whole ? 0 : std::max(wave.new_min_x, 0), x1 = whole ? size - 1 : std::min(wave.new_max_x, size - 1);
+            const auto y0 = whole ? 0 : std::max(wave.new_min_y, 0), y1 = whole ? size - 1 : std::min(wave.new_max_y, size - 1);
+            wave.liquid = false;
+            for (auto y = y0; y <= y1 && !wave.liquid; ++y) {
+                const auto* row = chunk->cells.data() + static_cast<std::size_t>(y) * stride;
+                wave.liquid = std::any_of(row + x0, row + x1 + 1, [](const auto& cell) { return cell.material_value() == Material::Water; });
+            }
+        }
+        wave.new_min_x = wave.new_min_y = 1 << 20; wave.new_max_x = wave.new_max_y = -1;
+        return wave.liquid;
+    };
+    for (const auto& [coord, chunk] : chunks_) {
+        auto& wave = *chunk->wave;
+        wave.stirs = wave.active && (holds_liquid(chunk.get()) || wave.border || !wave.dry_settled);
+    }
+    for (const auto& [coord, chunk] : chunks_) {
+        auto& wave = *chunk->wave;
+        if (!wave.solve) continue;
+        bool wet = false, stirred = false;
+        for (std::int64_t dy = -1; dy <= 1 && !(wet && stirred); ++dy)
+            for (std::int64_t dx = -1; dx <= 1 && !(wet && stirred); ++dx) {
+                const auto* other = find_chunk({coord.x + dx, coord.y + dy});
+                if (other == nullptr) continue;
+                wet = wet || holds_liquid(other); stirred = stirred || other->wave->stirs;
+            }
+        if (stirred && (wet || !wave.dry_settled)) {
+            wave.dry_settled = !wet;
+            state.sorted.push_back({coord, chunk.get()});
+            continue;
+        }
+#if defined(CYBERSAND_WAVE_VERIFY_DRY_SKIP)
+        if (!wet) for (std::size_t at = 0; at < chunk->cells.size(); ++at)
+            if (chunk->cells[at].material_value() == Material::Water || wave.flux[at] != 0) std::terminate();
+#endif
+        skipped.push_back(&wave);
+        wave.woken = false;
+        if (wave.quiet < static_cast<std::uint32_t>(config_.wave_flow.sleep_after)) ++wave.quiet;
+    }
+    for (auto* wave : skipped) { wave->solve = false; wave->border = false; }
+    for (const auto& entry : state.sorted) entry.chunk->wave->border = false;
     std::sort(state.sorted.begin(), state.sorted.end(), [](const WaveState::Entry& a, const WaveState::Entry& b) {
         return a.coord.x != b.coord.x ? a.coord.x < b.coord.x : a.coord.y < b.coord.y;
     });
@@ -2682,6 +2755,8 @@ void World::advance_wave_flow(TickStats& stats) {
             if (half.max_x >= half.min_x) { bounds.touch(half.min_x, half.min_y); bounds.touch(half.max_x, half.max_y); }
         }
         wave.woken = false;
+        if (transitions != 0U) wave.liquid = true; // Looked at again before long.
+        if (pending_flux) wave.dry_settled = false;
         if (peak >= config_.wave_flow.wake_peak || pending_flux) wave.quiet = 0;
         else if (wave.quiet < static_cast<std::uint32_t>(config_.wave_flow.sleep_after)) ++wave.quiet;
         chunk.non_empty_cell_count = static_cast<std::size_t>(static_cast<std::int64_t>(chunk.non_empty_cell_count) + delta);
