@@ -144,6 +144,14 @@ public:
     [[nodiscard]] PackedInt64Array object_shard_answers() const;
     [[nodiscard]] bool object_shard_set_motion_share(int steps);
     [[nodiscard]] bool object_shard_set_speck_pace(int ticks);
+    bool object_shard_set_strength(bool on);
+    // For the next attachment: whatever is drawn stands until it is touched.
+    void object_shard_drawing_stands(bool on) {drawing_stands_=on;}
+    bool drawing_stands_=false;
+    PackedInt32Array object_shard_fractures(int most);
+    void object_shard_strike(Vector2 at, double weight);
+    Dictionary object_shard_strain() const;
+    double object_shard_strain_at(Vector2i at) const;
     [[nodiscard]] bool set_swift_fall(int material, int fall, int level);
     [[nodiscard]] bool set_head_flow(int material, int readiness);
     [[nodiscard]] bool set_growth_fall(int every_ticks);

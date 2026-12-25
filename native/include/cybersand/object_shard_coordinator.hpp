@@ -1,6 +1,7 @@
 #pragma once
 
 #include "cybersand/object_shard.hpp"
+#include "cybersand/object_shard_strain.hpp"
 #include "cybersand/object_shard_contact.hpp"
 #include "cybersand/object_shard_discovery.hpp"
 #include "cybersand/world.hpp"
@@ -26,6 +27,8 @@ struct OriginalInitialFixture {
 inline constexpr std::uint32_t kUsualPieceArea = 16'384;
 
 struct Config {
+    // What is drawn stands, even what nothing holds, until something beside it goes away.
+    bool drawing_stands{};
     Bounds world_bounds{0, 0, 192, 128};
     Limits limits{};
     std::uint32_t scenario{1}; // 0 empty; 1 ordinary; 2 burning; 3 exchange; 4 three
@@ -717,6 +720,15 @@ public:
         motion_share_=steps;return true;
     }
     [[nodiscard]] std::uint32_t motion_share() const noexcept {return motion_share_;}
+    // General strength, for the whole World: see object_shard_strain.hpp. Turning it on
+    // takes the World as it stands for the drawing. It is asked every few ticks, on the
+    // thread that ran the tick, and only while something changed.
+    static constexpr std::uint32_t kStrainEvery = 4;
+    void set_strength(bool on);
+    void strain_tick() {if (strength_ && !quarantined_ && world_->completed_tick_index()%kStrainEvery==0) answer_strain();}
+    [[nodiscard]] const StrainField& strain() const noexcept {return strain_;}
+    void strain_strike(std::int64_t x,std::int64_t y,float weight) {if (strength_) strain_.strike(x,y,weight);}
+    void strain_taken() noexcept {strain_.taken();}
     void set_speck_pace(std::uint32_t ticks) noexcept {speck_pace_=attached_ ? ticks : 0U;}
     // A part of at most this many cells that comes off turns to native rubble there
     // and then, and never takes a body. Zero, the default, makes a body of each.
@@ -1064,6 +1076,11 @@ private:
     } native_edit_{};
     [[nodiscard]] bool native_edit_owners_current() const noexcept;
     [[nodiscard]] Result apply_geometry_ack(const Acknowledgement& receipt);
+    void answer_strain();
+    StrainField strain_;
+    std::vector<std::array<std::uint64_t,64>> strain_rows_;
+    std::vector<std::uint32_t> strain_bodies_;
+    bool strength_{};
     [[nodiscard]] Result write_authored_world_cell(std::int64_t x,std::int64_t y,Payload value);
     struct DiagnosticObstructionInjection {
         bool active{};

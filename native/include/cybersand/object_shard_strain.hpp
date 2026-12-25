@@ -1,0 +1,321 @@
+#pragma once
+#include "cybersand/material_mechanical_compat.hpp"
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <cmath>
+#include <cstdint>
+#include <functional>
+#include <span>
+#include <vector>
+
+// How hard every solid thing in a World is working, and where it gives.
+//
+// The World is read in blocks of 8 by 8 cells. Whatever is joined inside a block is one
+// node; two nodes are joined by the cells they touch along. Weight goes from node to node
+// towards the edge of the World, along the shortest way there: down is easy, sideways and
+// up cost more. Every step sideways adds leverage, to one side or the other, so what is
+// balanced on a column does not bend it. What a contact feels is the weight on
+// it over the full depth of the section it is part of, and the leverage over that depth
+// squared: a thick section works as one. Both are measured against the weaker material of the two.
+//
+// The drawing decides what is safe. The first answer is taken as the way things are meant
+// to be, and a contact gives only when it feels clearly more than that and more than its
+// material bears. So any map stands as drawn, and anything in it can be brought down.
+//
+// This is a game's idea of statics, not an elastic solver: it has no stiffness and no
+// tension of its own. Values only: it reads cells, moves nothing and starts no thread.
+namespace cybersand::object_shard {
+
+[[nodiscard]] constexpr float strain_strength(Material m) noexcept {
+    // Cells of concrete one cell of width can carry.
+    switch (material_mechanical::crumb(m)) {
+    case Material::Rust: return 2600.F;
+    case Material::Cullet: return 420.F;
+    case Material::Ash: return 700.F;
+    case Material::Dust: return 380.F;
+    default: break;
+    }
+    switch (m) {
+    case Material::ReinforcedConcrete: return 1500.F;
+    case Material::GraniteBlock: case Material::BasaltColumns: case Material::Wall: return 4000.F;
+    default: return 900.F;
+    }
+}
+// Weight in cells of concrete. Steel is about three, timber a third, water not quite a half.
+[[nodiscard]] constexpr float strain_weight(Material m) noexcept {
+    return static_cast<float>(kMaterialDefinitions[static_cast<std::uint8_t>(m)].density) / 2400.F;
+}
+
+// The same for every material, worked out once.
+struct StrainTable { std::array<float, 256> strength{}, weight{}, loose{}; std::array<std::uint8_t, 256> carries{}; };
+inline constexpr StrainTable kStrain = [] {
+    StrainTable t;
+    for (std::size_t i = 0; i < kMaterialDefinitions.size(); ++i) {
+        const auto m = static_cast<Material>(i); const auto& d = kMaterialDefinitions[i];
+        t.carries[i] = material_mechanical::structural_supported(m) ? 1U : 0U; t.strength[i] = strain_strength(m); t.weight[i] = strain_weight(m);
+        t.loose[i] = d.valid && d.movable && d.state != MaterialState::Gas ? strain_weight(m) : 0.F;
+    }
+    return t;
+}();
+
+class StrainField {
+public:
+    static constexpr int kBlock = 8;
+    static constexpr float kLever = 0.35F;      // share of a full beam's leverage: floors spread load in ways this does not see
+    static constexpr float kDrawnMargin = 1.35F;
+    static constexpr float kYield = 0.12F;      // of an overloaded contact, for each answer, times how far it is over
+    static constexpr std::uint8_t kLoose = 255;
+    struct Fracture { std::int64_t x{}, y{}; std::int32_t width{}; bool upright{}; float stress{}; };
+    // Fills 64 materials of the block whose corner is (x, y), row by row, and gives the
+    // weight of what is loose in it: matter that flows, and pieces that have come to lie there.
+    using Reader = std::function<float(std::int64_t, std::int64_t, std::array<Material, 64>&)>;
+
+    void configure(std::int64_t x, std::int64_t y, std::int32_t width, std::int32_t height) {
+        x_ = x; y_ = y; wide_ = width / kBlock; high_ = height / kBlock;
+        const auto n = static_cast<std::size_t>(wide_) * static_cast<std::size_t>(high_);
+        blocks_.assign(n, {}); dirty_.assign(n, 1U); queue_.clear(); queue_.reserve(n);
+        for (std::size_t i = 0; i < n; ++i) queue_.push_back(static_cast<std::uint32_t>(i));
+        for (auto& side : sides_) side.assign(n, {});
+        drawn_ = false; answers_ = 0;
+    }
+    [[nodiscard]] bool ready() const noexcept { return !blocks_.empty(); }
+    void touch(std::int64_t x, std::int64_t y) {
+        const auto bx = (x - x_) / kBlock, by = (y - y_) / kBlock;
+        if (x < x_ || y < y_ || bx >= wide_ || by >= high_) return;
+        const auto at = static_cast<std::size_t>(by) * static_cast<std::size_t>(wide_) + static_cast<std::size_t>(bx);
+        if (dirty_[at] == 0U) { dirty_[at] = 1U; queue_.push_back(static_cast<std::uint32_t>(at)); }
+    }
+    [[nodiscard]] bool waiting() const noexcept { return !queue_.empty() || yielding_; }
+    // A blow counts as weight for a few answers.
+    void strike(std::int64_t x, std::int64_t y, float weight) {
+        const auto bx = (x - x_) / kBlock, by = (y - y_) / kBlock;
+        if (x < x_ || y < y_ || bx >= wide_ || by >= high_) return;
+        blocks_[static_cast<std::size_t>(by) * static_cast<std::size_t>(wide_) + static_cast<std::size_t>(bx)].blow += weight; yielding_ = true;
+    }
+    [[nodiscard]] std::span<const Fracture> fractures() const noexcept { return fractures_; }
+    void taken() noexcept { fractures_.clear(); }
+    [[nodiscard]] std::uint64_t answers() const noexcept { return answers_; }
+    [[nodiscard]] std::size_t nodes() const noexcept { return nodes_.size(); }
+    [[nodiscard]] float worst() const noexcept { return worst_; }
+    // The most any contact of a block feels, 1 being what it can bear.
+    [[nodiscard]] float at(std::int64_t x, std::int64_t y) const noexcept {
+        const auto bx = (x - x_) / kBlock, by = (y - y_) / kBlock;
+        if (x < x_ || y < y_ || bx >= wide_ || by >= high_ || blocks_.empty()) return 0.F;
+        const auto i = static_cast<std::size_t>(by) * static_cast<std::size_t>(wide_) + static_cast<std::size_t>(bx);
+        return std::max(sides_[0][i].feels, sides_[1][i].feels);
+    }
+
+    void answer(const Reader& read) {
+        if (!ready()) return;
+        read_blocks(read); number_nodes(); join(); measure_depth(); find_way(); carry(); judge();
+        ++answers_;
+    }
+
+private:
+    struct Block {
+        std::array<std::uint8_t, 64> part{};    // 0 for nothing that carries, else 1 + the node of this block
+        std::array<float, 4> weight{}, strength{};
+        std::uint8_t parts{};
+        float loose{}, blow{};
+        std::uint64_t sum{};
+        std::uint32_t first{};
+    };
+    struct Side { float drawn{}, spent{}, feels{}; };   // of the contact with the block to the right, and the one below
+    struct Node { float load{}, lever{}; std::uint32_t way{}, edge{}; };
+    struct Edge { std::uint32_t a{}, b{}, block{}; float width{}, strength{}, load{}, lever{}; std::uint8_t below{}; std::uint32_t next_a{}, next_b{}; };
+    struct Section { float depth{}, load{}, lever{}; };
+    static constexpr std::uint32_t kFar = UINT32_MAX;
+
+    void read_blocks(const Reader& read) {
+        std::array<Material, 64> cells{};
+        for (const auto i : queue_) {
+            auto& b = blocks_[i]; dirty_[i] = 0U;
+            const auto bx = static_cast<std::int64_t>(i % static_cast<std::uint32_t>(wide_)), by = static_cast<std::int64_t>(i / static_cast<std::uint32_t>(wide_));
+            b.loose = read(x_ + bx * kBlock, y_ + by * kBlock, cells);
+            // Most of what is awake only moved something loose: the parts of the block are as they were.
+            std::uint64_t sum = 1469598103934665603ULL; for (const auto m : cells) sum = (sum ^ (kStrain.carries[static_cast<std::uint8_t>(m)] != 0U ? static_cast<std::uint8_t>(m) : 0U)) * 1099511628211ULL;
+            if (sum == b.sum) continue;
+            b.sum = sum;
+            b.part.fill(0U); b.parts = 0U; b.weight.fill(0.F); b.strength.fill(0.F);
+            std::array<std::uint8_t, 64> stack;
+            for (std::uint8_t s = 0; s < 64U; ++s) {
+                if (b.part[s] != 0U || kStrain.carries[static_cast<std::uint8_t>(cells[s])] == 0U) continue;
+                // A block with more than four separate parts gives its smallest scraps to the last one.
+                const auto part = b.parts < 4U ? ++b.parts : std::uint8_t{4};
+                std::size_t n = 0; float strength = b.strength[part - 1U] > 0.F ? b.strength[part - 1U] : 1.0e9F;
+                stack[n++] = s; b.part[s] = part;
+                while (n != 0U) {
+                    const auto c = stack[--n]; const int cx = c & 7, cy = c >> 3;
+                    b.weight[part - 1U] += kStrain.weight[static_cast<std::uint8_t>(cells[c])]; strength = std::min(strength, kStrain.strength[static_cast<std::uint8_t>(cells[c])]);
+                    const auto visit = [&](int nx, int ny) {
+                        if (nx < 0 || ny < 0 || nx > 7 || ny > 7) return;
+                        const auto q = static_cast<std::uint8_t>(ny * 8 + nx);
+                        if (b.part[q] == 0U && kStrain.carries[static_cast<std::uint8_t>(cells[q])] != 0U) { b.part[q] = part; stack[n++] = q; }
+                    };
+                    visit(cx - 1, cy); visit(cx + 1, cy); visit(cx, cy - 1); visit(cx, cy + 1);
+                }
+                b.strength[part - 1U] = strength;
+            }
+        }
+        queue_.clear();
+    }
+    void number_nodes() {
+        std::uint32_t n = 0;
+        for (auto& b : blocks_) { b.first = n; n += b.parts; }
+        nodes_.assign(n, {0.F, 0.F, kFar, kNoEdge});
+        // Loose matter rests on the first thing under it, as long as nothing but more of it lies between.
+        above_.assign(static_cast<std::size_t>(wide_), 0.F);
+        for (std::size_t i = 0; i < blocks_.size(); ++i) {
+            auto& b = blocks_[i]; auto& down = above_[i % static_cast<std::size_t>(wide_)];
+            const auto pressing = down + b.loose + b.blow;
+            for (std::uint8_t p = 0; p < b.parts; ++p) nodes_[b.first + p].load = b.weight[p];
+            if (b.parts != 0U) {
+                std::uint8_t most = 0;
+                for (std::uint8_t p = 1; p < b.parts; ++p) if (b.weight[p] > b.weight[most]) most = p;
+                nodes_[b.first + most].load += pressing; down = 0.F;
+            } else down = b.loose > 4.F || b.blow > 0.F ? pressing : 0.F;
+            b.blow = b.blow > 1.F ? b.blow * 0.6F : 0.F;
+        }
+    }
+    static constexpr std::uint32_t kNoEdge = UINT32_MAX;
+    void join() {
+        edges_.clear();
+        const auto add = [&](std::uint32_t block, const Block& p, const Block& q, bool below) {
+            std::array<std::uint8_t, 16> width{};
+            for (int k = 0; k < 8; ++k) {
+                const auto u = below ? p.part[static_cast<std::size_t>(56 + k)] : p.part[static_cast<std::size_t>(k * 8 + 7)];
+                const auto v = below ? q.part[static_cast<std::size_t>(k)] : q.part[static_cast<std::size_t>(k * 8)];
+                if (u != 0U && v != 0U) ++width[static_cast<std::size_t>((u - 1U) * 4U + v - 1U)];
+            }
+            for (std::uint32_t c = 0; c < 16U; ++c) if (width[c] != 0U) {
+                const auto a = p.first + c / 4U, b = q.first + c % 4U; const auto e = static_cast<std::uint32_t>(edges_.size());
+                edges_.push_back({a, b, block, static_cast<float>(width[c]), std::min(p.strength[c / 4U], q.strength[c % 4U]), 0.F, 0.F, static_cast<std::uint8_t>(below), nodes_[a].edge, nodes_[b].edge});
+                nodes_[a].edge = e; nodes_[b].edge = e;
+            }
+        };
+        for (std::int32_t by = 0; by < high_; ++by) for (std::int32_t bx = 0; bx < wide_; ++bx) {
+            const auto i = static_cast<std::uint32_t>(by) * static_cast<std::uint32_t>(wide_) + static_cast<std::uint32_t>(bx);
+            const auto& b = blocks_[i]; if (b.parts == 0U) continue;
+            if (bx + 1 < wide_ && blocks_[i + 1U].parts != 0U) add(i, b, blocks_[i + 1U], false);
+            if (by + 1 < high_ && blocks_[i + static_cast<std::uint32_t>(wide_)].parts != 0U) add(i, b, blocks_[i + static_cast<std::uint32_t>(wide_)], true);
+        }
+    }
+    // A thick section is met by several blocks. Its depth is the whole unbroken run of cells touching along one line.
+    void measure_depth() {
+        run_.assign(blocks_.size() * 2U, 0.F); section_of_.assign(blocks_.size() * 2U, 0U); sections_.assign(1U, {});
+        const auto w = static_cast<std::size_t>(wide_);
+        const auto touching = [&](std::size_t i, bool below, int k) {
+            const auto j = below ? i + w : i + 1U;
+            return below ? blocks_[i].part[static_cast<std::size_t>(56 + k)] != 0U && blocks_[j].part[static_cast<std::size_t>(k)] != 0U
+                         : blocks_[i].part[static_cast<std::size_t>(k * 8 + 7)] != 0U && blocks_[j].part[static_cast<std::size_t>(k * 8)] != 0U;
+        };
+        const auto line = [&](std::size_t start, std::size_t step, std::size_t count, bool below) {
+            std::size_t from = 0; float length = 0.F;
+            const auto close = [&](std::size_t to) {
+                const auto id = static_cast<std::uint32_t>(sections_.size()); sections_.push_back({length, 0.F, 0.F});
+                for (auto q = from; q <= to && q < count; ++q) { const auto at = (start + q * step) * 2U + (below ? 1U : 0U); if (length > run_[at]) { run_[at] = length; section_of_[at] = id; } }
+            };
+            for (std::size_t q = 0; q < count; ++q) {
+                const auto i = start + q * step;
+                if (blocks_[i].parts == 0U || blocks_[below ? i + w : i + 1U].parts == 0U) { if (length > 0.F) close(q == 0U ? 0U : q - 1U); length = 0.F; continue; }
+                for (int k = 0; k < 8; ++k) {
+                    if (touching(i, below, k)) { if (length == 0.F) from = q; length += 1.F; }
+                    else if (length > 0.F) { close(q); length = 0.F; }
+                }
+            }
+            if (length > 0.F) close(count - 1U);
+        };
+        for (std::size_t bx = 0; bx + 1U < w; ++bx) line(bx, w, static_cast<std::size_t>(high_), false);
+        for (std::size_t by = 0; by + 1U < static_cast<std::size_t>(high_); ++by) line(by * w, 1U, w, true);
+    }
+    // Steps to the edge of the World: 2 for one that stands on something, 4 for one that hangs, 5 for one held from the side.
+    void find_way() {
+        for (auto& ring : rings_) ring.clear();
+        order_.clear(); order_.reserve(nodes_.size());
+        for (std::size_t i = 0; i < blocks_.size(); ++i) {
+            const auto bx = i % static_cast<std::size_t>(wide_), by = i / static_cast<std::size_t>(wide_);
+            if (bx != 0U && bx + 1U != static_cast<std::size_t>(wide_) && by + 1U != static_cast<std::size_t>(high_) && by != 0U) continue;
+            for (std::uint8_t p = 0; p < blocks_[i].parts; ++p) { nodes_[blocks_[i].first + p].way = 0U; rings_[0].push_back(blocks_[i].first + p); }
+        }
+        std::size_t idle = 0;
+        for (std::uint32_t d = 0; idle < rings_.size(); ++d) {
+            auto& ring = rings_[d % rings_.size()];
+            if (ring.empty()) { ++idle; continue; }
+            idle = 0;
+            for (std::size_t k = 0; k < ring.size(); ++k) {
+                const auto u = ring[k]; if (nodes_[u].way != d) continue;
+                nodes_[u].way = d | kDone; order_.push_back(u);
+                each(u, [&](const Edge& e, std::uint32_t v) {
+                    if (nodes_[v].way != kFar && (nodes_[v].way & kDone) != 0U) return;
+                    const auto next = d + cost(e, v);
+                    if (next < nodes_[v].way) { nodes_[v].way = next; rings_[next % rings_.size()].push_back(v); }
+                });
+            }
+            ring.clear();
+        }
+        for (const auto u : order_) nodes_[u].way &= ~kDone;
+    }
+    static constexpr std::uint32_t kDone = std::uint32_t{1} << 31;
+    template <class F> void each(std::uint32_t u, F&& f) const {
+        for (auto e = nodes_[u].edge; e != kNoEdge;) { const auto& x = edges_[e]; const bool a = x.a == u; f(x, a ? x.b : x.a); e = a ? x.next_a : x.next_b; }
+    }
+    // What it costs v to be carried across e. In a pair the first is above, or to the left.
+    static std::uint32_t cost(const Edge& e, std::uint32_t v) noexcept { return e.below == 0U ? 5U : v == e.a ? 2U : 4U; }
+    void carry() {
+        for (std::size_t k = order_.size(); k-- > 0U;) {
+            const auto v = order_[k]; const auto& node = nodes_[v]; if (node.way == 0U) continue;
+            float room = 0.F;
+            const auto share = [&](const Edge& e, std::uint32_t u) {
+                if (nodes_[u].way >= node.way) return 0.F;
+                const auto slack = static_cast<float>(nodes_[u].way + cost(e, v) - node.way);
+                return e.width / ((1.F + slack) * (1.F + slack));
+            };
+            each(v, [&](const Edge& e, std::uint32_t u) { room += share(e, u); });
+            if (room <= 0.F) continue;
+            const float load = node.load, lever = node.lever;
+            for (auto i = node.edge; i != kNoEdge;) {
+                auto& e = edges_[i]; const bool a = e.a == v; const auto u = a ? e.b : e.a; const auto part = share(e, u) / room;
+                i = a ? e.next_a : e.next_b;
+                if (part <= 0.F) continue;
+                e.load = load * part;
+                e.lever = e.below != 0U ? lever * part * 0.5F : (lever + (a ? -load : load) * static_cast<float>(kBlock)) * part;
+                nodes_[u].load += e.load; nodes_[u].lever += e.lever;
+            }
+        }
+    }
+    void judge() {
+        worst_ = 0.F; yielding_ = false;
+        for (auto& side : sides_) for (auto& s : side) s.feels = 0.F;
+        for (const auto& e : edges_) { auto& t = sections_[section_of_[static_cast<std::size_t>(e.block) * 2U + e.below]]; t.load += e.load; t.lever += e.lever; }
+        for (const auto& e : edges_) {
+            if (e.load <= 0.F) continue;
+            const auto& t = sections_[section_of_[static_cast<std::size_t>(e.block) * 2U + e.below]]; if (t.depth <= 0.F) continue;
+            const auto feels = (t.load / t.depth + kLever * 6.F * std::abs(t.lever) / (t.depth * t.depth)) / e.strength;
+            auto& s = sides_[e.below][e.block]; s.feels = std::max(s.feels, feels);
+        }
+        for (std::uint8_t below = 0; below < 2U; ++below) for (std::size_t i = 0; i < blocks_.size(); ++i) {
+            auto& s = sides_[below][i];
+            if (!drawn_) { s.drawn = s.feels * kDrawnMargin; s.spent = 0.F; }
+            const auto bears = std::max(1.F, s.drawn); const auto over = s.feels / bears;
+            s.feels = over; worst_ = std::max(worst_, over);
+            if (over <= 1.F) { s.spent = std::max(0.F, s.spent - kYield * 0.5F); continue; }
+            s.spent += kYield * std::min(over, 6.F); yielding_ = true;
+            if (s.spent < 1.F) continue;
+            s.spent = 0.F;
+            const auto bx = static_cast<std::int64_t>(i % static_cast<std::size_t>(wide_)), by = static_cast<std::int64_t>(i / static_cast<std::size_t>(wide_));
+            fractures_.push_back({x_ + bx * kBlock + (below ? 0 : kBlock - 1), y_ + by * kBlock + (below ? kBlock - 1 : 0), kBlock, below == 0U, over});
+        }
+        drawn_ = true;
+        std::sort(fractures_.begin(), fractures_.end(), [](const Fracture& p, const Fracture& q) { return p.stress != q.stress ? p.stress > q.stress : p.y != q.y ? p.y < q.y : p.x < q.x; });
+    }
+
+    std::int64_t x_{}, y_{}; std::int32_t wide_{}, high_{};
+    std::vector<Block> blocks_; std::vector<std::uint8_t> dirty_; std::vector<std::uint32_t> queue_, order_;
+    std::array<std::vector<Side>, 2> sides_; std::vector<Node> nodes_; std::vector<Edge> edges_;
+    std::vector<float> above_, run_; std::vector<std::uint32_t> section_of_; std::vector<Section> sections_; std::array<std::vector<std::uint32_t>, 6> rings_;
+    std::vector<Fracture> fractures_;
+    std::uint64_t answers_{}; float worst_{}; bool drawn_{}, yielding_{};
+};
+
+} // namespace cybersand::object_shard

@@ -383,7 +383,7 @@ Dictionary CyberObjectShardLab::attach_owner_world(cybersand::World& world, os::
 Dictionary CyberObjectShardLab::after_owner_tick() {
     if (!owned() || !coordinator_->same_world_attached(coordinator_->world()))
         return refusal("SameWorldOwnerRequired");
-    return result(coordinator_->after_owner_world_tick());
+    const auto closed=coordinator_->after_owner_world_tick();coordinator_->strain_tick();return result(closed);
 }
 
 Dictionary CyberObjectShardLab::reset(std::int64_t scenario, std::int64_t seed) {

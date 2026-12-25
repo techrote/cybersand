@@ -366,6 +366,12 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_answers"), &CyberNativeCellWorld::object_shard_answers);
     ClassDB::bind_method(D_METHOD("object_shard_set_motion_share", "steps"), &CyberNativeCellWorld::object_shard_set_motion_share);
     ClassDB::bind_method(D_METHOD("object_shard_set_speck_pace", "ticks"), &CyberNativeCellWorld::object_shard_set_speck_pace);
+    ClassDB::bind_method(D_METHOD("object_shard_drawing_stands", "on"), &CyberNativeCellWorld::object_shard_drawing_stands);
+    ClassDB::bind_method(D_METHOD("object_shard_set_strength", "on"), &CyberNativeCellWorld::object_shard_set_strength);
+    ClassDB::bind_method(D_METHOD("object_shard_fractures", "most"), &CyberNativeCellWorld::object_shard_fractures);
+    ClassDB::bind_method(D_METHOD("object_shard_strike", "at", "weight"), &CyberNativeCellWorld::object_shard_strike);
+    ClassDB::bind_method(D_METHOD("object_shard_strain"), &CyberNativeCellWorld::object_shard_strain);
+    ClassDB::bind_method(D_METHOD("object_shard_strain_at", "at"), &CyberNativeCellWorld::object_shard_strain_at);
     ClassDB::bind_method(D_METHOD("object_shard_keep_sides", "enabled"), &CyberNativeCellWorld::object_shard_keep_sides);
     ClassDB::bind_method(D_METHOD("object_shard_set_crumble_limit", "cells"), &CyberNativeCellWorld::object_shard_set_crumble_limit);
     ClassDB::bind_method(D_METHOD("object_shard_set_contact_arrest", "enabled", "restitution"),
@@ -901,6 +907,7 @@ Dictionary CyberNativeCellWorld::object_shard_attach_impl(Rect2i bounds,
             }
         cybersand::object_shard::Config config;
         config.scenario = 0; // Do not create or paint a competing Lab World.
+        config.drawing_stands=drawing_stands_;
         config.world_bounds = {bounds.position.x, bounds.position.y,
             static_cast<std::uint16_t>(bounds.size.x),
             static_cast<std::uint16_t>(bounds.size.y)};
@@ -1592,6 +1599,41 @@ bool CyberNativeCellWorld::object_shard_set_motion_share(int steps) {
     return !mechanical_mutation_fenced() && shard_owner() && steps>0 &&
         shard_lab_->coordinator_->set_motion_share(static_cast<std::uint32_t>(steps));
 }
+// General strength for the whole World. On takes the World as it stands for the drawing.
+bool CyberNativeCellWorld::object_shard_set_strength(bool on) {
+    if (!shard_owner() || !shard_lab_->coordinator_) return false;
+    shard_lab_->coordinator_->set_strength(on);
+    return true;
+}
+// Cells to take out so that the worst contacts let go: x, y, x, y. Asking takes them.
+PackedInt32Array CyberNativeCellWorld::object_shard_fractures(int most) {
+    PackedInt32Array out;
+    if (!shard_owner() || !shard_lab_->coordinator_) return out;
+    auto& coordinator=*shard_lab_->coordinator_;
+    int count=0;
+    for (const auto& f:coordinator.strain().fractures()) {
+        if (count++>=most) break;
+        for (int k=0;k<f.width;++k) for (int depth=0;depth<2;++depth) {
+            out.push_back(static_cast<int>(f.x+(f.upright ? depth : k)));out.push_back(static_cast<int>(f.y+(f.upright ? k : depth)));
+        }
+    }
+    coordinator.strain_taken();
+    return out;
+}
+void CyberNativeCellWorld::object_shard_strike(Vector2 at, double weight) {
+    if (shard_owner() && shard_lab_->coordinator_ && weight>0.0) shard_lab_->coordinator_->strain_strike(static_cast<std::int64_t>(at.x),static_cast<std::int64_t>(at.y),static_cast<float>(weight));
+}
+Dictionary CyberNativeCellWorld::object_shard_strain() const {
+    Dictionary out;
+    if (!shard_owner() || !shard_lab_->coordinator_) return out;
+    const auto& s=shard_lab_->coordinator_->strain();
+    out["on"]=s.ready();out["answers"]=static_cast<std::int64_t>(s.answers());out["nodes"]=static_cast<std::int64_t>(s.nodes());out["worst"]=s.worst();out["fractures"]=static_cast<std::int64_t>(s.fractures().size());
+    return out;
+}
+double CyberNativeCellWorld::object_shard_strain_at(Vector2i at) const {
+    return shard_owner() && shard_lab_->coordinator_ ? static_cast<double>(shard_lab_->coordinator_->strain().at(at.x,at.y)) : 0.0;
+}
+
 bool CyberNativeCellWorld::object_shard_set_speck_pace(int ticks) {
     if (mechanical_mutation_fenced() || !shard_owner() || ticks<0) return false;
     shard_lab_->coordinator_->set_speck_pace(static_cast<std::uint32_t>(ticks));

@@ -320,6 +320,14 @@ void Coordinator::initialize_attached_world(World& owner) {
     // for it as the inherited setup baseline, never as new shard material.
     for (std::size_t m = 1; m < kQuantityMaterialSlots; ++m)
         accounting_.setup_created[m] += last_owner_population_[m];
+    if (config_.drawing_stands) {
+        std::array<Material,64> cells{};
+        for (std::int64_t y=0;y+8<=region.height;y+=8) for (std::int64_t x=0;x+8<=region.width;x+=8) {
+            (void)world_->strain_block(region.x+x,region.y+y,cells);
+            for (std::size_t i=0;i<64;++i) if (kStrain.carries[static_cast<std::uint8_t>(cells[i])]!=0U)
+                discovery_->lay(static_cast<std::uint32_t>((static_cast<std::size_t>(y)+i/8U)*region.width+static_cast<std::size_t>(x)+i%8U));
+        }
+    }
     rebuild_terrain();
 }
 
@@ -6285,6 +6293,37 @@ Result Coordinator::begin_owner_world_tick() {
     // refresh it from the same lane before publishing post-tick terrain.
     owner_tick_admitted_ = true;
     return finish({});
+}
+
+void Coordinator::set_strength(bool on) {
+    strength_=on && attached_;
+    if (!strength_) {strain_=StrainField{};strain_rows_.clear();strain_bodies_.clear();return;}
+    const auto b=config_.world_bounds;
+    strain_.configure(b.x,b.y,b.width,b.height);
+    strain_rows_.assign(static_cast<std::size_t>((b.width+63)/64)*static_cast<std::size_t>((b.height+63)/64),{});
+    answer_strain();
+}
+
+// What changed since the last answer: structure, by comparing rows of hard cells; loose
+// matter, wherever a chunk is awake; and pieces, where they lie now and where they lay.
+void Coordinator::answer_strain() {
+    const auto b=config_.world_bounds;const auto columns=static_cast<std::size_t>((b.width+63)/64);
+    for (std::size_t tile=0;tile<strain_rows_.size();++tile) {
+        const auto tx=b.x+static_cast<std::int64_t>(tile%columns)*64,ty=b.y+static_cast<std::int64_t>(tile/columns)*64;
+        const auto& rows=tile_rows_[tile]; // Kept by the terrain, which has just looked.
+        if (rows!=strain_rows_[tile]) for (std::size_t y=0;y<64;++y)
+            for (auto changed=rows[y]^strain_rows_[tile][y];changed!=0;) {
+                const auto byte=std::countr_zero(changed)/8;strain_.touch(tx+byte*8,ty+static_cast<std::int64_t>(y));changed&=~(std::uint64_t{0xff}<<(byte*8));
+            }
+        strain_rows_[tile]=rows;
+    }
+    world_->awake_blocks([&](std::int64_t x,std::int64_t y) {strain_.touch(x,y);});
+    const auto place=[&](std::uint32_t at) {strain_.touch(b.x+static_cast<std::int64_t>(at%b.width),b.y+static_cast<std::int64_t>(at/b.width));};
+    for (const auto at:strain_bodies_) place(at);
+    world_->masked_blocks(strain_bodies_);
+    for (const auto at:strain_bodies_) place(at);
+    if (strain_.answers()!=0 && !strain_.waiting()) return;
+    strain_.answer([&](std::int64_t x,std::int64_t y,std::array<Material,64>& cells) {return world_->strain_block(x,y,cells);});
 }
 
 Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {

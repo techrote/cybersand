@@ -1,3 +1,4 @@
+#include "cybersand/object_shard_strain.hpp"
 #include "cybersand/material_mechanical_compat.hpp"
 #include "cybersand/world.hpp"
 #include "cybersand/absorption.hpp"
@@ -3279,6 +3280,43 @@ void World::hard_rows(std::int64_t x, std::int64_t y, std::array<std::uint64_t, 
         }
         out[static_cast<std::size_t>(row)] = word;
     }
+}
+
+float World::strain_block(std::int64_t x, std::int64_t y, std::array<Material, 64>& cells) const {
+    const auto& masks = *transient_obstacles_;
+    const bool masked = !masks.occupied_indices.empty() && x >= masks.region.x && y >= masks.region.y &&
+        x + 8 <= masks.region.x + masks.region.width && y + 8 <= masks.region.y + masks.region.height;
+    float loose = 0.F;
+    // Blocks lie on the chunk grid, so one chunk holds all of it.
+    const auto first = address(x, y);
+    const auto* chunk = find_chunk(first.chunk);
+    if (chunk == nullptr || chunk->non_empty_cell_count == 0U) cells.fill(Material::Empty);
+    else for (std::size_t j = 0; j < 8; ++j) {
+        const auto* row = chunk->cells.data() + first.index + j * static_cast<std::size_t>(config_.chunk_size);
+        for (std::size_t i = 0; i < 8; ++i) {
+            const auto m = row[i].material_value();
+            cells[j * 8 + i] = m; loose += object_shard::kStrain.loose[static_cast<std::uint8_t>(m)];
+        }
+    }
+    if (masked) for (std::int64_t j = 0; j < 8; ++j) {
+        const auto* mask = masks.body_ids.data() + static_cast<std::size_t>(y + j - masks.region.y) * static_cast<std::size_t>(masks.region.width) + static_cast<std::size_t>(x - masks.region.x);
+        for (int i = 0; i < 8; ++i) if (mask[i] != 0U) loose += 1.F;
+    }
+    return loose;
+}
+
+void World::awake_blocks(const std::function<void(std::int64_t, std::int64_t)>& each) const {
+    const auto size = static_cast<std::int64_t>(config_.chunk_size);
+    for (const auto& [at, chunk] : chunks_) if (chunk->active)
+        for (std::int64_t y = 0; y < size; y += 8) for (std::int64_t x = 0; x < size; x += 8) each(at.x * size + x, at.y * size + y);
+}
+
+void World::masked_blocks(std::vector<std::uint32_t>& out) const {
+    const auto& masks = *transient_obstacles_;
+    const auto width = static_cast<std::size_t>(masks.region.width);
+    out.clear();
+    // A run of eight cells always holds one whose column or row is a multiple of eight.
+    for (const auto at : masks.occupied_indices) if ((at % width & 7U) == 0U || (at / width & 7U) == 0U) out.push_back(static_cast<std::uint32_t>(at));
 }
 
 std::int64_t World::next_in_row(std::int64_t x, std::int64_t last, std::int64_t y, Material material) const {

@@ -39,6 +39,7 @@
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <span>
@@ -546,6 +547,11 @@ public:
         std::span<const TransientCompositionCell> mutable_shards);
     // One bit a cell for a 64x64 tile: is it hard surface?
     void hard_rows(std::int64_t x,std::int64_t y,std::array<std::uint64_t,64>& out) const;
+    // For general strength: the 64 materials of an 8 by 8 block, and the weight of what is
+    // loose in it. Then every block of an awake chunk, and the cells moving pieces lie on.
+    [[nodiscard]] float strain_block(std::int64_t x, std::int64_t y, std::array<Material, 64>& cells) const;
+    void awake_blocks(const std::function<void(std::int64_t, std::int64_t)>& each) const;
+    void masked_blocks(std::vector<std::uint32_t>& out) const;
     // First x in [x,last] of row y holding `material`; last+1 when there is none.
     [[nodiscard]] std::int64_t next_in_row(std::int64_t x,std::int64_t last,std::int64_t y,Material material) const;
     // Materials of ascending row-major cells of `region`.

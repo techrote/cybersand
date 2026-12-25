@@ -11,6 +11,9 @@ const Retirement = preload("res://scripts/workbench_mechanical_retirement.gd")
 const Span = preload("res://scripts/workbench_structure_span.gd")
 const WORKERS: Array[int] = [1,2,4,6]
 const SHARED_MOST := 4 # Coordinator::kMotionShareMaximum
+const BLOW := 9.0         # Cells a second lost in one turn before it counts as a blow,
+const IMPACT := 0.077     # and how much weight each of them is worth: a fifth of what would stop it in a turn.
+const FRACTURES := 24     # Contacts that may let go in one turn. The worst go first.
 const BODIES: Array[int] = [16,24,32,48,64,96,128,192,256]
 const SEGMENTS: Array[int] = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
 var host: Control
@@ -310,6 +313,7 @@ func enable() -> Dictionary:
 		var start: Image = host.image.duplicate()
 		start.convert(Image.FORMAT_R8)
 		_overlay.layer.adopt_start(acquired.world,extent,start.get_data())
+	if acquired.world.has_method("object_shard_drawing_stands"): acquired.world.object_shard_drawing_stands(drawing_stands)
 	material = MaterialComponent.new()
 	var installed: Dictionary = material.initialize(host,acquired.world,Rect2i(Vector2i.ZERO,extent),156.0,_actors,body_capacity)
 	if not installed.get("accepted",false):
@@ -537,7 +541,45 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 		if single: _actors.set_suspended(true)
 	if single: bench.step_requested = false
 	_presentation_dirty = true
+	if strength: _give_way()
 	turn_finished.emit()
+
+# ---- general strength. Anything solid carries what rests on it and gives where it is
+# weakest. The World as it stood when this was turned on is what is meant to stand.
+var strength := false
+var drawing_stands := false # Set before enabling: what is drawn in mid-air stays there until something beside it goes.
+var gave := 0              # contacts that have let go
+var _speeds := {}          # piece -> its speed a turn ago
+
+func set_strength(on: bool) -> bool:
+	if not active() or not material._world.has_method("object_shard_set_strength"): return false
+	strength = bool(material._world.object_shard_set_strength(on)) and on
+	_speeds.clear()
+	return strength == on
+
+
+# A piece that lost speed it had was stopped by something. What is under it feels that.
+func _give_way() -> void:
+	if not active() or material.pending(): return
+	var world: Object = material._world
+	var now := {}
+	for shard: Dictionary in material._frame.get("shards",[]):
+		if not shard.get("has_body",false): continue
+		var speed := Vector2(shard.vx,shard.vy)
+		now[int(shard.id)] = speed
+		if not _speeds.has(int(shard.id)): continue
+		var lost: Vector2 = _speeds[int(shard.id)]+Vector2(0,2.6)-speed
+		if lost.length() < BLOW: continue
+		var box: Rect2 = Transform2D(float(shard.rotation),Vector2(shard.position_x,shard.position_y))*Rect2(0,0,float(shard.width),float(shard.height))
+		var weight: float = float(shard.mass)*lost.length()*IMPACT
+		for i: int in 3: world.object_shard_strike(Vector2(box.position.x+box.size.x*(0.2+0.3*i),box.end.y+2.0),weight/3.0)
+	_speeds = now
+	var cells: PackedInt32Array = world.object_shard_fractures(FRACTURES)
+	if cells.is_empty(): return
+	var list: Array = []
+	for i: int in range(0,cells.size(),2): list.append(Vector2i(cells[i],cells[i+1]))
+	if sever(list,true).get("accepted",false): gave += cells.size()/32
+
 
 func _accept_shared_response(serial: int, packet: Dictionary) -> String:
 	if not active() or not is_instance_valid(_actors) or _actors != host.physical_actor_session:
