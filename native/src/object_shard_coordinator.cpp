@@ -205,7 +205,7 @@ Coordinator::Coordinator(Config config, World* owner_world)
             }))
             throw std::invalid_argument("Original scientific fixture coordinates invalid");
     }
-    discovery_ = std::make_unique<ComponentDiscovery>(config_.world_bounds, config_.limits, attached_);
+    discovery_ = std::make_unique<ComponentDiscovery>(config_.world_bounds, config_.limits, attached_, config_.every_solid);
     component_.reserve(config_.limits.max_area);
     proposed_mask_.resize(area); materials_.resize(area);
     accepted_edit_occupancy_.reserve(attached_
@@ -572,7 +572,7 @@ Result Coordinator::write_authored_world_cell(std::int64_t x,std::int64_t y,Payl
     if (inspect_world(x,y) == value) return finish({Outcome::Accepted,{},0,Phase::Empty,"unchanged World cell"});
     // All cell/temperature storage is reserved at construction.
     const auto before=world_->stored_material(x,y);
-    if (structural_material_supported(before)) survey_now_=true; // Only a loss can set something loose.
+    if (discovery_->coheres(before)) survey_now_=true; // Only a loss can set something loose.
     const bool changed=world_->set_cell_state(x,y,value.material,value.state_a,value.state_b);
     if (!changed) {
         // False can mean an unchanged tuple (temperature-only edit), or a
@@ -2213,10 +2213,10 @@ std::uint32_t Coordinator::survey_step() {
     const auto b=config_.world_bounds;
     while (work<config_.discovery_budget && world_->object_shard_mutations_->pop(x,y)) {
         const auto changed=static_cast<std::uint32_t>((y-b.y)*b.width+x-b.x);
-        const bool structural=structural_material_supported(world_->stored_material(x,y));
+        const bool structural=discovery_->coheres(world_->stored_material(x,y));
         discovery_->structure_changed(changed,structural);
         const auto known=structural ? discovery_->graft(changed,[&](std::uint32_t at) {
-                return structural_material_supported(world_->stored_material(b.x+at%b.width,b.y+at/b.width));}) : discovery_->peel(changed);
+                return discovery_->coheres(world_->stored_material(b.x+at%b.width,b.y+at/b.width));}) : discovery_->peel(changed);
         if (!known) discovery_->change(changed,structural);
         ++work;
     }

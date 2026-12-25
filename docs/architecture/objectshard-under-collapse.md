@@ -125,6 +125,10 @@ These are opt-in, because they do change a result or a contract:
   motion is not refused for it.
 - `set_wave_settling(ticks)`: Water no piece has moved through for that long loses its waves.
   The Workbench's lively Water has next to no damping of its own and would be solved for ever.
+  Only the collapse settings ask for it: boats ground and refloat by the waves as they were.
+- `Config::every_solid`: everything hard may come loose. The Workbench sets it together with
+  `object_shard_drawing_stands`, that is for Breakable worlds. Without it only the materials
+  that could always come loose do (`drawn_loose`), and the rest holds like fixed ground.
 - `object_shard_set_burst(heat)`: [fuel bursts](../operations/breakable-worlds.md#do-gas-and-powder-explode).
 - `intake` in the collapse settings: cells of bounding box and pieces taken in a turn.
 
@@ -137,6 +141,8 @@ These are opt-in, because they do change a result or a contract:
 - `overlap_alone` on the Structures controller: a scenario without actors lets
   the World step on its worker while the frame before it is drawn. Work between
   turns then belongs in `turn_finished`.
+- Under the collapse settings the same holds on Windows with a pilot aboard, and a turn that
+  costs over 7 ms (`DEAR_TURN`) has a frame to itself. The clock then runs slow, the picture does not.
 
 - With a pace set, every piece that is due reshapes on the same turn, and small bites
   out of the ground wait for it too. A survey for loose parts waits half a pace.

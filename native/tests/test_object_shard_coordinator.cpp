@@ -2989,6 +2989,25 @@ void a_still_piece_still_burns() {
     CHECK(attached.accounting().external_ignitions>0);
 }
 
+// Without the rule that everything hard may come loose, a bracket holds as fixed ground does,
+// and what rests on it falls alone once it is cut free. With it the bracket comes too.
+void older_maps_keep_their_fixed_materials() {
+    for (const bool every:{false,true}) {
+        World owner;
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+        const auto put=[&](int x,int y,int w,int h,Material m) {for (int j=y;j<y+h;++j) for (int i=x;i<x+w;++i) owner.set(i,j,m);};
+        put(20,20,4,18,Material::WroughtIron);put(44,20,4,18,Material::WroughtIron); // Drawn hanging in the air.
+        put(24,30,20,3,Material::SteelPlate);
+        (void)owner.tick();
+        auto config=small_config();config.every_solid=every;
+        Coordinator attached(owner,config);
+        const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted && activate(attached,loose.shard));
+        CHECK(attached.registry().find(loose.shard)->bounds().width==(every ? 30 : 22)); // With a margin of a cell.
+        CHECK((owner.stored_material(21,25)==Material::WroughtIron)==!every);
+    }
+}
+
 // Finding room for what a piece pushes aside may cost only so much. Where matter may be lost
 // for want of room the rest is lost then; anywhere else the motion is refused, as it was.
 void a_search_that_costs_too_much_ends() {
@@ -5489,6 +5508,7 @@ int main() {
     large_pieces_fall_alike_on_one_worker_and_many();
     a_still_piece_lets_water_rest();
     a_still_piece_still_burns();
+    older_maps_keep_their_fixed_materials();
     a_search_that_costs_too_much_ends();
     what_burns_too_fast_bursts();
     unattached_growth_falls_and_rooted_growth_stays();

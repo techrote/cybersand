@@ -251,7 +251,7 @@ private:
         if (material == Material::Wood) return 1;
         if (material == Material::RedBrick) return 2;
         if (material == Material::Wall) return 3;
-        if (structural_material_supported(material)) return 4;
+        if (structural_material_supported(material)) return drawn_loose(material) ? 4 : 5; // Older maps hold the second kind still.
         return 0;
     }
     static std::size_t checked_area(std::uint32_t width, std::uint32_t height) {

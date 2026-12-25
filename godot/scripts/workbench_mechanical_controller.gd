@@ -294,7 +294,7 @@ func enable() -> Dictionary:
 	generation = int(acquired.generation)
 	if mixed:
 		_actors = actors
-		if _background and not actors.suspending.is_connected(settle_for_pause):
+		if not actors.suspending.is_connected(settle_for_pause): # Does nothing unless a step is out.
 			actors.suspending.connect(settle_for_pause)
 		actors.hand_over_tracks()
 
@@ -409,8 +409,15 @@ func _nobody_drives() -> bool:
 
 func uses_worker() -> bool:
 	if not active(): return false
-	if not _nobody_drives(): return _background
+	if not _nobody_drives(): return _background or _falls_beside_the_picture()
 	return (overlap_alone or (_actors != null and _background)) and OS.get_name() == "Windows" and DisplayServer.get_name() != "headless"
+
+
+# While a World comes down its own step costs as much as the picture. Done one after the
+# other they miss the frame; side by side they mostly make it, and a pilot gives up at
+# most one drawn frame of answer for it. Everywhere else a pilot keeps the direct path.
+func _falls_beside_the_picture() -> bool:
+	return not collapse.is_empty() and OS.get_name() == "Windows" and DisplayServer.get_name() != "headless"
 
 
 func has_provisional_step() -> bool:
@@ -464,11 +471,22 @@ func physics_tick() -> void:
 			_opportunities = 0
 		# Over budget, a scene with nobody to control slows down rather than skip:
 		# every turn it takes is drawn.
-		if _opportunities >= (turns_a_frame if _nobody_drives() and uses_worker() else 2):
+		if _opportunities >= _turns_admitted():
 			throttled_callbacks += 1
 			return
 		_opportunities += 1
 	_run_turn(single)
+
+
+# With somebody at the controls two turns may share a frame, to keep the clock. When a World
+# is coming down that only makes it worse: turns that cost this much would halve the frames
+# and win no time. Then every turn is drawn, and the World runs a little slow instead.
+const DEAR_TURN := 7.0 # Milliseconds.
+var _turn_cost := 0.0
+
+func _turns_admitted() -> int:
+	if _nobody_drives() and uses_worker(): return turns_a_frame
+	return 1 if not collapse.is_empty() and _turn_cost > DEAR_TURN else 2
 
 
 func _run_turn(single: bool) -> void:
@@ -504,6 +522,7 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 	if _closing or not is_inside_tree(): return
 	last_interval = interval
 	last_interval["public_turn_usec"] = Time.get_ticks_usec()-started
+	_turn_cost = lerpf(_turn_cost,float(last_interval.public_turn_usec)/1000.0,0.1)
 	if not last_interval.get("accepted",false):
 		if last_interval.get("deferred",false): return
 		_hold("Mechanical interval held: " + str(last_interval.get("reason","unavailable")))

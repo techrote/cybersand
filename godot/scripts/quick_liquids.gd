@@ -10,6 +10,7 @@ const LIQUIDS := [[8,4,2,4],[12,5,6,16],[16,5,6,12],[24,5,6,16],[32,4,3,3],[33,6
 const WATER := 3
 ## Waves live on at full height for this long after a body last moved through them, then
 ## die down. Undamped, a stirred tray slops about for minutes and is solved all that time.
+## Only for scenes that level their Water: boats ground and refloat by the waves as they were.
 const SETTLES_AFTER := 180
 
 
@@ -21,4 +22,4 @@ static func apply(world: Object, on: bool, level_water: bool = false) -> void:
 		world.set_swift_fall(row[0],row[1] if on else 0,row[2] if on else 0)
 		world.set_head_flow(row[0],row[3] if on else 0)
 	world.set_head_flow(WATER,16 if on and level_water else 0)
-	if world.has_method(&"set_wave_settling"): world.set_wave_settling(SETTLES_AFTER if on else 0)
+	if world.has_method(&"set_wave_settling"): world.set_wave_settling(SETTLES_AFTER if on and level_water else 0)

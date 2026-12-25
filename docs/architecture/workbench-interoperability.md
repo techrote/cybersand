@@ -450,6 +450,9 @@ turns, manual Rapier steps and completed draws separately.
 
 ### Dedicated Structures worker
 
+The collapse settings (Breakable worlds, Collapse Theatre) use this path on Windows without a flag.
+Everywhere else it stays opt-in:
+
 The Windows Workbench experiment `--structures-async` adds one dedicated
 thread per eligible mixed Structures World. Launch 01e for Lockflight with
 six native pool workers plus this thread. Compare 01d using the same Godot

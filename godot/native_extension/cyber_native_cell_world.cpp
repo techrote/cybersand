@@ -916,6 +916,7 @@ Dictionary CyberNativeCellWorld::object_shard_attach_impl(Rect2i bounds,
         cybersand::object_shard::Config config;
         config.scenario = 0; // Do not create or paint a competing Lab World.
         config.drawing_stands=drawing_stands_;
+        config.every_solid=drawing_stands_; // Breakable. Structures alone keeps to what older maps were drawn for.
         config.world_bounds = {bounds.position.x, bounds.position.y,
             static_cast<std::uint16_t>(bounds.size.x),
             static_cast<std::uint16_t>(bounds.size.y)};

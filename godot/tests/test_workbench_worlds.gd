@@ -50,6 +50,13 @@ func awake_in(id: String) -> bool:
 	if not await until(func() -> bool: return ui.breakable.awake,id+" can break / "+str(ui.message)): return false
 	ctl = host.workbench_mechanics
 	check(ctl.collapse == ctl.COLLAPSE,id+" runs on the shared collapse settings")
+	# Whoever flies through it sees every turn, and the World steps beside the picture.
+	check(ctl.uses_worker() == (OS.get_name() == "Windows" and DisplayServer.get_name() != "headless"),id+" steps beside the picture")
+	var cost: float = ctl._turn_cost
+	ctl._turn_cost = ctl.DEAR_TURN+1.0; var dear: int = ctl._turns_admitted()
+	ctl._turn_cost = 0.0; var cheap: int = ctl._turns_admitted()
+	ctl._turn_cost = cost
+	check(dear == 1 and cheap == (1 if ctl._nobody_drives() and ctl.uses_worker() else 2),"a dear turn has a frame to itself / %d %d" % [dear,cheap])
 	if host.paused: ui.toggle_pause()
 	return true
 

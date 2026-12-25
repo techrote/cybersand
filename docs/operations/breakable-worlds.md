@@ -24,6 +24,10 @@ on between maps until it is switched off; switching off puts the map back as dra
 It runs on the Collapse Theatre's own settings (`COLLAPSE` in
 `workbench_mechanical_controller.gd`). There is one set, shared by both.
 
+Here everything hard can come loose. **Structures** without Breakable keeps to the older, shorter
+list (wood, brick, concrete, granite, steel, tiles, glass), and everything else holds like
+ground. Earlier maps and jobs hang their loads from such materials.
+
 ## Which worlds were made for it?
 
 In the map list, best with Lighting on. `--map=ID` opens one at the start. You fly a small
@@ -105,23 +109,27 @@ Gaps in the material set are collected in `tools/worlds/MATERIAL-WISHLIST.md`.
 
 ## How fast is it?
 
-On the development PC (Vulkan, Lighting on, 1600 × 900, whole map in view), 25 December 2026,
-a local library built from this source. A frame is 16.7 ms at 60 a second. The cut takes legs,
-ropes or a floor; the numbers are for the six seconds after it.
+On the development PC (Vulkan, Lighting on, 1600 × 900, someone at the lander's controls),
+25 December 2026, a local library built from this source. A frame is 16.7 ms at 60 a second.
+The cut takes legs, ropes or a floor; the numbers are for the six seconds after it, in four parts.
 
-| World | Standing | Falling, average | Longest frame |
+| World | Average frame, best to worst part | Longest frame | World speed in the slowest part |
 | --- | --- | --- | --- |
-| Smart-Material Lab | 16.5 ms | 16 ms | 41 ms |
-| Chemical Works | 16.4 ms | 16 to 17 ms | 78 ms |
-| Arsenal | 16.5 ms | 16 to 22 ms | 108 ms |
-| The Last City 1 | 16.5 ms | 16 to 18 ms | 45 ms |
-| Greenhouse | 16.8 ms | 18 to 28 ms | 95 ms |
-| Freight Terminal | 16.5 ms | 18 to 28 ms | 93 ms |
-| The Last City 3 | 16.5 ms | 18 to 33 ms | 98 ms |
-| Hydrofarm | 16.6 ms | 27 to 37 ms | 99 ms |
-| The Last City 5 | 18 to 19 ms | 25 to 59 ms | 204 to 240 ms |
+| Smart-Material Lab | 16.5 to 16.7 ms | 43 ms | 97% |
+| Chemical Works | 17 to 19 ms | 70 ms | 67% |
+| Hydrofarm | 17 to 20 ms | 83 ms | 45% |
+| The Last City 1 | 16.6 to 21 ms | 49 ms | 75% |
+| Greenhouse | 16.6 to 22 ms | 102 ms | 52% |
+| Arsenal | 16.6 to 23 ms | 107 ms | 67% |
+| The Last City 3 | 20 to 27 ms | 98 ms | 43% |
+| Freight Terminal | 23 to 29 ms | 86 ms | 55% |
+| The Last City 5 | 25 to 28 ms | 203 ms | 28% |
 
-The first of the two averages is where a fall ends, the second its worst second and a half.
+When a turn of the World costs more than a frame has, the fall runs in slow motion rather
+than the picture stuttering: every turn is drawn, and none is skipped. The World's step runs
+beside the drawing, so the controls may answer a frame later while something is falling. On
+Linux, and in ordinary Structures, a pilot keeps the direct path.
+
 The longest frame is the moment large pieces are born: each one rebuilds the ground it leaves,
 so at most two a turn are, and a cut lets go over a few frames.
 
@@ -132,8 +140,8 @@ the largest city the ground shapes behind its largest pieces.
 
 - The numbered routes in the six worlds are placeholders. On foot they are blocked: posts
   and legs reach the ground. The owner sets the routes by hand later.
-- The Hydrofarm, the busiest seconds of the Greenhouse and the Freight Terminal, and the
-  larger stress levels do not hold 60 frames a second.
+- Only the Smart-Material Lab holds 60 frames a second throughout. The other worlds drop below
+  it while they fall, the Freight Terminal and the larger stress levels most, and run slower.
 - A save holds the authored start, not a collapse half way.
 - Ropes are thin steel: they hang and break, they do not swing.
 - Living trees do not topple as pieces.

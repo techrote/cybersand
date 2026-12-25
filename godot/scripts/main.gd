@@ -9255,8 +9255,9 @@ func finish_texture_upload(world_revision: int, start_usec: int) -> void:
 	# Wideworld has a real crew but no maritime scene descriptor. Retaining
 	# full byte arrays here would force another world-sized copy on mutation.
 	# The exact two CPU images remain available for every contact test.
-	# None of this depends on which publisher owns the GPU pair.
+	# A World that is coming down is as pressed for time as one the blit publisher serves.
 	var large_crew := next_shape.x * next_shape.y >= 1048576 \
+		and (_material_blit_publisher != null or workbench_mechanical_active()) \
 		and shared_workbench != null and shared_workbench.has_method("pilot_id") and not _legacy_render_cadence()
 	var compare_full_contents := not (_flight_pacing or maritime_owner or large_crew) or paused or shared_workbench == null \
 		or (physical_actor_session == null and not large_crew) or next_shape.x * next_shape.y <= PRESENTATION_FRAME_SCAN_BUDGET

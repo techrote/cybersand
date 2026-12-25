@@ -415,5 +415,16 @@ private:
 [[nodiscard]] constexpr bool structural_material_supported(Material material) noexcept {
     return material_mechanical::structural_supported(material);
 }
+// What broke loose before everything hard could. Maps drawn until then count on the rest standing still.
+[[nodiscard]] constexpr bool drawn_loose(Material m) noexcept {
+    switch (m) {
+    case Material::Wood: case Material::CharredTimber: case Material::Wall: case Material::RedBrick:
+    case Material::Concrete: case Material::GraniteBlock: case Material::IndustrialBrick:
+    case Material::ReinforcedConcrete: case Material::SteelPlate: case Material::PaintedSteel:
+    case Material::CorrugatedSteel: case Material::SteelGrating: case Material::CeramicTile:
+    case Material::ChemicalGlass: case Material::DarkGlass: return true;
+    default: return false;
+    }
+}
 
 } // namespace cybersand::object_shard

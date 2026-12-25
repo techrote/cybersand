@@ -31,6 +31,9 @@ inline constexpr std::uint32_t kUsualPieceArea = 16'384;
 struct Config {
     // What is drawn stands, even what nothing holds, until something beside it goes away.
     bool drawing_stands{};
+    // Whether everything hard may come loose, or only what could before that rule. Maps and
+    // jobs made earlier hang their loads from materials that then never moved.
+    bool every_solid{true};
     Bounds world_bounds{0, 0, 192, 128};
     Limits limits{};
     std::uint32_t scenario{1}; // 0 empty; 1 ordinary; 2 burning; 3 exchange; 4 three

@@ -67,12 +67,14 @@ public:
                 (static_cast<std::uint32_t>(max_y) - min_y + 3U);
         }
     };
-    ComponentDiscovery(Bounds bounds, Limits limits, bool rooted_architecture = false)
-        : bounds_(bounds), limits_(limits), rooted_architecture_(rooted_architecture), labels_(bounds.area(), kNone),
+    ComponentDiscovery(Bounds bounds, Limits limits, bool rooted_architecture = false, bool every_solid = true)
+        : bounds_(bounds), limits_(limits), rooted_architecture_(rooted_architecture), every_solid_(every_solid), labels_(bounds.area(), kNone),
           generations_(bounds.area()), queued_(bounds.area()), queue_(bounds.area()),
           candidates_(bounds.area()), laid_(bounds.area()), lowest_(bounds.height, kNone) {
         frontier_.reserve(bounds.area()); roots_.reserve(bounds.area());
     }
+    // Whether cells of this material hold together as one part.
+    [[nodiscard]] bool coheres(Material value) const noexcept { return cohesive(value); }
     void reset() noexcept {
         std::fill(labels_.begin(), labels_.end(), kNone);
         std::fill(generations_.begin(), generations_.end(), 0);
@@ -318,7 +320,7 @@ public:
 private:
     static constexpr std::uint8_t kLaid = 1, kDisturbed = 2;
     [[nodiscard]] bool cohesive(Material value) const noexcept {
-        return rooted_architecture_ ? structural_material_supported(value) :
+        return rooted_architecture_ ? (every_solid_ ? structural_material_supported(value) : drawn_loose(value)) :
             value == Material::Wood || value == Material::RedBrick;
     }
     void count_in(Candidate& candidate, std::uint32_t at) const noexcept {
@@ -508,6 +510,7 @@ private:
     Bounds bounds_;
     Limits limits_;
     bool rooted_architecture_{};
+    const bool every_solid_;
     std::vector<std::uint32_t> labels_, generations_;
     std::vector<std::uint8_t> queued_;
     std::vector<std::uint32_t> queue_, frontier_, roots_;
