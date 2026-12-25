@@ -230,6 +230,11 @@ public:
     [[nodiscard]] Payload payload(std::size_t index) const noexcept;
     [[nodiscard]] Role role(std::size_t index) const noexcept;
     [[nodiscard]] const CellSchedule& schedule(std::size_t index) const noexcept;
+    // No occupied cell is due before this tick, so most pieces need no visit at all.
+    // A pass over the cells starts again from never and notes each one it leaves.
+    [[nodiscard]] std::uint64_t quiet_until() const noexcept { return quiet_until_; }
+    void begin_due_pass() noexcept { quiet_until_ = UINT64_MAX; }
+    void note_due(std::uint64_t tick) noexcept { if (tick < quiet_until_) quiet_until_ = tick; }
     [[nodiscard]] bool occupied(std::size_t index) const noexcept;
     [[nodiscard]] bool structural(std::size_t index) const noexcept;
     [[nodiscard]] bool surface(std::size_t index) const noexcept;
@@ -267,6 +272,7 @@ private:
     std::uint64_t world_incarnation_{}, captured_tick_{};
     std::uint64_t material_revision_{}, topology_revision_{}, applied_physics_revision_{};
     std::uint64_t geometry_dirty_tick_{};
+    std::uint64_t quiet_until_{};
     // Exact derived readback, owned by the same exclusive Registry owner.
     // Scheduling participates in the digest but not material_revision_, so
     // every payload/clock writer invalidates explicitly (including set_due).

@@ -555,7 +555,7 @@ public:
     // First x in [x,last] of row y holding `material`; last+1 when there is none.
     [[nodiscard]] std::int64_t next_in_row(std::int64_t x,std::int64_t last,std::int64_t y,Material material) const;
     // Materials of ascending row-major cells of `region`.
-    void read_materials(std::span<const std::uint32_t> indices,RectI64 region,std::vector<std::uint8_t>& out) const;
+    void read_materials(std::span<const std::uint32_t> indices,RectI64 region,std::uint8_t* out) const noexcept;
     [[nodiscard]] TransientCompositionReceipt compose_transient_obstacles(
         std::span<const TransientCompositionCell> immutable_gcr,
         std::span<const TransientCompositionCell> mutable_shards,
@@ -1152,7 +1152,10 @@ private:
     void scan_head_runs(HeadScan& scan) const;
     std::uint32_t growth_pace_ = 0;
     RectI64 growth_anchor_region_{};
-    std::vector<std::uint8_t> growth_anchor_, growth_cells_, growth_seen_;
+    std::vector<std::uint8_t> growth_anchor_, growth_seen_;
+    std::vector<std::uint32_t> growth_marked_; // Every cell whose growth_seen_ may not be zero.
+    [[nodiscard]] static const std::array<std::uint8_t, 256>& soft_growth() noexcept;
+    [[nodiscard]] bool holds_growth(const Chunk& chunk, std::int32_t y, std::int32_t first_x, std::int32_t last_x) const noexcept;
     std::vector<std::uint32_t> falling_growth_;
     void drop_growth();
     void schedule_interaction_wake(std::int64_t x, std::int64_t y, std::uint64_t due,

@@ -2659,20 +2659,27 @@ void World::advance_wave_flow(TickStats& stats) {
         auto& wave_column_first_row = transient_obstacles_->wave_column_first_row;
         auto& wave_column_last_row = transient_obstacles_->wave_column_last_row;
         const bool columns = wave_column_first_row.size() == mask_width && wave_column_last_row.size() == mask_width;
-        if (columns) {
-            for (const auto index : transient_obstacles_->occupied_indices) {
-                wave_column_first_row[index % mask_width] = std::numeric_limits<std::uint64_t>::max();
-                wave_column_last_row[index % mask_width] = 0U;
-            }
+        const auto& occupied = transient_obstacles_->occupied_indices;
+        if (columns && occupied.size() > mask_width) {
+            std::fill(wave_column_first_row.begin(), wave_column_first_row.end(), std::numeric_limits<std::uint64_t>::max());
+            std::fill(wave_column_last_row.begin(), wave_column_last_row.end(), 0U);
+        } else if (columns) for (const auto index : occupied) {
+            wave_column_first_row[index % mask_width] = std::numeric_limits<std::uint64_t>::max();
+            wave_column_last_row[index % mask_width] = 0U;
         }
-        for (const auto index : transient_obstacles_->occupied_indices) {
-            const auto x = index % mask_width, y = index / mask_width;
-            min_x = std::min(min_x, x); max_x = std::max(max_x, x);
+        // Bodies come as rows of neighbouring cells, so one division serves a whole run.
+        for (std::size_t i = 0; i < occupied.size();) {
+            const auto x = occupied[i] % mask_width, y = occupied[i] / mask_width;
+            std::size_t count = 1;
+            while (i + count < occupied.size() && x + count < mask_width && occupied[i + count] == occupied[i] + count) ++count;
+            i += count;
+            min_x = std::min(min_x, x); max_x = std::max(max_x, x + count - 1U);
             min_y = std::min(min_y, y); max_y = std::max(max_y, y);
-            if (columns) {
-                wave_column_first_row[x] = std::min<std::uint64_t>(wave_column_first_row[x], y);
-                wave_column_last_row[x] = std::max<std::uint64_t>(wave_column_last_row[x], static_cast<std::uint64_t>(y) + 1U);
-            }
+            if (!columns) continue;
+            auto* const first = wave_column_first_row.data() + x;
+            auto* const last = wave_column_last_row.data() + x;
+            for (std::size_t k = 0; k < count; ++k) first[k] = std::min<std::uint64_t>(first[k], y);
+            for (std::size_t k = 0; k < count; ++k) last[k] = std::max<std::uint64_t>(last[k], static_cast<std::uint64_t>(y) + 1U);
         }
         // Entries were admitted by set_transient_obstacle from representable
         // global coordinates, even if the allocated region extends beyond an

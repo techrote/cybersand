@@ -1,5 +1,6 @@
 #pragma once
 
+#include "cybersand/beside.hpp"
 #include "cybersand/object_shard.hpp"
 #include "cybersand/object_shard_strain.hpp"
 #include "cybersand/object_shard_contact.hpp"
@@ -727,8 +728,11 @@ public:
     static constexpr std::uint32_t kStrainSettles = 8; // Answers a new World has to come to rest in.
     void set_strength(bool on);
     void strain_tick() {if (strength_ && !quarantined_) answer_strain();}
+    // What is published: safe to read while the next answer is being worked out.
     [[nodiscard]] const StrainField& strain() const noexcept {return strain_;}
-    void strain_strike(std::int64_t x,std::int64_t y,float weight) {strain_.settled();if (strength_) strain_.strike(x,y,weight);}
+    [[nodiscard]] float strain_at(std::int64_t x,std::int64_t y) const {beside_.wait();return strain_.at(x,y);}
+    void strain_strike(std::int64_t x,std::int64_t y,float weight) {strain_stands();if (strength_) strain_.strike(x,y,weight);}
+    void strain_stands() {beside_.wait();strain_.settled();} // An edit or a blow ends the settling.
     void strain_taken() noexcept {strain_.taken();}
     // Cells to break so that loose parts too large for one piece come down in several.
     [[nodiscard]] std::vector<std::pair<std::int64_t,std::int64_t>> oversize_seams() const;
@@ -1086,6 +1090,10 @@ private:
     [[nodiscard]] Result apply_geometry_ack(const Acknowledgement& receipt);
     void answer_strain();
     StrainField strain_;
+    // One helper for work that reads and writes only its own values, done beside the owner's
+    // next steps. It touches no World, no Godot API and no other member. Declared after what
+    // it works on, so it is joined first.
+    mutable Beside beside_;
     std::vector<std::array<std::uint64_t,64>> strain_rows_;
     std::vector<std::uint32_t> strain_bodies_;
     bool strength_{};
@@ -1128,9 +1136,40 @@ private:
         double x{},y{},rotation{};
         std::uint64_t serial{}; // Unique to one rasterisation, never reused.
         bool valid{};
-        std::vector<std::uint32_t> cells;
+        struct Run {std::uint32_t at{},count{};}; // Neighbouring carriers of one row.
+        std::vector<Run> runs;
+        std::size_t cells{};
+        [[nodiscard]] bool cover(std::uint32_t at,std::uint32_t count,std::uint32_t width) noexcept {
+            cells+=count;
+            if (!runs.empty() && runs.back().at+runs.back().count==at && at%width!=0) {runs.back().count+=count;return true;}
+            if (runs.size()==runs.capacity()) return false;
+            runs.push_back({at,count});return true;
+        }
     };
     std::vector<BodyRaster> body_rasters_;
+    // The painted list cut into row bands of like size, for the idle World's workers.
+    struct Band {std::uint32_t low{},high{};std::size_t first{},count{},loose{},hard{},overlaps{},out{};};
+    static constexpr std::size_t kBands=24,kWorthBands=16384;
+    std::array<Band,kBands> bands_{};
+    std::size_t band_count_{};
+    std::uint32_t mask_low_{UINT32_MAX},mask_high_{};
+    template <typename Work> void share(std::size_t jobs,Work& work) const {
+        const auto run=[](void* self,std::size_t job) noexcept {(*static_cast<Work*>(self))(job);};
+        if (jobs>1 && world_->run_owner_tasks(jobs,&work,run)) return;
+        for (std::size_t job=0;job<jobs;++job) work(job);
+    }
+    void paint_run(std::uint32_t at,std::uint32_t count,std::uint16_t id) noexcept;
+    void clear_painted() noexcept;
+    // The accepted list as bits, so what a motion vacates is old and not new, by the word.
+    std::vector<std::uint64_t> accepted_words_;
+    std::uint32_t accepted_low_{UINT32_MAX},accepted_high_{};
+    // Whether a square of 16 cells had any cell free to take, read once a plan. Plans only
+    // use room up, so a square without any never needs a second look.
+    struct Room {std::uint64_t plan{};bool any{};};
+    std::vector<Room> room_;
+    std::uint64_t room_plan_{};
+    [[nodiscard]] bool room_near(std::int64_t x,std::int64_t y,int radius);
+    [[nodiscard]] bool list_painted();
     std::vector<Outcome> raster_verdicts_; // One a slot, from the last draw_rasters.
     std::vector<std::uint32_t> raster_jobs_;
     std::uint64_t raster_serial_{};

@@ -1635,7 +1635,7 @@ Dictionary CyberNativeCellWorld::object_shard_strain() const {
     return out;
 }
 double CyberNativeCellWorld::object_shard_strain_at(Vector2i at) const {
-    return shard_owner() && shard_lab_->coordinator_ ? static_cast<double>(shard_lab_->coordinator_->strain().at(at.x,at.y)) : 0.0;
+    return shard_owner() && shard_lab_->coordinator_ ? static_cast<double>(shard_lab_->coordinator_->strain_at(at.x,at.y)) : 0.0;
 }
 
 bool CyberNativeCellWorld::object_shard_set_speck_pace(int ticks) {

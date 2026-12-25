@@ -140,6 +140,7 @@ Outcome Shard::prepare(Handle handle, std::uint64_t world, Bounds bounds,
     authoritative_ = false;
     geometry_dirty_ = true;
     geometry_dirty_tick_ = tick;
+    quiet_until_ = kNever;
     material_revision_ = topology_revision_ = 1;
     applied_physics_revision_ = 0;
     ambient_temperature_ = limits.ambient_temperature;
@@ -221,6 +222,7 @@ Outcome Shard::set_cell(std::size_t index, Payload value, Role role_value,
         scheduling.birth_tick = tick;
     }
     scheduling.next_due_tick = role_value == Role::Empty ? kNever : tick + 1;
+    note_due(scheduling.next_due_tick);
     ++material_revision_;
     if (topology_changed) {
         ++topology_revision_;
@@ -243,6 +245,7 @@ Outcome Shard::set_due(std::size_t index, std::uint64_t next_tick) noexcept {
     if (next_tick <= schedule_[index].birth_tick) return Outcome::Stale;
     if (schedule_[index].next_due_tick != next_tick) payload_digest_dirty_ = true;
     schedule_[index].next_due_tick = next_tick;
+    note_due(next_tick);
     return Outcome::Accepted;
 }
 
@@ -741,7 +744,7 @@ Outcome Registry::stage_fragment(const FragmentCapture& capture, std::uint64_t t
     for (const auto& atom:capture.atoms) {
         const auto copied=child->set_cell(atom.local_index,atom.payload,atom.role,tick);
         if (copied!=Outcome::Accepted) {(void)cancel_precommit(child_handle);return copied;}
-        child->schedule_[atom.local_index]=atom.schedule;
+        child->schedule_[atom.local_index]=atom.schedule;child->note_due(atom.schedule.next_due_tick);
         child->payload_digest_dirty_=true;
     }
     const auto ready=child->rebuild_geometry(scratch_,tick);

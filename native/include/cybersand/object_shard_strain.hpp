@@ -24,7 +24,8 @@
 // material bears. So any map stands as drawn, and anything in it can be brought down.
 //
 // This is a game's idea of statics, not an elastic solver: it has no stiffness and no
-// tension of its own. Values only: it reads cells, moves nothing and starts no thread.
+// tension of its own. Values only: it reads cells, moves nothing and starts no thread. An
+// owner may lend it one for work(), and must join that before it touches the field again.
 namespace cybersand::object_shard {
 
 [[nodiscard]] constexpr float strain_strength(Material m) noexcept {
@@ -70,6 +71,8 @@ public:
     // Fills 64 materials of the block whose corner is (x, y), row by row, and gives the
     // weight of what is loose in it: matter that flows, and pieces that have come to lie there.
     using Reader = std::function<float(std::int64_t, std::int64_t, std::array<Material, 64>&)>;
+    // Runs a number of independent jobs, side by side where the owner can.
+    using Share = std::function<void(std::size_t, const std::function<void(std::size_t)>&)>;
 
     void configure(std::int64_t x, std::int64_t y, std::int32_t width, std::int32_t height) {
         x_ = x; y_ = y; wide_ = width / kBlock; high_ = height / kBlock;
@@ -118,11 +121,21 @@ public:
     // The same answer in four parts of like cost, for an owner that would rather spend a
     // little every turn. Only the first part looks at the World; what changes after it is
     // for the next answer.
-    void begin(const Reader& read) { if (!ready() || stage_ != 0U) return; read_blocks(read); number_nodes(); stage_ = 1U; }
+    void begin(const Reader& read, const Share& share = {}) { if (!ready() || stage_ != 0U) return; read_blocks(read, share); number_nodes(); stage_ = 1U; }
     void go_on() {
         if (stage_ == 1U) { join(); measure_depth(); stage_ = 2U; }
         else if (stage_ == 2U) { find_way(); stage_ = 3U; }
-        else if (stage_ == 3U) { carry(); judge(); ++answers_; stage_ = 0U; }
+        else if (stage_ == 3U) { carry(); judge(); stage_ = 4U; publish(); }
+    }
+    // The same parts for an owner with a thread to spare: work() touches nothing an owner
+    // reads or marks in the meantime, and what it finds is seen only once published.
+    void work() { if (stage_ == 3U) { carry(); judge(); stage_ = 4U; } else go_on(); }
+    [[nodiscard]] bool judged() const noexcept { return stage_ == 4U; }
+    void publish() {
+        if (stage_ != 4U) return;
+        fractures_.insert(fractures_.end(), found_.begin(), found_.end()); found_.clear();
+        std::sort(fractures_.begin(), fractures_.end(), [](const Fracture& p, const Fracture& q) { return p.stress != q.stress ? p.stress > q.stress : p.y != q.y ? p.y < q.y : p.x < q.x; });
+        worst_ = found_worst_; ++answers_; stage_ = 0U;
     }
     [[nodiscard]] bool busy() const noexcept { return stage_ != 0U; }
 
@@ -141,10 +154,19 @@ private:
     struct Section { float depth{}, load{}, lever{}; };
     static constexpr std::uint32_t kFar = UINT32_MAX;
 
-    void read_blocks(const Reader& read) {
+    void read_blocks(const Reader& read, const Share& share) {
+        for (const auto i : queue_) dirty_[i] = 0U;
+        const auto jobs = share && queue_.size() >= 256U ? std::size_t{24} : std::size_t{1};
+        const std::function<void(std::size_t)> some = [&](std::size_t job) {
+            read_some(read, std::span<const std::uint32_t>(queue_).subspan(queue_.size() * job / jobs, queue_.size() * (job + 1U) / jobs - queue_.size() * job / jobs));
+        };
+        if (jobs > 1U) share(jobs, some); else some(0U);
+        queue_.clear();
+    }
+    void read_some(const Reader& read, std::span<const std::uint32_t> some) {
         std::array<Material, 64> cells{};
-        for (const auto i : queue_) {
-            auto& b = blocks_[i]; dirty_[i] = 0U;
+        for (const auto i : some) {
+            auto& b = blocks_[i];
             const auto bx = static_cast<std::int64_t>(i % static_cast<std::uint32_t>(wide_)), by = static_cast<std::int64_t>(i / static_cast<std::uint32_t>(wide_));
             b.loose = read(x_ + bx * kBlock, y_ + by * kBlock, cells);
             // Most of what is awake only moved something loose: the parts of the block are as they were.
@@ -172,7 +194,6 @@ private:
                 b.strength[part - 1U] = strength;
             }
         }
-        queue_.clear();
     }
     void number_nodes() {
         std::uint32_t n = 0;
@@ -299,7 +320,7 @@ private:
         }
     }
     void judge() {
-        worst_ = 0.F; yielding_ = false;
+        found_worst_ = 0.F; yielding_ = false;
         for (auto& side : sides_) for (auto& s : side) s.feels = 0.F;
         for (const auto& e : edges_) { auto& t = sections_[section_of_[static_cast<std::size_t>(e.block) * 2U + e.below]]; t.load += e.load; t.lever += e.lever; }
         for (const auto& e : edges_) {
@@ -312,24 +333,23 @@ private:
             auto& s = sides_[below][i];
             if (!drawn_ || settling_ != 0U) { s.drawn = std::max(drawn_ ? s.drawn : 0.F, s.feels * kDrawnMargin); s.spent = 0.F; }
             const auto bears = std::max(1.F, s.drawn); const auto over = s.feels / bears;
-            s.feels = over; worst_ = std::max(worst_, over);
+            s.feels = over; found_worst_ = std::max(found_worst_, over);
             if (over <= 1.F) { s.spent = std::max(0.F, s.spent - kYield * 0.5F); continue; }
             s.spent += kYield * std::min(over, 6.F); yielding_ = true;
             if (s.spent < 1.F) continue;
             s.spent = 0.F;
             const auto bx = static_cast<std::int64_t>(i % static_cast<std::size_t>(wide_)), by = static_cast<std::int64_t>(i / static_cast<std::size_t>(wide_));
-            fractures_.push_back({x_ + bx * kBlock + (below ? 0 : kBlock - 1), y_ + by * kBlock + (below ? kBlock - 1 : 0), kBlock, below == 0U, over});
+            found_.push_back({x_ + bx * kBlock + (below ? 0 : kBlock - 1), y_ + by * kBlock + (below ? kBlock - 1 : 0), kBlock, below == 0U, over});
         }
         drawn_ = true; if (settling_ != 0U) { --settling_; yielding_ = true; } // Come back for the next one.
-        std::sort(fractures_.begin(), fractures_.end(), [](const Fracture& p, const Fracture& q) { return p.stress != q.stress ? p.stress > q.stress : p.y != q.y ? p.y < q.y : p.x < q.x; });
     }
 
     std::int64_t x_{}, y_{}; std::int32_t wide_{}, high_{};
     std::vector<Block> blocks_; std::vector<std::uint8_t> dirty_; std::vector<std::uint32_t> queue_, order_;
     std::array<std::vector<Side>, 2> sides_; std::vector<Node> nodes_; std::vector<Edge> edges_;
     std::vector<float> above_, run_; std::vector<std::uint32_t> section_of_; std::vector<Section> sections_; std::array<std::vector<std::uint32_t>, 6> rings_;
-    std::vector<Fracture> fractures_;
-    std::uint64_t answers_{}; float worst_{}; bool drawn_{}, yielding_{}; std::uint8_t stage_{}; std::uint32_t settling_{};
+    std::vector<Fracture> fractures_, found_;
+    std::uint64_t answers_{}; float worst_{}, found_worst_{}; bool drawn_{}, yielding_{}; std::uint8_t stage_{}; std::uint32_t settling_{};
 };
 
 } // namespace cybersand::object_shard
