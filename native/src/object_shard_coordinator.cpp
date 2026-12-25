@@ -5547,6 +5547,9 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
         // temperature only for an actual movable native carrier.
         const auto material=world_->stored_material(x,y);
         if (material==Material::Empty || MaterialRules::is_hard_surface(material)) continue;
+        // A search that has cost all it may ends there. Where cells may be lost for want of
+        // room, the rest are; anywhere else the whole motion is refused.
+        const bool may_lose=vent_ && attached_ && vented_.size()<vented_.capacity();
         const auto payload=inspect_world(x,y);
         if (relocations_.size()==relocations_.capacity())
             return reject(Outcome::Capacity,"displacement_plan","relocation_inventory_capacity",at,true);
@@ -5629,6 +5632,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
             const bool affordable=!whole || shard_occupancy_.size()<config_.relocation_probe_budget;
             if (affordable && accepted_low_<=accepted_high_) for (auto word=accepted_low_;word<=accepted_high_;++word)
                 for (auto bits=whole ? accepted_words_[word] : accepted_words_[word]&~mask_words_[word];bits;bits&=bits-1) {
+                    if (probes==config_.relocation_probe_budget && may_lose) break;
                     if (probes==config_.relocation_probe_budget) {
                         ++metrics_.relocation_probe_limit_hits;
                         return reject(Outcome::Capacity,"displacement_plan","relocation_probe_budget",at,true);
@@ -5645,6 +5649,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
         }
         const auto vacancy_attempts=std::min<std::size_t>(64,vacated_destinations_.size());
         for (std::size_t candidate=0;candidate<vacancy_attempts && !found;++candidate) {
+            if (probes==config_.relocation_probe_budget && may_lose) break;
             if (probes==config_.relocation_probe_budget) {
                 ++metrics_.relocation_probe_limit_hits;
                 return reject(Outcome::Capacity,"displacement_plan","relocation_probe_budget",at,true);
@@ -5668,6 +5673,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
                 // Same row-major ring order as the original solver, without
                 // revisiting the interior square at every larger radius.
                 for (int dx=-radius;dx<=radius && !found;dx+=(std::abs(dy)==radius ? 1 : 2*radius)) {
+                    if (attached_ && probes==config_.relocation_probe_budget && may_lose) continue;
                     if (attached_ && probes==config_.relocation_probe_budget) {
                         ++metrics_.relocation_probe_limit_hits;
                         return reject(Outcome::Capacity,"displacement_plan","relocation_probe_budget",at,true);
@@ -5684,6 +5690,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
                     relocations_.push_back({x,y,x+dx,y+dy,payload});found=true;
                 }
         if (found) continue;
+        if (may_lose && probes==config_.relocation_probe_budget) {vented_.push_back(static_cast<std::uint32_t>(at));continue;}
         if (!attached_) return reject(Outcome::DestinationUnavailable,"displacement_plan","no_destination_within_radius",at,true);
         if (relief_sources_.size()==relief_sources_.capacity())
             return reject(Outcome::Capacity,"displacement_plan","relocation_inventory_capacity",at,true);
@@ -5974,14 +5981,15 @@ Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& r
     // Up, left, right, down. Rising costs nothing, so a column goes straight to
     // its surface before the next column over is tried.
     constexpr std::array<int,4> step_x{0,-1,1,0},step_y{-1,0,0,1};
-    while (deficit && (!relief_level_.empty() || !relief_later_.empty())) {
+    bool spent=false; // Only where cells may be lost: what has been found by then is used, and no more is looked for.
+    while (deficit && !spent && (!relief_level_.empty() || !relief_later_.empty())) {
         if (relief_level_.empty()) {
             relief_level_.swap(relief_later_);std::reverse(relief_level_.begin(),relief_level_.end());
         }
         const auto at=relief_level_.back();relief_level_.pop_back();
         const auto x=cell_x(at),y=cell_y(at);const std::uint32_t root=relief_root_[at];
         if (const auto& group=relief_sources_[relief_group(root)];reach!=0 && group.cells>=static_cast<std::uint64_t>(reach)*(34U+group.waiting)) continue;
-        for (std::uint8_t way=0;way<4 && deficit;++way) {
+        for (std::uint8_t way=0;way<4 && deficit && !spent;++way) {
             const auto nx=x+step_x[way],ny=y+step_y[way];
             if (nx<wb.x || ny<wb.y || nx>=wb.x+width || ny>=wb.y+height) continue;
             const auto next=static_cast<std::uint32_t>((ny-wb.y)*width+nx-wb.x);
@@ -5989,7 +5997,10 @@ Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& r
                 if (relief_root_[next]!=root) join(root,relief_root_[next]);
                 continue;
             }
-            if (probes==config_.relocation_probe_budget || relief_seen_.size()==relief_seen_.capacity()) return exhausted(at);
+            if (probes==config_.relocation_probe_budget || relief_seen_.size()==relief_seen_.capacity()) {
+                if (!vent_) return exhausted(at);
+                spent=true;break;
+            }
             ++probes;++metrics_.relocation_probes;
             if (reserved_destinations_[next]) {
                 // Already promised to this plan, so it is surface but not room.
@@ -6014,7 +6025,7 @@ Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& r
     metrics_.relief_cells+=relief_seen_.size();
     // A narrow neck has fewer surface cells than it needs: let that surface
     // rise and spread into the empty space next to it.
-    for (std::size_t i=0;i<relief_exits_.size() && deficit;++i) {
+    for (std::size_t i=0;i<relief_exits_.size() && deficit && !spent;++i) {
         const auto at=relief_exits_[i];const auto x=cell_x(at),y=cell_y(at);const std::uint32_t root=relief_root_[at];
         if (!shortage(relief_sources_[relief_group(root)])) continue;
         for (const std::uint8_t way:{std::uint8_t{1},std::uint8_t{2},std::uint8_t{0},std::uint8_t{3}}) {
@@ -6022,7 +6033,10 @@ Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& r
             if (nx<wb.x || ny<wb.y || nx>=wb.x+width || ny>=wb.y+height) continue;
             const auto next=static_cast<std::uint32_t>((ny-wb.y)*width+nx-wb.x);
             if (relief_step_[next]) {if (relief_root_[next]!=root) join(root,relief_root_[next]);continue;}
-            if (probes==config_.relocation_probe_budget || relief_seen_.size()==relief_seen_.capacity()) return exhausted(at);
+            if (probes==config_.relocation_probe_budget || relief_seen_.size()==relief_seen_.capacity()) {
+                if (!vent_) return exhausted(at);
+                spent=true;break;
+            }
             ++probes;++metrics_.relocation_probes;
             if (reserved_destinations_[next] || proposed_mask_[next] || ingress_exclusion_[next] ||
                 world_->stored_material(nx,ny)!=Material::Empty || immutable_occupied(nx,ny)) continue;
@@ -6071,10 +6085,11 @@ Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& r
             const auto at=relief_sources_[group.cursor].at;const auto x=cell_x(at),y=cell_y(at);
             if (one_side) {crowded_.push_back(at);--group.waiting;continue;}
             bool found=false;
-            if (group.cells<=kSeepageCells && (!vent_ || room_near(x,y,kAttachedRelocationRadius))) {
+            if (group.cells<=kSeepageCells && !spent && (!vent_ || room_near(x,y,kAttachedRelocationRadius))) {
                 for (int radius=kNearRelocationRadius+1;radius<=kAttachedRelocationRadius && !found;++radius)
                     for (int dy=-radius;dy<=radius && !found;++dy)
                         for (int dx=-radius;dx<=radius && !found;dx+=(std::abs(dy)==radius ? 1 : 2*radius)) {
+                            if (probes==config_.relocation_probe_budget && vent_) {spent=true;continue;}
                             if (probes==config_.relocation_probe_budget) return exhausted(at);
                             ++probes;++metrics_.relocation_probes;
                             if (!resident(x+dx,y+dy)) {++motion_diagnostic_.destination_outside;continue;}

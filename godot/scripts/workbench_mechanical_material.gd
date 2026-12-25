@@ -700,7 +700,8 @@ func set_speck_pace(ticks: int) -> bool:
 # Cells of rubble left of every hundred that break, by what broke them. The rest
 # is destroyed, and booked as such.
 # How much may come loose in one turn, in cells of bounding box. The rest follows on the next.
-func set_intake(area: int) -> void: _owner.intake_area = area
+func set_intake(area: int, pieces: int = 0) -> void:
+	_owner.intake_area = area; _owner.intake_pieces = pieces
 
 
 # What a moving piece leaves no room for escapes, instead of holding the piece where it is.

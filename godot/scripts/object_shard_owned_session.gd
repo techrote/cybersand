@@ -223,6 +223,13 @@ func _read_material_frame(full_evidence: bool = true, frozen_grid: bool = false)
 # Bounding boxes taken in as pieces in one turn, or 0 for all there is. A cut can free a
 # dozen large parts at once, and taking them all in one frame stops the picture.
 var intake_area: int = 0
+# And how many pieces, small or large: each one born rebuilds the ground around it.
+var intake_pieces: int = 0
+# The turn being counted, and what it has taken so far: a cut and what gives way after it
+# can both ask within one turn.
+var _intake_tick: int = -1
+var _intake_taken: int = 0
+var _intake_born: int = 0
 
 
 func synchronize_population(discover: bool = true, maximum_operations: int = 256) -> Dictionary:
@@ -244,6 +251,10 @@ func _shed(discovery: Dictionary) -> bool:
 	return discovery.get("ok",false) and str(discovery.get("detail","")).begins_with("small ")
 
 
+func _intake_full() -> bool:
+	return (intake_area > 0 and _intake_taken >= intake_area) or (intake_pieces > 0 and _intake_born >= intake_pieces)
+
+
 func _synchronize_population(discover: bool, maximum_operations: int) -> Dictionary:
 	if _m5_pending:
 		return {"accepted":false,"reason":"m5_transfer_pending","custody":m5_status()}
@@ -253,7 +264,10 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 	if not _material_boundary() or maximum_operations < 1 or maximum_operations > 512:
 		return {"accepted":false,"reason":"material_boundary","fault":_material_fault}
 	var deferred: Dictionary = {}
-	var taken: int = 0
+	var tick: int = _native_world.get_tick_index()
+	if tick != _intake_tick:
+		_intake_tick = tick; _intake_taken = 0; _intake_born = 0
+	if _intake_full(): discover = false
 	for operation: int in range(maximum_operations):
 		if not _read_material_frame(false,true):
 			return _material_hold("native_material_readback")
@@ -316,8 +330,9 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 					if not _ack_material(shard,"PhysicsReserved"):
 						return _material_hold("native_reservation_acknowledgement")
 					# What is still loose after a large intake waits for the next turn.
-					taken += int(shard.width)*int(shard.height)
-					if intake_area > 0 and taken >= intake_area: discover = false
+					_intake_taken += int(shard.width)*int(shard.height)
+					_intake_born += 1
+					if _intake_full(): discover = false
 				"CommittedInactive":
 					var terrain: Dictionary = _install_required_terrain(promotion.chunks)
 					if not terrain.get("accepted",false):
