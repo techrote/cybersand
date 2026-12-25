@@ -52,7 +52,10 @@ func falls_with_its_tower() -> bool:
 			await spend(1)
 	await spend(60)
 	var falling: MultiMeshInstance2D = ui.strata.presenter._worn.effects.pieces
-	check(falling._next > 0 and falling.multimesh.get_instance_transform_2d(falling._next-1) == Transform2D.IDENTITY and falling.multimesh.get_instance_custom_data(0).b > 0.0,"pieces of wall are in the air, where they can be seen")
+	check(not falling._air.is_empty() and falling.visible,"pieces of wall are in the air")
+	if DisplayServer.get_name() != "headless": # Without a renderer nothing is kept to look at.
+		var latest: int = falling._air.back().x
+		check(falling.multimesh.get_instance_transform_2d(latest) == Transform2D.IDENTITY and falling.multimesh.get_instance_custom_data(latest).b > 0.0,"where they can be seen")
 	await spend(200)
 	check(ctl.fault.is_empty() and loose() > 0,"towers come down %s" % ctl.fault)
 	var worn := shown("effects")
