@@ -5,6 +5,7 @@ extends Control
 # Three independently frozen material surfaces supply its rear scenery.
 const Surface = preload("res://scripts/depth/depth_layer_surface.gd")
 const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
+const Limits = preload("res://scripts/workbench_canvas_limits.gd")
 const Transform = preload("res://scripts/depth/depth_compositor.gd")
 const Appearance = preload("res://scripts/material_appearance_lut.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
@@ -63,8 +64,8 @@ var _optics = OpticalRenderer.new()
 func prepare(authored_extent: Vector2i) -> bool:
 	if _prepared:
 		return _accept() if extent == authored_extent else _reject("Prepared Strata surfaces cannot change extent")
-	if not Panorama.admits(authored_extent) and (authored_extent.x < 512 or authored_extent.y < 512 or authored_extent.x > 2048 or authored_extent.y > 2048):
-		return _reject("Strata presentation supports 512..2048 cells per axis")
+	if not Panorama.admits(authored_extent) and not Limits.valid(authored_extent):
+		return _reject(Limits.error(authored_extent))
 	if authored_extent.x % 64 != 0 or authored_extent.y % 64 != 0:
 		return _reject("Strata presentation dimensions must be multiples of 64")
 	extent = authored_extent

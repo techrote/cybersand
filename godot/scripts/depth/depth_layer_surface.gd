@@ -3,6 +3,7 @@ extends SubViewport
 
 const Appearance = preload("res://scripts/material_appearance_lut.gd")
 const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
+const Limits = preload("res://scripts/workbench_canvas_limits.gd")
 const NATIVE_SIZE: Vector2i = Vector2i(1024, 1024)
 const MATERIAL_SURFACE_SIZE: Vector2i = Vector2i(640, 360)
 const MAX_PATCHES: int = 4096
@@ -36,8 +37,9 @@ var _material: ShaderMaterial
 func configure(id: String, frozen: bool = false, authored_size: Vector2i = MATERIAL_SURFACE_SIZE,
 		backing_size: Vector2i = NATIVE_SIZE) -> bool:
 	var wide := frozen and authored_size == backing_size and Panorama.admits(backing_size)
-	if not wide and (backing_size.x < 8 or backing_size.y < 8 or backing_size.x > 2048 or backing_size.y > 2048):
-		return _reject("Material backing dimensions must be within 8..2048 cells on each axis")
+	if not wide and (backing_size.x < 8 or backing_size.y < 8 or backing_size.x > Limits.MAX_SIDE or backing_size.y > Limits.MAX_SIDE
+			or backing_size.x*backing_size.y > Limits.MAX_CELLS):
+		return _reject("Material backing dimensions must be within 8..%d cells on each axis" % Limits.MAX_SIDE)
 	if (authored_size.x < 8 or authored_size.y < 8
 			or authored_size.x > backing_size.x or authored_size.y > backing_size.y):
 		return _reject("Material surface dimensions must be within the admitted backing")

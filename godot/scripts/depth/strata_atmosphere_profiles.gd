@@ -4,6 +4,7 @@ extends RefCounted
 ## Seeds and settings persist. Presentation phase deliberately does not.
 const VERSION := 1
 const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
+const Limits = preload("res://scripts/workbench_canvas_limits.gd")
 const MAX_EFFECTS := 12
 const MAX_MOTIFS := 384
 const MAX_PER_EFFECT := 96
@@ -57,7 +58,7 @@ static func validate(configuration: Variant, extent: Vector2i) -> String:
 			or not _integer(configuration.seed, 0, 2147483647):
 		return "Atmosphere enable, pause or seed is invalid."
 	var wide := Panorama.admits(extent)
-	if not wide and (extent.x < 1 or extent.y < 1 or extent.x > 2048 or extent.y > 2048):
+	if not wide and (extent.x < 1 or extent.y < 1 or extent.x > Limits.MAX_SIDE or extent.y > Limits.MAX_SIDE):
 		return "Atmosphere requires an admitted native canvas extent."
 	if not configuration.effects is Array or configuration.effects.size() > MAX_EFFECTS:
 		return "Atmosphere supports at most twelve authored regions."

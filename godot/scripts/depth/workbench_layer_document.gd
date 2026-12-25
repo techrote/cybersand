@@ -104,8 +104,10 @@ static func validate(document: Variant) -> String:
 		if not Panorama.enabled(): return "8192 × 512 Strata requires the experimental Windows Panorama launcher."
 	else:
 		for side: Variant in document.extent:
-			if not Setup._integer(side, 512, 2048) or int(side) % 64 != 0:
-				return "Strata canvas sides must be 512–2048 cells in multiples of 64."
+			if not Setup._integer(side, 512, Setup.MAX_CANVAS_SIDE) or int(side) % 64 != 0:
+				return "Strata canvas sides must be 512–%d cells in multiples of 64." % Setup.MAX_CANVAS_SIDE
+		if int(document.extent[0]) * int(document.extent[1]) > Setup.MAX_CANVAS_CELLS:
+			return "A Strata canvas holds at most %d cells." % Setup.MAX_CANVAS_CELLS
 	var extent := extent_of(document)
 	if int(document.version) >= VERSION:
 		var extension_error: String = Atmosphere.validate(document.atmosphere, extent)
@@ -136,7 +138,7 @@ static func validate(document: Variant) -> String:
 		if not row.bounds is Array or row.bounds.size() != 4:
 			return "Strata plane bounds must describe the complete local canvas."
 		for i: int in 4:
-			if not Setup._integer(row.bounds[i], 0, extent.x if wide and i == 2 else 2048):
+			if not Setup._integer(row.bounds[i], 0, maxi(2048, extent[i % 2])):
 				return "Invalid Strata plane bounds."
 		if int(row.bounds[0]) != 0 or int(row.bounds[1]) != 0 \
 				or int(row.bounds[2]) != extent.x or int(row.bounds[3]) != extent.y:

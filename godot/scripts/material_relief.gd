@@ -7,7 +7,7 @@ extends ColorRect
 const SOURCE := "res://shaders/material_relief.compute.txt"
 const MARGIN := 80                         # cells beyond the view, so light arrives from just off screen
 const MAX_CELLS := 2100000                 # 1920 x 1080 cells: one pixel each on a full HD screen
-const TILES := 128                         # 2048 cells at 16 a tile; larger canvases are refused
+const TILES := 512                         # 8192 cells at 16 a tile, the longest canvas there is
 var host: Node
 var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"lamps":0.0,"still":0.0}         # still: freeze every moving effect, for photographs and tests
 var error := ""
