@@ -52,6 +52,9 @@ def backing(m, ground, mat='cobblestone', grow=40):
     for _ in range(grow):
         for s, d in ((1, 1), (-1, 1), (1, 0), (-1, 0)): b = np.roll(a, s, d); q = (a == 65535) & (b != 65535) & (b != 0); a[q] = b[q]
     a[a == 65535] = ID[mat]; return m
+def pilot(m, x, y):
+    """who the player is. Posts and legs reach the ground, and on one plane that is a wall to anyone on foot: so a lander, with the runner to choose"""
+    m.actor('arcadelander', x, y-6); m.ride('acrobat', 'On foot. Legs and posts are walls: blast through, or go over.'); m.ride('gyrocube', 'Rolls, hops and holds its angle.'); return m
 class Sheet:
     """a sample canvas: elements in rows on plain shelves, one light level, nothing around them to flatter them"""
     def __init__(s, key, title, w=1024, h=768): s.m = Map(key, title, w, h); s.m.fog = 0.; s.m.par = 0.; s.m.lighting = dict(relief=1, light=1, shadow=.8, ambient=.55, mirror=.8, foliage=.8, surface=1); s.items = []; s.m.actor('reference_barrel', w-20, h-12); s.m.P.rect(0, h-6, w, 6, SOOT)

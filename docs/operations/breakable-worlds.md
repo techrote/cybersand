@@ -26,7 +26,8 @@ It runs on the Collapse Theatre's own settings (`COLLAPSE` in
 
 ## Which worlds were made for it?
 
-In the map list, best with Lighting on. Each has a short route to play.
+In the map list, best with Lighting on. `--map=ID` opens one at the start. You fly a small
+lander through them; the runner and the gyrocube are under Ride when a map is opened.
 
 | World | Size | What is in it |
 | --- | --- | --- |
@@ -99,6 +100,9 @@ turns. What is left is mostly drawing very large pieces into the grid every turn
 
 ## What is not done?
 
+- The numbered routes in the six worlds are drawn, not proven. On foot they are blocked:
+  posts and legs reach the ground, and on one plane that is a wall. The lander gets round
+  most of it, and a blast through the rest.
 - The top stress levels do not hold 60 frames a second while everything falls.
 - A save holds the authored start, not a collapse half way.
 - Ropes are thin steel: they hang and break, they do not swing.

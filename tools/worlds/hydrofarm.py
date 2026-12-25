@@ -45,7 +45,7 @@ def draw():
     """nothing lives on the hill any more. Under it: four levels of vaults round a goods lift, warm and bright, and a reservoir
     behind one wall that feeds the lot. gate > lift shaft > raceways > algae > seed bank > the pumps under the dam"""
     from overhang import city
-    m = Map('hydrofarm', 'The Hydrofarm Bunkers', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. A/D run, Space jumps twice, Shift+Space bullet-jumps at the mouse, C glides. The reservoir is on the other side of that wall.'; m.fog, m.par = .32, .35; m.lighting = dict(ambient=.5)
+    m = Map('hydrofarm', 'The Hydrofarm Bunkers', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. Fly the lander with W, A and D; Ride has a runner too. Turn Breakable on and click to blast. The reservoir is on the other side of that wall.'; m.fog, m.par = .32, .35; m.lighting = dict(ambient=.5)
     sky(F, 0, 560, ('obsidian', 'wrought-iron', 'blue-conifer', 'mangrove-tree', 'broad-oak'), 63, 20); F.ell(420, 150, 40, 40, 'puffball-colony').ell(404, 142, 36, 36, 'obsidian', only=('puffball-colony',)); city(F, 520, 57, 50, 200, SOOT, (40, 110), .02, edge=MATTE)
     hill = lambda x: int(356+34*np.sin(x*.0031+.6)+16*np.sin(x*.0093+2)+7*np.sin(x*.027)); r = rng(8)
     for x in range(W): h = hill(x); P.rect(x, h, 1, H-h, 'packed-earth'); P.rect(x, h, 1, 3+int(2*r.random()), 'spent-loam' if False else 'raw-clay'); F.rect(x, h-70-int(26*np.sin(x*.0021+4)), 1, 420, SOOT)
@@ -82,6 +82,6 @@ def draw():
     # ---- mains and roots through the earth between levels
     for y in (lv[0]+34, lv[1]+34, lv[2]+34): pipe(P, [(120, y), (cx-14, y)], 'verdigris-copper', 10, 'aluminium-panel', 'bronze'); pipe(P, [(cx+sh+14, y), (1500, y)], 'copper-pipe', 10, 'brass-panel', 'bronze')
     backing(m, lambda x: hill(x)+24)
-    m.view = [820, g-190, 480, 270]; m.actor('acrobat', 900, g-10)
+    m.view = [820, g-190, 480, 270]; pilot(m, 790, hill(790)-10)
     m.step('Down the shaft', cx, lv[0]-60, 96, 60, 'Ledges on both sides.'); m.step('The long vault', 180, lv[1]-60, 120, 60, 'Follow the water.'); m.step('The green wall', 1300, lv[2]-60, 120, 60, 'Back under the lift.'); m.step('The pumps', 1240, lv[3]-60, 160, 60, 'The reservoir is behind that wall.'); m.step('Fresh air', 880, g-60, 160, 60, 'All the way up. Fast, if the wall went.')
     return m

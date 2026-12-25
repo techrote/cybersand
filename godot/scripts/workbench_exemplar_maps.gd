@@ -97,6 +97,16 @@ static func hand_over(actor: Dictionary) -> void:
 	control.source = "human"
 	actor["control"] = control
 
+## The map a launcher named with --map=ID, once: a World made anew later is the player's own choice.
+static func asked(tree: SceneTree) -> String:
+	if tree.has_meta(&"cybersand_map_opened"): return ""
+	tree.set_meta(&"cybersand_map_opened",true)
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--map="):
+			var id := argument.trim_prefix("--map=")
+			if MAPS.any(func(row: Array) -> bool: return str(row[0]) == id): return id
+	return ""
+
 static func open(wb: Control, id: String) -> bool:
 	if wb.applied.is_empty(): return _install(wb,id,"")
 	if not wb.host.paused or wb.busy() or wb._camera_gesture_active():

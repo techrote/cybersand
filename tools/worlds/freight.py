@@ -63,7 +63,7 @@ def draw():
     whole sky and a shed with a coil on its hook; a rail tunnel under all of it.
     ship > crane > along the boom > yard > ropeway > shed roof > tunnel"""
     from overhang import city
-    m = Map('freight', 'The Freight Terminal', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. A/D run, Space jumps twice, Shift+Space bullet-jumps at the mouse, C glides. Everything here hangs from something.'; m.fog, m.par = .3, .35; m.lighting = dict(ambient=.52)
+    m = Map('freight', 'The Freight Terminal', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. Fly the lander with W, A and D; Ride has a runner too. Turn Breakable on and click to blast. Everything here hangs from something.'; m.fog, m.par = .3, .35; m.lighting = dict(ambient=.52)
     sky(F, 0, G+20, ('obsidian', 'wrought-iron', 'blue-conifer', 'mangrove-tree', 'broad-oak', 'giant-redwood'), 53, 18); city(F, G-10, 91, 60, 240, SOOT, (40, 120), .1, edge=MATTE); F.ell(1130, 200, 46, 46, 'puffball-colony').rect(0, G-20, W, 40, SOOT)
     for x in (1180, 1520, 2560): r = rng(x); F.rect(x, G-330, 10, 330, SOOT).rect(x-150, G-330, 330, 7, SOOT).line([(x+5, G-390), (x-140, G-328)], SOOT, 3).line([(x+5, G-390), (x+170, G-328)], SOOT, 3).rect(x, G-392, 10, 64, SOOT)
     # ---- ground, sea bed, water
@@ -94,7 +94,7 @@ def draw():
     y = 930; P.rect(1010, y-120, 1990, 120, 0); B.rect(1010, y-120, 1990, 120, 'industrial-brick'); P.rect(1002, y-130, 2006, 12, 'reinforced-concrete').rect(1002, y, 2006, 8, 'reinforced-concrete'); [column(P, q, y-118, 118, 18, 'reinforced-concrete') for q in range(1150, 2960, 226)]; P.rect(1010, y-3, 1990, 3, 'steel-plate')
     [wagon(m, q, y-3, k % 3, ('coal', 'oil', 'cork', 'sand')[k % 4]) for k, q in enumerate((1180, 1410, 1640, 2090, 2316, 2540, 2766))]; [lampstrip(D, q, y-116, 34, (LED, 'neon-amber')[(q//226) % 2]) for q in range(1230, 2960, 226)]; [P.rect(q, G, 48, y-128-G+10, 0) for q in (1004, 1990, 2440)]
     backing(m, lambda x: 884 if x < 980 else G+6)
-    m.view = [960, G-250, 480, 270]; m.actor('acrobat', 1160, G-14)
+    m.view = [960, G-250, 480, 270]; pilot(m, 1160, G-14)
     m.step('Up the crane', 1050, 180, 190, 60, 'Leg, brace, leg. Then the boom.'); m.step('Over the hold', 480, 180, 160, 60, 'Out along the boom.'); m.step('The yard crane', 1560, y2-50, 200, 50, 'Back over the stacks.'); m.step('Ride the rope', 2400, ry-50, 90, 50, 'Bucket to bucket.'); m.step('The tunnel', 2010, y-70, 120, 70, 'Everything above is still hanging.')
     return m
 def scaffold_(m, x, y, h):

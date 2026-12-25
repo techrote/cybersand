@@ -42,7 +42,7 @@ def draw():
     the left, server and clean-room stacks on the right, and four sealed vaults underneath.
     lobby > floating stairs > test cells > the ring > clean rooms > down the shaft to the vaults"""
     from overhang import city
-    m = Map('smartlab', 'The Smart-Material Lab', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. A/D run, Space jumps twice, Shift+Space bullet-jumps at the mouse, C glides. Everything here does something when you touch it, heat it or break it.'; m.fog, m.par = .32, .35; m.lighting = dict(ambient=.5)
+    m = Map('smartlab', 'The Smart-Material Lab', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. Fly the lander with W, A and D; Ride has a runner too. Turn Breakable on and click to blast. Everything here does something when you touch it, heat it or break it.'; m.fog, m.par = .32, .35; m.lighting = dict(ambient=.5)
     sky(F, 0, G+20, ('obsidian', 'wrought-iron', 'painted-steel@paint-deep' if 'painted-steel@paint-deep' in ID else 'wrought-iron', 'blue-conifer', 'nutrient-vein', 'mangrove-tree'), 77, 22); city(F, G-20, 41, 120, 460, 'wrought-iron', (36, 90), .1); city(F, G-4, 42, 40, 230, SOOT, (50, 130), .12, edge=MATTE)
     # ---- ground and the vaults
     P.rect(0, G, W, H-G, 'cobblestone'); strata(P, G+40, H, 91, 'cobblestone', 'packed-earth', .4); P.rect(0, G, W, 14, 'terrazzo').rect(0, G+14, W, 12, 'reinforced-concrete'); P.rect(0, H-24, W, 24, DEEP).rect(0, 0, 14, H, DEEP).rect(W-14, 0, 14, H, DEEP).rect(0, 0, W, 6, DEEP)
@@ -75,6 +75,6 @@ def draw():
     lattice(P, 1300, G-6*fl, 1420, G-6*fl-150, 16, 'memory-mesh', 2, 4); lattice(P, 1420, G-6*fl-150, 1560, G-6*fl, 16, 'memory-mesh', 2, 4)
     D.text(1300, G-6*fl-206, 'SMART MATERIALS', CY, 3)
     backing(m, G+6)
-    m.view = [820, G-250, 480, 270]; m.actor('acrobat', 960, G-12)
+    m.view = [820, G-250, 480, 270]; pilot(m, 878, G-12)
     m.step('Up the glass stairs', cx-60, G-560, 130, 60, 'They break. Be quick.'); m.step('The ranges', 640, G-4*fl-60, 100, 60, 'Eight materials, eight tempers.'); m.step('Eye level', cx-30, oy-r-70, 60, 50, 'Do not break the ring.'); m.step('Clean rooms', 1400, G-3*fl-50, 120, 50, 'Not for long.'); m.step('The vaults', 940, y-50, 170, 50, 'Four things nobody should let out.')
     return m

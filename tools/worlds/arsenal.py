@@ -53,7 +53,7 @@ def draw():
     magazine under it. Right: the laboratory tower with its discharge towers on the roof, the rail range across the top of the
     ridge, and three rockets standing in the rock. foundry > line > lab tower > the ridge > down a silo"""
     from overhang import city
-    m = Map('arsenal', 'The Arsenal', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. A/D run, Space jumps twice, Shift+Space bullet-jumps at the mouse, C glides. The magazine is under the assembly line. Whose idea was that?'; m.fog, m.par = .32, .35; m.lighting = dict(ambient=.48)
+    m = Map('arsenal', 'The Arsenal', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. Fly the lander with W, A and D; Ride has a runner too. Turn Breakable on and click to blast. The magazine is under the assembly line. Whose idea was that?'; m.fog, m.par = .32, .35; m.lighting = dict(ambient=.48)
     sky(F, 0, 900, ('obsidian', 'wrought-iron', 'inhibitor-cell' if False else 'blue-conifer', 'mangrove-tree', 'broad-oak', 'giant-redwood'), 23, 24); r = rng(5)
     for k, (c, hh) in enumerate((('basalt-columns', 420), (SOOT, 300))):          # far ranges
         for x in range(0, W, 2): F.rect(x, int(860-hh*(.55+.28*np.sin(x*.0023+k*2)+.12*np.sin(x*.0071+k)+.05*np.sin(x*.023))), 2, 700, c)
@@ -91,6 +91,6 @@ def draw():
     P.rect(1410, G, 48, y3-h3-G+2, 0); B.rect(1390, G-10, 90, 120, 'concrete'); [P.rect(1410 if k % 2 else 1434, yy, 24, 4, GRATE) for k, yy in enumerate(range(G+22, y3-20, 30))]
     [P.rect(q, y4, 46, G-h2-y4+2, 0) for q in (x2+20, x2+560)]; P.rect(x2+300, y4-46, 30, 46, 0); [P.rect(q, yy, 26, 4, GRATE) for q, yy in ((x2+20, G-38), (x2+44, G-70), (x2+20, G-102), (x2+44, G-134), (x2+20, G-166), (x2+560, G-150), (x2+584, G-180))]
     backing(m, lambda x: ridge(x)+10, 'basalt-columns')
-    m.view = [90, G-250, 480, 270]; m.actor('acrobat', 230, G-12)
+    m.view = [90, G-250, 480, 270]; pilot(m, 230, G-12)
     m.step('Along the foundry', 640, G-60, 90, 60, 'Keep out from under the ladles.'); m.step('The line', 1330, G-60, 90, 60, 'Everything on it is live.'); m.step('Up the tower', x5+90, G-5*fl-50, 120, 50, 'Six floors.'); m.step('The range', 1260, yr-60, 90, 56, 'Out over the ridge.'); m.step('Number nine', 2140, yg-50, 100, 50, 'Down the last silo.')
     return m

@@ -647,7 +647,10 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	actions.register_action("studio.isolate","Compare Play only","Toggle scenery at the current camera. Comparison blocks painting.",compare_play)
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
 	if recovery.is_empty() and test_play.start_child(): return
-	if recovery.is_empty() and get_tree().get_meta("pixelflyers_requested",false):
+	var map_asked := ExemplarMaps.asked(get_tree())
+	if recovery.is_empty() and applied.is_empty() and not map_asked.is_empty():
+		ExemplarMaps.open.call_deferred(self,map_asked)
+	elif recovery.is_empty() and get_tree().get_meta("pixelflyers_requested",false):
 		var environment := "aerolab"
 		var aircraft := "pxf_wisp"
 		for argument: String in OS.get_cmdline_user_args():

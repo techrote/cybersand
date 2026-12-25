@@ -48,7 +48,7 @@ def draw(level=3):
             lattice(P, a, yy, b, yy, 18, OXIDE, 3, 5); rail(D, a, yy, b-a, AM)
             if b-a > 120: fr.sling(m, (a+b)//2-40, yy+18, yy+84, lambda m, x, y: fr.container(m, x, y, int(yy) % 6, 80, 36, 'coal'), 80, 36)
             yy += 84*(5-dense)
-    backing(m, G+6); m.view = [40, G-250, 480, 270]; m.actor('acrobat', 30, G-12); m.step('Look up', W//2, G-80, 100, 80, 'Then run.'); m.legs = [(x, w) for x, w, _ in roofs]; m.ground = G
+    backing(m, G+6); m.view = [40, G-250, 480, 270]; pilot(m, 30, G-12); m.step('Look up', W//2, G-80, 100, 80, 'Then run.'); m.legs = [(x, w) for x, w, _ in roofs]; m.ground = G
     return m
 if __name__ == '__main__':
     import art, json; art.latch = lambda m: None

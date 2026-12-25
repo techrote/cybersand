@@ -84,7 +84,7 @@ def draw():
     process tower in the middle, the laboratory block on the right, one pipe bridge tying it all together and the drains beneath.
     tank farm > stair tower > process decks > pipe bridge > laboratory > down to the sump"""
     from overhang import dusk, city
-    m = Map('chemworks', 'The Chemical Works', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. A/D run, Space jumps twice, Shift+Space bullet-jumps at the mouse, C glides. Every tank is full, every pipe is steel, and the flare is lit.'; m.fog, m.par = .34, .35; m.lighting = dict(ambient=.5)
+    m = Map('chemworks', 'The Chemical Works', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. Fly the lander with W, A and D; Ride has a runner too. Turn Breakable on and click to blast. Every tank is full, every pipe is steel, and the flare is lit.'; m.fog, m.par = .34, .35; m.lighting = dict(ambient=.5)
     # ---- far: smog lit from below, other works on the horizon
     sky(F, 0, G+20, ('obsidian', 'wrought-iron', 'blue-conifer', 'mangrove-tree', 'broad-oak', 'giant-redwood'), 31); city(F, G-30, 71, 80, 330, 'basalt-columns', (34, 90), .06); city(F, G-4, 72, 40, 190, SOOT, (50, 130), .09, edge=MATTE)
     for x, h, w in ((90, 520, 44), (690, 640, 52), (1330, 560, 46), (1980, 480, 40)): F.poly([(x, G), (x+w, G), (x+w-10, G-h), (x+10, G-h)], SOOT); [F.rect(x+8, G-h+k, w-16, 12, 'terracotta-tile') for k in (12, 60)]; r = rng(x); [F.ell(x+w/2+k*17+r.integers(-8, 8), G-h-14-k*11, 15+k*4, 9+k*2.4, 'basalt-columns') for k in range(9)]
@@ -118,6 +118,6 @@ def draw():
     P.rect(x-24, G-n*fl-16, w+48, 8, 'reinforced-concrete'); D.text(x+2, G-n*fl-40, 'LABORATORY', 'neon-cyan', 3); vessel(m, x+250, G-n*fl-16, 60, 90, 'water', CY, .8)
     flare(m, 1938, G, 760); pipe(P, [(1880, G-n*fl+40), (1948, G-n*fl+40)], 'steel-pipe', 7, 'aluminium-panel', 'bronze')
     backing(m, G+6)
-    m.view = [40, G-250, 480, 270]; m.actor('acrobat', 60, G-12)
+    m.view = [40, G-250, 480, 270]; pilot(m, 60, G-12)
     m.step('Under the spheres', 400, G-70, 60, 70, 'Do not lean on anything.'); m.step('Stair tower', 750, G-420, 100, 60, 'Left, right, left, right.'); m.step('Column deck', 1010, rows[3]-60, 200, 60, 'The top of the process tower.'); m.step('Pipe bridge', 1360, yb-10, 160, 50, 'Two decks down and across.'); m.step('The sump', 940, y-60, 170, 60, 'Everything ends up down here.')
     return m

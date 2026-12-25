@@ -68,7 +68,7 @@ def draw():
     """two glass naves with a brick pier between them: the left one still stands and still grows, the right one has come down.
     pump house > climb the racks > cross the catwalks > over the pier > down through the wreck > the last lit cloche"""
     from overhang import dusk, city
-    m = Map('greenhouse', 'The Shattered Greenhouse', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. A/D run, Space jumps twice, Shift slides, Shift+Space bullet-jumps at the mouse, C glides. Breakable is on: everything gives.'; m.fog, m.par = .30, .35
+    m = Map('greenhouse', 'The Shattered Greenhouse', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. Fly the lander with W, A and D; Ride has a runner too. Turn Breakable on and click to blast. Breakable is on: everything gives.'; m.fog, m.par = .30, .35
     m.lighting = dict(ambient=.5)
     # ---- far: evening, a dead city, and the park the greenhouse was built for
     sky(F, 0, G+20, ('obsidian', 'wrought-iron', 'nutrient-vein', 'blue-conifer', 'mangrove-tree', 'giant-redwood'), 11); city(F, G-40, 21, 90, 420, 'basalt-columns', (30, 90), .05); city(F, G-6, 22, 40, 210, SOOT, (40, 120), .08, edge=MATTE); F.ell(1500, 250, 74, 74, 'puffball-colony').ell(1474, 236, 66, 66, 'obsidian', only=('puffball-colony',))
@@ -111,7 +111,7 @@ def draw():
     fallen_rib(m, 1516, G, 200, 5); fallen_rib(m, 1500, G-0, 120, 15); [P.poly([(q, G-10), (q+14, G-10), (q+hh//4, G-10-hh)], 'frosted-glass') for q, hh in ((1610, 60), (1640, 92), (1690, 48), (1890, 70))]
     # ---- the course
     backing(m, G+6)
-    m.view = [40, G-250, 480, 270]; m.actor('acrobat', 150, G-12)
+    m.view = [40, G-250, 480, 270]; pilot(m, 64, G-12)
     m.step('Into the racks', 196, G-250, 150, 60, 'Climb the trays: every other one leaves a gap.'); m.step('The tall rack', 640, top(2)-40, 180, 60, 'Two catwalks further up.'); m.step('Over the pier', 1016, top(2)-60, 66, 90, 'Mind the header tank. It is full.'); m.step('The wreck', 1500, G-120, 220, 110, 'Down through what is left of the roof.'); m.step('Last light', 1838, G-130, 90, 130, 'One cloche still has power.')
     m.fx('motes', 'D', 150, 200, 860, 1000, AM, 60, 6., .5) if False else None
     return m
