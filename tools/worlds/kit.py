@@ -24,6 +24,7 @@ def hang(p, x, y0, y1, m='wrought-iron', w=1): p.rect(x, y0, w, y1-y0, m); retur
 def tank(p, x, y, w, h, fluid, wall=EDGE, full=.85, t=4, lid=False, feet=0):
     """an open vessel whose floor is row y; feet lifts it"""
     y -= feet; p.rect(x, y-h, t, h, wall).rect(x+w-t, y-h, t, h, wall).rect(x, y-t, w, t, wall); d = int((h-t)*full); p.rect(x+t, y-t-d, w-2*t, d, fluid)
+    if fluid == 'acid': p.rect(x+t, y-h, 2, h-t, 'glazed-lining').rect(x+w-t-2, y-h, 2, h-t, 'glazed-lining').rect(x+t, y-t-2, w-2*t, 2, 'glazed-lining')      # it eats everything else
     if lid: p.rect(x, y-h-3, w, 3, wall)
     if feet: [p.rect(q, y, 6, feet, MATTE) for q in (x+4, x+w-10)]
     return p
@@ -31,6 +32,17 @@ def bolt(p, x, y, m='brass-panel'): p.rect(x-1, y-1, 3, 3, m); return p
 def valve(p, x, y, m=LR): p.ell(x, y, 7, 7, 'copper', inner=.55).rect(x-7, y, 15, 1, 'copper').rect(x, y-7, 1, 15, 'copper').rect(x-1, y-1, 3, 3, m); return p
 def conduit(p, pts, t=8, m='copper-pipe', hi='brass-panel', band='bronze'): return pipe(p, pts, m, t, hi, band)
 def frame(m, x, y, w, h): m.B.rect(x, y, w, h, SOOT)
+def sky(f, y0, y1, tones, seed=5, sway=26):
+    """evening in bands of flat colour with ragged cloud between them. Use only tones the sky sheet shows without a pattern"""
+    r = rng(seed); x = np.arange(f.w); n = len(tones); f.rect(0, y0, f.w, y1-y0, tones[0]); step = (y1-y0)/n
+    wave = lambda a, k: sum(a/(j+1)*np.sin(x*(j+1)*k+r.random()*6.3) for j in range(5))
+    for i in range(1, n):
+        edge = y0+i*step+wave(sway, .0021+.0012*r.random()); [f.rect(int(q), int(e), 2, y1-int(e), tones[i]) for q, e in zip(x[::2], edge[::2])]
+    for i in range(1, n):
+        for _ in range(9):      # streaks of each tone lying in the one above and below it
+            cx, cy, w, h = int(r.integers(0, f.w)), int(y0+i*step+r.normal(0, step*.42)), int(r.integers(120, 460)), int(r.integers(3, 11)); up = r.random() < .5
+            for q in range(max(0, cx-w), min(f.w, cx+w), 2): t = 1-((q-cx)/w)**2; hh = int(h*t+1.6*np.sin(q*.05+cx)); (f.rect(q, cy-hh, 2, hh, tones[i if up else i-1]) if hh > 0 else None)
+    return f
 class Sheet:
     """a sample canvas: elements in rows on plain shelves, one light level, nothing around them to flatter them"""
     def __init__(s, key, title, w=1024, h=768): s.m = Map(key, title, w, h); s.m.fog = 0.; s.m.par = 0.; s.m.lighting = dict(relief=1, light=1, shadow=.8, ambient=.55, mirror=.8, foliage=.8, surface=1); s.items = []; s.m.actor('reference_barrel', w-20, h-12); s.m.P.rect(0, h-6, w, 6, SOOT)

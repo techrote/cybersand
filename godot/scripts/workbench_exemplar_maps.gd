@@ -11,6 +11,7 @@ const FOLDER := "res://data/exemplar_maps"
 # they stop dead. The maps hand them over with the existing "no tool" loadout. Pick another in Actor settings any time.
 const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 const MAPS := [
+	["chemworks","The Chemical Works · breakable","Spheres, columns, reactors and a laboratory, all full and all connected. Pick one bolt. Best with Lighting on."],
 	["greenhouse","The Shattered Greenhouse · breakable","Climb the growing racks of a glass cathedral, cross to the nave that came down, and bring down the rest. Best with Lighting on."],
 	["overhang","Overhang · four-machine relay","A city hung over a drowned turbine hall. Roll, sail, drive and fly it: light the circuit and a real pump drains the road. Best with Lighting on."],
 	["tricks","Five Tricks · player rigs","Buggy, bike, runner, lander and barrel: one short signature trick each, handed over by the Course."],

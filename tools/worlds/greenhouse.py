@@ -71,7 +71,7 @@ def draw():
     m = Map('greenhouse', 'The Shattered Greenhouse', W, H); P, D, B, F = m.P, m.D, m.B, m.F; m.about = 'P to play. A/D run, Space jumps twice, Shift slides, Shift+Space bullet-jumps at the mouse, C glides. Breakable is on: everything gives.'; m.fog, m.par = .30, .35
     m.lighting = dict(ambient=.5)
     # ---- far: evening, a dead city, and the park the greenhouse was built for
-    dusk(F, 0, G+20, ('basalt-columns', 'obsidian', 'heat-shield-tile', 'verdigris-copper', 'copper', 'terracotta-tile'), 11); city(F, G-40, 21, 90, 420, 'basalt-columns', (30, 90), .05); city(F, G-6, 22, 40, 210, SOOT, (40, 120), .08, edge=MATTE); F.ell(1500, 250, 74, 74, 'puffball-colony').ell(1474, 236, 66, 66, 'obsidian', only=('puffball-colony',))
+    sky(F, 0, G+20, ('obsidian', 'wrought-iron', 'nutrient-vein', 'blue-conifer', 'mangrove-tree', 'giant-redwood'), 11); city(F, G-40, 21, 90, 420, 'basalt-columns', (30, 90), .05); city(F, G-6, 22, 40, 210, SOOT, (40, 120), .08, edge=MATTE); F.ell(1500, 250, 74, 74, 'puffball-colony').ell(1474, 236, 66, 66, 'obsidian', only=('puffball-colony',))
     # ---- behind: the far side of both naves, ribs, dark panes, ivy and the old brick
     for x0, w, h, s in ((150, 860, 1010, 31), (1080, 850, 900, 32)):
         cx = x0+w/2; B.poly([*arch(cx, G, w/2-6, h-6, n=60)], 'verdigris-copper'); r = rng(s)
@@ -85,7 +85,7 @@ def draw():
     # ---- the ground: clay under tiles, and what was dug under it
     P.rect(0, G, W, H-G, 'packed-earth'); strata(P, G+30, H, 51, 'packed-earth', 'raw-clay', .4); strata(P, G+90, H, 52, 'packed-earth', 'cobblestone', .3); P.rect(0, G, W, 6, 'terracotta-tile').rect(0, G+6, W, 14, 'cobblestone'); P.rect(0, H-26, W, 26, DEEP).rect(0, 0, 14, H, DEEP).rect(W-14, 0, 14, H, DEEP).rect(0, 0, W, 6, DEEP)
     for x, w, y, h, s in ((90, 420, 1400, 118, 9), (1180, 380, 1410, 124, 13)): P.rect(x, y-h, w, h, 0); root_cellar(m, x, y, w, h, s)
-    x, y, w = 580, 1470, 520; P.rect(x, y-170, w, 170, 0); B.rect(x, y-170, w, 170, 'mossy-cobblestone'); P.rect(x-8, y-178, w+16, 10, 'cobblestone')       # the cistern hall
+    x, y, w = 580, 1470, 520; P.rect(x, y-170, w, 170, 0); B.rect(x, y-170, w, 170, 'mossy-cobblestone'); P.rect(x-8, y-178, w+16, 10, 'cobblestone').rect(x-10, y-70, 10, 80, 'cobblestone').rect(x+w, y-70, 10, 80, 'cobblestone').rect(x-10, y, w+20, 10, 'cobblestone')       # the cistern hall
     for q in range(x+70, x+w-40, 126): column(P, q, y-168, 168, 20, 'cobblestone'); [B.poly([(q+20, y-60), (q+20, y-118), (q+73, y-160), (q+126, y-118), (q+126, y-60)], DEEP) for _ in (0,)]
     P.rect(x, y-62, w, 62, 0); [P.rect(q, y-62, 20, 62, 'cobblestone') for q in range(x+70, x+w-40, 126)]; a = P.a[y-58:y, x:x+w]; a[a == 0] = ID['water']; [P.rect(q, y-3-h, 2, h, 'giant-kelp') for q, h in ((x+22, 30), (x+40, 44), (x+150, 36), (x+262, 50), (x+300, 28), (x+420, 40), (x+500, 34))]; [lampstrip(D, q, y-160, 30) for q in (x+110, x+360)]
     P.rect(500, 1282, 90, 40, 0).rect(1090, 1290, 100, 40, 0); P.rect(470, G, 46, 58, 0).rect(1540, G, 46, 60, 0)                      # ways down
