@@ -435,7 +435,7 @@ struct Metrics {
     std::uint64_t exposure_overflows{}, stale_messages{}, mask_cells{}, sweep_samples{},ingress_blocked{};
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
     std::uint64_t relief_searches{}, relief_cells{}, relief_relocations{};
-    std::uint64_t sided_relocations{}, crowded_relocations{};
+    std::uint64_t sided_relocations{}, crowded_relocations{}, vented_cells{};
     std::uint64_t shed_islands{}, shed_cells{}, rubble_lost{}, shattered_specks{};
     std::uint64_t laid_bodies{}, laid_cells{}, laid_displaced{}, crumbled_bodies{}, crumbled_cells{}, geometry_deferrals{};
     std::uint64_t relocation_probes{}, relocation_probe_limit_hits{}, protected_contact_reorders{}, contact_arrests{},
@@ -724,11 +724,14 @@ public:
     // takes the World as it stands for the drawing. It is asked every few ticks, on the
     // thread that ran the tick, and only while something changed.
     static constexpr std::uint32_t kStrainEvery = 4;
+    static constexpr std::uint32_t kStrainSettles = 8; // Answers a new World has to come to rest in.
     void set_strength(bool on);
     void strain_tick() {if (strength_ && !quarantined_) answer_strain();}
     [[nodiscard]] const StrainField& strain() const noexcept {return strain_;}
-    void strain_strike(std::int64_t x,std::int64_t y,float weight) {if (strength_) strain_.strike(x,y,weight);}
+    void strain_strike(std::int64_t x,std::int64_t y,float weight) {strain_.settled();if (strength_) strain_.strike(x,y,weight);}
     void strain_taken() noexcept {strain_.taken();}
+    // Cells to break so that loose parts too large for one piece come down in several.
+    [[nodiscard]] std::vector<std::pair<std::int64_t,std::int64_t>> oversize_seams() const;
     void set_speck_pace(std::uint32_t ticks) noexcept {speck_pace_=attached_ ? ticks : 0U;}
     // A part of at most this many cells that comes off turns to native rubble there
     // and then, and never takes a body. Zero, the default, makes a body of each.
@@ -754,6 +757,11 @@ public:
     // room at all does it still go there. The compact debris route keeps the default.
     void set_keep_sides(bool enabled) noexcept {keep_sides_=enabled && attached_;}
     [[nodiscard]] bool keep_sides() const noexcept {return keep_sides_;}
+    // A piece covers every World cell it touches, so a vessel full to the brim holds a row
+    // less as soon as it moves by a part of a cell. By default matter with nowhere to go
+    // stops the piece. With this on it escapes instead, and is booked as destroyed.
+    void set_vent(bool enabled) noexcept {vent_=enabled && attached_;}
+    [[nodiscard]] bool vents() const noexcept {return vent_;}
     void set_displacement_block(bool enabled) noexcept {displacement_block_enabled_=enabled && attached_;}
     [[nodiscard]] bool displacement_block_enabled() const noexcept {return displacement_block_enabled_;}
     static constexpr double kDisplacementBlockRetained=0.5;
@@ -1181,7 +1189,8 @@ private:
     static constexpr std::uint32_t kGrainHeap=24;
     std::vector<std::uint32_t> crowded_; // Displaced cells with no room on their own side, this plan.
     std::vector<std::array<double,3>> overlap_centres_; // Of one piece's rectangles in the World, with the radius around each.
-    bool keep_sides_{};
+    bool keep_sides_{},vent_{};
+    std::vector<std::uint32_t> vented_; // Displaced cells that found no room anywhere, this plan.
     std::uint32_t shed_cells_{};
     bool geometry_together_{};
     std::vector<std::uint64_t> terrain_since_; // One after the tick a tile first differed from its cover, or 0.

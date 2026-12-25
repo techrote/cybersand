@@ -373,6 +373,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_strain"), &CyberNativeCellWorld::object_shard_strain);
     ClassDB::bind_method(D_METHOD("object_shard_strain_at", "at"), &CyberNativeCellWorld::object_shard_strain_at);
     ClassDB::bind_method(D_METHOD("object_shard_keep_sides", "enabled"), &CyberNativeCellWorld::object_shard_keep_sides);
+    ClassDB::bind_method(D_METHOD("object_shard_set_vent", "enabled"), &CyberNativeCellWorld::object_shard_set_vent);
     ClassDB::bind_method(D_METHOD("object_shard_set_crumble_limit", "cells"), &CyberNativeCellWorld::object_shard_set_crumble_limit);
     ClassDB::bind_method(D_METHOD("object_shard_set_contact_arrest", "enabled", "restitution"),
         &CyberNativeCellWorld::object_shard_set_contact_arrest);
@@ -920,7 +921,9 @@ Dictionary CyberNativeCellWorld::object_shard_attach_impl(Rect2i bounds,
         // A piece may be 512 by 512 cells of bounding box: a whole tower can topple as one.
         config.limits.max_area=static_cast<std::uint32_t>(std::min<std::size_t>(262144,config.world_bounds.area()));
         config.limits.max_total_area=static_cast<std::uint32_t>(std::min<std::size_t>(std::max<std::size_t>(share(131072),1048576),config.world_bounds.area()));
-        config.limits.max_shapes=512;
+        // The solver's cost of taking a body in grows with the cube of its shapes: 160
+        // take it 10 ms, 512 take it 220. The compact route keeps its own allowance.
+        config.limits.max_shapes=body_slots>kOrdinaryBodies ? 160 : 512;
         config.limits.coarsen_cover=true;
         config.original_initial=std::move(original);
         shard_gcr_mask_.assign(static_cast<std::size_t>(extent_.x)*extent_.y,0);
@@ -1618,6 +1621,7 @@ PackedInt32Array CyberNativeCellWorld::object_shard_fractures(int most) {
         }
     }
     coordinator.strain_taken();
+    for (const auto& [x,y]:coordinator.oversize_seams()) {out.push_back(static_cast<int>(x));out.push_back(static_cast<int>(y));}
     return out;
 }
 void CyberNativeCellWorld::object_shard_strike(Vector2 at, double weight) {
@@ -1638,6 +1642,11 @@ bool CyberNativeCellWorld::object_shard_set_speck_pace(int ticks) {
     if (mechanical_mutation_fenced() || !shard_owner() || ticks<0) return false;
     shard_lab_->coordinator_->set_speck_pace(static_cast<std::uint32_t>(ticks));
     return true;
+}
+bool CyberNativeCellWorld::object_shard_set_vent(bool enabled) {
+    if (mechanical_mutation_fenced() || !shard_owner() || !shard_lab_->coordinator_) return false;
+    shard_lab_->coordinator_->set_vent(enabled);
+    return shard_lab_->coordinator_->vents()==enabled;
 }
 bool CyberNativeCellWorld::object_shard_keep_sides(bool enabled) {
     if (mechanical_mutation_fenced() || !shard_owner() || !shard_lab_->coordinator_) return false;

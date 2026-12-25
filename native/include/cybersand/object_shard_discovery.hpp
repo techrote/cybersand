@@ -278,6 +278,37 @@ public:
             }
         return output.size() == c.cells;
     }
+    // Where a loose part too large for one piece comes apart: near each even division of
+    // it, along the row or column that crosses the least of it. Two cells wide.
+    void seams(std::uint32_t root, std::uint32_t side, std::vector<std::uint32_t>& output) const {
+        if (root >= candidates_.size() || !candidates_[root].valid || side < 8U) return;
+        const auto& c = candidates_[root];
+        const auto width = static_cast<std::uint32_t>(bounds_.width);
+        const auto wide = static_cast<std::uint32_t>(c.max_x) - c.min_x + 1U, high = static_cast<std::uint32_t>(c.max_y) - c.min_y + 1U;
+        std::vector<std::uint32_t> columns(wide), rows(high);
+        const auto member = [&](std::uint32_t at) { return labels_[at] == root && generations_[at] == c.generation; };
+        for (std::uint32_t y = 0; y < high; ++y) for (std::uint32_t x = 0; x < wide; ++x)
+            if (member((c.min_y + y) * width + c.min_x + x)) { ++columns[x]; ++rows[y]; }
+        const auto cut = [&](const std::vector<std::uint32_t>& across, bool upright) {
+            const auto length = static_cast<std::uint32_t>(across.size());
+            auto parts = (length + side - 1U) / side;
+            // Compact enough to hold, but too many cells or outlines: halve the longer way.
+            if (parts < 2U && wide <= side && high <= side && upright == (wide >= high)) parts = 2U;
+            for (std::uint32_t k = 1; k < parts; ++k) {
+                const auto middle = static_cast<std::uint32_t>(std::uint64_t{length} * k / parts), reach = length / parts / 3U;
+                std::uint32_t best = middle;
+                for (std::uint32_t d = 0; d <= reach; ++d) for (const auto at : {middle - std::min(middle, d), std::min(length - 1U, middle + d)})
+                    if (across[at] < across[best]) best = at;
+                for (std::uint32_t thick = 0; thick < 2U && best + thick < length; ++thick)
+                    for (std::uint32_t along = 0; along < (upright ? high : wide); ++along) {
+                        const auto at = upright ? (c.min_y + along) * width + c.min_x + best + thick : (c.min_y + best + thick) * width + c.min_x + along;
+                        if (member(at)) output.push_back(at);
+                    }
+            }
+        };
+        cut(columns, true); cut(rows, false);
+        std::sort(output.begin(), output.end()); output.erase(std::unique(output.begin(), output.end()), output.end());
+    }
     [[nodiscard]] std::size_t storage_bytes() const noexcept {
         return sizeof(*this) + (labels_.capacity() + generations_.capacity() + queue_.capacity() +
             frontier_.capacity() + roots_.capacity() + lowest_.capacity() + cut_.capacity() + grown_.capacity()) * sizeof(std::uint32_t) + queued_.capacity() +

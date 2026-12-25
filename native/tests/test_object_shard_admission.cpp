@@ -542,7 +542,26 @@ void lost_surface_cells_leave_the_same_catalogue() {
     CHECK(peeled>1000 && grafted>1000 && quick_work*4U<full_work*3U);
 }
 
+// A part too large for one piece parts where the least of it is crossed: here the bridge.
+void an_oversize_part_comes_apart_at_its_thinnest() {
+    constexpr std::uint32_t W=400,H=120;
+    std::vector<std::uint8_t> solid(W*H);
+    for (unsigned y=20;y<100;++y) for (unsigned x=20;x<380;++x) if (x<170 || x>=230 || (y>=50 && y<56)) solid[y*W+x]=1;
+    ComponentDiscovery found({0,0,W,H},Limits{16,16384,65536,512},true);
+    const auto material=[&](std::uint32_t at) {return solid[at] ? Material::Concrete : Material::Empty;};
+    for (std::uint32_t at=0;at<W*H;++at) if (solid[at]) found.change(at,true);
+    while (!found.complete()) (void)found.advance(4096,0,material);
+    CHECK(found.roots().size()==1 && found.candidate(found.roots()[0]).reason==AdmissionReason::ComponentCells);
+    std::vector<std::uint32_t> cells;found.seams(found.roots()[0],200,cells);
+    CHECK(cells.size()==12);
+    for (const auto at:cells) {CHECK(at%W>=170 && at%W<230 && at/W>=50 && at/W<56);solid[at]=0;found.structure_changed(at,false);if (!found.peel(at)) found.change(at,false);}
+    while (!found.complete()) (void)found.advance(4096,0,material);
+    CHECK(found.roots().size()==2);
+    for (const auto root:found.roots()) CHECK(found.candidate(root).reason==AdmissionReason::Ready);
+}
+
 int main() {
+    an_oversize_part_comes_apart_at_its_thinnest();
     lost_surface_cells_leave_the_same_catalogue();
     simultaneous_fragments_prefer_large_structure();
     discovery_budget_is_resumable();

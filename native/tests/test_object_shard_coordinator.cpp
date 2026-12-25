@@ -2848,6 +2848,41 @@ void overdue_split_waits_while_losses_share_a_shape() {
     check_population_balance(attached);
 }
 
+// A sealed vessel full to the brim, moved by a third of a cell, covers a row of its own
+// contents. By default that stops it; with venting on a rim escapes, once, and is booked.
+void a_brim_full_vessel_moves_only_if_it_may_vent() {
+    for (const auto inside:{Material::Sand,Material::Water,Material::Oil}) for (const bool vent:{false,true}) {
+        World owner;
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+        (void)owner.tick();
+        const auto amount=static_cast<std::uint16_t>(inside==Material::Water ? owner.config().water_experiment_policy.maximum() : 0);
+        auto config=small_config();config.limits.max_area=16'384;
+        Coordinator attached(owner,config);attached.set_keep_sides(true);attached.set_vent(vent);
+        bool authored=true;
+        for (int y=6;y<82;++y) for (int x=20;x<108;++x) { // Walls too thick to seep through.
+            const bool shell=x<34 || x>=94 || y<20 || y>=68;
+            authored=attached.edit(x,y,shell ? Payload{Material::SteelPlate} : Payload{inside,amount,0,200}).outcome==Outcome::Accepted && authored;
+        }
+        CHECK(authored);
+        const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+        if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) continue;
+        const auto held=[&] {return owner.quantity_ledger().material_cells[static_cast<std::size_t>(inside)];};
+        const auto before=held();CHECK(before==60*48);
+        auto poses=next_poses(attached);poses[0].y+=.35;
+        CHECK((attached.accept_motion(poses).outcome==Outcome::Accepted)==vent);
+        if (!vent) {CHECK(held()==before);continue;}
+        const auto once=before-held();CHECK(once>0 && once<=60);CHECK(attached.metrics().vented_cells==once);
+        for (int i=0;i<12;++i) {
+            CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+            poses=next_poses(attached);poses[0].y+=.35;CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+        }
+        CHECK(before-held()<=200);
+        check_population_balance(attached);
+    }
+}
+
 // Glass that set in mid-air and a plug of lagging used to be fixed ground that had to
 // be looked for. They are loose parts like any other now, so nothing is left to name,
 // and what stands on the ground or grows is still not one.
@@ -5299,6 +5334,7 @@ int main() {
     member_comes_loose_under_a_standing_actor();
     settled_piece_is_laid_at_any_angle_and_wakes_when_undermined();
     crumbs_on_nothing_are_loose_parts();
+    a_brim_full_vessel_moves_only_if_it_may_vent();
     unattached_growth_falls_and_rooted_growth_stays();
     crushed_stone_slumps_and_built_stone_stands();
     a_falling_chamber_keeps_its_liquid();

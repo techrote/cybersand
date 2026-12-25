@@ -111,6 +111,10 @@ public:
         begin(read);
         while (busy()) go_on();
     }
+    // For this many more answers whatever a contact feels is still how things are meant to
+    // be: liquids find their level, grains their slope. An edit ends it.
+    void settle(std::uint32_t answers) noexcept { settling_ = answers; }
+    void settled() noexcept { settling_ = 0U; }
     // The same answer in four parts of like cost, for an owner that would rather spend a
     // little every turn. Only the first part looks at the World; what changes after it is
     // for the next answer.
@@ -306,7 +310,7 @@ private:
         }
         for (std::uint8_t below = 0; below < 2U; ++below) for (std::size_t i = 0; i < blocks_.size(); ++i) {
             auto& s = sides_[below][i];
-            if (!drawn_) { s.drawn = s.feels * kDrawnMargin; s.spent = 0.F; }
+            if (!drawn_ || settling_ != 0U) { s.drawn = std::max(drawn_ ? s.drawn : 0.F, s.feels * kDrawnMargin); s.spent = 0.F; }
             const auto bears = std::max(1.F, s.drawn); const auto over = s.feels / bears;
             s.feels = over; worst_ = std::max(worst_, over);
             if (over <= 1.F) { s.spent = std::max(0.F, s.spent - kYield * 0.5F); continue; }
@@ -316,7 +320,7 @@ private:
             const auto bx = static_cast<std::int64_t>(i % static_cast<std::size_t>(wide_)), by = static_cast<std::int64_t>(i / static_cast<std::size_t>(wide_));
             fractures_.push_back({x_ + bx * kBlock + (below ? 0 : kBlock - 1), y_ + by * kBlock + (below ? kBlock - 1 : 0), kBlock, below == 0U, over});
         }
-        drawn_ = true;
+        drawn_ = true; if (settling_ != 0U) { --settling_; yielding_ = true; } // Come back for the next one.
         std::sort(fractures_.begin(), fractures_.end(), [](const Fracture& p, const Fracture& q) { return p.stress != q.stress ? p.stress > q.stress : p.y != q.y ? p.y < q.y : p.x < q.x; });
     }
 
@@ -325,7 +329,7 @@ private:
     std::array<std::vector<Side>, 2> sides_; std::vector<Node> nodes_; std::vector<Edge> edges_;
     std::vector<float> above_, run_; std::vector<std::uint32_t> section_of_; std::vector<Section> sections_; std::array<std::vector<std::uint32_t>, 6> rings_;
     std::vector<Fracture> fractures_;
-    std::uint64_t answers_{}; float worst_{}; bool drawn_{}, yielding_{}; std::uint8_t stage_{};
+    std::uint64_t answers_{}; float worst_{}; bool drawn_{}, yielding_{}; std::uint8_t stage_{}; std::uint32_t settling_{};
 };
 
 } // namespace cybersand::object_shard

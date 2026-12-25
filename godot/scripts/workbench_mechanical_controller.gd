@@ -547,7 +547,7 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 # ---- the collapse preset. One place for how a World that is coming down is solved, so
 # that the Collapse Theatre, a tower and any other map behave alike.
 const Quick = preload("res://scripts/quick_liquids.gd")
-const COLLAPSE := {"geometry_pace":8,"together":true,"crumble":4096,"shed":160,"specks":6,"rubble":[40,30,40],"quick":true,"one_update":true,"slices":[140.0,330.0,540.0],
+const COLLAPSE := {"geometry_pace":8,"together":true,"crumble":4096,"shed":160,"specks":6,"rubble":[40,30,40],"quick":true,"vent":true,"intake":60000,"one_update":true,"slices":[140.0,330.0,540.0],
 	"loose":[[13,5],[29,5],[213,5],[134,2],[14,3]]} # Stone rubble, rust, cullet, ash and dust: cells a turn each may fall.
 const SCRAP := 64.0        # Cells. What is lighter does not set the pace of the solver.
 var collapse := {}         # The preset in use, or nothing.
@@ -562,6 +562,8 @@ func use_collapse(changes: Dictionary = {}) -> bool:
 	Quick.apply(material._world,collapse.quick,collapse.quick)
 	for row: Array in collapse.loose: material._world.set_swift_fall(row[0],row[1] if collapse.quick else 0,0)
 	material.set_rubble_keep(collapse.rubble[0],collapse.rubble[1],collapse.rubble[2])
+	material.set_vent(collapse.vent)
+	material.set_intake(collapse.intake)
 	return specks
 
 

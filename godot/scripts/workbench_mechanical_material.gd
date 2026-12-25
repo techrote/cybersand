@@ -699,6 +699,14 @@ func set_speck_pace(ticks: int) -> bool:
 
 # Cells of rubble left of every hundred that break, by what broke them. The rest
 # is destroyed, and booked as such.
+# How much may come loose in one turn, in cells of bounding box. The rest follows on the next.
+func set_intake(area: int) -> void: _owner.intake_area = area
+
+
+# What a moving piece leaves no room for escapes, instead of holding the piece where it is.
+func set_vent(on: bool) -> bool: return _world.has_method("object_shard_set_vent") and _world.object_shard_set_vent(on)
+
+
 func set_rubble_keep(crushed: int, shed: int, cut: int) -> bool:
 	return _world.has_method("object_shard_set_rubble_keep") and _world.object_shard_set_rubble_keep(crushed,shed,cut)
 

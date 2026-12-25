@@ -220,6 +220,11 @@ func _read_material_frame(full_evidence: bool = true, frozen_grid: bool = false)
 		and int(_material_frame.get("world_incarnation",0)) == _material_incarnation)
 
 
+# Bounding boxes taken in as pieces in one turn, or 0 for all there is. A cut can free a
+# dozen large parts at once, and taking them all in one frame stops the picture.
+var intake_area: int = 0
+
+
 func synchronize_population(discover: bool = true, maximum_operations: int = 256) -> Dictionary:
 	var started: int = Time.get_ticks_usec()
 	_roster_later = not _m5_enabled
@@ -248,6 +253,7 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 	if not _material_boundary() or maximum_operations < 1 or maximum_operations > 512:
 		return {"accepted":false,"reason":"material_boundary","fault":_material_fault}
 	var deferred: Dictionary = {}
+	var taken: int = 0
 	for operation: int in range(maximum_operations):
 		if not _read_material_frame(false,true):
 			return _material_hold("native_material_readback")
@@ -309,6 +315,9 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 						return reserved
 					if not _ack_material(shard,"PhysicsReserved"):
 						return _material_hold("native_reservation_acknowledgement")
+					# What is still loose after a large intake waits for the next turn.
+					taken += int(shard.width)*int(shard.height)
+					if intake_area > 0 and taken >= intake_area: discover = false
 				"CommittedInactive":
 					var terrain: Dictionary = _install_required_terrain(promotion.chunks)
 					if not terrain.get("accepted",false):
@@ -1523,6 +1532,12 @@ func _activate_material_body(shard: Dictionary) -> Dictionary:
 		if (node.get_parent() != null or PhysicsServer2D.body_get_space(node.get_rid()).is_valid()
 			or not node.freeze or node.collision_layer != 0 or node.collision_mask != 0):
 			return _material_hold("material_activation_reserved_frontier")
+		if not _m5_enabled:
+			# Inside the space each of these makes the solver build every shape of the
+			# body again. Outside it they cost nothing, and it arrives as it will be.
+			node.freeze = false
+			node.collision_layer = 1
+			node.collision_mask = 1 | (FRAME_LAYER if canvas_frame else 0)
 		_material_host.add_child(node)
 		if not _install_material_mass(node,shard):
 			return _material_hold("material_activation_mass")
@@ -1530,9 +1545,10 @@ func _activate_material_body(shard: Dictionary) -> Dictionary:
 		return _material_hold("material_activation_geometry")
 	var velocity := Vector2(float(shard.vx),float(shard.vy))
 	var angular: float = float(shard.angular_velocity)
-	node.freeze = false
-	node.collision_layer = 1
-	node.collision_mask = 1 | (FRAME_LAYER if canvas_frame else 0)
+	var mask: int = 1 | (FRAME_LAYER if canvas_frame else 0)
+	if node.freeze: node.freeze = false
+	if node.collision_layer != 1: node.collision_layer = 1
+	if node.collision_mask != mask: node.collision_mask = mask
 	node.linear_velocity = velocity
 	node.angular_velocity = angular
 	# FRAGMENT-CONTACT-004 (TIMBER-337): with the selected Rapier backend, a body

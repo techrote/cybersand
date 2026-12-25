@@ -39,10 +39,6 @@ const ROUTE_ACTIONS := ["mark","pause","pilot","release","together","board","car
 const ROUTE_KEYS := ["label","actor","region","action","target"]
 # Survey goals travel with the start. Live samples and pass/fail do not.
 const SURVEYS := "surveys"
-# The plan a tower was composed from. The cells stay the authority on what is drawn;
-# the plan says which rooms, joints and loads they are. See workbench_tower_plan.gd.
-const TOWER := "tower"
-const TowerPlan = preload("res://scripts/workbench_tower_plan.gd")
 const MAX_SURVEYS := 16
 const MAX_SURVEY_SIDE := 2048 # PAINT's native capture rectangle limit.
 const MAX_SURVEY_CELLS := 65536
@@ -809,7 +805,6 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 			+ ([FINISH_REGION] if value.has(FINISH_REGION) else []) \
 			+ ([ROUTE_EVENTS] if value.has(ROUTE_EVENTS) else []) \
 			+ ([SURVEYS] if value.has(SURVEYS) else []) \
-			+ ([TOWER] if value.has(TOWER) else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
 			+ ([Pixelboats.KEY] if value.has(Pixelboats.KEY) else []) \
 			+ (["ambient_authoring"] if value.has("ambient_authoring") else []) + (["pixelflyers_environment"] if value.has("pixelflyers_environment") else []) \
@@ -827,10 +822,6 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	if not CanvasLimits.valid(size): return CanvasLimits.error(size)
 	if value.has(FINISH_REGION) and not valid_finish_region(value[FINISH_REGION],size):
 		return "Finish region must be a non-empty rectangle of whole cells inside the canvas."
-	if value.has(TOWER):
-		var tower_error := TowerPlan.problem(value[TOWER])
-		if not tower_error.is_empty(): return tower_error
-		if size != Vector2i(int(value[TOWER].width),TowerPlan.height(value[TOWER])): return "The tower plan is for a canvas of another size."
 	if value.has(SURVEYS):
 		var surveys: Variant = value[SURVEYS]
 		if not surveys is Array or surveys.is_empty() or surveys.size() > MAX_SURVEYS:
@@ -1157,7 +1148,6 @@ static func canonical_start(setup_data: Dictionary) -> Dictionary:
 	for key: String in ["extent","source","liquid_policy"]:
 		setup_data[key] = Array(PackedInt32Array(setup_data[key]))
 	canonical_route_numbers(setup_data)
-	if setup_data.has(TOWER): setup_data[TOWER] = TowerPlan.canonical(setup_data[TOWER])
 	for row: Dictionary in setup_data.get(SURVEYS,[]):
 		for key: String in ["material","change","ink"]: row[key] = int(row[key])
 		for key: String in ["region","gate"]: row[key] = Array(PackedInt32Array(row[key]))

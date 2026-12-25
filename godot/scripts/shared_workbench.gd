@@ -183,7 +183,6 @@ var helm: Control
 var route: Control
 var demolition: Control
 var theatre: Control
-var towers: Control
 var breakable: Control
 
 
@@ -610,8 +609,6 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	demolition.mount(self)
 	theatre = preload("res://scripts/workbench_collapse_theatre.gd").new()
 	theatre.mount(self)
-	towers = preload("res://scripts/workbench_towers.gd").new()
-	towers.mount(self)
 	breakable = preload("res://scripts/workbench_breakable.gd").new()
 	breakable.mount(self)
 	helm = preload("res://scripts/workbench_helm.gd").new()
@@ -2979,9 +2976,6 @@ func _input(event: InputEvent) -> void:
 	if modal_input_blocked():
 		_pan = false
 		return
-	if is_instance_valid(towers) and towers.key_input(event):
-		get_viewport().set_input_as_handled()
-		return
 	if is_instance_valid(theatre) and theatre.key_input(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -3099,7 +3093,6 @@ func _pick(pos: Vector2) -> void:
 func _world_input(event: InputEvent) -> void:
 	if modal_input_blocked(): return
 	if is_instance_valid(demolition) and demolition.world_input(event): return
-	if is_instance_valid(towers) and towers.world_input(event): return
 	if is_instance_valid(breakable) and breakable.world_input(event): return
 	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active() \
 			and host.workbench_mechanics.world_input(event): return

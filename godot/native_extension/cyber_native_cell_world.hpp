@@ -141,6 +141,7 @@ public:
     [[nodiscard]] Dictionary object_shard_set_contact_arrest(bool enabled, double restitution);
     [[nodiscard]] bool object_shard_set_geometry_pace(int ticks, bool together = false);
     [[nodiscard]] bool object_shard_keep_sides(bool enabled);
+    [[nodiscard]] bool object_shard_set_vent(bool enabled);
     [[nodiscard]] PackedInt64Array object_shard_answers() const;
     [[nodiscard]] bool object_shard_set_motion_share(int steps);
     [[nodiscard]] bool object_shard_set_speck_pace(int ticks);

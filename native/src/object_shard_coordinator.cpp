@@ -312,7 +312,7 @@ void Coordinator::initialize_attached_world(World& owner) {
     relief_step_.assign(region.area(),0);relief_root_.assign(region.area(),0);
     const auto relief=std::min<std::size_t>(region.area(),config_.relocation_probe_budget/4U+1U);
     relief_seen_.reserve(relief);relief_level_.reserve(relief);relief_later_.reserve(relief);relief_exits_.reserve(relief);
-    relief_sources_.reserve(std::min(relocations_.capacity(),kReliefSources));grain_sources_.reserve(relief_sources_.capacity());crowded_.reserve(2U*relief_sources_.capacity());overlap_centres_.reserve(kMaximumShapes);
+    relief_sources_.reserve(std::min(relocations_.capacity(),kReliefSources));grain_sources_.reserve(relief_sources_.capacity());crowded_.reserve(2U*relief_sources_.capacity());overlap_centres_.reserve(kMaximumShapes);vented_.reserve(crowded_.capacity());
     // This watch listens to the *existing* World and its real native tick.
     owner.enable_object_shard_mutation_watch({region.x, region.y, region.width, region.height});
     last_owner_tick_ = owner.completed_tick_index();
@@ -445,7 +445,7 @@ Metrics Coordinator::lifetime_metrics() const noexcept {
     CS_ADD_METRIC(relocated_cells);CS_ADD_METRIC(relocated_water_cells);CS_ADD_METRIC(relocated_sand_cells);
     CS_ADD_METRIC(relocated_vacated_cells);
     CS_ADD_METRIC(displacement_blocks);CS_ADD_METRIC(displacement_block_followers);CS_ADD_METRIC(displacement_block_persistent);CS_ADD_METRIC(displacement_block_fallbacks);CS_ADD_METRIC(displacement_block_latched);
-    CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);CS_ADD_METRIC(relief_searches);CS_ADD_METRIC(relief_cells);CS_ADD_METRIC(relief_relocations);CS_ADD_METRIC(sided_relocations);CS_ADD_METRIC(shed_islands);CS_ADD_METRIC(shed_cells);CS_ADD_METRIC(rubble_lost);CS_ADD_METRIC(shattered_specks);CS_ADD_METRIC(crowded_relocations);CS_ADD_METRIC(laid_bodies);CS_ADD_METRIC(laid_cells);CS_ADD_METRIC(laid_displaced);CS_ADD_METRIC(crumbled_bodies);CS_ADD_METRIC(crumbled_cells);CS_ADD_METRIC(geometry_deferrals);CS_ADD_METRIC(raster_replays);CS_ADD_METRIC(plan_reuses);
+    CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);CS_ADD_METRIC(relief_searches);CS_ADD_METRIC(relief_cells);CS_ADD_METRIC(relief_relocations);CS_ADD_METRIC(sided_relocations);CS_ADD_METRIC(shed_islands);CS_ADD_METRIC(shed_cells);CS_ADD_METRIC(rubble_lost);CS_ADD_METRIC(shattered_specks);CS_ADD_METRIC(crowded_relocations);CS_ADD_METRIC(vented_cells);CS_ADD_METRIC(laid_bodies);CS_ADD_METRIC(laid_cells);CS_ADD_METRIC(laid_displaced);CS_ADD_METRIC(crumbled_bodies);CS_ADD_METRIC(crumbled_cells);CS_ADD_METRIC(geometry_deferrals);CS_ADD_METRIC(raster_replays);CS_ADD_METRIC(plan_reuses);
     CS_ADD_METRIC(discovery_ns);CS_ADD_METRIC(terrain_ns);CS_ADD_METRIC(exchange_ns);CS_ADD_METRIC(relocation_ns);
 #undef CS_ADD_METRIC
 #define CS_MAX_METRIC(field) total.field=std::max(total.field,historical_metrics_.field)
@@ -552,6 +552,7 @@ OwnerReadback Coordinator::m4_owner_readback() const noexcept {
 }
 
 Result Coordinator::edit(std::int64_t x, std::int64_t y, Payload value) {
+    strain_.settled();
     if (paused() || microfragment_active()) return finish({Outcome::Fenced, {}, 0, Phase::Empty, "Lab promotion/geometry barrier"});
     if (!resident(x,y)) return finish({Outcome::NotResident});
     // Native authoring eligibility is distinct from fragment eligibility:
@@ -767,7 +768,7 @@ BatchEditResult Coordinator::act_on_shard_batch(std::span<const ShardEditRequest
         out.result=finish({Outcome::GenerationExhausted,first.shard,first.sequence});return out;
     }
     ++next_transaction_;
-    ++metrics_.batch_edits;metrics_.batch_requested_cells+=requests.size();
+    strain_.settled();++metrics_.batch_edits;metrics_.batch_requested_cells+=requests.size();
     const auto started=now_ns();
     const auto done=[&](Outcome outcome,const char* detail) {
         if (!out.stats.target_ns) out.stats.target_ns=now_ns()-started;
@@ -902,7 +903,7 @@ BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::
     }
     if (sequence!=next_transaction_) {out.result=finish({sequence<next_transaction_ ? Outcome::Expired : Outcome::Stale,{},sequence});return out;}
     if (next_transaction_==UINT64_MAX) {out.result=finish({Outcome::GenerationExhausted,{},sequence});return out;}
-    ++next_transaction_;++metrics_.batch_edits;metrics_.batch_requested_cells+=targets.size();
+    strain_.settled();++next_transaction_;++metrics_.batch_edits;metrics_.batch_requested_cells+=targets.size();
     const auto started=now_ns();
     const auto done=[&](Outcome outcome,const char* detail) {
         if (!out.stats.target_ns) out.stats.target_ns=now_ns()-started;
@@ -5115,7 +5116,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     };
     clear_marks(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_);
     clear_marks(ingress_exclusion_,ingress_exclusion_indices_,ingress_exclusion_dense_);
-    relocations_.clear();relief_sources_.clear();grain_sources_.clear();
+    relocations_.clear();relief_sources_.clear();grain_sources_.clear();vented_.clear();
     protected_motion_relocations_.clear();
     // Claims have distinct serials and keep their validated coordinate order
     // throughout planning. Only the sweep list rotates on a retry. Use claim
@@ -5706,6 +5707,17 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
                 fire_opportunity(move.from_x,move.from_y)=0;
             }
         }
+        for (const auto at:vented_) {
+            const auto x=wb.x+static_cast<std::int64_t>(at%wb.width),y=wb.y+static_cast<std::int64_t>(at/wb.width);
+            const auto material=world_->stored_material(x,y);
+            motion_diagnostic_.material_committed=true;
+            if (material==Material::Empty) continue; // It burnt or was named twice.
+            if (material==Material::Fire) fire_opportunity(x,y)=0;
+            // As an edit from outside, which is how the World books a quantity of Water that goes.
+            if (!world_->set_cell_state(x,y,Material::Empty,0,0))
+                return reject(Outcome::Quarantined,"displacement_commit","vented_cell_did_not_commit",at,false);
+            ++accounting_.destroyed[static_cast<std::uint8_t>(material)];++metrics_.vented_cells;
+        }
     } catch (...) {return reject(Outcome::Quarantined,"displacement_commit","relocation_commit_exception",0,false);}
     if(!protected_motion_relocations_.empty()) {
         // Resolve every old index before changing the row-major census. This
@@ -5965,6 +5977,7 @@ Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& r
                             reserve(to);relocations_.push_back({x,y,x+dx,y+dy,inspect_world(x,y)});found=true;
                         }
             }
+            if (!found && vent_ && vented_.size()<vented_.capacity()) {vented_.push_back(at);found=true;}
             if (!found) {refused_at=at;predicate="no_destination_within_radius";return Outcome::DestinationUnavailable;}
             --group.waiting;
         }
@@ -6333,9 +6346,27 @@ void Coordinator::set_strength(bool on) {
     strength_=on && attached_;
     if (!strength_) {strain_=StrainField{};strain_rows_.clear();strain_bodies_.clear();return;}
     const auto b=config_.world_bounds;
-    strain_.configure(b.x,b.y,b.width,b.height);
+    strain_.configure(b.x,b.y,b.width,b.height);strain_.settle(kStrainSettles);
     strain_rows_.assign(static_cast<std::size_t>((b.width+63)/64)*static_cast<std::size_t>((b.height+63)/64),{});
     answer_strain();
+}
+
+std::vector<std::pair<std::int64_t,std::int64_t>> Coordinator::oversize_seams() const {
+    std::vector<std::pair<std::int64_t,std::int64_t>> out;
+    if (!strength_ || quarantined_ || admission_.refused_geometry==0 || !discovery_->complete()) return out;
+    // A piece may turn and still has to fit, so the parts are made a good deal smaller than the most there can be.
+    const auto side=static_cast<std::uint32_t>(std::sqrt(static_cast<double>(config_.limits.max_area)))*3U/4U;
+    std::vector<std::uint32_t> cells;const auto b=config_.world_bounds;
+    for (const auto root:discovery_->roots()) {
+        const auto reason=discovery_->candidate(root).reason;
+        if (reason==AdmissionReason::ComponentCells || reason==AdmissionReason::BoundingBox || reason==AdmissionReason::ShapeLimit)
+            discovery_->seams(root,side,cells);
+        if (cells.size()>=kMaximumEditCells) break;
+    }
+    if (cells.size()>kMaximumEditCells) cells.resize(kMaximumEditCells);
+    out.reserve(cells.size());
+    for (const auto at:cells) out.push_back({b.x+static_cast<std::int64_t>(at%b.width),b.y+static_cast<std::int64_t>(at/b.width)});
+    return out;
 }
 
 // What changed since the last answer: structure, by comparing rows of hard cells; loose

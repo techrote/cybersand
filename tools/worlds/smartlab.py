@@ -28,7 +28,7 @@ def drop_rig(m, x, y, h=230, w=96):
 def clean_room(m, x, y, w=260, h=104, seed=2):
     """white room: racks, two benches, a wall of samples"""
     p, b, d, r = m.P, m.B, m.D, rng(seed); b.rect(x, y-h, w, h, 'ceramic-tile').rect(x, y-22, w, 22, 'polymer-panel'); [lampstrip(d, q, y-h, 48) for q in range(x+24, x+w-50, 90)]; servers(p, x+10, y, 3, 62); [desk(p, q, y, 60, q) for q in (x+84,)]
-    p.rect(x+w-96, y-84, 88, 3, WHITE).rect(x+w-96, y-58, 88, 3, WHITE).rect(x+w-96, y-32, 88, 3, WHITE); [p.rect(q, yy-12, 8, 12, ('morph-gel', 'quartz-crystal', 'memory-mesh', 'branchite', 'uranium-glass', 'synaptech')[int(r.integers(6))]) for yy in (y-84, y-58, y-32) for q in range(x+w-93, x+w-12, 12)]; p.rect(x+w-96, y-84, 3, 84, WHITE).rect(x+w-11, y-84, 3, 84, WHITE); return m
+    p.rect(x+w-96, y-84, 88, 3, WHITE).rect(x+w-96, y-58, 88, 3, WHITE).rect(x+w-96, y-32, 88, 3, WHITE); [p.rect(q, yy-12, 8, 12, ('stained-glass', 'quartz-crystal', 'memory-mesh', 'brass-panel', 'uranium-glass', 'frosted-glass')[int(r.integers(6))]) for yy in (y-84, y-58, y-32) for q in range(x+w-93, x+w-12, 12)]; p.rect(x+w-96, y-84, 3, 84, WHITE).rect(x+w-11, y-84, 3, 84, WHITE); return m
 def stair_hall(m, x, y, h=330, w=150):
     """a floating stair: glass treads cantilevered from a steel mast"""
     p, d = m.P, m.D; cx = x+w//2; p.rect(cx-6, y-h, 12, h, WHITE).rect(cx-2, y-h, 3, h, TRIM)

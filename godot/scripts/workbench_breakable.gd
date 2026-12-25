@@ -60,9 +60,9 @@ func ctl() -> Node:
 	return wb.host.workbench_mechanics
 
 
-# Theatre, towers and the demolition jobs run Structures their own way.
+# The theatre and the demolition jobs run Structures their own way.
 func _busy_elsewhere() -> bool:
-	return [wb.theatre,wb.towers,wb.demolition].any(func(owner_: Variant) -> bool: return is_instance_valid(owner_) and owner_.running())
+	return [wb.theatre,wb.demolition].any(func(owner_: Variant) -> bool: return is_instance_valid(owner_) and owner_.running())
 
 
 func _process(_delta: float) -> void:
