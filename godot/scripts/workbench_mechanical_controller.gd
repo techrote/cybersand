@@ -263,8 +263,6 @@ func enable() -> Dictionary:
 
 	if mixed and (_mixed == null or not _mixed.button_pressed):
 		return _refuse("This Structures route requires an actor-free canvas. Choose Share actor space or load a mechanical scene.")
-	if is_instance_valid(bench.strata) and bench.strata.borrows_play_palette():
-		return _refuse("Layered Strata ownership has not been admitted with Structures. Use an ordinary single-plane canvas.")
 	var extent: Vector2i = Setup.extent_of(bench.applied)
 	if extent.x < 64 or extent.y < 64 or extent.x > MaterialComponent.MAX_WORLD_SIDE or extent.y > MaterialComponent.MAX_WORLD_SIDE or extent.x*extent.y > MaterialComponent.MAX_WORLD_CELLS:
 		return _refuse("Structures takes canvases of 64 to 8192 cells a side, 16 million in all.")

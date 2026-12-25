@@ -34,7 +34,7 @@ const MOST_LOADS := 5
 const DROPS: Array[int] = [22,46,30,58,38] # how far down each load hangs
 const LEDGE := 14
 const MOST_MODULES := 40
-const SIDE := 1024                   # Structures takes canvases up to this.
+const SIDE := 4096
 const GOALS: Array[String] = ["free","climb","fell","escape"]
 
 static var _library: Dictionary = {}
@@ -79,7 +79,7 @@ static func problem(plan: Variant) -> String:
 	for key: Variant in plan: if not key is String or key not in ["version","name","width","stacks","bridges","street","goal"]: return "This tower plan has a field nobody knows."
 	if not plan.get("name","") is String or str(plan.get("name","")).length() > 40: return "A tower's name is up to 40 letters."
 	if library().is_empty(): return "The tower floor library is missing or damaged."
-	if not _whole(plan.get("width"),512,SIDE) or int(plan.width)%64 != 0: return "The lot is 512 to 1024 cells wide, in steps of 64."
+	if not _whole(plan.get("width"),512,SIDE) or int(plan.width)%64 != 0: return "The lot is 512 to 4096 cells wide, in steps of 64."
 	if str(plan.get("street","dry")) not in ["dry","canal"]: return "The street is dry or a canal."
 	var stacks: Variant = plan.get("stacks")
 	if not stacks is Array or stacks.is_empty() or stacks.size() > MOST_STACKS: return "A lot holds 1 to %d stacks." % MOST_STACKS
@@ -119,7 +119,7 @@ static func problem(plan: Variant) -> String:
 		if loads.size()*62 > gap: return "That gantry is too short for its loads: each needs 62 cells."
 	modules += bridges.size()
 	if modules > MOST_MODULES: return "That is %d rooms, roofs and bridges. A lot holds %d." % [modules,MOST_MODULES]
-	if height(plan) > SIDE: return "That is too tall: the lot is 1024 cells high."
+	if height(plan) > SIDE: return "That is too tall: the lot is 4096 cells high."
 	for row: Dictionary in bridges:
 		var y := _deck(0,stacks[int(row.from)],stacks[int(row.to)],int(row.floor))
 		if _meets(0,stacks[int(row.from)],y) < 0 or _meets(0,stacks[int(row.to)],y) < 0: return "A bridge would miss the next stack: %s." % ("the two roofs have to be within half a floor" if int(row.floor) == stacks[int(row.from)].floors.size() else "it is not that tall")
