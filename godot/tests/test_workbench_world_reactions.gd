@@ -34,7 +34,7 @@ func exercise() -> bool:
 	current_scene = host
 	node_added.connect(func(node: Node) -> void: if node.name == "Main" and node.get_script() != null and not node is FocusHost: node.set_script(FocusHost))
 	take(host)
-	var wanted: Array = HAZARDS.keys()
+	var wanted: Array = CasePart.of(HAZARDS.keys())
 	for argument: String in OS.get_cmdline_user_args(): if argument.begins_with("--world="): wanted = [argument.trim_prefix("--world=")]
 	for id: String in wanted: if not await reacts(id): return false
 	return true

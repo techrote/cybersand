@@ -52,6 +52,8 @@ func falls_with_its_tower() -> bool:
 			await spend(1)
 	await spend(260)
 	check(ctl.fault.is_empty() and loose() > 0,"towers come down %s" % ctl.fault)
+	var falling: MultiMeshInstance2D = ui.strata.presenter._worn.effects.pieces
+	check(falling._next > 0 and falling.multimesh.get_instance_transform_2d(falling._next-1) == Transform2D.IDENTITY and falling.multimesh.get_instance_custom_data(0).b > 0.0,"pieces of wall are in the air, where they can be seen")
 	var worn := shown("effects")
 	var lost: int = filled(drawn.effects)-filled(worn)
 	check(lost > 20000,"and their back walls with them: %d cells" % lost)

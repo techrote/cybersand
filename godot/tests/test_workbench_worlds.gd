@@ -3,6 +3,7 @@ extends "res://tests/test_workbench_collapse_theatre.gd"
 ## fault, and lies on a canvas the layered path admits whole. -- --world=ID runs one of them.
 const Maps = preload("res://scripts/workbench_exemplar_maps.gd")
 const Setup_ = preload("res://scripts/workbench_setup.gd")
+const CasePart = preload("res://tests/support/case_part.gd")
 # What is cut out of each: legs, ropes and a floor.
 const WORLDS := {
 	"greenhouse":[Rect2i(1008,1130,74,40)],"chemworks":[Rect2i(850,718,250,16),Rect2i(190,1040,60,60)],
@@ -28,7 +29,7 @@ func exercise() -> bool:
 	current_scene = host
 	node_added.connect(func(node: Node) -> void: if node.name == "Main" and node.get_script() != null and not node is FocusHost: node.set_script(FocusHost))
 	take(host)
-	var wanted: Array = WORLDS.keys()
+	var wanted: Array = CasePart.of(WORLDS.keys())
 	for argument: String in OS.get_cmdline_user_args(): if argument.begins_with("--world="): wanted = [argument.trim_prefix("--world=")]
 	for id: String in wanted: if not await stands_and_falls(id): return false
 	return true

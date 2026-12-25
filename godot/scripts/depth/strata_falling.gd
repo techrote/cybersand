@@ -27,7 +27,9 @@ func mount(source: CyberDepthLayerSurface, extent: Vector2i) -> void:
 	multimesh.use_custom_data = true
 	multimesh.mesh = quad
 	multimesh.instance_count = ROOM
-	for i: int in ROOM: multimesh.set_instance_custom_data(i,Color(0,0,0,0))
+	for i: int in ROOM:
+		multimesh.set_instance_transform_2d(i,Transform2D.IDENTITY) # New ones are all zero, and would draw nothing.
+		multimesh.set_instance_custom_data(i,Color(0,0,0,0))
 	_paint.shader = MOTION
 	_paint.set_shader_parameter("whole",_whole.get_texture())
 	_paint.set_shader_parameter("extent",Vector2(extent))

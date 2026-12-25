@@ -2966,6 +2966,29 @@ void a_still_piece_lets_water_rest() {
     check_population_balance(attached);
 }
 
+// But Lava resting against it goes on burning it. Nothing else keeps that Lava awake.
+void a_still_piece_still_burns() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    Coordinator attached(owner,small_config());
+    bool authored=true;
+    const auto put=[&](int x,int y,int w,int h,Material m) {for (int j=y;j<y+h;++j) for (int i=x;i<x+w;++i) authored=attached.edit(i,j,{m}).outcome==Outcome::Accepted && authored;};
+    put(30,40,12,6,Material::Wood);
+    CHECK(authored);
+    const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted && activate(attached,loose.shard));
+    put(20,46,40,2,Material::Wall);put(24,42,2,4,Material::Wall);put(26,42,4,4,Material::Lava); // Pressed against its side.
+    CHECK(authored);
+    int turns=0;
+    while (attached.accounting().external_ignitions==0 && turns<1200) {
+        CHECK(attached.accept_motion(next_poses(attached)).outcome==Outcome::Accepted);
+        CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+        CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);++turns;
+    }
+    CHECK(attached.accounting().external_ignitions>0);
+}
+
 // Finding room for what a piece pushes aside may cost only so much. Where matter may be lost
 // for want of room the rest is lost then; anywhere else the motion is refused, as it was.
 void a_search_that_costs_too_much_ends() {
@@ -5465,6 +5488,7 @@ int main() {
     a_brim_full_vessel_moves_only_if_it_may_vent();
     large_pieces_fall_alike_on_one_worker_and_many();
     a_still_piece_lets_water_rest();
+    a_still_piece_still_burns();
     a_search_that_costs_too_much_ends();
     what_burns_too_fast_bursts();
     unattached_growth_falls_and_rooted_growth_stays();

@@ -104,6 +104,14 @@ On a World of millions of cells the cost has to follow what changed, not the siz
   its neighbours' Water only when it changed within two cells of them.
 - Heavy liquids keep last tick's runs of every chunk that sleeps.
 - Rectangles are compared only when the circles around them meet.
+- A piece is painted into the grid as runs of cells. Listing them, looking at what they cover
+  and composing the mask is cut into bands of rows for the World's idle workers. The result
+  is the same for any number of workers.
+- Pieces that all lie where they lay are not painted again, and wake nothing around them.
+- A piece remembers when its next cell is due. Until then its chemistry is not looked at.
+- Growth is looked for only in chunks where something that grows was ever written.
+- The strength answer's later parts are worked out by one helper thread beside the next turns
+  (`beside.hpp`), and published on the turn they always were.
 
 `CYBERSAND_OBJECT_SHARD_VERIFY_TERRAIN`, `CYBERSAND_WAVE_VERIFY_DRY_SKIP` and
 `CYBERSAND_HEAD_FLOW_VERIFY_KEPT` make each check what it left out and stop the program
@@ -113,7 +121,12 @@ These are opt-in, because they do change a result or a contract:
 
 - `object_shard_set_strength(on)`: [general strength](../operations/breakable-worlds.md#how-is-it-decided-what-gives).
 - `object_shard_set_vent(on)`: displaced matter with no room anywhere is destroyed and
-  booked, instead of stopping the piece.
+  booked, instead of stopping the piece. The search for room then ends at its budget; the
+  motion is not refused for it.
+- `set_wave_settling(ticks)`: Water no piece has moved through for that long loses its waves.
+  The Workbench's lively Water has next to no damping of its own and would be solved for ever.
+- `object_shard_set_burst(heat)`: [fuel bursts](../operations/breakable-worlds.md#do-gas-and-powder-explode).
+- `intake` in the collapse settings: cells of bounding box and pieces taken in a turn.
 
 - `object_shard_set_geometry_pace(ticks)`: a piece that lost at most 12 cells may
   wait up to that many ticks for its new collision cover. Cells, inventory,

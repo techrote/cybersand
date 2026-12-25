@@ -3239,13 +3239,15 @@ bool World::compose_ordered(std::span<const TransientCompositionCell> immutable_
         const auto row_of = [&](std::size_t r) {
             return r < band.row ? spill_rows + job * 2U * bw : r >= band.end ? spill_rows + (job * 2U + 1U) * bw : mark_rows + r * bw;
         };
-        const auto run = [&](std::int64_t x0, std::int64_t x1, std::int64_t y) {
+        // What a still body covers only marks where something may be eating or burning it.
+        const auto run = [&](std::int64_t x0, std::int64_t x1, std::int64_t y, bool rest = false) {
+            const std::uint8_t touched = rest ? 0U : 1U, beside = rest ? 4U : 2U;
             auto* own = row_of(static_cast<std::size_t>(floor_div(y, block) - by0));
             const auto a = static_cast<std::size_t>(floor_div(x0, block) - bx0), b = static_cast<std::size_t>(floor_div(x1, block) - bx0);
-            for (auto i = a; i <= b; ++i) own[i] |= 1U;
+            for (auto i = a; i <= b; ++i) own[i] |= touched;
             const auto na = static_cast<std::size_t>(floor_div(x0 - 1, block) - bx0), nb = static_cast<std::size_t>(floor_div(x1 + 1, block) - bx0);
             const auto r0 = static_cast<std::size_t>(floor_div(y - 1, block) - by0), r1 = static_cast<std::size_t>(floor_div(y + 1, block) - by0);
-            for (auto r = r0; r <= r1; ++r) { auto* near = row_of(r); for (auto i = na; i <= nb; ++i) near[i] |= 2U; }
+            for (auto r = r0; r <= r1; ++r) { auto* near = row_of(r); for (auto i = na; i <= nb; ++i) near[i] |= beside; }
         };
         const bool whole = band_count == 1;
         const auto first_y = std::max(ry, (by0 + static_cast<std::int64_t>(band.row)) * block);
@@ -3273,19 +3275,19 @@ bool World::compose_ordered(std::span<const TransientCompositionCell> immutable_
             auto* out = state.occupied_indices.data() + offset + from;
             // Kept here, not in the band: the workers' bands share cache lines.
             std::uint16_t high = 0;
-            std::int64_t sx = 0, ex = 0, sy = 0; bool live = false;
+            std::int64_t sx = 0, ex = 0, sy = 0; bool live = false, rest = false;
             for (auto i = from; i < to; ++i) {
                 const auto& cell = cells[i];
                 const auto lx = static_cast<std::uint64_t>(cell.x - rx), ly = static_cast<std::uint64_t>(cell.y - ry);
                 const auto index = static_cast<std::size_t>(ly) * width + static_cast<std::size_t>(lx);
                 if (lx >= width || index >= state.body_ids.size() || state.body_ids[index] != 0U) { band.fine = false; return; }
                 state.body_ids[index] = cell.body_id; *out++ = index; high = std::max(high, cell.body_id);
-                if (at_rest(cell.body_id)) continue;
-                if (live && cell.y == sy && cell.x == ex + 1) { ex = cell.x; continue; }
-                if (live) run(sx, ex, sy);
-                sx = ex = cell.x; sy = cell.y; live = true;
+                const bool still_cell = at_rest(cell.body_id);
+                if (live && cell.y == sy && cell.x == ex + 1 && still_cell == rest) { ex = cell.x; continue; }
+                if (live) run(sx, ex, sy, rest);
+                sx = ex = cell.x; sy = cell.y; live = true; rest = still_cell;
             }
-            if (live) run(sx, ex, sy);
+            if (live) run(sx, ex, sy, rest);
             band.high = std::max(band.high, high);
         };
         put(immutable_gcr, 0); if (band.fine) put(mutable_shards, immutable_gcr.size());
@@ -3338,14 +3340,26 @@ bool World::compose_ordered(std::span<const TransientCompositionCell> immutable_
         for (const auto index : uncovered) covered[index] = 0U;
     }
     if (!fine) { quarantine_external_coupling(); return false; }
+    // Lava, Acid and Fire act on a piece only while they are awake, and beside one that lies
+    // still nothing else keeps them so.
+    const auto bites = [](Material m) { return m == Material::Lava || m == Material::Acid || m == Material::Fire; };
+    const bool biting = quantity_.material_cells[static_cast<std::size_t>(Material::Lava)] != 0U ||
+        quantity_.material_cells[static_cast<std::size_t>(Material::Acid)] != 0U || quantity_.material_cells[static_cast<std::size_t>(Material::Fire)] != 0U;
     for (std::size_t r = 0; r < bh; ++r) for (std::size_t c = 0; c < bw; ++c) {
-        const auto mark = marks[r * bw + c];
-        if (mark == 0U) continue;
+        auto mark = marks[r * bw + c];
+        if (mark == 0U || (mark == 4U && !biting)) continue;
         const auto x = (bx0 + static_cast<std::int64_t>(c)) * block, y = (by0 + static_cast<std::int64_t>(r)) * block;
         const auto at = address(x, y);
         auto* chunk = find_chunk(at.chunk);
         if (chunk == nullptr) continue;
         if ((mark & 1U) != 0U) { wake_wave_chunk_for_body(*chunk); keep_cell_active(x, y, nullptr); }
+        if ((mark & 6U) == 4U && biting && chunk->non_empty_cell_count != 0) {
+            const auto side = std::min(config_.activity_block_size, config_.chunk_size);
+            for (std::int32_t dy = 0; dy < side && (mark & 2U) == 0U; ++dy) {
+                const auto* row = chunk->cells.data() + at.index + static_cast<std::size_t>(dy) * static_cast<std::size_t>(config_.chunk_size);
+                if (std::any_of(row, row + side, [&](const auto& cell) { return bites(cell.material_value()); })) mark |= 2U;
+            }
+        }
         if ((mark & 2U) == 0U || chunk->non_empty_cell_count == 0) continue;
         auto& b = chunk->activity_blocks[static_cast<std::size_t>(at.local_y / config_.activity_block_size) *
             static_cast<std::size_t>(chunk->activity_blocks_per_axis) + static_cast<std::size_t>(at.local_x / config_.activity_block_size)];

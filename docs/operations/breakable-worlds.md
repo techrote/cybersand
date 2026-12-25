@@ -3,7 +3,7 @@ title: Breakable worlds
 status: Current
 document-kind: guide
 scope: The Breakable switch and the six breakable worlds in the Workbench; draft branch claude/skyscrapers
-canonical-for: [breakable-world, general-strength, breakable-world-maps, world-sample-sheets, objectshard-stress-canvas]
+canonical-for: [breakable-world, general-strength, breakable-world-maps, world-sample-sheets, objectshard-stress-canvas, back-walls, fuel-bursts]
 last-reviewed: 2026-12-25
 related-documents: [../architecture/objectshard-under-collapse.md, collapse-theatre.md, ../reference/status-and-roadmap.md]
 ---
@@ -57,6 +57,32 @@ A vessel full to the brim holds a row less once it moves by part of a cell. What
 room then escapes and is counted as destroyed. Without that, one full tank would hold a
 whole building in the air.
 
+## Do the layers behind come down too?
+
+Yes. A back wall holds on to the structure that was drawn around it. Where that structure is
+gone, the wall comes off in ragged patches, a little at a time, and the pieces fall behind
+Play. A blast goes through it. Three things stay:
+
+- what was drawn far from any structure (more than 48 blocks of 8 cells): that is scenery;
+- a wall with nothing drawn behind it, as in a cave, because it would leave a black hole;
+- areas the author keeps.
+
+In the **Strata** panel, *Back walls* says which layers take part: all but the farthest (the
+usual rule), only Rear architecture, every rear layer, or none. *Keep selection* protects the
+selected area. Both are saved with the map and hold at once, also while things are falling.
+The **Back walls** box in the Breakable bar switches it for now; off mends everything. The
+layers themselves are never changed, only their picture.
+
+It is a summary, not a second World: walls behind Play have no weight, hold nothing up and do
+not pile up below.
+
+## Do gas and powder explode?
+
+Fuel gas, flammable vapour, dust and gunpowder still burn cell by cell. When enough of it
+catches fire in one place within a few turns, it also goes off like a blast and leans on what
+stands around it (`burst` in the collapse settings). A flame that creeps along does nothing of
+the kind. Loose pieces are not thrown by it.
+
 ## How were the worlds drawn, and how do I add one?
 
 `tools/worlds/` has a module for each world. Its elements are functions; its `SHEETS` put
@@ -85,25 +111,29 @@ ropes or a floor; the numbers are for the six seconds after it.
 
 | World | Standing | Falling, average | Longest frame |
 | --- | --- | --- | --- |
-| Smart-Material Lab | 16.6 ms | 16 ms | 20 ms |
-| Chemical Works | 16.4 ms | 17 to 20 ms | 78 ms |
-| Arsenal | 16.4 ms | 23 to 33 ms | 213 ms |
-| Greenhouse | 17.0 ms | 28 to 38 ms | 374 ms, before the last change |
-| Freight Terminal | 16.4 ms | 29 to 35 ms | 116 ms |
-| Hydrofarm | 16.6 ms | 33 to 43 ms | 137 ms |
-| The Last City 1 | 16.5 ms | 19 to 23 ms | 69 ms |
-| The Last City 5 | 19.9 ms | 63 to 73 ms | 248 ms, before the last change |
+| Smart-Material Lab | 16.5 ms | 16 ms | 41 ms |
+| Chemical Works | 16.4 ms | 16 to 17 ms | 78 ms |
+| Arsenal | 16.5 ms | 16 to 22 ms | 108 ms |
+| The Last City 1 | 16.5 ms | 16 to 18 ms | 45 ms |
+| Greenhouse | 16.8 ms | 18 to 28 ms | 95 ms |
+| Freight Terminal | 16.5 ms | 18 to 28 ms | 93 ms |
+| The Last City 3 | 16.5 ms | 18 to 33 ms | 98 ms |
+| Hydrofarm | 16.6 ms | 27 to 37 ms | 99 ms |
+| The Last City 5 | 18 to 19 ms | 25 to 59 ms | 204 to 240 ms |
 
-The longest frame is the moment a large cut lets go: the solver's price for a body grows with
-the cube of its shapes, so a piece gets at most 160, and what a cut frees comes in over a few
-turns. What is left is mostly drawing very large pieces into the grid every turn.
+The first of the two averages is where a fall ends, the second its worst second and a half.
+The longest frame is the moment large pieces are born: each one rebuilds the ground it leaves,
+so at most two a turn are, and a cut lets go over a few frames.
+
+What still costs most is Water on the move in the Hydrofarm, about 14 ms of its turn, and in
+the largest city the ground shapes behind its largest pieces.
 
 ## What is not done?
 
-- The numbered routes in the six worlds are drawn, not proven. On foot they are blocked:
-  posts and legs reach the ground, and on one plane that is a wall. The lander gets round
-  most of it, and a blast through the rest.
-- The top stress levels do not hold 60 frames a second while everything falls.
+- The numbered routes in the six worlds are placeholders. On foot they are blocked: posts
+  and legs reach the ground. The owner sets the routes by hand later.
+- The Hydrofarm, the busiest seconds of the Greenhouse and the Freight Terminal, and the
+  larger stress levels do not hold 60 frames a second.
 - A save holds the authored start, not a collapse half way.
 - Ropes are thin steel: they hang and break, they do not swing.
 - Living trees do not topple as pieces.
@@ -113,7 +143,14 @@ turns. What is left is mostly drawing very large pieces into the grid every turn
 
 - `godot/tests/test_workbench_worlds.gd`: each world stands untouched, is cut, comes down
   without a fault and lets go (`--world=ID` for one).
+- `godot/tests/test_workbench_world_reactions.gd`: eleven hazards in the six worlds, each set
+  off and counted: gas, powder and dust burst, acid, lava, sand and water run out, timber and
+  fusible plates go (`--world=ID` for one).
+- `godot/tests/test_workbench_back_walls.gd`, `native/tests/test_layer_wear.cpp`: walls go with
+  their tower, the sky and kept areas stay, the layer is unchanged, one switch mends it.
 - `native/tests/test_object_shard_strain.cpp`: standing, giving, settling.
 - `native/tests/test_object_shard_admission.cpp`: the walk from a cut against a flood fill
   of every cell; an oversize part at its thinnest.
-- `native/tests/test_object_shard_coordinator.cpp`: a brim-full vessel, with and without venting.
+- `native/tests/test_object_shard_coordinator.cpp`: a brim-full vessel, with and without venting;
+  large pieces on one worker and on four; Water beside a still piece coming to rest; a search
+  that costs too much; bursts.

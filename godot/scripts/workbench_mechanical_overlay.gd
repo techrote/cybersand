@@ -40,7 +40,17 @@ func _ready() -> void:
 	z_index = 40
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
+# Pieces end where the World's picture does, not at the edge of the panel around it. A
+# Control clips to its own rectangle; this narrows that to the picture's.
+var _framed := Rect2()
+
+func _frame() -> void:
+	if host == null or not is_instance_valid(host): return
+	_framed = host.view_content_rect().intersection(Rect2(Vector2.ZERO,size))
+	RenderingServer.canvas_item_set_custom_rect(get_canvas_item(),true,_framed)
+
 func _process(_delta: float) -> void:
+	if host != null and is_instance_valid(host) and _framed != host.view_content_rect().intersection(Rect2(Vector2.ZERO,size)): _frame()
 	if _rows.is_empty() or _textures.size() == _rows.size(): return
 	var mapping := _mapping()
 	if mapping.is_finite(): layer.frame(mapping,not host.paused)
@@ -112,6 +122,7 @@ func _draw_pieces() -> void:
 	_pieces.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 func _draw() -> void:
+	_frame()
 	_pieces.queue_redraw()
 	var mapping := _mapping()
 	if not mapping.is_finite(): return

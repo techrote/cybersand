@@ -30,6 +30,10 @@ Pictures and their canvases are in [samples](samples/).
 | B6 | Resin hardens in its vessel | Chemical works, hot reactor | `nano-feed` for its colour | A reactor charge that stays liquid while stirred or warm. Example: one reactor running, one left to go cold |
 | B7 | Only glazed lining and plain Wall hold acid, and one bare cell of anything else drains the tank | Chemical works, first version: 122,000 cells eaten in 7 seconds | A lining added automatically by the drawing kit | Acid-proof glass and steel looks, so a lab beaker can hold it. Example: a bench with six beakers of acid |
 | B8 | Living crystal has no resting size: a thumb of it on a shelf grew until it carried the floor above, and brought it down | Smart-material lab, clean rooms | Inert samples; live crystal only in its own cell | A dormant form that wakes on touch, heat or a pulse. Example: a shelf of twenty, one woken |
+| B9 | Nothing explodes by itself: gas and powder burn cell by cell, at one speed, sealed or not | Gas sphere, shells, dust silo | A burst rule outside the materials, by how fast fuel catches fire | Fuels with their own speed and force, and a difference between sealed and open. Example: the same gas in an open tray, a closed sphere and a pipe |
+| B10 | Acid eats concrete, cobblestone and earth alike and at once, so one leak undermines a whole plant within seconds | Chemical works, acid tank | None | Resistance by material, and acid that is spent by what it eats. Example: one litre on six floors |
+| B11 | Lava poured on a cold floor stays liquid and does not skin over | Arsenal, ladles | None | A crust that forms, cracks and glows. Example: a ladle poured on concrete, sand and water |
+| L9 | Broken walls end in clean steps: no rebar, lath or insulation at the edge, in Play or behind it | Every torn back wall | Ragged edge of the same material | Broken-edge looks by wall type. Example: brick, tile, panel and concrete, each torn in half |
 
 ## To check: the worlds still to come
 
