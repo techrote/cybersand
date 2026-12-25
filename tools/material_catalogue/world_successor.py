@@ -25,17 +25,17 @@ import expansion_successor
 MISSION = "OBJECTSHARD-WORLD-25"
 PREDECESSOR = "b7b9a0092d76926319fb8d2716094d4ab42ddc23"
 RECORD = "docs/audits/2026-12-25-objectshard-world-25-source-transition.md"
-SOURCE_COMMIT: str | None = "2a80b2756eb4a581d2fb7e5dfd3db1ebb89d6608"
+SOURCE_COMMIT: str | None = "307a6f2a3539981536c77075bf301ea5d034d49e"
 # Written once, after the source commit exists. A later change needs its own successor.
 CHANGED: dict = {
     "native/include/cybersand/material_mechanical_compat.hpp":
         "0a71452598013b89f4632d5cc984184545b82132220908fa00808a1124606b66",
     "native/include/cybersand/world.hpp":
-        "73445a4f39b0a7a658af8bc4137e7c4ff562f41fab75414a168ec9301fd464e1",
+        "81db7555a8c059cad2eec1ca57837db8608dd67ccde7313a3fcc21403f013bd4",
     "native/src/world.cpp":
-        "92e4987395eb102f2b49fa979e252ebc24f268932fd8809a14265020da89ab18",
+        "d7946d8fa0cb27b951593031b93d43d0a09ca9a0445a5e0079a4dab29e96fe2f",
     "native/src/world_wave.inc":
-        "e2c2cbebe63f64a8ebeb25211e016e3e27ca7bb24fe9270b9aa91dab52b4704d",
+        "9750d63616a50a5a9df2f9099e4cdfbad0525b813c268c99a681ea3de5801d26",
     "native/tests/test_material_mechanical_descriptor.cpp":
         "5737a385101d1648b4e48b9c0f4277ec0269226310c7d986b35c010c2561c8d7",
 }

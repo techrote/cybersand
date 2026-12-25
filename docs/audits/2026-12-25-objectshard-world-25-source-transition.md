@@ -8,7 +8,7 @@ scope: Recorded source-only boundary; no execution or acceptance authority
 
 - Mission: **OBJECTSHARD-WORLD-25**.
 - Predecessor, main after the Collapse Theatre was merged: `b7b9a0092d76926319fb8d2716094d4ab42ddc23`.
-- Reviewed source checkpoint: `2a80b2756eb4a581d2fb7e5dfd3db1ebb89d6608`; tree `09d8b72196b07174773b8793a7724c2b9a2f6eb0`.
+- Reviewed source checkpoint: `307a6f2a3539981536c77075bf301ea5d034d49e`; tree `e58ef94a6ade57ac46ee8634ed5d344379bfe14f`.
 - Source checkpoint the predecessor's own gate admits: `14f2192c0d41a9001534be802b640bfa5833a113`.
 
 ## What is admitted
@@ -32,6 +32,9 @@ that is the source they describe.
 | The World can be read in blocks for general strength, and says which blocks are awake or covered by pieces. | Used when strength is on |
 | Wave Flow leaves a chunk alone when it and its neighbours hold no Water, and a dry chunk stirs its neighbours' Water only from within two cells. | Yes; Water at rest may fall asleep sooner next to moving dry matter |
 | Heavy liquids keep last tick's runs of sleeping chunks. | Yes; same answers |
+| A piece that covers what it covered wakes nothing but Lava, Acid and Fire beside it. | Yes, with Structures; Water and powders beside a resting piece fall asleep |
+| Water no piece has moved through for a while loses its waves (`set_wave_settling`). | No; the collapse settings ask for three seconds |
+| The mask of the pieces is composed in bands of rows by idle workers; rows with nothing to run are passed over; growth is looked for only where something that grows was written. | Yes; same answers |
 
 ## What this does not claim
 
@@ -43,7 +46,7 @@ checks and measurements are in [Breakable worlds](../operations/breakable-worlds
 | Protected input | Predecessor LF SHA-256 | Admitted LF SHA-256 |
 | --- | --- | --- |
 | `native/include/cybersand/material_mechanical_compat.hpp` | `d0912982e67ec5b04d83d15d686d051971f3b68042ceecb4083c8aaf1dd1e374` | `0a71452598013b89f4632d5cc984184545b82132220908fa00808a1124606b66` |
-| `native/include/cybersand/world.hpp` | `0435ce79dc2df485d19491141174304096d4d636f95151bc44d5ea98e6b41c9c` | `73445a4f39b0a7a658af8bc4137e7c4ff562f41fab75414a168ec9301fd464e1` |
-| `native/src/world.cpp` | `67f784ef2234ffaed06de87821dbb097e5e81b63f25bb82170971c688e93f91b` | `92e4987395eb102f2b49fa979e252ebc24f268932fd8809a14265020da89ab18` |
-| `native/src/world_wave.inc` | `96b6d17ee3e9381d59e884588f764eb4d3fd51c1a3f5a9f2a5ca7fed82b92dc8` | `e2c2cbebe63f64a8ebeb25211e016e3e27ca7bb24fe9270b9aa91dab52b4704d` |
+| `native/include/cybersand/world.hpp` | `0435ce79dc2df485d19491141174304096d4d636f95151bc44d5ea98e6b41c9c` | `81db7555a8c059cad2eec1ca57837db8608dd67ccde7313a3fcc21403f013bd4` |
+| `native/src/world.cpp` | `67f784ef2234ffaed06de87821dbb097e5e81b63f25bb82170971c688e93f91b` | `d7946d8fa0cb27b951593031b93d43d0a09ca9a0445a5e0079a4dab29e96fe2f` |
+| `native/src/world_wave.inc` | `96b6d17ee3e9381d59e884588f764eb4d3fd51c1a3f5a9f2a5ca7fed82b92dc8` | `9750d63616a50a5a9df2f9099e4cdfbad0525b813c268c99a681ea3de5801d26` |
 | `native/tests/test_material_mechanical_descriptor.cpp` | `6283714dce3e15cc1f6133a32fb93487a89b13fa1545091778c80e8cb043e469` | `5737a385101d1648b4e48b9c0f4277ec0269226310c7d986b35c010c2561c8d7` |
