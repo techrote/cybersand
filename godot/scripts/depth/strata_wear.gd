@@ -33,6 +33,7 @@ func begin(bench: Control, world: Object) -> bool:
 		var behind: Array = ORDER.slice(_slot(id)+1).filter(func(far: String) -> bool: return presenter.effective_visible(far) and presenter._accepted.has(far)) \
 			.map(func(far: String) -> PackedByteArray: return presenter._surfaces[far].cell_image.get_data())
 		return world.layer_wear_begin(_slot(id),presenter.extent,presenter._surfaces[id].cell_image.get_data(),keep,behind))
+	for id: String in _layers: presenter.ready_to_wear(id)
 	return not _layers.is_empty()
 
 

@@ -1162,7 +1162,7 @@ private:
     void scan_head_runs(HeadScan& scan) const;
     std::uint32_t growth_pace_ = 0;
     std::uint32_t wave_settle_after_ = 0;
-    static constexpr std::int32_t kSettleDampShift = 8, kSettleStick = 2048, kSettleHead = 8;
+    static constexpr std::int32_t kSettleDampShift = 8, kSettleStick = 2048, kSettleHead = 8, kSettleLidShift = 4;
     std::array<std::uint8_t, 256> may_run_{}; // By material, renewed every tick.
     RectI64 growth_anchor_region_{};
     std::vector<std::uint8_t> growth_anchor_, growth_seen_;

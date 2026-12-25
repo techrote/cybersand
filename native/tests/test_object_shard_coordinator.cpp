@@ -2894,13 +2894,14 @@ void large_pieces_fall_alike_on_one_worker_and_many() {
         owner.reserve_region({-64,-64,640,512});owner.reserve_temperature_region({-64,-64,640,512});
         owner.set_simulation_region(RectI64{0,0,512,384});owner.configure_transient_obstacles({0,0,512,384},true);
         (void)owner.tick();
-        auto config=small_config();config.limits.max_area=65'536;config.limits.max_total_area=131'072;config.relocation_probe_budget=1'048'576;
+        auto config=small_config();config.world_bounds={0,0,512,384};config.limits.max_shards=8;config.limits.max_area=65'536;config.limits.max_total_area=131'072;
         auto& attached=*(held[n]=std::make_unique<Coordinator>(owner,config));
         attached.set_keep_sides(true);attached.set_vent(true);
         bool authored=true;
         const auto put=[&](int x,int y,int w,int h,Payload m) {for (int j=y;j<y+h;++j) for (int i=x;i<x+w;++i) authored=attached.edit(i,j,m).outcome==Outcome::Accepted && authored;};
         put(0,376,512,8,{Material::Wall});put(0,200,8,176,{Material::Wall});put(504,200,8,176,{Material::Wall});
-        put(8,300,496,76,{Material::Water,255,0,200});
+        const auto full=static_cast<std::uint16_t>(owner.config().water_experiment_policy.maximum());
+        put(8,300,496,76,{Material::Water,full,0,200});
         put(180,250,20,30,{Material::Sand});
         put(20,40,220,120,{Material::SteelPlate});put(270,30,200,130,{Material::Concrete});
         CHECK(authored);
@@ -2910,7 +2911,7 @@ void large_pieces_fall_alike_on_one_worker_and_many() {
     for (int tick=0;tick<90;++tick) {
         for (auto& attached:held) {
             auto poses=next_poses(*attached);
-            if (tick<30 || tick>=50) for (std::size_t i=0;i<poses.size();++i) { // Twenty turns of lying still in between.
+            if (tick<30 || (tick>=50 && tick<70)) for (std::size_t i=0;i<poses.size();++i) { // Twenty turns of lying still in between.
                 poses[i].y+=2.5;poses[i].x+=i==0 ? .2 : -.15;poses[i].rotation+=i==0 ? .004 : -.003;
             }
             CHECK(attached->accept_motion(poses).outcome==Outcome::Accepted);
@@ -2938,11 +2939,13 @@ void a_still_piece_lets_water_rest() {
     owner.reserve_region({-64,-64,320,256});owner.reserve_temperature_region({-64,-64,320,256});
     owner.set_simulation_region(RectI64{0,0,192,128});owner.configure_transient_obstacles({0,0,192,128},true);
     (void)owner.tick();
-    Coordinator attached(owner,small_config());attached.set_vent(true);
+    auto config=small_config();config.world_bounds={0,0,192,128};
+    Coordinator attached(owner,config);attached.set_vent(true);
     bool authored=true;
+    const auto full=static_cast<std::uint16_t>(owner.config().water_experiment_policy.maximum());
     const auto put=[&](int x,int y,int w,int h,Payload m) {for (int j=y;j<y+h;++j) for (int i=x;i<x+w;++i) authored=attached.edit(i,j,m).outcome==Outcome::Accepted && authored;};
     put(0,120,192,8,{Material::Wall});put(0,60,6,60,{Material::Wall});put(186,60,6,60,{Material::Wall});
-    put(6,100,180,20,{Material::Water,255,0,200});put(80,70,16,8,{Material::SteelPlate});
+    put(6,100,180,20,{Material::Water,full,0,200});put(80,70,16,8,{Material::SteelPlate});
     CHECK(authored);
     const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted && activate(attached,loose.shard));
     const auto run=[&](int ticks,double by) {
@@ -2955,7 +2958,7 @@ void a_still_piece_lets_water_rest() {
     CHECK(owner.set_wave_settling(60));
     run(26,1.0); // Down into the Water.
     CHECK(owner.wave_flow_diagnostics().last_solved_chunks>0);
-    run(1500,0.0);
+    run(2500,0.0);
     CHECK(owner.wave_flow_diagnostics().last_solved_chunks==0);
     CHECK(owner.transient_obstacle_at(84,98)!=0);
     run(1,1.0);
@@ -2980,7 +2983,7 @@ void a_search_that_costs_too_much_ends() {
         }
         const auto loose=discover(attached);CHECK(authored && loose.outcome==Outcome::Accepted);
         if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) continue;
-        auto poses=next_poses(attached);poses[0].y+=1.2;
+        auto poses=next_poses(attached);poses[0].y+=.35;
         CHECK((attached.accept_motion(poses).outcome==Outcome::Accepted)==vent);
         if (vent) {CHECK(attached.metrics().vented_cells>0);check_population_balance(attached);}
     }

@@ -1898,7 +1898,7 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                 // absorbed instead of ringing at the solver's low damping.
                 const auto speed = std::abs(previous);
                 const auto damping = previous == 0 ? 0
-                    : (previous > 0 ? 1 : -1) * std::max(1, speed >> (speed < calm ? calm_damp_shift : damp_shift));
+                    : (previous > 0 ? 1 : -1) * std::max(1, speed >> (speed < calm ? calm_damp_shift : rested && code == WaveChunk::kGainConfined ? std::min(damp_shift, kSettleLidShift) : damp_shift));
                 auto gain = code == WaveChunk::kGainConfined ? tuning.gain_confined : tuning.gain;
                 // Depth class two starts at three responding rows in each
                 // stack. A dry or thin advancing front always uses ordinary gain.
@@ -1936,7 +1936,10 @@ void World::wave_flux_task(std::size_t task_index) noexcept {
                 // Rest rule: one unit cannot level a one-unit step (it only
                 // flips it), so a small flux across such a step is discarded.
                 // Larger flux retains its wave inertia until damping calms it.
-                if (a != 0 && b != 0 && std::abs(head) <= rest_head && std::abs(flux) < stick) flux = 0;
+                // Under a lid a head is overfill many times over, and rings at the least of it.
+                // Once rested, that pressure counts as even within a couple of its own steps.
+                const auto even = rested && code == WaveChunk::kGainConfined ? std::max(rest_head, 2 * config_.wave_flow.stiffness) : rest_head;
+                if (a != 0 && b != 0 && std::abs(head) <= even && std::abs(flux) < stick) flux = 0;
                 // A resting exposed stack can discharge under its own head even
                 // when the ordinary restoring gain is zero. Dry and blocked
                 // receivers still go through the open-face test below.

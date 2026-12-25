@@ -408,16 +408,22 @@ func relief_planes() -> Dictionary:
 const Falling = preload("res://scripts/depth/strata_falling.gd")
 var _worn := {} # id -> {"whole": the cells as accepted, "packets", "pieces": what falls}
 
+## Gets a layer ready to wear: its picture and cells as they are now are kept, so that the
+## first piece to fall costs no more than any other.
+func ready_to_wear(id: String) -> void:
+	if not _surfaces.has(id) or _worn.has(id): return
+	var surface: CyberDepthLayerSurface = _surfaces[id]
+	var falling := Falling.new()
+	falling.name = "Falling_"+id
+	_drawables[id].add_child(falling)
+	falling.mount(surface,extent)
+	_worn[id] = {"whole":surface.cell_image.duplicate(),"packets":surface.accepted_packets,"pieces":falling}
+
+
 ## Cuts `rectangles` out of a rear layer and lets `pieces` of the same picture fall from it.
 func wear_layer(id: String, rectangles: PackedInt32Array, cells: PackedByteArray, pieces: PackedInt32Array, turn: int) -> void:
-	if not _surfaces.has(id): return
+	if not _worn.has(id): return
 	var surface: CyberDepthLayerSurface = _surfaces[id]
-	if not _worn.has(id):
-		var falling := Falling.new()
-		falling.name = "Falling_"+id
-		_drawables[id].add_child(falling)
-		falling.mount(surface,extent)
-		_worn[id] = {"whole":surface.cell_image.duplicate(),"packets":surface.accepted_packets,"pieces":falling}
 	surface.cut_cells(rectangles,cells)
 	if not _drawables[id].visible: surface.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_worn[id].pieces.drop(pieces,turn)
