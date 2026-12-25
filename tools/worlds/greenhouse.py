@@ -110,6 +110,7 @@ def draw():
     [P.rect(q, G-14, 60, 14, 'red-brick').rect(q+3, G-12, 54, 8, LOAM) and D.rect(q+3, G-12, 54, 1, 'living-lattice') and crop(P, q+3, q+57, G-12, rng(q), None, 1.5) for q in (836, 1560)]; cloche(m, 1846, G, 70, 120, 8)
     fallen_rib(m, 1516, G, 200, 5); fallen_rib(m, 1500, G-0, 120, 15); [P.poly([(q, G-10), (q+14, G-10), (q+hh//4, G-10-hh)], 'frosted-glass') for q, hh in ((1610, 60), (1640, 92), (1690, 48), (1890, 70))]
     # ---- the course
+    backing(m, G+6)
     m.view = [40, G-250, 480, 270]; m.actor('acrobat', 150, G-12)
     m.step('Into the racks', 196, G-250, 150, 60, 'Climb the trays: every other one leaves a gap.'); m.step('The tall rack', 640, top(2)-40, 180, 60, 'Two catwalks further up.'); m.step('Over the pier', 1016, top(2)-60, 66, 90, 'Mind the header tank. It is full.'); m.step('The wreck', 1500, G-120, 220, 110, 'Down through what is left of the roof.'); m.step('Last light', 1838, G-130, 90, 130, 'One cloche still has power.')
     m.fx('motes', 'D', 150, 200, 860, 1000, AM, 60, 6., .5) if False else None

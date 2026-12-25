@@ -11,6 +11,10 @@ const FOLDER := "res://data/exemplar_maps"
 # they stop dead. The maps hand them over with the existing "no tool" loadout. Pick another in Actor settings any time.
 const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 const MAPS := [
+	["arsenal","The Arsenal · breakable","A mountain with a weapons works inside it: foundry, assembly line, laboratory tower, a rail range on the ridge and three rockets in the rock. Best with Lighting on."],
+	["hydrofarm","The Hydrofarm Bunkers · breakable","Four levels of glowing raceways under a dead hill, a lift shaft through the middle, and a reservoir behind one wall. Best with Lighting on."],
+	["smartlab","The Smart-Material Lab · breakable","A white tower round a glass atrium with something hung in the middle of it. Test ranges, clean rooms and four sealed vaults. Best with Lighting on."],
+	["freight","The Freight Terminal · breakable","A loaded ship, a quay crane, a yard, silos and a rope of ore buckets a mile long. Everything hangs from something. Best with Lighting on."],
 	["chemworks","The Chemical Works · breakable","Spheres, columns, reactors and a laboratory, all full and all connected. Pick one bolt. Best with Lighting on."],
 	["greenhouse","The Shattered Greenhouse · breakable","Climb the growing racks of a glass cathedral, cross to the nave that came down, and bring down the rest. Best with Lighting on."],
 	["overhang","Overhang · four-machine relay","A city hung over a drowned turbine hall. Roll, sail, drive and fly it: light the circuit and a real pump drains the road. Best with Lighting on."],

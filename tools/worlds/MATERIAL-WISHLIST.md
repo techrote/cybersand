@@ -26,6 +26,9 @@ Pictures and their canvases are in [samples](samples/).
 | B2 | Crops beside water have no full-grown height, and filled the racks | Greenhouse, first version | No real water near crops | Crops that stop at a set height, then wilt when dry. Example: one bed wet, one dry, one flooded |
 | B3 | Aluminium, brass, copper and gold all crumble into red rust | Every broken metal, by the shared debris rule | None | Filings by metal: bright, yellow, green. Example: six metals struck side by side |
 | B4 | Plants are not structure, so they are left behind or shed when the tray under them falls | Rack collapse | None | Rooted plants that ride their piece. Example: a tray falling 200 cells with its crop still on it |
+| B5 | Nothing flammable and airy can be stored but fuel gas: vapour evaporates in its tank within seconds, steam turns to water, and all of it costs time while it does | Chemical works, spheres and bottles | `fuel-gas` everywhere | Pressurised gases that keep while sealed and act once released. Example: a rack of five different bottles, untouched for 5 minutes, then cut one by one |
+| B6 | Resin hardens in its vessel | Chemical works, hot reactor | `nano-feed` for its colour | A reactor charge that stays liquid while stirred or warm. Example: one reactor running, one left to go cold |
+| B7 | Only glazed lining and plain Wall hold acid, and one bare cell of anything else drains the tank | Chemical works, first version: 122,000 cells eaten in 7 seconds | A lining added automatically by the drawing kit | Acid-proof glass and steel looks, so a lab beaker can hold it. Example: a bench with six beakers of acid |
 
 ## To check: the worlds still to come
 

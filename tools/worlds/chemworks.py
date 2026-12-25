@@ -21,7 +21,7 @@ def column_still(m, x, y, h=430, w=46):
     for k, yy in enumerate(range(y-24, y-h+16, -24)): p.rect(x+5 if k % 2 else x+15, yy, w-20, 3, 'copper'); p.rect(x+6 if k % 2 else x+16, yy-4, w-22, 4, (OIL, OIL, BRINE)[k % 3])
     for k, yy in enumerate(range(y-90, y-h+20, -88)): a = x-34 if k % 2 else x+w; p.rect(a, yy, 34, 4, GRATE); p.line([(a if k % 2 else a+33, yy+3), (x if k % 2 else x+w-1, yy+26)], MATTE, 3); rail(d, a, yy, 34, AM)
     p.rect(x+w, y-h+18, 34, 8, 'copper-pipe').rect(x+w+26, y-h+18, 8, 40, 'copper-pipe'); p.rect(x+w+4, y-h+58, 60, 30, 'copper').rect(x+w+9, y-h+63, 50, 20, OIL); p.line([(x+w-1, y-h+124), (x+w+34, y-h+88)], MATTE, 4); d.rect(x+w//2-1, y-h+10, 2, h-34, MATTE); beacon(d, x+w//2, y-h-12); return m
-def reactor_vessel(m, x, y, w=130, h=170, fluid='resin', hot=True):
+def reactor_vessel(m, x, y, w=130, h=170, fluid='nano-feed', hot=True):
     """a stirred reactor hung in a frame, with a jacket that keeps it cold"""
     p, d = m.P, m.D; [p.rect(q, y-h, 9, h, OXIDE) for q in (x, x+w-9)]; ibeam(p, x-8, y-h+26, w+16, 10, OXIDE, MATTE); cx = x+w//2; a = 38
     p.rect(cx-a, y-h+12, 2*a, h-70, EDGE).ell(cx, y-h+12, a, 18, EDGE).ell(cx, y-58, a, 26, EDGE); p.rect(cx-a+4, y-h+14, 2*a-8, h-72, 'salt').ell(cx, y-58, a-4, 22, 'salt'); p.rect(cx-a+8, y-h+12, 2*a-16, h-70, EDGE).ell(cx, y-58, a-8, 18, EDGE) if False else None
@@ -36,7 +36,7 @@ def fume_lab(m, x, y, w=300, h=112, seed=4):
     """a wet lab: two hoods, benches of glassware, a shelf of reagents, a shower"""
     p, b, d, r = m.P, m.B, m.D, rng(seed); b.rect(x, y-h, w, h, 'ceramic-tile').rect(x, y-46, w, 2, 'zinc-sheet'); p.rect(x, y-h-8, w, 8, 'reinforced-concrete'); lampstrip(d, x+30, y-h, 60); lampstrip(d, x+190, y-h, 60)
     for q in (x+12, x+112): p.rect(q, y-h+14, 78, 5, EDGE).rect(q, y-h+14, 4, 70, EDGE).rect(q+74, y-h+14, 4, 70, EDGE).rect(q+30, y-h, 18, 14, 'zinc-sheet'); d.rect(q+4, y-h+19, 70, 34, 'dark-glass').rect(q+4, y-h+19, 70, 2, LED); p.rect(q, y-30, 78, 5, 'slate').rect(q+3, y-25, 72, 25, 'painted-steel')
-    for q, f in ((x+22, 'resin'), (x+44, BRINE), (x+64, 'nano-feed'), (x+122, 'crystal-solution'), (x+146, 'resin'), (x+168, SLUDGE)): flask(p, q, y-30, f)
+    for q, f in ((x+22, 'nano-feed'), (x+44, BRINE), (x+64, 'nano-feed'), (x+122, 'crystal-solution'), (x+146, 'nano-feed'), (x+168, SLUDGE)): flask(p, q, y-30, f)
     p.rect(x+206, y-30, 84, 5, 'slate').rect(x+210, y-25, 6, 25, MATTE).rect(x+280, y-25, 6, 25, MATTE); screen(d, x+216, y-58, 30, 20, 3); [p.rect(x+206, yy, 84, 3, 'oak-timber') for yy in (y-84, y-66)]; [p.rect(q, yy-10, 6, 10, ('stained-glass', 'dark-glass', 'frosted-glass', 'dark-glass@glass-amber')[int(r.integers(4))]) for yy in (y-84, y-66) for q in range(x+209, x+286, 9)]; return m
 def flask(p, x, y, fluid, s=14):
     """a glass vessel standing on row y"""
@@ -44,7 +44,7 @@ def flask(p, x, y, fluid, s=14):
 def cryo_farm(m, x, y, n=5, h=120):
     """liquid gas bottles in a caged bay"""
     p, d = m.P, m.D
-    for k in range(n): q = x+8+k*34; p.rect(q, y-h, 26, h, 'aluminium-panel').ell(q+13, y-h, 13, 9, 'aluminium-panel').rect(q+4, y-h+4, 18, h-8, (GAS, VAP, GAS)[k % 3]); p.rect(q+10, y-h-14, 6, 8, 'brass-panel'); d.rect(q, y-h+20, 26, 7, (LR, CY, AM)[k % 3]).rect(q+2, y-12, 22, 3, 'frosted-glass')
+    for k in range(n): q = x+8+k*34; p.rect(q, y-h, 26, h, 'aluminium-panel').ell(q+13, y-h, 13, 9, 'aluminium-panel').rect(q+4, y-h+4, 18, h-8, GAS); p.rect(q+10, y-h-14, 6, 8, 'brass-panel'); d.rect(q, y-h+20, 26, 7, (LR, CY, AM)[k % 3]).rect(q+2, y-12, 22, 3, 'frosted-glass')
     pipe(p, [(x, y-h-16), (x+n*34+8, y-h-16)], 'copper-pipe', 6, 'brass-panel', 'bronze'); d.rect(x, y-h+40, n*34+10, 1, 'chainlink'); return m
 def flare(m, x, y, h=420):
     """the flare stack, guyed, always burning"""
@@ -57,7 +57,7 @@ def drum_store(m, x, y, seed=3, n=9):
     """drums, two rows and a third where someone stopped caring"""
     p, r = m.P, rng(seed)
     for row in range(3):
-        for k in range(n-row*2): q = x+k*21+row*21+(int(r.integers(0, 4)) if row else 0); yy = y-row*28; c = ('painted-steel', OXIDE, 'zinc-sheet', BAND)[int(r.integers(4))]; p.rect(q, yy-28, 19, 28, c).rect(q+3, yy-25, 13, 22, 'glazed-lining').rect(q+5, yy-23, 9, 18, (OIL, SLUDGE, ACID, VAP, OIL)[int(r.integers(5))]); [m.D.rect(q, yy-k, 19, 2, c).rect(q, yy-k, 19, 1, 'aluminium-panel') for k in (28, 19, 10)]
+        for k in range(n-row*2): q = x+k*21+row*21+(int(r.integers(0, 4)) if row else 0); yy = y-row*28; c = ('painted-steel', OXIDE, 'zinc-sheet', BAND)[int(r.integers(4))]; p.rect(q, yy-28, 19, 28, c).rect(q+3, yy-25, 13, 22, 'glazed-lining').rect(q+5, yy-23, 9, 18, (OIL, SLUDGE, ACID, GAS, OIL)[int(r.integers(5))]); [m.D.rect(q, yy-k, 19, 2, c).rect(q, yy-k, 19, 1, 'aluminium-panel') for k in (28, 19, 10)]
     return m
 def scaffold(m, x, y, h, w=96, step=28, paint=OXIDE):
     """the way up: a stair tower of short landings, left and right by turns, each a jump from the last"""
@@ -98,7 +98,7 @@ def draw():
     for q in (60+60, 1880-20): P.rect(q, G, 46, 100, 0)
     P.rect(120, G, 48, 96, 0); P.rect(1860, G, 48, 96, 0)
     # ---- tank farm
-    sphere(m, 190, G, 210, GAS, 'GAS'); sphere(m, 430, G, 150, VAP, 'VAP'); vessel(m, 636, G, 92, 250, ACID, AM, .8); P.rect(0, 0, 0, 0, 0)
+    sphere(m, 190, G, 210, GAS, 'GAS'); sphere(m, 430, G, 150, OIL, 'OIL'); vessel(m, 636, G, 92, 250, ACID, AM, .8); P.rect(0, 0, 0, 0, 0)
     # ---- process tower: three columns standing through four decks
     rows = bay(m, 860, G, 470, 150, 4); [column_still(m, q, G if False else rows[-1]-2, hh, 46) for q, hh in ((905, 330), (1060, 430), (1220, 270))]
     reactor_vessel(m, 890, rows[0]-2, 130, 128); reactor_vessel(m, 1160, rows[0]-2, 130, 128, 'brine', False); vat_line(m, 888, G, 2); vat_line(m, 1116, G, 2)
@@ -117,6 +117,7 @@ def draw():
     for k in range(n-1): yy = G-10-k*fl; q = x+w//2-24+(60 if k % 2 else -90); P.rect(q-2, yy-fl, 50, 10, 0); P.rect(q-30, yy-30, 34, 4, GRATE).rect(q+40, yy-60, 34, 4, GRATE).rect(q-30, yy-88, 34, 4, GRATE); [P.rect(a, yy-fl+6 if False else b, 2, 26, MATTE) for a, b in ()]
     P.rect(x-24, G-n*fl-16, w+48, 8, 'reinforced-concrete'); D.text(x+2, G-n*fl-40, 'LABORATORY', 'neon-cyan', 3); vessel(m, x+250, G-n*fl-16, 60, 90, 'water', CY, .8)
     flare(m, 1938, G, 760); pipe(P, [(1880, G-n*fl+40), (1948, G-n*fl+40)], 'steel-pipe', 7, 'aluminium-panel', 'bronze')
+    backing(m, G+6)
     m.view = [40, G-250, 480, 270]; m.actor('acrobat', 60, G-12)
     m.step('Under the spheres', 400, G-70, 60, 70, 'Do not lean on anything.'); m.step('Stair tower', 750, G-420, 100, 60, 'Left, right, left, right.'); m.step('Column deck', 1010, rows[3]-60, 200, 60, 'The top of the process tower.'); m.step('Pipe bridge', 1360, yb-10, 160, 50, 'Two decks down and across.'); m.step('The sump', 940, y-60, 170, 60, 'Everything ends up down here.')
     return m

@@ -43,6 +43,15 @@ def sky(f, y0, y1, tones, seed=5, sway=26):
             cx, cy, w, h = int(r.integers(0, f.w)), int(y0+i*step+r.normal(0, step*.42)), int(r.integers(120, 460)), int(r.integers(3, 11)); up = r.random() < .5
             for q in range(max(0, cx-w), min(f.w, cx+w), 2): t = 1-((q-cx)/w)**2; hh = int(h*t+1.6*np.sin(q*.05+cx)); (f.rect(q, cy-hh, 2, hh, tones[i if up else i-1]) if hh > 0 else None)
     return f
+def backing(m, ground, mat='cobblestone', grow=40):
+    """the layers slide against each other, so a back wall must reach past its opening: carry what is there outwards, then fill"""
+    a = m.B.a
+    for x in range(m.w):
+        g = int(ground(x)) if callable(ground) else ground; a[g:, x][a[g:, x] == 0] = 65535
+    hole = a == 65535
+    for _ in range(grow):
+        for s, d in ((1, 1), (-1, 1), (1, 0), (-1, 0)): b = np.roll(a, s, d); q = (a == 65535) & (b != 65535) & (b != 0); a[q] = b[q]
+    a[a == 65535] = ID[mat]; return m
 class Sheet:
     """a sample canvas: elements in rows on plain shelves, one light level, nothing around them to flatter them"""
     def __init__(s, key, title, w=1024, h=768): s.m = Map(key, title, w, h); s.m.fog = 0.; s.m.par = 0.; s.m.lighting = dict(relief=1, light=1, shadow=.8, ambient=.55, mirror=.8, foliage=.8, surface=1); s.items = []; s.m.actor('reference_barrel', w-20, h-12); s.m.P.rect(0, h-6, w, 6, SOOT)
