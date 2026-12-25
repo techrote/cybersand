@@ -1,0 +1,49 @@
+---
+status: Current
+authority: Historical
+scope: Recorded source-only boundary; no execution or acceptance authority
+---
+
+# OBJECTSHARD-WORLD-25 source transition — 2026-12-25
+
+- Mission: **OBJECTSHARD-WORLD-25**.
+- Predecessor, main after the Collapse Theatre was merged: `b7b9a0092d76926319fb8d2716094d4ab42ddc23`.
+- Reviewed source checkpoint: `2a80b2756eb4a581d2fb7e5dfd3db1ebb89d6608`; tree `09d8b72196b07174773b8793a7724c2b9a2f6eb0`.
+- Source checkpoint the predecessor's own gate admits: `14f2192c0d41a9001534be802b640bfa5833a113`.
+
+## What is admitted
+
+5 of the 56 protected inputs change. The others must equal the predecessor's bytes, so
+the catalogue, all 235 descriptors, their capabilities, appearance sources and pair rules,
+the material identities and the eight-byte cell cannot change here.
+
+The predecessor is read from Git and passes the
+[COLLAPSE-THEATRE-24 gate](2026-12-24-collapse-theatre-24-source-transition.md), and through
+it every earlier one, with their own pins. None of those pins or records was edited to admit
+this source. The theatre gate's boundary tests now run on the predecessor's files, because
+that is the source they describe.
+
+## What changes in play
+
+| Change | On by itself? |
+| --- | --- |
+| Every hard material that stays where it is put can break loose as a piece, 148 instead of 15. What grows and what copies cannot. | Only with Structures |
+| Crumbs: metal to Rust, glass to Cullet, what burns or grew to Ash, earth, plaster and ice to Dust, the rest to Stone. | Only with Structures |
+| The World can be read in blocks for general strength, and says which blocks are awake or covered by pieces. | Used when strength is on |
+| Wave Flow leaves a chunk alone when it and its neighbours hold no Water, and a dry chunk stirs its neighbours' Water only from within two cells. | Yes; Water at rest may fall asleep sooner next to moving dry matter |
+| Heavy liquids keep last tick's runs of sleeping chunks. | Yes; same answers |
+
+## What this does not claim
+
+Pins identify reviewed bytes. They are not execution, performance or owner acceptance. The
+checks and measurements are in [Breakable worlds](../operations/breakable-worlds.md).
+
+## Changed inputs
+
+| Protected input | Predecessor LF SHA-256 | Admitted LF SHA-256 |
+| --- | --- | --- |
+| `native/include/cybersand/material_mechanical_compat.hpp` | `d0912982e67ec5b04d83d15d686d051971f3b68042ceecb4083c8aaf1dd1e374` | `0a71452598013b89f4632d5cc984184545b82132220908fa00808a1124606b66` |
+| `native/include/cybersand/world.hpp` | `0435ce79dc2df485d19491141174304096d4d636f95151bc44d5ea98e6b41c9c` | `73445a4f39b0a7a658af8bc4137e7c4ff562f41fab75414a168ec9301fd464e1` |
+| `native/src/world.cpp` | `67f784ef2234ffaed06de87821dbb097e5e81b63f25bb82170971c688e93f91b` | `92e4987395eb102f2b49fa979e252ebc24f268932fd8809a14265020da89ab18` |
+| `native/src/world_wave.inc` | `96b6d17ee3e9381d59e884588f764eb4d3fd51c1a3f5a9f2a5ca7fed82b92dc8` | `e2c2cbebe63f64a8ebeb25211e016e3e27ca7bb24fe9270b9aa91dab52b4704d` |
+| `native/tests/test_material_mechanical_descriptor.cpp` | `6283714dce3e15cc1f6133a32fb93487a89b13fa1545091778c80e8cb043e469` | `5737a385101d1648b4e48b9c0f4277ec0269226310c7d986b35c010c2561c8d7` |

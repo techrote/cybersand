@@ -1,0 +1,115 @@
+---
+title: Breakable worlds
+status: Current
+document-kind: guide
+scope: The Breakable switch and the six breakable worlds in the Workbench; draft branch claude/skyscrapers
+canonical-for: [breakable-world, general-strength, breakable-world-maps, world-sample-sheets, objectshard-stress-canvas]
+last-reviewed: 2026-12-25
+related-documents: [../architecture/objectshard-under-collapse.md, collapse-theatre.md, ../reference/status-and-roadmap.md]
+---
+
+# Breakable worlds
+
+Any map can break, not only a tower built for it. One switch hands the whole canvas to
+Structures. What is drawn stands as drawn, carries its load, and gives where it is
+weakest once something is taken away or added.
+
+## How do I make a map breakable?
+
+Open any map and turn on **Breakable** in the toolbar, or run the action *Breakable
+world*. Clicking then blasts, cuts or paints, with the radius next to it. The wish stays
+on between maps until it is switched off; switching off puts the map back as drawn.
+`--breakable` starts the Workbench with it on.
+
+It runs on the Collapse Theatre's own settings (`COLLAPSE` in
+`workbench_mechanical_controller.gd`). There is one set, shared by both.
+
+## Which worlds were made for it?
+
+In the map list, best with Lighting on. Each has a short route to play.
+
+| World | Size | What is in it |
+| --- | --- | --- |
+| The Shattered Greenhouse | 2048 × 1536 | Growing racks to climb, a full header tank on a brick pier, a nave already down, cellars under the floor |
+| The Chemical Works | 2048 × 1536 | Gas and oil spheres, three columns through a steel tower, reactors, a laboratory block, drains |
+| The Freight Terminal | 3072 × 1024 | A loaded ship, a quay crane, a yard, silos, a rope of ore buckets, a shed, a rail tunnel |
+| The Smart-Material Lab | 2048 × 1536 | A glass atrium with a containment ring hung in it, test cells, clean rooms, four vaults |
+| The Hydrofarm Bunkers | 2048 × 1536 | Four levels of raceways under a hill, a lift shaft, a reservoir behind one wall |
+| The Arsenal | 2560 × 1408 | A foundry, an assembly line over a magazine, a laboratory tower, a rail range, three rockets |
+| The Last City 1 to 5 | 2048 × 1024 to 4096 × 2048 | The stress canvas: four to ten full towers with loads slung between them |
+
+They are ordinary layered starts: paint on them, add machines, save them.
+
+## How is it decided what gives?
+
+The World is read in blocks of 8 by 8 cells. Weight goes from block to block towards the
+edge of the canvas; steps sideways add leverage; a thick section works as one. The first
+answers, for about half a second or until somebody cuts something, are taken as the way
+things are meant to be. After that a contact gives when it feels clearly more than it was
+drawn to and more than its material bears. It is a game's idea of statics, not an
+engineering model.
+
+A loose part too large for one piece (512 by 512 cells) comes apart along the rows or
+columns that cross the least of it, near even divisions.
+
+A vessel full to the brim holds a row less once it moves by part of a cell. What finds no
+room then escapes and is counted as destroyed. Without that, one full tank would hold a
+whole building in the air.
+
+## How were the worlds drawn, and how do I add one?
+
+`tools/worlds/` has a module for each world. Its elements are functions; its `SHEETS` put
+them on plain shelves; its `draw()` composes the world.
+
+1. `dab.py MODULE [SHEET]` writes each sheet's canvas first, then photographs it in lit
+   Vulkan. Canvas and picture both stay in `tools/worlds/samples/`.
+2. Look at it. Redraw what fails. Only then use it in `draw()`.
+3. `world.sh NAME x,y,w,h,label …` writes the map and photographs it.
+
+What a drawing has to respect, each learnt from a world that fell down by itself:
+
+- Only glazed lining and Wall hold acid. The kit lines acid tanks by itself.
+- Growing loams swell when wet; beds are inert soil with a painted wet line.
+- Flammable vapour evaporates, steam condenses and resin sets. Store fuel gas.
+- Live branchite grows until it carries the floor above. Keep it in its own cell.
+- Skies use the six tones the sky sheet shows without a pattern.
+
+Gaps in the material set are collected in `tools/worlds/MATERIAL-WISHLIST.md`.
+
+## How fast is it?
+
+On the development PC (Vulkan, Lighting on, 1600 × 900, whole map in view), 25 December 2026,
+a local library built from this source. A frame is 16.7 ms at 60 a second. The cut takes legs,
+ropes or a floor; the numbers are for the six seconds after it.
+
+| World | Standing | Falling, average | Longest frame |
+| --- | --- | --- | --- |
+| Smart-Material Lab | 16.6 ms | 16 ms | 20 ms |
+| Chemical Works | 16.4 ms | 17 to 20 ms | 78 ms |
+| Arsenal | 16.4 ms | 23 to 33 ms | 213 ms |
+| Greenhouse | 17.0 ms | 28 to 38 ms | 374 ms, before the last change |
+| Freight Terminal | 16.4 ms | 29 to 35 ms | 116 ms |
+| Hydrofarm | 16.6 ms | 33 to 43 ms | 137 ms |
+| The Last City 1 | 16.5 ms | 19 to 23 ms | 69 ms |
+| The Last City 5 | 19.9 ms | 63 to 73 ms | 248 ms, before the last change |
+
+The longest frame is the moment a large cut lets go: the solver's price for a body grows with
+the cube of its shapes, so a piece gets at most 160, and what a cut frees comes in over a few
+turns. What is left is mostly drawing very large pieces into the grid every turn.
+
+## What is not done?
+
+- The top stress levels do not hold 60 frames a second while everything falls.
+- A save holds the authored start, not a collapse half way.
+- Ropes are thin steel: they hang and break, they do not swing.
+- Living trees do not topple as pieces.
+- Overhang does not hand its World over while its pump runs.
+
+## Which tests hold this?
+
+- `godot/tests/test_workbench_worlds.gd`: each world stands untouched, is cut, comes down
+  without a fault and lets go (`--world=ID` for one).
+- `native/tests/test_object_shard_strain.cpp`: standing, giving, settling.
+- `native/tests/test_object_shard_admission.cpp`: the walk from a cut against a flood fill
+  of every cell; an oversize part at its thinnest.
+- `native/tests/test_object_shard_coordinator.cpp`: a brim-full vessel, with and without venting.

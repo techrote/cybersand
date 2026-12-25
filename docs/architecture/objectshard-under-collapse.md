@@ -3,9 +3,9 @@ title: ObjectShard under collapse
 status: Current
 document-kind: contract
 scope: Shared Structures in the Workbench; draft branch claude/collapse-theatre
-canonical-for: [objectshard-collapse, displaced-liquid, displacement-block, laying-and-crumbling, loose-piece-capacity, rubble-share]
-last-reviewed: 2026-12-24
-related-documents: [workbench-mechanical-material.md, cumulative-workbench-mechanics.md, ../operations/collapse-theatre.md]
+canonical-for: [objectshard-collapse, whole-world-census, displaced-liquid, displacement-block, laying-and-crumbling, loose-piece-capacity, rubble-share]
+last-reviewed: 2026-12-25
+related-documents: [workbench-mechanical-material.md, cumulative-workbench-mechanics.md, ../operations/collapse-theatre.md, ../operations/breakable-worlds.md]
 ---
 
 # ObjectShard under collapse
@@ -75,7 +75,7 @@ runs like a powder; built Stone keeps standing.
 
 ## How many pieces may be loose?
 
-16 to 64, chosen when Structures starts (**Loose pieces**, or `body_slots` in
+16 to 256, chosen when Structures starts (**Loose pieces**, or `body_slots` in
 `object_shard_attach`). Structures starts with 48. The arrays are sized once for the
 ceiling (`OwnerReadback::kBodySlots`); the bounding-box total, transfer and exposure
 budgets grow with the choice. The M5 laboratories still ask for 16.
@@ -97,7 +97,23 @@ code before it.
 - Losing a surface cell of a part tied to the canvas edge no longer walks the
   whole part, if what surrounds the cell still touches itself around it.
 
+On a World of millions of cells the cost has to follow what changed, not the size:
+
+- Terrain tiles are read again only where a hard cell came or went.
+- Wave Flow leaves alone what holds no Water and has none beside it. A dry chunk stirs
+  its neighbours' Water only when it changed within two cells of them.
+- Heavy liquids keep last tick's runs of every chunk that sleeps.
+- Rectangles are compared only when the circles around them meet.
+
+`CYBERSAND_OBJECT_SHARD_VERIFY_TERRAIN`, `CYBERSAND_WAVE_VERIFY_DRY_SKIP` and
+`CYBERSAND_HEAD_FLOW_VERIFY_KEPT` make each check what it left out and stop the program
+if it was wrong. The native suites pass with all three on.
+
 These are opt-in, because they do change a result or a contract:
+
+- `object_shard_set_strength(on)`: [general strength](../operations/breakable-worlds.md#how-is-it-decided-what-gives).
+- `object_shard_set_vent(on)`: displaced matter with no room anywhere is destroyed and
+  booked, instead of stopping the piece.
 
 - `object_shard_set_geometry_pace(ticks)`: a piece that lost at most 12 cells may
   wait up to that many ticks for its new collision cover. Cells, inventory,
@@ -120,19 +136,25 @@ These are opt-in, because they do change a result or a contract:
   is jammed goes back to where the turn began, not the segment.
 
 The survey for loose parts keeps a record of what stands. A cell lost from it or added
-to it changes the record in place when the cells around it settle the matter; before,
-either walked the whole bedrock again, about 100,000 cells. What is left to walk runs on
-the World's worker after its tick. Small losses wait for each other for half the pace.
+to it changes the record in place when the cells around it settle the matter. Any other
+loss is a cut: a walk starts beside it, goes down first, and stops at the edge of the
+canvas or where another walk has been. A part that stands costs one path, and a loose one
+its own size, never the World's. Several parts that stand may share a number; nothing
+tells them apart by it. The walk runs on the World's worker after its tick. Small losses wait for each other for half the pace.
 
 A pose set on a loose piece now reaches the solver at once. Before, it arrived at
 the end of the frame, so the result depended on how many turns shared a frame.
 
 ## What are the limits?
 
-- 64 loose pieces, 16,384 cells of bounding box each.
-- 131,072 cells of bounding box together for every 16 pieces allowed.
-- A cover of more than 512 rectangles bridges small pits instead of failing the
-  World. Cells, mass and occupancy stay exact; only the solver's outline is coarser.
+- 256 loose pieces, 512 by 512 cells of bounding box each. A larger part comes apart at
+  its thinnest when strength is on, and stays where it is when it is off.
+- A canvas of at most 16,777,216 cells, 8192 on a side. The Workbench builds 8,388,608.
+- One cut takes at most 16,384 cells.
+- A cover holds at most 160 rectangles (512 for the 16 pieces of the M5 laboratories).
+  Over that, rows whose ends lie within a few cells share a box and small pits are
+  bridged, instead of failing the World. Cells, mass and occupancy stay exact; only the
+  solver's outline is coarser.
 - Loose pieces rest on the canvas edge instead of leaving it.
 - Laid pieces that touch become one part of the World. Something that must still
   fall has to be parted from them first.
@@ -154,7 +176,7 @@ motion, the materials and the rules are the same. The driver name decides it
 - `native/tests/test_object_shard_admission.cpp`: the record kept in place, with cells
   lost and gained, against a full search and a plain flood fill.
 - The same file: `a_falling_chamber_keeps_its_liquid`, `workers_draw_the_same_mask`,
-  `loose_specks_are_only_crumbs_on_nothing`, `crushed_stone_slumps_and_built_stone_stands`.
+  `crumbs_on_nothing_are_loose_parts`, `a_brim_full_vessel_moves_only_if_it_may_vent`, `crushed_stone_slumps_and_built_stone_stands`.
 - `godot/tests/test_workbench_rubble_forces.gd` (`--case=shove|thrust|torque|struck|buried`):
   a machine moves the wreck and the wreck moves, stops or buries the machine, each
   against the same run without the other.
