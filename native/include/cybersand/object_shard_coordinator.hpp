@@ -22,6 +22,9 @@ struct OriginalInitialFixture {
     std::int64_t origin_x{}, origin_y{};
     double angle{}, vx{}, vy{}, omega{};
 };
+// Box cells most pieces stay under. Tables are reserved for this many a slot.
+inline constexpr std::uint32_t kUsualPieceArea = 16'384;
+
 struct Config {
     Bounds world_bounds{0, 0, 192, 128};
     Limits limits{};

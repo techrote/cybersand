@@ -119,6 +119,13 @@ CyberNativeCellWorld::~CyberNativeCellWorld() {
     if (structures_in_flight_) collect_structures();
 }
 
+PackedInt32Array CyberNativeCellWorld::structural_materials() {
+    PackedInt32Array out;
+    for (std::uint16_t id = 1; id < cybersand::kMaterialDefinitions.size(); ++id)
+        if (cybersand::material_mechanical::structural_supported(static_cast<cybersand::Material>(id))) out.push_back(id);
+    return out;
+}
+
 PackedByteArray CyberNativeCellWorld::presentation_material_domain(
     const PackedByteArray& cells, Vector2i extent, std::int64_t channels) {
     const auto domain = cybersand::presentation::material_domain(
@@ -183,6 +190,8 @@ Dictionary CyberNativeCellWorld::native_failure_status() const {
 }
 
 void CyberNativeCellWorld::_bind_methods() {
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("structural_materials"),
+        &CyberNativeCellWorld::structural_materials);
     ClassDB::bind_static_method("CyberNativeCellWorld",
         D_METHOD("presentation_material_domain", "cells", "extent", "channels"),
         &CyberNativeCellWorld::presentation_material_domain);
@@ -876,8 +885,8 @@ Dictionary CyberNativeCellWorld::object_shard_attach_impl(Rect2i bounds,
     if (world_ == nullptr || world_->has_failed() || world_->is_tick_in_progress() ||
         !workbench_ || shard_lab_.is_valid() ||
         bounds.size.x < 64 || bounds.size.y < 64 ||
-        bounds.size.x > 1024 || bounds.size.y > 1024 ||
-        static_cast<std::int64_t>(bounds.size.x) * bounds.size.y > 1048576 ||
+        bounds.size.x > cybersand::object_shard::kMaximumAttachedSide || bounds.size.y > cybersand::object_shard::kMaximumAttachedSide ||
+        static_cast<std::size_t>(bounds.size.x) * static_cast<std::size_t>(bounds.size.y) > cybersand::object_shard::kMaximumAttachedCells ||
         bounds.position.x < 0 || bounds.position.y < 0 ||
         bounds.get_end().x > extent_.x || bounds.get_end().y > extent_.y ||
         (world_->completed_tick_index() == 0 && !original))
@@ -901,8 +910,9 @@ Dictionary CyberNativeCellWorld::object_shard_attach_impl(Rect2i bounds,
         config.transfer_budget=share(config.transfer_budget);
         config.exposure_capacity=std::min(65536U,share(config.exposure_capacity));
         config.limits.compact_slots=static_cast<std::uint32_t>(compact_slots);
-        config.limits.max_area=16384;
-        config.limits.max_total_area=static_cast<std::uint32_t>(std::min<std::size_t>(share(131072),config.world_bounds.area()));
+        // A piece may be 512 by 512 cells of bounding box: a whole tower can topple as one.
+        config.limits.max_area=static_cast<std::uint32_t>(std::min<std::size_t>(262144,config.world_bounds.area()));
+        config.limits.max_total_area=static_cast<std::uint32_t>(std::min<std::size_t>(std::max<std::size_t>(share(131072),1048576),config.world_bounds.area()));
         config.limits.max_shapes=512;
         config.limits.coarsen_cover=true;
         config.original_initial=std::move(original);

@@ -1081,7 +1081,7 @@ void World::enable_object_shard_mutation_watch(RectI64 bounds) {
     if (has_material_primitives()) throw std::logic_error("experimental material profiles cannot transfer compact state into ObjectShard");
     if (tick_in_progress_ || object_shard_mutations_ != nullptr ||
         object_shard_mutation_watch_generation_ == std::numeric_limits<std::uint64_t>::max() ||
-        bounds.width <= 0 || bounds.height <= 0 || bounds.width > 1024 || bounds.height > 1024 ||
+        bounds.width <= 0 || bounds.height <= 0 || bounds.width > object_shard::kMaximumAttachedSide || bounds.height > object_shard::kMaximumAttachedSide ||
         bounds.x < std::numeric_limits<std::int64_t>::min() + 1024 ||
         bounds.y < std::numeric_limits<std::int64_t>::min() + 1024 ||
         bounds.x > std::numeric_limits<std::int64_t>::max() - bounds.width - 1024 ||

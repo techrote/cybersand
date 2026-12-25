@@ -11,7 +11,7 @@ const Retirement = preload("res://scripts/workbench_mechanical_retirement.gd")
 const Span = preload("res://scripts/workbench_structure_span.gd")
 const WORKERS: Array[int] = [1,2,4,6]
 const SHARED_MOST := 4 # Coordinator::kMotionShareMaximum
-const BODIES: Array[int] = [16,24,32,48,64]
+const BODIES: Array[int] = [16,24,32,48,64,96,128,192,256]
 const SEGMENTS: Array[int] = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
 var host: Control
 var bench: Control
@@ -146,7 +146,7 @@ func _build_panel() -> void:
 	column.add_theme_constant_override("separation",10)
 	scroll.add_child(column)
 	_label(column,"STRUCTURES · EXPERIMENTAL / DRAFT HOLD")
-	_label(column,"Use the ordinary palette, paint tools and camera in this same Workbench. Pause on a canvas up to 1024 × 1024. For existing actors, opt into the shared space. Living tissues remain native; only admitted inert structure and Wood become coherent bodies.")
+	_label(column,"Use the ordinary palette, paint tools and camera in this same Workbench. Pause first; any canvas size will do. For existing actors, opt into the shared space. Living tissues remain native; only admitted inert structure and Wood become coherent bodies.")
 	_span_toggle = _button(_row(column),"Timber span…",_toggle_span)
 	_span_toggle.toggle_mode = true
 	span = Span.new()
@@ -266,8 +266,8 @@ func enable() -> Dictionary:
 	if is_instance_valid(bench.strata) and bench.strata.borrows_play_palette():
 		return _refuse("Layered Strata ownership has not been admitted with Structures. Use an ordinary single-plane canvas.")
 	var extent: Vector2i = Setup.extent_of(bench.applied)
-	if extent.x < 64 or extent.y < 64 or extent.x > 1024 or extent.y > 1024:
-		return _refuse("Structures currently admits full canvases from 64 to 1024 cells per side. Load a 512 or 1024 mechanical scene; this larger World is retained.")
+	if extent.x < 64 or extent.y < 64 or extent.x > MaterialComponent.MAX_WORLD_SIDE or extent.y > MaterialComponent.MAX_WORLD_SIDE or extent.x*extent.y > MaterialComponent.MAX_WORLD_CELLS:
+		return _refuse("Structures takes canvases of 64 to 8192 cells a side, 16 million in all.")
 	if bench.paint_editor != null and bench.paint_editor.dragging:
 		return _refuse("Finish or cancel the paint gesture before enabling Structures.")
 	if host.latest_snapshot != null and int(host.latest_snapshot.tick_index) == 0:

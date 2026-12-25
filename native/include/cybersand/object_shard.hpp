@@ -16,8 +16,8 @@ namespace cybersand::object_shard {
 
 inline constexpr std::uint32_t kCapabilityVersion = 1;
 inline constexpr std::uint32_t kPolicyVersion = 1;
-inline constexpr std::uint32_t kMaximumShards = 64;
-inline constexpr std::uint32_t kMaximumArea = 65'536;
+inline constexpr std::uint32_t kMaximumShards = 256;
+inline constexpr std::uint32_t kMaximumArea = 262'144;
 inline constexpr std::uint32_t kMaximumShapes = 4'096;
 // A live edit is bounded independently of a body's storage area. Geometry and
 // connectivity are rebuilt once for this entire owner-local cell set.
@@ -58,6 +58,11 @@ struct Rect {
     bool operator==(const Rect&) const = default;
 };
 inline constexpr std::uint32_t kDefaultMicrofragmentSlots = 4;
+// The whole World an ObjectShard owner may span: 4096 by 4096. It bounds the per-cell
+// tables, about 30 bytes a cell; what a turn costs follows what moves in it.
+inline constexpr std::size_t kMaximumAttachedCells = std::size_t{1} << 24;
+inline constexpr std::int32_t kMaximumAttachedSide = 8192;
+
 struct Limits {
     std::uint32_t max_shards{3};
     std::uint32_t max_area{4'096};

@@ -13,11 +13,11 @@ extends Control
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Model = preload("res://scripts/workbench_structure_model.gd")
 const Crew = preload("res://scripts/workbench_collapse_crew.gd")
-const Coherent: Array = preload("res://scripts/workbench_mechanical_material.gd").COHERENT_MATERIAL_IDS
+static var Coherent: Array = preload("res://scripts/workbench_mechanical_material.gd").COHERENT_MATERIAL_IDS
 const FILE := "res://data/collapse/theatre.json"
 const META := &"cybersand_collapse_theatre"
 const TINT := Color("ff8a4c")
-const BODY_CHOICES: Array[int] = [16,24,32,48,64]
+const BODY_CHOICES: Array[int] = [16,24,32,48,64,96,128]
 const BODIES := 48         # Loose pieces at once, unless the show or the viewer says otherwise.
 const SPARE := 2           # Slots no floor is released into: a floor being crushed is two pieces for a moment.
 const HANG := 36           # Rows a piece may be taller than its room: the column that still hangs from it.

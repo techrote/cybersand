@@ -4,12 +4,14 @@ extends RefCounted
 # an exclusive, completed worker boundary. Only the physical space is private;
 # no native World, simulation clock or competing scene controller is created.
 const MaterialOwner = preload("res://scripts/object_shard_owned_session.gd")
-const MAX_WORLD_SIDE: int = 1024
-const MAX_WORLD_CELLS: int = 1048576
+# The same span as the native owner: any canvas the Workbench can make.
+const MAX_WORLD_SIDE: int = 8192
+const MAX_WORLD_CELLS: int = 16777216
 const MAX_SEGMENTS: int = 16
 const MAX_EDIT_CELLS: int = 4096
 const MAX_SUPPORT_CELLS: int = 256
-const COHERENT_MATERIAL_IDS: Array[int] = [1,7,31,40,43,57,58,62,63,64,66,70,71,72]
+# What can be part of a loose piece. The engine's rule decides; nothing here keeps a list.
+static var COHERENT_MATERIAL_IDS: Array = Array(ClassDB.class_call_static("CyberNativeCellWorld","structural_materials"))
 
 # Main's existing retirement collector can retain this value after its scene
 # disappears. No scheduler or physics authority is introduced: retry only asks
@@ -67,7 +69,7 @@ func initialize(parent: Node, world: Object, bounds: Rect2i,
 	if (bounds.position.x < 0 or bounds.position.y < 0 or bounds.size.x < 64 or bounds.size.y < 64
 		or bounds.size.x > MAX_WORLD_SIDE or bounds.size.y > MAX_WORLD_SIDE
 		or bounds.size.x * bounds.size.y > MAX_WORLD_CELLS):
-		return _refuse("material_world_bounds", "Structures supports a resident region from 64 to 1024 cells per side.")
+		return _refuse("material_world_bounds", "Structures supports a resident region up to 8192 cells a side.")
 	if not is_finite(gravity) or gravity < 0.0 or gravity > 1000.0:
 		return _refuse("material_gravity")
 	if not world.has_method("object_shard_status") or not world.has_method("mechanical_interval_status"):

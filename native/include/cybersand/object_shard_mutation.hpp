@@ -199,8 +199,9 @@ private:
         return 0;
     }
     static std::size_t checked_area(std::uint32_t width, std::uint32_t height) {
-        if (width == 0 || height == 0 || width > 1024 || height > 1024 ||
-            static_cast<std::uint64_t>(width) * height > 1048576)
+        if (width == 0 || height == 0 || width > static_cast<std::uint32_t>(kMaximumAttachedSide) ||
+            height > static_cast<std::uint32_t>(kMaximumAttachedSide) ||
+            static_cast<std::uint64_t>(width) * height > kMaximumAttachedCells)
             throw std::invalid_argument("ObjectShard mutation window exceeds admitted bound");
         return static_cast<std::size_t>(width) * height;
     }

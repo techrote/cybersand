@@ -50,36 +50,59 @@ inline constexpr DescriptorIdentity kDescriptorIdentity{
 static_assert(metadata_complete(), "Material/LCB metadata must be adopted as one source-bound unit");
 static_assert(sizeof(detail::PrecisionStorage) == 8);
 
-// The historical ObjectShard structural list, independent of phase and hard
-// surface capability. No appended species is granted rigid ownership here.
+// What can be part of a loose piece: every solid that is hard and stays where it is
+// put. It is a rule, not a list, so a material added tomorrow breaks loose as well.
+// Two kinds stay behind. Megaflora keeps a developmental number in the high byte of
+// its state that a piece has nowhere to carry, and a Cloner would go on making matter.
 [[nodiscard]] constexpr bool structural_supported(Material material) noexcept {
-    switch (material) {
-    case Material::Wood: case Material::CharredTimber: case Material::Wall: case Material::RedBrick:
-    case Material::Concrete: case Material::GraniteBlock:
-    case Material::IndustrialBrick: case Material::ReinforcedConcrete:
-    case Material::SteelPlate: case Material::PaintedSteel:
-    case Material::CorrugatedSteel: case Material::SteelGrating:
-    case Material::CeramicTile: case Material::ChemicalGlass: case Material::DarkGlass:
-        return true;
-    default: return false;
-    }
+    const auto id = static_cast<std::uint16_t>(material);
+    if (!valid_material(id)) return false;
+    const auto& d = material_definition(material);
+    return d.state == MaterialState::Solid && !d.movable && d.kernel != RuleKernel::Megaflora &&
+        d.kernel != RuleKernel::Cloner && material_capability_catalogue::hard_surface(static_cast<std::uint8_t>(id));
 }
-// What a detached body may give back to the World: flame, smoke and the ash of its own wood.
+// What a detached body may give back to the World: flame, smoke, and what it crumbles into.
 [[nodiscard]] constexpr bool shard_product(Material m) noexcept {
-    return m == Material::Fire || m == Material::Smoke || m == Material::Ash ||
+    return m == Material::Fire || m == Material::Smoke || m == Material::Ash || m == Material::Dust ||
         m == Material::Stone || m == Material::Rust || m == Material::Cullet; // Rubble of a shed island.
 }
 // What a scrap too small to matter as a body crumbles into, one cell for one:
-// masonry to stone rubble, steel to rust, glass to cullet, timber to ash. These
-// are ordinary falling powders; from then on the World's own laws move them.
+// metal to rust, glass and crystal to cullet, anything that burns or grew to ash,
+// earth, plaster and ice to dust, and everything else to stone. These are ordinary
+// falling powders; from then on the World's own laws move them.
 [[nodiscard]] constexpr Material crumb(Material m) noexcept {
     switch (m) {
-    case Material::Wood: case Material::CharredTimber: return Material::Ash;
-    case Material::SteelPlate: case Material::PaintedSteel: case Material::CorrugatedSteel:
-    case Material::SteelGrating: return Material::Rust;
-    case Material::ChemicalGlass: case Material::DarkGlass: case Material::Glass: return Material::Cullet;
-    case Material::Insulation: return Material::Ash;
-    default: return structural_supported(m) ? Material::Stone : Material::Empty;
+    case Material::SteelPlate: case Material::PaintedSteel: case Material::CorrugatedSteel: case Material::SteelGrating:
+    case Material::Metal: case Material::WroughtIron: case Material::LeadSheet: case Material::Bronze: case Material::Copper:
+    case Material::VerdigrisCopper: case Material::RustedSteel: case Material::Chainlink: case Material::SteelPipe:
+    case Material::CopperPipe: case Material::CableBundle: case Material::ZincSheet: case Material::AluminiumPanel:
+    case Material::MagnesiumPlate: case Material::BareIron: case Material::GoldLeaf: case Material::BrassPanel:
+    case Material::SolarPanel: case Material::FusiblePlate: case Material::PowderSieve: case Material::GasVent:
+    case Material::ShutterCell: case Material::ShutterSlat: case Material::AugerHead: case Material::RustLichen:
+        return Material::Rust;
+    case Material::ChemicalGlass: case Material::DarkGlass: case Material::Glass: case Material::StainedGlass:
+    case Material::GlassBlock: case Material::FrostedGlass: case Material::QuartzCrystal: case Material::UraniumGlass:
+    case Material::SugarGlass: case Material::Obsidian: case Material::NeonCyan: case Material::NeonMagenta:
+    case Material::NeonAmber: case Material::LedWhite: case Material::PhosphorPanel: case Material::ShatterPanel:
+    case Material::SignalLamp: case Material::GlowPlug: case Material::AcrylicSheet:
+        return Material::Cullet;
+    case Material::Insulation: case Material::Rubber: case Material::PolymerPanel: case Material::CarbonFibre:
+    case Material::WaxBlock: case Material::SlowMatch: case Material::QuickMatch: case Material::SwellBoard:
+    case Material::FireChar: case Material::PeatBlock: case Material::Silk:
+        return Material::Ash;
+    case Material::Ice: case Material::PackedSnow: case Material::PackedEarth: case Material::RammedEarth:
+    case Material::RawClay: case Material::AdobeBrick: case Material::Sandbag: case Material::WattleAndDaub:
+    case Material::LimePlaster: case Material::GypsumBoard: case Material::ChalkBlock: case Material::RichLoam:
+    case Material::SpentLoam: case Material::SwollenClay: case Material::RockSaltBlock: case Material::SulfurBlock:
+    case Material::Aerogel:
+        return Material::Dust;
+    default: break;
+    }
+    if (!structural_supported(m)) return Material::Empty;
+    switch (material_definition(m).kernel) {
+    case RuleKernel::Combustible: case RuleKernel::LivingPlant: case RuleKernel::ArtisticMatter:
+    case RuleKernel::LivingLaboratory: return Material::Ash;
+    default: return Material::Stone;
     }
 }
 // Stone falls straight down and never sideways, so it stacks into columns: right
@@ -90,7 +113,7 @@ inline constexpr std::uint8_t kStoneRubble = 2U;
 [[nodiscard]] constexpr std::uint8_t crumb_state(Material m) noexcept { return crumb(m) == Material::Stone ? kStoneRubble : 0U; }
 // Detached wood burns under the shared fuel law; doused wood stays as Charred Timber.
 [[nodiscard]] constexpr bool shard_fuel(Material m) noexcept {
-    return m == Material::Wood || m == Material::CharredTimber;
+    return structural_supported(m) && material_definition(m).kernel == RuleKernel::Combustible;
 }
 struct DescriptorView {
     const MaterialDefinition* definition{};

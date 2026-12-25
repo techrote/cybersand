@@ -4,9 +4,9 @@ extends "res://scripts/mechanical_interval_session.gd"
 # every material identity and transaction. Scene nodes/resources represent its
 # completed ownership receipts; this adapter never advances a separate solver.
 const ORDINARY_BODIES: int = 16 # What an owner has unless it asks for more, up to the native limit.
-const MAX_MATERIAL_BODIES: int = 64
+const MAX_MATERIAL_BODIES: int = 256
 const MAX_MATERIAL_SHAPES: int = 512
-const MAX_TERRAIN_CHUNKS: int = 256
+const MAX_TERRAIN_CHUNKS: int = 4096 # 64 by 64 cells each: the whole of the largest canvas
 const MATERIAL_GRAVITY: float = 156.0
 var _material_host: Node2D
 var _material_bodies: Dictionary = {}

@@ -176,7 +176,7 @@ Coordinator::Coordinator(Config config, World* owner_world)
     if (!valid_bounds(bounds) || bounds.x < -262144 || bounds.y < -262144 ||
         bounds.x > 262144-static_cast<std::int64_t>(bounds.width) ||
         bounds.y > 262144-static_cast<std::int64_t>(bounds.height) || bounds.width < 64 ||
-        config_.world_bounds.height < 64 || area > (attached_ ? 1048576U : 262144U) || config_.scenario > 6 || config_.limits.max_shapes > 512 ||
+        config_.world_bounds.height < 64 || area > (attached_ ? kMaximumAttachedCells : 262144U) || config_.scenario > 6 || config_.limits.max_shapes > 512 ||
         config_.limits.max_shards > World::kMaximumTransientBodies || config_.discovery_budget == 0 ||
         config_.exposure_capacity == 0 || config_.exposure_capacity > 65536 || config_.transfer_budget > 1024 ||
         config_.max_pause_calls == 0 || !std::isfinite(config_.max_translation_per_step) ||
@@ -226,7 +226,7 @@ Coordinator::Coordinator(Config config, World* owner_world)
     bodies_.resize(config_.limits.max_shards); body_backup_.resize(config_.limits.max_shards);
     facts_.resize(bodies_.size());
     // A pocket needs its whole column open above it: at most one per column.
-    for (auto& f:facts_) {f.openings.reserve(config_.limits.max_area/6U+1U);f.pockets.reserve(config_.limits.max_area/3U+1U);}
+    for (auto& f:facts_) {const auto usual=std::min(config_.limits.max_area,kUsualPieceArea);f.openings.reserve(usual/6U+1U);f.pockets.reserve(usual/3U+1U);}
     pending_->cells.reserve(config_.limits.max_area);
     pending_->displaced.reserve(config_.limits.max_area);
     const auto tiles = ((config_.world_bounds.width + 63U) / 64U) * ((config_.world_bounds.height + 63U) / 64U);
@@ -299,8 +299,10 @@ void Coordinator::initialize_attached_world(World& owner) {
     index_scratch_.reserve(shard_occupancy_.capacity());
     body_rasters_.resize(bodies_.size());raster_verdicts_.resize(bodies_.size());raster_jobs_.reserve(bodies_.size());
     proposed_rasters_.assign(bodies_.size(),0);accepted_rasters_.assign(bodies_.size(),0);
-    for (auto& raster:body_rasters_) raster.cells.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);
-    for (auto& f:facts_) {f.cells.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);f.runs.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);}
+    // A slot starts with room for a usual piece. One born larger grows it once, at its birth.
+    const auto usual=static_cast<std::size_t>(std::min(config_.limits.max_area,kUsualPieceArea));
+    for (auto& raster:body_rasters_) raster.cells.reserve(usual*2U);
+    for (auto& f:facts_) {f.cells.reserve(usual*2U);f.runs.reserve(usual*2U);}
     entry_material_.reserve(shard_occupancy_.capacity());
     mask_words_.assign((static_cast<std::size_t>(region.area())+63U)/64U,0);tile_rows_.assign(terrain_.size(),{});terrain_since_.assign(terrain_.size(),0);
     vacated_destinations_.reserve(shard_occupancy_.capacity());

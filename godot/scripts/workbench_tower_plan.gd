@@ -9,7 +9,7 @@ extends RefCounted
 ##         "bunkers":[ids, the upper first]} in each stack, "bridges":[{"from":stack,"to":stack,"floor":n, one past the last for roof to roof,"loads":[ids]}], "street":"dry"|"canal", "goal":{...}}
 const FILE := "res://data/collapse/floors.json"
 const PLANS := "res://data/collapse/towers.json"
-const STRUCTURAL: Array[int] = [1,7,31,40,43,57,58,62,63,64,66,70,71,72]
+static var STRUCTURAL: Array = Array(ClassDB.class_call_static("CyberNativeCellWorld","structural_materials"))
 const LOOK := 256                    # paint value = material + look*LOOK
 const JOINT := 63+31*LOOK            # signal orange: what is meant to give
 const LEG := 58+4*LOOK
