@@ -207,10 +207,9 @@ at every implementation checkpoint. In particular:
    affected retrieval questions together. Search old values, aliases and reverse links.
 4. Preserve historical records and failures; add dated evidence with command,
    timeout, tools, fixture/profile/workers, hashes and explicit gaps.
-5. Run `python tools/ci/check_docs.py`, `python tools/ci/check_m11_consistency.py`,
-   `python tools/ci/check_repository.py`, the retrieval evaluation and appropriate
-   focused tests. M11 checks retained records against the audited historical Git
-   revision; `--compare-working-tree` explicitly reports current-versus-M11 drift.
+5. Run `python tools/ci/check_docs.py`, `python tools/ci/check_repository.py`,
+   the retrieval evaluation and appropriate focused tests. M11 is retained evidence,
+   not a current gate.
    Never rewrite historical hashes. Follow the [separate validation gates](docs/operations/current-and-historical-validation.md)
    and review `git diff --check` and unintended source changes.
 

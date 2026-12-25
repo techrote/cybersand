@@ -170,7 +170,7 @@ def check(root, require_materialized=False, *, operation_deadline=None):
             "documentation": docs, "materialized_runtime_files": materialized, "unmaterialized_runtime_files": pointers,
             "errors": errors, "limitations": ["Identity is not execution evidence; read the dated runtime acceptance report",
             "Retained vendor binaries and platform execution have separate dated provenance",
-            "Historical M11 integrity is checked separately by check_m11_consistency.py"]}
+            "Historical checkpoint records do not qualify current runtime"]}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

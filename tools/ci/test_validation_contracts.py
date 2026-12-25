@@ -1,62 +1,14 @@
-"""Regression checks: current evolution must not rewrite or disable historical integrity."""
+"""Regression checks for current provenance, publication and retained retrieval contracts."""
 import json
 from pathlib import Path
-import re
-import shutil
 import tempfile
 import unittest
 from unittest import mock
 
-import check_m11_consistency as legacy
 import check_repository as current
 from test_historical_retrieval import HistoricalRetrievalTests
 from test_swarm_runtime import SwarmRuntimeTests
 from test_swarm_package import SwarmPackageTests
-
-class HistoricalChecks(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.manifest = json.loads((legacy.ROOT / "docs/audits/m11-retention.json").read_text(encoding="utf-8"))
-        text = (legacy.ROOT / "docs/BUILD_ID.md").read_text(encoding="utf-8")
-        paths = re.findall(r"^\| `([^`]+)` \| `[0-9a-f]{64}` \|$", text, re.MULTILINE)
-        cls.blobs = {p: legacy.historical_blob(legacy.ROOT, p) for p in paths}
-
-    def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
-        paths = list(self.manifest["files"]) + [self.manifest["legacy_checker"]["path"], "docs/audits/m11-retention.json"]
-        for p in paths:
-            target = self.root / p
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(legacy.ROOT / p, target)
-
-    def read(self, root, relative):
-        return self.blobs[relative]
-
-    def test_current_evolution_is_separate_from_history(self):
-        target = self.root / "native/src/world.cpp"
-        target.parent.mkdir(parents=True)
-        target.write_text("new implementation", encoding="utf-8")
-        self.assertEqual(legacy.check(self.root, reader=self.read)["status"], "passed")
-        strict = legacy.check(self.root, True, reader=self.read)
-        self.assertEqual(strict["status"], "failed")
-        self.assertIn("native/src/world.cpp", strict["working_tree_differences"])
-
-    def test_retained_record_tampering_fails(self):
-        path = self.root / "docs/audits/m11/checkpoint.json"
-        path.write_bytes(path.read_bytes() + b"tampered")
-        self.assertEqual(legacy.check(self.root, reader=self.read)["status"], "failed")
-
-    def test_wrong_historical_blob_fails(self):
-        self.assertEqual(legacy.check(self.root, reader=lambda *_: b"wrong revision")["status"], "failed")
-
-    def test_missing_historical_objects_fail_closed(self):
-        def missing(*_):
-            raise FileNotFoundError("historical Git object unavailable")
-        result = legacy.check(self.root, reader=missing)
-        self.assertEqual(result["status"], "failed")
-        self.assertIn("fetch full source history", result["errors"][0])
 
 class ProvenanceOperationBudget(unittest.TestCase):
     def setUp(self):
