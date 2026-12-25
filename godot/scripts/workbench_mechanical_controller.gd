@@ -10,6 +10,8 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Retirement = preload("res://scripts/workbench_mechanical_retirement.gd")
 const Span = preload("res://scripts/workbench_structure_span.gd")
 const WORKERS: Array[int] = [1,2,4,6]
+const SHARED_MOST := 4 # Coordinator::kMotionShareMaximum
+const BODIES: Array[int] = [16,24,32,48,64]
 const SEGMENTS: Array[int] = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
 var host: Control
 var bench: Control
@@ -18,6 +20,14 @@ var lease_id: int = 0
 var generation: int = -1
 var selected_id: int = 0
 var segment_count: int = 4
+# The solver takes a turn's segments one after another and the World hears of them
+# once, after the last: it moves once a turn itself. Off, it is told of each.
+var one_update: bool = not OS.get_cmdline_user_args().has("--structures-each-segment")
+# How often a turn the World is told: the owner's own step count goes up by this.
+func updates_a_turn() -> int:
+	return 1 if one_update and segment_count <= SHARED_MOST else segment_count
+var _shared_turn: bool = false # How the turn now under way was admitted.
+var body_capacity: int = 48 # Loose pieces at once, from the next time Structures starts.
 var completed_intervals: int = 0
 var completed_segments: int = 0
 var last_interval: Dictionary = {}
@@ -33,6 +43,7 @@ var _last_frame := -1
 var _opportunities := 0
 var throttled_callbacks := 0
 var _segments: OptionButton
+var _bodies: OptionButton
 var _enable: Button
 var _mixed: CheckButton
 var _actors: Node
@@ -158,6 +169,13 @@ func _build_panel() -> void:
 	_segments.select(SEGMENTS.find(segment_count))
 	_segments.item_selected.connect(func(index: int) -> void: segment_count = _segments.get_item_id(index))
 	row.add_child(_segments)
+	_label(row,"Loose pieces")
+	_bodies = OptionButton.new()
+	_bodies.tooltip_text = "How many separate pieces may be loose at once. More fall together and cost more a turn. Applies the next time Structures starts."
+	for value: int in BODIES: _bodies.add_item(str(value),value)
+	_bodies.item_selected.connect(func(index: int) -> void: body_capacity = _bodies.get_item_id(index))
+	row.add_child(_bodies)
+	set_body_capacity(body_capacity)
 	row = _row(column)
 	_label(row,"Native workers for next start")
 	_workers = OptionButton.new()
@@ -171,6 +189,13 @@ func _build_panel() -> void:
 	_draw_budget.tooltip_text = "Allow at most two shared physics turns per process frame. Under overload the simulation can slow down. Uncheck for full catch-up."
 	_draw_budget.button_pressed = true
 	row.add_child(_draw_budget)
+	row = _row(column)
+	var once := CheckBox.new()
+	once.text = "One World update a turn"
+	once.tooltip_text = "On: the segments are solved together and the World makes room for the pieces once, where they end. Off: after every segment, as before, and dearer."
+	once.button_pressed = one_update
+	once.toggled.connect(func(on: bool) -> void: one_update = on)
+	row.add_child(once)
 	_label(column,"One completed interval advances native chemistry, growth and transport once by 1/60 second. Segments subdivide mechanics. Worker changes require a fresh start; they do not mutate the live pool.")
 	row = _row(column)
 	_scenario = OptionButton.new()
@@ -282,8 +307,13 @@ func enable() -> Dictionary:
 		host._close_physical_actors()
 		host._close_prepared_reference_bodies()
 		host.rapier_bridge.shutdown()
+	# The authored picture, before admission takes floating members out of it.
+	if _overlay != null and host.image != null and host.image.get_size() == extent:
+		var start: Image = host.image.duplicate()
+		start.convert(Image.FORMAT_R8)
+		_overlay.layer.adopt_start(acquired.world,extent,start.get_data())
 	material = MaterialComponent.new()
-	var installed: Dictionary = material.initialize(host,acquired.world,Rect2i(Vector2i.ZERO,extent),156.0,_actors)
+	var installed: Dictionary = material.initialize(host,acquired.world,Rect2i(Vector2i.ZERO,extent),156.0,_actors,body_capacity)
 	if not installed.get("accepted",false):
 		_hold("Material admission refused: " + str(installed.get("reason","unavailable")))
 		return installed
@@ -344,12 +374,41 @@ func _pump() -> bool:
 
 var _background: bool = OS.get_name() == "Windows" and (OS.get_cmdline_user_args().has("--structures-async") or OS.get_cmdline_user_args().has("--independent-simulation")) and DisplayServer.get_name() != "headless"
 var _pending_started: int = 0
+var _pending_frame: int = -1 # The drawn frame whose physics tick handed the World step over.
 var worker_submissions: int = 0
 var worker_late: int = 0
 
 
+# A scenario without actors may let the World step while a frame is drawn. What
+# it does between turns then belongs in turn_finished, where no loan is open.
+var overlap_alone: bool = false
+
+
+func set_body_capacity(count: int) -> void:
+	body_capacity = count if count in BODIES else BODIES[0]
+	if _bodies != null: _bodies.select(BODIES.find(body_capacity))
+
+
+var turns_a_frame: int = 1 # More only while such a scenario is winding forward to a moment.
+signal turn_finished
+
+
+# Machines may be watched too. While nobody has one, a turn need not answer a hand:
+# the World may step beside the picture, and a late turn is drawn, not doubled.
+var spectated: bool = false:
+	set(value):
+		spectated = value
+		if value and _actors != null and not _actors.suspending.is_connected(settle_for_pause): _actors.suspending.connect(settle_for_pause)
+
+
+func _nobody_drives() -> bool:
+	return _actors == null or (spectated and bench.pilot_id() == 0)
+
+
 func uses_worker() -> bool:
-	return _background and active() and _actors != null
+	if not active(): return false
+	if not _nobody_drives(): return _background
+	return (overlap_alone or (_actors != null and _background)) and OS.get_name() == "Windows" and DisplayServer.get_name() != "headless"
 
 
 func has_provisional_step() -> bool:
@@ -372,7 +431,15 @@ func _collect_if_ready() -> void:
 func physics_tick() -> void:
 	if not active(): return
 	if material.pending():
-		_collect_if_ready()
+		# A long frame owes several physics ticks at once. Waiting in the second for
+		# the World step the first began would leave nothing to draw beside.
+		if _nobody_drives() and turns_a_frame <= 1 and _pending_frame == Engine.get_process_frames() and DisplayServer.get_name() != "headless":
+			throttled_callbacks += 1
+			return
+		# Alone, the World step is the only thing this turn waits for, and it is
+		# nearly done: waiting costs less than drawing the same turn again.
+		if _nobody_drives(): _finish_turn(material.collect(),false,_pending_started,weakref(self))
+		else: _collect_if_ready()
 		if not active(): return
 		if material.pending():
 			worker_late += 1
@@ -388,12 +455,14 @@ func physics_tick() -> void:
 		return
 	# Bound catch-up locally, before admitting a turn. Never drop an
 	# accepted interval, a single Step or an intermediate Rapier segment.
-	if not single and _actors != null and _draw_budget != null and _draw_budget.button_pressed and DisplayServer.get_name() != "headless":
+	if not single and _draw_budget != null and _draw_budget.button_pressed and DisplayServer.get_name() != "headless":
 		var frame := Engine.get_process_frames()
 		if _last_frame != frame:
 			_last_frame = frame
 			_opportunities = 0
-		if _opportunities >= 2:
+		# Over budget, a scene with nobody to control slows down rather than skip:
+		# every turn it takes is drawn.
+		if _opportunities >= (turns_a_frame if _nobody_drives() and uses_worker() else 2):
 			throttled_callbacks += 1
 			return
 		_opportunities += 1
@@ -401,18 +470,24 @@ func physics_tick() -> void:
 
 
 func _run_turn(single: bool) -> void:
+	var pumping: int = Time.get_ticks_usec()
 	if not _pump(): return
+	material._owner._cost("pump_usec", Time.get_ticks_usec() - pumping)
 	if _actors != null:
 		_actors.set_suspended(false)
 		host.publish_actor_keyboard_input()
 	var started: int = Time.get_ticks_usec()
 	var lifetime: WeakRef = weakref(self)
 	var commands: Array[Dictionary] = []
-	var overlap: bool = uses_worker() and not single and host._workbench_actor_frame.has("completed_parts")
-	var interval: Dictionary = material.advance(segment_count,commands,overlap)
+	var overlap: bool = uses_worker() and not single and (_actors == null or host._workbench_actor_frame.has("completed_parts"))
+	var shared: bool = updates_a_turn() == 1 and segment_count > 1 and commands.is_empty()
+	material._owner.solver_steps = segment_count if shared else 1
+	_shared_turn = shared
+	var interval: Dictionary = material.advance(1 if shared else segment_count,commands,overlap)
 	if lifetime.get_ref() == null or _closing: return
 	if interval.get("pending",false):
 		_pending_started = started
+		_pending_frame = Engine.get_process_frames()
 		worker_submissions += 1
 		if not RenderingServer.frame_post_draw.is_connected(_collect_if_ready):
 			RenderingServer.frame_post_draw.connect(_collect_if_ready)
@@ -432,9 +507,11 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 		_hold("Mechanical interval held: " + str(last_interval.get("reason","unavailable")))
 		return
 	var sample: Dictionary = material._owner.shared_sample if _actors != null else {}
+	var publishing: int = Time.get_ticks_usec()
 	var published: Dictionary = host.simulation_worker.workbench_mechanical_publish(lease_id,bench.step_serial if single else 0,
 		sample,material._owner.shared_result if _actors!=null else {},
 		_accept_shared_response if _actors != null else Callable())
+	material._owner._cost("publish_usec", Time.get_ticks_usec() - publishing)
 	if not published.get("accepted",false):
 		# The solver did advance. It cannot be rewound, retried or credited
 		# to the player. Retain raw evidence separately from public progress.
@@ -446,7 +523,7 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 		_hold("Completed interval publication held: " + last_interval.reason)
 		return
 	completed_intervals += int(last_interval.get("native_ticks_advanced",1))
-	completed_segments += int(last_interval.get("completed_segments",segment_count))
+	completed_segments += segment_count if _shared_turn else int(last_interval.get("completed_segments",segment_count))
 	if _actors != null:
 		_actors.publish_shared_bearing()
 		host._workbench_completed_step = _actors.tick
@@ -462,6 +539,7 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 		if single: _actors.set_suspended(true)
 	if single: bench.step_requested = false
 	_presentation_dirty = true
+	turn_finished.emit()
 
 func _accept_shared_response(serial: int, packet: Dictionary) -> String:
 	if not active() or not is_instance_valid(_actors) or _actors != host.physical_actor_session:
@@ -485,7 +563,7 @@ func _refresh_presentation() -> void:
 	if material == null or _overlay == null: return
 	var rows: Array = material.presentation_bodies()
 	_overlay.selected_id = selected_id
-	_overlay.publish(rows)
+	_overlay.publish(rows,completed_intervals)
 	_presentation_dirty = false
 
 func inspect(cell: Vector2i) -> Dictionary:
@@ -615,6 +693,48 @@ func action(kind: String) -> Dictionary:
 			bench.message = "Split refused · " + str(last_action.message)
 	return _publish_action()
 
+# A live cut between two completed turns. It is play, not authoring: the start
+# keeps its uncut structure, so Restore start always brings the whole site back.
+func cut(cell: Vector2i) -> Dictionary:
+	return _live_edit(func() -> Dictionary: return material.cut(cell),"Cut")
+
+
+# Authored collapses. Each is one guarded edit between two completed turns,
+# with the same publication, custody and refusal rules as a player's cut.
+func sever(cells: Array, crumble: bool = false) -> Dictionary:
+	return _live_edit(func() -> Dictionary: return material.sever(cells,crumble),"Sever")
+
+
+func crack(id: int, authored: Array) -> Dictionary:
+	return _live_edit(func() -> Dictionary: return material.crack(id,authored),"Crack")
+
+
+func drop_specks() -> Dictionary:
+	return _live_edit(func() -> Dictionary: return material.drop_specks(),"Lay")
+
+
+func lay(id: int, crumble: bool = false) -> Dictionary:
+	return _live_edit(func() -> Dictionary: return material.lay(id,crumble),"Lay")
+
+
+func _live_edit(edit: Callable, label: String) -> Dictionary:
+	if not active(): return _refuse("Start Structures before cutting.")
+	if material.pending() and not settle_for_pause(): return {"accepted":false,"reason":fault}
+	if not _pump(): return {"accepted":false,"reason":fault}
+	var started := Time.get_ticks_usec()
+	last_action = edit.call()
+	last_action["cut_usec"] = Time.get_ticks_usec()-started
+	if last_action.get("requires_world_replacement",false):
+		_hold(label+" held: "+str(last_action.get("reason","partial material change")))
+		return last_action.duplicate(true)
+	if not last_action.get("accepted",false):
+		# A settled piece that finds no room is asked again later; it is not news.
+		if label != "Lay": bench.refuse(str(last_action.get("message",last_action.get("reason","Cut refused"))))
+		return last_action.duplicate(true)
+	bench.message = "%s · %d cells" % [label,int(last_action.get("removed_cells",0))]
+	return _publish_action()
+
+
 func _publish_action() -> Dictionary:
 	var publication: Dictionary = host.simulation_worker.workbench_mechanical_publish(lease_id)
 	last_action["publication"] = publication.duplicate(true)
@@ -725,7 +845,7 @@ func _refresh_controls() -> void:
 			selected.id,selected.get("structural",0),selected.get("mass",0.0),selected.get("inertia",0.0),
 			selected.get("geometry_revision",0),selected.get("applied_physics_revision",0),"sleeping" if selected.get("sleeping",false) else "awake"]
 	if _diagnostics != null and _diagnostics.button_pressed:
-		if _background:
+		if uses_worker():
 			_inspector.text += "\nStructures worker · %d sent · %d busy callbacks" % [worker_submissions,worker_late]
 		_inspector.text += "\nShared catch-up callbacks skipped %d" % throttled_callbacks
 		_inspector.text += "\nWorld generation %d · lease %d · native workers %s\nLast interval %s µs · last outcome %s" % [

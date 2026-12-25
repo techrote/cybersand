@@ -38,7 +38,8 @@ owns the copied part, joint, profile, mount and script definitions, with SetP
 authored in [the player catalogue](../../godot/scripts/player_actor_catalog.gd).
 Each part has an actual rectangular or declared circular collider with its own
 mass, offset and orientation. Graphics use its shape, dimensions and published
-transform. Circular wheels retain conservative circumscribed rectangular native
+transform; [painted skins](../architecture/machine-art-and-light.md) ride those same poses. Which
+machines spawn, pilot, do their move and reset is in the [roster status](../reference/machine-roster-status.md). Circular wheels retain conservative circumscribed rectangular native
 material masks; they do not change the body-sample ABI. A part drawn
 as a leg, rotor pod, slider or held object is a live body, rather than a cosmetic
 articulation over a sampled hull. One through eight total parts are allowed;

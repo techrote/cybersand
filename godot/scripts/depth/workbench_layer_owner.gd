@@ -252,11 +252,12 @@ func set_presentation(patch: Dictionary) -> bool:
 		last_error = "Strata has not been initialized."
 		return false
 	for key: Variant in patch:
-		if key not in Document.PRESENTATION_KEYS:
+		if key not in Document.PRESENTATION_KEYS and key != "growth":
 			last_error = "Unknown Strata presentation field."
 			return false
 	var candidate := _document.duplicate(true)
 	for key: Variant in patch: candidate.presentation[key] = patch[key]
+	if candidate.presentation.get("growth","") == "": candidate.presentation.erase("growth")
 	last_error = Document.validate(candidate)
 	if not last_error.is_empty(): return false
 	_document = candidate
@@ -512,6 +513,11 @@ func redo(id: String) -> Dictionary:
 func material_at(id: String, cell: Vector2i) -> int:
 	if not _worlds.has(id) or not Rect2i(Vector2i.ZERO, Document.extent_of(_document)).has_point(cell): return -1
 	return int(_worlds[id].stored_material_at(cell.x, cell.y))
+
+
+# Every cell of a layer, one byte of material each. For a rule that reads the layer.
+func layer_materials(id: String) -> PackedByteArray:
+	return _worlds[id].get_cells() if _worlds.has(id) and not _failed.has(id) else PackedByteArray()
 
 
 func snapshot_layer(id: String, force: bool = false) -> Dictionary:

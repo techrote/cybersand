@@ -5,12 +5,18 @@ extends Control
 const Shapes = preload("res://scripts/workbench_paint_editor_shapes.gd")
 const Procedural = preload("res://scripts/workbench_paint_procedural.gd")
 const MAX_PREVIEW_CELLS: int = 16384
+const MAX_TRUE_CELLS: int = 65536      # the finished picture costs one texture, however many cells the stamp has
 const MAX_MATERIAL_SPANS: int = 16384
 const PREVIEW := Color(0.35, 0.85, 1.0, 0.36)
 const EDGE := Color(0.6, 0.92, 1.0, 0.95)
 const ERASE := Color(1.0, 0.38, 0.35, 0.32)
 const SELECTION := Color(1.0, 0.8, 0.3, 0.95)
 
+const TruePreview = preload("res://scripts/workbench_true_preview.gd")
+var true_preview := TruePreview.new()
+var _dab: Dictionary = {}
+var _dab_key: Array = []
+var _true_wanted := false
 var editor: Control
 var _content := Rect2()
 var _camera := Vector2.ZERO
@@ -48,6 +54,47 @@ func _process(_delta: float) -> void:
 	# All expensive previews are cached. A redraw reflects pan/zoom and clears
 	# cancellation immediately, including a cancelled drag over another panel.
 	queue_redraw()
+	_true_wanted = _true_picture()
+
+
+func _exit_tree() -> void:
+	true_preview.end()
+
+
+# Paused, on Play, nothing in flight: show the finished picture itself instead of a tint over the old one.
+func _true_picture() -> bool:
+	if editor == null or not is_instance_valid(editor) or editor.host == null or not true_preview.on or not editor.paint_mode_active() \
+			or not editor.host.paused or editor.busy() or not is_visible_in_tree() or not _on_play():
+		true_preview.end()
+		return false
+	var tool: String = editor.tool_name()
+	var cursor: Vector2i = editor.cursor
+	var area: Vector2i = editor.extent()
+	var clip: Dictionary = {}
+	var at := cursor
+	var skip := false
+	if cursor.x >= 0 and cursor.y >= 0 and cursor.x < area.x and cursor.y < area.y and not editor.drag_erase:
+		if tool == "Paste" and not editor.dragging and editor.clipboard.has("size"):
+			if editor.clipboard.materials.size() <= MAX_TRUE_CELLS and cursor.x+editor.clipboard.size.x <= area.x and cursor.y+editor.clipboard.size.y <= area.y:
+				clip = editor.clipboard
+				skip = editor._transparent_paste.button_pressed
+		elif tool in ["Brush","Line","Taper Line"] and (tool != "Brush" or not editor.dragging):
+			var from: Vector2i = editor.anchor if editor.dragging else cursor
+			var key: Array = [from,cursor,editor.radius(),area,tool,editor.material_id]
+			if key != _dab_key:
+				_dab_key = key
+				_dab = {}
+				if _reasonable_preview(from,cursor,editor.radius()):
+					var plan: Dictionary = Shapes.line(from,cursor,editor.radius(),area,MAX_PREVIEW_CELLS,tool == "Taper Line")
+					if plan.get("accepted",false): _dab = TruePreview.dab(_cell_spans(plan.cells),editor.material_id)
+			clip = _dab
+			at = clip.get("at",cursor)
+	return true_preview.show(editor.host.world_view,editor.host.glow_source_shader,editor.host.world_shader,clip,at,skip,[editor.host.last_uploaded_world_generation,editor.host.last_uploaded_revision])
+
+
+func _on_play() -> bool:
+	var layers: Variant = editor.bench.strata
+	return not is_instance_valid(layers) or not layers.enabled() or layers.active_layer() == "play"
 
 
 func invalidate() -> void:
@@ -192,8 +239,8 @@ func _draw_line_preview(a: Vector2i, b: Vector2i, radius: int, tint: Color, edge
 		_draw_region(_line_bounds(a, b, radius), Color.TRANSPARENT, edge)
 		_note(b, "bounds preview")
 		return
-	for span: Rect2i in _line_spans:
-		_draw_region(span, tint)
+	if not (_true_wanted and tint == PREVIEW):
+		for span: Rect2i in _line_spans: _draw_region(span, tint)
 	if a == b:
 		_draw_region(Rect2i(b, Vector2i.ONE), Color.TRANSPARENT, edge)
 
@@ -357,7 +404,7 @@ func _draw_paste(cursor: Vector2i, clipboard: Dictionary) -> void:
 	var valid: bool = cursor.x + stamp_size.x <= _extent.x and cursor.y + stamp_size.y <= _extent.y
 	var blank := _clipboard_skip_empty and not _clipboard_bounds_only and _clipboard_spans.is_empty()
 	var edge: Color = EDGE if valid and not blank else Color(1.0, 0.35, 0.3, 0.95)
-	if not _clipboard_bounds_only:
+	if not _clipboard_bounds_only and not _true_wanted:
 		for span: Dictionary in _clipboard_spans:
 			var region: Rect2i = span.region
 			region.position += cursor

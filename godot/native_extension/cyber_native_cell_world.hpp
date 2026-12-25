@@ -89,11 +89,22 @@ public:
     [[nodiscard]] Dictionary mechanical_interval_cancel(const Dictionary& request);
     [[nodiscard]] Dictionary mechanical_interval_status(bool include_readback = true) const;
     // Optional same-World native operations, worker exclusive and value-only.
-    [[nodiscard]] Dictionary object_shard_attach(Rect2i bounds, std::int64_t compact_slots=4);
+    [[nodiscard]] Dictionary object_shard_attach(Rect2i bounds, std::int64_t compact_slots=4, std::int64_t body_slots=16);
     [[nodiscard]] Dictionary object_shard_attach_original_fixture(Rect2i bounds, Vector2i origin,
         const Array& cells, std::int64_t material, double angle, double vx, double vy, double omega);
     [[nodiscard]] Dictionary object_shard_status() const;
     [[nodiscard]] Dictionary object_shard_sync_snapshot();
+    [[nodiscard]] Dictionary object_shard_presentation_snapshot();
+    // Cells of each named material in the World now, from its own ledger.
+    [[nodiscard]] PackedInt64Array get_material_counts(const PackedInt32Array& materials) const;
+    [[nodiscard]] Array object_shard_loose_specks(int limit) const;
+    // Main-thread reads of the physics server itself, shape by shape.
+    [[nodiscard]] static bool body_shapes_match(const RID& body, const PackedInt32Array& rectangles);
+    [[nodiscard]] static std::int64_t bodies_shapes_mismatch(const Array& bodies, const Array& covers);
+    [[nodiscard]] static Array body_configuration(const RID& body, Object* node);
+    [[nodiscard]] static Dictionary terrain_changes(const Array& chunks, const Array& standing, int maximum);
+    [[nodiscard]] static Dictionary roster_read(const Array& members, const RID& space, const Dictionary& known, std::int64_t maximum_shapes);
+    [[nodiscard]] static PackedInt32Array pile_contacts(const PackedFloat32Array& boxes, const PackedFloat32Array& fixed, double reach);
     [[nodiscard]] Dictionary object_shard_snapshot(bool include_world = true, bool full_evidence = true);
     [[nodiscard]] Dictionary object_shard_workbench_action(const Dictionary& request);
     // Worker-only native edits and exact payload inspections in this SAME World.
@@ -126,6 +137,18 @@ public:
     [[nodiscard]] Dictionary object_shard_set_debris_sleep_load(int mode);
     [[nodiscard]] Dictionary object_shard_debris_sleep_load_status(bool full = false) const;
     [[nodiscard]] Dictionary object_shard_set_contact_arrest(bool enabled, double restitution);
+    [[nodiscard]] bool object_shard_set_geometry_pace(int ticks, bool together = false);
+    [[nodiscard]] bool object_shard_keep_sides(bool enabled);
+    [[nodiscard]] PackedInt64Array object_shard_answers() const;
+    [[nodiscard]] bool object_shard_set_motion_share(int steps);
+    [[nodiscard]] bool object_shard_set_speck_pace(int ticks);
+    [[nodiscard]] bool set_swift_fall(int material, int fall, int level);
+    [[nodiscard]] bool set_head_flow(int material, int readiness);
+    [[nodiscard]] bool set_growth_fall(int every_ticks);
+    [[nodiscard]] bool set_growth_anchor(const Vector2i& extent, const PackedByteArray& cells);
+    [[nodiscard]] bool object_shard_set_rubble_keep(int crushed, int shed, int cut);
+    [[nodiscard]] bool object_shard_set_shed_limit(int cells);
+    [[nodiscard]] bool object_shard_set_crumble_limit(int cells);
     // OBJECTSHARD-RECIPROCAL-SUPPORT-001: 0 off, 1 shadow, 2 deliver (default 0).
     [[nodiscard]] Dictionary object_shard_set_support_reaction(int mode);
     [[nodiscard]] Dictionary object_shard_support_reaction_status(bool full = false) const;
@@ -333,7 +356,8 @@ protected:
 
 private:
     [[nodiscard]] Dictionary object_shard_attach_impl(Rect2i bounds,
-        std::optional<cybersand::object_shard::OriginalInitialFixture> original, std::int64_t compact_slots=4);
+        std::optional<cybersand::object_shard::OriginalInitialFixture> original, std::int64_t compact_slots=4,
+        std::int64_t body_slots=16);
     CyberNativeCellWorld(bool gameplay_water, bool wetting, std::uint8_t mechanisms, bool profiles);
     // The demo adapter exchanges owned byte arrays, never native pointers.
     // Both adapters must be called by the same exclusive tick-boundary owner.
@@ -482,10 +506,10 @@ private:
         double last_impulse{}, last_moment{};
     } sleep_load_stats_{};
     // Covers NativeBoundary::maximum_owners (static_assert in object_shard_m5_sleep_load.inc).
-    std::array<SleepLoadApplied, 64> sleep_load_applied_{};
+    std::array<SleepLoadApplied, cybersand::object_shard::OwnerReadback::kBodySlots+cybersand::object_shard::kMicrofragmentSlots> sleep_load_applied_{};
     std::size_t sleep_load_applied_count_{};
     struct SleepLoadAnchor { RID resource; std::uint16_t mask{}; Transform2D transform; };
-    std::array<SleepLoadAnchor, 64> sleep_load_anchors_{};
+    std::array<SleepLoadAnchor, cybersand::object_shard::OwnerReadback::kBodySlots+cybersand::object_shard::kMicrofragmentSlots> sleep_load_anchors_{};
     std::size_t sleep_load_anchor_count_{};
     [[nodiscard]] bool object_shard_m5_debris_edit_boundary();
     void object_shard_m5_stage_sleep_load_impulses();

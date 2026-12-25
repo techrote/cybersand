@@ -28,6 +28,7 @@ class ReferenceSource(unittest.TestCase):
         self.assertEqual(generated.count(b'admission_absorption_reference('), 2)
         self.assertEqual((generated.count(b'apply_burn(colour, id, '), generated.count(b'apply_burn(colour, material_id, ')), (16, 4))
         self.assertNotIn(b'apply_burn(colour, pixel', generated)
+        self.assertEqual(generated.count(b'admission_stone_reference('), 2)
 
     def test_unknown_or_candidate_source_cannot_choose_the_reference(self):
         for changed in (self.original() + b'\n', (contract.ROOT / contract.PALETTE).read_bytes()):
@@ -70,9 +71,9 @@ class OriginalRawDelta(unittest.TestCase):
 
     def test_every_registered_delta_material_is_required(self):
         self.assertEqual(reference.verify_historical_delta(self.left, self.right)['material_ids'],
-                         [2, 7, 14, 26, 46, 47, *range(81, 98)])
+                         [2, 7, 13, 14, 26, 46, 47, *range(81, 98)])
         self.pixels[4, 2 * 40 + 4, 0] = 0; self.write()
-        with self.assertRaisesRegex(ValueError, 'every absorbing and burning material'):
+        with self.assertRaisesRegex(ValueError, 'every absorbing, burning and broken material'):
             reference.verify_historical_delta(self.left, self.right)
 
     def test_one_changed_raw_byte_outside_delta_is_rejected(self):

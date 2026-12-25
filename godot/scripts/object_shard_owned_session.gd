@@ -3,7 +3,8 @@ extends "res://scripts/mechanical_interval_session.gd"
 # Main-thread opt-in consumer of the production owner. The native World keeps
 # every material identity and transaction. Scene nodes/resources represent its
 # completed ownership receipts; this adapter never advances a separate solver.
-const MAX_MATERIAL_BODIES: int = 16
+const ORDINARY_BODIES: int = 16 # What an owner has unless it asks for more, up to the native limit.
+const MAX_MATERIAL_BODIES: int = 64
 const MAX_MATERIAL_SHAPES: int = 512
 const MAX_TERRAIN_CHUNKS: int = 256
 const MATERIAL_GRAVITY: float = 156.0
@@ -41,6 +42,7 @@ var _m5_motion_contract: String = "shared_uniform60"
 
 
 var _compact_capacity: int = 4
+var _body_capacity: int = ORDINARY_BODIES
 
 const ActorBinding = preload("res://scripts/object_shard_actor_binding.gd")
 var _shared_actors: RefCounted
@@ -107,7 +109,8 @@ func complete_interval() -> Dictionary:
 
 
 func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
-		gravity: float = MATERIAL_GRAVITY, native_motion_contract: String = "shared_uniform60", compact_capacity: int = 4) -> Dictionary:
+		gravity: float = MATERIAL_GRAVITY, native_motion_contract: String = "shared_uniform60", compact_capacity: int = 4,
+		body_capacity: int = ORDINARY_BODIES) -> Dictionary:
 	if _material_lifetime_started or not _material_fault.is_empty():
 		return {"accepted":false,"reason":"material_owner_single_lifetime"}
 	if not _on_owner_thread() or not is_instance_valid(host) or not host.is_inside_tree():
@@ -122,13 +125,18 @@ func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
 		return {"accepted":false,"reason":"native_motion_contract"}
 	var status: Dictionary = world.object_shard_status()
 	if not status.get("attached",false):
-		var attached: Dictionary = world.object_shard_attach(bounds, compact_capacity)
+		var attached: Dictionary = world.object_shard_attach(bounds, compact_capacity) if body_capacity == ORDINARY_BODIES \
+			else world.object_shard_attach(bounds, compact_capacity, body_capacity)
 		if not attached.get("ok",false):
 			return {"accepted":false,"reason":"native_attachment","native_receipt":attached}
 		status = world.object_shard_status()
 	if compact_capacity not in [4,8,16] or int(status.get("compact_slots", -1)) != compact_capacity:
 		return {"accepted":false,"reason":"compact_capacity_mismatch"}
 	_compact_capacity = compact_capacity
+	if body_capacity < ORDINARY_BODIES or body_capacity > MAX_MATERIAL_BODIES or int(status.get("max_bodies",-1)) != body_capacity:
+		return {"accepted":false,"reason":"body_capacity_mismatch"}
+	_body_capacity = body_capacity
+	roster_shape_capacity = MemberRoster.MAX_SHAPES * body_capacity / ORDINARY_BODIES
 	if int(status.get("active_bodies",0)) != 0 or status.get("promotion_pending",false):
 		return {"accepted":false,"reason":"existing_material_population_requires_reconstruction"}
 	var no_bodies: Array[RigidBody2D] = []
@@ -143,11 +151,41 @@ func initialize_material_owner(host: Node2D, world: Object, bounds: Rect2i,
 	_m5_motion_contract = native_motion_contract
 	_material_session = int(status.session)
 	_material_incarnation = int(status.world_incarnation)
+	if canvas_frame: _install_canvas_frame()
 	var bound: Dictionary = bind_native_world(world)
 	if not bound.get("accepted",false):
 		shutdown()
 		return bound
 	return synchronize_population(false)
+
+
+# The cells end at the canvas edge, so a loose piece must rest there too. One
+# cell inside the edge keeps its conservative raster on the canvas. Only loose
+# pieces meet this frame; actors keep their own rules at the edge.
+# The ordinary Workbench asks for it. The M5 routes read back mask 1 exactly.
+var canvas_frame: bool = false
+const FRAME_LAYER: int = 1 << 19
+const FRAME_DEPTH: float = 256.0
+
+
+func _install_canvas_frame() -> void:
+	var frame := StaticBody2D.new()
+	frame.name = "CanvasFrame"
+	frame.collision_layer = FRAME_LAYER
+	frame.collision_mask = 0
+	var inner := Rect2(_material_bounds).grow(-1.0)
+	var outer := inner.grow(FRAME_DEPTH)
+	for side: Rect2 in [Rect2(outer.position,Vector2(outer.size.x,FRAME_DEPTH)),
+			Rect2(Vector2(outer.position.x,inner.end.y),Vector2(outer.size.x,FRAME_DEPTH)),
+			Rect2(Vector2(outer.position.x,inner.position.y),Vector2(FRAME_DEPTH,inner.size.y)),
+			Rect2(Vector2(inner.end.x,inner.position.y),Vector2(FRAME_DEPTH,inner.size.y))]:
+		var collision := CollisionShape2D.new()
+		var shape := RectangleShape2D.new()
+		shape.size = side.size
+		collision.shape = shape
+		collision.position = side.get_center()
+		frame.add_child(collision)
+	_material_host.add_child(frame)
 
 
 func _material_boundary() -> bool:
@@ -166,6 +204,11 @@ func _material_hold(reason: String, detail: Dictionary = {}) -> Dictionary:
 var _installed_grid: Array = []
 
 
+var _roster_later := false
+var _roster_due := false
+var _hold_roster := false # Several shapes are being installed; the roster is checked once after the last.
+
+
 func _read_material_frame(full_evidence: bool = true, frozen_grid: bool = false) -> bool:
 	# This private synchronization frame is never a public/presentation cache.
 	# material_snapshot() always asks native for fresh complete current carriers.
@@ -178,10 +221,30 @@ func _read_material_frame(full_evidence: bool = true, frozen_grid: bool = false)
 
 
 func synchronize_population(discover: bool = true, maximum_operations: int = 256) -> Dictionary:
+	var started: int = Time.get_ticks_usec()
+	_roster_later = not _m5_enabled
+	_roster_due = false
+	var result: Dictionary = _synchronize_population(discover, maximum_operations)
+	_roster_later = false
+	if _roster_due:
+		_roster_due = false
+		var roster: Dictionary = _reconcile_material_members()
+		if not roster.get("accepted",false): return roster
+		if result.has("roster"): result.roster = roster_status()
+	_cost("synchronize_usec", Time.get_ticks_usec() - started)
+	return result
+
+
+func _shed(discovery: Dictionary) -> bool:
+	return discovery.get("ok",false) and str(discovery.get("detail","")).begins_with("small ")
+
+
+func _synchronize_population(discover: bool, maximum_operations: int) -> Dictionary:
 	if _m5_pending:
 		return {"accepted":false,"reason":"m5_transfer_pending","custody":m5_status()}
 	if _m5_enabled:
 		discover = false
+	_terrain_read = false
 	if not _material_boundary() or maximum_operations < 1 or maximum_operations > 512:
 		return {"accepted":false,"reason":"material_boundary","fault":_material_fault}
 	var deferred: Dictionary = {}
@@ -195,6 +258,29 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 				return returned
 			continue
 		var changed: bool = false
+		# Each piece acknowledges its own shape, so one frame and one roster
+		# check serve them all. A retirement keeps its own place in the order.
+		var batch: Array = []
+		if not _m5_enabled:
+			for shard: Dictionary in _material_frame.shards:
+				if not _material_bodies.has(int(shard.id)) or not shard.get("geometry_pending",false): continue
+				if shard.rectangles.is_empty(): break
+				batch.append(shard)
+		if batch.size() > 1:
+			_hold_roster = true
+			var refused: Dictionary = {}
+			for shard: Dictionary in batch:
+				var placed: Dictionary = _install_material_geometry(shard)
+				if not placed.get("accepted",false):
+					refused = placed
+					break
+			_hold_roster = false
+			if not refused.is_empty(): return refused
+			var together: Dictionary = _reconcile_material_members()
+			if not together.get("accepted",false): return together
+			for shard: Dictionary in batch:
+				if not _ack_material(shard,"GeometryInstalled"): return _material_hold("native_geometry_acknowledgement")
+			continue
 		for shard: Dictionary in _material_frame.shards:
 			if _material_bodies.has(int(shard.id)) and shard.get("geometry_pending",false):
 				var installed: Dictionary = _install_material_geometry(shard)
@@ -224,11 +310,20 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 					if not _ack_material(shard,"PhysicsReserved"):
 						return _material_hold("native_reservation_acknowledgement")
 				"CommittedInactive":
-					var terrain: Dictionary = _install_material_terrain()
+					var terrain: Dictionary = _install_required_terrain(promotion.chunks)
 					if not terrain.get("accepted",false):
 						return terrain
 					if not _ack_material(shard,"TerrainInstalled",{"chunks":_required_chunks(promotion.chunks,terrain.chunks)}):
 						return _material_hold("native_terrain_acknowledgement")
+					if not _m5_enabled:
+						# That receipt changed the piece's phase and nothing else in its row,
+						# so it can be set moving on the same reading.
+						var ready: Dictionary = shard.duplicate()
+						ready["lifecycle"] = "ReadyToActivate"
+						var moving: Dictionary = _activate_material_body(ready)
+						if not moving.get("accepted",false): return moving
+						if not _ack_material(ready,"BodyActivated"):
+							return _material_hold("native_activation_acknowledgement")
 				"ReadyToActivate", "MaskApplied":
 					var activated: Dictionary = _activate_material_body(shard)
 					if not activated.get("accepted",false):
@@ -256,14 +351,41 @@ func synchronize_population(discover: bool = true, maximum_operations: int = 256
 					return retired
 		if discover:
 			var discovery: Dictionary = _native_world.object_shard_prepare_next()
+			# A census in progress changes nothing a frame would show. A small part
+			# that turns to rubble asks nothing of the solver: one frame, read after
+			# the last of them, shows them all.
+			var steps: int = 0
+			var shed: bool = false
+			while str(discovery.get("detail","")).begins_with("Discovering") or _shed(discovery):
+				shed = shed or _shed(discovery)
+				steps += 1
+				if steps >= 200: break
+				discovery = _native_world.object_shard_prepare_next()
+			_cost("survey_steps", steps) # What the World's worker had not already done.
 			if discovery.get("ok",false):
 				continue
+			if str(discovery.get("detail","")).begins_with("Survey waits"):
+				discover = false
+				# Small losses are waiting to be looked into together. This frame stands.
+				if not shed and steps == 0 and _terrain_read_back():
+					return {"accepted":true,"reason":"material_population_current","operations":operation + 1,
+						"body_count":_material_bodies.size(),"roster":roster_status(),
+						"native_tick":int(_material_frame.tick),"admission":_material_frame.admission.duplicate(true),"deferred_admission":deferred}
 			if str(discovery.get("outcome","")) not in ["Busy","Capacity","Unsupported","UnknownBoundary"]:
 				return _material_hold("native_discovery",discovery)
+			if shed: continue
+			# This frame already said that nothing is waiting and nothing changed.
+			var known: Dictionary = _material_frame.admission
+			if steps == 0 and _terrain_read_back() and str(discovery.get("outcome","")) == "Busy" and known.get("census_complete",false) \
+					and int(known.get("pending_mutations",1)) == 0 and int(known.get("eligible",1)) == 0:
+				return {"accepted":true,"reason":"material_population_current","operations":operation + 1,
+					"body_count":_material_bodies.size(),"roster":roster_status(),
+					"native_tick":int(_material_frame.tick),"admission":known.duplicate(true),"deferred_admission":deferred}
 			if not _read_material_frame(false,true):
 				return _material_hold("native_discovery_readback")
 			if not _material_frame.admission.get("census_complete",false):
 				continue
+		if not _terrain_read_back(): return _material_hold("material_terrain_current_readback")
 		return {"accepted":true,"reason":"material_population_current","operations":operation + 1,
 			"body_count":_material_bodies.size(),"roster":roster_status(),
 			"native_tick":int(_material_frame.tick),"admission":_material_frame.admission.duplicate(true),
@@ -310,14 +432,25 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 		var compact_ready: Dictionary = _m5_micro_destination.validate_before_interval()
 		if not compact_ready.get("accepted",false):
 			return compact_ready
-	var synchronized: Dictionary = synchronize_population()
-	if not synchronized.get("accepted",false):
-		return synchronized
+	# The last turn closed on exactly this: every piece placed, every part looked for.
+	# If nothing was asked of native since, only the solver's own answer is still due.
+	var settled: bool = not _settled.is_empty() and not _m5_enabled and _native_world.object_shard_answers() == _settled
+	_settled = PackedInt64Array()
+	if settled:
+		_terrain_read = false
+		if not _terrain_read_back(): return _material_hold("material_terrain_current_readback")
+	else:
+		var synchronized: Dictionary = synchronize_population()
+		if not synchronized.get("accepted",false):
+			return synchronized
 	if not commands.is_empty():
 		var submitted: Dictionary = submit_commands({"generation":_generation,"roster_revision":_roster_revision,
 			"sequence":_accepted_sequence + 1,"target_step":_manual_step_count + 1,"commands":commands})
 		if not submitted.get("accepted",false):
 			return submitted
+	if solver_steps != _shared_steps:
+		if not _native_world.object_shard_set_motion_share(solver_steps): return {"accepted":false,"reason":"native_motion_share"}
+		_shared_steps = solver_steps
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("before_begin")
 	var admitted: Dictionary = begin_interval(segment_count)
@@ -341,17 +474,48 @@ func run_material_interval(segment_count: int = 4, commands: Array[Dictionary] =
 	return finish_material_interval()
 
 
+var _closing_turn: bool = false
+var _settled := PackedInt64Array() # What native had answered when the last turn closed.
+# Which of the turn's solver steps has just been taken, counted from one, and how long
+# each is. The same numbers whether the World is told of each or of all together.
+var _solver_part: int = 0
+
+
+func solver_segment() -> int:
+	return _completed_segments * solver_steps + _solver_part
+
+
+func solver_segment_delta() -> float:
+	return _segment_delta / solver_steps
+
+
+func _between_solver_steps(part: int) -> void:
+	if _shared_actors == null or not (shared_contact_trace_enabled or _shared_actors.session.reads_segments()): return
+	_solver_part = part
+	ClassDB.class_call_static(EXPECTED_SERVER_CLASS, &"space_flush_queries", _space)
+	if shared_contact_trace_enabled: _shared_actors.record_segment_contacts(self)
+	_shared_actors.observe_bearing(self)
+	_solver_part = 0
+
+
+var _shared_steps: int = 1 # The solver steps native was last told one motion stands for.
+
+
 func finish_material_interval() -> Dictionary:
 	var completed: Dictionary = complete_interval()
 	if not _rest_sealed.is_empty():
 		_rest_check_sealed("complete_interval")
 	if not completed.get("accepted",false):
 		return completed
+	_closing_turn = true
 	var continued: Dictionary = synchronize_population()
+	_closing_turn = false
 	if not continued.get("accepted",false):
 		completed["continuation"] = continued
 		completed["accepted"] = false
 		completed["reason"] = "completed_interval_population_pending"
+	elif str(continued.get("reason","")) == "material_population_current" and _native_world.has_method("object_shard_answers"):
+		_settled = _native_world.object_shard_answers()
 	return completed
 
 
@@ -697,8 +861,6 @@ func _before_mechanical_segment() -> void:
 				_rest_asleep_before.append(slot)
 	_rewind_transforms.clear()
 	_rewind_rotations.clear()
-	if not _contact_arrest_enabled:
-		return
 	_rewind_transforms.assign(_transforms)
 	for id: int in _material_bodies:
 		var body: Dictionary = _material_bodies[id]
@@ -844,7 +1006,7 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 	var responses: Array = receipt.get("contact_responses", [])
 	var poses: Array = payload.get("poses", []).duplicate(true)
 	var states: PackedFloat64Array = observation.get("states", PackedFloat64Array()).duplicate()
-	if (responses.is_empty() or responses.size() > MAX_MATERIAL_BODIES + 4
+	if (responses.is_empty() or responses.size() > _body_capacity + 4
 			or states.size() != observation.get("body_ids", PackedInt64Array()).size() * 10):
 		return {"accepted": false, "reason": "contact_response_roster"}
 	var by_id: Dictionary = {}
@@ -884,7 +1046,7 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 		if rewind:
 			# Native accepted the exact previous pose; the solver still holds the
 			# submitted one. Restore only the transform recorded before the step.
-			if (not _contact_arrest_enabled or response.get("submitted_x") != pose.get("x")
+			if (not (_contact_arrest_enabled or response.get("confined",false)) or response.get("submitted_x") != pose.get("x")
 					or response.get("submitted_y") != pose.get("y") or response.get("submitted_rotation") != pose.get("rotation")
 					or response.get("submitted_vx") != pose.get("vx") or response.get("submitted_vy") != pose.get("vy")
 					or response.get("submitted_angular_velocity") != pose.get("angular_velocity")):
@@ -937,13 +1099,19 @@ func _recover_native_motion_constraint(receipt: Dictionary, payload: Dictionary,
 		plans.append(full_plan)
 	# Native carriers have already moved under one bounded transaction. Install
 	# their authenticated terrain census before admitting another solver step.
-	cost_start = Time.get_ticks_usec()
-	if not _read_material_frame(false):
-		return {"accepted": false, "reason": "contact_response_material_frame"}
-	_cost("recovery_frame_usec", Time.get_ticks_usec() - cost_start)
-	cost_start = Time.get_ticks_usec()
-	var terrain: Dictionary = _install_material_terrain()
-	_cost("recovery_terrain_usec", Time.get_ticks_usec() - cost_start)
+	# A displacement block moves no debris claim, so the terrain is the same.
+	var terrain: Dictionary = {"accepted":true}
+	var blocks_only: bool = receipt.get("claim_relocations", []).is_empty() and responses.all(
+		func(response: Dictionary) -> bool: return bool(response.get("confined", false)))
+	_cost("displacement_blocks", responses.size() if blocks_only else 0)
+	if not blocks_only:
+		cost_start = Time.get_ticks_usec()
+		if not _read_material_frame(false):
+			return {"accepted": false, "reason": "contact_response_material_frame"}
+		_cost("recovery_frame_usec", Time.get_ticks_usec() - cost_start)
+		cost_start = Time.get_ticks_usec()
+		terrain = _install_material_terrain()
+		_cost("recovery_terrain_usec", Time.get_ticks_usec() - cost_start)
 	if receipt.get("claim_relocations", []).is_empty():
 		_cost("responses_without_relocation", 1)
 	if not terrain.get("accepted", false):
@@ -1179,6 +1347,8 @@ func _new_material_shapes(rectangles: PackedInt32Array) -> Array[CollisionShape2
 
 
 func _material_shapes_match(rid: RID, rectangles: PackedInt32Array) -> bool:
+	if _reads_shapes < 0: _reads_shapes = 1 if is_instance_valid(_native_world) and _native_world.has_method("body_shapes_match") else 0
+	if _reads_shapes == 1: return _native_world.body_shapes_match(rid,rectangles)
 	if PhysicsServer2D.body_get_shape_count(rid) != rectangles.size() / 4:
 		return false
 	for index: int in range(rectangles.size() / 4):
@@ -1191,6 +1361,77 @@ func _material_shapes_match(rid: RID, rectangles: PackedInt32Array) -> bool:
 			or not PhysicsServer2D.body_get_shape_transform(rid,index).is_equal_approx(pose)):
 			return false
 	return true
+
+
+var _reads_shapes: int = -1
+
+
+# A collider that is switched off before it is removed takes its contacts with it,
+# and the solver wakes nobody: what lay asleep on it stays in the air. Wake every
+# piece that touches a rectangle which is no longer there.
+func _wake_near(gone: Array[Rect2], except: int = -1) -> void:
+	if _m5_enabled or gone.is_empty(): return
+	for id: Variant in _material_bodies:
+		var record: Dictionary = _material_bodies[id]
+		if int(id) == except or not record.active or not record.node.sleeping: continue
+		var pose: Transform2D = PhysicsServer2D.body_get_state(record.node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+		var box: Rect2 = (pose * Rect2(0,0,record.native.width,record.native.height)).grow(2.0)
+		if gone.any(func(rect: Rect2) -> bool: return box.intersects(rect)): record.node.sleeping = false
+
+
+static func _gone(before: PackedInt32Array, after: PackedInt32Array, pose: Transform2D = Transform2D.IDENTITY) -> Array[Rect2]:
+	var kept: Dictionary = {}
+	for at: int in range(0,after.size(),4): kept[Vector4i(after[at],after[at+1],after[at+2],after[at+3])] = true
+	var out: Array[Rect2] = []
+	for at: int in range(0,before.size(),4):
+		if not kept.has(Vector4i(before[at],before[at+1],before[at+2],before[at+3])): out.append(pose*Rect2(before[at],before[at+1],before[at+2],before[at+3]))
+	return out
+
+
+# A nibble changes a few rectangles of a hundred, and every change costs the
+# whole body a rebuild. With steady shapes whatever stays keeps its slot, and
+# record.placed is the cover in slot order. Off, slot and rectangle order are one,
+# as the compact route requires.
+var steady_shapes: bool = false
+
+
+func _place_rectangles(node: PhysicsBody2D, record: Dictionary, rectangles: PackedInt32Array) -> void:
+	var standing: Array = node.get_children().filter(func(child: Node) -> bool: return child is CollisionShape2D)
+	var placed: PackedInt32Array = record.placed
+	if not steady_shapes or _m5_enabled:
+		for previous: Node in standing: previous.free()
+		for fresh: CollisionShape2D in _new_material_shapes(rectangles): node.add_child(fresh)
+		record.placed = rectangles.duplicate()
+		return
+	if standing.size() * 4 != placed.size():
+		for previous: Node in standing: previous.free()
+		standing.clear()
+		placed.clear()
+	var slots: Dictionary = {}
+	for at: int in range(0,placed.size(),4): slots[Vector4i(placed[at],placed[at+1],placed[at+2],placed[at+3])] = at / 4
+	var fresh: Array[Vector4i] = []
+	for at: int in range(0,rectangles.size(),4):
+		var rect := Vector4i(rectangles[at],rectangles[at+1],rectangles[at+2],rectangles[at+3])
+		if not slots.erase(rect): fresh.append(rect)
+	var spare: Array = slots.values()
+	spare.sort()
+	for index: int in mini(spare.size(),fresh.size()):
+		var slot: int = spare[index]
+		var rect: Vector4i = fresh[index]
+		var size := Vector2(rect.z,rect.w)
+		if placed[slot*4+2] != rect.z or placed[slot*4+3] != rect.w: (standing[slot].shape as RectangleShape2D).size = size
+		standing[slot].position = Vector2(rect.x,rect.y) + size * 0.5
+		for part: int in 4: placed[slot*4+part] = rect[part]
+	for index: int in range(spare.size()-1,fresh.size()-1,-1):
+		var slot: int = spare[index]
+		standing[slot].free()
+		for part: int in 4: placed.remove_at(slot*4)
+	if fresh.size() > spare.size():
+		var added := PackedInt32Array()
+		for index: int in range(spare.size(),fresh.size()): added.append_array(PackedInt32Array([fresh[index].x,fresh[index].y,fresh[index].z,fresh[index].w]))
+		for shape: CollisionShape2D in _new_material_shapes(added): node.add_child(shape)
+		placed.append_array(added)
+	record.placed = placed
 
 
 func _material_mass_matches(node: RigidBody2D, shard: Dictionary) -> bool:
@@ -1219,9 +1460,9 @@ func _reserve_material_body(shard: Dictionary) -> Dictionary:
 	var rectangles: PackedInt32Array = shard.rectangles
 	if _material_bodies.has(id) or rectangles.is_empty():
 		return _material_hold("material_reservation_identity")
-	if (_material_bodies.size() >= MAX_MATERIAL_BODIES
+	if (_material_bodies.size() >= _body_capacity
 		or not _valid_material_rectangles(rectangles,MAX_MATERIAL_SHAPES)
-		or _material_shape_count() + rectangles.size() / 4 > MemberRoster.MAX_SHAPES):
+		or _material_shape_count() + rectangles.size() / 4 > roster_shape_capacity):
 		return _cancel_material_precommit(shard,"material_reservation_capacity")
 	var node := RigidBody2D.new()
 	node.name = "CoherentMaterial_%d" % id
@@ -1245,7 +1486,7 @@ func _reserve_material_body(shard: Dictionary) -> Dictionary:
 		node.free()
 		return _material_hold("material_reservation_readback")
 	_material_bodies[id] = {"node":node,"active":false,"revision":int(shard.geometry_revision),
-		"rectangles":rectangles.duplicate(),"native":_cached_native_identity(shard),
+		"rectangles":rectangles.duplicate(),"placed":rectangles.duplicate(),"native":_cached_native_identity(shard),
 		"rotation":float(shard.rotation),"wrapped_rotation":node.transform.get_rotation()}
 	_material_pose_serial = maxi(_material_pose_serial,int(shard.pose_serial))
 	return {"accepted":true,"reason":"material_reserved"}
@@ -1269,7 +1510,7 @@ func _cancel_material_precommit(shard: Dictionary, reason: String) -> Dictionary
 		return _material_hold("material_precommit_cancellation",receipt)
 	return {"accepted":false,"deferred":true,"reason":reason,"native_receipt":receipt,
 		"material_effects_committed":false,"shape_count":_material_shape_count(),
-		"shape_capacity":MemberRoster.MAX_SHAPES}
+		"shape_capacity":roster_shape_capacity}
 
 
 func _activate_material_body(shard: Dictionary) -> Dictionary:
@@ -1285,13 +1526,13 @@ func _activate_material_body(shard: Dictionary) -> Dictionary:
 		_material_host.add_child(node)
 		if not _install_material_mass(node,shard):
 			return _material_hold("material_activation_mass")
-	if not _material_mass_matches(node,shard) or not _material_shapes_match(node.get_rid(),shard.rectangles):
+	if not _material_mass_matches(node,shard) or record.rectangles != shard.rectangles or not _material_shapes_match(node.get_rid(),record.placed):
 		return _material_hold("material_activation_geometry")
 	var velocity := Vector2(float(shard.vx),float(shard.vy))
 	var angular: float = float(shard.angular_velocity)
 	node.freeze = false
 	node.collision_layer = 1
-	node.collision_mask = 1
+	node.collision_mask = 1 | (FRAME_LAYER if canvas_frame else 0)
 	node.linear_velocity = velocity
 	node.angular_velocity = angular
 	# FRAGMENT-CONTACT-004 (TIMBER-337): with the selected Rapier backend, a body
@@ -1302,11 +1543,12 @@ func _activate_material_body(shard: Dictionary) -> Dictionary:
 	# request is replaced by awake activation. Rapier decides subsequent sleep;
 	# no owner mutation may invalidate the completed sample or native payload.
 	node.sleeping = false
+	if not _m5_enabled: node.force_update_transform()
 	var rid: RID = node.get_rid()
 	if (PhysicsServer2D.body_get_mode(rid) != PhysicsServer2D.BODY_MODE_RIGID
 		or PhysicsServer2D.body_get_space(rid) != _space
 		or PhysicsServer2D.body_get_collision_layer(rid) != 1
-		or PhysicsServer2D.body_get_collision_mask(rid) != 1
+		or PhysicsServer2D.body_get_collision_mask(rid) != node.collision_mask
 		or bool(PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_SLEEPING))
 		or not Vector2(PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY)).is_equal_approx(velocity)
 		or not is_equal_approx(float(PhysicsServer2D.body_get_state(rid,PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY)),angular)):
@@ -1315,6 +1557,9 @@ func _activate_material_body(shard: Dictionary) -> Dictionary:
 	record.native = _cached_native_identity(shard)
 	_material_awake_activations += 1
 	if bool(shard.sleeping): _material_sleep_requests_awakened += 1
+	if _roster_later: # Several may come loose at once; the roster is read back once, after the last.
+		_roster_due = true
+		return {"accepted":true}
 	return _reconcile_material_members()
 
 
@@ -1335,6 +1580,8 @@ func _reconcile_material_members() -> Dictionary:
 func _retire_material_body(id: int) -> Dictionary:
 	var record: Dictionary = _material_bodies[id]
 	record.active = false
+	if is_instance_valid(record.node) and PhysicsServer2D.body_get_space(record.node.get_rid()).is_valid():
+		_wake_near([PhysicsServer2D.body_get_state(record.node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)*Rect2(0,0,record.native.width,record.native.height)] as Array[Rect2],id)
 	var retired: Dictionary = _reconcile_material_members()
 	if not retired.get("accepted",false):
 		return retired
@@ -1352,7 +1599,7 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 		return _material_hold("material_stale_geometry")
 	var rectangles: PackedInt32Array = shard.rectangles
 	if (not _valid_material_rectangles(rectangles,MAX_MATERIAL_SHAPES)
-		or _material_shape_count(id) + rectangles.size() / 4 > MemberRoster.MAX_SHAPES):
+		or _material_shape_count(id) + rectangles.size() / 4 > roster_shape_capacity):
 		return _material_hold("material_geometry_capacity_after_native_mutation")
 	if rectangles.is_empty():
 		if _m5_enabled:
@@ -1386,12 +1633,9 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 	var shapes_changed: bool = rectangles != record.rectangles
 	var mass_changed: bool = not _material_mass_matches(node,shard)
 	if shapes_changed:
-		for previous: Node in node.get_children():
-			if previous is CollisionShape2D:
-				previous.free()
-		for fresh: CollisionShape2D in _new_material_shapes(rectangles):
-			node.add_child(fresh)
-	if ((shapes_changed or mass_changed) and not _install_material_mass(node,shard)) or not _material_shapes_match(rid,rectangles):
+		_place_rectangles(node,record,rectangles)
+		_wake_near(_gone(record.rectangles,rectangles,pose),id)
+	if ((shapes_changed or mass_changed) and not _install_material_mass(node,shard)) or not _material_shapes_match(rid,record.placed):
 		return _material_hold("material_geometry_readback_after_mutation")
 	if shapes_changed or mass_changed:
 		var shift: Vector2 = pose.basis_xform(Vector2(float(shard.com_x),float(shard.com_y)) - old_com)
@@ -1399,12 +1643,33 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 		node.linear_velocity = velocity + Vector2(-shift.y,shift.x) * angular
 		node.angular_velocity = angular
 		node.sleeping = false
+		# A node's transform otherwise reaches the solver at the end of the frame:
+		# before or after the next step, depending on how many turns share it.
+		if not _m5_enabled: node.force_update_transform()
 	record.revision = int(shard.geometry_revision)
 	record.rectangles = rectangles.duplicate()
 	record.native = _cached_native_identity(shard)
-	var reconciled: Dictionary = _reconcile_material_members()
+	var reconciled: Dictionary = {"accepted":true} if _hold_roster else _reconcile_material_members()
 	_geometry_usec = Time.get_ticks_usec() - started
 	return reconciled
+
+
+# A cut asks for receipts of the few chunks it opened. Replace what changed, read
+# every collider back once, and sign for the ones asked about.
+func _install_required_terrain(required: Array) -> Dictionary:
+	if _m5_enabled or not _material_frame.get("terrain_chunks",[]).is_read_only(): return _install_material_terrain()
+	var terrain: Dictionary = _install_material_terrain(false)
+	if not terrain.get("accepted",false): return terrain
+	var closing: bool = _closing_turn
+	_closing_turn = false # A signature needs the solver's own answer, closing or not.
+	var standing: bool = _terrain_read_back()
+	_closing_turn = closing
+	if not standing: return _material_hold("material_terrain_current_readback")
+	var receipts: Array = []
+	for wanted: Dictionary in required:
+		var installed: Dictionary = _material_terrain.get(int(wanted.id),{})
+		if not installed.is_empty(): receipts.append({"id":int(wanted.id),"revision":installed.revision,"digest":installed.digest})
+	return {"accepted":true,"chunks":receipts}
 
 
 func _install_material_terrain(receipts: bool = true) -> Dictionary:
@@ -1424,14 +1689,16 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 	# the owner thread even on hits, and use normal installation for edits.
 	if not want_receipts and is_same(chunks,_installed_grid) and chunks.is_read_only() \
 			and _material_terrain.size() == chunks.size():
-		for chunk: Dictionary in chunks:
-			var installed: Dictionary = _material_terrain.get(int(chunk.id),{})
-			if installed.is_empty() or installed.revision != chunk.revision or installed.digest != chunk.digest:
-				return _material_hold("material_terrain_stale")
-			if not _material_shapes_match(installed.node.get_rid(),chunk.rectangles):
-				return _material_hold("material_terrain_current_readback")
+		# The same frozen grid was read back shape by shape before this turn's
+		# step. Closing the turn adds no step, so the next read back, before the
+		# next step, is the one that matters.
+		if not _terrain_read_back(): return _material_hold("material_terrain_current_readback")
 		_terrain_usec = Time.get_ticks_usec() - started
 		return {"accepted":true,"chunks":[]}
+	# Native replaces only the rows that changed. An identical frozen row was
+	# checked and installed as it stands; the whole set is still read back once
+	# before the next step.
+	var standing: Array = _installed_grid if not want_receipts and _installed_grid.size() == chunks.size() and chunks.is_read_only() else []
 	_installed_grid = []
 	if chunks.size() > MAX_TERRAIN_CHUNKS:
 		return _material_hold("material_terrain_capacity")
@@ -1440,9 +1707,23 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 	# this owner is enabled in the ordinary Workbench. Preflight the complete
 	# successor so an oversized publication cannot partially replace colliders.
 	var total_rectangles: int = 0
-	for chunk: Dictionary in chunks:
+	var rows: Array = range(chunks.size())
+	var whole: bool = true
+	var looked: bool = not _m5_enabled and _native_world.has_method("terrain_changes")
+	if looked:
+		var look: Dictionary = _native_world.terrain_changes(chunks,standing,4096)
+		if not look.sound: return _material_hold("material_terrain_shapes")
+		total_rectangles = int(look.rectangles)
+		if total_rectangles > MAX_HARD_SURFACE_RECTANGLES:
+			return _material_hold("material_terrain_global_capacity",{
+				"rectangle_count":total_rectangles,"rectangle_capacity":MAX_HARD_SURFACE_RECTANGLES})
+		if not standing.is_empty() and look.same_grid: # The same tiles in the same order: only what changed needs a look.
+			rows = Array(look.changed)
+			whole = false
+	else: for index: int in chunks.size():
+		var chunk: Dictionary = chunks[index]
 		var rectangles: PackedInt32Array = chunk.rectangles
-		if not _valid_material_rectangles(rectangles,4096):
+		if (standing.is_empty() or not is_same(chunk,standing[index])) and not _valid_material_rectangles(rectangles,4096):
 			return _material_hold("material_terrain_shapes")
 		total_rectangles += rectangles.size() / 4
 		if total_rectangles > MAX_HARD_SURFACE_RECTANGLES:
@@ -1451,8 +1732,12 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 	var receipts: Array = []
 	var present: Dictionary = {}
 	var missing := {}
-	for chunk: Dictionary in chunks:
+	for index: int in rows:
+		var chunk: Dictionary = chunks[index]
 		var id: int = int(chunk.id)
+		if not standing.is_empty() and is_same(chunk,standing[index]):
+			present[id] = true
+			continue
 		if present.has(id):
 			return _material_hold("material_terrain_duplicate")
 		present[id] = true
@@ -1467,7 +1752,18 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 			_cost("terrain_rebuilt_chunks", 1)
 			if not previous.is_empty() and str(chunk.digest) == str(previous.digest):
 				_cost("terrain_rebuilt_same_digest", 1)
-			var node := StaticBody2D.new()
+			var before: PackedInt32Array = previous.get("rectangles",PackedInt32Array())
+			var steady: bool = steady_shapes and not _m5_enabled and not previous.is_empty() and not rectangles.is_empty()
+			var node: StaticBody2D = previous.node if steady else StaticBody2D.new()
+			if steady:
+				# No step comes between, so the tile may change where it stands. What
+				# stays keeps its slot, and what rests on it keeps its contacts.
+				_place_rectangles(node,previous,rectangles)
+				if not _material_shapes_match(node.get_rid(),previous.placed): return _material_hold("material_terrain_readback")
+				previous.merge({"revision":int(chunk.revision),"digest":str(chunk.digest),"rectangles":rectangles},true)
+				_wake_near(_gone(before,rectangles))
+				if want_receipts: receipts.append({"id":id,"revision":previous.revision,"digest":previous.digest})
+				continue
 			node.name = "NativeTerrain_%d" % id
 			node.collision_layer = 0
 			node.collision_mask = 0
@@ -1484,22 +1780,51 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 			node.collision_mask = 1
 			if not previous.is_empty():
 				previous.node.free()
-			_material_terrain[id] = {"node":node,"revision":int(chunk.revision),"digest":str(chunk.digest)}
+			_material_terrain[id] = {"node":node,"revision":int(chunk.revision),"digest":str(chunk.digest),"rectangles":rectangles,"placed":rectangles.duplicate()}
+			if not previous.is_empty(): _wake_near(_gone(before,rectangles))
 		var installed: Dictionary = _material_terrain[id]
-		if not _material_shapes_match(installed.node.get_rid(),rectangles):
+		if not _material_shapes_match(installed.node.get_rid(),installed.placed):
 			return _material_hold("material_terrain_current_readback")
 		if want_receipts: receipts.append({"id":id,"revision":installed.revision,"digest":installed.digest})
 	# Native snapshot() is the complete fixed grid, including empty chunks.
 	# Empty rows replace the old shape set above; absent IDs retire their node.
-	for old_id: Variant in _material_terrain.keys():
+	for old_id: Variant in _material_terrain.keys() if whole else []:
 		if not present.has(old_id):
 			var retired: Dictionary = _material_terrain[old_id]
 			retired.node.free()
 			_material_terrain.erase(old_id)
 	if chunks.is_read_only():
 		_installed_grid = chunks
+		_terrain_read = false
 	_terrain_usec = Time.get_ticks_usec() - started
 	return {"accepted":true,"chunks":receipts}
+
+
+# Every terrain collider as the solver has it, once before each step. Closing a
+# turn adds no step, so the next read back is the one that matters.
+var _terrain_read: bool = false
+var _terrain_listed: Array = [] # The grid the two lists below name, chunk by chunk.
+var _terrain_bodies: Array[RID] = []
+var _terrain_covers: Array[PackedInt32Array] = []
+
+
+func _terrain_read_back() -> bool:
+	if _closing_turn or _terrain_read: return true
+	if not is_same(_terrain_listed,_installed_grid):
+		_terrain_listed = []
+		_terrain_bodies.clear()
+		_terrain_covers.clear()
+		for chunk: Dictionary in _installed_grid:
+			var installed: Dictionary = _material_terrain.get(int(chunk.id),{})
+			if installed.is_empty() or installed.revision != chunk.revision or installed.digest != chunk.digest: return false
+			_terrain_bodies.append(installed.node.get_rid())
+			_terrain_covers.append(installed.placed)
+		_terrain_listed = _installed_grid
+	if _reads_shapes == 1:
+		if _native_world.bodies_shapes_mismatch(_terrain_bodies,_terrain_covers) >= 0: return false
+	else: for index: int in _terrain_bodies.size(): if not _material_shapes_match(_terrain_bodies[index],_terrain_covers[index]): return false
+	_terrain_read = true
+	return true
 
 
 func _required_chunks(required: Array, installed: Array) -> Array:
@@ -1521,12 +1846,13 @@ func _synchronize_reabsorption(value: Dictionary) -> Dictionary:
 		var node: RigidBody2D = record.node
 		var expected := Transform2D(float(shard.rotation),Vector2(float(shard.position_x),float(shard.position_y)))
 		var actual: Transform2D = PhysicsServer2D.body_get_state(node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
-		if not expected.is_equal_approx(actual) or not _material_shapes_match(node.get_rid(),shard.rectangles):
+		if not expected.is_equal_approx(actual) or record.rectangles != shard.rectangles or not _material_shapes_match(node.get_rid(),record.placed):
 			return _material_hold("reabsorption_pose_changed")
 		node.freeze = true
 		node.collision_layer = 0
 		node.collision_mask = 0
 		record.active = false
+		_wake_near([actual*Rect2(0,0,record.native.width,record.native.height)] as Array[Rect2],id)
 		var removed: Dictionary = _reconcile_material_members()
 		if not removed.get("accepted",false):
 			return removed
@@ -1541,7 +1867,7 @@ func _synchronize_reabsorption(value: Dictionary) -> Dictionary:
 			var retired: Dictionary = _retire_material_body(id)
 			if not retired.get("accepted",false):
 				return retired
-		var terrain: Dictionary = _install_material_terrain()
+		var terrain: Dictionary = _install_required_terrain(value.chunks)
 		if not terrain.get("accepted",false):
 			return terrain
 		if not _ack_material(value,"ReabsorptionComplete",{"chunks":_required_chunks(value.chunks,terrain.chunks)}):
@@ -1557,7 +1883,7 @@ func request_material_action(id: int, cell: int, operation: String) -> Dictionar
 		var fenced: Dictionary = _m5_operation("edit_barrier",null)
 		if not fenced.get("ok",false):
 			return fenced
-	if not _material_boundary() or operation not in ["erase","ignite","inspect","reabsorb"]:
+	if not _material_boundary() or operation not in ["erase","ignite","inspect","reabsorb","lay","crumble"]:
 		return {"accepted":false,"reason":"material_action_boundary"}
 	if not _read_material_frame():
 		return _material_hold("native_action_readback")
@@ -1586,6 +1912,10 @@ func _m5_operation(operation: String, node: Object, extra: Dictionary = {}, full
 	var request: Dictionary = {"native_instance_id":_native_instance,"owner_generation":_generation,
 		"world_incarnation":_material_incarnation,"transaction":_m5_transaction}
 	request.merge(extra,true)
+	if steady_shapes: # This route names shapes by their rectangle's place in the cover.
+		steady_shapes = false
+		for record: Dictionary in _material_bodies.values():
+			if record.placed != record.rectangles: _place_rectangles(record.node,record,record.rectangles)
 	var terrain: Array = []
 	if operation in ["terrain","micro_retire_terrain","native_edit_terrain"] or operation.begins_with("micro_split_"):
 		for id: Variant in _material_terrain:
@@ -2100,6 +2430,13 @@ func material_snapshot(include_world: bool = false) -> Dictionary:
 	if not _on_owner_thread() or not _native_is_current():
 		return {}
 	return _native_world.object_shard_snapshot(include_world)
+
+
+# The frozen rows this Workbench draws and picks from. Not for editing.
+func presentation_snapshot() -> Dictionary:
+	if not _on_owner_thread() or not _native_is_current(): return {}
+	if not _native_world.has_method("object_shard_presentation_snapshot"): return _native_world.object_shard_snapshot(false)
+	return _native_world.object_shard_presentation_snapshot()
 
 
 func material_diagnostics() -> Dictionary:

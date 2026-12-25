@@ -4,6 +4,10 @@ extends SceneTree
 # A drive step is {"keys":["W"],"until":"x>370","max":900,"shot":name}; the script never moves a body itself.
 class FocusHost extends "res://scripts/main.gd":
 	func _actor_window_has_focus() -> bool: return true
+	# Stands in for the player's mouse, a little ahead of the machine, so the real cursor cannot steer a carried tool.
+	var pointed := Vector2.INF
+	func world_position_from_local_point(point: Vector2, strict: bool = false) -> Vector2: return pointed if pointed.is_finite() else super.world_position_from_local_point(point,strict)
+	func world_cell_from_pointer_position(point: Vector2, strict: bool = false) -> Vector2i: return Vector2i(pointed) if pointed.is_finite() else super.world_cell_from_pointer_position(point,strict)
 const Maps = preload("res://scripts/workbench_exemplar_maps.gd")
 var host: Node
 var wb: Control
@@ -52,6 +56,7 @@ func run() -> void:
 	var job: Dictionary = JSON.parse_string(OS.get_environment("JOB"))
 	out = OS.get_environment("OUT")
 	root.size = Vector2i(int(job.get("w",1600)),int(job.get("h",900)))
+	root.unfocusable = true; root.mouse_passthrough = true; root.gui_disable_input = true      # a person using this PC must not steer the run
 	set_meta("cybersand_feature","shared_workbench")
 	host = load("res://main.tscn").instantiate()
 	host.set_script(FocusHost)
@@ -66,6 +71,7 @@ func run() -> void:
 	if job.has("spawn"):                    # a test leg: the same map with the pilot set down further on
 		var row: Dictionary = Maps.read(str(job.map))
 		row.actors[0].x = job.spawn[0]; row.actors[0].y = job.spawn[1]
+		for k: String in job.get("spawns",{}): row.actors[int(k)-1].merge({"x":job.spawns[k][0],"y":job.spawns[k][1]},true)
 		if not ride.is_empty(): Maps.with_ride(row,ride)
 		var policy := PackedInt32Array(wb.applied.liquid_policy)
 		if not wb.ensure_strata().load_document(Maps.make(row,policy)): print("MAP FAIL refused: ",wb.message); quit(1); return
@@ -80,7 +86,9 @@ func run() -> void:
 	wb.workspace_layout.set_collapsed(true)
 	if job.has("lit"): print("MAP lighting '",host.set_material_relief(job.lit),"' on ",RenderingServer.get_current_rendering_driver_name())
 	for s: Dictionary in job.get("shots",[]): await shot(s.name,s.view)
+	if job.get("restore",false): _opening = picture_hash()
 	if job.has("drive"): await drive(job)
+	if job.get("restore",false): await restored(job)
 	print("MAP DONE healthy ",not host.simulation_worker.has_failed()," ",wb.message)
 	quit(0)
 # Thrust, gravity and drag of the two body-axis craft: point the nose along the push that is needed, then pulse W to match its size.
@@ -139,19 +147,54 @@ func fly(step: Dictionary, start: int) -> void:
 			var tick: int = int(host.latest_snapshot.tick_index)-from
 			if tick > 300 and tick%200 == 0: print("MAP stuck? ",at.round()," v ",v.round()," rot %.2f" % float(b.get("rotation",0.0))," held ",held," pilot ",wb.pilot_id()," ",str(wb.actor_observation(1).get("pixelflyers",{})).left(500))
 			if wb.route.progress != _seen: _seen = wb.route.progress; print("MAP step ",_seen," tick ",int(host.latest_snapshot.tick_index)-start," at ",at.round())
+		if step.get("strict",false) and (pose().position as Vector2).distance_to(Vector2(w[0],w[1])) > 110.0:
+			print("MAP STOP flight missed ",w," at ",(pose().position as Vector2).round())
+			break
 		print("MAP way ",w," at ",(pose().position as Vector2).round()," tick ",int(host.latest_snapshot.tick_index)-start)
 	for k: String in held.keys(): key(k,false)
+# The clean reset: Restore start must bring back every cell and look, every machine to its place and every device closed.
+func picture_hash() -> Array:
+	var cells: Image = host.world_shader.get_shader_parameter("current_world_texture").get_image()
+	cells.convert(Image.FORMAT_R8)
+	return [cells.get_data(),wb.applied.actors.map(func(a: Dictionary) -> Vector2: return wb.body_state(int(a.id)).get("position",Vector2.INF).round())]
+var _opening: Array = []
+func restored(_job: Dictionary) -> void:
+	await pause(true)
+	var played := picture_hash()
+	var changed := 0
+	for i: int in played[0].size(): changed += int(played[0][i] != _opening[0][i])
+	wb.restore_start()
+	for i: int in 60: await process_frame
+	while not ready_now(): await process_frame
+	for i: int in 30: await process_frame
+	var again := picture_hash()
+	var left := 0
+	for i: int in again[0].size(): left += int(again[0][i] != _opening[0][i])
+	var plant: Dictionary = host.latest_snapshot.lab_context.get("workbench_equipment",{})
+	print("MAP RESET cells changed by play ",changed,", still different after Restore start ",left,"; machines home ",again[1] == _opening[1]," ",again[1],"; devices closed ",not plant.get("configured",false) or (not plant.drain.open and not plant.nozzle.on and not plant.valves.any(func(v: Dictionary) -> bool: return v.open) and plant.links.all(func(l: Dictionary) -> bool: return not l.done)),"; course ",wb.route.progress)
+	await shot("restored")
 var _seen := -1
 var _clock := 0
+# Godot lets go of every key when any window takes the focus. A person would still be holding it.
+func _hold() -> void:
+	for name: String in held:
+		var code := OS.find_keycode_from_string(name)
+		if held[name] and not Input.is_key_pressed(code): held[name] = false; key(name,true)
+var _driving := false
 func _process(_d: float) -> bool:
 	var now := Time.get_ticks_usec()
 	if _clock > 0 and now-_clock > 200000: print("MAP hitch %.0f ms at tick %d" % [(now-_clock)/1000.0,int(host.latest_snapshot.tick_index) if host != null and host.latest_snapshot != null else -1])
 	_clock = now
+	_hold()
+	if host != null and wb != null and _driving:
+		var b: Dictionary = wb.body_state(actor)
+		if not b.is_empty(): host.pointed = b.position+Vector2(-20.0 if held.get("A",false) else 20.0,-6.0)
 	return false
 func drive(job: Dictionary) -> void:
 	actor = int(job.get("actor",1))
 	wb.route.restart() if wb.route.has_method("restart") else null
 	wb.set_camera(1)
+	_driving = true
 	await pause(false)
 	var frames := PackedFloat32Array()
 	var last := Time.get_ticks_usec()
@@ -160,6 +203,8 @@ func drive(job: Dictionary) -> void:
 	var said := -999
 	for step: Dictionary in job.drive:
 		for k: String in held.keys(): key(k,false)
+		if step.has("pilot"): wb.pilot_instance(int(step.pilot)); actor = int(step.pilot)
+		if step.has("actor"): actor = int(step.actor)      # the Course has handed over; follow the machine that is now driven
 		for i: int in 14: await process_frame   # the pilot lease wants to see neutral after a pause
 		for k: String in step.get("keys",[]): key(k,true)
 		var hopped := {}
@@ -176,7 +221,11 @@ func drive(job: Dictionary) -> void:
 			if wb.route.progress != seen:
 				seen = wb.route.progress
 				print("MAP step ",seen," tick ",tick," at ",pose().position.round())
-			if tick-said >= int(job.get("say",150)): said = tick; print("MAP t ",tick," pos ",pose().position.round()," rot %.2f" % float(pose().get("rotation",0.0))," keys ",step.get("keys",[]))
+			if tick-said >= int(job.get("say",150)):
+				said = tick
+				var plant: Dictionary = host.latest_snapshot.lab_context.get("workbench_equipment",{})
+				if plant.get("configured",false): print("MAP plant pipe ",int(plant.pipe.stock)/maxi(int(plant.water_unit),1)," drain ",plant.drain.open," nozzle ",plant.nozzle.on," valves ",plant.valves.map(func(v: Dictionary) -> bool: return v.open)," links ",plant.get("links",[]).map(func(l: Dictionary) -> int: return l.held))
+				print("MAP t ",tick," pos ",pose().position.round()," rot %.2f" % float(pose().get("rotation",0.0))," keys ",step.get("keys",[]))
 			# "hop":[x,...] taps Space once as each x is passed, "twice" adds the second jump near the top
 			for h: Variant in step.get("hop",[]):
 				if h in hopped: continue
@@ -188,6 +237,8 @@ func drive(job: Dictionary) -> void:
 				if tick-int(hopped[h]) == int(step.get("hold",16)): key("Space",false)
 				if step.get("twice",false) and tick-int(hopped[h]) == 26: key("Space",true)
 				if step.get("twice",false) and tick-int(hopped[h]) == 40: key("Space",false)
+			# "cruise":{"y":330,"lift":["W"]} holds a height by hand: lift below it, let go above it
+			if step.has("cruise"): for k: String in step.cruise.lift: key(k,pose().position.y > float(step.cruise.y) and pose().get("linear_velocity",pose().get("velocity",Vector2.ZERO)).y > -70.0)
 			# "tap":{key:[period,hold]} presses a key in a steady rhythm
 			for k: String in step.get("tap",{}): key(k,(int(host.latest_snapshot.tick_index)-from)%int(step.tap[k][0]) < int(step.tap[k][1]))
 			# "unstick": a player who has gone nowhere for a second taps jump; every such tap is reported
@@ -199,6 +250,12 @@ func drive(job: Dictionary) -> void:
 				if freed >= 0 and clock-freed > 14: key("Space",false)
 				if freed >= 0 and clock-freed > 40: freed = -1; since = clock
 			if step.has("until") and holds(step.until): break
+		if step.get("must",false) and not holds(step.until):
+			print("MAP input rearm ",host._actor_input_rearm," pilot ",wb.pilot_id()," move ",wb.actor_observation(actor).get("action",{}).get("move")," D ",Input.is_key_pressed(KEY_D)," A ",Input.is_key_pressed(KEY_A)," energy ",wb.actor_observation(actor).get("energy")," sleeping ",host.physical_actor_session._rigs[host.physical_actor_session.slot_for_instance(actor)].bodies()[0].sleeping," modal ",wb.modal_input_blocked())
+			print("MAP STOP waiting for ",step.until," at ",pose().position.round()," tick ",int(host.latest_snapshot.tick_index)-start)
+			await pause(true)
+			await shot("stop")
+			break
 		if step.has("fly"):
 			await fly(step,start)
 			last = Time.get_ticks_usec()

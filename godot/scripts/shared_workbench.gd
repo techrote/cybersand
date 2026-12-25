@@ -181,6 +181,8 @@ var yard: Node
 var playbook: Window
 var helm: Control
 var route: Control
+var demolition: Control
+var theatre: Control
 
 
 
@@ -194,6 +196,7 @@ var reciprocal_panel: Control
 # ordinary startup keeps its existing World, presentation and publication path.
 var strata: Node
 var lighting: PopupPanel
+var clearance: Control                       # made the first time it is asked for
 var display: PopupPanel
 # A launcher receipt is emitted only after the existing worker acknowledges the
 # first ordinary canvas. Argument recognition alone is not successful startup.
@@ -533,6 +536,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_brush.min_value = 0
 	_brush.tooltip_text = "Radius in cells. Zero paints one cell; [ and ] adjust width."
 	_liquids = host.playable_session_panel.policy_editor
+	host.simulation_worker.set_quick_liquids(true)
 	_liquids.reparent(water_lab.pages["advanced"])
 	_liquids.use_one_shot_normalization()
 	_liquids.water_family_selected.connect(water_spray.stage_advanced_water_family)
@@ -600,6 +604,10 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		"Find and replay editable challenges by activity, vehicle or tool. Preview before replacing your map.",open_playbook)
 	route = preload("res://scripts/workbench_route.gd").new()
 	route.mount(self)
+	demolition = preload("res://scripts/workbench_demolition.gd").new()
+	demolition.mount(self)
+	theatre = preload("res://scripts/workbench_collapse_theatre.gd").new()
+	theatre.mount(self)
 	helm = preload("res://scripts/workbench_helm.gd").new()
 	helm.mount(self)
 	register_actor_interpolation()
@@ -630,6 +638,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	actions.register_action("view.display","Display · fullscreen, resolution, cell size","Window mode, monitor, render resolution, exact cells and actor edge smoothing.",display.open)
 	actions.register_action("view.fullscreen","Display · toggle borderless fullscreen","Alt+Enter",display.toggle_fullscreen)
 	actions.register_action("view.lighting","Lighting · relief, lamp light, night","Opt-in Vulkan lighting. Needs the Mobile or Forward+ renderer.",lighting.open)
+	actions.register_action("view.clearance","Clearance · where the selected machine fits","Green is room for the whole machine, amber looks open but is too tight. Paused only; changes nothing.",toggle_clearance)
 	for map: Array in ExemplarMaps.MAPS: actions.register_action("map."+str(map[0]),"Map · "+str(map[1]),str(map[2]),ExemplarMaps.open.bind(self,str(map[0])))
 
 	actions.register_action("studio.isolate","Compare Play only","Toggle scenery at the current camera. Comparison blocks painting.",compare_play)
@@ -1277,6 +1286,13 @@ func actor(setup_data: Dictionary, id: int) -> Dictionary:
 		if int(a.id) == id: return a
 	return {}
 
+func toggle_clearance() -> bool:
+	if clearance == null:
+		clearance = preload("res://scripts/workbench_clearance.gd").new()
+		clearance.mount(self)
+	return clearance.toggle()
+
+
 func body_state(id: int) -> Dictionary:
 	if id <= 0 or host.physical_actor_session == null: return {}
 	return host.physical_actor_session.workbench_actor_state(id)
@@ -1500,6 +1516,7 @@ func record_pixelboat_experiment_step(snapshot: CyberSimulationSnapshot) -> void
 	if is_instance_valid(helm) and helm.trace.enabled: helm.trace.completed()
 	if is_instance_valid(goal): goal.completed_step()
 	if is_instance_valid(route) and applied.has(Setup.ROUTE_EVENTS): route.completed_step()
+	if is_instance_valid(demolition) and demolition.running(): demolition.completed_step()
 	if is_instance_valid(run_desk) and run_desk.recorder.recording: run_desk.track_step()
 
 
@@ -2956,6 +2973,12 @@ func _input(event: InputEvent) -> void:
 	if modal_input_blocked():
 		_pan = false
 		return
+	if is_instance_valid(theatre) and theatre.key_input(event):
+		get_viewport().set_input_as_handled()
+		return
+	if is_instance_valid(demolition) and demolition.key_input(event):
+		get_viewport().set_input_as_handled()
+		return
 	if is_instance_valid(patterns) and patterns.active() and patterns.key_input(event):
 		get_viewport().set_input_as_handled()
 		return
@@ -3066,6 +3089,7 @@ func _pick(pos: Vector2) -> void:
 
 func _world_input(event: InputEvent) -> void:
 	if modal_input_blocked(): return
+	if is_instance_valid(demolition) and demolition.world_input(event): return
 	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active() \
 			and host.workbench_mechanics.world_input(event): return
 	if _camera_world_input(event): return
@@ -3245,7 +3269,8 @@ func _process(_delta: float) -> void:
 	if host.physical_actor_overlay != null:
 		host.physical_actor_overlay.show_workbench_source(source)
 		var labels := {}
-		if host.physical_actor_session != null:
+		# Names help while authoring. In play the machines speak for themselves unless the Lighting panel says otherwise.
+		if host.physical_actor_session != null and (host.paused or lighting == null or bool(lighting.values.get("names",false))):
 			for a: Dictionary in applied.get("actors",[]):
 				var slot: int = host.physical_actor_session.slot_for_instance(int(a.id))
 				var control := ActorCatalog.control_for(a)

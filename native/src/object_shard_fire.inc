@@ -28,8 +28,7 @@ Outcome Coordinator::capture_fire_ignition(Shard& shard,const BodyView& body) {
     // Use the same occupied-carrier/COM domain and unchanged work bounds as
     // motion admission and Water contact; this changes no Fire material law.
     const auto domain=contact::motion_domain(shard);
-    const auto envelope=contact::motion_envelope(domain,
-        config_.max_translation_per_step,config_.max_rotation_per_step);
+    const auto envelope=motion_envelope(domain);
     const auto before=contact_pose(body.previous_pose),after=contact_pose(body.pose);
     const auto sweep=contact::plan_sweep(before,after,domain,envelope);
     if (sweep.outcome!=Outcome::Accepted) {
@@ -51,6 +50,8 @@ Outcome Coordinator::capture_fire_ignition(Shard& shard,const BodyView& body) {
                 static_cast<double>(UINT32_MAX),std::max(1.0,std::ceil(sweep.corner_motion/envelope.sample_spacing))+1.0));
         return sweep.outcome;
     }
+    const auto* physical=this->body(shard.handle()); // Nothing here that Fire could light.
+    if (physical && !facts(shard,static_cast<std::size_t>(physical-bodies_.data())).fuel) return Outcome::Accepted;
     const auto tick=world_->completed_tick_index()+1;
     const auto wb=config_.world_bounds;
     for (std::uint16_t sample=0;sample<sweep.samples;++sample) {
@@ -67,8 +68,7 @@ Outcome Coordinator::capture_fire_ignition(Shard& shard,const BodyView& body) {
         candidates.max_y=std::min(candidates.max_y,wb.y+wb.height-1);
         ++metrics_.sweep_samples;
         for (auto y=candidates.min_y;y<=candidates.max_y;++y)
-            for (auto x=candidates.min_x;x<=candidates.max_x;++x) {
-                if (world_->stored_material(x,y)!=Material::Fire) continue;
+            for (auto x=candidates.min_x;(x=world_->next_in_row(x,candidates.max_x,y,Material::Fire))<=candidates.max_x;++x) {
                 auto& opportunity=fire_opportunity(x,y);
                 if (opportunity&0x80000000U) continue;
                 const auto anchor=(opportunity&0x7fffffffU)-1U;

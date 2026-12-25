@@ -2,10 +2,11 @@
 """Independent admitted absorption delta on the preserved original atlas shader.
 
 The historical shader/atlas remain unchanged. This additional reference applies
-two separately admitted contracts to the old full material finish: the Sand/Dust/
-Gunpowder condition tint, and the burn law of the 235-material expansion, where a
-burning cell goes from a bright front to charred over its own fuel's span. It is
-never generated from a candidate image or shader.
+three separately admitted contracts to the old full material finish: the Sand/Dust/
+Gunpowder condition tint, the burn law of the 235-material expansion, where a
+burning cell goes from a bright front to charred over its own fuel's span, and the
+broken rock that replaced coursed Stone in COLLAPSE-THEATRE-24. It is never
+generated from a candidate image or shader.
 """
 from __future__ import annotations
 
@@ -13,12 +14,13 @@ import hashlib
 from pathlib import Path
 
 BASELINE_SHA256 = '3d9ee3b04ce6eee03490ad2c4af1f487f208e9ff0db31e6d514127633c2e0fef'
-CANDIDATE_SHA256 = 'a8a48da3f14ab31a13be5e44eacbc31e73803eb172f37f1129553d62027a1939'
-ABSORPTION_REFERENCE_SHA256 = 'd0f717d34a106446a2773f19eeb2af3146fbbde06e156b0952e156aec39c9ef1'
+CANDIDATE_SHA256 = 'a4284bd2e3a8cb112620517b6e3edc5651649a653ef0922efd15810910116d63'
+ABSORPTION_REFERENCE_SHA256 = 'a65ad12357b3de5a15c5966e0bc6462987a93e9e87f503494b9189e5d3a52e9d'
 ABSORBING = (2, 14, 26)
 # Wood, timber, thatch and the combustible building materials.
 BURNING = (7, 46, 47) + tuple(range(81, 98))
-MATERIALS = tuple(sorted(ABSORBING + BURNING))
+BROKEN = (13,)
+MATERIALS = tuple(sorted(ABSORBING + BURNING + BROKEN))
 
 # Transcribed from the burn countdown of material_lifecycle.hpp fuel_profile():
 # condition starts at the fuel's full span and falls to zero.
@@ -67,6 +69,28 @@ REFERENCE_HELPER = '''vec4 admission_absorption_reference(vec4 value, int id, fl
 }
 
 '''
+# Transcribed from the owner's direction that Stone is rubble, never masonry. Grey
+# from 0.25 to 0.56 by grain, lump and, when coarse, a broad cloud; a few cells sit
+# in shadow. State 2, one 255th each, is a collapse's own debris: finer lumps, more
+# grain, one cell in eleven brick red. The colour given to it does not matter.
+STONE_REFERENCE = '''vec4 admission_stone_reference(vec4 value, vec2 pixel, float state) {
+\tfloat grain = cheap_hash(pixel + vec2(17.0, 5.0));
+\tvec3 dark = vec3(0.25, 0.24, 0.235), pale = vec3(0.56, 0.545, 0.52);
+\tif (int(round(state * 255.0)) == 2) {
+\t\tfloat small = cheap_hash(floor((pixel + vec2(1.0, 0.0)) / 3.0) + vec2(41.0, 9.0));
+\t\tvec3 debris = mix(dark, pale, grain * 0.55 + small * 0.45);
+\t\tdebris = mix(debris, vec3(0.42, 0.23, 0.17), step(0.91, grain) * 0.8);
+\t\tvalue.rgb = debris * (1.0 - step(grain, 0.10) * 0.45);
+\t\treturn value;
+\t}
+\tfloat large = cheap_hash(floor((pixel + vec2(1.0, 0.0)) / 5.0) + vec2(41.0, 9.0));
+\tfloat cloud = value_noise(pixel / 9.0 + vec2(3.0, 11.0));
+\tvalue.rgb = mix(dark, pale, grain * 0.22 + large * 0.38 + cloud * 0.40) * (1.0 - step(grain, 0.05) * 0.45);
+\treturn value;
+}
+
+'''
+STONE_SEAM = '\tfloat condition\n) {\n\tif (flair == 0) return colour;\n'
 RETURN_SEAM = '\treturn apply_neighbour_relief(colour, material_id, neighbours);\n}'
 REFERENCE_RETURN = ('\tcolour = apply_neighbour_relief(colour, material_id, neighbours);\n'
                     '\treturn admission_absorption_reference(colour, material_id, condition);\n}')
@@ -113,12 +137,16 @@ def reference_source(original: bytes) -> bytes:
     code = burn_source(original.decode('utf-8'))
     if code.count('vec4 material_colour(') != 1 or code.count(RETURN_SEAM) != 1:
         raise ValueError('Historical complete-finish source seams changed')
+    if code.count(INLINE_BURN_CALLER) != 1 or code.count(STONE_SEAM) != 1:
+        raise ValueError('Historical Stone source seams changed')
+    code = code.replace(STONE_SEAM, STONE_SEAM.replace('\tif (flair', '\tif (material_id == 13) return admission_stone_reference(colour, pixel, condition);\n\tif (flair'))
+    code = code.replace(INLINE_BURN_CALLER, STONE_REFERENCE + INLINE_BURN_CALLER)
     return code.replace('vec4 material_colour(', REFERENCE_HELPER + 'vec4 material_colour(', 1).replace(
         RETURN_SEAM, REFERENCE_RETURN, 1).encode('utf-8')
 
 
 def verify_historical_delta(baseline: Path, candidate: Path) -> dict:
-    """Keep every original raw pixel outside the three admitted IDs exact."""
+    """Keep every original raw pixel outside the admitted IDs exact."""
     import numpy as np
     import compare_pace003_palette_atlas as atlas
     old, current = atlas.load(baseline), atlas.load(candidate)
@@ -142,9 +170,9 @@ def verify_historical_delta(baseline: Path, candidate: Path) -> dict:
         changed_ids.update(ids)
         frames.append({'index': left['index'], 'raw_changed_pixels': int(different.sum()), 'material_ids': sorted(ids)})
     if changed_ids != set(MATERIALS):
-        raise ValueError('Historical shader was not a positive untinted adverse control for every absorbing and burning material')
+        raise ValueError('Historical shader was not a positive untinted adverse control for every absorbing, burning and broken material')
     return {'status': 'passed', 'material_ids': list(MATERIALS), 'frames': frames,
-            'scope': 'Unchanged original raw pixels outside the admitted absorption and burn materials; complete changed pixels have a separate byte-exact reference obligation'}
+            'scope': 'Unchanged original raw pixels outside the admitted absorption, burn and Stone materials; complete changed pixels have a separate byte-exact reference obligation'}
 
 
 def compare(baseline: Path, reference: Path, candidate: Path) -> dict:

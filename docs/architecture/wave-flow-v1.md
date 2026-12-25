@@ -861,6 +861,15 @@ falling Water's sideways transport is diffusive (donor-cell), so a nappe spreads
 into spray rather than staying a sharp sheet. Trapped gas is not part of this
 candidate. See the evidence record.
 
+## Row windows in the column pass (24 December 2026)
+
+The column pass now walks only the rows around liquid in each chunk column and
+refreshes the rest in one pass. Results are unchanged: a randomized differential
+(`native/tests/test_wave_windows.cpp`) and the flow, column, mask, hybrid, spill and
+body-boundary suites print the same rows before and after. Wave Flow Water can also
+borrow [head flow](quick-liquids.md) to find its level about seven times sooner; that
+is off unless a scene asks for it.
+
 ## Cumulative 010A launch fidelity (12 December 2026)
 
 The explicit `--workbench --claude-fast-lip` entry restores the original #922

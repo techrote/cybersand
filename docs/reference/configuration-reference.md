@@ -845,7 +845,7 @@ selected program's `absent_families`, including retained31↔30 publications.
 The separate `baseline010-compact` policy keeps that same exact-domain mapping
 and ownership proof. Only selected program30 uses the source-sealed `compact-v1`
 construction. Its actual generated SHA-256 is
-`e51f70aeb687a1fd6e642cec2b6a0a08dab6e8fa3c68d943ddc448481984eabe`;
+`75142bf938c29315169fa4a82488b137b82cd5ec8d164f55f48471ad12289ce7`;
 readback adds `program_construction` and `program_sha256` for that construction.
 Unknown construction metadata, source changes or unsupported masks refuse.
 The canonical shader, program7 and all earlier constructors remain unchanged.

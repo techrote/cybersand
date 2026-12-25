@@ -198,6 +198,13 @@ func _mount_creative_options() -> void:
 		cancel_preview()
 		_paste.tooltip_text = "Ctrl+V · Skip Empty on the selected plane." if enabled else "Ctrl+V · drag a multi-material stamp; Empty is included")
 	panel.add_child(_transparent_paste)
+	var honest := CheckBox.new()
+	honest.text = "Show the finished picture before placing"
+	honest.tooltip_text = "While paused, brush, line and Paste on Play are drawn by the World's own shaders, with its lamps and shadows. Off shows tints by material number, as Windows without an OpenGL driver always does."
+	honest.button_pressed = true
+	honest.toggled.connect(func(enabled: bool) -> void:
+		if _overlay != null: _overlay.true_preview.on = enabled)
+	panel.add_child(honest)
 	var slots := OptionButton.new()
 	for index: int in range(4): slots.add_item("Stamp %d" % (index+1))
 	slots.item_selected.connect(func(index: int)->void: _stamp_slot=index)

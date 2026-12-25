@@ -53,6 +53,8 @@ var _gesture: Dictionary = {}
 var selection := Rect2i()
 var cursor := Vector2i(-1,-1)
 var clipboard: Dictionary = {}
+const GROWTH_EVERY := 6
+var _growth_key: Array = [""]
 var _closed := false
 var _authoring: RefCounted
 var _optics_inspection := Optics.inspection_defaults()
@@ -167,7 +169,24 @@ func open_panel() -> void:
 	_window.popup_centered_clamped(Vector2i(980,760),0.9)
 
 
+# Growth in the play World clings to, or falls past, what one layer has drawn. The
+# World keeps its own copy, so it is sent again whenever the choice or that layer changes.
+func _sync_growth() -> void:
+	var rule: String = str(_document.get("presentation",{}).get("growth","")) if _layer_ready else ""
+	var key := [rule,layer_owner.generation(),int(Document.plane(_document,rule).revision)] if rule in NONPLAY else [rule]
+	if key == _growth_key: return
+	_growth_key = key
+	wb.host.simulation_worker.set_growth_rule(GROWTH_EVERY if rule != "" else 0,
+		Document.extent_of(_document) if rule in NONPLAY else Vector2i.ZERO,
+		layer_owner.layer_materials(rule) if rule in NONPLAY else PackedByteArray())
+
+
+func set_growth(rule: String) -> bool:
+	return set_presentation({"growth":rule})
+
+
 func _refresh_panel() -> void:
+	_sync_growth()
 	_history_state = layer_owner.stats().get("layers",{}) if _layer_ready else {}
 	if is_instance_valid(_panel): _panel.refresh(_document,_status)
 	if is_instance_valid(_indicator):
@@ -889,6 +908,7 @@ func _clear_scene() -> void:
 	cancel_gesture()
 	set_process(false)
 	if is_instance_valid(_indicator): _indicator.hide()
+	if wb != null and wb.host != null: _sync_growth()
 	if wb != null and wb.paint_editor != null and wb.paint_editor._overlay != null: wb.paint_editor._overlay.show()
 
 

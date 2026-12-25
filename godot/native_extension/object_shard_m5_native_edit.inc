@@ -108,7 +108,7 @@ if(operation=="native_edit_inspect"||operation=="native_edit_commit"||operation=
             return refuse(failure);
         if(bool(edit.capture.get("withdraw_support",false))) {
             SupportWakePlan plan{};
-            if(full.size()>16 || compact.size()>os::kMicrofragmentSlots ||
+            if(full.size()>os::OwnerReadback::kBodySlots || compact.size()>os::kMicrofragmentSlots ||
                full.size()+compact.size()>plan.rids.size())return refuse("support_wake_capacity");
             for(std::size_t i=0;i<full.size();++i) {
                 const Dictionary row=resources[static_cast<std::int64_t>(i)];

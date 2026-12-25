@@ -4,7 +4,7 @@ extends "res://tests/test_palette_baseline010_policy.gd"
 # retain their original source and exact-policy assertions.
 const CONSERVATIVE := "baseline010-compact"
 const CompactProgram = preload("res://scripts/palette_compact_program.gd")
-const COMPACT_SHA256 := "e51f70aeb687a1fd6e642cec2b6a0a08dab6e8fa3c68d943ddc448481984eabe"
+const COMPACT_SHA256 := "75142bf938c29315169fa4a82488b137b82cd5ec8d164f55f48471ad12289ce7"
 
 func run() -> void:
 	test_compact_construction()
@@ -140,7 +140,7 @@ func test_conservative_pair(channels: int) -> void:
 
 func test_compact_construction() -> void:
 	var original: Shader = Selector.material_domain_for_driver(Palette,"opengl3_angle",30)
-	check(original.code.sha256_text() == "f207caf82b88f793d92c2ca204d5ab655e0d598951267655087170745b882855",
+	check(original.code.sha256_text() == "a248d5c999216764427f7c6bc4ccf09443452899b73fcab95d47e28e1575a2d3",
 		"original program30 bytes remain unchanged")
 	var generated := CompactProgram.transform(Palette.code,30)
 	check(not generated.is_empty() and (Selector.BOUNDED_CROSSFADE_DEFINE+generated).sha256_text() == COMPACT_SHA256,

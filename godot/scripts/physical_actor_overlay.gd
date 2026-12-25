@@ -14,6 +14,11 @@ var _view_size: Vector2 = Vector2.ONE
 var _water_layer: CyberPhysicalActorOverlay = null
 var _water_state: Dictionary = {}
 var _is_water_layer: bool = false
+# Painted machines (actor_art.gd) stand in for the bare shapes wherever a skin exists. "Plain" shows the real colliders.
+var host: Node = null
+var painted: bool = OS.get_environment("CYBERSAND_MACHINE_ART") != "plain"
+var contact_shadows: bool = true
+var art: CyberActorArt = null
 const WATER_COMPOSITION_SHADER = preload("res://shaders/workbench_water_actor_composition.gdshader")
 
 
@@ -44,7 +49,48 @@ func present(parts: Array, origin: Vector2, view_size: Vector2i, content: Rect2,
 		shader.set_shader_parameter("view_size", _view_size)
 		shader.set_shader_parameter("overlay_size", size.max(Vector2.ONE))
 		_water_layer.present(water_parts, origin, view_size, Rect2(Vector2.ZERO, size))
+	_present_art()
 	queue_redraw()
+
+
+# The Lighting panel's switches. A test or a recording that needs the bare shapes sets CYBERSAND_MACHINE_ART=plain.
+func show_machines(as_painted: bool, contact: bool) -> void:
+	painted = as_painted and OS.get_environment("CYBERSAND_MACHINE_ART") != "plain"
+	contact_shadows = contact
+	_present_art()
+	queue_redraw()
+
+
+func _present_art() -> void:
+	if _is_water_layer: return
+	var wanted := painted and _parts.any(func(part: Dictionary) -> bool: return CyberActorArt.paints(str(part.get("model",""))))
+	if not wanted:
+		if art != null and art.visible:
+			art.present([],_origin,_view_size,size,{})
+			art.hide()
+		return
+	if art == null:
+		art = CyberActorArt.new()
+		add_child(art)
+	art.show()
+	art.shadows = 1.0 if contact_shadows else 0.0
+	var scene := {}
+	var world: ShaderMaterial = host.world_shader if host != null else null
+	if world != null and world.get_shader_parameter("current_world_texture") is Texture2D:
+		scene = {"cells":world.get_shader_parameter("current_world_texture"),"world_size":world.get_shader_parameter("world_size_px")}
+		if is_instance_valid(host.material_relief) and host.material_relief.visible: scene.merge(host.material_relief.arriving_light())
+	# World time, so a paused World holds its waterline and flames still.
+	scene["clock"] = fmod(float(host.latest_snapshot.tick_index)/60.0,3600.0) if host != null and host.get("latest_snapshot") != null else 0.0
+	art.present(_parts,_origin,_view_size,size,scene)
+
+
+# The lighting pass runs after the machines are placed; its window may have moved on by then.
+func receive_light(light: Dictionary) -> void:
+	if art != null and art.visible: art.receive_light(light)
+
+
+func _painted_by_art(part: Dictionary) -> bool:
+	return art != null and art.visible and art.drawn.has(int(part.actor_id))
 
 
 func set_water_composition(state: Dictionary) -> void:
@@ -288,6 +334,9 @@ func _draw() -> void:
 	if not equipment_markers.is_empty(): _draw_equipment()
 	for part: Dictionary in _parts:
 		if not _is_water_layer and (part.get("water_composed", false) or not _may_draw_part(part)): continue
+		if not _is_water_layer and _painted_by_art(part):
+			if part.get("held_grains",0)>0: draw_circle(_point(part.transform.origin),maxf(2.0,size.x/_view_size.x*1.5),Color("ffbd56"))
+			continue
 		var vertices: PackedVector2Array = polygon(part)
 		var color: Color = part.color
 		draw_colored_polygon(vertices, color.darkened(0.18))
@@ -330,6 +379,8 @@ func _draw() -> void:
 		if part.has("support_legs"): rise += 26.0 * size.y/_view_size.y
 		elif part.has("rollers"): rise += 8.0 * size.y/_view_size.y
 		var anchor: Vector2 = _point(part.transform.origin) + Vector2(0,-rise)
+		# Above the whole machine, never across it.
+		if _painted_by_art(part): anchor.y = minf(anchor.y,_point((art.drawn[actor_id] as Rect2).position).y-10.0-4.0*size.y/_view_size.y)
 		if anchor.x < 0 or anchor.x > size.x or anchor.y < 0 or anchor.y > size.y: continue
 		var text_size := font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,12)
 		anchor.x = clampf(anchor.x-text_size.x*0.5,3,maxf(3,size.x-text_size.x-3))

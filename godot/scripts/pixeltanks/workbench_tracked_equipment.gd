@@ -144,6 +144,12 @@ func _borrow_joints(definition: Dictionary, first: int) -> bool:
 	return index == _gear._constraints.size()
 
 
+## The body on the winch line, or null.
+func towed_body() -> RigidBody2D:
+	if _gear == null or _gear._tether.is_empty() or _gear._tether.target_ref == null: return null
+	return _gear._tether.target_ref.get_ref() as RigidBody2D
+
+
 func joints() -> Array[Dictionary]:
 	return _joints.duplicate()
 

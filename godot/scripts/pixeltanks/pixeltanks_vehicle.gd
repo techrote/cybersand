@@ -24,6 +24,8 @@ var trim: float = 0.0
 var ride_offset: float = 0.0
 # A latched mechanical brake survives released input, mode changes and save/reopen.
 # It reuses the ordinary finite brake force, never a frozen body or pose clamp.
+var tune_slew: float = -1.0
+var tune_brake: float = 0.0
 var brake_latched: bool = false
 # TRACKED-GROUND-003 live track-run strength (0 = original contact model). The
 # definition's approach_run is only the authored default; continuation stores
@@ -189,7 +191,7 @@ func _make_body(size: Vector2, body_mass: float, origin: Vector2, circle: bool) 
 	body.collision_layer = TERRAIN_MASK
 	body.collision_mask = TERRAIN_MASK
 	var material := PhysicsMaterial.new()
-	material.friction = minf(1.0, float(definition.traction)) if circle else 0.20
+	material.friction = minf(1.0, float(definition.traction)) if circle else float(definition.get("deck_friction",0.20))
 	material.bounce = 0.0
 	body.physics_material_override = material
 	var collider := CollisionShape2D.new()
@@ -662,7 +664,7 @@ func _raycast_track_tick(drive: float, brake: bool, delta: float, material_probe
 	var pose: Transform2D = _pose(_chassis)
 	var radius: float = float(definition.wheel_radius)
 	var travel: float = float(definition.suspension_travel)
-	var maximum_force: float = float(definition.drive_torque) / radius
+	var maximum_force: float = float(definition.get("drive_force",float(definition.drive_torque) / radius))
 	var weight: float = _locomotion_mass() * float(definition.gravity)
 	# Preserve roughly the authored damping ratio when real attached load
 	# increases supported inertia. This is a bounded dissipative damper, not
@@ -677,7 +679,7 @@ func _raycast_track_tick(drive: float, brake: bool, delta: float, material_probe
 		"suspension_actuator_speed": definition.get("suspension_actuator_speed", 8.0),
 		"suspension_actuator_force": definition.get("suspension_actuator_force", weight * 2.0),
 		"suspension_actuator_power": definition.get("suspension_actuator_power", weight * 8.0),
-		"damping": float(definition.spring_damping) * load_damping * (3.0 if _brace else 1.0),
+		"damping": float(definition.spring_damping) * float(definition.get("damping_scale",1.0)) * load_damping * (3.0 if _brace else 1.0),
 		"max_force": maximum_force,
 		"max_brake_force": definition.get("brake_force", maximum_force * 2.0),
 		"max_brake_power": definition.get("brake_power", maximum_force * float(definition.target_speed) * 2.0),
@@ -690,7 +692,10 @@ func _raycast_track_tick(drive: float, brake: bool, delta: float, material_probe
 		"approach_terrain": str(definition.get("approach_terrain", "coupled")),
 		"traction_control": _traction_control,
 		"climb_trial": travel_drive}
-	_raycast_rows = _raycast_track.step(delta, {"left": drive, "right": drive, "brake": 1.0 if brake else 0.0}, Callable(self, "_contact").bind(material_probe), operating)
+	# A tuned throttle sets how fast demand may build and how hard a coasting
+	# engine holds back. Stock hulls never set either.
+	if tune_slew >= 0.0: operating["drive_slew"] = tune_slew
+	_raycast_rows = _raycast_track.step(delta, {"left": drive, "right": drive, "brake": 1.0 if brake else tune_brake}, Callable(self, "_contact").bind(material_probe), operating)
 	_raycast_terrain_rows = _raycast_track.terrain_rows()
 	var diagnostics: Dictionary = _raycast_track.diagnostics()
 	if not str(diagnostics.get("fault", "")).is_empty() or _raycast_rows.size() != _mounts.size() * 2:

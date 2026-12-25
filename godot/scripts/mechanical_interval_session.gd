@@ -387,7 +387,9 @@ func complete_interval() -> Dictionary:
 			or not _same_time(_consumed_delta, _interval_delta)
 			or not _same_time(_native_consumed_delta, _interval_delta)):
 		return _interval_quarantine("interval_time_accounting")
+	var completing: int = Time.get_ticks_usec()
 	var receipt: Dictionary = _native_world.call("mechanical_interval_complete", _lease_request())
+	_cost("complete_usec", Time.get_ticks_usec() - completing)
 	_completed_hulls = receipt.get("hull_response",{})
 	if receipt.erase("hull_response"):
 		_cost("hulls",int(receipt.hull_count))

@@ -51,10 +51,10 @@ const char* native_edit_cohort(const os::Coordinator& c,const ObjectShardM5State
     if(!request.has("full_bodies")||request["full_bodies"].get_type()!=Variant::ARRAY)
         return "native_edit_full_cohort_required";
     const Array nodes=request["full_bodies"];const auto proof=c.m4_owner_readback();
-    if(nodes.size()!=static_cast<std::int64_t>(proof.active_count)||nodes.size()>16)
+    if(nodes.size()!=static_cast<std::int64_t>(proof.active_count)||nodes.size()>static_cast<std::int64_t>(os::OwnerReadback::kBodySlots))
         return "native_edit_complete_full_cohort_required";
-    full.reserve(16);compact.reserve(os::kMicrofragmentSlots);
-    std::array<std::uint64_t,16> seen_resources{};std::size_t seen=0;
+    full.reserve(os::OwnerReadback::kBodySlots);compact.reserve(os::kMicrofragmentSlots);
+    std::array<std::uint64_t,os::OwnerReadback::kBodySlots> seen_resources{};std::size_t seen=0;
     for(std::size_t index=0;index<proof.copied_count;++index) {
         const auto& current=proof.bodies[index];if(!current.has_body)continue;
         RigidBody2D* node=nullptr;std::size_t matches=0;

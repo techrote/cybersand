@@ -235,6 +235,12 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 [Draft PR #815](operations/production-convergence-closeout.md) implements the accepted Wave, polling, epoch and resident-World portfolio on accepted main. Exact-source qualification, source-matched runtimes and owner physical acceptance remain separate gates; no merge is authorized.
 
 
+**Demolition Shift — Experimental:** [play, machines, site and limits](operations/demolition-shift.md) for the shared-Structures demolition jobs in [PR #1069](https://github.com/techrote/cybersand/pull/1069).
+
+**Collapse Theatre — Experimental:** [watch, shows, cost and limits](operations/collapse-theatre.md) for the falling tower, and
+[ObjectShard under collapse](architecture/objectshard-under-collapse.md) and
+[quick liquids and growth in mid-air](architecture/quick-liquids.md) for the engine work behind it.
+
 **Cumulative mechanical reconciliation — Draft/HOLD:** [ordinary Workbench](architecture/cumulative-workbench-mechanics.md), [material ownership](architecture/workbench-mechanical-material.md), and [owner evaluation](operations/cumulative-mechanical-owner-evaluation.md) in [PR #894](https://github.com/techrote/cybersand/pull/894). No production default or owner acceptance change.
 
 **Mechanical consumer convergence — Draft/HOLD:** [native intervals and dynamic material ownership](architecture/mechanical-consumers.md), [shared environmental commands and finite actuators](architecture/mechanical-consumer-adapters.md), and [cumulative qualification and delivery](operations/mechanical-consumer-convergence.md). [Successor PR #886](https://github.com/techrote/cybersand/pull/886) is stacked on #863; physical Windows owner acceptance remains outstanding.
@@ -1131,6 +1137,12 @@ The [full material pass](operations/full-material-pass.md) adds 37 materials, au
 reference grids, rooms, a kit and nine large maps on a local branch. The
 [light, texture and display contract](architecture/material-light-and-texture.md) covers the
 opt-in Vulkan pass, scenery alignment, whole-pixel cells and fullscreen.
+
+## Visual overhaul, city and annexes
+
+The [visual overhaul](operations/visual-overhaul.md) adds the Overhang city, trials and annexes for the whole
+roster, a finished-picture preview and a clearance view. The [machine art contract](architecture/machine-art-and-light.md)
+covers skins, lamp colour, waterlines and loose objects. The [roster status](reference/machine-roster-status.md) lists every machine.
 
 ## SWARM-006 experimental owner evaluator
 

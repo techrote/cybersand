@@ -3,16 +3,21 @@ extends PopupPanel
 ## Compact control for the opt-in relief and local light. Every slider changes the live picture at once.
 ## Nothing here touches the World, a save or the Compatibility renderer.
 const FILE := "user://workbench/lighting.json"
-const NIGHT := {"on":true,"relief":1.0,"light":1.0,"shadow":0.8,"ambient":0.6,"mirror":0.8,"foliage":0.8,"surface":1.0,"torch":0.0}
+const NIGHT := {"on":true,"relief":1.0,"light":1.0,"shadow":0.8,"ambient":0.6,"mirror":0.8,"foliage":0.8,"surface":1.0,"lamps":1.0,"torch":0.0}
 const ROWS := [["relief","Relief",1.6,"Grooves, seams and rounded edges on built surfaces"],["light","Lamp light",1.6,"Fire, lava, neon and lit lamps light what is near them"],
 	["shadow","Shadows",1.0,"Solid cells block that light"],["ambient","Daylight",1.0,"Lower it for night: the lamps do the rest"],
 	["mirror","Water mirror",1.0,"Calm liquid reflects what stands above it"],["foliage","Foliage",1.0,"Light through leaves, slow gusts and a faint night glow"],
 	["surface","Texture",1.5,"Each material's own surface: bark, leaves, cast metal, stains, rubbed edges, contact shadow"],
+	["lamps","Machine lamps",1.6,"Headlamps, engine glow and charge light carried by the machines"],
 	["torch","Torch at cursor",1.5,"A warm light that follows the mouse"]]
+const MACHINES := {"painted":true,"contact":true,"names":false}      # work without Vulkan too
 var wb: Control
-var values: Dictionary = NIGHT.duplicate()
+var values: Dictionary = NIGHT.merged(MACHINES)
 var _on := CheckButton.new()
 var _state := Label.new()
+var _painted := CheckButton.new()
+var _contact := CheckButton.new()
+var _names := CheckButton.new()
 var _sliders := {}
 var notice: HBoxContainer
 
@@ -23,9 +28,8 @@ func mount(bench: Control) -> void:
 	values.on = asked
 	var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(FILE)) if FileAccess.file_exists(FILE) else null
 	if saved is Dictionary:
-		for key: String in NIGHT:
-			if key == "on" and saved.get(key) is bool: values[key] = saved[key]
-			elif key != "on" and saved.get(key) is float: values[key] = clampf(saved[key],0.0,1.6)
+		for key: String in ["on"]+MACHINES.keys(): if saved.get(key) is bool: values[key] = saved[key]
+		for key: String in NIGHT: if key != "on" and saved.get(key) is float: values[key] = clampf(saved[key],0.0,1.6)
 	var box := VBoxContainer.new()
 	add_child(box)
 	var top := HBoxContainer.new()
@@ -37,7 +41,7 @@ func mount(bench: Control) -> void:
 	reset.text = "Night defaults"
 	reset.pressed.connect(func() -> void:
 		var on: bool = values.on
-		values = NIGHT.duplicate()
+		values.merge(NIGHT,true)
 		values.on = on
 		apply())
 	top.add_child(reset)
@@ -59,6 +63,13 @@ func mount(bench: Control) -> void:
 		line.add_child(figure)
 		_sliders[row[0]] = [slider,figure]
 		box.add_child(line)
+	var machines := HFlowContainer.new()
+	box.add_child(machines)
+	for row: Array in [[_painted,"Painted machines","Off shows the bare collider shapes","painted"],[_contact,"Contact shadows","Dark where a machine meets the ground, and a landing mark below it","contact"],[_names,"Names in play","Name tags always show while paused. This keeps them on while playing","names"]]:
+		row[0].text = row[1]
+		row[0].tooltip_text = row[2]
+		row[0].toggled.connect(func(on: bool) -> void: change(row[3],on))
+		machines.add_child(row[0])
 	_state.add_theme_font_size_override("font_size",12)
 	box.add_child(_state)
 	wb.add_child(self)
@@ -96,7 +107,12 @@ func suggest(look: Dictionary) -> void:
 
 func apply(keep: bool = true) -> void:
 	var wanted: Dictionary = values.duplicate() if values.on else {}
-	wanted.erase("on")
+	for key: String in ["on"]+MACHINES.keys(): wanted.erase(key)
+	var overlay: Control = wb.host.physical_actor_overlay
+	if overlay != null: overlay.show_machines(values.painted,values.contact)
+	_painted.set_pressed_no_signal(values.painted)
+	_contact.set_pressed_no_signal(values.contact)
+	_names.set_pressed_no_signal(values.names)
 	var reason: String = wb.host.set_material_relief(wanted)
 	_on.set_pressed_no_signal(values.on and reason.is_empty())
 	for key: String in _sliders:
@@ -110,5 +126,5 @@ func apply(keep: bool = true) -> void:
 	if file != null: file.store_string(JSON.stringify(values))
 
 func open() -> bool:
-	popup_centered(Vector2i(400,302))
+	popup_centered(Vector2i(400,398))
 	return true

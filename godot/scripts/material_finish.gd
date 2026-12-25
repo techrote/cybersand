@@ -36,6 +36,10 @@ const ROWS: Array = [
 	[25,"lamp-amber",231,"Amber lens","Warm warning light. Dull brown when unlit.",0x2a2018ff,0x4a3624ff,0x6e5236ff,13,5.0,0.55,0.1,3,1.0],
 	[26,"lamp-green",231,"Green lens","Ready light. Dull bottle green when unlit.",0x16261eff,0x28443aff,0x3e6656ff,13,5.0,0.55,0.1,3,1.0],
 	[27,"lamp-red",231,"Red lens","Stop light. Dull maroon when unlit.",0x281418ff,0x48242aff,0x6c383eff,13,5.0,0.55,0.1,3,1.0],
+	[28,"glass-lit",72,"Lit, warm","A room with somebody in it. Lights its surroundings.",0x7a4c1cff,0xd6964aff,0xffe2a8ff,3,9.0,0.4,0.2,5,0.92],
+	[29,"glass-lit-cool",72,"Lit, office","Fluorescent office light. Lights its surroundings.",0x3c5c68ff,0x8cbccaff,0xe4f8ffff,3,7.0,0.4,0.2,5,0.92],
+	[30,"paint-midnight",63,"Midnight","Dark blue cladding for tall facades at night.",0x121a28ff,0x1d2a3eff,0x3a4e68ff,3,12.0,0.45,0.25,1,1.0],
+	[31,"paint-signal",63,"Signal orange","Joint plates and anything that is meant to give.",0x7a2c14ff,0xc04e20ff,0xf28a44ff,3,6.0,0.5,0.35,1,1.0],
 ]
 
 
@@ -83,6 +87,11 @@ static func create_image() -> Image:
 			image.set_pixel(shade,int(row[0]),colour)
 		image.set_pixel(3,int(row[0]),Color(float(row[8]),float(row[9]),float(row[10]),float(row[11])))
 		image.set_pixel(4,int(row[0]),Color(float(row[12]),float(row[2]),0.0,1.0))
+		if GLOW.has(int(row[0])):
+			var shine := Color.hex(int(GLOW[int(row[0])][0]))
+			shine.a = float(GLOW[int(row[0])][1])
+			image.set_pixel(5,int(row[0]),shine)
+			image.set_pixel(6,int(row[0]),Color(-1.0,0.0,0.0,1.0)) # A range every condition is past.
 		if int(row[2]) >= FIRST_STATE:
 			for state: Array in STATES:
 				if int(state[0]) == int(row[2]): _live(image,int(row[0]),state,int(LENS.get(int(row[0]),state[9])))
@@ -103,6 +112,8 @@ static func _live(image: Image, row: int, state: Array, light: int = -1) -> void
 
 # ID, dark, mid, light, pattern, scale, contrast, roughness, edge, live, from, to, glow
 const FIRST_STATE: int = 198
+# Looks that shine by themselves, on a material with no light of its own: colour, strength.
+const GLOW: Dictionary = {28:[0xffb35cff,0.34], 29:[0xbfe6ffff,0.3]}
 # Looks of lit materials that name their own light.
 const LENS: Dictionary = {25:0xffb03cff, 26:0x6cf0a4ff, 27:0xff5046ff}
 const STATES: Array = [

@@ -11,6 +11,10 @@ var material_probe: Callable = Callable()
 var _vehicle: Vehicle
 var _sections: Array[Vehicle] = []
 var _equipment: TrackedEquipment
+var _tune: Dictionary = {}
+var _throttle: RefCounted = null
+var _heat := 0.0 # 0 idle, 1 about to shove, 2 full power.
+var _airborne := 0
 var _latch_down := false
 
 var _rollers: Array[PackedVector2Array] = []
@@ -30,7 +34,10 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 			or not valid_review_options(review_options) or not Tracked.has_model(model) \
 			or definition != Tracked.definition(model):
 		return ERR_INVALID_PARAMETER
-	_definition = definition.duplicate(true)
+	_definition = PowerTune.applied(definition) if review_options.has("tune") else definition.duplicate(true)
+	_tune = _definition.vehicle.get("tune",{})
+	_definition.vehicle.erase("tune")
+	_throttle = PowerTune.Throttle.new(_tune.throttle) if not _tune.is_empty() else null
 	_profile = _definition.profile
 	_part_defs = _definition.parts
 	rig_id = StringName(model)
@@ -169,6 +176,7 @@ func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 		for key: String in ["ride", "brace", "unweight", "pump", "kick", "terrain_assist",
 				"tool", "winch", "anchor", "outriggers", "reel"]:
 			if _action.has(key): controls[key] = _action[key]
+	if _throttle != null: _advance_tune(move.x,braking,controls,delta)
 	if is_instance_valid(_equipment):
 		_equipment.advance(_action, delta)
 		if not _equipment.fault.is_empty():
@@ -207,6 +215,62 @@ func advance(action: Dictionary, delta: float, allowed: bool = true) -> void:
 			_last_impulse += transmitted
 			_last_torque_impulse += (Vector2(row.point) - _transforms[0].origin).cross(transmitted)
 	_tick += 1
+
+
+# Power with consequences that always look the same: the throttle builds, the
+# nose lifts, then the tracks let go. In the air the drive key pitches the nose
+# up and the brake levels it. On its roof either drive key rolls it back over.
+func _advance_tune(axis: float, braking: bool, controls: Dictionary, delta: float) -> void:
+	var body := _parts[0]
+	var pose := _transforms[0]
+	var along := _velocities[0].dot(pose.x)
+	var law: Dictionary = _throttle.step(0.0 if braking else axis,along,float(_definition.vehicle.target_speed),bool(controls.get("brace",false)),delta)
+	controls["drive"] = law.drive
+	if is_instance_valid(_equipment) and _equipment._gear != null: _equipment._gear.soft_line = true
+	_vehicle.tune_slew = law.slew
+	_vehicle.tune_brake = law.brake
+	_heat = law.heat
+	var touching := false
+	for section: Vehicle in _sections:
+		for row: Dictionary in section._wheel_rows: touching = touching or bool(row.get("contact",false))
+	_airborne = 0 if touching else _airborne+1
+	var tilt := wrapf(pose.get_rotation(),-PI,PI)
+	var spin := _angular_velocities[0]
+	var wanted := 0.0
+	# Hard braking dips the nose and holds it there: it must stop the machine,
+	# not throw it over. The limit follows the ground, so slopes keep their feel.
+	if _airborne < 6:
+		var normal := Vector2.ZERO
+		for row: Dictionary in _vehicle._wheel_rows:
+			if row.get("contact",false): normal += Vector2(row.normal)*maxf(float(row.normal_load),1.0)
+		var ground := clampf(normal.angle()+PI*0.5,-0.9,0.9) if normal.length_squared() > 0.0 else 0.0
+		var dip := wrapf(tilt-ground,-PI,PI)
+		if (braking or law.brake > 0.5) and dip*signf(along) > 0.16:
+			wanted = clampf(-(dip-0.16*signf(along))*22.0-spin*3.4,-3.0,3.0)*float(_tune.air)
+		elif not braking and _heat < 1.0:
+			# Below the shove the suspension carries the hull level with the
+			# ground, so a careful load rides flat. The shove lets it go.
+			wanted = clampf(-dip*7.0-spin*0.9,-1.0,1.0)*float(_tune.air)*(1.0-smoothstep(0.8,1.0,_heat))
+		if wanted != 0.0: PhysicsServer2D.body_apply_torque_impulse(body.get_rid(),wanted*body.inertia*delta)
+		return
+	if absf(tilt) > 1.35 and _velocities[0].length() < 26.0:
+		if absf(axis) > 0.05: wanted = clampf(-signf(tilt)*5.2-spin,-1.0,1.0)*float(_tune.righting)
+	elif braking: wanted = clampf(-tilt*7.0-spin*1.6,-1.0,1.0)*float(_tune.air)*1.6
+	elif absf(axis) > 0.05: wanted = -signf(axis)*float(_tune.air)*0.5 if spin*-signf(axis) < 3.4 else 0.0
+	if wanted != 0.0: PhysicsServer2D.body_apply_torque_impulse(body.get_rid(),wanted*body.inertia*delta)
+	# A hull lying on its roof needs a little room to turn on its corner.
+	if absf(tilt) > 1.35 and absf(axis) > 0.05 and _airborne%40 == 8 and _velocities[0].length() < 8.0:
+		PhysicsServer2D.body_apply_central_impulse(body.get_rid(),Vector2.UP*46.0*body.mass)
+
+
+## The loose body on this machine's own winch line, for receipts and jobs.
+func held_body() -> RigidBody2D:
+	return _equipment.towed_body() if is_instance_valid(_equipment) else null
+
+
+## What the power bar shows. Empty for a stock machine.
+func power_state() -> Dictionary:
+	return {"heat":_heat,"airborne":_airborne > 5} if _throttle != null else {}
 
 
 func complete_step() -> void:
@@ -252,6 +316,7 @@ func decorate_chassis(part: Dictionary, part_index: int = 0) -> void:
 	part["radius"] = float(section.definition.wheel_radius)
 	part["phase"] = section._belt_phase
 	part["tread_phase"] = section._tread_phase
+	part["belt_rate"] = section._belt_omega
 	part["bevel"] = section._chassis_bevel()
 	part["trial"] = section._trial_enabled
 

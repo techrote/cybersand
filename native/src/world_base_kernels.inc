@@ -429,6 +429,7 @@
         }
 
         case RuleKernel::Stone:
+            if (state_b(x, y) == material_mechanical::kStoneRubble) return fall_as_powder();
             if (state_b(x, y) == 0U && cursor.visible(x - 1, y - 1) == Material::Stone &&
                 cursor.visible(x + 1, y - 1) == Material::Stone) {
                 return false;

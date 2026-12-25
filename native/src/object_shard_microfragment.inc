@@ -440,8 +440,7 @@ Result Coordinator::accept_motion_with_micro(std::span<const PoseSample> poses,
                 std::isfinite(radius) && radius>0 && std::isfinite(rotation_radius) && rotation_radius>0};
             return domain;
         }();
-        const auto compact_envelope=contact::motion_envelope(compact_domain,
-            config_.max_translation_per_step,config_.max_rotation_per_step);
+        const auto compact_envelope=motion_envelope(compact_domain);
         const auto compact_sweep=contact::plan_sweep(
             {before.x,before.y,before.rotation},
             {observation.x,observation.y,observation.rotation},
@@ -469,7 +468,7 @@ Result Coordinator::acknowledge_support_withdrawal(const Acknowledgement& source
         std::span<const PoseSample> full_before,
         std::span<const MicrofragmentObservation> compact_before) {
     if(!attached_||!world_||owner_tick_admitted_||world_->is_tick_in_progress()||
-       world_->has_failed()||paused()||full_before.size()>16||compact_before.size()>kMicrofragmentSlots)
+       world_->has_failed()||paused()||full_before.size()>OwnerReadback::kBodySlots||compact_before.size()>kMicrofragmentSlots)
         return finish({Outcome::Fenced,source.shard,source.transaction});
     const auto* erased=registry_.find(source.shard);const auto* retired=body(source.shard);
     if(!erased||!retired||retired->geometry_pending||retired->transaction!=source.transaction||
@@ -479,7 +478,7 @@ Result Coordinator::acknowledge_support_withdrawal(const Acknowledgement& source
        (source.kind==AckKind::GeometryInstalled ? !retired->has_body :
         source.kind!=AckKind::BodyRetired||retired->has_body||erased->counts().structural))
         return finish({Outcome::Stale,source.shard,source.transaction});
-    std::array<BodyView*,16> full{};std::array<MicrofragmentCustody*,kMicrofragmentSlots> compact{};
+    std::array<BodyView*,OwnerReadback::kBodySlots> full{};std::array<MicrofragmentCustody*,kMicrofragmentSlots> compact{};
     for(std::size_t i=0;i<full_before.size();++i) {
         const auto& before=full_before[i];auto* current=body(before.shard);
         if(before.shard==source.shard||!current||!current->has_body||current->geometry_pending||current->pose!=before)

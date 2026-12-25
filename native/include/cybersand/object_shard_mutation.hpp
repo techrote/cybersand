@@ -4,6 +4,7 @@
 #include "cybersand/object_shard.hpp"
 #include <algorithm>
 #include <cstdint>
+#include <cstring>
 #include <limits>
 #include <span>
 #include <stdexcept>
@@ -174,6 +175,14 @@ public:
         auto& slot=lava_[index(x,y)];const auto value=slot;slot=0;return value;
     }
     void end_lava_tick() noexcept {lava_tick_=0;}
+    // First column in [x,end) of one row whose slot holds an observation, or end.
+    // Almost every slot is empty, so read eight at a time. Order is unchanged.
+    [[nodiscard]] std::int64_t next_acid(std::int64_t x,std::int64_t end,std::int64_t y) const noexcept {
+        return next_observed(acid_,x,end,y);
+    }
+    [[nodiscard]] std::int64_t next_lava(std::int64_t x,std::int64_t end,std::int64_t y) const noexcept {
+        return next_observed(lava_,x,end,y);
+    }
     void end_owner_chemistry_tick() noexcept {end_acid_tick();end_lava_tick();}
     [[nodiscard]] std::size_t storage_bytes() const noexcept {
         return revisions_.capacity() * sizeof(std::uint64_t) +
@@ -199,6 +208,21 @@ private:
         return x >= x_ && y >= y_ &&
             static_cast<std::uint64_t>(x) - static_cast<std::uint64_t>(x_) < width_ &&
             static_cast<std::uint64_t>(y) - static_cast<std::uint64_t>(y_) < height_;
+    }
+    [[nodiscard]] std::int64_t next_observed(const std::vector<std::uint8_t>& slots,std::int64_t x,
+                                             std::int64_t end,std::int64_t y) const noexcept {
+        if (y<y_ || static_cast<std::uint64_t>(y)-static_cast<std::uint64_t>(y_)>=height_) return end;
+        x=std::max(x,x_);
+        const auto last=std::min(end,x_+static_cast<std::int64_t>(width_));
+        if (x>=last) return end;
+        const auto* slot=slots.data()+index(x,y);
+        while (last-x>=8) {
+            std::uint64_t word;std::memcpy(&word,slot,sizeof word);
+            if (word!=0) break;
+            x+=8;slot+=8;
+        }
+        for (;x<last;++x,++slot) if (*slot!=0) return x;
+        return end;
     }
     [[nodiscard]] std::size_t index(std::int64_t x, std::int64_t y) const noexcept {
         return static_cast<std::size_t>(y - y_) * width_ + static_cast<std::size_t>(x - x_);

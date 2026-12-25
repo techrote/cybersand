@@ -1585,6 +1585,17 @@ vec4 apply_material_flair(
 	vec2 pixel,
 	float condition
 ) {
+	// Stone is broken rock, never coursed masonry (owner direction 2026-12-24).
+	// Crushed by a collapse (state 2) it is fine mixed debris; otherwise coarser spall.
+	if (material_id == 13) {
+		bool crushed = condition > 0.0059 && condition < 0.0098;
+		float bit = cheap_hash(pixel + vec2(17.0, 5.0));
+		float lump = cheap_hash(floor((pixel + vec2(1.0, 0.0)) / (crushed ? 3.0 : 5.0)) + vec2(41.0, 9.0));
+		float broad = value_noise(pixel / 9.0 + vec2(3.0, 11.0));
+		vec3 rubble = mix(vec3(0.25, 0.24, 0.235), vec3(0.56, 0.545, 0.52), crushed ? bit * 0.55 + lump * 0.45 : bit * 0.22 + lump * 0.38 + broad * 0.40);
+		if (crushed) rubble = mix(rubble, vec3(0.42, 0.23, 0.17), step(0.91, bit) * 0.8);
+		colour.rgb = rubble * (1.0 - step(bit, crushed ? 0.10 : 0.05) * 0.45);
+	} else
 	if (material_id >= 167 && material_id <= 197) {
 		colour = apply_megaflora_finish(colour, material_id, pixel, condition);
 	} else

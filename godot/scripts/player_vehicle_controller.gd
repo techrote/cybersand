@@ -11,9 +11,12 @@ var _drift: bool = false
 var _mode: String = "idle"
 var _throttle: float = 0.0
 var _lean: float = 0.0
+var _righting: float = 0.0
 var _thrust: float = 0.0
 var _burst_ready: bool = false
 var _grip: Vector2 = Vector2.ZERO
+var _hot: RefCounted = null # The held throttle of an overpowered setup.
+var _heat: float = 0.0
 
 
 func advance(rig, action: Dictionary, dt: float, effort: float) -> void:
@@ -40,6 +43,14 @@ func _ground_vehicle(rig, action: Dictionary, dt: float, effort: float,
 	var grounded: bool = not rig._support.is_empty()
 	var velocity: Vector2 = rig._velocities[0]
 	var effective: float = 0.0 if brake else _throttle
+	var tune: Dictionary = rig._profile.get("tune", {}).get("vehicle", {})
+	var law: Dictionary = {}
+	if not tune.is_empty():
+		if _hot == null: _hot = rig.PowerTune.Throttle.new(rig._profile.tune.throttle)
+		law = _hot.step(effective, velocity.x, float(rig._profile.speed), false, dt)
+		effective = law.drive
+		brake = brake or law.brake > 0.5
+		_heat = law.heat
 	_mode = "brake" if brake else "ride" if grounded else "air"
 	# Real axle motors carry traction; a bounded ground-only assist makes the
 	# small game-scale wheels climb pixel stairs without requiring simulation fidelity.
@@ -58,13 +69,25 @@ func _ground_vehicle(rig, action: Dictionary, dt: float, effort: float,
 			tangent = -tangent
 		var target: float = effective * float(rig._profile.speed) * effort
 		var acceleration: float = 420.0 if brake else 100.0 if bike else 135.0
+		if not tune.is_empty():
+			# The rate the demand may build is the feel; the climb figure only
+			# has to beat gravity, so slopes and rubble never bog it down.
+			acceleration = float(tune.brake) if brake else minf(float(law.slew) + 156.0 * absf(tangent.y), float(tune.climb))
 		var change: float = clampf(target - velocity.dot(tangent), -acceleration * dt, acceleration * dt)
 		if absf(effective) > 0.01 or brake:
 			var impulse: Vector2 = tangent * change * rig._total_mass
 			rig._apply_rig_impulse(impulse)
 			rig._react_support(-impulse)
+	if not tune.is_empty() and not brake and absf(effective) > 0.05: _bite_face(rig, tune, signf(effective), effective, dt)
+	if not tune.is_empty() and grounded and _heat > 1.0 and not brake and velocity.length() > 20.0:
+		# The shove always lifts the nose, by the same amount. Lean is the answer.
+		rig._apply_angular_impulse(0, -signf(effective) * float(tune.lift) * (_heat - 1.0) * rig._assembly_inertia * dt)
 	# Neutral steering leaves natural rotation; explicit lean remains strong in air.
-	if absf(_lean) > 0.01:
+	if not tune.is_empty() and _right_self(rig, velocity, dt):
+		_mode = "recover"
+	elif absf(_lean) > 0.01 and not tune.is_empty():
+		rig._angular_target(_lean * float(tune.lean), dt, float(tune.lean_accel))
+	elif absf(_lean) > 0.01:
 		rig._angular_target(_lean * (6.5 if bike else 5.0), dt, 34.0 if bike else 24.0)
 	elif brake:
 		rig._angular_target(0.0, dt, 30.0)
@@ -85,6 +108,11 @@ func _ground_vehicle(rig, action: Dictionary, dt: float, effort: float,
 		elif not primary and _previous_primary and _preload_armed:
 			if grounded and rig.cooldown <= 0.0:
 				var lift: float = (28.0 + _preload * 38.0) * effort
+				if not tune.is_empty():
+					lift = float(tune.hop) + _preload * float(tune.preload)
+					# The last sixth of the charge is too much, and it goes over backwards.
+					var over := smoothstep(0.84, 1.0, _preload)
+					rig._apply_angular_impulse(0, -signf(velocity.x if absf(velocity.x) > 4.0 else 1.0) * float(tune.flip) * over * rig._assembly_inertia)
 				rig._apply_rig_impulse(Vector2(effective * 13.0, -lift) * rig._total_mass)
 				rig.cooldown = 0.5
 			_preload = 0.0
@@ -95,13 +123,53 @@ func _ground_vehicle(rig, action: Dictionary, dt: float, effort: float,
 			_preload_armed = false
 	else:
 		if primary and not _previous_primary and grounded and rig.cooldown <= 0.0:
-			rig._apply_rig_impulse(Vector2(effective * 11.0, -43.0 * effort) * rig._total_mass)
+			rig._apply_rig_impulse(Vector2(effective * 11.0, -(float(tune.hop) if not tune.is_empty() else 43.0) * effort) * rig._total_mass)
 			rig.cooldown = 0.50
 			_mode = "hop"
 	if _preload_armed:
 		for joint: Dictionary in rig._joints:
 			if str(joint.get("role", "")) == "suspension":
 				rig._player_joint_targets[str(joint.id)] = -_preload * 1.2
+
+
+# On its roof a wheeled machine has nothing to push with. Holding either lean key
+# kicks it off the ground and turns it wheels down, so a bad landing costs time
+# and not the run. It needs the machine down and slow, so it is no flip trick.
+func _right_self(rig, velocity: Vector2, dt: float) -> bool:
+	var angle: float = wrapf(rig._transforms[0].get_rotation(), -PI, PI)
+	if _righting > 0.0:
+		_righting = 0.0 if absf(angle) < 0.35 else _righting - dt
+		rig._angular_target(clampf(-angle * 9.0, -11.0, 11.0), dt, 160.0)
+		return true
+	if absf(_lean) < 0.01 or absf(angle) < 1.0 or velocity.length() > 30.0 or rig.cooldown > 0.0: return false
+	if float(rig._sensors.get("ground_distance", 30.0)) > 14.0 and rig._support.is_empty(): return false
+	rig._apply_rig_impulse(Vector2.UP * 46.0 * rig._total_mass)
+	rig.cooldown = 0.8
+	_righting = 0.6
+	return true
+
+
+# A driven tyre pressed into a face drives up it, as a trials tyre does. Crawling
+# noses over a kerb; the shove kicks the whole machine up a wall and off the top.
+# The face gets the opposite push, so loose rubble can be shoved from under you.
+func _bite_face(rig, tune: Dictionary, way: float, effective: float, dt: float) -> void:
+	var half: float = float(rig._sizes[0].x) * 0.5 + 5.0
+	for low: float in [5.0, 1.0]:
+		var from: Vector2 = rig._transforms[0] * Vector2(way * half * 0.5, low)
+		var hit: Dictionary = rig._ray(from, from + Vector2(way * half, 0.0))
+		if hit.is_empty() or absf(Vector2(hit.normal).x) < 0.7: continue
+		var climb: float = float(tune.face) * absf(effective)
+		var rise: float = clampf(climb + rig._velocities[0].y, 0.0, 780.0 * dt)
+		var impulse: Vector2 = Vector2(0.0, -rise) * float(rig._total_mass)
+		rig._apply_rig_impulse(impulse)
+		# The nose follows the tyre up, so a climb opens out instead of stubbing.
+		if wrapf(rig._transforms[0].get_rotation(), -PI, PI) * way > -0.9:
+			rig._angular_target(-way * 3.6, dt, 70.0)
+		if hit.get("collider") is RigidBody2D:
+			var pose: Transform2D = PhysicsServer2D.body_get_state(hit.rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
+			PhysicsServer2D.body_apply_impulse(hit.rid, -impulse, Vector2(hit.position) - pose.origin)
+		_mode = "climb"
+		return
 
 
 # The cube only ever spins; what it is pressed against decides where that takes it. Gripping, it can
@@ -198,7 +266,13 @@ func _flight(rig, action: Dictionary, dt: float, effort: float,
 	_mode = "airbrake" if brake else "jet" if barrel else "drift" if _drift else "damped"
 
 
+func power_state() -> Dictionary:
+	return {"heat":maxf(_heat, _preload * 2.0), "airborne":_mode == "air"} if _hot != null else {}
+
+
 func cancel() -> void:
+	if _hot != null: _hot.held = 0.0
+	_heat = 0.0
 	_previous_primary = false
 	_previous_auxiliary = false
 	_preload = 0.0
@@ -206,6 +280,7 @@ func cancel() -> void:
 	_drift = false
 	_mode = "idle"
 	_throttle = 0.0
+	_righting = 0.0
 	_lean = 0.0
 	_thrust = 0.0
 	_burst_ready = false

@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import collapse_successor
 import compatibility as guard
 import expansion_successor as expansion
 
@@ -57,18 +58,23 @@ class SourceBoundary(unittest.TestCase):
         for name in (*expansion.inputs(guard), str(guard.LOCK)):
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes((guard.ROOT / name).read_bytes())
+            # This boundary belongs to main's 235-slot source; the working tree has moved on.
+            target.write_bytes((collapse_successor.predecessor_root(guard.ROOT) / name).read_bytes())
         self.route = copy.deepcopy(expansion.SUCCESSOR)
         patcher = patch.object(expansion, "SUCCESSOR", self.route)
         patcher.start(); self.addCleanup(patcher.stop)
 
-    def check(self): return guard.check(self.root, baseline_repository=guard.ROOT)
+    def check(self):
+        lock = guard.read_lock(self.root / guard.LOCK)
+        with guard._retained_history(guard.ROOT):
+            targets = guard.admitted_transitions(lock, guard.REVIEWED_TRANSITIONS, guard.ROOT, as_of=guard.RENAISSANCE_PREDECESSOR)
+            return expansion.check(self.root, lock, targets, guard.ROOT, guard)
 
     def refuse(self, message):
         with self.assertRaisesRegex(guard.CompatibilityError, message): self.check()
 
     def test_committed_source_passes_over_the_reauthenticated_predecessor(self):
-        value = self.check()["identity_successor"]
+        value = self.check()
         self.assertEqual(value["mission"], "MATERIAL-EXPANSION-23")
         self.assertEqual(value["prior_identity_successor"]["mission"], "MEGAFLORA-002")
         self.assertFalse(value["runtime_execution"])

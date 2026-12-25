@@ -40,6 +40,7 @@ var _published_sequence: int = 0
 var _lease_space_id: int = 0
 var _dynamic_roster: bool = false
 var _roster_revision: int = 0
+var roster_shape_capacity: int = MemberRoster.MAX_SHAPES
 var _geometry_revisions: Dictionary = {}
 var _member_configurations: Dictionary = {}
 var _cohort_fault: String = ""

@@ -117,6 +117,8 @@ func advance(input: Dictionary, delta: float, material_probe: Callable = Callabl
 	rear_input["trim"] = 0.0
 	rear_input["drop_weight"] = false
 	rear_input["brake"] = brake_latched or bool(input.get("brake", false))
+	_rear.tune_slew = tune_slew
+	_rear.tune_brake = tune_brake
 	_rear.advance(rear_input, delta, material_probe)
 	_motor_torque += float(_rear._motor_torque)
 	_applied_traction += float(_rear._applied_traction)

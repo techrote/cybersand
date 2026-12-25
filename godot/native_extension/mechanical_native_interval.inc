@@ -454,7 +454,9 @@ Dictionary CyberNativeCellWorld::mechanical_segment_prepare(const Dictionary& re
         sleep_load_mode_ == SleepLoadMode::Off && !sleep_load_applied_count_ &&
         !shard_lab_->coordinator_->microfragment_active();
 #endif
-    mechanical_.dispatch_motion = mechanical_.parallel_segment && mode == 2;
+    if (!structures_in_flight_ && shard_owner() && !(object_shard_m5_ && (object_shard_m5_->debris || object_shard_m5_->pending())) &&
+        sleep_load_mode_ == SleepLoadMode::Off && !sleep_load_applied_count_ && !shard_lab_->coordinator_->microfragment_active()) mechanical_.parallel_segment = true;
+    mechanical_.dispatch_motion = mechanical_.parallel_segment && mode == 2 && structures_worker_;
     if (mechanical_.parallel_segment) {
         if (!segment_frontier(mechanical_.frontier)) return mechanical_result(false, "native_roster_pending");
         mechanical_.prepared_material_revision = mechanical_.frontier.revision;
@@ -547,8 +549,12 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
         } else
 #endif
         {
-            native_result = shard_lab_->coordinator_->microfragment_active()
+            // Only this route hands the accepted poses back to the solver.
+            auto& owner=*shard_lab_->coordinator_;
+            owner.set_displacement_block(true);
+            native_result = owner.microfragment_active()
                 ? object_shard_m5_accept_motion(poses) : object_shard_accept_motion(poses);
+            owner.set_displacement_block(false);
         }
         mechanical_.internal_operation = false;
         const auto material_after = shard_lab_->coordinator_->world_material_revision();
@@ -566,8 +572,8 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
         auto& coordinator=*shard_lab_->coordinator_;
         if(coordinator.protected_motion_response_pending()) {
             // An arrest-only response relocates no debris; the lane is unchanged.
-            if(!object_shard_m5_ || !object_shard_m5_->debris ||
-                (!coordinator.protected_motion_relocations().empty() &&
+            // A displacement block needs no debris lane at all.
+            if(!coordinator.protected_motion_relocations().empty() && (!object_shard_m5_ || !object_shard_m5_->debris ||
                  !object_shard_m5_->debris->accept_owner_relocations(coordinator.protected_motion_relocations())))
                 return mechanical_hold("native_contact_claim_commit_refused");
             Array responses,relocations;bool any_rewind=false;
@@ -581,6 +587,8 @@ Dictionary CyberNativeCellWorld::mechanical_segment_commit(const Dictionary& ide
                 }
                 row["pose_rewind"]=response.pose_rewind;
                 if(response.slide)row["slide"]=true;
+                for(const auto& arrest:coordinator.contact_arrests())
+                    if(arrest.confined && response.compact_slot==UINT32_MAX && arrest.shard==response.before.shard)row["confined"]=true;
                 {
                     static constexpr const char* rest_names[]{"","arm","seal","release","wake"};
                     row["rest"]=rest_names[static_cast<int>(response.rest)];
@@ -708,9 +716,10 @@ Dictionary CyberNativeCellWorld::mechanical_segment_constrain(
     if (!mechanical_world_matches() ||
         poses.size()>static_cast<std::int64_t>(cybersand::object_shard::OwnerReadback::kBodySlots))
         return mechanical_hold("native_constraint_frontier");
+    const bool lane=object_shard_m5_ && object_shard_m5_->debris;
     if(!shard_owner() || !shard_lab_->coordinator_->protected_motion_response_pending() ||
-        !object_shard_m5_ || !object_shard_m5_->debris ||
-        object_shard_m5_->debris->copy_motion_claims(object_shard_m5_->debris_claim_scratch)==std::numeric_limits<std::size_t>::max())
+        (!lane && !shard_lab_->coordinator_->protected_motion_relocations().empty()) ||
+        (lane && object_shard_m5_->debris->copy_motion_claims(object_shard_m5_->debris_claim_scratch)==std::numeric_limits<std::size_t>::max()))
         return mechanical_hold("native_response_current_claims_required");
     std::array<cybersand::object_shard::PoseSample,cybersand::object_shard::OwnerReadback::kBodySlots> copied{};
     for(std::int64_t index=0;index<poses.size();++index) {

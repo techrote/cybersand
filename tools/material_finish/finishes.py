@@ -40,6 +40,10 @@ ROWS = [
  (25, 'lamp-amber', 231, 'signal-lamp', 'Amber lens', 'Warm warning light. Dull brown when unlit.', '2a2018', '4a3624', '6e5236', 'chip', 5, .55, .10, 'outline', 1.),
  (26, 'lamp-green', 231, 'signal-lamp', 'Green lens', 'Ready light. Dull bottle green when unlit.', '16261e', '28443a', '3e6656', 'chip', 5, .55, .10, 'outline', 1.),
  (27, 'lamp-red', 231, 'signal-lamp', 'Red lens', 'Stop light. Dull maroon when unlit.', '281418', '48242a', '6c383e', 'chip', 5, .55, .10, 'outline', 1.),
+ (28, 'glass-lit', 72, 'dark-glass', 'Lit, warm', 'A room with somebody in it. Lights its surroundings.', '7a4c1c', 'd6964a', 'ffe2a8', 'panel', 9, .40, .20, 'rim', .92),
+ (29, 'glass-lit-cool', 72, 'dark-glass', 'Lit, office', 'Fluorescent office light. Lights its surroundings.', '3c5c68', '8cbcca', 'e4f8ff', 'panel', 7, .40, .20, 'rim', .92),
+ (30, 'paint-midnight', 63, 'painted-steel', 'Midnight', 'Dark blue cladding for tall facades at night.', '121a28', '1d2a3e', '3a4e68', 'panel', 12, .45, .25, 'lip', 1.),
+ (31, 'paint-signal', 63, 'painted-steel', 'Signal orange', 'Joint plates and anything that is meant to give.', '7a2c14', 'c04e20', 'f28a44', 'panel', 6, .50, .35, 'lip', 1.),
 ]
 # Default looks of the appended materials (198 on), stored in the same table under the material
 # ID. They are not selectable finishes; they give each new material a surface and a live state.
@@ -67,6 +71,8 @@ STATES = [
  (232, '2e2840', '453c60', '645a84', 'boards', 3, .8, .1, 'outline', '8468c8', 0, 192, .08), (233, '8c7462', 'ac9280', 'c8b09c', 'plain', 1, .5, .4, 'none', None, 0, 0, 0),
  (234, 'a08a76', 'b49c88', 'c4ae9a', 'pitted', 5, .5, .5, 'lip', '66483c', 0, 220, 0),
 ]
+# Looks that shine by themselves, on a material with no light of its own: colour, strength.
+GLOW = {28: ('ffb35c', .34), 29: ('bfe6ff', .30)}
 def check_rows():
     seen = set()
     for i, r in enumerate(ROWS, 1):
@@ -127,13 +133,15 @@ def godot():
      'const TEXELS: int = 7', 'static func create_image() -> Image:', '\tvar image := Image.create(TEXELS,256,false,Image.FORMAT_RGBAF)', '\tfor row: Array in ROWS:',
      '\t\tfor shade: int in 3:', '\t\t\tvar colour := Color.hex(int(row[5+shade]))', '\t\t\tcolour.a = float(row[13])', '\t\t\timage.set_pixel(shade,int(row[0]),colour)',
      '\t\timage.set_pixel(3,int(row[0]),Color(float(row[8]),float(row[9]),float(row[10]),float(row[11])))', '\t\timage.set_pixel(4,int(row[0]),Color(float(row[12]),float(row[2]),0.0,1.0))',
+     '\t\tif GLOW.has(int(row[0])):', '\t\t\tvar shine := Color.hex(int(GLOW[int(row[0])][0]))', '\t\t\tshine.a = float(GLOW[int(row[0])][1])', '\t\t\timage.set_pixel(5,int(row[0]),shine)',
+     '\t\t\timage.set_pixel(6,int(row[0]),Color(-1.0,0.0,0.0,1.0)) # A range every condition is past.',
      '\t\tif int(row[2]) >= FIRST_STATE:', '\t\t\tfor state: Array in STATES:', '\t\t\t\tif int(state[0]) == int(row[2]): _live(image,int(row[0]),state,int(LENS.get(int(row[0]),state[9])))',
      '\tfor row: Array in STATES:', '\t\tfor shade: int in 3: image.set_pixel(shade,int(row[0]),Color.hex(int(row[1+shade])))',
      '\t\timage.set_pixel(3,int(row[0]),Color(float(row[4]),float(row[5]),float(row[6]),float(row[7])))', '\t\timage.set_pixel(4,int(row[0]),Color(float(row[8]),float(row[0]),0.0,1.0))',
      '\t\t_live(image,int(row[0]),row)', '\treturn image', '', '',
      'static func _live(image: Image, row: int, state: Array, light: int = -1) -> void:', '\tvar colour := Color.hex(int(state[9]) if light < 0 else light)', '\tcolour.a = float(state[12])', '\timage.set_pixel(5,row,colour)',
      '\timage.set_pixel(6,row,Color(float(state[10]),float(state[11]),0.0,1.0))', '', '',
-     '# ID, dark, mid, light, pattern, scale, contrast, roughness, edge, live, from, to, glow', f'const FIRST_STATE: int = {STATES[0][0]}', '# Looks of lit materials that name their own light.', 'const LENS: Dictionary = {'+', '.join(f'{k}:0x{v}ff' for k, v in LENS.items())+'}', 'const STATES: Array = [',
+     '# ID, dark, mid, light, pattern, scale, contrast, roughness, edge, live, from, to, glow', f'const FIRST_STATE: int = {STATES[0][0]}', '# Looks that shine by themselves, on a material with no light of its own: colour, strength.', 'const GLOW: Dictionary = {'+', '.join(f'{k}:[0x{c}ff,{g}]' for k, (c, g) in GLOW.items())+'}', '# Looks of lit materials that name their own light.', 'const LENS: Dictionary = {'+', '.join(f'{k}:0x{v}ff' for k, v in LENS.items())+'}', 'const STATES: Array = [',
      *[f'\t[{r[0]},0x{r[1]}ff,0x{r[2]}ff,0x{r[3]}ff,{PATTERN[r[4]]},{float(r[5])},{r[6]},{r[7]},{EDGE[r[8]]},0x{r[9] or "000000"}ff,{float(r[10])},{float(r[11])},{float(r[12])}],' for r in STATES], ']', '']
     return '\n'.join(L)
 def main():

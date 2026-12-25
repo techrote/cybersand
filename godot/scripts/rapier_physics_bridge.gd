@@ -887,11 +887,23 @@ func _destroy_chunk_hard_surface_colliders() -> void:
 	_pending_hard_surface_chunks = 0
 
 
+## Solver steps inside one step of this bridge. They share its time. A force put on
+## for one step ends after the first of them, as it does with separate segments.
+var solver_steps: int = 1
+
+
+# After each of them but the last. For gauges that read what one step did.
+func _between_solver_steps(_part: int) -> void:
+	pass
+
+
 func step() -> void:
 	if not _initialized:
 		return
 	var step_start_usec: int = Time.get_ticks_usec()
-	ClassDB.class_call_static(EXPECTED_SERVER_CLASS, &"space_step", _space, fixed_delta())
+	for part: int in range(1, solver_steps + 1):
+		ClassDB.class_call_static(EXPECTED_SERVER_CLASS, &"space_step", _space, fixed_delta() / solver_steps)
+		if part < solver_steps: _between_solver_steps(part)
 	_last_step_time_ms = float(Time.get_ticks_usec() - step_start_usec) / 1000.0
 	_manual_step_count += 1
 

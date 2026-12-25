@@ -253,7 +253,7 @@ func remove_all() -> bool:
 func refresh(context: Dictionary) -> void:
 	var receipt: Dictionary = context.get("workbench_equipment",{})
 	if host.physical_actor_overlay != null and host.physical_actor_overlay.has_method(&"show_liquid_equipment"):
-		host.physical_actor_overlay.show_liquid_equipment(receipt if not config().is_empty() else {},selected_valve)
+		host.physical_actor_overlay.show_liquid_equipment(receipt if not config().is_empty() and (host.paused or not config().has(Equipment.LINKS)) else {},selected_valve)      # a machine the World works by itself needs no outlines in play
 	if config().is_empty():
 		_status.text = "Liquid equipment · none in this setup (load liquid-lab or reservoir-lab, or place devices at X/Y)" + _suffix()
 		return

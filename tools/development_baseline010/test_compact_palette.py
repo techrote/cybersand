@@ -5,7 +5,7 @@ import unittest
 import qualify_compact_palette as proof
 
 
-SHADER = "a8a48da3f14ab31a13be5e44eacbc31e73803eb172f37f1129553d62027a1939"
+SHADER = "a4284bd2e3a8cb112620517b6e3edc5651649a653ef0922efd15810910116d63"
 
 
 def population():

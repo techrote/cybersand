@@ -31,6 +31,7 @@ const SandboxCapacity = preload("res://scripts/workbench_sandbox_capacity.gd")
 const BoatProfile = preload("res://scripts/pixelboat_profile.gd")
 const FlotationDamping = preload("res://scripts/pixelboat_flotation_damping.gd")
 const BoatController = preload("res://scripts/pixelboat_controller.gd")
+const PowerTune = preload("res://scripts/workbench_power_tune.gd")
 const BoatRuntime = preload("res://scripts/pixelboat_runtime.gd")
 
 var rig_id: StringName = &""
@@ -47,6 +48,13 @@ var anchor: Vector2 = Vector2.ZERO
 var rope_length: float = 0.0
 var tension: float = 0.0
 var gripped: bool = false
+# Shared Structures only: a hook or clamp may hold a loose body. Its anchor then
+# rides with that body, and the body receives the opposite of every pull.
+var live_anchors: bool = false
+var _facing_wheel: float = 1.0
+var _flywheel: float = 0.0 # Stored spin of an overpowered flywheel, 0 to 1.
+var _anchor_body: RigidBody2D = null
+var _anchor_local: Vector2 = Vector2.ZERO
 
 var _definition: Dictionary = {}
 var _profile: Dictionary = {}
@@ -310,10 +318,11 @@ static func valid_action(action: Dictionary) -> bool:
 
 static func valid_review_options(options: Dictionary) -> bool:
 	if options.is_empty(): return true # Retained RFT reference authoring.
-	if options.size()<4 or options.size()>13: return false
+	if options.size()<4 or options.size()>14: return false
 	for key: Variant in options:
 		if key not in ["response","budget","mass_multiplier","inertia_multiplier","thrust_multiplier","torque_multiplier","boost_multiplier","boat","hydromechanics",
-				"flotation_damping","flotation_pitch_damping","track_trial","support_friction"]: return false
+				"flotation_damping","flotation_pitch_damping","track_trial","support_friction","tune"]: return false
+	if options.has("tune") and options.tune != PowerTune.HOT: return false
 	if options.has("support_friction") and (not _finite_number(options.support_friction) or options.support_friction<0.0 or options.support_friction>1.0): return false
 	if options.has("track_trial") and not options.track_trial is bool: return false
 	for key: String in ["flotation_damping","flotation_pitch_damping"]:
@@ -393,7 +402,8 @@ func configure(definition: Dictionary, origin: Vector2, slot: int = 0, incarnati
 			or not is_equal_approx(flight_gravity_scale * backend_gravity, float(definition.flight_profile.gravity)):
 			fault = "flight gravity scale is not representable by the physics backend"
 			return ERR_INVALID_DATA
-	_definition = definition.duplicate(true)
+	if review_options.has("tune") and not PowerTune.valid(str(definition.id),review_options.tune): return ERR_INVALID_DATA
+	_definition = PowerTune.applied(definition) if review_options.has("tune") else definition.duplicate(true)
 	_profile = _definition.get("profile", {})
 	if review_fleet_index!=-1:
 		# Only the already validated, exact retained fleet can change propulsion
@@ -979,7 +989,7 @@ func _apply_locomotion(family: String, buttons: Vector3i, dt: float, effort: flo
 		_apply_rig_impulse(tangent * correction * _total_mass * scale)
 		_react_support(-tangent * correction * _total_mass * scale)
 	if family == "roll":
-		if moving:
+		if moving and _flywheel <= 0.02:
 			_angular_target(_smoothed_move.x * speed / maxf(3.0, _sizes[0].y * 0.5), dt, 45.0)
 	elif family == "hover":
 		var distance: float = float(_sensors.get("ground_distance", MAX_ROPE_LENGTH))
@@ -1105,7 +1115,8 @@ func _apply_primary(held: bool, pressed: bool, released: bool, dt: float, effort
 				_jump(Vector2(_smoothed_move.x * 0.35, -1.0).normalized(), effort * (1.0 + charge * 0.4), true)
 				charge = 0.0
 		"spin":
-			if held:
+			if _profile.has("tune"): _spin_flywheel(held, dt)
+			elif held:
 				charge = minf(1.0, charge + dt * 0.7)
 				_angular_target(_facing * (5.0 + charge * 12.0), dt, 40.0 * effort)
 		"left_thrust":
@@ -1113,6 +1124,41 @@ func _apply_primary(held: bool, pressed: bool, released: bool, dt: float, effort
 		_:
 			if pressed and cooldown <= 0.0:
 				_jump(_aim, effort, true)
+
+
+# The flywheel is a second mass you cannot switch off. Space winds it, and as
+# long as it turns it drives the crate the way it was wound: through a slab, over
+# an edge, whatever is there. Steering against it grinds it down; a hop spends it.
+func _spin_flywheel(held: bool, dt: float) -> void:
+	var wheel: Dictionary = _profile.tune.flywheel
+	var against: bool = _smoothed_move.x * _facing_wheel < -0.2
+	if held and not against:
+		if _flywheel < 0.02 and absf(_smoothed_move.x) > 0.2: _facing_wheel = signf(_smoothed_move.x)
+		elif _flywheel < 0.02: _facing_wheel = _facing
+		_flywheel = minf(1.0, _flywheel + dt * float(wheel.spin_up))
+	else:
+		_flywheel = maxf(0.0, _flywheel - dt * float(wheel.grind if against else wheel.spin_down))
+	if _flywheel <= 0.0: return
+	# Leaning on something loose, the crate digs in flat and shoves it. Anywhere
+	# else the wheel rolls it. Shift is the way over, never an accident.
+	var ahead: Dictionary = _ray(centre(), centre() + Vector2(_facing_wheel * (_sizes[0].x * 0.72 + 3.0), 0.0))
+	var shoving: bool = ahead.get("collider") is RigidBody2D and not ahead.collider.freeze
+	if shoving:
+		var square: float = roundf(_transforms[0].get_rotation() / (PI * 0.5)) * PI * 0.5
+		_angular_target(clampf((square - _transforms[0].get_rotation()) * 14.0, -8.0, 8.0), dt, 100.0)
+	else: _angular_target(_facing_wheel * (4.0 + _flywheel * 14.0), dt, 90.0)
+	# Wound and held still it only strains; let go, or steer with it, and it drives.
+	if held and absf(_smoothed_move.x) < 0.2: return
+	if _support.is_empty(): return
+	var normal: Vector2 = _support.normal
+	var tangent := Vector2(-normal.y, normal.x)
+	if tangent.x < 0.0: tangent = -tangent
+	var target: float = _facing_wheel * float(wheel.speed) * _flywheel
+	var gap: float = target - _velocities[0].dot(tangent)
+	if gap * _facing_wheel <= 0.0: return
+	var push: float = minf(absf(gap) * 26.0, float(wheel.force) * _flywheel) * dt * _facing_wheel
+	_apply_rig_impulse(tangent * push * _total_mass)
+	_react_support(-tangent * push * _total_mass)
 
 
 func _apply_secondary(held: bool, pressed: bool, family: String, dt: float, effort: float) -> void:
@@ -1149,8 +1195,9 @@ func _apply_secondary(held: bool, pressed: bool, family: String, dt: float, effo
 					_apply_rig_impulse(-_velocities[0] * _total_mass * minf(dt * 5.0, 1.0))
 		"hop":
 			if pressed and not _support.is_empty() and cooldown <= 0.0:
-				_jump(Vector2(_smoothed_move.x * 0.3, -1.0).normalized(), effort * (0.7 + charge), true)
+				_jump(Vector2(_smoothed_move.x * 0.3, -1.0).normalized(), effort * (0.7 + maxf(charge, _flywheel)), true)
 				charge = 0.0
+				_flywheel *= 0.35
 		"inhale":
 			if held:
 				charge = minf(1.0, charge + dt * 1.8)
@@ -1382,11 +1429,11 @@ func cast_rope(direction: Vector2) -> bool:
 	if not configured or direction.length_squared() < 0.00001 or cooldown > 0.0:
 		return false
 	var hit: Dictionary = _ray(centre(), centre() + direction.normalized() * MAX_ROPE_LENGTH)
-	if hit.is_empty() or not _static_hit(hit):
+	if hit.is_empty() or not _holds(hit):
 		return false
 	if _spend(0.04) <= 0.0:
 		return false
-	anchor = hit.position
+	_hold_to(hit)
 	rope_length = clampf(centre().distance_to(anchor), MIN_ROPE_LENGTH, MAX_ROPE_LENGTH)
 	if rig_id == &"lineshank":
 		rope_length *= 0.82
@@ -1410,16 +1457,49 @@ func _attempt_grip() -> bool:
 	var hit: Dictionary = _ray(centre(), centre() + _aim * 18.0)
 	if hit.is_empty() or centre().distance_to(hit.position) > maxf(_sizes[0].x, _sizes[0].y) * 0.6 + 4.0:
 		hit = _support
-	if hit.is_empty() or not _static_hit(hit):
+	if hit.is_empty() or not _holds(hit):
 		return false
 	gripped = true
-	anchor = hit.position
+	_hold_to(hit)
 	_grip_normal = Vector2(hit.normal).normalized()
 	_grip_local_offset = centre() - anchor
 	return true
 
 
+func _holds(hit: Dictionary) -> bool:
+	return _static_hit(hit) or (live_anchors and hit.get("collider") is RigidBody2D and not hit.collider.freeze)
+
+
+func _hold_to(hit: Dictionary) -> void:
+	anchor = hit.position
+	_anchor_body = null if _static_hit(hit) else hit.collider
+	if _anchor_body != null:
+		_anchor_local = Transform2D(PhysicsServer2D.body_get_state(_anchor_body.get_rid(),
+			PhysicsServer2D.BODY_STATE_TRANSFORM)).affine_inverse() * anchor
+
+
+func _pull_on_anchor(impulse: Vector2) -> void:
+	if not is_instance_valid(_anchor_body): return
+	var rid: RID = _anchor_body.get_rid()
+	var pose: Transform2D = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
+	PhysicsServer2D.body_apply_impulse(rid, impulse, anchor - pose.origin)
+	PhysicsServer2D.body_set_state(rid, PhysicsServer2D.BODY_STATE_SLEEPING, false)
+
+
+## Id of the loose body the hook or clamp holds, for receipts. Zero for rock.
+func held_body() -> RigidBody2D:
+	return _anchor_body if (rope_attached or gripped) and is_instance_valid(_anchor_body) else null
+
+
 func _apply_attachment_forces(reel: float, dt: float, effort: float) -> void:
+	if (rope_attached or gripped) and live_anchors and not is_same(_anchor_body, null):
+		if is_instance_valid(_anchor_body) and not _anchor_body.freeze:
+			anchor = Transform2D(PhysicsServer2D.body_get_state(_anchor_body.get_rid(),
+				PhysicsServer2D.BODY_STATE_TRANSFORM)) * _anchor_local
+		else:
+			gripped = false
+			release_rope(false)
+			_anchor_body = null
 	if rope_attached:
 		var direction: Vector2 = anchor - centre()
 		var length: float = direction.length()
@@ -1433,6 +1513,7 @@ func _apply_attachment_forces(reel: float, dt: float, effort: float) -> void:
 				var stretch: float = maxf(0.0, length - rope_length - 0.5)
 				tension = clampf(stretch * 38.0 - _velocities[0].dot(direction) * 5.0, 0.0, 500.0) if stretch > 0.0 else 0.0
 				_apply_rig_impulse(direction * tension * _total_mass * dt)
+				_pull_on_anchor(-direction * tension * _total_mass * dt)
 				if not _support.is_empty():
 					_gyro(0.0, dt, 0.5)
 	if gripped:
@@ -1443,12 +1524,13 @@ func _apply_attachment_forces(reel: float, dt: float, effort: float) -> void:
 			var along: float = _smoothed_move.dot(tangent) * float(_profile.get("speed", 42.0)) * 0.45
 			var candidate: Vector2 = anchor + tangent * along * dt
 			var next_contact: Dictionary = _ray(candidate + _grip_normal * 3.0, candidate - _grip_normal * 2.0)
-			if not next_contact.is_empty() and _static_hit(next_contact):
-				anchor = next_contact.position
+			if not next_contact.is_empty() and _holds(next_contact):
+				_hold_to(next_contact)
 				_grip_normal = next_contact.normal
 			var error: Vector2 = anchor + _grip_local_offset - centre()
 			var acceleration: Vector2 = error * 55.0 - _velocities[0] * 9.0 + Vector2.UP * _gravity
 			_apply_rig_impulse(acceleration.limit_length(650.0 * effort) * _total_mass * dt)
+			_pull_on_anchor(-acceleration.limit_length(650.0 * effort) * _total_mass * dt)
 
 
 func _anchor_still_present() -> bool:
@@ -1456,7 +1538,8 @@ func _anchor_still_present() -> bool:
 	if direction.length_squared() < 0.00001:
 		return false
 	var hit: Dictionary = _ray(anchor - direction * 2.5, anchor + direction * 2.5)
-	return not hit.is_empty() and _static_hit(hit) and Vector2(hit.position).distance_to(anchor) <= 3.0
+	return not hit.is_empty() and _holds(hit) and (_anchor_body == null or hit.collider == _anchor_body) \
+		and Vector2(hit.position).distance_to(anchor) <= 3.0
 
 
 func _static_hit(hit: Dictionary) -> bool:
@@ -1567,6 +1650,13 @@ func _react_support(impulse: Vector2) -> void:
 	if rid.is_valid() and PhysicsServer2D.body_get_mode(rid) == PhysicsServer2D.BODY_MODE_RIGID:
 		var transform: Transform2D = PhysicsServer2D.body_get_state(rid, PhysicsServer2D.BODY_STATE_TRANSFORM)
 		PhysicsServer2D.body_apply_impulse(rid, impulse, Vector2(_support.position) - transform.origin)
+
+
+## What the power bar shows. Empty for a stock machine.
+func power_state() -> Dictionary:
+	if not _profile.has("tune"): return {}
+	if _player_controller != null and _player_controller.has_method("power_state"): return _player_controller.power_state()
+	return {"heat":maxf(charge,_flywheel)*2.0,"airborne":_support.is_empty()}
 
 
 func _limit_extreme_motion(dt: float) -> void:
@@ -1866,6 +1956,22 @@ func _publish_observation() -> void:
 		_observation["action_profile"] = FlightProfile.ACTION_PROFILE
 		_observation["flight"] = {"mode": _flight_mode_name, "propulsion_enabled": _power_enabled,
 			"capabilities": _flight_capabilities.duplicate(true), "controller": _flight_controller.observation()}
+
+
+## Copied motion facts for drawing only. Reading them changes nothing.
+func part_spin(index: int) -> float:
+	return _angular_velocities[index] if index < _angular_velocities.size() else 0.0
+
+
+func presentation_cue() -> Dictionary:
+	var thrust := 0.0
+	if _boat_controller != null: thrust = float(_boat_controller.throttle)
+	elif _player_controller != null: thrust = float(_player_controller.observation().get("thrust",0.0))
+	elif _flight_controller != null: thrust = clampf(_last_impulse.length()*60.0/maxf(_total_mass*_gravity*1.6,0.001),0.0,1.0)
+	elif str(_profile.get("movement","")) in ["flight","hover"] or _flight_mode:
+		thrust = clampf(0.42+0.58*maxf(_smoothed_move.length(),1.0 if bool(_action.get("primary",false)) else 0.0),0.0,1.0) if _power_enabled else 0.0
+	return {"charge":charge,"thrust":thrust,"facing":_facing,"live":_power_enabled,"rope":anchor if rope_attached else null,
+		"velocity":_velocities[0] if not _velocities.is_empty() else Vector2.ZERO}
 
 
 func observation() -> Dictionary:

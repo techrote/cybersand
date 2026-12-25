@@ -96,6 +96,7 @@ SOURCE_FILES = tuple(dict.fromkeys((
     "tools/ci/portable_compiler_utf8.py",
     *compatibility.MEGAFLORA_SOURCE_ROLES,
     "tools/material_catalogue/expansion_successor.py",
+    "tools/material_catalogue/collapse_successor.py",
     *sorted(expansion_successor.inputs(compatibility)),
 )))
 

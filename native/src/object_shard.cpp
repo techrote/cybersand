@@ -13,12 +13,22 @@ constexpr std::uint64_t kHashOffset = 1469598103934665603ULL;
 constexpr std::uint64_t kHashPrime = 1099511628211ULL;
 constexpr std::uint64_t kNever = std::numeric_limits<std::uint64_t>::max();
 constexpr std::uint32_t kNoShape = std::numeric_limits<std::uint32_t>::max();
+// kHashPrime to the n.
+constexpr auto kHashPrimes = [] {
+    std::array<std::uint64_t, 9> powers{1};
+    for (std::size_t n = 1; n < powers.size(); ++n) powers[n] = powers[n - 1] * kHashPrime;
+    return powers;
+}();
+// Eight bytes, low first. A zero byte only multiplies, so the zero bytes above
+// the value's highest are taken in one step with the same result.
 void hash_value(std::uint64_t& hash, std::uint64_t value) noexcept {
-    for (unsigned byte = 0; byte < 8; ++byte) {
+    std::size_t left = 8;
+    for (; value > 255U; value >>= 8U, --left) {
         hash ^= value & 255U;
         hash *= kHashPrime;
-        value >>= 8U;
     }
+    hash ^= value;
+    hash *= kHashPrimes[left];
 }
 bool bit(std::span<const std::uint64_t> words, std::size_t index) noexcept {
     return index / 64U < words.size() && ((words[index / 64U] >> (index % 64U)) & 1U) != 0;
@@ -134,6 +144,7 @@ Outcome Shard::prepare(Handle handle, std::uint64_t world, Bounds bounds,
     applied_physics_revision_ = 0;
     ambient_temperature_ = limits.ambient_temperature;
     max_shapes_ = limits.max_shapes;
+    coarsen_cover_ = limits.coarsen_cover;
     counts_ = {};
     construction_allocations_ = limits.temperature_storage ? 8 : 7;
     peak_bytes_ = memory_usage().retained_bytes;
@@ -267,7 +278,7 @@ GeometryScratch::GeometryScratch(const Limits& limits) {
 }
 
 Outcome Shard::build_shape_cover(GeometryScratch& scratch, std::size_t erased_cell,
-        std::span<const std::uint8_t> excluded) const noexcept {
+        std::span<const std::uint8_t> excluded, std::size_t bridge) const noexcept {
     if (area() > scratch.queue_.size() || area() > scratch.seen_.size()) return Outcome::Capacity;
     scratch.shapes_.clear();
     const auto width = static_cast<std::size_t>(bounds_.width);
@@ -287,6 +298,10 @@ Outcome Shard::build_shape_cover(GeometryScratch& scratch, std::size_t erased_ce
             do {
                 scratch.queue_[x] = kNoShape;
                 ++x;
+                // Over the shape cap only: pits up to bridge cells wide join.
+                std::size_t gap = 0;
+                while (gap <= bridge && x + gap < width && !included(y * width + x + gap)) ++gap;
+                if (gap <= bridge && x + gap < width) for (; gap > 0; --gap) scratch.queue_[x++] = kNoShape;
             } while (x < width && included(y * width + x));
             const auto span = static_cast<std::uint16_t>(x - first);
             std::uint32_t chosen = previous;
@@ -296,7 +311,11 @@ Outcome Shard::build_shape_cover(GeometryScratch& scratch, std::size_t erased_ce
                 ++scratch.shapes_[previous].height;
             } else {
                 if (scratch.shapes_.size() == max_shapes_) {
-                    return Outcome::Capacity;
+                    // Corrosion or fire can pit a face into more runs than the
+                    // solver takes. Mass, cells and occupancy stay exact; only
+                    // the collision cover coarsens, and only where allowed.
+                    return coarsen_cover_ && bridge < 64
+                        ? build_shape_cover(scratch, erased_cell, excluded, bridge ? bridge * 2 : 1) : Outcome::Capacity;
                 }
                 chosen = static_cast<std::uint32_t>(scratch.shapes_.size());
                 scratch.shapes_.push_back({static_cast<std::uint16_t>(first),

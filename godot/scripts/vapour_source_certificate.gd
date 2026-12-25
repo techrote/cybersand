@@ -12,6 +12,12 @@ const PaletteSelector = preload("res://scripts/palette_shader_selector.gd")
 # opt-in 006A Water-neighbour transport do not change this body.
 # Source edits fail closed until this proof is renewed.
 const PALETTE_PROGRAMS := [
+	# Stone is drawn as broken rock (24 December 2026). apply_vapour_trail is unchanged.
+	"a4284bd2e3a8cb112620517b6e3edc5651649a653ef0922efd15810910116d63", # rubble canonical
+	"efc6c0fdcadfd6e9f8e4740fb2988e2dad0e7d1bdd2191e9e17f4f346ade44c2", # rubble angle_literal
+	"162e416c57b103bb154154514ca64ee97fb70c5559509b90c4d5840c7a5e1795", # rubble angle_full_history_literal
+	"78b4321fb8129ecef63f17b732f0adf94df770ff30812b243b55da50dd339d0f", # rubble angle_006a
+	"d462bfb8fdfa451890ac132fa2d7f54f331935b4af9285e92d634ce8b57e9541", # rubble angle_full_history_006a
 	# MATERIAL-EXPANSION-23 changes burning and adds authored looks. apply_vapour_trail is unchanged.
 	"a8a48da3f14ab31a13be5e44eacbc31e73803eb172f37f1129553d62027a1939", # expansion canonical
 	"2746915a3eca481c995dfb6116259a4f47d0e5fadc90c815c6ae30a1a95eaac5", # expansion angle_literal

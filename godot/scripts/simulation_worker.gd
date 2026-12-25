@@ -1,6 +1,7 @@
 class_name CyberSimulationWorker
 extends RefCounted
 
+const QuickLiquids = preload("res://scripts/quick_liquids.gd")
 const TrackEnvironment = preload("res://scripts/pixeltanks/workbench_track_environment.gd")
 
 # Observers connect deferred. Only the immutable mailbox carries physical authority.
@@ -1808,6 +1809,9 @@ var _worker_overruns: int = 0
 var _scheduler_thread_capacity_hint: int = 1
 var _backend_name: String = "gdscript-serial-fallback"
 var _participation_sampling_enabled: bool = false # Mutex-owned request; default off.
+var _growth_rule: Dictionary = {} # Mutex-owned.
+var _quick_liquids: Variant = null # Mutex-owned. Null leaves the World as its maker set it.
+var _choices_world: int = -1 # The World generation these were last given to.
 var _participation_bridge: Variant
 var _participation_sample: Dictionary = {} # Worker-exclusive immutable value.
 var _participation_sample_sequence: int = 0
@@ -1957,6 +1961,39 @@ func _refresh_material_primitives_configuration_locked() -> void:
 	var observed: Dictionary = _world.get_material_primitives_configuration() \
 		if _world.has_method(&"get_material_primitives_configuration") else {"ok":false}
 	_material_primitives.observe(observed,_world_generation,_simulation_failed)
+
+
+# What soft growth in mid-air does: every 0 ticks it stays; otherwise it is looked for
+# that often and falls, unless the given cells (any material) are behind it. Kept
+# here, so that a World installed later follows the same rule.
+func set_growth_rule(every: int, extent: Vector2i, cells: PackedByteArray) -> void:
+	_mutex.lock()
+	_growth_rule = {"every":every,"extent":extent,"cells":cells}
+	_choices_world = -1
+	_mutex.unlock()
+
+
+# Oil, acid, lava and their like fall fast and find their level. See quick_liquids.gd.
+func set_quick_liquids(on: bool) -> void:
+	_mutex.lock()
+	_quick_liquids = on
+	_choices_world = -1
+	_mutex.unlock()
+
+
+# Choices about how the running World behaves, given to each World as it arrives.
+func _apply_running_choices() -> void:
+	_mutex.lock()
+	var rule: Dictionary = _growth_rule
+	var quick: Variant = _quick_liquids
+	var due: bool = _choices_world != _world_generation
+	_choices_world = _world_generation
+	_mutex.unlock()
+	if not due or _simulation_failed or not _world.has_method(&"set_growth_fall"): return
+	if quick != null: QuickLiquids.apply(_world,quick)
+	if rule.is_empty(): return
+	_world.set_growth_anchor(rule.extent,rule.cells)
+	_world.set_growth_fall(int(rule.every))
 
 
 func _consume_material_primitives_request() -> void:
@@ -4938,6 +4975,7 @@ func _worker_loop() -> void:
 			_retire_prepared_physical_liquid()
 			return
 		_consume_material_primitives_request()
+		_apply_running_choices()
 		if persistent_holding:
 			OS.delay_usec(1000)
 			next_tick_usec = Time.get_ticks_usec()

@@ -103,7 +103,7 @@ func exercise() -> bool:
 	if not check(ui.step_once(),"single Step after cancellation"): return false
 	if not await until(paused_publication,"Step acknowledged"): return false
 	var stepped := pilot_sample("stepped")
-	check(stepped.clocks==[frozen[0]+1,frozen[1]+1,frozen[2]+1,frozen[3]+1,frozen[4]+4]
+	check(stepped.clocks==[frozen[0]+1,frozen[1]+1,frozen[2]+1,frozen[3]+1,frozen[4]+ctl.updates_a_turn()]
 		and native_tick()==frozen[0]+1 and serial+1==ui.step_serial and identity()==cast
 		and stepped.remaining==0 and stepped.thrust==Vector2.ZERO,
 		"one native and one actor turn with four segments and no stale thrust")

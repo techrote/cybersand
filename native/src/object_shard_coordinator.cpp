@@ -133,7 +133,7 @@ contact::Pose contact_pose(const PoseSample& p) noexcept {return {p.x,p.y,p.rota
 }
 
 struct Coordinator::Pending {
-    struct Captured { std::int64_t x{}, y{}; std::uint32_t local{}; Payload payload{}; std::uint64_t witness{}; };
+    struct Captured { std::int64_t x{}, y{}; std::uint32_t local{}; Payload payload{}; std::uint64_t witness{}; bool lost{}; };
     bool present{};
     bool reabsorption{}, world_committed{}, reabsorption_mask_removed{};
     Handle shard{};
@@ -143,6 +143,11 @@ struct Coordinator::Pending {
     std::uint64_t source_mask_digest{}, source_shape_digest{}, source_body_generation{}, action_fingerprint{};
     std::uint64_t transaction{}, payload_digest{}, captured_tick{}, watch_incarnation{}, watch_revision{};
     std::vector<Captured> cells;
+    // A settled piece laid back into the World. Movable material standing in
+    // its cells moves into cells its own body raster leaves free.
+    struct Displaced { std::int64_t from_x{},from_y{},to_x{},to_y{}; Payload payload{}; };
+    std::vector<Displaced> displaced;
+    bool laying{},crumbling{};
     std::vector<TerrainReceipt> terrain;
     std::vector<PocketFence> fragment_fences;
     std::array<std::uint64_t, 3> acknowledgements{};
@@ -219,7 +224,11 @@ Coordinator::Coordinator(Config config, World* owner_world)
     }
     ingress_proposals_.reserve(config_.transfer_budget);
     bodies_.resize(config_.limits.max_shards); body_backup_.resize(config_.limits.max_shards);
+    facts_.resize(bodies_.size());
+    // A pocket needs its whole column open above it: at most one per column.
+    for (auto& f:facts_) {f.openings.reserve(config_.limits.max_area/6U+1U);f.pockets.reserve(config_.limits.max_area/3U+1U);}
     pending_->cells.reserve(config_.limits.max_area);
+    pending_->displaced.reserve(config_.limits.max_area);
     const auto tiles = ((config_.world_bounds.width + 63U) / 64U) * ((config_.world_bounds.height + 63U) / 64U);
     pending_->terrain.reserve(tiles); terrain_.resize(tiles); terrain_scratch_.resize(4096);
     for (auto& tile : terrain_) tile.rectangles.reserve(4096);
@@ -287,9 +296,20 @@ void Coordinator::initialize_attached_world(World& owner) {
     protected_motion_serial_scratch_.reserve(kProtectedMotionClaimCapacity);
     protected_motion_relocations_.reserve(kProtectedMotionClaimCapacity);
     proposed_indices_.reserve(shard_occupancy_.capacity());
+    index_scratch_.reserve(shard_occupancy_.capacity());
+    body_rasters_.resize(bodies_.size());raster_verdicts_.resize(bodies_.size());raster_jobs_.reserve(bodies_.size());
+    proposed_rasters_.assign(bodies_.size(),0);accepted_rasters_.assign(bodies_.size(),0);
+    for (auto& raster:body_rasters_) raster.cells.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);
+    for (auto& f:facts_) {f.cells.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);f.runs.reserve(static_cast<std::size_t>(config_.limits.max_area)*2U);}
+    entry_material_.reserve(shard_occupancy_.capacity());
+    mask_words_.assign((static_cast<std::size_t>(region.area())+63U)/64U,0);tile_rows_.assign(terrain_.size(),{});terrain_since_.assign(terrain_.size(),0);
     vacated_destinations_.reserve(shard_occupancy_.capacity());
     reserved_destination_indices_.reserve(relocations_.capacity());
     ingress_exclusion_indices_.reserve(shard_occupancy_.capacity());
+    relief_step_.assign(region.area(),0);relief_root_.assign(region.area(),0);
+    const auto relief=std::min<std::size_t>(region.area(),config_.relocation_probe_budget/4U+1U);
+    relief_seen_.reserve(relief);relief_level_.reserve(relief);relief_later_.reserve(relief);relief_exits_.reserve(relief);
+    relief_sources_.reserve(std::min(relocations_.capacity(),kReliefSources));grain_sources_.reserve(relief_sources_.capacity());crowded_.reserve(2U*relief_sources_.capacity());
     // This watch listens to the *existing* World and its real native tick.
     owner.enable_object_shard_mutation_watch({region.x, region.y, region.width, region.height});
     last_owner_tick_ = owner.completed_tick_index();
@@ -358,6 +378,16 @@ bool Coordinator::resident(std::int64_t x, std::int64_t y) const noexcept {
     const auto b = config_.world_bounds;
     return x >= b.x && y >= b.y && x < b.x + b.width && y < b.y + b.height;
 }
+// An actor standing on a member covers its top cells with a conservative mask:
+// a wheel is a full square. That is contact, not occupancy of the material, and
+// the composer already lets a live body and an actor share such a cell. Only
+// another owner's material may keep a cut member from coming loose.
+bool Coordinator::capture_blocked(std::int64_t x, std::int64_t y) const noexcept {
+    const auto id=world_->transient_obstacle_at(x,y);
+    if (id==0) return false;
+    if (!attached_ || id>=kFirstMutableBodyId) return true;
+    return microfragment_active() && id<=kMicrofragmentBodyId && id>kMicrofragmentBodyId-kMicrofragmentSlots;
+}
 bool Coordinator::immutable_occupied(std::int64_t x, std::int64_t y) const noexcept {
     const auto cells=effective_immutable_occupancy();
     const auto found=std::lower_bound(cells.begin(),cells.end(),
@@ -386,7 +416,7 @@ std::uint64_t Coordinator::world_material_revision() const noexcept {
     return world_ && world_->object_shard_mutations_ ? world_->object_shard_mutations_->revision() : 0;
 }
 Result Coordinator::finish(Result r) noexcept {
-    last_result_ = r;
+    last_result_ = r;++answers_;
     if (r.outcome != Outcome::Accepted && r.outcome != Outcome::Anchored && r.outcome != Outcome::Busy) ++metrics_.refusals;
     return r;
 }
@@ -403,7 +433,8 @@ Metrics Coordinator::lifetime_metrics() const noexcept {
     CS_ADD_METRIC(overlap_scratch_cleared_cells);CS_ADD_METRIC(overlap_scratch_dense_fallbacks);
     CS_ADD_METRIC(relocated_cells);CS_ADD_METRIC(relocated_water_cells);CS_ADD_METRIC(relocated_sand_cells);
     CS_ADD_METRIC(relocated_vacated_cells);
-    CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);
+    CS_ADD_METRIC(displacement_blocks);CS_ADD_METRIC(displacement_block_followers);CS_ADD_METRIC(displacement_block_persistent);CS_ADD_METRIC(displacement_block_fallbacks);CS_ADD_METRIC(displacement_block_latched);
+    CS_ADD_METRIC(world_ns);CS_ADD_METRIC(chemistry_ns);CS_ADD_METRIC(contact_ns);CS_ADD_METRIC(occupancy_ns);CS_ADD_METRIC(geometry_ns);CS_ADD_METRIC(snapshot_ns);CS_ADD_METRIC(relief_searches);CS_ADD_METRIC(relief_cells);CS_ADD_METRIC(relief_relocations);CS_ADD_METRIC(sided_relocations);CS_ADD_METRIC(shed_islands);CS_ADD_METRIC(shed_cells);CS_ADD_METRIC(rubble_lost);CS_ADD_METRIC(shattered_specks);CS_ADD_METRIC(crowded_relocations);CS_ADD_METRIC(laid_bodies);CS_ADD_METRIC(laid_cells);CS_ADD_METRIC(laid_displaced);CS_ADD_METRIC(crumbled_bodies);CS_ADD_METRIC(crumbled_cells);CS_ADD_METRIC(geometry_deferrals);CS_ADD_METRIC(raster_replays);CS_ADD_METRIC(plan_reuses);
     CS_ADD_METRIC(discovery_ns);CS_ADD_METRIC(terrain_ns);CS_ADD_METRIC(exchange_ns);CS_ADD_METRIC(relocation_ns);
 #undef CS_ADD_METRIC
 #define CS_MAX_METRIC(field) total.field=std::max(total.field,historical_metrics_.field)
@@ -527,6 +558,7 @@ Result Coordinator::write_authored_world_cell(std::int64_t x,std::int64_t y,Payl
     if (inspect_world(x,y) == value) return finish({Outcome::Accepted,{},0,Phase::Empty,"unchanged World cell"});
     // All cell/temperature storage is reserved at construction.
     const auto before=world_->stored_material(x,y);
+    if (structural_material_supported(before)) survey_now_=true; // Only a loss can set something loose.
     const bool changed=world_->set_cell_state(x,y,value.material,value.state_a,value.state_b);
     if (!changed) {
         // False can mean an unchanged tuple (temperature-only edit), or a
@@ -648,6 +680,16 @@ Result Coordinator::act_on_shard(const ShardEditRequest& r, ShardAction action) 
         return done(Outcome::Unsupported,"unsupported material capability version");
     if (action==ShardAction::Inspect)
         return done(Outcome::Accepted,"exact native owned-cell observation acknowledged; no mutation");
+    if (action==ShardAction::Crumble && shard->counts().total()>crumble_cells_)
+        return done(Outcome::Unsupported,"only a scrap crumbles; a larger piece stays a body or is laid");
+    if (action==ShardAction::Lay || action==ShardAction::Crumble) {
+        const auto prepared=prepare_reabsorption(r,true,action==ShardAction::Crumble);
+        if (prepared==Outcome::Accepted) {
+            pending_->action_fingerprint=fingerprint;
+            return done(prepared,"settled body staged to be laid into the World; physical freeze acknowledgement required");
+        }
+        return done(prepared,"laying requires a body at rest on fixed ground with room for every one of its cells");
+    }
     if (action==ShardAction::Reabsorb) {
         const auto prepared=prepare_reabsorption(r);
         if (prepared==Outcome::Accepted) {
@@ -825,7 +867,7 @@ BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::
     out.stats.requested_cells=static_cast<std::uint32_t>(std::min<std::size_t>(targets.size(),UINT32_MAX));
     if (targets.empty() || targets.size()>kMaximumEditCells ||
         (support_withdrawal && targets.size()>256) || !valid_selection(selection) ||
-        (action!=ShardAction::Erase && action!=ShardAction::Ignite)) {
+        (action!=ShardAction::Erase && action!=ShardAction::Ignite && action!=ShardAction::Crumble)) {
         out.result=finish({targets.size()>kMaximumEditCells ? Outcome::Capacity : Outcome::Invalid,
             {},0,Phase::Empty,"bounded World batch requires 1..4096 targets and a supported selection"});return out;
     }
@@ -868,7 +910,11 @@ BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::
     for (std::size_t at=0;at<targets.size();++at) {
         const auto& r=targets[at];ordered[at]=static_cast<std::uint32_t>(at);
         if (!resident(r.x,r.y)) return done(Outcome::NotResident,"World batch crosses residency boundary");
-        if (owned_material_at(r.x,r.y) || (!support_withdrawal && protected_world_edit(r.x,r.y)))
+        // A failing column is nearly always touched by something. A body's
+        // conservative raster shares contact cells with hard terrain without
+        // owning them, and the next plan moves the powder out of its way.
+        const bool taken=action==ShardAction::Crumble ? immutable_occupied(r.x,r.y) : !support_withdrawal && protected_world_edit(r.x,r.y);
+        if (owned_material_at(r.x,r.y) || taken)
             return done(Outcome::DestinationUnavailable,"World batch intersects protected physical or visible material ownership");
         if (support_withdrawal) {
             // This is removal of an actual inert World support, not permission
@@ -894,6 +940,7 @@ BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::
         ++out.stats.unique_cells;
         if (r.expected.material==Material::Empty ||
             (selection.material_filter>=0 && static_cast<int>(r.expected.material)!=selection.material_filter) ||
+            (action==ShardAction::Crumble && material_mechanical::crumb(r.expected.material)==Material::Empty) ||
             (action==ShardAction::Ignite && (!material_mechanical::shard_fuel(r.expected.material) || r.expected.state_b!=0))) continue;
         ++out.stats.eligible_cells;
         if (edit_selected(selection,r.x,r.y)) selected[selected_count++]=ordered[at];
@@ -905,17 +952,22 @@ BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::
     // Every slot already resides in the fixed journal, so no queue allocation
     // or additional capacity is needed after this generation preflight.
     if (!world_->object_shard_mutations_->can_observe(2ULL*selected_count,
-            action==ShardAction::Erase ? selected_count : 0))
+            action==ShardAction::Ignite ? 0 : selected_count))
         return done(Outcome::GenerationExhausted,"World batch would exhaust material witness generations");
     const auto mutation_start=now_ns();
     for (std::uint32_t at=0;at<selected_count;++at) {
         const auto& r=targets[selected[at]];
         auto value=action==ShardAction::Erase ? Payload{Material::Empty,0,0,config_.limits.ambient_temperature} : r.expected;
         if (action==ShardAction::Ignite) value.state_b=240;
+        if (action==ShardAction::Crumble) {
+            const auto at=static_cast<std::uint64_t>(r.y-config_.world_bounds.y)*config_.world_bounds.width+static_cast<std::uint64_t>(r.x-config_.world_bounds.x);
+            if (survives(RubbleCause::Cut,at)) value={material_mechanical::crumb(r.expected.material),0,material_mechanical::crumb_state(r.expected.material),r.expected.temperature};
+            else {value={Material::Empty,0,0,config_.limits.ambient_temperature};++metrics_.rubble_lost;}
+        }
         const auto material=static_cast<std::uint8_t>(r.expected.material);
         const auto accounted_before=accounting_.authored_destroyed[material];
         Outcome committed=Outcome::Quarantined;
-        try {committed=support_withdrawal ? write_authored_world_cell(r.x,r.y,value).outcome : edit(r.x,r.y,value).outcome;}
+        try {committed=support_withdrawal || action==ShardAction::Crumble ? write_authored_world_cell(r.x,r.y,value).outcome : edit(r.x,r.y,value).outcome;}
         catch (...) {
             // Even an unexpected exception after the tuple debit must retain
             // the actual prefix and cannot escape as a no-effect refusal.
@@ -962,6 +1014,76 @@ bool Coordinator::pending_conflict(Bounds bounds) const noexcept {
     return false;
 }
 
+// The same cell of the same piece always meets the same fate, on any machine.
+bool Coordinator::survives(RubbleCause cause,std::uint64_t cell) const noexcept {
+    const auto keep=rubble_keep_[static_cast<std::size_t>(cause)];
+    if (keep>=100U) return true;
+    auto mixed=cell+0x9e3779b97f4a7c15ULL*(static_cast<std::uint64_t>(cause)+1U);
+    mixed=(mixed^(mixed>>30U))*0xbf58476d1ce4e5b9ULL;mixed=(mixed^(mixed>>27U))*0x94d049bb133111ebULL;
+    return (mixed^(mixed>>31U))%100U<keep;
+}
+
+// An island too small to be worth a body never becomes one. Its cells turn to
+// rubble in place, cell for cell, and are let go into the World like any other
+// product of the piece, wherever each of them then is.
+Outcome Coordinator::shed_island(Handle handle) {
+    auto* shard=registry_.find(handle);auto* physical=body(handle);
+    if (!shard || !physical || !physical->has_body || physical->geometry_pending || paused()) return Outcome::Busy;
+    FragmentCapture island;
+    const auto tick=world_->completed_tick_index();
+    if (const auto captured=registry_.capture_fragment(handle,tick,island);captured!=Outcome::Accepted) return captured;
+    const auto rubble=[](const Payload& before) {
+        return Payload{material_mechanical::crumb(before.material),0,material_mechanical::crumb_state(before.material),before.temperature};
+    };
+    const auto own=[&](const FragmentAtom& atom) {
+        return static_cast<std::size_t>(island.bounds.y-shard->bounds().y+atom.local_index/island.bounds.width)*shard->bounds().width+
+            static_cast<std::size_t>(island.bounds.x-shard->bounds().x+atom.local_index%island.bounds.width);
+    };
+    std::uint32_t solid=0;
+    for (const auto& atom:island.atoms) {
+        if (atom.role==Role::Cargo) return Outcome::Unsupported; // Lodged material keeps its pocket.
+        if (atom.role!=Role::Structural) continue;
+        if (++solid>shed_cells_ || material_mechanical::crumb(atom.payload.material)==Material::Empty ||
+            shard->validate_cell_write(own(atom),rubble(atom.payload),Role::Product,tick)!=Outcome::Accepted) return Outcome::Unsupported;
+    }
+    if (!solid) return Outcome::Unsupported;
+    const auto mass=shard->geometry().mass;
+    for (const auto& atom:island.atoms) if (atom.role==Role::Structural) {
+        const bool kept=survives(RubbleCause::Shed,own(atom)+handle.id*0x100000000ULL);
+        const auto after=kept ? rubble(atom.payload) : Payload{Material::Empty,0,0,atom.payload.temperature};
+        if (!kept) ++metrics_.rubble_lost;
+        if (shard->set_cell(own(atom),after,kept ? Role::Product : Role::Empty,tick)!=Outcome::Accepted) {quarantined_=true;(void)registry_.quarantine(handle);return Outcome::Quarantined;}
+        record_transition(atom.payload,after,false);
+    }
+    if (registry_.rebuild_geometry(handle,tick)!=Outcome::Accepted) {quarantined_=true;(void)registry_.quarantine(handle);return Outcome::Quarantined;}
+    preserve_material_point_velocity(handle,mass);
+    physical->geometry_pending=true;physical->geometry_pending_tick=tick;physical->geometry_pending_ns=now_ns();
+    ++metrics_.shed_islands;metrics_.shed_cells+=solid;
+    return Outcome::Accepted;
+}
+
+Outcome Coordinator::shed_component(std::uint32_t root) {
+    const auto& candidate=discovery_->candidate(root);
+    if (!candidate.valid || candidate.reason!=AdmissionReason::Ready || !discovery_->members(root,component_)) return Outcome::Stale;
+    if (component_.size()>shed_cells_) return Outcome::Unsupported;
+    const auto b=config_.world_bounds;
+    for (const auto at:component_) {
+        const auto x=b.x+at%b.width,y=b.y+at/b.width;const auto p=inspect_world(x,y);
+        if (!material_mechanical::structural_capture_eligible(p) || capture_blocked(x,y) ||
+            material_mechanical::crumb(p.material)==Material::Empty) return Outcome::Unsupported;
+    }
+    for (const auto at:component_) {
+        const auto x=b.x+at%b.width,y=b.y+at/b.width;const auto p=inspect_world(x,y);
+        const bool kept=survives(RubbleCause::Shed,at);if (!kept) ++metrics_.rubble_lost;
+        if (write_authored_world_cell(x,y,kept ? Payload{material_mechanical::crumb(p.material),0,material_mechanical::crumb_state(p.material),p.temperature} :
+                Payload{Material::Empty,0,0,p.temperature}).outcome!=Outcome::Accepted) {
+            quarantined_=true;return Outcome::Quarantined;
+        }
+    }
+    ++metrics_.shed_islands;metrics_.shed_cells+=component_.size();
+    return Outcome::Accepted;
+}
+
 Outcome Coordinator::capture_component(std::uint32_t root) {
     const auto& candidate = discovery_->candidate(root);
     if (!candidate.valid || candidate.reason != AdmissionReason::Ready ||
@@ -990,7 +1112,7 @@ Outcome Coordinator::capture_component(std::uint32_t root) {
     // carrier allocations; other complete candidates remain selectable.
     for (const auto at:component_) {
         const auto x=b.x+at%w,y=b.y+at/w;const auto p=inspect_world(x,y);
-        if (!material_mechanical::structural_capture_eligible(p) || world_->transient_obstacle_at(x,y))
+        if (!material_mechanical::structural_capture_eligible(p) || capture_blocked(x,y))
             return Outcome::Unsupported;
     }
     Handle handle;
@@ -1001,7 +1123,7 @@ Outcome Coordinator::capture_component(std::uint32_t root) {
     for (const auto at : component_) {
         const auto x = b.x + at % w, y = b.y + at / w;
         const auto p = inspect_world(x,y);
-        if (!material_mechanical::structural_capture_eligible(p) || world_->transient_obstacle_at(x,y)) {
+        if (!material_mechanical::structural_capture_eligible(p) || capture_blocked(x,y)) {
             (void)registry_.cancel_precommit(handle); return Outcome::Unsupported;
         }
         const auto local = static_cast<std::uint32_t>((y-bounds.y)*bounds.width + x-bounds.x);
@@ -1632,7 +1754,16 @@ Outcome Coordinator::capture_fragment(Handle parent_handle) {
     return Outcome::Accepted;
 }
 
-Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request) {
+// Laying a piece into the World at any angle. A turn is three shears by whole
+// cells, which sends every cell of the lattice to exactly one other: nothing is
+// lost, doubled or resampled, and no cell ends more than about one from where
+// the body showed it. The piece may shift by up to two cells to find a place
+// where every cell is free, and it has to stand on fixed ground there.
+// Crumbling is the same exchange for a scrap in any motion: its cells become
+// loose powder where they are and need no ground.
+Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request,bool lay,bool crumble) {
+    // Scratch marks shared with the relief search never outlive this call.
+    struct Marks {Coordinator& owner;Marks(Coordinator& o) noexcept:owner(o) {o.clear_relief();}~Marks() {owner.clear_relief();}} marks(*this);
     if (!attached_) return Outcome::Unsupported;
     auto* shard=registry_.find(request.shard);auto* physical=body(request.shard);
     if (!shard || !physical || !physical->has_body || shard->phase()!=Phase::Active)
@@ -1640,39 +1771,148 @@ Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request) {
     const auto& pose=physical->pose;
     // Explicit authoring conversion to the cellular grid, never automatic
     // disposal of a moving body. No arbitrary-angle many-to-one rasterization.
-    if (contact::magnitude(pose.vx,pose.vy)>.25 || std::abs(pose.angular_velocity)>.01)
+    if (!crumble && (contact::magnitude(pose.vx,pose.vy)>.25 || std::abs(pose.angular_velocity)>.01))
         return Outcome::Busy;
     constexpr double half_pi=1.57079632679489661923;
     const auto angle=std::remainder(pose.rotation,4.*half_pi);
     const auto quadrant=static_cast<int>(std::llround(angle/half_pi));
-    if (std::abs(angle-quadrant*half_pi)>.001) return Outcome::Unsupported;
+    const auto lean=angle-quadrant*half_pi;
+    if (!lay && std::abs(lean)>.001) return Outcome::Unsupported;
     const auto origin_x=static_cast<std::int64_t>(std::llround(pose.x));
     const auto origin_y=static_cast<std::int64_t>(std::llround(pose.y));
     const auto turn=(quadrant+4)%4;
+    // Shears act about a lattice corner near the middle of the piece.
+    const auto pivot_x=static_cast<std::int64_t>(shard->bounds().width/2),pivot_y=static_cast<std::int64_t>(shard->bounds().height/2);
+    const auto cosine=std::cos(pose.rotation),sine=std::sin(pose.rotation);
+    const auto centre_x=std::llround(pose.x+cosine*static_cast<double>(pivot_x)-sine*static_cast<double>(pivot_y));
+    const auto centre_y=std::llround(pose.y+sine*static_cast<double>(pivot_x)+cosine*static_cast<double>(pivot_y));
+    const auto across=-std::tan(lean*.5),down=std::sin(lean);
+    std::int64_t shift_x=0,shift_y=0;
+    const auto place=[&](std::int64_t lx,std::int64_t ly) -> std::pair<std::int64_t,std::int64_t> {
+        if (!lay) return {origin_x+(turn==0 ? lx : turn==1 ? -ly-1 : turn==2 ? -lx-1 : ly),
+            origin_y+(turn==0 ? ly : turn==1 ? lx : turn==2 ? -ly-1 : -lx-1)};
+        const auto u=lx-pivot_x,v=ly-pivot_y;
+        auto x=turn==0 ? u : turn==1 ? -v-1 : turn==2 ? -u-1 : v;
+        auto y=turn==0 ? v : turn==1 ? u : turn==2 ? -v-1 : -u-1;
+        // Cell centres sit half a cell past their corner on both axes.
+        x+=std::llround(across*(static_cast<double>(y)+.5));
+        y+=std::llround(down*(static_cast<double>(x)+.5));
+        x+=std::llround(across*(static_cast<double>(y)+.5));
+        return {static_cast<std::int64_t>(centre_x)+x+shift_x,static_cast<std::int64_t>(centre_y)+y+shift_y};
+    };
     const auto tick=world_->completed_tick_index();
     for (const auto& exposure:exposures_) if (exposure.shard==request.shard &&
         !exposure.consumed && exposure.expiry_tick>=tick) return Outcome::PendingEvent;
     const auto count=shard->counts().total();
     if (shard->material_revision()>UINT64_MAX-count || shard->topology_revision()>UINT64_MAX-count)
         return Outcome::GenerationExhausted;
-    pending_->cells.clear();pending_->terrain.clear();pending_->fragment_fences.clear();
+    pending_->cells.clear();pending_->terrain.clear();pending_->fragment_fences.clear();pending_->displaced.clear();pending_->laying=lay;pending_->crumbling=crumble;
     // Authoring shares this scratch but does not append sparse touched indices.
     // Fence the next reset before any marks or early refusal can escape here.
     reserved_destinations_dense_=true;
     std::fill(reserved_destinations_.begin(),reserved_destinations_.end(),std::uint8_t{0});
     const auto own_id=static_cast<std::uint16_t>(kFirstMutableBodyId+(physical-bodies_.data()));
+    const auto width=static_cast<std::int64_t>(shard->bounds().width);
+    const auto standing=[&](std::int64_t x,std::int64_t y) {
+        // What may stand in a cell until the piece takes it: nothing, or loose
+        // material that has somewhere to go.
+        const auto material=inspect_world(x,y).material;
+        return material==Material::Empty || (lay && !MaterialRules::is_hard_surface(material));
+    };
+    if (lay) {
+        if (!shard->owns_inventory() || shard->counts().total()!=shard->counts().structural) return Outcome::Unsupported;
+        if (shard->geometry_dirty() && !crumble) return Outcome::Busy; // Still losing cells: not at rest.
+        // The composed mask names one owner a cell, but two rasters may share
+        // it. Once this body's mask is withdrawn the other one's still stands
+        // there, so none of its cells can be promised to anything.
+        for (std::size_t slot=0;slot<bodies_.size();++slot) {
+            const auto& other=bodies_[slot];
+            if (!other.has_body || other.shard==request.shard) continue;
+            if (slot>=body_rasters_.size() || !body_rasters_[slot].valid || body_rasters_[slot].shard!=other.shard) return Outcome::Busy;
+            for (const auto index:body_rasters_[slot].cells) {
+                if (relief_step_[index]) continue;
+                if (relief_seen_.size()==relief_seen_.capacity()) return Outcome::Capacity;
+                relief_step_[index]=6;relief_seen_.push_back(index);
+            }
+        }
+        const auto fits=[&] {
+            for (std::uint32_t at=0;at<shard->area();++at) if (shard->occupied(at)) {
+                const auto [x,y]=place(at%width,at/width);
+                if (!resident(x,y) || immutable_occupied(x,y) || !standing(x,y)) return false;
+                if (relief_step_[static_cast<std::size_t>(y-config_.world_bounds.y)*config_.world_bounds.width+
+                    static_cast<std::size_t>(x-config_.world_bounds.x)]) return false;
+                const auto obstacle=world_->transient_obstacle_at(x,y);
+                if (obstacle && obstacle!=own_id) return false;
+            }
+            return true;
+        };
+        // It has to stand: hard ground directly below cells on both sides of
+        // its centre of mass, or the World would hold up a piece in mid-air.
+        const auto stands=[&] {
+            const auto& mass=shard->geometry().mass;
+            const auto middle=pose.x+cosine*mass.com_x-sine*mass.com_y+static_cast<double>(shift_x);
+            double low=1e9,high=-1e9;
+            for (std::uint32_t at=0;at<shard->area();++at) if (shard->occupied(at)) {
+                const auto [x,y]=place(at%width,at/width);
+                if (!resident(x,y+1) || world_->transient_obstacle_at(x,y+1)==own_id) continue;
+                if (!MaterialRules::is_hard_surface(world_->stored_material(x,y+1))) continue;
+                low=std::min(low,static_cast<double>(x));high=std::max(high,static_cast<double>(x)+1.);
+            }
+            return low<=middle+1. && high>=middle-1. && high>low;
+        };
+        bool found=false;
+        for (const std::int64_t reach:{0,1,2,3}) {
+            for (const std::int64_t dy:{std::int64_t{0},std::int64_t{1},std::int64_t{2},std::int64_t{-1},std::int64_t{-2}}) {
+                for (const std::int64_t dx:{std::int64_t{0},std::int64_t{1},std::int64_t{-1},std::int64_t{2},std::int64_t{-2}}) {
+                    if (std::abs(dx)+std::abs(dy)!=reach) continue;
+                    shift_x=dx;shift_y=dy;
+                    if (fits() && (crumble || stands())) {found=true;break;}
+                }
+                if (found) break;
+            }
+            if (found) break;
+        }
+        if (!found && !crumble) return Outcome::DestinationUnavailable;
+        if (!found) shift_x=shift_y=0;
+    }
+    // A piece crushed between others shares its outermost carriers with them.
+    // Those grains come down beside where they were, never further than the reach.
+    const auto free_for=[&](std::int64_t x,std::int64_t y) {
+        if (!resident(x,y)) return false;
+        const auto index=static_cast<std::size_t>(y-config_.world_bounds.y)*config_.world_bounds.width+static_cast<std::size_t>(x-config_.world_bounds.x);
+        const auto obstacle=world_->transient_obstacle_at(x,y);
+        return !reserved_destinations_[index] && !relief_step_[index] && !immutable_occupied(x,y) && (!obstacle || obstacle==own_id) && standing(x,y);
+    };
+    const auto beside=[&](std::int64_t& x,std::int64_t& y) {
+        for (std::int64_t reach=1;reach<=kCrumbleReach;++reach)
+            for (std::int64_t dy=reach;dy>=-reach;--dy) for (std::int64_t dx=-reach;dx<=reach;++dx) {
+                if (std::max(std::abs(dx),std::abs(dy))!=reach || !free_for(x+dx,y+dy) || inspect_world(x+dx,y+dy).material!=Material::Empty) continue;
+                x+=dx;y+=dy;return true;
+            }
+        return false;
+    };
     for (std::uint32_t at=0;at<shard->area();++at) if (shard->occupied(at)) {
-        const auto lx=static_cast<std::int64_t>(at%shard->bounds().width);
-        const auto ly=static_cast<std::int64_t>(at/shard->bounds().width);
-        const auto x=origin_x+(turn==0 ? lx : turn==1 ? -ly-1 : turn==2 ? -lx-1 : ly);
-        const auto y=origin_y+(turn==0 ? ly : turn==1 ? lx : turn==2 ? -ly-1 : -lx-1);
+        if (crumble && !survives(RubbleCause::Crushed,at+shard->handle().id*0x100000000ULL)) {
+            // Ground too fine to matter: it needs no place in the World.
+            const auto value=shard->payload(at);
+            const auto admitted=shard->validate_cell_write(at,{Material::Empty,0,0,value.temperature},Role::Empty,tick);
+            if (admitted!=Outcome::Accepted) return admitted;
+            pending_->cells.push_back({0,0,at,value,0,true});
+            continue;
+        }
+        auto [x,y]=place(static_cast<std::int64_t>(at%shard->bounds().width),static_cast<std::int64_t>(at/shard->bounds().width));
+        if (crumble && !free_for(x,y) && !beside(x,y)) return Outcome::DestinationUnavailable;
         if (!resident(x,y)) return Outcome::NotResident;
         const auto index=static_cast<std::size_t>(y-config_.world_bounds.y)*config_.world_bounds.width+
             static_cast<std::size_t>(x-config_.world_bounds.x);
         const auto obstacle=world_->transient_obstacle_at(x,y);
         if (reserved_destinations_[index] || immutable_occupied(x,y) ||
-            (obstacle && obstacle!=own_id) || inspect_world(x,y).material!=Material::Empty)
+            (obstacle && obstacle!=own_id) || !standing(x,y))
             return Outcome::DestinationUnavailable;
+        if (lay && inspect_world(x,y).material!=Material::Empty) {
+            if (pending_->displaced.size()==pending_->displaced.capacity()) return Outcome::Capacity;
+            pending_->displaced.push_back({x,y,0,0,inspect_world(x,y)});
+        }
         const auto value=shard->payload(at);
         // Registry capacity is wider than the World authoring domain. Refuse
         // before committing any native credit or retiring source inventory.
@@ -1681,6 +1921,27 @@ Outcome Coordinator::prepare_reabsorption(const ShardEditRequest& request) {
         if (admitted!=Outcome::Accepted) return admitted;
         reserved_destinations_[index]=1;
         pending_->cells.push_back({x,y,at,value,world_witness(x,y)});
+    }
+    if (!pending_->displaced.empty()) {
+        // The body's raster always covers more cells than the body has, so the
+        // cells it gives up can take what stands in the way.
+        const auto slot=static_cast<std::size_t>(physical-bodies_.data());
+        std::size_t next=0;
+        index_scratch_.clear();
+        if (slot<body_rasters_.size() && body_rasters_[slot].valid && body_rasters_[slot].shard==request.shard &&
+            body_rasters_[slot].cells.size()<=index_scratch_.capacity())
+            index_scratch_.assign(body_rasters_[slot].cells.begin(),body_rasters_[slot].cells.end());
+        // Row order: which cell takes which drop must not follow how it was drawn.
+        std::sort(index_scratch_.begin(),index_scratch_.end());
+        for (const auto index:index_scratch_) {
+            if (next==pending_->displaced.size()) break;
+            const auto x=config_.world_bounds.x+static_cast<std::int64_t>(index%config_.world_bounds.width);
+            const auto y=config_.world_bounds.y+static_cast<std::int64_t>(index/config_.world_bounds.width);
+            if (reserved_destinations_[index] || relief_step_[index] || immutable_occupied(x,y) || world_->transient_obstacle_at(x,y)!=own_id ||
+                world_->stored_material(x,y)!=Material::Empty) continue;
+            auto& move=pending_->displaced[next++];move.to_x=x;move.to_y=y;
+        }
+        if (next!=pending_->displaced.size()) return Outcome::DestinationUnavailable;
     }
     // Shared conservative cells can hide a second shard behind a lower slot
     // in the derived union. Check every other physical carrier's actual square
@@ -1731,8 +1992,10 @@ bool Coordinator::validate_reabsorption() const noexcept {
         shard->payload_digest()!=pending_->payload_digest || shard->material_revision()!=pending_->parent_material_revision ||
         shard->geometry().revision!=pending_->parent_geometry_revision ||
         physical->pose.pose_serial!=pending_->parent_pose_serial) return false;
-    for (const auto& cell:pending_->cells)
-        if (inspect_world(cell.x,cell.y).material!=Material::Empty ||
+    for (const auto& move:pending_->displaced)
+        if (inspect_world(move.from_x,move.from_y)!=move.payload || inspect_world(move.to_x,move.to_y).material!=Material::Empty) return false;
+    for (const auto& cell:pending_->cells) if (cell.lost ? shard->payload(cell.local)!=cell.payload :
+            (!pending_->laying && inspect_world(cell.x,cell.y).material!=Material::Empty) ||
             world_witness(cell.x,cell.y)!=cell.witness || shard->payload(cell.local)!=cell.payload)
             return false;
     return true;
@@ -1753,17 +2016,33 @@ Outcome Coordinator::commit_reabsorption() {
         if (released==Outcome::Quarantined) quarantined_=true;
         return released;
     }
+    for (const auto& move:pending_->displaced)
+        if (!world_->relocate_stored_cell(move.from_x,move.from_y,move.to_x,move.to_y) ||
+            inspect_world(move.to_x,move.to_y)!=move.payload) {
+            (void)registry_.quarantine(pending_->shard);quarantined_=true;
+            return Outcome::Quarantined;
+        }
+    metrics_.laid_displaced+=pending_->displaced.size();
     for (const auto& cell:pending_->cells) {
+        if (cell.lost) {
+            if (shard->set_cell(cell.local,{Material::Empty,0,0,cell.payload.temperature},Role::Empty,tick)!=Outcome::Accepted) {
+                (void)registry_.quarantine(pending_->shard);quarantined_=true;return Outcome::Quarantined;
+            }
+            ++accounting_.destroyed[static_cast<std::uint8_t>(cell.payload.material)];++metrics_.rubble_lost;
+            continue;
+        }
         bool credited=false,debited=false;
         try {
-            credited=world_->write_cell(cell.x,cell.y,cell.payload.material,cell.payload.state_a,cell.payload.state_b,nullptr,false);
+            // A crumb keeps its cell and its heat; what the solid was is gone.
+            credited=pending_->crumbling ? world_->write_cell(cell.x,cell.y,material_mechanical::crumb(cell.payload.material),0,material_mechanical::crumb_state(cell.payload.material),nullptr,false) :
+                world_->write_cell(cell.x,cell.y,cell.payload.material,cell.payload.state_a,cell.payload.state_b,nullptr,false);
             if (!credited) throw std::logic_error("reserved reabsorption destination changed");
             world_->set_temperature(cell.x,cell.y,cell.payload.temperature);
             debited=shard->set_cell(cell.local,{Material::Empty,0,0,cell.payload.temperature},Role::Empty,tick)==Outcome::Accepted;
             if (!debited) throw std::logic_error("reserved reabsorption source changed");
         } catch (...) {
             const auto actual=inspect_world(cell.x,cell.y);
-            credited=actual.material==cell.payload.material && actual.state_a==cell.payload.state_a && actual.state_b==cell.payload.state_b;
+            credited=!pending_->crumbling && actual.material==cell.payload.material && actual.state_a==cell.payload.state_a && actual.state_b==cell.payload.state_b;
             if (credited) {
                 world_->set_temperature(cell.x,cell.y,cell.payload.temperature);
                 if (!debited) debited=shard->set_cell(cell.local,{Material::Empty,0,0,cell.payload.temperature},Role::Empty,tick)==Outcome::Accepted;
@@ -1772,12 +2051,26 @@ Outcome Coordinator::commit_reabsorption() {
             (void)registry_.quarantine(pending_->shard);quarantined_=true;
             return Outcome::Quarantined;
         }
-        ++accounting_.emitted[static_cast<std::uint8_t>(cell.payload.material)];
+        const auto returned=pending_->crumbling ? material_mechanical::crumb(cell.payload.material) : cell.payload.material;
+        ++accounting_.emitted[static_cast<std::uint8_t>(returned)];
+        if (pending_->crumbling) {
+            ++accounting_.destroyed[static_cast<std::uint8_t>(cell.payload.material)];
+            ++accounting_.created[static_cast<std::uint8_t>(returned)];
+        }
+    }
+    if (pending_->crumbling) {
+        ++metrics_.crumbled_bodies;metrics_.crumbled_cells+=pending_->cells.size();
+    } else if (pending_->laying) {
+        ++metrics_.laid_bodies;metrics_.laid_cells+=pending_->cells.size();
+        for (const auto& cell:pending_->cells) discovery_->lay(static_cast<std::uint32_t>(
+            static_cast<std::size_t>(cell.y-config_.world_bounds.y)*config_.world_bounds.width+
+            static_cast<std::size_t>(cell.x-config_.world_bounds.x)));
     }
     pending_->world_committed=true;physical->geometry_pending=false;
     rebuild_terrain();pending_->terrain.clear();
     const auto bounds=config_.world_bounds;const auto columns=(bounds.width+63U)/64U;
     for (const auto& cell:pending_->cells) {
+        if (cell.lost) continue;
         const auto tile=static_cast<std::uint32_t>((cell.y-bounds.y)/64)*columns+
             static_cast<std::uint32_t>((cell.x-bounds.x)/64);
         if (std::find_if(pending_->terrain.begin(),pending_->terrain.end(),[&](const auto& value){return value.id==tile;})==pending_->terrain.end())
@@ -1892,6 +2185,52 @@ void Coordinator::refresh_admission(std::uint32_t work) {
     discovery_->clear_dirty();
 }
 
+// A bite out of something that stands sets off a survey of all of it. With a pace
+// set, bites are surveyed together; an edit or a waiting part never waits.
+bool Coordinator::survey_waits() const noexcept {
+    return geometry_pace_!=0 && !survey_now_ && discovery_->complete() && admission_.eligible==0 &&
+        world_->object_shard_mutations_->pending()!=0 && last_owner_tick_-survey_tick_<geometry_pace_/2U;
+}
+
+std::uint32_t Coordinator::survey_step() {
+    if (discovery_->complete() || !survey_now_) survey_tick_=last_owner_tick_;
+    ++admission_calls_;
+    std::uint32_t work=0;std::int64_t x{},y{};
+    const auto b=config_.world_bounds;
+    while (work<config_.discovery_budget && world_->object_shard_mutations_->pop(x,y)) {
+        const auto changed=static_cast<std::uint32_t>((y-b.y)*b.width+x-b.x);
+        const bool structural=structural_material_supported(world_->stored_material(x,y));
+        discovery_->structure_changed(changed,structural);
+        const auto known=structural ? discovery_->graft(changed,[&](std::uint32_t at) {
+                return structural_material_supported(world_->stored_material(b.x+at%b.width,b.y+at/b.width));}) : discovery_->peel(changed);
+        if (!known) discovery_->invalidate(changed);
+        ++work;
+    }
+    if (world_->object_shard_mutations_->pending()==0) {
+        const auto before=discovery_->visited_cells();
+        work+=discovery_->advance(config_.discovery_budget-work,metrics_.promotions,[&](std::uint32_t at) {
+            return world_->stored_material(b.x+at%b.width,b.y+at/b.width);
+        });
+        metrics_.discovered_cells+=discovery_->visited_cells()-before;
+    }
+    refresh_admission(work);
+    return work;
+}
+
+// The search for loose parts, as far as it goes without choosing one. Whoever has the
+// World after its tick may do it there, so that the owner finds it done.
+void Coordinator::survey_ahead() {
+    if (!attached_ || geometry_pace_==0 || quarantined_ || pending_->present || world_->has_failed() || world_->is_tick_in_progress() ||
+        world_->completed_tick_index()==0 || world_->object_shard_mutations_->exhausted()) return;
+    ScopedTime timing{metrics_.discovery_ns};
+    constexpr int kSteps=200;
+    for (int step=0;step<kSteps;++step) {
+        if (survey_waits() || admission_calls_>std::numeric_limits<std::uint64_t>::max()-9 || discovery_->exhausted()) return;
+        if (admission_.census_complete && !discovery_->dirty() && world_->object_shard_mutations_->pending()==0) return;
+        (void)survey_step();
+    }
+}
+
 Result Coordinator::prepare_next() {
     ScopedTime timing{metrics_.discovery_ns};
     if (next_transaction_==std::numeric_limits<std::uint64_t>::max()) return finish({Outcome::GenerationExhausted});
@@ -1901,7 +2240,19 @@ Result Coordinator::prepare_next() {
         (world_->completed_tick_index()==0 && !config_.original_initial) ||
         world_->object_shard_mutations_->exhausted()) return finish({Outcome::Quarantined});
     if (attached_) for (const auto& shard:registry_.shards()) {
-        if (shard.phase()!=Phase::Active || !shard.geometry().split_pending) continue;
+        // Losses still waiting for their new shape are waiting for its islands too.
+        if (shard.phase()!=Phase::Active || !shard.geometry().split_pending || shard.geometry_dirty()) continue;
+        if (shed_cells_!=0) {
+            const auto shed=shed_island(shard.handle());
+            if (shed==Outcome::Accepted) return finish({shed,shard.handle(),0,shard.phase(),"small island turned to rubble; no body needed"});
+            if (shed==Outcome::Quarantined) return finish({shed,shard.handle(),0,shard.phase(),"rubble commit failed; inventory retained"});
+        }
+        if (std::none_of(bodies_.begin(),bodies_.end(),[](const auto& value) {return value.shard.id==0;})) {
+            // No body slot for the island: do not work out again which it is.
+            ++metrics_.fragment_refusals;
+            if (auto* physical=body(shard.handle())) physical->fragment_deferred=true;
+            continue;
+        }
         const auto fragmented=capture_fragment(shard.handle());
         if (fragmented==Outcome::Accepted) return finish({fragmented,pending_->shard,pending_->transaction,
             Phase::Prepared,"disconnected island staged; parent retains inventory until physical reservation"});
@@ -1912,26 +2263,15 @@ Result Coordinator::prepare_next() {
         // A refused split retains its complete compound body and continues
         // play. Another smaller detached World component may still fit.
     }
+    if (survey_waits()) return finish({Outcome::Busy,{},0,Phase::Empty,"Survey waits for more bites"});
     if (admission_calls_>std::numeric_limits<std::uint64_t>::max()-9) return finish({Outcome::GenerationExhausted});
-    ++admission_calls_;
     const bool cached=admission_.census_complete && !discovery_->dirty() &&
         world_->object_shard_mutations_->pending()==0;
     const auto old_slots=admission_slots_,old_area=admission_area_;
-    std::uint32_t work=0;std::int64_t x{},y{};
-    const auto b=config_.world_bounds;
-    while (work<config_.discovery_budget && world_->object_shard_mutations_->pop(x,y)) {
-        discovery_->invalidate(static_cast<std::uint32_t>((y-b.y)*b.width+x-b.x));++work;
-    }
-    if (world_->object_shard_mutations_->pending()==0) {
-        const auto before=discovery_->visited_cells();
-        work+=discovery_->advance(config_.discovery_budget-work,metrics_.promotions,[&](std::uint32_t at) {
-            return world_->stored_material(b.x+at%b.width,b.y+at/b.width);
-        });
-        metrics_.discovered_cells+=discovery_->visited_cells()-before;
-    }
-    refresh_admission(work);
+    const auto work=survey_step();
     if (discovery_->exhausted()) return finish({Outcome::GenerationExhausted});
     if (!admission_.census_complete) return finish({Outcome::Busy,{},0,Phase::Empty,"Discovering: bounded complete-component census in progress"});
+    survey_now_=false;
     if (admission_.reason==AdmissionReason::BodySlots || admission_.reason==AdmissionReason::TotalArea) {
         const bool unchanged=cached && old_slots==admission_slots_ && old_area==admission_area_;
         if (unchanged) ++admission_.cached_capacity_calls;
@@ -1953,6 +2293,8 @@ Result Coordinator::prepare_next() {
         return finish({Outcome::Busy,{},0,Phase::Empty,"complete candidates await bounded live-admission retry"});
     }
     discovery_->retry(root);
+    if (shed_cells_!=0 && shed_component(root)==Outcome::Accepted)
+        return finish({Outcome::Accepted,{},0,Phase::Empty,"small detached part turned to rubble where it was"});
     const auto result=capture_component(root);
     if (result==Outcome::Accepted) {
         refresh_admission(work);
@@ -1997,7 +2339,7 @@ bool Coordinator::validate_prepared() const noexcept {
     }
     if (!shard || pending_conflict(shard->bounds())) return false;
     for (const auto& c : pending_->cells)
-        if (inspect_world(c.x,c.y)!=c.payload || world_->transient_obstacle_at(c.x,c.y) ||
+        if (inspect_world(c.x,c.y)!=c.payload || capture_blocked(c.x,c.y) ||
             world_->object_shard_mutations_->witness(c.x,c.y)!=c.witness) return false;
     return true;
 }
@@ -2099,7 +2441,11 @@ Result Coordinator::apply_geometry_ack(const Acknowledgement& a) {
         return finish({Outcome::Stale,a.shard,a.transaction,shard->phase(),"stale geometry receipt"});
     const auto result=shard->acknowledge_geometry(a.geometry_revision,a.mask_digest,a.shape_digest);
     if (result==Outcome::Accepted) {
-        if (rebuild_mask(false)!=Outcome::Accepted) return quarantine(a.shard,"new geometry mask application failed");
+        // The mask already reads every piece's own cells, so of several receipts due
+        // together only the last needs to lay it; no tick starts before that one.
+        const bool last=!geometry_pace_ || std::none_of(bodies_.begin(),bodies_.end(),
+            [&](const BodyView& other) {return &other!=b && other.geometry_pending;});
+        if (last && rebuild_mask(false)!=Outcome::Accepted) return quarantine(a.shard,"new geometry mask application failed");
         b->geometry_pending=false; b->pose.geometry_revision=geometry.revision;
         if (b->geometry_pending_ns) metrics_.maximum_geometry_wait_ns=std::max(metrics_.maximum_geometry_wait_ns,now_ns()-b->geometry_pending_ns);
         metrics_.maximum_geometry_age=std::max(metrics_.maximum_geometry_age,world_->completed_tick_index()-b->geometry_pending_tick);
@@ -2204,15 +2550,36 @@ Result Coordinator::cancel(std::uint64_t transaction) {
     return remember({result==Outcome::Accepted ? Outcome::Cancelled : result,h,transaction,Phase::Retired},0);
 }
 
-void Coordinator::rebuild_terrain() {
+void Coordinator::rebuild_terrain(bool bites_may_wait) {
     const auto source_revision=world_->hard_surface_revision();
-    if (terrain_source_revision_==source_revision &&
+    const auto now=world_->completed_tick_index();
+    bool waiting=false;
+    if (terrain_source_revision_==source_revision && !terrain_waits_ &&
         terrain_claim_geometry_revision_==protected_claim_geometry_revision_) return;
     const auto start=now_ns(); const auto bounds=config_.world_bounds;
     const auto columns=(bounds.width+63U)/64U;
     for (std::size_t index=0;index<terrain_.size();++index) {
         auto& tile=terrain_[index]; tile.x=bounds.x+static_cast<std::int64_t>(index%columns)*64;
         tile.y=bounds.y+static_cast<std::int64_t>(index/columns)*64;
+        if (attached_ && protected_motion_claims_.empty() && bounds.width%64==0 && bounds.height%64==0) {
+            std::array<std::uint64_t,64> rows;
+            world_->hard_rows(tile.x,tile.y,rows);
+            if (tile.identity.revision && rows==tile_rows_[index]) {terrain_since_[index]=0;continue;}
+            if (bites_may_wait && geometry_pace_!=0 && tile.identity.revision) {
+                // Acid takes a cell or two off the ground a tick. As with a piece,
+                // the old outline serves until there is more of it or it is old.
+                int lost=0;bool only_lost=true;
+                for (std::size_t y=0;y<rows.size() && only_lost;++y) {
+                    only_lost=(rows[y]&~tile_rows_[index][y])==0;lost+=std::popcount(tile_rows_[index][y]&~rows[y]);
+                }
+                if (only_lost && lost<=static_cast<int>(kGeometryNibble)) {
+                    if (!terrain_since_[index]) terrain_since_[index]=now+1;
+                    if (now+1-terrain_since_[index]<geometry_pace_) {waiting=true;continue;}
+                }
+            }
+            terrain_since_[index]=0;
+            tile_rows_[index]=rows;
+        }
         std::uint64_t digest=1469598103934665603ULL;
         for (unsigned y=0;y<64;++y) {
             auto claim=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),
@@ -2248,6 +2615,7 @@ void Coordinator::rebuild_terrain() {
         }
     }
     metrics_.terrain_ns+=now_ns()-start;
+    terrain_waits_=waiting;
     terrain_source_revision_=source_revision;
     terrain_claim_geometry_revision_=protected_claim_geometry_revision_;
 }
@@ -2255,6 +2623,186 @@ void Coordinator::rebuild_terrain() {
 // One derived World mask is shared by all bodies. Contact history is captured
 // before conservative relocation, so a brief Water touch cannot be erased by
 // the mechanical overlap solver before the next combustion opportunity.
+// The World and the composition are what the last accepted plan left behind.
+// The composition receipt expires on every World tick, edit, clear or owner
+// replacement, and the material revision on any stored-cell change.
+bool Coordinator::accepted_plan_current() const noexcept {
+    return attached_ && !microfragment_active() && protected_motion_claims_.empty() &&
+        world_->object_shard_mutations_ && !world_->object_shard_mutations_->exhausted() &&
+        composed_material_revision_==world_material_revision() &&
+        world_->transient_composition_current(accepted_composition_);
+}
+
+// What the per-substep passes ask of a piece's own material. It changes only
+// when a cell of the piece does, so it is worked out once per material revision.
+const Coordinator::BodyFacts& Coordinator::facts(const Shard& shard,std::size_t slot) {
+    auto& f=facts_[slot];
+    if (f.shard==shard.handle() && f.revision==shard.material_revision()) return f;
+    const std::size_t w=shard.bounds().width,h=shard.bounds().height,area=shard.area();
+    const auto structural=shard.structural_mask(),occupied=shard.occupied_mask();
+    const auto each=[](std::span<const std::uint64_t> mask,const auto& visit) {
+        for (std::size_t word=0;word<mask.size();++word)
+            for (auto bits=mask[word];bits;bits&=bits-1) visit(word*64+static_cast<std::size_t>(std::countr_zero(bits)));
+    };
+    f.fuel=f.burning=false;
+    each(occupied,[&](std::size_t at) {
+        const auto cell=shard.payload(at);
+        if (material_mechanical::shard_fuel(cell.material)) {f.fuel=true;f.burning=f.burning || cell.state_b!=0;}
+    });
+    // A pocket needs a structural floor and its whole column open above it, so
+    // the only candidate in a column stands on the column's topmost cell.
+    f.openings.clear();f.pockets.clear();
+    for (std::size_t x=0;x<w;++x) {
+        std::size_t floor=x;
+        while (floor<area && !(structural[floor/64]>>(floor%64)&1U)) floor+=w;
+        if (floor>=area || floor<w) continue;
+        const auto at=floor-w;
+        const auto opening=contact::pocket_opening(shard,at,false);
+        if (opening.outcome!=Outcome::Accepted) continue;
+        if (x==opening.min_x) f.openings.push_back(opening);
+        if (!shard.occupied(at) && contact::pocket_opening(shard,at).outcome==Outcome::Accepted)
+            f.pockets.push_back(static_cast<std::uint32_t>(at));
+    }
+    // Both lists are read in cell order.
+    std::sort(f.pockets.begin(),f.pockets.end());
+    std::sort(f.openings.begin(),f.openings.end(),[](const auto& p,const auto& q) {return std::pair{p.row,p.min_x}<std::pair{q.row,q.min_x};});
+    if (attached_) {
+        // With a margin of two cells: the material, the cells touching it, and
+        // open space; and for the first and last how far they go on each way.
+        const auto stride=w+4,rows=h+4,size=stride*rows;
+        f.cells.assign(size,kOpen);
+        const auto solid=[&](std::size_t at) {
+            auto* cell=f.cells.data()+(at/w+1)*stride+at%w+1;
+            for (int row=0;row<3;++row,cell+=stride) for (int i=0;i<3;++i) if (cell[i]==kOpen) cell[i]=kEdge;
+            cell[1-2*static_cast<std::ptrdiff_t>(stride)]=kSolid;
+        };
+        each(structural,solid);
+        if (shard.counts().cargo) for (std::size_t at=0;at<area;++at) if (shard.role(at)==Role::Cargo) solid(at);
+        f.runs.resize(size);
+        for (std::size_t at=0;at<size;++at) {
+            f.runs[at].left=static_cast<std::uint16_t>(at%stride && f.cells[at-1]==f.cells[at] ? f.runs[at-1].left+1 : 1);
+            f.runs[at].up=static_cast<std::uint16_t>(at>=stride && f.cells[at-stride]==f.cells[at] ? f.runs[at-stride].up+1 : 1);
+        }
+        for (auto at=size;at--;) {
+            f.runs[at].right=static_cast<std::uint16_t>((at+1)%stride && f.cells[at+1]==f.cells[at] ? f.runs[at+1].right+1 : 1);
+            f.runs[at].down=static_cast<std::uint16_t>(at+stride<size && f.cells[at+stride]==f.cells[at] ? f.runs[at+stride].down+1 : 1);
+        }
+    }
+    f.shard=shard.handle();f.revision=shard.material_revision();
+    return f;
+}
+
+// World cells covered by one body, in row order. A cell whose centre lies in an
+// occupied local cell always passes the per-cell test below; only cells centred
+// outside the material need the original test, against at most nine squares.
+// A row crosses the piece in straight lines, so the following cells share the
+// answer until the line leaves this strip of equal local cells.
+Outcome Coordinator::raster_inverse(const Shard& shard,const BodyView& b,std::size_t slot,BodyRaster& raster) {
+    const auto sb=shard.bounds(); const auto wb=config_.world_bounds;
+    const int w=sb.width,h=sb.height;
+    const auto& known=facts(shard,slot);const auto* const map=known.cells.data();const auto* const runs=known.runs.data();
+    const auto c=std::cos(b.pose.rotation),s=std::sin(b.pose.rotation);
+    const auto half=(std::abs(c)+std::abs(s))*.5;
+    // Reach of the acceptance test in local cells, plus rounding room.
+    const double reach=half+.5+1e-9;
+    double lowy=1e300,highy=-1e300;
+    for (const auto lx:{0.,static_cast<double>(w)}) for (const auto ly:{0.,static_cast<double>(h)}) {
+        const auto y=b.pose.y+s*lx+c*ly;lowy=std::min(lowy,y);highy=std::max(highy,y);
+    }
+    const auto y0=static_cast<std::int64_t>(std::floor(lowy-1)),y1=static_cast<std::int64_t>(std::floor(highy+1));
+    const int stride=w+4;
+    // Steps until a centre moves out of a strip along x or y of the piece.
+    const bool lengthwise=std::abs(c)>=std::abs(s);
+    const double per_x=c!=0 ? 1./std::abs(c) : 1e300,per_y=s!=0 ? 1./std::abs(s) : 1e300;
+    for (auto y=y0;y<=y1;++y) {
+        const auto dy=static_cast<double>(y)+.5-b.pose.y;
+        // local = (c*dx+s*dy, -s*dx+c*dy); clip dx to the widened local box.
+        double lo=-1e300,hi=1e300;
+        const auto clip=[&](double k,double m,double top) { // -1 <= k*dx+m <= top+1
+            if (std::abs(k)<1e-12) {if (m<-1.5 || m>top+1.5) hi=-1e301;return;}
+            auto p=(-1.0-m)/k,q=(top+1.0-m)/k; if (p>q) std::swap(p,q);
+            lo=std::max(lo,p);hi=std::min(hi,q);
+        };
+        clip(c,s*dy,w);clip(-s,c*dy,h);
+        if (lo>hi) continue;
+        const auto x0=static_cast<std::int64_t>(std::floor(lo+b.pose.x-.5)),x1=static_cast<std::int64_t>(std::ceil(hi+b.pose.x-.5));
+        const bool inside=y>=wb.y && y<wb.y+wb.height && x0>=wb.x && x1<wb.x+wb.width;
+        const auto row=(y-wb.y)*static_cast<std::int64_t>(wb.width)-wb.x;
+        for (auto x=x0;x<=x1;) {
+            const auto dx=static_cast<double>(x)+.5-b.pose.x;
+            const auto lx=c*dx+s*dy,ly=-s*dx+c*dy;
+            if (lx<-1.5 || ly<-1.5 || lx>=w+1.5 || ly>=h+1.5) {++x;continue;}
+            const auto ix=static_cast<int>(lx+2)-2,iy=static_cast<int>(ly+2)-2;
+            const auto index=(iy+2)*stride+ix+2;
+            const auto kind=map[index];
+            std::int64_t run=1;
+            if (kind!=kEdge) {
+                const auto& strip=runs[index];
+                const double before_x=lengthwise ? strip.left-1 : 0,after_x=lengthwise ? strip.right : 1;
+                const double before_y=lengthwise ? 0 : strip.up-1,after_y=lengthwise ? 1 : strip.down;
+                const auto along=c!=0 ? (c>0 ? ix+after_x-lx : lx-ix+before_x)*per_x : 1e300;
+                const auto across=s!=0 ? (s<0 ? iy+after_y-ly : ly-iy+before_y)*per_y : 1e300;
+                run=std::min(x1-x+1,static_cast<std::int64_t>(std::max(0.,std::min({along,across,1e6})-1e-7))+1);
+            }
+            if (kind==kOpen) {x+=run;continue;}
+            if (kind==kEdge) {
+                bool covered=false;
+                // Exactly on a cell edge the centre belongs to either square; both pass.
+                for (int j=std::max(0,iy-1);j<=std::min(h-1,iy+1) && !covered;++j) for (int i=std::max(0,ix-1);i<=std::min(w-1,ix+1) && !covered;++i) {
+                    if (map[(j+2)*stride+i+2]!=kSolid) continue;
+                    if (std::abs(i+.5-lx)>reach || std::abs(j+.5-ly)>reach) continue;
+                    const auto cx=b.pose.x+c*(static_cast<double>(i)+.5)-s*(static_cast<double>(j)+.5),cy=b.pose.y+s*(static_cast<double>(i)+.5)+c*(static_cast<double>(j)+.5);
+                    const auto ex=static_cast<double>(x)+.5-cx,ey=static_cast<double>(y)+.5-cy;
+                    covered=!(std::abs(ex)>=half+.5 || std::abs(ey)>=half+.5 || std::abs(ex*c+ey*s)>=half+.5 || std::abs(-ex*s+ey*c)>=half+.5);
+                }
+                if (!covered) {++x;continue;}
+            }
+            if (!inside) for (std::int64_t i=0;i<run;++i) if (!resident(x+i,y)) return Outcome::NotResident;
+            const auto size=raster.cells.size();
+            if (raster.cells.capacity()-size<static_cast<std::size_t>(run)) return Outcome::Capacity;
+            raster.cells.resize(size+static_cast<std::size_t>(run));
+            auto* out=raster.cells.data()+size;
+            for (std::int64_t i=0;i<run;++i) out[i]=static_cast<std::uint32_t>(row+x+i);
+            x+=run;
+        }
+    }
+    raster.shard=b.shard;raster.body_generation=b.body_generation;
+    raster.geometry_revision=shard.geometry().revision;raster.material_revision=shard.material_revision();
+    raster.x=b.pose.x;raster.y=b.pose.y;raster.rotation=b.pose.rotation;raster.valid=true;
+    return Outcome::Accepted;
+}
+
+// Every body whose pose or cells changed draws its own list, touching nothing
+// another body reads, so the idle World's workers can draw them side by side.
+// Merging stays in slot order on the owner, so the mask is the same either way.
+void Coordinator::draw_rasters() {
+    raster_jobs_.clear();
+    std::size_t area=0;
+    for (std::size_t slot=0;slot<body_rasters_.size();++slot) {
+        raster_verdicts_[slot]=Outcome::Accepted;
+        const auto& b=bodies_[slot]; const auto* shard=registry_.find(b.shard); auto& raster=body_rasters_[slot];
+        if (!shard || !shard->owns_inventory() || !b.has_body || raster_current(raster,*shard,b)) continue;
+        if (pending_->present && pending_->reabsorption && pending_->reabsorption_mask_removed && pending_->shard==b.shard)
+            continue;
+        raster.valid=false;raster.serial=0;raster.cells.clear();
+        (void)facts(*shard,slot); // May allocate, so it is settled before any worker starts.
+        raster_jobs_.push_back(static_cast<std::uint32_t>(slot));area+=shard->area();
+    }
+    const auto draw=[](void* self,std::size_t job) noexcept {
+        auto& owner=*static_cast<Coordinator*>(self);const auto slot=owner.raster_jobs_[job];const auto& b=owner.bodies_[slot];
+        owner.raster_verdicts_[slot]=owner.raster_inverse(*owner.registry_.find(b.shard),b,slot,owner.body_rasters_[slot]);
+    };
+    constexpr std::size_t kWorthSharing=12288;
+    if (raster_jobs_.size()>1 && area>=kWorthSharing && world_->run_owner_tasks(raster_jobs_.size(),this,draw)) return;
+    for (std::size_t job=0;job<raster_jobs_.size();++job) draw(this,job);
+}
+
+bool Coordinator::raster_current(const BodyRaster& raster,const Shard& shard,const BodyView& b) noexcept {
+    return raster.valid && raster.shard==b.shard && raster.body_generation==b.body_generation &&
+        raster.geometry_revision==shard.geometry().revision && raster.material_revision==shard.material_revision() &&
+        raster.x==b.pose.x && raster.y==b.pose.y && raster.rotation==b.pose.rotation;
+}
+
 Outcome Coordinator::rebuild_mask(bool capture_contact) {
     const auto micro_merge=merge_microfragment_occupancy();
     if (micro_merge!=Outcome::Accepted) return micro_merge;
@@ -2267,12 +2815,50 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
         // acquires its index before the write, so retry cannot retain ghosts.
         for (const auto at:proposed_indices_) proposed_mask_[at]=0;
         proposed_indices_.clear();
+        std::fill(proposed_rasters_.begin(),proposed_rasters_.end(),0);
     } else std::fill(proposed_mask_.begin(),proposed_mask_.end(),0);
+    if (attached_) draw_rasters();
     for (std::size_t slot=0;slot<bodies_.size();++slot) {
         const auto& b=bodies_[slot]; const auto* shard=registry_.find(b.shard);
         if (!shard || !shard->owns_inventory() || !b.has_body) continue;
         if (pending_->present && pending_->reabsorption && pending_->reabsorption_mask_removed && pending_->shard==b.shard)
             continue;
+        auto* raster=attached_ && slot<body_rasters_.size() ? &body_rasters_[slot] : nullptr;
+        // A list drawn just now has no serial until the owner takes it, in slot order.
+        if (raster && raster->serial && raster_current(*raster,*shard,b)) {
+            const auto id=static_cast<std::uint16_t>(slot+1);
+            for (const auto wi:raster->cells) {
+                if (!proposed_mask_[wi]) {
+                    if (proposed_indices_.size()==proposed_indices_.capacity()) return Outcome::Capacity;
+                    proposed_indices_.push_back(wi);
+                }
+                if (!proposed_mask_[wi] || id<proposed_mask_[wi]) proposed_mask_[wi]=id;
+            }
+            proposed_rasters_[slot]=raster->serial;
+            ++metrics_.raster_replays;
+            continue;
+        }
+        if (raster) {
+            const auto verdict=raster_verdicts_[slot];
+            // Leaving the region is refused by the original loop, which also names
+            // the first cell it met; that order is part of the receipt.
+            if (verdict==Outcome::Capacity) return verdict;
+            if (verdict==Outcome::Accepted) {
+                raster->serial=++raster_serial_;
+                // Slots ascend, so the first owner of a shared cell is the lowest.
+                const auto id=static_cast<std::uint16_t>(slot+1);
+                for (const auto wi:raster->cells) {
+                    if (proposed_mask_[wi]) continue;
+                    if (proposed_indices_.size()==proposed_indices_.capacity()) return Outcome::Capacity;
+                    proposed_indices_.push_back(wi);
+                    proposed_mask_[wi]=id;
+                }
+                proposed_rasters_[slot]=raster->serial;
+                continue;
+            }
+            raster->cells.clear();raster->valid=false;
+        }
+        bool recorded=raster!=nullptr;
         const auto sb=shard->bounds(); const auto c=std::cos(b.pose.rotation),s=std::sin(b.pose.rotation);
         for (std::size_t at=0;at<shard->area();++at) if (shard->structural(at) || shard->role(at)==Role::Cargo) {
             const auto lx=static_cast<double>(at%sb.width)+.5,ly=static_cast<double>(at/sb.width)+.5;
@@ -2288,9 +2874,20 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
                 // no fitted shrinkage of physical occupancy.
                 if (std::abs(dx)>=half+.5 || std::abs(dy)>=half+.5 ||
                     std::abs(dx*c+dy*s)>=half+.5 || std::abs(-dx*s+dy*c)>=half+.5) continue;
-                if (!resident(x,y)) return Outcome::NotResident;
+                if (!resident(x,y)) {
+                    auto& d=motion_diagnostic_;
+                    d.valid=true;d.stage="occupancy_raster";d.predicate="outside_resident_region";
+                    d.precommit_refusal=true;d.contact_rolled_back=true;
+                    d.shard=b.shard;d.before=b.previous_pose;d.attempted=b.pose;d.source_x=x;d.source_y=y;
+                    return Outcome::NotResident;
+                }
                 const auto wi=static_cast<std::size_t>(y-wb.y)*wb.width+static_cast<std::size_t>(x-wb.x);
                 const auto id=static_cast<std::uint16_t>(slot+1);
+                // Neighbouring cells share carriers; record each one once.
+                if (recorded && (raster->cells.empty() || raster->cells.back()!=wi) && proposed_mask_[wi]!=id) {
+                    if (raster->cells.size()==raster->cells.capacity()) recorded=false;
+                    else raster->cells.push_back(static_cast<std::uint32_t>(wi));
+                }
                 if (attached_ && !proposed_mask_[wi]) {
                     if (proposed_indices_.size()==proposed_indices_.capacity()) return Outcome::Capacity;
                     proposed_indices_.push_back(static_cast<std::uint32_t>(wi));
@@ -2301,10 +2898,25 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
                 if (!proposed_mask_[wi] || id<proposed_mask_[wi]) proposed_mask_[wi]=id;
             }
         }
+        if (recorded) {
+            raster->shard=b.shard;raster->body_generation=b.body_generation;
+            raster->geometry_revision=shard->geometry().revision;raster->material_revision=shard->material_revision();
+            raster->x=b.pose.x;raster->y=b.pose.y;raster->rotation=b.pose.rotation;raster->valid=true;
+            raster->serial=++raster_serial_;proposed_rasters_[slot]=raster->serial;
+        } else if (attached_ && slot<proposed_rasters_.size()) proposed_rasters_[slot]=++raster_serial_;
     }
     // Preserve exactly the old row-major relocation priority and the native
     // composer's ordered-input contract, independently of body/shape order.
-    if (attached_) std::sort(proposed_indices_.begin(),proposed_indices_.end());
+    if (attached_) {
+        // Row order through one bit per World cell instead of a sort.
+        std::uint32_t low=UINT32_MAX,high=0;
+        for (const auto at:proposed_indices_) {const auto word=at>>6;mask_words_[word]|=std::uint64_t{1}<<(at&63U);low=std::min(low,word);high=std::max(high,word);}
+        std::size_t n=0;
+        if (!proposed_indices_.empty()) for (auto word=low;word<=high;++word) {
+            auto bits=mask_words_[word];mask_words_[word]=0;
+            while (bits) {proposed_indices_[n++]=(word<<6)+static_cast<std::uint32_t>(std::countr_zero(bits));bits&=bits-1;}
+        }
+    }
     const auto exposure_start=exposures_.size();
     const auto accepted_start=accounting_.accepted_exposures;
     const auto sequence_start=next_exposure_;
@@ -2876,7 +3488,7 @@ Outcome Coordinator::close_arrest_overlaps() noexcept {
     struct Member {
         std::uint32_t compact_slot{UINT32_MAX};Handle shard{};
         contact::Pose now{},previous{},submitted{};
-        std::span<const Rect> shapes{};bool arrested{};
+        std::span<const Rect> shapes{};bool arrested{},confined{};
     };
     std::array<Member,OwnerReadback::kBodySlots+kMicrofragmentSlots> members{};
     std::size_t member_count=0;
@@ -2896,7 +3508,8 @@ Outcome Coordinator::close_arrest_overlaps() noexcept {
                 shard->geometry().shapes,false};
             for (std::uint32_t at=0;at<contact_arrest_count_;++at)
                 if (contact_arrests_[at].compact_slot==UINT32_MAX && contact_arrests_[at].shard==b.shard) {
-                    m.arrested=true;m.submitted=contact_pose(contact_arrests_[at].submitted);
+                    m.arrested=true;m.confined=contact_arrests_[at].confined;
+                    m.submitted=contact_pose(contact_arrests_[at].submitted);
                 }
         }
         for (std::uint32_t slot=0;slot<kMicrofragmentSlots;++slot) {
@@ -2939,13 +3552,25 @@ Outcome Coordinator::close_arrest_overlaps() noexcept {
         }
         return true;
     };
+    // Circles first: the exact test is rectangles times rectangles, and a cut or
+    // corroded piece can hold hundreds.
+    const auto apart=[&](const Member& a,const Member& b) {
+        const auto reach=[](const Member& m) {
+            double r=0;
+            for (const auto s:m.shapes) r=std::max({r,contact::magnitude(double(s.x)+s.width,double(s.y)+s.height)});
+            return r;
+        };
+        // Every local rectangle lies in the positive quadrant of its pose origin.
+        const double far=reach(a)+reach(b);
+        return contact::magnitude(a.now.x-b.now.x,a.now.y-b.now.y)>far;
+    };
     for (;;) {
         collect();
         bool cascaded=false;
         for (std::size_t i=0;i<member_count && !cascaded;++i) {
             if (!members[i].arrested) continue;
             for (std::size_t j=0;j<member_count && !cascaded;++j) {
-                if (j==i) continue;
+                if (j==i || apart(members[i],members[j])) continue;
                 Overlap now{},submitted{},previous{};
                 if (!overlap(members[i].now,members[i].shapes,members[j].now,members[j].shapes,now))
                     return refuse(Outcome::Capacity,"contact_arrest_overlap_budget");
@@ -2959,6 +3584,14 @@ Outcome Coordinator::close_arrest_overlaps() noexcept {
                 motion_diagnostic_.arrest_overlap_owner=members[j].compact_slot!=UINT32_MAX ?
                     (std::uint64_t{1}<<63)|members[j].compact_slot : members[j].shard.id;
                 if (members[j].arrested) return refuse(Outcome::Unsupported,"contact_arrest_induced_overlap");
+                if (members[i].confined) {
+                    // B met A where A no longer is. B keeps its velocity for the
+                    // solver to share with A at the next real contact.
+                    if (members[j].compact_slot!=UINT32_MAX || !block_owner(members[j].shard,
+                        static_cast<std::int64_t>(std::floor(now.cx)),static_cast<std::int64_t>(std::floor(now.cy)),true))
+                        return refuse(Outcome::Unsupported,"contact_arrest_induced_overlap");
+                    cascaded=true;continue;
+                }
                 if (contact_arrest_count_>=contact_arrest_limit_)
                     return refuse(Outcome::Capacity,"contact_arrest_overlap_capacity");
                 // B is stopped by A: its contact normal points from B to A.
@@ -2971,6 +3604,65 @@ Outcome Coordinator::close_arrest_overlaps() noexcept {
         }
         if (!cascaded) return Outcome::Accepted;
     }
+}
+
+bool Coordinator::blockable_refusal(Outcome result) const noexcept {
+    if (!displacement_block_enabled_ || !attached_ || result==Outcome::Accepted || result==Outcome::Quarantined ||
+        motion_contacts_.applying || microfragment_active()) return false;
+    const auto& d=motion_diagnostic_;
+    // Precommit only: nothing was written and the source owner is named.
+    if (!d.valid || !d.precommit_refusal || d.composition_attempted || !d.shard.id) return false;
+    const auto stage=std::string_view(d.stage);
+    return stage=="displacement_plan" || stage=="occupancy_raster";
+}
+
+// The exact previous accepted pose, whose carriers the live composition already
+// holds, so a blocked owner can never be the one without a destination again.
+// First block: half the velocity (a transient jam brakes). Blocked at the
+// previous accepted call too: rest, so gravity it cannot use never builds up.
+// A follower keeps its velocity once; the solver shares it at the next contact.
+bool Coordinator::block_owner(const Handle& shard,std::int64_t source_x,std::int64_t source_y,bool follower) noexcept {
+    auto* full=body(shard);const auto* owner=registry_.find(shard);
+    if (!full || !full->has_body || !owner || contact_arrest_count_==contact_arrests_.size() ||
+        arrest_current_count_==arrest_current_.size()) return false;
+    for (std::uint32_t at=0;at<contact_arrest_count_;++at)
+        if (contact_arrests_[at].compact_slot==UINT32_MAX && contact_arrests_[at].shard==shard) return false;
+    const auto& mass=owner->geometry().mass;
+    const double m=static_cast<float>(mass.mass),inertia=static_cast<float>(mass.inertia);
+    if (!std::isfinite(m) || !std::isfinite(inertia) || m<=0 || inertia<=0) return false;
+    const auto energy=[&](double x,double y,double w){return .5*m*(x*x+y*y)+.5*inertia*w*w;};
+    const auto submitted=full->pose;const auto& origin=full->previous_pose;
+    const bool persistent=std::find(arrest_previous_.begin(),arrest_previous_.begin()+arrest_previous_count_,shard.id)!=
+        arrest_previous_.begin()+arrest_previous_count_;
+    const double keep=persistent ? 0.0 : follower ? 1.0 : kDisplacementBlockRetained;
+    ContactArrest arrest{};
+    arrest.shard=shard;arrest.confined=true;arrest.persistent=persistent;arrest.submitted=submitted;
+    arrest.source_x=source_x;arrest.source_y=source_y;arrest.mass=m;arrest.inertia=inertia;
+    auto pose=submitted;
+    pose.x=origin.x;pose.y=origin.y;pose.rotation=origin.rotation;pose.sleeping=false;
+    // Halving a binary32 value is exact; so are one and zero.
+    pose.vx=static_cast<float>(submitted.vx*keep);pose.vy=static_cast<float>(submitted.vy*keep);
+    pose.angular_velocity=static_cast<float>(submitted.angular_velocity*keep);
+    arrest.energy_before=energy(submitted.vx,submitted.vy,submitted.angular_velocity);
+    arrest.energy_after=energy(pose.vx,pose.vy,pose.angular_velocity);
+    if (!std::isfinite(arrest.energy_after) || arrest.energy_after>arrest.energy_before) return false;
+    arrest.arrested=pose;full->pose=pose;
+    arrest_current_memory_[arrest_current_count_]={};arrest_current_rest_[arrest_current_count_]={};
+    arrest_current_[arrest_current_count_++]=shard.id;
+    contact_arrests_[contact_arrest_count_++]=arrest;
+    ++metrics_.displacement_blocks;if (follower) ++metrics_.displacement_block_followers;
+    if (persistent) {
+        ++metrics_.displacement_block_persistent;
+        const auto slot=static_cast<std::size_t>(full-bodies_.data());
+        if (!follower && slot<block_latches_.size()) block_latches_[slot]={shard.id,world_->completed_tick_index()+1};
+    }
+    return true;
+}
+
+void Coordinator::block_every_moved_owner(std::int64_t source_x,std::int64_t source_y) noexcept {
+    ++metrics_.displacement_block_fallbacks;
+    for (auto& b:bodies_) if (b.has_body && (b.pose.x!=b.previous_pose.x || b.pose.y!=b.previous_pose.y ||
+        b.pose.rotation!=b.previous_pose.rotation)) (void)block_owner(b.shard,source_x,source_y,false);
 }
 
 void Coordinator::restore_contact_arrests() noexcept {
@@ -4317,6 +5009,17 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     const auto wb=config_.world_bounds;
     World::TransientCompositionReceipt composed;
     const auto maximum_radius=attached_ ? kAttachedRelocationRadius : kStandaloneRelocationRadius;
+    // Read once, before this plan replaces the composition it is judged by. A
+    // changed actor roster has already swapped immutable_occupancy_, so only a
+    // motion call may keep the whole plan; either may keep unmoved bodies.
+    const bool world_unchanged=accepted_plan_current();
+    if (capture_contact && world_unchanged && !immutable_fresh_ && !motion_contacts_.applying && proposed_rasters_==accepted_rasters_) {
+        relocations_.clear();protected_motion_relocations_.clear();
+        protected_contact_sweeps_.clear();protected_motion_response_count_=0;
+        vacated_destinations_.clear();
+        ++metrics_.plan_reuses;
+        return Outcome::Accepted;
+    }
     std::uint32_t probes=0;
     std::uint32_t pooled_relocations=0;
     std::size_t vacancy_cursor=0;
@@ -4335,8 +5038,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
             d.shard=b.shard;d.before=b.previous_pose;d.attempted=b.pose;
             if (const auto* shard=registry_.find(b.shard)) {
                 const auto domain=contact::motion_domain(*shard);
-                const auto envelope=contact::motion_envelope(domain,
-                    config_.max_translation_per_step,config_.max_rotation_per_step);
+                const auto envelope=motion_envelope(domain);
                 const auto sweep=contact::plan_sweep(contact_pose(b.previous_pose),contact_pose(b.pose),domain,envelope);
                 d.translation=sweep.translation;d.rotation=sweep.rotation;d.corner_travel=sweep.corner_motion;
                 d.translation_limit=envelope.max_translation;d.rotation_limit=envelope.max_rotation;
@@ -4369,7 +5071,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     };
     clear_marks(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_);
     clear_marks(ingress_exclusion_,ingress_exclusion_indices_,ingress_exclusion_dense_);
-    relocations_.clear();
+    relocations_.clear();relief_sources_.clear();grain_sources_.clear();
     protected_motion_relocations_.clear();
     // Claims have distinct serials and keep their validated coordinate order
     // throughout planning. Only the sweep list rotates on a retry. Use claim
@@ -4385,9 +5087,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
         const auto* shard=registry_.find(b.shard);
         if (!shard || !shard->owns_inventory() || !b.has_body) continue;
         const auto bounds=shard->bounds();const auto frame=contact::frame(contact_pose(b.pose));
-        for (std::size_t at=0;at<shard->area();++at) {
-            const auto opening=contact::pocket_opening(*shard,at,false);
-            if (opening.outcome!=Outcome::Accepted || at%bounds.width!=opening.min_x) continue;
+        for (const auto& opening:facts(*shard,static_cast<std::size_t>(&b-bodies_.data())).openings) {
             const auto origin=contact::to_world(frame,{static_cast<double>(opening.min_x),0});
             const auto port_frame=contact::frame({origin.x,origin.y,b.pose.rotation});
             const auto candidates=contact::grid_candidates(contact::transformed_bounds(port_frame,
@@ -4670,9 +5370,26 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     // Static terrain is Rapier's responsibility; movable material is displaced
     // by its canonical World move, preserving all World-owned solver sidecars.
     const auto mask_entries=attached_ ? proposed_indices_.size() : proposed_mask_.size();
-    for (std::size_t entry=0;entry<mask_entries;++entry) {
-        const auto at=attached_ ? static_cast<std::size_t>(proposed_indices_[entry]) : entry;
+    const bool materials_read=attached_;
+    if (materials_read) world_->read_materials(proposed_indices_,{wb.x,wb.y,wb.width,wb.height},entry_material_);
+    // With sides kept, a first pass places what it can beside the wall that moved
+    // it. Only what found no room on its own side then goes wherever there is some.
+    bool everywhere=false;
+    crowded_.clear();
+    const auto displace=[&]() -> Outcome {
+    const auto entries=everywhere ? crowded_.size() : mask_entries;
+    for (std::size_t entry=0;entry<entries;++entry) {
+        const auto at=everywhere ? static_cast<std::size_t>(crowded_[entry]) : attached_ ? static_cast<std::size_t>(proposed_indices_[entry]) : entry;
         if (!proposed_mask_[at]) continue;
+        if (!everywhere && materials_read && protected_motion_claims_.empty()) {
+            const auto material=static_cast<Material>(entry_material_[entry]);
+            if (material==Material::Empty || MaterialRules::is_hard_surface(material)) continue;
+        }
+        // This body covered this carrier in the accepted plan, which left no
+        // loose material here, and no stored cell has changed since.
+        const auto owner=static_cast<std::size_t>(proposed_mask_[at]-1U);
+        if (world_unchanged && owner<accepted_rasters_.size() && accepted_rasters_[owner]!=0 &&
+            accepted_rasters_[owner]==proposed_rasters_[owner]) continue;
         const auto x=wb.x+static_cast<std::int64_t>(at%wb.width),y=wb.y+static_cast<std::int64_t>(at/wb.width);
         const auto claim=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),
             std::pair{y,x},[](const ProtectedMotionClaim& a,const auto& key) {
@@ -4697,6 +5414,68 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
         if (relocations_.size()==relocations_.capacity())
             return reject(Outcome::Capacity,"displacement_plan","relocation_inventory_capacity",at,true);
         bool found=false;
+        if (keep_sides_ && attached_ && !everywhere) {
+            // Loose material goes with the face that reached it: to where the body's
+            // own motion would have carried the cell. That is on the side of the wall
+            // it was on, however far the wall has moved in one step.
+            const auto& b=bodies_[static_cast<std::size_t>(proposed_mask_[at])-1U];
+            const auto* shard=registry_.find(b.shard);
+            const auto here=contact::frame(contact_pose(b.pose));
+            const auto own=contact::to_local(contact::frame(contact_pose(b.previous_pose)),{static_cast<double>(x)+.5,static_cast<double>(y)+.5});
+            const auto carried=contact::to_world(here,own);
+            const auto cx=static_cast<std::int64_t>(std::floor(carried.x)),cy=static_cast<std::int64_t>(std::floor(carried.y));
+            const auto open=[&](std::int64_t tx,std::int64_t ty) { // Neither a piece nor the ground.
+                return resident(tx,ty) && !proposed_mask_[static_cast<std::size_t>(ty-wb.y)*wb.width+static_cast<std::size_t>(tx-wb.x)] &&
+                    !immutable_occupied(tx,ty) && !MaterialRules::is_hard_surface(world_->stored_material(tx,ty));
+            };
+            // Nothing of the body lies between two points of its own frame.
+            const auto clear=[&](contact::Vec from,contact::Vec to) {
+                const auto steps=std::max(1,static_cast<int>(std::ceil(std::max(std::abs(to.x-from.x),std::abs(to.y-from.y))*2.)));
+                for (int i=0;i<=steps;++i) {
+                    const auto px=std::floor(from.x+(to.x-from.x)*i/steps),py=std::floor(from.y+(to.y-from.y)*i/steps);
+                    if (px>=0 && py>=0 && px<shard->bounds().width && py<shard->bounds().height &&
+                        shard->occupied(static_cast<std::size_t>(py)*shard->bounds().width+static_cast<std::size_t>(px))) return false;
+                }
+                return true;
+            };
+            // Nearest first, below before beside before above. The face itself hides
+            // the cell beside it, so room usually starts a cell or two away.
+            static constexpr auto around=[] {
+                std::array<std::array<std::int8_t,2>,37> cells{};std::size_t n=0;
+                for (int d=0;d<=10;++d) for (int dy=3;dy>=-3;--dy) for (int dx=-3;dx<=3;++dx)
+                    if (dx*dx+dy*dy==d) cells[n++]={static_cast<std::int8_t>(dx),static_cast<std::int8_t>(dy)};
+                return cells;
+            }();
+            const auto cell_of=[&](std::int64_t tx,std::int64_t ty) {return static_cast<std::size_t>(ty-wb.y)*wb.width+static_cast<std::size_t>(tx-wb.x);};
+            const auto same_side=[&](std::int64_t tx,std::int64_t ty) {
+                return clear(own,contact::to_local(here,{static_cast<double>(tx)+.5,static_cast<double>(ty)+.5}));
+            };
+            // Whether a cell is free is one look; whether a wall lies between is several.
+            for (const auto& [dx,dy]:around) {
+                const auto tx=cx+dx,ty=cy+dy;
+                ++probes;++metrics_.relocation_probes;
+                if (!resident(tx,ty) || world_->stored_material(tx,ty)!=Material::Empty) continue;
+                const auto dest=cell_of(tx,ty);
+                if (proposed_mask_[dest] || reserved_destinations_[dest] || ingress_exclusion_[dest] ||
+                    immutable_occupied(tx,ty) || !same_side(tx,ty)) continue;
+                mark(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_,dest);
+                relocations_.push_back({x,y,tx,ty,payload});found=true;++metrics_.sided_relocations;
+                break;
+            }
+            // What has no free cell beside it searches to its surface: a liquid all the
+            // way, a grain in a second search that gives up on a large heap.
+            auto& deep=material_definition(material).lateral_flow!=LateralFlowMode::None ? relief_sources_ : grain_sources_;
+            if (!found && deep.size()<deep.capacity())
+                for (const auto& [dx,dy]:around) {
+                    const auto tx=cx+dx,ty=cy+dy;
+                    if (!open(tx,ty) || !same_side(tx,ty)) continue;
+                    ReliefSource source{};source.at=static_cast<std::uint32_t>(at);source.seed=static_cast<std::uint32_t>(cell_of(tx,ty));
+                    deep.push_back(source);found=true;
+                    break;
+                }
+            if (!found) crowded_.push_back(static_cast<std::uint32_t>(at));
+            continue;
+        }
         // Dense material often has enough destinations in the body's just-
         // vacated trailing band. Repeated per-source rings otherwise inspect
         // that same full liquid thousands of times and can exhaust the global
@@ -4741,7 +5520,8 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
             relocations_.push_back({x,y,tx,ty,payload});found=true;
             ++pooled_relocations;
         }
-        for (int radius=1;radius<=maximum_radius && !found;++radius)
+        const int near_radius=attached_ ? std::min(maximum_radius,kNearRelocationRadius) : maximum_radius;
+        for (int radius=1;radius<=near_radius && !found;++radius)
             for (int dy=-radius;dy<=radius && !found;++dy)
                 // Same row-major ring order as the original solver, without
                 // revisiting the interior square at every larger radius.
@@ -4761,7 +5541,33 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
                     mark(reserved_destinations_,reserved_destination_indices_,reserved_destinations_dense_,dest);
                     relocations_.push_back({x,y,x+dx,y+dy,payload});found=true;
                 }
-        if (!found) return reject(Outcome::DestinationUnavailable,"displacement_plan","no_destination_within_radius",at,true);
+        if (found) continue;
+        if (!attached_) return reject(Outcome::DestinationUnavailable,"displacement_plan","no_destination_within_radius",at,true);
+        if (relief_sources_.size()==relief_sources_.capacity())
+            return reject(Outcome::Capacity,"displacement_plan","relocation_inventory_capacity",at,true);
+        ReliefSource source{};source.at=source.seed=static_cast<std::uint32_t>(at);
+        relief_sources_.push_back(source);
+    }
+    if (!relief_sources_.empty()) {
+        std::uint32_t refused_at=0;const char* predicate="none";
+        const auto relieved=relieve_displacement(probes,refused_at,predicate,keep_sides_ && attached_ && !everywhere);
+        clear_relief();
+        if (relieved!=Outcome::Accepted) return reject(relieved,"displacement_plan",predicate,refused_at,true);
+    }
+    if (!grain_sources_.empty()) {
+        relief_sources_.swap(grain_sources_);
+        std::uint32_t refused_at=0;const char* predicate="none";
+        const auto relieved=relieve_displacement(probes,refused_at,predicate,true,kGrainHeap);
+        clear_relief();
+        if (relieved!=Outcome::Accepted) return reject(relieved,"displacement_plan",predicate,refused_at,true);
+    }
+    return Outcome::Accepted;
+    };
+    if (const auto placed=displace();placed!=Outcome::Accepted) return placed;
+    if (!crowded_.empty()) {
+        metrics_.crowded_relocations+=crowded_.size();
+        everywhere=true;
+        if (const auto placed=displace();placed!=Outcome::Accepted) return placed;
     }
     if (attached_) {
         shard_occupancy_.clear();
@@ -4771,42 +5577,32 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
         // Seek over unbounded gaps (e.g. a tiny shard beyond a large vehicle).
         const auto immutable = effective_immutable_occupancy();
         auto cursor = immutable.begin();
-        for (const auto at:proposed_indices_) {
-            const auto x=wb.x+static_cast<std::int64_t>(at%wb.width);
-            const auto y=wb.y+static_cast<std::int64_t>(at/wb.width);
-            // Both disjoint rigid surfaces can conservatively cover one cell.
-            // The derived collision union stays occupied; GCR receives that
-            // cell's contact ID. This never changes either material inventory.
-            if (cursor != immutable.end() && std::pair{cursor->y,cursor->x} < std::pair{y,x}) {
-                ++cursor;
-                if (cursor != immutable.end() && std::pair{cursor->y,cursor->x} < std::pair{y,x})
-                    cursor = std::lower_bound(cursor, immutable.end(), std::pair{y,x},
-                        [](const auto& cell, const auto& key) { return std::pair{cell.y,cell.x} < key; });
-            }
-            if (cursor != immutable.end() && cursor->x == x && cursor->y == y) {
-                ++overlaps;
-                continue;
-            }
-            // A conservative body raster can share a contact cell with native
-            // hard terrain. That terrain was deliberately retained above and
-            // remains the material/source authority; a mutable Wall proxy must
-            // not freeze its biological dependencies or other native laws.
-            // Keep proposed_mask_ complete for displacement and body geometry.
-            // A later native edit/conversion invalidates the composition witness
-            // and the next owner boundary reserves or relocates the new carrier.
-            if (MaterialRules::is_hard_surface(world_->stored_material(x,y))) continue;
-            if (shard_occupancy_.size() >= shard_occupancy_.capacity())
-                return reject(Outcome::Capacity,"occupancy_plan","shard_occupancy_capacity",at,false);
-            shard_occupancy_.push_back({
-                wb.x + static_cast<std::int64_t>(at % wb.width),
-                wb.y + static_cast<std::int64_t>(at / wb.width),
-                static_cast<std::uint16_t>(kFirstMutableBodyId + proposed_mask_[at] - 1U)});
+        // A conservative body raster can share a contact cell with native hard
+        // terrain, which keeps its own authority: no proxy there. Both disjoint
+        // rigid surfaces can also cover one cell; the actor keeps the contact.
+        // Neither changes a material inventory, and proposed_mask_ stays whole.
+        if (proposed_indices_.size()>shard_occupancy_.capacity()) return reject(Outcome::Capacity,"occupancy_plan","shard_occupancy_capacity",0,false);
+        shard_occupancy_.resize(proposed_indices_.size());
+        auto* out=shard_occupancy_.data();
+        const auto width=static_cast<std::uint32_t>(wb.width);
+        std::uint32_t row_start=0;std::int64_t y=wb.y;
+        std::uint64_t next=UINT64_MAX;
+        const auto seek=[&] {next=cursor==immutable.end() ? UINT64_MAX : static_cast<std::uint64_t>(cursor->y-wb.y)*width+static_cast<std::uint64_t>(cursor->x-wb.x);};
+        seek();
+        for (std::size_t i=0;i<proposed_indices_.size();++i) {
+            const auto at=proposed_indices_[i];
+            if (entry_material_[i]!=0 && MaterialRules::is_hard_surface(static_cast<Material>(entry_material_[i]))) continue;
+            while (next<at) {++cursor;seek();}
+            if (next==at) {++overlaps;continue;}
+            if (at-row_start>=width) {const auto r=at/width;row_start=r*width;y=wb.y+r;}
+            *out++={wb.x+static_cast<std::int64_t>(at-row_start),y,static_cast<std::uint16_t>(kFirstMutableBodyId+proposed_mask_[at]-1U)};
         }
+        shard_occupancy_.resize(static_cast<std::size_t>(out-shard_occupancy_.data()));
         // One native ownership transaction, including the GCR domain. A GCR
         // proxy and mutable shard cannot silently claim the same cell.
         motion_diagnostic_.composition_attempted=true;
         composed = world_->compose_transient_obstacles(effective_immutable_occupancy(),
-            shard_occupancy_, kFirstMutableBodyId);
+            shard_occupancy_, kFirstMutableBodyId, true);
         motion_diagnostic_.composition_outcome=static_cast<std::int32_t>(composed.outcome);
         motion_diagnostic_.occupancy_committed=composed.outcome==World::TransientCompositionOutcome::Applied ||
             composed.outcome==World::TransientCompositionOutcome::Quarantined;
@@ -4903,8 +5699,9 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
         metrics_.relocated_sand_cells+=move.payload.material==Material::Sand ? 1U : 0U;
     }
     if (attached_) {
-        accepted_composition_=composed;
+        accepted_composition_=composed;immutable_fresh_=false;
         composed_material_revision_=world_material_revision();
+        accepted_rasters_.assign(proposed_rasters_.begin(),proposed_rasters_.end());
     }
     // Publish edit custody only after both the full physical projection and
     // every planned native relocation commit. Failed proposals remain scratch;
@@ -4918,6 +5715,227 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
             if (proposed_mask_[at]) accepted_edit_occupancy_.push_back(static_cast<std::uint32_t>(at));
     }
     return Outcome::Accepted;
+}
+
+void Coordinator::clear_relief() noexcept {
+    for (const auto at:relief_seen_) relief_step_[at]=0;
+    relief_seen_.clear();relief_level_.clear();relief_later_.clear();relief_exits_.clear();relief_sources_.clear();
+}
+
+std::uint32_t Coordinator::relief_group(std::uint32_t source) noexcept {
+    while (relief_sources_[source].parent!=source) {
+        relief_sources_[source].parent=relief_sources_[relief_sources_[source].parent].parent;
+        source=relief_sources_[source].parent;
+    }
+    return source;
+}
+
+// A cell deep in a liquid, or in packed grain, often has no empty neighbour:
+// what makes room for it is the free surface of the material around it. Search
+// outward from every such cell at once through connected movable material, and
+// give each connected group as many surface cells as it has cells to place.
+// Where the material on the way changes, for example water under oil, each
+// layer moves up by one, so no parcel passes through another liquid. Within one
+// material the parcels are interchangeable and only the ends move.
+// Nothing crosses a wall or another body. A group with no surface at all is
+// confined. A pocket of a few cells may still seep out through the contact it
+// is squeezed in, as before; a larger one refuses and the body has to stop.
+// With one_side, a cell is searched for from where its wall would have carried it
+// and no wall is passed at all; what finds no room is left in crowded_ instead.
+// With reach, a group that has walked that many cells for each it has to place
+// stops there and counts as crowded.
+Outcome Coordinator::relieve_displacement(std::uint32_t& probes,std::uint32_t& refused_at,const char*& predicate,bool one_side,std::uint32_t reach) {
+    const auto wb=config_.world_bounds;
+    const auto width=static_cast<std::int64_t>(wb.width),height=static_cast<std::int64_t>(wb.height);
+    ++metrics_.relief_searches;
+    const auto cell_x=[&](std::uint32_t at) {return wb.x+static_cast<std::int64_t>(at)%width;};
+    const auto cell_y=[&](std::uint32_t at) {return wb.y+static_cast<std::int64_t>(at)/width;};
+    const auto reserve=[&](std::size_t at) {
+        if (reserved_destinations_[at]) return;
+        if (!reserved_destinations_dense_) {
+            if (reserved_destination_indices_.size()<reserved_destination_indices_.capacity())
+                reserved_destination_indices_.push_back(static_cast<std::uint32_t>(at));
+            else reserved_destinations_dense_=true;
+        }
+        reserved_destinations_[at]=1;
+    };
+    const auto claimed=[&](std::int64_t x,std::int64_t y) {
+        if (protected_motion_claims_.empty()) return false;
+        const auto found=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),std::pair{y,x},
+            [](const ProtectedMotionClaim& a,const auto& key) {return std::pair{a.y,a.x}<key;});
+        return found!=protected_motion_claims_.end() && found->x==x && found->y==y;
+    };
+    const auto exhausted=[&](std::uint32_t at) {
+        ++metrics_.relocation_probe_limit_hits;refused_at=at;predicate="relocation_probe_budget";
+        return Outcome::Capacity;
+    };
+    // Groups short of surface cells, counted in cells still to place.
+    std::uint64_t deficit=0;
+    const auto shortage=[](const ReliefSource& group) {
+        return group.waiting>group.exits ? group.waiting-group.exits : 0U;
+    };
+    for (std::uint32_t i=0;i<relief_sources_.size();++i) {
+        auto& source=relief_sources_[i];
+        source.parent=i;source.tail=i;source.cursor=i;source.waiting=1;source.cells=1;++deficit;
+    }
+    const auto join=[&](std::uint32_t a,std::uint32_t b) {
+        a=relief_group(a);b=relief_group(b);
+        if (a==b) return;
+        if (b<a) std::swap(a,b);
+        auto& kept=relief_sources_[a];auto& gone=relief_sources_[b];
+        deficit-=shortage(kept)+shortage(gone);
+        gone.parent=a;kept.waiting+=gone.waiting;kept.exits+=gone.exits;kept.cells+=gone.cells;
+        relief_sources_[kept.tail].next=b;kept.tail=gone.tail;
+        deficit+=shortage(kept);
+    };
+    for (std::uint32_t i=0;i<relief_sources_.size();++i) {
+        const auto seed=relief_sources_[i].seed;
+        if (relief_step_[seed]) {join(i,relief_root_[seed]);continue;} // Carried to the same cell.
+        relief_step_[seed]=5;relief_root_[seed]=static_cast<std::uint16_t>(i);
+        relief_seen_.push_back(seed);
+    }
+    for (auto i=relief_sources_.size();i--;)
+        if (relief_root_[relief_sources_[i].seed]==i) relief_level_.push_back(relief_sources_[i].seed);
+    const auto offer=[&](std::uint32_t at,std::uint32_t root,std::uint8_t step) {
+        relief_step_[at]=step;relief_root_[at]=static_cast<std::uint16_t>(root);
+        relief_seen_.push_back(at);relief_exits_.push_back(at);
+        auto& group=relief_sources_[relief_group(root)];
+        deficit-=shortage(group);++group.exits;deficit+=shortage(group);
+    };
+    // Up, left, right, down. Rising costs nothing, so a column goes straight to
+    // its surface before the next column over is tried.
+    constexpr std::array<int,4> step_x{0,-1,1,0},step_y{-1,0,0,1};
+    while (deficit && (!relief_level_.empty() || !relief_later_.empty())) {
+        if (relief_level_.empty()) {
+            relief_level_.swap(relief_later_);std::reverse(relief_level_.begin(),relief_level_.end());
+        }
+        const auto at=relief_level_.back();relief_level_.pop_back();
+        const auto x=cell_x(at),y=cell_y(at);const std::uint32_t root=relief_root_[at];
+        if (const auto& group=relief_sources_[relief_group(root)];reach!=0 && group.cells>=static_cast<std::uint64_t>(reach)*(34U+group.waiting)) continue;
+        for (std::uint8_t way=0;way<4 && deficit;++way) {
+            const auto nx=x+step_x[way],ny=y+step_y[way];
+            if (nx<wb.x || ny<wb.y || nx>=wb.x+width || ny>=wb.y+height) continue;
+            const auto next=static_cast<std::uint32_t>((ny-wb.y)*width+nx-wb.x);
+            if (relief_step_[next]) {
+                if (relief_root_[next]!=root) join(root,relief_root_[next]);
+                continue;
+            }
+            if (probes==config_.relocation_probe_budget || relief_seen_.size()==relief_seen_.capacity()) return exhausted(at);
+            ++probes;++metrics_.relocation_probes;
+            if (reserved_destinations_[next]) {
+                // Already promised to this plan, so it is surface but not room.
+                relief_step_[next]=static_cast<std::uint8_t>(way+1);relief_root_[next]=static_cast<std::uint16_t>(root);
+                relief_seen_.push_back(next);relief_exits_.push_back(next);
+                continue;
+            }
+            const auto material=world_->stored_material(nx,ny);
+            if (material==Material::Empty) {
+                if (proposed_mask_[next] || ingress_exclusion_[next] || immutable_occupied(nx,ny)) continue;
+                offer(next,root,static_cast<std::uint8_t>(way+1));
+                continue;
+            }
+            // A masked cell is passable only as another displaced cell of this plan.
+            if (MaterialRules::is_hard_surface(material) || claimed(nx,ny) || (one_side && proposed_mask_[next]) ||
+                (!proposed_mask_[next] && immutable_occupied(nx,ny))) continue;
+            relief_step_[next]=static_cast<std::uint8_t>(way+1);relief_root_[next]=static_cast<std::uint16_t>(root);
+            relief_seen_.push_back(next);++relief_sources_[relief_group(root)].cells;
+            (way==0 ? relief_level_ : relief_later_).push_back(next);
+        }
+    }
+    metrics_.relief_cells+=relief_seen_.size();
+    // A narrow neck has fewer surface cells than it needs: let that surface
+    // rise and spread into the empty space next to it.
+    for (std::size_t i=0;i<relief_exits_.size() && deficit;++i) {
+        const auto at=relief_exits_[i];const auto x=cell_x(at),y=cell_y(at);const std::uint32_t root=relief_root_[at];
+        if (!shortage(relief_sources_[relief_group(root)])) continue;
+        for (const std::uint8_t way:{std::uint8_t{1},std::uint8_t{2},std::uint8_t{0},std::uint8_t{3}}) {
+            const auto nx=x+step_x[way],ny=y+step_y[way];
+            if (nx<wb.x || ny<wb.y || nx>=wb.x+width || ny>=wb.y+height) continue;
+            const auto next=static_cast<std::uint32_t>((ny-wb.y)*width+nx-wb.x);
+            if (relief_step_[next]) {if (relief_root_[next]!=root) join(root,relief_root_[next]);continue;}
+            if (probes==config_.relocation_probe_budget || relief_seen_.size()==relief_seen_.capacity()) return exhausted(at);
+            ++probes;++metrics_.relocation_probes;
+            if (reserved_destinations_[next] || proposed_mask_[next] || ingress_exclusion_[next] ||
+                world_->stored_material(nx,ny)!=Material::Empty || immutable_occupied(nx,ny)) continue;
+            offer(next,root,static_cast<std::uint8_t>(way+1));
+        }
+    }
+    // Hand the surface cells out in the order they were reached.
+    for (const auto exit:relief_exits_) {
+        auto& group=relief_sources_[relief_group(relief_root_[exit])];
+        if (!group.waiting || reserved_destinations_[exit]) continue;
+        const auto source=group.cursor;
+        group.cursor=relief_sources_[source].next;--group.waiting;
+        auto hole=exit;
+        const auto move=[&](std::uint32_t from,std::uint32_t to) {
+            const auto fx=cell_x(from),fy=cell_y(from);
+            reserve(to);relocations_.push_back({fx,fy,cell_x(to),cell_y(to),inspect_world(fx,fy)});
+            ++metrics_.relief_relocations;
+        };
+        if (relocations_.size()+kReliefChain+2U>relocations_.capacity()) {
+            refused_at=relief_sources_[source].at;predicate="relocation_inventory_capacity";return Outcome::Capacity;
+        }
+        const auto entering=world_->stored_material(cell_x(relief_sources_[source].at),cell_y(relief_sources_[source].at));
+        std::uint32_t run=UINT32_MAX;auto run_material=Material::Empty;int links=0;
+        for (auto at=exit;relief_step_[at]!=5;) {
+            const auto way=relief_step_[at]-1U;
+            at=static_cast<std::uint32_t>(static_cast<std::int64_t>(at)-step_y[way]*width-step_x[way]);
+            // Displaced cells leave on their own account, and a cell already
+            // promised to this plan no longer holds what is stored in it.
+            if (proposed_mask_[at] || reserved_destinations_[at]) continue;
+            const auto material=world_->stored_material(cell_x(at),cell_y(at));
+            if (material==Material::Empty) continue;
+            if (run!=UINT32_MAX && material!=run_material) {
+                if (++links>kReliefChain) break;
+                move(run,hole);hole=run;
+            }
+            run=at;run_material=material;
+        }
+        if (run!=UINT32_MAX && run_material!=entering && links<=kReliefChain) {move(run,hole);hole=run;}
+        move(relief_sources_[source].at,hole);
+    }
+    // Whatever is left is confined.
+    for (std::uint32_t i=0;i<relief_sources_.size();++i) {
+        auto& group=relief_sources_[i];
+        if (group.parent!=i || !group.waiting) continue;
+        for (;group.waiting;group.cursor=relief_sources_[group.cursor].next) {
+            const auto at=relief_sources_[group.cursor].at;const auto x=cell_x(at),y=cell_y(at);
+            if (one_side) {crowded_.push_back(at);--group.waiting;continue;}
+            bool found=false;
+            if (group.cells<=kSeepageCells) {
+                for (int radius=kNearRelocationRadius+1;radius<=kAttachedRelocationRadius && !found;++radius)
+                    for (int dy=-radius;dy<=radius && !found;++dy)
+                        for (int dx=-radius;dx<=radius && !found;dx+=(std::abs(dy)==radius ? 1 : 2*radius)) {
+                            if (probes==config_.relocation_probe_budget) return exhausted(at);
+                            ++probes;++metrics_.relocation_probes;
+                            if (!resident(x+dx,y+dy)) {++motion_diagnostic_.destination_outside;continue;}
+                            const auto to=static_cast<std::size_t>(y+dy-wb.y)*wb.width+static_cast<std::size_t>(x+dx-wb.x);
+                            if (proposed_mask_[to]) {++motion_diagnostic_.destination_structural;continue;}
+                            if (reserved_destinations_[to]) {++motion_diagnostic_.destination_reserved;continue;}
+                            if (ingress_exclusion_[to]) {++motion_diagnostic_.destination_ingress;continue;}
+                            if (immutable_occupied(x+dx,y+dy)) {++motion_diagnostic_.destination_immutable;continue;}
+                            if (world_->stored_material(x+dx,y+dy)!=Material::Empty) {++motion_diagnostic_.destination_occupied;continue;}
+                            if (relocations_.size()==relocations_.capacity()) {
+                                refused_at=at;predicate="relocation_inventory_capacity";return Outcome::Capacity;
+                            }
+                            reserve(to);relocations_.push_back({x,y,x+dx,y+dy,inspect_world(x,y)});found=true;
+                        }
+            }
+            if (!found) {refused_at=at;predicate="no_destination_within_radius";return Outcome::DestinationUnavailable;}
+            --group.waiting;
+        }
+    }
+    return Outcome::Accepted;
+}
+
+contact::Envelope Coordinator::motion_envelope(const contact::MotionDomain& domain) const noexcept {
+    auto result=contact::motion_envelope(domain,config_.max_translation_per_step,config_.max_rotation_per_step);
+    if (motion_share_==1U) return result;
+    result.max_translation*=motion_share_;
+    result.max_corner_motion*=motion_share_;
+    result.max_rotation=std::min(contact::kMaximumObservedRotation,result.max_rotation*motion_share_);
+    result.max_samples=static_cast<std::uint16_t>(result.max_samples*motion_share_);
+    return result;
 }
 
 Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
@@ -4935,6 +5953,8 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
         return outcome;
     };
     if (poses.size()!=required) return refuse(Outcome::Stale,"complete_body_roster");
+    std::array<Handle,OwnerReadback::kBodySlots> over_envelope{};
+    std::size_t over_envelope_count=0;
     for (const auto& p:poses) {
         auto* b=body(p.shard); const auto* shard=registry_.find(p.shard);
         if (!b || !shard || !b->has_body) return refuse(Outcome::Stale,"active_body_identity",&p);
@@ -4945,10 +5965,12 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
             !std::isfinite(p.vx) || !std::isfinite(p.vy) || !std::isfinite(p.angular_velocity))
             return refuse(Outcome::Stale,"finite_pose_and_velocity",&p);
         const auto domain=contact::motion_domain(*shard);
-        const auto envelope=contact::motion_envelope(domain,
-            config_.max_translation_per_step,config_.max_rotation_per_step);
+        const auto envelope=motion_envelope(domain);
         const auto sweep=contact::plan_sweep(contact_pose(b->pose),contact_pose(p),domain,envelope);
-        if (sweep.outcome!=Outcome::Accepted) {
+        if (sweep.outcome!=Outcome::Accepted && displacement_block_enabled_ && domain.valid && sweep.outcome!=Outcome::Invalid &&
+            !microfragment_active() && !motion_contacts_.applying) {
+            over_envelope[over_envelope_count++]=p.shard;
+        } else if (sweep.outcome!=Outcome::Accepted) {
             const char* predicate=!domain.valid || sweep.outcome==Outcome::Invalid ? "valid_motion_domain" :
                 sweep.translation>envelope.max_translation ? "translation_limit" :
                 sweep.rotation>envelope.max_rotation ? "rotation_limit" :
@@ -4980,6 +6002,20 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
     const auto previous_held=rest_status_.held_owner_calls;
     if (supported_rest_mode_ || std::any_of(rest_certificates_.begin(),rest_certificates_.end(),
         [](const RestCertificate& cert){return cert.active;})) validate_rest_certificates(rest_drops,rest_drop_count);
+    const auto probes_before=metrics_.relocation_probes;
+    for (std::size_t at=0;at<over_envelope_count;++at) {
+        const auto pose=body(over_envelope[at])->pose;
+        (void)block_owner(over_envelope[at],static_cast<std::int64_t>(std::floor(pose.x)),static_cast<std::int64_t>(std::floor(pose.y)),false);
+    }
+    if (displacement_block_enabled_) for (std::size_t slot=0;slot<bodies_.size() && slot<block_latches_.size();++slot) {
+        const auto& b=bodies_[slot];const auto& latch=block_latches_[slot];
+        if (!b.has_body || latch.shard_id!=b.shard.id || latch.tick!=world_->completed_tick_index()+1 ||
+            (b.pose.x==b.previous_pose.x && b.pose.y==b.previous_pose.y && b.pose.rotation==b.previous_pose.rotation)) continue;
+        if (block_owner(b.shard,static_cast<std::int64_t>(std::floor(b.pose.x)),static_cast<std::int64_t>(std::floor(b.pose.y)),false))
+            ++metrics_.displacement_block_latched;
+    }
+    if (contact_arrest_count_ && close_arrest_overlaps()!=Outcome::Accepted) block_every_moved_owner(0,0);
+    motion_diagnostic_={};
     auto result=rebuild_mask(true);
     // Opt-in jam response: a packed contact with no admissible chain arrests
     // its owner at the exact previous accepted pose, then the complete cohort
@@ -4989,6 +6025,7 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
             std::string_view(motion_diagnostic_.predicate)=="contact_chain_destination_unavailable" &&
             motion_diagnostic_.chain_support_proven;
     };
+    std::uint32_t last_blocks=contact_arrest_count_;
     for (;;) {
         while (contact_arrest_enabled_ && attached_ && arrestable() &&
                arrest_candidate_.valid && contact_arrest_count_<contact_arrest_limit_) {
@@ -5002,7 +6039,21 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
         // A slide pose that the re-plan refused (for any reason) is not
         // admitted: every slid owner takes the existing stop and the cohort is
         // planned once more. Each arrest slides at most once, so this ends.
-        if (result==Outcome::Accepted || result==Outcome::Quarantined || !revert_slides()) break;
+        if (result==Outcome::Accepted || result==Outcome::Quarantined) break;
+        if (blockable_refusal(result)) {
+            const auto refused=motion_diagnostic_;
+            // The provisional contact history belongs to a pose that is given up.
+            clear_motion_contacts();
+            const bool spent=metrics_.relocation_probes-probes_before>=kDisplacementBlockBudgets*config_.relocation_probe_budget;
+            if (spent || !block_owner(refused.shard,refused.source_x,refused.source_y,false) ||
+                close_arrest_overlaps()!=Outcome::Accepted)
+                block_every_moved_owner(refused.source_x,refused.source_y);
+            const auto blocks=contact_arrest_count_;
+            motion_diagnostic_={};motion_diagnostic_.contact_arrests=blocks;
+            if (blocks!=last_blocks) {last_blocks=blocks;result=rebuild_mask(true);continue;}
+            motion_diagnostic_=refused;break;
+        }
+        if (!revert_slides()) break;
         const auto closure=close_arrest_overlaps();
         if (closure!=Outcome::Accepted) {result=closure;break;}
         const auto arrests=contact_arrest_count_;
@@ -5032,6 +6083,14 @@ Outcome Coordinator::apply_poses(std::span<const PoseSample> poses) {
 }
 
 Result Coordinator::accept_motion(std::span<const PoseSample> poses) {
+    if (immutable_staged_) {
+        immutable_staged_=false;
+        const auto staged=accept_motion(poses);
+        if (staged.outcome==Outcome::Accepted || quarantined_) return staged;
+        clear_motion_contacts();
+        flush_staged_immutable();
+        return accept_motion(poses);
+    }
     if(protected_motion_response_pending_)
         return finish({Outcome::Fenced,{},0,Phase::Suspended,"reciprocal native contact response acknowledgement required"});
     if (microfragment_active() && !micro_cohort_dispatch_)
@@ -5269,9 +6328,18 @@ Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
         if (quarantined_) return last_result_;
         advance_chemistry();
         advance_products_and_exchange();
-        rebuild_terrain();
+        if (speck_pace_!=0 && last_owner_tick_%speck_pace_==0) shatter_specks();
+        if (quarantined_) return last_result_;
+        rebuild_terrain(true);
+        // A new outline for one piece costs nearly as much as for all. Together, the
+        // rest go with the first that can wait no longer.
+        bool all_wait=geometry_together_ && geometry_pace_!=0;
+        for (const auto& shard : registry_.shards())
+            if (all_wait && shard.owns_inventory() && shard.geometry_dirty()) all_wait=geometry_may_wait(shard);
         for (const auto& shard : registry_.shards())
             if (shard.owns_inventory() && shard.geometry_dirty()) {
+                if (geometry_together_ ? all_wait : geometry_may_wait(shard)) {++metrics_.geometry_deferrals;continue;}
+                if (const auto* b=body(shard.handle());b && geometry_together_) geometry_waits_[static_cast<std::size_t>(b-bodies_.data())].waiting=false;
                 const auto previous_mass=shard.geometry().mass;
                 const auto result = registry_.rebuild_geometry(shard.handle(), last_owner_tick_);
                 if (result != Outcome::Accepted) return quarantine(shard.handle(),
@@ -5287,6 +6355,25 @@ Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
         return quarantine({}, "owner post-tick shard service failed");
     }
     return finish({});
+}
+
+// Whether this piece's losses are still small and recent enough to be covered
+// together with the next ones.
+bool Coordinator::geometry_may_wait(const Shard& shard) noexcept {
+    if (!geometry_pace_ || !attached_) return false;
+    const auto* physical=body(shard.handle());
+    if (!physical || !physical->has_body || physical->geometry_pending || shard.phase()!=Phase::Active) return false;
+    if (shard.geometry().split_pending) return false; // Two pieces already: let them part.
+    auto& wait=geometry_waits_[static_cast<std::size_t>(physical-bodies_.data())];
+    const auto left=shard.counts().structural;
+    if (wait.shard_id!=shard.handle().id) wait={shard.handle().id,0,0,false};
+    if (!wait.waiting) {
+        // The cover in force knows how many cells it was built for.
+        wait.waiting=true;wait.since=last_owner_tick_;wait.covered=static_cast<std::uint32_t>(std::llround(shard.geometry().mass.mass));
+    }
+    if (left>=64U && wait.covered>=left && wait.covered-left<=kGeometryNibble && last_owner_tick_-wait.since<geometry_pace_) return true;
+    wait.waiting=false;
+    return false;
 }
 
 std::uint16_t Coordinator::body_occupancy_id(Handle handle) const noexcept {
@@ -5440,6 +6527,40 @@ Result Coordinator::apply_native_boundary_response(std::span<const PoseSample> b
     return finish({Outcome::Accepted,{},0,Phase::Active,"native boundary reciprocal response recorded without additional time"});
 }
 
+Result Coordinator::stage_immutable_occupancy(
+    std::span<const World::TransientCompositionCell> cells) {
+    if (!attached_ || paused() || world_->has_failed() || world_->is_tick_in_progress() || cells.size() > immutable_occupancy_.capacity() ||
+        microfragment_active() || quarantined_ || motion_contacts_.pending || protected_motion_response_pending_ || !protected_motion_claims_.empty())
+        return set_immutable_occupancy(cells);
+    for (std::size_t i=0;i<cells.size();++i) {
+        const auto& cell=cells[i];
+        if (cell.body_id==0 || cell.body_id>=kFirstMutableBodyId || !resident(cell.x,cell.y) ||
+            (i && std::pair{cells[i-1].y,cells[i-1].x}>=std::pair{cell.y,cell.x})) return set_immutable_occupancy(cells);
+    }
+    if (composed_material_revision_==world_material_revision() && world_->transient_composition_current(accepted_composition_) &&
+        cells.size()==immutable_occupancy_.size() && std::equal(cells.begin(),cells.end(),immutable_occupancy_.begin(),[](const auto& a,const auto& b) {
+            return a.x==b.x && a.y==b.y && a.body_id==b.body_id;})) {++metrics_.composed_reuses;return finish({});}
+    // A World tick can leave movable material under a piece (a landing droplet).
+    // The old sequence moved it out at the OLD pose first; keep that order then.
+    if (!accepted_plan_current()) {
+        const auto b=config_.world_bounds;
+        world_->read_materials(accepted_edit_occupancy_,{b.x,b.y,b.width,b.height},entry_material_);
+        for (const auto value:entry_material_) {
+            const auto material=static_cast<Material>(value);
+            if (material!=Material::Empty && !MaterialRules::is_hard_surface(material)) return set_immutable_occupancy(cells);
+        }
+    }
+    immutable_occupancy_backup_.assign(immutable_occupancy_.begin(), immutable_occupancy_.end());
+    immutable_occupancy_.assign(cells.begin(), cells.end());
+    immutable_staged_=immutable_fresh_=true;
+    return finish({});
+}
+// A refused motion must leave exactly the old sequence's state: the new actor
+// roster composed with the restored pieces, then the refusal itself.
+void Coordinator::flush_staged_immutable() {
+    immutable_staged_=false;
+    if (rebuild_mask(false)!=Outcome::Accepted) (void)quarantine({}, "immutable/mutable occupancy partially applied");
+}
 Result Coordinator::set_immutable_occupancy(
     std::span<const World::TransientCompositionCell> cells) {
     if (!attached_) return finish({Outcome::Unsupported});
@@ -5568,11 +6689,16 @@ Outcome Coordinator::capture_water(Shard& shard,const BodyView& body) {
     const auto started=now_ns();
     const auto bounds=shard.bounds();
     const auto domain=contact::motion_domain(shard);
-    const auto envelope=contact::motion_envelope(domain,
-        config_.max_translation_per_step,config_.max_rotation_per_step);
+    const auto envelope=motion_envelope(domain);
     const auto before=contact_pose(body.previous_pose),after=contact_pose(body.pose);
     const auto sweep=contact::plan_sweep(before,after,domain,envelope);
     if (sweep.outcome!=Outcome::Accepted) return sweep.outcome;
+    const auto* physical=this->body(shard.handle()); // Only what burns, or is about to, can be put out.
+    if (physical && !facts(shard,static_cast<std::size_t>(physical-bodies_.data())).burning &&
+        std::none_of(exposures_.begin(),exposures_.end(),[&](const auto& e) {return e.kind==ExposureKind::FireIgnition && !e.consumed && e.shard==shard.handle();})) {
+        metrics_.contact_ns+=now_ns()-started;
+        return Outcome::Accepted;
+    }
     for (std::size_t at=0;at<shard.area();++at) {
         const auto payload=shard.payload(at);
         if (!material_mechanical::shard_fuel(payload.material)) continue;
@@ -5681,7 +6807,8 @@ void Coordinator::advance_acid() {
     // the original global row-major order, including sources competing for one
     // target; separate per-body loops would change which Acid pays the debit.
     const auto wb=acid_scan_bounds();
-    for (auto y=wb.y;y<wb.y+wb.height;++y) for (auto x=wb.x;x<wb.x+wb.width;++x) {
+    for (auto y=wb.y;y<wb.y+wb.height;++y) for (auto x=journal.next_acid(wb.x,wb.x+wb.width,y);x<wb.x+wb.width;
+            x=journal.next_acid(x+1,wb.x+wb.width,y)) {
         const auto candidate=journal.take_acid(x,y,tick);
         if (!candidate) continue;
         const auto source=inspect_world(x,y);
@@ -5961,10 +7088,8 @@ void Coordinator::automatic_ingress(bool transfer) {
         if (!shard || !b.has_body || shard->phase()!=Phase::Active) continue;
         const auto bounds=shard->bounds();const auto frame=contact::frame(contact_pose(b.pose));
         const auto domain=contact::motion_domain(*shard);
-        for (std::size_t at=0;at<shard->area();++at) {
-            if (shard->occupied(at)) continue;
+        for (const std::size_t at:facts(*shard,static_cast<std::size_t>(&b-bodies_.data())).pockets) {
             const auto x=static_cast<std::uint16_t>(at%bounds.width),y=static_cast<std::uint16_t>(at/bounds.width);
-            if (contact::pocket_opening(*shard,at).outcome!=Outcome::Accepted) continue;
             b.pocket_open=true;b.pocket_cell=static_cast<std::uint32_t>(at);
             if (pocket_fenced(shard->handle(),static_cast<std::uint32_t>(at))) {
                 b.ingress_fenced=true;++metrics_.ingress_blocked;continue;
@@ -5975,7 +7100,7 @@ void Coordinator::automatic_ingress(bool transfer) {
                     if (!resident(wx,wy) || world_->stored_material(wx,wy)!=Material::Sand) continue;
                     const auto witness=contact::sand_pocket_witness(*shard,contact_pose(contact_origin(b)),contact_pose(b.pose),
                         {static_cast<double>(wx)+.5,static_cast<double>(wy)+.5},
-                        contact::motion_envelope(domain,config_.max_translation_per_step,config_.max_rotation_per_step),domain);
+                        motion_envelope(domain),domain);
                     if (witness.outcome!=Outcome::Accepted || witness.slot!=at) {
                         const auto local=contact::to_local(frame,{static_cast<double>(wx)+.5,static_cast<double>(wy)+.5});
                         if (witness.outcome==Outcome::DestinationUnavailable &&
@@ -6007,8 +7132,9 @@ void Coordinator::automatic_ingress(bool transfer) {
 void Coordinator::advance_products_and_exchange() {
     ScopedTime timing{metrics_.exchange_ns};
     const auto tick=world_->completed_tick_index();
-    const auto quota=config_.transfer_budget==0 ? 0U : std::max(1U,config_.transfer_budget/config_.limits.max_shards);
-    std::uint32_t remaining=config_.transfer_budget;
+    // Rubble of a shed island leaves at once: it has nothing left to ride on.
+    const auto quota=shed_cells_!=0 ? shed_cells_ : config_.transfer_budget==0 ? 0U : std::max(1U,config_.transfer_budget/config_.limits.max_shards);
+    std::uint32_t remaining=shed_cells_!=0 ? std::max(config_.transfer_budget,4U*shed_cells_) : config_.transfer_budget;
     for (auto& b:bodies_) {
         auto* shard=registry_.find(b.shard);
         if (!shard || !shard->chemistry_allowed()) continue;
@@ -6074,7 +7200,7 @@ Result Coordinator::ingest(const TransferRequest& r) {
     const auto domain=contact::motion_domain(*shard);
     const auto witness=contact::sand_pocket_witness(*shard,contact_pose(b->previous_pose),contact_pose(b->pose),
         {static_cast<double>(r.world_x)+.5,static_cast<double>(r.world_y)+.5},
-        contact::motion_envelope(domain,config_.max_translation_per_step,config_.max_rotation_per_step),domain);
+        motion_envelope(domain),domain);
     if (witness.outcome!=Outcome::Accepted || witness.slot!=r.cell || witness.incarnation!=r.incarnation) {
         const auto local=contact::to_local(contact::frame(contact_pose(b->pose)),
             {static_cast<double>(r.world_x)+.5,static_cast<double>(r.world_y)+.5});
@@ -6208,6 +7334,50 @@ Result Coordinator::reset(std::uint32_t scenario,std::uint64_t seed) {
     return finish({});
 }
 
+std::vector<std::pair<std::int64_t,std::int64_t>> Coordinator::loose_specks(std::uint32_t limit) const {
+    std::vector<std::pair<std::int64_t,std::int64_t>> found,group;
+    if (!attached_ || limit==0) return found;
+    const auto b=config_.world_bounds;
+    const auto hard=[&](std::int64_t x,std::int64_t y) {return resident(x,y) && MaterialRules::is_hard_surface(world_->stored_material(x,y));};
+    std::array<std::uint64_t,64> rows;
+    for (const auto& tile:terrain_) {
+        if (tile.rectangles.empty()) continue;
+        world_->hard_rows(tile.x,tile.y,rows);
+        for (int y=0;y<64;++y) for (auto bits=rows[static_cast<std::size_t>(y)];bits;bits&=bits-1) {
+            const auto x0=tile.x+std::countr_zero(bits),y0=tile.y+y;
+            // Only a cell with nothing solid before it in reading order can start a
+            // group, and only one that may crumble but is no piece's material.
+            if (!resident(x0,y0) || hard(x0-1,y0) || hard(x0,y0-1) || hard(x0-1,y0-1) || hard(x0+1,y0-1)) continue;
+            group.assign(1,{x0,y0});bool speck=x0>b.x && y0>b.y && x0+1<b.x+b.width && y0+1<b.y+b.height;
+            for (std::size_t next=0;next<group.size() && speck;++next) {
+                const auto [x,y1]=group[next];const auto material=world_->stored_material(x,y1);
+                speck=!material_mechanical::structural_supported(material) && material_mechanical::crumb(material)!=Material::Empty;
+                for (std::int64_t dy=-1;dy<=1 && speck;++dy) for (std::int64_t dx=-1;dx<=1 && speck;++dx) {
+                    const std::pair<std::int64_t,std::int64_t> at{x+dx,y1+dy};
+                    if (!hard(at.first,at.second) || std::find(group.begin(),group.end(),at)!=group.end()) continue;
+                    if (group.size()==limit) speck=false; else group.push_back(at);
+                }
+            }
+            if (speck) for (const auto& at:group) if (std::find(found.begin(),found.end(),at)==found.end()) found.push_back(at);
+        }
+    }
+    std::sort(found.begin(),found.end(),[](const auto& p,const auto& q) {return std::pair{p.second,p.first}<std::pair{q.second,q.first};});
+    return found;
+}
+
+// Between the World's own step and the next look at its ground, so clearing a few
+// drops takes no edit and no shape exchange of its own.
+void Coordinator::shatter_specks() {
+    for (const auto& [x,y]:loose_specks(kSpeckCells)) {
+        const auto before=inspect_world(x,y);const auto at=static_cast<std::uint64_t>(y-config_.world_bounds.y)*config_.world_bounds.width+static_cast<std::uint64_t>(x-config_.world_bounds.x);
+        const bool kept=survives(RubbleCause::Shed,at);
+        const Payload after=kept ? Payload{material_mechanical::crumb(before.material),0,material_mechanical::crumb_state(before.material),before.temperature} :
+            Payload{Material::Empty,0,0,before.temperature};
+        if (write_authored_world_cell(x,y,after).outcome!=Outcome::Accepted) {(void)quarantine({},"speck write refused after its scan");return;}
+        ++metrics_.shattered_specks;if (!kept) ++metrics_.rubble_lost;
+    }
+}
+
 const Snapshot& Coordinator::snapshot(bool include_world) {
     if (!world_) {
         snapshot_={};snapshot_.session=session_;snapshot_.world_incarnation=world_incarnation_;
@@ -6220,24 +7390,29 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
     // Edits can precede the next discovery pass. Never label an old catalogue
     // complete while new topology invalidations are waiting in World.
     refresh_admission(admission_.work_last);
-    rebuild_terrain();
+    rebuild_terrain(true);
     if (include_world) for (std::size_t at=0;at<materials_.size();++at)
         materials_[at]=static_cast<std::uint8_t>(world_->stored_material(b.x+static_cast<std::int64_t>(at%b.width),
             b.y+static_cast<std::int64_t>(at/b.width)));
     const auto memory=registry_.memory_usage();
     metrics_.world_bytes=world_->resident_cell_bytes();
     metrics_.coordinator_bytes=sizeof(Coordinator)+sizeof(Pending)+materials_.capacity()+proposed_mask_.capacity()*sizeof(std::uint16_t)+
-        (proposed_indices_.capacity()+accepted_edit_occupancy_.capacity()+reserved_destination_indices_.capacity()+ingress_exclusion_indices_.capacity())*sizeof(std::uint32_t)+
+        raster_verdicts_.capacity()*sizeof(Outcome)+
+        (raster_jobs_.capacity()+proposed_indices_.capacity()+index_scratch_.capacity()+body_rasters_.size()*static_cast<std::size_t>(config_.limits.max_area)*2U+accepted_edit_occupancy_.capacity()+reserved_destination_indices_.capacity()+ingress_exclusion_indices_.capacity())*sizeof(std::uint32_t)+
         discovery_->storage_bytes()+
         component_.capacity()*sizeof(std::uint32_t)+exposures_.capacity()*sizeof(Exposure)+
         (ingress_fences_.capacity()+ingress_fences_backup_.capacity()+motion_contacts_.fences.capacity())*sizeof(PocketFence)+
         motion_contacts_.exposures.capacity()*sizeof(Exposure)+motion_contacts_.actual.capacity()*sizeof(PoseSample)+
         fire_opportunities_.capacity()*sizeof(std::uint32_t)+
         ingress_proposals_.capacity()*sizeof(TransferRequest)+
-        receipts_.capacity()*sizeof(Receipt)+pending_->cells.capacity()*sizeof(Pending::Captured)+
+        receipts_.capacity()*sizeof(Receipt)+pending_->cells.capacity()*sizeof(Pending::Captured)+pending_->displaced.capacity()*sizeof(Pending::Displaced)+
         pending_->terrain.capacity()*sizeof(TerrainReceipt)+pending_->fragment_fences.capacity()*sizeof(PocketFence)+terrain_scratch_.capacity()+
         reserved_destinations_.capacity()+ingress_exclusion_.capacity()+relocations_.capacity()*sizeof(Relocation)+
         vacated_destinations_.capacity()*sizeof(std::uint32_t)+
+        entry_material_.capacity()+mask_words_.capacity()*sizeof(std::uint64_t)+tile_rows_.capacity()*sizeof(tile_rows_[0])+
+        facts_.size()*(sizeof(BodyFacts)+static_cast<std::size_t>(config_.limits.max_area)*(4U+2U*sizeof(BodyFacts::Run)))+
+        relief_step_.capacity()+relief_root_.capacity()*sizeof(std::uint16_t)+relief_sources_.capacity()*sizeof(ReliefSource)+
+        (relief_seen_.capacity()+relief_level_.capacity()+relief_later_.capacity()+relief_exits_.capacity())*sizeof(std::uint32_t)+
         protected_contact_sweeps_.capacity()*sizeof(ProtectedContactSweep)+
         protected_motion_claims_.capacity()*sizeof(ProtectedMotionClaim)+
         protected_motion_serial_scratch_.capacity()*sizeof(std::uint64_t)+

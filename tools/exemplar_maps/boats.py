@@ -6,9 +6,10 @@ def draw():
     m = Map('blackwater', 'Blackwater Nine', 2048, 1024); P, D, B, F = m.P, m.D, m.B, m.F
     m.about = 'P to play, W ahead, S astern. Keep up speed at the lock.'; m.fog, m.par = .34, .3
     # ---- far vista: a drowned hall of rock with a city hung inside it
-    cavern(F, 21, SYN, ('memory-mesh', 'fire-char', DEEP), 560); skyline(F, 640, 5, 90, 330, 'wet-asphalt', lit=.12); skyline(F, 700, 9, 40, 190, SOOT, lit=.08)
-    for x, h, r_ in ((420, 120, 44), (520, 70, 26), (1230, 150, 56), (1330, 90, 30), (1880, 130, 46)): mushroom(F, x, 640, h, r_)
-    waterfall(F, 905, 90, 34, 520, 3)
+    from overhang import dusk, city                                 # calm skies and stepped towers, shared with the city map
+    dusk(F, 0, 660, ('obsidian', 'coal', 'wet-asphalt', 'memory-mesh', 'lattice-tree', 'lantern-bloom'), 21); F.ell(1330, 330, 78, 78, 'puffball-colony').ell(1330, 330, 70, 70, 'soda-ash'); [F.rect(1220, 338+k*17, 230, 3+k, ('memory-mesh', 'lattice-tree')[k % 2]) for k in range(4)]
+    city(F, 640, 31, 90, 300, 'memory-mesh', lit=.03); city(F, 680, 32, 70, 230, 'fire-char', lit=.08, neon=.10); city(F, 720, 33, 40, 150, 'coal', w=(40, 110), lit=.10, neon=.2); F.rect(0, 700, 2048, 324, 'coal')
+    F.rect(905, 90, 34, 560, 'living-lattice'); [F.rect(905+k*5, 90+(k*37) % 60, 2, 520, ('puffball-colony', 'prism-flora')[k % 2]) for k in range(7)]
     # ---- Play rock: ceiling, bed, ends
     top = 86+rough(2048, 3, 34); top[760:1000] -= 40; P.over(top, DEEP); D.over(top+7, ROCK); stalactites(D, 60, 2000, top, 8, DEEP, long=90, w=18, every=44); vines(D, 40, 700, 92, 5, long=80, every=26); vines(D, 1120, 1690, 96, 6, long=110, every=22)
     bed = np.full(2048, 640.); bed[:800] = 604+rough(800, 7, 9); n = np.arange(2048)
@@ -46,6 +47,15 @@ def draw():
     room(B, D, 1104, 338, 180, 102, 'lab', 14); slab(D, 1098, 328, 192, 10); room(B, D, 1290, 300, 210, 140, 'garden', 15, wall=SOOT, panel=MATTE); slab(D, 1284, 290, 222, 10); room(B, D, 1506, 338, 190, 102, 'control', 16); slab(D, 1500, 328, 202, 10); room(B, D, 1110, 230, 120, 98, 'store', 17); slab(D, 1104, 220, 132, 10); rail(D, 1098, 328, 140); rail(D, 1284, 290, 222); rail(D, 1500, 328, 202)
     vat(D, 1590, 328, 80, 150, 8); vat(D, 1520, 328, 34, 70, 9, thing='small'); vat(D, 1560, 328, 22, 60, 10, thing='small'); sign(D, 1320, 262, 'DEEP CLINIC', CY, 2); sign(D, 1130, 196, 'KELP CO', LG if False else 'branchite', 3); spine(B, 1240, 130, 40, 208)
     for x in range(1112, 1690, 64): lampstrip(D, x, 456, 26, ('led-white', 'neon-cyan')[x % 2]); D.rect(x+30, 460, 2, 30+(x*3) % 40, 'cable-bundle')
+    # ---- scenery of the lower canal: an old embankment, its boathouses, what the tide left. None of it is Play
+    B.rect(1100, 508, 596, 300, 'slate'); B.rect(1100, 508, 596, 5, DRESS); B.rect(1100, 604, 596, 18, 'mossy-cobblestone').rect(1100, 622, 596, 200, 'verdigris-copper')
+    for x in range(1116, 1660, 116): B.poly([(x, 660), (x, 560), (x+14, 538), (x+42, 526), (x+70, 538), (x+84, 560), (x+84, 660)], DEEP); B.rect(x+30, 548, 24, 3, (AM, CY)[(x//116) % 2]).rect(x+92, 530, 14, 90, BOARD).rect(x+90, 526, 18, 5, PALE)
+    def moored(x, w, c): D.poly([(x, 612), (x+w, 612), (x+w-8, 626), (x+6, 626)], c).rect(x+2, 609, w-4, 3, BONE).rect(x+w//3, 598, w//4, 11, SHEET_).rect(x+w//3+2, 600, w//4-4, 5, 'dark-glass').rect(x+w//3+w//8, 586, 1, 12, 'steel-pipe'); D.rect(x+w//3+w//8-1, 584, 3, 3, AM)
+    SHEET_ = 'steel-plate@steel-matte'; moored(1236, 62, 'painted-steel'); moored(1400, 50, OXIDE); moored(1590, 70, 'verdigris-copper')
+    for x in range(1190, 1690, 88): D.rect(x, 594, 4, 30, 'oak-timber').rect(x-1, 592, 6, 3, BONE).rect(x, 612, 4, 12, MOSS)                                       # mooring posts, green to the tide line
+    for x in range(400, 800, 78): D.rect(x-1, 512, 16, 10, MOSS)
+    [D.rect(x, 596, 20, 3, CY) for x in range(420, 780, 120)]; [D.rect(x, int(bed[x])-4, 18, 3, (CY, 'branchite')[x % 2]) for x in range(1201, 1680, 95)]                    # lamps on the bed
+    B.rect(1726, 454, 298, 220, 'slate').rect(1726, 454, 298, 5, DRESS).rect(1726, 640, 298, 30, 'mossy-cobblestone'); [B.rect(x, 540, 34, 60, DEEP).rect(x+4, 546, 26, 3, AM) for x in range(1750, 2000, 62)]
     # sodium hopper drops behind you
     gauge(P, 1226, 446, 581); wire(P, (1226, 446), (1172, 446), (1172, 500), (1168, 500))
     P.rect(1130, 454, 4, 34, OXIDE).rect(1164, 454, 4, 34, OXIDE).rect(1134, 484, 30, 2, 'fusible-plate').rect(1134, 460, 30, 24, 'sodium').rect(1134, 486, 30, 1, 'quick-match').rect(1164, 486, 4, 1, 'quick-match').rect(1168, 486, 1, 13, 'quick-match').rect(1168, 499, 1, 1, 'glow-plug').rect(1168, 500, 1, 1, SYN); sign(D, 1112, 506, 'NA+', LR if False else MG, 2)

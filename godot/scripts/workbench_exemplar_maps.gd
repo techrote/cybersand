@@ -7,7 +7,14 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const ActorCatalog = preload("res://scripts/workbench_actor_catalog.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 const FOLDER := "res://data/exemplar_maps"
+# These turn over as they travel, and a carried tool keeps pointing at the mouse: aimed at the floor it props them up and
+# they stop dead. The maps hand them over with the existing "no tool" loadout. Pick another in Actor settings any time.
+const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 const MAPS := [
+	["overhang","Overhang · four-machine relay","A city hung over a drowned turbine hall. Roll, sail, drive and fly it: light the circuit and a real pump drains the road. Best with Lighting on."],
+	["tricks","Five Tricks · player rigs","Buggy, bike, runner, lander and barrel: one short signature trick each, handed over by the Course."],
+	["updraft","Updraft · every flyer","Pads, hoops and open sky for the whole flying roster. Choose another craft under Ride."],
+	["salvage","Salvage Yard · every ground machine","A flat road, then slopes, drops, sand and a jump. Choose another machine under Ride."],
 	["kernel","Deep Kernel · Afterimage","Fall through seven biomes of a dead mine to the machine at the bottom. Best with Lighting on."],
 	["gridlock","Gridlock Mine · Afterimage","Sixteen trapped rooms: market, haul road, hothouse, vault. Take the idol and run."],
 	["viaduct","Warhead Viaduct · tanks","The road behind you is wired to blow, and so is the one below."],
@@ -48,12 +55,14 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	for a: Dictionary in row.actors:
 		var actor: Dictionary = Setup.instance(str(a.model),setup.actors.size()+1,Vector2(a.x,a.y))
 		hand_over(actor)
+		if str(a.model) in ROLLERS: actor.control["usable_index"] = -1
 		if a.has("angle"): actor["spawn_rotation_degrees"] = float(a.angle)
 		if a.has("assist"): actor.pixelflyers.merge({"assistance":str(a.assist),"unlimited_energy":true,"impact_damage":false,"environment_damage":false},true) # a long climb, not a fuel or repair puzzle
 		setup.actors.append(actor)
 	setup.next_id = setup.actors.size()+1
 	setup.selected = 1 if not setup.actors.is_empty() else 0
 	Setup.stamp_looks(setup,true)
+	if row.has("equipment"): setup[Setup.EQUIPMENT_KEY] = Setup.Equipment.canonical(row.equipment)
 	if not row.route.is_empty(): setup[Setup.ROUTE_EVENTS] = row.route.duplicate(true)
 	var document: Dictionary = Document.default_document(size)
 	document.presentation.enabled = true

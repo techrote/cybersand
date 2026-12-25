@@ -1,0 +1,162 @@
+---
+title: ObjectShard under collapse
+status: Current
+document-kind: contract
+scope: Shared Structures in the Workbench; draft branch claude/collapse-theatre
+canonical-for: [objectshard-collapse, displaced-liquid, displacement-block, laying-and-crumbling, loose-piece-capacity, rubble-share]
+last-reviewed: 2026-12-24
+related-documents: [workbench-mechanical-material.md, cumulative-workbench-mechanics.md, ../operations/collapse-theatre.md]
+---
+
+# ObjectShard under collapse
+
+What loose pieces of real material do when there are many of them, they land in
+liquid, and they have to become part of the World again. Ownership is unchanged:
+one native World owns cells, one Rapier space owns motion, and every cell has
+one owner at a time.
+
+## Why did a slab in deep water stop the World?
+
+A sinking piece has to put the liquid in front of it somewhere. The planner
+looked for an empty cell within 64 cells of each displaced one. Under more than
+64 cells of liquid there is none, so the plan was refused and the World held.
+Nothing had been jammed: the free surface was simply further away.
+
+Displaced cells that find no empty cell nearby are now solved together
+(`relieve_displacement`). The search goes outward from all of them at once
+through connected movable material, and each connected group gets as many surface
+cells as it has cells to place. Between two liquids each layer moves up by one,
+so no parcel passes through another. Nothing crosses a wall or another piece.
+The search shares the plan's probe budget.
+
+## Why did lava leak out of a falling chamber?
+
+A chamber falls faster than the lava in it, so its ceiling pushes lava down and its
+floor drops away. The old rule sent a displaced cell to any cell the piece had just
+left, up to 64 away, and that was often outside. With `set_keep_sides` (on for
+ordinary Structures) a displaced cell is carried along by the face that reached it
+and takes the nearest free cell on the same side of the wall, in the piece's own
+frame. A liquid with no room beside it searches to its surface. A grain does the
+same within a bound that grows with how much must be placed, so that a pebble does
+not walk a whole heap. What still finds no room uses the old rule (`crowded_relocations`),
+so keeping sides can never bring the freeze back.
+
+## What happens to a piece that really is jammed?
+
+It stops; the World does not. When a pose has no legal place for the material in
+front of it, that piece alone goes back to its last committed pose, which is
+known to be legal, with half its speed the first time and none the second
+(`set_displacement_block`, armed only by the segment commit that can restore the
+solver). The solver body is restored to exactly that pose before the next step.
+A blocked piece is reported in `contact_arrests` with `confined`. A truly closed
+pocket still refuses; the native test that expected it still does.
+
+## How does a piece go back to the World?
+
+| Action | When | What happens |
+|---|---|---|
+| Return (unchanged) | At rest, on a quarter turn | Cells go back exactly where they are |
+| Lay | At rest at any angle, on hard ground | Three shears turn the piece onto the grid, one cell for one. Loose material in its way moves into the cells its body gives up. It is marked laid: it stays put although nothing ties it down, until a cell of it or beside it goes |
+| Shed | A part of at most `set_shed_limit` cells comes off | It never becomes a piece: it turns to rubble where it is |
+| Speck | Crumbs hang on nothing | Every `set_speck_pace` ticks they shatter |
+| Crumble | 64 cells or fewer, moving or not | Each cell becomes a grain: masonry to Stone, steel to Rust, glass to Cullet, timber to Ash |
+
+Returning, laying and crumbling are the same acknowledged transaction: the body is frozen, the World
+is written, the terrain is read back, and only then is the body slot released.
+Laying and crumbling happen only when something asks for them. A show may raise
+the size limit with `object_shard_set_crumble_limit`; cells under a neighbour's
+mask then come down at most 12 cells from where they were, or the whole request
+is refused.
+
+`set_rubble_keep` sets how many cells of every hundred that break are left as rubble,
+by what broke them: crushed, shed or cut. The rest is destroyed and counted. It is
+100 everywhere but in the theatre. Rubble made this way is Stone in state 2, which
+runs like a powder; built Stone keeps standing.
+
+## How many pieces may be loose?
+
+16 to 64, chosen when Structures starts (**Loose pieces**, or `body_slots` in
+`object_shard_attach`). Structures starts with 48. The arrays are sized once for the
+ceiling (`OwnerReadback::kBodySlots`); the bounding-box total, transfer and exposure
+budgets grow with the choice. The M5 laboratories still ask for 16.
+
+## What makes many pieces affordable?
+
+None of these changes a result. Each was checked by comparing every piece's pose
+on every turn of an 800-turn collapse, and the World's material ledger, with the
+code before it.
+
+- A piece is drawn into the grid by rows of equal local cells instead of testing
+  every cell of it against every World cell it might touch.
+- Occupancy is composed once a segment, at the new poses, instead of twice.
+- What the per-segment passes ask of a piece's material (fuel, open pockets,
+  outline) is worked out once per material revision.
+- Unchanged pieces share one frozen row between snapshots; unchanged terrain
+  tiles are neither rebuilt nor re-verified. Every terrain collider is still read
+  back from the solver once before each step.
+- Losing a surface cell of a part tied to the canvas edge no longer walks the
+  whole part, if what surrounds the cell still touches itself around it.
+
+These are opt-in, because they do change a result or a contract:
+
+- `object_shard_set_geometry_pace(ticks)`: a piece that lost at most 12 cells may
+  wait up to that many ticks for its new collision cover. Cells, inventory,
+  occupancy and chemistry stay exact; only the solver's outline and mass lag.
+  A piece already in two islands never waits.
+- With a pace set, unchanged rectangles keep their solver slot. The compact route
+  names shapes by their place in the cover, so it restores that order first.
+- `overlap_alone` on the Structures controller: a scenario without actors lets
+  the World step on its worker while the frame before it is drawn. Work between
+  turns then belongs in `turn_finished`.
+
+- With a pace set, every piece that is due reshapes on the same turn, and small bites
+  out of the ground wait for it too. A survey for loose parts waits half a pace.
+- Several small parts that turn to rubble in a row share one read of the pieces.
+- **One World update a turn** (Structures panel, on). The solver still takes its
+  segments one after another, but the World makes room for the pieces once, where
+  they end (`object_shard_set_motion_share`), because it moves once a turn itself.
+  Two scripted mine routes ended in the same poses either way, for 20 to 30% less a
+  turn. `--structures-each-segment` or the switch puts the old way back. A piece that
+  is jammed goes back to where the turn began, not the segment.
+
+The survey for loose parts keeps a record of what stands. A cell lost from it or added
+to it changes the record in place when the cells around it settle the matter; before,
+either walked the whole bedrock again, about 100,000 cells. What is left to walk runs on
+the World's worker after its tick. Small losses wait for each other for half the pace.
+
+A pose set on a loose piece now reaches the solver at once. Before, it arrived at
+the end of the frame, so the result depended on how many turns shared a frame.
+
+## What are the limits?
+
+- 64 loose pieces, 16,384 cells of bounding box each.
+- 131,072 cells of bounding box together for every 16 pieces allowed.
+- A cover of more than 512 rectangles bridges small pits instead of failing the
+  World. Cells, mass and occupancy stay exact; only the solver's outline is coarser.
+- Loose pieces rest on the canvas edge instead of leaving it.
+- Laid pieces that touch become one part of the World. Something that must still
+  fall has to be parted from them first.
+
+## What differs on Windows without an OpenGL driver?
+
+Windows then draws through ANGLE, which rewrites each shader for Direct3D. A palette
+programme takes it half a minute or more to compile, inside one frame, so the World alone
+gets one there. Loose pieces keep the plain shaded pictures instead of the World's own
+grain and looks, and the brush preview shows tints instead of the finished picture. The
+motion, the materials and the rules are the same. The driver name decides it
+(`CyberPaletteShader.uses_bounded_crossfade`); OpenGL and Vulkan are not affected.
+
+## Which tests hold this?
+
+- `native/tests/test_object_shard_coordinator.cpp`: rising liquid, laying at any
+  angle, crumbling, crushing between neighbours, drawn cells against a
+  square-by-square reference, overdue splits; `…_displacement_block.inc`: jams.
+- `native/tests/test_object_shard_admission.cpp`: the record kept in place, with cells
+  lost and gained, against a full search and a plain flood fill.
+- The same file: `a_falling_chamber_keeps_its_liquid`, `workers_draw_the_same_mask`,
+  `loose_specks_are_only_crumbs_on_nothing`, `crushed_stone_slumps_and_built_stone_stands`.
+- `godot/tests/test_workbench_rubble_forces.gd` (`--case=shove|thrust|torque|struck|buried`):
+  a machine moves the wreck and the wreck moves, stops or buries the machine, each
+  against the same run without the other.
+- `godot/tests/test_workbench_wet_falls.gd`: one, eight and twelve slabs into
+  liquid, twice each, with a later cut (`--case=eight`, `--case=twelve`).

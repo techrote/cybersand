@@ -456,7 +456,85 @@ void pending_relevant_work_stays_with_world_without_blocking_unrelated_component
     CHECK(coordinator.registry().inventory_counts().structural==9);
 }
 }
+// A part tied to the edge loses and gains surface cells without a new search. After every
+// batch the catalogue must be the one a full search finds, and both must agree
+// with a plain flood fill of the image: same parts, sizes, bounds and reasons.
+void lost_surface_cells_leave_the_same_catalogue() {
+    constexpr std::uint32_t W=160,H=96;
+    std::mt19937 random(24);
+    std::uint64_t peeled=0,grafted=0,quick_work=0,full_work=0;
+    for (int scene=0;scene<6;++scene) {
+        std::vector<std::uint8_t> solid(W*H);
+        const auto fill=[&](unsigned x,unsigned y,unsigned w,unsigned h) {for (auto j=y;j<y+h;++j) for (auto i=x;i<x+w;++i) solid[j*W+i]=1;};
+        fill(0,84,W,12);fill(20,20,6,64);fill(60,20,6,64);fill(100,20,6,64);
+        for (unsigned y=20;y<84;y+=16) fill(16,y,96,3);
+        fill(130,60,20,6);fill(130,40,4,4); // Two that hang free.
+        const Limits limits{16,16384,65536,512};
+        ComponentDiscovery quick({0,0,W,H},limits,true),full({0,0,W,H},limits,true);
+        const auto material=[&](std::uint32_t at) {return solid[at] ? Material::Concrete : Material::Empty;};
+        for (std::uint32_t at=0;at<W*H;++at) if (solid[at]) {quick.invalidate(at);full.invalidate(at);}
+        const auto settle=[&] {
+            while (!quick.complete()) quick_work+=quick.advance(4096,0,material);
+            while (!full.complete()) full_work+=full.advance(4096,0,material);
+        };
+        settle();
+        for (int round=0;round<120;++round) {
+            std::vector<std::uint32_t> lost;
+            const auto take=[&](std::uint32_t at) {if (solid[at]) {solid[at]=0;lost.push_back(at);}};
+            if (round%5==4) { // A slot through whatever is there, as a cut makes.
+                const auto x=random()%(W-8),y=random()%(H-8);const bool down=random()%2;
+                for (unsigned i=0;i<8;++i) for (unsigned j=0;j<2;++j) take(down ? (y+i)*W+x+j : (y+j)*W+x+i);
+            } else for (int tries=0;tries<400 && lost.size()<14;++tries) { // Surface cells, as acid takes them.
+                const auto x=1+random()%(W-2),y=1+random()%(H-2),at=y*W+x;
+                if (solid[at] && (!solid[at-1] || !solid[at+1] || !solid[at-W] || !solid[at+W] || random()%40==0)) take(at);
+            }
+            // Lava that sets and roots that grow: cells on a surface, a few in the open.
+            if (scene%2) for (int tries=0;tries<400 && lost.size()<24;++tries) {
+                const auto x=1+random()%(W-2),y=1+random()%(H-2),at=y*W+x;
+                if (solid[at] || std::find(lost.begin(),lost.end(),at)!=lost.end()) continue;
+                if (solid[at-1] || solid[at+1] || solid[at-W] || solid[at+W] || random()%60==0) {solid[at]=1;lost.push_back(at);}
+            }
+            std::shuffle(lost.begin(),lost.end(),random);
+            for (const auto at:lost) {
+                const bool here=solid[at]!=0;
+                quick.structure_changed(at,here);full.structure_changed(at,here);
+                if (!(here ? quick.graft(at,[&](std::uint32_t next) {return solid[next]!=0;}) : quick.peel(at))) quick.invalidate(at);
+                full.invalidate(at);
+            }
+            settle();
+            const auto listed=[](const ComponentDiscovery& from) {
+                std::vector<std::array<std::uint32_t,7>> out;
+                for (const auto root:from.roots()) {const auto& c=from.candidate(root);out.push_back({c.canonical,c.cells,c.min_x,c.min_y,c.max_x,c.max_y,static_cast<std::uint32_t>(c.reason)});}
+                std::sort(out.begin(),out.end());return out;
+            };
+            CHECK(listed(quick)==listed(full));
+            std::vector<std::array<std::uint32_t,2>> found,reference;
+            for (const auto root:quick.roots()) found.push_back({quick.candidate(root).canonical,quick.candidate(root).cells});
+            std::sort(found.begin(),found.end());
+            std::vector<std::uint8_t> seen(W*H);std::vector<std::uint32_t> open;
+            for (std::uint32_t start=0;start<W*H;++start) if (solid[start] && !seen[start]) {
+                open.assign(1,start);seen[start]=1;std::uint32_t cells=0;
+                while (!open.empty()) {
+                    const auto at=open.back();open.pop_back();++cells;
+                    const auto visit=[&](std::uint32_t next) {if (solid[next] && !seen[next]) {seen[next]=1;open.push_back(next);}};
+                    if (at%W) visit(at-1);
+                    if (at%W+1<W) visit(at+1);
+                    if (at>=W) visit(at-W);
+                    if (at+W<W*H) visit(at+W);
+                }
+                reference.push_back({start,cells});
+            }
+            CHECK(found==reference);
+        }
+        peeled+=quick.peeled_cells();grafted+=quick.grafted_cells();
+    }
+    std::printf("Surface cells: %llu lost and %llu gained without a search; %llu cells walked instead of %llu\n",static_cast<unsigned long long>(peeled),static_cast<unsigned long long>(grafted),
+        static_cast<unsigned long long>(quick_work),static_cast<unsigned long long>(full_work));
+    CHECK(peeled>1000 && grafted>1000 && quick_work*4U<full_work*3U);
+}
+
 int main() {
+    lost_surface_cells_leave_the_same_catalogue();
     simultaneous_fragments_prefer_large_structure();
     discovery_budget_is_resumable();
     ordinary_irregular_edits_match_independent_connectivity();

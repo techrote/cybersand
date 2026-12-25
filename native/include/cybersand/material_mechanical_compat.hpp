@@ -66,8 +66,28 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
 }
 // What a detached body may give back to the World: flame, smoke and the ash of its own wood.
 [[nodiscard]] constexpr bool shard_product(Material m) noexcept {
-    return m == Material::Fire || m == Material::Smoke || m == Material::Ash;
+    return m == Material::Fire || m == Material::Smoke || m == Material::Ash ||
+        m == Material::Stone || m == Material::Rust || m == Material::Cullet; // Rubble of a shed island.
 }
+// What a scrap too small to matter as a body crumbles into, one cell for one:
+// masonry to stone rubble, steel to rust, glass to cullet, timber to ash. These
+// are ordinary falling powders; from then on the World's own laws move them.
+[[nodiscard]] constexpr Material crumb(Material m) noexcept {
+    switch (m) {
+    case Material::Wood: case Material::CharredTimber: return Material::Ash;
+    case Material::SteelPlate: case Material::PaintedSteel: case Material::CorrugatedSteel:
+    case Material::SteelGrating: return Material::Rust;
+    case Material::ChemicalGlass: case Material::DarkGlass: case Material::Glass: return Material::Cullet;
+    case Material::Insulation: return Material::Ash;
+    default: return structural_supported(m) ? Material::Stone : Material::Empty;
+    }
+}
+// Stone falls straight down and never sideways, so it stacks into columns: right
+// for a bed of it, wrong for rubble. Rubble carries this state, and the Stone rule
+// lets such a grain fall and slide like any other powder. Painted Stone (0) and
+// Stone made by events (1) keep the rule they had.
+inline constexpr std::uint8_t kStoneRubble = 2U;
+[[nodiscard]] constexpr std::uint8_t crumb_state(Material m) noexcept { return crumb(m) == Material::Stone ? kStoneRubble : 0U; }
 // Detached wood burns under the shared fuel law; doused wood stays as Charred Timber.
 [[nodiscard]] constexpr bool shard_fuel(Material m) noexcept {
     return m == Material::Wood || m == Material::CharredTimber;

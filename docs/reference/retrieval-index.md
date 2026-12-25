@@ -952,3 +952,29 @@ production-default promotion.
 | How is the view sized, and how do I get fullscreen? | [Display](../architecture/material-light-and-texture.md#how-big-is-a-cell-on-screen) |
 
 [Full material pass questions](retrieval-questions-full-material.json) are additive.
+
+## Visual overhaul, machine art and annexes — 2026-12-23
+
+| Question | Canonical route |
+|---|---|
+| How are machines drawn, and does their art affect physics? | [Machine art](../architecture/machine-art-and-light.md#how-is-a-machine-drawn-and-what-stays-authoritative) |
+| How does a machine take lamp colour without looking see-through? | [Lamp colour](../architecture/machine-art-and-light.md#how-does-a-machine-take-light-without-becoming-see-through) |
+| How is Overhang played, and is its water really pumped? | [Overhang](../operations/visual-overhaul.md#what-is-overhang-and-how-is-it-played) |
+| How do I see a stamp before placing it, or check that a machine fits? | [Artist tools](../operations/visual-overhaul.md#what-can-an-artist-do-now-that-was-hard-before) |
+| Which machines work, and which are limited? | [Roster status](machine-roster-status.md) |
+
+## Collapse Theatre and ObjectShard under load — 2026-12-24
+
+| Question | Canonical route |
+|---|---|
+| How do I watch the tower fall, slow it down or see a moment again? | [Watching](../operations/collapse-theatre.md#how-do-i-watch-it) |
+| Is the collapse scripted? | [What decides what](../operations/collapse-theatre.md#what-is-decided-and-by-what) |
+| Why did a slab in deep water stop the World, and what happens now? | [Displaced liquid](../architecture/objectshard-under-collapse.md#why-did-a-slab-in-deep-water-stop-the-world) |
+| What happens to a loose piece that is really jammed? | [Jams](../architecture/objectshard-under-collapse.md#what-happens-to-a-piece-that-really-is-jammed) |
+| Can a loose piece go back to the World at any angle, or become rubble? | [Going back](../architecture/objectshard-under-collapse.md#how-does-a-piece-go-back-to-the-world) |
+| How many loose pieces can there be, and how large? | [Limits](../architecture/objectshard-under-collapse.md#what-are-the-limits) |
+| How do I make oil, acid or lava fall fast and find their level? | [Quick liquids](../architecture/quick-liquids.md#why-did-oil-acid-and-lava-look-slow) |
+| How do plants cling to a Strata layer, or fall when their floor goes? | [Growth in mid-air](../architecture/quick-liquids.md#what-does-growth-do-when-its-room-has-gone) |
+| How much of what breaks is left as rubble? | [Going back](../architecture/objectshard-under-collapse.md#how-does-a-piece-go-back-to-the-world) |
+
+[Collapse Theatre questions](retrieval-questions-collapse-theatre.json) are additive.
