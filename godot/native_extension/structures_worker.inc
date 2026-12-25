@@ -76,8 +76,10 @@ struct CyberNativeCellWorld::StructuresWorker
                     failure = "motion census refused";
                 else if (coordinator->after_owner_world_tick().outcome != Outcome::Accepted)
                     failure = "post-tick Structures service refused";
-                else
+                else {
                     coordinator->survey_ahead();
+                    coordinator->strain_tick();
+                }
                 if (!failure && hulls.owners_end) {
                     const auto begin = std::chrono::steady_clock::now();
                     for (std::size_t i = 1; i < hulls.owners_end; ++i) {

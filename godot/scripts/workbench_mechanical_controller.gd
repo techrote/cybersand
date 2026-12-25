@@ -544,6 +544,36 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 	if strength: _give_way()
 	turn_finished.emit()
 
+# ---- the collapse preset. One place for how a World that is coming down is solved, so
+# that the Collapse Theatre, a tower and any other map behave alike.
+const Quick = preload("res://scripts/quick_liquids.gd")
+const COLLAPSE := {"geometry_pace":8,"together":true,"crumble":4096,"shed":160,"specks":6,"rubble":[40,30,40],"quick":true,"one_update":true,"slices":[140.0,330.0,540.0],
+	"loose":[[13,5],[29,5],[213,5],[134,2],[14,3]]} # Stone rubble, rust, cullet, ash and dust: cells a turn each may fall.
+const SCRAP := 64.0        # Cells. What is lighter does not set the pace of the solver.
+var collapse := {}         # The preset in use, or nothing.
+
+## Returns whether the engine clears small hanging scraps by itself.
+func use_collapse(changes: Dictionary = {}) -> bool:
+	collapse = COLLAPSE.merged(changes,true)
+	material.set_geometry_pace(collapse.geometry_pace,collapse.together)
+	material.set_crumble_limit(collapse.crumble)
+	material.set_shed_limit(collapse.shed)
+	var specks: bool = material.set_speck_pace(collapse.specks)
+	Quick.apply(material._world,collapse.quick,collapse.quick)
+	for row: Array in collapse.loose: material._world.set_swift_fall(row[0],row[1] if collapse.quick else 0,0)
+	material.set_rubble_keep(collapse.rubble[0],collapse.rubble[1],collapse.rubble[2])
+	return specks
+
+
+## A turn is one sixtieth of a second however it is divided. Divide it so that no
+## corner of the fastest piece crosses more than about a cell and a half a step, with
+## room for what one more turn of falling adds. Machines are tuned for four.
+func fit_steps(fastest: float, machines: bool) -> void:
+	var s: Array = collapse.slices
+	segment_count = 4 if machines else 1 if fastest < s[0] else 2 if fastest < s[1] else 3 if fastest < s[2] else 4
+	one_update = collapse.one_update
+
+
 # ---- general strength. Anything solid carries what rests on it and gives where it is
 # weakest. The World as it stood when this was turned on is what is meant to stand.
 var strength := false
@@ -563,9 +593,11 @@ func _give_way() -> void:
 	if not active() or material.pending(): return
 	var world: Object = material._world
 	var now := {}
+	var fastest := 0.0
 	for shard: Dictionary in material._frame.get("shards",[]):
 		if not shard.get("has_body",false): continue
 		var speed := Vector2(shard.vx,shard.vy)
+		if float(shard.mass) > SCRAP: fastest = maxf(fastest,speed.length()+absf(float(shard.angular_velocity))*Vector2(shard.width,shard.height).length()*0.5)
 		now[int(shard.id)] = speed
 		if not _speeds.has(int(shard.id)): continue
 		var lost: Vector2 = _speeds[int(shard.id)]+Vector2(0,2.6)-speed
@@ -574,6 +606,7 @@ func _give_way() -> void:
 		var weight: float = float(shard.mass)*lost.length()*IMPACT
 		for i: int in 3: world.object_shard_strike(Vector2(box.position.x+box.size.x*(0.2+0.3*i),box.end.y+2.0),weight/3.0)
 	_speeds = now
+	if not collapse.is_empty(): fit_steps(fastest,_actors != null)
 	var cells: PackedInt32Array = world.object_shard_fractures(FRACTURES)
 	if cells.is_empty(): return
 	var list: Array = []

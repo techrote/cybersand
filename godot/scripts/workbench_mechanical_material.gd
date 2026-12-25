@@ -8,7 +8,7 @@ const MaterialOwner = preload("res://scripts/object_shard_owned_session.gd")
 const MAX_WORLD_SIDE: int = 8192
 const MAX_WORLD_CELLS: int = 16777216
 const MAX_SEGMENTS: int = 16
-const MAX_EDIT_CELLS: int = 4096
+const MAX_EDIT_CELLS: int = 16384
 const MAX_SUPPORT_CELLS: int = 256
 # What can be part of a loose piece. The engine's rule decides; nothing here keeps a list.
 static var COHERENT_MATERIAL_IDS: Array = Array(ClassDB.class_call_static("CyberNativeCellWorld","structural_materials"))

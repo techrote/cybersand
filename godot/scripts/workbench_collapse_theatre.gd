@@ -396,13 +396,7 @@ func _opening() -> void:
 		ctl().enable_from_drive()
 		return
 	slots = int(ctl().material._owner._body_capacity) # What the World really has.
-	ctl().material.set_geometry_pace(8,together)
-	ctl().material.set_crumble_limit(4096)
-	ctl().material.set_shed_limit(shed)
-	_specks_alone = ctl().material.set_speck_pace(SPECKS_EVERY)
-	QuickLiquids.apply(ctl().material._world,swift,swift)
-	for row: Array in LOOSE: ctl().material._world.set_swift_fall(row[0],row[1] if swift else 0,0)
-	ctl().material.set_rubble_keep(rubble.x,rubble.y,rubble.z)
+	_specks_alone = ctl().use_collapse({"together":together,"shed":shed,"quick":swift,"rubble":[rubble.x,rubble.y,rubble.z],"slices":slices,"one_update":one_update})
 	_stood = ctl().material._world.get_cells() # What was here before anything fell.
 	_apply_growth()
 	ctl().spectated = not piloted()
@@ -461,19 +455,14 @@ func _turn_finished() -> void:
 	_before_edits(tick)
 	_let_go(model.advance())
 	_one_edit(tick)
-	var steps: int = _substeps() if not staffed() else 4 # Machines are tuned for four.
-	ctl().segment_count = steps
-	ctl().one_update = one_update
+	ctl().fit_steps(_fastest(),staffed())
 	if not crew.members.is_empty() and is_instance_valid(wb.host.physical_actor_session): crew.step(wb.host.physical_actor_session,tick,wb.pilot_id())
 
 
-# A turn is one sixtieth of a second however it is divided. Divide it so that no
-# corner of the fastest piece crosses more than about a cell and a half a step,
-# with room for what one more turn of falling adds.
-func _substeps() -> int:
+func _fastest() -> float:
 	var fastest := 0.0
 	for piece: Dictionary in pieces.values(): if float(piece.get("mass",0.0)) > SCRAP: fastest = maxf(fastest,float(piece.get("reach",0.0)))
-	return 1 if fastest < slices[0] else 2 if fastest < slices[1] else 3 if fastest < slices[2] else 4
+	return fastest
 
 
 func _shards() -> Array:

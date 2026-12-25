@@ -804,8 +804,9 @@ Dictionary CyberObjectShardLab::acknowledge(const Dictionary& receipt) {
         !field(receipt, "geometry_revision", ack.geometry_revision) || !field(receipt, "mask_digest", ack.mask_digest) ||
         !field(receipt, "shape_digest", ack.shape_digest)) return refusal("InvalidAcknowledgementIdentity");
     const Array rows = receipt.get("chunks", Array());
-    if (rows.size() > 256) return refusal("TerrainReceiptCapacity");
-    std::array<os::TerrainReceipt, 256> terrain{};
+    // One 64 by 64 tile each: the whole of the largest World.
+    if (rows.size() > static_cast<std::int64_t>(os::kMaximumAttachedCells / 4096U)) return refusal("TerrainReceiptCapacity");
+    std::vector<os::TerrainReceipt> terrain(static_cast<std::size_t>(rows.size()));
     for (std::int64_t index = 0; index < rows.size(); ++index) {
         if (rows[index].get_type() != Variant::DICTIONARY) return refusal("InvalidTerrainReceipt");
         const Dictionary row = rows[index];

@@ -21,7 +21,7 @@ inline constexpr std::uint32_t kMaximumArea = 262'144;
 inline constexpr std::uint32_t kMaximumShapes = 4'096;
 // A live edit is bounded independently of a body's storage area. Geometry and
 // connectivity are rebuilt once for this entire owner-local cell set.
-inline constexpr std::uint32_t kMaximumEditCells = 4'096;
+inline constexpr std::uint32_t kMaximumEditCells = 16'384;
 
 enum class Outcome : std::uint8_t {
     Accepted, Invalid, Stale, Capacity, Unsupported, Busy, Fenced, Expired,

@@ -184,6 +184,7 @@ var route: Control
 var demolition: Control
 var theatre: Control
 var towers: Control
+var breakable: Control
 
 
 
@@ -611,6 +612,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	theatre.mount(self)
 	towers = preload("res://scripts/workbench_towers.gd").new()
 	towers.mount(self)
+	breakable = preload("res://scripts/workbench_breakable.gd").new()
+	breakable.mount(self)
 	helm = preload("res://scripts/workbench_helm.gd").new()
 	helm.mount(self)
 	register_actor_interpolation()
@@ -3097,6 +3100,7 @@ func _world_input(event: InputEvent) -> void:
 	if modal_input_blocked(): return
 	if is_instance_valid(demolition) and demolition.world_input(event): return
 	if is_instance_valid(towers) and towers.world_input(event): return
+	if is_instance_valid(breakable) and breakable.world_input(event): return
 	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active() \
 			and host.workbench_mechanics.world_input(event): return
 	if _camera_world_input(event): return

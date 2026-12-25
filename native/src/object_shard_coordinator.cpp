@@ -8,6 +8,7 @@
 #include "cybersand/interaction_rules.hpp"
 
 #include <algorithm>
+#include <cstdio>
 #include <atomic>
 #include <chrono>
 #include <cmath>
@@ -2507,6 +2508,12 @@ Result Coordinator::acknowledge(const Acknowledgement& a) {
         if (result==Outcome::Accepted) result=commit_prepared();
         if (result!=Outcome::Accepted) return finish({result,a.shard,a.transaction,shard->phase()});
         b->has_body=true;
+        if (shard->area()>kUsualPieceArea) {
+            // The one place a slot grows: a piece this large is born here, while the World waits for it anyway.
+            const auto slot=static_cast<std::size_t>(b-bodies_.data());const auto room=static_cast<std::size_t>(shard->area());
+            if (slot<body_rasters_.size()) body_rasters_[slot].cells.reserve(room*2U);
+            if (slot<facts_.size()) {auto& f=facts_[slot];f.cells.reserve(room*2U);f.runs.reserve(room*2U);f.openings.reserve(room/6U+1U);f.pockets.reserve(room/3U+1U);}
+        }
     } else if (a.kind==AckKind::TerrainInstalled) {
         if (shard->phase()!=Phase::CommittedInactive || a.terrain.size()!=pending_->terrain.size())
             return finish({Outcome::Stale,a.shard,a.transaction});
@@ -2514,7 +2521,13 @@ Result Coordinator::acknowledge(const Acknowledgement& a) {
             if (a.terrain[i]!=pending_->terrain[i]) return finish({Outcome::Stale,a.shard,a.transaction,shard->phase(),"terrain was not installed exactly"});
         (void)registry_.advance(a.shard,Phase::CommittedInactive,Phase::TerrainInstalled);
         const auto result=rebuild_mask(false);
-        if (result!=Outcome::Accepted) return quarantine(a.shard,"postcommit mask application refused; inventory retained");
+        if (result!=Outcome::Accepted) {
+            static thread_local char why[200];
+            std::snprintf(why,sizeof why,"postcommit mask application refused; inventory retained (outcome %d, %s %s, mask %zu of %zu, displaced %zu of %zu)",
+                static_cast<int>(result),motion_diagnostic_.stage ? motion_diagnostic_.stage : "-",motion_diagnostic_.predicate ? motion_diagnostic_.predicate : "-",
+                proposed_indices_.size(),proposed_indices_.capacity(),relocations_.size(),relocations_.capacity());
+            return quarantine(a.shard,why);
+        }
         (void)registry_.advance(a.shard,Phase::TerrainInstalled,Phase::MaskApplied);
         (void)registry_.advance(a.shard,Phase::MaskApplied,Phase::ReadyToActivate);
     } else if (a.kind==AckKind::BodyActivated) {
