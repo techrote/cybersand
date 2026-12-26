@@ -370,6 +370,10 @@ public:
     [[nodiscard]] std::uint8_t stored_finish(std::int64_t x, std::int64_t y) const noexcept;
     bool set_finish(std::int64_t x, std::int64_t y, std::uint8_t finish);
     void copy_finishes(RectI64 region, std::span<std::uint8_t> out) const;
+    // The same for a caller that keeps its copy of `region`: only chunks whose looks changed
+    // since its last call are written, and a few others in turn. One such caller a World;
+    // false asks it for a zeroed plane first.
+    [[nodiscard]] bool refresh_finishes(RectI64 region, std::span<std::uint8_t> kept, bool fresh);
     [[nodiscard]] std::uint64_t finish_revision() const noexcept {
         return finish_revision_.value.load(std::memory_order_relaxed);
     }
@@ -680,6 +684,9 @@ public:
     [[nodiscard]] std::uint64_t hard_surface_revision() const noexcept;
     // Serialized owner query; nullptr when disabled. Never retain across reset.
     [[nodiscard]] const PhysicsTotals* physics_diagnostics() const noexcept;
+    // Stops the event counts of a World that has them, or lets them go on. They cost a table
+    // entry for every visit of every loose cell; what they said stays readable.
+    void count_physics(bool on) noexcept { physics_counting_ = on; }
 
     // Opt-in Stage-3 read-only observations. These never authorize simulation
     // skipping and expose immutable values rather than live World storage.
@@ -975,6 +982,7 @@ private:
     std::unique_ptr<ParallelState> parallel_;
     std::unique_ptr<TransientObstacleState> transient_obstacles_;
     std::unique_ptr<PhysicsTotals> physics_totals_;
+    bool physics_counting_ = true;
     std::unique_ptr<soliding::SettledWorldDiscoveryCoordinator> settled_discovery_;
     std::unique_ptr<PressureState> pressure_;
     std::unique_ptr<WaveState> wave_;
@@ -1108,6 +1116,8 @@ private:
         FinishRevision& operator=(FinishRevision&& other) noexcept { value.store(other.value.load()); return *this; }
         void bump() noexcept { value.fetch_add(1U, std::memory_order_relaxed); }
     } finish_revision_;
+    bool finishes_kept_ = false; // Somebody keeps a copy; see refresh_finishes.
+    std::size_t finishes_turn_ = 0;
     bool clear_finish(Chunk& chunk, const Address& target) noexcept;
     // True for construction/destructive reset and as a conservative recovery
     // when storage geometry cannot be represented by aligned 64x64 tile bits.
@@ -1164,6 +1174,22 @@ private:
     std::uint32_t wave_settle_after_ = 0;
     static constexpr std::int32_t kSettleDampShift = 8, kSettleStick = 2048, kSettleHead = 8, kSettleLidShift = 4;
     std::array<std::uint8_t, 256> may_run_{}; // By material, renewed every tick.
+    // Most loose cells find nothing to do when they are visited. For the materials whose rule
+    // is only to fall, rise, spread and answer what touches them, that can be read off the
+    // cells around: see at_rest(). One table for each such material the World holds, renewed
+    // every tick, says of every neighbour whether it is quiet (1), holds from below (2) or
+    // from above (4), and is there at all (8). `rest_slot_`: which table, or none.
+    struct RestTable {
+        std::array<std::uint8_t, 256> beside{};
+        std::uint8_t above = 0, side = 0, below = 0; // what is needed of each
+        std::int16_t state_b = -1;                   // the only one it may have, or any
+    };
+    static constexpr std::size_t kRestTables = 24;
+    std::array<RestTable, kRestTables> rest_tables_{};
+    std::array<std::uint8_t, 256> rest_slot_{};
+    void renew_rest_tables() noexcept;
+    [[nodiscard]] bool at_rest(const RestTable& table, const Chunk& chunk, std::int32_t local_x, std::int32_t local_y,
+        std::int64_t world_x, std::int64_t world_y) const noexcept;
     RectI64 growth_anchor_region_{};
     std::vector<std::uint8_t> growth_anchor_, growth_seen_;
     std::vector<std::uint32_t> growth_marked_; // Every cell whose growth_seen_ may not be zero.

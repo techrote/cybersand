@@ -79,6 +79,7 @@ struct CyberNativeCellWorld::StructuresWorker
                 else {
                     coordinator->survey_ahead();
                     coordinator->strain_tick();
+                    coordinator->prepare_ahead();
                 }
                 if (!failure && hulls.owners_end) {
                     const auto begin = std::chrono::steady_clock::now();

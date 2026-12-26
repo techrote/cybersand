@@ -383,7 +383,9 @@ Dictionary CyberObjectShardLab::attach_owner_world(cybersand::World& world, os::
 Dictionary CyberObjectShardLab::after_owner_tick() {
     if (!owned() || !coordinator_->same_world_attached(coordinator_->world()))
         return refusal("SameWorldOwnerRequired");
-    const auto closed=coordinator_->after_owner_world_tick();coordinator_->strain_tick();return result(closed);
+    const auto closed=coordinator_->after_owner_world_tick();
+    if (closed.outcome==os::Outcome::Accepted && coordinator_->survey_share()!=0) coordinator_->survey_ahead();
+    coordinator_->strain_tick();return result(closed);
 }
 
 Dictionary CyberObjectShardLab::reset(std::int64_t scenario, std::int64_t seed) {
@@ -861,14 +863,18 @@ Array CyberObjectShardLab::export_terrain(std::span<const os::TerrainChunk> chun
     Array next;
     next.resize(static_cast<int64_t>(chunks.size()));
     terrain_values_.resize(chunks.size());
+    ++terrain_version_; terrain_rectangles_ = 0;
+    if (!same_grid) terrain_row_versions_.assign(chunks.size(), terrain_version_);
     for (std::size_t i = 0; i < chunks.size(); ++i) {
         const auto& chunk = chunks[i];
         auto& old = terrain_values_[i];
+        terrain_rectangles_ += chunk.rectangles.size();
         if (same_grid && old.identity == chunk.identity && old.x == chunk.x && old.y == chunk.y &&
                 old.rectangles == chunk.rectangles) {
             next[static_cast<int64_t>(i)] = static_cast<const Array&>(terrain_export_)[static_cast<int64_t>(i)];
             continue;
         }
+        terrain_row_versions_[i] = terrain_version_;
         Dictionary row = terrain_identity(chunk.identity);
         row["session"] = static_cast<std::int64_t>(session);
         PackedInt32Array rectangles;
@@ -1014,6 +1020,7 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
         const Array grid = export_terrain(source.terrain_chunks, source.session, source.world_incarnation);
         // Public evidence, including every pending custody barrier, remains
         // independently editable. Only the private sync uses frozen containers.
+        output["terrain_version"] = static_cast<std::int64_t>(terrain_version_); output["terrain_rectangles"] = static_cast<std::int64_t>(terrain_rectangles_);
         output["terrain_chunks"] = frozen || (shared_grid && !full_evidence) ? grid : grid.duplicate(true);
         Dictionary promotion;
         promotion["present"] = source.promotion.present;

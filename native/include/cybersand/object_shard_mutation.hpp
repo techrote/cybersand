@@ -35,25 +35,21 @@ public:
             return;
         }
         revisions_[at] = ++revision_;
-        if (materials_[at] != material) {
-            if (material == Material::Fire && burst_at_ != 0.F) note_burst(x, y, materials_[at]);
-            const auto previous = topology_class(materials_[at]);
-            if (hard(materials_[at]) != hard(material)) tiles_[tile(at)] = 1;
-            materials_[at] = material;
-            // Fire/Smoke/Sand motion is still payload-observed, but it cannot
-            // create a Wood bond or remove a scenery anchor. Such movement
-            // must not invalidate an otherwise unchanged structural census.
-            if (previous == topology_class(material)) return;
-            if (topology_revision_ == std::numeric_limits<std::uint64_t>::max()) { exhausted_ = true; return; }
-            ++topology_revision_;
-            if (!queued_[at]) {
-                // One bit and one slot per admitted coordinate: no overflow
-                // can be hidden by dropping an invalidation.
-                if (count_ == queue_.size()) { exhausted_ = true; return; }
-                queued_[at] = 1;
-                queue_[(head_ + count_) % queue_.size()] = static_cast<std::uint32_t>(at);
-                ++count_;
-            }
+        if (materials_[at] != material) changed(at, x, y, material);
+    }
+    // The same for `count` cells of one row, which a worker's job may have written. They
+    // share one number: a witness is only ever compared with one of the same cell.
+    template<class MaterialAt>
+    void observe_row(std::int64_t x, std::int64_t y, std::int64_t count, MaterialAt material_at) noexcept {
+        const auto from = std::max(x, x_), to = std::min(x + count, x_ + static_cast<std::int64_t>(width_));
+        if (from >= to || !contains(from, y)) return;
+        if (revision_ == std::numeric_limits<std::uint64_t>::max()) { exhausted_ = true; return; }
+        const auto at = index(from, y);
+        const auto cells = static_cast<std::size_t>(to - from);
+        std::fill_n(revisions_.begin() + static_cast<std::ptrdiff_t>(at), cells, ++revision_);
+        for (std::size_t i = 0; i < cells; ++i) {
+            const Material material = material_at(from - x + static_cast<std::int64_t>(i));
+            if (materials_[at + i] != material) changed(at + i, from + static_cast<std::int64_t>(i), y, material);
         }
     }
     [[nodiscard]] bool pop(std::int64_t& x, std::int64_t& y) noexcept {
@@ -246,6 +242,26 @@ private:
     }
     [[nodiscard]] std::size_t tile(std::size_t at) const noexcept {
         return at / width_ / 64U * ((width_ + 63U) / 64U) + at % width_ / 64U;
+    }
+    void changed(std::size_t at, std::int64_t x, std::int64_t y, Material material) noexcept {
+        if (material == Material::Fire && burst_at_ != 0.F) note_burst(x, y, materials_[at]);
+        const auto previous = topology_class(materials_[at]);
+        if (hard(materials_[at]) != hard(material)) tiles_[tile(at)] = 1;
+        materials_[at] = material;
+        // Fire/Smoke/Sand motion is still payload-observed, but it cannot
+        // create a Wood bond or remove a scenery anchor. Such movement
+        // must not invalidate an otherwise unchanged structural census.
+        if (previous == topology_class(material)) return;
+        if (topology_revision_ == std::numeric_limits<std::uint64_t>::max()) { exhausted_ = true; return; }
+        ++topology_revision_;
+        if (!queued_[at]) {
+            // One bit and one slot per admitted coordinate: no overflow
+            // can be hidden by dropping an invalidation.
+            if (count_ == queue_.size()) { exhausted_ = true; return; }
+            queued_[at] = 1;
+            queue_[(head_ + count_) % queue_.size()] = static_cast<std::uint32_t>(at);
+            ++count_;
+        }
     }
     static std::uint8_t topology_class(Material material) noexcept {
         if (material == Material::Wood) return 1;

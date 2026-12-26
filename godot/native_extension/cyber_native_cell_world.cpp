@@ -32,6 +32,7 @@
 #include <cstdlib>
 #include <cmath>
 #include <numbers>
+#include <numeric>
 #include <span>
 #include <stdexcept>
 #include <string>
@@ -299,10 +300,12 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_attach", "bounds", "compact_slots", "body_slots"), &CyberNativeCellWorld::object_shard_attach, DEFVAL(4), DEFVAL(16));
     ClassDB::bind_method(D_METHOD("object_shard_attach_original_fixture", "bounds", "origin", "cells", "material",
         "angle", "vx", "vy", "omega"), &CyberNativeCellWorld::object_shard_attach_original_fixture);
+    ClassDB::bind_method(D_METHOD("object_shard_metrics"), &CyberNativeCellWorld::object_shard_metrics);
     ClassDB::bind_method(D_METHOD("object_shard_status"), &CyberNativeCellWorld::object_shard_status);
     ClassDB::bind_method(D_METHOD("object_shard_sync_snapshot"), &CyberNativeCellWorld::object_shard_sync_snapshot);
     ClassDB::bind_method(D_METHOD("get_material_counts", "materials"), &CyberNativeCellWorld::get_material_counts);
     ClassDB::bind_method(D_METHOD("object_shard_loose_specks", "limit"), &CyberNativeCellWorld::object_shard_loose_specks);
+    ClassDB::bind_method(D_METHOD("object_shard_blast_pieces", "at", "radius"), &CyberNativeCellWorld::object_shard_blast_pieces);
     ClassDB::bind_method(D_METHOD("object_shard_presentation_snapshot"), &CyberNativeCellWorld::object_shard_presentation_snapshot);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("body_shapes_match", "body", "rectangles"), &CyberNativeCellWorld::body_shapes_match);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("bodies_shapes_mismatch", "bodies", "covers"), &CyberNativeCellWorld::bodies_shapes_mismatch);
@@ -369,6 +372,11 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_set_speck_pace", "ticks"), &CyberNativeCellWorld::object_shard_set_speck_pace);
     ClassDB::bind_method(D_METHOD("object_shard_drawing_stands", "on"), &CyberNativeCellWorld::object_shard_drawing_stands);
     ClassDB::bind_method(D_METHOD("object_shard_set_strength", "on"), &CyberNativeCellWorld::object_shard_set_strength);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("cover_install", "body", "placed", "rectangles"), &CyberNativeCellWorld::cover_install);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("cover_drop", "body"), &CyberNativeCellWorld::cover_drop);
+    ClassDB::bind_method(D_METHOD("object_shard_set_survey_share", "cells"), &CyberNativeCellWorld::object_shard_set_survey_share);
+    ClassDB::bind_method(D_METHOD("object_shard_terrain_since", "version"), &CyberNativeCellWorld::object_shard_terrain_since);
+    ClassDB::bind_method(D_METHOD("object_shard_fixed_cells", "cells"), &CyberNativeCellWorld::object_shard_fixed_cells);
     ClassDB::bind_method(D_METHOD("object_shard_fractures", "most"), &CyberNativeCellWorld::object_shard_fractures);
     ClassDB::bind_method(D_METHOD("object_shard_strike", "at", "weight"), &CyberNativeCellWorld::object_shard_strike);
     ClassDB::bind_method(D_METHOD("object_shard_set_burst", "heat"), &CyberNativeCellWorld::object_shard_set_burst);
@@ -415,6 +423,8 @@ void CyberNativeCellWorld::_bind_methods() {
                          &CyberNativeCellWorld::stored_paint_value_at);
     ClassDB::bind_method(D_METHOD("get_finish_revision"), &CyberNativeCellWorld::get_finish_revision);
     ClassDB::bind_method(D_METHOD("copy_finish_plane"), &CyberNativeCellWorld::copy_finish_plane);
+    ClassDB::bind_method(D_METHOD("count_physics", "on"), &CyberNativeCellWorld::count_physics);
+    ClassDB::bind_method(D_METHOD("refresh_finish_plane"), &CyberNativeCellWorld::refresh_finish_plane);
     ClassDB::bind_method(D_METHOD("capture_stored_material_slice", "region", "first",
                                   "maximum_cells", "protected_regions", "source_allowed"),
                          &CyberNativeCellWorld::capture_stored_material_slice);
@@ -996,6 +1006,12 @@ Dictionary CyberNativeCellWorld::object_shard_status() const {
     return status;
 }
 
+// The session's counters by themselves; a snapshot copies every piece to say the same.
+Dictionary CyberNativeCellWorld::object_shard_metrics() const {
+    if (!shard_owner()) return {};
+    return shard_lab_->metrics();
+}
+
 Dictionary CyberNativeCellWorld::object_shard_sync_snapshot() {
     if (!shard_owner()) return {};
     return shard_lab_->snapshot_impl(false, object_shard_m5_ && object_shard_m5_->pending(), true);
@@ -1007,6 +1023,12 @@ Array CyberNativeCellWorld::object_shard_loose_specks(int limit) const {
     for (const auto& [x, y] : shard_lab_->coordinator_->loose_specks(static_cast<std::uint32_t>(limit)))
         cells.push_back(Vector2i(static_cast<std::int32_t>(x), static_cast<std::int32_t>(y)));
     return cells;
+}
+// Breaks what is solid of the loose pieces round a point. See Coordinator::blast_pieces.
+int CyberNativeCellWorld::object_shard_blast_pieces(const Vector2& at, float radius) {
+    if (!shard_owner() || world_ == nullptr || world_->is_tick_in_progress() || !at.is_finite() || !(radius > 0.0F)) return 0;
+    try { return static_cast<int>(shard_lab_->coordinator_->blast_pieces(at.x, at.y, radius)); }
+    catch (const std::exception& error) { UtilityFunctions::push_error(error.what()); return 0; }
 }
 PackedInt64Array CyberNativeCellWorld::get_material_counts(const PackedInt32Array& materials) const {
     PackedInt64Array result;
@@ -1031,6 +1053,69 @@ bool CyberNativeCellWorld::body_shapes_match(const RID& body, const PackedInt32A
             !server->body_get_shape_transform(body, index).is_equal_approx(pose)) return false;
     }
     return true;
+}
+// Gives a body these rectangles, on the server alone, and says in which slot order. Of the
+// cover it had, whatever stays keeps its slot: the solver keeps its contacts, and a nibble
+// costs the few rectangles it changed. Each shape belongs to this one body.
+PackedInt32Array CyberNativeCellWorld::cover_install(const RID& body, const PackedInt32Array& placed, const PackedInt32Array& rectangles) {
+    auto* const server = PhysicsServer2D::get_singleton();
+    if (server == nullptr || rectangles.size() % 4 != 0) return placed;
+    using Rect = std::array<std::int32_t, 4>;
+    const auto read = [](const PackedInt32Array& from) {
+        std::vector<Rect> out(static_cast<std::size_t>(from.size() / 4));
+        const auto* value = from.ptr();
+        for (auto& rect : out) for (auto& part : rect) part = *value++;
+        return out;
+    };
+    auto held = read(placed);
+    const auto wanted = read(rectangles);
+    if (static_cast<std::size_t>(server->body_get_shape_count(body)) != held.size()) { cover_drop(body); held.clear(); }
+    const auto size = [](const Rect& rect) { return Vector2(static_cast<real_t>(rect[2]), static_cast<real_t>(rect[3])) * static_cast<real_t>(0.5); };
+    const auto pose = [&](const Rect& rect) { return Transform2D(0.0, Vector2(static_cast<real_t>(rect[0]), static_cast<real_t>(rect[1])) + size(rect)); };
+    // Both lists in one order: what is in both stays, the rest of each is spare or fresh.
+    std::vector<std::uint32_t> have(held.size()), want(wanted.size()), spare, fresh;
+    std::iota(have.begin(), have.end(), 0U); std::iota(want.begin(), want.end(), 0U);
+    std::stable_sort(have.begin(), have.end(), [&](auto a, auto b) { return held[a] < held[b]; });
+    std::stable_sort(want.begin(), want.end(), [&](auto a, auto b) { return wanted[a] < wanted[b]; });
+    for (std::size_t a = 0, b = 0; a < have.size() || b < want.size();) {
+        if (b == want.size() || (a < have.size() && held[have[a]] < wanted[want[b]])) spare.push_back(have[a++]);
+        else if (a == have.size() || wanted[want[b]] < held[have[a]]) fresh.push_back(want[b++]);
+        else { ++a; ++b; }
+    }
+    std::sort(spare.begin(), spare.end()); std::sort(fresh.begin(), fresh.end());
+    const auto reused = std::min(spare.size(), fresh.size());
+    for (std::size_t i = 0; i < reused; ++i) {
+        const auto slot = spare[i]; const auto& rect = wanted[fresh[i]];
+        if (held[slot][2] != rect[2] || held[slot][3] != rect[3]) server->shape_set_data(server->body_get_shape(body, static_cast<std::int32_t>(slot)), size(rect));
+        server->body_set_shape_transform(body, static_cast<std::int32_t>(slot), pose(rect));
+        held[slot] = rect;
+    }
+    for (auto i = spare.size(); i-- > reused;) {
+        const auto slot = static_cast<std::int32_t>(spare[i]);
+        const auto shape = server->body_get_shape(body, slot);
+        server->body_remove_shape(body, slot);
+        server->free_rid(shape);
+        held.erase(held.begin() + slot);
+    }
+    for (std::size_t i = reused; i < fresh.size(); ++i) {
+        const auto& rect = wanted[fresh[i]];
+        const auto shape = server->rectangle_shape_create();
+        server->shape_set_data(shape, size(rect));
+        server->body_add_shape(body, shape, pose(rect));
+        held.push_back(rect);
+    }
+    PackedInt32Array out; out.resize(static_cast<std::int64_t>(held.size()) * 4);
+    auto* value = out.ptrw();
+    for (const auto& rect : held) for (const auto part : rect) *value++ = part;
+    return out;
+}
+void CyberNativeCellWorld::cover_drop(const RID& body) {
+    auto* const server = PhysicsServer2D::get_singleton();
+    if (server == nullptr || !body.is_valid()) return;
+    std::vector<RID> shapes(static_cast<std::size_t>(server->body_get_shape_count(body)));
+    for (std::size_t i = 0; i < shapes.size(); ++i) shapes[i] = server->body_get_shape(body, static_cast<std::int32_t>(i));
+    server->body_clear_shapes(body);
+    for (const auto& shape : shapes) server->free_rid(shape);
 }
 // Index of the first body whose live shapes are not its cover, or -1.
 std::int64_t CyberNativeCellWorld::bodies_shapes_mismatch(const Array& bodies, const Array& covers) {
@@ -1622,6 +1707,42 @@ bool CyberNativeCellWorld::object_shard_set_strength(bool on) {
     return true;
 }
 // Cells to take out so that the worst contacts let go: x, y, x, y. Asking takes them.
+// Which of these cells are solid and the World's own: inside the canvas, of a material that
+// can be part of a piece, and with no loose piece in front of them. The poses and the
+// transform are those of the material owner's own picker (_member_at).
+Array CyberNativeCellWorld::object_shard_fixed_cells(const Array& cells) const {
+    Array out;
+    if (!shard_owner() || !world_ || world_->has_failed()) return out;
+    struct Piece { const cybersand::object_shard::Shard* shard; Transform2D inverse; Rect2 box; };
+    std::vector<Piece> pieces;
+    const auto& now = shard_lab_->coordinator_->snapshot(false);
+    for (const auto& shard : now.shards) {
+        if (!shard.owns_inventory()) continue;
+        for (const auto& body : now.bodies) {
+            if (!(body.shard == shard.handle())) continue;
+            const Transform2D pose(static_cast<real_t>(body.pose.rotation), Vector2(static_cast<real_t>(body.pose.x), static_cast<real_t>(body.pose.y)));
+            const auto bounds = shard.bounds();
+            pieces.push_back({&shard, pose.affine_inverse(), pose.xform(Rect2(0, 0, static_cast<real_t>(bounds.width), static_cast<real_t>(bounds.height))).grow(1.0)});
+            break;
+        }
+    }
+    for (std::int64_t at = 0; at < cells.size(); ++at) {
+        if (cells[at].get_type() != Variant::VECTOR2I) continue;
+        const Vector2i cell = cells[at];
+        if (!in_bounds(cell.x, cell.y) || !cybersand::material_mechanical::structural_supported(world_->stored_material(cell.x, cell.y))) continue;
+        const Vector2 centre(static_cast<real_t>(cell.x) + static_cast<real_t>(0.5), static_cast<real_t>(cell.y) + static_cast<real_t>(0.5));
+        const bool covered = std::any_of(pieces.begin(), pieces.end(), [&](const Piece& piece) {
+            if (!piece.box.has_point(centre)) return false;
+            const Vector2i local = piece.inverse.xform(centre).floor();
+            const auto bounds = piece.shard->bounds();
+            return local.x >= 0 && local.y >= 0 && local.x < static_cast<std::int32_t>(bounds.width) && local.y < static_cast<std::int32_t>(bounds.height) &&
+                piece.shard->role(static_cast<std::size_t>(local.y) * bounds.width + static_cast<std::size_t>(local.x)) != cybersand::object_shard::Role::Empty;
+        });
+        if (!covered) out.push_back(cell);
+    }
+    return out;
+}
+
 PackedInt32Array CyberNativeCellWorld::object_shard_fractures(int most) {
     PackedInt32Array out;
     if (!shard_owner() || !shard_lab_->coordinator_) return out;
@@ -1635,6 +1756,21 @@ PackedInt32Array CyberNativeCellWorld::object_shard_fractures(int most) {
     }
     coordinator.strain_taken();
     for (const auto& [x,y]:coordinator.oversize_seams()) {out.push_back(static_cast<int>(x));out.push_back(static_cast<int>(y));}
+    return out;
+}
+bool CyberNativeCellWorld::object_shard_set_survey_share(std::int64_t cells) {
+    if (!shard_owner() || !shard_lab_->coordinator_ || structures_in_flight_ || cells < 0 || cells > (std::int64_t{1} << 24)) return false;
+    shard_lab_->coordinator_->set_survey_share(static_cast<std::uint32_t>(cells));
+    return true;
+}
+// Which tiles of the ground are not as they were in the frame of that version. All of them
+// for a version this grid does not go back to.
+PackedInt32Array CyberNativeCellWorld::object_shard_terrain_since(std::int64_t version) const {
+    PackedInt32Array out;
+    if (!shard_owner()) return out;
+    const auto& changed = shard_lab_->terrain_row_versions_;
+    for (std::size_t index = 0; index < changed.size(); ++index)
+        if (version <= 0 || changed[index] > static_cast<std::uint64_t>(version)) out.push_back(static_cast<std::int32_t>(index));
     return out;
 }
 bool CyberNativeCellWorld::object_shard_set_burst(double heat) {
@@ -2676,6 +2812,25 @@ PackedByteArray CyberNativeCellWorld::copy_finish_plane() const {
     world_->copy_finishes({0, 0, extent_.x, extent_.y},
         {out.ptrw(), static_cast<std::size_t>(out.size())});
     return out;
+}
+
+void CyberNativeCellWorld::count_physics(bool on) {
+    if (world_ != nullptr && !structures_in_flight_) world_->count_physics(on);
+}
+
+// copy_finish_plane for the one reader that asks again and again. What it was given
+// stays as it was: writing here makes a copy while somebody still holds the last one.
+PackedByteArray CyberNativeCellWorld::refresh_finish_plane() {
+    if (world_ == nullptr || world_->has_failed()) return {};
+    const auto cells = static_cast<std::int64_t>(extent_.x) * extent_.y;
+    const cybersand::RectI64 whole{0, 0, extent_.x, extent_.y};
+    if (finish_plane_.size() != cells || !world_->refresh_finishes(whole,
+            {finish_plane_.ptrw(), static_cast<std::size_t>(cells)}, false)) {
+        finish_plane_.resize(cells);
+        finish_plane_.fill(0);
+        (void)world_->refresh_finishes(whole, {finish_plane_.ptrw(), static_cast<std::size_t>(cells)}, true);
+    }
+    return finish_plane_;
 }
 
 Dictionary CyberNativeCellWorld::capture_stored_material_slice(Rect2i region,

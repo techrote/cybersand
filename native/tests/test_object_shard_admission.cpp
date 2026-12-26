@@ -462,7 +462,7 @@ void pending_relevant_work_stays_with_world_without_blocking_unrelated_component
 void lost_surface_cells_leave_the_same_catalogue() {
     constexpr std::uint32_t W=160,H=96;
     std::mt19937 random(24);
-    std::uint64_t peeled=0,grafted=0,quick_work=0,full_work=0;
+    std::uint64_t peeled=0,grafted=0,quick_work=0,full_work=0,sliced=0;
     for (int scene=0;scene<6;++scene) {
         std::vector<std::uint8_t> solid(W*H);
         const auto fill=[&](unsigned x,unsigned y,unsigned w,unsigned h) {for (auto j=y;j<y+h;++j) for (auto i=x;i<x+w;++i) solid[j*W+i]=1;};
@@ -495,12 +495,25 @@ void lost_surface_cells_leave_the_same_catalogue() {
                 if (solid[at-1] || solid[at+1] || solid[at-W] || solid[at+W] || random()%60==0) {solid[at]=1;lost.push_back(at);}
             }
             std::shuffle(lost.begin(),lost.end(),random);
-            for (const auto at:lost) {
+            const auto tell=[&](std::uint32_t at) {
                 const bool here=solid[at]!=0;
-                quick.structure_changed(at,here);full.structure_changed(at,here);
+                quick.structure_changed(at,here);
                 if (!(here ? quick.graft(at,[&](std::uint32_t next) {return solid[next]!=0;}) : quick.peel(at))) quick.change(at,here);
-                full.invalidate(at);
+            };
+            for (const auto at:lost) tell(at);
+            if (scene>=3) { // A few cells at a time, and the World goes on losing some meanwhile.
+                std::vector<std::uint32_t> waiting;
+                for (int slices=0;!quick.complete() || !waiting.empty();++slices) {
+                    if (!quick.settling()) {for (const auto at:waiting) tell(at);waiting.clear();}
+                    const auto spent=quick.advance(1U+static_cast<std::uint32_t>(random()%97U),0,material);
+                    quick_work+=spent;CHECK(spent<=97U);sliced+=quick.settling();
+                    if (slices<40 && random()%3==0) {
+                        const auto at=static_cast<std::uint32_t>(random()%(W*H));
+                        if (solid[at]) {solid[at]=0;lost.push_back(at);waiting.push_back(at);}
+                    }
+                }
             }
+            for (const auto at:lost) {full.structure_changed(at,solid[at]!=0);full.invalidate(at);}
             settle();
             const auto listed=[](const ComponentDiscovery& from) {
                 std::vector<std::array<std::uint32_t,7>> out;
@@ -539,7 +552,7 @@ void lost_surface_cells_leave_the_same_catalogue() {
     }
     std::printf("Surface cells: %llu lost and %llu gained without a search; %llu cells walked instead of %llu\n",static_cast<unsigned long long>(peeled),static_cast<unsigned long long>(grafted),
         static_cast<unsigned long long>(quick_work),static_cast<unsigned long long>(full_work));
-    CHECK(peeled>1000 && grafted>1000 && quick_work*4U<full_work*3U);
+    CHECK(peeled>1000 && grafted>1000 && quick_work*4U<full_work*3U && sliced>1000);
 }
 
 // A part too large for one piece parts where the least of it is crossed: here the bridge.

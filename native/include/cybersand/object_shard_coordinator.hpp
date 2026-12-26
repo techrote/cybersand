@@ -717,6 +717,14 @@ public:
     // much further. 1, the default, is one step for one motion.
     static constexpr std::uint32_t kMotionShareMaximum=4;
     void survey_ahead();
+    // And if that search is through and found something, takes the next part in hand: the
+    // owner's own first prepare_next(), which copies every cell of it. Only with a share.
+    void prepare_ahead();
+    // Cells the search for loose parts may walk after each tick; 0, the default, for all at
+    // once, by whoever asks first. With a share the owner of a turn only does small searches
+    // itself, and a tower cut free comes loose a few ticks after its last support is gone.
+    void set_survey_share(std::uint32_t cells) noexcept {survey_share_=cells;survey_behind_=0;}
+    [[nodiscard]] std::uint32_t survey_share() const noexcept {return survey_share_;}
     // Goes up with every call that was answered here. Equal numbers, an equal World
     // revision: nothing was asked of this owner in between.
     [[nodiscard]] std::uint64_t answers() const noexcept {return answers_;}
@@ -758,6 +766,10 @@ public:
     // lagging. Each is fixed ground to the solver, so one can hold up a floor. Read
     // only; row order.
     [[nodiscard]] std::vector<std::pair<std::int64_t,std::int64_t>> loose_specks(std::uint32_t limit) const;
+    // What is solid of the loose pieces within `radius` of a World point turns to rubble
+    // where it is, and each piece goes on as what is left of it. Returns how many cells.
+    // A piece whose last change physics has yet to take is left for the next blast.
+    [[nodiscard]] std::uint32_t blast_pieces(double x,double y,double radius);
     [[nodiscard]] Result set_contact_arrest(bool enabled,double restitution,std::uint32_t limit=kContactArrestLimit);
     // Displacement block, armed by the one caller that can restore the solver's
     // pose afterwards (mechanical_segment_commit). An owner whose attempted pose
@@ -1251,12 +1263,13 @@ private:
     bool geometry_together_{};
     std::vector<std::uint64_t> terrain_since_; // One after the tick a tile first differed from its cover, or 0.
     bool terrain_waits_{},survey_now_{true};
+    std::uint32_t survey_share_{},survey_behind_{};
     std::uint64_t survey_tick_{};
     std::uint32_t speck_pace_{};
     void shatter_specks();
     std::uint64_t answers_{};
     [[nodiscard]] bool survey_waits() const noexcept;
-    std::uint32_t survey_step();
+    std::uint32_t survey_step(std::uint32_t budget);
     std::uint32_t motion_share_{1};
     [[nodiscard]] contact::Envelope motion_envelope(const contact::MotionDomain& domain) const noexcept;
     std::array<std::uint32_t,3> rubble_keep_{100,100,100};

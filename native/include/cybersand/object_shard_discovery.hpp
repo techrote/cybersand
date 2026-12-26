@@ -81,7 +81,9 @@ public:
         std::fill(queued_.begin(), queued_.end(), 0);
         std::fill(candidates_.begin(), candidates_.end(), Candidate{});
         std::fill(laid_.begin(), laid_.end(), std::uint8_t{0});
-        roots_.clear(); frontier_.clear(); cut_.clear(); grown_.clear(); head_ = count_ = cursor_ = 0;
+        std::fill(lowest_.begin(), lowest_.end(), kNone);
+        roots_.clear(); frontier_.clear(); cut_.clear(); grown_.clear(); reached_.clear(); head_ = count_ = cursor_ = 0;
+        stage_ = Stage::Idle; walking_ = false; next_ = 0;
         active_ = false; generation_ = 0; exhausted_ = false; dirty_ = true;
         completed_ = invalidations_ = interrupted_ = visited_ = peeled_ = grafted_ = 0;
     }
@@ -184,8 +186,8 @@ public:
     [[nodiscard]] bool laid(std::uint32_t at) const noexcept { return at < laid_.size() && laid_[at] != 0; }
     template<class MaterialAt>
     std::uint32_t advance(std::uint32_t budget, std::uint64_t admission_epoch, MaterialAt material_at) noexcept {
-        std::uint32_t used = settle(admission_epoch, material_at);
-        while (used < budget && !exhausted_) {
+        std::uint32_t used = settle(admission_epoch, material_at, budget);
+        while (stage_ == Stage::Idle && used < budget && !exhausted_) {
             if (!active_) {
                 if (count_ == 0) break;
                 const auto seed = queue_[head_];
@@ -227,7 +229,9 @@ public:
         }
         return used;
     }
-    [[nodiscard]] bool complete() const noexcept { return count_ == 0 && !active_ && cut_.empty() && grown_.empty(); }
+    [[nodiscard]] bool complete() const noexcept { return count_ == 0 && !active_ && stage_ == Stage::Idle && cut_.empty() && grown_.empty(); }
+    // In the middle of finding out what the noted changes did: note no others now.
+    [[nodiscard]] bool settling() const noexcept { return stage_ != Stage::Idle; }
     [[nodiscard]] bool exhausted() const noexcept { return exhausted_; }
     [[nodiscard]] std::uint32_t pending() const noexcept { return static_cast<std::uint32_t>(count_ + cut_.size() + grown_.size()); }
     [[nodiscard]] std::uint32_t frontier_pending() const noexcept {
@@ -365,15 +369,21 @@ private:
     // reaches the edge: the walk goes down first and stops at the edge or where an earlier
     // walk went, so a standing part costs one path and a loose one its own size. Several
     // parts that stand may come to share a number; nothing tells them apart by it.
+    // It may stop after `budget` cells and go on from there the next time: a tower cut
+    // free takes a walk over all of it. Until it is through, complete() is false and no
+    // further change may be noted; what changes in the World meanwhile waits in its queue.
     template<class MaterialAt>
-    std::uint32_t settle(std::uint64_t admission_epoch, MaterialAt material_at) noexcept {
-        if (cut_.empty() && grown_.empty()) return 0;
+    std::uint32_t settle(std::uint64_t admission_epoch, MaterialAt material_at, std::uint32_t budget) noexcept {
         const auto structural = [&](std::uint32_t at) { return cohesive(material_at(at)); };
-        // A search still under way looks for cells without a part, as this does. Take it over.
-        if (active_) { active_ = false; cursor_ = 0; ++interrupted_; grown_.push_back(seed_); }
-        for (; count_ != 0; --count_) {
-            const auto seed = queue_[head_];
-            head_ = (head_ + 1) % queue_.size(); queued_[seed] = 0; grown_.push_back(seed);
+        if (stage_ == Stage::Idle) {
+            if (cut_.empty() && grown_.empty()) return 0;
+            // A search still under way looks for cells without a part, as this does. Take it over.
+            if (active_) { active_ = false; cursor_ = 0; ++interrupted_; grown_.push_back(seed_); }
+            for (; count_ != 0; --count_) {
+                const auto seed = queue_[head_];
+                head_ = (head_ + 1) % queue_.size(); queued_[seed] = 0; grown_.push_back(seed);
+            }
+            stage_ = Stage::Adopt; next_ = 0; walking_ = false; reached_.clear();
         }
         std::uint32_t work = 0;
         const auto name_part = [&] { // Everything in the frontier is one part of its own.
@@ -389,67 +399,87 @@ private:
             list(root, admission_epoch);
         };
         // Cells without a part, new or left over when a loose part lost one.
-        const auto adopt = [&](std::uint32_t start) {
-            if (exhausted_ || current_label(start) || !structural(start)) return;
-            frontier_.clear(); std::uint32_t ground = kNone;
-            queued_[start] = 1; frontier_.push_back(start);
-            for (std::size_t i = 0; i < frontier_.size(); ++i) visit_neighbours(frontier_[i], [&](std::uint32_t next) {
+        const std::size_t grown = grown_.size(), starts = grown + cut_.size() * 4U;
+        while (stage_ == Stage::Adopt && work < budget) {
+            if (!walking_) {
+                if (next_ == starts || exhausted_) { stage_ = Stage::Stand; next_ = 0; grown_.clear(); break; }
+                const auto start = next_ < grown ? grown_[next_] : beside(cut_[(next_ - grown) / 4U], static_cast<unsigned>((next_ - grown) % 4U));
+                ++next_;
+                if (start == kNone || current_label(start) || !structural(start)) continue;
+                frontier_.clear(); ground_ = kNone; cursor_ = 0; walking_ = true;
+                queued_[start] = 1; frontier_.push_back(start);
+            }
+            for (; cursor_ < frontier_.size() && work < budget; ++cursor_, ++work) visit_neighbours(frontier_[cursor_], [&](std::uint32_t next) {
                 if (queued_[next] || !structural(next)) return;
-                if (grounded(next)) { if (ground == kNone) ground = labels_[next]; return; }
+                if (grounded(next)) { if (ground_ == kNone) ground_ = labels_[next]; return; }
                 invalidate_label(next); queued_[next] = 1; frontier_.push_back(next);
             });
+            if (cursor_ < frontier_.size()) break;
+            walking_ = false; cursor_ = 0; visited_ += frontier_.size();
             for (const auto at : frontier_) queued_[at] = 0;
-            work += static_cast<std::uint32_t>(frontier_.size()); visited_ += frontier_.size();
-            if (ground == kNone) { name_part(); return; }
-            auto& c = candidates_[ground];
-            for (const auto at : frontier_) { count_in(c, at); labels_[at] = ground; generations_[at] = c.generation; }
-        };
-        for (const auto at : grown_) adopt(at);
-        for (const auto at : cut_) visit_neighbours(at, adopt);
-        grown_.clear();
+            if (ground_ == kNone) { name_part(); continue; }
+            auto& c = candidates_[ground_];
+            for (const auto at : frontier_) { count_in(c, at); labels_[at] = ground_; generations_[at] = c.generation; }
+        }
         // Walked and known to reach the edge: 2. Walked just now: 1. Rows are stacks of
         // cells, linked through the idle queue, so the lowest cell is always at hand.
         constexpr std::uint8_t kNow = 1, kReaches = 2;
-        reached_.clear();
-        const auto stands = [&](std::uint32_t start) {
-            if (exhausted_ || queued_[start] || !grounded(start)) return;
-            const auto width = static_cast<std::uint32_t>(bounds_.width);
-            frontier_.clear(); std::uint32_t row = start / width, top = row; bool edge = false;
-            const auto put = [&](std::uint32_t at) {
-                const auto y = at / width;
-                queued_[at] = kNow; frontier_.push_back(at);
-                queue_[at] = lowest_[y]; lowest_[y] = at; row = std::max(row, y); top = std::min(top, y);
-            };
-            put(start);
-            std::uint32_t bottom = row;
-            while (!edge) {
-                while (row > top && lowest_[row] == kNone) --row;
-                const auto at = lowest_[row];
-                if (at == kNone) break;
-                lowest_[row] = queue_[at];
+        const auto width = static_cast<std::uint32_t>(bounds_.width);
+        const auto put = [&](std::uint32_t at) {
+            const auto y = at / width;
+            queued_[at] = kNow; frontier_.push_back(at);
+            queue_[at] = lowest_[y]; lowest_[y] = at; row_ = std::max(row_, y); top_ = std::min(top_, y);
+        };
+        while (stage_ == Stage::Stand && work < budget) {
+            if (!walking_) {
+                if (next_ == cut_.size() * 4U || exhausted_) {
+                    for (const auto at : reached_) queued_[at] = 0;
+                    cut_.clear(); stage_ = Stage::Idle; break;
+                }
+                const auto start = beside(cut_[next_ / 4U], static_cast<unsigned>(next_ % 4U));
+                ++next_;
+                if (start == kNone || queued_[start] || !grounded(start)) continue;
+                frontier_.clear(); row_ = top_ = start / width; walking_ = true;
+                put(start); bottom_ = row_;
+            }
+            bool edge = false, through = false;
+            for (; !edge && work < budget; ++work) {
+                while (row_ > top_ && lowest_[row_] == kNone) --row_;
+                const auto at = lowest_[row_];
+                if (at == kNone) { through = true; break; }
+                lowest_[row_] = queue_[at];
                 if (on_edge(at)) { edge = true; break; }
                 visit_neighbours(at, [&](std::uint32_t next) {
                     if (queued_[next] == kReaches) edge = true;
                     else if (!queued_[next] && grounded(next)) put(next);
                 });
-                bottom = std::max(bottom, row);
+                bottom_ = std::max(bottom_, row_);
             }
-            for (auto y = top; y <= bottom; ++y) lowest_[y] = kNone;
-            work += static_cast<std::uint32_t>(frontier_.size()); visited_ += frontier_.size();
+            if (!edge && !through) break; // Out of cells for now.
+            walking_ = false;
+            for (auto y = top_; y <= bottom_; ++y) lowest_[y] = kNone;
+            visited_ += frontier_.size();
             if (edge) {
                 for (const auto at : frontier_) { queued_[at] = kReaches; reached_.push_back(at); }
-                return;
+                continue;
             }
             for (const auto at : frontier_) {
                 queued_[at] = 0;
                 if (auto& from = candidates_[labels_[at]]; from.cells > 1) --from.cells; else invalidate_label(at);
             }
             name_part();
-        };
-        for (const auto at : cut_) visit_neighbours(at, stands);
-        for (const auto at : reached_) queued_[at] = 0;
-        cut_.clear();
+        }
         return work;
+    }
+    // The cell on one side of another, in the order visit_neighbours goes; kNone off the grid.
+    [[nodiscard]] std::uint32_t beside(std::uint32_t at, unsigned side) const noexcept {
+        const auto width = static_cast<std::uint32_t>(bounds_.width);
+        switch (side) {
+        case 0: return at % width ? at - 1U : kNone;
+        case 1: return at % width + 1U < width ? at + 1U : kNone;
+        case 2: return at >= width ? at - width : kNone;
+        default: return at + width < labels_.size() ? at + width : kNone;
+        }
     }
     template<class Visitor> void visit_neighbours(std::uint32_t at, Visitor visitor) noexcept {
         const auto width = static_cast<std::uint32_t>(bounds_.width);
@@ -520,6 +550,10 @@ private:
     std::size_t head_{}, count_{}, cursor_{};
     std::uint32_t root_{}, seed_{}, generation_{};
     bool active_{}, exhausted_{}, dirty_{true};
+    enum class Stage : std::uint8_t { Idle, Adopt, Stand } stage_{Stage::Idle};
+    bool walking_{}; // One walk of settle() is under way, with what follows.
+    std::size_t next_{};
+    std::uint32_t ground_{}, row_{}, top_{}, bottom_{};
     std::uint64_t completed_{}, invalidations_{}, interrupted_{}, visited_{}, peeled_{}, grafted_{};
 };
 

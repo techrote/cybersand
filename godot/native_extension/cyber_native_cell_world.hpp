@@ -96,11 +96,13 @@ public:
     [[nodiscard]] Dictionary object_shard_attach_original_fixture(Rect2i bounds, Vector2i origin,
         const Array& cells, std::int64_t material, double angle, double vx, double vy, double omega);
     [[nodiscard]] Dictionary object_shard_status() const;
+    [[nodiscard]] Dictionary object_shard_metrics() const;
     [[nodiscard]] Dictionary object_shard_sync_snapshot();
     [[nodiscard]] Dictionary object_shard_presentation_snapshot();
     // Cells of each named material in the World now, from its own ledger.
     [[nodiscard]] PackedInt64Array get_material_counts(const PackedInt32Array& materials) const;
     [[nodiscard]] Array object_shard_loose_specks(int limit) const;
+    [[nodiscard]] int object_shard_blast_pieces(const Vector2& at, float radius);
     // Main-thread reads of the physics server itself, shape by shape.
     [[nodiscard]] static bool body_shapes_match(const RID& body, const PackedInt32Array& rectangles);
     [[nodiscard]] static std::int64_t bodies_shapes_mismatch(const Array& bodies, const Array& covers);
@@ -151,6 +153,11 @@ public:
     void object_shard_drawing_stands(bool on) {drawing_stands_=on;}
     bool drawing_stands_=false;
     PackedInt32Array object_shard_fractures(int most);
+    [[nodiscard]] Array object_shard_fixed_cells(const Array& cells) const;
+    [[nodiscard]] bool object_shard_set_survey_share(std::int64_t cells);
+    [[nodiscard]] PackedInt32Array object_shard_terrain_since(std::int64_t version) const;
+    static PackedInt32Array cover_install(const RID& body, const PackedInt32Array& placed, const PackedInt32Array& rectangles);
+    static void cover_drop(const RID& body);
     void object_shard_strike(Vector2 at, double weight);
     [[nodiscard]] bool object_shard_set_burst(double heat);
     [[nodiscard]] PackedInt32Array object_shard_bursts(int most);
@@ -214,6 +221,8 @@ public:
     [[nodiscard]] std::int64_t stored_paint_value_at(std::int64_t x, std::int64_t y) const;
     [[nodiscard]] std::int64_t get_finish_revision() const;
     [[nodiscard]] PackedByteArray copy_finish_plane() const;
+    PackedByteArray refresh_finish_plane();
+    void count_physics(bool on);
     // Exclusive owner only. Copies at most 4096 stored IDs after the same
     // ordered protection checks as PAINT; no native storage escapes.
     [[nodiscard]] Dictionary capture_stored_material_slice(Rect2i region,
@@ -590,6 +599,7 @@ private:
     std::array<BodyObservation, cybersand::World::kMaximumTransientBodies + 1U> observations_{};
     std::vector<std::int32_t> raster_indices_;
     mutable PackedByteArray render_cells_;
+    PackedByteArray finish_plane_; // As refresh_finish_plane last gave it out.
     mutable PackedInt32Array hard_surface_rectangles_;
     mutable PackedInt32Array hard_surface_chunk_rectangles_;
     // Incremental chunk packet: the hard-surface mask behind the last packet

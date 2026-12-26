@@ -3008,6 +3008,34 @@ void older_maps_keep_their_fixed_materials() {
     }
 }
 
+// A search with a share takes several turns for something large, and finds the same part.
+void a_long_search_is_shared_out() {
+    for (const std::uint32_t share:{0U,600U}) {
+        World owner;
+        owner.reserve_region({-32,-32,256,192});owner.reserve_temperature_region({-32,-32,256,192});
+        owner.set_simulation_region(RectI64{0,0,192,128});owner.configure_transient_obstacles({0,0,192,128},true);
+        for (int y=8;y<100;++y) for (int x=40;x<140;++x) owner.set(x,y,Material::Concrete);
+        for (int y=100;y<128;++y) for (int x=88;x<92;++x) owner.set(x,y,Material::Concrete); // Its one leg.
+        (void)owner.tick();
+        auto config=small_config();config.world_bounds={0,0,192,128};config.limits.max_area=16384;
+        Coordinator attached(owner,config);
+        attached.set_geometry_pace(8,true);attached.set_survey_share(share);
+        for (int k=0;k<40 && attached.prepare_next().outcome==Outcome::Busy;++k) attached.survey_ahead();
+        for (int x=88;x<92;++x) CHECK(attached.edit(x,110,empty()).outcome==Outcome::Accepted);
+        int turns=0,waited=0;Result found{Outcome::Busy};
+        while (found.outcome!=Outcome::Accepted && turns<60) {
+            found=attached.prepare_next();
+            if (found.outcome==Outcome::Accepted) break;
+            waited+=std::string_view(found.detail).starts_with("Survey waits for the World");
+            ++turns;CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);attached.survey_ahead();
+        }
+        if (found.outcome!=Outcome::Accepted) {CHECK(false);continue;}
+        CHECK(turns<20 && (share==0 ? waited==0 : waited!=0));
+        CHECK(attached.registry().find(found.shard)->counts().structural==100U*92U+4U*10U);
+    }
+}
+
 // Finding room for what a piece pushes aside may cost only so much. Where matter may be lost
 // for want of room the rest is lost then; anywhere else the motion is refused, as it was.
 void a_search_that_costs_too_much_ends() {
@@ -3245,6 +3273,44 @@ void only_a_scrap_crumbles_and_every_cell_is_booked() {
         }
         CHECK(world_population(attached,Material::Stone)==4 && world_population(attached,Material::Rust)==4);
     }
+}
+
+// A blast takes what is solid of a loose piece within its reach, turned as the piece is,
+// and turns it to rubble cell for cell. Nothing else of the piece changes, and nothing is lost.
+void a_blast_breaks_what_is_already_loose() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    Coordinator attached(owner,small_config());
+    bool authored=true;
+    for (int y=30;y<40;++y) for (int x=30;x<70;++x) authored=attached.edit(x,y,{Material::Concrete,0,0,320}).outcome==Outcome::Accepted && authored;
+    CHECK(authored);
+    const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+    if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) return;
+    auto poses=next_poses(attached);poses[0].rotation+=.1;
+    CHECK(attached.accept_motion(poses).outcome==Outcome::Accepted);
+    const auto pose=attached.m4_owner_readback().bodies[0].pose;
+    const auto* shard=attached.registry().find(loose.shard);const auto bounds=shard->bounds();
+    CHECK(attached.blast_pieces(pose.x-60,pose.y-60,5)==0 && attached.blast_pieces(pose.x,pose.y,0)==0);
+    // The middle of the slab, wherever its turned frame has put it.
+    const double lx=bounds.width/2.,ly=bounds.height/2.,cs=std::cos(pose.rotation),sn=std::sin(pose.rotation);
+    std::uint32_t expected=0;
+    for (std::uint32_t cell=0;cell<shard->area();++cell) {
+        const auto dx=cell%bounds.width+.5-lx,dy=cell/bounds.width+.5-ly;expected+=shard->structural(cell) && dx*dx+dy*dy<=8.*8.;
+    }
+    const auto broken=attached.blast_pieces(pose.x+cs*lx-sn*ly,pose.y+sn*lx+cs*ly,8);
+    CHECK(expected>120 && broken==expected && shard->counts().structural==400U-broken && shard->counts().products==broken);
+    CHECK(shard->geometry().islands==2 && attached.m4_owner_readback().bodies[0].geometry_pending);
+    CHECK(attached.blast_pieces(pose.x+cs*lx-sn*ly,pose.y+sn*lx+cs*ly,12)==0); // Physics has yet to take the first.
+    CHECK(world_population(attached,Material::Concrete)==0);
+    check_population_balance(attached);
+    install_geometry(attached);
+    for (int i=0;i<40;++i) {
+        CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);(void)owner.tick();
+        CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+    }
+    check_population_balance(attached);
 }
 
 void m4_reabsorption_release_refusal_keeps_accepted_edit_custody() {
@@ -5509,6 +5575,7 @@ int main() {
     a_still_piece_lets_water_rest();
     a_still_piece_still_burns();
     older_maps_keep_their_fixed_materials();
+    a_long_search_is_shared_out();
     a_search_that_costs_too_much_ends();
     what_burns_too_fast_bursts();
     unattached_growth_falls_and_rooted_growth_stays();
@@ -5516,6 +5583,7 @@ int main() {
     a_falling_chamber_keeps_its_liquid();
     workers_draw_the_same_mask();
     only_a_scrap_crumbles_and_every_cell_is_booked();
+    a_blast_breaks_what_is_already_loose();
     crushed_floor_becomes_rubble_between_its_neighbours();
     drawn_cells_are_exactly_the_overlapped_ones();
     overdue_split_waits_while_losses_share_a_shape();
