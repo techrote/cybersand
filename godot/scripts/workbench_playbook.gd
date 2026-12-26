@@ -278,7 +278,7 @@ static func _exemplar(id: String) -> Array:
 static func _map(id: String) -> Array:
 	var row := _exemplar(id)
 	if not row.is_empty():
-		return [row[1],"Choose a starting ride when opening. Pause to place more in Scene, then Pilot by number and Test a copy."]
+		return [row[1],"Starting ride is #1. Pause to place more in Scene, choose Pilot + start by number, then Test copy."]
 	return TOURS[id] if TOURS.has(id) else Yard.Maps[id]
 
 

@@ -394,7 +394,7 @@ func reflow() -> void:
 	_more.visible = not layout.canvas_only
 	_isolate.text = "Restore" if layout.canvas_only else "Canvas"
 	strip.visible = context and not layout.canvas_only
-	var widths := {"plane":81,"brush":141,"actor":119,"water":124,"area":88,"tick":84}
+	var widths := {"plane":81,"brush":141,"actor":166,"water":124,"area":88,"tick":84}
 	for k: String in widths:
 		var b: Button = readouts[k]
 		b.visible = not (space < 805 and k=="water" or space < 700 and k=="brush" or space < 590 and k=="area" or space < 510 and k=="tick")
@@ -440,7 +440,7 @@ func _update() -> void:
 	var inspect: int = wb.selected_id()
 	var vessel := boat_target()
 	var short := "Pilot #%d" % pilot if pilot>0 else "Observer"
-	if inspect>0 and inspect!=pilot: short+="  / #%d"%inspect
+	if inspect>0 and inspect!=pilot: short+=" · View #%d"%inspect
 	var actor_note := "Pilot #%d  ·  inspected #%d  ·  Boating #%d" % [pilot,inspect,vessel]
 	_read("actor",short,actor_note+"\nOpen Cast to inspect or change pilot.",BLUE)
 	var current := "play"

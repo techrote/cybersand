@@ -93,6 +93,14 @@ def skyjack():
         d.line([(215, y+9), (239, y), (263, y+9)], CY, 2)
     d.text(182, 49, 'SKYJACK', LED, 3)
     d.text(209, 452, 'W  UP', AM, 3)
+    # Mark the latch from outside the blast circle so the aim cue survives.
+    d.text(116, 207, 'CUT', AM, 3)
+    d.line([(172, 216), (194, 216), (216, 239)], AM, 3)
+    for x in (107, 341):
+        d.rect(x, 299, 65, 40, SOOT)
+        d.text(x+12, 308, 'UP', CY, 3)
+        for y in (275, 356, 390):
+            d.rect(x, y, 65, 4, OXIDE).rect(x+6, y, 15, 2, AM)
     # A timber cantilever comes to rest on a separate rooted stop.
     p.rect(202, 250, 38, 3, 'oak-timber').rect(214, 248, 9, 8, AM)
     p.rect(240, 249, 61, 4, 'oak-timber').rect(240, 250, 61, 2, HAZ)

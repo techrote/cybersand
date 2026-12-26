@@ -11,7 +11,7 @@ func exercise() -> bool:
 	for id: String in book._maps():
 		if not check(not ids.has(id),"Unique map ID "+id): return false
 		ids[id] = true
-	if not check(ids.has_all(["chemworks","kettle","meridian","stress5"]),"Large editable starts"): return false
+	if not check(ids.has_all(["chemworks","kettle","meridian","stress5","lastlift","skyjack"]),"Large editable starts"): return false
 	await capture("maps",book)
 	for id: String in book._maps():
 		if not check(book.select_map(id) and book.selected==id,"Illustration · "+id): return false

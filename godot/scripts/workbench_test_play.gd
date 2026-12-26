@@ -52,6 +52,7 @@ var _start_pilot := 0
 var _closing := false
 # A copy that breaks: Structures takes the World over after the start is accepted, and Again
 # makes a new Main. What was accepted then waits in the tree for the Main that follows.
+const REPLACED := 9
 const RUN := &"workbench_test_play_run"
 var _breaks := false
 var _map := {}
@@ -461,6 +462,7 @@ func _process(_delta: float) -> void:
 	last_result["cleaned"] = _cleanup()
 	result_serial += 1
 	wb.message = "Editor resumed · test copy discarded." if last_result.ok else "Test closed without a verified result. Your editor is unchanged."
+	if code == REPLACED: wb.message = "Map changed in Test · no run credited. Editor unchanged."
 	if not last_result.cleaned: wb.message += " Private test files could not all be removed."
 	if _survey>=0:
 		if last_result.ok: wb.fieldwork.receive_trial(_survey,returned.trial)
@@ -783,4 +785,7 @@ func return_to_editor() -> void:
 	if not child or _closing: return
 	_closing = true
 	if wb.host.workbench_toggle_hold: wb._cancel()
+	if not _eligible:
+		get_tree().quit(REPLACED)
+		return
 	get_tree().quit(8 if _accepted and not _handback() else 0)
