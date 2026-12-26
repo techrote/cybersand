@@ -24,7 +24,11 @@ from built-in IDs. A changed world requires a fresh choice before confirmation.
   degrees through placement validation. **Live grab** is a running interaction.
   Inspecting an idle copy leaves the pilot alone. **Pilot + start** in Scene
   or Drive pairs a persistent instance ID with the next Save and Test. Check
-  Pilot and Start above the inspector. A job can still request its own driver.
+  Pilot and Start above the inspector. **Observer** releases input and
+  **Hand back** returns live control to the previous producer. Both keep
+  the authored starting pilot and its enabled human control. An explicit
+  incompatible controller edit, removal or replacement clears that choice.
+  A job can still request its own driver.
 * The compact strip reports the applied Water solver. Put the Kettle On
   borrows Wave Flow. Switching directly to Meridian restores the prior
   applied policy and preserves pending Water Lab edits separately. Explicit
@@ -40,12 +44,26 @@ from built-in IDs. A changed world requires a fresh choice before confirmation.
   copy closes. On Windows the Test window fits the editor monitor's usable
   area, including its frame. It opens without activation. Click inside the
   copy to give it keyboard focus. **Again** rebuilds the same copy. Explicit
-  map replacement disqualifies the run even when actors and jobs match.
+  map replacement disqualifies the run on confirmed installation even
+  when actors and jobs match. A refused preparation keeps credit.
   **Return · discard copy** resumes the parent with its original view.
   See [Breakable worlds](../operations/breakable-worlds.md#how-do-i-read-supports)
   for the overlay and two short courses.
 
 ### Windows authoring evidence
+
+On 26 December 2026 the Windows Vulkan evaluator with the code in
+`8468726808` opened My starts → two-scouts. In Scene, choose #1 with
+Pilot + start, use Observer, reclaim #1, inspect #2 and Hand back.
+The live label read passive while Start remained #1. Save start, Load,
+enable Breakable and Test. Load, Test and Again all piloted #1 with #2
+inspected. Return restored the paused tick 1 editor and the saved file
+matched the Test digest. The existing headless Scene Composer check
+uses the same sequence with copies #5 and #6 on Twin Scouts. It passed
+28 checks, Instance Pilot 34, Test Play 50 and Actor Composition 202.
+The latter used its native preparation refusal fixture with a Test run
+marker to verify credit on refusal and invalidation on installation.
+
 
 Branch `codex/one-workbench` started at `56d407aca6` (gameplay `20dcca94`).
 Local Windows x64, Godot 4.7 stable `5b4e0cb0f`, Rapier 0.35.2,
