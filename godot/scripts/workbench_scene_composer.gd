@@ -72,19 +72,12 @@ func mount(frame: Control) -> void:
 
 	studio.left.add_child(library)
 	library.mount(wb)
-	var maps := MenuButton.new()
-	maps.text = "Open a practice map…"
-	maps.tooltip_text = "Editable Mixed yard starts. Save your work before replacing."
+	var maps := Button.new()
+	maps.text = "Maps & saved starts…"
 	maps.focus_mode = Control.FOCUS_NONE
-	var menu := maps.get_popup()
-	for course: String in wb.yard.Maps:
-		var row: Array = wb.yard.Maps[course]
-		menu.add_item(row[0])
-		menu.set_item_metadata(menu.item_count-1,course)
-		menu.set_item_tooltip(menu.item_count-1,row[1])
-	menu.index_pressed.connect(func(i: int) -> void:
+	maps.pressed.connect(func() -> void:
 		cancel()
-		wb.yard.request(menu.get_item_metadata(i)))
+		wb.open_playbook())
 	library.add_child(maps)
 	library.move_child(maps,0)
 

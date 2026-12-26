@@ -119,7 +119,7 @@ static func open(wb: Control, id: String) -> bool:
 	dialog.ok_button_text = "Open map"
 	var box := VBoxContainer.new()
 	var warning := Label.new()
-	warning.text = "Replace the current map and its layers?\nUnsaved changes will be lost."
+	warning.text = "Replace the current map and its layers?\nUnsaved changes will be lost.\nScene adds more actors. Pilot takes one by number."
 	box.add_child(warning)
 	var ride := OptionButton.new()
 	var how := Label.new()
@@ -139,7 +139,7 @@ static func open(wb: Control, id: String) -> bool:
 		explain.call(0)
 		var line := HBoxContainer.new()
 		var label := Label.new()
-		label.text = "Ride"
+		label.text = "Starting ride  #1"
 		line.add_child(label)
 		ride.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		line.add_child(ride)

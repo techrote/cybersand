@@ -2,6 +2,7 @@ extends Window
 
 # Discovery only. The regular map owners still present their own replacement
 # prompts, check the current start again and install the selected recipe.
+const Exemplars = preload("res://scripts/workbench_exemplar_maps.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Yard = preload("res://scripts/workbench_mixed_yard.gd")
 const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
@@ -11,7 +12,7 @@ const MINT := Color("82edda")
 const GOLD := Color("ffd18b")
 const ICE := Color("e4f3fc")
 const DIM := Color("a8c1d5")
-const GROUPS := ["All activities","Travel","Machinery","Flight","Rescue","Painting","Structures"]
+const GROUPS := ["All activities","Travel","Machinery","Flight","Rescue","Painting","Structures","Exemplars"]
 const TOURS := {
 	"kettle":["Put the Kettle On","Save a fresh start first. The radio names each job and hands you the next vehicle: Scout, Wisp, Runner, Stoker. P plays. Release every key at a handover, then drive."],
 	"overdue":["The Moon Is Overdue","Save a fresh start before cutting. Use the radio to take each vehicle or inspect a job. P plays. Each vehicle stamp pauses for you. Find the crescent, trust no gulls."],
@@ -261,14 +262,29 @@ static func _maps() -> Array[String]:
 	ids.append("wideworld")
 	for id: String in Yard.Maps:
 		if id not in ids: ids.append(id)
+	for row: Array in Exemplars.MAPS:
+		ids.append(row[0])
 	return ids
 
 
+static func _exemplar(id: String) -> Array:
+	for row: Array in Exemplars.MAPS:
+		if row[0] == id: return row
+	return []
+
+
 static func _map(id: String) -> Array:
+	var row := _exemplar(id)
+	if not row.is_empty():
+		return [row[1],"Choose a starting ride when opening. Pause to place more in Scene, then Pilot by number and Test a copy."]
 	return TOURS[id] if TOURS.has(id) else Yard.Maps[id]
 
 
 static func _guide(id: String) -> Array:
+	var row := _exemplar(id)
+	if not row.is_empty():
+		var structures: bool = "breakable" in row[1] or id.begins_with("stress")
+		return ["Exemplars · Structures" if structures else "Exemplars · Travel",row[2],"spillway" if structures else "wideworld"]
 	return GUIDES.get(id,["Travel","Explore this editable start.","wideworld"])
 
 
@@ -418,6 +434,8 @@ func _select(index: int) -> void:
 	_heading.text = entry[0]
 	_objective.text = guide[1]
 	_instructions.text = entry[1]
+	_tag.text += "    /    " + ("Wave Flow · temporary" if selected == "kettle" else "Session Water")
+	preview.visible = _exemplar(selected).is_empty()
 	_related.text = "Try next   →   " + str(_map(guide[2])[0])
 	_related.tooltip_text = "Preview the next challenge without loading it."
 	_detail.scroll_vertical = 0
@@ -498,6 +516,11 @@ func launch() -> bool:
 	hide()
 	var offered: bool
 	var prompt: ConfirmationDialog
+	if not _exemplar(selected).is_empty():
+		if Exemplars.open(wb,selected): return true
+		var refusal: String = wb.message
+		if open(): _hint(refusal,GOLD)
+		return false
 	if selected == "kettle":
 		offered = wb.districts.request()
 		prompt = wb.districts.confirm

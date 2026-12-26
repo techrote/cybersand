@@ -2131,6 +2131,13 @@ func _inventory_report(receipt: Dictionary, rounded_on_apply: bool) -> String:
 	return report
 
 
+func applied_water_label() -> String:
+	var law := _water_identity(host.tower_context)
+	if law.begins_with("Wave Flow"): return "Wave Flow"
+	if "pressure" in law.to_lower(): return "PressureFlow"
+	return law.trim_suffix("/default")
+
+
 func _water_identity(context: Dictionary) -> String:
 	if bool(context.get("wave_flow",{}).get("enabled",false)):
 		return "Wave Flow (FreeMass carrier)"

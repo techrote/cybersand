@@ -38,6 +38,7 @@ func studio_case() -> void:
 	if not await _click_canvas(SPOT): return
 	if not await until(func() -> bool: return ui.applied.edits!=original and edit.history_available("undo"),"paint Play"): return
 	var painted: Array = ui.applied.edits.duplicate(true)
+	check(painted.size() < original.size()+32 and painted.slice(0,original.size()) == original,"Small stroke preserves the ordered city recipe")
 	if not check(edit.undo(),"undo Play") or not await until(func() -> bool: return edit.history_available("redo") and not edit.busy(),"undone"): return
 	check(ui.applied.edits==original,"Undo keeps every authored row")
 	if not check(edit.redo(),"redo Play") or not await until(func() -> bool: return edit.history_available("undo") and not edit.busy(),"redone"): return

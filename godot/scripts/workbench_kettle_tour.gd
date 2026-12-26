@@ -93,7 +93,7 @@ func request() -> bool:
 
 
 func create() -> bool:
-	if not Panorama.enabled(): return wb.refuse(TITLE + " needs the Windows Panorama launcher.")
+	if not Panorama.enabled(): return wb.refuse(TITLE + " needs the Windows desktop.")
 	if wb.host.has_method(&"persistent_operation_allowed") and not str(wb.host.call(&"persistent_operation_allowed", "strata", {})).is_empty():
 		return wb.refuse("Leave the persistent profile before loading a new map.")
 	var made := Recipe.make(wb._liquids.bridge.default_liquid_policy())

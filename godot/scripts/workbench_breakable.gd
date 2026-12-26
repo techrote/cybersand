@@ -188,6 +188,11 @@ func world_input(event: InputEvent) -> bool:
 
 # ---- the switch, and a small bar while it is on
 
+func caption() -> String:
+	if awake and wanted: return "Breakable · live"
+	return "Breakable…" if wanted else "Breakable"
+
+
 func _dress() -> void:
 	if _button == null and is_instance_valid(wb.workspace_layout) and is_instance_valid(wb.workspace_layout.quick_actions):
 		_button = CheckButton.new()
@@ -197,7 +202,9 @@ func _dress() -> void:
 		_button.tooltip_text = "Everything solid carries its load and can break, on any map. It stays on for the maps you open next. Off restores this map as drawn."
 		_button.toggled.connect(func(on: bool) -> void: if on != wanted: want(on))
 		wb.workspace_layout.quick_actions.add_child(_button)
-	if _button != null: _button.set_pressed_no_signal(wanted)
+	if _button != null:
+		_button.text = caption()
+		_button.set_pressed_no_signal(wanted)
 	if _bar == null and awake: _build()
 	if _bar == null: return
 	_bar.visible = awake and not _busy_elsewhere()
