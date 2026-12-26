@@ -445,7 +445,7 @@ func _roster() -> void:
 	for actor: Dictionary in actors:
 		var id := int(actor.id)
 		var active_pilot: bool = wb.pilot_id() == id
-		var driver := Catalog.control_for(actor)
+		var driver: Dictionary = wb.live_control(actor)
 		var title := _name(actor.model)
 		if wb.districts.ours() and id >= 1 and id <= wb.districts.Recipe.CREW.size():
 			var crew: Array = wb.districts.Recipe.CREW[id-1]
@@ -513,7 +513,7 @@ func refresh() -> void:
 	_readout.text = "Pick an actor in the World or the cast."
 	if not who.is_empty():
 		var state: Dictionary = wb.body_state(selected)
-		var control := Catalog.control_for(who)
+		var control: Dictionary = wb.live_control(who)
 		var source := str(control.source).capitalize()
 		if source == "Human": source = "Pilot" if pilot == selected else "Idle"
 		if not state.is_empty():

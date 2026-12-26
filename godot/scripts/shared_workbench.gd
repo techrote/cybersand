@@ -94,6 +94,7 @@ var _roster := OptionButton.new()
 var _actor_action: String = ""
 var _liquid_action := false
 var _pending_request_serial := 0
+var _test_replacement_serial := 0
 var presenting := false # A map is installed or on its way, and not yet named and framed.
 # A committed but unadopted World cannot be edited through the retained
 # document. Only fresh construction, never a retained patch, clears this.
@@ -733,7 +734,7 @@ func _reopen(start: Dictionary, sources: Dictionary) -> void:
 			{},{},false,{},{},bool(sources.get("restore_accepted_water",false))):
 		if is_instance_valid(strata): strata.cancel_candidate()
 		return
-	if not carried.has("size"): test_play.replaced()
+	if not carried.has("size"): _test_replacement_serial = _pending_request_serial
 	if carried.has("map"): # Another map, opened out of a World that Structures held.
 		_pending_pilot_id = 1
 		ExemplarMaps._present.call_deferred(self,carried.map,_pending_request_serial)
@@ -1090,7 +1091,7 @@ func apply_ambient_group(ids: Array, profile: Dictionary, expected: Dictionary) 
 	for item: Dictionary in transactions:
 		var id: int = item.instance_id
 		actor(applied, id)["control"] = item.configuration.duplicate(true)
-		_pilot_returns.erase(id)
+		_controller_edited(id,item.configuration)
 		if id == pilot_id():
 			_cancel()
 			_pilot_instance_id = 0
@@ -1206,13 +1207,22 @@ func release_pilot() -> void:
 	message = "Human input released; autonomous controllers continue."
 
 
+# Hand back can leave a non-human producer driving an authored Human.
+# Read the live assignment for labels and the next takeover's return target.
+func live_control(a: Dictionary) -> Dictionary:
+	if host.physical_actor_session != null:
+		var live: Dictionary = host.physical_actor_session.workbench_configuration(int(a.id))
+		if not live.is_empty(): return live
+	return ActorCatalog.control_for(a)
+
+
 func pilot_instance(id: int) -> bool:
 	if not _editable(): return false
 	var a := actor(applied,id)
 	if a.is_empty() or not ActorCatalog.supports(str(a.model),"human"):
 		return refuse("This actor cannot be piloted.")
-	var prior := ActorCatalog.control_for(a)
-	var control := prior.duplicate(true)
+	var prior := live_control(a)
+	var control := ActorCatalog.control_for(a)
 	control.source = "human"
 	control.enabled = true
 	if not _commit_control(id,control): return false
@@ -1251,19 +1261,27 @@ func hand_back_pilot() -> bool:
 		control.source = "scripted" if ActorCatalog.supports(str(a.model),"scripted") else "passive"
 	# A fallback hand-back changes producer, never the authored starting item.
 	control.usable_index = ActorCatalog.control_for(a).usable_index
-	if not set_actor_control(id,control): return false
+	# The session gets the prior producer. The starting actor must remain
+	# a valid Human in the document, even while a script drives it live.
+	if not _commit_control(id,control,true): return false
+	_pilot_returns.erase(id)
 	message = "Handed #%d back to %s control%s." % [id,control.source,"" if control.enabled else " (decisions stopped)"]
 	return true
 
 
 func set_actor_control(id: int, control: Dictionary) -> bool:
 	if not _commit_control(id,control): return false
-	# An explicit controller edit supersedes a previous temporary takeover.
-	_pilot_returns.erase(id)
+	_controller_edited(id,control)
 	return true
 
 
-func _commit_control(id: int, control: Dictionary) -> bool:
+func _controller_edited(id: int, control: Dictionary) -> void:
+	_pilot_returns.erase(id)
+	if id == applied.get("start_pilot",0) and (control.source != "human" or not control.enabled):
+		applied.erase("start_pilot")
+
+
+func _commit_control(id: int, control: Dictionary, hand_back: bool = false) -> bool:
 	if not _editable() or host.physical_actor_session == null: return false
 	var a := actor(applied,id)
 	if a.is_empty(): return refuse("Unknown actor instance.")
@@ -1272,9 +1290,8 @@ func _commit_control(id: int, control: Dictionary) -> bool:
 	if id == pilot_id(): _cancel()
 	if not host.physical_actor_session.set_workbench_control(id,control):
 		return refuse(host.physical_actor_session.last_error)
-	a.control = control.duplicate(true)
-	if id == applied.get("start_pilot",0) and (control.source != "human" or not control.enabled):
-		applied.erase("start_pilot")
+	if not hand_back or id != applied.get("start_pilot",0):
+		a.control = control.duplicate(true)
 	if id == pilot_id() and (control.source != "human" or not control.enabled):
 		_pilot_instance_id = 0
 		pilot_slot = -1
@@ -1763,7 +1780,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 	_pending_material_baseline = material_baseline.duplicate(false)
 	_pending_retain_generated = preserve
 	_pending_request_serial = int(host.pending_microscenario_apply.serial)
-	if not preserve and not applied.is_empty(): test_play.replaced()
+	_test_replacement_serial = _pending_request_serial if not preserve and not applied.is_empty() else 0
 	districts.water_asked(water,_pending_request_serial)
 	pixel_flight.replacement_submitted(_pending_request_serial,preserve)
 	if is_instance_valid(strata): strata.play_apply_submitted(_pending_request_serial,preserve or retain_layers)
@@ -1857,6 +1874,11 @@ func set_simulation_scope(mode: String, margin: Vector2i = Vector2i(128,128)) ->
 func installed(candidate: Dictionary) -> void:
 	var installed_request_serial := int(host.pending_microscenario_apply.get("serial",0))
 	var retained_cells := _pending_retain_generated and _pending_request_serial > 0 and _pending_request_serial == installed_request_serial
+	# Submission can still fail native preparation. Only the acknowledged
+	# replacement of this World ends a Test attempt, even for identical maps.
+	if installed_request_serial > 0 and installed_request_serial == _test_replacement_serial:
+		test_play.replaced()
+	_test_replacement_serial = 0
 	simulation_scope.installed(host,retained_cells)
 	var retained_flight_view := not _saved_view.is_empty()
 	var selected_material: int = int(candidate.material)
@@ -1912,7 +1934,7 @@ func installed(candidate: Dictionary) -> void:
 		var desired := actor(applied,desired_pilot)
 		if not desired.is_empty() and ActorCatalog.control_for(desired).source == "human" and ActorCatalog.control_for(desired).enabled:
 			_pilot_instance_id = desired_pilot
-		elif choose_initial:
+		elif choose_initial and not applied.has("start_pilot"):
 			for a: Dictionary in applied.actors:
 				if ActorCatalog.control_for(a).source == "human" and ActorCatalog.control_for(a).enabled:
 					_pilot_instance_id = int(a.id)
@@ -3319,6 +3341,7 @@ func _process(_delta: float) -> void:
 	if _pending_request_serial > 0 and host.pending_microscenario_apply.is_empty():
 		if is_instance_valid(strata): strata.play_apply_failed()
 		_pending_request_serial = 0
+		_test_replacement_serial = 0
 		_authored_load_notice_serial = 0
 		_pending_generated.clear()
 		_pending_material_baseline.clear()
@@ -3361,7 +3384,7 @@ func _process(_delta: float) -> void:
 		if host.physical_actor_session != null and (host.paused or lighting == null or bool(lighting.values.get("names",false))):
 			for a: Dictionary in applied.get("actors",[]):
 				var slot: int = host.physical_actor_session.slot_for_instance(int(a.id))
-				var control := ActorCatalog.control_for(a)
+				var control := live_control(a)
 				var role := "PILOT" if int(a.id) == pilot_id() else str(control.source)
 				var caption := "#%d %s · %s" % [a.id,a.model,role]
 				if _pilot_by_instance:
