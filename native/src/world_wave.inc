@@ -97,7 +97,7 @@ struct World::WaveChunk {
     std::uint8_t still = 0;
     bool wanted = false; // this tick's solved neighbourhood, before dry air is left out of it
     std::uint8_t neighbourhood = 0;
-    std::array<std::int64_t, 12> still_bounds{};
+    std::array<std::int64_t, 16> still_bounds{};
 #if defined(CYBERSAND_WAVE_VERIFY_REST)
     bool rest_claim = false; // solved anyway; the owner checks nothing changed
 #endif
@@ -240,6 +240,7 @@ struct World::WaveState {
     std::vector<Task> tasks;
     std::vector<Scratch> scratch;
     std::vector<std::int64_t> body_columns; // chunk columns holding occupied body cells
+    bool full_solve = false; // solve what rests as well, for comparison
     std::int32_t maximum = 0, film = 0;
     // Hysteresis for the visible Oil/Water interface, in Water mass units.
     [[nodiscard]] std::int32_t oil_lift_threshold() const noexcept { return maximum + maximum / 2; }
@@ -658,7 +659,14 @@ void World::wake_wave_chunk(Chunk& chunk) noexcept {
 bool World::set_wave_settling(std::uint32_t after_ticks) {
     if (tick_in_progress_ || wave_ == nullptr) return false;
     wave_settle_after_ = after_ticks;
-    for (auto& [at, chunk] : chunks_) if (chunk->wave != nullptr) chunk->wave->stirred = tick_index_;
+    // Another law for what is nearly level: what was still under the old one is asked again.
+    for (auto& [at, chunk] : chunks_) if (chunk->wave != nullptr) { chunk->wave->stirred = tick_index_; chunk->wave->still = 0; }
+    return true;
+}
+
+bool World::set_wave_full_solve(bool on) {
+    if (tick_in_progress_ || wave_ == nullptr) return false;
+    wave_->full_solve = on;
     return true;
 }
 
@@ -2512,16 +2520,20 @@ void World::wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::in
 // changed nothing and left every flux at zero, solving again is the identity.
 // Whole chunk columns are rested, and only between columns that are equally
 // still: a moving neighbour two columns away cannot cross a chunk in one tick.
-// A neighbour left out as dry air is no change: air holds nothing a still chunk reads.
+// A neighbour left out as dry air is no change, for air holds nothing a still chunk reads.
+// The chunk below is one: whether it is solved decides if its top row counts as a floor.
 // Rested chunks keep counting towards sleep exactly as solved ones do, so the
 // authoritative state, its hash and every later wake match the full solve.
 bool World::rest_wave_columns() {
     auto& state = *wave_;
     const auto& tune = config_.wave_flow;
     // Gas pockets add an input this certificate does not track, and the hybrid
-    // without spill reports no falling cells to rule its velocities out.
-    const bool usable = !config_.bulk_pressure_pockets && (tune.hybrid.enabled == 0 || tune.spill.enabled) &&
-        config_.chunk_size >= 16 * std::max(1, static_cast<int>(tune.substeps));
+    // without spill reports no falling cells to rule its velocities out. Its drain slot
+    // looks further sideways than one tick's flow, and with a wake peak of zero nothing
+    // ever counts towards sleep.
+    const bool usable = !state.full_solve && !config_.bulk_pressure_pockets && tune.wake_peak > 0 &&
+        (tune.hybrid.enabled == 0 || tune.spill.enabled) &&
+        config_.chunk_size >= 16 * std::max(1, static_cast<int>(tune.substeps)) + (tune.hybrid.enabled != 0 ? tune.hybrid.slot : 0);
     state.body_columns.clear();
     if (usable && !transient_obstacles_->occupied_indices.empty()) {
         const auto& mask = transient_obstacles_->region;
@@ -2543,12 +2555,16 @@ bool World::rest_wave_columns() {
                 if (other != nullptr && other->wave->wanted) neighbourhood = static_cast<std::uint8_t>(neighbourhood | bit);
                 bit = static_cast<std::uint8_t>(bit << 1U);
             }
-        std::array<std::int64_t, 12> bounds{wave.min_x, wave.min_y, wave.max_x, wave.max_y,
+        const auto* below = find_chunk({entry.coord.x, entry.coord.y + 1});
+        const bool bodies = !transient_obstacles_->occupied_indices.empty();
+        const auto& mask = transient_obstacles_->region;
+        std::array<std::int64_t, 16> bounds{wave.min_x, wave.min_y, wave.max_x, wave.max_y,
             wave.row_min[0], wave.row_min[1], wave.row_max[0], wave.row_max[1],
             // With no body anywhere a solve certifies dry columns that it could not before.
             (wave.split_rows ? 1 : 0) + (wave.paused_east[0] ? 2 : 0) + (wave.paused_east[1] ? 4 : 0) +
-                (transient_obstacles_->occupied_indices.empty() ? 0 : 8),
-            selected_core_region_ ? selected_core_region_->max_x : -1, state.film, tune.substeps};
+                (bodies ? 8 : 0) + (below != nullptr && below->wave->solve ? 16 : 0),
+            selected_core_region_ ? selected_core_region_->max_x : -1, state.film, tune.substeps,
+            bodies ? mask.x : 0, bodies ? mask.y : 0, bodies ? mask.width : 0, bodies ? mask.height : 0};
         if (!usable || wave.woken || neighbourhood != wave.neighbourhood || bounds != wave.still_bounds) wave.still = 0;
         wave.neighbourhood = neighbourhood;
         wave.still_bounds = bounds;

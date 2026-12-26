@@ -543,6 +543,9 @@ public:
     // Water that no body has moved through for this many ticks loses its waves; 0 keeps
     // them for as long as its own damping does. A setting of a running World, like the rest.
     bool set_wave_settling(std::uint32_t after_ticks);
+    // Water at exact rest is left out of the solve. True solves it all the same, which
+    // costs time and changes nothing: it is what the tests hold the ordinary way against.
+    bool set_wave_full_solve(bool on);
     [[nodiscard]] std::uint32_t growth_fall() const noexcept { return growth_pace_; }
     // Cells of another layer that growth in front of them holds on to: one byte a
     // cell, row by row, nonzero to hold. An empty span takes the layer away.
