@@ -67,11 +67,11 @@ execute concurrently. One material component owns the selected isolated Rapier
 space and creates no second native World. Main stops stepping and publishing the
 previous physical owner while this lease is active.
 
-The route admits actor-free canvases with each side between 64 and 1024 cells,
-at most 1,048,576 cells, within original population/geometry limits. Ordinary
+The route admits actor-free canvases with each side between 64 and 8192 cells,
+at most 16,777,216 cells, within original population/geometry limits. Ordinary
 Setup-v2 starts begin at 512 per side. Actors require the explicit
-**Share actor space** experiment. Persistent Areas, pending edits/capture,
-layered Strata documents and larger canvases refuse explicitly. The mixed
+**Share actor space** experiment. Persistent Areas, pending edits/capture
+and larger canvases refuse explicitly; layered Strata documents are admitted. The mixed
 route keeps the prepared actor graph and its World2D. The bridge gives up
 its terrain and stepping lease before the material owner starts. Four solver
 segments share a single 60 Hz command, native tick and actor publication.

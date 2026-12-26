@@ -5,6 +5,7 @@ extends Control
 # Three independently frozen material surfaces supply its rear scenery.
 const Surface = preload("res://scripts/depth/depth_layer_surface.gd")
 const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
+const Limits = preload("res://scripts/workbench_canvas_limits.gd")
 const Transform = preload("res://scripts/depth/depth_compositor.gd")
 const Appearance = preload("res://scripts/material_appearance_lut.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
@@ -63,8 +64,8 @@ var _optics = OpticalRenderer.new()
 func prepare(authored_extent: Vector2i) -> bool:
 	if _prepared:
 		return _accept() if extent == authored_extent else _reject("Prepared Strata surfaces cannot change extent")
-	if not Panorama.admits(authored_extent) and (authored_extent.x < 512 or authored_extent.y < 512 or authored_extent.x > 2048 or authored_extent.y > 2048):
-		return _reject("Strata presentation supports 512..2048 cells per axis")
+	if not Panorama.admits(authored_extent) and not Limits.valid(authored_extent):
+		return _reject(Limits.error(authored_extent))
 	if authored_extent.x % 64 != 0 or authored_extent.y % 64 != 0:
 		return _reject("Strata presentation dimensions must be multiples of 64")
 	extent = authored_extent
@@ -401,6 +402,46 @@ func relief_planes() -> Dictionary:
 		result[id] = {"cells":_surfaces[id].cell_texture,"shift":_shift(id),
 			"looks":painted.get_shader_parameter("finish_texture") if bool(painted.get_shader_parameter("finish_enabled")) else null}
 	return result
+
+
+# ---- back walls. Session only: neither the document nor its accepted planes change.
+const Falling = preload("res://scripts/depth/strata_falling.gd")
+var _worn := {} # id -> {"whole": the cells as accepted, "packets", "pieces": what falls}
+
+## Gets a layer ready to wear: its picture and cells as they are now are kept, so that the
+## first piece to fall costs no more than any other.
+func ready_to_wear(id: String) -> void:
+	if not _surfaces.has(id) or _worn.has(id): return
+	var surface: CyberDepthLayerSurface = _surfaces[id]
+	var falling := Falling.new()
+	falling.name = "Falling_"+id
+	_drawables[id].add_child(falling)
+	falling.mount(surface,extent)
+	_worn[id] = {"whole":surface.cell_image.duplicate(),"packets":surface.accepted_packets,"pieces":falling}
+
+
+## Cuts `rectangles` out of a rear layer and lets `pieces` of the same picture fall from it.
+func wear_layer(id: String, rectangles: PackedInt32Array, cells: PackedByteArray, pieces: PackedInt32Array, turn: int) -> void:
+	if not _worn.has(id): return
+	var surface: CyberDepthLayerSurface = _surfaces[id]
+	surface.cut_cells(rectangles,cells)
+	if not _drawables[id].visible: surface.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	_worn[id].pieces.drop(pieces,turn)
+
+
+func worn_turn(turn: int) -> void:
+	for id: String in _worn: _worn[id].pieces.advance(turn,_drawables[id].size/Vector2(extent),float(_optics.classic_haze(id)))
+
+
+## Whether a newer plane has been accepted since it began to wear.
+func wear_is_stale(id: String) -> bool: return _worn.has(id) and _worn[id].packets != _surfaces[id].accepted_packets
+
+
+func mend_layers() -> void:
+	for id: String in _worn:
+		if not wear_is_stale(id): _surfaces[id].restore_cells(_worn[id].whole)
+		_worn[id].pieces.queue_free()
+	_worn.clear()
 
 
 func isolate_play(value: bool) -> void:

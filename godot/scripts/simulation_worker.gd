@@ -2060,7 +2060,7 @@ func _activate_sampled_character(
 	)
 
 
-func _mechanical_admission_error_locked(expected_generation: int, mixed: bool) -> String:
+func _mechanical_admission_error_locked(expected_generation: int) -> String:
 	if not _whole_scope_locked():
 		return "Select Whole canvas in Details and wait for the area change before enabling Structures."
 
@@ -2088,7 +2088,7 @@ func _mechanical_admission_error_locked(expected_generation: int, mixed: bool) -
 		return "Wait for the current World replacement before enabling structures."
 	if not _pending_physical_effects.is_empty() or not _pending_physical_usables.is_empty() \
 			or not _workbench_emitters.is_empty() \
-			or (not _workbench_source_commands.is_empty() and (not mixed or _workbench_source_commands.size()!=1 \
+			or (not _workbench_source_commands.is_empty() and (_workbench_source_commands.size()!=1 \
 				or _workbench_source_commands[0].command!="stop")) \
 			or not _workbench_equipment_commands.is_empty() or not _water_spray_requests.is_empty() \
 			or not _water_driver_requests.is_empty() \
@@ -2115,7 +2115,7 @@ func workbench_mechanical_acquire(expected_generation: int = -1, roster: Diction
 	if not _thread.is_started():
 		return {"accepted":false,"reason":"Mechanical enablement requires a running desktop native owner to join."}
 	_mutex.lock()
-	var reason: String = _mechanical_admission_error_locked(expected_generation,not roster.is_empty())
+	var reason: String = _mechanical_admission_error_locked(expected_generation)
 	if not reason.is_empty():
 		_mutex.unlock()
 		return {"accepted":false,"reason":reason}
@@ -2126,18 +2126,19 @@ func workbench_mechanical_acquire(expected_generation: int = -1, roster: Diction
 	if _thread.is_started(): _thread.wait_to_finish()
 	_mutex.lock()
 	_running = true # Logical owner stays available to the existing edit mailboxes.
-	reason = _mechanical_admission_error_locked(expected_generation,not roster.is_empty())
+	reason = _mechanical_admission_error_locked(expected_generation)
 	if reason.is_empty() and (_actor_session.active() or _sampled_character_enabled \
 			or (roster.is_empty() and (not _rigid_body_states.is_empty() or not _workbench_sample.get("states",PackedFloat64Array()).is_empty() \
 			or not _workbench_sample.get("bodies",[]).is_empty()))):
 		reason = "Remove ordinary actors and controllers before enabling coherent structures (actors=%s, sampled=%s, generic=%d, Workbench=%d, states=%d)." % [
 			_actor_session.active(),_sampled_character_enabled,_rigid_body_states.size(),
 			_workbench_sample.get("bodies",[]).size(),_workbench_sample.get("states",PackedFloat64Array()).size()]
+	# Opening the panel cancels input. The only queued command allowed
+	# across this handoff is that cancellation. Consume it after joining:
+	# a paused World that has already played would never get to it.
+	if reason.is_empty() and not _workbench_source_commands.is_empty():
+		_workbench_source.command(_workbench_source_commands.pop_front())
 	if reason.is_empty() and not roster.is_empty():
-		# Opening the panel cancels input. The only queued command allowed
-		# across this handoff is that cancellation. Consume it after joining.
-		if not _workbench_source_commands.is_empty():
-			_workbench_source.command(_workbench_source_commands.pop_front())
 		# The prepared actor graph retains a copy of its initial bodies.
 		# Generic producers are fenced by set_rigid_body_states while this
 		# roster is installed. Accept only that roster's own initial packet.
@@ -5711,7 +5712,8 @@ func _capture_finishes(now_usec: int) -> void:
 	if source.x == _finish_source.x and now_usec - _finish_copied_usec < 125000 and not _paused: return
 	_finish_source = source
 	_finish_copied_usec = now_usec
-	var plane: PackedByteArray = _world.copy_finish_plane() if source.y > 0 else PackedByteArray()
+	var plane := PackedByteArray()
+	if source.y > 0: plane = _world.refresh_finish_plane() if _world.has_method(&"refresh_finish_plane") else _world.copy_finish_plane()
 	if plane.is_empty() and _finish_plane.is_empty(): return
 	_finish_plane = plane
 	_finish_serial += 1

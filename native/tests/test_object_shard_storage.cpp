@@ -475,12 +475,35 @@ void batched_erase_is_atomic_bounded_and_rebuilds_once() {
     CHECK(body->phase()==Phase::Active && body->counts().structural==25);
 }
 
+// A disc is a different run on almost every row. Within the cap its cover is exact; over it
+// the boxes take in a few cells beside the rim, still hold every cell, and stay few.
+void a_curved_piece_keeps_a_small_cover() {
+    for (const std::uint32_t cap:{512U,48U}) {
+        Limits limits;limits.max_area=160*160;limits.max_total_area=limits.max_area;limits.max_shards=1;limits.max_shapes=cap;limits.coarsen_cover=true;
+        Registry registry(limits);Handle handle;
+        CHECK(registry.prepare({0,0,160,160},0,handle)==Outcome::Accepted);
+        auto* shard=registry.find(handle);std::uint32_t cells=0;
+        for (int y=0;y<160;++y) for (int x=0;x<160;++x) if ((x-80)*(x-80)+(y-80)*(y-80)<70*70 && (x-80)*(x-80)+(y-80)*(y-80)>40*40) {
+            ++cells;CHECK(shard->set_cell(static_cast<std::size_t>(y)*160+x,wood(),Role::Structural,0)==Outcome::Accepted);
+        }
+        activate(registry,handle);
+        const auto& shapes=shard->geometry().shapes;CHECK(shapes.size()<=cap && shard->geometry().mass.mass==cells);
+        std::vector<std::uint8_t> covered(160*160);
+        for (const auto& r:shapes) for (std::uint32_t y=r.y;y<r.y+r.height;++y) for (std::uint32_t x=r.x;x<r.x+r.width;++x) covered[y*160+x]=1;
+        std::uint32_t missed=0,extra=0;
+        for (std::size_t at=0;at<covered.size();++at) {const bool solid=shard->structural(at);missed+=solid && !covered[at];extra+=!solid && covered[at];}
+        CHECK(missed==0 && (cap==512U ? extra==0 : extra>0 && extra*4U<cells));
+        std::printf("Disc cover: %zu boxes for %u cells, %u beside them\n",shapes.size(),cells,extra);
+    }
+}
+
 void maximum_batch_and_single_cell_equivalence() {
     Limits limits;limits.max_area=4356;limits.max_total_area=4356;limits.max_shards=1;limits.max_shapes=512;
     Registry registry(limits);Handle handle;
     CHECK(registry.prepare({0,0,66,66},0,handle)==Outcome::Accepted);
     auto* shard=registry.find(handle);
-    std::array<std::uint32_t,kMaximumEditCells> cells{};
+    static_assert(kMaximumEditCells>=64*64);
+    std::array<std::uint32_t,64*64> cells{};
     for (std::uint32_t y=1;y<=64;++y) for (std::uint32_t x=1;x<=64;++x) {
         const auto cell=y*66+x;cells[(y-1)*64+x-1]=cell;
         CHECK(shard->set_cell(cell,wood(),Role::Structural,0)==Outcome::Accepted);
@@ -521,6 +544,7 @@ void operator delete[](void* pointer, std::size_t) noexcept { std::free(pointer)
 
 int main() {
     batched_erase_is_atomic_bounded_and_rebuilds_once();
+    a_curved_piece_keeps_a_small_cover();
     maximum_batch_and_single_cell_equivalence();
     fragments_preserve_carriers_clocks_and_refuse_without_debit();
     payload_identity_and_activation();

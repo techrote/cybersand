@@ -237,7 +237,7 @@ Dictionary metrics_value(const os::Metrics& value) {
     COPY_METRIC(composed_overlap_cells); COPY_METRIC(composed_reuses); COPY_METRIC(fragments); COPY_METRIC(fragment_refusals); COPY_METRIC(reabsorptions);
     COPY_METRIC(batch_edits); COPY_METRIC(batch_requested_cells); COPY_METRIC(batch_changed_cells); COPY_METRIC(batch_geometry_rebuilds);
     COPY_METRIC(batch_target_ns); COPY_METRIC(batch_mutation_ns); COPY_METRIC(batch_geometry_ns);
-    COPY_METRIC(relief_searches); COPY_METRIC(relief_cells); COPY_METRIC(relief_relocations); COPY_METRIC(sided_relocations); COPY_METRIC(shed_islands); COPY_METRIC(shed_cells); COPY_METRIC(rubble_lost); COPY_METRIC(shattered_specks); COPY_METRIC(crowded_relocations); COPY_METRIC(laid_bodies); COPY_METRIC(laid_cells); COPY_METRIC(laid_displaced); COPY_METRIC(crumbled_bodies); COPY_METRIC(crumbled_cells); COPY_METRIC(geometry_deferrals); COPY_METRIC(relocation_probes); COPY_METRIC(relocation_probe_limit_hits); COPY_METRIC(protected_contact_reorders); COPY_METRIC(contact_arrests); COPY_METRIC(chain_split_roundings); COPY_METRIC(support_reactions_delivered); COPY_METRIC(support_reactions_reverted);
+    COPY_METRIC(relief_searches); COPY_METRIC(relief_cells); COPY_METRIC(relief_relocations); COPY_METRIC(sided_relocations); COPY_METRIC(vented_cells); COPY_METRIC(shed_islands); COPY_METRIC(shed_cells); COPY_METRIC(rubble_lost); COPY_METRIC(shattered_specks); COPY_METRIC(crowded_relocations); COPY_METRIC(laid_bodies); COPY_METRIC(laid_cells); COPY_METRIC(laid_displaced); COPY_METRIC(crumbled_bodies); COPY_METRIC(crumbled_cells); COPY_METRIC(geometry_deferrals); COPY_METRIC(relocation_probes); COPY_METRIC(relocation_probe_limit_hits); COPY_METRIC(protected_contact_reorders); COPY_METRIC(contact_arrests); COPY_METRIC(chain_split_roundings); COPY_METRIC(support_reactions_delivered); COPY_METRIC(support_reactions_reverted);
     COPY_METRIC(shared_wedge_excitations); COPY_METRIC(shared_wedge_retained); COPY_METRIC(shared_wedge_compositions); COPY_METRIC(shared_wedge_energy_refusals);
     COPY_METRIC(contact_touch_admissions); COPY_METRIC(contact_embed_admissions); COPY_METRIC(contact_persistent_arrests); COPY_METRIC(contact_cascade_arrests);
     COPY_METRIC(relocated_cells); COPY_METRIC(relocated_water_cells); COPY_METRIC(relocated_sand_cells);
@@ -383,7 +383,9 @@ Dictionary CyberObjectShardLab::attach_owner_world(cybersand::World& world, os::
 Dictionary CyberObjectShardLab::after_owner_tick() {
     if (!owned() || !coordinator_->same_world_attached(coordinator_->world()))
         return refusal("SameWorldOwnerRequired");
-    return result(coordinator_->after_owner_world_tick());
+    const auto closed=coordinator_->after_owner_world_tick();
+    if (closed.outcome==os::Outcome::Accepted && coordinator_->survey_share()!=0) coordinator_->survey_ahead();
+    coordinator_->strain_tick();return result(closed);
 }
 
 Dictionary CyberObjectShardLab::reset(std::int64_t scenario, std::int64_t seed) {
@@ -804,8 +806,9 @@ Dictionary CyberObjectShardLab::acknowledge(const Dictionary& receipt) {
         !field(receipt, "geometry_revision", ack.geometry_revision) || !field(receipt, "mask_digest", ack.mask_digest) ||
         !field(receipt, "shape_digest", ack.shape_digest)) return refusal("InvalidAcknowledgementIdentity");
     const Array rows = receipt.get("chunks", Array());
-    if (rows.size() > 256) return refusal("TerrainReceiptCapacity");
-    std::array<os::TerrainReceipt, 256> terrain{};
+    // One 64 by 64 tile each: the whole of the largest World.
+    if (rows.size() > static_cast<std::int64_t>(os::kMaximumAttachedCells / 4096U)) return refusal("TerrainReceiptCapacity");
+    std::vector<os::TerrainReceipt> terrain(static_cast<std::size_t>(rows.size()));
     for (std::int64_t index = 0; index < rows.size(); ++index) {
         if (rows[index].get_type() != Variant::DICTIONARY) return refusal("InvalidTerrainReceipt");
         const Dictionary row = rows[index];
@@ -860,14 +863,18 @@ Array CyberObjectShardLab::export_terrain(std::span<const os::TerrainChunk> chun
     Array next;
     next.resize(static_cast<int64_t>(chunks.size()));
     terrain_values_.resize(chunks.size());
+    ++terrain_version_; terrain_rectangles_ = 0;
+    if (!same_grid) terrain_row_versions_.assign(chunks.size(), terrain_version_);
     for (std::size_t i = 0; i < chunks.size(); ++i) {
         const auto& chunk = chunks[i];
         auto& old = terrain_values_[i];
+        terrain_rectangles_ += chunk.rectangles.size();
         if (same_grid && old.identity == chunk.identity && old.x == chunk.x && old.y == chunk.y &&
                 old.rectangles == chunk.rectangles) {
             next[static_cast<int64_t>(i)] = static_cast<const Array&>(terrain_export_)[static_cast<int64_t>(i)];
             continue;
         }
+        terrain_row_versions_[i] = terrain_version_;
         Dictionary row = terrain_identity(chunk.identity);
         row["session"] = static_cast<std::int64_t>(session);
         PackedInt32Array rectangles;
@@ -1013,6 +1020,7 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
         const Array grid = export_terrain(source.terrain_chunks, source.session, source.world_incarnation);
         // Public evidence, including every pending custody barrier, remains
         // independently editable. Only the private sync uses frozen containers.
+        output["terrain_version"] = static_cast<std::int64_t>(terrain_version_); output["terrain_rectangles"] = static_cast<std::int64_t>(terrain_rectangles_);
         output["terrain_chunks"] = frozen || (shared_grid && !full_evidence) ? grid : grid.duplicate(true);
         Dictionary promotion;
         promotion["present"] = source.promotion.present;

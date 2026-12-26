@@ -29,6 +29,11 @@ const EXTENSION_KEYS := ["atmosphere", "authoring"]
 const PRESENTATION_KEYS := ["enabled", "mode", "active", "solo", "parallax_strength", "fog_strength"]
 # What soft growth in the air does: absent, it stays. "falls", or a layer it clings to.
 const GROWTH_RULES := ["falls", "scripted", "effects", "background"]
+# Which layers behind Play go down with what they were drawn around, once Play breaks.
+# "near", or absent: all but the farthest, which is mostly sky. "keep_walls" are areas that never do: x, y, width, height.
+const BACK_WALLS := ["near", "scripted", "all", "stay"]
+const MAX_KEPT := 64
+const OPTIONAL_KEYS := ["growth", "back_walls", "keep_walls"]
 const PLANE_KEYS := ["id", "revision", "bounds", "visible", "locked", "opacity", "depth", "clock", "rectangles"]
 const CLOCK_KEYS := ["mode", "rate_hz", "paused"]
 const MANIFEST_KEYS := ["format", "version", "starting_setup", "scene", "play_source"]
@@ -85,6 +90,15 @@ static func plane(document: Dictionary, id: String) -> Dictionary:
 	return {}
 
 
+static func _kept_walls(value: Variant) -> bool:
+	if not value is Array or value.size() > MAX_KEPT: return false
+	for area: Variant in value:
+		if not area is Array or area.size() != 4: return false
+		for number: Variant in area: if not (number is int or number is float) or number != int(number) or number < 0 or number > 16384: return false
+		if area[2] < 1 or area[3] < 1: return false
+	return true
+
+
 static func validate(document: Variant) -> String:
 	if not document is Dictionary or not Setup._integer(document.get("version"), LEGACY_VERSION, OPTICAL_VERSION):
 		return "Unsupported Strata scene version."
@@ -104,8 +118,10 @@ static func validate(document: Variant) -> String:
 		if not Panorama.enabled(): return "8192 × 512 Strata requires the experimental Windows Panorama launcher."
 	else:
 		for side: Variant in document.extent:
-			if not Setup._integer(side, 512, 2048) or int(side) % 64 != 0:
-				return "Strata canvas sides must be 512–2048 cells in multiples of 64."
+			if not Setup._integer(side, 512, Setup.MAX_CANVAS_SIDE) or int(side) % 64 != 0:
+				return "Strata canvas sides must be 512–%d cells in multiples of 64." % Setup.MAX_CANVAS_SIDE
+		if int(document.extent[0]) * int(document.extent[1]) > Setup.MAX_CANVAS_CELLS:
+			return "A Strata canvas holds at most %d cells." % Setup.MAX_CANVAS_CELLS
 	var extent := extent_of(document)
 	if int(document.version) >= VERSION:
 		var extension_error: String = Atmosphere.validate(document.atmosphere, extent)
@@ -116,7 +132,7 @@ static func validate(document: Variant) -> String:
 		var optical_error: String = Optics.validate(document.optics)
 		if not optical_error.is_empty(): return optical_error
 	var presentation: Variant = document.presentation
-	var shown: Array = PRESENTATION_KEYS + ["growth"] if presentation is Dictionary and presentation.has("growth") else PRESENTATION_KEYS
+	var shown: Array = PRESENTATION_KEYS + (OPTIONAL_KEYS.filter(func(key: String) -> bool: return presentation.has(key)) if presentation is Dictionary else [])
 	if not Setup._keys(presentation, shown) \
 			or not presentation.enabled is bool or not presentation.mode is String \
 			or presentation.mode not in ["flat", "stack"] \
@@ -124,7 +140,8 @@ static func validate(document: Variant) -> String:
 			or not presentation.solo is String or presentation.solo not in IDS + [""] \
 			or not Setup._number(presentation.parallax_strength, 0.0, 2.0) \
 			or not Setup._number(presentation.fog_strength, 0.0, 1.0) \
-			or presentation.get("growth","falls") not in GROWTH_RULES:
+			or presentation.get("growth","falls") not in GROWTH_RULES \
+			or presentation.get("back_walls","near") not in BACK_WALLS or not _kept_walls(presentation.get("keep_walls",[])):
 		return "Unsupported Strata presentation settings."
 	if not document.planes is Array or document.planes.size() != IDS.size():
 		return "A Strata scene must declare exactly four planes."
@@ -136,7 +153,7 @@ static func validate(document: Variant) -> String:
 		if not row.bounds is Array or row.bounds.size() != 4:
 			return "Strata plane bounds must describe the complete local canvas."
 		for i: int in 4:
-			if not Setup._integer(row.bounds[i], 0, extent.x if wide and i == 2 else 2048):
+			if not Setup._integer(row.bounds[i], 0, maxi(2048, extent[i % 2])):
 				return "Invalid Strata plane bounds."
 		if int(row.bounds[0]) != 0 or int(row.bounds[1]) != 0 \
 				or int(row.bounds[2]) != extent.x or int(row.bounds[3]) != extent.y:

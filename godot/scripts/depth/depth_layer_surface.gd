@@ -3,6 +3,7 @@ extends SubViewport
 
 const Appearance = preload("res://scripts/material_appearance_lut.gd")
 const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
+const Limits = preload("res://scripts/workbench_canvas_limits.gd")
 const NATIVE_SIZE: Vector2i = Vector2i(1024, 1024)
 const MATERIAL_SURFACE_SIZE: Vector2i = Vector2i(640, 360)
 const MAX_PATCHES: int = 4096
@@ -36,8 +37,9 @@ var _material: ShaderMaterial
 func configure(id: String, frozen: bool = false, authored_size: Vector2i = MATERIAL_SURFACE_SIZE,
 		backing_size: Vector2i = NATIVE_SIZE) -> bool:
 	var wide := frozen and authored_size == backing_size and Panorama.admits(backing_size)
-	if not wide and (backing_size.x < 8 or backing_size.y < 8 or backing_size.x > 2048 or backing_size.y > 2048):
-		return _reject("Material backing dimensions must be within 8..2048 cells on each axis")
+	if not wide and (backing_size.x < 8 or backing_size.y < 8 or backing_size.x > Limits.MAX_SIDE or backing_size.y > Limits.MAX_SIDE
+			or backing_size.x*backing_size.y > Limits.MAX_CELLS):
+		return _reject("Material backing dimensions must be within 8..%d cells on each axis" % Limits.MAX_SIDE)
 	if (authored_size.x < 8 or authored_size.y < 8
 			or authored_size.x > backing_size.x or authored_size.y > backing_size.y):
 		return _reject("Material surface dimensions must be within the admitted backing")
@@ -168,6 +170,36 @@ func apply_packet(packet: Dictionary) -> bool:
 	if static_bake and not images.is_empty():
 		bake_requests += 1
 	return true
+
+## Cuts away part of an accepted plane for as long as it lives, without a new revision: what
+## was accepted is unchanged, and the next packet or restore_cells() brings it all back.
+func cut_cells(rectangles: PackedInt32Array, cells: PackedByteArray) -> void:
+	for offset: int in range(0,rectangles.size(),META_STRIDE):
+		var size_ := Vector2i(rectangles[offset+2],rectangles[offset+3])
+		var from: int = rectangles[offset+4]
+		cell_image.blit_rect(Image.create_from_data(size_.x,size_.y,false,Image.FORMAT_RG8,cells.slice(from,from+size_.x*size_.y*2)),
+			Rect2i(Vector2i.ZERO,size_),Vector2i(rectangles[offset],rectangles[offset+1]))
+	_show_cells()
+
+
+func restore_cells(whole: Image) -> void:
+	cell_image.blit_rect(whole,Rect2i(Vector2i.ZERO,native_size),Vector2i.ZERO)
+	_show_cells()
+
+
+func _show_cells() -> void:
+	cell_texture.update(cell_image if RenderingServer.is_on_render_thread() else cell_image.duplicate())
+	upload_count += 1
+	uploaded_bytes += native_size.x*native_size.y*2
+	if render_target_update_mode != SubViewport.UPDATE_ALWAYS: render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+## Shows the same picture as another surface of the same size, which may be cut afterwards.
+func copy_of(other: CyberDepthLayerSurface) -> void:
+	cell_image = other.cell_image.duplicate()
+	for named: String in ["finish_texture","finish_enabled"]: _material.set_shader_parameter(named,other._material.get_shader_parameter(named))
+	_show_cells()
+
 
 func set_render_enabled(enabled: bool) -> void:
 	render_enabled = enabled and not static_bake

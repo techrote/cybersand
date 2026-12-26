@@ -4,7 +4,8 @@ extends SceneTree
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Scenarios = preload("res://scripts/workbench_mechanical_scenarios.gd")
 const Main = preload("res://scripts/main.gd")
-const COHERENT_STRUCTURAL_MATERIALS: Array[int] = [1,7,31,40,43,57,58,62,63,64,66,70,71,72]
+# What the engine itself says may break loose: anything hard that stays put, but for what grows and what copies.
+var COHERENT_STRUCTURAL_MATERIALS: Array = Array(CyberNativeCellWorld.structural_materials())
 var checks: int = 0
 var failures: Array[String] = []
 var host: Control

@@ -94,6 +94,10 @@ func borrows_play_palette() -> bool:
 	return _layer_ready or not _pending.is_empty()
 
 
+func replacement_pending() -> bool:
+	return not _pending.is_empty()
+
+
 func active_layer() -> String:
 	return str(_document.get("presentation",{}).get("active","play")) if enabled() else "play"
 
@@ -183,6 +187,33 @@ func _sync_growth() -> void:
 
 func set_growth(rule: String) -> bool:
 	return set_presentation({"growth":rule})
+
+
+## What the layers behind Play do once Play breaks, and which areas of them never fall. Neither
+## changes a cell of any layer, so both may be set while Play is breaking, and hold at once.
+func set_back_walls(rule: String) -> bool:
+	return _set_walls({"back_walls":rule},"Back walls: "+{"near":"all but the farthest layer fall with Play.","scripted":"only Rear architecture falls with Play.","all":"every rear layer falls with Play."}.get(rule,"they stay as drawn."))
+
+
+func clear_kept_walls() -> bool: return _set_walls({"keep_walls":[]},"No area of the rear layers is kept back.")
+
+
+func _set_walls(patch: Dictionary, said: String) -> bool:
+	if not has_document(): return _refuse("Open or create a layered map first.")
+	if wb.busy() or not _pending.is_empty(): return _refuse("Finish the current edit or scene replacement first.")
+	if not layer_owner.set_presentation(patch): return _refuse("Unsupported back wall settings; the previous ones are retained.")
+	_document = layer_owner.document()
+	var live: Node = wb.host.workbench_mechanics
+	if live != null and live.active() and live.strength: live.back_walls(wb.breakable == null or wb.breakable.back_walls)
+	_refresh_panel()
+	return _say(said)
+
+
+func keep_wall(area: Rect2i) -> bool:
+	if not area.has_area(): return _say("Select an area of a rear layer first.")
+	var kept: Array = _document.get("presentation",{}).get("keep_walls",[]).duplicate(true)
+	kept.append([area.position.x,area.position.y,area.size.x,area.size.y])
+	return _set_walls({"keep_walls":kept},"This area of the rear layers stays when Play breaks. %d kept." % kept.size())
 
 
 func _refresh_panel() -> void:
@@ -425,7 +456,8 @@ func play_apply_failed() -> void:
 
 
 func load_document(record: Dictionary) -> bool:
-	if not _host_admits_strata(): return false
+	var broken: bool = wb.host.has_method(&"workbench_mechanical_active") and wb.host.workbench_mechanical_active()
+	if not broken and not _host_admits_strata(): return false
 	if wb.busy(): return _refuse("Finish the current Workbench transaction first.")
 	if not record.has_all(["setup","document"]): return _refuse("Incomplete layered document.")
 	var error := Document.validate(record.document)
@@ -433,6 +465,15 @@ func load_document(record: Dictionary) -> bool:
 	error = Setup.validate(record.setup)
 	if not error.is_empty(): return _refuse(error)
 	if Setup.extent_of(record.setup) != Document.extent_of(record.document): return _refuse("Play and layer extents differ.")
+	if broken:
+		# Structures gives its World up with the Main that made it. The new one draws the
+		# layers and lays the start itself.
+		var carried := {"layers":record.document}
+		if record.has("map"): carried["map"] = record.map
+		if wb.breakable != null: carried["breakable"] = wb.breakable.choices()
+		if not wb.host.workbench_restart(record.setup,record.get("generated",{}),record.get("baseline",{}),false,wb._name.text,carried):
+			return _refuse(str(wb.host.microscenario_error))
+		return _say("Opening the layered start in a fresh World…")
 	if not _prepare(record.document): return false
 	_scene_apply_started_us = Time.get_ticks_usec()
 	if not wb.apply(record.setup,false,0,false,false,record.get("generated",{}),record.get("baseline",{})):

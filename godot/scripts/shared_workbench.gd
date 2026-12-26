@@ -95,6 +95,7 @@ var _roster := OptionButton.new()
 var _actor_action: String = ""
 var _liquid_action := false
 var _pending_request_serial := 0
+var presenting := false # A map is installed or on its way, and not yet named and framed.
 # A committed but unadopted World cannot be edited through the retained
 # document. Only fresh construction, never a retained patch, clears this.
 var adoption_hold := ""
@@ -183,6 +184,7 @@ var helm: Control
 var route: Control
 var demolition: Control
 var theatre: Control
+var breakable: Control
 
 
 
@@ -608,6 +610,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	demolition.mount(self)
 	theatre = preload("res://scripts/workbench_collapse_theatre.gd").new()
 	theatre.mount(self)
+	breakable = preload("res://scripts/workbench_breakable.gd").new()
+	breakable.mount(self)
 	helm = preload("res://scripts/workbench_helm.gd").new()
 	helm.mount(self)
 	register_actor_interpolation()
@@ -644,7 +648,10 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	actions.register_action("studio.isolate","Compare Play only","Toggle scenery at the current camera. Comparison blocks painting.",compare_play)
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
 	if recovery.is_empty() and test_play.start_child(): return
-	if recovery.is_empty() and get_tree().get_meta("pixelflyers_requested",false):
+	var map_asked := ExemplarMaps.asked(get_tree())
+	if recovery.is_empty() and applied.is_empty() and not map_asked.is_empty():
+		ExemplarMaps.open.call_deferred(self,map_asked)
+	elif recovery.is_empty() and get_tree().get_meta("pixelflyers_requested",false):
 		var environment := "aerolab"
 		var aircraft := "pxf_wisp"
 		for argument: String in OS.get_cmdline_user_args():
@@ -693,9 +700,41 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 		# Replacing Main during recovery must not replay startup dialogs.
 		_start_in_playbook = false
 		if not str(recovery_sources.get("start_name","")).is_empty(): _name.text = recovery_sources.start_name
-		apply.call_deferred(recovery,false,0,false,false,
-			recovery_sources.get("generated_packet",{}),recovery_sources.get("material_baseline",{}),false,
-			{},{},false,{},{},bool(recovery_sources.get("restore_accepted_water",false)))
+		_reopen.call_deferred(recovery,recovery_sources)
+
+
+# What a restart has to bring back beside the Play cells: the layers drawn around them,
+# the light the map was in, and where the user was looking. Who flies is the start's to say.
+# `play_on` starts the clock again.
+func _carried(play_on: bool = false) -> Dictionary:
+	var kept := {"origin":host.camera_origin,"size":host.current_view_size,
+		"zoom":_zoom,"camera":_applied_camera_mode,"look":lighting.values.duplicate(),"play":play_on}
+	if is_instance_valid(strata) and strata.has_document(): kept["layers"] = strata.layer_owner.document()
+	if breakable != null: kept["breakable"] = breakable.choices()
+	return kept
+
+
+# The start a restart carried over, in the Main that replaced the one it was asked in.
+func _reopen(start: Dictionary, sources: Dictionary) -> void:
+	var carried: Dictionary = sources.get("carried",{})
+	var lost := ""
+	if carried.has("layers") and not ensure_strata()._prepare(carried.layers): lost = str(message)
+	if not apply(start,false,0,false,false,sources.get("generated_packet",{}),sources.get("material_baseline",{}),false,
+			{},{},false,{},{},bool(sources.get("restore_accepted_water",false))):
+		if is_instance_valid(strata): strata.cancel_candidate()
+		return
+	if carried.has("map"): # Another map, opened out of a World that Structures held.
+		_pending_pilot_id = 1
+		ExemplarMaps._present.call_deferred(self,carried.map,_pending_request_serial)
+	elif carried.has("size"):
+		_saved_view = {"origin":carried.origin,"size":carried.size}
+		_zoom = int(carried.zoom)
+		_select_camera_mode(int(carried.camera))
+		lighting.suggest(carried.look)
+	if breakable != null:
+		breakable.choose(carried.get("breakable",{}))
+		if carried.get("play",false): breakable.play_on()
+	if not lost.is_empty(): message = "The map is back without its rear layers. "+lost
 
 
 func open_playbook() -> bool:
@@ -1557,11 +1596,11 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		if preserve: return refuse("This operation replaces native ownership. End mechanics / Restore start first; ordinary material painting remains available.")
 		# A mechanical restart carries Play only. Prepared decorative Worlds
 		# belong to the current Main and cannot be adopted after its teardown.
-		if is_instance_valid(strata) and strata.borrows_play_palette():
+		if is_instance_valid(strata) and strata.replacement_pending():
 			return refuse("End mechanics / Restore start before opening a layered Strata document.")
 		if not checkpoint.is_empty() or not saved_bodies.is_empty():
 			return refuse("End mechanics / Restore start before opening a voyage. The saved Water and vessel state have not been replaced.")
-		return host.workbench_restart(candidate,generated_packet,material_baseline,restore_accepted_water)
+		return host.workbench_restart(candidate,generated_packet,material_baseline,restore_accepted_water,"",_carried() if retain_layers else {})
 	if not pixel_flight.applying and (not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty()):
 		return refuse("Wait for the current aircraft transaction.")
 	if preserve and not pixel_flight.applying and pixel_flight.has_aircraft(applied):
@@ -2331,8 +2370,8 @@ func authored_start() -> Dictionary:
 	return start
 
 
-func restore_structures_start() -> bool:
-	return host.workbench_restart(authored_start(),_generated_active,_material_baseline,true,_name.text)
+func restore_structures_start(play_on: bool = false) -> bool:
+	return host.workbench_restart(authored_start(),_generated_active,_material_baseline,true,_name.text,_carried(play_on))
 
 
 func restore_start() -> bool:
@@ -2346,7 +2385,7 @@ func restore_start() -> bool:
 	if host.simulation_worker.has_failed():
 		if not _generated_active.is_empty() or not _material_baseline.is_empty():
 			return refuse("Native owner failed. Save the settled authored start, then restart the application and Load it.")
-		return host.workbench_restart(authored_start(),{},{},true,_name.text)
+		return host.workbench_restart(authored_start(),{},{},true,_name.text,_carried())
 	return apply(authored_start(),false,0,false,false,_generated_active,_material_baseline,false,{},{},true,{},{},true)
 
 func apply_settings() -> bool:
@@ -3090,6 +3129,7 @@ func _pick(pos: Vector2) -> void:
 func _world_input(event: InputEvent) -> void:
 	if modal_input_blocked(): return
 	if is_instance_valid(demolition) and demolition.world_input(event): return
+	if is_instance_valid(breakable) and breakable.world_input(event): return
 	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active() \
 			and host.workbench_mechanics.world_input(event): return
 	if _camera_world_input(event): return

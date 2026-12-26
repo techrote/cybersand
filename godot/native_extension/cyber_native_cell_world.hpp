@@ -1,5 +1,6 @@
 #pragma once
 
+#include "cybersand/layer_wear.hpp"
 #include "cybersand/render_snapshot.hpp"
 #include "cyber_object_shard_lab.hpp"
 #include "cybersand/world.hpp"
@@ -67,6 +68,8 @@ public:
     // access or simulation work. Empty result means no usable certificate.
     [[nodiscard]] static PackedInt32Array presentation_particle_bounds(
         const PackedByteArray& cells, Vector2i extent, std::int64_t channels);
+    // Every material that can be part of a loose piece, in order of its number.
+    [[nodiscard]] static PackedInt32Array structural_materials();
     [[nodiscard]] static PackedByteArray presentation_material_domain(
         const PackedByteArray& cells, Vector2i extent, std::int64_t channels);
 
@@ -93,11 +96,13 @@ public:
     [[nodiscard]] Dictionary object_shard_attach_original_fixture(Rect2i bounds, Vector2i origin,
         const Array& cells, std::int64_t material, double angle, double vx, double vy, double omega);
     [[nodiscard]] Dictionary object_shard_status() const;
+    [[nodiscard]] Dictionary object_shard_metrics() const;
     [[nodiscard]] Dictionary object_shard_sync_snapshot();
     [[nodiscard]] Dictionary object_shard_presentation_snapshot();
     // Cells of each named material in the World now, from its own ledger.
     [[nodiscard]] PackedInt64Array get_material_counts(const PackedInt32Array& materials) const;
     [[nodiscard]] Array object_shard_loose_specks(int limit) const;
+    [[nodiscard]] int object_shard_blast_pieces(const Vector2& at, float radius);
     // Main-thread reads of the physics server itself, shape by shape.
     [[nodiscard]] static bool body_shapes_match(const RID& body, const PackedInt32Array& rectangles);
     [[nodiscard]] static std::int64_t bodies_shapes_mismatch(const Array& bodies, const Array& covers);
@@ -139,12 +144,34 @@ public:
     [[nodiscard]] Dictionary object_shard_set_contact_arrest(bool enabled, double restitution);
     [[nodiscard]] bool object_shard_set_geometry_pace(int ticks, bool together = false);
     [[nodiscard]] bool object_shard_keep_sides(bool enabled);
+    [[nodiscard]] bool object_shard_set_vent(bool enabled);
     [[nodiscard]] PackedInt64Array object_shard_answers() const;
     [[nodiscard]] bool object_shard_set_motion_share(int steps);
     [[nodiscard]] bool object_shard_set_speck_pace(int ticks);
+    bool object_shard_set_strength(bool on);
+    // For the next attachment: whatever is drawn stands until it is touched.
+    void object_shard_drawing_stands(bool on) {drawing_stands_=on;}
+    bool drawing_stands_=false;
+    PackedInt32Array object_shard_fractures(int most);
+    [[nodiscard]] Array object_shard_fixed_cells(const Array& cells) const;
+    [[nodiscard]] bool object_shard_set_survey_share(std::int64_t cells);
+    [[nodiscard]] PackedInt32Array object_shard_terrain_since(std::int64_t version) const;
+    static PackedInt32Array cover_install(const RID& body, const PackedInt32Array& placed, const PackedInt32Array& rectangles);
+    static void cover_drop(const RID& body);
+    void object_shard_strike(Vector2 at, double weight);
+    [[nodiscard]] bool object_shard_set_burst(double heat);
+    [[nodiscard]] PackedInt32Array object_shard_bursts(int most);
+    // Back walls: how the drawn layers behind Play wear as Play breaks. A slot a layer.
+    [[nodiscard]] bool layer_wear_begin(int slot, const Vector2i& extent, const PackedByteArray& layer, const PackedInt32Array& keep, const Array& behind);
+    void layer_wear_hit(const Vector2& at, double radius);
+    [[nodiscard]] Array layer_wear_step(int slot, int most);
+    void layer_wear_end();
+    Dictionary object_shard_strain() const;
+    double object_shard_strain_at(Vector2i at) const;
     [[nodiscard]] bool set_swift_fall(int material, int fall, int level);
     [[nodiscard]] bool set_head_flow(int material, int readiness);
     [[nodiscard]] bool set_growth_fall(int every_ticks);
+    [[nodiscard]] bool set_wave_settling(int after_ticks);
     [[nodiscard]] bool set_growth_anchor(const Vector2i& extent, const PackedByteArray& cells);
     [[nodiscard]] bool object_shard_set_rubble_keep(int crushed, int shed, int cut);
     [[nodiscard]] bool object_shard_set_shed_limit(int cells);
@@ -194,6 +221,8 @@ public:
     [[nodiscard]] std::int64_t stored_paint_value_at(std::int64_t x, std::int64_t y) const;
     [[nodiscard]] std::int64_t get_finish_revision() const;
     [[nodiscard]] PackedByteArray copy_finish_plane() const;
+    PackedByteArray refresh_finish_plane();
+    void count_physics(bool on);
     // Exclusive owner only. Copies at most 4096 stored IDs after the same
     // ordered protection checks as PAINT; no native storage escapes.
     [[nodiscard]] Dictionary capture_stored_material_slice(Rect2i region,
@@ -522,6 +551,7 @@ private:
     [[nodiscard]] bool object_shard_m5_sleep_load_receipt_current(
         const m5_debris::world_v2::SleepLoadReceipt& receipt) const;
     Ref<CyberObjectShardLab> shard_lab_;
+    std::array<cybersand::LayerWear, 3> layer_wear_;
     std::unique_ptr<ObjectShardM5State> object_shard_m5_;
     // Internal actual selected-owner readback; never bound as a caller receipt API.
     [[nodiscard]] Dictionary object_shard_m5_accept_motion(const Array& poses);
@@ -569,6 +599,7 @@ private:
     std::array<BodyObservation, cybersand::World::kMaximumTransientBodies + 1U> observations_{};
     std::vector<std::int32_t> raster_indices_;
     mutable PackedByteArray render_cells_;
+    PackedByteArray finish_plane_; // As refresh_finish_plane last gave it out.
     mutable PackedInt32Array hard_surface_rectangles_;
     mutable PackedInt32Array hard_surface_chunk_rectangles_;
     // Incremental chunk packet: the hard-surface mask behind the last packet

@@ -76,9 +76,11 @@ func shared() -> void:
 	check(session.tick-initial==turns and world.get_tick_index()-origin==turns and bridge.manual_step_count()-previous==turns and owner.manual_step_count()==turns*controller.updates_a_turn(),"one step per turn")
 	check(bridge.last_application.accepted and not worker._workbench_display.is_empty(),"native actor packet")
 	var strata: Node = bench.ensure_strata()
-	var layers: Dictionary = preload("res://scripts/depth/workbench_layer_document.gd").default_document(Setup.extent_of(bench.applied))
+	# A restart carries the layers with Play (test_workbench_breakable_switch opens whole maps
+	# this way). A start whose layers do not fit is refused before anything is given up for it.
+	var layers: Dictionary = preload("res://scripts/depth/workbench_layer_document.gd").default_document(Setup.extent_of(bench.applied)*2)
 	check(not strata.load_document({"setup":bench.applied,"document":layers}) and not strata.borrows_play_palette() \
-		and not host._playable_recovery_queued and controller.active(),"layered load cannot restart with Play alone")
+		and not host._playable_recovery_queued and controller.active(),"layers that do not fit cannot take the running World")
 	# Inject the same hold used for a refused interval. No solver failure is
 	# required to test input admission and recovery after the lease stops.
 	var serial: int = bench.step_serial

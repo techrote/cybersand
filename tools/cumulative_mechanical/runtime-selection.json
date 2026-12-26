@@ -33,11 +33,11 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "83bf83e6d84bf155387cd05269c677fcb188a346",
-        "run_id": 51682913113,
-        "artifact_id": 17807967255,
-        "zip_sha256": "9cbab9d2b1f52e02e68731731345a6ce11d6121e705b0746c3ee4c70f223e7c9",
-        "artifact_name": "cumulative-runtime-native-linux-51682913113-1",
+        "source": "b5deb5bf4afbfcf38468d656f56d6f4edfc49718",
+        "run_id": 51882379881,
+        "artifact_id": 17886472414,
+        "zip_sha256": "15cbc2e7731685ac52b16fd10a9883ee5b6651c034ff101a8abc54d29b831cb8",
+        "artifact_name": "cumulative-runtime-native-linux-51882379881-1",
         "manifest_member": "native-candidate.json"
       }
     },
@@ -51,11 +51,11 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "83bf83e6d84bf155387cd05269c677fcb188a346",
-        "run_id": 51682913113,
-        "artifact_id": 17808086334,
-        "zip_sha256": "4a900a8cea281d747a3746e262f3655c938a39279293f511d581500b6ec4f309",
-        "artifact_name": "cumulative-runtime-native-windows-51682913113-1",
+        "source": "b5deb5bf4afbfcf38468d656f56d6f4edfc49718",
+        "run_id": 51882379881,
+        "artifact_id": 17885998137,
+        "zip_sha256": "ff90b041fc51f7a0a9b0b2cdd98a1e8895030eecb43404a6df99362564c68a53",
+        "artifact_name": "cumulative-runtime-native-windows-51882379881-1",
         "manifest_member": "native-candidate.json"
       }
     }
@@ -210,5 +210,77 @@
       }
     },
     "scope": "First collapse builds, never merged. Superseded because the Water walk could overflow mask coordinates at the far edge of the World; no earlier receipt is relabelled."
+  },
+  "historical_collapse_theatre_selection": {
+    "native_source": "83bf83e6d84bf155387cd05269c677fcb188a346",
+    "native_run_id": 51682913113,
+    "selection_sha256": "7ebd88a2b23e584579e5ee69145e99a64cd5073ae1741660bb76e4fc497b6ef1",
+    "platforms": {
+      "linux": {
+        "source": "83bf83e6d84bf155387cd05269c677fcb188a346",
+        "run_id": 51682913113,
+        "artifact_id": 17807967255,
+        "zip_sha256": "9cbab9d2b1f52e02e68731731345a6ce11d6121e705b0746c3ee4c70f223e7c9",
+        "artifact_name": "cumulative-runtime-native-linux-51682913113-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "83bf83e6d84bf155387cd05269c677fcb188a346",
+        "run_id": 51682913113,
+        "artifact_id": 17808086334,
+        "zip_sha256": "4a900a8cea281d747a3746e262f3655c938a39279293f511d581500b6ec4f309",
+        "artifact_name": "cumulative-runtime-native-windows-51682913113-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "Collapse Theatre runtimes shipped by PR 1073. Superseded by the whole-World ObjectShard, back wall and burst builds; no earlier receipt is relabelled."
+  },
+  "historical_whole_world_first_selection": {
+    "native_source": "80f7b599a48739e1c1a2c2c26d0758b99ba8d6c5",
+    "native_run_id": 51811908789,
+    "selection_sha256": "b4dfed9d4f1bc1fbcbdb5b5dfee7f32c04560e327e1f85949f8b50cfdc262314",
+    "platforms": {
+      "linux": {
+        "source": "80f7b599a48739e1c1a2c2c26d0758b99ba8d6c5",
+        "run_id": 51811908789,
+        "artifact_id": 17858024003,
+        "zip_sha256": "723089a9c8895aad5a9d83bd99d64b2146867719ed00c74f201adcb35077e3eb",
+        "artifact_name": "cumulative-runtime-native-linux-51811908789-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "80f7b599a48739e1c1a2c2c26d0758b99ba8d6c5",
+        "run_id": 51811908789,
+        "artifact_id": 17858259054,
+        "zip_sha256": "d85c853f34787316ca305c7046d826116ff20745d0c2b6197b572b99c0cdbffb",
+        "artifact_name": "cumulative-runtime-native-windows-51811908789-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "First whole-World ObjectShard runtimes of PR 1074, never merged. Superseded by the build that lets older maps keep the materials that held still; no earlier receipt is relabelled."
+  },
+  "historical_whole_world_second_selection": {
+    "native_source": "1bab60f9eec2560dac820136e9160ef1b73c5448",
+    "native_run_id": 51823256281,
+    "selection_sha256": "48546319af3b6520c2b1c10ee2140bddfb8b95b548b04854ec00e2e0861d7eca",
+    "platforms": {
+      "linux": {
+        "source": "1bab60f9eec2560dac820136e9160ef1b73c5448",
+        "run_id": 51823256281,
+        "artifact_id": 17863872250,
+        "zip_sha256": "0cc3cc91027d423521b4d16d03e876df865e57a068f043e5a26aec0152662da6",
+        "artifact_name": "cumulative-runtime-native-linux-51823256281-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "1bab60f9eec2560dac820136e9160ef1b73c5448",
+        "run_id": 51823256281,
+        "artifact_id": 17862444963,
+        "zip_sha256": "fd860b21680be4b55414783cad5e5265cdb780a6cd4dd4a324003c30726f8107",
+        "artifact_name": "cumulative-runtime-native-windows-51823256281-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "Second whole-World ObjectShard runtimes of PR 1074, published with commit 94000dcb and never merged. Superseded by the build that brings a collapse's turn down; no earlier receipt is relabelled."
   }
 }

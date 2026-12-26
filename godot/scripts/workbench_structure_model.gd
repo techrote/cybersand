@@ -4,7 +4,8 @@ extends RefCounted
 ## numbers out: it never touches a body, a cell or a clock of its own.
 ##
 ## A building is modules on joints. A joint either stands (the lower module
-## carries the upper) or ties (a neighbour carries what the stands cannot).
+## carries the upper) or ties (a neighbour carries what the stands cannot). A
+## tie that hangs works one way: the load needs its gantry, never the reverse.
 ## Every completed turn each held module passes its weight, and what it was just
 ## hit with, down to the joints it still has. A joint loaded past its rating
 ## yields a little every turn and lets go when nothing is left of it.
@@ -32,7 +33,7 @@ static func build(data: Dictionary) -> RefCounted:
 		model.modules[str(row.id)] = {"id":str(row.id),"box":Rect2(row.box[0],row.box[1],row.box[2],row.box[3]),"mass":float(row.mass),
 			"held":true,"load":0.0,"hit":0.0,"side":0.0,"rest":0.0}
 	for row: Dictionary in data.joints:
-		model.joints[str(row.id)] = {"id":str(row.id),"a":str(row.a),"b":str(row.b),"stand":str(row.get("kind","stand")) == "stand",
+		model.joints[str(row.id)] = {"id":str(row.id),"a":str(row.a),"b":str(row.b),"stand":str(row.get("kind","stand")) == "stand","hang":bool(row.get("hang",false)),
 			"rating":float(row.rating),"whole":1.0,"left":1.0,"stress":0.0,"intact":true}
 	model.order = model.modules.keys()
 	model.order.sort_custom(func(p: String, q: String) -> bool:
@@ -60,7 +61,7 @@ func _carrier(id: String) -> bool:
 
 func supports(id: String, stand: bool) -> Array:
 	return joints.values().filter(func(j: Dictionary) -> bool:
-		return j.intact and j.stand == stand and ((j.a == id and _carrier(j.b)) or (not stand and j.b == id and _carrier(j.a))))
+		return j.intact and j.stand == stand and ((j.a == id and _carrier(j.b)) or (not stand and not j.hang and j.b == id and _carrier(j.a))))
 
 
 ## A blow of momentum (cells of mass times cells per second lost in one turn)
@@ -166,7 +167,7 @@ func fall() -> Dictionary:
 			var at: String = open.pop_back()
 			for joint: Dictionary in joints.values():
 				if not joint.intact: continue
-				var next: String = joint.a if joint.b == at else joint.b if joint.a == at and not joint.stand else ""
+				var next: String = joint.a if joint.b == at else joint.b if joint.a == at and not joint.stand and not joint.hang else ""
 				if next.is_empty() or next == GROUND or reached.has(next) or not modules[next].held: continue
 				reached[next] = true
 				open.append(next)

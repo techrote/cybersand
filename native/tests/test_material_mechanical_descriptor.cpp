@@ -1,4 +1,5 @@
 #include "cybersand/material_mechanical_compat.hpp"
+#include "cybersand/material_rules.hpp"
 #include <cstdio>
 #include <limits>
 
@@ -40,6 +41,9 @@ int main() {
         flora += id>=167 && id<=197;
         CHECK(mm::native_state_width(m, 65535) == (m==Material::Water || (id>=167 && id<=197)));
         CHECK(mm::native_state_width(m, 255));
+        // Anything hard that stays where it is put can break loose, but for what grows and what copies.
+        CHECK(d.structural == (MaterialRules::is_hard_surface(m) && !d.definition->movable &&
+            d.definition->kernel!=RuleKernel::Megaflora && d.definition->kernel!=RuleKernel::Cloner));
         CHECK(mm::structural_capture_eligible(Payload{m,255,255,-1234}) == d.structural);
         CHECK(!mm::structural_capture_eligible(Payload{m,256,0,200}));
         CHECK(mm::native_return_eligible(Payload{m,255,255,-1234}) == (d.structural || d.cargo || d.product));
@@ -56,7 +60,7 @@ int main() {
             CHECK(cell.material_value()==m && cell.state_a_value()==a && cell.state_b_value()==b && cell.epoch_value()==239);
         }
     }
-    CHECK(valid==234 && liquids==16 && structural==15 && cargo==1 && product==3 && flora==31 && compact==1);
+    CHECK(valid==234 && liquids==16 && structural==148 && cargo==1 && product==7 && flora==31 && compact==1);
     CHECK(mm::descriptor(7).definition->density != mm::descriptor(43).definition->density);
     CHECK(mm::current_descriptor(mm::kDescriptorIdentity));
     auto stale=mm::kDescriptorIdentity; stale.slots=132; CHECK(!mm::current_descriptor(stale));

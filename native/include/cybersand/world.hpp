@@ -39,6 +39,7 @@
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <span>
@@ -369,6 +370,10 @@ public:
     [[nodiscard]] std::uint8_t stored_finish(std::int64_t x, std::int64_t y) const noexcept;
     bool set_finish(std::int64_t x, std::int64_t y, std::uint8_t finish);
     void copy_finishes(RectI64 region, std::span<std::uint8_t> out) const;
+    // The same for a caller that keeps its copy of `region`: only chunks whose looks changed
+    // since its last call are written, and a few others in turn. One such caller a World;
+    // false asks it for a zeroed plane first.
+    [[nodiscard]] bool refresh_finishes(RectI64 region, std::span<std::uint8_t> kept, bool fresh);
     [[nodiscard]] std::uint64_t finish_revision() const noexcept {
         return finish_revision_.value.load(std::memory_order_relaxed);
     }
@@ -535,27 +540,42 @@ public:
     // for every so many ticks. 0, the default, leaves it where it grew. A choice of
     // this running World, like the one above: neither hashed nor saved.
     bool set_growth_fall(std::uint32_t every_ticks);
+    // Water that no body has moved through for this many ticks loses its waves; 0 keeps
+    // them for as long as its own damping does. A setting of a running World, like the rest.
+    bool set_wave_settling(std::uint32_t after_ticks);
     [[nodiscard]] std::uint32_t growth_fall() const noexcept { return growth_pace_; }
     // Cells of another layer that growth in front of them holds on to: one byte a
     // cell, row by row, nonzero to hold. An empty span takes the layer away.
     bool set_growth_anchor(RectI64 region, std::span<const std::uint8_t> cells);
     [[nodiscard]] bool run_owner_tasks(std::size_t count, void* context, void (*task)(void*, std::size_t) noexcept) const;
     // The same mask, contact reset and wake set as clear followed by set, in one
-    // pass, for a caller whose two lists are already sorted and disjoint.
+    // pass, for a caller whose two lists are already sorted and disjoint. A body it
+    // names still (by its place after the first shard id) covers exactly the cells it
+    // covered before: they are written again but wake nothing.
     [[nodiscard]] bool compose_ordered(std::span<const TransientCompositionCell> immutable_gcr,
-        std::span<const TransientCompositionCell> mutable_shards);
+        std::span<const TransientCompositionCell> mutable_shards,
+        std::uint16_t first_shard_body_id, std::span<const std::uint8_t> still);
     // One bit a cell for a 64x64 tile: is it hard surface?
     void hard_rows(std::int64_t x,std::int64_t y,std::array<std::uint64_t,64>& out) const;
+    // For general strength: the 64 materials of an 8 by 8 block, and the weight of what is
+    // loose in it. Then every block of an awake chunk, and the cells moving pieces lie on.
+    [[nodiscard]] float strain_block(std::int64_t x, std::int64_t y, std::array<Material, 64>& cells) const;
+    void awake_blocks(const std::function<void(std::int64_t, std::int64_t)>& each) const;
+    void masked_blocks(std::vector<std::uint32_t>& out) const;
     // First x in [x,last] of row y holding `material`; last+1 when there is none.
     [[nodiscard]] std::int64_t next_in_row(std::int64_t x,std::int64_t last,std::int64_t y,Material material) const;
     // Materials of ascending row-major cells of `region`.
-    void read_materials(std::span<const std::uint32_t> indices,RectI64 region,std::vector<std::uint8_t>& out) const;
+    void read_materials(std::span<const std::uint32_t> indices,RectI64 region,std::uint8_t* out) const noexcept;
     [[nodiscard]] TransientCompositionReceipt compose_transient_obstacles(
         std::span<const TransientCompositionCell> immutable_gcr,
         std::span<const TransientCompositionCell> mutable_shards,
-        std::uint16_t first_shard_body_id, bool ordered_by_owner = false);
+        std::uint16_t first_shard_body_id, bool ordered_by_owner = false,
+        std::span<const std::uint8_t> still = {});
     // A legacy GCR or Lab clear/set invalidates even an earlier successful
     // composition receipt. Does not borrow the mask or its scratch storage.
+    // Whether the mask is still cell for cell what this receipt put there, however many
+    // ticks ago. It says nothing about contacts, which every tick renews.
+    [[nodiscard]] bool transient_mask_stands(const TransientCompositionReceipt& receipt) const noexcept;
     [[nodiscard]] bool transient_composition_current(
         const TransientCompositionReceipt& receipt) const noexcept;
 
@@ -664,6 +684,9 @@ public:
     [[nodiscard]] std::uint64_t hard_surface_revision() const noexcept;
     // Serialized owner query; nullptr when disabled. Never retain across reset.
     [[nodiscard]] const PhysicsTotals* physics_diagnostics() const noexcept;
+    // Stops the event counts of a World that has them, or lets them go on. They cost a table
+    // entry for every visit of every loose cell; what they said stays readable.
+    void count_physics(bool on) noexcept { physics_counting_ = on; }
 
     // Opt-in Stage-3 read-only observations. These never authorize simulation
     // skipping and expose immutable values rather than live World storage.
@@ -959,6 +982,7 @@ private:
     std::unique_ptr<ParallelState> parallel_;
     std::unique_ptr<TransientObstacleState> transient_obstacles_;
     std::unique_ptr<PhysicsTotals> physics_totals_;
+    bool physics_counting_ = true;
     std::unique_ptr<soliding::SettledWorldDiscoveryCoordinator> settled_discovery_;
     std::unique_ptr<PressureState> pressure_;
     std::unique_ptr<WaveState> wave_;
@@ -985,6 +1009,7 @@ private:
     void wave_apply_hybrid_row(Chunk& chunk, std::uint8_t half_index, std::int32_t ly, std::int32_t begin_x,
                                std::int32_t end_x, std::int64_t origin_x, std::int64_t y) noexcept;
     void wake_wave_chunk(Chunk& chunk) noexcept;
+    void wake_wave_chunk_for_body(Chunk& chunk) noexcept;
     void reset_wave_cell(std::int64_t x, std::int64_t y) noexcept;
     void apply_wave_population(std::int64_t delta);
     void apply_pressure_bulk_quantity(std::int64_t population, std::int64_t visible_to_overfill);
@@ -1091,6 +1116,8 @@ private:
         FinishRevision& operator=(FinishRevision&& other) noexcept { value.store(other.value.load()); return *this; }
         void bump() noexcept { value.fetch_add(1U, std::memory_order_relaxed); }
     } finish_revision_;
+    bool finishes_kept_ = false; // Somebody keeps a copy; see refresh_finishes.
+    std::size_t finishes_turn_ = 0;
     bool clear_finish(Chunk& chunk, const Address& target) noexcept;
     // True for construction/destructive reset and as a conservative recovery
     // when storage geometry cannot be represented by aligned 64x64 tile bits.
@@ -1132,20 +1159,42 @@ private:
     void advance_swift();
     // One row's stretch of a liquid that rests on something. parent links a body.
     struct HeadRun { std::int64_t y = 0, x0 = 0, x1 = 0; std::uint32_t parent = 0; Material material{}; };
-    struct HeadScan { const Chunk* chunk = nullptr; ChunkCoord coord{}; std::vector<HeadRun> runs; bool awake = false; };
+    struct HeadScan { const Chunk* chunk = nullptr; ChunkCoord coord{}; std::vector<HeadRun> runs; bool awake = false, current = false; };
     struct HeadEnd { std::uint32_t body = 0; std::int64_t y = 0, x = 0; };
     std::array<std::uint8_t, 256> head_flow_{};
     std::vector<HeadScan> head_scans_;
     std::vector<HeadRun> head_runs_;
     std::vector<HeadEnd> head_sources_, head_outlets_;
     std::vector<std::size_t> head_cursor_;
-    std::uint64_t head_moves_ = 0;
+    std::uint64_t head_moves_ = 0, head_scan_tick_ = 0;
     bool head_flow_enabled_ = false;
     void advance_head_flow();
     void scan_head_runs(HeadScan& scan) const;
     std::uint32_t growth_pace_ = 0;
+    std::uint32_t wave_settle_after_ = 0;
+    static constexpr std::int32_t kSettleDampShift = 8, kSettleStick = 2048, kSettleHead = 8, kSettleLidShift = 4;
+    std::array<std::uint8_t, 256> may_run_{}; // By material, renewed every tick.
+    // Most loose cells find nothing to do when they are visited. For the materials whose rule
+    // is only to fall, rise, spread and answer what touches them, that can be read off the
+    // cells around: see at_rest(). One table for each such material the World holds, renewed
+    // every tick, says of every neighbour whether it is quiet (1), holds from below (2) or
+    // from above (4), and is there at all (8). `rest_slot_`: which table, or none.
+    struct RestTable {
+        std::array<std::uint8_t, 256> beside{};
+        std::uint8_t above = 0, side = 0, below = 0; // what is needed of each
+        std::int16_t state_b = -1;                   // the only one it may have, or any
+    };
+    static constexpr std::size_t kRestTables = 24;
+    std::array<RestTable, kRestTables> rest_tables_{};
+    std::array<std::uint8_t, 256> rest_slot_{};
+    void renew_rest_tables() noexcept;
+    [[nodiscard]] bool at_rest(const RestTable& table, const Chunk& chunk, std::int32_t local_x, std::int32_t local_y,
+        std::int64_t world_x, std::int64_t world_y) const noexcept;
     RectI64 growth_anchor_region_{};
-    std::vector<std::uint8_t> growth_anchor_, growth_cells_, growth_seen_;
+    std::vector<std::uint8_t> growth_anchor_, growth_seen_;
+    std::vector<std::uint32_t> growth_marked_; // Every cell whose growth_seen_ may not be zero.
+    [[nodiscard]] static const std::array<std::uint8_t, 256>& soft_growth() noexcept;
+    [[nodiscard]] bool holds_growth(const Chunk& chunk, std::int32_t y, std::int32_t first_x, std::int32_t last_x) const noexcept;
     std::vector<std::uint32_t> falling_growth_;
     void drop_growth();
     void schedule_interaction_wake(std::int64_t x, std::int64_t y, std::uint64_t due,
