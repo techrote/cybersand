@@ -26,6 +26,9 @@ var _tries := 0
 var _next := 0
 var _resume := false
 var _waking := false
+var _letting_go := false   # Switched off on the way; what was playing plays on.
+var _told := false
+var _pieces_before := 0    # How many loose pieces Structures was set to, for whoever starts it by hand.
 var _button: CheckButton
 var _bar: PanelContainer
 var _status: Label
@@ -50,11 +53,42 @@ func want(on: bool) -> bool:
 	wanted = on
 	wb.get_tree().set_meta(META,on)
 	_tries = 0
+	_told = false
 	if on: return true
+	# It may be let go of while it is still on its way: before Structures has the World, when
+	# it must not get it any more, or just after, when the World goes back like any other.
+	var on_its_way := _waking
 	_waking = false
-	if awake and wb.host.workbench_mechanical_active(): return wb.restore_structures_start()
+	if (awake or on_its_way) and wb.host.workbench_mechanical_active(): return again(on_its_way and _resume)
 	awake = false
+	if on_its_way: _give_back()
 	return true
+
+
+## The same map as drawn. What was playing plays on from there.
+func again(play: bool = false) -> bool:
+	return wb.restore_structures_start(play or not wb.host.paused)
+
+
+# What the bar is set to, for the Main that a restart makes anew.
+func choices() -> Dictionary:
+	return {"tool":tool,"radius":radius,"back_walls":back_walls,"growth_clings":growth_clings}
+
+
+func choose(kept: Dictionary) -> void:
+	for key: String in choices(): if kept.has(key): set(key,kept[key])
+
+
+# Structures as it was before it was asked, and the game as it was before it was paused for it.
+func _give_back() -> void:
+	if ctl() != null and ctl().cancel_enable() and _pieces_before > 0: ctl().set_body_capacity(_pieces_before)
+	_pieces_before = 0
+	_letting_go = _resume
+
+
+# The World this one replaced was playing.
+func play_on() -> void:
+	_letting_go = true
 
 
 func ctl() -> Node:
@@ -70,18 +104,25 @@ func _process(_delta: float) -> void:
 	if wb == null or wb.applied.is_empty(): return
 	awake = awake and ctl() != null and ctl().active()
 	if wanted and not awake and not _busy_elsewhere() and _tries < TRIES: _wake()
+	elif _letting_go and not wanted and not wb.busy(): # Once the step that was under way is done.
+		_letting_go = false
+		if wb.host.paused: wb.toggle_pause()
 	_dress()
 
 
 func _wake() -> void:
-	if wb.busy() or Time.get_ticks_msec() < _next: return
+	if wb.busy() or wb.presenting or Time.get_ticks_msec() < _next: return
 	if wb._mechanical_owner_retired(): return
 	if ctl() != null and ctl().owns_world():
 		if ctl().active() and _waking: _ready_now()
+		elif ctl().active() and not _told:
+			_told = true
+			wb.message = "Structures already runs in this World. Restore the start to make it breakable from there."
 		return
 	if not _waking:
 		_waking = true
-		_resume = not wb.host.paused
+		_resume = not wb.host.paused or _letting_go
+		_letting_go = false
 	if not wb.host.paused:
 		wb.toggle_pause()
 		return
@@ -90,13 +131,16 @@ func _wake() -> void:
 	if ctl()._enable_pending: return
 	_next = Time.get_ticks_msec()+80
 	_tries += 1
+	if _pieces_before == 0: _pieces_before = ctl().body_capacity
 	ctl().set_body_capacity(PIECES)
 	ctl().drawing_stands = true
+	ctl().falls = true
 	ctl().enable_from_drive()
 	if ctl().active(): _ready_now()
 	elif _tries >= TRIES:
-		_waking = false
-		wb.message = "This map could not be made breakable: "+str(wb.message)
+		var why := str(wb.message)
+		want(false) # A switch that shows on and does nothing would be a lie.
+		wb.message = "This map could not be made breakable: "+why
 
 
 func _ready_now() -> void:
@@ -125,7 +169,7 @@ func blast(at: Vector2i) -> bool:
 	for y: int in range(maxi(0,at.y-radius),mini(size.y,at.y+radius+1)):
 		for x: int in range(maxi(0,at.x-radius),mini(size.x,at.x+radius+1)):
 			if Vector2(x,y).distance_squared_to(Vector2(at)) <= float(radius*radius): cells.append(Vector2i(x,y))
-	var done: Dictionary = ctl().sever(cells,true)
+	var done: Dictionary = ctl().blast(at,radius,cells)
 	if done.get("accepted",false):
 		blasts += 1
 		ctl().hit_walls(Vector2(at),radius*0.85)
@@ -181,6 +225,7 @@ func _build() -> void:
 	var use := OptionButton.new()
 	use.focus_mode = Control.FOCUS_NONE
 	for words: String in TOOLS: use.add_item(words)
+	use.select(tool)
 	use.item_selected.connect(func(index: int) -> void: tool = index)
 	row.add_child(use)
 	var size_ := SpinBox.new()
@@ -191,12 +236,12 @@ func _build() -> void:
 	size_.tooltip_text = "How far a blast reaches."
 	size_.value_changed.connect(func(value: float) -> void: radius = int(value))
 	row.add_child(size_)
-	var again := Button.new()
-	again.text = "Again"
-	again.tooltip_text = "The same map as drawn, breakable from the start."
-	again.focus_mode = Control.FOCUS_NONE
-	again.pressed.connect(func() -> void: wb.restore_structures_start())
-	row.add_child(again)
+	var repeat := Button.new()
+	repeat.text = "Again"
+	repeat.tooltip_text = "The same map as drawn, breakable from the start."
+	repeat.focus_mode = Control.FOCUS_NONE
+	repeat.pressed.connect(again)
+	row.add_child(repeat)
 	var walls := CheckBox.new()
 	walls.text = "Back walls"
 	walls.button_pressed = back_walls

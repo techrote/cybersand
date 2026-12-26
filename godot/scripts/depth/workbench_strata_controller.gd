@@ -94,6 +94,10 @@ func borrows_play_palette() -> bool:
 	return _layer_ready or not _pending.is_empty()
 
 
+func replacement_pending() -> bool:
+	return not _pending.is_empty()
+
+
 func active_layer() -> String:
 	return str(_document.get("presentation",{}).get("active","play")) if enabled() else "play"
 
@@ -452,7 +456,8 @@ func play_apply_failed() -> void:
 
 
 func load_document(record: Dictionary) -> bool:
-	if not _host_admits_strata(): return false
+	var broken: bool = wb.host.has_method(&"workbench_mechanical_active") and wb.host.workbench_mechanical_active()
+	if not broken and not _host_admits_strata(): return false
 	if wb.busy(): return _refuse("Finish the current Workbench transaction first.")
 	if not record.has_all(["setup","document"]): return _refuse("Incomplete layered document.")
 	var error := Document.validate(record.document)
@@ -460,6 +465,15 @@ func load_document(record: Dictionary) -> bool:
 	error = Setup.validate(record.setup)
 	if not error.is_empty(): return _refuse(error)
 	if Setup.extent_of(record.setup) != Document.extent_of(record.document): return _refuse("Play and layer extents differ.")
+	if broken:
+		# Structures gives its World up with the Main that made it. The new one draws the
+		# layers and lays the start itself.
+		var carried := {"layers":record.document}
+		if record.has("map"): carried["map"] = record.map
+		if wb.breakable != null: carried["breakable"] = wb.breakable.choices()
+		if not wb.host.workbench_restart(record.setup,record.get("generated",{}),record.get("baseline",{}),false,wb._name.text,carried):
+			return _refuse(str(wb.host.microscenario_error))
+		return _say("Opening the layered start in a fresh World…")
 	if not _prepare(record.document): return false
 	_scene_apply_started_us = Time.get_ticks_usec()
 	if not wb.apply(record.setup,false,0,false,false,record.get("generated",{}),record.get("baseline",{})):

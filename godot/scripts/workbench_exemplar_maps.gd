@@ -164,14 +164,22 @@ static func _install(wb: Control, id: String, fence: String, model: String = "")
 	with_ride(row,model)
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
 	if not wb.applied.is_empty(): policy = PackedInt32Array(wb.applied.liquid_policy)
-	if not layers.load_document(make(row,policy)): return wb.refuse("Map refused: "+str(wb.message))
+	var start := make(row,policy)
+	var card := row.duplicate()
+	for key: String in ["cells","planes","play"]: card.erase(key)
+	start["map"] = card
+	if not layers.load_document(start): return wb.refuse("Map refused: "+str(wb.message))
 	wb._pending_pilot_id = 1
 	_present.call_deferred(wb,row,wb._pending_request_serial)
 	return true
 
 static func _present(wb: Control, row: Dictionary, serial: int) -> void:
+	# Whoever takes the World next (Breakable does, at once) waits for the map to be named and framed.
+	wb.presenting = true
 	while is_instance_valid(wb) and wb.is_inside_tree() and wb._pending_request_serial == serial: await wb.get_tree().process_frame
-	if not is_instance_valid(wb) or not wb.is_inside_tree() or wb.host._microscenario_request_serial != serial: return
+	if not is_instance_valid(wb) or not wb.is_inside_tree(): return
+	wb.presenting = false
+	if wb.host._microscenario_request_serial != serial: return
 	wb._name.text = str(row.id)
 	wb._set_view(Vector2(row.view[0],row.view[1]),Vector2i(int(row.view[2]),int(row.view[3])))
 	if row.has("lighting"): wb.lighting.suggest(row.lighting)
