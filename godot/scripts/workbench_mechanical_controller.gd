@@ -100,6 +100,18 @@ func enable_from_drive() -> Dictionary:
 	return _refuse("Structures is already running or starting.")
 
 
+# Whoever asked for Structures no longer wants it, and the World has not been handed over:
+# the one ordinary step it was waiting for completes, and nothing follows from it.
+func cancel_enable() -> bool:
+	if owns_world(): return false
+	_enable_pending = false
+	drawing_stands = false
+	falls = false
+	if _mixed != null: _mixed.set_pressed_no_signal(false)
+	_refresh_controls()
+	return true
+
+
 func _prepare_panel() -> void:
 	bench._cancel()
 	if _panel == null: _build_panel()
@@ -315,7 +327,7 @@ func enable() -> Dictionary:
 		_overlay.layer.adopt_start(acquired.world,extent,start.get_data())
 	if acquired.world.has_method("object_shard_drawing_stands"): acquired.world.object_shard_drawing_stands(drawing_stands)
 	material = MaterialComponent.new()
-	var installed: Dictionary = material.initialize(host,acquired.world,Rect2i(Vector2i.ZERO,extent),156.0,_actors,body_capacity)
+	var installed: Dictionary = material.initialize(host,acquired.world,Rect2i(Vector2i.ZERO,extent),156.0,_actors,body_capacity,falls)
 	if not installed.get("accepted",false):
 		_hold("Material admission refused: " + str(installed.get("reason","unavailable")))
 		return installed
@@ -442,12 +454,13 @@ func physics_tick() -> void:
 	if material.pending():
 		# A long frame owes several physics ticks at once. Waiting in the second for
 		# the World step the first began would leave nothing to draw beside.
-		if _nobody_drives() and turns_a_frame <= 1 and _pending_frame == Engine.get_process_frames() and DisplayServer.get_name() != "headless":
+		var waits := _waits_for_the_world()
+		if waits and (turns_a_frame <= 1 or not _nobody_drives()) and _pending_frame == Engine.get_process_frames() and DisplayServer.get_name() != "headless":
 			throttled_callbacks += 1
 			return
-		# Alone, the World step is the only thing this turn waits for, and it is
-		# nearly done: waiting costs less than drawing the same turn again.
-		if _nobody_drives(): _finish_turn(material.collect(),false,_pending_started,weakref(self))
+		# The World step is the only thing this turn waits for, and it is nearly
+		# done: waiting costs less than drawing the same turn again.
+		if waits: _finish_turn(material.collect(),false,_pending_started,weakref(self))
 		else: _collect_if_ready()
 		if not active(): return
 		if material.pending():
@@ -483,6 +496,13 @@ func physics_tick() -> void:
 # and win no time. Then every turn is drawn, and the World runs a little slow instead.
 const DEAR_TURN := 7.0 # Milliseconds.
 var _turn_cost := 0.0
+
+# A screen refresh missed by a millisecond is a whole one lost, for the World and for whoever
+# is flying in it: the hands are read once a turn. So a dear turn is waited for, like one
+# that nobody drives. A cheap one is ready by itself, and the frames in between are kept.
+func _waits_for_the_world() -> bool:
+	return _nobody_drives() or (not collapse.is_empty() and _turn_cost > DEAR_TURN)
+
 
 func _turns_admitted() -> int:
 	if _nobody_drives() and uses_worker(): return turns_a_frame
@@ -567,7 +587,7 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 # ---- the collapse preset. One place for how a World that is coming down is solved, so
 # that the Collapse Theatre, a tower and any other map behave alike.
 const Quick = preload("res://scripts/quick_liquids.gd")
-const COLLAPSE := {"geometry_pace":8,"together":true,"crumble":4096,"shed":160,"specks":6,"rubble":[40,30,40],"quick":true,"vent":true,"burst":150.0,"intake":[60000,2],"one_update":true,"slices":[140.0,330.0,540.0],
+const COLLAPSE := {"geometry_pace":8,"together":true,"crumble":4096,"shed":160,"specks":6,"rubble":[40,30,40],"quick":true,"vent":true,"burst":150.0,"intake":[30000,2],"ground_rounds":16,"survey":40000,"counts":false,"one_update":true,"slices":[140.0,330.0,540.0],
 	"loose":[[13,5],[29,5],[213,5],[134,2],[14,3]]} # Stone rubble, rust, cullet, ash and dust: cells a turn each may fall.
 const SCRAP := 64.0        # Cells. What is lighter does not set the pace of the solver.
 var collapse := {}         # The preset in use, or nothing.
@@ -580,10 +600,13 @@ func use_collapse(changes: Dictionary = {}) -> bool:
 	material.set_shed_limit(collapse.shed)
 	var specks: bool = material.set_speck_pace(collapse.specks)
 	Quick.apply(material._world,collapse.quick,collapse.quick)
+	if material._world.has_method("count_physics"): material._world.count_physics(collapse.counts)
 	for row: Array in collapse.loose: material._world.set_swift_fall(row[0],row[1] if collapse.quick else 0,0)
 	material.set_rubble_keep(collapse.rubble[0],collapse.rubble[1],collapse.rubble[2])
 	material.set_vent(collapse.vent)
 	material.set_intake(collapse.intake[0],collapse.intake[1])
+	material.set_terrain_rounds(collapse.ground_rounds)
+	material.set_survey_share(collapse.survey)
 	material.set_burst(collapse.burst)
 	return specks
 
@@ -600,6 +623,7 @@ func fit_steps(fastest: float, machines: bool) -> void:
 # ---- general strength. Anything solid carries what rests on it and gives where it is
 # weakest. The World as it stood when this was turned on is what is meant to stand.
 var strength := false
+var falls := false          # Set before enabling: this World is meant to come down, so its shapes are kept for that.
 var drawing_stands := false # Set before enabling: what is drawn in mid-air stays there until something beside it goes.
 var gave := 0              # contacts that have let go
 var _speeds := {}          # piece -> its speed a turn ago
@@ -845,6 +869,10 @@ func sever(cells: Array, crumble: bool = false) -> Dictionary:
 	return _live_edit(func() -> Dictionary: return material.sever(cells,crumble),"Sever")
 
 
+func blast(at: Vector2i, radius: int, cells: Array) -> Dictionary:
+	return _live_edit(func() -> Dictionary: return material.blast(at,radius,cells),"Blast")
+
+
 func crack(id: int, authored: Array) -> Dictionary:
 	return _live_edit(func() -> Dictionary: return material.crack(id,authored),"Crack")
 
@@ -869,7 +897,9 @@ func _live_edit(edit: Callable, label: String) -> Dictionary:
 		return last_action.duplicate(true)
 	if not last_action.get("accepted",false):
 		# A settled piece that finds no room is asked again later; it is not news.
-		if label != "Lay": bench.refuse(str(last_action.get("message",last_action.get("reason","Cut refused"))))
+		if label != "Lay":
+			var why := str(last_action.get("message",""))
+			bench.refuse(why if not why.is_empty() else str(last_action.get("reason","Cut refused")))
 		return last_action.duplicate(true)
 	bench.message = "%s · %d cells" % [label,int(last_action.get("removed_cells",0))]
 	return _publish_action()

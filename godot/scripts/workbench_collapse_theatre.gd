@@ -393,6 +393,7 @@ func _opening() -> void:
 			_say("The tower could not be opened: "+str(wb.message),9000)
 			phase = Phase.OFF
 			return
+		ctl().falls = true
 		ctl().enable_from_drive()
 		return
 	slots = int(ctl().material._owner._body_capacity) # What the World really has.

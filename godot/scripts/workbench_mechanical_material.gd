@@ -57,7 +57,7 @@ var _retirement_requires_replacement: bool = false
 
 
 func initialize(parent: Node, world: Object, bounds: Rect2i,
-		gravity: float = 156.0, actors: Node = null, body_capacity: int = MaterialOwner.ORDINARY_BODIES) -> Dictionary:
+		gravity: float = 156.0, actors: Node = null, body_capacity: int = MaterialOwner.ORDINARY_BODIES, falls: bool = false) -> Dictionary:
 	if not _on_main_thread():
 		return _refuse("main_thread_required")
 	if _lifetime_started:
@@ -106,6 +106,7 @@ func initialize(parent: Node, world: Object, bounds: Rect2i,
 		_viewport.add_child(_host)
 	_owner = MaterialOwner.new()
 	_owner.canvas_frame = true
+	_owner.served_covers = falls and MaterialOwner.ServedCover.available()
 	_lifetime_started = true
 	var admitted: Dictionary = _owner.initialize_material_owner(_host,_world,_bounds,gravity,"shared_uniform60",4,body_capacity)
 	if actors != null and admitted.get("accepted",false):
@@ -612,13 +613,29 @@ func cut(at: Vector2i) -> Dictionary:
 # With `crumble` they turn to rubble where they are, one cell for one.
 func sever(cells: Array, crumble: bool = false) -> Dictionary:
 	if not _boundary(): return _refuse("cut_boundary","Wait for the current turn.")
+	var whole := _fixed_of(cells)
+	if whole.is_empty(): return _refuse("nothing_to_cut","Nothing standing there to cut.")
+	return _edited("sever",_erase_fixed(whole,"crumble" if crumble else "erase"),0,whole.size())
+
+
+func _fixed_of(cells: Array) -> Array:
+	if _world.has_method("object_shard_fixed_cells"): return _world.object_shard_fixed_cells(cells)
 	var poses := _poses()
-	var whole: Array = cells.filter(func(cell: Vector2i) -> bool:
+	return cells.filter(func(cell: Vector2i) -> bool:
 		if not _bounds.has_point(cell): return false
 		var member := _member_at(cell,poses)
 		return member.x == 0 and member.y != 0)
-	if whole.is_empty(): return _refuse("nothing_to_cut")
-	return _edited("sever",_erase_fixed(whole,"crumble" if crumble else "erase"),0,whole.size())
+
+
+# Everything solid of `cells` turns to rubble where it is, standing or loose.
+func blast(at: Vector2i, radius: int, cells: Array) -> Dictionary:
+	if not _boundary(): return _refuse("cut_boundary","Wait for the current turn.")
+	var whole: Array = _fixed_of(cells)
+	var broken: int = _world.object_shard_blast_pieces(Vector2(at)+Vector2(0.5,0.5),radius) if _world.has_method("object_shard_blast_pieces") else 0
+	if whole.is_empty() and broken == 0: return _refuse("nothing_to_cut","Nothing solid within the blast.")
+	var changed: Dictionary = _erase_fixed(whole,"crumble") if not whole.is_empty() else {"ok":true}
+	if broken > 0 and not changed.get("ok",false): changed = {"ok":true}
+	return _edited("blast",changed,0,whole.size()+broken)
 
 
 # Break one loose piece along cells named by where they were authored, so a
@@ -626,7 +643,7 @@ func sever(cells: Array, crumble: bool = false) -> Dictionary:
 func crack(id: int, authored: Array) -> Dictionary:
 	if not _boundary(): return _refuse("cut_boundary","Wait for the current turn.")
 	var shard := _shard(id)
-	if shard.is_empty() or _authored.get(id) == null: return _refuse("nothing_to_cut")
+	if shard.is_empty() or _authored.get(id) == null: return _refuse("nothing_to_cut","That piece is gone.")
 	var origin: Vector2i = _authored[id]
 	var width := int(shard.width)
 	var cells := PackedInt32Array()
@@ -634,7 +651,7 @@ func crack(id: int, authored: Array) -> Dictionary:
 		var local := cell-origin
 		if local.x < 0 or local.y < 0 or local.x >= width or local.y >= int(shard.height): continue
 		if int(shard.roles[local.y*width+local.x]) == 1: cells.append(local.y*width+local.x)
-	if cells.is_empty(): return _refuse("nothing_to_cut")
+	if cells.is_empty(): return _refuse("nothing_to_cut","Nothing of that piece is there.")
 	_note_parent(id)
 	return _edited("crack",_erase_owned(id,cells),id,cells.size())
 
@@ -702,6 +719,16 @@ func set_speck_pace(ticks: int) -> bool:
 # How much may come loose in one turn, in cells of bounding box. The rest follows on the next.
 func set_intake(area: int, pieces: int = 0) -> void:
 	_owner.intake_area = area; _owner.intake_pieces = pieces
+
+
+# In how many turns the solver's answer for all of the ground is read back once.
+func set_terrain_rounds(turns: int) -> void:
+	_owner.terrain_rounds = maxi(1,turns)
+
+
+# Cells the search for loose parts may walk after each turn, instead of all of it in one.
+func set_survey_share(cells: int) -> bool:
+	return _world.has_method("object_shard_set_survey_share") and _world.object_shard_set_survey_share(cells)
 
 
 # Gas, powder or dust that catches fire this fast in one place breaks what is around it; 0 for never.
