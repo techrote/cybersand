@@ -1,0 +1,107 @@
+{
+  "programme": "PERF-ENGINE-001",
+  "disposition": "Research / Draft / HOLD; candidates are handover packages, not integrated",
+  "research_pr": "techrote/cybersand#804",
+  "accepted_main_base": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "main_at_closure": "2e8d81dd9510657e537e52a6e9e493e9576bf89c",
+  "apply": "python <patch> <tree-root>; each script asserts unique anchors, writes LF, changes nothing else",
+  "patch_dir": "docs/audits/perf-engine-001-2026-11-30/patches",
+  "canonical_synthesis": "docs/audits/perf-engine-001-2026-11-30/PERF-ENGINE-001-FINAL.md",
+  "open_prs_checked": {
+    "800": {"head": "485cb89e7e50bdddb7681abfc6b271ed430cfc84", "base_relation": "branches 2 commits before main 2e8d81dd9; 43 commits ahead", "touches_same_files": ["native/src/world.cpp", "native/src/world_wave.inc", "native/src/world_pressure.inc", "native/include/cybersand/world.hpp", "godot/scripts/simulation_worker.gd", "godot/native_extension/cyber_native_cell_world.cpp", "godot/native_extension/cyber_native_cell_world.hpp"], "anchor_dry_run": "every recommended candidate applies textually on the #800 head (scratch tree, 30 Nov 2026); semantic re-qualification still required"},
+    "797": {"head": "eac25f8f8994ec4d2f52a35862a5ca18b6f1f275", "base_relation": "contains main 2e8d81dd9; 264 commits ahead", "anchor_dry_run": "L1, EP1v2, LW1-3, LC1 apply; Wave v2 W1+W2v2 apply but W3 patch_wave_trim anchor FAILS: re-anchor W3 (and re-verify W4v2) if #797 lands first"}
+  },
+  "candidates": [
+    {
+      "id": "WAVE_V2", "recommendation": "land", "group": "Wave v2 (land as one unit)",
+      "patches_in_order": ["patch_wave_nowet.py", "patch_wave_colmask_v2.py", "patch_wave_trim.py", "patch_wave_fluxapply_v2.py"],
+      "superseded_do_not_use": ["patch_wave_colmask.py", "patch_wave_fluxapply.py"],
+      "reference_diffs": ["W1-W2v2-W3-W4v2-world_wave.inc.diff", "W2v2-world.cpp.diff"],
+      "files": ["native/src/world_wave.inc", "native/src/world.cpp"],
+      "depends_on": [],
+      "public_default_identity": "none: no hashed, serialized or format field; new state is derived, non-hashed, allocated only in Wave Worlds",
+      "verify_define": "CYBERSAND_WAVE_VERIFY_NOWET",
+      "correctness_evidence": ["oracle-v2-channels.jsonl (22 cases, 48/48, 8 channels)", "oracle-001e-cumulative.jsonl (104/104)", "suites/summary-v2.txt", "suites/summary-v2verify.txt", "suites/extremes-and-tsan.txt", "suites/extremes-001e.txt", "suites/qual-001d.txt"],
+      "performance_evidence": ["ablation-headless.txt", "matrices/mx-001e-actors.jsonl", "graphical-combined-full.jsonl"],
+      "production_tests": ["native: test_wave_flow, test_wave_spill, test_wave_empty_derived, test_wave_body_boundary (plain, ASan/UBSan; flow+spill TSan)", "CI pf-gas aggregate incl. test_ballistic_water", "tools/perf_engine/wave_mask_extremes (INT64 limits)", "differential oracle against main (tools/perf_engine/wave_oracle.py --set wave)"],
+      "windows_linux": "Windows clang GDExtension build + Linux g++ native families (native-normal, asan-ubsan, tsan)",
+      "godot_application": "Mixed2048 and Wave512 graphical witness (cold 0-3 s and settled), Workbench Water/Wave GDScript suites",
+      "protected_source_transition": "required if native/src is protected under the repository's current policy (Codex to confirm)",
+      "runtime_republication": "required (GDExtension binary changes)"
+    },
+    {
+      "id": "L1", "recommendation": "land", "group": "independent",
+      "patches_in_order": ["patch_lockstep_l1_standalone.py"],
+      "superseded_do_not_use": ["patch_lockstep_l1_precise_wait.py", "patch_lockstep_h2_timer_optout.py (alternative H2, not recommended)"],
+      "files": ["godot/native_extension/cyber_native_cell_world.cpp", "godot/native_extension/cyber_native_cell_world.hpp", "godot/scripts/simulation_worker.gd"],
+      "depends_on": [],
+      "public_default_identity": "adds static GDExtension method CyberNativeCellWorld.precise_delay_usec; no simulation, hash or receipt change; Windows uses a thread_local RAII high-resolution waitable timer (duration clamped to 1 s), other platforms std::this_thread::sleep_for",
+      "correctness_evidence": ["suites/gdscript-85-isolated-001e.txt (identical to main; 7 shared pre-existing failures)", "suites/gdscript-lockstep-l1.txt", "tools/perf_engine/poll_cpu_probe.cpp churn: 2000 thread lifetimes, handles 51 -> 51"],
+      "performance_evidence": ["lockstep-pace-arms.jsonl", "graphical-2x2-matrix.jsonl", "graphical-2x2-pace.jsonl", "results-001E.md section 8 (polling CPU < 1% of one core)"],
+      "production_tests": ["GDScript lockstep suites (test_coupling_lockstep*, test_render_cadence_*, test_simulation_worker_*)", "85-test Workbench GDScript set with per-test isolated user data"],
+      "windows_linux": "Windows: timer path; Linux: fallback path must build and pass the same GDScript suites",
+      "godot_application": "lockstep graphical witness in a state where the Windows timer has lapsed (steps/s held 58-60); pause/resume/Step/shutdown/replacement; recording-off witness (NOT yet run)",
+      "protected_source_transition": "likely required (GDExtension + worker GDScript)",
+      "runtime_republication": "required",
+      "interaction": "#800 edits simulation_worker.gd poll sites region; anchors apply on #800 head"
+    },
+    {
+      "id": "EP1V2", "recommendation": "land", "group": "independent",
+      "patches_in_order": ["patch_epoch_ep1_v2.py"],
+      "superseded_do_not_use": ["patch_epoch_ep1_parallel_clear.py"],
+      "files": ["native/src/world.cpp (World::begin_tick)"],
+      "depends_on": [],
+      "public_default_identity": "none",
+      "verify_define": "CYBERSAND_EPOCH_CLEAR_VERIFY",
+      "correctness_evidence": ["tools/perf_engine/epoch_wrap_sparse.cpp results in suites/extremes-and-tsan.txt and suites/extremes-001e.txt", "oracle-001e-cumulative.jsonl"],
+      "performance_evidence": ["lockstep-and-wave-qualification-001C.md section 6 (wrap tick excess 3.8-6.8 -> 2.3-3.0 ms)"],
+      "production_tests": ["epoch_wrap_sparse plain/ASan/TSan at 1, 4, 12 workers", "native families"],
+      "windows_linux": "both", "godot_application": "settled Mixed2048 witness across >= 2 epoch wraps",
+      "protected_source_transition": "as WAVE_V2", "runtime_republication": "required"
+    },
+    {
+      "id": "LW", "recommendation": "land", "group": "LW1 -> LW2 -> LW3 (land as one ordered group; LW1 or LW1+LW2 are valid subsets)",
+      "patches_in_order": ["patch_lw1_finish_tick_skip.py", "patch_lw2_begin_tick_skip.py", "patch_lw3_resident_order.py"],
+      "files": ["native/src/world.cpp", "native/src/world_pressure.inc (LW2 restore)", "native/include/cybersand/world.hpp (LW3 private members)"],
+      "depends_on": ["LW2 after LW1", "LW3 after LW1+LW2"],
+      "public_default_identity": "none; LW3 adds private World members only (ABI of World changes; no C API change)",
+      "verify_define": "CYBERSAND_LW1_VERIFY CYBERSAND_LW2_VERIFY CYBERSAND_LW3_VERIFY",
+      "correctness_evidence": ["oracle-001e-cumulative.jsonl", "oracle-001e-six-candidates.jsonl", "suites/families-001e.txt (lw3v)", "suites/extremes-001e.txt"],
+      "performance_evidence": ["matrices/mx-001e-giga.jsonl", "matrices/mx-001e-density.jsonl", "matrices/mx-huge.jsonl (001D, harness-inflated RSS; tick times valid)"],
+      "production_tests": ["native families with all three verify modes", "soliding activity/discovery suites", "persistent-area continuation and save/restore tests", "oracle --set wide"],
+      "windows_linux": "both", "godot_application": "no 2048 Workbench regression (settled Mixed2048 witness)",
+      "protected_source_transition": "as WAVE_V2", "runtime_republication": "required"
+    },
+    {
+      "id": "LC1", "recommendation": "land", "group": "independent",
+      "patches_in_order": ["patch_lc1_destroy_order.py"],
+      "files": ["native/src/world.cpp (World::~World)"],
+      "depends_on": [],
+      "public_default_identity": "none (destructor only; noexcept-safe fallback)",
+      "correctness_evidence": ["suites/families-001e.txt (lc1: ASan/UBSan, TSan)", "oracle-001e-cumulative.jsonl"],
+      "performance_evidence": ["results-001E.md section 2 (tools/perf_engine/lifecycle_probe.cpp)", "matrices/mx-001e-giga.jsonl destroy_ms"],
+      "production_tests": ["native families", "World replacement / reset tests"],
+      "windows_linux": "Windows is where the gain is; Linux must be unchanged",
+      "godot_application": "Workbench World replacement and shutdown smoke",
+      "protected_source_transition": "as WAVE_V2", "runtime_republication": "required"
+    },
+    {
+      "id": "PF2", "recommendation": "do not land for performance (exact; no measured wall-time gain)",
+      "patches_in_order": ["patch_pf2_local_lookup.py"],
+      "files": ["native/src/world_pressure.inc", "native/src/world_pressure_cache.inc"],
+      "correctness_evidence": ["oracle-001e-pf2.jsonl (22/22)", "suites/families-001e.txt (pf2v)"],
+      "performance_evidence": ["matrices/mx-001e-pf.jsonl (within +-10% noise)"]
+    },
+    {
+      "id": "ST1", "recommendation": "reject",
+      "patches_in_order": ["patch_st1_parallel_threshold.py"],
+      "reason": "every game host already sets parallel_job_threshold = 2; changing the library default (8 -> 4) has no game effect and perturbs liquid-run receipt identity and persistent-area execution claims"
+    }
+  ],
+  "rejected_earlier": ["rejected_patch_pf1_chunk_cursor.py (no gain)", "W5 actor candidate (unnecessary)", "H2 timer opt-out (L1 preferred)"],
+  "landing_independence": {
+    "independent": ["L1", "EP1V2", "LC1"],
+    "coherent_groups": ["WAVE_V2 (W1-W4v2 together)", "LW (LW1-LW3 in order)"],
+    "textual_order_notes": "all native candidates touch native/src/world.cpp in disjoint functions; any order applies, but apply the scripts to the tree that is actually being integrated and re-run its anchors"
+  }
+}

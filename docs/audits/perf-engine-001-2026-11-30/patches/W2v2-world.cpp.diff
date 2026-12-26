@@ -1,0 +1,43 @@
+--- /dev/fd/63	2026-11-30 09:54:00.000000000 +0000
++++ /c/Users/_/AppData/Local/Temp/claude/9d83260a2c78eefd/fe15b3cd-c5a1-407f-a5a0-9eca666932f1/scratchpad/pe/src-v2/native/src/world.cpp	2026-11-30 08:46:41.016190300 +0000
+@@ -621,6 +621,9 @@
+     RectI64 region{};
+     std::vector<std::uint16_t> body_ids;
+     std::vector<std::size_t> occupied_indices;
++    // PERF-ENGINE-001 W2v2: per mask column, mask-local occupied rows [first, last).
++    // Sized at configuration; rebuilt by the Wave owner from occupied_indices.
++    std::vector<std::uint64_t> column_first, column_last;
+     std::uint16_t body_high_water = 0;
+     std::array<std::atomic<std::uint64_t>, kMaximumTransientBodies + 1U> contacts{};
+     std::array<std::atomic<std::int64_t>, kMaximumTransientBodies + 1U> impulse_x{};
+@@ -2339,6 +2342,9 @@
+     if (width > std::numeric_limits<std::size_t>::max() / height) {
+         throw std::overflow_error("transient obstacle field exceeds addressable size");
+     }
++    // W2v2: allocate before mutating any mask state (bounded by the dense field).
++    std::vector<std::uint64_t> column_first(static_cast<std::size_t>(width), std::numeric_limits<std::uint64_t>::max());
++    std::vector<std::uint64_t> column_last(static_cast<std::size_t>(width), 0U);
+     (void)witness_discovery_rect(
+         transient_obstacles_->region, soliding::ProducerReason::TransientMask, 0);
+     clear_transient_obstacles();
+@@ -2349,6 +2355,8 @@
+     }
+     transient_obstacles_->occupied_indices.reserve(
+         reserve_full_occupancy ? required : std::min<std::size_t>(required, 64U * 256U));
++    transient_obstacles_->column_first.swap(column_first);
++    transient_obstacles_->column_last.swap(column_last);
+     (void)witness_discovery_rect(
+         region, soliding::ProducerReason::TransientMask, 0);
+ }
+@@ -2361,6 +2369,11 @@
+         for (const auto index : state.occupied_indices) {
+             if (index >= state.body_ids.size()) continue;
+             state.body_ids[index] = 0U;
++            if (static_cast<std::size_t>(width) == state.column_first.size() &&
++                static_cast<std::size_t>(width) == state.column_last.size()) {
++                state.column_first[index % static_cast<std::size_t>(width)] = std::numeric_limits<std::uint64_t>::max();
++                state.column_last[index % static_cast<std::size_t>(width)] = 0U;
++            }
+             const auto local_x = static_cast<std::int64_t>(index % static_cast<std::size_t>(width));
+             const auto local_y = static_cast<std::int64_t>(index / static_cast<std::size_t>(width));
+             const auto at = address(state.region.x + local_x, state.region.y + local_y);

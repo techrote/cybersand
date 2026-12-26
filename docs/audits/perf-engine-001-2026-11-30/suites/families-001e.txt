@@ -1,0 +1,30 @@
+# CI native families (tools/ci/run_native_family.sh equivalents) via tools/perf_engine/family_suites.sh, WSL g++ 13.3, 30 Nov 2026
+# main = 2e8d81dd9; lc1 = main+LC1; lw3v = main+LW1+LW2+LW3 with all three VERIFY modes; pf2v = main+PF2 with PF2_VERIFY
+== base
+build-tests exit 0 403s
+tests exit 0 851s
+tests-sanitized exit 0 1251s
+tests-tsan exit 0 1383s
+soliding-test exit 0 68s
+soliding-sanitize exit 0 1372s
+== lc1
+build-tests exit 0 567s
+tests exit 0 597s
+tests-sanitized exit 0 638s
+tests-tsan exit 0 923s
+soliding-test exit 0 32s
+soliding-sanitize exit 0 609s
+== lw3v
+build-tests exit 0 344s
+tests exit 0 503s
+tests-sanitized exit 0 482s
+tests-tsan exit 0 873s
+soliding-test exit 0 36s
+soliding-sanitize exit 0 577s
+== pf2v
+build-tests exit 0 290s
+tests exit 0 433s
+tests-sanitized exit 0 497s
+tests-tsan exit 0 851s
+soliding-test exit 0 33s
+soliding-sanitize exit 0 619s
