@@ -995,6 +995,7 @@ private:
     [[nodiscard]] bool pressure_bulk_falling(std::int64_t x, std::int64_t y) const noexcept;
     void validate_wave_flow_config() const;
     void advance_wave_flow(TickStats& stats);
+    [[nodiscard]] bool rest_wave_columns();
     void advance_floating_oil();
     void wave_column_task(std::size_t task_index) noexcept;
     template <bool WithEmptyDerived>
