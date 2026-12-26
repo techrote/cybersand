@@ -33,11 +33,11 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "242b3d3414cbadb0bb30d132b669803a8a0a5533",
-        "run_id": 51876350038,
-        "artifact_id": 17884441532,
-        "zip_sha256": "69a5a905933ed4dd662d2654fccca9bb1c51a20c8d18376357f8a3e585d63e1a",
-        "artifact_name": "cumulative-runtime-native-linux-51876350038-1",
+        "source": "b5deb5bf4afbfcf38468d656f56d6f4edfc49718",
+        "run_id": 51882379881,
+        "artifact_id": 17886472414,
+        "zip_sha256": "15cbc2e7731685ac52b16fd10a9883ee5b6651c034ff101a8abc54d29b831cb8",
+        "artifact_name": "cumulative-runtime-native-linux-51882379881-1",
         "manifest_member": "native-candidate.json"
       }
     },
@@ -51,11 +51,11 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "242b3d3414cbadb0bb30d132b669803a8a0a5533",
-        "run_id": 51876350038,
-        "artifact_id": 17884570921,
-        "zip_sha256": "c4bd52b5951ac739ef797186a1537197da5b3e69c4ffd174ada6fbd6d1727103",
-        "artifact_name": "cumulative-runtime-native-windows-51876350038-1",
+        "source": "b5deb5bf4afbfcf38468d656f56d6f4edfc49718",
+        "run_id": 51882379881,
+        "artifact_id": 17885998137,
+        "zip_sha256": "ff90b041fc51f7a0a9b0b2cdd98a1e8895030eecb43404a6df99362564c68a53",
+        "artifact_name": "cumulative-runtime-native-windows-51882379881-1",
         "manifest_member": "native-candidate.json"
       }
     }
@@ -281,6 +281,6 @@
         "manifest_member": "native-candidate.json"
       }
     },
-    "scope": "First whole-World ObjectShard runtimes of PR 1074, never merged. Superseded by the build that lets older maps keep the materials that held still; no earlier receipt is relabelled."
+    "scope": "Second whole-World ObjectShard runtimes of PR 1074, published with commit 94000dcb and never merged. Superseded by the build that brings a collapse's turn down; no earlier receipt is relabelled."
   }
 }

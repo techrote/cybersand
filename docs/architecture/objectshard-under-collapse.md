@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Shared Structures in the Workbench; draft branch claude/collapse-theatre
 canonical-for: [objectshard-collapse, whole-world-census, displaced-liquid, displacement-block, laying-and-crumbling, loose-piece-capacity, rubble-share]
-last-reviewed: 2026-12-25
+last-reviewed: 2026-12-26
 related-documents: [workbench-mechanical-material.md, cumulative-workbench-mechanics.md, ../operations/collapse-theatre.md, ../operations/breakable-worlds.md]
 ---
 
@@ -170,7 +170,8 @@ These are opt-in, because they do change a result or a contract:
 
 - With a pace set, every piece that is due reshapes on the same turn, and small bites
   out of the ground wait for it too. A survey for loose parts waits half a pace.
-- Several small parts that turn to rubble in a row share one read of the pieces.
+- Several small parts that turn to rubble in a row share one read of the pieces, and all that
+  are loose at that moment go in one pass. A broken pane leaves hundreds.
 - **One World update a turn** (Structures panel, on). The solver still takes its
   segments one after another, but the World makes room for the pieces once, where
   they end (`object_shard_set_motion_share`), because it moves once a turn itself.
