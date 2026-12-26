@@ -174,9 +174,9 @@ static func validate(document: Variant) -> String:
 		if index == 0 and not row.rectangles.is_empty():
 			return "Play terrain must use the existing Workbench authored start, never a second layer layout."
 		var writes := 0
-		for rectangle: Variant in row.rectangles:
-			if not rectangle is Array or rectangle.size() != 5 or not Setup._stamp_valid(rectangle, extent):
-				return "Strata contains an invalid material rectangle or out-of-bounds layout."
+		if not Setup._stamps_valid(row.rectangles, extent, true):
+			return "Strata contains an invalid material rectangle or out-of-bounds layout."
+		for rectangle: Array in row.rectangles:
 			writes += int(rectangle[2]) * int(rectangle[3])
 			if writes > MAX_LAYOUT_WRITES:
 				return "Strata plane construction exceeds the bounded native write budget."

@@ -508,10 +508,10 @@ func refresh() -> void:
 	var structural: bool = wb.host.workbench_mechanical_active()
 	if structural:
 		for label: String in ["Remove","Arrange","Live grab","Duplicate"]: actions[label].disabled = true
-	actions["Test play"].tooltip_text = "End Structures first." if structural else "Test a disposable copy while paused."
+	actions["Test play"].tooltip_text = "End Structures first." if structural and not wb.test_play.breaking() else "Test a disposable copy while paused."
 
 	actions["Test play"].text = "Return" if wb.test_play.child else "Testing…" if wb.test_play.running() else "Test play"
-	actions["Test play"].disabled = not wb.test_play.child and (wb.test_play.running() or structural or busy or not paused)
+	actions["Test play"].disabled = not wb.test_play.child and (wb.test_play.running() or (structural and not wb.test_play.breaking()) or busy or not paused)
 	actions.Play.text = "Play   [P]" if paused else "Pause   [P]"
 	actions.Play.disabled = busy
 	actions["Save start"].disabled = busy

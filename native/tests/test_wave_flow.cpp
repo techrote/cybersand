@@ -1577,6 +1577,108 @@ void slosh_admission_identity_and_worker_parity() {
     }
 }
 
+// Still columns stop costing a solve long before the sleep threshold, while a
+// disturbed pool elsewhere keeps moving and an edit brings its column back.
+// Build world.cpp with CYBERSAND_WAVE_VERIFY_REST to solve every rested column
+// anyway and terminate if any of them changes.
+void exact_rest_skips_still_columns() {
+    const auto run = [](std::uint32_t workers) {
+        World world(config(workers, 2));
+        box(world, 1280, 128);
+        rect(world, 640, 1, 1, 126, Material::Wall);
+        rect(world, 1, 64, 639, 63, Material::Water);
+        rect(world, 641, 90, 200, 37, Material::Water);
+        const auto initial = world.water_quantity({0, 0, 1280, 128});
+        (void)world.tick();
+        [[maybe_unused]] const auto full = world.wave_flow_diagnostics().last_solved_chunks;
+        for (int tick = 0; tick < 5; ++tick) (void)world.tick();
+        [[maybe_unused]] const auto partial = world.wave_flow_diagnostics().last_solved_chunks;
+#if !defined(CYBERSAND_WAVE_VERIFY_REST)
+        require(partial > 0 && partial < full, "still columns were solved again");
+#endif
+        world.set(100, 126, Material::Wall);
+        (void)world.tick();
+#if !defined(CYBERSAND_WAVE_VERIFY_REST)
+        require(world.wave_flow_diagnostics().last_solved_chunks > partial, "an edit did not return its column to the solve");
+#endif
+        world.set(640, 100, Material::Empty);
+        for (int tick = 0; tick < 200; ++tick) (void)world.tick();
+        require(world.water_quantity({641, 0, 638, 127}) > 200U * 37U * 255U, "Water did not pass an opened wall beside a still pool");
+        require(world.water_quantity({0, 0, 1280, 128}) + 255U == initial, "resting changed total mass");
+        return std::array<std::uint64_t, 2>{world.content_hash(), world.physical_state_hash()};
+    };
+    require(run(1) == run(6), "resting depends on the worker count");
+}
+
+// Two Worlds in lockstep: one leaves out what rests, the other solves everything. Their
+// cells, Wave state and physical hashes may never differ, whatever is done to them.
+void rest_equals_the_full_solve() {
+    struct Kind { const char* name; void (*tune)(WorldConfig&); bool settling; };
+    const Kind kinds[] = {
+        {"ordinary", [](WorldConfig&) {}, false},
+        {"never sleeps", [](WorldConfig& c) { c.wave_flow.wake_peak = 0; }, false},
+        {"early sleep", [](WorldConfig& c) { c.wave_flow.sleep_after = 4; }, false},
+        {"floor gain and settling", [](WorldConfig& c) { c.wave_flow.floor_gain = 256; }, true},
+        {"settling", [](WorldConfig&) {}, true},
+        {"spill", [](WorldConfig& c) { c.wave_flow.spill.enabled = true; }, false},
+        {"hybrid with a drain slot", [](WorldConfig& c) {
+            c.wave_flow.spill.enabled = true; c.wave_flow.hybrid.enabled = 1; c.wave_flow.hybrid.slot = 32; }, false},
+    };
+    for (const auto& kind : kinds) {
+        auto setup = config(4, 2);
+        kind.tune(setup);
+        World resting(setup), full(setup);
+        require(full.set_wave_full_solve(true), "no full solve to compare with");
+        std::uint64_t left_out = 0;
+        const auto both = [&](auto&& act) { act(resting); act(full); };
+        both([&](World& w) {
+            box(w, 768, 256);
+            rect(w, 256, 1, 1, 254, Material::Wall);   // a still pool, a pool that will pour, a dry room
+            rect(w, 512, 1, 1, 254, Material::Wall);
+            rect(w, 1, 180, 255, 75, Material::Water);
+            rect(w, 257, 120, 120, 135, Material::Water);
+            rect(w, 377, 100, 1, 155, Material::Wall);
+            rect(w, 1, 100, 60, 1, Material::Wall);    // a thin film on a shelf over dry air
+            rect(w, 10, 99, 30, 1, Material::Water);
+            w.configure_transient_obstacles({0, 0, 256, 256}, true);
+            if (kind.settling) (void)w.set_wave_settling(20);
+        });
+        const RectI64 near{0, 0, 512, 256}, wide{0, 0, 768, 256};
+        for (int tick = 0; tick < 330; ++tick) {
+            both([&](World& w) {
+                if (tick >= 30 && tick < 50) w.set(600 + tick % 7, 20, Material::Sand);          // dry air stirred beside the pools
+                if (tick == 40) w.set(120, 254, Material::Wall);                                // an edit in still Water
+                if (tick == 55) w.set(377, 200, Material::Empty);                               // the wall gives
+                if (tick >= 80 && tick < 100) {                                                // a body wades through
+                    w.clear_transient_obstacles();
+                    for (int y = 0; y < 12; ++y) for (int x = 0; x < 12; ++x) (void)w.set_transient_obstacle(40 + tick - 80 + x, 200 + y, 1);
+                }
+                if (tick >= 100 && tick < 190 && tick % 6 == 4) {                              // it stays, the field it is seen in changes
+                    w.configure_transient_obstacles(tick % 12 == 4 ? wide : near, true);
+                    (void)w.set_transient_obstacle(30, 10, 1);
+                }
+                if (tick == 190) w.clear_transient_obstacles();
+                if (tick == 200) w.set_simulation_region(RectI64{0, 0, 256, 256});
+                if (tick == 225) w.set_simulation_region(std::nullopt);
+                if (tick >= 240 && tick % 30 == 0) {                                           // an uneven surface
+                    if (kind.settling) (void)w.set_wave_settling(1);
+                    for (int x = 70; x < 250; ++x) (void)w.deposit_water_quantity(x, 150, static_cast<std::uint32_t>(1 + (x / 9) % 2 * 5));
+                }
+                if (kind.settling && tick >= 240 && tick % 30 == 18) (void)w.set_wave_settling(0);   // held level by settling alone, then let go
+                (void)w.tick();
+            });
+            left_out += full.wave_flow_diagnostics().last_solved_chunks - resting.wave_flow_diagnostics().last_solved_chunks;
+            require(resting.physical_state_hash() == full.physical_state_hash() &&
+                    (tick % 10 != 9 || (resting.content_hash() == full.content_hash() && resting.state_hash() == full.state_hash())),
+                std::string("rest differs from the full solve: ") + kind.name + ", tick " + std::to_string(tick));
+        }
+#if !defined(CYBERSAND_WAVE_VERIFY_REST) // That build solves what rests, to check it.
+        require((left_out > 0) == (setup.wave_flow.wake_peak > 0),
+            std::string("rest was used where it should not be, or not at all: ") + kind.name);
+#endif
+    }
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -1627,6 +1729,8 @@ int main(int argc, char** argv) {
         {"prepared uint16 payload and quantity are lossless", prepared_uint16_payload_and_quantity_are_lossless},
         {"slosh short ripples and shallow front", slosh_short_ripples_and_shallow_front},
         {"slosh admission identity and worker parity", slosh_admission_identity_and_worker_parity},
+        {"exact rest skips still columns", exact_rest_skips_still_columns},
+        {"rest equals the full solve", rest_equals_the_full_solve},
     };
     int failures = 0, executed = 0;
     for (const auto& test : tests) {

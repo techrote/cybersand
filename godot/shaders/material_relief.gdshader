@@ -23,6 +23,7 @@ uniform vec2 world_zero_screen = vec2(0.0);
 uniform vec2 world_units_per_screen_pixel = vec2(1.0);
 uniform vec2 wall_shift = vec2(0.0);          // cells the back wall sits from the Play grid, a whole number of screen pixels
 uniform vec2 wall_origin = vec2(0.0);
+uniform vec2 dress_shift = vec2(0.0);         // the same for the dressing in front of it, whose cues lie on the Play grid to the nearest cell
 uniform bool wall_shown = false;
 uniform vec2 player_origin = vec2(-1000.0);  // the sampled player is drawn by the palette itself, over the World
 uniform vec2 player_size = vec2(0.0);
@@ -35,7 +36,9 @@ uniform float foliage = 0.0;
 uniform float clock = 0.0;
 float noise(vec2 p) { vec3 q = fract(p.xyx * 0.1031); q += dot(q, q.yzx + vec3(33.33)); return fract((q.x + q.y) * q.z); }
 float tone(vec3 c) { return dot(c, vec3(0.30, 0.59, 0.11)); }
-int id_at(ivec2 at, bool back) { return back ? int(texelFetch(wall, at, 0).z) : int(texelFetch(way, at, 0).a * 255.0 + 0.5); }
+int id_at(ivec2 at, bool back) { return back ? int(texelFetch(wall, at, 0).z) : int(texelFetch(way, at, 0).a * 255.0 + 0.5) & 255; }
+bool of_play(ivec2 at) { return texelFetch(cue, at, 0).w > -0.5 && texelFetch(way, at, 0).a < 1.002; }
+bool of_dress(ivec2 at) { return texelFetch(cue, at, 0).w > -0.5 && texelFetch(way, at, 0).a >= 1.002; }
 void fragment() {
 	vec2 uv = (UV - view_rect_uv.xy) / view_rect_uv.zw;
 	vec3 seen = texture(picture, SCREEN_UV).rgb;
@@ -46,9 +49,16 @@ void fragment() {
 	ivec2 at = ivec2(cell - window_origin);
 	bool player = all(greaterThanEqual(point, player_origin)) && all(lessThan(point, player_origin + player_size));
 	if (!player && uv.x >= 0.0 && uv.y >= 0.0 && uv.x < 1.0 && uv.y < 1.0 && at.x >= 1 && at.y >= 1 && at.x < int(window_size.x) - 1 && at.y < int(window_size.y) - 1) {
+		if (dress_shift != vec2(0.0) && !of_play(at)) {
+			// Behind Play the dressing shows where it is drawn, which may be part of a cell from its cue.
+			vec2 whole = floor(dress_shift + vec2(0.5)), own = floor(point - dress_shift + vec2(0.002));
+			ivec2 there = ivec2(own + whole - window_origin);
+			if (there.x >= 1 && there.y >= 1 && there.x < int(window_size.x) - 1 && there.y < int(window_size.y) - 1 && !of_play(there)) at = there;
+			if (of_dress(at)) { slip = dress_shift; cell = vec2(at) + window_origin - whole; }
+		}
 		vec4 c = texelFetch(cue, at, 0), arriving = texelFetch(lit, at, 0), from = texelFetch(way, at, 0);
 		float covered = 0.0;
-		int id = int(from.a * 255.0 + 0.5); bool back = c.w < -0.5;
+		int id = int(from.a * 255.0 + 0.5) & 255; bool back = c.w < -0.5;
 		if (back) {
 			// Nothing of Play here: the pixel belongs to the back wall, which has its own grid.
 			c = vec4(0.0); id = 0; covered = arriving.a; arriving.a = 0.5;
