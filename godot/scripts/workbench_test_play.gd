@@ -535,7 +535,8 @@ func _dress() -> void:
 	if not get_window().close_requested.is_connected(return_to_editor): get_window().close_requested.connect(return_to_editor)
 	var row: HFlowContainer = wb.workspace_layout.quick_actions
 	_return_button = wb._button(row,"Return · discard copy",return_to_editor)
-	_return_button.tooltip_text = "Discard this test copy"
+	_return_button.tooltip_text = "Discard this test copy and return to the editor"
+	wb.workspace_layout.fit_quick_caption(_return_button,"Return")
 	row.move_child(_return_button,0)
 
 

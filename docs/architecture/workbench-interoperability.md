@@ -1809,6 +1809,21 @@ switch between Tools and Palette. Hide Studio returns both margins. Hover
 vessel measurements for full telemetry. The shared Water Lab shortcut opens
 the solver tab while piloting. F9 keeps equipment and laboratory detail.
 
+**Compact toolbar, Windows, 26 December 2026.** On a narrow toolbar relative
+to the selected font, Stop / Cancel, Commands, Compose and Flight & Wind Lab
+read Stop, Find, Scene and Flight Lab. Test uses Return in the same space.
+Maps, Test copy and Breakable stay on the toolbar. Resizing or changing the
+theme updates the captions without changing font size or focus order.
+
+At `0966d7f8dc` a third row clipped Controls and the World in both Actors
+& sources and Tools & settings at 1280×720, Compact, 150%. With the caption
+change in `workbench_workspace_layout.gd` and `workbench_test_play.gd`,
+`python tools/material_render/gate.py OUT 8` passed all 361 checks on the
+paused inlet (Godot 4.7, Vulkan Forward+, TITAN RTX, native DLL
+`4f3611d2ffa5`, Auto workers, 200 s timeout). The two captures show a
+1240×180 World starting at y 529 and 531 respectively, with all 91
+pointer targets clear in each. This audit runs in the editor.
+
 **Local evidence.** Windows private DLL `4fa778611d3f`, Godot 4.7 Compatibility,
 TITAN RTX. In `PixelBoats-20/integration`, ui01 clipped 15 quick controls
 at 1280×720 and 150%. After separating instruments from wrapped controls,
