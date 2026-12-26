@@ -625,9 +625,10 @@ unchanged.
   sodium cups along the overhead flume and feeds the kettle.
 * Stoker follows the flume down to the kettle, drops the sodium and pours.
   Without the rain Runner stops at the weir. Restart returns to tick zero.
-* Opening the map selects Wave Flow, also in a session started with
-  `--workbench`, whose ordinary Water is PressureFlow. Turning Wave Flow off
-  in the Water Lab restores that session's own choice.
+* The map runs on Wave Flow, also in a session started with `--workbench`,
+  whose ordinary Water is PressureFlow. Saved copies do too, as long as one
+  of the four surveys keeps its name. It is a loan: the next map gets the
+  session's own water back. A choice made in the Water Lab stands.
 * The camera follows the current driver, because legs run past one screen.
   A survey frames its subject. Resuming brings the driver back into view.
 * Route, water, machines and jobs live in `workbench_kettle.gd`. Each

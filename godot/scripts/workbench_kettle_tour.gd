@@ -6,6 +6,7 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
 const FLAG := "--kettle"
 const TITLE := "Put the Kettle On"
+const LOAN := &"workbench_kettle_water_loan"
 
 var wb: Control
 var row: HFlowContainer
@@ -16,12 +17,15 @@ var pending := 0
 var _source: Array = []
 var _current := 0
 var _was_paused := true
+var _change := {}
+var _change_serial := 0
 
 
 func mount(bench: Control) -> void:
 	wb = bench
 	name = "Kettle"
 	wb.add_child(self)
+	wb.water_spray._wave.toggled.connect(_wave_chosen)
 	if not Panorama.enabled(): return
 	wb.actions.register_action("kettle.open", TITLE + "…",
 		"Four drivers, one errand, 8,192 × 1,024 cells of night shift. Replaces this start.", request)
@@ -94,25 +98,60 @@ func create() -> bool:
 		return wb.refuse("Leave the persistent profile before loading a new map.")
 	var made := Recipe.make(wb._liquids.bridge.default_liquid_policy())
 	if not made.errors.is_empty(): return wb.refuse(str(made.errors[0]))
-	# The canal, the lift at the weir and the pour were built on Wave Flow. A session opened
-	# with another water keeps it for its other maps: the Water Lab's switch puts it back.
-	var other_water := not bool(wb.host.workbench_water_options.get("workbench_wave_flow",false))
-	if other_water and wb.applied.is_empty(): # The first map of a session has no law to put aside.
-		wb.host.workbench_water_options["workbench_wave_flow"] = true
-		wb.water_spray._wave.set_pressed_no_signal(true)
-		wb.water_spray._update_wave_controls()
-	elif other_water: wb.water_spray._set_wave(true)
-	if not wb.ensure_strata().load_document({"setup":made.setup, "document":made.document}):
-		if other_water: wb.water_spray._set_wave(false)
-		return false
+	if not wb.ensure_strata().load_document({"setup":made.setup, "document":made.document}): return false
 	pending = wb._pending_request_serial
 	wb.message = "Building the city…"
 	return true
 
 
+## The canal, the lift at the weir and the pour were built on Wave Flow. A session on another
+## water lends it to this map only, and the next map gets the session's own choice back.
+## Asked for every fresh map. The answer goes with the request and counts once it is installed.
+func tend_water(candidate: Dictionary, restoring: bool, selection: Dictionary) -> Dictionary:
+	var loan: Dictionary = get_tree().get_meta(LOAN,{})
+	var chosen := bool(wb.host.workbench_water_options.get("workbench_wave_flow",false))
+	var built: bool = chosen if wb.applied.is_empty() else bool(wb.host.microscenario_liquid_setup.get("workbench_wave_flow",false))
+	if Recipe.known(candidate):
+		if restoring or (chosen and built) or not loan.is_empty() or Recipe.known(wb.applied) or not _on_freemass(candidate): return {}
+		return {"options":{"workbench_wave_flow":true},"chosen":true,"selection":{},
+			"loan":{"chosen":chosen,"built":built,"selection":selection.duplicate(true)}}
+	if loan.is_empty(): return {}
+	# A boating start brings its own water, and a choice made in the Water Lab stands.
+	if loan.get("declined",false) or candidate.get("pixelboats") is Dictionary: return {"options":{},"selection":selection,"loan":{}}
+	return {"options":{"workbench_wave_flow":loan.built},"chosen":loan.chosen,"selection":loan.selection,"loan":{}}
+
+
+func water_asked(change: Dictionary, serial: int) -> void:
+	_change = change
+	_change_serial = serial
+
+
+func _water_installed(serial: int) -> void:
+	if _change.is_empty() or serial != _change_serial: return
+	if _change.loan.is_empty(): get_tree().remove_meta(LOAN)
+	else: get_tree().set_meta(LOAN,_change.loan)
+	if _change.has("chosen"):
+		wb.host.workbench_water_options["workbench_wave_flow"] = _change.chosen
+		wb.water_spray._wave.set_pressed_no_signal(_change.chosen)
+		wb.water_spray._update_wave_controls()
+		wb.water_spray._sync_studio_solver()
+	_change = {}
+
+
+func _wave_chosen(_on: bool) -> void: # A person used the Water Lab's own switch.
+	if get_tree().has_meta(LOAN): get_tree().get_meta(LOAN).declined = true
+
+
+func _on_freemass(candidate: Dictionary) -> bool:
+	var checked: Dictionary = wb._liquids.bridge.validate_liquid_policy(PackedInt32Array(candidate.liquid_policy))
+	return checked.get("receipt",{}).get("assignments",[]).any(func(row: Dictionary) -> bool:
+		return int(row.material) == CyberCellWorld.WATER and str(row.applied_family) == "freemass_v1")
+
+
 func installed(serial: int, retained: bool) -> void:
 	var fresh := pending > 0 and pending == serial
 	pending = 0
+	_water_installed(serial)
 	if retained: return
 	var ours: bool = Setup.extent_of(wb.applied) == Recipe.EXTENT
 	if not ours:

@@ -1730,19 +1730,22 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		retained_selection = {"policy":_liquids.requested_policy.duplicate(),
 			"normalize":_liquids.normalize_water.button_pressed,"geometry":_liquids.geometry_picker.selected,
 			"dirty":_liquids._dirty}
+	var water: Dictionary = {} if preserve else districts.tend_water(candidate,restore_accepted_water,retained_selection)
+	if not water.is_empty(): retained_selection = water.selection
 	if observed:
 		host._owner_gameplay.spawn_phase("workbench_request_assembly",started_usec,
 			{"retained_cells":preserve,"authored_runs":runs.size()/5,
 			"authored_runs_memo_hit_flag":Setup.last_rectangles_memo_hit if not runs.is_empty() else -1},request_serial,host)
 	var ok: bool = host.workbench_apply(candidate,definitions,runs,Setup.extent_of(candidate),
 		PackedInt32Array(candidate.liquid_policy),candidate.normalize,int(candidate.rule_radius),
-		str(candidate.response),preserve,convert_liquid_inventory,resume_play,generation,material_packet,apply_staged_water,authoring_patch,{},checkpoint,restore_accepted_water)
+		str(candidate.response),preserve,convert_liquid_inventory,resume_play,generation,material_packet,apply_staged_water,authoring_patch,{},checkpoint,restore_accepted_water,water.get("options",{}))
 	if not ok: return refuse(host.microscenario_error)
 	_pending_staged_liquid_selection = retained_selection
 	_pending_generated = generated_packet.duplicate(true)
 	_pending_material_baseline = material_baseline.duplicate(false)
 	_pending_retain_generated = preserve
 	_pending_request_serial = int(host.pending_microscenario_apply.serial)
+	districts.water_asked(water,_pending_request_serial)
 	pixel_flight.replacement_submitted(_pending_request_serial,preserve)
 	if is_instance_valid(strata): strata.play_apply_submitted(_pending_request_serial,preserve or retain_layers)
 	return true
