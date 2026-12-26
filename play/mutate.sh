@@ -1,0 +1,3 @@
+R=~/ww26; m(){ d=$R/mut$1; mkdir -p $d; rsync -a --delete $R/cand/native/ $d/native/; cd $d/native; sed -i "$2" src/world_wave.inc; diff -q src/world_wave.inc $R/cand/native/src/world_wave.inc >/dev/null && echo "$1 NOT CHANGED"
+ g++ -std=c++20 -O2 -Iinclude -I.. -pthread -c src/world.cpp -o $d/world.o && g++ -std=c++20 -O2 -Iinclude -I.. -Isrc -pthread tests/test_wave_flow.cpp $d/world.o $(ls $R/obj-cand/*.o | grep -v "/world.cpp.o") -o $d/t && timeout 200 $d/t > $d/out 2>&1; echo "$1: $(grep FAIL $d/out | cut -c1-160)"; }
+m wake_peak 's/ && tune.wake_peak > 0//' & m settling 's/ chunk->wave->still = 0; }/ }/' & m mask 's/bodies ? mask.x : 0, bodies ? mask.y : 0, bodies ? mask.width : 0, bodies ? mask.height : 0/0, 0, 0, 0/' & wait
