@@ -73,7 +73,7 @@ var _pilot_instance_id := 0
 var _pending_pilot_id := -1
 var _pilot_returns: Dictionary = {}
 var _roster_models: Array[String] = []
-var _pilot_by_instance := "--pilot-by-instance" in OS.get_cmdline_user_args()
+var _pilot_by_instance := "--pilot-by-instance" in OS.get_cmdline_user_args() or "--workbench" in OS.get_cmdline_user_args()
 
 var _model_ids: Array[String] = []
 var _actor_panel: Window
@@ -730,6 +730,7 @@ func _reopen(start: Dictionary, sources: Dictionary) -> void:
 			{},{},false,{},{},bool(sources.get("restore_accepted_water",false))):
 		if is_instance_valid(strata): strata.cancel_candidate()
 		return
+	if not carried.has("size"): test_play.replaced()
 	if carried.has("map"): # Another map, opened out of a World that Structures held.
 		_pending_pilot_id = 1
 		ExemplarMaps._present.call_deferred(self,carried.map,_pending_request_serial)
@@ -952,6 +953,7 @@ func commit_actor_placement(source: Dictionary, proposed: Dictionary) -> bool:
 		return refuse("The actor pose changed during placement; start a new preview.")
 	var confirmed: Dictionary = ActorInteraction.Manipulator.placement_preview(latest,proposed.position,float(proposed.rotation))
 	if confirmed.is_empty() or not confirmed.valid: return refuse("Place every physical part inside the canvas.")
+	selected.erase("pixelflyers_motion")
 	selected.spawn = [confirmed.position.x,confirmed.position.y]
 	selected["spawn_rotation_degrees"] = rad_to_deg(float(confirmed.rotation))
 	next.selected = id
@@ -1225,6 +1227,16 @@ func pilot_instance(id: int) -> bool:
 	return true
 
 
+# Deliberate paused Scene/Drive choice. Course actions, inspection and
+# transient takeovers use pilot_instance only and cannot rewrite this ID.
+func choose_start_pilot(id: int) -> bool:
+	if not host.paused: return pilot_instance(id)
+	if not _editable_authored_world() or not pilot_instance(id): return false
+	applied.start_pilot = id
+	message = "Pilot #%d · Save start and Test use this instance. Jobs keep their own drivers." % id
+	return true
+
+
 func hand_back_pilot() -> bool:
 	var id := pilot_id()
 	var a := actor(applied,id)
@@ -1258,6 +1270,8 @@ func _commit_control(id: int, control: Dictionary) -> bool:
 	if not host.physical_actor_session.set_workbench_control(id,control):
 		return refuse(host.physical_actor_session.last_error)
 	a.control = control.duplicate(true)
+	if id == applied.get("start_pilot",0) and (control.source != "human" or not control.enabled):
+		applied.erase("start_pilot")
 	if id == pilot_id() and (control.source != "human" or not control.enabled):
 		_pilot_instance_id = 0
 		pilot_slot = -1
@@ -1746,6 +1760,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 	_pending_material_baseline = material_baseline.duplicate(false)
 	_pending_retain_generated = preserve
 	_pending_request_serial = int(host.pending_microscenario_apply.serial)
+	if not preserve and not applied.is_empty(): test_play.replaced()
 	districts.water_asked(water,_pending_request_serial)
 	pixel_flight.replacement_submitted(_pending_request_serial,preserve)
 	if is_instance_valid(strata): strata.play_apply_submitted(_pending_request_serial,preserve or retain_layers)
@@ -1884,7 +1899,9 @@ func installed(candidate: Dictionary) -> void:
 	# transfer control to the next actor that happens to occupy its slot.
 	var choose_initial := _pending_pilot_id < 0 and (not retained_cells or not _pilot_by_instance)
 	var desired_pilot := _pending_pilot_id if _pending_pilot_id >= 0 else _pilot_instance_id
-	if _pilot_by_instance and choose_initial: desired_pilot = int(applied.selected)
+	if choose_initial and not retained_cells and applied.has("start_pilot"):
+		desired_pilot = int(applied.start_pilot)
+	elif _pilot_by_instance and choose_initial: desired_pilot = int(applied.selected)
 	_pending_pilot_id = -1
 	_pilot_instance_id = 0
 	pilot_slot = -1
@@ -2135,6 +2152,7 @@ func applied_water_label() -> String:
 	var law := _water_identity(host.tower_context)
 	if law.begins_with("Wave Flow"): return "Wave Flow"
 	if "pressure" in law.to_lower(): return "PressureFlow"
+	if law.begins_with("freemass/"): return "FreeMass"
 	return law.trim_suffix("/default")
 
 
@@ -2320,6 +2338,7 @@ func _replace_actor(model: String) -> bool:
 			replacement.options[key] = old.options[key]
 		elif old.model == model:
 			replacement.options[key] = old.options[key]
+	if next.get("start_pilot",0) == old.id: next.erase("start_pilot")
 	next.actors[next.actors.find(old)] = replacement
 	next.selected = next.next_id
 	next.next_id = int(next.next_id)+1
@@ -2333,6 +2352,7 @@ func remove_selected() -> bool:
 	if not _editable(): return false
 	if selected_id() == 0: return refuse("Select an instance first.")
 	var next := applied.duplicate(true)
+	if next.get("start_pilot",0) == selected_id(): next.erase("start_pilot")
 	next.actors.erase(actor(next,selected_id()))
 	next.selected = 0
 	return apply(next,true,0,false,not host.paused,{},{},false)
@@ -2381,13 +2401,13 @@ func authored_start() -> Dictionary:
 	var start := applied.duplicate()
 	start.actors = applied.actors.duplicate(true)
 	for a: Dictionary in start.actors:
-		if _pilot_returns.has(int(a.id)):
+		if _pilot_returns.has(int(a.id)) and a.id != start.get("start_pilot",0):
 			var prior: Dictionary = _pilot_returns[int(a.id)].duplicate(true)
 			prior.usable_index = ActorCatalog.control_for(a).usable_index
 			a.control = prior
 	var first := int(start.route_events[0].actor)
 	var driver := actor(start,first)
-	if pilot_id()>0 and not driver.is_empty():
+	if not start.has("start_pilot") and pilot_id()>0 and not driver.is_empty():
 		var control := ActorCatalog.control_for(driver)
 		if control.enabled and control.source=="human": start.selected = first
 	return start

@@ -94,7 +94,7 @@ static func prepare(setup: Dictionary, cells: PackedInt32Array,
 			if built.runs.size() > native_limit*5:
 				return _refuse("Starting terrain exceeds the native rectangle budget.")
 			if built.runs.size() < candidate.edits.size()*5:
-				candidate.edits = Setup.compact_edits(candidate).edits
+				candidate.edits = Setup.edits_from_runs(built.runs)
 		if candidate.edits.size() > native_limit:
 			return _refuse("This installed native runtime supports only %d starting rectangles; rebuild the GDExtension." % native_limit)
 	elif candidate.edits.size() > native_limit:

@@ -55,6 +55,17 @@ var _closing := false
 const RUN := &"workbench_test_play_run"
 var _breaks := false
 var _map := {}
+var _eligible := true
+var _requested_pilot := 0
+
+
+# Explicit replacement invalidates the entire attempt, even for another map
+# with identical actors and jobs. Again alone carries the same attempt.
+func replaced() -> void:
+	if not child or not _accepted: return
+	_eligible = false
+	if get_tree().has_meta(RUN): get_tree().get_meta(RUN)["eligible"] = false
+
 
 
 static func _project() -> String:
@@ -99,7 +110,7 @@ static func _hex(value: String, length: int) -> bool:
 
 static func _look(root: String) -> Dictionary:
 	var file := FileAccess.open(root.path_join(LOOK),FileAccess.READ)
-	if file == null or file.get_length() > 2048: return {}
+	if file == null or file.get_length() > 16384: return {}
 	var look: Variant = JSON.parse_string(file.get_as_text())
 	file.close()
 	if not look is Dictionary or not RENDERERS.has(look.get("driver")) or look.get("method") not in RENDERERS[look.driver] \
@@ -200,6 +211,7 @@ func reason() -> String:
 		return "Test play needs the desktop project or its portable evaluator."
 	if wb.busy() or wb.applied.is_empty() or wb.host.latest_snapshot == null:
 		return "Wait for an installed, idle Workbench."
+	if wb.breakable.wanted and not breaking(): return "Wait for Breakable to become active or switch it off."
 	if not wb.host.paused or not wb.host.latest_snapshot.paused:
 		return "Pause the editor and wait for its acknowledgement."
 	if wb._camera_gesture_active() or wb._pan or wb._stream.button_pressed:
@@ -227,6 +239,7 @@ func _stage(token: String) -> String:
 	var path := ProjectSettings.globalize_path(Setup._path(label))
 	if FileAccess.file_exists(path): return "Temporary name is already in use."
 	var start: Dictionary = wb.authored_start()
+	_requested_pilot = int(start.get("start_pilot",0))
 	var kind := "ordinary"
 	var error := ""
 	if is_instance_valid(wb.strata) and wb.strata.has_document():
@@ -253,7 +266,8 @@ func _stage(token: String) -> String:
 	var look := FileAccess.open(_root.path_join(LOOK),FileAccess.WRITE)
 	if look != null:
 		look.store_string(JSON.stringify({"driver":RenderingServer.get_current_rendering_driver_name(),
-			"method":RenderingServer.get_current_rendering_method(),"light":wb.lighting.values,"breakable":breaking()}))
+			"method":RenderingServer.get_current_rendering_method(),"light":wb.lighting.values,"breakable":breaking(),
+			"water":Marshalls.variant_to_base64(wb.host.accepted_water_settings()),"tools":wb.breakable.choices()},"",true,true))
 		look.close()
 	_identity = ".".join([token,digest,kind,"verify" if _probe else "play"])
 	if _survey>=0: _identity += ".%d.%d" % [_survey,_interval]
@@ -377,7 +391,9 @@ func _returned(ack: Dictionary) -> Dictionary:
 			or not data.reason is String or data.reason.length() > 160: return {}
 	for id: Variant in [data.start_pilot,data.pilot]:
 		if not Setup._integer(id,0,2147483646) or (id != 0 and wb.actor(wb.applied,int(id)).is_empty()): return {}
-	if not _stages.is_empty() and _stages[0].actor != 0 and data.start_pilot != _stages[0].actor: return {}
+	if _requested_pilot > 0:
+		if data.start_pilot != _requested_pilot: return {}
+	elif not _stages.is_empty() and _stages[0].actor != 0 and data.start_pilot != _stages[0].actor: return {}
 	if _survey>=0:
 		var trial: Dictionary = wb.fieldwork.validate_return(data.get("trial"),_survey,_target,_interval,ack)
 		if trial.is_empty(): return {}
@@ -491,6 +507,7 @@ func _resume(run: Dictionary) -> void:
 	_accepted = true
 	_breaks = run.breaks # An ordinary copy rebuilt by hand can be closed, but its result is not the start's.
 	_map = run.map
+	_eligible = run.get("eligible",true)
 	_dress()
 	set_process(true)
 
@@ -506,10 +523,10 @@ static func _map_of(setup: Dictionary) -> Dictionary:
 
 
 func _dress() -> void:
-	get_window().title = "CyberSand · Test play"
+	get_window().title = "CyberSand · Disposable Test · Return discards changes"
 	if not get_window().close_requested.is_connected(return_to_editor): get_window().close_requested.connect(return_to_editor)
 	var row: HFlowContainer = wb.workspace_layout.quick_actions
-	_return_button = wb._button(row,"Return to editor",return_to_editor)
+	_return_button = wb._button(row,"Return · discard copy",return_to_editor)
 	_return_button.tooltip_text = "Discard this test copy"
 	row.move_child(_return_button,0)
 
@@ -536,6 +553,16 @@ func start_child() -> bool:
 	wb._name.text = "disposable-test"
 	var look := _look(_root)
 	if not look.is_empty():
+		# Preserve integer, float and bool switches exactly. Objects are disabled.
+		if look.get("water") is String:
+			var water: Variant = Marshalls.base64_to_variant(look.water)
+			if water is Dictionary: wb.host.workbench_water_options = water
+		if look.get("tools") is Dictionary:
+			var tools: Dictionary = look.tools
+			if Setup._integer(tools.get("tool"),0,2) and Setup._integer(tools.get("radius"),2,60) and tools.get("growth_clings") is bool and tools.get("back_walls") is bool:
+				tools.tool = int(tools.tool)
+				tools.radius = int(tools.radius)
+				wb.breakable.choose(tools)
 		wb.lighting.take(look.light)
 		wb.lighting.apply() # Kept in this copy's own profile, where Again finds it.
 		_breaks = look.breakable and not _probe
@@ -624,7 +651,7 @@ func _update_guest() -> void:
 		if not wb.workspace_layout.apply_preset("Studio" if itinerary else "Play"):
 			get_tree().quit(6)
 			return
-		var first := int(_stages[0].actor) if not _stages.is_empty() else 0
+		var first := int(wb.applied.get("start_pilot",_stages[0].actor if not _stages.is_empty() else 0))
 		if first != 0 and wb.pilot_id() != first and not wb.pilot_instance(first):
 			get_tree().quit(6)
 			return
@@ -637,9 +664,14 @@ func _update_guest() -> void:
 			if itinerary:
 				wb.workspace_layout.studio.show_tools(false)
 				wb.navigator.set_compact(true)
-				wb.route.radio.focus_job()
+				if wb.applied.has("start_pilot"): wb.districts.frame_driver()
+				else: wb.route.radio.focus_job()
 			else:
 				wb.set_camera(2)
+			# Never bring a background application to the foreground. Drop GUI
+			# navigation focus, and signal the taskbar if Windows kept the editor.
+			get_viewport().gui_release_focus()
+			if not _probe and not get_window().has_focus(): DisplayServer.window_request_attention()
 			if not wb.toggle_pause(): get_tree().quit(6)
 		return
 	if host.latest_snapshot == null: return
@@ -673,7 +705,7 @@ func _update_guest() -> void:
 		"overview":wb._camera.selected == 2 and host.current_view_size == Setup.extent_of(wb.applied),
 		"collapsed":wb.workspace_layout.collapsed and wb.workspace_layout.preset == "Play",
 		"can_return":is_instance_valid(back) and back.is_visible_in_tree() and not back.disabled,
-		"renderer":RenderingServer.get_current_rendering_driver_name(),"lit":bool(wb.lighting.values.on),
+		"water":wb.applied_water_label(),"renderer":RenderingServer.get_current_rendering_driver_name(),"lit":bool(wb.lighting.values.on),
 		"isolated":true}
 	if not _publish(ACK,ack):
 		get_tree().quit(7)
@@ -699,6 +731,7 @@ func _publish(filename: String, data: Dictionary) -> bool:
 
 
 func _handback() -> bool:
+	if not _eligible: return false
 	var host: Control = wb.host
 	# The World that breaks is another one than was accepted, but it has to be the same map.
 	if (_map_of(wb.applied) != _map if _breaks else host._microscenario_request_serial != _serial or host.last_uploaded_world_generation != _generation) \

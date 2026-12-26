@@ -321,7 +321,7 @@ func _build_controllers(column: Control) -> void:
 	_note(column,"Inspect and pilot are separate. Only explicit pilot controls transfer human authority. Opening this window releases held human inputs while unrelated NPCs continue.")
 	var row: Control = wb._row(column)
 	wb._button(row,"Pilot inspected",func() -> void:
-		if _inspection_current(): wb.pilot_instance(wb.selected_id())
+		if _inspection_current(): wb.choose_start_pilot(wb.selected_id())
 		refresh(true))
 	wb._button(row,"Hand back",func() -> void:
 		wb.hand_back_pilot()
