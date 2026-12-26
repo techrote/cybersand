@@ -747,7 +747,7 @@ func _propose_course() -> void:
 	if model.selected < 0 or wb.busy() or wb.applied.is_empty(): return
 	var id: String = _courses.get_item_metadata(_courses.selected)
 	var vehicle := str(_models[model.selected])
-	_proposal = TrackCourse.create(id,vehicle,wb.applied.liquid_policy,_kit.button_pressed)
+	_proposal = TrackCourse.create(id,vehicle,Array(wb.session_policy()),_kit.button_pressed)
 	if _proposal.is_empty(): return
 	_replace_course.dialog_text = "Load %s with %s? Unsaved changes and current motion will be lost." % [TrackCourse.COURSES[id],Catalog.entry(vehicle).name]
 	_replace_course.popup_centered()

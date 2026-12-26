@@ -25,7 +25,7 @@ func mount(bench: Control) -> void:
 	wb = bench
 	name = "Kettle"
 	wb.add_child(self)
-	wb.water_spray._wave.toggled.connect(_wave_chosen)
+	wb.water_spray.water_chosen.connect(_water_chosen)
 	if not Panorama.enabled(): return
 	wb.actions.register_action("kettle.open", TITLE + "…",
 		"Four drivers, one errand, 8,192 × 1,024 cells of night shift. Replaces this start.", request)
@@ -36,7 +36,7 @@ func mount(bench: Control) -> void:
 ## Legs here run far past one screen, so a job follows its driver instead of
 ## framing start and finish together. False on every other map.
 func frame_driver() -> bool:
-	if not _ours(): return false
+	if not ours(): return false
 	var id: int = wb.pilot_id()
 	var record: Dictionary = wb.actor(wb.applied, id)
 	if record.is_empty(): return false
@@ -51,7 +51,7 @@ func frame_driver() -> bool:
 	return true
 
 
-func _ours() -> bool:
+func ours() -> bool:
 	return not wb.applied.is_empty() and Setup.extent_of(wb.applied) == Recipe.EXTENT and wb.applied.has(Setup.ROUTE_EVENTS)
 
 
@@ -61,7 +61,7 @@ func _process(_delta: float) -> void:
 	var paused: bool = wb.host.paused
 	var resumed := _was_paused and not paused
 	_was_paused = paused
-	if not resumed or not _ours() or not wb.fieldwork._phase.is_empty(): return
+	if not resumed or not ours() or not wb.fieldwork._phase.is_empty(): return
 	var course: Control = wb.route
 	if course.progress >= course._rows.size() or int(course._rows[course.progress].actor) == 0: return
 	if wb.pilot_id() != int(course._rows[course.progress].actor): return
@@ -104,21 +104,51 @@ func create() -> bool:
 	return true
 
 
-## The canal, the lift at the weir and the pour were built on Wave Flow. A session on another
-## water lends it to this map only, and the next map gets the session's own choice back.
+## The canal, the lift at the weir and the pour were built on Wave Flow with the ordinary
+## settings. A session on another water lends them to this map only. The loan keeps all the
+## session had: what was staged in the Water Lab, what its World ran on, and the liquid list.
 ## Asked for every fresh map. The answer goes with the request and counts once it is installed.
-func tend_water(candidate: Dictionary, restoring: bool, selection: Dictionary) -> Dictionary:
+func tend_water(candidate: Dictionary, staged: bool, restoring: bool, selection: Dictionary) -> Dictionary:
+	if restoring: return {}
 	var loan: Dictionary = get_tree().get_meta(LOAN,{})
-	var chosen := bool(wb.host.workbench_water_options.get("workbench_wave_flow",false))
-	var built: bool = chosen if wb.applied.is_empty() else bool(wb.host.microscenario_liquid_setup.get("workbench_wave_flow",false))
+	var options: Dictionary = wb.host.workbench_water_options
+	var running: Dictionary = {} if wb.applied.is_empty() else _water_of(wb.host.microscenario_liquid_setup)
 	if Recipe.known(candidate):
-		if restoring or (chosen and built) or not loan.is_empty() or Recipe.known(wb.applied) or not _on_freemass(candidate): return {}
-		return {"options":{"workbench_wave_flow":true},"chosen":true,"selection":{},
-			"loan":{"chosen":chosen,"built":built,"selection":selection.duplicate(true)}}
+		var on_wave := bool(options.get("workbench_wave_flow",false)) and (running.is_empty() or bool(running.get("workbench_wave_flow",false)))
+		if on_wave or not loan.is_empty() or Recipe.known(wb.applied) or not _on_freemass(candidate): return {}
+		var lent: Dictionary = ClassDB.class_call_static(&"CyberNativeCellWorld",&"gameplay_water_options")
+		if options.has("workbench_worker_threads"): lent["workbench_worker_threads"] = options.workbench_worker_threads
+		return {"options":lent,"staged":lent.duplicate(true),"selection":{},
+			"loan":{"staged":options.duplicate(true),"running":running,"policy":[] if wb.applied.is_empty() else wb.applied.liquid_policy.duplicate(),"selection":_picked()}}
 	if loan.is_empty(): return {}
-	# A boating start brings its own water, and a choice made in the Water Lab stands.
-	if loan.get("declined",false) or candidate.get("pixelboats") is Dictionary: return {"options":{},"selection":selection,"loan":{}}
-	return {"options":{"workbench_wave_flow":loan.built},"chosen":loan.chosen,"selection":loan.selection,"loan":{}}
+	# What a person chose in the Water Lab on this map goes along to the next one.
+	if loan.get("chosen",false): return {"options":options.duplicate(true),"staged":options.duplicate(true),"selection":selection,"loan":{}}
+	var own: Dictionary = loan.staged if staged or loan.running.is_empty() else loan.running
+	return {"options":own.duplicate(true),"staged":loan.staged,"selection":{} if staged else loan.selection,"loan":{}}
+
+
+func _picked() -> Dictionary: # What the Water Lab's liquid list shows, applied or not.
+	var list: Variant = wb._liquids
+	if wb.applied.is_empty() or list == null: return {}
+	return {"policy":list.requested_policy.duplicate(),"normalize":list.normalize_water.button_pressed,"geometry":list.geometry_picker.selected,"dirty":list._dirty}
+
+
+## A show that picks its own water ends the loan before it picks. True if there was one.
+func give_back() -> bool:
+	var loan: Dictionary = get_tree().get_meta(LOAN,{})
+	forget_water()
+	if loan.is_empty(): return false
+	if not loan.get("chosen",false): _stage_water(loan.staged)
+	return true
+
+
+func lent_policy() -> PackedInt32Array:
+	var loan: Dictionary = get_tree().get_meta(LOAN,{})
+	return PackedInt32Array() if loan.get("chosen",false) or not Recipe.known(wb.applied) else PackedInt32Array(loan.get("policy",[]))
+
+
+func forget_water() -> void:
+	if get_tree().has_meta(LOAN): get_tree().remove_meta(LOAN)
 
 
 func water_asked(change: Dictionary, serial: int) -> void:
@@ -128,18 +158,29 @@ func water_asked(change: Dictionary, serial: int) -> void:
 
 func _water_installed(serial: int) -> void:
 	if _change.is_empty() or serial != _change_serial: return
-	if _change.loan.is_empty(): get_tree().remove_meta(LOAN)
+	if _change.loan.is_empty(): forget_water()
 	else: get_tree().set_meta(LOAN,_change.loan)
-	if _change.has("chosen"):
-		wb.host.workbench_water_options["workbench_wave_flow"] = _change.chosen
-		wb.water_spray._wave.set_pressed_no_signal(_change.chosen)
-		wb.water_spray._update_wave_controls()
-		wb.water_spray._sync_studio_solver()
+	_stage_water(_change.staged)
+	# A boating start has just told the panel its own water.
+	if wb.applied.get("pixelboats") is Dictionary: wb.water_spray.adopt_marine_construction(wb.host.microscenario_liquid_setup)
 	_change = {}
 
 
-func _wave_chosen(_on: bool) -> void: # A person used the Water Lab's own switch.
-	if get_tree().has_meta(LOAN): get_tree().get_meta(LOAN).declined = true
+func _stage_water(options: Dictionary) -> void:
+	wb.host.workbench_water_options = options.duplicate(true)
+	wb.water_spray.adopt_marine_construction(options)
+
+
+static func _water_of(setup: Dictionary) -> Dictionary:
+	var kept := {}
+	for key: String in setup:
+		if key.begins_with("workbench_wave_") or key.begins_with("workbench_face_") or key.begins_with("workbench_pressure_") or key.begins_with("pressure_") \
+				or key in ["workbench_ballistic","workbench_inertial_signed","workbench_fine_cores","workbench_worker_threads"]: kept[key] = setup[key]
+	return kept
+
+
+func _water_chosen() -> void: # A person used the Water Lab.
+	if get_tree().has_meta(LOAN): get_tree().get_meta(LOAN).chosen = true
 
 
 func _on_freemass(candidate: Dictionary) -> bool:

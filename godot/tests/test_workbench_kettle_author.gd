@@ -22,6 +22,7 @@ func studio_case() -> void:
 	var begun: int = host.last_uploaded_world_generation
 	if not check(ui.apply(preload("res://scripts/workbench_lift_dock.gd").build(ui._liquids.bridge.default_liquid_policy())),"put the session on another water / "+str(ui.message)): return
 	if not await until(func() -> bool: return paused_publication() and host.last_uploaded_world_generation!=begun,"other water installed") or not check(_wave(false),"not on Wave Flow"): return
+	var session := _water()
 	if not check(ui.districts.create(),"open / "+str(ui.message)): return
 	if not await until(func() -> bool: return Setup.extent_of(ui.applied)==Kettle.EXTENT and paused_publication(),"installed"): return
 	check(host.microscenario_liquid_setup.get("workbench_wave_flow",false) and "Wave Flow" in ui._water_identity(host.tower_context),"opens on Wave Flow")
@@ -79,24 +80,37 @@ func studio_case() -> void:
 	check(ui.route._rows.size()==14 and ui.fieldwork.rows.size()==4 and ui.applied.actors.size()>=4,"Jobs, surveys and crew return")
 	check(FileAccess.get_sha256(file)==digest and saved==painted,"File unchanged by opening it")
 	check(_wave(true),"a saved copy keeps its water")
-	# The loan ends with the map: an unrelated one gets the session's own water back.
+	# The loan ends with the map: what follows gets the session's own water, setting for setting.
 	if not await _other("atlas"): return
-	check(_wave(false),"the next map is not on Wave Flow")
-	ui._name.text = LABEL
-	if not check(ui.load_setup(),"open the copy from another map / "+str(ui.message)): return
-	if not await until(func() -> bool: return Setup.extent_of(ui.applied)==Kettle.EXTENT and paused_publication(),"copy opened"): return
-	await settle()
+	check(_wave(false) and _water()==session,"the next map runs on what the session had")
+	if not await _open_copy(): return
 	check(_wave(true),"the copy borrows it again")
+	# A choice made here goes along, once off and once kept on by picking a profile.
 	ui.water_spray._wave.button_pressed = false
-	ui.water_spray._wave.button_pressed = true
 	if not await _other("atlas"): return
-	check(_wave(true),"what a person chose in the Water Lab stands")
+	check(_wave(false),"switched off by hand stays off")
+	if not await _open_copy(): return
+	check(ui.water_spray.stage_water_profile(5),"pick a Wave profile")
+	if not await _other("atlas"): return
+	check(_wave(true),"a Wave profile picked by hand goes along")
 	completed = true
 
 
 func _wave(on: bool) -> bool:
 	return bool(host.microscenario_liquid_setup.get("workbench_wave_flow",false))==on and bool(host.workbench_water_options.get("workbench_wave_flow",false))==on \
 		and ("Wave Flow" in ui._water_identity(host.tower_context))==on
+
+
+func _water() -> Dictionary:
+	return ui.districts._water_of(host.microscenario_liquid_setup)
+
+
+func _open_copy() -> bool:
+	ui._name.text = LABEL
+	if not check(ui.load_setup(),"open the copy from another map / "+str(ui.message)): return false
+	if not await until(func() -> bool: return Setup.extent_of(ui.applied)==Kettle.EXTENT and paused_publication(),"copy opened"): return false
+	await settle()
+	return true
 
 
 func _other(id: String) -> bool:

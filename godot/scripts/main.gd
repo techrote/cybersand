@@ -1078,7 +1078,7 @@ func workbench_apply(candidate: Dictionary, actors: Array, rectangles: Array, ex
 	# the accepted setup is recorded after native preparation and commit succeed.
 	var water_options: Dictionary = (workbench_water_options if (apply_staged_water and not restore_accepted_water) or shared_workbench.applied.is_empty()
 		else microscenario_liquid_setup)
-	if not map_water.is_empty(): water_options = water_options.merged(map_water,true)
+	if not map_water.is_empty(): water_options = map_water
 	if not pixelboat_checkpoint.is_empty():
 		if not pixelboat_checkpoint.get("restore_water_options",{}) is Dictionary:
 			microscenario_error = "Voyage Water settings must be a dictionary."

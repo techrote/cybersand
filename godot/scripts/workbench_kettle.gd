@@ -8,7 +8,9 @@ extends RefCounted
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Kit = preload("res://scripts/depth/strata_map_kit.gd")
 const EXTENT := Vector2i(8192, 1024)
-const SURVEYED := ["The Cut · Recycling", "Rainworks · The plug", "Kettle · Two lumps", "Quay · Pour"]
+# Any one of its surveys or jobs still under its first name makes a start this map's.
+const NAMES := ["The Cut · Recycling", "Rainworks · The plug", "Kettle · Two lumps", "Quay · Pour", "Clock on", "Into the Cut", "Up or under", "Hand over",
+	"Up the Drop", "Crown landing", "Ride the rain", "Land ho", "Down the Stair", "The hob"]
 const DEPTHS := {"scripted":0.16, "effects":0.46, "background":0.90}
 const PARALLAX := 0.32
 
@@ -79,7 +81,7 @@ const FLUME := [5440, 6756]
 
 ## This map or a saved copy of it. Another start of the same size is not.
 static func known(setup: Dictionary) -> bool:
-	return Setup.extent_of(setup) == EXTENT and setup.get(Setup.SURVEYS,[]).any(func(row: Dictionary) -> bool: return row.label in SURVEYED)
+	return Setup.extent_of(setup) == EXTENT and (setup.get(Setup.SURVEYS,[])+setup.get(Setup.ROUTE_EVENTS,[])).any(func(row: Dictionary) -> bool: return str(row.label) in NAMES)
 
 
 static func furnish(kit: Kit) -> void:

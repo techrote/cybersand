@@ -112,10 +112,10 @@ static func validate(document: Variant) -> String:
 	if not document.extent is Array or document.extent.size() != 2:
 		return "Strata requires one explicit rectangular canvas extent."
 	# Check both JSON values before any narrowing conversion to Vector2i.
-	var wide := Panorama.EXTENTS.any(func(size: Vector2i) -> bool:
-		return Setup._integer(document.extent[0], size.x, size.x) and Setup._integer(document.extent[1], size.y, size.y))
+	var wide := Setup._integer(document.extent[0], Panorama.EXTENT.x, Panorama.EXTENT.x) \
+		and Setup._integer(document.extent[1], Panorama.EXTENT.y, Panorama.EXTENT.y)
 	if wide:
-		if not Panorama.enabled(): return "8192-wide Strata requires the experimental Windows Panorama launcher."
+		if not Panorama.enabled(): return "8192 × 512 Strata requires the experimental Windows Panorama launcher."
 	else:
 		for side: Variant in document.extent:
 			if not Setup._integer(side, 512, Setup.MAX_CANVAS_SIDE) or int(side) % 64 != 0:

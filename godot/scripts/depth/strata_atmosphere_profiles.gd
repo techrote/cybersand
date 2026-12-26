@@ -74,7 +74,7 @@ static func validate(configuration: Variant, extent: Vector2i) -> String:
 		if not effect.region is Array or effect.region.size() != 4:
 			return "Atmosphere region must contain x, y, width and height."
 		for index: int in 4:
-			if not _integer(effect.region[index], 0 if index < 2 else 1, extent.x if wide and index % 2 == 0 else 2048):
+			if not _integer(effect.region[index], 0 if index < 2 else 1, maxi(2048, extent[index % 2])):
 				return "Atmosphere region coordinates must be bounded integers."
 		if int(effect.region[0]) + int(effect.region[2]) > extent.x \
 				or int(effect.region[1]) + int(effect.region[3]) > extent.y:

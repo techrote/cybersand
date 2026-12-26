@@ -94,9 +94,9 @@ atmospheric regions and named level saves work in that envelope.
 The 2048-stride Import, Compose and Harvest previews refuse the wide
 shape. No file opts its reader in. Reopen with the same option.
 
-**Tall Panorama, 22 December 2026.** The same option also admits exactly
-8192 × 1024. Each rear plane keeps the ordinary 32,768 rectangles and
-16,777,216 written cells, overdraw included, so sky hidden behind a
+An 8192 × 1024 map such as Put the Kettle On needs no such option: it is an
+ordinary layered canvas. Each rear plane keeps the ordinary 32,768 rectangles
+and 16,777,216 written cells, overdraw included, so sky hidden behind a
 skyline is not free. `strata_map_kit.gd` places art where the player sees
 it for a plane's depth, counts both limits and refuses to finish over them.
 

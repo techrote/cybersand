@@ -650,6 +650,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 
 	actions.register_action("studio.isolate","Compare Play only","Toggle scenery at the current camera. Comparison blocks painting.",compare_play)
 	if host.has_method(&"persistent_bootstrap_pending") and host.call(&"persistent_bootstrap_pending"): return
+	if recovery.is_empty(): districts.forget_water()
 	if recovery.is_empty() and test_play.start_child(): return
 	var map_asked := ExemplarMaps.asked(get_tree())
 	if recovery.is_empty() and applied.is_empty() and not map_asked.is_empty():
@@ -918,7 +919,7 @@ func set_actor_tuning(id: int, options: Dictionary) -> bool:
 
 func load_actor_sandbox(kind: String, count: int = 64) -> bool:
 	if not _editable_authored_world(): return false
-	var candidate: Dictionary = preload("res://scripts/workbench_actor_sandbox.gd").build(kind,PackedInt32Array(applied.liquid_policy),count)
+	var candidate: Dictionary = preload("res://scripts/workbench_actor_sandbox.gd").build(kind,session_policy(),count)
 	if candidate.is_empty(): return refuse("Sandbox example could not be built within the physical resource limits.")
 	if not apply(candidate,false,0,false,false,{},{},false): return false
 	_pending_sandbox_demo = kind
@@ -1104,7 +1105,7 @@ func set_ambient_overlay(id: int, enabled: bool) -> void:
 
 func load_ambient_example(example_id: String) -> bool:
 	if not _editable(true): return false
-	var candidate: Dictionary = preload("res://scripts/ambient/ambient_examples.gd").make(example_id, PackedInt32Array(applied.liquid_policy))
+	var candidate: Dictionary = preload("res://scripts/ambient/ambient_examples.gd").make(example_id, session_policy())
 	if candidate.is_empty(): return refuse("Unknown ambient example.")
 	if not apply(candidate, false, 0, false, false, {}, {}, false): return false
 	_pending_ambient_example = example_id
@@ -1299,7 +1300,7 @@ func submit_actor_policy(id: int, command: Dictionary) -> bool:
 
 func load_mixed_actor_workshop() -> bool:
 	if not _editable(true): return false
-	var candidate := Setup.builtin(Setup.MIXED_ACTOR_LABEL,PackedInt32Array(applied.liquid_policy))
+	var candidate := Setup.builtin(Setup.MIXED_ACTOR_LABEL,session_policy())
 	if candidate.is_empty(): return refuse("Mixed Actor Workshop is unavailable.")
 	if not apply(candidate,false,0,false,false,{},{},false): return false
 	_pending_actor_workshop = true
@@ -1730,7 +1731,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 		retained_selection = {"policy":_liquids.requested_policy.duplicate(),
 			"normalize":_liquids.normalize_water.button_pressed,"geometry":_liquids.geometry_picker.selected,
 			"dirty":_liquids._dirty}
-	var water: Dictionary = {} if preserve else districts.tend_water(candidate,restore_accepted_water,retained_selection)
+	var water: Dictionary = {} if preserve else districts.tend_water(candidate,apply_staged_water,restore_accepted_water,retained_selection)
 	if not water.is_empty(): retained_selection = water.selection
 	if observed:
 		host._owner_gameplay.spawn_phase("workbench_request_assembly",started_usec,
@@ -1761,11 +1762,16 @@ func install_generated_start(candidate: Dictionary, packet: Dictionary) -> bool:
 	message = "Installing verified GEN-007 terrain… " + water_lab.AUTHORED_WATER_SCOPE
 	return true
 
+# The liquid laws a new map takes over from this session. The Kettle only borrows its own.
+func session_policy() -> PackedInt32Array:
+	var own: PackedInt32Array = districts.lent_policy()
+	return PackedInt32Array(applied.liquid_policy) if own.is_empty() else own
+
 func new_canvas() -> bool:
 	if _liquids == null or _liquids.bridge == null: return refuse("Native policy interface unavailable.")
 	if not applied.is_empty() and not host.simulation_worker.has_failed() and not _editable(true): return false
 	var size := Vector2i(int(_extent[0].value),int(_extent[1].value))
-	var policy: PackedInt32Array = _liquids.bridge.default_liquid_policy() if applied.is_empty() else PackedInt32Array(applied.liquid_policy)
+	var policy: PackedInt32Array = _liquids.bridge.default_liquid_policy() if applied.is_empty() else session_policy()
 	if applied.is_empty(): policy = _owner_test_policy(policy)
 	var candidate := Setup.fresh(policy,size)
 	if not applied.is_empty(): candidate.rule_radius = int(applied.rule_radius)
@@ -2928,8 +2934,8 @@ func zoom_by(direction: int, local_anchor: Vector2 = Vector2.INF, fine_override:
 	for candidate: Vector2i in ZOOMS:
 		var size := candidate.min(extent)
 		if size not in choices: choices.append(size)
-	# A tall panorama gets one full-height step before the whole map.
-	if extent.x > 4096 and extent.y >= 1024: choices.append(Vector2i(1820,1024))
+	# The Kettle gets one full-height step before the whole map.
+	if districts.ours(): choices.append(Vector2i(1820,1024))
 	if extent not in choices: choices.append(extent)
 	var current_area: int = host.current_view_size.x * host.current_view_size.y
 	var next_size: Vector2i = host.current_view_size
