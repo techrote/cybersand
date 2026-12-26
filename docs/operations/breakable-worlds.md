@@ -22,8 +22,8 @@ on between maps until it is switched off; switching off puts the map back as dra
 `--breakable` starts the Workbench with it on.
 
 - A blast breaks what stands and what is already loose. Where nothing solid is, it says so.
-- **Again** is the same map from the start. What was playing plays on, with the same pilot,
-  camera, light and layers. Switching off does the same without Breakable.
+- **Again** is the same map from the start, with the same camera, light and layers, and the
+  start's own pilot. What was playing plays on. Switching off does the same without Breakable.
 - Another map can be opened while this one is falling.
 - The last word wins. Switched off before Structures has the World, it stays off.
 - Where Structures cannot take a World (a scene with a wave driver, for one), the switch goes

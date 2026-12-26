@@ -704,9 +704,10 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 
 
 # What a restart has to bring back beside the Play cells: the layers drawn around them,
-# the light the map was in, and where the user stood. `play_on` starts the clock again.
+# the light the map was in, and where the user was looking. Who flies is the start's to say.
+# `play_on` starts the clock again.
 func _carried(play_on: bool = false) -> Dictionary:
-	var kept := {"pilot":pilot_id(),"origin":host.camera_origin,"size":host.current_view_size,
+	var kept := {"origin":host.camera_origin,"size":host.current_view_size,
 		"zoom":_zoom,"camera":_applied_camera_mode,"look":lighting.values.duplicate(),"play":play_on}
 	if is_instance_valid(strata) and strata.has_document(): kept["layers"] = strata.layer_owner.document()
 	if breakable != null: kept["breakable"] = breakable.choices()
@@ -726,7 +727,6 @@ func _reopen(start: Dictionary, sources: Dictionary) -> void:
 		_pending_pilot_id = 1
 		ExemplarMaps._present.call_deferred(self,carried.map,_pending_request_serial)
 	elif carried.has("size"):
-		_pending_pilot_id = int(carried.pilot)
 		_saved_view = {"origin":carried.origin,"size":carried.size}
 		_zoom = int(carried.zoom)
 		_select_camera_mode(int(carried.camera))

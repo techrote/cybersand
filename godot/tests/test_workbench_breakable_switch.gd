@@ -174,7 +174,7 @@ func a_layered_map() -> bool:
 		take(current_scene)
 		var why := "again, %s: " % ("playing" if playing else "paused")
 		check(is_instance_valid(ui.strata) and ui.strata.enabled() and ui.strata.layer_owner.document().planes == drawn.planes,why+"every layer is there")
-		check(ui.pilot_id() == pilot and ui.lighting.values == light,why+"the same pilot, the same light")
+		check(ui.pilot_id() == pilot and ui.lighting.values == light,why+"the start's own pilot, the same light")
 		check(playing or [host.camera_origin,host.current_view_size] == view,why+"the same view / %s" % str([host.camera_origin,host.current_view_size]))
 		check(ui.breakable.radius == 23 and ui.breakable.tool == 1,why+"the same tool")
 		check(host.paused != playing,why+"and it goes on as it was")

@@ -199,8 +199,8 @@ whose last change the solver has not taken yet is left for the next blast.
 
 Structures gives its World up only with the Main that made it. *Again*, *Restore start* and
 switching Breakable off therefore make a new one, and it is given the four layers, the light, the
-camera, the pilot and the Breakable bar's settings with the Play cells (`_carried` in
-`shared_workbench.gd`). A layered map opened out of such a World goes the same way.
+camera and the Breakable bar's settings with the Play cells (`_carried` in `shared_workbench.gd`).
+The authored start says who flies. A layered map opened out of such a World goes the same way.
 
 ## What are the limits?
 
