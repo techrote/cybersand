@@ -97,7 +97,7 @@ func mount(mediator: Node, tabs: TabContainer) -> void:
 	_install_confirmation.confirmed.connect(_confirm_install)
 	_install_confirmation.canceled.connect(func() -> void: _install_token = "")
 	var note := Label.new()
-	note.text = "Preview is a material-ID schematic, not the final rendered view. Install replaces your authored start; save existing work first. Actual layered editing, native import and history remain in the ordinary Workbench. Larger 8192 × 1024 / 4096 × 2048 layers are not admitted."
+	note.text = "Preview is a material-ID schematic, not the final rendered view. Install replaces your authored start; save existing work first. Actual layered editing, native import and history remain in the ordinary Workbench. This preview does not produce the wide 8192 × 512 / 8192 × 1024 Panorama shapes."
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rows.add_child(note)
 	_family.item_selected.connect(func(_index: int) -> void: _reset())

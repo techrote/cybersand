@@ -134,7 +134,7 @@ GRAPHICAL_CASES = (PUBPRES_STOCK_GRAPHICAL_CASES | PALETTE_GRAPHICAL_CASES
     # Windows ANGLE execution as well as the automatic Linux render routing.
     "test_material_primitive_render",
     # The panorama is Windows only and its pace meter needs the drawn blit publisher.
-    "test_workbench_paced_meridian",
+    "test_workbench_paced_kettle", "test_workbench_paced_meridian",
 })
 
 

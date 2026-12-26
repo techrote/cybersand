@@ -46,7 +46,7 @@ static func _install(wb: Control, fence: String) -> bool:
 			or wb.modal_input_blocked() or fence != layers.replacement_fence()):
 		return wb.refuse("The map changed. Reopen the Aviary command to confirm again.")
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
-	if not wb.applied.is_empty(): policy = PackedInt32Array(wb.applied.liquid_policy)
+	if not wb.applied.is_empty(): policy = wb.session_policy()
 	if not layers.load_document(make(policy)): return false
 	layers._demo_overview = true
 	wb._pending_pilot_id = 1
