@@ -33,11 +33,11 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "b5deb5bf4afbfcf38468d656f56d6f4edfc49718",
-        "run_id": 51882379881,
-        "artifact_id": 17886472414,
-        "zip_sha256": "15cbc2e7731685ac52b16fd10a9883ee5b6651c034ff101a8abc54d29b831cb8",
-        "artifact_name": "cumulative-runtime-native-linux-51882379881-1",
+        "source": "45a101b1770066615d2f1f490c71c3a839dd7980",
+        "run_id": 51963420072,
+        "artifact_id": 17918059136,
+        "zip_sha256": "915ebf0fb0ea5adc29de49db36e428b0ef02b1fb50ac4c705c031c7e771ace83",
+        "artifact_name": "cumulative-runtime-native-linux-51963420072-1",
         "manifest_member": "native-candidate.json"
       }
     },
@@ -51,11 +51,11 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "b5deb5bf4afbfcf38468d656f56d6f4edfc49718",
-        "run_id": 51882379881,
-        "artifact_id": 17885998137,
-        "zip_sha256": "ff90b041fc51f7a0a9b0b2cdd98a1e8895030eecb43404a6df99362564c68a53",
-        "artifact_name": "cumulative-runtime-native-windows-51882379881-1",
+        "source": "45a101b1770066615d2f1f490c71c3a839dd7980",
+        "run_id": 51963420072,
+        "artifact_id": 17917873035,
+        "zip_sha256": "3faff0821ae454c8f6321627bf86e016420834d1f63ff23b0f4e4ed8fb692485",
+        "artifact_name": "cumulative-runtime-native-windows-51963420072-1",
         "manifest_member": "native-candidate.json"
       }
     }
@@ -282,5 +282,29 @@
       }
     },
     "scope": "Second whole-World ObjectShard runtimes of PR 1074, published with commit 94000dcb and never merged. Superseded by the build that brings a collapse's turn down; no earlier receipt is relabelled."
+  },
+  "historical_whole_world_final_selection": {
+    "native_source": "b5deb5bf4afbfcf38468d656f56d6f4edfc49718",
+    "native_run_id": 51882379881,
+    "selection_sha256": "a790fa75226fbc097480444bd05ada1f08873353c5e1c1cabba71ed6cd30f09f",
+    "platforms": {
+      "linux": {
+        "source": "b5deb5bf4afbfcf38468d656f56d6f4edfc49718",
+        "run_id": 51882379881,
+        "artifact_id": 17886472414,
+        "zip_sha256": "15cbc2e7731685ac52b16fd10a9883ee5b6651c034ff101a8abc54d29b831cb8",
+        "artifact_name": "cumulative-runtime-native-linux-51882379881-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "b5deb5bf4afbfcf38468d656f56d6f4edfc49718",
+        "run_id": 51882379881,
+        "artifact_id": 17885998137,
+        "zip_sha256": "ff90b041fc51f7a0a9b0b2cdd98a1e8895030eecb43404a6df99362564c68a53",
+        "artifact_name": "cumulative-runtime-native-windows-51882379881-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "Whole-World ObjectShard runtimes merged with PR 1074. Superseded by the build that leaves Water at exact rest out of the Wave Flow solve; no earlier receipt is relabelled."
   }
 }
