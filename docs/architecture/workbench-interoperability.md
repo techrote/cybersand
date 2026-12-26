@@ -4,11 +4,87 @@ status: Approved design
 document-kind: contract
 scope: Permanent requirements, current integration boundaries and staged acceptance of mixed Workbench sessions
 canonical-for: [workbench-feature-interoperability]
-last-reviewed: 2026-12-22
+last-reviewed: 2026-12-26
 related-documents: [shared-workbench-authoring-data.md, cumulative-workbench-mechanics.md, rapier-owned-physics-sessions.md, ../decisions/ADR-007-rigid-body-cellular-coupling.md, ../decisions/ADR-008-bounded-approximate-fidelity.md, ../decisions/ADR-009-rapier-2d-rigid-body-backend.md]
 ---
 
 # Workbench interoperability for vehicles and destruction
+
+## From Maps to Test copy
+
+**Current on this Windows branch, 26 December 2026.** Start the development
+Workbench and open **Maps**. Windows admits the full panoramas here without
+a launcher option. Older launch options still work. The Playbook uses the same
+exemplar IDs, descriptions and replacement owner as Commands → Map. It also
+indexes the tours, mixed yards and **My starts**. Saved names stay separate
+from built-in IDs. A changed world requires a fresh choice before confirmation.
+
+* **Starting ride** substitutes the first actor at load. **Scene → Place**
+  adds an assembly while paused. In the cast, **Set** commits X, Y and
+  degrees through placement validation. **Live grab** is a running interaction.
+  Inspecting an idle copy leaves the pilot alone. **Pilot + start** in Scene
+  or Drive pairs a persistent instance ID with the next Save and Test. Check
+  Pilot and Start above the inspector. A job can still request its own driver.
+* The compact strip reports the applied Water solver. Put the Kettle On
+  borrows Wave Flow. Switching directly to Meridian restores the prior
+  applied policy and preserves pending Water Lab edits separately. Explicit
+  Water Lab choices still supersede the loan. The main thread caches one
+  private Kettle recipe and deep-copies it per opening. It never shares a
+  live World. Reverse coverage removes only fully hidden Scripted rectangles
+  after shading. Small Play strokes keep ordered overlays when compiling them
+  into visible rectangles would grow the document. Native limits still apply.
+* **Test copy** needs a paused, settled start. Wait for **Breakable · live**
+  to include destruction. The copy inherits accepted Water construction
+  settings, light, renderer and blast choices. On Windows it releases GUI
+  focus and signals the taskbar when necessary. Click the title bar if the
+  child did not become active. **Again** rebuilds the same copy. Explicit
+  map replacement disqualifies the run even when actors and jobs match.
+  **Return · discard copy** resumes the parent with its original view.
+  See [Breakable worlds](../operations/breakable-worlds.md#how-do-i-read-supports)
+  for the overlay and two short courses.
+
+### Windows authoring evidence
+
+Branch `codex/one-workbench` started at `56d407aca6` (gameplay `20dcca94`).
+Local Windows x64, Godot 4.7 stable `5b4e0cb0f`, Rapier 0.35.2,
+native DLL SHA-256 `4f3611d2ffa586ca36d4602ba33f38b43bdd0d4195402330ff611bf975267e7e`.
+The release player from Wideworld26 has SHA-256
+`c42eb5d17f683eb8bcd52c19a9f36ebf811b1788623878d5276a7d9ffc09f95c`.
+Use `--workbench --desk --lighting --independent-simulation` in the Vulkan
+player. Local UI checks used window-targeted Windows input, 1600 × 900
+and a 1280 × 720 Test. At the working delta recorded in `d49f770acc`,
+Maps → Kettle → Paint on Play and Scripted → Save → My starts kept both
+marks. Meridian showed PressureFlow. Chemical Works detached under the gas
+sphere, reset to zero, detached again and returned at tick 1 with the same
+view. At `f85e84cdb7` the two-Scout save ran Test as #2 while inspecting
+#1. Changing to Skyjack withheld credit. `a892458b20` adds clearer labels
+and aim marks. Foreground keyboard transfer and a full human Kettle run
+remain unverified.
+
+One timed headless sample each, Auto workers, native blit, same brush at
+(300,520), milliseconds between calls and accepted publication in
+`test_workbench_kettle_author.gd`. The baseline and branch used the
+same map and brush. The branch also stages two workers over PressureFlow.
+
+| Windows source | Open | Stroke | Undo | Saved reopen | Play rows after stroke |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 56d407aca6 | 11204 | 1549 | 1455 | 4702 | 15666 |
+| d49f770acc worktree | 11205 | 1514 | 1349 | 5339 | 11114 |
+
+Both start and undo at 11103 rows. These runs establish no latency win for
+cold open or saved reopen. A separate full-plane comparison of ordered
+material writes before and after culling matched all 8388608 Scripted
+pixels (31531 to 27690 rectangles). A recipe-only call took 7502 ms cold
+and 22 ms warm with a fresh policy and isolated edits. This excludes World
+construction and presentation. No change to native stepping or area policy.
+
+Reproduce from the project with Godot 4.7, isolated profile per process,
+240 s local timeout, `--headless --path godot --script res://tests/test_workbench_NAME.gd -- --pilot-by-instance`.
+Use `scene_composer`, `breakable_switch`, `kettle_author` and `test_play`.
+For `playbook` use `--workbench --desk --compose --playbook` after the
+separator on Windows. At `a892458b20` Playbook passed 101 checks, Scene 24 and Breakable 68,
+including both courses. The scripted movement fixture supplies focus.
+The desktop evaluator and local timings do not establish Web or Linux parity.
 
 ## 1. Permanent contract
 
@@ -175,8 +251,8 @@ unlimited drive sections or general granular load transfer.
 
 **Experimental desktop, 21 December 2026.** Toggle **By instance** beside
 Pilot in **Actors & sources**. It changes the list without taking control,
-spawning a rig or rebuilding the World. The original model catalogue remains
-the default. For a prepared pair use `-- --mixed-yard=twins --pilot-by-instance`.
+spawning a rig or rebuilding the World. The normal Workbench now starts by instance. The standalone boat
+and flight entries retain the model picker. For a prepared pair use `-- --mixed-yard=twins --pilot-by-instance`.
 Gold marks the keyboard owner. An idle label denotes an unpiloted human
 controller. The ring marks inspection.
 
@@ -305,7 +381,7 @@ or Ctrl+K → Playbook browses practice maps, connected jobs and the large
 canvas. Search by map, tool or actor. The cards are illustrations. Loading
 uses the existing replacement confirmation and the current document owner.
 Pause before loading. Leave an active Structures lease via Restore start.
-Use --playbook for startup and --panorama to include Meridian.
+Use --playbook for startup. Windows includes Meridian by default.
 A rebuilt Main skips the welcome window. On a piloted instance course,
 Restore start returns control to the first named driver if it is human
 and enabled. This initial selection travels in the replacement setup.
@@ -613,7 +689,7 @@ This does not repair the Windows or Linux production provenance records.
 ### Put the Kettle On
 
 **Local Windows experiment, 22 December 2026 · Wideworld22.**
-With `--panorama`, open Maps → Put the Kettle On or use `--kettle`. One
+On Windows, open Maps → Put the Kettle On or use `--kettle`. One
 8192 × 1024 World holds eight districts, four live pilots, fourteen radio
 jobs and four Fieldwork surveys. The original Wideworld and its starts are
 unchanged.
@@ -627,7 +703,7 @@ unchanged.
   Without the rain Runner stops at the weir. Restart returns to tick zero.
 * The map runs on Wave Flow, also in a session started with `--workbench`,
   whose ordinary Water is PressureFlow. Saved copies do too, as long as one
-  of the four surveys keeps its name. It is a loan: the next map gets the
+  of the original surveys or jobs keeps its name. It is a loan: the next map gets the
   session's own water back. A choice made in the Water Lab stands.
 * The camera follows the current driver, because legs run past one screen.
   A survey frames its subject. Resuming brings the driver back into view.
@@ -641,7 +717,7 @@ unchanged.
 ### The Moon Is Overdue
 
 **Local Windows experiment, 21 December 2026 · Expedition21.**
-With `--panorama`, open Maps → The Moon Is Overdue or use the
+On Windows, open Maps → The Moon Is Overdue or use the
 `--overdue` launcher. Keep Whole for the continuous expedition. The same
 three live pilots share one 8192 × 512 World across eight districts.
 The radio changes view or pilot without moving a body. Each vehicle
@@ -786,8 +862,8 @@ Actor-free Structures is outside this recorder's scope. Under Drive the
 live job now consumes only the named pair on the accepted step. An index
 rebuilt with each actor roster resolves sparse pilot IDs.
 
-Test play opens the authored start in another process. A named first
-driver is selected when present. Return ends the run and sends verified
+Test play opens the authored start in another process. An explicit
+starting pilot takes precedence over a named first driver. Return ends the run and sends verified
 course progress, splits and simulated time back to Runs. A successful
 round trip can be a partial course. Missing final data is not a finish.
 Progress never migrates into the editor. Pressing Play in the editor

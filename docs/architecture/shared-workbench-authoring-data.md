@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Shared authored baseline, acknowledged edits, material-only Flatten, standalone persistence and live-session separation
 canonical-for: [shared-workbench-authoring-data, workbench-convergence-plan]
-last-reviewed: 2026-12-21
+last-reviewed: 2026-12-26
 related-documents: [../systems/explore001-generated-playable-maps.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, data-ownership-and-lifetimes.md, liquid-prepared-setup-and-receipts.md, ../operations/github-development-and-release.md]
 ---
 
@@ -73,6 +73,11 @@ generated-start and material-baseline containers. WB-ACTOR-COMPOSE-002R addition
 admits optional finite `spawn_rotation_degrees` per actor and version-1 root
 `sandbox_capacity` logical/body/proxy budgets. Missing fields retain zero rotation
 and 8/64/64 limits; a saved larger composition is never silently truncated.
+The optional Setup-v2 root field `start_pilot` is a positive instance ID
+with an enabled human controller. Missing IDs and incompatible controls
+refuse the start. Omitting the field preserves legacy selection and route
+defaults. Inspection (`selected`) can name a different actor. Removing or
+replacing the chosen actor or disabling its human control clears the choice.
 Source, bounded cadence, starting equipment and compatible tuning are authored values. Live policy
 memory, leases, issued observations, resource consumption, momentum and evolved
 cells are not serialized by ordinary Save. Invalid definitions or controls refuse
