@@ -26,13 +26,13 @@ import world_successor
 MISSION = "RESTING-WATER-26"
 PREDECESSOR = "69e12a7b99795f09a93ceb2f7376ed291e87e727"
 RECORD = "docs/audits/2026-12-26-resting-water-26-source-transition.md"
-SOURCE_COMMIT: str | None = "cc7d7216bca4f2093e862ff11faebc0ce7b4f07b"
+SOURCE_COMMIT: str | None = "115f0d78a57780ea04aae047dae4d7e9b70b8385"
 # Written once, after the source commit exists. A later change needs its own successor.
 CHANGED: dict = {
     "native/include/cybersand/world.hpp":
-        "7fe2024e78322f47ca9d2dbef1ed2299c4230053656494dbc3913c4779a11f92",
+        "18df7902445110a0b4ba3545fde8ded2afddbcfc84fb05e62c1b71299239825c",
     "native/src/world_wave.inc":
-        "0bfa2aef72abc2f180af4f4bdd82f31e1005b560f1d11145d7c2b508e72a1e14",
+        "1aae3122e5e2b1495f98984d2eb6d99ab218c50ab6abdab042b6677e7e849448",
 }
 
 
