@@ -41,8 +41,9 @@ func an_ordinary_map() -> bool:
 
 func owned() -> bool: return ctl != null and ctl.owns_world()
 func settled() -> bool:
+	# A World that a restart is about to replace is still there until the end of the frame.
 	return is_instance_valid(current_scene) and current_scene.get("shared_workbench") != null and not current_scene.shared_workbench.applied.is_empty() \
-		and not current_scene.shared_workbench.busy() and current_scene.latest_snapshot != null
+		and not current_scene._playable_recovery_queued and not current_scene.shared_workbench.busy() and current_scene.latest_snapshot != null
 
 
 ## The authored start again, not stepped yet.
@@ -111,9 +112,11 @@ func on_again(why: String) -> bool:
 func flicked() -> bool:
 	if not await fresh(false): return false
 	for i: int in 9:
-		ui.breakable.want(i%2 == 0)
+		# A word may have replaced the World and its switch: the hand finds the new one.
+		if not await until(func() -> bool: return is_instance_valid(current_scene) and is_instance_valid(current_scene.get("shared_workbench")) and current_scene.shared_workbench.breakable != null,"the switch is there"): return false
+		current_scene.shared_workbench.breakable.want(i%2 == 0)
 		for k: int in [0,1,3,0,2,5,1,0,0][i]: await process_frame
-	if not await until(func() -> bool: return current_scene.shared_workbench.breakable.awake,"nine words, and the last was on"): return false
+	if not await until(func() -> bool: return settled() and current_scene.shared_workbench.breakable.awake,"nine words, and the last was on"): return false
 	take(current_scene)
 	return check(ui.breakable.wanted and host.workbench_mechanics.active(),"so it is on")
 
