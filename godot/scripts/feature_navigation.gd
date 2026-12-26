@@ -17,7 +17,11 @@ func _enter_tree() -> void:
 	if OS.get_name() != "Windows" or DisplayServer.get_name() == "headless": return
 	var args := OS.get_cmdline_user_args()
 	_waiting_for_click = not args.is_empty() and args[0].begins_with("--workbench-test-child=")
-	if not _waiting_for_click: get_window().unfocusable = false
+	if not _waiting_for_click:
+		get_window().unfocusable = false
+		# Clearing NO_FOCUS only changes the style; it does not activate
+		# an ordinary Windows launch. Native popup menus need a focused owner.
+		get_window().grab_focus.call_deferred()
 
 
 func _input(event: InputEvent) -> void:

@@ -1916,17 +1916,17 @@ func installed(candidate: Dictionary) -> void:
 	_pending_generated.clear()
 	_pending_material_baseline.clear()
 	_pending_retain_generated = false
+	var previously_had_actors: bool = not applied.get("actors",[]).is_empty()
 	applied = candidate.duplicate(true)
 	pixel_flight.installed.call_deferred(retained_flight_view,installed_request_serial)
 	if is_instance_valid(strata): strata.play_installed()
-	# Never reinterpret an explicit Observer save as "pick any Human".
-	# In installed mode, edits preserve Observer and a removed pilot cannot
-	# transfer control to the next actor that happens to occupy its slot.
-	var choose_initial := _pending_pilot_id < 0 and (not retained_cells or not _pilot_by_instance)
+	# On a fresh start (or first cast in an empty World), an authored pilot
+	# wins. Older starts use the first enabled human, not the inspected row.
+	# A retained edit to an existing cast keeps Observer or the live pilot.
+	var choose_initial := _pending_pilot_id < 0 and (not retained_cells or not _pilot_by_instance or not previously_had_actors)
 	var desired_pilot := _pending_pilot_id if _pending_pilot_id >= 0 else _pilot_instance_id
-	if choose_initial and not retained_cells and applied.has("start_pilot"):
-		desired_pilot = int(applied.start_pilot)
-	elif _pilot_by_instance and choose_initial: desired_pilot = int(applied.selected)
+	if choose_initial:
+		desired_pilot = int(applied.get("start_pilot",0))
 	_pending_pilot_id = -1
 	_pilot_instance_id = 0
 	pilot_slot = -1

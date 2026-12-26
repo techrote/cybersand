@@ -1139,6 +1139,12 @@ static func write_named(label: String, setup: Dictionary) -> String:
 # or material-baseline Save/Load. This never restores a live command or lease.
 static func canonical_actor_numbers(actor: Dictionary) -> void:
 	actor.id = int(actor.id)
+	# Scene placement and the physical owner use Vector2 coordinates. JSON
+	# text need not round-trip a promoted Vector2 component's double bits.
+	# Restore the exact coordinate the canvas and physics use, without
+	# quantising independent parameters such as the authored angle.
+	var spawn := point(actor.spawn)
+	actor.spawn = [spawn.x,spawn.y]
 	if actor.has("control"):
 		for key: String in ["version","decision_ticks","usable_index"]:
 			actor.control[key] = int(actor.control[key])
