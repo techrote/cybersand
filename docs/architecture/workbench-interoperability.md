@@ -35,9 +35,11 @@ from built-in IDs. A changed world requires a fresh choice before confirmation.
   into visible rectangles would grow the document. Native limits still apply.
 * **Test copy** needs a paused, settled start. Wait for **Breakable · live**
   to include destruction. The copy inherits accepted Water construction
-  settings, light, renderer and blast choices. On Windows it releases GUI
-  focus and signals the taskbar when necessary. Click the title bar if the
-  child did not become active. **Again** rebuilds the same copy. Explicit
+  settings, light, renderer and blast choices. **Cancel** in either loading
+  window discards the attempt. The editor stays paused until the private
+  copy closes. On Windows the Test window fits the editor monitor's usable
+  area, including its frame. It opens without activation. Click inside the
+  copy to give it keyboard focus. **Again** rebuilds the same copy. Explicit
   map replacement disqualifies the run even when actors and jobs match.
   **Return · discard copy** resumes the parent with its original view.
   See [Breakable worlds](../operations/breakable-worlds.md#how-do-i-read-supports)
@@ -77,6 +79,32 @@ material writes before and after culling matched all 8388608 Scripted
 pixels (31531 to 27690 rectangles). A recipe-only call took 7502 ms cold
 and 22 ms warm with a fresh policy and isolated edits. This excludes World
 construction and presentation. No change to native stepping or area policy.
+
+On 26 December 2026 the Windows release player with source `9bc4e156da`
+opened Chemical Works via `--workbench --lighting --independent-simulation
+--desk --map=chemworks --breakable` at 1600 × 900, Vulkan Forward+, blit,
+Auto workers. From the Test mouse release to the first completed Windows
+client capture with the live Breakable badge and Blast bar took 8.71 s
+on first Test in a clean editor profile and 8.80 s on repeat. Two earlier
+captures at `13fb212544` took 10.46 and 10.70 s. These are individual
+observations with capture overhead and a 65 s timeout. Each guest had
+its own new profile. The editor observed the ready receipt at 8.51 and
+8.59 s. Most startup time remains in engine, script and world loading.
+The helper no longer loads the authoring dependency graph.
+
+Both decorated Test windows stayed inside the editor screen's work area
+without foreground activation. Other DPI and monitor arrangements remain
+unverified. At radius 14, blast under the left gas sphere across y 572 at
+x 372, 385, 399, 411 and 421 in the 1280 × 720 copy. Each pass showed
+4 loose and 53 broken. Again restored 0 and 0 with light and Breakable
+live. Return preserved tick 1, view, pilot and the staged start SHA-256
+`ca25e8572c546543f34ee9e00b085fc06254189a297fc58308bcb0b71083f272`.
+Both Cancel controls were exercised. A full Kettle Test showed Wave Flow
+and reached the ready receipt in 11.73 s. This checked startup only.
+
+The existing Test Play fixture passed 50 checks each headless and with
+`--visible-return-test` on Windows Vulkan. The Vulkan workspace audit
+passed 361 checks including Compact at 150% text.
 
 Reproduce from the project with Godot 4.7, isolated profile per process,
 240 s local timeout, `--headless --path godot --script res://tests/test_workbench_NAME.gd -- --pilot-by-instance`.
@@ -862,7 +890,20 @@ Actor-free Structures is outside this recorder's scope. Under Drive the
 live job now consumes only the named pair on the accepted step. An index
 rebuilt with each actor roster resolves sparse pilot IDs.
 
-Test play opens the authored start in another process. An explicit
+Test play opens the authored start in another process. The editor snapshots
+authored values on its main thread. A single writer serializes and hashes
+the detached start. The headless profile launcher in
+`workbench_test_boot.gd` checks the envelope without loading authoring tools.
+Optional panels load on first use. Main and the Workbench still load on the
+guest's main thread for native extension safety. Cancel can wait for the
+current load or file write. The parent keeps polling and only retires the
+private directory after its writer and processes finish.
+
+The installation receipt proves simulation progress. Interactive readiness
+also requires a drawn play frame with the loading screen removed and, when
+requested, the live Breakable bar visible. The editor logs
+`WORKBENCH_TEST_PLAY_READY` on observing that receipt. Cancellation during
+startup cannot credit the course. An explicit
 starting pilot takes precedence over a named first driver. Return ends the run and sends verified
 course progress, splits and simulated time back to Runs. A successful
 round trip can be a partial course. Missing final data is not a finish.
