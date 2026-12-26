@@ -459,6 +459,15 @@ timing, participant counts and allocation capacities are excluded. This Wave
 identity also excludes the redundant Empty/zero-derived cache: its certificate
 can only replace reads/writes of values already determined by hashed actual
 cells, head and meta. Original clean/dry/sleep/flux state remains hashed exactly.
+The exact-rest certificate is excluded for the same reason. After two solves
+that changed no cell and left every flux at zero, a chunk column between
+equally still columns is not solved again until it is woken, a body enters
+or leaves it, or its solved neighbourhood or selected bounds change. A neighbour
+left out as dry air counts as still. Its sleep counter and
+the round still advance, so the hash matches a World that solved everything.
+Gas pockets, and the hybrid without spill, keep the full solve. Compile
+`world.cpp` with `CYBERSAND_WAVE_VERIFY_REST` to solve rested columns anyway
+and terminate if one changes.
 Hash version alone does not establish persistence support; the cumulative
 CYPS6 route below has its own validation. The Wave identity deliberately binds
 resident solver chunks; legacy complete hashes keep

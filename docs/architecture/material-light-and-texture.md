@@ -90,6 +90,10 @@ to one cell against Play and the light tore along it.
 `tools/material_render/layers.py` measures it: the lit dressing tore on up to 7.8% of
 pixels in one step before and at most 0.03% after.
 
+Near dressing with a parallax of its own does not lie on the Play grid. Its relief is
+read from its own shifted position and laid over Play's. Before 26 December 2026 the pass
+read both at Play's position, so signs and pipes in front showed twice while the view moved.
+
 ## How big is a cell on screen?
 
 By default the view follows the canvas. A cell takes a whole number of screen pixels
