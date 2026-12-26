@@ -22,7 +22,7 @@ struct Dice {
     }
 };
 
-struct Scene { int chunk, width, height; bool spill, hybrid, bodies; std::uint64_t seed; };
+struct Scene { int chunk, width, height; bool spill, hybrid, bodies; std::uint64_t seed; bool levels = false; };
 
 std::vector<std::string> play(const Scene& scene, unsigned workers) {
     WorldConfig cfg;
@@ -50,7 +50,21 @@ std::vector<std::string> play(const Scene& scene, unsigned workers) {
     rect(0, scene.height - 6, scene.width, 6, Material::Wall);
     rect(0, 0, 3, scene.height, Material::Wall);
     rect(scene.width - 3, 0, 3, scene.height, Material::Wall);
-    for (int n = 0; n < 26; ++n) // Ledges and shelves, some closing a pocket.
+    // Raceways one above another: thick floors, pools on them, drains from one to the next,
+    // and a few that are full to a lid, where pressure has to leave its window.
+    if (scene.levels) for (int level = 0, y = 40; y + 40 < scene.height; ++level, y += 34 + static_cast<int>(dice(70))) {
+        const int thick = 3 + static_cast<int>(dice(30));
+        rect(0, y, scene.width, thick, Material::Wall);
+        for (int n = 0; n < 3; ++n) rect(6 + static_cast<int>(dice(scene.width - 12)), y, 1 + static_cast<int>(dice(4)), thick, Material::Empty);
+        const int deep = 2 + static_cast<int>(dice(22)), from = 4 + static_cast<int>(dice(scene.width / 3)), wide = scene.width / 2;
+        rect(from, y - deep, wide, deep, Material::Water);
+        if (level % 3 == 1) {
+            rect(from - 1, y - deep - 2, wide + 2, 2, Material::Wall);
+            rect(from - 1, y - deep, 1, deep, Material::Wall); rect(from + wide, y - deep, 1, deep, Material::Wall);
+            for (int x = from; x < from + wide; x += 5) (void)world.set_cell_state(x, y - 1, Material::Water, 700, 0);
+        }
+    }
+    else for (int n = 0; n < 26; ++n) // Ledges and shelves, some closing a pocket.
         rect(static_cast<int>(dice(scene.width)), static_cast<int>(dice(scene.height)), 4 + static_cast<int>(dice(40)), 1 + static_cast<int>(dice(5)), Material::Wall);
     for (int n = 0; n < 9; ++n)
         rect(static_cast<int>(dice(scene.width)), static_cast<int>(dice(scene.height)), 3 + static_cast<int>(dice(30)), 2 + static_cast<int>(dice(40)), n % 4 == 3 ? Material::Oil : Material::Water);
@@ -102,6 +116,16 @@ int main() {
     int number = 0;
     for (const int chunk : {32, 64, 128}) for (const int kind : {0, 1, 2}) for (const bool bodies : {false, true}) for (const std::uint64_t seed : {11ULL, 29ULL}) {
         const Scene scene{chunk, 256, chunk == 128 ? 352 : 240, kind == 1, kind == 2, bodies, seed * 7919ULL + static_cast<std::uint64_t>(number)};
+        const auto one = play(scene, 1), many = play(scene, 4);
+        for (std::size_t n = 0; n < one.size(); ++n) {
+            if (one[n] != many[n]) { std::cerr << "scene " << number << " differs with workers\n  " << one[n] << "\n  " << many[n] << '\n'; return 1; }
+            std::cout << "scene " << number << ' ' << one[n] << '\n';
+            ++compared;
+        }
+        ++number;
+    }
+    for (const int chunk : {64, 128}) for (const int kind : {0, 1, 2}) for (const bool bodies : {false, true}) {
+        const Scene scene{chunk, 192, 1016, kind == 1, kind == 2, bodies, 104729ULL + static_cast<std::uint64_t>(number), true};
         const auto one = play(scene, 1), many = play(scene, 4);
         for (std::size_t n = 0; n < one.size(); ++n) {
             if (one[n] != many[n]) { std::cerr << "scene " << number << " differs with workers\n  " << one[n] << "\n  " << many[n] << '\n'; return 1; }

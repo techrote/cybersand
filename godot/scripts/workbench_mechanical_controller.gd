@@ -11,7 +11,10 @@ const Retirement = preload("res://scripts/workbench_mechanical_retirement.gd")
 const Span = preload("res://scripts/workbench_structure_span.gd")
 const WORKERS: Array[int] = [1,2,4,6]
 const SHARED_MOST := 4 # Coordinator::kMotionShareMaximum
-const BODIES: Array[int] = [16,24,32,48,64]
+const BLOW := 9.0         # Cells a second lost in one turn before it counts as a blow,
+const IMPACT := 0.077     # and how much weight each of them is worth: a fifth of what would stop it in a turn.
+const FRACTURES := 24     # Contacts that may let go in one turn. The worst go first.
+const BODIES: Array[int] = [16,24,32,48,64,96,128,192,256]
 const SEGMENTS: Array[int] = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
 var host: Control
 var bench: Control
@@ -97,6 +100,18 @@ func enable_from_drive() -> Dictionary:
 	return _refuse("Structures is already running or starting.")
 
 
+# Whoever asked for Structures no longer wants it, and the World has not been handed over:
+# the one ordinary step it was waiting for completes, and nothing follows from it.
+func cancel_enable() -> bool:
+	if owns_world(): return false
+	_enable_pending = false
+	drawing_stands = false
+	falls = false
+	if _mixed != null: _mixed.set_pressed_no_signal(false)
+	_refresh_controls()
+	return true
+
+
 func _prepare_panel() -> void:
 	bench._cancel()
 	if _panel == null: _build_panel()
@@ -146,7 +161,7 @@ func _build_panel() -> void:
 	column.add_theme_constant_override("separation",10)
 	scroll.add_child(column)
 	_label(column,"STRUCTURES · EXPERIMENTAL / DRAFT HOLD")
-	_label(column,"Use the ordinary palette, paint tools and camera in this same Workbench. Pause on a canvas up to 1024 × 1024. For existing actors, opt into the shared space. Living tissues remain native; only admitted inert structure and Wood become coherent bodies.")
+	_label(column,"Use the ordinary palette, paint tools and camera in this same Workbench. Pause first; any canvas size will do. For existing actors, opt into the shared space. Living tissues remain native; only admitted inert structure and Wood become coherent bodies.")
 	_span_toggle = _button(_row(column),"Timber span…",_toggle_span)
 	_span_toggle.toggle_mode = true
 	span = Span.new()
@@ -263,11 +278,9 @@ func enable() -> Dictionary:
 
 	if mixed and (_mixed == null or not _mixed.button_pressed):
 		return _refuse("This Structures route requires an actor-free canvas. Choose Share actor space or load a mechanical scene.")
-	if is_instance_valid(bench.strata) and bench.strata.borrows_play_palette():
-		return _refuse("Layered Strata ownership has not been admitted with Structures. Use an ordinary single-plane canvas.")
 	var extent: Vector2i = Setup.extent_of(bench.applied)
-	if extent.x < 64 or extent.y < 64 or extent.x > 1024 or extent.y > 1024:
-		return _refuse("Structures currently admits full canvases from 64 to 1024 cells per side. Load a 512 or 1024 mechanical scene; this larger World is retained.")
+	if extent.x < 64 or extent.y < 64 or extent.x > MaterialComponent.MAX_WORLD_SIDE or extent.y > MaterialComponent.MAX_WORLD_SIDE or extent.x*extent.y > MaterialComponent.MAX_WORLD_CELLS:
+		return _refuse("Structures takes canvases of 64 to 8192 cells a side, 16 million in all.")
 	if bench.paint_editor != null and bench.paint_editor.dragging:
 		return _refuse("Finish or cancel the paint gesture before enabling Structures.")
 	if host.latest_snapshot != null and int(host.latest_snapshot.tick_index) == 0:
@@ -293,7 +306,7 @@ func enable() -> Dictionary:
 	generation = int(acquired.generation)
 	if mixed:
 		_actors = actors
-		if _background and not actors.suspending.is_connected(settle_for_pause):
+		if not actors.suspending.is_connected(settle_for_pause): # Does nothing unless a step is out.
 			actors.suspending.connect(settle_for_pause)
 		actors.hand_over_tracks()
 
@@ -312,8 +325,9 @@ func enable() -> Dictionary:
 		var start: Image = host.image.duplicate()
 		start.convert(Image.FORMAT_R8)
 		_overlay.layer.adopt_start(acquired.world,extent,start.get_data())
+	if acquired.world.has_method("object_shard_drawing_stands"): acquired.world.object_shard_drawing_stands(drawing_stands)
 	material = MaterialComponent.new()
-	var installed: Dictionary = material.initialize(host,acquired.world,Rect2i(Vector2i.ZERO,extent),156.0,_actors,body_capacity)
+	var installed: Dictionary = material.initialize(host,acquired.world,Rect2i(Vector2i.ZERO,extent),156.0,_actors,body_capacity,falls)
 	if not installed.get("accepted",false):
 		_hold("Material admission refused: " + str(installed.get("reason","unavailable")))
 		return installed
@@ -407,8 +421,15 @@ func _nobody_drives() -> bool:
 
 func uses_worker() -> bool:
 	if not active(): return false
-	if not _nobody_drives(): return _background
+	if not _nobody_drives(): return _background or _falls_beside_the_picture()
 	return (overlap_alone or (_actors != null and _background)) and OS.get_name() == "Windows" and DisplayServer.get_name() != "headless"
+
+
+# While a World comes down its own step costs as much as the picture. Done one after the
+# other they miss the frame; side by side they mostly make it, and a pilot gives up at
+# most one drawn frame of answer for it. Everywhere else a pilot keeps the direct path.
+func _falls_beside_the_picture() -> bool:
+	return not collapse.is_empty() and OS.get_name() == "Windows" and DisplayServer.get_name() != "headless"
 
 
 func has_provisional_step() -> bool:
@@ -433,12 +454,13 @@ func physics_tick() -> void:
 	if material.pending():
 		# A long frame owes several physics ticks at once. Waiting in the second for
 		# the World step the first began would leave nothing to draw beside.
-		if _nobody_drives() and turns_a_frame <= 1 and _pending_frame == Engine.get_process_frames() and DisplayServer.get_name() != "headless":
+		var waits := _waits_for_the_world()
+		if waits and (turns_a_frame <= 1 or not _nobody_drives()) and _pending_frame == Engine.get_process_frames() and DisplayServer.get_name() != "headless":
 			throttled_callbacks += 1
 			return
-		# Alone, the World step is the only thing this turn waits for, and it is
-		# nearly done: waiting costs less than drawing the same turn again.
-		if _nobody_drives(): _finish_turn(material.collect(),false,_pending_started,weakref(self))
+		# The World step is the only thing this turn waits for, and it is nearly
+		# done: waiting costs less than drawing the same turn again.
+		if waits: _finish_turn(material.collect(),false,_pending_started,weakref(self))
 		else: _collect_if_ready()
 		if not active(): return
 		if material.pending():
@@ -462,11 +484,29 @@ func physics_tick() -> void:
 			_opportunities = 0
 		# Over budget, a scene with nobody to control slows down rather than skip:
 		# every turn it takes is drawn.
-		if _opportunities >= (turns_a_frame if _nobody_drives() and uses_worker() else 2):
+		if _opportunities >= _turns_admitted():
 			throttled_callbacks += 1
 			return
 		_opportunities += 1
 	_run_turn(single)
+
+
+# With somebody at the controls two turns may share a frame, to keep the clock. When a World
+# is coming down that only makes it worse: turns that cost this much would halve the frames
+# and win no time. Then every turn is drawn, and the World runs a little slow instead.
+const DEAR_TURN := 7.0 # Milliseconds.
+var _turn_cost := 0.0
+
+# A screen refresh missed by a millisecond is a whole one lost, for the World and for whoever
+# is flying in it: the hands are read once a turn. So a dear turn is waited for, like one
+# that nobody drives. A cheap one is ready by itself, and the frames in between are kept.
+func _waits_for_the_world() -> bool:
+	return _nobody_drives() or (not collapse.is_empty() and _turn_cost > DEAR_TURN)
+
+
+func _turns_admitted() -> int:
+	if _nobody_drives() and uses_worker(): return turns_a_frame
+	return 1 if not collapse.is_empty() and _turn_cost > DEAR_TURN else 2
 
 
 func _run_turn(single: bool) -> void:
@@ -502,6 +542,7 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 	if _closing or not is_inside_tree(): return
 	last_interval = interval
 	last_interval["public_turn_usec"] = Time.get_ticks_usec()-started
+	_turn_cost = lerpf(_turn_cost,float(last_interval.public_turn_usec)/1000.0,0.1)
 	if not last_interval.get("accepted",false):
 		if last_interval.get("deferred",false): return
 		_hold("Mechanical interval held: " + str(last_interval.get("reason","unavailable")))
@@ -539,7 +580,130 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 		if single: _actors.set_suspended(true)
 	if single: bench.step_requested = false
 	_presentation_dirty = true
+	if strength: _give_way()
+	if _walls != null: _walls.turn(completed_intervals)
 	turn_finished.emit()
+
+# ---- the collapse preset. One place for how a World that is coming down is solved, so
+# that the Collapse Theatre, a tower and any other map behave alike.
+const Quick = preload("res://scripts/quick_liquids.gd")
+const COLLAPSE := {"geometry_pace":8,"together":true,"crumble":4096,"shed":160,"specks":6,"rubble":[40,30,40],"quick":true,"vent":true,"burst":150.0,"intake":[30000,2],"ground_rounds":16,"survey":40000,"counts":false,"one_update":true,"slices":[140.0,330.0,540.0],
+	"loose":[[13,5],[29,5],[213,5],[134,2],[14,3]]} # Stone rubble, rust, cullet, ash and dust: cells a turn each may fall.
+const SCRAP := 64.0        # Cells. What is lighter does not set the pace of the solver.
+var collapse := {}         # The preset in use, or nothing.
+
+## Returns whether the engine clears small hanging scraps by itself.
+func use_collapse(changes: Dictionary = {}) -> bool:
+	collapse = COLLAPSE.merged(changes,true)
+	material.set_geometry_pace(collapse.geometry_pace,collapse.together)
+	material.set_crumble_limit(collapse.crumble)
+	material.set_shed_limit(collapse.shed)
+	var specks: bool = material.set_speck_pace(collapse.specks)
+	Quick.apply(material._world,collapse.quick,collapse.quick)
+	if material._world.has_method("count_physics"): material._world.count_physics(collapse.counts)
+	for row: Array in collapse.loose: material._world.set_swift_fall(row[0],row[1] if collapse.quick else 0,0)
+	material.set_rubble_keep(collapse.rubble[0],collapse.rubble[1],collapse.rubble[2])
+	material.set_vent(collapse.vent)
+	material.set_intake(collapse.intake[0],collapse.intake[1])
+	material.set_terrain_rounds(collapse.ground_rounds)
+	material.set_survey_share(collapse.survey)
+	material.set_burst(collapse.burst)
+	return specks
+
+
+## A turn is one sixtieth of a second however it is divided. Divide it so that no
+## corner of the fastest piece crosses more than about a cell and a half a step, with
+## room for what one more turn of falling adds. Machines are tuned for four.
+func fit_steps(fastest: float, machines: bool) -> void:
+	var s: Array = collapse.slices
+	segment_count = 4 if machines else 1 if fastest < s[0] else 2 if fastest < s[1] else 3 if fastest < s[2] else 4
+	one_update = collapse.one_update
+
+
+# ---- general strength. Anything solid carries what rests on it and gives where it is
+# weakest. The World as it stood when this was turned on is what is meant to stand.
+var strength := false
+var falls := false          # Set before enabling: this World is meant to come down, so its shapes are kept for that.
+var drawing_stands := false # Set before enabling: what is drawn in mid-air stays there until something beside it goes.
+var gave := 0              # contacts that have let go
+var _speeds := {}          # piece -> its speed a turn ago
+
+func set_strength(on: bool) -> bool:
+	if not active() or not material._world.has_method("object_shard_set_strength"): return false
+	strength = bool(material._world.object_shard_set_strength(on)) and on
+	_speeds.clear()
+	return strength == on
+
+
+# A piece that lost speed it had was stopped by something. What is under it feels that.
+func _give_way() -> void:
+	if not active() or material.pending(): return
+	var world: Object = material._world
+	var now := {}
+	var fastest := 0.0
+	for shard: Dictionary in material._frame.get("shards",[]):
+		if not shard.get("has_body",false): continue
+		var speed := Vector2(shard.vx,shard.vy)
+		if float(shard.mass) > SCRAP: fastest = maxf(fastest,speed.length()+absf(float(shard.angular_velocity))*Vector2(shard.width,shard.height).length()*0.5)
+		now[int(shard.id)] = speed
+		if not _speeds.has(int(shard.id)): continue
+		var lost: Vector2 = _speeds[int(shard.id)]+Vector2(0,2.6)-speed
+		if lost.length() < BLOW: continue
+		var box: Rect2 = Transform2D(float(shard.rotation),Vector2(shard.position_x,shard.position_y))*Rect2(0,0,float(shard.width),float(shard.height))
+		var weight: float = float(shard.mass)*lost.length()*IMPACT
+		for i: int in 3: world.object_shard_strike(Vector2(box.position.x+box.size.x*(0.2+0.3*i),box.end.y+2.0),weight/3.0)
+	_speeds = now
+	if not collapse.is_empty(): fit_steps(fastest,_actors != null)
+	_burst(world)
+	var cells: PackedInt32Array = world.object_shard_fractures(FRACTURES)
+	if cells.is_empty(): return
+	var list: Array = []
+	for i: int in range(0,cells.size(),2): list.append(Vector2i(cells[i],cells[i+1]))
+	if sever(list,true).get("accepted",false): gave += cells.size()/32
+
+
+# What burns too fast for its place goes off like a click with the blast tool, and leans on
+# what stands around it. Two a turn at most: a vessel goes up in a row of them.
+const BURSTS := 2
+var bursts := 0
+# The layers drawn behind Play go down with it.
+const BackWalls = preload("res://scripts/depth/strata_wear.gd")
+var _walls: Node
+
+## Holes in what stands there and in the layers behind it. `reach` in cells.
+func hit_walls(at: Vector2, reach: float) -> void:
+	if _walls != null: _walls.hit(at,reach)
+
+
+func back_walls(on: bool) -> void:
+	if _walls != null:
+		_walls.retire()
+		_walls = null
+	if not on or not active(): return
+	_walls = BackWalls.new()
+	_walls.name = "BackWalls"
+	add_child(_walls)
+	if not _walls.begin(bench,material._world):
+		_walls.queue_free()
+		_walls = null
+
+
+func _burst(world: Object) -> void:
+	if float(collapse.get("burst",0.0)) <= 0.0 or not world.has_method("object_shard_bursts"): return
+	var hot: PackedInt32Array = world.object_shard_bursts(BURSTS)
+	var size: Vector2i = host.world_extent
+	for i: int in range(0,hot.size(),3):
+		var at := Vector2i(hot[i],hot[i+1])
+		var reach := clampi(roundi(sqrt(float(hot[i+2]))*1.1),8,26)
+		var cells: Array[Vector2i] = []
+		for y: int in range(maxi(0,at.y-reach),mini(size.y,at.y+reach+1)):
+			for x: int in range(maxi(0,at.x-reach),mini(size.x,at.x+reach+1)):
+				if Vector2i(x,y).distance_squared_to(at) <= reach*reach: cells.append(Vector2i(x,y))
+		bursts += 1
+		hit_walls(Vector2(at),reach*0.85)
+		if sever(cells,true).get("accepted",false):
+			for side: Vector2 in [Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN]: world.object_shard_strike(Vector2(at)+side*(reach+6.0),float(hot[i+2])*8.0)
+
 
 func _accept_shared_response(serial: int, packet: Dictionary) -> String:
 	if not active() or not is_instance_valid(_actors) or _actors != host.physical_actor_session:
@@ -705,6 +869,10 @@ func sever(cells: Array, crumble: bool = false) -> Dictionary:
 	return _live_edit(func() -> Dictionary: return material.sever(cells,crumble),"Sever")
 
 
+func blast(at: Vector2i, radius: int, cells: Array) -> Dictionary:
+	return _live_edit(func() -> Dictionary: return material.blast(at,radius,cells),"Blast")
+
+
 func crack(id: int, authored: Array) -> Dictionary:
 	return _live_edit(func() -> Dictionary: return material.crack(id,authored),"Crack")
 
@@ -729,7 +897,9 @@ func _live_edit(edit: Callable, label: String) -> Dictionary:
 		return last_action.duplicate(true)
 	if not last_action.get("accepted",false):
 		# A settled piece that finds no room is asked again later; it is not news.
-		if label != "Lay": bench.refuse(str(last_action.get("message",last_action.get("reason","Cut refused"))))
+		if label != "Lay":
+			var why := str(last_action.get("message",""))
+			bench.refuse(why if not why.is_empty() else str(last_action.get("reason","Cut refused")))
 		return last_action.duplicate(true)
 	bench.message = "%s · %d cells" % [label,int(last_action.get("removed_cells",0))]
 	return _publish_action()

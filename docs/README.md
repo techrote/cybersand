@@ -241,6 +241,8 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 [ObjectShard under collapse](architecture/objectshard-under-collapse.md) and
 [quick liquids and growth in mid-air](architecture/quick-liquids.md) for the engine work behind it.
 
+**Breakable worlds — Experimental:** [the switch, the six worlds, the stress city, and how they are drawn](operations/breakable-worlds.md).
+
 **Cumulative mechanical reconciliation — Draft/HOLD:** [ordinary Workbench](architecture/cumulative-workbench-mechanics.md), [material ownership](architecture/workbench-mechanical-material.md), and [owner evaluation](operations/cumulative-mechanical-owner-evaluation.md) in [PR #894](https://github.com/techrote/cybersand/pull/894). No production default or owner acceptance change.
 
 **Mechanical consumer convergence — Draft/HOLD:** [native intervals and dynamic material ownership](architecture/mechanical-consumers.md), [shared environmental commands and finite actuators](architecture/mechanical-consumer-adapters.md), and [cumulative qualification and delivery](operations/mechanical-consumer-convergence.md). [Successor PR #886](https://github.com/techrote/cybersand/pull/886) is stacked on #863; physical Windows owner acceptance remains outstanding.

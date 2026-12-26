@@ -140,6 +140,7 @@ Outcome Shard::prepare(Handle handle, std::uint64_t world, Bounds bounds,
     authoritative_ = false;
     geometry_dirty_ = true;
     geometry_dirty_tick_ = tick;
+    quiet_until_ = kNever;
     material_revision_ = topology_revision_ = 1;
     applied_physics_revision_ = 0;
     ambient_temperature_ = limits.ambient_temperature;
@@ -221,6 +222,7 @@ Outcome Shard::set_cell(std::size_t index, Payload value, Role role_value,
         scheduling.birth_tick = tick;
     }
     scheduling.next_due_tick = role_value == Role::Empty ? kNever : tick + 1;
+    note_due(scheduling.next_due_tick);
     ++material_revision_;
     if (topology_changed) {
         ++topology_revision_;
@@ -243,6 +245,7 @@ Outcome Shard::set_due(std::size_t index, std::uint64_t next_tick) noexcept {
     if (next_tick <= schedule_[index].birth_tick) return Outcome::Stale;
     if (schedule_[index].next_due_tick != next_tick) payload_digest_dirty_ = true;
     schedule_[index].next_due_tick = next_tick;
+    note_due(next_tick);
     return Outcome::Accepted;
 }
 
@@ -290,22 +293,46 @@ Outcome Shard::build_shape_cover(GeometryScratch& scratch, std::size_t erased_ce
     // Exact horizontal runs; merge only matching spans in the previous row.
     // queue_[x] temporarily holds that row's rectangle, making the cover linear
     // in bounding-box area rather than searching every earlier rectangle.
+    // With slack the rows are two lists of open rectangles instead, from left to right.
+    std::size_t row = 0, ended = 0;
     for (std::size_t y = 0; y < bounds_.height; ++y) {
+        std::size_t open = bridge != 0 && y != 0 ? (1 - row) * width : 0, added = row * width;
+        if (bridge != 0 && y == 0) open = ended = 0;
         for (std::size_t x = 0; x < width;) {
-            if (!included(y * width + x)) { scratch.queue_[x++] = kNoShape; continue; }
+            if (!included(y * width + x)) { if (bridge == 0) scratch.queue_[x] = kNoShape; ++x; continue; }
             const auto first = x;
-            const auto previous = scratch.queue_[x];
+            auto previous = scratch.queue_[x];
+            // Over the shape cap a run may also join the rectangle above it when both
+            // ends lie within a few cells: a curve or a slope is then a few boxes, not
+            // one for every row of it.
+            const auto slack = std::min<std::size_t>(bridge, 4);
+            if (slack != 0) {
+                previous = kNoShape;
+                while (open != ended && scratch.shapes_[scratch.queue_[open]].x + slack < first) ++open;
+                if (open != ended && scratch.shapes_[scratch.queue_[open]].x <= first + slack) previous = scratch.queue_[open];
+            }
             do {
-                scratch.queue_[x] = kNoShape;
+                if (slack == 0) scratch.queue_[x] = kNoShape;
                 ++x;
                 // Over the shape cap only: pits up to bridge cells wide join.
                 std::size_t gap = 0;
                 while (gap <= bridge && x + gap < width && !included(y * width + x + gap)) ++gap;
-                if (gap <= bridge && x + gap < width) for (; gap > 0; --gap) scratch.queue_[x++] = kNoShape;
+                if (gap <= bridge && x + gap < width) for (; gap > 0; --gap) { if (slack == 0) scratch.queue_[x] = kNoShape; ++x; }
             } while (x < width && included(y * width + x));
             const auto span = static_cast<std::uint16_t>(x - first);
             std::uint32_t chosen = previous;
-            if (previous < scratch.shapes_.size() && scratch.shapes_[previous].x == first &&
+            if (slack != 0 && previous < scratch.shapes_.size()) {
+                auto& above = scratch.shapes_[previous];
+                const std::size_t from = above.x, to = from + above.width;
+                if (static_cast<std::size_t>(above.y) + above.height == y && x <= to + slack && to <= x + slack) {
+                    above.x = static_cast<std::uint16_t>(std::min(from, first));
+                    above.width = static_cast<std::uint16_t>(std::max(to, x) - above.x);
+                    ++above.height; ++open;
+                    scratch.queue_[added++] = previous;
+                    continue;
+                }
+            }
+            if (slack == 0 && previous < scratch.shapes_.size() && scratch.shapes_[previous].x == first &&
                 scratch.shapes_[previous].width == span &&
                 static_cast<std::size_t>(scratch.shapes_[previous].y) + scratch.shapes_[previous].height == y) {
                 ++scratch.shapes_[previous].height;
@@ -321,8 +348,9 @@ Outcome Shard::build_shape_cover(GeometryScratch& scratch, std::size_t erased_ce
                 scratch.shapes_.push_back({static_cast<std::uint16_t>(first),
                     static_cast<std::uint16_t>(y), span, 1});
             }
-            scratch.queue_[first] = chosen;
+            if (slack == 0) scratch.queue_[first] = chosen; else scratch.queue_[added++] = chosen;
         }
+        row = 1 - row; ended = added;
     }
     return Outcome::Accepted;
 }
@@ -716,7 +744,7 @@ Outcome Registry::stage_fragment(const FragmentCapture& capture, std::uint64_t t
     for (const auto& atom:capture.atoms) {
         const auto copied=child->set_cell(atom.local_index,atom.payload,atom.role,tick);
         if (copied!=Outcome::Accepted) {(void)cancel_precommit(child_handle);return copied;}
-        child->schedule_[atom.local_index]=atom.schedule;
+        child->schedule_[atom.local_index]=atom.schedule;child->note_due(atom.schedule.next_due_tick);
         child->payload_digest_dirty_=true;
     }
     const auto ready=child->rebuild_geometry(scratch_,tick);

@@ -11,6 +11,17 @@ const FOLDER := "res://data/exemplar_maps"
 # they stop dead. The maps hand them over with the existing "no tool" loadout. Pick another in Actor settings any time.
 const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 const MAPS := [
+	["stress1","The Last City 1 · ObjectShard stress test","2048 × 1024, four towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
+	["stress2","The Last City 2 · ObjectShard stress test","3072 × 1024, seven towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
+	["stress3","The Last City 3 · ObjectShard stress test","3072 × 1536, seven tall towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
+	["stress4","The Last City 4 · ObjectShard stress test","4096 × 1536, ten towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
+	["stress5","The Last City 5 · ObjectShard stress test","4096 × 2048, ten towers and the largest canvas there is. Made to come down all at once: turn Breakable on and take the legs off everything."],
+	["arsenal","The Arsenal · breakable","A mountain with a weapons works inside it: foundry, assembly line, laboratory tower, a rail range on the ridge and three rockets in the rock. Best with Lighting on."],
+	["hydrofarm","The Hydrofarm Bunkers · breakable","Four levels of glowing raceways under a dead hill, a lift shaft through the middle, and a reservoir behind one wall. Best with Lighting on."],
+	["smartlab","The Smart-Material Lab · breakable","A white tower round a glass atrium with something hung in the middle of it. Test ranges, clean rooms and four sealed vaults. Best with Lighting on."],
+	["freight","The Freight Terminal · breakable","A loaded ship, a quay crane, a yard, silos and a rope of ore buckets a mile long. Everything hangs from something. Best with Lighting on."],
+	["chemworks","The Chemical Works · breakable","Spheres, columns, reactors and a laboratory, all full and all connected. Pick one bolt. Best with Lighting on."],
+	["greenhouse","The Shattered Greenhouse · breakable","Climb the growing racks of a glass cathedral, cross to the nave that came down, and bring down the rest. Best with Lighting on."],
 	["overhang","Overhang · four-machine relay","A city hung over a drowned turbine hall. Roll, sail, drive and fly it: light the circuit and a real pump drains the road. Best with Lighting on."],
 	["tricks","Five Tricks · player rigs","Buggy, bike, runner, lander and barrel: one short signature trick each, handed over by the Course."],
 	["updraft","Updraft · every flyer","Pads, hoops and open sky for the whole flying roster. Choose another craft under Ride."],
@@ -86,6 +97,16 @@ static func hand_over(actor: Dictionary) -> void:
 	control.source = "human"
 	actor["control"] = control
 
+## The map a launcher named with --map=ID, once: a World made anew later is the player's own choice.
+static func asked(tree: SceneTree) -> String:
+	if tree.has_meta(&"cybersand_map_opened"): return ""
+	tree.set_meta(&"cybersand_map_opened",true)
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with("--map="):
+			var id := argument.trim_prefix("--map=")
+			if MAPS.any(func(row: Array) -> bool: return str(row[0]) == id): return id
+	return ""
+
 static func open(wb: Control, id: String) -> bool:
 	if wb.applied.is_empty(): return _install(wb,id,"")
 	if not wb.host.paused or wb.busy() or wb._camera_gesture_active():
@@ -143,14 +164,22 @@ static func _install(wb: Control, id: String, fence: String, model: String = "")
 	with_ride(row,model)
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
 	if not wb.applied.is_empty(): policy = PackedInt32Array(wb.applied.liquid_policy)
-	if not layers.load_document(make(row,policy)): return wb.refuse("Map refused: "+str(wb.message))
+	var start := make(row,policy)
+	var card := row.duplicate()
+	for key: String in ["cells","planes","play"]: card.erase(key)
+	start["map"] = card
+	if not layers.load_document(start): return wb.refuse("Map refused: "+str(wb.message))
 	wb._pending_pilot_id = 1
 	_present.call_deferred(wb,row,wb._pending_request_serial)
 	return true
 
 static func _present(wb: Control, row: Dictionary, serial: int) -> void:
+	# Whoever takes the World next (Breakable does, at once) waits for the map to be named and framed.
+	wb.presenting = true
 	while is_instance_valid(wb) and wb.is_inside_tree() and wb._pending_request_serial == serial: await wb.get_tree().process_frame
-	if not is_instance_valid(wb) or not wb.is_inside_tree() or wb.host._microscenario_request_serial != serial: return
+	if not is_instance_valid(wb) or not wb.is_inside_tree(): return
+	wb.presenting = false
+	if wb.host._microscenario_request_serial != serial: return
 	wb._name.text = str(row.id)
 	wb._set_view(Vector2(row.view[0],row.view[1]),Vector2i(int(row.view[2]),int(row.view[3])))
 	if row.has("lighting"): wb.lighting.suggest(row.lighting)

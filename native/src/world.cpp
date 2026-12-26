@@ -1,3 +1,4 @@
+#include "cybersand/object_shard_strain.hpp"
 #include "cybersand/material_mechanical_compat.hpp"
 #include "cybersand/world.hpp"
 #include "cybersand/absorption.hpp"
@@ -331,6 +332,8 @@ struct World::Chunk {
     std::size_t non_empty_cell_count = 0;
     bool active = false;
     bool may_have_finish = false;   // set once a look is painted here; never cleared
+    std::uint8_t finish_changed = 1; // since the last refresh_finishes; workers may set it together
+    bool may_have_growth = true;    // set by every write of something that grows; cleared by a look that finds none
     bool changed_this_tick = false;
     // Derived lower bound of nonzero block deadlines (zero means none). A
     // stale earlier bound only adds work; it must never hide a required wake.
@@ -788,6 +791,7 @@ struct World::TransientObstacleState {
     RectI64 region{};
     std::vector<std::uint16_t> body_ids;
     std::vector<std::size_t> occupied_indices;
+    std::vector<std::size_t> cleared_indices; // The last list, while an ordered one replaces it.
     // Derived mask-local occupied rows [first, last) for each Wave column.
     // Sized before mask reconfiguration; rebuilt by the exclusive Wave owner.
     // Keeping offsets avoids forming an unrepresentable global end coordinate.
@@ -1081,7 +1085,7 @@ void World::enable_object_shard_mutation_watch(RectI64 bounds) {
     if (has_material_primitives()) throw std::logic_error("experimental material profiles cannot transfer compact state into ObjectShard");
     if (tick_in_progress_ || object_shard_mutations_ != nullptr ||
         object_shard_mutation_watch_generation_ == std::numeric_limits<std::uint64_t>::max() ||
-        bounds.width <= 0 || bounds.height <= 0 || bounds.width > 1024 || bounds.height > 1024 ||
+        bounds.width <= 0 || bounds.height <= 0 || bounds.width > object_shard::kMaximumAttachedSide || bounds.height > object_shard::kMaximumAttachedSide ||
         bounds.x < std::numeric_limits<std::int64_t>::min() + 1024 ||
         bounds.y < std::numeric_limits<std::int64_t>::min() + 1024 ||
         bounds.x > std::numeric_limits<std::int64_t>::max() - bounds.width - 1024 ||
@@ -1696,7 +1700,7 @@ const PhysicsTotals* World::physics_diagnostics() const noexcept { return physic
 
 void World::record_physics(PhysicsEvent kind, Material source, Material target,
     std::int64_t dx, std::int64_t dy, JobEffects* effects, std::uint64_t count) noexcept {
-    if (physics_totals_ == nullptr) return;
+    if (physics_totals_ == nullptr || !physics_counting_) return;
     const auto key = physics_event_key(kind, static_cast<std::uint8_t>(source),
                                      static_cast<std::uint8_t>(target), dx, dy);
     if (effects != nullptr) effects->physics->add(key, count);
@@ -1793,24 +1797,32 @@ RenderPublishResult RenderSnapshotExchange::publish(World& world) {
             stride,
         };
 
+        byte_offset += height * stride;
+    }
+    // Every patch has its own bytes, so the World's workers, idle between ticks, may take
+    // one each. A few small ones are not worth waking them for.
+    using Slot = std::remove_reference_t<decltype(slot)>;
+    struct Copy { const World& world; const std::vector<ChunkCoord>& chunks; Slot& slot; } copy{world, state.dirty_coordinate_scratch, slot};
+    const auto take = [](void* context, std::size_t patch_index) noexcept {
+        const auto& [world, chunks, slot] = *static_cast<Copy*>(context);
+        const auto* chunk = world.find_chunk(chunks[patch_index]);
+        const auto& patch = slot.patches[patch_index];
+        const auto width = static_cast<std::size_t>(patch.world_rect.width), height = static_cast<std::size_t>(patch.world_rect.height);
+        const auto size = static_cast<std::size_t>(world.config_.chunk_size);
         for (std::size_t row = 0; row < height; ++row) {
-            const auto source_y = static_cast<std::size_t>(chunk->dirty_min_y) + row;
-            auto* output = slot.cells.data() + byte_offset + row * stride;
-            for (std::size_t column = 0; column < width; ++column) {
-                const auto source_x = static_cast<std::size_t>(chunk->dirty_min_x) + column;
-                const auto& cell = chunk->cells[
-                    source_y * static_cast<std::size_t>(world.config_.chunk_size) + source_x];
-                output[column * 2U] = static_cast<std::uint8_t>(cell.material_value());
-                output[column * 2U + 1U] =
-                    world.render_visual_state(cell.material_value(), cell.state_a_value(),
-                                              cell.state_b_value());
+            const auto* cell = chunk->cells.data() + (static_cast<std::size_t>(chunk->dirty_min_y) + row) * size + static_cast<std::size_t>(chunk->dirty_min_x);
+            auto* output = slot.cells.data() + patch.data_offset + row * patch.stride_bytes;
+            for (std::size_t column = 0; column < width; ++column, ++cell) {
+                output[column * 2U] = static_cast<std::uint8_t>(cell->material_value());
+                output[column * 2U + 1U] = world.render_visual_state(cell->material_value(), cell->state_a_value(), cell->state_b_value());
             }
         }
         // BW-001: in-flight parcels are presentation-only overlays of owned state.
-        world.overlay_ballistic_render(slot.patches[patch_index].world_rect,
-            std::span<std::uint8_t>(slot.cells.data() + byte_offset, height * stride), stride, 2U);
-        byte_offset += height * stride;
-    }
+        world.overlay_ballistic_render(patch.world_rect,
+            std::span<std::uint8_t>(slot.cells.data() + patch.data_offset, height * patch.stride_bytes), patch.stride_bytes, 2U);
+    };
+    if (required_bytes < 262'144U || required_patches < 4U || !world.run_owner_tasks(required_patches, &copy, take))
+        for (std::size_t patch_index = 0; patch_index < required_patches; ++patch_index) take(&copy, patch_index);
 
     // Dirty state is acknowledged only after every byte has been captured.
     for (const auto coord : state.dirty_coordinate_scratch) {
@@ -2360,7 +2372,10 @@ bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
     cell.set_epoch(update_epoch_);
     if (finish != 0U) {
         cell.set_finish(kept_finish);
-        if (kept_finish == 0U) finish_revision_.bump();
+        if (kept_finish == 0U) {
+            finish_revision_.bump();
+            std::atomic_ref<std::uint8_t>(chunk->finish_changed).store(1, std::memory_order_relaxed);
+        }
     }
 
     if (effects != nullptr) {
@@ -2412,7 +2427,25 @@ void World::mark_hard_surface_dirty(const Address& target) noexcept {
         std::uint64_t{1} << (bit % 64U);
 }
 
+// What grows and gives way under a load: the only matter that lets go of its hold and falls.
+const std::array<std::uint8_t, 256>& World::soft_growth() noexcept {
+    static const auto soft = [] {
+        std::array<std::uint8_t, 256> kinds{};
+        for (std::size_t m = 1; m < kMaterialDefinitions.size(); ++m) {
+            const auto& d = kMaterialDefinitions[m];
+            const bool grows = d.kernel == RuleKernel::Plant || d.kernel == RuleKernel::Fungus ||
+                d.kernel == RuleKernel::LivingPlant || d.kernel == RuleKernel::Megaflora;
+            kinds[m] = d.valid && grows && d.state == MaterialState::Solid && !d.movable &&
+                !MaterialRules::is_hard_surface(static_cast<Material>(m));
+        }
+        return kinds;
+    }();
+    return soft;
+}
+
 void World::mark_cell_dirty(Chunk& chunk, std::int32_t local_x, std::int32_t local_y) {
+    chunk.may_have_growth = chunk.may_have_growth || soft_growth()[static_cast<std::uint8_t>(chunk.cells[static_cast<std::size_t>(local_y) *
+        static_cast<std::size_t>(config_.chunk_size) + static_cast<std::size_t>(local_x)].material_value())] != 0U;
     if (object_shard_mutations_ != nullptr) {
         const auto x = chunk.coordinate.x * config_.chunk_size + local_x;
         const auto y = chunk.coordinate.y * config_.chunk_size + local_y;
@@ -2420,7 +2453,7 @@ void World::mark_cell_dirty(Chunk& chunk, std::int32_t local_x, std::int32_t loc
             static_cast<std::size_t>(local_x);
         object_shard_mutations_->observe(x, y, chunk.cells[at].material_value());
     }
-    wake_wave_chunk(chunk);
+    if (chunk.wave != nullptr) { chunk.wave->wake(); chunk.wave->written(local_x, local_y, local_x, local_y); }
     if (chunk.pressure != nullptr)
         invalidate_pressure_input(chunk.pressure->coordinate, local_x, local_y, local_x, local_y, false);
     const auto block_x = local_x / config_.activity_block_size;
@@ -3030,7 +3063,7 @@ void World::configure_transient_obstacles(RectI64 region, bool reserve_full_occu
 World::TransientCompositionReceipt World::compose_transient_obstacles(
     std::span<const TransientCompositionCell> immutable_gcr,
     std::span<const TransientCompositionCell> mutable_shards,
-    std::uint16_t first_shard_body_id, bool ordered_by_owner) {
+    std::uint16_t first_shard_body_id, bool ordered_by_owner, std::span<const std::uint8_t> still) {
     TransientCompositionReceipt receipt{};
     // The one World owner must call this only between ticks, after collecting
     // *both* sources. Nothing is written during admission, including on overlap.
@@ -3090,7 +3123,7 @@ World::TransientCompositionReceipt World::compose_transient_obstacles(
     // Both lists come from the one coordinator that sorted and separated them,
     // so the pass that writes them can also be the pass that checks them.
     if (ordered_by_owner && !settled_discovery_ && state.body_ids.size()==static_cast<std::size_t>(state.region.width)*static_cast<std::size_t>(state.region.height)) {
-        if (!compose_ordered(immutable_gcr, mutable_shards)) return receipt;
+        if (!compose_ordered(immutable_gcr, mutable_shards, first_shard_body_id, still)) return receipt;
         state.composition_live = true;
         receipt.revision = ++state.composition_revision;
         receipt.gcr_cells = immutable_gcr.size();
@@ -3153,7 +3186,12 @@ bool World::run_owner_tasks(std::size_t count, void* context, void (*task)(void*
 // Wakes are idempotent inside one owner call, so each touched activity block is
 // woken once: "own" blocks hold a masked cell, "near" blocks touch one.
 bool World::compose_ordered(std::span<const TransientCompositionCell> immutable_gcr,
-                         std::span<const TransientCompositionCell> mutable_shards) {
+                         std::span<const TransientCompositionCell> mutable_shards,
+                         std::uint16_t first_shard_body_id, std::span<const std::uint8_t> still) {
+    const auto at_rest = [still, first_shard_body_id](std::uint16_t id) {
+        return id >= first_shard_body_id && static_cast<std::size_t>(id - first_shard_body_id) < still.size() &&
+            still[static_cast<std::size_t>(id - first_shard_body_id)] != 0U;
+    };
     auto& state = *transient_obstacles_;
     const auto width = static_cast<std::size_t>(state.region.width);
     const auto block = static_cast<std::int64_t>(config_.activity_block_size);
@@ -3163,17 +3201,6 @@ bool World::compose_ordered(std::span<const TransientCompositionCell> immutable_
     const auto bh = static_cast<std::size_t>(floor_div(ry + state.region.height, block) - by0 + 1);
     static thread_local std::vector<std::uint8_t> marks;
     marks.assign(bw * bh, 0U);
-    const auto run = [&](std::int64_t x0, std::int64_t x1, std::int64_t y) {
-        const auto row = static_cast<std::size_t>(floor_div(y, block) - by0) * bw;
-        const auto a = static_cast<std::size_t>(floor_div(x0, block) - bx0), b = static_cast<std::size_t>(floor_div(x1, block) - bx0);
-        for (auto i = a; i <= b; ++i) marks[row + i] |= 1U;
-        const auto na = static_cast<std::size_t>(floor_div(x0 - 1, block) - bx0), nb = static_cast<std::size_t>(floor_div(x1 + 1, block) - bx0);
-        const auto r0 = static_cast<std::size_t>(floor_div(y - 1, block) - by0), r1 = static_cast<std::size_t>(floor_div(y + 1, block) - by0);
-        for (auto r = r0; r <= r1; ++r) for (auto i = na; i <= nb; ++i) marks[r * bw + i] |= 2U;
-#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
-        invalidate_botanical_noops(x0, y, x1, y);
-#endif
-    };
     const bool columns = width == state.wave_column_first_row.size() && width == state.wave_column_last_row.size();
     if (columns && state.occupied_indices.size() > width) {
         std::fill(state.wave_column_first_row.begin(), state.wave_column_first_row.end(), std::numeric_limits<std::uint64_t>::max());
@@ -3192,36 +3219,115 @@ bool World::compose_ordered(std::span<const TransientCompositionCell> immutable_
         uncovered.assign(state.occupied_indices.begin(), state.occupied_indices.end());
         for (const auto index : uncovered) covered[index] = state.body_ids[index];
     }
-    std::size_t start = 0, last = 0; bool open = false;
-    const auto close = [&] { if (open) run(rx + static_cast<std::int64_t>(start % width), rx + static_cast<std::int64_t>(last % width), ry + static_cast<std::int64_t>(start / width)); };
-    for (const auto index : state.occupied_indices) {
-        state.body_ids[index] = 0U;
-        if (open && index == last + 1 && index % width != 0) { last = index; continue; }
-        close(); start = last = index; open = true;
+    // Bands of whole block rows share the work with the idle workers. A band writes
+    // its own cells and marks; what it marks in the rows next to it is kept aside.
+    constexpr std::size_t kBands = 24, kWorthBands = 16384;
+    struct Band { std::size_t row = 0, end = 0; std::uint16_t high = 0; bool fine = true; };
+    std::array<Band, kBands> bands{};
+    std::size_t band_count = 1;
+    bands[0].end = bh;
+    const auto old_split = static_cast<std::size_t>(std::is_sorted_until(state.occupied_indices.begin(), state.occupied_indices.end()) - state.occupied_indices.begin());
+    const bool in_order = std::is_sorted(state.occupied_indices.begin() + static_cast<std::ptrdiff_t>(old_split), state.occupied_indices.end());
+    if (in_order && mutable_shards.size() >= kWorthBands && parallel_ != nullptr && parallel_->pool != nullptr) {
+        band_count = 0;
+        std::size_t row = 0;
+        for (std::size_t i = 1; i < kBands; ++i) {
+            const auto next = static_cast<std::size_t>(floor_div(mutable_shards[mutable_shards.size() * i / kBands].y, block) - by0);
+            if (next <= row || next >= bh) continue;
+            bands[band_count++] = {row, next}; row = next;
+        }
+        bands[band_count++] = {row, bh};
     }
-    close(); open = false;
-    state.occupied_indices.clear();
+    static thread_local std::vector<std::uint8_t> spills;
+    spills.assign(band_count * 2U * bw, 0U);
+    auto& cleared = state.cleared_indices;
+    cleared.reserve(state.occupied_indices.capacity());
+    cleared.swap(state.occupied_indices);
+    state.occupied_indices.resize(immutable_gcr.size() + mutable_shards.size());
+    auto* const mark_rows = marks.data(); auto* const spill_rows = spills.data();
+    const std::span<const std::size_t> old(cleared);
+    const auto work = [&](std::size_t job) noexcept {
+        auto& band = bands[job];
+        const auto row_of = [&](std::size_t r) {
+            return r < band.row ? spill_rows + job * 2U * bw : r >= band.end ? spill_rows + (job * 2U + 1U) * bw : mark_rows + r * bw;
+        };
+        // What a still body covers only marks where something may be eating or burning it.
+        const auto run = [&](std::int64_t x0, std::int64_t x1, std::int64_t y, bool rest = false) {
+            const std::uint8_t touched = rest ? 0U : 1U, beside = rest ? 4U : 2U;
+            auto* own = row_of(static_cast<std::size_t>(floor_div(y, block) - by0));
+            const auto a = static_cast<std::size_t>(floor_div(x0, block) - bx0), b = static_cast<std::size_t>(floor_div(x1, block) - bx0);
+            for (auto i = a; i <= b; ++i) own[i] |= touched;
+            const auto na = static_cast<std::size_t>(floor_div(x0 - 1, block) - bx0), nb = static_cast<std::size_t>(floor_div(x1 + 1, block) - bx0);
+            const auto r0 = static_cast<std::size_t>(floor_div(y - 1, block) - by0), r1 = static_cast<std::size_t>(floor_div(y + 1, block) - by0);
+            for (auto r = r0; r <= r1; ++r) { auto* near = row_of(r); for (auto i = na; i <= nb; ++i) near[i] |= beside; }
+        };
+        const bool whole = band_count == 1;
+        const auto first_y = std::max(ry, (by0 + static_cast<std::int64_t>(band.row)) * block);
+        const auto end_y = std::min(ry + state.region.height, (by0 + static_cast<std::int64_t>(band.end)) * block);
+        const auto first_index = static_cast<std::size_t>(first_y - ry) * width, end_index = static_cast<std::size_t>(end_y - ry) * width;
+        const auto wipe = [&](std::span<const std::size_t> cells) {
+            if (!whole) cells = cells.subspan(static_cast<std::size_t>(std::lower_bound(cells.begin(), cells.end(), first_index) - cells.begin()));
+            std::size_t start = 0, last = 0; bool open = false;
+            const auto close = [&] { if (open) run(rx + static_cast<std::int64_t>(start % width), rx + static_cast<std::int64_t>(last % width), ry + static_cast<std::int64_t>(start / width)); };
+            for (const auto index : cells) {
+                if (!whole && index >= end_index) break;
+                const bool rest = at_rest(state.body_ids[index]);
+                state.body_ids[index] = 0U;
+                if (rest) continue;
+                if (open && index == last + 1 && index % width != 0) { last = index; continue; }
+                close(); start = last = index; open = true;
+            }
+            close();
+        };
+        if (whole) wipe(old);
+        else { wipe(old.first(old_split)); wipe(old.subspan(old_split)); }
+        const auto put = [&](std::span<const TransientCompositionCell> cells, std::size_t offset) {
+            const auto from = whole ? std::size_t{0} : static_cast<std::size_t>(std::lower_bound(cells.begin(), cells.end(), first_y, [](const auto& c, std::int64_t y) { return c.y < y; }) - cells.begin());
+            const auto to = whole ? cells.size() : static_cast<std::size_t>(std::lower_bound(cells.begin(), cells.end(), end_y, [](const auto& c, std::int64_t y) { return c.y < y; }) - cells.begin());
+            auto* out = state.occupied_indices.data() + offset + from;
+            // Kept here, not in the band: the workers' bands share cache lines.
+            std::uint16_t high = 0;
+            std::int64_t sx = 0, ex = 0, sy = 0; bool live = false, rest = false;
+            for (auto i = from; i < to; ++i) {
+                const auto& cell = cells[i];
+                const auto lx = static_cast<std::uint64_t>(cell.x - rx), ly = static_cast<std::uint64_t>(cell.y - ry);
+                const auto index = static_cast<std::size_t>(ly) * width + static_cast<std::size_t>(lx);
+                if (lx >= width || index >= state.body_ids.size() || state.body_ids[index] != 0U) { band.fine = false; return; }
+                state.body_ids[index] = cell.body_id; *out++ = index; high = std::max(high, cell.body_id);
+                const bool still_cell = at_rest(cell.body_id);
+                if (live && cell.y == sy && cell.x == ex + 1 && still_cell == rest) { ex = cell.x; continue; }
+                if (live) run(sx, ex, sy, rest);
+                sx = ex = cell.x; sy = cell.y; live = true; rest = still_cell;
+            }
+            if (live) run(sx, ex, sy, rest);
+            band.high = std::max(band.high, high);
+        };
+        put(immutable_gcr, 0); if (band.fine) put(mutable_shards, immutable_gcr.size());
+    };
+    using Work = std::remove_const_t<decltype(work)>;
+    if (band_count > 1) parallel_->pool->dispatch(band_count, const_cast<Work*>(&work), [](void* self, std::size_t job) noexcept { (*static_cast<const Work*>(self))(job); });
+    else work(0);
     state.reset_contacts();
     reset_ballistic_body_impulses();
-    state.occupied_indices.resize(immutable_gcr.size() + mutable_shards.size());
-    auto* out = state.occupied_indices.data();
     bool fine = true;
-    const auto put = [&](std::span<const TransientCompositionCell> cells) {
-        std::int64_t sx = 0, ex = 0, sy = 0; bool live = false;
-        std::uint16_t high = state.body_high_water;
-        for (const auto& cell : cells) {
-            const auto lx = static_cast<std::uint64_t>(cell.x - rx), ly = static_cast<std::uint64_t>(cell.y - ry);
-            const auto index = static_cast<std::size_t>(ly) * width + static_cast<std::size_t>(lx);
-            if (lx >= width || index >= state.body_ids.size() || state.body_ids[index] != 0U) { fine = false; return; }
-            state.body_ids[index] = cell.body_id; *out++ = index; high = std::max(high, cell.body_id);
-            if (live && cell.y == sy && cell.x == ex + 1) { ex = cell.x; continue; }
-            if (live) run(sx, ex, sy);
-            sx = ex = cell.x; sy = cell.y; live = true;
-        }
-        if (live) run(sx, ex, sy);
-        state.body_high_water = high;
-    };
-    put(immutable_gcr); if (fine) put(mutable_shards);
+    for (std::size_t job = 0; job < band_count; ++job) {
+        const auto& band = bands[job];
+        fine = fine && band.fine;
+        state.body_high_water = std::max(state.body_high_water, band.high);
+        if (band.row > 0) for (std::size_t i = 0; i < bw; ++i) marks[(band.row - 1) * bw + i] |= spills[job * 2U * bw + i];
+        if (band.end < bh) for (std::size_t i = 0; i < bw; ++i) marks[band.end * bw + i] |= spills[(job * 2U + 1U) * bw + i];
+    }
+#if defined(CYBERSAND_BOTANICAL_NOOP_CACHE)
+    // Every cell beside a mask that came or went lies in a marked block.
+    if (botanical_cache_ever_populated_) for (std::size_t r = 0; r < bh; ++r) for (std::size_t c = 0; c < bw; ++c) {
+        if ((marks[r * bw + c] & 2U) == 0U) continue;
+        auto end = c + 1;
+        while (end < bw && (marks[r * bw + end] & 2U) != 0U) ++end;
+        const auto x = (bx0 + static_cast<std::int64_t>(c)) * block, y = (by0 + static_cast<std::int64_t>(r)) * block;
+        invalidate_botanical_noops(x + 1, y + 1, x + static_cast<std::int64_t>(end - c) * block - 2, y + block - 2);
+        c = end;
+    }
+#endif
     if (pressure_ != nullptr) {
         const auto renew = [&](std::span<const std::size_t> cells) {
             std::size_t first = 0, end = 0; // [first, end) is one row's run of changed cells.
@@ -3246,14 +3352,26 @@ bool World::compose_ordered(std::span<const TransientCompositionCell> immutable_
         for (const auto index : uncovered) covered[index] = 0U;
     }
     if (!fine) { quarantine_external_coupling(); return false; }
+    // Lava, Acid and Fire act on a piece only while they are awake, and beside one that lies
+    // still nothing else keeps them so.
+    const auto bites = [](Material m) { return m == Material::Lava || m == Material::Acid || m == Material::Fire; };
+    const bool biting = quantity_.material_cells[static_cast<std::size_t>(Material::Lava)] != 0U ||
+        quantity_.material_cells[static_cast<std::size_t>(Material::Acid)] != 0U || quantity_.material_cells[static_cast<std::size_t>(Material::Fire)] != 0U;
     for (std::size_t r = 0; r < bh; ++r) for (std::size_t c = 0; c < bw; ++c) {
-        const auto mark = marks[r * bw + c];
-        if (mark == 0U) continue;
+        auto mark = marks[r * bw + c];
+        if (mark == 0U || (mark == 4U && !biting)) continue;
         const auto x = (bx0 + static_cast<std::int64_t>(c)) * block, y = (by0 + static_cast<std::int64_t>(r)) * block;
         const auto at = address(x, y);
         auto* chunk = find_chunk(at.chunk);
         if (chunk == nullptr) continue;
-        if ((mark & 1U) != 0U) { wake_wave_chunk(*chunk); keep_cell_active(x, y, nullptr); }
+        if ((mark & 1U) != 0U) { wake_wave_chunk_for_body(*chunk); keep_cell_active(x, y, nullptr); }
+        if ((mark & 6U) == 4U && biting && chunk->non_empty_cell_count != 0) {
+            const auto side = std::min(config_.activity_block_size, config_.chunk_size);
+            for (std::int32_t dy = 0; dy < side && (mark & 2U) == 0U; ++dy) {
+                const auto* row = chunk->cells.data() + at.index + static_cast<std::size_t>(dy) * static_cast<std::size_t>(config_.chunk_size);
+                if (std::any_of(row, row + side, [&](const auto& cell) { return bites(cell.material_value()); })) mark |= 2U;
+            }
+        }
         if ((mark & 2U) == 0U || chunk->non_empty_cell_count == 0) continue;
         auto& b = chunk->activity_blocks[static_cast<std::size_t>(at.local_y / config_.activity_block_size) *
             static_cast<std::size_t>(chunk->activity_blocks_per_axis) + static_cast<std::size_t>(at.local_x / config_.activity_block_size)];
@@ -3281,6 +3399,43 @@ void World::hard_rows(std::int64_t x, std::int64_t y, std::array<std::uint64_t, 
     }
 }
 
+float World::strain_block(std::int64_t x, std::int64_t y, std::array<Material, 64>& cells) const {
+    const auto& masks = *transient_obstacles_;
+    const bool masked = !masks.occupied_indices.empty() && x >= masks.region.x && y >= masks.region.y &&
+        x + 8 <= masks.region.x + masks.region.width && y + 8 <= masks.region.y + masks.region.height;
+    float loose = 0.F;
+    // Blocks lie on the chunk grid, so one chunk holds all of it.
+    const auto first = address(x, y);
+    const auto* chunk = find_chunk(first.chunk);
+    if (chunk == nullptr || chunk->non_empty_cell_count == 0U) cells.fill(Material::Empty);
+    else for (std::size_t j = 0; j < 8; ++j) {
+        const auto* row = chunk->cells.data() + first.index + j * static_cast<std::size_t>(config_.chunk_size);
+        for (std::size_t i = 0; i < 8; ++i) {
+            const auto m = row[i].material_value();
+            cells[j * 8 + i] = m; loose += object_shard::kStrain.loose[static_cast<std::uint8_t>(m)];
+        }
+    }
+    if (masked) for (std::int64_t j = 0; j < 8; ++j) {
+        const auto* mask = masks.body_ids.data() + static_cast<std::size_t>(y + j - masks.region.y) * static_cast<std::size_t>(masks.region.width) + static_cast<std::size_t>(x - masks.region.x);
+        for (int i = 0; i < 8; ++i) if (mask[i] != 0U) loose += 1.F;
+    }
+    return loose;
+}
+
+void World::awake_blocks(const std::function<void(std::int64_t, std::int64_t)>& each) const {
+    const auto size = static_cast<std::int64_t>(config_.chunk_size);
+    for (const auto& [at, chunk] : chunks_) if (chunk->active)
+        for (std::int64_t y = 0; y < size; y += 8) for (std::int64_t x = 0; x < size; x += 8) each(at.x * size + x, at.y * size + y);
+}
+
+void World::masked_blocks(std::vector<std::uint32_t>& out) const {
+    const auto& masks = *transient_obstacles_;
+    const auto width = static_cast<std::size_t>(masks.region.width);
+    out.clear();
+    // A run of eight cells always holds one whose column or row is a multiple of eight.
+    for (const auto at : masks.occupied_indices) if ((at % width & 7U) == 0U || (at / width & 7U) == 0U) out.push_back(static_cast<std::uint32_t>(at));
+}
+
 std::int64_t World::next_in_row(std::int64_t x, std::int64_t last, std::int64_t y, Material material) const {
     while (x <= last) {
         const auto at = address(x, y);
@@ -3295,8 +3450,7 @@ std::int64_t World::next_in_row(std::int64_t x, std::int64_t last, std::int64_t 
     return last + 1;
 }
 
-void World::read_materials(std::span<const std::uint32_t> indices, RectI64 region, std::vector<std::uint8_t>& out) const {
-    out.resize(indices.size());
+void World::read_materials(std::span<const std::uint32_t> indices, RectI64 region, std::uint8_t* out) const noexcept {
     const auto width = static_cast<std::uint32_t>(region.width);
     std::size_t i = 0;
     while (i < indices.size()) {
@@ -3309,6 +3463,13 @@ void World::read_materials(std::span<const std::uint32_t> indices, RectI64 regio
         for (; i < indices.size() && indices[i] - first < room; ++i)
             out[i] = cells == nullptr ? std::uint8_t{0} : static_cast<std::uint8_t>(cells[indices[i] - first].material_value());
     }
+}
+
+bool World::transient_mask_stands(const TransientCompositionReceipt& receipt) const noexcept {
+    const auto& state = *transient_obstacles_;
+    return !tick_failed_ && state.composition_live && receipt.outcome == TransientCompositionOutcome::Applied &&
+        receipt.world_token != 0 && receipt.world_token == state.world_token &&
+        receipt.revision != 0 && receipt.revision == state.composition_revision;
 }
 
 bool World::transient_composition_current(
@@ -3354,7 +3515,7 @@ void World::clear_transient_obstacles() {
                              at.local_x, config_.activity_block_size, config_.chunk_size);
             invalidate_pressure_input(at.chunk, at.local_x, at.local_y, at.local_x, at.local_y, true);
             // A mask change has no material write to wake its own block.
-            if (auto* masked = find_chunk(at.chunk); masked != nullptr) wake_wave_chunk(*masked);
+            if (auto* masked = find_chunk(at.chunk); masked != nullptr) wake_wave_chunk_for_body(*masked);
             keep_cell_active(state.region.x + local_x, state.region.y + local_y, nullptr);
             wake_cell_neighborhood(state.region.x + local_x, state.region.y + local_y);
             witness_discovery_mask_cell(
@@ -3424,7 +3585,7 @@ bool World::set_transient_obstacle(std::int64_t x, std::int64_t y,
         state.compose_run.remember(x, y, at.local_x, config_.activity_block_size, config_.chunk_size);
     invalidate_pressure_input(at.chunk, at.local_x, at.local_y, at.local_x, at.local_y, true);
     state.occupied_indices.push_back(index);
-    if (auto* masked = find_chunk(at.chunk); masked != nullptr) wake_wave_chunk(*masked);
+    if (auto* masked = find_chunk(at.chunk); masked != nullptr) wake_wave_chunk_for_body(*masked);
     keep_cell_active(x, y, nullptr);
     wake_cell_neighborhood(x, y);
     witness_discovery_mask_cell(x, y, true);
@@ -3800,6 +3961,7 @@ bool World::clear_finish(Chunk& chunk, const Address& target) noexcept {
     if (cell.finish_value() == 0U) return false;
     cell.set_finish(0U);
     finish_revision_.bump();
+    std::atomic_ref<std::uint8_t>(chunk.finish_changed).store(1, std::memory_order_relaxed);
     mark_cell_dirty(chunk, target.local_x, target.local_y);
     return true;
 }
@@ -3821,6 +3983,7 @@ bool World::set_finish(std::int64_t x, std::int64_t y, std::uint8_t finish) {
     if (cell.finish_value() == finish) return true;
     cell.set_finish(finish);
     chunk->may_have_finish = true;
+    chunk->finish_changed = 1;
     finish_revision_.bump();
     mark_cell_dirty(*chunk, target.local_x, target.local_y);
     return true;
@@ -3839,6 +4002,26 @@ void World::copy_finishes(RectI64 region, std::span<std::uint8_t> out) const {
             out[static_cast<std::size_t>((y - region.y) * region.width + (x - region.x))] =
                 chunk->cells[static_cast<std::size_t>((y - cy) * config_.chunk_size + (x - cx))].finish_value();
     }
+}
+
+bool World::refresh_finishes(RectI64 region, std::span<std::uint8_t> kept, bool fresh) {
+    if (!fresh && !finishes_kept_) return false;
+    (void)validate_copy_layout(region, 1U, static_cast<std::size_t>(region.width), kept.size());
+    ++finishes_turn_;
+    for (auto& [coord, chunk] : chunks_) {
+        if (!chunk->may_have_finish) continue;
+        const bool its_turn = (static_cast<std::size_t>(coord.x * 7 + coord.y) + finishes_turn_) % 32U == 0U;
+        if (!fresh && chunk->finish_changed == 0U && !its_turn) continue;
+        chunk->finish_changed = 0U;
+        const auto cx = coord.x * config_.chunk_size, cy = coord.y * config_.chunk_size;
+        const auto x0 = std::max(cx, region.x), x1 = std::min(cx + config_.chunk_size, region.x + region.width);
+        const auto y0 = std::max(cy, region.y), y1 = std::min(cy + config_.chunk_size, region.y + region.height);
+        for (auto y = y0; y < y1; ++y) for (auto x = x0; x < x1; ++x)
+            kept[static_cast<std::size_t>((y - region.y) * region.width + (x - region.x))] =
+                chunk->cells[static_cast<std::size_t>((y - cy) * config_.chunk_size + (x - cx))].finish_value();
+    }
+    finishes_kept_ = true;
+    return true;
 }
 
 void World::paint_disc(std::int64_t centre_x, std::int64_t centre_y, std::int32_t radius, Material material) {
@@ -4077,6 +4260,8 @@ void World::clear() {
     tick_failed_ = false;
     clear_transient_obstacles();
     chunks_.clear();
+    finishes_kept_ = false;
+    head_scans_.clear();
     resident_order_.clear();
     resident_order_stale_ = true;
     std::fill(chunk_directory_.begin(), chunk_directory_.end(), nullptr);
@@ -4999,6 +5184,12 @@ void World::begin_tick(TickStats& stats) {
     NativePhaseTimer begin_timer(stats.native_work.begin_ns);
 #endif
     ++tick_index_;
+    // Whether a cell of each material could have a rule to run, whatever its state is.
+    for (std::size_t m = 0; m < may_run_.size(); ++m) {
+        const auto material = static_cast<Material>(m);
+        may_run_[m] = rule_is_active(material, 1U, 1U) || rule_is_active(material, 0U, 0U) ? 1U : 0U;
+    }
+    renew_rest_tables();
     update_epoch_ = static_cast<std::uint8_t>(update_epoch_ + 1U);
     const bool epoch_wrapped = update_epoch_ == 0;
     if (epoch_wrapped) {
@@ -5346,11 +5537,22 @@ bool World::set_head_flow(Material material, std::uint8_t readiness) {
     if (const auto law = config_.liquid_solver_policy.assignment(static_cast<std::uint16_t>(material));
         readiness != 0U && law && law->family == LiquidSolverFamily::InertialCellularV1) return false;
     head_flow_[index] = readiness;
+    head_scans_.clear();
     head_flow_enabled_ = std::any_of(head_flow_.begin(), head_flow_.end(), [](auto each) { return each != 0U; });
     return true;
 }
 
 void World::scan_head_runs(HeadScan& scan) const {
+    if (scan.current) {
+        scan.awake = false;
+#if defined(CYBERSAND_HEAD_FLOW_VERIFY_KEPT)
+        HeadScan again; again.chunk = scan.chunk; again.coord = scan.coord;
+        scan_head_runs(again);
+        if (again.runs.size() != scan.runs.size() || !std::equal(again.runs.begin(), again.runs.end(), scan.runs.begin(),
+                [](const HeadRun& a, const HeadRun& b) { return a.y == b.y && a.x0 == b.x0 && a.x1 == b.x1 && a.material == b.material; })) std::terminate();
+#endif
+        return;
+    }
     scan.runs.clear();
     scan.awake = scan.chunk->active;
     const auto size = config_.chunk_size;
@@ -5390,14 +5592,21 @@ void World::advance_head_flow() {
     if (!present) return;
     const auto area = *simulation_region_;
     const auto size = static_cast<std::int64_t>(config_.chunk_size);
+    // Nothing was written in a chunk that sleeps, so what it held last tick it still holds.
+    const bool kept = head_scan_tick_ + 1U == tick_index_;
+    head_scan_tick_ = tick_index_;
     std::size_t used = 0;
     for (auto cy = floor_div(area.y, size); cy <= floor_div(area.y + area.height - 1, size); ++cy)
         for (auto cx = floor_div(area.x, size); cx <= floor_div(area.x + area.width - 1, size); ++cx) {
             const auto* chunk = find_chunk({cx, cy});
             if (chunk == nullptr || chunk->non_empty_cell_count == 0U) continue;
             if (used == head_scans_.size()) head_scans_.emplace_back();
-            head_scans_[used].chunk = chunk;
-            head_scans_[used++].coord = {cx, cy};
+            auto& scan = head_scans_[used++];
+            const auto still = [](const Chunk* c) { return c == nullptr || (!c->active && !c->changed_this_tick); };
+            // Its lowest row rests on the chunk below; pieces that come or go wake what they cover.
+            scan.current = kept && scan.chunk == chunk && scan.coord == ChunkCoord{cx, cy} && still(chunk) && still(find_chunk({cx, cy + 1}));
+            scan.chunk = chunk;
+            scan.coord = {cx, cy};
         }
     struct Batch { const World* world; HeadScan* scans; } batch{this, head_scans_.data()};
     if (parallel_ != nullptr && parallel_->pool != nullptr && used >= config_.parallel_job_threshold)
@@ -5471,8 +5680,18 @@ void World::advance_head_flow() {
     }
 }
 
+bool World::holds_growth(const Chunk& chunk, std::int32_t y, std::int32_t first_x, std::int32_t last_x) const noexcept {
+    const auto& soft = soft_growth();
+    const auto* row = chunk.cells.data() + static_cast<std::size_t>(y) * static_cast<std::size_t>(config_.chunk_size);
+    std::uint8_t any = 0;
+    for (auto x = first_x; x <= last_x; ++x) any |= soft[static_cast<std::uint8_t>(row[x].material_value())];
+    return any != 0U;
+}
+
 bool World::set_growth_fall(std::uint32_t every_ticks) {
     if (tick_in_progress_) return false;
+    for (auto& [at, chunk] : chunks_) chunk->may_have_growth = true;
+    growth_marked_.clear(); growth_seen_.clear();
     growth_pace_ = every_ticks;
     falling_growth_.clear();
     return true;
@@ -5494,17 +5713,7 @@ bool World::set_growth_anchor(RectI64 region, std::span<const std::uint8_t> cell
 // its cells fall together, so it keeps its shape until it lands. growth_seen_ then
 // holds 1 for what falls and 2 for what is held.
 void World::drop_growth() {
-    static const auto soft = [] {
-        std::array<std::uint8_t, 256> kinds{};
-        for (std::size_t m = 1; m < kMaterialDefinitions.size(); ++m) {
-            const auto& d = kMaterialDefinitions[m];
-            const bool grows = d.kernel == RuleKernel::Plant || d.kernel == RuleKernel::Fungus ||
-                d.kernel == RuleKernel::LivingPlant || d.kernel == RuleKernel::Megaflora;
-            kinds[m] = d.valid && grows && d.state == MaterialState::Solid && !d.movable &&
-                !MaterialRules::is_hard_surface(static_cast<Material>(m));
-        }
-        return kinds;
-    }();
+    const auto& soft = soft_growth();
     const bool look = tick_index_ % growth_pace_ == 0;
     if (!look && falling_growth_.empty()) return;
     std::uint64_t population = 0;
@@ -5514,16 +5723,40 @@ void World::drop_growth() {
     const auto width = area.width;
     if (look) {
         falling_growth_.clear();
-        growth_cells_.resize(static_cast<std::size_t>(width) * static_cast<std::size_t>(area.height));
-        copy_material_cells(area, growth_cells_, static_cast<std::size_t>(width));
-        growth_seen_.assign(growth_cells_.size(), 0);
+        if (growth_seen_.size() != static_cast<std::size_t>(width) * static_cast<std::size_t>(area.height))
+            growth_seen_.assign(static_cast<std::size_t>(width) * static_cast<std::size_t>(area.height), 0U);
+        else for (const auto at : growth_marked_) growth_seen_[at] = 0U;
+        growth_marked_.clear();
+        // Only chunks that may hold growth are read; most of a World never does.
+        for (auto& [at, chunk] : chunks_) {
+            const auto x0 = at.x * config_.chunk_size, y0 = at.y * config_.chunk_size;
+            if (x0 + config_.chunk_size <= area.x || y0 + config_.chunk_size <= area.y || x0 >= area.x + width || y0 >= area.y + area.height) continue;
+#if defined(CYBERSAND_OBJECT_SHARD_VERIFY_TERRAIN)
+            for (std::int32_t y = 0; y < config_.chunk_size && !chunk->may_have_growth; ++y)
+                if (holds_growth(*chunk, y, 0, config_.chunk_size - 1)) throw std::logic_error("growth in a chunk marked barren");
+#endif
+            if (!chunk->may_have_growth) continue;
+            bool any = false;
+            for (std::int32_t y = 0; y < config_.chunk_size; ++y) {
+                if (!holds_growth(*chunk, y, 0, config_.chunk_size - 1)) continue;
+                any = true;
+                if (y0 + y < area.y || y0 + y >= area.y + area.height) continue;
+                const auto* row = chunk->cells.data() + static_cast<std::size_t>(y) * static_cast<std::size_t>(config_.chunk_size);
+                for (std::int32_t x = 0; x < config_.chunk_size; ++x)
+                    if (soft[static_cast<std::uint8_t>(row[x].material_value())] != 0U && x0 + x >= area.x && x0 + x < area.x + width)
+                        growth_marked_.push_back(static_cast<std::uint32_t>((y0 + y - area.y) * width + x0 + x - area.x));
+            }
+            chunk->may_have_growth = any;
+        }
+        const auto found_growth = growth_marked_.size();
         const auto anchored = [&](std::int64_t x, std::int64_t y) {
             const auto ax = area.x + x - growth_anchor_region_.x, ay = area.y + y - growth_anchor_region_.y;
             return !growth_anchor_.empty() && ax >= 0 && ay >= 0 && ax < growth_anchor_region_.width && ay < growth_anchor_region_.height &&
                 growth_anchor_[static_cast<std::size_t>(ay * growth_anchor_region_.width + ax)] != 0;
         };
-        for (std::uint32_t start = 0; start < growth_cells_.size(); ++start) {
-            if (!soft[growth_cells_[start]] || growth_seen_[start]) continue;
+        for (std::size_t listed = 0; listed < found_growth; ++listed) {
+            const auto start = growth_marked_[listed];
+            if (growth_seen_[start]) continue;
             const auto first = falling_growth_.size();
             falling_growth_.push_back(start);
             growth_seen_[start] = 1;
@@ -5536,7 +5769,7 @@ void World::drop_growth() {
                     const auto nx = x + dx, ny = y + dy;
                     if (nx < 0 || ny < 0 || nx >= width || ny >= area.height) { held = true; continue; }
                     const auto beside = static_cast<std::uint32_t>(ny * width + nx);
-                    const auto material = growth_cells_[beside];
+                    const auto material = static_cast<std::uint8_t>(stored_material(area.x + nx, area.y + ny));
                     if (soft[material]) {
                         if (!growth_seen_[beside]) { growth_seen_[beside] = 1; falling_growth_.push_back(beside); }
                     } else if (!held) {
@@ -5564,7 +5797,7 @@ void World::drop_growth() {
             const auto beside = static_cast<std::uint32_t>(ny * width + nx);
             if (growth_seen_[beside] || !soft[static_cast<std::uint8_t>(stored_material(area.x + nx, area.y + ny))]) continue;
             growth_seen_[beside] = 1;
-            falling_growth_.push_back(beside);
+            falling_growth_.push_back(beside); growth_marked_.push_back(beside);
         }
     }
     // The lowest first, so that a patch moves as one.
@@ -5576,7 +5809,7 @@ void World::drop_growth() {
         move_cell(x, y, x, y + 1, false, nullptr);
         growth_seen_[at] = 0;
         at += static_cast<std::uint32_t>(width);
-        growth_seen_[at] = 1;
+        growth_seen_[at] = 1; growth_marked_.push_back(at);
     }
 }
 
@@ -5780,6 +6013,93 @@ void World::gather_active_cores() {
         active_core_scratch_.end());
 }
 
+void World::renew_rest_tables() noexcept {
+    rest_slot_.fill(0U);
+    // Whoever counts events wants every visit.
+    if (physics_totals_ != nullptr && physics_counting_) return;
+    std::size_t used = 0;
+    for (std::size_t m = 1; m < kMaterialDefinitions.size() && used < kRestTables; ++m) {
+        if (quantity_.material_cells[m] == 0U) continue;
+        const auto material = static_cast<Material>(m);
+        if (behaviour_profile_count_ != 0U && behaviour_slots_[m] != kNoBehaviour) continue;
+        const bool steady = !config_.transport_policy.configured || config_.transport_policy.cadence_for(static_cast<std::uint8_t>(m)) == 1U;
+        constexpr std::uint8_t kQuiet = 1, kHolds = 2, kLids = 4, kThere = 8;
+        std::uint8_t above = kQuiet, side = kQuiet, below = kQuiet | kHolds;
+        std::int16_t state_b = -1;
+        switch (kMaterialKernels[m]) {
+            case RuleKernel::Coal: state_b = 0; [[fallthrough]];
+            case RuleKernel::Sand: case RuleKernel::Stone: case RuleKernel::Dust: case RuleKernel::Gunpowder: break;
+            case RuleKernel::Expansion: if (material != Material::Cullet) continue; break;
+            case RuleKernel::ArtisticMatter: if (material != Material::CrystalSolution) continue; [[fallthrough]];
+            case RuleKernel::YieldingLiquid:
+                if (!steady || inertial_family(material)) continue;
+                side = kQuiet | kThere; break;
+            case RuleKernel::RenaissanceExotic:
+                if (material != Material::FuelGas) continue;
+                above = kQuiet | kLids; side = kQuiet | kThere; below = kQuiet; break;
+            case RuleKernel::Water: // The cell law, and not the bulk ones: its mass is looked at in at_rest.
+                if (!steady || wave_ != nullptr || pressure_ != nullptr || pressure_bulk_ != nullptr || water_cellular_yield_ ||
+                    whole_cell_water_enabled() || inertial_family(material)) continue;
+                state_b = 0; side = kQuiet | kThere; break;
+            default: continue;
+        }
+        if (pressure_ != nullptr && MaterialRules::descriptor(material).state == MaterialState::Liquid) continue; // It counts them.
+        if (sand_wetting_enabled_ && absorbs_anything(material)) continue;
+        auto& table = rest_tables_[used];
+        table.above = above; table.side = side; table.below = below; table.state_b = state_b;
+        for (std::size_t n = 0; n < table.beside.size(); ++n) {
+            const auto other = static_cast<Material>(n);
+            const bool empty = other == Material::Empty;
+            const bool quiet = !is_hot(other) && other != Material::MoltenGlass && other != Material::Hearthstone &&
+                other != Material::QuartzCrystal && !may_pair_react(material, other);
+            table.beside[n] = static_cast<std::uint8_t>((quiet ? kQuiet : 0U) | (empty ? 0U : kThere) |
+                (!empty && !material_audition_can_density_exchange(material, other, 1) ? kHolds : 0U) |
+                (!empty && !material_audition_can_density_exchange(material, other, -1) ? kLids : 0U));
+        }
+        rest_slot_[m] = static_cast<std::uint8_t>(++used);
+    }
+}
+
+// Whether a visit to this cell would find nothing to do, read from the rules themselves:
+// nothing around it is hot or reacts with it, nothing it could move into gives way, and no
+// body touches it. Cells on the edge of their chunk take the ordinary way.
+bool World::at_rest(const RestTable& table, const Chunk& chunk, std::int32_t local_x, std::int32_t local_y,
+        std::int64_t world_x, std::int64_t world_y) const noexcept {
+    const auto size = config_.chunk_size;
+    if (local_x == 0 || local_y == 0 || local_x + 1 == size || local_y + 1 == size) return false;
+    const auto* const cell = chunk.cells.data() + static_cast<std::size_t>(local_y) * static_cast<std::size_t>(size) + local_x;
+    if (table.state_b >= 0 && cell->state_b_value() != table.state_b) return false;
+    const auto beside = [&table](const auto& other) noexcept { return table.beside[static_cast<std::uint8_t>(other.material_value())]; };
+    const auto below = static_cast<std::uint8_t>(beside(cell[size - 1]) & beside(cell[size]) & beside(cell[size + 1]));
+    const auto above = static_cast<std::uint8_t>(beside(cell[-size - 1]) & beside(cell[-size]) & beside(cell[-size + 1]));
+    const auto side = static_cast<std::uint8_t>(beside(cell[-1]) & beside(cell[1]));
+    if ((below & table.below) != table.below || (above & table.above) != table.above || (side & table.side) != table.side) return false;
+    if (cell->material_value() == Material::Water) {
+        const auto full = config_.water_experiment_policy.maximum();
+        for (std::int32_t dx = -1; dx <= 1; ++dx)
+            if (cell[size + dx].material_value() == Material::Water && cell[size + dx].state_a_value() < full) return false;
+        const auto level = static_cast<std::uint32_t>(cell->state_a_value());
+        const auto tolerance = static_cast<std::uint32_t>(config_.water_experiment_policy.tolerance());
+        for (const std::int32_t dx : {-1, 1})
+            if (cell[dx].material_value() == Material::Water && level > cell[dx].state_a_value() + tolerance) return false;
+    }
+    const auto& mask = *transient_obstacles_;
+    if (mask.region.width <= 0 || mask.region.height <= 0) return true;
+    // Unsigned, as in obstacle_at: a cell left of or above the mask comes out beyond its size.
+    const auto x = static_cast<std::uint64_t>(world_x) - static_cast<std::uint64_t>(mask.region.x) - 1U;
+    const auto y = static_cast<std::uint64_t>(world_y) - static_cast<std::uint64_t>(mask.region.y) - 1U;
+    const auto width = static_cast<std::uint64_t>(mask.region.width);
+    if (width > 2U && mask.region.height > 2 && x < width - 2U && y < static_cast<std::uint64_t>(mask.region.height) - 2U &&
+        (y + 3U) * width <= mask.body_ids.size()) {
+        const auto* const id = mask.body_ids.data() + (y + 1U) * width + x + 1U;
+        const auto wide = static_cast<std::ptrdiff_t>(mask.region.width);
+        return (id[-wide - 1] | id[-wide] | id[-wide + 1] | id[-1] | id[0] | id[1] | id[wide - 1] | id[wide] | id[wide + 1]) == 0;
+    }
+    for (std::int64_t dy = -1; dy <= 1; ++dy) for (std::int64_t dx = -1; dx <= 1; ++dx)
+        if (obstacle_at(world_x + dx, world_y + dy) != 0U) return false;
+    return true;
+}
+
 void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
     NativePhaseTimer job_timer(stats.native_work.job_sum_ns);
@@ -5795,6 +6115,16 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
             const auto world_y = first_address.chunk.y * config_.chunk_size + local_y;
             const bool left_to_right =
                 ((static_cast<std::uint64_t>(world_y) + tick_index_) & 1ULL) == 0;
+            // Only this job writes here, so a row that starts with nothing to run stays so.
+            const auto* const row = chunk->cells.data() + static_cast<std::size_t>(local_y) * static_cast<std::size_t>(config_.chunk_size);
+            std::uint8_t any = 0;
+            for (auto x = first_address.local_x; x <= last_address.local_x; ++x) any |= may_run_[static_cast<std::uint8_t>(row[x].material_value())];
+            if (any == 0U) {
+#if defined(CYBERSAND_NATIVE_WORK_PROFILE)
+                stats.native_work.scanned_cells += static_cast<std::uint64_t>(rect.width);
+#endif
+                continue;
+            }
             for (std::int32_t step = 0; step < static_cast<std::int32_t>(rect.width); ++step) {
                 const auto local_x = left_to_right ? first_address.local_x + step
                                                   : last_address.local_x - step;
@@ -5805,7 +6135,7 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
 #if defined(CYBERSAND_NATIVE_WORK_PROFILE)
                 ++stats.native_work.scanned_cells;
 #endif
-                if (cell.epoch_value() == update_epoch_ ||
+                if (may_run_[static_cast<std::uint8_t>(cell.material_value())] == 0U || cell.epoch_value() == update_epoch_ ||
                     !rule_is_active(cell.material_value(), cell.state_a_value(), cell.state_b_value())) {
                     continue;
                 }
@@ -5814,6 +6144,23 @@ void World::scan_rect(CellRect rect, TickStats& stats, JobEffects* effects) {
                 stats.native_work.botanical_visits += megaflora::is_flora(cell.material_value());
 #endif
                 const auto world_x = first_address.chunk.x * config_.chunk_size + local_x;
+                if (const auto slot = rest_slot_[static_cast<std::uint8_t>(cell.material_value())]; slot != 0U &&
+                    at_rest(rest_tables_[slot - 1U], *chunk, local_x, local_y, world_x, world_y)) {
+#if defined(CYBERSAND_WORLD_VERIFY_REST)
+                    std::array<Chunk::Cell, 9> before;
+                    const auto look = [&](auto&& visit) {
+                        for (std::size_t k = 0; k < 9; ++k) visit(k, chunk->cells[index + (k / 3 - 1) * static_cast<std::size_t>(config_.chunk_size) + k % 3 - 1]);
+                    };
+                    look([&](std::size_t k, const Chunk::Cell& at) { before[k] = at; });
+                    bool same = !update_cell(world_x, world_y, effects);
+                    look([&](std::size_t k, const Chunk::Cell& at) {
+                        same = same && at.material_value() == before[k].material_value() && at.state_a_value() == before[k].state_a_value() &&
+                            at.state_b_value() == before[k].state_b_value() && at.epoch_value() == before[k].epoch_value();
+                    });
+                    if (!same) std::terminate();
+#endif
+                    continue;
+                }
                 if (update_cell(world_x, world_y, effects)) ++stats.moved_cells;
             }
         }
@@ -5984,16 +6331,21 @@ void World::merge_job_effects(const JobEffects& effects) {
         if (chunk == nullptr) {
             throw std::logic_error("job effect references missing chunk");
         }
+        if (growth_pace_ != 0U && !chunk->may_have_growth) {
+            for (auto y = effect.minimum_y; y <= effect.maximum_y && !chunk->may_have_growth; ++y)
+                chunk->may_have_growth = holds_growth(*chunk, y, effect.minimum_x, effect.maximum_x);
+        } else chunk->may_have_growth = true;
         if (object_shard_mutations_ != nullptr) {
-            for (auto y = effect.minimum_y; y <= effect.maximum_y; ++y)
-                for (auto x = effect.minimum_x; x <= effect.maximum_x; ++x) {
-                    const auto at = static_cast<std::size_t>(y) * static_cast<std::size_t>(config_.chunk_size) +
-                        static_cast<std::size_t>(x);
-                    object_shard_mutations_->observe(effect.chunk.x * config_.chunk_size + x,
-                        effect.chunk.y * config_.chunk_size + y, chunk->cells[at].material_value());
-                }
+            for (auto y = effect.minimum_y; y <= effect.maximum_y; ++y) {
+                const auto* const row = chunk->cells.data() + static_cast<std::size_t>(y) * static_cast<std::size_t>(config_.chunk_size) + effect.minimum_x;
+                object_shard_mutations_->observe_row(effect.chunk.x * config_.chunk_size + effect.minimum_x, effect.chunk.y * config_.chunk_size + y,
+                    effect.maximum_x - effect.minimum_x + 1, [row](std::int64_t i) noexcept { return row[i].material_value(); });
+            }
         }
-        if (chunk->wave != nullptr) chunk->wave->wake(effect.minimum_x, effect.maximum_x);
+        if (chunk->wave != nullptr) {
+            chunk->wave->wake(effect.minimum_x, effect.maximum_x);
+            chunk->wave->written(effect.minimum_x, effect.minimum_y, effect.maximum_x, effect.maximum_y);
+        }
         if (!hard_surface_full_refresh_required_) {
             for (std::size_t word = 0; word < kHardSurfaceDirtyWordCount; ++word)
                 chunk->hard_surface_dirty_tiles[word] |=
@@ -6240,6 +6592,7 @@ TickStats World::tick_phased() {
             prepare_write_domain(scheduler_geometry_.core_rect(core));
             auto& result = parallel_->results[core_index];
             result.stats = {};
+            result.effects.physics = physics_totals_ != nullptr && physics_counting_ ? &parallel_->physics[core_index] : nullptr;
             result.effects.reset();
             result.effects.swift.clear();
             if (swift_enabled_ && result.effects.swift.capacity() == 0U) result.effects.swift.reserve(kSwiftStepsPerJob);

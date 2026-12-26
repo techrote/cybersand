@@ -18,7 +18,7 @@ class BuildModeTests(unittest.TestCase):
         self.assertIsNotNone(compiler, "a C++ preprocessor is required")
         production_branches = (
             "if (inert) {",
-            "std::int32_t trim = static_cast<std::int32_t>(inert_top) * size;",
+            "if (!windowed) span[0].from = static_cast<std::int32_t>(inert_top) * size;",
             "if (apply_claim) continue;",
         )
         for mode in BUILD_MODES:

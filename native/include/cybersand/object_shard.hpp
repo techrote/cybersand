@@ -16,12 +16,12 @@ namespace cybersand::object_shard {
 
 inline constexpr std::uint32_t kCapabilityVersion = 1;
 inline constexpr std::uint32_t kPolicyVersion = 1;
-inline constexpr std::uint32_t kMaximumShards = 64;
-inline constexpr std::uint32_t kMaximumArea = 65'536;
+inline constexpr std::uint32_t kMaximumShards = 256;
+inline constexpr std::uint32_t kMaximumArea = 262'144;
 inline constexpr std::uint32_t kMaximumShapes = 4'096;
 // A live edit is bounded independently of a body's storage area. Geometry and
 // connectivity are rebuilt once for this entire owner-local cell set.
-inline constexpr std::uint32_t kMaximumEditCells = 4'096;
+inline constexpr std::uint32_t kMaximumEditCells = 16'384;
 
 enum class Outcome : std::uint8_t {
     Accepted, Invalid, Stale, Capacity, Unsupported, Busy, Fenced, Expired,
@@ -58,6 +58,11 @@ struct Rect {
     bool operator==(const Rect&) const = default;
 };
 inline constexpr std::uint32_t kDefaultMicrofragmentSlots = 4;
+// The whole World an ObjectShard owner may span: 4096 by 4096. It bounds the per-cell
+// tables, about 30 bytes a cell; what a turn costs follows what moves in it.
+inline constexpr std::size_t kMaximumAttachedCells = std::size_t{1} << 24;
+inline constexpr std::int32_t kMaximumAttachedSide = 8192;
+
 struct Limits {
     std::uint32_t max_shards{3};
     std::uint32_t max_area{4'096};
@@ -225,6 +230,11 @@ public:
     [[nodiscard]] Payload payload(std::size_t index) const noexcept;
     [[nodiscard]] Role role(std::size_t index) const noexcept;
     [[nodiscard]] const CellSchedule& schedule(std::size_t index) const noexcept;
+    // No occupied cell is due before this tick, so most pieces need no visit at all.
+    // A pass over the cells starts again from never and notes each one it leaves.
+    [[nodiscard]] std::uint64_t quiet_until() const noexcept { return quiet_until_; }
+    void begin_due_pass() noexcept { quiet_until_ = UINT64_MAX; }
+    void note_due(std::uint64_t tick) noexcept { if (tick < quiet_until_) quiet_until_ = tick; }
     [[nodiscard]] bool occupied(std::size_t index) const noexcept;
     [[nodiscard]] bool structural(std::size_t index) const noexcept;
     [[nodiscard]] bool surface(std::size_t index) const noexcept;
@@ -262,6 +272,7 @@ private:
     std::uint64_t world_incarnation_{}, captured_tick_{};
     std::uint64_t material_revision_{}, topology_revision_{}, applied_physics_revision_{};
     std::uint64_t geometry_dirty_tick_{};
+    std::uint64_t quiet_until_{};
     // Exact derived readback, owned by the same exclusive Registry owner.
     // Scheduling participates in the digest but not material_revision_, so
     // every payload/clock writer invalidates explicitly (including set_due).
@@ -403,6 +414,17 @@ private:
 [[nodiscard]] bool valid_bounds(Bounds bounds) noexcept;
 [[nodiscard]] constexpr bool structural_material_supported(Material material) noexcept {
     return material_mechanical::structural_supported(material);
+}
+// What broke loose before everything hard could. Maps drawn until then count on the rest standing still.
+[[nodiscard]] constexpr bool drawn_loose(Material m) noexcept {
+    switch (m) {
+    case Material::Wood: case Material::CharredTimber: case Material::Wall: case Material::RedBrick:
+    case Material::Concrete: case Material::GraniteBlock: case Material::IndustrialBrick:
+    case Material::ReinforcedConcrete: case Material::SteelPlate: case Material::PaintedSteel:
+    case Material::CorrugatedSteel: case Material::SteelGrating: case Material::CeramicTile:
+    case Material::ChemicalGlass: case Material::DarkGlass: return true;
+    default: return false;
+    }
 }
 
 } // namespace cybersand::object_shard

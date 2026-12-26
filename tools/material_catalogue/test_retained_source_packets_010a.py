@@ -13,6 +13,7 @@ import unittest
 
 import lab
 import collapse_successor
+import world_successor
 import expansion_successor
 import mechanical_consumers
 import reaction_effects as effects
@@ -103,7 +104,8 @@ class RetainedSourcePackets010ATests(unittest.TestCase):
         self.assertEqual(set(expansion_successor.READERS), set(mechanical_consumers.PATHS))
         source = lab._source_identity()["lf_sha256"]
         for name in expansion_successor.READERS:
-            expected = collapse_successor.CHANGED.get(name, expansion_successor.SUCCESSOR["inputs_lf_sha256"][name])
+            expected = world_successor.CHANGED.get(name, collapse_successor.CHANGED.get(
+                name, expansion_successor.SUCCESSOR["inputs_lf_sha256"][name]))
             with self.subTest(name=name):
                 self.assertEqual(lab.SOURCE_FILES.count(name), 1)
                 self.assertEqual(source[name], expected)

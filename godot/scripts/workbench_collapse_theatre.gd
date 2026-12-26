@@ -13,11 +13,11 @@ extends Control
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Model = preload("res://scripts/workbench_structure_model.gd")
 const Crew = preload("res://scripts/workbench_collapse_crew.gd")
-const Coherent: Array = preload("res://scripts/workbench_mechanical_material.gd").COHERENT_MATERIAL_IDS
+static var Coherent: Array = preload("res://scripts/workbench_mechanical_material.gd").COHERENT_MATERIAL_IDS
 const FILE := "res://data/collapse/theatre.json"
 const META := &"cybersand_collapse_theatre"
 const TINT := Color("ff8a4c")
-const BODY_CHOICES: Array[int] = [16,24,32,48,64]
+const BODY_CHOICES: Array[int] = [16,24,32,48,64,96,128]
 const BODIES := 48         # Loose pieces at once, unless the show or the viewer says otherwise.
 const SPARE := 2           # Slots no floor is released into: a floor being crushed is two pieces for a moment.
 const HANG := 36           # Rows a piece may be taller than its room: the column that still hangs from it.
@@ -381,41 +381,56 @@ func _adopt(request: Dictionary) -> void:
 
 func _opening() -> void:
 	if wb.applied.is_empty() or wb.busy() or not wb.host.paused: return
-	if not crew.members.is_empty() and wb.host.physical_actor_session == null: return
+	if staffed() and wb.host.physical_actor_session == null: return
 	wb.host.prepare_workbench_mechanics()
 	if not ctl().active():
 		if ctl()._enable_pending or Time.get_ticks_msec() < _next_try: return
 		_next_try = Time.get_ticks_msec()+80
 		_tries += 1
 		ctl().set_body_capacity(slots)
-		if ctl()._mixed != null: ctl()._mixed.button_pressed = not crew.members.is_empty()
+		if ctl()._mixed != null: ctl()._mixed.button_pressed = staffed()
 		if _tries > 60:
 			_say("The tower could not be opened: "+str(wb.message),9000)
 			phase = Phase.OFF
 			return
+		ctl().falls = true
 		ctl().enable_from_drive()
 		return
 	slots = int(ctl().material._owner._body_capacity) # What the World really has.
-	ctl().material.set_geometry_pace(8,together)
-	ctl().material.set_crumble_limit(4096)
-	ctl().material.set_shed_limit(shed)
-	_specks_alone = ctl().material.set_speck_pace(SPECKS_EVERY)
-	QuickLiquids.apply(ctl().material._world,swift,swift)
-	for row: Array in LOOSE: ctl().material._world.set_swift_fall(row[0],row[1] if swift else 0,0)
-	ctl().material.set_rubble_keep(rubble.x,rubble.y,rubble.z)
+	_specks_alone = ctl().use_collapse({"together":together,"shed":shed,"quick":swift,"rubble":[rubble.x,rubble.y,rubble.z],"slices":slices,"one_update":one_update})
 	_stood = ctl().material._world.get_cells() # What was here before anything fell.
 	_apply_growth()
-	ctl().spectated = true
-	ctl().overlap_alone = true # The World steps while the frame before it is drawn.
+	ctl().spectated = not piloted()
+	ctl().overlap_alone = not piloted() # The World steps while the frame before it is drawn.
 	if not ctl().turn_finished.is_connected(_turn_finished): ctl().turn_finished.connect(_turn_finished)
-	wb.workspace_layout.set_collapsed(true)
-	wb.set_camera(0)
-	if not crew.members.is_empty(): wb.release_pilot() # The idle keyboard would hold one of them still.
 	phase = Phase.READY
 	ctl()._overlay.layer.warm()
 	_set_speed(_speed)
+	_present()
+
+
+## Machines in the building, whoever drives them.
+func staffed() -> bool:
+	return not crew.members.is_empty()
+
+
+## One of them has a person at the controls.
+func piloted() -> bool:
+	return false
+
+
+## The World is live and paused. Frame it, and say how to go on.
+func _present() -> void:
+	wb.workspace_layout.set_collapsed(true)
+	wb.set_camera(0)
+	if staffed(): wb.release_pilot() # The idle keyboard would hold one of them still.
 	if _autoplay: play()
 	else: _say("Press Play or P. Middle-drag and wheel take the camera at any time.",6000)
+
+
+## Between turns, before anything is asked of the load model.
+func _before_edits(_tick: int) -> void:
+	pass
 
 
 func play() -> void:
@@ -438,21 +453,17 @@ func _turn_finished() -> void:
 	if _wind_to >= 0 and tick >= _wind_to: _arrived()
 	_read_pieces(tick)
 	_read_joints(tick)
+	_before_edits(tick)
 	_let_go(model.advance())
 	_one_edit(tick)
-	var steps: int = _substeps() if crew.members.is_empty() else 4 # Machines are tuned for four.
-	ctl().segment_count = steps
-	ctl().one_update = one_update
+	ctl().fit_steps(_fastest(),staffed())
 	if not crew.members.is_empty() and is_instance_valid(wb.host.physical_actor_session): crew.step(wb.host.physical_actor_session,tick,wb.pilot_id())
 
 
-# A turn is one sixtieth of a second however it is divided. Divide it so that no
-# corner of the fastest piece crosses more than about a cell and a half a step,
-# with room for what one more turn of falling adds.
-func _substeps() -> int:
+func _fastest() -> float:
 	var fastest := 0.0
 	for piece: Dictionary in pieces.values(): if float(piece.get("mass",0.0)) > SCRAP: fastest = maxf(fastest,float(piece.get("reach",0.0)))
-	return 1 if fastest < slices[0] else 2 if fastest < slices[1] else 3 if fastest < slices[2] else 4
+	return fastest
 
 
 func _shards() -> Array:
@@ -609,14 +620,15 @@ func _read_joints(tick: int) -> void:
 		var row: Dictionary = data.joints[i]
 		var joint: Dictionary = model.joints[row.id]
 		if not joint.intact: continue
+		var down: bool = joint.stand or bool(row.get("hang",false)) # A cable is read like a column: row by row.
 		var thinnest := 1.0
 		for r: Array in row.cells:
-			var lines: int = int(r[3]) if joint.stand else int(r[2])
-			var across: int = int(r[2]) if joint.stand else int(r[3])
+			var lines: int = int(r[3]) if down else int(r[2])
+			var across: int = int(r[2]) if down else int(r[3])
 			for line: int in lines:
 				var left := 0
 				for step: int in across:
-					var cell := Vector2i(int(r[0])+(step if joint.stand else line),int(r[1])+(line if joint.stand else step))
+					var cell := Vector2i(int(r[0])+(step if down else line),int(r[1])+(line if down else step))
 					if int(world.stored_material_at(cell.x,cell.y)) in Coherent: left += 1
 				thinnest = minf(thinnest,float(left)/across)
 		if thinnest < joint.whole-0.2 or (thinnest <= 0.02 and joint.whole > 0.02): _note("eaten",{"joint":row.id,"left":snappedf(thinnest,0.01)})

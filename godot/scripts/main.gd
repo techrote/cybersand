@@ -879,7 +879,8 @@ func open_workbench_mechanics() -> void:
 
 
 func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
-		material_baseline: Dictionary = {}, restore_accepted_water: bool = false, start_name: String = "") -> bool:
+		material_baseline: Dictionary = {}, restore_accepted_water: bool = false, start_name: String = "",
+		carried: Dictionary = {}) -> bool:
 	if shared_workbench == null or (not simulation_worker.has_failed() and not workbench_mechanical_active() \
 		and not workbench_mechanical_replacement_required()): return false
 	if _playable_recovery_queued or _playable_recovery_cancelled or not is_inside_tree() or get_tree().current_scene != self:
@@ -921,7 +922,8 @@ func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
 		"workbench_water_options":accepted_water,
 		"workbench_sources":{"generated_packet":generated_packet.duplicate(true),
 			"material_baseline":material_baseline.duplicate(true),
-			"restore_accepted_water":restore_accepted_water,"start_name":start_name}},_playable_recovery_epoch)
+			"restore_accepted_water":restore_accepted_water,"start_name":start_name,
+			"carried":carried.duplicate(true)}},_playable_recovery_epoch)
 	return true
 
 func cancel_playable_session_recovery() -> void:
@@ -2197,6 +2199,8 @@ var image: Image
 var texture: Texture2D
 var previous_texture: Texture2D
 var _material_blit_publisher: MaterialPublisher
+const RdMaterialPublisher = preload("res://scripts/rd_material_publisher.gd")
+var _material_rd_publisher: RefCounted # Vulkan, for a World too large to send whole every turn.
 var _material_full_ring: FullImageRingPublisher
 var _material_publication_mode: String = ""
 var _material_publication_fallback: String = ""
@@ -8966,7 +8970,7 @@ func _capture_previous_presentation_occupancy(rectangles: PackedInt32Array) -> v
 # before writing this frame, keeping the whole off-camera history intact.
 # Never mutate a retained Image or assume a GPU slot is a CPU copy.
 func _refresh_private_history(source_id: int) -> bool:
-	if source_id == 0 or shared_workbench == null or _material_blit_publisher == null \
+	if source_id == 0 or shared_workbench == null \
 			or _legacy_render_cadence() or _presentation_previous_unknown \
 			or world_extent.x * world_extent.y < 1048576 or _presentation_previous_image == null \
 			or image.get_instance_id() != source_id or _presentation_previous_image.get_instance_id() != _history_target_id \
@@ -9255,10 +9259,12 @@ func finish_texture_upload(world_revision: int, start_usec: int) -> void:
 	# Wideworld has a real crew but no maritime scene descriptor. Retaining
 	# full byte arrays here would force another world-sized copy on mutation.
 	# The exact two CPU images remain available for every contact test.
-	var large_crew := next_shape.x * next_shape.y >= 1048576 and _material_blit_publisher != null \
+	# A World that is coming down is as pressed for time as one the blit publisher serves.
+	var large_crew := next_shape.x * next_shape.y >= 1048576 \
+		and (_material_blit_publisher != null or workbench_mechanical_active()) \
 		and shared_workbench != null and shared_workbench.has_method("pilot_id") and not _legacy_render_cadence()
 	var compare_full_contents := not (_flight_pacing or maritime_owner or large_crew) or paused or shared_workbench == null \
-		or physical_actor_session == null or next_shape.x * next_shape.y <= PRESENTATION_FRAME_SCAN_BUDGET
+		or (physical_actor_session == null and not large_crew) or next_shape.x * next_shape.y <= PRESENTATION_FRAME_SCAN_BUDGET
 	# Both immutable images already exist for bounded contact crops. On the
 	# large active path the optional byte arrays would retain/release another
 	# world-sized allocation merely to accelerate pixel reads on a fallback.
@@ -9337,6 +9343,19 @@ func update_render_texture() -> void:
 			"tile_assembly_usec":0, "backend_submit_usec":Time.get_ticks_usec()-recovery_started,
 			"recovery_rebuilt_pair":true}
 		return
+	if _material_rd_publisher != null:
+		# finish_texture_upload has swapped Main's references already, as for the ring above.
+		if texture == _material_rd_publisher.previous and previous_texture == _material_rd_publisher.current \
+				and _material_rd_publisher.publish(image,_material_pending_rectangles):
+			_material_publication_last = _material_rd_publisher.last_update.duplicate()
+			return
+		_material_publication_fallback = "tile update validation failed"
+		_material_rd_publisher = null
+		texture = ImageTexture.create_from_image(image.duplicate())
+		previous_texture = ImageTexture.create_from_image(_material_previous_cpu_image())
+		_material_publication_last = {"mode":"full","submitted_bytes":image.get_width()*image.get_height()*render_channels*2,
+			"tile_assembly_usec":0,"backend_submit_usec":0,"recovery_rebuilt_pair":true}
+		return
 	if texture is MaterialPublisher.MaterialPlane:
 		var regions: Array[Rect2i] = []
 		for offset: int in range(0, _material_pending_rectangles.size(), 6):
@@ -9365,9 +9384,13 @@ func update_render_texture() -> void:
 	# RenderingServer may retain this Image until a separate render owner
 	# executes the queued upload. Main mutates image on the next publication;
 	# give the queue an immutable snapshot, just as the blit staging path does.
-	var vapour_payload: Image = image.duplicate()
+	# On the render thread itself the update has taken its copy before it returns, so a
+	# second one of the whole World would only be thrown away. A certificate still needs
+	# a payload of its own to vouch for.
+	var certified: bool = _vapour_certificate_owner_supported()
+	var vapour_payload: Image = image.duplicate() if certified or not RenderingServer.is_on_render_thread() else image
 	var vapour_token: int = _vapour_source_certificate.begin_publication(texture, image, vapour_payload,
-		_vapour_certificate_owner_supported())
+		certified)
 	(texture as ImageTexture).update(vapour_payload)
 	_vapour_source_certificate.finish_publication(vapour_token, texture, image,
 		_vapour_certificate_owner_supported())
@@ -9398,6 +9421,18 @@ func _create_material_texture_pair(current: Image, previous: Image) -> void:
 		if _material_publication_mode not in ["auto", "full", "blit"]: _material_publication_mode = "full"
 	_material_publication_fallback = ""
 	_material_full_ring = null
+	_material_rd_publisher = null
+	if OS.get_environment("CYBERSAND_MATERIAL_PUBLICATION").to_lower() != "full" and current.get_width()*current.get_height() >= 1048576 \
+			and not _exact_material_upload.enabled and not _palette_domain_owner_supported() and not _emission_certificate_owner_supported() \
+			and not _vapour_certificate_owner_supported() and RdMaterialPublisher.supported():
+		_material_rd_publisher = RdMaterialPublisher.create_pair(current,previous)
+		if _material_rd_publisher != null:
+			texture = _material_rd_publisher.current
+			previous_texture = _material_rd_publisher.previous
+			_material_blit_publisher = null
+			_material_publication_last = {"mode":"tiles","initialization":true,
+				"submitted_bytes":(current.get_width()*current.get_height()+previous.get_width()*previous.get_height())*render_channels}
+			return
 	var publisher: MaterialPublisher
 	if _material_publication_mode != "full":
 		if MaterialPublisher.supported_driver():
@@ -9501,7 +9536,7 @@ func _bind_material_texture_consumers() -> void:
 func material_publication_status() -> Dictionary:
 	var result: Dictionary = _material_publication_last.duplicate()
 	result["requested_mode"] = _material_publication_mode
-	result["backend"] = "blit" if texture is MaterialPublisher.MaterialPlane else "full"
+	result["backend"] = "tiles" if _material_rd_publisher != null else "blit" if texture is MaterialPublisher.MaterialPlane else "full"
 	result["full_image_slots_requested"] = OS.get_environment("CYBERSAND_DIAG_FULL_IMAGE_SLOTS")
 	result["full_image_slots"] = 3 if _material_full_ring != null else (0 if _material_blit_publisher != null else 2)
 	result["fallback_reason"] = _material_publication_fallback

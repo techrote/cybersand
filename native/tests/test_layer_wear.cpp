@@ -1,0 +1,109 @@
+// Back walls that go down with what they were drawn around, and nothing else that does.
+#include "cybersand/layer_wear.hpp"
+#include <cstdio>
+#include <functional>
+
+using namespace cybersand;
+namespace {
+int checks = 0, failures = 0;
+#define CHECK(x) do { ++checks; if (!(x)) { ++failures; std::printf("FAIL %d: %s\n", __LINE__, #x); } } while (false)
+constexpr std::uint32_t W = 512, H = 256;
+struct Scene {
+    std::vector<LayerWear::Tile> tiles = std::vector<LayerWear::Tile>(W / 64U * H / 64U);
+    std::vector<std::uint8_t> layer = std::vector<std::uint8_t>(W * H * 2U);
+    void solid(std::uint32_t x, std::uint32_t y, std::uint32_t w, std::uint32_t h, bool on = true) {
+        for (auto j = y; j < y + h; ++j) for (auto i = x; i < x + w; ++i) {
+            auto& row = tiles[j / 64U * (W / 64U) + i / 64U][j % 64U]; const auto bit = std::uint64_t{1} << (i % 64U);
+            row = on ? row | bit : row & ~bit;
+        }
+    }
+    void wall(std::uint32_t x, std::uint32_t y, std::uint32_t w, std::uint32_t h, std::uint8_t m = 43) {
+        for (auto j = y; j < y + h; ++j) for (auto i = x; i < x + w; ++i) { layer[(j * W + i) * 2U] = m; layer[(j * W + i) * 2U + 1U] = 7; }
+    }
+};
+// Two houses with a back wall each, and a hill far behind that belongs to nobody.
+Scene town() {
+    Scene s;
+    for (const std::uint32_t x : {40U, 200U}) { s.solid(x, 60, 8, 180); s.solid(x + 88U, 60, 8, 180); s.solid(x, 60, 96, 8); s.solid(x, 144, 96, 8); s.wall(x + 8U, 68, 80, 172); }
+    s.solid(0, 240, 320, 16);
+    s.wall(400, 40, 100, 100, 41);
+    return s;
+}
+struct Seen { std::vector<std::uint8_t> layer; std::size_t pieces = 0, steps = 0; };
+void apply(Seen& seen, const LayerWear::Change& c) {
+    std::size_t from = 0;
+    for (const auto& p : c.patches) for (std::int32_t y = 0; y < p.height; ++y) for (std::int32_t x = 0; x < p.width * 2; ++x)
+        seen.layer[(static_cast<std::size_t>(p.y + y) * W + static_cast<std::size_t>(p.x)) * 2U + static_cast<std::size_t>(x)] = c.cells[from++];
+    CHECK(from == c.cells.size());
+    seen.pieces += c.pieces.size(); ++seen.steps;
+}
+std::size_t left(const Seen& s, std::uint32_t x, std::uint32_t y, std::uint32_t w, std::uint32_t h) {
+    std::size_t n = 0; for (auto j = y; j < y + h; ++j) for (auto i = x; i < x + w; ++i) n += s.layer[(j * W + i) * 2U] != 0U; return n;
+}
+}
+
+int main() {
+    const auto drawn = town();
+    { // Untouched, nothing happens, however often it is asked.
+        LayerWear wear; CHECK(wear.begin(W, H, drawn.tiles, drawn.layer, {}));
+        for (int i = 0; i < 5; ++i) CHECK(wear.step(drawn.tiles, 100U).patches.empty());
+        CHECK(wear.gone() == 0U);
+    }
+    { // One house goes, and its wall with it. The other house and the hill keep theirs.
+        LayerWear wear; CHECK(wear.begin(W, H, drawn.tiles, drawn.layer, {})); Seen seen{drawn.layer};
+        auto now = drawn; now.solid(40, 60, 96, 180, false);
+        std::size_t rounds = 0; bool more = true;
+        while (more && rounds < 200U) { const auto& c = wear.step(now.tiles, 24U); std::size_t area = 0; for (const auto& p : c.pieces) area += static_cast<std::size_t>(p.width * p.height); CHECK(area <= 24U * 64U); more = c.more; apply(seen, c); ++rounds; }
+        CHECK(rounds > 3U);                                      // A bit at a time.
+        CHECK(left(seen, 48, 68, 80, 108) == 0U);
+        CHECK(left(seen, 48, 68, 80, 172) < 80U * 172U / 3U);    // A stump along the ground may stay.
+        CHECK(left(seen, 208, 68, 80, 172) == 80U * 172U);
+        CHECK(left(seen, 400, 40, 100, 100) == 100U * 100U);
+        CHECK(seen.pieces > 10U);
+        CHECK(wear.step(now.tiles, 24U).patches.empty());        // And then it is over.
+    }
+    { // A floor lost takes the wall along it, not the whole house's.
+        LayerWear wear; CHECK(wear.begin(W, H, drawn.tiles, drawn.layer, {})); Seen seen{drawn.layer};
+        auto now = drawn; now.solid(48, 144, 80, 8, false);
+        for (int i = 0; i < 20; ++i) apply(seen, wear.step(now.tiles, 64U));
+        const auto kept = left(seen, 48, 68, 80, 172);
+        CHECK(kept < 80U * 172U && kept > 80U * 172U / 2U);
+    }
+    { // What its author keeps stays, and so do its neighbours that hold on to it no longer than they must.
+        LayerWear wear; const std::array<LayerWear::Rect, 1> keep{{{48, 68, 80, 40}}};
+        CHECK(wear.begin(W, H, drawn.tiles, drawn.layer, keep)); Seen seen{drawn.layer};
+        auto now = drawn; now.solid(40, 60, 96, 180, false);
+        for (int i = 0; i < 60; ++i) apply(seen, wear.step(now.tiles, 64U));
+        CHECK(left(seen, 48, 72, 80, 32) == 80U * 32U);
+        CHECK(left(seen, 48, 120, 80, 56) == 0U);
+    }
+    { // A blow takes off what it reaches, with a ragged edge, and not the hill.
+        LayerWear wear; CHECK(wear.begin(W, H, drawn.tiles, drawn.layer, {})); Seen seen{drawn.layer};
+        wear.hit(248, 110, 20.F); wear.hit(450, 90, 20.F);
+        apply(seen, wear.step(drawn.tiles, 64U));
+        const auto lost = 80U * 172U - left(seen, 208, 68, 80, 172);
+        CHECK(lost > 500U && lost < 1600U);
+        CHECK(left(seen, 400, 40, 100, 100) == 100U * 100U);
+        std::size_t rough = 0; // Edge cells that are not on a block line.
+        for (std::uint32_t y = 70; y < 160; ++y) for (std::uint32_t x = 209; x < 287; ++x) rough += (seen.layer[(y * W + x) * 2U] != 0U) != (seen.layer[(y * W + x + 1U) * 2U] != 0U) && (x + 1U) % 8U != 0U;
+        CHECK(rough > 12U);
+    }
+    { // Nothing drawn behind: the wall stays, except where there is something to see.
+        LayerWear wear; auto far = std::vector<std::uint8_t>(W * H * 2U);
+        for (std::uint32_t y = 0; y < 100; ++y) for (std::uint32_t x = 0; x < W; ++x) far[(y * W + x) * 2U] = 9;
+        const std::array<std::span<const std::uint8_t>, 1> behind{far};
+        CHECK(wear.begin(W, H, drawn.tiles, drawn.layer, {}, behind)); Seen seen{drawn.layer};
+        auto now = drawn; now.solid(40, 60, 96, 180, false);
+        for (int i = 0; i < 60; ++i) apply(seen, wear.step(now.tiles, 64U));
+        CHECK(left(seen, 48, 72, 80, 14) == 0U);
+        CHECK(left(seen, 48, 104, 80, 136) == 80U * 136U);
+        const std::array<std::span<const std::uint8_t>, 1> wrong{std::span<const std::uint8_t>(far).first(10)};
+        CHECK(!wear.begin(W, H, drawn.tiles, drawn.layer, {}, wrong));
+    }
+    { // Refused rather than misread.
+        LayerWear wear; CHECK(!wear.begin(W, H, drawn.tiles, std::span(drawn.layer).first(100), {})); CHECK(!wear.ready());
+        CHECK(!wear.begin(500, H, drawn.tiles, drawn.layer, {})); CHECK(wear.step(drawn.tiles, 8U).patches.empty());
+    }
+    std::printf("layer wear: %d checks, %d failures\n", checks, failures);
+    return failures != 0;
+}

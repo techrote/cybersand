@@ -67,6 +67,10 @@ private:
     Dictionary reabsorption_receipt_;
     // One session-local export, detached from the native terrain and callers.
     std::vector<cybersand::object_shard::TerrainChunk> terrain_values_;
+    // Goes up with every grid that differs from the last; each tile's says when it last changed.
+    std::uint64_t terrain_version_{};
+    std::size_t terrain_rectangles_{};
+    std::vector<std::uint64_t> terrain_row_versions_;
     std::uint64_t terrain_session_{}, terrain_incarnation_{};
     Array terrain_export_;
     void fill_carriers(std::span<const cybersand::object_shard::Shard> shards, bool lists);

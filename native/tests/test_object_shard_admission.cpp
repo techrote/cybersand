@@ -462,7 +462,7 @@ void pending_relevant_work_stays_with_world_without_blocking_unrelated_component
 void lost_surface_cells_leave_the_same_catalogue() {
     constexpr std::uint32_t W=160,H=96;
     std::mt19937 random(24);
-    std::uint64_t peeled=0,grafted=0,quick_work=0,full_work=0;
+    std::uint64_t peeled=0,grafted=0,quick_work=0,full_work=0,sliced=0;
     for (int scene=0;scene<6;++scene) {
         std::vector<std::uint8_t> solid(W*H);
         const auto fill=[&](unsigned x,unsigned y,unsigned w,unsigned h) {for (auto j=y;j<y+h;++j) for (auto i=x;i<x+w;++i) solid[j*W+i]=1;};
@@ -495,45 +495,86 @@ void lost_surface_cells_leave_the_same_catalogue() {
                 if (solid[at-1] || solid[at+1] || solid[at-W] || solid[at+W] || random()%60==0) {solid[at]=1;lost.push_back(at);}
             }
             std::shuffle(lost.begin(),lost.end(),random);
-            for (const auto at:lost) {
+            const auto tell=[&](std::uint32_t at) {
                 const bool here=solid[at]!=0;
-                quick.structure_changed(at,here);full.structure_changed(at,here);
-                if (!(here ? quick.graft(at,[&](std::uint32_t next) {return solid[next]!=0;}) : quick.peel(at))) quick.invalidate(at);
-                full.invalidate(at);
+                quick.structure_changed(at,here);
+                if (!(here ? quick.graft(at,[&](std::uint32_t next) {return solid[next]!=0;}) : quick.peel(at))) quick.change(at,here);
+            };
+            for (const auto at:lost) tell(at);
+            if (scene>=3) { // A few cells at a time, and the World goes on losing some meanwhile.
+                std::vector<std::uint32_t> waiting;
+                for (int slices=0;!quick.complete() || !waiting.empty();++slices) {
+                    if (!quick.settling()) {for (const auto at:waiting) tell(at);waiting.clear();}
+                    const auto spent=quick.advance(1U+static_cast<std::uint32_t>(random()%97U),0,material);
+                    quick_work+=spent;CHECK(spent<=97U);sliced+=quick.settling();
+                    if (slices<40 && random()%3==0) {
+                        const auto at=static_cast<std::uint32_t>(random()%(W*H));
+                        if (solid[at]) {solid[at]=0;lost.push_back(at);waiting.push_back(at);}
+                    }
+                }
             }
+            for (const auto at:lost) {full.structure_changed(at,solid[at]!=0);full.invalidate(at);}
             settle();
             const auto listed=[](const ComponentDiscovery& from) {
                 std::vector<std::array<std::uint32_t,7>> out;
                 for (const auto root:from.roots()) {const auto& c=from.candidate(root);out.push_back({c.canonical,c.cells,c.min_x,c.min_y,c.max_x,c.max_y,static_cast<std::uint32_t>(c.reason)});}
                 std::sort(out.begin(),out.end());return out;
             };
-            CHECK(listed(quick)==listed(full));
+            // What stands may share a number, so only its cells are compared, below.
+            const auto loose=[&](const ComponentDiscovery& from) {
+                auto rows=listed(from);std::erase_if(rows,[](const auto& row) {return row[6]==static_cast<std::uint32_t>(AdmissionReason::UnknownBoundary);});return rows;
+            };
+            CHECK(loose(quick)==loose(full));
+            std::uint32_t standing=0,counted=0,wrong=0;
+            for (const auto root:quick.roots()) if (quick.candidate(root).reason==AdmissionReason::UnknownBoundary) counted+=quick.candidate(root).cells;
             std::vector<std::array<std::uint32_t,2>> found,reference;
-            for (const auto root:quick.roots()) found.push_back({quick.candidate(root).canonical,quick.candidate(root).cells});
+            for (const auto root:quick.roots()) if (quick.candidate(root).reason!=AdmissionReason::UnknownBoundary) found.push_back({quick.candidate(root).canonical,quick.candidate(root).cells});
             std::sort(found.begin(),found.end());
             std::vector<std::uint8_t> seen(W*H);std::vector<std::uint32_t> open;
             for (std::uint32_t start=0;start<W*H;++start) if (solid[start] && !seen[start]) {
-                open.assign(1,start);seen[start]=1;std::uint32_t cells=0;
+                open.assign(1,start);seen[start]=1;std::uint32_t cells=0;bool edge=false;std::vector<std::uint32_t> whole;
                 while (!open.empty()) {
-                    const auto at=open.back();open.pop_back();++cells;
+                    const auto at=open.back();open.pop_back();++cells;whole.push_back(at);
+                    edge=edge || at%W==0 || at%W+1==W || at<W || at+W>=W*H;
                     const auto visit=[&](std::uint32_t next) {if (solid[next] && !seen[next]) {seen[next]=1;open.push_back(next);}};
                     if (at%W) visit(at-1);
                     if (at%W+1<W) visit(at+1);
                     if (at>=W) visit(at-W);
                     if (at+W<W*H) visit(at+W);
                 }
-                reference.push_back({start,cells});
+                for (const auto at:whole) {const auto part=quick.part_of(at);wrong+=part==ComponentDiscovery::kNone || (quick.candidate(part).reason==AdmissionReason::UnknownBoundary)!=edge;}
+                if (edge) standing+=cells; else reference.push_back({start,cells});
             }
-            CHECK(found==reference);
+            for (std::uint32_t at=0;at<W*H;++at) wrong+=!solid[at] && quick.part_of(at)!=ComponentDiscovery::kNone;
+            CHECK(found==reference);CHECK(wrong==0);CHECK(standing==counted);
         }
         peeled+=quick.peeled_cells();grafted+=quick.grafted_cells();
     }
     std::printf("Surface cells: %llu lost and %llu gained without a search; %llu cells walked instead of %llu\n",static_cast<unsigned long long>(peeled),static_cast<unsigned long long>(grafted),
         static_cast<unsigned long long>(quick_work),static_cast<unsigned long long>(full_work));
-    CHECK(peeled>1000 && grafted>1000 && quick_work*4U<full_work*3U);
+    CHECK(peeled>1000 && grafted>1000 && quick_work*4U<full_work*3U && sliced>1000);
+}
+
+// A part too large for one piece parts where the least of it is crossed: here the bridge.
+void an_oversize_part_comes_apart_at_its_thinnest() {
+    constexpr std::uint32_t W=400,H=120;
+    std::vector<std::uint8_t> solid(W*H);
+    for (unsigned y=20;y<100;++y) for (unsigned x=20;x<380;++x) if (x<170 || x>=230 || (y>=50 && y<56)) solid[y*W+x]=1;
+    ComponentDiscovery found({0,0,W,H},Limits{16,16384,65536,512},true);
+    const auto material=[&](std::uint32_t at) {return solid[at] ? Material::Concrete : Material::Empty;};
+    for (std::uint32_t at=0;at<W*H;++at) if (solid[at]) found.change(at,true);
+    while (!found.complete()) (void)found.advance(4096,0,material);
+    CHECK(found.roots().size()==1 && found.candidate(found.roots()[0]).reason==AdmissionReason::ComponentCells);
+    std::vector<std::uint32_t> cells;found.seams(found.roots()[0],200,cells);
+    CHECK(cells.size()==12);
+    for (const auto at:cells) {CHECK(at%W>=170 && at%W<230 && at/W>=50 && at/W<56);solid[at]=0;found.structure_changed(at,false);if (!found.peel(at)) found.change(at,false);}
+    while (!found.complete()) (void)found.advance(4096,0,material);
+    CHECK(found.roots().size()==2);
+    for (const auto root:found.roots()) CHECK(found.candidate(root).reason==AdmissionReason::Ready);
 }
 
 int main() {
+    an_oversize_part_comes_apart_at_its_thinnest();
     lost_surface_cells_leave_the_same_catalogue();
     simultaneous_fragments_prefer_large_structure();
     discovery_budget_is_resumable();

@@ -3,9 +3,9 @@ title: ObjectShard under collapse
 status: Current
 document-kind: contract
 scope: Shared Structures in the Workbench; draft branch claude/collapse-theatre
-canonical-for: [objectshard-collapse, displaced-liquid, displacement-block, laying-and-crumbling, loose-piece-capacity, rubble-share]
-last-reviewed: 2026-12-24
-related-documents: [workbench-mechanical-material.md, cumulative-workbench-mechanics.md, ../operations/collapse-theatre.md]
+canonical-for: [objectshard-collapse, whole-world-census, displaced-liquid, displacement-block, laying-and-crumbling, loose-piece-capacity, rubble-share]
+last-reviewed: 2026-12-26
+related-documents: [workbench-mechanical-material.md, cumulative-workbench-mechanics.md, ../operations/collapse-theatre.md, ../operations/breakable-worlds.md]
 ---
 
 # ObjectShard under collapse
@@ -75,7 +75,7 @@ runs like a powder; built Stone keeps standing.
 
 ## How many pieces may be loose?
 
-16 to 64, chosen when Structures starts (**Loose pieces**, or `body_slots` in
+16 to 256, chosen when Structures starts (**Loose pieces**, or `body_slots` in
 `object_shard_attach`). Structures starts with 48. The arrays are sized once for the
 ceiling (`OwnerReadback::kBodySlots`); the bounding-box total, transfer and exposure
 budgets grow with the choice. The M5 laboratories still ask for 16.
@@ -97,7 +97,62 @@ code before it.
 - Losing a surface cell of a part tied to the canvas edge no longer walks the
   whole part, if what surrounds the cell still touches itself around it.
 
+On a World of millions of cells the cost has to follow what changed, not the size:
+
+- Terrain tiles are read again only where a hard cell came or went.
+- Wave Flow leaves alone what holds no Water and has none beside it. A dry chunk stirs
+  its neighbours' Water only when it changed within two cells of them.
+- Heavy liquids keep last tick's runs of every chunk that sleeps.
+- Rectangles are compared only when the circles around them meet.
+- A piece is painted into the grid as runs of cells. Listing them, looking at what they cover
+  and composing the mask is cut into bands of rows for the World's idle workers. The result
+  is the same for any number of workers.
+- Pieces that all lie where they lay are not painted again, and wake nothing around them.
+- A piece remembers when its next cell is due. Until then its chemistry is not looked at.
+- Growth is looked for only in chunks where something that grows was ever written.
+- The strength answer's later parts are worked out by one helper thread beside the next turns
+  (`beside.hpp`), and published on the turn they always were.
+- Which cells a part has, and which of them a cut names, is answered by the library
+  (`object_shard_fixed_cells`, `object_shard_terrain_since`), not cell by cell in script.
+- Looks are sent only for chunks whose looks changed (`World::refresh_finishes`).
+- Wave Flow walks each level of a column by itself. Rock between two levels too far apart to
+  meet this round is not walked, and a dry row keeps its certificate until something is
+  written there. A surface that rises takes the rows it needs above its window.
+- On Vulkan a World of a million cells or more sends the card its changed tiles, not the whole
+  picture (`rd_material_publisher.gd`). `CYBERSAND_MATERIAL_PUBLICATION=full` puts it back.
+
+`CYBERSAND_OBJECT_SHARD_VERIFY_TERRAIN`, `CYBERSAND_WAVE_VERIFY_DRY_SKIP`,
+`CYBERSAND_HEAD_FLOW_VERIFY_KEPT` and `CYBERSAND_WORLD_VERIFY_REST` make each check what it
+left out and stop the program if it was wrong. The native suites pass with all of them on.
+
 These are opt-in, because they do change a result or a contract:
+
+- `object_shard_set_strength(on)`: [general strength](../operations/breakable-worlds.md#how-is-it-decided-what-gives).
+- `object_shard_set_vent(on)`: displaced matter with no room anywhere is destroyed and
+  booked, instead of stopping the piece. The search for room then ends at its budget; the
+  motion is not refused for it.
+- `set_wave_settling(ticks)`: Water no piece has moved through for that long loses its waves.
+  The Workbench's lively Water has next to no damping of its own and would be solved for ever.
+  Only the collapse settings ask for it: boats ground and refloat by the waves as they were.
+- `Config::every_solid`: everything hard may come loose. The Workbench sets it together with
+  `object_shard_drawing_stands`, that is for Breakable worlds. Without it only the materials
+  that could always come loose do (`drawn_loose`), and the rest holds like fixed ground.
+- `object_shard_set_burst(heat)`: [fuel bursts](../operations/breakable-worlds.md#do-gas-and-powder-explode).
+- `intake` in the collapse settings: cells of bounding box and pieces taken in a turn. One
+  large slab a turn, or two small ones: a slab's birth redraws the ground it leaves.
+- `survey` (`object_shard_set_survey_share`): the search from a cut looks at no more than so
+  many cells a turn and goes on in the next. A large part comes loose a few turns after its cut,
+  not in one long frame. What it finds is what the whole search finds. On the turn thread it
+  waits for the World's worker, which does its share, and gets the next slab ready, after the tick.
+- `ground_rounds`: every ground collider that changed is read back from the solver at once, as
+  ever. Those that did not are read back in sixteen shares, one a turn, not all every turn.
+- `falls` (served covers): the solver holds a piece's rectangles without a scene node for each
+  (`cover_install`, `served_cover.gd`). A keeper node frees them with their body. The compact
+  route still names nodes, and gets them back when it is used.
+- `counts: false` (`count_physics`): the event meters of the Physics panel stand still while a
+  World comes down. A World that counts makes every visit; one that does not leaves out visits
+  to cells that could do nothing (`World::at_rest`). Both are the same World, tick for tick.
+  Ordinary Worlds count, so nothing changes for them.
 
 - `object_shard_set_geometry_pace(ticks)`: a piece that lost at most 12 cells may
   wait up to that many ticks for its new collision cover. Cells, inventory,
@@ -108,10 +163,15 @@ These are opt-in, because they do change a result or a contract:
 - `overlap_alone` on the Structures controller: a scenario without actors lets
   the World step on its worker while the frame before it is drawn. Work between
   turns then belongs in `turn_finished`.
+- Under the collapse settings the same holds on Windows with a pilot aboard, and a turn that
+  costs over 7 ms (`DEAR_TURN`) has a frame to itself. The clock then runs slow, the picture does not.
+  Such a turn is also waited for. Before, a turn that missed the next refresh by a millisecond
+  lost all of it, the same picture was drawn again, and the pilot's hands were read half as often.
 
 - With a pace set, every piece that is due reshapes on the same turn, and small bites
   out of the ground wait for it too. A survey for loose parts waits half a pace.
-- Several small parts that turn to rubble in a row share one read of the pieces.
+- Several small parts that turn to rubble in a row share one read of the pieces, and all that
+  are loose at that moment go in one pass. A broken pane leaves hundreds.
 - **One World update a turn** (Structures panel, on). The solver still takes its
   segments one after another, but the World makes room for the pieces once, where
   they end (`object_shard_set_motion_share`), because it moves once a turn itself.
@@ -120,19 +180,38 @@ These are opt-in, because they do change a result or a contract:
   is jammed goes back to where the turn began, not the segment.
 
 The survey for loose parts keeps a record of what stands. A cell lost from it or added
-to it changes the record in place when the cells around it settle the matter; before,
-either walked the whole bedrock again, about 100,000 cells. What is left to walk runs on
-the World's worker after its tick. Small losses wait for each other for half the pace.
+to it changes the record in place when the cells around it settle the matter. Any other
+loss is a cut: a walk starts beside it, goes down first, and stops at the edge of the
+canvas or where another walk has been. A part that stands costs one path, and a loose one
+its own size, never the World's. Several parts that stand may share a number; nothing
+tells them apart by it. The walk runs on the World's worker after its tick. Small losses wait for each other for half the pace.
 
 A pose set on a loose piece now reaches the solver at once. Before, it arrived at
 the end of the frame, so the result depended on how many turns shared a frame.
 
+## What does a blast do to a piece that is already loose?
+
+What is solid of it within the radius turns to rubble where it is, cell for cell, turned as the
+piece is (`Coordinator::blast_pieces`). The piece goes on as what is left, or as two. A piece
+whose last change the solver has not taken yet is left for the next blast.
+
+## What survives a restart?
+
+Structures gives its World up only with the Main that made it. *Again*, *Restore start* and
+switching Breakable off therefore make a new one, and it is given the four layers, the light, the
+camera and the Breakable bar's settings with the Play cells (`_carried` in `shared_workbench.gd`).
+The authored start says who flies. A layered map opened out of such a World goes the same way.
+
 ## What are the limits?
 
-- 64 loose pieces, 16,384 cells of bounding box each.
-- 131,072 cells of bounding box together for every 16 pieces allowed.
-- A cover of more than 512 rectangles bridges small pits instead of failing the
-  World. Cells, mass and occupancy stay exact; only the solver's outline is coarser.
+- 256 loose pieces, 512 by 512 cells of bounding box each. A larger part comes apart at
+  its thinnest when strength is on, and stays where it is when it is off.
+- A canvas of at most 16,777,216 cells, 8192 on a side. The Workbench builds 8,388,608.
+- One cut takes at most 16,384 cells.
+- A cover holds at most 160 rectangles (512 for the 16 pieces of the M5 laboratories).
+  Over that, rows whose ends lie within a few cells share a box and small pits are
+  bridged, instead of failing the World. Cells, mass and occupancy stay exact; only the
+  solver's outline is coarser.
 - Loose pieces rest on the canvas edge instead of leaving it.
 - Laid pieces that touch become one part of the World. Something that must still
   fall has to be parted from them first.
@@ -148,13 +227,20 @@ motion, the materials and the rules are the same. The driver name decides it
 
 ## Which tests hold this?
 
+- `native/tests/test_quiet_cells.cpp`: a World that leaves out idle visits against one that
+  makes them all, by hash at every tick, and the kept looks against the whole copy.
+- `native/tests/test_wave_windows.cpp`: Water on many levels, against the literal column law.
+- `godot/tests/test_served_cover.gd`: the solver holds the cover it was asked for, as scene
+  nodes would have made it, and lets go of it with its body.
+- `godot/tests/test_workbench_lit_start.gd`: on Vulkan, changed tiles make the whole picture.
 - `native/tests/test_object_shard_coordinator.cpp`: rising liquid, laying at any
   angle, crumbling, crushing between neighbours, drawn cells against a
   square-by-square reference, overdue splits; `…_displacement_block.inc`: jams.
 - `native/tests/test_object_shard_admission.cpp`: the record kept in place, with cells
   lost and gained, against a full search and a plain flood fill.
-- The same file: `a_falling_chamber_keeps_its_liquid`, `workers_draw_the_same_mask`,
-  `loose_specks_are_only_crumbs_on_nothing`, `crushed_stone_slumps_and_built_stone_stands`.
+- The coordinator suite also has `a_long_search_is_shared_out`, `a_blast_breaks_what_is_already_loose`,
+  `a_falling_chamber_keeps_its_liquid`, `workers_draw_the_same_mask`,
+  `crumbs_on_nothing_are_loose_parts`, `a_brim_full_vessel_moves_only_if_it_may_vent`, `crushed_stone_slumps_and_built_stone_stands`.
 - `godot/tests/test_workbench_rubble_forces.gd` (`--case=shove|thrust|torque|struck|buried`):
   a machine moves the wreck and the wreck moves, stops or buries the machine, each
   against the same run without the other.

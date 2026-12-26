@@ -1,8 +1,11 @@
 #pragma once
 
+#include "cybersand/beside.hpp"
 #include "cybersand/object_shard.hpp"
+#include "cybersand/object_shard_strain.hpp"
 #include "cybersand/object_shard_contact.hpp"
 #include "cybersand/object_shard_discovery.hpp"
+#include "cybersand/object_shard_mutation.hpp"
 #include "cybersand/world.hpp"
 #include <array>
 #include <bitset>
@@ -22,7 +25,15 @@ struct OriginalInitialFixture {
     std::int64_t origin_x{}, origin_y{};
     double angle{}, vx{}, vy{}, omega{};
 };
+// Box cells most pieces stay under. Tables are reserved for this many a slot.
+inline constexpr std::uint32_t kUsualPieceArea = 16'384;
+
 struct Config {
+    // What is drawn stands, even what nothing holds, until something beside it goes away.
+    bool drawing_stands{};
+    // Whether everything hard may come loose, or only what could before that rule. Maps and
+    // jobs made earlier hang their loads from materials that then never moved.
+    bool every_solid{true};
     Bounds world_bounds{0, 0, 192, 128};
     Limits limits{};
     std::uint32_t scenario{1}; // 0 empty; 1 ordinary; 2 burning; 3 exchange; 4 three
@@ -429,7 +440,7 @@ struct Metrics {
     std::uint64_t exposure_overflows{}, stale_messages{}, mask_cells{}, sweep_samples{},ingress_blocked{};
     std::uint64_t composed_overlap_cells{}, composed_reuses{};
     std::uint64_t relief_searches{}, relief_cells{}, relief_relocations{};
-    std::uint64_t sided_relocations{}, crowded_relocations{};
+    std::uint64_t sided_relocations{}, crowded_relocations{}, vented_cells{};
     std::uint64_t shed_islands{}, shed_cells{}, rubble_lost{}, shattered_specks{};
     std::uint64_t laid_bodies{}, laid_cells{}, laid_displaced{}, crumbled_bodies{}, crumbled_cells{}, geometry_deferrals{};
     std::uint64_t relocation_probes{}, relocation_probe_limit_hits{}, protected_contact_reorders{}, contact_arrests{},
@@ -706,6 +717,14 @@ public:
     // much further. 1, the default, is one step for one motion.
     static constexpr std::uint32_t kMotionShareMaximum=4;
     void survey_ahead();
+    // And if that search is through and found something, takes the next part in hand: the
+    // owner's own first prepare_next(), which copies every cell of it. Only with a share.
+    void prepare_ahead();
+    // Cells the search for loose parts may walk after each tick; 0, the default, for all at
+    // once, by whoever asks first. With a share the owner of a turn only does small searches
+    // itself, and a tower cut free comes loose a few ticks after its last support is gone.
+    void set_survey_share(std::uint32_t cells) noexcept {survey_share_=cells;survey_behind_=0;}
+    [[nodiscard]] std::uint32_t survey_share() const noexcept {return survey_share_;}
     // Goes up with every call that was answered here. Equal numbers, an equal World
     // revision: nothing was asked of this owner in between.
     [[nodiscard]] std::uint64_t answers() const noexcept {return answers_;}
@@ -714,6 +733,28 @@ public:
         motion_share_=steps;return true;
     }
     [[nodiscard]] std::uint32_t motion_share() const noexcept {return motion_share_;}
+    // General strength, for the whole World: see object_shard_strain.hpp. Turning it on
+    // takes the World as it stands for the drawing. It is asked every few ticks, on the
+    // thread that ran the tick, and only while something changed.
+    static constexpr std::uint32_t kStrainEvery = 4;
+    static constexpr std::uint32_t kStrainSettles = 8; // Answers a new World has to come to rest in.
+    void set_strength(bool on);
+    void strain_tick() {if (strength_ && !quarantined_) answer_strain();}
+    // What is published: safe to read while the next answer is being worked out.
+    [[nodiscard]] const StrainField& strain() const noexcept {return strain_;}
+    [[nodiscard]] float strain_at(std::int64_t x,std::int64_t y) const {beside_.wait();return strain_.at(x,y);}
+    void strain_strike(std::int64_t x,std::int64_t y,float weight) {strain_stands();if (strength_) strain_.strike(x,y,weight);}
+    void strain_stands() {beside_.wait();strain_.settled();} // An edit or a blow ends the settling.
+    void strain_taken() noexcept {strain_.taken();}
+    // What stands on the canvas right now, one bit a cell, 64 by 64 a tile. Loose pieces are not in it.
+    [[nodiscard]] std::span<const std::array<std::uint64_t,64>> standing_rows() const noexcept {return tile_rows_;}
+    void set_burst(float at) {if (world_ && world_->object_shard_mutations_) world_->object_shard_mutations_->set_burst(at);}
+    [[nodiscard]] std::span<const MutationJournal::Burst> take_bursts() {
+        if (world_ && world_->object_shard_mutations_) world_->object_shard_mutations_->take_bursts(bursts_); else bursts_.clear();
+        return bursts_;
+    }
+    // Cells to break so that loose parts too large for one piece come down in several.
+    [[nodiscard]] std::vector<std::pair<std::int64_t,std::int64_t>> oversize_seams() const;
     void set_speck_pace(std::uint32_t ticks) noexcept {speck_pace_=attached_ ? ticks : 0U;}
     // A part of at most this many cells that comes off turns to native rubble there
     // and then, and never takes a body. Zero, the default, makes a body of each.
@@ -725,6 +766,10 @@ public:
     // lagging. Each is fixed ground to the solver, so one can hold up a floor. Read
     // only; row order.
     [[nodiscard]] std::vector<std::pair<std::int64_t,std::int64_t>> loose_specks(std::uint32_t limit) const;
+    // What is solid of the loose pieces within `radius` of a World point turns to rubble
+    // where it is, and each piece goes on as what is left of it. Returns how many cells.
+    // A piece whose last change physics has yet to take is left for the next blast.
+    [[nodiscard]] std::uint32_t blast_pieces(double x,double y,double radius);
     [[nodiscard]] Result set_contact_arrest(bool enabled,double restitution,std::uint32_t limit=kContactArrestLimit);
     // Displacement block, armed by the one caller that can restore the solver's
     // pose afterwards (mechanical_segment_commit). An owner whose attempted pose
@@ -739,6 +784,11 @@ public:
     // room at all does it still go there. The compact debris route keeps the default.
     void set_keep_sides(bool enabled) noexcept {keep_sides_=enabled && attached_;}
     [[nodiscard]] bool keep_sides() const noexcept {return keep_sides_;}
+    // A piece covers every World cell it touches, so a vessel full to the brim holds a row
+    // less as soon as it moves by a part of a cell. By default matter with nowhere to go
+    // stops the piece. With this on it escapes instead, and is booked as destroyed.
+    void set_vent(bool enabled) noexcept {vent_=enabled && attached_;}
+    [[nodiscard]] bool vents() const noexcept {return vent_;}
     void set_displacement_block(bool enabled) noexcept {displacement_block_enabled_=enabled && attached_;}
     [[nodiscard]] bool displacement_block_enabled() const noexcept {return displacement_block_enabled_;}
     static constexpr double kDisplacementBlockRetained=0.5;
@@ -1061,6 +1111,16 @@ private:
     } native_edit_{};
     [[nodiscard]] bool native_edit_owners_current() const noexcept;
     [[nodiscard]] Result apply_geometry_ack(const Acknowledgement& receipt);
+    void answer_strain();
+    StrainField strain_;
+    std::vector<MutationJournal::Burst> bursts_;
+    // One helper for work that reads and writes only its own values, done beside the owner's
+    // next steps. It touches no World, no Godot API and no other member. Declared after what
+    // it works on, so it is joined first.
+    mutable Beside beside_;
+    std::vector<std::array<std::uint64_t,64>> strain_rows_;
+    std::vector<std::uint32_t> strain_bodies_;
+    bool strength_{};
     [[nodiscard]] Result write_authored_world_cell(std::int64_t x,std::int64_t y,Payload value);
     struct DiagnosticObstructionInjection {
         bool active{};
@@ -1100,9 +1160,45 @@ private:
         double x{},y{},rotation{};
         std::uint64_t serial{}; // Unique to one rasterisation, never reused.
         bool valid{};
-        std::vector<std::uint32_t> cells;
+        struct Run {std::uint32_t at{},count{};}; // Neighbouring carriers of one row.
+        std::vector<Run> runs;
+        std::size_t cells{};
+        [[nodiscard]] bool cover(std::uint32_t at,std::uint32_t count,std::uint32_t width) noexcept {
+            cells+=count;
+            if (!runs.empty() && runs.back().at+runs.back().count==at && at%width!=0) {runs.back().count+=count;return true;}
+            if (runs.size()==runs.capacity()) return false;
+            runs.push_back({at,count});return true;
+        }
     };
     std::vector<BodyRaster> body_rasters_;
+    // The painted list cut into row bands of like size, for the idle World's workers.
+    struct Band {std::uint32_t low{},high{};std::size_t first{},count{},loose{},hard{},overlaps{},out{};};
+    static constexpr std::size_t kBands=24,kWorthBands=16384;
+    std::array<Band,kBands> bands_{};
+    std::size_t band_count_{};
+    std::uint32_t mask_low_{UINT32_MAX},mask_high_{};
+    template <typename Work> void share(std::size_t jobs,Work& work) const {
+        const auto run=[](void* self,std::size_t job) noexcept {(*static_cast<Work*>(self))(job);};
+        if (jobs>1 && world_->run_owner_tasks(jobs,&work,run)) return;
+        for (std::size_t job=0;job<jobs;++job) work(job);
+    }
+    void paint_run(std::uint32_t at,std::uint32_t count,std::uint16_t id) noexcept;
+    void clear_painted() noexcept;
+    // The accepted list as bits, so what a motion vacates is old and not new, by the word.
+    std::vector<std::uint64_t> accepted_words_;
+    std::uint32_t accepted_low_{UINT32_MAX},accepted_high_{};
+    // Whether a square of 16 cells had any cell free to take, read once a plan. Plans only
+    // use room up, so a square without any never needs a second look.
+    struct Room {std::uint64_t plan{};bool any{};};
+    std::vector<Room> room_;
+    std::uint64_t room_plan_{};
+    [[nodiscard]] bool room_near(std::int64_t x,std::int64_t y,int radius);
+    [[nodiscard]] bool list_painted();
+    // The rasterisations the painted list was made of, while it stands. Bodies that all lie
+    // still need no second painting.
+    std::vector<std::uint64_t> painted_rasters_;
+    bool painted_{};
+    std::vector<std::uint8_t> still_; // By body slot: covers what it covered when last accepted.
     std::vector<Outcome> raster_verdicts_; // One a slot, from the last draw_rasters.
     std::vector<std::uint32_t> raster_jobs_;
     std::uint64_t raster_serial_{};
@@ -1160,17 +1256,20 @@ private:
     // more: enough to cross a small room, too little to walk a heap for a pebble.
     static constexpr std::uint32_t kGrainHeap=24;
     std::vector<std::uint32_t> crowded_; // Displaced cells with no room on their own side, this plan.
-    bool keep_sides_{};
+    std::vector<std::array<double,3>> overlap_centres_; // Of one piece's rectangles in the World, with the radius around each.
+    bool keep_sides_{},vent_{};
+    std::vector<std::uint32_t> vented_; // Displaced cells that found no room anywhere, this plan.
     std::uint32_t shed_cells_{};
     bool geometry_together_{};
     std::vector<std::uint64_t> terrain_since_; // One after the tick a tile first differed from its cover, or 0.
     bool terrain_waits_{},survey_now_{true};
+    std::uint32_t survey_share_{},survey_behind_{};
     std::uint64_t survey_tick_{};
     std::uint32_t speck_pace_{};
     void shatter_specks();
     std::uint64_t answers_{};
     [[nodiscard]] bool survey_waits() const noexcept;
-    std::uint32_t survey_step();
+    std::uint32_t survey_step(std::uint32_t budget);
     std::uint32_t motion_share_{1};
     [[nodiscard]] contact::Envelope motion_envelope(const contact::MotionDomain& domain) const noexcept;
     std::array<std::uint32_t,3> rubble_keep_{100,100,100};

@@ -252,12 +252,14 @@ func set_presentation(patch: Dictionary) -> bool:
 		last_error = "Strata has not been initialized."
 		return false
 	for key: Variant in patch:
-		if key not in Document.PRESENTATION_KEYS and key != "growth":
+		if key not in Document.PRESENTATION_KEYS and key not in Document.OPTIONAL_KEYS:
 			last_error = "Unknown Strata presentation field."
 			return false
 	var candidate := _document.duplicate(true)
 	for key: Variant in patch: candidate.presentation[key] = patch[key]
 	if candidate.presentation.get("growth","") == "": candidate.presentation.erase("growth")
+	if candidate.presentation.get("back_walls","") in ["","near"]: candidate.presentation.erase("back_walls")
+	if candidate.presentation.get("keep_walls",[]).is_empty(): candidate.presentation.erase("keep_walls")
 	last_error = Document.validate(candidate)
 	if not last_error.is_empty(): return false
 	_document = candidate

@@ -975,6 +975,10 @@ production-default promotion.
 | How many loose pieces can there be, and how large? | [Limits](../architecture/objectshard-under-collapse.md#what-are-the-limits) |
 | How do I make oil, acid or lava fall fast and find their level? | [Quick liquids](../architecture/quick-liquids.md#why-did-oil-acid-and-lava-look-slow) |
 | How do plants cling to a Strata layer, or fall when their floor goes? | [Growth in mid-air](../architecture/quick-liquids.md#what-does-growth-do-when-its-room-has-gone) |
+| How do I make any map breakable? | [The switch](../operations/breakable-worlds.md#how-do-i-make-a-map-breakable) |
+| Which breakable worlds are there? | [Worlds](../operations/breakable-worlds.md#which-worlds-were-made-for-it) |
+| How does the engine decide what gives way? | [General strength](../operations/breakable-worlds.md#how-is-it-decided-what-gives) |
+| How do I draw a new breakable world? | [Drawing](../operations/breakable-worlds.md#how-were-the-worlds-drawn-and-how-do-i-add-one) |
 | How much of what breaks is left as rubble? | [Going back](../architecture/objectshard-under-collapse.md#how-does-a-piece-go-back-to-the-world) |
 
 [Collapse Theatre questions](retrieval-questions-collapse-theatre.json) are additive.

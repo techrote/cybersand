@@ -8,6 +8,7 @@ from unittest.mock import patch
 import collapse_successor as collapse
 import compatibility as guard
 import expansion_successor as expansion
+import world_successor
 
 CATALOGUE = "materials/catalogue/catalogue.json"
 
@@ -20,18 +21,23 @@ class SourceBoundary(unittest.TestCase):
         for name in (*expansion.inputs(guard), str(guard.LOCK)):
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes((guard.ROOT / name).read_bytes())
+            # This boundary belongs to the source merged with the theatre; the working tree has moved on.
+            target.write_bytes((world_successor.predecessor_root(guard.ROOT) / name).read_bytes())
         self.changed = copy.deepcopy(collapse.CHANGED)
         patcher = patch.object(collapse, "CHANGED", self.changed)
         patcher.start(); self.addCleanup(patcher.stop)
 
-    def check(self): return guard.check(self.root, baseline_repository=guard.ROOT)
+    def check(self):
+        lock = guard.read_lock(self.root / guard.LOCK)
+        with guard._retained_history(guard.ROOT):
+            targets = guard.admitted_transitions(lock, guard.REVIEWED_TRANSITIONS, guard.ROOT, as_of=guard.RENAISSANCE_PREDECESSOR)
+            return collapse.check(self.root, lock, targets, guard.ROOT, guard)
 
     def refuse(self, message):
         with self.assertRaisesRegex(guard.CompatibilityError, message): self.check()
 
     def test_committed_source_passes_over_the_unchanged_expansion_gate(self):
-        value = self.check()["identity_successor"]
+        value = self.check()
         prior = value["prior_identity_successor"]
         self.assertEqual((value["mission"], prior["mission"], prior["prior_identity_successor"]["mission"]),
                          ("COLLAPSE-THEATRE-24", "MATERIAL-EXPANSION-23", "MEGAFLORA-002"))
