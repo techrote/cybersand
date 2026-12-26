@@ -10,10 +10,10 @@ layout(set = 0, binding = 2) uniform sampler2D look_lut;
 layout(set = 0, binding = 3) uniform sampler2D shading;     // five texels a material, see material_shading.gd
 layout(set = 0, binding = 4, rgba16f) uniform image2D cue;  // xy slope, z: thinness, depth or density, w kind (0.97: use the drawn picture for relief)
 layout(set = 0, binding = 5, rgba16f) uniform image2D lit;  // rgb light arriving, a: 0 lit by others .. 1 shines by itself (0.76..1 carries its flicker), 0.5 vista
-layout(set = 0, binding = 6, rgba16f) uniform image2D way;  // xyz direction it mostly comes from, a material / 255
+layout(set = 0, binding = 6, rgba16f) uniform image2D way;  // xyz direction it mostly comes from, a (material, + 256 on the dressing) / 255
 layout(set = 0, binding = 7, rgba16f) uniform image2D tile_colour; // world-anchored, one per 16 x 16 cells
 layout(set = 0, binding = 8, rgba16f) uniform image2D tile_place;  // xy centre inside the tile, z strength
-layout(set = 0, binding = 9) uniform sampler2D dress_cells;  // the dressing plane, exactly on the Play grid
+layout(set = 0, binding = 9) uniform sampler2D dress_cells;  // the dressing plane, on the Play grid but for its parallax, see Push.dress
 layout(set = 0, binding = 10) uniform sampler2D dress_looks;
 layout(set = 0, binding = 11) uniform sampler2D wall_cells;  // the back walls, on their own grid: they slide against Play by whole pixels, not cells
 layout(set = 0, binding = 12) uniform sampler2D wall_looks;
@@ -24,6 +24,7 @@ layout(set = 0, binding = 16, std430) readonly buffer Lamps { vec4 count; vec4 r
 layout(push_constant, std430) uniform Push {
 	ivec2 origin; ivec2 size; ivec2 world; int stage; int layers;      // layers: 1 Play looks, 2 dressing, 4 its looks, 8 walls, 16 their looks
 	vec2 torch; float torch_on; float shadow; ivec2 wall_origin; float settle; float clock;
+	ivec2 dress; ivec2 spare;                                         // whole cells the dressing sits from the Play grid; the rest of a cell is for the last step
 } push;
 const int TILE = 16, REACH = 6;
 const ivec2 STEP[4] = ivec2[](ivec2(1, 0), ivec2(0, 1), ivec2(-1, 0), ivec2(0, -1));
@@ -144,15 +145,17 @@ ivec4 front(ivec2 p) {
 	p = clamp(p, ivec2(0), push.world - 1);
 	vec2 c = texelFetch(cells, p, 0).rg; int m = byte_of(c.r), look = 0;
 	if (m != 0) { if (on(1)) look = byte_of(texelFetch(looks, p, 0).r); return ivec4(m, 0, look != 0 ? look : m >= 198 ? m : 0, byte_of(c.g)); }
-	if (on(2)) {
-		c = texelFetch(dress_cells, p, 0).rg; m = byte_of(c.r);
-		if (m != 0) { if (on(4)) look = byte_of(texelFetch(dress_looks, p, 0).r); return ivec4(m, 1, look != 0 ? look : m >= 198 ? m : 0, byte_of(c.g)); }
+	ivec2 q = p - push.dress;
+	if (on(2) && all(greaterThanEqual(q, ivec2(0))) && all(lessThan(q, push.world))) {
+		c = texelFetch(dress_cells, q, 0).rg; m = byte_of(c.r);
+		if (m != 0) { if (on(4)) look = byte_of(texelFetch(dress_looks, q, 0).r); return ivec4(m, 1, look != 0 ? look : m >= 198 ? m : 0, byte_of(c.g)); }
 	}
 	return ivec4(0, 2, 0, 0);
 }
 ivec4 cell_of(ivec2 p, bool back) { return back ? behind(p) : front(p); }
 int play_at(ivec2 p) { return byte_of(texelFetch(cells, clamp(p, ivec2(0), push.world - 1), 0).r); }
-float height_at(ivec2 p, int row, vec4 surface) { return look_surface(int(surface.x + 0.5), vec2(p), surface.y, surface.w) * surface.z; }
+ivec2 carried = ivec2(0);                                  // what is drawn on the dressing stays on it when that slides
+float height_at(ivec2 p, int row, vec4 surface) { return look_surface(int(surface.x + 0.5), vec2(p - carried), surface.y, surface.w) * surface.z; }
 
 vec3 shine(ivec4 f);
 // ---- the surface a material is made of. Height -1..1 in x, warmth in y; whole cells, fixed to the canvas.
@@ -216,7 +219,7 @@ vec2 skin_at(int k, vec2 p, float s) {
 }
 // Broad weather and wear, from where the surface sits: rubbed at the corners, streaked under them, dark deep inside.
 vec4 skin_of(ivec2 p, ivec4 f, bool back, float kind, inout vec2 slope) {
-	vec4 a = trait(f.x, 5), b = trait(f.x, 6); vec2 q = vec2(p); float tone = 1.0, warm = 0.0, deep = 0.0; int k = f.z != 0 && f.z != f.x ? 0 : int(a.x + 0.5);          // an authored look keeps the surface its author chose
+	vec4 a = trait(f.x, 5), b = trait(f.x, 6); vec2 q = vec2(p - carried); float tone = 1.0, warm = 0.0, deep = 0.0; int k = f.z != 0 && f.z != f.x ? 0 : int(a.x + 0.5);          // an authored look keeps the surface its author chose
 	if (k == 24) {                                         // a tube: hot along the middle, coloured at its glass
 		int edge = 4, open = 0; for (int d = 0; d < 4; ++d) open += int(cell_of(p + STEP[d], back).x != f.x);
 		if (open > 1) return vec4(1.12, 0.0, -3.0, 0.0);       // lettering is all filament
@@ -244,10 +247,11 @@ vec4 skin_of(ivec2 p, ivec4 f, bool back, float kind, inout vec2 slope) {
 }
 void surface_stage(ivec2 at, bool back) {
 	ivec2 p = (back ? push.wall_origin : push.origin) + at; ivec4 f = cell_of(p, back); float kind = kind_of(f.x); vec4 o = vec4(0.0, 0.0, 0.0, kind);
+	carried = !back && f.y == 1 ? push.dress : ivec2(0);
 	if (!back && f.y == 2) { imageStore(cue, at, vec4(0.0, 0.0, 0.0, -1.0)); return; }          // look at the wall instead
 	if (is_leaf(kind)) {
 		// Leaves: clumps with a rounded face, softened at the outline, and a measure of how thin the growth is.
-		vec2 q = vec2(p); const float E = 0.9;
+		vec2 q = vec2(p - carried); const float E = 0.9;
 		vec2 slope = vec2(value_noise((q + vec2(E, 0.0)) / 4.2) - value_noise((q - vec2(E, 0.0)) / 4.2), value_noise((q + vec2(0.0, E)) / 3.4) - value_noise((q - vec2(0.0, E)) / 3.4)) * 1.5;
 		slope += (vec2(cheap_hash(q), cheap_hash(q + vec2(7.0, 3.0))) - 0.5) * 0.5; float open = 0.0;
 		for (int y = -2; y <= 2; ++y) for (int x = -2; x <= 2; ++x) { float out_ = is_leaf(kind_of(cell_of(p + ivec2(x, y), back).x)) ? 0.0 : 1.0; open += out_; slope += vec2(x, y) * out_ * 0.045; }
@@ -273,7 +277,7 @@ void surface_stage(ivec2 at, bool back) {
 		// A heap of grain is one soft body: its slope is the slope of the pile, three cells deep, plus the grain.
 		vec2 slope = vec2(0.0);
 		for (int y = -3; y <= 3; ++y) for (int x = -3; x <= 3; ++x) { float k = kind_of(play_at(p + ivec2(x, y))); if (k < 0.6) slope += vec2(x, y) / (2.0 + float(x * x + y * y)); }
-		o.xy = clamp(slope * 0.24, vec2(-1.2), vec2(1.2)) + (vec2(cheap_hash(vec2(p)), cheap_hash(vec2(p) + vec2(7.0, 3.0))) - 0.5) * 0.55;
+		o.xy = clamp(slope * 0.24, vec2(-1.2), vec2(1.2)) + (vec2(cheap_hash(vec2(p - carried)), cheap_hash(vec2(p - carried) + vec2(7.0, 3.0))) - 0.5) * 0.55;
 	} else if (kind > 0.4) {
 		// Liquid: how far below its open surface, for the mirror and the bright line. 0 means deep.
 		for (int k = 1; k <= 30; ++k) {
@@ -315,7 +319,7 @@ void tile_stage(ivec2 at) {
 	for (int y = 0; y < TILE; ++y) for (int x = 0; x < TILE; ++x) {
 		ivec4 f = front(tile * TILE + ivec2(x, y)); if (f.y > 1) continue;                      // back walls and the vista do not light the room
 		vec3 glow = shine(f); float s = max(glow.r, max(glow.g, glow.b));
-		if (f.x >= 77 && f.x <= 80) glow *= flicker(tile);
+		if (f.x >= 77 && f.x <= 80) glow *= flicker(f.y == 1 ? (tile * TILE + ivec2(x, y) - push.dress) / TILE : tile);   // a sign stutters by its own place, not by where it slides
 		colour += glow; centre += (vec2(x, y) + 0.5) * s; total += s;
 	}
 	vec4 was_colour = imageLoad(tile_colour, tile), was_place = imageLoad(tile_place, tile);
@@ -367,7 +371,7 @@ void light_stage(ivec2 at) {
 	// Soft shoulder by the brightest channel, so strong light keeps its hue and a wall beside a furnace is never blank.
 	sum /= 1.0 + 1.35 * max(sum.r, max(sum.g, sum.b));
 	ivec4 f = front(p); vec3 own = shine(f); float self = clamp(max(own.r, max(own.g, own.b)) * 1.1, 0.0, 0.74);
-	if (f.x >= 77 && f.x <= 80) self = 0.76 + 0.24 * (f.y < 2 ? flicker(home) : 1.0);
+	if (f.x >= 77 && f.x <= 80) self = 0.76 + 0.24 * (f.y == 1 ? flicker((p - push.dress) / TILE) : f.y == 0 ? flicker(home) : 1.0);
 	if (f.y == 2) {
 		// The back wall is a little way off: what stands in front throws a soft shadow down and to the right of it.
 		float cast_ = 0.0; for (int r = 1; r <= 7; ++r) cast_ += float(front(p - ivec2(r, r)).y < 2) * (1.0 - float(r) / 8.0) * 0.2;
@@ -375,7 +379,7 @@ void light_stage(ivec2 at) {
 		imageStore(lit, at, vec4(sum, clamp(cast_, 0.0, 1.0))); imageStore(way, at, vec4(weight > 0.0001 ? from / weight : vec3(0.0, 0.0, 1.0), 0.0)); return;
 	}
 	imageStore(lit, at, vec4(sum, f.y == 2 ? 0.5 : abs(self - 0.5) < 0.004 ? 0.51 : self));
-	imageStore(way, at, vec4(weight > 0.0001 ? from / weight : vec3(0.0, 0.0, 1.0), float(f.x) / 255.0));
+	imageStore(way, at, vec4(weight > 0.0001 ? from / weight : vec3(0.0, 0.0, 1.0), float(f.x + (f.y == 1 ? 256 : 0)) / 255.0));      // 256 more on the dressing
 }
 void main() {
 	ivec2 at = ivec2(gl_GlobalInvocationID.xy);

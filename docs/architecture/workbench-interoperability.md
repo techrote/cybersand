@@ -774,6 +774,16 @@ while tests under the editor binary passed. Check the actual release
 button as well as the script. The isolated guest must draw the installed
 World and the editor must resume at the same tick and pilot after return.
 
+Since 26 December 2026 the copy opens with the editor's renderer and light.
+It used to open unlit in the compatibility renderer whatever the editor
+showed. When Breakable is on in the editor, Test is available and the copy
+breaks too, including after Again. Jobs finished before the copy became
+breakable are not counted. The look travels in `look.json` beside the start,
+and anything but a known renderer is ignored. A result from a breakable copy
+counts only while its size, machines, jobs and surveys are those that were sent. Checking a large layered start
+is one pass over its boxes: Put the Kettle On opens a copy in 14 seconds
+where it took 34.
+
 Run the desktop runner groups playtest and harbour-pace, plus pace and
 measure-shared. The save pair draws a custom Wisp delivery and reopens
 the same bytes in a different process. The four harbour arms repeat a

@@ -18,6 +18,10 @@ const CLOSE := "return.request"
 const PROGRESS := "startup.json"
 const MAX_START := 20 * 1024 * 1024
 const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
+# How the editor shows the start: renderer, light and Breakable. Presentation and one switch
+# only; the start itself is the digest-checked copy beside it.
+const LOOK := "look.json"
+const RENDERERS := {"vulkan":["forward_plus","mobile"],"d3d12":["forward_plus","mobile"],"opengl3":["gl_compatibility"],"opengl3_angle":["gl_compatibility"]}
 var _survey := -1
 var _interval := 0
 var _target := {}
@@ -46,6 +50,11 @@ var _linked: Array = []
 var _generation := 0
 var _start_pilot := 0
 var _closing := false
+# A copy that breaks: Structures takes the World over after the start is accepted, and Again
+# makes a new Main. What was accepted then waits in the tree for the Main that follows.
+const RUN := &"workbench_test_play_run"
+var _breaks := false
+var _map := {}
 
 
 static func _project() -> String:
@@ -88,6 +97,16 @@ static func _hex(value: String, length: int) -> bool:
 	return true
 
 
+static func _look(root: String) -> Dictionary:
+	var file := FileAccess.open(root.path_join(LOOK),FileAccess.READ)
+	if file == null or file.get_length() > 2048: return {}
+	var look: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if not look is Dictionary or not RENDERERS.has(look.get("driver")) or look.get("method") not in RENDERERS[look.driver] \
+			or not look.get("light") is Dictionary or not look.get("breakable") is bool: return {}
+	return look
+
+
 static func _guest_folder(token: String) -> String:
 	# Verify where this engine actually resolved user:// before any Workbench
 	# settings are opened. Reject platforms ignoring the private profile.
@@ -120,7 +139,8 @@ static func _boot(key: String, parts: PackedStringArray) -> int:
 	var args := _process_args(root.path_join("play.log"))
 	if parts[3] == "verify": args.append("--headless")
 	else:
-		args.append_array(PackedStringArray(["--rendering-method","gl_compatibility","--rendering-driver","opengl3",
+		var look := _look(root)
+		args.append_array(PackedStringArray(["--rendering-method",look.get("method","gl_compatibility"),"--rendering-driver",look.get("driver","opengl3"),
 			"--windowed","--resolution","1280x720","--single-window"]))
 	args.append_array(PackedStringArray(["--",GAME+key]))
 	if Panorama.enabled(): args.append("--panorama")
@@ -164,6 +184,7 @@ func mount(bench: Control) -> void:
 	child = get_tree().has_meta(META)
 	if child:
 		wb.actions.register_action("play.return","Return to editor","Discard this test copy and keep the original editor.",return_to_editor)
+		if get_tree().has_meta(RUN): _resume.call_deferred(get_tree().get_meta(RUN))
 	else:
 		wb.actions.register_action("play.test","Test authored start…",
 			"Open a disposable Workbench. Close it to resume painting. Uses saved-start settings, not live state.",request,reason)
@@ -183,7 +204,8 @@ func reason() -> String:
 		return "Pause the editor and wait for its acknowledgement."
 	if wb._camera_gesture_active() or wb._pan or wb._stream.button_pressed:
 		return "Finish the gesture or stop the source first."
-	if wb.host.workbench_mechanical_active() or wb._mechanical_owner_retired():
+	# Breakable holds the World for the author too, but the test starts from the authored copy.
+	if (wb.host.workbench_mechanical_active() and not breaking()) or wb._mechanical_owner_retired():
 		return "Test play starts from a map without a Structures lease."
 	if wb.host.physical_actor_session != null and wb.host.physical_actor_session.has_tracked_cargo():
 		return "Deposit the tracked cargo before test play."
@@ -194,6 +216,10 @@ func reason() -> String:
 	if not draft.is_empty(): return draft
 	var blocked: String = wb._save_block_reason()
 	return wb.authored_world_change_block_reason() if blocked.is_empty() else blocked
+
+
+func breaking() -> bool:
+	return is_instance_valid(wb.breakable) and wb.breakable.wanted and wb.breakable.awake
 
 
 func _stage(token: String) -> String:
@@ -223,6 +249,12 @@ func _stage(token: String) -> String:
 		return "Could not transfer the isolated authored document."
 	var digest := FileAccess.get_sha256(destination)
 	if digest.length() != 64: return "Could not verify the test copy."
+	# Without this file the test opens plainly, as it does where the editor's renderer is unknown.
+	var look := FileAccess.open(_root.path_join(LOOK),FileAccess.WRITE)
+	if look != null:
+		look.store_string(JSON.stringify({"driver":RenderingServer.get_current_rendering_driver_name(),
+			"method":RenderingServer.get_current_rendering_method(),"light":wb.lighting.values,"breakable":breaking()}))
+		look.close()
 	_identity = ".".join([token,digest,kind,"verify" if _probe else "play"])
 	if _survey>=0: _identity += ".%d.%d" % [_survey,_interval]
 
@@ -449,6 +481,39 @@ func _cleanup() -> bool:
 	return cleaned
 
 
+func _resume(run: Dictionary) -> void:
+	_identity = str(get_tree().get_meta(META))
+	_root = _guest_folder(_identity.get_slice(".",0))
+	_stages = run.stages
+	_linked = run.linked
+	_generation = run.generation
+	_start_pilot = run.start_pilot
+	_accepted = true
+	_breaks = run.breaks # An ordinary copy rebuilt by hand can be closed, but its result is not the start's.
+	_map = run.map
+	_dress()
+	set_process(true)
+
+
+# What makes a start this start: its size, machines, jobs and surveys. Not the paint, which a
+# test is free to change, and not who flies, which the jobs change.
+static func _map_of(setup: Dictionary) -> Dictionary:
+	var machines: Array = setup.actors.map(func(row: Dictionary) -> Dictionary:
+		var kept := row.duplicate(true)
+		kept.erase("control")
+		return kept)
+	return {"extent":Setup.extent_of(setup),"actors":machines,"jobs":setup.get(Setup.ROUTE_EVENTS,[]).duplicate(true),"surveys":setup.get(Setup.SURVEYS,[]).duplicate(true)}
+
+
+func _dress() -> void:
+	get_window().title = "CyberSand · Test play"
+	if not get_window().close_requested.is_connected(return_to_editor): get_window().close_requested.connect(return_to_editor)
+	var row: HFlowContainer = wb.workspace_layout.quick_actions
+	_return_button = wb._button(row,"Return to editor",return_to_editor)
+	_return_button.tooltip_text = "Discard this test copy"
+	row.move_child(_return_button,0)
+
+
 func start_child() -> bool:
 	if not child: return false
 	_identity = str(get_tree().get_meta(META))
@@ -469,6 +534,11 @@ func start_child() -> bool:
 		get_tree().quit(2)
 		return true
 	wb._name.text = "disposable-test"
+	var look := _look(_root)
+	if not look.is_empty():
+		wb.lighting.take(look.light)
+		wb.lighting.apply() # Kept in this copy's own profile, where Again finds it.
+		_breaks = look.breakable and not _probe
 	_stages = _record.setup.get(Setup.ROUTE_EVENTS,[]).duplicate(true)
 	if _stages.any(func(r: Dictionary) -> bool: return r.action=="survey"):
 		_linked = _record.setup[Setup.SURVEYS].duplicate(true)
@@ -481,12 +551,7 @@ func start_child() -> bool:
 		_target = _record.setup[Setup.SURVEYS][_survey].duplicate(true)
 
 	print("WORKBENCH_TEST_PLAY_STAGE decoded ",parts[2])
-	get_window().title = "CyberSand · Test play"
-	get_window().close_requested.connect(return_to_editor)
-	var row: HFlowContainer = wb.workspace_layout.quick_actions
-	_return_button = wb._button(row,"Return to editor",return_to_editor)
-	_return_button.tooltip_text = "Discard this test copy"
-	row.move_child(_return_button,0)
+	_dress()
 	_open.call_deferred()
 	return true
 
@@ -608,12 +673,16 @@ func _update_guest() -> void:
 		"overview":wb._camera.selected == 2 and host.current_view_size == Setup.extent_of(wb.applied),
 		"collapsed":wb.workspace_layout.collapsed and wb.workspace_layout.preset == "Play",
 		"can_return":is_instance_valid(back) and back.is_visible_in_tree() and not back.disabled,
+		"renderer":RenderingServer.get_current_rendering_driver_name(),"lit":bool(wb.lighting.values.on),
 		"isolated":true}
 	if not _publish(ACK,ack):
 		get_tree().quit(7)
 		return
 	_accepted = true
 	print("WORKBENCH_TEST_PLAY_STAGE tick ",host.latest_snapshot.tick_index)
+	_map = _map_of(wb.applied)
+	get_tree().set_meta(RUN,{"stages":_stages,"linked":_linked,"generation":_generation,"start_pilot":_start_pilot,"breaks":_breaks,"map":_map})
+	if _breaks: wb.breakable.want(true)
 	if _probe or _survey>=0: return_to_editor()
 
 
@@ -631,7 +700,8 @@ func _publish(filename: String, data: Dictionary) -> bool:
 
 func _handback() -> bool:
 	var host: Control = wb.host
-	if host._microscenario_request_serial != _serial or host.last_uploaded_world_generation != _generation \
+	# The World that breaks is another one than was accepted, but it has to be the same map.
+	if (_map_of(wb.applied) != _map if _breaks else host._microscenario_request_serial != _serial or host.last_uploaded_world_generation != _generation) \
 			or host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty() \
 			or wb.applied.get(Setup.ROUTE_EVENTS,[]) != _stages \
 			or (not _linked.is_empty() and wb.applied.get(Setup.SURVEYS,[])!=_linked): return false
@@ -650,12 +720,15 @@ func _handback() -> bool:
 		if (course.progress > 0 and not is_instance_valid(session)) or course.progress > _stages.size() \
 				or course.progress > course.receipts.size(): return false
 		if course._origin >= 0: origin = course._origin
-		for index: int in course.progress:
+		# Jobs done before the World was taken over belong to machines that are no more.
+		var counted: int = course.progress
+		if _breaks and course.receipts.slice(0,counted).any(func(row: Dictionary) -> bool: return row.epoch != session.epoch): counted = 0; origin = ticks
+		for index: int in counted:
 			var row: Dictionary = course.receipts[index]
 			if not row.accepted or row.epoch != session.epoch: return false
 			splits.append({"actor":row.actor,"action":row.action,"target":row.target,"tick":row.tick,"steps":row.steps})
-		if course.progress < _stages.size():
-			reason = ("Returned before " + str(_stages[course.progress].label))
+		if counted < _stages.size():
+			reason = ("Returned before " + str(_stages[counted].label))
 			if not course._queue.is_empty(): reason += " · action pending"
 			elif not course._held.is_empty(): reason += " · " + str(course._held)
 			elif wb.pilot_id() == 0: reason += " · no pilot"

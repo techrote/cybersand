@@ -621,6 +621,22 @@ static func _stamp_valid(stamp: Variant, size: Vector2i) -> bool:
 		return _integer(stamp[2],2,24) and _stamp_material(stamp[3])
 	return stamp.size() == 5 and _integer(stamp[2],1,size.x-int(stamp[0])) 		and _integer(stamp[3],1,size.y-int(stamp[1])) and _stamp_material(stamp[4])
 
+# The same answer for a whole list. A large layered map checks some fifty thousand boxes
+# several times while it opens, and five calls for each were most of that time.
+static func _stamps_valid(stamps: Array, size: Vector2i, boxes_only: bool = false) -> bool:
+	var known := {}
+	for stamp: Variant in stamps:
+		if stamp is Array and stamp.size() == 5:
+			var x: Variant = stamp[0]; var y: Variant = stamp[1]; var w: Variant = stamp[2]; var h: Variant = stamp[3]; var m: Variant = stamp[4]
+			if (x is int or x is float) and (y is int or y is float) and (w is int or w is float) and (h is int or h is float) and (m is int or m is float) \
+					and x >= 0 and y >= 0 and x < size.x and y < size.y and w >= 1 and h >= 1 and w <= size.x-x and h <= size.y-y \
+					and floor(x) == x and floor(y) == y and floor(w) == w and floor(h) == h and known.has(m): continue
+		elif boxes_only: return false
+		# Discs, a material met for the first time, and whatever is wrong.
+		if not _stamp_valid(stamp,size): return false
+		known[stamp[-1]] = true
+	return true
+
 # Rows a stamp can touch (the brush's coalesced-capacity estimate).
 static func stamp_rows(stamp: Array) -> int:
 	return int(stamp[3]) if stamp.size() == 5 else 2*int(stamp[2])+1
@@ -863,8 +879,7 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	if not value.edits is Array: return "Invalid starting paint history."
 	if check_starting_paint:
 		if value.edits.size() > MAX_STAMPS: return "Starting paint capacity exhausted."
-		for stamp: Variant in value.edits:
-			if not _stamp_valid(stamp,size): return "Invalid brush stamp."
+		if not _stamps_valid(value.edits,size): return "Invalid brush stamp."
 	if not value.source is Array or (not value.source.is_empty() and (value.source.size() != 3 or not _integer(value.source[0],0,size.x-4) or not _integer(value.source[1],0,size.y-24) or not _material(value.source[2],true))):
 		return "Place the entire 4 × 24 powder source inside the canvas."
 	if not value.liquid_policy is Array or value.liquid_policy.is_empty() or value.liquid_policy.size() > 4096:
