@@ -241,6 +241,8 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 [ObjectShard under collapse](architecture/objectshard-under-collapse.md) and
 [quick liquids and growth in mid-air](architecture/quick-liquids.md) for the engine work behind it.
 
+**Handoff, 26 December 2026:** [what is on main, where to launch and edit it, what is open](operations/handoff-2026-12-26.md), with the [material and authoring wishlist](../tools/worlds/MATERIAL-WISHLIST.md).
+
 **Breakable worlds — Experimental:** [the switch, the six worlds, the stress city, and how they are drawn](operations/breakable-worlds.md).
 
 **Cumulative mechanical reconciliation — Draft/HOLD:** [ordinary Workbench](architecture/cumulative-workbench-mechanics.md), [material ownership](architecture/workbench-mechanical-material.md), and [owner evaluation](operations/cumulative-mechanical-owner-evaluation.md) in [PR #894](https://github.com/techrote/cybersand/pull/894). No production default or owner acceptance change.

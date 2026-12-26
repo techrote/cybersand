@@ -2,7 +2,7 @@
 title: Breakable worlds
 status: Current
 document-kind: guide
-scope: The Breakable switch and the six breakable worlds in the Workbench; draft branch claude/skyscrapers
+scope: The Breakable switch and the six breakable worlds in the Workbench
 canonical-for: [breakable-world, general-strength, breakable-world-maps, world-sample-sheets, objectshard-stress-canvas, back-walls, fuel-bursts]
 last-reviewed: 2026-12-26
 related-documents: [../architecture/objectshard-under-collapse.md, collapse-theatre.md, ../reference/status-and-roadmap.md]
