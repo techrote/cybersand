@@ -264,6 +264,7 @@ static func _maps() -> Array[String]:
 		if id not in ids: ids.append(id)
 	for row: Array in Exemplars.MAPS:
 		if row[0] == "lastlift": ids.insert(1,row[0])
+		elif row[0] == "skyjack": ids.insert(2,row[0])
 		else: ids.append(row[0])
 	return ids
 
@@ -285,7 +286,7 @@ static func _guide(id: String) -> Array:
 	var row := _exemplar(id)
 	if not row.is_empty():
 		var structures: bool = "breakable" in row[1] or id.begins_with("stress")
-		return ["Exemplars · Structures" if structures else "Exemplars · Travel",row[2],"spillway" if structures else "wideworld"]
+		return ["Exemplars · Structures" if structures else "Exemplars · Travel",row[2],"skyjack" if id == "lastlift" else "lastlift" if structures else "wideworld"]
 	return GUIDES.get(id,["Travel","Explore this editable start.","wideworld"])
 
 
@@ -436,7 +437,7 @@ func _select(index: int) -> void:
 	_objective.text = guide[1]
 	_instructions.text = entry[1]
 	_tag.text += "    /    " + ("Wave Flow · temporary" if selected == "kettle" else "Session Water")
-	preview.visible = selected == "lastlift" or _exemplar(selected).is_empty()
+	preview.visible = selected in ["lastlift","skyjack"] or _exemplar(selected).is_empty()
 	_related.text = "Try next   →   " + str(_map(guide[2])[0])
 	_related.tooltip_text = "Preview the next challenge without loading it."
 	_detail.scroll_vertical = 0

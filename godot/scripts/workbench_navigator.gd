@@ -514,6 +514,7 @@ func drive_actions(mode: String) -> void:
 	var running: bool = wb.test_play.running()
 	_break.text = wb.breakable.caption()
 	_break.set_pressed_no_signal(wb.breakable.wanted)
-	_playtest.text = "Return · copy" if wb.test_play.child else "Testing…" if running else "Test copy"
+	_playtest.text = "Return · discard copy" if wb.test_play.child else "Testing…" if running else "Test copy"
+	_playtest.tooltip_text = "Discard this disposable copy and resume the editor." if wb.test_play.child else "Pause to try the authored start in a disposable player."
 	_playtest.disabled = not wb.test_play.child and (running or not wb.host.paused)
 	navigation.runs.text = wb.run_desk.shortcut.text

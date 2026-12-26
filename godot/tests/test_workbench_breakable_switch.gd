@@ -16,7 +16,8 @@ func exercise() -> bool:
 	if not await flicked(): return false
 	if not await blasts_reach_the_wreck(): return false
 	if not await a_layered_map(): return false
-	return await last_lift()
+	if not await last_lift(): return false
+	return await skyjack()
 
 
 ## Structures does not take a World with a wave driver. The switch says so, goes back, and
@@ -214,3 +215,25 @@ func last_lift() -> bool:
 	key(KEY_D,false)
 	print("LAST_LIFT ",ui.body_state(1).get("position")," turns ",ctl.completed_intervals," loose ",loose()," progress ",ui.route.progress)
 	return check(crossed and ui.route.progress == 1 and ctl.fault.is_empty(),"Scout reaches east dock after the cut")
+
+
+func skyjack() -> bool:
+	if not host.paused: ui.toggle_pause()
+	if not await until(func() -> bool: return host.paused and not ui.busy(),"ready to fly"): return false
+	if not await opens("skyjack"): return false
+	ui.breakable.radius = 14
+	if not check(ui.breakable.blast(Vector2i(220,252)),"release hatch"): return false
+	if host.paused: ui.toggle_pause()
+	await spend(55)
+	if not check(_loose().size()==1,"hatch on stop"): return false
+	key(KEY_W,true)
+	key(KEY_F,true)
+	await spend(84)
+	if not check(ui.route.progress==1 and ui.body_state(1).position.y>250,"Wisp against the loose hatch"): return false
+	for x: int in [242,260]:
+		if not check(ui.breakable.blast(Vector2i(x,258)),"break jammed lip"): return false
+		await spend(12)
+	var clear := await until(func() -> bool: return ui.route.progress==2 or ctl.completed_intervals>320,"clear shaft")
+	key(KEY_F,false)
+	key(KEY_W,false)
+	return check(clear and ui.route.progress==2 and ctl.fault.is_empty(),"Wisp flies through the opening")

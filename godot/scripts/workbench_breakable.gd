@@ -209,7 +209,7 @@ func _dress() -> void:
 		_button.set_pressed_no_signal(wanted)
 	if _bar == null and awake: _build()
 	if _bar == null: return
-	if not awake and _supports != null: _supports.hide()
+	if _supports != null: _supports.visible = awake and _inspect.button_pressed and not _busy_elsewhere()
 	_bar.visible = awake and not _busy_elsewhere()
 	if not _bar.visible: return
 	var loose: int = ctl().material._frame.get("shards",[]).filter(func(s: Dictionary) -> bool: return s.get("has_body",false)).size()

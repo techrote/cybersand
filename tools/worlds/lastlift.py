@@ -67,5 +67,42 @@ def last_lift():
     return m
 
 
+def skyjack():
+    """The hatch drops onto a stop. Break its loose lip to clear the flyer."""
+    m = Map('skyjack', 'Skyjack', 512, 512)
+    m.view = [0, 0, 512, 512]
+    m.par, m.fog = .12, .25
+    m.lighting = dict(ambient=.65, relief=1, shadow=.8)
+    m.about = 'Test with Breakable. Blast the left amber latch. W + F to the jam, then blast the loose lip twice to escape.'
+    p, d, b, f = m.P, m.D, m.B, m.F
+    sky(f, 0, 370, ('obsidian', 'wrought-iron', 'blue-conifer', 'mangrove-tree'), 38, 9)
+    f.ell(360, 94, 44, 44, 'brass-panel').ell(360, 94, 38, 38, 'terracotta-tile')
+    city(f, 372, 50, 36, 145, SOOT, (26, 51), .2)
+    p.rect(0, 414, 512, 98, DEEP)
+    ibeam(p, 0, 414, 512, 20, EDGE, SCORED)
+    for x in (90, 310):
+        p.rect(x, 252, 112, 162, MATTE)
+        ibeam(p, x, 246, 112, 10)
+        for y in range(264, 402, 36):
+            p.rect(x+8, y, 96, 28, SOOT)
+            lampstrip(d, x+12, y+3, 88, CY)
+        lattice(b, x+42, 247, x+42, 91, 22, EDGE, 3, 4)
+        lampstrip(d, x+36, 91, 34, AM)
+        p.rect(x+48, 414, 65, 4, CY)
+    for y in range(100, 363, 45):
+        d.line([(215, y+9), (239, y), (263, y+9)], CY, 2)
+    d.text(182, 49, 'SKYJACK', LED, 3)
+    d.text(209, 452, 'W  UP', AM, 3)
+    # A timber cantilever comes to rest on a separate rooted stop.
+    p.rect(202, 250, 38, 3, 'oak-timber').rect(214, 248, 9, 8, AM)
+    p.rect(240, 249, 61, 4, 'oak-timber').rect(240, 250, 61, 2, HAZ)
+    p.rect(266, 262, 44, 9, EDGE)
+    m.actor('pxf_wisp', 239, 389, assist='attitude')
+    m.step('Meet the hatch', 203, 254, 61, 36, 'Blast the left amber latch. Hold W + F and fly up to the jammed hatch.')
+    m.step('Break out', 155, 35, 212, 125, 'Blast the loose lip above Wisp twice, working right. Hold W + F through the opening.')
+    return m
+
+
 if __name__ == '__main__':
+    print(write(skyjack(), Path(__file__).resolve().parents[2]/'godot/data/exemplar_maps'))
     print(write(last_lift(), Path(__file__).resolve().parents[2]/'godot/data/exemplar_maps'))

@@ -341,6 +341,10 @@ func _spin(row: Control, caption: String, field: SpinBox, low: float, high: floa
 
 func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dictionary = {}) -> void:
 	host = controller
+	# The feature launcher can enter the ordinary Workbench without flags.
+	# Keep the standalone boat and flight entry points on their own defaults.
+	if not host.get_tree().has_meta("cybersand_pixelboats_start") and not host.get_tree().has_meta("pixelflyers_requested"):
+		_pilot_by_instance = true
 	pixel_flight.mount(self)
 	# No previous Art conversation or profile session is read at game startup.
 	_art_history_session = {"state":"no_session","source":"","error":""}
