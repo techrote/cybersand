@@ -26,30 +26,35 @@ func exercise() -> bool:
 	return check(ui.toggle_pause(),"pause") and await until(paused_publication,"settled")
 
 
-## A great World sends only its changed tiles to the card. What is there afterwards must be
-## the World's picture, cell for cell, and the one it blends from must be the last one.
+## A great World sends only its changed tiles to the card. What a shader reads there afterwards
+## must be the World's picture, cell for cell, and the one it blends from must be the last one.
 func tiles_are_the_picture() -> void:
 	const Tiles := preload("res://scripts/rd_material_publisher.gd")
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 20261226
-	for format: int in [Image.FORMAT_RG8,Image.FORMAT_R8]:
-		var size := Vector2i(1024,448)
-		var now := Image.create_empty(size.x,size.y,false,format)
-		var last: Image = now.duplicate()
-		var made: RefCounted = Tiles.create_pair(now,last)
-		if not check(made != null,"two pictures on the card"): return
-		var ways := {}
-		var same := true
-		for turn: int in 40:
-			last = now.duplicate()
-			var changed := PackedInt32Array()
-			# From nothing at all, over a few cells, to more than half of it.
-			for k: int in [0,1,3,12,2,90][turn%6]:
-				var box := Rect2i(dice.randi_range(0,size.x-1),dice.randi_range(0,size.y-1),dice.randi_range(1,150),dice.randi_range(1,60)).intersection(Rect2i(Vector2i.ZERO,size))
-				now.fill_rect(box,Color8(dice.randi_range(0,255),dice.randi_range(0,255),0))
-				changed.append_array(PackedInt32Array([box.position.x,box.position.y,box.size.x,box.size.y,0,0]))
-			if not check(made.publish(now,changed),"turn %d goes out" % turn): return
-			ways["whole" if int(made.last_update.copy_run_count) == 0 and int(made.last_update.updated_tiles) > 0 else "tiles"] = true
-			var device := RenderingServer.get_rendering_device()
-			same = same and device.texture_get_data(made.current.held,0) == now.get_data() and device.texture_get_data(made.previous.held,0) == last.get_data()
-		check(same and ways.size() == 2,"changed tiles make the same picture as the whole / %s" % str(ways.keys()))
+	var size := Vector2i(2048,1024)
+	var now := Image.create_empty(size.x,size.y,false,Image.FORMAT_RG8)
+	var last: Image = now.duplicate()
+	var made: RefCounted = Tiles.create_pair(now,last)
+	if not check(made != null,"two pictures on the card"): return
+	# Godot decides by the format alone which channel a shader finds a byte in. In an ordinary
+	# picture of two bytes a cell the second is green, nothing is blue and nothing see-through.
+	var seen := func(texture: Texture2D) -> PackedByteArray:
+		var image: Image = texture.get_image()
+		image.convert(Image.FORMAT_RGBA8)
+		return image.get_data()
+	var sizes := {}
+	var same := true
+	for turn: int in 36:
+		last = now.duplicate()
+		var changed := PackedInt32Array()
+		# From nothing at all, over a few cells, to all of it.
+		for k: int in [0,1,3,12,200,1][turn%6]:
+			var box := Rect2i(dice.randi_range(0,size.x-1),dice.randi_range(0,size.y-1),dice.randi_range(1,150),dice.randi_range(1,60)).intersection(Rect2i(Vector2i.ZERO,size))
+			if turn%6 == 5: box = Rect2i(Vector2i.ZERO,size)
+			now.fill_rect(box,Color8(dice.randi_range(0,255),dice.randi_range(0,255),0))
+			changed.append_array(PackedInt32Array([box.position.x,box.position.y,box.size.x,box.size.y,0,0]))
+		if not check(made.publish(now,changed),"turn %d goes out" % turn): return
+		sizes[int(made.last_update.submitted_bytes)] = true
+		same = same and seen.call(made.current) == seen.call(ImageTexture.create_from_image(now)) and seen.call(made.previous) == seen.call(ImageTexture.create_from_image(last))
+	check(same and sizes.size() >= 3,"changed tiles make the same picture as the whole / %s" % str(sizes.keys()))
