@@ -17,8 +17,12 @@ func _quiet() -> bool:
 
 
 func studio_case() -> void:
+	# A session may have begun with another water. The map still opens on the one it was built on.
+	ui.water_spray._set_wave(false)
+	host.workbench_water_options["workbench_wave_flow"] = false
 	if not check(ui.districts.create(),"open / "+str(ui.message)): return
 	if not await until(func() -> bool: return Setup.extent_of(ui.applied)==Kettle.EXTENT and paused_publication(),"installed"): return
+	check(host.microscenario_liquid_setup.get("workbench_wave_flow",false) and "Wave Flow" in ui._water_identity(host.tower_context),"opens on Wave Flow")
 	var layers: Node = ui.strata
 	if not check(ui.districts.visit(0),"frame Tin Row"): return
 	await settle()

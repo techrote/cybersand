@@ -94,7 +94,17 @@ func create() -> bool:
 		return wb.refuse("Leave the persistent profile before loading a new map.")
 	var made := Recipe.make(wb._liquids.bridge.default_liquid_policy())
 	if not made.errors.is_empty(): return wb.refuse(str(made.errors[0]))
-	if not wb.ensure_strata().load_document({"setup":made.setup, "document":made.document}): return false
+	# The canal, the lift at the weir and the pour were built on Wave Flow. A session opened
+	# with another water keeps it for its other maps: the Water Lab's switch puts it back.
+	var other_water := not bool(wb.host.workbench_water_options.get("workbench_wave_flow",false))
+	if other_water and wb.applied.is_empty(): # The first map of a session has no law to put aside.
+		wb.host.workbench_water_options["workbench_wave_flow"] = true
+		wb.water_spray._wave.set_pressed_no_signal(true)
+		wb.water_spray._update_wave_controls()
+	elif other_water: wb.water_spray._set_wave(true)
+	if not wb.ensure_strata().load_document({"setup":made.setup, "document":made.document}):
+		if other_water: wb.water_spray._set_wave(false)
+		return false
 	pending = wb._pending_request_serial
 	wb.message = "Building the city…"
 	return true
