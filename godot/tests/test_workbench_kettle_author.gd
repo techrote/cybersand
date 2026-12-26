@@ -1,0 +1,75 @@
+extends "res://tests/test_workbench_test_play.gd"
+## The tall map as an ordinary editable start: paint both planes, undo, redo,
+## save, change it, reopen it, and lend a copy to Test play.
+const Kettle = preload("res://scripts/workbench_kettle.gd")
+const LABEL := "kettle-author-test"
+const SPOT := Vector2i(300,520)
+
+
+func paused_publication() -> bool:
+	var snap: CyberSimulationSnapshot = host.latest_snapshot
+	return installed() and host.paused and snap != null and snap.paused and not ui.step_pending \
+		and int(host.simulation_worker.paint_state().get("tick",-1)) == int(snap.tick_index)
+
+
+func _quiet() -> bool:
+	return paused_publication() and not ui.paint_editor.busy() and ui._save_block_reason().is_empty()
+
+
+func studio_case() -> void:
+	if not check(ui.districts.create(),"open / "+str(ui.message)): return
+	if not await until(func() -> bool: return Setup.extent_of(ui.applied)==Kettle.EXTENT and paused_publication(),"installed"): return
+	var layers: Node = ui.strata
+	if not check(ui.districts.visit(0),"frame Tin Row"): return
+	await settle()
+	var original: Array = ui.applied.edits.duplicate(true)
+	var art: Dictionary = layers.document().duplicate(true)
+	var edit: Control = ui.paint_editor
+	if not check(layers.select_layer("play"),"Play target"): return
+	edit.select_material(Setup.WALL)
+	edit.select_tool("Brush")
+	if not await _click_canvas(SPOT): return
+	if not await until(func() -> bool: return ui.applied.edits!=original and edit.history_available("undo"),"paint Play"): return
+	var painted: Array = ui.applied.edits.duplicate(true)
+	if not check(edit.undo(),"undo Play") or not await until(func() -> bool: return edit.history_available("redo") and not edit.busy(),"undone"): return
+	check(ui.applied.edits==original,"Undo keeps every authored row")
+	if not check(edit.redo(),"redo Play") or not await until(func() -> bool: return edit.history_available("undo") and not edit.busy(),"redone"): return
+	var low := Vector2i(7800,1000)
+	var was: int = layers.layer_owner.material_at("scripted",low)
+	if not check(layers.select_layer("scripted"),"rear target"): return
+	if not check(layers.edit_cells("scripted",PackedInt32Array([low.x,low.y,Setup.BASALT])),"paint a rear plane at the far corner"): return
+	if not await until(_quiet,"rear plane painted"): return
+	check(layers.document()!=art and layers.undo_layer(),"undo rear plane / "+str(ui.message))
+	if not await until(_quiet,"rear plane undone"): return
+	check(layers.layer_owner.material_at("scripted",low)==was,"Undo restores the rear cell")
+	check(layers.redo_layer(),"redo rear plane / "+str(ui.message))
+	if not await until(_quiet,"rear plane redone"): return
+	if not check(layers.select_layer("play"),"back to Play"): return
+	ui._name.text = LABEL
+	var saved: Array = ui.applied.edits.duplicate(true)
+	var saved_art: Dictionary = layers.document().duplicate(true)
+	if not check(ui.save_setup(),"save / "+str(ui.message)): return
+	var file := Setup._path(LABEL)
+	var digest := FileAccess.get_sha256(file)
+	print("WW22 saved ",FileAccess.get_size(file)/1024," KiB")
+	var trial: Node = ui.test_play
+	var before := _editor()
+	if not check(ui.actions.invoke("play.test"),"Test play / "+str(ui.message)): return
+	var scratch: String = trial._root
+	if not await until(func() -> bool: return not trial.running(),"Test play returns"): return
+	await settle()
+	var result: Dictionary = trial.last_result
+	print("WW22 test play ",JSON.stringify(result).left(600))
+	check(result.get("ok",false) and result.get("isolated",false) and result.get("tick",0)>=3
+		and result.get("actors",0)==ui.applied.actors.size() and result.get("layered",false),"Tall copy ran in its own profile")
+	check(_editor()==before and not DirAccess.dir_exists_absolute(scratch),"Editor untouched, scratch gone")
+	if not await _click_canvas(SPOT+Vector2i(40,0)): return
+	if not await until(func() -> bool: return ui.applied.edits!=saved and paused_publication(),"change after saving"): return
+	var generation: int = host.last_uploaded_world_generation
+	if not check(ui.load_setup(),"reopen / "+str(ui.message)): return
+	if not await until(func() -> bool: return paused_publication() and host.last_uploaded_world_generation!=generation,"reopened"): return
+	await settle()
+	check(ui.applied.edits==saved and ui.strata.document()==saved_art and native_tick()==0,"Same ground and planes at tick zero")
+	check(ui.route._rows.size()==14 and ui.fieldwork.rows.size()==4 and ui.applied.actors.size()>=4,"Jobs, surveys and crew return")
+	check(FileAccess.get_sha256(file)==digest and saved==painted,"File unchanged by opening it")
+	completed = true

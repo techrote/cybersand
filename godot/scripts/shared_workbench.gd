@@ -160,6 +160,7 @@ var _start_in_scene := "--compose" in OS.get_cmdline_user_args() or _start_in_dr
 
 var goal: Control
 var wideworld: Node
+var districts: Node
 var fieldwork: Control
 
 var frontier: Node
@@ -594,6 +595,8 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	goal.mount(self)
 	wideworld = preload("res://scripts/workbench_wideworld_tour.gd").new()
 	wideworld.mount(self)
+	districts = preload("res://scripts/workbench_kettle_tour.gd").new()
+	districts.mount(self)
 	fieldwork = preload("res://scripts/workbench_fieldwork.gd").new()
 	fieldwork.mount(self)
 
@@ -688,6 +691,9 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	elif recovery.is_empty() and get_tree().get_meta("cybersand_aviary",false):
 		get_tree().remove_meta("cybersand_aviary")
 		Aviary.open.call_deferred(self)
+	elif recovery.is_empty() and get_tree().get_meta("cybersand_kettle",false):
+		get_tree().remove_meta("cybersand_kettle")
+		districts.create.call_deferred()
 	elif recovery.is_empty() and get_tree().get_meta("cybersand_wideworld",false):
 		get_tree().remove_meta("cybersand_wideworld")
 		wideworld.create.call_deferred("--wideworld-buffered" in OS.get_cmdline_user_args(),"--wideworld-signal" in OS.get_cmdline_user_args(),
@@ -2023,6 +2029,7 @@ func installed(candidate: Dictionary) -> void:
 	pixelboats.installed()
 	fieldwork.installed()
 	wideworld.installed(installed_request_serial,retained_cells)
+	districts.installed(installed_request_serial,retained_cells)
 	frontier.installed(installed_request_serial,retained_cells)
 
 	yard.installed(installed_request_serial)
@@ -2918,6 +2925,8 @@ func zoom_by(direction: int, local_anchor: Vector2 = Vector2.INF, fine_override:
 	for candidate: Vector2i in ZOOMS:
 		var size := candidate.min(extent)
 		if size not in choices: choices.append(size)
+	# A tall panorama gets one full-height step before the whole map.
+	if extent.x > 4096 and extent.y >= 1024: choices.append(Vector2i(1820,1024))
 	if extent not in choices: choices.append(extent)
 	var current_area: int = host.current_view_size.x * host.current_view_size.y
 	var next_size: Vector2i = host.current_view_size

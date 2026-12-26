@@ -1,8 +1,11 @@
 extends RefCounted
 
-## One experimental desktop shape, preserving the existing 2048² plane area.
-## A saved document cannot enable this option or expand its own admission.
+## Two experimental desktop shapes. The low one keeps the existing 2048² plane
+## area; the tall one is the native 8,388,608-cell maximum. A saved document
+## cannot enable this option or expand its own admission.
 const EXTENT := Vector2i(8192, 512)
+const TALL := Vector2i(8192, 1024)
+const EXTENTS := [EXTENT, TALL]
 
 
 static func enabled() -> bool:
@@ -12,4 +15,4 @@ static func enabled() -> bool:
 
 
 static func admits(extent: Vector2i) -> bool:
-	return extent == EXTENT and enabled()
+	return extent in EXTENTS and enabled()

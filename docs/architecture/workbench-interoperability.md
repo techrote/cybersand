@@ -610,6 +610,30 @@ Use the isolated evaluation player, Godot 4.7, Rapier 0.35.2 and
 native DLL 25f089c088e498fdfad94d604be3e2841da92f332f252ad51f980c273cf5e98f.
 This does not repair the Windows or Linux production provenance records.
 
+### Put the Kettle On
+
+**Local Windows experiment, 22 December 2026 · Wideworld22.**
+With `--panorama`, open Maps → Put the Kettle On or use `--kettle`. One
+8192 × 1024 World holds eight districts, four live pilots, fourteen radio
+jobs and four Fieldwork surveys. The original Wideworld and its starts are
+unchanged.
+
+* Scout clears burning magnesium from the road or cuts the timber hatch in
+  Tin Row and takes the low road beneath it. Both meet at Crane Court.
+* Wisp climbs the open shaft to the cistern. Pulling its plug fills the
+  canal far below. That lifts Runner over the line at the weir, lights the
+  sodium cups along the overhead flume and feeds the kettle.
+* Stoker follows the flume down to the kettle, drops the sodium and pours.
+  Without the rain Runner stops at the weir. Restart returns to tick zero.
+* The camera follows the current driver, because legs run past one screen.
+  A survey frames its subject. Resuming brings the driver back into view.
+* Route, water, machines and jobs live in `workbench_kettle.gd`. Each
+  district's art is its own `depth/workbench_kettle_<district>.gd`.
+  `KETTLE_ONLY=cut,kettle` loads only those while one is being drawn.
+* `test_workbench_kettle.gd` drives the route, `--low` the detour and
+  `--fail` the dry run. `test_workbench_kettle_author.gd` covers undo, save,
+  reopen and Test play. Save records the authored start, not live water.
+
 ### The Moon Is Overdue
 
 **Local Windows experiment, 21 December 2026 · Expedition21.**
