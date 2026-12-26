@@ -1,4 +1,4 @@
-extends Node
+extends "res://scripts/workbench_test_boot.gd"
 
 ## Keep the actual editor and both history owners paused. Test play is an
 ## ordinary fresh Workbench in a disposable profile. Only the bounded authored
@@ -6,22 +6,6 @@ extends Node
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Baseline = preload("res://scripts/workbench_material_baseline.gd")
 const Layers = preload("res://scripts/depth/workbench_layer_document.gd")
-const META := &"cybersand_test_play"
-const BOOT := "--workbench-test-boot="
-const GAME := "--workbench-test-child="
-const FOLDER := "workbench-test-play"
-const KINDS := ["ordinary","layered","generated","baseline"]
-const START := "authored.start"
-const ACK := "accepted.json"
-const RESULT := "result.json"
-const CLOSE := "return.request"
-const PROGRESS := "startup.json"
-const MAX_START := Layers.FILE_LIMIT
-const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
-# How the editor shows the start: renderer, light and Breakable. Presentation and one switch
-# only; the start itself is the digest-checked copy beside it.
-const LOOK := "look.json"
-const RENDERERS := {"vulkan":["forward_plus","mobile"],"d3d12":["forward_plus","mobile"],"opengl3":["gl_compatibility"],"opengl3_angle":["gl_compatibility"]}
 var _survey := -1
 var _interval := 0
 var _target := {}
@@ -34,6 +18,13 @@ var child := false
 var last_result := {}
 var result_serial := 0
 var _pid := -1
+var _writer: Thread
+var _started := 0
+var _cancelled := false
+var _stopping := false
+var _ready_frame := -1
+var _ready_sent := false
+var _usable := false
 var _root := ""
 var _identity := ""
 var _hold: AcceptDialog
@@ -68,125 +59,6 @@ func replaced() -> void:
 	get_tree().get_meta(RUN)["eligible"] = false
 
 
-static func _project() -> String:
-	return ProjectSettings.globalize_path("res://").trim_suffix("/")
-
-
-static func _process_args(log_path: String) -> PackedStringArray:
-	# The source runner needs a project directory. The release template
-	# resolves its adjacent project and rejects path overrides before boot.
-	var args := PackedStringArray()
-	if OS.has_feature("editor"):
-		args.append_array(PackedStringArray(["--path",_project()]))
-	args.append_array(PackedStringArray(["--log-file",log_path]))
-	return args
-
-
-static func _folder(token: String) -> String:
-	return OS.get_user_data_dir().path_join(FOLDER).path_join(token)
-
-
-static func _match(path: String, digest: String) -> bool:
-	var file := FileAccess.open(path,FileAccess.READ)
-	if file == null or file.get_length() <= 0 or file.get_length() > MAX_START: return false
-	file.close()
-	return FileAccess.get_sha256(path) == digest
-
-
-static func _valid(parts: PackedStringArray) -> bool:
-	if parts.size() not in [4,6]: return false
-	if parts.size()==6 and (not parts[4].is_valid_int() or str(int(parts[4]))!=parts[4] or int(parts[4])<0 \
-			or int(parts[4])>=Setup.MAX_SURVEYS or parts[5] not in ["60","180","360","720"]): return false
-	return _hex(parts[0],32) and _hex(parts[1],64) \
-		and parts[2] in KINDS and parts[3] in ["play","verify"]
-
-
-static func _hex(value: String, length: int) -> bool:
-	if value.length() != length: return false
-	for digit: String in value:
-		if digit not in "0123456789abcdef": return false
-	return true
-
-
-static func _look(root: String) -> Dictionary:
-	var file := FileAccess.open(root.path_join(LOOK),FileAccess.READ)
-	if file == null or file.get_length() > 16384: return {}
-	var look: Variant = JSON.parse_string(file.get_as_text())
-	file.close()
-	if not look is Dictionary or not RENDERERS.has(look.get("driver")) or look.get("method") not in RENDERERS[look.driver] \
-			or not look.get("light") is Dictionary or not look.get("breakable") is bool: return {}
-	return look
-
-
-static func _guest_folder(token: String) -> String:
-	# Verify where this engine actually resolved user:// before any Workbench
-	# settings are opened. Reject platforms ignoring the private profile.
-	var path := OS.get_user_data_dir().replace("\\","/").simplify_path()
-	for depth: int in 6:
-		if path.get_file() == "profile":
-			var session := path.get_base_dir()
-			if session.get_file() == token and session.get_base_dir().get_file() == FOLDER:
-				return session
-		path = path.get_base_dir()
-	return ""
-
-
-static func _boot(key: String, parts: PackedStringArray) -> int:
-	# Only this short-lived, headless launcher changes its own environment.
-	# The editor has other live workers and must never redirect their files.
-	if DisplayServer.get_name() != "headless": return 2
-	var root := _folder(parts[0])
-	if not _match(root.path_join(START),parts[1]) or FileAccess.file_exists(root.path_join(CLOSE)): return 2
-	var profile := root.path_join("profile")
-	if DirAccess.make_dir_absolute(profile) != OK: return 2
-	for variable: String in ["APPDATA","LOCALAPPDATA","XDG_DATA_HOME","XDG_CONFIG_HOME","XDG_CACHE_HOME"]:
-		OS.set_environment(variable,profile)
-		if OS.get_environment(variable) != profile: return 2
-	# A launch being recorded must never let its test guest overwrite the
-	# original application's ready or qualification receipt.
-	for variable: String in ["CYBERSAND_PLAYABILITY_OWNER_RECEIPT","CYBERSAND_LAUNCH_READY_RECEIPT",
-			"CYBERSAND_LAUNCH_QUIT_AFTER_READY","MAT_AUDITION_LAUNCHER_RECEIPT"]:
-		OS.unset_environment(variable)
-	var args := _process_args(root.path_join("play.log"))
-	if parts[3] == "verify": args.append("--headless")
-	else:
-		var look := _look(root)
-		args.append_array(PackedStringArray(["--rendering-method",look.get("method","gl_compatibility"),"--rendering-driver",look.get("driver","opengl3"),
-			"--windowed","--resolution","1280x720","--single-window"]))
-	args.append_array(PackedStringArray(["--",GAME+key]))
-	if Panorama.enabled(): args.append("--panorama")
-
-	# Wait here, never on the editor's UI or simulation owner. The parent can
-	# retire the profile only once the guest has released its runtime handles.
-	return OS.execute(OS.get_executable_path(),args)
-
-
-static func route(launcher: Control) -> bool:
-	var tree := launcher.get_tree()
-	if tree.has_meta(META):
-		tree.quit()
-		return true
-	var args := OS.get_cmdline_user_args()
-	if args.is_empty() or not (args[0].begins_with(BOOT) or args[0].begins_with(GAME)): return false
-	var boot := args[0].begins_with(BOOT)
-	var key := args[0].trim_prefix(BOOT if boot else GAME)
-	var parts := key.split(".")
-	if not (args.size()==1 or (args.size()==2 and args[1]=="--panorama" and Panorama.enabled())) or not _valid(parts):
-		tree.quit(2)
-	elif boot:
-		tree.quit(_boot(key,parts))
-	else:
-		var root := _guest_folder(parts[0])
-		if root.is_empty() or (DisplayServer.get_name() == "headless") != (parts[3] == "verify") \
-				or FileAccess.file_exists(root.path_join(CLOSE)) or not _match(root.path_join(START),parts[1]):
-			tree.quit(2)
-			return true
-		tree.set_meta(META,key)
-		print("WORKBENCH_TEST_PLAY_STAGE isolated")
-		launcher.launch.call_deferred("shared_workbench")
-	return true
-
-
 func mount(bench: Control) -> void:
 	wb = bench
 	name = "WorkbenchTestPlay"
@@ -202,7 +74,7 @@ func mount(bench: Control) -> void:
 
 
 func running() -> bool:
-	return _pid > 0
+	return _writer != null or _pid > 0
 
 
 func reason() -> String:
@@ -234,50 +106,68 @@ func breaking() -> bool:
 	return is_instance_valid(wb.breakable) and wb.breakable.wanted and wb.breakable.awake
 
 
-func _stage(token: String) -> String:
-	var label := "test-" + token
+# The worker owns only these detached values and its unique output file.
+# Keep the live layer owner, host, renderer and all UI on the main thread.
+static func _write_start(root: String, start: Dictionary, generated: Dictionary,
+		baseline: Dictionary, document: Dictionary) -> Dictionary:
+	var label := "test-" + root.get_file()
 	var path := ProjectSettings.globalize_path(Setup._path(label))
-	if FileAccess.file_exists(path): return "Temporary name is already in use."
-	var start: Dictionary = wb.authored_start()
-	_requested_pilot = int(start.get("start_pilot",0))
-	if _requested_pilot == 0 and not start.has(Setup.ROUTE_EVENTS) and wb.pilot_id() > 0:
-		start = start.duplicate()
-		_requested_pilot = wb.pilot_id()
-		start.start_pilot = _requested_pilot
+	if FileAccess.file_exists(path): return {"error":"Temporary name is already in use."}
+	if FileAccess.file_exists(root.path_join(CLOSE)): return {}
 	var kind := "ordinary"
 	var error := ""
-	if is_instance_valid(wb.strata) and wb.strata.has_document():
+	if not document.is_empty():
 		kind = "layered"
-		error = Layers.write_named(label,start,wb._generated_active,wb._material_baseline,wb.strata.layer_owner.document())
-	elif not wb._generated_active.is_empty():
-		# The ordinary generator save recipe can require regeneration. Use
-		# the verified packet envelope to transport its exact authored bytes.
+		error = Layers.write_named(label,start,generated,baseline,document)
+	elif not generated.is_empty():
+		# Transport the exact generated bytes without regenerating the map.
 		kind = "generated"
-		error = Layers.write_named(label,start,wb._generated_active,{},Layers.default_document(Setup.extent_of(start)))
-	elif not wb._material_baseline.is_empty():
+		error = Layers.write_named(label,start,generated,{},Layers.default_document(Setup.extent_of(start)))
+	elif not baseline.is_empty():
 		kind = "baseline"
-		error = Baseline.write_named(label,start,wb._material_baseline)
+		error = Baseline.write_named(label,start,baseline)
 	else:
 		error = Setup.write_named(label,start)
-	if not error.is_empty(): return error
-	var destination := _root.path_join(START)
+	if not error.is_empty(): return {"error":error}
+	var destination := root.path_join(START)
 	if DirAccess.rename_absolute(path,destination) != OK:
 		DirAccess.remove_absolute(path)
-		return "Could not transfer the isolated authored document."
+		return {"error":"Could not transfer the isolated authored document."}
 	var digest := FileAccess.get_sha256(destination)
-	if digest.length() != 64: return "Could not verify the test copy."
-	# Without this file the test opens plainly, as it does where the editor's renderer is unknown.
-	var look := FileAccess.open(_root.path_join(LOOK),FileAccess.WRITE)
-	if look != null:
-		look.store_string(JSON.stringify({"driver":RenderingServer.get_current_rendering_driver_name(),
-			"method":RenderingServer.get_current_rendering_method(),"light":wb.lighting.values,"breakable":breaking(),
-			"water":Marshalls.variant_to_base64(wb.host.accepted_water_settings()),"tools":wb.breakable.choices()},"",true,true))
-		look.close()
-	_identity = ".".join([token,digest,kind,"verify" if _probe else "play"])
-	if _survey>=0: _identity += ".%d.%d" % [_survey,_interval]
+	if digest.length() != 64: return {"error":"Could not verify the test copy."}
+	return {"digest":digest,"kind":kind}
 
-	_stages = wb.applied.get(Setup.ROUTE_EVENTS,[]).duplicate(true)
-	return ""
+
+func _stage() -> bool:
+	var start: Dictionary = wb.authored_start().duplicate(true)
+	_requested_pilot = int(start.get("start_pilot",0))
+	if _requested_pilot == 0 and not start.has(Setup.ROUTE_EVENTS) and wb.pilot_id() > 0:
+		_requested_pilot = wb.pilot_id()
+		start.start_pilot = _requested_pilot
+	_stages = start.get(Setup.ROUTE_EVENTS,[])
+	var document: Dictionary = wb.strata.layer_owner.document() if is_instance_valid(wb.strata) and wb.strata.has_document() else {}
+	var look := FileAccess.open(_root.path_join(LOOK),FileAccess.WRITE)
+	if look == null: return false
+	var settings := {"driver":RenderingServer.get_current_rendering_driver_name(),
+		"method":RenderingServer.get_current_rendering_method(),"light":wb.lighting.values,"breakable":breaking(),
+		"water":Marshalls.variant_to_base64(wb.host.accepted_water_settings()),"tools":wb.breakable.choices()}
+	if not _probe: settings.window = _window_plan(get_window())
+	var stored := look.store_string(JSON.stringify(settings,"",true,true))
+	look.close()
+	if not stored: return false
+	_writer = Thread.new()
+	return _writer.start(_write_start.bind(_root,start,wb._generated_active.duplicate(true),
+		wb._material_baseline.duplicate(true),document)) == OK
+
+
+func _spawn(staged: Dictionary) -> bool:
+	_identity = ".".join([_root.get_file(),staged.digest,staged.kind,"verify" if _probe else "play"])
+	if _survey>=0: _identity += ".%d.%d" % [_survey,_interval]
+	var args := _process_args(_root.path_join("boot.log"))
+	args.append_array(PackedStringArray(["--headless","--",BOOT+_identity]))
+	if Panorama.admits(Setup.extent_of(wb.applied)): args.append("--panorama")
+	_pid = OS.create_process(OS.get_executable_path(),args)
+	return _pid > 0
 
 
 func request() -> bool:
@@ -306,27 +196,26 @@ func _launch(index: int, ticks: int) -> bool:
 	_survey = index
 	_interval = ticks
 	_target = wb.applied[Setup.SURVEYS][index].duplicate(true) if index>=0 else {}
-	var failure := _stage(token)
-	if failure.is_empty():
-		var args := _process_args(_root.path_join("boot.log"))
-		args.append_array(PackedStringArray(["--headless","--",BOOT+_identity]))
-		if Panorama.admits(Setup.extent_of(wb.applied)): args.append("--panorama")
-		_pid = OS.create_process(OS.get_executable_path(),args)
-		if _pid <= 0: failure = "Test process could not start."
-	if not failure.is_empty():
+	_started = Time.get_ticks_msec()
+	_cancelled = false
+	_stopping = false
+	_usable = false
+	_identity = ""
+	if not _stage():
+		_writer = null
 		_cleanup()
-		return wb.refuse(failure)
+		return wb.refuse("Could not stage the test copy.")
 	if wb.host.workbench_toggle_hold: wb._cancel()
 	_hold = AcceptDialog.new()
 	_hold.title = "Test play"
-	_hold.dialog_text = "Your editor is paused. Close the test window to return.\nOnly the authored start is copied. Changes in the test are discarded."
-	_hold.ok_button_text = "Return to editor"
+	_hold.dialog_text = "Copying the authored start…\nYour editor is paused. Test changes are discarded."
+	_hold.ok_button_text = "Cancel"
 	_hold.exclusive = true
 	_hold.dialog_hide_on_ok = false
 	_hold.confirmed.connect(_stop_guest)
 	_hold.canceled.connect(_stop_guest)
 	add_child(_hold)
-	_hold.popup_centered()
+	_hold.popup_centered(Vector2i(490,130))
 	_next_poll = 0
 	set_process(true)
 	return true
@@ -335,7 +224,11 @@ func _launch(index: int, ticks: int) -> bool:
 func _stop_guest() -> void:
 	if not running(): return
 	var sent := _signal_close()
+	if sent:
+		_stopping = true
+		_cancelled = not _usable
 	_hold.dialog_text = "Returning to your editor…" if sent else "Close the test window to return. The return request could not be written."
+	if _cancelled: _hold.dialog_text = "Cancelling Test…\nWaiting for the private copy to close."
 	_hold.get_ok_button().disabled = sent
 	_retain_modal.call_deferred()
 
@@ -344,7 +237,7 @@ func _retain_modal() -> void:
 	# The title-bar close and Escape both hide AcceptDialog. Keep it modal
 	# until the independent World has actually retired.
 	if running() and is_instance_valid(_hold) and not _hold.visible:
-		_hold.popup_centered()
+		_hold.popup_centered(Vector2i(490,130))
 
 
 func _signal_close() -> bool:
@@ -360,6 +253,11 @@ func _exit_tree() -> void:
 	# No UI polling after the editor retires. Request a normal exit and allow
 	# a bounded join here only. Never delete a live profile or kill a process.
 	_signal_close()
+	if _writer != null:
+		_writer.wait_to_finish()
+		_writer = null
+		_cleanup()
+		return
 	var until := Time.get_ticks_msec()+4000
 	while OS.is_process_running(_pid) and Time.get_ticks_msec()<until:
 		OS.delay_msec(25)
@@ -435,15 +333,51 @@ func _returned(ack: Dictionary) -> Dictionary:
 		"seconds":float(data.seconds), "course":course}
 
 
+func _progress(now: int) -> void:
+	if _stopping or _usable: return
+	var phase := "Copying the authored start"
+	if FileAccess.file_exists(_root.path_join(READY)):
+		var receipt := _receipt(READY)
+		if not receipt.has("frames"): return
+		_usable = true
+		_hold.ok_button_text = "Return to editor"
+		_hold.dialog_text = "Test ready · click inside the copy to play.\nReturn discards changes and resumes your editor."
+		print("WORKBENCH_TEST_PLAY_READY elapsed_ms=",now-_started," frames=",receipt.frames)
+		return
+	if FileAccess.file_exists(_root.path_join(ACK)): phase = "Activating Breakable" if breaking() else "Preparing play controls"
+	elif FileAccess.file_exists(_root.path_join(PROGRESS)): phase = "Waiting for the first simulation frames"
+	elif FileAccess.file_exists(_root.path_join(DECODING)): phase = "Opening the authored world"
+	elif FileAccess.file_exists(_root.path_join(WORKBENCH)): phase = "Loading Workbench"
+	elif FileAccess.file_exists(_root.path_join(LOADING)): phase = "Loading the simulation"
+	elif DirAccess.dir_exists_absolute(_root.path_join("profile")): phase = "Starting the renderer"
+	elif _pid > 0: phase = "Starting the isolated copy"
+	_hold.dialog_text = "%s…  %.1f s\nYour editor is paused. Test changes are discarded." % [phase,(now-_started)/1000.0]
+
+
 func _process(_delta: float) -> void:
 	if child:
 		_update_guest()
 		return
 	var now := Time.get_ticks_msec()
 	if now < _next_poll: return
-	_next_poll = now + 150
-	if not running() or OS.is_process_running(_pid): return
-	var code := OS.get_process_exit_code(_pid)
+	_next_poll = now + (50 if not _usable else 150)
+	if not running(): return
+	if _writer != null and not _writer.is_alive():
+		var staged: Variant = _writer.wait_to_finish()
+		_writer = null
+		if _cancelled or not staged is Dictionary or not staged.has("digest"):
+			_finish(-1,str(staged.get("error","")) if staged is Dictionary else "Could not write the test copy.")
+			return
+		if not _spawn(staged):
+			_finish(-1,"Test process could not start.")
+			return
+	if _writer != null or OS.is_process_running(_pid):
+		_progress(now)
+		return
+	_finish(OS.get_process_exit_code(_pid))
+
+
+func _finish(code: int, failure: String = "") -> void:
 	_pid = -1
 	set_process(false)
 	if wb.host.workbench_toggle_hold: wb._cancel()
@@ -451,7 +385,7 @@ func _process(_delta: float) -> void:
 	_hold.queue_free()
 	last_result = _receipt()
 	last_result["exit"] = code
-	var returned := _returned(last_result) if code == 0 and last_result.get("accepted",false) == true else {}
+	var returned := _returned(last_result) if not _cancelled and code == 0 and last_result.get("accepted",false) == true else {}
 	last_result["ok"] = not returned.is_empty()
 	last_result.merge(returned,true)
 	if not last_result.ok:
@@ -463,6 +397,8 @@ func _process(_delta: float) -> void:
 	result_serial += 1
 	wb.message = "Editor resumed · test copy discarded." if last_result.ok else "Test closed without a verified result. Your editor is unchanged."
 	if code == REPLACED: wb.message = "Map changed in Test · no run credited. Editor unchanged."
+	if not failure.is_empty(): wb.message = failure
+	if _cancelled or code == CANCELLED: wb.message = "Test cancelled · editor unchanged."
 	if not last_result.cleaned: wb.message += " Private test files could not all be removed."
 	if _survey>=0:
 		if last_result.ok: wb.fieldwork.receive_trial(_survey,returned.trial)
@@ -510,6 +446,7 @@ func _resume(run: Dictionary) -> void:
 	_generation = run.generation
 	_start_pilot = run.start_pilot
 	_accepted = true
+	_ready_sent = true
 	_breaks = run.breaks # An ordinary copy rebuilt by hand can be closed, but its result is not the start's.
 	_map = run.map
 	_eligible = run.get("eligible",true)
@@ -552,6 +489,10 @@ func start_child() -> bool:
 	if _root.is_empty() or FileAccess.file_exists(_root.path_join(CLOSE)) or not _match(_root.path_join(START),parts[1]):
 		get_tree().quit(2)
 		return true
+	if get_tree().has_meta(SPLASH):
+		var splash: LoadingScreen = get_tree().get_meta(SPLASH)
+		splash.resources.clear()
+	_mark(_root,DECODING)
 	match parts[2]:
 		"layered","generated": _record = Layers.read_path(_root.path_join(START))
 		"baseline": _record = Baseline.read_path(_root.path_join(START))
@@ -593,6 +534,9 @@ func start_child() -> bool:
 
 
 func _open() -> void:
+	if FileAccess.file_exists(_root.path_join(CLOSE)):
+		get_tree().quit(2)
+		return
 	var accepted := false
 	if _identity.get_slice(".",2) == "layered":
 		accepted = wb.ensure_strata().load_document(_record)
@@ -601,6 +545,8 @@ func _open() -> void:
 	if not accepted:
 		get_tree().quit(3)
 		return
+	if get_tree().has_meta(SPLASH):
+		get_tree().get_meta(SPLASH).status.text = "Waiting for the first simulation frames…"
 	_serial = wb._pending_request_serial
 	_deadline = Time.get_ticks_msec() + 90000
 	print("WORKBENCH_TEST_PLAY_STAGE submitted ",_serial)
@@ -635,7 +581,26 @@ func _update_guest() -> void:
 		if FileAccess.file_exists(_root.path_join(CLOSE)):
 			return_to_editor()
 			return
-	if _accepted: return
+	if _accepted:
+		if _ready_sent or _probe or _survey >= 0: return
+		if _breaks and not wb.breakable.controls_ready():
+			if now >= _deadline: get_tree().quit(4)
+			return
+		# Only acknowledge a frame drawn with the requested controls in place.
+		if _ready_frame < 0:
+			if get_tree().has_meta(SPLASH):
+				var splash: LoadingScreen = get_tree().get_meta(SPLASH)
+				splash.hide()
+				splash.queue_free()
+				get_tree().remove_meta(SPLASH)
+			get_viewport().gui_release_focus()
+			_ready_frame = Engine.get_frames_drawn()
+		elif Engine.get_frames_drawn() > _ready_frame:
+			_ready_sent = _publish(READY,{"frames":Engine.get_frames_drawn(),"breakable":_breaks})
+			if not _ready_sent:
+				get_tree().quit(7)
+			elif not get_window().has_focus(): DisplayServer.window_request_attention()
+		return
 	var host: Control = wb.host
 	_report_startup(host,now)
 	if now >= _deadline or host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty():
@@ -680,10 +645,8 @@ func _update_guest() -> void:
 			else:
 				wb.set_camera(2)
 			DisplayServer.window_set_title("CyberSand · Disposable Test · Return discards changes")
-			# Never bring a background application to the foreground. Drop GUI
-			# navigation focus, and signal the taskbar if Windows kept the editor.
+			# Release GUI navigation without activating a background window.
 			get_viewport().gui_release_focus()
-			if not _probe and not get_window().has_focus(): DisplayServer.window_request_attention()
 			if not wb.toggle_pause(): get_tree().quit(6)
 		return
 	if host.latest_snapshot == null: return
@@ -726,7 +689,10 @@ func _update_guest() -> void:
 	print("WORKBENCH_TEST_PLAY_STAGE tick ",host.latest_snapshot.tick_index)
 	_map = _map_of(wb.applied)
 	get_tree().set_meta(RUN,{"stages":_stages,"linked":_linked,"generation":_generation,"start_pilot":_start_pilot,"breaks":_breaks,"map":_map})
-	if _breaks: wb.breakable.want(true)
+	if _breaks:
+		wb.breakable.want(true)
+		if get_tree().has_meta(SPLASH):
+			get_tree().get_meta(SPLASH).status.text = "Activating Breakable…"
 	if _probe or _survey>=0: return_to_editor()
 
 

@@ -21,7 +21,6 @@ const GeneratedMaps = preload("res://scripts/workbench_generated_map.gd")
 const MaterialBaseline = preload("res://scripts/workbench_material_baseline.gd")
 const MaterialHelp = preload("res://scripts/material_renaissance_help.gd")
 const PaintEditor = preload("res://scripts/workbench_paint_editor_controller.gd")
-const ArtBatchPanel = preload("res://scripts/art_batch_panel.gd")
 const WorkbenchBridge = preload("res://scripts/workbench_physics_bridge.gd")
 
 const StrataDocument = preload("res://scripts/depth/workbench_layer_document.gd")
@@ -235,9 +234,9 @@ func open_materials_lab() -> void:
 		for side: String in ["left","right","top","bottom"]:
 			margin.add_theme_constant_override("margin_" + side,10)
 		_materials_lab_window.add_child(margin)
-		var panel := preload("res://scripts/material_lab_panel.gd").new()
+		var panel: Control = load("res://scripts/material_lab_panel.gd").new()
 		if material_audition == null:
-			material_audition = preload("res://scripts/material_audition_controller.gd").new()
+			material_audition = load("res://scripts/material_audition_controller.gd").new()
 			material_audition.bind(self)
 		panel.bind_current_scene(material_audition)
 		_materials_lab_panel = panel
@@ -751,7 +750,7 @@ func _reopen(start: Dictionary, sources: Dictionary) -> void:
 
 func open_playbook() -> bool:
 	if not is_instance_valid(playbook):
-		playbook = preload("res://scripts/workbench_playbook.gd").new()
+		playbook = load("res://scripts/workbench_playbook.gd").new()
 		playbook.mount(self)
 	return playbook.open()
 
@@ -761,7 +760,7 @@ func open_patterns() -> bool:
 	if not navigator.goto("paint"): return false
 	var studio: Control = workspace_layout.studio
 	if not is_instance_valid(patterns):
-		patterns = preload("res://scripts/depth/workbench_patterns.gd").new()
+		patterns = load("res://scripts/depth/workbench_patterns.gd").new()
 		studio.left.add_child(patterns)
 		patterns.mount(studio,self)
 	return patterns.open()
@@ -778,7 +777,7 @@ func register_actor_interpolation() -> void:
 func _ensure_art_batches() -> Window:
 	# No panel/provider/conversation state exists until the owner opens Art.
 	if not is_instance_valid(art_batches):
-		art_batches = preload("res://scripts/art_batch_panel.gd").new()
+		art_batches = load("res://scripts/art_batch_panel.gd").new()
 		art_batches.wb = self
 		# Executor calls are also permitted before the Window receives its first
 		# _process callback (e.g. an explicit hidden-panel agent transaction).
@@ -799,7 +798,7 @@ func open_batch_lab() -> void:
 	# Optional and lazy: ordinary Workbench startup creates no tile workers,
 	# provider sessions, experiment files or render targets.
 	if not is_instance_valid(batch_lab):
-		batch_lab = preload("res://scripts/batch_lab/batch_lab_panel.gd").new()
+		batch_lab = load("res://scripts/batch_lab/batch_lab_panel.gd").new()
 		batch_lab.wb = self
 		batch_lab.hide()
 		add_child(batch_lab)
@@ -813,7 +812,7 @@ func capture_batch_source(region: Rect2i) -> Dictionary:
 func open_architecture_lab() -> void:
 	_cancel()
 	if not is_instance_valid(architecture_lab):
-		architecture_lab = preload("res://scripts/batch_lab/architecture_stage_panel.gd").new()
+		architecture_lab = load("res://scripts/batch_lab/architecture_stage_panel.gd").new()
 		architecture_lab.wb = self
 		architecture_lab.hide()
 		add_child(architecture_lab)
@@ -870,7 +869,7 @@ func open_actor_composition() -> void:
 		return
 	_cancel()
 	if not is_instance_valid(_actor_panel):
-		_actor_panel = preload("res://scripts/workbench_actor_panel.gd").new()
+		_actor_panel = load("res://scripts/workbench_actor_panel.gd").new()
 		_actor_panel.hide()
 		add_child(_actor_panel)
 		_actor_panel.mount(self)
@@ -1015,7 +1014,7 @@ func open_ambient_profile(id: int) -> void:
 		return
 	_cancel()
 	if not is_instance_valid(_ambient_profile_editor):
-		_ambient_profile_editor = preload("res://scripts/ambient/ambient_profile_editor.gd").new()
+		_ambient_profile_editor = load("res://scripts/ambient/ambient_profile_editor.gd").new()
 		_ambient_profile_editor.hide()
 		add_child(_ambient_profile_editor)
 		_ambient_profile_editor.mount(self)
@@ -1104,7 +1103,7 @@ func apply_ambient_group(ids: Array, profile: Dictionary, expected: Dictionary) 
 func set_ambient_overlay(id: int, enabled: bool) -> void:
 	_ambient_overlay_id = id if enabled and not actor(applied, id).is_empty() else 0
 	if _ambient_overlay_id > 0 and not is_instance_valid(_ambient_overlay):
-		_ambient_overlay = preload("res://scripts/ambient/ambient_debug_overlay.gd").new()
+		_ambient_overlay = load("res://scripts/ambient/ambient_debug_overlay.gd").new()
 		host.get_node("Layout/World").add_child(_ambient_overlay)
 	if is_instance_valid(_ambient_overlay) and _ambient_overlay_id == 0: _ambient_overlay.hide()
 
@@ -1352,7 +1351,7 @@ func actor(setup_data: Dictionary, id: int) -> Dictionary:
 
 func toggle_clearance() -> bool:
 	if clearance == null:
-		clearance = preload("res://scripts/workbench_clearance.gd").new()
+		clearance = load("res://scripts/workbench_clearance.gd").new()
 		clearance.mount(self)
 	return clearance.toggle()
 

@@ -219,6 +219,10 @@ func _dress() -> void:
 	_status.text = "%d loose   %d broken" % [loose,ctl().gave]+("   held: "+ctl().fault if not ctl().fault.is_empty() else "")
 
 
+func controls_ready() -> bool:
+	return wanted and awake and is_instance_valid(_bar) and _bar.is_visible_in_tree()
+
+
 func _build() -> void:
 	_bar = PanelContainer.new()
 	var style := StyleBoxFlat.new()

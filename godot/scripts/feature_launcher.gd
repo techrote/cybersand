@@ -25,7 +25,7 @@ var _launch_status: Label
 
 func _ready() -> void:
 	# Validate a disposable test launch before reading player preferences.
-	if preload("res://scripts/workbench_test_play.gd").route(self): return
+	if preload("res://scripts/workbench_test_boot.gd").route(self): return
 	# Read before Main constructs the next session's SimulationWorker, including
 	# an ordinary return to this launcher. An already constructed worker keeps
 	# its request; saving the preference never changes the active native pool.
@@ -69,12 +69,12 @@ func _ready() -> void:
 		return
 	if first_launch:
 		for option: String in OS.get_cmdline_user_args():
-			if option.begins_with("--frontier=") and option.trim_prefix("--frontier=") in preload("res://scripts/workbench_frontier.gd").MODES:
+			if option.begins_with("--frontier=") and option.trim_prefix("--frontier=") in load("res://scripts/workbench_frontier.gd").MODES:
 				get_tree().set_meta("cybersand_frontier",option.trim_prefix("--frontier="))
 				launch.call_deferred("shared_workbench")
 				return
 
-			if option.begins_with("--mixed-yard=") and option.trim_prefix("--mixed-yard=") in preload("res://scripts/workbench_mixed_yard.gd").Maps:
+			if option.begins_with("--mixed-yard=") and option.trim_prefix("--mixed-yard=") in load("res://scripts/workbench_mixed_yard.gd").Maps:
 				get_tree().set_meta("cybersand_mixed_yard",option.trim_prefix("--mixed-yard="))
 				launch.call_deferred("shared_workbench")
 				return
