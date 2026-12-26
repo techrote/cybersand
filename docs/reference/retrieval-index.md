@@ -979,6 +979,8 @@ production-default promotion.
 | Which breakable worlds are there? | [Worlds](../operations/breakable-worlds.md#which-worlds-were-made-for-it) |
 | How does the engine decide what gives way? | [General strength](../operations/breakable-worlds.md#how-is-it-decided-what-gives) |
 | How do I draw a new breakable world? | [Drawing](../operations/breakable-worlds.md#how-were-the-worlds-drawn-and-how-do-i-add-one) |
+| Which file do I edit for a map, and which are generated? | [Sources and generated files](../operations/handoff-2026-12-26.md#which-files-do-i-edit-and-which-are-generated) |
+| Where does the broader Workbench pass start? | [Starting points](../operations/handoff-2026-12-26.md#where-does-the-broader-workbench-pass-start) |
 | How much of what breaks is left as rubble? | [Going back](../architecture/objectshard-under-collapse.md#how-does-a-piece-go-back-to-the-world) |
 
 [Collapse Theatre questions](retrieval-questions-collapse-theatre.json) are additive.

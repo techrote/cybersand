@@ -10,6 +10,12 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Breakable worlds, Put the Kettle On and resting Water — 26 December 2026
+
+On main through #1074, #1075 and #1076, with qualified Windows and Linux runtimes. The
+[handoff](../operations/handoff-2026-12-26.md) names the commits, the checks, the
+editable sources and what is open. The broader Workbench pass starts there and is not begun.
+
 ## Phase 12 pilot controls — 22 December 2026
 
 The local Windows [Helm strip](../architecture/workbench-interoperability.md#helm-and-toggle-hold)
