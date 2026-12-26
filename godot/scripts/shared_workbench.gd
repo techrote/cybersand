@@ -2526,7 +2526,7 @@ func save_setup() -> bool:
 		var material_state: Dictionary = material_audition.material_audition_state()
 		if material_state.get("changes_behavior",false):
 			message += ". Material audition profile is separate: save it in Materials Lab and reapply after loading."
-	message += ". " + water_lab.AUTHORED_WATER_SCOPE
+	message = message.trim_suffix(".") + ". " + water_lab.AUTHORED_WATER_SCOPE
 	return true
 
 func _authored_load_feedback(accepted: bool) -> bool:

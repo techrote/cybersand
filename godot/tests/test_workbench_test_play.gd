@@ -127,6 +127,8 @@ func studio_case() -> void:
 		"Test opens in Play with the full World visible and Return to editor available")
 	check(result.get("cleaned",false) and not DirAccess.dir_exists_absolute(path) and project == OS.get_user_data_dir(),
 		"Private profile cleaned without redirecting the editor")
+	check(result.get("lit") == bool(ui.lighting.values.on) and (not visible or result.get("renderer") == RenderingServer.get_current_rendering_driver_name()),
+		"The copy has the editor's light and, in a window, its renderer")
 	check(_editor() == source, "Editor retained native state, both histories, selections, tool settings and camera")
 	check(layers.undo_layer() and layers.redo_layer(), "Decorative undo and redo survive return")
 	if not check(layers.select_layer("play") and edit.undo(),"Play undo still owns the approved source"): return
@@ -143,6 +145,7 @@ func studio_case() -> void:
 	if not await until(func() -> bool: return not trial.running(),"Interrupted test retires"): return
 	check(trial.result_serial == 4 and not trial.last_result.ok and not trial.last_result.has("course") \
 		and trial.last_result.cleaned and _editor() == source, "Interrupted test preserved editor without recycling a result")
+	_look_case()
 	check(not Play._valid(PackedStringArray(["../name","abc","ordinary","verify"])), "Invalid child identity refused")
 	check(not Play._valid(PackedStringArray(["-"+"a".repeat(31),"b".repeat(64),"ordinary","verify"])), "Signed token refused")
 	if not visible:
@@ -156,3 +159,21 @@ func studio_case() -> void:
 		await process_frame
 		check(not DirAccess.dir_exists_absolute(pending_path), "Editor exit retired the private helper and its scratch")
 	completed = true
+
+
+func _look_case() -> void:
+	# The look arrives as a file, so what is not a known renderer must never become an argument.
+	var folder := OS.get_user_data_dir().path_join("look-case")
+	DirAccess.make_dir_recursive_absolute(folder)
+	var good := {"driver":"vulkan","method":"forward_plus","light":{"on":true},"breakable":false}
+	var rows := [[good,true],[good.merged({"driver":"--script"},true),false],[good.merged({"method":"gl_compatibility"},true),false],
+		[good.merged({"light":1},true),false],[good.merged({"breakable":"yes"},true),false],[[],false]]
+	var right := Play._look(folder.path_join("absent")).is_empty()
+	for row: Array in rows:
+		var file := FileAccess.open(folder.path_join(Play.LOOK),FileAccess.WRITE)
+		file.store_string(JSON.stringify(row[0]))
+		file.close()
+		right = right and Play._look(folder).is_empty() != row[1]
+	DirAccess.remove_absolute(folder.path_join(Play.LOOK))
+	DirAccess.remove_absolute(folder)
+	check(right,"Only a known renderer, a light and a switch are taken from the look file")
