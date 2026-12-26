@@ -5,6 +5,7 @@ extends "res://tests/test_workbench_session_lifetime.gd"
 ## --until=N stops after that job. --low takes the detours.
 const Kettle = preload("res://scripts/workbench_kettle.gd")
 const RIDES := {5:[Vector2(2920,500),Vector2(3120,470),Vector2(3270,270)], 6:[Vector2(3330,60),Vector2(3432,84),Vector2(3432,112)]}
+const PARTS := [[0,4],[5,9],[10,13]]
 var first := 0
 var last := 99
 var low := false
@@ -17,8 +18,12 @@ func option(key_name: String, fallback: int) -> int:
 	return fallback
 
 func exercise() -> bool:
-	first = option("from",0)
-	last = option("until",99)
+	# --case-part=2/3 is the middle third of the shift, each third from its own staged start.
+	var part: Vector2i = preload("res://tests/support/case_part.gd").selection()
+	if not check(part==Vector2i.ONE or (part.y==PARTS.size() and part.x>0),"case part"): return false
+	var span: Array = [0,99] if part.y==1 else PARTS[part.x-1]
+	first = option("from",span[0])
+	last = option("until",span[1])
 	low = "--low" in OS.get_cmdline_user_args()
 	var made := Kettle.make(ui._liquids.bridge.default_liquid_policy())
 	if not check(made.errors.is_empty(),"recipe "+str(made.errors)): return false
