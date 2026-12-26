@@ -21,6 +21,14 @@ world*. Clicking then blasts, cuts or paints, with the radius next to it. The wi
 on between maps until it is switched off; switching off puts the map back as drawn.
 `--breakable` starts the Workbench with it on.
 
+- A blast breaks what stands and what is already loose. Where nothing solid is, it says so.
+- **Again** is the same map from the start. What was playing plays on, with the same pilot,
+  camera, light and layers. Switching off does the same without Breakable.
+- Another map can be opened while this one is falling.
+- The last word wins. Switched off before Structures has the World, it stays off.
+- Where Structures cannot take a World (a scene with a wave driver, for one), the switch goes
+  back and says why, and the game goes on as it was.
+
 It runs on the Collapse Theatre's own settings (`COLLAPSE` in
 `workbench_mechanical_controller.gd`). There is one set, shared by both.
 
@@ -149,6 +157,8 @@ the largest city the ground shapes behind its largest pieces.
 
 ## Which tests hold this?
 
+- `godot/tests/test_workbench_breakable_switch.gd`: the switch in every gap of the handover, many
+  times in a row, on a scene that cannot; blasts on the wreck; *Again* and another map with layers.
 - `godot/tests/test_workbench_worlds.gd`: each world stands untouched, is cut, comes down
   without a fault and lets go (`--world=ID` for one).
 - `godot/tests/test_workbench_world_reactions.gd`: eleven hazards in the six worlds, each set
