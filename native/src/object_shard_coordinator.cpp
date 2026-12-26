@@ -2376,8 +2376,17 @@ Result Coordinator::prepare_next() {
         return finish({Outcome::Busy,{},0,Phase::Empty,"complete candidates await bounded live-admission retry"});
     }
     discovery_->retry(root);
-    if (shed_cells_!=0 && shed_component(root)==Outcome::Accepted)
+    if (shed_cells_!=0 && shed_component(root)==Outcome::Accepted) {
+        // A pane of glass leaves hundreds of these at once. Choosing the next one looks at all
+        // that are left, so the others go now. No two of them touch: none changes another.
+        for (const auto other:discovery_->roots()) {
+            const auto& candidate=discovery_->candidate(other);
+            if (other==root || candidate.cells>shed_cells_ || candidate.reason!=AdmissionReason::Ready ||
+                candidate.retry_after>admission_calls_ || candidate.bbox_area()>admission_area_) continue;
+            if (shed_component(other)==Outcome::Quarantined) return finish({Outcome::Quarantined});
+        }
         return finish({Outcome::Accepted,{},0,Phase::Empty,"small detached part turned to rubble where it was"});
+    }
     const auto result=capture_component(root);
     if (result==Outcome::Accepted) {
         refresh_admission(work);

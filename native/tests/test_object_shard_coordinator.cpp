@@ -3275,6 +3275,30 @@ void only_a_scrap_crumbles_and_every_cell_is_booked() {
     }
 }
 
+// A broken pane leaves many parts too small to be pieces. They turn to rubble together, a
+// large one beside them does not, and every cell is accounted for.
+void shards_too_small_for_a_body_go_at_once() {
+    World owner;
+    owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+    owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+    (void)owner.tick();
+    Coordinator attached(owner,small_config());attached.set_shed_limit(12);
+    bool authored=true;
+    for (int k=0;k<30;++k) for (int y=0;y<2;++y) for (int x=0;x<3;++x)
+        authored=attached.edit(6+(k%10)*6+x,8+(k/10)*6+y,{Material::Glass,0,0,200}).outcome==Outcome::Accepted && authored;
+    for (int y=60;y<70;++y) for (int x=30;x<60;++x) authored=attached.edit(x,y,{Material::Concrete,0,0,200}).outcome==Outcome::Accepted && authored;
+    CHECK(authored);
+    const auto large=discover(attached);CHECK(large.outcome==Outcome::Accepted && large.shard.id!=0); // The largest comes first, as ever.
+    if (large.outcome!=Outcome::Accepted || !activate(attached,large.shard)) return;
+    CHECK(world_population(attached,Material::Glass)==180);
+    const auto shed=discover(attached);
+    CHECK(shed.outcome==Outcome::Accepted && shed.shard.id==0 && world_population(attached,Material::Glass)==0);
+    CHECK(attached.metrics().shed_islands==30 && attached.metrics().shed_cells==180);
+    CHECK(attached.registry().find(large.shard)->counts().structural==300);
+    check_population_balance(attached);
+    CHECK(discover(attached).outcome!=Outcome::Accepted);
+}
+
 // A blast takes what is solid of a loose piece within its reach, turned as the piece is,
 // and turns it to rubble cell for cell. Nothing else of the piece changes, and nothing is lost.
 void a_blast_breaks_what_is_already_loose() {
@@ -5584,6 +5608,7 @@ int main() {
     workers_draw_the_same_mask();
     only_a_scrap_crumbles_and_every_cell_is_booked();
     a_blast_breaks_what_is_already_loose();
+    shards_too_small_for_a_body_go_at_once();
     crushed_floor_becomes_rubble_between_its_neighbours();
     drawn_cells_are_exactly_the_overlapped_ones();
     overdue_split_waits_while_losses_share_a_shape();
