@@ -33,11 +33,11 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "1bab60f9eec2560dac820136e9160ef1b73c5448",
-        "run_id": 51823256281,
-        "artifact_id": 17863872250,
-        "zip_sha256": "0cc3cc91027d423521b4d16d03e876df865e57a068f043e5a26aec0152662da6",
-        "artifact_name": "cumulative-runtime-native-linux-51823256281-1",
+        "source": "242b3d3414cbadb0bb30d132b669803a8a0a5533",
+        "run_id": 51876350038,
+        "artifact_id": 17884441532,
+        "zip_sha256": "69a5a905933ed4dd662d2654fccca9bb1c51a20c8d18376357f8a3e585d63e1a",
+        "artifact_name": "cumulative-runtime-native-linux-51876350038-1",
         "manifest_member": "native-candidate.json"
       }
     },
@@ -51,11 +51,11 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "1bab60f9eec2560dac820136e9160ef1b73c5448",
-        "run_id": 51823256281,
-        "artifact_id": 17862444963,
-        "zip_sha256": "fd860b21680be4b55414783cad5e5265cdb780a6cd4dd4a324003c30726f8107",
-        "artifact_name": "cumulative-runtime-native-windows-51823256281-1",
+        "source": "242b3d3414cbadb0bb30d132b669803a8a0a5533",
+        "run_id": 51876350038,
+        "artifact_id": 17884570921,
+        "zip_sha256": "c4bd52b5951ac739ef797186a1537197da5b3e69c4ffd174ada6fbd6d1727103",
+        "artifact_name": "cumulative-runtime-native-windows-51876350038-1",
         "manifest_member": "native-candidate.json"
       }
     }
@@ -254,6 +254,30 @@
         "artifact_id": 17858259054,
         "zip_sha256": "d85c853f34787316ca305c7046d826116ff20745d0c2b6197b572b99c0cdbffb",
         "artifact_name": "cumulative-runtime-native-windows-51811908789-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "First whole-World ObjectShard runtimes of PR 1074, never merged. Superseded by the build that lets older maps keep the materials that held still; no earlier receipt is relabelled."
+  },
+  "historical_whole_world_second_selection": {
+    "native_source": "1bab60f9eec2560dac820136e9160ef1b73c5448",
+    "native_run_id": 51823256281,
+    "selection_sha256": "48546319af3b6520c2b1c10ee2140bddfb8b95b548b04854ec00e2e0861d7eca",
+    "platforms": {
+      "linux": {
+        "source": "1bab60f9eec2560dac820136e9160ef1b73c5448",
+        "run_id": 51823256281,
+        "artifact_id": 17863872250,
+        "zip_sha256": "0cc3cc91027d423521b4d16d03e876df865e57a068f043e5a26aec0152662da6",
+        "artifact_name": "cumulative-runtime-native-linux-51823256281-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "1bab60f9eec2560dac820136e9160ef1b73c5448",
+        "run_id": 51823256281,
+        "artifact_id": 17862444963,
+        "zip_sha256": "fd860b21680be4b55414783cad5e5265cdb780a6cd4dd4a324003c30726f8107",
+        "artifact_name": "cumulative-runtime-native-windows-51823256281-1",
         "manifest_member": "native-candidate.json"
       }
     },
