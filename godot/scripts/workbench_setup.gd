@@ -944,14 +944,29 @@ static func _rectangles_boxes(setup: Dictionary) -> Dictionary:
 	var runs: Array = []
 	var open := {}
 	var work := 0
+	# Sweep downwards with only the stamps that touch the current band. Order
+	# within a band stays authored order, so later stamps still win.
+	var starts := {}
+	for index: int in setup.edits.size():
+		var first := int(setup.edits[index][1])
+		if not starts.has(first): starts[first] = PackedInt32Array()
+		starts[first].append(index)
+	var live := PackedInt32Array()
 	for band: int in range(boundaries.size()-1):
 		var top := int(boundaries[band])
 		var bottom := int(boundaries[band+1])
 		var row: Array[Vector3i] = []
-		work += setup.edits.size()
+		var kept := PackedInt32Array()
+		for index: int in live:
+			if int(setup.edits[index][1])+int(setup.edits[index][3]) > top: kept.append(index)
+		if starts.has(top):
+			kept.append_array(starts[top])
+			kept.sort()
+		live = kept
+		work += live.size()
 		if work > 4000000: return {}
-		for stamp: Array in setup.edits:
-			if int(stamp[1]) > top or int(stamp[1])+int(stamp[3]) <= top: continue
+		for index: int in live:
+			var stamp: Array = setup.edits[index]
 			var left := int(stamp[0])
 			var right := left+int(stamp[2])
 			var material := int(stamp[4])

@@ -295,6 +295,9 @@ WORKBENCH_LAUNCH = {
     "test_workbench_expedition_studio": ("--pilot-by-instance", "--panorama", "--desk"),
     "test_workbench_fieldwork": ("--pilot-by-instance", "--panorama", "--desk"),
     "test_workbench_harbour_pace": ("--pilot-by-instance", "--arm=plain"),
+    "test_workbench_kettle": ("--pilot-by-instance", "--panorama"),
+    "test_workbench_kettle_author": ("--pilot-by-instance", "--panorama"),
+    "test_workbench_paced_kettle": ("--pilot-by-instance", "--panorama"),
     "test_workbench_meridian": _MERIDIAN,
     "test_workbench_paced_meridian": _MERIDIAN,
     "test_workbench_paced_lock": ("--pilot-by-instance",),
@@ -311,10 +314,13 @@ WORKBENCH_LAUNCH = {
 }
 # Measured or drawn output: the pace meter needs the blit publisher, the others real frames.
 WORKBENCH_DISPLAY = frozenset(("test_workbench_course_return", "test_workbench_display_control",
-                               "test_workbench_paced_entry", "test_workbench_paced_lock", "test_workbench_paced_meridian",
+                               "test_workbench_paced_entry", "test_workbench_paced_kettle", "test_workbench_paced_lock",
+                               "test_workbench_paced_meridian",
                                "test_workbench_paced_relay", "test_workbench_render_history"))
 # The 8192-cell panorama and the Structures worker thread exist only in the Windows application.
 WINDOWS_ONLY = frozenset(("test_structures_worker", "test_workbench_expedition_studio", "test_workbench_fieldwork",
+                          "test_workbench_kettle_part1", "test_workbench_kettle_part2", "test_workbench_kettle_part3",
+                          "test_workbench_kettle_author", "test_workbench_paced_kettle",
                           "test_workbench_meridian", "test_workbench_meridian_start", "test_workbench_overdue",
                           "test_workbench_paced_meridian", "test_workbench_playbook", "test_workbench_toggle_hold"))
 
@@ -322,7 +328,8 @@ WINDOWS_ONLY = frozenset(("test_structures_worker", "test_workbench_expedition_s
 # Independent items of one long fixture, dealt by position (support/case_part.gd). Each part
 # is its own case, so the parts run at the same time instead of holding up the whole suite.
 SPLIT_CASES = {"test_megaflora002_app": 6, "test_pixelboats_maritime_science": 5, "test_pixelboats_large_world": 3,
-               "test_workbench_worlds": 3, "test_workbench_world_reactions": 3}
+               "test_workbench_worlds": 3, "test_workbench_world_reactions": 3,
+               "test_workbench_kettle": 3}
 
 
 def split_cases(cases: list[Case]) -> list[Case]:

@@ -67,7 +67,7 @@ func load_environment(id: String, extent: Vector2i, model: String, prepared: Dic
 	var scene := Environments.build(id,extent,1)
 	if scene.is_empty() or not Aircraft.has_model(model) or model==Aircraft.FRAGMENT: return workbench.refuse("Unknown flight environment or aircraft.")
 	var policy: PackedInt32Array = workbench._liquids.bridge.default_liquid_policy()
-	if not workbench.applied.is_empty(): policy = PackedInt32Array(workbench.applied.liquid_policy)
+	if not workbench.applied.is_empty(): policy = workbench.session_policy()
 	var candidate := Setup.fresh(policy,scene.extent)
 	candidate.edits = scene.edits.duplicate(true)
 	candidate.actors = [Setup.instance(model,1,scene.spawn)]

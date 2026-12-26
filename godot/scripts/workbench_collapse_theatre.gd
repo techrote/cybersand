@@ -267,6 +267,7 @@ func _put_card_away() -> void:
 func start(show_name: String, chosen_tier: String = "show", play: bool = true, which: int = 0) -> bool:
 	if data.is_empty(): data = read()
 	if data.is_empty(): return wb.refuse("The Collapse Theatre file is missing or from another version.")
+	var lent: bool = wb.districts.give_back()
 	var law: String = water if not water.is_empty() else str(choice(data.tiers,chosen_tier).get("water","wave"))
 	var doc := build(data,_water_policy(law))
 	Crew.enlist(doc,choice(data.tiers,chosen_tier).get("crew",[]) if crewed else [])
@@ -284,7 +285,7 @@ func start(show_name: String, chosen_tier: String = "show", play: bool = true, w
 		return wb.refuse("Could not restart: "+str(wb.host.microscenario_error))
 	if not wb.host.paused and not wb.toggle_pause(): return false
 	# The Water settings staged above count only where the World now has another law.
-	var other_law: bool = bool(wb.host.microscenario_liquid_setup.get("workbench_wave_flow",false)) == (law == "pressure")
+	var other_law: bool = lent or bool(wb.host.microscenario_liquid_setup.get("workbench_wave_flow",false)) == (law == "pressure")
 	if not wb.apply(doc,false,0,false,false,{},sheet,other_law): return false
 	_adopt(request)
 	return true

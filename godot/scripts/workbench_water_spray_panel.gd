@@ -5,6 +5,8 @@ extends RefCounted
 # new World and Apply rebuilds it while retaining cells. Retained Wave face
 # momentum is intentionally reset on every rebuild.
 
+signal water_chosen
+
 var host: Control
 var _requested: Dictionary = {}
 var _had_ballistic := false
@@ -580,6 +582,7 @@ func _build_spill(tuning: Control, row_factory: Callable) -> void:
 # Claude #922's original order: stage gameplay, then all four overrides,
 # then enable Wave/FreeMass. The gallery delegates to this same path.
 func stage_fast_lip_drain() -> void:
+	_chose()
 	if not host.pending_microscenario_apply.is_empty():
 		_comparison_refused("Wait for the current solver application before staging Fast Lip.")
 		return
@@ -611,6 +614,7 @@ func _stage_hybrid_slot(value: int) -> void:
 
 # Stage the #1015 hybrid on top of the gameplay Wave preset.
 func stage_wave_hybrid(slot: int = 0) -> void:
+	_chose()
 	host.workbench_water_options.erase(HYBRID_DEEP_CAP_KEY)
 	for i: int in WAVE_PRESETS.size():
 		if WAVE_PRESETS[i].get("gameplay",false): _select_wave_preset(i)
@@ -878,7 +882,12 @@ func _install_comparison(scene_id: String) -> bool:
 	_wave_notice.text = _fallback_message
 	return true
 
+# Somebody picks a water here. A map that only borrowed one then has nothing to give back.
+func _chose() -> void:
+	if host.pending_microscenario_apply.is_empty(): water_chosen.emit()
+
 func _set_wave(on: bool) -> void:
+	_chose()
 	if not host.pending_microscenario_apply.is_empty():
 		_wave.set_pressed_no_signal(_option_on("workbench_wave_flow"))
 		_wave_notice.text = "Wait for the current solver application before changing the requested solver."
@@ -946,6 +955,7 @@ func _requested_water_family() -> String:
 
 # An explicit family in Advanced is also a staged Water law selection.
 func stage_advanced_water_family() -> void:
+	_chose()
 	if not _option_on("workbench_wave_flow"): return
 	host.workbench_water_options.workbench_wave_flow = false
 	_wave.set_pressed_no_signal(false)
@@ -955,6 +965,7 @@ func stage_advanced_water_family() -> void:
 	_sync_studio_solver()
 
 func _choose_studio_solver(index: int) -> void:
+	_chose()
 	var admitted := false
 	match index:
 		0: admitted = _stage_solver("freemass_v1","reference")
@@ -1079,6 +1090,7 @@ func _set_pf_pour_rate(rate: int) -> void:
 # Stage an entire profile rather than depending on the previous transport toggle history.
 # Gas policy, worker pool, other liquid assignments and authored cells are not replaced.
 func stage_water_profile(index: int) -> bool:
+	_chose()
 	if index < 0 or index >= WATER_PROFILES.size():
 		return _comparison_refused("Choose an available Water profile before staging.")
 	if not host.pending_microscenario_apply.is_empty():
