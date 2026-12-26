@@ -54,6 +54,7 @@ var _closing := false
 # makes a new Main. What was accepted then waits in the tree for the Main that follows.
 const RUN := &"workbench_test_play_run"
 var _breaks := false
+var _map := {}
 
 
 static func _project() -> String:
@@ -204,7 +205,7 @@ func reason() -> String:
 	if wb._camera_gesture_active() or wb._pan or wb._stream.button_pressed:
 		return "Finish the gesture or stop the source first."
 	# Breakable holds the World for the author too, but the test starts from the authored copy.
-	if (wb.host.workbench_mechanical_active() and not _breakable()) or wb._mechanical_owner_retired():
+	if (wb.host.workbench_mechanical_active() and not breaking()) or wb._mechanical_owner_retired():
 		return "Test play starts from a map without a Structures lease."
 	if wb.host.physical_actor_session != null and wb.host.physical_actor_session.has_tracked_cargo():
 		return "Deposit the tracked cargo before test play."
@@ -217,7 +218,7 @@ func reason() -> String:
 	return wb.authored_world_change_block_reason() if blocked.is_empty() else blocked
 
 
-func _breakable() -> bool:
+func breaking() -> bool:
 	return is_instance_valid(wb.breakable) and wb.breakable.wanted and wb.breakable.awake
 
 
@@ -252,7 +253,7 @@ func _stage(token: String) -> String:
 	var look := FileAccess.open(_root.path_join(LOOK),FileAccess.WRITE)
 	if look != null:
 		look.store_string(JSON.stringify({"driver":RenderingServer.get_current_rendering_driver_name(),
-			"method":RenderingServer.get_current_rendering_method(),"light":wb.lighting.values,"breakable":_breakable()}))
+			"method":RenderingServer.get_current_rendering_method(),"light":wb.lighting.values,"breakable":breaking()}))
 		look.close()
 	_identity = ".".join([token,digest,kind,"verify" if _probe else "play"])
 	if _survey>=0: _identity += ".%d.%d" % [_survey,_interval]
@@ -488,9 +489,20 @@ func _resume(run: Dictionary) -> void:
 	_generation = run.generation
 	_start_pilot = run.start_pilot
 	_accepted = true
-	_breaks = true
+	_breaks = run.breaks # An ordinary copy rebuilt by hand can be closed, but its result is not the start's.
+	_map = run.map
 	_dress()
 	set_process(true)
+
+
+# What makes a start this start: its size, machines, jobs and surveys. Not the paint, which a
+# test is free to change, and not who flies, which the jobs change.
+static func _map_of(setup: Dictionary) -> Dictionary:
+	var machines: Array = setup.actors.map(func(row: Dictionary) -> Dictionary:
+		var kept := row.duplicate(true)
+		kept.erase("control")
+		return kept)
+	return {"extent":Setup.extent_of(setup),"actors":machines,"jobs":setup.get(Setup.ROUTE_EVENTS,[]).duplicate(true),"surveys":setup.get(Setup.SURVEYS,[]).duplicate(true)}
 
 
 func _dress() -> void:
@@ -524,9 +536,8 @@ func start_child() -> bool:
 	wb._name.text = "disposable-test"
 	var look := _look(_root)
 	if not look.is_empty():
-		for key: String in wb.lighting.values:
-			if typeof(look.light.get(key)) == typeof(wb.lighting.values[key]): wb.lighting.values[key] = look.light[key]
-		wb.lighting.apply(false)
+		wb.lighting.take(look.light)
+		wb.lighting.apply() # Kept in this copy's own profile, where Again finds it.
 		_breaks = look.breakable and not _probe
 	_stages = _record.setup.get(Setup.ROUTE_EVENTS,[]).duplicate(true)
 	if _stages.any(func(r: Dictionary) -> bool: return r.action=="survey"):
@@ -669,9 +680,9 @@ func _update_guest() -> void:
 		return
 	_accepted = true
 	print("WORKBENCH_TEST_PLAY_STAGE tick ",host.latest_snapshot.tick_index)
-	if _breaks:
-		get_tree().set_meta(RUN,{"stages":_stages,"linked":_linked,"generation":_generation,"start_pilot":_start_pilot})
-		wb.breakable.want(true)
+	_map = _map_of(wb.applied)
+	get_tree().set_meta(RUN,{"stages":_stages,"linked":_linked,"generation":_generation,"start_pilot":_start_pilot,"breaks":_breaks,"map":_map})
+	if _breaks: wb.breakable.want(true)
 	if _probe or _survey>=0: return_to_editor()
 
 
@@ -689,8 +700,8 @@ func _publish(filename: String, data: Dictionary) -> bool:
 
 func _handback() -> bool:
 	var host: Control = wb.host
-	# The World that breaks is another one than was accepted. Its map and jobs are still the copy's.
-	if (not _breaks and (host._microscenario_request_serial != _serial or host.last_uploaded_world_generation != _generation)) \
+	# The World that breaks is another one than was accepted, but it has to be the same map.
+	if (_map_of(wb.applied) != _map if _breaks else host._microscenario_request_serial != _serial or host.last_uploaded_world_generation != _generation) \
 			or host.simulation_worker.has_failed() or not host._workbench_frame_error.is_empty() \
 			or wb.applied.get(Setup.ROUTE_EVENTS,[]) != _stages \
 			or (not _linked.is_empty() and wb.applied.get(Setup.SURVEYS,[])!=_linked): return false

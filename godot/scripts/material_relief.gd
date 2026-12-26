@@ -198,7 +198,8 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	var list := _device.compute_list_begin()
 	_device.compute_list_bind_compute_pipeline(list,_pipeline)
 	_device.compute_list_bind_uniform_set(list,bound,0)
-	for stage: int in ([0]+([3] if layers & 8 else [])+([1,2] if float(how.light) > 0.0 else [])):
+	# The light stage also says which cells are Play and which are dressing, so it runs without lamps too.
+	for stage: int in ([0]+([3] if layers & 8 else [])+[1,2]):
 		var area := size_+Vector2i.ONE*3 if stage == 3 else size_
 		var push := PackedInt32Array([origin.x,origin.y,area.x,area.y,extent.x,extent.y,stage,layers]).to_byte_array()
 		push.append_array(PackedFloat32Array([torch.x,torch.y,float(how.torch),float(how.shadow)]).to_byte_array())

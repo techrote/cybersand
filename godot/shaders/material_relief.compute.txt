@@ -277,7 +277,7 @@ void surface_stage(ivec2 at, bool back) {
 		// A heap of grain is one soft body: its slope is the slope of the pile, three cells deep, plus the grain.
 		vec2 slope = vec2(0.0);
 		for (int y = -3; y <= 3; ++y) for (int x = -3; x <= 3; ++x) { float k = kind_of(play_at(p + ivec2(x, y))); if (k < 0.6) slope += vec2(x, y) / (2.0 + float(x * x + y * y)); }
-		o.xy = clamp(slope * 0.24, vec2(-1.2), vec2(1.2)) + (vec2(cheap_hash(vec2(p)), cheap_hash(vec2(p) + vec2(7.0, 3.0))) - 0.5) * 0.55;
+		o.xy = clamp(slope * 0.24, vec2(-1.2), vec2(1.2)) + (vec2(cheap_hash(vec2(p - carried)), cheap_hash(vec2(p - carried) + vec2(7.0, 3.0))) - 0.5) * 0.55;
 	} else if (kind > 0.4) {
 		// Liquid: how far below its open surface, for the mirror and the bright line. 0 means deep.
 		for (int k = 1; k <= 30; ++k) {
@@ -319,7 +319,7 @@ void tile_stage(ivec2 at) {
 	for (int y = 0; y < TILE; ++y) for (int x = 0; x < TILE; ++x) {
 		ivec4 f = front(tile * TILE + ivec2(x, y)); if (f.y > 1) continue;                      // back walls and the vista do not light the room
 		vec3 glow = shine(f); float s = max(glow.r, max(glow.g, glow.b));
-		if (f.x >= 77 && f.x <= 80) glow *= flicker(tile);
+		if (f.x >= 77 && f.x <= 80) glow *= flicker(f.y == 1 ? (tile * TILE + ivec2(x, y) - push.dress) / TILE : tile);   // a sign stutters by its own place, not by where it slides
 		colour += glow; centre += (vec2(x, y) + 0.5) * s; total += s;
 	}
 	vec4 was_colour = imageLoad(tile_colour, tile), was_place = imageLoad(tile_place, tile);
@@ -371,7 +371,7 @@ void light_stage(ivec2 at) {
 	// Soft shoulder by the brightest channel, so strong light keeps its hue and a wall beside a furnace is never blank.
 	sum /= 1.0 + 1.35 * max(sum.r, max(sum.g, sum.b));
 	ivec4 f = front(p); vec3 own = shine(f); float self = clamp(max(own.r, max(own.g, own.b)) * 1.1, 0.0, 0.74);
-	if (f.x >= 77 && f.x <= 80) self = 0.76 + 0.24 * (f.y < 2 ? flicker(home) : 1.0);
+	if (f.x >= 77 && f.x <= 80) self = 0.76 + 0.24 * (f.y == 1 ? flicker((p - push.dress) / TILE) : f.y == 0 ? flicker(home) : 1.0);
 	if (f.y == 2) {
 		// The back wall is a little way off: what stands in front throws a soft shadow down and to the right of it.
 		float cast_ = 0.0; for (int r = 1; r <= 7; ++r) cast_ += float(front(p - ivec2(r, r)).y < 2) * (1.0 - float(r) / 8.0) * 0.2;

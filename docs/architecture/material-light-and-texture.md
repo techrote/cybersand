@@ -93,6 +93,8 @@ pixels in one step before and at most 0.03% after.
 Near dressing with a parallax of its own does not lie on the Play grid. Its relief is
 read from its own shifted position and laid over Play's. Before 26 December 2026 the pass
 read both at Play's position, so signs and pipes in front showed twice while the view moved.
+Where such a sign or pipe is cut off by Play inside one cell, up to half a cell of it can be
+lit as the wall behind.
 
 ## How big is a cell on screen?
 

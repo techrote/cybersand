@@ -629,7 +629,7 @@ static func _stamps_valid(stamps: Array, size: Vector2i, boxes_only: bool = fals
 		if stamp is Array and stamp.size() == 5:
 			var x: Variant = stamp[0]; var y: Variant = stamp[1]; var w: Variant = stamp[2]; var h: Variant = stamp[3]; var m: Variant = stamp[4]
 			if (x is int or x is float) and (y is int or y is float) and (w is int or w is float) and (h is int or h is float) and (m is int or m is float) \
-					and x >= 0 and y >= 0 and w >= 1 and h >= 1 and x+w <= size.x and y+h <= size.y \
+					and x >= 0 and y >= 0 and x < size.x and y < size.y and w >= 1 and h >= 1 and w <= size.x-x and h <= size.y-y \
 					and floor(x) == x and floor(y) == y and floor(w) == w and floor(h) == h and known.has(m): continue
 		elif boxes_only: return false
 		# Discs, a material met for the first time, and whatever is wrong.

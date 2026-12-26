@@ -177,3 +177,14 @@ func _look_case() -> void:
 	DirAccess.remove_absolute(folder.path_join(Play.LOOK))
 	DirAccess.remove_absolute(folder)
 	check(right,"Only a known renderer, a light and a switch are taken from the look file")
+	var before: Dictionary = ui.lighting.values.duplicate()
+	ui.lighting.take({"relief":1e308,"light":-4.0,"ambient":"dark","on":3,"torch":NAN})
+	check(ui.lighting.values.relief == 1.6 and ui.lighting.values.light == 0.0 and ui.lighting.values.ambient == before.ambient and ui.lighting.values.on == before.on,
+		"A light from a file stays within what the sliders allow")
+	ui.lighting.values = before
+	# The result of a copy that breaks counts only for the map that was sent.
+	var map: Dictionary = Play._map_of(ui.applied)
+	var painted: Dictionary = ui.applied.duplicate(true); painted.edits.append([1,1,1,1,Setup.WALL])
+	var moved: Dictionary = ui.applied.duplicate(true); moved.actors[0].spawn[0] += 1
+	var resized: Dictionary = ui.applied.duplicate(true); resized.extent = [1024,512]
+	check(Play._map_of(painted) == map and Play._map_of(moved) != map and Play._map_of(resized) != map,"Paint keeps a map its own; a moved machine or another size does not")

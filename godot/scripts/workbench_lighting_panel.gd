@@ -27,9 +27,7 @@ func mount(bench: Control) -> void:
 	var asked := "--lighting" in OS.get_cmdline_user_args()
 	values.on = asked
 	var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(FILE)) if FileAccess.file_exists(FILE) else null
-	if saved is Dictionary:
-		for key: String in ["on"]+MACHINES.keys(): if saved.get(key) is bool: values[key] = saved[key]
-		for key: String in NIGHT: if key != "on" and saved.get(key) is float: values[key] = clampf(saved[key],0.0,1.6)
+	if saved is Dictionary: take(saved)
 	var box := VBoxContainer.new()
 	add_child(box)
 	var top := HBoxContainer.new()
@@ -93,6 +91,11 @@ func _fallback_notice(text: String) -> void:
 	dismiss.pressed.connect(notice.hide)
 	notice.add_child(dismiss)
 	wb.add_child(notice)
+
+# From a file: what is not a known switch or a strength within reach is left as it was.
+func take(look: Dictionary) -> void:
+	for key: String in ["on"]+MACHINES.keys(): if look.get(key) is bool: values[key] = look[key]
+	for key: String in NIGHT: if key != "on" and look.get(key) is float and is_finite(look[key]): values[key] = clampf(look[key],0.0,1.6)
 
 func change(key: String, value: Variant) -> void:
 	if values.get(key) == value: return

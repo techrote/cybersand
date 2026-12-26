@@ -779,7 +779,8 @@ It used to open unlit in the compatibility renderer whatever the editor
 showed. When Breakable is on in the editor, Test is available and the copy
 breaks too, including after Again. Jobs finished before the copy became
 breakable are not counted. The look travels in `look.json` beside the start,
-and anything but a known renderer is ignored. Checking a large layered start
+and anything but a known renderer is ignored. A result from a breakable copy
+counts only while its size, machines, jobs and surveys are those that were sent. Checking a large layered start
 is one pass over its boxes: Put the Kettle On opens a copy in 14 seconds
 where it took 34.
 
