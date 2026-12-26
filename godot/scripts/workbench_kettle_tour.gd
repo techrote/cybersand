@@ -109,7 +109,7 @@ func create() -> bool:
 ## session had: what was staged in the Water Lab, what its World ran on, and the liquid list.
 ## Asked for every fresh map. The answer goes with the request and counts once it is installed.
 func tend_water(candidate: Dictionary, staged: bool, restoring: bool, selection: Dictionary) -> Dictionary:
-	if restoring: return {}
+	if restoring or (wb.test_play.child and wb.applied.is_empty()): return {}
 	var loan: Dictionary = get_tree().get_meta(LOAN,{})
 	var options: Dictionary = wb.host.workbench_water_options
 	var running: Dictionary = {} if wb.applied.is_empty() else _water_of(wb.host.microscenario_liquid_setup)
@@ -198,7 +198,9 @@ func installed(serial: int, retained: bool) -> void:
 	if not ours:
 		if is_instance_valid(row): row.hide()
 		return
-	if wb.applied.has(Setup.ROUTE_EVENTS) and not wb.test_play.child: wb.route.radio.focus_job.call_deferred()
+	if wb.applied.has(Setup.ROUTE_EVENTS) and not wb.test_play.child:
+		if wb.applied.has("start_pilot"): frame_driver.call_deferred()
+		else: wb.route.radio.focus_job.call_deferred()
 	if not fresh: return
 	wb._name.text = "kettle-" + str(int(Time.get_unix_time_from_system()))
 	wb.workspace_layout.apply_preset("Studio")

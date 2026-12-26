@@ -1,0 +1,71 @@
+"""Last Lift. Run python tools/worlds/lastlift.py from the checkout."""
+from kit import (Map, Path, sky, lattice, ibeam, bolt, lampstrip, rail, conduit, valve,
+                 write, SOOT, DEEP, MATTE, SCORED, EDGE, HAZ, OXIDE, AM, CY, LED, KILN)
+from overhang import city
+
+
+def drop_deck(p, x, road, span=144, depth=24, lift=24):
+    """A deck inside a socket, borne by one sacrificial timber key."""
+    centre = x + span // 2
+    p.rect(x, road, span, depth, 0)
+    p.rect(centre-4, road+depth-lift, 8, lift, 'oak-timber')
+    p.rect(centre-4, road+depth-lift//2-4, 8, 8, AM)
+    y = road-lift
+    ibeam(p, x+3, y, span-6, depth, EDGE, SCORED, 16)
+    p.rect(x+4, y+3, span-8, 4, HAZ)
+    for q in range(x+12, x+span-8, 16):
+        bolt(p, q, y+depth-7)
+    return centre, road+depth-lift//2
+
+
+def last_lift():
+    m = Map('lastlift', 'Last Lift', 768, 512)
+    m.view = [0, 65, 768, 432]
+    m.fog, m.par = .23, .14
+    m.lighting = dict(ambient=.58, relief=1, shadow=.8)
+    m.about = 'Test with Breakable. Blast the amber pin under the deck, let it seat, then D to cross to the cyan dock.'
+    p, d, b, f = m.P, m.D, m.B, m.F
+    sky(f, 0, 405, ('obsidian', 'wrought-iron', 'blue-conifer', 'mangrove-tree', 'giant-redwood'), 33, 9)
+    f.ell(520, 172, 49, 49, 'brass-panel').ell(520, 172, 45, 45, 'terracotta-tile')
+    city(f, 398, 81, 45, 182, SOOT, (32, 64), .15)
+    for x in (28, 660):
+        b.rect(x, 158, 83, 222, KILN)
+        for y in range(172, 346, 34):
+            for q in range(x+7, x+72, 15):
+                b.rect(q, y, 10, 23, 'dark-glass').rect(q, y+2, 10, 2, 'bronze')
+        conduit(d, [(x+7, 354), (x+7, 257), (x+75, 257), (x+75, 125)])
+        valve(d, x+7, 283)
+    # The gantry and alignment guides are scenery. Only the key carries the deck.
+    for x in (235, 505):
+        lattice(b, x, 364, x, 146, 28, MATTE, 3, 5)
+        lampstrip(d, x, 174, 28, AM)
+        d.rect(x-8, 332, 45, 36, OXIDE).rect(x-6, 335, 41, 4, HAZ)
+    lattice(b, 207, 125, 561, 125, 28, MATTE, 3, 5)
+    b.rect(287, 143, 194, 48, SOOT)
+    d.text(305, 157, 'LAST LIFT', AM, 3)
+    for x in (326, 442):
+        d.rect(x, 191, 2, 147, MATTE).rect(x-4, 325, 10, 12, OXIDE)
+    for x, label, tint in [(129, '01', AM), (584, '02', CY)]:
+        rail(d, x-20, 368, 90, tint)
+        d.rect(x, 281, 50, 40, MATTE)
+        d.text(x+8, 289, label, tint, 3)
+        lampstrip(d, x, 323, 50, tint)
+    p.rect(0, 368, 768, 144, DEEP).rect(0, 368, 768, 18, SOOT).rect(0, 368, 768, 3, EDGE)
+    for x in range(12, 756, 48):
+        p.rect(x, 378, 18, 3, CY)
+    drop_deck(p, 312, 368)
+    for x in (307, 457):
+        p.rect(x, 368, 4, 29, HAZ)
+    p.rect(274, 399, 220, 77, 0)
+    b.rect(263, 394, 250, 89, KILN)
+    d.text(316, 429, 'CUT THE PIN', AM, 2)
+    d.line([(373, 420), (384, 408), (395, 420)], AM, 3)
+    m.actor('pixeltank_scout', 115, 353)
+    m.ride('gyrocrate', 'Wind up with Space and roll across the released deck.')
+    m.ride('pxf_wisp', 'W lifts. Land on the loose deck before you fly east.')
+    m.step('East dock', 575, 292, 100, 76, 'Breakable: blast the amber key under the striped deck. Drive right after it drops.')
+    return m
+
+
+if __name__ == '__main__':
+    print(write(last_lift(), Path(__file__).resolve().parents[2]/'godot/data/exemplar_maps'))

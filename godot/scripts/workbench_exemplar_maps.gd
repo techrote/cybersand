@@ -11,6 +11,7 @@ const FOLDER := "res://data/exemplar_maps"
 # they stop dead. The maps hand them over with the existing "no tool" loadout. Pick another in Actor settings any time.
 const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 const MAPS := [
+	["lastlift","Last Lift · breakable bridge","A Scout and a raised crossing. Test with Breakable, blast the amber pin under the striped deck, then D to drive to the cyan dock. Try Gyrocrate or Wisp under Starting ride."],
 	["stress1","The Last City 1 · ObjectShard stress test","2048 × 1024, four towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
 	["stress2","The Last City 2 · ObjectShard stress test","3072 × 1024, seven towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
 	["stress3","The Last City 3 · ObjectShard stress test","3072 × 1536, seven tall towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
@@ -168,7 +169,7 @@ static func _install(wb: Control, id: String, fence: String, model: String = "")
 	var card := row.duplicate()
 	for key: String in ["cells","planes","play"]: card.erase(key)
 	start["map"] = card
-	if not layers.load_document(start): return wb.refuse("Map refused: "+str(wb.message))
+	if not layers.load_document(start,false): return wb.refuse("Map refused: "+str(wb.message))
 	wb._pending_pilot_id = 1
 	_present.call_deferred(wb,row,wb._pending_request_serial)
 	return true

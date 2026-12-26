@@ -600,7 +600,8 @@ func _process(delta: float) -> void:
 	_grid_button.disabled = not planes.is_empty()
 	_grid_button.set_pressed_no_signal(layout.blueprint.enabled and planes.is_empty())
 	for id: String in PLANES: layers[id][0].get_parent().visible = not planes.is_empty()
-	target.text = "Play · native physics" if physical else active.capitalize()+" · visual"
+	target.text = "Play · physics · %d edits" % wb.applied.get("edits",[]).size() if physical else active.capitalize()+" · visual"
+	target.tooltip_text = "Play owns collisions and simulation. Other layers only draw."
 	var blocked := false
 	for plane: Dictionary in planes:
 		var row: Array = layers[plane.id]
@@ -612,6 +613,10 @@ func _process(delta: float) -> void:
 		row[1].tooltip_text = row[1].text+" "+str(plane.id).capitalize()+" in the layer stack"
 		row[2].tooltip_text = row[2].text+" edits on "+str(plane.id).capitalize()
 		if plane.id == active:
+			if not physical:
+				var left := preload("res://scripts/depth/workbench_layer_document.gd").MAX_RECTANGLES-int(plane.rectangles)
+				target.text += " · %d left" % left
+				target.tooltip_text += "\n%d authored rectangles. Room for %d more." % [plane.rectangles,left]
 			blocked = not plane.shown or plane.locked
 			if blocked:
 				target.text = active.capitalize()+(" · hidden" if not plane.shown else "")+(" · locked" if plane.locked else "")

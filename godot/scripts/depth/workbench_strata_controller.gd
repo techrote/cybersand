@@ -111,7 +111,7 @@ func tool_layers() -> Array[Dictionary]:
 	if enabled():
 		for plane: Dictionary in _document.planes:
 			result.append({"id":plane.id, "locked":plane.locked, "visible":plane.visible,
-				"shown":presenter.effective_visible(plane.id)})
+				"rectangles":plane.rectangles.size(),"shown":presenter.effective_visible(plane.id)})
 	return result
 
 
@@ -454,7 +454,7 @@ func play_apply_failed() -> void:
 	_say("Scene replacement refused; the previous valid play and decorative composition are retained.")
 
 
-func load_document(record: Dictionary) -> bool:
+func load_document(record: Dictionary, apply_staged_water: bool = true) -> bool:
 	var broken: bool = wb.host.has_method(&"workbench_mechanical_active") and wb.host.workbench_mechanical_active()
 	if not broken and not _host_admits_strata(): return false
 	if wb.busy(): return _refuse("Finish the current Workbench transaction first.")
@@ -475,7 +475,7 @@ func load_document(record: Dictionary) -> bool:
 		return _say("Opening the layered start in a fresh World…")
 	if not _prepare(record.document): return false
 	_scene_apply_started_us = Time.get_ticks_usec()
-	if not wb.apply(record.setup,false,0,false,false,record.get("generated",{}),record.get("baseline",{})):
+	if not wb.apply(record.setup,false,0,false,false,record.get("generated",{}),record.get("baseline",{}),apply_staged_water):
 		_scene_apply_started_us = 0
 		cancel_candidate()
 		return false

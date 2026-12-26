@@ -15,7 +15,8 @@ func exercise() -> bool:
 		if not await let_go_before_it_is_ready(playing): return false
 	if not await flicked(): return false
 	if not await blasts_reach_the_wreck(): return false
-	return await a_layered_map()
+	if not await a_layered_map(): return false
+	return await last_lift()
 
 
 ## Structures does not take a World with a wave driver. The switch says so, goes back, and
@@ -193,3 +194,23 @@ func opens(id: String) -> bool:
 	if not await until(func() -> bool: return settled() and str(current_scene.shared_workbench._name.text) == id and current_scene.shared_workbench.breakable.awake,id+" opens and is breakable / "+str(ui.message if is_instance_valid(ui) else "")): return false
 	take(current_scene)
 	return true
+
+
+func last_lift() -> bool:
+	if not host.paused: ui.toggle_pause()
+	if not await opens("lastlift"): return false
+	if not await until(func() -> bool: return is_instance_valid(ui.breakable._inspect),"Supports button"): return false
+	ui.breakable._inspect.button_pressed = true
+	var samples: Control = ui.breakable._supports
+	if not check(not samples.fixed.is_empty() and samples.lost.is_empty(),"Start samples standing deck"): return false
+	ui.breakable.radius = 14
+	if not check(ui.breakable.blast(Vector2i(384,380)),"Release the deck"): return false
+	if host.paused: ui.toggle_pause()
+	if not await until(func() -> bool: return not _loose().is_empty(),"loose bridge"): return false
+	if not await until(func() -> bool: return not samples.lost.is_empty(),"fixed samples lost to cut"): return false
+	ui.breakable._inspect.button_pressed = false
+	key(KEY_D,true)
+	var crossed := await until(func() -> bool: return ui.route.progress == 1 or ctl.completed_intervals > 940,"Drive across to east dock")
+	key(KEY_D,false)
+	print("LAST_LIFT ",ui.body_state(1).get("position")," turns ",ctl.completed_intervals," loose ",loose()," progress ",ui.route.progress)
+	return check(crossed and ui.route.progress == 1 and ctl.fault.is_empty(),"Scout reaches east dock after the cut")

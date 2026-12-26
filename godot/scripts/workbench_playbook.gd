@@ -263,7 +263,8 @@ static func _maps() -> Array[String]:
 	for id: String in Yard.Maps:
 		if id not in ids: ids.append(id)
 	for row: Array in Exemplars.MAPS:
-		ids.append(row[0])
+		if row[0] == "lastlift": ids.insert(1,row[0])
+		else: ids.append(row[0])
 	return ids
 
 
@@ -435,7 +436,7 @@ func _select(index: int) -> void:
 	_objective.text = guide[1]
 	_instructions.text = entry[1]
 	_tag.text += "    /    " + ("Wave Flow · temporary" if selected == "kettle" else "Session Water")
-	preview.visible = _exemplar(selected).is_empty()
+	preview.visible = selected == "lastlift" or _exemplar(selected).is_empty()
 	_related.text = "Try next   →   " + str(_map(guide[2])[0])
 	_related.tooltip_text = "Preview the next challenge without loading it."
 	_detail.scroll_vertical = 0
@@ -501,7 +502,12 @@ func launch() -> bool:
 	if selected not in _shown: return false
 	if not saved.button_pressed and selected not in _maps(): return false
 	if _identity() != _source:
-		_hint("The map changed. Close and reopen the Playbook first.",GOLD)
+		# Installation can finish while browsing. Keep the search and require
+		# another deliberate choice against the newly installed World.
+		_source = _identity()
+		if saved.button_pressed: _index_starts()
+		_refresh()
+		_hint("The current world changed. Check your selection and choose Load again.",GOLD)
 		return false
 	if not wb.host.paused:
 		_hint("Close the Playbook and pause with P before replacing a map.",GOLD)

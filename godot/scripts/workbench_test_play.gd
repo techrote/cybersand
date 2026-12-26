@@ -62,10 +62,9 @@ var _requested_pilot := 0
 # Explicit replacement invalidates the entire attempt, even for another map
 # with identical actors and jobs. Again alone carries the same attempt.
 func replaced() -> void:
-	if not child or not _accepted: return
+	if not child or not get_tree().has_meta(RUN): return
 	_eligible = false
-	if get_tree().has_meta(RUN): get_tree().get_meta(RUN)["eligible"] = false
-
+	get_tree().get_meta(RUN)["eligible"] = false
 
 
 static func _project() -> String:
@@ -240,6 +239,10 @@ func _stage(token: String) -> String:
 	if FileAccess.file_exists(path): return "Temporary name is already in use."
 	var start: Dictionary = wb.authored_start()
 	_requested_pilot = int(start.get("start_pilot",0))
+	if _requested_pilot == 0 and not start.has(Setup.ROUTE_EVENTS) and wb.pilot_id() > 0:
+		start = start.duplicate()
+		_requested_pilot = wb.pilot_id()
+		start.start_pilot = _requested_pilot
 	var kind := "ordinary"
 	var error := ""
 	if is_instance_valid(wb.strata) and wb.strata.has_document():
@@ -509,6 +512,9 @@ func _resume(run: Dictionary) -> void:
 	_map = run.map
 	_eligible = run.get("eligible",true)
 	_dress()
+	if not _probe:
+		wb.workspace_layout.apply_preset("Play")
+		wb.navigator.set_compact(true)
 	set_process(true)
 
 
@@ -656,6 +662,7 @@ func _update_guest() -> void:
 			get_tree().quit(6)
 			return
 		_start_pilot = wb.pilot_id()
+		if not _probe: wb.navigator.set_compact(true)
 		_generation = host.last_uploaded_world_generation
 		_record = {}
 		if _survey>=0:
@@ -664,10 +671,12 @@ func _update_guest() -> void:
 			if itinerary:
 				wb.workspace_layout.studio.show_tools(false)
 				wb.navigator.set_compact(true)
-				if wb.applied.has("start_pilot"): wb.districts.frame_driver()
+				if wb.applied.has("start_pilot"):
+					if not wb.districts.frame_driver(): wb.focus_selected()
 				else: wb.route.radio.focus_job()
 			else:
 				wb.set_camera(2)
+			DisplayServer.window_set_title("CyberSand · Disposable Test · Return discards changes")
 			# Never bring a background application to the foreground. Drop GUI
 			# navigation focus, and signal the taskbar if Windows kept the editor.
 			get_viewport().gui_release_focus()

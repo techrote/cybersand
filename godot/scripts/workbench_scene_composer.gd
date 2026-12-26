@@ -36,7 +36,7 @@ var _usage: Label
 var _start := LineEdit.new()
 var _tuning := HBoxContainer.new()
 var _placement := HBoxContainer.new()
-var _xyz: Array[SpinBox] = []
+var _xyz: Array[LineEdit] = []
 var _spawn_key := []
 var _mass := SpinBox.new()
 var _inertia := SpinBox.new()
@@ -123,14 +123,11 @@ func mount(frame: Control) -> void:
 	_readout = _note(inspector,2)
 	inspector.add_child(_placement)
 	for axis: String in ["X","Y","°"]:
-		var field := SpinBox.new()
-		field.min_value = -180 if axis == "°" else 0
-		field.max_value = 180 if axis == "°" else 8192
-		field.step = 0.01
-		field.prefix = axis
-		field.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		var field := LineEdit.new()
+		field.placeholder_text = axis
+		field.max_length = 12
 		field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		field.get_line_edit().expand_to_text_length = false
+		field.text_submitted.connect(func(_value: String) -> void: _set_spawn())
 		field.tooltip_text = "Authored rotation in degrees" if axis == "°" else "Authored "+axis+" in cells"
 		_xyz.append(field)
 		_placement.add_child(field)
@@ -274,10 +271,16 @@ func _set_spawn() -> void:
 	if not reason.is_empty():
 		wb.refuse(reason)
 		return
-	for field: SpinBox in _xyz:
-		if field.get_line_edit().has_focus(): field.apply()
+	for field: LineEdit in _xyz:
+		if not field.text.is_valid_float() or not is_finite(field.text.to_float()):
+			wb.refuse("Enter X, Y and an angle in degrees.")
+			return
+	var angle := _xyz[2].text.to_float()
+	if absf(angle) > 180.0:
+		wb.refuse("Use an angle between −180° and 180°.")
+		return
 	cancel()
-	wb.actor_interaction.place_exact(_target,Vector2(_xyz[0].value,_xyz[1].value),_xyz[2].value)
+	wb.actor_interaction.place_exact(_target,Vector2(_xyz[0].text.to_float(),_xyz[1].text.to_float()),angle)
 
 
 func _pilot_selected() -> void:
@@ -506,7 +509,7 @@ func refresh() -> void:
 
 	_pilot.text = "◆  #%d  %s" % [pilot,_name(wb.actor(wb.applied,pilot).model)] if pilot > 0 and not wb.actor(wb.applied,pilot).is_empty() else "◇  Observer"
 	_pilot.tooltip_text = _pilot.text
-	_details.text = "INSPECT   /   #%d" % selected if selected > 0 else "INSPECT"
+	_details.text = "INSPECT  #%d    ·    X   Y   °" % selected if selected > 0 else "INSPECT"
 	_readout.text = "Pick an actor in the World or the cast."
 	if not who.is_empty():
 		var state: Dictionary = wb.body_state(selected)
@@ -533,10 +536,10 @@ func refresh() -> void:
 	_placement.visible = not who.is_empty() and not driving and not designing and not packing
 	actions.Set.disabled = busy or not paused or armed or wb.host.workbench_mechanical_active()
 	if _placement.visible:
-		var key := [selected,who.spawn[0],who.spawn[1],who.get("spawn_rotation_degrees",0.0)]
+		var key := [wb.host._workbench_world_generation,selected,who.spawn[0],who.spawn[1],who.get("spawn_rotation_degrees",0.0)]
 		if key != _spawn_key:
 			_spawn_key = key
-			for i: int in 3: _xyz[i].value = key[i+1]
+			for i: int in 3: _xyz[i].text = str(key[i+2])
 	actions.Pilot.disabled = busy or who.is_empty() or (pilot == selected and (not paused or start == selected)) or not Catalog.supports(str(who.model),"human")
 	actions["Hand back"].disabled = busy or pilot <= 0
 	actions.Observer.disabled = busy or pilot <= 0

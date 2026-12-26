@@ -318,7 +318,7 @@ func _build_actors(column: Control) -> void:
 
 
 func _build_controllers(column: Control) -> void:
-	_note(column,"Inspect and pilot are separate. Only explicit pilot controls transfer human authority. Opening this window releases held human inputs while unrelated NPCs continue.")
+	_note(column,"Inspect and pilot are separate. Pilot while paused also sets the starting driver for Save and Test. Opening this window releases held human inputs while unrelated NPCs continue.")
 	var row: Control = wb._row(column)
 	wb._button(row,"Pilot inspected",func() -> void:
 		if _inspection_current(): wb.choose_start_pilot(wb.selected_id())

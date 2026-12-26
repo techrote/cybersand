@@ -65,9 +65,9 @@ func exercise() -> bool:
 	if not await until(paused_publication,"clone acknowledged"): return false
 	if not check(ui.applied.actors.size()==6 and ui.pilot_id()==5 and ui.selected_id()==6,"Copy preserves pilot"): return false
 	editor.refresh()
-	editor._xyz[0].value = 382.25
-	editor._xyz[1].value = 154.5
-	editor._xyz[2].value = 15
+	editor._xyz[0].text = "382.25"
+	editor._xyz[1].text = "154.5"
+	editor._xyz[2].text = "15"
 	editor.actions.Set.pressed.emit()
 	if not await until(paused_publication,"exact authored position"): return false
 	var copy: Dictionary = ui.actor(ui.applied,6)

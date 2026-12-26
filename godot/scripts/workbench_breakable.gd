@@ -33,6 +33,8 @@ var _button: CheckButton
 var _bar: PanelContainer
 var _status: Label
 var _shown := []
+var _supports: Control
+var _inspect: Button
 
 
 func mount(bench: Control) -> void:
@@ -207,6 +209,7 @@ func _dress() -> void:
 		_button.set_pressed_no_signal(wanted)
 	if _bar == null and awake: _build()
 	if _bar == null: return
+	if not awake and _supports != null: _supports.hide()
 	_bar.visible = awake and not _busy_elsewhere()
 	if not _bar.visible: return
 	var loose: int = ctl().material._frame.get("shards",[]).filter(func(s: Dictionary) -> bool: return s.get("has_body",false)).size()
@@ -258,5 +261,16 @@ func _build() -> void:
 		back_walls = on
 		if awake: ctl().back_walls(on))
 	row.add_child(walls)
+	_inspect = Button.new()
+	_inspect.text = "Supports"
+	_inspect.toggle_mode = true
+	_inspect.focus_mode = Control.FOCUS_NONE
+	_inspect.tooltip_text = "Sample fixed Play cells and outline loose bodies. Toggle off and on for a new comparison."
+	_inspect.toggled.connect(func(on: bool) -> void:
+		if on and _supports == null:
+			_supports = preload("res://scripts/workbench_support_view.gd").new()
+			_supports.mount(self)
+		if _supports != null: _supports.visible = on)
+	row.add_child(_inspect)
 	_status = Label.new()
 	row.add_child(_status)
