@@ -367,6 +367,22 @@
         "../godot/scripts/workbench_helm.gd::_release_all",
         "../godot/scripts/workbench_helm_trace.gd::completed"
       ]
+    },
+    {
+      "id": "WB-KETTLE-001",
+      "query": "How do I open Put the Kettle On, take the low road under the magnesium and what happens to Runner without the rain?",
+      "canonical": [
+        "architecture/workbench-interoperability.md"
+      ],
+      "facts": [
+        "Maps → Put the Kettle On needs the panorama option and uses one 8192 × 1024 World.",
+        "Cutting the timber hatch in Tin Row opens the low road to Crane Court.",
+        "Without the rain Runner stops at the weir and Restart returns to tick zero."
+      ],
+      "sources": [
+        "../godot/scripts/workbench_kettle.gd::jobs",
+        "../godot/scripts/workbench_kettle_tour.gd::create"
+      ]
     }
   ]
 }

@@ -3,7 +3,6 @@ extends Node
 ## The ordinary Workbench join. It borrows the existing play host and owns only
 ## three static decorative native Worlds plus their copied presentation data.
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
-const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
 const Owner = preload("res://scripts/depth/workbench_layer_owner.gd")
 const Presentation = preload("res://scripts/depth/workbench_strata_presentation.gd")
 const LayerPanel = preload("res://scripts/depth/workbench_strata_panel.gd")
@@ -523,7 +522,7 @@ func preview_native_worldgen(id: String, options: Dictionary) -> Dictionary:
 	if wb.busy() or authoring_busy() or not _gesture.is_empty() or not _pending.is_empty() or _apply_serial>0:
 		return {"error":"Finish the current Workbench transaction before previewing a replacement."}
 	var fence := _district_fence()
-	var scene := NativeDistricts.make(id,PackedInt32Array(wb.applied.liquid_policy),options)
+	var scene := NativeDistricts.make(id,wb.session_policy(),options)
 	if scene.has("error"): return scene
 	var image := NativeDistricts.preview_image(scene)
 	_district_preview_serial += 1
@@ -553,7 +552,7 @@ func commit_native_worldgen(token: String) -> bool:
 func load_demo(id: String, seed: int = -1) -> bool:
 	if not _host_admits_strata(): return false
 	if wb.busy(): return _refuse("Finish the current Workbench transaction first.")
-	var policy := PackedInt32Array(wb.applied.liquid_policy)
+	var policy: PackedInt32Array = wb.session_policy()
 	var scene: Dictionary = OpticalShowcases.make(id,policy) if id in OpticalShowcases.ids() else Scenes.make(id,policy)
 	if id in WorldgenScenes.ids():
 		if authoring_busy(): return _refuse("Finish or stop the native authoring prefix before generating its replacement.")
@@ -1133,9 +1132,9 @@ func add_atmosphere(preset: String, plane: String, region: Rect2i, seed: int) ->
 
 func add_atmosphere_profile(preset: String, plane: String, region: Array, seed: int) -> bool:
 	if region.size() != 4: return _refuse("An effect region needs x, y, width and height.")
-	var wide := not _document.is_empty() and Panorama.admits(Document.extent_of(_document))
+	var extent := Vector2i.ZERO if _document.is_empty() else Document.extent_of(_document)
 	for i: int in 4:
-		if not Setup._integer(region[i], 0, Panorama.EXTENT.x if wide and i % 2 == 0 else 2048):
+		if not Setup._integer(region[i], 0, maxi(2048, extent[i % 2])):
 			return _refuse("Effect coordinates must be bounded integer cells.")
 	return add_atmosphere(preset, plane, Rect2i(int(region[0]), int(region[1]), int(region[2]), int(region[3])), seed)
 

@@ -16,7 +16,7 @@ const ACK := "accepted.json"
 const RESULT := "result.json"
 const CLOSE := "return.request"
 const PROGRESS := "startup.json"
-const MAX_START := 20 * 1024 * 1024
+const MAX_START := Layers.FILE_LIMIT
 const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
 # How the editor shows the start: renderer, light and Breakable. Presentation and one switch
 # only; the start itself is the digest-checked copy beside it.

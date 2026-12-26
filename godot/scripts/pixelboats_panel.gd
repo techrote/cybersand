@@ -373,7 +373,7 @@ func load_scene(scene_id: String = "inlet", requested: Dictionary = {}, chosen_e
 	settings.scene = scene_id
 	var error := Config.validate(settings)
 	if not error.is_empty(): return wb.refuse(error)
-	var base: PackedInt32Array = wb._liquids.bridge.default_liquid_policy() if wb.applied.is_empty() else PackedInt32Array(wb.applied.liquid_policy)
+	var base: PackedInt32Array = wb._liquids.bridge.default_liquid_policy() if wb.applied.is_empty() else wb.session_policy()
 	var policy := _policy_for(str(settings.solver),base)
 	if policy.is_empty(): return wb.refuse("The requested boating Water law is unavailable in this native runtime.")
 	var candidate := Scenes.create(scene_id,policy,chosen_extent)

@@ -963,7 +963,7 @@ func load_selected_scene() -> bool:
 
 func load_scene(id: String) -> bool:
 	if bench.applied.is_empty() or (not owns_world() and bench.busy()): return false
-	var candidate: Dictionary = Scenarios.create(id,PackedInt32Array(bench.applied.liquid_policy))
+	var candidate: Dictionary = Scenarios.create(id,bench.session_policy())
 	if candidate.is_empty(): return false
 	candidate.rule_radius = int(bench.applied.rule_radius)
 	if _workers != null and _panel.visible: _stage_workers()
