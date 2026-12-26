@@ -133,11 +133,12 @@ func _process(_delta: float) -> void:
 	material.set_shader_parameter("clock",_clock())
 	for key: String in ["native_pixel_mapping_enabled","content_screen_origin","content_screen_size","world_zero_screen","world_units_per_screen_pixel"]:
 		material.set_shader_parameter(key,world.get_shader_parameter(key))
-	# The rear planes, when a layered map is open: dressing on the Play grid, walls with their parallax shift.
+	# The rear planes, when a layered map is open: dressing and walls, each with its own parallax shift.
 	var planes: Dictionary = host.shared_workbench.strata.presenter.relief_planes() if host.shared_workbench != null and is_instance_valid(host.shared_workbench.strata) and is_instance_valid(host.shared_workbench.strata.presenter) else {}
 	var rear: Array = [RID(),RID(),RID(),RID()]
 	var layers := int(dressed)
 	var shift := Vector2.ZERO
+	var dress := Vector2.ZERO
 	for i: int in 2:
 		var plane: Dictionary = planes.get(["scripted","effects"][i],{})
 		if plane.is_empty(): continue
@@ -147,18 +148,20 @@ func _process(_delta: float) -> void:
 			rear[i*2+1] = plane.looks.get_rid()
 			layers |= 4 if i == 0 else 16
 		if i == 1: shift = plane.shift
+		else: dress = plane.shift
 	var wall_origin := Vector2i((Vector2(origin)-shift).floor())-Vector2i.ONE
 	material.set_shader_parameter("wall_shift",shift)
+	material.set_shader_parameter("dress_shift",dress)
 	material.set_shader_parameter("wall_origin",Vector2(wall_origin))
 	material.set_shader_parameter("wall_shown",(layers & 8) != 0)
 	var torch := Vector2.ZERO
 	_light = {"lit":_views.lit,"way":_views.way,"window_origin":Vector2(origin),"window_size":Vector2(size_),"ambient":float(settings.ambient),"clock":_clock()} if float(settings.light) > 0.0 and frames > 1 else {}
 	if host.physical_actor_overlay != null: host.physical_actor_overlay.receive_light(_light)      # this frame's window, not the last one's
 	if float(settings.torch) > 0.0: torch = camera+(host.world_view.get_local_mouse_position()-host.view_content_rect().position)/host.view_content_rect().size*cells
-	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,torch,settings.duplicate(),_machine_lamps()))
+	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,Vector2i((dress+Vector2.ONE*0.5).floor()),torch,settings.duplicate(),_machine_lamps()))
 	frames += 1
 
-func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, size_: Vector2i, extent: Vector2i, layers: int, wall_origin: Vector2i, torch: Vector2, how: Dictionary, carried: PackedFloat32Array) -> void:
+func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, size_: Vector2i, extent: Vector2i, layers: int, wall_origin: Vector2i, dress: Vector2i, torch: Vector2, how: Dictionary, carried: PackedFloat32Array) -> void:
 	if not _pipeline.is_valid(): return
 	var need := Vector2i(maxi(size_.x,_window.x),maxi(size_.y,_window.y))
 	if need != _window or _targets.is_empty():
@@ -201,6 +204,7 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		push.append_array(PackedFloat32Array([torch.x,torch.y,float(how.torch),float(how.shadow)]).to_byte_array())
 		push.append_array(PackedInt32Array([wall_origin.x,wall_origin.y]).to_byte_array())
 		push.append_array(PackedFloat32Array([0.12 if frames > 3 else 1.0,_clock()]).to_byte_array())
+		push.append_array(PackedInt32Array([dress.x,dress.y,0,0]).to_byte_array())
 		_device.compute_list_set_push_constant(list,push,push.size())
 		var across := size_/16+Vector2i.ONE*2 if stage == 1 else area
 		_device.compute_list_dispatch(list,(across.x+7)/8,(across.y+7)/8,1)
