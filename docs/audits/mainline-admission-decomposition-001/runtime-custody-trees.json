@@ -1,0 +1,1597 @@
+{
+  "sources": {
+    "native_publication": {
+      "sha": "ac0c0da661f56ed017243e214742b74e287bd3d5",
+      "tree": "ef23bb86c929cb7e8dd02ffaf7d4a8dcd45da6fd",
+      "parents": [
+        "6639cedf0ba6c357d871d0be56aaf5a8982a2f47"
+      ],
+      "message": "build(mainline): publish source-matched Linux and Windows runtimes"
+    },
+    "cumulative_runtime": {
+      "sha": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+      "tree": "60054427e7f9d228dc77caedeb188ba4bd48a420",
+      "parents": [
+        "9c80df0d4db2a2ce9b74885b5ee097030e82531f"
+      ],
+      "message": "Publish source-matched cumulative development runtimes after exact T2 application qualification"
+    },
+    "candidate002": {
+      "sha": "9c80df0d4db2a2ce9b74885b5ee097030e82531f",
+      "tree": "b1460de6784da98757ac67146b5b12cd247cc1bf",
+      "parents": [
+        "934d2c302cf5bbbe4a84b49a8c732884aecc5f91"
+      ],
+      "message": "fix(workbench): freeze cumulative admission candidate002 with fresh custody runtime"
+    },
+    "recovery_frozen": {
+      "sha": "108592f32add50cfbc125168e8f1a1089f93b9be",
+      "tree": "3b2c9e1fcd0c6841adad4d7572fe7bb1d18ed4ef",
+      "parents": [
+        "6d561a70ab5600fa55ed0a1dabbff59d9dbe3771"
+      ],
+      "message": "fix(recovery): qualify visible controls with canonical runtime custody"
+    },
+    "cumulative_native": {
+      "sha": "934d2c302cf5bbbe4a84b49a8c732884aecc5f91",
+      "tree": "187ca6dcbf1179bd9f9e4423bd523b692a2e2638",
+      "parents": [
+        "162fec06b38c161f2645dc31ca45386136eaed99"
+      ],
+      "message": "fix(native): retain accepted coherent-body edit custody after refused projections"
+    },
+    "native_frozen": {
+      "sha": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+      "tree": "c06912202c8f03b495f446e6eec7f553a87fadd7",
+      "parents": [
+        "5bc67e88602c6696029d29ef9f2700fdd4cdd6b0"
+      ],
+      "message": "Request sequence 3 exact-source cumulative qualification and runtimes"
+    },
+    "recovery_observed": {
+      "sha": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+      "tree": "54fb955351005e1a7fa34bf7c3c71c9df25e2369",
+      "parents": [
+        "108592f32add50cfbc125168e8f1a1089f93b9be"
+      ],
+      "message": "docs(recovery): preserve original performance frontiers and fresh replay readback"
+    }
+  },
+  "diffs": [
+    {
+      "a": "native_frozen",
+      "b": "native_publication",
+      "count": 3,
+      "changes": [
+        [
+          "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "100644 blob 3d292f892120cf88b391e36bab9317be69fcd209",
+          "100644 blob feecc0213626c13968d42e62393b3dfe58558dd9"
+        ],
+        [
+          "godot/addons/cybersand_native/runtime-provenance.json",
+          "100644 blob 6e7fdbfabd86b7c3ef2708a21a1ecdf01db9216f",
+          "100644 blob 42f82bffe145030a4c6ee845eea2b0c6137db456"
+        ],
+        [
+          "godot/addons/cybersand_native/runtime-provenance.linux.json",
+          "100644 blob 64a8710b3fe6d4f79811fa5a7ceada2e1b1d61c4",
+          "100644 blob 49031528575f9a88e3b27e4ec63322aebc45de1a"
+        ]
+      ]
+    },
+    {
+      "a": "cumulative_native",
+      "b": "candidate002",
+      "count": 37,
+      "changes": [
+        [
+          ".github/workflows/cumulative-mechanical-001.yml",
+          "100644 blob a6e0dc26f6f68abb74e5507bb6edab2e4184f856",
+          "100644 blob 0721f99c3bd7a4f50d872499a7e1a0d521d9deff"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/SUCCESSOR-HANDOVER.md",
+          "100644 blob fa4f3e3643a1acf036bc97a7b2f4294faaf2b75a",
+          "100644 blob c4e32a4da43e21eb62b610c6aacdb9455c25fa10"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/application/principal-combined-graphical.json",
+          null,
+          "100644 blob fd7b727fd575f7834875a480a08f989ef89a87ee"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/application/water-observer-cost.gd",
+          null,
+          "100644 blob dab3c19126bda198d85e0eee44339fd0f530836d"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/application/windows-water-timeout-readback.json",
+          null,
+          "100644 blob 467e385fce92a3469d2989a6f4c5d7f8f26bb91c"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/README.md",
+          "100644 blob bf5c8bacd73620169e5720e480b9f2c3f0799328",
+          "100644 blob ae94338b19fb326dce8f75f3946b250287de0ad6"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/cold-noise-duplicate-S-readback.json",
+          null,
+          "100644 blob 23cf433ffef80bfdeec0586996417c66ef7367d6"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/frozen-T-application-readback.json",
+          null,
+          "100644 blob 227e68a5dd7f1c665e734bb4829276a8d1820c3d"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/frozen-T-docs-policy-readback.json",
+          null,
+          "100644 blob cf778c15cccf5aa6c39e32ae3b9b3314f8549fdc"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/frozen-T-owned-legacy-readback.json",
+          null,
+          "100644 blob 131853bf634184ca58cc67e248e7b66233ed0850"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/frozen-T-preuploaded-lfs-readback.json",
+          null,
+          "100644 blob 379d92d86f9af75e4bffa3f8e9cad1d16bda0fd1"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/frozen-T-principal-windows-readback.json",
+          null,
+          "100644 blob 001207a4de12ffeec912de8430c10b1b314ef5c8"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/native-U-core-readback.json",
+          null,
+          "100644 blob 2de50b8e8bb97fff1c33ce2aaf7250fd3d1640ca"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/native-U-runtime-readback.json",
+          null,
+          "100644 blob a4fb94e0413d61f77e5fdd423a912476597f58b9"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/README.md",
+          "100644 blob 79ee9b6f6416a2beaf31fabbb34bb97a5fd0d47a",
+          "100644 blob b341609f2bebe1d38969e5cc9298f58b437c26b9"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/acid-deadline-readback.json",
+          null,
+          "100644 blob dac443689b0d4bdcdfa3750564a297cf3ac04340"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/closure-checkpoint-002.json",
+          null,
+          "100644 blob 0ea37a3d980054d929b68e457cd79c87ccdc9e6e"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/engine-custody-continuation.json",
+          null,
+          "100644 blob 022f426d66e6057089b1d72eacbf670d8666e998"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/final-material-readback.json",
+          null,
+          "100644 blob 3fd36ad6591244f0d925dd767cfd3d5b7af10ed7"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/final-native-families.json",
+          null,
+          "100644 blob da63001b26d762c00740f37793d5d9432a474403"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/megaflora-final-frontiers.json",
+          null,
+          "100644 blob 93dca5673aade10c4c51b305cefac4ec1b4ef640"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/projected-custody-readback.json",
+          null,
+          "100644 blob 02602ef839138bfc957464f36f3313891dbe2517"
+        ],
+        [
+          "godot/scripts/main.gd",
+          "100644 blob 4671b74b3adf27c822a46d1b1d9a9be0e2241b34",
+          "100644 blob beba26fc6933e973c78982c95e40d2b4469b643d"
+        ],
+        [
+          "godot/scripts/shared_workbench.gd",
+          "100644 blob b01bf5f7876126a184d82705b7adb5f99c61bfab",
+          "100644 blob c007eede94fcb3e95c70261e655488b0240307f6"
+        ],
+        [
+          "godot/scripts/web_demo_controller.gd",
+          "100644 blob cd450431343e74335e0837cb2369d84c1d0290cf",
+          "100644 blob fbdd8118f56263a497445aa8bb3e6fd2a7ab76b5"
+        ],
+        [
+          "godot/scripts/workbench_actor_interaction.gd",
+          "100644 blob 1fe626ac80a86aaf9e41ad35cb33de3a1b2a42ad",
+          "100644 blob 37b1861f57213ad63b0989b4a36084e90e320b3f"
+        ],
+        [
+          "godot/scripts/workbench_mechanical_controller.gd",
+          "100644 blob 4228805e9a5273f24c34a3a93e7d390368454a77",
+          "100644 blob bc5b8cff74f385b3e4a96902887afb5b7de74d84"
+        ],
+        [
+          "godot/scripts/workbench_paint_editor_controller.gd",
+          "100644 blob 601743d3336f56c4ec1b8cb2d11dd5ae39f69550",
+          "100644 blob d9044b7cfbb61b034a9faafeee719e1c7dbecabe"
+        ],
+        [
+          "godot/tests/test_native_pixel_camera.gd",
+          "100644 blob 927a6fb0d9a56536e8c1a6f2ed5f51b48b3fcd1c",
+          "100644 blob 7bf6c51c330bcf258842b0b68c8b9b4b4d709b87"
+        ],
+        [
+          "godot/tests/test_native_pixel_scrolling_render.gd",
+          "100644 blob 5f494afdd22930c0d78452b096bfa9484998bde5",
+          "100644 blob d73358ee7ea6236e40759c8c3dbb09a7335cf5b7"
+        ],
+        [
+          "godot/tests/test_workbench_water_composition_native.gd",
+          "100644 blob fa3e068f52bf38fb046377ad890dfd5b32cdb85d",
+          "100644 blob 2ffeea56655d4e6b5a4d8207d49d2dfcf36f3d2d"
+        ],
+        [
+          "tools/cumulative_mechanical/campaign.json",
+          "100644 blob 55e8c649e28f1a34b33c501c59fe706c7fc1aae4",
+          "100644 blob b411ce13e718f0f1ca02cc917a1117b8ad9542ab"
+        ],
+        [
+          "tools/cumulative_mechanical/evidence/admission-closure-workbench-checkpoint-008.json",
+          null,
+          "100644 blob 32d60ccdc83dde283ed5e301e8336374cab24c9d"
+        ],
+        [
+          "tools/cumulative_mechanical/evidence/admission-closure-workbench-checkpoint-009.json",
+          null,
+          "100644 blob 5009e6e83e9116041b27e72c8709db7420601d3d"
+        ],
+        [
+          "tools/cumulative_mechanical/full-campaign.json",
+          "100644 blob 1b4b797a0bcef670594e567634663a7cbeb921c7",
+          "100644 blob 3844d2b90ab44a81485701c876079a88c6b495eb"
+        ],
+        [
+          "tools/cumulative_mechanical/owner_guide.md",
+          "100644 blob da5c824dea5ebd78a1645c7ef7ce1327c36ba30b",
+          "100644 blob 83e2cb30759198a6f9683993a9d0706fdd7744f8"
+        ],
+        [
+          "tools/cumulative_mechanical/runtime-selection.json",
+          "100644 blob 5bc299f67ad149a092cda603085faa0881e1135c",
+          "100644 blob 83756ff3acfca58ee7a04e2115ab300362b2f3d7"
+        ]
+      ]
+    },
+    {
+      "a": "candidate002",
+      "b": "cumulative_runtime",
+      "count": 6,
+      "changes": [
+        [
+          "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "100644 blob e376af0d92d0b726d349b94775c0dcc9f7d2f153",
+          "100644 blob 0b55e6d42cdd392556835dd2fa4320c29f453791"
+        ],
+        [
+          "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "100644 blob b0de366051c7b8f9cc1f4ed440b0deab1af21dae",
+          "100644 blob 1c0dff67dafd935b612a940b70018341889b1ee5"
+        ],
+        [
+          "godot/addons/cybersand_native/runtime-provenance.json",
+          "100644 blob 47dfda4bbb74a6a5801adc35a87b2c472950d3fb",
+          "100644 blob 68b659b227b2c0429be770cc0fd4666ef260c296"
+        ],
+        [
+          "godot/addons/cybersand_native/runtime-provenance.linux.json",
+          "100644 blob d826897c9067d8ae5e38477af73715b2e06cab56",
+          "100644 blob 52b9c884f0cffe911aeab6b7f31ef05f876b24ab"
+        ],
+        [
+          "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+          "100644 blob 184c8aad84fd120a9a0a30b72cebf7d0346ea955",
+          "100644 blob 4cf3f560611a46fc023a8bc43a7547edbb03114f"
+        ],
+        [
+          "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+          "100644 blob 6aaa7e6a97a3bdd6dceb56dd8d3cf8f8df723cda",
+          "100644 blob ecadd338571decf840c907bdb1aa6d57e2436672"
+        ]
+      ]
+    },
+    {
+      "a": "cumulative_runtime",
+      "b": "recovery_frozen",
+      "count": 93,
+      "changes": [
+        [
+          ".github/workflows/art-session-logging.yml",
+          "100644 blob 7e3942fe36e01f323239fb5bfba7df2ca7437394",
+          "100644 blob 0d2638b582f1c9d63442543d2621633aac989fe4"
+        ],
+        [
+          ".github/workflows/cumulative-recovery-application-diagnostics.yml",
+          null,
+          "100644 blob 28806bdb4f1c77384888af9eb294fd85877a8fc1"
+        ],
+        [
+          ".github/workflows/cumulative-recovery-architecture.yml",
+          null,
+          "100644 blob 68ad7c4e385bb870f71b6c1a99b9832076d447b7"
+        ],
+        [
+          ".github/workflows/cumulative-recovery-reciprocal-publication.yml",
+          null,
+          "100644 blob 72e749afdd8a6002356dd3e91ce55c401b1d75b2"
+        ],
+        [
+          ".github/workflows/cumulative-recovery-reciprocal.yml",
+          null,
+          "100644 blob fbd9b084453c8d90020447e2ef8a69fc7dd8ff62"
+        ],
+        [
+          ".github/workflows/world-art-capture.yml",
+          "100644 blob 28b7b63ce295ee8f1b63509f52e0d7ca49f259c5",
+          "100644 blob 3b288c67685993ff3c93a4b91c1da871eed26047"
+        ],
+        [
+          ".github/workflows/world-art-preview.yml",
+          "100644 blob dfc95266e4d8e9eadb1c5b5bf9b2c658c24a4629",
+          "100644 blob 7618de37c522d28ed3654aed99e6420313bc488e"
+        ],
+        [
+          "README.md",
+          "100644 blob 314ab435a234cacd9dcac9d1f3aa806ac9a91d1d",
+          "100644 blob f03c61b28d46763beaf27d8ad5d54d3cadf91a4d"
+        ],
+        [
+          "docs/README.md",
+          "100644 blob 39f9de74743be723ddaa51bad4694c8a27da550c",
+          "100644 blob 18e4e849037a1e0b94ceb12d23f507086a0df6b6"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/CLOSURE.md",
+          null,
+          "100644 blob 24ab45f2a6b83e79bd601d40825a6e1e7f5d0d8a"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/application/OWNER-EVALUATION-NOTES.md",
+          null,
+          "100644 blob 02c055959256aaa03d01e9064c764cb92e1ad63d"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/application/README.md",
+          null,
+          "100644 blob 6dd471893d7d07c5ddbe3ecdb383cafdb04af527"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/application/swarm-runtime-gap.json",
+          null,
+          "100644 blob 8e9e5f18731cb3638d831e5a6719d71a4ed742e3"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/application/validation.json",
+          null,
+          "100644 blob bb3b79af1940caa686e1d53ee0f7ab0fc9071935"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/application/workbench-012.json",
+          null,
+          "100644 blob dca39bff85bd021a06f33f57e182413cd3d06c46"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/application/workbench-013.json",
+          null,
+          "100644 blob e3e605e6f12c2f0f802af298e541c34d2264a55d"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/application/workbench-014.json",
+          null,
+          "100644 blob 64cd7c44a803cffe2e86c7e6c5d978e38e92a71b"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/README.md",
+          "100644 blob ae94338b19fb326dce8f75f3946b250287de0ad6",
+          "100644 blob 240753116e9097744872be8c0424bbfb206d067f"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/final-apparatus-source-review.json",
+          null,
+          "100644 blob 6103dc6278ce3e972aa6d7c2477f852724bc3d76"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/final-archive-identity.json",
+          null,
+          "100644 blob e60c90021a374b6a1ec6236af9f7105fa144d62f"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/final-docs-policy.json",
+          null,
+          "100644 blob 2f0dd3307e92c27f86ef40b32789eb5e21df80a1"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/final-evidence-index.json",
+          null,
+          "100644 blob 2bf3e166e9b46bb8265c9cf703954e86a199cb87"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/final-extracted-registry.json",
+          null,
+          "100644 blob de39a6d7a64bba6f89cabbd381a6d97574337e2a"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/final-extracted-review.json",
+          null,
+          "100644 blob 2a7952213085e33bd41ff5e27d0b801379c7953c"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/final-extracted-visual.json",
+          null,
+          "100644 blob ea3ed25d26eedfe3147d9ac97ea7f3b48adba3a5"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/final-measured-performance-handover.json",
+          null,
+          "100644 blob 09fe01eb66d2fd191502dc461882c58736a148c3"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/final-owned-legacy-performance.json",
+          null,
+          "100644 blob 861070f971d42ce6c500b40093210c899e1efd48"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/final-published-linux.json",
+          null,
+          "100644 blob 1b50cbdd6e7789a708d13b9683468d964512ccff"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/final-published-windows.json",
+          null,
+          "100644 blob 3184fb59d9d1969ff12016692515d3466a181713"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/final-runtime-publication.json",
+          null,
+          "100644 blob 5ec482fba413d7be7a06c9b9dc59a473ddc31c55"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/final-windows-closure-register.json",
+          null,
+          "100644 blob 7b9f5f31d22d0d615342fa928cece31fde2766c1"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/final-windows-closure-register.md",
+          null,
+          "100644 blob 26b2bf6afd101a65b7f2eec1df60825e170b2835"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/delivery/original-policy-failure.json",
+          null,
+          "100644 blob 94025e45d05e8867f6d2ccb0789d20e60a4735da"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/README.md",
+          "100644 blob b341609f2bebe1d38969e5cc9298f58b437c26b9",
+          "100644 blob 5e342f841f73db7e92c2a12390b8fbb84a3a143a"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/final-delivery-native-003.json",
+          null,
+          "100644 blob 1daa076a4d0d0ebdd4eb1e19ffe3d3eeeeba94a3"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/final-engine-populations-003.json",
+          null,
+          "100644 blob 41185a7fe734fcdc1447bf48ebef943cc191a6bd"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/final-extracted-native-004.json",
+          null,
+          "100644 blob 0f304dc7f51565c236dec1cfd069babd5986ff31"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/final-material-science-003.json",
+          null,
+          "100644 blob 66bd984cca737f76d9bf355846184dafefd14d40"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/final-megaflora-frontiers-003.json",
+          null,
+          "100644 blob eef52d370e9a0a019bb9e3686616f2f5c801a3bc"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/final-native-admission.md",
+          null,
+          "100644 blob 5e2715825be56150125045558dfc0a5a9995e990"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/final-native-qualification-003.json",
+          null,
+          "100644 blob 51cf22b94e6523101506fe37a787f89df4343813"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/native/performance-science-successor-protocol.md",
+          null,
+          "100644 blob b98dc0fa06fce86199ce4410f58258468bd94692"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-closure-001/principal-final-closure.json",
+          null,
+          "100644 blob 2d2312822fc9f7547c2523b0911c28cd4849b058"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/README.md",
+          null,
+          "100644 blob abd3ca92cf9ab419b81db18e30a5b1e255d2846a"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/application/ARCHITECTURE-OBSERVATION.md",
+          null,
+          "100644 blob e6dc880805f2f846e95c6a8072fa23d4b3509c0b"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/application/ART-RECOVERY.md",
+          null,
+          "100644 blob c4f54100c2289f18f361c7e4edd145f6648ef418"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/application/FOCUSED-DIAGNOSTICS.md",
+          null,
+          "100644 blob cb535203102dabc150a47cc670172adb36286ffe"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/application/OBSERVERS.md",
+          null,
+          "100644 blob 959ad0b7022aaaca31d2729fdad3d02e0df151f7"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/application/RECIPROCAL-TAB-ROUTE.md",
+          null,
+          "100644 blob 9905b88e6000f2cfffc7d5c3481d5ca35e9d7ee5"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/application/local-art-readback.json",
+          null,
+          "100644 blob 7922ca6589f987dcd174537e165db8894b9b6401"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/application/local-input-frontiers.json",
+          null,
+          "100644 blob d4f992c81bc66cde998ff6fdfc578227589ce44d"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/application/local-pause-readback.json",
+          null,
+          "100644 blob 1cd60258b9c40c97e7b46f1ba07d10c9b74080a9"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/application/reciprocal-tab-route-readback.json",
+          null,
+          "100644 blob 705fb28d5da6e1b90272f9c7e93eafcee5b8a73a"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/delivery/README.md",
+          null,
+          "100644 blob de9ab981a6229ff03d47e69027f604437ae9d6b9"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/delivery/apparatus-recovery.md",
+          null,
+          "100644 blob a286f77c4a019c2e8a7e09556c8405927f0244f5"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/delivery/github-authentication.json",
+          null,
+          "100644 blob 0cef78b42b56039e96a88fedca2a67a77b3845a5"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/delivery/helper-consumer-readback.md",
+          null,
+          "100644 blob b5fd4e1009747b79776668e1efee2ae0eb7b5b41"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/delivery/independent-custody.json",
+          null,
+          "100644 blob 85b49af4d38d5fd95fea1eec6eac564c9e5f44e3"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/delivery/original-failure-register.json",
+          null,
+          "100644 blob 68c4d22069dd97649d10db81c2fccc3eed16c118"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/delivery/verify_recovered_custody.py",
+          null,
+          "100644 blob 5e9379cefe18e797a16b6701dab6c1fa5c42fcdf"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/native/original-native-readback.json",
+          null,
+          "100644 blob e418813030d41c5faaa9983b769bb9e80af04e2d"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/native/original-native-remote-artifacts.json",
+          null,
+          "100644 blob 7f74f8da85921ee344cde3c40fcf7f086b7159fe"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/native/reciprocal-import-correction.json",
+          null,
+          "100644 blob 282f2166b826826d3ba5a440fa2a54013217fd25"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/native/reciprocal-publication-contract.md",
+          null,
+          "100644 blob 36a0f9c69f3c8918c7fe6686752b8d37f833c4ca"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/native/reciprocal-rebuild-registration.md",
+          null,
+          "100644 blob 4efcbf7cd7e12dee30304ff4040dda9433ee25a3"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/recovered-principal-files.json",
+          null,
+          "100644 blob 79723fef19007a260aaca4194c62013848c658ce"
+        ],
+        [
+          "docs/operations/art-workbench-collaborative-evaluation.md",
+          "100644 blob 56047fbd78b99cd7d0cbd6d400e29fea77d3e751",
+          "100644 blob 477a3f4fea265802142f582272df87b70bb125f3"
+        ],
+        [
+          "docs/operations/cumulative-mechanical-owner-evaluation.md",
+          "100644 blob 3f48e1c6e4eca3bada52f2d7474f81adce9347fa",
+          "100644 blob 2798efb99d496f911c5b87ba0b50641de45da6ba"
+        ],
+        [
+          "docs/operations/cybersand-codex-development-handover.md",
+          "100644 blob 7715f726fd4d285ae2187b7840cb694353909e46",
+          "100644 blob 77df65495148edc7f6ddb8badc2a8552ccf1b672"
+        ],
+        [
+          "docs/reference/retrieval-index.md",
+          "100644 blob 132095d8baf0e41e3ace5d2f665be4e174516cb7",
+          "100644 blob 0c980d14b6b25a55a16f52587e72020a2c187b1f"
+        ],
+        [
+          "docs/reference/status-and-roadmap.md",
+          "100644 blob 2b5170feb422f82fad68f7f47c1ba30c8962a7a9",
+          "100644 blob 7b9cdfd398634b7b45d064c9b81d3da0c59c1d8d"
+        ],
+        [
+          "godot/tests/probe_cumulative_architecture_recovery.gd",
+          null,
+          "100644 blob b0d9baf00a294d262d47ecf0e4a4fa9240654346"
+        ],
+        [
+          "godot/tests/swarm006_reciprocal_input.gd",
+          "100644 blob 89f5f32d86474be8515ee842f085a3cd87d766cc",
+          "100644 blob 06322dd0a857de366ee742a0aa0ed911702dba53"
+        ],
+        [
+          "godot/tests/swarm456_reciprocal_ui.gd",
+          "100644 blob e9886e6459e92e127bd56fba1b71273eb09d07f0",
+          "100644 blob 87c774b9239314d960e12b224d75b4d1ac42d752"
+        ],
+        [
+          "godot/tests/test_megaflora_performance_app.gd",
+          "100644 blob f403e1c77a90d2b71aa29e7389e641da115e2f5e",
+          "100644 blob c0b96c06efe945da155e3ebf8af81ff68569867f"
+        ],
+        [
+          "godot/tests/test_workbench_running_workshop.gd",
+          "100644 blob b8d3c46e430c558df17f8ac589410ae8e52faf93",
+          "100644 blob 17b00731db8633d5185a7e35262e499ad7beee91"
+        ],
+        [
+          "tools/ci/check_art_runtime.py",
+          null,
+          "100644 blob 7555739722a8bf1c5354af91ff6b2f35dbb57816"
+        ],
+        [
+          "tools/ci/run_art_collaborative_gates.py",
+          "100644 blob 7969f1965db60063a4c6d092964e0dcb4c4f04f8",
+          "100644 blob be09d4c020f15b201ffdb8407f682182863d4257"
+        ],
+        [
+          "tools/ci/test_art_runtime_admission.py",
+          null,
+          "100644 blob ec3725c8fbdd5e746ceef646d76026a0045de21b"
+        ],
+        [
+          "tools/cumulative_mechanical/run_recovery_application_diagnostics.py",
+          null,
+          "100644 blob 9e8f0c601c81c3b57ae3581b3f7e08b8037b2487"
+        ],
+        [
+          "tools/cumulative_recovery/native_evidence_recovery.py",
+          null,
+          "100644 blob 9746786d0881384e2842a543f4482293bebddf2d"
+        ],
+        [
+          "tools/cumulative_recovery/observe_architecture.py",
+          null,
+          "100644 blob d8a1c0710f8436a259181b905b41ad2cec8fb27c"
+        ],
+        [
+          "tools/cumulative_recovery/publish_reciprocal.py",
+          null,
+          "100644 blob b21fade1fef8b76467c615e3a94f39f3491ace02"
+        ],
+        [
+          "tools/cumulative_recovery/reciprocal_consumer.py",
+          null,
+          "100644 blob b3811a8869ff8ea391f13bde7f3468841c3bddb4"
+        ],
+        [
+          "tools/cumulative_recovery/reciprocal_renewal.py",
+          null,
+          "100644 blob 4e788b3e74035f8dd41be23cac6eeb00c26dd2fe"
+        ],
+        [
+          "tools/cumulative_recovery/test_publish_reciprocal.py",
+          null,
+          "100644 blob 59c8f0afebbd156f0d3c1776638487809b71ef9a"
+        ],
+        [
+          "tools/cumulative_recovery/test_reciprocal_recovery.py",
+          null,
+          "100644 blob 5836d97a6a67497886494c0ca63dbc605a7360a3"
+        ],
+        [
+          "tools/cumulative_recovery/test_verify_reciprocal_consumers.py",
+          null,
+          "100644 blob ca8f21882b3c573023f75599d3421a99e33261de"
+        ],
+        [
+          "tools/cumulative_recovery/verify_reciprocal_consumers.py",
+          null,
+          "100644 blob b86460c5467f3b884fec6c615f4f288dbc3c3754"
+        ],
+        [
+          "tools/fixtures/cumulative-recovery-application-diagnostics.json",
+          null,
+          "100644 blob d7467f119190ea62f22e9e4540b35a516262c978"
+        ],
+        [
+          "tools/rapier_production/review_evaluator.py",
+          "100644 blob 220fbf187b32808de3309df0803b326b90d3ec25",
+          "100644 blob bcb0ba83e3b4ce9e8b4cc39be344ddd889b9731f"
+        ],
+        [
+          "tools/rapier_production/test_evaluator_archive.py",
+          "100644 blob 1ad6c5e98d7113d84876624f88ba14eac54d1185",
+          "100644 blob e3aee201a8c03ca05e03d5ff7e210da3ae2de2fd"
+        ],
+        [
+          "tools/rapier_production/test_runtime_publication.py",
+          "100644 blob 554c43005843686e3b93eb0c822de5bb0c9584c9",
+          "100644 blob f06e049b84ee68c78d8fb1f1abb2ef97419957e6"
+        ]
+      ]
+    },
+    {
+      "a": "recovery_frozen",
+      "b": "recovery_observed",
+      "count": 12,
+      "changes": [
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/README.md",
+          "100644 blob abd3ca92cf9ab419b81db18e30a5b1e255d2846a",
+          "100644 blob a598cfa5add4aa49dde44fa4d538a430784a0257"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/application/FRESH-WINDOWS-EARLY-READBACK.md",
+          null,
+          "100644 blob 510c2cbec14501a02f781fd21b86345723ea3d82"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/application/ORIGINAL-PERFORMANCE-FRONTIERS.md",
+          null,
+          "100644 blob 57d1998be836a03c4f48c330231ef7c869204f45"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/application/fresh-windows-early-readback.json",
+          null,
+          "100644 blob ae0cc4a2233ca8fced260717da20d5e1e272ec2e"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/application/original-application-frontiers.json",
+          null,
+          "100644 blob 7b88d437c287121f4d672cbd79d21e5fc1f86a2a"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/application/principal-early-windows-readback.json",
+          null,
+          "100644 blob c8aca07181c62c2a0fe3fe3fb1ba0ba481dbb036"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/application/readback-loop-cost.gd",
+          null,
+          "100644 blob a9231cbb08fa4d36f2112f8a475c43c7f2d6b5a2"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/application/readback-loop-cost.json",
+          null,
+          "100644 blob 546babef6d4df82e26687a82657965f7a2be112c"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/delivery/helper-consumer-readback.md",
+          "100644 blob b5fd4e1009747b79776668e1efee2ae0eb7b5b41",
+          "100644 blob f0535bb47a6283abf9f47416721ecb1239798b53"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/delivery/predecessor-delivery-critical-path.json",
+          null,
+          "100644 blob 1e4c517a1eb1fbd52afcfc27cc16500d23babd5c"
+        ],
+        [
+          "docs/audits/cumulative-production-admission-recovery-002/native/original-owned-legacy-cost.json",
+          null,
+          "100644 blob d2ae62e337ab6432709c566e224ad490f49aeeff"
+        ],
+        [
+          "tools/cumulative_recovery/inspect_owned_legacy_cost.py",
+          null,
+          "100644 blob 6d0b1074f4c8124d22e9e6584bcdfc846682de16"
+        ]
+      ]
+    }
+  ],
+  "runtimePaths": {
+    "native_publication": [
+      [
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "100644 blob feecc0213626c13968d42e62393b3dfe58558dd9"
+      ],
+      [
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "100644 blob da8a3257f8b9b907bc294fee379cbc7cb9526139"
+      ],
+      [
+        "godot/addons/cybersand_native/runtime-provenance.json",
+        "100644 blob 42f82bffe145030a4c6ee845eea2b0c6137db456"
+      ],
+      [
+        "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "100644 blob 49031528575f9a88e3b27e4ec63322aebc45de1a"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+        "100644 blob 8521d30d28abefafbe9ec5243ccbe2b403111704"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+        "100644 blob a0a20fe550888dc2a427558e70fe21a175ca6bcd"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+        "100644 blob 1faaed64a7a180873fec171861f411e9ff246ca7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+        "100644 blob 528aba92aeb84a78106242cb9e13bf5152f8b8b9"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+        "100644 blob 3ad87ef502282befa51b9c6c6e6389b19733cd6d"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/Info.plist",
+        "100644 blob 18b336c28a2f85c2a7abff76d41500b6ccc887a4"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+        "100644 blob bd08685589587cf05e207e0be27fa0db7d31b294"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/Info.plist",
+        "100644 blob 747cf697837d48010bd53a6882cb751e68892ded"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+        "100644 blob 98edeedc965173a8b5a30444ae097dd302364913"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+        "100644 blob 079ef708e429f11448492440ea34065021f618c7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+        "100644 blob de9eb0f36326aff1de5821fd1a7e1f44c301de3f"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+        "100644 blob ee6a99ca9e78cde47d5c5093783ebc646461abf7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "100644 blob fc5d2c295c2412fc89f4d1b47c32c1213c651c60"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/Resources/Info.plist",
+        "100644 blob bde2089851673fd4ea29da3f6b3dc09e9ecb0988"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/_CodeSignature/CodeResources",
+        "100644 blob 1eaabd7aa771015944618c37c1b3f31b97816ee8"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+        "100644 blob dde7a23135daa841605e871ae7bd56a2ab6b97d8"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+        "100644 blob f8baa34bb8be55430725eaff5c861d5501ebe41d"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+        "100644 blob 7eb2e76968c08cf090d185a10cc9d5b132513ed3"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "100644 blob 279b5f3cc33e2ca981cc21a9e95c2476bddfdb93"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+        "100644 blob 17941e625d597c5212ca3de75a7eb1406aa1398b"
+      ],
+      [
+        "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "100644 blob a84e3aa920bac79d5999db802992fd92c128d4e8"
+      ],
+      [
+        "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+        "100644 blob d4e9870d87c0711303f173ba4424ada468613380"
+      ]
+    ],
+    "cumulative_runtime": [
+      [
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "100644 blob 0b55e6d42cdd392556835dd2fa4320c29f453791"
+      ],
+      [
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "100644 blob 1c0dff67dafd935b612a940b70018341889b1ee5"
+      ],
+      [
+        "godot/addons/cybersand_native/runtime-provenance.json",
+        "100644 blob 68b659b227b2c0429be770cc0fd4666ef260c296"
+      ],
+      [
+        "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "100644 blob 52b9c884f0cffe911aeab6b7f31ef05f876b24ab"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+        "100644 blob 8521d30d28abefafbe9ec5243ccbe2b403111704"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+        "100644 blob a0a20fe550888dc2a427558e70fe21a175ca6bcd"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+        "100644 blob 1faaed64a7a180873fec171861f411e9ff246ca7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+        "100644 blob 528aba92aeb84a78106242cb9e13bf5152f8b8b9"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+        "100644 blob 3ad87ef502282befa51b9c6c6e6389b19733cd6d"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/Info.plist",
+        "100644 blob 18b336c28a2f85c2a7abff76d41500b6ccc887a4"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+        "100644 blob bd08685589587cf05e207e0be27fa0db7d31b294"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/Info.plist",
+        "100644 blob 747cf697837d48010bd53a6882cb751e68892ded"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+        "100644 blob 98edeedc965173a8b5a30444ae097dd302364913"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+        "100644 blob 079ef708e429f11448492440ea34065021f618c7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+        "100644 blob de9eb0f36326aff1de5821fd1a7e1f44c301de3f"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+        "100644 blob ee6a99ca9e78cde47d5c5093783ebc646461abf7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "100644 blob 2ce64981f722dbbed2f9abebfb7046699a30df23"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/Resources/Info.plist",
+        "100644 blob bde2089851673fd4ea29da3f6b3dc09e9ecb0988"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/_CodeSignature/CodeResources",
+        "100644 blob 1eaabd7aa771015944618c37c1b3f31b97816ee8"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+        "100644 blob dde7a23135daa841605e871ae7bd56a2ab6b97d8"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+        "100644 blob f8baa34bb8be55430725eaff5c861d5501ebe41d"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+        "100644 blob 7eb2e76968c08cf090d185a10cc9d5b132513ed3"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "100644 blob 7c8f4a4b4e584d7c413c869404bf8191768aff7c"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+        "100644 blob 17941e625d597c5212ca3de75a7eb1406aa1398b"
+      ],
+      [
+        "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "100644 blob 4cf3f560611a46fc023a8bc43a7547edbb03114f"
+      ],
+      [
+        "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+        "100644 blob ecadd338571decf840c907bdb1aa6d57e2436672"
+      ]
+    ],
+    "candidate002": [
+      [
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "100644 blob e376af0d92d0b726d349b94775c0dcc9f7d2f153"
+      ],
+      [
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "100644 blob b0de366051c7b8f9cc1f4ed440b0deab1af21dae"
+      ],
+      [
+        "godot/addons/cybersand_native/runtime-provenance.json",
+        "100644 blob 47dfda4bbb74a6a5801adc35a87b2c472950d3fb"
+      ],
+      [
+        "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "100644 blob d826897c9067d8ae5e38477af73715b2e06cab56"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+        "100644 blob 8521d30d28abefafbe9ec5243ccbe2b403111704"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+        "100644 blob a0a20fe550888dc2a427558e70fe21a175ca6bcd"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+        "100644 blob 1faaed64a7a180873fec171861f411e9ff246ca7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+        "100644 blob 528aba92aeb84a78106242cb9e13bf5152f8b8b9"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+        "100644 blob 3ad87ef502282befa51b9c6c6e6389b19733cd6d"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/Info.plist",
+        "100644 blob 18b336c28a2f85c2a7abff76d41500b6ccc887a4"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+        "100644 blob bd08685589587cf05e207e0be27fa0db7d31b294"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/Info.plist",
+        "100644 blob 747cf697837d48010bd53a6882cb751e68892ded"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+        "100644 blob 98edeedc965173a8b5a30444ae097dd302364913"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+        "100644 blob 079ef708e429f11448492440ea34065021f618c7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+        "100644 blob de9eb0f36326aff1de5821fd1a7e1f44c301de3f"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+        "100644 blob ee6a99ca9e78cde47d5c5093783ebc646461abf7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "100644 blob 2ce64981f722dbbed2f9abebfb7046699a30df23"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/Resources/Info.plist",
+        "100644 blob bde2089851673fd4ea29da3f6b3dc09e9ecb0988"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/_CodeSignature/CodeResources",
+        "100644 blob 1eaabd7aa771015944618c37c1b3f31b97816ee8"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+        "100644 blob dde7a23135daa841605e871ae7bd56a2ab6b97d8"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+        "100644 blob f8baa34bb8be55430725eaff5c861d5501ebe41d"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+        "100644 blob 7eb2e76968c08cf090d185a10cc9d5b132513ed3"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "100644 blob 7c8f4a4b4e584d7c413c869404bf8191768aff7c"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+        "100644 blob 17941e625d597c5212ca3de75a7eb1406aa1398b"
+      ],
+      [
+        "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "100644 blob 184c8aad84fd120a9a0a30b72cebf7d0346ea955"
+      ],
+      [
+        "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+        "100644 blob 6aaa7e6a97a3bdd6dceb56dd8d3cf8f8df723cda"
+      ]
+    ],
+    "recovery_frozen": [
+      [
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "100644 blob 0b55e6d42cdd392556835dd2fa4320c29f453791"
+      ],
+      [
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "100644 blob 1c0dff67dafd935b612a940b70018341889b1ee5"
+      ],
+      [
+        "godot/addons/cybersand_native/runtime-provenance.json",
+        "100644 blob 68b659b227b2c0429be770cc0fd4666ef260c296"
+      ],
+      [
+        "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "100644 blob 52b9c884f0cffe911aeab6b7f31ef05f876b24ab"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+        "100644 blob 8521d30d28abefafbe9ec5243ccbe2b403111704"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+        "100644 blob a0a20fe550888dc2a427558e70fe21a175ca6bcd"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+        "100644 blob 1faaed64a7a180873fec171861f411e9ff246ca7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+        "100644 blob 528aba92aeb84a78106242cb9e13bf5152f8b8b9"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+        "100644 blob 3ad87ef502282befa51b9c6c6e6389b19733cd6d"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/Info.plist",
+        "100644 blob 18b336c28a2f85c2a7abff76d41500b6ccc887a4"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+        "100644 blob bd08685589587cf05e207e0be27fa0db7d31b294"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/Info.plist",
+        "100644 blob 747cf697837d48010bd53a6882cb751e68892ded"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+        "100644 blob 98edeedc965173a8b5a30444ae097dd302364913"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+        "100644 blob 079ef708e429f11448492440ea34065021f618c7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+        "100644 blob de9eb0f36326aff1de5821fd1a7e1f44c301de3f"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+        "100644 blob ee6a99ca9e78cde47d5c5093783ebc646461abf7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "100644 blob 2ce64981f722dbbed2f9abebfb7046699a30df23"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/Resources/Info.plist",
+        "100644 blob bde2089851673fd4ea29da3f6b3dc09e9ecb0988"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/_CodeSignature/CodeResources",
+        "100644 blob 1eaabd7aa771015944618c37c1b3f31b97816ee8"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+        "100644 blob dde7a23135daa841605e871ae7bd56a2ab6b97d8"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+        "100644 blob f8baa34bb8be55430725eaff5c861d5501ebe41d"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+        "100644 blob 7eb2e76968c08cf090d185a10cc9d5b132513ed3"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "100644 blob 7c8f4a4b4e584d7c413c869404bf8191768aff7c"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+        "100644 blob 17941e625d597c5212ca3de75a7eb1406aa1398b"
+      ],
+      [
+        "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "100644 blob 4cf3f560611a46fc023a8bc43a7547edbb03114f"
+      ],
+      [
+        "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+        "100644 blob ecadd338571decf840c907bdb1aa6d57e2436672"
+      ]
+    ],
+    "cumulative_native": [
+      [
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "100644 blob e376af0d92d0b726d349b94775c0dcc9f7d2f153"
+      ],
+      [
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "100644 blob b0de366051c7b8f9cc1f4ed440b0deab1af21dae"
+      ],
+      [
+        "godot/addons/cybersand_native/runtime-provenance.json",
+        "100644 blob 47dfda4bbb74a6a5801adc35a87b2c472950d3fb"
+      ],
+      [
+        "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "100644 blob d826897c9067d8ae5e38477af73715b2e06cab56"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+        "100644 blob 8521d30d28abefafbe9ec5243ccbe2b403111704"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+        "100644 blob a0a20fe550888dc2a427558e70fe21a175ca6bcd"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+        "100644 blob 1faaed64a7a180873fec171861f411e9ff246ca7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+        "100644 blob 528aba92aeb84a78106242cb9e13bf5152f8b8b9"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+        "100644 blob 3ad87ef502282befa51b9c6c6e6389b19733cd6d"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/Info.plist",
+        "100644 blob 18b336c28a2f85c2a7abff76d41500b6ccc887a4"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+        "100644 blob bd08685589587cf05e207e0be27fa0db7d31b294"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/Info.plist",
+        "100644 blob 747cf697837d48010bd53a6882cb751e68892ded"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+        "100644 blob 98edeedc965173a8b5a30444ae097dd302364913"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+        "100644 blob 079ef708e429f11448492440ea34065021f618c7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+        "100644 blob de9eb0f36326aff1de5821fd1a7e1f44c301de3f"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+        "100644 blob ee6a99ca9e78cde47d5c5093783ebc646461abf7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "100644 blob 2ce64981f722dbbed2f9abebfb7046699a30df23"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/Resources/Info.plist",
+        "100644 blob bde2089851673fd4ea29da3f6b3dc09e9ecb0988"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/_CodeSignature/CodeResources",
+        "100644 blob 1eaabd7aa771015944618c37c1b3f31b97816ee8"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+        "100644 blob dde7a23135daa841605e871ae7bd56a2ab6b97d8"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+        "100644 blob f8baa34bb8be55430725eaff5c861d5501ebe41d"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+        "100644 blob 7eb2e76968c08cf090d185a10cc9d5b132513ed3"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "100644 blob 7c8f4a4b4e584d7c413c869404bf8191768aff7c"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+        "100644 blob 17941e625d597c5212ca3de75a7eb1406aa1398b"
+      ],
+      [
+        "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "100644 blob 184c8aad84fd120a9a0a30b72cebf7d0346ea955"
+      ],
+      [
+        "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+        "100644 blob 6aaa7e6a97a3bdd6dceb56dd8d3cf8f8df723cda"
+      ]
+    ],
+    "native_frozen": [
+      [
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "100644 blob 3d292f892120cf88b391e36bab9317be69fcd209"
+      ],
+      [
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "100644 blob da8a3257f8b9b907bc294fee379cbc7cb9526139"
+      ],
+      [
+        "godot/addons/cybersand_native/runtime-provenance.json",
+        "100644 blob 6e7fdbfabd86b7c3ef2708a21a1ecdf01db9216f"
+      ],
+      [
+        "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "100644 blob 64a8710b3fe6d4f79811fa5a7ceada2e1b1d61c4"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+        "100644 blob 8521d30d28abefafbe9ec5243ccbe2b403111704"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+        "100644 blob a0a20fe550888dc2a427558e70fe21a175ca6bcd"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+        "100644 blob 1faaed64a7a180873fec171861f411e9ff246ca7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+        "100644 blob 528aba92aeb84a78106242cb9e13bf5152f8b8b9"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+        "100644 blob 3ad87ef502282befa51b9c6c6e6389b19733cd6d"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/Info.plist",
+        "100644 blob 18b336c28a2f85c2a7abff76d41500b6ccc887a4"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+        "100644 blob bd08685589587cf05e207e0be27fa0db7d31b294"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/Info.plist",
+        "100644 blob 747cf697837d48010bd53a6882cb751e68892ded"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+        "100644 blob 98edeedc965173a8b5a30444ae097dd302364913"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+        "100644 blob 079ef708e429f11448492440ea34065021f618c7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+        "100644 blob de9eb0f36326aff1de5821fd1a7e1f44c301de3f"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+        "100644 blob ee6a99ca9e78cde47d5c5093783ebc646461abf7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "100644 blob fc5d2c295c2412fc89f4d1b47c32c1213c651c60"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/Resources/Info.plist",
+        "100644 blob bde2089851673fd4ea29da3f6b3dc09e9ecb0988"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/_CodeSignature/CodeResources",
+        "100644 blob 1eaabd7aa771015944618c37c1b3f31b97816ee8"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+        "100644 blob dde7a23135daa841605e871ae7bd56a2ab6b97d8"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+        "100644 blob f8baa34bb8be55430725eaff5c861d5501ebe41d"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+        "100644 blob 7eb2e76968c08cf090d185a10cc9d5b132513ed3"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "100644 blob 279b5f3cc33e2ca981cc21a9e95c2476bddfdb93"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+        "100644 blob 17941e625d597c5212ca3de75a7eb1406aa1398b"
+      ],
+      [
+        "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "100644 blob a84e3aa920bac79d5999db802992fd92c128d4e8"
+      ],
+      [
+        "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+        "100644 blob d4e9870d87c0711303f173ba4424ada468613380"
+      ]
+    ],
+    "recovery_observed": [
+      [
+        "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+        "100644 blob 0b55e6d42cdd392556835dd2fa4320c29f453791"
+      ],
+      [
+        "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+        "100644 blob 1c0dff67dafd935b612a940b70018341889b1ee5"
+      ],
+      [
+        "godot/addons/cybersand_native/runtime-provenance.json",
+        "100644 blob 68b659b227b2c0429be770cc0fd4666ef260c296"
+      ],
+      [
+        "godot/addons/cybersand_native/runtime-provenance.linux.json",
+        "100644 blob 52b9c884f0cffe911aeab6b7f31ef05f876b24ab"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+        "100644 blob 8521d30d28abefafbe9ec5243ccbe2b403111704"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+        "100644 blob a0a20fe550888dc2a427558e70fe21a175ca6bcd"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+        "100644 blob 1faaed64a7a180873fec171861f411e9ff246ca7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+        "100644 blob 528aba92aeb84a78106242cb9e13bf5152f8b8b9"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+        "100644 blob 3ad87ef502282befa51b9c6c6e6389b19733cd6d"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/Info.plist",
+        "100644 blob 18b336c28a2f85c2a7abff76d41500b6ccc887a4"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+        "100644 blob bd08685589587cf05e207e0be27fa0db7d31b294"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/Info.plist",
+        "100644 blob 747cf697837d48010bd53a6882cb751e68892ded"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+        "100644 blob 98edeedc965173a8b5a30444ae097dd302364913"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+        "100644 blob 079ef708e429f11448492440ea34065021f618c7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+        "100644 blob de9eb0f36326aff1de5821fd1a7e1f44c301de3f"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+        "100644 blob ee6a99ca9e78cde47d5c5093783ebc646461abf7"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+        "100644 blob 2ce64981f722dbbed2f9abebfb7046699a30df23"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/Resources/Info.plist",
+        "100644 blob bde2089851673fd4ea29da3f6b3dc09e9ecb0988"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/_CodeSignature/CodeResources",
+        "100644 blob 1eaabd7aa771015944618c37c1b3f31b97816ee8"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+        "100644 blob dde7a23135daa841605e871ae7bd56a2ab6b97d8"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+        "100644 blob f8baa34bb8be55430725eaff5c861d5501ebe41d"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+        "100644 blob 7eb2e76968c08cf090d185a10cc9d5b132513ed3"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+        "100644 blob 7c8f4a4b4e584d7c413c869404bf8191768aff7c"
+      ],
+      [
+        "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+        "100644 blob 17941e625d597c5212ca3de75a7eb1406aa1398b"
+      ],
+      [
+        "godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+        "100644 blob 4cf3f560611a46fc023a8bc43a7547edbb03114f"
+      ],
+      [
+        "godot/addons/godot-rapier2d/runtime-provenance.windows.json",
+        "100644 blob ecadd338571decf840c907bdb1aa6d57e2436672"
+      ]
+    ]
+  },
+  "limitations": "Git pointer/manifests by blob identity only, no actual LFS payload materialization or engine execution."
+}

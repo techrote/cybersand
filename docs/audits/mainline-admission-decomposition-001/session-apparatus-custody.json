@@ -1,0 +1,181 @@
+{
+  "trees": {
+    "main": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3",
+    "recovery": "54fb955351005e1a7fa34bf7c3c71c9df25e2369",
+    "budget": "63f602c8e0341f8665e6662787661ef3d266956e"
+  },
+  "paths": [
+    {
+      "path": "godot/scripts/feature_launcher.gd",
+      "base": "100644 blob 623a480041b04975ebe7e25f09de440d3c84a65d",
+      "budget": "100644 blob a97fbf16cb7fb768b2658c35ffaa7a1b26d270b8",
+      "recovery": "100644 blob a97fbf16cb7fb768b2658c35ffaa7a1b26d270b8"
+    },
+    {
+      "path": "godot/scripts/feature_navigation.gd",
+      "base": "100644 blob 1f0125e8ed8bf1a117b80cab3bf5e8e417dc685c",
+      "budget": "100644 blob 99798f29156a2f63aee9dfafa2706b07aa15786f",
+      "recovery": "100644 blob 374bdabd154e9592c9545f430299158a9de45661"
+    },
+    {
+      "path": "godot/scripts/shared_workbench.gd",
+      "base": "100644 blob 02bfcaa2d13fd946088ae15f3ba29dc157f2f109",
+      "budget": "100644 blob 3d689c85d94be57d6de1db300c19ce23934df11a",
+      "recovery": "100644 blob c007eede94fcb3e95c70261e655488b0240307f6"
+    },
+    {
+      "path": "godot/scripts/workbench_engine_lab.gd",
+      "base": "100644 blob 2650b54f2d28a0606c92293cb588762cd1d74387",
+      "budget": "100644 blob bd3e82fb447d88dad6d17d8b774f8c0e84402ad8",
+      "recovery": "100644 blob a6fe317adb5b71d9dd585fd5a78c43d0a1615b2e"
+    },
+    {
+      "path": "tools/ci/bounded_campaign_process.py",
+      "base": "100644 blob d69451c04f853b9053e55089efcb08c441e6bb6f",
+      "budget": "100644 blob 3c3c5b9b1de99187c2ac3b27d1a19df194b4cf75",
+      "recovery": "100644 blob d69451c04f853b9053e55089efcb08c441e6bb6f"
+    },
+    {
+      "path": ".github/workflows/workbench-session-budget-qualification.yml",
+      "base": null,
+      "budget": "100644 blob c2cb40a919fbfdc5ac61657dab4fce2ea9fd56ab",
+      "recovery": null
+    },
+    {
+      "path": ".github/workflows/workbench-session-reliability.yml",
+      "base": null,
+      "budget": "100644 blob 8b974c4b894dcad8d85bd51d1e44a3c9dee87d5f",
+      "recovery": null
+    },
+    {
+      "path": "godot/scripts/workbench_worker_preferences.gd",
+      "base": null,
+      "budget": "100644 blob c341bc0b42df990ae59a58f0e224b8b33ec634e2",
+      "recovery": "100644 blob c341bc0b42df990ae59a58f0e224b8b33ec634e2"
+    },
+    {
+      "path": "godot/tests/engine_lab_session_restart_probe.gd",
+      "base": null,
+      "budget": "100644 blob e7765006c271ee3e52648bd681e762ed4d3ce968",
+      "recovery": "100644 blob e7765006c271ee3e52648bd681e762ed4d3ce968"
+    },
+    {
+      "path": "godot/tests/test_workbench_engine_lab_session_native.gd",
+      "base": null,
+      "budget": "100644 blob 3d4e47ad7dfe478377bd7ab07e451a6d9cc0cfee",
+      "recovery": "100644 blob 550cc4727a204c1ca4dabb9f5dc94b92b5103417"
+    },
+    {
+      "path": "godot/tests/test_workbench_engine_lab_sessions.gd",
+      "base": null,
+      "budget": "100644 blob 20f9c470eb957bfc6b4b1585cdc7a8eb379aa09b",
+      "recovery": "100644 blob e94b34ee33ed34777908efe370b8e3e0bd628430"
+    },
+    {
+      "path": "godot/tests/test_workbench_instance_selection.gd",
+      "base": null,
+      "budget": "100644 blob eacf0af80700cedbb8b3aeefe8cb2deb066877cd",
+      "recovery": "100644 blob 12aa8b057bab8d60cc041a8dcce91815cc7a3e69"
+    },
+    {
+      "path": "godot/tests/test_workbench_navigation_status.gd",
+      "base": null,
+      "budget": "100644 blob 256f5c9e132e5a9bbaa36ff2a986d7e5a1668332",
+      "recovery": "100644 blob e464671d20be27577352e2972d38e54d7eb43be4"
+    },
+    {
+      "path": "godot/tests/test_workbench_session_navigation.gd",
+      "base": null,
+      "budget": "100644 blob 9652663ca6b67ca3a59daf426e17b7210ce4a51e",
+      "recovery": "100644 blob 87d13510365b157d31651945f3a02518acdd1d11"
+    },
+    {
+      "path": "godot/tests/test_workbench_session_preferences.gd",
+      "base": null,
+      "budget": "100644 blob fe1095e435ccf29dc5e915674143f1aedf2c6f17",
+      "recovery": "100644 blob 38ce1d3e4917f5c3d2d77eeb6970c0ba67baa85f"
+    },
+    {
+      "path": "tools/ci/run_workbench_sessions.py",
+      "base": null,
+      "budget": "100644 blob 817d3a1061f166dfb2aa752ce4cb5ff75d7407d7",
+      "recovery": null
+    },
+    {
+      "path": "tools/ci/test_package_workbench_sessions.py",
+      "base": null,
+      "budget": "100644 blob 4edad211e027b1aae52384fce9e6ceef236a159a",
+      "recovery": null
+    },
+    {
+      "path": "tools/ci/test_verify_workbench_sessions.py",
+      "base": null,
+      "budget": "100644 blob 0db3f178271ed1b00ca02b6a95267d5401390cff",
+      "recovery": null
+    },
+    {
+      "path": "tools/ci/test_workbench_session_budget.py",
+      "base": null,
+      "budget": "100644 blob 1c8b9d8faa32abe452e5493d679e869147f2c0e3",
+      "recovery": null
+    },
+    {
+      "path": "tools/ci/test_workbench_session_launcher.py",
+      "base": null,
+      "budget": "100644 blob 6f9469bea99e6faa54c3bb1f633cfd303f505272",
+      "recovery": null
+    },
+    {
+      "path": "tools/ci/test_workbench_sessions.py",
+      "base": null,
+      "budget": "100644 blob 056d3b303ce02bf706cedd356185461fa4e78d7a",
+      "recovery": null
+    },
+    {
+      "path": "tools/ci/verify_workbench_session_launcher.py",
+      "base": null,
+      "budget": "100644 blob 1bcb1e4aa3809d5af9260164d49beb607b51f7e2",
+      "recovery": null
+    },
+    {
+      "path": "tools/ci/verify_workbench_sessions.py",
+      "base": null,
+      "budget": "100644 blob 768818eb82a6bff24dc91d4e88bffc4a50ed2b28",
+      "recovery": null
+    },
+    {
+      "path": "tools/ci/workbench_session_budget.py",
+      "base": null,
+      "budget": "100644 blob 44a1b7371cc3ca05035b9d4ebdac5b197de7e467",
+      "recovery": null
+    },
+    {
+      "path": "tools/ci/workbench_session_cases.json",
+      "base": null,
+      "budget": "100644 blob 61dfbf7e4f80c0fefc758a45b4e64d3a6e54ce41",
+      "recovery": null
+    },
+    {
+      "path": "tools/package_workbench_sessions.py",
+      "base": null,
+      "budget": "100644 blob b1724eb9bc7b142cf74ea497a9b29145328b04c8",
+      "recovery": null
+    }
+  ],
+  "absent": [
+    ".github/workflows/workbench-session-budget-qualification.yml",
+    ".github/workflows/workbench-session-reliability.yml",
+    "tools/ci/run_workbench_sessions.py",
+    "tools/ci/test_package_workbench_sessions.py",
+    "tools/ci/test_verify_workbench_sessions.py",
+    "tools/ci/test_workbench_session_budget.py",
+    "tools/ci/test_workbench_session_launcher.py",
+    "tools/ci/test_workbench_sessions.py",
+    "tools/ci/verify_workbench_session_launcher.py",
+    "tools/ci/verify_workbench_sessions.py",
+    "tools/ci/workbench_session_budget.py",
+    "tools/ci/workbench_session_cases.json",
+    "tools/package_workbench_sessions.py"
+  ],
+  "decision": "Five product scripts statically inspected in session-semantic-delta.json; two exact, three integrated/modified. Do not import old session navigation over mechanical retirement or exit-confirmation. Missing apparatus confirmed by complete tree, not merely a 404. Restore/reconcile qualification obligations on isolated post-recovery source."
+}

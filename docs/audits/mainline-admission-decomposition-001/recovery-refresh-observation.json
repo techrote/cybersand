@@ -1,0 +1,53 @@
+{
+  "old": "7116999fb194ef39b36ac4a50ce55f54580aebdc",
+  "fresh": "8533389b30e1be8d79eacbe79998ca380c979e9f",
+  "tree": "b53ba08c9222e23957206565b36797ce10fd9b0b",
+  "parents": [
+    "c267db0fbbe6715e4f00c70d496a58a9aa0dd927"
+  ],
+  "old_ancestor": true,
+  "changes": [
+    [
+      ".github/cumulative-recovery-reciprocal-publication-request.json",
+      null,
+      "100644 blob 96b39593c806e414632b20413c07d7740673c16f"
+    ],
+    [
+      "godot/tools/gentek_reciprocal",
+      "100755 blob 099030256ec580186c7bae8ca4675b718b1daafc",
+      "100755 blob d957f7cff975a2df6cb1b62e11e73ca351db6b73"
+    ],
+    [
+      "godot/tools/gentek_reciprocal.exe",
+      "100644 blob 92304eb07e05e3eb7d3d3e93074d8f6d0effbe7c",
+      "100644 blob eff681e41f16e58ccb473bfbbdf31b154af587ec"
+    ],
+    [
+      "godot/tools/swarm004-runtime.linux.json",
+      "100644 blob 8711151c0d9a902a3034c44d32c326e50939651d",
+      "100644 blob c703da0cce1d354be2400e63bbaf4976cdae2688"
+    ],
+    [
+      "godot/tools/swarm004-runtime.windows.json",
+      "100644 blob 125bb455e0165bebd8a41db40f620cbcc7265c38",
+      "100644 blob dd208e449dbf399559e27a8dd66c6b76f39871c2"
+    ]
+  ],
+  "remaining_absent_session_paths": [
+    ".github/workflows/workbench-session-budget-qualification.yml",
+    ".github/workflows/workbench-session-reliability.yml",
+    "tools/ci/run_workbench_sessions.py",
+    "tools/ci/test_package_workbench_sessions.py",
+    "tools/ci/test_verify_workbench_sessions.py",
+    "tools/ci/test_workbench_session_budget.py",
+    "tools/ci/test_workbench_session_launcher.py",
+    "tools/ci/test_workbench_sessions.py",
+    "tools/ci/verify_workbench_session_launcher.py",
+    "tools/ci/verify_workbench_sessions.py",
+    "tools/ci/workbench_session_budget.py",
+    "tools/ci/workbench_session_cases.json",
+    "tools/package_workbench_sessions.py"
+  ],
+  "main_unchanged_at_last_observation": true,
+  "qualification": "NOT_RUN; moving active recovery is owned separately"
+}
