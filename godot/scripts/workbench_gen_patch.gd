@@ -34,6 +34,33 @@ static func _point(pair: Array) -> Vector2i:
 	return Vector2i(int(pair[0]),int(pair[1]))
 
 
+# World-space exclusions shared by GEN and art review. Do not copy these
+# into another receipt. Undo or removing the source releases its exclusions.
+static func protections(applied: Dictionary, plane: String) -> Array:
+	var boxes := []
+	var size: Array = applied.get("extent",[Shapes.MAX_EXTENT,Shapes.MAX_EXTENT])
+	var canvas := Rect2i(0,0,size[0],size[1])
+	for row: Dictionary in applied.get("gen_regions",[]):
+		if row.plane != plane: continue
+		boxes.append_array(row.locks)
+		if row.recipe != DECK: continue
+		for pin: Array in row.get("pins",[]):
+			# Keep the fixed socket and one tread's width of empty headroom.
+			# The generated floor and its underside can still be revised.
+			var p := _point(pin)
+			boxes.append([p.x,p.y,1,1])
+			var door := Rect2i(p.x-PITCH/2,p.y-CLEARANCE,PITCH,CLEARANCE).intersection(canvas)
+			if door.has_area(): boxes.append([door.position.x,door.position.y,door.size.x,door.size.y])
+	for row: Dictionary in applied.get("art_receipts",[]):
+		if row.plane != plane: continue
+		boxes.append_array(row.locks)
+		for box: Array in row.asset.brief.protect:
+			boxes.append([box[0]+row.target[0],box[1]+row.target[1],box[2],box[3]])
+		for socket: Array in row.asset.brief.sockets:
+			boxes.append([socket[0]+row.target[0],socket[1]+row.target[1],1,1])
+	return boxes
+
+
 static func bounds(spec: Dictionary, extent: Vector2i) -> Rect2i:
 	var first := _point(spec.path[0])
 	var region := Rect2i(first, Vector2i.ONE)
@@ -235,6 +262,10 @@ static func plan(specification: Dictionary, extent: Vector2i, source: PackedInt3
 			for x: int in range(lock.position.x,lock.end.x):
 				var idx := _index(Vector2i(x,y),area)
 				if mask[idx]: mask[idx] = 2
+	if spec.recipe != DECK and not mask.has(1):
+		var hit := mask.find(2)
+		return refusal("Protected doorway or lock. Move the stroke outside it.",
+			area.position+Vector2i(hit%area.size.x,hit/area.size.x))
 	var changed := 0
 	for row: Array in spec.owned:
 		var rect := Rect2i(row[0],row[1],row[2],row[3])

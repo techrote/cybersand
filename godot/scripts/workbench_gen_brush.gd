@@ -259,7 +259,7 @@ func _captured(receipt: Dictionary, ticket: int, extent: Vector2i) -> void:
 	if receipt.get("status","") != "completed" or not _current() or _source != receipt.source:
 		_say(str(receipt.get("reason","Source changed. Preview again.")),true)
 		return
-	candidate = Patch.plan(spec,extent,receipt.materials,_protected())
+	candidate = Patch.plan(spec,extent,receipt.materials,Patch.protections(editor.bench.applied,_plane))
 	if not candidate.ok:
 		_say(candidate.error,true)
 		return
@@ -268,29 +268,13 @@ func _captured(receipt: Dictionary, ticket: int, extent: Vector2i) -> void:
 	_say("Play · %d changes · preserved edits %d" % [candidate.before.size(),candidate.overrides])
 
 
-# Scoped locks from other GEN and art transactions are read without copying
-# those records into this recipe. Local protected ports move with the asset.
-func _protected() -> Array:
-	var boxes := []
-	for row: Dictionary in editor.bench.applied.get("gen_regions",[]):
-		if row.plane == _plane: boxes.append_array(row.locks)
-	for row: Dictionary in editor.bench.applied.get("art_receipts",[]):
-		if row.plane != _plane: continue
-		boxes.append_array(row.locks)
-		for box: Array in row.asset.brief.protect:
-			boxes.append([box[0]+row.target[0],box[1]+row.target[1],box[2],box[3]])
-		for socket: Array in row.asset.brief.sockets:
-			boxes.append([socket[0]+row.target[0],socket[1]+row.target[1],1,1])
-	return boxes
-
-
 func _preview_rear(area: Rect2i, extent: Vector2i) -> bool:
 	_proof.clear()
 	var layers: Node = editor.bench.strata
 	if not layers._edit_ready(_plane): return _say(editor.bench.message,true)
 	var snapshot: Dictionary = layers.layer_owner.capture_region(_plane,area)
 	if not snapshot.get("ok",false): return _say(snapshot.get("error","Capture refused."),true)
-	var plan := Patch.plan(spec,extent,snapshot.materials,_protected())
+	var plan := Patch.plan(spec,extent,snapshot.materials,Patch.protections(editor.bench.applied,_plane))
 	if not plan.ok: return _say(plan.error,true)
 	plan.masked = 0
 	if not _proof.inspect(layers,plan,true): return _say(_proof.error,true)

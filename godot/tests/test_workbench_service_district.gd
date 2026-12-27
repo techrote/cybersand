@@ -59,8 +59,16 @@ func fresh_deck() -> bool:
 func brush_input() -> bool:
 	gen.recipe.select(1)
 	gen.recipe.item_selected.emit(1)
-	ui._brush.value = 9
+	ui._brush.value = 2
 	var before: Dictionary = ui.applied.duplicate(true)
+	var original := await readback(Deck)
+	stroke([Vector2i(434,369),Vector2i(434,372)])
+	if not await until(ready,"Check the pinned intake opening"): return false
+	if not check(not gen.has_candidate() and gen.status.text.contains("Protected doorway") and not gen.accept(false),"Bond cannot seal the intake"): return false
+	if not check(ui.applied == before and await readback(Deck) == original,"Refused repair leaves the crossing intact"): return false
+	gen.cancel()
+	ui._brush.value = 9
+	before = ui.applied.duplicate(true)
 	stroke([Vector2i(524,303),Vector2i(531,313)],MOUSE_BUTTON_RIGHT)
 	stroke([Vector2i(471,278),Vector2i(527,309),Vector2i(571,277)])
 	if not await until(ready,"Irregular mask readback"): return false

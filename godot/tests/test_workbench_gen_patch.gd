@@ -31,6 +31,31 @@ func same_mask(path: Array, radius: int) -> bool:
 	return raster.ok and direct == raster.mask
 
 
+func check_protections(deck: Dictionary) -> bool:
+	var art := {"plane":"play","locks":[[37,44,2,5]],"target":[40,90],
+		"asset":{"brief":{"protect":[[1,3,2,2]],"sockets":[[7,6]]}}}
+	var applied := {"extent":[EXTENT.x,EXTENT.y],"gen_regions":[deck],"art_receipts":[art]}
+	var locks := Patch.protections(applied,"play")
+	if not check(locks.has([37,44,2,5]) and locks.has([41,93,2,2]) and locks.has([47,96,1,1]) and locks.has([165,296,4,5]),"Share art locks, placed sockets, local guards and GEN locks"): return false
+	if not check(Patch.protections(applied,"scripted").is_empty(),"Play openings do not lock rear art"): return false
+	for pin: Array in deck.pins:
+		if not check(locks.has([pin[0],pin[1],1,1]),"Protect the floor pin "+str(pin)): return false
+		var centre := Vector2i(pin[0],pin[1]-Patch.CLEARANCE/2)
+		for recipe: String in [Patch.REPAIR,Patch.PIPE]:
+			var stroke := Patch.draft(recipe,[centre],2,17)
+			var area := Patch.bounds(stroke,EXTENT)
+			var blank := PackedInt32Array()
+			blank.resize(area.get_area())
+			var blocked := Patch.plan(stroke,EXTENT,blank,locks)
+			if not check(not blocked.ok and area.has_point(blocked.conflict) and blank.count(0)==blank.size(),recipe+" refuses the protected opening"): return false
+			stroke.radius = 4
+			area = Patch.bounds(stroke,EXTENT)
+			blank.resize(area.get_area())
+			var nearby := Patch.plan(stroke,EXTENT,blank,locks)
+			if not check(nearby.ok and nearby.clip.materials[Patch._index(centre,area)] == -1 and nearby.clip.materials[Patch._index(centre+Vector2i(4,0),area)] > 0,recipe+" works around the doorway"): return false
+	return true
+
+
 func exercise() -> bool:
 	if not check(same_mask([Vector2i(767,511)],24),"Single disc clipped at bottom-right"): return false
 	var retraced := [Vector2i(1,3),Vector2i(85,24),Vector2i(1,3),Vector2i(41,78)]
@@ -45,6 +70,7 @@ func exercise() -> bool:
 	if not check(first.ok,"Crooked deck · "+str(first.get("error",""))): return false
 	if not check(first == Patch.plan(spec,EXTENT,source),"Same seed gives the same plan"): return false
 	if not check(Setup._gen_regions_valid([first.spec],EXTENT),"Bounded footprint and provenance"): return false
+	if not check_protections(first.spec): return false
 	var bad: Dictionary = first.spec.duplicate(true)
 	bad.path[-1][0] = -1
 	if not check(not Setup._gen_regions_valid([bad],EXTENT),"Reject corrupt recipe"): return false
@@ -58,7 +84,9 @@ func exercise() -> bool:
 	source[mark] = 57
 	var again: Dictionary = first.spec.duplicate(true)
 	again.seed += 1
-	var next := Patch.plan(again,EXTENT,source)
+	var doors := Patch.protections({"gen_regions":[first.spec]},"play")
+	var next := Patch.plan(again,EXTENT,source,doors)
+	if not check(next == Patch.plan(again,EXTENT,source),"The doorway guard preserves Deck regeneration exactly"): return false
 	if not check(next.ok and next.clip.materials[mark] == -1 and next.overrides == 1,"Revision keeps manual edit"): return false
 	source[Patch._index(Vector2i(252,276),area)] = 62
 	var snapshot := source.duplicate()
