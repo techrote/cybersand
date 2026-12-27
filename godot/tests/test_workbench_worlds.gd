@@ -9,6 +9,7 @@ const WORLDS := {
 	"greenhouse":[Rect2i(1008,1130,74,40)],"chemworks":[Rect2i(850,718,250,16),Rect2i(190,1040,60,60)],
 	"freight":[Rect2i(1950,174,4,8),Rect2i(2020,174,4,8),Rect2i(1040,560,20,20)],"smartlab":[Rect2i(1021,190,7,30),Rect2i(820,600,14,60)],
 	"hydrofarm":[Rect2i(920,700,140,14)],"arsenal":[Rect2i(300,692,20,30),Rect2i(850,1040,620,8)],"stress1":[Rect2i(60,800,400,40)],
+	"tidemill":[Rect2i(1014,254,20,16)],
 }
 
 
