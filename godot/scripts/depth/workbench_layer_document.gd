@@ -4,6 +4,7 @@ extends RefCounted
 ## three decorative layouts use existing native material IDs and rectangle
 ## semantics. This is never a four-World continuation or an implicit Flatten.
 const Setup = preload("res://scripts/workbench_setup.gd")
+const ArtRecord = preload("res://scripts/workbench_art_record.gd")
 const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
 const GeneratedMaps = preload("res://scripts/workbench_generated_map.gd")
 const MaterialBaseline = preload("res://scripts/workbench_material_baseline.gd")
@@ -152,6 +153,12 @@ static func validate(document: Variant) -> String:
 			if index == 0 or not Setup._gen_regions_valid(row.gen_regions,extent,IDS[index]):
 				return "Invalid GEN region or mismatched decorative target."
 			keys_for_plane = PLANE_KEYS + ["gen_regions"]
+		if row is Dictionary and row.has("art_receipts"):
+			if index == 0 or not ArtRecord.valid(row.art_receipts,extent):
+				return "Invalid decorative art placement."
+			for placement: Dictionary in row.art_receipts:
+				if placement.plane != IDS[index]: return "Art receipt belongs to another plane."
+			keys_for_plane = keys_for_plane + ["art_receipts"]
 		if not Setup._keys(row, keys_for_plane) or not row.id is String or row.id != IDS[index] \
 				or not Setup._integer(row.revision, 1, MAX_REVISION):
 			return "Strata plane identities, order or revision are invalid."
@@ -197,6 +204,7 @@ static func canonical(document: Dictionary) -> Dictionary:
 		row.bounds = Array(PackedInt32Array(row.bounds))
 		row.clock.rate_hz = 0
 		Setup.canonical_gen_regions(row.get("gen_regions",[]))
+		for placement: Dictionary in row.get("art_receipts",[]): ArtRecord.canonical(placement)
 		for index: int in row.rectangles.size():
 			row.rectangles[index] = Array(PackedInt32Array(row.rectangles[index]))
 	if int(result.version) >= VERSION:
@@ -230,7 +238,7 @@ static func _generated_error(metadata: Variant, extent: Vector2i) -> String:
 	return GeneratedMaps.valid_provenance(metadata, extent)
 
 
-static func _source(setup: Dictionary, generated: Dictionary, baseline: Dictionary) -> Dictionary:
+static func _source(setup: Dictionary, generated: Dictionary, baseline: Dictionary, include_payload := true) -> Dictionary:
 	if not generated.is_empty() and not baseline.is_empty():
 		return _refuse("Strata play terrain cannot require both generated and flattened baselines.")
 	var error := Setup.validate(setup)
@@ -241,7 +249,7 @@ static func _source(setup: Dictionary, generated: Dictionary, baseline: Dictiona
 		error = MaterialBaseline.validate_document(setup, baseline)
 		if not error.is_empty(): return _refuse(error)
 		return {"metadata": {"kind": "material-baseline", "byte_count": baseline.cells.size(),
-			"sha256": baseline.sha256}, "payload": baseline.cells.duplicate()}
+			"sha256": baseline.sha256}, "payload": baseline.cells.duplicate() if include_payload else PackedByteArray()}
 	if not generated.is_empty():
 		if not generated.has_all(["recipe", "origin", "extent", "cells", "sha256", "recipe_sha256",
 				"generator_fingerprint", "plane_revision", "generator_revision", "receipt_hashes"]) \
@@ -256,8 +264,13 @@ static func _source(setup: Dictionary, generated: Dictionary, baseline: Dictiona
 				or GeneratedMaps.digest(generated.cells) != generated.sha256:
 			return _refuse("Generated authored play bytes differ from their source identity.")
 		return {"metadata": {"kind": "generated", "byte_count": generated.cells.size(),
-			"provenance": metadata}, "payload": generated.cells.duplicate()}
+			"provenance": metadata}, "payload": generated.cells.duplicate() if include_payload else PackedByteArray()}
 	return {"metadata": {"kind": "setup", "byte_count": 0}, "payload": PackedByteArray()}
+
+
+static func manifest_bytes(version: int, setup: Dictionary, metadata: Dictionary, scene: Dictionary) -> PackedByteArray:
+	return JSON.stringify({"format": FORMAT, "version": version,
+		"starting_setup": Setup.for_save(setup), "scene": scene, "play_source": metadata}, "", true, version >= VERSION).to_utf8_buffer()
 
 
 static func write_named(label: String, setup: Dictionary, generated: Dictionary,
@@ -270,8 +283,7 @@ static func write_named(label: String, setup: Dictionary, generated: Dictionary,
 	if source.has("error"): return str(source.error)
 	if extent_of(document) != Setup.extent_of(setup): return "Play and Strata canvas dimensions differ."
 	var version := int(document.version)
-	var manifest := JSON.stringify({"format": FORMAT, "version": version,
-		"starting_setup": Setup.for_save(setup), "scene": document, "play_source": source.metadata}, "", true, version >= VERSION).to_utf8_buffer()
+	var manifest := manifest_bytes(version,setup,source.metadata,document)
 	var payload: PackedByteArray = source.payload
 	if manifest.is_empty() or manifest.size() > MANIFEST_LIMIT or payload.size() > PAYLOAD_LIMIT:
 		return "The complete Strata scene exceeds its bounded save capacity."
@@ -351,7 +363,7 @@ static func read_path(path: String) -> Dictionary:
 		if not manifest.scene is Dictionary or not manifest.scene.get("planes") is Array:
 			return _refuse("Missing legacy Strata planes.")
 		for row: Variant in manifest.scene.planes:
-			if not row is Dictionary or row.has("gen_regions") or not Setup.upgrade_stamps(row.get("rectangles")):
+			if not row is Dictionary or row.has("gen_regions") or row.has("art_receipts") or not Setup.upgrade_stamps(row.get("rectangles")):
 				return _refuse("Invalid legacy Strata paint.")
 	var error := validate(manifest.scene)
 	if not error.is_empty(): return _refuse(error)

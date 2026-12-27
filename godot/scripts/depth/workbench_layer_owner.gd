@@ -449,7 +449,8 @@ static func _set_regions(row: Dictionary, regions: Array) -> void:
 
 
 func paint_cells(id: String, cells: PackedInt32Array, expected_generation: int = -1,
-		expected_before: PackedInt32Array = PackedInt32Array(), regions: Variant = null) -> Dictionary:
+		expected_before: PackedInt32Array = PackedInt32Array(), regions: Variant = null,
+		placement: Variant = null, scene_capacity := Document.MANIFEST_LIMIT) -> Dictionary:
 	var error := edit_error(id)
 	if not error.is_empty(): return _error(error)
 	if expected_generation != -1 and expected_generation != _generation:
@@ -465,11 +466,17 @@ func paint_cells(id: String, cells: PackedInt32Array, expected_generation: int =
 	if regions != null:
 		if not regions is Array: return _error("Invalid GEN region list.")
 		_set_regions(candidate_row,regions)
+	if placement != null:
+		if not placement is Dictionary or placement.get("plane") != id: return _error("Wrong art placement target.")
+		if not candidate_row.has("art_receipts"): candidate_row.art_receipts = []
+		candidate_row.art_receipts.append(placement.duplicate(true))
 	var previous_count: int = candidate_row.rectangles.size()
 	candidate_row.rectangles.append_array(encoded.stamps)
 	candidate_row.revision = int(candidate_row.revision) + 1
 	error = Document.validate(candidate)
 	if not error.is_empty(): return _error(error)
+	if placement != null and JSON.stringify(candidate,"",true,candidate.version >= Document.VERSION).to_utf8_buffer().size() > scene_capacity:
+		return _error("This placement and its sources exceed the Strata save budget.")
 	var receipt := _run(id, "edit", cells, Rect2i(), expected_before)
 	if not receipt.get("ok", false): return receipt
 	_document = candidate
@@ -480,6 +487,9 @@ func paint_cells(id: String, cells: PackedInt32Array, expected_generation: int =
 	if regions != null:
 		entry.regions_before = row.get("gen_regions",[]).duplicate(true)
 		entry.regions_after = regions.duplicate(true)
+	# A placement adds one decision, even for a repair. Keep only that
+	# decision in history, not copies of every earlier batch.
+	if placement != null: entry.placement = placement.duplicate(true)
 	_undo[id].append(entry)
 	if _undo[id].size() > MAX_HISTORY: _undo[id].pop_front()
 	_redo[id].clear()
@@ -514,6 +524,15 @@ func _history(id: String, redo_action: bool) -> Dictionary:
 		return _error("Decorative authored history no longer matches this operation.")
 	if entry.has("regions_before"):
 		_set_regions(row,entry.regions_after if redo_action else entry.regions_before)
+	if entry.has("placement"):
+		if redo_action:
+			if not row.has("art_receipts"): row.art_receipts = []
+			row.art_receipts.append(entry.placement.duplicate(true))
+		else:
+			if row.get("art_receipts",[]).is_empty() or row.art_receipts.back() != entry.placement:
+				return _error("Decorative art history no longer matches this placement.")
+			row.art_receipts.pop_back()
+			if row.art_receipts.is_empty(): row.erase("art_receipts")
 	if redo_action: row.rectangles.append_array(entry.stamps.duplicate(true))
 	else: row.rectangles.resize(int(entry.previous_count))
 	row.revision = int(row.revision) + 1

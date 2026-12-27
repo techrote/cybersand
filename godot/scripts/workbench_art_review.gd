@@ -7,6 +7,8 @@ const Foundry = preload("res://scripts/workbench_art_foundry.gd")
 const Batch = preload("res://scripts/workbench_art_batch_window.gd")
 const Stock = preload("res://scripts/workbench_stock_parts.gd")
 const Book = preload("res://scripts/depth/workbench_pattern_shelf.gd")
+const Proof = preload("res://scripts/depth/workbench_pattern_proof.gd")
+const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const MOTORS = "res://data/relay_motors.json"
 const SOURCE = "res://data/service_art.json"
@@ -20,6 +22,10 @@ var versions := HBoxContainer.new()
 var _comparison := {}
 var _frozen := []
 var _bound_repairs := {}
+var _proof := Proof.new()
+var _rear_picture: ImageTexture
+var _plane := "play"
+var _guards := {}
 var components := HFlowContainer.new()
 var compare := Button.new()
 var gaps := CheckButton.new()
@@ -100,14 +106,20 @@ func mount(paint: Control) -> void:
 		_locks.clear()
 		invalidate())
 	row = _line()
-	_button(row,"Preview","Use the upper left of the selection. The selection must enclose the part.",preview)
+	_button(row,"Preview","Use the upper left of the active layer selection. The selection must enclose the part.",preview)
 	compare.toggle_mode = true
-	_button(row,"Proposed","Compare the proposed cells against current Play.",Callable(),compare)
+	_button(row,"Proposed","Compare the proposed cells against the current layer.",Callable(),compare)
 	compare.toggled.connect(func(_on: bool) -> void:
+		if not _proof.expected.is_empty():
+			if not _current() or not _proof.display(_on):
+				invalidate()
+				_say("The reviewed layer changed. Preview again.")
+				return
+			_track_picture()
 		compare.text = "Proposed" if compare.button_pressed else "Current"
 		accept.disabled = not compare.button_pressed or candidate.is_empty() or candidate.before.is_empty() or _decision() == "rejected")
 	row = _line()
-	_button(row,"Adopt","Apply only checked parts to Play with Undo.",adopt,accept)
+	_button(row,"Adopt","Apply only checked parts to the active layer with its own Undo.",adopt,accept)
 	_button(row,"Patterns","Keep just the checked parts on the decorative Patterns shelf.",keep)
 	row = _line()
 	_button(row,"Brief","Copy a local repair request with material planes, immutable sockets, locks and selected parts.",brief)
@@ -131,6 +143,71 @@ func _say(message: String) -> bool:
 	return false
 
 
+func target_plane() -> String:
+	var layers: Node = editor.bench.get("strata")
+	return layers.active_layer() if is_instance_valid(layers) else "play"
+
+
+func area() -> Rect2i:
+	return editor.selection if target_plane() == "play" else editor.bench.strata.selection
+
+
+func focus_area(rect: Rect2i) -> bool:
+	if editor.busy() or not editor.host.paused or editor.dragging or capture_key().is_empty():
+		return _say("Pause and select a visible, unlocked layer.")
+	if not rect.has_area() or rect.size.x > 128 or rect.size.y > 128 or not Rect2i(Vector2i.ZERO,editor.extent()).encloses(rect):
+		return _say("Choose a footprint inside this layer up to 128 × 128.")
+	invalidate()
+	if target_plane() == "play": editor.selection = rect
+	else: editor.bench.strata.selection = rect
+	return true
+
+
+func _records() -> Dictionary:
+	var plane := target_plane()
+	return editor.bench.applied if plane == "play" else Document.plane(editor.bench.strata._document,plane)
+
+
+func receipts() -> Array:
+	return _records().get("art_receipts",[])
+
+
+func capture_key() -> Dictionary:
+	var plane := target_plane()
+	if plane == "play":
+		return editor._source(editor._current()) if editor.bench.strata_play_edit_reason().is_empty() else {}
+	var layers: Node = editor.bench.strata
+	if layers.presenter.play_preview or not layers.presenter.effective_visible(plane) or not layers.layer_owner.can_edit(plane) \
+			or layers.authoring_busy() or layers.replacement_pending() or layers._publication_errors.has(plane) or not layers.gesture().is_empty():
+		return {}
+	return {"plane":plane,"generation":layers.layer_owner.generation(),"revision":_records().revision,
+		"presenter":layers.presenter.get_instance_id()}
+
+
+func read_area(cut: Rect2i, key: Dictionary, done: Callable) -> bool:
+	if key.is_empty() or key != capture_key(): return _say("Layer changed or unavailable. Select a visible, unlocked layer.")
+	if target_plane() == "play":
+		if not editor._queue_capture("gen_context",cut,Vector2i.ZERO,key): return _say(editor._message)
+		editor._operation.completion = done
+		return true
+	var layers: Node = editor.bench.strata
+	if not layers._edit_ready(key.plane): return _say(editor.bench.message)
+	if not cut.has_area() or cut.size.x > 130 or cut.size.y > 130 or not Rect2i(Vector2i.ZERO,editor.extent()).encloses(cut):
+		return _say("Select a complete area and its one-cell rim.")
+	# The rim of a full-size brief exceeds one decorative capture. Read
+	# consecutive rows from the same owner, then validate again on delivery.
+	var values := PackedInt32Array()
+	var stride: int = layers.MAX_EDIT_CELLS / cut.size.x
+	for y: int in range(cut.position.y,cut.end.y,stride):
+		var strip := Rect2i(cut.position.x,y,cut.size.x,mini(stride,cut.end.y-y))
+		var data: Dictionary = layers.layer_owner.capture_region(key.plane,strip)
+		if not data.get("ok",false) or data.materials.size() != strip.get_area():
+			return _say(data.get("error","Incomplete decorative layer capture."))
+		values.append_array(data.materials)
+	done.call_deferred({"status":"completed","source":key,"materials":values})
+	return true
+
+
 func open() -> void:
 	if visible:
 		close()
@@ -140,14 +217,16 @@ func open() -> void:
 		return
 	editor.select_tool("Select")
 	editor.shelf.compare.set_pressed_no_signal(false)
+	_plane = target_plane()
+	var target := area()
 	var selected := maxi(0,choices.selected)
 	var previous := {}
-	for row: Dictionary in editor.bench.applied.get("art_receipts",[]):
+	for row: Dictionary in receipts():
 		var index := _register(row.asset)
-		if row.plane == "play" and row.has("placed") and row.mode == "stamp" and not row.asset.parent.is_empty():
+		if row.plane == _plane and row.has("placed") and row.mode == "stamp" and not row.asset.parent.is_empty():
 			_bound_repairs[Foundry.key(row.asset)] = true
-		if index >= 0 and row.plane=="play" and editor.selection.has_area() \
-				and row.target == [editor.selection.position.x,editor.selection.position.y]:
+		if index >= 0 and row.plane == _plane and target.has_area() \
+				and row.target == [target.position.x,target.position.y]:
 			selected = index
 			previous = row
 		for extra: Dictionary in row.get("sources",[]): _register(extra)
@@ -164,14 +243,14 @@ func open() -> void:
 # Recover the recorded source at a spot without treating the current paint
 # under the cursor as authoritative ownership. Repair rechecks live cells.
 func find_part() -> bool:
-	if not editor.host.paused or editor.busy() or editor.dragging or editor.tool_name()!="Select" or not editor.selection.has_area():
+	if not editor.host.paused or editor.busy() or editor.dragging or editor.tool_name()!="Select" or not area().has_area():
 		return _say("Pause and select a point in the placed part.")
-	var spot: Vector2i = editor.selection.get_center()
-	var history: Array = editor.bench.applied.get("art_receipts",[])
+	var spot := area().get_center()
+	var history := receipts()
 	var visited := {}
 	for i: int in range(history.size()-1,-1,-1):
 		var row: Dictionary = history[i]
-		if row.plane!="play": continue
+		if row.plane != target_plane(): continue
 		var at := Vector2i(row.target[0],row.target[1])
 		if visited.has(at): continue
 		visited[at] = true
@@ -185,7 +264,7 @@ func find_part() -> bool:
 		var index := _register(row.asset)
 		if index<0: return _say("Source identity conflicts with a different geometry.")
 		if row.has("sources"): _sources[Foundry.key(row.asset)] = row.sources.duplicate(true)
-		editor.selection = Rect2i(at,size)
+		if not focus_area(Rect2i(at,size)): return false
 		for box: Array in row.locks:
 			if box not in _locks: _locks.append(box.duplicate())
 		_reload(index)
@@ -199,16 +278,16 @@ func find_part() -> bool:
 func build(index: int) -> void:
 	stock.select(0)
 	if index <= 0: return
-	var asset := Stock.make(stock.get_item_text(index),editor.selection.size)
+	var asset := Stock.make(stock.get_item_text(index),area().size)
 	if asset.is_empty():
 		_say("Select a footprint from %s to 128 × 128." % ("36 × 24" if index>=4 else "18 × 10"))
 		return
-	stage_asset(asset,editor.selection,_locks)
+	stage_asset(asset,area(),_locks)
 
 
 func stage_asset(asset: Dictionary, area: Rect2i, locks: Array) -> bool:
-	if editor.busy() or not editor.host.paused or not editor.bench.strata_play_edit_reason().is_empty():
-		return _say("Pause on Play and wait for PAINT.")
+	if editor.busy() or not editor.host.paused or capture_key().is_empty():
+		return _say("Pause on a visible, unlocked layer and wait for PAINT.")
 	if not Record.asset_ok(asset) or area.size != Vector2i(asset.brief.size[0],asset.brief.size[1]) \
 			or not Rect2i(Vector2i.ZERO,editor.extent()).encloses(area) or not Record._boxes(locks,editor.extent()):
 		return _say("Invalid material parts or bounds.")
@@ -221,7 +300,7 @@ func stage_asset(asset: Dictionary, area: Rect2i, locks: Array) -> bool:
 	layout.studio.set_scene_mode(false)
 	layout.studio.show_palette(false)
 	if not visible: open()
-	editor.selection = area
+	if not focus_area(area): return false
 	for box: Array in locks:
 		if box not in _locks: _locks.append(box.duplicate())
 	_reload(idx)
@@ -272,7 +351,9 @@ func _choose(index: int) -> void:
 	gaps.disabled = guarded
 	gaps.text = "Safe edits" if guarded else "Gaps only"
 	gaps.tooltip_text = "Keep all occupied cells. A repair updates only matching placed cells at its original location." if guarded else "Skip occupied cells. Off allows replacing unlocked work within the preview."
-	details.text = "%s · %d × %d · %s → Play\n%s · %s" % [b.role,b.size[0],b.size[1],b.plane,asset.model,_decision()]
+	var destination := target_plane().capitalize()
+	if b.plane != target_plane(): destination = b.plane.capitalize()+" → "+destination
+	details.text = "%s · %d × %d · %s\n%s · %s" % [b.role,b.size[0],b.size[1],destination,asset.model,_decision()]
 	details.tooltip_text = JSON.stringify(asset.brief,"  ")+"\n"+asset.run+" · "+asset.settings+"\nParent · "+asset.parent
 	for child: Node in components.get_children():
 		components.remove_child(child)
@@ -286,15 +367,29 @@ func _choose(index: int) -> void:
 		box.toggled.connect(func(_v: bool) -> void: invalidate(true))
 		components.add_child(box)
 		_flags[part] = box
-	_say("Select a destination on Play, or keep the parts in Patterns.")
+	_say("Select on %s or keep the parts in Patterns." % target_plane().capitalize())
 
 
 func _parts() -> Array:
 	return _flags.keys().filter(func(k: String) -> bool: return _flags[k].button_pressed)
 
 
+func _track_picture() -> void:
+	_rear_picture = _proof.frame._proof_texture
+	if _proof.shown: _rear_picture.set_meta(&"workbench_art_preview",true)
+
+
+func _owns_picture() -> bool:
+	return _proof.expected.is_empty() or (is_instance_valid(_proof.frame) and _proof.frame._proof_texture == _rear_picture)
+
+
 func invalidate(keep_versions := false) -> void:
 	_ticket += 1
+	# The rear proof surface is shared with GEN and Patterns. Never clear
+	# someone else's newer comparison or adopt a picture no longer shown.
+	if not _owns_picture(): _proof.frame = null
+	_proof.clear()
+	_rear_picture = null
 	candidate = {}
 	if not keep_versions or _comparison.is_empty():
 		_comparison = {}
@@ -319,29 +414,32 @@ func _process(_delta: float) -> void:
 	if not visible: return
 	if not editor.paint_mode_active() or editor.tool_name() != "Select" or not editor.host.paused:
 		close()
+	elif _plane != target_plane():
+		close()
+		open()
 	elif not _source.is_empty() and (not _current() or _frozen != _all_locks()):
 		invalidate()
 		_say("Target changed. Preview again.")
 
 
 func _current() -> bool:
-	return is_visible_in_tree() and editor.host.paused and editor.selection == _selection and not editor.dragging \
+	return is_visible_in_tree() and editor.host.paused and area() == _selection and not editor.dragging \
 		and editor.paint_mode_active() and editor.tool_name() == "Select" \
-		and editor._source(editor._current()) == _source and editor.bench.strata_play_edit_reason().is_empty()
+		and not _source.is_empty() and capture_key() == _source and _owns_picture()
 
 
 func protect() -> void:
-	var area: Rect2i = editor.selection
-	if not area.has_area():
+	var region := area()
+	if not region.has_area():
 		_say("Select the cells to protect first.")
 		return
-	_locks.append([area.position.x,area.position.y,area.size.x,area.size.y])
+	_locks.append([region.position.x,region.position.y,region.size.x,region.size.y])
 	invalidate()
 
 
 func _all_locks() -> Array:
 	var locks := _locks.duplicate(true)
-	locks.append_array(Patch.protections(editor.bench.applied,"play"))
+	locks.append_array(Patch.protections(_records(),target_plane()))
 	return locks
 
 
@@ -362,7 +460,7 @@ func repair_request() -> Dictionary:
 	_decisions.set_value("repair",_request_key(),scope)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(DECISIONS.get_base_dir()))
 	if _decisions.save(DECISIONS) != OK: _say("Keep this review open. The repair scope is in memory only.")
-	var data := {"repair":scope,"source_digest":_request_key(),"parent":_asset(),"target_plane":"play","target":str(editor.selection),
+	var data := {"repair":scope,"source_digest":_request_key(),"parent":_asset(),"target_plane":target_plane(),"target":str(area()),
 		"locked_world_rectangles":_all_locks(),"return":"One new JSON asset. Copy parent schema. Set parent to source ID. Keep unrequested parts, scale, sockets and clearance. Keep order. Each part may only reuse its own existing footprint. Use local [x,y,width,height,material] rectangles only."}
 	if not candidate.is_empty():
 		data["existing_materials"] = Array(candidate.context)
@@ -430,7 +528,7 @@ func _raster() -> PackedInt32Array:
 		for box: Array in asset.parts[part]:
 			# Editable source planes contain material IDs. The running catalogue
 			# grants placement authority independently of document validation.
-			if int(box[4]) not in allowed: return PackedInt32Array()
+			if CyberMaterialFinish.material_of(int(box[4])) not in allowed: return PackedInt32Array()
 			for y: int in range(box[1],box[1]+box[3]):
 				for x: int in range(box[0],box[0]+box[2]):
 					plane[y*int(dimensions[0])+x] = box[4]
@@ -466,29 +564,32 @@ func preview() -> bool:
 		return _say("Selection, locks or canvas changed. Reopen the batch.")
 	invalidate(true)
 	if editor.busy() or _parts().is_empty(): return _say("Choose parts and wait for PAINT.")
-	_selection = editor.selection
+	if _asset().run.begins_with("direct-json/") and target_plane() != "play":
+		return _say("This Direct proposal targets Play. Select Play before staging it.")
+	_selection = area()
 	var b: Dictionary = _asset().brief
 	var size := Vector2i(b.size[0],b.size[1])
-	if not _selection.encloses(Rect2i(_selection.position,size)): return _say("Select a Play area at least %d × %d." % [size.x,size.y])
+	if not _selection.encloses(Rect2i(_selection.position,size)): return _say("Select at least %d × %d on %s." % [size.x,size.y,target_plane().capitalize()])
 	var pixels := _raster()
 	if pixels.is_empty(): return _say("A required material is unavailable.")
-	_source = editor._source(editor._current())
+	_source = capture_key()
 	_frozen = _all_locks().duplicate(true)
-	if not editor._queue_capture("gen_context",Rect2i(_selection.position,size)):
-		return _say(editor._message)
-	editor._operation.completion = _captured.bind(_ticket,size,pixels)
-	_say("Reading Play…")
-	return true
+	var guard := _review_context()
+	if guard.is_empty():
+		invalidate()
+		return _say("Source changed. Reopen the job at its original footprint or refit a placed part.")
+	_say("Reading %s…" % target_plane().capitalize())
+	return read_area(Rect2i(_selection.position,size),_source,_captured.bind(_ticket,size,pixels,guard.changed))
 
 
-func _captured(result: Dictionary, ticket: int, size: Vector2i, pixels: PackedInt32Array) -> void:
+func _captured(result: Dictionary, ticket: int, size: Vector2i, pixels: PackedInt32Array, changed: Array) -> void:
 	if ticket != _ticket: return
 	if result.status != "completed" or not _current() or _source != result.source or _frozen != _all_locks():
 		invalidate()
 		_say("Read expired. Preview again.")
 		return
 	var at := _selection.position
-	var mask := protection_mask(_asset(),at)
+	var mask := protection_mask(_asset(),at,changed)
 	var parent := _prior_placement(_asset(),at)
 	if not _repair_valid(_asset(),parent):
 		invalidate()
@@ -498,18 +599,21 @@ func _captured(result: Dictionary, ticket: int, size: Vector2i, pixels: PackedIn
 	_build_candidate(result,pixels,size,at,mask,parent)
 
 
-func protection_mask(asset: Dictionary, at: Vector2i) -> PackedByteArray:
+func protection_mask(asset: Dictionary, at: Vector2i, changed: Array = []) -> PackedByteArray:
 	var mask := PackedByteArray()
 	var size := Vector2i(asset.brief.size[0],asset.brief.size[1])
 	mask.resize(size.x*size.y)
 	var region := Rect2i(at,size)
 	var boxes := _all_locks()
 	for box: Array in asset.brief.protect: boxes.append([box[0]+at.x,box[1]+at.y,box[2],box[3]])
-	for box: Array in boxes:
+	var lock_count := boxes.size()
+	boxes.append_array(changed)
+	for index: int in boxes.size():
+		var box: Array = boxes[index]
 		var cut := region.intersection(Rect2i(box[0],box[1],box[2],box[3]))
 		for y: int in range(cut.position.y,cut.end.y):
 			for x: int in range(cut.position.x,cut.end.x):
-				mask[(y-at.y)*size.x+x-at.x] = 1
+				mask[(y-at.y)*size.x+x-at.x] = 1 if index < lock_count else 2
 	return mask
 
 
@@ -559,34 +663,66 @@ func _build_candidate(result: Dictionary, pixels: PackedInt32Array, size: Vector
 		pixels = repair_plane(parent,_parts(),_asset())
 	var safe: bool = _is_batch(_asset()) or _sources.has(_identity())
 	var direct: bool = _asset().run.begins_with("direct-json/")
-	var blocked := 0
+	# Proposal planes contain stock only. Zero means absence of a proposed
+	# pixel, never an implicit instruction to erase an opening or hand work.
+	var counts := {"added":0,"replaced":0,"erased":0,"protected":0,"changed":0,"occupied":0}
+	var conflicts := PackedInt32Array()
+	conflicts.resize(pixels.size())
 	for i: int in pixels.size():
 		var prior: int = result.materials[i]
-		if not owned.is_empty() and owned[i] and owned[i] == prior: placed[i] = prior
-		if not pixels[i] or pixels[i] == prior:
+		if not owned.is_empty() and owned[i] and owned[i] == prior and mask[i] != 2: placed[i] = prior
+		if not pixels[i]:
 			pixels[i] = -1
-		elif mask[i] or (direct and prior not in [0,58]) \
+		elif mask[i] == 2 or (not owned.is_empty() and owned[i] and owned[i] != prior):
+			counts.changed += 1
+			conflicts[i] = 1
+			pixels[i] = -1
+		elif mask[i]:
+			counts.protected += 1
+			pixels[i] = -1
+		elif pixels[i] == prior:
+			pixels[i] = -1
+		elif (direct and prior not in [0,58]) \
 				or (not owned.is_empty() and not placed[i]) \
 				or (owned.is_empty() and (safe or gaps.button_pressed) and prior != 0):
 			pixels[i] = -1
-			blocked += 1
+			counts.occupied += 1
 		else:
+			if prior: counts.replaced += 1
+			else: counts.added += 1
 			cells.append(at.x+i%size.x)
 			cells.append(at.y+i/size.x)
 			cells.append(pixels[i])
 			before.append(prior)
 			placed[i] = pixels[i]
+	var plane := target_plane()
+	if plane != "play" and not before.is_empty():
+		if not editor.bench.strata.presenter._proof_plane.is_empty():
+			_say("Close the other layer preview first.")
+			return
+		var plan := {"ok":true,"cells":cells,"masked":counts.protected}
+		if not _proof.inspect(editor.bench.strata,plan,false):
+			_say(_proof.error)
+			return
+		_track_picture()
+		if _proof.cells != cells or _proof.expected.before != before or not _current():
+			invalidate()
+			_say("Layer changed during preview. Read it again.")
+			return
 	candidate = {"clip":{"materials":pixels,"size":size,"at":at},"cells":cells,"before":before,
 		"context":result.materials,"locks":_locks.duplicate(true),"placed":Foundry.pack(placed,size),
+		"plane":plane,"counts":counts,"conflicts":Foundry.pack(conflicts,size) if counts.changed else [],
 		"repair":not owned.is_empty(),"parent":parent.duplicate(true)}
 	compare.disabled = false
 	accept.disabled = before.is_empty() or _decision() == "rejected"
-	var mode := "Repair placed" if not owned.is_empty() else "Play"
-	_say("%s · %d changes · %d protected or occupied" % [mode,before.size(),blocked])
+	var mode := plane.capitalize()+(" · repair" if not owned.is_empty() else "")
+	if plane != "play": mode += " · visual"
+	_say("%s · %d added · %d replaced · 0 erased\nKept %d protected · %d changed · %d occupied" % [
+		mode,counts.added,counts.replaced,counts.protected,counts.changed,counts.occupied])
 
 
 func clip() -> Dictionary:
-	return candidate.clip if not candidate.is_empty() and compare.button_pressed and _current() else {}
+	return candidate.clip if not candidate.is_empty() and candidate.plane == "play" and compare.button_pressed and _current() else {}
 
 
 func guide(overlay: Control, lit: bool) -> bool:
@@ -598,6 +734,9 @@ func guide(overlay: Control, lit: bool) -> bool:
 	# either picture with the selection tint or covering edges twice.
 	var area := Rect2i(candidate.clip.at,candidate.clip.size)
 	overlay._draw_region(area,Color.TRANSPARENT,Color("74e7cd") if compare.button_pressed else Color("ffbf33"))
+	if compare.button_pressed:
+		for box: Array in candidate.conflicts:
+			overlay._draw_region(Rect2i(area.position+Vector2i(box[0],box[1]),Vector2i(box[2],box[3])),Color("ff907050"))
 	if compare.button_pressed and not lit:
 		for i: int in range(0,candidate.cells.size(),3):
 			overlay._draw_region(Rect2i(candidate.cells[i],candidate.cells[i+1],1,1),overlay._material_tint(candidate.cells[i+2]))
@@ -646,8 +785,7 @@ func adopt() -> bool:
 	if not compare.button_pressed or accept.disabled or candidate.is_empty() or not _current() or editor.busy() or _receipt \
 			or _decision() == "rejected" or _frozen != _all_locks() or candidate.parent != _prior_placement(_asset(),_selection.position):
 		return _say("No current proposal. Preview again.")
-	var after: Array = editor.bench.applied.get("art_receipts",[]).duplicate(true)
-	var row := {"asset":_asset().duplicate(true),"parts":_parts(),"plane":"play","review":"accepted",
+	var row := {"asset":_asset().duplicate(true),"parts":_parts(),"plane":target_plane(),"review":"accepted",
 		"target":[_selection.position.x,_selection.position.y],"locks":candidate.locks,"mode":"gaps" if gaps.button_pressed else "stamp"}
 	row.placed = candidate.placed
 	if _sources.has(_identity()): row.sources = _sources[_identity()].duplicate(true)
@@ -655,15 +793,27 @@ func adopt() -> bool:
 	if _decisions.get_value("review",Foundry.key(row.asset),"unreviewed") == "rejected": return _say("This result was rejected.")
 	if not Record.valid([row],editor.extent()): return _say("Invalid source or mask.")
 	Record.canonical(row)
-	after.append(row)
 	var token := int(Time.get_ticks_usec())+1
-	if not editor.commit_proposal(candidate.cells,candidate.before,"art_receipts",after,"Art · "+_asset().id,token):
-		return _say("PAINT refused this proposal.")
+	if row.plane == "play":
+		var after := receipts().duplicate(true)
+		after.append(row)
+		if not editor.commit_proposal(candidate.cells,candidate.before,"art_receipts",after,"Art · "+_asset().id,token):
+			return _say("PAINT refused this proposal.")
+	else:
+		if not _proof.shown or _proof.plane != row.plane: return _say("Preview the active layer again.")
+		_proof.expected.art_receipt = row
+		if not _proof.apply(editor.bench.strata):
+			invalidate()
+			return _say(_proof.error)
 	_receipt = token
 	accept.set_meta("decision",_identity())
 	accept.set_meta("placement",row)
 	invalidate()
-	_say("Awaiting PAINT receipt…")
+	if row.plane == "play": _say("Awaiting PAINT receipt…")
+	else:
+		_completed(token,{"status":"completed","recorded":true})
+		if not editor.bench.strata.last_edit_receipt.published:
+			_say("Layer committed. Display stale. Save and reopen the scene.")
 	return true
 
 
@@ -684,7 +834,7 @@ func _completed(token: int, result: Dictionary) -> void:
 				for key: String in _flags: _flags[key].set_pressed_no_signal(key in selected)
 		_mark(id,"accepted")
 		if id == _identity(): details.text = details.text.get_slice("\n",0)+"\n"+_asset().model+" · accepted"
-		_say("Adopted · Undo restores the source and cells.")
+		_say("%s adopted · Undo restores the source and cells." % row.plane.capitalize())
 	else: _say(str(result.get("reason","Edit incomplete. Inspect PAINT history.")))
 
 
@@ -756,11 +906,65 @@ func import_batch(items: Array) -> bool:
 	return true
 
 
-func keep_mix(asset: Dictionary, inputs: Array, chosen: Array) -> bool:
+func bind_context(variants: Array, changed: Array) -> bool:
+	var key := capture_key()
+	if key.is_empty() or not Record._boxes(changed,editor.extent()): return _say("Source or changed-cell mask expired.")
+	var guard := {"key":key,"area":area(),"changed":changed.duplicate(true),"locks":_all_locks().duplicate(true)}
+	for asset: Dictionary in variants: _guards[Foundry.key(asset)] = guard
+	return true
+
+
+func _review_context() -> Dictionary:
+	# The drawer also lists retained sources. Going through that list, or
+	# composing a different mix, must not bypass a returned job's late edits.
+	var pending := [_asset()]
+	var family := {}
+	for source: Dictionary in _sources.get(_identity(),[]): family[Foundry.key(source)] = source
+	var seen := {}
+	var masks := []
+	while not pending.is_empty():
+		var asset: Dictionary = pending.pop_back()
+		var key := Foundry.key(asset)
+		if seen.has(key): continue
+		seen[key] = true
+		if _guards.has(key):
+			var guard: Dictionary = _guards[key]
+			if guard.key != _source or guard.area != _selection or guard.locks != _frozen: return {}
+			if guard.changed not in masks: masks.append(guard.changed)
+		if not _is_batch(asset) or asset.run.begins_with("donor-v1/"): continue
+		var settings: Variant = JSON.parse_string(asset.settings)
+		if not settings is Dictionary: continue
+		if settings.has("batch"):
+			if not _guards.has(key): return {} # Read the original job or explicitly refit a placed source.
+			continue
+		if settings.get("operation") == "mix" and settings.get("origins") is Dictionary:
+			for origin: Variant in settings.origins.values():
+				if not origin is Dictionary or not origin.has_all(["id","run"]): return {}
+				var id := Foundry.key(origin)
+				if not family.has(id): return {}
+				pending.append(family[id])
+		if not asset.parent.is_empty() and family.has(settings.get("parent")) \
+				and _prior_placement(asset,_selection.position).is_empty():
+			pending.append(family[settings.parent])
+	var changed := []
+	for mask: Array in masks: changed.append_array(mask)
+	return {"changed":changed}
+
+
+func keep_mix(asset: Dictionary, inputs: Array, chosen: Array, changed: Array = []) -> bool:
 	if chosen.is_empty() or editor.busy() or not editor.host.paused: return _say("Choose parts and wait for PAINT.")
+	if not Record._boxes(changed,editor.extent()): return _say("Invalid changed-cell mask.")
 	if not _register_batch(inputs+[asset]): return false
 	var id := Foundry.key(asset)
 	if _decisions.get_value("review",id,"unreviewed")=="rejected": return _say("Pick a source still in review.")
+	if asset.run.begins_with(Foundry.PREFIX):
+		var options: Variant = JSON.parse_string(asset.settings)
+		if options is Dictionary and options.get("operation") == "mix":
+			# Rebuild from each actual source guard. Never let an older
+			# mask for the same mix hide a newer individual refusal.
+			_guards.erase(id)
+		elif not changed.is_empty() and not bind_context([asset],changed): return false
+	elif not changed.is_empty() and not bind_context([asset],changed): return false
 	_sources[id] = _source_family(asset,inputs)
 	_reload(_register(asset))
 	for key: String in _flags: _flags[key].set_pressed_no_signal(key in chosen)
@@ -768,7 +972,7 @@ func keep_mix(asset: Dictionary, inputs: Array, chosen: Array) -> bool:
 
 
 func try_mix(asset: Dictionary, inputs: Array, chosen: Array, variants: Array = [],
-		original: Dictionary = {}, in_place := false) -> bool:
+		original: Dictionary = {}, in_place := false, changed: Array = []) -> bool:
 	if variants.size() > 3 or not Record.asset_ok(asset): return _say("Invalid comparison.")
 	for other: Variant in variants:
 		if not Record.asset_ok(other) or other not in inputs or other.brief != asset.brief or other.order != asset.order:
@@ -778,7 +982,8 @@ func try_mix(asset: Dictionary, inputs: Array, chosen: Array, variants: Array = 
 			return _say("Repair requires the exact source.")
 		if in_place:
 			for option: Dictionary in variants+[asset]: _bound_repairs[Foundry.key(option)] = true
-	if not keep_mix(asset,inputs,chosen) or not preview(): return false
+	if not changed.is_empty() and not bind_context(variants,changed): return false
+	if not keep_mix(asset,inputs,chosen,changed) or not preview(): return false
 	if variants.size() > 1:
 		# The contact sheet reuses and clears its containers on each new run.
 		# Freeze the mix separately even if it initially equals one column.
@@ -817,7 +1022,7 @@ func preview_variant(slot: int) -> bool:
 
 
 static func _is_batch(asset: Dictionary) -> bool:
-	return asset.run.begins_with(Foundry.PREFIX) or asset.run.begins_with(Batch.PartRequest.PREFIX)
+	return asset.run.begins_with(Foundry.PREFIX) or asset.run.begins_with(Batch.PartRequest.PREFIX) or asset.run.begins_with("donor-v1/")
 
 
 func _repair_valid(asset: Dictionary, prior: Dictionary) -> bool:
@@ -830,8 +1035,8 @@ func _repair_valid(asset: Dictionary, prior: Dictionary) -> bool:
 		# Bind the revision, not its reusable source. A new design made from
 		# the same stock in a different document is free to iterate before use.
 		if _bound_repairs.has(Foundry.key(asset)): return false
-		for row: Dictionary in editor.bench.applied.get("art_receipts",[]):
-			if row.plane == "play" and Foundry.key(row.asset) == key: return false
+		for row: Dictionary in receipts():
+			if row.plane == target_plane() and Foundry.key(row.asset) == key: return false
 	for source: Dictionary in _sources.get(Foundry.key(asset),[]):
 		if Foundry.key(source) != key: continue
 		if source.id != asset.parent or Foundry.identifier(source) != request.get("source_sha256","") \
@@ -851,10 +1056,10 @@ func _prior_placement(asset: Dictionary, at: Vector2i) -> Dictionary:
 	if asset.parent.is_empty() or not _is_batch(asset): return {}
 	var request: Variant = JSON.parse_string(asset.settings)
 	if not request is Dictionary or not request.has("parent"): return {}
-	var rows: Array = editor.bench.applied.get("art_receipts",[])
+	var rows := receipts()
 	for index: int in range(rows.size()-1,-1,-1):
 		var row: Dictionary = rows[index]
-		if row.plane!="play" or row.target != [at.x,at.y]: continue
+		if row.plane != target_plane() or row.target != [at.x,at.y]: continue
 		if not row.has("placed") or row.asset.id != asset.parent or row.asset.brief != asset.brief: return {}
 		if Foundry.key(row.asset) != request.parent: return {}
 		for source: Dictionary in _sources.get(Foundry.key(asset),[]):

@@ -139,12 +139,14 @@ func _process(_delta: float) -> void:
 	var planes: Dictionary = host.shared_workbench.strata.presenter.relief_planes() if host.shared_workbench != null and is_instance_valid(host.shared_workbench.strata) and is_instance_valid(host.shared_workbench.strata.presenter) else {}
 	var rear: Array = [RID(),RID(),RID(),RID()]
 	var layers := int(dressed)
+	var preview := source.get_instance_id() if source.has_meta(&"workbench_art_preview") else 0
 	var shift := Vector2.ZERO
 	var dress := Vector2.ZERO
 	for i: int in 2:
 		var plane: Dictionary = planes.get(["scripted","effects"][i],{})
 		if plane.is_empty(): continue
 		rear[i*2] = plane.cells.get_rid()
+		if plane.cells.has_meta(&"workbench_art_preview"): preview = plane.cells.get_instance_id()
 		layers |= 2 if i == 0 else 8
 		if plane.looks != null:
 			rear[i*2+1] = plane.looks.get_rid()
@@ -160,7 +162,6 @@ func _process(_delta: float) -> void:
 	_light = {"lit":_views.lit,"way":_views.way,"window_origin":Vector2(origin),"window_size":Vector2(size_),"ambient":float(settings.ambient),"clock":_clock()} if float(settings.light) > 0.0 and frames > 1 else {}
 	if host.physical_actor_overlay != null: host.physical_actor_overlay.receive_light(_light)      # this frame's window, not the last one's
 	if float(settings.torch) > 0.0: torch = camera+(host.world_view.get_local_mouse_position()-host.view_content_rect().position)/host.view_content_rect().size*cells
-	var preview := source.get_instance_id() if source.has_meta(&"workbench_art_preview") else 0
 	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,Vector2i((dress+Vector2.ONE*0.5).floor()),torch,settings.duplicate(),_machine_lamps(),host.last_uploaded_world_generation,preview))
 	frames += 1
 

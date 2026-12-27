@@ -31,8 +31,9 @@ class Paint extends Control:
 	func _source(state: Dictionary) -> Dictionary: return state
 	func _current() -> Dictionary: return {"revision":revision}
 	func _say(_message: String) -> void: pass
-	func _draw_region(area: Rect2i, fill: Color, _edge: Color) -> void: frames.append([area,fill])
-	func _queue_capture(kind: String, area: Rect2i) -> bool: return kind == "gen_context" and area == selection
+	func _draw_region(area: Rect2i, fill: Color, _edge := Color.TRANSPARENT) -> void: frames.append([area,fill])
+	func _queue_capture(kind: String, area: Rect2i, _seed: Vector2i, key: Dictionary) -> bool:
+		return kind == "gen_context" and area == selection and key == _current()
 	func read() -> void:
 		# 4 was painted by hand, 5 is locked, 6 was erased.
 		_operation.completion.call({"status":"completed","source":_current(),
@@ -121,7 +122,9 @@ func drive() -> void:
 	for proposed: bool in [false,true]:
 		panel.compare.button_pressed = proposed
 		paint.frames.clear()
-		check(panel.guide(paint,true) and paint.frames == [[paint.selection,Color.TRANSPARENT]],"One frame with no colour wash")
+		check(panel.guide(paint,true) and paint.frames[0] == [paint.selection,Color.TRANSPARENT],"One frame with no colour wash")
+		check(paint.frames.size() == (3 if proposed else 1),"Flag both the erased and repainted cells on Proposed only")
+	check(panel.candidate.counts == {"added":0,"replaced":1,"erased":0,"protected":1,"changed":2,"occupied":0},"Count each outcome separately")
 	check(panel.candidate.cells == PackedInt32Array([3,4,261]),"Skip omitted, covered, repainted, locked and erased pixels")
 	panel._flags.back.button_pressed = false
 	check(panel.preview_variant(3),"Return to cached mix")
@@ -138,6 +141,24 @@ func drive() -> void:
 	draft.id = "Unplaced draft"
 	check(panel.keep_mix(draft,inputs,["wheel"]) and panel._repair_valid(draft,{}),"A new design can iterate before placement")
 	paint.applied.art_receipts = [prior]
+	var masks := [[3,4,1,1]]
+	check(panel.bind_context(variants,masks),"Bind the original late-edit mask")
+	check(panel.try_mix(variants[0],inputs,["wheel"],variants,asset,true,masks),"Inspect late edit")
+	paint.read()
+	check(panel.candidate.before.is_empty() and panel.candidate.counts.changed==3 and panel.candidate.locks.is_empty(),"Late edits block writes without becoming permanent locks")
+	check(panel.preview_variant(1),"Same mask when switching")
+	paint.read()
+	check(not panel.adopt() and paint.written.is_empty(),"Another variant cannot write through a late edit")
+	paint.revision += 1
+	panel._reload(panel._register(variants[0]))
+	check(not panel.preview(),"Direct re-selection cannot bypass stale checks")
+	var remixed := mix.duplicate(true)
+	remixed.id = "Remix"
+	var settings: Dictionary = JSON.parse_string(mix.settings)
+	settings.operation = "mix"
+	settings.origins = {"wheel":{"id":variants[0].id,"run":variants[0].run}}
+	remixed.settings = JSON.stringify(settings)
+	check(not panel.try_mix(remixed,inputs,["wheel"],variants,asset,true),"A stale input cannot be mixed into a new proposal")
 	check(panel.try_mix(mix,inputs,["wheel"],variants,asset,true),"Stage only wheel")
 	paint.read()
 	check(panel.adopt(),"Explicit adoption")

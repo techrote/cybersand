@@ -637,7 +637,7 @@ func apply_material_proof(id: String, cells: PackedInt32Array, expected: Diction
 		return _refuse("The pattern needs a complete before image.")
 	var error: String = _authoring_service()._fence_error(id,expected)
 	if not error.is_empty(): return _refuse(error)
-	return _commit_cells(id,cells,int(expected.generation),expected.before,expected.get("gen_regions"))
+	return _commit_cells(id,cells,int(expected.generation),expected.before,expected.get("gen_regions"),expected.get("art_receipt"))
 
 
 func edit_cells(id: String, cells: PackedInt32Array) -> bool:
@@ -645,8 +645,17 @@ func edit_cells(id: String, cells: PackedInt32Array) -> bool:
 	return _commit_cells(id,cells,layer_owner.generation(),PackedInt32Array())
 
 
-func _commit_cells(id: String, cells: PackedInt32Array, generation: int, before: PackedInt32Array, regions: Variant = null) -> bool:
-	var receipt: Dictionary = layer_owner.paint_cells(id,cells,generation,before,regions)
+func _commit_cells(id: String, cells: PackedInt32Array, generation: int, before: PackedInt32Array,
+		regions: Variant = null, placement: Variant = null) -> bool:
+	var capacity := Document.MANIFEST_LIMIT
+	if placement != null:
+		var setup: Dictionary = wb.PaintContext.snapshot(wb)
+		var source := Document._source(setup,wb._generated_active,wb._material_baseline,false)
+		if source.has("error"): return _refuse(source.error)
+		# Leave room for the exact Play metadata and replace the empty {} with
+		# the candidate layered scene before submitting any native writes.
+		capacity -= Document.manifest_bytes(_document.version,setup,source.metadata,{}).size() - 2
+	var receipt: Dictionary = layer_owner.paint_cells(id,cells,generation,before,regions,placement,capacity)
 	last_edit_receipt = receipt.duplicate(true)
 	if not receipt.get("ok",false): return _refuse(str(receipt.get("error",receipt.get("reason","Native paint refused."))))
 	last_edit_receipt["published"] = _publish(id)
