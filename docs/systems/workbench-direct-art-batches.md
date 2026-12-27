@@ -130,7 +130,10 @@ Opening the sheet, reading jobs and reviewing proposals send nothing.
    immediately, without the review step. Closing the sheet leaves
    dispatched jobs running.
 4. **Jobs** recalls the tier, batch, revision and original footprint.
-   Switch to the original layer first. **Read** accepts a batch ID on
+   Switch to the original layer first. If the job is outside your view,
+   the camera brings it back at the current zoom when it fits. Use the
+   previous view to return. A visible footprint keeps its framing.
+   **Read** accepts a batch ID on
    the chosen tier. The sheet refreshes pending work and lets you use
    finished takes as they arrive. The editable count opens per-job status,
    receipt, response, prompt and guide. Missing token usage stays unknown.

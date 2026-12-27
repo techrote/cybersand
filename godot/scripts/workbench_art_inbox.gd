@@ -54,6 +54,8 @@ static func _summary(report: Dictionary) -> Dictionary:
 	for key: String in COUNTS: item[key] = 0
 	var data := JSON.new()
 	if data.parse(report.plan.jobs[0].prompt)==OK and data.data is Dictionary:
+		var revision: Variant = data.data.get("revision")
+		if Queue._natural(revision) and revision>=1: item.brief_revision = revision
 		for key: String in ["at","selection_size"]:
 			var pair: Variant = data.data.get(key)
 			if pair is Array and pair.size()==2 and Queue._natural(pair[0]) and Queue._natural(pair[1]):
@@ -83,6 +85,14 @@ static func recent(area: Rect2i = Rect2i(), tier: String = "") -> Array[Dictiona
 				item = _summary(_initial(batch,name,plan,{}))
 				item.updated = FileAccess.get_modified_time(path)
 			if item.is_empty(): continue
+			# Previously imported external plans did not have submission tags.
+			# Recover just their displayed revision without changing any job.
+			if not item.has("brief_revision") and not item.tags.has("revision"):
+				var saved := read_plan(batch,name)
+				if not saved.is_empty():
+					var prompt: Variant = JSON.parse_string(saved.jobs[0].prompt)
+					if prompt is Dictionary and Queue._natural(prompt.get("revision")):
+						item.brief_revision = prompt.revision
 			if area.has_area() and (item.get("at")!=[float(area.position.x),float(area.position.y)] \
 					or item.get("selection_size")!=[float(area.size.x),float(area.size.y)]): continue
 			history.append(item)

@@ -63,6 +63,12 @@ func exercise() -> bool:
 	if not check(panel._parts()==["frame"] and panel.area()==BAY,"Resolve repaired frame after reopening"): return false
 	if not panel.open_batch() or not await until(func() -> bool: return is_instance_valid(panel.batch) and panel.batch.visible,"Load saved takes"): return false
 	sheet = panel.batch
+	# Jobs can return to this part from a different, distant selection.
+	var deck := Vector2(115,180)
+	ui._set_view(deck,Vector2i(194,124))
+	if not check(ui.camera_navigation.reveal_selection(sheet) and Rect2(ui.host.camera_origin,Vector2(ui.host.current_view_size)).encloses(Rect2(BAY)) and ui.host.current_view_size==Vector2i(194,124),"Show the full offscreen part at current zoom"): return false
+	var held: Vector2 = ui.host.camera_origin
+	if not check(ui.camera_navigation.reveal_selection(sheet) and ui.host.camera_origin==held,"A visible take keeps its framing"): return false
 	sheet.compare_sources()
 	if not check(sheet.last_mode=="refit" and sheet.variants.size()==3,"Refit retained sources without queue"): return false
 	await settle()

@@ -87,7 +87,7 @@ func mount(window: Window, column: Control) -> void:
 	recent.get_popup().index_pressed.connect(_recall)
 	sheet.scope.get_parent().add_child(recent)
 	sheet._button(row,"New","Choose an unused batch name and keep the brief.",fresh)
-	fetch = sheet._button(row,"Read","Check receipts and load finished takes from this batch. No submission.",read_batch)
+	fetch = sheet._button(row,"Read","Check receipts and load finished takes from this batch. No submission.",_read_recalled)
 	status = sheet._button(row,"Jobs","Inspect the full request, job receipts and replies.",details)
 	status.clip_text = true
 	status.custom_minimum_size.x = 115
@@ -163,11 +163,13 @@ func _history() -> void:
 	var menu := recent.get_popup()
 	menu.clear()
 	for record: Dictionary in history:
-		var r: int = record.tags.get("revision",1)
-		var state: String = record.state
+		var saved: Variant = record.get("brief_revision",record.tags.get("revision",1))
+		var r: int = int(saved) if Queue._natural(saved) else 1
+		var state: String = ("%d returned"%record.completed) if record.state=="complete" else record.state
 		if record.failed or record.incomplete or record.rejected:
 			state = "%d complete · %d failed · %d incomplete · %d refused"%[record.completed,record.failed,record.incomplete,record.rejected]
 		if record.pending: state = "%d/%d returned"%[record.completed,record.total]
+		if record.uncertain: state += " · %d uncertain"%record.uncertain
 		var origin: String = str(Vector2i(record.at[0],record.at[1])) if record.at.size()==2 else ""
 		menu.add_item("%s · %s · %s  %s  r%d"%[record.batch,record.tier,state,origin,r])
 		menu.set_item_tooltip(menu.item_count-1,"Return to the original footprint on this layer and load replies. Nothing is sent.")
@@ -191,7 +193,7 @@ func _recall(index: int) -> void:
 	sheet._engine(engine)
 	batch.text = record.batch
 	if area==sheet.area:
-		read_batch()
+		_read_recalled()
 		return
 	if not sheet.panel.focus_area(area): return
 	jump = record.batch
@@ -211,7 +213,18 @@ func captured() -> void:
 	if not jump.is_empty():
 		batch.text = jump
 		jump = ""
-		read_batch()
+		_read_recalled()
+
+
+func _read_recalled() -> void:
+	if not sheet._check(): return
+	detach()
+	sheet.send.disabled = true
+	sheet._fresh = false
+	read_batch()
+	if report.get("batch")==batch.text and report.get("tier")==tier() and sheet._check():
+		var navigation: Node = sheet.panel.editor.bench.camera_navigation
+		if navigation!=null: navigation.reveal_selection(sheet)
 
 
 # Count geometric contact in the visible mix, including occupied pixels at

@@ -136,6 +136,13 @@ The desktop navigation owner now remembers the initial scene. With no
 user arguments, the unchanged `test_mechanical_consumer_workshop.gd`
 passed in Windows Vulkan and a fresh launcher still entered Main.
 
+In the f6fdc9ace7 evaluator, Jobs recovered the right brake while the
+viewport stayed on the lower deck. The navigation fix brings a recalled
+job into view and keeps the last camera in Previous view. The subsequent
+Vulkan check exercised both directions without changing the document.
+The menu also reads a submitted revision from external plans without
+local submission tags.
+
 For offline verification use `tools/windows/material_district_play.py`
 with the extracted Evaluator directory, a new output directory and
 `joint_session`. It opens a disposable copy, compares embedded takes,
