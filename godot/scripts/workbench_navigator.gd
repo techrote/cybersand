@@ -94,7 +94,7 @@ func mount(bench: Control) -> void:
 		actions.register_action("nav."+key,"Desk · "+MODES[key],PURPOSE[key],goto.bind(key))
 	_build()
 	wb.route.stage_resolved.connect(_update)
-	if "--desk" in OS.get_cmdline_user_args():
+	if wb._default_desk or "--desk" in OS.get_cmdline_user_args():
 		set_compact.call_deferred(true)
 	resized.connect(_resize)
 

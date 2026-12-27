@@ -91,6 +91,12 @@ func _ready() -> void:
 		get_tree().set_meta("cybersand_wideworld",true)
 		launch.call_deferred("shared_workbench")
 		return
+	# An ordinary desktop start enters the shared editor. F2 still returns
+	# to this launcher. Never replay the map chooser on recovery or Again.
+	if first_launch and OS.has_feature("pc") and OS.get_cmdline_user_args().is_empty() and DisplayServer.get_name() != "headless":
+		get_tree().set_meta("workbench_welcome",true)
+		launch.call_deferred("shared_workbench")
+		return
 	if first_launch and "--workbench" in OS.get_cmdline_user_args():
 		# Retain the existing argument-routing receipt for its current consumers.
 		# Strata qualification separately requires actual native World admission.

@@ -2,6 +2,7 @@
 param(
     [string]$Godot = "",
     [switch]$Editor,
+    [switch]$Compatibility,
     [switch]$PrintIdentityOnly
 )
 
@@ -160,6 +161,9 @@ if ($PrintIdentityOnly) {
 $env:CYBERSAND_SOURCE_REVISION = $CheckoutHead
 
 $GodotArguments = @("--path", $ProjectDir)
+if ($Compatibility) {
+    $GodotArguments += @("--rendering-method", "gl_compatibility", "--rendering-driver", "opengl3")
+}
 if ($Editor) {
     $GodotArguments += "--editor"
 }

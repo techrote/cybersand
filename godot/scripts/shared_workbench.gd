@@ -155,6 +155,7 @@ var scene_composer: RefCounted
 var _start_in_drive := "--drive" in OS.get_cmdline_user_args()
 var _start_in_patterns := "--patterns" in OS.get_cmdline_user_args()
 var _start_in_paint := "--paint-desk" in OS.get_cmdline_user_args()
+var _default_desk := false
 var _start_in_playbook := "--playbook" in OS.get_cmdline_user_args()
 
 var _start_in_scene := "--compose" in OS.get_cmdline_user_args() or _start_in_drive
@@ -342,6 +343,10 @@ func _spin(row: Control, caption: String, field: SpinBox, low: float, high: floa
 
 func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dictionary = {}) -> void:
 	host = controller
+	if host.get_tree().has_meta("workbench_welcome"):
+		host.get_tree().remove_meta("workbench_welcome")
+		_start_in_playbook = recovery.is_empty()
+		_default_desk = true
 	# The feature launcher can enter the ordinary Workbench without flags.
 	# Keep the standalone boat and flight entry points on their own defaults.
 	if not host.get_tree().has_meta("cybersand_pixelboats_start") and not host.get_tree().has_meta("pixelflyers_requested"):
