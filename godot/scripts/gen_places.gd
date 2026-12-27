@@ -164,6 +164,7 @@ static func start(result: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	document.presentation.enabled = true
 	document.presentation.parallax_strength = VIEW.parallax
 	document.presentation.fog_strength = VIEW.fog
+	Document.FarBitmap.for_site(document,result.recipe)
 	for id: String in ["scripted","effects","background"]:
 		var plane: Dictionary = Document.plane(document,id)
 		plane.depth = 0.0 if id == "effects" and result.recipe.places.has("edition") else VIEW[id]

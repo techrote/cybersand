@@ -261,6 +261,7 @@ func set_presentation(patch: Dictionary) -> bool:
 			return false
 	var candidate := _document.duplicate(true)
 	for key: Variant in patch: candidate.presentation[key] = patch[key]
+	if candidate.presentation.get("far_bitmap") == {"source":""}: candidate.presentation.erase("far_bitmap")
 	if candidate.presentation.get("growth","") == "": candidate.presentation.erase("growth")
 	if candidate.presentation.get("back_walls","") in ["","near"]: candidate.presentation.erase("back_walls")
 	if candidate.presentation.get("keep_walls",[]).is_empty(): candidate.presentation.erase("keep_walls")

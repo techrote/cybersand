@@ -5,6 +5,7 @@ extends RefCounted
 ## semantics. This is never a four-World continuation or an implicit Flatten.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const ArtRecord = preload("res://scripts/workbench_art_record.gd")
+const FarBitmap = preload("res://scripts/depth/strata_far_bitmap.gd")
 const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
 const GeneratedMaps = preload("res://scripts/workbench_generated_map.gd")
 const MaterialBaseline = preload("res://scripts/workbench_material_baseline.gd")
@@ -34,7 +35,7 @@ const GROWTH_RULES := ["falls", "scripted", "effects", "background"]
 # "near", or absent: all but the farthest, which is mostly sky. "keep_walls" are areas that never do: x, y, width, height.
 const BACK_WALLS := ["near", "scripted", "all", "stay"]
 const MAX_KEPT := 64
-const OPTIONAL_KEYS := ["growth", "back_walls", "keep_walls"]
+const OPTIONAL_KEYS := ["growth", "back_walls", "keep_walls", "far_bitmap"]
 const PLANE_KEYS := ["id", "revision", "bounds", "visible", "locked", "opacity", "depth", "clock", "rectangles"]
 const CLOCK_KEYS := ["mode", "rate_hz", "paused"]
 const MANIFEST_KEYS := ["format", "version", "starting_setup", "scene", "play_source"]
@@ -144,6 +145,8 @@ static func validate(document: Variant) -> String:
 			or presentation.get("growth","falls") not in GROWTH_RULES \
 			or presentation.get("back_walls","near") not in BACK_WALLS or not _kept_walls(presentation.get("keep_walls",[])):
 		return "Unsupported Strata presentation settings."
+	if presentation.has("far_bitmap") and not FarBitmap.valid(presentation.far_bitmap):
+		return "Invalid distant sky or damaged embedded PNG."
 	if not document.planes is Array or document.planes.size() != IDS.size():
 		return "A Strata scene must declare exactly four planes."
 	for index: int in IDS.size():

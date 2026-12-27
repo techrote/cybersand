@@ -60,6 +60,7 @@ var _view_size := Vector2.ONE
 var _pixels_per_cell := Vector2.ONE # Framebuffer pixels, so a plane moves in whole ones.
 var _rejected_packets: int = 0
 var _optics = OpticalRenderer.new()
+var _far: Document.FarBitmap
 
 func prepare(authored_extent: Vector2i) -> bool:
 	if _prepared:
@@ -83,6 +84,8 @@ func prepare(authored_extent: Vector2i) -> bool:
 	sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sky.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_clip.add_child(sky)
+	_far = Document.FarBitmap.new()
+	_clip.add_child(_far)
 	var haze_shader := Shader.new()
 	haze_shader.code = HAZE_SHADER
 	for id: String in REAR_IDS:
@@ -370,6 +373,8 @@ func sync_view() -> void:
 		_pixels_per_cell *= Vector2(screen.x.x, screen.y.y)
 	_clip.position = _content.position
 	_clip.size = _content.size
+	_far.align(Vector2(extent),_origin,_view_size,_content.size,_pixels_per_cell,
+		float(_document.get("presentation",{}).get("parallax_strength",0.75)))
 	for id: String in REAR_IDS:
 		var drawable: TextureRect = _drawables[id]
 		drawable.position = _logical_for_layer(Vector2.ZERO, id) / _view_size * _content.size
@@ -581,6 +586,7 @@ func _apply_visibility() -> void:
 	_capture_overlays()
 	var play_opacity: float = float(_plane("play").get("opacity", 1.0)) if _enabled and effective_visible("play") else (0.0 if _enabled else 1.0)
 	if play_preview: play_opacity = 1.0
+	_far.configure(_document.get("presentation",{}),_enabled and not play_preview)
 
 	_private_shader.set_shader_parameter(PLAY_OPACITY_UNIFORM, play_opacity)
 	_private_glow_shader.set_shader_parameter(PLAY_OPACITY_UNIFORM, play_opacity)

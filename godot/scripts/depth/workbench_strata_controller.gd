@@ -372,6 +372,24 @@ func set_presentation(patch: Dictionary) -> bool:
 		"ordinary flat play" if not enabled() else ("active-plane inspection" if _document.presentation.mode == "flat" else "four-plane stack")])
 
 
+func set_far_bitmap(choice: Dictionary) -> bool:
+	if not Document.FarBitmap.valid(choice): return _refuse("Select one supported sky or PNG.")
+	if choice.has("png") and choice.png != _document.get("presentation",{}).get("far_bitmap",{}).get("png",""):
+		# Size the actual save before changing a setting or cancelling an edit.
+		var setup: Dictionary = wb.PaintContext.snapshot(wb)
+		var play := Document._source(setup,wb._generated_active,wb._material_baseline,false)
+		if play.has("error"): return _refuse(play.error)
+		var candidate := _document.duplicate(true)
+		candidate.presentation.far_bitmap = choice
+		if Document.manifest_bytes(candidate.version,setup,play.metadata,candidate).size() > Document.MANIFEST_LIMIT:
+			return _refuse("This PNG will not fit in the scene. Choose a smaller image. The current sky is unchanged.")
+	if not set_presentation({"far_bitmap":choice}): return false
+	if choice.source == "": return _say("Sky off. The Background layer has its own visibility switch.")
+	if not presenter._far.visible: return _say("Sky saved in the scene. Use Stack without Solo to see it.")
+	if presenter.effective_visible("background"): return _say("Sky set behind the editable Background layer. Hide that layer to inspect the full sky.")
+	return _say("Sky set. Save the scene to keep it with the editable layers.")
+
+
 func set_enabled(value: bool) -> bool:
 	return set_presentation({"enabled":value})
 

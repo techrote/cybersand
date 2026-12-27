@@ -115,6 +115,7 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	if row.has("keep_walls"): document.presentation.keep_walls = row.keep_walls.duplicate(true)
 	document.presentation.parallax_strength = float(row.parallax)
 	document.presentation.fog_strength = float(row.fog)
+	Document.FarBitmap.for_site(document,row.get("gen_places",{}))
 	# Dressing sits exactly on the Play grid, so rails and ladders stay with their floors.
 	for look: Array in [["scripted",0.0],["effects",0.08],["background",0.8]]:
 		var plane: Dictionary = Document.plane(document,look[0])
