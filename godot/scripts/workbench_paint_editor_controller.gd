@@ -328,7 +328,7 @@ func recall_stamp() -> bool:
 	return true
 
 func procedural_preview_inputs(tool: String,from: Vector2i,to: Vector2i) -> Dictionary:
-	return {"tool":tool,"anchor":from,"cursor":to,"radius":radius(),"material":material_id,
+	return {"tool":tool,"anchor":from,"cursor":to,"radius":radius(),"material":paint_value(),
 		"params":procedural_options.duplicate(),"clipboard":clipboard,"selection":selection}
 
 func busy() -> bool:
@@ -698,6 +698,12 @@ func world_input(event: InputEvent) -> bool:
 	var position: Vector2i = _pixel(event) if dragging or event is InputEventMouseButton \
 		else host.world_cell_from_pointer_position(event.position)
 	if position.x >= 0: cursor = position
+	if host.paused and is_instance_valid(shelf) and is_instance_valid(bench.workspace_layout):
+		var studio: Control = bench.workspace_layout.studio
+		if is_instance_valid(studio) and studio.dropper.button_pressed:
+			if event is InputEventMouseButton and event.pressed:
+				studio.sample_cell(position,event.button_index != MOUSE_BUTTON_LEFT)
+			return true
 	if not host.paused:
 		if dragging and not _live_stroke: cancel_preview()
 		return _live_brush_input(event,position)
@@ -869,7 +875,7 @@ func fill_at(point: Vector2i) -> bool:
 	return _queue_capture("fill",region,point)
 
 func replace_region(region: Rect2i) -> bool:
-	if int(procedural_options.secondary)==material_id:
+	if int(procedural_options.secondary)==paint_value():
 		_say("Select distinct source (secondary) and replacement materials.")
 		return false
 	if not _queue_capture("replace",region): return false

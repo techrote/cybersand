@@ -358,11 +358,11 @@ func _draw_procedural(tool: String,to: Vector2i,radius: int,edge: Color) -> void
 		_draw_region(region,Color.TRANSPARENT,edge)
 		_note(to,"bounds preview · %d cells max" % region.get_area())
 		return
-	var key: Array = [tool,from,to,radius,_extent,editor.material_id,p.duplicate(),selection]
+	var key: Array = [tool,from,to,radius,_extent,editor.paint_value(),p.duplicate(),selection]
 	if key!=_procedural_key or not is_same(_procedural_clip,clip):
 		_procedural_key=key
 		_procedural_clip=clip
-		_procedural_plan=Procedural.plan(tool,from,to,radius,int(editor.material_id),_extent,p,clip,selection,MAX_PREVIEW_CELLS)
+		_procedural_plan=Procedural.plan(tool,from,to,radius,int(editor.paint_value()),_extent,p,clip,selection,MAX_PREVIEW_CELLS)
 		_procedural_spans.clear()
 		if _procedural_plan.get("accepted",false):
 			var cells: PackedInt32Array = _procedural_plan.cells

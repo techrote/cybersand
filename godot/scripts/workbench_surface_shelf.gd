@@ -38,7 +38,10 @@ func mount(owner_editor: Control) -> void:
 	add_child(line)
 	look.fit_to_longest_item = false
 	look.size_flags_horizontal = SIZE_EXPAND_FILL
-	look.item_selected.connect(func(i: int) -> void: editor.select_finish(look.get_item_id(i)))
+	look.item_selected.connect(func(i: int) -> void:
+		var studio: Control = editor.bench.workspace_layout.studio
+		var value: int = editor.procedural_options.secondary if studio.second else editor.paint_value()
+		studio._load_choice(Finish.value(Finish.material_of(value),look.get_item_id(i)),studio.second))
 	line.add_child(look)
 	compare.text = "A / B"
 	compare.focus_mode = FOCUS_NONE
@@ -63,22 +66,27 @@ func mount(owner_editor: Control) -> void:
 func _process(_delta: float) -> void:
 	if not is_visible_in_tree() or not editor.paint_mode_active() or not editor.host.paused or editor.busy() or editor.dragging:
 		compare.set_pressed_no_signal(false)
-	if not is_visible_in_tree() or _shown == editor.paint_value(): return
-	_shown = editor.paint_value()
-	var id: int = editor.material_id
+	if not is_visible_in_tree(): return
+	var studio: Control = editor.bench.workspace_layout.studio
+	var active: int = editor.procedural_options.secondary if studio.second else editor.paint_value()
+	if _shown == active: return
+	_shown = active
+	var id := Finish.material_of(active)
+	var finish := Finish.finish_of(active)
 	look.clear()
 	look.add_item("Default look",0)
 	for row: Array in Finish.for_base(id):
 		look.add_item(row[3],row[0])
 		look.set_item_tooltip(look.item_count-1,row[4])
 	look.disabled = look.item_count == 1
-	look.select(maxi(0,look.get_item_index(editor.finish_id)))
+	look.select(maxi(0,look.get_item_index(finish)))
 	var key: String = editor.host.material_name(id).to_lower().replace(" ","-")
 	var help := Help.for_material(id)
 	var line: String = NOTES.get(key,help.get_slice("\n",1).trim_prefix("Watch: "))
+	if id >= 238: line = help.get_slice("\n",1).trim_prefix("Watch: ")
 	if line.is_empty(): line = help.get_slice("\n",0).trim_prefix("Try: ")
-	if editor.finish_id:
-		var use: String = Finish.ROWS[editor.finish_id-1][4]
+	if finish:
+		var use: String = Finish.ROWS[finish-1][4]
 		look.tooltip_text = use
 		if line.is_empty(): line = use
 	else: look.tooltip_text = "Paint a finish without changing the base material."
@@ -114,8 +122,11 @@ func guide(overlay: Control, lit: bool) -> void:
 		var corner := at+Vector2i(0,side*23)
 		for pair: Array in [[2,4],[11,16],[32,64]]:
 			var box := Rect2i(corner+Vector2i(pair[0],0),Vector2i(pair[1],18))
-			if not lit: overlay._draw_region(box,overlay._material_tint(int(_key[side]) & 255))
+			if not lit: overlay._draw_region(box,overlay._material_tint(int(_key[side]) & 65535))
 		var text := ("B" if side else "A")+"   ·   4   /   16   /   64"
+		if overlay._scale.y >= 1.95:
+			var studio: Control = editor.bench.workspace_layout.studio
+			text = ("B" if side else "A")+" · "+studio._name_of(_key[side])
 		var compact: bool = overlay._scale.y < 1.15
 		if compact: text = "B" if side else "A"
 		if not lit: text += "   ·   tint"

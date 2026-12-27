@@ -1,8 +1,24 @@
 extends RefCounted
 
-# Picker help for materials 198-237: what to try, what you should see, and what stops it.
+# Picker help for materials 198-301: what to try, what you should see, and what stops it.
 # Text follows native/src/world_expansion_kernels.inc; the newest controls also have native fixtures.
 const RECIPES: Dictionary = {
+	238: ["Wet a mortar joint and let it drain.","Damp blue joints cure into Concrete. Heat speeds drying.","Continuous water keeps the mortar workable."],
+	239: ["Build a hot kiln beside this brick.","Heat fires Ceramic Tile. Water recovers the clay.","Sustained soaking can reduce raw clay to Paste."],
+	240: ["Heat a pane until it glows amber, then spray it.","Cold water on a hot pane shatters it into Cullet.","A cold pane tolerates a splash."],
+	241: ["Face the hot side of a wall with these tiles.","A cyan tile snuffs four flames. Water restores the charge.","A spent tile needs contact with Water to recharge."],
+	242: ["Cover a wall or a beam with felt.","Damp felt slows the fire. Dry felt carries a quick flame.","Douse the leading edge before it dries."],
+	243: ["Light a dry post from one side.","Resin keeps a timber fire burning through a short gap in the flame.","Wet the exposed edge to stop ignition."],
+	244: ["Line a timber doorway with this stock.","Long exposure bakes the red leaf into Firebrick.","Water cools the leaf before it sets."],
+	245: ["Set two panels under separate dripping tanks.","Fresh water washes it to Dust. Brine hardens it to Rock Salt.","Short sprays dry between wettings."],
+	246: ["Seed a wet brick ledge.","Fresh water wakes a low green runner along Red or Industrial Brick.","A gap in the brick stops it."],
+	247: ["Hang it below a Red or Industrial Brick.","Brine beside the root wakes a hanging vine.","Fresh water alone leaves the vine asleep."],
+	248: ["Plant on Ash or Fire Char, then add fresh Water.","A damp root sprouts upward and branches toward the light.","Keep the bed intact."],
+	249: ["Place on Dock Moss or Trellis Bud.","A wet stem lights the cap and sends a wake-up pulse.","An unsupported cap stays dark."],
+	250: ["Run a thin line to the right of a sensor.","A pulse travels right once. A dark link has burned out.","Replace spent links to reuse the circuit."],
+	251: ["Submerge a sensor beside a Signal Lamp.","Water or Brine holds the switch on. Drain to turn off.","Oil will not close the contact."],
+	252: ["Put an eye beneath a smoke duct.","Smoke above sends one pulse. Clear the duct to rearm.","Steam bypasses the detector."],
+	253: ["Fit a bolt under a load and connect a signal.","A pulse turns the support red then drops it as Alloy Filings.","An Inhibitor can cancel the release."],
 	198: ["Draw a one-cell cord and touch one end with Fire; end it on Gunpowder.",
 		"A glow crawls about 2 cells a second in any direction. It makes no flame until it reaches something that burns.",
 		"One wet cell stops it. The burnt cord is gone, so draw it again."],
@@ -127,5 +143,6 @@ const RECIPES: Dictionary = {
 
 
 static func for_material(material_id: int) -> String:
+	if material_id >= 254 and material_id <= 301: return preload("res://scripts/workbench_stock.gd").help(material_id)
 	var lines: Array = RECIPES.get(material_id,[])
 	return "" if lines.is_empty() else "Try: %s\nWatch: %s\nLimit: %s" % lines
