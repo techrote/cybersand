@@ -38,10 +38,17 @@ EXPANSION_SHARED_FRAGMENT_SHA256 = {
     SHARED_PRELUDE: "9b1b895f9461423341d7191a3a106cb96b45647b126f5668885e26adc080eb39",
     SHARED_PAIR: "0e351adb636cc4b16870b67ea9f15170ea6354bc9287cbf4471c8c4e4643dd35",
 }
+# MATERIAL-WORKSHOP-27 widens the transport lookup and both reactive
+# solid indexes. Admit this complete pair with its own exact replacement.
+WORKSHOP_SHARED_FRAGMENT_SHA256 = {
+    SHARED_PRELUDE: "2105edd9002d783ed1fcfdea05362c72d41f18e29d0e3549a8018280f0a70e62",
+    SHARED_PAIR: "6d4939e80348ec2a9fd1a40149e4434a85c3fb53deb67c4b5a9f63a9d04ad678",
+}
 REVIEWED_SHARED_FRAGMENT_PAIRS = (
     SHARED_FRAGMENT_SHA256,
     ABSORPTION_SHARED_FRAGMENT_SHA256,
     EXPANSION_SHARED_FRAGMENT_SHA256,
+    WORKSHOP_SHARED_FRAGMENT_SHA256,
 )
 _SHARED_CALLERS = (
     '''bool World::update_base_rule_kernel(RuleKernel kernel, Material source_material,
@@ -198,6 +205,10 @@ WETTING_APPLICATION = LEGACY_APPLICATION.replace(
             bool changed = only_wets ? false : write_cell(
 """).replace("            record_quantity_pair_event(", "            if (!only_wets) record_quantity_pair_event(")
 
+WORKSHOP_WETTING_APPLICATION = WETTING_APPLICATION.replace(
+    "kWaterReactiveSolid[static_cast<std::uint8_t>(material)]",
+    "kWaterReactiveSolid[static_cast<std::uint16_t>(material)]")
+
 EXTENDED_APPLICATION = """            // EXTERNAL MATERIALS LAB ONLY: admitted non-Water effects-v2.
             if (material_lab_effects::is_extended(reaction->rule_index)) {
                 using material_lab_effects::Kind;
@@ -311,7 +322,10 @@ def stage_world_sources(sources: dict[str, bytes]) -> dict[str, bytes]:
             "world_pair_reaction.inc" in world or LEGACY_APPLICATION in world or
             any(world.count(caller) != 1 for caller in _SHARED_CALLERS)):
         fail(WORLD_SOURCE)
-    application = WETTING_APPLICATION if observed == EXPANSION_SHARED_FRAGMENT_SHA256 else LEGACY_APPLICATION
+    if observed == WORKSHOP_SHARED_FRAGMENT_SHA256:
+        application = WORKSHOP_WETTING_APPLICATION
+    else:
+        application = WETTING_APPLICATION if observed == EXPANSION_SHARED_FRAGMENT_SHA256 else LEGACY_APPLICATION
     prelude, _ = fragments[SHARED_PRELUDE]
     pair, pair_newline = fragments[SHARED_PAIR]
     if (prelude.count('#include "world_pair_reaction.inc"') != 1 or

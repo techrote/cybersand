@@ -18,7 +18,7 @@ import district_successor
 MISSION = "MATERIAL-WORKSHOP-27"
 PREDECESSOR = "f2d3b4a9e05e8ab3f50208b3fb6817a74a7b6b4b"
 RECORD = "docs/audits/2026-12-27-material-workshop-source-transition.md"
-SOURCE_COMMIT = "8e175e0a8e308a88d9bdab9af8f51e60572a8858"
+SOURCE_COMMIT = "b3112cd67cd237c7aa0ba9dc99f00b7c24b8ac37"
 RETAINED = 238
 ALLOCATED = 302
 ADDED = frozenset(("native/src/world_compound_kernels.inc",))
@@ -47,7 +47,7 @@ CHANGED = {
     "godot/scripts/material_finish.gd":
         "01347c7faa85ca33570674d163bb9351eb8c5d7f9687abb0450395a507cde39c",
     "godot/shaders/material_palette.gdshader":
-        "8203325e4df9f0d734d8c9e1b2354510282d3f4cc9e465fdc3e262c164319bfd",
+        "ec2587867c5b3d59bd40b17a7acee39169228e65a442ec72fcd36421c11fd460",
     "materials/catalogue/catalogue.json":
         "6bae66ae6f051d26476caf64fef4018ea51ff6d6d3c477dd947fe7adb958be6d",
     "native/include/cybersand/interaction_rules.hpp":
@@ -73,7 +73,7 @@ CHANGED = {
     "native/include/cybersand/transport_policy.hpp":
         "6a3e1eeb01a98d1e6dc137676505e5d4522e7fc34192c416f6596964706bc69f",
     "native/include/cybersand/world.hpp":
-        "538875bd563ef24a5f083cd9d9ac1c8aafef08717d24e4014e0295a6a769696c",
+        "01d3237ca1152ad0beaa53bfc04bc7716362e35a7abb6772e5464a23f46ad1b4",
     "native/src/material_renaissance002_living.inc":
         "ee87d7dcacb44fcb7782173897f6f137d357989f665d6760401fade84dc20fcf",
     "native/src/material_renaissance_exotic.inc":
@@ -81,7 +81,7 @@ CHANGED = {
     "native/src/material_rules.cpp":
         "19f39bda60590d2dcc52ff8318da303ceab818f85d66ffe18b4b64f895e082b4",
     "native/src/world.cpp":
-        "aa71b65b5ba1b2522ff23cc9f7d494fed9ae1c1df0b0adfdd41053e7bddd50d4",
+        "8eac921be42265764dc8950633e7cd8205ca5d0217da4157cd1ab6badc9f62a3",
     "native/src/world_base_kernels.inc":
         "0da7ee5431e386960914215ca0db691a0b65ec9d56f47171b60dfe0fe92f4944",
     "native/src/world_compound_kernels.inc":

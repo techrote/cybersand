@@ -9,7 +9,7 @@ scope: Material workshop identities and source admission
 The [district checkpoint](2026-12-27-material-district-source-transition.md)
 `d45fac6f61da1d3a2acc720bb920fcbb5503ddd3` retains its own gate and receipt.
 The final 238-slot predecessor is `f2d3b4a9e05e8ab3f50208b3fb6817a74a7b6b4b`.
-Workshop sources at `8e175e0a8e308a88d9bdab9af8f51e60572a8858` keep those rows and add 64
+Workshop sources at `b3112cd67cd237c7aa0ba9dc99f00b7c24b8ac37` keep those rows and add 64
 separately named stocks. The temporary compound experiment at b2721b950e
 has no release or save contract. Each new stock has an independent material ID.
 
@@ -34,8 +34,26 @@ The old liquid set and default policy choices remain intact. New policy
 identity follows the expanded catalogue. Prior policy-bound physical snapshots
 are distinct from authored level saves.
 
+The Vulkan packet carries ID low byte, condition, ID high byte and alpha.
+The Godot owner automatically requests four channels for high IDs. A two-channel
+native request refuses before consuming dirty updates. R8 occupancy uses the
+reserved 10 only as a nonempty marker for high IDs. Growth anchors, sky masks
+and placement tests inspect occupancy. Material Lab and track friction read the
+full projected identity through get_cells16 or workbench_track_surface_crop16.
+M5 motion still admits only ambient IDs 7, 43 and 62, using full-width comparisons.
+
+Windows x64 MSVC 17.14.42 /O2 measured World at 67,744 bytes before the
+inline table change and 62,280 after it (8afb4c4c92). All 24 tables remain
+inline with one entry per allocated row. In a 192×128 default World, Flood
+Patch at both sides and row 120 held Sand at y=87..119, Boiler Scale on two
+columns of three at y=86, Pitch Pine on six of seven at y=72 and either Oil or
+Water at y=41..59. Median of five 96-tick runs on the same desktop went from
+81.44 to 81.97 ms for Oil and 114.28 to 114.27 ms for Water. Physical hashes
+remained e0c3948f4b7e5279 and a26aa9608b14a673 respectively. This checks
+simulation cost only, without rendering or a timing threshold.
+
 The Windows MSVC focused runs of test_material_expansion and
-test_material_mechanical_descriptor on 2026-12-27 exercised 2,234 and
+test_material_mechanical_descriptor on 2026-12-27 exercised 2,332 and
 136,825 checks respectively. These include material use, wet contact,
 missing inputs, exact native save and restore, and debris identity.
 The [reaction guide](../operations/reaction-quality.md) describes the earlier
@@ -50,7 +68,7 @@ controls. This record binds the source only.
 | `godot/scripts/cell_world.gd` | `f0f2c9ce888874df09d1df3d09c0563783131cd1d9e36ab7a0e7570517ff226f` | `32ed8c262e76e471f41b653c2b401284936b6c751d58ac972121b96302815716` |
 | `godot/scripts/material_appearance_lut.gd` | `18fa1c9cc1d59c8e382eb6bcb23c5bbffb8522ef922e939af287d32e5eb9d3cc` | `8c82f253390df16a57192e69529d5e8e3f8ba80699295890082c5f1183b6e828` |
 | `godot/scripts/material_finish.gd` | `cbc1f2208d06e128bedbe26863757f90ef10b0d0957a51328b5d7dc35901a7d9` | `01347c7faa85ca33570674d163bb9351eb8c5d7f9687abb0450395a507cde39c` |
-| `godot/shaders/material_palette.gdshader` | `1532068688ffbfa7a63a4d36eaac12db8a41a337d335f5f27b58806bafa38e95` | `8203325e4df9f0d734d8c9e1b2354510282d3f4cc9e465fdc3e262c164319bfd` |
+| `godot/shaders/material_palette.gdshader` | `1532068688ffbfa7a63a4d36eaac12db8a41a337d335f5f27b58806bafa38e95` | `ec2587867c5b3d59bd40b17a7acee39169228e65a442ec72fcd36421c11fd460` |
 | `materials/catalogue/catalogue.json` | `a73c6643456f7a4581f6d13fa39c14ea2aaa153264ad3385b80703a6ae54feae` | `6bae66ae6f051d26476caf64fef4018ea51ff6d6d3c477dd947fe7adb958be6d` |
 | `native/include/cybersand/interaction_rules.hpp` | `8ff3245a08d7ceea1b1f60026c5a6999fc62880174a3e2604108a00c74265d2e` | `d62aef5ea7d9dd06b74e90a009d50a6f9a882e13067d13723d875c349ac690e7` |
 | `native/include/cybersand/liquid_policy_catalogue.hpp` | `a554bf288d022e2ad81b696c50924f55afaece729ad1ae4ace5c24b0c56319df` | `d097204545a770a4e572205ded8c9a95d9074d1e7322c6f6184891215df03a45` |
@@ -63,11 +81,11 @@ controls. This record binds the source only.
 | `native/include/cybersand/megaflora.hpp` | `c190b1863b23a008c151064d9dc221358351fcb0b8ead9ff3a162ffb77e3dafc` | `39b1355cc3ceccef5489febeecd7cb132d846aa332b23d90f95dca857264144c` |
 | `native/include/cybersand/quantity_ledger.hpp` | `b0b7420fff4be27de929420db4ffb70032809a74b6026223c74945f9f911653d` | `e4b41a60d067caff645d6c67cb4e979d347fc0fd3aae3de832e9d817569059ea` |
 | `native/include/cybersand/transport_policy.hpp` | `5943ae6a9479813768d1a62f54895e468288fc19ccb9c2f4b29f4a13aa41dd29` | `6a3e1eeb01a98d1e6dc137676505e5d4522e7fc34192c416f6596964706bc69f` |
-| `native/include/cybersand/world.hpp` | `18df7902445110a0b4ba3545fde8ded2afddbcfc84fb05e62c1b71299239825c` | `538875bd563ef24a5f083cd9d9ac1c8aafef08717d24e4014e0295a6a769696c` |
+| `native/include/cybersand/world.hpp` | `18df7902445110a0b4ba3545fde8ded2afddbcfc84fb05e62c1b71299239825c` | `01d3237ca1152ad0beaa53bfc04bc7716362e35a7abb6772e5464a23f46ad1b4` |
 | `native/src/material_renaissance002_living.inc` | `365451ddfdb3e3f80436ea9d523bb52f9f40ba7f921096fea46d32e816258b53` | `ee87d7dcacb44fcb7782173897f6f137d357989f665d6760401fade84dc20fcf` |
 | `native/src/material_renaissance_exotic.inc` | `d690299e6cd60115ca3eb5e4b8eb7467e71ad4b0f0ebeab93f7d0a2a580c1077` | `6e331253336e3c4c22b89ac68fa8364c9ca197738299445418d26d13eac37f8d` |
 | `native/src/material_rules.cpp` | `94928fa8f16010efaa3326750a3e951101e6905f3eafe8f99c0935ab33f0de8d` | `19f39bda60590d2dcc52ff8318da303ceab818f85d66ffe18b4b64f895e082b4` |
-| `native/src/world.cpp` | `5b01668c89cb0c84862d467e5b4238c8ab48a249530742cc2fa143f08be84578` | `aa71b65b5ba1b2522ff23cc9f7d494fed9ae1c1df0b0adfdd41053e7bddd50d4` |
+| `native/src/world.cpp` | `5b01668c89cb0c84862d467e5b4238c8ab48a249530742cc2fa143f08be84578` | `8eac921be42265764dc8950633e7cd8205ca5d0217da4157cd1ab6badc9f62a3` |
 | `native/src/world_base_kernels.inc` | `46bee7fc71aa3830ea8089ced6f5e6b65541a0d2f1d3050a523df060b5c888dd` | `0da7ee5431e386960914215ca0db691a0b65ec9d56f47171b60dfe0fe92f4944` |
 | `native/src/world_compound_kernels.inc` | `new input` | `04839157bc2596fe6242690877ae9fd95e176bbff83536dcd7dbdf24c4c02ad6` |
 | `native/src/world_expansion_kernels.inc` | `93108af573b0adf8828d8eb22aac8e74a09db7652706fe4a9852ad0c8aa0355a` | `5068d71e01bfaba80136b0fad25c0b65ebd6df9d556ede0bb7c60dd352758fe6` |

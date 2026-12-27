@@ -180,7 +180,7 @@ class ReactionEffectsValidationTests(unittest.TestCase):
             value = {name: data.replace(b"\n", newline) for name, data in source.items()}
             transformed = effects.stage_world_sources(value)
             self.assertEqual(set(transformed), {effects.WORLD_SOURCE, effects.SHARED_PAIR})
-            legacy = effects.WETTING_APPLICATION.encode().replace(b"\n", newline)
+            legacy = effects.WORKSHOP_WETTING_APPLICATION.encode().replace(b"\n", newline)
             extended = effects.EXTENDED_APPLICATION.encode().replace(b"\n", newline)
             pair = transformed[effects.SHARED_PAIR]
             self.assertEqual(pair, value[effects.SHARED_PAIR].replace(legacy, extended + legacy, 1))
@@ -219,6 +219,7 @@ class ReactionEffectsValidationTests(unittest.TestCase):
             (effects.WORLD_SOURCE, b'\n#include "world_pair_reaction.inc"'),
             (effects.WORLD_SOURCE, effects.LEGACY_APPLICATION.encode()),
             (effects.SHARED_PAIR, effects.WETTING_APPLICATION.encode()),
+            (effects.SHARED_PAIR, effects.WORKSHOP_WETTING_APPLICATION.encode()),
             (effects.SHARED_PAIR, b"\n// changed outside the guarded replacement block\n"),
         ):
             cases.append(("extra " + name + str(suffix[:35]), {**source, name: source[name] + suffix}))
