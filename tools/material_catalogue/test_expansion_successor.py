@@ -16,9 +16,10 @@ CATALOGUE, MATERIAL = "materials/catalogue/catalogue.json", "native/include/cybe
 class AppendOnlyFacts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        root = expansion.predecessor_root(guard.ROOT)
-        cls.before, cls.after = (json.loads((r / CATALOGUE).read_text(encoding="utf-8")) for r in (root, guard.ROOT))
-        cls.material = [(r / MATERIAL).read_bytes() for r in (root, guard.ROOT)]
+        # Compare both sides of the 198-to-235 transition at their own Git revisions.
+        roots = (expansion.predecessor_root(guard.ROOT), collapse_successor.predecessor_root(guard.ROOT))
+        cls.before, cls.after = (json.loads((r / CATALOGUE).read_text(encoding="utf-8")) for r in roots)
+        cls.material = [(r / MATERIAL).read_bytes() for r in roots]
 
     def facts(self, after=None, material=None):
         return expansion.facts(self.before, self.after if after is None else after,

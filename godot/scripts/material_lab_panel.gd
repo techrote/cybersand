@@ -320,7 +320,7 @@ func _build_candidate(page: VBoxContainer) -> void:
 		if not _loading and not candidate.is_empty():
 			candidate.appearance.visual_state_source = index
 			_mark_draft())
-	_label(_candidate_form,"Start by copying a material. You can change supported properties, but its material number and movement rules stay fixed. Build + check definition checks your settings; Compare edits shows their effect in a simulation. New powder 198 can only use the definition check.",true)
+	_label(_candidate_form,"Start by copying a material. You can change supported properties, but its material number and movement rules stay fixed. Build + check definition checks your settings; Compare edits shows their effect in a simulation. New powder supports the definition check only.",true)
 	_text(split,_candidate_feedback,260)
 
 func _build_reactions(page: VBoxContainer) -> void:
