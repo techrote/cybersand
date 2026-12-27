@@ -268,7 +268,9 @@ static func repair_mask(parent: Dictionary, selected: Array, child: Dictionary) 
 	var size := Vector2i(parent.asset.brief.size[0],parent.asset.brief.size[1])
 	var mask := PackedByteArray()
 	mask.resize(size.x*size.y)
-	var scope: Array = JSON.parse_string(child.settings).get("scope",[])
+	var options: Variant = JSON.parse_string(child.settings)
+	if not options is Dictionary or not options.get("scope") is Array: return mask
+	var scope: Array = options.scope
 	for key_name: String in parent.asset.order:
 		if key_name not in parent.parts: continue
 		var active := int(key_name in selected and key_name in scope)

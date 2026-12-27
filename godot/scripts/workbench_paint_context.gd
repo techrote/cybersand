@@ -36,7 +36,8 @@ static func valid(row: Variant, extent: Vector2i) -> bool:
 	var keys := ["a","b","second","family","query","palette","selection","radius","tool","origin","mode","zoom","view"]
 	if not row is Dictionary or row.size() != keys.size() or not row.has_all(keys): return false
 	for v: Variant in [row.a,row.b]:
-		if not _integer(v,0,0xffffff) or not CyberMaterialFinish.valid_value(int(v)): return false
+		if not _integer(v,0,0xffffff) or CyberMaterialFinish.material_of(int(v))>=4096 \
+				or not CyberMaterialFinish.valid_value(int(v)): return false
 	if not row.second is bool or not row.palette is bool or not row.query is String or not row.tool in TOOLS: return false
 	if not _integer(row.radius,0,24) or not _integer(row.family,0,6) or not _integer(row.mode,0,2) or not _integer(row.zoom,0,2): return false
 	if not row.view is Array or row.view.size()!=2: return false

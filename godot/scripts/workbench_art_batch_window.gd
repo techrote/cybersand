@@ -355,6 +355,12 @@ func repair() -> void:
 	if not _fits(source):
 		info.text = "The selected source needs %d × %d. Select a larger area." % source.brief.size
 		return
+	var active_ids: PackedInt32Array = panel.editor.host.simulation_worker.paint_materials()
+	for boxes: Array in source.parts.values():
+		for box: Array in boxes:
+			if box[4] not in active_ids or box[4] >= CyberMaterialAppearanceLut.BASE_RGBA8.size():
+				info.text = "A source material is unavailable in this runtime. Choose another source."
+				return
 	var repair_scope := _repair_keys.duplicate()
 	if last_mode == "source" and not variants.is_empty() and variants[0]==source: repair_scope = _enabled()
 	if repair_scope.is_empty():

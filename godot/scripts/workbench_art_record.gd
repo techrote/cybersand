@@ -22,7 +22,7 @@ static func _boxes(rects: Variant, extent: Vector2i, values := false) -> bool:
 		if not _number(box[0],0,extent.x-1) or not _number(box[1],0,extent.y-1) \
 				or not _number(box[2],1,extent.x-int(box[0])) or not _number(box[3],1,extent.y-int(box[1])): return false
 		if values:
-			if not _number(box[4],1,65535): return false
+			if not _number(box[4],1,4095): return false
 			work += int(box[2])*int(box[3])
 			if work > extent.x*extent.y: return false
 	return true
