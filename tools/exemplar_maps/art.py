@@ -1,4 +1,4 @@
-"""Drawing kit for the exemplar maps. Four planes of ordinary paint values (material | look << 8):
+"""Drawing kit for the exemplar maps. Four planes of paint values (look << 8 in v1, look << 16 in v2):
   P play: collides, reacts, is driven on     D dressing: exactly behind Play, never collides (rails, pipes, props)
   B back walls: rooms and big machines       F far vista
 Everything is a shape made of real materials; there are no pictures in here."""
@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent; REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO/'tools/reaction_atlas'))
-from lab_core import ID, FONT, MAT, RGB
+from lab_core import ID, FONT, MAT, RGB, finishes
 # ---- names used everywhere
 ROCK, DEEP, DRESS = 'granite-block@granite-faceted', 'granite-block@granite-dark', 'granite-block@granite-dressed'
 SOOT, PALE, BOARD = 'reinforced-concrete@concrete-soot', 'reinforced-concrete@concrete-worn', 'reinforced-concrete@concrete-boards'
@@ -25,24 +25,38 @@ def noise(n, step, seed, amp=1.):
     """smooth 1-D noise, -amp..amp"""
     k = rng(seed).uniform(-1, 1, n//step+3); t = np.arange(n)/step; i = t.astype(int); f = t-i; f = f*f*(3-2*f); return amp*(k[i]*(1-f)+k[i+1]*f)
 def rough(n, seed, amp): return noise(n, 97, seed, amp*.6)+noise(n, 31, seed+1, amp*.28)+noise(n, 9, seed+2, amp*.12)
+# Select the wire layout once per document. ID 256 is a real stock and
+# cannot be distinguished from a legacy look by inspecting the number alone.
+LEGACY_IDS = {name: value for name, value in ID.items() if value < 254}
+WIDE_IDS = dict(ID)
+for number, key, base, name, *_ in finishes.ROWS:
+    assert ID[name] == base
+    WIDE_IDS[name + '@' + key] = base | (number << 16)
+    if base < 254: LEGACY_IDS[name + '@' + key] = base | (number << 8)
+
+
 class Plane:
-    def __init__(s, w, h, fill=0): s.a = np.full((h, w), ID[fill] if fill else 0, np.uint16); s.w, s.h = w, h
+    def __init__(s, w, h, fill=0, *, version=1):
+        if version not in (1, 2): raise ValueError("Unknown map format")
+        s.ids = WIDE_IDS if version == 2 else LEGACY_IDS
+        s.a = np.full((h, w), s.ids[fill] if fill else 0, np.uint32 if version == 2 else np.uint16)
+        s.w, s.h = w, h
     def rect(s, x, y, w, h, m):
         x0, y0, x1, y1 = max(int(x), 0), max(int(y), 0), min(int(x+w), s.w), min(int(y+h), s.h)
-        if x1 > x0 and y1 > y0: s.a[y0:y1, x0:x1] = 0 if m in (0, 'empty') else ID[m]
+        if x1 > x0 and y1 > y0: s.a[y0:y1, x0:x1] = 0 if m in (0, 'empty') else s.ids[m]
         return s
     def mask(s, k, m, only=None):
-        if only is not None: k = k & np.isin(s.a, [0 if o == 'empty' else ID[o] for o in only])
-        s.a[k] = 0 if m in (0, 'empty') else ID[m]; return s
+        if only is not None: k = k & np.isin(s.a, [0 if o == 'empty' else s.ids[o] for o in only])
+        s.a[k] = 0 if m in (0, 'empty') else s.ids[m]; return s
     def ell(s, cx, cy, rx, ry, m, inner=0., only=None):
         x0, x1, y0, y1 = max(int(cx-rx)-1, 0), min(int(cx+rx)+2, s.w), max(int(cy-ry)-1, 0), min(int(cy+ry)+2, s.h)
         if x1 <= x0 or y1 <= y0: return s
         yy, xx = np.mgrid[y0:y1, x0:x1]; q = ((xx-cx)/max(rx, .5))**2+((yy-cy)/max(ry, .5))**2; k = (q <= 1) & (q >= inner*inner); v = s.a[y0:y1, x0:x1]
-        if only is not None: k &= np.isin(v, [0 if o == 'empty' else ID[o] for o in only])
-        v[k] = 0 if m in (0, 'empty') else ID[m]; return s
+        if only is not None: k &= np.isin(v, [0 if o == 'empty' else s.ids[o] for o in only])
+        v[k] = 0 if m in (0, 'empty') else s.ids[m]; return s
     def line(s, pts, m, t=1):
         """stair-stepped stroke with square ends, watertight at any slope"""
-        v = 0 if m in (0, 'empty') else ID[m]
+        v = 0 if m in (0, 'empty') else s.ids[m]
         for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
             n = int(max(abs(x1-x0), abs(y1-y0), 1))
             for i in range(n+1):
@@ -51,17 +65,17 @@ class Plane:
         return s
     def poly(s, pts, m):
         """filled polygon by scan lines"""
-        p = np.array(pts, float); y0, y1 = int(max(p[:, 1].min(), 0)), int(min(p[:, 1].max(), s.h-1)); v = 0 if m in (0, 'empty') else ID[m]; q = np.roll(p, -1, 0)
+        p = np.array(pts, float); y0, y1 = int(max(p[:, 1].min(), 0)), int(min(p[:, 1].max(), s.h-1)); v = 0 if m in (0, 'empty') else s.ids[m]; q = np.roll(p, -1, 0)
         for y in range(y0, y1+1):
             c = y+.5; k = (p[:, 1] <= c) != (q[:, 1] <= c); xs = np.sort(p[k, 0]+(c-p[k, 1])*(q[k, 0]-p[k, 0])/(q[k, 1]-p[k, 1]))
             for a, b in zip(xs[::2], xs[1::2]): s.a[y, max(int(round(a)), 0):max(int(round(b)), 0)] = v
         return s
     def under(s, ys, m, x=0, deep=None):
         """solid from the profile ys[x] down (deep rows, or to the floor)"""
-        for i, y in enumerate(ys): s.a[max(int(y), 0):(s.h if deep is None else max(int(y)+deep, 0)), x+i:x+i+1] = 0 if m == 0 else ID[m]
+        for i, y in enumerate(ys): s.a[max(int(y), 0):(s.h if deep is None else max(int(y)+deep, 0)), x+i:x+i+1] = 0 if m == 0 else s.ids[m]
         return s
     def over(s, ys, m, x=0):
-        for i, y in enumerate(ys): s.a[:max(int(y), 0), x+i:x+i+1] = ID[m]
+        for i, y in enumerate(ys): s.a[:max(int(y), 0), x+i:x+i+1] = s.ids[m]
         return s
     def text(s, x, y, t, m, k=2, gap=1):
         for ch in t.upper():
@@ -72,10 +86,11 @@ class Plane:
         return x
     def shade(s, seed, old, new, scale=9, cover=.35):
         """swap patches of one material for another so a big wall is not one flat field"""
-        k = s.a == ID[old]; h, w = s.a.shape; g = rng(seed).random((h//scale+2, w//scale+2)) < cover; s.a[k & np.kron(g, np.ones((scale, scale), bool))[:h, :w]] = ID[new]; return s
+        k = s.a == s.ids[old]; h, w = s.a.shape; g = rng(seed).random((h//scale+2, w//scale+2)) < cover; s.a[k & np.kron(g, np.ones((scale, scale), bool))[:h, :w]] = s.ids[new]; return s
 class Map:
-    def __init__(m, key, title, w, h):
-        m.key, m.title, m.w, m.h = key, title, w, h; m.P, m.D, m.B, m.F = (Plane(w, h) for _ in range(4)); m.actors, m.route, m.air, m.checks = [], [], [], []; m.view = [0, 0, 480, 270]; m.about = ''; m.fog, m.par = .3, .35; m.lighting = dict(ambient=.6); m.rides = []
+    def __init__(m, key, title, w, h, *, version=1):
+        m.version = version
+        m.key, m.title, m.w, m.h = key, title, w, h; m.P, m.D, m.B, m.F = (Plane(w, h, version=version) for _ in range(4)); m.actors, m.route, m.air, m.checks = [], [], [], []; m.view = [0, 0, 480, 270]; m.about = ''; m.fog, m.par = .3, .35; m.lighting = dict(ambient=.6); m.rides = []
     def actor(m, model, x, y, **o): m.actors.append(dict(model=model, x=x, y=y, **o)); return len(m.actors)
     def ride(m, model, note): m.rides.append([model, note]); return m
     def step(m, label, x, y, w, h, brief='', action='mark', actor=0, target=0):
@@ -341,15 +356,20 @@ def rects(a):
     return out
 def latch(m):
     """a gate toggles on every pulse; one Memory Mesh cell in its wire lets only the first through, so an opened gate stays open"""
-    a = m.P.a; head = (a & 255) == ID['shutter-cell']; near = np.zeros_like(head)
+    a = m.P.a; head = (a & (65535 if m.version == 2 else 255)) == ID['shutter-cell']; near = np.zeros_like(head)
     for dy in (-1, 0, 1):
         for dx in (-1, 0, 1): near |= np.roll(head, (dy, dx), (0, 1))
     a[near & (a == ID[SYN])] = ID[MESH]
 def write(m, folder):
     latch(m)
-    folder = Path(folder); folder.mkdir(parents=True, exist_ok=True); raw = m.P.a.astype('<u2').tobytes(); planes = {k: rects(p.a) for k, p in (('scripted', m.D), ('effects', m.B), ('background', m.F))}
+    folder = Path(folder); folder.mkdir(parents=True, exist_ok=True)
+    if m.version == 2:
+        raw = m.P.a.astype('<u4').view(np.uint8).reshape(-1, 4)[:, :3].tobytes()
+    else:
+        raw = m.P.a.astype('<u2').tobytes()
+    planes = {k: rects(p.a) for k, p in (('scripted', m.D), ('effects', m.B), ('background', m.F))}
     for k, r in planes.items(): assert len(r) <= 32768, (m.key, k, len(r))
-    d = dict(format='cybersand-exemplar-map', version=1, id=m.key, title=m.title, about=m.about, extent=[m.w, m.h], looks=1, view=m.view, play=dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()), actors=m.actors, route=m.route, fog=m.fog, **({'equipment': m.equipment} if getattr(m, 'equipment', None) else {}), parallax=m.par, planes=planes, atmosphere=m.air, lighting=m.lighting, rides=m.rides)
+    d = dict(format='cybersand-exemplar-map', version=m.version, id=m.key, title=m.title, about=m.about, extent=[m.w, m.h], looks=m.version, view=m.view, play=dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()), actors=m.actors, route=m.route, fog=m.fog, **({'equipment': m.equipment} if getattr(m, 'equipment', None) else {}), parallax=m.par, planes=planes, atmosphere=m.air, lighting=m.lighting, rides=m.rides)
     if getattr(m, 'keep_walls', None): d['keep_walls'] = m.keep_walls
     (folder/f'{m.key}.json').write_text(json.dumps(d, separators=(',', ':'))+'\n', 'utf8', newline='\n'); (folder/f'{m.key}.play').write_bytes(zlib.compress(raw, 9))
     return {k: len(v) for k, v in planes.items()}, (folder/f'{m.key}.json').stat().st_size, (folder/f'{m.key}.play').stat().st_size
@@ -357,13 +377,13 @@ def preview(m, path, box=None, k=1):
     """flat palette composite, diagnostic only"""
     from PIL import Image
     out = np.zeros((m.h, m.w, 3), np.uint8)
-    for p in (m.F, m.B, m.D, m.P): v = p.a & 255; q = v > 0; out[q] = RGB[v[q]]
+    for p in (m.F, m.B, m.D, m.P): v = p.a & (65535 if m.version == 2 else 255); q = v > 0; out[q] = RGB[v[q]]
     if box: x, y, w, h = box; out = out[y:y+h, x:x+w]
     Image.fromarray(out).resize((out.shape[1]*k, out.shape[0]*k), 0).save(path)
 
 def wiring(m):
     """follow every sense along its wire: which receivers can it reach? A sense that reaches none, or a receiver nobody reaches, is a drawing fault"""
-    a = m.P.a & 255; go = np.isin(a, [ID[SYN], ID[MESH], ID['delay-cell'], ID['pair-cell']]); see = {ID[k]: k for k in ('load-cell', 'moist-cell', 'thermo-cell')}; act = {ID[k]: k for k in ('shutter-cell', 'glow-plug', 'signal-lamp', 'charge-bank', 'auger-head')}
+    a = m.P.a & (65535 if m.version == 2 else 255); go = np.isin(a, [ID[SYN], ID[MESH], ID['delay-cell'], ID['pair-cell']]); see = {ID[k]: k for k in ('load-cell', 'moist-cell', 'thermo-cell')}; act = {ID[k]: k for k in ('shutter-cell', 'glow-plug', 'signal-lamp', 'charge-bank', 'auger-head')}
     from collections import deque
     lab = np.zeros(a.shape, np.int32); n = 0; reach = {}
     for y, x in np.argwhere(go):
