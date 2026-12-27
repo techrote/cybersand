@@ -163,8 +163,10 @@ Write-Host "  native source  : $NativeSource"
 Write-Host "  Rapier runtime : $RapierHash"
 Write-Host "  action         : launch $NativeKind runtime only; no rebuild or replacement"
 
-if ($NativeKind -eq "retained" -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot "windows\material_district_native.json"))) {
-    Write-Warning "This retained library predates the district catalogue. Use the matched Material District evaluator or build the preview as described in docs/operations/local-build-and-validation.md."
+if ($NativeKind -eq "retained" -and $provenance.kind -eq "desktop-development") {
+    $PairVerifier = Join-Path $PSScriptRoot "rapier_production\development_pair.py"
+    & python $PairVerifier windows --revision $CheckoutHead --staged $NativeDll
+    if ($LASTEXITCODE -ne 0) { throw "The development library does not match the checked-out native sources." }
 }
 
 if ($PrintIdentityOnly) {

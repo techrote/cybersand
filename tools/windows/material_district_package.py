@@ -31,7 +31,7 @@ def checked(path, expected):
 
 def archive(rev, dest):
     entries = ["godot", "examples/worldgen/*.json", "native/include/cybersand/material.hpp",
-               "LICENSE_STATUS.md", "THIRD_PARTY_NOTICES.md", "tools/windows/material_district_native.json",
+               "tools/rapier_production/development_pair.py", "LICENSE_STATUS.md", "THIRD_PARTY_NOTICES.md", "tools/windows/material_district_native.json",
                "tools/windows/material_district_native.py", "docs/operations/material-district.md",
                "tools/worlds/*.py", "tools/material_finish/*.py", "tools/exemplar_maps/*.py",
                "tools/reaction_atlas/*.py", "tools/windows/material_district_play.py",
@@ -148,12 +148,12 @@ def main():
     shutil.copyfile(ROOT/NATIVE, native)
     shutil.copyfile(checked(ROOT/PHYSICS, RAPIER), rapier)
     receipt = base/"native.json"
-    helper = Path("tools/windows/material_district_native.py")
-    for path in [helper, helper.with_suffix(".json")]:
+    helper = Path("tools/rapier_production/development_pair.py")
+    for path in [helper, Path("godot/addons/cybersand_native/runtime-provenance.json")]:
         if (player/path).read_text("utf8") != (ROOT/path).read_text("utf8"):
             raise ValueError(f'local verifier differs from {rev}')
-    subprocess.run([sys.executable, ROOT/helper, "--revision", rev, "--receipt", receipt,
-                    "verify", "--dll", native], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, ROOT/helper, "windows", "--revision", rev, "--receipt", receipt,
+                    "--staged", native], cwd=ROOT, check=True)
     shutil.copyfile(checked(args.player, PLAYER), game/"Workbench.exe")
     prepare(checked(args.editor, EDITOR), game, base, rev)
     launchers(base, rev)

@@ -124,10 +124,25 @@ def check_result_map(value, expected, label):
 
 
 def source_hashes(root, source, paths, normalize=False):
+    # Use one Git process for the complete inventory. Starting one per file
+    # stalls the Windows desktop launcher on hundreds of small headers.
+    paths = list(paths)
+    requests = bytearray()
+    for path in paths:
+        admission.safe_relative(path)
+        require('\n' not in path and '\r' not in path, 'Invalid Git source path')
+        requests.extend(f'{source}:{path}\n'.encode())
+    blobs = io.BytesIO(subprocess.check_output(
+        ['git', '-C', str(root), 'cat-file', '--batch'], input=bytes(requests)))
     result = {}
     for path in paths:
-        raw = admission.blob(root, source, path)
+        fields = blobs.readline().split()
+        require(len(fields) == 3 and fields[1] == b'blob' and fields[2].isdigit(),
+                'Missing Git source blob: ' + path)
+        raw = blobs.read(int(fields[2]))
+        require(len(raw) == int(fields[2]) and blobs.read(1) == b'\n', 'Truncated source: ' + path)
         result[path] = admission.sha(raw.replace(b'\r\n', b'\n') if normalize else raw)
+    require(not blobs.read(1), 'Unexpected Git source data')
     return result
 
 

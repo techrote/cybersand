@@ -54,7 +54,9 @@ func exercise() -> bool:
 	await frame_view("01","overview")
 	await report_rows()
 	if not check(ui.toggle_pause(),"Start firing"): return false
-	for tick: int in [30,105,210,270,330,390,480,640,840]:
+	var frames: Array = [30,105,210,270,330,390,480,640,840]
+	if OS.get_environment("CYBERSAND_KILN_MOTION") == "1": frames = range(10,841,10)
+	for tick: int in frames:
 		if not await until(func() -> bool: return native_tick()>=tick,"Firing"): return false
 		await capture("run-%03d"%tick)
 	if not check(ui.toggle_pause(),"Pause furnaces"): return false
