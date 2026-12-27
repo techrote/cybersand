@@ -33,12 +33,14 @@ def main():
     parser.add_argument("output", type=Path)
     places = {"caldera", "bunker", "tower"}
     editions = {f"{key}-{size}" for key in places for size in ("l", "xl")}
-    parser.add_argument("--trial", choices=("edit", "skin", "release", "bypass"), default="release")
+    parser.add_argument("--trial", choices=("edit", "skin", "release", "bypass", "sky"), default="release")
     parser.add_argument("--timing", action="store_true", help="Measure without framebuffer readback during the event")
     parser.add_argument("scenes", nargs="+", choices=["surface_review", "service_district", "assay_hall", "tide_mill", "stock", "stockworks", "kiln", "art_provider", "generated_camera", "gen_adoption", "plant_starts", "local_batch", "gen_authoring", "joint_session", "queue_authoring", "art_layers", *sorted(places | editions)])
     parser.add_argument("--spillway", action="store_true", help="Drive both Saltline spans to the nursery and back")
     parser.add_argument("--kiln-motion", action="store_true", help="Capture regularly spaced frames during kiln firing")
     args = parser.parse_args()
+    if args.trial == "sky" and not set(args.scenes) <= editions:
+        parser.error("sky requires L or XL starts")
     if args.trial == "bypass" and args.scenes != ["caldera-xl"]:
         parser.error("bypass compares the two relief circuits in caldera-xl")
     if args.timing and not all(scene.startswith(("tower-", "bunker-")) and args.trial in {"skin", "release"} for scene in args.scenes):
@@ -74,7 +76,7 @@ def main():
                        CYBERSAND_PIXELBOATS_OUTPUT=str(target))
             flags = ["--panorama"] if scene in {"tide_mill", "stockworks", "kiln"} else []
             if scene in editions:
-                env.update(MATERIAL_DISTRICT_WITNESS="site_editions", CYBERSAND_FLAGSHIP=scene,
+                env.update(MATERIAL_DISTRICT_WITNESS="far_bitmap" if args.trial == "sky" else "site_editions", CYBERSAND_FLAGSHIP=scene,
                            CYBERSAND_PRODUCTION_CAPTURE=str(target), EDITION_TRIAL=args.trial,
                            EDITION_TIMING="1" if args.timing else "0")
             if scene in places:

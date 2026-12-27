@@ -37,12 +37,12 @@ def checked(path, expected):
 def archive(rev, dest):
     entries = ["godot", "examples/worldgen/*.json", "native/include/cybersand/material.hpp",
                "tools/rapier_production/development_pair.py", "LICENSE_STATUS.md", "THIRD_PARTY_NOTICES.md", "tools/windows/material_district_native.json",
-               "tools/windows/material_district_native.py", "docs/operations/material-district.md",
+               "tools/windows/material_district_native.py", "docs/operations/material-district.md", "docs/operations/breakable-worlds.md",
                "docs/world-design/*/pack.json", "docs/tools/world-art-preview.md",
                "tools/world_art_preview_launcher.py", "tools/world_art_capture_support.py", "tools/world_art_stream_png.py",
                "tools/worlds/*.py", "tools/material_finish/*.py", "tools/exemplar_maps/*.py",
                "tools/gen_places/flagships.py", "tools/gen_places/flagships.json", "docs/systems/gen-places.md",
-               "tools/gen_places/compare_sites.py", "tools/gen_places/classic-survey.json",
+               "tools/gen_places/compare_sites.py", "tools/gen_places/classic-survey.json", "tools/gen_places/paint_horizons.py",
                "tools/reaction_atlas/*.py", "tools/windows/material_district_play.py",
                "docs/audits/2026-12-27-material-workshop-source-transition.md",
                "docs/architecture/shared-workbench-authoring-data.md",
@@ -113,6 +113,10 @@ start "" /D "%GAME%" "%GAME%\Workbench.exe" --windowed --resolution 1600x900 --l
 def verify_places(player):
     """The editable pairs and their source recipes must travel together."""
     manifest = json.loads((player/"tools/gen_places/flagships.json").read_text("utf8"))
+    for plate in ("skyline", "hollow", "basin"):
+        bitmap = player / "godot/data/horizons" / f"{plate}.png"
+        if bitmap.read_bytes()[:8] != bytes.fromhex("89504e470d0a1a0a"):
+            raise ValueError(f"Missing or unreadable Distant sky bitmap: {plate}")
     for key in PLACES.values():
         row = manifest[key]
         root = player/"godot/data/exemplar_maps"
@@ -263,7 +267,9 @@ def main():
         if sample.get("paint_version") != 2 or not sample.get("art_receipts"):
             raise ValueError(f"{name} must retain editable art and current paint encoding")
         shutil.copyfile(source, starts/f"setup-{name}.json")
-    guide = (player/"docs/operations/material-district.md").read_text('utf8').split('---', 2)[-1].replace('](../', '](player/docs/')
+    guide = (player/"docs/operations/material-district.md").read_text('utf8').split('---', 2)[-1]
+    guide = guide.replace('](../../tools/', '](player/tools/').replace('](../', '](player/docs/')
+    guide = guide.replace('](breakable-worlds.md', '](player/docs/operations/breakable-worlds.md')
     (base/'START HERE.md').write_text(guide.lstrip() + f"\nSource revision \x60{rev}\x60.\n", encoding='utf8')
     files = {p.relative_to(base).as_posix(): digest(p) for p in sorted(base.rglob('*')) if p.is_file()}
     manifest = dict(source=rev, native=digest(native), rapier=digest(rapier), engine=PLAYER, editor=EDITOR,

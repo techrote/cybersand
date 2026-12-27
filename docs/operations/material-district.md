@@ -86,6 +86,26 @@ seal. The other stamps are a brine lock, heat dump and strip relay. The
 [envelope kit](../systems/material-appearance-and-rendering.md#building-envelopes-in-material-district-27-december-2026)
 lists what survives heat, salt and impact. All four stamps place editable stock.
 
+### Change the skyline or rock behind a room
+
+In **Strata Theatre → Layers → Distant sky** choose Night skyline, Ash basin,
+Quarry haze or a PNG. A custom image travels inside the saved map. Switch
+back to the saved PNG after trying a preset. Use **×** to forget the saved
+image. To see the original material backdrop again, select **Off**, then
+enable **Background → Visible**. The Scripted and Effects planes remain
+separate and editable. Classic keeps its original material backdrop.
+
+The three authored bitmap files are in `player/godot/data/horizons`. Their
+[painting script](../../tools/gen_places/paint_horizons.py) uses Pillow and
+accepts a destination folder for your own variants. Use it for distant
+scenery. Keep service runs, fittings and rooms in the editable layers.
+
+In R&D Tower XL, hit the pane at (1605,449) twice at radius 10. Its hanger is
+above it. On a fresh copy hit the pier at (3825,345) twice at radius 7 to
+compare spalling against perforation. Then try the three transfer cuts
+together. Watch the cable on row 546 follow separate slabs across the opening.
+These surfaces use [the original fixings](breakable-worlds.md#which-part-of-a-surveyed-building-owns-the-rear-drawing).
+
 ### Check an attachment before painting
 
 In **Paint → Parts + art → Batch** use **Jobs** to recall a saved take.
