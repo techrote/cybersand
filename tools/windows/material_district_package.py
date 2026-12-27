@@ -36,6 +36,9 @@ def checked(path, expected):
 
 def archive(rev, dest):
     entries = ["godot", "examples/worldgen/*.json", "native/include/cybersand/material.hpp",
+               "tools/ci/check_swarm_runtime.py", "native/experiments/gentek_swarm/*.cpp",
+               "native/experiments/gentek_swarm/*.hpp", "native/src/generation_spatial.cpp",
+               "native/include/cybersand/generation_spatial.hpp", "native/include/cybersand/generation_numeric.hpp",
                "tools/rapier_production/development_pair.py", "LICENSE_STATUS.md", "THIRD_PARTY_NOTICES.md", "tools/windows/material_district_native.json",
                "tools/windows/material_district_native.py", "docs/operations/material-district.md", "docs/operations/breakable-worlds.md",
                "docs/world-design/*/pack.json", "docs/tools/world-art-preview.md",
@@ -220,6 +223,10 @@ def main():
     player.mkdir(parents=True)
     archive(rev, player)
     verify_places(player)
+    # Workbench launches the reciprocal helper directly. Bind the executable
+    # and the GDScript admission pin to the definition in the archive itself.
+    subprocess.run([sys.executable, "tools/ci/check_swarm_runtime.py",
+                    "--require-materialized"], cwd=player, check=True)
     game = player/"godot"
     profiles = game/"authoring"/"worldgen"
     if not (profiles/"gen007-deepworks.json").is_file() or not any((profiles/"architectural").glob("*.style.json")):

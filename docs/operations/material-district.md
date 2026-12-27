@@ -559,6 +559,22 @@ the original Assay Hall plane at (41,150) with Steel Plate 62 and finish
 level for wide stock. The historical compact CYSD1 demo format cannot
 represent those IDs.
 
+The physical quantity ledger keeps two 256-counter arrays when both
+the current and the prepared populations fit. A high material in either
+population selects 512 counters per array and marks the ledger schema
+with `0x8000`. That bit belongs to the ledger version. Material IDs and
+finishes keep their separate fields.
+
+On 27 December 2026, the isolated Water IN admission function passed on
+`7b8d873ee3` and failed on `e89a7f4cd1` with “prepared-population ledger
+encoding not unique in actual capture”. The fixture expected 512 entries
+in a compact capture, so it found no match. With the same MSVC 19.38.33145
+x64 Release World objects, the fixture at `0d82793f0b` passed for both a
+Water-only capture and one also containing Blast Laminate 310. Families
+2 and 4 at mass bits 3 through 8 use one worker. Each case requires an
+exact round trip, one unique match and refusal of a resealed change to
+the prepared Water count. The runtime writer and reader did not change.
+
 On Windows on 27 December, a focused scripted Workbench check on
 TITAN RTX with Godot 4.7 stable, Vulkan Forward+, read ID 260 as red
 byte 4 and blue byte 1. The separate finish texture read 82. The bare
@@ -669,5 +685,11 @@ the native build identity. The Windows evaluator uses the LLVM-MinGW DLL.
 The development checkpoint at 03ac349da2 and the earlier GCC preview
 remain separate. For a production runtime the packager checks both
 application receipts against the selected Git revision before staging.
+The reciprocal generator uses separate executables. From the extracted
+`player` directory, `python tools/ci/check_swarm_runtime.py --require-materialized`
+checks their actual bytes, build records and Workbench admission pin
+against the supplied definition sources. The packager runs this same
+check on its archive. A stale helper or unresolved LFS pointer stops
+packaging.
 See [desktop verification](local-build-and-validation.md#district-windows-preview).
 Keep original starts and evaluate on copies.
