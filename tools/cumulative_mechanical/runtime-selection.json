@@ -33,11 +33,11 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "03ac349da243b78ef6247c4ca0e66a0179a98255",
-        "run_id": 52105940457,
-        "artifact_id": 17974962003,
-        "zip_sha256": "4228fff20810f2e3ba19b1ba8e35c98b2853ec72387913768ab3afe7e96ddb19",
-        "artifact_name": "cumulative-runtime-native-linux-52105940457-1",
+        "source": "408d64dd1c73383cc0c088f74505596d8db6f568",
+        "run_id": 52155004768,
+        "artifact_id": 17994591317,
+        "zip_sha256": "8314ec19047b7f3d229911483b765f3ac41c9c35369997d0d47780e91c920fd2",
+        "artifact_name": "cumulative-runtime-native-linux-52155004768-1",
         "manifest_member": "native-candidate.json"
       }
     },
@@ -51,17 +51,17 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "03ac349da243b78ef6247c4ca0e66a0179a98255",
-        "run_id": 52105940457,
-        "artifact_id": 17974582605,
-        "zip_sha256": "235876791fc165be35a40a6a13e299d39387ca0232bb8c259af170ed89bbe19c",
-        "artifact_name": "cumulative-runtime-native-windows-52105940457-1",
+        "source": "408d64dd1c73383cc0c088f74505596d8db6f568",
+        "run_id": 52155004768,
+        "artifact_id": 17994108103,
+        "zip_sha256": "f0178f4d51a942d6781260be7e4f465a2865bf91e1648f62cf02dcc57293643e",
+        "artifact_name": "cumulative-runtime-native-windows-52155004768-1",
         "manifest_member": "native-candidate.json"
       }
     }
   },
   "schema": "cybersand.rapier-production.runtime-selection.v1",
-  "scope": "Material District uses both original 03ac349da2 producer archives from run 52105940457. Match compiled inputs, tools and executables on each platform. Retain the admitted Rapier pair. Application qualification is recorded separately.",
+  "scope": "Material District with GEN Places selects original Windows and Linux archives from run 52155004768 at 408d64dd1c73383cc0c088f74505596d8db6f568. The Rapier selection is unchanged. Application qualification is recorded separately.",
   "historical_development_009_selection": {
     "native_source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
     "native_run_id": 48833335735,
@@ -330,5 +330,29 @@
       }
     },
     "scope": "Resting Water build merged with PR 1076. Superseded as input only. Its application receipts remain specific to the original source."
+  },
+  "historical_material_district_52105940457": {
+    "native_source": "03ac349da243b78ef6247c4ca0e66a0179a98255",
+    "native_run_id": 52105940457,
+    "selection_sha256": "e664f676d5a43db9a1e85fd356505fe7b9792133d8690be8071ee11810ee17ec",
+    "platforms": {
+      "linux": {
+        "source": "03ac349da243b78ef6247c4ca0e66a0179a98255",
+        "run_id": 52105940457,
+        "artifact_id": 17974962003,
+        "zip_sha256": "4228fff20810f2e3ba19b1ba8e35c98b2853ec72387913768ab3afe7e96ddb19",
+        "artifact_name": "cumulative-runtime-native-linux-52105940457-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "03ac349da243b78ef6247c4ca0e66a0179a98255",
+        "run_id": 52105940457,
+        "artifact_id": 17974582605,
+        "zip_sha256": "235876791fc165be35a40a6a13e299d39387ca0232bb8c259af170ed89bbe19c",
+        "artifact_name": "cumulative-runtime-native-windows-52105940457-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "Material District uses both original 03ac349da2 producer archives from run 52105940457. Match compiled inputs, tools and executables on each platform. Retain the admitted Rapier pair. Application qualification is recorded separately."
   }
 }

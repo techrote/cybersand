@@ -47,6 +47,19 @@ Save a copy before running. **My starts** reopens your cells and layers.
 **GEN Places** carries the [original site recipe](../systems/gen-places.md#which-editable-maps-use-places)
 for a deliberate redraw. The local GEN brush is separate.
 
+### Check an attachment before painting
+
+In **Paint → Parts + art → Batch** use **Jobs** to recall a saved take.
+Check the origin and layer. A/B/C lists fill in the contact or conflict
+beside each available take. Click **Edges…** to inspect the side and
+depth, then **Probe in scene**. Pink cells are held back. Yellow pins
+miss their mount and violet stock is disconnected from the seated pins.
+**Flip mix** tries the opposite fit without moving your host pins.
+Try another component, **↻** to revise just one take, or cancel.
+**Try in Play** previews the proposal. Only **Adopt** writes it.
+The [join controls](../systems/workbench-direct-art-batches.md#how-can-i-spot-and-refit-a-bad-join)
+measure geometry. Test strength separately in a disposable copy.
+
 ### Return to a layered job
 
 In **1 Workbench → Maps → My starts → Workshop**, choose **Open start**.
