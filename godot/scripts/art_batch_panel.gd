@@ -1,6 +1,7 @@
 extends Window
 ## Compact direct/model drawing over the shared native editor; no provider/Git preflight.
 const Executor = preload("res://scripts/art_batch_executor.gd")
+const ReviewStage = preload("res://scripts/art_batch_review_stage.gd")
 var executor := Executor.new()
 var wb: Node
 var input := TextEdit.new()
@@ -9,6 +10,9 @@ var fields: Array[SpinBox] = []
 var protected_fields: Array[SpinBox] = []
 var protect := CheckBox.new()
 var draw := Button.new()
+var stage := Button.new()
+var _stage: RefCounted
+var _stage_origin := {}
 var stop := Button.new()
 var undo_button := Button.new()
 var redo_button := Button.new()
@@ -260,6 +264,11 @@ func _ready() -> void:
 	protect.tooltip_text = "Exclude this protected rectangle from agent drawing."
 	protect.toggled.connect(func(on: bool) -> void: protected_row.visible = on)
 	row.add_child(protect)
+	stage.text = "Stage"
+	stage.tooltip_text = "Review Direct JSON as editable parts in PAINT. Use a Focus up to 128 × 128. Erase creates transparent holes. Optional sockets are [[x,y]] in canvas coordinates. The first op can include source with id, run, model and settings strings."
+	stage.hide()
+	stage.pressed.connect(stage_text)
+	row.add_child(stage)
 	column.add_child(row)
 	add_rectangle(protected_row,protected_fields,[0,0,4,4])
 	column.add_child(protected_row)
@@ -356,6 +365,7 @@ func _selection_visibility_changed() -> void:
 	# A new Workbench session never reopens an earlier model conversation.
 	# Hiding/revealing Art changes only the selection binding.
 	_bind_selection()
+	if not visible: _cancel_stage()
 
 func _ensure_history_loaded() -> bool:
 	# In-memory turns belong exclusively to this Workbench session.
@@ -683,7 +693,93 @@ func _finish_manual_audit(on_shutdown: bool = false) -> void:
 	_manual_active_submission = -1
 	_manual_active_batch_sequence = -1
 
+func _direct_input() -> Dictionary:
+	var parsed := JSON.new()
+	if parsed.parse(input.text) != OK:
+		input_error = "Invalid JSON at line%d: %s" % [parsed.get_error_line(),parsed.get_error_message()]
+		return {}
+	input_error = tool_error(parsed.data,enabled_shapes(),int(pixel_limit.value))
+	if not input_error.is_empty(): return {}
+	var selected := paint_material.get_selected_id()
+	var allowed: Array = [selected]
+	if parsed.data is Array:
+		for op: Variant in parsed.data:
+			if op is Dictionary and not op.has("material"): op.material = selected
+	if erase.button_pressed: allowed.append(0)
+	return {"operations":parsed.data,"materials":allowed,"bounds":rectangle(fields),
+		"guards":[rectangle(protected_fields)] if protect.button_pressed else []}
+
+
+func _stage_identity() -> Dictionary:
+	return {"epoch":ui_epoch,"source":wb.paint_editor.art_context_state().source,"program":input.text,
+		"material":paint_material.get_selected_id(),"erase":erase.button_pressed,"shapes":enabled_shapes(),
+		"pixel_limit":int(pixel_limit.value),"focus":rectangle(fields),
+		"guard":rectangle(protected_fields) if protect.button_pressed else Rect2i()}
+
+
+func _stage_block() -> String:
+	if input_mode.selected != 0 or collaboration_page: return "Choose Direct JSON to stage a proposal."
+	if native_authoring_pending() or conversation_apply_pending() or provider.resume_active or provider.export_active:
+		return "Finish or Stop the active Art operation first."
+	if wb == null or wb.busy() or wb.applied.is_empty() or wb.paint_editor == null or not wb.host.paused:
+		return "Pause the Workbench and wait for PAINT."
+	var state: Dictionary = wb.art_authoring_state()
+	if not str(state.reason).is_empty(): return state.reason
+	if state.busy or wb.paint_editor.dragging: return "Wait for PAINT to finish."
+	return ""
+
+
+func stage_text() -> void:
+	if _stage != null: return
+	input_error = _stage_block()
+	if not input_error.is_empty(): return
+	if input.text.to_utf8_buffer().size() > ReviewStage.Proposal.MAX_TEXT_BYTES:
+		input_error = "Split this drawing to fit an Art proposal."
+		return
+	var direct := _direct_input()
+	if direct.is_empty(): return
+	var candidate := ReviewStage.new()
+	var options := {"materials":direct.materials,"shapes":enabled_shapes(),"pixel_limit":int(pixel_limit.value)}
+	if not candidate.prepare(direct.operations,wb.paint_editor.extent(),direct.bounds,direct.guards,options):
+		input_error = candidate.error
+		return
+	_stage_origin = _stage_identity()
+	_stage = candidate
+
+
+func _cancel_stage() -> void:
+	_stage = null
+	_stage_origin.clear()
+
+
+func _poll_stage() -> void:
+	if _stage == null: return
+	input_error = _stage_block()
+	if not input_error.is_empty() or _stage_origin != _stage_identity():
+		if input_error.is_empty(): input_error = "Canvas or drawing changed. Stage again."
+		_cancel_stage()
+		return
+	if not _stage.poll(): return
+	var ready: RefCounted = _stage
+	_cancel_stage()
+	input_error = ready.error
+	if not input_error.is_empty(): return
+	# Studio mounts the normal review surface lazily, even when Art was
+	# opened from a compact workspace. Wait until a valid asset is ready.
+	if not is_instance_valid(wb.paint_editor.review) and not wb.workspace_layout.apply_preset("Studio"):
+		input_error = "Finish the active tool before reviewing this drawing."
+		return
+	var review: Control = wb.paint_editor.review
+	if review.stage_asset(ready.asset,ready.area,ready.locks):
+		hide()
+	else:
+		input_error = review.status.text
+
+
 func submit_text() -> void:
+	if _stage != null:
+		input_error = "Finish or Stop the review preview first."
+		return
 	if conversation_apply_pending():
 		input_error = "Wait for conversation Apply, or Cancel it, before direct drawing."
 		return
@@ -696,26 +792,16 @@ func submit_text() -> void:
 	executor.poll()
 	_finish_manual_audit()
 	if epoch != ui_epoch: return
-	input_error = ""
-	var parsed := JSON.new()
-	if parsed.parse(input.text) != OK:
-		input_error = "Invalid JSON at line%d: %s" % [parsed.get_error_line(),parsed.get_error_message()]
-		return
-	input_error = tool_error(parsed.data,enabled_shapes(),int(pixel_limit.value))
-	if not input_error.is_empty(): return
-	var selected := paint_material.get_selected_id()
-	var allowed: Array = [selected]
-	if parsed.data is Array:
-		for op: Variant in parsed.data:
-			if op is Dictionary and not op.has("material"): op.material = selected
-	if erase.button_pressed: allowed.append(0)
-	var bounds := rectangle(fields)
-	var guards := [rectangle(protected_fields)] if protect.button_pressed else []
+	var direct := _direct_input()
+	if direct.is_empty(): return
+	var allowed: Array = direct.materials
+	var bounds: Rect2i = direct.bounds
+	var guards: Array = direct.guards
 	_manual_submission_sequence += 1
 	var submission_id := _manual_submission_sequence
 	provider.log_event("manual_program",{
 		"submission_id":submission_id,
-		"mode":"Direct JSON","program":parsed.data,"focus_xywh":[bounds.position.x,bounds.position.y,bounds.size.x,bounds.size.y],
+		"mode":"Direct JSON","program":direct.operations,"focus_xywh":[bounds.position.x,bounds.position.y,bounds.size.x,bounds.size.y],
 		"protected":[[guards[0].position.x,guards[0].position.y,guards[0].size.x,guards[0].size.y]] if not guards.is_empty() else [],
 		"materials":allowed,"shapes":enabled_shapes(),"pixel_limit":int(pixel_limit.value)})
 	# Audit observers can Stop direct drawing too. Preserve the intent record,
@@ -727,7 +813,7 @@ func submit_text() -> void:
 	if _manual_log_pending:
 		answer = {"status":"refused","reason":"Finish or Stop the current manual batch first."}
 	else:
-		answer = executor.submit(parsed.data,bounds,guards,allowed)
+		answer = executor.submit(direct.operations,bounds,guards,allowed)
 	var batch_id := int(executor.batch_sequence) if answer.status == "queued" else -1
 	provider.log_event("manual_admission",{"submission_id":submission_id,
 		"batch_sequence":batch_id,"result":answer})
@@ -748,6 +834,7 @@ func _process(_delta: float) -> void:
 	last_native_poll_usec = Time.get_ticks_usec() - native_poll_begin_usec
 	if collaboration != null: collaboration.poll()
 	_finish_manual_audit()
+	_poll_stage()
 	_update_conversation_guard()
 	if traffic_dirty and traffic_window.visible and Time.get_ticks_msec() >= traffic_refresh_after: refresh_traffic()
 	if run_deadline_ms > 0 and Time.get_ticks_msec() >= run_deadline_ms:
@@ -776,11 +863,13 @@ func _process(_delta: float) -> void:
 	var visible_ui_begin_usec := Time.get_ticks_usec()
 	draw.disabled = executor.active
 	var history_replaying: bool = wb.paint_editor != null and wb.paint_editor.history_replaying()
-	stop.disabled = not executor.active and not provider.active and not capturing \
+	stop.disabled = _stage == null and not executor.active and not provider.active and not capturing \
 		and remaining_turns == 0 and not history_replaying and not provider.export_active and not provider.resume_active \
 		and (collaboration == null or not collaboration.busy()) and not conversation_apply_pending()
-	draw.disabled = executor.active or provider.active or capturing or remaining_turns != 0 \
+	draw.disabled = _stage != null or executor.active or provider.active or capturing or remaining_turns != 0 \
 		or provider.export_active or provider.resume_active or conversation_apply_pending() or (wb.paint_editor != null and wb.paint_editor.busy())
+	stage.visible = input_mode.selected == 0 and not collaboration_page
+	stage.disabled = draw.disabled
 	export_button.disabled = not history_block_reason().is_empty()
 	export_cancel.disabled = not provider.export_active
 	conversation_button.disabled = provider.resume_active
@@ -808,6 +897,7 @@ func _process(_delta: float) -> void:
 	elif waiting_until_ms > Time.get_ticks_msec():
 		status_text = "Waiting to send · %.1fs · Stop available" % ((waiting_until_ms-Time.get_ticks_msec())/1000.0)
 	elif capturing: status_text = "Capturing current view · Stop available"
+	elif _stage != null: status_text = "Preparing review parts · Stop available"
 	elif wb.paint_editor != null and wb.paint_editor.busy(): status_text = wb.message
 	elif not input_error.is_empty():
 		status_text = input_error.left(500)+(" … See Traffic for full details." if input_error.length()>500 else "")
@@ -1243,6 +1333,7 @@ func load_profile() -> void:
 
 func stop_all(reason: String = "Human Stop") -> void:
 	var began_usec := Time.get_ticks_usec()
+	_cancel_stage()
 	_cancel_conversation_apply(reason)
 	if collaboration != null: collaboration.stop(reason)
 	if provider.resume_active:

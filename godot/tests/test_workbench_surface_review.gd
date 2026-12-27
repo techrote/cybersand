@@ -110,4 +110,50 @@ func exercise() -> bool:
 			if not check(panel.adopt(),"Adopt vessel") or not await until(ready,"Receipt"): return false
 			if not check(editor.undo(),"Undo vessel") or not await until(ready,"Undo vessel"): return false
 		panel.invalidate()
+	panel.close()
+	return await direct_review()
+
+
+func direct_review() -> bool:
+	var region := Rect2i(510,267,68,40)
+	ui.set_camera(0)
+	ui._set_view(Vector2(420,205),Vector2i(256,144))
+	var saved := await readback(region)
+	ui.open_art_batches()
+	var batch: Window = ui.art_batches
+	batch.input_mode.select(0)
+	batch.input_mode.item_selected.emit(0)
+	batch.focus_selection(region)
+	batch.protect.button_pressed = true
+	for i: int in 4: batch.protected_fields[i].value = [513,268,2,3][i]
+	batch.input.text = JSON.stringify([
+		{"shape":"rectangle","x0":510,"y0":267,"x1":575,"y1":272,"sockets":[[525,270]]},
+		{"shape":"disc","x":516,"y":271,"radius":1,"material":0},
+		{"shape":"polyline","points":[[516,288],[570,288],[558,278],[570,288],[558,298]],"width":4}])
+	for i: int in 5: await process_frame
+	if not check(batch.stage.visible and not batch.stage.disabled,"Stage offered in Direct JSON"): return false
+	await capture("stage-direct",batch)
+	batch.erase.button_pressed = false
+	batch.stage.pressed.emit()
+	if not check(batch._stage == null and not batch.input_error.is_empty(),"Disabled erase refused"): return false
+	batch.erase.button_pressed = true
+	batch.stage.pressed.emit()
+	batch.fields[0].value += 1
+	await process_frame
+	await process_frame
+	if not check(batch._stage == null and not batch.input_error.is_empty() and batch.visible,"Stale Focus refused"): return false
+	batch.focus_selection(region)
+	batch.stage.pressed.emit()
+	if not await until(func() -> bool: return batch._stage == null and ready(),"Direct Stage preview"): return false
+	var panel: Control = editor.review
+	if not check(not batch.visible and panel.is_visible_in_tree() and not panel.candidate.is_empty(),"Direct handoff · "+batch.input_error+" / "+panel.status.text): return false
+	var asset: Dictionary = panel._asset()
+	if not check(asset.run.begins_with("direct-json/") and asset.model == "direct JSON","Local program identity"): return false
+	if not check(asset.parts.keys()==["01 rectangle","03 polyline"] and asset.brief.sockets==[[15,3]] and asset.brief.protect==[[3,1,2,3]],"Local parts and mask"): return false
+	var plane: PackedInt32Array = panel._raster()
+	if not check(plane[0]==58 and plane[4*68+6]==0 and plane[68+3]==0,"Erasures and masks are transparent"): return false
+	if not check(saved == await readback(region),"No canvas writes from Stage"): return false
+	for i: int in 6: await process_frame
+	await capture("stage-review")
+	panel.close()
 	return true

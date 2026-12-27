@@ -2,13 +2,63 @@
 title: Direct art batches, WB-ART-002 Stage 1
 status: Current
 document-kind: contract
-scope: Unmerged desktop direct drawing candidate, stored-native completion, Stop, shared PAINT ordering and Undo/Redo, authored-start persistence
+scope: Direct drawing, local staging for selective review, stored-native completion, Stop, shared PAINT ordering and Undo/Redo, authored-start persistence
 canonical-for: [workbench-direct-art-batches]
-last-reviewed: 2026-11-12
+last-reviewed: 2026-12-27
 related-documents: [../architecture/shared-workbench-authoring-data.md, ../reference/status-and-roadmap.md, ../operations/cybersand-codex-development-handover.md]
 ---
 
 # Direct art batches — WB-ART-002 Stage 1
+
+## How do I review a Direct JSON batch before drawing?
+
+On paused Play in **Saltline**, open **Art batches → Direct JSON**. Set **Focus**
+to X 510, Y 267, W 68, H 40. Choose **Hard wall (58)** and allow
+**Erase**. Enable **Protect** at X 513, Y 268, W 2, H 3. Paste this
+rail and directional arrow, then choose **Stage**.
+
+```json
+[
+  {"shape":"rectangle","x0":510,"y0":267,"x1":575,"y1":272,"sockets":[[525,270]]},
+  {"shape":"disc","x":516,"y":271,"radius":1,"material":0},
+  {"shape":"polyline","points":[[516,288],[570,288],[558,278],[570,288],[558,298]],"width":4}
+]
+```
+
+The panel opens **Parts + art** with a local preview. Toggle **01 Rectangle**
+off, press **Preview** again and compare the proposed arrow with current
+Play. **Adopt** uses the usual PAINT history. **Close** discards the preview.
+**Patterns** keeps the selected parts for a decorative layer. **Draw** still
+submits directly to the normal native drawing queue.
+
+Stage uses the Direct JSON parser, Tools permissions and Art rasterizer.
+The field and socket coordinates are in canvas cells. A protected box is
+clipped to Focus and retained as a local mask and destination lock. Erase
+cuts a transparent hole through earlier drawing operations, leaving existing
+Play untouched. One polyline is one checkbox. The first operation can include
+a `source` object with nonempty `id`, `run`, `model` and `settings` strings.
+Missing identity comes from the program and settings hash and the model
+defaults to `direct JSON`. Staging sends no model request. The retained
+material rectangles, sockets and masks are local to the asset.
+
+The Focus must fit on the canvas and within the 128 × 128 Patterns limit.
+Art proposal limits apply to staging, including 64 expanded primitives and
+262,144 candidate cells. Ordinary Draw keeps its streaming behaviour.
+Changing Focus, drawing, permissions or native source during preparation
+invalidates the candidate. **Stop** cancels it. The review rechecks Play
+and protects existing materials outside Empty and Hard Wall, even with
+**Gaps only** off. The adapter in `art_batch_review_stage.gd` only compiles
+values. The existing review owns preview and selective adoption.
+
+On 27 December 2026 the local staging changes on the shared authoring
+branch passed `test_workbench_surface_review.gd` with 69 checks in lit
+Vulkan Forward+ at 1440 × 900 and 53 headless. The scripted example
+above used PAINT readback before and after staging, a disabled erase
+and a changed Focus. The existing `test_art_batch_native.gd` passed
+148 checks headless. The Windows source player used Godot 4.7 stable
+`5b4e0cb0f`, TITAN RTX for rendering and the same native extension as
+the [Tide Mill comparison](../operations/breakable-worlds.md#what-happened-in-the-27-december-2026-vulkan-comparison).
+No provider request or paid generation was exercised by these checks.
 
 ## Approved collaborative stages — 25 November 2026
 
