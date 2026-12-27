@@ -158,13 +158,26 @@ completed standing rows on the native side. It orders lost support from
 the foot of each bay, using the wall behind sparse decoration as a path
 to the original supports. Each released panel carries its rectangle,
 dominant painted material and estimated clearance to an original ledge
-still standing below. The presenter clips the attached edge, turns the
-authored picture about a corner and sheds up to three impact flecks in
-the same mesh. Haze and drawing order follow the layer. The landing
-estimate is sampled once, so a ledge can disappear after release. Panels
-fade and never become terrain. Each participating plane reuses 1,024
-visual slots. Oldest flights can be replaced during heavy collapse.
-Pausing stops flight time while a camera change still moves every plane.
+still standing below. The presenter samples the left, right and top edges
+once, after the cut. Original paint next to a surviving edge gives the
+panel a pivot. As the panel folds free, its spin carries into the fall.
+Isolated panels drop straight away. Haze and drawing order follow the layer.
+
+Glass settles faster than timber and sheet. Up to three impact flecks share
+the same mesh. The ledge estimate can go stale, so the fading chips at the
+foot of the piece also check for attached paint underneath. Turning off
+**Back walls** clears them. Each participating plane reuses 1,024 visual
+slots. Oldest flights can be replaced during heavy collapse. Pausing stops
+flight time while a camera change still moves every plane.
+
+The 27 December 2026 candidate compared a scripted Tide Mill release in
+Windows Godot 4.7 Forward+ on a TITAN RTX at 1600 × 900 with native
+runtime `b3edacf3`. The initial version left a floating line where a ledge
+had gone. The attached-paint check removed it. Both Overview runs showed
+134 broken and 16 loose after 420 turns. The ordinary zoom runs differed
+in the timing of damage. Screenshots and concurrent rendering limit timing
+comparisons. Run `godot --headless --path godot --script res://tests/test_strata_folding_edge.gd`
+for isolated edge selection under both image formats.
 
 ## Do gas and powder explode?
 
