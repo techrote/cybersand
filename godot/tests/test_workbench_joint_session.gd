@@ -84,6 +84,20 @@ func exercise() -> bool:
 	if not check(sheet.edges.dialog.visible and sheet.edges.dialog.size.y<=465,"Inspect mix at compact height"): return false
 	await capture("03-fit",sheet.edges.dialog)
 	sheet.edges.dialog.hide()
+	# Recalling the narrower splice from the brake used to leave Source
+	# pointing at the 103-wide brake and Compare threw away every take.
+	var brake: Dictionary = sheet.source
+	var splice: Dictionary = history[6].asset
+	var takes: Array = sheet.variants.duplicate(true)
+	var thumbnail: Texture = sheet.result.texture
+	sheet.area = Rect2i(184,204,73,57)
+	sheet.compare_sources()
+	if not check("103 × 70" in sheet.info.text and sheet.result.texture==thumbnail and sheet.variants==takes and not sheet.send.disabled,"Oversized source leaves comparisons intact"): return false
+	sheet.recall_source(splice.brief,splice.order,{})
+	if not check(sheet.source==splice and sheet.switcher.selected==panel.assets.find(splice),"Recall selects the placed splice"): return false
+	sheet.area = BAY
+	sheet.recall_source(brake.brief,brake.order,brake)
+	if not check(sheet.source==brake,"Repair chooses exact parent"): return false
 	sheet.engine_choice.select(2)
 	sheet.engine_choice.item_selected.emit(2)
 	var briefs: RefCounted = sheet.inbox.briefs

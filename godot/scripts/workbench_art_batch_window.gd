@@ -305,6 +305,10 @@ func _captured(receipt: Dictionary, ticket: int, selection_ticket: int) -> void:
 
 
 func _choose_source(index: int) -> void:
+	if not _refreshing and _fresh and not _fits(panel.assets[index]):
+		switcher.select(panel.assets.find(source))
+		info.text = _size_hint(panel.assets[index])
+		return
 	switcher.select(index)
 	source = panel.assets[index]
 	switcher.tooltip_text = "%s\n%s\n%s" % [source.id,source.model,source.run]
@@ -314,6 +318,38 @@ func _choose_source(index: int) -> void:
 
 func _fits(asset: Dictionary) -> bool:
 	return asset.brief.size[0] <= area.size.x and asset.brief.size[1] <= area.size.y
+
+
+func _size_hint(asset: Dictionary) -> String:
+	var dims: Array = asset.brief.size
+	return "%s needs %d × %d. Here %d × %d. Choose another source or keep these takes." % [
+		String(asset.id).left(40),dims[0],dims[1],area.size.x,area.size.y]
+
+
+# Recalling a design changes the selection independently of the drawer. Prefer
+# its actual placement, then a matching source. Never infer a repair parent.
+func recall_source(brief: Dictionary, order: Array, parent: Dictionary) -> void:
+	var index := -1
+	if not parent.is_empty():
+		index = panel.assets.find(parent)
+	else:
+		var history: Array = panel.receipts()
+		for i: int in range(history.size()-1,-1,-1):
+			var row: Dictionary = history[i]
+			if row.plane!=panel.target_plane() or row.target!=[area.position.x,area.position.y]: continue
+			if row.has("placed") and row.asset.order==order and row.asset.brief==brief:
+				index = panel.assets.find(row.asset)
+			break
+		if index<0:
+			for i: int in panel.assets.size():
+				var asset: Dictionary = panel.assets[i]
+				if asset.order==order and asset.brief==brief:
+					index = i
+					break
+	if index<0: return
+	_refreshing = true
+	_choose_source(index)
+	_refreshing = false
 
 
 func _clear() -> void:
@@ -379,12 +415,12 @@ func _placed_source() -> Dictionary:
 
 
 func compare_sources() -> void:
+	if not _fits(source):
+		info.text = _size_hint(source)
+		return
 	inbox.detach()
 	_stop()
 	_clear()
-	if not _fits(source):
-		info.text = "Select at least %d × %d for %s." % source.brief.size
-		return
 	var prior := _placed_source()
 	var pool: Array = prior.get("sources",[])+panel.assets
 	var originals := [source]
