@@ -144,13 +144,21 @@ struct QuantityFixtureEncoder {
 // Independently spell the public ledger snapshot encoding only to locate the
 // unique prepared-count field. No fixed absolute CYPS offset or blind byte
 // search may accidentally mutate another metadata field instead.
-std::pair<std::vector<std::uint8_t>,std::size_t> encoded_quantity(const QuantityLedgerSnapshot& v) {
-    QuantityFixtureEncoder e;e.put(v.schema_version);e.put(v.mass_bits);e.put(v.baseline_water);
+std::pair<std::vector<std::uint8_t>,std::size_t> encoded_quantity(const QuantityLedgerSnapshot& v, bool wide) {
+    // The input fixture determines the wire width independently of the save.
+    // A Water-only world still uses the original two 256-counter tables.
+    constexpr std::size_t legacy_slots=256;
+    const auto slots=wide?kQuantityMaterialSlots:legacy_slots;
+    require(v.schema_version==kQuantityLedgerSchemaVersion,"unexpected Water quantity ledger schema");
+    QuantityFixtureEncoder e;
+    e.put(static_cast<std::uint16_t>(v.schema_version|(wide?0x8000U:0U)));
+    e.put(v.mass_bits);e.put(v.baseline_water);
     e.put(v.water_visible);e.put(v.water_overfill);
     const auto flows=[&](const auto& rows){for(const auto& f:rows){e.put(f.produced);e.put(f.consumed);}};
     flows(v.kinds);flows(v.pair_rules);for(auto n:v.pair_events)e.put(n);flows(v.kernel_rules);
-    for(auto n:v.material_cells)e.put(n);
-    const auto prepared_offset=e.bytes.size();for(auto n:v.prepared_material_cells)e.put(n);
+    for(std::size_t i=0;i<slots;++i)e.put(v.material_cells[i]);
+    const auto prepared_offset=e.bytes.size();
+    for(std::size_t i=0;i<slots;++i)e.put(v.prepared_material_cells[i]);
     e.put(static_cast<std::uint8_t>(v.construction.has_value()));
     require(v.construction.has_value(),"forged prepared-population fixture needs actual construction binding");
     const auto& seed=*v.construction;e.put(seed.mass_bits);e.put(seed.baseline_water);e.put(seed.normalization_produced);
@@ -162,12 +170,15 @@ std::pair<std::vector<std::uint8_t>,std::size_t> encoded_quantity(const Quantity
     return {std::move(e.bytes),prepared_offset};
 }
 void prepared_restore_population(std::uint8_t bits) {
-    for(int family:{2,4}) {
+    constexpr auto high=static_cast<std::size_t>(Material::BlastLaminate);
+    static_assert(high>=256 && high<kQuantityMaterialSlots);
+    for(int family:{2,4}) for(bool wide:{false,true}) {
         auto cfg=config(1,bits);auto request=LiquidSolverPolicy::default_request();request[21]=family;
         const auto decoded=LiquidSolverPolicy::decode(std::span<const std::int32_t>(request));
         require(decoded.accepted(),"prepared-population family admission");cfg.liquid_solver_policy=*decoded.policy;
         normalization::FinalSetupInput input;input.mass_bits=bits;input.setup.domain={0,0,16,16};
         input.cells={{3,3,Material::Water,cfg.water_experiment_policy.maximum(),0,300}};
+        if(wide) input.cells.push_back({4,3,Material::BlastLaminate,0,0,300});
         auto result=PreparedWorldBuilder::prepare(cfg,input,normalization::NormalizationOptIn::None);
         require(std::get_if<PreparedWorld>(&result),"already-full unnormalized prepared fixture refused");
         const auto& world=std::get<PreparedWorld>(result).world();const auto original=world.save_physical_state();
@@ -175,7 +186,11 @@ void prepared_restore_population(std::uint8_t bits) {
         require(valid_restore->save_physical_state()==original,"valid prepared-population capture does not round trip");
         const auto ledger=world.quantity_ledger();require(ledger.prepared_material_cells[3]==1&&
             !ledger.construction->normalization_receipt_digest,"control must exercise unnormalized full Water setup");
-        auto bytes=original;const auto [encoded,relative]=encoded_quantity(ledger);
+        const auto high_count=wide?1U:0U;
+        require(ledger.material_cells[high]==high_count&&ledger.prepared_material_cells[high]==high_count&&
+                valid_restore->stored_material(4,3)==(wide?Material::BlastLaminate:Material::Empty),
+                "prepared-population fixture lost the high-ID material");
+        auto bytes=original;const auto [encoded,relative]=encoded_quantity(ledger,wide);
         const auto at=std::search(bytes.begin(),bytes.end()-32,encoded.begin(),encoded.end());
         require(at!=bytes.end()-32&&std::search(at+1,bytes.end()-32,encoded.begin(),encoded.end())==bytes.end()-32,
                 "prepared-population ledger encoding not unique in actual capture");
@@ -184,7 +199,7 @@ void prepared_restore_population(std::uint8_t bits) {
         bool refused=false;std::string detail;try{(void)World::restore_physical_state(cfg,bytes);}
         catch(const std::invalid_argument& error){detail=error.what();refused=detail.find("invalid quantity ledger")!=std::string::npos;}
         require(refused&&world.save_physical_state()==original,
-                "valid-digest forged prepared Water population admitted for family"+std::to_string(family)+" mass"+std::to_string(bits)+" detail="+detail);
+                "valid-digest forged prepared Water population admitted for family"+std::to_string(family)+" mass"+std::to_string(bits)+" wide="+std::to_string(wide)+" detail="+detail);
     }
 }
 void coherence_case(std::uint8_t delay, int vx) {
