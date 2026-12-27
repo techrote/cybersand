@@ -662,7 +662,7 @@ func sample_cell(cell: Vector2i, cancel: bool) -> void:
 	var request: Dictionary = wb.paint_editor.art_context_capture(Rect2i(cell,Vector2i.ONE),func(receipt: Dictionary) -> void:
 		if receipt.get("status") != "completed": return
 		var value := int(receipt.materials[0])
-		if _load_choice(value,target_b): wb.paint_editor._say("At %d, %d · %s" % [cell.x,cell.y,_name_of(value)]))
+		if _load_choice(value,target_b): wb.paint_editor._say("At %d, %d · %s" % [cell.x,cell.y,_name_of(value)]),true)
 	if not request.ok: wb.refuse(request.error)
 
 func _layer(id: String, key: String) -> void:

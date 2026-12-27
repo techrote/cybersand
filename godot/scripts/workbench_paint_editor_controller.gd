@@ -613,9 +613,9 @@ func art_context_state() -> Dictionary:
 		"tool":tool_name(),"material":material_id,"selection":selection,
 		"backend":"CyberNativeCellWorld","max_capture_cells":MAX_CELLS}
 
-func art_context_capture(region: Rect2i, completion: Callable) -> Dictionary:
+func art_context_capture(region: Rect2i, completion: Callable, include_finishes: bool = false) -> Dictionary:
 	if not completion.is_valid(): return {"ok":false,"error":"A context capture needs its response owner."}
-	if not _queue_capture("art_context",region): return {"ok":false,"error":_message}
+	if not _queue_capture("gen_context" if include_finishes else "art_context",region): return {"ok":false,"error":_message}
 	_operation.completion = completion
 	return {"ok":true,"operation_id":int(_operation.operation_id)}
 
