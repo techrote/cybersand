@@ -3,8 +3,21 @@ extends Window
 ## mix leaves this window, via the ordinary guarded review and native receipt.
 const Foundry = preload("res://scripts/workbench_art_foundry.gd")
 const Record = preload("res://scripts/workbench_art_record.gd")
+const PartRequest = preload("res://scripts/workbench_art_parts_request.gd")
 const SLOT := ["A","B","C"]
 var panel: Control
+var engine_choice := OptionButton.new()
+var model_row: HBoxContainer
+var direction := LineEdit.new()
+var service: Label
+var tools: Window
+var call_button: Button
+var fix_button: Button
+var stop_button: Button
+var pin: Button
+var pending: RefCounted
+var pending_id := -1
+var _source_revision := 0
 var role := OptionButton.new()
 var palette := OptionButton.new()
 var reverse := CheckButton.new()
@@ -76,12 +89,14 @@ func _sample(row: Control) -> TextureRect:
 
 func mount(review: Control) -> void:
 	panel = review
-	title = "Art batches   /   Local workshop"
+	title = "Art batches   /   Editable proposals"
 	transient = true
 	exclusive = true
 	size = Vector2i(842,505)
 	min_size = Vector2i(765,465)
 	close_requested.connect(hide)
+	visibility_changed.connect(func() -> void:
+		if not visible: _stop())
 	var dense := Theme.new()
 	dense.default_font_size = 14
 	theme = dense
@@ -96,7 +111,12 @@ func mount(review: Control) -> void:
 	var column := VBoxContainer.new()
 	margin.add_child(column)
 	var line := _line(column)
-	var heading := _label(line,"LOCAL WORKSHOP","63e0ce")
+	var heading := _label(line,"PARTS","63e0ce")
+	engine_choice.add_item("Local rules")
+	engine_choice.add_item("Art provider")
+	engine_choice.tooltip_text = "Local rules work offline. Art provider uses your Direct model settings on explicit Send."
+	line.add_child(engine_choice)
+	engine_choice.item_selected.connect(_engine)
 	heading.add_theme_font_size_override("font_size",16)
 	scope = _label(line,"")
 	scope.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -118,7 +138,20 @@ func mount(review: Control) -> void:
 	clear_rows.tooltip_text = "Bottom rows to reserve as a route. Keep at least 28 rows for the machine."
 	clear_rows.max_value = 100
 	line.add_child(clear_rows)
-	_button(line,"Generate 3","Use local rules on this selection. No network or provider calls.",generate)
+	call_button = _button(line,"Generate 3","Use local rules on this selection. No network or provider calls.",generate)
+	model_row = _line(column)
+	model_row.hide()
+	service = _label(model_row,"","83e1dd")
+	service.clip_text = true
+	service.custom_minimum_size.x = 185
+	service.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_button(model_row,"Settings…","Open the Art provider profile. Keep a mix as a source before leaving.",_settings)
+	direction.placeholder_text = "Brief · shape, scale, detail or repair intent"
+	direction.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	direction.text_changed.connect(func(_s: String) -> void: _edited())
+	model_row.add_child(direction)
+	stop_button = _button(model_row,"Stop","Retire this model request without touching the canvas.",_stop)
+	stop_button.disabled = true
 	line = _line(column)
 	switcher.fit_to_longest_item = false
 	_label(line,"Source")
@@ -127,9 +160,9 @@ func mount(review: Control) -> void:
 	switcher.item_selected.connect(_choose_source)
 	line.add_child(switcher)
 	_button(line,"Compare","Compare the original and compatible proposals side by side.",compare_sources)
-	_button(line,"Repair checked","Replate, relight or trim checked source parts. Leave other materials intact.",repair)
+	fix_button = _button(line,"Repair checked","Replate, relight or trim checked source parts. Leave other materials intact.",repair)
 	_button(line,"Copy source","Copy the original ordered material planes and identity as JSON.",copy_source)
-	_label(line,"No provider calls","829ab2")
+	pin = _button(line,"Mix → source","Keep the mix in this session for a repair before placing. Reopen after adoption to recover it from a saved start.",use_mix)
 	tray.columns = 4
 	tray.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tray.add_theme_constant_override("h_separation",8)
@@ -178,9 +211,11 @@ func mount(review: Control) -> void:
 
 func _edited() -> void:
 	if visible and not _refreshing:
+		_source_revision += 1
+		_stop()
 		_fresh = false
 		send.disabled = true
-		info.text = "Brief changed. Generate or repair again to compare."
+		info.text = "Send shares selection, 1-cell border, locks and repair source. Provider charges may apply." if engine_choice.selected==1 else "Brief changed. Generate or repair again to compare."
 
 
 func _check() -> bool:
@@ -192,7 +227,9 @@ func _check() -> bool:
 
 
 func _process(_delta: float) -> void:
+	if visible: pin.disabled = send.disabled
 	if visible and not _check():
+		_stop()
 		send.disabled = true
 		info.text = "The selection, locks or canvas changed. Close and open a fresh batch."
 
@@ -227,7 +264,13 @@ func _captured(receipt: Dictionary, ticket: int, selection_ticket: int) -> void:
 	_choose_source(panel.choices.selected)
 	_refreshing = false
 	scope.text = "Play · %d × %d at %d, %d · protected areas %d" % [area.size.x,area.size.y,area.position.x,area.position.y,frozen.size()]
-	if area.size.x >= 40 and area.size.y >= 28: generate()
+	# Opening the window cannot send to any provider.
+	if engine_choice.selected == 1:
+		_engine(1)
+		_clear()
+		if _fits(source): compare_sources()
+		else: info.text = "Write a brief. Send requests three editable variants from the configured Art provider."
+	elif area.size.x >= 40 and area.size.y >= 28: generate()
 	elif _fits(source): compare_sources()
 	else:
 		_clear()
@@ -263,14 +306,21 @@ func _clear() -> void:
 	result.texture = null
 	send.disabled = true
 
+func brief_options() -> Dictionary:
+	return {"role":role.selected,"reverse":reverse.button_pressed,"palette":palette.selected,
+		"clearance":int(clear_rows.value),"seed":int(seed_picker.value),
+		"context_sha256":var_to_bytes(current).hex_encode().sha256_text(),"locked":frozen}
+
+
 func generate() -> void:
-	_clear()
 	if area.size.x < 40 or area.size.y-int(clear_rows.value)<28:
 		info.text = "A design needs 40 × 28 after clearance. Try Compare sources on a smaller part."
 		return
-	var request := {"role":role.selected,"reverse":reverse.button_pressed,"palette":palette.selected,
-		"clearance":int(clear_rows.value),"seed":int(seed_picker.value),
-		"context_sha256":var_to_bytes(current).hex_encode().sha256_text(),"locked":frozen}
+	if engine_choice.selected==1:
+		_request([])
+		return
+	_clear()
+	var request := brief_options()
 	var engine := Foundry.new()
 	for i: int in 3:
 		var variant := engine.design(request,i,current,cut,area)
@@ -283,6 +333,7 @@ func generate() -> void:
 
 
 func compare_sources() -> void:
+	_stop()
 	_clear()
 	if not _fits(source):
 		info.text = "Select at least %d × %d for %s." % [source.brief.size[0],source.brief.size[1],source.id]
@@ -293,6 +344,11 @@ func compare_sources() -> void:
 		variants.append(other)
 		if variants.size()==3: break
 	_show("source")
+	# Honour the checks carried over from the PAINT drawer. The author can
+	# still change the scope here before sending a repair.
+	for key: String in picks:
+		if key not in _repair_keys: picks[key].select(0)
+	_update()
 
 
 func repair() -> void:
@@ -303,6 +359,9 @@ func repair() -> void:
 	if last_mode == "source" and not variants.is_empty() and variants[0]==source: repair_scope = _enabled()
 	if repair_scope.is_empty():
 		info.text = "Check the parts to repair in Parts + art or Compare sources."
+		return
+	if engine_choice.selected==1:
+		_request(repair_scope)
 		return
 	_clear()
 	_repair_keys = repair_scope
@@ -472,11 +531,25 @@ func _update() -> void:
 	result.texture = _texture(mix,selected)
 	info.text = "%s · %s" % [mix.id,("repair "+", ".join(_repair_keys)) if last_mode=="repair" else ", ".join(selected)]
 	info.tooltip_text = "%s\n%s" % [mix.model,mix.settings]
-	send.disabled = not _fresh or panel._decisions.get_value("review",Foundry.key(mix),"unreviewed")=="rejected"
+	send.disabled = pending != null or not _fresh or panel._decisions.get_value("review",Foundry.key(mix),"unreviewed")=="rejected"
+
+
+func use_mix() -> void:
+	if pending != null or send.disabled or not _fresh or not _check() or panel.editor.busy(): return
+	var rows := variants.duplicate()
+	if last_mode=="repair": rows.append(source)
+	if not panel.keep_mix(mix,rows,_enabled()):
+		info.text = panel.status.text
+		return
+	switcher.clear()
+	for asset: Dictionary in panel.assets: switcher.add_item(asset.id)
+	_choose_source(panel.choices.selected)
+	compare_sources()
+	info.text = "Source kept in this session. Set parts to Off to exclude them from the next repair."
 
 
 func stage() -> bool:
-	if send.disabled or not _fresh or not _check() or panel.editor.busy(): return false
+	if pending != null or send.disabled or not _fresh or not _check() or panel.editor.busy(): return false
 	var original := source if last_mode == "repair" else {}
 	var rows := variants.duplicate()
 	if not original.is_empty(): rows.append(original)
@@ -486,3 +559,101 @@ func stage() -> bool:
 		return false
 	hide()
 	return true
+
+
+func _settings() -> void:
+	if pending != null: return
+	hide()
+	tools.show_collaboration(false)
+	if tools.input_mode.selected != 1:
+		tools.input_mode.select(1)
+		tools.change_mode(1)
+	tools.popup_centered()
+
+
+func _engine(index: int) -> void:
+	_edited()
+	var online := index == 1
+	model_row.visible = online
+	call_button.text = "Send brief" if online else "Generate 3"
+	fix_button.text = "Send repair" if online else "Repair checked"
+	call_button.tooltip_text = "Send one request with the brief, Play selection plus a one-cell border, locks and palette. The selected provider may charge." if online else "Design three variants offline."
+	fix_button.tooltip_text = "Send the selected source planes and current selection for repair of checked parts only. The provider may charge." if online else "Replate, relight or trim checked source parts."
+	if online:
+		tools = panel.editor.bench._ensure_art_batches()
+		service.text = tools.current_provider+" · "+tools.model.text
+		service.tooltip_text = service.text+"\nArt → Model prompt configures provider, model, tokens and timeout. One Send requests up to three options."
+		info.text = "Send shares the brief, selection, 1-cell rim and locks. Repair includes the source. Provider charges may apply."
+	else:
+		info.text = "Local rules · no network requests."
+
+
+func _waiting(value: bool) -> void:
+	call_button.disabled = value
+	fix_button.disabled = value
+	stop_button.disabled = not value
+	if value: send.disabled = true
+
+
+func _stop() -> void:
+	if pending == null: return
+	var id: String = pending.request_id
+	pending = null
+	if is_instance_valid(tools): tools.provider.cancel_owned(pending_id,id,"Parts request stopped")
+	_waiting(false)
+	info.text = "Stopped. Canvas untouched."
+
+
+func _admitted(ticket: int, revision: int) -> bool:
+	return pending != null and visible and _stamp == ticket and _source_revision == revision \
+		and is_instance_valid(tools) and engine_choice.selected == 1 and _check() and not panel.editor.busy()
+
+
+func _request(scope_keys: Array) -> void:
+	if pending != null or not _check() or panel.editor.busy(): return
+	var blocked: String = tools.proposal_transport_block_reason()
+	if not blocked.is_empty():
+		info.text = blocked
+		return
+	if direction.text.strip_edges().is_empty():
+		info.text = "Describe the desired look or change before sending."
+		direction.grab_focus()
+		return
+	var profile: Dictionary = tools.proposal_configuration_snapshot()
+	var provider: Node = tools.provider
+	var job := PartRequest.new()
+	job.prepare(self,profile,provider.redact(direction.text.strip_edges()),scope_keys)
+	profile.merge({"prompt":job.prompt,"instructions":PartRequest.INSTRUCTIONS,
+		"mode":"part-proposal","request_id":job.request_id})
+	pending = job
+	pending_id = provider.serial+1
+	_waiting(true)
+	info.text = "Awaiting %s · %s · request %d" % [profile.provider,profile.model,pending_id]
+	var result: Dictionary = provider.send_owned(profile,_received.bind(_stamp,_source_revision),
+		_admitted.bind(_stamp,_source_revision))
+	if pending == job and not result.ok:
+		pending = null
+		_waiting(false)
+		info.text = result.reason
+
+
+func _received(id: int, text: String, receipt: Dictionary, error: String, ticket: int, revision: int) -> void:
+	if pending == null or id != pending_id: return
+	var job: RefCounted = pending
+	var fresh := _admitted(ticket,revision)
+	pending = null
+	_waiting(false)
+	if not fresh or receipt.get("request_id") != job.request_id:
+		info.text = "Selection or request changed. Discarded stale result."
+		return
+	if not error.is_empty():
+		info.text = error
+		return
+	var admitted: Array = job.decode(text,receipt,tools.provider.returned_model)
+	if not admitted.is_empty():
+		_clear()
+		variants = admitted
+		if not job.parent.is_empty(): _repair_keys = job.keys
+		_show("design" if job.parent.is_empty() else "repair")
+		info.text = "%s · %d proposals · pick parts to review on Play" % [variants[0].model,variants.size()]
+	if not job.refusal.is_empty(): info.text = job.refusal

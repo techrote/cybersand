@@ -7,6 +7,7 @@ var wb: Node
 var input := TextEdit.new()
 var state := Label.new()
 var fields: Array[SpinBox] = []
+var _placed_focus := false
 var protected_fields: Array[SpinBox] = []
 var protect := CheckBox.new()
 var draw := Button.new()
@@ -247,11 +248,17 @@ func _ready() -> void:
 	focus_label.text = "Focus"
 	focus_label.tooltip_text = "Select a rectangle on the canvas to set X/Y/W/H while this panel is open. Applies to subsequent requests only."
 	row.add_child(focus_label)
-	add_rectangle(row,fields,[0,0,2048,2048])
-	workshop.text = "Local batch…"
-	workshop.tooltip_text = "Compare editable designs for this Focus. No model requests. Uses the same protected rectangle."
+	add_rectangle(row,fields,[0,0,96,64])
+	workshop.text = "Parts batch…"
+	workshop.tooltip_text = "Open a local comparison for this selection. Optional model requests require Send. Protect applies to both."
 	workshop.pressed.connect(open_local_batch)
 	row.add_child(workshop)
+	var frame := Button.new()
+	frame.text = "Fit"
+	frame.tooltip_text = "Centre a batch on the selection (up to 128 × 128) or frame the camera centre."
+	frame.pressed.connect(func() -> void:
+		if is_instance_valid(selection_editor) and not wb.applied.is_empty(): focus_selection(_frame_focus()))
+	row.add_child(frame)
 	column.add_child(row)
 	row = HBoxContainer.new()
 	var choices: Array = []
@@ -383,11 +390,30 @@ func _selection_visibility_changed() -> void:
 	# A new Workbench session never reopens an earlier model conversation.
 	# Hiding/revealing Art changes only the selection binding.
 	_bind_selection()
-	if not visible: _cancel_stage()
+	if not visible:
+		_cancel_stage()
+	elif is_instance_valid(selection_editor) and not wb.applied.is_empty():
+		var area: Rect2i = selection_editor.selection
+		if area.has_area():
+			focus_selection(area)
+		elif not _placed_focus:
+			focus_selection(_frame_focus())
+		_placed_focus = true
 
 func _ensure_history_loaded() -> bool:
 	# In-memory turns belong exclusively to this Workbench session.
 	return true
+
+func _frame_focus() -> Rect2i:
+	var extent := ArtPlan.Setup.extent_of(wb.applied)
+	var size_cells := Vector2i(96,64).min(extent)
+	var centre := Vector2i(wb.host.camera_origin)+Vector2i(wb.host.current_view_size)/2
+	var prior: Rect2i = wb.paint_editor.selection
+	if prior.has_area():
+		centre = prior.get_center()
+		size_cells = prior.size.min(Vector2i(128,128)).min(extent)
+	return Rect2i((centre-size_cells/2).clamp(Vector2i.ZERO,extent-size_cells),size_cells)
+
 
 func focus_selection(region: Rect2i) -> void:
 	if not visible or fields.size() != 4 or wb == null or wb.applied.is_empty(): return
@@ -754,7 +780,7 @@ func open_local_batch() -> void:
 		return
 	var area := rectangle(fields)
 	if not area.has_area() or area.size.x>128 or area.size.y>128:
-		input_error = "Select a Focus up to 128 × 128. Use at least 40 × 28 for local designs."
+		input_error = "Fit the Focus to 128 × 128 or less. Use at least 40 × 28 for local designs."
 		return
 	var guards := []
 	if protect.button_pressed:

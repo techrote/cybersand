@@ -8,6 +8,7 @@ const Batch = preload("res://scripts/workbench_art_batch_window.gd")
 const Stock = preload("res://scripts/workbench_stock_parts.gd")
 const Book = preload("res://scripts/depth/workbench_pattern_shelf.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
+const MOTORS = "res://data/relay_motors.json"
 const SOURCE = "res://data/service_art.json"
 const DECISIONS = "user://workbench/art-reviews.cfg"
 var batch: Window
@@ -60,7 +61,7 @@ func mount(paint: Control) -> void:
 	designs.add_child(stock)
 	stock.set_item_text(0,"Build…")
 	stock.tooltip_text = "Selection-sized vessel, truss or frame"
-	var compare_batches := _button(designs,"Batch…","Generate, compare and mix local designs or repair selected art parts.",open_batch)
+	var compare_batches := _button(designs,"Batch…","Mix local designs or model proposals. Repair checked parts without touching hand edits.",open_batch)
 	compare_batches.size_flags_horizontal = SIZE_FILL
 	compare_batches.clip_text = false
 	choices.fit_to_longest_item = false
@@ -101,7 +102,8 @@ func mount(paint: Control) -> void:
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.max_lines_visible = 4
 	editor.cells_operation_finished.connect(_completed)
-	for source: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(SOURCE)): _register(source)
+	for path: String in [SOURCE,MOTORS]:
+		for source: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(path)): _register(source)
 	if FileAccess.file_exists(DECISIONS): _decisions.load(DECISIONS)
 
 
@@ -121,12 +123,23 @@ func open() -> void:
 		return
 	editor.select_tool("Select")
 	editor.shelf.compare.set_pressed_no_signal(false)
+	var selected := maxi(0,choices.selected)
+	var previous := {}
 	for row: Dictionary in editor.bench.applied.get("art_receipts",[]):
-		_register(row.asset)
+		var index := _register(row.asset)
+		if index >= 0 and row.plane=="play" and editor.selection.has_area() \
+				and row.target == [editor.selection.position.x,editor.selection.position.y]:
+			selected = index
+			previous = row
 		for extra: Dictionary in row.get("sources",[]): _register(extra)
 		if row.has("sources"): _sources[Foundry.key(row.asset)] = row.sources.duplicate(true)
 	show()
-	_reload(0)
+	_reload(selected)
+	if not previous.is_empty():
+		for key: String in _flags: _flags[key].set_pressed_no_signal(key in previous.parts)
+		for box: Array in previous.locks:
+			if box not in _locks: _locks.append(box.duplicate())
+		_say("Placed source · check parts for repair.")
 
 
 func build(index: int) -> void:
@@ -200,7 +213,7 @@ func _choose(index: int) -> void:
 	choices.select(index)
 	var asset := _asset()
 	var b: Dictionary = asset.brief
-	var guarded: bool = asset.run.begins_with(Foundry.PREFIX) or _sources.has(_identity())
+	var guarded: bool = _is_batch(asset) or _sources.has(_identity())
 	if guarded: gaps.set_pressed_no_signal(true)
 	gaps.disabled = guarded
 	gaps.text = "Safe edits" if guarded else "Gaps only"
@@ -444,8 +457,7 @@ func _build_candidate(result: Dictionary, pixels: PackedInt32Array, size: Vector
 		# Ownership belongs to the visible component that was actually
 		# adopted at this cell. A lower layer cannot replace its neighbour.
 		can_repair = Foundry.repair_mask(parent,_parts(),_asset())
-	var local: bool = _asset().run.begins_with(Foundry.PREFIX)
-	var safe: bool = local or _sources.has(_identity())
+	var safe: bool = _is_batch(_asset()) or _sources.has(_identity())
 	var direct: bool = _asset().run.begins_with("direct-json/")
 	var blocked := 0
 	for i: int in pixels.size():
@@ -589,7 +601,7 @@ func import_batch(items: Array) -> bool:
 	return true
 
 
-func try_mix(asset: Dictionary, inputs: Array, chosen: Array) -> bool:
+func keep_mix(asset: Dictionary, inputs: Array, chosen: Array) -> bool:
 	if chosen.is_empty() or editor.busy() or not editor.host.paused: return _say("Choose parts and wait for PAINT.")
 	if not _register_batch(inputs+[asset]): return false
 	var id := Foundry.key(asset)
@@ -597,13 +609,21 @@ func try_mix(asset: Dictionary, inputs: Array, chosen: Array) -> bool:
 	_sources[id] = _source_family(asset,inputs)
 	_reload(_register(asset))
 	for key: String in _flags: _flags[key].set_pressed_no_signal(key in chosen)
-	return preview()
+	return true
+
+
+func try_mix(asset: Dictionary, inputs: Array, chosen: Array) -> bool:
+	return keep_mix(asset,inputs,chosen) and preview()
+
+
+static func _is_batch(asset: Dictionary) -> bool:
+	return asset.run.begins_with(Foundry.PREFIX) or asset.run.begins_with(Batch.PartRequest.PREFIX)
 
 
 func _prior_placement(asset: Dictionary, at: Vector2i) -> Dictionary:
 	# A touch-up can only update the latest acknowledged placement of its
 	# exact parent at this position. Older or moved art always fills gaps.
-	if asset.parent.is_empty() or not asset.run.begins_with(Foundry.PREFIX): return {}
+	if asset.parent.is_empty() or not _is_batch(asset): return {}
 	var request: Variant = JSON.parse_string(asset.settings)
 	if not request is Dictionary or not request.has("parent"): return {}
 	var rows: Array = editor.bench.applied.get("art_receipts",[])
