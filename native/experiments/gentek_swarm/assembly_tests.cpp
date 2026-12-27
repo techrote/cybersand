@@ -121,7 +121,16 @@ void invalid_inputs() {
     auto grammar = a4::frame_grammar(); grammar.parts.push_back(grammar.parts.front()); reject(grammar, "duplicate symbol");
     grammar = a4::frame_grammar(); grammar.assemblies[0].id = grammar.parts[0].id; reject(grammar, "cross-kind duplicate symbol");
     grammar = a4::frame_grammar(); grammar.parts[0].cells.push_back(grammar.parts[0].cells.front()); reject(grammar, "duplicate footprint cell");
-    for (auto invalid_material : {Material::Empty, static_cast<Material>(10), static_cast<Material>(255)}) {
+    for (auto stock : {Material::SandCast, Material::MeshConcrete}) {
+        grammar = a4::frame_grammar();
+        grammar.parts[0].cells[0].material = stock;
+        a4::Budget budget;
+        check(expansion(grammar, {a4::truss, true}, budget).outcome == a4::Outcome::Complete,
+              "catalogued assembly stock at and above the old byte boundary");
+    }
+    for (auto invalid_material : {Material::Empty, static_cast<Material>(10),
+                                  static_cast<Material>(kMaterialDefinitions.size()),
+                                  static_cast<Material>(std::numeric_limits<std::uint16_t>::max())}) {
         grammar = a4::frame_grammar(); grammar.parts[0].cells[0].material = invalid_material; reject(grammar, "illegal material id");
     }
     grammar = a4::frame_grammar(); grammar.parts[0].cells[0].role = Role::Empty; reject(grammar, "empty role on solid cell");
