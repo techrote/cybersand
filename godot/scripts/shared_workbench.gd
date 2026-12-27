@@ -1247,6 +1247,7 @@ func choose_start_pilot(id: int) -> bool:
 	if not host.paused: return pilot_instance(id)
 	if not _editable_authored_world() or not pilot_instance(id): return false
 	applied.start_pilot = id
+	_legacy_start_id = 0
 	message = "Pilot #%d · Save start and Test use this instance. Jobs keep their own drivers." % id
 	return true
 
@@ -1945,7 +1946,7 @@ func installed(candidate: Dictionary) -> void:
 					_pilot_instance_id = int(a.id)
 					break
 		pilot_slot = host.physical_actor_session.slot_for_instance(_pilot_instance_id)
-	if initial_cast: _legacy_start_id = pilot_id()
+	if initial_cast: _legacy_start_id = 0 if applied.has("start_pilot") else pilot_id()
 	if host.workbench_toggle_hold: _cancel()
 	var roster_choice := _model.selected
 	_model.clear()
@@ -2000,7 +2001,7 @@ func installed(candidate: Dictionary) -> void:
 	_instances.add_item("Observer",0)
 	for a: Dictionary in applied.actors:
 		_instances.add_item("%d · %s" % [int(a.id),str(a.model).capitalize()],int(a.id))
-	select_instance(selected_id(),true)
+	select_instance(selected_id(),true,not initial_cast)
 	if not applied.source.is_empty():
 		host.workbench_source(Vector2i(applied.source[0],applied.source[1]),int(applied.source[2]),"configure")
 	if not had_view and applied.actors.any(func(a:Dictionary)->bool:return str(a.model).begins_with("pixeltank_")):
@@ -2279,11 +2280,24 @@ func _participation_report(snapshot: CyberSimulationSnapshot) -> String:
 	return result + ". An inline owner counts as one claimant. CPU utilization is a separate measure."
 
 
-func select_instance(id: int, installing: bool = false) -> bool:
+func select_instance(id: int, installing: bool = false, retained: bool = false) -> bool:
 	if not installing and busy(): return refuse("Wait for owner acknowledgement.")
 	var a := actor(applied,id)
 	if a.is_empty() and id != 0: return refuse("Unknown instance.")
 	_cancel()
+	# An edit may split the legacy selection and pilot. Keep the document
+	# itself current, including when an inspection returns to its old row.
+	# A fresh load never changes the representation of the supplied start.
+	if _legacy_start_id > 0 and (not installing or retained) and applied.get(Setup.ROUTE_EVENTS,[]).is_empty():
+		var initial := actor(applied,_legacy_start_id)
+		if initial.is_empty():
+			_legacy_start_id = 0
+		elif id == _legacy_start_id:
+			applied.erase("start_pilot")
+		else:
+			var configuration := ActorCatalog.control_for(initial)
+			if configuration.enabled and configuration.source == "human":
+				applied.start_pilot = _legacy_start_id
 	applied.selected = id
 	_instances.select(_instances.get_item_index(id))
 	var options: Dictionary = a.get("options",Setup.DEFAULT_OPTIONS)
@@ -2428,17 +2442,7 @@ func reset_selected() -> bool:
 # remain part of the start. _pilot_returns is cleared on explicit reassignment
 # and on actor removal. Never mutate the live assignment while serializing.
 func authored_start() -> Dictionary:
-	if applied.get(Setup.ROUTE_EVENTS,[]).is_empty():
-		# Inspection can move since a legacy start was installed. Preserve both
-		# IDs when the existing single field can no longer represent them.
-		if applied.has("start_pilot") or _legacy_start_id == selected_id(): return applied
-		var initial := actor(applied,_legacy_start_id)
-		if initial.is_empty(): return applied
-		var configuration := ActorCatalog.control_for(initial)
-		if not configuration.enabled or configuration.source != "human": return applied
-		var independent := applied.duplicate()
-		independent.start_pilot = _legacy_start_id
-		return independent
+	if applied.get(Setup.ROUTE_EVENTS,[]).is_empty(): return applied
 	var start := applied.duplicate()
 	start.actors = applied.actors.duplicate(true)
 	for a: Dictionary in start.actors:
