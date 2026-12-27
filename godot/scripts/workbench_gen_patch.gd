@@ -44,22 +44,40 @@ static func bounds(spec: Dictionary, extent: Vector2i) -> Rect2i:
 	return region.intersection(Rect2i(Vector2i.ZERO,extent))
 
 
+# Use the same tie-breaking as PAINT. At each centre, add exact integer
+# disc spans to a difference array. Overlapping segments and retraced strokes
+# no longer hash and sort every covered cell once per mouse sample.
 static func _mask(spec: Dictionary, area: Rect2i, extent: Vector2i) -> Dictionary:
 	var radius := int(spec.radius)
 	var work := 0
-	var mask := PackedByteArray()
-	mask.resize(area.get_area())
+	var spans := PackedInt32Array()
+	for dy: int in range(-radius,radius+1):
+		spans.append(floori(sqrt(radius*radius-dy*dy)))
+	var edges := PackedInt32Array()
+	edges.resize(area.get_area()+1)
+	var width := area.size.x
 	var a := _point(spec.path[0])
 	for i: int in range(1,maxi(2,spec.path.size())):
 		var b := _point(spec.path[mini(i,spec.path.size()-1)])
-		work += (maxi(absi(a.x-b.x),absi(a.y-b.y))+1)*(radius*2+1)*(radius*2+1)
+		work += (maxi(absi(a.x-b.x),absi(a.y-b.y))+1)*spans.size()
 		if work > Procedural.MAX_WORK: return refusal("Mask exceeds brush planning budget. Use a shorter stroke.")
-		var segment := Shapes.line(a,b,radius,extent,LIMIT)
+		var segment := Shapes.line(a,b,0,extent,LIMIT)
 		if not segment.accepted: return refusal(segment.error)
 		var pairs: PackedInt32Array = segment.cells
 		for j: int in range(0,pairs.size(),2):
-			mask[(pairs[j+1]-area.position.y)*area.size.x+pairs[j]-area.position.x] = 1
+			var x := pairs[j]-area.position.x
+			var top := pairs[j+1]-area.position.y-radius
+			for k: int in range(maxi(0,-top),mini(spans.size(),area.size.y-top)):
+				var row := (top+k)*width
+				edges[row+maxi(0,x-spans[k])] += 1
+				edges[row+mini(width,x+spans[k]+1)] -= 1
 		a = b
+	var mask := PackedByteArray()
+	mask.resize(area.get_area())
+	var depth := 0
+	for i: int in mask.size():
+		depth += edges[i]
+		if depth > 0: mask[i] = 1
 	return {"ok":true,"mask":mask}
 
 

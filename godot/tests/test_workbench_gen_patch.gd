@@ -15,7 +15,26 @@ func check(ok: bool, message: String) -> bool:
 	return ok
 
 
+func same_mask(path: Array, radius: int) -> bool:
+	var spec := Patch.draft(Patch.REPAIR,path,radius,1)
+	var area := Patch.bounds(spec,EXTENT)
+	var direct := PackedByteArray()
+	direct.resize(area.get_area())
+	var a: Vector2i = path.front()
+	for b: Vector2i in path:
+		var line := Patch.Shapes.line(a,b,radius,EXTENT,Patch.LIMIT)
+		if not line.accepted: return false
+		for i: int in range(0,line.cells.size(),2):
+			direct[Patch._index(Vector2i(line.cells[i],line.cells[i+1]),area)] = 1
+		a = b
+	var raster := Patch._mask(spec,area,EXTENT)
+	return raster.ok and direct == raster.mask
+
+
 func exercise() -> bool:
+	if not check(same_mask([Vector2i(767,511)],24),"Single disc clipped at bottom-right"): return false
+	var retraced := [Vector2i(1,3),Vector2i(85,24),Vector2i(1,3),Vector2i(41,78)]
+	if not check(same_mask(retraced,9),"Overlapping and reversed strokes match PAINT exactly"): return false
 	var path := [Vector2i(120,300),Vector2i(185,291),Vector2i(238,298),Vector2i(280,297)]
 	var spec := Patch.draft(Patch.DECK,path,9,37,[[165,296,4,5]])
 	var area := Patch.bounds(spec,EXTENT)
