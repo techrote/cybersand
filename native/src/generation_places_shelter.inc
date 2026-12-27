@@ -497,7 +497,9 @@ void cast_shell(const Kit& k, const Shell& q) {
     rubble(sunk, hole - 16, wide + 34, mid.floor, 19, q.seed);
     sunk.line(PLAY, hole + 10, mid.floor - 12, hole + wide - 6, mid.floor - 26, 8, ink::BOARD);
     if (k.land.s.water <= 0) return;
-    const int level = low.floor + sunk.off(low.u0) - 15;             // water lies level in a room that does not
+    // In a short ward the floor rises less than 15 cells before the crack.
+    // Stop at the sill's elevation so the puddle tapers into the floor.
+    const int level = low.floor + std::max(sunk.off(low.u0) - 15, sunk.off(low.u1 - 14));
     for (int u = low.u0; u < low.u1 - 14; ++u) { const int f = low.floor + sunk.off(u); if (f > level) k.p.box(PLAY, u, level, 1, f - level, ink::WATER, Wet); }
 }
 void plug(const Hand& h, int u, int w, int floor, int high, bool plate, uint64_t seed) {        // newer, paler, and cast against whatever boards there were
@@ -721,7 +723,10 @@ void ways_in(const Kit& k, const Den& q) {
         k.p.poly(PLAY, {{g - 34.0, s - 84.0}, {g + 10.0, s - 84.0}, {g + 22.0, s - 56.0}, {g + 22.0, s + 12.0}, {g - 34.0, s + 12.0}}, ink::BOARD).box(PLAY, g - 38, s - 88, 78, 9, ink::CONC).box(PLAY, g + 10, s - 60, 46, 10, ink::BOARD).box(PLAY, g + 10, s - 60, 46, 3, ink::CONC);
         k.p.clear(g - 34, s - 42, 60, 42).box(REAR, g - 34, s - 42, 60, 42, ink::SOOT);
         k.p.box(PLAY, g - 4, s - 42, 7, 42, ink::RUST).box(PLAY, g - 4, s - 42, 2, 42, ink::BARE).box(PLAY, g - 4, s - 22, 7, 2, ink::IRON);
-        k.p.poly(PLAY, {{g + 92.0, s - 50.0}, {g + 104.0, s - 50.0}, {g + 122.0, s + 10.0}, {g + 90.0, s + 10.0}}, ink::BOARD).box(PLAY, g + 90, s - 54, 16, 5, ink::CONC);
+        // Keep the blast deflector on the level forecourt, even when the
+        // entrance is tight against the neighbouring district.
+        const int foot = std::min(g + 90, q.L - 52);
+        k.p.poly(PLAY, {{foot + 2.0, s - 50.0}, {foot + 14.0, s - 50.0}, {foot + 32.0, s + 10.0}, {foot + 0.0, s + 10.0}}, ink::BOARD).box(PLAY, foot, s - 54, 16, 5, ink::CONC);
         k.p.runs(PLAY, g - 38, s - 80, 60, 90, {ink::BOARD, ink::CONC}, den::SEEP, 0.4, q.seed);
         k.p.box(REAR, g + 26, s - 50, 16, 3, ink::MATTE);
     }
@@ -734,13 +739,19 @@ void ways_in(const Kit& k, const Den& q) {
     const int head = std::max(q.hall, q.sill) + 34, sole = q.wing + 44, level = (head + q.wing) / 2 - 6;          // water came down the fault and hollowed it
     for (int y = head; y < sole; ++y) {
         const double t = (y - head) / static_cast<double>(sole - head), swell = 1 - (2 * t - 1) * (2 * t - 1);
-        const int m = den_fault(q, true, y) - 58 - R(26 * t), half = R(10 + 34 * swell * (0.6 + 0.4 * t) + noise1(q.seed, y, 33, 297) * 11 + noise1(q.seed, y, 9, 298) * 3), l = y > q.wing - 52 && y < q.wing ? std::min(m - half, q.sump - 38) : m - half, w = m + half - l;
+        // On a short hill the fault can cross the dry store, even severing
+        // its bulkhead. The flooded end opens only beyond that partition.
+        const int half = R(10 + 34 * swell * (0.6 + 0.4 * t) + noise1(q.seed, y, 33, 297) * 11 + noise1(q.seed, y, 9, 298) * 3);
+        const int m = std::max(q.wing1 + 16 + half, den_fault(q, true, y) - 58 - R(26 * t));
+        const int l = y > q.wing - 52 && y < q.wing ? std::min(m - half, q.sump - 38) : m - half, w = m + half - l;
         if (y < q.wing - 52 || y >= q.wing) k.p.box(PLAY, l - 6, y, 6, 1, y > level - 10 ? ink::FACET : den_skin(q, l, y) != 0 ? den::FLOW : ink::FACET, Ground);
         k.p.box(PLAY, l + w, y, 7, 1, ink::MARBLE, Ground).clear(l, y, w, 1).box(REAR, l, y, w, 1, y / 26 % 2 == 0 ? ink::BASALT : ink::DEEP);
         if (k.land.s.water > 0 && y >= level) k.p.box(PLAY, l, y, w, 1, ink::WATER, Wet);
     }
     for (int i = 0; i < 3; ++i) { const auto roll = hash(q.seed, i, 1, 299); const int u = den_fault(q, true, head) - 76 + i * 13 + static_cast<int>(roll % 7U), len = 6 + static_cast<int>(roll >> 8 & 15U); k.p.box(PLAY, u, head - 3, 4, 6 + len / 2, den::FLOW, Ground).box(PLAY, u + 1, head, 2, 4 + len, den::FLOW, Ground); }
-    if (k.land.s.water > 0) k.c.each(PLAY, k.p.flip ? k.p.ox - q.sump + 30 : k.p.ox + q.wing1, q.wing - 56, q.sump - 30 - q.wing1, 56, [](int, int, P& v, std::uint8_t& tag) { if (tag == Air) { v = ink::WATER; tag = Wet; } });
+    // The broken gallery and the cave meet, so they share a waterline.
+    const int fill = std::max(level, q.wing - 56);
+    if (k.land.s.water > 0) k.c.each(PLAY, k.p.flip ? k.p.ox - q.sump + 30 : k.p.ox + q.wing1, fill, q.sump - 30 - q.wing1, q.wing - fill, [](int, int, P& v, std::uint8_t& tag) { if (tag == Air) { v = ink::WATER; tag = Wet; } });
 }
 void landing(const Kit& k, const Den& q) {
     // Whoever lives under the raft keeps a boat.
@@ -1136,6 +1147,8 @@ void land_shaft(const Kit& k, const Den& q, std::vector<Socket>* out) {
         k.p.box(PLAY, c - 30, q.yard - 4, 60, floor - 44 - q.yard + 4, ink::BOARD).clear(c - 20, q.yard - 4, 40, floor - q.yard + 4).box(REAR, c - 20, q.yard - 4, 40, floor - q.yard + 4, ink::PALE).box(PLAY, c + 20, floor - 54, 10, 62, ink::BOARD).box(PLAY, q.u1, floor, q.gap + 2, 5, den::TREAD);
         fit(Hand{k}, {c - 20, c + 20, q.yard, floor, Fate::Shut, "stair", false}, q.seed);
         k.p.box(PLAY, c - 44, q.yard - 46, 88, 46, ink::BOARD).box(PLAY, c - 50, q.yard - 58, 100, 13, ink::CONC).clear(c - 30, q.yard - 40, 60, 40).box(REAR, c - 30, q.yard - 40, 60, 40, ink::SOOT).box(PLAY, c - 44, q.yard - 32, 14, 32, ink::RUST).box(REAR, c + 4, q.yard - 34, 18, 9, ink::PANE);
+        // Seat both jambs over the narrower stair lining on uneven ground.
+        for (int a : {c - 44, c + 20}) k.p.box(PLAY, a, q.yard - 2, 24, 5, ink::CONC);
     }
     offer(out, "shaft", Up, l + 14, q.lake - 84, e - 14, q.lake - 84, {"cage"}, q.lake - 84 - floor + 150);          // its first floor is level with the tunnel
     offer(out, "pit", Up, q.u0, q.pit, q.u1, q.pit, {"cut"}, q.pit - q.top);
