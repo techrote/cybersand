@@ -200,7 +200,7 @@ func mount(workbench: Control) -> void:
 	_move(wb._fire, row)
 	row = _flow(tools_page)
 	_label(row, "Authoring")
-	for caption: String in ["Art batches", "Architecture…", "Materials Lab…", "Strata Theatre…", "New from generator…"]:
+	for caption: String in ["Art batches", "Architecture…", "Materials Lab…", "Strata Theatre…", "New from generator…", "GEN Places…"]:
 		_move_button(caption, row)
 	row = _flow(tools_page)
 	_label(row, "Labs")
@@ -212,6 +212,7 @@ func mount(workbench: Control) -> void:
 	_move_button("New blank", row)
 	_move_button("Details", row)
 	_move_button("Display…", row)
+	_move(wb._material_options, row)
 	blueprint_toggle = CheckButton.new()
 	blueprint_toggle.name = "BlueprintPreference"
 	blueprint_toggle.text = "Blueprint backdrop"
@@ -238,6 +239,8 @@ func mount(workbench: Control) -> void:
 	wb.move_child(wb._status, wb.get_child_count() - 1)
 	wb._status.custom_minimum_size.x = 0
 	_build_exit_dialog()
+	wb.get_viewport().size_changed.connect(_fit_shelf, CONNECT_DEFERRED)
+	wb.get_parent().minimum_size_changed.connect(_fit_shelf, CONNECT_DEFERRED)
 	wb.resized.connect(_fit_shelf, CONNECT_DEFERRED)
 	tabs.minimum_size_changed.connect(_fit_shelf, CONNECT_DEFERRED)
 	tabs.tab_changed.connect(func(_index: int) -> void:
@@ -355,7 +358,15 @@ func fit_quick_caption(button: Button, short_text: String) -> void:
 func _fit_shelf() -> void:
 	if not is_instance_valid(wb) or not is_instance_valid(tabs): return
 	var available: float = wb.get_viewport_rect().size.y
-	var maximum: float = minf(_shelf_cap, maxf(72.0, available * 0.32))
+	var budget := available * 0.32
+	# The World and wrapped instruments share the full-height Layout VBox.
+	# Reserve their real minimums and the frame insets before growing the
+	# scrollable shelf. The VBox itself can already extend off both edges.
+	var frame := wb.get_parent() as VBoxContainer
+	if frame != null and shelf.visible:
+		var fixed := frame.get_combined_minimum_size().y - shelf.get_combined_minimum_size().y
+		budget = minf(budget, available + frame.offset_bottom - frame.offset_top - fixed)
+	var maximum := minf(_shelf_cap, maxf(72.0, budget))
 	var wanted: float = minf(maximum, maxf(36.0, tabs.get_combined_minimum_size().y))
 	if not is_equal_approx(shelf.custom_minimum_size.y, wanted): shelf.custom_minimum_size.y = wanted
 
