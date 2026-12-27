@@ -46,7 +46,7 @@ def archive(rev, dest):
                "tools/reaction_atlas/*.py", "tools/windows/material_district_play.py",
                "docs/audits/2026-12-27-material-workshop-source-transition.md",
                "docs/architecture/shared-workbench-authoring-data.md",
-               "docs/systems/workbench-direct-art-batches.md"]
+               "docs/systems/workbench-direct-art-batches.md", "docs/systems/material-appearance-and-rendering.md"]
     with subprocess.Popen(["git", "archive", rev, "--", *entries], cwd=ROOT,
                           stdout=subprocess.PIPE) as proc:
         with tarfile.open(fileobj=proc.stdout, mode="r|") as files:

@@ -77,6 +77,28 @@ The footprint counts the union of surveyed spaces plus eight cells of shell
 where construction stock actually occurs on Play or either near plane. Sky,
 backdrops, bare geology and fluid alone contribute nothing.
 
+### How can I check an edition?
+
+Use the [portable harness](../../tools/windows/material_district_play.py) with
+`Evaluator OUTPUT tower-xl` and a fresh output directory. Choose `--trial edit`
+for a coated stroke, save, load, regeneration comparison and cancellation.
+For a collapse use `--trial skin` and `--trial release` separately. Add
+`--timing` to measure live turns and frame intervals without taking pictures.
+`caldera-xl --trial bypass` erases both relief plugs while paused and reads
+the two circuits on the same World after 1,080 turns.
+
+Windows development preflight on 27 December 2026 used Godot 4.7
+`5b4e0cb0f`, Vulkan Forward+ on TITAN RTX, and development extension SHA-256
+`313401e6fb7c14fa82a9e04de195b4816a2b3852e4c0f5373a2a15d3fa89857c`.
+With the drawings at `aecefecf90` and the new Workbench checks, all six
+reopened with the 310/91 stroke. Regeneration matched Play and all three
+ordered rectangle streams. Both relief circuits transferred stock, and
+the Tower XL hanger released one 8,075-cell body at first. The three
+transfer cuts released six carrying 179,240 structural cells by turn 56.
+The two damaged rear images matched GPU readback before Again. These are
+scripted development observations. The package records its own runtime
+pair and each run writes a separate lifetime receipt.
+
 ## How is the land laid out?
 
 The land is an endless strip, 1,024 cells deep, divided into districts of roughly 730 to 1,990 cells. A canvas is a window
