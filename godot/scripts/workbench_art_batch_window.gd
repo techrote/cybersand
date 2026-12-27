@@ -5,6 +5,8 @@ const Foundry = preload("res://scripts/workbench_art_foundry.gd")
 const Record = preload("res://scripts/workbench_art_record.gd")
 const PartRequest = preload("res://scripts/workbench_art_parts_request.gd")
 const SLOT := ["A","B","C"]
+var donor := preload("res://scripts/workbench_art_donor.gd").new()
+var changed := []
 var panel: Control
 var engine_choice := OptionButton.new()
 var inbox := preload("res://scripts/workbench_art_queue_strip.gd").new()
@@ -129,7 +131,8 @@ func mount(review: Control) -> void:
 	scope = _label(line,"")
 	scope.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scope.clip_text = true
-	_button(line,"Cancel","Close without changing Play",hide)
+	donor.mount(self,line)
+	_button(line,"Cancel","Close without changing the canvas",hide)
 	line = _line(column)
 	for caption: String in Foundry.ROLES: role.add_item(caption)
 	line.add_child(role)
@@ -194,6 +197,7 @@ func mount(review: Control) -> void:
 		var use := _button(actions,"Use "+SLOT[i],"Choose this source for every part.",use_variant.bind(i))
 		var reject := _button(actions,"Reject","Record a human rejection of this source in this profile.",reject_variant.bind(i))
 		cards.append({"caption":caption,"image":image,"use":use,"reject":reject})
+		inbox.shelf.mount(self,cards.back(),i)
 	var split := HSeparator.new()
 	column.add_child(split)
 	line = _line(column)
@@ -232,14 +236,14 @@ func _edited() -> void:
 func _check() -> bool:
 	var paint: Control = panel.editor
 	return panel.is_visible_in_tree() and paint.host.paused and paint.paint_mode_active() \
-		and paint.tool_name()=="Select" and not paint.dragging and paint.selection == area \
-		and paint.bench.strata_play_edit_reason().is_empty() and paint._source(paint._current()) == source_key \
+		and (panel.target_plane()!="play" or paint.tool_name()=="Select") and not paint.dragging and panel.area() == area \
+		and not source_key.is_empty() and panel.capture_key()==source_key \
 		and frozen == panel._all_locks()
 
 
 func _process(_delta: float) -> void:
 	if visible: pin.disabled = send.disabled
-	if visible and inbox.row.visible: inbox.tick()
+	if visible or inbox.queue.busy() or inbox.watching: inbox.tick()
 	if visible and not _check():
 		_stop()
 		send.disabled = true
@@ -249,18 +253,16 @@ func _process(_delta: float) -> void:
 func open() -> bool:
 	var paint: Control = panel.editor
 	if paint.busy() or not paint.host.paused: return panel._say("Pause and wait for PAINT.")
-	area = paint.selection
+	area = panel.area()
 	if not area.has_area() or area.size.x>128 or area.size.y>128:
 		return panel._say("Select a Play footprint up to 128 × 128. Local designs need 40 × 28.")
 	if not Rect2i(Vector2i.ZERO,paint.extent()).encloses(area): return panel._say("Select inside Play.")
 	cut = area.grow(1).intersection(Rect2i(Vector2i.ZERO,paint.extent()))
-	source_key = paint._source(paint._current())
+	source_key = panel.capture_key()
 	frozen = panel._all_locks()
-	if not paint._queue_capture("gen_context",cut,Vector2i.ZERO,source_key): return panel._say(paint._message)
 	_stamp += 1
-	paint._operation.completion = _captured.bind(_stamp,panel._ticket)
 	panel._say("Reading selection and neighbouring sockets…")
-	return true
+	return panel.read_area(cut,source_key,_captured.bind(_stamp,panel._ticket))
 
 
 func _captured(receipt: Dictionary, ticket: int, selection_ticket: int) -> void:
@@ -278,7 +280,8 @@ func _captured(receipt: Dictionary, ticket: int, selection_ticket: int) -> void:
 	var locks := []
 	for rect: Array in frozen:
 		if rect not in locks and area.intersects(Rect2i(rect[0],rect[1],rect[2],rect[3])): locks.append(rect)
-	scope.text = "Play · %d × %d at %d, %d · protected areas %d" % [area.size.x,area.size.y,area.position.x,area.position.y,locks.size()]
+	scope.text = "%s · %d × %d at %d, %d · %d locks" % [panel.target_plane().capitalize(),area.size.x,area.size.y,area.position.x,area.position.y,locks.size()]
+	scope.tooltip_text = scope.text
 	# Opening the window cannot send to any provider.
 	if engine_choice.selected>=2:
 		_engine(engine_choice.selected)
@@ -294,7 +297,8 @@ func _captured(receipt: Dictionary, ticket: int, selection_ticket: int) -> void:
 	else:
 		_clear()
 		info.text = "Select at least 40 × 28, or choose a source that fits this area."
-	popup_centered_clamped(Vector2i(842,505),0.96)
+	popup_centered_clamped(Vector2i(870,548),0.96)
+	inbox.captured()
 
 
 func _choose_source(index: int) -> void:
@@ -310,11 +314,13 @@ func _fits(asset: Dictionary) -> bool:
 
 
 func _clear() -> void:
+	inbox.shelf.clear_view()
 	for child: Node in parts.get_children():
 		parts.remove_child(child)
 		child.queue_free()
 	variants.clear()
 	_takes.clear()
+	changed = []
 	mix.clear()
 	picks.clear()
 	allowed.clear()
@@ -328,9 +334,11 @@ func _clear() -> void:
 	send.disabled = true
 
 func brief_options() -> Dictionary:
-	return {"role":role.selected,"reverse":reverse.button_pressed,"palette":palette.selected,
+	var options := {"role":role.selected,"reverse":reverse.button_pressed,"palette":palette.selected,
 		"clearance":int(clear_rows.value),"seed":int(seed_picker.value),
 		"context_sha256":var_to_bytes(current).hex_encode().sha256_text(),"locked":frozen}
+	if panel.target_plane()!="play": options.plane = panel.target_plane()
+	return options
 
 
 func generate() -> void:
@@ -357,10 +365,10 @@ func generate() -> void:
 
 
 func _placed_source() -> Dictionary:
-	var history: Array = panel.editor.bench.applied.get("art_receipts",[])
+	var history: Array = panel.receipts()
 	for i: int in range(history.size()-1,-1,-1):
 		var row: Dictionary = history[i]
-		if row.plane!="play" or row.target != [area.position.x,area.position.y]: continue
+		if row.plane!=panel.target_plane() or row.target != [area.position.x,area.position.y]: continue
 		if row.has("placed") and row.asset==source: return row
 		break
 	return {}
@@ -396,14 +404,14 @@ func compare_sources() -> void:
 	_update()
 
 
-func repair() -> void:
+func repair(direct := false) -> void:
 	if not _fits(source):
 		info.text = "The selected source needs %d × %d. Select a larger area." % source.brief.size
 		return
 	var active_ids: PackedInt32Array = panel.editor.host.simulation_worker.paint_materials()
 	for boxes: Array in source.parts.values():
 		for box: Array in boxes:
-			if box[4] not in active_ids or box[4] >= CyberMaterialAppearanceLut.BASE_RGBA8.size():
+			if CyberMaterialFinish.material_of(box[4]) not in active_ids or CyberMaterialFinish.material_of(box[4]) >= CyberMaterialAppearanceLut.BASE_RGBA8.size():
 				info.text = "A source material is unavailable in this runtime. Choose another source."
 				return
 	var repair_scope := _repair_keys.duplicate()
@@ -412,7 +420,7 @@ func repair() -> void:
 		info.text = "Check the parts to repair in Parts + art or Compare sources."
 		return
 	if engine_choice.selected>=2:
-		inbox.prepare(repair_scope)
+		inbox.prepare(repair_scope,direct)
 		return
 	if engine_choice.selected==1:
 		_request(repair_scope)
@@ -443,7 +451,7 @@ func _show(mode: String) -> void:
 	_fresh = true
 	var first: Dictionary = variants[0]
 	source_size = Vector2i(first.brief.size[0],first.brief.size[1])
-	blocks = panel.protection_mask(first,area.position)
+	blocks = panel.protection_mask(first,area.position,changed)
 	prior_placement = _placed_source() if mode in ["repair","refit"] else {}
 	for i: int in variants.size():
 		var asset: Dictionary = variants[i]
@@ -513,14 +521,14 @@ func _texture(asset: Dictionary, selected: Array, composed := false) -> ImageTex
 			if prior != owned[i]: locked = true
 			if not owned[i]: plane[i] = 0
 		elif prior: locked = true
-		var id := plane[i] if plane[i] and not locked else CyberMaterialFinish.material_of(prior)
+		var id := CyberMaterialFinish.material_of(plane[i] if plane[i] and not locked else prior)
 		if composed: visible_plane[i] = id
 		var color := Color("14202e") if ((x/6+y/6)%2) else Color("101a25")
 		if id>0 and id<CyberMaterialAppearanceLut.BASE_RGBA8.size():
 			color = Color.hex(CyberMaterialAppearanceLut.BASE_RGBA8[id])
 			color.a = 1.0
-			if y==0 or plane[i-source_size.x]!=id: color = color.lightened(.17)
-			elif x==0 or plane[i-1]!=id: color = color.darkened(.16)
+			if y==0 or CyberMaterialFinish.material_of(plane[i-source_size.x])!=id: color = color.lightened(.17)
+			elif x==0 or CyberMaterialFinish.material_of(plane[i-1])!=id: color = color.darkened(.16)
 		if locked:
 			color = color.lerp(Color("f49a4d"),.54 if (x+y)%4<2 else .26)
 		image.set_pixel(x,y,color)
@@ -600,7 +608,7 @@ func use_mix() -> void:
 	var rows := variants.duplicate()
 	if last_mode=="repair": rows.append(source)
 	rows.append_array(_takes)
-	if not panel.keep_mix(mix,rows,_enabled()):
+	if not panel.keep_mix(mix,rows,_enabled(),changed):
 		info.text = panel.status.text
 		return
 	switcher.clear()
@@ -617,7 +625,7 @@ func stage() -> bool:
 	rows.append_array(_takes)
 	if not original.is_empty() and original not in rows: rows.append(original)
 	var selected := _enabled()
-	if not panel.try_mix(mix,rows,selected,variants,original,not prior_placement.is_empty()):
+	if not panel.try_mix(mix,rows,selected,variants,original,not prior_placement.is_empty(),changed):
 		info.text = panel.status.text
 		return false
 	hide()

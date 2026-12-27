@@ -215,7 +215,7 @@ func design(request: Dictionary, slot: int, source: PackedInt32Array, capture: R
 	var shields := []
 	if request.clearance: shields.append([0,h,w,height-h])
 	if portal: shields.append([11,8+mini(w/4,h/3),w-22,h-8-mini(w/4,h/3)])
-	var brief := {"role":ROLES[role],"size":[w,height],"plane":"play",
+	var brief := {"role":ROLES[role],"size":[w,height],"plane":request.get("plane","play"),
 		"orientation":"west" if facing else "east","sockets":[[0,left],[w-1,right]],
 		"clearance":"Keep %d bottom rows open. Respect the protected rectangles." % request.clearance,
 		"protect":shields,"vary":"Wear, fittings and signal pattern. Keep both couplings fixed."}

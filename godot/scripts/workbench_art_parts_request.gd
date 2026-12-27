@@ -45,7 +45,8 @@ func prepare(window: Window, profile: Dictionary, direction: String, scope: Arra
 		if material and material in materials: palette[material] = window.panel.editor.host.material_name(material)
 	for boxes: Array in parent.get("parts",{}).values():
 		for box: Array in boxes:
-			if box[4] in materials: palette[box[4]] = window.panel.editor.host.material_name(box[4])
+			var id := CyberMaterialFinish.material_of(box[4])
+			if id in materials: palette[id] = window.panel.editor.host.material_name(id)
 	materials = PackedInt32Array(palette.keys())
 	var scene := Foundry.pack(window.current,cut.size)
 	for box: Array in scene:
@@ -62,6 +63,7 @@ func prepare(window: Window, profile: Dictionary, direction: String, scope: Arra
 	var data := {"brief":brief,"direction":direction,"keys":keys,"materials":palette,
 		"locked":locks,"seed_hint":local.seed,"palette":Foundry.STYLES[window.palette.selected],
 		"current_xywh_id_finish":scene,"operation":"repair" if repair else "propose"}
+	if not repair: brief.plane = window.panel.target_plane()
 	if repair:
 		data.source = parent.parts
 		data.order = parent.order

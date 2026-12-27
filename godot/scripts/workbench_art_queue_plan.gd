@@ -19,17 +19,20 @@ var note := ""
 var states := []
 var attachment := 0
 var recipe := {}
+var changed := []
+var changed_count := 0
+const Context = preload("res://scripts/workbench_art_context.gd")
 
 
-func build(sheet: Window, batch: String, tier: String, scope: Array, edge: int, count: int) -> bool:
+func build(sheet: Window, batch: String, tier: String, scope: Array, edge: int, count: int, options: Dictionary = {}) -> bool:
 	note = ""
 	plan = {}
 	var words := String(sheet.direction.text).strip_edges()
 	if words.is_empty():
 		note = "Describe what should fit here."
 		return false
-	if not tier in MODELS or edge<0 or edge>=EDGES.size() or count<1 or count>3:
-		note = "Choose a queue, mounting edge and one to three takes."
+	if not tier in MODELS or edge<0 or edge>=EDGES.size() or count<1:
+		note = "Choose a queue, mounting edge and at least one take."
 		return false
 	var layout := {}
 	if scope.is_empty() and sheet.role.selected==Foundry.ROLES.size():
@@ -44,20 +47,19 @@ func build(sheet: Window, batch: String, tier: String, scope: Array, edge: int, 
 	var data: Dictionary = JSON.parse_string(request.prompt)
 	var shape := Vector2i(sheet.area.size)
 	if scope.is_empty():
-		var x := shape.x-1
 		var y := shape.y-1-int(sheet.clear_rows.value)
-		var pair := [shape.x/6,x-shape.x/6]
-		match edge:
-			0,1:
-				var at := y if edge==0 else 0
-				request.brief.sockets = [[pair[0],at],[pair[1],at]]
-			2,3:
-				var at := 0 if edge==2 else x
-				request.brief.sockets = [[at,y/4],[at,y-y/4]]
-		if edge==5: request.brief.sockets = []
+		request.brief.sockets = preload("res://scripts/workbench_art_mount.gd").automatic(sheet,edge)
 		request.brief.vary = EDGES[edge]+" mount. Keep the sockets fixed. Vary casing, exposed mechanism and service lighting."
 		if not layout.is_empty():
 			request.brief.vary = EDGES[edge]+" mount. Vary the shape and detailing of the named parts. Keep sockets fixed."
+		request.brief.plane = sheet.panel.target_plane()
+		if not options.get("sockets",[]).is_empty():
+			request.brief.sockets = options.sockets
+		for point: Array in request.brief.sockets:
+			if not Record._point(point,Vector2i(shape.x,y+1)):
+				note = "Sockets must lie inside usable cells."
+				return false
+		if not options.get("vary","").is_empty(): request.brief.vary = options.vary
 		data.brief = request.brief
 		data.order = request.keys
 	data.at = request.settings.origin
@@ -67,14 +69,27 @@ func build(sheet: Window, batch: String, tier: String, scope: Array, edge: int, 
 	if not scope.is_empty():
 		data.parent_sha256 = Foundry.identifier(request.parent)
 		data.parent_key = Foundry.key(request.parent)
+	if not options.is_empty():
+		data.revision = options.revision
+		data.series = options.series
+		data.retry_of = options.get("retry_of","")
 	recipe = data
 	plan = {"model":MODELS[tier],"lanes":1,"request_cap":4096,"jobs":[]}
+	var guide := GUIDE
+	if not options.is_empty():
+		plan.erase("request_cap")
+		plan.lanes = options.get("lanes",1)
+		guide = guide.replace("Fewer than 55 total rectangles.","Use as many steps as the contour needs. Prefer connected four-neighbour shapes that touch the chosen sockets. Keep light sources small because neon blooms.")
 	for i: int in count:
-		var job := {"id":batch+"-"+["a","b","c"][i],"kind":"scene","width":request.brief.size[0],
+		var label: String = options.get("take","")
+		if label.is_empty(): label = TAKES[i%TAKES.size()] if scope.is_empty() else ["Contrast the rim","Aged and dark","Freshly faced"][i%3]
+		if i>=3: label += " · study %d, vary silhouette and assembly"%[i+1]
+		var suffix: String = ["a","b","c"][i] if count<=3 else "%02d"%(i+1)
+		var job := {"id":batch+"-"+suffix,"kind":"scene","width":request.brief.size[0],
 			"height":request.brief.size[1],"size":int(request.brief.size.max()),"family":request.brief.role,
-			"variant":TAKES[i],"guide":GUIDE}
+			"variant":TAKES[i] if options.is_empty() and i<3 else label,"guide":guide}
 		var packet := data.duplicate(true)
-		packet.take = TAKES[i] if scope.is_empty() else ["Contrast the rim","Aged and dark","Freshly faced"][i]
+		packet.take = label
 		job.prompt = JSON.stringify(packet)
 		plan.jobs.append(job)
 	return true
@@ -103,17 +118,30 @@ func _layout(sheet: Window) -> Dictionary:
 func decode(report: Dictionary) -> Array:
 	var admitted := []
 	states.clear()
+	var manifest := {}
+	for job: Dictionary in plan.jobs: manifest[job.id] = job
 	for entry: Dictionary in report.jobs:
 		var state := {"id":entry.id,"state":entry.state,"error":entry.error}
 		states.append(state)
 		if entry.state!="completed": continue
 		var api: Dictionary = entry.api
 		var job: Dictionary = entry.job
-		var match_job: Array = plan.jobs.filter(func(r: Dictionary) -> bool: return r.id==entry.id)
-		if match_job.size()!=1 or match_job[0].prompt!=job.prompt or match_job[0].guide!=job.guide:
+		var expected: Dictionary = manifest.get(entry.id,{})
+		if expected.get("prompt")!=job.prompt or expected.get("guide")!=job.guide:
 			state.state = "rejected"
 			state.error = "Request content changed."
 			continue
+		if recipe.has("revision"):
+			var data: Variant = JSON.parse_string(job.prompt)
+			if not data is Dictionary or not data.get("take") is String:
+				state.state = "rejected"
+				state.error = "Invalid job recipe."
+				continue
+			data.take = recipe.take
+			if data!=recipe:
+				state.state = "rejected"
+				state.error = "Different footprint, source or recipe in the same batch."
+				continue
 		var receipt := {"provider_id":api.get("provider_id",""),"usage":{}}
 		for key: String in ["input_tokens","output_tokens","usage"]:
 			if api.has(key): receipt.usage[key]=api[key]
@@ -147,6 +175,8 @@ func decode(report: Dictionary) -> Array:
 # A saved prompt supplies form defaults only. It cannot authorize a new send.
 func restore(sheet: Window, batch: String, tier: String, original: Dictionary) -> bool:
 	var data: Variant = JSON.parse_string(original.jobs[0].prompt)
+	if data is Dictionary and data.has("revision") and data.get("series") is String and Record._number(data.revision,1,2147483647):
+		return Context.restore(self,sheet,original,data)
 	note = "Not a Parts + art request for this selection. Check the batch and tier."
 	if not data is Dictionary or not data.get("controls") is Array or data.controls.size()!=5: return false
 	var c: Array = data.controls
