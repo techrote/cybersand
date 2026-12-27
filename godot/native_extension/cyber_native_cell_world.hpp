@@ -915,7 +915,7 @@ private:
     void retain_previous_body_states() noexcept;
     static std::size_t parse_body_state_values(BodyStates& out, const PackedFloat32Array& states,
         bool strict, std::size_t clear_high_water = cybersand::World::kMaximumTransientBodies);
-    [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_cells(const PackedByteArray& cells, Vector2i extent);
+    [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_cells(const cybersand::World& world, Vector2i extent);
     // The same packed tiles from World::copy_hard_surface_bits rows.
     [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_rows(std::span<const std::uint64_t> rows, Vector2i extent);
     // Diagnostic: the chunk packet rebuilt in full from the display projection.

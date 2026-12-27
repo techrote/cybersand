@@ -1664,12 +1664,12 @@ bool CyberNativeCellWorld::object_shard_set_rubble_keep(int crushed, int shed, i
     return true;
 }
 bool CyberNativeCellWorld::set_swift_fall(int material, int fall, int level) {
-    if (world_ == nullptr || world_->has_failed() || material <= 0 || material > 255 || fall < 0 || level < 0 ||
+    if (world_ == nullptr || world_->has_failed() || material <= 0 || material >= static_cast<int>(cybersand::kMaterialCapacity) || fall < 0 || level < 0 ||
         fall > cybersand::World::kSwiftReach || level > cybersand::World::kSwiftReach || !cybersand::valid_material(static_cast<std::uint16_t>(material))) return false;
     return world_->set_swift_fall(static_cast<cybersand::Material>(material), static_cast<std::uint8_t>(fall), static_cast<std::uint8_t>(level));
 }
 bool CyberNativeCellWorld::set_head_flow(int material, int readiness) {
-    if (world_ == nullptr || world_->has_failed() || material <= 0 || material > 255 || readiness < 0 ||
+    if (world_ == nullptr || world_->has_failed() || material <= 0 || material >= static_cast<int>(cybersand::kMaterialCapacity) || readiness < 0 ||
         readiness > cybersand::World::kHeadFlowMaximum || !cybersand::valid_material(static_cast<std::uint16_t>(material))) return false;
     return world_->set_head_flow(static_cast<cybersand::Material>(material), static_cast<std::uint8_t>(readiness));
 }
@@ -2040,13 +2040,13 @@ void CyberNativeCellWorld::emit_disc(std::int64_t centre_x, std::int64_t centre_
                                      std::int64_t radius, std::int64_t material_id,
                                      std::int64_t emission_flags) try {
     if (mechanical_mutation_fenced()) return;
-    // A paint value is a material ID, or that ID with an authored look in the next byte.
+    // Placement carries a uint16 material and an independent cosmetic finish byte.
     if (world_ == nullptr || world_->has_failed() || radius < 0 || radius > 128 ||
         !cybersand::material_finish::valid_value(material_id)) {
         return;
     }
-    const auto look = static_cast<std::uint8_t>(material_id >> 8);
-    material_id &= 255;
+    const auto look = static_cast<std::uint8_t>(material_id >> 16);
+    material_id &= 65535;
     // Clip the brush's possible intersection before adding offsets to arbitrary
     // int64 input. Even a centre far outside the canvas must not overflow.
     if (centre_x < -radius || centre_y < -radius ||
@@ -2801,8 +2801,8 @@ std::int64_t CyberNativeCellWorld::stored_material_at(std::int64_t x, std::int64
 
 std::int64_t CyberNativeCellWorld::stored_paint_value_at(std::int64_t x, std::int64_t y) const {
     if (world_ == nullptr || !in_bounds(x, y)) return static_cast<std::int64_t>(cybersand::Material::Wall);
-    return static_cast<std::int64_t>(world_->stored_material(x, y)) |
-        (static_cast<std::int64_t>(world_->stored_finish(x, y)) << 8);
+    const auto id = world_->stored_material(x, y);
+    return static_cast<std::int64_t>(id) | (static_cast<std::int64_t>(world_->stored_finish(x, y)) << 16);
 }
 
 std::int64_t CyberNativeCellWorld::get_finish_revision() const {
@@ -2856,7 +2856,7 @@ Dictionary CyberNativeCellWorld::capture_stored_material_slice(Rect2i region,
     if (width <= 0 || height <= 0 || width > 2048 || height > 2048 ||
         width * height > 262144 || first < 0 || first >= width * height ||
         maximum_cells <= 0 || maximum_cells > 4096 ||
-        protected_regions.size() > 64 || source_allowed.size() > 256)
+        protected_regions.size() > 64 || source_allowed.size() > static_cast<std::int64_t>(cybersand::kMaterialCapacity))
         return refuse("Invalid bounded native capture slice.");
     if (region.position.x < 0 || region.position.y < 0 ||
         static_cast<std::int64_t>(region.position.x) + width > extent_.x ||
@@ -2872,9 +2872,9 @@ Dictionary CyberNativeCellWorld::capture_stored_material_slice(Rect2i region,
         if (guard.size.x < 0 || guard.size.y < 0)
             return refuse("Invalid protection rectangle.");
     }
-    std::array<bool, 256> allowed{};
+    std::array<bool, cybersand::kMaterialCapacity> allowed{};
     for (const auto material : source_allowed)
-        if (material >= 0 && material < 256) allowed[static_cast<std::size_t>(material)] = true;
+        if (material >= 0 && static_cast<std::size_t>(material) < allowed.size()) allowed[static_cast<std::size_t>(material)] = true;
     const auto count = std::min(maximum_cells, width * height - first);
     PackedInt32Array materials;
     materials.resize(count);
@@ -2904,7 +2904,7 @@ Dictionary CyberNativeCellWorld::capture_stored_material_slice(Rect2i region,
             result["checked"] = i;
             return refuse("Source material is protected by this caller's policy.");
         }
-        destination[i] = before | (static_cast<std::int32_t>(world_->stored_finish(x, y)) << 8);
+        destination[i] = before | (static_cast<std::int32_t>(world_->stored_finish(x, y)) << 16);
     }
     result["checked"] = count;
     result["materials"] = materials;
@@ -3017,7 +3017,7 @@ Dictionary CyberNativeCellWorld::paint_authoring_slice_v1(const Dictionary& requ
     const Array protected_rects = request["protected"];
     const bool paint_allowed = request["paint_allowed"];
     const bool erase_allowed = request["erase_allowed"];
-    if (allowed.size() != 256 || source_allowed.size() > 256 ||
+    if (allowed.size() != static_cast<std::int64_t>(cybersand::kMaterialCapacity) || source_allowed.size() > static_cast<std::int64_t>(cybersand::kMaterialCapacity) ||
         protected_rects.size() > 64 ||
         (mode == 0 && (!cells.is_empty() || !expected.is_empty())) ||
         (mode != 0 && cells.size() != 3 * length) ||
@@ -3044,11 +3044,11 @@ Dictionary CyberNativeCellWorld::paint_authoring_slice_v1(const Dictionary& requ
             guards[static_cast<std::size_t>(i)].size.y < 0)
             return finish(fail_phase, "Invalid protection rectangle.");
     }
-    std::array<bool, 256> source_mask{};
+    std::array<bool, cybersand::kMaterialCapacity> source_mask{};
     if (source_allowed.is_empty()) source_mask.fill(true);
     for (std::int64_t i = 0; i < source_allowed.size(); ++i) {
         const auto id = source_allowed[i];
-        if (id >= 0 && id < 256) source_mask[static_cast<std::size_t>(id)] = true;
+        if (id >= 0 && static_cast<std::size_t>(id) < source_mask.size()) source_mask[static_cast<std::size_t>(id)] = true;
     }
     values.resize(length);
     auto* out = values.ptrw();
@@ -3119,7 +3119,7 @@ Dictionary CyberNativeCellWorld::paint_authoring_slice_v1(const Dictionary& requ
             return finish(fail_phase, "Move or remove the body before editing or copying its covered cells.");
         const auto before = static_cast<std::int64_t>(
             cached ? row_materials[row_index] : world_->stored_material(x,y)) |
-            (static_cast<std::int64_t>(world_->stored_finish(x,y)) << 8);
+            (static_cast<std::int64_t>(world_->stored_finish(x, y)) << 16);
         if (mode == 2 && before != expected_ids[i])
             return finish("invalidated", "A source cell changed after preflight.");
         std::int64_t desired = 0;
@@ -3133,11 +3133,12 @@ Dictionary CyberNativeCellWorld::paint_authoring_slice_v1(const Dictionary& requ
                 return finish(fail_phase, mode == 2 ?
                     "The installed scenario changed its painting permission." :
                     "The installed scenario does not allow this painting tool.");
-            if (!cybersand::material_finish::valid_value(desired) || material_mask[desired & 255] == 0)
+            if (!cybersand::material_finish::valid_value(desired) || material_mask[desired & 65535] == 0)
                 return finish(fail_phase, "Material is not supported by the loaded native runtime.");
         }
         if (mode != 2) {
-            if (!source_mask[static_cast<std::size_t>(before & 255)])
+            if (static_cast<std::size_t>(before & 65535) >= source_mask.size() ||
+                !source_mask[static_cast<std::size_t>(before & 65535)])
                 return finish("refused", "Source material is protected by this caller's policy.");
             if (!expected.is_empty() && before != expected_ids[i])
                 return finish("refused", "Undo source material changed; operation was not applied.");
@@ -3663,8 +3664,8 @@ PackedInt32Array CyberNativeCellWorld::get_hard_surface_chunk_rectangles() const
 
 PackedInt32Array CyberNativeCellWorld::diagnostic_full_hard_surface_chunk_rectangles() const try {
     if (world_ == nullptr || has_failed()) return {};
-    if (render_cells_revision_ != revision_) refresh_render_cells();
-    return hard_surface_chunks_from_cells(render_cells_, extent_);
+    // Compare the independent full scan against the incremental collider using full IDs.
+    return hard_surface_chunks_from_cells(*world_, extent_);
 } catch (const std::exception& error) {
     record_native_failure("diagnostic_full_hard_surface_chunk_rectangles", error.what());
     return {};
@@ -3688,9 +3689,7 @@ Dictionary CyberNativeCellWorld::diagnostic_hard_surface_packet_stats() const {
     return out;
 }
 
-PackedInt32Array CyberNativeCellWorld::hard_surface_chunks_from_cells(const PackedByteArray& material_cells, Vector2i canvas) {
-    if (material_cells.size() != static_cast<std::int64_t>(canvas.x) * canvas.y)
-        throw std::invalid_argument("Finite material projection has an invalid size");
+PackedInt32Array CyberNativeCellWorld::hard_surface_chunks_from_cells(const cybersand::World& world, Vector2i canvas) {
     // Collision chunks are intentionally smaller than storage chunks. The
     // main-thread PhysicsServer budget can stop only between complete chunks,
     // so 64x64 bounds a pathological fragmented replacement far better than
@@ -3698,19 +3697,18 @@ PackedInt32Array CyberNativeCellWorld::hard_surface_chunks_from_cells(const Pack
     if (canvas.x <= 0 || canvas.y <= 0 || canvas.x % 64 || canvas.y % 64)
         throw std::invalid_argument("Invalid terrain chunk extent");
     static const auto hard = [] {
-        std::array<bool, 256> table{};
-        for (std::size_t id = 0; id < table.size(); ++id)
+        std::array<bool, cybersand::kMaterialCapacity> table{};
+        for (std::size_t id = 0; id < cybersand::kMaterialDefinitions.size(); ++id)
             table[id] = cybersand::MaterialRules::is_hard_surface(static_cast<cybersand::Material>(id));
         return table;
     }();
     const auto words = static_cast<std::size_t>(canvas.x / 64);
     std::vector<std::uint64_t> rows(words * static_cast<std::size_t>(canvas.y), 0U);
-    const auto* cells = material_cells.ptr();
     for (std::int64_t y = 0; y < canvas.y; ++y) {
         auto* row = rows.data() + static_cast<std::size_t>(y) * words;
-        const auto* source = cells + y * canvas.x;
         for (std::int64_t x = 0; x < canvas.x; ++x)
-            if (hard[source[x]]) row[static_cast<std::size_t>(x) / 64U] |= std::uint64_t{1} << (x % 64);
+            if (hard[static_cast<std::uint16_t>(world.stored_material(x, y))])
+                row[static_cast<std::size_t>(x) / 64U] |= std::uint64_t{1} << (x % 64);
     }
     return hard_surface_chunks_from_rows(rows, canvas);
 }
@@ -4205,8 +4203,8 @@ bool CyberNativeCellWorld::diagnostic_fill_rect(Vector2i origin, Vector2i size,
         size.x < 1 || size.y < 1 || size.x > extent_.x || size.y > extent_.y ||
         !in_bounds(origin.x, origin.y) || !in_bounds(static_cast<std::int64_t>(origin.x) + size.x - 1,
                                                    static_cast<std::int64_t>(origin.y) + size.y - 1)) return false;
-    const auto value = static_cast<cybersand::Material>(material & 255);
-    const auto look = static_cast<std::uint8_t>(material >> 8);
+    const auto value = static_cast<cybersand::Material>(material & 65535);
+    const auto look = static_cast<std::uint8_t>(material >> 16);
     if (world_->wave_flow_enabled() && value == cybersand::Material::Water && state_b != 0)
         return false; // Do not report success for an unsupported coherent write.
     const auto state_a = value == cybersand::Material::Water
