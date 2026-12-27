@@ -273,9 +273,11 @@ func show_material_proof(id: String, cells: PackedInt32Array) -> bool:
 	var sample: Image = surface.cell_image.duplicate()
 	var area := Rect2i(Vector2i.ZERO, sample.get_size())
 	for i: int in range(0,cells.size(),3):
-		if not area.has_point(Vector2i(cells[i],cells[i+1])) or cells[i+2] < 1 or cells[i+2] > 255:
+		if not area.has_point(Vector2i(cells[i],cells[i+1])) or cells[i+2] < 1 or cells[i+2] >= preload("res://scripts/microscenario_contract.gd").MATERIAL_COUNT:
 			return false
-		sample.set_pixel(cells[i],cells[i+1],Color8(cells[i+2],0,0))
+		var id_value := cells[i+2]
+		if id_value > 255 and sample.get_format() != Image.FORMAT_RGBA8: sample.convert(Image.FORMAT_RGBA8)
+		sample.set_pixel(cells[i],cells[i+1],Color8(id_value&255,0,id_value>>8))
 	_proof_texture = ImageTexture.create_from_image(sample)
 	if _proof_texture == null: return false
 	_proof_plane = id
@@ -300,7 +302,7 @@ func apply_layer_packet(id: String, packet: Dictionary) -> bool:
 	if not packet.get("owner_id") is String or typeof(packet.get("reset_generation")) != TYPE_INT \
 			or typeof(packet.get("revision")) != TYPE_INT:
 		return _packet_reject("Decorative packet identity types are invalid")
-	if typeof(packet.get("channels")) != TYPE_INT or packet.channels != 2 \
+	if typeof(packet.get("channels")) != TYPE_INT or packet.channels not in [2,4] \
 			or typeof(packet.get("layer_tick")) != TYPE_INT or packet.layer_tick != 0:
 		return _packet_reject("Static decorative publication requires RG8 and native tick zero")
 	if packet.has("failed") and (typeof(packet.failed) != TYPE_BOOL or packet.failed):
@@ -320,7 +322,7 @@ func apply_layer_packet(id: String, packet: Dictionary) -> bool:
 	# This static owner publishes complete bounded planes, including Empty. A
 	# truncated or empty publication cannot advance the visible revision witness.
 	if typeof(packet.get("full_refresh")) != TYPE_BOOL or not packet.full_refresh \
-			or not packet.get("cells") is PackedByteArray or packet.cells.size() != extent.x * extent.y * 2:
+			or not packet.get("cells") is PackedByteArray or packet.cells.size() != extent.x * extent.y * int(packet.channels):
 		return _packet_reject("Static decorative publication requires a complete material plane")
 	var previous: Dictionary = _accepted.get(id, {})
 	if not previous.is_empty() and packet.get("reset_generation") == previous.get("reset_generation"):
@@ -473,6 +475,7 @@ func diagnostics() -> Dictionary:
 	var layers := {}
 	var uploads: int = 0
 	var bytes: int = 0
+	var backing := 0
 	for id: String in REAR_IDS:
 		var info: Dictionary = _surfaces[id].diagnostics() if _surfaces.has(id) else {}
 		info["identity"] = _accepted.get(id, {}).duplicate(true)
@@ -482,12 +485,13 @@ func diagnostics() -> Dictionary:
 		layers[id] = info
 		uploads += int(info.get("upload_count", 0))
 		bytes += int(info.get("uploaded_bytes", 0))
+		backing += int(info.get("backing_bytes",0))
 	return {"prepared":_prepared, "enabled":_enabled, "extent":extent, "camera_origin":_origin,
 		"view_size":_view_size, "content_rect":_content, "play_effective_visible":effective_visible("play"),
 		"layers":layers, "full_rg8_uploads":uploads, "full_rg8_uploaded_bytes":bytes,
 		"rejected_packets":_rejected_packets, "last_error":last_error,
 		"additional_native_play_worlds":0, "additional_play_texture_uploads":0,
-		"decorative_surface_count":_surfaces.size(), "decorative_rg8_capacity_bytes":extent.x * extent.y * 2 * _surfaces.size(),
+		"decorative_surface_count":_surfaces.size(), "decorative_backing_bytes":backing, "decorative_rg8_capacity_bytes":extent.x * extent.y * 2 * _surfaces.size(),
 		"decorative_rgba_capacity_bytes":extent.x * extent.y * 4 * _surfaces.size(),
 		"play_texture_instance_id":_view.texture.get_instance_id() if is_instance_valid(_view) and _view.texture != null else 0,
 		"original_shader_instance_id":_original_shader.get_instance_id() if _original_shader != null else 0,

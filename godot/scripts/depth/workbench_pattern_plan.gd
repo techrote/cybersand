@@ -51,9 +51,9 @@ class Raster:
 		if material == 0:
 			transparent += 1
 			return
-		# A linear cell address and a validated material byte. This keeps a
+		# A linear cell address and a validated paint value. This keeps a
 		# long diagonal sparse even when its bounding box spans the canvas.
-		writes.append(((cell.y * width + cell.x) << 8) | material)
+		writes.append(((cell.y * width + cell.x) << 24) | material)
 
 	func result(bounds: Rect2i, ribbon: bool) -> Dictionary:
 		# PaintHistory requires strictly increasing row-major addresses.
@@ -61,11 +61,11 @@ class Raster:
 		var cells := PackedInt32Array()
 		cells.resize(writes.size() * 3)
 		for i: int in writes.size():
-			var index := writes[i] >> 8
+			var index := writes[i] >> 24
 			cells[3*i] = index % width
 			@warning_ignore("integer_division")
 			cells[3*i + 1] = index / width
-			cells[3*i + 2] = writes[i] & 255
+			cells[3*i + 2] = writes[i] & 0xffffff
 		return {"ok":not cells.is_empty(), "error":"Only protected or transparent cells." if cells.is_empty() else "",
 			"cells":cells, "bounds":bounds, "masked":masked, "transparent":transparent}
 

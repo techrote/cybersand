@@ -37,7 +37,7 @@ static func from_module(module: Dictionary, plane: String, options: Dictionary, 
 	var palette: Variant = options.get("palette", {})
 	if not palette is Dictionary: return Module.failure("Invalid native material-role mapping.")
 	for material: Variant in palette.values():
-		if not Module.integer(material, 1, 255): return Module.failure("Invalid native material-role replacement.")
+		if not Module.integer(material, 1, 65535): return Module.failure("Invalid native material-role replacement.")
 		materials[int(material)] = true
 	var allowed: Array = materials.keys(); allowed.sort()
 	var source_sha := str(module.provenance.get("source_sha256", module.content_sha256))
@@ -127,10 +127,10 @@ static func compile(raw: Variant, admitted: PackedInt32Array) -> Dictionary:
 		for dependency: Variant in item.depends_on:
 			if not Module.identifier(dependency) or not stage_ids.has(dependency) or seen_dependencies.has(dependency): return Module.failure("Dependencies must refer uniquely to earlier stages; hidden or skipped work cannot count as completed.")
 			seen_dependencies[dependency] = true
-		if not item.allowed_materials is Array or item.allowed_materials.is_empty() or item.allowed_materials.size() > 256: return Module.failure("Stage must declare a bounded native material palette.")
+		if not item.allowed_materials is Array or item.allowed_materials.is_empty() or item.allowed_materials.size() > 65536: return Module.failure("Stage must declare a bounded native material palette.")
 		var seen_materials: Dictionary = {}
 		for material: Variant in item.allowed_materials:
-			if not Module.integer(material, 0, 255) or int(material) not in admitted or seen_materials.has(int(material)): return Module.failure("Stage palette contains an unknown or repeated native material.")
+			if not Module.integer(material, 0, 65535) or int(material) not in admitted or seen_materials.has(int(material)): return Module.failure("Stage palette contains an unknown or repeated native material.")
 			seen_materials[int(material)] = true
 		if not item.protected_regions is Array or item.protected_regions.size() > 64 or not item.placements is Array or item.placements.is_empty() or item.placements.size() > 128: return Module.failure("Stage protection or placement count exceeds its bounds.")
 		for guard: Variant in item.protected_regions:

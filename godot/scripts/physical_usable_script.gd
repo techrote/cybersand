@@ -278,7 +278,7 @@ func _target(observation: Dictionary, definition: Dictionary, origin: Vector2) -
 		return fallback
 	var size: Vector2i = patch.size
 	var materials: Variant = patch.get("materials", PackedByteArray())
-	if not materials is PackedByteArray or size.x < 1 or size.y < 1 \
+	if (not materials is PackedByteArray and not materials is PackedInt32Array) or size.x < 1 or size.y < 1 \
 		or size.x * size.y > MAX_PATCH_CELLS or materials.size() != size.x * size.y:
 		return fallback
 	var operation: String = str(definition.get("operation", ""))

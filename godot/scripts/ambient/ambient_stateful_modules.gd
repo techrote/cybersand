@@ -1,5 +1,7 @@
 extends RefCounted
 
+const MAX_CATALOGUE_MATERIAL_ID := preload("res://scripts/microscenario_contract.gd").MATERIAL_COUNT - 1
+
 # Pure value additions for AMBIENT-002. No live World, node, RID, peer policy
 # state or position setter is admitted. All local proposals are finite.
 const MAX_PEERS := 31 # Future copied-value seam; the current host supplies at most seven.
@@ -49,7 +51,7 @@ static func module_specs() -> Dictionary:
 					"type": "integer",
 					"default": 16,
 					"min": 1,
-					"max": 131,
+					"max": MAX_CATALOGUE_MATERIAL_ID,
 					"unit": "ID",
 					"description": "Stable native material ID; samples never use rendered colours."
 				},
@@ -219,7 +221,7 @@ static func module_specs() -> Dictionary:
 					"type": "integer",
 					"default": 16,
 					"min": 1,
-					"max": 131,
+					"max": MAX_CATALOGUE_MATERIAL_ID,
 					"unit": "ID",
 					"description": "Stable native material ID; samples never use rendered colours."
 				},
@@ -510,7 +512,7 @@ static func module_specs() -> Dictionary:
 					"type": "integer",
 					"default": 16,
 					"min": 1,
-					"max": 131,
+					"max": MAX_CATALOGUE_MATERIAL_ID,
 					"unit": "ID",
 					"description": "Stable native material ID; samples never use rendered colours."
 				},
@@ -1144,7 +1146,7 @@ static func module_specs() -> Dictionary:
 					"type": "integer",
 					"default": 16,
 					"min": 1,
-					"max": 131,
+					"max": MAX_CATALOGUE_MATERIAL_ID,
 					"unit": "ID",
 					"description": "Stable native material ID; samples never use rendered colours."
 				},

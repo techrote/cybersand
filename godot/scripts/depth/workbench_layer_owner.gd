@@ -31,6 +31,7 @@ var _operation_serial := 0
 var _session_id := Crypto.new().generate_random_bytes(16).hex_encode()
 var _native_materials := PackedInt32Array()
 var _snapshot_calls := 0
+var _wide_snapshot := false
 var _cache_hits := 0
 var _construction_usec := 0
 var _edit_usec := 0
@@ -150,12 +151,13 @@ func prepare(candidate: Dictionary, expected_generation: int = -1) -> Dictionary
 						Vector2i(rectangle[2], rectangle[3]), int(rectangle[4])):
 					return _error("Native preparation rejected the complete %s layout." % id)
 		if world.has_failed(): return _error("The candidate %s plane entered native quarantine." % id)
+		_wide_snapshot = _wide_ids(row)
 		var packet: Dictionary = _take_snapshot(world)
 		_snapshot_calls += 1
 		if bool(packet.get("failed", false)) or not packet.get("cells") is PackedByteArray \
 				or not packet.get("rectangles") is PackedInt32Array \
-				or packet.cells.size() != extent.x * extent.y * 2 \
-				or int(packet.get("channels", 0)) != 2 or not packet.get("full_refresh", false):
+				or int(packet.get("channels", 0)) != (4 if _wide_snapshot else 2) \
+				or packet.cells.size() != extent.x * extent.y * int(packet.channels) or not packet.get("full_refresh", false):
 			return _error("Native preparation did not publish a complete %s material plane." % id)
 		worlds[id] = world
 		packets[id] = _decorate(packet, id, scene, _generation + 1, 1)
@@ -338,8 +340,17 @@ func _make_executor() -> RefCounted:
 	return PaintExecutor.new()
 
 
+# Static owners are rebuilt solely from these authored rows. A finish on a
+# low ID does not require extra channels. A prior wide row hidden by a later
+# edit remains safe until a new revision or Undo no longer contains it.
+static func _wide_ids(row: Dictionary) -> bool:
+	for stamp: Array in row.rectangles:
+		if CyberMaterialFinish.material_of(int(stamp[-1])) > 255: return true
+	return false
+
+
 func _take_snapshot(world: Object) -> Dictionary:
-	var packet: Dictionary = world.take_render_snapshot(true)
+	var packet: Dictionary = world.take_render_snapshot(true,true) if _wide_snapshot else world.take_render_snapshot(true)
 	# A plane that carries authored looks publishes them beside its materials.
 	if world.has_method(&"get_finish_revision") and int(world.get_finish_revision()) > 0: packet["finish"] = world.copy_finish_plane()
 	return packet
@@ -517,9 +528,23 @@ func material_at(id: String, cell: Vector2i) -> int:
 	return int(_worlds[id].stored_material_at(cell.x, cell.y))
 
 
-# Every cell of a layer, one byte of material each. For a rule that reads the layer.
+# Growth anchors consume occupancy only. Preserve the compact path on old
+# maps. A wide ID such as 256 must count as occupied even though its low
+# byte alone would read as air. Do not reuse a stale dirty publication.
 func layer_materials(id: String) -> PackedByteArray:
-	return _worlds[id].get_cells() if _worlds.has(id) and not _failed.has(id) else PackedByteArray()
+	if not _worlds.has(id) or _failed.has(id): return PackedByteArray()
+	if not _wide_ids(Document.plane(_document,id)): return _worlds[id].get_cells()
+	var packet: Dictionary = _cache[id]
+	if _dirty.get(id,false):
+		_wide_snapshot = true
+		packet = _take_snapshot(_worlds[id])
+		_snapshot_calls += 1
+	if packet.get("failed",false) or packet.get("channels") != 4: return PackedByteArray()
+	var cells: PackedByteArray = packet.cells
+	var occupied := PackedByteArray()
+	occupied.resize(cells.size()/4)
+	for i: int in occupied.size(): occupied[i] = int(cells[i*4] != 0 or cells[i*4+2] != 0)
+	return occupied
 
 
 func snapshot_layer(id: String, force: bool = false) -> Dictionary:
@@ -527,6 +552,7 @@ func snapshot_layer(id: String, force: bool = false) -> Dictionary:
 	if _failed.has(id): return {"failed": true, "error": _failed[id], "layer_id": id,
 		"owner_id": _owner_id(id), "generation": _generation}
 	if _dirty.get(id, false):
+		_wide_snapshot = _wide_ids(Document.plane(_document,id))
 		var packet: Dictionary = _take_snapshot(_worlds[id])
 		_snapshot_calls += 1
 		if bool(packet.get("failed", false)):
@@ -540,7 +566,7 @@ func snapshot_layer(id: String, force: bool = false) -> Dictionary:
 		return {"failed": false, "unchanged": true, "layer_id": id, "owner_id": _owner_id(id),
 			"generation": _generation, "reset_generation": _generation,
 			"revision": int(Document.plane(_document, id).revision), "extent": Document.extent_of(_document),
-			"serial": int(_cache[id].serial), "channels": 2, "full_refresh": false,
+			"serial": int(_cache[id].serial), "channels": int(_cache[id].channels), "full_refresh": false,
 			"layer_tick": 0, "rectangles": PackedInt32Array(), "cells": PackedByteArray()}
 	_published[id] = true
 	return _copy_packet(_cache[id])
