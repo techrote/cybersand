@@ -135,7 +135,19 @@ function Get-RuntimeSha256 {
 $NativeHash = Get-RuntimeSha256 -Path $NativeDll
 $RapierHash = Get-RuntimeSha256 -Path $RapierDll
 $ExpectedNativeHash = [string]$provenance.sha256
-if (-not [string]::IsNullOrWhiteSpace($ExpectedNativeHash) -and
+$NativeSource = $provenance.source_commit
+$NativeKind = "retained"
+if ($NativeHash -eq "79940aaa03cbafa4904a9e010957bf1be933082ed31b3e38e6d23c3598f7cd74") {
+    # The local evaluator has a separate, exact source and build record.
+    # Launching must never compile, publish or substitute a native library.
+    $Verifier = Join-Path $PSScriptRoot "windows\material_district_native.py"
+    & python -I $Verifier --revision $CheckoutHead verify --dll $NativeDll
+    if ($LASTEXITCODE -ne 0) {
+        throw "The district evaluator DLL does not match this checkout. No rebuild was attempted."
+    }
+    $NativeSource = "d45fac6f61da1d3a2acc720bb920fcbb5503ddd3"
+    $NativeKind = "source-verified Windows evaluator"
+} elseif ([string]::IsNullOrWhiteSpace($ExpectedNativeHash) -or
     $NativeHash -ne $ExpectedNativeHash.ToLowerInvariant()) {
     throw "Retained CyberSand DLL hash does not match runtime-provenance.json. Expected $ExpectedNativeHash; found $NativeHash. No rebuild was attempted."
 }
@@ -147,9 +159,9 @@ Write-Host "  Godot          : $GodotVersion"
 Write-Host "  Godot exe      : $GodotExe"
 Write-Host "  version probe  : $GodotVersionProbe"
 Write-Host "  native runtime : $NativeHash"
-Write-Host "  native source  : $($provenance.source_commit)"
+Write-Host "  native source  : $NativeSource"
 Write-Host "  Rapier runtime : $RapierHash"
-Write-Host "  action         : launch retained runtime only; no rebuild or replacement"
+Write-Host "  action         : launch $NativeKind runtime only; no rebuild or replacement"
 
 if ($PrintIdentityOnly) {
     exit 0

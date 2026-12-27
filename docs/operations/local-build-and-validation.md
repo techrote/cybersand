@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Pinned source build entry points, Windows workspace wrappers, platform boundaries and freshness limits
 canonical-for: [build-entry-points, dependency-pins, build-freshness]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-27
 related-documents: [source-checkpoint-and-recovery.md, testing-validation-and-replay.md, web-threading.md, deepworks-exhibition.md, ../systems/depth-layers-and-parallax.md]
 ---
 
@@ -600,7 +600,8 @@ for import, 180 s per Godot runner, and rejects Godot error output even with exi
 **Current:** a source checkout can launch the retained desktop test project without
 the companion-workspace `dev.cmd`. Use a real Git clone with Git available on
 PATH; a downloaded GitHub source ZIP does not supply the required checkout identity.
-The native and Rapier Windows DLLs must contain materialized Git LFS bytes.
+The retained native and Rapier Windows DLLs must contain materialized Git LFS bytes.
+For the district preview use the separately verified native DLL described below.
 If cloning skipped LFS downloads (as permitted for the standalone World Art
 viewer), install Git LFS and run `git lfs pull` from the source root before launch.
 
@@ -616,7 +617,7 @@ It accepts an explicit `-Godot` path or `CYBERSAND_GODOT`; otherwise it searches
 the established `C:\Godot47` location. It requires exactly
 `4.7.stable.official.5b4e0cb0f`, verifies that the project, retained CyberSand
 Windows DLL/provenance file and Rapier Windows DLL are present, verifies the
-CyberSand DLL SHA-256 against `runtime-provenance.json`, and prints checkout,
+retained CyberSand DLL SHA-256 against `runtime-provenance.json`, and prints checkout,
 Godot and runtime identities before launch. The default action runs
 `godot/project.godot` through its configured `main.tscn`; `-Editor` opens the
 same project in the editor. `-PrintIdentityOnly` runs these same dependency,
@@ -634,6 +635,42 @@ builds keep compiler/source pin checks and identify their own tested outputs. Se
 checks. It still
 requires the exact godot-cpp revision. Inspect that checkout explicitly; a local
 validation build with this override is not bit-identical M11 reproduction.
+
+### District Windows preview
+
+The [local GCC build record](../../tools/windows/material_district_native.json)
+belongs to the draft only. It pins the DLL, all 20 objects, compiler, static
+archive, class profile and all 217 project files reported by GCC dependency
+scanning. It does not replace the hosted LLVM build or the LFS provenance.
+The source launcher recognizes the exact preview DLL and uses Python to
+verify every recorded project input against both the checkout and Git HEAD.
+A change to a compiled header fails the check, even with the original DLL.
+The default renderer is Vulkan Forward+. Pass `-Compatibility` for OpenGL.
+
+To reproduce in a separate checkout use Windows x64, the pinned godot-cpp
+revision `101ae38034304346a46ea9ea84ae156d3e860496`, SCons 4.10.1 available
+to Python and MinGW-Builds GCC 14.2.0 x86_64-posix-seh-rev2 on PATH. Use a
+clean godot-cpp checkout at `build/mat/godot-cpp`. The record includes the
+wheel and compiler digests. From the repository root in PowerShell run
+
+```powershell
+python tools/windows/material_district_native.py build --cxx (Get-Command g++.exe).Source --godot-cpp build/mat/godot-cpp --build-cpp
+python tools/windows/material_district_native.py verify --dll build/material-district-native/cybersand_native.windows.x86_64.dll
+```
+
+Omit `--build-cpp` to reuse the exact static archive. The script stages the
+extension separately and refuses to overwrite an existing build. To try it,
+keep the LFS copy in a separate checkout and place the verified file at
+`godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll`
+in the preview checkout only. Run `launch-desktop.cmd -PrintIdentityOnly`
+before launching. A checkout containing this DLL will show a local modification.
+Keep it out of commits. The portable evaluator carries its own verified copy.
+
+On 27 December the local build and a clean recompile of all objects linked
+with the recorded PE image base and build epoch produced identical bytes.
+The import table listed only Kernel32 and Windows Universal CRT APIs. The
+installed copy passed `-PrintIdentityOnly` for `921314e9f5`. Checking against
+`c0ed236f13` or supplying the earlier 235-slot DLL refused.
 
 ## Repository-native build and test commands
 
