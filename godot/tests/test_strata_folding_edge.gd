@@ -21,6 +21,22 @@ func _initialize() -> void:
 				quit(1)
 				return
 			checks += 2
+		# The release pass stores five contacts as bits. For every subset
+		# the median must still point to one surviving fastener.
+		for mask: int in range(32):
+			var live: Array[int] = []
+			retained.fill(Color.BLACK)
+			for k: int in 5:
+				if mask & (1<<k):
+					live.append(k)
+					retained.set_pixel(7,8+(k+1)*8/6,paint)
+			var seam := Falling.connection(original,retained,SIZE,SIZE)
+			var expected := Vector2i.ZERO if live.is_empty() else Vector2i(1,live[live.size()/2]+2)
+			if seam.width != live.size() or seam.pivot != expected:
+				push_error("Wrong hinge for contact mask %d: %s" % [mask,seam])
+				quit(1)
+				return
+			checks += 1
 		retained.fill(Color.BLACK)
 		retained.set_pixel(7,9,paint)
 		retained.set_pixel(7,14,paint)

@@ -11,6 +11,7 @@ const ROOM := 1024 # Pieces in the air at once; the oldest makes way.
 var _whole: CyberDepthLayerSurface
 var _attached: Image
 var _next := 0
+var _play_shift := Vector2.ZERO
 var _air: Array[Vector2i] = [] # Instance and the turn it is gone.
 var _rivets := {} # Slot to one observed connection and release turn.
 const FREE := 31 # Longer than any tear. Low five bits store an earlier break.
@@ -22,11 +23,20 @@ static func _panel() -> ArrayMesh:
 	var vertices := PackedVector2Array()
 	var uvs := PackedVector2Array()
 	var indices := PackedInt32Array()
-	for part: int in 4:
-		for p: Vector2 in [Vector2(-0.5,-0.5),Vector2(0.5,-0.5),Vector2(0.5,0.5),Vector2(-0.5,0.5)]:
-			vertices.append(p)
-			uvs.append(Vector2(part,0))
-		for index: int in [0,1,2,0,2,3]: indices.append(4*part+index)
+	# Two connected skins across the same crease, then the three flecks.
+	# Keep authored coordinates at every vertex. Otherwise the grain slides
+	# across the bend, particularly on narrow painted beams.
+	for part: int in range(-1,4):
+		var spans := 4 if part <= 0 else 1
+		var base := vertices.size()
+		for y: int in spans+1:
+			for x: int in spans+1:
+				vertices.append(Vector2(x,y)/spans-Vector2(0.5,0.5))
+				uvs.append(Vector2(part,0))
+				if x < spans and y < spans:
+					var a := base+y*(spans+1)+x
+					var b := a+spans+1
+					indices.append_array(PackedInt32Array([a,a+1,b,b,a+1,b+1]))
 	var data := []
 	data.resize(Mesh.ARRAY_MAX)
 	data[Mesh.ARRAY_VERTEX] = vertices
@@ -37,7 +47,7 @@ static func _panel() -> ArrayMesh:
 	return mesh_
 
 
-func mount(source: CyberDepthLayerSurface, extent: Vector2i) -> void:
+func mount(source: CyberDepthLayerSurface, extent: Vector2i, shadow: Texture2D = null) -> void:
 	_whole = Surface.new()
 	add_child(_whole)
 	_whole.configure(source.layer_id,true,extent,extent)
@@ -49,11 +59,16 @@ func mount(source: CyberDepthLayerSurface, extent: Vector2i) -> void:
 	multimesh.use_custom_data = true
 	multimesh.mesh = _panel()
 	multimesh.instance_count = ROOM
+	multimesh.visible_instance_count = 1 # Warm the pipeline before any cut.
 	for i: int in ROOM:
 		multimesh.set_instance_transform_2d(i,Transform2D.IDENTITY) # New ones are all zero, and would draw nothing.
 		multimesh.set_instance_custom_data(i,Color(0,0,0,0))
 	_paint.shader = MOTION
 	_paint.set_shader_parameter("whole",_whole.get_texture())
+	_paint.set_shader_parameter("unbroken",_whole.cell_texture)
+	_paint.set_shader_parameter("stock",source._material.get_shader_parameter("material_lut"))
+	_paint.set_shader_parameter("shadows",shadow != null)
+	_paint.set_shader_parameter("caster",shadow)
 	_paint.set_shader_parameter("attached",source.cell_texture)
 	_paint.set_shader_parameter("depth",0.0 if source.layer_id == "scripted" else 0.5 if source.layer_id == "effects" else 1.0)
 	_paint.set_shader_parameter("extent",Vector2(extent))
@@ -61,6 +76,13 @@ func mount(source: CyberDepthLayerSurface, extent: Vector2i) -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	# Where they are drawn is up to the shader, so nothing may be left out by where they began.
 	RenderingServer.canvas_item_set_custom_rect(get_canvas_item(),true,Rect2(Vector2.ZERO,Vector2(extent)))
+
+
+func align(scale_: Vector2, play_shift: Vector2) -> void:
+	scale = scale_
+	if _play_shift != play_shift:
+		_play_shift = play_shift
+		_paint.set_shader_parameter("play_shift",play_shift)
 
 
 # The surviving cells around the cut steer the sheet. Pick an actual
@@ -71,21 +93,44 @@ static func _occupied(image: Image, at: Vector2i) -> bool:
 
 
 static func connection(whole: Image, attached: Image, origin: Vector2i, size: Vector2i) -> Dictionary:
-	var best := {"pivot":Vector2i.ZERO,"anchor":Vector2i.ZERO,"width":0}
+	# Five bits per edge retain exact contacts without allocating three
+	# lists of points for every piece in a large release. Ties favour the
+	# left, then right, as before.
+	var count := 0
+	var contacts := 0
+	var edge := Vector2i.ZERO
 	var bounds := Rect2i(Vector2i.ZERO,attached.get_size())
 	for side: Vector2i in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP]:
-		var contacts := []
-		for offset: int in [1,2,3,4,5]:
-			var sample := origin + (Vector2i(size.x*offset/6,0) if side.y else Vector2i(
-				0 if side.x < 0 else size.x-1,size.y*offset/6))
+		var pins := 0
+		var mask := 0
+		for offset: int in range(1,6):
+			var sample := edge_sample(origin,size,side,offset)
 			if bounds.has_point(sample+side) and _occupied(attached,sample+side) and _occupied(whole,sample):
-				contacts.append(Vector3i(sample.x+side.x,sample.y+side.y,offset+1))
-		if contacts.size() > best.width:
-			var contact: Vector3i = contacts[contacts.size()/2]
-			best.width = contacts.size()
-			best.anchor = Vector2i(contact.x,contact.y)
-			best.pivot = Vector2i(contact.z,1) if side.y else Vector2i(4+3*side.x,contact.z)
-	return best
+				mask |= 1<<offset
+				pins += 1
+		if pins > count:
+			edge = side
+			contacts = mask
+			count = pins
+			if count == 5: break
+	var pivot := Vector2i.ZERO
+	var anchor := Vector2i.ZERO
+	if count > 0:
+		var skip := count/2
+		for offset: int in range(1,6):
+			if (contacts & (1<<offset)) == 0: continue
+			if skip > 0:
+				skip -= 1
+				continue
+			anchor = edge_sample(origin,size,edge,offset)+edge
+			pivot = Vector2i(offset+1,1) if edge.y else Vector2i(4+3*edge.x,offset+1)
+			break
+	return {"pivot":pivot,"anchor":anchor,"width":count}
+
+
+static func edge_sample(origin: Vector2i, size: Vector2i, side: Vector2i, offset: int) -> Vector2i:
+	return origin + (Vector2i(size.x*offset/6,0) if side.y else Vector2i(
+		0 if side.x < 0 else size.x-1,size.y*offset/6))
 
 
 static func hinge(whole: Image, attached: Image, origin: Vector2i, size: Vector2i) -> Vector2i:
@@ -140,6 +185,10 @@ func drop(pieces: PackedInt32Array, turn: int, flights := PackedInt32Array()) ->
 		multimesh.set_instance_color(_next,Color(fposmod(turn,ROUND),substrate,clearance,1.0))
 		_air.append(Vector2i(_next,turn+LIFE))
 		_next = (_next+1)%ROOM
+	# Unoccupied slots need no vertices. This does not change the ring,
+	# including a full lap or re-use while an older slot is still in air.
+	if not _air.is_empty():
+		multimesh.visible_instance_count = ROOM if _next < _air.size() else _next
 	visible = not _air.is_empty()
 
 
@@ -150,5 +199,8 @@ func advance(turn: int, scale_: Vector2, haze: float) -> void:
 		_rivets.erase(spent.x)
 		multimesh.set_instance_custom_data(spent.x,Color(0,0,0,0))
 	visible = not _air.is_empty()
+	if not visible and multimesh.visible_instance_count != 0:
+		_next = 0
+		multimesh.visible_instance_count = 0
 	_paint.set_shader_parameter("turn",fposmod(float(turn),ROUND))
 	_paint.set_shader_parameter("haze",haze)

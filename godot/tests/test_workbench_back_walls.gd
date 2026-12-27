@@ -56,7 +56,10 @@ func falls_with_its_tower() -> bool:
 	if DisplayServer.get_name() != "headless": # Without a renderer nothing is kept to look at.
 		var latest: int = falling._air.back().x
 		check(falling.multimesh.get_instance_transform_2d(latest) == Transform2D.IDENTITY and falling.multimesh.get_instance_custom_data(latest).b > 0.0,"where they can be seen")
-		check(falling.multimesh.mesh.surface_get_array_len(0) == 16,"paint and three impact flecks share one mesh")
+		check(falling.multimesh.mesh.surface_get_array_len(0) == 2*25+3*4,"two folding skins and three impact flecks share one mesh")
+		check(falling.multimesh.visible_instance_count > latest,"the latest airborne piece is drawn")
+		if ctl._overlay.layer.ready_to_draw():
+			check(falling.material.get_shader_parameter("caster") == ctl._overlay.layer._casters.get_texture(),"moving silhouettes reach the rear plane")
 		var turn: float = falling.material.get_shader_parameter("turn")
 		ui.set_camera(0)
 		ui._set_view(Vector2(80,580),Vector2i(480,270))
@@ -79,5 +82,6 @@ func falls_with_its_tower() -> bool:
 	await spend(30)
 	check(part(shown("effects"),KEEP) == part(drawn.effects,KEEP) and filled(shown("effects")) <= filled(before),"a blast respects the kept area too")
 	ctl.back_walls(false)
+	check(ctl._overlay.layer._casters == null,"switching off rear walls also retires the shared shadow map")
 	check(shown("effects") == drawn.effects and shown("scripted") == drawn.scripted and ui.strata.presenter._worn.is_empty(),"switching it off mends every wall")
 	return await lets_go("stress1")

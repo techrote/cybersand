@@ -374,7 +374,7 @@ func sync_view() -> void:
 		drawable.size = Vector2(extent) / _view_size * _content.size
 		_atmospheres[id].scale = drawable.size / Vector2(extent)
 		# Zoom and resize can change while a collapse is paused.
-		if _worn.has(id): _worn[id].pieces.scale = _atmospheres[id].scale
+		if _worn.has(id): _worn[id].pieces.align(_atmospheres[id].scale,_shift(id))
 	var actor_bounds: Array[Rect2] = []
 	if _optics.actor_reveal_active(): actor_bounds = _presented_actor_bounds()
 	_optics.sync_view(extent, _origin, _view_size,
@@ -429,13 +429,14 @@ var _worn := {} # id -> {"whole": the cells as accepted, "packets", "pieces": wh
 
 ## Gets a layer ready to wear: its picture and cells as they are now are kept, so that the
 ## first piece to fall costs no more than any other.
-func ready_to_wear(id: String) -> void:
+func ready_to_wear(id: String, shadow: Texture2D = null) -> void:
 	if not _surfaces.has(id) or _worn.has(id): return
 	var surface: CyberDepthLayerSurface = _surfaces[id]
 	var falling := Falling.new()
 	falling.name = "Falling_"+id
 	_drawables[id].add_child(falling)
-	falling.mount(surface,extent)
+	falling.mount(surface,extent,shadow)
+	falling.align(_drawables[id].size/Vector2(extent),_shift(id))
 	_worn[id] = {"whole":surface.cell_image.duplicate(),"packets":surface.accepted_packets,"pieces":falling}
 
 

@@ -683,7 +683,7 @@ func back_walls(on: bool) -> void:
 	_walls = BackWalls.new()
 	_walls.name = "BackWalls"
 	add_child(_walls)
-	if not _walls.begin(bench,material._world):
+	if not _walls.begin(bench,material._world,_overlay.layer if is_instance_valid(_overlay) else null):
 		_walls.queue_free()
 		_walls = null
 
