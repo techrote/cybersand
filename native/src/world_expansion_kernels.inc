@@ -41,6 +41,67 @@ case RuleKernel::Expansion: {
     const auto b = state_b(x, y);
 
     switch (material) {
+    // Building envelopes. A is local wear or charge. Fixed blasts strip
+    // skins in the same World transaction as the other selected materials.
+    case Material::BlastLaminate:
+    case Material::RetainedGlass:
+    case Material::MeshConcrete:
+    case Material::AblativeTile:
+    case Material::JacketCable: {
+        const bool shield = material == Material::AblativeTile;
+        const bool masonry = material == Material::MeshConcrete;
+        const bool jacket = material == Material::JacketCable;
+        const bool wet = wet_neighbour().has_value();
+        // Thermal shock can spall hot cover or break the glass film.
+        // Cold water never damages an intact window or an ordinary slab.
+        const bool shock = wet && a >= 128U && !shield && !jacket;
+        if (!shock) {
+            const bool hot = !wet && workshop_heat();
+            if (!hot && !a) return false;
+            if (!thermal_change_due) return wait();
+            if (!hot) {
+                if (shield || jacket) return false; // the lost surface cannot regrow
+                return put(x, y, material, a > 12U ? a - 12U : 0U);
+            }
+            const unsigned next = a + (shield ? 8U : masonry ? 12U : jacket ? 32U : 24U);
+            if (next < 255U) return put(x, y, material, next);
+        }
+        const auto retained = material_mechanical::retained_after_blast(material,x,y);
+        if (retained != Material::Empty) return fresh(x,y,retained);
+        const auto powder = material_mechanical::crumb(material);
+        return put(x,y,powder,material_mechanical::crumb_origin(material),material_mechanical::crumb_state(material));
+    }
+    case Material::BareMesh: {
+        if (!touching(Material::Brine)) return false;
+        if (!thermal_change_due) return wait();
+        if (a < 248U) return put(x,y,material,a+8U);
+        return put(x,y,Material::Rust,static_cast<unsigned>(material));
+    }
+    case Material::BrineSeal: {
+        const bool salty = touching(Material::Brine).has_value();
+        if (salty) return a != 255U && put(x,y,material,255U);
+        if (a == 0U) return false;
+        if (!thermal_change_due) return wait();
+        return put(x,y,material,a > 12U ? a-12U : 0U);
+    }
+    case Material::CableCore: {
+        // Only real power excites a core. Neighbouring cores relay it at a
+        // loss, so a severed loop discharges even when every end is joined.
+        unsigned charge = 0U;
+        for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
+            const auto [nx, ny] = neighbour(step);
+            const auto m = cursor.visible(nx, ny);
+            if (m == Material::Spark || (m == Material::Metal && state_b(nx,ny))) {
+                charge = 255U;
+                break;
+            }
+            if (m == material && state_a(nx,ny) > 8U)
+                charge = std::max(charge, state_a(nx,ny)-8U);
+        }
+        if ((a || charge) && wet_neighbour())
+            return put(x,y,Material::AlloyFilings,static_cast<unsigned>(material));
+        return charge != a && put(x,y,material,charge);
+    }
     // ---- ordinary: fuses, fire stops, heat, phase, permeability
     // Porous stock needs a sustained firing. Quenching before the face
     // seals leaves chalk rather than a refractory lining.

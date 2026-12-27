@@ -145,7 +145,7 @@ func drive() -> void:
 		check(donor.import_text(JSON.stringify(source),Rect2i(),2,false) and sheet.source.order==source.order,"Import overlapping ordered Parts")
 		check(panel._raster()==PackedInt32Array([paint300,50,77,77,62,62]),"Frontmost layer wins after turning")
 		var n := panel.assets.size()
-		for value: int in [10,310,4095,65536,CyberMaterialFinish.value(300,82)]:
+		for value: int in [10,318,4095,65536,CyberMaterialFinish.value(300,82)]:
 			source.parts.cap[0][4] = value
 			check(not donor.import_text(JSON.stringify(source)),"Reject invalid paint %d" % value)
 		raw.material_sha256 = "bogus"

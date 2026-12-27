@@ -62,12 +62,12 @@ void assert_policy_domain(const LiquidSolverPolicy& policy) {
     constexpr std::string_view identity = "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a";
 #else
     // Successor of cumulative donor 7794b15d44966b255e98065a5b36f49c29bd1f88 (ad715dd4, a278664c):
-    // the same sixteen liquids with 112 appended non-liquid descriptors.
+    // the same sixteen liquids with 120 appended non-liquid descriptors.
     constexpr std::size_t count = 16;
     constexpr std::string_view catalogue = district_successor::kCatalogue;
     constexpr std::string_view capability = district_successor::kCapability;
     constexpr std::string_view identity = district_successor::kPolicyHash;
-    require(liquid_policy_catalogue::kMaterialDescriptorCount == 310,
+    require(liquid_policy_catalogue::kMaterialDescriptorCount == 318,
             "cumulative material catalogue descriptor identity changed");
 #endif
     require(policy.policy_version() == 1 && policy.assignments().size() == count,

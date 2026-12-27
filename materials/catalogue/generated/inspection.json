@@ -256,7 +256,7 @@
       "StateB"
     ]
   },
-  "generator_sha256": "f313cf6464b3a606010c3a00dc3fb61d6cd804208e8cee829af0146d70d80cc2",
+  "generator_sha256": "1442d21e719c3efe64966ac1e18c4e74fe20083a0f756457959a37341ecf0214",
   "generator_version": 5,
   "material_keys": [
     {
@@ -1498,6 +1498,38 @@
     {
       "id": 309,
       "key": "cybersand.material.ash-cement"
+    },
+    {
+      "id": 310,
+      "key": "cybersand.material.blast-laminate"
+    },
+    {
+      "id": 311,
+      "key": "cybersand.material.mesh-concrete"
+    },
+    {
+      "id": 312,
+      "key": "cybersand.material.ablative-tile"
+    },
+    {
+      "id": 313,
+      "key": "cybersand.material.brine-seal"
+    },
+    {
+      "id": 314,
+      "key": "cybersand.material.jacket-cable"
+    },
+    {
+      "id": 315,
+      "key": "cybersand.material.retained-glass"
+    },
+    {
+      "id": 316,
+      "key": "cybersand.material.bare-mesh"
+    },
+    {
+      "id": 317,
+      "key": "cybersand.material.cable-core"
     }
   ],
   "native": {
@@ -2744,35 +2776,35 @@
       },
       {
         "id": 310,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 311,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 312,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 313,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 314,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 315,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 316,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 317,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 318,
@@ -6343,76 +6375,76 @@
         "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 310,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 311,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 312,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 313,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 314,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 315,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 316,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 317,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
         "current_rule": false,
@@ -8169,7 +8201,7 @@
           "target": 4
         }
       ],
-      "allocated_slots": 310,
+      "allocated_slots": 318,
       "reserved_ids": [
         10
       ]
@@ -16875,10 +16907,194 @@
         "state": 1,
         "valid": true,
         "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 2560,
+        "density_motion": 0,
+        "id": 310,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "blast-laminate",
+        "rgba": [
+          117,
+          182,
+          195,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 2900,
+        "density_motion": 0,
+        "id": 311,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "mesh-concrete",
+        "rgba": [
+          133,
+          136,
+          138,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 1850,
+        "density_motion": 0,
+        "id": 312,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "ablative-tile",
+        "rgba": [
+          204,
+          146,
+          94,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 1570,
+        "density_motion": 0,
+        "id": 313,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "brine-seal",
+        "rgba": [
+          83,
+          125,
+          121,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 2270,
+        "density_motion": 0,
+        "id": 314,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "jacket-cable",
+        "rgba": [
+          208,
+          146,
+          51,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 2080,
+        "density_motion": 0,
+        "id": 315,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "retained-glass",
+        "rgba": [
+          188,
+          212,
+          208,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 6900,
+        "density_motion": 0,
+        "id": 316,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "bare-mesh",
+        "rgba": [
+          166,
+          87,
+          66,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 8540,
+        "density_motion": 0,
+        "id": 317,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "cable-core",
+        "rgba": [
+          236,
+          134,
+          75,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
       }
     ]
   },
-  "normalized_source_sha256": "c7063316ce82fe8b1679c90b1b0b3023b98a5fe503b2ab37d0fd31fd0cc65f74",
+  "normalized_source_sha256": "f77fb0eec7d0aae8225e183916d9067a7dbbb44c1cc7dc601f0d0307f22b1ead",
   "production_consumer": null,
   "projection_contract": {
     "felt_board_242": "burning -> 255; otherwise state_a damp 1..24 -> 128; otherwise 0",

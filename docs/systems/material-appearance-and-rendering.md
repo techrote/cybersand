@@ -10,6 +10,37 @@ related-documents: [material-visual-pattern-library.md, ../reference/material-ef
 
 # Material appearance and rendering
 
+## Building envelopes in Material District, 27 December 2026
+
+In **Paint**, search for a stock below. Its finish picker offers independent
+looks. The catalogue has 318 slots with 10 reserved. Finish numbers 89–115
+add seven surface patterns including aggregate, rod exposure, glazed courses,
+folded profiles, rain marks, cable looms and lap joints. A spall finish
+drawn on Reinforced Concrete stays ordinary Reinforced Concrete. Use Mesh
+Concrete for a covering that can actually tear away.
+
+| Stock | Play experiment | Failure or control |
+| --- | --- | --- |
+| Blast Laminate (310) | Blast a standing pane to reveal Retained Glass (315). The film retains the fragments. | A second blast releases Cullet. A saw cut severs either pane immediately. |
+| Mesh Concrete (311) | Blast a thick pier. Bars remain on columns divisible by five and rows divisible by six. | Exposed Bare Mesh (316) rusts through in Brine. A second blast or a cut breaks the remaining ties. |
+| Ablative Tile (312) | Face a hearth with several layers. Each face darkens and sheds stone after 32 heating steps. | Remove the heat before sacrifice. The partial burn remains until the tile is repaired. |
+| Brine Seal (313) | Line both lips of a one-cell leak. Trapped Brine becomes a plug of rock salt. | Water stays fluid. A missing lip or a wider gap cannot trap the Brine. |
+| Jacket Cable (314) | Strip with heat or a standing blast. The exposed Cable Core (317) carries a signal up to 32 cells from Spark or charged Metal. | Wet live cores short to copper-coloured filings. Cut power and a loop discharges. |
+
+These are grounded World reactions. Loose material already torn from the
+building uses the ordinary body and crumb policy. An installed mesh or
+laminate takes one blast in the fixed-cell transaction, preserving occupancy
+where a bar or pane remains. Fracture products start with bare substrate.
+The existing eight-byte cell carries a two-byte material ID. The finish
+stays in its separate byte. When a visible material needs the second page,
+the wide snapshot carries its high byte independently of the condition
+channel. The grain keeps its full parent in native state A. A one-byte
+colour cue matches the nearest substrate family for Wide IDs.
+
+Rear planes use the same world-anchored surface program without executing
+the reactions or carrying load. The new light housings use the existing
+Signal Lamp. An enamel sign has a fixed highlight and takes no input.
+
 ## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
 
 The [experimental state projection](material-behaviour-primitives.md#compact-state-ownership) maps wetness/slot to the declared visual byte and profiles to neutral appearance. Native energy/cargo/support is never restored from visual bytes. Direct/cached finishes and bounded/full previous crossfades preserve the opt-in treatment. Final foundation numerical/emission corrections remain required at join.

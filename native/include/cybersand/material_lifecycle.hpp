@@ -34,11 +34,13 @@ struct Corrosion { std::uint8_t threshold, cost; };
     case Material::KilnBrick: case Material::RedBrick: case Material::IndustrialBrick: case Material::Cobblestone:
     case Material::MossyCobblestone: case Material::WetCobblestone: case Material::TerracottaTile:
         return {127, 44};
+    case Material::BlastLaminate: case Material::RetainedGlass:
     case Material::Concrete: case Material::GraniteBlock: case Material::Slate:
     case Material::TemperedPane: case Material::QuenchTile:
     case Material::CeramicTile: case Material::Glass: case Material::GlassBlock:
     case Material::FrostedGlass: case Material::StainedGlass: case Material::DarkGlass:
         return {63, 72};
+    case Material::MeshConcrete: case Material::AblativeTile:
     case Material::StitchPlate: case Material::TripBolt: case Material::FireDoor:
     case Material::ReinforcedConcrete: case Material::Firebrick: case Material::SteelPlate:
     case Material::PaintedSteel: case Material::SteelPipe: case Material::CorrugatedSteel:

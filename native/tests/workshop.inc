@@ -174,7 +174,7 @@ void workshop_id_width() {
     using M = Material;
     using namespace material_mechanical;
     static_assert(sizeof(Material) == 2 && sizeof(detail::PrecisionStorage) == 8);
-    static_assert(!valid_material(310) && !valid_material(65535));
+    static_assert(valid_material(317) && !valid_material(318) && !valid_material(65535));
     // Boiler Scale and Straw Bale occupy different pages from Empty and Water.
     // Every wide stock must enter a real World without wrapping into old rules.
     auto w = world();
@@ -309,4 +309,56 @@ void repair_assemblies() {
 void workshop() {
     repair_assemblies();
     workshop_construction(); workshop_burns(); workshop_roots(); workshop_circuits(); workshop_id_width();
+}
+
+void envelope_stock() {
+    using M = Material;
+    for (const auto liquid : {M::Water,M::Brine}) for (const bool lined : {false,true}) {
+        auto w = world(); fill(w,6,6,10,10,M::Wall);
+        w.set(10,9,M::BrineSeal);
+        w.set(10,10,liquid);
+        w.set(10,11,lined ? M::BrineSeal : M::Concrete);
+        run(w,6);
+        CHECK(w.get(10,10)==(liquid==M::Brine && lined ? M::RockSaltBlock : liquid));
+        CHECK(w.quantity_ledger().water_visible==(liquid==M::Water ? 255U : 0U));
+    }
+    auto w = world(); fill(w,2,6,60,48,M::Wall);
+    for (int x : {8,16,24,32,40}) w.set(x,11,M::Lava);
+    w.set(8,12,M::BlastLaminate); CHECK(w.set_finish(8,12,90));
+    w.set(16,12,M::AblativeTile); CHECK(w.set_finish(16,12,95));
+    w.set(24,12,M::JacketCable); CHECK(w.set_finish(24,12,99));
+    w.set(32,12,M::MeshConcrete);
+    w.set(40,12,M::AblativeTile);
+    run(w,48);
+    CHECK(w.get(8,12)==M::RetainedGlass && w.stored_finish(8,12)==0);
+    CHECK(w.get(16,12)==M::AblativeTile && w.stored_finish(16,12)==95 && w.stored_state_a(16,12)>0U);
+    CHECK(w.get(24,12)==M::CableCore && w.stored_finish(24,12)==0);
+    w.set(40,11,M::Wall); // stop firing the second lining
+    const auto wear = w.stored_state_a(40,12);
+    run(w,112);
+    CHECK(w.get(40,12)==M::AblativeTile && wear && w.stored_state_a(40,12)==wear);
+    // Lava displaces the new grain into the pocket above it.
+    CHECK(w.get(16,12)==M::Lava && w.get(16,11)==M::Stone);
+    CHECK(w.stored_state_a(16,11)==312U && w.stored_state_b(16,11)==2U);
+    CHECK(w.get(32,12)==M::BareMesh);
+    w.set(32,11,M::Brine);
+    run(w,168);
+    CHECK(w.get(32,12)==M::Rust && w.stored_state_a(32,12)==316U);
+    // A battery operates a lamp only on a continuous, stripped line.
+    fill(w,8,26,10,1,M::CableCore);
+    w.set(14,26,M::JacketCable); w.set(18,26,M::SignalLamp);
+    CHECK(w.set_cell_state(7,26,M::Metal,0,240));
+    run(w,24);
+    CHECK(w.stored_state_a(13,26)>0 && !w.stored_state_a(18,26));
+    w.set(14,26,M::CableCore);
+    run(w,24);
+    CHECK(w.stored_state_a(18,26)>0);
+    w.set(14,25,M::Water); run(w,4);
+    CHECK(w.get(14,26)==M::AlloyFilings && w.stored_state_a(14,26)==317U);
+    CHECK(w.quantity_ledger().water_visible==255U);
+    run(w,240);
+    CHECK(!w.stored_state_a(17,26) && !w.stored_state_a(18,26));
+    CHECK(project_visual_state(M::AlloyFilings,317,0)==static_cast<unsigned>(M::Copper));
+    CHECK(project_visual_state(M::Rust,316,0)==static_cast<unsigned>(M::RustedSteel));
+    CHECK(project_visual_state(M::Stone,312,2)==static_cast<unsigned>(M::TerracottaTile));
 }

@@ -9,7 +9,7 @@ const Identity = preload("res://scripts/microscenario_identity.gd")
 const Characterisation = preload("res://scripts/physics_characterisation.gd")
 const Effects = preload("res://scripts/actor_rig_effects.gd")
 const Rig = preload("res://scripts/actor_rig_motor.gd")
-const CATALOGUE_COUNT: int = 310 # Current native catalogue; buildings stay 81..131.
+const CATALOGUE_COUNT: int = 318 # Current native catalogue; buildings stay 81..131.
 
 var assertions: int = 0
 var failures: int = 0
@@ -50,16 +50,16 @@ func _run() -> void:
 func _test_metadata() -> void:
 	_expect(Cell.FIRST_BUILDING_MATERIAL == 81 and Cell.LAST_BUILDING_MATERIAL == 131,
 		"authored building catalogue range changed")
-	_expect(Cell.LAST_MATERIAL == 309, "complete material catalogue boundary changed")
+	_expect(Cell.LAST_MATERIAL == 317, "complete material catalogue boundary changed")
 	_expect(int(Identity.current().material_catalogue.count) == CATALOGUE_COUNT,
 		"MicroScenario evidence advertises the old material catalogue")
 	for id: int in range(81, 132):
 		_expect(Codec.validate_metadata(_metadata(id)).is_empty(),
 			"save metadata rejects selected building material %d" % id)
-	for boundary: int in [132, 160, 161, 162, 167, 186, 234, 235, 236, 237, 238, 255, 256, 301, 302, 309]:
+	for boundary: int in [132, 160, 161, 162, 167, 186, 234, 235, 236, 237, 238, 255, 256, 301, 302, 309, 310, 317]:
 		_expect(Codec.validate_metadata(_metadata(boundary)).is_empty(),
 			"save metadata rejects valid appended boundary %d" % boundary)
-	for invalid: Variant in [-1, 0, 10, 310, 512, 65536, 131.5, INF, NAN, "131", true]:
+	for invalid: Variant in [-1, 0, 10, 318, 512, 65536, 131.5, INF, NAN, "131", true]:
 		_expect(not Codec.validate_metadata(_metadata(invalid)).is_empty(),
 			"save metadata accepted invalid selected material %s" % str(invalid))
 
@@ -98,7 +98,7 @@ func _test_native_construction_and_save() -> void:
 		corrupt[offset] = 10
 		_expect(not bridge.import_level(world, corrupt), "native import accepts reserved 10 at offset %d" % offset)
 		_expect(bridge.export_level(world) == original, "rejected import mutated the active level")
-	for invalid: int in [-1, 10, 310, 65536, 2147483647]:
+	for invalid: int in [-1, 10, 318, 65536, 2147483647]:
 		_expect(not bridge.build_world(world, PackedInt32Array([16, 48, 1, 1, invalid])),
 			"native constructor accepts material %d" % invalid)
 		_expect(bridge.export_level(world) == original, "rejected constructor mutated the active level")
@@ -137,7 +137,7 @@ func _test_expanded_boundary_continuity() -> void:
 
 	# This native constructor accepts both pages. The legacy five-byte
 	# CYSD1 payload must refuse the second page without aliasing it.
-	for id: int in [256, 309]:
+	for id: int in [256, 309, 310, 317]:
 		_expect(bridge.build_world(world, PackedInt32Array([16,48,1,1,id])), "wide construction %d" % id)
 		_expect(int(world.material_at(16,48)) == id, "wide native identity %d" % id)
 		var refused: PackedByteArray = bridge.export_level(world)
@@ -155,7 +155,7 @@ func _test_diagnostics() -> void:
 	for id: int in range(81, 132):
 		_expect(int(snapshot.counts[id]) == 1, "native histogram loses material %d" % id)
 	var before: String = str(snapshot.hash)
-	for invalid: int in [-1, 10, 310, 65536, 4294967296]:
+	for invalid: int in [-1, 10, 318, 65536, 4294967296]:
 		_expect(not world.diagnostic_fill_rect(Vector2i(16, 48), Vector2i.ONE, invalid),
 			"diagnostics accept invalid or narrowing-wrapped ID %d" % invalid)
 	_expect(str(world.diagnostic_snapshot(Vector2i(16, 48), Vector2i(51, 1)).hash) == before,

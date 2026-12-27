@@ -35,13 +35,13 @@ class MegafloraFallbackFacts(unittest.TestCase):
     def test_current_rows_preserve_old_prefix_and_explicit_new_hard_surfaces(self):
         result = self.check()
         self.assertEqual(result["retained_fallback_prefix_rows_equal"], 132)
-        self.assertEqual(result["palette_rgba8_rows_equal"], 310)
-        self.assertEqual(result["valid_identity_id_set_equal"], 309)
-        self.assertEqual(result["hard_surface_ids_equal"], 231)
+        self.assertEqual(result["palette_rgba8_rows_equal"], 318)
+        self.assertEqual(result["valid_identity_id_set_equal"], 317)
+        self.assertEqual(result["hard_surface_ids_equal"], 239)
         self.assertEqual(result["granular_support_ids_equal"], 19)
         self.assertEqual(result["retained_slush_density"], {"native": 1080, "fallback": 1100})
         self.assertFalse(result["godot_executed"])
-        facts = parity._current_fallback_facts(self.root, 310)
+        facts = parity._current_fallback_facts(self.root, 318)
         self.assertEqual([value for value in facts["hard_surface_ids"] if 167 <= value < 198],
                          sorted(parity.compatibility.MEGAFLORA_HARD_IDS | {186,187,188,189,191,194,196,197}))
 
@@ -51,7 +51,7 @@ class MegafloraFallbackFacts(unittest.TestCase):
             self.check()
 
     def test_new_grass_does_not_inherit_hard_surface(self):
-        self.replace("cell_world.gd", ", ASH_CEMENT:", ", ASH_CEMENT, MEADOW_GRASS:")
+        self.replace("cell_world.gd", ", CABLE_CORE:", ", CABLE_CORE, MEADOW_GRASS:")
         with self.assertRaisesRegex(parity.ParityError, "fallback/hard-surface"):
             self.check()
 
@@ -69,7 +69,7 @@ class MegafloraFallbackFacts(unittest.TestCase):
 
     def test_new_sentinel_and_unallocated_bounds_are_exact(self):
         for before, after in (("const FIRST_MEGAFLORA_MATERIAL: int = 167", "const FIRST_MEGAFLORA_MATERIAL: int = 166"),
-                              ("const LAST_MATERIAL: int = 309", "const LAST_MATERIAL: int = 310")):
+                              ("const LAST_MATERIAL: int = 317", "const LAST_MATERIAL: int = 318")):
             with self.subTest(change=after):
                 self.replace("cell_world.gd", before, after)
                 with self.assertRaisesRegex(parity.ParityError, "identities"):

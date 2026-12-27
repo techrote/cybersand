@@ -175,6 +175,7 @@ void snapshot_width_transitions(Counts& count) {
     compare_batch(world, {fixture}, count);
     set_and_verify(world, 0, 0, static_cast<Material>(256), 73, 0, count);
     set_and_verify(world, 2, 1, Material::AshCement, 203, 0, count);
+    set_and_verify(world, 2, 1, Material::CableCore, 221, 0, count);
     count.check(world.needs_wide_snapshot(), "high material page did not require RGBA");
     const StateReceipt before(world);
     for (const bool wide : {false, true}) {

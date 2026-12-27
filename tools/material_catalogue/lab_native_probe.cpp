@@ -175,23 +175,23 @@ unsigned number(const char* value, unsigned maximum) {
 
 int main(int argc, char** argv) {
     if (argc != 5) return 3;
-    const auto candidate_id = number(argv[1], 310U);
-    const auto source_id = number(argv[2], 309U);
-    const auto target_id = number(argv[3], 309U);
+    const auto candidate_id = number(argv[1], 318U);
+    const auto source_id = number(argv[2], 317U);
+    const auto target_id = number(argv[3], 317U);
     const auto roll = number(argv[4], 255U);
     require(candidate_id < shadow::kMaterialDefinitions.size(), "Candidate descriptor is absent");
-    require(cybersand::kMaterialDefinitions.size() == 310U, "Production registry changed");
-    require(!cybersand::valid_material(10U) && !cybersand::valid_material(310U), "Reserved/new production identities changed");
+    require(cybersand::kMaterialDefinitions.size() == 318U, "Production registry changed");
+    require(!cybersand::valid_material(10U) && !cybersand::valid_material(318U), "Reserved/new production identities changed");
     require(cybersand::valid_material(167U) && cybersand::valid_material(234U) && cybersand::valid_material(237U) &&
             cybersand::valid_material(238U) && cybersand::valid_material(256U) && cybersand::valid_material(301U) &&
-            cybersand::valid_material(302U) && cybersand::valid_material(309U), "Appended production identity missing");
+            cybersand::valid_material(302U) && cybersand::valid_material(309U) && cybersand::valid_material(310U) && cybersand::valid_material(317U), "Appended production identity missing");
     const auto compiled = descriptor(candidate_id);
     const auto& cap = shadow::kCapabilities[candidate_id];
     require(compiled.valid && cap.valid, "Candidate validity was not compiled");
     require(compiled.density == shadow::kMaterialDefinitions[candidate_id].density, "Native descriptor conversion lost density");
     require(compiled.rgba == shadow::kMaterialDefinitions[candidate_id].rgba, "Native descriptor conversion lost appearance bytes");
     require(shadow::kVisualStateSources[candidate_id] <= 2U, "Unsupported visual projection");
-    if (candidate_id == 310U) {
+    if (candidate_id == 318U) {
         require(!cap.hard_surface, "Synthetic powder inherited a hard-surface identity");
         require(compiled.kernel == cybersand::RuleKernel::Sand && compiled.state == cybersand::MaterialState::Powder,
                 "Synthetic fixture changed its qualified mechanism");

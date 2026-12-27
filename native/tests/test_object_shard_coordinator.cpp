@@ -2424,6 +2424,34 @@ void m4_conservative_contact_keeps_native_terrain_live() {
 
 std::vector<ShardEditRequest> batch_witnesses(Coordinator& coordinator,Handle handle);
 
+void layered_blast_retains_load_paths() {
+    using M = Material;
+    Coordinator c(small_config());
+    const auto session=c.m4_owner_readback().session;
+    const auto strike=[&](int x,ShardAction action) {
+        const std::array<WorldEditTarget,1> cells{{
+            {x,10,c.inspect_world(x,10),c.world_witness(x,10)}}};
+        const auto result=c.act_on_world_batch(session,c.next_transaction(),
+            c.world_material_revision(),cells,action);
+        CHECK(result.result.outcome==Outcome::Accepted && result.stats.changed_cells==1);
+        check_population_balance(c);
+        return c.inspect_world(x,10).material;
+    };
+    CHECK(c.edit(10,10,{M::MeshConcrete}).outcome==Outcome::Accepted);
+    CHECK(c.edit(11,10,{M::MeshConcrete}).outcome==Outcome::Accepted);
+    CHECK(c.edit(12,10,{M::BlastLaminate}).outcome==Outcome::Accepted);
+    CHECK(c.edit(13,10,{M::JacketCable}).outcome==Outcome::Accepted);
+    CHECK(c.edit(14,10,{M::BlastLaminate}).outcome==Outcome::Accepted);
+    CHECK(strike(10,ShardAction::Crumble)==M::BareMesh);
+    CHECK(strike(11,ShardAction::Crumble)==M::Stone);
+    CHECK(strike(12,ShardAction::Crumble)==M::RetainedGlass);
+    CHECK(strike(13,ShardAction::Crumble)==M::CableCore);
+    CHECK(strike(14,ShardAction::Erase)==M::Empty);
+    CHECK(strike(10,ShardAction::Crumble)==M::Rust);
+    CHECK(strike(12,ShardAction::Crumble)==M::Cullet);
+    CHECK(strike(13,ShardAction::Crumble)==M::AlloyFilings);
+}
+
 void m5_witnessed_world_support_withdrawal_preserves_ordinary_custody() {
     const auto exercise=[](Coordinator& coordinator) {
         CHECK(coordinator.edit(31,30,{Material::Wall}).outcome==Outcome::Accepted);
@@ -5594,6 +5622,7 @@ int main() {
     m4_vacancy_pool_keeps_the_exact_radius_boundary();
     m4_sparse_occupancy_matches_legacy_and_reuse_requires_fresh_witnesses();
     m4_conservative_contact_keeps_native_terrain_live();
+    layered_blast_retains_load_paths();
     m5_witnessed_world_support_withdrawal_preserves_ordinary_custody();
     m4_retained_native_terrain_edits_keep_projected_custody();
     m4_native_hard_retirement_preserves_stationary_edit_custody();

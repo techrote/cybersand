@@ -9,7 +9,7 @@ const MAX_RADIUS: int = 24
 const Setup = preload("res://scripts/workbench_setup.gd")
 const MAX_EXTENT: int = Setup.MAX_CANVAS_SIDE
 
-# This candidate native/include/cybersand/material.hpp enumerates 0..309
+# This candidate native/include/cybersand/material.hpp enumerates 0..317
 # with slot 10 explicitly invalid. A rejection-only source compatibility
 # fence, not an alternative material catalogue or a host authorization.
 # Integration must requalify this bound when MAT-AUTH/native source evolves.

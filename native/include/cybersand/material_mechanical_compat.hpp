@@ -66,6 +66,16 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     return m == Material::Fire || m == Material::Smoke || m == Material::Ash || m == Material::Dust ||
         m == Material::Stone || m == Material::Rust || m == Material::Cullet || m == Material::AlloyFilings; // Rubble of a shed island.
 }
+// Fixed laminates can take one blast before crumbling. A deliberate saw
+// cut still severs the whole section. Loose fragments have already torn
+// free, so they use crumb() directly. A mesh follows world coordinates,
+// independent of batch order, blast shape and the chosen surface finish.
+[[nodiscard]] constexpr Material retained_after_blast(Material m, std::int64_t x, std::int64_t y) noexcept {
+    if (m == Material::BlastLaminate) return Material::RetainedGlass;
+    if (m == Material::MeshConcrete && (x % 5 == 0 || y % 6 == 0)) return Material::BareMesh;
+    if (m == Material::JacketCable) return Material::CableCore;
+    return Material::Empty;
+}
 // What a scrap too small to matter as a body crumbles into, one cell for one:
 // ferrous parts to Rust, nonferrous stock to filings, glass and crystal to Cullet,
 // and organic fibres to Ash. As before, the explicit exceptions below send
@@ -73,6 +83,7 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
 // falling powders; from then on the World's own laws move them.
 [[nodiscard]] constexpr Material crumb(Material m) noexcept {
     switch (m) {
+    case Material::CableCore: case Material::JacketCable:
     case Material::StitchPlate:
     case Material::CopperLaminate: case Material::SaltScreen: case Material::CulletChute:
     case Material::OilFloat: case Material::BrineProbe: case Material::FrostStat:
@@ -84,6 +95,7 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     case Material::CopperPipe: case Material::CableBundle: case Material::ZincSheet: case Material::AluminiumPanel:
     case Material::MagnesiumPlate: case Material::GoldLeaf: case Material::BrassPanel: case Material::FusiblePlate:
         return Material::AlloyFilings;
+    case Material::BareMesh:
     case Material::SteelPlate: case Material::PaintedSteel: case Material::CorrugatedSteel: case Material::SteelGrating:
     case Material::BloomSteel: case Material::SmokeBaffle: case Material::SteamTrap:
     case Material::FilingsGrate: case Material::EmberScreen:
@@ -92,6 +104,7 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     case Material::SolarPanel: case Material::PowderSieve: case Material::GasVent:
     case Material::ShutterCell: case Material::ShutterSlat: case Material::AugerHead: case Material::RustLichen:
         return Material::Rust;
+    case Material::BlastLaminate: case Material::RetainedGlass:
     case Material::SlagGlass: case Material::DropGlass: case Material::ShockGrout:
     case Material::TemperedPane: case Material::ChemicalGlass: case Material::DarkGlass: case Material::Glass: case Material::StainedGlass:
     case Material::GlassBlock: case Material::FrostedGlass: case Material::QuartzCrystal: case Material::UraniumGlass:
@@ -99,6 +112,7 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     case Material::NeonAmber: case Material::LedWhite: case Material::PhosphorPanel: case Material::ShatterPanel:
     case Material::SignalLamp: case Material::GlowPlug: case Material::AcrylicSheet:
         return Material::Cullet;
+    case Material::BrineSeal:
     case Material::DrenchPad: case Material::DrainCord: case Material::CharBoard:
     case Material::OilWick: case Material::SootBed: case Material::StrawBale:
     case Material::Oilcloth: case Material::BitumenRoll: case Material::CastWax:

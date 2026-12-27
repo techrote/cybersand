@@ -4,21 +4,21 @@
 #include <cstdint>
 #include <string_view>
 namespace district_successor {
-inline constexpr std::string_view kCatalogue = "1923708b3f19322650cc3786108a0329da35e7c387a25253052775d3608d4e26";
-inline constexpr std::string_view kCapability = "f9492991b9feb9fa523d9c9508b892faa8d25fce344acb533581745c5f15d976";
-inline constexpr std::string_view kPolicyHash = "4869ff58100fa1667b34b6214de8fb6293c9c3d47eb10373e807718e70516d38";
+inline constexpr std::string_view kCatalogue = "8d4ae215da885faf9c0ddefad1d2ec37d90112945b59b0331e294bb00e8c3e6b";
+inline constexpr std::string_view kCapability = "37d296a3f35adc86a1b8dcea179024a6b0440126b54e0a7ffff85820e8cc51b2";
+inline constexpr std::string_view kPolicyHash = "2bcd099d9edf8b9524f384b5e99e4da7489385c9bad9a0a1fa49667690db1e2c";
 // physical hash with the 198-slot catalogue, then with this one
 inline constexpr std::array<std::array<std::uint64_t, 2>, 10> kWavePhysical{{
-    {0xa5e14a56ac287996ULL, 0xfee51e4c9991c7f0ULL},
-    {0x72f661bd062c942cULL, 0xeaf30cee4e1a4feaULL},
-    {0xc8ea8185a21b905cULL, 0x6da75db34a20645aULL},
-    {0x1686a0054ede8935ULL, 0x548cd78443d070a3ULL},
-    {0x2fe0b19b861a5a95ULL, 0x30c406c50182b463ULL},
-    {0x786f3c8a4d2d4f79ULL, 0x0577d24069eadccfULL},
-    {0xda3e0ecfe8efbf99ULL, 0x43ec9bb2cc39bab3ULL},
-    {0xdb3d7467e938d759ULL, 0x3d993e7101ad33f3ULL},
-    {0xe822ba8733a526a1ULL, 0xc5c4c957746d70f7ULL},
-    {0x6d77da316aaa1ebcULL, 0xb9c76311fbde4256ULL},
+    {0xa5e14a56ac287996ULL, 0x2f12ac063a12fc65ULL},
+    {0x72f661bd062c942cULL, 0xde7ed8e4f7ae9077ULL},
+    {0xc8ea8185a21b905cULL, 0x4ae447d9953b17d1ULL},
+    {0x1686a0054ede8935ULL, 0xeb5c76bdb690a9f0ULL},
+    {0x2fe0b19b861a5a95ULL, 0x5e22c489f460daa2ULL},
+    {0x786f3c8a4d2d4f79ULL, 0xa1ac74726ab13ff2ULL},
+    {0xda3e0ecfe8efbf99ULL, 0x16092b375092464aULL},
+    {0xdb3d7467e938d759ULL, 0x0fb5cdf58605bf8aULL},
+    {0xe822ba8733a526a1ULL, 0x52ae692e2a12caf4ULL},
+    {0x6d77da316aaa1ebcULL, 0x54818ef40811ca21ULL},
 }};
 // accounting before and now, complete continuation before and now
 inline constexpr std::array<std::array<std::uint64_t, 4>, 16> kChemistry{{

@@ -216,7 +216,8 @@ constexpr auto kFeedsFlame = [] {
             result[static_cast<std::size_t>(rule.second)] = true;
     for (const auto cord : {Material::SlowMatch, Material::QuickMatch, Material::PeatBlock, Material::Silk, Material::ThirstMoss,
                             Material::FireDoor, Material::KilnBrick, Material::TemperedPane, Material::QuenchTile,
-                            Material::Fireclay, Material::CharBoard, Material::KilnShelf})
+                            Material::Fireclay, Material::CharBoard, Material::KilnShelf,
+                            Material::AblativeTile, Material::JacketCable, Material::BlastLaminate, Material::RetainedGlass})
         result[static_cast<std::size_t>(cord)] = true;
     return result;
 }();
@@ -6064,7 +6065,8 @@ void World::renew_rest_tables() noexcept {
             const auto other = static_cast<Material>(n);
             const bool empty = other == Material::Empty;
             const bool quiet = !is_hot(other) && other != Material::MoltenGlass && other != Material::Hearthstone &&
-                other != Material::QuartzCrystal && !may_pair_react(material, other);
+                other != Material::QuartzCrystal && !(material == Material::Brine && other == Material::BrineSeal) &&
+                !may_pair_react(material, other);
             table.beside[n] = static_cast<std::uint8_t>((quiet ? kQuiet : 0U) | (empty ? 0U : kThere) |
                 (!empty && !material_audition_can_density_exchange(material, other, 1) ? kHolds : 0U) |
                 (!empty && !material_audition_can_density_exchange(material, other, -1) ? kLids : 0U));

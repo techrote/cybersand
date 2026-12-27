@@ -331,6 +331,14 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::StateA, // slip-grout
         VisualStateSource::StateA, // stitch-plate
         VisualStateSource::StateA, // ash-cement
+        VisualStateSource::StateA, // blast-laminate
+        VisualStateSource::StateA, // mesh-concrete
+        VisualStateSource::StateA, // ablative-tile
+        VisualStateSource::StateA, // brine-seal
+        VisualStateSource::StateA, // jacket-cable
+        VisualStateSource::StateA, // retained-glass
+        VisualStateSource::StateA, // bare-mesh
+        VisualStateSource::StateA, // cable-core
     }};
 
 [[nodiscard]] constexpr std::uint8_t project_visual_state(
@@ -348,6 +356,13 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
     // A grain carries its exact parent in the 16-bit A field. The one-byte
     // surface channel selects the closest palette family for wide origins.
     if (carries_wide_identity(material, state_a) && state_a >= 256U) {
+        const auto parent = static_cast<Material>(state_a);
+        if (material == Material::Stone && parent == Material::AblativeTile)
+            return static_cast<std::uint8_t>(Material::TerracottaTile);
+        if (material == Material::Rust && parent == Material::BareMesh)
+            return static_cast<std::uint8_t>(Material::RustedSteel);
+        if (material == Material::AlloyFilings && (parent == Material::CableCore || parent == Material::JacketCable))
+            return static_cast<std::uint8_t>(Material::Copper);
         switch (material) {
         case Material::Stone: return static_cast<std::uint8_t>(Material::Concrete);
         case Material::Rust: return static_cast<std::uint8_t>(Material::SteelPlate);

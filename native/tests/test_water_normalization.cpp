@@ -296,7 +296,7 @@ void retained_botanical_development() {
     changed = mixed; changed.cells.resize(1);
     for (const auto material : {Material::Oil,static_cast<Material>(166),
                                 static_cast<Material>(10),Material::BoilerScale,
-                                static_cast<Material>(310)}) {
+                                static_cast<Material>(318)}) {
         changed.cells[0].material = material;
         refused(changed,RefusalCode::MalformedPolicy);
     }

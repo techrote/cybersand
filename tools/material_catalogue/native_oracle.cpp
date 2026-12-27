@@ -281,6 +281,9 @@ unsigned projection(unsigned id, unsigned state_a, unsigned state_b, unsigned wa
         // chooses a palette family. Felt has separate wet and burning states.
         if (id == 242U) return state_b ? 255U : state_a && state_a <= 24U ? 128U : 0U;
         if (state_a >= 256U && state_a < c::kMaterialDefinitions.size()) {
+            if (id == 13U && state_a == 312U) return 48U;
+            if (id == 29U && state_a == 316U) return 65U;
+            if (id == 235U && (state_a == 314U || state_a == 317U)) return 53U;
             if (id == 13U) return 31U;
             if (id == 29U) return 62U;
             if (id == 134U) return 242U;

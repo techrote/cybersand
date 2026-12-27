@@ -977,7 +977,9 @@ BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::
         if (action==ShardAction::Ignite) value.state_b=240;
         if (action==ShardAction::Crumble) {
             const auto at=static_cast<std::uint64_t>(r.y-config_.world_bounds.y)*config_.world_bounds.width+static_cast<std::uint64_t>(r.x-config_.world_bounds.x);
-            if (survives(RubbleCause::Cut,at)) value={material_mechanical::crumb(r.expected.material),material_mechanical::crumb_origin(r.expected.material),material_mechanical::crumb_state(r.expected.material),r.expected.temperature};
+            const auto retained=material_mechanical::retained_after_blast(r.expected.material,r.x,r.y);
+            if (retained!=Material::Empty) value={retained,0,0,r.expected.temperature};
+            else if (survives(RubbleCause::Cut,at)) value={material_mechanical::crumb(r.expected.material),material_mechanical::crumb_origin(r.expected.material),material_mechanical::crumb_state(r.expected.material),r.expected.temperature};
             else {value={Material::Empty,0,0,config_.limits.ambient_temperature};++metrics_.rubble_lost;}
         }
         const auto material=static_cast<std::uint16_t>(r.expected.material);

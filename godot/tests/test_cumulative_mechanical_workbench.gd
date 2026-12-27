@@ -145,7 +145,7 @@ func run() -> void:
 	var displayed := PackedInt32Array()
 	for index: int in bench._material.item_count:
 		if not bench._material.is_item_separator(index): displayed.append(bench._material.get_item_id(index))
-	check(palette == DistrictCatalogue.expected_paint_palette(),"native palette is 0–309 except reserved ID 10")
+	check(palette == DistrictCatalogue.expected_paint_palette(),"native palette is 0–317 except reserved ID 10")
 	check(displayed == palette,"ordinary picker shows every native ID in order")
 	host.open_workbench_mechanics()
 	controller = host.workbench_mechanics

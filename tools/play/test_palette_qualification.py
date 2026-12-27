@@ -53,7 +53,7 @@ def workshop_program(count):
         (249, 0, 255, .95, 0xffd747), (250, 55, 255, 1, 0xfffa77),
         (251, 0, 255, .85, 0x66ffff), (252, 55, 255, .95, 0xff8a24),
         (253, 0, 255, .72, 0xff4822))
-    size = 512 if count == 310 else 256
+    size = 512 if count in (310, 318) else 256
     neutral = np.frombuffer(CANONICAL_PROGRAM[-32:], '<f2')
     rows = np.tile(neutral, (size, 1))
     rows[:198] = np.frombuffer(CUMULATIVE_PROGRAM, '<f2').reshape(256, 16)[:198]
@@ -398,16 +398,16 @@ class OriginalVisualProducerReadback(unittest.TestCase):
             for case in (self.guard, self.material)}}
         self.guard_result = {'assertions': 34, 'failures': 0, 'production_variant': shader()}
         self.material_marker = ('MATERIAL_PRESENTATION_RENDER: actual pixels passed '
-            '(time override, still scenery, anchoring, crossfade endpoints, conditions, all 310 ID slots, '
+            '(time override, still scenery, anchoring, crossfade endpoints, conditions, all 318 ID slots, '
             'invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks)\n')
-        self.swatches = Image.new('RGBA', (576, 624))
-        for index in range(310):
+        self.swatches = Image.new('RGBA', (576, 648))
+        for index in range(318):
             x, y = index % 12 * 48, index // 12 * 24
             color = (255, 0, 255, 255) if index == 10 else (index % 256, 64 + 96 * (index // 256), 64, 255)
             if index == 0:
                 color = (0, 0, 0, 255)
             self.swatches.paste(color, (x, y, x + 48, y + 24))
-        self.swatches.save(self.directory / 'material-id-slots-000-309.png')
+        self.swatches.save(self.directory / 'material-id-slots-000-317.png')
 
     def guard_log(self, value=None):
         return ('PALETTE_COMPILE_BOUNDS_RESULT ' + json.dumps(self.guard_result if value is None else value)
@@ -436,16 +436,16 @@ class OriginalVisualProducerReadback(unittest.TestCase):
 
     def test_missing_duplicate_and_incorrect_original_markers_refuse(self):
         for case, text in ((self.guard, self.guard_log()), (self.material, self.material_marker)):
-            for changed in ('', text + text, text.replace(': PASS', ': FAIL').replace('all 310', 'all 132')):
+            for changed in ('', text + text, text.replace(': PASS', ': FAIL').replace('all 318', 'all 132')):
                 with self.subTest(kind=case['kind'], changed=changed), self.assertRaises(ValueError):
                     self.check(case, changed)
         packet = self.guard_log().splitlines()[0] + '\n'
         with self.assertRaises(ValueError): self.check(self.guard, packet + self.guard_log())
 
     def test_wrong_material_count_or_unknown_producer_refuses(self):
-        for count in (132, 198, 234, 235, 236, 238, 309, 311, 512):
+        for count in (132, 198, 234, 235, 236, 238, 309, 310, 317, 319, 512):
             with self.subTest(count=count), self.assertRaises(ValueError):
-                self.check(self.material, self.material_marker.replace('all 310', 'all ' + str(count)))
+                self.check(self.material, self.material_marker.replace('all 318', 'all ' + str(count)))
         for case, text in ((self.guard, self.guard_log()), (self.material, self.material_marker)):
             key = 'godot/tests/' + case['script']; original = self.report['source_inputs'][key]
             self.report['source_inputs'][key] = '0' * 64
@@ -453,19 +453,19 @@ class OriginalVisualProducerReadback(unittest.TestCase):
             self.report['source_inputs'][key] = original
 
     def test_full_size_atlas_with_empty_invalid_wrapped_or_clamped_high_ids_refuses(self):
-        for alias in (0, 10, 309 & 255, 255):
+        for alias in (0, 10, 317 & 255, 255):
             replaced = self.swatches.copy()
             x, y = alias % 12 * 48, alias // 12 * 24
-            replaced.paste(replaced.crop((x, y, x + 48, y + 24)), (309 % 12 * 48, 309 // 12 * 24))
-            replaced.save(self.directory / 'material-id-slots-000-309.png')
-            with self.subTest(alias=alias), self.assertRaisesRegex(ValueError, 'swatch 309'):
+            replaced.paste(replaced.crop((x, y, x + 48, y + 24)), (317 % 12 * 48, 317 // 12 * 24))
+            replaced.save(self.directory / 'material-id-slots-000-317.png')
+            with self.subTest(alias=alias), self.assertRaisesRegex(ValueError, 'swatch 317'):
                 self.check(self.material, self.material_marker)
 
     def test_legacy_filename_or_incomplete_material_image_refuses(self):
-        path = self.directory / 'material-id-slots-000-309.png'
+        path = self.directory / 'material-id-slots-000-317.png'
         path.rename(self.directory / 'material-id-slots-000-131.png')
         with self.assertRaises(ValueError): self.check(self.material, self.material_marker)
-        for size in ((576, 264), (576, 408), (576, 480), (575, 480), (575, 624), (1, 1)):
+        for size in ((576, 264), (576, 408), (576, 480), (575, 480), (575, 624), (576, 624), (575, 648), (1, 1)):
             Image.new('RGBA', size).save(path)
             with self.subTest(size=size), self.assertRaises(ValueError):
                 self.check(self.material, self.material_marker)
@@ -506,12 +506,12 @@ class PixelReadback(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'independent byte registration'): self.check()
 
     def test_wide_registration_and_original_instructions_are_both_required(self):
-        for count, name in ((235, 'expansion-235'), (238, 'district-238'), (310, 'kiln-310')):
+        for count, name in ((235, 'expansion-235'), (238, 'district-238'), (310, 'kiln-310'), (318, 'envelope-318')):
             program = workshop_program(count)
             self.assertEqual(hashlib.sha256(program).hexdigest(), c.PROGRAM_REGISTRATIONS[name])
             self.assertEqual(program[:198 * 32], CUMULATIVE_PROGRAM[:198 * 32])
             self.result['program_inputs'] = program_inputs(self.directory, program, name)
-            if count < 310:
+            if count < 318:
                 self.check(name)
                 with self.assertRaisesRegex(ValueError, 'Wrong program registration'):
                     c.verify_oracle(self.result, self.directory, {'shader_hashes': HASHES})
@@ -530,7 +530,7 @@ class PixelReadback(unittest.TestCase):
 
     def test_wide_probe_tail_must_be_measured(self):
         for arm in ('positive', 'negative'):
-            data = program_inputs(self.directory, workshop_program(310), 'kiln-310')
+            data = program_inputs(self.directory, workshop_program(318), 'envelope-318')
             image = c.pixels(self.directory, data[arm]['capture'])
             image[-1, 14, 0] = 1
             self.replace(data[arm], 'capture', image)

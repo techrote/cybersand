@@ -20,7 +20,7 @@ void check(bool okay, const char* expression, int line) {
 #define CHECK(x) check((x), #x, __LINE__)
 }
 int main() {
-    CHECK(kMaterialDefinitions.size() == 310);
+    CHECK(kMaterialDefinitions.size() == 318);
     CHECK(mm::metadata_complete());
     CHECK(sizeof(detail::PrecisionStorage) == 8);
     unsigned valid{}, liquids{}, gases{}, structural{}, cargo{}, product{}, flora{}, compact{};
@@ -50,7 +50,7 @@ int main() {
         CHECK(mm::native_return_eligible(Payload{m,256,0,200}) ==
               (m == Material::Stone || m == Material::Rust || m == Material::Ash ||
                m == Material::AlloyFilings || m == Material::Cullet));
-        CHECK(!mm::native_return_eligible(Payload{m,310,0,200}));
+        CHECK(!mm::native_return_eligible(Payload{m,318,0,200}));
         CHECK(mm::compact_atom_eligible(Payload{m,0,0,200}) == d.compact_material);
         CHECK(!mm::compact_atom_eligible(Payload{m,1,0,200}));
         CHECK(!mm::compact_atom_eligible(Payload{m,0,1,200}));
@@ -63,7 +63,7 @@ int main() {
             CHECK(cell.material_value()==m && cell.state_a_value()==a && cell.state_b_value()==b && cell.epoch_value()==239);
         }
     }
-    CHECK(valid==309 && liquids==16 && structural==210 && cargo==1 && product==8 && flora==31 && compact==1);
+    CHECK(valid==317 && liquids==16 && structural==218 && cargo==1 && product==8 && flora==31 && compact==1);
     CHECK(mm::descriptor(7).definition->density != mm::descriptor(43).definition->density);
     CHECK(mm::current_descriptor(mm::kDescriptorIdentity));
     auto stale=mm::kDescriptorIdentity; stale.slots=132; CHECK(!mm::current_descriptor(stale));

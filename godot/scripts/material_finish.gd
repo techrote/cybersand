@@ -97,6 +97,33 @@ const ROWS: Array = [
 	[86,"probe-band",287,"Amber seal","Salt-water probe. Cyan indicates contact.",0x472935ff,0xe58022ff,0xffde64ff,10,6.0,0.91,0.18,3,1.0],
 	[87,"root-ceramic",292,"Ceramic lug","Pale porcelain around the live contact.",0x35342aff,0xece6c8ff,0xfff9dfff,13,6.0,0.82,0.3,1,1.0],
 	[88,"drop-carmine",300,"Carmine prism","Bright red marks the powered release.",0x4a182dff,0xe53c57ff,0xffe1a6ff,16,13.0,0.87,0.16,5,0.98],
+	[89,"laminate-crystal",310,"Clean film","Pale double edge on a sealed pressure window.",0x244657ff,0x77b9c3ff,0xeafafaff,16,48.0,0.44,0.09,5,0.34],
+	[90,"laminate-grit",310,"Smoke streak","Fume stains and thin dragged highlights on smoked glass.",0x19282dff,0x566569ff,0xcbbe99ff,30,34.0,0.89,0.17,5,0.63],
+	[91,"laminate-patch",310,"Repair film","Narrow bands of clear film over an older pane.",0x1c2531ff,0x4e6d82ff,0xd0dce1ff,32,15.0,0.83,0.11,5,0.54],
+	[92,"mesh-smog",311,"Flue soot","Black vertical wash on the smoke side of a pier.",0x1d2023ff,0x43474bff,0x7c7970ff,20,9.0,0.93,0.48,4,1.0],
+	[93,"mesh-break",311,"Spalled shell","Broken cover over orange reinforcing bars. Still intact until blasted.",0x33282aff,0x786661ff,0xcf9570ff,27,14.0,0.98,0.48,2,1.0],
+	[94,"mesh-fair",311,"Fair face","Fresh pale pours with shutter ties.",0x69706aff,0xb2b4adff,0xdce2dbff,23,18.0,0.66,0.26,1,1.0],
+	[95,"shield-snow",312,"Heat white","Shingled porcelain face on a heat shield.",0x675248ff,0xcebd9eff,0xfff7ccff,25,9.0,0.73,0.21,1,1.0],
+	[96,"shield-scorch",312,"Scorched oxide","Copper glaze blackened by previous firings.",0x2e201eff,0x88402aff,0xd58243ff,9,7.0,0.88,0.38,4,1.0],
+	[97,"seal-seep",313,"Wet bunker","Deep green lining with cold mineral streaks.",0x0f2328ff,0x315554ff,0x92ae9aff,20,6.0,0.91,0.32,1,1.0],
+	[98,"seal-tide",313,"Tide mark","Old salt at the waterline above an intake.",0x453c37ff,0x8b9281ff,0xf1efd3ff,20,4.0,0.92,0.5,2,1.0],
+	[99,"jacket-saffron",314,"Hazard sleeve","A bright conduit with black clips.",0x301e21ff,0xe18d32ff,0xffd784ff,31,5.0,1.0,0.17,1,1.0],
+	[100,"jacket-tape",314,"Tape wraps","Field splices on a black service lead.",0x171824ff,0x3f4959ff,0xc78963ff,32,8.0,0.98,0.22,1,1.0],
+	[101,"aggregate-chip",58,"Exposed aggregate","Crushed granite and pale chips in a rough cast face.",0x292d31ff,0x676b6aff,0xbbb29eff,26,6.0,0.85,0.51,2,1.0],
+	[102,"aggregate-repair",58,"Rebar patch","Partly exposed rods in a patched surface. Cosmetic only.",0x2d2425ff,0x696667ff,0xb77352ff,27,12.0,0.94,0.41,2,1.0],
+	[103,"brick-celadon",57,"Glazed service","Luminous celadon enamel over deep joints.",0x164246ff,0x428a88ff,0xacdad1ff,28,8.0,0.83,0.11,1,1.0],
+	[104,"brick-bruised",57,"Worn plum","Chipped glazed courses along a damp baseboard.",0x311e27ff,0x6b3f47ff,0xbe7974ff,28,7.0,0.94,0.51,2,1.0],
+	[105,"profile-slate",64,"Profile blue","Folded blue zinc cladding with a deep return.",0x17283bff,0x374e62ff,0x82a4b7ff,29,8.0,0.81,0.19,1,1.0],
+	[106,"profile-gutter",64,"Oxide run","Rust runs down the ribs of failing cladding.",0x392525ff,0x834735ff,0xce8a57ff,29,8.0,0.92,0.62,4,1.0],
+	[107,"glass-rain",72,"Dirty float","Streaked brown-green curtain glass. Keep a room behind it.",0x1f272aff,0x60685bff,0xd3cfa9ff,30,47.0,0.87,0.28,5,0.51],
+	[108,"duct-bone",68,"Bone casing","A wide, pale service duct with bent seams and couplings.",0x2b3437ff,0x8e998fff,0xe8dfc5ff,32,12.0,0.74,0.24,1,1.0],
+	[109,"duct-slat",68,"Return grille","Narrow shadows between dark extract louvres.",0x11151dff,0x3b4652ff,0x83989eff,12,5.0,0.9,0.22,3,1.0],
+	[110,"sign-carmine",63,"Carmine sign","Backlit hazard enamel with diagonal cutouts.",0x3f1124ff,0xc63342ff,0xff9471ff,10,8.0,0.9,0.15,3,1.0],
+	[111,"sign-cyan",63,"Cyan sign","Cold wayfinding panel with fine gasket lines.",0x113541ff,0x36a8afff,0xc3fdedff,3,17.0,0.71,0.14,3,1.0],
+	[112,"lamp-cage",231,"Amber guard","Ribbed housing with a warm live lens.",0x32181cff,0x7a492cff,0xc69867ff,12,4.0,0.87,0.14,3,1.0],
+	[113,"lamp-frost",231,"Cold worklight","Caged inspection light. Pulses ice blue when powered.",0x132439ff,0x435f75ff,0x7ba5bfff,29,5.0,0.78,0.14,3,1.0],
+	[114,"steel-corner",62,"Bolt strip","Bright plates and dark studs for corners and lintels.",0x162029ff,0x455568ff,0x9fb6bcff,23,8.0,0.91,0.16,1,1.0],
+	[115,"steel-splice",62,"Patch seam","Stepped repair plates over an old joint.",0x282329ff,0x615454ff,0xcc9876ff,32,10.0,0.99,0.32,2,1.0],
 ]
 
 
@@ -175,9 +202,9 @@ static func _live(image: Image, row: int, state: Array, light: int = -1) -> void
 # ID, dark, mid, light, pattern, scale, contrast, roughness, edge, live, from, to, glow
 const FIRST_STATE: int = 198
 # Looks that shine by themselves, on a material with no light of its own: colour, strength.
-const GLOW: Dictionary = {28:[0xffb35cff,0.34], 29:[0xbfe6ffff,0.3]}
+const GLOW: Dictionary = {28:[0xffb35cff,0.34], 29:[0xbfe6ffff,0.3], 110:[0xff3438ff,0.27], 111:[0x38eeffff,0.24]}
 # Looks of lit materials that name their own light.
-const LENS: Dictionary = {25:0xffb03cff, 26:0x6cf0a4ff, 27:0xff5046ff}
+const LENS: Dictionary = {25:0xffb03cff, 26:0x6cf0a4ff, 27:0xff5046ff, 112:0xffad42ff, 113:0x98f8ffff}
 const STATES: Array = [
 	[198,0x8a7350ff,0xc0a878ff,0xdcc698ff,7,3.0,0.6,0.3,0,0xff9a30ff,0.0,4.0,0.9],
 	[199,0x8e3a2eff,0xc85a46ff,0xe88a6cff,7,2.0,0.6,0.3,0,0xfff0b0ff,0.0,2.0,1.0],

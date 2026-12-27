@@ -148,7 +148,7 @@ func laboratory_authoring() -> bool:
 	bench.open_materials_lab()
 	await process_frame
 	var lab: Variant = bench._materials_lab_panel
-	check(lab.catalogue.native_available and lab.catalogue.materials.size()==310,"source-matched 310-slot inspector")
+	check(lab.catalogue.native_available and lab.catalogue.materials.size()==318,"source-matched 318-slot inspector")
 	for id: int in range(161,167):
 		lab.select_material(id)
 		check(lab.catalogue.inspect(id).get("ok",false),"native Inspect laboratory "+str(id))

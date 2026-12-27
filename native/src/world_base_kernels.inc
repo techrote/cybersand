@@ -11,6 +11,12 @@
 #include "world_water_rule.inc"
 
         case RuleKernel::YieldingLiquid: {
+            // A pair of facing gaskets arrests a one-cell brine leak. Only
+            // the trapped grain mineralises. Fresh Water and wide gaps flow.
+            if (material == Material::Brine &&
+                ((cursor.visible(x-1,y) == Material::BrineSeal && cursor.visible(x+1,y) == Material::BrineSeal) ||
+                 (cursor.visible(x,y-1) == Material::BrineSeal && cursor.visible(x,y+1) == Material::BrineSeal)))
+                return write_kernel_cell(x, y, Material::RockSaltBlock, 0, 0, effects);
             // Viscosity affects only lateral yield. Gravity and density exchange
             // remain responsive, while paste/slush deliberately retain stable
             // heap-capable behaviour unavailable to free-leveling Water.

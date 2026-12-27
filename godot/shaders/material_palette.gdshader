@@ -3468,7 +3468,7 @@ uniform bool finish_enabled = false;
 uniform sampler2D finish_texture : filter_nearest, repeat_disable;
 uniform sampler2D finish_lut : filter_nearest, repeat_disable;
 const int FIRST_STATE_LOOK = 198;
-const int LAST_STATE_LOOK = 309;            // unallocated IDs above it keep the magenta error colour
+const int LAST_STATE_LOOK = 317;            // unallocated IDs above it keep the magenta error colour
 
 vec4 look_texel(int row, int texel) {
 	return texelFetch(finish_lut, ivec2(texel, row), 0);
@@ -3599,6 +3599,46 @@ float look_surface(int pattern, vec2 p, float size, float rough) {
 		float d = mod(p.y+u*u/(size*2.3),size);
 		return broad + (d<1.0 ? -0.91 : d<2.0 ? 0.92 : d/size-0.52);
 	}
+	// The wall, the service seam and the back of the building all keep
+	// their own world registration. No material simulation on rear planes.
+	if (pattern == 26 || pattern == 27) {
+		float chip = cheap_hash(floor((p + 0.5 * broad) / 2.0));
+		float stone = broad + (chip - 0.5) * 1.19 + 0.43 * (cheap_hash(p) - 0.5);
+		if (pattern == 26) return stone;
+		float cavity = value_noise(p / vec2(size * 1.2, size * 0.58)) + stone * 0.09;
+		if (cavity < 0.55) return stone * 0.48;
+		if (cavity < 0.60) return 0.76 + stone * 0.3;
+		float iron = min(mod(p.x, 5.0), mod(p.y, 6.0));
+		return iron < 1.0 ? 0.92 + stone * 0.2 : -0.93 + stone * 0.34;
+	}
+	if (pattern == 28) {
+		float row = floor(p.y / size);
+		vec2 grout = mod(p + vec2(row * size, 0.0), vec2(size * 2.0, size));
+		float wear = cheap_hash(p) * rough;
+		if (min(grout.x, grout.y) < 1.0) return -0.98;
+		if (wear > 0.45) return -0.79;
+		float enamel = cheap_hash(vec2(floor(p.x / (size * 2.0) + row * 0.5), row));
+		return broad + enamel * 0.62 - 0.24 + (grout.y < 2.0 ? 0.62 : 0.0);
+	}
+	if (pattern == 29) {
+		float flute = mod(p.x, size);
+		float stain = rough * (value_noise(p / vec2(3.0, 27.0)) - 0.5);
+		return broad + stain + (flute < 1.0 ? -0.94 : flute < 2.0 ? 0.83 : flute < size * 0.63 ? 0.13 : -0.29);
+	}
+	if (pattern == 30) {
+		float run = value_noise(p / vec2(3.2, 34.0));
+		float strip = mod(p.x + p.y * 0.55, size);
+		return broad + (strip < 3.0 ? 0.54 : strip < 6.0 ? 0.22 : -0.02) - smoothstep(0.45, 0.79, run) * 0.73;
+	}
+	if (pattern == 31) {
+		float clip = mod(p.x, size * 4.0);
+		float wire = mod(p.y, size);
+		return broad + (clip < 2.0 ? -0.92 : wire < 1.0 ? -0.74 : wire < 2.0 ? 0.68 : 0.05);
+	}
+	if (pattern == 32) {
+		float lap = mod(p.x + floor(p.y / size) * 3.0, size * 2.0);
+		return broad + (lap < 1.0 ? -1.0 : lap < 2.0 ? 0.86 : lap < 4.0 ? 0.26 : -0.12);
+	}
 	return (cheap_hash(p) - 0.5) * 1.6 * max(rough, 0.2) + broad * 0.4;
 }
 
@@ -3658,6 +3698,23 @@ vec4 look_colour(int row, int material_id, float condition, vec2 pixel, ivec4 ne
 		float amount = clamp((condition * 255.0 - range.x) / (range.y - range.x), 0.0, 1.0);
 		colour.rgb = mix(colour.rgb, live.rgb * (0.86 + tone * 0.14), amount * 0.85);
 		colour.rgb += live.rgb * live.a * amount * 0.55;
+	}
+	if (material_id >= 310) {
+		if (material_id == 310 && row == material_id) colour.a = 0.62;
+		if (material_id == 315) colour.a = 0.81;
+		if (material_id == 312 || material_id == 314) {
+			float burn = smoothstep(0.08, 0.88, condition + tone * 0.1);
+			colour.rgb = mix(colour.rgb, vec3(0.113, 0.058, 0.042), burn);
+			colour.rgb += vec3(1.23, 0.32, 0.02) * smoothstep(0.77, 0.98, condition);
+		} else if (material_id == 317) {
+			colour.rgb += vec3(0.28, 0.92, 1.28) * smoothstep(0.0, 0.62, condition);
+		} else if (material_id == 313 || material_id == 316) {
+			vec3 deposit = material_id == 313 ? vec3(0.54, 0.91, 0.84) : vec3(0.43, 0.14, 0.03);
+			colour.rgb = mix(colour.rgb, deposit * (1.0 + tone * 0.26), condition * 0.87);
+		} else if (condition > 0.0) {
+			colour.rgb = mix(colour.rgb, vec3(1.17, 0.37, 0.13), condition * 0.91);
+		}
+		return colour;
 	}
 	if (material_id >= 302 && material_id <= 309) {
 		// The state texture is an observation of physical charge, moisture

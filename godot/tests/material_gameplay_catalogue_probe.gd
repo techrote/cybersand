@@ -28,4 +28,4 @@ func _initialize() -> void:
 		" paint_ids=",paint.size()," nonempty=",paint.size()-1,
 		" sha256=",FileAccess.get_sha256(output))
 	var expected := preload("res://tests/district_catalogue.gd").expected_paint_palette()
-	quit(0 if catalogue.get("allocated_slots",0)==310 and catalogue.get("materials",[]).size()==310 and paint==expected else 1)
+	quit(0 if catalogue.get("allocated_slots",0)==318 and catalogue.get("materials",[]).size()==318 and paint==expected else 1)

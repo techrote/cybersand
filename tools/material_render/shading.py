@@ -10,6 +10,10 @@ from lab_core import MAT
 D = dict(relief=.6, polish=.1, gloss=.25, metal=0., glow=None, live=None, through=0., sparkle=0., mirror=0.)
 EMBER, SPARKY = ('ff7a22', .85, 40), ('9fd8ff', .9, 80)
 G = [  # ids, settings
+ ([310], dict(relief=.16, polish=.78, gloss=.84, through=.68)), ([315], dict(relief=.46, polish=.51, gloss=.39, through=.41)),
+ ([311], dict(relief=.89, polish=.12)), ([312], dict(relief=.54, polish=.23, live=('ff5322', .36, 244))),
+ ([313], dict(relief=.65, polish=.37)), ([314], dict(relief=.61, polish=.43)),
+ ([316], dict(relief=.88, polish=.48, metal=.8)), ([317], dict(relief=.56, polish=.8, metal=.93, live=('70efff', .85, 160))),
  ([302, 303], dict(relief=.87, polish=.19, gloss=.26, live=('ff6c31', .62, 255))),
  ([304], dict(relief=.94, polish=.09, gloss=.21)),
  ([305, 306], dict(relief=.74, polish=.26, gloss=.35)),
@@ -81,6 +85,9 @@ S = [
  ([242, 246], 'felt', 3, .8, .34, .52, .35, .1, .53), ([243], 'grain', 6, .65, .32, .3, .34, .25, .46),
  ([247], 'veins', 6, .72, .52, .6, .3, 0, .7), ([248], 'blades', 5, .91, .47, .78, .24, 0, .69), ([249], 'puffs', 4, .6, .39, .7, .2, 0, .6),
  ([250, 253], 'brushed', 4, .34, .2, 0, .32, .76, .3), ([251, 252], 'maze', 6, .64, .35, .51, .3, .13, .57),
+ ([311], 'concrete', 5, .79, .43, .24, .51, .61, .48), ([312], 'scales', 7, .52, .44, .27, .54, .55, .6),
+ ([313], 'felt', 4, .32, .44, .3, .5, .29, .62), ([314, 316, 317], 'brushed', 4, .48, .32, .11, .5, .71, .47),
+ ([315], 'crystal', 8, .68, .42, .1, .48, .5, .72),
  ([302], 'cast', 6, .49, .26, .25, .63, .52, .49), ([303], 'strata', 6, .44, .3, .3, .4, .7, .3),
  ([304], 'grain', 7, .48, .3, .16, .46, 0, .73),
  ([305], 'felt', 3, .6, .34, .3, .2, 0, .48), ([306], 'weave', 3, .63, .44, .1, .3, .22, .56),

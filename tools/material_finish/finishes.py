@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 VERSION = 2
 # surface patterns and edge treatments understood by material_palette.gdshader
-PATTERN = dict(plain=0, pitted=1, boards=2, panel=3, scored=4, courses=5, facets=6, ribs=7, leaves=8, flakes=9, band=10, sieve=11, louvre=12, chip=13, brushed=14, rolled=15, floatglass=16, loam=17, bark=18, canopy=19, seep=20, temper=21, tread=22, rivet=23, bond=24, scale=25)
+PATTERN = dict(plain=0, pitted=1, boards=2, panel=3, scored=4, courses=5, facets=6, ribs=7, leaves=8, flakes=9, band=10, sieve=11, louvre=12, chip=13, brushed=14, rolled=15, floatglass=16, loam=17, bark=18, canopy=19, seep=20, temper=21, tread=22, rivet=23, bond=24, scale=25, aggregate=26, spall=27, service=28, profile=29, grime=30, loom=31, splice=32)
 EDGE = dict(none=0, lip=1, worn=2, outline=3, soot=4, rim=5)
 # number, key, base ID, base name, label, use, dark, mid, light, pattern, scale, contrast, roughness, edge, alpha
 ROWS = [
@@ -101,12 +101,39 @@ ROWS = [
  (86, 'probe-band', 287, 'brine-probe', 'Amber seal', 'Salt-water probe. Cyan indicates contact.', '472935','e58022','ffde64','band',6,0.91,0.18,'outline',1.0),
  (87, 'root-ceramic', 292, 'root-tap', 'Ceramic lug', 'Pale porcelain around the live contact.', '35342a','ece6c8','fff9df','chip',6,0.82,0.3,'lip',1.0),
  (88, 'drop-carmine', 300, 'drop-glass', 'Carmine prism', 'Bright red marks the powered release.', '4a182d','e53c57','ffe1a6','floatglass',13,0.87,0.16,'rim',0.98),
+ (89, 'laminate-crystal', 310, 'blast-laminate', 'Clean film', 'Pale double edge on a sealed pressure window.', '244657', '77b9c3', 'eafafa', 'floatglass', 48, 0.44, 0.09, 'rim', 0.34),
+ (90, 'laminate-grit', 310, 'blast-laminate', 'Smoke streak', 'Fume stains and thin dragged highlights on smoked glass.', '19282d', '566569', 'cbbe99', 'grime', 34, 0.89, 0.17, 'rim', 0.63),
+ (91, 'laminate-patch', 310, 'blast-laminate', 'Repair film', 'Narrow bands of clear film over an older pane.', '1c2531', '4e6d82', 'd0dce1', 'splice', 15, 0.83, 0.11, 'rim', 0.54),
+ (92, 'mesh-smog', 311, 'mesh-concrete', 'Flue soot', 'Black vertical wash on the smoke side of a pier.', '1d2023', '43474b', '7c7970', 'seep', 9, 0.93, 0.48, 'soot', 1.0),
+ (93, 'mesh-break', 311, 'mesh-concrete', 'Spalled shell', 'Broken cover over orange reinforcing bars. Still intact until blasted.', '33282a', '786661', 'cf9570', 'spall', 14, 0.98, 0.48, 'worn', 1.0),
+ (94, 'mesh-fair', 311, 'mesh-concrete', 'Fair face', 'Fresh pale pours with shutter ties.', '69706a', 'b2b4ad', 'dce2db', 'rivet', 18, 0.66, 0.26, 'lip', 1.0),
+ (95, 'shield-snow', 312, 'ablative-tile', 'Heat white', 'Shingled porcelain face on a heat shield.', '675248', 'cebd9e', 'fff7cc', 'scale', 9, 0.73, 0.21, 'lip', 1.0),
+ (96, 'shield-scorch', 312, 'ablative-tile', 'Scorched oxide', 'Copper glaze blackened by previous firings.', '2e201e', '88402a', 'd58243', 'flakes', 7, 0.88, 0.38, 'soot', 1.0),
+ (97, 'seal-seep', 313, 'brine-seal', 'Wet bunker', 'Deep green lining with cold mineral streaks.', '0f2328', '315554', '92ae9a', 'seep', 6, 0.91, 0.32, 'lip', 1.0),
+ (98, 'seal-tide', 313, 'brine-seal', 'Tide mark', 'Old salt at the waterline above an intake.', '453c37', '8b9281', 'f1efd3', 'seep', 4, 0.92, 0.5, 'worn', 1.0),
+ (99, 'jacket-saffron', 314, 'jacket-cable', 'Hazard sleeve', 'A bright conduit with black clips.', '301e21', 'e18d32', 'ffd784', 'loom', 5, 1.0, 0.17, 'lip', 1.0),
+ (100, 'jacket-tape', 314, 'jacket-cable', 'Tape wraps', 'Field splices on a black service lead.', '171824', '3f4959', 'c78963', 'splice', 8, 0.98, 0.22, 'lip', 1.0),
+ (101, 'aggregate-chip', 58, 'reinforced-concrete', 'Exposed aggregate', 'Crushed granite and pale chips in a rough cast face.', '292d31', '676b6a', 'bbb29e', 'aggregate', 6, 0.85, 0.51, 'worn', 1.0),
+ (102, 'aggregate-repair', 58, 'reinforced-concrete', 'Rebar patch', 'Partly exposed rods in a patched surface. Cosmetic only.', '2d2425', '696667', 'b77352', 'spall', 12, 0.94, 0.41, 'worn', 1.0),
+ (103, 'brick-celadon', 57, 'industrial-brick', 'Glazed service', 'Luminous celadon enamel over deep joints.', '164246', '428a88', 'acdad1', 'service', 8, 0.83, 0.11, 'lip', 1.0),
+ (104, 'brick-bruised', 57, 'industrial-brick', 'Worn plum', 'Chipped glazed courses along a damp baseboard.', '311e27', '6b3f47', 'be7974', 'service', 7, 0.94, 0.51, 'worn', 1.0),
+ (105, 'profile-slate', 64, 'corrugated-steel', 'Profile blue', 'Folded blue zinc cladding with a deep return.', '17283b', '374e62', '82a4b7', 'profile', 8, 0.81, 0.19, 'lip', 1.0),
+ (106, 'profile-gutter', 64, 'corrugated-steel', 'Oxide run', 'Rust runs down the ribs of failing cladding.', '392525', '834735', 'ce8a57', 'profile', 8, 0.92, 0.62, 'soot', 1.0),
+ (107, 'glass-rain', 72, 'dark-glass', 'Dirty float', 'Streaked brown-green curtain glass. Keep a room behind it.', '1f272a', '60685b', 'd3cfa9', 'grime', 47, 0.87, 0.28, 'rim', 0.51),
+ (108, 'duct-bone', 68, 'steel-pipe', 'Bone casing', 'A wide, pale service duct with bent seams and couplings.', '2b3437', '8e998f', 'e8dfc5', 'splice', 12, 0.74, 0.24, 'lip', 1.0),
+ (109, 'duct-slat', 68, 'steel-pipe', 'Return grille', 'Narrow shadows between dark extract louvres.', '11151d', '3b4652', '83989e', 'louvre', 5, 0.9, 0.22, 'outline', 1.0),
+ (110, 'sign-carmine', 63, 'painted-steel', 'Carmine sign', 'Backlit hazard enamel with diagonal cutouts.', '3f1124', 'c63342', 'ff9471', 'band', 8, 0.9, 0.15, 'outline', 1.0),
+ (111, 'sign-cyan', 63, 'painted-steel', 'Cyan sign', 'Cold wayfinding panel with fine gasket lines.', '113541', '36a8af', 'c3fded', 'panel', 17, 0.71, 0.14, 'outline', 1.0),
+ (112, 'lamp-cage', 231, 'signal-lamp', 'Amber guard', 'Ribbed housing with a warm live lens.', '32181c', '7a492c', 'c69867', 'louvre', 4, 0.87, 0.14, 'outline', 1.0),
+ (113, 'lamp-frost', 231, 'signal-lamp', 'Cold worklight', 'Caged inspection light. Pulses ice blue when powered.', '132439', '435f75', '7ba5bf', 'profile', 5, 0.78, 0.14, 'outline', 1.0),
+ (114, 'steel-corner', 62, 'steel-plate', 'Bolt strip', 'Bright plates and dark studs for corners and lintels.', '162029', '455568', '9fb6bc', 'rivet', 8, 0.91, 0.16, 'lip', 1.0),
+ (115, 'steel-splice', 62, 'steel-plate', 'Patch seam', 'Stepped repair plates over an old joint.', '282329', '615454', 'cc9876', 'splice', 10, 0.99, 0.32, 'worn', 1.0),
 ]
 # Default looks of the appended materials (198 on), stored in the same table under the material
 # ID. They are not selectable finishes; they give each new material a surface and a live state.
 # base ID, dark, mid, light, pattern, scale, contrast, roughness, edge, live colour, from, to, glow
 # `from`/`to` are the native condition byte that runs the live colour from nothing to full.
-LENS = {25: 'ffb03c', 26: '6cf0a4', 27: 'ff5046'}          # a look of a lit material may name its own light
+LENS = {25: 'ffb03c', 26: '6cf0a4', 27: 'ff5046', 112: 'ffad42', 113: '98f8ff'}          # a look of a lit material may name its own light
 STATES = [
  (198, '8a7350', 'c0a878', 'dcc698', 'ribs', 3, .6, .3, 'none', 'ff9a30', 0, 4, .9), (199, '8e3a2e', 'c85a46', 'e88a6c', 'ribs', 2, .6, .3, 'none', 'fff0b0', 0, 2, 1.),
  (200, 'a8a4b0', 'c8c4ce', 'dedae4', 'panel', 12, .5, .3, 'lip', None, 0, 0, 0), (201, '24232b', '38363f', '55525e', 'pitted', 3, .9, .8, 'none', '8c3a22', 0, 7, .15),
@@ -148,7 +175,7 @@ STATES = [
  (253, '312d35', 'b9a28d', 'd6cdb1', 'ribs', 4, 0.82, 0.16, 'lip', 'ff4822', 0, 255, 0.72),
 ]
 # Looks that shine by themselves, on a material with no light of its own: colour, strength.
-GLOW = {28: ('ffb35c', .34), 29: ('bfe6ff', .30)}
+GLOW = {28: ('ffb35c', .34), 29: ('bfe6ff', .30), 110: ('ff3438', .27), 111: ('38eeff', .24)}
 def check_rows():
     assert [r[0] for r in STATES] == list(range(198, 254))
     seen = set()

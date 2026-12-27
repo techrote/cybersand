@@ -153,7 +153,7 @@ func mounted_authoring(policy: PackedInt32Array) -> bool:
 	var material_ids: PackedInt32Array = worker.paint_materials()
 	var expected_roster := preload("res://tests/district_catalogue.gd").expected_paint_palette()
 	check(material_ids == expected_roster and 0 in material_ids and 166 in material_ids and 185 in material_ids and 197 in material_ids and 10 not in material_ids,
-		"ordinary native PAINT exposes all 309 valid slots, including eraser")
+		"ordinary native PAINT exposes all 317 valid slots, including eraser")
 	var pixels := PackedInt32Array()
 	for id: int in range(132,161): pixels.append_array(PackedInt32Array([32+(id-132)*4,80,id]))
 	if not check(editor.commit_cells(pixels,"Renaissance palette"),"ordinary PAINT admits all29 new identities together"): return false
@@ -173,7 +173,7 @@ func mounted_authoring(policy: PackedInt32Array) -> bool:
 	bench.open_materials_lab()
 	await process_frame
 	var lab: Variant = bench._materials_lab_panel
-	check(lab.catalogue.native_available and lab.catalogue.materials.size()==310,"mounted Materials Lab discovers the complete native catalogue")
+	check(lab.catalogue.native_available and lab.catalogue.materials.size()==318,"mounted Materials Lab discovers the complete native catalogue")
 	for id: int in [132,135,142,144,149,150,155,160]:
 		lab.select_material(id)
 		check(lab.catalogue.inspect(id).get("ok",false),"Lab inspects appended material "+str(id))
@@ -210,7 +210,7 @@ func run() -> void:
 	if check(ClassDB.class_exists(&"CyberNativeCellWorld") and ClassDB.class_exists(&"CyberDemoBridge"),"source native extension loaded"):
 		var bridge: Variant = ClassDB.instantiate(&"CyberDemoBridge")
 		var catalogue: Dictionary = bridge.inspect_material_catalogue()
-		check(catalogue.allocated_slots==310 and catalogue.materials.size()==310,"compiled native registry has all 310 allocated slots")
+		check(catalogue.allocated_slots==318 and catalogue.materials.size()==318,"compiled native registry has all 318 allocated slots")
 		for id: int in range(132,161):
 			var material: Dictionary = catalogue.materials[id]
 			check(material.valid and not str(material.kernel_name).is_empty(),"new native descriptor and kernel label "+str(id))

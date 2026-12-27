@@ -329,6 +329,14 @@ enum class Material : std::uint16_t {
     SlipGrout = 307,
     StitchPlate = 308,
     AshCement = 309,
+    BlastLaminate = 310,
+    MeshConcrete = 311,
+    AblativeTile = 312,
+    BrineSeal = 313,
+    JacketCable = 314,
+    RetainedGlass = 315,
+    BareMesh = 316,
+    CableCore = 317,
 };
 
 enum class MaterialState : std::uint8_t {
@@ -418,7 +426,7 @@ struct MaterialDefinition {
     std::uint8_t viscosity_index;
 };
 
-inline constexpr std::array<MaterialDefinition, 310> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 318> kMaterialDefinitions{{
     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
@@ -1049,6 +1057,22 @@ inline constexpr std::array<MaterialDefinition, 310> kMaterialDefinitions{{
      RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"ash-cement", MaterialState::Solid, 2010, {130,125,117,255}, false, true, true,
      RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"blast-laminate", MaterialState::Solid, 2560, {117,182,195,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"mesh-concrete", MaterialState::Solid, 2900, {133,136,138,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"ablative-tile", MaterialState::Solid, 1850, {204,146,94,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"brine-seal", MaterialState::Solid, 1570, {83,125,121,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"jacket-cable", MaterialState::Solid, 2270, {208,146,51,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"retained-glass", MaterialState::Solid, 2080, {188,212,208,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"bare-mesh", MaterialState::Solid, 6900, {166,87,66,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"cable-core", MaterialState::Solid, 8540, {236,134,75,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
 [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
@@ -1070,7 +1094,7 @@ inline constexpr std::array<MaterialDefinition, 310> kMaterialDefinitions{{
 }
 
 inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
-inline constexpr Material kLastMaterial = Material::AshCement;
+inline constexpr Material kLastMaterial = Material::CableCore;
 static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
 
 // The currently allocated pages cover two 256-row texture banks. Storage and

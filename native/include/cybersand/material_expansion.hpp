@@ -12,6 +12,7 @@ inline constexpr unsigned kHearthActs = 60U;    // heat at which a Hearthstone l
 // A live pulse that any receiver may read from its own side. Spark and Metal are power;
 // the rest is information. Synaptech, Memory Mesh, Shutter, Lamp and Plug all use this.
 [[nodiscard]] constexpr bool signals(Material m, std::uint16_t a, std::uint8_t b) noexcept {
+    if (m == Material::CableCore) return a != 0U;
     if (m >= Material::OilFloat && m <= Material::TickRelay) return a >= 240U;
     switch (m) {
         case Material::Spark: return true;
@@ -27,7 +28,7 @@ inline constexpr unsigned kHearthActs = 60U;    // heat at which a Hearthstone l
 }
 // The appended emitters only, for the older receivers' own predicates.
 [[nodiscard]] constexpr bool appended_signal(Material m, std::uint16_t a, std::uint8_t b) noexcept {
-    if (m >= Material::OilFloat && m <= Material::TickRelay) return signals(m, a, b);
+    if (m == Material::CableCore || (m >= Material::OilFloat && m <= Material::TickRelay)) return signals(m, a, b);
     return ((m >= Material::DelayCell && m <= Material::LoadCell) ||
             m == Material::LatchRelay || (m >= Material::LanternCap && m <= Material::SmokeEye)) &&
            a != 0U && a <= kPulse;

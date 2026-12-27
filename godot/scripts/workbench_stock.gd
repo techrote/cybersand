@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Stock IDs 254..309. Surface programs and descriptions for the PAINT shelf.
+# Stock IDs 254..317. Surface programs and descriptions for the PAINT shelf.
 const BASE := 254
 const ROWS := [
 	["Hydraulic Lime",0xd3ba8bff,1,"Water sets this joint to Concrete. Dry joints stay workable."], # 0
@@ -59,6 +59,14 @@ const ROWS := [
 	["Slip Grout",0xc4b89aff,1,"Hang over a one-cell gap flanked by masonry. Water triggers a drop into the gap. A wider breach will not hold."], # 53
 	["Stitch Plate",0x96a8adff,14,"Put Alloy Filings immediately below, next to steel. A hot Kiln Shelf touching the plate welds the grain into Steel Plate."], # 54
 	["Ash Cement",0x827d75ff,24,"Hold Ash on top beside masonry. Wet the binder, then drain to set that ash into Lime Mortar."], # 55
+	["Blast Laminate",0x75b6c3ff,16,"A standing pane holds together through one blast. Heat destroys the cracked film."], # 56
+	["Mesh Concrete",0x85888aff,26,"Blast the face off to expose steel ties. Cut the ties to release the load."], # 57
+	["Ablative Tile",0xcc925eff,25,"A sacrificial heat shield. Fire chars each layer until it sheds as stone. Cool it before it burns through."], # 58
+	["Brine Seal",0x537d79ff,20,"Line opposite sides of a one-cell leak. Brine plugs it with rock salt. Fresh Water passes through."], # 59
+	["Jacket Cable",0xd09233ff,7,"An insulated lead. Fire or a standing blast strips the jacket, exposing a live path."], # 60
+	["Retained Glass",0xbcd4d0ff,6,"Cracked film holds a pane together. Fire or another blast frees Cullet."], # 61
+	["Bare Mesh",0xa65742ff,11,"A load-bearing steel tie. Brine eats exposed ties and leaves falling rust."], # 62
+	["Cable Core",0xec864bff,14,"Carry power up to 32 cells from a Spark or Metal. Wet, live cores short to filings."], # 63
 ]
 
 
