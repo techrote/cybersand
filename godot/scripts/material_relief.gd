@@ -167,7 +167,7 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	if need != _window or _targets.is_empty():
 		for key: String in ["cue","lit","way","wall","skin","wall_skin"]:
 			var old: RID = _targets.get(key,RID())
-			_targets[key] = _texture(need+Vector2i.ONE*4 if key.begins_with("wall") else need,RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT if key == "wall" else RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
+			_targets[key] = _texture(need+Vector2i.ONE*4 if key.begins_with("wall") else need,RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT if key in ["wall","way"] else RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
 			_views[key].texture_rd_rid = _targets[key]
 			if old.is_valid(): _device.free_rid(old)          # after the view has let go of it
 			material.set_shader_parameter(key,_views[key])

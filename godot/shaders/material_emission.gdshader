@@ -73,10 +73,10 @@ float flair_emission_multiplier(int flair, vec2 pixel) {
 vec3 emission_at(vec2 world_pixel) {
 	vec2 clamped_pixel = clamp(world_pixel, vec2(0.0), world_size_px - vec2(1.0));
 	vec2 world_uv = (floor(clamped_pixel) + vec2(0.5)) / world_size_px;
-	vec2 cell = textureLod(world_texture, world_uv, 0.0).rg;
-	int material_id = int(floor(cell.r * 255.0 + 0.5));
+	vec3 cell = textureLod(world_texture, world_uv, 0.0).rgb;
+	int material_id = int(floor(dot(cell.rb,vec2(255.0,65280.0)) + 0.5));
 	float condition = cell.g * condition_projection_enabled;
-	float program_v = (float(material_id) + 0.5) / 256.0;
+	float program_v = (float(material_id) + 0.5) / float(textureSize(material_program_lut,0).y);
 	vec4 curve_value = textureLod(material_program_lut, vec2(0.375, program_v), 0.0);
 	vec4 alpha_emission = textureLod(material_program_lut, vec2(0.625, program_v), 0.0);
 	vec4 emission_program = textureLod(material_program_lut, vec2(0.875, program_v), 0.0);
@@ -91,7 +91,7 @@ vec3 emission_at(vec2 world_pixel) {
 }
 
 bool zero_emission_endpoints(float material_id) {
-	vec2 endpoints = textureLod(material_program_lut, vec2(0.625, (material_id + 0.5) / 256.0), 0.0).zw;
+	vec2 endpoints = textureLod(material_program_lut, vec2(0.625, (material_id + 0.5) / float(textureSize(material_program_lut,0).y)), 0.0).zw;
 	return all(equal(endpoints, vec2(0.0)));
 }
 

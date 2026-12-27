@@ -76,7 +76,7 @@ uniform sampler2D current_world_texture : filter_nearest, repeat_disable;
 uniform sampler2D previous_world_texture : filter_nearest, repeat_disable;
 uniform sampler2D material_lut : source_color, filter_nearest, repeat_disable;
 uniform sampler2D material_program_lut : filter_nearest, repeat_disable;
-uniform vec2 material_lut_size = vec2(64.0, 256.0);
+uniform vec2 material_lut_size = vec2(64.0, 512.0);
 uniform float condition_projection_enabled = 0.0;
 // 0 preserves the reference stable dither, 1 selects fixed four-level
 // coverage, and 2 adds deterministic local interface orientation.
@@ -3682,7 +3682,7 @@ vec4 material_base_colour(int material_id, float condition, vec2 world_pixel, ou
 		(float(material_id) + 0.5) / material_lut_size.y
 	);
 	vec4 colour = textureLod(material_lut, lut_uv, 0.0);
-	float program_v = (float(material_id) + 0.5) / 256.0;
+	float program_v = (float(material_id) + 0.5) / float(textureSize(material_program_lut,0).y);
 	vec4 tint = textureLod(material_program_lut, vec2(0.125, program_v), 0.0);
 	vec4 curve_value = textureLod(material_program_lut, vec2(0.375, program_v), 0.0);
 	vec4 alpha_emission = textureLod(material_program_lut, vec2(0.625, program_v), 0.0);
