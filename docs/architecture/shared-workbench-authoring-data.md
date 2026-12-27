@@ -10,6 +10,39 @@ related-documents: [../systems/explore001-generated-playable-maps.md, ../referen
 
 # Shared workbench authoring data and convergence
 
+## Material parts and review receipts
+
+Use [Parts + art](../operations/material-district.md#how-do-i-compare-finishes-build-parts-and-review-art)
+on paused Play. A preview borrows the World shader and a copy of the
+current cell and finish images, including the RGBA8 Vulkan device picture.
+It restores only its own bindings. On a tint path the shelf says so.
+The shelf uses the two brush choices within the author's current light
+and zoom. A separate showroom would change the light and scale. Searches
+include finish names. Looks 32 through 43 keep the underlying rule ID.
+
+The same readback and expected-value PAINT receipt used by the local brush
+apply the checked components of a proposal. A completed, recorded edit
+adds an `art_receipts` row including origin, plane, selected components,
+world protections, mode and the editable asset. That asset includes source
+ID, parent, model, run, settings, local rectangles and compositing order.
+A receipt survives saving and reopening without replay. Undo restores
+both parts of the transaction. An author's source selection in Saltline
+and Tide Mill is distinct from approval in the review UI.
+
+The review drawer keeps temporary protection rectangles until Clear or
+Close. GEN and art consult saved guards, sockets and Deck headroom in
+the same plane. Manual painting remains explicit. **Brief** saves the
+requested component list in the local profile keyed by the source content.
+A returned child must keep the parent, brief and order, every unchecked
+part and the footprint of each checked part. A new proposal can be reviewed
+independently. Import has no authority to paint. The author can reject
+an ID and run locally. Pick a new ID for a repaired version. A review
+profile is outside the authored document and Undo history. Decorative
+Patterns retain the flattened mask while adopted Play records keep all
+source components. The [Direct JSON adapter](../systems/workbench-direct-art-batches.md)
+honors the original operation limits and restricted target materials.
+
+
 ## Local GEN brush and Saltline
 
 **Current desktop candidate, 27 December 2026.** From **Maps → Saltline**

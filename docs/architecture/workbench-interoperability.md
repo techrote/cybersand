@@ -59,8 +59,9 @@ canvas can acquire one. An explicit pilot request wins, including the zero
 in a saved Observer voyage. A new start clears the old controller returns.
 Setup v2 prefers `start_pilot`, then the legacy selected Human when that
 field is absent, then the first enabled Human if the legacy selection cannot
-drive. Zero selection alone is not a voyage. `authored_start` records a
-separate ID if inspection has moved off a legacy pilot. Legacy courses
+drive. Zero selection alone is not a voyage. `select_instance` separates
+the IDs when an edit changes the legacy selection. Returning to that row
+restores its single field. Deliberate starting choices stay explicit. Legacy courses
 restore the first eligible stage driver and prior producers in either view.
 
 On 27 December 2026, Windows x64, the pilot correction over `c0ed236f13`
@@ -76,6 +77,14 @@ four stages with both clocks at zero, paused, without a guide. Before the
 fix, only the pilot differed in that final assertion. The live ballast
 had also reached 2.0 before the fix, but Scout #2 lost control. Actor
 composition's old return cache was already empty when #1 took #5's place.
+
+The first correction at `10a55737d4` introduced one Wideworld difference
+on reopening. Only `start_pilot` changed from absent to 1, because Save
+alone had split the two IDs. At `9d5657f308` the existing headless
+`test_workbench_wideworld.gd` passed all 82 checks on the same Windows
+runtime, including exact equality after driving three actors, cutting
+the hopper and reopening. The mixed-actor hand-back, Pilot UI, Tuning,
+Goal, Scene Composer and Lockflight checks passed again.
 
 ### Windows authoring evidence
 

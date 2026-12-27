@@ -4,11 +4,26 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-26
+last-reviewed: 2026-12-27
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
+
+## Material District draft · 27 December 2026
+
+[Draft 1079](https://github.com/techrote/cybersand/pull/1079) depends on
+One Workbench, including the Wideworld correction at `9d5657f308`.
+[Play the evaluator](../operations/material-district.md) to compare the
+[reaction changes](../operations/reaction-quality.md), edit Saltline with
+[GEN and PAINT](../architecture/shared-workbench-authoring-data.md#local-gen-brush-and-saltline)
+and drop the [Tide Mill gallery](../operations/breakable-worlds.md).
+Current on this branch, the desktop default is lit Vulkan Forward+.
+Compatibility remains selectable. The material catalogue has 238 slots,
+including reserved 10. The [transition](../audits/2026-12-27-material-district-source-transition.md)
+keeps the existing IDs. Windows evaluation uses a reproducible preview
+DLL. Production native and SWARM provenance, Linux runtime, independent
+play and adoption by main are open. No release or Web renderer migration.
 
 ## Breakable worlds, Put the Kettle On and resting Water — 26 December 2026
 

@@ -666,6 +666,27 @@ in the preview checkout only. Run `launch-desktop.cmd -PrintIdentityOnly`
 before launching. A checkout containing this DLL will show a local modification.
 Keep it out of commits. The portable evaluator carries its own verified copy.
 
+To stage a [Material District evaluator](material-district.md) use the
+Windows 4.7 release template already used for Wideworld26 and the pinned
+4.7 GUI editor. The packager checks their bytes. Pass absolute paths and
+fresh output directories. With Python 3.12 or newer run
+
+```powershell
+python tools/windows/material_district_package.py --player $Template --editor $Editor --destination $Out --zip
+python tools/windows/material_district_play.py "$Out/Evaluator" $Proof surface_review service_district assay_hall tide_mill
+```
+
+The first step reads HEAD with git archive, verifies the installed
+extension against the compiled inputs and the independent build, checks
+Rapier, generates imports in staging and rehashes every packaged member.
+The second runs the named scenes sequentially. Keep the game focused for
+keyboard traversal. The release template ignores editor `--script` mode,
+so the player helper verifies a disposable copy and adds one bootstrap
+scene, its driver and `override.cfg`. The shipping files remain intact.
+Each scene writes a report and rendered captures. Ten minutes per scene
+is a process watchdog. No startup duration is scored.
+
+
 On 27 December the local build and a clean recompile of all objects linked
 with the recorded PE image base and build epoch produced identical bytes.
 The import table listed only Kernel32 and Windows Universal CRT APIs. The

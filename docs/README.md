@@ -242,6 +242,8 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 [ObjectShard under collapse](architecture/objectshard-under-collapse.md) and
 [quick liquids and growth in mid-air](architecture/quick-liquids.md) for the engine work behind it.
 
+**Material District, 27 December 2026** · [Vulkan evaluator, Saltline, Tide Mill, Assay Hall and Parts + art](operations/material-district.md) · [GEN brush](architecture/shared-workbench-authoring-data.md#local-gen-brush-and-saltline).
+
 **Handoff, 26 December 2026:** [what is on main, where to launch and edit it, what is open](operations/handoff-2026-12-26.md), with the [material and authoring wishlist](../tools/worlds/MATERIAL-WISHLIST.md).
 
 **Breakable worlds — Experimental:** [the switch, the six worlds, the stress city, and how they are drawn](operations/breakable-worlds.md).

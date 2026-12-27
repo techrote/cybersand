@@ -98,6 +98,26 @@ and try the gallery close up. Compare Back walls on and off. Rear
 facades carry no physical load. Their falls use the clearance measured
 at release and can intersect moving wreckage.
 
+## What changed in the room tests?
+
+On 27 December 2026 the Assay Hall at `7a4329755a` ran on Windows x64,
+Godot 4.7 stable `5b4e0cb0f`, NVIDIA TITAN RTX, Vulkan Forward+, automatic
+workers, with native `79940aaa03cbafa4904a9e010957bf1be933082ed31b3e38e6d23c3598f7cd74`.
+Use the `assay_hall` scene in the player helper. At turn 733 the dry beam
+had 680 of 816 Wood cells left. Both the wet and cold beams retained 816.
+The good, seamed and bare tanks had 0, 2,773 and 2,760 Acid cells below
+their floors. Counting the whole chamber would have missed the leak.
+All 176 wet Lava cells became Stone. All four pans accounted for 320
+cells each. Both exposed masonry pans had set completely. Five intact
+lines lit their lamps. None of the five broken lines did.
+
+On the first packaged revision `d340fc7404` the ordinary Maps window
+opened Saltline and the Windows UI recorded and undid a 49-cell Water dab.
+A separate scripted run of the packaged executable passed the Hall's 160
+checks. The full two-way drive uses scripted keys. The cut sequence uses
+the Breakable actions. Neither establishes independent human play.
+
+
 ## Which sources belong to this build?
 
 Windows candidate for [draft 1079](https://github.com/techrote/cybersand/pull/1079),

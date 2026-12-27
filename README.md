@@ -2,6 +2,8 @@
 
 CyberSand is a pixel-world sandbox for painting, simulating and exploring artificial worlds. Build a landscape out of materials, add water or machinery, then play inside it and see how it behaves. The Shared Workbench brings editing and simulation together: pause, change the world and resume without opening a separate editor.
 
+**Material District draft** · [Open the lit Windows Workbench, compare materials, review art and revise a playable crossing](docs/operations/material-district.md). This branch needs the [matching native build](docs/operations/local-build-and-validation.md). The older evaluator linked below predates the district.
+
 [Getting started](docs/operations/getting-started-and-advanced-features.md) · [Windows evaluator](https://github.com/techrote/cybersand/actions/runs/49456423887/artifacts/16842196172) · [Documentation](docs/README.md)
 
 ![Blacksite Nine — interconnected industrial districts](docs/images/blacksite-nine/blacksite-nine.png)
