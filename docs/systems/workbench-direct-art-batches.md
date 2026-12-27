@@ -48,8 +48,15 @@ actually placed or carried forward). Existing documents need neither field.
 New local designs fill gaps. In-place local repair checks the latest matching
 placement, its exact parent, the topmost adopted part, stored values, removal,
 current locks and doorway protections. A manually repainted identical value
-is indistinguishable, so protect such cells explicitly. Compound cells are
-outside these art planes. A changed target invalidates the contact sheet.
+is indistinguishable, so protect such cells explicitly. Source planes and
+adoption records retain 16-bit material IDs. Each placement checks the
+running catalogue. A changed target invalidates the contact sheet.
+
+Batch Lab tiles and Architecture crops continue to store two-byte, little-endian
+material IDs. Capturing a v2 Workbench baseline copies the complete ID and
+retains the separate finish plane in source provenance. Batch Lab reconstructs
+an isolated material layout without those finishes and verifies the native
+three-byte readback before starting an attempt.
 Undo removes the placement and its receipt in one PAINT transaction. The
 usual setup budget applies to the complete provenance before painting.
 
@@ -225,8 +232,10 @@ of unbounded capacity. No new native storage, native locks or physics is added.
 The worker applies points with the ordinary native `emit_disc(..., radius=0)`
 primitive, alongside ordinary brush execution. On the exclusive World thread it
 checks installed canvas, selected area, protected rectangles and source material:
-only existing Empty/Hard Wall cells can be overwritten. It reads native material
-before and after each eligible point and reports actual checked/changed/excluded
+only existing Empty or plain Hard Wall cells can be overwritten. A hand-finished
+wall remains protected. Direct and Collaborate offer the native PAINT catalogue
+and require the author to enable destination IDs. The worker reads the full paint
+value before and after each eligible point and reports checked/changed/excluded
 counts plus per-point readback, World generation and tick. Enabled materials are
 also checked at queue admission. No main-thread direct World access is added.
 

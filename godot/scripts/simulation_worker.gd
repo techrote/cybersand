@@ -4279,10 +4279,8 @@ func art_take_result() -> Dictionary:
 	_mutex.unlock()
 	return result
 
-const ART_PALETTE = preload("res://scripts/workbench_setup.gd").MATERIALS
-
 func art_queue(points: PackedInt32Array, material: int, scope: Rect2i, protected: Array, epoch: int, allowed: Array = [0,58], approval: Dictionary = {}) -> Dictionary:
-	if points.is_empty() or points.size()%2 != 0 or points.size()/2 > MAX_BRUSH_FOOTPRINT_CELLS or material not in ART_PALETTE or material not in allowed:
+	if points.is_empty() or points.size()%2 != 0 or points.size()/2 > MAX_BRUSH_FOOTPRINT_CELLS or material not in _paint_materials or material not in allowed:
 		return {"status":"refused","reason":"Invalid native chunk","requested":points.size()/2,
 			"changed":0,"unchanged":0,"checked":0,"excluded":0,"refused":points.size()/2,"confirmed":0}
 	_mutex.lock()
@@ -4380,7 +4378,8 @@ func _consume_art() -> void:
 		if int(_world.rigid_body_id_at(x,y)) != 0:
 			excluded += 1
 			continue
-		var before: int = _world.stored_material_at(x,y)
+		# A hand-finished wall is outside the ordinary Empty/plain-wall source policy.
+		var before: int = _world.stored_paint_value_at(x,y) if _world.has_method(&"stored_paint_value_at") else _world.stored_material_at(x,y)
 		if not approval.is_empty() and not bool(approval.get("allow_destructive",false)) and before != 0 and before != int(command.material):
 			refused += 1
 			failure = "Approved construction does not permit replacing occupied material."
@@ -4389,7 +4388,7 @@ func _consume_art() -> void:
 			excluded += 1
 			continue
 		if before != int(command.material): _world.emit_disc(x,y,0,int(command.material))
-		var actual: int = _world.stored_material_at(x,y)
+		var actual: int = _world.stored_paint_value_at(x,y) if _world.has_method(&"stored_paint_value_at") else _world.stored_material_at(x,y)
 		rows.append([x,y,before,actual])
 		if actual != before: changed += 1
 		if actual != int(command.material):

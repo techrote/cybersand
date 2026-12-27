@@ -92,15 +92,16 @@ func begin(value: Dictionary, source: PackedByteArray, restore_only := false) ->
 		return {"ok":false,"reason":"Tile source material plane has the wrong size."}
 	initial_cells = source.duplicate()
 	_restore_only = restore_only
+	# Batch Lab v1 is an ID-only occupancy document. Its two-byte cells
+	# are raw IDs, unlike the old Workbench interleaved ID8/finish8 format.
 	var arena := PackedByteArray()
-	var padding := PackedByteArray()
-	padding.resize((ARENA.x-extent.x)*2)
+	arena.resize(ARENA.x*ARENA.y*Baseline.STRIDE)
+	arena.fill(0)
 	for y: int in extent.y:
-		arena.append_array(source.slice(y*extent.x*2,(y+1)*extent.x*2))
-		arena.append_array(padding)
-	arena.resize(ARENA.x*ARENA.y*2)
+		for x: int in extent.x:
+			arena.encode_u16((y*ARENA.x+x)*Baseline.STRIDE, source.decode_u16((y*extent.x+x)*2))
 	initial_arena_hash = digest(arena)
-	var baseline := {"schema":1,"extent":ARENA,"cells":arena,"sha256":initial_arena_hash}
+	var baseline := {"schema":Baseline.VERSION,"extent":ARENA,"cells":arena,"sha256":initial_arena_hash}
 	var validation := Baseline.validate(baseline,ARENA)
 	if not validation.is_empty(): return {"ok":false,"reason":validation}
 	var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
@@ -154,7 +155,7 @@ func _terminal(status: String, message: String = "") -> void:
 	timings.total_ms = Time.get_ticks_msec()-started_ms
 
 func _request_capture(next_phase: String) -> void:
-	var answer: Dictionary = simulation_worker.material_capture_request(generation,ARENA.x*ARENA.y*2)
+	var answer: Dictionary = simulation_worker.material_capture_request(generation,ARENA.x*ARENA.y*Baseline.STRIDE)
 	if not answer.get("ok",false):
 		_terminal("partial" if int(result.get("changed",0))>0 else "refused",str(answer.get("reason","Native capture refused.")))
 		return
@@ -163,10 +164,11 @@ func _request_capture(next_phase: String) -> void:
 	phase_ms = Time.get_ticks_msec()
 
 func _crop(cells: PackedByteArray) -> PackedByteArray:
-	if extent==ARENA: return cells.duplicate()
 	var cropped := PackedByteArray()
+	cropped.resize(extent.x*extent.y*2)
 	for y: int in extent.y:
-		cropped.append_array(cells.slice(y*ARENA.x*2,(y*ARENA.x+extent.x)*2))
+		for x: int in extent.x:
+			cropped.encode_u16((y*extent.x+x)*2,cells.decode_u16((y*ARENA.x+x)*Baseline.STRIDE))
 	return cropped
 
 func _begin_drawing() -> void:
@@ -240,6 +242,9 @@ func poll() -> void:
 		if not capture.get("ok",false) or not finished.get("ok",false):
 			_terminal("partial" if int(result.get("changed",0))>0 else "refused",str(capture.get("error",finished.get("reason","Capture failed."))))
 			return
+		if int(capture.schema) != Baseline.VERSION or capture.cells.size() != ARENA.x*ARENA.y*Baseline.STRIDE:
+			_terminal("refused","Native readback has a different material encoding.")
+			return
 		if phase == "capturing_source":
 			if str(capture.sha256) != initial_arena_hash:
 				_terminal("refused","Native source restore differs from its immutable material baseline.")
@@ -252,10 +257,10 @@ func poll() -> void:
 				"schema":capture.schema,"byte_count":capture.cells.size(),"native_boundary_usec":capture.get("native_boundary_usec",0)}
 			# Outside the authorised tile remains equal to the restored zero padding.
 			var outside_clear := true
-			var bottom: PackedByteArray = capture.cells.slice(extent.y*ARENA.x*2)
+			var bottom: PackedByteArray = capture.cells.slice(extent.y*ARENA.x*Baseline.STRIDE)
 			if bottom.count(0)!=bottom.size(): outside_clear = false
 			for y: int in extent.y:
-				var tail: PackedByteArray = capture.cells.slice((y*ARENA.x+extent.x)*2,(y+1)*ARENA.x*2)
+				var tail: PackedByteArray = capture.cells.slice((y*ARENA.x+extent.x)*Baseline.STRIDE,(y+1)*ARENA.x*Baseline.STRIDE)
 				if tail.count(0)!=tail.size(): outside_clear = false
 			result["outside_unchanged"] = outside_clear
 			if not outside_clear:

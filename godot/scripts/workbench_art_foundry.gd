@@ -144,7 +144,7 @@ static func _socket(source: PackedInt32Array, capture: Rect2i, area: Rect2i, sid
 		for y: int in [h/2-d,h/2+d]:
 			var at := Vector2i(x,area.position.y+y)
 			if y<3 or y>=h-3 or not capture.has_point(at): continue
-			var id := source[(at.y-capture.position.y)*capture.size.x+at.x-capture.position.x] & 255
+			var id := CyberMaterialFinish.material_of(source[(at.y-capture.position.y)*capture.size.x+at.x-capture.position.x])
 			if id in [53,62,63,68,69,119]: return y
 	return h/2
 

@@ -398,12 +398,12 @@ func _texture(asset: Dictionary, selected: Array) -> ImageTexture:
 		var x := i%source_size.x
 		var y := i/source_size.x
 		var prior := current[(y+offset.y)*cut.size.x+x+offset.x]
-		var locked := bool(blocks[i]) or (prior & 255)==254
+		var locked := bool(blocks[i])
 		if not owned.is_empty():
 			if prior != owned[i]: locked = true
 			if not owned[i] or not permitted[i]: plane[i] = 0
 		elif prior: locked = true
-		var id := plane[i] if plane[i] and not locked else (prior&255)
+		var id := plane[i] if plane[i] and not locked else CyberMaterialFinish.material_of(prior)
 		var color := Color("14202e") if ((x/6+y/6)%2) else Color("101a25")
 		if id>0 and id<CyberMaterialAppearanceLut.BASE_RGBA8.size():
 			color = Color.hex(CyberMaterialAppearanceLut.BASE_RGBA8[id])

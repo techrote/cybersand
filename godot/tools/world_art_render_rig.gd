@@ -1,6 +1,6 @@
 extends SubViewport
 ## Presentation-only material renderer shared by the interactive window and its exports.
-## The RG8 Image is the immutable source; no native simulation or CPU colour substitute.
+## One immutable RGBA8 stock image or legacy RG8 source, with no native simulation.
 const BACKGROUND = Color(0.031, 0.043, 0.071, 1.0)
 var _world: ImageTexture
 var _world_size := Vector2i.ONE
@@ -21,8 +21,8 @@ var _glow := true
 var _quality := true
 
 func setup(input: Image, output_pixels: Vector2i) -> void:
-	if input == null or input.is_empty() or input.get_format() != Image.FORMAT_RG8:
-		push_error("World-art preview requires a real RG8 image")
+	if input == null or input.is_empty() or input.get_format() not in [Image.FORMAT_RG8, Image.FORMAT_RGBA8]:
+		push_error("World-art preview requires an RGBA8 or RG8 material image")
 		return
 	size = output_pixels.max(Vector2i.ONE)
 	disable_3d = true
@@ -84,8 +84,8 @@ func setup(input: Image, output_pixels: Vector2i) -> void:
 	_sync()
 
 func replace_input(input: Image) -> void:
-	if input == null or input.is_empty() or input.get_format() != Image.FORMAT_RG8:
-		push_error("Invalid replacement RG8 world")
+	if input == null or input.is_empty() or input.get_format() not in [Image.FORMAT_RG8, Image.FORMAT_RGBA8]:
+		push_error("Invalid replacement RGBA8 or RG8 world")
 		return
 	_world_size = input.get_size()
 	_world = ImageTexture.create_from_image(input)

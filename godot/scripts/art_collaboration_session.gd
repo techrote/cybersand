@@ -293,7 +293,7 @@ func _policy_snapshot() -> Dictionary:
 	if selected.is_empty(): selected.append(panel.paint_material.get_selected_id())
 	if bool(brief.allow_destructive) and 0 not in selected: selected.append(0)
 	for id: Variant in selected:
-		if not id is int or id not in panel.ArtPlan.Setup.MATERIALS:
+		if not id is int or id not in panel.art_materials:
 			return {"error":"The palette contains a material unavailable to the ordinary Art executor."}
 		if id not in result.allowed: result.allowed.append(id)
 	var reason := Context.policy_error(result)

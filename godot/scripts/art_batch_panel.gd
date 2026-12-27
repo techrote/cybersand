@@ -20,6 +20,7 @@ var redo_button := Button.new()
 var input_error := ""
 var paint_material := OptionButton.new()
 var request_material := 58
+var art_materials := PackedInt32Array()
 var erase := CheckBox.new()
 const Provider = preload("res://scripts/art_provider.gd")
 var provider := Provider.new()
@@ -253,9 +254,24 @@ func _ready() -> void:
 	row.add_child(workshop)
 	column.add_child(row)
 	row = HBoxContainer.new()
+	var choices: Array = []
+	var names := {}
 	for i: int in ArtPlan.Setup.MATERIALS.size():
-		var id: int = ArtPlan.Setup.MATERIALS[i]
-		if id != 0: paint_material.add_item("%s (%d)" % [ArtPlan.Setup.MATERIAL_NAMES[i],id],id)
+		names[ArtPlan.Setup.MATERIALS[i]] = ArtPlan.Setup.MATERIAL_NAMES[i]
+	# Keep familiar choices first. A detached panel has no native owner.
+	art_materials = PackedInt32Array(ArtPlan.Setup.MATERIALS)
+	if wb != null and wb.host != null and wb.host.simulation_worker != null and wb.host.simulation_worker.has_method(&"paint_materials"):
+		var native: PackedInt32Array = wb.host.simulation_worker.paint_materials()
+		art_materials.clear()
+		for id: int in ArtPlan.Setup.MATERIALS:
+			if id in native: art_materials.append(id)
+		for id: int in native:
+			if id in names: continue
+			names[id] = wb.host.material_name(id) if wb.host.has_method(&"material_name") else "Material"
+			art_materials.append(id)
+	for id: int in art_materials:
+		choices.append({"id":id,"name":names[id]})
+		if id != 0: paint_material.add_item("%s (%d)" % [names[id],id],id)
 	paint_material.select(paint_material.get_item_index(58))
 	paint_material.fit_to_longest_item = false
 	paint_material.clip_text = true
@@ -301,9 +317,6 @@ func _ready() -> void:
 	collaboration = CollaborationSession.new()
 	collaboration.bind(self,collaboration_workspace)
 	if collaboration_workspace.has_method("set_material_options"):
-		var choices: Array = []
-		for i: int in ArtPlan.Setup.MATERIALS.size():
-			choices.append({"id":ArtPlan.Setup.MATERIALS[i],"name":ArtPlan.Setup.MATERIAL_NAMES[i]})
 		collaboration_workspace.set_material_options(choices)
 
 func show_collaboration(on: bool = true) -> void:

@@ -356,9 +356,9 @@ func _raster() -> PackedInt32Array:
 	var allowed: PackedInt32Array = editor.host.simulation_worker.paint_materials()
 	for part: String in _parts():
 		for box: Array in asset.parts[part]:
-			# Compound state lives in the high byte. Art planes carry ordinary
-			# identifiers only, never a partially specified compound.
-			if int(box[4]) == 254 or int(box[4]) not in allowed: return PackedInt32Array()
+			# Editable source planes contain material IDs. The running catalogue
+			# grants placement authority independently of document validation.
+			if int(box[4]) not in allowed: return PackedInt32Array()
 			for y: int in range(box[1],box[1]+box[3]):
 				for x: int in range(box[0],box[0]+box[2]):
 					plane[y*int(dimensions[0])+x] = box[4]
@@ -453,7 +453,7 @@ func _build_candidate(result: Dictionary, pixels: PackedInt32Array, size: Vector
 		if not owned.is_empty() and owned[i] and owned[i] == prior: placed[i] = prior
 		if not pixels[i] or pixels[i] == prior:
 			pixels[i] = -1
-		elif mask[i] or (prior & 255) == 254 or (direct and prior not in [0,58]) \
+		elif mask[i] or (direct and prior not in [0,58]) \
 				or (not owned.is_empty() and (not placed[i] or not can_repair[i])) \
 				or (owned.is_empty() and (safe or gaps.button_pressed) and prior != 0):
 			pixels[i] = -1
