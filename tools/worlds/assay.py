@@ -148,7 +148,19 @@ def reactions(m):
             p.rect(a+8, t+1, 4, 2, "wall").rect(a+10, t+1, 1, 1, 0)
             d.rect(a+10, t+6, 1, 5, AM)
         label(d, x+80, y-32, "DAB WATER", PALE)
-    p.rect(0, 816, m.w, 80, "wall")
+    # Equal loads. The narrow pan keeps its lower course covered.
+    p.rect(0, 816, m.w, 4, "wall").rect(0, 884, m.w, 12, "wall")
+    pans = [("STONE", "stone"), ("CONCRETE", "concrete"),
+            ("BRICK", "red-brick"), ("COVERED", "concrete")]
+    for i, (name, floor) in enumerate(pans):
+        x = 192+384*i
+        w = 160 if i == 3 else 320
+        m.B.rect(x-179, 822, 358, 60, MATTE).rect(x-175, 825, 350, 55, SOOT)
+        label(d, x, 830, name, AM)
+        p.rect(x-w//2, 875, w, 9, floor)
+        for side in (x-w//2-5, x+w//2):
+            p.rect(side, 850, 5, 34, "wall")
+        p.rect(x-w//2, 875-320//w, w, 320//w, "lava")
 
 
 def build():
