@@ -4,7 +4,6 @@ extends RefCounted
 const LINING := 210
 const STEEL := 62
 const BRASS := 119
-const CONCRETE := 58
 
 
 static func make(kind: String, size: Vector2i) -> Dictionary:
@@ -55,6 +54,40 @@ static func make(kind: String, size: Vector2i) -> Dictionary:
 			else:
 				parts["oil"] = [[x+7,y-3,w-x-9,10,16]]
 				parts["fuel"] = [[x+7,y-6,w-x-9,3,243]]
+		"Seam welder":
+			if w < 36 or h < 24: return {}
+			# A missing column in the horizontal shelf stops the entire bank.
+			# Sink each loose grain in its own steel seat until the joint fires.
+			var x := (w >> 1)-4
+			parts["case"] = [[0,0,w,2,STEEL],[0,h-2,w,2,STEEL],[0,2,2,h-4,STEEL],
+				[w-2,2,2,h-4,STEEL],[2,2,2,h-4,302],[4,2,x-4,2,302],[4,h-4,x-4,2,302]]
+			parts["heat"] = [[4,4,x-4,h-8,8]]
+			for key: String in ["lining","shelf","link","plates","rail","filings"]: parts[key] = []
+			var top := 2
+			for y: int in range(6,h-5,6):
+				parts.lining.append([x,top,2,y-top,104])
+				top = y+1
+				parts.shelf.append_array([[x,y,2,1,303],[x+3,y,6,1,303]])
+				parts.link.append([x+2,y,1,1,303])
+				parts.rail.append_array([[x+3,y+2,1,1,STEEL],[x+3,y+3,w-x-5,1,STEEL]])
+				for d: int in [4,6,8]:
+					parts.plates.append([x+d,y+1,1,1,308])
+					parts.rail.append([x+d+1,y+2,1,1,STEEL])
+					parts.filings.append([x+d,y+2,1,1,235])
+			parts.lining.append([x,top,2,h-top-2,104])
+		"Grout sluice":
+			if w < 36 or h < 24: return {}
+			# The same one-cell plug faces a close seat and a torn joint.
+			# The spill collects in the lower basin on the broken side only.
+			var mid := w >> 1
+			var y := h >> 1
+			var a := mid >> 1
+			var b := mid+a
+			parts["basins"] = [[0,0,2,h,STEEL],[w-2,0,2,h,STEEL],[2,h-2,w-4,2,STEEL],
+				[mid-1,0,2,h-2,STEEL],[2,y,a-2,2,57],[a+1,y,mid-a-2,2,57],
+				[mid+1,y,b-mid-1,2,57],[b+2,y,w-b-4,2,57]]
+			parts["plugs"] = [[a,y-1,1,1,307],[b,y-1,1,1,307]]
+			parts["water"] = [[2,2,mid-3,y-3,3],[mid+1,2,w-mid-3,y-3,3]]
 		_: return {}
 	return {"id":"%s %d×%d" % [kind,w,h],"parent":"","run":"workbench-stock-v1","model":"Local construction",
 		"settings":kind,"brief":{"role":kind,"size":[w,h],"plane":"play","orientation":"upright",

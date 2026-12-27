@@ -23,6 +23,39 @@ func report_rows() -> void:
 		receipts.append(row)
 
 
+func try_repairs(editor: Control, panel: Control) -> bool:
+	# Identical welders, then a paired sluice. Omit only Link on the second.
+	for i: int in 3:
+		editor.selection = Rect2i(78+98*i,100,84,56)
+		panel.stock.item_selected.emit(8 if i==2 else 7)
+		if not await until(still,"Sample repair footprint"): return false
+		if not check(panel.has_candidate(),"Repair preview · "+panel.status.text): return false
+		if i==1:
+			panel._flags.link.button_pressed = false
+			if not check(panel.preview(),"Preview disconnected bank"): return false
+			if not await until(still,"Resample without links"): return false
+		if not check(panel.adopt(),"Install repair parts"): return false
+		if not await until(still,"Use repair station"): return false
+	panel.close()
+	ui._set_view(Vector2(67,46),Vector2i(308,177))
+	for frame: int in 8: await process_frame
+	await capture("00-cold")
+	if not check(ui.toggle_pause(),"Run repair benches"): return false
+	if not await until(func() -> bool: return native_tick()>=330,"Heat the rail"): return false
+	if not check(ui.toggle_pause(),"Inspect joints"): return false
+	if not await until(still,"Read repairs"): return false
+	await capture("00-welded")
+	var hot := await sample(Rect2i(78,100,84,56))
+	var cold := await sample(Rect2i(176,100,84,56))
+	var drain := Rect2i(274,100,84,56)
+	var seats := await sample(drain)
+	var left := await sample(Rect2i(276,130,39,24))
+	var right := await sample(Rect2i(317,130,39,24))
+	print("REPAIR ",[hot.count(235),cold.count(235),hot.count(62)-cold.count(62),left.count(3),right.count(3),at(seats,drain,295,128),at(seats,drain,337,127)])
+	return check(hot.count(235)==0 and cold.count(235)==24 and hot.count(62)==cold.count(62)+24,"One grain per welded joint, missing links stay cold") \
+		and check(left.count(3)==0 and right.count(3)>0 and at(seats,drain,295,128)==31 and at(seats,drain,337,127)==307,"One-cell seat seals, torn sluice leaks")
+
+
 func place_assemblies() -> bool:
 	if not ui.workspace_layout.apply_preset("Studio"): return false
 	var editor: Control = ui.paint_editor
@@ -42,7 +75,7 @@ func place_assemblies() -> bool:
 	if not check(editor.undo(),"Undo last bay"): return false
 	if not await until(still,"Last bay removed"): return false
 	if not check(ui.applied.art_receipts.size()==2,"Undo leaves other bays"): return false
-	return true
+	return await try_repairs(editor,panel)
 
 
 func exercise() -> bool:

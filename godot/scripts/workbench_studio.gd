@@ -160,7 +160,7 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 	wb.paint_editor.review = preload("res://scripts/workbench_art_review.gd").new()
 	_operations.add_child(wb.paint_editor.review)
 	wb.paint_editor.review.mount(wb.paint_editor)
-	_button(assets,"Parts + art",wb.paint_editor.review.open).tooltip_text = "Build a lining, truss or frame. Compare art proposals and adopt checked parts."
+	_button(assets,"Parts + art",wb.paint_editor.review.open).tooltip_text = "Build a lining, truss, kiln or repair station. Compare art proposals and adopt checked parts."
 	_button(assets,"Patterns…",_action.bind("studio.patterns")).tooltip_text = "Stamp, tile and draw ribbons on decorative layers"
 
 	for group: Array in GROUPS:
