@@ -3,8 +3,10 @@ extends RefCounted
 ## decode rectangles. The drawer re-reads the live cells before any edit.
 const Request = preload("res://scripts/workbench_art_parts_request.gd")
 const Foundry = preload("res://scripts/workbench_art_foundry.gd")
-const MODELS := {"terra":"gpt-5.6-terra","astra":"gpt-6-astra"}
-const EDGES := ["Floor","Ceiling","Left","Right","Opposite sides"]
+const Queue = preload("res://scripts/workbench_art_queue.gd")
+const Record = preload("res://scripts/workbench_art_record.gd")
+const MODELS = Queue.MODELS
+const EDGES := ["Floor","Ceiling","Left","Right","Opposite sides","Free"]
 const TAKES := ["A · one bold silhouette, broad steps and strong negative space",
 	"B · asymmetric counterweight, interrupted ribs and a maintenance hatch",
 	"C · worn industrial hardware with bundled conduit, exposed seams and a spare gauge"]
@@ -29,12 +31,16 @@ func build(sheet: Window, batch: String, tier: String, scope: Array, edge: int, 
 	if not tier in MODELS or edge<0 or edge>=EDGES.size() or count<1 or count>3:
 		note = "Choose a queue, mounting edge and one to three takes."
 		return false
-	if scope.is_empty() and (sheet.area.size.x<40 or sheet.area.size.y-sheet.clear_rows.value<28):
+	var layout := {}
+	if scope.is_empty() and sheet.role.selected==Foundry.ROLES.size():
+		layout = _layout(sheet)
+		if layout.is_empty(): return false
+	if scope.is_empty() and layout.is_empty() and (sheet.area.size.x<40 or sheet.area.size.y-sheet.clear_rows.value<28):
 		note = "Select at least 40 × 28 after clearance."
 		return false
 	attachment = edge
 	request = Request.new()
-	request.prepare(sheet,{"provider":"ArtGenQueue","model":MODELS[tier],"tokens":4096,"seconds":0},words,scope)
+	request.prepare(sheet,{"provider":"ArtGenQueue","model":MODELS[tier],"tokens":4096,"seconds":0},words,scope,layout)
 	var data: Dictionary = JSON.parse_string(request.prompt)
 	var shape := Vector2i(sheet.area.size)
 	if scope.is_empty():
@@ -48,7 +54,10 @@ func build(sheet: Window, batch: String, tier: String, scope: Array, edge: int, 
 			2,3:
 				var at := 0 if edge==2 else x
 				request.brief.sockets = [[at,y/4],[at,y-y/4]]
+		if edge==5: request.brief.sockets = []
 		request.brief.vary = EDGES[edge]+" mount. Keep the sockets fixed. Vary casing, exposed mechanism and service lighting."
+		if not layout.is_empty():
+			request.brief.vary = EDGES[edge]+" mount. Vary the shape and detailing of the named parts. Keep sockets fixed."
 		data.brief = request.brief
 		data.order = request.keys
 	data.at = request.settings.origin
@@ -69,6 +78,26 @@ func build(sheet: Window, batch: String, tier: String, scope: Array, edge: int, 
 		job.prompt = JSON.stringify(packet)
 		plan.jobs.append(job)
 	return true
+
+
+func _layout(sheet: Window) -> Dictionary:
+	var role := String(sheet.inbox.role_name.text).strip_edges()
+	var names := []
+	for word: String in String(sheet.inbox.part_names.text).split(","):
+		var part := word.strip_edges()
+		if part.is_empty() or part in names or role.is_empty():
+			note = "Enter a role and unique comma-separated parts, back to front."
+			return {}
+		names.append(part)
+	var size: Vector2i = sheet.area.size
+	var h := size.y-int(sheet.clear_rows.value)
+	var protect := [] if h==size.y else [[0,h,size.x,size.y-h]]
+	var sockets := [[0,Foundry._socket(sheet.current,sheet.cut,sheet.area,0,h)],
+		[size.x-1,Foundry._socket(sheet.current,sheet.cut,sheet.area,1,h)]]
+	return {"keys":names,"brief":{"role":role,"size":[size.x,size.y],"plane":"play",
+		"orientation":"west" if sheet.reverse.button_pressed else "east","sockets":sockets,
+		"clearance":"Keep %d bottom rows open. Respect the protected rectangles."%(size.y-h),
+		"protect":protect,"vary":"Keep the selected mount."}}
 
 
 func decode(report: Dictionary) -> Array:
@@ -121,10 +150,9 @@ func restore(sheet: Window, batch: String, tier: String, original: Dictionary) -
 	note = "Not a Parts + art request for this selection. Check the batch and tier."
 	if not data is Dictionary or not data.get("controls") is Array or data.controls.size()!=5: return false
 	var c: Array = data.controls
-	var check = preload("res://scripts/workbench_art_record.gd")
-	if not check._number(c[0],0,sheet.role.item_count-1) or not check._number(c[1],0,sheet.palette.item_count-1) \
-			or not c[2] is bool or not check._number(c[3],0,sheet.clear_rows.max_value) or not check._number(c[4],0,EDGES.size()-1) \
-			or not check._number(data.get("seed_hint"),0,sheet.seed_picker.max_value) or not data.get("direction") is String: return false
+	if not Record._number(c[0],0,sheet.role.item_count-1) or not Record._number(c[1],0,sheet.palette.item_count-1) \
+			or not c[2] is bool or not Record._number(c[3],0,sheet.area.size.y-1) or not Record._number(c[4],0,EDGES.size()-1) \
+			or not Record._number(data.get("seed_hint"),0,sheet.seed_picker.max_value) or not data.get("direction") is String: return false
 	var area: Rect2i = sheet.area
 	if data.get("at")!=[float(area.position.x),float(area.position.y)] or data.get("selection_size")!=[float(area.size.x),float(area.size.y)]:
 		note = "Reselect %s at %s to read this batch."%[data.get("selection_size"),data.get("at")]
@@ -138,8 +166,12 @@ func restore(sheet: Window, batch: String, tier: String, original: Dictionary) -
 			if not key is String or key not in sheet.source.order or key in scope: return false
 			scope.append(key)
 		if scope.is_empty(): return false
-	var saved := [sheet.role.selected,sheet.palette.selected,sheet.reverse.button_pressed,sheet.clear_rows.value,sheet.seed_picker.value,sheet.direction.text]
-	_controls(sheet,[c[0],c[1],c[2],c[3],data.seed_hint,data.direction])
+	if not data.get("brief") is Dictionary or not data.brief.get("role") is String or not data.get("keys") is Array: return false
+	for key: Variant in data.keys:
+		if not key is String: return false
+	var saved := [sheet.role.selected,sheet.palette.selected,sheet.reverse.button_pressed,sheet.clear_rows.value,
+		sheet.seed_picker.value,sheet.direction.text,sheet.inbox.role_name.text,sheet.inbox.part_names.text]
+	_controls(sheet,[c[0],c[1],c[2],c[3],data.seed_hint,data.direction,data.brief.role,", ".join(data.keys)])
 	if build(sheet,batch,tier,scope,c[4],original.jobs.size()) and _same_jobs(original): return true
 	_controls(sheet,saved)
 	note = "Brief, material choices, locks, source or nearby cells changed. Restore the original context or start a new batch."
@@ -149,6 +181,9 @@ func restore(sheet: Window, batch: String, tier: String, original: Dictionary) -
 func _controls(sheet: Window, values: Array) -> void:
 	sheet._refreshing = true
 	sheet.role.select(values[0])
+	sheet.inbox.role_name.text = values[6]
+	sheet.inbox.part_names.text = values[7]
+	sheet.inbox.layout_changed()
 	sheet.palette.select(values[1])
 	sheet.reverse.button_pressed = values[2]
 	sheet.clear_rows.value = values[3]

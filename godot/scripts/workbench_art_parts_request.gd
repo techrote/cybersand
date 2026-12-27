@@ -18,7 +18,7 @@ var refusal := ""
 var request_id: String
 
 
-func prepare(window: Window, profile: Dictionary, direction: String, scope: Array) -> void:
+func prepare(window: Window, profile: Dictionary, direction: String, scope: Array, layout: Dictionary = {}) -> void:
 	var local: Dictionary = window.brief_options()
 	var focus: Rect2i = window.area
 	var cut: Rect2i = window.cut
@@ -27,6 +27,9 @@ func prepare(window: Window, profile: Dictionary, direction: String, scope: Arra
 		parent = window.source.duplicate(true)
 		brief = parent.brief.duplicate(true)
 		keys = scope.duplicate()
+	elif not layout.is_empty():
+		brief = layout.brief
+		keys = layout.keys
 	else:
 		# Use the same socket and clearance rules as the local workshop.
 		var template := Foundry.new().design(local,0,window.current,cut,focus)

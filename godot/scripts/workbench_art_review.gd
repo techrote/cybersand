@@ -30,6 +30,7 @@ var assets := []
 var candidate := {}
 var _flags := {}
 var _locks := []
+var find_button: Button
 var _ticket := 0
 var _receipt := 0
 var _source := {}
@@ -93,6 +94,7 @@ func mount(paint: Control) -> void:
 	row.add_child(gaps)
 	_button(row,"Close","Discard preview and temporary masks.",close)
 	row = _line()
+	find_button = _button(row,"Find","Select a spot on a placed part to recover the footprint, source and repair scope.",find_part)
 	_button(row,"Protect","Protect the current selection, then select a destination.",protect)
 	_button(row,"Clear","Clear temporary protections. Saved GEN locks still apply.",func() -> void:
 		_locks.clear()
@@ -157,6 +159,41 @@ func open() -> void:
 		for box: Array in previous.locks:
 			if box not in _locks: _locks.append(box.duplicate())
 		_say("Placed source · check parts for repair.")
+
+
+# Recover the recorded source at a spot without treating the current paint
+# under the cursor as authoritative ownership. Repair rechecks live cells.
+func find_part() -> bool:
+	if not editor.host.paused or editor.busy() or editor.dragging or editor.tool_name()!="Select" or not editor.selection.has_area():
+		return _say("Pause and select a point in the placed part.")
+	var spot: Vector2i = editor.selection.get_center()
+	var history: Array = editor.bench.applied.get("art_receipts",[])
+	var visited := {}
+	for i: int in range(history.size()-1,-1,-1):
+		var row: Dictionary = history[i]
+		if row.plane!="play": continue
+		var at := Vector2i(row.target[0],row.target[1])
+		if visited.has(at): continue
+		visited[at] = true
+		var local := spot-at
+		var size := Vector2i(row.asset.brief.size[0],row.asset.brief.size[1])
+		if not Rect2i(at,size).has_point(spot) or not row.has("placed"): continue
+		var slot := local.y*size.x+local.x
+		if not Foundry.raster(row.placed,size)[slot]: continue
+		var owner := _owners(row,size)[slot]
+		if owner<0: continue
+		var index := _register(row.asset)
+		if index<0: return _say("Source identity conflicts with a different geometry.")
+		if row.has("sources"): _sources[Foundry.key(row.asset)] = row.sources.duplicate(true)
+		editor.selection = Rect2i(at,size)
+		for box: Array in row.locks:
+			if box not in _locks: _locks.append(box.duplicate())
+		_reload(index)
+		var part: String = row.asset.order[owner]
+		for key: String in _flags: _flags[key].set_pressed_no_signal(key==part)
+		_say("Placed "+part+" · Batch → Review repair")
+		return true
+	return _say("No recorded part at the selection centre.")
 
 
 func build(index: int) -> void:

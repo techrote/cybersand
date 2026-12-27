@@ -31,6 +31,7 @@ var switcher := OptionButton.new()
 var tray := GridContainer.new()
 var parts := VBoxContainer.new()
 var result: TextureRect
+var join_note: Label
 var send: Button
 var source := {}
 var source_key := {}
@@ -185,7 +186,8 @@ func mount(review: Control) -> void:
 		if i == 3:
 			caption.text = "Your mix"
 			result = image
-			_label(cell,"Source colours · Play to relight")
+			join_note = _label(cell,"Source colours · Play to relight")
+			join_note.clip_text = true
 			break
 		var actions := _line(cell)
 		var use := _button(actions,"Use "+SLOT[i],"Choose this source for every part.",use_variant.bind(i))
@@ -272,7 +274,10 @@ func _captured(receipt: Dictionary, ticket: int, selection_ticket: int) -> void:
 	for asset: Dictionary in panel.assets: switcher.add_item(asset.id)
 	_choose_source(panel.choices.selected)
 	_refreshing = false
-	scope.text = "Play · %d × %d at %d, %d · protected areas %d" % [area.size.x,area.size.y,area.position.x,area.position.y,frozen.size()]
+	var locks := []
+	for rect: Array in frozen:
+		if rect not in locks and area.intersects(Rect2i(rect[0],rect[1],rect[2],rect[3])): locks.append(rect)
+	scope.text = "Play · %d × %d at %d, %d · protected areas %d" % [area.size.x,area.size.y,area.position.x,area.position.y,locks.size()]
 	# Opening the window cannot send to any provider.
 	if engine_choice.selected>=2:
 		_engine(engine_choice.selected)
@@ -317,6 +322,7 @@ func _clear() -> void:
 		card.use.disabled = true
 		card.reject.disabled = true
 	result.texture = null
+	join_note.text = "Source colours · Play to relight"
 	send.disabled = true
 
 func brief_options() -> Dictionary:
@@ -326,11 +332,11 @@ func brief_options() -> Dictionary:
 
 
 func generate() -> void:
-	if area.size.x < 40 or area.size.y-int(clear_rows.value)<28:
-		info.text = "A design needs 40 × 28 after clearance. Try Compare sources on a smaller part."
-		return
 	if engine_choice.selected>=2:
 		inbox.prepare([])
+		return
+	if area.size.x < 40 or area.size.y-int(clear_rows.value)<28:
+		info.text = "A design needs 40 × 28 after clearance. Try Compare sources on a smaller part."
 		return
 	if engine_choice.selected==1:
 		_request([])
@@ -349,6 +355,7 @@ func generate() -> void:
 
 
 func compare_sources() -> void:
+	inbox.detach()
 	_stop()
 	_clear()
 	if not _fits(source):
@@ -463,7 +470,7 @@ func _show(mode: String) -> void:
 	info.text = "All sources were rejected. Change the seed, palette or parent."
 
 
-func _texture(asset: Dictionary, selected: Array) -> ImageTexture:
+func _texture(asset: Dictionary, selected: Array, composed := false) -> ImageTexture:
 	var image := Image.create(source_size.x,source_size.y,false,Image.FORMAT_RGBA8)
 	var plane := PackedInt32Array()
 	plane.resize(source_size.x*source_size.y)
@@ -473,6 +480,8 @@ func _texture(asset: Dictionary, selected: Array) -> ImageTexture:
 				for x: int in range(box[0],box[0]+box[2]):
 					plane[y*source_size.x+x] = box[4]
 	var offset := area.position-cut.position
+	var visible_plane := PackedInt32Array()
+	if composed: visible_plane.resize(plane.size())
 	var owned := PackedInt32Array()
 	if not prior_placement.is_empty():
 		owned = Foundry.raster(prior_placement.placed,source_size)
@@ -487,6 +496,7 @@ func _texture(asset: Dictionary, selected: Array) -> ImageTexture:
 			if not owned[i]: plane[i] = 0
 		elif prior: locked = true
 		var id := plane[i] if plane[i] and not locked else CyberMaterialFinish.material_of(prior)
+		if composed: visible_plane[i] = id
 		var color := Color("14202e") if ((x/6+y/6)%2) else Color("101a25")
 		if id>0 and id<CyberMaterialAppearanceLut.BASE_RGBA8.size():
 			color = Color.hex(CyberMaterialAppearanceLut.BASE_RGBA8[id])
@@ -496,13 +506,20 @@ func _texture(asset: Dictionary, selected: Array) -> ImageTexture:
 		if locked:
 			color = color.lerp(Color("f49a4d"),.54 if (x+y)%4<2 else .26)
 		image.set_pixel(x,y,color)
+	if composed:
+		var detail: String = inbox.contacts(visible_plane,source_size,current,cut,area.position,asset.brief.sockets)
+		join_note.text = detail.get_slice(" · ",0) if not detail.is_empty() else "Free placement"
+		join_note.tooltip_text = detail+"\n4-way contact in the source picture and neighbouring cells. No simulation or support guarantee."
+		if "separate" in detail: join_note.text += " · split"
+		if "0 rim" in detail: join_note.text += " · no rim"
+		join_note.add_theme_color_override("font_color",Color("ffbf75") if "split" in join_note.text or "no rim" in join_note.text else Color("83e1dd"))
 	return ImageTexture.create_from_image(image)
 
 
 func use_variant(i: int) -> void:
 	if not allowed.get(i,false): return
 	for key_name: String in picks:
-		var absent: bool = not prior_placement.is_empty() and key_name not in prior_placement.parts
+		var absent: bool = not prior_placement.is_empty() and (key_name not in prior_placement.parts or key_name not in _repair_keys)
 		picks[key_name].select(0 if absent else i+1)
 		picks[key_name].disabled = absent
 	_update()
@@ -526,6 +543,7 @@ func _update() -> void:
 	send.disabled = true
 	if selected.is_empty():
 		result.texture = null
+		join_note.text = ""
 		info.text = "Choose one or more parts."
 		return
 	var origins := {}
@@ -552,7 +570,7 @@ func _update() -> void:
 		mix.model = "Interactive mix · material planes"
 		mix.parent = source.id if last_mode=="repair" else ""
 		mix.settings = JSON.stringify(settings)
-	result.texture = _texture(mix,selected)
+	result.texture = _texture(mix,selected,true)
 	info.text = "%s · %s" % [mix.id,("repair "+", ".join(_repair_keys)) if last_mode=="repair" else ", ".join(selected)]
 	info.tooltip_text = "%s\n%s" % [mix.model,mix.settings]
 	send.disabled = pending != null or not _fresh or panel._decisions.get_value("review",Foundry.key(mix),"unreviewed")=="rejected"
@@ -602,7 +620,7 @@ func _engine(index: int) -> void:
 	service.visible = online
 	settings_button.visible = online
 	stop_button.visible = online
-	inbox.row.visible = index>=2
+	inbox.mode(index>=2)
 	if index>=2:
 		if inbox.batch.text.is_empty(): inbox.fresh()
 		call_button.text = "Review brief"
