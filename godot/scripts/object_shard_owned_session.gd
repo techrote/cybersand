@@ -1403,11 +1403,17 @@ var _reads_shapes: int = -1
 # A collider that is switched off before it is removed takes its contacts with it,
 # and the solver wakes nobody: what lay asleep on it stays in the air. Wake every
 # piece that touches a rectangle which is no longer there.
-func _wake_near(gone: Array[Rect2], except: int = -1) -> void:
-	if _m5_enabled or gone.is_empty(): return
+func _wake_near(gone: Array[Rect2], except: int = -1,
+		before := PackedInt32Array(), after := PackedInt32Array(), source := Transform2D.IDENTITY) -> void:
+	if _m5_enabled or (gone.is_empty() and before.is_empty()): return
 	for id: Variant in _material_bodies:
 		var record: Dictionary = _material_bodies[id]
 		if int(id) == except or not record.active or not record.node.sleeping: continue
+		# Most of the first impact has no sleeping body. Only compare the
+		# old and new covers when a live sleeper actually needs that list.
+		if gone.is_empty():
+			gone = _gone(before,after,source)
+			if gone.is_empty(): return
 		var pose: Transform2D = PhysicsServer2D.body_get_state(record.node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
 		var box: Rect2 = (pose * Rect2(0,0,record.native.width,record.native.height)).grow(2.0)
 		if gone.any(func(rect: Rect2) -> bool: return box.intersects(rect)): record.node.sleeping = false
@@ -1434,7 +1440,6 @@ var served_covers: bool = false
 
 
 func _place_rectangles(node: PhysicsBody2D, record: Dictionary, rectangles: PackedInt32Array) -> void:
-	var standing: Array = node.get_children().filter(func(child: Node) -> bool: return child is CollisionShape2D)
 	var placed: PackedInt32Array = record.placed
 	if record.get("served",false):
 		if served_covers:
@@ -1442,6 +1447,7 @@ func _place_rectangles(node: PhysicsBody2D, record: Dictionary, rectangles: Pack
 			return
 		ServedCover.drop(node)
 		record.erase("served")
+	var standing: Array = node.get_children().filter(func(child: Node) -> bool: return child is CollisionShape2D)
 	if not steady_shapes or _m5_enabled:
 		for previous: Node in standing: previous.free()
 		for fresh: CollisionShape2D in _new_material_shapes(rectangles): node.add_child(fresh)
@@ -1689,7 +1695,7 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 	var mass_changed: bool = not _material_mass_matches(node,shard)
 	if shapes_changed:
 		_place_rectangles(node,record,rectangles)
-		_wake_near(_gone(record.rectangles,rectangles,pose),id)
+		_wake_near([],id,record.rectangles,rectangles,pose)
 	if ((shapes_changed or mass_changed) and not _install_material_mass(node,shard)) or not _material_shapes_match(rid,record.placed):
 		return _material_hold("material_geometry_readback_after_mutation")
 	if shapes_changed or mass_changed:
@@ -1828,7 +1834,7 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 				_place_rectangles(node,previous,rectangles)
 				if not _material_shapes_match(node.get_rid(),previous.placed): return _material_hold("material_terrain_readback")
 				previous.merge({"revision":int(chunk.revision),"digest":str(chunk.digest),"rectangles":rectangles},true)
-				_wake_near(_gone(before,rectangles))
+				_wake_near([],-1,before,rectangles)
 				if want_receipts: receipts.append({"id":id,"revision":previous.revision,"digest":previous.digest})
 				continue
 			node.name = "NativeTerrain_%d" % id
@@ -1852,7 +1858,7 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 			if not previous.is_empty():
 				previous.node.free()
 			_material_terrain[id] = {"node":node,"revision":int(chunk.revision),"digest":str(chunk.digest),"rectangles":rectangles,"placed":placed,"served":served_covers}
-			if not previous.is_empty(): _wake_near(_gone(before,rectangles))
+			if not previous.is_empty(): _wake_near([],-1,before,rectangles)
 		var installed: Dictionary = _material_terrain[id]
 		if not _material_shapes_match(installed.node.get_rid(),installed.placed):
 			return _material_hold("material_terrain_current_readback")
