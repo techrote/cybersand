@@ -201,11 +201,29 @@ func cut_cells(rectangles: PackedInt32Array, cells: PackedByteArray) -> void:
 		var channels := 4 if cell_image.get_format() == Image.FORMAT_RGBA8 else 2
 		cell_image.blit_rect(Image.create_from_data(size_.x,size_.y,false,cell_image.get_format(),cells.slice(from,from+size_.x*size_.y*channels)),
 			Rect2i(Vector2i.ZERO,size_),Vector2i(rectangles[offset],rectangles[offset+1]))
+	_publish_wear(rectangles,cells.size())
+
+
+## Compact vacancy runs from a released section. Clear their union directly,
+## avoiding one transient pixel buffer and Image for every row of a split.
+func remove_sections(cuts: PackedInt32Array) -> void:
+	if cuts.is_empty(): return
+	var dirty := PackedInt32Array()
+	dirty.resize(cuts.size()/4*META_STRIDE)
+	var j := 0
+	for i: int in range(0,cuts.size(),4):
+		cell_image.fill_rect(Rect2i(cuts[i],cuts[i+1],cuts[i+2],cuts[i+3]),Color(0,0,0,0))
+		for k: int in 4: dirty[j+k] = cuts[i+k]
+		j += META_STRIDE
+	_publish_wear(dirty,0)
+
+
+func _publish_wear(rectangles: PackedInt32Array, copied: int) -> void:
 	if _wear != null:
 		if _wear.publish(cell_image,rectangles):
 			upload_count += 1
 			uploaded_bytes += int(_wear.last_update.submitted_bytes)
-			copied_patch_bytes += cells.size()
+			copied_patch_bytes += copied
 			if render_target_update_mode != SubViewport.UPDATE_ALWAYS: render_target_update_mode = SubViewport.UPDATE_ONCE
 			return
 		# Failed publication must display the complete current image.

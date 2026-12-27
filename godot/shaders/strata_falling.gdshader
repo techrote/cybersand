@@ -5,6 +5,8 @@ render_mode unshaded, blend_premul_alpha;
 // in completed turns of Play, including when paused or running in slow motion.
 uniform sampler2D whole : filter_nearest, repeat_disable;
 uniform sampler2D attached : filter_nearest, repeat_disable;
+uniform sampler2D owners : filter_nearest, repeat_disable;
+uniform bool owned_sections = false;
 uniform sampler2D unbroken : filter_nearest, repeat_disable;
 uniform sampler2D stock : source_color, filter_nearest, repeat_disable;
 uniform sampler2D caster : filter_linear, repeat_disable;
@@ -202,6 +204,7 @@ void fragment() {
 		float coverage = shown;
 		vec2 point = floor(cell) + vec2(0.5);
 		vec2 uv = point / extent;
+		if (owned_sections && any(lessThan(texture(owners,uv).rb,vec2(1.0)))) discard;
 		vec4 c = texture(whole, uv);
 		// Retained jambs and ragged lips stay on the wall. Never perforate a
 		// panel's interior, including a thin wire running through the middle.

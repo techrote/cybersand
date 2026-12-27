@@ -728,6 +728,8 @@ func _refresh_presentation() -> void:
 	var rows: Array = material.presentation_bodies()
 	_overlay.selected_id = selected_id
 	_overlay.publish(rows,completed_intervals)
+	if _walls != null and _walls.owns_sections():
+		_walls.publish_sections(rows,material._frame.get("shards",[]),completed_intervals)
 	_presentation_dirty = false
 
 func inspect(cell: Vector2i) -> Dictionary:

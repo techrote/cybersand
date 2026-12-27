@@ -35,6 +35,7 @@ func exercise() -> bool:
 	ui._set_view(Vector2(view.position),view.size)
 	if not await until(func() -> bool: return ui.breakable.controls_ready(),"Breakable live"): return false
 	ctl = host.workbench_mechanics
+	if not check(ctl._walls!=null and ctl._walls.owns_sections(),"Surveyed rear sections"): return false
 	var tool: Array = ui.breakable.find_children("*","SpinBox",true,false)
 	if not check(tool.size()==1,"Blast radius control"): return false
 	tool[0].value = cut[0]
@@ -62,6 +63,7 @@ func exercise() -> bool:
 			if not check(ctl.active() and ctl.fault.is_empty(),"No hold / "+str(ctl.fault)): return false
 			report_frame()
 			await capture("03-fall-%03d" % ctl.completed_intervals)
+			if site=="tower-xl" and turns_==36 and not check_sheets(not face): return false
 	if not check(ctl.fault.is_empty() and peak_body>0,"Physical release / "+str(ctl.fault)): return false
 	if not profile:
 		if not host.paused: ui.toggle_pause()
@@ -94,6 +96,9 @@ func measure(label: String, turns_: int) -> void:
 	var begin := Time.get_ticks_usec()
 	var last := begin
 	var prior := tally()
+	var calls: int = ctl._walls.assignments
+	var sent: int = ctl._walls.owner_bytes
+	ctl._walls.peak_assignment_usec = 0
 	var frames: Array[int] = []
 	var worst_at := 0
 	var worst := 0
@@ -113,6 +118,9 @@ func measure(label: String, turns_: int) -> void:
 		"p50":frames[frames.size()/2],"p95":frames[int((frames.size()-1)*0.95)],
 		"p99":frames[int((frames.size()-1)*0.99)],"max":worst,"worst_turn":worst_at}
 	obs["uploaded_bytes"]=tally()-prior
+	obs["ownership_calls"] = ctl._walls.assignments-calls
+	obs["ownership_bytes"] = ctl._walls.owner_bytes-sent
+	obs["ownership_max_usec"] = ctl._walls.peak_assignment_usec
 	print("TIMING ",obs)
 	evidence.append(obs)
 	report_frame()
@@ -126,7 +134,59 @@ func reset() -> bool:
 	ui = host.shared_workbench
 	if not await until(func() -> bool: return installed() and ui.breakable.controls_ready(),"Stored start reinstalls"): return false
 	ctl = host.workbench_mechanics
-	return check(loose()==0 and ctl.gave==0 and ui.applied.gen_places.places.edition==site,"Reset intact")
+	if not check(loose()==0 and ctl.gave==0 and ui.applied.gen_places.places.edition==site,"Reset intact"): return false
+	if site=="tower-xl":
+		ui.navigator.set_compact(true)
+		if not ui.workspace_layout.canvas_only: ui.workspace_layout.toggle_canvas()
+		ui.set_camera(0)
+		var view: Rect2i = CUT[site][2]
+		ui._set_view(Vector2(view.position),view.size)
+		for i: int in 6: await process_frame
+		await capture("04-again")
+		return check_sheets(false)
+	return true
+
+# Meridian XL, an authored pane visible through air and a spliced cable
+# running past the transfer joint. Both planes sit on the same Play body.
+# The bottom cable gland and the other tower must stay on their own sills.
+const TRANSFER := [Vector2i(1821,530),Vector2i(2124,530),Vector2i(2469,530)]
+const LOUNGE := Vector2i(1916,227)
+const LEAD := Vector2i(2124,553)
+const GLAND := Vector2i(2124,634)
+const WING := Vector2i(3168,420)
+func check_sheets(moving: bool) -> bool:
+	var presenter: Control = ui.strata.presenter
+	var grid: Image = ctl._walls._poster.get_image()
+	var receipt := {"turn":ctl.completed_intervals,"falling":moving,"slots":[]}
+	var beams := {}
+	for point: Vector2i in [LOUNGE,LEAD,GLAND,WING]+TRANSFER:
+		var cell := grid.get_pixelv(point/4)
+		var slot := cell.r8+cell.b8*256
+		var moving_here: bool = moving and point not in [GLAND,WING]
+		if point in TRANSFER: beams[slot] = true
+		receipt.slots.append(slot)
+		if not check((slot>0 and slot<65535) if moving_here else slot==0,"Owner at %s / slot %d" % [point,slot]): return false
+		for id: String in ["effects","scripted"]:
+			if id=="scripted" and point not in [LOUNGE,WING]: continue
+			var sheet: Dictionary = presenter._worn[id]
+			var original: Color = sheet.whole.get_pixelv(point)
+			var fixed: Color = presenter._surfaces[id].cell_image.get_pixelv(point)
+			if not check(original.r8+original.b8*256>0 and (fixed.r8+fixed.b8==0 if moving_here else fixed==original),"Fixed %s at %s" % [id,point]): return false
+			if not moving_here: continue
+			var linked := false
+			for key: int in sheet.sections._members:
+				var member: Dictionary = sheet.sections._members[key]
+				if member.node.material.get_shader_parameter("slot")!=slot: continue
+				var piece: Dictionary = ctl._overlay.layer._pieces[key]
+				var source: Vector2 = Vector2(point)-member.origin
+				var target: Vector2 = piece.caster.transform*source
+				var wall: Vector2 = member.node.transform*(Vector2(point)-member.start)
+				linked = member.node.region_rect.has_point(Vector2(point)) and target.is_equal_approx(wall) and wall.distance_to(Vector2(point))>0.5
+				receipt[id+"_"+str(point)] = wall
+			if not check(linked,"Same Play pose and %s at %s" % [id,point]): return false
+	evidence.append(receipt)
+	return check(beams.size()==(3 if moving else 1),"Transfer duct splits with all three truss segments")
+
 
 func trace_lip(area: Rect2i) -> PackedInt32Array:
 	var reply := {}

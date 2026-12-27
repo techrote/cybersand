@@ -78,6 +78,13 @@ func mount(source: CyberDepthLayerSurface, extent: Vector2i, shadow: Texture2D =
 	RenderingServer.canvas_item_set_custom_rect(get_canvas_item(),true,Rect2(Vector2.ZERO,Vector2(extent)))
 
 
+# Direct hits may throw loose chips. A cell already travelling with a
+# structural owner must never become a second independently falling fleck.
+func only_unclaimed(owners: Texture2D) -> void:
+	_paint.set_shader_parameter("owners",owners)
+	_paint.set_shader_parameter("owned_sections",true)
+
+
 func bind_damage(image: Image) -> void:
 	_attached = image
 

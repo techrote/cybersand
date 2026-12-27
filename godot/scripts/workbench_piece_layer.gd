@@ -14,6 +14,8 @@ var _start_looks: ImageTexture
 var _shading: ImageTexture
 var _pieces := {}                # id -> {node, mat, tex, rev, from, to, size}
 var uploads := 0
+# Decorative layers observe the very same interpolated pose as the Play sheet.
+var rear_sections: Array[Node2D] = []
 
 # A depth cue shared by all the falling layers. Use the same immutable
 # silhouettes and interpolated poses as Play, including holes and splits.
@@ -103,7 +105,7 @@ func clear() -> void:
 	_pieces.clear()
 	_lighting.clear()
 
-func _new_piece(_id: int) -> Dictionary:
+func _new_piece(id: int) -> Dictionary:
 	if _shading == null: _shading = ImageTexture.create_from_image(CyberMaterialShading.create_image())
 	var mat := ShaderMaterial.new(); mat.shader = _shader
 	var world: ShaderMaterial = host.world_shader
@@ -111,7 +113,7 @@ func _new_piece(_id: int) -> Dictionary:
 	mat.set_shader_parameter("shading",_shading)
 	var node := Sprite2D.new(); node.centered = false; node.material = mat; node.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(node)
-	return {"node":node,"mat":mat,"tex":null,"rev":[],"from":Transform2D.IDENTITY,"to":Transform2D.IDENTITY,"turn":-1}
+	return {"id":id,"node":node,"mat":mat,"tex":null,"rev":[],"from":Transform2D.IDENTITY,"to":Transform2D.IDENTITY,"turn":-1}
 
 # rows: material.presentation_bodies() with "render_cells" added. turn: completed_intervals.
 func publish(rows: Array, turn: int) -> void:
@@ -178,6 +180,7 @@ func frame(mapping: Transform2D, running: bool) -> void:
 		var a: Transform2D = p.from; var b: Transform2D = p.to
 		var pose := Transform2D(lerp_angle(a.get_rotation(),b.get_rotation(),u),a.origin.lerp(b.origin,u)) if u < 1.0 else b
 		p.node.transform = mapping*pose
+		for layer: Node2D in rear_sections: layer.follow(p.id,pose)
 		if _casters != null: p.caster.transform = pose
 		p.mat.set_shader_parameter("pose_origin",pose.origin); p.mat.set_shader_parameter("pose_axis",pose.x)
 		if p.get("light_revision",-1) != _lighting_revision:

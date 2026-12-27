@@ -344,7 +344,9 @@ func apply_layer_packet(id: String, packet: Dictionary) -> bool:
 	if not surface.apply_packet(packet): return _packet_reject(surface.last_rejection)
 	# A replacement owns a new picture. Never clip the previous wall's airborne
 	# paint against that picture, even if the World is paused at this boundary.
-	if wear_is_stale(id): _worn[id].pieces.hide()
+	if wear_is_stale(id):
+		_worn[id].pieces.hide()
+		if _worn[id].has("sections"): _worn[id].sections.hide()
 	if id == _proof_plane: clear_material_proof()
 
 	_accepted[id] = {"owner_id":packet.owner_id, "reset_generation":packet.reset_generation,
@@ -374,7 +376,10 @@ func sync_view() -> void:
 		drawable.size = Vector2(extent) / _view_size * _content.size
 		_atmospheres[id].scale = drawable.size / Vector2(extent)
 		# Zoom and resize can change while a collapse is paused.
-		if _worn.has(id): _worn[id].pieces.align(_atmospheres[id].scale,_shift(id))
+		if _worn.has(id):
+			_worn[id].pieces.align(_atmospheres[id].scale,_shift(id))
+			if _worn[id].has("sections"):
+				_worn[id].sections.align(_atmospheres[id].scale,_shift(id),_optics.classic_haze(id))
 	var actor_bounds: Array[Rect2] = []
 	if _optics.actor_reveal_active(): actor_bounds = _presented_actor_bounds()
 	_optics.sync_view(extent, _origin, _view_size,
@@ -426,6 +431,7 @@ func relief_planes() -> Dictionary:
 
 # ---- back walls. Session only: neither the document nor its accepted planes change.
 const Falling = preload("res://scripts/depth/strata_falling.gd")
+const Sections = preload("res://scripts/depth/strata_owned.gd")
 var _worn := {} # id -> {"whole": the cells as accepted, "packets", "pieces": what falls}
 
 ## Gets a layer ready to wear: its picture and cells as they are now are kept, so that the
@@ -447,6 +453,30 @@ func ready_to_wear(id: String, shadow: Texture2D = null) -> void:
 	surface.cell_image.blit_rect(original,Rect2i(Vector2i.ZERO,extent),Vector2i.ZERO)
 	falling.bind_damage(surface.cell_image)
 	_worn[id] = {"whole":original,"packets":surface.accepted_packets,"pieces":falling}
+
+
+func attach_sections(id: String, shadow: Texture2D, owners: Texture2D) -> Node2D:
+	var sections := Sections.new()
+	var falling: MultiMeshInstance2D = _worn[id].pieces
+	sections.name = "Sections_"+id
+	_drawables[id].add_child(sections)
+	sections.mount(falling._whole,shadow,owners)
+	sections.align(_atmospheres[id].scale,_shift(id),_optics.classic_haze(id))
+	falling.only_unclaimed(owners)
+	_worn[id].sections = sections
+	return sections
+
+
+func release_sections(id: String, rows: Array, change: Dictionary, turn: int) -> void:
+	if not _worn.has(id) or wear_is_stale(id): return
+	var surface: CyberDepthLayerSurface = _surfaces[id]
+	var previous := surface.displayed_cells()
+	surface.remove_sections(change.cuts)
+	if previous != surface.displayed_cells(): _worn[id].pieces.attach_to(surface)
+	if not _drawables[id].visible: surface.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	_worn[id].sections.bind(rows,change.slots,change.bounds)
+	if change.has("chips") and not change.chips.is_empty():
+		_worn[id].pieces.drop(change.chips,turn)
 
 
 ## Cuts `rectangles` out of a rear layer and lets `pieces` of the same picture fall from it.
@@ -474,7 +504,11 @@ func wear_is_stale(id: String) -> bool: return _worn.has(id) and _worn[id].packe
 func mend_layers() -> void:
 	for id: String in _worn:
 		if not wear_is_stale(id): _surfaces[id].restore_cells(_worn[id].whole)
+		_worn[id].pieces.hide()
 		_worn[id].pieces.queue_free()
+		if _worn[id].has("sections"):
+			_worn[id].sections.hide()
+			_worn[id].sections.queue_free()
 	_worn.clear()
 
 
