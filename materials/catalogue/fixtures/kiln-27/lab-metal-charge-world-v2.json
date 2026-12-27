@@ -1,0 +1,65 @@
+{
+  "candidate": {
+    "appearance": {
+      "visual_state_source": 2
+    },
+    "capabilities": {
+      "granular_support": false,
+      "hard_surface": true
+    },
+    "descriptor": {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 7800,
+      "density_motion": 0,
+      "id": 28,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 22,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "metal",
+      "rgba": [
+        151,
+        161,
+        171,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    "name": "Metal charge candidate",
+    "reactions": [
+      {
+        "effects": {
+          "first": {
+            "kind": "replace_with_defaults"
+          },
+          "second": {
+            "kind": "set_state",
+            "state_b": 73
+          },
+          "version": 2
+        },
+        "first": 12,
+        "first_product": 4,
+        "match": 1,
+        "probability": 255,
+        "rule_id": "int.pair.acid-metal.corrosion.v1",
+        "second": 28,
+        "second_product": 28,
+        "slot": 9
+      }
+    ],
+    "schema_id": "cybersand.material-lab.preset",
+    "schema_version": 1,
+    "source_catalogue_sha256": "c7063316ce82fe8b1679c90b1b0b3023b98a5fe503b2ab37d0fd31fd0cc65f74",
+    "target_id": 28,
+    "template_id": 28
+  },
+  "digest": "3f97fda85665e551b129ef313029daabf56576cdce82a5083ef093ea4c7559df",
+  "schema_id": "cybersand.material-lab.export",
+  "schema_version": 1
+}

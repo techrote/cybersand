@@ -10,8 +10,13 @@ related-documents: [../MATERIAL_LAB.md, material-catalogue-shadow.md, microscena
 
 # Materials Lab v1
 
-**Stockworks, 27 December 2026.** The [302-slot catalogue](../audits/2026-12-27-material-workshop-source-transition.md)
-adds 64 native stocks and retains reserved ID 10. Use the six
+**Kiln workshop, 27 December 2026.** The [310-slot catalogue](../audits/2026-12-27-kiln-source-transition.md)
+adds eight stationary stocks. Use the [six current presets](../../materials/catalogue/fixtures/kiln-27).
+Fireclay now occupies 302. Only the isolated powder moves, to 310.
+Older templates keep their prior catalogue digest and are refused on import.
+
+**Historical Stockworks, 27 December 2026.** The [302-slot catalogue](../audits/2026-12-27-material-workshop-source-transition.md)
+adds 64 native stocks and retains reserved ID 10. It introduced six
 [workshop templates](../../materials/catalogue/fixtures/workshop-27).
 The synthetic candidate now uses isolated slot 302. The earlier District
 templates remain historical examples.
