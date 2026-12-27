@@ -3286,7 +3286,7 @@ Dictionary CyberNativeCellWorld::take_render_snapshot(bool force_full, bool wide
     bool full_refresh = force_full || render_snapshot_full_refresh_required_;
 
     if (world_ != nullptr && render_exchange_ != nullptr) {
-        const auto publish_result = render_exchange_->publish(*world_);
+        const auto publish_result = render_exchange_->publish(*world_,wide);
         status = publish_result.status;
         serial = publish_result.snapshot_serial;
 
@@ -3299,11 +3299,11 @@ Dictionary CyberNativeCellWorld::take_render_snapshot(bool force_full, bool wide
         if (full_refresh) {
             const auto width = static_cast<std::size_t>(extent_.x);
             const auto height = static_cast<std::size_t>(extent_.y);
-            cells.resize(static_cast<std::int64_t>(width * height * 2U));
+            cells.resize(static_cast<std::int64_t>(width * height * channels));
             world_->copy_render_cells(
                 {0, 0, extent_.x, extent_.y},
                 std::span<std::uint8_t>{cells.ptrw(), static_cast<std::size_t>(cells.size())},
-                width * 2U);
+                width * channels,wide);
             rectangles.resize(6);
             auto* metadata = rectangles.ptrw();
             metadata[0] = 0;
@@ -3311,7 +3311,7 @@ Dictionary CyberNativeCellWorld::take_render_snapshot(bool force_full, bool wide
             metadata[2] = extent_.x;
             metadata[3] = extent_.y;
             metadata[4] = 0;
-            metadata[5] = extent_.x * 2;
+            metadata[5] = extent_.x * static_cast<int>(channels);
             if (status == cybersand::RenderPublishStatus::CapacityExceeded) {
                 (void)world_->take_dirty_chunks();
             }
@@ -3338,7 +3338,7 @@ Dictionary CyberNativeCellWorld::take_render_snapshot(bool force_full, bool wide
                         const auto bottom = std::min<std::int64_t>(extent_.y,rect.y+rect.height);
                         if (left>=right || top>=bottom) continue;
                         offset += static_cast<std::size_t>(top-rect.y)*patch.stride_bytes +
-                                  static_cast<std::size_t>(left-rect.x)*2U;
+                                  static_cast<std::size_t>(left-rect.x)*channels;
                         rect = {left,top,right-left,bottom-top};
                     }
                     const auto base = written++ * 6U;
@@ -3358,7 +3358,7 @@ Dictionary CyberNativeCellWorld::take_render_snapshot(bool force_full, bool wide
     packet["serial"] = static_cast<std::int64_t>(serial);
     packet["status"] = static_cast<std::int64_t>(status);
     packet["full_refresh"] = full_refresh;
-    packet["channels"] = 2;
+    packet["channels"] = static_cast<int>(channels);
     packet["rectangles"] = rectangles;
     packet["cells"] = cells;
     return packet;
