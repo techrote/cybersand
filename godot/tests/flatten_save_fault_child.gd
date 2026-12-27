@@ -88,9 +88,9 @@ func run() -> void:
 	var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
 	var setup: Dictionary = Setup.fresh(bridge.default_liquid_policy(),Vector2i(512,512))
 	var cells := PackedByteArray()
-	cells.resize(512*512*2)
+	cells.resize(512*512*3)
 	cells.encode_u16(0,58 if phase=="prepare" else 131)
-	var capture := {"ok":true,"schema":1,"extent":Vector2i(512,512),"cells":cells,"sha256":Generated.digest(cells)}
+	var capture := {"ok":true,"schema":Baseline.VERSION,"extent":Vector2i(512,512),"cells":cells,"sha256":Generated.digest(cells)}
 	var staged: Dictionary = Baseline.stage(capture,Vector2i(512,512))
 	var result := {"phase":phase,"checks":0,"failures":[],"path":ProjectSettings.globalize_path(Setup._path(SAVE_LABEL)),
 		"pid":OS.get_process_id(),"attempted_plane_bytes":cells.size()}
