@@ -4,6 +4,7 @@ extends SceneTree
 const Review = preload("res://scripts/workbench_art_review.gd")
 const Foundry = preload("res://scripts/workbench_art_foundry.gd")
 const Record = preload("res://scripts/workbench_art_record.gd")
+const Preview = preload("res://scripts/workbench_true_preview.gd")
 var failures := []
 
 
@@ -19,6 +20,7 @@ class Paint extends Control:
 	var _operation := {}
 	var revision := 1
 	var written := {}
+	var frames := []
 
 	func busy() -> bool: return false
 	func paint_mode_active() -> bool: return true
@@ -29,6 +31,7 @@ class Paint extends Control:
 	func _source(state: Dictionary) -> Dictionary: return state
 	func _current() -> Dictionary: return {"revision":revision}
 	func _say(_message: String) -> void: pass
+	func _draw_region(area: Rect2i, fill: Color, _edge: Color) -> void: frames.append([area,fill])
 	func _queue_capture(kind: String, area: Rect2i) -> bool: return kind == "gen_context" and area == selection
 	func read() -> void:
 		# 4 was painted by hand, 5 is locked, 6 was erased.
@@ -50,7 +53,41 @@ func check(ok: bool, message: String) -> void:
 	push_error(message)
 
 
+func lighting() -> void:
+	var proof := Preview.new()
+	var view := TextureRect.new()
+	var world := ShaderMaterial.new()
+	var glow := ShaderMaterial.new()
+	var composite := ShaderMaterial.new()
+	var source := ImageTexture.create_from_image(Image.create(8,1,false,Image.FORMAT_RG8))
+	view.texture = source
+	world.set_shader_parameter("current_world_texture",source)
+	world.set_shader_parameter("previous_world_texture",source)
+	world.set_shader_parameter("finish_enabled",false)
+	glow.set_shader_parameter("world_texture",source)
+	var clip := {"size":Vector2i(1,1),"materials":PackedInt32Array([77])}
+	for i: int in 2:
+		# Model the host reasserting its empty-emission proof on a later frame.
+		glow.set_shader_parameter("ambient_bounds_valid",true)
+		glow.set_shader_parameter("ambient_sources_absent",true)
+		composite.set_shader_parameter("ambient_sources_absent",true)
+		check(proof.show(view,glow,world,clip,Vector2i.ZERO,false,1,true,composite),"Bind copied picture")
+		check(view.texture.has_meta(&"workbench_art_preview") and view.texture != source,"Tag only the copied texture")
+		check(glow.get_shader_parameter("world_texture")==view.texture and not glow.get_shader_parameter("ambient_bounds_valid") \
+			and not glow.get_shader_parameter("ambient_sources_absent") and not composite.get_shader_parameter("ambient_sources_absent"),"Uncull the new lamp")
+	check(proof.updates == 1,"Reuse the preview while inspecting it")
+	var first := view.texture
+	check(proof.show(view,glow,world,clip.duplicate(true),Vector2i.ZERO,false,1,true,composite) and view.texture != first,"A fresh variant gets its own light identity")
+	proof.end()
+	check(view.texture == source and not source.has_meta(&"workbench_art_preview") and glow.get_shader_parameter("world_texture")==source \
+		and glow.get_shader_parameter("ambient_sources_absent") and composite.get_shader_parameter("ambient_sources_absent"),"Restore Current")
+	check(proof.show(view,glow,world,clip,Vector2i.ZERO,false,1) and not view.texture.has_meta(&"workbench_art_preview"),"Ordinary PAINT keeps its light history")
+	proof.end()
+	view.free()
+
+
 func drive() -> void:
+	lighting()
 	var paint := Paint.new()
 	var panel := Review.new()
 	root.add_child(paint)
@@ -81,6 +118,10 @@ func drive() -> void:
 	check(not panel.preview_variant(2) and panel._asset() == mix,"No rejected switch")
 	check(panel.preview_variant(1),"Select B")
 	paint.read()
+	for proposed: bool in [false,true]:
+		panel.compare.button_pressed = proposed
+		paint.frames.clear()
+		check(panel.guide(paint,true) and paint.frames == [[paint.selection,Color.TRANSPARENT]],"One frame with no colour wash")
 	check(panel.candidate.cells == PackedInt32Array([3,4,261]),"Skip omitted, covered, repainted, locked and erased pixels")
 	panel._flags.back.button_pressed = false
 	check(panel.preview_variant(3),"Return to cached mix")

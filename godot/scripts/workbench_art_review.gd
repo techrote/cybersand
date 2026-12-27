@@ -552,15 +552,19 @@ func clip() -> Dictionary:
 	return candidate.clip if not candidate.is_empty() and compare.button_pressed and _current() else {}
 
 
-func guide(overlay: Control, lit: bool) -> void:
+func guide(overlay: Control, lit: bool) -> bool:
+	var showing := not candidate.is_empty() and _current()
 	for box: Array in _locks:
-		overlay._draw_region(Rect2i(box[0],box[1],box[2],box[3]),Color("ffbf3328"),Color("ffbf33"))
-	if clip().is_empty(): return
+		overlay._draw_region(Rect2i(box[0],box[1],box[2],box[3]),Color.TRANSPARENT if showing else Color("ffbf3328"),Color("ffbf33"))
+	if not showing: return false
+	# Frame the same footprint on Current and Proposed without staining
+	# either picture with the selection tint or covering edges twice.
 	var area := Rect2i(candidate.clip.at,candidate.clip.size)
-	overlay._draw_region(area,Color.TRANSPARENT,Color("74e7cd"))
-	if not lit:
+	overlay._draw_region(area,Color.TRANSPARENT,Color("74e7cd") if compare.button_pressed else Color("ffbf33"))
+	if compare.button_pressed and not lit:
 		for i: int in range(0,candidate.cells.size(),3):
 			overlay._draw_region(Rect2i(candidate.cells[i],candidate.cells[i+1],1,1),overlay._material_tint(candidate.cells[i+2]))
+	return true
 
 
 func _retain_repair(row: Dictionary) -> void:

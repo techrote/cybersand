@@ -10,6 +10,8 @@ var _shader: ShaderMaterial
 var _view: TextureRect              # the node that carries the same picture
 var _glow: ShaderMaterial           # the glow pass has its own binding and skips areas it knows are dark
 var _glow_held := {}
+var _art_composite: ShaderMaterial
+var _composite_absent: Variant
 var _held := {}                   # parameter -> the real texture
 var _shown := {}                  # parameter -> the copy on screen
 var _cells: Image
@@ -29,6 +31,10 @@ func end() -> void:
 	if is_instance_valid(_view) and _held.has("current_world_texture") and _view.texture == _shown.get("current_world_texture"): _view.texture = _held.current_world_texture
 	if _glow != null and not _glow_held.is_empty() and _glow.get_shader_parameter("world_texture") == _shown.get("current_world_texture"):
 		for name: String in _glow_held: _glow.set_shader_parameter(name,_glow_held[name])
+		if _art_composite != null and _art_composite.get_shader_parameter("ambient_sources_absent") == false:
+			_art_composite.set_shader_parameter("ambient_sources_absent",_composite_absent)
+	_art_composite = null
+	_composite_absent = null
 	_glow_held.clear()
 	_held.clear()
 	_shown.clear()
@@ -60,13 +66,28 @@ static func stamp(picture: Image, dress: Image, p: Vector2i, value: int) -> void
 	dress.set_pixelv(p,Color8(CyberMaterialFinish.finish_of(value),0,0))
 
 
+func _uncull_art_glow() -> void:
+	# Main can reapply the live World's empty-source bounds each frame. The
+	# temporary texture can introduce a lamp outside that proof at any time.
+	if _art_composite == null or _glow == null or _glow.get_shader_parameter("world_texture") != _shown.current_world_texture: return
+	for name: String in ["ambient_sources_absent","ambient_bounds_valid"]:
+		if _glow.get_shader_parameter(name) == true: _glow.set_shader_parameter(name,false)
+	if _art_composite.get_shader_parameter("ambient_sources_absent") == true:
+		_art_composite.set_shader_parameter("ambient_sources_absent",false)
+
+
 ## Sparse world triples or a clipboard {size, materials} at the given origin.
-func show(view: TextureRect, glow: ShaderMaterial, shader: ShaderMaterial, clip: Dictionary, at: Vector2i, skip_empty: bool, revision: Variant) -> bool:
+func show(view: TextureRect, glow: ShaderMaterial, shader: ShaderMaterial, clip: Dictionary, at: Vector2i,
+		skip_empty: bool, revision: Variant, art := false, composite: ShaderMaterial = null) -> bool:
 	if not on or shader == null or clip.is_empty() or CyberPaletteShader.uses_bounded_crossfade(): end(); return false
 	# A real change of the World (an edit landed, another map opened) starts again from the new pictures.
-	if active() and (shader != _shader or _shader.get_shader_parameter("current_world_texture") != _shown.get("current_world_texture") or (not _key.is_empty() and _key[3] != revision)): end()
-	var key := [clip,at,skip_empty,revision]
-	if active() and not _key.is_empty() and is_same(_key[0],clip) and _key.slice(1) == key.slice(1): return true
+	if active() and (shader != _shader or glow != _glow or composite != _art_composite \
+			or _shader.get_shader_parameter("current_world_texture") != _shown.get("current_world_texture") \
+			or (not _key.is_empty() and _key[3] != revision)): end()
+	var key := [clip,at,skip_empty,revision,art]
+	if active() and not _key.is_empty() and is_same(_key[0],clip) and _key.slice(1) == key.slice(1):
+		if art: _uncull_art_glow()
+		return true
 	var started := Time.get_ticks_usec()
 	if not active() and not _begin(shader): end(); return false
 	var picture := _cells.duplicate() as Image
@@ -93,16 +114,21 @@ func show(view: TextureRect, glow: ShaderMaterial, shader: ShaderMaterial, clip:
 				stamp(picture,dress,p,value)
 	# New textures each time: the picture cache compares identity, not bytes.
 	_shown = {"current_world_texture":ImageTexture.create_from_image(picture),"finish_texture":ImageTexture.create_from_image(dress),"finish_enabled":true}
+	if art: _shown.current_world_texture.set_meta(&"workbench_art_preview",true)
 	_shown["previous_world_texture"] = _shown.current_world_texture
 	for name: String in _shown: shader.set_shader_parameter(name,_shown[name])
 	_view = view
 	view.texture = _shown.current_world_texture
 	_glow = glow
+	if art and composite != null and _art_composite == null:
+		_art_composite = composite
+		_composite_absent = composite.get_shader_parameter("ambient_sources_absent")
 	if glow != null:
 		if _glow_held.is_empty(): for name: String in ["world_texture","ambient_sources_absent","ambient_bounds_valid"]: _glow_held[name] = glow.get_shader_parameter(name)
 		glow.set_shader_parameter("world_texture",_shown.current_world_texture)
 		glow.set_shader_parameter("ambient_sources_absent",false)
 		glow.set_shader_parameter("ambient_bounds_valid",false)
+	if art: _uncull_art_glow()
 	_key = key
 	updates += 1
 	last_usec = Time.get_ticks_usec()-started

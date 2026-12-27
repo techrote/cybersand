@@ -73,12 +73,14 @@ func _true_picture() -> bool:
 	var clip: Dictionary = {}
 	var at := cursor
 	var skip := false
+	var art := false
 	if is_instance_valid(editor.shelf) and editor.shelf.compare.button_pressed:
 		clip = editor.shelf.clip()
 		at = clip.get("at",cursor)
 	elif is_instance_valid(editor.review) and editor.review.visible:
 		clip = editor.review.clip()
 		at = clip.get("at",cursor)
+		art = not clip.is_empty()
 	elif tool == "GEN brush" and is_instance_valid(editor.gen_brush):
 		clip = editor.gen_brush.clip()
 		at = clip.get("at",cursor)
@@ -98,7 +100,9 @@ func _true_picture() -> bool:
 					if plan.get("accepted",false): _dab = TruePreview.dab(_cell_spans(plan.cells),editor.paint_value())
 			clip = _dab
 			at = clip.get("at",cursor)
-	return true_preview.show(editor.host.world_view,editor.host.glow_source_shader,editor.host.world_shader,clip,at,skip,[editor.host.last_uploaded_world_generation,editor.host.last_uploaded_revision])
+	return true_preview.show(editor.host.world_view,editor.host.glow_source_shader,editor.host.world_shader,
+		clip,at,skip,[editor.host.last_uploaded_world_generation,editor.host.last_uploaded_revision],
+		art,editor.host.glow_composite_shader if art else null)
 
 
 func _on_play() -> bool:
@@ -136,7 +140,9 @@ func _draw() -> void:
 		editor.shelf.guide(self,_true_wanted)
 		return
 	if _on_play() and is_instance_valid(editor.review) and editor.review.visible:
-		editor.review.guide(self,_true_wanted)
+		if editor.review.guide(self,_true_wanted):
+			_reset_stroke()
+			return
 	if editor.tool_name() == "GEN brush" and is_instance_valid(editor.gen_brush):
 		if _on_play(): editor.gen_brush.draw_guide(self,_true_wanted)
 		return
