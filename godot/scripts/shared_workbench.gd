@@ -70,6 +70,7 @@ var applied: Dictionary = {}
 var pilot_slot := -1
 var _pilot_instance_id := 0
 var _pending_pilot_id := -1
+var _legacy_start_id := 0
 var _pilot_returns: Dictionary = {}
 var _roster_models: Array[String] = []
 var _pilot_by_instance := "--pilot-by-instance" in OS.get_cmdline_user_args() or "--workbench" in OS.get_cmdline_user_args()
@@ -1901,7 +1902,7 @@ func installed(candidate: Dictionary) -> void:
 	if art_batches != null: art_batches.executor.canvas_changed()
 	_pending_request_serial = 0
 	set_ambient_overlay(0, false)
-	if not _pending_retain_generated:
+	if not retained_cells:
 		_pilot_returns.clear()
 	else:
 		for id: int in _pilot_returns.keys():
@@ -1920,13 +1921,17 @@ func installed(candidate: Dictionary) -> void:
 	applied = candidate.duplicate(true)
 	pixel_flight.installed.call_deferred(retained_flight_view,installed_request_serial)
 	if is_instance_valid(strata): strata.play_installed()
-	# On a fresh start (or first cast in an empty World), an authored pilot
-	# wins. Older starts use the first enabled human, not the inspected row.
-	# A retained edit to an existing cast keeps Observer or the live pilot.
-	var choose_initial := _pending_pilot_id < 0 and (not retained_cells or not _pilot_by_instance or not previously_had_actors)
-	var desired_pilot := _pending_pilot_id if _pending_pilot_id >= 0 else _pilot_instance_id
-	if choose_initial:
-		desired_pilot = int(applied.get("start_pilot",0))
+	# List presentation never owns input. An explicit request (including a
+	# voyage's Observer = 0) wins over both a live edit and a fresh document.
+	# Legacy v2 starts put the preferred Human in selected. A non-pilotable
+	# selection still allows the original first-enabled-Human default.
+	var initial_cast := not retained_cells or not previously_had_actors
+	var choose_initial := _pending_pilot_id < 0 and initial_cast
+	var desired_pilot := _pilot_instance_id
+	if _pending_pilot_id >= 0:
+		desired_pilot = _pending_pilot_id
+	elif choose_initial:
+		desired_pilot = int(applied.get("start_pilot",applied.selected))
 	_pending_pilot_id = -1
 	_pilot_instance_id = 0
 	pilot_slot = -1
@@ -1940,6 +1945,7 @@ func installed(candidate: Dictionary) -> void:
 					_pilot_instance_id = int(a.id)
 					break
 		pilot_slot = host.physical_actor_session.slot_for_instance(_pilot_instance_id)
+	if initial_cast: _legacy_start_id = pilot_id()
 	if host.workbench_toggle_hold: _cancel()
 	var roster_choice := _model.selected
 	_model.clear()
@@ -2422,7 +2428,17 @@ func reset_selected() -> bool:
 # remain part of the start. _pilot_returns is cleared on explicit reassignment
 # and on actor removal. Never mutate the live assignment while serializing.
 func authored_start() -> Dictionary:
-	if not _pilot_by_instance or applied.get(Setup.ROUTE_EVENTS,[]).is_empty(): return applied
+	if applied.get(Setup.ROUTE_EVENTS,[]).is_empty():
+		# Inspection can move since a legacy start was installed. Preserve both
+		# IDs when the existing single field can no longer represent them.
+		if applied.has("start_pilot") or _legacy_start_id == selected_id(): return applied
+		var initial := actor(applied,_legacy_start_id)
+		if initial.is_empty(): return applied
+		var configuration := ActorCatalog.control_for(initial)
+		if not configuration.enabled or configuration.source != "human": return applied
+		var independent := applied.duplicate()
+		independent.start_pilot = _legacy_start_id
+		return independent
 	var start := applied.duplicate()
 	start.actors = applied.actors.duplicate(true)
 	for a: Dictionary in start.actors:
@@ -2432,7 +2448,7 @@ func authored_start() -> Dictionary:
 			a.control = prior
 	var first := int(start.route_events[0].actor)
 	var driver := actor(start,first)
-	if not start.has("start_pilot") and pilot_id()>0 and not driver.is_empty():
+	if not start.has("start_pilot") and not driver.is_empty():
 		var control := ActorCatalog.control_for(driver)
 		if control.enabled and control.source=="human": start.selected = first
 	return start
