@@ -2,7 +2,7 @@ extends RefCounted
 ## Saved PAINT choices are consumed once on document install. They are not
 ## part of simulation state or the input to a terrain or actor rebuild.
 const KEY := "paint_context"
-const TOOLS := ["Brush","Eraser","Line","Rectangle","Outline","Select","Fill","Taper Line","Curve","Mirror Line"]
+const TOOLS := ["Brush","Eraser","Line","Rectangle","Outline","Select","Fill","Taper Line","Curve","Mirror Line","GEN brush"]
 
 
 static func snapshot(bench: Control) -> Dictionary:
@@ -23,7 +23,8 @@ static func snapshot(bench: Control) -> Dictionary:
 		"second":studio.second,"family":studio.family.selected,"query":studio.search.text,
 		"palette":studio._palette_first,"selection":region,"radius":editor.radius(),
 		"tool":tool if tool in TOOLS else "Brush","origin":[origin.x,origin.y],
-		"mode":bench._applied_camera_mode,"zoom":bench._zoom}
+		"mode":bench._applied_camera_mode,"zoom":bench._zoom,
+		"view":[bench.host.current_view_size.x,bench.host.current_view_size.y]}
 	return start
 
 
@@ -32,12 +33,15 @@ static func _integer(v: Variant, low: int, high: int) -> bool:
 
 
 static func valid(row: Variant, extent: Vector2i) -> bool:
-	var keys := ["a","b","second","family","query","palette","selection","radius","tool","origin","mode","zoom"]
+	var keys := ["a","b","second","family","query","palette","selection","radius","tool","origin","mode","zoom","view"]
 	if not row is Dictionary or row.size() != keys.size() or not row.has_all(keys): return false
 	for v: Variant in [row.a,row.b]:
 		if not _integer(v,0,0xffffff) or not CyberMaterialFinish.valid_value(int(v)): return false
 	if not row.second is bool or not row.palette is bool or not row.query is String or not row.tool in TOOLS: return false
 	if not _integer(row.radius,0,24) or not _integer(row.family,0,6) or not _integer(row.mode,0,2) or not _integer(row.zoom,0,2): return false
+	if not row.view is Array or row.view.size()!=2: return false
+	for n: Variant in row.view:
+		if not _integer(n,1,8192): return false
 	if not row.origin is Array or row.origin.size() != 2: return false
 	for n: Variant in row.origin:
 		if not (n is float or n is int) or not is_finite(n) or absf(n)>8192: return false
@@ -70,7 +74,7 @@ static func restore(bench: Control, row: Dictionary) -> void:
 		editor.selection = Rect2i(region[0],region[1],region[2],region[3])
 		editor.selection_changed.emit(editor.selection)
 	bench._zoom = int(row.zoom)
-	bench.host.current_view_size = bench.ZOOMS[bench._zoom]
+	bench.host.current_view_size = Vector2i(row.view[0],row.view[1])
 	bench._select_camera_mode(int(row.mode))
 	bench.host.camera_origin = Vector2(row.origin[0],row.origin[1])
 	if int(row.mode)==2: bench.set_camera(2)

@@ -707,6 +707,10 @@ func world_input(event: InputEvent) -> bool:
 			if event is InputEventMouseButton and event.pressed:
 				studio.sample_cell(position,event.button_index != MOUSE_BUTTON_LEFT)
 			return true
+		if shelf.compare.button_pressed and event is InputEventMouseButton and event.pressed:
+			shelf.compare.button_pressed = false
+			_say("Comparison closed · paint with A")
+			return true
 	if not host.paused:
 		if dragging and not _live_stroke: cancel_preview()
 		return _live_brush_input(event,position)

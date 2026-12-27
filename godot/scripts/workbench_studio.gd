@@ -256,6 +256,12 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 		fill.bg_color = Color("205750")
 		palette.add_theme_stylebox_override(state,fill)
 	palette.allow_reselect = true
+	palette.allow_rmb_select = false
+	palette.item_clicked.connect(func(index: int,_point: Vector2,button: int) -> void:
+		if button != MOUSE_BUTTON_RIGHT or wb.modal_input_blocked() or wb._camera_gesture_active(): return
+		_select_slot(true)
+		_choose(index)
+		wb.paint_editor.shelf.compare.button_pressed = true)
 	palette.item_selected.connect(_choose)
 	dock.add_child(palette)
 	dock.size_flags_vertical = SIZE_EXPAND_FILL
@@ -569,7 +575,7 @@ func _filter(query: String) -> void:
 	palette.clear()
 	var menu: OptionButton = wb._material
 	var text := query.strip_edges()
-	var words := text.replace("-"," ").split(" ",false)
+	var words := text.replace("-"," ").replace("#","").split(" ",false)
 	var group := family.selected
 	var hits := [[],[],[]]
 	for i: int in menu.item_count:
@@ -590,15 +596,18 @@ func _filter(query: String) -> void:
 		var label := menu.get_item_text(i)
 		var help := Help.for_material(id)
 		if help.is_empty(): help = menu.get_item_tooltip(i)
-		var direct := text.is_valid_int() or _matches(words,label.replace("-"," "))
+		var number := str(id)
+		var query_words := words.duplicate()
+		if number in query_words: query_words.remove_at(query_words.find(number))
+		var direct := text.is_valid_int() or _matches(query_words,label.replace("-"," "))
 		var rows := CyberMaterialFinish.for_base(id)
 		if group != 6 and direct:
 			hits[0].append([value,label,help])
-			continue
+			if text.is_empty(): continue
 		var matched := false
 		for row: Array in rows:
-			if not direct and not _matches(words,label+" "+str(row[3])+" "+str(row[1]).replace("-"," ")): continue
-			hits[1].append([CyberMaterialFinish.value(id,row[0]),row[3],label+" · "+row[4]+"\n"+help])
+			if not direct and not _matches(query_words,label+" "+str(row[3])+" "+str(row[1]).replace("-"," ")): continue
+			hits[1].append([CyberMaterialFinish.value(id,row[0]),"↳ "+row[3],label+" · "+row[4]+"\n"+help])
 			matched = true
 		if not direct and not matched and group != 6 and _matches(words,label+" "+help):
 			hits[2].append([value,label,help])
@@ -606,7 +615,7 @@ func _filter(query: String) -> void:
 		for hit: Array in bucket:
 			var index := palette.add_item(hit[1],_swatch(hit[0]))
 			palette.set_item_metadata(index,hit[0])
-			palette.set_item_tooltip(index,_name_of(hit[0])+"\n"+hit[2])
+			palette.set_item_tooltip(index,_name_of(hit[0])+" · "+str(hit[0]&65535)+"\n"+hit[2]+"\nRight-click to compare as B")
 	_material_title.text = "MATERIALS" if text.is_empty() else ("NO MATCHES" if palette.item_count == 0 else "MATCHES   %d" % palette.item_count)
 	_last_material = Vector2i(-1,-1)
 	_remaining = 0
@@ -665,7 +674,13 @@ func sample_cell(cell: Vector2i, cancel: bool) -> void:
 	var request: Dictionary = wb.paint_editor.art_context_capture(Rect2i(cell,Vector2i.ONE),func(receipt: Dictionary) -> void:
 		if receipt.get("status") != "completed": return
 		var value := int(receipt.materials[0])
-		if _load_choice(value,target_b): wb.paint_editor._say("At %d, %d · %s" % [cell.x,cell.y,_name_of(value)]),true)
+		if _load_choice(value,target_b):
+			if not search.text.is_empty() or family.selected != 0:
+				family.select(0)
+				search.text = str(value & 65535)
+				_filter(search.text)
+			wb.paint_editor._say("At %d, %d · %s" % [cell.x,cell.y,_name_of(value)])
+		else: wb.refuse("Sampled material unavailable in this palette."),true)
 	if not request.ok: wb.refuse(request.error)
 
 func _layer(id: String, key: String) -> void:
