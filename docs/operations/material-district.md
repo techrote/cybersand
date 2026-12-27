@@ -27,6 +27,39 @@ starting directly in a scene. Choose a new name for a start before saving. **P**
 **Test copy** and **Return** for a disposable run. Simulation ends the
 current paint history, so try Undo before pressing Play.
 
+### Work on a real machine part
+
+In **1 Workbench** open **Maps → My starts → Fittings**. Pause on Play
+and use **Paint → Parts + art**. The bronze drum and wall condenser use
+different mixtures of Terra jobs. The two small marks on them were
+painted by hand. The small projecting beacon used an author-defined
+three-part brief. The editable original is in
+`player/godot/data/parts/Fittings.json`. Save your revision under a new
+name to keep the starting version handy.
+
+* **Select** a spot on the left drum, for example (123,166). **Find**
+  expands the selection to the recorded machine and checks just the
+  mechanism. **Batch → Compare** recovers compatible editable sources.
+  Use the part dropdowns and **Try in Play** to look at versions under
+  the current light. Switch between **Current** and **Proposed**.
+  Close to discard. Only **Adopt** edits the map.
+* For new work, select a footprint up to 128 × 128. Protect any opening
+  first. Choose **Batch → Queue · Terra**, set a role, mounting edge,
+  brief and takes. **Custom** accepts smaller selections and a list of
+  your own parts in paint order. The socket count checks geometry.
+  A split means some cells have no four-neighbour path to a touching
+  socket. This does not establish structural stability.
+* For a repair use **Find**, enter the change and select **Review repair**.
+  Check the scope and locks before **Enqueue Terra**. Enqueue starts real
+  work on the installed Main queue. **Recent** recalls a submitted ID.
+  **Read** checks its replies without spending again. The job count opens
+  the requests and receipts. There is no queue or account in this build.
+  The Astra option is a separate tier and may incur charges.
+* Check the proposed changes, **Adopt**, **Undo**, **Redo**, save and
+  reopen. Any brush changes under a placed part stay yours. Select a spot
+  on the right bracket and **Find** to work on the housing instead.
+  Keep the gap between the mounting arms clear.
+
 ### Choose the starting mode
 
 **Maps** shows the intended mode before replacement. Tide Mill opens in

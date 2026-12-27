@@ -184,6 +184,19 @@ source components. The [Direct JSON adapter](../systems/workbench-direct-art-bat
 honors the original operation limits and restricted target materials.
 
 
+For [installed queue jobs](../systems/workbench-direct-art-batches.md#how-do-i-review-an-installed-queue-job)
+the Workbench preserves the job ID, tier, prompt and guide, hashes,
+model, token receipt and the ordered source rectangles. The installed
+queue owns dispatch. Workbench has only a plan copy and a receipt reader.
+The same proposal preview and PAINT receipt handle local and queue plans.
+The last placement at an origin owns the recorded parts there. **Find**
+uses the centre of the current selection to recover the recorded visible
+part, even after a manual touch-up. A repair still compares the original
+placed cell value with the current value before including that cell.
+Partial adoption retains the unmodified returned planes alongside the
+merged result. A four-neighbour contact count describes the picture,
+without making claims about simulated attachment or passage.
+
 ## Local GEN brush and Saltline
 
 **Current desktop candidate, 27 December 2026.** From **Maps → Saltline**

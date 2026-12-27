@@ -137,6 +137,42 @@ protected areas and hand corrections survive. Undo and Redo move the
 receipt with the cells. Saved starts retain the ordered planes, original
 job and parent identities, request, response digest and token receipt.
 
+### Recorded queue exercise on Windows, 27 December 2026
+
+On #1079 at `c8fbe16345` with the custom parts, contact and Find changes
+in this checkpoint, Godot 4.7 stable `5b4e0cb0fd` ran Forward+ Vulkan
+on Main's TITAN RTX with native SHA-256
+`c51bdf92d3a15862e26cc2d0fb5cef6e56f453bb870fdfcb622a31bacfcea4f9`.
+The five plan IDs in `godot/tests/fixtures/parts-queue.json` are
+`wb-acac-first` (a/b/c), `wb-winder-drum`, `wb-wall-radiator`,
+`wb-bracket` and `wb-small-beacon` (a/b each). The first used
+Queue.cmd from PowerShell with a Workbench-generated plan. Workbench
+submitted the other four via that entry point. These 11 completed
+Terra Free jobs consumed 28,033 tokens per their receipts.
+An initial repair launch under the portable profile failed before
+dispatch because its local app data path hid the installed interpreter.
+The PowerShell child now restores the Windows known folder for Queue.cmd.
+
+The two adopted repairs changed 608 of 6,468 and 440 of 3,696 cells
+respectively, including a one-cell rim in each comparison. The drum
+kept housing B, mechanism C and signal A, without lines. Repair B flooded
+the hub in cyan, so A was kept. The beacon's first take touched both
+sockets but left 242 disconnected cells. B had continuous geometry.
+The fixture preserves those alternatives and raw reply text.
+
+Run `godot --path godot --script res://tests/test_workbench_queue_authoring.gd -- --pilot-by-instance --lighting --desk`
+on the Windows engine with a clean profile and a writable
+`CYBERSAND_PIXELBOATS_OUTPUT` directory for captures. This scripted
+control exercise uses the recorded replies and a synthetic Astra job,
+never submits, and uses the existing Workbench operation watchdog.
+It also substitutes a full-bay rectangle in a repair, checks that the
+other take survives, and refuses to apply the old brief over changed
+cells. On Main it passed 119 checks including Undo, Redo, reopen and
+Find. The editable Fittings save is the output of this exercise.
+The existing provider fixture passed 71 checks separately. These are
+scripted Workbench observations, with no independent play or traversal
+claim and no live Astra result.
+
 ### How was this exercised?
 
 On 27 December 2026 the Windows x64 Godot 4.7 headless
