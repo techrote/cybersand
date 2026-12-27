@@ -50,6 +50,33 @@ from built-in IDs. A changed world requires a fresh choice before confirmation.
   See [Breakable worlds](../operations/breakable-worlds.md#how-do-i-read-supports)
   for the overlay and two short courses.
 
+### Which pilot survives an edit or a restart?
+
+In `shared_workbench.gd::installed`, an acknowledged retained edit resolves
+the **live instance ID** in the new session, in either roster view. Observer
+stays released. Losing that actor leaves no pilot. A first cast on an empty
+canvas can acquire one. An explicit pilot request wins, including the zero
+in a saved Observer voyage. A new start clears the old controller returns.
+Setup v2 prefers `start_pilot`, then the legacy selected Human when that
+field is absent, then the first enabled Human if the legacy selection cannot
+drive. Zero selection alone is not a voyage. `authored_start` records a
+separate ID if inspection has moved off a legacy pilot. Legacy courses
+restore the first eligible stage driver and prior producers in either view.
+
+On 27 December 2026, Windows x64, the pilot correction over `c0ed236f13`
+with the Godot, Rapier and native library below passed the existing
+headless Goal, Lockflight and Playbook round trip. Use Godot
+`--headless --path godot -s res://tests/test_workbench_goal.gd`, then
+`test_workbench_lockflight.gd -- --playbook` and
+`test_workbench_playbook_roundtrip.gd -- --playbook --pilot-by-instance`
+twice in a fresh profile, adding `--reopen` on the second run. These are
+scripted checks without a load-time gate. At (405,85) Wisp #2 kept control
+after placement. The former result was #1. Lockflight restored #3 after
+four stages with both clocks at zero, paused, without a guide. Before the
+fix, only the pilot differed in that final assertion. The live ballast
+had also reached 2.0 before the fix, but Scout #2 lost control. Actor
+composition's old return cache was already empty when #1 took #5's place.
+
 ### Windows authoring evidence
 
 On 26 December 2026 the Windows Vulkan evaluator with the code in
