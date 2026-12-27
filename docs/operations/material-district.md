@@ -60,12 +60,24 @@ a drive. Watch the wet intake grow beside the dry bed.
 
 For a new Deck, use radius 11 and draw from the exposed roof edge at
 (418,168) through (511,156), (644,166), (748,153) to (854,152).
-Stopping in air gives a conflict. Right-drag a protection before drawing
-a bent Bond repair or a Pipe. **Use result** keeps editable cells and
-drops the recipe when revising one. **Keep recipe** retains the Play
-mask, seed and locks. Scenery accepts Bond and Pipe results. Repainting
-a cell with the identical value leaves no detectable difference, so
-lock details you must keep. Escape cancels a preview.
+Stopping in air gives a conflict.
+
+## How do I fill a space with GEN brush?
+
+Select **New** and **Bond**. Drag a curved patch into an empty gap.
+With **Add** active, lift the pointer and continue the patch elsewhere.
+Change the radius for the next stroke. Choose **Protect** to paint a hole
+or right-drag to keep a box clear. **Back** removes the last draft action.
+Existing work and protected doorways stay in place.
+
+Compare **Glass** windows, a banded **Pipe**, a mossy **Bank** or a hollow
+**Liner** on the same footprint. Toggle **Proposed** and **Current**.
+Escape cancels. **Keep result** leaves ordinary editable cells. When
+revising a retained region this also removes its recipe. **Keep recipe**
+retains the Play strokes, seed and locks. Manual erasures survive a later
+revision. Protect details explicitly if you repaint them with the identical
+value. Scenery planes accept results only. Undo reverses one acceptance,
+including disconnected strokes. Check lining seams in Test Play.
 
 ## What does Assay Hall show?
 

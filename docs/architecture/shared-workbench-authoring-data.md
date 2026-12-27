@@ -60,20 +60,34 @@ continue over the spillway to the nursery, then hold A back to intake.
   columns. The seed changes the underside and stripes. Fixed floors and 28
   clear cells above the deck are static checks. Obstructions, moved pins and
   protected holes in the tread give a conflict. Drive the result to test it.
-* Right-drag a box to protect it, then draw a bent **Bond** repair or **Pipe**
-  run. Existing matter stays. **Use result** commits ordinary editable cells
-  and detaches a recipe if revising one. Cancel or Escape discards a preview.
-  Bond and Pipe also work on editable scenery planes, using
-  [Patterns](workbench-interoperability.md#patterns-and-copperlight) proof,
-  **Use result** and that plane's Undo. Recipe retention is Play-only.
+* **Add** combines separate strokes. Lift the pointer, change the radius
+  and continue on the same or a different part of the canvas. **Protect**
+  paints freehand holes. Right-drag protects a box in either mode.
+  **Back** removes one uncommitted stroke or protection. **Cancel** or
+  Escape discards the proposal. **Brush** returns to ordinary painting.
+* Start with **Bond** to repair gaps in brickwork, **Pipe** for copper
+  banding or **Glass** for float panes and aluminium frames. **Bank**
+  reads adjacent cover above the stroke before adding moss to exposed
+  soil. **Liner** draws a hollow glazed shell with steel trim. Check seams
+  in Play. None of these recipes clears existing matter to get a result.
+* Change surface or seed and compare the same mask with its holes intact.
+  **Keep result** commits ordinary editable cells and detaches a revised
+  recipe. **Keep recipe** retains the mask for later changes on Play.
+  Scenery planes use [Patterns](workbench-interoperability.md#patterns-and-copperlight)
+  proof, **Keep result** and their own Undo. Deck uses a separate single
+  stroke between two floor pins.
 
 The [GEN-007 workbench](../systems/generation-workbench-2.md) still owns
 whole recipes, intermediate stages, grammar and field graphs. GEN-006 handles
 residency. The [architectural generator](../systems/architectural-generator.md)
 and [Strata](../systems/strata-authoring.md) retain their own layouts and
 authored layers. The local brush needs none of these setups. It reuses PAINT
-line masks, seeded noise and a capture of the stroke plus clearance, up to
-262,144 cells. `workbench_gen_patch.gd` plans on copies. The controller
+line masks and seeded noise. The combined surface footprint may contain up
+to 262,144 Play cells or 16,384 scenery cells. `workbench_gen_mask.gd`
+merges overlapping row intervals. Larger spans read the touched tiles in
+sequence, including one row of cover for Bank. Their proposals use absolute
+world coordinates, keeping window spacing and painted edges continuous.
+Deck requires one capture including headroom. `workbench_gen_patch.gd` plans on copies. The controller
 `workbench_gen_brush.gd` checks source identity and displays the difference.
 Play acceptance uses `workbench_paint_editor_controller.gd`'s
 `commit_proposal` with the expected old paint values. Only a full native
@@ -83,12 +97,19 @@ ordinary prefix Undo. A stale preview must be generated again.
 Setup v2 may include `gen_regions`. Each v1 row carries the Play plane, recipe,
 path of up to 4096 cell pairs, radius 1–24, seed 0–1,000,000, protected
 rectangles, last generated nonempty paint stamps (`owned`) and, for a pinned
-Deck, two floor coordinates. `workbench_setup.gd` validates these fields.
+Deck, two floor coordinates. Extra surface strokes are optional `passes`
+of path and radius pairs. All passes share the 4096-point budget. `workbench_setup.gd` validates these fields.
 Older documents omit them. Older strict readers reject the new keys. Opening
 a start restores its authored paint without running the brush. On revision
 a changed or erased owned cell becomes a lock. Equal-value repaints cannot
 be detected, so protect them explicitly. Other retained locks and adopted
 art's protected areas and sockets are also read on the target plane.
+
+Run `godot --headless --path godot --script res://tests/test_workbench_gen_patch.gd`
+for sparse mask, seam, doorway and protection checks. With the matching
+native extension, `test_workbench_gen_authoring.gd` exercises independent
+strokes in a blank mounted Workbench, preview cancellation, single-step
+Undo, manual override, save and reopening. These checks do not drive a route.
 
 ### Saltline evidence
 
@@ -330,7 +351,7 @@ physical state are not persisted by this material-only format.
 ### Native readback, edit fencing and failure atomicity
 
 `CyberDemoBridge.capture_material_baseline` returns privately allocated, complete
-LE16 bytes, extent, SHA-256 and source generation/revision/tick. It is invoked
+ID16 and finish8 bytes, extent, SHA-256 and source generation/revision/tick. It is invoked
 only by `CyberSimulationWorker._consume_material_capture`, outside a native tick,
 and reads `World::stored_material` without mutating the World. No pointer to live
 cell storage crosses the boundary. A single finite copy and value handoff replace
@@ -396,58 +417,63 @@ flattened starts because their legacy recipe-only recovery route cannot preserve
 those baselines; the refusal directs the user to Save, restart and Load. Recovery
 does not promise to turn unacknowledged or partial work into a saved edit.
 
-### Standalone material-baseline v1 container
+### Paint encoding and standalone material-baseline v2
 
-Canonical decoded storage is **unsigned 16-bit material IDs, little-endian,
-row-major**: cell `(x,y)` starts at `2*(y*width+x)`. The live material catalogue
-is checked by native `valid_material`; reserved or unsupported IDs refuse.
-A 16-bit file does not widen `Material`,
-change the eight-byte `PrecisionStorage` carrier or admit unsupported IDs.
+**Current candidate.** Ordinary starts, generated overlays, flattened starts
+and Strata each serialize `paint_version: 2` in the starting Setup dictionary.
+A paint value carries its material ID in bits 0–15 and its finish in bits
+16–23. Source selectors and art source parts already carry IDs. Reusable
+material stamps and exemplar maps distinguish the formats with their own
+version field. GEN reconstruction still has its own fixed generator palette.
 
-| Extent | Exact raw material bytes | Raw size |
+The binary baseline uses a three-byte cell. A little-endian unsigned
+16-bit native ID starts at `3*(y*width+x)` and one finish byte follows.
+Reserved or unallocated IDs and incorrect combinations of finish and base
+are refused. Both sides measure 512–8192 in multiples of 64, up to
+8,388,608 cells. A caller can provide a smaller staging budget.
+
+| Extent | Raw bytes | Size |
 |---|---:|---:|
-| 512 × 512 | 524,288 | 0.5 MiB |
-| 1024 × 1024 | 2,097,152 | 2 MiB |
-| 2048 × 2048 | 8,388,608 | 8 MiB |
-| 8192 × 1024 | 16,777,216 | 16 MiB |
-| 4096 × 2048 | 16,777,216 | 16 MiB |
-
-**Current source in #1014, admission pending:** each dimension is 512–8192 in
-multiples of 64, with at most **8,388,608 cells** in total. This aligns persistence
-with the already admitted Workbench canvas; 8192 × 2048 and 8192 × 8192 refuse.
-`workbench_material_baseline.gd::_extent_error` delegates to
-`workbench_canvas_limits.gd`; native `material_baseline::byte_count` uses the
-existing finite-setup limits and enforces the absolute area bound even when a
-caller supplies a larger staging budget. A smaller caller budget can still refuse.
-The file keeps existing named-start
-path discovery (`user://workbench/setup-<name>.json`); its contents are explicitly
-sniffed for the binary magic before legacy JSON readers. No existing file is
-migrated merely by loading it.
+| 512 × 512 | 786,432 | 0.75 MiB |
+| 1024 × 1024 | 3,145,728 | 3 MiB |
+| 2048 × 2048 | 12,582,912 | 12 MiB |
+| 8192 × 1024 | 25,165,824 | 24 MiB |
+| 4096 × 2048 | 25,165,824 | 24 MiB |
 
 | Byte offset | Encoding | Meaning |
 |---:|---|---|
-| 0 | 8 bytes | `CYSFLAT` followed by zero |
-| 8 | uint32 LE | Container version 1 |
-| 12 | uint32 LE | Manifest length, at most 1 MiB |
-| 16 | uint32 LE | Plane length, exactly `2*width*height`, at most 16 MiB |
+| 0 | 8 bytes | CYSFLAT followed by zero |
+| 8 | uint32 LE | Container version 2 |
+| 12 | uint32 LE | Manifest size, up to 1 MiB |
+| 16 | uint32 LE | Plane size, exactly three bytes per cell |
 | 20 | 32 bytes | SHA-256 over manifest bytes followed by plane bytes |
-| 52 | UTF-8 JSON | Bounded manifest |
-| 52 + manifest length | uint16 LE array | Complete row-major stored material plane |
+| 52 | UTF-8 JSON | Manifest |
+| 52 + manifest size | ID16 LE and finish8 | Stored paint in row-major order |
 
-The manifest contains exactly `format`, `version`, `encoding`, `width`, `height`,
-`byte_count`, `sha256`, `starting_setup`. Format is
-`cybersand-material-baseline-v1`; encoding is `uint16-le-row-major`; `sha256`
-identifies the plane. The header checksum also protects actor/configuration/edit
-metadata. `starting_setup` retains the existing Setup-v2 schema. Post-Flatten
-edits are ordered overlays including Empty; they must not be compacted as a blank
-canvas. Existing 32,768-record, native reconstruction-work and 1 MiB metadata
-bounds remain; the dense plane is not disguised as rectangle edits. Maximum
-container size is **17 MiB + 52 bytes** (17,825,844 bytes). Metadata admission and
-writing both use `JSON.stringify(...,"",true,true)` for full-precision floats;
-the encoded UTF-8 manifest must still fit 1 MiB. This preserves authored numbers
-whose exact companion representations would reject default JSON rounding.
-The container version, encoding, checksum and atomic replacement contract remain
-unchanged. Older codec builds retain their original smaller admission bounds.
+The manifest has exactly `format`, `version`, `encoding`, `width`, `height`,
+`byte_count`, `sha256` and `starting_setup`. Format is
+`cybersand-material-baseline-v2` and encoding is `uint16-le-finish8-row-major`.
+The manifest hash identifies the plane. The header covers both sections.
+The file limit is 25 MiB + 52 bytes. Full-precision JSON retains authored
+placement. Post-Flatten overlays remain ordered, including Empty.
+
+### Standalone material-baseline v1 container
+
+**Compatibility.** Starts without the paint marker use ID8 plus finish8
+for stamps, GEN ownership and Strata rectangles. A v1 flattened plane uses
+`cybersand-material-baseline-v1` with `uint16-le-row-major`. The reader
+verifies its original checksum and exact two-byte length before expanding
+the copy in memory and computing the new plane hash. The named source
+under `user://workbench/setup-<name>.json` remains untouched until Save.
+The next Save records the current version, so reopening cannot apply the
+conversion again. Legacy and v2 headers each require matching metadata.
+
+Run `godot --headless --path godot --script res://tests/test_workbench_paint_migration.gd`
+for the mixed envelope and ID checks. On the Windows Godot 4.7 headless
+build with DLL `b3edacf3`, 32 checks passed on 27 December 2026, including
+a switch from a finished low ID to 256 and 301 on a static rear plane,
+Undo, Redo and a separate ambient observation. This tests the uploaded
+data and surface image formats. It does not evaluate visual quality.
 
 **Source and qualification boundary, 14 December 2026:** the recoverable
 [#1014 source](https://github.com/techrote/cybersand/pull/1014) is
