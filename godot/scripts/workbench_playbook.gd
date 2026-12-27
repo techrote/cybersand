@@ -16,6 +16,7 @@ const GROUPS := ["All activities","Travel","Machinery","Flight","Rescue","Painti
 # Short names in the list. The full title and objective come from the same
 # editable map as the confirmation dialog. Each illustration leads to another.
 const MATERIAL_MAPS := {
+	"stockworks":["Painting · Machinery","assay","Watch the three recovery screens. Use Pick in Paint to copy a grate with its finish. Try fresh water on the salt sensor."],
 	"district":["Travel · Painting","assay","Use Next seed to vary the crossing. Keep recipe, then drive Scout past Rinse to compare the wet and dry nursery beds."],
 	"tidemill":["Structures · Machinery","district","Choose Click blasts. Open the drain first, then cut one support at a time. Use Again to try a different order."],
 	"assay":["Painting · Structures","tidemill","Compare the upper rack before and after impact. Use Again to restore the controls."]

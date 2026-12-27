@@ -9,6 +9,6 @@ void blit() {
 	// Direct highp vec4 parameters carry exact bounded integer coordinates.
 	ivec2 local_pixel = ivec2(floor(UV * MODULATE.zw));
 	ivec2 source_pixel = ivec2(MODULATE.xy) + local_pixel;
-	vec2 raw = texelFetch(staging_array, ivec3(source_pixel, 0), 0).rg;
-	COLOR0 = vec4(raw, 0.0, 1.0);
+	vec3 raw = texelFetch(staging_array, ivec3(source_pixel, 0), 0).rgb;
+	COLOR0 = vec4(raw, 1.0);
 }

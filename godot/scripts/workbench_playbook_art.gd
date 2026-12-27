@@ -79,6 +79,21 @@ static func draw(canvas: Control, id: String) -> void:
 			_sun(canvas,48,44,12,BRONZE)
 			_sun(canvas,48,44,8,HULL)
 			_r(canvas,0,55,168,9,GULF)
+		"stockworks":
+			_sky(canvas,[INK,HULL,GULF,GLASS,FOAM,AZURE],id)
+			_r(canvas,0,55,168,9,HULL)
+			for i: int in 3:
+				var left := 13+i*48
+				var coat: Color = [IRIS,GLASS,CITRUS][i]
+				_r(canvas,left,12,42,41,HULL)
+				_r(canvas,left+3,14,36,36,INK)
+				for n: int in 7:
+					_r(canvas,left+4+n*5,27-n%3*2,4,4+n%3*2,coat)
+					_r(canvas,left+4+n*5,32,4,2,STEEL)
+					_r(canvas,left+5+n*5,36+(n*7)%10,2,2,coat)
+				_r(canvas,left+13,4,16,14,BRONZE)
+				_r(canvas,left+16,6,10,11,coat)
+				_r(canvas,left+11,52,20,3,FOAM)
 		"assay":
 			for i: int in 6:
 				var x := 8+i*26
