@@ -70,7 +70,7 @@ int height_at(const Settings& s, int64_t k) {          // ground height where di
     const bool hill_left = left == Family::Hillside, hill_here = here == Family::Hillside;
     if (hill_left || hill_here) {
         const bool high = hill_here ? falls_right(s, k) : !falls_right(s, k - 1);
-        return R(470 + (high ? -165 : 165) * s.relief + j * 60);
+        return R(470 + (high ? -172 : 172) * s.relief + j * 56);
     }
     return R(440 + j * 150 * s.relief);
 }
@@ -197,6 +197,7 @@ std::array<std::vector<Paint>, kPlanes> Plan::raster(const RectI64& r) const {
     const Land land(impl_->settings, c.x0 - 64, c.x0 + c.w + 64);
     draw_far(land, c);
     draw_ground(land, c);
+    draw_caves(land, c);
     for (const auto& t : land.sites) switch (t.family) {
     case Family::Waterworks: draw_waterworks(land, t, c); break;
     case Family::Hillside: draw_hillside(land, t, c); break;
