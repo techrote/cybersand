@@ -37,6 +37,25 @@ func stroke(points: Array, button := MOUSE_BUTTON_LEFT) -> void:
 		ui._world_input(event)
 
 
+func fresh_deck() -> bool:
+	ui.set_camera(0)
+	ui._set_view(Vector2(354,69),Vector2i(566,314))
+	for frame: int in 4: await process_frame
+	ui._brush.value = 11
+	var before: Dictionary = ui.applied.duplicate(true)
+	gen.recipe.select(0)
+	gen.recipe.item_selected.emit(0)
+	stroke([Vector2i(418,167),Vector2i(511,156),Vector2i(644,166),Vector2i(748,153),Vector2i(854,151)])
+	if not await until(ready,"Read both roof edges"): return false
+	if not check(gen.candidate.get("pins") == [Vector2i(418,168),Vector2i(854,152)],"Snap a new roof walkway to two fixed lips · "+gen.status.text): return false
+	await process_frame
+	await capture("saltline-roof")
+	if not check(gen.accept(true),"Apply new walkway") or not await until(ready,"Walkway accepted"): return false
+	if not check(ui.applied.gen_regions.size() == 5 and ui.applied.gen_regions[-1].pins == [[418,168],[854,152]],"Both sockets recorded"): return false
+	if not check(editor.undo(),"Remove roof walkway") or not await until(ready,"Undo roof"): return false
+	return check(ui.applied == before,"Undo recipe creation with its terrain")
+
+
 func brush_input() -> bool:
 	gen.recipe.select(1)
 	gen.recipe.item_selected.emit(1)
@@ -58,7 +77,34 @@ func brush_input() -> bool:
 	return check(ui.applied == before,"No recipe retained for Paint result")
 
 
+func rear_pipe() -> bool:
+	var area := Rect2i(496,260,100,65)
+	var plane := "scripted"
+	var before := await readback(area)
+	var layers: Node = ui.strata
+	var scene: PackedInt32Array = layers.layer_owner.capture_region(plane,area).materials
+	if not check(layers.select_layer(plane),"Choose Scripted"): return false
+	await process_frame
+	gen.recipe.select(2)
+	gen.recipe.item_selected.emit(2)
+	stroke([Vector2i(527,275),Vector2i(535,289)],MOUSE_BUTTON_RIGHT)
+	stroke([Vector2i(507,281),Vector2i(568,281),Vector2i(583,310)])
+	if not check(gen.candidate.get("ok",false) and gen._proof.shown and not gen.retain.visible,"Rear pipe preview · "+gen.status.text): return false
+	await process_frame
+	await process_frame
+	await capture("saltline-scripted")
+	if not check(gen.accept(false),"Accept Scripted result · "+gen.status.text): return false
+	var filled: PackedInt32Array = layers.layer_owner.capture_region(plane,area).materials
+	if not check(filled[Patch._index(Vector2i(531,281),area)] == 0 and filled != scene,"Pipe keeps manual hole"): return false
+	if not check(editor.undo() and layers.layer_owner.capture_region(plane,area).materials == scene,"Undo only the Scripted result"): return false
+	if not check(layers.select_layer("play"),"Return to Play"): return false
+	await process_frame
+	return check(before == await readback(area),"Rear edits do not alter Play")
+
+
 func revise() -> bool:
+	if not check(editor.commit_cells(PackedInt32Array([633,372,119]),"Brass rivet"),"Paint a manual rivet"): return false
+	if not await until(ready,"Manual rivet applied"): return false
 	var pristine: Dictionary = ui.applied.duplicate(true)
 	var original := await readback(Deck)
 	gen.choose(1)
@@ -84,9 +130,9 @@ func revise() -> bool:
 	if not check(gen.candidate.cells == planned,"Same seed, same proposal"): return false
 	if not check(gen.accept(true),"Retain recipe"): return false
 	if not await until(ready,"Await acceptance"): return false
-	if not check(ui.applied.gen_regions[0].seed == 18 and ui.applied.gen_regions[1] == pristine.gen_regions[1],"Only revised seed advances · "+ui.message): return false
+	if not check(ui.applied.gen_regions[0].seed == 18 and ui.applied.gen_regions.slice(1) == pristine.gen_regions.slice(1),"Only revised seed advances · "+ui.message): return false
 	var changed := await readback(Deck)
-	if not check(original != changed and changed[Patch._index(Vector2i(623,372),Deck)] == 77,"Changed deck keeps protected cyan plate"): return false
+	if not check(original != changed and changed[Patch._index(Vector2i(623,372),Deck)] == 77 and changed[Patch._index(Vector2i(633,372),Deck)] == 119,"Changed deck keeps protected plate and manual rivet"): return false
 	if not check(editor.undo(),"Undo proposal") or not await until(ready,"Undo receipt"): return false
 	if not check(ui.applied == pristine and await readback(Deck) == original,"Undo restores seed and exact Play"): return false
 	if not check(editor.redo(),"Redo proposal") or not await until(ready,"Redo receipt"): return false
@@ -117,13 +163,14 @@ func reopen() -> bool:
 	var path := Setup._path(name)
 	ui._name.text = name
 	if not check(not FileAccess.file_exists(path) and ui.save_setup(),"Save start · "+ui.message): return false
+	ui.toggle_save_location()
 	var old: int = identity().generation
 	if not check(ui.load_setup(),"Reopen · "+ui.message): return false
 	if not await until(func() -> bool: return ready() and identity().generation != old,"Read accepted start"): return false
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	if not check(before.gen_regions == ui.applied.gen_regions and before.edits == ui.applied.edits and deck == await readback(Deck),"No reseed or replay on open"): return false
 	var after: Dictionary = ui.strata.layer_owner.capture_region("scripted",Rect2i(228,188,88,56))
-	if not check(art.materials == after.materials,"Agent panel unchanged across save and reopen"): return false
+	if not check(art.materials == after.materials and before.art_receipts == ui.applied.art_receipts and before.art_receipts.size()==2,"Agent panel and receipts unchanged across save and reopen"): return false
 	print("SALTLINE restored ",before.gen_regions[0].seed,"  turbine pixels ",art.materials.size()-art.materials.count(0))
 	return true
 
@@ -133,8 +180,10 @@ func cross(direction: Key, target: int) -> bool:
 	var last := start
 	key(direction,true)
 	var deadline := Time.get_ticks_msec()+Watchdogs.milliseconds("operation_seconds")
-	while physical_tick()-start < 1700 and Time.get_ticks_msec()<deadline:
-		if ui.route.progress == target or host.paused or not host._workbench_frame_error.is_empty(): break
+	var long_route := "--spillway" in OS.get_cmdline_user_args()
+	while physical_tick()-start < (3700 if long_route else 1700) and Time.get_ticks_msec()<deadline:
+		if ui.route.progress == target and (not long_route or target == 2 or ui.body_state(1).position.x > 2110): break
+		if host.paused or not host._workbench_frame_error.is_empty(): break
 		if physical_tick()-last >= 180:
 			print("SALTLINE moving ",physical_tick()," ",ui.body_state(1).get("position"))
 			last = physical_tick()
@@ -143,7 +192,7 @@ func cross(direction: Key, target: int) -> bool:
 	var p: Vector2 = ui.body_state(1).position
 	print("SALTLINE stop ",target," ",physical_tick()," ",p," ",ui.route.progress," ",host._workbench_frame_error)
 	await capture("saltline-east" if target == 1 else "saltline-west")
-	return check(ui.route.progress == target and (p.x >= 1100 if target==1 else p.x <= 190) and p.y > 300 and p.y < 390,"Ground crossing "+str(target))
+	return check(ui.route.progress == target and (p.x >= (2110 if long_route else 1100) if target==1 else p.x <= 190) and p.y > 300 and p.y < 390,"Ground crossing "+str(target))
 
 
 func exercise() -> bool:
@@ -158,13 +207,21 @@ func exercise() -> bool:
 	gen = editor.gen_brush
 	await process_frame
 	await process_frame
-	if not check(is_instance_valid(gen) and gen.is_visible_in_tree() and gen.region.item_count == 3,"Two retained strokes in Studio"): return false
-	ui._set_view(Vector2(382,233),Vector2i(488,274))
+	if not check(is_instance_valid(gen) and gen.is_visible_in_tree() and gen.region.item_count == 5,"Four retained strokes in Studio"): return false
+	if not await fresh_deck(): return false
+	ui._set_view(Vector2(382,192),Vector2i(488,274))
 	for frame: int in 4: await process_frame
-	if not await brush_input() or not await revise() or not await reopen(): return false
+	if not await brush_input() or not await rear_pipe() or not await revise() or not await reopen(): return false
 	ui.set_camera(2)
 	for frame: int in 4: await process_frame
 	await capture("saltline-overview")
+	ui.set_camera(0)
+	ui._set_view(Vector2(0,48),Vector2i(1280,480))
+	for frame: int in 4: await process_frame
+	await capture("saltline-intake")
+	ui._set_view(Vector2(1730,75),Vector2i(582,328))
+	for frame: int in 4: await process_frame
+	await capture("saltline-nursery")
 	editor.select_tool("Brush")
 	ui._set_view(Vector2(0,140),Vector2i(512,288))
 	ui.set_camera(1)
@@ -173,4 +230,14 @@ func exercise() -> bool:
 	if not await cross(KEY_D,1): return false
 	if host.paused and not ui.toggle_pause(): return false
 	if not await advance("Turn",6): return false
-	return await cross(KEY_A,2)
+	if not await cross(KEY_A,2): return false
+	if not host.paused and not ui.toggle_pause(): return false
+	if not await until(ready,"Observe both beds"): return false
+	var wet := await readback(Rect2i(1930,211,114,22))
+	var dry := await readback(Rect2i(2090,211,114,22))
+	print("SALTLINE beds ",wet.count(236)," wet · ",dry.count(236)," dry")
+	ui.set_camera(0)
+	ui._set_view(Vector2(1730,75),Vector2i(582,328))
+	for frame: int in 4: await process_frame
+	await capture("saltline-grown")
+	return check(wet.count(236) > dry.count(236) and dry.count(236) == 14,"Watered trellis grows even off camera, dry control stays dormant")
