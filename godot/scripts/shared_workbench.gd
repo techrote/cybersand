@@ -2444,6 +2444,11 @@ func reset_selected() -> bool:
 func authored_start() -> Dictionary:
 	if applied.get(Setup.ROUTE_EVENTS,[]).is_empty(): return applied
 	var start := applied.duplicate()
+	# A legacy split made while placing the cast is only an inspection
+	# safeguard. A course authored afterwards names its own first driver.
+	# Loading an explicit ID or using Pilot + start clears _legacy_start_id.
+	if _legacy_start_id > 0 and start.get("start_pilot",0) == _legacy_start_id:
+		start.erase("start_pilot")
 	start.actors = applied.actors.duplicate(true)
 	for a: Dictionary in start.actors:
 		if _pilot_returns.has(int(a.id)) and a.id != start.get("start_pilot",0):
