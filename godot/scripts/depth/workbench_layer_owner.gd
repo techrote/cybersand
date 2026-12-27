@@ -149,7 +149,9 @@ func prepare(candidate: Dictionary, expected_generation: int = -1) -> Dictionary
 			for rectangle: Array in row.rectangles:
 				if not world.diagnostic_fill_rect(Vector2i(rectangle[0], rectangle[1]),
 						Vector2i(rectangle[2], rectangle[3]), int(rectangle[4])):
-					return _error("Native preparation rejected the complete %s layout." % id)
+					var paint := int(rectangle[4])
+					return _error("Native %s rejected material %d, finish %d at %d,%d (%d×%d). Check runtime version." %
+						[id,paint & 65535,paint >> 16,rectangle[0],rectangle[1],rectangle[2],rectangle[3]])
 		if world.has_failed(): return _error("The candidate %s plane entered native quarantine." % id)
 		_wide_snapshot = _wide_ids(row)
 		var packet: Dictionary = _take_snapshot(world)
