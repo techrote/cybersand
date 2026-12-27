@@ -154,12 +154,16 @@ const LOUNGE := Vector2i(1916,227)
 const LEAD := Vector2i(2124,553)
 const GLAND := Vector2i(2124,634)
 const WING := Vector2i(3168,420)
+# At the eastern splice the two lips can each have less than half of a
+# four-cell fixing after the core breaks up. The jamb and cable must leave.
+const SPLICE := Vector2i(2366,470)
+const CABLE := Vector2i(2366,546)
 func check_sheets(moving: bool) -> bool:
 	var presenter: Control = ui.strata.presenter
 	var grid: Image = ctl._walls._poster.get_image()
 	var receipt := {"turn":ctl.completed_intervals,"falling":moving,"slots":[]}
 	var beams := {}
-	for point: Vector2i in [LOUNGE,LEAD,GLAND,WING]+TRANSFER:
+	for point: Vector2i in [LOUNGE,LEAD,GLAND,WING,SPLICE,CABLE]+TRANSFER:
 		var cell := grid.get_pixelv(point/4)
 		var slot := cell.r8+cell.b8*256
 		var moving_here: bool = moving and point not in [GLAND,WING]
@@ -167,7 +171,8 @@ func check_sheets(moving: bool) -> bool:
 		receipt.slots.append(slot)
 		if not check((slot>0 and slot<65535) if moving_here else slot==0,"Owner at %s / slot %d" % [point,slot]): return false
 		for id: String in ["effects","scripted"]:
-			if id=="scripted" and point not in [LOUNGE,WING]: continue
+			if id=="scripted" and point not in [LOUNGE,WING,SPLICE,CABLE]: continue
+			if id=="effects" and point==CABLE: continue
 			var sheet: Dictionary = presenter._worn[id]
 			var original: Color = sheet.whole.get_pixelv(point)
 			var fixed: Color = presenter._surfaces[id].cell_image.get_pixelv(point)

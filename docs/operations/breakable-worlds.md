@@ -193,7 +193,11 @@ the low and high bytes of the current visual owner in red and blue. Zero
 means still attached and 65535 means lost. These numbers are transient
 drawing slots independent of material IDs. A roster can reorder or split.
 An already released address cannot return to standing through slot reuse.
-Kept areas stay in place. Chips on direct hits and moving room skins share
+Kept areas stay in place. A break through a fixing can take away its
+middle and leave two thin lips. If neither holds half the original stock,
+a lip can take the drawing only between two different moving majorities
+when it also holds stock inside that fixing. A neighbouring stationary
+wing or an empty gap is insufficient. Chips on direct hits and moving room skins share
 the original painted picture. Again discards this session's assignments.
 
 The renderer samples a complementary break on both moving faces. The
@@ -212,6 +216,32 @@ This registration is approximate. The survey stays at the original site
 after a manual remodel. A new bay outside it has only the neighbouring
 fixings. A large change of footprint may need a new survey. The ordinary
 wear path below remains available for Classic and unsurveyed worlds.
+
+#### Meridian transfer observation, 27 December 2026
+
+A scripted Windows Workbench run at `a18c3ba58b` used the Godot 4.7
+release player, Vulkan Forward+ on TITAN RTX and a local LLVM build
+(Windows extension SHA-256
+`b3087081dcdf0a5cee01becc213db17bed1aac5d0e1a6dfbc2f0abfe2b8100ff`).
+The earlier control used the same engine, DLL and distant sky, with the
+`38cd15fdf7` drawing path plus the `af1b2eae7f` sky hooks.
+
+Use **R&D Tower XL** with Back walls on. Frame 1280 × 720 cells at
+(1450,0), pause after 36 turns, then blast x 1630, 2090 and 2550 on row
+606 with radius 18. In this run the pause completed at turn 37. The
+rooms, lamp rings and cable moved with three slabs. The two versions
+matched at 16 observations, including the body poses, geometry digests
+and Again. At 525 there were 29 loose bodies. By 1080 the four main
+sections had stopped and 41 of 51 bodies were asleep. Two pieces on the
+right were still moving at about 0.9 and 2.4 cells per second.
+
+The previous attachment trial left 108 of 120 four-cell squares stationary
+at x 2364 on rows 100–579. In a separate comparison at turn 92 with
+the split fixing rule, zero stayed behind. The Windows player check
+`python tools/windows/material_district_play.py <extract> <results> tower-xl`
+includes the cable, the sample room, the adjacent wing and Again. Timing
+requires a separate output folder and `--timing` to omit image readback.
+These observations are specific to this cut.
 
 ### How does ordinary wear work?
 
