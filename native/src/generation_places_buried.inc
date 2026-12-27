@@ -65,7 +65,6 @@ void cavern(const Kit& k, const Cavern& v, uint64_t seed) {
     }
     k.p.box(REAR, v.u0, spring - 3, w, 4, s.trim).box(REAR, v.u0, spring + 1, w, 2, s.frame);
 }
-P wet_colour(const Land& land) { return land.s.water > 0 ? ink::WATER : ink::PEAT; }
 void draw_buried(const Land& land, const Site& t, Canvas& c) {
     if (!c.sees(t.x0 - 80, 0, t.len() + 160, kDepth)) return;
     const Kit k(land, t, c, !t.right);
@@ -133,7 +132,7 @@ void draw_buried(const Land& land, const Site& t, Canvas& c) {
         if (!clash) {
             k.p.poly(PLAY, {{u - 22.0, q.street + 9.0}, {u + 22.0, q.street + 9.0}, {u + 16.0, y + 13.0}, {u - 16.0, y + 13.0}}, ink::EARTH).box(PLAY, u - 15, y + 8, 30, 6, ink::GABION);
             const auto bore = [&](double x, double yy, double rx, double ry, P lining, P behind_) { k.p.arc(PLAY, x, yy, rx + 3, ry + 3, 0, lining).arc(PLAY, x, yy, rx, ry, 0, 0).arc(REAR, x, yy, rx, ry, 0, behind_); };
-            if (kind == 0) { bore(u, y, 9, 11, s.era == Era::Masonry ? ink::BRICK : ink::CONC, ink::KILN); k.p.box(PLAY, u - 7, y + 7, 14, 3, wet_colour(land)); }
+            if (kind == 0) { bore(u, y, 9, 11, s.era == Era::Masonry ? ink::BRICK : ink::CONC, ink::KILN); if (land.s.water > 0) k.p.arc(PLAY, u, y, 9, 11, 0, ink::WATER, 0.45, 1, Wet); }
             else if (kind == 1) { bore(u - 8, y + 1, 5, 5, ink::IRON, ink::BASALT); bore(u + 8, y - 2, 6, 6, ink::PIPE, ink::BASALT); }
             else if (kind == 2) { k.p.box(PLAY, u - 14, y - 8, 28, 17, ink::CONC); for (int i = 0; i < 6; ++i) k.p.arc(PLAY, u - 9 + i % 3 * 9, y - 4 + i / 3 * 8, 3, 3, 0, i % 2 ? ink::CABLE : ink::RUBBER); }
             else { k.p.box(PLAY, u - 17, y - 11, 34, 23, ink::KILN).clear(u - 13, y - 8, 26, 16).box(REAR, u - 13, y - 8, 26, 16, ink::SOOT).box(REAR, u - 13, y - 5, 26, 4, s.metal).box(REAR, u - 13, y + 1, 26, 3, ink::OXIDE); }

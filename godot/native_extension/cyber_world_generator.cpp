@@ -436,14 +436,45 @@ gen::SpatialDefinition spatial_definition(const Variant& input) {
 #include "generation_grammar_adapter.inc"
 #include "generation_planes_adapter.inc"
 
+gen::PlacesWindow places_window(const Variant& value) {
+    namespace pl = gen::places;
+    const auto input = dictionary_value(value, "places");
+    fields(input, {"x", "width", "families", "eras", "relief", "scale", "wear", "cladding", "water"}, "places");
+    gen::PlacesWindow window;
+    if (input.has("x")) window.x = static_cast<std::int32_t>(bounded_integer(input["x"], -pl::kReach + 8192, pl::kReach - 8192, "places.x"));
+    if (input.has("width")) window.width = static_cast<std::int32_t>(bounded_integer(input["width"], 64, 8192, "places.width"));
+    // Naming any family or era leaves the unnamed ones out.
+    if (input.has("families")) {
+        const auto rows = dictionary_value(input["families"], "places.families");
+        fields(rows, {"waterworks", "hillside", "buried", "wild"}, "places.families");
+        for (std::size_t i = 0; i < pl::kFamilies; ++i) {
+            const auto* key = pl::family_name(static_cast<pl::Family>(i));
+            window.settings.families[i] = rows.has(key) ? number_value(rows[key], std::string("places.families.") + key) : 0.0;
+        }
+    }
+    if (input.has("eras")) {
+        const auto rows = dictionary_value(input["eras"], "places.eras");
+        fields(rows, {"masonry", "civic", "concrete"}, "places.eras");
+        for (std::size_t i = 0; i < pl::kEras; ++i) {
+            const auto* key = pl::era_name(static_cast<pl::Era>(i));
+            window.settings.eras[i] = rows.has(key) ? number_value(rows[key], std::string("places.eras.") + key) : 0.0;
+        }
+    }
+    auto& s = window.settings;
+    for (const auto& [key, target] : std::initializer_list<std::pair<const char*, double*>>{{"relief", &s.relief}, {"scale", &s.scale},
+            {"wear", &s.wear}, {"cladding", &s.cladding}, {"water", &s.water}})
+        if (input.has(key)) *target = number_value(input[key], std::string("places.") + key);
+    return window;
+}
+
 gen::Recipe parse_recipe(const Dictionary& input, std::uint64_t revision) {
     fields(input, {"schema", "seed", "chunk_size", "candidate", "parameters", "themes",
                    "strokes", "paths", "overrides", "modules", "limits", "catalogue",
-                   "fields", "aggregates", "modifiers", "spatial", "spatial_limits", "grammar", "semantic_planes", "architecture"}, "recipe");
+                   "fields", "aggregates", "modifiers", "spatial", "spatial_limits", "grammar", "semantic_planes", "architecture", "places"}, "recipe");
     gen::Recipe recipe;
     recipe.revision = revision;
     if (input.has("schema")) recipe.schema = static_cast<std::uint32_t>(bounded_integer(
-        input["schema"], 1, 4, "schema"));
+        input["schema"], 1, gen::kPlacesSchemaVersion, "schema"));
     if (recipe.schema < 2 && (input.has("spatial") || input.has("spatial_limits")))
         invalid("recipe.schema", "typed spatial declarations require schema 2, 3 or 4");
     if (input.has("grammar")) {
@@ -451,8 +482,8 @@ gen::Recipe parse_recipe(const Dictionary& input, std::uint64_t revision) {
         recipe.grammar = grammar_definition(input["grammar"]);
     }
     if (input.has("architecture")) {
-        if (recipe.schema != gen::kArchitecturalSchemaVersion)
-            invalid("recipe.schema", "architectural controls require opt-in schema 4");
+        if (recipe.schema < gen::kArchitecturalSchemaVersion)
+            invalid("recipe.schema", "architectural controls require opt-in schema 4 or 5");
         const auto architecture = dictionary_value(input["architecture"], "architecture");
         fields(architecture, {"version", "automatic_tunnels", "automatic_doors", "door_width"}, "architecture");
         recipe.architecture.version = static_cast<std::uint32_t>(bounded_integer(
@@ -473,6 +504,7 @@ gen::Recipe parse_recipe(const Dictionary& input, std::uint64_t revision) {
     if (input.has("chunk_size")) recipe.chunk_size = static_cast<std::int32_t>(bounded_integer(
         input["chunk_size"], 8, 256, "chunk_size"));
     if (input.has("candidate")) recipe.candidate = candidate_value(input["candidate"], "candidate");
+    if (input.has("places")) recipe.places = places_window(input["places"]);
     if (input.has("parameters")) apply_parameters(recipe.parameters, parameter_edits(input["parameters"], "parameters"));
     if (input.has("spatial")) recipe.spatial = spatial_definition(input["spatial"]);
     if (input.has("spatial_limits")) {
@@ -512,7 +544,7 @@ gen::Recipe parse_recipe(const Dictionary& input, std::uint64_t revision) {
             // Explicit architectural schema-4 projects can compose five
             // independent masked native samplers. Raise ONLY their opt-in
             // charged-work ceiling; schemas 1/2/3 keep the historical 64M cap.
-            const auto maximum = recipe.schema == gen::kArchitecturalSchemaVersion ?
+            const auto maximum = recipe.schema >= gen::kArchitecturalSchemaVersion ?
                 INT64_C(160000000) : static_cast<std::int64_t>(recipe.limits.max_operations_per_chunk);
             recipe.limits.max_operations_per_chunk = static_cast<std::uint64_t>(
                 bounded_integer(limits["max_operations_per_chunk"], 1, maximum,
@@ -766,6 +798,62 @@ struct CyberWorldGenerator::StageRegionJob {
 CyberWorldGenerator::CyberWorldGenerator() = default;
 CyberWorldGenerator::~CyberWorldGenerator() = default;
 
+// The whole planned window as four Workbench layers: Play as paint values, the three behind it as rectangles to paint in order.
+// Play goes through the ordinary cell pipeline, so brushes, paths, modules and overrides show; a cell they changed loses its look.
+Dictionary CyberWorldGenerator::generate_places() const {
+    namespace pl = gen::places;
+    Dictionary result;
+    result["ok"] = false;
+    try {
+        if (!generator_ || !generator_->places_plan()) throw std::invalid_argument("configure a schema-5 recipe with a `places` site plan first");
+        const auto& window = *generator_->recipe().places;
+        const auto planes = generator_->places_plan()->raster({window.x, 0, window.width, pl::kDepth});
+        PackedByteArray play;
+        play.resize(static_cast<std::int64_t>(window.width) * pl::kDepth * 2);
+        auto* out = play.ptrw();
+        std::int64_t changed = 0;
+        const bool untouched = generator_->places_untouched();
+        for (std::int32_t y = 0; y < pl::kDepth; ++y) for (std::int32_t x = 0; x < window.width; ++x) {
+            const auto index = static_cast<std::size_t>(y) * static_cast<std::size_t>(window.width) + static_cast<std::size_t>(x);
+            auto value = planes[0][index];
+            if (!untouched) {
+                const auto material = static_cast<std::uint16_t>(generator_->sample(static_cast<std::int64_t>(window.x) + x, y));
+                if (material != (value & 255U)) { value = material; ++changed; }
+            }
+            out[index * 2] = static_cast<std::uint8_t>(value & 255U);
+            out[index * 2 + 1] = static_cast<std::uint8_t>(value >> 8U);
+        }
+        const auto rows = [&](std::size_t plane) {
+            const auto list = pl::rectangles(planes[plane], window.width, pl::kDepth);
+            PackedInt32Array packed;
+            packed.resize(static_cast<std::int64_t>(list.size() * 5));
+            if (!list.empty()) std::memcpy(packed.ptrw(), list.data(), list.size() * sizeof(pl::Rectangle));
+            return packed;
+        };
+        Array districts;
+        for (const auto& d : generator_->places_plan()->districts(window.x, window.x + window.width)) {
+            Dictionary item;
+            item["index"] = d.index; item["family"] = pl::family_name(d.family); item["era"] = pl::era_name(d.era);
+            item["x0"] = d.x0; item["x1"] = d.x1; item["y0"] = d.y0; item["y1"] = d.y1; item["falls_right"] = d.falls_right;
+            Array anchors;
+            for (const auto& a : d.anchors) { Dictionary row; row["kind"] = String(a.kind.c_str()); row["x"] = a.x; row["y"] = a.y; anchors.push_back(row); }
+            item["anchors"] = anchors;
+            districts.push_back(item);
+        }
+        result["x"] = window.x;
+        result["extent"] = Vector2i(window.width, pl::kDepth);
+        result["play"] = play;
+        result["scripted"] = rows(1);
+        result["effects"] = rows(2);
+        result["background"] = rows(3);
+        result["districts"] = districts;
+        result["composed_cells"] = changed;
+        result["fingerprint"] = hexadecimal(generator_->fingerprint());
+        result["ok"] = true;
+    } catch (const std::exception& error) { result["error"] = String(error.what()); }
+    return result;
+}
+
 void CyberWorldGenerator::_bind_methods() {
     ClassDB::bind_method(D_METHOD("configure", "recipe"), &CyberWorldGenerator::configure);
     ClassDB::bind_method(D_METHOD("adopt_configuration", "prepared", "expected_revision"), &CyberWorldGenerator::adopt_configuration);
@@ -786,6 +874,7 @@ void CyberWorldGenerator::_bind_methods() {
     ClassDB::bind_method(D_METHOD("cancel_plane_region"), &CyberWorldGenerator::cancel_plane_region);
     ClassDB::bind_method(D_METHOD("inspect_plane_cell", "plane", "position"), &CyberWorldGenerator::inspect_plane_cell);
     ClassDB::bind_method(D_METHOD("generate_chunk", "coord", "diagnostic"), &CyberWorldGenerator::generate_chunk, DEFVAL(String()));
+    ClassDB::bind_method(D_METHOD("generate_places"), &CyberWorldGenerator::generate_places);
     ClassDB::bind_method(D_METHOD("begin_chunk", "coord", "diagnostic"), &CyberWorldGenerator::begin_chunk, DEFVAL(String()));
     ClassDB::bind_method(D_METHOD("advance", "cell_budget"), &CyberWorldGenerator::advance);
 }
@@ -934,7 +1023,7 @@ Dictionary CyberWorldGenerator::get_catalogue() const {
             modules.push_back(versioned);
         }
     }
-    for (const auto candidate : {gen::Candidate::Strata, gen::Candidate::FlowNetwork, gen::Candidate::DistrictGrammar})
+    for (const auto candidate : {gen::Candidate::Strata, gen::Candidate::FlowNetwork, gen::Candidate::DistrictGrammar, gen::Candidate::Places})
         candidates.push_back(gen::candidate_name(candidate));
     for (int parameter = 0; parameter < 12; ++parameter)
         parameters.push_back(gen::parameter_name(static_cast<gen::Parameter>(parameter)));
@@ -950,6 +1039,14 @@ Dictionary CyberWorldGenerator::get_catalogue() const {
     result["hierarchy_schema_version"] = gen::kHierarchySchemaVersion;
     result["architectural_schema_version"] = gen::kArchitecturalSchemaVersion;
     result["architectural_algorithm_version"] = gen::kArchitecturalAlgorithmVersion;
+    result["places_schema_version"] = gen::kPlacesSchemaVersion;
+    result["places_algorithm_version"] = gen::kPlacesAlgorithmVersion;
+    Array families, eras;
+    for (std::size_t i = 0; i < gen::places::kFamilies; ++i) families.push_back(gen::places::family_name(static_cast<gen::places::Family>(i)));
+    for (std::size_t i = 0; i < gen::places::kEras; ++i) eras.push_back(gen::places::era_name(static_cast<gen::places::Era>(i)));
+    result["places_families"] = families;
+    result["places_eras"] = eras;
+    result["places_depth"] = gen::places::kDepth;
     result["grammar_schema_version"] = gen::kGrammarSchemaVersion;
     result["grammar_algorithm_version"] = gen::kGrammarAlgorithmVersion;
     Array field_kinds, field_contexts, contexts;

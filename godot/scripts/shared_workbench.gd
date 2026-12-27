@@ -164,6 +164,7 @@ var districts: Node
 var fieldwork: Control
 
 var frontier: Node
+var places: ConfirmationDialog
 var test_play: Node
 var run_desk: Control
 var navigator: Control
@@ -176,6 +177,7 @@ var study := preload("res://scripts/workbench_material_study.gd").new()
 
 const Aviary = preload("res://scripts/depth/workbench_aviary.gd")
 const ExemplarMaps = preload("res://scripts/workbench_exemplar_maps.gd")
+const GenPlaces = preload("res://scripts/gen_places.gd")
 
 
 
@@ -373,6 +375,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	_button(row,"Restore start",restore_start)
 	_button(row,"New blank",new_canvas)
 	_button(row,"New from generator…",func() -> void: _generated_dialog.open_new())
+	_button(row,"GEN Places…",open_places)
 	_button(row,"Reciprocal assembly…",open_reciprocal)
 	_button(row,"Materials Lab…",open_materials_lab)
 	_button(row,"Structures / Mechanics…",func() -> void: host.open_workbench_mechanics())
@@ -602,6 +605,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 
 	frontier = preload("res://scripts/workbench_frontier.gd").new()
 	frontier.mount(self)
+	actions.register_action("gen.places","GEN Places · waterworks, hillsides, buried districts","Generate a stretch of land with its works, water, rock and horizon as four editable layers.",open_places)
 
 	yard = preload("res://scripts/workbench_mixed_yard.gd").new()
 	yard.mount(self)
@@ -653,8 +657,11 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	if recovery.is_empty(): districts.forget_water()
 	if recovery.is_empty() and test_play.start_child(): return
 	var map_asked := ExemplarMaps.asked(get_tree())
+	var places_asked := GenPlaces.asked(get_tree())
 	if recovery.is_empty() and applied.is_empty() and not map_asked.is_empty():
 		ExemplarMaps.open.call_deferred(self,map_asked)
+	elif recovery.is_empty() and applied.is_empty() and not places_asked.is_empty():
+		GenPlaces.open_asked.call_deferred(self,places_asked)
 	elif recovery.is_empty() and get_tree().get_meta("pixelflyers_requested",false):
 		var environment := "aerolab"
 		var aircraft := "pxf_wisp"
@@ -1439,6 +1446,12 @@ func _flatten_pressed() -> void:
 		return
 	_cancel()
 	_flatten_confirmation.popup_centered(Vector2i(550,190))
+
+func open_places() -> void:
+	if places == null:
+		places = preload("res://scripts/gen_places_dialog.gd").new()
+		places.mount(self)
+	places.open()
 
 func is_flatten_pending() -> bool:
 	return not _flatten_request.is_empty()

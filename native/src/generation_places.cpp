@@ -190,6 +190,15 @@ std::vector<District> Plan::districts(int x0, int x1) const {
 int Plan::natural_ground(int x) const { return Land(impl_->settings, x, x + 1).natural(x); }
 int Plan::finished_ground(int x) const { return Land(impl_->settings, x, x + 1).finished(x); }
 
+std::vector<std::int32_t> Plan::ground(int x, int width) const {
+    if (width < 1 || width > 8192 || x < -kReach || x + width > kReach) throw std::invalid_argument("places window is empty or out of reach");
+    const Land land(impl_->settings, x, x + width);
+    std::vector<std::int32_t> out;
+    out.reserve(static_cast<std::size_t>(width));
+    for (int u = 0; u < width; ++u) out.push_back(land.finished(x + u));
+    return out;
+}
+
 std::array<std::vector<Paint>, kPlanes> Plan::raster(const RectI64& r) const {
     if (r.width < 1 || r.height < 1 || r.width > 8192 || r.width * r.height > kMaxCells || r.x < -kReach || r.x + r.width > kReach ||
         r.y < 0 || r.y + r.height > kDepth) throw std::invalid_argument("places window is empty, too large or out of reach");

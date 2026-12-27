@@ -1,0 +1,153 @@
+extends SceneTree
+
+# GEN Places in the ordinary Workbench: a generated stretch installs as four editable layers, stands still when it runs,
+# keeps a hand edit through Save and Load, meets its neighbour cell for cell and never generates over a saved map.
+const Places = preload("res://scripts/gen_places.gd")
+const Setup = preload("res://scripts/workbench_setup.gd")
+const Document = preload("res://scripts/depth/workbench_layer_document.gd")
+var checks := 0
+var failures: Array[String] = []
+var host: Node
+var wb: Control
+
+func _initialize() -> void: run.call_deferred()
+
+func check(value: bool, what: String) -> bool:
+	checks += 1
+	if not value:
+		failures.append(what)
+		push_error(what)
+	return value
+
+func until(ready: Callable, what: String, seconds := 25.0) -> bool:
+	var end := Time.get_ticks_msec()+int(seconds*1000)
+	while not ready.call():
+		if Time.get_ticks_msec() > end: return check(false,"timed out: %s / %s" % [what,str(wb.message) if wb != null else ""])
+		await process_frame
+	return true
+
+func settled() -> bool: return host.latest_snapshot != null and not wb.applied.is_empty() and not wb.busy(true) and not wb.presenting
+
+func opened(serial: int) -> bool:
+	return await until(func() -> bool: return host._microscenario_request_serial != serial and settled(),"the map opens")
+
+func run() -> void:
+	values()
+	await workbench()
+	print("GEN_PLACES ",JSON.stringify({"checks":checks,"failures":failures}))
+	quit(0 if failures.is_empty() else 1)
+
+func column(cells: PackedByteArray, width: int, x: int) -> PackedByteArray:
+	var out := PackedByteArray()
+	for y: int in Places.HEIGHT: out.append_array(cells.slice((y*width+x)*2,(y*width+x)*2+2))
+	return out
+
+func values() -> void:
+	if not check(Places.available(),"the native library offers GEN Places"): return
+	check(not Places.problem({}).is_empty() and not Places.problem({"schema":4}).is_empty(),"other recipes are refused")
+	var odd := Places.recipe(5,0,1000)
+	check("64" in Places.problem(odd),"a canvas that is no multiple of 64 is refused")
+	check(Places.generate(Places.recipe(5,0,1024,{"relief":7.0})).has("error"),"the planner refuses what is out of range")
+	var ids := {}
+	for row: Array in Places.EXAMPLES:
+		var value := Places.example(row[0])
+		check(Places.problem(value).is_empty(),"example "+row[0])
+		ids[Places.label(value)] = true
+	check(ids.size() == Places.EXAMPLES.size(),"every example saves under its own name")
+	var round_trip: Dictionary = JSON.parse_string(JSON.stringify(Places.recipe(77,1024)))
+	check(Places.canonical(round_trip) == Places.recipe(77,1024) and Places.label(round_trip) == "places-77-e1024","a recipe survives JSON")
+	# Two stretches that overlap agree there, so two that touch meet without a seam.
+	var west := Places.generate(Places.recipe(77,0,1024))
+	var both := Places.generate(Places.recipe(77,512,1024))
+	if not check(not west.has("error") and not both.has("error"),"two stretches generate"): return
+	for x: int in [512,700,1023]: check(column(west.play,1024,x) == column(both.play,1024,x-512),"column %d differs between two canvases" % x)
+	# What GEN could already do still lands on the plan, and only there.
+	var composed := Places.recipe(77,0,1024)
+	composed["overrides"] = [{"id":"slab","bounds":[600,500,64,32],"material":118}]
+	composed["paths"] = [{"id":"cut","points":[[100,700],[400,700]],"width":10}]
+	var result := Places.generate(composed)
+	if check(not result.has("error") and result.composed_cells > 0,"composition over a plan / "+str(result.get("error",""))):
+		check(result.play.decode_u16((510*1024+620)*2) == 118 and result.play.decode_u16((700*1024+200)*2) == 0,"the override and the path show")
+		check(column(result.play,1024,900) == column(west.play,1024,900),"untouched columns keep their looks")
+
+func workbench() -> void:
+	root.size = Vector2i(1280,800)
+	set_meta("cybersand_feature","shared_workbench")
+	host = load("res://main.tscn").instantiate()
+	root.add_child(host)
+	current_scene = host
+	if not await until(func() -> bool: return host.shared_workbench != null,"the Workbench"): return
+	wb = host.shared_workbench
+	if not await until(settled,"the first canvas"): return
+	if not host.paused: wb.toggle_pause()
+	await until(func() -> bool: return host.paused and settled(),"pause")
+	wb.open_places()
+	var form: Window = wb.places
+	form.fill(Places.recipe(204,1024,2048))
+	if not await until(func() -> bool: return not form.get_ok_button().disabled,"a preview"): return
+	check("Hillside" in form._said.text or "Buried" in form._said.text or "Waterworks" in form._said.text,"the preview says what is there")
+	var serial: int = host._microscenario_request_serial
+	form.hide()
+	form.confirmed.emit()
+	if not await opened(serial): return
+	var name_: String = wb._name.text
+	check(name_ == "places-204%s-e1024" % name_.trim_prefix("places-204").trim_suffix("-e1024"),"named after seed and place / "+name_)
+	check(wb.applied.gen_places == Places.canonical(form.recipe()) and Setup.extent_of(wb.applied) == Vector2i(2048,1024),"the start remembers its recipe")
+	var made: PackedByteArray = wb._material_baseline.cells
+	for id: String in ["scripted","effects","background"]:
+		var count: int = Document.plane(wb.strata.document(),id).rectangles.size()
+		check(count > 100 and count <= Document.MAX_RECTANGLES,"%s holds %d rectangles" % [id,count])
+	# Left running it stays as drawn: water stands in what was built for it and nothing loose falls.
+	var tick: int = host.latest_snapshot.tick_index
+	wb.toggle_pause()
+	await until(func() -> bool: return host.latest_snapshot.tick_index >= tick+240,"240 turns",120.0)
+	wb.toggle_pause()
+	await until(func() -> bool: return host.paused and settled(),"pause again")
+	check(not host.simulation_worker.has_failed(),"the World is healthy")
+	var before: Dictionary = wb.request_flatten()
+	if not check(before.get("status") != "refused","flatten / "+str(before)): return
+	await until(func() -> bool: return not wb.is_flatten_pending(),"flatten")
+	var stood: PackedByteArray = wb._material_baseline.cells
+	var moved := 0
+	var solid := 0
+	var kinds := {}             # from > to: how many, and the first of them
+	for i: int in range(0,made.size(),2):
+		if made[i] == stood[i]: continue
+		moved += 1
+		if made[i] != Setup.WATER and stood[i] != Setup.WATER: solid += 1
+		var kind := "%d>%d" % [made[i],stood[i]]
+		if not kinds.has(kind): kinds[kind] = [0,Vector2i((i/2)%2048,(i/2)/2048)]
+		kinds[kind][0] += 1
+	check(solid == 0,"%d solid cells changed by themselves / %s" % [solid,kinds])
+	check(moved < 1200,"%d cells of water moved in 240 turns / %s" % [moved,kinds])
+	# A hand edit on Play and one behind it, saved, reopened, and offered again instead of a fresh map.
+	var at := Vector2i(1000,900)
+	var stamp := PackedInt32Array()
+	for y: int in 8: for x: int in 12: stamp.append_array([at.x+x,at.y+y,118])
+	check(wb.paint_editor.commit_cells(stamp,"Gold patch"),"a hand edit on Play / "+str(wb.message))
+	await until(func() -> bool: return not wb.paint_editor.busy() and settled(),"the edit lands")
+	wb.strata.select_layer("scripted")
+	check(wb.strata.edit_cells("scripted",PackedInt32Array([1000,100,118,1001,100,118])),"a hand edit on a rear layer / "+str(wb.message))
+	wb.strata.select_layer("play")
+	check(wb.save_setup(),"save / "+str(wb.message))
+	form.fill(Places.recipe(204,1024,2048))
+	check(form.get_ok_button().text == "Open your saved map" and not form.get_ok_button().disabled,"the saved map is offered first")
+	form.step(1)
+	check(form.recipe().places.x == 3072 and form.get_ok_button().text != "Open your saved map","the next stretch is new")
+	form.step(-1)
+	serial = host._microscenario_request_serial
+	form.confirmed.emit()
+	if not await opened(serial): return
+	check(wb.applied.has("gen_places"),"the recipe came back")
+	var again: PackedByteArray = await plane()
+	check(again.decode_u16((at.y*2048+at.x)*2) == 118,"the Play edit came back")
+	check(wb.strata.layer_owner.material_at("scripted",Vector2i(1000,100)) == 118,"the rear edit came back")
+	var other := 0
+	for i: int in range(0,again.size(),2): if again[i] != stood[i]: other += 1
+	check(other > 0 and other < 600,"nothing else was generated again: %d cells differ" % other)
+
+func plane() -> PackedByteArray:
+	var asked: Dictionary = wb.request_flatten()
+	if not check(asked.get("status") != "refused","read the plane / "+str(asked)): return PackedByteArray()
+	await until(func() -> bool: return not wb.is_flatten_pending(),"read the plane")
+	return wb._material_baseline.cells

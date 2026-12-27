@@ -139,6 +139,6 @@ void draw_hillside(const Land& land, const Site& t, Canvas& c) {
     // Trees keep the ground nobody has dug.
     for (int u = 12; u < t.len(); u += 30) {
         Rng h = k.rng(4, u);
-        if ((u < B(0).u0 - 110 || u > t.len() - 90) && h.chance(0.6)) tree(c, REAR, k.x(u), k.natural(u) + 2, h.in(44, 96), h.next(), ink::CHAR, ink::MOSSD, ink::MOSS);
+        if ((u < B(0).u0 - 110 || u > t.len() - 90) && gentle(land, k.x(u)) && h.chance(0.6)) tree(c, REAR, k.x(u), k.natural(u) + 2, h.in(44, 96), h.next(), ink::CHAR, ink::MOSSD, ink::MOSS);
     }
 }

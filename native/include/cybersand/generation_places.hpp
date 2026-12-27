@@ -73,6 +73,7 @@ public:
     // Undisturbed ground, and the ground after cut and fill.
     [[nodiscard]] int natural_ground(int x) const;
     [[nodiscard]] int finished_ground(int x) const;
+    [[nodiscard]] std::vector<std::int32_t> ground(int x, int width) const;   // finished, one row per column
     // Complete row-major cells of one window for all four planes, in Plane order.
     [[nodiscard]] std::array<std::vector<Paint>, kPlanes> raster(const RectI64& window) const;
 

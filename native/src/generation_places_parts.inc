@@ -276,6 +276,18 @@ void retaining(const Kit& k, int u, int top, int bottom, uint64_t seed) {
     k.p.box(PLAY, u - crest - 2, top - 4, crest + 5, 4, s.hold_cap).stain(PLAY, u - foot, top, foot, h / 2, {s.hold}, s.era == Era::Masonry ? ink::MOSSCOB : ink::SOOT, k.wear() * 0.45, seed, 9, 26);
 }
 
+// Open water between two points, on a bed of stones. Bare earth under water is soon a slide, so the lining follows the
+// bank: a column needs as much of it as its neighbours stand above or below it. Returns once the shore is reached.
+void lake(const Kit& k, int u0, int u1, int level) {
+    if (k.land.s.water <= 0) return;
+    const int dir = u1 > u0 ? 1 : -1;
+    for (int u = u0; u != u1; u += dir) {
+        const int bed = k.finished(u), side = std::max(std::abs(bed - k.finished(u - 1)), std::abs(bed - k.finished(u + 1)));
+        if (bed <= level) { if (std::abs(u - u0) > 60) { k.p.box(PLAY, u, bed, 1, 9, ink::FACET, Ground).box(PLAY, u + dir, k.finished(u + dir), 1, 6, ink::FACET, Ground); break; } continue; }
+        k.p.box(PLAY, u, level, 1, bed - level, ink::WATER, Wet).box(PLAY, u, bed, 1, side + 5, (u / 7 + bed / 3) % 5 == 0 ? ink::DEEP : ink::FACET, Ground);
+    }
+}
+
 // ---- buildings
 enum class Roof : std::uint8_t { Flat, Gable, Saw, Shed, Barrel, Lantern };
 struct Block {
@@ -466,7 +478,8 @@ void block(const Kit& k, const Block& b, uint64_t seed) {
 // A building with a past: raised by a later hand, set back so the old cornice still shows.
 void grown_block(const Kit& k, Block b, uint64_t seed, double chance) {
     Rng r(seed);
-    if (b.w < 84 || !r.chance(chance)) { block(k, b, r.next()); return; }
+    while (b.storeys > 1 && b.storeys > b.hall && block_top(b) < 74) --b.storeys;               // leave the sky some room
+    if (b.w < 84 || block_top(b) < 210 || !r.chance(chance)) { block(k, b, r.next()); return; }
     Block up = b;
     const int in = r.in(8, b.w / 6);
     up.u = b.u + in; up.w = b.w - in - r.in(6, b.w / 5); up.floor = block_top(b) - 6; up.storeys = r.in(1, 2); up.hall = 0; up.cellars = 0; up.footings = false; up.height = r.in(42, 48);
@@ -488,6 +501,7 @@ void chimney(const Kit& k, int u, int y, int h, int w, uint64_t seed) {
     k.p.stain(PLAY, u - w, y - h, 2 * w, h / 2, {body}, ink::SOOT == body ? ink::MATTE : ink::KILN, 0.3 + k.wear() * 0.3, seed, 6, 34);
     footing(k, u - w / 2, y, w, s.slab, s.plinth);
 }
+bool gentle(const Land& land, int x) { return std::abs(land.natural(x + 9) - land.natural(x - 9)) < 14; }          // where a tree can hold
 void tree(Canvas& c, int plane, int x, int y, int h, uint64_t seed, P bark, P leaf, P light) {
     Rng r(seed);
     const Pen p{&c, 0};

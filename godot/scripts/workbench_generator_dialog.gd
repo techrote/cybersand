@@ -510,6 +510,12 @@ func _start() -> void:
 		if parse.parse(file.get_as_text()) != OK or not parse.data is Dictionary:
 			_fail("Invalid generation recipe JSON in %s. Choose a valid GEN-007 profile." % path)
 			return
+		if parse.data.get("places") is Dictionary and _workbench != null and _workbench.has_method("open_places"):
+			# A site plan makes four layers with their looks. This form installs one plane without them.
+			hide()
+			_workbench.open_places()
+			_workbench.places.fill(parse.data)
+			return
 		_recipe = parse.data
 		_recipe["seed"] = int(_seed.value)
 	_size = Vector2i(_extent.get_selected_id(), _extent.get_selected_id())

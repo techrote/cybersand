@@ -46,7 +46,10 @@ void plan_waterworks(const Settings& s, Site& t) {
     const auto cut = [&](int a, int b, int y) { const int l = std::min(world(a), world(b)), rr = std::max(world(a), world(b)); t.grade.push_back({l, rr, static_cast<double>(y), static_cast<double>(y)}); };
     cut(q.dam, q.units.front().u0, q.toe);
     for (const auto& b : q.units) cut(b.u0, b.u1, b.deck);
-    cut(q.river0, q.river0 + 8, q.river + 50);
+    {   // dredged to a flat bed beside the quay
+        const int l = std::min(world(q.river0), world(q.river0 + 58)), rr = std::max(world(q.river0), world(q.river0 + 58));
+        t.grade.push_back({l, rr, q.river + (flip ? 55.0 : 50.0), q.river + (flip ? 50.0 : 55.0)});
+    }
     t.anchors = {{"water", world(q.dam), q.head}, {"crest", world(q.dam + 10), q.crest}, {"water", world(q.river0 + 40), q.river},
         {"main", t.x0, main_level(s, t.k)}, {"main", t.x1, main_level(s, t.k + 1)}};
 }
@@ -114,7 +117,7 @@ void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
         pour(k, p0, p1, q.toe + 5, q.toe + 24);
     }
     // the lake
-    if (wet) for (int u = d - 1; u > 0; --u) { const int bed = k.finished(u); if (bed <= q.head) break; k.p.box(PLAY, u, q.head, 1, bed - q.head, ink::WATER, Wet); }
+    lake(k, d - 1, 0, q.head);
     {   // intake tower: draws from three depths, because the best water is seldom at one
         const int a = d - 48, w = 30, top = q.crest - 62, foot = std::max(q.head + 40, k.finished(a + w / 2) + 6);
         k.p.box(PLAY, a, top, w, foot - top, s.wall).clear(a + 7, top + 8, w - 14, foot - top - 18).box(REAR, a + 7, top + 8, w - 14, foot - top - 18, s.back).box(PLAY, a - 6, foot - 8, w + 12, 26, body);
@@ -168,7 +171,7 @@ void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
             const int n = std::max(2, (h.w - 24) / 52), bw = (h.w - 24) / n;
             for (int i2 = 0; i2 < n; ++i2) {                                                        // beds: water over sand over gravel over drains
                 const int a = h.u + 12 + i2 * bw + 5, e = bw - 10;
-                k.p.clear(a, b.deck, e, b.bed - b.deck).box(REAR, a, b.deck, e, b.bed - b.deck, ink::GLAZE).box(PLAY, a, b.bed - 14, e, 9, ink::CLAY).box(PLAY, a, b.bed - 5, e, 5, ink::GABION);
+                k.p.clear(a, b.deck, e, b.bed - b.deck).box(REAR, a, b.deck, e, b.bed - b.deck, ink::GLAZE).box(PLAY, a, b.bed - 14, e, 9, ink::TERRAZZO).box(PLAY, a, b.bed - 5, e, 5, ink::GABION);
                 pour(k, a, a + e, b.water - 3, b.bed);
                 k.p.box(REAR, a + e / 2 - 3, b.bed + 8, 6, 14, ink::CUPIPE).box(REAR, a - 6, b.deck - 14, 2, 14, s.accent).box(REAR, a - 9, b.deck - 18, 8, 5, s.metal);
             }
@@ -203,13 +206,13 @@ void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
         from = inner1 - 6; level = b.bed - 6;
     }
     // The river, and the far bank nobody had to build.
-    if (wet) for (int u = q.river0; u < t.len(); ++u) { const int bed = k.finished(u); if (bed > q.river) k.p.box(PLAY, u, q.river, 1, bed - q.river, ink::WATER, Wet); else if (u > q.river0 + 60) break; }
+    lake(k, q.river0, t.len(), q.river);
     {
         const int y = q.river - 16;
         k.p.arc(PLAY, q.river0 - 2, y, 9, 13, 0, s.trim, -1, 1).box(PLAY, q.river0 - 20, y - 9, 24, 18, 0).box(REAR, q.river0 - 20, y - 9, 24, 18, ink::BASALT).box(PLAY, q.river0 - 20, y + 5, 22, 4, s.slab);
         if (wet) k.p.box(REAR, q.river0, y + 2, 6, 22, ink::WATER);
         for (int u = q.river1 - 90; u < q.river1 + 30; u += 13) { Rng h = k.rng(5, u); const int bed = k.finished(u); k.p.arc(PLAY, u, bed, h.in(6, 13), h.in(5, 9), 0, h.chance(0.5) ? ink::FACET : ink::DEEP); }
-        for (int u = q.river1; u < t.len(); u += 30) { Rng h = k.rng(6, u); if (h.chance(0.7)) tree(c, REAR, k.x(u), k.natural(u) + 2, h.in(50, 104), h.next(), ink::CHAR, ink::MOSSD, ink::MOSS); }
-        for (int u = 6; u < q.dam / 3; u += 30) { Rng h = k.rng(7, u); if (h.chance(0.7)) tree(c, REAR, k.x(u), k.natural(u) + 2, h.in(50, 110), h.next(), ink::CHAR, ink::MOSSD, ink::MOSS); }
+        for (int u = q.river1; u < t.len(); u += 30) { Rng h = k.rng(6, u); if (gentle(land, k.x(u)) && h.chance(0.7)) tree(c, REAR, k.x(u), k.natural(u) + 2, h.in(50, 104), h.next(), ink::CHAR, ink::MOSSD, ink::MOSS); }
+        for (int u = 6; u < q.dam / 3; u += 30) { Rng h = k.rng(7, u); if (gentle(land, k.x(u)) && h.chance(0.7)) tree(c, REAR, k.x(u), k.natural(u) + 2, h.in(50, 110), h.next(), ink::CHAR, ink::MOSSD, ink::MOSS); }
     }
 }

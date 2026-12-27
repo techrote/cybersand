@@ -39,6 +39,8 @@ const ROUTE_ACTIONS := ["mark","pause","pilot","release","together","board","car
 const ROUTE_KEYS := ["label","actor","region","action","target"]
 # Survey goals travel with the start. Live samples and pass/fail do not.
 const SURVEYS := "surveys"
+# Optional: the GEN Places recipe this canvas was made from, so the land can be continued. The cells are the start, not this.
+const GEN_PLACES := "gen_places"
 const MAX_SURVEYS := 16
 const MAX_SURVEY_SIDE := 2048 # PAINT's native capture rectangle limit.
 const MAX_SURVEY_CELLS := 65536
@@ -821,6 +823,7 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 			+ ([FINISH_REGION] if value.has(FINISH_REGION) else []) \
 			+ ([ROUTE_EVENTS] if value.has(ROUTE_EVENTS) else []) \
 			+ ([SURVEYS] if value.has(SURVEYS) else []) \
+			+ ([GEN_PLACES] if value.has(GEN_PLACES) else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
 			+ ([Pixelboats.KEY] if value.has(Pixelboats.KEY) else []) \
 			+ (["ambient_authoring"] if value.has("ambient_authoring") else []) + (["pixelflyers_environment"] if value.has("pixelflyers_environment") else []) \
@@ -838,6 +841,9 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	if not CanvasLimits.valid(size): return CanvasLimits.error(size)
 	if value.has(FINISH_REGION) and not valid_finish_region(value[FINISH_REGION],size):
 		return "Finish region must be a non-empty rectangle of whole cells inside the canvas."
+	if value.has(GEN_PLACES):
+		var plan_error: String = load("res://scripts/gen_places.gd").problem(value[GEN_PLACES],size)
+		if not plan_error.is_empty(): return plan_error
 	if value.has(SURVEYS):
 		var surveys: Variant = value[SURVEYS]
 		if not surveys is Array or surveys.is_empty() or surveys.size() > MAX_SURVEYS:
@@ -1178,6 +1184,7 @@ static func canonical_start(setup_data: Dictionary) -> Dictionary:
 	for key: String in ["extent","source","liquid_policy"]:
 		setup_data[key] = Array(PackedInt32Array(setup_data[key]))
 	canonical_route_numbers(setup_data)
+	if setup_data.has(GEN_PLACES): setup_data[GEN_PLACES] = load("res://scripts/gen_places.gd").canonical(setup_data[GEN_PLACES])
 	for row: Dictionary in setup_data.get(SURVEYS,[]):
 		for key: String in ["material","change","ink"]: row[key] = int(row[key])
 		for key: String in ["region","gate"]: row[key] = Array(PackedInt32Array(row[key]))
