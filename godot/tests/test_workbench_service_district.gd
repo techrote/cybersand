@@ -119,9 +119,12 @@ func revise() -> bool:
 	if DisplayServer.get_name() != "headless":
 		if not check(editor._overlay.true_preview.active(),"World shaders show the proposed changes"): return false
 	await capture("saltline-proposal")
+	if not check(ui._save_block_reason().contains("GEN preview"),"Only accepted content can be saved"): return false
 	gen.compare.button_pressed = false
+	gen.compare.pressed.emit()
 	await process_frame
 	await capture("saltline-current")
+	if not check(not gen.accept(true) and gen.retain.disabled,"Current cannot apply an invisible change"): return false
 	gen.cancel()
 	if not check(await readback(Deck) == original and ui.applied == pristine,"Cancel preserves Play"): return false
 	gen.choose(1)
@@ -208,6 +211,9 @@ func exercise() -> bool:
 	await process_frame
 	await process_frame
 	if not check(is_instance_valid(gen) and gen.is_visible_in_tree() and gen.region.item_count == 5,"Four retained strokes in Studio"): return false
+	gen.choose(4)
+	if not check(gen.recipe.get_item_text(gen.recipe.selected) == Patch.PIPE and gen.seed_number.value == 21,"Retained pipe shows its original preset and seed"): return false
+	gen.cancel()
 	if not await fresh_deck(): return false
 	ui._set_view(Vector2(382,192),Vector2i(488,274))
 	for frame: int in 4: await process_frame

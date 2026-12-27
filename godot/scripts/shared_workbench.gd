@@ -2534,6 +2534,11 @@ func apply_liquids() -> bool:
 	return true
 
 func _save_block_reason() -> String:
+	if is_instance_valid(paint_editor):
+		if is_instance_valid(paint_editor.gen_brush) and paint_editor.gen_brush.has_candidate():
+			return "Apply or cancel the GEN preview first. Only applied cells are part of a start."
+		if is_instance_valid(paint_editor.review) and paint_editor.review.has_candidate():
+			return "Apply or close the art preview first. Only applied cells are part of a start."
 	if is_instance_valid(patterns) and patterns.opened and not patterns.proof.plane.is_empty():
 		return "Apply or cancel the pattern preview first. Only applied cells are part of a start."
 

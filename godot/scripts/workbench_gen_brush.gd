@@ -118,7 +118,7 @@ func _process(_delta: float) -> void:
 				or Document.plane(layers._document,_plane).locked or not editor.host.paused:
 			cancel()
 			_say("Layer changed. Preview again.",true)
-	if not is_same(_seen,editor.bench.applied.get("gen_regions",_seen)) or (not _seen.is_empty() and not editor.bench.applied.has("gen_regions")):
+	if not _regions_current():
 		cancel()
 		_refresh()
 	if not _source.is_empty() and not _current():
@@ -127,14 +127,18 @@ func _process(_delta: float) -> void:
 	if _awaiting and not editor.busy():
 		_awaiting = false
 		status.text = editor._message
+	_update_controls()
+
+
+func _update_controls() -> void:
 	var blocked: bool = editor.busy() or not editor.host.paused or _pending or _comparing_materials()
 	region.disabled = blocked
 	recipe.disabled = blocked
 	seed_number.editable = not blocked
 	reroll.disabled = blocked or spec.is_empty()
 	compare.disabled = blocked or not candidate.get("ok",false)
-	apply_once.disabled = compare.disabled
-	retain.disabled = compare.disabled
+	apply_once.disabled = compare.disabled or not compare.button_pressed
+	retain.disabled = apply_once.disabled
 
 
 func _sync_target() -> void:
@@ -168,6 +172,7 @@ func _compare() -> void:
 	if not _proof.expected.is_empty() and not _proof.display(compare.button_pressed):
 		candidate = {}
 		_say(_proof.error,true)
+	_update_controls()
 
 
 func cancel() -> void:
@@ -189,7 +194,7 @@ func choose(slot: int) -> void:
 	region.select(slot)
 	_index = slot-1
 	spec = _seen[_index].duplicate(true)
-	recipe.select(0 if spec.recipe == Patch.DECK else 1)
+	recipe.select([Patch.DECK,Patch.REPAIR,Patch.PIPE].find(spec.recipe))
 	seed_number.set_value_no_signal(int(spec.seed))
 	_locks = spec.locks.duplicate(true)
 	_say("Play · seed %d. Try Next seed." % spec.seed)
@@ -214,6 +219,11 @@ func gesture(job: Dictionary, lock: bool) -> void:
 	spec = Patch.draft(recipe.get_item_text(recipe.selected),samples,int(job.radius),int(seed_number.value),_locks)
 	spec.plane = _plane
 	preview()
+
+
+func _regions_current() -> bool:
+	if not editor.bench.applied.has("gen_regions"): return _seen.is_empty()
+	return is_same(_seen,editor.bench.applied.gen_regions)
 
 
 func _comparing_materials() -> bool:
@@ -255,7 +265,7 @@ func _captured(receipt: Dictionary, ticket: int, extent: Vector2i) -> void:
 		return
 	compare.set_pressed_no_signal(true)
 	_compare()
-	_say("Play · %d changes · %d overrides kept." % [candidate.before.size(),candidate.overrides])
+	_say("Play · %d changes · preserved edits %d" % [candidate.before.size(),candidate.overrides])
 
 
 # Scoped locks from other GEN and art transactions are read without copying
@@ -290,7 +300,12 @@ func _preview_rear(area: Rect2i, extent: Vector2i) -> bool:
 	return _say("%s · %d new cells. Play stays unchanged." % [_plane.capitalize(),_proof.cells.size()/3])
 
 
+func has_candidate() -> bool:
+	return candidate.get("ok",false)
+
+
 func accept(keep: bool) -> bool:
+	if not compare.button_pressed: return _say("Switch to Proposed before accepting.",true)
 	if not is_visible_in_tree() or _comparing_materials(): return _say("Return to the GEN preview before accepting.",true)
 	if _plane != "play":
 		if keep or not candidate.get("ok",false) or _proof.expected.is_empty(): return false
@@ -299,7 +314,7 @@ func accept(keep: bool) -> bool:
 			return _say(_proof.error,true)
 		cancel()
 		return _say("Applied to "+_plane.capitalize()+" · layer Undo.")
-	if not candidate.get("ok",false) or _pending or editor.busy() or not _current() or not is_same(editor.bench.applied.get("gen_regions",_seen),_seen):
+	if not candidate.get("ok",false) or _pending or editor.busy() or not _current() or not _regions_current():
 		return _say("Preview the current source before accepting.",true)
 	var after := _seen.duplicate(true)
 	if _index >= 0:
@@ -330,8 +345,10 @@ func draw_guide(overlay: Control, lit: bool) -> void:
 	elif not spec.is_empty():
 		for p: Array in spec.path: points.append(overlay._point(Vector2(p[0],p[1])+Vector2(0.5,0.5)))
 		if points.size() > 1 and not candidate.get("ok",false): overlay.draw_polyline(points,Color("53cfd990"),2)
-		for p: Vector2i in candidate.get("pins",[]):
-			overlay.draw_circle(overlay._point(Vector2(p)+Vector2(0.5,0.5)),5,Color("48f5ef"),false,2)
+		var pins: Array = candidate.get("pins",spec.get("pins",[]))
+		for pin: Variant in pins:
+			var cell := Vector2(pin[0],pin[1])
+			overlay.draw_circle(overlay._point(cell+Vector2(0.5,0.5)),5,Color("48f5ef"),false,2)
 		var conflict: Vector2i = candidate.get("conflict",Vector2i(-1,-1))
 		if conflict.x >= 0: overlay.draw_circle(overlay._point(Vector2(conflict)),8,Color("ff6247"),false,3)
 		if not lit and not clip().is_empty():
