@@ -111,6 +111,7 @@ func exercise() -> bool:
 	print("REPORT ",sheet.inbox.proposal.request.keys)
 	sheet.inbox.review.hide()
 	if not await fetch("wb-winder-drum",2): return false
+	if not check("2/2 covered" in sheet.join_note.text,"Repair keeps the placed pins in the mix"): return false
 	var bad: Dictionary = sheet.inbox.report.duplicate(true)
 	bad.jobs[0].reply = JSON.stringify({"variants":[{"mechanism":[[0,0,96,64,119]]}]})
 	bad.jobs[0].reply_sha256 = bad.jobs[0].reply.sha256_text()
@@ -122,6 +123,7 @@ func exercise() -> bool:
 	if not check(await bay_pixels()==before,"An invalid result cannot touch the canvas"): return false
 	if not check(sheet.stage(),"Stage bounded repair") or not await until(idle,"Preview repaired mix"): return false
 	if not check(panel.candidate.repair,"Repair targets placed source"): return false
+	if not check(panel.candidate.fit.contacts==2,"Both locked pins remain seated in Play"): return false
 	await settle()
 	await capture("06-refit-a")
 	if not panel.preview_variant(1) or not await until(idle,"Second repair"): return false
@@ -229,6 +231,12 @@ func exercise() -> bool:
 	print("REPORT beacon A ",sheet.join_note.tooltip_text)
 	if not check("split" in sheet.join_note.text,"Separated lens and arm called out"): return false
 	await settle()
+	var shelf: RefCounted = sheet.inbox.shelf
+	var split: Dictionary = shelf._summary(shelf.active[0])
+	var joined: Dictionary = shelf._summary(shelf.active[1])
+	shelf._populate(0)
+	var menu: PopupMenu = shelf.controls[0].menu.get_popup()
+	if not check(split.warning and not joined.warning and split.label in menu.get_item_text(0) and not menu.is_item_disabled(0),"Take menu reports split without veto"): return false
 	await capture("15-split",sheet)
 	sheet.use_variant(1)
 	print("REPORT beacon B ",sheet.join_note.tooltip_text)

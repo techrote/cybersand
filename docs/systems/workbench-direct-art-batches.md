@@ -142,7 +142,10 @@ Opening the sheet, reading jobs and reviewing proposals send nothing.
 5. Use the A/B/C menus to bring any three compatible takes into view.
    Read another batch for the same origin, brief, order, scope and parent
    to compare across revisions or tiers. The menu identifies tier,
-   revision and reported usage. A slot swap keeps the per-part choices.
+   revision and reported usage. Fit notes fill in while the menu is open.
+   A slot swap keeps the per-part choices. **↻** adds the measured
+   problem to the editable direction for a new design, including missed
+   pins and sample local coordinates to avoid. Locks remain authoritative.
    **Revise one** in job details or **↻** on a take prepares a single
    successor with a fresh ID. Edit the direction and check the tier
    before submitting. Sibling takes remain available.
@@ -177,7 +180,9 @@ Use **Mix → source** to retain an unplaced mix for repair.
 
 Socket coverage counts material belonging to the fitted part. Mint pins
 touch a four-way neighbour on the outer rim or a shoulder beside an
-interior pin. An unrelated host cell cannot connect two pieces of trim.
+interior pin. In a repair, an unchanged pin still joins the original
+assembly even though it is locked against writes. Late changes and
+unrelated host cells cannot connect two pieces of trim.
 Separate pin groups may be intentional. These diagnostics never grant
 write access, veto a placement or establish structural support or passage.
 

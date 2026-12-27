@@ -623,8 +623,11 @@ func _layers(asset: Dictionary, selected: Array, mask: PackedByteArray) -> Dicti
 		# Sparse repairs leave every unrequested sibling in the picture.
 		var paint := prior if reason or not plane[i] else plane[i]
 		visible_plane[i] = paint
-		if not reason: body[i] = paint
-		elif plane[i]: held[i] = reason
+		# A placed socket is locked for writing. Its unchanged original
+		# material still connects the assembly during a repair.
+		if not reason or (reason==1 and not owned.is_empty() and owned[i]==prior):
+			body[i] = paint
+		if reason and plane[i]: held[i] = reason
 		if mask[i] or (reason and (prior or plane[i])): stripes[i] = 1
 	return {"picture":visible_plane,"source":source_plane,"body":body,"held":held,"stripes":stripes}
 

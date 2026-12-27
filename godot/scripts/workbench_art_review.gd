@@ -741,10 +741,9 @@ func _build_candidate(context: PackedInt32Array, pixels: PackedInt32Array, size:
 			invalidate()
 			_say("Layer changed during preview. Read it again.")
 			return
-	var body := placed.duplicate()
-	for i: int in body.size():
-		if held[i] or mask[i]: body[i] = 0
-	var fit := Fit.inspect(size,at,cut,host,fitted,body,held,_asset().brief.sockets)
+	# placed already excludes unowned material and late changes. A protected
+	# pin still belongs to the existing assembly, even when a write is held.
+	var fit := Fit.inspect(size,at,cut,host,fitted,placed,held,_asset().brief.sockets)
 	Fit.probe(fit,size,fitted,band)
 	if not band.is_empty(): fit_marks.set_pressed_no_signal(true)
 	candidate = {"clip":{"materials":pixels,"size":size,"at":at},"cells":cells,"before":before,
