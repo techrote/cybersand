@@ -278,6 +278,67 @@ void modules_mix() {
     require(stood > 300, "modules hardly stand anywhere: " + std::to_string(stood));
 }
 // What is painted as carrying does carry, and what only covers can go: read off the drawn cells by following solid contact down.
+// The places that bring a landform of their own: every way of building them, in every period, on several seeds.
+void worlds_hold() {
+    struct World { const char* kind; int sky; };
+    constexpr int w = 2560, slice = 67;
+    for (const World& q : {World{"caldera", 256}, World{"bunker", 0}, World{"tower", 1024}}) {
+        const int kind = kind_index(*shipped_catalogue(), q.kind);
+        require(kind >= 0, std::string("there is no ") + q.kind);
+        int variants = 0;
+        while (true) {                                                                          // pinning one too many is refused, so this counts them
+            Settings s = with(1); s.pins = {{0, kind, variants, -1}};
+            try { const Plan probe(s); } catch (const std::exception&) { break; }
+            ++variants;
+        }
+        require(variants >= 3, std::string(q.kind) + " has fewer than three ways of being built");
+        for (int v = 0; v < variants; ++v) for (int era = 0; era < 3; ++era) {
+            Settings s = with(static_cast<std::uint64_t>(40 + v * 7 + era * 31));
+            s.sky = q.sky; s.scale = v % 2 ? 1.5 : 1.0; s.wear = era * 0.5; s.rock = era * 0.5;
+            s.pins = {{0, kind, v, era}};
+            const Plan plan(s);
+            const auto here = plan.districts(-kReach / 4, kReach / 4);
+            const auto it = std::find_if(here.begin(), here.end(), [](const District& e) { return e.index == 0; });
+            const int x0 = it->x0 - 120, high = kDepth + q.sky;
+            const std::string where = std::string(q.kind) + "/" + it->variant + " " + era_name(it->era);
+            const auto whole = plan.raster({x0, -q.sky, w, high});
+            for (std::size_t p = 0; p < kPlanes; ++p) {
+                for (const auto c : std::set<Paint>(whole[p].begin(), whole[p].end()))
+                    require(cybersand::material_finish::valid_value(c), where + ": paint " + std::to_string(c) + " is no material with a finish of its own");
+                if (p == 1) { const auto n = rectangles(whole[p], w, high).size(); require(n <= 24000, where + ": the rear layer needs " + std::to_string(n) + " rectangles"); }
+            }
+            std::map<std::uint16_t, int> run;
+            std::string first;
+            for (int y = 0; y + 1 < high; ++y) for (int x = 1; x + 1 < w; ++x) {
+                const auto id = id_of(whole[0][at(x, y, w)]);
+                if (id == 0) continue;
+                const auto state = cybersand::material_definition(static_cast<Material>(id)).state;
+                if (state == cybersand::MaterialState::Solid) continue;
+                require(state == cybersand::MaterialState::Liquid, where + ": loose " + std::to_string(id) + " in Play");
+                if (whole[0][at(x, y + 1, w)] == 0 || whole[0][at(x - 1, y, w)] == 0 || whole[0][at(x + 1, y, w)] == 0) { if (first.empty()) first = std::to_string(id) + " at " + std::to_string(x) + "," + std::to_string(y); ++run[id]; }
+            }
+            require(run.empty(), where + ": liquid would run, first " + first);
+            for (int x = (v * 5 + era) % 9 * slice; x + slice <= w; x += slice * 9) {
+                const auto part = plan.raster({x0 + x, -q.sky, slice, high});
+                for (std::size_t p = 0; p < kPlanes; ++p) for (int y = 0; y < high; ++y)
+                    require(std::equal(part[p].begin() + static_cast<std::ptrdiff_t>(at(0, y, slice)), part[p].begin() + static_cast<std::ptrdiff_t>(at(0, y + 1, slice)), whole[p].begin() + static_cast<std::ptrdiff_t>(at(x, y, w))),
+                        where + ": a slice differs at " + std::to_string(x) + "," + std::to_string(y) + " plane " + std::to_string(p));
+            }
+            // Whatever is solid stands on something, except scraps too small to matter.
+            std::vector<char> up(whole[0].size(), 0);
+            std::vector<int> stack;
+            const auto hard = [&](std::size_t i) { const auto id = id_of(whole[0][i]); return id != 0 && cybersand::material_definition(static_cast<Material>(id)).state == cybersand::MaterialState::Solid; };
+            const auto push = [&](int x, int y) { const auto i = at(x, y, w); if (!up[i] && hard(i)) { up[i] = 1; stack.push_back(y * w + x); } };
+            for (int x = 0; x < w; ++x) push(x, high - 1);
+            for (int y = 0; y < high; ++y) { push(0, y); push(w - 1, y); }
+            while (!stack.empty()) { const int c = stack.back(); stack.pop_back(); const int x = c % w, y = c / w; if (x > 0) push(x - 1, y); if (x + 1 < w) push(x + 1, y); if (y > 0) push(x, y - 1); if (y + 1 < high) push(x, y + 1); }
+            std::int64_t loose = 0, solid = 0;
+            first.clear();
+            for (int y = 0; y < high; ++y) for (int x = 0; x < w; ++x) if (const auto i = at(x, y, w); hard(i)) { ++solid; if (!up[i]) { ++loose; if (first.empty()) first = std::to_string(x) + "," + std::to_string(y); } }
+            require(loose * 1000 < solid, where + ": " + std::to_string(loose) + " cells hang on nothing, first at " + first);
+        }
+    }
+}
 void loads_reach_the_ground() {
     int cut = 0, opened = 0;
     for (const std::uint64_t seed : {1ULL, 4ULL, 8ULL, 12ULL}) for (const Family f : {Family::Power, Family::Harbour, Family::Hillside}) {
@@ -409,6 +470,7 @@ int main(int argc, char** argv) {
         run("open", catalogue_is_open);
         run("mix", modules_mix);
         run("loads", loads_reach_the_ground);
+        run("worlds", worlds_hold);
         run("registries", registries_meet);
         run("pins", pins_hold);
         run("refusals", refusals);
