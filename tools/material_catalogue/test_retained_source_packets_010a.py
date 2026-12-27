@@ -18,6 +18,7 @@ import rest_successor
 import world_successor
 import workshop_successor
 import kiln_successor
+import envelope_successor
 import expansion_successor
 import mechanical_consumers
 import reaction_effects as effects
@@ -113,13 +114,16 @@ class RetainedSourcePackets010ATests(unittest.TestCase):
         )))
         self.assertEqual(set(expansion_successor.READERS), set(mechanical_consumers.PATHS))
         source = lab._source_identity()["lf_sha256"]
+        # Apply each reviewed transition in order. The last packet to
+        # change a reader owns its pin, independent of the checkout.
+        expected = dict(expansion_successor.SUCCESSOR["inputs_lf_sha256"])
+        for packet in (collapse_successor, world_successor, rest_successor,
+                       district_successor, workshop_successor, kiln_successor, envelope_successor):
+            expected.update(packet.CHANGED)
         for name in expansion_successor.READERS:
-            expected = rest_successor.CHANGED.get(name, world_successor.CHANGED.get(name, collapse_successor.CHANGED.get(
-                name, expansion_successor.SUCCESSOR["inputs_lf_sha256"][name])))
             with self.subTest(name=name):
                 self.assertEqual(lab.SOURCE_FILES.count(name), 1)
-                prior = workshop_successor.CHANGED.get(name, district_successor.CHANGED.get(name, expected))
-                self.assertEqual(source[name], kiln_successor.CHANGED.get(name, prior))
+                self.assertEqual(source[name], expected[name])
 
 
 if __name__ == "__main__":
