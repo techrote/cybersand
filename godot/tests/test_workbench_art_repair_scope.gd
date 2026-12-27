@@ -178,6 +178,10 @@ func drive() -> void:
 	draft.id = "Unplaced draft"
 	check(panel.keep_mix(draft,inputs,["wheel"]) and panel._repair_valid(draft,{}),"A new design can iterate before placement")
 	paint.applied.art_receipts = [prior]
+	var earlier := [[3,4,1,1]]
+	check(panel.try_mix(variants[0],inputs,["wheel"],variants,asset,true,[],{},earlier),"Recall original protected rectangle")
+	paint.read()
+	check(panel.candidate.before.is_empty() and panel.candidate.counts.protected==2 and panel.candidate.counts.changed==2 and panel.candidate.locks==earlier,"Reopened lock distinct from late edits")
 	var masks := [[3,4,1,1]]
 	check(panel.bind_context(variants,masks),"Bind the original late-edit mask")
 	check(panel.try_mix(variants[0],inputs,["wheel"],variants,asset,true,masks),"Inspect late edit")

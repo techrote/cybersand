@@ -106,9 +106,11 @@ static func restore(target: RefCounted, sheet: Window, original: Dictionary, dat
 	var guards := []
 	for box: Array in Foundry.pack(changed,sheet.cut.size):
 		guards.append([sheet.cut.position.x+int(box[0]),sheet.cut.position.y+int(box[1]),int(box[2]),int(box[3])])
+	var saved_locks := []
 	for box: Array in data.locked:
 		var lock := [sheet.area.position.x+int(box[0]),sheet.area.position.y+int(box[1]),int(box[2]),int(box[3])]
-		if lock not in sheet.frozen and lock not in guards: guards.append(lock)
+		if lock not in sheet.frozen and lock not in saved_locks: saved_locks.append(lock)
+	target.saved_locks = saved_locks
 	target.changed = guards
 	target.changed_count = added
 	target.recipe = data

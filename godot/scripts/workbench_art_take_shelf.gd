@@ -60,7 +60,7 @@ func _describe(menu: PopupMenu, index: int, id: String) -> void:
 
 func _summary(id: String) -> Dictionary:
 	if not summaries.has(id):
-		var fit: Dictionary = editor.fit_for(choices[id],guards[id])
+		var fit: Dictionary = editor.fit_for(choices[id],guards[id].changed,guards[id].locks)
 		if not fit.is_empty():
 			var avoid := []
 			if fit.held:
@@ -152,8 +152,9 @@ func add(results: Array, proposal: RefCounted, manual: bool) -> void:
 		var identity := Foundry.key(asset)
 		incoming.append(identity)
 		choices[identity] = asset
-		if guards.get(identity)!=proposal.changed: summaries.erase(identity)
-		guards[identity] = proposal.changed
+		var mask := {"changed":proposal.changed,"locks":proposal.saved_locks}
+		if guards.get(identity)!=mask: summaries.erase(identity)
+		guards[identity] = mask
 		var data: Dictionary = JSON.parse_string(asset.settings)
 		var used: Variant = data.api.get("usage")
 		revisions[identity] = "%s r%d · %s"%[data.tier.capitalize(),data.get("revision",1),"unknown" if used==null else "%d tok"%used]
@@ -179,13 +180,15 @@ func display(keep: bool) -> void:
 	editor._clear()
 	for id: String in active:
 		editor.variants.append(choices[id])
-		for box: Array in guards[id]:
+		for lock: Array in guards[id].locks:
+			if lock not in editor.saved_locks: editor.saved_locks.append(lock)
+		for box: Array in guards[id].changed:
 			if box not in editor.changed: editor.changed.append(box)
 	var model: RefCounted = editor.inbox.proposal
 	if model==null:
 		editor.info.text = "Read the original batch to compare these takes."
 		return
-	editor.panel.bind_context(editor.variants,editor.changed)
+	editor.panel.bind_context(editor.variants,editor.changed,editor.saved_locks)
 	editor._repair_keys = model.request.keys.duplicate()
 	editor._show("repair" if not model.request.parent.is_empty() else "design")
 	for key: String in previous:

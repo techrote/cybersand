@@ -596,17 +596,17 @@ func preview(band: Dictionary = {}) -> bool:
 		return _say("Source changed. Reopen the job at its original footprint or refit a placed part.")
 	_say("Reading %s…" % target_plane().capitalize())
 	var cut := Rect2i(_selection.position,size).grow(1).intersection(Rect2i(Vector2i.ZERO,editor.extent()))
-	return read_area(cut,_source,_captured.bind(_ticket,size,pixels,guard.changed,cut,band.duplicate()))
+	return read_area(cut,_source,_captured.bind(_ticket,size,pixels,guard,cut,band.duplicate()))
 
 
-func _captured(result: Dictionary, ticket: int, size: Vector2i, pixels: PackedInt32Array, changed: Array, cut: Rect2i, band: Dictionary) -> void:
+func _captured(result: Dictionary, ticket: int, size: Vector2i, pixels: PackedInt32Array, guard: Dictionary, cut: Rect2i, band: Dictionary) -> void:
 	if ticket != _ticket: return
 	if result.status != "completed" or not _current() or _source != result.source or _frozen != _all_locks() or result.materials.size()!=cut.get_area():
 		invalidate()
 		_say("Read expired. Preview again.")
 		return
 	var at := _selection.position
-	var mask := protection_mask(_asset(),at,changed)
+	var mask := protection_mask(_asset(),at,guard.changed,guard.saved_locks)
 	var parent := _prior_placement(_asset(),at)
 	if not _repair_valid(_asset(),parent):
 		invalidate()
@@ -621,14 +621,18 @@ func _captured(result: Dictionary, ticket: int, size: Vector2i, pixels: PackedIn
 		var offset := (at.y-cut.position.y+y)*cut.size.x+at.x-cut.position.x
 		inside.append_array(host.slice(offset,offset+size.x))
 	_build_candidate(inside,pixels,size,at,mask,parent,cut,host,band)
+	if not candidate.is_empty():
+		for lock: Array in guard.saved_locks:
+			if lock not in candidate.locks: candidate.locks.append(lock)
 
 
-func protection_mask(asset: Dictionary, at: Vector2i, changed: Array = []) -> PackedByteArray:
+func protection_mask(asset: Dictionary, at: Vector2i, changed: Array = [], saved_locks: Array = []) -> PackedByteArray:
 	var mask := PackedByteArray()
 	var size := Vector2i(asset.brief.size[0],asset.brief.size[1])
 	mask.resize(size.x*size.y)
 	var region := Rect2i(at,size)
 	var boxes := _all_locks()
+	boxes.append_array(saved_locks)
 	for box: Array in asset.brief.protect: boxes.append([box[0]+at.x,box[1]+at.y,box[2],box[3]])
 	var lock_count := boxes.size()
 	boxes.append_array(changed)
@@ -779,7 +783,8 @@ func clip() -> Dictionary:
 
 func guide(overlay: Control, lit: bool) -> bool:
 	var showing := not candidate.is_empty() and _current()
-	for box: Array in _locks:
+	var visible_locks: Array = candidate.locks if showing else _locks
+	for box: Array in visible_locks:
 		overlay._draw_region(Rect2i(box[0],box[1],box[2],box[3]),Color.TRANSPARENT if showing else Color("ffbf3328"),Color("ffbf33"))
 	if not showing: return false
 	# Frame the same footprint on Current and Proposed without staining
@@ -960,10 +965,10 @@ func import_batch(items: Array) -> bool:
 	return true
 
 
-func bind_context(variants: Array, changed: Array) -> bool:
+func bind_context(variants: Array, changed: Array, saved_locks: Array = []) -> bool:
 	var key := capture_key()
-	if key.is_empty() or not Record._boxes(changed,editor.extent()): return _say("Source or changed-cell mask expired.")
-	var guard := {"key":key,"area":area(),"changed":changed.duplicate(true),"locks":_all_locks().duplicate(true)}
+	if key.is_empty() or not Record._boxes(changed,editor.extent()) or not Record._boxes(saved_locks,editor.extent()): return _say("Source or changed-cell mask expired.")
+	var guard := {"key":key,"area":area(),"changed":changed.duplicate(true),"saved_locks":saved_locks.duplicate(true),"locks":_all_locks().duplicate(true)}
 	for asset: Dictionary in variants: _guards[Foundry.key(asset)] = guard
 	return true
 
@@ -976,6 +981,7 @@ func _review_context() -> Dictionary:
 	for source: Dictionary in _sources.get(_identity(),[]): family[Foundry.key(source)] = source
 	var seen := {}
 	var masks := []
+	var saved_locks := []
 	while not pending.is_empty():
 		var asset: Dictionary = pending.pop_back()
 		var key := Foundry.key(asset)
@@ -985,6 +991,8 @@ func _review_context() -> Dictionary:
 			var guard: Dictionary = _guards[key]
 			if guard.key != _source or guard.area != _selection or guard.locks != _frozen: return {}
 			if guard.changed not in masks: masks.append(guard.changed)
+			for lock: Array in guard.saved_locks:
+				if lock not in saved_locks: saved_locks.append(lock)
 		if not _is_batch(asset) or asset.run.begins_with("donor-v1/"): continue
 		var settings: Variant = JSON.parse_string(asset.settings)
 		if not settings is Dictionary: continue
@@ -1007,10 +1015,10 @@ func _review_context() -> Dictionary:
 			pending.append(family[settings.parent])
 	var changed := []
 	for mask: Array in masks: changed.append_array(mask)
-	return {"changed":changed}
+	return {"changed":changed,"saved_locks":saved_locks}
 
 
-func keep_mix(asset: Dictionary, inputs: Array, chosen: Array, changed: Array = []) -> bool:
+func keep_mix(asset: Dictionary, inputs: Array, chosen: Array, changed: Array = [], saved_locks: Array = []) -> bool:
 	if chosen.is_empty() or editor.busy() or not editor.host.paused: return _say("Choose parts and wait for PAINT.")
 	if not Record._boxes(changed,editor.extent()): return _say("Invalid changed-cell mask.")
 	if not _register_batch(inputs+[asset]): return false
@@ -1022,8 +1030,8 @@ func keep_mix(asset: Dictionary, inputs: Array, chosen: Array, changed: Array = 
 			# Rebuild from each actual source guard. Never let an older
 			# mask for the same mix hide a newer individual refusal.
 			_guards.erase(id)
-		elif not changed.is_empty() and not bind_context([asset],changed): return false
-	elif not changed.is_empty() and not bind_context([asset],changed): return false
+		elif (not changed.is_empty() or not saved_locks.is_empty()) and not bind_context([asset],changed,saved_locks): return false
+	elif (not changed.is_empty() or not saved_locks.is_empty()) and not bind_context([asset],changed,saved_locks): return false
 	_sources[id] = _source_family(asset,inputs)
 	_reload(_register(asset))
 	for key: String in _flags: _flags[key].set_pressed_no_signal(key in chosen)
@@ -1031,7 +1039,7 @@ func keep_mix(asset: Dictionary, inputs: Array, chosen: Array, changed: Array = 
 
 
 func try_mix(asset: Dictionary, inputs: Array, chosen: Array, variants: Array = [],
-		original: Dictionary = {}, in_place := false, changed: Array = [], band: Dictionary = {}) -> bool:
+		original: Dictionary = {}, in_place := false, changed: Array = [], band: Dictionary = {}, saved_locks: Array = []) -> bool:
 	if variants.size() > 3 or not Record.asset_ok(asset): return _say("Invalid comparison.")
 	for other: Variant in variants:
 		if not Record.asset_ok(other) or other not in inputs or other.brief != asset.brief or other.order != asset.order:
@@ -1041,8 +1049,8 @@ func try_mix(asset: Dictionary, inputs: Array, chosen: Array, variants: Array = 
 			return _say("Repair requires the exact source.")
 		if in_place:
 			for option: Dictionary in variants+[asset]: _bound_repairs[Foundry.key(option)] = true
-	if not changed.is_empty() and not bind_context(variants,changed): return false
-	if not keep_mix(asset,inputs,chosen,changed) or not preview(band): return false
+	if (not changed.is_empty() or not saved_locks.is_empty()) and not bind_context(variants,changed,saved_locks): return false
+	if not keep_mix(asset,inputs,chosen,changed,saved_locks) or not preview(band): return false
 	if variants.size() > 1 or (variants.size()==1 and variants[0]!=asset):
 		# The contact sheet reuses and clears its containers on each new run.
 		# Freeze the mix separately even if it initially equals one column.

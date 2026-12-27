@@ -8,6 +8,7 @@ const Fit = preload("res://scripts/workbench_art_fit.gd")
 const SLOT := ["A","B","C"]
 var donor := preload("res://scripts/workbench_art_donor.gd").new()
 var changed := []
+var saved_locks := []
 var panel: Control
 var engine_choice := OptionButton.new()
 var inbox := preload("res://scripts/workbench_art_queue_strip.gd").new()
@@ -406,6 +407,7 @@ func _clear() -> void:
 	variants.clear()
 	_takes.clear()
 	changed = []
+	saved_locks = []
 	mix.clear()
 	picks.clear()
 	allowed.clear()
@@ -534,7 +536,7 @@ func _show(mode: String) -> void:
 	_fresh = true
 	var first: Dictionary = variants[0]
 	source_size = Vector2i(first.brief.size[0],first.brief.size[1])
-	blocks = panel.protection_mask(first,area.position,changed)
+	blocks = panel.protection_mask(first,area.position,changed,saved_locks)
 	prior_placement = _placed_source() if mode in ["repair","refit"] else {}
 	for i: int in variants.size():
 		var asset: Dictionary = variants[i]
@@ -581,10 +583,10 @@ func _show(mode: String) -> void:
 	info.text = "All sources were rejected. Change the seed, palette or parent."
 
 
-func fit_for(asset: Dictionary, guards: Array) -> Dictionary:
+func fit_for(asset: Dictionary, guards: Array, locks: Array = []) -> Dictionary:
 	if source_size!=Vector2i(asset.brief.size[0],asset.brief.size[1]) or not _fits(asset) or current.size()!=cut.get_area():
 		return {}
-	var mask: PackedByteArray = panel.protection_mask(asset,area.position,guards)
+	var mask: PackedByteArray = panel.protection_mask(asset,area.position,guards,locks)
 	var data := _layers(asset,asset.order,mask)
 	return Fit.inspect(source_size,area.position,cut,current,data.picture,data.body,data.held,asset.brief.sockets)
 
@@ -729,7 +731,8 @@ func _update() -> void:
 	result.texture = _texture(mix,selected,true)
 	info.text = "%s · %s" % [mix.id,("repair "+", ".join(_repair_keys)) if last_mode=="repair" else ", ".join(selected)]
 	if last_mode=="refit": info.text = "Fitting saved takes to placed parts · only overlapping material can change"
-	if not changed.is_empty(): info.text += " · edits or earlier locks held out"
+	if not changed.is_empty(): info.text += " · late edits held out"
+	if not saved_locks.is_empty(): info.text += " · original locks active"
 	info.tooltip_text = "%s\n%s" % [mix.model,mix.settings]
 	send.disabled = pending != null or not _fresh or panel._decisions.get_value("review",Foundry.key(mix),"unreviewed")=="rejected"
 
@@ -753,7 +756,7 @@ func use_mix() -> void:
 	if not unflipped.is_empty(): rows.append(unflipped)
 	if last_mode=="repair": rows.append(source)
 	rows.append_array(_takes)
-	if not panel.keep_mix(mix,rows,_enabled(),changed):
+	if not panel.keep_mix(mix,rows,_enabled(),changed,saved_locks):
 		info.text = panel.status.text
 		return
 	switcher.clear()
@@ -771,7 +774,7 @@ func stage() -> bool:
 	rows.append_array(_takes)
 	if not original.is_empty() and original not in rows: rows.append(original)
 	var selected := _enabled()
-	if not panel.try_mix(mix,rows,selected,variants,original,not prior_placement.is_empty(),changed,edges.band):
+	if not panel.try_mix(mix,rows,selected,variants,original,not prior_placement.is_empty(),changed,edges.band,saved_locks):
 		info.text = panel.status.text
 		return false
 	hide()

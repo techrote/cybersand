@@ -145,7 +145,10 @@ Opening the sheet, reading jobs and reviewing proposals send nothing.
    revision and reported usage. Fit notes fill in while the menu is open.
    A slot swap keeps the per-part choices. **↻** adds the measured
    problem to the editable direction for a new design, including missed
-   pins and sample local coordinates to avoid. Locks remain authoritative.
+   pins and sample local coordinates to avoid. A custom revision keeps
+   its mounting direction and clearance unless their controls change.
+   Recalled jobs retain their protected rectangles across sessions.
+   Workbench counts these separately from changed or occupied cells.
    **Revise one** in job details or **↻** on a take prepares a single
    successor with a fresh ID. Edit the direction and check the tier
    before submitting. Sibling takes remain available.

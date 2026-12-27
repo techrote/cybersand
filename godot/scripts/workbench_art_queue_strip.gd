@@ -30,6 +30,7 @@ var revision := 1
 var series := ""
 var take := ""
 var retry_of := ""
+var recalled_layout := {}
 var quick: MenuButton
 var proposal: RefCounted
 var report := {}
@@ -202,6 +203,7 @@ func _recall(index: int) -> void:
 
 func captured() -> void:
 	shelf.reset()
+	recalled_layout.clear()
 	mount_point.reset()
 	mount_point.vary = ""
 	take = ""
@@ -268,6 +270,7 @@ func prepare(scope: Array, direct := false) -> void:
 	if not Inbox.read_plan(batch.text,tier()).is_empty(): fresh()
 	var options := {"revision":revision,"series":batch.text if series.is_empty() else series,
 		"take":take,"retry_of":retry_of,"sockets":mount_point.sockets,"vary":mount_point.vary,"lanes":mini(8,int(count.value))}
+	if not recalled_layout.is_empty(): options.layout = recalled_layout
 	var draft := Plan.new()
 	if not draft.build(sheet,batch.text,tier(),scope,edge.selected,int(count.value),options):
 		sheet.info.text = draft.note
@@ -375,6 +378,12 @@ func _revise_job() -> void:
 	revise(report.batch,report.tier,id)
 
 
+func _remember_layout(data: Dictionary) -> void:
+	recalled_layout = {}
+	if data.get("operation")=="propose" and data.has("revision"):
+		recalled_layout = {"brief":data.brief,"controls":data.controls,"locked":data.locked}
+
+
 func read_batch(root: String = "") -> void:
 	if not sheet._check(): return
 	var original := Inbox.read_plan(batch.text,tier(),root)
@@ -390,6 +399,7 @@ func read_batch(root: String = "") -> void:
 	count.value = original.jobs.size()
 	edge.select(restored.attachment)
 	sheet._refreshing = false
+	_remember_layout(restored.recipe)
 	mount_point.reset(restored.recipe.brief.sockets)
 	mount_point.vary = restored.recipe.brief.vary
 	series = restored.recipe.get("series",batch.text)
@@ -465,6 +475,7 @@ func revise(id: String, lane: String, job_id: String) -> void:
 		if job.id!=job_id: continue
 		var data: Dictionary = JSON.parse_string(job.prompt)
 		sheet._refreshing = true
+		_remember_layout(data)
 		mount_point.reset(data.brief.sockets)
 		mount_point.vary = data.brief.vary
 		edge.select(next_request.attachment)

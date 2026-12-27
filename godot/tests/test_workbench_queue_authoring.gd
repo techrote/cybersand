@@ -221,6 +221,15 @@ func exercise() -> bool:
 	if not check(sheet.inbox.review.visible and sheet.inbox.proposal.request.keys==["iron arm","hood","lens"],"Custom back-to-front brief · "+sheet.info.text): return false
 	await capture("14-beacon-brief",sheet.inbox.review)
 	sheet.inbox.review.hide()
+	var custom: Dictionary = sheet.inbox.proposal.recipe.duplicate(true)
+	custom.brief.orientation = "north"
+	custom.brief.clearance = "Keep the top recess open."
+	custom.brief.protect = [[17,0,3,2]]
+	sheet.inbox._remember_layout(custom)
+	sheet.call_button.pressed.emit()
+	await settle()
+	if not check(sheet.inbox.review.visible and sheet.inbox.proposal.recipe.brief==custom.brief,"Custom orientation, clearance and protected recess survive revision"): return false
+	sheet.inbox.review.hide()
 	if not await fetch("wb-small-beacon",2): return false
 	var prior_size: Vector2i = sheet.size
 	sheet.size = Vector2i(765,465)

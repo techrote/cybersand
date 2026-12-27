@@ -20,6 +20,7 @@ var states := []
 var attachment := 0
 var recipe := {}
 var changed := []
+var saved_locks := []
 var changed_count := 0
 const Context = preload("res://scripts/workbench_art_context.gd")
 
@@ -38,6 +39,15 @@ func build(sheet: Window, batch: String, tier: String, scope: Array, edge: int, 
 	if scope.is_empty() and sheet.role.selected==Foundry.ROLES.size():
 		layout = _layout(sheet)
 		if layout.is_empty(): return false
+		# Saved custom work may face up or down and can specify clearances
+		# the built-in mirror and bottom-row controls cannot express.
+		var original: Dictionary = options.get("layout",{})
+		if not original.is_empty() and original.brief.role==layout.brief.role:
+			if original.controls[2]==sheet.reverse.button_pressed and int(original.controls[4])==edge:
+				layout.brief.orientation = original.brief.orientation
+			if int(original.controls[3])==int(sheet.clear_rows.value):
+				layout.brief.clearance = original.brief.clearance
+				layout.brief.protect = original.brief.protect.duplicate(true)
 	if scope.is_empty() and layout.is_empty() and (sheet.area.size.x<40 or sheet.area.size.y-sheet.clear_rows.value<28):
 		note = "Select at least 40 × 28 after clearance."
 		return false
@@ -47,6 +57,14 @@ func build(sheet: Window, batch: String, tier: String, scope: Array, edge: int, 
 	var data: Dictionary = JSON.parse_string(request.prompt)
 	var shape := Vector2i(sheet.area.size)
 	if scope.is_empty():
+		# Preserve the submitted job's locks across revisions even if the
+		# document itself had no adoption receipt when it was reopened.
+		for lock: Array in options.get("layout",{}).get("locked",[]):
+			if lock in data.locked: continue
+			data.locked.append(lock)
+			# Keep legacy integer settings intact. Re-serialising the old
+			# boxes as floats would change an existing source digest.
+			request.settings.locked.append([int(lock[0]),int(lock[1]),int(lock[2]),int(lock[3])])
 		var y := shape.y-1-int(sheet.clear_rows.value)
 		request.brief.sockets = preload("res://scripts/workbench_art_mount.gd").automatic(sheet,edge)
 		request.brief.vary = EDGES[edge]+" mount. Keep the sockets fixed. Vary casing, exposed mechanism and service lighting."
