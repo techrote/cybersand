@@ -272,6 +272,46 @@ throughput for more regular frames on a busy scene. Compare turns per
 second alongside p95 and the longest frame. No turn, contact or remote
 region is dropped.
 
+### What still stalls a large transfer?
+
+On 27 December 2026 the Shelter XL header spill at (3285,1196) released
+a 64,844-cell section at turn 188. The transfer touched 50 terrain
+chunks. In Tower XL two new bodies at turn 402 each needed an occupancy
+update spanning more than 211,000 projected cells. Preparing, validating
+and debiting the material and projecting the new occupancy remain real
+costs. Avoiding those transactions would change the simulation contract.
+
+The coordinator in `e8c266a48c` uses the known component count to skip
+the rubble scan for body-sized sections. Capture still checks membership.
+Successive cells in one rebuilt tile reuse its receipt. The padded body
+grid walks the same neighbours by row, without a division per cell.
+The original signed terrain handoff, fragment load and coverage stay intact.
+
+For the comparison, a scripted Windows Godot 4.7 release player at
+`8774f21b98` used Vulkan Forward+ on TITAN RTX and two otherwise identical
+local LLVM-MinGW -O3 builds. Only the coordinator object changed. The
+control DLL SHA-256 was
+`a4aedca5a72123553953be5d9d6d98d4a20a817c6e684d5b83e156713e0574b9`
+and the revised DLL was
+`c04ab1d062a32b7d4d60dc9233167d6bd7cee8d7edb2a948a5baec914f0f6637`.
+The 1600 × 900 window, 480 second watchdog and fixed cuts match the
+[site tests](material-district.md#l-and-xl-27-december-2026).
+Each measurement covers release through aftermath with no capture.
+
+| View | Local build | Turns/s | p95 frame | Worst | Frames over 50 ms |
+|---|---|---:|---:|---:|---:|
+| Shelter spill | Original | 26.29 | 41.84 ms | 73.40 ms | 25 of 1745 |
+| Shelter spill | Revised | 27.73 | 38.35 ms | 66.82 ms | 12 of 1688 |
+| Tower Overview | Original | 58.51 | 22.45 ms | 32.71 ms | 0 |
+| Tower Overview | Revised | 58.29 | 22.93 ms | 35.55 ms | 0 |
+
+Shelter pooled two runs per build in original, revised, revised, original
+order. Its turn 188 had no consistent frame improvement on its own.
+Tower used a single pair. Turn 402 improved by 0.78 ms but the new
+worst frame occurred at turn 498. The measured physical endpoints and
+upload volumes matched. No guarantee of smoother play on another machine
+or identical fluid states follows from these samples.
+
 ### How does ordinary wear work?
 
 The rear planes carry no mass and bear no load. `LayerWear` reads the

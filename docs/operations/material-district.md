@@ -641,6 +641,23 @@ Both this forced boundary and the ordinary script completed 127 checks
 on Windows Godot 4.7 Compatibility with the library above, one worker,
 `--resolution 1920x1080` and `--rapier-production-owned`. The hosted log
 lacked the three predicate values. New timeout diagnostics include them.
+The [follow-up qualification](https://github.com/techrote/cybersand/actions/runs/52182647961)
+at `e89a7f4cd1` completed all 100 application and 12 graphical rows on
+each system. Later changes require separate qualification.
+
+On the same Windows candidate the 1280 × 720 shelf at 150% clipped
+Controls and the bottom of the World by nine pixels. The layout at
+`8a48f329e2` reserves space for the wrapped instrument rows and canvas.
+**GEN Places** shares the Authoring row. **Material options** sits by
+Display. The unchanged `test_workbench_workspace_audit.gd` with
+`--pilot-by-instance` passed 364 Vulkan and 306 headless checks on the
+revised layout. The Tools & settings shelf kept all 16 controls and a
+1240 × 202 World in view. The test used a disposable project with the
+layout change and the candidate library above, with a 120 second timeout.
+
+See the [body transfer measurements](breakable-worlds.md#what-still-stalls-a-large-transfer)
+for the additional coordinator changes, their matched local DLLs and
+the remaining cost in Shelter.
 
 ### Earlier Windows checkpoints
 
