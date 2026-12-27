@@ -1,7 +1,7 @@
 ---
 title: GEN Places, what the Workbench side still needs
 status: Current
-document-kind: handover
+document-kind: guide
 scope: Contract between the GEN Places planner and the Workbench form, save slots and persistence. Lists what the generator now offers and what the Workbench does not use yet
 canonical-for: [gen-places-workbench-handover]
 last-reviewed: 2026-12-27
