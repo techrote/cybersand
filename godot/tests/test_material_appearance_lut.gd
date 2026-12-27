@@ -242,7 +242,7 @@ func _run() -> void:
 		)
 
 	if _failures == 0:
-		print("Material appearance LUT regression passed; all 198 ID slots, 256 palette/program rows, 50 flair classes")
+		print("Material appearance LUT regression passed; all 238 ID slots, 256 palette/program rows, 50 flair classes")
 	quit(_failures)
 
 
