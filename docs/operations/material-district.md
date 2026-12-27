@@ -17,7 +17,8 @@ On a fresh profile Maps opens in the lit Vulkan Forward+ Workbench. Search
 for Saltline, Tide Mill or Assay Hall. The three shortcuts open them directly.
 Use **5 Compatibility** for plain OpenGL. A fallback banner identifies the
 picture. Keep the adjacent Profile folder for your saves and decisions.
-Choose a new name for a start before saving. **P** runs or pauses. Use
+Use **F2** and confirm to return to the feature launcher, including when
+starting directly in a scene. Choose a new name for a start before saving. **P** runs or pauses. Use
 **Test copy** and **Return** for a disposable run. Simulation ends the
 current paint history, so try Undo before pressing Play.
 
@@ -179,6 +180,18 @@ one cell. The same seed offered 1,086 changes. After Undo, Redo and reopen,
 Scout crossed both spans to x = 2,110 and returned to x = 174. The five
 scripted mill cuts with an open drain produced 131 breaks and 15 loose
 pieces by turn 347. The sequence and the timing of cuts matter.
+
+The subsequent Windows package at 9744a4e264 stopped once after 11
+checks on the way to the first pump preview. The report recorded only
+the incomplete route. A second pass on unchanged files completed all
+four scenes. The preview check now includes the selection and refusal
+message to diagnose a recurrence. The cause remains open.
+
+A separate direct-scene launch found that confirming F2 could send the
+player straight back to Maps. On the same Windows Vulkan setup,
+`python tools/material_render/scenes.py OUT` with the navigation change
+on 9744a4e264 passed the Viaduct, Grey Area 51 and Workbench return
+sequence. That route uses a 200 second process watchdog.
 
 ## Which sources belong to this build?
 

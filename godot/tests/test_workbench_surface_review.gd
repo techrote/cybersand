@@ -39,7 +39,8 @@ func exercise() -> bool:
 	stroke([Vector2i(642,284),Vector2i(649,294)])
 	panel.protect()
 	stroke([Vector2i(621,269),Vector2i(730,334)])
-	if not panel.preview() or not await until(ready,"Original preview"): return false
+	if not check(panel.preview(),"Original preview · "+panel.status.text+" · "+str(editor.selection)): return false
+	if not await until(ready,"Original preview"): return false
 	var brass: PackedInt32Array = panel.candidate.clip.materials.duplicate()
 	for frame: int in 5: await process_frame
 	await capture("02-brass")

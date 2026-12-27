@@ -131,7 +131,11 @@ func _change_to_launcher(expected_scene_id: int, destination: String = LAUNCHER_
 	if had_feature: tree.remove_meta("cybersand_feature")
 	var error: Error = _request_launcher_scene() if destination == LAUNCHER_SCENE else tree.change_scene_to_file(destination)
 	_launcher_change_pending = false
-	if error == OK: return
+	if error == OK:
+		# F2 can come from a project opened straight on Main, before the
+		# launcher has ever run. A confirmed return is never a fresh boot.
+		if destination == LAUNCHER_SCENE: tree.set_meta("cybersand_launch_args_consumed",true)
+		return
 	if had_feature: tree.set_meta("cybersand_feature",previous_feature)
 	if is_instance_valid(scene) and scene.has_method("workbench_navigation_refused"):
 		scene.workbench_navigation_refused()
