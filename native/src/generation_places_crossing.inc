@@ -111,7 +111,7 @@ void draw_crossing(const Land& land, const Site& t, Canvas& c) {
             for (int u = a; u < b; ++u) { const int d = depth_at(u); k.p.box(PLAY, u, y + 6, 1, d, fmod_(u - a, 29) == 0 ? ink::SOOT : s.slab); if (d > 24) k.p.clear(u, y + 12, 1, d - 13).box(REAR, u, y + 12, 1, d - 13, fmod_(u - a, 29) < 3 ? s.slab : s.dim); }
             k.p.box(PLAY, mid - 2, y + 6, 4, 13, ink::RUBBER);
         } else {                                                        // the same shape in steel: arms that balance on their towers
-            for (const int u : q.piers) { lattice(k, REAR, u, y + 4, 26, u, y - 88, 12, 3, s.frame, s.brace, 4); for (const int d : {-1, 1}) { const int e = d < 0 ? (u == p0 ? a : mid) : (u == p0 ? mid : b); k.p.line(REAR, u, y - 88, e, y - 8, 5, s.frame); for (int i = 1; i < 6; ++i) { const double v = i / 6.0; const int x = R(mixd(u, e, v)); k.p.box(REAR, x - 1, R(mixd(y - 88, y - 8, v)), 3, R(mixd(88, 8, v)) + depth_at(x), s.brace).line(REAR, x, mixd(y - 88, y - 8, v), mixd(u, e, v - 1.0 / 6), y + 4, 1, s.brace); } } }
+            for (const int u : q.piers) { lattice(k, REAR, u, y + 4, 26, u, y - 88, 12, 3, s.frame, s.brace, 4); for (const int d : {-1, 1}) { const int e = d < 0 ? (u == p0 ? a : mid) : (u == p0 ? mid : b); k.p.line(REAR, u, y - 88, e, y - 8, 5, s.frame); for (int i = 1; i < 6; ++i) { const double v = i / 6.0; const int x = R(mixd(u, e, v)); k.p.box(REAR, x - 1, R(mixd(y - 88, y - 8, v)), 3, R(mixd(88, 8, v)) + depth_at(x) + 8, s.brace).line(REAR, x, mixd(y - 88, y - 8, v), mixd(u, e, v - 1.0 / 6), y + 4, 1, s.brace); } } }
             for (int u = a; u < b; ++u) k.p.box(REAR, u, y + 5 + depth_at(u), 1, 5, s.frame);
         }
         break;

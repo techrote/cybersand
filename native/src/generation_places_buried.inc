@@ -228,7 +228,10 @@ void draw_buried(const Land& land, const Site& t, Canvas& c) {
             if (std::abs(e1 - e0) > 60 && at.size() > 2) tube(k, {static_cast<double>(e0), static_cast<double>(from.floor), static_cast<double>(e1), static_cast<double>(h.floor), 0}, 34, std::abs(from.floor - h.floor) > 50 ? Use::Rope : Use::Walk, r.next());
             bottom = std::max(bottom, h.floor);
         }
-        if (at.size() > 1) { const Node& near = at[1]; bottom = near.floor; tube(k, {q.riser + 17.0, static_cast<double>(near.floor), static_cast<double>(near.u), static_cast<double>(near.floor), 0}, 34, Use::Walk, r.next()); }
+        if (at.size() > 1) {
+            Node near = at[1];                                                                          // the closest one, so the way in passes through no other
+            for (std::size_t i = 2; i < at.size(); ++i) if (std::abs(at[i].u - q.riser) < std::abs(near.u - q.riser)) near = at[i];
+            bottom = near.floor; tube(k, {q.riser + 17.0, static_cast<double>(near.floor), static_cast<double>(near.u), static_cast<double>(near.floor), 0}, 34, Use::Walk, r.next()); }
     }
     if (q.form == Dug::Rooms) { bottom = std::max(bottom, std::min(limit, base + 40)); links(k, q.riser, bottom, q.riser + 34, bottom); }
     shaft(k, q.riser, q.street, bottom, 34, true);
