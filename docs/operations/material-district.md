@@ -399,8 +399,9 @@ Windows candidate for [draft 1079](https://github.com/techrote/cybersand/pull/10
 stacked on [One Workbench](https://github.com/techrote/cybersand/pull/1078).
 The portable folder contains the editable Godot project, map sources in
 `player/tools/worlds`, a per-file `binding.json` and `native.json` with
-the compiler input hashes. The paired Windows and Linux development
-libraries use the native sources at fc0d2ddc2d. Their 247 source files,
-build tools and binary identities are checked separately from application
-qualification. The Windows evaluator uses the LLVM-MinGW DLL. The earlier
-GCC preview is separate. Keep original starts and evaluate on copies.
+the native build identity. The Windows evaluator uses the LLVM-MinGW DLL.
+The development checkpoint at 03ac349da2 and the earlier GCC preview
+remain separate. For a production runtime the packager checks both
+application receipts against the selected Git revision before staging.
+See [desktop verification](local-build-and-validation.md#district-windows-preview).
+Keep original starts and evaluate on copies.

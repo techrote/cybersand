@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Verify the two desktop development builds without granting production qualification.
+"""Verify a staged desktop library against Git and its original build record.
 
-The compiler, complete source inventory and toolchain use the production
-native record rules. Review and application publication remain separate.
+Unqualified checkpoint libraries use exact source, compiler and byte pins.
+A production record additionally needs the paired application evidence.
 """
 import argparse
 import json
@@ -63,16 +63,29 @@ def main():
     record = json.loads(subprocess.check_output(["git", "show", rev+":"+name], cwd=ROOT))
     if record != json.loads((ROOT/name).read_bytes()):
         raise ValueError("Working runtime manifest differs from selected revision")
-    digest = verify(ROOT, record, platform)
+    if record.get("schema") == publication.SCHEMA:
+        identity = publication.verify_native_provenance(ROOT, record, platform)
+        backend_path = publication.PROVENANCE["backend"][platform]
+        backend = json.loads(subprocess.check_output(["git", "show", rev+":"+backend_path], cwd=ROOT))
+        if backend != json.loads((ROOT/backend_path).read_bytes()):
+            raise ValueError("Working backend manifest differs from selected revision")
+        paired = publication.verify_backend_provenance(ROOT, backend, platform)
+        if paired["qualified_application_source"] != identity["qualified_application_source"]:
+            raise ValueError("Different application revisions for the desktop runtime pair")
+        if args.receipt and not identity["application_qualification_matches_current"]:
+            raise ValueError("The portable application differs from its qualification source")
+        digest = identity["sha256"]
+    else:
+        digest = verify(ROOT, record, platform)
     dll = args.staged or ROOT/record["artifact"]
     native_runtime.verify_executable(dll, platform)
     if native_runtime.admission.digest(dll) != digest or dll.stat().st_size != record["size"]:
-        raise ValueError("Unmaterialized or different development library")
+        raise ValueError("Unmaterialized or different desktop library")
     if args.receipt:
         with args.receipt.open("x", encoding="utf8", newline="\n") as stream:
             json.dump(dict(record, verified_revision=rev), stream, indent=2)
             stream.write("\n")
-    print(f"Verified {platform} development library {digest} on {rev}")
+    print(f"Verified {platform} {record['kind']} library {digest} on {rev}")
 
 
 if __name__ == "__main__":

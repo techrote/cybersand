@@ -638,15 +638,18 @@ validation build with this override is not bit-identical M11 reproduction.
 
 ### District Windows preview
 
-The draft uses the paired desktop development libraries in Git LFS.
+The installed Git LFS manifests identify each desktop library.
 Verify the selected checkout and materialized files with
 `python tools/rapier_production/development_pair.py windows` and
 `python tools/rapier_production/development_pair.py linux`. The
-build records bind the 247 source files and seven build inputs at
-fc0d2ddc2d to Windows LLVM-MinGW and Linux GCC. Both use the pinned
-godot-cpp commit. Each record disclaims publication and application
-qualification. Prior production evidence belongs to the older revision.
-Full application qualification remains a separate pre-merge task.
+development records at 03ac349da2 bind the 247 source files and seven
+build inputs to Windows LLVM-MinGW and Linux GCC. Both use the pinned
+godot-cpp commit. They disclaim production qualification. For a production
+record the same command checks the native and Rapier manifests and their
+common application revision. The portable packager also requires the
+application to match that revision outside the publication files and
+checks both staged binaries. Keep the original archives for each platform
+as described in [runtime publication](../../tools/rapier_production/PUBLICATION.md).
 
 The [local GCC build record](../../tools/windows/material_district_native.json)
 belongs to the draft only. It pins the DLL, all 20 objects, compiler, static

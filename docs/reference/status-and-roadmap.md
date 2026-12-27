@@ -26,9 +26,11 @@ bringing the catalogue to 310 slots including reserved 10. Compare a
 broken heat link with a water-cooled bay. Select a footprint and adopt
 a welder or sluice in your own map. [Parts + art](../systems/workbench-direct-art-batches.md)
 also accepts bounded proposals from the configured provider.
-Windows and Linux development libraries now match the branch sources,
-as do the two reciprocal executables. Application qualification, independent
-play and adoption by main remain open. No release or Web renderer migration.
+The Windows and Linux libraries at 03ac349da2 are development builds.
+[Desktop verification](../operations/local-build-and-validation.md#district-windows-preview)
+distinguishes these from a qualified runtime pair. The installed manifests
+record the exact build and qualification scope. Independent play and
+adoption by main remain open. No release or Web renderer migration.
 
 ## Breakable worlds, Put the Kettle On and resting Water — 26 December 2026
 

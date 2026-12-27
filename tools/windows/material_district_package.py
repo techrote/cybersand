@@ -197,11 +197,14 @@ def main():
     shutil.copyfile(checked(ROOT/PHYSICS, RAPIER), rapier)
     receipt = base/"native.json"
     helper = Path("tools/rapier_production/development_pair.py")
-    for path in [helper, Path("godot/addons/cybersand_native/runtime-provenance.json")]:
+    for path in [helper, Path("godot/addons/cybersand_native/runtime-provenance.json"),
+                 Path("godot/addons/godot-rapier2d/runtime-provenance.windows.json")]:
         if (player/path).read_text("utf8") != (ROOT/path).read_text("utf8"):
             raise ValueError(f'local verifier differs from {rev}')
     subprocess.run([sys.executable, ROOT/helper, "windows", "--revision", rev, "--receipt", receipt,
                     "--staged", native], cwd=ROOT, check=True)
+    if digest(rapier) != RAPIER:
+        raise ValueError("Staged Rapier differs from the desktop pair")
     shutil.copyfile(checked(args.player, PLAYER), game/"Workbench.exe")
     editor = checked(args.editor, EDITOR)
     viewer = stage_viewer(player)
