@@ -258,6 +258,7 @@ public:
 
 private:
     friend class Registry;
+    friend class Coordinator; // Carries the existing finish byte during exclusive World transfers.
     Outcome prepare(Handle handle, std::uint64_t world, Bounds bounds,
         std::uint64_t captured_tick, const Limits& limits);
     Outcome rebuild_geometry(GeometryScratch& scratch, std::uint64_t tick,

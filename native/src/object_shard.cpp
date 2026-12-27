@@ -207,6 +207,7 @@ Outcome Shard::set_cell(std::size_t index, Payload value, Role role_value,
     // No capacity acquisition or fallible operation follows the first write.
     payload_digest_dirty_ = true;
     auto& cell = cells_[index];
+    if (new_identity) cell.set_finish(0);
     cell.set_material(value.material);
     cell.set_state_a(value.state_a);
     cell.set_state_b(value.state_b);
@@ -896,7 +897,9 @@ Outcome Registry::commit_fragment(Handle parent_handle, Handle child_handle, std
     if (commit(child_handle)!=Outcome::Accepted) return Outcome::Stale;
     std::size_t debited=0;
     for (std::size_t at=0;at<child->area();++at) if (child->occupied(at)) {
-        if (parent->set_cell(source_index(at),empty,Role::Empty,tick)!=Outcome::Accepted) {
+        const auto source=source_index(at);
+        child->cells_[at].set_finish(parent->cells_[source].finish_value());
+        if (parent->set_cell(source,empty,Role::Empty,tick)!=Outcome::Accepted) {
             (void)quarantine_partial_commit(child_handle,
                 std::span<const std::uint32_t>(scratch_.queue_.data(),debited));
             parent->phase_=Phase::Quarantined;return Outcome::Quarantined;

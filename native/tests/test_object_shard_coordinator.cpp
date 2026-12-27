@@ -2623,8 +2623,13 @@ void settled_piece_is_laid_at_any_angle_and_wakes_when_undermined() {
         for (int y=20;y<26;++y) for (int x=40;x<64;++x)
             authored=attached.edit(x,y,{x<52 ? Material::Wood : Material::RedBrick,static_cast<std::uint16_t>((x*7+y)%200),0,static_cast<std::int16_t>(200+x-y)}).outcome==Outcome::Accepted && authored;
         CHECK(authored);
+        // Two alternating brick finishes. The state's low bit follows each
+        // exact cell through rotation and displacement independently of paint.
+        for (int y=20;y<26;++y) for (int x=52;x<64;++x)
+            CHECK(owner.set_finish(x,y,static_cast<std::uint8_t>(50U+(owner.stored_state_a(x,y)&1U))));
         const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
         if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) continue;
+        CHECK(owner.stored_finish(52,20)==0U);
         // Turn it in bounded steps, then build the ground up to it: living wood is
         // hard but never cohesive, so nothing here can tie the piece down.
         for (int step=0;step<16;++step) {
@@ -2666,6 +2671,7 @@ void settled_piece_is_laid_at_any_angle_and_wakes_when_undermined() {
         for (int y=0;y<96;++y) for (int x=0;x<128;++x) {
             const auto m=owner.stored_material(x,y);
             if (m!=Material::Wood && m!=Material::RedBrick) continue;
+            CHECK(owner.stored_finish(x,y)==(m==Material::RedBrick ? 50U+(owner.stored_state_a(x,y)&1U) : 0U));
             const auto dx=x+.5-shown.x,dy=y+.5-shown.y,lx=c*dx+n*dy,ly=-n*dx+c*dy;
             furthest=std::max({furthest,-lx,lx-26.,-ly,ly-8.});
         }

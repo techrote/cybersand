@@ -2101,6 +2101,11 @@ Outcome Coordinator::commit_reabsorption() {
             credited=pending_->crumbling ? world_->write_cell(cell.x,cell.y,material_mechanical::crumb(cell.payload.material),material_mechanical::crumb_origin(cell.payload.material),material_mechanical::crumb_state(cell.payload.material),nullptr,false) :
                 world_->write_cell(cell.x,cell.y,cell.payload.material,cell.payload.state_a,cell.payload.state_b,nullptr,false);
             if (!credited) throw std::logic_error("reserved reabsorption destination changed");
+            // Follow the exact admitted placement, including rotated/repacked
+            // cells. A converted crumb only carries its substrate provenance.
+            const auto finish=shard->cells_[cell.local].finish_value();
+            if (!pending_->crumbling && finish!=0U && !world_->set_finish(cell.x,cell.y,finish))
+                throw std::logic_error("reabsorbed face no longer matches its substrate");
             world_->set_temperature(cell.x,cell.y,cell.payload.temperature);
             debited=shard->set_cell(cell.local,{Material::Empty,0,0,cell.payload.temperature},Role::Empty,tick)==Outcome::Accepted;
             if (!debited) throw std::logic_error("reserved reabsorption source changed");
@@ -2475,6 +2480,9 @@ Outcome Coordinator::commit_prepared() {
     if (registry_.commit(pending_->shard)!=Outcome::Accepted) return Outcome::Stale;
     try {
         for (const auto& c : pending_->cells) {
+            // Read the finish on the same exclusive boundary as the debit.
+            // This is the existing cell byte, outside chemistry and payload hashes.
+            shard->cells_[c.local].set_finish(world_->stored_finish(c.x,c.y));
             if (!world_->write_cell(c.x,c.y,Material::Empty,0,0,nullptr,false))
                 throw std::logic_error("prepared World debit did not commit");
         }
