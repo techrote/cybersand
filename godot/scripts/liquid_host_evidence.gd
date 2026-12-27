@@ -62,6 +62,8 @@ static func _hex_identity(value: Variant, length: int) -> bool:
 static func _native_only_input_binding(manifest: Dictionary) -> bool:
 	# Recognise the retained native-only publication schema by its internal
 	# source/input binding. This is manifest consistency, never loaded-code proof.
+	if manifest.get("kind") == "desktop-development":
+		return _development_native_input_binding(manifest)
 	if manifest.get("kind") == "source-matched-rapier-production-native-draft-runtime":
 		return _production_native_input_binding(manifest)
 	if manifest.get("kind") != "source-matched-pubpres-mainline-draft-runtime" or manifest.get("schema_version") != 1:
@@ -94,23 +96,14 @@ static func _native_only_input_binding(manifest: Dictionary) -> bool:
 		if complete.get(key) != inputs[key]: return false
 	return true
 
-static func _production_native_input_binding(manifest: Dictionary) -> bool:
-	# Production publication already retains the original complete build record
-	# and its bytes. Observe that native-only view without interpreting the
-	# historical application registry as a promise to rehash live scripts here.
-	# The separate publication verifier owns Git/archive/execution qualification.
-	if manifest.get("schema") != "cybersand.rapier-production.runtime-provenance.v1" \
-			or manifest.get("schema_version") != 1 or manifest.get("disposition") != "Draft/HOLD" \
-			or manifest.get("owner_physical_acceptance") != false or manifest.get("mainline_promotion") != false:
-		return false
+static func _native_candidate_inputs_match(manifest: Dictionary) -> bool:
 	for key: String in ["source_commit","source_tree","build_commit"]:
 		if not _hex_identity(manifest.get(key),40): return false
 	if manifest.build_commit != manifest.source_commit or not _hex_identity(manifest.get("sha256"),64): return false
 	var inputs: Variant = manifest.get("source_inputs")
 	var record: Variant = manifest.get("build_record")
-	var custody: Variant = manifest.get("build_custody")
 	if not inputs is Dictionary or inputs.is_empty() or inputs.size() > MAX_SCRIPT_INPUTS \
-			or not record is Dictionary or not custody is Dictionary:
+			or not record is Dictionary:
 		return false
 	if record.get("schema") != "cybersand.rapier-production.native-candidate.v1" \
 			or record.get("source_commit") != manifest.source_commit or record.get("source_tree") != manifest.source_tree \
@@ -124,8 +117,45 @@ static func _production_native_input_binding(manifest: Dictionary) -> bool:
 	for map: Dictionary in [inputs,complete]:
 		for key: Variant in map:
 			if not key is String or key.is_empty() or key.length() > 256 or key.ends_with(".gd") \
-					or key.begins_with("/") or key.contains(":") or key.simplify_path() != key or not _hex_identity(map[key],64):
+					or key.begins_with("/") or key.begins_with("../") or key == ".." or key.contains(":") \
+					or key.simplify_path() != key or not _hex_identity(map[key],64):
 				return false
+	return true
+
+
+static func _development_native_input_binding(manifest: Dictionary) -> bool:
+	# The checkout verifier owns compiler and Git checks. This observation
+	# records why no script inputs are declared, without granting qualification.
+	if manifest.get("schema") != "cybersand.stockworks.desktop-development.v1" \
+			or manifest.get("application_qualified") != false or manifest.get("accepted_runtime_publication") != false \
+			or manifest.get("owner_physical_acceptance",false) != false or manifest.get("mainline_promotion",false) != false \
+			or not _native_candidate_inputs_match(manifest):
+		return false
+	var platform: Variant = manifest.get("platform")
+	if platform not in ["linux","windows"] or platform != manifest.get("validated_platform"): return false
+	var binary := "cybersand_native.windows.x86_64.dll" if platform == "windows" else "libcybersand_native.linux.x86_64.so"
+	var size: Variant = manifest.get("size")
+	var record: Dictionary = manifest.build_record
+	var toolchain: Variant = record.get("toolchain")
+	return manifest.get("artifact") == "godot/addons/cybersand_native/bin/"+binary and record.get("artifact") == binary \
+		and (size is int or size is float) and is_finite(size) and size > 0 and floor(size) == size \
+		and toolchain is Dictionary and toolchain.get("platform") == platform and toolchain.get("toolchain_drift") == false \
+		and _hex_identity(toolchain.get("godot_cpp_commit"),40) and _hex_identity(toolchain.get("godot_cpp_library_sha256"),64)
+
+
+static func _production_native_input_binding(manifest: Dictionary) -> bool:
+	# Production publication already retains the original complete build record
+	# and its bytes. Observe that native-only view without interpreting the
+	# historical application registry as a promise to rehash live scripts here.
+	# The separate publication verifier owns Git/archive/execution qualification.
+	if manifest.get("schema") != "cybersand.rapier-production.runtime-provenance.v1" \
+			or manifest.get("schema_version") != 1 or manifest.get("disposition") != "Draft/HOLD" \
+			or manifest.get("owner_physical_acceptance") != false or manifest.get("mainline_promotion") != false:
+		return false
+	if not _native_candidate_inputs_match(manifest): return false
+	var record: Dictionary = manifest.build_record
+	var custody: Variant = manifest.get("build_custody")
+	if not custody is Dictionary: return false
 	var original: Variant = custody.get("original_manifest_text")
 	var original_hash: Variant = custody.get("original_manifest_sha256")
 	var original_member: Variant = custody.get("original_manifest_member")
