@@ -138,5 +138,5 @@ case M::TickRelay: {
         (input || a >= 240U) && !top;
     return self(output ? 255U : 0U);
 }
+default: return false; // The outer dispatcher selects only these 48 stocks.
 }
-return false;
