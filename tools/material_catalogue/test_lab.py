@@ -618,6 +618,17 @@ runpy.run_path({str(script)!r},run_name='__main__')
                 self.assertFalse(observed["world_simulation"])
                 self.assertFalse(observed["runtime_active"])
 
+    def test_native_workshop_endpoints_preserve_both_identity_bytes(self):
+        probe = {"source": 256, "target": 301, "roll": 255}
+        result = lab.compile_test(lab.create_candidate(301), diagnostic=probe)
+        observed = result["receipt"]["observed"]
+        self.assertEqual(observed["candidate_material"]["id"], 301)
+        self.assertEqual(observed["candidate_material"]["name"], "flood-patch")
+        self.assertTrue(observed["candidate_material"]["hard_surface"])
+        for key, value in probe.items():
+            self.assertEqual(observed["diagnostic"][key], value)
+        self.assertEqual(observed["diagnostic"]["status"], "no_matching_rule")
+
     def test_native_generated_powder_consumes_appearance_and_explicit_capabilities(self):
         candidate = lab.create_candidate(2, synthetic=True)
         candidate["descriptor"]["density"] = 1337
