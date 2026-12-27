@@ -455,11 +455,18 @@ func physics_tick() -> void:
 		# A long frame owes several physics ticks at once. Waiting in the second for
 		# the World step the first began would leave nothing to draw beside.
 		var waits := _waits_for_the_world()
+		# During a heavy observer collapse, a turn can span several physics
+		# callbacks. Offer one more draw if we would otherwise block on
+		# the first frame after submission. A ready interval is collected
+		# immediately. The following frame joins even a slow worker.
+		if waits and _nobody_drives() and _walls != null and _walls.owns_sections() \
+				and _pending_frame+1 == Engine.get_process_frames() \
+				and _turn_cost > 2000.0 / Engine.physics_ticks_per_second:
+			waits = false
 		if waits and (turns_a_frame <= 1 or not _nobody_drives()) and _pending_frame == Engine.get_process_frames() and DisplayServer.get_name() != "headless":
 			throttled_callbacks += 1
 			return
-		# The World step is the only thing this turn waits for, and it is nearly
-		# done: waiting costs less than drawing the same turn again.
+		# Retain the ordinary wait for pilots, single steps and fast turns.
 		if waits: _finish_turn(material.collect(),false,_pending_started,weakref(self))
 		else: _collect_if_ready()
 		if not active(): return

@@ -243,6 +243,35 @@ includes the cable, the sample room, the adjacent wing and Again. Timing
 requires a separate output folder and `--timing` to omit image readback.
 These observations are specific to this cut.
 
+#### What can cause a hitch when several floors land together?
+
+A turn can replace many terrain colliders at once. A trace of the
+Last Shelter XL header cut on Windows found a 28.8 ms population
+synchronization at turn 188 with 50 rebuilt chunks. The frame took
+67.9 ms. The timing includes nested stages. The original test used
+the attached-room code at `a18c3ba58b`, the LLVM library above, a
+1024 × 576 view at (2749,901) and a radius-12 cut at (3285,1196).
+
+On full 64-cell tiles of the attached World with no protected motion
+claims, the coordinator now builds the cover and the same terrain receipt
+directly from the classified hard rows. Partial bounds and claims keep
+the per-cell checks. Define `CYBERSAND_OBJECT_SHARD_VERIFY_TERRAIN` for
+the original classification and digest comparison. The coordinator test
+passed 637,229 checks with this comparison enabled on Linux, including
+the 186 descriptors after slot 131. The physics owner still installs and
+checks each changed cover. It computes removed rectangles on demand
+when a sleeping body needs that wake check.
+
+For surveyed sections, Play and both rear planes interpolate over the
+last completed poses using the publication interval. An observer turn
+averaging more than two physics periods can draw once more on the first
+frame after submission if the worker still has the World. The next
+frame joins it. A ready turn, a pilot, a pause and a single Step
+retain their existing publication boundaries. This can trade simulation
+throughput for more regular frames on a busy scene. Compare turns per
+second alongside p95 and the longest frame. No turn, contact or remote
+region is dropped.
+
 ### How does ordinary wear work?
 
 The rear planes carry no mass and bear no load. `LayerWear` reads the

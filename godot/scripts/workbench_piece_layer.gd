@@ -16,6 +16,10 @@ var _pieces := {}                # id -> {node, mat, tex, rev, from, to, size}
 var uploads := 0
 # Decorative layers observe the very same interpolated pose as the Play sheet.
 var rear_sections: Array[Node2D] = []
+var _publication := -1
+var _first_draw := -1
+var _drawn_turn := -1
+var _period_usec := 0.0
 
 # A depth cue shared by all the falling layers. Use the same immutable
 # silhouettes and interpolated poses as Play, including holes and splits.
@@ -100,6 +104,9 @@ var _speck: Sprite2D
 
 
 func clear() -> void:
+	_publication = -1
+	_first_draw = -1
+	_drawn_turn = -1
 	end_rear_shadows()
 	for piece: Dictionary in _pieces.values(): piece.node.queue_free()
 	_pieces.clear()
@@ -117,6 +124,7 @@ func _new_piece(id: int) -> Dictionary:
 
 # rows: material.presentation_bodies() with "render_cells" added. turn: completed_intervals.
 func publish(rows: Array, turn: int) -> void:
+	_publication = turn
 	var live := {}
 	for row: Dictionary in rows:
 		var id := int(row.id); live[id] = true
@@ -160,6 +168,25 @@ func publish(rows: Array, turn: int) -> void:
 # Once a drawn frame. No canvas command is rebuilt: a node transform and two uniforms a piece.
 func frame(mapping: Transform2D, running: bool) -> void:
 	var u := Engine.get_physics_interpolation_fraction() if running and between_turns else 1.0
+	# A loaded structure can finish one interval across several physics
+	# callbacks. The engine fraction then wraps in the middle of a pose,
+	# making a rotating slab alternate between a lurch and a near stop.
+	# Interpolate only across the interval that was actually published.
+	if not rear_sections.is_empty():
+		if not running or not between_turns or _publication<0:
+			_drawn_turn = _publication
+			_first_draw = -1
+		else:
+			var now := Time.get_ticks_usec()
+			if _publication != _drawn_turn:
+				var cadence := 1000000.0 / Engine.physics_ticks_per_second
+				if _first_draw>=0 and _publication==_drawn_turn+1:
+					cadence = maxf(cadence,float(now-_first_draw))
+				_period_usec = cadence
+				_drawn_turn = _publication
+				_first_draw = now
+			# A pause already showed the last pose. Never wind it back.
+			u = 1.0 if _first_draw<0 else minf(1.0,(now-_first_draw)/_period_usec)
 	var relief: Variant = host.get("material_relief")
 	var shown: bool = is_instance_valid(relief) and relief.visible
 	var arriving: Dictionary = relief.arriving_light() if shown else {}
