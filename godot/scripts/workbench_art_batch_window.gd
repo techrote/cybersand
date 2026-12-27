@@ -574,7 +574,7 @@ func _settings() -> void:
 	if tools.input_mode.selected != 1:
 		tools.input_mode.select(1)
 		tools.change_mode(1)
-	tools.popup_centered()
+	tools.open_window()
 
 
 func _engine(index: int) -> void:

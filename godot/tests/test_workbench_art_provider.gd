@@ -85,6 +85,34 @@ func submit(repair: bool, options: Array) -> bool:
 	return check(requests.size()==count+1,"Exactly one request for this batch")
 
 
+func bay_pixels() -> PackedInt32Array:
+	var out := {}
+	if not editor._queue_capture("gen_context",AREA.grow(1)): return PackedInt32Array()
+	editor._operation.completion = func(row: Dictionary) -> void: out.merge(row)
+	if not await until(func() -> bool: return not out.is_empty(),"Capture bay and border"): return PackedInt32Array()
+	return out.materials if out.status=="completed" else PackedInt32Array()
+
+
+func bounded(before: PackedInt32Array, after: PackedInt32Array, spot: Vector2i, first: Dictionary) -> bool:
+	var region := AREA.grow(1)
+	if not check(before.size()==region.get_area() and after.size()==before.size(),"Full native context around the repair"): return false
+	var delta := 0
+	for i: int in before.size():
+		if before[i]==after[i]: continue
+		var p := region.position+Vector2i(i%region.size.x,i/region.size.x)
+		if not Rect2i(AREA.position+Vector2i(32,14),Vector2i(30,23)).has_point(p) or after[i]!=119: return false
+		if p.distance_squared_to(spot)<=1 or before[i]==0: return false
+		var owner := ""
+		for part: String in first.asset.order:
+			if part not in first.parts: continue
+			for r: Array in first.asset.parts[part]:
+				if Rect2i(r[0],r[1],r[2],r[3]).has_point(p-AREA.position): owner = part
+		if owner!="mechanism": return false
+		delta += 1
+	print("ART_REPAIR ",JSON.stringify({"changed":delta,"checked":before.size(),"hand":spot,"source":first.asset.id}))
+	return delta>0
+
+
 func exercise() -> bool:
 	editor = ui.paint_editor
 	brush = editor.gen_brush
@@ -122,6 +150,14 @@ func exercise() -> bool:
 	var tools: Window = ui.art_batches
 	await settle()
 	if not check(tools.rectangle(tools.fields)==AREA,"Art inherits the PAINT selection on first open"): return false
+	for i: int in 4: tools.fields[i].value = [209,188,42,38][i]
+	tools.hide()
+	ui.open_art_batches()
+	await settle()
+	if not check(tools.rectangle(tools.fields)==Rect2i(209,188,42,38),"Revealing Art respects a hand-set request"): return false
+	for item: Node in tools.workshop.get_parent().get_children():
+		if item is Button and item.text=="Fit": item.pressed.emit()
+	if not check(tools.rectangle(tools.fields)==AREA,"Fit explicitly recovers the selection"): return false
 	if not check(server.listen(0,"127.0.0.1")==OK,"Offline fixture ready"): return false
 	tools.current_provider = "LM Studio"
 	tools.endpoint.text = "http://127.0.0.1:%d/v1" % server.get_local_port()
@@ -130,6 +166,12 @@ func exercise() -> bool:
 	tools.seconds.value = 10
 	tools.protect.button_pressed = true
 	for i: int in 4: tools.protected_fields[i].value = [229,194,5,9][i]
+	tools.content_scale_factor = 1.5
+	tools.size = Vector2i(780,480)
+	await settle()
+	await capture("02-compact",tools)
+	tools.content_scale_factor = 1.0
+	tools.size = Vector2i(640,400)
 	await settle()
 	await capture("02-focus",tools)
 	tools.workshop.pressed.emit()
@@ -173,6 +215,7 @@ func exercise() -> bool:
 	for key: String in panel._flags: panel._flags[key].button_pressed = key=="mechanism"
 	var spot := AREA.position+Vector2i(44,24)
 	if not check(editor.begin_deferred_brush(spot,57,1,325),"Hand revision") or not await until(idle,"Paint over the mechanism"): return false
+	var prior := await bay_pixels()
 	if not panel.open_batch() or not await until(func() -> bool: return sheet.visible,"Reopen selection"): return false
 	sheet.direction.text = "Replate the grille. Keep all other parts."
 	sheet.direction.text_changed.emit(sheet.direction.text)
@@ -180,13 +223,19 @@ func exercise() -> bool:
 	var fix := {"mechanism":[[32,14,30,23,119]]}
 	var other := {"mechanism":[[32,14,30,23,114]]}
 	if not await submit(true,[invalid,fix,other]): return false
+	if not check(requests[-1].source==JSON.parse_string(JSON.stringify(first.asset.parts)) and requests[-1].order==first.asset.order,"Repair brief contains the adopted mix"): return false
 	if not check(requests[-1].keys==["mechanism"] and sheet.variants.size()==2 and sheet.last_mode=="repair","Reject overflow, rescue valid repairs"): return false
 	await settle()
 	await capture("05-repair",sheet)
 	if not check(sheet.stage(),"Stage repair") or not await until(idle,"Repair preview"): return false
 	if not check(panel.candidate.repair and panel.adopt(),"Bound to exact placed source") or not await until(idle,"Repair receipt"): return false
+	var repaired := await bay_pixels()
+	if not check(bounded(prior,repaired,spot,first),"Only the selected mechanism changed in the entire bay and rim"): return false
+	await settle()
+	await capture("05-repaired")
 	if not check(await read_cell(spot)==57 and await read_cell(MARK)==COAT and await read_cell(AREA.position+Vector2i(42,21))==119,"Only untouched owned cells changed"): return false
 	if not editor.undo() or not await until(idle,"Undo repair"): return false
+	if not check(await bay_pixels()==prior,"Undo returns every cell including the manual revision"): return false
 	if not check(ui.applied.art_receipts==[first] and await read_cell(spot)==57,"Undo preserves intervening hand mark"): return false
 	if not editor.redo() or not await until(idle,"Redo repair"): return false
 	var history: Array = ui.applied.art_receipts.duplicate(true)
@@ -222,6 +271,7 @@ func exercise() -> bool:
 	if not check(editor.paint_value()==COAT and editor.procedural_options.secondary==word_b and editor.radius()==1,"Both finishes and fine radius restored"): return false
 	if not check(editor.selection==AREA and editor.tool_name()=="Select" and studio.search.text==query,"Selection, tool and query restored"): return false
 	if not check(host.current_view_size==view and host.camera_origin.is_equal_approx(origin),"Exact placement view without manually reframing"): return false
+	if not check(await bay_pixels()==repaired,"Exact repaired bay after reopening"): return false
 	if not check(ui.applied.art_receipts==history and await read_cell(spot)==57 and await read_cell(MARK)==COAT,"Lineage and hand work survived the file"): return false
 	panel.open()
 	return check(panel._asset()==history[1].asset and panel._locks==history[1].locks,"Return directly to the placed source and locks")

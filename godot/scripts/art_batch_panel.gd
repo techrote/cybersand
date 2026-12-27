@@ -244,21 +244,22 @@ func _ready() -> void:
 	state.max_lines_visible = 2
 	state.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	var row := HBoxContainer.new()
-	var focus_label := Label.new()
-	focus_label.text = "Focus"
-	focus_label.tooltip_text = "Select a rectangle on the canvas to set X/Y/W/H while this panel is open. Applies to subsequent requests only."
-	row.add_child(focus_label)
+	# Fit takes the label's place so four labelled fields and Parts batch
+	# share a row even at the logical 520 px minimum.
+	var frame := Button.new()
+	frame.text = "Fit"
+	frame.tooltip_text = "Centre on the current selection (up to 128 × 128), or use the camera centre. Drag Select with Art visible to set the next request."
+	frame.pressed.connect(func() -> void:
+		if is_instance_valid(selection_editor) and not wb.applied.is_empty(): focus_selection(_frame_focus()))
+	row.add_child(frame)
 	add_rectangle(row,fields,[0,0,96,64])
+	for field: SpinBox in fields:
+		field.tooltip_text = "Request rectangle in world cells. Type here, drag Select with Art open, or Fit to the current selection."
+		field.value_changed.connect(func(_value: float) -> void: _placed_focus = true)
 	workshop.text = "Parts batch…"
 	workshop.tooltip_text = "Open a local comparison for this selection. Optional model requests require Send. Protect applies to both."
 	workshop.pressed.connect(open_local_batch)
 	row.add_child(workshop)
-	var frame := Button.new()
-	frame.text = "Fit"
-	frame.tooltip_text = "Centre a batch on the selection (up to 128 × 128) or frame the camera centre."
-	frame.pressed.connect(func() -> void:
-		if is_instance_valid(selection_editor) and not wb.applied.is_empty(): focus_selection(_frame_focus()))
-	row.add_child(frame)
 	column.add_child(row)
 	row = HBoxContainer.new()
 	var choices: Array = []
@@ -342,15 +343,7 @@ func show_collaboration(on: bool = true) -> void:
 	if collaboration != null and collaboration.overlay != null:
 		collaboration.overlay.visible = on
 
-func _size_collaboration_first_open() -> void:
-	if _collaboration_opened: return
-	_collaboration_opened = true
-	# Direct keeps its compact default. The first explicit Collaborate action
-	# needs enough space for an inspectable context/proposal and its footer.
-	# Preserve an existing larger layout and all later owner resizing. An
-	# ordinary popup may have clamped the compact default to its minimum.
-	var compact := Vector2i((Vector2(640,400)*content_scale_factor).ceil())
-	if size.x > compact.x or size.y > compact.y: return
+func _available_bounds() -> Rect2i:
 	var bounds := Rect2i()
 	var ancestor := get_parent()
 	while ancestor != null:
@@ -360,6 +353,33 @@ func _size_collaboration_first_open() -> void:
 		ancestor = ancestor.get_parent()
 	if not bounds.has_area():
 		bounds = DisplayServer.screen_get_usable_rect(current_screen)
+	return bounds
+
+
+func open_window() -> void:
+	# Godot's native popup centring can constrain an embedded window
+	# against the display instead of the viewport where input lands.
+	var bounds := _available_bounds()
+	if not bounds.has_area():
+		popup_centered(size)
+		return
+	var target := size.min(bounds.size).max(min_size)
+	position = bounds.position+(bounds.size-target)/2
+	size = target
+	show()
+	grab_focus()
+
+
+func _size_collaboration_first_open() -> void:
+	if _collaboration_opened: return
+	_collaboration_opened = true
+	# Direct keeps its compact default. The first explicit Collaborate action
+	# needs enough space for an inspectable context/proposal and its footer.
+	# Preserve an existing larger layout and all later owner resizing. An
+	# ordinary popup may have clamped the compact default to its minimum.
+	var compact := Vector2i((Vector2(640,400)*content_scale_factor).ceil())
+	if size.x > compact.x or size.y > compact.y: return
+	var bounds := _available_bounds()
 	var preferred := Vector2i((Vector2(820,620)*content_scale_factor).ceil())
 	if bounds.has_area():
 		preferred = preferred.min(Vector2i((Vector2(bounds.size)*0.9).floor()))
@@ -392,13 +412,11 @@ func _selection_visibility_changed() -> void:
 	_bind_selection()
 	if not visible:
 		_cancel_stage()
-	elif is_instance_valid(selection_editor) and not wb.applied.is_empty():
+	elif not _placed_focus and is_instance_valid(selection_editor) and not wb.applied.is_empty():
+		# Seed an untouched request once. Revealing the panel is not a new
+		# canvas gesture. Only a fresh visible Select or Fit changes it again.
 		var area: Rect2i = selection_editor.selection
-		if area.has_area():
-			focus_selection(area)
-		elif not _placed_focus:
-			focus_selection(_frame_focus())
-		_placed_focus = true
+		focus_selection(area if area.has_area() else _frame_focus())
 
 func _ensure_history_loaded() -> bool:
 	# In-memory turns belong exclusively to this Workbench session.
@@ -420,6 +438,7 @@ func focus_selection(region: Rect2i) -> void:
 	var bounds := Rect2i(Vector2i.ZERO,ArtPlan.Setup.extent_of(wb.applied))
 	region = region.abs().intersection(bounds)
 	if not region.has_area(): return
+	_placed_focus = true
 	var values := [region.position.x,region.position.y,region.size.x,region.size.y]
 	for i: int in range(4): fields[i].set_value_no_signal(values[i])
 	# Do not change request_area, request_guards or the executor's captured scope.

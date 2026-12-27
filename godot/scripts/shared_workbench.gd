@@ -798,7 +798,7 @@ func _ensure_art_batches() -> Window:
 
 func open_art_batches() -> void:
 	_cancel()
-	_ensure_art_batches().popup_centered()
+	_ensure_art_batches().open_window()
 
 
 func open_batch_lab() -> void:
