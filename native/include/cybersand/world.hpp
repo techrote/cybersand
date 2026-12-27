@@ -873,19 +873,26 @@ public:
     // invalidation stream and never acknowledges or mutates render dirtiness.
     // Normal 128x128 storage chunks map exactly to four 64x64 collider tiles.
     [[nodiscard]] HardSurfaceInvalidation take_hard_surface_invalidation();
+    // A two-channel render snapshot cannot describe wide identities. Query once
+    // per publication, before retiring any dirty regions.
+    [[nodiscard]] bool needs_wide_snapshot() const noexcept;
     void copy_render_cells(RectI64 region, std::span<std::uint8_t> destination,
                            std::size_t stride_bytes, bool wide = false) const;
-    // One display material byte per cell. Fractional Water uses stable
-    // render-only coverage dithering; authoritative mass is never mutated.
+    // Legacy R8 occupancy. The reserved byte 10 marks a nonempty wide ID,
+    // never a material. Use stored_material or a wide snapshot for identity.
+    // Fractional Water uses stable render-only coverage dithering.
+    static constexpr std::uint8_t legacy_occupancy(Material material) noexcept {
+        static_assert(!valid_material(10U));
+        return static_cast<std::uint16_t>(material) > 255U ? 10U : static_cast<std::uint8_t>(material);
+    }
     void copy_material_cells(RectI64 region, std::span<std::uint8_t> destination,
                              std::size_t stride_bytes) const;
     void copy_rgba(RectI64 region, std::span<std::uint8_t> destination, std::size_t stride_bytes) const;
     // One bit per cell (bit x % 64 of word x / 64 in each row), set where the
     // stored material is a hard surface (MaterialRules::is_hard_surface).
     // region.width must be a positive multiple of 64; non-resident cells are
-    // Empty. The display dithering and parcel overlay of copy_material_cells
-    // only exchange Water and Empty, neither of which is a hard surface, so
-    // this mask equals is_hard_surface of that projection cell by cell. The
+    // Empty. This mask uses full IDs, independent of the R8 occupancy marker.
+    // Display dithering and parcel overlays only exchange Water and Empty. The
     // last included coordinate must be representable (the exclusive end need
     // not be); host-unrepresentable or undersized requests throw before any
     // destination word is written.

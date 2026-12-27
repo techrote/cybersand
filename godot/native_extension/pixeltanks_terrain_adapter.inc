@@ -51,6 +51,11 @@ bool CyberNativeCellWorld::prepare_workbench_tracked_terrain() {
     return true;
 }
 
+PackedInt32Array CyberNativeCellWorld::workbench_track_surface_crop16(Vector2i origin, Vector2i size) const {
+    if (!world_) return {};
+    return expand_occupancy_ids(*world_, workbench_track_surface_crop(origin, size), origin, size);
+}
+
 PackedByteArray CyberNativeCellWorld::workbench_track_surface_crop(Vector2i origin, Vector2i size) const {
     PackedByteArray result;
     if (!workbench_ || !workbench_->tracked_terrain || !tracked_terrain_access(false) ||
@@ -65,7 +70,7 @@ PackedByteArray CyberNativeCellWorld::workbench_track_surface_crop(Vector2i orig
         const bool support=!world_->transient_obstacle_at(x,y) &&
             (cybersand::MaterialRules::is_hard_surface(material) ||
              world_->granular_support_at(x,y,false,false));
-        out[row*size.x+col]=support ? static_cast<std::uint8_t>(material) : 0;
+        out[row*size.x+col]=support ? cybersand::World::legacy_occupancy(material) : 0;
     }
     return result;
 }
@@ -179,12 +184,15 @@ Dictionary CyberNativeCellWorld::mechanical_terrain_snapshot(Vector2i origin, Ve
     for (std::int32_t y=0; y<size.y; ++y) for (std::int32_t x=0; x<size.x; ++x) {
         const auto material = world_->stored_material(origin.x+x,origin.y+y);
         const auto index = static_cast<std::int64_t>(y)*size.x+x;
-        ids[index] = static_cast<std::uint8_t>(material);
+        ids[index] = cybersand::World::legacy_occupancy(material);
         const auto& colour = cybersand::MaterialRules::descriptor(material).rgba;
         for (std::size_t channel=0;channel<4;++channel) pixels[index*4+static_cast<std::int64_t>(channel)] = colour[channel];
     }
     out["ok"] = true; out["origin"] = origin; out["size"] = size;
+    // PixelTanks uses cells for sky/placement occupancy and rgba for true colour.
+    // Supply full identity for consumers inspecting high-page terrain.
     out["cells"] = cells; out["rgba"] = rgba;
+    if (world_->needs_wide_snapshot()) out["cells16"] = expand_occupancy_ids(*world_, cells, origin, size);
     out["revision"] = static_cast<std::int64_t>(revision_);
     out["tick"] = static_cast<std::int64_t>(world_->tick_index());
     out["semantics"] = "bounded_native_stored_material_crop_no_world_scan";

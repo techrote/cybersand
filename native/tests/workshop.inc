@@ -187,6 +187,19 @@ void workshop_id_width() {
         CHECK(!MaterialRules::pair_reaction(M::Fire, m, 0).has_value());
         CHECK(project_visual_state(m, 198U, 0U) == 198U);
     }
+    CHECK(w.needs_wide_snapshot());
+    std::array<std::uint8_t, 48> occupancy{};
+    std::array<std::uint8_t, 48 * 4> render{};
+    w.copy_material_cells({10, 27, 48, 1}, occupancy, occupancy.size());
+    bool refused = false;
+    try { w.copy_render_cells({10, 27, 48, 1}, render, render.size()); }
+    catch (const std::invalid_argument&) { refused = true; }
+    CHECK(refused && render[0] == 0U);
+    w.copy_render_cells({10, 27, 48, 1}, render, render.size(), true);
+    for (unsigned i = 0; i < 48; ++i) {
+        CHECK(occupancy[i] == (i < 2U ? i + 254U : 10U));
+        CHECK(render[4*i] + 256U * render[4*i+2] == i + 254U);
+    }
     CHECK(w.quantity_ledger().material_cells[static_cast<unsigned>(M::Water)] == 0U);
     CHECK(w.quantity_ledger().material_cells[static_cast<unsigned>(M::Empty)] == 0U);
     for (const auto m : {M::CopperLaminate, M::DropGlass, M::BloomSteel, M::SootBed, M::FloodPatch}) {

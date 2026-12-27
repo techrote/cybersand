@@ -1712,6 +1712,8 @@ void World::record_physics(PhysicsEvent kind, Material source, Material target,
 RenderPublishResult RenderSnapshotExchange::publish(World& world, bool wide) {
     const std::size_t channels = wide ? 4U : 2U;
     world.require_healthy();
+    if (!wide && world.needs_wide_snapshot())
+        throw std::invalid_argument("wide materials require a four-channel render snapshot");
     auto& state = *state_;
     std::scoped_lock lock(state.mutex);
 
@@ -7086,6 +7088,12 @@ HardSurfaceInvalidation World::take_hard_surface_invalidation() {
     return result;
 }
 
+bool World::needs_wide_snapshot() const noexcept {
+    for (std::size_t id = 256; id < kMaterialDefinitions.size(); ++id)
+        if (quantity_.material_cells[id] != 0U) return true;
+    return false;
+}
+
 void World::copy_render_cells(RectI64 region, std::span<std::uint8_t> destination,
                               std::size_t stride_bytes, bool wide) const {
     const std::size_t channels = wide ? 4U : 2U;
@@ -7097,6 +7105,8 @@ void World::copy_render_cells(RectI64 region, std::span<std::uint8_t> destinatio
         region.y > std::numeric_limits<std::int64_t>::max() - (region.height - 1)) {
         throw std::overflow_error("render region exceeds signed coordinate range");
     }
+    if (!wide && needs_wide_snapshot())
+        throw std::invalid_argument("wide materials require a four-channel render snapshot");
     // Empty always projects to the same two zero bytes, independently of its
     // stored state/epoch and the Water policy. The owner-maintained count is
     // authoritative only outside a tick and after a successful effect merge.
@@ -7181,7 +7191,7 @@ void World::copy_material_cells(RectI64 region, std::span<std::uint8_t> destinat
                         0xffU);
                     if (threshold >= mass) material = Material::Empty;
                 }
-                output[output_index] = static_cast<std::uint8_t>(material);
+                output[output_index] = legacy_occupancy(material);
             }
             processed += run;
         }

@@ -216,6 +216,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("apply_material_audition", "request"), &CyberNativeCellWorld::apply_material_audition);
     ClassDB::bind_method(D_METHOD("prepare_workbench_tracked_terrain"), &CyberNativeCellWorld::prepare_workbench_tracked_terrain);
     ClassDB::bind_method(D_METHOD("workbench_track_surface_crop","origin","size"), &CyberNativeCellWorld::workbench_track_surface_crop);
+    ClassDB::bind_method(D_METHOD("workbench_track_surface_crop16","origin","size"), &CyberNativeCellWorld::workbench_track_surface_crop16);
     ClassDB::bind_method(D_METHOD("mechanical_terrain_command","request"), &CyberNativeCellWorld::mechanical_terrain_command);
     ClassDB::bind_method(D_METHOD("mechanical_terramechanics_configure","origin","size"), &CyberNativeCellWorld::mechanical_terramechanics_configure);
     ClassDB::bind_method(D_METHOD("mechanical_terramechanics_configure_profile","origin","size","consolidated_shear"), &CyberNativeCellWorld::mechanical_terramechanics_configure_profile);
@@ -439,6 +440,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("character_disturb_granular", "origin", "size", "impact_speed"),
                          &CyberNativeCellWorld::character_disturb_granular);
     ClassDB::bind_method(D_METHOD("get_cells"), &CyberNativeCellWorld::get_cells);
+    ClassDB::bind_method(D_METHOD("get_cells16"), &CyberNativeCellWorld::get_cells16);
     ClassDB::bind_method(D_METHOD("take_render_snapshot", "force_full", "wide"),
                          &CyberNativeCellWorld::take_render_snapshot,
                          DEFVAL(false), DEFVAL(false));
@@ -3271,7 +3273,28 @@ PackedByteArray CyberNativeCellWorld::get_cells() const try {
     return {};
 }
 
+// Keep low-page render coverage (including Water dithering). Only the reserved
+// high-page marker needs an exact lookup in the same exclusively owned World.
+static PackedInt32Array expand_occupancy_ids(const cybersand::World& world, const PackedByteArray& cells,
+                                              Vector2i origin, Vector2i size) {
+    PackedInt32Array result;
+    if (cells.is_empty() || size.x < 1 || size.y < 1 ||
+        cells.size() != static_cast<std::int64_t>(size.x)*size.y || result.resize(cells.size()) != OK) return {};
+    auto* out = result.ptrw();
+    const auto* in = cells.ptr();
+    for (std::int64_t i = 0; i < cells.size(); ++i)
+        out[i] = in[i] == 10U ? static_cast<std::int32_t>(world.stored_material(
+            origin.x + i % size.x, origin.y + i / size.x)) : in[i];
+    return result;
+}
+
+PackedInt32Array CyberNativeCellWorld::get_cells16() const {
+    if (!world_ || has_failed()) return {};
+    return expand_occupancy_ids(*world_, get_cells(), Vector2i(), extent_);
+}
+
 Dictionary CyberNativeCellWorld::take_render_snapshot(bool force_full, bool wide) try {
+    wide = wide || (world_ && world_->needs_wide_snapshot());
     const std::size_t channels = wide ? 4U : 2U;
     Dictionary packet;
     if (has_failed()) {
