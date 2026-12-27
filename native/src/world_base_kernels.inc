@@ -82,13 +82,16 @@
                 })) {
                 if (cursor.visible(wet->first, wet->second) == Material::Brine)
                     return write_kernel_cell(x, y, Material::Smoke, material_definition(Material::Smoke).initial_state_a, 0, effects);
-                if (!contact_chemistry_due) {
-                    keep_cell_active(x, y, effects);
-                    return false;
-                }
+                // A skipped or blocked pair is still wet. Never spend that
+                // missed opportunity lighting the far side of the water.
+                keep_cell_active(x, y, effects);
+                return false;
             }
             bool changed = false;
-            if (temporal_lane_due(material_lifecycle::kFireContactPeriod, 10U) && (object_shard_mutations_ == nullptr ||
+            // A fresh brush stroke gets one immediate contact. Subsequent
+            // attempts retain the shared shard cadence and fuel acceptance.
+            const bool first_contact = state_a(x, y) == material_definition(Material::Fire).initial_state_a;
+            if ((first_contact || temporal_lane_due(material_lifecycle::kFireContactPeriod, 10U)) && (object_shard_mutations_ == nullptr ||
                 !object_shard_mutations_->external_fire_claimed(x, y, tick_index_))) {
                 const auto sample_index = deterministic_random(x, y, 10U);
                 auto [sample_x, sample_y] = neighbour(sample_index);
@@ -101,7 +104,7 @@
                     return material_definition(cursor.visible(nx, ny)).kernel == RuleKernel::Combustible &&
                            material_lifecycle::damp_of(state_a(nx, ny)) != 0U;
                 };
-                if (!flash && !(drying_due && is_combustible(cursor.visible(sample_x, sample_y)))) {
+                if ((first_contact || !flash) && !(drying_due && is_combustible(cursor.visible(sample_x, sample_y)))) {
                     for (unsigned i = 0; i < kMooreNeighbours.size(); ++i) {
                         const auto [nx, ny] = neighbour(sample_index + i);
                         if (!is_combustible(cursor.visible(nx, ny)) || state_b(nx, ny) != 0U ||
@@ -168,17 +171,18 @@
                     }
                 }
                 if (supply == wetness) return false;
-                if (supply < wetness && !slow_lifecycle_due) {
+                // An air-exposed board sheds its last damp sooner. Sealed
+                // cavities and absorbent felt keep the slower recovery.
+                const bool airing = wetness <= 12U && material != Material::FeltBoard &&
+                    cursor.visible(x, y-1) == Material::Empty;
+                if (supply < wetness && !(airing ? thermal_change_due : slow_lifecycle_due)) {
                     keep_cell_active(x, y, effects);
                     return false;
                 }
                 return write_kernel_cell(x, y, material,
                     static_cast<std::uint16_t>(supply > wetness ? supply : wetness - 1U), 0, effects);
             }
-            if (!lifecycle_due) {
-                keep_cell_active(x, y, effects);
-                return false;
-            }
+            // Brief splashes count even between combustion steps.
             // Water stops the burn here, and the damp it leaves reaches a few cells
             // further into burning fuel.
             std::uint16_t damp = 0;
@@ -200,6 +204,10 @@
                 return write_kernel_cell(x, y, material_lifecycle::chars(material, burn)
                     ? Material::CharredTimber : material,
                     material_lifecycle::with_damp(state_a(x, y), damp), 0, effects);
+            if (!lifecycle_due) {
+                keep_cell_active(x, y, effects);
+                return false;
+            }
             const auto fuel = material_lifecycle::fuel_profile(material);
             const auto step = material_lifecycle::combustible(material, state_a(x, y), burn, true, false);
             if (step.material == Material::Empty && deterministic_random(x, y, 15U) < fuel.ash)
@@ -207,7 +215,15 @@
             bool changed = write_kernel_cell(x, y, step.material, step.state_a,
                                              step.state_b, effects);
             if (step.sample_fire_emission) {
-                const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 12U));
+                auto [target_x, target_y] = neighbour(deterministic_random(x, y, 12U));
+                // A beam should shed flame above its face instead of losing
+                // every emission sampled into its own solid interior.
+                if (cursor.visible(target_x, target_y) != Material::Empty &&
+                    cursor.visible(x, y-1) == Material::Empty &&
+                    (deterministic_random(x, y, 18U) & 3U) == 0U) {
+                    target_x = x;
+                    target_y = y-1;
+                }
                 if (cursor.visible(target_x, target_y) == Material::Empty) {
                     changed = write_kernel_cell(target_x, target_y, Material::Fire,
                         fuel.flame, 0, effects) || changed;
@@ -217,17 +233,25 @@
                 auto pick = static_cast<std::size_t>(deterministic_random(x, y, 14U));
                 // A line one cell wide has at most two neighbours that burn. Seven offers in
                 // eight would go to air and the fire would die on it, so it looks for them.
-                std::size_t fuels = 0, onward = pick;
+                std::size_t fuels = 0, onward = pick, dry = pick;
+                bool fresh_face = false;
                 for (std::size_t n = kMooreNeighbours.size(); n-- > 0U;) {
                     const auto [nx, ny] = neighbour(pick + n);
                     if (!is_combustible(cursor.visible(nx, ny))) continue;
                     ++fuels;
-                    if (state_b(nx, ny) == 0U) onward = pick + n;
+                    if (state_b(nx, ny) != 0U) continue;
+                    onward = pick + n;
+                    const auto next = cursor.visible(nx, ny);
+                    if (material_definition(next).kernel == RuleKernel::Combustible &&
+                        material_lifecycle::damp_of(state_a(nx, ny))) continue;
+                    if (!fresh_face || ny < y) dry = onward;
+                    fresh_face = true;
                 }
-                // On the face of a thick beam most neighbours are already burning.
-                // At least one in four offers follows a surviving front there too.
+                // Prefer dry rising fronts without drying every wet cell at
+                // once. One offer maximum, still subject to the fuel profile.
                 const auto redirect = deterministic_random(x, y, 17U);
-                if (fuels <= 2U ? (redirect & 1U) != 0U : (redirect & 3U) == 3U) pick = onward;
+                if (fresh_face && (redirect & 3U) < (fuels <= 2U ? 3U : 2U)) pick = dry;
+                else if (!fresh_face && (redirect & 3U) == 3U) pick = onward;
                 const auto [target_x, target_y] = neighbour(pick);
                 changed = offer_fire(target_x, target_y, 240) || changed;
             }
@@ -537,7 +561,7 @@
             }
             if (burn != 0U && lifecycle_due) {
                 if (find_neighbour([](Material candidate, auto, auto) {
-                        return candidate == Material::Water;
+                        return candidate == Material::Water || candidate == Material::Brine;
                     })) {
                     burn = 0;
                     changed = write_kernel_cell(x, y, Material::Oil, state_a(x, y), 0, effects) ||

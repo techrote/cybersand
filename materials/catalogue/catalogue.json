@@ -4,7 +4,7 @@
   "scope": "current-shadow",
   "native": {
     "identity": {
-      "allocated_slots": 302,
+      "allocated_slots": 310,
       "reserved_ids": [
         10
       ],
@@ -6962,6 +6962,190 @@
         "accepts_density_exchange": false,
         "lateral_flow": 0,
         "viscosity_index": 0
+      },
+      {
+        "id": 302,
+        "name": "fireclay",
+        "state": 1,
+        "density": 2180,
+        "rgba": [
+          187,
+          113,
+          76,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 303,
+        "name": "kiln-shelf",
+        "state": 1,
+        "density": 3130,
+        "rgba": [
+          154,
+          87,
+          66,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 304,
+        "name": "char-board",
+        "state": 1,
+        "density": 800,
+        "rgba": [
+          164,
+          127,
+          97,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 305,
+        "name": "drench-pad",
+        "state": 1,
+        "density": 930,
+        "rgba": [
+          99,
+          131,
+          168,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 306,
+        "name": "drain-cord",
+        "state": 1,
+        "density": 540,
+        "rgba": [
+          205,
+          194,
+          146,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 307,
+        "name": "slip-grout",
+        "state": 1,
+        "density": 2110,
+        "rgba": [
+          196,
+          184,
+          154,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 308,
+        "name": "stitch-plate",
+        "state": 1,
+        "density": 6400,
+        "rgba": [
+          150,
+          168,
+          173,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 309,
+        "name": "ash-cement",
+        "state": 1,
+        "density": 2010,
+        "rgba": [
+          130,
+          125,
+          117,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
       }
     ],
     "capabilities": [
@@ -9685,72 +9869,72 @@
       },
       {
         "id": 302,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 303,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 304,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 305,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 306,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 307,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 308,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 309,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
@@ -12785,35 +12969,35 @@
       },
       {
         "id": 302,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 303,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 304,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 305,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 306,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 307,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 308,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 309,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 310,

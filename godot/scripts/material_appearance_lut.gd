@@ -11,7 +11,7 @@ const ATLAS_WIDTH: int = 64
 const ATLAS_HEIGHT: int = 512
 const PROGRAM_WIDTH: int = 4
 const PROGRAM_HEIGHT: int = 512
-const MATERIAL_COUNT: int = 302
+const MATERIAL_COUNT: int = 310
 
 # Texel 3 alpha stores one integer presentation-only flair class. The shader
 # uses it to select a bounded, texture-free procedural finish; zero remains the
@@ -379,6 +379,14 @@ const BASE_RGBA8: Array[int] = [
 	0x87A9D7FF, # 299 tick-relay
 	0x828DD1FF, # 300 drop-glass
 	0x65B193FF, # 301 flood-patch
+	0xBB714CFF, # 302 fireclay
+	0x9A5742FF, # 303 kiln-shelf
+	0xA47F61FF, # 304 char-board
+	0x6383A8FF, # 305 drench-pad
+	0xCDC292FF, # 306 drain-cord
+	0xC4B89AFF, # 307 slip-grout
+	0x96A8ADFF, # 308 stitch-plate
+	0x827D75FF, # 309 ash-cement
 ]
 
 # Fractional value range around each canonical colour. These are appearance
@@ -420,6 +428,7 @@ const VALUE_VARIATION: Array[float] = [
 	0.084, 0.073, 0.099, 0.063, 0.082, 0.089, 0.074, 0.088,
 	0.043, 0.048, 0.044, 0.058, 0.051, 0.038, 0.062, 0.055,
 	0.047, 0.052, 0.041, 0.055, 0.050, 0.042, 0.026, 0.064,
+	0.085, 0.064, 0.12, 0.061, 0.073, 0.067, 0.049, 0.094,
 ]
 
 

@@ -215,7 +215,8 @@ constexpr auto kFeedsFlame = [] {
             (is_hot(rule.second_product) || is_combustible(rule.second_product)))
             result[static_cast<std::size_t>(rule.second)] = true;
     for (const auto cord : {Material::SlowMatch, Material::QuickMatch, Material::PeatBlock, Material::Silk, Material::ThirstMoss,
-                            Material::FireDoor, Material::KilnBrick, Material::TemperedPane, Material::QuenchTile})
+                            Material::FireDoor, Material::KilnBrick, Material::TemperedPane, Material::QuenchTile,
+                            Material::Fireclay, Material::CharBoard, Material::KilnShelf})
         result[static_cast<std::size_t>(cord)] = true;
     return result;
 }();

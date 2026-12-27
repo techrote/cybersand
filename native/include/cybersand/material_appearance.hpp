@@ -323,6 +323,14 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::StateA, // tick-relay
         VisualStateSource::StateA, // drop-glass
         VisualStateSource::StateA, // flood-patch
+        VisualStateSource::StateA, // fireclay
+        VisualStateSource::StateA, // kiln-shelf
+        VisualStateSource::StateA, // char-board
+        VisualStateSource::StateA, // drench-pad
+        VisualStateSource::StateA, // drain-cord
+        VisualStateSource::StateA, // slip-grout
+        VisualStateSource::StateA, // stitch-plate
+        VisualStateSource::StateA, // ash-cement
     }};
 
 [[nodiscard]] constexpr std::uint8_t project_visual_state(

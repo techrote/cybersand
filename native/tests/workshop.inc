@@ -174,7 +174,7 @@ void workshop_id_width() {
     using M = Material;
     using namespace material_mechanical;
     static_assert(sizeof(Material) == 2 && sizeof(detail::PrecisionStorage) == 8);
-    static_assert(!valid_material(302) && !valid_material(65535));
+    static_assert(!valid_material(310) && !valid_material(65535));
     // Boiler Scale and Straw Bale occupy different pages from Empty and Water.
     // Every wide stock must enter a real World without wrapping into old rules.
     auto w = world();
@@ -221,6 +221,92 @@ void workshop_id_width() {
     run(c, 20);
     CHECK(c.get(22, 29) == M::OilFloat);
 }
+// The same kiln, interrupted shelf and local repairs can be painted with
+// stock IDs alone. Walls hold the fluid still so cause and effect are clear.
+void repair_assemblies() {
+    using M = Material;
+    for (const auto fuel : {M::Wood, M::Oil}) {
+        for (const auto link : {M::KilnShelf, M::Water, M::RedBrick}) {
+            auto w = world();
+            fill(w, 7, 12, 30, 7, M::Wall);
+            w.set(10, 15, M::Lava);
+            fill(w, 11, 15, 11, 1, M::KilnShelf);
+            w.set(16, 15, link);
+            w.set(22, 15, fuel);
+            run(w, 80);
+            CHECK(w.stored_state_a(11, 15) == 255U);
+            CHECK((w.stored_state_a(21, 15) >= 95U) == (link == M::KilnShelf));
+            CHECK((w.stored_state_b(22, 15) != 0U) == (link == M::KilnShelf));
+            w.set(10, 15, M::Wall); w.set(22, 15, M::Wall);
+            run(w, 240);
+            CHECK(w.stored_state_a(11, 15) == 0U && w.stored_state_a(21, 15) == 0U);
+        }
+    }
+    for (const auto quenched : {false, true}) {
+        auto w = world();
+        fill(w, 6, 12, 14, 7, M::Wall);
+        w.set(9, 15, M::Fireclay); w.set(10, 15, M::Lava); w.set(11, 15, M::CharBoard);
+        run(w, 36);
+        CHECK(w.stored_state_a(9, 15) >= 96U && w.get(11, 15) == M::FireChar);
+        if (quenched) w.set(8, 15, M::Water);
+        run(w, 40);
+        CHECK(w.get(9, 15) == (quenched ? M::ChalkBlock : M::HeatShieldTile));
+    }
+    for (const auto liquid : {M::Brine, M::Water}) {
+        auto w = world();
+        fill(w, 8, 10, 16, 8, M::Wall);
+        w.set(10, 13, M::DrenchPad); w.set(9, 13, liquid);
+        run(w, 36);
+        CHECK(w.stored_state_a(10, 13) == (liquid == M::Water ? 255U : 0U));
+        w.set(9, 13, M::Wall);
+        CHECK(w.set_cell_state(11, 13, M::PitchPine, 0U, 204U));
+        run(w, 4);
+        CHECK((w.get(11, 13) == M::CharredTimber) == (liquid == M::Water));
+        CHECK(w.stored_state_a(10, 13) == (liquid == M::Water ? 191U : 0U));
+        fill(w, 10, 14, 7, 1, M::DrainCord);
+        run(w, 48);
+        CHECK(w.stored_state_a(10, 14) == 0U);
+        w.set(16, 15, M::Empty);
+        run(w, 80);
+        CHECK(w.stored_state_a(10, 14) == 111U);
+        CHECK(!w.stored_state_a(10, 13) && !w.stored_state_a(11, 13));
+    }
+    for (int missing = 0; missing <= 2; ++missing) {
+        auto w = world();
+        fill(w, 8, 10, 16, 8, M::Wall);
+        w.set(11, 13, M::SlipGrout);
+        w.set(11, 14, M::Empty);
+        w.set(10, 14, M::RedBrick);
+        if (missing != 1) w.set(12, 14, M::Concrete);
+        if (missing != 2) w.set(11, 12, M::Water);
+        run(w, 8);
+        CHECK(w.get(11, 14) == (missing ? M::Empty : M::Concrete));
+        CHECK((w.get(11, 13) == M::SlipGrout) == (missing != 0));
+        CHECK(w.quantity_ledger().water_visible == (missing == 2 ? 0U : 255U));
+        w.set(17, 13, M::AshCement);
+        if (missing != 1) w.set(17, 12, M::Ash);
+        if (missing != 2) w.set(17, 14, M::Concrete);
+        w.set(16, 13, M::Water);
+        run(w, 80);
+        CHECK(w.get(17, 12) != M::LimeMortar);
+        w.set(16, 13, M::Wall);
+        run(w, 80);
+        CHECK((w.get(17, 12) == M::LimeMortar) == (missing == 0));
+    }
+    for (int missing = 0; missing <= 3; ++missing) {
+        auto w = world();
+        fill(w, 8, 10, 16, 8, M::Wall);
+        if (missing != 1) w.set(10, 13, M::Lava);
+        fill(w, 11, 13, 5, 1, M::KilnShelf);
+        w.set(16, 13, M::StitchPlate);
+        if (missing != 2) w.set(15, 14, M::SteelPlate);
+        if (missing != 3) w.set(16, 14, M::AlloyFilings);
+        run(w, 96);
+        CHECK((w.get(16, 14) == M::SteelPlate) == (missing == 0));
+        CHECK(count(w, M::AlloyFilings) == (missing == 1 || missing == 2 ? 1 : 0));
+    }
+}
 void workshop() {
+    repair_assemblies();
     workshop_construction(); workshop_burns(); workshop_roots(); workshop_circuits(); workshop_id_width();
 }

@@ -73,6 +73,7 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
 // falling powders; from then on the World's own laws move them.
 [[nodiscard]] constexpr Material crumb(Material m) noexcept {
     switch (m) {
+    case Material::StitchPlate:
     case Material::CopperLaminate: case Material::SaltScreen: case Material::CulletChute:
     case Material::OilFloat: case Material::BrineProbe: case Material::FrostStat:
     case Material::SteamBell: case Material::GlassCounter: case Material::OrePickup: case Material::RootTap:
@@ -98,6 +99,7 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     case Material::NeonAmber: case Material::LedWhite: case Material::PhosphorPanel: case Material::ShatterPanel:
     case Material::SignalLamp: case Material::GlowPlug: case Material::AcrylicSheet:
         return Material::Cullet;
+    case Material::DrenchPad: case Material::DrainCord: case Material::CharBoard:
     case Material::OilWick: case Material::SootBed: case Material::StrawBale:
     case Material::Oilcloth: case Material::BitumenRoll: case Material::CastWax:
     case Material::Insulation: case Material::Rubber: case Material::PolymerPanel: case Material::CarbonFibre:
@@ -108,6 +110,7 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     case Material::RawClay: case Material::AdobeBrick: case Material::Sandbag: case Material::WattleAndDaub:
     case Material::LimePlaster: case Material::GypsumBoard: case Material::ChalkBlock: case Material::RichLoam:
     case Material::SpentLoam: case Material::SwollenClay: case Material::RockSaltBlock: case Material::SulfurBlock:
+    case Material::SlipGrout: case Material::AshCement: case Material::Fireclay:
     case Material::FrostBlock: case Material::HydraulicLime: case Material::SandCast:
     case Material::SeaCement: case Material::TemperingClay: case Material::BoilerScale:
     case Material::LimeMortar: case Material::SaltPlaster: case Material::KilnBrick: case Material::Aerogel:

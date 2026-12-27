@@ -31,7 +31,7 @@ struct MaterialDefinition {
     std::uint8_t lateral_flow;
     std::uint8_t viscosity_index;
 };
-inline constexpr std::array<MaterialDefinition, 302> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 310> kMaterialDefinitions{{
     {0U, "empty", 0U, 0U, {8U, 11U, 18U, 255U}, false, true, true, 0U, 0U, 0U, 0U, 0U, false, 0U, 0U},
     {1U, "wall", 1U, 65535U, {82U, 91U, 106U, 255U}, false, true, true, 0U, 0U, 0U, 0U, 0U, false, 0U, 0U},
     {2U, "sand", 2U, 1600U, {222U, 174U, 76U, 255U}, true, true, true, 1U, 0U, 0U, 1U, 1U, true, 0U, 0U},
@@ -334,6 +334,14 @@ inline constexpr std::array<MaterialDefinition, 302> kMaterialDefinitions{{
     {299U, "tick-relay", 1U, 3010U, {135U, 169U, 215U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
     {300U, "drop-glass", 1U, 2440U, {130U, 141U, 209U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
     {301U, "flood-patch", 1U, 1950U, {101U, 177U, 147U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {302U, "fireclay", 1U, 2180U, {187U, 113U, 76U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {303U, "kiln-shelf", 1U, 3130U, {154U, 87U, 66U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {304U, "char-board", 1U, 800U, {164U, 127U, 97U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {305U, "drench-pad", 1U, 930U, {99U, 131U, 168U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {306U, "drain-cord", 1U, 540U, {205U, 194U, 146U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {307U, "slip-grout", 1U, 2110U, {196U, 184U, 154U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {308U, "stitch-plate", 1U, 6400U, {150U, 168U, 173U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {309U, "ash-cement", 1U, 2010U, {130U, 125U, 117U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
 }};
 
 inline constexpr std::array<std::uint8_t, 1> kReservedIds{{10U}};
@@ -659,14 +667,14 @@ inline constexpr std::array<MaterialCapabilities, 512> kCapabilities{{
     {299U, true, true, true, false, false, false},
     {300U, true, true, true, false, false, false},
     {301U, true, true, true, false, false, false},
-    {302U, false, false, false, false, false, false},
-    {303U, false, false, false, false, false, false},
-    {304U, false, false, false, false, false, false},
-    {305U, false, false, false, false, false, false},
-    {306U, false, false, false, false, false, false},
-    {307U, false, false, false, false, false, false},
-    {308U, false, false, false, false, false, false},
-    {309U, false, false, false, false, false, false},
+    {302U, true, true, true, false, false, false},
+    {303U, true, true, true, false, false, false},
+    {304U, true, true, true, false, false, false},
+    {305U, true, true, true, false, false, false},
+    {306U, true, true, true, false, false, false},
+    {307U, true, true, true, false, false, false},
+    {308U, true, true, true, false, false, false},
+    {309U, true, true, true, false, false, false},
     {310U, false, false, false, false, false, false},
     {311U, false, false, false, false, false, false},
     {312U, false, false, false, false, false, false},
@@ -890,8 +898,8 @@ inline constexpr std::array<std::uint8_t, 512> kVisualStateSources{{
     1U, 1U, 2U, 2U, 1U, 1U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 1U, 1U,
     1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U,
     1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U,
-    1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 0U, 0U,
-    0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
+    1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U,
+    1U, 1U, 1U, 1U, 1U, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,

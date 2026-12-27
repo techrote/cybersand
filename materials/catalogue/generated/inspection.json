@@ -256,7 +256,7 @@
       "StateB"
     ]
   },
-  "generator_sha256": "2cc600f72d04e991056060b120e473f82e7bf3f5297f8d02e327e7d4177a00b1",
+  "generator_sha256": "f313cf6464b3a606010c3a00dc3fb61d6cd804208e8cee829af0146d70d80cc2",
   "generator_version": 5,
   "material_keys": [
     {
@@ -1466,6 +1466,38 @@
     {
       "id": 301,
       "key": "cybersand.material.flood-patch"
+    },
+    {
+      "id": 302,
+      "key": "cybersand.material.fireclay"
+    },
+    {
+      "id": 303,
+      "key": "cybersand.material.kiln-shelf"
+    },
+    {
+      "id": 304,
+      "key": "cybersand.material.char-board"
+    },
+    {
+      "id": 305,
+      "key": "cybersand.material.drench-pad"
+    },
+    {
+      "id": 306,
+      "key": "cybersand.material.drain-cord"
+    },
+    {
+      "id": 307,
+      "key": "cybersand.material.slip-grout"
+    },
+    {
+      "id": 308,
+      "key": "cybersand.material.stitch-plate"
+    },
+    {
+      "id": 309,
+      "key": "cybersand.material.ash-cement"
     }
   ],
   "native": {
@@ -2680,35 +2712,35 @@
       },
       {
         "id": 302,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 303,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 304,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 305,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 306,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 307,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 308,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 309,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 310,
@@ -6239,76 +6271,76 @@
         "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 302,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 303,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 304,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 305,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 306,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 307,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 308,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 309,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
         "current_rule": false,
@@ -8137,7 +8169,7 @@
           "target": 4
         }
       ],
-      "allocated_slots": 302,
+      "allocated_slots": 310,
       "reserved_ids": [
         10
       ]
@@ -16659,10 +16691,194 @@
         "state": 1,
         "valid": true,
         "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 2180,
+        "density_motion": 0,
+        "id": 302,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "fireclay",
+        "rgba": [
+          187,
+          113,
+          76,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 3130,
+        "density_motion": 0,
+        "id": 303,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "kiln-shelf",
+        "rgba": [
+          154,
+          87,
+          66,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 800,
+        "density_motion": 0,
+        "id": 304,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "char-board",
+        "rgba": [
+          164,
+          127,
+          97,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 930,
+        "density_motion": 0,
+        "id": 305,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "drench-pad",
+        "rgba": [
+          99,
+          131,
+          168,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 540,
+        "density_motion": 0,
+        "id": 306,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "drain-cord",
+        "rgba": [
+          205,
+          194,
+          146,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 2110,
+        "density_motion": 0,
+        "id": 307,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "slip-grout",
+        "rgba": [
+          196,
+          184,
+          154,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 6400,
+        "density_motion": 0,
+        "id": 308,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "stitch-plate",
+        "rgba": [
+          150,
+          168,
+          173,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 2010,
+        "density_motion": 0,
+        "id": 309,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "ash-cement",
+        "rgba": [
+          130,
+          125,
+          117,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
       }
     ]
   },
-  "normalized_source_sha256": "ac2b91425a97dc08d71e1aeabd4a70d7a720fe179047cda1e48beb6e7de676d8",
+  "normalized_source_sha256": "c7063316ce82fe8b1679c90b1b0b3023b98a5fe503b2ab37d0fd31fd0cc65f74",
   "production_consumer": null,
   "projection_contract": {
     "felt_board_242": "burning -> 255; otherwise state_a damp 1..24 -> 128; otherwise 0",

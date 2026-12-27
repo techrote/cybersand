@@ -42,6 +42,144 @@ case RuleKernel::Expansion: {
 
     switch (material) {
     // ---- ordinary: fuses, fire stops, heat, phase, permeability
+    // Porous stock needs a sustained firing. Quenching before the face
+    // seals leaves chalk rather than a refractory lining.
+    case Material::Fireclay:
+    case Material::CharBoard: {
+        const bool clay = material == Material::Fireclay;
+        if (wet_neighbour()) {
+            if (clay && a >= 96U) return fresh(x, y, Material::ChalkBlock);
+            return a != 0U && put(x, y, material);
+        }
+        const bool hot = workshop_heat() || find_neighbour([&](Material m, auto nx, auto ny) {
+            return m == Material::KilnShelf && state_a(nx, ny) >= 96U;
+        }).has_value();
+        if (!hot && !a) return false;
+        if (!thermal_change_due) return wait();
+        if (!hot) return put(x, y, material, a > 8U ? a-8U : 0U);
+        const unsigned next = a + (clay ? 16U : 32U);
+        if (next < 255U) return put(x, y, material, next);
+        return fresh(x, y, clay ? Material::HeatShieldTile : Material::FireChar);
+    }
+    case Material::KilnShelf: {
+        // The hot axis is horizontal. A wet interruption has priority over
+        // conduction. Each joint costs 16, limiting ignition to ten joints.
+        if (wet_neighbour()) return a != 0U && put(x, y, material);
+        unsigned target = workshop_heat() ? 255U : 0U;
+        for (const auto hx : {x-1, x+1}) {
+            if (cursor.visible(hx, y) != material) continue;
+            const auto heat = state_a(hx, y);
+            if (heat > 16U) target = std::max(target, heat-16U);
+        }
+        if (a == 0U && target == 0U) return false;
+        if (!thermal_change_due) return wait();
+        const auto next = target > a ? std::min(target, a+48U) : std::max(target, a > 8U ? a-8U : 0U);
+        bool changed = next != a && put(x, y, material, next);
+        if (next >= 95U) {
+            if (const auto fuel = find_neighbour([&](Material m, auto nx, auto ny) {
+                    return is_combustible(m) && !state_b(nx, ny);
+                })) {
+                changed = offer_fire(fuel->first, fuel->second, 64U, true) || changed;
+                if (!changed) return wait();
+            }
+        }
+        return changed;
+    }
+    case Material::DrenchPad: {
+        // A charged pad can spend four doses on smouldering timber, oil or
+        // open flame after the pump is removed. It never creates Water mass.
+        if (a) {
+            const auto source = find_neighbour([&](Material m, auto nx, auto ny) {
+                return m == Material::Fire || (is_combustible(m) && state_b(nx, ny));
+            });
+            if (source) {
+                const auto [nx, ny] = *source;
+                const auto m = cursor.visible(nx, ny);
+                const auto product = material_lifecycle::chars(m, state_b(nx, ny)) ? Material::CharredTimber : m;
+                const bool smothered = m == Material::Fire ? fresh(nx, ny, Material::Smoke)
+                    : put(nx, ny, product, material_definition(m).kernel == RuleKernel::Combustible
+                        ? material_lifecycle::with_damp(state_a(nx, ny), material_lifecycle::kDouse)
+                        : state_a(nx, ny));
+                if (!smothered) return wait();
+                (void)put(x, y, material, a > 64U ? a-64U : 0U);
+                return true;
+            }
+        }
+        if (a == 255U || !touching(Material::Water)) return false;
+        if (!thermal_change_due) return wait();
+        return put(x, y, material, std::min(255U, a+32U));
+    }
+    case Material::DrainCord: {
+        // A vented wick dries a row of boards or drains a pad. Closing its
+        // outlet lets the signal decay, even in a loop of neighbouring cords.
+        unsigned vent = cursor.visible(x, y+1) == Material::Empty ? 255U : 0U;
+        for (const auto nx : {x-1, x+1}) {
+            if (cursor.visible(nx, y) != material) continue;
+            const auto other = state_a(nx, y);
+            if (other > 24U) vent = std::max(vent, other-24U);
+        }
+        const auto load = vent ? find_neighbour([&](Material m, auto nx, auto ny) {
+            return (m == Material::DrenchPad && state_a(nx, ny) != 0U) ||
+                (material_definition(m).kernel == RuleKernel::Combustible &&
+                 state_b(nx, ny) == 0U && material_lifecycle::damp_of(state_a(nx, ny)) != 0U);
+        }) : std::nullopt;
+        if (vent == a && !load) return false;
+        if (!thermal_change_due) return wait();
+        bool changed = vent != a && put(x, y, material, vent);
+        if (load && !wet_neighbour()) {
+            const auto [nx, ny] = *load;
+            const auto m = cursor.visible(nx, ny);
+            const auto amount = m == Material::DrenchPad ? 32U : 4U;
+            const auto stored = state_a(nx, ny);
+            changed = put(nx, ny, m, stored > amount ? stored-amount : 0U) || changed;
+        }
+        return changed;
+    }
+    case Material::SlipGrout:
+    case Material::AshCement: {
+        const auto masonry = [](Material m) {
+            return m == Material::RedBrick || m == Material::IndustrialBrick ||
+                   m == Material::Firebrick || m == Material::Concrete ||
+                   m == Material::ReinforcedConcrete || m == Material::KilnBrick ||
+                   m == Material::HeatShieldTile || m == Material::Fireclay;
+        };
+        if (material == Material::SlipGrout) {
+            if (!touching(Material::Water) || cursor.visible(x, y+1) != Material::Empty ||
+                !masonry(cursor.visible(x-1, y+1)) || !masonry(cursor.visible(x+1, y+1))) return false;
+            // Move one unit, never fill a flooded or occupied gap.
+            if (!fresh(x, y+1, Material::Concrete)) return false;
+            (void)put(x, y, Material::Empty);
+            return true;
+        }
+        const bool bed = masonry(cursor.visible(x-1, y)) || masonry(cursor.visible(x+1, y)) ||
+                         masonry(cursor.visible(x, y+1));
+        if (!bed || cursor.visible(x, y-1) != Material::Ash) return a != 0U && put(x, y, material);
+        if (touching(Material::Water)) return a != 255U && put(x, y, material, 255U);
+        if (!a) return false;
+        if (!thermal_change_due) return wait();
+        if (a > 16U) return put(x, y, material, a-16U);
+        if (!fresh(x, y-1, Material::LimeMortar)) return false;
+        (void)put(x, y, material);
+        return true;
+    }
+    case Material::StitchPlate: {
+        // Re-use existing metal crumbs, one grain per repaired support.
+        const auto steel = [](Material m) {
+            return m == Material::SteelPlate || m == Material::PaintedSteel ||
+                   m == Material::BareIron || m == Material::SteelPipe || m == Material::BloomSteel;
+        };
+        const bool seam = cursor.visible(x, y+1) == Material::AlloyFilings &&
+            (steel(cursor.visible(x-1, y+1)) || steel(cursor.visible(x+1, y+1)));
+        const bool heat = seam && !wet_neighbour() && find_neighbour([&](Material m, auto nx, auto ny) {
+            return m == Material::KilnShelf && state_a(nx, ny) >= 95U;
+        }).has_value();
+        if (!heat) return a != 0U && put(x, y, material);
+        if (!thermal_change_due) return wait();
+        if (a < 224U) return put(x, y, material, a+32U);
+        if (!fresh(x, y+1, Material::SteelPlate)) return false;
+        (void)put(x, y, material);
+        return true;
+    }
     case Material::HydraulicLime:
     case Material::SandCast:
     case Material::BoilerScale:

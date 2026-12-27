@@ -70,6 +70,7 @@ smoke-baffle steam-trap salt-screen cullet-chute filings-grate oil-wick ember-sc
 reed-knot salt-fan brick-ivy cinder-cup rust-root silk-pod salt-bladder ash-mat
 oil-float brine-probe frost-stat steam-bell glass-counter ore-pickup root-tap flue-stat
 diode-plate fork-relay coincidence-gate odd-gate seal-relay tick-relay drop-glass flood-patch
+fireclay kiln-shelf char-board drench-pad drain-cord slip-grout stitch-plate ash-cement
 """.split())
 
 CURRENT_MATERIAL_COUNT = len(CURRENT_MATERIAL_NAMES)

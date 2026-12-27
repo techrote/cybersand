@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Stock IDs 254..301. Surface programs and descriptions for the PAINT shelf.
+# Stock IDs 254..309. Surface programs and descriptions for the PAINT shelf.
 const BASE := 254
 const ROWS := [
 	["Hydraulic Lime",0xd3ba8bff,1,"Water sets this joint to Concrete. Dry joints stay workable."], # 0
@@ -51,6 +51,14 @@ const ROWS := [
 	["Tick Relay",0x87a9d7ff,13,"A held left input produces spaced pulses. Release to reset the timer."], # 45
 	["Drop Glass",0x828dd1ff,16,"An adjacent pulse releases a glass floor as Cullet. A nearby inhibitor blocks it."], # 46
 	["Flood Patch",0x65b193ff,24,"Water plus a signal hardens the patch into Glazed Lining. Dry pulses do nothing."], # 47
+	["Fireclay",0xbb714cff,5,"Sustained heat fires this lining to Heat Shield Tile. Dousing it partway spoils the hot clay."], # 48
+	["Kiln Shelf",0x9a5742ff,23,"Run a short level shelf from heat to dry timber or Oil. A break or wet link cuts conduction."], # 49
+	["Char Board",0xa47f61ff,2,"A sacrificial heat barrier. Its exposed face darkens to Fire Char. Water can wash the spent char away."], # 50
+	["Drench Pad",0x6383a8ff,19,"Charge with Water before ignition. Each local quench spends the blue reserve. Brine cannot refill it."], # 51
+	["Drain Cord",0xcdc292ff,2,"Leave air under one end of a horizontal wick. It draws damp from timber and empties a charged pad."], # 52
+	["Slip Grout",0xc4b89aff,1,"Hang over a one-cell gap flanked by masonry. Water triggers a drop into the gap. A wider breach will not hold."], # 53
+	["Stitch Plate",0x96a8adff,14,"Put Alloy Filings immediately below, next to steel. A hot Kiln Shelf touching the plate welds the grain into Steel Plate."], # 54
+	["Ash Cement",0x827d75ff,24,"Hold Ash on top beside masonry. Wet the binder, then drain to set that ash into Lime Mortar."], # 55
 ]
 
 

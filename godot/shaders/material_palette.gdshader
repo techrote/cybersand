@@ -346,7 +346,7 @@ bool is_water_like(int id) {
 
 bool is_fuel(int id) {
 	return id == 7 || id == 11 || id == 16 || id == 27 || id == 46 || id == 47 || id == 26
-		|| (id >= 81 && id <= 97);
+		|| (id >= 81 && id <= 97) || id == 243;
 }
 
 // Volume, edge and contact shading from the shared neighbour IDs plus, for
@@ -495,6 +495,7 @@ BuildGeometry default_build_geometry(vec2 pixel) {
 // and falls to zero: a bright front when it catches, then ember cracks in char.
 // Spans mirror fuel_profile().burn in material_lifecycle.hpp.
 float fuel_burn_span(int id) {
+	if (id == 243) return 240.0;
 	if (id == 47 || id == 86 || id == 89 || (id >= 92 && id <= 94)) return 72.0;
 	if (id == 90 || id == 91 || id == 97) return 120.0;
 	if ((id >= 83 && id <= 85) || id == 95 || id == 96 || id == 136) return 240.0;
@@ -3467,7 +3468,7 @@ uniform bool finish_enabled = false;
 uniform sampler2D finish_texture : filter_nearest, repeat_disable;
 uniform sampler2D finish_lut : filter_nearest, repeat_disable;
 const int FIRST_STATE_LOOK = 198;
-const int LAST_STATE_LOOK = 301;            // unallocated IDs above it keep the magenta error colour
+const int LAST_STATE_LOOK = 309;            // unallocated IDs above it keep the magenta error colour
 
 vec4 look_texel(int row, int texel) {
 	return texelFetch(finish_lut, ivec2(texel, row), 0);
@@ -3657,6 +3658,22 @@ vec4 look_colour(int row, int material_id, float condition, vec2 pixel, ivec4 ne
 		float amount = clamp((condition * 255.0 - range.x) / (range.y - range.x), 0.0, 1.0);
 		colour.rgb = mix(colour.rgb, live.rgb * (0.86 + tone * 0.14), amount * 0.85);
 		colour.rgb += live.rgb * live.a * amount * 0.55;
+	}
+	if (material_id >= 302 && material_id <= 309) {
+		// The state texture is an observation of physical charge, moisture
+		// and firing. A finish only changes the dry face underneath.
+		if (material_id == 304) {
+			float scorch = smoothstep(0.06,0.9,condition + tone * 0.12);
+			colour.rgb = mix(colour.rgb,vec3(0.09,0.055,0.042),scorch);
+		} else if (material_id == 302 || material_id == 303 || material_id == 308) {
+			float glow = smoothstep(0.0,0.96,condition);
+			colour.rgb = mix(colour.rgb,vec3(1.28,0.28,0.055)*(1.0 + tone*0.26),glow);
+			colour.rgb += vec3(0.4,0.47,0.13)*smoothstep(0.75,1.0,condition);
+		} else {
+			vec3 wet = material_id == 306 ? vec3(0.36,0.92,0.75) : vec3(0.09,0.41,0.73);
+			colour.rgb = mix(colour.rgb,wet*(1.0+tone*0.25),condition*0.81);
+		}
+		return colour;
 	}
 	if (material_id >= 254) {
 		float phase = condition * 3.0;

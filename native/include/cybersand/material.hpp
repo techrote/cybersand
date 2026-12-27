@@ -321,6 +321,14 @@ enum class Material : std::uint16_t {
     TickRelay = 299,
     DropGlass = 300,
     FloodPatch = 301,
+    Fireclay = 302,
+    KilnShelf = 303,
+    CharBoard = 304,
+    DrenchPad = 305,
+    DrainCord = 306,
+    SlipGrout = 307,
+    StitchPlate = 308,
+    AshCement = 309,
 };
 
 enum class MaterialState : std::uint8_t {
@@ -410,7 +418,7 @@ struct MaterialDefinition {
     std::uint8_t viscosity_index;
 };
 
-inline constexpr std::array<MaterialDefinition, 302> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 310> kMaterialDefinitions{{
     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
@@ -1025,6 +1033,22 @@ inline constexpr std::array<MaterialDefinition, 302> kMaterialDefinitions{{
      RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"flood-patch", MaterialState::Solid, 1950, {101,177,147,255}, false, true, true,
      RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"fireclay", MaterialState::Solid, 2180, {187,113,76,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"kiln-shelf", MaterialState::Solid, 3130, {154,87,66,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"char-board", MaterialState::Solid, 800, {164,127,97,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"drench-pad", MaterialState::Solid, 930, {99,131,168,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"drain-cord", MaterialState::Solid, 540, {205,194,146,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"slip-grout", MaterialState::Solid, 2110, {196,184,154,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"stitch-plate", MaterialState::Solid, 6400, {150,168,173,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"ash-cement", MaterialState::Solid, 2010, {130,125,117,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
 [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
@@ -1046,7 +1070,7 @@ inline constexpr std::array<MaterialDefinition, 302> kMaterialDefinitions{{
 }
 
 inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
-inline constexpr Material kLastMaterial = Material::FloodPatch;
+inline constexpr Material kLastMaterial = Material::AshCement;
 static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
 
 // The currently allocated pages cover two 256-row texture banks. Storage and
@@ -1054,5 +1078,6 @@ static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitio
 inline constexpr std::size_t kMaterialCapacity = 512;
 static_assert(kMaterialDefinitions.size() <= kMaterialCapacity);
 static_assert(sizeof(Material) == 2);
+static_assert(static_cast<std::uint16_t>(kLastMaterial) < 4096U);
 
 }  // namespace cybersand

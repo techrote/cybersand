@@ -30,6 +30,7 @@ inline constexpr std::uint16_t kWoodFireLifetime = 48;
 struct Corrosion { std::uint8_t threshold, cost; };
 [[nodiscard]] constexpr Corrosion corrosion(Material target) noexcept {
     switch (target) {
+    case Material::Fireclay: case Material::KilnShelf: case Material::AshCement:
     case Material::KilnBrick: case Material::RedBrick: case Material::IndustrialBrick: case Material::Cobblestone:
     case Material::MossyCobblestone: case Material::WetCobblestone: case Material::TerracottaTile:
         return {127, 44};
@@ -38,7 +39,7 @@ struct Corrosion { std::uint8_t threshold, cost; };
     case Material::CeramicTile: case Material::Glass: case Material::GlassBlock:
     case Material::FrostedGlass: case Material::StainedGlass: case Material::DarkGlass:
         return {63, 72};
-    case Material::TripBolt: case Material::FireDoor:
+    case Material::StitchPlate: case Material::TripBolt: case Material::FireDoor:
     case Material::ReinforcedConcrete: case Material::Firebrick: case Material::SteelPlate:
     case Material::PaintedSteel: case Material::SteelPipe: case Material::CorrugatedSteel:
     case Material::WroughtIron: case Material::GoldLeaf:
@@ -119,7 +120,10 @@ static_assert(fuel_profile(Material::Wood).burn == 200 && fuel_profile(Material:
 [[nodiscard]] constexpr bool chars(Material material, std::uint8_t burn_left) noexcept {
     return (material == Material::Wood || material == Material::OakTimber || material == Material::PitchPine ||
             (material >= Material::PinePlanks && material <= Material::CedarShingles)) &&
-           burn_left * 4U <= fuel_profile(material).burn * 3U;
+           // Thin or resinous faces leave a permanent scorch earlier.
+           (material == Material::PitchPine || material == Material::Plywood || material == Material::PinePlanks
+                ? burn_left * 8U <= fuel_profile(material).burn * 7U
+                : burn_left * 4U <= fuel_profile(material).burn * 3U);
 }
 
 struct FireOffer { bool lights = false; bool dries = false; };
