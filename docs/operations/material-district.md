@@ -29,6 +29,24 @@ launcher entry opens Workbench automatically. Choose a new name for a start befo
 **Test copy** and **Return** for a disposable run. Simulation ends the
 current paint history, so try Undo before pressing Play.
 
+### Open the three Places maps
+
+Use **Maps** or open the numbered launcher. Each starts paused in Observer.
+The coordinates below are canvas cells from the top left, sky included.
+Zoom in with the wheel. In Studio, **Rulers** shows the cell coordinates.
+
+| Windows launcher | Try it |
+|---|---|
+| **9 Caldera Works** | With Reactions on, zoom below the big red girder. Use the **Spark** brush at radius 0 on (1028, 698), just above the switch under the handwheel. Press **P**. The shutter retracts, the reservoir spills into the lava and fresh stone forms at the lip. |
+| **10 Last Shelter** | Wait for **Breakable · live**. Use **Click blasts** with radius 7. On row 620 hit x 1938, 2019 and 2101 to cut the three straps under the bunker. Press **P** and watch the wet ward above the suspended camp. |
+| **11 R and D Tower** | In **R&D Tower**, use **Click blasts** with radius 20. On row 522 hit the diagonal and four uprights at x 751, 820, 948, 1076 and 1148. Press **P** and watch the upper offices settle onto the labs. |
+
+**Again** resets a breakable map. For a permanent repair choose **Reactions**
+when opening the map, or turn Breakable off to restore the editable start.
+Save a copy before running. **My starts** reopens your cells and layers.
+**GEN Places** carries the [original site recipe](../systems/gen-places.md#which-editable-maps-use-places)
+for a deliberate redraw. The local GEN brush is separate.
+
 ### Return to a layered job
 
 In **1 Workbench → Maps → My starts → Workshop**, choose **Open start**.

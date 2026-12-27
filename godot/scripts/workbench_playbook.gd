@@ -17,8 +17,8 @@ const GROUPS := ["All activities","Travel","Machinery","Flight","Rescue","Painti
 # editable map as the confirmation dialog. Each illustration leads to another.
 const MATERIAL_MAPS := {
 	"caldera":["Painting · Machinery","bunker","Zoom in under the valve wheel. Paint a Spark above the brass switch at 1028, 698 and press P. Restore start closes the shutter."],
-	"bunker":["Structures · Painting","tower","With Breakable live, sever the hangers at row 620 from 1937 to 2102. Watch the camp fall towards the underground lake. Again resets the shell."],
-	"tower":["Structures · Machinery","caldera","With Breakable live, take out the diagonal and the four uprights across row 522 from 725 to 1170. Use Again to try a smaller cut."],
+	"bunker":["Structures · Painting","tower","Click blasts, radius 7. Sever the hangers on row 620 at x 1938, 2019 and 2101. Press P and watch the camp above the lake. Again resets the shell."],
+	"tower":["Structures · Machinery","caldera","Click blasts, radius 20. Hit the brace and four uprights on row 522 at x 751, 820, 948, 1076 and 1148. Press P to run or Again to reset."],
 	"stockworks":["Painting · Machinery","assay","Watch the three recovery screens. Use Pick in Paint to copy a grate with its finish. Try fresh water on the salt sensor."],
 	"district":["Travel · Painting","assay","Use Next seed to vary the crossing. Keep recipe, then drive Scout past Rinse to compare the wet and dry nursery beds."],
 	"tidemill":["Structures · Machinery","district","Choose Click blasts. Open the drain first, then cut one support at a time. Use Again to try a different order."],
