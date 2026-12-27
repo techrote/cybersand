@@ -86,6 +86,14 @@ runtime, including exact equality after driving three actors, cutting
 the hopper and reopening. The mixed-actor hand-back, Pilot UI, Tuning,
 Goal, Scene Composer and Lockflight checks passed again.
 
+A new course added after a placement must distinguish the automatically
+split legacy field from an explicit Pilot + start choice. The Windows
+headless `test_workbench_test_play.gd` at `9d5657f308` started boat #1
+instead of Scout #2 and missed both gates. With the split field removed
+from the staged course, Scout #2 cleared the crest at step 10 and
+handed control to boat #1 at step 17. This projection leaves the editor
+and any deliberately chosen starting ID intact.
+
 ### Windows authoring evidence
 
 On 26 December 2026 the Windows Vulkan evaluator with the code in
