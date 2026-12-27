@@ -1,0 +1,213 @@
+// These fixtures use the same one-cell contacts as the authored workshop.
+// Enclose a liquid when testing its effect on stationary stock so that
+// draining the fixture cannot masquerade as a missing reaction.
+void workshop_construction() {
+    using M = Material;
+    namespace mm = material_mechanical;
+    for (int i = 238; i <= 253; ++i) {
+        const auto stock = static_cast<M>(i);
+        CHECK(mm::structural_supported(stock) == (i < 246 || i > 249));
+        CHECK((mm::crumb(stock) == M::Empty) == (i >= 246 && i <= 249));
+    }
+    CHECK(mm::crumb(M::PitchPine) == M::Ash && mm::crumb(M::FeltBoard) == M::Ash);
+    CHECK(mm::crumb(M::TemperedPane) == M::Cullet && mm::crumb(M::TripBolt) == M::AlloyFilings);
+    for (const auto liquid : {M::Water, M::Brine, M::Empty}) {
+        auto w = world();
+        fill(w, 12, 20, 32, 8, M::Wall);
+        w.set(16, 24, M::LimeMortar);
+        w.set(24, 24, M::SaltPlaster);
+        w.set(32, 24, M::KilnBrick);
+        w.set(40, 24, M::TemperedPane);
+        for (int x = 16; x <= 40; x += 8) w.set(x - 1, 24, liquid);
+        run(w, 1);
+        CHECK(w.get(32, 24) == (liquid == M::Empty ? M::KilnBrick : M::RawClay));
+        run(w, 259);
+        CHECK(w.get(16, 24) == M::LimeMortar && (w.stored_state_a(16, 24) == 255U) == (liquid == M::Water));
+        CHECK(w.get(24, 24) == (liquid == M::Water ? M::Dust : liquid == M::Brine ? M::RockSaltBlock : M::SaltPlaster));
+        // With the pour left in place Water's existing RawClay reaction follows.
+        CHECK(w.get(32, 24) == (liquid == M::Water ? M::Paste : liquid == M::Brine ? M::RawClay : M::KilnBrick));
+        CHECK(w.get(40, 24) == M::TemperedPane);
+        w.set(15, 24, M::Empty);
+        run(w, 280);
+        CHECK(w.get(16, 24) == (liquid == M::Water ? M::Concrete : M::LimeMortar));
+    }
+    for (const bool hot : {false, true}) {
+        auto w = world();
+        fill(w, 8, 16, 32, 8, M::Wall);
+        w.set(16, 20, M::TemperedPane);
+        w.set(24, 20, M::FireDoor);
+        w.set(32, 20, M::KilnBrick);
+        if (hot) for (int x = 16; x <= 32; x += 8) w.set(x - 1, 20, M::Fire);
+        run(w, 36);
+        CHECK(w.get(16, 20) == M::TemperedPane && (w.stored_state_a(16, 20) >= 96U) == hot);
+        CHECK(w.get(24, 20) == (hot ? M::Firebrick : M::FireDoor));
+        CHECK(w.get(32, 20) == (hot ? M::CeramicTile : M::KilnBrick));
+        w.set(15, 20, M::Water);
+        run(w, 4);
+        CHECK(w.get(16, 20) == (hot ? M::Cullet : M::TemperedPane));
+        if (hot) CHECK(w.stored_state_a(16, 20) == 240U);
+    }
+    auto tile = world();
+    fill(tile, 16, 20, 8, 8, M::Wall);
+    tile.set(20, 24, M::QuenchTile);
+    for (int i = 0; i < 5; ++i) {
+        tile.set(19, 24, M::Fire);
+        run(tile, 3);
+        CHECK(tile.get(19, 24) == (i == 4 ? M::Fire : M::Smoke));
+        CHECK(tile.stored_state_a(20, 24) == (i >= 3 ? 0 : 255 - (i + 1) * 64));
+    }
+    tile.set(19, 24, M::Water);
+    run(tile, 140);
+    CHECK(tile.stored_state_a(20, 24) == 255U && tile.get(19, 24) == M::Water);
+}
+void workshop_burns() {
+    using M = Material;
+    for (const auto stock : {M::Wood, M::FeltBoard, M::PitchPine}) {
+        auto w = world();
+        fill(w, 10, 26, 24, 10, M::Wall);
+        fill(w, 18, 30, 10, 1, stock);
+        w.set(17, 30, M::Water);
+        run(w, 24);
+        CHECK(w.stored_state_a(18, 30) == 24U && (w.stored_state_a(21, 30) == 6U) == (stock == M::FeltBoard));
+        CHECK(w.stored_state_a(22, 30) == 0U);
+        if (stock == M::FeltBoard) CHECK(project_visual_state(stock, 24, 0) == 128U);
+        w.set(17, 30, M::Fire);
+        run(w, 32);
+        CHECK(w.stored_state_b(18, 30) == 0U);
+        w.set(17, 30, M::Wall);
+        run(w, 230);
+        CHECK(w.stored_state_a(18, 30) == 0U);
+        w.set(17, 30, M::Fire);
+        run(w, 36);
+        CHECK(w.stored_state_b(18, 30) > 0U && w.stored_state_b(19, 30) > 0U);
+        if (stock == M::PitchPine) CHECK(w.stored_state_b(18, 30) > 200U);
+        w.set(17, 30, M::Brine);
+        run(w, 10);
+        CHECK(w.stored_state_b(18, 30) == 0U && w.stored_state_a(18, 30) != 0U);
+    }
+    for (const auto coolant : {M::Water, M::Brine}) {
+        auto w = world();
+        fill(w, 10, 20, 12, 6, M::Wall);
+        w.set(15, 22, M::Fire); w.set(14, 22, coolant); w.set(16, 22, M::PitchPine);
+        run(w, 8);
+        CHECK(w.get(15, 22) == M::Smoke && w.stored_state_b(16, 22) == 0U);
+        CHECK(w.get(14, 22) == (coolant == M::Water ? M::Steam : M::Brine));
+    }
+}
+void workshop_roots() {
+    using M = Material;
+    for (const auto bed : {M::RedBrick, M::IndustrialBrick, M::Concrete}) {
+        auto w = world();
+        fill(w, 10, 35, 30, 2, bed);
+        w.set(15, 34, M::DockMoss); w.set(14, 34, M::Water); w.set(13, 34, M::Wall);
+        w.set(20, 33, M::LanternCap); w.set(21, 33, M::MemoryMesh);
+        run(w, 600);
+        const bool valid = bed != M::Concrete;
+        CHECK(count(w, M::DockMoss) == (valid ? 11 : 1));
+        CHECK((w.stored_state_b(20, 33) == 255U) == valid);
+        CHECK((w.stored_state_b(21, 33) != 0U) == valid);
+        w.set(17, 34, M::Glass);
+        run(w, 600);
+        CHECK(w.stored_state_b(20, 34) == 0U && w.stored_state_b(20, 33) == 0U && w.get(17, 34) == M::Glass);
+    }
+    for (const auto liquid : {M::Water, M::Brine}) {
+        auto w = world();
+        fill(w, 10, 18, 5, 2, M::RedBrick);
+        fill(w, 10, 20, 2, 2, M::Wall);
+        w.set(11, 19, liquid); w.set(12, 20, M::SaltVine);
+        run(w, 640);
+        CHECK(count(w, M::SaltVine) == (liquid == M::Brine ? 13 : 1));
+        w.set(11, 19, M::Wall);
+        run(w, 720);
+        CHECK(w.stored_state_b(12, 32) == 0U);
+    }
+    for (const auto bed : {M::Ash, M::Concrete}) {
+        auto w = world();
+        fill(w, 10, 35, 10, 3, M::Wall);
+        w.set(15, 35, bed); w.set(15, 34, M::AshFern);
+        // The powder rises and Water occupies the lower half of the pocket.
+        w.set(13, 34, M::Wall); w.set(14, 34, M::Water);
+        run(w, 520);
+        CHECK(count(w, M::AshFern) == (bed == M::Ash ? 11 : 1));
+        if (bed == M::Ash) CHECK(w.get(13, 28) == M::AshFern && w.get(17, 28) == M::AshFern);
+    }
+}
+void workshop_circuits() {
+    using M = Material;
+    for (int variant = 0; variant < 5; ++variant) {
+        auto w = world();
+        fill(w, 12, 24, 14, 10, M::Wall);
+        w.set(17, 28, M::FloatSwitch); w.set(18, 28, M::SparkFuse);
+        w.set(19, 28, M::TripBolt); w.set(19, 29, M::SignalLamp);
+        if (variant == 1) w.set(18, 28, M::Glass);
+        if (variant == 2) w.set(20, 28, M::InhibitorCell);
+        if (variant == 3) w.set(16, 28, M::Water);
+        if (variant == 4) w.set(16, 28, M::Brine);
+        if (variant == 1 || variant == 2) w.set(16, 28, M::Water);
+        run(w, 12);
+        CHECK((w.stored_state_b(17, 28) == 255U) == (variant != 0));
+        CHECK((w.stored_state_b(19, 28) == 255U) == (variant >= 3));
+        run(w, 48);
+        CHECK(w.get(19, 28) == (variant >= 3 ? M::AlloyFilings : M::TripBolt));
+        if (variant >= 3) CHECK(w.stored_state_a(19, 28) == 253U && w.stored_state_b(18, 28) == 48U);
+        w.set(16, 28, M::Wall); w.set(19, 28, M::TripBolt);
+        run(w, 40);
+        CHECK(w.stored_state_b(17, 28) == 0U);
+        w.set(16, 28, M::Water);
+        run(w, 60);
+        if (variant >= 3) CHECK(w.get(19, 28) == M::TripBolt);
+    }
+    auto w = world();
+    fill(w, 10, 24, 14, 10, M::Wall);
+    w.set(17, 28, M::SmokeEye); w.set(18, 28, M::Synaptech); w.set(19, 28, M::MemoryMesh);
+    w.set(17, 29, M::Smoke);
+    run(w, 40);
+    CHECK(w.stored_state_b(19, 28) == 0U);
+    w.set(17, 27, M::Smoke);
+    run(w, 40);
+    CHECK(w.stored_state_b(17, 28) == 48U && w.stored_state_b(19, 28) != 0U);
+    w.set(17, 27, M::Wall);
+    run(w, 10);
+    CHECK(w.stored_state_b(17, 28) == 0U);
+}
+void workshop_id_width() {
+    using M = Material;
+    using namespace material_mechanical;
+    static_assert(sizeof(Material) == 2 && sizeof(detail::PrecisionStorage) == 8);
+    static_assert(!valid_material(302) && !valid_material(65535));
+    // Boiler Scale and Straw Bale occupy different pages from Empty and Water.
+    // Every wide stock must enter a real World without wrapping into old rules.
+    auto w = world();
+    for (int i = 254; i < 302; ++i) {
+        const auto m = static_cast<M>(i);
+        w.set(i - 244, 27, m);
+        CHECK(w.get(i - 244, 27) == m && w.quantity_ledger().material_cells[i] == 1U);
+        CHECK(MaterialRules::is_hard_surface(m) == (i < 278 || i > 285));
+        CHECK(!MaterialRules::has_pair_reactions(m));
+        CHECK(!MaterialRules::pair_reaction(M::Fire, m, 0).has_value());
+        CHECK(project_visual_state(m, 198U, 0U) == 198U);
+    }
+    CHECK(w.quantity_ledger().material_cells[static_cast<unsigned>(M::Water)] == 0U);
+    CHECK(w.quantity_ledger().material_cells[static_cast<unsigned>(M::Empty)] == 0U);
+    for (const auto m : {M::CopperLaminate, M::DropGlass, M::BloomSteel, M::SootBed, M::FloodPatch}) {
+        const auto id = static_cast<std::uint16_t>(m);
+        CHECK(crumb_origin(m) == id && w.set_cell_state(id - 244, 33, crumb(m), id, crumb_state(m)));
+        CHECK(project_visual_state(crumb(m), id, crumb_state(m)) != 0U);
+    }
+    const auto bytes = w.save_physical_state();
+    const auto restored = World::restore_physical_state(WorldConfig{}, bytes);
+    CHECK(w.physical_state_hash() == restored->physical_state_hash());
+    for (int i = 254; i < 302; ++i) CHECK(restored->get(i - 244, 27) == static_cast<M>(i));
+    CHECK(restored->stored_state_a(56, 33) == 300U);
+    // Copying a high stock must not materialize the unrelated low byte.
+    auto c = world();
+    fill(c, 18, 26, 7, 7, M::Wall);
+    c.set(21, 29, M::Cloner);
+    c.set(20, 29, M::OilFloat);
+    c.set(22, 29, M::Empty);
+    run(c, 20);
+    CHECK(c.get(22, 29) == M::OilFloat);
+}
+void workshop() {
+    workshop_construction(); workshop_burns(); workshop_roots(); workshop_circuits(); workshop_id_width();
+}

@@ -12,8 +12,8 @@ inline constexpr unsigned kHearthActs = 60U;    // heat at which a Hearthstone l
 // A live pulse that any receiver may read from its own side. Spark and Metal are power;
 // the rest is information. Synaptech, Memory Mesh, Shutter, Lamp and Plug all use this.
 [[nodiscard]] constexpr bool signals(Material m, std::uint16_t a, std::uint8_t b) noexcept {
+    if (m >= Material::OilFloat && m <= Material::TickRelay) return a >= 240U;
     switch (m) {
-        case Material::Compound: return b >= 32U && b < 48U && a >= 240U;
         case Material::Spark: return true;
         case Material::Metal: case Material::ConductiveGranules: return b != 0U;
         case Material::PulseCell: return b >= 23U;
@@ -27,7 +27,7 @@ inline constexpr unsigned kHearthActs = 60U;    // heat at which a Hearthstone l
 }
 // The appended emitters only, for the older receivers' own predicates.
 [[nodiscard]] constexpr bool appended_signal(Material m, std::uint16_t a, std::uint8_t b) noexcept {
-    if (m == Material::Compound) return signals(m, a, b);
+    if (m >= Material::OilFloat && m <= Material::TickRelay) return signals(m, a, b);
     return ((m >= Material::DelayCell && m <= Material::LoadCell) ||
             m == Material::LatchRelay || (m >= Material::LanternCap && m <= Material::SmokeEye)) &&
            a != 0U && a <= kPulse;
@@ -35,7 +35,8 @@ inline constexpr unsigned kHearthActs = 60U;    // heat at which a Hearthstone l
 [[nodiscard]] constexpr bool obeys_inhibitor(Material m) noexcept {
     return (m >= Material::DelayCell && m <= Material::SignalLamp && m != Material::ShutterSlat) ||
            m == Material::LatchRelay || m == Material::TrellisBud ||
-           (m >= Material::DockMoss && m <= Material::Compound);
+           (m >= Material::DockMoss && m <= Material::TripBolt) ||
+           (m >= Material::ReedKnot && m <= Material::FloodPatch);
 }
 [[nodiscard]] constexpr bool flashes(Material m) noexcept {
     return m == Material::Gunpowder || m == Material::Dust || m == Material::Seed || m == Material::FuelGas ||

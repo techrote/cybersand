@@ -268,7 +268,7 @@
             if (!lateral_due(material,x,y,effects)) return false;
             if (try_lateral(material,x,y,direction,false,effects)) return true;
             if (config_.transport_policy.configured &&
-                config_.transport_policy.horizontal_for(static_cast<std::uint8_t>(material)) == 1) return false;
+                config_.transport_policy.horizontal_for(static_cast<std::uint16_t>(material)) == 1) return false;
             return try_lateral(material,x,y,-direction,false,effects);
         };
 

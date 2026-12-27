@@ -45,11 +45,11 @@ namespace cybersand::object_shard {
 }
 // Weight in cells of concrete. Steel is about three, timber a third, water not quite a half.
 [[nodiscard]] constexpr float strain_weight(Material m) noexcept {
-    return static_cast<float>(kMaterialDefinitions[static_cast<std::uint8_t>(m)].density) / 2400.F;
+    return static_cast<float>(kMaterialDefinitions[static_cast<std::uint16_t>(m)].density) / 2400.F;
 }
 
 // The same for every material, worked out once.
-struct StrainTable { std::array<float, 256> strength{}, weight{}, loose{}; std::array<std::uint8_t, 256> carries{}; };
+struct StrainTable { std::array<float, kMaterialCapacity> strength{}, weight{}, loose{}; std::array<std::uint8_t, kMaterialCapacity> carries{}; };
 inline constexpr StrainTable kStrain = [] {
     StrainTable t;
     for (std::size_t i = 0; i < kMaterialDefinitions.size(); ++i) {
@@ -170,24 +170,24 @@ private:
             const auto bx = static_cast<std::int64_t>(i % static_cast<std::uint32_t>(wide_)), by = static_cast<std::int64_t>(i / static_cast<std::uint32_t>(wide_));
             b.loose = read(x_ + bx * kBlock, y_ + by * kBlock, cells);
             // Most of what is awake only moved something loose: the parts of the block are as they were.
-            std::uint64_t sum = 1469598103934665603ULL; for (const auto m : cells) sum = (sum ^ (kStrain.carries[static_cast<std::uint8_t>(m)] != 0U ? static_cast<std::uint8_t>(m) : 0U)) * 1099511628211ULL;
+            std::uint64_t sum = 1469598103934665603ULL; for (const auto m : cells) sum = (sum ^ (kStrain.carries[static_cast<std::uint16_t>(m)] != 0U ? static_cast<std::uint16_t>(m) : 0U)) * 1099511628211ULL;
             if (sum == b.sum) continue;
             b.sum = sum;
             b.part.fill(0U); b.parts = 0U; b.weight.fill(0.F); b.strength.fill(0.F);
             std::array<std::uint8_t, 64> stack;
             for (std::uint8_t s = 0; s < 64U; ++s) {
-                if (b.part[s] != 0U || kStrain.carries[static_cast<std::uint8_t>(cells[s])] == 0U) continue;
+                if (b.part[s] != 0U || kStrain.carries[static_cast<std::uint16_t>(cells[s])] == 0U) continue;
                 // A block with more than four separate parts gives its smallest scraps to the last one.
                 const auto part = b.parts < 4U ? ++b.parts : std::uint8_t{4};
                 std::size_t n = 0; float strength = b.strength[part - 1U] > 0.F ? b.strength[part - 1U] : 1.0e9F;
                 stack[n++] = s; b.part[s] = part;
                 while (n != 0U) {
                     const auto c = stack[--n]; const int cx = c & 7, cy = c >> 3;
-                    b.weight[part - 1U] += kStrain.weight[static_cast<std::uint8_t>(cells[c])]; strength = std::min(strength, kStrain.strength[static_cast<std::uint8_t>(cells[c])]);
+                    b.weight[part - 1U] += kStrain.weight[static_cast<std::uint16_t>(cells[c])]; strength = std::min(strength, kStrain.strength[static_cast<std::uint16_t>(cells[c])]);
                     const auto visit = [&](int nx, int ny) {
                         if (nx < 0 || ny < 0 || nx > 7 || ny > 7) return;
                         const auto q = static_cast<std::uint8_t>(ny * 8 + nx);
-                        if (b.part[q] == 0U && kStrain.carries[static_cast<std::uint8_t>(cells[q])] != 0U) { b.part[q] = part; stack[n++] = q; }
+                        if (b.part[q] == 0U && kStrain.carries[static_cast<std::uint16_t>(cells[q])] != 0U) { b.part[q] = part; stack[n++] = q; }
                     };
                     visit(cx - 1, cy); visit(cx + 1, cy); visit(cx, cy - 1); visit(cx, cy + 1);
                 }

@@ -10,7 +10,7 @@ namespace {
 
 [[nodiscard]] bool behaviour_set_contains(const MaterialSet& set, Material m) noexcept {
     const auto id = static_cast<unsigned>(m);
-    if (id < 256U && ((set.bits[id >> 6U] >> (id & 63U)) & 1U) != 0U) return true;
+    if (id < kMaterialCapacity && ((set.bits[id >> 6U] >> (id & 63U)) & 1U) != 0U) return true;
     if (set.classes == 0U || m == Material::Empty) return false;
     const auto state = MaterialRules::descriptor(m).state;
     return ((set.classes & kClassHot) != 0U && is_hot(m)) ||
@@ -29,11 +29,11 @@ constexpr std::array<std::array<std::int64_t, 2>, 4> kBehaviourStep{{{1, 0}, {0,
 bool World::set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t count) noexcept {
     if (tick_failed_ || tick_in_progress_ || count > kMaxBehaviourProfiles ||
         (count != 0U && (profiles == nullptr || object_shard_mutations_ != nullptr))) return false;
-    std::array<std::uint8_t, 256> slots{};
+    std::array<std::uint8_t, kMaterialCapacity> slots{};
     slots.fill(kNoBehaviour);
     const auto valid_set = [](const MaterialSet& set) {
         if ((set.classes & 128U) != 0U) return false;
-        for (unsigned id = 0; id < 256U; ++id)
+        for (unsigned id = 0; id < kMaterialCapacity; ++id)
             if (((set.bits[id >> 6U] >> (id & 63U)) & 1U) != 0U && !valid_material(static_cast<std::uint16_t>(id))) return false;
         return true;
     };
@@ -41,7 +41,7 @@ bool World::set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t
     constexpr std::uint16_t life = kBehaveMetabolise | kBehaveReplicate;
     for (std::size_t i = 0; i < count; ++i) {
         const auto& p = profiles[i];
-        const auto id = static_cast<std::uint8_t>(p.material);
+        const auto id = static_cast<std::uint16_t>(p.material);
         if (p.material == Material::Empty || p.material == Material::Water || !valid_material(static_cast<std::uint16_t>(id)) ||
             slots[id] != kNoBehaviour || p.primitives == 0U || (p.primitives & ~1023U) != 0U ||
             (sand_wetting_enabled_ && absorbs_anything(p.material))) return false;
@@ -54,7 +54,7 @@ bool World::set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t
             !valid_set(p.attract) || !valid_set(p.repel) || !valid_set(p.deposit_at) ||
             !valid_set(p.food) || !valid_set(p.replicate_into) || !valid_set(p.grow_into) || !valid_set(p.hug_set)) return false;
         for (const auto m : {p.signal_product, p.carry, p.food_waste, p.remains, p.grow_end})
-            if (!valid_material(static_cast<std::uint8_t>(m)) || m == Material::Water) return false;
+            if (!valid_material(static_cast<std::uint16_t>(m)) || m == Material::Water) return false;
         if (p.refractory > 253U || p.span == 255U || p.pickup_max_neighbours > 4U ||
             p.move_chance_log2 > 7U || p.turn_chance_log2 > 7U || p.pickup_chance_log2 > 7U ||
             p.starve_chance_log2 > 7U || p.clump_slide_log2 > 7U || p.grow_chance_log2 > 7U ||
@@ -77,7 +77,7 @@ bool World::set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t
     // Cargo stores one ordinary grain, not another profile's private state.
     for (std::size_t i = 0; i < count; ++i)
         if ((profiles[i].primitives & kBehaveCarry) != 0U &&
-            slots[static_cast<std::uint8_t>(profiles[i].carry)] != kNoBehaviour) return false;
+            slots[static_cast<std::uint16_t>(profiles[i].carry)] != kNoBehaviour) return false;
     // A conversion cannot erase a configured carrier's compact cargo bit.
     for (std::size_t i = 0; i < count; ++i) if ((profiles[i].primitives & kBehaveCarry) != 0U)
         for (std::size_t j = 0; j < count; ++j) {
@@ -85,7 +85,7 @@ bool World::set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t
             if (behaviour_set_contains(p.food, m) || behaviour_set_contains(p.replicate_into, m) ||
                 behaviour_set_contains(p.signal_target, m) || behaviour_set_contains(p.grow_into, m)) return false;
         }
-    std::array<bool, 256> changed{};
+    std::array<bool, kMaterialCapacity> changed{};
     bool any_changed = false;
     for (std::size_t id = 0; id < slots.size(); ++id) {
         const auto old = behaviour_slots_[id], next = slots[id];
@@ -99,7 +99,7 @@ bool World::set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t
     for (const auto& [coord, chunk] : chunks_) {
         (void)coord;
         for (const auto& cell : chunk->cells)
-            if (changed[static_cast<std::uint8_t>(cell.material_value())]) return false;
+            if (changed[static_cast<std::uint16_t>(cell.material_value())]) return false;
     }
     std::shared_ptr<const std::vector<BehaviourProfile>> candidate;
     try {
@@ -116,13 +116,13 @@ bool World::set_behaviour_profiles(const BehaviourProfile* profiles, std::size_t
 std::size_t World::behaviour_profile_count() const noexcept { return behaviour_profile_count_; }
 
 std::uint16_t World::behaviour_initial_a(Material material) const noexcept {
-    const auto slot = behaviour_slots_[static_cast<std::uint8_t>(material)];
+    const auto slot = behaviour_slots_[static_cast<std::uint16_t>(material)];
     if (slot == kNoBehaviour) return MaterialRules::descriptor(material).initial_state_a;
     const auto& p = (*behaviour_profiles_)[slot];
     return (p.primitives & (kBehaveMetabolise | kBehaveReplicate)) != 0U ? p.initial_energy : 0U;
 }
 std::uint8_t World::behaviour_initial_b(Material material) const noexcept {
-    const auto slot = behaviour_slots_[static_cast<std::uint8_t>(material)];
+    const auto slot = behaviour_slots_[static_cast<std::uint16_t>(material)];
     if (slot == kNoBehaviour) return MaterialRules::descriptor(material).initial_state_b;
     return ((*behaviour_profiles_)[slot].primitives & kBehaveGrow) != 0U ? (*behaviour_profiles_)[slot].initial_growth : 0U;
 }
@@ -369,7 +369,7 @@ bool World::update_behaviours(const BehaviourProfile& p, Material material, std:
             for (const auto& s : kBehaviourStep) {
                 const auto m = cursor.visible(x + s[0], y + s[1]);
                 if (m == material || !behaviour_set_contains(set, m)) continue;
-                const auto slot = behaviour_slots_[static_cast<std::size_t>(m) & 0xFFU];
+                const auto slot = behaviour_slots_[static_cast<std::size_t>(m)];
                 const bool signalling = slot != kNoBehaviour &&
                     ((*behaviour_profiles_)[slot].primitives & kBehaveSignal) != 0U;
                 if (!signalling || state_b(x + s[0], y + s[1]) == prev) return true;

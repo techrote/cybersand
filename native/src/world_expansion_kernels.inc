@@ -42,7 +42,54 @@ case RuleKernel::Expansion: {
 
     switch (material) {
     // ---- ordinary: fuses, fire stops, heat, phase, permeability
-    case Material::Compound: {
+    case Material::HydraulicLime:
+    case Material::SandCast:
+    case Material::BoilerScale:
+    case Material::CeramicFibre:
+    case Material::BitumenRoll:
+    case Material::StrawBale:
+    case Material::FrostBlock:
+    case Material::CastWax:
+    case Material::FoamConcrete:
+    case Material::TemperingClay:
+    case Material::Oilcloth:
+    case Material::SeaCement:
+    case Material::SlagGlass:
+    case Material::CopperLaminate:
+    case Material::BloomSteel:
+    case Material::ShockGrout:
+    case Material::SmokeBaffle:
+    case Material::SteamTrap:
+    case Material::SaltScreen:
+    case Material::CulletChute:
+    case Material::FilingsGrate:
+    case Material::OilWick:
+    case Material::EmberScreen:
+    case Material::SootBed:
+    case Material::ReedKnot:
+    case Material::SaltFan:
+    case Material::BrickIvy:
+    case Material::CinderCup:
+    case Material::RustRoot:
+    case Material::SilkPod:
+    case Material::SaltBladder:
+    case Material::AshMat:
+    case Material::OilFloat:
+    case Material::BrineProbe:
+    case Material::FrostStat:
+    case Material::SteamBell:
+    case Material::GlassCounter:
+    case Material::OrePickup:
+    case Material::RootTap:
+    case Material::FlueStat:
+    case Material::DiodePlate:
+    case Material::ForkRelay:
+    case Material::CoincidenceGate:
+    case Material::OddGate:
+    case Material::SealRelay:
+    case Material::TickRelay:
+    case Material::DropGlass:
+    case Material::FloodPatch: {
 #include "world_compound_kernels.inc"
     }
     case Material::LimeMortar: {
@@ -115,7 +162,7 @@ case RuleKernel::Expansion: {
         if (wet_neighbour()) return put(x, y, material);
         if (b > 1U) return put(x, y, material, 0U, b - 1U);
         const auto load = find_neighbour([&](Material m, auto, auto) {
-            return m != Material::SlowMatch && (kFeedsFlame[static_cast<std::uint8_t>(m)] || expansion::flashes(m));
+            return m != Material::SlowMatch && (kFeedsFlame[static_cast<std::uint16_t>(m)] || expansion::flashes(m));
         });
         return load ? put(x, y, Material::Fire, 64U) : put(x, y, Material::Empty);
     }

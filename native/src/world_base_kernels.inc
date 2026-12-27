@@ -133,7 +133,7 @@
             // before its next contact opportunity.
             if (deterministic_random(x, y, 16U) % kFlameHold != 0U &&
                 find_neighbour([this](Material candidate, auto nx, auto ny) {
-                    return kFeedsFlame[static_cast<std::uint8_t>(candidate)] &&
+                    return kFeedsFlame[static_cast<std::uint16_t>(candidate)] &&
                            (!is_combustible(candidate) || state_b(nx, ny) == 0U);
                 })) return changed;
             const auto drift = kMooreNeighbours[static_cast<std::size_t>(
@@ -599,7 +599,8 @@
                 keep_cell_active(x, y, effects);
                 return false;
             }
-            auto captured = state_b(x, y);
+            const auto origin = state_a(x, y);
+            auto captured = static_cast<std::uint16_t>((origin & 0xff00U) | state_b(x, y));
             if (!valid_material(captured) || captured == static_cast<std::uint8_t>(Material::Empty) ||
                 captured == static_cast<std::uint8_t>(Material::Wall) ||
                 captured == static_cast<std::uint8_t>(Material::Cloner)) {
@@ -611,9 +612,10 @@
                         candidate == Material::Cloner) {
                         continue;
                     }
-                    captured = static_cast<std::uint8_t>(candidate);
-                    return write_kernel_cell(x, y, Material::Cloner, state_a(x, y), captured,
-                                      effects);
+                    captured = static_cast<std::uint16_t>(candidate);
+                    return write_kernel_cell(x, y, Material::Cloner,
+                        static_cast<std::uint16_t>((origin & 255U) | (captured & 0xff00U)),
+                        static_cast<std::uint8_t>(captured), effects);
                 }
                 return false;
             }
@@ -720,8 +722,14 @@
         }
 
         case RuleKernel::Rocket: {
-            auto flight = state_a(x, y);
-            auto payload = state_b(x, y);
+            const auto storage = state_a(x, y);
+            auto flight = static_cast<std::uint8_t>(storage);
+            auto payload = static_cast<std::uint16_t>((storage & 0xff00U) | state_b(x, y));
+            const auto send = [&](auto tx, auto ty) {
+                return write_kernel_cell(tx, ty, Material::Rocket,
+                    static_cast<std::uint16_t>((payload & 0xff00U) | flight),
+                    static_cast<std::uint8_t>(payload), effects);
+            };
             if (!valid_material(payload) || payload == static_cast<std::uint8_t>(Material::Empty) ||
                 payload == static_cast<std::uint8_t>(Material::Wall) ||
                 payload == static_cast<std::uint8_t>(Material::Cloner) ||
@@ -729,6 +737,7 @@
                 payload = static_cast<std::uint8_t>(Material::Sand);
             }
 
+            if (flight > kMooreNeighbours.size()) flight = 0U;
             if (flight == 0U) {
                 if (find_neighbour([](Material candidate, auto, auto) {
                         return is_hot(candidate);
@@ -737,7 +746,7 @@
                                             400) {
                     flight = static_cast<std::uint8_t>(
                         deterministic_random(x, y, 90U) % kMooreNeighbours.size() + 1U);
-                    return write_kernel_cell(x, y, Material::Rocket, flight, payload, effects);
+                    return send(x, y);
                 }
 
                 const auto start = deterministic_random(x, y, 91U);
@@ -748,10 +757,10 @@
                         candidate == Material::Cloner || candidate == Material::Rocket) {
                         continue;
                     }
-                    payload = static_cast<std::uint8_t>(candidate);
+                    payload = static_cast<std::uint16_t>(candidate);
                     break;
                 }
-                (void)write_kernel_cell(x, y, Material::Rocket, 0, payload, effects);
+                (void)send(x, y);
                 if (try_move(material, x, y, x, y + 1, true, effects)) return true;
                 if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
                 return try_move(material, x, y, x - direction, y + 1, true, effects);
@@ -768,8 +777,7 @@
                 const auto payload_state_a = payload_material == Material::Water
                     ? config_.water_experiment_policy.maximum()
                     : static_cast<std::uint16_t>(payload_definition.initial_state_a);
-                bool changed = write_kernel_cell(target_x, target_y, Material::Rocket, flight, payload,
-                                          effects);
+                bool changed = send(target_x, target_y);
                 changed = write_kernel_cell(x, y, payload_material,
                                      payload_state_a,
                                      payload_definition.initial_state_b, effects) ||

@@ -9,7 +9,7 @@
             if (!may_pair_react(material, target)) continue;
             // These solids run only to offer Water; every other partner still acts
             // from its own side, once.
-            if (kWaterReactiveSolid[static_cast<std::uint8_t>(material)] && target != Material::Water) continue;
+            if (kWaterReactiveSolid[static_cast<std::uint16_t>(material)] && target != Material::Water) continue;
             // ENDAMPEN quench belongs before the existing quantity-accounted pair write.
             if ((is_hot(material) && absorption_quenched(target, target_x, target_y)) ||
                 (is_hot(target) && absorption_quenched(material, x, y))) continue;
@@ -28,7 +28,7 @@
                 : static_cast<std::uint16_t>(target_definition.initial_state_a);
             // Bulk Water that only wets a solid keeps the mass it already holds. It is
             // then neither a product nor a quantity event, so the ledger still closes.
-            const bool only_wets = kWaterReactiveSolid[static_cast<std::uint8_t>(material)] &&
+            const bool only_wets = kWaterReactiveSolid[static_cast<std::uint16_t>(material)] &&
                                    reaction->target_product == Material::Water;
             bool changed = only_wets ? false : write_cell(
                 target_x, target_y, reaction->target_product,

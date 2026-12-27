@@ -148,7 +148,8 @@ private:
 // Streaming canonical final-cell payload: the header binds the cell count,
 // then each cell contributes exactly the per-field little-endian bytes of
 // integer(x), integer(y), material, state_a, state_b and temperature
-// (22 bytes), staged in bounded batches so whole-World payloads hash in bulk.
+// (22 bytes for IDs that predate the second page). Reserved ID 10
+// introduces a 16-bit ID. It can never alias an older valid record.
 class PayloadHashWriter {
 public:
     PayloadHashWriter(std::uint8_t mass_bits, std::int16_t ambient_temperature, const SetupDomain& domain,
@@ -162,17 +163,19 @@ public:
     }
     void cell(std::int64_t x, std::int64_t y, Material material, std::uint16_t state_a, std::uint8_t state_b,
               std::int16_t temperature) noexcept {
+        if (used_ + kCellBytes > batch_.size()) { out_.bytes({batch_.data(), used_}); used_ = 0; }
         // One local cursor: byte stores never alias the batch counter.
         auto* cursor = batch_.data() + used_;
         const auto put = [&cursor](std::uint64_t value, int width) noexcept {
             for (int index = 0; index < width; ++index) *cursor++ = static_cast<std::uint8_t>(value >> (8 * index));
         };
         put(static_cast<std::uint64_t>(x), 8); put(static_cast<std::uint64_t>(y), 8);
-        put(static_cast<std::uint8_t>(material), 1);
+        const auto id = static_cast<std::uint16_t>(material);
+        if (id >= 256U) { put(10U, 1); put(id, 2); }
+        else put(id, 1);
         put(state_a, 2); put(state_b, 1);
         put(static_cast<std::uint16_t>(temperature), 2);
-        used_ += kCellBytes;
-        if (used_ == batch_.size()) { out_.bytes(batch_); used_ = 0; }
+        used_ = static_cast<std::size_t>(cursor - batch_.data());
     }
     Sha256::Digest finish() noexcept {
         if (used_ != 0U) out_.bytes({batch_.data(), used_});
@@ -180,7 +183,7 @@ public:
         return out_.finish();
     }
 private:
-    static constexpr std::size_t kCellBytes = 22U, kBatchCells = 512U;
+    static constexpr std::size_t kCellBytes = 24U, kBatchCells = 512U;
     CanonicalHash out_;
     std::array<std::uint8_t, kCellBytes * kBatchCells> batch_{};
     std::size_t used_ = 0;
@@ -257,7 +260,7 @@ public:
     static std::variant<PreparedSetup, Refusal> prepare(
         const FinalSetupInput& input, WaterQuantityRegime regime, NormalizationOptIn opt_in,
         PreparationLimits limits = {},
-        const std::array<bool, 256>* wide_state_materials = nullptr) {
+        const std::array<bool, kMaterialCapacity>* wide_state_materials = nullptr) {
         const auto refuse = [](RefusalCode code, std::string detail,
                                std::optional<std::uint16_t> material = std::nullopt) {
             return std::variant<PreparedSetup, Refusal>{Refusal{code, material, std::move(detail)}};
@@ -316,6 +319,7 @@ public:
             // high-byte development. Retained preparation preserves both;
             // other non-Water materials keep their existing byte contract.
             } else if (cell.state_a > 255U && !megaflora::is_flora(cell.material) &&
+                       !carries_wide_identity(cell.material, cell.state_a) &&
                        (wide_state_materials == nullptr || !(*wide_state_materials)[material])) {
                 return refuse(RefusalCode::MalformedPolicy, "final setup non-Water state_a exceeds byte domain", material);
             }

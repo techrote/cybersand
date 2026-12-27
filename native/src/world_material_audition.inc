@@ -197,7 +197,7 @@ MaterialAuditionResult World::apply_material_audition(
     try {
         auto candidate = std::make_unique<MaterialAuditionState>();
         candidate->profile = profile;
-        std::array<bool, 256> affected{};
+        std::array<bool, kMaterialCapacity> affected{};
         bool behavior_changed = false;
         for (std::size_t id = 0; id < kMaterialDefinitions.size(); ++id) {
             const auto material = static_cast<Material>(id);
@@ -222,8 +222,8 @@ MaterialAuditionResult World::apply_material_audition(
                 : static_cast<std::uint8_t>(profile.probability_threshold[slot]);
             candidate->reactions_changed |= candidate->probability_threshold[slot] != rule.probability;
             if (candidate->probability_threshold[slot] != material_audition_effective_probability(slot)) {
-                affected[static_cast<std::uint8_t>(rule.first)] = true;
-                affected[static_cast<std::uint8_t>(rule.second)] = true;
+                affected[static_cast<std::uint16_t>(rule.first)] = true;
+                affected[static_cast<std::uint16_t>(rule.second)] = true;
                 behavior_changed = true;
             }
         }
@@ -258,7 +258,7 @@ MaterialAuditionResult World::apply_material_audition(
                 const auto width = static_cast<std::size_t>(config_.chunk_size);
                 // Chunk origins admitted by set/reserve/install are representable.
                 for (std::size_t at = 0; at < chunk->cells.size(); ++at) {
-                    if (!affected[static_cast<std::uint8_t>(chunk->cells[at].material_value())]) continue;
+                    if (!affected[static_cast<std::uint16_t>(chunk->cells[at].material_value())]) continue;
                     const auto x = material_audition_cell_coordinate(coord.x, config_.chunk_size, at % width);
                     const auto y = material_audition_cell_coordinate(coord.y, config_.chunk_size, at / width);
                     keep_cell_active(x, y, nullptr);

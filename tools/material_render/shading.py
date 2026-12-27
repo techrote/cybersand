@@ -10,7 +10,12 @@ from lab_core import MAT
 D = dict(relief=.6, polish=.1, gloss=.25, metal=0., glow=None, live=None, through=0., sparkle=0., mirror=0.)
 EMBER, SPARKY = ('ff7a22', .85, 40), ('9fd8ff', .9, 80)
 G = [  # ids, settings
- ([254], dict(relief=.66, polish=.27, gloss=.39)),
+ ([254, 255, 256, 262, 263, 265, 269, 277, 301], dict(relief=.77, polish=.11, gloss=.25)),
+ ([257, 258, 259, 261, 264, 275], dict(relief=.74, polish=.22, gloss=.27)),
+ ([260, 266, 300], dict(relief=.26, polish=.85, gloss=.7, through=.59, sparkle=.12)),
+ ([267, 268, *range(270, 275), 276], dict(relief=.58, polish=.82, gloss=.64, metal=.85)),
+ (range(278, 286), dict(relief=.8, polish=.18, through=.3)),
+ (range(286, 300), dict(relief=.66, polish=.5, gloss=.54, metal=.6, live=('72fff0', .7, 255))),
  ([238, 245], dict(relief=.72, polish=.07, gloss=.18)),
  ([239, 244], dict(relief=.9, polish=.13, gloss=.21, live=('ff6027', .36, 255))),
  ([240], dict(relief=.14, polish=1., gloss=.74, through=.81, sparkle=.07)),
@@ -71,7 +76,12 @@ S = [
  ([242, 246], 'felt', 3, .8, .34, .52, .35, .1, .53), ([243], 'grain', 6, .65, .32, .3, .34, .25, .46),
  ([247], 'veins', 6, .72, .52, .6, .3, 0, .7), ([248], 'blades', 5, .91, .47, .78, .24, 0, .69), ([249], 'puffs', 4, .6, .39, .7, .2, 0, .6),
  ([250, 253], 'brushed', 4, .34, .2, 0, .32, .76, .3), ([251, 252], 'maze', 6, .64, .35, .51, .3, .13, .57),
- ([254], 'cast', 5, .47, .21, .1, .29, .17, .32),
+ ([254, 255, 256, 262, 263, 265, 269, 277, 301], 'concrete', 7, .52, .33, .38, .43, .42, .39),
+ ([257, 258, 259, 261, 264, 275], 'weave', 4, .58, .32, .34, .32, .24, .44),
+ ([260, 266, 300], 'crystal', 8, .49, .29, .3, .34, .28, .31),
+ ([267, 268, *range(270, 275), 276], 'brushed', 5, .34, .19, .06, .35, .7, .33),
+ ([278, 279], 'blades', 5, .84, .56, .78, .3, 0, .78), ([280, 281, 282], 'veins', 7, .71, .43, .72, .28, 0, .6),
+ ([283, 284, 285], 'leaves', 5, .84, .44, .78, .32, 0, .74), (range(286, 300), 'maze', 6, .69, .29, .4, .25, .3, .51),
  # masonry keeps its drawn courses; stone gets pits, damp and bruised edges
  ([1, 38, 39, 40, 41, 42, 43, 48, 57, 102, 104, 116], 'cast', 7, .35, .20, 0, .42, .5, .5), ([49, 13, 100], 'strata', 7, .4, .2, 0, .4, .4, .3), ([31, 58, 99, 107, 108], 'concrete', 9, .55, .24, .35, .5, .55, .35), ([44, 45], 'concrete', 8, .4, .16, 0, .4, .5, .4), ([59, 60, 61], 'cast', 4, .5, .3, .2, .4, .2, .3), ([56, 103, 109, 214, 215, 234], 'strata', 6, .6, .3, .45, .45, .25, .6),
  ([98, 111], 'veins', 13, .1, .22, .2, .3, .1, .4), ([101], 'crystal', 6, .8, .5, .5, .3, .4, .5), ([106], 'crystal', 5, .7, .28, .4, .25, .3, .4), ([110, 47], 'weave', 3, .4, .16, 0, .35, .2, .4),
@@ -93,11 +103,11 @@ S = [
  ([2, 14, 19, 23, 25, 26, 27, 134, 138, 139, 140, 156, 203, 207, 211, 213, 233], 'none', 4, 0, 0, 0, .2, 0, .2), ([15, 157, 158, 159, 160, 164, 219], 'none', 4, 0, 0, 0, 0, 0, 0),
 ]
 def skins():
-    out = {i: [0]*8 for i in range(256)}
+    out = {i: [0]*8 for i in range(512)}
     for ids, kind, *v in S:
         for i in ids: out[i] = [P[kind], *v]
     return out
-LEAF = {11, 97, 143, 150, 151, 152, 153, 154, 155, *range(166, 198), 216, 217, 221, 236, 246, 247, 248, 249}; NONE = {0, 10}
+LEAF = {11, 97, 143, 150, 151, 152, 153, 154, 155, *range(166, 198), 216, 217, 221, 236, 246, 247, 248, 249, *range(278, 286)}; NONE = {0, 10}
 def hexed(h): return [int(h[i:i+2], 16)/255 for i in (0, 2, 4)]
 def table():
     seen, rows, skin = set(), [], skins()
@@ -119,7 +129,7 @@ def text(rows):
          '# Seven RGBA texels a material: own light and kind; relief, polish, gloss, metal; live light and the state at full; tint and let-through; sparkle, mirror;',
          '# pattern, size, depth, tone; flat, macro, wear, hue.', '# Kind: 1 fixed solid, 0.95 leaf, 0.7 grain, 0.5 liquid, 0.3 gas, 0.2 flame, 0 nothing.', 'const TEXELS := 7', 'const ROWS: Array = [']
     L += ['\t['+','.join(f'{v:.3f}'.rstrip('0').rstrip('.') if v else '0' for v in r)+f'], # {m["id"]} {m["name"]}' for r, m in zip(rows, MAT)]
-    L += [']', '', 'static func create_image() -> Image:', '\tvar image := Image.create(256,TEXELS,false,Image.FORMAT_RGBAF)', '\tfor id: int in ROWS.size():', '\t\tfor t: int in TEXELS: image.set_pixel(id,t,Color(ROWS[id][t*4],ROWS[id][t*4+1],ROWS[id][t*4+2],ROWS[id][t*4+3]))', '\treturn image', '']
+    L += [']', '', 'static func create_image() -> Image:', '\tvar image := Image.create(512,TEXELS,false,Image.FORMAT_RGBAF)', '\tfor id: int in ROWS.size():', '\t\tfor t: int in TEXELS: image.set_pixel(id,t,Color(ROWS[id][t*4],ROWS[id][t*4+1],ROWS[id][t*4+2],ROWS[id][t*4+3]))', '\treturn image', '']
     return '\n'.join(L)
 if __name__ == '__main__':
     rows, missing = table(); p = R/'godot/scripts/material_shading.gd'; want = text(rows)

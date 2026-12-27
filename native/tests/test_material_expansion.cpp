@@ -22,7 +22,9 @@ constexpr std::uint8_t kSoot = 1, kPale = 2, kTarred = 3;
 
 void looks() {
     static_assert(material_finish::fits(Material::ReinforcedConcrete, kSoot) && !material_finish::fits(Material::SteelPlate, kSoot));
-    static_assert(material_finish::valid_value(58) && material_finish::valid_value(58 | 1 << 8) && !material_finish::valid_value(62 | 1 << 8) && !material_finish::valid_value(58 | 250 << 8));
+    static_assert(material_finish::valid_value(58) && material_finish::valid_value(58 | 1 << 16) &&
+                  !material_finish::valid_value(62 | 1 << 16) && !material_finish::valid_value(58 | 250 << 16));
+    static_assert(material_finish::from_legacy(58 | 1 << 8) == (58 | 1 << 16));
     auto w = world();
     CHECK(!w.set_finish(5, 5, kSoot));                       // nothing there to dress
     w.set(5, 5, Material::ReinforcedConcrete);
@@ -47,8 +49,12 @@ void looks() {
         stray = stray || f.stored_material(x, y) != Material::OakTimber; burning = burning || f.stored_state_b(x, y) != 0; } }
     CHECK(burning && !stray && f.finish_revision() > revision && count(f, Material::OakTimber) < 40);
     // one value carries both, and an older plane without looks means exactly what it did
-    std::vector<std::uint8_t> plane(material_baseline::byte_count(512, 512)); plane[0] = 58; plane[1] = kSoot; plane[2] = 58;
-    material_baseline::validate(plane, 512, 512); plane[2] = 62; plane[3] = kSoot;
+    std::vector<std::uint8_t> plane(material_baseline::byte_count(512, 512));
+    plane[0] = 58; plane[2] = kSoot; plane[3] = 58;
+    plane[6] = 45; plane[7] = 1; // Stock 301, with an independent finish byte.
+    material_baseline::validate(plane, 512, 512);
+    CHECK(material_baseline::decode(plane, 0) == (58U | 1U << 16U) && material_baseline::decode(plane, 2) == 301U);
+    plane[3] = 62; plane[5] = kSoot;
     bool refused = false; try { material_baseline::validate(plane, 512, 512); } catch (const std::invalid_argument&) { refused = true; } CHECK(refused);
 }
 void signals_and_gates() {
@@ -275,11 +281,13 @@ void stock_in_rubble() {
             CHECK(mm::shard_product(mm::crumb(stock)) && material_definition(mm::crumb(stock)).state == MaterialState::Powder);
     }
 }
+#include "workshop.inc"
+#include "compounds.inc"
 void acid_and_rest() {
     auto w = world(); fill(w, 10, 30, 30, 10, Material::GlazedLining); fill(w, 14, 26, 20, 10, Material::Acid); run(w, 600); CHECK(count(w, Material::GlazedLining) == 300 - 20 * 6);
     // idle cells sleep: a wall of every fixed addition does no work and changes nothing
-    auto i = world(); int x = 2; for (std::uint16_t id = 198; id <= 237; ++id) { const auto m = static_cast<Material>(id); if (material_definition(m).state == MaterialState::Solid && m != Material::ShutterCell && m != Material::ShutterSlat && m != Material::SwollenClay) { i.set(x % 60, 4 + x / 60 * 4, m); x += 3; } }
+    auto i = world(); int x = 2; for (std::uint16_t id = 198; id <= 301; ++id) { const auto m = static_cast<Material>(id); if (material_definition(m).state == MaterialState::Solid && m != Material::ShutterCell && m != Material::ShutterSlat && m != Material::SwollenClay) { i.set(x % 60, 4 + x / 60 * 4, m); x += 3; } }
     run(i, 64); const auto stats = i.tick(); CHECK(stats.active_blocks_after == 0 && stats.moved_cells == 0);
 }
 }  // namespace
-int main() { looks(); signals_and_gates(); conservation(); exposed_materials(); allotment_and_alarm(); stock_in_rubble(); acid_and_rest(); std::printf("MATERIAL_EXPANSION: %d checks, %d failures\n", checks, failures); return failures != 0; }
+int main() { looks(); signals_and_gates(); conservation(); exposed_materials(); allotment_and_alarm(); stock_in_rubble(); workshop(); test_compounds(); acid_and_rest(); std::printf("MATERIAL_EXPANSION: %d checks, %d failures\n", checks, failures); return failures != 0; }

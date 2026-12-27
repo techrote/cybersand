@@ -8,10 +8,10 @@ extends RefCounted
 # By path, so tools that stage this script alone need one more file and no class list.
 const MaterialFinish = preload("res://scripts/material_finish.gd")
 const ATLAS_WIDTH: int = 64
-const ATLAS_HEIGHT: int = 256
+const ATLAS_HEIGHT: int = 512
 const PROGRAM_WIDTH: int = 4
-const PROGRAM_HEIGHT: int = 256
-const MATERIAL_COUNT: int = 255
+const PROGRAM_HEIGHT: int = 512
+const MATERIAL_COUNT: int = 302
 
 # Texel 3 alpha stores one integer presentation-only flair class. The shader
 # uses it to select a bounded, texture-free procedural finish; zero remains the
@@ -331,7 +331,54 @@ const BASE_RGBA8: Array[int] = [
 	0x45789BFF, # 251 float-switch
 	0x675484FF, # 252 smoke-eye
 	0xB9A28DFF, # 253 trip-bolt
-	0xA7988BFF, # 254 compound
+	0xD3BA8BFF, # 254 hydraulic-lime
+	0xC79762FF, # 255 sand-cast
+	0xA2AB9BFF, # 256 boiler-scale
+	0xEAB99CFF, # 257 ceramic-fibre
+	0x775457FF, # 258 bitumen-roll
+	0xD8AB43FF, # 259 straw-bale
+	0xAAD2DEFF, # 260 frost-block
+	0xE6CD92FF, # 261 cast-wax
+	0xB9B2A6FF, # 262 foam-concrete
+	0xBE7355FF, # 263 tempering-clay
+	0x956450FF, # 264 oilcloth
+	0xA19F85FF, # 265 sea-cement
+	0x698F83FF, # 266 slag-glass
+	0xD48356FF, # 267 copper-laminate
+	0x729097FF, # 268 bloom-steel
+	0xBAA1A2FF, # 269 shock-grout
+	0x9185B4FF, # 270 smoke-baffle
+	0x80C8CFFF, # 271 steam-trap
+	0xBAA6A0FF, # 272 salt-screen
+	0x539D94FF, # 273 cullet-chute
+	0x778BAEFF, # 274 filings-grate
+	0xD2994AFF, # 275 oil-wick
+	0xB56238FF, # 276 ember-screen
+	0x787166FF, # 277 soot-bed
+	0x9DAD49FF, # 278 reed-knot
+	0x80BAB1FF, # 279 salt-fan
+	0x5E9E58FF, # 280 brick-ivy
+	0xD5AB4BFF, # 281 cinder-cup
+	0xB56E49FF, # 282 rust-root
+	0xB0D8B2FF, # 283 silk-pod
+	0x94BB71FF, # 284 salt-bladder
+	0x84893EFF, # 285 ash-mat
+	0xEAB14DFF, # 286 oil-float
+	0x72C6D1FF, # 287 brine-probe
+	0x9BAADBFF, # 288 frost-stat
+	0xDB9171FF, # 289 steam-bell
+	0x93CF9FFF, # 290 glass-counter
+	0xD7A662FF, # 291 ore-pickup
+	0x9BBB4EFF, # 292 root-tap
+	0xCD6152FF, # 293 flue-stat
+	0x36AEA3FF, # 294 diode-plate
+	0xB689DBFF, # 295 fork-relay
+	0x45B9B2FF, # 296 coincidence-gate
+	0xBA85CBFF, # 297 odd-gate
+	0xD18263FF, # 298 seal-relay
+	0x87A9D7FF, # 299 tick-relay
+	0x828DD1FF, # 300 drop-glass
+	0x65B193FF, # 301 flood-patch
 ]
 
 # Fractional value range around each canonical colour. These are appearance
@@ -366,7 +413,13 @@ const VALUE_VARIATION: Array[float] = [
 	0.050, 0.050, 0.050, 0.050, 0.050, 0.090, 0.050, 0.050, 0.050, 0.090, 0.050, 0.050, 0.050, 0.090, 0.050, 0.090, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.090, 0.050,
 	0.110, 0.055, 0.050,
 	0.064, 0.084, 0.025, 0.056, 0.078, 0.075, 0.043, 0.073,
-	0.089, 0.077, 0.098, 0.047, 0.057, 0.051, 0.063, 0.058, 0.066,
+	0.089, 0.077, 0.098, 0.047, 0.057, 0.051, 0.063, 0.058,
+	0.055, 0.077, 0.048, 0.078, 0.075, 0.091, 0.052, 0.049,
+	0.073, 0.063, 0.062, 0.065, 0.046, 0.032, 0.043, 0.061,
+	0.052, 0.046, 0.061, 0.053, 0.048, 0.058, 0.072, 0.078,
+	0.084, 0.073, 0.099, 0.063, 0.082, 0.089, 0.074, 0.088,
+	0.043, 0.048, 0.044, 0.058, 0.051, 0.038, 0.062, 0.055,
+	0.047, 0.052, 0.041, 0.055, 0.050, 0.042, 0.026, 0.064,
 ]
 
 

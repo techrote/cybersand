@@ -11,7 +11,7 @@ namespace cybersand {
 // imported compositions and palette data. Value 10 was an unused/sink slot in
 // the reference project and remains invalid here. Smoke is the project-facing
 // name for Sandspiel's Gas value.
-enum class Material : std::uint8_t {
+enum class Material : std::uint16_t {
     Empty = 0,
     Wall = 1,
     Sand = 2,
@@ -273,7 +273,54 @@ enum class Material : std::uint8_t {
     FloatSwitch = 251,
     SmokeEye = 252,
     TripBolt = 253,
-    Compound = 254,
+    HydraulicLime = 254,
+    SandCast = 255,
+    BoilerScale = 256,
+    CeramicFibre = 257,
+    BitumenRoll = 258,
+    StrawBale = 259,
+    FrostBlock = 260,
+    CastWax = 261,
+    FoamConcrete = 262,
+    TemperingClay = 263,
+    Oilcloth = 264,
+    SeaCement = 265,
+    SlagGlass = 266,
+    CopperLaminate = 267,
+    BloomSteel = 268,
+    ShockGrout = 269,
+    SmokeBaffle = 270,
+    SteamTrap = 271,
+    SaltScreen = 272,
+    CulletChute = 273,
+    FilingsGrate = 274,
+    OilWick = 275,
+    EmberScreen = 276,
+    SootBed = 277,
+    ReedKnot = 278,
+    SaltFan = 279,
+    BrickIvy = 280,
+    CinderCup = 281,
+    RustRoot = 282,
+    SilkPod = 283,
+    SaltBladder = 284,
+    AshMat = 285,
+    OilFloat = 286,
+    BrineProbe = 287,
+    FrostStat = 288,
+    SteamBell = 289,
+    GlassCounter = 290,
+    OrePickup = 291,
+    RootTap = 292,
+    FlueStat = 293,
+    DiodePlate = 294,
+    ForkRelay = 295,
+    CoincidenceGate = 296,
+    OddGate = 297,
+    SealRelay = 298,
+    TickRelay = 299,
+    DropGlass = 300,
+    FloodPatch = 301,
 };
 
 enum class MaterialState : std::uint8_t {
@@ -363,7 +410,7 @@ struct MaterialDefinition {
     std::uint8_t viscosity_index;
 };
 
-inline constexpr std::array<MaterialDefinition, 255> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 302> kMaterialDefinitions{{
     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
@@ -882,7 +929,101 @@ inline constexpr std::array<MaterialDefinition, 255> kMaterialDefinitions{{
      RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"trip-bolt", MaterialState::Solid, 4400, {185,162,141,255}, false, true, true,
      RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
-    {"compound", MaterialState::Solid, 1750, {167,152,139,255}, false, true, true,
+    {"hydraulic-lime", MaterialState::Solid, 1720, {211,186,139,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"sand-cast", MaterialState::Solid, 1650, {199,151,98,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"boiler-scale", MaterialState::Solid, 2280, {162,171,155,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"ceramic-fibre", MaterialState::Solid, 390, {234,185,156,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"bitumen-roll", MaterialState::Solid, 1110, {119,84,87,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"straw-bale", MaterialState::Solid, 210, {216,171,67,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"frost-block", MaterialState::Solid, 850, {170,210,222,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"cast-wax", MaterialState::Solid, 950, {230,205,146,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"foam-concrete", MaterialState::Solid, 980, {185,178,166,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"tempering-clay", MaterialState::Solid, 1720, {190,115,85,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"oilcloth", MaterialState::Solid, 615, {149,100,80,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"sea-cement", MaterialState::Solid, 1870, {161,159,133,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"slag-glass", MaterialState::Solid, 2550, {105,143,131,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"copper-laminate", MaterialState::Solid, 3910, {212,131,86,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"bloom-steel", MaterialState::Solid, 7020, {114,144,151,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"shock-grout", MaterialState::Solid, 2380, {186,161,162,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"smoke-baffle", MaterialState::Solid, 3130, {145,133,180,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"steam-trap", MaterialState::Solid, 3030, {128,200,207,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"salt-screen", MaterialState::Solid, 4280, {186,166,160,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"cullet-chute", MaterialState::Solid, 3860, {83,157,148,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"filings-grate", MaterialState::Solid, 6900, {119,139,174,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"oil-wick", MaterialState::Solid, 430, {210,153,74,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"ember-screen", MaterialState::Solid, 6300, {181,98,56,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"soot-bed", MaterialState::Solid, 1160, {120,113,102,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"reed-knot", MaterialState::Solid, 550, {157,173,73,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"salt-fan", MaterialState::Solid, 450, {128,186,177,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"brick-ivy", MaterialState::Solid, 510, {94,158,88,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"cinder-cup", MaterialState::Solid, 680, {213,171,75,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"rust-root", MaterialState::Solid, 490, {181,110,73,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"silk-pod", MaterialState::Solid, 310, {176,216,178,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"salt-bladder", MaterialState::Solid, 390, {148,187,113,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"ash-mat", MaterialState::Solid, 290, {132,137,62,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"oil-float", MaterialState::Solid, 1120, {234,177,77,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"brine-probe", MaterialState::Solid, 2100, {114,198,209,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"frost-stat", MaterialState::Solid, 1920, {155,170,219,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"steam-bell", MaterialState::Solid, 2300, {219,145,113,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"glass-counter", MaterialState::Solid, 2880, {147,207,159,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"ore-pickup", MaterialState::Solid, 3170, {215,166,98,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"root-tap", MaterialState::Solid, 1640, {155,187,78,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"flue-stat", MaterialState::Solid, 2680, {205,97,82,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"diode-plate", MaterialState::Solid, 3500, {54,174,163,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"fork-relay", MaterialState::Solid, 3680, {182,137,219,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"coincidence-gate", MaterialState::Solid, 3210, {69,185,178,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"odd-gate", MaterialState::Solid, 3350, {186,133,203,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"seal-relay", MaterialState::Solid, 3080, {209,130,99,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"tick-relay", MaterialState::Solid, 3010, {135,169,215,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"drop-glass", MaterialState::Solid, 2440, {130,141,209,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"flood-patch", MaterialState::Solid, 1950, {101,177,147,255}, false, true, true,
      RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
@@ -895,10 +1036,23 @@ inline constexpr std::array<MaterialDefinition, 255> kMaterialDefinitions{{
     return value < kMaterialDefinitions.size() && kMaterialDefinitions[value].valid;
 }
 
+// Wide origins are admitted only on products that actually record the
+// parent solid. Flight and cloning keep the legacy low payload byte in B.
+[[nodiscard]] constexpr bool carries_wide_identity(Material product, std::uint16_t a) noexcept {
+    if (product == Material::Rocket || product == Material::Cloner) return (a >> 8U) == 1U;
+    return a >= 256U && valid_material(a) &&
+        (product == Material::Cullet || product == Material::Ash || product == Material::Rust ||
+         product == Material::Stone || product == Material::AlloyFilings);
+}
+
 inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
-inline constexpr Material kLastMaterial = Material::Compound;
+inline constexpr Material kLastMaterial = Material::FloodPatch;
 static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
 
-static_assert(sizeof(Material) == 1, "material identifiers must remain byte-sized");
+// The currently allocated pages cover two 256-row texture banks. Storage and
+// transport use full uint16_t ids. Invalid values are refused before indexing.
+inline constexpr std::size_t kMaterialCapacity = 512;
+static_assert(kMaterialDefinitions.size() <= kMaterialCapacity);
+static_assert(sizeof(Material) == 2);
 
 }  // namespace cybersand

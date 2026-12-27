@@ -651,7 +651,7 @@ func _refresh_candidate(preferred_slot: int = -1) -> void:
 		var rgba: Array = candidate.descriptor.rgba
 		_colour.color = Color8(rgba[0],rgba[1],rgba[2],rgba[3])
 		_hard.button_pressed = candidate.capabilities.hard_surface
-		_hard.disabled = int(candidate.target_id) == 255
+		_hard.disabled = int(candidate.target_id) == 302
 		_granular.button_pressed = candidate.capabilities.granular_support
 		_visual.select(int(candidate.appearance.visual_state_source))
 		var supported: bool = int(candidate.descriptor.kernel) in [18,23,25]

@@ -275,7 +275,54 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::StateB, // float-switch
         VisualStateSource::StateB, // smoke-eye
         VisualStateSource::StateB, // trip-bolt
-        VisualStateSource::StateB, // compound formula and condition
+        VisualStateSource::StateA, // hydraulic-lime
+        VisualStateSource::StateA, // sand-cast
+        VisualStateSource::StateA, // boiler-scale
+        VisualStateSource::StateA, // ceramic-fibre
+        VisualStateSource::StateA, // bitumen-roll
+        VisualStateSource::StateA, // straw-bale
+        VisualStateSource::StateA, // frost-block
+        VisualStateSource::StateA, // cast-wax
+        VisualStateSource::StateA, // foam-concrete
+        VisualStateSource::StateA, // tempering-clay
+        VisualStateSource::StateA, // oilcloth
+        VisualStateSource::StateA, // sea-cement
+        VisualStateSource::StateA, // slag-glass
+        VisualStateSource::StateA, // copper-laminate
+        VisualStateSource::StateA, // bloom-steel
+        VisualStateSource::StateA, // shock-grout
+        VisualStateSource::StateA, // smoke-baffle
+        VisualStateSource::StateA, // steam-trap
+        VisualStateSource::StateA, // salt-screen
+        VisualStateSource::StateA, // cullet-chute
+        VisualStateSource::StateA, // filings-grate
+        VisualStateSource::StateA, // oil-wick
+        VisualStateSource::StateA, // ember-screen
+        VisualStateSource::StateA, // soot-bed
+        VisualStateSource::StateA, // reed-knot
+        VisualStateSource::StateA, // salt-fan
+        VisualStateSource::StateA, // brick-ivy
+        VisualStateSource::StateA, // cinder-cup
+        VisualStateSource::StateA, // rust-root
+        VisualStateSource::StateA, // silk-pod
+        VisualStateSource::StateA, // salt-bladder
+        VisualStateSource::StateA, // ash-mat
+        VisualStateSource::StateA, // oil-float
+        VisualStateSource::StateA, // brine-probe
+        VisualStateSource::StateA, // frost-stat
+        VisualStateSource::StateA, // steam-bell
+        VisualStateSource::StateA, // glass-counter
+        VisualStateSource::StateA, // ore-pickup
+        VisualStateSource::StateA, // root-tap
+        VisualStateSource::StateA, // flue-stat
+        VisualStateSource::StateA, // diode-plate
+        VisualStateSource::StateA, // fork-relay
+        VisualStateSource::StateA, // coincidence-gate
+        VisualStateSource::StateA, // odd-gate
+        VisualStateSource::StateA, // seal-relay
+        VisualStateSource::StateA, // tick-relay
+        VisualStateSource::StateA, // drop-glass
+        VisualStateSource::StateA, // flood-patch
     }};
 
 [[nodiscard]] constexpr std::uint8_t project_visual_state(
@@ -290,11 +337,23 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
     // Logic and sense cells: a live pulse is bright, waiting or tripped is half lit.
     if (material >= Material::DelayCell && material <= Material::LoadCell)
         return state_a != 0U && state_a <= 4U ? 255U : (state_a != 0U && material == Material::DelayCell) || state_b != 0U ? 96U : 0U;
+    // A grain carries its exact parent in the 16-bit A field. The one-byte
+    // surface channel selects the closest palette family for wide origins.
+    if (carries_wide_identity(material, state_a) && state_a >= 256U) {
+        switch (material) {
+        case Material::Stone: return static_cast<std::uint8_t>(Material::Concrete);
+        case Material::Rust: return static_cast<std::uint8_t>(Material::SteelPlate);
+        case Material::Ash: return static_cast<std::uint8_t>(Material::FeltBoard);
+        case Material::Cullet: return static_cast<std::uint8_t>(Material::TemperedPane);
+        case Material::AlloyFilings:
+            return static_cast<std::uint8_t>(state_a == static_cast<unsigned>(Material::CopperLaminate) ?
+                Material::Copper : Material::AluminiumPanel);
+        default: break;
+        }
+    }
     // Event Stone still shows states 0/1. Only crumbled islands have a substrate.
     if (material == Material::Stone && state_b == 2U && state_a > 2U)
         return static_cast<std::uint8_t>(state_a);
-    if (material == Material::Compound)
-        return state_b < 48U ? static_cast<std::uint8_t>(state_b * 4U + (state_a >= 192U ? 3U : state_a / 64U)) : 0U;
     if (material == Material::FeltBoard)
         return state_b != 0U ? 255U : (state_a > 0U && state_a <= 24U ? 128U : 0U);
     if (material == Material::LatchRelay)
