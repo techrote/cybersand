@@ -1392,11 +1392,12 @@ def _successor_record(repository: Path, record: object, facts: list[str]) -> Non
             raise CompatibilityError(f"catalogue successor: committed record omits {fact}")
 
 
-def _material_enum(data: bytes) -> list[tuple[str, str]]:
+def _material_enum(data: bytes, *, wide: bool = False) -> list[tuple[str, str]]:
     text = lf(data).decode("utf-8")
-    found = re.search(r"enum class Material\s*:\s*std::uint8_t\s*\{(.*?)\n\};", text, re.S)
+    carrier = "uint16_t" if wide else "uint8_t"
+    found = re.search(r"enum class Material\s*:\s*std::" + carrier + r"\s*\{(.*?)\n\};", text, re.S)
     if not found:
-        raise CompatibilityError("catalogue successor: Material must retain its uint8_t carrier")
+        raise CompatibilityError(f"catalogue successor: expected Material carrier {carrier}")
     body = re.sub(r"//[^\n]*", "", found[1])
     result = []
     for statement in body.split(","):
@@ -2036,7 +2037,10 @@ def _check(root: Path, lock_path: Path | None, baseline_repository: Path, transi
         admitted_transitions(actual_lock, MECHANICAL_DONOR_REVIEW_CHAIN, baseline_repository)
         admitted_transitions(actual_lock, PRESSUREFLOW_DONOR_REVIEW_CHAIN, baseline_repository)
     if schema is not None:
-        if schema == 5 and slots not in (198, 235):
+        if schema == 5 and slots == 302:
+            import workshop_successor
+            successor = workshop_successor.check(root, actual_lock, targets, baseline_repository, sys.modules[__name__])
+        elif schema == 5 and slots not in (198, 235):
             import district_successor
             successor = district_successor.check(root, actual_lock, targets, baseline_repository, sys.modules[__name__])
         elif schema == 5 and slots == 235:

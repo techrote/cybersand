@@ -400,8 +400,8 @@ func _receipt_error(world_receipt: Dictionary, expected_digest: String) -> Strin
 			var ledger: Variant = snapshot.get("quantity_ledger")
 			if not ledger is Dictionary or not _true(ledger.get("balanced")): return "The %s %s native quantity ledger is missing or unbalanced." % [side,stage]
 			var counts: Variant = snapshot.get("material_cells")
-			# Native histogram covers the complete byte domain, including unused IDs.
-			if not counts is Array or counts.size() != 256: return "The %s %s material counts are malformed." % [side,stage]
+			# Native histogram covers the two allocated ID pages, including unused IDs.
+			if not counts is Array or counts.size() != 512: return "The %s %s material counts are malformed." % [side,stage]
 			for id: int in range(counts.size()):
 				if not _whole(counts[id],0,MAX_JSON_INTEGER): return "The %s %s material count is invalid." % [side,stage]
 				if (id == 10 or id >= 302) and int(counts[id]) != 0: return "The %s %s World contains a reserved or unallocated material." % [side,stage]

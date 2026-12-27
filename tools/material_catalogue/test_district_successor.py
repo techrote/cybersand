@@ -8,6 +8,7 @@ import compatibility as guard
 import district_successor as district
 import expansion_successor
 import rest_successor
+import workshop_successor
 
 CATALOGUE = "materials/catalogue/catalogue.json"
 MATERIAL = "native/include/cybersand/material.hpp"
@@ -21,7 +22,7 @@ class DistrictBoundary(unittest.TestCase):
         for name in (*expansion_successor.inputs(guard), str(guard.LOCK)):
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes((guard.ROOT / name).read_bytes())
+            target.write_bytes((workshop_successor.predecessor_root(guard.ROOT) / name).read_bytes())
 
     def check(self):
         return guard.check(self.root, baseline_repository=guard.ROOT)["identity_successor"]
