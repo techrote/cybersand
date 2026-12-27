@@ -109,11 +109,41 @@ func exercise() -> bool:
 	if not check(panel.receipts()==history and strata.layer_owner.paint_at("scripted",spot)==COATED \
 			and strata.layer_owner.paint_at("scripted",opening.get_center())==0,"Reopened geometry, opening and hand edit"): return false
 	await capture("03-rear-reopened")
+	if not await gen_guards(opening,at): return false
 	for plane: String in ["effects","background"]:
 		if not await trim(plane,at): return false
 	if not check(Document.plane(strata._document,"scripted").art_receipts == history,"Adjacent layers preserve the original repair"): return false
 	if not check(strata.select_layer("play"),"Return to Play"): return false
 	return check(await read_cell(at)==0 and await read_cell(spot)==0 and not ui.applied.has("art_receipts"),"Rear edits never reached Play")
+
+
+func gen_guards(opening: Rect2i, owned: Vector2i) -> bool:
+	if not check(ui.actions.invoke("paint.gen_brush"),"GEN over reopened art"): return false
+	brush = editor.gen_brush
+	ui._set_view(Vector2(45,78),Vector2i(208,154))
+	await settle()
+	preset("Glass")
+	var edge := Vector2i(BAY.position.x-6,opening.get_center().y)
+	stroke([edge,opening.get_center()],4)
+	if not check(brush.has_candidate() and brush.candidate.masked>=8,"GEN reads the protected opening · "+brush.status.text): return false
+	var cells: PackedInt32Array = brush.candidate.cells
+	for i: int in range(0,cells.size(),3):
+		if opening.has_point(Vector2i(cells[i],cells[i+1])): return check(false,"GEN entered protected art")
+	brush.cancel()
+	# A control of identical stock beside the approved part should still change.
+	var control := Vector2i(owned.x,BAY.position.y-3)
+	var word: int = strata.layer_owner.paint_at("scripted",owned)
+	if not check(strata.edit_cells("scripted",PackedInt32Array([control.x,control.y,word])),"Place matching unowned stock"): return false
+	brush.replace_mode.button_pressed = true
+	brush.replace_mode.pressed.emit()
+	stroke([control,owned],3)
+	if not check(brush.has_candidate() and brush.candidate.target==word,"Replace neighbouring stock · "+brush.status.text): return false
+	cells = brush.candidate.cells
+	if not check(cells.size()==3 and Vector2i(cells[0],cells[1])==control and cells[2]!=word,"Replace skips the adopted part"): return false
+	brush.cancel()
+	if not check(strata.undo_layer(),"Remove control"): return false
+	editor.select_tool("Select")
+	return true
 
 
 func trim(plane: String, at: Vector2i) -> bool:

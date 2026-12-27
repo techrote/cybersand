@@ -358,6 +358,13 @@ func _regions_current() -> bool:
 
 func _finish(job: Dictionary) -> Dictionary:
 	var setup: Dictionary = editor.bench.applied
+	if _plane != "play":
+		# Rear Parts are recorded with the layer's own Undo history. Include
+		# them alongside any older setup-level art without modifying Play.
+		var placed: Array = _records().get("art_receipts",[])
+		if not placed.is_empty():
+			setup = setup.duplicate()
+			setup.art_receipts = setup.get("art_receipts",[]) + placed
 	var guards := Patch.protections(setup,_plane)
 	# Keep other regions' edits independent. Replace can match a material
 	# across several props, so it also respects approved art and GEN output.
