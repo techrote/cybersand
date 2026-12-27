@@ -29,7 +29,7 @@ launcher entry opens Workbench automatically. Choose a new name for a start befo
 **Test copy** and **Return** for a disposable run. Simulation ends the
 current paint history, so try Undo before pressing Play.
 
-### Open the three Places maps
+### Open the Places maps
 
 Use **Maps** or open the numbered launcher. Each starts paused in Observer.
 The coordinates below are canvas cells from the top left, sky included.
@@ -37,15 +37,54 @@ Zoom in with the wheel. In Studio, **Rulers** shows the cell coordinates.
 
 | Windows launcher | Try it |
 |---|---|
-| **9 Caldera Works** | With Reactions on, zoom below the big red girder. Use the **Spark** brush at radius 0 on (1028, 698), just above the switch under the handwheel. Press **P**. The shutter retracts, the reservoir spills into the lava and fresh stone forms at the lip. |
-| **10 Last Shelter** | Wait for **Breakable · live**. Use **Click blasts** with radius 7. On row 620 hit x 1938, 2019 and 2101 to cut the three straps under the bunker. Press **P** and watch the wet ward above the suspended camp. |
-| **11 R and D Tower** | In **R&D Tower**, use **Click blasts** with radius 20. On row 522 hit the diagonal and four uprights at x 751, 820, 948, 1076 and 1148. Press **P** and watch the upper offices settle onto the labs. |
+| **9 Caldera Works Classic** | With Reactions on, zoom below the big red girder. Use the **Spark** brush at radius 0 on (1028, 698), just above the switch under the handwheel. Press **P**. The shutter retracts, the reservoir spills into the lava and fresh stone forms at the lip. |
+| **10 Last Shelter Classic** | Wait for **Breakable · live**. Use **Click blasts** with radius 7. On row 620 hit x 1938, 2019 and 2101 to cut the three straps under the bunker. Press **P** and watch the wet ward above the suspended camp. |
+| **11 R and D Tower Classic** | In **R&D Tower**, use **Click blasts** with radius 20. On row 522 hit the diagonal and four uprights at x 751, 820, 948, 1076 and 1148. Press **P** and watch the upper offices settle onto the labs. |
 
 **Again** resets a breakable map. For a permanent repair choose **Reactions**
 when opening the map, or turn Breakable off to restore the editable start.
 Save a copy before running. **My starts** reopens your cells and layers.
 **GEN Places** carries the [original site recipe](../systems/gen-places.md#which-editable-maps-use-places)
 for a deliberate redraw. The local GEN brush is separate.
+
+### Compare Classic, L and XL
+
+The matching L and XL shortcuts open the larger starts. The first numbers
+below count functional spaces, including plant assemblies and shafts. The
+second numbers count constructed cells in the surveyed footprint, rounded
+to thousands. The [counting method](../systems/gen-places.md#how-do-the-l-and-xl-sites-work)
+excludes empty sky, natural rock, fluid alone and far scenery. Classic is
+an approximate hand survey. Fittings recur across rooms.
+
+| Site | Classic | L | XL |
+|---|---:|---:|---:|
+| Caldera Works | 34 / 364k | 107 / 1,430k | 210 / 2,771k |
+| Last Shelter | 21 / 307k | 63 / 1,183k | 126 / 2,089k |
+| R&D Tower | 36 / 1,110k | 108 / 3,082k | 214 / 5,912k |
+
+For an edit open with **Reactions**, pause and choose **GEN Places**.
+Search by room name or double-click a bay. The drawing beneath the
+rectangles shows Play at opening. Cyan marks water and brine, orange marks
+lava and lime marks acid. The selection uses the original footprint.
+Inspect the same rectangle on different Strata planes, then copy or
+repaint the active plane. Save under a new name. **Generate it afresh**
+previews a replacement based on the original site and seed.
+
+For a cut use the map's intended mode. On Breakable sites leave **Back
+walls** on. Pause, cut the indicated points with **Click blasts**, run
+and use **Again** between experiments. A light panel can still punch
+through a deck after it lands.
+
+| Site | L | XL |
+|---|---|---|
+| Caldera Works | Spark at (1279,833) with radius 0. Follow the contact to the retracting slats and the stone forming under the discharge. | Spark at (1679,1113). On fresh copies erase the 26 × 15 plug at (750,595) to drain the high cistern, or the 34 × 16 plug at (3454,1104) to feed the hot runner. |
+| Last Shelter | Radius 4 at (994,321) opens the service skin. For the suspended ward use radius 8 at x 1456, 1695, 1934 on row 666. | Try (291,369) at radius 4. Cut the ward at x 1916, 2186, 2456 on row 748 with radius 8. The eastern header at (3285,1196) has its own containment. |
+| R&D Tower | Radius 6 at (508,281) frees the hanging panel. Use radius 18 at x 550, 940, 1330 on row 598 for the transfer. | Try (1588,405) at radius 6, then compare with radius 18 at x 1630, 2090, 2550 on row 606. Watch the service runs and the retained supports in the gaps between the falling labs. |
+
+In **Paint → Parts + art → Build…** try a lab vat with and without its
+seal. The other stamps are a brine lock, heat dump and strip relay. The
+[envelope kit](../systems/material-appearance-and-rendering.md#building-envelopes-in-material-district-27-december-2026)
+lists what survives heat, salt and impact. All four stamps place editable stock.
 
 ### Check an attachment before painting
 

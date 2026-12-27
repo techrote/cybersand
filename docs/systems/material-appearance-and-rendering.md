@@ -13,7 +13,7 @@ related-documents: [material-visual-pattern-library.md, ../reference/material-ef
 ## Building envelopes in Material District, 27 December 2026
 
 In **Paint**, search for a stock below. Its finish picker offers independent
-looks. The catalogue has 318 slots with 10 reserved. Finish numbers 89–115
+looks. The catalogue has 318 slots with ID 10 reserved. Finish numbers 89–115
 add seven surface patterns including aggregate, rod exposure, glazed courses,
 folded profiles, rain marks, cable looms and lap joints. A spall finish
 drawn on Reinforced Concrete stays ordinary Reinforced Concrete. Use Mesh

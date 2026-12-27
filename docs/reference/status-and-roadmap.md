@@ -22,7 +22,9 @@ Current on this branch, the desktop default is lit Vulkan Forward+.
 Compatibility remains selectable. Stockworks adds 64 gameplay materials
 and 45 finishes. The [16-bit transition](../audits/2026-12-27-material-workshop-source-transition.md)
 keeps existing IDs. Kiln Annex adds eight thermal and repair materials,
-bringing the catalogue to 310 slots including reserved 10. Compare a
+bringing the catalogue to 310 slots. Six [L and XL starts](../operations/material-district.md#compare-classic-l-and-xl)
+add a construction kit with five new stocks, three damage products and 27 independent
+finishes. The catalogue now has 318 slots, with ID 10 reserved. Compare a
 broken heat link with a water-cooled bay. Select a footprint and adopt
 a welder or sluice in your own map. [Parts + art](../systems/workbench-direct-art-batches.md)
 also accepts bounded proposals from the configured provider.

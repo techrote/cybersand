@@ -370,6 +370,8 @@ func _update_ok() -> void:
 	_retained.visible = _keeping or _saved
 	_survey.visible = _keeping and not _rooms.is_empty()
 	_plan.visible = _survey.visible
+	if _plan.visible: _plan.show_ground(wb.host.texture)
+	_retained.self_modulate.a = 0.0 if _plan.visible else 1.0
 	_choices.get_parent().visible = not _retained.visible and not value.places.has("edition")
 	if _retained.visible:
 		_picture.texture = null
