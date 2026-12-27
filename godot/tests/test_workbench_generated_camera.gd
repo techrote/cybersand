@@ -142,6 +142,20 @@ func exercise() -> bool:
 	if not check(host.view_cell_pixels==2.0,"Pre-existing named view survives the receipt too"): return false
 	if not check(ui.toggle_save_location(),"Close the Save receipt"): return false
 	await settle()
+	# On a new process My starts begins on a broad Classic canvas. At
+	# 1600 × 900 it would clip the desired centre before Studio lays out.
+	root.size = Vector2i(1600,900)
+	if not ui.workspace_layout.apply_preset("Classic"): return false
+	await settle()
+	if not check(ui.display.canvas_pixels().x>1278.0,"Wide pre-install canvas"): return false
+	ui.PaintContext.restore(ui,inner.setup.paint_context)
+	await settle()
+	report("from classic")
+	if not check(host.view_cell_pixels==2.0 and host.current_view_size.x>view.x and
+			(host.camera_origin+Vector2(host.current_view_size)*0.5).is_equal_approx(origin+Vector2(view)*0.5),
+			"Use the saved centre after the Studio rails narrow the window"): return false
+	root.size = Vector2i(1280,720)
+	await settle()
 	var pilot := Setup.fresh(ui.session_policy(),Vector2i(1024,1024))
 	pilot.actors = [Setup.instance("pxf_wisp",1,Vector2(300,200))]
 	pilot.selected = 1

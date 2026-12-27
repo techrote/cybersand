@@ -224,7 +224,30 @@ static func next_step(pixels: float, direction: int) -> float:
 ## Fresh map, Overview and Follow framing still use the ordinary settle path.
 func restore_placement(pixels: float, extent: Vector2i) -> void:
 	if not whole() or wb._camera.selected != 0: return
+	# Opening from My starts can reparent the canvas into Studio. While
+	# the rails are sorting, fitting to the old full width can clamp away
+	# part of the authored centre. Fit provisionally for this frame, then
+	# use the original request once more if that layout changed underneath.
+	var area := canvas_pixels()
+	var origin: Vector2 = wb.host.camera_origin
 	var view: Vector2i = wb.host.current_view_size
+	var document: Dictionary = wb.applied
+	_fit_placement(pixels,extent,origin,view)
+	var fitted_origin: Vector2 = wb.host.camera_origin
+	var fitted_view: Vector2i = wb.host.current_view_size
+	var fitted_pixels: float = wb.host.view_cell_pixels
+	await get_tree().process_frame
+	if not is_inside_tree() or not is_instance_valid(wb) or not is_same(document,wb.applied): return
+	if not whole() or wb._camera.selected != 0 or area == canvas_pixels(): return
+	# A newer pan or zoom has priority over this saved view.
+	if wb.host.view_cell_pixels != fitted_pixels: return
+	var now: Vector2i = wb.host.current_view_size
+	var expected := fitted_origin+Vector2(fitted_view-now)*0.5
+	if wb.host.camera_origin != expected.clamp(Vector2.ZERO,Vector2(extent-now)): return
+	_fit_placement(pixels,extent,origin,view)
+
+
+func _fit_placement(pixels: float, extent: Vector2i, origin: Vector2, view: Vector2i) -> void:
 	if pixels == 0.0:
 		# Older starts only recorded cell counts. An unchanged, uncropped
 		# width identifies the old pixel step even with a shorter canvas.
@@ -234,6 +257,8 @@ func restore_placement(pixels: float, extent: Vector2i) -> void:
 		if view_for(available,step,extent).x != view.x: return
 		pixels = step
 	wb.host.view_cell_pixels = pixels
+	wb.host.current_view_size = view
+	wb.host.camera_origin = origin
 	_view = view
 	_canvas = Vector2.ZERO
 	settle(extent)

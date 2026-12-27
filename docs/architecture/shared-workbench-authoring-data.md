@@ -106,6 +106,11 @@ Keep these fields when preserving the author's workspace.
 
 Workbench consumes the context once on install. At a different available
 canvas size, it keeps the magnification and centre subject to map bounds.
+When My starts switches the workspace from Classic to Studio, the display
+rechecks the original request after the side rails take their space.
+This single adjustment is discarded on a replacement, pan, camera switch
+or new zoom. The initial wider canvas could otherwise clamp the saved
+centre even when the final view fits.
 Older files with a view but no pixel step recover it from an exact
 uncropped width match where possible. Other legacy views use the existing
 fit policy. Fresh maps, Overview and Follow keep their own framing.
@@ -126,6 +131,15 @@ receipt restored the exact 384 × 276 view at (127.5, 136.75).
 The fresh generated map and separate Wisp start both used 100% and the
 same world centre. The scripted check borrowed the ordinary operation
 watchdog and did not run a flight.
+
+A second check on the same desktop opened the 1280 × 720 save from a
+new 1600 × 900 process through **Maps → My starts → Open start** and
+**Install into workbench**. With the earlier 93f6089dc7 executable the
+horizontal centre shifted from 319.5 to 390 cells. With 6ec19a7720 and
+the display adjustment in this change, the rulers and selection returned
+to the intended position at 200%. The corresponding Classic-to-Studio
+case in the camera check measured a 544 × 378 view at (47.5, 85.75).
+This keeps the original centre (319.5, 274.75).
 
 On 27 December 2026, Windows x64, Godot 4.7, the focused command
 `godot --headless --path godot -s res://tests/test_workbench_places_format.gd`
