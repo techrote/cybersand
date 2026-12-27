@@ -2,6 +2,7 @@ extends RefCounted
 ## Saved PAINT choices are consumed once on document install. They are not
 ## part of simulation state or the input to a terrain or actor rebuild.
 const KEY := "paint_context"
+const DisplayPanel = preload("res://scripts/workbench_display_panel.gd")
 const TOOLS := ["Brush","Eraser","Line","Rectangle","Outline","Select","Fill","Taper Line","Curve","Mirror Line","GEN brush"]
 
 
@@ -25,6 +26,10 @@ static func snapshot(bench: Control) -> Dictionary:
 		"tool":tool if tool in TOOLS else "Brush","origin":[origin.x,origin.y],
 		"mode":bench._applied_camera_mode,"zoom":bench._zoom,
 		"view":[bench.host.current_view_size.x,bench.host.current_view_size.y]}
+	# Zoom is a legacy preset index. Wheel steps at whole-pixel scale are
+	# independent of those presets and the canvas may resize after Save.
+	if bench._applied_camera_mode==0 and bench.display.whole() and bench.host.view_cell_pixels>0.0:
+		start[KEY].cell_pixels = bench.host.view_cell_pixels
 	return start
 
 
@@ -32,14 +37,23 @@ static func _integer(v: Variant, low: int, high: int) -> bool:
 	return (v is int or v is float) and v >= low and v <= high and int(v) == v
 
 
+static func _cell_pixels(value: Variant) -> float:
+	if (value is int or value is float) and is_finite(value):
+		for step: float in DisplayPanel.LADDER:
+			if is_equal_approx(step,float(value)): return step
+	return 0.0
+
+
 static func valid(row: Variant, extent: Vector2i) -> bool:
 	var keys := ["a","b","second","family","query","palette","selection","radius","tool","origin","mode","zoom","view"]
-	if not row is Dictionary or row.size() != keys.size() or not row.has_all(keys): return false
+	if not row is Dictionary or not row.has_all(keys): return false
+	if row.size()!=keys.size()+int(row.has("cell_pixels")): return false
 	for v: Variant in [row.a,row.b]:
 		if not _integer(v,0,0xffffff) or CyberMaterialFinish.material_of(int(v))>=4096 \
 				or not CyberMaterialFinish.valid_value(int(v)): return false
 	if not row.second is bool or not row.palette is bool or not row.query is String or not row.tool in TOOLS: return false
 	if not _integer(row.radius,0,24) or not _integer(row.family,0,6) or not _integer(row.mode,0,2) or not _integer(row.zoom,0,2): return false
+	if row.has("cell_pixels") and (_cell_pixels(row.cell_pixels)==0.0 or row.mode!=0): return false
 	if not row.view is Array or row.view.size()!=2: return false
 	for n: Variant in row.view:
 		if not _integer(n,1,8192): return false
@@ -79,4 +93,6 @@ static func restore(bench: Control, row: Dictionary) -> void:
 	bench._select_camera_mode(int(row.mode))
 	bench.host.camera_origin = Vector2(row.origin[0],row.origin[1])
 	if int(row.mode)==2: bench.set_camera(2)
+	elif int(row.mode)==0:
+		bench.display.restore_placement(_cell_pixels(row.get("cell_pixels")),editor.extent())
 	bench.host.update_worker_frame_state()

@@ -219,6 +219,26 @@ static func next_step(pixels: float, direction: int) -> float:
 	for i: int in LADDER.size(): if LADDER[i] <= pixels*1.0001: at = i
 	return LADDER[clampi(at-direction,0,LADDER.size()-1)]
 
+## A named PAINT view has an exact zoom. Treat a change of available space
+## (e.g. Save just opened the location receipt) like an ordinary panel resize.
+## Fresh map, Overview and Follow framing still use the ordinary settle path.
+func restore_placement(pixels: float, extent: Vector2i) -> void:
+	if not whole() or wb._camera.selected != 0: return
+	var view: Vector2i = wb.host.current_view_size
+	if pixels == 0.0:
+		# Older starts only recorded cell counts. An unchanged, uncropped
+		# width identifies the old pixel step even with a shorter canvas.
+		if view.x >= extent.x: return
+		var available := canvas_pixels()
+		var step := pixels_for(available,Vector2i(view.x,1))
+		if view_for(available,step,extent).x != view.x: return
+		pixels = step
+	wb.host.view_cell_pixels = pixels
+	_view = view
+	_canvas = Vector2.ZERO
+	settle(extent)
+
+
 ## Keeps the view matched to the canvas. A resize keeps the cell size; a view somebody asked for by
 ## its extent (a course, a bookmark, a saved camera) picks the nearest exact cell size that shows it all.
 func settle(extent: Vector2i) -> void:
