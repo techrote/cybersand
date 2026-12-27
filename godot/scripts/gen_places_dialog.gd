@@ -52,8 +52,9 @@ func mount(bench: Control) -> void:
 	_spin(row,"From x",_x,-1000000,1000000,64,"Where this canvas lies along the endless strip")
 	_button(row,"‹","The stretch to the west. It meets this one cell for cell",func() -> void: step(-1))
 	_button(row,"›","The stretch to the east. It meets this one cell for cell",func() -> void: step(1))
-	for w: int in Places.WIDTHS: _width.add_item("%d × %d" % [w,Places.HEIGHT],w)
-	_width.select(Places.WIDTHS.size()-1)
+	for size: Array in Places.SIZES: _width.add_item("%d × %d" % [size[0],Places.HEIGHT+size[1]])
+	_width.select(2)
+	_width.tooltip_text = "The land is always 1,024 deep. What is more is sky, for buildings that are taller"
 	_width.item_selected.connect(func(_i: int) -> void: _changed())
 	row.add_child(_width)
 	_water.text = "Water"
@@ -145,7 +146,7 @@ func fill(value: Dictionary) -> void:
 	var places: Dictionary = Places.recipe(0).places.merged(value.places,true)
 	_seed.value = int(value.seed)
 	_x.value = int(places.x)
-	for i: int in _width.item_count: if _width.get_item_id(i) == int(places.width): _width.select(i)
+	for i: int in Places.SIZES.size(): if Places.SIZES[i] == [int(places.width),int(places.get("sky",0))]: _width.select(i)
 	_water.button_pressed = float(places.water) > 0.0
 	for row: Array in Places.FAMILIES: _shares[row[0]].value = float(places.families.get(row[0],0.0))
 	for row: Array in Places.ERAS: _shares[row[0]].value = float(places.eras.get(row[0],0.0))
@@ -157,7 +158,7 @@ func fill(value: Dictionary) -> void:
 	_changed()
 
 func recipe() -> Dictionary:
-	var places := {"x":int(_x.value),"width":_width.get_selected_id(),"families":{},"eras":{},"water":1.0 if _water.button_pressed else 0.0}
+	var places := {"x":int(_x.value),"width":Places.SIZES[_width.selected][0],"families":{},"eras":{},"water":1.0 if _water.button_pressed else 0.0}
 	for row: Array in Places.FAMILIES: if _shares[row[0]].value > 0.0: places.families[row[0]] = snappedf(_shares[row[0]].value,0.05)
 	for row: Array in Places.ERAS: if _shares[row[0]].value > 0.0: places.eras[row[0]] = snappedf(_shares[row[0]].value,0.05)
 	for row: Array in Places.SLIDERS: places[row[0]] = snappedf(_shares[row[0]].value,0.05)
@@ -166,7 +167,7 @@ func recipe() -> Dictionary:
 	value.merge(_extra.duplicate(true))
 	return value
 
-func step(direction: int) -> void: _x.value += direction*_width.get_selected_id()
+func step(direction: int) -> void: _x.value += direction*Places.SIZES[_width.selected][0]
 
 func open() -> void:
 	if not Places.available():

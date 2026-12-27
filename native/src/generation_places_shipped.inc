@@ -187,7 +187,7 @@ constexpr std::string_view kShippedKindsB = R"json({"kinds":{
 std::shared_ptr<const Catalogue> shipped_catalogue() {
     static const std::shared_ptr<const Catalogue> all = [] {
         std::shared_ptr<const Catalogue> c = std::make_shared<const Catalogue>(bare_catalogue());
-        for (const auto part : {kShippedParts, kShippedKindsA, kShippedKindsB}) c = extend_catalogue(c, part);
+        for (const auto part : {kShippedParts, kShippedKindsA, kShippedKindsB, kCalderaShipped, kShelterShipped, kCampusShipped}) c = extend_catalogue(c, part);
         return c;
     }();
     return all;

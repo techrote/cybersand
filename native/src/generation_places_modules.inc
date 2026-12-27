@@ -58,9 +58,10 @@ struct Placing {
     }
     void bears(int bu, int by) { bearing.push_back({"bearing", bu, by}); }
     void covers(int cu, int cy) { cover.push_back({"cover", cu, cy}); }
-    // Lowest thing hanging over a stretch at this level; 0 where only the sky is.
+    [[nodiscard]] int lid() const { return -k.land.s.sky; }             // the top of the sky
+    // Lowest thing hanging over a stretch at this level; the lid where only the sky is.
     [[nodiscard]] int ceiling(int u0, int u1, int level) const {
-        int low = room > 0 ? level - room : 0;
+        int low = room > 0 ? level - room : lid();
         for (const auto& o : a.above) for (const int c : {u0, (u0 + u1) / 2, u1}) if (c >= o.u0 && c <= o.u1) { const int v = R(mixd(o.y0, o.y1, o.u1 > o.u0 ? (c - o.u0) / (o.u1 - o.u0) : 0)); if (v < level - 6) low = std::max(low, v); }
         return low;
     }
@@ -83,8 +84,8 @@ Draw make_hold(Placing& p) {
     Rng r(p.seed);
     const int use = use_of(p), top_limit = p.ceiling(p.u, p.u + p.w, p.y);
     int h = p.in("height");
-    if (top_limit > 0) h = std::min(h, p.y - top_limit - 10);
-    h = std::min(h, p.y - 60);
+    if (top_limit > p.lid()) h = std::min(h, p.y - top_limit - 10);
+    h = std::min(h, p.y - p.lid() - 60);
     if (h < 46) return {};
     Hold q = hold_of(p.u, p.w, p.y, h, p.in("bay"), use < 0 ? great_use(r) : static_cast<Room>(use), r);
     const int cellar = p.in("cellar"), through = p.in("through");
@@ -125,7 +126,7 @@ Draw make_cage(Placing& p) {
     const double lo = p.num("storey") * 0.86, hi = p.num("storey") * 1.14;
     // Where the ground behind stands higher, one of the floors walks out on to it.
     const int step = p.back > 76 ? 2 : p.back > 34 ? 1 : 0;
-    for (int i = 1; i <= storeys; ++i) { const int h = R(r.range(lo, hi)), next = i <= step && p.back < 150 ? p.y - p.back * i / step : q.deck.back() - h; if (next < 66) break; q.deck.push_back(next); }
+    for (int i = 1; i <= storeys; ++i) { const int h = R(r.range(lo, hi)), next = i <= step && p.back < 150 ? p.y - p.back * i / step : q.deck.back() - h; if (next < p.lid() + 66) break; q.deck.push_back(next); }
     const int most = static_cast<int>(q.deck.size()) - 1, high = n > 1 ? r.in(0, n - 1) : 0;
     const auto& outline = p.word_of("outline");
     for (int i = 0; i < n; ++i) {
@@ -190,7 +191,7 @@ Draw make_pod(Placing& p) {
 }
 Draw make_gantry(Placing& p) {
     const int deep = p.in("deep"), ua = p.u + 36, ub = p.u + p.w - 36;
-    const int limit = p.ceiling(p.u, p.u + p.w, p.y), clear = std::min(p.in("clear"), p.y - std::max(limit, 60) - deep - 10);
+    const int limit = p.ceiling(p.u, p.u + p.w, p.y), clear = std::min(p.in("clear"), p.y - std::max(limit, p.lid() + 60) - deep - 10);
     if (clear < 70 || ub - ua < 80) return {};
     const int y = p.y - clear, yb = p.y2 != 0 ? p.y2 : p.y, ya = p.y;
     const uint64_t s = p.seed;
@@ -205,7 +206,7 @@ Draw make_gantry(Placing& p) {
     return [=](const Kit& k) { goliath(k, ua, ya, ub, yb, clear, deep, stance, load, s); };
 }
 Draw make_tower_crane(Placing& p) {
-    const int c = p.u + p.w / 2, h = std::min(p.in("height"), p.y - 110), reach = p.in("reach");
+    const int c = p.u + p.w / 2, h = std::min(p.in("height"), p.y - p.lid() - 110), reach = p.in("reach");
     if (h < 80 || std::abs(reach) < 40) return {};
     const uint64_t s = p.seed;
     const int y = p.y, top = y - h, dir = reach > 0 ? 1 : -1;
@@ -222,7 +223,7 @@ Draw make_tower_crane(Placing& p) {
 Draw make_tank(Placing& p) {
     int h = p.in("height"), legs = p.in("legs");
     const int limit = p.ceiling(p.u, p.u + p.w, p.y), w = p.w, u = p.u, y = p.y, deep = p.on == "water" ? p.back : 0;
-    h = std::min(h, p.y - std::max(limit, 56) - 14); legs = std::min(legs, h - 40);
+    h = std::min(h, p.y - std::max(limit, p.lid() + 56) - 14); legs = std::min(legs, h - 40);
     if (h < 40) return {};
     const uint64_t s = p.seed;
     p.top = y - h;
@@ -256,21 +257,21 @@ Draw make_ship(Placing& p) {
     return [=](const Kit& k) { ship(k, u, keel, w, depth, bow, type, s); };
 }
 Draw make_chimney(Placing& p) {
-    const int c = p.u + p.w / 2, w = p.w, y = p.on == "slope" ? p.k.finished(c) + 2 : p.y, h = std::min(p.in("height"), y - 40);
+    const int c = p.u + p.w / 2, w = p.w, y = p.on == "slope" ? p.k.finished(c) + 2 : p.y, h = std::min(p.in("height"), y - p.lid() - 40);
     const uint64_t s = p.seed;
-    if (h < 40 || p.ceiling(p.u, p.u + w, y) > 0) return {};
+    if (h < 40 || p.ceiling(p.u, p.u + w, y) > p.lid()) return {};
     p.top = y - h; p.bears(c, y - 10); p.a.taken.push_back({p.u, y - h, w, h});
     return [=](const Kit& k) { chimney(k, c, y, h, w, s); };
 }
 Draw make_hopper(Placing& p) {
-    const int u = p.u, w = p.w, y = p.y, h = std::min(p.in("height"), y - std::max(p.ceiling(u, u + w, y), 50) - 10);
+    const int u = p.u, w = p.w, y = p.y, h = std::min(p.in("height"), y - std::max(p.ceiling(u, u + w, y), p.lid() + 50) - 10);
     if (h < 70) return {};
     const P fill = (p.seed & 1U) != 0U ? ink::HEARTH : ink::COALROCK;
     p.top = y - h; p.bears(u + 3, y - 20); p.bears(u + w - 4, y - 20); p.covers(u + w / 2, y - h + 30);
     return [=](const Kit& k) { bunker(k, u, y, w, h, fill); };
 }
 Draw make_silos(Placing& p) {
-    const int u = p.u, y = p.y, w = p.w, h = std::min(p.in("height"), y - std::max(p.ceiling(u, u + w, y), 50) - 50), n = std::max(1, w / p.in("bin"));
+    const int u = p.u, y = p.y, w = p.w, h = std::min(p.in("height"), y - std::max(p.ceiling(u, u + w, y), p.lid() + 50) - 50), n = std::max(1, w / p.in("bin"));
     if (h < 60) return {};
     p.top = y - h - 36; p.offer("face", Left, u, y - h + 10, u, y - 30); p.offer("face", Right, u + w, y - h + 10, u + w, y - 30); p.offer("deck", Up, u + 4, y - h - 35, u + w - 4, y - h - 35, {"roof"});
     for (int i = 0; i < n; ++i) p.covers(u + w * i / n + w / n / 2, y - h / 3);
@@ -282,7 +283,7 @@ Draw make_silos(Placing& p) {
     };
 }
 Draw make_headframe(Placing& p) {
-    const int c = p.u + p.w / 2, y = p.y, h = std::min(p.in("height"), y - 84);
+    const int c = p.u + p.w / 2, y = p.y, h = std::min(p.in("height"), y - p.lid() - 84);
     if (h < 80) return {};
     p.top = y - h - 60; p.a.taken.push_back({p.u - 6, y - h, p.w + 12, h}); p.offer("face", Right, c + 26, y - h * 3 / 5, c + 26, y - 40, {"tower"});
     return [=](const Kit& k) { headframe(k, c, y, h, 1); };
@@ -325,7 +326,7 @@ Draw make_canopy(Placing& p) {                         // a sheet roof on short 
     return [=](const Kit& k) { k.p.line(PLAY, u - 5, y - rise - 6, u + w + 5, y - rise + 6, 4, k.s.roof).box(PLAY, u + 1, y - rise - 5, 3, rise + 5, k.s.frame).box(PLAY, u + w - 4, y - rise + 4, 3, rise - 4, k.s.frame); if (w > 90) k.p.box(PLAY, u + w / 2, y - rise, 3, rise, k.s.frame); };
 }
 Draw make_vessel(Placing& p) {
-    const int u = p.u, y = p.y, w = p.w, h = std::min(p.in("height"), y - std::max(p.ceiling(u, u + w, y), 50) - 10);
+    const int u = p.u, y = p.y, w = p.w, h = std::min(p.in("height"), y - std::max(p.ceiling(u, u + w, y), p.lid() + 50) - 10);
     const bool boiler = p.word_of("kind") == "boiler";
     if (h < 60 || (boiler && h < 96)) return {};
     const uint64_t s = p.seed;
@@ -351,7 +352,7 @@ Draw make_house(Placing& p) {
     const double sky = p.k.land.s.skyline;
     Brief b{};
     b.u = p.u; b.w = p.w; b.floor = p.y; b.storeys = std::max(1, p.in("storeys")); b.height = height; b.bay = p.in("bay"); b.cellars = p.on == "ground" ? p.in("cellars") : 0; b.footings = p.on == "ground";
-    if (limit > 0) while (b.storeys > 0 && p.y - R(b.storeys * sky) * height - 40 < limit) --b.storeys;
+    if (limit > p.lid()) while (b.storeys > 0 && p.y - R(b.storeys * sky) * height - 40 < limit) --b.storeys;
     if (b.storeys < 1) return {};
     const double clad = share_under_sheet(p, "clad", 0.05, r.range(0.7, 1.5));
     if (r.chance(0.5)) { b.clad_a = 0; b.clad_b = clamp01(clad); } else { b.clad_a = clamp01(1 - clad); b.clad_b = 1; }
@@ -442,7 +443,7 @@ Draw make_line(Placing& p) {
     return [=](const Kit& k) { for (int i = 0; i < n; ++i) sag(k, REAR, x0 - 16 + i * 16, y0 + 8 + i * 7, x1 - 16 + i * 16, y1 + 8 + i * 7, 14 + std::abs(x1 - x0) * 0.05, ink::IRON); };
 }
 Draw make_gen(Placing& p) {
-    const int u = p.u, y = p.y, w = p.w, h = std::min(p.in("height"), std::max(16, p.on == "under" ? p.room - 4 : p.y - std::max(p.ceiling(u, u + w, y), 40) - 6)), y0 = p.on == "under" ? y : y - h;
+    const int u = p.u, y = p.y, w = p.w, h = std::min(p.in("height"), std::max(16, p.on == "under" ? p.room - 4 : p.y - std::max(p.ceiling(u, u + w, y), p.lid() + 40) - 6)), y0 = p.on == "under" ? y : y - h;
     std::map<std::string, double> values;
     for (const char* n : {"1", "2", "3"}) if (const auto& key = p.word_of((std::string("n") + n).c_str()); key != "-") values[key] = p.num((std::string("p") + n).c_str());
     if (!p.k.land.s.fills) throw std::invalid_argument("places: a `gen` part needs a host that knows GEN's modules");
@@ -463,7 +464,7 @@ Draw make_stamp(Placing& p, const StampSpec& t) {
     int foot = t.h;
     for (const auto& j : t.joints) if (j.facing == Down && p.side == 0 && p.on != "under") foot = j.y1;
     const int u = p.side < 0 ? p.u : p.side > 0 ? p.u - t.w : p.u, y0 = p.on == "under" ? p.y : p.y - foot, w = t.w;
-    if (y0 < 20) return {};
+    if (y0 < p.lid() + 20) return {};
     p.top = y0; p.w = w;
     for (const auto& j : t.joints) {
         const int a = turned ? w - j.u1 : j.u0, e = turned ? w - j.u0 : j.u1, f = j.facing < Left || !turned ? j.facing : j.facing == Left ? Right : Left;
@@ -479,12 +480,17 @@ Draw make_stamp(Placing& p, const StampSpec& t) {
     };
 }
 using Planner = Draw (*)(Placing&);
+using Planners = std::map<std::string, Planner>;
+const Planners& caldera_planners();                    // places with modules of their own keep them, their landform and their rules in one file
+const Planners& shelter_planners();
+const Planners& campus_planners();
 Planner planner_of(const std::string& id) {
     static const std::map<std::string, Planner> all{{"hold", make_hold}, {"cage", make_cage}, {"pod", make_pod}, {"gantry", make_gantry}, {"tower-crane", make_tower_crane}, {"tank", make_tank}, {"jacket", make_jacket}, {"ship", make_ship},
         {"chimney", make_chimney}, {"hopper", make_hopper}, {"silos", make_silos}, {"headframe", make_headframe}, {"boxes", make_boxes}, {"plant", make_plant}, {"canopy", make_canopy}, {"vessel", make_vessel}, {"house", make_house}, {"quay-crane", make_quay_crane},
         {"heap", make_heap}, {"wagons", make_wagons}, {"pylon", make_pylon}, {"lamp", make_lamp}, {"scrub", make_scrub}, {"margin", make_margin}, {"infill", make_infill}, {"skipway", make_skipway}, {"gangway", make_gangway}, {"line", make_line}, {"gen", make_gen}};
-    const auto at = all.find(id);
-    return at == all.end() ? nullptr : at->second;
+    if (const auto at = all.find(id); at != all.end()) return at->second;
+    for (const auto* more : {&caldera_planners(), &shelter_planners(), &campus_planners()}) if (const auto at = more->find(id); at != more->end()) return at->second;
+    return nullptr;
 }
 
 // ---- rules

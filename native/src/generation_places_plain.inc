@@ -37,12 +37,13 @@ void land_plain(const Kit& k, std::vector<Socket>* out) {
 void land_of(const Kit& k, std::vector<Socket>* out) {
     const auto& id = k.land.c.kinds[static_cast<std::size_t>(k.site.kind)].landform;
     using Lander = void (*)(const Kit&, std::vector<Socket>*);
-    static const std::map<std::string, Lander> all{{"plain", land_plain}, {"quay", land_quay}, {"cliff", land_cliff}, {"benches", land_benches}, {"basins", land_basins}, {"dug", land_dug}, {"valley", land_valley}, {"pithead", land_pithead}, {"wild", land_wild}};
+    static const std::map<std::string, Lander> all{{"plain", land_plain}, {"quay", land_quay}, {"cliff", land_cliff}, {"benches", land_benches}, {"basins", land_basins}, {"dug", land_dug}, {"valley", land_valley}, {"pithead", land_pithead}, {"wild", land_wild}, {"caldera", land_caldera}, {"shelter", land_shelter}, {"campus", land_campus}};
     all.at(id)(k, out);
 }
 void end_of(const Kit& k) {                             // marks left by water, once everything stands in it
     const auto& id = k.land.c.kinds[static_cast<std::size_t>(k.site.kind)].landform;
     if (id == "quay") end_quay(k); else if (id == "cliff") end_cliff(k); else if (id == "basins") end_basins(k); else if (id == "valley") end_valley(k);
+    else if (id == "caldera") end_caldera(k); else if (id == "shelter") end_shelter(k); else if (id == "campus") end_campus(k);
 }
 Kit dressed(const Kit& from) {                          // a kind may have a style of its own
     Kit k(from);
@@ -63,7 +64,7 @@ Planned plan_district(const Kit& from) {
     return out;
 }
 void district(const Land& land, const Site& t, Canvas& c) {
-    if (!c.sees(t.x0 - 80, 0, t.len() + 160, kDepth)) return;
+    if (!c.sees(t.x0 - 80, -kSky, t.len() + 160, kDepth + kSky)) return;
     Canvas none({c.x0, 0, 0, 0});
     const Planned plan = plan_district(Kit(land, t, none, !t.right));
     const Kit k = dressed(Kit(land, t, c, !t.right));

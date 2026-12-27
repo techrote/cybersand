@@ -443,13 +443,15 @@ gen::SpatialDefinition spatial_definition(const Variant& input) {
 gen::PlacesWindow places_window(const Variant& value) {
     namespace pl = gen::places;
     const auto input = dictionary_value(value, "places");
-    fields(input, {"x", "width", "families", "eras", "relief", "scale", "wear", "cladding", "water", "skyline", "depth", "mixing", "rock", "districts", "catalogue", "planner"}, "places");
+    fields(input, {"x", "width", "families", "eras", "relief", "scale", "wear", "cladding", "water", "skyline", "depth", "mixing", "rock", "districts", "catalogue", "planner", "sky"}, "places");
     // A recipe that says which planner laid it out is only ever continued by that planner.
     if (input.has("planner")) if (const auto by = bounded_integer(input["planner"], 1, 1000000, "places.planner"); by != pl::kPlacesVersion)
         throw std::invalid_argument("this land was laid out by planner " + std::to_string(by) + "; planner " + std::to_string(pl::kPlacesVersion) + " would draw other land beside it. The saved map is not affected");
     gen::PlacesWindow window;
     if (input.has("x")) window.x = static_cast<std::int32_t>(bounded_integer(input["x"], -pl::kReach + 8192, pl::kReach - 8192, "places.x"));
     if (input.has("width")) window.width = static_cast<std::int32_t>(bounded_integer(input["width"], 64, 8192, "places.width"));
+    if (input.has("sky")) window.settings.sky = static_cast<int>(bounded_integer(input["sky"], 0, pl::kSky, "places.sky"));
+    if (window.settings.sky % 64 != 0 || static_cast<std::int64_t>(window.width) * (pl::kDepth + window.settings.sky) > pl::kMaxCells) throw std::invalid_argument("places.sky comes in steps of 64 rows, and the whole canvas holds at most 8388608 cells");
     // An author's own document comes first: everything below may name what it adds.
     window.settings.catalogue = pl::shipped_catalogue();
     if (input.has("catalogue")) window.settings.catalogue = pl::extend_catalogue(window.settings.catalogue, JSON::stringify(dictionary_value(input["catalogue"], "places.catalogue"), String(), false).utf8().get_data());
@@ -863,18 +865,19 @@ Dictionary CyberWorldGenerator::generate_places() const {
     try {
         if (!generator_ || !generator_->places_plan()) throw std::invalid_argument("configure a schema-5 recipe with a `places` site plan first");
         const auto& window = *generator_->recipe().places;
-        const auto planes = generator_->places_plan()->raster({window.x, 0, window.width, pl::kDepth});
+        const std::int32_t sky = window.settings.sky, high = pl::kDepth + sky;                 // rows of the canvas count from the top of the sky
+        const auto planes = generator_->places_plan()->raster({window.x, -sky, window.width, high});
         PackedByteArray play;
-        play.resize(static_cast<std::int64_t>(window.width) * pl::kDepth * 3);        // ID low, ID high, finish: material baseline version 2
+        play.resize(static_cast<std::int64_t>(window.width) * high * 3);        // ID low, ID high, finish: material baseline version 2
         auto* out = play.ptrw();
         std::int64_t changed = 0;
         const bool untouched = generator_->places_untouched();
         pl::Paint last = 0;                                   // cells come in runs: ask the catalogue once for each
-        for (std::int32_t y = 0; y < pl::kDepth; ++y) for (std::int32_t x = 0; x < window.width; ++x) {
+        for (std::int32_t y = 0; y < high; ++y) for (std::int32_t x = 0; x < window.width; ++x) {
             const auto index = static_cast<std::size_t>(y) * static_cast<std::size_t>(window.width) + static_cast<std::size_t>(x);
             auto value = planes[0][index];
             if (!untouched) {
-                const auto material = static_cast<std::uint16_t>(generator_->sample(static_cast<std::int64_t>(window.x) + x, y));
+                const auto material = static_cast<std::uint16_t>(generator_->sample(static_cast<std::int64_t>(window.x) + x, y - sky));
                 if (material != pl::id_of(value)) { value = material; ++changed; }
             }
             if (value != last) { (void)places_authored(value); last = value; }
@@ -883,7 +886,7 @@ Dictionary CyberWorldGenerator::generate_places() const {
             out[index * 3 + 2] = static_cast<std::uint8_t>(value >> 16U);
         }
         const auto rows = [&](std::size_t plane) {
-            auto list = pl::rectangles(planes[plane], window.width, pl::kDepth);
+            auto list = pl::rectangles(planes[plane], window.width, high);
             for (const auto& r : list) (void)places_authored(r.paint);
             PackedInt32Array packed;
             packed.resize(static_cast<std::int64_t>(list.size() * 5));
@@ -894,14 +897,15 @@ Dictionary CyberWorldGenerator::generate_places() const {
         for (const auto& d : generator_->places_plan()->districts(window.x, window.x + window.width)) {
             Dictionary item;
             item["index"] = d.index; item["family"] = String(d.kind.c_str()); item["era"] = pl::era_name(d.era); item["form"] = String(d.variant.c_str());
-            item["x0"] = d.x0; item["x1"] = d.x1; item["y0"] = d.y0; item["y1"] = d.y1; item["falls_right"] = d.falls_right;
+            item["x0"] = d.x0; item["x1"] = d.x1; item["y0"] = d.y0 + sky; item["y1"] = d.y1 + sky; item["falls_right"] = d.falls_right;
             Array anchors;
-            for (const auto& a : d.anchors) { Dictionary row; row["kind"] = String(a.kind.c_str()); row["x"] = a.x; row["y"] = a.y; anchors.push_back(row); }
+            for (const auto& a : d.anchors) { Dictionary row; row["kind"] = String(a.kind.c_str()); row["x"] = a.x; row["y"] = a.y + sky; anchors.push_back(row); }
             item["anchors"] = anchors;
             districts.push_back(item);
         }
         result["x"] = window.x;
-        result["extent"] = Vector2i(window.width, pl::kDepth);
+        result["sky"] = sky;
+        result["extent"] = Vector2i(window.width, high);
         result["play"] = play;
         result["scripted"] = rows(1);
         result["effects"] = rows(2);
@@ -933,11 +937,11 @@ Array CyberWorldGenerator::get_places_parts() const {
     Array out;
     if (!generator_ || !generator_->places_plan()) return out;
     const auto& window = *generator_->recipe().places;
-    const auto points = [&](const std::vector<pl::Anchor>& list) { PackedVector2Array v; for (const auto& a : list) v.push_back(Vector2(static_cast<float>(a.x - window.x), static_cast<float>(a.y))); return v; };
+    const auto points = [&](const std::vector<pl::Anchor>& list) { PackedVector2Array v; for (const auto& a : list) v.push_back(Vector2(static_cast<float>(a.x - window.x), static_cast<float>(a.y + window.settings.sky))); return v; };
     for (const auto& p : generator_->places_plan()->parts(window.x, window.x + window.width)) {
         Dictionary row;
         row["id"] = String(p.id.c_str()); row["module"] = String(p.module.c_str()); row["on"] = String(p.on.c_str());
-        row["bounds"] = Rect2i(p.x - window.x, p.y, p.width, p.height);
+        row["bounds"] = Rect2i(p.x - window.x, p.y + window.settings.sky, p.width, p.height);
         row["bearing"] = points(p.bearing); row["cover"] = points(p.cover);
         out.push_back(row);
     }

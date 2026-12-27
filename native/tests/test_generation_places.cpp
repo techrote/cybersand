@@ -51,6 +51,23 @@ void windows_agree() {
     }
 }
 
+// More sky for what is built taller. The land under it does not move, and a window high up is part of the same drawing.
+void sky_is_only_sky() {
+    constexpr int w = 1500, sky = 512, tw = 210, th = 300;
+    Settings tall = with(77);
+    tall.sky = sky;
+    const Plan low(with(77)), high(tall);
+    require(low.ground(-300, w) == high.ground(-300, w), "extra sky moves no ground");
+    const auto whole = high.raster({-300, -sky, w, kDepth + sky});
+    for (int i = 0; i < 6; ++i) {
+        const int x = 40 + i * 211, y = i * 160;                       // in rows of the whole: from the top of the sky down past row 0
+        const auto part = high.raster({-300 + x, y - sky, tw, th});
+        for (std::size_t p = 0; p < kPlanes; ++p) for (int q = 0; q < th; ++q)
+            require(std::equal(part[p].begin() + static_cast<std::ptrdiff_t>(at(0, q, tw)), part[p].begin() + static_cast<std::ptrdiff_t>(at(0, q + 1, tw)),
+                whole[p].begin() + static_cast<std::ptrdiff_t>(at(x, y + q, w))), "a window in the sky differs from the whole at row " + std::to_string(y + q - sky));
+    }
+}
+
 // The same strip put together from narrow slices, so every column is once the first and once the last of a window.
 // Anything skipped because it seemed to lie outside, or that reads a neighbour's cell, shows here.
 void slices_join() {
@@ -187,6 +204,7 @@ void refusals() {
     const Plan plan(with(1));
     rejects([&] { (void)plan.raster({0, 0, 0, 10}); }, "empty window");
     rejects([&] { (void)plan.raster({0, 0, 9000, kDepth}); }, "window too wide");
+    rejects([&] { (void)plan.raster({0, -1, 64, kDepth}); }, "above the sky it asked for");
     rejects([&] { (void)plan.raster({0, 1, 64, kDepth}); }, "below the plan");
     rejects([&] { (void)plan.raster({kReach, 0, 64, 64}); }, "out of reach");
 }
@@ -381,6 +399,7 @@ int main(int argc, char** argv) {
         const std::string part = argc > 1 ? argv[1] : "";
         const auto run = [&](const char* name, auto test) { if (part.empty() || part == name) test(); };
         run("windows", windows_agree);
+        run("sky", sky_is_only_sky);
         run("slices", slices_join);
         run("sound", cells_are_sound);
         run("plan", districts_belong_together);

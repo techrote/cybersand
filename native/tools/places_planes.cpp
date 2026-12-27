@@ -1,7 +1,7 @@
 // Writes the four planes of one GEN Places window to files, for looking at outside the game.
 // places_planes OUT SEED X WIDTH [key=value ...]
 //   key: a setting, a shipped kind or era, or kind.NAME for any kind; pin3=KIND,VARIANT,era by number or name, -1 for whatever is
-//   left open; catalogue=FILE adds an author's document; dark=1 puts every light out; parts=1 lists what stands where.
+//   left open; sky=N gives that many rows above the ordinary ones; catalogue=FILE adds an author's document; dark=1 puts every light out; parts=1 lists what stands where.
 // places_planes --describe [FILE]      prints everything there is to build with
 #include "cybersand/generation_places.hpp"
 #include "cybersand/material_finish.hpp"
@@ -54,13 +54,15 @@ int main(int argc, char** argv) try {
         if (a.rfind("catalogue=", 0) == 0) continue;
         if (a == "dark=1") { dark = true; continue; }
         if (a == "parts=1") { list = true; continue; }
+        if (a.rfind("sky=", 0) == 0) { s.sky = std::atoi(a.c_str() + 4); continue; }
         if (a.rfind("kind.", 0) == 0 && e != std::string::npos) { s.kinds[a.substr(5, e - 5)] = std::atof(a.c_str() + e + 1); continue; }
         if (e == std::string::npos || !keys.contains(a.substr(0, e))) { std::cerr << "unknown " << a << '\n'; return 2; }
         *keys[a.substr(0, e)] = std::atof(a.c_str() + e + 1);
     }
     const auto begin = std::chrono::steady_clock::now();
     const Plan plan(s);
-    auto planes = plan.raster({x, 0, w, kDepth});
+    const int high = kDepth + s.sky;
+    auto planes = plan.raster({x, -s.sky, w, high});
     if (dark) for (auto& plane : planes) for (auto& v : plane) {                      // lit glass becomes dark glass, lamps their fittings
         const int id = id_of(v), look = look_of(v);
         if (id == 72 && (look == 28 || look == 29 || look == 15)) v = 72U | 13U << 16U; else if ((id >= 77 && id <= 80) || id == 231) v = 62U | 5U << 16U;
@@ -75,13 +77,13 @@ int main(int argc, char** argv) try {
     std::ofstream(out + ".play", std::ios::binary).write(reinterpret_cast<const char*>(play.data()), static_cast<std::streamsize>(play.size()));
     const char* names[] = {"", ".scripted.rects", ".effects.rects", ".background.rects"};
     for (std::size_t p = 1; p < kPlanes; ++p) {
-        auto r = rectangles(planes[p], w, kDepth);
+        auto r = rectangles(planes[p], w, high);
         for (const auto& q : r) (void)known(q.paint);
         std::cout << (p == 1 ? " rects" : "/") << ' ' << r.size();
         std::ofstream(out + names[p], std::ios::binary).write(reinterpret_cast<const char*>(r.data()), static_cast<std::streamsize>(r.size() * sizeof(Rectangle)));
     }
-    std::ofstream(out + ".meta.json") << "{\"paint\":2,\"w\":" << w << ",\"h\":" << kDepth << ",\"depth\":{\"scripted\":0,\"effects\":0.2,\"background\":0.8},\"fog\":0.25}";
+    std::ofstream(out + ".meta.json") << "{\"paint\":2,\"w\":" << w << ",\"h\":" << high << ",\"sky\":" << s.sky << ",\"depth\":{\"scripted\":0,\"effects\":0.2,\"background\":0.8},\"fog\":0.25}";
     for (const auto& d : plan.districts(x, x + w)) std::cout << "\n  " << d.index << ' ' << d.kind << ' ' << d.variant << ' ' << era_name(d.era) << ' ' << d.x0 << ".." << d.x1 << " ground " << d.y0 << ".." << d.y1;
     std::cout << '\n';
-    if (list) for (const auto& p : plan.parts(x, x + w)) std::cout << "    " << p.id << ' ' << p.module << " on " << p.on << ' ' << p.x << ',' << p.y << ' ' << p.width << 'x' << p.height << (p.bearing.empty() ? "" : " bears " + std::to_string(p.bearing[0].x) + "," + std::to_string(p.bearing[0].y)) << (p.cover.empty() ? "" : " cover " + std::to_string(p.cover[0].x) + "," + std::to_string(p.cover[0].y)) << '\n';
+    if (list) for (const auto& p : plan.parts(x, x + w)) std::cout << "    " << p.id << ' ' << p.module << " on " << p.on << ' ' << p.x - x << ',' << p.y + s.sky << ' ' << p.width << 'x' << p.height << (p.bearing.empty() ? "" : " bears " + std::to_string(p.bearing[0].x) + "," + std::to_string(p.bearing[0].y)) << (p.cover.empty() ? "" : " cover " + std::to_string(p.cover[0].x) + "," + std::to_string(p.cover[0].y)) << '\n';
 } catch (const std::exception& error) { std::cerr << error.what() << '\n'; return 1; }

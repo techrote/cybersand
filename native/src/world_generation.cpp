@@ -595,11 +595,11 @@ struct Generator::Impl {
     }
 
     places::Paint site_paint(std::int64_t x, std::int64_t y) const noexcept {
-        if (!recipe.places || y < 0) return 0;
+        if (!recipe.places || y < -recipe.places->settings.sky) return 0;
         const auto u = x - recipe.places->x;
         if (u < 0 || u >= recipe.places->width) return 0;
         if (y >= places::kDepth) return static_cast<places::Paint>(Material::BasaltColumns); // nothing is planned below the plan
-        return site_cells[static_cast<std::size_t>(y * recipe.places->width + u)];
+        return site_cells[static_cast<std::size_t>((y + recipe.places->settings.sky) * recipe.places->width + u)];
     }
 
     // What a cell is before anything is composed over it.
@@ -1746,7 +1746,7 @@ std::shared_ptr<const Generator> Generator::compile(Recipe recipe, const ModuleR
         hash_word(h, impl->site->fingerprint());
         hash_word(h, static_cast<std::uint64_t>(recipe.places->x)); hash_word(h, static_cast<std::uint64_t>(recipe.places->width));
         impl->site_ground = impl->site->ground(recipe.places->x, recipe.places->width);
-        impl->site_cells = std::move(impl->site->raster({recipe.places->x, 0, recipe.places->width, places::kDepth})[0]);
+        impl->site_cells = std::move(impl->site->raster({recipe.places->x, -recipe.places->settings.sky, recipe.places->width, places::kDepth + recipe.places->settings.sky})[0]);
     }
     impl->recipe = std::move(recipe);
     if (impl->grammar) impl->check_routes();

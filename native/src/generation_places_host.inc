@@ -550,7 +550,7 @@ void drum(const Kit& k, int u, int y, int w, int h, int legs, bool afloat, uint6
 }
 // A belt or a skip road carried over everything on trestles that stand wherever they were let.
 void incline(const Kit& k, double x0, double y0, double x1, double y1, uint64_t seed) {
-    if (!k.sees(R(std::min(x0, x1)) - 40, 0, R(std::abs(x1 - x0)) + 80, kDepth)) return;
+    if (!k.sees(R(std::min(x0, x1)) - 40, -kSky, R(std::abs(x1 - x0)) + 80, kDepth + kSky)) return;
     Rng r(seed);
     const P steel = r.pick(std::array<P, 3>{ink::RUST, ink::PAINT, ink::OXIDE});
     const double n = std::abs(x1 - x0);

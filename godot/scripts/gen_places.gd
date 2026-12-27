@@ -10,7 +10,11 @@ const SCHEMA := 5
 ## The planner of this build. A recipe is stamped with it when it is laid out, and only that planner continues it.
 const PLANNER := 3
 const HEIGHT := 1024
-const WIDTHS := [1024,2048,4096]
+## Rows of sky a recipe may add above that, for what is built taller: `places.sky`, in steps of 64.
+const SKY := 1024
+const MOST_CELLS := 8388608
+# Width of a canvas and its extra rows of sky.
+const SIZES := [[1024,0],[2048,0],[4096,0],[2048,512],[4096,512],[2048,1024],[4096,1024]]
 # Key, name, what it is, and the ways of building it: key, name.
 # These are the shipped kinds of place. The native catalogue is the authority on them, on every module and setting, and on whatever
 # a recipe adds under `catalogue`: see places_catalogue().
@@ -72,13 +76,15 @@ static func problem(value: Variant, extent := Vector2i.ZERO) -> String:
 		return "The stretch must start at a whole cell and be 512–8192 cells wide, in multiples of 64."
 	if places.has("planner") and not Setup._integer(places.planner,1,1000000): return "The planner is a whole number."
 	if places.has("districts") and not places.districts is Dictionary: return "Settled districts are a dictionary by district number."
-	if extent != Vector2i.ZERO and Vector2i(int(places.width),HEIGHT) != extent: return "The site plan and the canvas differ in size."
+	if not Setup._integer(places.get("sky",0),0,SKY) or int(places.get("sky",0))%64 != 0 or int(places.width)*(HEIGHT+int(places.get("sky",0))) > MOST_CELLS:
+		return "The sky above is 0–1024 rows in steps of 64, and the whole map holds at most 8,388,608 cells."
+	if extent != Vector2i.ZERO and Vector2i(int(places.width),HEIGHT+int(places.get("sky",0))) != extent: return "The site plan and the canvas differ in size."
 	return ""
 
 static func canonical(value: Dictionary) -> Dictionary:
 	var result := value.duplicate(true)
 	for key: String in ["schema","seed"]: result[key] = int(result[key])
-	for key: String in ["x","width","planner"]: if result.places.has(key): result.places[key] = int(result.places[key])
+	for key: String in ["x","width","planner","sky"]: if result.places.has(key): result.places[key] = int(result.places[key])
 	return result
 
 ## Recipes from before the planner chose by ground and period say nothing about them. Their maps open as saved; the land beside
@@ -170,7 +176,7 @@ static func _present(wb: Control, result: Dictionary, serial: int, _fresh: bool)
 	if wb.host._microscenario_request_serial != serial: return
 	_seen = {"recipe":result.recipe.duplicate(true),"rows":views(result.districts,result.x,result.extent),"at":-1}
 	wb._name.text = label(result.recipe)
-	wb._set_view(Vector2(0,40),Vector2i(mini(1280,result.extent.x),720))
+	wb._set_view(Vector2(0,40+int(result.get("sky",0))),Vector2i(mini(1280,result.extent.x),720))
 	wb.message = "%s · %s. Every layer is ordinary terrain: paint, move, save.%s" % [wb._name.text,summary(result)," "+str(result.beside) if result.has("beside") else ""]
 
 ## The same framing on every map, so seeds can be compared: the whole stretch, then each district wide and close.

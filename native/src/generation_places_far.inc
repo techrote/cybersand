@@ -26,7 +26,7 @@ void draw_far(const Land& land, Canvas& c) {
     const Pen p{&c, 0};
     const int x1 = c.x0 + c.w;
     for (int x = fdiv(c.x0, 4) * 4; x < x1; x += 4) {
-        int top = 0;
+        int top = std::min(0, c.y0);
         for (int i = 0; i < 6; ++i) {
             const int e = i == 5 ? kDepth : 62 + i * 88 + R(noise1(seed, x, 420, 131 + static_cast<uint64_t>(i)) * 26 + noise1(seed, x, 90, 141 + static_cast<uint64_t>(i)) * 7);
             c.box(FAR, x, top, 4, e - top, tones[static_cast<std::size_t>(i)]);

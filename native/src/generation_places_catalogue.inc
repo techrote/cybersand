@@ -457,6 +457,15 @@ std::shared_ptr<const Catalogue> extend_catalogue(const std::shared_ptr<const Ca
 
 // ---- what this build can make and shape. Adding a module means one entry here and one builder in generation_places_modules.inc.
 namespace {
+void add_module(Catalogue& c, const char* id, const char* what, std::vector<std::string> on, std::vector<std::string> offers, double narrow, double wide, Setting width, std::vector<ParameterSpec> p, bool joins = false) {
+    c.modules.push_back({id, what, 1, std::move(on), std::move(offers), narrow, wide, std::move(width), std::move(p), joins});
+}
+void add_landform(Catalogue& c, const char* id, const char* what, std::vector<std::string> shapes, std::vector<std::string> offers, double high, double low, double firm, std::vector<ParameterSpec> p) {
+    c.landforms.push_back({id, what, std::move(shapes), std::move(offers), std::move(p), high, low, firm});
+}
+void add_caldera(Catalogue&);                          // what the volcano works, the shelter and the campus bring with them
+void add_shelter(Catalogue&);
+void add_campus(Catalogue&);
 Setting span(double a, double b) { return {false, a, b, {}}; }
 ParameterSpec number(const char* name, double a, double b, double lo, double hi, const char* what) { return {name, span(a, b), lo, hi, what}; }
 ParameterSpec choice(const char* name, std::vector<std::string> names, const char* what) { return {name, {true, 0, 0, std::move(names)}, 0, 1, what}; }       // the first is the standard
@@ -467,7 +476,7 @@ const std::vector<std::string>& room_uses() {
 }
 Catalogue bare_catalogue() {
     Catalogue c;
-    const auto add = [&](const char* id, const char* what, std::vector<std::string> on, std::vector<std::string> offers, double narrow, double wide, Setting width, std::vector<ParameterSpec> p, bool joins = false) { c.modules.push_back({id, what, 1, std::move(on), std::move(offers), narrow, wide, std::move(width), std::move(p), joins}); };
+    const auto add = [&](const char* id, const char* what, std::vector<std::string> on, std::vector<std::string> offers, double narrow, double wide, Setting width, std::vector<ParameterSpec> p, bool joins = false) { add_module(c, id, what, std::move(on), std::move(offers), narrow, wide, std::move(width), std::move(p), joins); };
     const auto use = [] { return choice("use", room_uses(), "What its rooms are for. auto: whatever suits their size"); };
     add("hold", "An old mass of piers and openings, some closed since. Piers carry, fillings do not", {"ground", "deck"}, {"deck", "pier", "face", "opening"}, 70, 900, span(180, 420), {number("height", 122, 176, 50, 300, "Floor to parapet"), number("bay", 74, 112, 44, 240, "Pier to pier, before it is made uneven"), number("open", -1, -1, -1, 1, "Share of openings left open to view. -1: from the cladding setting"), number("cellar", 0, 0, 0, 80, "Depth of a floor below, on piers of its own"), number("through", -1, -1, -1, 40, "Number of the opening a great pipe comes in by"), use()});
     add("cage", "A steel frame of uneven bays, each as high as what hangs in it", {"pier", "ground", "deck"}, {"deck", "face", "under"}, 50, 900, span(120, 320), {number("storeys", 3, 5, 1, 12, "At its highest, before the skyline setting"), number("storey", 40, 66, 34, 120, "Height of one"), number("bay", 58, 104, 44, 240, "Column to column where nothing below decides it"), number("clad", -1, -1, -1, 1, "Share under sheet. -1: from the cladding setting"), number("plant", 0.55, 0.55, 0, 1, "How readily storeys are joined for boilers, vessels and bunkers"), number("jetty", 0, 0, -240, 240, "How far its top runs out past an end: positive towards the low side"), choice("outline", {"peak", "level", "steps"}, "Where it stands highest"), use()});
@@ -498,7 +507,7 @@ Catalogue bare_catalogue() {
     add("gangway", "A light truss to walk over", {"any"}, {"deck", "under"}, 1, 600, span(1, 600), {}, true);
     add("line", "Wires slung from one thing to another", {"any"}, {}, 1, 2000, span(1, 2000), {number("clear", 20, 40, 0, 200, "Above both ends"), number("wires", 3, 3, 1, 6, "How many")}, true);
     add("gen", "Any module of GEN's own registry, as a part of a place", {"any"}, {"deck", "face", "under"}, 16, 900, span(96, 200), {number("height", 96, 160, 16, 400, "Of its box"), any_name("name", "lattice_tower", "Its registered name"), number("version", 1, 1, 1, 99, "Its registered version"), number("p1", -1e6, -1e6, -1e6, 1e6, "Value for the setting named by n1. Left out unless n1 is given"), any_name("n1", "-", "A setting of that module"), number("p2", -1e6, -1e6, -1e6, 1e6, "Value for n2"), any_name("n2", "-", "Another setting"), number("p3", -1e6, -1e6, -1e6, 1e6, "Value for n3"), any_name("n3", "-", "Another setting")});
-    const auto land = [&](const char* id, const char* what, std::vector<std::string> shapes, std::vector<std::string> offers, double high, double low, double firm, std::vector<ParameterSpec> p) { c.landforms.push_back({id, what, std::move(shapes), std::move(offers), std::move(p), high, low, firm}); };
+    const auto land = [&](const char* id, const char* what, std::vector<std::string> shapes, std::vector<std::string> offers, double high, double low, double firm, std::vector<ParameterSpec> p) { add_landform(c, id, what, std::move(shapes), std::move(offers), high, low, firm, std::move(p)); };
     land("plain", "Open ground cut to one or more levels", {"level"}, {"ground", "slope"}, 420, 470, 1, {number("levels", 1, 1, 1, 6, "Terraces"), number("step", 40, 70, 10, 160, "Between two of them"), number("share", 0.7, 0.8, 0.2, 0.95, "Of the district that is levelled")});
     land("quay", "Deep water against a wall", {"open", "dock"}, {"ground", "water", "dock", "span"}, 430, 540, 1.6, {number("edge", 0.42, 0.54, 0.25, 0.75, "Where the land ends, as a share of the district"), number("quay", 26, 40, 10, 90, "Quay above the water"), number("deep", 88, 130, 50, 220, "Water at the wall"), number("dock", 250, 330, 200, 460, "Width of the dock")});
     land("cliff", "A lake held above a drop, and a river below it", {"face", "mountain", "ledge", "stair"}, {"ground", "slope", "water"}, 236, 604, 3, {number("brow", 0.30, 0.42, 0.2, 0.55, "Where the drop begins, as a share of the district"), number("run", 110, 190, 60, 320, "Of the face, from brow to foot"), number("pipes", 2, 4, 1, 5, "Down the face"), number("lake", 170, 260, 90, 420, "Width of the lake")});
@@ -508,6 +517,7 @@ Catalogue bare_catalogue() {
     land("valley", "A bridge over a valley", {"arches", "rib", "cantilever", "stayed"}, {"ground", "under"}, 330, 356, 2.2, {});
     land("pithead", "A levelled bank over a mine", {"pit", "drift", "engine-house"}, {"ground", "slope"}, 392, 450, 1, {});
     land("wild", "Ground nobody levelled", {"gorge", "quarry", "crag"}, {"slope"}, 360, 520, 0.7, {});
+    add_caldera(c); add_shelter(c); add_campus(c);
     for (int i = 0; i < 3; ++i) c.styles[std::array<const char*, 3>{"masonry", "civic", "concrete"}[static_cast<std::size_t>(i)]] = {i, {}};
     return c;
 }

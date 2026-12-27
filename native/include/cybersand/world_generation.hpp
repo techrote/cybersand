@@ -188,7 +188,7 @@ struct ArchitecturalControls {
 };
 
 // A finite stretch of the endless strip a site plan describes. Neighbouring windows of one seed continue each other.
-// The plan takes the recipe seed; `settings.seed` is ignored. Rows are 0 (sky) to places::kDepth.
+// The plan takes the recipe seed; `settings.seed` is ignored. Rows are 0 (sky) to places::kDepth, and from -settings.sky where the plan has more sky.
 struct PlacesWindow { places::Settings settings; std::int32_t x = 0; std::int32_t width = 4096; };
 
 struct Recipe {

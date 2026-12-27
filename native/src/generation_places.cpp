@@ -55,6 +55,9 @@ void plan_crossing(const Settings&, Site&);
 void plan_harbour(const Settings&, Site&);
 void plan_colliery(const Settings&, Site&);
 void plan_plain(const Settings&, Site&);
+void plan_caldera(const Settings&, Site&);
+void plan_shelter(const Settings&, Site&);
+void plan_campus(const Settings&, Site&);
 // Shapes a site's ground in the site's own direction of fall.
 struct Lay {
     Site& t; bool flip;
@@ -113,7 +116,7 @@ Family family_of(const std::string& landform) noexcept {          // the hand a 
     for (std::size_t i = 0; i < n.size(); ++i) if (landform == n[i]) return static_cast<Family>(i);
     return Family::Colliery;
 }
-Family family_at(const Settings& s, int64_t k) { const auto& l = landform_at(s, k); return l.id == "plain" ? Family::Crossing : family_of(l.id); }      // for tunnels: nothing under plain ground asks for one
+Family family_at(const Settings& s, int64_t k) { const auto& l = landform_at(s, k); return l.id == "plain" || l.id == "caldera" || l.id == "shelter" || l.id == "campus" ? Family::Crossing : family_of(l.id); }      // for tunnels: nothing under plain ground asks for one
 bool falls_right(const Settings& s, int64_t k) {
     // Hillsides beside hillsides alternate, so slopes meet as ridges and valleys instead of one endless stair.
     return ((k & 1) != 0) == ((hash(s.seed, 0, 0, 4) & 1U) != 0);
@@ -150,6 +153,9 @@ Site make_site(const Settings& s, int64_t k) {
     else if (kind.landform == "valley") plan_crossing(s, t);
     else if (kind.landform == "quay") plan_harbour(s, t);
     else if (kind.landform == "pithead") plan_colliery(s, t);
+    else if (kind.landform == "caldera") plan_caldera(s, t);
+    else if (kind.landform == "shelter") plan_shelter(s, t);
+    else if (kind.landform == "campus") plan_campus(s, t);
     else plan_plain(s, t);
     // In a short district a plan may ask for two heights at one place, or in the wrong order. The first asked for stands.
     std::vector<Ctrl> kept{t.nat.front()};
@@ -240,6 +246,9 @@ int variant_for(const Settings& s, const Site& t) {
 #include "generation_places_crossing.inc"
 #include "generation_places_harbour.inc"
 #include "generation_places_colliery.inc"
+#include "generation_places_caldera.inc"
+#include "generation_places_shelter.inc"
+#include "generation_places_campus.inc"
 #include "generation_places_plain.inc"
 #include "generation_places_far.inc"
 } // namespace
@@ -262,6 +271,7 @@ Plan::Plan(const Settings& given_) : impl_(std::make_unique<Impl>()) {
     need(in(s.depth, 0, 1), "places depth must be 0 to 1");
     need(in(s.mixing, 0, 1), "places mixing must be 0 to 1");
     need(in(s.rock, 0, 1), "places rock must be 0 to 1");
+    need(s.sky >= 0 && s.sky <= kSky, "places sky must be 0 to 1024 rows");
     need(s.pins.size() <= kMaxPins, "places holds at most 64 pinned districts");
     for (std::size_t i = 0; i < s.pins.size(); ++i) {
         const auto& p = s.pins[i];
@@ -285,6 +295,7 @@ Plan::Plan(const Settings& given_) : impl_(std::make_unique<Impl>()) {
     for (const auto v : s.families) add(v);
     for (const auto v : s.eras) add(v);
     add(s.relief); add(s.scale); add(s.wear); add(s.cladding); add(s.water); add(s.skyline); add(s.depth); add(s.mixing); add(s.rock);
+    if (s.sky != 0) add(s.sky);
     auto pins = s.pins;
     std::sort(pins.begin(), pins.end(), [](const auto& a, const auto& b) { return a.index < b.index; });
     for (const auto& p : pins) { h = mix(h ^ static_cast<uint64_t>(p.index)); h = mix(h ^ static_cast<uint64_t>((p.family + 1) * 10000 + (p.form + 1) * 100 + p.era + 1)); }
@@ -376,10 +387,10 @@ std::vector<std::int32_t> Plan::ground(int x, int width) const {
 
 std::array<std::vector<Paint>, kPlanes> Plan::raster(const RectI64& r) const {
     if (r.width < 1 || r.height < 1 || r.width > 8192 || r.width * r.height > kMaxCells || r.x < -kReach || r.x + r.width > kReach ||
-        r.y < 0 || r.y + r.height > kDepth) throw std::invalid_argument("places window is empty, too large or out of reach");
+        r.y < -impl_->settings.sky || r.y + r.height > kDepth) throw std::invalid_argument("places window is empty, too large or out of reach");
     // Turf looks at the cell above the ground and grows a few cells up from it, so a window cut across it needs to see both.
     constexpr std::int64_t rim = 8;
-    const std::int64_t above = std::min(rim, r.y), below = std::min(rim, kDepth - r.y - r.height);
+    const std::int64_t above = std::min(rim, r.y + impl_->settings.sky), below = std::min(rim, kDepth - r.y - r.height);
     Canvas c({r.x, r.y - above, r.width, r.height + above + below});
     const Land land(impl_->settings, c.x0 - 64, c.x0 + c.w + 64);
     draw_far(land, c);

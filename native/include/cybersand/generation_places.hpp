@@ -21,7 +21,8 @@
 namespace cybersand::generation::places {
 
 inline constexpr std::uint32_t kPlacesVersion = 3;
-inline constexpr int kDepth = 1024;                 // cells from the top of the sky to the bottom of the rock
+inline constexpr int kDepth = 1024;                 // cells from the ordinary top of the sky to the bottom of the rock
+inline constexpr int kSky = 1024;                   // rows there may be above that, for what is built taller. They count down from 0: -1, -2 ...
 inline constexpr int kReach = 1 << 20;              // windows lie within plus or minus this x
 inline constexpr std::int64_t kMaxCells = 8192LL * 1024LL;
 
@@ -83,6 +84,7 @@ struct Settings {
     std::shared_ptr<const Catalogue> catalogue;                   // null: what ships
     std::map<std::string, double> kinds;                          // weights of kinds beyond the first eight, by name
     FillSource fills;
+    int sky = 0;               // 0 .. kSky, rows of open sky above row 0 that a building may use. The land does not move
 };
 inline constexpr std::size_t kMaxPins = 64;
 
@@ -121,7 +123,7 @@ public:
     [[nodiscard]] int natural_ground(int x) const;
     [[nodiscard]] int finished_ground(int x) const;
     [[nodiscard]] std::vector<std::int32_t> ground(int x, int width) const;   // finished, one row per column
-    // Complete row-major cells of one window for all four planes, in Plane order.
+    // Complete row-major cells of one window for all four planes, in Plane order. Rows run from -settings.sky to kDepth.
     [[nodiscard]] std::array<std::vector<Paint>, kPlanes> raster(const RectI64& window) const;
 
 private:

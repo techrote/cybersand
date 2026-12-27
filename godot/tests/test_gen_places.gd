@@ -68,7 +68,7 @@ func values() -> void:
 	check(Places.generate(Places.recipe(5,0,1024,{"districts":{"1":{"family":"castle"}}})).has("error"),"an unknown family is refused")
 	# What the form lists is what the native catalogue has, name for name.
 	var known: Dictionary = Places.places_catalogue()
-	if check(known.get("ok",false) and known.modules.size() > 30 and known.landforms.size() == 9,"the catalogue describes itself / "+str(known.get("error",""))):
+	if check(known.get("ok",false) and known.modules.size() > 30 and known.landforms.size() == 12,"the catalogue describes itself / "+str(known.get("error",""))):
 		for row: Array in Places.FAMILIES: check(known.kinds.has(row[0]) and known.kinds[row[0]].variants.keys() == row[3].map(func(v: Array) -> String: return v[0]),"the form and the catalogue agree on "+row[0])
 		check(known.modules.hold.set.height.least == 50 and known.modules.hold.on == ["ground","deck"],"a module says what can be set and where it stands")
 	# An author's own kind of place, module, style and service live in the recipe and nowhere else.
