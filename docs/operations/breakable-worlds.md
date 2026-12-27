@@ -115,11 +115,29 @@ a blast on a moving body. Lamp sampling follows the pose. The palette
 variant in `workbench_piece_shader.gd` exposes a narrow unpainted rim
 where the same substrate used to continue across the cut. An authored
 gap or a different adjoining support leaves the existing edge intact.
-Projected active states take precedence. These reads leave mechanics
-and crack commands unchanged. The rule applies to detached bodies,
-including those at rest. A crumbled grain follows its powder policy.
-Finish transfer on explicit hand-back to terrain is outside this rule.
+Projected active states take precedence. With lighting on, each piece
+casts a narrow contact edge onto the layers behind it. The shader reads
+the actual material silhouette, including cutouts, transformed into the
+room's light direction. The Shadow setting controls the strength.
 Windows ANGLE uses the existing simpler piece pictures.
+
+When a solid leaves Play, the native coordinator takes the existing
+finish byte with each promoted cell. A split child inherits it from
+its parent. Giving a solid back to the World restores that finish on
+the exact accepted cell, including after rotation or displacement around
+water. Changing identity clears it. A crumbled grain follows its powder
+policy and substrate tint. The decorative byte stays out of the mechanics
+payload, mass and scheduling.
+
+On 27 December 2026 the Windows x64 MSVC C++20 optimized fixture
+`settled_piece_is_laid_at_any_angle_and_wakes_when_undermined` in
+`native/tests/test_object_shard_coordinator.cpp` passed 3,198 checks
+at `fc0d2ddc2d`. A focused harness called this function alone and used
+a 32 MiB stack after the default Windows test stack overflowed.
+Alternating finishes on red brick followed their exact cells at six
+angles in wet and dry runs. The fixture also checks matter counts and
+waking after the support changes. This evidence covers physical transfer.
+It does not establish exact visual alignment after every later recapture.
 
 ## How is it decided what gives?
 
@@ -158,10 +176,15 @@ completed standing rows on the native side. It orders lost support from
 the foot of each bay, using the wall behind sparse decoration as a path
 to the original supports. Each released panel carries its rectangle,
 dominant painted material and estimated clearance to an original ledge
-still standing below. The presenter samples the left, right and top edges
-once, after the cut. Original paint next to a surviving edge gives the
-panel a pivot. As the panel folds free, its spin carries into the fall.
-Isolated panels drop straight away. Haze and drawing order follow the layer.
+still standing below. The presenter checks five points along each of the
+left, right and top edges after the cut. Original paint next to a surviving
+edge gives the panel a pivot. The median surviving contact can be off-centre
+when a seam has a hole. A broad connection holds a sheet longer. If a later
+cut takes that attachment, its turn ends the swing early. Spin carries into
+flight. Thin skins catch air, so pieces released together can separate on the
+way down. An isolated panel drops straight away. Haze and drawing order
+follow the layer. A rear face can pass behind moving wreckage. The body
+casts an edge onto that face without making the scenery a collider.
 
 Glass settles faster than timber and sheet. Up to three impact flecks share
 the same mesh. The ledge estimate can go stale, so the fading chips at the
@@ -177,7 +200,27 @@ had gone. The attached-paint check removed it. Both Overview runs showed
 134 broken and 16 loose after 420 turns. The ordinary zoom runs differed
 in the timing of damage. Screenshots and concurrent rendering limit timing
 comparisons. Run `godot --headless --path godot --script res://tests/test_strata_folding_edge.gd`
-for isolated edge selection under both image formats.
+for isolated edge selection under both image formats. The revised fixture
+also covers loss of a sampled connection on a later cut (22 checks).
+
+At `4bbb0f6e25` on 27 December, the 310-material Windows extension
+`fc2b6073585c` and Godot 4.7 Vulkan Forward+ (TITAN RTX, 1600 × 900)
+ran the scripted Tide Mill drain, collar, pier and east cuts described
+below. The 480 × 270 view reached 132 broken and 15 loose after 420 turns.
+Overview reached 134 and 16, with 1,029 decorative slots in use across
+the two rear layers at peak. **Again** restored the two art receipts and
+pilot 1 with zero broken and loose. During captures the slowest seconds
+were 28.3 and 23.3 turns/s respectively. Frame times at the 95th percentile
+were 31.2 and 30.7 ms. The longest intervals reached 155 and 270 ms.
+These include framebuffer readback and PNG writes. Timing and damage vary
+with the asynchronous handoff.
+
+For the overlap comparison a separate script paused at completed interval
+280 with 13 bodies, held their poses and compared just the moving-piece
+shadow at 0 and 0.8. The lower edge of the tilted tank now reads separately
+from the torn green plates. Both views kept the original cutouts. This
+checks the draw order and silhouette. It does not imply physical contact
+between rear layers and Play.
 
 ## Do gas and powder explode?
 
