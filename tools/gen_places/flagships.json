@@ -1,0 +1,35 @@
+{
+  "caldera": {
+    "recipe": "places-caldera.json",
+    "title": "Caldera Works",
+    "about": "Volcano lair · A high reservoir feeds the shutter below the great girder. Put a Spark above the switch at 1028, 698 and run the works.",
+    "view": [
+      0,
+      0,
+      2276,
+      1280
+    ]
+  },
+  "bunker": {
+    "recipe": "places-bunker.json",
+    "title": "Last Shelter",
+    "about": "Bunker and caves · The camp hangs from three steel straps below the shelter. Cut across them at row 620 with Breakable live.",
+    "view": [
+      960,
+      0,
+      1820,
+      1024
+    ]
+  },
+  "tower": {
+    "recipe": "places-tower.json",
+    "title": "R&D Tower",
+    "about": "Megacorp labs · See the office floors above the open waist. In Breakable, cut the supports between the transfer beams at row 522.",
+    "view": [
+      0,
+      0,
+      2560,
+      2048
+    ]
+  }
+}

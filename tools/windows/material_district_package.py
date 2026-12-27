@@ -10,6 +10,7 @@ import sys
 import tarfile
 import tempfile
 import zipfile
+import zlib
 
 ROOT = Path(__file__).resolve().parents[2]
 EDITOR = "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8"
@@ -17,6 +18,7 @@ PLAYER = "c42eb5d17f683eb8bcd52c19a9f36ebf811b1788623878d5276a7d9ffc09f95c"
 RAPIER = "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
 NATIVE = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
 PHYSICS = "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+PLACES = {"9 Caldera Works": "caldera", "10 Last Shelter": "bunker", "11 R and D Tower": "tower"}
 
 
 def digest(path):
@@ -36,6 +38,7 @@ def archive(rev, dest):
                "docs/world-design/*/pack.json", "docs/tools/world-art-preview.md",
                "tools/world_art_preview_launcher.py", "tools/world_art_capture_support.py", "tools/world_art_stream_png.py",
                "tools/worlds/*.py", "tools/material_finish/*.py", "tools/exemplar_maps/*.py",
+               "tools/gen_places/flagships.py", "tools/gen_places/flagships.json", "docs/systems/gen-places.md",
                "tools/reaction_atlas/*.py", "tools/windows/material_district_play.py",
                "docs/audits/2026-12-27-material-workshop-source-transition.md",
                "docs/architecture/shared-workbench-authoring-data.md",
@@ -91,6 +94,9 @@ start "" /D "%GAME%" "%GAME%\Workbench.exe" --windowed --resolution 1600x900 --l
     shortcuts["8 World Art Preview"] = (
         r' -- --art-root="%~dp0player\docs\world-design"'
         r' --export-root="%PROFILE%\Art" --design-revision=' + rev)
+    for name, world in PLACES.items():
+        # The ordinary map owner decides starting physics and camera.
+        shortcuts[name] = " -- --map=" + world + " --desk --lighting"
     for name, opts in shortcuts.items():
         launcher = template
         if name == "8 World Art Preview":
@@ -98,6 +104,22 @@ start "" /D "%GAME%" "%GAME%\Workbench.exe" --windowed --resolution 1600x900 --l
             launcher = launcher.replace(r"player\godot", r"player\preview").replace("Workbench.exe", "Preview.exe")
         (base/(name+".cmd")).write_text(launcher.replace("@REV@", rev).replace("@OPTIONS@", opts),
                                         encoding="ascii", newline="\r\n")
+
+
+def verify_places(player):
+    """The editable pairs and their source recipes must travel together."""
+    manifest = json.loads((player/"tools/gen_places/flagships.json").read_text("utf8"))
+    for key in PLACES.values():
+        row = manifest[key]
+        root = player/"godot/data/exemplar_maps"
+        world = json.loads((root/f"{key}.json").read_text("utf8"))
+        recipe = json.loads((player/"godot/authoring/worldgen"/row["recipe"]).read_text("utf8"))
+        cells = zlib.decompress((root/f"{key}.play").read_bytes())
+        width, height = world["extent"]
+        if (world["id"] != key or world["version"] != 2 or world["view"] != row["view"]
+                or world["gen_places"] != recipe or len(cells) != width*height*3
+                or hashlib.sha256(cells).hexdigest() != world["play"]["sha256"]):
+            raise ValueError(f"Broken or stale GEN Places map pair: {key}")
 
 
 def stage_viewer(player):
@@ -185,6 +207,7 @@ def main():
     player = base/"player"
     player.mkdir(parents=True)
     archive(rev, player)
+    verify_places(player)
     game = player/"godot"
     profiles = game/"authoring"/"worldgen"
     if not (profiles/"gen007-deepworks.json").is_file() or not any((profiles/"architectural").glob("*.style.json")):

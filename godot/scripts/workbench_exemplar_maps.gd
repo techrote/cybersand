@@ -2,7 +2,7 @@ extends RefCounted
 
 ## Large authored maps, one for each way of moving. A map is an ordinary four-layer start: its Play
 ## cells, looks, actors and Course are all editable, and nothing here ticks, spawns or draws.
-## Files are made by tools/exemplar_maps/maps.py.
+## See tools/exemplar_maps, tools/worlds and tools/gen_places/flagships.py.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const ActorCatalog = preload("res://scripts/workbench_actor_catalog.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
@@ -13,8 +13,11 @@ const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 # Curated maps choose their own starting physics. Ordinary editable starts and
 # Again still use the live Breakable choice. Never infer a mode from a title.
 const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5",
-	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse"]
+	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower"]
 const MAPS := [
+	["caldera","Caldera Works","Volcano lair · The reservoir above the crater feeds a shutter below the great girder. Quench the lava through the sluice."],
+	["bunker","Last Shelter","Bunker and caves · The camp hangs by three straps beneath a cracked civil defence shell. A flooded gallery lies behind the eastern plug."],
+	["tower","R&D Tower","Megacorp labs · A glass research stack sits on an older stone headquarters. The crown bridges the open waist above the labs."],
 	["stockworks","Stockworks","Reactions · Press P to run the recovery lines. Restore resets the plant."],
 	["kiln","Kiln Annex · thermal repair","Reactions · P to fire the bays. Restore and bridge the split in 02 with Kiln Shelf 303. Inspect the char and wet breaks below."],
 	["district","Saltline · service district","D to the east pump, A to return. In Paint → GEN brush choose Deck 1, change its seed and compare the proposed span. The cyan sockets stay pinned."],

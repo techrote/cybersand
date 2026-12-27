@@ -17,7 +17,12 @@ def arguments(recipe, folder):
     return out + [f"pin{k}={v.get('family', -1)},{v.get('form', -1)},{v.get('era', -1)}" for k, v in p.get('districts', {}).items()]
 
 def build(planner, key, row):
-    recipe = json.loads((REPO/'examples/worldgen'/row['recipe']).read_text('utf8'))
+    source = REPO/'examples/worldgen'
+    if not source.is_dir():
+        source = REPO/'godot/authoring/worldgen'  # portable evaluator
+    recipe = json.loads((source/row['recipe']).read_text('utf8'))
+    if recipe['places'].get('planner') != 3:
+        raise ValueError(f'{key} requires a planner 3 recipe')
     with tempfile.TemporaryDirectory() as folder:
         base = Path(folder)/key
         subprocess.run([planner, str(base), *arguments(recipe, folder)], check=True, stdout=subprocess.DEVNULL)
@@ -32,7 +37,8 @@ def build(planner, key, row):
         for q in range(y, y+bh): play[(q*w+x)*3:(q*w+x+bw)*3] = run
     for name, boxes in planes.items():
         boxes += row.get('edits', {}).get(name, []); assert len(boxes) <= 32768, (key, name, len(boxes))
-    recipe['places']['planner'] = 3
+    if (w, h) != (recipe['places']['width'], 1024 + recipe['places'].get('sky', 0)):
+        raise ValueError(f'{key} extent disagrees with its recipe')
     document = dict(format='cybersand-exemplar-map', version=2, id=key, title=row['title'], about=row['about'], extent=[w, h], looks=2, view=row['view'],
         play=dict(bytes=len(play), sha256=hashlib.sha256(play).hexdigest()), planes=planes, depths=meta['depth'], actors=[], route=[], fog=meta['fog'], parallax=0.75,
         atmosphere=row.get('atmosphere', []), lighting=row.get('lighting', {}), rides=[], gen_places=recipe)

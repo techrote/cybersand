@@ -1,0 +1,24 @@
+{
+  "schema": 5,
+  "candidate": "places",
+  "seed": 100,
+  "places": {
+    "planner": 3,
+    "x": -960,
+    "width": 4096,
+    "sky": 0,
+    "scale": 1.5,
+    "rock": 0.8,
+    "families": {
+      "bunker": 1,
+      "wild": 0.35
+    },
+    "districts": {
+      "0": {
+        "family": "bunker",
+        "form": "hanging",
+        "era": "concrete"
+      }
+    }
+  }
+}

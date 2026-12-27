@@ -27,6 +27,20 @@ STRATA only stores and shows the layers. It decides nothing about the terrain.
 What stands in a district is data: modules, sockets and rules that a recipe can extend or replace. See
 [GEN Places modules, rules and kinds of place](gen-places-modules.md).
 
+## Which editable maps use Places?
+
+Choose **Maps** and search for the name. Each opens paused in Observer with four saved layers, no route and no pilot. Coordinates count cells from the top left, including the sky. Use Rulers to locate a detail and zoom in before making a small cut.
+
+| Map and recipe | Site | Try this |
+|---|---|---|
+| [Caldera Works](../../examples/worldgen/places-caldera.json) | Seed 113, x −340, 2560 × 1280. A masonry works between two wild districts. | Reactions. Put a Spark at (1028, 698) just above the brass pedestal. Run the sluice and inspect the lava below. The shutter occupies (1044, 723), 12 × 84. |
+| [Last Shelter](../../examples/worldgen/places-bunker.json) | Seed 100, x −960, 4096 × 1024. A concrete shelter hanging over a lake. | Breakable. Cut through the steel straps at x 1937, 2018 and 2100 on row 620. The eastern plug at (2694, 503) separates a flooded passage from the wards. |
+| [R&D Tower](../../examples/worldgen/places-tower.json) | Seed 1, x −288, 2560 × 2048. Stacked labs above the original headquarters. | Breakable. Cross the diagonal and four uprights at row 522 from x 725 to 1170. The acid vessel at (1201, 1131) and cellar water tanks below row 1649 offer smaller experiments. |
+
+Save under a new name and use **My starts** to keep painted changes. In Breakable use **Again** to return to the start. The recipe records how the site began. Opening a map reads the packed cells and rectangles directly. Only requesting a new plan redraws them.
+
+To rebuild the pairs from source run `make places-planes` then `python3 tools/gen_places/flagships.py build/places_planes` on Linux. [The manifest](../../tools/gen_places/flagships.json) sets the view, title and recipe. The files under `godot/data/exemplar_maps` use the version 2 map format with a compressed Play plane, little-endian 16-bit IDs and a separate finish byte. A saved change to a map leaves the shipped files alone.
+
 ## How is the land laid out?
 
 The land is an endless strip, 1,024 cells deep, divided into districts of roughly 730 to 1,990 cells. A canvas is a window
@@ -43,6 +57,9 @@ from both neighbours.
 | Harbour | dry-dock, pier, slip, *old-port* | `quay`: a gantry spans the dock, a platform stands in the sea, a tower crane reaches over the hull |
 | Colliery | pit, drift, engine-house | `pithead`: shafts and roads go where the seams or veins are |
 | Open country | gorge, quarry, crag | `wild`: little is built |
+| Caldera works | works, drowned, breach | `caldera` cuts a crater, its terraces and a high rim into the rock |
+| Bunker | hanging, drift, silo | `shelter` hollows out a cave and casts a civil defence shell |
+| Research tower | stacked, slab-and-spine, terraces, unfinished | `campus` levels a site and extends the city above the ordinary strip |
 
 The variants in italics are the houses of planner version 2, kept as choices. The seed picks them less often.
 
