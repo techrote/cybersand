@@ -73,10 +73,14 @@ func publish(rows: Array, turn: int) -> void:
 		var p: Dictionary = _pieces.get(id,{})
 		if p.is_empty(): p = _new_piece(id); _pieces[id] = p
 		var pose := Transform2D(float(row.rotation),Vector2(row.position_x,row.position_y))
-		p.from = p.to if p.turn == turn-1 else pose
+		# A recycled handle or a cut that changes the source lattice cannot
+		# interpolate the new silhouette from the previous body's transform.
+		var same: bool = p.turn == turn-1 and not p.rev.is_empty() and p.rev[0] == row.generation \
+			and p.rev[2] == row.width and p.rev[3] == row.height and p.rev[4] == row.get("authored_origin")
+		p.from = p.to if same else pose
 		p.to = pose; p.turn = turn
 		if p.from.origin.distance_to(pose.origin) > MAX_TRAVEL or absf(angle_difference(p.from.get_rotation(),pose.get_rotation())) > MAX_TURN: p.from = pose
-		var rev := [row.generation,row.material_revision,row.width,row.height]
+		var rev := [row.generation,row.material_revision,row.width,row.height,row.get("authored_origin")]
 		if p.rev == rev: continue
 		var size_ := Vector2i(row.width,row.height)
 		var image := Image.create_from_data(size_.x,size_.y,false,Image.FORMAT_RGBA8,row.render_cells)
@@ -92,7 +96,10 @@ func publish(rows: Array, turn: int) -> void:
 		p.mat.set_shader_parameter("start_cells",_start_cells)
 		p.mat.set_shader_parameter("finish_texture",_start_looks); p.mat.set_shader_parameter("finish_enabled",placed and _start_looks != null)
 	for id: int in _pieces.keys():
-		if not live.has(id): _pieces[id].node.queue_free(); _pieces.erase(id)
+		if not live.has(id):
+			_pieces[id].node.hide()
+			_pieces[id].node.queue_free()
+			_pieces.erase(id)
 
 # Once a drawn frame. No canvas command is rebuilt: a node transform and two uniforms a piece.
 func frame(mapping: Transform2D, running: bool) -> void:
@@ -106,5 +113,5 @@ func frame(mapping: Transform2D, running: bool) -> void:
 		p.node.transform = mapping*pose
 		p.mat.set_shader_parameter("pose_origin",pose.origin); p.mat.set_shader_parameter("pose_axis",pose.x)
 		p.mat.set_shader_parameter("piece_lamps",not arriving.is_empty())
-		for key: String in ["relief","surface","light","ambient"]: p.mat.set_shader_parameter("piece_"+key,float(relief.settings[key]) if shown else (1.0 if key == "ambient" else 0.0))
+		for key: String in ["relief","surface","light","ambient","shadow"]: p.mat.set_shader_parameter("piece_"+key,float(relief.settings[key]) if shown else (1.0 if key == "ambient" else 0.0))
 		for key: String in ["lit","way","window_origin","window_size"]: if arriving.has(key): p.mat.set_shader_parameter("piece_"+key,arriving[key])

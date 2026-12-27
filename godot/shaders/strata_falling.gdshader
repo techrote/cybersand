@@ -24,6 +24,7 @@ varying float profile;
 varying float altitude;
 varying float collapse;
 varying vec2 resting_uv;
+varying float tension;
 
 // Same seed in neighbouring decorative planes. A lamp and the plate behind
 // it hinge the same way. The smaller chips spin faster once separated.
@@ -34,8 +35,13 @@ float noise(vec2 p) {
 }
 
 void vertex() {
-	vec2 size = floor(INSTANCE_CUSTOM.zw * 0.125);
-	vec2 mark = INSTANCE_CUSTOM.zw - size * 8.0;
+	// Whole native 8×8 blocks. The lower fields describe a surviving
+	// attachment, its width, and the turn another cut released it.
+	vec2 data = INSTANCE_CUSTOM.zw / vec2(8.0, 32.0);
+	vec2 size = floor(data * 0.125) * 8.0;
+	vec2 mark = floor(data) - size;
+	float seam = fract(data.x) * 8.0 / 5.0;
+	float broken = fract(data.y) * 32.0;
 	vec2 centre = INSTANCE_CUSTOM.xy + size * 0.5;
 	half_size = size * 0.5;
 	local = VERTEX * size;
@@ -58,32 +64,44 @@ void vertex() {
 	bool fixed_edge = mark.x > 0.5 && clearance > 3.0;
 	vec2 pivot = fixed_edge ? (mark - 4.0) * (half_size / 3.0) : vec2(0.0);
 	float handed = abs(pivot.x) > 0.5 ? -sign(pivot.x) : (bay < 0.5 ? -1.0 : 1.0);
-	float delay = 1.0 + 2.0 * bay + depth * 2.0;
+	float delay = 0.5 + 1.5 * bay + depth * 1.75;
 	float t = max(0.0, age - delay);
 	float strength = smoothstep(2.0, 85.0, clearance);
 	float weight = clamp(34.0 / max(size.x + size.y, 1.0), 0.52, 1.5);
-	float hold = fixed_edge ? (sheet ? 12.0 : pane ? 5.0 : 9.0) * (0.78 + 0.42 * bay) : 0.0;
+	// A broad flange first folds, then tears loose. An isolated block
+	// drops immediately. A second hit can release a surviving fastener
+	// early without resetting the flight or moving the pivot.
+	float hinge_time = (pane ? 5.0 : sheet ? 18.0 : timber ? 14.0 : 10.0)
+		* (0.41 + 0.72 * seam) * (0.89 + 0.26 * bay);
+	float hold = fixed_edge ? min(hinge_time, max(0.0, broken - delay)) : 0.0;
 	float folded = min(t, hold);
 	float flight = t - folded;
-	opening = smoothstep(0.0, 8.0, t);
-	// Accelerate around the hinge and pass the tangential velocity to
-	// free flight. The source UVs always follow the original paint.
-	float spin = handed * weight * (fixed_edge ? 0.014 + grain * 0.011 : 0.002 + grain * 0.011);
-	float swing = 0.5 * spin * folded * folded / max(hold, 1.0);
+	tension = fixed_edge ? 1.0 - smoothstep(0.0, 6.0, flight) : 0.0;
+	opening = smoothstep(0.0, 5.0 + 0.55 * hold, t);
+	float acceleration = handed * weight * (0.024 + 0.016 * grain) / hinge_time;
+	float spin = fixed_edge ? folded * acceleration : handed * weight * (0.002 + grain * 0.011);
+	float swing = 0.5 * acceleration * folded * folded;
 	vec2 arm = mat2(vec2(cos(swing),sin(swing)),vec2(-sin(swing),cos(swing))) * pivot;
 	vec2 hinge = pivot - arm;
 	vec2 velocity = vec2(arm.y, -arm.x) * spin;
 	velocity.x = clamp(velocity.x * 0.48 + (bay - 0.5) * 0.14 + (grain - 0.5) * 0.11, -0.19, 0.19);
+	// Thin skins catch air. Solve the very same resisted trajectory used
+	// below for its contact turn, including any downward release velocity.
+	// Neighbouring pieces that leave together no longer land in a ruler line.
+	float drag = (sheet ? 0.0029 : timber ? 0.0018 : pane ? 0.0011 : 0.00045)
+		* (0.42 + 0.86 * grain) * (1.12 - 0.31 * weight);
 	float distance_left = max(0.0, clearance - hinge.y);
-	float contact = (sqrt(velocity.y * velocity.y + 2.0 * FALL * distance_left) - velocity.y) / FALL;
+	float a = FALL + 2.0 * velocity.y * drag;
+	float b = velocity.y - distance_left * drag;
+	float contact = (sqrt(b * b + 2.0 * a * distance_left) - b) / a;
 	float air = min(flight, contact);
 	float after = max(0.0, flight - contact);
-	float hit_angle = swing + spin * air;
+	float hit_angle = swing + spin * (air / (1.0 + 0.009 * air));
 	float roll = smoothstep(0.0, pane ? 8.0 : 17.0, after);
 	float rest = round(hit_angle / (PI * 0.5)) * (PI * 0.5) + handed * (0.02 + grain * 0.13);
 	float bounce = strength * sin(clamp(after / (pane ? 6.0 : 13.0), 0.0, 1.0) * PI);
 	pitch = mix(hit_angle,rest,roll) + handed * 0.12 * bounce;
-	vec2 drift = hinge + velocity * air + vec2(0.0, 0.5 * FALL * air * air);
+	vec2 drift = hinge + velocity * air + vec2(0.0, 0.5 * FALL * air * air / (1.0 + drag * air));
 	drift.x += velocity.x * 5.0 * roll;
 	mat2 rot = mat2(vec2(cos(pitch), sin(pitch)), vec2(-sin(pitch), cos(pitch)));
 	float reach = dot(abs(vec2(sin(pitch),cos(pitch))),half_size);
@@ -97,8 +115,8 @@ void vertex() {
 	// Only use the short-lived sill trace when a real ledge was sampled.
 	// A ledge can be lost in a later cut, so these marks never become permanent.
 	resting_uv = vec2(centre.x + moved.x,centre.y + ledge + 0.5) / extent;
-	float remnant = centre.y + ledge < extent.y ? 1.0 - smoothstep(39.0,84.0,after) : 0.0;
-	shown = COLOR.a * (1.0 - smoothstep(221.0, 250.0, age));
+	float remnant = centre.y + ledge < extent.y ? 1.0 - smoothstep(71.0,143.0,after) : 0.0;
+	shown = COLOR.a * (1.0 - smoothstep(337.0, 369.0, age));
 	if (part < 0.5) shown *= max(1.0 - collapse,remnant);
 	fleck = edge;
 	if (part > 0.5) {
@@ -142,6 +160,13 @@ void fragment() {
 			profile == 3.0 ? span * (0.08 + grain * 0.36) : 1.4 + grit * 2.7;
 		float cut = rim.x + rim.y - split * opening;
 		vec2 side = rim;
+		// A sheet tears across a seam rather than losing four equal
+		// corners. Protect narrow strips and let the metal split lengthwise.
+		if (profile == 3.0 && span > 4.0) {
+			float crease = fract(grain * 31.0) - 0.5;
+			float notch = max(0.0, 1.0 - abs(q.x / half_size.x - crease) * 4.3);
+			side.y -= opening * min(4.0,span * 0.6) * notch * step(0.0,q.y);
+		}
 		if (profile == 0.0) side -= vec2(grit * 1.7, noise(point.yx) * 1.5) * opening;
 		if (profile == 2.0) side.x -= noise(vec2(point.y, grain)) * 3.0 * opening;
 		// Sheared lips on sheet and oblique breaks in panes. The opposite
@@ -152,8 +177,9 @@ void fragment() {
 		}
 		// Chip the lower lip along the landing line. Glass leaves short
 		// glints, sheet a folded edge, masonry an uneven run of aggregate.
-		float height = profile == 1.0 ? 1.0 + 2.0 * grit : profile == 3.0 ? 2.5 + grit :
-			profile == 2.0 ? 1.5 + 2.0 * grit : 2.0 + 4.0 * grit;
+		float mound = noise(vec2(floor(resting_uv.x * extent.x / 7.0), grain));
+		float height = profile == 1.0 ? 1.0 + 2.0 * grit : profile == 3.0 ? 2.5 + grit + 3.0 * mound :
+			profile == 2.0 ? 1.5 + 2.0 * grit + 2.0 * mound : 2.0 + 3.0 * grit + 5.0 * mound;
 		float lip = height - altitude;
 		float bevel = min(cut, min(side.x,side.y));
 		if (collapse > 0.0) {
@@ -177,7 +203,9 @@ void fragment() {
 		colour *= 1.0 - opening * (0.07 + 0.11 * depth + 0.08 * abs(sin(pitch)));
 		if (bevel < 1.25) {
 			float glint = profile == 1.0 ? 0.71 : profile == 3.0 ? 0.52 : 0.36;
-			colour = mix(colour, mix(colour * 0.47, edge, glint * max(0.0, key + 0.28)), opening);
+			vec3 face = mix(edge, colour, profile == 3.0 ? 0.35 : 0.12);
+			colour = mix(colour, mix(colour * 0.47, face, glint * max(0.0, key + 0.28)), opening);
+			if (profile == 3.0) colour += face * tension * max(0.0, key) * 0.18;
 		}
 		colour = mix(colour, vec3(0.055, 0.105, 0.15), haze);
 		COLOR = vec4(colour, 1.0) * c.a * coverage;

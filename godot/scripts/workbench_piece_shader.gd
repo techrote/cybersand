@@ -29,6 +29,7 @@ uniform vec2 piece_window_origin = vec2(0.0);
 uniform vec2 piece_window_size = vec2(1.0);
 uniform float piece_relief = 0.0;                 // the lighting panel's own strengths; all zero on Compatibility
 uniform float piece_surface = 0.0;
+uniform float piece_shadow = 0.0;
 uniform float piece_light = 0.0;
 uniform float piece_ambient = 1.0;
 uniform float piece_fresh_strength = 1.0;
@@ -81,11 +82,19 @@ vec2 piece_skin(int k, vec2 p, float s) {
 	if (k == 18) { float y = p.y + (value_noise(vec2(p.x / (s * 5.0), p.y / (s * 2.0))) - 0.5) * s * 3.0, r = value_noise(vec2(p.x / (s * 7.0), y * 0.75)); return vec2((r - 0.5) * 1.9, value_noise(vec2(p.x / (s * 8.0), y / 3.0)) - 0.5); }
 	return vec2(0.0);
 }
-void fragment() {
-	ivec2 local = clamp(ivec2(floor(UV * vec2(piece_size))), ivec2(0), piece_size - ivec2(1));
-	vec4 own = texelFetch(piece_cells, local, 0);
-	int id = piece_material_id(own);
-	if (id == 0) discard;
+// Let the real cut silhouette cast onto whatever is behind it. One pass,
+// including internal gaps and chipped edges. Never shade a box around the
+// piece or a location vacated by the body on the last completed turn.
+void vertex() {
+	vec2 pad = sign(UV - vec2(0.5)) * (piece_shadow > 0.0 ? 3.0 : 0.0);
+	VERTEX += pad;
+	UV += pad / vec2(piece_size);
+}
+vec4 piece_at(ivec2 p) {
+	if (p.x < 0 || p.y < 0 || p.x >= piece_size.x || p.y >= piece_size.y) return vec4(0.0);
+	return texelFetch(piece_cells, p, 0);
+}
+vec4 dressed_face(ivec2 local, vec4 own, int id) {
 	ivec2 authored = piece_origin + local;
 	vec2 cell = vec2(authored);
 	vec4 colour = material_colour(id, own.g, cell, false);
@@ -131,7 +140,38 @@ void fragment() {
 		float top = max(result.r, max(result.g, result.b)); if (top > 1.0) result = mix(result / top, vec3(1.0), clamp((top - 1.0) * 0.35, 0.0, 0.5));
 		base = result;
 	}
-	COLOR = vec4(base, colour.a);
+	return vec4(base, colour.a);
+}
+void fragment() {
+	vec2 p = UV * vec2(piece_size);
+	ivec2 local = ivec2(floor(p));
+	vec4 own = piece_at(local);
+	int id = piece_material_id(own);
+	if (id != 0) {
+		COLOR = dressed_face(local, own, id);
+	} else {
+		if (piece_shadow <= 0.0) discard;
+		// Keep the direction fixed in the room as a beam rotates. The
+		// narrow contact edge is darker than its two-cell projected fringe.
+		vec2 axis_y = vec2(-pose_axis.y, pose_axis.x);
+		vec2 away = vec2(1.24, 2.34);
+		vec2 shift = vec2(dot(away, pose_axis), dot(away, axis_y));
+		int caster = piece_material_id(piece_at(ivec2(floor(p - shift * 0.41))));
+		float coverage = 0.70;
+		if (caster == 0) {
+			caster = piece_material_id(piece_at(ivec2(floor(p - shift))));
+			coverage = 0.38;
+		}
+		// On the lit side retain a thin contact edge, even when the
+		// rear panel and the physical beam use identical paint.
+		if (caster == 0) {
+			caster = piece_material_id(piece_at(ivec2(floor(p + shift * 0.28))));
+			coverage = 0.30;
+		}
+		if (caster == 0) discard;
+		if (caster == 35 || caster == 55 || caster == 71 || caster == 72 || caster == 260) coverage *= 0.44;
+		COLOR = vec4(0.01, 0.022, 0.032, coverage * min(1.0,piece_shadow));
+	}
 }
 """
 

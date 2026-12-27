@@ -21,5 +21,36 @@ func _initialize() -> void:
 				quit(1)
 				return
 			checks += 2
+		retained.fill(Color.BLACK)
+		retained.set_pixel(7,9,paint)
+		retained.set_pixel(7,14,paint)
+		var joint := Falling.connection(original,retained,SIZE,SIZE)
+		if joint.width!=2 or not Falling._occupied(retained,joint.anchor) or joint.pivot.y==4:
+			push_error("A pivot cannot float between two surviving rivets")
+			quit(1)
+			return
+		var falling := Falling.new()
+		falling._attached = retained
+		falling.multimesh = MultiMesh.new()
+		falling.multimesh.use_custom_data = true
+		falling.multimesh.instance_count = 1
+		var data := Falling.panel_data(SIZE,SIZE,joint)
+		falling.multimesh.set_instance_custom_data(0,data)
+		falling._rivets[0] = [Vector3i(joint.anchor.x,joint.anchor.y,100),data]
+		falling._release_cut_rivets(109)
+		if falling._rivets.size()!=1:
+			push_error("An unrelated cut released the hinge")
+			quit(1)
+			return
+		retained.set_pixelv(joint.anchor,Color.BLACK)
+		falling._release_cut_rivets(118)
+		var cut: Color = Falling.sever(data,18)
+		var ended: bool = falling._rivets.is_empty()
+		falling.free()
+		if not ended or int(cut.a)%32!=18 or cut.b!=data.b or int(cut.a)/32!=int(data.a)/32:
+			push_error("Second cut must end the hold without changing the observed pivot")
+			quit(1)
+			return
+		checks += 3
 	print("Strata attachment checks=",checks)
 	quit()
