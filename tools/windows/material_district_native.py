@@ -16,7 +16,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 RECORD = Path(__file__).with_suffix(".json")
-RECORD_SHA256 = "562c87085fb941feba97b90655955f648e8d179d466bb4e000ff6fdd23464d50"
+RECORD_SHA256 = "c81a060a68575d2cc647e5d79af36d7701e7fed5af2edfa164b2afdcb16c9d96"
 DLL = "cybersand_native.windows.x86_64.dll"
 INSTALLED = ROOT / "godot/addons/cybersand_native/bin" / DLL
 

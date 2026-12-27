@@ -137,7 +137,7 @@ $RapierHash = Get-RuntimeSha256 -Path $RapierDll
 $ExpectedNativeHash = [string]$provenance.sha256
 $NativeSource = $provenance.source_commit
 $NativeKind = "retained"
-if ($NativeHash -eq "1f27534ca79bcd2476e62509497a6bdef3006c14b9b5faf0919d7d65139db6d2") {
+if ($NativeHash -eq "fc2b6073585c2f0da8567cf074cbbf309e5a0e4d379216c464e4fd918de16112") {
     # The local evaluator has a separate, exact source and build record.
     # Launching must never compile, publish or substitute a native library.
     $Verifier = Join-Path $PSScriptRoot "windows\material_district_native.py"
@@ -145,7 +145,7 @@ if ($NativeHash -eq "1f27534ca79bcd2476e62509497a6bdef3006c14b9b5faf0919d7d65139
     if ($LASTEXITCODE -ne 0) {
         throw "The district evaluator DLL does not match this checkout. No rebuild was attempted."
     }
-    $NativeSource = "16ee7be3fa915cc972639a6be9b823448f67e1b7"
+    $NativeSource = "fc0d2ddc2da7f856605745304619a5bcc8dec253"
     $NativeKind = "source-verified Windows evaluator"
 } elseif ([string]::IsNullOrWhiteSpace($ExpectedNativeHash) -or
     $NativeHash -ne $ExpectedNativeHash.ToLowerInvariant()) {
