@@ -35,6 +35,26 @@ static func make(kind: String, size: Vector2i) -> Dictionary:
 			parts["posts"] = [[0,3,3,h-3,CONCRETE],[w-3,3,3,h-3,CONCRETE]]
 			parts["header"] = [[0,0,w,3,STEEL]]
 			parts["trim"] = [[2,3,1,h-3,BRASS],[w-3,3,1,h-3,BRASS],[3,2,w-6,1,BRASS]]
+		"Firing bay","Quench trough","Kiln repair":
+			if w < 36 or h < 24: return {}
+			# A replaceable 7-cell shelf bridges a refractory partition.
+			# Remove the link to isolate the oil. Every part can be omitted.
+			var x := (w >> 1)-4
+			var y := h-9
+			parts["case"] = [[0,0,2,h,STEEL],[w-2,0,2,h,STEEL],[2,h-2,w-4,2,STEEL],
+				[2,0,x+5,2,STEEL],[x+1,2,6,y-2,104],[x+1,y+2,6,h-y-4,104]]
+			parts["fireclay"] = [[2,2,2,h-4,302],[4,h-4,x-3,2,302],
+				[4,2,x-3,2,302],[x,4,1,y-4,302],[x,y+2,1,3,302]]
+			parts["feed"] = [[4,y-4,x-4,9,8]]
+			parts["shelf"] = [[x,y,3,2,303],[x+4,y,3,2,303]]
+			if kind != "Kiln repair": parts["link"] = [[x+3,y,1,2,303]]
+			if kind == "Quench trough":
+				parts["wick"] = [[x+7,y-3,2,10,305]]
+				parts["water"] = [[x+9,y-1,w-x-11,8,3]]
+				parts["fuel"] = [[x+7,y-4,w-x-9,1,243]]
+			else:
+				parts["oil"] = [[x+7,y-3,w-x-9,10,16]]
+				parts["fuel"] = [[x+7,y-6,w-x-9,3,243]]
 		_: return {}
 	return {"id":"%s %d×%d" % [kind,w,h],"parent":"","run":"workbench-stock-v1","model":"Local construction",
 		"settings":kind,"brief":{"role":kind,"size":[w,h],"plane":"play","orientation":"upright",

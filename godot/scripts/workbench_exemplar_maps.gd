@@ -16,6 +16,7 @@ const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse"]
 const MAPS := [
 	["stockworks","Stockworks","Reactions · Press P to run the recovery lines. Restore resets the plant."],
+	["kiln","Kiln Annex · thermal repair","Reactions · P to fire the bays. Restore and bridge the split in 02 with Kiln Shelf 303. Inspect the char and wet breaks below."],
 	["district","Saltline · service district","D to the east pump, A to return. In Paint → GEN brush choose Deck 1, change its seed and compare the proposed span. The cyan sockets stay pinned."],
 	["tidemill","Tide Mill · tidal foundry","Breakable, lighting on. Blast the drain under the water, then amber collars 1 and 2. Watch the sluice gallery fall into the wet mill. Again resets the dock."],
 	["assay","Assay Hall · material comparisons","Reactions · Run the lower tests with supports intact. Enable Breakable for the upper panels and cut the amber pins at radius 14."],

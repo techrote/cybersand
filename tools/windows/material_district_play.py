@@ -31,7 +31,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("evaluator", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("scenes", nargs="+", choices=["surface_review", "service_district", "assay_hall", "tide_mill", "stock", "stockworks", "plant_starts", "local_batch", "gen_authoring"])
+    parser.add_argument("scenes", nargs="+", choices=["surface_review", "service_district", "assay_hall", "tide_mill", "stock", "stockworks", "kiln", "art_provider", "plant_starts", "local_batch", "gen_authoring"])
     parser.add_argument("--spillway", action="store_true", help="Drive both Saltline spans to the nursery and back")
     args = parser.parse_args()
     manifest = json.loads((args.evaluator/"binding.json").read_text("utf8"))
@@ -63,7 +63,7 @@ def main():
             env.update(APPDATA=str(profile), LOCALAPPDATA=str(profile), MATERIAL_DISTRICT_WITNESS=scene,
                        CYBERSAND_MATERIAL_PUBLICATION="blit", CYBERSAND_SOURCE_REVISION=manifest["source"],
                        CYBERSAND_PIXELBOATS_OUTPUT=str(target))
-            flags = ["--panorama"] if scene in {"tide_mill", "stockworks"} else []
+            flags = ["--panorama"] if scene in {"tide_mill", "stockworks", "kiln"} else []
             if scene == "service_district" and args.spillway:
                 flags.append("--spillway")
             run = subprocess.run([game/"Workbench.exe", "--log-file", target/"run.log", "--windowed",

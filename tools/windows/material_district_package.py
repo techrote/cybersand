@@ -78,7 +78,7 @@ set "CYBERSAND_MATERIAL_PUBLICATION=blit"
 start "" /D "%GAME%" "%GAME%\Workbench.exe" --windowed --resolution 1600x900 --log-file "%PROFILE%\game-%RANDOM%-%RANDOM%.log"@OPTIONS@
 """
     shortcuts = {"1 Workbench": "", "5 Compatibility": " --rendering-method gl_compatibility --rendering-driver opengl3"}
-    for name, world in [("2 Saltline", "district"), ("3 Tide Mill", "tidemill"), ("4 Assay Hall", "assay"), ("6 Stockworks", "stockworks")]:
+    for name, world in [("2 Saltline", "district"), ("3 Tide Mill", "tidemill"), ("4 Assay Hall", "assay"), ("6 Stockworks", "stockworks"), ("7 Kiln Annex", "kiln")]:
         shortcuts[name] = " -- --map=" + world + " --desk --pilot-by-instance --lighting --panorama"
         shortcuts[name] += " --breakable" if world == "tidemill" else " --independent-simulation"
     for name, opts in shortcuts.items():
