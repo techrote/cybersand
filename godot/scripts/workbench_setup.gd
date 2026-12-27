@@ -816,11 +816,38 @@ static func _route_error(events: Variant, actors: Array, size: Vector2i, surveys
 		elif row.target != 0: return prefix+"This action has no target."
 	return ""
 
+# Accepted pixels live in edits or in the baseline. The optional record only
+# identifies a bounded mask and the pixels still eligible for a future proposal.
+static func _gen_regions_valid(regions: Variant, size: Vector2i) -> bool:
+	if not regions is Array or regions.is_empty(): return false
+	for row: Variant in regions:
+		if not _keys(row,["version","plane","recipe","path","radius","seed","locks","owned"]) \
+				or not _integer(row.version,1,1) or row.plane != "play" or row.recipe not in ["Deck","Bond"] \
+				or not _integer(row.radius,1,24) or not _integer(row.seed,0,1000000) \
+				or not row.path is Array or row.path.is_empty() or row.path.size() > 4096 \
+				or not row.locks is Array or not row.owned is Array or row.owned.is_empty(): return false
+		for point: Variant in row.path:
+			if not point is Array or point.size() != 2 or not _integer(point[0],0,size.x-1) or not _integer(point[1],0,size.y-1): return false
+		for box: Variant in row.locks:
+			if not valid_finish_region(box,size): return false
+		if not _stamps_valid(row.owned,size,true): return false
+		var work := 0
+		for item: Array in row.owned:
+			if item.size() != 5 or int(item[4]) == 0: return false
+			work += int(item[2])*int(item[3])
+			if work > 262144: return false
+		for box: Array in row.locks:
+			work += int(box[2])*int(box[3])
+			if work > 524288: return false
+	return true
+
+
 static func validate(value: Variant, check_starting_paint: bool = true) -> String:
 	if not value is Dictionary or not _keys(value,ROOT_KEYS + (["start_pilot"] if value.has("start_pilot") else []) + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) + ([LOOKS_KEY] if value.has(LOOKS_KEY) else []) \
 			+ ([FINISH_REGION] if value.has(FINISH_REGION) else []) \
 			+ ([ROUTE_EVENTS] if value.has(ROUTE_EVENTS) else []) \
 			+ ([SURVEYS] if value.has(SURVEYS) else []) \
+			+ (["gen_regions"] if value.has("gen_regions") else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
 			+ ([Pixelboats.KEY] if value.has(Pixelboats.KEY) else []) \
 			+ (["ambient_authoring"] if value.has("ambient_authoring") else []) + (["pixelflyers_environment"] if value.has("pixelflyers_environment") else []) \
@@ -836,6 +863,8 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 		return "The authored canvas exceeds the 8,388,608-cell construction budget."
 	var size := extent_of(value)
 	if not CanvasLimits.valid(size): return CanvasLimits.error(size)
+	if value.has("gen_regions") and not _gen_regions_valid(value.gen_regions,size):
+		return "Invalid GEN brush mask, lock or provenance. The start is unchanged."
 	if value.has(FINISH_REGION) and not valid_finish_region(value[FINISH_REGION],size):
 		return "Finish region must be a non-empty rectangle of whole cells inside the canvas."
 	if value.has(SURVEYS):
@@ -1194,6 +1223,10 @@ static func canonical_start(setup_data: Dictionary) -> Dictionary:
 		setup_data[key] = Array(PackedInt32Array(setup_data[key]))
 	if setup_data.has("start_pilot"): setup_data.start_pilot = int(setup_data.start_pilot)
 	canonical_route_numbers(setup_data)
+	for spec: Dictionary in setup_data.get("gen_regions",[]):
+		for key: String in ["version","radius","seed"]: spec[key] = int(spec[key])
+		for key: String in ["path","locks","owned"]:
+			for index: int in spec[key].size(): spec[key][index] = Array(PackedInt32Array(spec[key][index]))
 	for row: Dictionary in setup_data.get(SURVEYS,[]):
 		for key: String in ["material","change","ink"]: row[key] = int(row[key])
 		for key: String in ["region","gate"]: row[key] = Array(PackedInt32Array(row[key]))

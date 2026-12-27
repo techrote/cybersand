@@ -73,7 +73,10 @@ func _true_picture() -> bool:
 	var clip: Dictionary = {}
 	var at := cursor
 	var skip := false
-	if cursor.x >= 0 and cursor.y >= 0 and cursor.x < area.x and cursor.y < area.y and not editor.drag_erase:
+	if tool == "GEN brush" and is_instance_valid(editor.gen_brush):
+		clip = editor.gen_brush.clip()
+		at = clip.get("at",cursor)
+	elif cursor.x >= 0 and cursor.y >= 0 and cursor.x < area.x and cursor.y < area.y and not editor.drag_erase:
 		if tool == "Paste" and not editor.dragging and editor.clipboard.has("size"):
 			if editor.clipboard.materials.size() <= MAX_TRUE_CELLS and cursor.x+editor.clipboard.size.x <= area.x and cursor.y+editor.clipboard.size.y <= area.y:
 				clip = editor.clipboard
@@ -122,6 +125,9 @@ func _draw() -> void:
 	_camera = host.presentation_camera_origin()
 	_scale = _content.size / Vector2(view_size)
 	_extent = editor.extent()
+	if editor.tool_name() == "GEN brush" and is_instance_valid(editor.gen_brush):
+		if _on_play(): editor.gen_brush.draw_guide(self,_true_wanted)
+		return
 	var selection: Rect2i = editor.selection
 	if selection.has_area():
 		_draw_region(selection, Color(SELECTION, 0.05), SELECTION)

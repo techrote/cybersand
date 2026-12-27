@@ -5,7 +5,7 @@ const Rulers = preload("res://scripts/workbench_studio_rulers.gd")
 const PLANES := ["play","scripted","effects","background"]
 const DECORATIVE := ["Brush","Eraser","Line","Rectangle","Outline","Select","Paste","Flip H","Flip V","Rotate 90","Repeat Stamp"]
 const GROUPS := [
-	["Draw","Brush","Eraser","Line","Curve","Rectangle","Outline","Taper Line","Mirror Line"],
+	["Draw","Brush","GEN brush","Eraser","Line","Curve","Rectangle","Outline","Taper Line","Mirror Line"],
 	["Edit","Select","Fill","Copy","Paste","Undo","Redo","Flip H","Flip V","Rotate 90","Repeat Stamp","Tile"],
 	["Surface","Gradient","Texture","Pattern","Contour","Replace Material","Gallery Stamp","Creative…"],
 ]
@@ -149,6 +149,9 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 	_operations.add_theme_constant_override("separation", 3)
 	left.add_child(_operations)
 	_mode = _title(_operations,"Paint")
+	wb.paint_editor.gen_brush = preload("res://scripts/workbench_gen_brush.gd").new()
+	_operations.add_child(wb.paint_editor.gen_brush)
+	wb.paint_editor.gen_brush.mount(wb.paint_editor)
 	_button(_operations,"Patterns…",_action.bind("studio.patterns")).tooltip_text = "Stamp, tile and draw ribbons on decorative layers"
 
 	for group: Array in GROUPS:

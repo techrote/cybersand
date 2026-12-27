@@ -1,0 +1,224 @@
+extends RefCounted
+
+## GEN at brush scale. All inputs are copies from PAINT or an authored canvas.
+## "owned" is a before-image of the last accepted result, never a replay command.
+const Shapes = preload("res://scripts/workbench_paint_editor_shapes.gd")
+const History = preload("res://scripts/workbench_paint_editor_history.gd")
+const Procedural = preload("res://scripts/workbench_paint_procedural.gd")
+const LIMIT := Shapes.MAX_OPERATION_CELLS
+const CLEARANCE := 28
+const DECK := "Deck"
+const REPAIR := "Bond"
+const PLATE := 1854 # Steel plate / pale
+const WEB := 1598   # Steel plate / scored
+const BRICK := 2105 # Industrial brick / soot
+const MORTAR := 570 # Reinforced concrete / worn
+const STRIPE := 76
+const PITCH := 5
+
+
+static func draft(recipe: String, stroke: Array, radius: int, seed: int, locks: Array = []) -> Dictionary:
+	var path := []
+	for p: Vector2i in stroke:
+		if path.is_empty() or path.back() != [p.x,p.y]: path.append([p.x,p.y])
+	return {"version":1,"plane":"play","recipe":recipe,"path":path,"radius":radius,
+		"seed":seed,"locks":locks.duplicate(true),"owned":[]}
+
+
+static func refusal(reason: String, point := Vector2i(-1,-1)) -> Dictionary:
+	return {"ok":false,"error":reason,"conflict":point}
+
+
+static func _point(pair: Array) -> Vector2i:
+	return Vector2i(int(pair[0]),int(pair[1]))
+
+
+static func bounds(spec: Dictionary, extent: Vector2i) -> Rect2i:
+	var first := _point(spec.path[0])
+	var region := Rect2i(first, Vector2i.ONE)
+	for pair: Array in spec.path: region = region.merge(Rect2i(_point(pair),Vector2i.ONE))
+	region = region.grow(int(spec.radius))
+	# Headroom at either raised end and the column beyond each socket are read only.
+	if spec.recipe == DECK: region = region.grow_individual(1,CLEARANCE,1,1)
+	return region.intersection(Rect2i(Vector2i.ZERO,extent))
+
+
+static func _mask(spec: Dictionary, area: Rect2i, extent: Vector2i) -> Dictionary:
+	var radius := int(spec.radius)
+	var work := 0
+	var mask := PackedByteArray()
+	mask.resize(area.get_area())
+	var a := _point(spec.path[0])
+	for i: int in range(1,maxi(2,spec.path.size())):
+		var b := _point(spec.path[mini(i,spec.path.size()-1)])
+		work += (maxi(absi(a.x-b.x),absi(a.y-b.y))+1)*(radius*2+1)*(radius*2+1)
+		if work > Procedural.MAX_WORK: return refusal("Mask exceeds brush planning budget. Use a shorter stroke.")
+		var segment := Shapes.line(a,b,radius,extent,LIMIT)
+		if not segment.accepted: return refusal(segment.error)
+		var pairs: PackedInt32Array = segment.cells
+		for j: int in range(0,pairs.size(),2):
+			mask[(pairs[j+1]-area.position.y)*area.size.x+pairs[j]-area.position.x] = 1
+		a = b
+	return {"ok":true,"mask":mask}
+
+
+static func _index(p: Vector2i, area: Rect2i) -> int:
+	return (p.y-area.position.y)*area.size.x+p.x-area.position.x
+
+
+static func _fixed_ids() -> Dictionary:
+	var fixed := {}
+	if ClassDB.class_exists(&"CyberDemoBridge"):
+		var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
+		var catalogue: Dictionary = bridge.inspect_material_catalogue()
+		for row: Dictionary in catalogue.materials:
+			if row.valid and row.state_name == "Solid" and not row.movable:
+				fixed[int(row.id)] = true
+	return fixed
+
+
+static func _pin(point: Vector2i, area: Rect2i, source: PackedInt32Array, fixed: Dictionary, tolerance: int) -> int:
+	for distance: int in tolerance+1:
+		for y: int in [point.y-distance,point.y+distance]:
+			var p := Vector2i(point.x,y)
+			if not area.has_point(p) or not area.has_point(p+Vector2i.UP): continue
+			var i := _index(p,area)
+			if fixed.has(source[i] & 255) and source[i-area.size.x] == 0: return y
+	return -1
+
+
+# Trace the stroke inside its brush envelope. One-cell risers are separated
+# by four flat cells. Refuse impossible grades, gaps and blocked clearances.
+static func _deck(spec: Dictionary, area: Rect2i, terrain: PackedInt32Array,
+		mask: PackedByteArray, proposal: PackedInt32Array) -> Dictionary:
+	var a := _point(spec.path[0])
+	var b := _point(spec.path[-1])
+	if a.x > b.x:
+		var swap := a
+		a = b
+		b = swap
+	if b.x-a.x < 3: return refusal("Pin two floor edges across a gap.",b)
+	var fixed := _fixed_ids()
+	for p: Vector2i in [a,b]:
+		var pin := _pin(p,area,terrain,fixed,int(spec.radius))
+		if pin < 0: return refusal("Missing fixed floor at %d, %d. Pin both doorways." % [p.x,p.y],p)
+		if p.x == a.x: a.y = pin
+		else: b.y = pin
+	var floor_y := a.y
+	var previous_step := a.x
+	for x: int in range(a.x,b.x+1):
+		if x > a.x and x < b.x:
+			var top := area.end.y
+			var bottom := area.position.y
+			for y: int in range(area.position.y,area.end.y):
+				if mask[_index(Vector2i(x,y),area)] != 0:
+					top = mini(top,y)
+					bottom = y
+			var target := (top+bottom)/2
+			var remaining := (b.x-x)/PITCH
+			if x-previous_step >= PITCH:
+				var next := clampi(target,b.y-remaining,b.y+remaining)
+				if next != floor_y:
+					floor_y += signi(next-floor_y)
+					previous_step = x
+		var p := Vector2i(x,floor_y)
+		if x == b.x and floor_y != b.y: return refusal("The span is too steep. Move a socket or widen the gap.",p)
+		if not area.has_point(p) or not area.has_point(p-Vector2i(0,CLEARANCE)): return refusal("The deck needs 28 cells of headroom.",p)
+		for d: int in range(1,CLEARANCE+1):
+			var above := Vector2i(x,floor_y-d)
+			if terrain[_index(above,area)] != 0:
+				return refusal("Blocked at %d, %d. Keep 28 cells clear above the deck." % [x,above.y],above)
+		if x == a.x or x == b.x: continue
+		var idx := _index(p,area)
+		if not area.has_point(p) or mask[idx] == 0:
+			return refusal("Deck leaves the mask here. Use a gentler stroke or wider brush.",p)
+		if terrain[idx] != 0 and not fixed.has(terrain[idx] & 255):
+			return refusal("The deck meets loose matter here.",p)
+		if mask[idx] == 2 and terrain[idx] == 0: return refusal("A protected opening breaks the deck.",p)
+		var pitch := 12+posmod(int(spec.seed),7)
+		var phase := posmod(x+int(spec.seed),pitch)
+		var depth := 3+int(spec.radius)/2
+		for d: int in depth:
+			if p.y+d >= area.end.y: break
+			var k := idx+d*area.size.x
+			if mask[k] == 0: break
+			if mask[k] == 2 or terrain[k] != 0: continue
+			var value := PLATE if d == 0 or d == depth-1 or phase <= 1 else WEB
+			if d in [1,2] and phase >= 3 and phase < pitch/2: value = STRIPE
+			proposal[k] = value
+	return {"ok":true,"pins":[a,b]}
+
+
+# Staggered brick courses. A pre-existing cell, including any painted art,
+# is always kept. Use world coordinates so separate dabs can join cleanly.
+static func _bond(seed: int, area: Rect2i, terrain: PackedInt32Array,
+		mask: PackedByteArray, proposal: PackedInt32Array) -> void:
+	for i: int in mask.size():
+		if mask[i] != 1 or terrain[i] != 0: continue
+		var y := area.position.y+i/area.size.x
+		var x := area.position.x+i%area.size.x+((y/6)%2)*6
+		var material := BRICK if Procedural._noise(x/12,y/6,seed) < 710 else 57
+		if x%12 == 0 or y%6 == 0: material = MORTAR
+		proposal[i] = material
+
+
+static func plan(specification: Dictionary, extent: Vector2i, source: PackedInt32Array) -> Dictionary:
+	var spec := specification.duplicate(true)
+	var area := bounds(spec,extent)
+	if area.get_area() > LIMIT or area.get_area() != source.size():
+		return refusal("The complete mask and its surroundings need one PAINT capture.")
+	var built := _mask(spec,area,extent)
+	if not built.ok: return built
+	var mask: PackedByteArray = built.mask
+	var terrain := source.duplicate()
+	var proposed := PackedInt32Array()
+	proposed.resize(mask.size())
+	# A saved lock is always read-only. A manual erasure also stays empty,
+	# including on subsequent versions after it leaves the owned rectangle list.
+	for row: Array in spec.locks:
+		var lock := area.intersection(Rect2i(row[0],row[1],row[2],row[3]))
+		for y: int in range(lock.position.y,lock.end.y):
+			for x: int in range(lock.position.x,lock.end.x):
+				var idx := _index(Vector2i(x,y),area)
+				if mask[idx]: mask[idx] = 2
+	var changed := 0
+	for row: Array in spec.owned:
+		var rect := Rect2i(row[0],row[1],row[2],row[3])
+		if not area.encloses(rect): return refusal("Saved geometry does not fit this mask.")
+		for y: int in range(rect.position.y,rect.end.y):
+			for x: int in range(rect.position.x,rect.end.x):
+				var i := _index(Vector2i(x,y),area)
+				if mask[i] == 0: return refusal("Saved geometry crosses the stroke boundary.")
+				if mask[i] == 2: continue
+				if source[i] == int(row[4]): terrain[i] = 0
+				else:
+					mask[i] = 2
+					spec.locks.append([x,y,1,1])
+					changed += 1
+	var solved := {"ok":true,"pins":[]}
+	if spec.recipe == DECK:
+		solved = _deck(spec,area,terrain,mask,proposed)
+		if not solved.ok: return solved
+	elif spec.recipe == REPAIR: _bond(int(spec.seed),area,terrain,mask,proposed)
+	else: return refusal("Unknown local recipe.")
+	var owned := PackedInt32Array()
+	var cells := PackedInt32Array()
+	var before := PackedInt32Array()
+	var preview := PackedInt32Array()
+	preview.resize(mask.size())
+	preview.fill(-1)
+	for i: int in mask.size():
+		if mask[i] != 1 or terrain[i] != 0: continue
+		var x := area.position.x+i%area.size.x
+		var y := area.position.y+i/area.size.x
+		if proposed[i] != 0: owned.append_array([x,y,proposed[i]])
+		if proposed[i] == source[i]: continue
+		cells.append_array([x,y,proposed[i]])
+		before.append(source[i])
+		preview[i] = proposed[i]
+	if cells.is_empty(): return refusal("No difference. Try another seed or an empty part of the map.")
+	var encoded := History.stamps(owned,extent)
+	if not encoded.accepted: return refusal(encoded.error)
+	spec.owned = encoded.stamps
+	return {"ok":true,"area":area,"spec":spec,"cells":cells,"before":before,"pins":solved.pins,
+		"overrides":changed,"clip":{"size":area.size,"materials":preview,"at":area.position}}
