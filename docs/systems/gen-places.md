@@ -39,6 +39,8 @@ Choose **Maps** and search for the name. Each opens paused in Observer with four
 
 Save under a new name and use **My starts** to keep painted changes. In Breakable use **Again** to return to the start. The recipe records how the site began. Opening a map reads the packed cells and rectangles directly. Only requesting a new plan redraws them.
 
+The Last Shelter recipe still uses the hanging concrete variant. The initial waterline in the tilted ward now meets its rising floor. The wet gallery shares its level with the cave. Compared with the recovered map at `618b103693`, the update changes only starting water cells at x 1375–1583 on rows 561–564 and x 2708–2853 on row 503. All three decorative planes are unchanged.
+
 To rebuild the pairs from source run `make places-planes` then `python3 tools/gen_places/flagships.py build/places_planes` on Linux. [The manifest](../../tools/gen_places/flagships.json) sets the view, title and recipe. The files under `godot/data/exemplar_maps` use the version 2 map format with a compressed Play plane, little-endian 16-bit IDs and a separate finish byte. A saved change to a map leaves the shipped files alone.
 
 ## How is the land laid out?
