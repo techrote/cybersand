@@ -1201,6 +1201,11 @@ static func _path(label: String) -> String:
 # different meanings in these two encodings, so never infer a version by value.
 const PAINT_VERSION := 2
 
+# Sorting a whole start recursively would reorder a Places catalogue. Later declarations may extend earlier ones.
+static func sort_save_keys(setup: Dictionary) -> bool:
+	return not setup.get(GEN_PLACES,{}).get("places",{}).has("catalogue")
+
+
 static func for_save(setup: Dictionary) -> Dictionary:
 	return setup.merged({"paint_version":PAINT_VERSION})
 
@@ -1276,7 +1281,7 @@ static func write_named(label: String, setup: Dictionary) -> String:
 	if not error.is_empty():
 		return error
 	# Preserve fractional authored placement through ordinary Save and fresh reopen.
-	var content := JSON.stringify(for_save(setup), "", true, true)
+	var content := JSON.stringify(for_save(setup), "", sort_save_keys(setup), true)
 	if content.to_utf8_buffer().size() > BYTE_LIMIT:
 		return "Setup exceeds the file budget."
 	if DirAccess.make_dir_recursive_absolute(DIRECTORY) != OK:

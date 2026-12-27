@@ -22,7 +22,7 @@ kinds are written in the same notation a recipe uses. Any of them can be extende
 | Module | Something that can be built. It states which sockets it stands on, what can be set, and which sockets it offers |
 | Socket | A place to fix something: a role, tags, a facing and an extent. Roles in use: `ground`, `deck`, `pier`, `face`, `under`, `slope`, `water`, `dock`, `span`, `opening`, `roof`, `top` |
 | Rule | "Put this module on such sockets, this often, this wide, set like so." Rules run in order |
-| Landform | How the ground is shaped: `plain`, `quay`, `cliff`, `benches`, `basins`, `dug`, `valley`, `pithead`, `wild` |
+| Landform | How the ground is shaped: `plain`, `quay`, `cliff`, `benches`, `basins`, `dug`, `valley`, `pithead`, `wild`, `caldera`, `shelter`, `campus` |
 | Kind | A landform with named variants, each a list of rules. The form calls a kind a family |
 | Style | A period's way of building, with materials swapped by role |
 | Service | Something machines give and need: power, steam, water, air, or one of your own |
@@ -68,7 +68,7 @@ Put a document under `places.catalogue`. It lives in the recipe and travels with
 - A variant can `extends` any variant of any kind, then `tune` rules by id, `drop` some and add more. `replace` starts empty.
 - `when` limits a variant or a rule: `era`, `rock`, `depth`, `skyline`, `cladding`, `mixing`, `wear`, `water`, `relief`, `length`;
   for a variant also `bedrock` and `fall`, for a rule also `extent` of the socket.
-- `families` and `districts` accept the new names. The example above is `--places=salt-coast`.
+- `families` and `districts` accept the new names. Choose **Salt coast** in Examples or use `--places=salt-coast` for a recipe that adds its own family.
 
 ## What can a rule say?
 

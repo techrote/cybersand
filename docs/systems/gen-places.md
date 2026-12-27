@@ -92,7 +92,7 @@ Nothing runs at a fixed depth, and no corridor crosses the country.
 
 ## How do I decide what stands where?
 
-In the form, each district has three lists above its part of the picture: family, way of building, era. **Seed decides**
+In the preview, each district has three lists above the picture for family, way of building and era. **Seed decides**
 gives a choice back. A settled choice stays when the seed changes, so one programme can be tried on other land. Settling
 a district leaves its boundaries alone and changes nothing further off than next door.
 
@@ -104,9 +104,12 @@ native test joins narrow slices of four lands and compares every cell of all fou
 
 ## Does reopening a saved GEN Places map generate over my hand edits?
 
-No. Opening a stretch installs cells, and Save stores those cells, hand edits included. The start also keeps its recipe under
-`gen_places`, only so the land can be continued. When a saved map of a stretch exists, the form offers **Open your
-saved map** first. **Generate it afresh** must be ticked to replace it.
+No. **Save start** stores the actual cells, including hand edits. The start also keeps its recipe under
+`gen_places` so the land can be continued. Opening the form on an installed map leaves its cells alone.
+**Return to map** requires no planning. Tick **Generate it afresh** for a preview of the original recipe. A
+changed recipe previews a new stretch. **Open in Workbench** replaces the map, including unsaved edits.
+A stretch already saved in its suggested slot offers **Open your saved map** first.
+See [editing and reopening](../operations/gen-places-workbench-handover.md) for saved names and catalogue order.
 
 ## How does it combine with the rest of GEN?
 
@@ -117,8 +120,10 @@ material. [places-composed.json](../../examples/worldgen/places-composed.json) c
 
 | `places` field | Range | Default |
 |---|---|---|
-| `x`, `width` | whole cells; width 64–8192 (Workbench form: 1024, 2048, 4096) | 0, 4096 |
-| `families`: `waterworks`, `hillside`, `buried`, `wild`, `power`, `crossing`, `harbour`, `colliery` | weights 0–100; naming any leaves the unnamed out | 1, 1, 1, 0.4, 1, 0.8, 0.8, 0.8 |
+| `x`, `width` | whole-cell x from −1,000,000 to 1,000,000. Workbench keeps widths 512–8192 in steps of 64, including sizes outside the presets | 0, 4096 |
+| `sky` | 0–1024 extra rows in steps of 64 above the normal 1024. Width × total height must fit 8,388,608 cells | 0 |
+| `planner` | The planner that produced this map. Explicit incompatible versions cannot generate a new stretch | stamped 3 on generation |
+| `families`: `waterworks`, `hillside`, `buried`, `wild`, `power`, `crossing`, `harbour`, `colliery` | weights 0–100, also for caldera, bunker, tower and custom families. Naming any leaves the unnamed out | 1, 1, 1, 0.4, 1, 0.8, 0.8, 0.8 |
 | `eras`: `masonry`, `civic`, `concrete` | weights 0–100, same rule | 1, 1, 1 |
 | `relief` / `scale` | 0.5–1.5 / 0.75–1.5 | 1 / 1 |
 | `cladding` / `wear` / `water` | 0–1; water 0 leaves everything dry | 0.5 / 0.5 / 1 |
@@ -142,7 +147,7 @@ order, the districts and their anchors. An ordinary chunk request on the same re
 ## What are the limits?
 
 - A rear layer holds 32,768 rectangles. The largest of 192 plans, 4,096 wide, used 26,207. An 8,192-wide window can
-  exceed the limit, so the form does not offer it.
+  exceed the limit, so the form omits that preset. An imported recipe still keeps its width.
 - The plan uses only basic arithmetic, so GCC and Clang builds give the same bytes. Both tests pin a digest. Changing a
   rule changes every recipe's result: raise `kPlacesVersion` and both digests together. Saved maps are unaffected.
 - Water is drawn at rest. In 300 turns on the eight examples no solid cell moved. Deep harbours slosh and settle a few cells
@@ -159,5 +164,7 @@ make worldgen-test                       # includes test_generation_places; name
 make places-planes && build/places_planes OUT 77 0 4096 rock=1 pin1=4,1,1
 ```
 
-`godot/tests/test_gen_places.gd` covers the form, Save, reopening and standing still. Judge pictures only in lit Vulkan, at both
+`godot/tests/test_gen_places.gd` covers the form, Save, reopening and standing still.
+`godot/tests/test_gen_places_reopen.gd` exercises an earlier authored file, custom catalogue dependencies,
+non-preset dimensions and a coated edit across a named save. Judge pictures only in lit Vulkan, at both
 overview and game zoom, over several seeds. When something looks cheap, change the rule and look at the other seeds again.

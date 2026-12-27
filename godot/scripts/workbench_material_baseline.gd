@@ -149,7 +149,7 @@ static func write_named(label: String, setup: Dictionary, baseline: Dictionary) 
 	var replacement_bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
 	if replacement_bridge == null or not replacement_bridge.has_method(&"replace_material_baseline_file"):
 		return "This native runtime cannot atomically save material baselines; rebuild the GDExtension."
-	var manifest := JSON.stringify(_manifest(setup,baseline),"",true,true).to_utf8_buffer()
+	var manifest := JSON.stringify(_manifest(setup,baseline),"",Setup.sort_save_keys(setup),true).to_utf8_buffer()
 	var checksum := _body_digest(manifest,baseline.cells)
 	if checksum.size() != 32: return "Could not checksum the complete material baseline."
 	var header := PackedByteArray(MAGIC)

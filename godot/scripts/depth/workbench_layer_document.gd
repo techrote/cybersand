@@ -270,7 +270,7 @@ static func _source(setup: Dictionary, generated: Dictionary, baseline: Dictiona
 
 static func manifest_bytes(version: int, setup: Dictionary, metadata: Dictionary, scene: Dictionary) -> PackedByteArray:
 	return JSON.stringify({"format": FORMAT, "version": version,
-		"starting_setup": Setup.for_save(setup), "scene": scene, "play_source": metadata}, "", true, version >= VERSION).to_utf8_buffer()
+		"starting_setup": Setup.for_save(setup), "scene": scene, "play_source": metadata}, "", Setup.sort_save_keys(setup), version >= VERSION).to_utf8_buffer()
 
 
 static func write_named(label: String, setup: Dictionary, generated: Dictionary,

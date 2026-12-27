@@ -26,7 +26,7 @@
         "systems/gen-places.md"
       ],
       "facts": [
-        "Each district has lists above its part of the picture; the recipe keeps the choices under places.districts by district number.",
+        "Each district has lists above the preview picture; the recipe keeps the choices under places.districts by district number.",
         "A settled district changes nothing further off than its neighbours."
       ],
       "sources": [
@@ -42,13 +42,14 @@
         "systems/gen-places.md"
       ],
       "facts": [
-        "Saved maps store cells; the gen_places recipe is kept only so the land can be continued.",
+        "Saved maps store cells. The gen_places recipe keeps the original dimensions, planner stamp, catalogue and pinned choices for continuation. Return to map requires no planning.",
         "A cell depends on seed, settings and its own coordinate, never on window, chunk or order."
       ],
       "sources": [
         "../godot/scripts/gen_places.gd",
         "../godot/scripts/gen_places_dialog.gd",
-        "../godot/tests/test_gen_places.gd"
+        "../godot/tests/test_gen_places.gd",
+        "../godot/tests/test_gen_places_reopen.gd"
       ]
     },
     {

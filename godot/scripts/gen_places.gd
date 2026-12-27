@@ -42,8 +42,7 @@ const EXAMPLES := [
 	["older-works","Older works","The earlier houses, kept as variants beside the new ones: warehouses, a turbine hall, garden terraces and an old mill.",12,0,{"districts":{"0":{"family":"harbour","form":"old-port","era":"civic"},"1":{"family":"power","form":"old-hall","era":"civic"},"2":{"family":"hillside","form":"garden-terraces","era":"civic"},"3":{"family":"hillside","form":"old-mill","era":"masonry"}}}],
 	["dam-and-street","Waterworks, power and a pit","Four trades in a row: basins, a cliff station, a colliery and the sea.",77,0,{}],
 ]
-# Recipes that bring kinds of place of their own. The form rebuilds a recipe from its fields and does not carry `catalogue` yet, so
-# these open by name (--places=salt-coast) and are not in its list.
+# Recipes with a catalogue of their own, available by name and in the form.
 const OWN_EXAMPLES := [
 	["salt-coast","Salt coast","A kind of place that exists only in this recipe: its own landform settings, style, service, module and rules.",3,0,{"catalogue":CATALOGUE,"districts":{"0":{"family":"salt-coast","form":"main","era":"concrete"},"1":{"family":"harbour","form":"twin-arms","era":"civic"},"2":{"family":"salt-coast","form":"main","era":"masonry"}}}],
 ]
@@ -96,8 +95,27 @@ static func title(rows: Array, key: String) -> String:
 	for row: Array in rows: if row[0] == key: return row[1]
 	return key
 
-static func forms(family: String) -> Array:
-	for row: Array in FAMILIES: if row[0] == family: return row[3]
+# Preserve the familiar order of the shipped families, but take titles, variants and author additions from the native catalogue.
+static func families(places: Dictionary) -> Array:
+	var own: Variant = places.get("catalogue",{})
+	if not own is Dictionary: return []
+	var catalogue := places_catalogue(own)
+	if not catalogue.get("ok",false): return [] # generation reports the native error without rewriting this document
+	var order := {}
+	for row: Array in FAMILIES: order[row[0]] = row[2]
+	for key: String in catalogue.kinds:
+		if not order.has(key): order[key] = key
+	var rows := []
+	for key: String in order:
+		if not catalogue.kinds.has(key): continue
+		var kind: Dictionary = catalogue.kinds[key]
+		var variants := []
+		for id: String in kind.variants: variants.append([id,kind.variants[id].title])
+		rows.append([key,kind.title,kind.get("what",order[key]),variants])
+	return rows
+
+static func forms(family: String, rows: Array = FAMILIES) -> Array:
+	for row: Array in rows: if row[0] == family: return row[3]
 	return []
 
 ## Everything that can be built, with an author's own document in it: modules with their settings and sockets, landforms, kinds of
@@ -108,10 +126,14 @@ static func places_catalogue(own: Dictionary = {}) -> Dictionary:
 
 ## Two stretches belong to one land when everything but their position agrees.
 static func label(value: Dictionary) -> String:
-	var land := canonical(value)
+	# JSON reloads numbers as floats. Use that same representation on the initial save, including inside catalogue rules.
+	var land := canonical(JSON.parse_string(JSON.stringify(value,"",false,true)))
 	var x: int = land.places.x
 	for key: String in ["x","planner"]: land.places.erase(key)
-	var plain := recipe(int(land.seed),0,int(land.places.width))
+	# Different widths must not point at the same saved start. The default keeps its historic short label.
+	var plain := recipe(int(land.seed))
+	# The native catalogue permits ordered declarations (a variant can extend an earlier one).
+	if land.places.has("catalogue"): land.places.catalogue = JSON.stringify(land.places.catalogue,"",false,true)
 	plain.places.erase("x")
 	var mark := "" if JSON.stringify(land,"",true) == JSON.stringify(plain,"",true) else "-"+JSON.stringify(land,"",true).sha256_text().left(5)
 	return "places-%d%s%s" % [int(land.seed),mark,"" if x == 0 else ("-e%d" % x if x > 0 else "-w%d" % -x)]
@@ -214,10 +236,11 @@ static func next_view(wb: Control) -> bool:
 	wb.message = "View %d of %d · %s" % [_seen.at+1,_seen.rows.size(),row[0]]
 	return true
 
-static func summary(result: Dictionary) -> String:
+static func summary(result: Dictionary, rows: Array = []) -> String:
+	if rows.is_empty(): rows = families(result.recipe.places)
 	var parts: Array[String] = []
 	for d: Dictionary in result.districts:
-		if mini(d.x1,result.x+result.extent.x)-maxi(d.x0,result.x) > 200: parts.append("%s: %s, %s" % [title(FAMILIES,d.family),title(forms(d.family),d.form).to_lower(),title(ERAS,d.era).to_lower()])
+		if mini(d.x1,result.x+result.extent.x)-maxi(d.x0,result.x) > 200: parts.append("%s: %s, %s" % [title(rows,d.family),title(forms(d.family,rows),d.form).to_lower(),title(ERAS,d.era).to_lower()])
 	return " · ".join(parts)
 
 ## The recipe a launcher named with --places=SEED or --places=EXAMPLE, once.

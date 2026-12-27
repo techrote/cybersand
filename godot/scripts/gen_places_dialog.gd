@@ -11,7 +11,16 @@ var _examples := OptionButton.new()
 var _seed := SpinBox.new()
 var _x := SpinBox.new()
 var _width := OptionButton.new()
-var _water := CheckButton.new()
+var _sizes: Array = []
+var _families: Array = []
+var _values := GridContainer.new()
+var _list := ScrollContainer.new()
+var _weights := {"families":{}, "eras":{}}
+var _source := {}                      # original recipe, including optional settings and its own catalogue
+var _installed := {}                   # the map already open when the author brought up the form
+var _retained := Label.new()
+var _keeping := false
+var _saved := false
 var _shares := {}
 var _figures := {}
 var _picture := TextureRect.new()
@@ -20,7 +29,6 @@ var _again := CheckBox.new()
 var _files := FileDialog.new()
 var _choices := HBoxContainer.new()    # one group per district, standing over its own part of the picture
 var _settled := {}                     # district number -> what was decided about it; the seed decides the rest
-var _extra := {}                       # anything else a loaded recipe carries: brushes, paths, modules, overrides
 var _thread: Thread
 var _result := {}
 var _wanted := 0                       # serial of the newest form, of the one in work and of the one shown
@@ -41,55 +49,70 @@ func mount(bench: Control) -> void:
 	var row := HFlowContainer.new()
 	box.add_child(row)
 	_examples.add_item("Examples…")
-	for item: Array in Places.EXAMPLES:
+	var examples := Places.EXAMPLES + Places.OWN_EXAMPLES
+	for item: Array in examples:
 		_examples.add_item(item[1])
 		_examples.set_item_tooltip(_examples.item_count-1,item[2])
 	_examples.item_selected.connect(func(i: int) -> void:
-		if i > 0: fill(Places.example(Places.EXAMPLES[i-1][0])))
+		if i > 0: fill(Places.example(examples[i-1][0])))
 	row.add_child(_examples)
-	_spin(row,"Seed",_seed,0,2147483647,1,"The same seed and settings always give the same land")
+	_spin(row,"Seed",_seed,0,9007199254740991,1,"The same seed and settings always give the same land")
 	_button(row,"New seed","Another land",func() -> void: _seed.value = randi_range(1,999999))
-	_spin(row,"From x",_x,-1000000,1000000,64,"Where this canvas lies along the endless strip")
+	_spin(row,"From x",_x,-1000000,1000000,1,"Where this canvas lies along the endless strip")
 	_button(row,"‹","The stretch to the west. It meets this one cell for cell",func() -> void: step(-1))
 	_button(row,"›","The stretch to the east. It meets this one cell for cell",func() -> void: step(1))
-	for size: Array in Places.SIZES: _width.add_item("%d × %d" % [size[0],Places.HEIGHT+size[1]])
-	_width.select(2)
 	_width.tooltip_text = "The land is always 1,024 deep. What is more is sky, for buildings that are taller"
 	_width.item_selected.connect(func(_i: int) -> void: _changed())
 	row.add_child(_width)
-	_water.text = "Water"
-	_water.button_pressed = true
-	_water.toggled.connect(func(_on: bool) -> void: _changed())
-	row.add_child(_water)
+	var settings := HBoxContainer.new()
+	box.add_child(settings)
+	_list.custom_minimum_size = Vector2(430,146)
+	size_changed.connect(func() -> void:
+		# Five or seven full rows. The preview retains room when the screen is short.
+		_list.custom_minimum_size.y = 206 if size.y >= 600 else 146)
+	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_list.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	settings.add_child(_list)
+	_values.columns = 4
+	_values.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_list.add_child(_values)
 	var grid := GridContainer.new()
-	grid.columns = 8
-	grid.add_theme_constant_override("h_separation",10)
-	box.add_child(grid)
-	# Two short columns of what may stand there, two of how it is made. Zero leaves a family or an era out.
-	for i: int in 4:
-		for f: Array in [Places.FAMILIES[i],Places.FAMILIES[i+4]]: _slider(grid,f[0],f[1],0.0,1.0,f[2]+". 0 leaves it out")
-		for s: Array in [Places.SLIDERS[i],Places.SLIDERS[i+4]]: _slider(grid,s[0],s[1],s[2],s[3],s[5])
-	for e: Array in Places.ERAS: _slider(grid,e[0],e[1],0.0,1.0,e[2]+". 0 leaves it out")
+	grid.columns = 4
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	settings.add_child(grid)
+	for setting: Array in Places.SLIDERS:
+		_slider(grid,setting[0],setting[1],setting[2],setting[3],setting[5])
+	_slider(grid,"water","Water",0.0,1.0,"Basin and river level. Zero leaves everything dry")
 	_button(grid,"Clear choices","Leave every district below to the seed again",func() -> void:
 		_settled = {}
 		_changed())
-	_choices.custom_minimum_size = Vector2(PICTURE.x,30)
-	_choices.add_theme_constant_override("separation",0)
-	box.add_child(_choices)
-	_picture.custom_minimum_size = Vector2(PICTURE)
+	var rail := ScrollContainer.new()
+	rail.custom_minimum_size.y = 46
+	rail.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(rail)
+	_choices.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rail.add_child(_choices)
+	_picture.custom_minimum_size = Vector2(0,128)
 	_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(_picture)
+	_retained.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_retained.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_retained.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_retained.clip_text = true
+	_retained.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_picture.add_child(_retained)
 	_said.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_said.custom_minimum_size = Vector2(PICTURE.x,44)
+	_said.custom_minimum_size = Vector2(640,44)
+	_said.max_lines_visible = 2
 	box.add_child(_said)
 	var foot := HFlowContainer.new()
 	box.add_child(foot)
 	_button(foot,"Load recipe…","A schema-5 GEN recipe. Its brushes, paths, modules and overrides are kept",func() -> void: _pick(false))
 	_button(foot,"Save recipe…","The seed and settings as JSON, to share or to compose over by hand",func() -> void: _pick(true))
 	_again.text = "Generate it afresh"
-	_again.tooltip_text = "Off opens the map you saved for this stretch, with your edits"
+	_again.tooltip_text = "Preview the recipe without hand edits. Only Open replaces the canvas"
 	_again.toggled.connect(func(_on: bool) -> void: _update_ok())
 	foot.add_child(_again)
 	_files.access = FileDialog.ACCESS_FILESYSTEM
@@ -115,6 +138,7 @@ func _spin(row: Control, text: String, spin: SpinBox, low: int, high: int, step_
 	spin.max_value = high
 	spin.step = step_
 	spin.rounded = true
+	spin.custom_minimum_size.x = 120
 	spin.tooltip_text = hint
 	spin.value_changed.connect(func(_v: float) -> void: _changed())
 	row.add_child(spin)
@@ -124,83 +148,166 @@ func _slider(grid: Control, key: String, text: String, low: float, high: float, 
 	label.text = text
 	label.tooltip_text = hint
 	label.mouse_filter = Control.MOUSE_FILTER_STOP
+	label.clip_text = true
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_child(label)
 	var line := HBoxContainer.new()
 	var slider := HSlider.new()
 	slider.min_value = low
 	slider.max_value = high
-	slider.step = 0.05
-	slider.custom_minimum_size = Vector2(88,20)
+	slider.step = 0.001
+	slider.custom_minimum_size = Vector2(60,20)
 	slider.tooltip_text = hint
 	line.add_child(slider)
 	var figure := Label.new()
-	figure.custom_minimum_size.x = 34
+	figure.custom_minimum_size.x = 45
 	line.add_child(figure)
 	slider.value_changed.connect(func(_v: float) -> void: _changed())
 	grid.add_child(line)
 	_shares[key] = slider
 	_figures[key] = figure
 
+# Keep original precision (including weights that fall between ticks) until the author actually changes a field.
+func _populate(control: Range, number: float) -> void:
+	control.value = number
+	control.set_meta(&"loaded",control.value)
+
+func _weight(group: String, row: Array, number: float) -> void:
+	var label := Label.new()
+	label.text = row[1]
+	label.clip_text = true
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.tooltip_text = "%s · %s\n%s\nWeight 0–100. Zero leaves it out." % [row[1],row[0],row[2]]
+	label.mouse_filter = Control.MOUSE_FILTER_STOP
+	_values.add_child(label)
+	var spin := SpinBox.new()
+	spin.max_value = 100
+	spin.step = 0.001
+	spin.custom_arrow_step = 0.1
+	spin.custom_minimum_size.x = 90
+	spin.tooltip_text = label.tooltip_text
+	_populate(spin,number)
+	spin.value_changed.connect(func(_v: float) -> void: _changed())
+	_values.add_child(spin)
+	_weights[group][row[0]] = spin
+
 func fill(value: Dictionary) -> void:
 	_filling = true
-	var places: Dictionary = Places.recipe(0).places.merged(value.places,true)
+	_source = Places.canonical(value)
+	var places: Dictionary = Places.recipe(0).places.merged(_source.places,true)
 	_seed.value = int(value.seed)
 	_x.value = int(places.x)
-	for i: int in Places.SIZES.size(): if Places.SIZES[i] == [int(places.width),int(places.get("sky",0))]: _width.select(i)
-	_water.button_pressed = float(places.water) > 0.0
-	for row: Array in Places.FAMILIES: _shares[row[0]].value = float(places.families.get(row[0],0.0))
-	for row: Array in Places.ERAS: _shares[row[0]].value = float(places.eras.get(row[0],0.0))
-	for row: Array in Places.SLIDERS: _shares[row[0]].value = float(places[row[0]])
+	var size := [int(places.width),int(places.get("sky",0))]
+	_sizes = Places.SIZES.duplicate()
+	if not _sizes.has(size): _sizes.append(size)
+	_width.clear()
+	for item: Array in _sizes: _width.add_item("%d × %d" % [item[0],Places.HEIGHT+item[1]])
+	_width.select(_sizes.find(size))
+	# The catalogue may add a family, replace a title or extend the variants of a shipped family.
+	_families = Places.families(places)
+	for old: Node in _values.get_children():
+		_values.remove_child(old)
+		old.queue_free()
+	_list.scroll_vertical = 0
+	for group: String in _weights:
+		_weights[group].clear()
+		var weights: Dictionary = places[group] if places[group] is Dictionary else {}
+		# Keep the active families in view on compact screens. Never change picker or native declaration order.
+		for active: bool in [true,false]:
+			for row: Array in (_families if group == "families" else Places.ERAS):
+				var number: Variant = weights.get(row[0],0.0)
+				var amount: float = number if number is float or number is int else 0.0
+				if (amount > 0.0) == active: _weight(group,row,amount)
+	for key: String in _shares:
+		var number: Variant = places[key]
+		_populate(_shares[key],number if number is float or number is int else 0.0)
 	_settled = places.get("districts",{}).duplicate(true)
-	_extra = value.duplicate(true)
-	for key: String in ["schema","seed","candidate","places"]: _extra.erase(key)
 	_filling = false
 	_changed()
 
 func recipe() -> Dictionary:
-	var places := {"x":int(_x.value),"width":Places.SIZES[_width.selected][0],"families":{},"eras":{},"water":1.0 if _water.button_pressed else 0.0}
-	for row: Array in Places.FAMILIES: if _shares[row[0]].value > 0.0: places.families[row[0]] = snappedf(_shares[row[0]].value,0.05)
-	for row: Array in Places.ERAS: if _shares[row[0]].value > 0.0: places.eras[row[0]] = snappedf(_shares[row[0]].value,0.05)
-	for row: Array in Places.SLIDERS: places[row[0]] = snappedf(_shares[row[0]].value,0.05)
-	if not _settled.is_empty(): places["districts"] = _settled.duplicate(true)
-	var value := {"schema":Places.SCHEMA,"seed":int(_seed.value),"candidate":"places","places":places}
-	value.merge(_extra.duplicate(true))
+	var value := _source.duplicate(true)
+	value.seed = int(_seed.value)
+	var places: Dictionary = value.places
+	places.x = int(_x.value)
+	var size: Array = _sizes[_width.selected]
+	places.width = size[0]
+	if size[1] != 0 or places.has("sky"): places.sky = size[1]
+	for group: String in _weights:
+		for key: String in _weights[group]:
+			var spin: SpinBox = _weights[group][key]
+			if spin.value == spin.get_meta(&"loaded"): continue
+			if not places.has(group): places[group] = Places.recipe(0).places[group]
+			if places[group] is Dictionary: places[group][key] = spin.value
+	for key: String in _shares:
+		var slider: HSlider = _shares[key]
+		if slider.value != slider.get_meta(&"loaded"): places[key] = slider.value
+	if not _settled.is_empty() or places.has("districts"): places.districts = _settled.duplicate(true)
 	return value
 
-func step(direction: int) -> void: _x.value += direction*Places.SIZES[_width.selected][0]
+func step(direction: int) -> void:
+	var next := int(_x.value) + direction * int(_sizes[_width.selected][0])
+	if next < _x.min_value or next > _x.max_value:
+		_said.text = "The next whole stretch is outside the planner's range."
+		return
+	_x.value = next
 
 func open() -> void:
 	if not Places.available():
 		wb.refuse("GEN Places needs the current native library.")
 		return
-	if wb.applied.has(Setup.GEN_PLACES): fill(wb.applied[Setup.GEN_PLACES])
+	_installed = wb.applied.get(Setup.GEN_PLACES,{}).duplicate(true)
+	if _installed.is_empty(): _changed()
+	else:
+		_examples.select(0)
+		fill(_installed)
 	wb._cancel()
-	_changed()
-	if Places.earlier(wb.applied.get(Setup.GEN_PLACES,{})): _said.text = "Your map was laid out by the earlier planner. It stays as it is; land made here will not meet it."
-	popup_centered_clamped(Vector2i(PICTURE.x+24,600),0.95)
+	popup_centered_clamped(Vector2i(PICTURE.x+24,650),0.95)
 
 func _changed() -> void:
 	if _filling: return
-	for key: String in _figures: _figures[key].text = "off" if _shares[key].value == 0.0 else "%.2f" % _shares[key].value
+	for key: String in _figures: _figures[key].text = "off" if _shares[key].value == 0.0 else str(_shares[key].value)
 	_wanted += 1
 	_settle = 0.25
 	_again.set_pressed_no_signal(false)
 	_update_ok()
 
-func saved_path() -> String: return Setup._path(Places.label(recipe()))
-
 func _update_ok() -> void:
-	var kept := FileAccess.file_exists(saved_path())
-	_again.visible = kept
-	get_ok_button().text = "Open your saved map" if kept and not _again.button_pressed else "Open in Workbench"
-	get_ok_button().disabled = not (kept and not _again.button_pressed) and (_shown != _wanted or _result.is_empty())
+	var value := recipe()
+	var same := not _installed.is_empty() and _installed == value
+	var stored := not same and FileAccess.file_exists(Setup._path(Places.label(value)))
+	_again.visible = same or stored
+	_keeping = same and not _again.button_pressed
+	_saved = stored and not same and not _again.button_pressed
+	_retained.visible = _keeping or _saved
+	_choices.get_parent().visible = not _retained.visible
+	if _retained.visible:
+		_picture.texture = null
+		_clear_choices()
+		_retained.text = "Current map · your edits stay in place" if _keeping else "Saved map · open the painted cells"
+		_retained.text += "\nTick Generate it afresh to preview the recipe alone."
+		var pins: Array[String] = []
+		for id: String in _settled:
+			var pin: Variant = _settled[id]
+			if pin is Dictionary: pins.append("%s · %s" % [id," / ".join(pin.values())])
+		if not pins.is_empty(): _retained.text += "\n" + "    ".join(pins)
+		_retained.tooltip_text = _retained.text
+		_said.text = "%s · %d sky rows · planner %s" % [_width.text,int(value.places.get("sky",0)),str(value.places.get("planner","unstamped"))]
+		if Places.earlier(value): _said.text += " · Older or unstamped plan. Neighbouring land may not meet."
+		_said.tooltip_text = _said.text
+		_shown = 0
+		_working = 0
+		_result = {}
+	get_cancel_button().visible = not _keeping
+	get_ok_button().text = "Return to map" if _keeping else ("Open your saved map" if _saved else "Open in Workbench")
+	get_ok_button().disabled = not _retained.visible and (_shown != _wanted or _result.is_empty())
 
 func _process(delta: float) -> void:
 	if _thread != null and not _thread.is_alive():
 		var done: Dictionary = _thread.wait_to_finish()
 		_thread = null
 		_take(done)
-	if not visible or _thread != null or _shown == _wanted or _working == _wanted: return
+	if not visible or _keeping or _saved or _thread != null or _shown == _wanted or _working == _wanted: return
 	_settle -= delta
 	if _settle > 0.0: return
 	_working = _wanted
@@ -217,18 +324,25 @@ func _take(done: Dictionary) -> void:
 	if _working != _wanted: return              # the form has moved on
 	_shown = _working
 	_result = {} if done.has("error") else done
-	if done.has("error"): _said.text = str(done.error)
+	if done.has("error"):
+		_picture.texture = null
+		_clear_choices()
+		_said.text = str(done.error)
 	else:
 		_picture.texture = ImageTexture.create_from_image(done.picture)
 		_offer(done)
-		_said.text = "%s\nFlat colours only: light, texture and depth come with the map. Made in %.1f s." % [Places.summary(done),done.usec/1000000.0]
+		_said.text = "%s\nFlat colours only: light, texture and depth come with the map. Made in %.1f s." % [Places.summary(done,_families),done.usec/1000000.0]
+	_said.tooltip_text = _said.text
 	_update_ok()
 
 ## The districts in view, each with what the author may settle about it. Changing the kind frees the way of building it.
-func _offer(done: Dictionary) -> void:
+func _clear_choices() -> void:
 	for old: Node in _choices.get_children():
 		_choices.remove_child(old)
 		old.queue_free()
+
+func _offer(done: Dictionary) -> void:
+	_clear_choices()
 	for d: Dictionary in done.districts:
 		var from := maxi(int(d.x0),int(done.x))
 		var to := mini(int(d.x1),int(done.x)+int(done.extent.x))
@@ -236,19 +350,16 @@ func _offer(done: Dictionary) -> void:
 		var group := HBoxContainer.new()
 		group.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		group.size_flags_stretch_ratio = float(to-from)
-		group.clip_contents = true
 		group.add_theme_constant_override("separation",1)
 		_choices.add_child(group)
-		if to-from < 260: continue
 		var id := str(int(d.index))
 		var held: Dictionary = _settled.get(id,{})
-		_choice(group,id,"family",Places.FAMILIES,d.family,held.has("family"))
-		_choice(group,id,"form",Places.forms(d.family),d.form,held.has("form"))
+		_choice(group,id,"family",_families,d.family,held.has("family"))
+		_choice(group,id,"form",Places.forms(d.family,_families),d.form,held.has("form"))
 		_choice(group,id,"era",Places.ERAS,d.era,held.has("era"))
 
 func _choice(group: Control, id: String, key: String, rows: Array, now: String, held: bool) -> void:
 	var picker := OptionButton.new()
-	picker.clip_text = true
 	picker.fit_to_longest_item = false
 	picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	picker.add_theme_font_size_override("font_size",12)
@@ -270,6 +381,10 @@ func _choice(group: Control, id: String, key: String, rows: Array, now: String, 
 		else: _settled[id] = entry
 		_changed())
 	group.add_child(picker)
+	# Fit the selected title. The rail can scroll when several districts share a narrow window.
+	if picker.get_combined_minimum_size().x > 210:
+		picker.clip_text = true
+		picker.custom_minimum_size.x = 210
 
 func _family_of(id: String) -> String:
 	for d: Dictionary in _result.get("districts",[]): if str(int(d.index)) == id: return d.family
@@ -302,9 +417,14 @@ static func look_tone(value: int, tones: Array[Color]) -> Color:
 	return tones[CyberMaterialFinish.material_of(value)] if finish == CyberMaterialFinish.NONE else Color.hex(int(CyberMaterialFinish.ROWS[finish-1][6]))
 
 func _open() -> void:
-	if FileAccess.file_exists(saved_path()) and not _again.button_pressed:
+	if _keeping: return
+	if _saved:
+		var old: String = wb._name.text
 		wb._name.text = Places.label(recipe())
-		wb.load_setup()
+		if not wb.load_setup(): wb._name.text = old
+		return
+	if _shown != _wanted or _result.is_empty():
+		wb.refuse("Wait for a valid preview. The current map is unchanged.")
 		return
 	if not wb.applied.is_empty() and (not wb.host.paused or wb.busy() or wb._camera_gesture_active()):
 		wb.refuse("Pause and finish edits before opening another map.")
@@ -320,7 +440,7 @@ func _file(path: String) -> void:
 	if _files.file_mode == FileDialog.FILE_MODE_SAVE_FILE:
 		var file := FileAccess.open(path,FileAccess.WRITE)
 		if file == null: _said.text = "Could not write "+path
-		else: file.store_string(JSON.stringify(recipe(),"  ")+"\n")
+		else: file.store_string(JSON.stringify(recipe(),"  ",false,true)+"\n")
 		return
 	var value: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	var error := Places.problem(value)
