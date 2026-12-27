@@ -258,6 +258,14 @@ func frame(include_world: bool = false) -> Dictionary:
 
 
 func presentation_bodies() -> Array[Dictionary]:
+	return _drawing_rows(true)
+
+
+# The stock overlay only consumes completed values synchronously. Keep the
+# detached packed arrays alive for this call instead of copying three planes
+# per moving rectangle on every pose. External readers and appearance hooks
+# retain their own copies and cannot change a later draw or role assignment.
+func _drawing_rows(detach: bool) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	# Only detached, previously accepted rows are readable during a loan.
 	if not _current() or (_busy and not pending()):
@@ -267,11 +275,16 @@ func presentation_bodies() -> Array[Dictionary]:
 			continue
 		result.append({"id":int(shard.id),"generation":int(shard.generation),"has_body":true,
 			"material_revision":int(shard.material_revision),"geometry_revision":int(shard.geometry_revision),
-			"width":int(shard.width),"height":int(shard.height),"rgba":shard.rgba.duplicate(),
-			"cells":shard.materials.duplicate(),"render_cells":shard.get("render_cells",PackedByteArray()).duplicate(),
+			"width":int(shard.width),"height":int(shard.height),"rgba":shard.rgba,
+			"cells":shard.materials,"render_cells":shard.get("render_cells",PackedByteArray()),
 			"position":Vector2(float(shard.position_x),float(shard.position_y)),
 			"position_x":float(shard.position_x),"position_y":float(shard.position_y),
 			"rotation":float(shard.rotation),"sleeping":bool(shard.sleeping)})
+		if detach:
+			var row := result[-1]
+			row.rgba = row.rgba.duplicate()
+			row.cells = row.cells.duplicate()
+			row.render_cells = row.render_cells.duplicate()
 		# Native bounds follow a split down to the child's source cells, even
 		# after motion or a deferred allocation. A rounded pose may instead
 		# sample another face or lose the finish entirely.

@@ -725,7 +725,7 @@ func _hold(reason: String) -> void:
 
 func _refresh_presentation() -> void:
 	if material == null or _overlay == null: return
-	var rows: Array = material.presentation_bodies()
+	var rows: Array = material._drawing_rows(_overlay.appearance.is_valid())
 	_overlay.selected_id = selected_id
 	_overlay.publish(rows,completed_intervals)
 	if _walls != null and _walls.owns_sections():

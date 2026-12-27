@@ -196,6 +196,18 @@ An already released address cannot return to standing through slot reuse.
 Kept areas stay in place. Chips on direct hits and moving room skins share
 the original painted picture. Again discards this session's assignments.
 
+The renderer samples a complementary break on both moving faces. The
+line wanders in source coordinates by at most 16 cells, with shorter
+steps along a course. A fixed or lost edge can chip back on the moving
+side. Neither the registration grid nor the collision outline changes.
+Intact finishes travel with their original surfaces. At the tear, aggregate,
+glass and stripped cable have different rims. On Vulkan a light grid
+samples the original Scripted fixtures in 16-cell bins once, then uses
+the source fixing to carry their light onto that section of the room.
+A broken Play circuit can still go dark. The stock overlay reads the
+completed packed images during synchronous publication. Inspection and
+custom appearance callbacks continue to receive independent copies.
+
 This registration is approximate. The survey stays at the original site
 after a manual remodel. A new bay outside it has only the neighbouring
 fixings. A large change of footprint may need a new survey. The ordinary
