@@ -14,6 +14,16 @@
       "sources": ["../native/include/cybersand/generation_places.hpp", "../native/src/generation_places.cpp", "../native/tests/test_generation_places.cpp"]
     },
     {
+      "id": "GEN-PLACES-SETTLE",
+      "query": "How do I choose which family, way of building and era a single GEN Places district gets while the seed decides the rest?",
+      "canonical": ["systems/gen-places.md"],
+      "facts": [
+        "Each district has lists above its part of the picture; the recipe keeps the choices under places.districts by district number.",
+        "A settled district changes nothing further off than its neighbours."
+      ],
+      "sources": ["../godot/scripts/gen_places_dialog.gd", "../godot/native_extension/cyber_world_generator.cpp", "../native/tests/test_generation_places.cpp"]
+    },
+    {
       "id": "GEN-PLACES-REOPEN",
       "query": "Does opening a saved GEN Places map generate it again over my hand edits, and do neighbouring stretches meet without a seam?",
       "canonical": ["systems/gen-places.md"],

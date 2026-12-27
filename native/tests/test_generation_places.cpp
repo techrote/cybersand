@@ -105,6 +105,20 @@ void cells_are_sound() {
     }
 }
 
+// The shortest and longest districts, the flattest and steepest land: ground stays within the plan and falls by steps a person
+// could see, whatever is asked for together. Every way of building is drawn, not only planned.
+void extremes_hold() {
+    for (std::size_t f = 0; f < kFamilies; ++f) for (int form = 0; form < form_count(static_cast<Family>(f)); ++form) for (int corner = 0; corner < 4; ++corner) {
+        auto s = only(7000 + 37 * f + static_cast<std::uint64_t>(corner), static_cast<Family>(f));
+        s.scale = corner & 1 ? 0.75 : 1.5; s.relief = corner & 2 ? 1.5 : 0.5; s.rock = corner & 1 ? 1 : 0; s.skyline = 1.75; s.depth = 1;
+        for (int k = 0; k < 3; ++k) s.pins.push_back({k, static_cast<int>(f), form, k});
+        const Plan plan(s);
+        for (int x = 0; x < 3000; x += 3) { const int y = plan.natural_ground(x); require(y > 60 && y < 900, "ground at " + std::to_string(y) + " in " + family_name(static_cast<Family>(f)) + " " + form_name(static_cast<Family>(f), form)); }
+        const auto planes = plan.raster({0, 0, 2048, kDepth});
+        require(planes[0].size() == 2048U * static_cast<std::size_t>(kDepth), "an extreme plan is drawn whole");
+    }
+}
+
 void districts_belong_together() {
     for (const std::uint64_t seed : {1ULL, 2ULL, 3ULL, 4ULL, 5ULL}) {
         const Plan plan(with(seed));
@@ -229,6 +243,7 @@ int main(int argc, char** argv) {
         run("slices", slices_join);
         run("sound", cells_are_sound);
         run("plan", districts_belong_together);
+        run("extremes", extremes_hold);
         run("ground", ground_stays_ground);
         run("pins", pins_hold);
         run("refusals", refusals);

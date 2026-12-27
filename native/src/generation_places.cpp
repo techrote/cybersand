@@ -134,6 +134,11 @@ Site make_site(const Settings& s, int64_t k) {
     case Family::Harbour: plan_harbour(s, t); break;
     case Family::Colliery: plan_colliery(s, t); break;
     }
+    // In a short district a plan may ask for two heights at one place, or in the wrong order. The first asked for stands.
+    std::vector<Ctrl> kept{t.nat.front()};
+    for (std::size_t i = 1; i + 1 < t.nat.size(); ++i) if (t.nat[i].x >= kept.back().x + 12 && t.nat[i].x <= t.nat.back().x - 12) kept.push_back(t.nat[i]);
+    kept.push_back(t.nat.back());
+    t.nat = std::move(kept);
     return t;
 }
 
@@ -363,7 +368,7 @@ const char* family_name(Family f) noexcept {
 }
 namespace {
 constexpr std::array<std::array<const char*, 4>, kFamilies> kForms{{{"dam", "aqueduct", "tower", nullptr}, {"sheds", "terraces", "mill", nullptr}, {"box", "court", "well", "chambers"}, {"gorge", "quarry", "crag", nullptr},
-    {"pipes", "mountain", "two-stations", "cascade"}, {"arches", "rib", "cantilever", "stayed"}, {"dry-dock", "pier", "slip", nullptr}, {"pit", nullptr, nullptr, nullptr}}};
+    {"pipes", "mountain", "two-stations", "cascade"}, {"arches", "rib", "cantilever", "stayed"}, {"dry-dock", "pier", "slip", nullptr}, {"pit", "drift", "engine-house", nullptr}}};
 }
 int form_count(Family f) noexcept { int n = 0; for (const auto* name : kForms[static_cast<std::size_t>(f)]) n += name != nullptr; return n; }
 const char* form_name(Family f, int form) noexcept { return form >= 0 && form < form_count(f) ? kForms[static_cast<std::size_t>(f)][static_cast<std::size_t>(form)] : ""; }

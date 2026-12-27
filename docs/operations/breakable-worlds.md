@@ -73,7 +73,9 @@ whole building in the air.
 
 Yes. A back wall holds on to the structure that was drawn around it. Where that structure is
 gone, the wall comes off in ragged patches, a little at a time, and the pieces fall behind
-Play. A blast goes through it. Three things stay:
+Play. A blast goes through it. What only covers a wall does not hold it: behind a facade or
+solid ground the wall holds on to the frame around that cover. So a hole in a facade opens onto
+the room, and a blast that has to go through the cover first takes less wall. Three things stay:
 
 - what was drawn far from any structure (more than 48 blocks of 8 cells): that is scenery;
 - a wall with nothing drawn behind it, as in a cave, because it would leave a black hole;

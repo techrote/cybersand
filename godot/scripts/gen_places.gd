@@ -15,7 +15,7 @@ const FAMILIES := [["waterworks","Waterworks","Basins that step down a bank, a p
 	["power","Power station","A lake on a cliff, a long hall at its foot and the fall between them",[["pipes","Pipes down the face"],["mountain","Inside the mountain"],["two-stations","Old and new"],["cascade","Flood stair"]]],
 	["crossing","Valley crossing","A bridge chosen by depth, width and period, and what stands under and on it",[["arches","Arches"],["rib","Steel rib"],["cantilever","Cantilevers"],["stayed","Cable-stayed"]]],
 	["harbour","Harbour","Deep water against a quay wall, cranes, warehouses and a ship cut open",[["dry-dock","Dry dock"],["pier","Pier"],["slip","Open quay"]]],
-	["colliery","Colliery","Shafts to whatever seams the rock holds, a washery on legs and a tip",[["pit","Pit"]]],
+	["colliery","Colliery","Sunk to whatever the rock holds: a seam followed to its fault, or a vein taken out from below",[["pit","Twin shafts"],["drift","Drift and silos"],["engine-house","Engine house"]]],
 	["wild","Open country","A gorge with a fall, a quarry, or a crag with a ruin over caves",[["gorge","Gorge"],["quarry","Quarry"],["crag","Crag"]]]]
 const ERAS := [["masonry","Masonry","Bearing walls, brick arches between iron joists, stepped footings, mended with ties"],["civic","Civic","Steel frames behind cut stone, deep riveted beams, glass vaults"],["concrete","Concrete","Flat plates on flared columns, long bays, panels, bored piles"]]
 const SLIDERS := [["skyline","Skyline",0.5,1.75,1.0,"How many storeys a building gets"],["cladding","Facades",0.0,1.0,0.5,"How much of each building keeps its outer wall. Behind it the rooms are always drawn"],

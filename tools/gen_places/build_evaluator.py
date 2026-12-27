@@ -4,8 +4,8 @@ PICTURES a folder of lit captures. The project comes from git archive, so nothin
 import hashlib, json, os, shutil, subprocess, sys
 from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
-VIEWS = [('dam-and-street', '1 Dam, basins and a buried street'), ('ore-hill', '2 Ore hill'), ('three-eras', '3 Three eras on one slope'),
-         ('water-country', '4 Water country'), ('under-the-town', '5 Under the town'), ('worked-country', '6 Worked country')]
+VIEWS = [('dam-and-street', '1 Waterworks, power and a pit'), ('falling-water', '2 Falling water'), ('inside-the-mountain', '3 Inside the mountain'),
+         ('soft-ground', '4 Soft ground, same seed'), ('town-on-a-bridge', '5 Town on a bridge'), ('ore-hill', '6 Ore hill'), ('under-the-town', '7 Under the town'), ('tidewater', '8 Tidewater')]
 CMD = '''@echo off
 setlocal DisableDelayedExpansion
 for /f "tokens=1 delims==" %%E in ('set CYBERSAND_ 2^>nul') do set "%%E="
@@ -21,19 +21,19 @@ start "" "%~dp0player\\Godot_v4.7-stable_win64.exe" --path "%~dp0player\\godot" 
 '''
 START = '''# GEN Places, 27 December 2026
 
-Double-click **1**. Each map opens lit and paused, about ten seconds after the window.
+Double-click any number. Each map opens lit and paused, about ten seconds after the window. **2**, **3** and **4** are the same seed.
 
-- **Ctrl+K**, then "next view": the whole stretch, then each district wide and close. The framing is the same on every map, so seeds can be compared.
-- **Ctrl+K**, then "GEN Places": the form. Change the seed or a slider; the picture follows in about two seconds. **‹** and **›** go along the same land.
-- **P** plays. **Breakable**, in the top bar, lets you knock a wall down and look inside.
+- **Ctrl+K**, then "next view": the whole stretch, then each district wide and close, framed the same way on every map.
+- **Ctrl+K**, then "GEN Places": the form. Over the picture each district has three lists: what it is, how it is built, which period. Your choices stay when you press **New seed**.
+- **P** plays. **Breakable**, in the top bar, lets you blow a facade open and look inside.
 - To edit: pause, **Paint**. **Ctrl+S** saves. Next time the form offers your saved map before a new one.
 
-`Pictures` holds the same views, and `before-four-gen-recipes.png` shows what GEN made until now in the same light.
-`Recipes` holds the seeds and settings. **Load recipe…** in the form opens them; `places-composed.json` also cuts a path and seams an ore body.
+`Pictures` holds lit views, wide and close, and two buildings after a blast. `Recipes` holds the seeds and settings; **Load recipe…** opens them.
 
 Good to know:
 
-- Nobody has laid out or tested a route. Walls, columns and rock ties can close a level.
+- Nobody has laid out or tested a route. Doors in carrying walls and bulkheads in tunnels are shut: take the leaf out to pass.
+- Maps you saved from the first evaluator still open. Land made now will not join them.
 - Mark what looks cheap or repeated, with the seed. The rule gets changed, not the map.
 - Everything is saved in `Profile` beside this file.
 
