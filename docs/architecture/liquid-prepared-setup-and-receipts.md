@@ -955,8 +955,28 @@ The receipt fixtures are `controlled_native_scope`, `exploratory`,
 `normalized_bound` and `refused_attempt`. The four physical hashes are explicitly
 measured fixture facts, not independent verification of native physics.
 
-The [district draft](../reference/liquid-run-receipt-district27-vectors.json)
-adds a separate oracle envelope, schema 7. Native receipts remain v1.
+The [kiln workshop vectors](../reference/liquid-run-receipt-kiln27-vectors.json)
+use oracle envelope schema 8. Native receipt version 1 already carries a
+count for both quantity arrays. Each array now contains **512 counters**
+even when every high-material counter is zero. This differs from the
+physical checkpoint encoding, which can still use the original 256 counters
+for low-ID worlds. The independent codec retains 256 for the older
+authorities and checks all seven historical requests for stale policy.
+
+On 27 December 2026 the [native facts probe](../../native/tests/liquid_run_receipt_facts_probe.cpp)
+at `03ac349da243b78ef6247c4ca0e66a0179a98255` measured empty, selected
+region, pressure and normalized Worlds at tick zero. Windows MSVC 19.44
+and MinGW GCC 14.2.0 at O2 produced identical records. Linux GCC 13.3.0
+at O1 agreed after line-ending normalization. The measured facts, binary
+hashes and source trees are in the vector file. The independent Python
+codec imports only the four physical hashes from the probe into its
+receipt encoding. Both Windows builds passed 156 receipt assertions and
+emitted seven complete encodings each. Both sets matched
+`python tools/lcb/liquid_run_receipt_contract.py --check --native-dir DIRECTORY`.
+The original 49 vectors remain byte-for-byte checked.
+
+The [earlier district draft](../reference/liquid-run-receipt-district27-vectors.json)
+retains its separate oracle envelope, schema 7. Native receipts remain v1.
 The [235-slot expansion](../reference/liquid-run-receipt-expansion23-vectors.json)
 retains its original source, byte vectors and measurements alongside the five
 earlier generations. All six historical requests must refuse as stale.

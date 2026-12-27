@@ -56,8 +56,17 @@ class LiquidReceiptSuccessor(unittest.TestCase):
         self.assertEqual(contract.CURRENT_VECTORS.read_text(), expected[0])
         self.assertEqual(contract.CURRENT_NATIVE.read_text(), expected[1])
         document = json.loads(expected[0])
-        self.assertEqual(document["generation"], "MATERIAL-DISTRICT-27")
-        self.assertEqual(document["schema"], 7)
+        self.assertEqual(document["generation"], "KILN-STOCK-27")
+        self.assertEqual(document["schema"], 8)
+        self.assertEqual(document["fixture_inputs"]["quantity_shape"], [1, 6, 56, 20, 512])
+        district = contract.render_district27(contract.DISTRICT27_IDENTITY)
+        self.assertEqual(contract.DISTRICT27_VECTORS.read_text(), district[0])
+        self.assertEqual(contract.DISTRICT27_NATIVE.read_text(), district[1])
+        self.assertEqual(json.loads(district[0])["generation"], "MATERIAL-DISTRICT-27")
+        self.assertEqual(json.loads(district[0])["schema"], 7)
+        self.assertEqual(document["district27_artifact_sha256"], contract.DISTRICT27_ARTIFACT_SHA256)
+        for name, value in contract.CURRENT_PHYSICAL_FACTS["hashes"].items():
+            self.assertNotEqual(value, contract.DISTRICT27_PHYSICAL_FACTS["hashes"][name])
         self.assertEqual(document["expansion23_artifact_sha256"], contract.EXPANSION23_ARTIFACT_SHA256)
         self.assertEqual(document["laboratory_artifact_sha256"], contract.LABORATORY_ARTIFACT_SHA256)
         self.assertEqual(document["megaflora_artifact_sha256"], contract.MEGAFLORA_ARTIFACT_SHA256)
@@ -86,6 +95,10 @@ class LiquidReceiptSuccessor(unittest.TestCase):
                                 contract.canonical(name, identity, contract.CURRENT_LIQUIDS,
                                                    contract.CURRENT_PHYSICAL_FACTS))
 
+            self.assertNotEqual(contract.canonical(name, contract.DISTRICT27_IDENTITY,
+                                                   contract.DISTRICT27_LIQUIDS, contract.DISTRICT27_PHYSICAL_FACTS),
+                                contract.canonical(name, identity, contract.CURRENT_LIQUIDS,
+                                                   contract.CURRENT_PHYSICAL_FACTS))
             self.assertNotEqual(contract.canonical(name, contract.EXPANSION23_IDENTITY,
                                                    contract.EXPANSION23_LIQUIDS, contract.EXPANSION23_PHYSICAL_FACTS),
                                 contract.canonical(name, identity, contract.CURRENT_LIQUIDS,
@@ -111,6 +124,9 @@ class LiquidReceiptSuccessor(unittest.TestCase):
             self.write_vectors(directory, contract.MEGAFLORA_IDENTITY,
                                contract.MEGAFLORA_LIQUIDS, contract.MEGAFLORA_PHYSICAL_FACTS)
             self.assertIn("complete bytes differ", check())
+            self.write_vectors(directory, contract.DISTRICT27_IDENTITY,
+                               contract.DISTRICT27_LIQUIDS, contract.DISTRICT27_PHYSICAL_FACTS)
+            self.assertIn("complete bytes differ", check())
             self.write_vectors(directory, contract.EXPANSION23_IDENTITY,
                                contract.EXPANSION23_LIQUIDS, contract.EXPANSION23_PHYSICAL_FACTS)
             self.assertIn("complete bytes differ", check())
@@ -130,6 +146,11 @@ class LiquidReceiptSuccessor(unittest.TestCase):
             check = lambda: contract.native_directory_error(directory, identity,
                 contract.CURRENT_LIQUIDS, contract.CURRENT_PHYSICAL_FACTS)
             self.write_vectors(directory, identity, contract.LIQUIDS, contract.CURRENT_PHYSICAL_FACTS)
+            self.assertIn("complete bytes differ", check())
+            # Even the tick-zero empty fixture carries both full tables in
+            # the receipt. Merely changing the policy digest is insufficient.
+            self.write_vectors(directory, identity, contract.CURRENT_LIQUIDS,
+                               {**contract.CURRENT_PHYSICAL_FACTS, "material_slots": 256})
             self.assertIn("complete bytes differ", check())
             changed = copy.deepcopy(contract.CURRENT_PHYSICAL_FACTS)
             changed["hashes"]["empty"] ^= 1

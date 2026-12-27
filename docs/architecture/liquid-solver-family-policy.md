@@ -362,6 +362,13 @@ make build/tests && ./build/tests "LCB-001"   # or build_windows_msvc.bat
 ./build/tests "LCB-005 inertial damping parameters"
 ```
 
+The [310-slot fixtures](../reference/liquid-run-receipt-kiln27-vectors.json)
+were recaptured on 27 December 2026. The live scenario registry and both
+native and adapter damping vectors were regenerated against their policy.
+The 16 default liquid assignments and 81-entry transport contract are
+unchanged. The MSVC x64 native damping and signed-motion tests passed,
+including the omitted family block and explicit damping numerators.
+
 The damping requests include the catalogue and capability digests even
 when the family block is omitted. A stale request fails admission before the
 default damping value can be read. The live registry also pins the matrix
