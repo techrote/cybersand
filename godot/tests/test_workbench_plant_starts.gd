@@ -49,4 +49,3 @@ func exercise() -> bool:
 	await capture("05-reactions")
 	if not check(ui.breakable.want(true),"Explicit structural mode"): return false
 	return await until(func() -> bool: return ui.breakable.awake,"Breakable still available")
-

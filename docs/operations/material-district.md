@@ -14,13 +14,62 @@ related-documents: [reaction-quality.md, breakable-worlds.md, ../architecture/sh
 
 Extract the whole Windows folder to a writable location. Open **1 Workbench**.
 On a fresh profile Maps opens in the lit Vulkan Forward+ Workbench. Search
-for **Stockworks**, Tide Mill, Assay Hall or Saltline. **6 Stockworks** opens the new recovery plant directly.
+for **Kiln Annex**, Stockworks, Tide Mill or Assay Hall. **6 Stockworks**
+opens the recovery plant directly.
 Use **5 Compatibility** for plain OpenGL. A fallback banner identifies the
 picture. Keep the adjacent Profile folder for your saves and decisions.
 Use **F2** and confirm to return to the feature launcher, including when
 starting directly in a scene. Choose a new name for a start before saving. **P** runs or pauses. Use
 **Test copy** and **Return** for a disposable run. Simulation ends the
 current paint history, so try Undo before pressing Play.
+
+### Choose the starting mode
+
+**Maps** shows the intended mode before replacement. Tide Mill opens in
+**Breakable**. Assay Hall, Stockworks and Kiln Annex open in **Reactions**
+with fixed supports. To take a structural test into the Hall deliberately,
+choose **Breakable** in that prompt. When the previous mode differs it
+is marked **keep current**. You can still switch after loading.
+
+For a whole new map use **Generate**. Choose **gen007-deepworks**, select
+512 × 512 and preview before installing. The portable project includes
+17 profiles and their nested data. To work inside an existing map instead,
+use **Paint → GEN brush**.
+
+## How do I repair Kiln Annex?
+
+Open **7 Kiln Annex**. Press **P** and watch the upper shelves first.
+The lava-facing Fireclay fires into Heat Shield Tile. Heat crosses the
+seven-cell shelf in 01 and ignites the oil beyond the partition. The split
+in 02 leaves its oil intact. In 03 the wet pad protects the timber.
+
+Press **Restore** and pause. Zoom into the centre of 02. Open **Paint**,
+search for **303** and draw a one-column rectangle from (479,220) to
+(479,221) on Play. The rulers show cell coordinates. Press **P** again.
+Both oil bays should now light. The water control still holds.
+
+Follow the lower flames from left to right in each bay. The dry span
+in 04 burns through to the oil. In 05 the board carbonises but the flame
+can travel over the top. A charred face alone is a poor firebreak here.
+The water-fed Drench Pad in 06 keeps the oil. Try emptying its tank first.
+
+### Build these parts in another room
+
+Pause, **Select** empty Play space from 36 × 24 to 128 × 128 and choose
+**Parts + art → Build…**. Try 84 × 56. Uncheck an input and **Preview**
+to compare. **Adopt** puts editable stock in the selection. Undo before
+running, or save a start and use **Test copy**.
+
+| Assembly | What to change |
+| --- | --- |
+| Firing bay / Kiln repair | Remove Link to isolate the oil or patch the missing column with Kiln Shelf. |
+| Quench trough | Leave Water out to test an uncharged pad. A horizontal Drain Cord 306 with air below its end can drain a charged pad after the water is gone. |
+| Seam welder | Compare two banks, one without Link. Each heated Stitch Plate 308 converts one grain of Alloy Filings into a steel joint. Without heat the loose grain stays in its seat. |
+| Grout sluice | Watch Slip Grout 307 drop into the left joint. The right seat is one cell wider and the water drains to the lower basin. Leave Plugs off to flood both. |
+
+To reclaim ash, put Ash Cement 309 on masonry and rest Ash directly above
+it. Wet the binder from the side, then drain. The ash sets into Lime
+Mortar. A permanently flooded joint stays wet.
 
 ## What can I make in Stockworks?
 
@@ -46,7 +95,7 @@ to see the first product before surrounding materials react with it.
 
 ### Find, compare and revise a material
 
-Open **Paint** and use the Studio palette. **New · 64** contains 24
+Open **Paint** and use the Studio palette. **New · 72** contains 32
 building and thermal stocks, eight sorting and filtration materials,
 twelve living materials and twenty sensors, gates and actuators. The
 **Build**, **Sort**, **Living** and **Signal** filters narrow that list.
@@ -56,13 +105,16 @@ expect. Hover for inputs and limits.
 
 1. Select A and enter **260**. Select B, search for **Glacier glass**,
    then choose **A / B**. These are two finishes on the same Frost Block.
-   Compare them under the scene light. The 4, 16 and 64 cell samples are
-   temporary. **Swap** makes B the paint brush. Switch off the comparison.
+   Compare them under the scene light. Mark a selection to see the
+   comparison at its actual size. Without a selection the temporary
+   samples span 4, 16 and 64 cells. **Swap** makes B the paint brush.
+   Switch off the comparison.
 2. Draw a rectangle. **Pick** samples an existing Play cell into the
    active slot. Right-click cancels. **Replace** uses B as the source
    and A as the result. A finished B limits the edit to that look.
    A plain B matches the whole material. Undo restores the previous coat.
-3. Save under a new name and reopen. **Pick** reports the coordinates,
+3. Save under a new name and reopen. Studio remembers the two slots,
+   radius, tool, selection, search and camera. **Pick** reports the coordinates,
    material and finish from the restored world. Touch the block with Ice
    and step. The new Packed Snow loses the coating. The untouched core
    keeps it. A save reconstructs the authored start, including the seed
@@ -91,6 +143,15 @@ checked**. A prior adoption authorizes repair only where its original
 cells still match. Protect additional areas before preview. Imported
 source IDs, edits, original planes and decisions stay with the batch.
 Local designs are identified as generated locally.
+
+For an existing configured endpoint choose **Art provider**. Review
+the model under **Art → Model prompt**. **Send brief** shares your brief,
+palette, selected cells, a one-cell rim and locks. **Send repair** also
+shares source planes. The endpoint may charge. The provider returns
+proposals for review. Mix checked parts or keep a source for a smaller
+repair before touching Play. A changed destination needs a fresh preview.
+The included provider exercise uses an authored loopback HTTP fixture.
+It checks the real request and adoption path without running a model.
 
 ## How do I compare finishes, build parts and review art?
 
@@ -179,7 +240,7 @@ sample can break through the tray. **Again** resets the experiment.
 
 ## How do I break Tide Mill?
 
-Use **3 Tide Mill** or select the map and enable **Breakable**.
+Use **3 Tide Mill** or select the map with its **Breakable** default.
 Wait for **live**. Choose Click blasts and radius 14. Press **P** if
 paused. Start with the drain
 at (1024,498) to see the local spill. Release collar 1 at (1024,262)
@@ -251,9 +312,11 @@ we compared surfaces under the same light or changed just one input.
 
 ## What changed in the 16-bit version?
 
-The previous portable checkpoint is a separate build at f2d3b4a9e0.
-IDs 238 through 301 are new native material identities. No assigned ID
-moved. PAINT stores the ID in the low 16 bits and an independent finish
+The Stockworks checkpoint at ce03dcca58 preserves the first 64 additions
+at 238 through 301. The eight kiln and repair stocks occupy 302 through
+309. The native cell still occupies eight bytes. Assignments stay below
+4096 and the upper four ID bits have no flag meaning. No ID moved.
+See the [Places adapter format](../architecture/shared-workbench-authoring-data.md#places-adapter-format). PAINT stores the ID in the low 16 bits and an independent finish
 in bits 16–23. Versioned Workbench documents and baseline planes preserve
 both. Old files are decoded according to their original layout, including
 the original Assay Hall plane at (41,150) with Steel Plate 62 and finish
@@ -330,6 +393,8 @@ Windows candidate for [draft 1079](https://github.com/techrote/cybersand/pull/10
 stacked on [One Workbench](https://github.com/techrote/cybersand/pull/1078).
 The portable folder contains the editable Godot project, map sources in
 `player/tools/worlds`, a per-file `binding.json` and `native.json` with
-the compiler input hashes. The separate GCC build is for evaluation.
-The repository's older production binaries lack the 302-slot catalogue.
-Keep your original starts and evaluate on copies.
+the compiler input hashes. The paired Windows and Linux development
+libraries use the native sources at fc0d2ddc2d. Their 247 source files,
+build tools and binary identities are checked separately from application
+qualification. The Windows evaluator uses the LLVM-MinGW DLL. The earlier
+GCC preview is separate. Keep original starts and evaluate on copies.

@@ -112,4 +112,3 @@ func exercise() -> bool:
 	await frame_view("repaired","overview")
 	await report_rows()
 	return check(receipts[7].oil==0 and receipts[8].water>0,"Repaired feed fires while the wet control holds")
-

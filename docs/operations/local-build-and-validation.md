@@ -638,9 +638,19 @@ validation build with this override is not bit-identical M11 reproduction.
 
 ### District Windows preview
 
+The draft uses the paired desktop development libraries in Git LFS.
+Verify the selected checkout and materialized files with
+`python tools/rapier_production/development_pair.py windows` and
+`python tools/rapier_production/development_pair.py linux`. The
+build records bind the 247 source files and seven build inputs at
+fc0d2ddc2d to Windows LLVM-MinGW and Linux GCC. Both use the pinned
+godot-cpp commit. Each record disclaims publication and application
+qualification. Prior production evidence belongs to the older revision.
+Full application qualification remains a separate pre-merge task.
+
 The [local GCC build record](../../tools/windows/material_district_native.json)
 belongs to the draft only. It pins the DLL, all 20 objects, compiler, static
-archive, class profile and all 217 project files reported by GCC dependency
+archive, class profile and all 218 project files reported by GCC dependency
 scanning. It does not replace the hosted LLVM build or the LFS provenance.
 The source launcher recognizes the exact preview DLL and uses Python to
 verify every recorded project input against both the checkout and Git HEAD.
@@ -664,7 +674,7 @@ keep the LFS copy in a separate checkout and place the verified file at
 `godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll`
 in the preview checkout only. Run `launch-desktop.cmd -PrintIdentityOnly`
 before launching. A checkout containing this DLL will show a local modification.
-Keep it out of commits. The portable evaluator carries its own verified copy.
+Keep it out of commits. Packaging requires the verified LFS copy.
 
 To stage a [Material District evaluator](material-district.md) use the
 Windows 4.7 release template already used for Wideworld26 and the pinned
@@ -673,14 +683,14 @@ fresh output directories. With Python 3.12 or newer run
 
 ```powershell
 python tools/windows/material_district_package.py --player $Template --editor $Editor --destination $Out --zip
-python tools/windows/material_district_play.py "$Out/Evaluator" $Proof surface_review service_district assay_hall tide_mill
+python tools/windows/material_district_play.py "$Out/Evaluator" $Proof plant_starts kiln stock art_provider gen_adoption --kiln-motion
 ```
 
 The first step reads HEAD with git archive, verifies the installed
-extension against the compiled inputs and the independent build, checks
+extension against its compiled inputs and compiler record, checks
 Rapier, generates imports in staging and rehashes every packaged member.
-The second runs the named scenes sequentially. Keep the game focused for
-keyboard traversal. The release template ignores editor `--script` mode,
+The second runs just the selected Workbench exercises. Use a clean ZIP
+extract as input to verify the portable profiles and their preview. The release template ignores editor `--script` mode,
 so the player helper verifies a disposable copy and adds one bootstrap
 scene, its driver and `override.cfg`. The shipping files remain intact.
 Each scene writes a report and rendered captures. Ten minutes per scene

@@ -2,7 +2,7 @@
 
 CyberSand is a pixel-world sandbox for painting, simulating and exploring artificial worlds. Build a landscape out of materials, add water or machinery, then play inside it and see how it behaves. The Shared Workbench brings editing and simulation together: pause, change the world and resume without opening a separate editor.
 
-**Material District draft** · [Open Stockworks, try the 64 new materials, compare finishes, and edit a map with the GEN brush or local art workshop](docs/operations/material-district.md). This branch needs the [matching native build](docs/operations/local-build-and-validation.md). The older evaluator linked below predates the district.
+**Material District draft** · [Repair Kiln Annex, sort cargo in Stockworks, try 72 new materials and 45 finishes, or edit a map with the GEN brush and Parts + art](docs/operations/material-district.md). This branch needs the [matching native build](docs/operations/local-build-and-validation.md). The older evaluator linked below predates the district.
 
 [Getting started](docs/operations/getting-started-and-advanced-features.md) · [Windows evaluator](https://github.com/techrote/cybersand/actions/runs/49456423887/artifacts/16842196172) · [Documentation](docs/README.md)
 

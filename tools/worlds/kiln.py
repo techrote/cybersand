@@ -148,4 +148,3 @@ def build():
 
 if __name__ == '__main__':
     print(write(build(), Path(__file__).resolve().parents[2] / 'godot/data/exemplar_maps'))
-

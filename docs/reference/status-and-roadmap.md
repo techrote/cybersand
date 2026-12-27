@@ -21,10 +21,14 @@ and drop the [Tide Mill gallery](../operations/breakable-worlds.md).
 Current on this branch, the desktop default is lit Vulkan Forward+.
 Compatibility remains selectable. Stockworks adds 64 gameplay materials
 and 45 finishes. The [16-bit transition](../audits/2026-12-27-material-workshop-source-transition.md)
-keeps existing IDs, giving 302 slots including reserved 10. Compare
-the sorting decks and the paired brine and fresh-water locks. Windows evaluation uses a reproducible preview
-DLL. Production native and SWARM provenance, Linux runtime, independent
-play and adoption by main are open. No release or Web renderer migration.
+keeps existing IDs. Kiln Annex adds eight thermal and repair materials,
+bringing the catalogue to 310 slots including reserved 10. Compare a
+broken heat link with a water-cooled bay. Select a footprint and adopt
+a welder or sluice in your own map. [Parts + art](../systems/workbench-direct-art-batches.md)
+also accepts bounded proposals from the configured provider.
+Windows and Linux development libraries now match the branch sources,
+as do the two reciprocal executables. Application qualification, independent
+play and adoption by main remain open. No release or Web renderer migration.
 
 ## Breakable worlds, Put the Kettle On and resting Water — 26 December 2026
 
