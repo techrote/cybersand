@@ -272,11 +272,15 @@ func presentation_bodies() -> Array[Dictionary]:
 			"position":Vector2(float(shard.position_x),float(shard.position_y)),
 			"position_x":float(shard.position_x),"position_y":float(shard.position_y),
 			"rotation":float(shard.rotation),"sleeping":bool(shard.sleeping)})
-		if _authored.get(int(shard.id)) != null: result[-1]["authored_origin"] = _authored[int(shard.id)]
+		# Native bounds follow a split down to the child's source cells, even
+		# after motion or a deferred allocation. A rounded pose may instead
+		# sample another face or lose the finish entirely.
+		if shard.has("origin_x") and shard.has("origin_y"):
+			result[-1]["authored_origin"] = Vector2i(int(shard.origin_x),int(shard.origin_y))
 	return result
 
 
-# Where each body's local grid sat in the authored World. A member freed from
+# Existing crack admission and addressing, independent of presentation. A member freed from
 # the World is first seen on its own cells, before any motion. A piece cut from a
 # loose body starts on that body's own grid at a whole-cell offset. A
 # piece whose parent is not known gets none: no origin is better than a wrong one.
