@@ -13,6 +13,13 @@ const GOLD := Color("ffd18b")
 const ICE := Color("e4f3fc")
 const DIM := Color("a8c1d5")
 const GROUPS := ["All activities","Travel","Machinery","Flight","Rescue","Painting","Structures","Exemplars"]
+# Short names in the list. The full title and objective come from the same
+# editable map as the confirmation dialog. Each illustration leads to another.
+const MATERIAL_MAPS := {
+	"district":["Travel · Painting","assay","Use Next seed to vary the crossing. Keep recipe, then drive Scout past Rinse to compare the wet and dry nursery beds."],
+	"tidemill":["Structures · Machinery","district","Choose Click blasts. Open the drain first, then cut one support at a time. Use Again to try a different order."],
+	"assay":["Painting · Structures","tidemill","Compare the upper rack before and after impact. Use Again to restore the controls."]
+}
 const TOURS := {
 	"kettle":["Put the Kettle On","Save a fresh start first. The radio names each job and hands you the next vehicle: Scout, Wisp, Runner, Stoker. P plays. Release every key at a handover, then drive."],
 	"overdue":["The Moon Is Overdue","Save a fresh start before cutting. Use the radio to take each vehicle or inspect a job. P plays. Each vehicle stamp pauses for you. Find the crescent, trust no gulls."],
@@ -263,9 +270,14 @@ static func _maps() -> Array[String]:
 	for id: String in Yard.Maps:
 		if id not in ids: ids.append(id)
 	for row: Array in Exemplars.MAPS:
+		if row[0] in MATERIAL_MAPS: continue
 		if row[0] == "lastlift": ids.insert(1,row[0])
 		elif row[0] == "skyjack": ids.insert(2,row[0])
 		else: ids.append(row[0])
+	var slot := 1
+	for id: String in MATERIAL_MAPS:
+		ids.insert(slot,id)
+		slot += 1
 	return ids
 
 
@@ -278,6 +290,7 @@ static func _exemplar(id: String) -> Array:
 static func _map(id: String) -> Array:
 	var row := _exemplar(id)
 	if not row.is_empty():
+		if id in MATERIAL_MAPS: return [row[1],MATERIAL_MAPS[id][2]]
 		return [row[1],"Starting ride is #1. Pause to place more in Scene, choose Pilot + start by number, then Test copy."]
 	return TOURS[id] if TOURS.has(id) else Yard.Maps[id]
 
@@ -285,6 +298,7 @@ static func _map(id: String) -> Array:
 static func _guide(id: String) -> Array:
 	var row := _exemplar(id)
 	if not row.is_empty():
+		if id in MATERIAL_MAPS: return ["Exemplars · "+MATERIAL_MAPS[id][0],row[2],MATERIAL_MAPS[id][1]]
 		var structures: bool = "breakable" in row[1] or id.begins_with("stress")
 		return ["Exemplars · Structures" if structures else "Exemplars · Travel",row[2],"skyjack" if id == "lastlift" else "lastlift" if structures else "wideworld"]
 	return GUIDES.get(id,["Travel","Explore this editable start.","wideworld"])
@@ -383,7 +397,7 @@ func _refresh() -> void:
 				matched = false
 				break
 		if not matched: continue
-		var index := results.add_item(entry[0])
+		var index := results.add_item(str(entry[0]).get_slice(" · ",0) if id in MATERIAL_MAPS else entry[0])
 		results.set_item_tooltip(index,guide[0]+"\n"+guide[1])
 		if id == "lockflight": results.set_item_custom_fg_color(index,GOLD)
 		_shown.append(id)
@@ -437,7 +451,7 @@ func _select(index: int) -> void:
 	_objective.text = guide[1]
 	_instructions.text = entry[1]
 	_tag.text += "    /    " + ("Wave Flow · temporary" if selected == "kettle" else "Session Water")
-	preview.visible = selected in ["lastlift","skyjack"] or _exemplar(selected).is_empty()
+	preview.visible = selected in MATERIAL_MAPS or selected in ["lastlift","skyjack"] or _exemplar(selected).is_empty()
 	_related.text = "Try next   →   " + str(_map(guide[2])[0])
 	_related.tooltip_text = "Preview the next challenge without loading it."
 	_detail.scroll_vertical = 0
