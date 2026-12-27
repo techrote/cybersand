@@ -41,6 +41,27 @@ Rear planes use the same world-anchored surface program without executing
 the reactions or carrying load. The new light housings use the existing
 Signal Lamp. An enamel sign has a fixed highlight and takes no input.
 
+### Build and break a part
+
+Pause in the Workbench and drag a **Select** box over an empty Play bay.
+Try 84 × 54 cells, or anything from 36 × 24 to 128 × 128. Open **Parts +
+art → Build…**. Toggle the components before **Preview → Adopt**. For a
+controlled comparison place a second copy beside it and omit a component.
+The two bottom corners are mounting points. An unsupported foot shows a
+missed pin. Each part becomes ordinary editable stock with an Art receipt.
+
+| Build | Run it | Try a fault |
+| --- | --- | --- |
+| Lab vat | Acid sits above a Chemical Glass floor in a glazed mesh shell. | Omit **Seal**. The acid eats through the sill. Paint 71 into that four-cell joint before Play to repair it. |
+| Brine lock | Two fluids run through identical drains. The left throat forms a salt plug after an initial trickle. | Omit **Lip**. Both throats drain. |
+| Heat dump | Lava consumes two layers of Ablative Tile over a Water bath. | Omit **Spare**. The one-layer lining gives way first. |
+| Strip relay | Wait for the yellow sleeve to burn away. Paint one Spark into the recess beside the red socket. Watch the wire and the right lamp light up. | Put Water on the glowing wire. The exposed cores turn into metal filings. |
+
+The [scripted Workbench check](../../godot/tests/test_workbench_envelope_parts.gd)
+uses the Build menu and component toggles, Undo and Redo, a Spark dab and a
+Water dab. It captures the paired chambers in Vulkan and reads native paint
+at each pause. Counts describe surface coverage. Water mass is tracked separately.
+
 ## Parallel portfolio convergence — 2026-12-06, Draft/HOLD
 
 The [experimental state projection](material-behaviour-primitives.md#compact-state-ownership) maps wetness/slot to the declared visual byte and profiles to neutral appearance. Native energy/cargo/support is never restored from visual bytes. Direct/cached finishes and bounded/full previous crossfades preserve the opt-in treatment. Final foundation numerical/emission corrections remain required at join.

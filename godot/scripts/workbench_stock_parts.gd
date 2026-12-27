@@ -89,7 +89,100 @@ static func make(kind: String, size: Vector2i) -> Dictionary:
 				[mid+1,y,b-mid-1,2,57],[b+2,y,w-b-4,2,57]]
 			parts["plugs"] = [[a,y-1,1,1,307],[b,y-1,1,1,307]]
 			parts["water"] = [[2,2,mid-3,y-3,3],[mid+1,2,w-mid-3,y-3,3]]
+		"Lab vat","Brine lock","Heat dump","Strip relay":
+			if w < 36 or h < 24: return {}
+			parts = _envelope(kind,w,h)
 		_: return {}
 	return {"id":"%s %d×%d" % [kind,w,h],"parent":"","run":"workbench-stock-v1","model":"Local construction",
 		"settings":kind,"brief":{"role":kind,"size":[w,h],"plane":"play","orientation":"upright",
 		"sockets":sockets,"clearance":"Interior stays editable.","protect":[],"vary":"Select components."},"parts":parts}
+
+
+# Field assemblies use the same component review, locks and receipts as a
+# hand-made part. All apertures and liquids live on the selected plane.
+static func _envelope(kind: String, w: int, h: int) -> Dictionary:
+	var bolt := CyberMaterialFinish.value(62,114)
+	var cladding := CyberMaterialFinish.value(64,105)
+	var beam := CyberMaterialFinish.value(311,92)
+	var casing := CyberMaterialFinish.value(68,108)
+	var mid := w >> 1
+	var ledge := h >> 1
+	var parts := {
+		"feet":[[0,h-3,6,3,beam],[w-6,h-3,6,3,beam],[0,h-4,w,1,bolt]],
+	}
+	match kind:
+		"Lab vat":
+			# The window holds the shell together. Only the independent liner
+			# keeps acid off the structure. Omit Seal to test a real bad joint.
+			var window := CyberMaterialFinish.value(310,90)
+			var liner := CyberMaterialFinish.value(71,60)
+			var boss := CyberMaterialFinish.value(63,110)
+			var port := maxi(4,h >> 2)
+			parts["shell"] = [[1,4,3,4,beam],[w-4,4,3,4,beam],[1,8+port,3,h-14-port,beam],
+				[w-4,8+port,3,h-14-port,beam],[1,h-6,w-2,2,beam],
+				[0,2,w,2,bolt],[mid-5,0,10,2,casing],[0,5,2,2,boss],[w-2,5,2,2,boss]]
+			parts["ports"] = [[1,8,3,port,window],[w-4,8,3,port,window]]
+			parts["liner"] = [[4,4,2,h-10,liner],[w-6,4,2,h-10,liner],
+				[6,h-8,mid-8,2,liner],[mid+2,h-8,w-mid-8,2,liner]]
+			parts["seal"] = [[mid-2,h-8,4,2,liner]]
+			parts["acid"] = [[6,9,w-12,h-17,12]]
+		"Brine lock":
+			var seat := CyberMaterialFinish.value(313,97)
+			var left := mid >> 1
+			var right := mid+left
+			parts["chambers"] = [[0,1,2,h-5,cladding],[mid-1,1,2,h-5,casing],[w-2,1,2,h-5,cladding],
+				[0,0,mid,1,77],[mid,0,w-mid,1,80],[2,h-6,w-4,2,beam]]
+			parts["deck"] = [[2,ledge,left-4,2,bolt],[left+3,ledge,mid-left-4,2,bolt],
+				[mid+1,ledge,right-mid-3,2,bolt],[right+3,ledge,w-right-5,2,bolt]]
+			for key: String in ["lining","lip"]: parts[key] = []
+			for x: int in [left,right]:
+				parts.lining.append([x-2,ledge,2,2,seat])
+				parts.lip.append([x+1,ledge,2,2,seat])
+			parts["brine"] = [[2,4,mid-3,ledge-4,24]]
+			parts["water"] = [[mid+1,4,w-mid-3,ledge-4,3]]
+		"Heat dump":
+			# One consumable layer and an independent spare. Once breached,
+			# the same heat can reach the catch bath under the throat.
+			var firebrick := 104
+			var seat := CyberMaterialFinish.value(312,95)
+			var lining := CyberMaterialFinish.value(312,96)
+			parts["hopper"] = [[1,1,3,h-5,beam],[w-4,1,3,h-5,beam],[0,0,w,1,bolt],
+				[4,1,2,ledge-1,firebrick],[w-6,1,2,ledge-1,firebrick],
+				[4,ledge,mid-10,2,firebrick],[mid+6,ledge,w-mid-10,2,firebrick],
+				[4,h-6,w-8,2,cladding],[mid-3,1,6,1,79]]
+			parts["tile"] = [[mid-6,ledge,12,1,lining]]
+			parts["spare"] = [[mid-6,ledge+1,12,1,seat]]
+			parts["heat"] = [[6,4,w-12,ledge-4,8]]
+			parts["bath"] = [[4,h-9,w-8,3,3]]
+		"Strip relay":
+			# Keep the 23-cell run inside the working range of a single live
+			# core. The selection changes the bay width, never the voltage.
+			var lead := CyberMaterialFinish.value(314,99)
+			var lamp := CyberMaterialFinish.value(231,113)
+			var wire_y := ledge+2
+			parts["case"] = [[0,h-6,w,2,bolt],[0,4,2,h-10,cladding],[w-2,4,2,h-10,cladding],
+				[0,2,w,2,bolt],[mid-6,0,12,2,casing],[2,wire_y+1,w-4,2,beam]]
+			parts["oven"] = [[mid-5,4,2,wire_y-4,104],[mid+3,4,2,wire_y-4,104]]
+			parts["heat"] = [[mid-3,wire_y-4,6,4,8]]
+			parts["socket"] = [[mid-15,wire_y-1,3,2,28],[mid-16,wire_y-2,1,3,79]]
+			parts["core"] = [[mid-12,wire_y,9,1,317],[mid+3,wire_y,8,1,317]]
+			parts["sleeve"] = [[mid-3,wire_y,6,1,lead]]
+			parts["lamp"] = [[mid+11,wire_y-3,4,4,lamp],[mid+10,wire_y-4,6,1,casing]]
+			# A red push collar marks the live input. The overhang on the
+			# output is a light housing, clear of the copper path below it.
+			var tray := CyberMaterialFinish.value(68,109)
+			var collar := CyberMaterialFinish.value(63,110)
+			parts["mount"] = [[mid-16,wire_y-4,2,2,collar],[mid-16,wire_y-6,6,2,casing],
+				[mid+10,wire_y-6,6,2,cladding],[mid+10,wire_y-3,1,3,bolt],[mid+15,wire_y-3,1,4,bolt],
+				[mid-7,4,2,3,casing],[mid+5,4,2,3,casing]]
+			if w >= 48:
+				parts.mount.append_array([[2,wire_y-4,mid-18,5,tray],[mid+16,wire_y-4,w-mid-18,5,tray],
+					[mid-18,4,2,wire_y-8,cladding],[mid+16,4,2,wire_y-8,cladding]])
+			var rack := h-9-wire_y
+			if rack >= 7:
+				parts["rack"] = [[mid-15,wire_y+3,2,rack,bolt],[mid+13,wire_y+3,2,rack,bolt],
+					[mid-13,h-12,6,2,collar],[mid-7,h-12,20,2,tray],[mid-13,h-10,26,1,tray],
+					[mid-13,h-9,21,3,tray],[mid+8,h-9,5,3,casing]]
+				for x: int in range(mid-10,mid+13,5):
+					parts.rack.append([x,wire_y+3,1,rack-6,cladding])
+	return parts

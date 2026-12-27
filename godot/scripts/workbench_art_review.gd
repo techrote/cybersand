@@ -69,18 +69,23 @@ func mount(paint: Control) -> void:
 	editor = paint
 	hide()
 	stock.fit_to_longest_item = false
-	for caption: String in ["Build in selection…","Vessel","Truss","Door frame","Firing bay","Quench trough","Kiln repair","Seam welder","Grout sluice"]: stock.add_item(caption)
+	for caption: String in ["Build in selection…","Vessel","Truss","Door frame","Firing bay","Quench trough","Kiln repair","Seam welder","Grout sluice",
+		"Lab vat","Brine lock","Heat dump","Strip relay"]: stock.add_item(caption)
 	stock.item_selected.connect(build)
 	var designs := _line()
 	stock.size_flags_horizontal = SIZE_EXPAND_FILL
 	designs.add_child(stock)
 	stock.set_item_text(0,"Build…")
-	stock.tooltip_text = "Vessel, truss or door frame from 18 × 10. Thermal and repair parts from 36 × 24. Maximum 128 × 128."
+	stock.tooltip_text = "Vessel, truss or door frame from 18 × 10. All others from 36 × 24. Maximum 128 × 128."
 	stock.set_item_tooltip(4,"Lava heats the shelf, then the oil lights. Leave out Link to isolate the tank.")
 	stock.set_item_tooltip(5,"Water feeds the pad. Remove Water before firing to compare the dry wick.")
 	stock.set_item_tooltip(6,"Bridge the gap in the lead with Kiln Shelf 303.")
 	stock.set_item_tooltip(7,"Run to weld Alloy Filings into the rails. Omit Link for a cold joint.")
 	stock.set_item_tooltip(8,"Water drops the left plug into place. The wider breach on the right leaks.")
+	stock.set_item_tooltip(9,"Chemical Glass inside Mesh Concrete. Omit Seal to let acid attack the floor.")
+	stock.set_item_tooltip(10,"Twin drains. Brine seals the left throat, fresh Water spills on the right. Omit Lip to drain both.")
+	stock.set_item_tooltip(11,"Lava strips two Ablative Tile layers before reaching Water. Omit Spare for an earlier spill.")
+	stock.set_item_tooltip(12,"Heat strips the yellow sleeve. Paint Spark beside the red socket to light the lamp. Wet a live lead to burn it out.")
 	var compare_batches := _button(designs,"Batch…","Mix local designs or model proposals. Repair checked parts without touching hand edits.",open_batch)
 	compare_batches.size_flags_horizontal = SIZE_FILL
 	compare_batches.clip_text = false
