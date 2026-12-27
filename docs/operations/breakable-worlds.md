@@ -193,6 +193,20 @@ original cell coordinates. The lip and thickness draw from the bare material
 of each cell, even on a panel made of several materials. Haze, parallax and
 drawing order follow the layer.
 
+On L and XL, try the [hanger and transfer cuts](material-district.md#compare-classic-l-and-xl).
+Blast Laminate keeps more of its face as it crazes and comes to rest.
+An exposed mesh edge shows its bars, and cable ends show a copper cut.
+These are rear-layer appearances. The [same stock on Play](../systems/material-appearance-and-rendering.md#building-envelopes-in-material-district-27-december-2026)
+has its own physical rules.
+
+On Vulkan, a tile-aligned RGBA8 rear plane has one writable device texture
+during wear. A new mutable CPU image is populated at mount so that the
+first tear doesn't copy the entire plane in the middle of the fall. The
+standing picture and the separate finish stay available for moving panels.
+Only the touched tiles are staged, with their original alpha. A failed
+publication falls back to the full image. A new layer packet supersedes
+the old wear session. Again discards the transient damage.
+
 Where Workbench draws moving Play bodies with the material shader, a single
 transparent viewport at world resolution holds their silhouettes. It shares
 their current textures and interpolated poses. The falling layers project

@@ -301,7 +301,7 @@ func clear_material_proof() -> void:
 		var surface: CyberDepthLayerSurface = _surfaces[_proof_plane]
 		surface._material.set_shader_parameter("finish_texture",_stored_dress)
 		surface._material.set_shader_parameter("finish_enabled",_stored_dress != null)
-		surface.set_source_texture(surface.cell_texture)
+		surface.set_source_texture(surface.displayed_cells())
 		surface.render_target_update_mode = SubViewport.UPDATE_ONCE
 	_proof_plane = ""
 	_proof_texture = null
@@ -419,7 +419,7 @@ func relief_planes() -> Dictionary:
 		if not effective_visible(id) or not _surfaces.has(id): continue
 		var painted: ShaderMaterial = _surfaces[id]._material
 		var proof := id == _proof_plane and is_instance_valid(_proof_texture) and _proof_texture.has_meta(&"workbench_art_preview")
-		result[id] = {"cells":_proof_texture if proof else _surfaces[id].cell_texture,"shift":_shift(id),
+		result[id] = {"cells":_proof_texture if proof else _surfaces[id].displayed_cells(),"shift":_shift(id),
 			"looks":painted.get_shader_parameter("finish_texture") if bool(painted.get_shader_parameter("finish_enabled")) else null}
 	return result
 
@@ -436,9 +436,17 @@ func ready_to_wear(id: String, shadow: Texture2D = null) -> void:
 	var falling := Falling.new()
 	falling.name = "Falling_"+id
 	_drawables[id].add_child(falling)
+	# Godot duplicates Image data lazily. Give the mutable atlas its own
+	# backing during mount. Otherwise the first torn rivet copies a whole
+	# campus on the physics frame where the bearing gives way.
+	var original := surface.cell_image
+	surface.start_wear()
 	falling.mount(surface,extent,shadow)
 	falling.align(_drawables[id].size/Vector2(extent),_shift(id))
-	_worn[id] = {"whole":surface.cell_image.duplicate(),"packets":surface.accepted_packets,"pieces":falling}
+	surface.cell_image = Image.create_empty(extent.x,extent.y,false,original.get_format())
+	surface.cell_image.blit_rect(original,Rect2i(Vector2i.ZERO,extent),Vector2i.ZERO)
+	falling.bind_damage(surface.cell_image)
+	_worn[id] = {"whole":original,"packets":surface.accepted_packets,"pieces":falling}
 
 
 ## Cuts `rectangles` out of a rear layer and lets `pieces` of the same picture fall from it.
@@ -446,7 +454,9 @@ func wear_layer(id: String, rectangles: PackedInt32Array, cells: PackedByteArray
 		turn: int, flights := PackedInt32Array()) -> void:
 	if not _worn.has(id): return
 	var surface: CyberDepthLayerSurface = _surfaces[id]
+	var previous := surface.displayed_cells()
 	surface.cut_cells(rectangles,cells)
+	if previous != surface.displayed_cells(): _worn[id].pieces.attach_to(surface)
 	if not _drawables[id].visible: surface.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_worn[id].pieces.drop(pieces,turn,flights)
 

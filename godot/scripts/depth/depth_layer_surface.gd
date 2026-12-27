@@ -32,6 +32,7 @@ var _configured: bool = false
 var cell_image: Image
 var finish_image: Image
 var cell_texture: ImageTexture
+var _wear: RefCounted
 var _material_rect: TextureRect
 var _material: ShaderMaterial
 
@@ -153,6 +154,7 @@ func apply_packet(packet: Dictionary) -> bool:
 		# exact bytes of this accepted upload until the rendering owner consumes it.
 		if change_format: cell_texture = ImageTexture.create_from_image(cell_image.duplicate())
 		else: cell_texture.update(cell_image.duplicate())
+		_wear = null
 		set_source_texture(cell_texture)
 		if not render_enabled: render_target_update_mode = SubViewport.UPDATE_ONCE
 		upload_count += 1
@@ -179,6 +181,19 @@ func apply_packet(packet: Dictionary) -> bool:
 
 ## Cuts away part of an accepted plane for as long as it lives, without a new revision: what
 ## was accepted is unchanged, and the next packet or restore_cells() brings it all back.
+func start_wear() -> void:
+	if _wear != null: return
+	_wear = preload("res://scripts/rd_material_publisher.gd").create_surface(cell_image)
+	if _wear != null:
+		set_source_texture(_wear.current)
+		upload_count += 1
+		uploaded_bytes += cell_image.get_data_size()
+
+
+func displayed_cells() -> Texture2D:
+	return _wear.current if _wear != null else cell_texture
+
+
 func cut_cells(rectangles: PackedInt32Array, cells: PackedByteArray) -> void:
 	for offset: int in range(0,rectangles.size(),META_STRIDE):
 		var size_ := Vector2i(rectangles[offset+2],rectangles[offset+3])
@@ -186,12 +201,27 @@ func cut_cells(rectangles: PackedInt32Array, cells: PackedByteArray) -> void:
 		var channels := 4 if cell_image.get_format() == Image.FORMAT_RGBA8 else 2
 		cell_image.blit_rect(Image.create_from_data(size_.x,size_.y,false,cell_image.get_format(),cells.slice(from,from+size_.x*size_.y*channels)),
 			Rect2i(Vector2i.ZERO,size_),Vector2i(rectangles[offset],rectangles[offset+1]))
+	if _wear != null:
+		if _wear.publish(cell_image,rectangles):
+			upload_count += 1
+			uploaded_bytes += int(_wear.last_update.submitted_bytes)
+			copied_patch_bytes += cells.size()
+			if render_target_update_mode != SubViewport.UPDATE_ALWAYS: render_target_update_mode = SubViewport.UPDATE_ONCE
+			return
+		# Failed publication must display the complete current image.
+		_wear = null
+		set_source_texture(cell_texture)
 	_show_cells()
 
 
 func restore_cells(whole: Image) -> void:
 	cell_image.blit_rect(whole,Rect2i(Vector2i.ZERO,native_size),Vector2i.ZERO)
-	_show_cells()
+	if _wear == null:
+		_show_cells()
+	else:
+		_wear = null
+		set_source_texture(cell_texture)
+		if render_target_update_mode != SubViewport.UPDATE_ALWAYS: render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 func _show_cells() -> void:

@@ -69,13 +69,21 @@ func mount(source: CyberDepthLayerSurface, extent: Vector2i, shadow: Texture2D =
 	_paint.set_shader_parameter("stock",source._material.get_shader_parameter("material_lut"))
 	_paint.set_shader_parameter("shadows",shadow != null)
 	_paint.set_shader_parameter("caster",shadow)
-	_paint.set_shader_parameter("attached",source.cell_texture)
+	attach_to(source)
 	_paint.set_shader_parameter("depth",0.0 if source.layer_id == "scripted" else 0.5 if source.layer_id == "effects" else 1.0)
 	_paint.set_shader_parameter("extent",Vector2(extent))
 	material = _paint
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	# Where they are drawn is up to the shader, so nothing may be left out by where they began.
 	RenderingServer.canvas_item_set_custom_rect(get_canvas_item(),true,Rect2(Vector2.ZERO,Vector2(extent)))
+
+
+func bind_damage(image: Image) -> void:
+	_attached = image
+
+
+func attach_to(source: CyberDepthLayerSurface) -> void:
+	_paint.set_shader_parameter("attached", source.displayed_cells())
 
 
 func align(scale_: Vector2, play_shift: Vector2) -> void:

@@ -34,6 +34,7 @@ varying vec2 wing;
 varying float crease;
 varying float tilt;
 varying float tension;
+varying float laminate;
 
 // Same seed in neighbouring decorative planes. A lamp and the plate behind
 // it hinge the same way. The smaller chips spin faster once separated.
@@ -65,9 +66,11 @@ void vertex() {
 	float age = mod(turn - COLOR.r + 1024.0, 1024.0);
 	int id = int(COLOR.g + 0.5);
 	float clearance = COLOR.b;
-	bool pane = id == 35 || id == 55 || id == 71 || id == 72 || (id >= 120 && id <= 124) || id == 260;
+	bool bonded = id == 310 || id == 315;
+	laminate = bonded ? 1.0 : 0.0;
+	bool pane = bonded || id == 35 || id == 55 || id == 71 || id == 72 || (id >= 120 && id <= 124) || id == 260;
 	bool timber = id == 7 || id == 46 || (id >= 81 && id <= 94);
-	bool sheet = id == 28 || (id >= 50 && id <= 54) || (id >= 62 && id <= 69)
+	bool sheet = id == 314 || id == 316 || id == 317 || id == 28 || (id >= 50 && id <= 54) || (id >= 62 && id <= 69)
 		|| (id >= 76 && id <= 80) || (id >= 113 && id <= 119 && id != 116);
 	profile = pane ? 1.0 : timber ? 2.0 : sheet ? 3.0 : 0.0;
 	edge = pane ? vec3(0.61,0.94,1.0) : timber ? vec3(0.83,0.53,0.27) :
@@ -86,7 +89,7 @@ void vertex() {
 	// A broad flange first folds, then tears loose. An isolated block
 	// drops immediately. A second hit can release a surviving fastener
 	// early without resetting the flight or moving the pivot.
-	float hinge_time = (pane ? 5.0 : sheet ? 18.0 : timber ? 14.0 : 10.0)
+	float hinge_time = (bonded ? 15.0 : pane ? 5.0 : sheet ? 18.0 : timber ? 14.0 : 10.0)
 		* (0.41 + 0.72 * seam) * (0.89 + 0.26 * bay);
 	float hold = fixed_edge ? min(hinge_time, max(0.0, broken - delay)) : 0.0;
 	float folded = min(t, hold);
@@ -153,12 +156,12 @@ void vertex() {
 	float land = smoothstep(-6.0,0.0,flight-contact);
 	drift.y = mix(min(drift.y,ledge-reach),ledge-reach,land) - bounce * (pane ? 0.7 : timber ? 2.2 : 1.4);
 	vec2 moved = drift + rot * warped;
-	float compact = pane ? 0.30 : sheet ? 0.56 : timber ? 0.68 : 0.73;
+	float compact = bonded ? 0.70 : pane ? 0.30 : sheet ? 0.56 : timber ? 0.68 : 0.73;
 	moved.y = min(ledge,mix(moved.y,ledge - (ledge-moved.y)*compact,collapse));
 	// The back skin gives the cut a real projected thickness. It uses
 	// bare stock while the front keeps the authored picture.
 	if (part < -0.5) {
-		float gauge = pane ? 0.65 : sheet ? 1.55 : timber ? 2.25 : 2.7;
+		float gauge = bonded ? 1.48 : pane ? 0.65 : sheet ? 1.55 : timber ? 2.25 : 2.7;
 		moved += (rot*across*sin(bank) + vec2(0.22,0.45)) * gauge * opening;
 		moved.y = min(moved.y,ledge);
 	}
@@ -208,7 +211,7 @@ void fragment() {
 		vec2 rim = half_size - abs(q);
 		float grit = noise(floor(point * 0.5));
 		float span = min(half_size.x, half_size.y);
-		float split = profile == 1.0 ? span * (0.33 + grain * 0.61) :
+		float split = profile == 1.0 ? span * (0.33 + grain * 0.61) * (1.0 - 0.72 * laminate) :
 			profile == 3.0 ? span * (0.08 + grain * 0.36) : 1.4 + grit * 2.7;
 		float cut = rim.x + rim.y - split * opening;
 		vec2 side = rim;
@@ -227,7 +230,7 @@ void fragment() {
 		// edge stays square, as on an intact factory seam.
 		if ((profile == 1.0 || profile == 3.0) && q.x * (grain - 0.5) > 0.0) {
 			float slope = 0.5 + q.y / (2.0 * half_size.y);
-			side.x -= opening * (profile == 1.0 ? 0.88 : 0.43) * span * slope;
+			side.x -= opening * (profile == 1.0 ? 0.88 - 0.59 * laminate : 0.43) * span * slope;
 		}
 		float bevel = min(cut, min(side.x,side.y));
 		if (bevel < 0.0) discard;
@@ -237,7 +240,7 @@ void fragment() {
 			// of a leaning plate. Preserve its silhouette and painted face.
 			vec2 shelf = texture(attached,resting_uv).rb;
 			if (shelf.x + shelf.y <= 0.0) coverage *= 1.0 - collapse;
-			if (profile == 1.0 || profile == 0.0) {
+			if ((profile == 1.0 && laminate < 0.5) || profile == 0.0) {
 				float chipped = altitude - (profile == 1.0 ? 1.5 : 3.0) - 5.0 * grit;
 				coverage *= 1.0 - smoothstep(0.28,1.0,collapse) * smoothstep(0.0,4.0,chipped);
 			}
@@ -254,6 +257,15 @@ void fragment() {
 			float ridge = max(0.0,1.0 - abs(crease)*0.82) * abs(wing.x - wing.y);
 			colour += edge * opening * (ridge*0.18 + max(0.0,lit-1.12)*0.29);
 		}
+		// The interlayer catches splinters. Fractures radiate from the
+		// loose corner and travel with the coating, including at rest.
+		if (laminate > 0.5 && part > -0.5) {
+			vec2 crack = q - half_size * vec2(grain - 0.5, 0.53);
+			float run = abs(crack.x) + 0.65 * grit;
+			float line = min(abs(crack.y + 0.47 * run), abs(crack.y + 1.72 * run));
+			float split_light = max(0.0,1.0 - line) * (0.26 + 0.18 * grit);
+			colour += edge * split_light * max(opening*0.42, collapse);
+		}
 		if (part < -0.5 || bevel < 1.05) {
 			// Even mixed panels expose the underlying material of this
 			// exact cell. The flight's dominant ID only steers its motion.
@@ -266,6 +278,11 @@ void fragment() {
 				vec3 face = base * (0.55 + 0.57 * max(0.0,key));
 				float glint = profile == 1.0 ? 0.53 : profile == 3.0 ? 0.27 : 0.14;
 				face += edge * glint * max(0.0,key + 0.14*tension);
+				// The exposed rib follows the same pitch as a spalled
+				// reinforced cell. Only the cut end of a cable is copper.
+				if (id == 311.0 && (mod(floor(point.x),5.0)==0.0 || mod(floor(point.y),6.0)==0.0))
+					face = vec3(0.44,0.30,0.21) * (0.75 + 0.35*key);
+				if (id == 314.0 || id == 317.0) face = vec3(0.79,0.37,0.14) * (0.84 + 0.26*key);
 				colour = mix(colour,face,opening);
 			}
 		}

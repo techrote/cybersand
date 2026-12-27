@@ -6,9 +6,9 @@ extends RefCounted
 ## its place. Two pictures take turns, as the shader blends from the last one to this one;
 ## each remembers which tiles it has missed while the other was being written.
 ##
-## A cell is two bytes, material and state. Godot takes a two-byte picture made on the device
-## for grey and alpha, and a shader then finds the material where the state should be. So the
-## pictures themselves have four channels, and read as the World's own do: state in green.
+## Red and blue carry the low and high material bytes, green the state.
+## Legacy RG8 (low byte and state) expands to the same RGBA8 device image.
+## Strata has one current plane and keeps all four bytes, including alpha.
 const TILE := 64
 const ACROSS := 16                 # Tiles in a row of the staging texture.
 const CAPACITIES: Array[int] = [4,16,64] # Rows of it: 64, 256 or 1024 tiles.
@@ -16,11 +16,13 @@ const PLACE := """#version 450
 layout(local_size_x = 8, local_size_y = 8) in;
 layout(set = 0, binding = 0) uniform sampler2D staging;
 layout(set = 0, binding = 1, rgba8) uniform restrict writeonly image2D picture;
-layout(push_constant) uniform Run { ivec2 from; ivec2 to; ivec2 size; ivec2 spare; } run;
+layout(push_constant) uniform Run { ivec2 from; ivec2 to; ivec2 size; int keep_alpha; int spare; } run;
 void main() {
 	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
 	if (any(greaterThanEqual(at, run.size))) return;
-	imageStore(picture, run.to + at, vec4(texelFetch(staging, run.from + at, 0).rgb, 1.0));
+	vec4 cell = texelFetch(staging, run.from + at, 0);
+	if (run.keep_alpha == 0) cell.a = 1.0;
+	imageStore(picture, run.to + at, cell);
 }
 """
 
@@ -59,6 +61,16 @@ static func create_pair(now: Image, before: Image) -> RefCounted:
 	return made if made._setup(now,before) else null
 
 
+# A wearing Strata surface is sampled at one instant. Its old picture is
+# already held by the fracture renderer. Publish only this plane's dirty
+# cells, without allocating a second interpolation history.
+static func create_surface(image: Image) -> RefCounted:
+	if not supported() or image == null or image.has_mipmaps() or image.get_format() != Image.FORMAT_RGBA8 \
+			or image.get_width()%TILE != 0 or image.get_height()%TILE != 0: return null
+	var made: RefCounted = load("res://scripts/rd_material_publisher.gd").new()
+	return made if made._setup(image,null) else null
+
+
 func _setup(now: Image, before: Image) -> bool:
 	_format = now.get_format()
 	_size = now.get_size(); _tiles = _size/TILE
@@ -71,7 +83,8 @@ func _setup(now: Image, before: Image) -> bool:
 	_shader = device.shader_create_from_spirv(spirv)
 	_pipeline = device.compute_pipeline_create(_shader)
 	_sampler = device.sampler_create(RDSamplerState.new())
-	current = _plane(now); previous = _plane(before)
+	current = _plane(now)
+	previous = _plane(before) if before != null else current
 	return _pipeline.is_valid() and current != null and previous != null
 
 
@@ -107,7 +120,7 @@ func publish(image: Image, rectangles: PackedInt32Array) -> bool:
 		var last := Vector2i(clampi(rectangles[at]+rectangles[at+2]-1,0,_size.x-1),clampi(rectangles[at+1]+rectangles[at+3]-1,0,_size.y-1))/TILE
 		for y: int in range(first.y,last.y+1): for x: int in range(first.x,last.x+1):
 			current.missed[y*_tiles.x+x] = 1
-			previous.missed[y*_tiles.x+x] = 1
+			if previous != current: previous.missed[y*_tiles.x+x] = 1
 	var target := previous
 	previous = current
 	current = target
@@ -154,7 +167,7 @@ func _place(staging: RID, data: PackedByteArray, picture: RID, copies: Array) ->
 	device.compute_list_bind_compute_pipeline(list,_pipeline)
 	device.compute_list_bind_uniform_set(list,bound,0)
 	for copy: Array in copies:
-		var push := PackedInt32Array([copy[0].x,copy[0].y,copy[1].x,copy[1].y,copy[2].x,copy[2].y,0,0]).to_byte_array()
+		var push := PackedInt32Array([copy[0].x,copy[0].y,copy[1].x,copy[1].y,copy[2].x,copy[2].y,int(current == previous),0]).to_byte_array()
 		device.compute_list_set_push_constant(list,push,push.size())
 		device.compute_list_dispatch(list,copy[2].x/8,copy[2].y/8,1)
 	device.compute_list_end()
