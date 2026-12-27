@@ -269,7 +269,7 @@ func _build() -> void:
 	_inspect.text = "Supports"
 	_inspect.toggle_mode = true
 	_inspect.focus_mode = Control.FOCUS_NONE
-	_inspect.tooltip_text = "Sample fixed Play cells and outline loose bodies. Toggle off and on for a new comparison."
+	_inspect.tooltip_text = "Sample fixed Play cells and outline loose bodies. Thin marks flag geometry. Use Test copy to see what actually holds. Toggle for a fresh comparison."
 	_inspect.toggled.connect(func(on: bool) -> void:
 		if on and _supports == null:
 			_supports = preload("res://scripts/workbench_support_view.gd").new()

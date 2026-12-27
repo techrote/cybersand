@@ -163,6 +163,10 @@ Write-Host "  native source  : $NativeSource"
 Write-Host "  Rapier runtime : $RapierHash"
 Write-Host "  action         : launch $NativeKind runtime only; no rebuild or replacement"
 
+if ($NativeKind -eq "retained" -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot "windows\material_district_native.json"))) {
+    Write-Warning "This retained library predates the district catalogue. Use the matched Material District evaluator or build the preview as described in docs/operations/local-build-and-validation.md."
+}
+
 if ($PrintIdentityOnly) {
     exit 0
 }

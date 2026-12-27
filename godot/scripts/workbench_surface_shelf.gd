@@ -15,7 +15,13 @@ const NOTES := {
 	"acid":"Finite charge. Seams expose the vessel beneath.",
 	"concrete":"A stain changes the surface only. Check support in Test.",
 	"alloy-filings":"Loose metal grains. No rigid support.",
-	"trellis-bud":"Dormant until fed. Keep an attachment nearby.",
+	"trellis-bud":"Plant on Rich Loam. Water the root to wake attached buds.",
+	"latch-relay":"Arm from the left while dry. Wet amber to fire. Dry to reset.",
+	"signal-lamp":"Beside a pulse source it lights briefly. Try a Latch Relay.",
+	"water":"Douses fire. Damp edges slow a second ignition.",
+	"lava":"Thin on concrete cools to granite. Water leaves stone.",
+	"chemical-glass":"Holds acid. Seal the joint where glass meets its lining.",
+	"fire":"Touch a dry beam. A gap or wet face can stop the flame.",
 }
 var editor: Control
 var compare := Button.new()
@@ -110,7 +116,12 @@ func guide(overlay: Control, lit: bool) -> void:
 			var box := Rect2i(corner+Vector2i(pair[0],0),Vector2i(pair[1],18))
 			if not lit: overlay._draw_region(box,overlay._material_tint(int(_key[side]) & 255))
 		var text := ("B" if side else "A")+"   ·   4   /   16   /   64"
+		var compact: bool = overlay._scale.y < 1.15
+		if compact: text = "B" if side else "A"
 		if not lit: text += "   ·   tint"
 		var pos: Vector2 = overlay._point(Vector2(corner))-Vector2(0,3)
+		if compact:
+			pos.x -= 22 if lit else 65
+			pos.y += 6 if side else 0
 		overlay.draw_string_outline(ThemeDB.fallback_font,pos,text,HORIZONTAL_ALIGNMENT_LEFT,-1,12,4,Color.BLACK)
 		overlay.draw_string(ThemeDB.fallback_font,pos,text,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color.WHITE)
