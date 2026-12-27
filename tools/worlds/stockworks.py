@@ -48,14 +48,14 @@ def building(m):
     for x, w in ((37, 447), (524, 477), (1042, 457)):
         b.rect(x, 822, w, 29, MATTE)
     for x in (0, 756, 1518):
-        b.rect(x, 0, 18, m.h, SCORED)
-        for y in range(15, m.h, 28):
+        b.rect(x, 0, 18, m.h if x != 756 else 451, SCORED)
+        for y in range(15, m.h if x != 756 else 451, 28):
             rivet(b, x + 9, y)
     b.rect(20, 7, 1496, 54, MATTE)
     d.rect(30, 16, 7, 34, AM).rect(42, 16, 7, 34, AM)
     d.text(62, 16, 'STOCKWORKS', LED, 5)
     d.text(390, 24, 'MATERIAL RECOVERY   /   LINE 04', CY, 3)
-    d.text(1054, 26, 'P   RUN     AGAIN   RESET', AM, 3)
+    d.text(1054, 26, 'P   RUN     RESTORE START', AM, 3)
     for y in (61, 435, 864):
         ibeam(b, 15, y, 1506, 17, MATTE, ROLL, 46)
     for x in (23, 509, 1008):
@@ -101,7 +101,7 @@ def sorter(m, x, name, face, feed, gauge, ink):
         rulers(d, a - 4, 315, 58, -1)
     if gauge:
         p.rect(x - 35, 377, 70, 1, gauge)
-        p.rect(x - 35, 378, 70, 8, LG)
+        p.rect(x - 18, 378, 36, 5, LG if gauge == 'glass-counter' else LA)
     else:
         p.rect(x - 35, 378, 70, 8, face)
     title(d, x, 401, 'SAND STAYS', PALE)
@@ -113,7 +113,7 @@ def release(m, y, brine):
     p, b, d = m.P, m.B, m.D
     b.rect(790, y - 78, 707, 154, MATTE).rect(796, y - 72, 695, 142, SOOT)
     inlet = 'brine' if brine else 'water'
-    title(d, 877, y - 64, 'BRINE' if brine else 'WATER', CY if brine else LED, 3)
+    title(d, 877, y - 64, 'BRINE' if brine else 'WATER', CY if brine else PALE, 3)
     title(d, 1130, y - 61, 'PROBE  >  DIODE  >  DROP GLASS', CY if brine else PALE)
     title(d, 1410, y - 64, 'PULSE', AM)
     # A broad pressure head over an isolated probe. The same gear in both
@@ -153,7 +153,7 @@ def cement(m):
     for i, fluid in enumerate(('brine', 'water')):
         x = 146 + 229 * i
         b.rect(x - 106, 508, 212, 309, MATTE).rect(x - 100, 514, 200, 296, SOOT)
-        title(d, x, 525, fluid, CY if i == 0 else WH, 3)
+        title(d, x, 525, fluid, CY if i == 0 else PALE, 3)
         # A single layer of sea cement holds the entire sand charge. Brine
         # seals the floor, fresh water slakes it and drops the weighted charge.
         p.rect(x - 83, 569, 7, 215, VENT).rect(x + 76, 569, 7, 215, VENT)
@@ -168,7 +168,7 @@ def cement(m):
             d.rect(j - 7, 693, 14, 3, AM)
         d.rect(x - 62, 567, 124, 2, CY if not i else WH)
         title(d, x, 793, 'SETS' if i == 0 else 'FALLS', AM)
-    title(d, 260, 830, 'SAME LOAD   /   DIFFERENT BIND', LED)
+    title(d, 260, 830, 'ONE LOAD   /   TWO OUTCOMES', PALE)
 
 
 def gardens(m):
@@ -177,7 +177,7 @@ def gardens(m):
     b.rect(526, 509, 472, 300, MATTE).rect(533, 516, 458, 286, SOOT)
     for i, kind in enumerate(('reed-knot', 'brick-ivy', 'ash-mat')):
         x = 546 + 150 * i
-        title(d, x + 66, 527, ('REED', 'IVY', 'ASH MAT')[i], LED)
+        title(d, x + 66, 527, ('REED', 'IVY', 'ASH MAT')[i], PALE)
         for row in range(4):
             y = 593 + row * 55
             wet = row != 3
@@ -197,16 +197,20 @@ def gardens(m):
                 if i != 2:
                     # Fixed trellis behind the shoot marks its height.
                     d.rect(k, y - 16, 1, 12, SCORED)
-            if wet:
-                d.rect(x + 8, y - 24, 114, 2, 'copper-pipe')
-                for nozzle in range(x + 14, x + 119, 23):
-                    d.rect(nozzle, y - 24, 3, 5, SHEET)
-                    d.rect(nozzle, y - 18, 3, 1, CY)
+            # Dock moss grows beside the same water supply in a tiny
+            # ceramic well. The tap reads the live moss, never the liquid.
+            for tap in range(x + 8, x + 119, 29):
+                p.rect(tap, y - 24, 26, 7, 'ceramic-tile')
+                p.rect(tap + 1, y - 23, 1, 5, 'water' if wet else 0)
+                p.rect(tap + 2, y - 19, 1, 1, 'dock-moss')
+                p.rect(tap + 2, y - 18, 1, 1, 'red-brick')
+                p.rect(tap + 3, y - 19, 1, 1, 'root-tap@root-ceramic')
+                p.rect(tap + 4, y - 23, 21, 5, LG)
             for a in (x + 4, x + 123):
                 rivet(d, a, y + 11)
             d.rect(x + 12, y + 10, 108, 2, CY if wet else AM)
         title(d, x + 65, 785, 'DRY', AM)
-    title(d, 762, 830, 'SOAK THE LOWEST BEDS', LED)
+    title(d, 762, 830, 'WET MOSS LIGHTS EACH ROOT TAP', PALE)
 
 
 def chimneys(m):
@@ -233,19 +237,19 @@ def chimneys(m):
         for y in (580, 606, 632):
             d.line([(x - 8, y + 5), (x, y), (x + 8, y + 5)], EDGE, 1)
         title(d, x, 783, feed, PALE)
-    title(d, 1270, 830, 'STEAM TRAP RETURNS WATER', LED)
+    title(d, 1270, 830, 'STEAM TRAP RETURNS WATER', PALE)
 
 
 def build():
     m = Map('stockworks', 'Stockworks', 1536, 896, version=2)
     m.view = [0, 0, 1536, 896]
     m.fog = m.par = 0.
-    m.about = 'P runs the sorting and recovery lines. Compare the fresh and brine releases. Again resets all five rigs.'
+    m.about = 'P runs the sorting and recovery lines. Compare the fresh and brine releases. Restore start resets all five rigs.'
     m.lighting = dict(ambient=.74, relief=1., shadow=.7, light=.84, surface=1.)
     building(m)
-    sorter(m, 148, '01  SALT', SALT, 'salt', None, AM)
-    sorter(m, 392, '02  GLASS', CHUTE, 'cullet', 'glass-counter', CY)
-    sorter(m, 636, '03  ALLOY', GRATE, 'alloy-filings', 'ore-pickup', AM)
+    sorter(m, 148, '01  SALT SCREEN', SALT, 'salt', None, AM)
+    sorter(m, 392, '02  CULLET CHUTE', CHUTE, 'cullet', 'glass-counter', CY)
+    sorter(m, 636, '03  FILINGS GRATE', GRATE, 'alloy-filings', 'ore-pickup', AM)
     m.B.rect(790, 81, 707, 27, MATTE)
     title(m.D, 1140, 86, 'SALTWATER INTERLOCK   /   MATCHED HEAD', AM)
     release(m, 192, True)
