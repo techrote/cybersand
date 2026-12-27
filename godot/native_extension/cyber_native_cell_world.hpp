@@ -1,6 +1,7 @@
 #pragma once
 
 #include "cybersand/layer_wear.hpp"
+#include "cybersand/layer_ownership.hpp"
 #include "cybersand/render_snapshot.hpp"
 #include "cyber_object_shard_lab.hpp"
 #include "cybersand/world.hpp"
@@ -162,6 +163,9 @@ public:
     [[nodiscard]] bool object_shard_set_burst(double heat);
     [[nodiscard]] PackedInt32Array object_shard_bursts(int most);
     // Back walls: how the drawn layers behind Play wear as Play breaks. A slot a layer.
+    [[nodiscard]] bool layer_ownership_begin(const Vector2i& extent, const PackedInt32Array& keep, const PackedInt32Array& rooms);
+    [[nodiscard]] Dictionary layer_ownership_map(const Array& rows);
+    void layer_ownership_end();
     [[nodiscard]] bool layer_wear_begin(int slot, const Vector2i& extent, const PackedByteArray& layer, const PackedInt32Array& keep, const Array& behind);
     void layer_wear_hit(const Vector2& at, double radius);
     [[nodiscard]] Array layer_wear_step(int slot, int most);
@@ -553,6 +557,7 @@ private:
     [[nodiscard]] bool object_shard_m5_sleep_load_receipt_current(
         const m5_debris::world_v2::SleepLoadReceipt& receipt) const;
     Ref<CyberObjectShardLab> shard_lab_;
+    cybersand::LayerOwnership layer_ownership_;
     std::array<cybersand::LayerWear, 3> layer_wear_;
     std::unique_ptr<ObjectShardM5State> object_shard_m5_;
     // Internal actual selected-owner readback; never bound as a caller receipt API.

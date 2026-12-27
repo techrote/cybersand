@@ -173,6 +173,36 @@ selected area. Both are saved with the map and hold at once, also while things a
 The **Back walls** box in the Breakable bar switches it for now; off mends everything. The
 layers themselves are never changed, only their picture.
 
+### Which part of a surveyed building owns the rear drawing?
+
+On the six L and XL starts the Workbench sends the original room rectangles
+and the protected areas to `layer_ownership_begin` at the fixed boundary. The
+extension reads the standing mask once. The mask and the site survey contain
+no actor or physics body. A room looks for a continuous original sill and
+lintel. Fittings at the head attach to the lintel, most of the lining to the
+sill. A short service run uses fixings across its width. Unsurveyed details
+and tall risers take nearby structure along their length. A loose panel in
+front of a wall cannot take the whole room with it simply by covering it.
+
+Each 4 × 4 square has an original fixing. When geometry changes,
+`layer_ownership_map` compares those addresses with the structural roles
+on each accepted shard's original lattice. It sees only detached values.
+The CPU side keeps no World reference, borrows no cell storage across
+frames and assigns no mass to the result. A shared RGBA8 texture records
+the low and high bytes of the current visual owner in red and blue. Zero
+means still attached and 65535 means lost. These numbers are transient
+drawing slots independent of material IDs. A roster can reorder or split.
+An already released address cannot return to standing through slot reuse.
+Kept areas stay in place. Chips on direct hits and moving room skins share
+the original painted picture. Again discards this session's assignments.
+
+This registration is approximate. The survey stays at the original site
+after a manual remodel. A new bay outside it has only the neighbouring
+fixings. A large change of footprint may need a new survey. The ordinary
+wear path below remains available for Classic and unsurveyed worlds.
+
+### How does ordinary wear work?
+
 The rear planes carry no mass and bear no load. `LayerWear` reads the
 completed standing rows on the native side. It orders lost support from
 the foot of each bay, using the wall behind sparse decoration as a path

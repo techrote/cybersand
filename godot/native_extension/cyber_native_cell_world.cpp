@@ -382,6 +382,9 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("object_shard_strike", "at", "weight"), &CyberNativeCellWorld::object_shard_strike);
     ClassDB::bind_method(D_METHOD("object_shard_set_burst", "heat"), &CyberNativeCellWorld::object_shard_set_burst);
     ClassDB::bind_method(D_METHOD("object_shard_bursts", "most"), &CyberNativeCellWorld::object_shard_bursts);
+    ClassDB::bind_method(D_METHOD("layer_ownership_begin", "extent", "keep", "rooms"), &CyberNativeCellWorld::layer_ownership_begin);
+    ClassDB::bind_method(D_METHOD("layer_ownership_map", "rows"), &CyberNativeCellWorld::layer_ownership_map);
+    ClassDB::bind_method(D_METHOD("layer_ownership_end"), &CyberNativeCellWorld::layer_ownership_end);
     ClassDB::bind_method(D_METHOD("layer_wear_begin", "slot", "extent", "layer", "keep", "behind"), &CyberNativeCellWorld::layer_wear_begin);
     ClassDB::bind_method(D_METHOD("layer_wear_hit", "at", "radius"), &CyberNativeCellWorld::layer_wear_hit);
     ClassDB::bind_method(D_METHOD("layer_wear_step", "slot", "most"), &CyberNativeCellWorld::layer_wear_step);
@@ -1791,6 +1794,84 @@ PackedInt32Array CyberNativeCellWorld::object_shard_bursts(int most) {
     }
     return result;
 }
+bool CyberNativeCellWorld::layer_ownership_begin(const Vector2i& extent,
+    const PackedInt32Array& keep, const PackedInt32Array& rooms) {
+    layer_ownership_.clear();
+    if (!shard_owner() || !shard_lab_->coordinator_ || structures_in_flight_ ||
+        keep.size()%4 || keep.size()>1024 || rooms.size()%4 || rooms.size()>131072) return false;
+    const auto region=shard_lab_->coordinator_->config().world_bounds;
+    if (region.x || region.y || region.width!=extent.x || region.height!=extent.y) return false;
+    const auto rectangles=[](const PackedInt32Array& input) {
+        std::vector<cybersand::LayerOwnership::Rect> result;
+        result.reserve(static_cast<std::size_t>(input.size()/4));
+        for (int i=0; i<input.size(); i+=4) result.push_back({input[i],input[i+1],input[i+2],input[i+3]});
+        return result;
+    };
+    return layer_ownership_.begin(extent.x,extent.y,shard_lab_->coordinator_->standing_rows(),
+                                  rectangles(keep),rectangles(rooms));
+}
+
+// This is a presentation cache, initialized at the fixed boundary. Reading
+// an accepted detached roster here never inspects the World or the worker.
+Dictionary CyberNativeCellWorld::layer_ownership_map(const Array& rows) {
+    using Ownership=cybersand::LayerOwnership;
+    if (!layer_ownership_.ready() || rows.size()>=Ownership::lost) return {};
+    struct Held {
+        std::int64_t id{};
+        PackedInt32Array roles;
+        PackedByteArray render;
+    };
+    std::vector<Held> held(static_cast<std::size_t>(rows.size()));
+    std::vector<Ownership::Piece> pieces;
+    pieces.reserve(held.size());
+    Dictionary bounds, slots;
+    for (int i=0; i<rows.size(); ++i) {
+        if (rows[i].get_type()!=Variant::DICTIONARY) return {};
+        const Dictionary row=rows[i];
+        if (row.get("id",Variant()).get_type()!=Variant::INT ||
+            row.get("width",Variant()).get_type()!=Variant::INT ||
+            row.get("height",Variant()).get_type()!=Variant::INT ||
+            row.get("authored_origin",Variant()).get_type()!=Variant::VECTOR2I) return {};
+        auto& h=held[static_cast<std::size_t>(i)];
+        h.id=row["id"];
+        if (h.id<=0 || slots.has(h.id)) return {};
+        const Vector2i origin=row["authored_origin"];
+        const std::int64_t width=row["width"], height=row["height"];
+        if (width<1 || width>16777216 || height<1 || height>16777216 || width*height>16777216) return {};
+        if (row.get("roles",Variant()).get_type()==Variant::PACKED_INT32_ARRAY) h.roles=row["roles"];
+        if (h.roles.is_empty() && row.get("render_cells",Variant()).get_type()==Variant::PACKED_BYTE_ARRAY)
+            h.render=row["render_cells"];
+        pieces.push_back({{origin.x,origin.y,static_cast<int>(width),static_cast<int>(height)},
+            {h.roles.ptr(),static_cast<std::size_t>(h.roles.size())},
+            {h.render.ptr(),static_cast<std::size_t>(h.render.size())}});
+        slots[h.id]=i+1;
+    }
+    PackedByteArray pixels;
+    const auto size=layer_ownership_.byte_count();
+    if (pixels.resize(static_cast<std::int64_t>(size))!=OK) return {};
+    cybersand::LayerOwnership::Result result;
+    if (!layer_ownership_.publish(pieces,{pixels.ptrw(),size},result)) return {};
+    for (std::size_t i=0; i<held.size(); ++i) {
+        const auto& r=result.bounds[i];
+        if (r.width>0) bounds[held[i].id]=Rect2i(r.x,r.y,r.width,r.height);
+    }
+    const auto flatten=[](const std::vector<Ownership::Rect>& input) {
+        PackedInt32Array out;
+        if (!input.empty()) {
+            out.resize(static_cast<std::int64_t>(input.size()*4));
+            auto* dst=out.ptrw();
+            for (const auto& r : input) { *dst++=r.x; *dst++=r.y; *dst++=r.width; *dst++=r.height; }
+        }
+        return out;
+    };
+    Dictionary answer;
+    answer["cells"]=pixels; answer["slots"]=slots; answer["bounds"]=bounds;
+    answer["changed"]=result.changed; answer["cuts"]=flatten(result.cuts); answer["chips"]=flatten(result.chips);
+    return answer;
+}
+
+void CyberNativeCellWorld::layer_ownership_end() { layer_ownership_.clear(); }
+
 bool CyberNativeCellWorld::layer_wear_begin(int slot, const Vector2i& extent, const PackedByteArray& layer, const PackedInt32Array& keep, const Array& behind) {
     if (slot < 0 || slot >= static_cast<int>(layer_wear_.size()) || !shard_owner() || !shard_lab_->coordinator_ ||
         extent.x <= 0 || extent.y <= 0 || keep.size() % 4 != 0 || keep.size() > 1024 || behind.size() > 2) return false;
@@ -1805,6 +1886,8 @@ bool CyberNativeCellWorld::layer_wear_begin(int slot, const Vector2i& extent, co
         shard_lab_->coordinator_->standing_rows(), {layer.ptr(), static_cast<std::size_t>(layer.size())}, kept, {seen.data(), planes.size()});
 }
 void CyberNativeCellWorld::layer_wear_hit(const Vector2& at, double radius) {
+    if (at.x>=0 && at.x<16777216 && at.y>=0 && at.y<16777216)
+        layer_ownership_.hit(static_cast<int>(at.x),static_cast<int>(at.y),radius);
     for (auto& wear : layer_wear_) wear.hit(static_cast<std::int64_t>(at.x), static_cast<std::int64_t>(at.y), static_cast<float>(radius));
 }
 // The cells that changed, as a surface takes them, and the rectangles that came off.

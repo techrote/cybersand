@@ -1,3 +1,4 @@
+#include "cybersand/layer_ownership.hpp"
 // Back walls that go down with what they were drawn around, and nothing else that does.
 #include "cybersand/layer_wear.hpp"
 #include <cstdio>
@@ -160,6 +161,70 @@ int main() {
     { // Refused rather than misread.
         LayerWear wear; CHECK(!wear.begin(W, H, drawn.tiles, std::span(drawn.layer).first(100), {})); CHECK(!wear.ready());
         CHECK(!wear.begin(500, H, drawn.tiles, drawn.layer, {})); CHECK(wear.step(drawn.tiles, 8U).patches.empty());
+    }
+    { // A single overhead cable crosses two bays. The centre shutter sits in
+      // front of its wall, independent of the deck that the fittings hang on.
+        using Owners=LayerOwnership;
+        Scene bay;
+        bay.solid(32,64,384,8);
+        bay.solid(32,144,384,8);
+        bay.solid(96,80,64,48);
+        const std::array<Owners::Rect,2> rooms{{{32,72,192,72},{224,72,192,72}}};
+        const std::array<Owners::Rect,1> keep{{{60,100,12,12}}};
+        Owners map;
+        CHECK(map.begin(W,H,bay.tiles,keep,rooms));
+        Owners::Result result;
+        std::vector<std::uint8_t> bytes(map.byte_count());
+        const auto owner=[&](int x, int y) {
+            const auto b=static_cast<std::size_t>(y/4*(W/4)+x/4)*4;
+            return bytes[b]+256*bytes[b+2];
+        };
+        std::vector<std::int32_t> panel(64*48,1), slab(192*88);
+        std::fill_n(slab.begin(),192*8,1);
+        std::fill_n(slab.end()-192*8,192*8,1);
+        const Owners::Piece hanging{{96,80,64,48},panel,{}};
+        const Owners::Piece left{{32,64,192,88},slab,{}};
+        CHECK(map.publish({&hanging,1},bytes,result));
+        CHECK(owner(120,104)==0 && owner(308,104)==0);
+        const std::array<Owners::Piece,2> pair{hanging,left};
+        CHECK(map.publish(pair,bytes,result));
+        CHECK(owner(120,104)==2 && owner(120,76)==2);
+        CHECK(owner(220,92)==2 && owner(224,92)==0);
+        CHECK(owner(308,76)==0 && owner(64,104)==0);
+        CHECK(!result.cuts.empty() && result.bounds[1].width>0);
+        CHECK(map.publish(pair,bytes,result));
+        CHECK(result.cuts.empty() && !result.changed);
+        // Splitting a released deck also splits the long cable, even if
+        // the child takes a slot that used to belong to the glass.
+        std::vector<std::int32_t> half(96*88);
+        std::fill_n(half.begin(),96*8,1);
+        std::fill_n(half.end()-96*8,96*8,1);
+        const std::array<Owners::Piece,2> halves{{{{128,64,96,88},half,{}},{{32,64,96,88},half,{}}}};
+        CHECK(map.publish(halves,bytes,result));
+        CHECK(owner(68,76)==2 && owner(200,76)==1 && owner(200,124)==1);
+        CHECK(owner(244,76)==0 && result.cuts.empty());
+        map.hit(308,108,12);
+        CHECK(map.publish(halves,bytes,result));
+        CHECK(!result.chips.empty() && owner(308,108)==Owners::lost);
+        CHECK(map.publish(halves,bytes,result));
+        CHECK(result.chips.empty() && result.cuts.empty());
+        const Owners::Piece malformed{{0,0,64,64},panel,{}};
+        CHECK(!map.publish({&malformed,1},bytes,result));
+        CHECK(map.publish({},bytes,result));
+        CHECK(owner(68,76)==Owners::lost && owner(308,76)==0);
+        CHECK(map.begin(W,H,bay.tiles,keep,rooms));
+        CHECK(map.publish({},bytes,result));
+        CHECK(!result.changed && owner(68,76)==0 && owner(308,108)==0);
+        // An index above the low byte is still one selection. Material
+        // 256 occupies a cell even when the red channel is zero.
+        std::vector<std::uint8_t> wide(192*88*4);
+        for (std::size_t at=2; at<wide.size(); at+=4) wide[at]=1;
+        std::vector<Owners::Piece> rows(256, hanging);
+        rows.push_back({{32,64,192,88},{},wide});
+        CHECK(map.publish(rows,bytes,result));
+        CHECK(owner(120,104)==257);
+        map.clear();
+        CHECK(!map.ready() && !map.publish({},bytes,result));
     }
     std::printf("layer wear: %d checks, %d failures\n", checks, failures);
     return failures != 0;
