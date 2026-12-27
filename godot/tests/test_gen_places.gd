@@ -99,6 +99,9 @@ func workbench() -> void:
 	var name_: String = wb._name.text
 	check(name_ == "places-204%s-e1024" % name_.trim_prefix("places-204").trim_suffix("-e1024"),"named after seed and place / "+name_)
 	check(wb.applied.gen_places == Places.canonical(form.recipe()) and Setup.extent_of(wb.applied) == Vector2i(2048,1024),"the start remembers its recipe")
+	check(Places.next_view(wb) and "Whole" in str(wb.message),"the first view shows everything / "+str(wb.message))
+	check(Places._seen.rows.size() >= 3 and Places._seen.rows.all(func(row: Array) -> bool: return Rect2i(0,0,2048,1024).encloses(row[1])),"every view lies on the canvas")
+	check(Places.next_view(wb) and "wide" in str(wb.message),"then a district / "+str(wb.message))
 	var made: PackedByteArray = wb._material_baseline.cells
 	for id: String in ["scripted","effects","background"]:
 		var count: int = Document.plane(wb.strata.document(),id).rectangles.size()

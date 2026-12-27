@@ -78,7 +78,8 @@ P Land::geology(int x, int y, int ground, int cover) const noexcept {
 // The same rock further back: darker, simpler, still continuous with what is in front of it.
 P behind(P v) noexcept {
     switch (v) {
-    case ink::CLAY: case ink::EARTH: case ink::PEAT: case ink::TURF: return ink::CHAR;
+    case ink::CLAY: case ink::EARTH: return ink::PEAT;
+    case ink::PEAT: case ink::TURF: return ink::CHAR;
     case ink::CHALK: case ink::MARBLE: case ink::DRESS: case ink::FACET: return ink::DEEP;
     case ink::HEARTH: return ink::SOOT;
     case ink::DEEP: return ink::BASALT;
@@ -102,7 +103,7 @@ void draw_ground(const Land& land, Canvas& c) {
         for (int y = std::max(c.y0, qn); y < c.y0 + c.h; ++y) {
             const int qy = fdiv(y, 8) * 8 + 4;
             const int d = qy - qn;
-            c.box(REAR, x, y, 1, 1, d < qc ? ink::CHAR : behind(bed_paint(land.s.seed, qx, qy)));
+            c.box(REAR, x, y, 1, 1, y < qn + 3 ? ink::MOSSD : d < qc ? ink::PEAT : behind(bed_paint(land.s.seed, qx, qy)));
         }
     }
 }

@@ -606,6 +606,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	frontier = preload("res://scripts/workbench_frontier.gd").new()
 	frontier.mount(self)
 	actions.register_action("gen.places","GEN Places · waterworks, hillsides, buried districts","Generate a stretch of land with its works, water, rock and horizon as four editable layers.",open_places)
+	actions.register_action("gen.places.view","GEN Places · next view","The whole stretch, then each district wide and close. The same framing on every map.",GenPlaces.next_view.bind(self))
 
 	yard = preload("res://scripts/workbench_mixed_yard.gd").new()
 	yard.mount(self)

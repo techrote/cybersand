@@ -121,9 +121,45 @@ static func _present(wb: Control, result: Dictionary, serial: int, _fresh: bool)
 	if not is_instance_valid(wb) or not wb.is_inside_tree(): return
 	wb.presenting = false
 	if wb.host._microscenario_request_serial != serial: return
+	_seen = {"recipe":result.recipe.duplicate(true),"rows":views(result.districts,result.x,result.extent),"at":-1}
 	wb._name.text = label(result.recipe)
 	wb._set_view(Vector2(0,40),Vector2i(mini(1280,result.extent.x),720))
 	wb.message = "%s · %s. Every layer is ordinary terrain: paint, move, save." % [wb._name.text,summary(result)]
+
+## The same framing on every map, so seeds can be compared: the whole stretch, then each district wide and close.
+## The close one looks at what the district is about: its water, its crest or its shaft.
+static func views(districts: Array, x: int, extent: Vector2i) -> Array:
+	var rows: Array = [["Whole stretch",Rect2i(Vector2i.ZERO,extent)]]
+	var frame := func(at: Vector2i, size: Vector2i) -> Rect2i:
+		size = size.min(extent)
+		return Rect2i((at-size/2).clamp(Vector2i.ZERO,extent-size),size)
+	var names := {}
+	for row: Array in FAMILIES: names[row[0]] = row[1]
+	for d: Dictionary in districts:
+		var middle := (int(d.x0)+int(d.x1))/2-x
+		if middle < 0 or middle >= extent.x: continue
+		var ground := (int(d.y0)+int(d.y1))/2
+		rows.append([names[d.family]+" · wide",frame.call(Vector2i(middle,ground+60),Vector2i(1280,720))])
+		var at := Vector2i(middle,ground)
+		for a: Dictionary in d.anchors:
+			if a.kind in ["water","crest","shaft"] and a.x-x >= 0 and a.x-x < extent.x: at = Vector2i(a.x-x,a.y); break
+		rows.append([names[d.family]+" · close",frame.call(at,Vector2i(512,288))])
+	return rows
+
+static var _seen := {}       # districts of the recipe last asked for, and which view is up
+
+static func next_view(wb: Control) -> bool:
+	if not wb.applied.has(Setup.GEN_PLACES): return wb.refuse("Open a GEN Places map first.")
+	var value: Dictionary = wb.applied[Setup.GEN_PLACES]
+	if _seen.get("recipe") != value:
+		var made := generate(value)
+		if made.has("error"): return wb.refuse(str(made.error))
+		_seen = {"recipe":value.duplicate(true),"rows":views(made.districts,made.x,made.extent),"at":-1}
+	_seen.at = (int(_seen.at)+1)%_seen.rows.size()
+	var row: Array = _seen.rows[_seen.at]
+	wb._set_view(Vector2(row[1].position),row[1].size)
+	wb.message = "View %d of %d · %s" % [_seen.at+1,_seen.rows.size(),row[0]]
+	return true
 
 static func summary(result: Dictionary) -> String:
 	var names := {}

@@ -79,7 +79,7 @@ order, the districts and their anchors. An ordinary chunk request on the same re
 
 ## What are the limits?
 
-- A rear layer holds 32,768 rectangles. The largest of 280 plans, 4,096 wide, used 26,459. An 8,192-wide window can
+- A rear layer holds 32,768 rectangles. The largest of 280 plans, 4,096 wide, used 25,585. An 8,192-wide window can
   exceed the limit, so the form does not offer it.
 - The plan uses only basic arithmetic, so GCC and Clang builds give the same bytes. Both tests pin a digest. Changing a
   rule changes every recipe's result: raise `kPlacesVersion` and both digests together. Saved maps are unaffected.
