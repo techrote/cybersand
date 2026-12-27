@@ -356,7 +356,8 @@ func fit_quick_caption(button: Button, short_text: String) -> void:
 
 
 func _fit_shelf() -> void:
-	if not is_instance_valid(wb) or not is_instance_valid(tabs): return
+	# Restoring the window scale can queue a resize after this Workbench leaves the tree.
+	if not is_instance_valid(wb) or not wb.is_inside_tree() or not is_instance_valid(tabs): return
 	var available: float = wb.get_viewport_rect().size.y
 	var budget := available * 0.32
 	# The World and wrapped instruments share the full-height Layout VBox.
