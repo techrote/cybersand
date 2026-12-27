@@ -11,6 +11,7 @@ var protected_fields: Array[SpinBox] = []
 var protect := CheckBox.new()
 var draw := Button.new()
 var stage := Button.new()
+var workshop := Button.new()
 var _stage: RefCounted
 var _stage_origin := {}
 var stop := Button.new()
@@ -246,6 +247,10 @@ func _ready() -> void:
 	focus_label.tooltip_text = "Select a rectangle on the canvas to set X/Y/W/H while this panel is open. Applies to subsequent requests only."
 	row.add_child(focus_label)
 	add_rectangle(row,fields,[0,0,2048,2048])
+	workshop.text = "Local batch…"
+	workshop.tooltip_text = "Compare editable designs for this Focus. No model requests. Uses the same protected rectangle."
+	workshop.pressed.connect(open_local_batch)
+	row.add_child(workshop)
 	column.add_child(row)
 	row = HBoxContainer.new()
 	for i: int in ArtPlan.Setup.MATERIALS.size():
@@ -729,6 +734,27 @@ func _stage_block() -> String:
 	return ""
 
 
+func open_local_batch() -> void:
+	if _stage != null or native_authoring_pending() or conversation_apply_pending() or provider.active \
+			or wb == null or wb.busy() or wb.applied.is_empty() or not wb.host.paused:
+		input_error = "Pause and finish the current operation before starting a local batch."
+		return
+	var area := rectangle(fields)
+	if not area.has_area() or area.size.x>128 or area.size.y>128:
+		input_error = "Select a Focus up to 128 × 128. Use at least 40 × 28 for local designs."
+		return
+	var guards := []
+	if protect.button_pressed:
+		var guard := area.intersection(rectangle(protected_fields))
+		if guard.has_area(): guards.append([guard.position.x,guard.position.y,guard.size.x,guard.size.y])
+	if not is_instance_valid(wb.paint_editor.review) and not wb.workspace_layout.apply_preset("Studio"):
+		input_error = "Finish the active tool before opening Studio."
+		return
+	var review: Control = wb.paint_editor.review
+	if review.focus_batch(area,guards): hide()
+	else: input_error = review.status.text
+
+
 func stage_text() -> void:
 	if _stage != null: return
 	input_error = _stage_block()
@@ -870,6 +896,7 @@ func _process(_delta: float) -> void:
 		or provider.export_active or provider.resume_active or conversation_apply_pending() or (wb.paint_editor != null and wb.paint_editor.busy())
 	stage.visible = input_mode.selected == 0 and not collaboration_page
 	stage.disabled = draw.disabled
+	workshop.disabled = draw.disabled
 	export_button.disabled = not history_block_reason().is_empty()
 	export_cancel.disabled = not provider.export_active
 	conversation_button.disabled = provider.resume_active

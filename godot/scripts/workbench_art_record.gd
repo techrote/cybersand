@@ -58,7 +58,20 @@ static func asset_ok(asset: Variant) -> bool:
 static func valid(rows: Variant, size: Vector2i) -> bool:
 	if not rows is Array: return false
 	for row: Variant in rows:
-		if not _keys(row,["asset","parts","target","plane","review","locks","mode"]) or not asset_ok(row.asset): return false
+		if not row is Dictionary: return false
+		var names := ["asset","parts","target","plane","review","locks","mode"]
+		if row.has("sources"): names.append("sources")
+		if row.has("placed"): names.append("placed")
+		if not _keys(row,names) or not asset_ok(row.asset): return false
+		if row.has("sources"):
+			if not row.sources is Array: return false
+			var seen := {}
+			for source: Variant in row.sources:
+				if not asset_ok(source): return false
+				var key := JSON.stringify([source.run,source.id])
+				if seen.has(key): return false
+				seen[key] = true
+		if row.has("placed") and not _boxes(row.placed,Vector2i(row.asset.brief.size[0],row.asset.brief.size[1]),true): return false
 		if row.plane not in ["play","scripted","effects","background"] or row.review not in ["author","accepted"] or row.mode not in ["stamp","gaps"]: return false
 		if not _point(row.target,size) or not _boxes(row.locks,size): return false
 		if row.target[0]+row.asset.brief.size[0] > size.x or row.target[1]+row.asset.brief.size[1] > size.y: return false
@@ -70,9 +83,11 @@ static func valid(rows: Variant, size: Vector2i) -> bool:
 
 static func canonical(row: Dictionary) -> void:
 	row.target = Array(PackedInt32Array(row.target))
+	for source: Dictionary in row.get("sources",[]):
+		canonical({"target":[],"locks":[],"asset":source})
 	var brief: Dictionary = row.asset.brief
 	brief.size = Array(PackedInt32Array(brief.size))
-	for rows: Array in [row.locks,brief.sockets,brief.protect] + row.asset.parts.values():
+	for rows: Array in [row.locks,brief.sockets,brief.protect,row.get("placed",[])] + row.asset.parts.values():
 		for i: int in rows.size(): rows[i] = Array(PackedInt32Array(rows[i]))
 
 # The file writers sort object keys. Retain compositing order explicitly.
