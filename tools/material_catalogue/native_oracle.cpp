@@ -273,6 +273,15 @@ unsigned projection(unsigned id, unsigned state_a, unsigned state_b, unsigned wa
     // refractory cell, and a delay cell still counting = 96; idle = 0.
     if (id >= 222U && id <= 226U && id < c::kMaterialDefinitions.size())
         return state_a >= 1U && state_a <= 4U ? 255U : state_b != 0U || (id == 222U && state_a != 0U) ? 96U : 0U;
+    if (c::kMaterialDefinitions.size() == 238U) {
+        // Only a crumbled stone (B=2) can carry the source wall in A.
+        if (id == 13U && state_b == 2U && state_a > 2U) return state_a & 255U;
+        if (id == 237U) {
+            if (state_a) return 255U;
+            if (state_b == 1U) return 128U;
+            return state_b == 2U ? 32U : 0U;
+        }
+    }
     const auto source = id < c::kVisualStateSources.size() ? c::kVisualStateSources[id] : 0U;
     if (source == 2U) return state_b;
     if (source == 0U) return 0;
@@ -289,7 +298,7 @@ void run_parity(std::ostream& out) {
     // driver. Candidate metadata cannot select its own schema or row bound.
     constexpr auto expected_slots = n::kMaterialDefinitions.size();
     constexpr unsigned expected_schema = expected_slots == 167U ? 3U :
-        expected_slots == 186U ? 4U : expected_slots == 198U || expected_slots == 235U ? 5U : 0U;
+        expected_slots == 186U ? 4U : expected_slots == 198U || expected_slots == 235U || expected_slots == 238U ? 5U : 0U;
     static_assert(expected_schema != 0U, "parity: unregistered native catalogue cardinality");
     if (c::kProductionAuthority || c::kScope != "current-shadow" || c::kSourceSchemaVersion != expected_schema)
         throw std::runtime_error("parity: candidate schema must match independently authenticated native current-shadow metadata");
@@ -309,7 +318,7 @@ void run_parity(std::ostream& out) {
         const auto& row = descriptor(id);
         const auto& native_row = n::MaterialRules::descriptor(mat);
         // Covers the out-of-range descriptor fallback, independently of JSON
-        // serialization of the allocated 235 rows.
+        // serialization of the allocated rows.
         if (native_row.name != row.name || static_cast<unsigned>(native_row.state) != row.state ||
             native_row.density != row.density || native_row.rgba != row.rgba || native_row.movable != row.movable ||
             native_row.valid != row.valid || native_row.current_rule_available != row.current_rule_available ||
@@ -364,10 +373,10 @@ void run_parity(std::ostream& out) {
             if (id == 165U && projection(id, 0U, state_b, 8U) != n::project_visual_state(mat, 0U, state_b))
                 mismatch("memory visual latch projection", id, state_b);
             if (id == 165U) ++projection_checks;
-            if (id >= 222U && id <= 226U) {
+            if ((id >= 222U && id <= 226U) || id == 237U || id == 13U) {
                 for (const unsigned state_a : {0U, 1U, 4U, 5U, 255U}) {
                     if (projection(id, state_a, state_b, 8U) != n::project_visual_state(mat, state_a, state_b))
-                        mismatch("logic cell projection", id, state_a, state_b);
+                        mismatch("combined register projection", id, state_a, state_b);
                     ++projection_checks;
                 }
             }

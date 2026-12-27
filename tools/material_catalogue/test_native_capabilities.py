@@ -74,7 +74,7 @@ class NativeCapabilitiesTests(unittest.TestCase):
         self.assertEqual(observed, [f"{int(row['hard_surface'])}{int(row['granular_support'])}" for row in rows])
         self.assertEqual(observed[10], "00")
         self.assertEqual(observed[238], "01")
-        self.assertEqual(observed[239:], ["00"] * 20)
+        self.assertEqual(observed[239:], ["00"] * (256 - 239))
 
     def test_synthetic_cannot_write_production_output(self):
         source = self.write(self.synthetic())
