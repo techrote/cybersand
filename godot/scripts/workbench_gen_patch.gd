@@ -12,8 +12,8 @@ const CLEARANCE := 28
 const DECK := "Deck"
 const REPAIR := Surface.REPAIR
 const PIPE := Surface.PIPE
-const PLATE := 1854 # Steel plate / pale
-const WEB := 1598   # Steel plate / scored
+const PLATE := 62 | (7 << 16) # Steel plate / pale
+const WEB := 62 | (6 << 16)   # Steel plate / scored
 const STRIPE := 76
 const PITCH := 5
 
@@ -126,7 +126,7 @@ static func _pin(point: Vector2i, area: Rect2i, source: PackedInt32Array, fixed:
 			var p := Vector2i(point.x,y)
 			if not area.has_point(p) or not area.has_point(p+Vector2i.UP): continue
 			var i := _index(p,area)
-			if fixed.has(source[i] & 255) and source[i-area.size.x] == 0: return y
+			if fixed.has(source[i] & 65535) and source[i-area.size.x] == 0: return y
 	return -1
 
 
@@ -185,7 +185,7 @@ static func _deck(spec: Dictionary, area: Rect2i, terrain: PackedInt32Array,
 		var idx := _index(p,area)
 		if not area.has_point(p) or mask[idx] == 0:
 			return refusal("Deck leaves the mask here. Use a gentler stroke or wider brush.",p)
-		if terrain[idx] != 0 and not fixed.has(terrain[idx] & 255):
+		if terrain[idx] != 0 and not fixed.has(terrain[idx] & 65535):
 			return refusal("The deck meets loose matter here.",p)
 		if mask[idx] == 2 and terrain[idx] == 0: return refusal("A protected opening breaks the deck.",p)
 		var pitch := 12+posmod(int(spec.seed),7)
@@ -270,7 +270,7 @@ static func _plan_deck(specification: Dictionary, extent: Vector2i, source: Pack
 				var i := _index(Vector2i(x,y),area)
 				if mask[i] == 0: return refusal("Saved geometry crosses the stroke boundary.")
 				if mask[i] == 2: continue
-				if source[i] == int(row[4]) and (source[i] & 255) != 254: terrain[i] = 0
+				if source[i] == int(row[4]) and (source[i] & 65535) < 254: terrain[i] = 0
 				else:
 					mask[i] = 2
 					spec.locks.append([x,y,1,1])
@@ -287,7 +287,7 @@ static func _plan_deck(specification: Dictionary, extent: Vector2i, source: Pack
 		if mask[i] != 1 or terrain[i] != 0: continue
 		var x := area.position.x+i%area.size.x
 		var y := area.position.y+i/area.size.x
-		if spec.plane != "play": proposed[i] &= 255
+		if spec.plane != "play": proposed[i] &= 65535
 		if proposed[i] != 0: owned.append_array([x,y,proposed[i]])
 		if proposed[i] == source[i]: continue
 		cells.append_array([x,y,proposed[i]])

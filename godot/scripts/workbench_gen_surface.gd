@@ -11,8 +11,8 @@ const PIPE := "Pipe"
 const GLASS := "Glass"
 const BANK := "Bank"
 const LINER := "Liner"
-const BRICK := 2105 # Industrial brick / soot
-const MORTAR := 570 # Reinforced concrete / worn
+const BRICK := 57 | (8 << 16) # Industrial brick / soot
+const MORTAR := 58 | (2 << 16) # Reinforced concrete / worn
 const GLAZED_LINING := 210
 const NEIGHBOURS := [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN,
 	Vector2i(-1,-1),Vector2i(-1,1),Vector2i(1,-1),Vector2i(1,1)]
@@ -103,7 +103,7 @@ static func plan(job: Dictionary, protected: Array = []) -> Dictionary:
 	for i: int in points.size():
 		if locked[i]: continue
 		var p: Vector2i = points[i]
-		if previous[i] != 0 and (previous[i] != source[i] or Finish.material_of(source[i]) == 254):
+		if previous[i] != 0 and (previous[i] != source[i] or Finish.material_of(source[i]) >= 254):
 			# Include erasures. The temporary value only groups adjacent
 			# overrides into rectangles and is never submitted as paint.
 			edits.append_array([p.x,p.y,1])

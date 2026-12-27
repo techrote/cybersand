@@ -9,7 +9,7 @@ const WORKBENCH_ID := "workbench/blank"
 const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
 const WORKBENCH_MAX_SIDE := 8192
 const WORKBENCH_MAX_CELLS := 8192 * 1024
-const MATERIAL_COUNT: int = 255
+const MATERIAL_COUNT: int = 302
 const MAX_RECORDS: int = 4096
 # Bound for the interactive Workbench only, never controlled scenarios.
 const WORKBENCH_MAX_RECORDS: int = 32768
@@ -252,9 +252,9 @@ static func _records(value: Variant, stride: int, area_limit: int, extent: Vecto
 		if stride == 5:
 			# Only Workbench construction carries a typed 16-bit paint value.
 			# Scheduled events and ordinary experiment rectangles remain IDs.
-			if not _integer(value[offset+4],0,65535 if authored else MATERIAL_COUNT-1): return null
+			if not _integer(value[offset+4],0,0xffffff if authored else MATERIAL_COUNT-1): return null
 			var paint := int(value[offset+4])
-			var material := paint & 255
+			var material := CyberMaterialFinish.material_of(paint)
 			if material >= MATERIAL_COUNT or material == 10: return null
 			if authored and not CyberMaterialFinish.valid_value(paint): return null
 		elif not _integer(value[offset+4],0,255) or not _integer(value[offset+5],0,12): return null

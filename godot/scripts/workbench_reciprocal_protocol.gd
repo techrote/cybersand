@@ -226,7 +226,7 @@ static func prepare(request: Dictionary, capture: Dictionary) -> Dictionary:
 	if size.x < 1 or size.y < 1 or size.x > MAX_WIDTH or size.y > MAX_HEIGHT \
 		or not Rect2i(Vector2i.ZERO,extent).encloses(Rect2i(origin,size)):
 		return fail("Activation territory must fit the native canvas within 256×128 cells.")
-	if not capture.get("cells") is PackedByteArray or capture.cells.size() != extent.x*extent.y*2:
+	if not capture.get("cells") is PackedByteArray or capture.cells.size() != extent.x*extent.y*3:
 		return fail("Native source capture has incomplete material cells.")
 	if request.profile not in PROFILES or not integer(request.seed,0,2147483647) \
 		or not integer(request.rounds,0,4) or not integer(request.shared_extent,0,13) \
@@ -274,7 +274,7 @@ static func prepare(request: Dictionary, capture: Dictionary) -> Dictionary:
 		for x: int in size.x:
 			var at := y*size.x+x
 			var world := origin+Vector2i(x,y)
-			var id: int = capture.cells.decode_u16((world.y*extent.x+world.x)*2)
+			var id: int = capture.cells.decode_u16((world.y*extent.x+world.x)*3)
 			if not material(id): return fail("Source contains an unsupported native material ID.")
 			context[at] = id
 			protected[at] = 1 if request.protected.has(world) else 0

@@ -47,11 +47,14 @@ static func read(id: String) -> Dictionary:
 	if not row is Dictionary or row.get("format") != "cybersand-exemplar-map" or int(row.get("version",0)) != 1: return {"error":"That map file is missing or from another version."}
 	if int(row.looks) > CyberMaterialFinish.VERSION: return {"error":"That map uses a newer material look catalogue."}
 	var cells := FileAccess.get_file_as_bytes(FOLDER.path_join(id+".play")).decompress(int(row.play.bytes),FileAccess.COMPRESSION_DEFLATE)
-	var hash := HashingContext.new()
-	hash.start(HashingContext.HASH_SHA256)
-	if not cells.is_empty(): hash.update(cells)
-	if cells.size() != int(row.play.bytes) or hash.finish().hex_encode() != str(row.play.sha256): return {"error":"The map's Play cells are damaged."}
-	row["cells"] = cells
+	var plane := preload("res://scripts/workbench_material_baseline.gd").restore_plane(1,
+		Vector2i(int(row.extent[0]),int(row.extent[1])),cells,row.play.sha256)
+	if plane.has("error") or cells.size() != int(row.play.bytes): return {"error":"The map's Play cells are damaged."}
+	for rects: Variant in row.planes.values():
+		if not Setup.upgrade_stamps(rects): return {"error":"The map's decorative cells are damaged."}
+	if not Setup.upgrade_regions(row.get("gen_regions",[])): return {"error":"The map's GEN region is damaged."}
+	row["cells"] = plane.cells
+	row["baseline"] = plane
 	return row
 
 # A map lists other machines that can make the trip. The chosen one stands where the first would have stood.
@@ -96,7 +99,7 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 		document.atmosphere.enabled = true
 		document.atmosphere.effects = row.atmosphere
 	return {"layered":true,"setup":Setup.canonical_start(setup),"generated":{},"document":Document.canonical(document),
-		"baseline":{"schema":1,"extent":size,"cells":row.cells,"sha256":str(row.play.sha256)}}
+		"baseline":row.baseline}
 
 # The older machines arrive running their own demonstration. In a map they are something to drive.
 static func hand_over(actor: Dictionary) -> void:

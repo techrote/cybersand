@@ -1,15 +1,18 @@
 extends RefCounted
 
 # GEN-008: independently reconstructible material identities, never live physics.
-# The single file uses a small checksummed manifest followed by the exact uint16
-# little-endian row-major plane; existing Setup-v2 and generated-start files are
-# untouched. A temporary file and one rename replace the complete document.
+# The single file uses a small checksummed manifest followed by a row-major plane
+# of little-endian uint16 IDs and one finish byte per cell. Legacy baselines
+# are verified in the original encoding before conversion. A temporary file and one rename replace the complete document.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const GeneratedMaps = preload("res://scripts/workbench_generated_map.gd")
 const CanvasLimits = preload("res://scripts/workbench_canvas_limits.gd")
-const FORMAT := "cybersand-material-baseline-v1"
-const ENCODING := "uint16-le-row-major"
-const VERSION := 1
+const LEGACY_FORMAT := "cybersand-material-baseline-v1"
+const LEGACY_ENCODING := "uint16-le-row-major"
+const FORMAT := "cybersand-material-baseline-v2"
+const ENCODING := "uint16-le-finish8-row-major"
+const VERSION := 2
+const STRIDE := 3
 const MAGIC := [67,89,83,70,76,65,84,0] # CYSFLAT\0
 const HEADER_SIZE := 52 # magic[8], version/u32, manifest/u32, plane/u32, SHA-256[32]
 const MANIFEST_LIMIT := 1024*1024
@@ -21,6 +24,29 @@ const MANIFEST_KEYS := ["format","version","encoding","width","height","byte_cou
 
 static func _error(message: String) -> Dictionary:
 	return {"error":message}
+
+
+# Called only at file boundaries. A legacy plane interleaves ID8 and finish8.
+# Check the old identity before widening, then bind the new identity to the
+# exact bytes passed to native validation. Never guess from an individual ID.
+static func restore_plane(version: int, extent: Vector2i, cells: PackedByteArray, sha: Variant) -> Dictionary:
+	if version not in [1,VERSION] or not CanvasLimits.valid(extent) or not GeneratedMaps._hex(sha,64):
+		return _error("Unsupported material plane metadata.")
+	var count := extent.x*extent.y
+	if cells.size() != count*(2 if version == 1 else STRIDE) or GeneratedMaps.digest(cells) != sha:
+		return _error("Material plane size or identity differs from the source.")
+	if version == 1:
+		var wide := PackedByteArray()
+		if wide.resize(count*STRIDE) != OK: return _error("Insufficient space to upgrade this material plane.")
+		wide.fill(0)
+		for index: int in count:
+			var id := cells[index*2]
+			if id > 253: return _error("Unknown legacy material ID.")
+			wide[index*STRIDE] = id
+			wide[index*STRIDE+2] = cells[index*2+1]
+		cells = wide
+		sha = GeneratedMaps.digest(cells)
+	return {"schema":VERSION,"extent":extent,"cells":cells,"sha256":sha}
 
 
 static func _extent_error(extent: Vector2i) -> String:
@@ -35,9 +61,9 @@ static func _shape_error(baseline: Variant, expected_extent: Vector2i) -> String
 		return "Material baseline and starting canvas dimensions differ."
 	var extent_error := _extent_error(expected_extent)
 	if not extent_error.is_empty(): return extent_error
-	if not baseline.cells is PackedByteArray or baseline.cells.size() != expected_extent.x*expected_extent.y*2 \
+	if not baseline.cells is PackedByteArray or baseline.cells.size() != expected_extent.x*expected_extent.y*STRIDE \
 			or baseline.cells.size() > PLANE_LIMIT:
-		return "Material baseline must contain exactly two bytes per cell."
+		return "Material baseline must contain exactly three bytes per cell."
 	if not GeneratedMaps._hex(baseline.sha256,64):
 		return "Material baseline SHA-256 is malformed."
 	return ""
@@ -73,7 +99,7 @@ static func stage(capture: Dictionary, expected_extent: Vector2i) -> Dictionary:
 	# was already copied by its owner; neither later edits nor a receipt consumer
 	# can mutate this retained plane through an alias.
 	baseline.cells = baseline.cells.duplicate()
-	if baseline.cells.size() != expected_extent.x*expected_extent.y*2:
+	if baseline.cells.size() != expected_extent.x*expected_extent.y*STRIDE:
 		return _error("Insufficient capacity to retain the complete material baseline.")
 	return {"baseline":baseline}
 
@@ -86,7 +112,7 @@ static func native_packet(baseline: Dictionary, edits: Array) -> Dictionary:
 static func _manifest(setup: Dictionary, baseline: Dictionary) -> Dictionary:
 	return {"format":FORMAT,"version":VERSION,"encoding":ENCODING,
 		"width":baseline.extent.x,"height":baseline.extent.y,
-		"byte_count":baseline.cells.size(),"sha256":baseline.sha256,"starting_setup":setup}
+		"byte_count":baseline.cells.size(),"sha256":baseline.sha256,"starting_setup":Setup.for_save(setup)}
 
 
 # Used by native-edit preflight as well as Save. Accepted overlays retain their
@@ -181,7 +207,8 @@ static func read_path(path: String) -> Dictionary:
 	file.seek(0)
 	var header := file.get_buffer(HEADER_SIZE)
 	if header.size() != HEADER_SIZE: return _error("Material-baseline header is truncated.")
-	if header.decode_u32(8) != VERSION: return _error("Unsupported material-baseline container version.")
+	var version := header.decode_u32(8)
+	if version not in [1,VERSION]: return _error("Unsupported material-baseline container version.")
 	var manifest_size := int(header.decode_u32(12))
 	var plane_size := int(header.decode_u32(16))
 	if manifest_size <= 0 or manifest_size > MANIFEST_LIMIT or plane_size <= 0 or plane_size > PLANE_LIMIT \
@@ -197,16 +224,19 @@ static func read_path(path: String) -> Dictionary:
 	if parser.parse(manifest_bytes.get_string_from_utf8()) != OK:
 		return _error("Material-baseline metadata is not valid JSON.")
 	var metadata: Variant = parser.data
-	if not Setup._keys(metadata,MANIFEST_KEYS) or metadata.format != FORMAT \
-			or not Setup._integer(metadata.version,VERSION,VERSION) or metadata.encoding != ENCODING:
+	if not Setup._keys(metadata,MANIFEST_KEYS) or metadata.format != (LEGACY_FORMAT if version == 1 else FORMAT) \
+			or not Setup._integer(metadata.version,version,version) \
+			or metadata.encoding != (LEGACY_ENCODING if version == 1 else ENCODING) \
+			or not metadata.starting_setup is Dictionary or metadata.starting_setup.has("paint_version") != (version == VERSION):
 		return _error("Unsupported material-baseline metadata or encoding.")
 	if not Setup._integer(metadata.width,CanvasLimits.MIN_SIDE,CanvasLimits.MAX_SIDE) \
 			or not Setup._integer(metadata.height,CanvasLimits.MIN_SIDE,CanvasLimits.MAX_SIDE) \
 			or not Setup._integer(metadata.byte_count,1,PLANE_LIMIT) or int(metadata.byte_count) != plane_size:
 		return _error("Material-baseline dimensions or byte count are invalid.")
 	var extent := Vector2i(int(metadata.width),int(metadata.height))
-	var baseline := {"schema":VERSION,"extent":extent,"cells":cells,"sha256":metadata.sha256}
-	var error := Setup.validate(metadata.starting_setup)
+	var baseline := restore_plane(version,extent,cells,metadata.sha256)
+	if baseline.has("error"): return baseline
+	var error := Setup.decode_start(metadata.starting_setup)
 	if not error.is_empty(): return _error(error)
 	var setup: Dictionary = metadata.starting_setup
 	error = validate_document(setup,baseline)

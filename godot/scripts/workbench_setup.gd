@@ -102,7 +102,7 @@ const LOOKS_KEY := "material_looks"
 
 static func stamp_looks(setup: Dictionary, dressed_plane: bool = false) -> void:
 	setup.erase(LOOKS_KEY)
-	if dressed_plane or setup.edits.any(func(stamp: Array) -> bool: return int(stamp[-1]) > 255):
+	if dressed_plane or setup.edits.any(func(stamp: Array) -> bool: return CyberMaterialFinish.finish_of(int(stamp[-1])) != 0):
 		setup[LOOKS_KEY] = CyberMaterialFinish.VERSION
 const SMOKE := 4
 const FIRE := 6
@@ -645,7 +645,7 @@ static var _extra_stamp_materials: Dictionary = {}
 
 static func _stamp_material(value: Variant) -> bool:
 	# A stamp may carry an authored look above its material ID (material_finish.gd).
-	if not _integer(value,0,65535) or not CyberMaterialFinish.valid_value(int(value)): return false
+	if not _integer(value,0,0xffffff) or not CyberMaterialFinish.valid_value(int(value)): return false
 	value = CyberMaterialFinish.material_of(int(value))
 	if _material(value) or int(value) in STAGED_MATERIALS: return true
 	var id := int(value)
@@ -1170,6 +1170,48 @@ static func _path(label: String) -> String:
 			return ""
 	return DIRECTORY + "/setup-" + label + ".json"
 
+# Version the transported paint, not the live actor/terrain document. Unmarked
+# files used eight bits each for material and finish. IDs such as 256 have
+# different meanings in these two encodings, so never infer a version by value.
+const PAINT_VERSION := 2
+
+static func for_save(setup: Dictionary) -> Dictionary:
+	return setup.merged({"paint_version":PAINT_VERSION})
+
+
+# Only call on private decoded data. Convert an old box or disc before ordinary
+# validation, without narrowing malformed JSON floats or silently clearing bits.
+static func upgrade_stamps(rows: Variant) -> bool:
+	if not rows is Array: return false
+	for row: Variant in rows:
+		if not row is Array or row.size() not in [4,5] or not _integer(row[-1],0,65535): return false
+		var old := int(row[-1])
+		if (old & 255) > 253: return false
+		row[-1] = CyberMaterialFinish.from_legacy(old)
+	return true
+
+
+static func upgrade_regions(regions: Variant) -> bool:
+	if not regions is Array: return false
+	for region: Variant in regions:
+		if not region is Dictionary or not upgrade_stamps(region.get("owned")): return false
+	return true
+
+
+# At every file boundary, consume the discriminator once on the parsed copy.
+# Only paint values carry finishes. Source selectors, art part IDs and actor
+# metadata already contain material IDs and retain their original meanings.
+static func decode_start(setup: Variant) -> String:
+	if not setup is Dictionary: return "Missing starting setup."
+	if setup.has("paint_version"):
+		if not _integer(setup.paint_version,PAINT_VERSION,PAINT_VERSION):
+			return "Unsupported starting paint encoding."
+		setup.erase("paint_version")
+	elif not upgrade_stamps(setup.get("edits")) or not upgrade_regions(setup.get("gen_regions",[])):
+		return "Invalid legacy paint data."
+	return validate(setup)
+
+
 static func write_named(label: String, setup: Dictionary) -> String:
 	var path := _path(label)
 	if path.is_empty():
@@ -1178,7 +1220,7 @@ static func write_named(label: String, setup: Dictionary) -> String:
 	if not error.is_empty():
 		return error
 	# Preserve fractional authored placement through ordinary Save and fresh reopen.
-	var content := JSON.stringify(setup, "", true, true)
+	var content := JSON.stringify(for_save(setup), "", true, true)
 	if content.to_utf8_buffer().size() > BYTE_LIMIT:
 		return "Setup exceeds the file budget."
 	if DirAccess.make_dir_recursive_absolute(DIRECTORY) != OK:
@@ -1232,7 +1274,7 @@ static func read_path(path: String) -> Dictionary:
 	var parser := JSON.new()
 	if parser.parse(file.get_as_text()) != OK:
 		return {"error":"Invalid setup JSON at line %d." % parser.get_error_line()}
-	var reason := validate(parser.data)
+	var reason := decode_start(parser.data)
 	if not reason.is_empty(): return {"error":reason}
 	return {"setup":canonical_start(parser.data)}
 

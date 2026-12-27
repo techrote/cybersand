@@ -51,13 +51,13 @@ func _begin(shader: ShaderMaterial) -> bool:
 	if _looks == null or _looks.get_size() != _cells.get_size(): _looks = Image.create(_cells.get_width(),_cells.get_height(),false,Image.FORMAT_R8)
 	return true
 
-# Match the native picture format. Compound stock encodes an actual unit in
-# the high byte, so the condition channel selects its appearance.
+# RG8 leaves the high ID byte implicitly zero. Promote only the temporary
+# preview when a wide dab reaches an otherwise narrow map.
 static func stamp(picture: Image, dress: Image, p: Vector2i, value: int) -> void:
-	var material := value & 255
-	var payload := value >> 8
-	picture.set_pixelv(p,Color8(material,payload*4 if material == 254 else 0,0))
-	dress.set_pixelv(p,Color8(0 if material == 254 else payload,0,0))
+	var material := CyberMaterialFinish.material_of(value)
+	if material > 255 and picture.get_format() != Image.FORMAT_RGBA8: picture.convert(Image.FORMAT_RGBA8)
+	picture.set_pixelv(p,Color8(material & 255,0,material >> 8))
+	dress.set_pixelv(p,Color8(CyberMaterialFinish.finish_of(value),0,0))
 
 
 ## Sparse world triples or a clipboard {size, materials} at the given origin.

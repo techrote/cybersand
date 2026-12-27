@@ -19,7 +19,7 @@ const OPTICAL_VERSION := 3
 const MAGIC := [67, 89, 83, 83, 84, 82, 65, 84] # CYSSTRAT
 const HEADER_SIZE := 52
 const MANIFEST_LIMIT := 8 * 1024 * 1024
-const PAYLOAD_LIMIT := 8192 * 1024 * 2
+const PAYLOAD_LIMIT := MaterialBaseline.PLANE_LIMIT
 const FILE_LIMIT := HEADER_SIZE + MANIFEST_LIMIT + PAYLOAD_LIMIT
 const MAX_RECTANGLES := 32768
 const MAX_LAYOUT_WRITES := 16 * 1024 * 1024
@@ -265,7 +265,7 @@ static func write_named(label: String, setup: Dictionary, generated: Dictionary,
 	if extent_of(document) != Setup.extent_of(setup): return "Play and Strata canvas dimensions differ."
 	var version := int(document.version)
 	var manifest := JSON.stringify({"format": FORMAT, "version": version,
-		"starting_setup": setup, "scene": document, "play_source": source.metadata}, "", true, version >= VERSION).to_utf8_buffer()
+		"starting_setup": Setup.for_save(setup), "scene": document, "play_source": source.metadata}, "", true, version >= VERSION).to_utf8_buffer()
 	var payload: PackedByteArray = source.payload
 	if manifest.is_empty() or manifest.size() > MANIFEST_LIMIT or payload.size() > PAYLOAD_LIMIT:
 		return "The complete Strata scene exceeds its bounded save capacity."
@@ -340,10 +340,17 @@ static func read_path(path: String) -> Dictionary:
 	if not Setup._keys(manifest, MANIFEST_KEYS) or not manifest.format is String or manifest.format != FORMAT \
 			or not Setup._integer(manifest.version, int(header.decode_u32(8)), int(header.decode_u32(8))):
 		return _refuse("Unsupported Strata manifest fields or version.")
+	var legacy: bool = manifest.starting_setup is Dictionary and not manifest.starting_setup.has("paint_version")
+	if legacy:
+		if not manifest.scene is Dictionary or not manifest.scene.get("planes") is Array:
+			return _refuse("Missing legacy Strata planes.")
+		for row: Variant in manifest.scene.planes:
+			if not row is Dictionary or not Setup.upgrade_stamps(row.get("rectangles")):
+				return _refuse("Invalid legacy Strata paint.")
 	var error := validate(manifest.scene)
 	if not error.is_empty(): return _refuse(error)
 	if int(manifest.scene.version) != int(manifest.version): return _refuse("Strata envelope and scene versions disagree.")
-	error = Setup.validate(manifest.starting_setup)
+	error = Setup.decode_start(manifest.starting_setup)
 	if not error.is_empty(): return _refuse(error)
 	var setup: Dictionary = Setup.canonical_start(manifest.starting_setup)
 	var extent := Setup.extent_of(setup)
@@ -362,7 +369,8 @@ static func read_path(path: String) -> Dictionary:
 		"material-baseline":
 			if not Setup._keys(source, ["kind", "byte_count", "sha256"]):
 				return _refuse("Unsupported flattened play source fields.")
-			baseline = {"schema": 1, "extent": extent, "cells": payload, "sha256": source.sha256}
+			baseline = MaterialBaseline.restore_plane(1 if legacy else MaterialBaseline.VERSION, extent, payload, source.sha256)
+			if baseline.has("error"): return baseline
 		"generated":
 			if not Setup._keys(source, ["kind", "byte_count", "provenance"]):
 				return _refuse("Unsupported generated play source fields.")

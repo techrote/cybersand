@@ -125,11 +125,10 @@ static func cells(data: Dictionary, chosen: Dictionary) -> Dictionary:
 	var sheet := "shift-jam" if chosen.get("jam",false) else "shift"
 	var row: Dictionary = data.play[sheet]
 	var raw := FileAccess.get_file_as_bytes(SITE.get_base_dir().path_join(sheet+".play")).decompress(int(row.bytes),FileAccess.COMPRESSION_DEFLATE)
-	var digest := HashingContext.new()
-	digest.start(HashingContext.HASH_SHA256)
-	if not raw.is_empty(): digest.update(raw)
-	if raw.size() != int(row.bytes) or digest.finish().hex_encode() != str(row.sha256): return {}
-	return {"schema":1,"extent":Vector2i(int(data.extent[0]),int(data.extent[1])),"cells":raw,"sha256":str(row.sha256)}
+	if raw.size() != int(row.bytes): return {}
+	var baseline := preload("res://scripts/workbench_material_baseline.gd").restore_plane(1,
+		Vector2i(int(data.extent[0]),int(data.extent[1])),raw,row.sha256)
+	return {} if baseline.has("error") else baseline
 
 
 func running() -> bool:

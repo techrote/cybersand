@@ -88,7 +88,7 @@ func compare_strokes() -> bool:
 		var key := p.y*volume.x+p.x
 		if key <= previous or (p.x>620 and p.x<7900) or p==Vector2i(98,73): return check(false,"Joined gaps, lock or duplicate cell")
 		previous = key
-		colours[result.cells[i+2]&255] = true
+		colours[result.cells[i+2]&65535] = true
 	if not check(colours.has_all([72,62,114]) and result.masked>0,"Glass, steel and aluminium wrap an unpainted hole"): return false
 	var saved := Setup.fresh(PackedInt32Array(),volume)
 	saved.gen_regions = [result.spec]
@@ -119,25 +119,25 @@ func surface_materials() -> bool:
 	var roof := Patch._index(Vector2i(180,233),area)
 	var compound := Patch._index(Vector2i(185,244),area)
 	source[roof] = 58
-	source[compound] = (47<<8)|254
+	source[compound] = 301
 	var bank := Patch.plan(spec,EXTENT,source)
-	if not check(bank.ok and (bank.clip.materials[roof+area.size.x]&255)==109 and (bank.clip.materials[roof+area.size.x+1]&255)==97,"Soil stays covered under the roof. Exposed edge carries moss"): return false
-	if not check(bank.clip.materials[compound]==-1 and bank.clip.materials[roof]==-1,"Ignore compound stock and never write the read halo"): return false
+	if not check(bank.ok and (bank.clip.materials[roof+area.size.x]&65535)==109 and (bank.clip.materials[roof+area.size.x+1]&65535)==97,"Soil stays covered under the roof. Exposed edge carries moss"): return false
+	if not check(bank.clip.materials[compound]==-1 and bank.clip.materials[roof]==-1,"Ignore occupied stock and never write the read halo"): return false
 	var liner := Patch.draft("Liner",[Vector2i(116,245),centre,Vector2i(238,245)],11,5)
 	area = Patch.bounds(liner,EXTENT)
 	source.resize(area.get_area())
 	source.fill(0)
 	var channel := Patch.plan(liner,EXTENT,source)
 	var rim := Patch._index(Vector2i(180,234),area)
-	if not check(channel.ok and (channel.clip.materials[rim]&255)==62 and channel.clip.materials[rim+area.size.x]==210 and channel.clip.materials[Patch._index(centre,area)]==-1,"Steel outside, glazed inside, open core"): return false
+	if not check(channel.ok and (channel.clip.materials[rim]&65535)==62 and channel.clip.materials[rim+area.size.x]==210 and channel.clip.materials[Patch._index(centre,area)]==-1,"Steel outside, glazed inside, open core"): return false
 	var preview = preload("res://scripts/workbench_true_preview.gd")
 	for format: int in [Image.FORMAT_RG8,Image.FORMAT_RGBA8]:
 		var picture := Image.create(1,1,false,format)
 		var dress := Image.create(1,1,false,Image.FORMAT_R8)
-		preview.stamp(picture,dress,Vector2i.ZERO,(35<<8)|72)
+		preview.stamp(picture,dress,Vector2i.ZERO,(35<<16)|72)
 		if not check(picture.get_pixel(0,0).g8==0 and dress.get_pixel(0,0).r8==35,"Ordinary finishes stay on the finish texture"): return false
-		preview.stamp(picture,dress,Vector2i.ZERO,(47<<8)|254)
-		if not check(picture.get_pixel(0,0).r8==254 and picture.get_pixel(0,0).g8==188 and dress.get_pixel(0,0).r8==0,"Compound unit 47 previews in the condition channel"): return false
+		preview.stamp(picture,dress,Vector2i.ZERO,301)
+		if not check(picture.get_pixel(0,0).r8==45 and picture.get_pixel(0,0).b8==1 and picture.get_pixel(0,0).g8==0 and dress.get_pixel(0,0).r8==0,"ID 301 previews in both material bytes"): return false
 	return true
 
 

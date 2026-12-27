@@ -6,7 +6,7 @@ const MIN_SIDE := 512
 const MAX_SIDE := 8192
 const ALIGNMENT := 64
 const MAX_CELLS := 8388608
-const MATERIAL_BYTES := MAX_CELLS*2
+const MATERIAL_BYTES := MAX_CELLS*3
 
 static func valid(extent: Vector2i) -> bool:
 	return extent.x >= MIN_SIDE and extent.y >= MIN_SIDE \
