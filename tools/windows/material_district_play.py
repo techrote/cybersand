@@ -1,0 +1,78 @@
+"""Replay a focused Workbench scene with the portable release executable.
+
+Godot release templates ignore --script. Verify the packaged files and use
+an extra bootstrap scene in a disposable copy. Keep the shipping project,
+its Profile and the supplied executable unchanged.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+SCENE = """[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://witness.gd" id="1"]
+[node name="Witness" type="Node"]
+script = ExtResource("1")
+"""
+DRIVER = """extends Node
+func _ready() -> void:
+	var test := OS.get_environment("MATERIAL_DISTRICT_WITNESS")
+	get_tree().set_script(load("res://tests/test_workbench_"+test+".gd"))
+	get_tree().call("_initialize")
+	queue_free()
+"""
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("evaluator", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("scenes", nargs="+", choices=["surface_review", "service_district", "assay_hall", "tide_mill"])
+    args = parser.parse_args()
+    manifest = json.loads((args.evaluator/"binding.json").read_text("utf8"))
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        for name, expected in manifest["files"].items():
+            if not name.startswith("player/godot/"):
+                continue
+            file = (root/name).resolve()
+            if not file.is_relative_to(root):
+                raise ValueError(name)
+            file.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(args.evaluator/name, file)
+            if hashlib.sha256(file.read_bytes()).hexdigest() != expected:
+                raise ValueError(f"File changed since packaging: {name}")
+        game = root/"player/godot"
+        for filename, data in {"witness.tscn": SCENE, "witness.gd": DRIVER,
+                               "override.cfg": '[application]\nrun/main_scene="res://witness.tscn"\n'}.items():
+            with (game/filename).open("x", encoding="utf8") as stream:
+                stream.write(data)
+        for scene in args.scenes:
+            target = output/scene
+            target.mkdir()
+            env = {k: v for k, v in os.environ.items() if not k.startswith("CYBERSAND_")}
+            profile = root/scene
+            profile.mkdir()
+            env.update(APPDATA=str(profile), LOCALAPPDATA=str(profile), MATERIAL_DISTRICT_WITNESS=scene,
+                       CYBERSAND_MATERIAL_PUBLICATION="blit", CYBERSAND_SOURCE_REVISION=manifest["source"],
+                       CYBERSAND_PIXELBOATS_OUTPUT=str(target))
+            flags = ["--desk", "--panorama"] if scene == "tide_mill" else []
+            run = subprocess.run([game/"Workbench.exe", "--log-file", target/"run.log", "--windowed",
+                                  "--resolution", "1440x900", "--audio-driver", "Dummy", "--",
+                                  "--pilot-by-instance", "--lighting", *flags], cwd=game, env=env, timeout=600)
+            run.check_returncode()
+            report = json.loads((target/"lifetime.json").read_text("utf8"))
+            if (report["revision"] != manifest["source"] or report["native"] != manifest["native"]
+                    or report["failures"] or "Forward+" not in (target/"run.log").read_text("utf8")):
+                raise ValueError(f"Inspect {target}")
+            print(scene, report["checks"], report["revision"], flush=True)
+
+
+if __name__ == "__main__":
+    main()
