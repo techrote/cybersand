@@ -141,7 +141,7 @@ void draw_buried(const Land& land, const Site& t, Canvas& c) {
                 room(k, e, y, rw, fh, use, r.next(), nullptr);
                 e += rw;
             }
-            for (int i = 1; i < n; ++i) { const int e = col(i); if (e < a + 8 || e > a + w - 8) continue; const bool real = i % 3 == 0; k.p.box(REAR, e - 5, y, 10, fh, s.frame).box(REAR, e - 5, y, 2, fh, s.trim).poly(PLAY, {{e - 15.0, y + 0.0}, {e + 15.0, y + 0.0}, {e + 5.0, y + 12.0}, {e - 5.0, y + 12.0}}, s.slab); if (real) k.p.box(PLAY, e - 5, y, 10, fh - 31, s.slab); }
+            for (int i = 1; i < n; ++i) { const int e = col(i); if (e < a + 8 || e > a + w - 8) continue; const bool real = i % 3 == 0; k.p.box(REAR, e - 5, y, 10, fh, s.frame).box(REAR, e - 5, y, 2, fh, s.trim).poly(PLAY, {{e - 15.0, y + 0.0}, {e + 15.0, y + 0.0}, {e + 5.0, y + 12.0}, {e - 5.0, y + 12.0}}, s.slab); if (real) { k.p.box(PLAY, e - 5, y, 10, fh - 31, s.slab); leaf(k, e - 5, 10, y + fh - 1); } }
             for (const int side : {0, 1}) {
                 const int e = side ? a + w : a - 11, foot = f == q.levels - 1 ? std::max(base + 34, std::min(k.rock(e) + 24, base + 110)) : y + fh + 8, from = f == 0 ? q.street + 8 : y;
                 k.p.box(PLAY, e, from, 11, foot - from, s.hold).box(PLAY, e + (side ? 8 : 0), from, 3, foot - from, ink::SCORED);
@@ -157,6 +157,7 @@ void draw_buried(const Land& land, const Site& t, Canvas& c) {
             for (int i = g0; i <= g1; ++i) {                                                              // columns the whole height of it, thick enough to go unbraced
                 const int c2 = std::clamp(col(i), a + 8, e - 8);
                 k.p.box(REAR, c2 - 8, y, 16, h, s.frame).box(REAR, c2 - 8, y, 3, h, s.trim).box(REAR, c2 + 5, y, 3, h, s.dim).poly(PLAY, {{c2 - 30.0, y + 0.0}, {c2 + 30.0, y + 0.0}, {c2 + 8.0, y + 24.0}, {c2 - 8.0, y + 24.0}}, s.slab);
+                if (i > g0 && i < g1 && (i - g0) % 3 == 2) k.p.box(PLAY, c2 - 8, y, 16, h, s.frame).box(PLAY, c2 - 8, y, 3, h, s.trim).box(PLAY, c2 - 12, y + h - 8, 24, 8, s.plinth);      // the street stands on these
             }
             for (int f = gt; f + 1 < q.levels; ++f) for (const int side : {0, 1}) {                      // galleries along both ends
                 const int fl = top + (f + 1) * fh - 1, len = r.in(16, 34), x = side ? e - len : a;

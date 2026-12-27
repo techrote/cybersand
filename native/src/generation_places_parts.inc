@@ -553,13 +553,21 @@ void facade(const Kit& k, const Block& b, uint64_t seed) {
         q += span;
     }
 }
+// A shut door in a wall that carries. It fills the opening, so the load goes straight down; take the leaf out and it is a way through.
+void leaf(const Kit& k, int u, int w, int floor) {
+    const auto& s = k.s;
+    k.p.box(PLAY, u, floor - 30, w, 30, s.era == Era::Masonry ? ink::FLAKE : s.metal).box(PLAY, u, floor - 32, w, 2, s.trim).box(PLAY, u, floor - 16, w, 1, ink::IRON).box(PLAY, u + w / 2, floor - 14, 1, 2, ink::BRASS);
+}
 void block(const Kit& k, const Block& b, uint64_t seed) {
     const int top = block_top(b), n = bays(b), low = base_of(b);
     if (!k.sees(b.u - 110, top - 120 - b.w / 2, b.w + 220, kDepth)) return;
     const auto& s = k.s;
     Rng r(seed);
     const int thick = s.era == Era::Concrete ? 8 : s.era == Era::Civic ? 5 : 6;                       // column seen behind the rooms
-    const auto bearing = [&](int i) { return i > 0 && i < n && (s.era == Era::Masonry ? i % 2 == 0 : s.era == Era::Civic ? i % 4 == 2 : i == n / 2 || i == n / 2 + 1); };
+    // Of the lines between the ends, one in every hundred-odd cells carries all the way down. The others only brace.
+    const int every = std::max(1, 118 * n / std::max(1, b.w));
+    const auto carries = [&](int i) { return i > 0 && i < n && i % every == 0 && n - i >= (every + 1) / 2; };
+    const auto bearing = [&](int i) { return i > 0 && i < n && (carries(i) || (s.era == Era::Masonry ? i % 2 == 0 : s.era == Era::Civic ? i % 4 == 2 : i == n / 2 || i == n / 2 + 1)); };
     k.p.clear(b.u, top, b.w, b.storeys * b.height);
     if (b.legs > 0) {                                                                                 // lifted off the ground on raking columns
         k.p.clear(b.u, low, b.w, b.legs);
@@ -582,12 +590,14 @@ void block(const Kit& k, const Block& b, uint64_t seed) {
             k.p.box(REAR, c - thick / 2, y, thick, h, s.frame).box(REAR, c - thick / 2, y, 1, h, s.trim);
             if (s.era == Era::Concrete) k.p.poly(REAR, {{c - 12.0, y + 8.0}, {c + 12.0, y + 8.0}, {c + 4.0, y + 18.0}, {c - 4.0, y + 18.0}}, s.frame);
             if (s.era == Era::Civic) k.p.line(REAR, c - 13, y + 7, c - 2, y + 20, 2, s.frame).line(REAR, c + 13, y + 7, c + 2, y + 20, 2, s.frame);
+            if (span > 1 && carries(i) && b.w > 190 && i == (n + 1) / 2) { k.p.box(PLAY, c - 5, y, 10, h, s.era == Era::Masonry ? s.wall : s.frame).box(PLAY, c - 5, y, 2, h, s.trim).box(PLAY, c - 9, y, 18, 5, s.trim).box(PLAY, c - 8, y + h - 7, 16, 7, s.plinth); continue; }      // too wide to roof in one
             if (!bearing(i) || span > 1) continue;
             // Lines that hold the building square. Each leaves a doorway: an arch, a braced portal, or a slot between walls.
             const int door = 31;
             if (s.era == Era::Masonry) { k.p.box(PLAY, c - 5, y, 10, h - door, ink::BRICK); for (int a = -5; a < 5; ++a) k.p.box(PLAY, c + a, y + h - door, 1, R(std::abs(a + 0.5) * 0.7), ink::DRESS); }
             else if (s.era == Era::Civic) k.p.box(PLAY, c - 2, y, 5, h - door, s.frame).line(PLAY, c, y + 9, c - 16, y + 8, 2, s.frame).line(PLAY, c - 13, y + 7, c - 2, y + 17, 3, s.brace).line(PLAY, c + 14, y + 7, c + 3, y + 17, 3, s.brace);
             else k.p.box(PLAY, c - 3, y, 6, h - door, s.slab);
+            if (carries(i)) leaf(k, s.era == Era::Masonry ? c - 5 : s.era == Era::Civic ? c - 2 : c - 3, s.era == Era::Masonry ? 10 : s.era == Era::Civic ? 5 : 6, y + h);
         }
         q += span;
     }
@@ -608,12 +618,12 @@ void block(const Kit& k, const Block& b, uint64_t seed) {
             k.p.box(PLAY, a, fl - b.height, t, b.height, s.era == Era::Concrete ? s.slab : s.wall);
             if (s.era == Era::Civic) k.p.box(PLAY, side ? a : a + t - 3, fl - b.height, 3, b.height, s.frame);           // steel inside, stone out
             if (q > 0 && q < b.hall) continue;
-            if (std::abs(ground - fl) < 7) k.p.clear(a, fl - door, t, door).box(PLAY, a - (side ? 0 : 2), fl - door - 4, t + 2, 4, s.trim);
+            if (std::abs(ground - fl) < 7) { leaf(k, a, t, fl); k.p.box(PLAY, a - (side ? 0 : 2), fl - door - 4, t + 2, 4, s.trim); }
             else if (fl < ground - 6 && (q > 0 || b.legs > 0)) k.p.box(PLAY, a + 1, fl - b.height + 13, t - 2, b.height - 26, ink::PANE).box(PLAY, a, fl - b.height + 10, t, 3, s.trim).box(PLAY, a, fl - 14, t, 2, s.trim);
         }
         const int t = wall_at(k, b, 0), a = side ? b.u + b.w - t : b.u;
         if (b.legs == 0) k.p.box(PLAY, a - (side ? 0 : 2), low - 8, t + 2, 8, s.plinth);
-        if (b.legs == 0 && std::abs(ground - low) < 7) k.p.clear(a - 2, low - 8, t + 4, 8);
+        if (b.legs == 0 && std::abs(ground - low) < 7) leaf(k, a, t, low);
         if (s.era == Era::Masonry && b.hall > 1 && b.legs == 0) {                                       // a tall wall leans on buttresses
             const int g = std::min(ground, low), hh = b.hall * b.height;
             if (g > low - hh * 2 / 3) k.p.poly(PLAY, {{side ? b.u + b.w + 0.0 : b.u + 0.0, low - hh * 0.8}, {side ? b.u + b.w + 6.0 : b.u - 6.0, low - hh * 0.66}, {side ? b.u + b.w + 14.0 : b.u - 14.0, g + 3.0}, {side ? b.u + b.w + 0.0 : b.u + 0.0, g + 3.0}}, s.wall).line(PLAY, side ? b.u + b.w + 0 : b.u, low - hh * 0.8, side ? b.u + b.w + 6 : b.u - 6, low - hh * 0.66, 3, s.trim);
@@ -629,6 +639,7 @@ void block(const Kit& k, const Block& b, uint64_t seed) {
             const int a = grid(b, i), e = grid(b, i + 1);
             if (s.era == Era::Masonry) for (int c = std::max(a, b.u + 7); c < std::min(e, b.u + b.w - 7); ++c) { const double v = (c + 0.5 - (a + e) / 2.0) / ((e - a) / 2.0); k.p.box(PLAY, c, bottom, 1, R(14 * (1 - std::sqrt(std::max(0.0, 1 - v * v)))), ink::BRICK); }
             if (i > 0) k.p.box(REAR, a - 5, bottom, 10, deep, s.dim).box(REAR, a - 5, bottom, 2, deep, s.trim);
+            if (carries(i)) { k.p.box(PLAY, a - 5, bottom, 10, deep, s.hold); leaf(k, a - 5, 10, bottom + deep); }
         }
         k.p.box(PLAY, b.u - 3, bottom + deep, b.w + 6, 9, s.slab).box(PLAY, b.u + 7, bottom + deep, b.w - 14, 2, s.lip).clear(b.u + 14, bottom - 9, 24, 23);
         ladder(k, REAR, b.u + 20, bottom - 8, deep + 8);

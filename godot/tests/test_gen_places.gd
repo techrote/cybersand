@@ -5,7 +5,7 @@ extends SceneTree
 const Places = preload("res://scripts/gen_places.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
-const WEST := "313fcd686220875b4331e4458a57da3fe80849c82172a0f9f1b0433101f5d543"
+const WEST := "fbf8e482af1d224dacdd0a3b5e630ee2e78fdcfc4306cb4741bb14fe7ac0f75c"
 var checks := 0
 var failures: Array[String] = []
 var host: Node

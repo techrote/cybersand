@@ -89,8 +89,10 @@ void draw_power(const Land& land, const Site& t, Canvas& c) {
         Hall h{m - want / 2, m + want / 2, f, high, Room::Turbine, Vault::Rough};
         if (sound_in(k, h.u0, h.u1, f - high - 30, f - high) < 0.75) { h.form = Vault::Arch; h.u0 = m - 120; h.u1 = m + 120; }
         hall(k, h, r.next());
-        tube(k, {static_cast<double>(q.basin1 - 6), bed + 34.0, h.u0 + 40.0, f - high * 0.6, 0}, 30, Use::Rope, r.next());
-        k.p.clear(q.basin1 - 12, bed + 6, 12, 28).box(REAR, q.basin1 - 12, bed + 6, 12, 28, ink::BASALT).box(PLAY, q.basin1 - 12, bed, 12, 6, ink::GRATE);
+        const int drop = std::clamp(q.basin1 - 26, h.u0 + 40, h.u1 - 60);                            // straight down from the lake to the machines
+        shaft(k, drop, bed + 14, f - high + 22, 20, false);
+        k.p.box(PLAY, drop - 5, bed + 8, 30, 6, s.slab).box(PLAY, drop + 3, bed, 14, 14, ink::GRATE);
+        k.p.box(REAR, drop + 4, bed + 14, 12, f - 74 - bed - 14, ink::BARE).box(REAR, drop + 5, bed + 14, 3, f - 74 - bed - 14, ink::EDGE);
         tube(k, {static_cast<double>(h.u1 - 4), static_cast<double>(f), static_cast<double>(q.foot + 24), static_cast<double>(q.floor), 0}, 42, Use::Rail, r.next());
         k.p.box(PLAY, q.foot + 4, q.floor - 62, 24, 64, s.hold).clear(q.foot + 4, q.floor - 42, 24, 42).box(REAR, q.foot + 4, q.floor - 42, 24, 42, s.back).box(PLAY, q.foot + 2, q.floor - 66, 28, 5, s.hold_cap).box(PLAY, q.foot + 4, q.floor, 24, 6, s.slab);
         shaft(k, q.brow - 40, q.top, f - high + 24, 28, true);

@@ -30,11 +30,8 @@ int best_floor(const Kit& k, int u0, int u1, int height, int lo, int hi) {
     }
     return best;
 }
-// The wall of a void: two steps back from the rock in front, so an opening always reads as one.
-P rock_back(const Kit& k, int u, int y) {
-    const P v = behind(bed_paint(k.land.geo(), fdiv(k.x(u), 6) * 6, fdiv(y, 6) * 6));
-    return v == ink::DEEP || v == ink::BASALT ? ink::MATTE : v == ink::PEAT || v == ink::SOOT ? ink::CHAR : ink::TAR;
-}
+// The wall of a void is the same bed further in. What marks the opening is its skin, sprayed on where people work.
+P rock_back(const Kit& k, int u, int y) { return behind(bed_paint(k.land.geo(), fdiv(k.x(u), 6) * 6, fdiv(y, 6) * 6)); }
 
 struct Path {                                          // the floor of a tunnel
     double u0, y0, u1, y1, bend = 0;
@@ -55,14 +52,25 @@ void tube(const Kit& k, const Path& p, int d, Use use, uint64_t seed) {
     const P ring = s.era == Era::Masonry ? ink::BRICK : s.era == Era::Civic ? ink::IRON : ink::CONC;
     int last = fdiv(a, step) - 5;
     bool loose = false;
+    // A long bore cuts the ground above it from the ground below. Every two hundred cells or so something is left across it:
+    // a pillar in an old working, elsewhere a bulkhead with a flood door. They carry, and they are easily taken out again.
+    const int doors = (b - a) / 210, thick = use == Use::Old ? 22 : 14;
+    const auto shut = [&](int u) { for (int i = 0; i < doors; ++i) { const int at = a + (b - a) * (2 * i + 1) / (2 * doors) + static_cast<int>(hash(seed, i, 0, 118) % 41) - 20; if (u >= at - thick / 2 && u < at + thick / 2) return u - at + thick / 2; } return -1; };
     for (int u = a; u < b; ++u) {
+        if (const int in = shut(u); in >= 0) {
+            const int y = line(u);
+            if (use == Use::Old) { k.p.box(REAR, u, y - d, 1, d, ink::COALROCK); continue; }
+            k.p.box(PLAY, u, y - d - 7, 1, d + 14, in < 3 || in >= thick - 3 ? s.hold_cap : s.hold);
+            if (in >= 3 && in < thick - 3) k.p.box(PLAY, u, y - 27, 1, 27, in == 3 || in == thick - 4 ? ink::HAZARD : s.metal).box(PLAY, u, y - 28, 1, 2, ink::IRON);
+            continue;
+        }
         const int i = fdiv(u, step), y = line(u), slope = std::abs(line(u + 1) - line(u - 1)) / 2;
         if (i != last) { last = i; loose = rung(i); }
         const int top = y - d + (loose || use == Use::Rail ? 0 : R(noise1(seed, u, 19, 96) * 2.4 + noise1(seed, u, 6, 97) * 1.2));
         const int t = loose ? 5 + 2 * slope : 0;
         const bool joint = fmod_(u, 13) == 0;
         if (t > 0) k.p.box(PLAY, u, top - t, 1, t, joint ? s.frame : ring).box(PLAY, u, y, 1, t, joint ? s.frame : ring);
-        else k.p.box(PLAY, u, y, 1, 3, use == Use::Old ? ink::HEARTH : ink::GABION);
+        else { k.p.box(PLAY, u, y, 1, 3, use == Use::Old ? ink::HEARTH : ink::GABION); if (use != Use::Old) k.p.box(PLAY, u, top - 2, 1, 2, ink::CONC); }
         k.p.clear(u, top, 1, y - top);
         for (int v = top; v < y; ++v) {
             const double h = (v + 0.5 - (top + y) / 2.0) / ((y - top) / 2.0);                     // the far side of a round bore is lit from the middle
@@ -172,6 +180,7 @@ void hall(const Kit& k, const Hall& h, uint64_t seed) {
             for (int u = R(a); u < R(b); ++u) { const double v = (u + 0.5 - c) / e; k.p.box(PLAY, u, top - 9, 1, 9 + R(24 * (1 - std::sqrt(std::max(0.0, 1 - v * v)))), body); }
             // The pier is a pair of legs with a way through: it carries, and the floor still runs on.
             if (i > 0) k.p.box(PLAY, R(a) - 8, top + 18, 16, h.height - 18 - 34, body).box(PLAY, R(a) - 11, top + 16, 22, 5, s.trim).box(REAR, R(a) - 8, f - 34, 16, 34, s.dim).box(REAR, R(a) - 8, f - 34, 4, 34, body).box(REAR, R(a) + 4, f - 34, 4, 34, body).box(PLAY, R(a) - 10, f, 20, 20, s.plinth);
+            if (i > 0 && i % 2 == 1) { k.p.box(PLAY, R(a) - 8, f - 34, 16, 34, body); leaf(k, R(a) - 8, 16, f); }         // every other one is shut, and takes the weight
         }
         k.p.box(PLAY, h.u0 - 10, top - 9, 10, h.height + 20, body).box(PLAY, h.u1, top - 9, 10, h.height + 20, body);
     } else {
@@ -179,6 +188,7 @@ void hall(const Kit& k, const Hall& h, uint64_t seed) {
         for (int i = 0; i <= n; ++i) {
             const int u = h.u0 + w * i / n;
             k.p.box(REAR, u - 3, top, 6, h.height, s.frame).box(REAR, u - 3, top, 2, h.height, s.trim).box(PLAY, u - 9, top, 18, 4, s.frame).box(PLAY, u - 5, top + 4, 10, 4, s.frame);
+            if (i > 0 && i < n && i % 3 == 0) k.p.box(PLAY, u - 3, top, 6, h.height, s.frame).box(PLAY, u - 3, top, 2, h.height, s.trim);
         }
         for (int u = h.u0; u < h.u1; u += 13) k.p.box(PLAY, u, top - 12, 3, 3, ink::RUST);
         for (const int e : {h.u0 - 9, h.u1}) { k.p.box(PLAY, e, top - 22, 9, h.height + 60, s.hold); for (int y = top + 10; y < f - 8; y += 30) k.p.box(PLAY, e + (e < h.u0 ? 7 : -1), y, 3, 6, ink::RUST); }
@@ -307,7 +317,7 @@ void rotunda(const Kit& k, int u, int w, int top, int storeys, int height, uint6
         for (int i = 0; i < 11; ++i) {
             const double v = -1 + (2.0 * i + 1) / 11, x = v * (1.5 - 0.5 * v * v), dw = 15 * std::sqrt(1 - x * x) + 2;
             const int c = u + w / 2 + R(x * w / 2);
-            if (dw > 5) window(k, REAR, c - R(dw / 2), y - height + 15, R(dw), height - 19, hash(seed, i, q, 110) % 3 == 0 ? ink::LIT : ink::AMBER);
+            if (dw > 5) window(k, REAR, c - R(dw / 2), y - height + 15, R(dw), height - 19, hash(seed, i, q, 110) % 7 == 0 ? ink::LIT : hash(seed, i, q, 110) % 3 == 0 ? ink::AMBER : ink::PANE);
         }
         if (q + 1 == storeys) break;
         const int ledge = r.in(20, 30);

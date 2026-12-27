@@ -18,6 +18,10 @@
 // off directly. Edges come out ragged, and only so many blocks come off at a step, so a wall
 // goes down with its building instead of blinking out.
 //
+// What covers a wall does not carry it. Behind a facade, or in solid ground, a wall holds on to the
+// frame around that cover: so a hole blown in a facade opens onto the room, and the room goes only
+// when what stood around it does. A blow that has to go through the cover first takes less wall.
+//
 // Values only: it reads one bit a cell for what stands, and gives back the cells of the layer
 // that changed and the pieces that came off. It never touches the World or the document.
 namespace cybersand {
@@ -69,7 +73,17 @@ public:
             for (auto y = std::max(0, r.y) / 8; y < static_cast<std::int32_t>(high_) && y * 8 < r.y + r.height; ++y)
                 for (auto x = std::max(0, r.x) / 8; x < static_cast<std::int32_t>(wide_) && x * 8 < r.x + r.width; ++x)
                     wall_[at(static_cast<std::uint32_t>(x), static_cast<std::uint32_t>(y))] |= kKept;
+        covered_.assign(n, 0U);
+        for (std::uint32_t by = 0; by < high_; ++by) for (std::uint32_t bx = 0; bx < wide_; ++bx) {
+            bool full = true;
+            for (std::uint32_t y = by - std::min(by, 1U); full && y <= std::min(high_ - 1U, by + 1U); ++y)
+                for (std::uint32_t x = bx - std::min(bx, 1U); full && x <= std::min(wide_ - 1U, bx + 1U); ++x) full = bearing_[at(x, y)] >= 60U;
+            covered_[at(bx, by)] = full;
+        }
+        const auto holds = holds_;
+        for (std::size_t b = 0; b < n; ++b) if (covered_[b] != 0U) holds_[b] = 0U;
         spread(first_);
+        holds_ = holds;
         return true;
     }
     void clear() { *this = LayerWear{}; }
@@ -104,7 +118,8 @@ public:
                 for (auto x = std::max<std::int64_t>(0, (h.x - reach) / 8); x <= std::min<std::int64_t>(wide_ - 1, (h.x + reach) / 8); ++x) {
                     const auto b = at(static_cast<std::uint32_t>(x), static_cast<std::uint32_t>(y));
                     const auto dx = static_cast<float>(x * 8 + 4 - h.x), dy = static_cast<float>(y * 8 + 4 - h.y);
-                    if (dx * dx + dy * dy <= h.radius * h.radius && may_go(b)) take(b);
+                    const auto reach_here = covered_[b] != 0U ? h.radius * 0.4F : h.radius;
+                    if (dx * dx + dy * dy <= reach_here * reach_here && may_go(b)) take(b);
                 }
         }
         hits_.clear();
@@ -223,7 +238,7 @@ private:
     }
 
     std::uint32_t width_{}, height_{}, wide_{}, high_{};
-    std::vector<std::uint8_t> layer_, wall_, bearing_, holds_, gone_, first_, now_;
+    std::vector<std::uint8_t> layer_, wall_, bearing_, holds_, gone_, first_, now_, covered_;
     std::vector<Tile> drawn_, stands_;
     std::vector<std::uint32_t> ring_, fresh_, redraw_;
     std::vector<Hit> hits_;

@@ -119,11 +119,11 @@ void casemates(const Kit& k, int face, int dir, int floor, int height, int deep,
         k.p.clear(a, top, w, floor - top);
         room(k, a, top, w, floor - top, use, r.next(), nullptr);
         if (s.era == Era::Masonry) for (int c = a; c < e; ++c) { const double v = (c + 0.5 - (a + e) / 2.0) / (w / 2.0); k.p.box(PLAY, c, top, 1, R(13 * (1 - std::sqrt(std::max(0.0, 1 - v * v)))), ink::BRICK); }
-        if (i + 1 < n) k.p.clear(e, floor - 31, t, 31).box(REAR, e, floor - 31, t, 31, s.dim);
+        if (i + 1 < n) leaf(k, e, t, floor);
     }
     // The face: a doorway or a window in the wall's own thickness, and a drip course over it.
     const int f = dir > 0 ? u : u + deep - t;
-    k.p.box(PLAY, f, floor - 14, t, 14, s.plinth).clear(f, floor - 32, t, 32).box(REAR, f, floor - 32, t, 32, ink::LIT).box(PLAY, f - 3, floor - 36, t + 6, 4, s.trim).box(PLAY, u, floor, deep, 2, s.lip).box(PLAY, u, floor + 2, deep, 6, s.slab);
+    k.p.box(PLAY, f, floor - 32, t, 32, ink::PANE).box(PLAY, f, floor - 17, t, 2, s.trim).box(REAR, f, floor - 32, t, 32, ink::LIT).box(PLAY, f - 3, floor - 36, t + 6, 4, s.trim).box(PLAY, u, floor, deep, 2, s.lip).box(PLAY, u, floor + 2, deep, 6, s.slab);
     const int back = dir > 0 ? u + deep : u;                                                              // drained behind, tied into the ground
     k.p.box(PLAY, dir > 0 ? back : back - 6, top - 4, 6, height + 8, ink::GABION);
     if (height > 40) k.p.line(PLAY, back, floor - 20, back + dir * 74, floor + 6, 2, ink::SCORED).line(PLAY, back + dir * 40, floor - 6, back + dir * 74, floor + 6, 6, s.slab);
