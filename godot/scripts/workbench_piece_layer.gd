@@ -173,6 +173,7 @@ func frame(mapping: Transform2D, running: bool) -> void:
 	if lighting != _lighting:
 		_lighting = lighting
 		_lighting_revision += 1
+	for layer: Node2D in rear_sections: layer.light(lighting.piece_light if lighting.piece_lamps else 0.0)
 	if _ink != null and _strength != lighting.piece_shadow:
 		_strength = lighting.piece_shadow
 		_ink.set_shader_parameter("strength",_strength)

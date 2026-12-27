@@ -469,6 +469,13 @@ func attach_sections(id: String, shadow: Texture2D, owners: Texture2D) -> Node2D
 	sections.align(_atmospheres[id].scale,_shift(id),_optics.classic_haze(id))
 	falling.only_unclaimed(owners)
 	_worn[id].sections = sections
+	if RenderingServer.get_rendering_device() != null:
+		if id=="scripted":
+			var lamps := Sections.fixture_lamps(falling._whole)
+			sections.add_child(lamps)
+			_worn[id].lamps = lamps
+		if _worn.has("scripted") and _worn.scripted.has("lamps"):
+			sections.carry_lights(_worn.scripted.lamps.get_texture())
 	return sections
 
 

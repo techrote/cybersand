@@ -10,6 +10,41 @@ var _sheet: Texture2D
 var _members: Dictionary = {}
 var _shift := Vector2.ZERO
 var _haze := 0.0
+var _strength := 0.0
+
+
+static func fixture_lamps(whole: CyberDepthLayerSurface) -> SubViewport:
+	var lamps := SubViewport.new()
+	lamps.world_2d = World2D.new()
+	lamps.disable_3d = true
+	lamps.transparent_bg = true
+	lamps.use_hdr_2d = true
+	lamps.size = whole.native_size/16
+	lamps.render_target_update_mode = SubViewport.UPDATE_ONCE
+	var sample := ColorRect.new()
+	sample.size = lamps.size
+	var measure := ShaderMaterial.new()
+	measure.shader = preload("res://shaders/strata_fixture_lamps.gdshader")
+	measure.set_shader_parameter("cells",whole.cell_texture)
+	measure.set_shader_parameter("shading",ImageTexture.create_from_image(CyberMaterialShading.create_image()))
+	measure.set_shader_parameter("look_lut",whole._material.get_shader_parameter("finish_lut"))
+	measure.set_shader_parameter("dressed",whole._material.get_shader_parameter("finish_enabled"))
+	measure.set_shader_parameter("finishes",whole._material.get_shader_parameter("finish_texture"))
+	sample.material = measure
+	lamps.add_child(sample)
+	return lamps
+
+
+func carry_lights(tiles: Texture2D) -> void:
+	_stock.set_shader_parameter("lamps",tiles)
+	for face: Dictionary in _members.values(): face.node.material.set_shader_parameter("lamps",tiles)
+
+
+func light(strength: float) -> void:
+	if _strength == strength: return
+	_strength = strength
+	_stock.set_shader_parameter("strength",strength)
+	for face: Dictionary in _members.values(): face.node.material.set_shader_parameter("strength",strength)
 
 
 func mount(whole: CyberDepthLayerSurface, shadow: Texture2D, owners: Texture2D) -> void:
