@@ -182,16 +182,33 @@ edge gives the panel a pivot. The median surviving contact can be off-centre
 when a seam has a hole. A broad connection holds a sheet longer. If a later
 cut takes that attachment, its turn ends the swing early. Spin carries into
 flight. Thin skins catch air, so pieces released together can separate on the
-way down. An isolated panel drops straight away. Haze and drawing order
-follow the layer. A rear face can pass behind moving wreckage. The body
-casts an edge onto that face without making the scenery a collider.
+way down. An isolated panel drops straight away.
 
-Glass settles faster than timber and sheet. Up to three impact flecks share
-the same mesh. The ledge estimate can go stale, so the fading chips at the
-foot of the piece also check for attached paint underneath. Turning off
-**Back walls** clears them. Each participating plane reuses 1,024 visual
-slots. Oldest flights can be replaced during heavy collapse. Pausing stops
-flight time while a camera change still moves every plane.
+The two sides of a torn sheet can fold to different angles along a crease.
+The projected width and reflected light change together. Glass and timber
+tip without this central fold. The front keeps the painted surface at its
+original cell coordinates. The lip and thickness draw from the bare material
+of each cell, even on a panel made of several materials. Haze, parallax and
+drawing order follow the layer.
+
+Where Workbench draws moving Play bodies with the material shader, a single
+transparent viewport at world resolution holds their silhouettes. It shares
+their current textures and interpolated poses. The falling layers project
+those shapes onto the moving paint, including the holes left by a cut.
+Changing **Shadow** affects the projection. The fallback flat pictures
+do not supply this mask. The mask stays on the GPU and has no effect on
+support, mass, motion or the document. A beam can pass in front of a
+plate without knocking it aside.
+
+On impact the face tips and flattens against the estimated ledge. Glass
+crumbles faster than timber and sheet. Up to three flecks share the same
+mesh. A ledge can be lost during flight, so a fading remnant needs attached
+paint under its translated centre. This is a visual estimate. Pieces can
+overlap one another in the pile and they never stack as physical debris.
+Turning off **Back walls** clears the remnants and retires the shadow map.
+Each participating plane reuses 1,024 visual slots. Oldest flights can
+be replaced during heavy collapse. Pausing stops flight time while a
+camera change still moves every plane.
 
 The 27 December 2026 candidate compared a scripted Tide Mill release in
 Windows Godot 4.7 Forward+ on a TITAN RTX at 1600 × 900 with native
@@ -221,6 +238,55 @@ shadow at 0 and 0.8. The lower edge of the tilted tank now reads separately
 from the torn green plates. Both views kept the original cutouts. This
 checks the draw order and silhouette. It does not imply physical contact
 between rear layers and Play.
+
+### Following one section through the fall
+
+On 27 December 2026, matched scripted runs compared `03ac349da2` with
+`f224555b3c` in Windows Godot 4.7 `5b4e0cb0f`, Vulkan Forward+ on a
+TITAN RTX, lit at 1600 × 900 with native SHA-256
+`c51bdf92d3a15862e26cc2d0fb5cef6e56f453bb870fdfcb622a31bacfcea4f9`.
+The source runner used `--disable-vsync --resolution 1600x900` and
+`-- --lighting --desk --pilot-by-instance`. A local driver extending
+`test_workbench_worlds.gd` opened the installed Tide Mill. It used
+14-cell blasts at (1024,498), (1024,262), (781,828), (1346,623)
+and (1556,623), with the turn offsets below. It invoked **Again** after
+420 turns from the second blast. All five films include the reset with
+two art receipts, pilot 1 and zero broken or loose pieces. FFmpeg
+`gfxcapture` recorded the window with wall-clock timestamps at up to
+60 frames/s, `libx264` and variable frame rate. No readback from the
+game or time scaling was used in those films.
+
+- In the 480 × 270 close view, follow the **SLUICE** lettering down
+  into the dock. The camera moves from (784,545) to (784,989) over
+  offsets 155 to 254. The 48 × 16 panel at (960,680) started turning
+  at offset 94 with three right-edge contacts. Its finish turned
+  behind the tank. Play water hides its final contact at the dock.
+- For a visible landing, stay at (1212,448) at the same zoom. Watch
+  the outside pipe just right of the east tower. The 16 × 32 section
+  at (1568,584) released at offset 157 without a surviving fastener.
+  It turned past the lit upright, tipped against the rail at row 699
+  after an 83-cell clearance and settled among the short strips there.
+  The full map remained active in all views.
+
+| Source and view | Slowest second, turns/s | Frame p95, ms | Longest frame, ms | Peak rear slots | Broken / loose |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Before, close | 29.6 | 33.1 | 54.6 | 1,029 | 134 / 16 |
+| After, close | 34.4 | 28.3 | 45.5 | 1,030 | 143 / 17 |
+| Before, Overview | 31.4 | 31.0 | 55.0 | 1,029 | 134 / 16 |
+| After, Overview | 32.1 | 29.3 | 55.7 | 1,029 | 134 / 16 |
+| After, east pipe | 31.5 | 31.2 | 49.3 | 1,029 | 134 / 16 |
+
+These are intervals between game process frames during the 420 turns,
+excluding reset. An intermediate pass reached 70.0 ms. The release path
+now stores contact samples in bits, draws only the occupied range of
+slots and avoids rebinding unchanged light maps on every shard. Both
+matched views still peaked at offset 150, after the second east blast,
+as loose bodies rose from 13 to 16 with 660 rear slots unchanged.
+The asynchronous handoff and the different close outcomes preclude
+attributing a speedup to an individual change. Focused headless runs of
+`test_strata_folding_edge.gd` and `test_workbench_back_walls.gd` passed
+86 and 24 checks respectively, including every subset of five contacts
+in both cell formats and shadow retirement when mending the layers.
 
 ## Do gas and powder explode?
 
