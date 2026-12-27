@@ -101,8 +101,11 @@ func exercise() -> bool:
 	if not check(hot.shield>0 and hot.oil==0 and gap.oil==receipts[1].oil,"Fired lining and working vs broken feed"): return false
 	if not check(hot.fuel==0 and gap.char>0 and wet.fuel==receipts[2].fuel and wet.water>0,"Spread, carbonised face and wet arrest"): return false
 	var old: int = host.last_uploaded_world_generation
-	if not check(ui.restore_start(),"Restore"): return false
+	var nav: Control = ui.navigator
+	if not check(nav.restore_button.is_visible_in_tree() and nav._isolate.text == "Show tools","Reset and tool recovery have distinct buttons"): return false
+	nav.restore_button.pressed.emit()
 	if not await until(func() -> bool: return still() and old!=host.last_uploaded_world_generation,"New start"): return false
+	if not check(native_tick()==0 and host.paused,"Reset the simulation clock and pause"): return false
 	if not check(ui.paint_editor.commit_cells(PackedInt32Array([479,220,303,479,221,303]),"Repair kiln shelf"),"Patch with stock"): return false
 	if not await until(still,"Apply two-cell repair"): return false
 	if not check(ui.toggle_pause(),"Re-fire"): return false

@@ -55,6 +55,7 @@ var _step: Button
 var _playtest: Button
 var _break: Button
 var _isolate: Button
+var restore_button: Button
 var _cancel: Button
 var _message: Button
 var _more := MenuButton.new()
@@ -214,6 +215,8 @@ func _build() -> void:
 	maps = _button(bar,"Maps",_invoke.bind("yard.playbook"),"Playbook · Browse maps and replay challenges.",MINT)
 	_drive = _button(bar,"Play  P",_invoke.bind("simulation.pause"),"Play or pause [P]",AMBER)
 	_step = _button(bar,"Step",_invoke.bind("simulation.step"),"Advance one physical step [.]")
+	restore_button = _button(bar,"Restore start",_restore_authored,
+		"Discard the live run and return to the paused authored start.",AMBER)
 	_cancel = _button(bar,"Stop",_invoke.bind("tools.stop"),"Cancel the active tool",WARN)
 	_menu(route_menu,"Build ▾","Switch editor or show the controls",_build_menu)
 	for id: String in ["paint","scene","kits","drive","course","layers"]:
@@ -278,10 +281,19 @@ func _menu_go(id: int, p: PopupMenu) -> void:
 	var cb: Variant = p.get_item_metadata(id)
 	if cb is Callable and cb.is_valid(): cb.call_deferred()
 
+func _restore_authored() -> void:
+	if _blocked():
+		wb.refuse("Finish or cancel the active gesture before restoring the start.")
+		return
+	wb.restore_start()
+
+
 func _desk(p: PopupMenu) -> void:
 	p.clear()
 	_link(p,"Commands     Ctrl+K",wb.actions.open_palette)
 	_link(p,"Playbook · Maps…",_invoke.bind("yard.playbook"),maps.tooltip_text)
+	if not restore_button.visible:
+		_link(p,"Restore start",_restore_authored,restore_button.tooltip_text)
 	_link(p,"Show full controls",goto.bind("shelf"))
 	_link(p,"Context strip",toggle_context,"",int(context))
 	_link(p,"Full toolbar",set_compact.bind(false))
@@ -392,7 +404,8 @@ func reflow() -> void:
 	_step.visible = not layout.canvas_only
 	labs.visible = not layout.canvas_only
 	_more.visible = not layout.canvas_only
-	_isolate.text = "Restore" if layout.canvas_only else "Canvas"
+	_isolate.text = "Show tools" if layout.canvas_only else "Canvas"
+	restore_button.visible = space >= (500 if layout.canvas_only else 1420)
 	strip.visible = context and not layout.canvas_only
 	var widths := {"plane":81,"brush":141,"actor":166,"water":124,"area":88,"tick":84}
 	for k: String in widths:

@@ -43,7 +43,9 @@ The lava-facing Fireclay fires into Heat Shield Tile. Heat crosses the
 seven-cell shelf in 01 and ignites the oil beyond the partition. The split
 in 02 leaves its oil intact. In 03 the wet pad protects the timber.
 
-Press **Restore** and pause. Zoom into the centre of 02. Open **Paint**,
+Press **Restore start**. On narrower screens use **Desk → Restore start**.
+In Canvas, **Show tools** only brings back the interface.
+Zoom into the centre of 02. Open **Paint**,
 search for **303** and draw a one-column rectangle from (479,220) to
 (479,221) on Play. The rulers show cell coordinates. Press **P** again.
 Both oil bays should now light. The water control still holds.
@@ -73,7 +75,7 @@ Mortar. A permanently flooded joint stays wet.
 
 ## What can I make in Stockworks?
 
-Start paused. **P** runs the plant. **Restore** brings back its loaded
+Start paused. **P** runs the plant. **Restore start** brings back its loaded
 hoppers, unbroken interlock and initial beds. These five stations share
 one editable 1536 × 896 map. The signs and arrows are scenery. The loads,
 probes and screens are Play cells. There is no pilot to steer.
