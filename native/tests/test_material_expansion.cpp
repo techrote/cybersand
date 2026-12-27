@@ -119,6 +119,65 @@ void conservation() {
     auto b = world(); fill(b, 20, 20, 10, 1, Material::Metal); fill(b, 20, 21, 1, 6, Material::Metal); fill(b, 29, 21, 1, 6, Material::Metal); fill(b, 20, 27, 10, 1, Material::Metal); b.set(24, 20, Material::ChargeBank); b.set(24, 19, Material::PulseCell); run(b, 1500);
     CHECK(b.stored_state_a(24, 20) <= 192);
 }
+void exposed_materials() {
+    // The flame begins beside a one-cell edge with seven empty neighbours.
+    // Compare across translations. A fire on one side must not tunnel through a wall.
+    int caught = 0, lost = 0;
+    for (int offset = 0; offset < 12; ++offset) {
+        auto w = world();
+        fill(w, 8 + offset, 30, 16, 1, Material::Wood);
+        w.set(7 + offset, 30, Material::Fire);
+        fill(w, 24 + offset, 0, 2, 64, Material::RedBrick);
+        fill(w, 26 + offset, 30, 8, 1, Material::Wood);
+        run(w, 96);
+        caught += w.stored_state_b(8 + offset, 30) != 0;
+        run(w, 600);
+        lost += 24 - count(w, Material::Wood);
+        for (int x = 26 + offset; x < 34 + offset; ++x)
+            CHECK(w.get(x, 30) == Material::Wood && w.stored_state_b(x, 30) == 0);
+    }
+    CHECK(caught >= 9 && lost >= 144);
+    for (auto liquid : {Material::Water, Material::Brine}) {
+        auto w = world();
+        fill(w, 12, 29, 6, 3, Material::Wall);
+        CHECK(w.set_cell_state(14, 30, Material::Wood, 0, 96));
+        w.set(15, 30, liquid);
+        run(w, 12);
+        CHECK(w.get(14, 30) == Material::CharredTimber && w.stored_state_b(14, 30) == 0 &&
+              w.stored_state_a(14, 30) != 0);
+        w.set(15, 30, Material::Fire);
+        run(w, 32);
+        CHECK(w.stored_state_b(14, 30) == 0);
+    }
+    for (auto floor : {Material::Concrete, Material::Firebrick}) {
+        auto w = world();
+        fill(w, 0, 44, 64, 1, floor);
+        fill(w, 10, 43, 44, 1, Material::Lava);
+        w.set(9, 43, Material::Wall); w.set(54, 43, Material::Wall);
+        run(w, 500);
+        CHECK(count(w, floor == Material::Concrete ? Material::GraniteBlock : Material::Lava) == 44);
+    }
+    const auto corrosion = [](Material floor) {
+        auto w = world();
+        fill(w, 9, 18, 46, 22, Material::GlazedLining);
+        fill(w, 10, 20, 44, 19, floor);
+        fill(w, 10, 19, 44, 1, Material::Acid);
+        run(w, 500);
+        return 44 * 19 - count(w, floor);
+    };
+    CHECK(corrosion(Material::ChemicalGlass) == 0);
+    const auto reinforced = corrosion(Material::ReinforcedConcrete);
+    const auto plain = corrosion(Material::Concrete);
+    const auto brick = corrosion(Material::RedBrick);
+    CHECK(reinforced > 0 && reinforced < plain && plain < brick && brick < corrosion(Material::PackedEarth));
+    auto seam = world();
+    fill(seam, 12, 28, 8, 3, Material::ChemicalGlass);
+    fill(seam, 15, 29, 2, 1, Material::Acid);
+    seam.set(15, 30, Material::Wood);
+    fill(seam, 0, 40, 64, 1, Material::Wall);
+    run(seam, 240);
+    CHECK(seam.get(15, 30) != Material::Wood && count(seam, Material::ChemicalGlass) == 21);
+}
 void acid_and_rest() {
     auto w = world(); fill(w, 10, 30, 30, 10, Material::GlazedLining); fill(w, 14, 26, 20, 10, Material::Acid); run(w, 600); CHECK(count(w, Material::GlazedLining) == 300 - 20 * 6);
     // idle cells sleep: a wall of every fixed addition does no work and changes nothing
@@ -126,4 +185,4 @@ void acid_and_rest() {
     run(i, 64); const auto stats = i.tick(); CHECK(stats.active_blocks_after == 0 && stats.moved_cells == 0);
 }
 }  // namespace
-int main() { looks(); signals_and_gates(); conservation(); acid_and_rest(); std::printf("MATERIAL_EXPANSION: %d checks, %d failures\n", checks, failures); return failures != 0; }
+int main() { looks(); signals_and_gates(); conservation(); exposed_materials(); acid_and_rest(); std::printf("MATERIAL_EXPANSION: %d checks, %d failures\n", checks, failures); return failures != 0; }

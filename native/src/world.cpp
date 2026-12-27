@@ -119,7 +119,7 @@ constexpr auto kMaterialKernels = [] {
 // and how much later each deeper layer sets (REACTION-QUALITY-22).
 constexpr std::uint8_t kSparkCharge = 96;
 // A flame touching something it can still light leaves it on one tick in this many.
-constexpr unsigned kFlameHold = 12;
+constexpr unsigned kFlameHold = 32;
 constexpr std::uint8_t kMeltHeatReach = 22;
 constexpr std::uint16_t kMeltLayerLag = 10;
 

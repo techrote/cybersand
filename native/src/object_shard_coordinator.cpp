@@ -7184,7 +7184,8 @@ void Coordinator::advance_acid() {
         const Payload empty{Material::Empty,0,0,before.temperature};
         if (target->validate_cell_write(cell,empty,Role::Empty,tick)!=Outcome::Accepted ||
             !journal.can_observe(1,0)) continue;
-        const auto remaining=chemistry::acid_remaining(source.state_a);
+        if (chemistry::random(tick, x, y, 41U) > chemistry::corrosion(before.material).threshold) continue;
+        const auto remaining=chemistry::acid_remaining(source.state_a, before.material);
         const Payload after{remaining ? Material::Acid : Material::Empty,remaining,0,source.temperature};
         // Both payloads have been reserved/validated. World retains authority
         // over its source tuple and quantity ledger; the no-fail shard write

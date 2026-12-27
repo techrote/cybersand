@@ -383,10 +383,13 @@ case RuleKernel::RenaissanceExotic: {
             if (target) {
                 // Every bite costs one unit and shares the rest: reach is finite.
                 const auto pool = static_cast<std::uint16_t>(energy - 1U);
-                const auto child = static_cast<std::uint16_t>(pool / 2U);
-                changed = write_kernel_cell(target->first, target->second,
-                    material, child, 0, effects) || changed;
-                return write_kernel_cell(x, y, material, static_cast<std::uint16_t>(pool - child), 0, effects) || changed;
+                // A thick door leaves the parent boxed in by its own spent cells.
+                // Send the larger share ahead rather than stranding half behind.
+                const auto child = static_cast<std::uint16_t>((pool * 7U + 7U) / 8U);
+                if (!write_kernel_cell(target->first, target->second, material, child, 0, effects))
+                    return changed;
+                (void)write_kernel_cell(x, y, material, static_cast<std::uint16_t>(pool - child), 0, effects);
+                return true;
             }
         }
         return flow_as_yielding_liquid(312U) || changed;

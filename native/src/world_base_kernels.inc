@@ -78,14 +78,31 @@
             if (temporal_lane_due(material_lifecycle::kFireContactPeriod, 10U) && (object_shard_mutations_ == nullptr ||
                 !object_shard_mutations_->external_fire_claimed(x, y, tick_index_))) {
                 const auto sample_index = deterministic_random(x, y, 10U);
-                const auto [sample_x, sample_y] = neighbour(sample_index);
-                // Dust, Seed and Gunpowder flash by their own contact law; the ambient
-                // sample keeps its old, slower lane for them.
-                if (is_combustible(cursor.visible(sample_x, sample_y)) || slow_interaction_due(10U))
+                auto [sample_x, sample_y] = neighbour(sample_index);
+                // A flame at the end of a beam normally samples air in seven directions.
+                // Give one unlit, dry neighbour the opportunity instead. Keep the old
+                // direct sample for flash powders and drying. Never light two cells.
+                const bool flash = slow_interaction_due(10U);
+                const bool drying_due = temporal_lane_due(40U, 10U);
+                const auto is_doused = [&](auto nx, auto ny) {
+                    return material_definition(cursor.visible(nx, ny)).kernel == RuleKernel::Combustible &&
+                           material_lifecycle::damp_of(state_a(nx, ny)) != 0U;
+                };
+                if (!flash && !(drying_due && is_combustible(cursor.visible(sample_x, sample_y)))) {
+                    for (unsigned i = 0; i < kMooreNeighbours.size(); ++i) {
+                        const auto [nx, ny] = neighbour(sample_index + i);
+                        if (!is_combustible(cursor.visible(nx, ny)) || state_b(nx, ny) != 0U ||
+                            is_doused(nx, ny)) continue;
+                        sample_x = nx; sample_y = ny;
+                        break;
+                    }
+                }
+                if (flash || (is_combustible(cursor.visible(sample_x, sample_y)) &&
+                        (drying_due || !is_doused(sample_x, sample_y))))
                     changed = offer_fire(sample_x, sample_y, 240) || changed;
                 // An open flame dries doused timber faster than a neighbour that merely
                 // burns, so a second fire can win it back; a pour still holds the first.
-                for (int extra = 0; extra < 3 && material_definition(cursor.visible(sample_x, sample_y)).kernel ==
+                for (int extra = 0; drying_due && extra < 3 && material_definition(cursor.visible(sample_x, sample_y)).kernel ==
                          RuleKernel::Combustible && state_b(sample_x, sample_y) == 0U &&
                          material_lifecycle::damp_of(state_a(sample_x, sample_y)) != 0U; ++extra)
                     changed = offer_fire(sample_x, sample_y, 240) || changed;
@@ -385,6 +402,20 @@
             if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
             if (try_move(material, x, y, x - direction, y + 1, true, effects)) return true;
             if (lateral_due(material,x,y,effects) && try_lateral(material,x,y,direction,true,effects)) return true;
+            const auto rate = material_lifecycle::cooling_rate(cursor.visible(x, y + 1));
+            if (rate != 0U && cursor.visible(x, y - 1) == Material::Empty) {
+                if (!thermal_change_due) {
+                    keep_cell_active(x, y, effects);
+                    return changed;
+                }
+                const auto cooled = state_a(x, y) + rate;
+                if (cooled >= 160U)
+                    return write_kernel_cell(x, y, Material::GraniteBlock, 0, 0, effects);
+                return write_kernel_cell(x, y, material, static_cast<std::uint16_t>(cooled), 0, effects);
+            }
+            // A spill covered by fresh melt heats back up. Never debit a neighbour.
+            if (state_a(x, y) != 0U && cursor.visible(x, y - 1) == Material::Lava)
+                return write_kernel_cell(x, y, material, 0, 0, effects);
             return changed;
         }
 
@@ -420,7 +451,9 @@
                     object_shard_mutations_->stage_acid(x,y,tick_index_,direction_index);
                 return false;
             }
-            const auto remaining=material_lifecycle::acid_remaining(strength);
+            if (deterministic_random(x, y, 41U) > material_lifecycle::corrosion(target).threshold)
+                return false;
+            const auto remaining=material_lifecycle::acid_remaining(strength, target);
             bool changed = write_kernel_cell(target_x, target_y, Material::Empty, 0, 0, effects);
             changed = write_kernel_cell(x, y, remaining == 0U ? Material::Empty : Material::Acid,
                                  remaining, 0, effects) ||
