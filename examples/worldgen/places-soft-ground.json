@@ -1,0 +1,49 @@
+{
+  "candidate": "places",
+  "places": {
+    "cladding": 0.5,
+    "depth": 0.5,
+    "districts": {
+      "0": {
+        "family": "wild",
+        "form": "gorge"
+      },
+      "1": {
+        "era": "masonry",
+        "family": "harbour",
+        "form": "dry-dock"
+      },
+      "2": {
+        "era": "concrete",
+        "family": "buried",
+        "form": "court"
+      }
+    },
+    "eras": {
+      "civic": 1.0,
+      "concrete": 1.0,
+      "masonry": 1.0
+    },
+    "families": {
+      "buried": 1.0,
+      "colliery": 0.8,
+      "crossing": 0.8,
+      "harbour": 0.8,
+      "hillside": 1.0,
+      "power": 1.0,
+      "waterworks": 1.0,
+      "wild": 0.4
+    },
+    "mixing": 1.0,
+    "relief": 1.0,
+    "rock": 0.0,
+    "scale": 1.0,
+    "skyline": 1.0,
+    "water": 1.0,
+    "wear": 0.5,
+    "width": 4096,
+    "x": 0
+  },
+  "schema": 5,
+  "seed": 1
+}

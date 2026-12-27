@@ -5701,6 +5701,7 @@ static func retained_overrun_usec(late_usec: int, interval_usec: int, running_ca
 # then, at most eight times a second while running; a stale number is never drawn over a
 # different material, so a short wait is invisible.
 var _finish_plane := PackedByteArray()
+var _finish_extent := Vector2i.ZERO
 var _finish_serial: int = 0
 var _finish_source := Vector2i(-1,-1)
 var _finish_copied_usec: int = 0
@@ -5715,6 +5716,7 @@ func _capture_finishes(now_usec: int) -> void:
 	if source.y > 0: plane = _world.refresh_finish_plane() if _world.has_method(&"refresh_finish_plane") else _world.copy_finish_plane()
 	if plane.is_empty() and _finish_plane.is_empty(): return
 	_finish_plane = plane
+	_finish_extent = _workbench_extent if _workbench_extent != Vector2i.ZERO else Vector2i(CyberCellWorld.WORLD_WIDTH,CyberCellWorld.WORLD_HEIGHT)
 	_finish_serial += 1
 
 
@@ -6103,6 +6105,7 @@ func _compose_snapshot(worker_step_time_ms: float, paused: bool, render_snapshot
 	_capture_finishes(now_usec)
 	snapshot.finish_serial = _finish_serial
 	snapshot.finish_plane = _finish_plane
+	snapshot.finish_extent = _finish_extent
 	snapshot.simulation_world_revision = int(_world.revision)
 	snapshot.hard_surface_revision = _snapshot_hard_surface_revision
 	snapshot.cells = _snapshot_cells

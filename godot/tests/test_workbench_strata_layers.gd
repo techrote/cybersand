@@ -148,10 +148,10 @@ func _run() -> void:
 	var replacement_read := Document.read_named(name)
 	expect(replacement_read.get("layered", false), "replacement scene cannot reopen: " + str(replacement_read.get("error", "")))
 	var material_bytes := PackedByteArray()
-	material_bytes.resize(512 * 512 * 2)
+	material_bytes.resize(512 * 512 * 3)
 	material_bytes.fill(0)
 	material_bytes.encode_u16(0, 13)
-	var baseline := {"schema": 1, "extent": Vector2i(512, 512), "cells": material_bytes,
+	var baseline := {"schema": 2, "extent": Vector2i(512, 512), "cells": material_bytes,
 		"sha256": GeneratedMaps.digest(material_bytes)}
 	expect(Document.write_named(name, setup, {}, baseline, owner.document()).is_empty(), "GEN-008 authored baseline could not be wrapped")
 	var baseline_read := Document.read_named(name)

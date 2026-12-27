@@ -51,8 +51,8 @@ func round_trip(doc: Dictionary, kind: String) -> void:
 			result = Layers.read_named(label)
 		"baseline":
 			var plane := PackedByteArray()
-			plane.resize(size.x*size.y*2)
-			error = Baseline.write_named(label,doc,{"schema":1,"extent":size,"cells":plane,
+			plane.resize(size.x*size.y*3)
+			error = Baseline.write_named(label,doc,{"schema":Baseline.VERSION,"extent":size,"cells":plane,
 				"sha256":Generated.digest(plane)})
 			result = Baseline.read_named(label)
 		"generated":

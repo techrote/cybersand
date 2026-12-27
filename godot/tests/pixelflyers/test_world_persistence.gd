@@ -23,18 +23,18 @@ func check(value: bool, label: String) -> bool:
 func roundtrip(extent: Vector2i) -> void:
 	var started := Time.get_ticks_usec()
 	var cells := PackedByteArray()
-	if not check(cells.resize(extent.x*extent.y*2)==OK,"allocate exact principal material plane "+str(extent)): return
+	if not check(cells.resize(extent.x*extent.y*3)==OK,"allocate exact principal material plane "+str(extent)): return
 	cells.fill(0)
 	# Supported native IDs at both row boundaries and every remote corner.
 	for material: int in 132:
-		if material!=10: cells.encode_u16(material*2,material)
-	cells.encode_u16((extent.x-1)*2,107)
-	cells.encode_u16(extent.x*2,13)
-	cells.encode_u16((extent.x*int(extent.y/2)+int(extent.x/2))*2,3)
-	cells.encode_u16(((extent.y-1)*extent.x)*2,58)
-	cells.encode_u16((extent.x*extent.y-1)*2,131)
+		if material!=10: cells.encode_u16(material*3,material)
+	cells.encode_u16((extent.x-1)*3,107)
+	cells.encode_u16(extent.x*3,13)
+	cells.encode_u16((extent.x*int(extent.y/2)+int(extent.x/2))*3,3)
+	cells.encode_u16(((extent.y-1)*extent.x)*3,58)
+	cells.encode_u16((extent.x*extent.y-1)*3,131)
 	var digest := Generated.digest(cells)
-	var capture := {"ok":true,"schema":1,"extent":extent,"cells":cells,"sha256":digest}
+	var capture := {"ok":true,"schema":Baseline.VERSION,"extent":extent,"cells":cells,"sha256":digest}
 	var staged: Dictionary = Baseline.stage(capture,extent)
 	if not check(staged.has("baseline"),"native validator admits principal canonical plane "+str(extent)): return
 	var setup := Setup.fresh(bridge.default_liquid_policy(),extent)
@@ -51,11 +51,11 @@ func roundtrip(extent: Vector2i) -> void:
 	var file_bytes := file.get_length()
 	var header := file.get_buffer(52)
 	var manifest_bytes := int(header.decode_u32(12))
-	check(header.slice(0,8)==PackedByteArray([67,89,83,70,76,65,84,0]) and header.decode_u32(8)==1,
+	check(header.slice(0,8)==PackedByteArray([67,89,83,70,76,65,84,0]) and header.decode_u32(8)==Baseline.VERSION,
 		"principal container has unchanged versioned binary header")
-	check(int(header.decode_u32(16))==16777216 and file_bytes==52+manifest_bytes+16777216,
-		"eight-million-cell principal payload remains exactly sixteen MiB plus bounded manifest")
-	file.seek(file_bytes-2)
+	check(int(header.decode_u32(16))==25165824 and file_bytes==52+manifest_bytes+25165824,
+		"eight-million-cell principal payload is exactly twenty-four MiB plus bounded manifest")
+	file.seek(file_bytes-3)
 	check(file.get_buffer(2).decode_u16(0)==131,"far final material cell is present in actual little-endian file")
 	file.close()
 	var file_sha := FileAccess.get_sha256(Setup._path(label))
@@ -66,8 +66,8 @@ func roundtrip(extent: Vector2i) -> void:
 	check(loaded.baseline.extent==extent and Setup.extent_of(loaded.setup)==extent,"saved canvas dimensions reopen unchanged")
 	check(loaded.baseline.cells==cells and loaded.baseline.sha256==digest,"all principal material identities and checksum survive binary roundtrip")
 	check(loaded.setup==setup,"ordered authoring overlays and erasure survive the large baseline")
-	check(loaded.baseline.cells.decode_u16((extent.x-1)*2)==107 and loaded.baseline.cells.decode_u16(extent.x*2)==13 \
-		and loaded.baseline.cells.decode_u16((extent.x*extent.y-1)*2)==131,
+	check(loaded.baseline.cells.decode_u16((extent.x-1)*3)==107 and loaded.baseline.cells.decode_u16(extent.x*3)==13 \
+		and loaded.baseline.cells.decode_u16((extent.x*extent.y-1)*3)==131,
 		"principal row boundaries and distant final cell retain exact identities")
 	var invalid := setup.duplicate(true)
 	invalid.extent = [8192,8192]

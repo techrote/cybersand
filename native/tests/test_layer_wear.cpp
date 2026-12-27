@@ -101,6 +101,18 @@ int main() {
         const std::array<std::span<const std::uint8_t>, 1> wrong{std::span<const std::uint8_t>(far).first(10)};
         CHECK(!wear.begin(W, H, drawn.tiles, drawn.layer, {}, wrong));
     }
+    { // A facade hides a room; it does not hold it up. A hole in it opens onto the room, and the room goes with the house.
+        auto fronted = drawn; fronted.solid(200, 60, 96, 180);
+        LayerWear wear; CHECK(wear.begin(W, H, fronted.tiles, fronted.layer, {})); Seen seen{fronted.layer};
+        auto now = fronted; now.solid(224, 110, 48, 48, false);
+        wear.hit(248, 134, 24.F);
+        for (int i = 0; i < 40; ++i) apply(seen, wear.step(now.tiles, 64U));
+        CHECK(left(seen, 224, 110, 48, 48) > 48U * 48U * 6U / 10U);
+        CHECK(left(seen, 224, 110, 48, 48) < 48U * 48U);         // The blow still marks it.
+        now.solid(200, 60, 96, 180, false);
+        for (int i = 0; i < 200; ++i) apply(seen, wear.step(now.tiles, 64U));
+        CHECK(left(seen, 208, 68, 80, 80) == 0U);
+    }
     { // A glass panel falls as a whole, with an estimate for the landing on
       // the shelf. Removing the shelf changes that cue, never the play cells.
         auto house = drawn;

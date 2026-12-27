@@ -4,6 +4,7 @@
 #include "cybersand/generation_fields.hpp"
 #include "cybersand/generation_typed_fields.hpp"
 #include "cybersand/generation_grammar.hpp"
+#include "cybersand/generation_places.hpp"
 
 #include <cstdint>
 #include <functional>
@@ -25,8 +26,12 @@ inline constexpr std::uint32_t kHierarchySchemaVersion = 3;
 inline constexpr std::uint32_t kHierarchyAlgorithmVersion = 4;
 inline constexpr std::uint32_t kArchitecturalSchemaVersion = 4;
 inline constexpr std::uint32_t kArchitecturalAlgorithmVersion = 5;
+// Schema 5 is schema 4 plus a site plan and the `places` candidate that stands on it.
+inline constexpr std::uint32_t kPlacesSchemaVersion = 5;
+inline constexpr std::uint32_t kPlacesAlgorithmVersion = 6;
 [[nodiscard]] constexpr std::uint32_t recipe_algorithm_version(std::uint32_t schema) noexcept {
-    return schema == kArchitecturalSchemaVersion ? kArchitecturalAlgorithmVersion :
+    return schema == kPlacesSchemaVersion ? kPlacesAlgorithmVersion :
+        schema == kArchitecturalSchemaVersion ? kArchitecturalAlgorithmVersion :
         schema == kHierarchySchemaVersion ? kHierarchyAlgorithmVersion :
         schema == kTypedSchemaVersion ? kTypedAlgorithmVersion : kAlgorithmVersion;
 }
@@ -34,7 +39,7 @@ inline constexpr std::uint32_t kArchitecturalAlgorithmVersion = 5;
 // deliberately rather than silently aliasing distant chunks.
 inline constexpr std::int64_t kCoordinateLimit = (INT64_C(1) << 40);
 
-enum class Candidate : std::uint8_t { Strata, FlowNetwork, DistrictGrammar };
+enum class Candidate : std::uint8_t { Strata, FlowNetwork, DistrictGrammar, Places };
 enum class Parameter : std::uint8_t {
     SurfaceY, Relief, FeatureScale, CaveThreshold, StrataPeriod, Warp,
     CorridorWidth, DistrictSize, RoomSize, WallThickness, Detail, FluidLevel
@@ -182,6 +187,10 @@ struct ArchitecturalControls {
     std::uint32_t door_width = 0;
 };
 
+// A finite stretch of the endless strip a site plan describes. Neighbouring windows of one seed continue each other.
+// The plan takes the recipe seed; `settings.seed` is ignored. Rows are 0 (sky) to places::kDepth, and from -settings.sky where the plan has more sky.
+struct PlacesWindow { places::Settings settings; std::int32_t x = 0; std::int32_t width = 4096; };
+
 struct Recipe {
     std::uint32_t schema = kSchemaVersion;
     std::uint64_t seed = 1;
@@ -190,6 +199,7 @@ struct Recipe {
     Candidate candidate = Candidate::Strata;
     Parameters parameters;
     ArchitecturalControls architecture;
+    std::optional<PlacesWindow> places; // schema 5
     std::vector<Theme> catalogue; // empty selects the built-in catalogue
     ThemeSelection themes;
     std::vector<BrushStroke> strokes;
@@ -345,6 +355,11 @@ public:
     [[nodiscard]] const SpatialGraph& spatial_graph() const noexcept;
     [[nodiscard]] const GrammarPlan* semantic_plan() const noexcept;
     [[nodiscard]] const RouteValidation& validate_routes() const noexcept;
+    // The site plan of a schema-5 recipe, or null. The Play cells below are the plan's own, before anything composed over it.
+    [[nodiscard]] const places::Plan* places_plan() const noexcept;
+    [[nodiscard]] places::Paint places_paint(std::int64_t x, std::int64_t y) const noexcept;
+    // True when no brush, path, module, override, modifier or hierarchy can change a cell of the plan.
+    [[nodiscard]] bool places_untouched() const noexcept;
     [[nodiscard]] CellProvenance explain(std::int64_t x, std::int64_t y) const;
     [[nodiscard]] GenerationStages stages(std::int64_t x, std::int64_t y) const;
     [[nodiscard]] std::uint64_t fingerprint() const noexcept;

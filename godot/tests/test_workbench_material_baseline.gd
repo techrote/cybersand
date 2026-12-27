@@ -16,7 +16,7 @@ func plane(extent: Vector2i) -> PackedByteArray:
 	var cells := PackedByteArray()
 	cells.resize(extent.x*extent.y*3)
 	# Every currently supported native ID, Empty, row edges and the last cell.
-	for material: int in 302:
+	for material: int in CyberMaterialAppearanceLut.BASE_RGBA8.size():
 		if material != 10: cells.encode_u16(material*3,material)
 	cells.encode_u16((extent.x-1)*3,131)
 	cells.encode_u16(extent.x*3,3)
@@ -68,7 +68,7 @@ func capture_refusals() -> void:
 	for id: int in [161,186,234,235,254,255,256,266,301]:
 		check(staged.baseline.cells.decode_u16(id*3) == id,
 			"expanded native ID %d survives full uint16 staging" % id)
-	for id: int in [10,302,512,65535]:
+	for id: int in [10,CyberMaterialAppearanceLut.BASE_RGBA8.size(),512,65535]:
 		var invalid := valid.duplicate(true)
 		invalid.cells.encode_u16(0,id)
 		invalid.sha256 = Generated.digest(invalid.cells)
@@ -167,7 +167,7 @@ func corrupt_files(fixture: Dictionary) -> void:
 		write_bytes(damaged,retag(bytes,bad_metadata,fixture.baseline.cells))
 		check(store.read_named(damaged).has("error"),"checksum-valid malformed "+field+" refuses")
 	var bad_cells: PackedByteArray = fixture.baseline.cells.duplicate()
-	bad_cells.encode_u16(512*3,302)
+	bad_cells.encode_u16(512*3,CyberMaterialAppearanceLut.BASE_RGBA8.size())
 	metadata.sha256 = Generated.digest(bad_cells)
 	write_bytes(damaged,retag(bytes,metadata,bad_cells))
 	check(store.read_named(damaged).has("error"),"checksum-valid unsupported uint16 native ID refuses")

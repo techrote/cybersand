@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 EXPORTER = "tools/architecture/megatruss_station_export.cpp"
 PALETTE = "godot/scripts/material_appearance_lut.gd"
 SOURCES = ["world_generation.cpp", "generation_fields.cpp", "generation_typed_fields.cpp",
-           "generation_spatial.cpp", "generation_grammar.cpp", "generation_planes.cpp"]
+           "generation_spatial.cpp", "generation_grammar.cpp", "generation_planes.cpp", "generation_places.cpp"]
 CASES = [
     {"name": "suspended-deck-contacts", "module": "suspended_deck", "extent": [96, 72],
      "bay": 96, "floor": 72, "wall": 3, "materials": [62, 66, 121, 66],

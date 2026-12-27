@@ -1,0 +1,55 @@
+{
+  "candidate": "places",
+  "places": {
+    "cladding": 0.5,
+    "depth": 0.5,
+    "districts": {
+      "0": {
+        "era": "civic",
+        "family": "harbour",
+        "form": "old-port"
+      },
+      "1": {
+        "era": "civic",
+        "family": "power",
+        "form": "old-hall"
+      },
+      "2": {
+        "era": "civic",
+        "family": "hillside",
+        "form": "garden-terraces"
+      },
+      "3": {
+        "era": "masonry",
+        "family": "hillside",
+        "form": "old-mill"
+      }
+    },
+    "eras": {
+      "civic": 1.0,
+      "concrete": 1.0,
+      "masonry": 1.0
+    },
+    "families": {
+      "buried": 1.0,
+      "colliery": 0.8,
+      "crossing": 0.8,
+      "harbour": 0.8,
+      "hillside": 1.0,
+      "power": 1.0,
+      "waterworks": 1.0,
+      "wild": 0.4
+    },
+    "mixing": 0.5,
+    "relief": 1.0,
+    "rock": 0.5,
+    "scale": 1.0,
+    "skyline": 1.0,
+    "water": 1.0,
+    "wear": 0.5,
+    "width": 4096,
+    "x": 0
+  },
+  "schema": 5,
+  "seed": 12
+}

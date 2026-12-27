@@ -74,6 +74,9 @@ func _ready() -> void:
 				launch.call_deferred("shared_workbench")
 				return
 
+			if option.begins_with("--places="):
+				launch.call_deferred("shared_workbench")
+				return
 			if option.begins_with("--mixed-yard=") and option.trim_prefix("--mixed-yard=") in load("res://scripts/workbench_mixed_yard.gd").Maps:
 				get_tree().set_meta("cybersand_mixed_yard",option.trim_prefix("--mixed-yard="))
 				launch.call_deferred("shared_workbench")

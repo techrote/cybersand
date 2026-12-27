@@ -655,6 +655,9 @@ metadata and [frozen questions](retrieval-questions.json) define the evaluation 
 | How do I enter Blacksite Nine, follow the route through its connected 3Ã—3 districts, use the camera map, and preserve or reset edits across shared boundaries? | [Blacksite Nine connected-complex guide](../operations/blacksite-nine-demo.md) |
 | How do I open Neon Reliquary, descend through Middle Cyberberbia, Sewertech Alley and Industrial Underswamp, inspect viewpoints, or capture all four tiles? | [Neon Reliquary scene guide](../operations/neon-reliquary-demo.md) |
 
+| How does GEN lay out waterworks, hillside works, buried districts and rock as one site plan, and does reopening a saved map generate it again? | [GEN Places](../systems/gen-places.md) |
+| How do I add my own kind of place, module, style or service to GEN Places in a recipe, and which parts carry? | [GEN Places modules](../systems/gen-places-modules.md) |
+| What do the GEN Places form and save slots still need from the Workbench side? | [Workbench hand-over](../operations/gen-places-workbench-handover.md) |
 | How do Strata, Flow Network and District Grammar generate interconnected chunks on demand? | [Procedural generation](../systems/procedural-world-generation.md); source/runtime scope belongs to [GEN-001 evidence](../audits/2026-10-18-gen001-procedural-generation.md) |
 | How do theme supersets/subsets, exclusions, blended brushstrokes, fine parameters and hard overrides combine? | [Procedural generation controls](../systems/procedural-world-generation.md), [configuration](configuration-reference.md) |
 | How can advanced structure modules extend generation without touching World, and can stale results overwrite player edits? | [Procedural generation](../systems/procedural-world-generation.md), [ownership](../architecture/data-ownership-and-lifetimes.md), [interfaces](interfaces-and-message-contracts.md) |
@@ -987,3 +990,4 @@ production-default promotion.
 | How much of what breaks is left as rubble? | [Going back](../architecture/objectshard-under-collapse.md#how-does-a-piece-go-back-to-the-world) |
 
 [Collapse Theatre questions](retrieval-questions-collapse-theatre.json) are additive.
+[GEN Places questions](retrieval-questions-gen-places.json) are additive.
