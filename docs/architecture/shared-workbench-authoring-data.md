@@ -10,6 +10,109 @@ related-documents: [../systems/explore001-generated-playable-maps.md, ../referen
 
 # Shared workbench authoring data and convergence
 
+## Places adapter format
+
+**Current candidate, 27 December 2026.** Claude's Places adapter should
+exchange authored material data with the Workbench using these contracts.
+It does not need a native World, renderer texture or access to live simulation
+memory to decode the files. The eight-byte runtime cell has a two-byte ID.
+Temperature, fluid state and actor progress have no slots in an authored
+Play plane.
+
+### What constitutes one painted cell?
+
+* Coordinates are integer cells from the upper left. X runs right and Y
+  down. Width and height count cells. Boxes exclude the right and bottom
+  endpoints. For binary v2 Play data the offset is `3 * (y * width + x)`.
+  Read an unsigned little-endian 16-bit ID followed by a separate unsigned
+  finish byte. There is no padding, row pitch or palette indirection.
+* The catalogue allocates IDs below 4096. Keep the top four bits of the
+  material field zero. They have no flag semantics. Check membership in
+  the actual catalogue, including holes, before applying a sample. Zero
+  represents Empty. Finish 0 means the default surface. For a nonzero
+  finish, check the base ID against `CyberMaterialFinish.ROWS[finish-1][2]`.
+  A finish changes appearance only.
+* In v2 JSON paint fields use the integer `id | (finish << 16)`.
+  Frost Block 260 with Glacier glass 82 is `0x520104`, decimal `5374212`.
+  Its raw bytes are `04 01 52` in hex. A 3 × 1 strip at (18, 4) followed
+  by an erasure in its middle is
+  `[[18,4,3,1,5374212],[19,4,1,1,0]]`. Preserve this order.
+* Setup `edits` admits boxes `[x,y,w,h,paint]` and discs
+  `[cx,cy,radius,paint]` with radius 2–24. Decorative `rectangles` and
+  GEN `owned` regions use boxes. Coordinates for those three fields are
+  in world space. GEN `locks` use `[x,y,w,h]`. Keep GEN provenance as
+  editable metadata. Reopening does not run the generator.
+* Art source `parts` and receipt `placed` contain local
+  `[x,y,w,h,material_id]` boxes. Use `260` for the base in this example.
+  Never put the coating in an art ID. `target` gives the world origin.
+  Preserve `order`, selected part names, parent, model, run, settings,
+  `sources`, locks and review status verbatim. The Play baseline and
+  ordered edits supply the actual coating. Replaying a receipt would
+  paint over later hand work. Source selectors and the legacy Setup
+  `material` field also take plain IDs under their own restricted palettes.
+
+### Which envelope did I open?
+
+Inspect the first eight bytes of a saved start even when its suffix is
+`.json`. Use the following discriminator before decoding cells.
+
+| Input | Envelope and interpretation |
+|---|---|
+| Ordinary setup | UTF-8 JSON, `version: 2` with `paint_version: 2` inside the setup. Place the ordered edits on an empty canvas. |
+| Generated start | UTF-8 JSON, `format: cybersand-generated-start-v1`, `version: 1`, `generation` and `starting_setup`. Reconstruction depends on generator provenance. Preserve the recipe and reject unsupported reconstruction. |
+| Flattened start | Magic `CYSFLAT` plus NUL, followed by the [52-byte header layout and manifest below](#paint-encoding-and-standalone-material-baseline-v2). Apply the setup edits after the baseline. |
+| Strata start | Magic `CYSSTRAT`. The same 52-byte layout stores scene version, UTF-8 manifest length, payload length and raw SHA-256 of manifest bytes concatenated with payload bytes. The manifest limit is 8 MiB. |
+| Exemplar map | UTF-8 JSON `<id>.json` plus adjacent `<id>.play`. The map’s own `version` determines paint encoding. The binary file is a zlib-wrapped DEFLATE stream without a CyberSand header. |
+
+Strata's manifest keys are `format` (`cybersand-strata-workbench`),
+`version`, `starting_setup`, `scene`, and `play_source`. Header, manifest
+and scene versions agree (1, 2 or 3). Check `starting_setup.paint_version`
+independently. A `play_source` contains `kind` and `byte_count`. For
+`setup`, count is zero. For `material-baseline`, check the additional
+`sha256` of the raw plane. For `generated`, validate the additional
+`provenance` and use the generator's own one-byte palette payload.
+Scene planes use IDs `play`, `scripted`, `effects`, `background`.
+Keep decorative boxes on their own planes.
+
+For an exemplar v2 map use `format: cybersand-exemplar-map`, `version: 2`,
+`looks: 2`, `extent: [width,height]`, `view: [x,y,w,h]` and
+`play: {bytes,sha256}`. Both the byte length and the hexadecimal digest
+refer to the **decompressed** plane. Its length is exactly three times
+the area. `planes` maps `scripted`, `effects` and `background` to lists
+of boxes. Preserve `id`, `title`, `about`, `actors`, `route`, `fog`,
+`parallax`, `atmosphere`, `lighting`, `rides` and any authored extensions.
+See [the writer](../../tools/exemplar_maps/art.py) and
+[the Workbench reader](../../godot/scripts/workbench_exemplar_maps.gd).
+
+Check versions, exact lengths, dimensions, payload hashes, overlays and
+catalogue support before publishing any result. Bound decompression by the
+declared valid dimensions. For v1 material data check the original hash and
+two-byte stride first, then widen ID8 and move the second byte to finish8.
+Only unmarked Setup paint fields and v1 map paint fields use the old
+`id | (finish << 8)` encoding. Unknown versions, mismatched base/finish,
+invalid rectangles, truncated or extra bytes and unavailable generator
+inputs should leave the source file and current canvas untouched.
+
+### Saved placement context
+
+A Studio save can include optional `paint_context` in the Setup dictionary.
+It records paint words `a` and `b`, active slot `second`, palette family,
+query and tab, tool, radius, selection, camera origin, view size, mode and
+zoom. Keep these fields when preserving the author's workspace. The
+Workbench consumes them once on install. Live gestures, pending proposals,
+clipboard and Undo history stay out of the file. Legacy documents require
+no context.
+
+On 27 December 2026, Windows x64, Godot 4.7, the focused command
+`godot --headless --path godot -s res://tests/test_workbench_places_format.gd`
+passed 22 checks with test source `8725d8b83e` and native SHA-256
+`1f27534ca79bcd2476e62509497a6bdef3006c14b9b5faf0919d7d65139db6d2`.
+It checked the 512 × 512 baseline and Strata files, ordered overlay,
+reserved ID and wrong coating refusals, and v1 widening. The
+[scripted Vulkan exercise](../systems/workbench-direct-art-batches.md#how-can-i-generate-and-combine-editable-parts)
+also painted, picked and reopened 260/82. The external Places client was
+not run.
+
 ## Material parts and review receipts
 
 Use [Parts + art](../operations/material-district.md#how-do-i-compare-finishes-build-parts-and-review-art)

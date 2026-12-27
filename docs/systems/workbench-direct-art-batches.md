@@ -13,9 +13,12 @@ related-documents: [../architecture/shared-workbench-authoring-data.md, ../refer
 ## How can I generate and combine editable parts?
 
 On paused Play, **Select** a rectangle and open **Paint → Parts + art →
-Batch**. Alternatively, set **Focus** and **Protect** in **Art batches** and
-choose **Local batch**. The contact sheet reads this area and a one-cell
-border through PAINT. It uses local rules and never sends a provider request.
+Batch**. Another path is **Art batches → Parts batch**. Opening Art takes
+the current PAINT selection, including the first time you open it.
+Without a selection the first Focus is 96 × 64 at the camera centre.
+**Fit** centres a batch within an oversized selection. **Protect** applies
+the protected rectangle. The contact sheet reads the area and a one-cell
+border through PAINT. **Local rules** works offline.
 
 * Select **Flywheel**, **Condenser** or **Rail portal**. Choose a palette,
   mirror direction and seed. **Clear** reserves bottom rows, useful for a
@@ -27,25 +30,60 @@ border through PAINT. It uses local rules and never sends a provider request.
   assets in the Brief schema. Select a **Source** in Batch and press
   **Compare** to group up to three with identical briefs and part order.
   A source can also come from Direct JSON Stage. **Copy source** preserves
-  each original material rectangle, order and identity.
+  each original material rectangle, order and identity. For a reusable
+  offline example, select 96 × 64 or larger, choose **Relay Fin** and
+  press **Compare**. The editable motor, coil and rotor sources in
+  `godot/data/relay_motors.json` are authored examples.
 * Pick an entire column, then change any part to A, B, C or Off. Orange
   hatching flags occupied and protected cells. The sheet uses catalogue
   colours. **Try in Play** shows the mix under the actual world lights.
   Switch to **Current** and back to **Proposed**, then **Adopt** to paint.
-  **Reject** is a profile decision. The generator cannot change that vote.
+  To iterate before placing, use **Mix → source** and turn off the parts
+  to leave alone. This keeps the mix for the current session. **Reject**
+  is a profile decision. The generator cannot change that vote.
 * To touch up placed art, select its original location, choose its source
   in Parts + art, check the affected components and reopen Batch.
   **Repair checked** offers Replate, Relight and Edge trim. Choose one or
   mix the repaired components. The final Play preview verifies each change
-  before adoption. For an independent model repair, use **Brief** and
-  **Import** on its parent instead.
+  before adoption. A saved placement can be reopened by selecting its
+  original top-left corner and opening Parts + art. **Brief** and
+  **Import** remain available for external repairs.
+
+### Can an existing Art provider propose editable parts?
+
+Select **Art provider** in the contact sheet. **Settings** returns to
+the ordinary Art model profile. Set the provider, model, token allowance,
+timeout and key if required. Reopen **Parts batch**, type a short brief
+and use **Send brief** or **Send repair**. Opening, comparing and placing
+cost no requests. Each explicit Send requests up to three alternatives
+in one call. Depending on the provider this can incur charges.
+
+The request includes the direction, role, local size, orientation,
+couplings, clearance, protected rectangles, selected palette, PAINT
+choices, and the selected cells plus a one-cell border with finishes.
+Repairs include the original editable parts and the checked names.
+The seed is a model hint. It only guarantees repeatability in Local rules.
+The ordinary Art Traffic view retains the request and reply under the
+provider’s redaction policy.
+
+`workbench_art_parts_request.gd` accepts a JSON object with one field
+`variants`, containing one to three objects keyed by the requested part
+names. Each part contains local integer `[x,y,width,height,material_id]`
+boxes. The provider supplies geometry only. The host assigns source,
+run and settings, saves requested and returned model IDs, usage if
+available, digests and repair fingerprints. The provider callback uses
+the `part-proposal` owner through `ArtProvider.send_owned`. It cannot
+reach the ordinary Direct drawing completion. Valid siblings of a
+malformed variant remain available. A repair can write only within
+the original part footprint. Changed selection, world or locks retire
+the preview. **Stop** or closing the sheet retires its owned request.
 
 The generator in `workbench_art_foundry.gd` records its procedural identity,
 seed, settings, ports and context hash. The source of a mixed part includes
 its input ID, run and content digest. Adopted `art_receipts` optionally retain
 `sources` (ordered editable planes and ancestors) and `placed` (local runs
 actually placed or carried forward). Existing documents need neither field.
-New local designs fill gaps. In-place local repair checks the latest matching
+Local and provider designs fill gaps. In-place batch repair checks the latest matching
 placement, its exact parent, the topmost adopted part, stored values, removal,
 current locks and doorway protections. A manually repainted identical value
 is indistinguishable, so protect such cells explicitly. Source planes and
@@ -59,6 +97,26 @@ an isolated material layout without those finishes and verifies the native
 three-byte readback before starting an attempt.
 Undo removes the placement and its receipt in one PAINT transaction. The
 usual setup budget applies to the complete provenance before painting.
+
+### How was this exercised?
+
+On 27 December 2026 the scripted 1280 × 720 Windows x64 Workbench
+exercise `godot --path godot -s res://tests/test_workbench_art_provider.gd -- --lighting --desk`
+passed 57 checks under Godot 4.7 Vulkan Forward+ on TITAN RTX with
+art source `de798175a3` and native SHA-256
+`1f27534ca79bcd2476e62509497a6bdef3006c14b9b5faf0919d7d65139db6d2`.
+Use an isolated profile and set `CYBERSAND_PIXELBOATS_OUTPUT` and
+`CYBERSAND_SOURCE_REVISION` to capture seven frames and `lifetime.json`.
+The test uses the operation watchdog from the empty desktop harness
+and a ten-second loopback timeout. A first fixture exceeded the existing
+rectangle work limit. The corrected source keeps the frame hollow around
+the front plate. A failed repair exposed selection checks lost on reopening
+the comparison sheet. The sheet now carries the checks forward.
+The test includes a deliberately out-of-bounds repair alongside two valid
+alternatives, a later hand mark, Undo, Redo, Stop and a named reopen.
+The production LM Studio HTTP route reached a local server returning
+authored motor parts. There was no inference, external service call,
+independent play or automated approval.
 
 On 27 December 2026, Windows x64 with Godot 4.7, Vulkan Forward+ and TITAN
 RTX, `test_workbench_local_batch.gd` passed 52 scripted checks at 1280 × 720.
