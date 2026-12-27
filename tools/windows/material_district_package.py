@@ -58,6 +58,11 @@ def archive(rev, dest):
                     output.write_bytes(data)
                     continue
                 files.extract(entry, dest, filter='data')
+        # Streaming tar iteration ends at the first zero header. Git may
+        # still have final block padding to write beyond the Windows pipe
+        # capacity. Drain it before waiting for the process to exit.
+        while proc.stdout.read(65536):
+            pass
         if proc.wait():
             raise RuntimeError("git archive failed")
 
