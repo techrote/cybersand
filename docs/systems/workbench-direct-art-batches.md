@@ -13,12 +13,18 @@ related-documents: [../architecture/shared-workbench-authoring-data.md, ../refer
 ## How can I generate and combine editable parts?
 
 On paused Play, **Select** a rectangle and open **Paint → Parts + art →
-Batch**. Another path is **Art batches → Parts batch**. Opening Art takes
-the current PAINT selection, including the first time you open it.
-Without a selection the first Focus is 96 × 64 at the camera centre.
-**Fit** centres a batch within an oversized selection. **Protect** applies
-the protected rectangle. The contact sheet reads the area and a one-cell
-border through PAINT. **Local rules** works offline.
+Batch**. Another path is **Art batches → Parts batch**. The fields next to
+**Fit** set the request rectangle in world cells. An untouched first
+request takes the PAINT selection or, without one, a 96 × 64 rectangle at
+the camera centre. Closing and reopening Art keeps your X, Y, W and H,
+even if the selection changed while Art was hidden.
+
+Drag **Select** while Art is visible to follow a new selection. Press
+**Fit** to use the current selection, trimmed around its centre to at
+most 128 × 128. With no selection, Fit centres a 96 × 64 request on the
+view. These controls affect the next request. **Protect** adds a separate
+excluded rectangle. The contact sheet reads the area and a one-cell border
+through PAINT. **Local rules** works offline.
 
 * Select **Flywheel**, **Condenser** or **Rail portal**. Choose a palette,
   mirror direction and seed. **Clear** reserves bottom rows, useful for a
@@ -100,13 +106,34 @@ usual setup budget applies to the complete provenance before painting.
 
 ### How was this exercised?
 
-On 27 December 2026 the scripted 1280 × 720 Windows x64 Workbench
+On 27 December 2026 the Windows x64 Godot 4.7 headless
+`res://tests/test_art_panel_ui.gd` check passed 394 assertions with
+Art source `0e1b431eea`. It includes 520 × 320 and 640 × 400 layouts
+at 100%, 125% and 150% with Protect visible. The previous row kept
+both a Focus label and a Fit button, pushing the prompt and status off
+the right edge. Fit now sits beside X, Y, W and H. A hidden Select gesture
+previously displaced the request on reveal.
+
+The Vulkan Forward+ run of
+`godot --path godot -s res://tests/test_workbench_art_provider.gd -- --lighting --desk`
+with Art source `23a3c5d10d` and concurrent Strata edits passed 68 scripted
+checks on a TITAN RTX with native SHA-256
+`c51bdf92d3a15862e26cc2d0fb5cef6e56f453bb870fdfcb622a31bacfcea4f9`.
+The local fixture supplied three motors. The authoring script took housing
+A, mechanism B, signal C and no lines. It painted a mark at (249, 204),
+sent a repair for the mechanism, rejected one overflowing part, and adopted
+a valid plate. Of 6,468 cells in the bay and its rim, only 613 visible
+mechanism cells changed. The script compared the complete before and after
+arrays through Undo, Redo and reopen, including the mark. This used the
+real HTTP client and a loopback fixture, with no inference or paid calls.
+
+Earlier on 27 December 2026 the scripted 1280 × 720 Windows x64 Workbench
 exercise `godot --path godot -s res://tests/test_workbench_art_provider.gd -- --lighting --desk`
 passed 57 checks under Godot 4.7 Vulkan Forward+ on TITAN RTX with
 art source `de798175a3` and native SHA-256
 `1f27534ca79bcd2476e62509497a6bdef3006c14b9b5faf0919d7d65139db6d2`.
 Use an isolated profile and set `CYBERSAND_PIXELBOATS_OUTPUT` and
-`CYBERSAND_SOURCE_REVISION` to capture seven frames and `lifetime.json`.
+`CYBERSAND_SOURCE_REVISION` to capture frames and `lifetime.json`.
 The test uses the operation watchdog from the empty desktop harness
 and a ten-second loopback timeout. A first fixture exceeded the existing
 rectangle work limit. The corrected source keeps the frame hollow around
@@ -133,8 +160,8 @@ submission.
 
 ## How do I review a Direct JSON batch before drawing?
 
-On paused Play in **Saltline**, open **Art batches → Direct JSON**. Set **Focus**
-to X 510, Y 267, W 68, H 40. Choose **Hard wall (58)** and allow
+On paused Play in **Saltline**, open **Art batches → Direct JSON**. In the
+**Fit** row set X 510, Y 267, W 68, H 40. Choose **Hard wall (58)** and allow
 **Erase**. Enable **Protect** at X 513, Y 268, W 2, H 3. Paste this
 rail and directional arrow, then choose **Stage**.
 
@@ -154,7 +181,7 @@ submits directly to the normal native drawing queue.
 
 Stage uses the Direct JSON parser, Tools permissions and Art rasterizer.
 The field and socket coordinates are in canvas cells. A protected box is
-clipped to Focus and retained as a local mask and destination lock. Erase
+clipped to the request and retained as a local mask and destination lock. Erase
 cuts a transparent hole through earlier drawing operations, leaving existing
 Play untouched. One polyline is one checkbox. The first operation can include
 a `source` object with nonempty `id`, `run`, `model` and `settings` strings.
@@ -162,10 +189,10 @@ Missing identity comes from the program and settings hash and the model
 defaults to `direct JSON`. Staging sends no model request. The retained
 material rectangles, sockets and masks are local to the asset.
 
-The Focus must fit on the canvas and within the 128 × 128 Patterns limit.
+The request rectangle must fit on the canvas and within the 128 × 128 Patterns limit.
 Art proposal limits apply to staging, including 64 expanded primitives and
 262,144 candidate cells. Ordinary Draw keeps its streaming behaviour.
-Changing Focus, drawing, permissions or native source during preparation
+Changing the request rectangle, drawing, permissions or native source during preparation
 invalidates the candidate. **Stop** cancels it. The review rechecks Play
 and protects existing materials outside Empty and Hard Wall, even with
 **Gaps only** off. The adapter in `art_batch_review_stage.gd` only compiles

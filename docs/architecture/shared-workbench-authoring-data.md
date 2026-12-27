@@ -98,10 +98,34 @@ inputs should leave the source file and current canvas untouched.
 A Studio save can include optional `paint_context` in the Setup dictionary.
 It records paint words `a` and `b`, active slot `second`, palette family,
 query and tab, tool, radius, selection, camera origin, view size, mode and
-zoom. Keep these fields when preserving the author's workspace. The
-Workbench consumes them once on install. Live gestures, pending proposals,
-clipboard and Undo history stay out of the file. Legacy documents require
-no context.
+the legacy zoom preset index. In Free camera mode with whole pixels, the
+optional numeric `cell_pixels` records actual screen pixels per cell.
+Allowed steps are 1/8, 1/6, 1/4, 1/3, 1/2, 1, 2, 3, 4, 5, 6, 7, 8, 10,
+12, 16, 20, 24 and 32. A 200% view uses 2 even when `zoom` is 1.
+Keep these fields when preserving the author's workspace.
+
+Workbench consumes the context once on install. At a different available
+canvas size, it keeps the magnification and centre subject to map bounds.
+Older files with a view but no pixel step recover it from an exact
+uncropped width match where possible. Other legacy views use the existing
+fit policy. Fresh maps, Overview and Follow keep their own framing.
+Live gestures, pending proposals, clipboard and Undo history stay out of
+the file. Legacy documents require no context.
+
+On 27 December 2026 a scripted Windows x64 Godot 4.7 Vulkan Forward+
+run on TITAN RTX passed 34 checks. Run
+`godot --path godot -s res://tests/test_workbench_generated_camera.gd -- --pilot-by-instance --lighting --desk`
+with a fresh profile. This used camera source `93f6089dc7` with concurrent
+Strata edits and native SHA-256
+`c51bdf92d3a15862e26cc2d0fb5cef6e56f453bb870fdfcb622a31bacfcea4f9`.
+The previous fit policy had dropped the magnification to 100% when Save
+showed the file location. On the updated 1280 × 720 desktop, reinstalling
+the named 1024 × 1024 Deepworks start retained 200%, the protected GEN
+opening, selection and adopted flywheel. Hiding the 78-pixel location
+receipt restored the exact 384 × 276 view at (127.5, 136.75).
+The fresh generated map and separate Wisp start both used 100% and the
+same world centre. The scripted check borrowed the ordinary operation
+watchdog and did not run a flight.
 
 On 27 December 2026, Windows x64, Godot 4.7, the focused command
 `godot --headless --path godot -s res://tests/test_workbench_places_format.gd`
