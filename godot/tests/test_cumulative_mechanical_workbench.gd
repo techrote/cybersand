@@ -32,11 +32,19 @@ func check(value: bool, label: String) -> bool:
 func until(predicate: Callable, label: String, timeout_ms: int = 60000) -> bool:
 	var started: int = Time.get_ticks_msec()
 	var deadline: int = started+timeout_ms
-	while Time.get_ticks_msec() < deadline:
+	# A graphical frame already in flight can both install the start and cross
+	# the deadline. Observe its result before deciding whether to wait again.
+	var frames := 0
+	while true:
 		if predicate.call(): return true
+		if Time.get_ticks_msec() >= deadline: break
 		await process_frame
+		frames += 1
 	if host != null and is_instance_valid(host):
 		print("CMR_TIMEOUT ",JSON.stringify({"label":label,"message":bench.message if bench != null else "",
+			"elapsed_msec":Time.get_ticks_msec()-started,"awaited_frames":frames,
+			"applied":bench != null and not bench.applied.is_empty(),"busy":bench != null and bench.busy(),
+			"pending_apply":not host.pending_microscenario_apply.is_empty(),
 			"tick":host.latest_snapshot.tick_index if host.latest_snapshot != null else -1,
 			"paint_state":host.simulation_worker.paint_state(),"step_pending":bench.step_pending if bench != null else false,
 			"step_requested":bench.step_requested if bench != null else false,

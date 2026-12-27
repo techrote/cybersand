@@ -591,6 +591,43 @@ input. The older results below belong to the previous checkpoint.
 
 ## What ran in the Windows player?
 
+### L and XL, 27 December 2026
+
+Scripted Windows Godot 4.7 Vulkan Forward+ on a TITAN RTX used the
+release player staged at `8774f21b98`, the production library from
+`c5295a8652` (SHA-256
+`c14bc7f0cb3f3b80142eec046b6b527e47ef371ae696c21365040fa5f0706ac5`)
+and the selected Rapier. With the transfer cut above, a 1600 × 900 window
+and a fixed 1280 × 720 view at (1450,0), all 16 centre and 14 west
+observations matched the Play records of the prior drawing path. The west
+view began at (875,145). At turn 1080, 41 of 51 bodies were asleep. Again
+restored both views. This is a sample, not a replay guarantee.
+
+Separate runs of the timed site driver (480 second watchdog per scene)
+excluded captures and paused commands. From release through aftermath
+the two tower runs had worst frames of 37.6 and 35.6 ms at 57.4 and
+57.5 turns/s. Overview peaked at 40.9 ms. The Shelter XL east spill
+at (3285,1196), radius 12, in a 1024 × 576 view at (2749,901) went
+from 43 intervals over 50 ms with the earlier attached rooms at
+`7789a4e7f0` to 12. Worst frame fell from 80.5 to 68.3 ms and throughput
+fell from 27.9 to 25.6 turns/s. A separate instrumented run spent
+39.9 ms synchronizing bodies on turn 188 alone. Slow frames remain.
+
+In [run 52179278117](https://github.com/techrote/cybersand/actions/runs/52179278117)
+the Windows graphical qualification timed out on the authored start.
+The reported message came from the installed callback. In a disposable
+copy, setting the wait deadline to the return time of that frame reproduced
+the failure with the setup applied, no pending request and an idle Workbench.
+The previous loop skipped the last frame's observation. The revised
+`test_cumulative_mechanical_workbench.gd` checks each result before
+deciding whether to wait again, keeping the same 60 second wait budget.
+Both this forced boundary and the ordinary script completed 127 checks
+on Windows Godot 4.7 Compatibility with the library above, one worker,
+`--resolution 1920x1080` and `--rapier-production-owned`. The hosted log
+lacked the three predicate values. New timeout diagnostics include them.
+
+### Earlier Windows checkpoints
+
 On 27 December 2026, the verified player at `ffe9ac0077` ran on the
 Windows machine and native build above. In the unmodified ZIP, desktop
 automation opened Tide Mill from Maps, dropped the full tank before
