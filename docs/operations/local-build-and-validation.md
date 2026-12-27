@@ -662,6 +662,30 @@ Metadata, ZIP digests and native candidate manifests were checked on
 27 December with the production readers. Application qualification still
 requires the independent application archive for each platform.
 
+The [first qualification at a30d586c47](https://github.com/techrote/cybersand/actions/runs/52107971720)
+failed on both systems. Of the 100 application rows on each, ordinary
+Workbench, its gallery and scene lifecycle checked a historical count of
+237 paint entries. The current oracle compares the full ordered range
+0–309 excluding reserved ID 10 and separately checks the displayed
+picker. It runs after each of the six lifecycle installs too. No paint
+IDs, finishes, runtime behavior or application registry rows changed in
+this correction. Keep the failed receipts specific to their source.
+
+On Windows x64 and Ubuntu under WSL, headless Godot 4.7 and the selected
+DLL and SO passed 125 Workbench, 1,369 gallery and 156 lifecycle checks
+with the corrected expectations. Use the same three Godot scripts with
+`--headless --audio-driver Dummy --path godot --script res://tests/TEST.gd -- --rapier-production-owned`.
+Replace TEST with `test_cumulative_mechanical_workbench`,
+`test_cumulative_mechanical_gallery` or `test_cumulative_mechanical_scene_lifecycle`.
+On a30d586c47 the hosted Linux library also passed the 29 Workbench stock
+checks on Vulkan Forward+ using WSL llvmpipe. This checks the wide render
+path, finish pickup and ice contact, without measuring hardware performance.
+
+For the current Materials Lab, PAINT and building fixtures the first
+unassigned ID is 310. Both 255 and 256 are valid in the native palette.
+The older CYSD1 file format can only encode the first page and explicitly
+refuses a wider material without changing its destination.
+
 The [local GCC build record](../../tools/windows/material_district_native.json)
 belongs to the draft only. It pins the DLL, all 20 objects, compiler, static
 archive, class profile and all 218 project files reported by GCC dependency
