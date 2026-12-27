@@ -54,13 +54,13 @@ func mount(paint: Control) -> void:
 	editor = paint
 	hide()
 	stock.fit_to_longest_item = false
-	for caption: String in ["Build in selection…","Vessel","Truss","Door frame"]: stock.add_item(caption)
+	for caption: String in ["Build in selection…","Vessel","Truss","Door frame","Firing bay","Quench trough","Kiln repair"]: stock.add_item(caption)
 	stock.item_selected.connect(build)
 	var designs := _line()
 	stock.size_flags_horizontal = SIZE_EXPAND_FILL
 	designs.add_child(stock)
 	stock.set_item_text(0,"Build…")
-	stock.tooltip_text = "Selection-sized vessel, truss or frame"
+	stock.tooltip_text = "Vessel, truss or door frame from 18 × 10. Firing bay, quench trough or kiln repair from 36 × 24. Fit within 128 × 128."
 	var compare_batches := _button(designs,"Batch…","Mix local designs or model proposals. Repair checked parts without touching hand edits.",open_batch)
 	compare_batches.size_flags_horizontal = SIZE_FILL
 	compare_batches.clip_text = false
@@ -147,7 +147,7 @@ func build(index: int) -> void:
 	if index <= 0: return
 	var asset := Stock.make(stock.get_item_text(index),editor.selection.size)
 	if asset.is_empty():
-		_say("Select a footprint from 18 × 10 to 128 × 128.")
+		_say("Select a footprint from %s to 128 × 128." % ("36 × 24" if index>=4 else "18 × 10"))
 		return
 	stage_asset(asset,editor.selection,_locks)
 
