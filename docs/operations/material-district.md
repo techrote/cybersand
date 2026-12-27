@@ -23,7 +23,9 @@ viewport under `Profile/Art`. Edit the source packs in
 Use **5 Compatibility** for plain OpenGL. A fallback banner identifies the
 picture. Keep the adjacent Profile folder for your saves and decisions.
 Use **F2** and confirm to return to the feature launcher, including when
-starting directly in a scene. Choose a new name for a start before saving. **P** runs or pauses. Use
+starting directly in a scene. On a graphical desktop, returning from
+a directly opened feature also leaves the menu visible. Only a fresh
+launcher entry opens Workbench automatically. Choose a new name for a start before saving. **P** runs or pauses. Use
 **Test copy** and **Return** for a disposable run. Simulation ends the
 current paint history, so try Undo before pressing Play.
 
@@ -126,6 +128,13 @@ the wrapping labels. At a 1280 × 720 working viewport both actions stayed
 reachable on first open. Private Scripted-layer controls measured minimum
 recess depths of 14 and 4 cells, and an asymmetric seat showed a visible
 step on reversal. None of those donors is part of the saved example.
+
+The complete registry passed on 10c64999ce, but the separate Windows and
+Linux graphical consumer-workshop returns both failed. A direct scene
+change bypassed the navigation helper and looked like a first launch.
+The desktop navigation owner now remembers the initial scene. With no
+user arguments, the unchanged `test_mechanical_consumer_workshop.gd`
+passed in Windows Vulkan and a fresh launcher still entered Main.
 
 For offline verification use `tools/windows/material_district_play.py`
 with the extracted Evaluator directory, a new output directory and

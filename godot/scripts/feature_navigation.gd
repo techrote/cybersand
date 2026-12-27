@@ -14,6 +14,11 @@ var _waiting_for_click := false
 
 
 func _enter_tree() -> void:
+	# A desktop can open a feature scene directly, before the menu has run.
+	# A later scene-driven return must stay on that menu. Leave explicit
+	# command routing to the launcher and navigation's confirmed exits.
+	if OS.get_cmdline_user_args().is_empty() and DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
+		get_tree().scene_changed.connect(_remember_entry, CONNECT_ONE_SHOT)
 	if OS.get_name() != "Windows" or DisplayServer.get_name() == "headless": return
 	var args := OS.get_cmdline_user_args()
 	_waiting_for_click = not args.is_empty() and args[0].begins_with("--workbench-test-child=")
@@ -22,6 +27,12 @@ func _enter_tree() -> void:
 		# Clearing NO_FOCUS only changes the style; it does not activate
 		# an ordinary Windows launch. Native popup menus need a focused owner.
 		get_window().grab_focus.call_deferred()
+
+
+func _remember_entry() -> void:
+	var scene := get_tree().current_scene
+	if scene != null and scene.scene_file_path != LAUNCHER_SCENE:
+		get_tree().set_meta("cybersand_launch_args_consumed",true)
 
 
 func _input(event: InputEvent) -> void:
