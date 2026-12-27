@@ -93,7 +93,7 @@ func original_debris_case(spec: Dictionary) -> Dictionary:
 func native_state(value: Dictionary,spec: Dictionary) -> Dictionary:
 	var owner: RefCounted = value.owner
 	var snapshot: Dictionary = owner.material_snapshot(true)
-	var materials: PackedByteArray = snapshot.world_materials
+	var materials: PackedInt32Array = snapshot.world_materials
 	var cells: Array[Dictionary] = []
 	var cursor: int = materials.find(int(spec.material_id))
 	while cursor >= 0:

@@ -54,7 +54,7 @@ func observe(label: String) -> Dictionary:
 		"last_interval":workshop._last_interval_observation.duplicate(true)}
 	if case_name == "acid":
 		var native: Dictionary = owner.material_snapshot(true)
-		var materials: PackedByteArray = native.world_materials
+		var materials: PackedInt32Array = native.world_materials
 		var acid: Array = []
 		for at: int in range(materials.size()):
 			if materials[at] == 12:

@@ -17,7 +17,7 @@ var uploads := 0
 
 # Called once, before Structures takes the World, while every member is still in place.
 func adopt_start(world: Object, extent: Vector2i, cells: PackedByteArray) -> void:
-	_start_cells = ImageTexture.create_from_image(Image.create_from_data(extent.x,extent.y,false,Image.FORMAT_R8,cells))
+	_start_cells = ImageTexture.create_from_image(Image.create_from_data(extent.x,extent.y,false,Image.FORMAT_RGBA8,cells))
 	var looks: PackedByteArray = world.copy_finish_plane() if world.get_finish_revision() > 0 else PackedByteArray()
 	_start_looks = ImageTexture.create_from_image(Image.create_from_data(extent.x,extent.y,false,Image.FORMAT_R8,looks)) if looks.size() == extent.x*extent.y else null
 
@@ -43,7 +43,7 @@ func ready_to_draw() -> bool:
 func warm() -> void:
 	if _speck != null or not ready_to_draw(): return
 	_speck = _new_piece(0).node
-	var empty := Image.create_empty(2,2,false,Image.FORMAT_RG8)
+	var empty := Image.create_empty(2,2,false,Image.FORMAT_RGBA8)
 	_speck.texture = ImageTexture.create_from_image(empty)
 	(_speck.material as ShaderMaterial).set_shader_parameter("piece_cells",_speck.texture)
 	(_speck.material as ShaderMaterial).set_shader_parameter("piece_size",Vector2i(2,2))
@@ -79,7 +79,7 @@ func publish(rows: Array, turn: int) -> void:
 		var rev := [row.generation,row.material_revision,row.width,row.height]
 		if p.rev == rev: continue
 		var size_ := Vector2i(row.width,row.height)
-		var image := Image.create_from_data(size_.x,size_.y,false,Image.FORMAT_RG8,row.render_cells)
+		var image := Image.create_from_data(size_.x,size_.y,false,Image.FORMAT_RGBA8,row.render_cells)
 		if p.tex != null and Vector2i(p.tex.get_size()) == size_: p.tex.update(image)
 		else:
 			p.tex = ImageTexture.create_from_image(image); p.node.texture = p.tex

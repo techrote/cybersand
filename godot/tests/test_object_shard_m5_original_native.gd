@@ -60,7 +60,7 @@ func native_observation(value: Dictionary, rid: RID, target_id: int, specificati
 			"motion_lane_generation","tick","motion_frontier","motion_held","pending","motion_active","motion","debris"]:
 		if state.has(key):
 			native_state[key] = state[key]
-	var cells: PackedByteArray = frame.world_materials
+	var cells: PackedInt32Array = frame.world_materials
 	var counted: Array[int] = []
 	counted.resize(256)
 	for material: int in [0,1,2,int(specification.material)]:

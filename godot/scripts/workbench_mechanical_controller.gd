@@ -323,7 +323,7 @@ func enable() -> Dictionary:
 	# The authored picture, before admission takes floating members out of it.
 	if _overlay != null and host.image != null and host.image.get_size() == extent:
 		var start: Image = host.image.duplicate()
-		start.convert(Image.FORMAT_R8)
+		start.convert(Image.FORMAT_RGBA8)
 		_overlay.layer.adopt_start(acquired.world,extent,start.get_data())
 	if acquired.world.has_method("object_shard_drawing_stands"): acquired.world.object_shard_drawing_stands(drawing_stands)
 	material = MaterialComponent.new()

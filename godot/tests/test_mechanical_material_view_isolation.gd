@@ -19,9 +19,9 @@ func run() -> void:
 		check(not bodies.is_empty() and bodies == pristine.shards, "detached narrow view agrees")
 		bodies[0]["material_revision"] = int(bodies[0].material_revision) + 91
 		bodies[0]["mass"] = -20.0
-		var material_bytes: PackedByteArray = bodies[0].materials
-		material_bytes.fill(0)
-		bodies[0]["materials"] = material_bytes
+		var material_ids: PackedInt32Array = bodies[0].materials
+		material_ids.fill(0)
+		bodies[0]["materials"] = material_ids
 		bodies.clear()
 		check(specimen.owner.consumer_material_frame() == pristine, "narrow nested and packed mutation isolated")
 		var broad: Dictionary = specimen.owner.consumer_material_frame()

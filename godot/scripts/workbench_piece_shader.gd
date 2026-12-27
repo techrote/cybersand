@@ -4,17 +4,20 @@ extends RefCounted
 const PALETTE := "res://shaders/material_palette.gdshader"
 const HEAD := """
 // ---- loose piece variant (workbench_piece_shader.gd)
-uniform sampler2D piece_cells : filter_nearest, repeat_disable;    // RG8, the native render_cells: material, projected condition
+uniform sampler2D piece_cells : filter_nearest, repeat_disable;    // RGBA8, native render_cells: ID low byte, condition, ID high byte, opaque
+int piece_material_id(vec4 sample_value) {
+	return int(round(sample_value.r * 255.0)) + 256 * int(round(sample_value.b * 255.0));
+}
 uniform ivec2 piece_size = ivec2(1);
 uniform ivec2 piece_origin = ivec2(0);      // World cell where local (0,0) was authored
 """
 const AT := """{
 	ivec2 at = ivec2(floor(pixel)) - piece_origin;
 	if (at.x < 0 || at.y < 0 || at.x >= piece_size.x || at.y >= piece_size.y) return 0;
-	return int(floor(texelFetch(piece_cells, at, 0).r * 255.0 + 0.5));
+	return piece_material_id(texelFetch(piece_cells, at, 0));
 }"""
 const TAIL := """
-uniform sampler2D start_cells : filter_nearest, repeat_disable;    // R8, World extent: the authored start's materials
+uniform sampler2D start_cells : filter_nearest, repeat_disable;    // RGBA8, same layout as the authored World
 uniform sampler2D shading : filter_nearest, repeat_disable;        // CyberMaterialShading, seven texels a material
 uniform sampler2D piece_lit : filter_nearest, repeat_disable;
 uniform sampler2D piece_way : filter_nearest, repeat_disable;
@@ -33,7 +36,7 @@ vec2 turned(vec2 v) { return v.x * pose_axis + v.y * vec2(-pose_axis.y, pose_axi
 // Only a break through a continuous substrate strips the finish. A gap in
 // the drawing, a painted outer edge or a support of another material is a seam.
 float fresh_face(ivec2 authored, int id) {
-	if (!piece_placed || int(round(texelFetch(start_cells, authored, 0).r * 255.0)) != id) return 0.0;
+	if (!piece_placed || piece_material_id(texelFetch(start_cells, authored, 0)) != id) return 0.0;
 	float seen = 0.0; ivec2 last = ivec2(world_size_px) - ivec2(1);
 	for (int k = 0; k < 4; k++) {
 		ivec2 step_to = k == 0 ? ivec2(1, 0) : k == 1 ? ivec2(-1, 0) : k == 2 ? ivec2(0, 1) : ivec2(0, -1);
@@ -42,7 +45,7 @@ float fresh_face(ivec2 authored, int id) {
 			int other = sampled_material_id(vec2(to), false);
 			if (other == id) continue;
 			if (other != 0 || to.x < 0 || to.y < 0 || to.x > last.x || to.y > last.y) break;
-			if (int(round(texelFetch(start_cells, to, 0).r * 255.0)) != id) break;
+			if (piece_material_id(texelFetch(start_cells, to, 0)) != id) break;
 			if (r == 1) return 1.0;
 			seen = 0.5;
 		}
@@ -80,8 +83,8 @@ vec2 piece_skin(int k, vec2 p, float s) {
 }
 void fragment() {
 	ivec2 local = clamp(ivec2(floor(UV * vec2(piece_size))), ivec2(0), piece_size - ivec2(1));
-	vec2 own = texelFetch(piece_cells, local, 0).rg;
-	int id = int(floor(own.r * 255.0 + 0.5));
+	vec4 own = texelFetch(piece_cells, local, 0);
+	int id = piece_material_id(own);
 	if (id == 0) discard;
 	ivec2 authored = piece_origin + local;
 	vec2 cell = vec2(authored);
