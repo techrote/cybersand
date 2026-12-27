@@ -912,7 +912,7 @@ void plan_caldera(const Settings& s, Site& t) {
     std::vector<Ctrl> nat{{0, high, 1}, {q.crest * 0.52, mixd(high, q.ya, 0.40), 0.7}, {q.crest + 0.0, q.ya + 0.0, 0.3}, {q.s0 + 0.0, q.ys - 2.0, 0.1}, {q.f0 + 0.0, q.ys - 2.0, 0.1}};
     const double low_ = q.form == Lake ? q.floor : q.yl + 20.0, rim = q.form == Lake ? q.floor - 4.0 : q.yc - 40.0;
     nat.push_back({q.p0 - 12.0, rim, 0.1}); nat.push_back({q.mid() + 0.0, low_, 0.1});
-    if (q.form == Breach) { nat.push_back({q.p1 + q.ledge + 20.0, q.yc - 14.0, 0.1}); 
+    if (q.form == Breach) { nat.push_back({q.p1 + q.ledge + 20.0, q.yc - 14.0, 0.1});
         // One piece of the wall is left, standing in what ran past it.
         nat.push_back({q.lip - 74.0, q.yc - 6.0, 0.1}); nat.push_back({q.lip - 10.0, q.yb + 26.0, 0.2}); nat.push_back({q.lip + 14.0, q.yb - 1.0, 0.1}); nat.push_back({q.lip1 - 6.0, q.yb + 2.0, 0.1}); nat.push_back({q.lip1 + 40.0, mixd(q.yb, q.yc, 0.45), 0.3}); nat.push_back({q.lip1 + 96.0, q.yc - 4.0, 0.1});
         nat.push_back({q.end + 10.0, q.toe + 6.0, 0.2}); }

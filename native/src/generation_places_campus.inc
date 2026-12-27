@@ -784,7 +784,7 @@ Draw make_headquarters(Placing& p) {
     if (q.wing > 0) for (int i = 0, n = std::max(1, R(q.wing / 64.0)); i <= n; ++i) q.side.push_back(q.u + 10 + (q.wing - 4) * i / n);
     p.top = top;
     p.offer("pier", Up, um, top, end, top, {"main"}, 0, 0, q.col); p.offer("deck", Up, um + 16, top, end - 16, top, {"main"});
-    p.offer("face", Right, end, top + 10, end, p.y - 40); 
+    p.offer("face", Right, end, top + 10, end, p.y - 40);
     for (int j = 0; j <= q.n; ++j) p.offer("landing", Right, end, q.y - q.hall - j * q.storey - 40, end, q.y - q.hall - j * q.storey);
     if (q.deep) p.offer("cellar", Down, um, p.y + 9, end, p.y + 9, {}, 0, 0, q.col);
     for (const int c : q.col) p.bears(c, p.y - 40);

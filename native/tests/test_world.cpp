@@ -1956,7 +1956,12 @@ void test_sandspiel_material_catalog() {
         15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28,
         29, 30, 31, 32, 33, 34, 35, 36, 37,
     };
-    require(sizeof(Material) == 1, "material identifier is no longer byte-sized");
+    require(sizeof(Material) == 2, "material identifiers must occupy two bytes");
+    auto coated = cybersand::detail::PrecisionStorage::for_material(Material::FrostBlock);
+    coated.set_finish(82);
+    require(sizeof(coated) == 8 && static_cast<std::uint16_t>(coated.material_value()) == 260 &&
+                coated.finish_value() == 82,
+            "wide stock and its separate finish must survive in the eight-byte cell");
     require(!cybersand::valid_material(10), "reserved material slot 10 became valid");
     require(!cybersand::valid_material(static_cast<std::uint16_t>(cybersand::kMaterialDefinitions.size())),
             "out-of-range material became valid");
