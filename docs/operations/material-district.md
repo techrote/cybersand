@@ -135,6 +135,22 @@ face where it can still be identified. Chipped faces reveal substrate.
 Small detached parts may settle as grains, with a family tint instead
 of a painted rigid face.
 
+### Set the Art request and keep a generated view
+
+On first opening **Art**, an existing selection supplies the initial
+request. Edit X, Y, W or H directly. Hiding and revealing Art keeps
+those numbers. Choose **Fit** to use the current selection again, or
+drag a new **Select** rectangle with Art visible. Neither gesture
+changes the bounds of a request already in flight.
+
+To restore a saved work area on Deepworks, use the free camera and
+whole pixels. Zoom to 200%, save the named start, load it and install
+the verified generation preview. When the save location occupies part
+of the canvas, the same centre stays visible at 200%. Close the receipt
+to see the original area. Older saves can recover the step when their
+stored view width still matches. Fresh and pilot starts retain their
+own framing.
+
 ### Generate or repair a local batch
 
 On paused Play, **Select** a footprint up to 128 × 128. For a new machine,

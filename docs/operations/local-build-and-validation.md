@@ -651,6 +651,17 @@ application to match that revision outside the publication files and
 checks both staged binaries. Keep the original archives for each platform
 as described in [runtime publication](../../tools/rapier_production/PUBLICATION.md).
 
+The [Material District selection](../../tools/cumulative_mechanical/runtime-selection.json)
+uses the Windows and Linux producer archives from [run 52105940457](https://github.com/techrote/cybersand/actions/runs/52105940457)
+at 03ac349da2. Both have the same native source and build inputs as
+the development checkpoint. Windows reproduced the DLL byte for byte.
+Linux used Ubuntu GCC 13.3.0 package 24.04.1 instead of 24.04.2 and
+produced a distinct library (SHA-256 prefix a984ac42c05c). Use that
+exact hosted build for application qualification and publication.
+Metadata, ZIP digests and native candidate manifests were checked on
+27 December with the production readers. Application qualification still
+requires the independent application archive for each platform.
+
 The [local GCC build record](../../tools/windows/material_district_native.json)
 belongs to the draft only. It pins the DLL, all 20 objects, compiler, static
 archive, class profile and all 218 project files reported by GCC dependency

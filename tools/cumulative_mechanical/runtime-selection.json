@@ -33,11 +33,11 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "45a101b1770066615d2f1f490c71c3a839dd7980",
-        "run_id": 51963420072,
-        "artifact_id": 17918059136,
-        "zip_sha256": "915ebf0fb0ea5adc29de49db36e428b0ef02b1fb50ac4c705c031c7e771ace83",
-        "artifact_name": "cumulative-runtime-native-linux-51963420072-1",
+        "source": "03ac349da243b78ef6247c4ca0e66a0179a98255",
+        "run_id": 52105940457,
+        "artifact_id": 17974962003,
+        "zip_sha256": "4228fff20810f2e3ba19b1ba8e35c98b2853ec72387913768ab3afe7e96ddb19",
+        "artifact_name": "cumulative-runtime-native-linux-52105940457-1",
         "manifest_member": "native-candidate.json"
       }
     },
@@ -51,17 +51,17 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "45a101b1770066615d2f1f490c71c3a839dd7980",
-        "run_id": 51963420072,
-        "artifact_id": 17917873035,
-        "zip_sha256": "3faff0821ae454c8f6321627bf86e016420834d1f63ff23b0f4e4ed8fb692485",
-        "artifact_name": "cumulative-runtime-native-windows-51963420072-1",
+        "source": "03ac349da243b78ef6247c4ca0e66a0179a98255",
+        "run_id": 52105940457,
+        "artifact_id": 17974582605,
+        "zip_sha256": "235876791fc165be35a40a6a13e299d39387ca0232bb8c259af170ed89bbe19c",
+        "artifact_name": "cumulative-runtime-native-windows-52105940457-1",
         "manifest_member": "native-candidate.json"
       }
     }
   },
   "schema": "cybersand.rapier-production.runtime-selection.v1",
-  "scope": "Runtime-delivery preflight: explicit producer run/attempt; complete native input custody required.",
+  "scope": "Material District uses both original 03ac349da2 producer archives from run 52105940457. Match compiled inputs, tools and executables on each platform. Retain the admitted Rapier pair. Application qualification is recorded separately.",
   "historical_development_009_selection": {
     "native_source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
     "native_run_id": 48833335735,
@@ -306,5 +306,29 @@
       }
     },
     "scope": "Whole-World ObjectShard runtimes merged with PR 1074. Superseded by the build that leaves Water at exact rest out of the Wave Flow solve; no earlier receipt is relabelled."
+  },
+  "historical_resting_water_26_selection": {
+    "native_source": "45a101b1770066615d2f1f490c71c3a839dd7980",
+    "native_run_id": 51963420072,
+    "selection_sha256": "82e46402816b745c1071b90863e63775d1bfc37343cf71f3519f6cf9260d33f0",
+    "platforms": {
+      "linux": {
+        "source": "45a101b1770066615d2f1f490c71c3a839dd7980",
+        "run_id": 51963420072,
+        "artifact_id": 17918059136,
+        "zip_sha256": "915ebf0fb0ea5adc29de49db36e428b0ef02b1fb50ac4c705c031c7e771ace83",
+        "artifact_name": "cumulative-runtime-native-linux-51963420072-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "45a101b1770066615d2f1f490c71c3a839dd7980",
+        "run_id": 51963420072,
+        "artifact_id": 17917873035,
+        "zip_sha256": "3faff0821ae454c8f6321627bf86e016420834d1f63ff23b0f4e4ed8fb692485",
+        "artifact_name": "cumulative-runtime-native-windows-51963420072-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "Resting Water build merged with PR 1076. Superseded as input only. Its application receipts remain specific to the original source."
   }
 }
