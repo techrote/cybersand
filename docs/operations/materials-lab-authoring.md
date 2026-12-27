@@ -10,7 +10,13 @@ related-documents: [../MATERIAL_LAB.md, material-catalogue-shadow.md, microscena
 
 # Materials Lab v1
 
-**District draft, 27 December 2026.** The [238-slot catalogue](../audits/2026-12-27-material-district-source-transition.md)
+**Stockworks, 27 December 2026.** The [302-slot catalogue](../audits/2026-12-27-material-workshop-source-transition.md)
+adds 64 native stocks and retains reserved ID 10. Use the six
+[workshop templates](../../materials/catalogue/fixtures/workshop-27).
+The synthetic candidate now uses isolated slot 302. The earlier District
+templates remain historical examples.
+
+**Historical District draft, 27 December 2026.** The [238-slot catalogue](../audits/2026-12-27-material-district-source-transition.md)
 keeps the old Sand, Water, Salt and Metal templates. Import the six current
 examples from [district-27](../../materials/catalogue/fixtures/district-27).
 The synthetic powder now uses isolated slot 238. The former slot 235 belongs to

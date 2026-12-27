@@ -1,5 +1,5 @@
 ---
-title: Material District evaluator
+title: Stockworks and Material District evaluator
 status: Current
 document-kind: guide
 scope: Windows Material District draft, authoring, demonstrations and limits
@@ -8,19 +8,89 @@ last-reviewed: 2026-12-27
 related-documents: [reaction-quality.md, breakable-worlds.md, ../architecture/shared-workbench-authoring-data.md, ../systems/workbench-direct-art-batches.md]
 ---
 
-# Material District
+# Stockworks and Material District
 
 ## Where do I start?
 
 Extract the whole Windows folder to a writable location. Open **1 Workbench**.
 On a fresh profile Maps opens in the lit Vulkan Forward+ Workbench. Search
-for Saltline, Tide Mill or Assay Hall. The three shortcuts open them directly.
+for **Stockworks**, Tide Mill, Assay Hall or Saltline. **6 Stockworks** opens the new recovery plant directly.
 Use **5 Compatibility** for plain OpenGL. A fallback banner identifies the
 picture. Keep the adjacent Profile folder for your saves and decisions.
 Use **F2** and confirm to return to the feature launcher, including when
 starting directly in a scene. Choose a new name for a start before saving. **P** runs or pauses. Use
 **Test copy** and **Return** for a disposable run. Simulation ends the
 current paint history, so try Undo before pressing Play.
+
+## What can I make in Stockworks?
+
+Start paused. **P** runs the plant. **Restore** brings back its loaded
+hoppers, unbroken interlock and initial beds. These five stations share
+one editable 1536 × 896 map. The signs and arrows are scenery. The loads,
+probes and screens are Play cells. There is no pilot to steer.
+
+| Station | Try this | What to compare |
+| --- | --- | --- |
+| Recovery screens | Start the three hoppers together. Replace a little of the sand with the wrong kind of grain. | Salt Screen 272, Cullet Chute 273 and Filings Grate 274 pass different cargo through a one-cell aperture. Sand stays above. |
+| Interlock | Follow the upper Brine Probe through the diode to Drop Glass. Remove one diode before a second run. | Brine lights the line and the floor drops as glass chips. Fresh water in the lower bank holds the floor. A missing link also holds it. |
+| Sea Cement | Inspect the two seams beneath the same load. | Brine makes a fixed cobble seal. Fresh water gives loose cement and an open drain. |
+| Nursery | Zoom in on the tips above the dry row. Remove a section of brick beside Brick Ivy. | Wet Reed Knots climb from a bed. Ivy follows the wall. Ash Mats spread along char. A dry tip waits. |
+| Flue house | Follow the arrows up from the three pockets. | A baffle admits smoke, a trap condenses steam and a Soot Bed collects smoke until it releases Coal. |
+
+For heat tests, paint a **Felt Board** face beside **Pitch Pine**. Dampen
+one edge with Water, then touch each with Fire. Feed more Fire to a
+**Quench Tile** until its cyan charge goes dark. Refill it with Water
+before the next flame. A **Tempered Pane** shatters if you quench it hot.
+Chilling **Frost Block** with Ice gives Packed Snow instead. Use **Step**
+to see the first product before surrounding materials react with it.
+
+### Find, compare and revise a material
+
+Open **Paint** and use the Studio palette. **New · 64** contains 24
+building and thermal stocks, eight sorting and filtration materials,
+twelve living materials and twenty sensors, gates and actuators. The
+**Build**, **Sort**, **Living** and **Signal** filters narrow that list.
+Search by ID, name, finish or use. Search for **Brine** to find probes,
+joints and growth that respond to it. The short note explains what to
+expect. Hover for inputs and limits.
+
+1. Select A and enter **260**. Select B, search for **Glacier glass**,
+   then choose **A / B**. These are two finishes on the same Frost Block.
+   Compare them under the scene light. The 4, 16 and 64 cell samples are
+   temporary. **Swap** makes B the paint brush. Switch off the comparison.
+2. Draw a rectangle. **Pick** samples an existing Play cell into the
+   active slot. Right-click cancels. **Replace** uses B as the source
+   and A as the result. A finished B limits the edit to that look.
+   A plain B matches the whole material. Undo restores the previous coat.
+3. Save under a new name and reopen. **Pick** reports the coordinates,
+   material and finish from the restored world. Touch the block with Ice
+   and step. The new Packed Snow loses the coating. The untouched core
+   keeps it. A save reconstructs the authored start, including the seed
+   of a retained GEN brush. Live heat, sensor pulses, history and mid-fall
+   positions are outside that contract.
+
+**Finishes** offers 88 choices, 45 of them added with Stockworks. Try
+Diamond tread or Welded plate on Steel Plate, Flemish bond or Canal brick
+on Red Brick, Glacier glass on Frost Block and Carmine prism on Drop
+Glass. They change the surface only. A coating stays on an authored
+face where it can still be identified. Chipped faces reveal substrate.
+Small detached parts may settle as grains, with a family tint instead
+of a painted rigid face.
+
+### Generate or repair a local batch
+
+On paused Play, **Select** a footprint up to 128 × 128. For a new machine,
+allow at least 40 × 28 cells after reserving clearance. Choose **Parts +
+art → Batch…**. Set the role, palette, mirror, seed and clear rows.
+**Generate 3** uses the local drawing rules. No service or model account
+is required. Compare the three editable proposals, choose a source per
+part and set unwanted parts to **Off**. **Try in Play** relights the mix.
+Toggle Current and Proposed before **Adopt**. Try Undo and reopen a
+saved adoption. Select only the part you want to change and use **Repair
+checked**. A prior adoption authorizes repair only where its original
+cells still match. Protect additional areas before preview. Imported
+source IDs, edits, original planes and decisions stay with the batch.
+Local designs are identified as generated locally.
 
 ## How do I compare finishes, build parts and review art?
 
@@ -172,6 +242,48 @@ we compared surfaces under the same light or changed just one input.
   handling. The local tools use its editor and normal Undo. They do not
   increase the layer rectangle allowance or replace whole-map GEN.
 
+## What changed in the 16-bit version?
+
+The previous portable checkpoint is a separate build at f2d3b4a9e0.
+IDs 238 through 301 are new native material identities. No assigned ID
+moved. PAINT stores the ID in the low 16 bits and an independent finish
+in bits 16–23. Versioned Workbench documents and baseline planes preserve
+both. Old files are decoded according to their original layout, including
+the original Assay Hall plane at (41,150) with Steel Plate 62 and finish
+33. Keep old files and save new work under new names. Use a Workbench
+level for wide stock. The historical compact CYSD1 demo format cannot
+represent those IDs.
+
+On Windows on 27 December, a focused scripted Workbench check on
+TITAN RTX with Godot 4.7 stable, Vulkan Forward+, read ID 260 as red
+byte 4 and blue byte 1. The separate finish texture read 82. The bare
+and coated panels differed in the framebuffer. Ice turned the edge into
+105 while the coated centre remained 260. Early trials exposed a lost
+high byte in the render adapter and neighbour samples, and a stale 256-row
+lighting lookup. Their visible symptoms included uniformly pale rims
+and brown water. The corrected comparison used the full shader table.
+
+The same 1600 × 900 Overview comparison with the portable player's blit
+setting ran Tide Mill on the 0af347f4 development build before widening
+and the cf967a99 runtime with the 5bd3b644d2 checkout plus the
+light-history reset in 5cd5612f35. Both used automatic workers, a 2048 ×
+1280 view, 90 warm-up turns, a drain cut, 42 turns, a header cut and a
+west support cut at turn 85 of the measured interval. Across 420 turns,
+both saw 4,133,942 cell visits in 419 distinct sampled snapshots and
+ended with 44 breaks and 7 loose pieces. The sum of visits divided by
+the sum of reported worker step time went from 0.624 to 0.630 million
+visits per second. Median frame intervals were 17.88 and 17.62 ms.
+The 95th percentiles were 21.97 and 21.89 ms, with maxima 37.16 and
+37.57 ms. This includes mechanical work. It is a matched scene check
+on one machine, without a speedup claim or a load-time gate.
+
+The [native transition](../audits/2026-12-27-material-workshop-source-transition.md)
+describes register layout, the original table limits and Windows build.
+For a local check on an extracted player, use the package helper with the
+new scene names **stock**, **stockworks**, **local_batch** and
+**gen_authoring**. Each operates on a fresh copy. These checks use scripted
+input. The older results below belong to the previous checkpoint.
+
 ## What ran in the Windows player?
 
 On 27 December 2026, the verified player at `ffe9ac0077` ran on the
@@ -212,5 +324,5 @@ stacked on [One Workbench](https://github.com/techrote/cybersand/pull/1078).
 The portable folder contains the editable Godot project, map sources in
 `player/tools/worlds`, a per-file `binding.json` and `native.json` with
 the compiler input hashes. The separate GCC build is for evaluation.
-The repository's older production binaries lack the 238-slot catalogue.
+The repository's older production binaries lack the 302-slot catalogue.
 Keep your original starts and evaluate on copies.

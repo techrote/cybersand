@@ -19,9 +19,10 @@ One Workbench, including the Wideworld correction at `9d5657f308`.
 [GEN and PAINT](../architecture/shared-workbench-authoring-data.md#local-gen-brush-and-saltline)
 and drop the [Tide Mill gallery](../operations/breakable-worlds.md).
 Current on this branch, the desktop default is lit Vulkan Forward+.
-Compatibility remains selectable. The material catalogue has 238 slots,
-including reserved 10. The [transition](../audits/2026-12-27-material-district-source-transition.md)
-keeps the existing IDs. Windows evaluation uses a reproducible preview
+Compatibility remains selectable. Stockworks adds 64 gameplay materials
+and 45 finishes. The [16-bit transition](../audits/2026-12-27-material-workshop-source-transition.md)
+keeps existing IDs, giving 302 slots including reserved 10. Compare
+the sorting decks and the paired brine and fresh-water locks. Windows evaluation uses a reproducible preview
 DLL. Production native and SWARM provenance, Linux runtime, independent
 play and adoption by main are open. No release or Web renderer migration.
 
