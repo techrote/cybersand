@@ -220,6 +220,12 @@ func exercise() -> bool:
 	await capture("14-beacon-brief",sheet.inbox.review)
 	sheet.inbox.review.hide()
 	if not await fetch("wb-small-beacon",2): return false
+	var prior_size: Vector2i = sheet.size
+	sheet.size = Vector2i(765,465)
+	await settle()
+	if not check(Rect2(Vector2.ZERO,Vector2(sheet.size)).encloses(sheet.send.get_global_rect()) \
+			and sheet.inbox.custom.visible and sheet.edges.button.get_global_rect().end.x<=sheet.size.x,"Custom job actions fit at minimum size"): return false
+	sheet.size = prior_size
 	print("REPORT beacon A ",sheet.join_note.tooltip_text)
 	if not check("split" in sheet.join_note.text,"Separated lens and arm called out"): return false
 	await settle()

@@ -143,7 +143,6 @@ func layout_changed() -> void:
 	custom.visible = row.visible and sheet.role.selected==Foundry.ROLES.size()
 	var h: int = sheet.area.size.y
 	sheet.clear_rows.max_value = maxi(0,h-(1 if custom.visible else 28))
-	if custom.visible and sheet.visible: sheet.size.y = maxi(510,sheet.size.y)
 
 
 func current_history() -> void:

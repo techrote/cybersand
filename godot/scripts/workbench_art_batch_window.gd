@@ -234,6 +234,17 @@ func mount(review: Control) -> void:
 	info.max_lines_visible = 3
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	send = _button(line,"Try in Play","Preview against the selected cells. Adopt is a separate action.",stage)
+	# The custom job has an extra row. Compact the gaps before reducing
+	# the preview so the bottom action stays reachable at minimum height.
+	var density := func() -> void:
+		var compact := size.y<510
+		for side: String in ["top","bottom"]: margin.add_theme_constant_override("margin_"+side,6 if compact else 10)
+		column.add_theme_constant_override("separation",2 if compact else 4)
+		scroll.custom_minimum_size.y = 56 if compact else 66
+		info.max_lines_visible = 2 if compact else 3
+		for cell: Control in tray.get_children(): cell.add_theme_constant_override("separation",2 if compact else 4)
+	size_changed.connect(density)
+	density.call()
 	for option: OptionButton in [role,palette]:
 		option.item_selected.connect(func(_i: int) -> void: _edited())
 	for field: SpinBox in [seed_picker,clear_rows]:
