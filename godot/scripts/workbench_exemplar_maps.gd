@@ -11,6 +11,7 @@ const FOLDER := "res://data/exemplar_maps"
 # they stop dead. The maps hand them over with the existing "no tool" loadout. Pick another in Actor settings any time.
 const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 const MAPS := [
+	["stockworks","Stockworks","Inspect the material works with Paint. Test the structure, then use Again to reset the workshop."],
 	["district","Saltline · service district","D to the east pump, A to return. In Paint → GEN brush choose Deck 1, change its seed and compare the proposed span. The cyan sockets stay pinned."],
 	["tidemill","Tide Mill · tidal foundry","Breakable, lighting on. Blast the drain under the water, then amber collars 1 and 2. Watch the sluice gallery fall into the wet mill. Again resets the dock."],
 	["assay","Assay Hall · material comparisons","Run the lower reactions. Test with Breakable, radius 14, then cut the amber pins under the upper panels. Again for a new comparison."],
@@ -44,15 +45,23 @@ const MAPS := [
 
 static func read(id: String) -> Dictionary:
 	var row: Variant = JSON.parse_string(FileAccess.get_file_as_string(FOLDER.path_join(id+".json")))
-	if not row is Dictionary or row.get("format") != "cybersand-exemplar-map" or int(row.get("version",0)) != 1: return {"error":"That map file is missing or from another version."}
+	if not row is Dictionary or row.get("format") != "cybersand-exemplar-map" or not Setup._integer(row.get("version"),1,2):
+		return {"error":"That map file is missing or from another version."}
 	if int(row.looks) > CyberMaterialFinish.VERSION: return {"error":"That map uses a newer material look catalogue."}
-	var cells := FileAccess.get_file_as_bytes(FOLDER.path_join(id+".play")).decompress(int(row.play.bytes),FileAccess.COMPRESSION_DEFLATE)
-	var plane := preload("res://scripts/workbench_material_baseline.gd").restore_plane(1,
-		Vector2i(int(row.extent[0]),int(row.extent[1])),cells,row.play.sha256)
-	if plane.has("error") or cells.size() != int(row.play.bytes): return {"error":"The map's Play cells are damaged."}
-	for rects: Variant in row.planes.values():
-		if not Setup.upgrade_stamps(rects): return {"error":"The map's decorative cells are damaged."}
-	if not Setup.upgrade_regions(row.get("gen_regions",[])): return {"error":"The map's GEN region is damaged."}
+	# Map v1 stores ID8/finish8, v2 stores ID16/finish8. Check the declared
+	# envelope before decompression and verify the original plane identity.
+	var size := Vector2i(int(row.extent[0]),int(row.extent[1]))
+	var version := int(row.version)
+	var expected := size.x*size.y*(2 if version == 1 else 3)
+	if not Setup.CanvasLimits.valid(size) or not Setup._integer(row.play.bytes,expected,expected):
+		return {"error":"The map's Play size is invalid."}
+	var cells := FileAccess.get_file_as_bytes(FOLDER.path_join(id+".play")).decompress(expected,FileAccess.COMPRESSION_DEFLATE)
+	var plane := preload("res://scripts/workbench_material_baseline.gd").restore_plane(version,size,cells,row.play.sha256)
+	if plane.has("error"): return {"error":"The map's Play cells are damaged."}
+	if version == 1:
+		for rects: Variant in row.planes.values():
+			if not Setup.upgrade_stamps(rects): return {"error":"The map's decorative cells are damaged."}
+		if not Setup.upgrade_regions(row.get("gen_regions",[])): return {"error":"The map's GEN region is damaged."}
 	row["cells"] = plane.cells
 	row["baseline"] = plane
 	return row
@@ -177,7 +186,7 @@ static func _install(wb: Control, id: String, fence: String, model: String = "")
 	if not wb.applied.is_empty(): policy = wb.session_policy()
 	var start := make(row,policy)
 	var card := row.duplicate()
-	for key: String in ["cells","planes","play","gen_regions","art_receipts"]: card.erase(key)
+	for key: String in ["cells","baseline","planes","play","gen_regions","art_receipts"]: card.erase(key)
 	start["map"] = card
 	if not layers.load_document(start,false): return wb.refuse("Map refused: "+str(wb.message))
 	wb._pending_pilot_id = 1
