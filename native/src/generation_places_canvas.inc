@@ -79,6 +79,7 @@ struct Canvas {
     int x0, y0, w, h;
     std::array<std::vector<P>, kPlanes> a;
     std::vector<std::uint8_t> tag;
+    std::vector<Part>* survey = nullptr;                // optional, for a zero-area inventory pass
     bool skin = false;                                 // while set, what would be Built is Skin
     bool into = false;                                 // while set, only open space is filled, and never right up to what is above it
     explicit Canvas(const RectI64& r) : x0(static_cast<int>(r.x)), y0(static_cast<int>(r.y)),

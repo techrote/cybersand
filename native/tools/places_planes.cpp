@@ -54,6 +54,7 @@ int main(int argc, char** argv) try {
         if (a.rfind("catalogue=", 0) == 0) continue;
         if (a == "dark=1") { dark = true; continue; }
         if (a == "parts=1") { list = true; continue; }
+        if (a.rfind("edition=", 0) == 0) { s.edition = a.substr(8); continue; }
         if (a.rfind("sky=", 0) == 0) { s.sky = std::atoi(a.c_str() + 4); continue; }
         if (a.rfind("kind.", 0) == 0 && e != std::string::npos) { s.kinds[a.substr(5, e - 5)] = std::atof(a.c_str() + e + 1); continue; }
         if (e == std::string::npos || !keys.contains(a.substr(0, e))) { std::cerr << "unknown " << a << '\n'; return 2; }

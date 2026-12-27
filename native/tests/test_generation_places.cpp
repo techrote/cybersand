@@ -444,6 +444,35 @@ void registries_meet() {
     rejects([&] { (void)gen::Generator::compile(wrong, registry); }, "a setting the part does not have");
     require(drawn == 6, "parts of places are ordinary modules");
 }
+// Each finite site is surveyed without allocating the map. Windows cut
+// through a room must draw the same treatment, furniture and fasteners.
+void editions_join() {
+    struct Case { const char* key; int width, sky, x, y; };
+    for (auto d : {Case{"tower-l",2496,1024,508,281},Case{"tower-xl",4096,1024,1588,405},
+                   Case{"bunker-l",3008,256,1456,666},Case{"bunker-xl",4288,704,2186,748},
+                   Case{"caldera-l",3072,384,1296,861},Case{"caldera-xl",4224,768,1696,1141}}) {
+        Settings settings = with(47);
+        settings.edition = d.key;
+        settings.sky = d.sky;
+        const Plan plan(settings);
+        const auto rooms = plan.parts(0, d.width);
+        require(!rooms.empty() && plan.districts(0,d.width).empty(), "survey instead of fictional district pins");
+        for (const auto& r : rooms)
+            require(!r.id.empty() && r.x >= 0 && r.x+r.width <= d.width && r.y >= -d.sky &&
+                    r.y+r.height <= kDepth && r.width>0 && r.height>0, std::string(d.key)+" invalid room "+r.id);
+        const auto full = plan.raster({0,-d.sky,d.width,kDepth+d.sky});
+        const auto part = plan.raster({d.x-80,d.y-d.sky-56,160,112});
+        for (std::size_t z=0;z<kPlanes;++z)
+            for(int y=0;y<112;++y)
+                require(std::equal(part[z].begin()+y*160,part[z].begin()+(y+1)*160,
+                                   full[z].begin()+(d.y-56+y)*d.width+d.x-80),std::string(d.key)+" clipped across a joint");
+        settings.sky -= 64;
+        rejects([&] { (void)Plan(settings); }, "a shorter sky would silently lose the crown");
+    }
+    Settings bad;
+    bad.edition="unknown-site";
+    rejects([&] { (void)Plan(bad); }, "unknown site must not silently replan");
+}
 // One number for every platform. A change here is a change to every saved recipe: raise kPlacesVersion with it.
 std::uint64_t digest(std::uint64_t seed) {
     std::uint64_t h = 14695981039346656037ULL;
@@ -471,6 +500,7 @@ int main(int argc, char** argv) {
         run("mix", modules_mix);
         run("loads", loads_reach_the_ground);
         run("worlds", worlds_hold);
+        run("editions", editions_join);
         run("registries", registries_meet);
         run("pins", pins_hold);
         run("refusals", refusals);

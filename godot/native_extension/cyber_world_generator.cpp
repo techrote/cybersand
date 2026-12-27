@@ -443,13 +443,18 @@ gen::SpatialDefinition spatial_definition(const Variant& input) {
 gen::PlacesWindow places_window(const Variant& value) {
     namespace pl = gen::places;
     const auto input = dictionary_value(value, "places");
-    fields(input, {"x", "width", "families", "eras", "relief", "scale", "wear", "cladding", "water", "skyline", "depth", "mixing", "rock", "districts", "catalogue", "planner", "sky"}, "places");
+    fields(input, {"x", "width", "families", "eras", "relief", "scale", "wear", "cladding", "water", "skyline", "depth", "mixing", "rock", "districts", "catalogue", "planner", "sky", "edition"}, "places");
     // A recipe that says which planner laid it out is only ever continued by that planner.
     if (input.has("planner")) if (const auto by = bounded_integer(input["planner"], 1, 1000000, "places.planner"); by != pl::kPlacesVersion)
         throw std::invalid_argument("this land was laid out by planner " + std::to_string(by) + "; planner " + std::to_string(pl::kPlacesVersion) + " would draw other land beside it. The saved map is not affected");
     gen::PlacesWindow window;
     if (input.has("x")) window.x = static_cast<std::int32_t>(bounded_integer(input["x"], -pl::kReach + 8192, pl::kReach - 8192, "places.x"));
     if (input.has("width")) window.width = static_cast<std::int32_t>(bounded_integer(input["width"], 64, 8192, "places.width"));
+    if (input.has("edition")) {
+        fields(input, {"x", "width", "sky", "planner", "edition"}, "finite site");
+        window.settings.edition = string_value(input["edition"], "places.edition");
+        if (window.settings.edition.empty()) throw std::invalid_argument("missing site edition");
+    }
     if (input.has("sky")) window.settings.sky = static_cast<int>(bounded_integer(input["sky"], 0, pl::kSky, "places.sky"));
     if (window.settings.sky % 64 != 0 || static_cast<std::int64_t>(window.width) * (pl::kDepth + window.settings.sky) > pl::kMaxCells) throw std::invalid_argument("places.sky comes in steps of 64 rows, and the whole canvas holds at most 8388608 cells");
     // An author's own document comes first: everything below may name what it adds.

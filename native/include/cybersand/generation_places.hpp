@@ -84,6 +84,7 @@ struct Settings {
     std::shared_ptr<const Catalogue> catalogue;                   // null: what ships
     std::map<std::string, double> kinds;                          // weights of kinds beyond the first eight, by name
     FillSource fills;
+    std::string edition;       // optional finite surveyed site instead of a repeating landscape
     int sky = 0;               // 0 .. kSky, rows of open sky above row 0 that a building may use. The land does not move
 };
 inline constexpr std::size_t kMaxPins = 64;

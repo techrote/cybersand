@@ -251,10 +251,15 @@ int variant_for(const Settings& s, const Site& t) {
 #include "generation_places_campus.inc"
 #include "generation_places_plain.inc"
 #include "generation_places_far.inc"
+#include "generation_places_fittings.inc"
+#include "generation_places_research.inc"
+#include "generation_places_refuge.inc"
+#include "generation_places_works.inc"
+#include "generation_places_editions.inc"
 } // namespace
 #include "generation_places_shipped.inc"
 
-struct Plan::Impl { Settings settings; uint64_t fingerprint = 0; };
+struct Plan::Impl { Settings settings; const editions::Drawing* site = nullptr; uint64_t fingerprint = 0; };
 
 Plan::Plan(const Settings& given_) : impl_(std::make_unique<Impl>()) {
     Settings s = given_;
@@ -287,6 +292,7 @@ Plan::Plan(const Settings& given_) : impl_(std::make_unique<Impl>()) {
     for (const auto v : s.eras) { need(in(v, 0, 100), "a places era weight must be 0 to 100"); e += v; }
     need(f > 0, "places needs at least one family");
     need(e > 0, "places needs at least one era");
+    impl_->site = editions::drawing(s);
     impl_->settings = s;
     uint64_t h = mix(kPlacesVersion);
     const auto add = [&](double v) { h = mix(h ^ std::bit_cast<uint64_t>(v == 0 ? 0.0 : v)); };
@@ -296,6 +302,7 @@ Plan::Plan(const Settings& given_) : impl_(std::make_unique<Impl>()) {
     for (const auto v : s.eras) add(v);
     add(s.relief); add(s.scale); add(s.wear); add(s.cladding); add(s.water); add(s.skyline); add(s.depth); add(s.mixing); add(s.rock);
     if (s.sky != 0) add(s.sky);
+    if (impl_->site) h = mix(h ^ name_hash(s.edition));
     auto pins = s.pins;
     std::sort(pins.begin(), pins.end(), [](const auto& a, const auto& b) { return a.index < b.index; });
     for (const auto& p : pins) { h = mix(h ^ static_cast<uint64_t>(p.index)); h = mix(h ^ static_cast<uint64_t>((p.family + 1) * 10000 + (p.form + 1) * 100 + p.era + 1)); }
@@ -310,6 +317,7 @@ std::uint64_t Plan::fingerprint() const noexcept { return impl_->fingerprint; }
 std::vector<District> Plan::districts(int x0, int x1) const {
     if (x0 >= x1 || x0 < -kReach || x1 > kReach) throw std::invalid_argument("places window is empty or out of reach");
     std::vector<District> out;
+    if (impl_->site) return out;  // A finite drawing has rooms instead of pinnable districts.
     for (const auto& t : Land(impl_->settings, x0, x1).sites) {
         if (t.x1 <= x0 || t.x0 >= x1) continue;
         const auto& kind = impl_->settings.catalogue->kinds[static_cast<std::size_t>(t.kind)];
@@ -320,6 +328,14 @@ std::vector<District> Plan::districts(int x0, int x1) const {
 std::vector<Part> Plan::parts(int x0, int x1) const {
     if (x0 >= x1 || x0 < -kReach || x1 > kReach) throw std::invalid_argument("places window is empty or out of reach");
     std::vector<Part> out;
+    if (const auto* site = impl_->site) {
+        Canvas survey({0, 0, 0, 0});
+        survey.survey = &out;
+        site->build(survey, impl_->settings.seed, site->xl);
+        std::erase_if(out, [&](const Part& p) { return p.x >= x1 || p.x + p.width <= x0; });
+        for (auto& p : out) p.y -= impl_->settings.sky;
+        return out;
+    }
     const Land land(impl_->settings, x0, x1);
     for (const auto& t : land.sites) {
         if (t.x1 <= x0 || t.x0 >= x1) continue;
@@ -373,11 +389,17 @@ int variant_index(const Catalogue& c, int kind, std::string_view variant) noexce
     return -1;
 }
 std::size_t kind_count(const Catalogue& c) noexcept { return c.kinds.size(); }
-int Plan::natural_ground(int x) const { return Land(impl_->settings, x, x + 1).natural(x); }
-int Plan::finished_ground(int x) const { return Land(impl_->settings, x, x + 1).finished(x); }
+int Plan::natural_ground(int x) const { return impl_->site ? editions::grade(*impl_->site, x) : Land(impl_->settings, x, x + 1).natural(x); }
+int Plan::finished_ground(int x) const { return impl_->site ? editions::grade(*impl_->site, x) : Land(impl_->settings, x, x + 1).finished(x); }
 
 std::vector<std::int32_t> Plan::ground(int x, int width) const {
     if (width < 1 || width > 8192 || x < -kReach || x + width > kReach) throw std::invalid_argument("places window is empty or out of reach");
+    if (const auto* site = impl_->site) {
+        std::vector<std::int32_t> grade;
+        grade.reserve(static_cast<std::size_t>(width));
+        for (int i = 0; i < width; ++i) grade.push_back(editions::grade(*site, x + i));
+        return grade;
+    }
     const Land land(impl_->settings, x, x + width);
     std::vector<std::int32_t> out;
     out.reserve(static_cast<std::size_t>(width));
@@ -388,6 +410,15 @@ std::vector<std::int32_t> Plan::ground(int x, int width) const {
 std::array<std::vector<Paint>, kPlanes> Plan::raster(const RectI64& r) const {
     if (r.width < 1 || r.height < 1 || r.width > 8192 || r.width * r.height > kMaxCells || r.x < -kReach || r.x + r.width > kReach ||
         r.y < -impl_->settings.sky || r.y + r.height > kDepth) throw std::invalid_argument("places window is empty, too large or out of reach");
+    if (const auto* site = impl_->site) {
+        Canvas c({r.x, r.y + impl_->settings.sky, r.width, r.height});
+        site->build(c, impl_->settings.seed, site->xl);
+        for (const int p : {PLAY, REAR, MID, FAR}) {
+            if (c.x0 < 0) c.box(p, c.x0, c.y0, -c.x0, c.h, 0);
+            if (c.x0 + c.w > site->width) c.box(p, site->width, c.y0, c.x0 + c.w - site->width, c.h, 0);
+        }
+        return std::move(c.a);
+    }
     // Turf looks at the cell above the ground and grows a few cells up from it, so a window cut across it needs to see both.
     constexpr std::int64_t rim = 8;
     const std::int64_t above = std::min(rim, r.y + impl_->settings.sky), below = std::min(rim, kDepth - r.y - r.height);
