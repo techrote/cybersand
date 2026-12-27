@@ -179,6 +179,7 @@ with validation in [`Generator::compile`](../../native/src/world_generation.cpp)
 The workbench offers narrower slider ranges for some controls while its JSON
 editor accepts the validated native range. No general World configuration,
 residency or replay serialization follows from saving a generation recipe.
+The `places` object of a schema-5 recipe is listed in [GEN Places](../systems/gen-places.md#how-does-it-combine-with-the-rest-of-gen).
 
 GEN-002 optionally adds up to 64 fields, 32 aggregates and 64 modifiers. The scalar
 graph caps depth at 16 and declared operations at 4096 per sample. Aggregates

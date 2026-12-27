@@ -37,6 +37,9 @@ Last gone through on 26 December 2026.
 | L16 | Small drawers, books and crates have no face of their own | Hydrofarm seed bank reads as a patchwork of brick and board | Mixed wall materials | A few quiet fronts at 8 to 12 cells: drawer, book back, crate end. Example: one shelf wall |
 | L17 | A strong lamp colours everything in the room, so a test cell or algae wall becomes one flat hue | Smart-Material Lab, algae columns | Fewer, weaker lamps | Lamps with a reach and strength chosen by the author. Example: one room, one lamp, three settings |
 | L18 | Steam, dust and spray in the rear layers are almost invisible in a hazy map | Put the Kettle On, twelve effects | None | Effects that keep their contrast against the haze. Example: the same steam jet at three haze settings |
+| L19 | Every pale or brown rock but chalk and clay shows masonry joints, so sandstone and limestone cliffs read as built walls | GEN Places geology | Clay, hearthstone, chalk and the two granite looks | Natural sandstone and limestone faces: bedding, no joints. Example: a 200-cell cliff of each |
+| L20 | Tree crowns are discs of moss wall, and a dry crown is a flat yellow disc | GEN Places woodland | Two overlapping moss tones; no dry trees | Leaf mass with a broken edge in summer, autumn and bare. Example: the same oak three times |
+| L21 | Falling water behind Play is a flat strip of the Water picture | GEN Places dam spillways | Water with two bright lines | A falling-water look that streaks downwards. Example: one spillway bay, 20 by 130 cells |
 
 ## Behaviour
 
@@ -56,6 +59,7 @@ Last gone through on 26 December 2026.
 | B12 | Rope is a rigid bar of iron. It carries, but it cannot swing, sag or whip when cut | Quay crane, ropeway, loads between the towers of The Last City | `wrought-iron`, 2 cells | A hanging material that bends. Example: one load on four falls, one fall cut |
 | B13 | Rubble that lands on a moving piece rides along as powder and weighs nothing on it | Collapse Theatre | None | Debris that loads what it lies on. Example: a floor that gives under what fell on it |
 | B14 | Bloomboings help flowers on sand but not on a hard floor, and grey goo dies in a thick door | Reaction pockets R33C and R41D | None | Left open by the reaction pass. Example: the same two pockets, passing |
+| B15 | Gypsum turns to paste and rammed earth washes out wherever still water touches them, so a natural lake bed dissolves | GEN Places, first lakes and caves | Marble dripstone; a stone lining under all open water | Bed and bank materials that hold still water and give only to a current. Example: one lake on five beds, untouched for 5 minutes |
 
 ## Drawing and authoring
 
