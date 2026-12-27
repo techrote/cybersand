@@ -14,12 +14,14 @@ var status: Button
 var inspect_job := OptionButton.new()
 var controls := HBoxContainer.new()
 var recovered := []
+var update_history_at := 0
 var background := false
 var review := ConfirmationDialog.new()
 var raw := TextEdit.new()
 const Inbox = preload("res://scripts/workbench_art_inbox.gd")
 var queue := Inbox.new()
 var shelf := preload("res://scripts/workbench_art_take_shelf.gd").new()
+var briefs := preload("res://scripts/workbench_art_briefs.gd").new()
 var mount_point := preload("res://scripts/workbench_art_mount.gd").new()
 var incoming_ticket := []
 var history := []
@@ -99,6 +101,7 @@ func mount(window: Window, column: Control) -> void:
 		if i==0: prepare([],true)
 		else: sheet.repair(true))
 	sheet.model_row.add_child(quick)
+	briefs.install(sheet,sheet.model_row)
 	window.add_child(review)
 	review.exclusive = true
 	review.get_ok_button().text = "Enqueue"
@@ -125,6 +128,7 @@ func mount(window: Window, column: Control) -> void:
 func mode(active: bool) -> void:
 	row.visible = active
 	quick.visible = active
+	briefs.menu.visible = active
 	var standard := Foundry.ROLES.size()
 	if active and sheet.role.item_count==standard:
 		sheet.role.add_item("Custom…")
@@ -151,6 +155,7 @@ func current_history() -> void:
 			n+=1
 			if not watching or item.batch!=batch.text: recovered.append(item)
 	recent.text = "Jobs" if not n else "Jobs (%d)"%n
+	update_history_at = Time.get_ticks_msec()+4000 if n else 0
 
 
 func _history() -> void:
@@ -162,7 +167,7 @@ func _history() -> void:
 		var state: String = record.state
 		if record.failed or record.incomplete or record.rejected:
 			state = "%d complete · %d failed · %d incomplete · %d refused"%[record.completed,record.failed,record.incomplete,record.rejected]
-		if record.pending: state = "%d/%d ready"%[record.completed,record.total]
+		if record.pending: state = "%d/%d returned"%[record.completed,record.total]
 		var origin: String = str(Vector2i(record.at[0],record.at[1])) if record.at.size()==2 else ""
 		menu.add_item("%s · %s · %s  %s  r%d"%[record.batch,record.tier,state,origin,r])
 		menu.set_item_tooltip(menu.item_count-1,"Return to the original footprint on this layer and load replies. Nothing is sent.")
@@ -330,11 +335,12 @@ func submit() -> void:
 		return
 	series = proposal.recipe.series
 	revision += 1
+	current_history()
 	if retry_of.is_empty(): sheet._clear()
 	watching = true
 	next = 0
 	status.text = "Submitting…"
-	sheet.info.text = "Waiting for Queue.cmd. Keep editing elsewhere. Recent reopens this request."
+	sheet.info.text = "Waiting for Queue.cmd. Keep editing elsewhere. Jobs reopens this request."
 
 
 func tick() -> void:
@@ -343,12 +349,14 @@ func tick() -> void:
 		if item.is_empty(): return
 		if background:
 			background = false
-			if recovered.is_empty() and sheet.visible: recent.text = "Jobs"
+			if recovered.is_empty() and sheet.visible and not watching: update_history_at = Time.get_ticks_msec()+4000
 			return
 		if watching and incoming_ticket==_ticket() and stamp==_ticket() and sheet.visible and sheet._check():
 			_loaded(item,false)
 		return
 	if not watching:
+		if sheet.visible and recovered.is_empty() and update_history_at and Time.get_ticks_msec()>=update_history_at:
+			current_history()
 		if sheet.visible and not recovered.is_empty():
 			var job: Dictionary = recovered.pop_front()
 			background = queue.refresh(job.batch,job.tier)
@@ -437,6 +445,8 @@ func _count(key: String) -> String:
 func _loaded(current: Dictionary, manual: bool) -> void:
 	if not current.ok:
 		watching = false
+		status.disabled = true
+		report = {}
 		status.text = "Check batch"
 		sheet.info.text = current.error
 		return

@@ -33,6 +33,7 @@ var switcher := OptionButton.new()
 var tray := GridContainer.new()
 var parts := VBoxContainer.new()
 var result: TextureRect
+var edges := preload("res://scripts/workbench_art_edges.gd").new()
 var join_note: Label
 var send: Button
 var source := {}
@@ -175,6 +176,7 @@ func mount(review: Control) -> void:
 	fix_button = _button(line,"Repair checked","Replate, relight or trim checked source parts. Leave other materials intact.",repair)
 	_button(line,"Copy source","Copy the original ordered material planes and identity as JSON.",copy_source)
 	pin = _button(line,"Mix → source","Keep the mix in this session for a repair before placing. Reopen after adoption to recover it from a saved start.",use_mix)
+	edges.mount(self,line)
 	tray.columns = 4
 	tray.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tray.add_theme_constant_override("h_separation",8)
@@ -255,8 +257,8 @@ func open() -> bool:
 	if paint.busy() or not paint.host.paused: return panel._say("Pause and wait for PAINT.")
 	area = panel.area()
 	if not area.has_area() or area.size.x>128 or area.size.y>128:
-		return panel._say("Select a Play footprint up to 128 × 128. Local designs need 40 × 28.")
-	if not Rect2i(Vector2i.ZERO,paint.extent()).encloses(area): return panel._say("Select inside Play.")
+		return panel._say("Select a footprint up to 128 × 128. Local designs need 40 × 28.")
+	if not Rect2i(Vector2i.ZERO,paint.extent()).encloses(area): return panel._say("Select inside the map.")
 	cut = area.grow(1).intersection(Rect2i(Vector2i.ZERO,paint.extent()))
 	source_key = panel.capture_key()
 	frozen = panel._all_locks()
@@ -282,6 +284,7 @@ func _captured(receipt: Dictionary, ticket: int, selection_ticket: int) -> void:
 		if rect not in locks and area.intersects(Rect2i(rect[0],rect[1],rect[2],rect[3])): locks.append(rect)
 	scope.text = "%s · %d × %d at %d, %d · %d locks" % [panel.target_plane().capitalize(),area.size.x,area.size.y,area.position.x,area.position.y,locks.size()]
 	scope.tooltip_text = scope.text
+	send.text = "Try in Play" if panel.target_plane()=="play" else "Try on "+panel.target_plane().capitalize()
 	# Opening the window cannot send to any provider.
 	if engine_choice.selected>=2:
 		_engine(engine_choice.selected)
@@ -314,6 +317,7 @@ func _fits(asset: Dictionary) -> bool:
 
 
 func _clear() -> void:
+	edges.button.disabled = true
 	inbox.shelf.clear_view()
 	for child: Node in parts.get_children():
 		parts.remove_child(child)
@@ -460,8 +464,10 @@ func _show(mode: String) -> void:
 		var title_id: String = _takes[i].id if mode=="refit" else asset.id
 		if mode=="refit" and panel._decisions.get_value("review",Foundry.key(_takes[i]),"unreviewed")=="rejected":
 			decision = "rejected"
+		if title_id.length()>18: title_id = title_id.left(7)+"…"+title_id.right(10)
 		card.caption.text = "%s   %s" % [SLOT[i],title_id]
-		card.caption.tooltip_text = "%s\n%s\n%s\n%s" % [asset.id,asset.model,asset.run,asset.settings]
+		var shown: Dictionary = _takes[i] if mode=="refit" else asset
+		card.caption.tooltip_text = "%s\n%s\n%s" % [shown.id,shown.model,shown.run]
 		card.image.tooltip_text = card.caption.tooltip_text
 		card.image.texture = _texture(asset,asset.order)
 		card.use.disabled = decision == "rejected"
@@ -508,6 +514,7 @@ func _texture(asset: Dictionary, selected: Array, composed := false) -> ImageTex
 	var offset := area.position-cut.position
 	var visible_plane := PackedInt32Array()
 	if composed: visible_plane.resize(plane.size())
+	var source_plane := plane
 	var owned := PackedInt32Array()
 	if not prior_placement.is_empty():
 		owned = Foundry.raster(prior_placement.placed,source_size)
@@ -521,7 +528,8 @@ func _texture(asset: Dictionary, selected: Array, composed := false) -> ImageTex
 			if prior != owned[i]: locked = true
 			if not owned[i]: plane[i] = 0
 		elif prior: locked = true
-		var id := CyberMaterialFinish.material_of(plane[i] if plane[i] and not locked else prior)
+		var paint := prior if locked or (not plane[i] and owned.is_empty()) else plane[i]
+		var id := CyberMaterialFinish.material_of(paint)
 		if composed: visible_plane[i] = id
 		var color := Color("14202e") if ((x/6+y/6)%2) else Color("101a25")
 		if id>0 and id<CyberMaterialAppearanceLut.BASE_RGBA8.size():
@@ -533,6 +541,7 @@ func _texture(asset: Dictionary, selected: Array, composed := false) -> ImageTex
 			color = color.lerp(Color("f49a4d"),.54 if (x+y)%4<2 else .26)
 		image.set_pixel(x,y,color)
 	if composed:
+		edges.bind(source_size,area.position,cut,current,source_plane,visible_plane)
 		var detail: String = inbox.contacts(visible_plane,source_size,current,cut,area.position,asset.brief.sockets)
 		join_note.text = detail.get_slice(" · ",0) if not detail.is_empty() else "Free placement"
 		join_note.tooltip_text = detail+"\n4-way contact in the source picture and neighbouring cells. No simulation or support guarantee."
@@ -568,6 +577,7 @@ func _update() -> void:
 	var selected := _enabled()
 	send.disabled = true
 	if selected.is_empty():
+		edges.button.disabled = true
 		result.texture = null
 		join_note.text = ""
 		info.text = "Choose one or more parts."
@@ -599,6 +609,7 @@ func _update() -> void:
 	result.texture = _texture(mix,selected,true)
 	info.text = "%s · %s" % [mix.id,("repair "+", ".join(_repair_keys)) if last_mode=="repair" else ", ".join(selected)]
 	if last_mode=="refit": info.text = "Fitting saved takes to placed parts · only overlapping material can change"
+	if not changed.is_empty(): info.text += " · edits or earlier locks held out"
 	info.tooltip_text = "%s\n%s" % [mix.model,mix.settings]
 	send.disabled = pending != null or not _fresh or panel._decisions.get_value("review",Foundry.key(mix),"unreviewed")=="rejected"
 

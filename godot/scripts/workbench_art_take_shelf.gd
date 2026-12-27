@@ -138,5 +138,7 @@ func display(keep: bool) -> void:
 		choice.menu.text = editor.SLOT[i]+"  Choose…"
 		if i<active.size():
 			var asset: Dictionary = choices[active[i]]
-			choice.menu.text = "%s ▾ %s"%( [editor.SLOT[i],asset.id.trim_prefix("wb-")] )
+			var meta: Dictionary = JSON.parse_string(asset.settings)
+			var suffix: String = asset.id.trim_prefix(meta.batch+"-")
+			choice.menu.text = "%s ▾ %s %s · r%d"%[editor.SLOT[i],String(meta.tier).capitalize(),suffix,meta.get("revision",1)]
 			choice.menu.tooltip_text = asset.id+"\n"+revisions[active[i]]+" · "+asset.model+"\nSelect another take from %d compatible proposals."%choices.size()
