@@ -62,6 +62,8 @@ broad-oak spire-tree blue-conifer drywood-tree mangrove-tree lattice-tree meadow
 giant-redwood banyan-tree weeping-willow umbrella-acacia fern-bracken bamboo-reed water-lily hanging-epiphyte shelf-fungus puffball-colony spiral-coral living-lattice
 slow-match quick-match swell-board fire-char peat-block smother-sand hearthstone chill-stone fusible-plate fusible-beads powder-sieve gas-vent glazed-lining soda-ash shatter-panel cullet rich-loam spent-loam thirst-moss ember-bloom rust-lichen silkling silk desalt-reed delay-cell pair-cell moist-cell thermo-cell load-cell glow-plug shutter-cell shutter-slat auger-head signal-lamp charge-bank swell-clay swollen-clay
 alloy-filings trellis-bud latch-relay
+lime-mortar kiln-brick tempered-pane quench-tile felt-board pitch-pine fire-door salt-plaster
+dock-moss salt-vine ash-fern lantern-cap spark-fuse float-switch smoke-eye trip-bolt compound
 """.split())
 
 CURRENT_MATERIAL_COUNT = len(CURRENT_MATERIAL_NAMES)
@@ -745,6 +747,8 @@ def render_outputs(catalogue: dict) -> dict[str, bytes]:
         "projection_contract": {
             "water_state_a": "active native Water policy normalized_mass; no authored float arithmetic",
             "memory_mesh_165": "native projection: active state_a -> 255; otherwise state_b latch bit 128 -> 128; otherwise 0",
+            "felt_board_242": "burning -> 255; otherwise state_a damp 1..24 -> 128; otherwise 0",
+            "compound_254": "state_b formula (0..47) times 4 plus min(3, state_a / 64); unknown formula -> 0",
             "logic_cells_222_226": "native projection: pulse countdown state_a 1-4 -> 255; otherwise tripped state_b, or a delay cell still counting -> 96; otherwise 0",
             "other_state_a": "native uint8 truncation",
             "state_b": "native state_b byte",

@@ -257,6 +257,23 @@ enum class Material : std::uint8_t {
     AlloyFilings = 235,
     TrellisBud = 236,
     LatchRelay = 237,
+    LimeMortar = 238,
+    KilnBrick = 239,
+    TemperedPane = 240,
+    QuenchTile = 241,
+    FeltBoard = 242,
+    PitchPine = 243,
+    FireDoor = 244,
+    SaltPlaster = 245,
+    DockMoss = 246,
+    SaltVine = 247,
+    AshFern = 248,
+    LanternCap = 249,
+    SparkFuse = 250,
+    FloatSwitch = 251,
+    SmokeEye = 252,
+    TripBolt = 253,
+    Compound = 254,
 };
 
 enum class MaterialState : std::uint8_t {
@@ -346,7 +363,7 @@ struct MaterialDefinition {
     std::uint8_t viscosity_index;
 };
 
-inline constexpr std::array<MaterialDefinition, 238> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 255> kMaterialDefinitions{{
     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
@@ -833,6 +850,40 @@ inline constexpr std::array<MaterialDefinition, 238> kMaterialDefinitions{{
      RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"latch-relay", MaterialState::Solid, 2400, {82,73,116,255}, false, true, true,
      RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"lime-mortar", MaterialState::Solid, 1830, {211,201,170,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"kiln-brick", MaterialState::Solid, 1570, {172,89,65,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"tempered-pane", MaterialState::Solid, 2510, {128,191,210,206}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"quench-tile", MaterialState::Solid, 2370, {78,144,142,255}, false, true, true,
+     RuleKernel::Expansion, 255, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"felt-board", MaterialState::Solid, 295, {148,89,82,255}, false, true, true,
+     RuleKernel::Combustible, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"pitch-pine", MaterialState::Solid, 650, {179,111,48,255}, false, true, true,
+     RuleKernel::Combustible, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"fire-door", MaterialState::Solid, 2700, {156,67,49,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"salt-plaster", MaterialState::Solid, 1300, {242,228,205,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"dock-moss", MaterialState::Solid, 240, {115,147,68,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"salt-vine", MaterialState::Solid, 330, {83,151,139,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"ash-fern", MaterialState::Solid, 420, {149,171,86,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"lantern-cap", MaterialState::Solid, 540, {233,154,69,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"spark-fuse", MaterialState::Solid, 3850, {195,140,66,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"float-switch", MaterialState::Solid, 1820, {69,120,155,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"smoke-eye", MaterialState::Solid, 1940, {103,84,132,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"trip-bolt", MaterialState::Solid, 4400, {185,162,141,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"compound", MaterialState::Solid, 1750, {167,152,139,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
 [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
@@ -845,7 +896,7 @@ inline constexpr std::array<MaterialDefinition, 238> kMaterialDefinitions{{
 }
 
 inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
-inline constexpr Material kLastMaterial = Material::LatchRelay;
+inline constexpr Material kLastMaterial = Material::Compound;
 static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
 
 static_assert(sizeof(Material) == 1, "material identifiers must remain byte-sized");

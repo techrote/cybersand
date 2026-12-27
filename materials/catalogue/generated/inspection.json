@@ -256,7 +256,7 @@
       "StateB"
     ]
   },
-  "generator_sha256": "2c38c018a56de24216449ecee2f87922b00c4d2c8a39997142776687c68e4de0",
+  "generator_sha256": "d4be35843062939b1a86b1fc4146c0aa9d0eac5401820a39559539b791125909",
   "generator_version": 5,
   "material_keys": [
     {
@@ -1210,6 +1210,74 @@
     {
       "id": 237,
       "key": "cybersand.material.latch-relay"
+    },
+    {
+      "id": 238,
+      "key": "cybersand.material.lime-mortar"
+    },
+    {
+      "id": 239,
+      "key": "cybersand.material.kiln-brick"
+    },
+    {
+      "id": 240,
+      "key": "cybersand.material.tempered-pane"
+    },
+    {
+      "id": 241,
+      "key": "cybersand.material.quench-tile"
+    },
+    {
+      "id": 242,
+      "key": "cybersand.material.felt-board"
+    },
+    {
+      "id": 243,
+      "key": "cybersand.material.pitch-pine"
+    },
+    {
+      "id": 244,
+      "key": "cybersand.material.fire-door"
+    },
+    {
+      "id": 245,
+      "key": "cybersand.material.salt-plaster"
+    },
+    {
+      "id": 246,
+      "key": "cybersand.material.dock-moss"
+    },
+    {
+      "id": 247,
+      "key": "cybersand.material.salt-vine"
+    },
+    {
+      "id": 248,
+      "key": "cybersand.material.ash-fern"
+    },
+    {
+      "id": 249,
+      "key": "cybersand.material.lantern-cap"
+    },
+    {
+      "id": 250,
+      "key": "cybersand.material.spark-fuse"
+    },
+    {
+      "id": 251,
+      "key": "cybersand.material.float-switch"
+    },
+    {
+      "id": 252,
+      "key": "cybersand.material.smoke-eye"
+    },
+    {
+      "id": 253,
+      "key": "cybersand.material.trip-bolt"
+    },
+    {
+      "id": 254,
+      "key": "cybersand.material.compound"
     }
   ],
   "native": {
@@ -2168,71 +2236,71 @@
       },
       {
         "id": 238,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 239,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 240,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 241,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 242,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 243,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 244,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 245,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 246,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 247,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 248,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 249,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 250,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 251,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 252,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 253,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 254,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 255,
@@ -4383,157 +4451,157 @@
         "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 238,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 239,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 240,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 241,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 242,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 243,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 244,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 245,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
         "hard_surface": false,
         "id": 246,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
         "hard_surface": false,
         "id": 247,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
         "hard_surface": false,
         "id": 248,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
         "hard_surface": false,
         "id": 249,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 250,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 251,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 252,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 253,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 254,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
         "current_rule": false,
@@ -4553,7 +4621,7 @@
           "target": 4
         }
       ],
-      "allocated_slots": 238,
+      "allocated_slots": 255,
       "reserved_ids": [
         10
       ]
@@ -11603,12 +11671,405 @@
         "state": 1,
         "valid": true,
         "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 1830,
+        "density_motion": 0,
+        "id": 238,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "lime-mortar",
+        "rgba": [
+          211,
+          201,
+          170,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 1570,
+        "density_motion": 0,
+        "id": 239,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "kiln-brick",
+        "rgba": [
+          172,
+          89,
+          65,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 2510,
+        "density_motion": 0,
+        "id": 240,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "tempered-pane",
+        "rgba": [
+          128,
+          191,
+          210,
+          206
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 2370,
+        "density_motion": 0,
+        "id": 241,
+        "initial_state_a": 255,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "quench-tile",
+        "rgba": [
+          78,
+          144,
+          142,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 295,
+        "density_motion": 0,
+        "id": 242,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 6,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "felt-board",
+        "rgba": [
+          148,
+          89,
+          82,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 650,
+        "density_motion": 0,
+        "id": 243,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 6,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "pitch-pine",
+        "rgba": [
+          179,
+          111,
+          48,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 2700,
+        "density_motion": 0,
+        "id": 244,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "fire-door",
+        "rgba": [
+          156,
+          67,
+          49,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 1300,
+        "density_motion": 0,
+        "id": 245,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "salt-plaster",
+        "rgba": [
+          242,
+          228,
+          205,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 240,
+        "density_motion": 0,
+        "id": 246,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "dock-moss",
+        "rgba": [
+          115,
+          147,
+          68,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 330,
+        "density_motion": 0,
+        "id": 247,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "salt-vine",
+        "rgba": [
+          83,
+          151,
+          139,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 420,
+        "density_motion": 0,
+        "id": 248,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "ash-fern",
+        "rgba": [
+          149,
+          171,
+          86,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 540,
+        "density_motion": 0,
+        "id": 249,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "lantern-cap",
+        "rgba": [
+          233,
+          154,
+          69,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 3850,
+        "density_motion": 0,
+        "id": 250,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "spark-fuse",
+        "rgba": [
+          195,
+          140,
+          66,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 1820,
+        "density_motion": 0,
+        "id": 251,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "float-switch",
+        "rgba": [
+          69,
+          120,
+          155,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 1940,
+        "density_motion": 0,
+        "id": 252,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "smoke-eye",
+        "rgba": [
+          103,
+          84,
+          132,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 4400,
+        "density_motion": 0,
+        "id": 253,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "trip-bolt",
+        "rgba": [
+          185,
+          162,
+          141,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 1750,
+        "density_motion": 0,
+        "id": 254,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "compound",
+        "rgba": [
+          167,
+          152,
+          139,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
       }
     ]
   },
-  "normalized_source_sha256": "8510a92456598068f29717f0fc0da4ae75cd8c53dd363d31792dfd85ff34ee3b",
+  "normalized_source_sha256": "84421a66845ff09628cd786b8d090406dc326f464b553c3fbdd816ff0ba59f57",
   "production_consumer": null,
   "projection_contract": {
+    "compound_254": "state_b formula (0..47) times 4 plus min(3, state_a / 64); unknown formula -> 0",
+    "felt_board_242": "burning -> 255; otherwise state_a damp 1..24 -> 128; otherwise 0",
     "logic_cells_222_226": "native projection: pulse countdown state_a 1-4 -> 255; otherwise tripped state_b, or a delay cell still counting -> 96; otherwise 0",
     "memory_mesh_165": "native projection: active state_a -> 255; otherwise state_b latch bit 128 -> 128; otherwise 0",
     "other_state_a": "native uint8 truncation",

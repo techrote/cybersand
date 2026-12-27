@@ -259,6 +259,23 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::StateA, // alloy-filings, substrate of the cut
         VisualStateSource::StateB, // trellis-bud moisture
         VisualStateSource::StateA, // latch-relay pulse
+        VisualStateSource::StateA, // lime-mortar
+        VisualStateSource::StateA, // kiln-brick
+        VisualStateSource::StateA, // tempered-pane
+        VisualStateSource::StateA, // quench-tile
+        VisualStateSource::StateB, // felt-board
+        VisualStateSource::StateB, // pitch-pine
+        VisualStateSource::StateA, // fire-door
+        VisualStateSource::StateA, // salt-plaster
+        VisualStateSource::StateB, // dock-moss
+        VisualStateSource::StateB, // salt-vine
+        VisualStateSource::StateB, // ash-fern
+        VisualStateSource::StateB, // lantern-cap
+        VisualStateSource::StateB, // spark-fuse
+        VisualStateSource::StateB, // float-switch
+        VisualStateSource::StateB, // smoke-eye
+        VisualStateSource::StateB, // trip-bolt
+        VisualStateSource::StateB, // compound formula and condition
     }};
 
 [[nodiscard]] constexpr std::uint8_t project_visual_state(
@@ -276,6 +293,10 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
     // Event Stone still shows states 0/1. Only crumbled islands have a substrate.
     if (material == Material::Stone && state_b == 2U && state_a > 2U)
         return static_cast<std::uint8_t>(state_a);
+    if (material == Material::Compound)
+        return state_b < 48U ? static_cast<std::uint8_t>(state_b * 4U + (state_a >= 192U ? 3U : state_a / 64U)) : 0U;
+    if (material == Material::FeltBoard)
+        return state_b != 0U ? 255U : (state_a > 0U && state_a <= 24U ? 128U : 0U);
     if (material == Material::LatchRelay)
         return state_a != 0U ? 255U : state_b == 1U ? 128U : state_b == 2U ? 32U : 0U;
     switch (kVisualStateSources[index]) {

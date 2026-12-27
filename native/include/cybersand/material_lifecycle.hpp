@@ -30,13 +30,15 @@ inline constexpr std::uint16_t kWoodFireLifetime = 48;
 struct Corrosion { std::uint8_t threshold, cost; };
 [[nodiscard]] constexpr Corrosion corrosion(Material target) noexcept {
     switch (target) {
-    case Material::RedBrick: case Material::IndustrialBrick: case Material::Cobblestone:
+    case Material::KilnBrick: case Material::RedBrick: case Material::IndustrialBrick: case Material::Cobblestone:
     case Material::MossyCobblestone: case Material::WetCobblestone: case Material::TerracottaTile:
         return {127, 44};
     case Material::Concrete: case Material::GraniteBlock: case Material::Slate:
+    case Material::TemperedPane: case Material::QuenchTile:
     case Material::CeramicTile: case Material::Glass: case Material::GlassBlock:
     case Material::FrostedGlass: case Material::StainedGlass: case Material::DarkGlass:
         return {63, 72};
+    case Material::TripBolt: case Material::FireDoor:
     case Material::ReinforcedConcrete: case Material::Firebrick: case Material::SteelPlate:
     case Material::PaintedSteel: case Material::SteelPipe: case Material::CorrugatedSteel:
     case Material::WroughtIron: case Material::GoldLeaf:
@@ -104,6 +106,8 @@ struct FuelProfile {
         case Material::TarBlock: case Material::AcrylicSheet: case Material::CuredResin:
             return {96, 240, 120, 0};
         case Material::Plant: case Material::Fungus: return {255, 48, 32, 0};
+        case Material::FeltBoard: return {255, 56, 28, 52};
+        case Material::PitchPine: return {255, 240, 112, 64};
         case Material::Oil: return {255, 64, 32, 0};
         case Material::Coal: return {255, 160, 240, 0};
         default: return {};     // Wood, Oak Timber, Pine, Birch, Plywood, Driftwood
@@ -113,7 +117,7 @@ static_assert(fuel_profile(Material::Wood).burn == 200 && fuel_profile(Material:
 
 // Timber that is put out after burning for a while stays behind as Charred Timber.
 [[nodiscard]] constexpr bool chars(Material material, std::uint8_t burn_left) noexcept {
-    return (material == Material::Wood || material == Material::OakTimber ||
+    return (material == Material::Wood || material == Material::OakTimber || material == Material::PitchPine ||
             (material >= Material::PinePlanks && material <= Material::CedarShingles)) &&
            burn_left * 4U <= fuel_profile(material).burn * 3U;
 }

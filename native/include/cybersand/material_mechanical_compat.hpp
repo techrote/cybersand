@@ -73,6 +73,7 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
 // falling powders; from then on the World's own laws move them.
 [[nodiscard]] constexpr Material crumb(Material m) noexcept {
     switch (m) {
+    case Material::TripBolt: case Material::SparkFuse: case Material::FloatSwitch: case Material::SmokeEye:
     case Material::LeadSheet: case Material::Bronze: case Material::Copper: case Material::VerdigrisCopper:
     case Material::CopperPipe: case Material::CableBundle: case Material::ZincSheet: case Material::AluminiumPanel:
     case Material::MagnesiumPlate: case Material::GoldLeaf: case Material::BrassPanel: case Material::FusiblePlate:
@@ -83,7 +84,7 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     case Material::SolarPanel: case Material::PowderSieve: case Material::GasVent:
     case Material::ShutterCell: case Material::ShutterSlat: case Material::AugerHead: case Material::RustLichen:
         return Material::Rust;
-    case Material::ChemicalGlass: case Material::DarkGlass: case Material::Glass: case Material::StainedGlass:
+    case Material::TemperedPane: case Material::ChemicalGlass: case Material::DarkGlass: case Material::Glass: case Material::StainedGlass:
     case Material::GlassBlock: case Material::FrostedGlass: case Material::QuartzCrystal: case Material::UraniumGlass:
     case Material::SugarGlass: case Material::Obsidian: case Material::NeonCyan: case Material::NeonMagenta:
     case Material::NeonAmber: case Material::LedWhite: case Material::PhosphorPanel: case Material::ShatterPanel:
@@ -97,7 +98,7 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     case Material::RawClay: case Material::AdobeBrick: case Material::Sandbag: case Material::WattleAndDaub:
     case Material::LimePlaster: case Material::GypsumBoard: case Material::ChalkBlock: case Material::RichLoam:
     case Material::SpentLoam: case Material::SwollenClay: case Material::RockSaltBlock: case Material::SulfurBlock:
-    case Material::Aerogel:
+    case Material::LimeMortar: case Material::SaltPlaster: case Material::KilnBrick: case Material::Aerogel:
         return Material::Dust;
     default: break;
     }

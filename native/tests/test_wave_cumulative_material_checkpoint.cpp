@@ -84,7 +84,7 @@ void continuation(bool wave) {
 }
 int main() {
     try {
-        require(kMaterialDefinitions.size()==238,"cumulative catalogue slot count changed");
+        require(kMaterialDefinitions.size()==255,"cumulative catalogue slot count changed");
         require(sizeof(detail::PrecisionStorage)==8,"Cell storage size changed");
         continuation(false);
         continuation(true);

@@ -25,6 +25,11 @@ case RuleKernel::Expansion: {
             return is_hot(m) || (m == Material::Hearthstone && state_a(nx, ny) >= expansion::kHearthActs);
         });
     };
+    const auto workshop_heat = [&]() {
+        return heat_neighbour().has_value() || find_neighbour([&](Material m, auto nx, auto ny) {
+            return is_combustible(m) && state_b(nx, ny) != 0U;
+        }).has_value();
+    };
     const auto signal_at = [&](Material m, std::int64_t nx, std::int64_t ny) {
         return expansion::signals(m, state_a(nx, ny), state_b(nx, ny));
     };
@@ -37,6 +42,64 @@ case RuleKernel::Expansion: {
 
     switch (material) {
     // ---- ordinary: fuses, fire stops, heat, phase, permeability
+    case Material::Compound: {
+#include "world_compound_kernels.inc"
+    }
+    case Material::LimeMortar: {
+        // A wet joint sets only when the puddle has gone. A second pour
+        // interrupts curing. A heated joint dries faster.
+        if (touching(Material::Water)) return a == 255U ? false : put(x, y, material, 255U);
+        if (a == 0U) return false;
+        if (!thermal_change_due) return wait();
+        const unsigned dry = workshop_heat() ? 24U : 4U;
+        return a > dry ? put(x, y, material, a - dry) : fresh(x, y, Material::Concrete);
+    }
+    case Material::KilnBrick:
+    case Material::TemperedPane:
+    case Material::FireDoor: {
+        // Unlike fired brick the unfired stock can be worked back to clay.
+        // A hot pane is stable until cold liquid touches its face.
+        const bool pane = material == Material::TemperedPane;
+        if (wet_neighbour()) {
+            if (material == Material::KilnBrick) return fresh(x, y, Material::RawClay);
+            if (pane && a >= 96U) return put(x, y, Material::Cullet, static_cast<unsigned>(material));
+            return a != 0U ? put(x, y, material) : false;
+        }
+        if (!workshop_heat()) {
+            if (a == 0U) return false;
+            if (!thermal_change_due) return wait();
+            return put(x, y, material, a > 4U ? a - 4U : 0U);
+        }
+        if (pane && a == 255U) return false;
+        if (!lifecycle_due) return wait();
+        const unsigned hot = a + (material == Material::KilnBrick ? 16U : 32U);
+        if (pane || hot < 255U) return put(x, y, material, std::min(255U, hot));
+        return fresh(x, y, material == Material::KilnBrick ? Material::CeramicTile : Material::Firebrick);
+    }
+    case Material::QuenchTile: {
+        // Four local captures. One Water contact can top up the tile slowly
+        // between fires, but never cancels a simultaneous debit.
+        if (a != 0U) {
+            if (const auto flame = touching(Material::Fire)) {
+                if (!fresh(flame->first, flame->second, Material::Smoke)) return wait();
+                (void)put(x, y, material, a > 64U ? a - 64U : 0U);
+                return true;
+            }
+        }
+        if (a == 255U || !touching(Material::Water)) return false;
+        if (!slow_lifecycle_due) return wait();
+        return put(x, y, material, std::min(255U, a + 16U));
+    }
+    case Material::SaltPlaster: {
+        // A brine crust wins over fresh wash. Intermittent spray must keep
+        // coming back before a half-washed surface dries again.
+        if (touching(Material::Brine)) return fresh(x, y, Material::RockSaltBlock);
+        const bool wash = touching(Material::Water).has_value();
+        if (!wash && a == 0U) return false;
+        if (!thermal_change_due) return wait();
+        if (wash) return a >= 224U ? fresh(x, y, Material::Dust) : put(x, y, material, a + 32U);
+        return put(x, y, material, a > 8U ? a - 8U : 0U);
+    }
     case Material::SlowMatch: {
         // A clock you can draw: 15 burn steps (30 ticks) to the next cell, in any
         // direction, with no loose flame until the cord meets something that burns.
@@ -347,6 +410,62 @@ case RuleKernel::Expansion: {
     }
 
     // ---- biological
+    case Material::DockMoss:
+    case Material::SaltVine:
+    case Material::AshFern: {
+        // a == 0 marks a painted root. A shoot records its exact parent:
+        // 1..10 right, 17..26 left for moss; 1..12 down for vines;
+        // 1..6 up, then 7,8 right or 23,24 left for fern fronds.
+        // A cut cannot turn a tip into a new root or extend its budget.
+        const auto brick = [](Material m) { return m == Material::RedBrick || m == Material::IndustrialBrick; };
+        const auto parent = [&](int dx, int dy, unsigned index) {
+            return cursor.visible(x + dx, y + dy) == material && state_a(x + dx, y + dy) == index &&
+                   state_b(x + dx, y + dy) >= 128U;
+        };
+        const auto below = cursor.visible(x, y + 1);
+        const bool moss = material == Material::DockMoss;
+        const bool vine = material == Material::SaltVine;
+        const bool left = a >= 16U;
+        const unsigned depth = a % 16U;
+        const int dx = left ? -1 : 1;
+        bool supplied = false;
+        if (a == 0U) {
+            if (vine) supplied = brick(cursor.visible(x, y - 1)) && touching(Material::Brine);
+            else if (moss) supplied = brick(below) && touching(Material::Water);
+            else {
+                // Ash floats. The pocket still feeds the plant after the two
+                // ingredients exchange places under the root.
+                supplied = ((below == Material::Ash || below == Material::FireChar) && touching(Material::Water)) ||
+                           (below == Material::Water && touching(Material::Ash));
+            }
+        } else if (moss) {
+            supplied = brick(below) && parent(-dx, 0, depth == 1U ? 0U : a - 1U);
+        } else if (vine) {
+            supplied = parent(0, -1, a - 1U);
+        } else {
+            supplied = depth <= 6U ? parent(0, 1, a - 1U) : parent(-dx, 0, depth == 7U ? 6U : a - 1U);
+        }
+        if (held || !supplied) {
+            if (b == 0U) return false;
+            if (!slow_lifecycle_due) return wait();
+            return put(x, y, material, a, b > 32U ? b - 32U : 0U);
+        }
+        if (b < 255U) {
+            if (!slow_lifecycle_due) return wait();
+            return put(x, y, material, a, std::min<unsigned>(255U, b + 64U));
+        }
+        const auto shoot = [&](int sx, int sy, unsigned child) {
+            if (cursor.visible(x + sx, y + sy) != Material::Empty ||
+                (moss && !brick(cursor.visible(x + sx, y + 1)))) return false;
+            if (!slow_lifecycle_due) return wait();
+            return put(x + sx, y + sy, material, child);
+        };
+        if (vine) return a < 12U && shoot(0, 1, a + 1U);
+        if (!moss && a < 6U) return shoot(0, -1, a + 1U);
+        if (depth >= (moss ? 10U : 8U)) return false;
+        if (a == (moss ? 0U : 6U)) return shoot(1, 0, a + 1U) || shoot(-1, 0, a + 17U);
+        return shoot(dx, 0, a + 1U);
+    }
     case Material::TrellisBud: {
         // Height is measured from the planted root, never from the current tip.
         // A severed segment can neither grow a second root nor water itself.
@@ -530,6 +649,46 @@ case RuleKernel::Expansion: {
     }
 
     // ---- smart: carriers, logic, senses and actuators. state_a 1..4 is a live pulse.
+    case Material::LanternCap:
+    case Material::SmokeEye:
+    case Material::SparkFuse: {
+        const bool fuse = material == Material::SparkFuse;
+        const bool cap = material == Material::LanternCap;
+        if (held) {
+            if (fuse && b != 0U) return a != 0U ? put(x, y, material, 0U, 48U) : false;
+            return a != 0U || b != 0U ? put(x, y, material) : false;
+        }
+        if (a != 0U) {
+            if (!lifecycle_due) return wait();
+            return put(x, y, material, a - 1U, a > 1U || cap ? 255U : 48U);
+        }
+        if (fuse && b != 0U) return false;
+        bool active = false;
+        if (cap) {
+            const auto root = cursor.visible(x, y + 1);
+            active = (root == Material::DockMoss || root == Material::TrellisBud) && state_b(x, y + 1) >= 128U;
+        } else {
+            for (int side = -1; side <= 1 && !active; ++side)
+                active = fuse ? signal_at(cursor.visible(x - 1, y + side), x - 1, y + side)
+                              : cursor.visible(x + side, y - 1) == Material::Smoke;
+        }
+        if (!active) return b != 0U ? put(x, y, material) : false;
+        return b == 0U ? put(x, y, material, expansion::kPulse, 255U) : false;
+    }
+    case Material::FloatSwitch: {
+        const bool live = !held && wet_neighbour().has_value();
+        if (live) return a != expansion::kPulse || b != 255U ? put(x, y, material, expansion::kPulse, 255U) : false;
+        return a != 0U || b != 0U ? put(x, y, material) : false;
+    }
+    case Material::TripBolt: {
+        // There is a short visible release window. A local inhibitor can cancel
+        // it. Conversion releases exactly this cell as tagged, falling filings.
+        if (held) return a != 0U ? put(x, y, material) : false;
+        if (a == 0U) return signalled() ? put(x, y, material, 12U, 255U) : false;
+        if (!lifecycle_due) return wait();
+        return a > 1U ? put(x, y, material, a - 1U, 255U)
+                      : put(x, y, Material::AlloyFilings, static_cast<unsigned>(material));
+    }
     case Material::LatchRelay: {
         // A pulse from the left arms a dry trip. Only later water can fire it.
         // A submerged relay stays spent, immune to feedback from the output.

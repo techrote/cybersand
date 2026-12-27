@@ -30,7 +30,7 @@ case RuleKernel::RenaissanceExotic: {
                 (candidate == Material::PulseCell && state_b(nx, ny) >= 23U) ||
                 (candidate == Material::Synaptech && state_a(nx, ny) != 0U) ||
                 (candidate == Material::MemoryMesh && state_a(nx, ny) != 0U) ||
-                expansion::appended_signal(candidate, state_a(nx, ny));
+                expansion::appended_signal(candidate, state_a(nx, ny), state_b(nx, ny));
         });
     };
     const auto anchor = [](Material candidate) {

@@ -74,6 +74,19 @@
         }
 
         case RuleKernel::Fire: {
+            // While wet the flame cannot jump across a pour. Keep Fire in place for
+            // the existing, quantity-accounted Water -> Steam pair lane. Brine has
+            // no such pair, so only the flame changes and the brine stays put.
+            if (const auto wet = find_neighbour([](Material m, auto, auto) {
+                    return m == Material::Water || m == Material::Brine;
+                })) {
+                if (cursor.visible(wet->first, wet->second) == Material::Brine)
+                    return write_kernel_cell(x, y, Material::Smoke, material_definition(Material::Smoke).initial_state_a, 0, effects);
+                if (!contact_chemistry_due) {
+                    keep_cell_active(x, y, effects);
+                    return false;
+                }
+            }
             bool changed = false;
             if (temporal_lane_due(material_lifecycle::kFireContactPeriod, 10U) && (object_shard_mutations_ == nullptr ||
                 !object_shard_mutations_->external_fire_claimed(x, y, tick_index_))) {
@@ -134,7 +147,34 @@
 
         case RuleKernel::Combustible: {
             const auto burn = state_b(x, y);
-            if (burn == 0U) return false;
+            if (burn == 0U) {
+                // Previously a pour onto *unlit* stock offered no protection once
+                // the liquid ran off. Preserve opaque payloads. Felt additionally
+                // draws damp from neighbouring felt, always losing some en route.
+                const auto wetness = state_a(x, y);
+                if (wetness > material_lifecycle::kDouse) return false;
+                unsigned supply = 0U;
+                for (const auto offset : kMooreNeighbours) {
+                    const auto nx = x + offset.x, ny = y + offset.y;
+                    const auto near = cursor.visible(nx, ny);
+                    if (near == Material::Water || near == Material::Brine) {
+                        supply = material_lifecycle::kDouse;
+                        break;
+                    }
+                    if (material == Material::FeltBoard && near == material && state_b(nx, ny) == 0U) {
+                        const auto damp = material_lifecycle::damp_of(state_a(nx, ny));
+                        if (damp > material_lifecycle::kDouseFade)
+                            supply = std::max<unsigned>(supply, damp - material_lifecycle::kDouseFade);
+                    }
+                }
+                if (supply == wetness) return false;
+                if (supply < wetness && !slow_lifecycle_due) {
+                    keep_cell_active(x, y, effects);
+                    return false;
+                }
+                return write_kernel_cell(x, y, material,
+                    static_cast<std::uint16_t>(supply > wetness ? supply : wetness - 1U), 0, effects);
+            }
             if (!lifecycle_due) {
                 keep_cell_active(x, y, effects);
                 return false;
@@ -184,7 +224,10 @@
                     ++fuels;
                     if (state_b(nx, ny) == 0U) onward = pick + n;
                 }
-                if (fuels <= 2U && (deterministic_random(x, y, 17U) & 1U) != 0U) pick = onward;
+                // On the face of a thick beam most neighbours are already burning.
+                // At least one in four offers follows a surviving front there too.
+                const auto redirect = deterministic_random(x, y, 17U);
+                if (fuels <= 2U ? (redirect & 1U) != 0U : (redirect & 3U) == 3U) pick = onward;
                 const auto [target_x, target_y] = neighbour(pick);
                 changed = offer_fire(target_x, target_y, 240) || changed;
             }

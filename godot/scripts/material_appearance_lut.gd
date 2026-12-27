@@ -11,7 +11,7 @@ const ATLAS_WIDTH: int = 64
 const ATLAS_HEIGHT: int = 256
 const PROGRAM_WIDTH: int = 4
 const PROGRAM_HEIGHT: int = 256
-const MATERIAL_COUNT: int = 238
+const MATERIAL_COUNT: int = 255
 
 # Texel 3 alpha stores one integer presentation-only flair class. The shader
 # uses it to select a bounded, texture-free procedural finish; zero remains the
@@ -315,6 +315,23 @@ const BASE_RGBA8: Array[int] = [
 	0xB4C2CEFF, # 235 alloy-filings
 	0x86773EFF, # 236 trellis-bud
 	0x524974FF, # 237 latch-relay
+	0xD3C9AAFF, # 238 lime-mortar
+	0xAC5941FF, # 239 kiln-brick
+	0x80BFD2CE, # 240 tempered-pane
+	0x4E908EFF, # 241 quench-tile
+	0x945952FF, # 242 felt-board
+	0xB36F30FF, # 243 pitch-pine
+	0x9C4331FF, # 244 fire-door
+	0xF2E4CDFF, # 245 salt-plaster
+	0x739344FF, # 246 dock-moss
+	0x53978BFF, # 247 salt-vine
+	0x95AB56FF, # 248 ash-fern
+	0xE99A45FF, # 249 lantern-cap
+	0xC38C42FF, # 250 spark-fuse
+	0x45789BFF, # 251 float-switch
+	0x675484FF, # 252 smoke-eye
+	0xB9A28DFF, # 253 trip-bolt
+	0xA7988BFF, # 254 compound
 ]
 
 # Fractional value range around each canonical colour. These are appearance
@@ -348,6 +365,8 @@ const VALUE_VARIATION: Array[float] = [
 	# Expansion: quiet bases so live and spent states carry the contrast.
 	0.050, 0.050, 0.050, 0.050, 0.050, 0.090, 0.050, 0.050, 0.050, 0.090, 0.050, 0.050, 0.050, 0.090, 0.050, 0.090, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.050, 0.090, 0.050,
 	0.110, 0.055, 0.050,
+	0.064, 0.084, 0.025, 0.056, 0.078, 0.075, 0.043, 0.073,
+	0.089, 0.077, 0.098, 0.047, 0.057, 0.051, 0.063, 0.058, 0.066,
 ]
 
 

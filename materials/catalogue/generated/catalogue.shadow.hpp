@@ -31,7 +31,7 @@ struct MaterialDefinition {
     std::uint8_t lateral_flow;
     std::uint8_t viscosity_index;
 };
-inline constexpr std::array<MaterialDefinition, 238> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 255> kMaterialDefinitions{{
     {0U, "empty", 0U, 0U, {8U, 11U, 18U, 255U}, false, true, true, 0U, 0U, 0U, 0U, 0U, false, 0U, 0U},
     {1U, "wall", 1U, 65535U, {82U, 91U, 106U, 255U}, false, true, true, 0U, 0U, 0U, 0U, 0U, false, 0U, 0U},
     {2U, "sand", 2U, 1600U, {222U, 174U, 76U, 255U}, true, true, true, 1U, 0U, 0U, 1U, 1U, true, 0U, 0U},
@@ -270,6 +270,23 @@ inline constexpr std::array<MaterialDefinition, 238> kMaterialDefinitions{{
     {235U, "alloy-filings", 2U, 3900U, {180U, 194U, 206U, 255U}, true, true, true, 1U, 0U, 0U, 1U, 1U, true, 0U, 0U},
     {236U, "trellis-bud", 1U, 560U, {134U, 119U, 62U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
     {237U, "latch-relay", 1U, 2400U, {82U, 73U, 116U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {238U, "lime-mortar", 1U, 1830U, {211U, 201U, 170U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {239U, "kiln-brick", 1U, 1570U, {172U, 89U, 65U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {240U, "tempered-pane", 1U, 2510U, {128U, 191U, 210U, 206U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {241U, "quench-tile", 1U, 2370U, {78U, 144U, 142U, 255U}, false, true, true, 34U, 255U, 0U, 1U, 0U, false, 0U, 0U},
+    {242U, "felt-board", 1U, 295U, {148U, 89U, 82U, 255U}, false, true, true, 6U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {243U, "pitch-pine", 1U, 650U, {179U, 111U, 48U, 255U}, false, true, true, 6U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {244U, "fire-door", 1U, 2700U, {156U, 67U, 49U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {245U, "salt-plaster", 1U, 1300U, {242U, 228U, 205U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {246U, "dock-moss", 1U, 240U, {115U, 147U, 68U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {247U, "salt-vine", 1U, 330U, {83U, 151U, 139U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {248U, "ash-fern", 1U, 420U, {149U, 171U, 86U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {249U, "lantern-cap", 1U, 540U, {233U, 154U, 69U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {250U, "spark-fuse", 1U, 3850U, {195U, 140U, 66U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {251U, "float-switch", 1U, 1820U, {69U, 120U, 155U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {252U, "smoke-eye", 1U, 1940U, {103U, 84U, 132U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {253U, "trip-bolt", 1U, 4400U, {185U, 162U, 141U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {254U, "compound", 1U, 1750U, {167U, 152U, 139U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
 }};
 
 inline constexpr std::array<std::uint8_t, 1> kReservedIds{{10U}};
@@ -531,23 +548,23 @@ inline constexpr std::array<MaterialCapabilities, 256> kCapabilities{{
     {235U, true, true, false, true, false, false},
     {236U, true, true, true, false, false, false},
     {237U, true, true, true, false, false, false},
-    {238U, false, false, false, false, false, false},
-    {239U, false, false, false, false, false, false},
-    {240U, false, false, false, false, false, false},
-    {241U, false, false, false, false, false, false},
-    {242U, false, false, false, false, false, false},
-    {243U, false, false, false, false, false, false},
-    {244U, false, false, false, false, false, false},
-    {245U, false, false, false, false, false, false},
-    {246U, false, false, false, false, false, false},
-    {247U, false, false, false, false, false, false},
-    {248U, false, false, false, false, false, false},
-    {249U, false, false, false, false, false, false},
-    {250U, false, false, false, false, false, false},
-    {251U, false, false, false, false, false, false},
-    {252U, false, false, false, false, false, false},
-    {253U, false, false, false, false, false, false},
-    {254U, false, false, false, false, false, false},
+    {238U, true, true, true, false, false, false},
+    {239U, true, true, true, false, false, false},
+    {240U, true, true, true, false, false, false},
+    {241U, true, true, true, false, false, false},
+    {242U, true, true, true, false, false, false},
+    {243U, true, true, true, false, false, false},
+    {244U, true, true, true, false, false, false},
+    {245U, true, true, true, false, false, false},
+    {246U, true, true, false, false, false, false},
+    {247U, true, true, false, false, false, false},
+    {248U, true, true, false, false, false, false},
+    {249U, true, true, false, false, false, false},
+    {250U, true, true, true, false, false, false},
+    {251U, true, true, true, false, false, false},
+    {252U, true, true, true, false, false, false},
+    {253U, true, true, true, false, false, false},
+    {254U, true, true, true, false, false, false},
     {255U, false, false, false, false, false, false},
 }};
 
@@ -566,8 +583,8 @@ inline constexpr std::array<std::uint8_t, 256> kVisualStateSources{{
     2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U,
     2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 0U, 1U, 2U, 1U, 1U, 1U, 0U, 1U,
     2U, 2U, 0U, 0U, 1U, 1U, 1U, 0U, 2U, 2U, 1U, 1U, 0U, 1U, 1U, 1U,
-    2U, 2U, 2U, 1U, 2U, 0U, 2U, 1U, 1U, 0U, 2U, 1U, 2U, 1U, 0U, 0U,
-    0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
+    2U, 2U, 2U, 1U, 2U, 0U, 2U, 1U, 1U, 0U, 2U, 1U, 2U, 1U, 1U, 1U,
+    1U, 1U, 2U, 2U, 1U, 1U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 0U,
 }};
 
 inline constexpr std::string_view kInteractionSchemaId = "cybersand.interactions";

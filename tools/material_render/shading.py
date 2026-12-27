@@ -10,6 +10,17 @@ from lab_core import MAT
 D = dict(relief=.6, polish=.1, gloss=.25, metal=0., glow=None, live=None, through=0., sparkle=0., mirror=0.)
 EMBER, SPARKY = ('ff7a22', .85, 40), ('9fd8ff', .9, 80)
 G = [  # ids, settings
+ ([254], dict(relief=.66, polish=.27, gloss=.39)),
+ ([238, 245], dict(relief=.72, polish=.07, gloss=.18)),
+ ([239, 244], dict(relief=.9, polish=.13, gloss=.21, live=('ff6027', .36, 255))),
+ ([240], dict(relief=.14, polish=1., gloss=.74, through=.81, sparkle=.07)),
+ ([241], dict(relief=.57, polish=.65, gloss=.68)),
+ ([242], dict(relief=.88, polish=.03, gloss=.1)),
+ ([243], dict(relief=.86, polish=.24, gloss=.37, live=EMBER)),
+ ([246, 247, 248], dict(relief=.83, polish=.2, through=.32)),
+ ([249], dict(relief=.62, polish=.27, through=.43, live=('ffdc72', .9, 255))),
+ ([250, 251, 252], dict(relief=.78, polish=.52, gloss=.56, metal=.58, live=('60fbff', .64, 255))),
+ ([253], dict(relief=.63, polish=.74, gloss=.64, metal=.86, live=('ff5820', .58, 255))),
  ([235], dict(relief=.45, polish=.95, gloss=.65, metal=1., sparkle=.55)),
  ([236], dict(relief=.7, polish=.22, through=.28)),
  ([237], dict(relief=.8, polish=.46, gloss=.48, live=('55faff', .56, 255))),
@@ -55,6 +66,12 @@ G = [  # ids, settings
 P = dict(none=0, bark=1, leaves=2, blades=3, cells=4, veins=5, scales=6, puffs=7, maze=8, brushed=9, cast=10, strata=11, weave=13, concrete=17, grain=18, plasma=19, crystal=21, felt=22, needles=23, tube=24)
 S = [
  (range(1, len(MAT)), 'cast', 9, .10, .07, 0, .22, .25, .1), (range(198, len(MAT)), 'none', 4, 0, 0, 0, .25, .3, .1),
+ ([238, 245], 'concrete', 6, .45, .19, .29, .45, .35, .35), ([239, 244], 'cast', 6, .4, .27, .1, .43, .45, .42),
+ ([240], 'none', 4, 0, 0, 0, .24, .28, .1), ([241], 'cells', 6, .54, .24, .48, .26, .2, .4),
+ ([242, 246], 'felt', 3, .8, .34, .52, .35, .1, .53), ([243], 'grain', 6, .65, .32, .3, .34, .25, .46),
+ ([247], 'veins', 6, .72, .52, .6, .3, 0, .7), ([248], 'blades', 5, .91, .47, .78, .24, 0, .69), ([249], 'puffs', 4, .6, .39, .7, .2, 0, .6),
+ ([250, 253], 'brushed', 4, .34, .2, 0, .32, .76, .3), ([251, 252], 'maze', 6, .64, .35, .51, .3, .13, .57),
+ ([254], 'cast', 5, .47, .21, .1, .29, .17, .32),
  # masonry keeps its drawn courses; stone gets pits, damp and bruised edges
  ([1, 38, 39, 40, 41, 42, 43, 48, 57, 102, 104, 116], 'cast', 7, .35, .20, 0, .42, .5, .5), ([49, 13, 100], 'strata', 7, .4, .2, 0, .4, .4, .3), ([31, 58, 99, 107, 108], 'concrete', 9, .55, .24, .35, .5, .55, .35), ([44, 45], 'concrete', 8, .4, .16, 0, .4, .5, .4), ([59, 60, 61], 'cast', 4, .5, .3, .2, .4, .2, .3), ([56, 103, 109, 214, 215, 234], 'strata', 6, .6, .3, .45, .45, .25, .6),
  ([98, 111], 'veins', 13, .1, .22, .2, .3, .1, .4), ([101], 'crystal', 6, .8, .5, .5, .3, .4, .5), ([106], 'crystal', 5, .7, .28, .4, .25, .3, .4), ([110, 47], 'weave', 3, .4, .16, 0, .35, .2, .4),
@@ -80,7 +97,7 @@ def skins():
     for ids, kind, *v in S:
         for i in ids: out[i] = [P[kind], *v]
     return out
-LEAF = {11, 97, 143, 150, 151, 152, 153, 154, 155, *range(166, 198), 216, 217, 221, 236}; NONE = {0, 10}
+LEAF = {11, 97, 143, 150, 151, 152, 153, 154, 155, *range(166, 198), 216, 217, 221, 236, 246, 247, 248, 249}; NONE = {0, 10}
 def hexed(h): return [int(h[i:i+2], 16)/255 for i in (0, 2, 4)]
 def table():
     seen, rows, skin = set(), [], skins()

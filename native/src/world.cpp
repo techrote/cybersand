@@ -214,7 +214,8 @@ constexpr auto kFeedsFlame = [] {
         if (rule.first == cybersand::Material::Fire &&
             (is_hot(rule.second_product) || is_combustible(rule.second_product)))
             result[static_cast<std::size_t>(rule.second)] = true;
-    for (const auto cord : {Material::SlowMatch, Material::QuickMatch, Material::PeatBlock, Material::Silk, Material::ThirstMoss})
+    for (const auto cord : {Material::SlowMatch, Material::QuickMatch, Material::PeatBlock, Material::Silk, Material::ThirstMoss,
+                            Material::FireDoor, Material::KilnBrick, Material::TemperedPane, Material::QuenchTile})
         result[static_cast<std::size_t>(cord)] = true;
     return result;
 }();
@@ -2253,7 +2254,9 @@ bool World::rule_is_active(Material material, std::uint16_t state_a_value,
         case RuleKernel::None:
             return false;
         case RuleKernel::Combustible:
-            return state_b_value != 0;
+            // A dry face must see water before ignition. These cells sleep
+            // immediately when dry and undisturbed, like other reactive solids.
+            return true;
         case RuleKernel::Metal:
             return state_b_value != 0;
         case RuleKernel::Plant:
