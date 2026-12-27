@@ -3,6 +3,11 @@ extends VBoxContainer
 ## One optional PAINT tool. Drag records an irregular mask. Readback borrows
 ## the editor's mailbox. Only Accept can submit an ordinary acknowledged edit.
 const Patch = preload("res://scripts/workbench_gen_patch.gd")
+const Proof = preload("res://scripts/depth/workbench_pattern_proof.gd")
+const Document = preload("res://scripts/depth/workbench_layer_document.gd")
+var _proof := Proof.new()
+var _plane := "play"
+var _awaiting := false
 var editor: Control
 var region := OptionButton.new()
 var recipe := OptionButton.new()
@@ -50,8 +55,9 @@ func mount(owner_editor: Control) -> void:
 	var row := _line()
 	recipe.add_item(Patch.DECK)
 	recipe.add_item(Patch.REPAIR)
+	recipe.add_item(Patch.PIPE)
 	recipe.size_flags_horizontal = SIZE_EXPAND_FILL
-	recipe.tooltip_text = "Deck joins two fixed floors. Bond fits staggered brickwork around existing paint."
+	recipe.tooltip_text = "Deck joins two fixed floors. Bond patches gaps. Pipe lays copper runs with banded couplings."
 	recipe.item_selected.connect(func(_index: int) -> void:
 		cancel()
 		region.select(0)
@@ -73,8 +79,8 @@ func mount(owner_editor: Control) -> void:
 	compare.toggle_mode = true
 	compare.set_pressed_no_signal(true)
 	row = _line()
-	_button(row,"Result","Commit editable cells only. Detach this recipe if revising.",accept.bind(false),apply_once)
-	_button(row,"Recipe","Commit cells and keep the mask, seed, protected areas and before-image.",accept.bind(true),retain)
+	_button(row,"Use result","Commit editable cells only. Detach this recipe if revising.",accept.bind(false),apply_once)
+	_button(row,"Keep recipe","Commit cells and keep the mask, seed, protected areas and before-image.",accept.bind(true),retain)
 	row = _line()
 	_button(row,"Cancel","Keep the current version · Escape",cancel)
 	_button(row,"Brush","Discard the proposal and return to ordinary paint",editor.select_tool.bind("Brush"))
@@ -103,14 +109,25 @@ func _process(_delta: float) -> void:
 	if not active and visible: cancel()
 	visible = active
 	if not active: return
-	if status.text == "Awaiting PAINT receipt…" and not editor.busy(): status.text = editor._message
+	_sync_target()
+	if not _proof.expected.is_empty():
+		var layers: Node = editor.bench.strata
+		if _proof.frame != layers.presenter or not layers.presenter.effective_visible(_plane) \
+				or layers.layer_owner.generation() != _proof.expected.generation \
+				or Document.plane(layers._document,_plane).revision != _proof.expected.revision \
+				or Document.plane(layers._document,_plane).locked or not editor.host.paused:
+			cancel()
+			_say("Layer changed. Preview again.",true)
 	if not is_same(_seen,editor.bench.applied.get("gen_regions",_seen)) or (not _seen.is_empty() and not editor.bench.applied.has("gen_regions")):
 		cancel()
 		_refresh()
 	if not _source.is_empty() and not _current():
 		cancel()
 		_say("Source changed. Preview again.",true)
-	var blocked: bool = editor.busy() or not editor.host.paused or _pending
+	if _awaiting and not editor.busy():
+		_awaiting = false
+		status.text = editor._message
+	var blocked: bool = editor.busy() or not editor.host.paused or _pending or _comparing_materials()
 	region.disabled = blocked
 	recipe.disabled = blocked
 	seed_number.editable = not blocked
@@ -118,6 +135,18 @@ func _process(_delta: float) -> void:
 	compare.disabled = blocked or not candidate.get("ok",false)
 	apply_once.disabled = compare.disabled
 	retain.disabled = compare.disabled
+
+
+func _sync_target() -> void:
+	var layers: Node = editor.bench.strata
+	var target: String = layers.active_layer() if is_instance_valid(layers) else "play"
+	if target == _plane: return
+	_plane = target
+	region.visible = target == "play"
+	retain.visible = target == "play"
+	recipe.set_item_disabled(0,target != "play")
+	if target != "play" and recipe.selected == 0: recipe.select(2)
+	cancel()
 
 
 func _say(message: String, fault: bool = false) -> bool:
@@ -128,16 +157,21 @@ func _say(message: String, fault: bool = false) -> bool:
 
 
 func _hint() -> void:
-	status.text = "Drag between floor edges." if recipe.selected == 0 else "Drag through gaps to fit brickwork."
+	status.text = ["Drag between steel or masonry floor edges.","Drag to fit brickwork.","Drag to fit a copper line."][recipe.selected]
+	if _plane != "play": status.text = _plane.capitalize()+" · visual. "+status.text
 	status.text += " Right-drag to protect."
 	status.modulate = Color("9ab3c3")
 
 
 func _compare() -> void:
 	compare.text = "Proposed" if compare.button_pressed else "Current"
+	if not _proof.expected.is_empty() and not _proof.display(compare.button_pressed):
+		candidate = {}
+		_say(_proof.error,true)
 
 
 func cancel() -> void:
+	_proof.clear()
 	_ticket += 1
 	_pending = false
 	spec = {}
@@ -162,6 +196,7 @@ func choose(slot: int) -> void:
 
 
 func gesture(job: Dictionary, lock: bool) -> void:
+	_sync_target()
 	if lock:
 		var a: Vector2i = job.anchor
 		var b: Vector2i = job.cursor
@@ -176,9 +211,13 @@ func gesture(job: Dictionary, lock: bool) -> void:
 		return
 	var samples: Array = job.stroke.duplicate()
 	if samples.is_empty() or samples.back() != job.cursor: samples.append(job.cursor)
-	spec = Patch.draft(Patch.DECK if recipe.selected == 0 else Patch.REPAIR,
-		samples,int(job.radius),int(seed_number.value),_locks)
+	spec = Patch.draft(recipe.get_item_text(recipe.selected),samples,int(job.radius),int(seed_number.value),_locks)
+	spec.plane = _plane
 	preview()
+
+
+func _comparing_materials() -> bool:
+	return is_instance_valid(editor.shelf) and editor.shelf.compare.button_pressed
 
 
 func _current() -> bool:
@@ -187,13 +226,15 @@ func _current() -> bool:
 
 
 func preview() -> bool:
-	if spec.is_empty() or editor.busy() or not editor._ready_to_author(): return false
+	if spec.is_empty() or editor.busy() or not editor.host.paused: return false
 	_ticket += 1
 	candidate = {}
 	spec.seed = int(seed_number.value)
 	spec.locks = _locks.duplicate(true)
 	var extent: Vector2i = editor.extent()
 	var area := Patch.bounds(spec,extent)
+	if _plane != "play": return _preview_rear(area,extent)
+	if not editor._ready_to_author(): return false
 	_source = editor._source(editor._current())
 	if not editor._queue_capture("gen_context",area):
 		return _say(editor._message,true)
@@ -208,16 +249,56 @@ func _captured(receipt: Dictionary, ticket: int, extent: Vector2i) -> void:
 	if receipt.get("status","") != "completed" or not _current() or _source != receipt.source:
 		_say(str(receipt.get("reason","Source changed. Preview again.")),true)
 		return
-	candidate = Patch.plan(spec,extent,receipt.materials)
+	candidate = Patch.plan(spec,extent,receipt.materials,_protected())
 	if not candidate.ok:
 		_say(candidate.error,true)
 		return
 	compare.set_pressed_no_signal(true)
 	_compare()
-	_say("Play · %d changed · %d overrides kept. Choose Result or Recipe." % [candidate.before.size(),candidate.overrides])
+	_say("Play · %d changes · %d overrides kept." % [candidate.before.size(),candidate.overrides])
+
+
+# Scoped locks from other GEN and art transactions are read without copying
+# those records into this recipe. Local protected ports move with the asset.
+func _protected() -> Array:
+	var boxes := []
+	for row: Dictionary in editor.bench.applied.get("gen_regions",[]):
+		if row.plane == _plane: boxes.append_array(row.locks)
+	for row: Dictionary in editor.bench.applied.get("art_receipts",[]):
+		if row.plane != _plane: continue
+		boxes.append_array(row.locks)
+		for box: Array in row.asset.brief.protect:
+			boxes.append([box[0]+row.target[0],box[1]+row.target[1],box[2],box[3]])
+		for socket: Array in row.asset.brief.sockets:
+			boxes.append([socket[0]+row.target[0],socket[1]+row.target[1],1,1])
+	return boxes
+
+
+func _preview_rear(area: Rect2i, extent: Vector2i) -> bool:
+	_proof.clear()
+	var layers: Node = editor.bench.strata
+	if not layers._edit_ready(_plane): return _say(editor.bench.message,true)
+	var snapshot: Dictionary = layers.layer_owner.capture_region(_plane,area)
+	if not snapshot.get("ok",false): return _say(snapshot.get("error","Capture refused."),true)
+	var plan := Patch.plan(spec,extent,snapshot.materials,_protected())
+	if not plan.ok: return _say(plan.error,true)
+	plan.masked = 0
+	if not _proof.inspect(layers,plan,true): return _say(_proof.error,true)
+	candidate = plan
+	compare.set_pressed_no_signal(true)
+	compare.text = "Proposed"
+	return _say("%s · %d new cells. Play stays unchanged." % [_plane.capitalize(),_proof.cells.size()/3])
 
 
 func accept(keep: bool) -> bool:
+	if not is_visible_in_tree() or _comparing_materials(): return _say("Return to the GEN preview before accepting.",true)
+	if _plane != "play":
+		if keep or not candidate.get("ok",false) or _proof.expected.is_empty(): return false
+		if not _proof.apply(editor.bench.strata):
+			candidate = {}
+			return _say(_proof.error,true)
+		cancel()
+		return _say("Applied to "+_plane.capitalize()+" · layer Undo.")
 	if not candidate.get("ok",false) or _pending or editor.busy() or not _current() or not is_same(editor.bench.applied.get("gen_regions",_seen),_seen):
 		return _say("Preview the current source before accepting.",true)
 	var after := _seen.duplicate(true)
@@ -227,12 +308,13 @@ func accept(keep: bool) -> bool:
 	elif keep: after.append(candidate.spec)
 	if not editor.commit_proposal(candidate.cells,candidate.before,"gen_regions",after,"GEN "+str(spec.recipe)): return false
 	cancel()
+	_awaiting = true
 	status.text = "Awaiting PAINT receipt…"
 	return true
 
 
 func clip() -> Dictionary:
-	if not compare.button_pressed or not candidate.get("ok",false): return {}
+	if _plane != "play" or not compare.button_pressed or not candidate.get("ok",false): return {}
 	return candidate.clip
 
 
@@ -255,3 +337,20 @@ func draw_guide(overlay: Control, lit: bool) -> void:
 		if not lit and not clip().is_empty():
 			for row: Array in candidate.spec.owned:
 				overlay._draw_region(Rect2i(row[0],row[1],row[2],row[3]),overlay._material_tint(row[4]))
+
+
+func draw_rear_guide(overlay: Control, drawing: Dictionary) -> void:
+	for box: Array in _locks:
+		overlay._region(Rect2i(box[0],box[1],box[2],box[3]),Color("f5ac38"))
+	if drawing.get("tool") != "GEN brush": return
+	var a: Vector2i = drawing.anchor
+	var b: Vector2i = drawing.cursor
+	if drawing.protect:
+		overlay._region(Rect2i(a.min(b),a.max(b)-a.min(b)+Vector2i.ONE),Color("f5ac38"))
+	elif drawing.points.size() > 1:
+		var frame: Control = editor.bench.strata.presenter
+		var start: Vector2 = frame.layer_to_screen(Vector2(a)+Vector2(0.5,0.5),_plane)
+		var scale: Vector2 = frame._content.size/frame._view_size
+		var points := PackedVector2Array()
+		for p: Vector2i in drawing.points: points.append(start+Vector2(p-a)*scale)
+		overlay.draw_polyline(points,Color("41c9f04d"),(2*drawing.radius+1)*scale.x)

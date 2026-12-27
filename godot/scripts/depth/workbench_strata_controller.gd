@@ -804,7 +804,7 @@ func world_input(event: InputEvent) -> bool:
 	if event is InputEventMouseMotion:
 		if not _gesture.is_empty() and cursor.x >= 0:
 			_gesture.cursor = cursor
-			if _gesture.tool in ["Brush","Eraser"] and (_gesture.points.is_empty() or _gesture.points.back() != cursor):
+			if _gesture.tool in ["Brush","Eraser","GEN brush"] and (_gesture.points.is_empty() or _gesture.points.back() != cursor):
 				if _gesture.points.size() >= MAX_STROKE_POINTS:
 					cancel_gesture()
 					_refuse("Draw a shorter gesture (at most 1,024 sampled points).")
@@ -814,12 +814,12 @@ func world_input(event: InputEvent) -> bool:
 	if event.pressed:
 		if cursor.x < 0 or not _edit_ready(id): return true
 		var tool: String = wb.paint_editor.tool_name()
-		if event.button_index == MOUSE_BUTTON_RIGHT: tool = "Eraser"
-		if tool not in STAMPS and tool not in ["Brush","Eraser","Line","Rectangle","Outline","Select"]:
+		if event.button_index == MOUSE_BUTTON_RIGHT and tool != "GEN brush": tool = "Eraser"
+		if tool not in STAMPS and tool not in ["Brush","Eraser","Line","Rectangle","Outline","Select","GEN brush"]:
 			_refuse(tool+" is available on Play. Change target or use a decorative brush, shape or stamp.")
 			return true
 		_gesture = {"layer":id,"generation":layer_owner.generation(),"revision":int(Document.plane(_document,id).revision),
-			"tool":tool,"anchor":cursor,"cursor":cursor,
+			"tool":tool,"anchor":cursor,"cursor":cursor,"protect":event.button_index == MOUSE_BUTTON_RIGHT,
 			"points":[cursor],"radius":wb.paint_editor.radius(),"material":0 if tool == "Eraser" else wb.paint_editor.material_id}
 		return true
 	if _gesture.is_empty(): return true
@@ -828,6 +828,10 @@ func world_input(event: InputEvent) -> bool:
 	if cursor.x < 0 or saved.layer != id or int(saved.generation) != layer_owner.generation() \
 			or int(saved.revision) != int(Document.plane(_document,id).revision):
 		_refuse("Gesture cancelled outside its original plane or after another edit changed that plane.")
+		return true
+	if saved.tool == "GEN brush":
+		if wb.paint_editor.tool_name()=="GEN brush" and is_instance_valid(wb.paint_editor.gen_brush):
+			wb.paint_editor.gen_brush.gesture({"stroke":saved.points,"radius":saved.radius,"anchor":saved.anchor,"cursor":cursor},saved.protect)
 		return true
 	if saved.tool == "Select":
 		var anchor: Vector2i = saved.anchor
@@ -886,6 +890,7 @@ func key_input(event: InputEvent) -> bool:
 	var focus := get_viewport().gui_get_focus_owner()
 	if focus is LineEdit or focus is TextEdit: return false
 	if event.keycode == KEY_ESCAPE:
+		if is_instance_valid(wb.paint_editor.gen_brush): wb.paint_editor.gen_brush.cancel()
 		cancel_gesture()
 		_say("Layer gesture cancelled; no native edit was committed.")
 		return true

@@ -45,6 +45,11 @@ func exercise() -> bool:
 	var snapshot := source.duplicate()
 	var blocked := Patch.plan(again,EXTENT,source)
 	if not check(not blocked.ok and blocked.conflict == Vector2i(252,276) and source == snapshot,"Doorway obstruction refuses without writing"): return false
+	source[Patch._index(Vector2i(252,276),area)] = 0
+	source[Patch._index(Vector2i(120,301),area)] = 58
+	source[Patch._index(Vector2i(120,300),area)] = 0
+	if not check(not Patch.plan(again,EXTENT,source).ok,"Do not silently resnap a moved floor"): return false
+	source[Patch._index(Vector2i(120,301),area)] = 0
 	source[Patch._index(Vector2i(120,300),area)] = 3
 	if not check(not Patch.plan(again,EXTENT,source).ok,"Water cannot stand in for a socket"): return false
 	var repair := Patch.draft(Patch.REPAIR,[Vector2i(132,230),Vector2i(153,245),Vector2i(164,234)],6,4)
@@ -53,5 +58,7 @@ func exercise() -> bool:
 	source.fill(0)
 	mark = Patch._index(Vector2i(153,243),area)
 	source[mark] = 58
-	var proposal := Patch.plan(repair,EXTENT,source)
+	var saved_guard := [[151,245,3,2]]
+	var proposal := Patch.plan(repair,EXTENT,source,saved_guard)
+	if not check(proposal.ok and proposal.clip.materials[Patch._index(Vector2i(152,245),area)] == -1,"Respect other authored locks"): return false
 	return check(proposal.ok and proposal.clip.materials[mark] == -1 and proposal.clip.materials[0] == -1,"Bond fills a bent mask around existing matter")

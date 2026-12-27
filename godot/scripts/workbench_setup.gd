@@ -821,13 +821,20 @@ static func _route_error(events: Variant, actors: Array, size: Vector2i, surveys
 static func _gen_regions_valid(regions: Variant, size: Vector2i) -> bool:
 	if not regions is Array or regions.is_empty(): return false
 	for row: Variant in regions:
-		if not _keys(row,["version","plane","recipe","path","radius","seed","locks","owned"]) \
-				or not _integer(row.version,1,1) or row.plane != "play" or row.recipe not in ["Deck","Bond"] \
+		if not row is Dictionary: return false
+		var keys := ["version","plane","recipe","path","radius","seed","locks","owned"]
+		if row.has("pins"): keys.append("pins")
+		if not _keys(row,keys) \
+				or not _integer(row.version,1,1) or row.plane != "play" or row.recipe not in ["Deck","Bond","Pipe"] \
 				or not _integer(row.radius,1,24) or not _integer(row.seed,0,1000000) \
 				or not row.path is Array or row.path.is_empty() or row.path.size() > 4096 \
 				or not row.locks is Array or not row.owned is Array or row.owned.is_empty(): return false
 		for point: Variant in row.path:
 			if not point is Array or point.size() != 2 or not _integer(point[0],0,size.x-1) or not _integer(point[1],0,size.y-1): return false
+		if row.has("pins"):
+			if row.recipe != "Deck" or not row.pins is Array or row.pins.size() != 2: return false
+			for pin: Variant in row.pins:
+				if not pin is Array or pin.size() != 2 or not _integer(pin[0],0,size.x-1) or not _integer(pin[1],0,size.y-1): return false
 		for box: Variant in row.locks:
 			if not valid_finish_region(box,size): return false
 		if not _stamps_valid(row.owned,size,true): return false
@@ -836,9 +843,6 @@ static func _gen_regions_valid(regions: Variant, size: Vector2i) -> bool:
 			if item.size() != 5 or int(item[4]) == 0: return false
 			work += int(item[2])*int(item[3])
 			if work > 262144: return false
-		for box: Array in row.locks:
-			work += int(box[2])*int(box[3])
-			if work > 524288: return false
 	return true
 
 
@@ -1230,7 +1234,8 @@ static func canonical_start(setup_data: Dictionary) -> Dictionary:
 		preload("res://scripts/workbench_art_record.gd").canonical(receipt)
 	for spec: Dictionary in setup_data.get("gen_regions",[]):
 		for key: String in ["version","radius","seed"]: spec[key] = int(spec[key])
-		for key: String in ["path","locks","owned"]:
+		for key: String in ["path","locks","owned","pins"]:
+			if not spec.has(key): continue
 			for index: int in spec[key].size(): spec[key][index] = Array(PackedInt32Array(spec[key][index]))
 	for row: Dictionary in setup_data.get(SURVEYS,[]):
 		for key: String in ["material","change","ink"]: row[key] = int(row[key])

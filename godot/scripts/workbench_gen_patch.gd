@@ -9,6 +9,7 @@ const LIMIT := Shapes.MAX_OPERATION_CELLS
 const CLEARANCE := 28
 const DECK := "Deck"
 const REPAIR := "Bond"
+const PIPE := "Pipe"
 const PLATE := 1854 # Steel plate / pale
 const WEB := 1598   # Steel plate / scored
 const BRICK := 2105 # Industrial brick / soot
@@ -102,8 +103,18 @@ static func _deck(spec: Dictionary, area: Rect2i, terrain: PackedInt32Array,
 	for p: Vector2i in [a,b]:
 		var pin := _pin(p,area,terrain,fixed,int(spec.radius))
 		if pin < 0: return refusal("Missing fixed floor at %d, %d. Pin both doorways." % [p.x,p.y],p)
+		var edge := Vector2i(p.x,pin)
+		if spec.has("pins") and edge != _point(spec.pins[0 if p.x == a.x else 1]):
+			return refusal("The pinned floor moved. Draw a new join to change sockets.",p)
+		# Read the first cell back into the room, outside the write span.
+		var inside := p.x-1 if p.x == a.x else p.x+1
+		for y: int in range(pin-CLEARANCE,pin):
+			var neighbour := Vector2i(inside,y)
+			if area.has_point(neighbour) and terrain[_index(neighbour,area)] != 0:
+				return refusal("The room behind the pinned edge is obstructed.",neighbour)
 		if p.x == a.x: a.y = pin
 		else: b.y = pin
+	spec.pins = [[a.x,a.y],[b.x,b.y]]
 	var floor_y := a.y
 	var previous_step := a.x
 	for x: int in range(a.x,b.x+1):
@@ -137,7 +148,9 @@ static func _deck(spec: Dictionary, area: Rect2i, terrain: PackedInt32Array,
 		if mask[idx] == 2 and terrain[idx] == 0: return refusal("A protected opening breaks the deck.",p)
 		var pitch := 12+posmod(int(spec.seed),7)
 		var phase := posmod(x+int(spec.seed),pitch)
-		var depth := 3+int(spec.radius)/2
+		# Vary the underside, never the grade or doorway headroom.
+		var depth := 2+int(spec.radius)/2
+		if phase < 3 or phase > pitch-3: depth += 2
 		for d: int in depth:
 			if p.y+d >= area.end.y: break
 			var k := idx+d*area.size.x
@@ -162,7 +175,27 @@ static func _bond(seed: int, area: Rect2i, terrain: PackedInt32Array,
 		proposal[i] = material
 
 
-static func plan(specification: Dictionary, extent: Vector2i, source: PackedInt32Array) -> Dictionary:
+# Copper with a narrow glint, bronze shadow and paired compression rings.
+# Both offsets from the edge use the original mask so a locked cell does not
+# redirect the line. Anchoring the couplings to world cells joins short runs.
+static func _pipe(spec: Dictionary, area: Rect2i, terrain: PackedInt32Array,
+		mask: PackedByteArray, proposal: PackedInt32Array) -> void:
+	var spacing := 18+posmod(int(spec.seed),13)
+	var inset := maxi(1,int(spec.radius)/3)
+	for i: int in mask.size():
+		if mask[i] != 1 or terrain[i] != 0: continue
+		var y := i/area.size.x
+		var x := i%area.size.x
+		var phase := posmod(x+y+area.position.x+area.position.y+int(spec.seed),spacing)
+		var value := 69
+		if y < inset or x < inset or not mask[i-inset*area.size.x] or not mask[i-inset]: value = 119
+		if x+1 == area.size.x or y+1 == area.size.y or not mask[i+1] or not mask[i+area.size.x]: value = 52
+		if phase <= 3: value = 114 if phase == 1 else 54
+		proposal[i] = value
+
+
+static func plan(specification: Dictionary, extent: Vector2i, source: PackedInt32Array,
+		protected: Array = []) -> Dictionary:
 	var spec := specification.duplicate(true)
 	var area := bounds(spec,extent)
 	if area.get_area() > LIMIT or area.get_area() != source.size():
@@ -175,8 +208,11 @@ static func plan(specification: Dictionary, extent: Vector2i, source: PackedInt3
 	proposed.resize(mask.size())
 	# A saved lock is always read-only. A manual erasure also stays empty,
 	# including on subsequent versions after it leaves the owned rectangle list.
-	for row: Array in spec.locks:
+	var lock_work := 0
+	for row: Array in spec.locks + protected:
 		var lock := area.intersection(Rect2i(row[0],row[1],row[2],row[3]))
+		lock_work += lock.get_area()
+		if lock_work > Procedural.MAX_WORK: return refusal("Overlapping locks exceed the brush work budget.")
 		for y: int in range(lock.position.y,lock.end.y):
 			for x: int in range(lock.position.x,lock.end.x):
 				var idx := _index(Vector2i(x,y),area)
@@ -200,6 +236,7 @@ static func plan(specification: Dictionary, extent: Vector2i, source: PackedInt3
 		solved = _deck(spec,area,terrain,mask,proposed)
 		if not solved.ok: return solved
 	elif spec.recipe == REPAIR: _bond(int(spec.seed),area,terrain,mask,proposed)
+	elif spec.recipe == PIPE: _pipe(spec,area,terrain,mask,proposed)
 	else: return refusal("Unknown local recipe.")
 	var owned := PackedInt32Array()
 	var cells := PackedInt32Array()
@@ -211,6 +248,7 @@ static func plan(specification: Dictionary, extent: Vector2i, source: PackedInt3
 		if mask[i] != 1 or terrain[i] != 0: continue
 		var x := area.position.x+i%area.size.x
 		var y := area.position.y+i/area.size.x
+		if spec.plane != "play": proposed[i] &= 255
 		if proposed[i] != 0: owned.append_array([x,y,proposed[i]])
 		if proposed[i] == source[i]: continue
 		cells.append_array([x,y,proposed[i]])

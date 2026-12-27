@@ -71,6 +71,9 @@ func _draw() -> void:
 
 	if controller.selection.has_area(): _region(controller.selection,Color(1.0,0.78,0.28,0.9))
 	var gesture: Dictionary = controller.gesture()
+	var editor: Control = controller.wb.paint_editor
+	if editor.tool_name() == "GEN brush" and is_instance_valid(editor.gen_brush):
+		editor.gen_brush.draw_rear_guide(self,gesture)
 	var cursor: Vector2i = controller.cursor
 	if cursor.x < 0: return
 	var tool: String = gesture.get("tool",controller.wb.paint_editor.tool_name())
