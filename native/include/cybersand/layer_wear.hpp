@@ -1,4 +1,5 @@
 #pragma once
+#include "cybersand/material.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -30,12 +31,13 @@ public:
     using Tile = std::array<std::uint64_t, 64>;  // Hard cells of 64 by 64, a row a word.
     struct Rect { std::int32_t x{}, y{}, width{}, height{}; };
     struct Flight {
-        std::uint8_t material{}; // Most of the nonempty painted area, for its broken edge.
+        std::uint16_t material{}; // Most of the nonempty painted area, for its broken edge.
         std::uint32_t drop{};    // Visual clearance to a standing ledge below, in cells.
     };
     struct Change {
+        std::int32_t stride = 2;
         std::vector<Rect> patches;       // One row of blocks each.
-        std::vector<std::uint8_t> cells; // Two bytes a cell, patch after patch.
+        std::vector<std::uint8_t> cells; // RG8 or RGBA8 matching the original publication.
         std::vector<Rect> pieces;        // What came off, in cells.
         std::vector<Flight> flights;     // One visual cue per piece, sampled only on release.
         bool more{};                     // Some of what has let go is still to come off.
@@ -50,8 +52,18 @@ public:
         clear();
         if (width == 0 || height == 0 || width % 64U != 0 || height % 64U != 0 ||
             drawn.size() != static_cast<std::size_t>(width / 64U) * (height / 64U) ||
-            layer.size() != static_cast<std::size_t>(width) * height * 2U) return false;
-        for (const auto& far : behind) if (far.size() != layer.size()) return false;
+            layer.empty()) return false;
+        const auto pixels = static_cast<std::size_t>(width) * height;
+        const auto valid = [pixels](const auto& plane) {
+            return plane.size() == pixels * 2U || plane.size() == pixels * 4U;
+        };
+        if (!valid(layer)) return false;
+        for (const auto& far : behind) if (!valid(far)) return false;
+        stride_ = layer.size() / pixels;
+        const auto filled = [pixels](const auto& plane, std::size_t cell) {
+            if (plane.size() == pixels * 2U) return plane[cell*2U] != 0;
+            return plane[cell*4U] != 0 || plane[cell*4U+2U] != 0;
+        };
         width_ = width; height_ = height; wide_ = width / kBlock; high_ = height / kBlock;
         layer_.assign(layer.begin(), layer.end());
         drawn_.assign(drawn.begin(), drawn.end()); stands_ = drawn_;
@@ -61,10 +73,10 @@ public:
             const auto b = at(bx, by);
             std::uint32_t cells = 0, backed = 0, facing = 0;
             for (std::uint32_t y = 0; y < kBlock; ++y) for (std::uint32_t x = 0; x < kBlock; ++x) {
-                const auto from = ((static_cast<std::size_t>(by) * kBlock + y) * width_ + bx * kBlock + x) * 2U;
-                cells += layer_[from] != 0U;
-                backed += std::any_of(behind.begin(), behind.end(), [from](const auto& far) { return far[from] != 0U; });
-                facing += behind.size() >= 2U && behind.front()[from] != 0U;
+                const auto from = ((static_cast<std::size_t>(by) * kBlock + y) * width_ + bx * kBlock + x);
+                cells += filled(layer, from);
+                backed += std::any_of(behind.begin(), behind.end(), [&](const auto& far) { return filled(far, from); });
+                facing += behind.size() >= 2U && filled(behind.front(), from);
             }
             // A few painted pixels can be the end of a lamp or a railing. If
             // their parent lets go they must not remain as luminous pinholes.
@@ -199,11 +211,12 @@ private:
             (by > 0U && wall(bx, by - 1U) && y < jag(cx, by * 4U + 2U)) || (by + 1U < high_ && wall(bx, by + 1U) && 7U - y < jag(cx, by * 4U + 3U));
     }
     [[nodiscard]] Flight flight(std::uint32_t x, std::uint32_t y, std::uint32_t w, std::uint32_t h) const noexcept {
-        std::array<std::uint16_t, 256> area{};
-        std::uint8_t material = 0;
+        std::array<std::uint16_t, kMaterialDefinitions.size()> area{};
+        std::uint16_t material = 0;
         for (auto j = y * kBlock; j < (y + h) * kBlock; ++j) for (auto i = x * kBlock; i < (x + w) * kBlock; ++i) {
-            const auto m = layer_[(static_cast<std::size_t>(j) * width_ + i) * 2U];
-            if (m != 0U && ++area[m] > area[material]) material = m;
+            const auto cell = (static_cast<std::size_t>(j) * width_ + i) * stride_;
+            const auto m = static_cast<std::uint16_t>(layer_[cell] | (stride_ == 4U ? layer_[cell+2U] << 8U : 0));
+            if (m != 0U && m < area.size() && ++area[m] > area[material]) material = m;
         }
         // This only times the visual impact. Look down the middle of the original
         // patch for a shelf wide enough to catch it, ignoring narrow uprights.
@@ -238,11 +251,13 @@ private:
             while (i + n < redraw_.size() && redraw_[i + n] == first + n && (first + n) % wide_ != 0U) ++n;
             i += n;
             const auto bx = first % wide_, by = first / wide_;
+            change_.stride = static_cast<std::int32_t>(stride_);
             change_.patches.push_back({static_cast<std::int32_t>(bx * 8U), static_cast<std::int32_t>(by * 8U), static_cast<std::int32_t>(n * 8U), 8});
             for (std::uint32_t y = 0; y < 8U; ++y) for (std::uint32_t x = 0; x < n * 8U; ++x) {
-                const auto from = ((static_cast<std::size_t>(by) * 8U + y) * width_ + bx * 8U + x) * 2U;
+                const auto from = ((static_cast<std::size_t>(by) * 8U + y) * width_ + bx * 8U + x) * stride_;
                 const bool stays = fringe(bx + x / 8U, by, x % 8U, y);
-                change_.cells.push_back(stays ? layer_[from] : std::uint8_t{0}); change_.cells.push_back(stays ? layer_[from + 1U] : std::uint8_t{0});
+                for (std::size_t c = 0; c < stride_; ++c)
+                    change_.cells.push_back(stays ? layer_[from+c] : std::uint8_t{0});
             }
         }
         // Keep adjacent paint, rails and windows together in panels of up to
@@ -265,6 +280,7 @@ private:
     }
 
     std::uint32_t width_{}, height_{}, wide_{}, high_{};
+    std::size_t stride_ = 2;
     std::vector<std::uint8_t> layer_, wall_, bearing_, holds_, gone_, first_, now_;
     std::vector<Tile> drawn_, stands_;
     std::vector<std::uint32_t> ring_, fresh_, redraw_;

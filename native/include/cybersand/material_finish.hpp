@@ -8,18 +8,21 @@
 #include <cstdint>
 
 namespace cybersand::material_finish {
-inline constexpr std::uint32_t kCatalogueVersion = 1U;
-inline constexpr std::array<std::uint8_t, 44> kBase{{
-    0, 58, 58, 46, 58, 62, 62, 62, 57, 57, 57, 46, 46, 72, 72, 72, 40, 40, 40, 63, 63, 63, 97, 97, 97, 231, 231, 231, 72, 72, 63, 63, 114, 62, 72, 72, 109, 46, 97, 58, 62, 57, 119, 63}};
+inline constexpr std::uint32_t kCatalogueVersion = 2U;
+inline constexpr std::array<std::uint16_t, 89> kBase{{
+    0, 58, 58, 46, 58, 62, 62, 62, 57, 57, 57, 46, 46, 72, 72, 72, 40, 40, 40, 63, 63, 63, 97, 97, 97, 231, 231, 231, 72, 72, 63, 63, 114, 62, 72, 72, 109, 46, 97, 58, 62, 57, 119, 63, 62, 62, 114, 53, 69, 119, 43, 43, 58, 49, 81, 81, 83, 109, 214, 70, 71, 72, 238, 238, 239, 239, 240, 240, 241, 241, 242, 243, 243, 244, 244, 245, 249, 250, 251, 252, 253, 256, 260, 272, 273, 274, 287, 292, 300}};
 [[nodiscard]] constexpr bool fits(Material base, std::uint8_t finish) noexcept {
-    return finish != 0U && finish < kBase.size() && kBase[finish] == static_cast<std::uint8_t>(base);
+    return finish != 0U && finish < kBase.size() && kBase[finish] == static_cast<std::uint16_t>(base);
 }
-// One authored value: material in the low byte, look in the high byte. Plain material IDs
-// are unchanged values, so every older edit, stamp and plane already means "default look".
+// One uint16 material ID and one independent finish byte. Legacy wire
+// layouts are migrated at their format boundary, never guessed from magnitude.
+inline constexpr std::uint32_t from_legacy(std::uint16_t value) noexcept {
+    return (value & 255U) | ((value & 0xff00U) << 8U);
+}
 [[nodiscard]] constexpr bool valid_value(std::int64_t value) noexcept {
-    if (value < 0 || value > 65535 || !valid_material(static_cast<std::uint16_t>(value & 255))) return false;
-    const auto finish = static_cast<std::uint8_t>(value >> 8);
-    return finish == 0U || fits(static_cast<Material>(value & 255), finish);
+    if (value < 0 || value > 0xffffff || !valid_material(static_cast<std::uint16_t>(value))) return false;
+    const auto finish = static_cast<std::uint8_t>(value >> 16);
+    return finish == 0U || fits(static_cast<Material>(value & 65535), finish);
 }
 static_assert([] {
     for (std::size_t i = 1; i < kBase.size(); ++i) {

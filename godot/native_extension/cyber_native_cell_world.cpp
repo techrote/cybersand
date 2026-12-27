@@ -439,9 +439,9 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("character_disturb_granular", "origin", "size", "impact_speed"),
                          &CyberNativeCellWorld::character_disturb_granular);
     ClassDB::bind_method(D_METHOD("get_cells"), &CyberNativeCellWorld::get_cells);
-    ClassDB::bind_method(D_METHOD("take_render_snapshot", "force_full"),
+    ClassDB::bind_method(D_METHOD("take_render_snapshot", "force_full", "wide"),
                          &CyberNativeCellWorld::take_render_snapshot,
-                         DEFVAL(false));
+                         DEFVAL(false), DEFVAL(false));
     ClassDB::bind_method(D_METHOD("get_hard_surface_rectangles"),
                          &CyberNativeCellWorld::get_hard_surface_rectangles);
     ClassDB::bind_method(D_METHOD("get_hard_surface_chunk_rectangles"),
@@ -1815,8 +1815,8 @@ Array CyberNativeCellWorld::layer_wear_step(int slot, int most) {
     PackedInt32Array patches, pieces, flights; PackedByteArray cells;
     std::int32_t from = 0;
     for (const auto& p : change.patches) {
-        for (const auto value : {p.x, p.y, p.width, p.height, from, p.width * 2}) patches.push_back(value);
-        from += p.width * p.height * 2;
+        for (const auto value : {p.x, p.y, p.width, p.height, from, p.width * change.stride}) patches.push_back(value);
+        from += p.width * p.height * change.stride;
     }
     for (const auto& p : change.pieces) for (const auto value : {p.x, p.y, p.width, p.height}) pieces.push_back(value);
     for (const auto& f : change.flights) {
@@ -3271,7 +3271,8 @@ PackedByteArray CyberNativeCellWorld::get_cells() const try {
     return {};
 }
 
-Dictionary CyberNativeCellWorld::take_render_snapshot(bool force_full) try {
+Dictionary CyberNativeCellWorld::take_render_snapshot(bool force_full, bool wide) try {
+    const std::size_t channels = wide ? 4U : 2U;
     Dictionary packet;
     if (has_failed()) {
         packet["failed"] = true;
@@ -3376,8 +3377,6 @@ PackedInt32Array CyberNativeCellWorld::get_hard_surface_rectangles() const try {
     if (hard_surface_rectangles_revision_ == hard_revision) {
         return hard_surface_rectangles_;
     }
-    if (render_cells_revision_ != revision_) refresh_render_cells();
-
     struct Rectangle {
         std::int32_t x = 0;
         std::int32_t y = 0;
@@ -3399,21 +3398,20 @@ PackedInt32Array CyberNativeCellWorld::get_hard_surface_rectangles() const try {
     next.reserve(static_cast<std::size_t>(extent_.x / 2 + 1));
     std::vector<Rectangle> completed;
     completed.reserve(1024);
-    const auto* cells = render_cells_.ptr();
     for (std::int32_t y = 0; y < extent_.y; ++y) {
         next.clear();
         std::int32_t x = 0;
         while (x < extent_.x) {
             while (x < extent_.x &&
                    !cybersand::MaterialRules::is_hard_surface(
-                       static_cast<cybersand::Material>(cells[y * extent_.x + x]))) {
+                       world_->stored_material(x,y))) {
                 ++x;
             }
             if (x >= extent_.x) break;
             const auto first_x = x;
             while (x < extent_.x &&
                    cybersand::MaterialRules::is_hard_surface(
-                       static_cast<cybersand::Material>(cells[y * extent_.x + x]))) {
+                       world_->stored_material(x,y))) {
                 ++x;
             }
             const auto width = x - first_x;
@@ -5069,9 +5067,16 @@ Dictionary CyberNativeCellWorld::diagnostic_snapshot(Vector2i origin, Vector2i s
     cells.resize(static_cast<std::int64_t>(size.x) * size.y);
     auto* bytes = cells.ptrw();
     std::int64_t water = 0;
+    PackedInt32Array wide;
     for (auto y = 0; y < size.y; ++y) for (auto x = 0; x < size.x; ++x) {
-        const auto m = static_cast<std::uint8_t>(world_->stored_material(origin.x + x, origin.y + y));
-        bytes[y * size.x + x] = m;
+        const auto m = static_cast<std::uint16_t>(world_->stored_material(origin.x + x, origin.y + y));
+        const auto index = y * size.x + x;
+        if (m > 255U && wide.is_empty()) {
+            wide.resize(cells.size());
+            std::copy_n(bytes,index,wide.ptrw());
+        }
+        if (!wide.is_empty()) wide.set(index,m);
+        else bytes[index] = static_cast<std::uint8_t>(m);
         ++counts[m]; sum_y[m] += y + origin.y;
         // liquid_mass() is an occupancy query and hides cells under a body.
         // Conservation must count authoritative stored mass, including overlap.
@@ -5081,7 +5086,9 @@ Dictionary CyberNativeCellWorld::diagnostic_snapshot(Vector2i origin, Vector2i s
     Array material_counts, material_sum_y;
     for (std::size_t i = 0; i < counts.size(); ++i) { material_counts.append(counts[i]); material_sum_y.append(sum_y[i]); }
     result["counts"] = material_counts; result["sum_y"] = material_sum_y;
-    result["water_mass"] = water; result["cells"] = cells;
+    result["water_mass"] = water;
+    if (!wide.is_empty()) result["cells"] = wide;
+    else result["cells"] = cells;
     result["hash"] = String::num_uint64(world_->state_hash(), 16);
     result["completed_ticks"] = static_cast<std::int64_t>(world_->completed_tick_index());
     result["attempted_ticks"] = static_cast<std::int64_t>(world_->tick_index());
