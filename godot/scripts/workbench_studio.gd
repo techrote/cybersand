@@ -583,7 +583,7 @@ func _filter(query: String) -> void:
 			category = 2 if sub < 16 else 3 if sub < 24 else 4 if sub < 32 else 5
 		elif id >= 238:
 			category = 2 if id < 246 else 4 if id < 250 else 5
-		if group == 1 and not category: continue
+		if group == 1 and category == 0: continue
 		if group in [2,3,4,5] and category != group: continue
 		var label := menu.get_item_text(i)
 		var help := Help.for_material(id)
@@ -629,6 +629,7 @@ func _load_choice(value: int, slot_b: bool) -> bool:
 
 func _choose(index: int) -> void:
 	if wb.modal_input_blocked() or wb._camera_gesture_active(): return
+	dropper.set_pressed_no_signal(false)
 	if not _load_choice(palette.get_item_metadata(index),second): wb.refuse("Unavailable in this runtime.")
 	wb._commit_field()
 	palette.release_focus()
@@ -705,6 +706,8 @@ func _process(delta: float) -> void:
 			var prefix := "B " if slot else "A "
 			chip.tooltip_text = ("Secondary · " if slot else "Paint · ")+_name_of(ids[slot])+" · "+str(ids[slot] & 65535)
 			chip.text = prefix + label
+			chip.add_theme_font_size_override("font_size",12 if label.length()<12 else 11)
+			chip.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			chip.icon = _swatch(ids[slot])
 		palette.deselect_all()
 		for i: int in palette.item_count:

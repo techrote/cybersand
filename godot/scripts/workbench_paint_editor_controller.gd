@@ -578,6 +578,9 @@ func cancel_preview() -> void:
 	if _overlay != null: _overlay.queue_redraw()
 
 func cancel() -> void:
+	if is_instance_valid(bench) and is_instance_valid(bench.workspace_layout):
+		var studio: Control = bench.workspace_layout.studio
+		if is_instance_valid(studio): studio.dropper.set_pressed_no_signal(false)
 	if is_instance_valid(review): review.invalidate()
 	if is_instance_valid(shelf): shelf.compare.set_pressed_no_signal(false)
 	if is_instance_valid(gen_brush): gen_brush.cancel()
@@ -620,7 +623,7 @@ func art_context_capture(region: Rect2i, completion: Callable, include_finishes:
 	return {"ok":true,"operation_id":int(_operation.operation_id)}
 
 func art_context_cancel(operation_id: int) -> bool:
-	if str(_operation.get("kind","")) != "art_context" or int(_operation.get("operation_id",-1)) != operation_id:
+	if str(_operation.get("kind","")) not in ["art_context","gen_context"] or int(_operation.get("operation_id",-1)) != operation_id:
 		return false
 	_operation.cancel_requested = true
 	host.simulation_worker.paint_stop()
@@ -1141,7 +1144,7 @@ func _consume_plan() -> void:
 	if job.has("expected_before"): request.expected_before = job.expected_before
 	if str(job.tool)=="Replace Material":
 		request.expected_before=planned.expected_before
-		request.source_allowed=PackedInt32Array([int(job.source_material)])
+		request.source_allowed=PackedInt32Array([CyberMaterialFinish.material_of(job.source_material)])
 	var admitted: Dictionary = host.simulation_worker.paint_queue(request)
 	if admitted.get("status","") != "queued":
 		_history_replay.clear()
