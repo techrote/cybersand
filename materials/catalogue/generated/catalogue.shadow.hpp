@@ -31,7 +31,7 @@ struct MaterialDefinition {
     std::uint8_t lateral_flow;
     std::uint8_t viscosity_index;
 };
-inline constexpr std::array<MaterialDefinition, 235> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 238> kMaterialDefinitions{{
     {0U, "empty", 0U, 0U, {8U, 11U, 18U, 255U}, false, true, true, 0U, 0U, 0U, 0U, 0U, false, 0U, 0U},
     {1U, "wall", 1U, 65535U, {82U, 91U, 106U, 255U}, false, true, true, 0U, 0U, 0U, 0U, 0U, false, 0U, 0U},
     {2U, "sand", 2U, 1600U, {222U, 174U, 76U, 255U}, true, true, true, 1U, 0U, 0U, 1U, 1U, true, 0U, 0U},
@@ -267,6 +267,9 @@ inline constexpr std::array<MaterialDefinition, 235> kMaterialDefinitions{{
     {232U, "charge-bank", 1U, 5600U, {98U, 86U, 122U, 255U}, false, true, true, 34U, 192U, 0U, 1U, 0U, false, 0U, 0U},
     {233U, "swell-clay", 2U, 1900U, {176U, 150U, 128U, 255U}, true, true, true, 34U, 0U, 0U, 1U, 1U, true, 0U, 0U},
     {234U, "swollen-clay", 1U, 1700U, {128U, 104U, 92U, 255U}, false, true, true, 34U, 0U, 255U, 1U, 0U, false, 0U, 0U},
+    {235U, "alloy-filings", 2U, 3900U, {180U, 194U, 206U, 255U}, true, true, true, 1U, 0U, 0U, 1U, 1U, true, 0U, 0U},
+    {236U, "trellis-bud", 1U, 560U, {134U, 119U, 62U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {237U, "latch-relay", 1U, 2400U, {82U, 73U, 116U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
 }};
 
 inline constexpr std::array<std::uint8_t, 1> kReservedIds{{10U}};
@@ -525,9 +528,9 @@ inline constexpr std::array<MaterialCapabilities, 256> kCapabilities{{
     {232U, true, true, true, false, false, false},
     {233U, true, true, false, true, false, false},
     {234U, true, true, true, false, false, false},
-    {235U, false, false, false, false, false, false},
-    {236U, false, false, false, false, false, false},
-    {237U, false, false, false, false, false, false},
+    {235U, true, true, false, true, false, false},
+    {236U, true, true, true, false, false, false},
+    {237U, true, true, true, false, false, false},
     {238U, false, false, false, false, false, false},
     {239U, false, false, false, false, false, false},
     {240U, false, false, false, false, false, false},
@@ -549,21 +552,21 @@ inline constexpr std::array<MaterialCapabilities, 256> kCapabilities{{
 }};
 
 inline constexpr std::array<std::uint8_t, 256> kVisualStateSources{{
-    0U, 0U, 0U, 1U, 1U, 0U, 1U, 2U, 0U, 0U, 0U, 1U, 1U, 2U, 0U, 1U,
-    2U, 1U, 1U, 1U, 0U, 0U, 1U, 0U, 0U, 0U, 0U, 2U, 2U, 0U, 1U, 0U,
+    0U, 0U, 0U, 1U, 1U, 0U, 1U, 2U, 1U, 0U, 0U, 1U, 1U, 2U, 0U, 1U,
+    2U, 1U, 1U, 1U, 0U, 0U, 1U, 0U, 0U, 0U, 0U, 2U, 2U, 1U, 1U, 0U,
     0U, 0U, 1U, 0U, 1U, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 2U, 2U,
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U,
     2U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
-    0U, 0U, 0U, 0U, 0U, 1U, 0U, 1U, 2U, 0U, 2U, 0U, 0U, 0U, 1U, 1U,
+    0U, 0U, 0U, 0U, 0U, 1U, 1U, 1U, 2U, 0U, 2U, 0U, 0U, 0U, 1U, 1U,
     0U, 0U, 1U, 2U, 0U, 1U, 2U, 2U, 2U, 2U, 2U, 2U, 1U, 1U, 1U, 1U,
     1U, 0U, 1U, 2U, 1U, 2U, 1U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U,
     2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U,
     2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 0U, 1U, 2U, 1U, 1U, 1U, 0U, 1U,
-    2U, 2U, 0U, 0U, 1U, 0U, 1U, 0U, 2U, 2U, 1U, 1U, 0U, 1U, 1U, 1U,
-    2U, 2U, 2U, 1U, 2U, 0U, 2U, 1U, 1U, 0U, 2U, 0U, 0U, 0U, 0U, 0U,
+    2U, 2U, 0U, 0U, 1U, 1U, 1U, 0U, 2U, 2U, 1U, 1U, 0U, 1U, 1U, 1U,
+    2U, 2U, 2U, 1U, 2U, 0U, 2U, 1U, 1U, 0U, 2U, 1U, 2U, 1U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
 }};
 

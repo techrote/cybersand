@@ -256,7 +256,7 @@
       "StateB"
     ]
   },
-  "generator_sha256": "b74b5a069af17a0f8634c487142ffa5252f76e03f4d1be2817a6b8d5c4fc6480",
+  "generator_sha256": "2c38c018a56de24216449ecee2f87922b00c4d2c8a39997142776687c68e4de0",
   "generator_version": 5,
   "material_keys": [
     {
@@ -1198,6 +1198,18 @@
     {
       "id": 234,
       "key": "cybersand.material.swollen-clay"
+    },
+    {
+      "id": 235,
+      "key": "cybersand.material.alloy-filings"
+    },
+    {
+      "id": 236,
+      "key": "cybersand.material.trellis-bud"
+    },
+    {
+      "id": 237,
+      "key": "cybersand.material.latch-relay"
     }
   ],
   "native": {
@@ -1236,7 +1248,7 @@
       },
       {
         "id": 8,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 9,
@@ -1320,7 +1332,7 @@
       },
       {
         "id": 29,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 30,
@@ -1740,7 +1752,7 @@
       },
       {
         "id": 134,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 135,
@@ -2056,7 +2068,7 @@
       },
       {
         "id": 213,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 214,
@@ -2144,15 +2156,15 @@
       },
       {
         "id": 235,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 236,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 237,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 238,
@@ -4344,31 +4356,31 @@
         "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
-        "granular_support": false,
+        "granular_support": true,
         "hard_surface": false,
         "id": 235,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 236,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
-        "current_rule": false,
+        "current_rule": true,
         "free_leveling_liquid": false,
         "granular_support": false,
-        "hard_surface": false,
+        "hard_surface": true,
         "id": 237,
         "pair_participant": false,
-        "valid": false
+        "valid": true
       },
       {
         "current_rule": false,
@@ -4541,7 +4553,7 @@
           "target": 4
         }
       ],
-      "allocated_slots": 235,
+      "allocated_slots": 238,
       "reserved_ids": [
         10
       ]
@@ -11522,10 +11534,79 @@
         "state": 1,
         "valid": true,
         "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": true,
+        "current_rule_available": true,
+        "density": 3900,
+        "density_motion": 1,
+        "id": 235,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 1,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": true,
+        "name": "alloy-filings",
+        "rgba": [
+          180,
+          194,
+          206,
+          255
+        ],
+        "state": 2,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 560,
+        "density_motion": 0,
+        "id": 236,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "trellis-bud",
+        "rgba": [
+          134,
+          119,
+          62,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
+      },
+      {
+        "accepts_density_exchange": false,
+        "current_rule_available": true,
+        "density": 2400,
+        "density_motion": 0,
+        "id": 237,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "kernel": 34,
+        "lateral_flow": 0,
+        "maximum_write_radius": 1,
+        "movable": false,
+        "name": "latch-relay",
+        "rgba": [
+          82,
+          73,
+          116,
+          255
+        ],
+        "state": 1,
+        "valid": true,
+        "viscosity_index": 0
       }
     ]
   },
-  "normalized_source_sha256": "827f6e536a39745899c70350b6a568b4f6e00832c5dbf504a521458c2ccc96ac",
+  "normalized_source_sha256": "8510a92456598068f29717f0fc0da4ae75cd8c53dd363d31792dfd85ff34ee3b",
   "production_consumer": null,
   "projection_contract": {
     "logic_cells_222_226": "native projection: pulse countdown state_a 1-4 -> 255; otherwise tripped state_b, or a delay cell still counting -> 96; otherwise 0",

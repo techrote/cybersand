@@ -19,7 +19,8 @@ def catalogue():
         out.append(dict(id=i, name=m[1], state=m[2], density=int(m[3].replace("'", '')),
                         rgba=[int(v) for v in m[4].split(',')], movable=m[5] == 'true', valid=m[6] == 'true',
                         kernel=m[8], a=m[9], b=m[10]))
-    if len(out) != 235 or out[6]['name'] != 'fire' or out[234]['name'] != 'swollen-clay': raise SystemExit('material table changed; review catalogue()')
+    if (len(out) != 238 or out[6]['name'] != 'fire' or
+            [m['name'] for m in out[234:]] != ['swollen-clay', 'alloy-filings', 'trellis-bud', 'latch-relay']): raise SystemExit('material table changed; review catalogue()')
     return out
 MAT = catalogue()
 import sys; sys.path.insert(0, str(REPO/'tools/material_finish'))

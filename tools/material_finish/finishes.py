@@ -82,10 +82,14 @@ STATES = [
  (230, '6e5426', 'b48c44', 'e8c878', 'scored', 4, .9, .1, 'outline', 'fff0c0', 0, 1, .1), (231, '2a2e34', '40464e', '5e6670', 'chip', 5, .5, .1, 'outline', 'fff2c4', 0, 60, 1.),
  (232, '2e2840', '453c60', '645a84', 'boards', 3, .8, .1, 'outline', '8468c8', 0, 192, .08), (233, '8c7462', 'ac9280', 'c8b09c', 'plain', 1, .5, .4, 'none', None, 0, 0, 0),
  (234, 'a08a76', 'b49c88', 'c4ae9a', 'pitted', 5, .5, .5, 'lip', '66483c', 0, 220, 0),
+ (235, '64727a', 'b4c2ce', 'f4fcff', 'plain', 1, .9, .2, 'none', None, 0, 0, 0),
+ (236, '46331e', '86773e', 'cba851', 'leaves', 3, .95, .4, 'none', '6ec957', 0, 255, 0),
+ (237, '302542', '524974', '8070a8', 'chip', 6, .65, .1, 'outline', '55faff', 150, 240, .72),
 ]
 # Looks that shine by themselves, on a material with no light of its own: colour, strength.
 GLOW = {28: ('ffb35c', .34), 29: ('bfe6ff', .30)}
 def check_rows():
+    assert [r[0] for r in STATES] == list(range(198, 238))
     seen = set()
     for i, r in enumerate(ROWS, 1):
         assert r[0] == i < 198 and r[1] not in seen and r[9] in PATTERN and r[13] in EDGE, r; seen.add(r[1])

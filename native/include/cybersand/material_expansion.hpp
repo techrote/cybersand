@@ -18,16 +18,17 @@ inline constexpr unsigned kHearthActs = 60U;    // heat at which a Hearthstone l
         case Material::PulseCell: return b >= 23U;
         case Material::Synaptech: case Material::MemoryMesh: return a != 0U;
         case Material::DelayCell: case Material::PairCell: case Material::MoistCell:
-        case Material::ThermoCell: case Material::LoadCell: return a != 0U && a <= kPulse;
+        case Material::ThermoCell: case Material::LoadCell: case Material::LatchRelay: return a != 0U && a <= kPulse;
         default: return false;
     }
 }
 // The appended emitters only, for the older receivers' own predicates.
 [[nodiscard]] constexpr bool appended_signal(Material m, std::uint16_t a) noexcept {
-    return m >= Material::DelayCell && m <= Material::LoadCell && a != 0U && a <= kPulse;
+    return ((m >= Material::DelayCell && m <= Material::LoadCell) || m == Material::LatchRelay) && a != 0U && a <= kPulse;
 }
 [[nodiscard]] constexpr bool obeys_inhibitor(Material m) noexcept {
-    return m >= Material::DelayCell && m <= Material::SignalLamp && m != Material::ShutterSlat;
+    return (m >= Material::DelayCell && m <= Material::SignalLamp && m != Material::ShutterSlat) ||
+           m == Material::LatchRelay || m == Material::TrellisBud;
 }
 [[nodiscard]] constexpr bool flashes(Material m) noexcept {
     return m == Material::Gunpowder || m == Material::Dust || m == Material::Seed || m == Material::FuelGas ||

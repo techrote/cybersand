@@ -29,7 +29,7 @@ public:
 };
 }
 
-#include "expansion_successor.inc"
+#include "district_successor.inc"
 namespace {
 using namespace cybersand;
 constexpr std::uint64_t kFnv = 14695981039346656037ULL;
@@ -62,12 +62,12 @@ void assert_policy_domain(const LiquidSolverPolicy& policy) {
     constexpr std::string_view identity = "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a";
 #else
     // Successor of cumulative donor 7794b15d44966b255e98065a5b36f49c29bd1f88 (ad715dd4, a278664c):
-    // the same sixteen liquids with 37 appended non-liquid descriptors.
+    // the same sixteen liquids with 40 appended non-liquid descriptors.
     constexpr std::size_t count = 16;
-    constexpr std::string_view catalogue = expansion_successor::kCatalogue;
-    constexpr std::string_view capability = expansion_successor::kCapability;
-    constexpr std::string_view identity = expansion_successor::kPolicyHash;
-    require(liquid_policy_catalogue::kMaterialDescriptorCount == 235,
+    constexpr std::string_view catalogue = district_successor::kCatalogue;
+    constexpr std::string_view capability = district_successor::kCapability;
+    constexpr std::string_view identity = district_successor::kPolicyHash;
+    require(liquid_policy_catalogue::kMaterialDescriptorCount == 238,
             "cumulative material catalogue descriptor identity changed");
 #endif
     require(policy.policy_version() == 1 && policy.assignments().size() == count,
@@ -511,7 +511,7 @@ int main() {
                     std::cerr << "SUCCESSOR chemistry " << accounting << "ULL " << r.accounting << "ULL " << continuation << "ULL " << r.physical_continuation << "ULL\n";
                     ++index; continue;
                 }
-                const auto& next = expansion_successor::kChemistry[index];
+                const auto& next = district_successor::kChemistry[index];
                 require(next[0] == accounting && next[1] == r.accounting, "World accounting parity failed");
                 require(next[2] == continuation && next[3] == r.physical_continuation,
                         "World complete physical continuation differs from original source");

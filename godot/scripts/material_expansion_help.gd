@@ -1,7 +1,7 @@
 extends RefCounted
 
-# Picker help for materials 198-234: what to try, what you should see, and what stops it.
-# Text follows native/src/world_expansion_kernels.inc; the reaction grids run every claim.
+# Picker help for materials 198-237: what to try, what you should see, and what stops it.
+# Text follows native/src/world_expansion_kernels.inc; the newest controls also have native fixtures.
 const RECIPES: Dictionary = {
 	198: ["Draw a one-cell cord and touch one end with Fire; end it on Gunpowder.",
 		"A glow crawls about 2 cells a second in any direction. It makes no flame until it reaches something that burns.",
@@ -114,6 +114,15 @@ const RECIPES: Dictionary = {
 	234: ["Made by wet Swell Clay; paint it as a ready plug.",
 		"Holds Water back while any part of it stays damp.",
 		"Dries and crumbles to grain when the Water has gone, sooner beside Fire."],
+	235: ["Cut an aluminium duct, brass panel or copper pipe beside a steel plate.",
+		"Small nonferrous scraps fall as dense filings in the colour of the stock.",
+		"Painted filings start silver. They do not feed Rust Lichen."],
+	236: ["Plant one bud on Rich or Spent Loam. Put fresh Water against its side.",
+		"The dry bud greens and climbs twelve cells. Take the water away to let it wilt.",
+		"Needs a connected stem. A cap, Inhibitor or Brine stops growth."],
+	237: ["Feed a pulse on the left while dry. Put a Signal Lamp on the right, then add Water.",
+		"Amber remembers the pulse. A flood trips it once, flashing cyan before it goes dark.",
+		"Water first cannot arm it. Drain and pulse again. An Inhibitor clears it."],
 }
 
 

@@ -254,6 +254,9 @@ enum class Material : std::uint8_t {
     ChargeBank = 232,
     SwellClay = 233,
     SwollenClay = 234,
+    AlloyFilings = 235,
+    TrellisBud = 236,
+    LatchRelay = 237,
 };
 
 enum class MaterialState : std::uint8_t {
@@ -343,7 +346,7 @@ struct MaterialDefinition {
     std::uint8_t viscosity_index;
 };
 
-inline constexpr std::array<MaterialDefinition, 235> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 238> kMaterialDefinitions{{
     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
@@ -824,6 +827,12 @@ inline constexpr std::array<MaterialDefinition, 235> kMaterialDefinitions{{
      RuleKernel::Expansion, 0, 0, 1, DensityMotion::Down, true, LateralFlowMode::None, 0},
     {"swollen-clay", MaterialState::Solid, 1700, {128,104,92,255}, false, true, true,
      RuleKernel::Expansion, 0, 255, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"alloy-filings", MaterialState::Powder, 3900, {180,194,206,255}, true, true, true,
+     RuleKernel::Sand, 0, 0, 1, DensityMotion::Down, true, LateralFlowMode::None, 0},
+    {"trellis-bud", MaterialState::Solid, 560, {134,119,62,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"latch-relay", MaterialState::Solid, 2400, {82,73,116,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
 [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
@@ -836,7 +845,7 @@ inline constexpr std::array<MaterialDefinition, 235> kMaterialDefinitions{{
 }
 
 inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
-inline constexpr Material kLastMaterial = Material::SwollenClay;
+inline constexpr Material kLastMaterial = Material::LatchRelay;
 static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
 
 static_assert(sizeof(Material) == 1, "material identifiers must remain byte-sized");

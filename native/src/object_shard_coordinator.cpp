@@ -977,7 +977,7 @@ BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::
         if (action==ShardAction::Ignite) value.state_b=240;
         if (action==ShardAction::Crumble) {
             const auto at=static_cast<std::uint64_t>(r.y-config_.world_bounds.y)*config_.world_bounds.width+static_cast<std::uint64_t>(r.x-config_.world_bounds.x);
-            if (survives(RubbleCause::Cut,at)) value={material_mechanical::crumb(r.expected.material),0,material_mechanical::crumb_state(r.expected.material),r.expected.temperature};
+            if (survives(RubbleCause::Cut,at)) value={material_mechanical::crumb(r.expected.material),material_mechanical::crumb_origin(r.expected.material),material_mechanical::crumb_state(r.expected.material),r.expected.temperature};
             else {value={Material::Empty,0,0,config_.limits.ambient_temperature};++metrics_.rubble_lost;}
         }
         const auto material=static_cast<std::uint8_t>(r.expected.material);
@@ -1049,7 +1049,7 @@ Outcome Coordinator::shed_island(Handle handle) {
     const auto tick=world_->completed_tick_index();
     if (const auto captured=registry_.capture_fragment(handle,tick,island);captured!=Outcome::Accepted) return captured;
     const auto rubble=[](const Payload& before) {
-        return Payload{material_mechanical::crumb(before.material),0,material_mechanical::crumb_state(before.material),before.temperature};
+        return Payload{material_mechanical::crumb(before.material),material_mechanical::crumb_origin(before.material),material_mechanical::crumb_state(before.material),before.temperature};
     };
     const auto own=[&](const FragmentAtom& atom) {
         return static_cast<std::size_t>(island.bounds.y-shard->bounds().y+atom.local_index/island.bounds.width)*shard->bounds().width+
@@ -1096,7 +1096,7 @@ std::uint32_t Coordinator::blast_pieces(double x,double y,double radius) {
             const auto cell=static_cast<std::uint32_t>(cy*bounds.width+cx);
             if (dx*dx+dy*dy>radius*radius || !shard->structural(cell) || cells.size()==kMaximumEditCells) continue;
             const auto was=shard->payload(cell);
-            const Payload after{material_mechanical::crumb(was.material),0,material_mechanical::crumb_state(was.material),was.temperature};
+            const Payload after{material_mechanical::crumb(was.material),material_mechanical::crumb_origin(was.material),material_mechanical::crumb_state(was.material),was.temperature};
             if (after.material==Material::Empty || shard->validate_cell_write(cell,after,Role::Product,tick)!=Outcome::Accepted) continue;
             cells.push_back(cell);before.push_back(was);
         }
@@ -1109,7 +1109,7 @@ std::uint32_t Coordinator::blast_pieces(double x,double y,double radius) {
         for (std::size_t at=0;at<cells.size();++at) {
             const auto& was=before[at];
             const bool kept=survives(RubbleCause::Cut,cells[at]+physical.shard.id*0x100000000ULL);
-            const Payload after=kept ? Payload{material_mechanical::crumb(was.material),0,material_mechanical::crumb_state(was.material),was.temperature} :
+            const Payload after=kept ? Payload{material_mechanical::crumb(was.material),material_mechanical::crumb_origin(was.material),material_mechanical::crumb_state(was.material),was.temperature} :
                 Payload{Material::Empty,0,0,config_.limits.ambient_temperature};
             if (!kept) ++metrics_.rubble_lost;
             else if (shard->set_cell(cells[at],after,Role::Product,tick)!=Outcome::Accepted) {
@@ -1139,7 +1139,7 @@ Outcome Coordinator::shed_component(std::uint32_t root) {
     for (const auto at:component_) {
         const auto x=b.x+at%b.width,y=b.y+at/b.width;const auto p=inspect_world(x,y);
         const bool kept=survives(RubbleCause::Shed,at);if (!kept) ++metrics_.rubble_lost;
-        if (write_authored_world_cell(x,y,kept ? Payload{material_mechanical::crumb(p.material),0,material_mechanical::crumb_state(p.material),p.temperature} :
+        if (write_authored_world_cell(x,y,kept ? Payload{material_mechanical::crumb(p.material),material_mechanical::crumb_origin(p.material),material_mechanical::crumb_state(p.material),p.temperature} :
                 Payload{Material::Empty,0,0,p.temperature}).outcome!=Outcome::Accepted) {
             quarantined_=true;return Outcome::Quarantined;
         }
@@ -2098,7 +2098,7 @@ Outcome Coordinator::commit_reabsorption() {
         bool credited=false,debited=false;
         try {
             // A crumb keeps its cell and its heat; what the solid was is gone.
-            credited=pending_->crumbling ? world_->write_cell(cell.x,cell.y,material_mechanical::crumb(cell.payload.material),0,material_mechanical::crumb_state(cell.payload.material),nullptr,false) :
+            credited=pending_->crumbling ? world_->write_cell(cell.x,cell.y,material_mechanical::crumb(cell.payload.material),material_mechanical::crumb_origin(cell.payload.material),material_mechanical::crumb_state(cell.payload.material),nullptr,false) :
                 world_->write_cell(cell.x,cell.y,cell.payload.material,cell.payload.state_a,cell.payload.state_b,nullptr,false);
             if (!credited) throw std::logic_error("reserved reabsorption destination changed");
             world_->set_temperature(cell.x,cell.y,cell.payload.temperature);
@@ -7722,7 +7722,7 @@ void Coordinator::shatter_specks() {
     for (const auto& [x,y]:loose_specks(kSpeckCells)) {
         const auto before=inspect_world(x,y);const auto at=static_cast<std::uint64_t>(y-config_.world_bounds.y)*config_.world_bounds.width+static_cast<std::uint64_t>(x-config_.world_bounds.x);
         const bool kept=survives(RubbleCause::Shed,at);
-        const Payload after=kept ? Payload{material_mechanical::crumb(before.material),0,material_mechanical::crumb_state(before.material),before.temperature} :
+        const Payload after=kept ? Payload{material_mechanical::crumb(before.material),material_mechanical::crumb_origin(before.material),material_mechanical::crumb_state(before.material),before.temperature} :
             Payload{Material::Empty,0,0,before.temperature};
         if (write_authored_world_cell(x,y,after).outcome!=Outcome::Accepted) {(void)quarantine({},"speck write refused after its scan");return;}
         ++metrics_.shattered_specks;if (!kept) ++metrics_.rubble_lost;

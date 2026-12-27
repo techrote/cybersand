@@ -10,6 +10,9 @@ from lab_core import MAT
 D = dict(relief=.6, polish=.1, gloss=.25, metal=0., glow=None, live=None, through=0., sparkle=0., mirror=0.)
 EMBER, SPARKY = ('ff7a22', .85, 40), ('9fd8ff', .9, 80)
 G = [  # ids, settings
+ ([235], dict(relief=.45, polish=.95, gloss=.65, metal=1., sparkle=.55)),
+ ([236], dict(relief=.7, polish=.22, through=.28)),
+ ([237], dict(relief=.8, polish=.46, gloss=.48, live=('55faff', .56, 255))),
  # ---- masonry: deep joints, almost no shine
  ([1, 38, 39, 40, 41, 42, 43, 48, 49, 57, 100, 102, 104, 109, 112, 116, 210], dict(relief=1.0, polish=.06, gloss=.15)),
  ([31, 44, 45, 58, 59, 99, 103, 107, 108, 56, 110, 214, 215, 234], dict(relief=.75, polish=.04, gloss=.1)), ([61], dict(relief=.9, polish=.5, gloss=.6)), ([210], dict(relief=.9, polish=.6, gloss=.7)),
@@ -51,7 +54,7 @@ G = [  # ids, settings
 # edges, soaked-in grime), hue (warm and cool parts). Patterns are drawn by skin_at() in material_relief.compute.txt.
 P = dict(none=0, bark=1, leaves=2, blades=3, cells=4, veins=5, scales=6, puffs=7, maze=8, brushed=9, cast=10, strata=11, weave=13, concrete=17, grain=18, plasma=19, crystal=21, felt=22, needles=23, tube=24)
 S = [
- (range(1, 235), 'cast', 9, .10, .07, 0, .22, .25, .1), (range(198, 235), 'none', 4, 0, 0, 0, .25, .3, .1),
+ (range(1, len(MAT)), 'cast', 9, .10, .07, 0, .22, .25, .1), (range(198, len(MAT)), 'none', 4, 0, 0, 0, .25, .3, .1),
  # masonry keeps its drawn courses; stone gets pits, damp and bruised edges
  ([1, 38, 39, 40, 41, 42, 43, 48, 57, 102, 104, 116], 'cast', 7, .35, .20, 0, .42, .5, .5), ([49, 13, 100], 'strata', 7, .4, .2, 0, .4, .4, .3), ([31, 58, 99, 107, 108], 'concrete', 9, .55, .24, .35, .5, .55, .35), ([44, 45], 'concrete', 8, .4, .16, 0, .4, .5, .4), ([59, 60, 61], 'cast', 4, .5, .3, .2, .4, .2, .3), ([56, 103, 109, 214, 215, 234], 'strata', 6, .6, .3, .45, .45, .25, .6),
  ([98, 111], 'veins', 13, .1, .22, .2, .3, .1, .4), ([101], 'crystal', 6, .8, .5, .5, .3, .4, .5), ([106], 'crystal', 5, .7, .28, .4, .25, .3, .4), ([110, 47], 'weave', 3, .4, .16, 0, .35, .2, .4),
@@ -77,7 +80,7 @@ def skins():
     for ids, kind, *v in S:
         for i in ids: out[i] = [P[kind], *v]
     return out
-LEAF = {11, 97, 143, 150, 151, 152, 153, 154, 155, *range(166, 198), 216, 217, 221}; NONE = {0, 10}
+LEAF = {11, 97, 143, 150, 151, 152, 153, 154, 155, *range(166, 198), 216, 217, 221, 236}; NONE = {0, 10}
 def hexed(h): return [int(h[i:i+2], 16)/255 for i in (0, 2, 4)]
 def table():
     seen, rows, skin = set(), [], skins()

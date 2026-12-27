@@ -61,6 +61,7 @@ crystal-solution wick-fibre reactive-foam edge-weaver memory-mesh nutrient-vein
 broad-oak spire-tree blue-conifer drywood-tree mangrove-tree lattice-tree meadow-grass marsh-reed bramble-shrub climbing-vine carpet-moss giant-kelp floating-fern myco-network tower-fungus fan-coral prism-flora weave-flora lantern-bloom
 giant-redwood banyan-tree weeping-willow umbrella-acacia fern-bracken bamboo-reed water-lily hanging-epiphyte shelf-fungus puffball-colony spiral-coral living-lattice
 slow-match quick-match swell-board fire-char peat-block smother-sand hearthstone chill-stone fusible-plate fusible-beads powder-sieve gas-vent glazed-lining soda-ash shatter-panel cullet rich-loam spent-loam thirst-moss ember-bloom rust-lichen silkling silk desalt-reed delay-cell pair-cell moist-cell thermo-cell load-cell glow-plug shutter-cell shutter-slat auger-head signal-lamp charge-bank swell-clay swollen-clay
+alloy-filings trellis-bud latch-relay
 """.split())
 
 CURRENT_MATERIAL_COUNT = len(CURRENT_MATERIAL_NAMES)

@@ -4,6 +4,7 @@
 #include "cybersand/material_rules.hpp"
 #include "cybersand/material_expansion.hpp"
 #include "cybersand/material_appearance.hpp"
+#include "cybersand/material_mechanical_compat.hpp"
 #include <cstdio>
 #include <vector>
 using namespace cybersand;
@@ -178,11 +179,78 @@ void exposed_materials() {
     run(seam, 240);
     CHECK(seam.get(15, 30) != Material::Wood && count(seam, Material::ChemicalGlass) == 21);
 }
+void allotment_and_alarm() {
+    for (auto bed : {Material::SpentLoam, Material::RichLoam, Material::RedBrick}) {
+        auto w = world();
+        fill(w, 16, 42, 6, 2, bed);
+        w.set(18, 41, Material::TrellisBud);
+        w.set(16, 41, Material::Wall);
+        run(w, 500);
+        CHECK(count(w, Material::TrellisBud) == 1 && w.stored_state_b(18, 41) == 0);
+        w.set(17, 41, Material::Water);
+        run(w, 950);
+        if (bed == Material::RedBrick) { CHECK(count(w, Material::TrellisBud) == 1); continue; }
+        CHECK(count(w, Material::TrellisBud) == 13 && w.stored_state_a(18, 29) == 12);
+        w.set(17, 41, Material::Empty);
+        run(w, 1500);
+        CHECK(w.stored_state_b(18, 29) == 0 && count(w, Material::TrellisBud) == 13);
+        w.set(18, 39, Material::Glass);
+        w.set(17, 41, Material::Water);
+        run(w, 500);
+        CHECK(w.stored_state_b(18, 40) == 255 && w.stored_state_b(18, 38) == 0 &&
+              w.get(18, 39) == Material::Glass);
+    }
+    // Spark -> Metal -> armed relay -> wet trip -> lamp. A dry trip, a
+    // disconnected feed and a flooded-before-arming relay never light the lamp.
+    for (int variant = 0; variant < 4; ++variant) {
+        auto w = world();
+        fill(w, 16, 30, 8, 1, Material::Metal);
+        w.set(24, 30, Material::LatchRelay);
+        w.set(25, 30, Material::SignalLamp);
+        fill(w, 23, 31, 4, 2, Material::Wall);
+        if (variant == 2) w.set(20, 30, Material::Glass);
+        // Offset the pool so the live wire cannot flash it to steam and dry the relay.
+        if (variant == 3) w.set(25, 31, Material::Water);
+        w.set(15, 30, Material::Spark);
+        run(w, 160);
+        CHECK(w.stored_state_b(24, 30) == (variant < 2 ? 1U : 0U));
+        CHECK(w.stored_state_a(25, 30) == 0U);
+        if (variant != 1) w.set(25, 31, Material::Water);
+        run(w, 24);
+        CHECK((w.stored_state_a(25, 30) != 0U) == (variant == 0));
+        run(w, 240);
+        CHECK(w.stored_state_a(25, 30) == 0U);
+        if (variant == 0) CHECK(w.stored_state_b(24, 30) == 2U);
+    }
+}
+void stock_in_rubble() {
+    namespace mm = material_mechanical;
+    for (auto stock : {Material::AluminiumPanel, Material::Copper, Material::GoldLeaf, Material::BrassPanel,
+                       Material::PaintedSteel, Material::Wood, Material::DarkGlass, Material::RedBrick,
+                       Material::ReinforcedConcrete}) {
+        auto w = world();
+        fill(w, 0, 40, 64, 1, Material::Wall);
+        const auto product = mm::crumb(stock);
+        CHECK(w.set_cell_state(32, 18, product, mm::crumb_origin(stock), mm::crumb_state(stock)));
+        run(w, 90);
+        CHECK(w.get(32, 39) == product && count(w, product) == 1);
+        CHECK(project_visual_state(product, w.stored_state_a(32, 39), w.stored_state_b(32, 39)) ==
+              static_cast<std::uint8_t>(stock));
+    }
+    for (auto m : {Material::AluminiumPanel, Material::Copper, Material::GoldLeaf, Material::BrassPanel})
+        CHECK(mm::crumb(m) == Material::AlloyFilings);
+    CHECK(mm::crumb(Material::DarkGlass) == Material::Cullet && mm::crumb(Material::Wood) == Material::Ash);
+    for (std::uint16_t id = 0; id < kMaterialDefinitions.size(); ++id) {
+        const auto stock = static_cast<Material>(id);
+        if (mm::structural_supported(stock))
+            CHECK(mm::shard_product(mm::crumb(stock)) && material_definition(mm::crumb(stock)).state == MaterialState::Powder);
+    }
+}
 void acid_and_rest() {
     auto w = world(); fill(w, 10, 30, 30, 10, Material::GlazedLining); fill(w, 14, 26, 20, 10, Material::Acid); run(w, 600); CHECK(count(w, Material::GlazedLining) == 300 - 20 * 6);
     // idle cells sleep: a wall of every fixed addition does no work and changes nothing
-    auto i = world(); int x = 2; for (std::uint16_t id = 198; id <= 234; ++id) { const auto m = static_cast<Material>(id); if (material_definition(m).state == MaterialState::Solid && m != Material::ShutterCell && m != Material::ShutterSlat && m != Material::SwollenClay) { i.set(x % 60, 4 + x / 60 * 4, m); x += 3; } }
+    auto i = world(); int x = 2; for (std::uint16_t id = 198; id <= 237; ++id) { const auto m = static_cast<Material>(id); if (material_definition(m).state == MaterialState::Solid && m != Material::ShutterCell && m != Material::ShutterSlat && m != Material::SwollenClay) { i.set(x % 60, 4 + x / 60 * 4, m); x += 3; } }
     run(i, 64); const auto stats = i.tick(); CHECK(stats.active_blocks_after == 0 && stats.moved_cells == 0);
 }
 }  // namespace
-int main() { looks(); signals_and_gates(); conservation(); exposed_materials(); acid_and_rest(); std::printf("MATERIAL_EXPANSION: %d checks, %d failures\n", checks, failures); return failures != 0; }
+int main() { looks(); signals_and_gates(); conservation(); exposed_materials(); allotment_and_alarm(); stock_in_rubble(); acid_and_rest(); std::printf("MATERIAL_EXPANSION: %d checks, %d failures\n", checks, failures); return failures != 0; }

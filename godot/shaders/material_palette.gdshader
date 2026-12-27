@@ -1588,12 +1588,12 @@ vec4 apply_material_flair(
 	// Stone is broken rock, never coursed masonry (owner direction 2026-12-24).
 	// Crushed by a collapse (state 2) it is fine mixed debris; otherwise coarser spall.
 	if (material_id == 13) {
-		bool crushed = condition > 0.0059 && condition < 0.0098;
+		bool crushed = condition > 0.0059;
 		float bit = cheap_hash(pixel + vec2(17.0, 5.0));
 		float lump = cheap_hash(floor((pixel + vec2(1.0, 0.0)) / (crushed ? 3.0 : 5.0)) + vec2(41.0, 9.0));
 		float broad = value_noise(pixel / 9.0 + vec2(3.0, 11.0));
 		vec3 rubble = mix(vec3(0.25, 0.24, 0.235), vec3(0.56, 0.545, 0.52), crushed ? bit * 0.55 + lump * 0.45 : bit * 0.22 + lump * 0.38 + broad * 0.40);
-		if (crushed) rubble = mix(rubble, vec3(0.42, 0.23, 0.17), step(0.91, bit) * 0.8);
+		if (crushed && condition < 0.0098) rubble = mix(rubble, vec3(0.42, 0.23, 0.17), step(0.91, bit) * 0.8);
 		colour.rgb = rubble * (1.0 - step(bit, crushed ? 0.10 : 0.05) * 0.45);
 	} else
 	if (material_id >= 167 && material_id <= 197) {
@@ -3461,7 +3461,7 @@ uniform bool finish_enabled = false;
 uniform sampler2D finish_texture : filter_nearest, repeat_disable;
 uniform sampler2D finish_lut : filter_nearest, repeat_disable;
 const int FIRST_STATE_LOOK = 198;
-const int LAST_STATE_LOOK = 234;            // unallocated IDs above it keep the magenta error colour
+const int LAST_STATE_LOOK = 237;            // unallocated IDs above it keep the magenta error colour
 
 vec4 look_texel(int row, int texel) {
 	return texelFetch(finish_lut, ivec2(texel, row), 0);
@@ -3571,6 +3571,25 @@ float look_surface(int pattern, vec2 p, float size, float rough) {
 	return (cheap_hash(p) - 0.5) * 1.6 * max(rough, 0.2) + broad * 0.4;
 }
 
+// Crumbling keeps the stock ID, never its coating. Sample the current palette
+// without borrowing any of the parent's glow, charge or transparency.
+vec4 rubble_tint(vec4 colour, int id, float condition, vec2 pixel) {
+	int parent = int(round(condition * 255.0));
+	if (parent <= 2 || parent == 10 || parent > LAST_STATE_LOOK) return colour;
+	float grain = cheap_hash(pixel + vec2(49.0, 13.0));
+	vec3 stock = textureLod(material_lut, vec2(grain, (float(parent) + 0.5) / material_lut_size.y), 0.0).rgb;
+	if (id == 213) colour.rgb = mix(colour.rgb, stock, 0.53 + 0.30 * grain);
+	else if (id == 235 || id == 29) {
+		// A broken painted plate exposes cool steel. Rusted stock stays oxidised.
+		if (parent == 63 || parent == 67) stock = vec3(0.49, 0.55, 0.6);
+		colour.rgb = mix(colour.rgb, stock, id == 235 ? 0.88 : 0.68);
+		colour.rgb *= 0.78 + grain * 0.43;
+	} else {
+		colour.rgb = mix(colour.rgb, stock * (0.79 + grain * 0.48), id == 134 ? 0.81 : 0.64);
+	}
+	return colour;
+}
+
 vec4 look_colour(int row, int material_id, float condition, vec2 pixel, ivec4 near, bool previous_snapshot) {
 	vec4 dark = look_texel(row, 0), mid = look_texel(row, 1), light = look_texel(row, 2);
 	vec4 surface = look_texel(row, 3);
@@ -3602,6 +3621,9 @@ vec4 look_colour(int row, int material_id, float condition, vec2 pixel, ivec4 ne
 		colour.rgb = mix(colour.rgb, live.rgb * (0.86 + tone * 0.14), amount * 0.85);
 		colour.rgb += live.rgb * live.a * amount * 0.55;
 	}
+	if (material_id == 213 || material_id == 235) return rubble_tint(colour, material_id, condition, pixel);
+	if (material_id == 237 && condition > 0.0 && condition < 0.8)
+		colour.rgb = condition > 0.4 ? vec3(1.0, 0.61, 0.14) : vec3(0.16, 0.21, 0.23);
 	if (is_fuel(material_id)) colour = apply_burn(colour, material_id, pixel, condition);
 	return colour;
 }
@@ -3711,6 +3733,13 @@ vec4 material_colour(
 	if (!local_finish_only) {
 		colour = apply_neighbour_relief(colour, material_id, neighbours);
 	}
+	// The cooling clock advances only on exposed spills on cold stock.
+	if (material_id == 8 && condition > 0.0) {
+		float crust = smoothstep(0.10, 0.63, condition + 0.12 * (value_noise(world_pixel * 0.35) - 0.5));
+		colour.rgb = mix(colour.rgb, vec3(0.27, 0.12, 0.10), crust * 0.92);
+	}
+	if (material_id == 13 || material_id == 29 || material_id == 134)
+		colour = rubble_tint(colour, material_id, condition, world_pixel);
 	// The same snapshot-local tint serves direct, cached and previous finishes.
 	return apply_absorption_tint(colour, material_id, condition);
 }

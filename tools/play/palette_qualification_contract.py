@@ -32,7 +32,8 @@ ORACLE_ASSERTIONS = 1274
 PROGRAM_SHA256 = '6ab9c18f2f2993eda7c552b86a28d639a70fb03e0ffdfb2ae070da5c587bb60d'
 PROGRAM_REGISTRATIONS = {'legacy-132': PROGRAM_SHA256,
                          'cumulative-198': '95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a',
-                         'expansion-235': 'ac144b9333e82a5bc90f3f5e9f94d1870c7564db5cc66768b4b9ff9fa1b814c3'}
+                         'expansion-235': 'ac144b9333e82a5bc90f3f5e9f94d1870c7564db5cc66768b4b9ff9fa1b814c3',
+                         'district-238': 'e5454cff984d9ea2363e21cafae3d82857ca70fe6558e3dc5e9790c8907b08e5'}
 LEGACY_PREFIX_SHA256 = '027659524fc61843b0d38ce7ce963a891f12d7b48a64a2aa1204b7d15d114389'
 PROGRAM_PROBE_SHA256 = '9a21543c0cdf2105bf8350a94e7526547eed3a71f3062cee85370601f313e93e'
 # The cumulative producers preserve the original 27 guard assertions and add

@@ -29,7 +29,7 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::Zero,   // cloner
         VisualStateSource::StateA, // fire lifetime
         VisualStateSource::StateB, // wood burn progress
-        VisualStateSource::Zero,   // lava
+        VisualStateSource::StateA,   // lava
         VisualStateSource::Zero,   // ice
         VisualStateSource::Zero,   // invalid
         VisualStateSource::StateA, // plant energy
@@ -50,7 +50,7 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::Zero,   // gunpowder
         VisualStateSource::StateB, // coal burn progress
         VisualStateSource::StateB, // metal charge
-        VisualStateSource::Zero,   // rust
+        VisualStateSource::StateA,   // rust
         VisualStateSource::StateA, // cement cure remaining
         VisualStateSource::Zero,   // concrete
         VisualStateSource::Zero,   // toxic sludge
@@ -155,7 +155,7 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::Zero,   // heat-shield tile
         VisualStateSource::Zero, // fuel-gas
         VisualStateSource::StateA, // flammable-vapour
-        VisualStateSource::Zero, // ash
+        VisualStateSource::StateA, // ash
         VisualStateSource::StateA, // resin
         VisualStateSource::StateB, // cured-resin
         VisualStateSource::Zero, // aerogel
@@ -234,7 +234,7 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::Zero, // glazed-lining
         VisualStateSource::Zero, // soda-ash
         VisualStateSource::StateA, // shatter-panel
-        VisualStateSource::Zero, // cullet
+        VisualStateSource::StateA, // cullet
         VisualStateSource::StateA, // rich-loam
         VisualStateSource::Zero, // spent-loam
         VisualStateSource::StateB, // thirst-moss
@@ -256,6 +256,9 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::StateA, // charge-bank
         VisualStateSource::Zero, // swell-clay
         VisualStateSource::StateB, // swollen-clay
+        VisualStateSource::StateA, // alloy-filings, substrate of the cut
+        VisualStateSource::StateB, // trellis-bud moisture
+        VisualStateSource::StateA, // latch-relay pulse
     }};
 
 [[nodiscard]] constexpr std::uint8_t project_visual_state(
@@ -270,6 +273,11 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
     // Logic and sense cells: a live pulse is bright, waiting or tripped is half lit.
     if (material >= Material::DelayCell && material <= Material::LoadCell)
         return state_a != 0U && state_a <= 4U ? 255U : (state_a != 0U && material == Material::DelayCell) || state_b != 0U ? 96U : 0U;
+    // Event Stone still shows states 0/1. Only crumbled islands have a substrate.
+    if (material == Material::Stone && state_b == 2U && state_a > 2U)
+        return static_cast<std::uint8_t>(state_a);
+    if (material == Material::LatchRelay)
+        return state_a != 0U ? 255U : state_b == 1U ? 128U : state_b == 2U ? 32U : 0U;
     switch (kVisualStateSources[index]) {
         case VisualStateSource::StateA:
             return material == Material::Water

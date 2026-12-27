@@ -347,6 +347,28 @@ case RuleKernel::Expansion: {
     }
 
     // ---- biological
+    case Material::TrellisBud: {
+        // Height is measured from the planted root, never from the current tip.
+        // A severed segment can neither grow a second root nor water itself.
+        if (heat_neighbour()) return put(x, y, Material::Ash);
+        const auto below = cursor.visible(x, y + 1);
+        const bool supplied = a == 0U ?
+            ((below == Material::RichLoam || below == Material::SpentLoam) &&
+                touching(Material::Water).has_value()) :
+            (below == material && state_a(x, y + 1) + 1U == a && state_b(x, y + 1) >= 128U);
+        if (held || !supplied) {
+            if (b == 0U) return false;
+            if (!slow_lifecycle_due) return wait();
+            return put(x, y, material, a, b > 16U ? b - 16U : 0U);
+        }
+        if (b < 255U) {
+            if (!slow_lifecycle_due) return wait();
+            return put(x, y, material, a, std::min<unsigned>(255U, b + 64U));
+        }
+        if (a >= 12U || cursor.visible(x, y - 1) != Material::Empty) return false;
+        if (!slow_lifecycle_due) return wait();
+        return put(x, y - 1, material, a + 1U);
+    }
     case Material::RichLoam: {
         const auto hungry = find_neighbour([&](Material m, auto nx, auto ny) {
             return ((m >= Material::BranchVine && m <= Material::Mycelium) || m == Material::Plant ||
@@ -508,6 +530,22 @@ case RuleKernel::Expansion: {
     }
 
     // ---- smart: carriers, logic, senses and actuators. state_a 1..4 is a live pulse.
+    case Material::LatchRelay: {
+        // A pulse from the left arms a dry trip. Only later water can fire it.
+        // A submerged relay stays spent, immune to feedback from the output.
+        if (held) return a != 0U || b != 0U ? put(x, y, material) : false;
+        if (a != 0U) {
+            if (!lifecycle_due) return wait();
+            return put(x, y, material, a - 1U, 2U);
+        }
+        if (wet_neighbour()) return b == 1U ? put(x, y, material, expansion::kPulse, 2U) : false;
+        if (b == 2U) return put(x, y, material);
+        if (b != 0U) return false;
+        for (int dy = -1; dy <= 1; ++dy)
+            if (signal_at(cursor.visible(x - 1, y + dy), x - 1, y + dy))
+                return put(x, y, material, 0U, 1U);
+        return false;
+    }
     case Material::DelayCell: {
         // a counts down through the wait into the pulse (4..1). b is the rest that follows: longer
         // than the next cell's wait and pulse, or that cell would send the pulse straight back.

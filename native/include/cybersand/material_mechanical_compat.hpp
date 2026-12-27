@@ -64,20 +64,23 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
 // What a detached body may give back to the World: flame, smoke, and what it crumbles into.
 [[nodiscard]] constexpr bool shard_product(Material m) noexcept {
     return m == Material::Fire || m == Material::Smoke || m == Material::Ash || m == Material::Dust ||
-        m == Material::Stone || m == Material::Rust || m == Material::Cullet; // Rubble of a shed island.
+        m == Material::Stone || m == Material::Rust || m == Material::Cullet || m == Material::AlloyFilings; // Rubble of a shed island.
 }
 // What a scrap too small to matter as a body crumbles into, one cell for one:
-// metal to rust, glass and crystal to cullet, anything that burns or grew to ash,
+// ferrous parts to Rust, nonferrous stock to filings, glass and crystal to Cullet,
+// and organic fibres to Ash. As before, the explicit exceptions below send
 // earth, plaster and ice to dust, and everything else to stone. These are ordinary
 // falling powders; from then on the World's own laws move them.
 [[nodiscard]] constexpr Material crumb(Material m) noexcept {
     switch (m) {
-    case Material::SteelPlate: case Material::PaintedSteel: case Material::CorrugatedSteel: case Material::SteelGrating:
-    case Material::Metal: case Material::WroughtIron: case Material::LeadSheet: case Material::Bronze: case Material::Copper:
-    case Material::VerdigrisCopper: case Material::RustedSteel: case Material::Chainlink: case Material::SteelPipe:
+    case Material::LeadSheet: case Material::Bronze: case Material::Copper: case Material::VerdigrisCopper:
     case Material::CopperPipe: case Material::CableBundle: case Material::ZincSheet: case Material::AluminiumPanel:
-    case Material::MagnesiumPlate: case Material::BareIron: case Material::GoldLeaf: case Material::BrassPanel:
-    case Material::SolarPanel: case Material::FusiblePlate: case Material::PowderSieve: case Material::GasVent:
+    case Material::MagnesiumPlate: case Material::GoldLeaf: case Material::BrassPanel: case Material::FusiblePlate:
+        return Material::AlloyFilings;
+    case Material::SteelPlate: case Material::PaintedSteel: case Material::CorrugatedSteel: case Material::SteelGrating:
+    case Material::Metal: case Material::WroughtIron: case Material::RustedSteel: case Material::BareIron:
+    case Material::Chainlink: case Material::SteelPipe: case Material::LatchRelay:
+    case Material::SolarPanel: case Material::PowderSieve: case Material::GasVent:
     case Material::ShutterCell: case Material::ShutterSlat: case Material::AugerHead: case Material::RustLichen:
         return Material::Rust;
     case Material::ChemicalGlass: case Material::DarkGlass: case Material::Glass: case Material::StainedGlass:
@@ -88,7 +91,7 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
         return Material::Cullet;
     case Material::Insulation: case Material::Rubber: case Material::PolymerPanel: case Material::CarbonFibre:
     case Material::WaxBlock: case Material::SlowMatch: case Material::QuickMatch: case Material::SwellBoard:
-    case Material::FireChar: case Material::PeatBlock: case Material::Silk:
+    case Material::FireChar: case Material::PeatBlock: case Material::Silk: case Material::TrellisBud:
         return Material::Ash;
     case Material::Ice: case Material::PackedSnow: case Material::PackedEarth: case Material::RammedEarth:
     case Material::RawClay: case Material::AdobeBrick: case Material::Sandbag: case Material::WattleAndDaub:
@@ -103,6 +106,16 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     case RuleKernel::Combustible: case RuleKernel::LivingPlant: case RuleKernel::ArtisticMatter:
     case RuleKernel::LivingLaboratory: return Material::Ash;
     default: return Material::Stone;
+    }
+}
+// The otherwise unused A byte follows the physical grain through movement,
+// sorting and rest. Zero means ordinary paint or chemistry. Dust reserves A
+// for absorption. A grain never carries a finish, heat source or charge.
+[[nodiscard]] constexpr std::uint8_t crumb_origin(Material m) noexcept {
+    switch (crumb(m)) {
+    case Material::AlloyFilings: case Material::Rust: case Material::Ash:
+    case Material::Cullet: case Material::Stone: return static_cast<std::uint8_t>(m);
+    default: return 0;
     }
 }
 // Stone falls straight down and never sideways, so it stacks into columns: right

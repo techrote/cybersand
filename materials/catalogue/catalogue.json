@@ -4,7 +4,7 @@
   "scope": "current-shadow",
   "native": {
     "identity": {
-      "allocated_slots": 235,
+      "allocated_slots": 238,
       "reserved_ids": [
         10
       ],
@@ -5421,6 +5421,75 @@
         "accepts_density_exchange": false,
         "lateral_flow": 0,
         "viscosity_index": 0
+      },
+      {
+        "id": 235,
+        "name": "alloy-filings",
+        "state": 2,
+        "density": 3900,
+        "rgba": [
+          180,
+          194,
+          206,
+          255
+        ],
+        "movable": true,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 1,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 1,
+        "accepts_density_exchange": true,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 236,
+        "name": "trellis-bud",
+        "state": 1,
+        "density": 560,
+        "rgba": [
+          134,
+          119,
+          62,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 237,
+        "name": "latch-relay",
+        "state": 1,
+        "density": 2400,
+        "rgba": [
+          82,
+          73,
+          116,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
       }
     ],
     "capabilities": [
@@ -7541,27 +7610,27 @@
       },
       {
         "id": 235,
-        "valid": false,
-        "current_rule": false,
+        "valid": true,
+        "current_rule": true,
         "hard_surface": false,
-        "granular_support": false,
+        "granular_support": true,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 236,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 237,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
@@ -7764,7 +7833,7 @@
       },
       {
         "id": 8,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 9,
@@ -7848,7 +7917,7 @@
       },
       {
         "id": 29,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 30,
@@ -8268,7 +8337,7 @@
       },
       {
         "id": 134,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 135,
@@ -8584,7 +8653,7 @@
       },
       {
         "id": 213,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 214,
@@ -8672,15 +8741,15 @@
       },
       {
         "id": 235,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 236,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 237,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 238,

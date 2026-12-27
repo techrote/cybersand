@@ -43,7 +43,7 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 8,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 9,
@@ -127,7 +127,7 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 29,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 30,
@@ -547,7 +547,7 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 134,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 135,
@@ -863,7 +863,7 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 213,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 214,
@@ -951,15 +951,15 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 235,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 236,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 237,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 238,
@@ -3151,31 +3151,31 @@ const NATIVE_FACTS: Dictionary = {
       "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
-      "granular_support": false,
+      "granular_support": true,
       "hard_surface": false,
       "id": 235,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 236,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 237,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
       "current_rule": false,
@@ -3348,7 +3348,7 @@ const NATIVE_FACTS: Dictionary = {
         "target": 4
       }
     ],
-    "allocated_slots": 235,
+    "allocated_slots": 238,
     "reserved_ids": [
       10
     ]
@@ -10324,6 +10324,75 @@ const NATIVE_FACTS: Dictionary = {
         128,
         104,
         92,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": true,
+      "current_rule_available": true,
+      "density": 3900,
+      "density_motion": 1,
+      "id": 235,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 1,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": true,
+      "name": "alloy-filings",
+      "rgba": [
+        180,
+        194,
+        206,
+        255
+      ],
+      "state": 2,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 560,
+      "density_motion": 0,
+      "id": 236,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "trellis-bud",
+      "rgba": [
+        134,
+        119,
+        62,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2400,
+      "density_motion": 0,
+      "id": 237,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "latch-relay",
+      "rgba": [
+        82,
+        73,
+        116,
         255
       ],
       "state": 1,

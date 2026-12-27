@@ -20,7 +20,7 @@ void check(bool okay, const char* expression, int line) {
 #define CHECK(x) check((x), #x, __LINE__)
 }
 int main() {
-    CHECK(kMaterialDefinitions.size() == 235);
+    CHECK(kMaterialDefinitions.size() == 238);
     CHECK(mm::metadata_complete());
     CHECK(sizeof(detail::PrecisionStorage) == 8);
     unsigned valid{}, liquids{}, gases{}, structural{}, cargo{}, product{}, flora{}, compact{};
@@ -60,7 +60,7 @@ int main() {
             CHECK(cell.material_value()==m && cell.state_a_value()==a && cell.state_b_value()==b && cell.epoch_value()==239);
         }
     }
-    CHECK(valid==234 && liquids==16 && structural==148 && cargo==1 && product==7 && flora==31 && compact==1);
+    CHECK(valid==237 && liquids==16 && structural==150 && cargo==1 && product==8 && flora==31 && compact==1);
     CHECK(mm::descriptor(7).definition->density != mm::descriptor(43).definition->density);
     CHECK(mm::current_descriptor(mm::kDescriptorIdentity));
     auto stale=mm::kDescriptorIdentity; stale.slots=132; CHECK(!mm::current_descriptor(stale));
