@@ -3547,6 +3547,27 @@ float look_surface(int pattern, vec2 p, float size, float rough) {
 		vec2 q = mod(p, vec2(size));
 		return q.x < 1.0 || q.y < 1.0 ? -0.6 : q.x == floor(size * 0.5) && q.y == floor(size * 0.5) ? 1.0 : broad * 0.3;
 	}
+	// Grain and streaks follow the stock. No panel joints on thin sheets.
+	if (pattern == 14) return broad + (value_noise(vec2(p.x / size, p.y)) - 0.5) * 0.52;
+	if (pattern == 15) {
+		float t = mod(p.y / size, 1.0);
+		return 0.59 * cos((t - 0.26) * 6.283185) + 0.46 * exp(-abs(t - 0.18) * 32.0) + broad;
+	}
+	if (pattern == 16) {
+		float glint = mod((p.x + p.y * 0.47) / size, 1.0);
+		return broad + (glint < 0.09 ? 0.64 : glint > 0.12 && glint < 0.145 ? 0.88 : -0.1);
+	}
+	if (pattern == 17) {
+		float grit = cheap_hash(p);
+		return broad + (grit < 0.16 ? -0.87 : grit > 0.91 ? 0.86 : grit - 0.55);
+	}
+	if (pattern == 18) {
+		float groove = p.x + 3.5 * value_noise(p / vec2(size, 18.0));
+		return broad + (value_noise(vec2(groove * 1.4, p.y / 12.0)) - 0.55) * 1.6;
+	}
+	if (pattern == 19) return broad + (value_noise(p / vec2(3.0, 2.0)) - 0.5) * 1.35 + 0.4 * (cheap_hash(p) - 0.5);
+	if (pattern == 20) return broad - 0.76 * smoothstep(0.48, 0.76, value_noise(p / vec2(4.0, 31.0))) + 0.31 * cheap_hash(p);
+	if (pattern == 21) return sin(p.y / size + 2.8 * value_noise(p / 24.0)) * 0.79 + broad;
 	return (cheap_hash(p) - 0.5) * 1.6 * max(rough, 0.2) + broad * 0.4;
 }
 

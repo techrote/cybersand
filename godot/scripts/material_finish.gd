@@ -40,6 +40,18 @@ const ROWS: Array = [
 	[29,"glass-lit-cool",72,"Lit, office","Fluorescent office light. Lights its surroundings.",0x3c5c68ff,0x8cbccaff,0xe4f8ffff,3,7.0,0.4,0.2,5,0.92],
 	[30,"paint-midnight",63,"Midnight","Dark blue cladding for tall facades at night.",0x121a28ff,0x1d2a3eff,0x3a4e68ff,3,12.0,0.45,0.25,1,1.0],
 	[31,"paint-signal",63,"Signal orange","Joint plates and anything that is meant to give.",0x7a2c14ff,0xc04e20ff,0xf28a44ff,3,6.0,0.5,0.35,1,1.0],
+	[32,"aluminium-sheet",114,"Satin sheet","Seamless tray or duct. The top lip catches light.",0x475767ff,0x98a5acff,0xe8f2f3ff,14,18.0,0.53,0.17,1,1.0],
+	[33,"steel-rolled",62,"Rolled steel","Continuous highlights around horizontal pipes and boiler jackets.",0x22303bff,0x506070ff,0xb1cad6ff,15,24.0,0.72,0.2,1,1.0],
+	[34,"glass-float",72,"Clear float","Broad windows with a pale cut edge. Use over a second layer.",0x1a414cff,0x648e9bff,0xdcffffff,16,57.0,0.95,0.18,5,0.18],
+	[35,"glass-jade",72,"Bottle green","Cool green with no light source.",0x193c32ff,0x2e735aff,0xa8e9beff,16,23.0,0.8,0.22,5,0.48],
+	[36,"earth-crumb",109,"Crumb","Inert potting mix with grit visible even four cells deep.",0x261912ff,0x543826ff,0xa88559ff,17,3.0,0.95,0.6,0,1.0],
+	[37,"oak-bark",46,"Rough bark","Upright fibres, for trunks and untreated posts. Still combustible.",0x231818ff,0x584033ff,0xa7815aff,18,7.0,0.9,0.38,2,1.0],
+	[38,"moss-canopy",97,"Canopy","Quiet clustered leaves. Moss Wall behaviour.",0x122825ff,0x284738ff,0x6b9053ff,19,8.0,0.8,0.53,0,1.0],
+	[39,"concrete-seep",58,"Tide stain","Mineral streaks and algae. Painted weathering adds no Water.",0x1d3133ff,0x465656ff,0x98a090ff,20,14.0,0.93,0.6,4,1.0],
+	[40,"steel-temper",62,"Blue temper","Heat-aged colour on cold plate. Actual heat is separate.",0x29375aff,0x6f5460ff,0xc48744ff,21,17.0,0.97,0.26,1,1.0],
+	[41,"brick-firebox",57,"Firebox","Wide soot-dark courses with a warm firebrick face.",0x361f23ff,0x81412fff,0xca8761ff,5,17.0,0.94,0.48,4,1.0],
+	[42,"brass-spun",119,"Spun brass","Brushed warm casings and valve collars.",0x583229ff,0xae7441ff,0xfdd889ff,15,12.0,0.69,0.18,1,1.0],
+	[43,"paint-enamel",63,"Petrol enamel","Quiet dark teal plate for sign lettering.",0x0f202cff,0x18454fff,0x4b959bff,14,19.0,0.25,0.1,1,1.0],
 ]
 
 

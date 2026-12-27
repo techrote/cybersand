@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 VERSION = 1
 # surface patterns and edge treatments understood by material_palette.gdshader
-PATTERN = dict(plain=0, pitted=1, boards=2, panel=3, scored=4, courses=5, facets=6, ribs=7, leaves=8, flakes=9, band=10, sieve=11, louvre=12, chip=13)
+PATTERN = dict(plain=0, pitted=1, boards=2, panel=3, scored=4, courses=5, facets=6, ribs=7, leaves=8, flakes=9, band=10, sieve=11, louvre=12, chip=13, brushed=14, rolled=15, floatglass=16, loam=17, bark=18, canopy=19, seep=20, temper=21)
 EDGE = dict(none=0, lip=1, worn=2, outline=3, soot=4, rim=5)
 # number, key, base ID, base name, label, use, dark, mid, light, pattern, scale, contrast, roughness, edge, alpha
 ROWS = [
@@ -44,6 +44,18 @@ ROWS = [
  (29, 'glass-lit-cool', 72, 'dark-glass', 'Lit, office', 'Fluorescent office light. Lights its surroundings.', '3c5c68', '8cbcca', 'e4f8ff', 'panel', 7, .40, .20, 'rim', .92),
  (30, 'paint-midnight', 63, 'painted-steel', 'Midnight', 'Dark blue cladding for tall facades at night.', '121a28', '1d2a3e', '3a4e68', 'panel', 12, .45, .25, 'lip', 1.),
  (31, 'paint-signal', 63, 'painted-steel', 'Signal orange', 'Joint plates and anything that is meant to give.', '7a2c14', 'c04e20', 'f28a44', 'panel', 6, .50, .35, 'lip', 1.),
+ (32, 'aluminium-sheet', 114, 'aluminium-panel', 'Satin sheet', 'Seamless tray or duct. The top lip catches light.', '475767', '98a5ac', 'e8f2f3', 'brushed', 18, .53, .17, 'lip', 1.),
+ (33, 'steel-rolled', 62, 'steel-plate', 'Rolled steel', 'Continuous highlights around horizontal pipes and boiler jackets.', '22303b', '506070', 'b1cad6', 'rolled', 24, .72, .20, 'lip', 1.),
+ (34, 'glass-float', 72, 'dark-glass', 'Clear float', 'Broad windows with a pale cut edge. Use over a second layer.', '1a414c', '648e9b', 'dcffff', 'floatglass', 57, .95, .18, 'rim', .18),
+ (35, 'glass-jade', 72, 'dark-glass', 'Bottle green', 'Cool green with no light source.', '193c32', '2e735a', 'a8e9be', 'floatglass', 23, .8, .22, 'rim', .48),
+ (36, 'earth-crumb', 109, 'rammed-earth', 'Crumb', 'Inert potting mix with grit visible even four cells deep.', '261912', '543826', 'a88559', 'loam', 3, .95, .6, 'none', 1.),
+ (37, 'oak-bark', 46, 'oak-timber', 'Rough bark', 'Upright fibres, for trunks and untreated posts. Still combustible.', '231818', '584033', 'a7815a', 'bark', 7, .9, .38, 'worn', 1.),
+ (38, 'moss-canopy', 97, 'moss-wall', 'Canopy', 'Quiet clustered leaves. Moss Wall behaviour.', '122825', '284738', '6b9053', 'canopy', 8, .8, .53, 'none', 1.),
+ (39, 'concrete-seep', 58, 'reinforced-concrete', 'Tide stain', 'Mineral streaks and algae. Painted weathering adds no Water.', '1d3133', '465656', '98a090', 'seep', 14, .93, .60, 'soot', 1.),
+ (40, 'steel-temper', 62, 'steel-plate', 'Blue temper', 'Heat-aged colour on cold plate. Actual heat is separate.', '29375a', '6f5460', 'c48744', 'temper', 17, .97, .26, 'lip', 1.),
+ (41, 'brick-firebox', 57, 'industrial-brick', 'Firebox', 'Wide soot-dark courses with a warm firebrick face.', '361f23', '81412f', 'ca8761', 'courses', 17, .94, .48, 'soot', 1.),
+ (42, 'brass-spun', 119, 'brass-panel', 'Spun brass', 'Brushed warm casings and valve collars.', '583229', 'ae7441', 'fdd889', 'rolled', 12, .69, .18, 'lip', 1.),
+ (43, 'paint-enamel', 63, 'painted-steel', 'Petrol enamel', 'Quiet dark teal plate for sign lettering.', '0f202c', '18454f', '4b959b', 'brushed', 19, .25, .1, 'lip', 1.),
 ]
 # Default looks of the appended materials (198 on), stored in the same table under the material
 # ID. They are not selectable finishes; they give each new material a surface and a live state.
