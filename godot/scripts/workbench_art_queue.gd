@@ -134,7 +134,11 @@ func _start(tool: String, saved: Dictionary) -> Dictionary:
 		if not path.is_absolute_path(): return _fail("Queue paths must be absolute.")
 		for ch: String in path:
 			if ch in "\"\n\r%&!^|<>‘’‚‛": return _fail("Move the evaluator to a folder without shell metacharacters.")
-	var command := "& '%s' enqueue '%s' --batch %s --tier %s; exit $LASTEXITCODE" % [
+	# Portable launchers isolate Godot's LOCALAPPDATA. Queue.cmd resolves
+	# its installed interpreter using the Windows user's known folder.
+	# Restore it only inside the PowerShell child, never in the editor.
+	var command := "$env:LOCALAPPDATA=[Environment]::GetFolderPath('LocalApplicationData'); "
+	command += "& '%s' enqueue '%s' --batch %s --tier %s; exit $LASTEXITCODE" % [
 		tool.replace("/","\\").replace("'","''"),saved.path.replace("/","\\").replace("'","''"),saved.batch,saved.tier]
 	var shell := OS.get_environment("SystemRoot").path_join("System32/WindowsPowerShell/v1.0/powershell.exe")
 	var pid := OS.create_process(shell,PackedStringArray(["-NoProfile","-NonInteractive","-Command",command]),false)

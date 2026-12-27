@@ -7,6 +7,8 @@ const PartRequest = preload("res://scripts/workbench_art_parts_request.gd")
 const SLOT := ["A","B","C"]
 var panel: Control
 var engine_choice := OptionButton.new()
+var inbox := preload("res://scripts/workbench_art_queue_strip.gd").new()
+var settings_button: Button
 var model_row: HBoxContainer
 var direction := LineEdit.new()
 var service: Label
@@ -77,7 +79,7 @@ func _line(row: Control) -> HBoxContainer:
 
 func _sample(row: Control) -> TextureRect:
 	var picture := TextureRect.new()
-	picture.custom_minimum_size = Vector2(144,130)
+	picture.custom_minimum_size = Vector2(144,76)
 	picture.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -96,7 +98,9 @@ func mount(review: Control) -> void:
 	min_size = Vector2i(765,465)
 	close_requested.connect(hide)
 	visibility_changed.connect(func() -> void:
-		if not visible: _stop())
+		if not visible:
+			_stop()
+			inbox.detach())
 	var dense := Theme.new()
 	dense.default_font_size = 14
 	theme = dense
@@ -114,7 +118,9 @@ func mount(review: Control) -> void:
 	var heading := _label(line,"PARTS","63e0ce")
 	engine_choice.add_item("Local rules")
 	engine_choice.add_item("Art provider")
-	engine_choice.tooltip_text = "Local rules work offline. Art provider uses your Direct model settings on explicit Send."
+	engine_choice.add_item("Queue · Terra")
+	engine_choice.add_item("Queue · Astra")
+	engine_choice.tooltip_text = "Local rules are offline. Queue uses ArtGenQueue on Windows after brief review. Art provider uses Direct settings."
 	line.add_child(engine_choice)
 	engine_choice.item_selected.connect(_engine)
 	heading.add_theme_font_size_override("font_size",16)
@@ -145,13 +151,14 @@ func mount(review: Control) -> void:
 	service.clip_text = true
 	service.custom_minimum_size.x = 185
 	service.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	_button(model_row,"Settings…","Open the Art provider profile. Keep a mix as a source before leaving.",_settings)
+	settings_button = _button(model_row,"Settings…","Open the Art provider profile. Keep a mix as a source before leaving.",_settings)
 	direction.placeholder_text = "Brief · shape, scale, detail or repair intent"
 	direction.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	direction.text_changed.connect(func(_s: String) -> void: _edited())
 	model_row.add_child(direction)
 	stop_button = _button(model_row,"Stop","Retire this model request without touching the canvas.",_stop)
 	stop_button.disabled = true
+	inbox.mount(self,column)
 	line = _line(column)
 	switcher.fit_to_longest_item = false
 	_label(line,"Source")
@@ -191,7 +198,7 @@ func mount(review: Control) -> void:
 	_label(line,"Pick A, B or C by part. Off skips it. Orange marks protections and occupied cells.")
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.custom_minimum_size.y = 107
+	scroll.custom_minimum_size.y = 66
 	column.add_child(scroll)
 	parts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(parts)
@@ -211,6 +218,7 @@ func mount(review: Control) -> void:
 
 func _edited() -> void:
 	if visible and not _refreshing:
+		inbox.detach()
 		_source_revision += 1
 		_stop()
 		_fresh = false
@@ -228,6 +236,7 @@ func _check() -> bool:
 
 func _process(_delta: float) -> void:
 	if visible: pin.disabled = send.disabled
+	if visible and inbox.row.visible: inbox.tick()
 	if visible and not _check():
 		_stop()
 		send.disabled = true
@@ -265,7 +274,11 @@ func _captured(receipt: Dictionary, ticket: int, selection_ticket: int) -> void:
 	_refreshing = false
 	scope.text = "Play · %d × %d at %d, %d · protected areas %d" % [area.size.x,area.size.y,area.position.x,area.position.y,frozen.size()]
 	# Opening the window cannot send to any provider.
-	if engine_choice.selected == 1:
+	if engine_choice.selected>=2:
+		_engine(engine_choice.selected)
+		_clear()
+		if _fits(source): compare_sources()
+	elif engine_choice.selected == 1:
 		_engine(1)
 		_clear()
 		if _fits(source): compare_sources()
@@ -316,6 +329,9 @@ func generate() -> void:
 	if area.size.x < 40 or area.size.y-int(clear_rows.value)<28:
 		info.text = "A design needs 40 × 28 after clearance. Try Compare sources on a smaller part."
 		return
+	if engine_choice.selected>=2:
+		inbox.prepare([])
+		return
 	if engine_choice.selected==1:
 		_request([])
 		return
@@ -365,6 +381,9 @@ func repair() -> void:
 	if last_mode == "source" and not variants.is_empty() and variants[0]==source: repair_scope = _enabled()
 	if repair_scope.is_empty():
 		info.text = "Check the parts to repair in Parts + art or Compare sources."
+		return
+	if engine_choice.selected>=2:
+		inbox.prepare(repair_scope)
 		return
 	if engine_choice.selected==1:
 		_request(repair_scope)
@@ -441,7 +460,7 @@ func _show(mode: String) -> void:
 		if allowed[i]:
 			use_variant(i)
 			return
-	info.text = "All three sources were rejected. Change the seed, palette or parent."
+	info.text = "All sources were rejected. Change the seed, palette or parent."
 
 
 func _texture(asset: Dictionary, selected: Array) -> ImageTexture:
@@ -455,10 +474,9 @@ func _texture(asset: Dictionary, selected: Array) -> ImageTexture:
 					plane[y*source_size.x+x] = box[4]
 	var offset := area.position-cut.position
 	var owned := PackedInt32Array()
-	var permitted := PackedByteArray()
 	if not prior_placement.is_empty():
 		owned = Foundry.raster(prior_placement.placed,source_size)
-		permitted = Foundry.repair_mask(prior_placement,selected,asset)
+		plane = panel.repair_plane(prior_placement,selected,asset)
 	for i: int in plane.size():
 		var x := i%source_size.x
 		var y := i/source_size.x
@@ -466,7 +484,7 @@ func _texture(asset: Dictionary, selected: Array) -> ImageTexture:
 		var locked := bool(blocks[i])
 		if not owned.is_empty():
 			if prior != owned[i]: locked = true
-			if not owned[i] or not permitted[i]: plane[i] = 0
+			if not owned[i]: plane[i] = 0
 		elif prior: locked = true
 		var id := plane[i] if plane[i] and not locked else CyberMaterialFinish.material_of(prior)
 		var color := Color("14202e") if ((x/6+y/6)%2) else Color("101a25")
@@ -560,7 +578,7 @@ func stage() -> bool:
 	var rows := variants.duplicate()
 	if not original.is_empty(): rows.append(original)
 	var selected := _enabled()
-	if not panel.try_mix(mix,rows,selected):
+	if not panel.try_mix(mix,rows,selected,variants,original,not prior_placement.is_empty()):
 		info.text = panel.status.text
 		return false
 	hide()
@@ -580,7 +598,19 @@ func _settings() -> void:
 func _engine(index: int) -> void:
 	_edited()
 	var online := index == 1
-	model_row.visible = online
+	model_row.visible = index!=0
+	service.visible = online
+	settings_button.visible = online
+	stop_button.visible = online
+	inbox.row.visible = index>=2
+	if index>=2:
+		if inbox.batch.text.is_empty(): inbox.fresh()
+		call_button.text = "Review brief"
+		fix_button.text = "Review repair"
+		call_button.tooltip_text = "Check the selected footprint, mounting sockets, palette and exact request before starting jobs."
+		fix_button.tooltip_text = "Request revised geometry only for checked source parts. Inspect the request before sending."
+		info.text = "New ID for each submission. Read an existing ID to resume. Queue takes never edit Play."
+		return
 	call_button.text = "Send brief" if online else "Generate 3"
 	fix_button.text = "Send repair" if online else "Repair checked"
 	call_button.tooltip_text = "Send one request with the brief, Play selection plus a one-cell border, locks and palette. The selected provider may charge." if online else "Design three variants offline."

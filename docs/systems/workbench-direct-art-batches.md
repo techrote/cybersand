@@ -107,6 +107,36 @@ three-byte readback before starting an attempt.
 Undo removes the placement and its receipt in one PAINT transaction. The
 usual setup budget applies to the complete provenance before painting.
 
+### How do I review an installed queue job?
+
+In **Batch**, choose **Queue · Terra** or **Queue · Astra**. These use
+the signed-in Windows user's existing ArtGenQueue. Set the mounting edge,
+one to three takes and a short direction. Use **New** for a fresh batch
+ID. **Review brief** shows the exact selection, sockets, locks, one-cell
+rim, materials and outgoing jobs. **Review repair** includes the source
+geometry and checked keys. Only **Enqueue** starts real work. Astra may
+incur charges. No client, key or dispatcher is installed by Workbench.
+
+The queue continues if you close the sheet. **Read** checks the batch ID
+and tier without submission. Return to the same selection, paint choices,
+surrounding cells, protections and repair source. Read restores the form
+and checks the reconstructed request against the plan. Pending aggregates
+can identify how many jobs are active before the dispatcher identifies
+which ones. Click the job count for individual receipts, errors, tokens
+when known, prompts and replies. A completed job can still be rejected
+if its part geometry is invalid. Reading a partial batch lets you work
+on finished takes. Read again explicitly for later arrivals.
+
+Use **Try in Play** and switch between **A**, **B**, **C** and **Mix**
+with your chosen part mask. Each version uses its own temporary light
+history. **Current** returns to the unmodified scene. Only **Adopt**
+commits. For a touch-up, check just the target part on the placed source.
+A repair may change only cells still matching its recorded placement
+and originally visible under that part. Overlapping trim, missing cells,
+protected areas and hand corrections survive. Undo and Redo move the
+receipt with the cells. Saved starts retain the ordered planes, original
+job and parent identities, request, response digest and token receipt.
+
 ### How was this exercised?
 
 On 27 December 2026 the Windows x64 Godot 4.7 headless
