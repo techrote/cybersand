@@ -317,7 +317,7 @@ void run_parity(std::ostream& out) {
     constexpr auto expected_slots = n::kMaterialDefinitions.size();
     constexpr unsigned expected_schema = expected_slots == 167U ? 3U :
         expected_slots == 186U ? 4U : expected_slots == 198U || expected_slots == 235U || expected_slots == 238U ||
-        expected_slots == 302U || expected_slots == 310U ? 5U : 0U;
+        expected_slots == 302U || expected_slots == 310U || expected_slots == 318U ? 5U : 0U;
     static_assert(expected_schema != 0U, "parity: unregistered native catalogue cardinality");
     if (c::kProductionAuthority || c::kScope != "current-shadow" || c::kSourceSchemaVersion != expected_schema)
         throw std::runtime_error("parity: candidate schema must match independently authenticated native current-shadow metadata");
@@ -393,7 +393,8 @@ void run_parity(std::ostream& out) {
                 mismatch("memory visual latch projection", id, state_b);
             if (id == 165U) ++projection_checks;
             if ((id >= 222U && id <= 226U) || id == 237U || id == 13U || id == 242U) {
-                for (const unsigned state_a : {0U, 1U, 4U, 5U, 24U, 25U, 255U, 256U, 309U, 310U}) {
+                for (const unsigned state_a : {0U, 1U, 4U, 5U, 24U, 25U, 255U, 256U, 309U, 310U,
+                                               311U, 312U, 316U, 317U, 318U}) {
                     if (projection(id, state_a, state_b, 8U) != n::project_visual_state(mat, state_a, state_b))
                         mismatch("combined register projection", id, state_a, state_b);
                     ++projection_checks;
