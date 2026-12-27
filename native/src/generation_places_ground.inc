@@ -6,14 +6,14 @@ using Suite = std::array<Bed, 7>;
 constexpr std::array<Suite, 4> kCover{{
     {{{ink::CLAY, ink::HEARTH, ink::EARTH, 13}, {ink::HEARTH, ink::COALROCK, ink::CLAY, 0}, {ink::CHALK, ink::COALROCK, ink::COALROCK, 17}, {ink::EARTH, ink::PEAT, ink::DRESS, 0},
         {ink::FACET, ink::DEEP, ink::DRESS, 0}, {ink::PEAT, ink::COALROCK, ink::EARTH, 7}, {ink::HEARTH, ink::CLAY, ink::GYPSUM, 19}}},
-    {{{ink::HEARTH, ink::COALROCK, ink::CLAY, 0}, {ink::COALROCK, ink::OBSIDIAN, ink::BASALT, 6}, {ink::FACET, ink::DEEP, ink::DRESS, 0}, {ink::PEAT, ink::COALROCK, ink::EARTH, 7},
-        {ink::DEEP, ink::COALROCK, ink::FACET, 0}, {ink::COALROCK, ink::PEAT, ink::OBSIDIAN, 5}, {ink::HEARTH, ink::DEEP, ink::FACET, 21}}},
+    {{{ink::HEARTH, ink::COALROCK, ink::CLAY, 0}, {ink::COALROCK, ink::PEAT, ink::BASALT, 6}, {ink::FACET, ink::DEEP, ink::DRESS, 0}, {ink::PEAT, ink::COALROCK, ink::EARTH, 7},
+        {ink::DEEP, ink::COALROCK, ink::FACET, 0}, {ink::EARTH, ink::COALROCK, ink::PEAT, 9}, {ink::HEARTH, ink::DEEP, ink::FACET, 21}}},
     {{{ink::CHALK, ink::COALROCK, ink::COALROCK, 15}, {ink::GYPSUM, ink::CLAY, ink::CHALK, 23}, {ink::CLAY, ink::HEARTH, ink::EARTH, 13}, {ink::EARTH, ink::PEAT, ink::DRESS, 0},
         {ink::CHALK, ink::COALROCK, ink::COALROCK, 11}, {ink::HEARTH, ink::CLAY, ink::GYPSUM, 19}, {ink::FACET, ink::DEEP, ink::DRESS, 0}}},
-    {{{ink::BASALT, ink::RUST, ink::DEEP, 0}, {ink::HEARTH, ink::COALROCK, ink::OBSIDIAN, 0}, {ink::EARTH, ink::RUST, ink::BASALT, 11}, {ink::OBSIDIAN, ink::COALROCK, ink::DEEP, 0},
+    {{{ink::BASALT, ink::RUST, ink::DEEP, 0}, {ink::HEARTH, ink::COALROCK, ink::DEEP, 0}, {ink::EARTH, ink::RUST, ink::BASALT, 11}, {ink::PEAT, ink::COALROCK, ink::DEEP, 8},
         {ink::CLAY, ink::RUST, ink::BASALT, 9}, {ink::BASALT, ink::COALROCK, ink::DEEP, 0}, {ink::DEEP, ink::BASALT, ink::FACET, 0}}}}};
 constexpr std::array<Bed, 5> kDeep{{{ink::DEEP, ink::BASALT, ink::FACET, 0}, {ink::DEEP, ink::COALROCK, ink::FACET, 0}, {ink::BASALT, ink::COALROCK, ink::DEEP, 0},
-    {ink::DEEP, ink::OBSIDIAN, ink::BASALT, 0}, {ink::OBSIDIAN, ink::BASALT, ink::DEEP, 0}}};
+    {ink::DEEP, ink::COALROCK, ink::BASALT, 0}, {ink::COALROCK, ink::BASALT, ink::DEEP, 0}}};
 
 struct Beds {                                          // where a cell lies in the rock, independent of the surface
     double s; int fault; bool gouge;
@@ -80,7 +80,7 @@ P behind(P v) noexcept {
     switch (v) {
     case ink::CLAY: case ink::EARTH: case ink::PEAT: case ink::TURF: return ink::CHAR;
     case ink::CHALK: case ink::GYPSUM: case ink::DRESS: case ink::FACET: return ink::DEEP;
-    case ink::HEARTH: return ink::OBSIDIAN;
+    case ink::HEARTH: return ink::SOOT;
     case ink::DEEP: return ink::BASALT;
     default: return ink::COALROCK;
     }
@@ -106,22 +106,31 @@ void draw_ground(const Land& land, Canvas& c) {
         }
     }
 }
-// Water has opened the deep rock long before anybody dug: low rooms with a level floor of water and hanging stone.
+// Water opens rock long before anybody digs: low rooms, hanging stone, and a level pool where the floor is deep enough.
+void cave(const Land& land, Canvas& c, int cx, int cy, int rx, int ry, bool pool) {
+    const auto seed = land.s.seed;
+    for (int x = std::max(c.x0, cx - rx); x < std::min(c.x0 + c.w, cx + rx); ++x) {
+        const double t = (x + 0.5 - cx) / rx, k = std::sqrt(1 - t * t);
+        const int top = cy - R(ry * k * (1 + 0.35 * noise1(seed, x, 34, 191)) + noise1(seed, x, 7, 192) * 3), bottom = cy + R(ry * 0.8 * k + noise1(seed, x, 21, 193) * 4);
+        if (bottom <= top) continue;
+        c.box(PLAY, x, top, 1, bottom - top, 0);
+        const auto h = hash(seed, x, cy, 194);
+        const int drip = 3 + static_cast<int>(h >> 8 & 15U);
+        if (h % 11 == 0) c.box(PLAY, x, top, 1, drip, ink::GYPSUM, Ground).box(PLAY, x + 1, top, 1, drip / 2, ink::GYPSUM, Ground);
+        else if (h % 13 == 0) c.box(PLAY, x, bottom - drip / 2, 1, drip / 2, ink::GYPSUM, Ground);
+        const int level = cy + ry / 4;
+        if (pool && land.s.water > 0 && level < bottom) c.each(PLAY, x, level, 1, bottom - level, [](int, int, P& v, std::uint8_t& tag) { if (tag == Air) { v = ink::WATER; tag = Wet; } });
+    }
+}
 void draw_caves(const Land& land, Canvas& c) {
     const auto seed = land.s.seed;
     for (int j = fdiv(c.x0, 470) - 1; j * 470 < c.x0 + c.w + 200; ++j) {
         Rng r(hash(seed, j, 0, 190));
         if (!r.chance(0.7)) continue;
-        const int cx = j * 470 + r.in(0, 330), rx = r.in(70, 190), ry = r.in(20, 38), cy = r.in(934, 966);
-        for (int x = std::max(c.x0, cx - rx); x < std::min(c.x0 + c.w, cx + rx); ++x) {
-            const double t = (x + 0.5 - cx) / rx, k = std::sqrt(1 - t * t);
-            const int top = cy - R(ry * k * (1 + 0.35 * noise1(seed, x, 34, 191)) + noise1(seed, x, 7, 192) * 3), bottom = cy + R(ry * 0.8 * k + noise1(seed, x, 21, 193) * 4);
-            if (bottom <= top) continue;
-            c.box(PLAY, x, top, 1, bottom - top, 0);
-            const auto h = hash(seed, x, 0, 194);
-            if (h % 11 == 0) c.box(PLAY, x, top, 1, 3 + static_cast<int>(h >> 8 & 15U), ink::GYPSUM, Ground);
-            if (land.s.water > 0 && cy + 7 < bottom) c.box(PLAY, x, cy + 7, 1, bottom - cy - 7, ink::WATER, Wet);
-        }
+        const bool big = r.chance(0.35);
+        const int cx = j * 470 + r.in(0, 330), rx = big ? r.in(170, 270) : r.in(46, 130), ry = big ? r.in(28, 40) : r.in(12, 26);
+        cave(land, c, cx, r.in(936, 968), rx, ry, true);
+        if (big) cave(land, c, cx + r.in(-60, 60), 946, rx / 2, ry + 12, false);
     }
 }
 // Turf, moss and scree on whatever ground is still open to the sky once everything is built.

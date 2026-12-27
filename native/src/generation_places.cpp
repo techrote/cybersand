@@ -210,26 +210,62 @@ std::array<std::vector<Paint>, kPlanes> Plan::raster(const RectI64& r) const {
 
 std::vector<Rectangle> rectangles(std::span<const Paint> cells, int w, int h) {
     if (w < 1 || h < 1 || cells.size() != static_cast<std::size_t>(w) * static_cast<std::size_t>(h)) throw std::invalid_argument("rectangles need a complete plane");
-    std::vector<Rectangle> out;
-    std::vector<std::uint8_t> done(cells.size(), 0);
     const auto at = [&](int x, int y) { return static_cast<std::size_t>(y) * static_cast<std::size_t>(w) + static_cast<std::size_t>(x); };
-    for (int y = 0; y < h; ++y) for (int x = 0; x < w; ++x) {
-        const auto i = at(x, y);
-        const auto v = cells[i];
-        if (v == 0 || done[i]) continue;
-        // Try growing right first and down first; keep the larger.
-        const auto free_ = [&](int a, int b) { const auto j = at(a, b); return cells[j] == v && !done[j]; };
-        int w1 = 1, h1 = 1, w2 = 1, h2 = 1;
-        while (x + w1 < w && free_(x + w1, y)) ++w1;
-        for (bool ok = true; ok && y + h1 < h; h1 += ok) for (int q = 0; q < w1 && ok; ++q) ok = free_(x + q, y + h1);
-        while (y + h2 < h && free_(x, y + h2)) ++h2;
-        for (bool ok = true; ok && x + w2 < w; w2 += ok) for (int q = 0; q < h2 && ok; ++q) ok = free_(x + w2, y + q);
-        const bool first = static_cast<int64_t>(w1) * h1 >= static_cast<int64_t>(w2) * h2;
-        const int rw = first ? w1 : w2, rh = first ? h1 : h2;
-        for (int q = 0; q < rh; ++q) std::fill_n(done.begin() + static_cast<std::ptrdiff_t>(at(x, y + q)), rw, std::uint8_t{1});
-        out.push_back({x, y, rw, rh, v});
+    // The commonest tone of each fully painted tile goes down first and detail over it, as a person would draw it.
+    // Which tile suits depends on the picture, so a few are tried and the shortest list wins.
+    std::vector<Rectangle> best;
+    for (const int tile : {16, 32, 64}) {
+        std::vector<Rectangle> out;
+        std::vector<Paint> now(cells.size(), 0);
+        std::array<std::uint16_t, 65536> count{};
+        for (int ty = 0; ty < h; ty += tile) {
+            const int th = std::min(tile, h - ty);
+            Rectangle run{0, 0, 0, 0, 0};
+            for (int tx = 0; tx < w; tx += tile) {
+                const int tw = std::min(tile, w - tx);
+                Paint top = 0;
+                bool full = true;
+                std::vector<Paint> used;
+                for (int y = ty; y < ty + th; ++y) for (int x = tx; x < tx + tw; ++x) {
+                    const auto v = cells[at(x, y)];
+                    full = full && v != 0;
+                    if (count[v]++ == 0) used.push_back(v);
+                }
+                if (full) for (const auto v : used) if (count[v] > count[top] || top == 0) top = v;
+                for (const auto v : used) count[v] = 0;
+                if (run.width > 0 && top == run.paint && full) run.width += tw;
+                else { if (run.width > 0) out.push_back(run); run = full ? Rectangle{tx, ty, tw, th, top} : Rectangle{0, 0, 0, 0, 0}; }
+                if (full) for (int y = ty; y < ty + th; ++y) std::fill_n(now.begin() + static_cast<std::ptrdiff_t>(at(tx, y)), tw, top);
+            }
+            if (run.width > 0) out.push_back(run);
+        }
+        for (int y = 0; y < h; ++y) for (int x = 0; x < w; ++x) {
+            const auto v = cells[at(x, y)];
+            if (now[at(x, y)] == v) continue;
+            // Grow across then down, and the other way. A piece may lie over cells that are already right only while
+            // that wins something: a plane also has a limit on how often its cells may be written.
+            struct Grown { int w, h, gain; };
+            const auto grow = [&](bool across, bool over) {
+                const auto same = [&](int p, int q) { return cells[at(p, q)] == v && (over || now[at(p, q)] != v); };
+                int gw = 1, gh = 1;
+                if (across) { while (x + gw < w && same(x + gw, y)) ++gw; for (bool ok = true; ok && y + gh < h; gh += ok) for (int q = 0; q < gw && ok; ++q) ok = same(x + q, y + gh); }
+                else { while (y + gh < h && same(x, y + gh)) ++gh; for (bool ok = true; ok && x + gw < w; gw += ok) for (int q = 0; q < gh && ok; ++q) ok = same(x + gw, y + q); }
+                int n = 0;
+                for (int q = 0; q < gh; ++q) for (int p = 0; p < gw; ++p) n += now[at(x + p, y + q)] != v;
+                return Grown{gw, gh, n};
+            };
+            Grown pick{0, 0, 0};
+            for (const bool over : {true, false}) for (const bool across : {true, false}) {
+                const auto g = grow(across, over);
+                if (g.gain * 3 >= g.w * g.h && g.gain > pick.gain) pick = g;
+            }
+            const int rw = pick.w, rh = pick.h;
+            for (int q = 0; q < rh; ++q) std::fill_n(now.begin() + static_cast<std::ptrdiff_t>(at(x, y + q)), rw, v);
+            out.push_back({x, y, rw, rh, v});
+        }
+        if (best.empty() || out.size() < best.size()) best = std::move(out);
     }
-    return out;
+    return best;
 }
 const char* family_name(Family f) noexcept {
     constexpr std::array<const char*, kFamilies> n{"waterworks", "hillside", "buried", "wild"};

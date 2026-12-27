@@ -89,15 +89,16 @@ struct Canvas {
     }
     [[nodiscard]] bool has(int x, int y) const noexcept { return x >= x0 && y >= y0 && x < x0 + w && y < y0 + h; }
     [[nodiscard]] bool sees(int x, int y, int bw, int bh) const noexcept { return x < x0 + w && y < y0 + h && x + bw > x0 && y + bh > y0; }
-    void box(int p, int x, int y, int bw, int bh, P v, std::uint8_t t = Built) noexcept {
+    Canvas& box(int p, int x, int y, int bw, int bh, P v, std::uint8_t t = Built) noexcept {
         const int l = std::max(x, x0), r = std::min(x + bw, x0 + w), top = std::max(y, y0), b = std::min(y + bh, y0 + h);
-        if (l >= r || top >= b) return;
+        if (l >= r || top >= b) return *this;
         auto& plane = a[static_cast<std::size_t>(p)];
         for (int q = top; q < b; ++q) {
             const auto i = static_cast<std::ptrdiff_t>(at(l, q));
             std::fill_n(plane.begin() + i, r - l, v);
             if (p == PLAY) std::fill_n(tag.begin() + i, r - l, v == 0 ? std::uint8_t{Air} : t);
         }
+        return *this;
     }
     // Visit the cells of a box that lie in this window: f(x, y, paint&, tag&).
     template<class F> void each(int p, int x, int y, int bw, int bh, F f) {

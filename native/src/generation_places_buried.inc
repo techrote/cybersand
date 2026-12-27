@@ -161,18 +161,18 @@ void draw_buried(const Land& land, const Site& t, Canvas& c) {
     }
     for (int u = a0 + 26; u < a1 - 60; ) {
         Rng h = k.rng(3, u);
-        const int w = h.in(70, 150);
+        const int w = h.in(92, 196);
         const bool clash = (q.open_pit && u + w > q.pit0 - 52 && u < q.pit1 + 52) || (u + w > q.riser - 34 && u < q.riser + 74) || u + w > a1 - 20;
-        if (!clash && h.chance(0.62)) {
+        if (!clash && h.chance(0.86)) {
             Block b{};
-            b.u = u; b.w = w; b.floor = q.street; b.storeys = h.in(1, 3); b.height = h.in(40, 48); b.bay = h.in(30, 40); b.footings = false;
+            b.u = u; b.w = w; b.floor = q.street; b.storeys = std::clamp(5 - std::abs(u + w / 2 - q.riser) / 150 + h.in(-1, 1), 1, 6); b.height = h.in(40, 48); if (h.chance(0.25) && b.storeys > 2) b.hall = 2; b.bay = h.in(30, 40); b.footings = false;
             b.roof = h.pick(std::array<Roof, 4>{Roof::Flat, Roof::Gable, Roof::Barrel, Roof::Flat});
             const double clad = clamp01(land.s.cladding * h.range(0.8, 1.8));
             b.clad_a = h.chance(0.5) ? 0 : 1 - clad; b.clad_b = b.clad_a + clad;
             for (auto& m : b.rooms) m = h.pick(std::array<Room, 5>{Room::Store, Room::Office, Room::Work, Room::Switch, Room::Stair});
-            block(k, b, h.next());
+            grown_block(k.in_era(h.next(), 0.45), b, h.next(), 0.35);
             for (const int e : {u + 8, u + w - 16}) k.p.box(PLAY, e, q.street + 9, 8, 14, s.slab);
         } else if (!clash) lamp_post(k, u + w / 2, q.street, 48);
-        u += w + h.in(16, 44);
+        u += w + (h.chance(0.6) ? 2 : h.in(18, 40));
     }
 }

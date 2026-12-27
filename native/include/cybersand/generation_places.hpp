@@ -81,7 +81,7 @@ private:
     std::unique_ptr<Impl> impl_;
 };
 
-// Disjoint rectangles covering every painted cell once, in a stable order. Empty cells are left out.
+// Rectangles that draw a plane when painted in this order. Later ones may lie over earlier ones; Empty is never written.
 [[nodiscard]] std::vector<Rectangle> rectangles(std::span<const Paint> cells, int width, int height);
 
 [[nodiscard]] const char* family_name(Family) noexcept;

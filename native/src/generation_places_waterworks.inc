@@ -22,7 +22,7 @@ Works works_of(const Settings&, const Site& t) {
     if (chain.size() == 4 && r.chance(0.4)) chain[1] = Unit::Well;
     std::vector<double> w;
     double sum = 0;
-    for (const auto kind : chain) { w.push_back(kind == Unit::Settle ? r.range(0.9, 1.2) : kind == Unit::Well ? 1.15 : kind == Unit::Filter ? r.range(1.2, 1.5) : r.range(1.0, 1.25)); sum += w.back(); }
+    for (const auto kind : chain) { w.push_back(kind == Unit::Settle ? r.range(0.9, 1.2) : kind == Unit::Well ? 1.15 : kind == Unit::Filter ? r.range(1.1, 1.35) : r.range(1.35, 1.6)); sum += w.back(); }
     q.drop = r.in(24, 38);
     for (std::size_t i = 0; i < chain.size(); ++i) {
         const int e = i + 1 == chain.size() ? q.river0 : u + R(room_for * w[i] / sum);
@@ -189,6 +189,7 @@ void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
             h.rooms = {Room::Engine, Room::Engine, Room::Engine, Room::Switch, Room::Office, Room::Office, Room::Office, Room::Office};
             const double clad = clamp01(land.s.cladding * 0.9);
             h.clad_a = 1 - clad; h.clad_b = 1;
+            h.cellars = 1;
             block(k, h, r.next());
             k.p.box(PLAY, h.u, b.deck, h.w, 1, 0).clear(riser, pump_floor, 30, 9);
             k.p.box(PLAY, riser, pump_floor, 30, 2, ink::GRATE);

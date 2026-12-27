@@ -5,9 +5,9 @@ struct Hill { std::vector<Bench> bench; int form, quay; };
 Hill hill_of(const Settings&, const Site& t) {
     Rng r(hash(t.seed, 0, 0, 100));
     Hill q;
-    const int L = t.len(), z0 = R(L * r.range(0.07, 0.13)), z1 = R(L * r.range(0.80, 0.87)), D = t.toe() - t.top();
+    const int L = t.len(), z0 = R(L * r.range(0.10, 0.15)), z1 = R(L * r.range(0.82, 0.88)), D = t.toe() - t.top();
     q.form = r.in(0, 2);
-    const int n = std::clamp(R(D / (q.form == 1 ? r.range(62, 80) : r.range(44, 56))), 3, 8);
+    const int n = std::clamp(R(D / (q.form == 1 ? r.range(66, 84) : r.range(50, 64))), 3, 7);
     std::vector<double> w, d;
     double sw = 0, sd = 0;
     for (int i = 0; i < n; ++i) { w.push_back(q.form == 2 && i == n / 2 ? 2.4 : r.range(0.7, 1.35)); d.push_back(r.range(0.75, 1.3)); sw += w.back(); sd += d.back(); }
@@ -37,6 +37,7 @@ void plan_hillside(const Settings& s, Site& t) {
     if (flip) std::reverse(t.nat.begin(), t.nat.end());
     const auto cut = [&](int a, int b, int y) { const int l = std::min(world(a), world(b)), rr = std::max(world(a), world(b)); t.grade.push_back({l, rr, static_cast<double>(y), static_cast<double>(y)}); };
     for (const auto& b : q.bench) cut(b.u0, b.u1, b.y);
+    cut(q.bench.front().u0 - 92, q.bench.front().u0, q.bench.front().y);
     cut(q.bench.back().u1, t.len() - 90, q.quay);
     t.anchors = {{"crest", world(q.bench.front().u0), q.bench.front().y}, {"toe", world(q.bench.back().u1), q.quay},
         {"main", t.x0, main_level(s, t.k)}, {"main", t.x1, main_level(s, t.k + 1)}};
@@ -50,9 +51,9 @@ void draw_hillside(const Land& land, const Site& t, Canvas& c) {
     const int n = static_cast<int>(q.bench.size());
     const auto B = [&](int i) -> const Bench& { return q.bench[static_cast<std::size_t>(i)]; };
     // Under the works: the shaft the hill was opened by, down to the gallery that drains and serves it.
-    const int riser = B(0).u0 + 34;
+    const int riser = B(0).u0 - 52;
     service_main(k, riser, 34);
-    shaft(k, riser, B(0).y + 8, main_level(land.s, t.right ? t.k : t.k + 1) - 34, 34, true);
+    shaft(k, riser, B(0).y, main_level(land.s, t.right ? t.k : t.k + 1) - 34, 34, true);
     for (int i = 1; i <= n; ++i) {
         const int u = i < n ? B(i).u0 : B(n - 1).u1, top = B(i - 1).y, bottom = i < n ? B(i).y : q.quay;
         retaining(k, u, top, bottom, r.next());
@@ -69,8 +70,11 @@ void draw_hillside(const Land& land, const Site& t, Canvas& c) {
         if (bw < 70) bw = std::max(50, w - crest - 8);
         Block k1{};
         k1.u = b.u0 + gap; k1.w = bw; k1.floor = b.y; k1.bay = h.in(34, 46);
-        k1.height = std::clamp(drop, 42, 54);
-        k1.storeys = i == 0 ? h.in(2, 3) : q.form == 0 ? std::max(1, R(static_cast<double>(drop) / k1.height)) + h.in(0, 1) : h.in(1, 3);
+        // Whole storeys to the bench above, so an upper floor walks out onto it.
+        const int lift = std::max(1, R(drop / 48.0));
+        k1.height = std::clamp(drop / lift, 40, 62);
+        k1.storeys = i == 0 ? h.in(3, 4) : q.form == 0 ? lift + h.in(1, 2) : std::max(lift + 1, h.in(2, 4));
+        k1.cellars = h.chance(0.55) ? 1 : h.chance(0.3) ? 2 : 0;
         const bool great = q.form == 2 && i == n / 2;
         if (great) { k1.storeys = 4; k1.hall = 3; }
         else if (h.chance(0.3) && k1.storeys > 1) k1.hall = 2;
@@ -79,7 +83,17 @@ void draw_hillside(const Land& land, const Site& t, Canvas& c) {
         const double clad = land.s.cladding * h.range(0.6, 1.5);
         if (h.chance(0.5)) { k1.clad_a = 0; k1.clad_b = clamp01(clad); } else { k1.clad_a = clamp01(1 - clad); k1.clad_b = 1; }
         for (std::size_t a = 0; a < k1.rooms.size(); ++a) k1.rooms[a] = a == 0 ? (great ? Room::Engine : flow[static_cast<std::size_t>(std::min(4, i * 5 / n))]) : h.pick(std::array<Room, 5>{Room::Work, Room::Store, Room::Switch, Room::Office, Room::Pipes});
-        block(k, k1, h.next());
+        grown_block(k.in_era(h.next(), 0.3), k1, h.next(), q.form == 0 ? 0.12 : 0.4);
+        // Goods ride up the hill again under cover: a belt gallery from this roof to the floor that needs them.
+        if (i > 1 && (q.form == 0 ? h.chance(0.3) : h.chance(0.5))) {
+            const auto& up = B(i - 2);
+            const double x0 = b.u0 + bw * 0.4, y0 = block_top(k1) - 4, x1 = up.u1 - 30, y1 = up.y - 58;
+            if (y0 > y1 + 24) {
+                k.p.line(REAR, x0, y0, x1, y1, 21, s.frame).line(REAR, x0, y0 - 1, x1, y1 - 1, 17, s.era == Era::Masonry ? ink::TAR : ink::CORR).line(REAR, x0, y0 - 11, x1, y1 - 11, 3, s.roof);
+                for (int e = 1; e < 9; ++e) { const double v = e / 9.0; k.p.box(REAR, R(mixd(x0, x1, v)) - 3, R(mixd(y0, y1, v)) - 4, 6, 5, ink::LIT); }
+                for (const double v : {0.36, 0.68}) { const int u = R(mixd(x0, x1, v)), top = R(mixd(y0, y1, v)) + 9, e = k.finished(u); if (e > top) k.p.line(REAR, u, top, u - 9, e, 3, s.frame).line(REAR, u, top, u + 9, e, 3, s.frame).box(REAR, u - 6, (top + e) / 2, 12, 2, s.frame); }
+            }
+        }
         // The hopper that feeds the next building down, through the wall between them.
         if (i + 1 < n) {
             const int a = b.u1 - 30, y = b.y + 8, y2 = std::min(B(i + 1).y - 40, y + 40);
@@ -123,8 +137,8 @@ void draw_hillside(const Land& land, const Site& t, Canvas& c) {
         for (int u = a + 40; u < e; u += 130) lamp_post(k, u, u < a + 78 ? y - 10 : y - 1, 46);
     }
     // Trees keep the ground nobody has dug.
-    for (int u = 12; u < t.len(); u += 34) {
+    for (int u = 12; u < t.len(); u += 30) {
         Rng h = k.rng(4, u);
-        if ((u < B(0).u0 - 30 || u > t.len() - 90) && h.chance(0.6)) tree(c, REAR, k.x(u), k.natural(u) + 2, h.in(44, 96), h.next(), ink::CHAR, ink::MOSSD, ink::MOSS);
+        if ((u < B(0).u0 - 110 || u > t.len() - 90) && h.chance(0.6)) tree(c, REAR, k.x(u), k.natural(u) + 2, h.in(44, 96), h.next(), ink::CHAR, ink::MOSSD, ink::MOSS);
     }
 }

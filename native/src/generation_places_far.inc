@@ -25,14 +25,14 @@ void draw_far(const Land& land, Canvas& c) {
     for (int x = fdiv(c.x0, 4) * 4; x < x1; x += 4) {
         int top = 0;
         for (int i = 0; i < 6; ++i) {
-            const int e = i == 5 ? kDepth : 96 + i * 82 + R(noise1(seed, x, 420, 131 + static_cast<uint64_t>(i)) * 26 + noise1(seed, x, 90, 141 + static_cast<uint64_t>(i)) * 7);
+            const int e = i == 5 ? kDepth : 62 + i * 88 + R(noise1(seed, x, 420, 131 + static_cast<uint64_t>(i)) * 26 + noise1(seed, x, 90, 141 + static_cast<uint64_t>(i)) * 7);
             c.box(FAR, x, top, 4, e - top, tones[static_cast<std::size_t>(i)]);
             top = std::max(top, e);
         }
     }
     for (int j = fdiv(c.x0, 260) - 2; j * 260 < x1 + 600; ++j) for (int q = 0; q < 3; ++q) {                       // cloud in long flat streaks
         Rng r(hash(seed, j, q, 150));
-        const int cx = j * 260 + r.in(0, 260), cy = r.in(60, 400), w = r.in(90, 300), h = r.in(3, 9), band = std::clamp((cy - 60) / 82, 0, 4);
+        const int cx = j * 260 + r.in(0, 260), cy = r.in(60, 400), w = r.in(90, 300), h = r.in(3, 9), band = std::clamp((cy - 30) / 88, 0, 4);
         for (int v = 0; v < h; v += 2) { const double t = (v + 1.0) / h; const int half = R(w * std::sqrt(1 - t * t)); p.box(FAR, cx - half, cy - v, 2 * half, 2, tones[static_cast<std::size_t>(band + 1)]); }
     }
     struct Ridge { int y, amp; double wide; P land, body, edge; int step; double size; uint64_t lane; };
@@ -49,5 +49,18 @@ void draw_far(const Land& land, Canvas& c) {
         if (r.chance(0.6)) far_works(p, MID, u, hill(u + 24) + 5, r, r.chance(0.5) ? ink::KILN : ink::SOOT, ink::MATTE, ink::LIT, r.range(1.3, 1.8));
         for (int i = 0; i < 5; ++i) { const int a = j * 230 + r.in(0, 230); if (r.chance(0.7)) tree(c, MID, a, hill(a) + 3, r.in(34, 70), r.next(), ink::CHAR, ink::MOSSD, ink::MOSSD); }
     }
-    for (int x = fdiv(c.x0, 4) * 4; x < x1; x += 4) { const int y = hill(x); c.box(MID, x, y, 4, 5, ink::MOSSD); c.box(MID, x, y + 5, 4, 26, ink::CHAR); c.box(MID, x, y + 31, 4, kDepth, ink::BASALT); }
+    for (int x = fdiv(c.x0, 4) * 4; x < x1; x += 4) c.box(MID, x, hill(x), 4, 4, ink::MOSSD).box(MID, x, hill(x) + 4, 4, kDepth, ink::SOOT);
+    // Its face falls towards us in shelves: a road, a wall, a few lit houses, woods in the hollows between.
+    constexpr std::array<P, 4> shelf_ink{ink::SOOT, ink::MATTE, ink::SOOT, look(40, 17)};
+    for (int v = 1; v <= 6; ++v) {
+        const auto lane = 184 + static_cast<uint64_t>(v) * 3;
+        const auto line = [&](int x) { return hill(x) + v * 50 - 14 + R(noise1(seed, x, 290, lane) * 24 + noise1(seed, x, 71, lane + 1) * 6); };
+        for (int x = fdiv(c.x0, 8) * 8; x < x1; x += 8) { const int y = line(x); c.box(MID, x, y, 8, kDepth, shelf_ink[static_cast<std::size_t>(v % 4)]).box(MID, x, y, 8, 3, noise1(seed, x, 130, lane + 2) > 0 ? ink::MOSSD : ink::DEEP); }
+        for (int j = fdiv(c.x0, 170) - 1; j * 170 < x1 + 40; ++j) {
+            Rng r(hash(seed, j, v, 199));
+            const int u = j * 170 + r.in(0, 110);
+            if (r.chance(0.34)) far_works(p, MID, u, line(u + 20) + 3, r, r.chance(0.5) ? ink::KILN : ink::BASALT, ink::MATTE, ink::LIT, r.range(0.55, 0.85));
+            else if (r.chance(0.7)) for (int i = 0, e = r.in(2, 5); i < e; ++i) { const int a = u + i * r.in(14, 26); tree(c, MID, a, line(a) + 2, r.in(26, 46), r.next(), ink::CHAR, ink::MOSSD, ink::MOSSD); }
+        }
+    }
 }
