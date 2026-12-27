@@ -40,6 +40,7 @@ class CatalogueTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.baseline = json.loads(SOURCE.read_text(encoding="utf-8"))
+        cls.first_unallocated = cls.baseline["native"]["identity"]["allocated_slots"]
 
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="cybersand-mat353-test-")
@@ -313,7 +314,7 @@ class CatalogueTests(unittest.TestCase):
     def test_descriptor_integer_fields_reject_boolean_coercion_and_storage_overflow(self):
         # Boundary values come from the native contract, not compiler constants.
         attacks = {
-            "id": (-1, 310, 512, 65536, True, 2.0, "2"),
+            "id": (-1, self.first_unallocated, 512, 65536, True, 2.0, "2"),
             "state": (-1, 6, True, 2.0),
             "kernel": (-1, 35, True, 1.0),
             "density": (-1, 65536, True, 1600.0, "1600"),
@@ -455,25 +456,31 @@ class CatalogueTests(unittest.TestCase):
         second.update(first=first["second"], second=first["first"], match=0)
         self.bad(changed, pointers=("/native/interactions/pairs/0", "/native/interactions/pairs/1"))
 
-    def test_pair_inputs_and_probability_remain_exact_byte_contracts(self):
+    def test_pair_materials_preserve_wide_ids_and_probability_remains_a_byte(self):
         for field, values in (("probability", (-1, 256, False, 1.0)),
                               ("match", (-1, 3, True)),
                               ("trigger", (1, 3, False)),
                               ("channels", (0, 128, True)),
-                              ("first", (10, 310, 65536, True)),
-                              ("second_product", (10, 310, 65536, 1.0)),
+                              ("first", (-1, 10, self.first_unallocated, 65535, 65536, True)),
+                              ("second_product", (-1, 10, self.first_unallocated, 65535, 65536, 1.0)),
                               ("legacy_slot", (-1, 56, True))):
             for value in values:
                 with self.subTest(field=field, value=value):
                     changed = copy.deepcopy(self.baseline)
                     changed["native"]["interactions"]["pairs"][0][field] = value
                     self.bad(changed, pointers=(f"/native/interactions/pairs/0/{field}",))
-        # A product can live on either ID page without changing the roll byte.
-        for material in (255, 256, 309):
-            changed = copy.deepcopy(self.baseline)
-            changed["native"]["interactions"]["pairs"][0]["second_product"] = material
-            accepted = compiler.load_catalogue(self.write(changed))
-            self.assertEqual(accepted["native"]["interactions"]["pairs"][0]["second_product"], material)
+        # Straddle the byte boundary and the first building-kit allocation.
+        # Inputs require explicit participation. Products alone do not.
+        for first, product in ((255, 256), (256, 255), (309, 310), (310, 317), (317, 309)):
+            with self.subTest(first=first, product=product):
+                changed = copy.deepcopy(self.baseline)
+                native = changed["native"]
+                native["interactions"]["pairs"][0].update(first=first, second_product=product)
+                native["capabilities"][first]["pair_participant"] = True
+                accepted = compiler.load_catalogue(self.write(changed))
+                rule = accepted["native"]["interactions"]["pairs"][0]
+                self.assertEqual((rule["first"], rule["second_product"], rule["probability"]),
+                                 (first, product, 255))
         # Zero is still a supported stored roll threshold, not an "off" value.
         changed = copy.deepcopy(self.baseline)
         changed["native"]["interactions"]["pairs"][0]["probability"] = 0
