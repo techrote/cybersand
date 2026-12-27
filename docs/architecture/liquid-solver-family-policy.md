@@ -342,6 +342,7 @@ python tools/lcb/policy_contract.py            # wire vectors: capability digest
 python tools/lcb/native_policy_artifacts.py    # liquid_policy_catalogue.hpp and liquid_policy_vectors.inc
 python tools/lcb/inertial_parameter_contract.py  # current damping-v2 native and adapter requests
 python tools/lcb/lcb_registry.py build          # live scenario registry only
+# Re-measure the four native fixtures and register their successor before this step.
 python tools/lcb/liquid_run_receipt_contract.py --write
 python tools/lcb/water_normalization_contract.py
 ```
@@ -365,6 +366,13 @@ The damping requests include the catalogue and capability digests even
 when the family block is omitted. A stale request fails admission before the
 default damping value can be read. The live registry also pins the matrix
 file. Its dated controls and signed ledgers stay with their original producers.
+
+The [receipt probe](liquid-prepared-setup-and-receipts.md) measures four
+physical hashes. Each depends on the applied policy, even for an empty
+World. Rebuild the probe on the revised source, capture its observations and
+retain the previous generation before generating new independent encodings.
+The receipt generator refuses to reuse observations from another default
+or pressure policy.
 
 Review the vector diff before committing. A pure source edit should change only
 digest words, `policy_hash`, canonical bytes and the identity block. If any

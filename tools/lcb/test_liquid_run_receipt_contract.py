@@ -38,14 +38,27 @@ class LiquidReceiptSuccessor(unittest.TestCase):
         self.assertEqual(contract.MEGAFLORA_NATIVE.read_text(),
                          contract.render_megaflora(contract.MEGAFLORA_IDENTITY)[1])
 
+        expansion = contract.render_expansion23(contract.EXPANSION23_IDENTITY)
+        self.assertEqual(contract.EXPANSION23_VECTORS.read_text(), expansion[0])
+        self.assertEqual(contract.EXPANSION23_NATIVE.read_text(), expansion[1])
+        self.assertEqual(json.loads(expansion[0])["schema"], 6)
+        self.assertEqual(json.loads(expansion[0])["generation"], "MATERIAL-EXPANSION-23")
+        self.assertEqual(contract.EXPANSION23_PHYSICAL_FACTS["platform"], "Linux x86_64")
+
+    def test_cannot_reuse_measured_state_after_an_identity_change(self):
+        for field in ("catalogue_digest", "capability_matrix_digest"):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "measure the current fixtures"):
+                contract.render_current({**contract.current_identities(), field: "0" * 64})
+
     def test_current_artifacts_bind_explicit_successor_and_unchanged_transport(self):
         identity = contract.current_identities()
         expected = contract.render_current(identity)
         self.assertEqual(contract.CURRENT_VECTORS.read_text(), expected[0])
         self.assertEqual(contract.CURRENT_NATIVE.read_text(), expected[1])
         document = json.loads(expected[0])
-        self.assertEqual(document["generation"], "MATERIAL-EXPANSION-23")
-        self.assertEqual(document["schema"], 6)
+        self.assertEqual(document["generation"], "MATERIAL-DISTRICT-27")
+        self.assertEqual(document["schema"], 7)
+        self.assertEqual(document["expansion23_artifact_sha256"], contract.EXPANSION23_ARTIFACT_SHA256)
         self.assertEqual(document["laboratory_artifact_sha256"], contract.LABORATORY_ARTIFACT_SHA256)
         self.assertEqual(document["megaflora_artifact_sha256"], contract.MEGAFLORA_ARTIFACT_SHA256)
         self.assertEqual(document["megaflora2_artifact_sha256"], contract.MEGAFLORA2_ARTIFACT_SHA256)
@@ -55,7 +68,7 @@ class LiquidReceiptSuccessor(unittest.TestCase):
         self.assertEqual(document["fixture_inputs"]["liquids"][-5:], [[135, 2], [142, 2], [144, 2], [149, 2], [161, 2]])
         self.assertEqual(document["fixture_inputs"]["config"]["transport"]["materials"], 81)
         self.assertEqual(len(contract.policy_request(identity, liquids=contract.CURRENT_LIQUIDS)), 70)
-        self.assertEqual(contract.CURRENT_PHYSICAL_FACTS["platform"], "Linux x86_64")
+        self.assertEqual(contract.CURRENT_PHYSICAL_FACTS["platform"], "Windows x86_64")
         for name in contract.CASES:
             self.assertNotEqual(contract.canonical(name, contract.HISTORICAL_IDENTITY),
                                 contract.canonical(name, identity, contract.CURRENT_LIQUIDS,
@@ -70,6 +83,11 @@ class LiquidReceiptSuccessor(unittest.TestCase):
                                                    contract.CURRENT_PHYSICAL_FACTS))
             self.assertNotEqual(contract.canonical(name, contract.MEGAFLORA_IDENTITY,
                                                    contract.MEGAFLORA_LIQUIDS, contract.MEGAFLORA_PHYSICAL_FACTS),
+                                contract.canonical(name, identity, contract.CURRENT_LIQUIDS,
+                                                   contract.CURRENT_PHYSICAL_FACTS))
+
+            self.assertNotEqual(contract.canonical(name, contract.EXPANSION23_IDENTITY,
+                                                   contract.EXPANSION23_LIQUIDS, contract.EXPANSION23_PHYSICAL_FACTS),
                                 contract.canonical(name, identity, contract.CURRENT_LIQUIDS,
                                                    contract.CURRENT_PHYSICAL_FACTS))
 
@@ -92,6 +110,9 @@ class LiquidReceiptSuccessor(unittest.TestCase):
             self.assertIn("complete bytes differ", check())
             self.write_vectors(directory, contract.MEGAFLORA_IDENTITY,
                                contract.MEGAFLORA_LIQUIDS, contract.MEGAFLORA_PHYSICAL_FACTS)
+            self.assertIn("complete bytes differ", check())
+            self.write_vectors(directory, contract.EXPANSION23_IDENTITY,
+                               contract.EXPANSION23_LIQUIDS, contract.EXPANSION23_PHYSICAL_FACTS)
             self.assertIn("complete bytes differ", check())
             self.write_vectors(directory, identity, contract.CURRENT_LIQUIDS, contract.CURRENT_PHYSICAL_FACTS)
             target = directory / (contract.CASES[0] + ".bin")
