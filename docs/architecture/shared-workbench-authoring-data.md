@@ -4,11 +4,85 @@ status: Current
 document-kind: contract
 scope: Shared authored baseline, acknowledged edits, material-only Flatten, standalone persistence and live-session separation
 canonical-for: [shared-workbench-authoring-data, workbench-convergence-plan]
-last-reviewed: 2026-12-26
+last-reviewed: 2026-12-27
 related-documents: [../systems/explore001-generated-playable-maps.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, data-ownership-and-lifetimes.md, liquid-prepared-setup-and-receipts.md, ../operations/github-development-and-release.md]
 ---
 
 # Shared workbench authoring data and convergence
+
+## Local GEN brush and Saltline
+
+**Current desktop candidate, 27 December 2026.** From **Maps → Saltline**
+pause on the first gap and choose **Paint → Draw → GEN brush**. Keep
+**Play** selected. Pick **Deck 1 · 17**, press **Next seed** and switch
+**Proposed** to **Current** to compare the two spans under the same lights.
+The cyan endpoints pin the two floors. **Keep recipe** replaces this one
+region and preserves its editable mask. Undo and Redo include the seed.
+Save the start and reopen it. Drive the Scout with D past the rinse tank,
+continue over the spillway to the nursery, then hold A back to intake.
+
+* For a new join choose **New**, **Deck** and radius 11. Drag between
+  the exposed roof edges near (418,168) and (854,152) with a shallow bend.
+  A deck follows the stroke inside the mask. It can rise a cell every five
+  columns. The seed changes the underside and stripes. Fixed floors and 28
+  clear cells above the deck are static checks. Obstructions, moved pins and
+  protected holes in the tread give a conflict. Drive the result to test it.
+* Right-drag a box to protect it, then draw a bent **Bond** repair or **Pipe**
+  run. Existing matter stays. **Use result** commits ordinary editable cells
+  and detaches a recipe if revising one. Cancel or Escape discards a preview.
+  Bond and Pipe also work on editable scenery planes, using
+  [Patterns](workbench-interoperability.md#patterns-and-copperlight) proof,
+  **Use result** and that plane's Undo. Recipe retention is Play-only.
+
+The [GEN-007 workbench](../systems/generation-workbench-2.md) still owns
+whole recipes, intermediate stages, grammar and field graphs. GEN-006 handles
+residency. The [architectural generator](../systems/architectural-generator.md)
+and [Strata](../systems/strata-authoring.md) retain their own layouts and
+authored layers. The local brush needs none of these setups. It reuses PAINT
+line masks, seeded noise and a capture of the stroke plus clearance, up to
+262,144 cells. `workbench_gen_patch.gd` plans on copies. The controller
+`workbench_gen_brush.gd` checks source identity and displays the difference.
+Play acceptance uses `workbench_paint_editor_controller.gd`'s
+`commit_proposal` with the expected old paint values. Only a full native
+receipt installs the accompanying metadata. A stopped partial stroke retains
+ordinary prefix Undo. A stale preview must be generated again.
+
+Setup v2 may include `gen_regions`. Each v1 row carries the Play plane, recipe,
+path of up to 4096 cell pairs, radius 1–24, seed 0–1,000,000, protected
+rectangles, last generated nonempty paint stamps (`owned`) and, for a pinned
+Deck, two floor coordinates. `workbench_setup.gd` validates these fields.
+Older documents omit them. Older strict readers reject the new keys. Opening
+a start restores its authored paint without running the brush. On revision
+a changed or erased owned cell becomes a lock. Equal-value repaints cannot
+be detected, so protect them explicitly. Other retained locks and adopted
+art's protected areas and sockets are also read on the target plane.
+
+### Saltline evidence
+
+Rebuild `godot/data/exemplar_maps/district.json` and its `.play` from
+`tools/worlds/district.py`, `district_asset.py` and
+`godot/tools/bake_service_district.gd` with NumPy and a matching desktop
+extension. Example commands from the repository root with Godot 4.7 on PATH
+and a writable capture directory in `CYBERSAND_PIXELBOATS_OUTPUT` follow.
+
+```sh
+python tools/worlds/district.py --godot godot
+godot --path godot --headless --script res://tests/test_workbench_gen_patch.gd
+godot --path godot --rendering-method forward_plus --rendering-driver vulkan --resolution 1440x900 --audio-driver Dummy --script res://tests/test_workbench_service_district.gd -- --lighting --spillway
+```
+
+Windows, 27 December 2026, `ac4b064663` plus concurrent exemplar registration,
+Godot `5b4e0cb0f`, TITAN RTX Vulkan Forward+, default workers, native DLL SHA-256
+`79940aaa03cbafa4904a9e010957bf1be933082ed31b3e38e6d23c3598f7cd74`,
+standard operation watchdog. The scripted Workbench run passed 96 checks.
+It drew and undid a roof span, protected an 8×11 opening, undid Scripted
+Pipe without changing Play and refused a stale proposal and a beam at (517,357).
+Deck 1 changed 1086 cells and kept the hand plate and a brass rivet. Both
+panel receipts survived reopening. Afterward the tracked body reached x2110
+at tick 2747 and returned to x174 at tick 5435. Wet and dry nursery beds
+then contained 182 and 14 Trellis Bud cells respectively. This run used
+scripted world input and Workbench controls in the source project. Independent
+play and exported evaluator verification are separate.
 
 ## Approval and current boundary
 
