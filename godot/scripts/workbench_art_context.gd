@@ -117,8 +117,5 @@ static func restore(target: RefCounted, sheet: Window, original: Dictionary, dat
 	target.plan = original
 	target.note = ""
 	target._controls(sheet,[c[0],c[1],c[2],c[3],data.seed_hint,data.direction,brief.role,", ".join(data.order)])
-	if not parent.is_empty():
-		sheet._refreshing = true
-		sheet._choose_source(sheet.panel.assets.find(parent))
-		sheet._refreshing = false
+	sheet.recall_source(Record.ordered(proof).brief,data.order,parent)
 	return true
