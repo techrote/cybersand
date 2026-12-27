@@ -13,6 +13,7 @@ const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 const MAPS := [
 	["district","Saltline · service district","D to the east pump, A to return. In Paint → GEN brush choose Deck 1, change its seed and compare the proposed span. The cyan sockets stay pinned."],
 	["tidemill","Tide Mill · tidal foundry","Breakable, lighting on. Blast the drain under the water, then amber collars 1 and 2. Watch the sluice gallery fall into the wet mill. Again resets the dock."],
+	["assay","Assay Hall · material comparisons","Run the lower reactions. Test with Breakable, radius 14, then cut the amber pins under the upper panels. Again for a new comparison."],
 	["lastlift","Last Lift · breakable bridge","A Scout and a raised crossing. Test with Breakable, blast the amber pin under the striped deck, then D to drive to the cyan dock. Try Gyrocrate or Wisp under Starting ride."],
 	["skyjack","Skyjack · breakable hatch","Test with Breakable. Blast the left amber latch. Hold W + F to fly Wisp into the jam, then break the loose hatch above the cockpit with two blasts."],
 	["stress1","The Last City 1 · ObjectShard stress test","2048 × 1024, four towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
@@ -83,6 +84,7 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	if not row.route.is_empty(): setup[Setup.ROUTE_EVENTS] = row.route.duplicate(true)
 	var document: Dictionary = Document.default_document(size)
 	document.presentation.enabled = true
+	if row.has("keep_walls"): document.presentation.keep_walls = row.keep_walls.duplicate(true)
 	document.presentation.parallax_strength = float(row.parallax)
 	document.presentation.fog_strength = float(row.fog)
 	# Dressing sits exactly on the Play grid, so rails and ladders stay with their floors.

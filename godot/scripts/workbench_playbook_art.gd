@@ -51,6 +51,43 @@ static func draw(canvas: Control, id: String) -> void:
 	canvas.draw_rect(Rect2(Vector2.ZERO,canvas.size),INK)
 	canvas.draw_set_transform(((canvas.size-SIZE*unit)*0.5).round(),0.0,Vector2.ONE*unit)
 	match id:
+		"district":
+			_sky(canvas,[INK,PLUM,BRONZE,PEACH,CITRUS,HULL],id)
+			for x: int in [4,118]:
+				_r(canvas,x,17,46,38,HULL)
+				_r(canvas,x-2,16,50,3,INK)
+				for y: int in [21,32]:
+					for dx: int in range(3,42,8):
+						_r(canvas,x+dx,y,6,8,FOAM if x>4 else CITRUS)
+				_r(canvas,x+9,8,9,8,STEEL)
+			_r(canvas,0,50,168,14,INK)
+			for x: int in range(50,119):
+				var y := 40+roundi(sin((x-50)*0.093)*3)
+				_r(canvas,x,y,1,4,HULL)
+				_r(canvas,x,y,1,1,FOAM)
+				if x%6==0: _r(canvas,x,53,3,1,GULF)
+		"tidemill":
+			_sky(canvas,[INK,HULL,GULF,GLASS,FOAM,AZURE],id)
+			for x: int in [21,68,111]:
+				_r(canvas,x,12 if x==68 else 24,29,45,HULL)
+				for y: int in range(26,53,7):
+					_r(canvas,x+2,y,25,2,PEACH)
+				_r(canvas,x+3,16,3,38,INK)
+			_r(canvas,57,5,52,14,INK)
+			_r(canvas,60,8,46,9,GLASS)
+			_r(canvas,79,17,5,39,FOAM)
+			_sun(canvas,48,44,12,BRONZE)
+			_sun(canvas,48,44,8,HULL)
+			_r(canvas,0,55,168,9,GULF)
+		"assay":
+			for i: int in 6:
+				var x := 8+i*26
+				_r(canvas,x,7,22,47,HULL)
+				_r(canvas,x+2,9,18,43,INK)
+				_r(canvas,x+2,9,18,1,ICE)
+				_r(canvas,x+5,15,12,19,[GLASS,BRONZE,FOAM,RUST,STEEL,CITRUS][i])
+				_r(canvas,x+6,34,3,8,PEACH)
+				_r(canvas,x+3,47,16,3,STEEL)
 		"skyjack":
 			_sky(canvas,[INK,PLUM,IRIS,CORAL,PEACH,CITRUS],id)
 			_sun(canvas,121,17,11,MILK)
