@@ -1,5 +1,7 @@
 #include "cyber_world_generator.hpp"
 
+#include "cybersand/material_finish.hpp"
+
 #include <godot_cpp/classes/json.hpp>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/array.hpp>
@@ -150,7 +152,7 @@ gen::Candidate candidate_value(const Variant& value, const std::string& context)
 }
 
 cybersand::Material material_value(const Variant& value, const std::string& context) {
-    const auto number = bounded_integer(value, 0, 255, context);
+    const auto number = bounded_integer(value, 0, 65535, context);          // the whole ID; the catalogue says which exist
     if (!cybersand::valid_material(static_cast<std::uint16_t>(number)))
         invalid(context, "invalid material identifier");
     return static_cast<cybersand::Material>(number);
@@ -441,7 +443,10 @@ gen::SpatialDefinition spatial_definition(const Variant& input) {
 gen::PlacesWindow places_window(const Variant& value) {
     namespace pl = gen::places;
     const auto input = dictionary_value(value, "places");
-    fields(input, {"x", "width", "families", "eras", "relief", "scale", "wear", "cladding", "water", "skyline", "depth", "mixing", "rock", "districts", "catalogue"}, "places");
+    fields(input, {"x", "width", "families", "eras", "relief", "scale", "wear", "cladding", "water", "skyline", "depth", "mixing", "rock", "districts", "catalogue", "planner"}, "places");
+    // A recipe that says which planner laid it out is only ever continued by that planner.
+    if (input.has("planner")) if (const auto by = bounded_integer(input["planner"], 1, 1000000, "places.planner"); by != pl::kPlacesVersion)
+        throw std::invalid_argument("this land was laid out by planner " + std::to_string(by) + "; planner " + std::to_string(pl::kPlacesVersion) + " would draw other land beside it. The saved map is not affected");
     gen::PlacesWindow window;
     if (input.has("x")) window.x = static_cast<std::int32_t>(bounded_integer(input["x"], -pl::kReach + 8192, pl::kReach - 8192, "places.x"));
     if (input.has("width")) window.width = static_cast<std::int32_t>(bounded_integer(input["width"], 64, 8192, "places.width"));
@@ -837,12 +842,17 @@ struct CyberWorldGenerator::StageRegionJob {
 CyberWorldGenerator::CyberWorldGenerator() = default;
 CyberWorldGenerator::~CyberWorldGenerator() = default;
 
-// The one place that knows how this build's Workbench writes a cell: ID in the low byte, look in the high one. A planned ID
-// that does not fit is refused by name; it is never cut down to a byte that means something else.
-std::uint16_t places_wire(gen::places::Paint value) {
-    const auto id = gen::places::id_of(value);
-    if (id > 255U) throw std::invalid_argument("material " + std::to_string(id) + " needs the 16-bit Workbench format");
-    return static_cast<std::uint16_t>(id | static_cast<std::uint16_t>(gen::places::look_of(value)) << 8U);
+// The one place that hands a planned cell to the Workbench. Both sides write it the same way: the material's whole 16-bit ID, and
+// its finish from bit 16. Nothing is narrowed or swapped for something near; a cell the catalogue does not know is refused by name.
+std::uint32_t places_authored(gen::places::Paint value) {
+    if (!cybersand::material_finish::valid_value(value)) {
+        const auto id = gen::places::id_of(value);
+        const auto finish = static_cast<int>(value >> 16U);
+        throw std::invalid_argument(cybersand::valid_material(id) ?
+            "finish " + std::to_string(finish) + " does not belong to " + std::string(cybersand::material_definition(static_cast<cybersand::Material>(id)).name) :
+            "there is no material " + std::to_string(id));
+    }
+    return value;
 }
 // The whole planned window as four Workbench layers: Play as paint values, the three behind it as rectangles to paint in order.
 // Play goes through the ordinary cell pipeline, so brushes, paths, modules and overrides show; a cell they changed loses its look.
@@ -855,10 +865,11 @@ Dictionary CyberWorldGenerator::generate_places() const {
         const auto& window = *generator_->recipe().places;
         const auto planes = generator_->places_plan()->raster({window.x, 0, window.width, pl::kDepth});
         PackedByteArray play;
-        play.resize(static_cast<std::int64_t>(window.width) * pl::kDepth * 2);
+        play.resize(static_cast<std::int64_t>(window.width) * pl::kDepth * 3);        // ID low, ID high, finish: material baseline version 2
         auto* out = play.ptrw();
         std::int64_t changed = 0;
         const bool untouched = generator_->places_untouched();
+        pl::Paint last = 0;                                   // cells come in runs: ask the catalogue once for each
         for (std::int32_t y = 0; y < pl::kDepth; ++y) for (std::int32_t x = 0; x < window.width; ++x) {
             const auto index = static_cast<std::size_t>(y) * static_cast<std::size_t>(window.width) + static_cast<std::size_t>(x);
             auto value = planes[0][index];
@@ -866,13 +877,14 @@ Dictionary CyberWorldGenerator::generate_places() const {
                 const auto material = static_cast<std::uint16_t>(generator_->sample(static_cast<std::int64_t>(window.x) + x, y));
                 if (material != pl::id_of(value)) { value = material; ++changed; }
             }
-            const auto wire = places_wire(value);
-            out[index * 2] = static_cast<std::uint8_t>(wire & 255U);
-            out[index * 2 + 1] = static_cast<std::uint8_t>(wire >> 8U);
+            if (value != last) { (void)places_authored(value); last = value; }
+            out[index * 3] = static_cast<std::uint8_t>(value & 255U);
+            out[index * 3 + 1] = static_cast<std::uint8_t>(value >> 8U & 255U);
+            out[index * 3 + 2] = static_cast<std::uint8_t>(value >> 16U);
         }
         const auto rows = [&](std::size_t plane) {
             auto list = pl::rectangles(planes[plane], window.width, pl::kDepth);
-            for (auto& r : list) r.paint = places_wire(r.paint);
+            for (const auto& r : list) (void)places_authored(r.paint);
             PackedInt32Array packed;
             packed.resize(static_cast<std::int64_t>(list.size() * 5));
             if (!list.empty()) std::memcpy(packed.ptrw(), list.data(), list.size() * sizeof(pl::Rectangle));

@@ -266,11 +266,26 @@ std::vector<RuleSpec> rules_from(const Json& v, const Catalogue& c, const std::s
 }
 const std::vector<std::pair<const char*, Paint>>& paint_names();                 // defined beside the inks
 Paint paint_of(const Json& v, const std::string& where) {
-    if (v.type == Json::Number) return static_cast<Paint>(number_in(v, 1, 65535, where));
-    if (v.type == Json::List && v.list.size() == 2) return static_cast<Paint>(number_in(v.list[0], 1, 65535, where)) | static_cast<Paint>(number_in(v.list[1], 0, 255, where)) << 16U;
-    const auto name = word(v, where);
-    for (const auto& [n, p] : paint_names()) if (name == n) return p;
-    refuse(where, "unknown material `" + name + "`; use a listed name, a material ID, or [ID, look]");
+    // A material by its number or its catalogue name, alone or as [material, finish].
+    const auto material = [&](const Json& m) -> Paint {
+        if (m.type == Json::Number) {
+            const auto id = static_cast<std::uint16_t>(number_in(m, 1, 65535, where));
+            if (static_cast<double>(id) != m.number || !valid_material(id)) refuse(where, "there is no material " + plain(m.number));
+            return id;
+        }
+        const auto name = word(m, where);
+        for (std::size_t id = 1; id < kMaterialDefinitions.size(); ++id) if (kMaterialDefinitions[id].valid && kMaterialDefinitions[id].name == name) return static_cast<Paint>(id);
+        refuse(where, "unknown material `" + name + "`; use a catalogue name, a listed one, or a material ID");
+    };
+    if (v.type == Json::List) {
+        if (v.list.size() != 2) refuse(where, "expected [material, finish]");
+        const auto id = material(v.list[0]);
+        const auto finish = static_cast<std::uint8_t>(number_in(v.list[1], 0, 255, where));
+        if (finish != 0 && !material_finish::fits(static_cast<Material>(id), finish)) refuse(where, "finish " + std::to_string(finish) + " does not belong to " + std::string(kMaterialDefinitions[id].name));
+        return id | static_cast<Paint>(finish) << 16U;
+    }
+    if (v.type == Json::Text) for (const auto& [n, p] : paint_names()) if (v.text == n) return p;
+    return material(v);
 }
 std::vector<std::uint8_t> base64(const std::string& v, const std::string& where) {
     std::vector<std::uint8_t> out;

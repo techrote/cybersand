@@ -112,10 +112,14 @@ material. [places-composed.json](../../examples/worldgen/places-composed.json) c
 | `catalogue` | an author's own modules, styles, services and kinds of place, see [modules](gen-places-modules.md) | none |
 | `districts` | up to 64 settled districts by number: `{"3": {"family": "power", "form": "mountain", "era": "civic"}}`; a form needs its family | none |
 
-The planner keeps a 16-bit material ID and the look beside it. Only `places_wire()` in the Godot adapter and `narrow()` in the
-native tool know the two-byte form this Workbench stores, and both refuse an ID above 255 by name.
+The planner keeps a 16-bit material ID and the finish beside it, `id | finish << 16`. That is the Workbench's own authored
+paint value, so nothing is converted on the way out: any catalogue material can be placed with any finish made for it. An ID
+that is not in the catalogue, or a finish that belongs to another material, is refused by name.
 
-`CyberWorldGenerator.generate_places()` returns Play as 16-bit paint values, the other planes as rectangles to paint in
+A style, module or override names its stock in one of four ways: a paint from the catalogue's list (`"concrete"`), a material
+by its canonical name (`"boiler-scale"`), a material by number (`256`), or a pair with a finish (`["boiler-scale", 81]`).
+
+`CyberWorldGenerator.generate_places()` returns Play as three bytes per cell (ID low, ID high, finish), the other planes as rectangles to paint in
 order, the districts and their anchors. An ordinary chunk request on the same recipe returns material IDs without looks.
 
 ## What are the limits?

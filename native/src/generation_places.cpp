@@ -1,4 +1,5 @@
 #include "cybersand/generation_places.hpp"
+#include "cybersand/material_finish.hpp"
 
 #include <algorithm>
 #include <bit>

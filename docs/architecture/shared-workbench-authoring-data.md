@@ -92,6 +92,9 @@ Only unmarked Setup paint fields and v1 map paint fields use the old
 invalid rectangles, truncated or extra bytes and unavailable generator
 inputs should leave the source file and current canvas untouched.
 
+A start also names the material catalogue in its liquid policy. Opening one from a listed older catalogue with the same liquids
+renews that name; see [older authored starts](liquid-solver-family-policy.md#older-authored-starts).
+
 ### Saved placement context
 
 A Studio save can include optional `paint_context` in the Setup dictionary.

@@ -30,8 +30,9 @@ this is done such recipes open with `--places=salt-coast` or through `Places.ins
 
 ## How should a saved map say which planner made it?
 
-`generate_places()` now returns `planner`, currently 3. The recipe does not store it. If the start keeps it, `Places.earlier()` can
-compare numbers instead of looking for a missing key, and warn for maps from version 2, which it does not today.
+The start's recipe carries it: `gen_places.places.planner`, currently 3. A start without the number is from version 1 or 2.
+`Places.earlier()` compares it, the native planner refuses a recipe that names another version, and a saved map is always opened
+from its cells, never planned again.
 
 ## Which persistence issue is known and left alone?
 

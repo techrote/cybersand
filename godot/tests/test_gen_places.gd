@@ -40,7 +40,7 @@ func run() -> void:
 
 func column(cells: PackedByteArray, width: int, x: int) -> PackedByteArray:
 	var out := PackedByteArray()
-	for y: int in Places.HEIGHT: out.append_array(cells.slice((y*width+x)*2,(y*width+x)*2+2))
+	for y: int in Places.HEIGHT: out.append_array(cells.slice((y*width+x)*3,(y*width+x)*3+3))
 	return out
 
 func values() -> void:
@@ -93,7 +93,14 @@ func values() -> void:
 	# The same bytes on Windows and Linux. A change here changes every saved recipe: raise kPlacesVersion with it.
 	var hash := HashingContext.new()
 	hash.start(HashingContext.HASH_SHA256)
-	hash.update(west.play)
+	# Taken over the older two-byte form, which every material here still fits, so it also proves that widening moved nothing.
+	var narrow := PackedByteArray()
+	narrow.resize(west.play.size()/3*2)
+	for i: int in west.play.size()/3:
+		if west.play[i*3+1] != 0: failures.append("the shipped kinds use only stock below 256")
+		narrow[i*2] = west.play[i*3]
+		narrow[i*2+1] = west.play[i*3+2]
+	hash.update(narrow)
 	check(hash.finish().hex_encode() == WEST,"the first stretch of seed 77 has changed")
 	for x: int in [512,700,1023]: check(column(west.play,1024,x) == column(both.play,1024,x-512),"column %d differs between two canvases" % x)
 	# What GEN could already do still lands on the plan, and only there.
@@ -102,7 +109,7 @@ func values() -> void:
 	composed["paths"] = [{"id":"cut","points":[[100,700],[400,700]],"width":10}]
 	var result := Places.generate(composed)
 	if check(not result.has("error") and result.composed_cells > 0,"composition over a plan / "+str(result.get("error",""))):
-		check(result.play.decode_u16((510*1024+620)*2) == 118 and result.play.decode_u16((700*1024+200)*2) == 0,"the override and the path show")
+		check(result.play.decode_u16((510*1024+620)*3) == 118 and result.play.decode_u16((700*1024+200)*3) == 0,"the override and the path show")
 		check(column(result.play,1024,900) == column(west.play,1024,900),"untouched columns keep their looks")
 
 func workbench() -> void:
@@ -139,7 +146,9 @@ func workbench() -> void:
 	if not await opened(serial): return
 	var name_: String = wb._name.text
 	check(name_ == "places-204%s-e1024" % name_.trim_prefix("places-204").trim_suffix("-e1024"),"named after seed and place / "+name_)
-	check(wb.applied.gen_places == Places.canonical(form.recipe()) and Setup.extent_of(wb.applied) == Vector2i(2048,1024),"the start remembers its recipe")
+	var asked_for: Dictionary = Places.canonical(form.recipe())
+	asked_for.places["planner"] = Places.PLANNER
+	check(wb.applied.gen_places == asked_for and Setup.extent_of(wb.applied) == Vector2i(2048,1024),"the start remembers its recipe")
 	check(Places.next_view(wb) and "Whole" in str(wb.message),"the first view shows everything / "+str(wb.message))
 	check(Places._seen.rows.size() >= 3 and Places._seen.rows.all(func(row: Array) -> bool: return Rect2i(0,0,2048,1024).encloses(row[1])),"every view lies on the canvas")
 	check(Places.next_view(wb) and "wide" in str(wb.message),"then a district / "+str(wb.message))
@@ -161,12 +170,14 @@ func workbench() -> void:
 	var moved := 0
 	var solid := 0
 	var kinds := {}             # from > to: how many, and the first of them
-	for i: int in range(0,made.size(),2):
-		if made[i] == stood[i]: continue
+	for i: int in range(0,made.size(),3):
+		var was := made.decode_u16(i)
+		var is_now := stood.decode_u16(i)
+		if was == is_now: continue
 		moved += 1
-		if made[i] != Setup.WATER and stood[i] != Setup.WATER: solid += 1
-		var kind := "%d>%d" % [made[i],stood[i]]
-		if not kinds.has(kind): kinds[kind] = [0,Vector2i((i/2)%2048,(i/2)/2048)]
+		if was != Setup.WATER and is_now != Setup.WATER: solid += 1
+		var kind := "%d>%d" % [was,is_now]
+		if not kinds.has(kind): kinds[kind] = [0,Vector2i((i/3)%2048,(i/3)/2048)]
 		kinds[kind][0] += 1
 	check(solid == 0,"%d solid cells changed by themselves / %s" % [solid,kinds])
 	check(moved < 1200,"%d cells of water moved in 240 turns / %s" % [moved,kinds])
@@ -190,10 +201,10 @@ func workbench() -> void:
 	if not await opened(serial): return
 	check(wb.applied.has("gen_places"),"the recipe came back")
 	var again: PackedByteArray = await plane()
-	check(again.decode_u16((at.y*2048+at.x)*2) == 118,"the Play edit came back")
+	check(again.decode_u16((at.y*2048+at.x)*3) == 118,"the Play edit came back")
 	check(wb.strata.layer_owner.material_at("scripted",Vector2i(1000,100)) == 118,"the rear edit came back")
 	var other := 0
-	for i: int in range(0,again.size(),2): if again[i] != stood[i]: other += 1
+	for i: int in range(0,again.size(),3): if again.decode_u16(i) != stood.decode_u16(i): other += 1
 	check(other > 0 and other < 600,"nothing else was generated again: %d cells differ" % other)
 
 func plane() -> PackedByteArray:

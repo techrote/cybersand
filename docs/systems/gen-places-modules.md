@@ -63,6 +63,8 @@ Put a document under `places.catalogue`. It lives in the recipe and travels with
         "rules": [{"id": "second-arm", "before": "bulwark", "module": "tower-crane", "on": "ground"}]}}}}}}}
 ```
 
+- A paint is a name from the paints list, any catalogue material by name or number, or a pair with one of its finishes:
+  `"concrete"`, `"boiler-scale"`, `256`, `["boiler-scale", 81]`.
 - A variant can `extends` any variant of any kind, then `tune` rules by id, `drop` some and add more. `replace` starts empty.
 - `when` limits a variant or a rule: `era`, `rock`, `depth`, `skyline`, `cladding`, `mixing`, `wear`, `water`, `relief`, `length`;
   for a variant also `bedrock` and `fall`, for a rule also `extent` of the socket.

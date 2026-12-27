@@ -281,7 +281,7 @@ static func picture(result: Dictionary) -> Image:
 	var small := Vector2i(size.x/step_,size.y/step_)
 	var image := Image.create(small.x,small.y,false,Image.FORMAT_RGB8)
 	var tones: Array[Color] = []
-	for id: int in 256: tones.append(Color.hex(Palette.BASE_RGBA8[id]) if id < Palette.BASE_RGBA8.size() else Color.BLACK)
+	for tone: int in Palette.BASE_RGBA8: tones.append(Color.hex(tone))
 	for id: String in ["background","effects","scripted"]:
 		var shade: float = {"background":0.45,"effects":0.5,"scripted":0.75}[id]
 		var rows: PackedInt32Array = result[id]
@@ -291,12 +291,14 @@ static func picture(result: Dictionary) -> Image:
 			image.fill_rect(Rect2i(from,to-from),look_tone(rows[i+4],tones).darkened(1.0-shade))
 	var cells: PackedByteArray = result.play
 	for y: int in small.y: for x: int in small.x:
-		var value := cells.decode_u16((y*step_*size.x+x*step_)*2)
+		var at := (y*step_*size.x+x*step_)*3
+		var value := CyberMaterialFinish.value(cells.decode_u16(at),cells[at+2])
 		if value != 0: image.set_pixel(x,y,look_tone(value,tones))
 	return image
 
 static func look_tone(value: int, tones: Array[Color]) -> Color:
-	return tones[value] if value < 256 else Color.hex(int(CyberMaterialFinish.ROWS[(value >> 8)-1][6]))
+	var finish := CyberMaterialFinish.finish_of(value)
+	return tones[CyberMaterialFinish.material_of(value)] if finish == CyberMaterialFinish.NONE else Color.hex(int(CyberMaterialFinish.ROWS[finish-1][6]))
 
 func _open() -> void:
 	if FileAccess.file_exists(saved_path()) and not _again.button_pressed:

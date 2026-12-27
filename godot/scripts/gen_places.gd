@@ -5,7 +5,10 @@ extends RefCounted
 ## formula. Opening a saved one never generates again, so nothing painted by hand can be drawn over.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
+const Baseline = preload("res://scripts/workbench_material_baseline.gd")
 const SCHEMA := 5
+## The planner of this build. A recipe is stamped with it when it is laid out, and only that planner continues it.
+const PLANNER := 3
 const HEIGHT := 1024
 const WIDTHS := [1024,2048,4096]
 # Key, name, what it is, and the ways of building it: key, name.
@@ -67,6 +70,7 @@ static func problem(value: Variant, extent := Vector2i.ZERO) -> String:
 	var places: Variant = value.get("places")
 	if not places is Dictionary or not Setup._integer(places.get("x"),-1000000,1000000) or not Setup._integer(places.get("width"),512,8192) or int(places.width)%64 != 0:
 		return "The stretch must start at a whole cell and be 512–8192 cells wide, in multiples of 64."
+	if places.has("planner") and not Setup._integer(places.planner,1,1000000): return "The planner is a whole number."
 	if places.has("districts") and not places.districts is Dictionary: return "Settled districts are a dictionary by district number."
 	if extent != Vector2i.ZERO and Vector2i(int(places.width),HEIGHT) != extent: return "The site plan and the canvas differ in size."
 	return ""
@@ -74,12 +78,13 @@ static func problem(value: Variant, extent := Vector2i.ZERO) -> String:
 static func canonical(value: Dictionary) -> Dictionary:
 	var result := value.duplicate(true)
 	for key: String in ["schema","seed"]: result[key] = int(result[key])
-	for key: String in ["x","width"]: result.places[key] = int(result.places[key])
+	for key: String in ["x","width","planner"]: if result.places.has(key): result.places[key] = int(result.places[key])
 	return result
 
 ## Recipes from before the planner chose by ground and period say nothing about them. Their maps open as saved; the land beside
 ## them would no longer meet them.
-static func earlier(value: Dictionary) -> bool: return value.has("places") and not value.places.has("skyline")
+## A start saved before recipes were stamped says nothing about its planner: it came from version 2 or 1, or from an unstamped 3.
+static func earlier(value: Dictionary) -> bool: return value.has("places") and int(value.places.get("planner",0)) != PLANNER
 
 static func title(rows: Array, key: String) -> String:
 	for row: Array in rows: if row[0] == key: return row[1]
@@ -99,7 +104,7 @@ static func places_catalogue(own: Dictionary = {}) -> Dictionary:
 static func label(value: Dictionary) -> String:
 	var land := canonical(value)
 	var x: int = land.places.x
-	land.places.erase("x")
+	for key: String in ["x","planner"]: land.places.erase(key)
 	var plain := recipe(int(land.seed),0,int(land.places.width))
 	plain.places.erase("x")
 	var mark := "" if JSON.stringify(land,"",true) == JSON.stringify(plain,"",true) else "-"+JSON.stringify(land,"",true).sha256_text().left(5)
@@ -116,7 +121,9 @@ static func generate(value: Dictionary) -> Dictionary:
 	if not ready.get("ok",false): return {"error":str(ready.get("error","GEN refused the recipe."))}
 	var result: Dictionary = generator.generate_places()
 	if not result.get("ok",false): return {"error":str(result.get("error","GEN refused the recipe."))}
+	if int(result.get("planner",0)) != PLANNER: return {"error":"The native library plans places with version %s, this Workbench expects %d." % [result.get("planner","?"),PLANNER]}
 	result["recipe"] = canonical(value)
+	result.recipe.places["planner"] = PLANNER
 	result["usec"] = Time.get_ticks_usec()-started
 	return result
 
@@ -141,12 +148,16 @@ static func start(result: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	hash.start(HashingContext.HASH_SHA256)
 	hash.update(result.play)
 	return {"layered":true,"setup":Setup.canonical_start(setup),"generated":{},"document":Document.canonical(document),
-		"baseline":{"schema":1,"extent":size,"cells":result.play,"sha256":hash.finish().hex_encode()}}
+		"baseline":{"schema":Baseline.VERSION,"extent":size,"cells":result.play,"sha256":hash.finish().hex_encode()}}
 
 static func install(wb: Control, result: Dictionary) -> bool:
 	if result.has("error"): return wb.refuse(str(result.error))
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy() if wb.applied.is_empty() else wb.session_policy()
 	var fresh: bool = wb.applied.is_empty()
+	# Going on along the strip from a map another planner laid out gives other land. Say so; never pass it off as the next stretch.
+	var here: Variant = wb.applied.get(Setup.GEN_PLACES)
+	if here is Dictionary and earlier(here) and int(here.seed) == int(result.recipe.seed):
+		result = result.merged({"beside":"Planner %d laid this out; the map you came from is older and does not meet it." % PLANNER})
 	if not wb.ensure_strata().load_document(start(result,policy)): return wb.refuse("Places refused: "+str(wb.message))
 	_present.call_deferred(wb,result,wb._pending_request_serial,fresh)
 	return true
@@ -160,7 +171,7 @@ static func _present(wb: Control, result: Dictionary, serial: int, _fresh: bool)
 	_seen = {"recipe":result.recipe.duplicate(true),"rows":views(result.districts,result.x,result.extent),"at":-1}
 	wb._name.text = label(result.recipe)
 	wb._set_view(Vector2(0,40),Vector2i(mini(1280,result.extent.x),720))
-	wb.message = "%s · %s. Every layer is ordinary terrain: paint, move, save." % [wb._name.text,summary(result)]
+	wb.message = "%s · %s. Every layer is ordinary terrain: paint, move, save.%s" % [wb._name.text,summary(result)," "+str(result.beside) if result.has("beside") else ""]
 
 ## The same framing on every map, so seeds can be compared: the whole stretch, then each district wide and close.
 ## The close one looks at what the district is about: its water, its crest or its shaft.

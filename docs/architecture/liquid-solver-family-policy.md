@@ -389,6 +389,18 @@ review under this page, not silent regeneration. The generated header is a
 native runtime input, so the published GDExtension runtimes need a
 source-matched rebuild as for any native edit.
 
+### Older authored starts
+
+A new solid material changes the catalogue digest, so every start saved before it would be refused although nothing about its
+liquids changed. When an authored file is opened, `Setup.decode_start()` therefore replaces the two digests in the parsed copy
+if, and only if, both belong to a build listed in `Setup.SAME_LIQUIDS`. Those are the catalogues of 167, 186, 198, 235, 238,
+255 and 302 materials, whose `kLiquidRows` are byte for byte the rows of today's 310. The decoder itself stays strict, and
+validates every assignment and parameter after the digests as before. Runtime packets, such as a PixelBoats voyage, are not
+renamed and are still refused.
+
+When the catalogue grows again without touching a liquid row, add the outgoing pair to the list. When a liquid row changes, empty
+the list. `test_gen_places_wide.gd` covers each listed build and an unknown one.
+
 ## Identities (owner-approved catalogue; Proposed encoding)
 
 | Family ID | Physics | Owner | Executes today |
@@ -679,7 +691,8 @@ has exactly one refusal:
 3. `catalogue_digest`, then `capability_matrix_digest`, each compared with the
    running build. Either mismatch is `stale_capability_matrix`, and `detail`
    names the digest. This check runs before any catalogue-dependent
-   interpretation;
+   interpretation. An authored start saved by a listed older build is renamed
+   before it gets here: see [older authored starts](#older-authored-starts);
 4. section structure: counts and block lengths in range, exact consumption
    (`malformed_policy`);
 5. per assignment: `unknown_material` (outside the catalogue or reserved 10),

@@ -1224,6 +1224,35 @@ static func upgrade_regions(regions: Variant) -> bool:
 	return true
 
 
+# A liquid policy names the material catalogue it was written against, and the
+# native decoder refuses any other: strictly, and it stays that way. Catalogues
+# that only gained solid stock have the same sixteen liquids, families and
+# variants, so an authored start from one of these builds means today exactly
+# what it meant then. Renew the name on the parsed copy; every assignment and
+# parameter after it is still validated natively. Never add a build here whose
+# liquid rows (kLiquidRows) differ. Runtime packets do not come this way.
+# Materials in the catalogue: catalogue digest + capability digest.
+const SAME_LIQUIDS := {
+	167:"762f1f670e865afb14fbe1bb3d39a6d2a3935b66c4748f5845ee124d576de9b8ed3dfdf861a2ab721bb329851eac2dbd1a9f88b0d2097b87beeaeab2e7368c14",
+	186:"44002c6d34f00228158d7b20bf39b7770c460d1ece62ab598a2fc085ff746cfa3b25b913130802fa005eb33db1cd9c8a15d1cddb7d14f995886b3bbf5f9c0216",
+	198:"ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257dc957ecf90e193e0ca861a52290630c7bcbdebf74f0bbe7d240f00ac8d3a02f92",
+	235:"008bbca36b6a1276b3835f2ce86786931c811ccd8f227cabe7c130960e2f335d8954ae3b85006c07509ba7caa6f264bb62449e5c0865f920da17d2e2265f1d43",
+	238:"12b73b66d44dfd357e94b12575279341b16d1d778026c84702c5524a3697d633d691892f5608600b276b21d26ccd279b12b1e8a2db4a4782df65d7f134a7602f",
+	255:"c0f86e7e9efebaee3f1fc95fae69e6542b0f948f5a5f9f098123e3f41614b2e0bcfcac9e516cfeaaa6694f4b622b787fdb2d67b35e2932f8a85f45e7e53df911",
+	302:"f84fe7e74557d002237092e3c89a97e789613df2ed8001b7c89854b48d6cf83f8f36add3c885184f4fc65eef733b324c25714b71a8133283d52122e200c54b4c",
+}
+
+static func renew_liquids(policy: Variant) -> void:
+	if not policy is Array or policy.size() < 19 or not ClassDB.class_exists(&"CyberDemoBridge"): return
+	var named := ""
+	for i: int in range(3,19):
+		if not _integer(policy[i],-2147483648,2147483647): return
+		named += "%08x" % (int(policy[i]) & 0xffffffff)
+	if named not in SAME_LIQUIDS.values(): return
+	var now: PackedInt32Array = ClassDB.instantiate(&"CyberDemoBridge").default_liquid_policy()
+	for i: int in range(3,19): policy[i] = now[i]
+
+
 # At every file boundary, consume the discriminator once on the parsed copy.
 # Only paint values carry finishes. Source selectors, art part IDs and actor
 # metadata already contain material IDs and retain their original meanings.
@@ -1235,6 +1264,7 @@ static func decode_start(setup: Variant) -> String:
 		setup.erase("paint_version")
 	elif not upgrade_stamps(setup.get("edits")) or not upgrade_regions(setup.get("gen_regions",[])):
 		return "Invalid legacy paint data."
+	renew_liquids(setup.get("liquid_policy"))
 	return validate(setup)
 
 

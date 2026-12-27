@@ -4,6 +4,7 @@
 //   left open; catalogue=FILE adds an author's document; dark=1 puts every light out; parts=1 lists what stands where.
 // places_planes --describe [FILE]      prints everything there is to build with
 #include "cybersand/generation_places.hpp"
+#include "cybersand/material_finish.hpp"
 
 #include <chrono>
 #include <cstdio>
@@ -66,20 +67,20 @@ int main(int argc, char** argv) try {
     }
     const auto done = std::chrono::steady_clock::now();
     std::cout << out << " raster ms " << std::chrono::duration<double, std::milli>(done - begin).count();
-    // Written as the Workbench on this branch reads it: ID in the low byte, look in the high one.
-    const auto narrow = [](Paint v) { if (id_of(v) > 255U) { std::cerr << "ID " << id_of(v) << " needs the wide format\n"; std::exit(3); } return static_cast<std::uint16_t>(id_of(v) | look_of(v) << 8U); };
-    std::vector<std::uint16_t> play;
-    play.reserve(planes[0].size());
-    for (const auto v : planes[0]) play.push_back(narrow(v));
-    std::ofstream(out + ".play", std::ios::binary).write(reinterpret_cast<const char*>(play.data()), static_cast<std::streamsize>(play.size() * 2));
+    // Written as the Workbench reads it: ID low, ID high, finish for Play; ID and finish << 16 for the rectangles behind it.
+    const auto known = [](Paint v) { if (!cybersand::material_finish::valid_value(v)) { std::cerr << "no such material and finish: " << id_of(v) << " / " << (v >> 16U) << '\n'; std::exit(3); } return v; };
+    std::vector<std::uint8_t> play;
+    play.reserve(planes[0].size() * 3);
+    for (const auto v : planes[0]) { (void)known(v); for (const unsigned at : {0U, 8U, 16U}) play.push_back(static_cast<std::uint8_t>(v >> at & 255U)); }
+    std::ofstream(out + ".play", std::ios::binary).write(reinterpret_cast<const char*>(play.data()), static_cast<std::streamsize>(play.size()));
     const char* names[] = {"", ".scripted.rects", ".effects.rects", ".background.rects"};
     for (std::size_t p = 1; p < kPlanes; ++p) {
         auto r = rectangles(planes[p], w, kDepth);
-        for (auto& q : r) q.paint = narrow(q.paint);
+        for (const auto& q : r) (void)known(q.paint);
         std::cout << (p == 1 ? " rects" : "/") << ' ' << r.size();
         std::ofstream(out + names[p], std::ios::binary).write(reinterpret_cast<const char*>(r.data()), static_cast<std::streamsize>(r.size() * sizeof(Rectangle)));
     }
-    std::ofstream(out + ".meta.json") << "{\"w\":" << w << ",\"h\":" << kDepth << ",\"depth\":{\"scripted\":0,\"effects\":0.2,\"background\":0.8},\"fog\":0.25}";
+    std::ofstream(out + ".meta.json") << "{\"paint\":2,\"w\":" << w << ",\"h\":" << kDepth << ",\"depth\":{\"scripted\":0,\"effects\":0.2,\"background\":0.8},\"fog\":0.25}";
     for (const auto& d : plan.districts(x, x + w)) std::cout << "\n  " << d.index << ' ' << d.kind << ' ' << d.variant << ' ' << era_name(d.era) << ' ' << d.x0 << ".." << d.x1 << " ground " << d.y0 << ".." << d.y1;
     std::cout << '\n';
     if (list) for (const auto& p : plan.parts(x, x + w)) std::cout << "    " << p.id << ' ' << p.module << " on " << p.on << ' ' << p.x << ',' << p.y << ' ' << p.width << 'x' << p.height << (p.bearing.empty() ? "" : " bears " + std::to_string(p.bearing[0].x) + "," + std::to_string(p.bearing[0].y)) << (p.cover.empty() ? "" : " cover " + std::to_string(p.cover[0].x) + "," + std::to_string(p.cover[0].y)) << '\n';
