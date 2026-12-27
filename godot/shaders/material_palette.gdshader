@@ -232,8 +232,8 @@ int sampled_material_id(vec2 pixel, bool previous_snapshot) {
 	// Relief reads the same snapshot as the material being shaded, so the old
 	// side of a crossfade keeps its own neighbourhood. Same four reads.
 	float stored = previous_snapshot
-		? textureLod(previous_world_texture, world_uv, 0.0).r
-		: textureLod(current_world_texture, world_uv, 0.0).r;
+		? unpack_material(textureLod(previous_world_texture, world_uv, 0.0)).r
+		: unpack_material(textureLod(current_world_texture, world_uv, 0.0)).r;
 	return int(floor(stored * 255.0 + 0.5));
 }
 
