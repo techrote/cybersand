@@ -4814,7 +4814,7 @@ func _apply_finishes(snapshot: CyberSimulationSnapshot) -> void:
 	var size: Vector2i = world_extent
 	var plane: PackedByteArray = snapshot.finish_plane
 	var usable: bool = not plane.is_empty()
-	if usable and plane.size() != size.x*size.y: return # another canvas size; take it once installed
+	if usable and (snapshot.finish_extent != size or plane.size() != size.x*size.y): return # another canvas; take it once installed
 	_finish_serial = snapshot.finish_serial
 	# A new texture each time: caches compare texture identity, never its bytes.
 	if usable: world_shader.set_shader_parameter("finish_texture",

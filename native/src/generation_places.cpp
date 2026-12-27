@@ -1,0 +1,241 @@
+#include "cybersand/generation_places.hpp"
+
+#include <algorithm>
+#include <bit>
+#include <cmath>
+#include <initializer_list>
+#include <stdexcept>
+#include <utility>
+
+namespace cybersand::generation::places {
+namespace {
+#include "generation_places_canvas.inc"
+
+constexpr int kStride = 1360;      // average length of a district before scale
+constexpr int kStorey = 46;
+
+struct Ctrl { double x, y, rough; };                   // natural ground passes through these
+struct Grade { int x0, x1; double a, b; };             // ground is cut or filled to this line
+struct Site {
+    int64_t k = 0;
+    uint64_t seed = 0;
+    Family family = Family::Wild;
+    Era era = Era::Masonry;
+    int x0 = 0, x1 = 0, y0 = 0, y1 = 0;
+    bool right = true;                                 // the ground falls to the right
+    std::vector<Ctrl> nat;
+    std::vector<Grade> grade;
+    std::vector<Anchor> anchors;
+    [[nodiscard]] int len() const noexcept { return x1 - x0; }
+    [[nodiscard]] int top() const noexcept { return std::min(y0, y1); }
+    [[nodiscard]] int toe() const noexcept { return std::max(y0, y1); }
+};
+
+struct Land;                                           // sites of one window and everything asked of the ground
+void plan_waterworks(const Settings&, Site&);
+void plan_hillside(const Settings&, Site&);
+void plan_buried(const Settings&, Site&);
+void plan_wild(const Settings&, Site&);
+
+int bound(const Settings& s, int64_t k) {              // where district k begins
+    const double step = kStride * s.scale;
+    return R(static_cast<double>(k) * step + (unit(hash(s.seed, k, 0, 1)) - 0.5) * step * 0.30);
+}
+template<std::size_t N> int weighted(const std::array<double, N>& w, uint64_t h, int skip_a = -1, int skip_b = -1) {
+    double sum = 0;
+    int only = -1, count = 0;
+    for (std::size_t i = 0; i < N; ++i) if (w[i] > 0) { only = static_cast<int>(i); ++count; if (static_cast<int>(i) != skip_a && static_cast<int>(i) != skip_b) sum += w[i]; }
+    if (count == 1) return only;
+    if (sum <= 0) { skip_b = -1; for (std::size_t i = 0; i < N; ++i) if (static_cast<int>(i) != skip_a) sum += w[i]; }
+    double at = unit(h) * sum;
+    for (std::size_t i = 0; i < N; ++i) {
+        if (static_cast<int>(i) == skip_a || static_cast<int>(i) == skip_b || w[i] <= 0) continue;
+        only = static_cast<int>(i);
+        if ((at -= w[i]) < 0) break;
+    }
+    return only;
+}
+// Even districts choose freely; odd ones avoid both neighbours. No district has to know the whole strip.
+template<std::size_t N> int choose(const std::array<double, N>& w, uint64_t seed, int64_t k, uint64_t lane) {
+    const auto pick = [&](int64_t e) { return weighted(w, hash(seed, e, 0, lane)); };
+    return (k & 1) == 0 ? pick(k) : weighted(w, hash(seed, k, 0, lane), pick(k - 1), pick(k + 1));
+}
+bool falls_right(const Settings& s, int64_t k) {
+    // Hillsides beside hillsides alternate, so slopes meet as ridges and valleys instead of one endless stair.
+    return ((k & 1) != 0) == ((hash(s.seed, 0, 0, 4) & 1U) != 0);
+}
+int height_at(const Settings& s, int64_t k) {          // ground height where district k-1 meets district k
+    const auto left = static_cast<Family>(choose(s.families, s.seed, k - 1, 2)), here = static_cast<Family>(choose(s.families, s.seed, k, 2));
+    const double j = unit(hash(s.seed, k, 0, 5)) - 0.5;
+    const bool hill_left = left == Family::Hillside, hill_here = here == Family::Hillside;
+    if (hill_left || hill_here) {
+        const bool high = hill_here ? falls_right(s, k) : !falls_right(s, k - 1);
+        return R(470 + (high ? -165 : 165) * s.relief + j * 60);
+    }
+    return R(440 + j * 150 * s.relief);
+}
+
+Site make_site(const Settings& s, int64_t k) {
+    Site t;
+    t.k = k;
+    t.seed = hash(s.seed, k, 0, 9);
+    t.family = static_cast<Family>(choose(s.families, s.seed, k, 2));
+    t.era = static_cast<Era>(choose(s.eras, s.seed, k, 3));
+    t.x0 = bound(s, k); t.x1 = bound(s, k + 1);
+    t.y0 = height_at(s, k); t.y1 = height_at(s, k + 1);
+    t.right = t.family == Family::Hillside ? falls_right(s, k) : t.y0 <= t.y1;
+    t.nat = {{static_cast<double>(t.x0), static_cast<double>(t.y0), 1.0}, {static_cast<double>(t.x1), static_cast<double>(t.y1), 1.0}};
+    switch (t.family) {
+    case Family::Waterworks: plan_waterworks(s, t); break;
+    case Family::Hillside: plan_hillside(s, t); break;
+    case Family::Buried: plan_buried(s, t); break;
+    case Family::Wild: plan_wild(s, t); break;
+    }
+    return t;
+}
+
+struct Land {
+    const Settings& s;
+    std::vector<Site> sites;
+    Land(const Settings& settings, int x0, int x1) : s(settings) {
+        auto k = static_cast<int64_t>(std::floor(static_cast<double>(x0) / (kStride * s.scale))) - 2;
+        while (bound(s, k + 1) <= x0) ++k;
+        for (--k; bound(s, k) < x1 + 1; ++k) sites.push_back(make_site(s, k));
+        sites.push_back(make_site(s, k));
+    }
+    [[nodiscard]] const Site& site(int x) const noexcept {
+        for (const auto& t : sites) if (x < t.x1) return t;
+        return sites.back();
+    }
+    [[nodiscard]] double lift(double x) const noexcept {     // unevenness of open ground
+        return noise1(s.seed, x, 310, 20) * 17 + noise1(s.seed, x, 96, 21) * 7 + noise1(s.seed, x, 23, 22) * 2.2;
+    }
+    [[nodiscard]] int natural(int x) const noexcept {
+        const auto& t = site(x);
+        const auto& q = t.nat;
+        std::size_t i = 0;
+        while (i + 2 < q.size() && x >= q[i + 1].x) ++i;
+        const auto slope = [&](std::size_t j) {
+            if (j == 0) return (unit(hash(s.seed, t.k, 0, 6)) - 0.5) * 0.35;
+            if (j + 1 == q.size()) return (unit(hash(s.seed, t.k + 1, 0, 6)) - 0.5) * 0.35;
+            const double a = (q[j].y - q[j - 1].y) / (q[j].x - q[j - 1].x), b = (q[j + 1].y - q[j].y) / (q[j + 1].x - q[j].x);
+            return a * b <= 0 ? 0.0 : 2 * a * b / (a + b);
+        };
+        const double w = q[i + 1].x - q[i].x, u = clamp01((x - q[i].x) / w), u2 = u * u, u3 = u2 * u;
+        const double y = (2 * u3 - 3 * u2 + 1) * q[i].y + (u3 - 2 * u2 + u) * w * slope(i) + (3 * u2 - 2 * u3) * q[i + 1].y + (u3 - u2) * w * slope(i + 1);
+        return R(y + lift(x) * mixd(q[i].rough, q[i + 1].rough, u));
+    }
+    [[nodiscard]] int finished(int x) const noexcept {
+        const auto& t = site(x);
+        for (auto g = t.grade.rbegin(); g != t.grade.rend(); ++g)
+            if (x >= g->x0 && x < g->x1) return R(mixd(g->a, g->b, (x - g->x0) / static_cast<double>(g->x1 - g->x0)));
+        return natural(x);
+    }
+    // Soil lies thick in hollows and thin on steep ground.
+    [[nodiscard]] int soil(int x) const noexcept {
+        const int steep = std::abs(natural(x + 24) - natural(x - 24));
+        return std::max(9, R(30 + noise1(s.seed, x, 170, 23) * 14 - steep * 0.35));
+    }
+    [[nodiscard]] int rock(int x) const noexcept { return natural(x) + soil(x) + 6; }     // where a footing can bear
+    [[nodiscard]] P geology(int x, int y, int ground, int cover) const noexcept;
+};
+#include "generation_places_ground.inc"
+#include "generation_places_parts.inc"
+#include "generation_places_waterworks.inc"
+#include "generation_places_hillside.inc"
+#include "generation_places_buried.inc"
+#include "generation_places_wild.inc"
+#include "generation_places_far.inc"
+} // namespace
+
+struct Plan::Impl { Settings settings; uint64_t fingerprint = 0; };
+
+Plan::Plan(const Settings& s) : impl_(std::make_unique<Impl>()) {
+    const auto need = [](bool ok, const char* why) { if (!ok) throw std::invalid_argument(why); };
+    const auto in = [](double v, double a, double b) { return std::isfinite(v) && v >= a && v <= b; };
+    need(in(s.relief, 0.5, 1.5), "places relief must be 0.5 to 1.5");
+    need(in(s.scale, 0.75, 1.5), "places scale must be 0.75 to 1.5");
+    need(in(s.wear, 0, 1), "places wear must be 0 to 1");
+    need(in(s.cladding, 0, 1), "places cladding must be 0 to 1");
+    need(in(s.water, 0, 1), "places water must be 0 to 1");
+    double f = 0, e = 0;
+    for (const auto v : s.families) { need(in(v, 0, 100), "a places family weight must be 0 to 100"); f += v; }
+    for (const auto v : s.eras) { need(in(v, 0, 100), "a places era weight must be 0 to 100"); e += v; }
+    need(f > 0, "places needs at least one family");
+    need(e > 0, "places needs at least one era");
+    impl_->settings = s;
+    uint64_t h = mix(kPlacesVersion);
+    const auto add = [&](double v) { h = mix(h ^ std::bit_cast<uint64_t>(v == 0 ? 0.0 : v)); };
+    h = mix(h ^ s.seed);
+    for (const auto v : s.families) add(v);
+    for (const auto v : s.eras) add(v);
+    add(s.relief); add(s.scale); add(s.wear); add(s.cladding); add(s.water);
+    impl_->fingerprint = h;
+}
+Plan::~Plan() = default;
+Plan::Plan(Plan&&) noexcept = default;
+Plan& Plan::operator=(Plan&&) noexcept = default;
+const Settings& Plan::settings() const noexcept { return impl_->settings; }
+std::uint64_t Plan::fingerprint() const noexcept { return impl_->fingerprint; }
+
+std::vector<District> Plan::districts(int x0, int x1) const {
+    if (x0 >= x1 || x0 < -kReach || x1 > kReach) throw std::invalid_argument("places window is empty or out of reach");
+    std::vector<District> out;
+    for (const auto& t : Land(impl_->settings, x0, x1).sites) {
+        if (t.x1 <= x0 || t.x0 >= x1) continue;
+        out.push_back({t.k, t.family, t.era, t.x0, t.x1, t.y0, t.y1, t.right, static_cast<std::uint32_t>(t.seed), t.anchors});
+    }
+    return out;
+}
+int Plan::natural_ground(int x) const { return Land(impl_->settings, x, x + 1).natural(x); }
+int Plan::finished_ground(int x) const { return Land(impl_->settings, x, x + 1).finished(x); }
+
+std::array<std::vector<Paint>, kPlanes> Plan::raster(const RectI64& r) const {
+    if (r.width < 1 || r.height < 1 || r.width > 8192 || r.width * r.height > kMaxCells || r.x < -kReach || r.x + r.width > kReach ||
+        r.y < 0 || r.y + r.height > kDepth) throw std::invalid_argument("places window is empty, too large or out of reach");
+    Canvas c(r);
+    const Land land(impl_->settings, c.x0 - 64, c.x0 + c.w + 64);
+    draw_far(land, c);
+    draw_ground(land, c);
+    for (const auto& t : land.sites) switch (t.family) {
+    case Family::Waterworks: draw_waterworks(land, t, c); break;
+    case Family::Hillside: draw_hillside(land, t, c); break;
+    case Family::Buried: draw_buried(land, t, c); break;
+    case Family::Wild: draw_wild(land, t, c); break;
+    }
+    dress_ground(land, c);
+    return std::move(c.a);
+}
+
+std::vector<Rectangle> rectangles(std::span<const Paint> cells, int w, int h) {
+    if (w < 1 || h < 1 || cells.size() != static_cast<std::size_t>(w) * static_cast<std::size_t>(h)) throw std::invalid_argument("rectangles need a complete plane");
+    std::vector<Rectangle> out;
+    std::vector<std::uint8_t> done(cells.size(), 0);
+    const auto at = [&](int x, int y) { return static_cast<std::size_t>(y) * static_cast<std::size_t>(w) + static_cast<std::size_t>(x); };
+    for (int y = 0; y < h; ++y) for (int x = 0; x < w; ++x) {
+        const auto i = at(x, y);
+        const auto v = cells[i];
+        if (v == 0 || done[i]) continue;
+        // Try growing right first and down first; keep the larger.
+        const auto free_ = [&](int a, int b) { const auto j = at(a, b); return cells[j] == v && !done[j]; };
+        int w1 = 1, h1 = 1, w2 = 1, h2 = 1;
+        while (x + w1 < w && free_(x + w1, y)) ++w1;
+        for (bool ok = true; ok && y + h1 < h; h1 += ok) for (int q = 0; q < w1 && ok; ++q) ok = free_(x + q, y + h1);
+        while (y + h2 < h && free_(x, y + h2)) ++h2;
+        for (bool ok = true; ok && x + w2 < w; w2 += ok) for (int q = 0; q < h2 && ok; ++q) ok = free_(x + w2, y + q);
+        const bool first = static_cast<int64_t>(w1) * h1 >= static_cast<int64_t>(w2) * h2;
+        const int rw = first ? w1 : w2, rh = first ? h1 : h2;
+        for (int q = 0; q < rh; ++q) std::fill_n(done.begin() + static_cast<std::ptrdiff_t>(at(x, y + q)), rw, std::uint8_t{1});
+        out.push_back({x, y, rw, rh, v});
+    }
+    return out;
+}
+const char* family_name(Family f) noexcept {
+    constexpr std::array<const char*, kFamilies> n{"waterworks", "hillside", "buried", "wild"};
+    return n[static_cast<std::size_t>(f)];
+}
+const char* era_name(Era e) noexcept {
+    constexpr std::array<const char*, kEras> n{"masonry", "civic", "concrete"};
+    return n[static_cast<std::size_t>(e)];
+}
+} // namespace cybersand::generation::places
