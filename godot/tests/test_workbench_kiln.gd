@@ -103,15 +103,19 @@ func exercise() -> bool:
 	var old: int = host.last_uploaded_world_generation
 	var nav: Control = ui.navigator
 	if not check(nav.restore_button.is_visible_in_tree() and nav._isolate.text == "Show tools","Reset and tool recovery have distinct buttons"): return false
+	var origin: Vector2 = host.camera_origin
+	var extent: Vector2i = host.current_view_size
 	nav.restore_button.pressed.emit()
 	if not await until(func() -> bool: return still() and old!=host.last_uploaded_world_generation,"New start"): return false
 	if not check(native_tick()==0 and host.paused,"Reset the simulation clock and pause"): return false
+	if not check(host.current_view_size==extent and host.camera_origin.is_equal_approx(origin),"Restore keeps comparison framing"): return false
+	await capture("reset-overview")
 	if not check(ui.paint_editor.commit_cells(PackedInt32Array([479,220,303,479,221,303]),"Repair kiln shelf"),"Patch with stock"): return false
 	if not await until(still,"Apply two-cell repair"): return false
 	if not check(ui.toggle_pause(),"Re-fire"): return false
 	if not await until(func() -> bool: return native_tick()>=550,"Heat crosses repair"): return false
 	if not check(ui.toggle_pause(),"Inspect repair"): return false
 	if not await until(still,"Repaired line"): return false
-	await frame_view("repaired","overview")
+	await capture("repaired-overview")
 	await report_rows()
 	return check(receipts[7].oil==0 and receipts[8].water>0,"Repaired feed fires while the wet control holds")

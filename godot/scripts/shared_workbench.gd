@@ -2488,7 +2488,13 @@ func restore_start() -> bool:
 		if not _generated_active.is_empty() or not _material_baseline.is_empty():
 			return refuse("Native owner failed. Save the settled authored start, then restart the application and Load it.")
 		return host.workbench_restart(authored_start(),{},{},true,_name.text,_carried())
-	return apply(authored_start(),false,0,false,false,_generated_active,_material_baseline,false,{},{},true,{},{},true)
+	# Keep the author's comparison frame for an actor-free reset in this
+	# same World. Loads, pilot starts and mechanical rebuilds own their views.
+	var frame := {"origin":host.camera_origin,"size":host.current_view_size}
+	var keep_frame: bool = applied.actors.is_empty() and _applied_camera_mode != 1
+	var accepted := apply(authored_start(),false,0,false,false,_generated_active,_material_baseline,false,{},{},true,{},{},true)
+	if accepted and keep_frame: _saved_view = frame
+	return accepted
 
 func apply_settings() -> bool:
 	if not _editable(): return false
