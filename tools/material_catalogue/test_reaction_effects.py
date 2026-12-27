@@ -68,9 +68,16 @@ class ReactionEffectsValidationTests(unittest.TestCase):
                 self.assertEqual(normalized, candidate)
                 self.assertTrue(full["native"]["capabilities"][material]["pair_participant"])
                 rule["effects"]["first"] = {"kind": "set_state", "state_b": 1}
-                with self.assertRaisesRegex(lab.LabError, "no supported register contract"):
+                if material in (242, 243):
+                    # Felt Board and Pitch Pine use the existing burn timer.
                     effects.validate_rule(rule, self.native, "/reaction")
-        for material in (10, lab.compiler.CURRENT_MATERIAL_COUNT, 255, -1, True):
+                    rule["effects"]["first"]["state_b"] = 256
+                    with self.assertRaises(lab.LabError):
+                        effects.validate_rule(rule, self.native, "/reaction")
+                else:
+                    with self.assertRaisesRegex(lab.LabError, "no supported register contract"):
+                        effects.validate_rule(rule, self.native, "/reaction")
+        for material in (10, lab.compiler.CURRENT_MATERIAL_COUNT, 65535, -1, True):
             _, rule = salt_candidate()
             rule["second"] = rule["second_product"] = material
             with self.subTest(invalid=material), self.assertRaises(lab.LabError):
