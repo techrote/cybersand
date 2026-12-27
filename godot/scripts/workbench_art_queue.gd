@@ -4,8 +4,7 @@ extends RefCounted
 ## never launches anything, parses model geometry or acquires a World.
 
 const MODELS := {"terra":"gpt-5.6-terra","astra":"gpt-6-astra"}
-# Same editable source budget as workbench_art_parts_request.gd. The contact
-# sheet has up to three independently receipted sources.
+# Per editable reply, as in workbench_art_parts_request.gd. A plan may span many review pages.
 const SOURCE_BYTES := 2 * 1024 * 1024
 var _launch := {"ok":true,"state":"idle","error":"","pid":-1}
 
@@ -29,7 +28,7 @@ static func _valid(batch: String, tier: String, plan: Dictionary) -> bool:
 	if not is_same(plan.get("batch",batch),batch) or not is_same(plan.get("tier",tier),tier): return false
 	if not _natural(plan.get("lanes")) or plan.lanes<1: return false
 	if plan.has("request_cap") and (not _natural(plan.request_cap) or plan.request_cap<1): return false
-	if not plan.get("jobs") is Array or plan.jobs.size() not in [1,2,3]: return false
+	if not plan.get("jobs") is Array or plan.jobs.is_empty(): return false
 	var seen := {}
 	for job: Variant in plan.jobs:
 		if not job is Dictionary or not safe_name(job.get("id")) or seen.has(job.id.to_lower()): return false
@@ -94,7 +93,7 @@ static func _fail(reason: String) -> Dictionary:
 
 
 static func write_plan(batch: String, tier: String, plan: Dictionary) -> Dictionary:
-	if not _valid(batch,tier,plan): return _fail("Check the batch, tier, model, lane count and one to three uniquely named jobs.")
+	if not _valid(batch,tier,plan): return _fail("Check the batch, tier, model, lane count and unique job names.")
 	var path := _path(batch,tier)
 	var digest := _canonical(batch,tier,plan)
 	if FileAccess.file_exists(path):
@@ -112,7 +111,7 @@ static func write_plan(batch: String, tier: String, plan: Dictionary) -> Diction
 	return {"ok":true,"error":"","batch":batch,"tier":tier,"path":path,"sha256":digest}
 
 
-func submit(batch: String, tier: String, plan: Dictionary) -> Dictionary:
+func submit(batch: String, tier: String, plan: Dictionary, before_launch: Callable = Callable()) -> Dictionary:
 	if poll().state=="submitting": return _fail("Waiting for the previous submission to be acknowledged.")
 	if not _valid(batch,tier,plan): return _fail("Check the batch name, tier, model and jobs.")
 	if OS.get_name()!="Windows": return _fail("Live submission requires the installed Windows ArtGen queue.")
@@ -123,6 +122,9 @@ func submit(batch: String, tier: String, plan: Dictionary) -> Dictionary:
 		return _fail("Batch name already used. Check its results or choose a new name.")
 	var saved := write_plan(batch,tier,plan)
 	if not saved.ok: return saved
+	if before_launch.is_valid():
+		var error: String = before_launch.call(saved)
+		if not error.is_empty(): return _fail(error)
 	return _start(tool,saved)
 
 
@@ -183,6 +185,9 @@ static func _job(folder: String, plan: Dictionary, job: Dictionary, done: Dictio
 		return _finish(row,"rejected","Missing or invalid receipt state.")
 	if api.get("uncertain",false) or api.get("state")=="uncertain":
 		return _finish(row,"uncertain","Dispatch uncertain. Check the queue before resubmitting.")
+	if api.state in ["failed","error","terminal_error"]: return _finish(row,"failed","Queue reported %s."%api.state)
+	if not settled and api.state in ["queued","running","in_flight"]:
+		return _finish(row,"queued" if api.state=="queued" else "running","")
 	if api.get("state")=="incomplete": return _finish(row,"incomplete","The model did not finish this reply.")
 	if api.get("state")!="completed": return _finish(row,"rejected","Queue reported %s."%str(api.get("state","an unknown state")))
 	for key: String in ["model","provider_id"]:
@@ -215,7 +220,7 @@ static func inspect(batch: String, tier: String, plan: Dictionary = {}, root: St
 	var digest := _canonical(batch,tier,plan)
 	var file := folder.path_join("plan.json")
 	var result := {"ok":true,"error":"","state":"waiting","batch":batch,"tier":tier,"status":{},
-		"plan":plan,"sha256":digest,"plan_file_sha256":"","jobs":[]}
+		"plan":plan,"sha256":digest,"plan_file_sha256":"","jobs":[],"settled":false}
 	if not FileAccess.file_exists(file): return result
 	if remote.is_empty() or _canonical(batch,tier,remote)!=digest:
 		return _fail("Queue plan differs from the reviewed request. Check the batch name and original brief.")
@@ -235,7 +240,7 @@ static func inspect(batch: String, tier: String, plan: Dictionary = {}, root: St
 	var done := {}
 	var settled := FileAccess.file_exists(folder.path_join("done.json"))
 	if settled:
-		var records: Variant = _json(folder.path_join("done.json"))
+		var records: Variant = _json(folder.path_join("done.json"),4*SOURCE_BYTES)
 		if not records is Array: return _fail("Unreadable done.json.")
 		var ids := {}
 		for job: Dictionary in plan.jobs: ids[job.id] = true
@@ -243,10 +248,18 @@ static func inspect(batch: String, tier: String, plan: Dictionary = {}, root: St
 			if not record is Dictionary or not record.get("id") is String or not ids.has(record.id) or done.has(record.id):
 				return _fail("Unknown or duplicate final job receipt.")
 			done[record.id] = record
+	result.settled = settled
 	result.state = "complete" if settled else str(status.get("state",waiting))
 	for job: Dictionary in remote.jobs:
 		var row := _job(folder,remote,job,done,settled,waiting)
 		result.jobs.append(row)
 		if settled and row.state!="completed": result.state = row.state
-	if not settled and result.state=="complete": result.state = "waiting"
+	if not settled:
+		if result.state=="complete": result.state = "waiting"
+		# Counts identify individual jobs only if all remaining jobs share a state.
+		var pending: Array = result.jobs.filter(func(row: Dictionary) -> bool: return row.state in ["queued","waiting","running"])
+		for row: Dictionary in pending:
+			if row.state!="waiting": continue
+			if status.get("queued")==pending.size(): row.state = "queued"
+			elif status.get("in_flight")==pending.size(): row.state = "running"
 	return result

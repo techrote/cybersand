@@ -110,7 +110,7 @@ func drive() -> void:
 	put(folder+"/done.json",[receipt,cut])
 	put(folder+"/jobs/lift-b/api.json",cut)
 	fetched = Queue.inspect(batch,"astra",{},root_path)
-	check(fetched.jobs[1].state=="rejected" and fetched.jobs[1].reply.is_empty(),"Reject failed receipt despite available text")
+	check(fetched.jobs[1].state=="failed" and fetched.jobs[1].reply.is_empty(),"Distinguish failed job from malformed data")
 	snapshot.jobs[1].id = job.id.to_upper()
 	put(folder+"/plan.json",snapshot)
 	check(Queue.read_plan(batch,"astra",root_path).is_empty(),"Reject aliased Windows names")
