@@ -103,7 +103,7 @@ class BridgeTests(unittest.TestCase):
             rows = [struct.unpack("<HBB", raw[86+i*4:90+i*4]) for i in range(count)]
             header = ("kCatalogueDigest{" + ",".join(f"0x{x:02x}" for x in raw[20:52]) + "};\n" +
                       "kCapabilityMatrixDigest{" + ",".join(f"0x{x:02x}" for x in raw[52:84]) + "};\n" +
-                      f"kMaterialDescriptorCount = {132 if historical else 238};\n" +
+                      f"kMaterialDescriptorCount = {132 if historical else 310};\n" +
                       f"array<LiquidRow, {count}> kLiquidRows{{\n" +
                       "\n".join(f'{{{material}, {1 if material == 3 else family}, "name"' for material, family, _ in rows))
             self.assertEqual(select_domain(header), domain)
