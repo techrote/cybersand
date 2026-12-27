@@ -10,6 +10,62 @@ related-documents: [../architecture/shared-workbench-authoring-data.md, ../refer
 
 # Direct art batches — WB-ART-002 Stage 1
 
+## How can I generate and combine editable parts?
+
+On paused Play, **Select** a rectangle and open **Paint → Parts + art →
+Batch**. Alternatively, set **Focus** and **Protect** in **Art batches** and
+choose **Local batch**. The contact sheet reads this area and a one-cell
+border through PAINT. It uses local rules and never sends a provider request.
+
+* Select **Flywheel**, **Condenser** or **Rail portal**. Choose a palette,
+  mirror direction and seed. **Clear** reserves bottom rows, useful for a
+  route beneath a machine. Leave at least 40 × 28 usable cells within the
+  128 × 128 Patterns footprint. The two couplings follow adjacent metal or
+  pipe heights where available. **Generate 3** shares the footprint and
+  part names across variants.
+* **Import** in Parts + art accepts an array of independent editable
+  assets in the Brief schema. Select a **Source** in Batch and press
+  **Compare** to group up to three with identical briefs and part order.
+  A source can also come from Direct JSON Stage. **Copy source** preserves
+  each original material rectangle, order and identity.
+* Pick an entire column, then change any part to A, B, C or Off. Orange
+  hatching flags occupied and protected cells. The sheet uses catalogue
+  colours. **Try in Play** shows the mix under the actual world lights.
+  Switch to **Current** and back to **Proposed**, then **Adopt** to paint.
+  **Reject** is a profile decision. The generator cannot change that vote.
+* To touch up placed art, select its original location, choose its source
+  in Parts + art, check the affected components and reopen Batch.
+  **Repair checked** offers Replate, Relight and Edge trim. Choose one or
+  mix the repaired components. The final Play preview verifies each change
+  before adoption. For an independent model repair, use **Brief** and
+  **Import** on its parent instead.
+
+The generator in `workbench_art_foundry.gd` records its procedural identity,
+seed, settings, ports and context hash. The source of a mixed part includes
+its input ID, run and content digest. Adopted `art_receipts` optionally retain
+`sources` (ordered editable planes and ancestors) and `placed` (local runs
+actually placed or carried forward). Existing documents need neither field.
+New local designs fill gaps. In-place local repair checks the latest matching
+placement, its exact parent, the topmost adopted part, stored values, removal,
+current locks and doorway protections. A manually repainted identical value
+is indistinguishable, so protect such cells explicitly. Compound cells are
+outside these art planes. A changed target invalidates the contact sheet.
+Undo removes the placement and its receipt in one PAINT transaction. The
+usual setup budget applies to the complete provenance before painting.
+
+On 27 December 2026, Windows x64 with Godot 4.7, Vulkan Forward+ and TITAN
+RTX, `test_workbench_local_batch.gd` passed 52 scripted checks at 1280 × 720.
+The art source was `5b3e828edf` with concurrent material work and native
+`79940aaa03cbafa4904a9e010957bf1be933082ed31b3e38e6d23c3598f7cd74`.
+Run Godot with `--path godot -s res://tests/test_workbench_local_batch.gd`
+and an isolated profile. The test uses the existing operation watchdog and
+a fresh 512 × 512 canvas. It combines three variations, protects a cutout
+and two pipe couplings, rejects a repair, keeps a later manual brush mark,
+undoes, redoes and verifies cells and source records after reopening.
+An independent editable fixture array exercises Import, Compare and a
+stale target. There was no paid batch, independent human review or gallery
+submission.
+
 ## How do I review a Direct JSON batch before drawing?
 
 On paused Play in **Saltline**, open **Art batches → Direct JSON**. Set **Focus**
