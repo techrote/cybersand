@@ -87,6 +87,7 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	setup.brush = 4
 	if row.has("gen_regions"): setup.gen_regions = row.gen_regions.duplicate(true)
 	if row.has("art_receipts"): setup.art_receipts = row.art_receipts.duplicate(true)
+	if row.has("gen_places"): setup[Setup.GEN_PLACES] = preload("res://scripts/gen_places.gd").canonical(row.gen_places)      # which recipe it began as
 	for a: Dictionary in row.actors:
 		var actor: Dictionary = Setup.instance(str(a.model),setup.actors.size()+1,Vector2(a.x,a.y))
 		hand_over(actor)
@@ -107,7 +108,7 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	# Dressing sits exactly on the Play grid, so rails and ladders stay with their floors.
 	for look: Array in [["scripted",0.0],["effects",0.08],["background",0.8]]:
 		var plane: Dictionary = Document.plane(document,look[0])
-		plane.depth = look[1]
+		plane.depth = float(row.get("depths",{}).get(look[0],look[1]))
 		plane.rectangles = row.planes[look[0]]
 	if not row.atmosphere.is_empty():
 		document.atmosphere.enabled = true
@@ -204,7 +205,7 @@ static func _install(wb: Control, id: String, fence: String, model: String = "",
 	if not wb.applied.is_empty(): policy = wb.session_policy()
 	var start := make(row,policy)
 	var card := row.duplicate()
-	for key: String in ["cells","baseline","planes","play","gen_regions","art_receipts"]: card.erase(key)
+	for key: String in ["cells","baseline","planes","play","gen_regions","art_receipts","gen_places"]: card.erase(key)
 	start["map"] = card
 	var restarting: bool = wb.host.workbench_mechanical_active()
 	if not layers.load_document(start,false): return wb.refuse("Map refused: "+str(wb.message))
