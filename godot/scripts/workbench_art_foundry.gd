@@ -238,6 +238,7 @@ static func repair(parent: Dictionary, keys: Array, style: int, variant: int, se
 		var next := original.duplicate()
 		for i: int in original.size():
 			if not original[i]: continue
+			var id := CyberMaterialFinish.material_of(original[i])
 			var x := i%size.x
 			var y := i/size.x
 			var top := y == 0 or original[i-size.x] == 0
@@ -245,11 +246,11 @@ static func repair(parent: Dictionary, keys: Array, style: int, variant: int, se
 			var side := x == 0 or x == size.x-1 or original[i+1] == 0 or original[i-1] == 0
 			match variant:
 				0:
-					var tone := Color.hex(CyberMaterialAppearanceLut.BASE_RGBA8[original[i]]).get_luminance()
+					var tone := Color.hex(CyberMaterialAppearanceLut.BASE_RGBA8[id]).get_luminance()
 					var shade := 0 if tone < .19 else 1 if tone < .39 else 2 if tone < .64 else 3
 					next[i] = palette[3 if top else 0 if low else shade]
 				1:
-					if top or original[i] in [77,78,79,80] or (x+y+seed)%9 < 2:
+					if top or id in [77,78,79,80] or (x+y+seed)%9 < 2:
 						next[i] = palette[4 if (x+seed)%7<5 else 5]
 				2:
 					if top or side or low: next[i] = palette[3 if top else 2 if side else 0]

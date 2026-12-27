@@ -14,6 +14,15 @@ static func _point(p: Variant, extent: Vector2i) -> bool:
 	return p is Array and p.size() == 2 and _number(p[0],0,extent.x-1) and _number(p[1],0,extent.y-1)
 
 
+# Packed PAINT values keep the low 16 bits for the material. An unfinished
+# source has exactly the same integer representation as earlier Parts assets.
+static func paint_ok(value: Variant) -> bool:
+	if not _number(value,1,0xffffff): return false
+	var id := CyberMaterialFinish.material_of(int(value))
+	if id == 10 or id >= preload("res://scripts/microscenario_contract.gd").MATERIAL_COUNT: return false
+	return CyberMaterialFinish.valid_value(int(value))
+
+
 static func _boxes(rects: Variant, extent: Vector2i, values := false) -> bool:
 	if not rects is Array: return false
 	var work := 0
@@ -22,7 +31,7 @@ static func _boxes(rects: Variant, extent: Vector2i, values := false) -> bool:
 		if not _number(box[0],0,extent.x-1) or not _number(box[1],0,extent.y-1) \
 				or not _number(box[2],1,extent.x-int(box[0])) or not _number(box[3],1,extent.y-int(box[1])): return false
 		if values:
-			if not _number(box[4],1,4095): return false
+			if not paint_ok(box[4]): return false
 			work += int(box[2])*int(box[3])
 			if work > extent.x*extent.y: return false
 	return true
