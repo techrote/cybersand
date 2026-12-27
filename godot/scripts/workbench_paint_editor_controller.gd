@@ -28,6 +28,8 @@ var cursor := Vector2i(-1,-1)
 var _pointer_screen := Vector2.INF
 var anchor := Vector2i(-1,-1)
 var gen_brush: Control
+var review: Control
+var shelf: Control
 var dragging := false
 var drag_erase := false
 var _live_stroke := false
@@ -541,6 +543,7 @@ func finish_agent_history() -> void:
 	_agent_group = 0
 
 func installed() -> void:
+	if is_instance_valid(review): review.close()
 	if is_instance_valid(gen_brush): gen_brush.cancel()
 	cancel_preview()
 	var retired_context := _operation.duplicate(false) if str(_operation.get("kind","")) in ["art_context","gen_context"] else {}
@@ -575,6 +578,8 @@ func cancel_preview() -> void:
 	if _overlay != null: _overlay.queue_redraw()
 
 func cancel() -> void:
+	if is_instance_valid(review): review.invalidate()
+	if is_instance_valid(shelf): shelf.compare.set_pressed_no_signal(false)
 	if is_instance_valid(gen_brush): gen_brush.cancel()
 	if bench != null and bench.has_method("strata_edit_action"):
 		var routed: Dictionary = bench.strata_edit_action("cancel")

@@ -3,7 +3,7 @@ extends Control
 # An optional frame around the Workbench. No additional painter or input route.
 const Rulers = preload("res://scripts/workbench_studio_rulers.gd")
 const PLANES := ["play","scripted","effects","background"]
-const DECORATIVE := ["Brush","Eraser","Line","Rectangle","Outline","Select","Paste","Flip H","Flip V","Rotate 90","Repeat Stamp"]
+const DECORATIVE := ["GEN brush","Brush","Eraser","Line","Rectangle","Outline","Select","Paste","Flip H","Flip V","Rotate 90","Repeat Stamp"]
 const GROUPS := [
 	["Draw","Brush","GEN brush","Eraser","Line","Curve","Rectangle","Outline","Taper Line","Mirror Line"],
 	["Edit","Select","Fill","Copy","Paste","Undo","Redo","Flip H","Flip V","Rotate 90","Repeat Stamp","Tile"],
@@ -152,7 +152,12 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 	wb.paint_editor.gen_brush = preload("res://scripts/workbench_gen_brush.gd").new()
 	_operations.add_child(wb.paint_editor.gen_brush)
 	wb.paint_editor.gen_brush.mount(wb.paint_editor)
-	_button(_operations,"Patterns…",_action.bind("studio.patterns")).tooltip_text = "Stamp, tile and draw ribbons on decorative layers"
+	var assets := _grid(_operations)
+	wb.paint_editor.review = preload("res://scripts/workbench_art_review.gd").new()
+	_operations.add_child(wb.paint_editor.review)
+	wb.paint_editor.review.mount(wb.paint_editor)
+	_button(assets,"Review art",wb.paint_editor.review.open).tooltip_text = "Compare material proposals and adopt checked parts"
+	_button(assets,"Patterns…",_action.bind("studio.patterns")).tooltip_text = "Stamp, tile and draw ribbons on decorative layers"
 
 	for group: Array in GROUPS:
 		if group.front() != "Draw": _title(_operations,group.front())
@@ -216,6 +221,9 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 	search.text_submitted.connect(func(_query: String) -> void:
 		if palette.item_count > 0: _choose(0))
 	dock.add_child(search)
+	wb.paint_editor.shelf = preload("res://scripts/workbench_surface_shelf.gd").new()
+	dock.add_child(wb.paint_editor.shelf)
+	wb.paint_editor.shelf.mount(wb.paint_editor)
 	palette = ItemList.new()
 	palette.name = "Swatches"
 	palette.custom_minimum_size.y = 176
@@ -515,7 +523,14 @@ func _filter(query: String) -> void:
 		var label := menu.get_item_text(i)
 		if text.is_valid_int():
 			if id != int(text): continue
-		elif not text.is_empty() and not label.containsn(text): continue
+		elif not text.is_empty() and not label.containsn(text):
+			var hit := false
+			for row: Array in CyberMaterialFinish.for_base(id):
+				if str(row[3]).containsn(text) or str(row[1]).containsn(text):
+					label += " · "+str(row[3])
+					hit = true
+					break
+			if not hit: continue
 		if not swatches.has(id) and id >= 0 and id < CyberMaterialAppearanceLut.BASE_RGBA8.size():
 			var sample := Image.create(14,14,false,Image.FORMAT_RGBA8)
 			sample.fill(Color.hex(CyberMaterialAppearanceLut.BASE_RGBA8[id]))
@@ -536,7 +551,14 @@ func _choose(index: int) -> void:
 		if pos < 0 or not editor.set_procedural_option("secondary",id):
 			wb.refuse("Choose a supported secondary material.")
 		else: editor._secondary_select.select(pos)
-	else: editor.select_material(id)
+	else:
+		editor.select_material(id)
+		var query := search.text.strip_edges()
+		if not query.is_empty() and not wb.host.material_name(id).containsn(query):
+			for row: Array in CyberMaterialFinish.for_base(id):
+				if str(row[3]).containsn(query) or str(row[1]).containsn(query):
+					editor.select_finish(row[0])
+					break
 	_last_material = Vector2i(-1,-1)
 	wb._commit_field()
 	palette.release_focus()

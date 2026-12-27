@@ -73,7 +73,13 @@ func _true_picture() -> bool:
 	var clip: Dictionary = {}
 	var at := cursor
 	var skip := false
-	if tool == "GEN brush" and is_instance_valid(editor.gen_brush):
+	if is_instance_valid(editor.shelf) and editor.shelf.compare.button_pressed:
+		clip = editor.shelf.clip()
+		at = clip.get("at",cursor)
+	elif is_instance_valid(editor.review) and editor.review.visible:
+		clip = editor.review.clip()
+		at = clip.get("at",cursor)
+	elif tool == "GEN brush" and is_instance_valid(editor.gen_brush):
 		clip = editor.gen_brush.clip()
 		at = clip.get("at",cursor)
 	elif cursor.x >= 0 and cursor.y >= 0 and cursor.x < area.x and cursor.y < area.y and not editor.drag_erase:
@@ -83,13 +89,13 @@ func _true_picture() -> bool:
 				skip = editor._transparent_paste.button_pressed
 		elif tool in ["Brush","Line","Taper Line"] and (tool != "Brush" or not editor.dragging):
 			var from: Vector2i = editor.anchor if editor.dragging else cursor
-			var key: Array = [from,cursor,editor.radius(),area,tool,editor.material_id]
+			var key: Array = [from,cursor,editor.radius(),area,tool,editor.paint_value()]
 			if key != _dab_key:
 				_dab_key = key
 				_dab = {}
 				if _reasonable_preview(from,cursor,editor.radius()):
 					var plan: Dictionary = Shapes.line(from,cursor,editor.radius(),area,MAX_PREVIEW_CELLS,tool == "Taper Line")
-					if plan.get("accepted",false): _dab = TruePreview.dab(_cell_spans(plan.cells),editor.material_id)
+					if plan.get("accepted",false): _dab = TruePreview.dab(_cell_spans(plan.cells),editor.paint_value())
 			clip = _dab
 			at = clip.get("at",cursor)
 	return true_preview.show(editor.host.world_view,editor.host.glow_source_shader,editor.host.world_shader,clip,at,skip,[editor.host.last_uploaded_world_generation,editor.host.last_uploaded_revision])
@@ -125,6 +131,12 @@ func _draw() -> void:
 	_camera = host.presentation_camera_origin()
 	_scale = _content.size / Vector2(view_size)
 	_extent = editor.extent()
+	if _on_play() and is_instance_valid(editor.shelf) and editor.shelf.compare.button_pressed:
+		editor.shelf.clip()
+		editor.shelf.guide(self,_true_wanted)
+		return
+	if _on_play() and is_instance_valid(editor.review) and editor.review.visible:
+		editor.review.guide(self,_true_wanted)
 	if editor.tool_name() == "GEN brush" and is_instance_valid(editor.gen_brush):
 		if _on_play(): editor.gen_brush.draw_guide(self,_true_wanted)
 		return
