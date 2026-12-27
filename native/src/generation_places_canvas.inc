@@ -91,7 +91,13 @@ struct Canvas {
         return static_cast<std::size_t>(y - y0) * static_cast<std::size_t>(w) + static_cast<std::size_t>(x - x0);
     }
     [[nodiscard]] bool has(int x, int y) const noexcept { return x >= x0 && y >= y0 && x < x0 + w && y < y0 + h; }
-    [[nodiscard]] bool sees(int x, int y, int bw, int bh) const noexcept { return x < x0 + w && y < y0 + h && x + bw > x0 && y + bh > y0; }
+    [[nodiscard]] bool sees(int x, int y, int bw, int bh) const noexcept {
+        // A zero-area survey canvas must never enter draw-only branches. Otherwise
+        // a frame straddling its origin can add cladding to the service routing
+        // plan for one slice and leave it out of the neighbouring slice.
+        return w > 0 && h > 0 && bw > 0 && bh > 0 &&
+               x < x0 + w && y < y0 + h && x + bw > x0 && y + bh > y0;
+    }
     Canvas& box(int p, int x, int y, int bw, int bh, P v, std::uint8_t t = Built) noexcept {
         const int l = std::max(x, x0), r = std::min(x + bw, x0 + w), top = std::max(y, y0), b = std::min(y + bh, y0 + h);
         if (l >= r || top >= b) return *this;
