@@ -313,7 +313,7 @@ class CatalogueTests(unittest.TestCase):
     def test_descriptor_integer_fields_reject_boolean_coercion_and_storage_overflow(self):
         # Boundary values come from the native contract, not compiler constants.
         attacks = {
-            "id": (-1, 256, True, 2.0, "2"),
+            "id": (-1, 310, 512, 65536, True, 2.0, "2"),
             "state": (-1, 6, True, 2.0),
             "kernel": (-1, 35, True, 1.0),
             "density": (-1, 65536, True, 1600.0, "1600"),
@@ -460,14 +460,20 @@ class CatalogueTests(unittest.TestCase):
                               ("match", (-1, 3, True)),
                               ("trigger", (1, 3, False)),
                               ("channels", (0, 128, True)),
-                              ("first", (10, 256, True)),
-                              ("second_product", (10, 255, 1.0)),
+                              ("first", (10, 310, 65536, True)),
+                              ("second_product", (10, 310, 65536, 1.0)),
                               ("legacy_slot", (-1, 56, True))):
             for value in values:
                 with self.subTest(field=field, value=value):
                     changed = copy.deepcopy(self.baseline)
                     changed["native"]["interactions"]["pairs"][0][field] = value
                     self.bad(changed, pointers=(f"/native/interactions/pairs/0/{field}",))
+        # A product can live on either ID page without changing the roll byte.
+        for material in (255, 256, 309):
+            changed = copy.deepcopy(self.baseline)
+            changed["native"]["interactions"]["pairs"][0]["second_product"] = material
+            accepted = compiler.load_catalogue(self.write(changed))
+            self.assertEqual(accepted["native"]["interactions"]["pairs"][0]["second_product"], material)
         # Zero is still a supported stored roll threshold, not an "off" value.
         changed = copy.deepcopy(self.baseline)
         changed["native"]["interactions"]["pairs"][0]["probability"] = 0

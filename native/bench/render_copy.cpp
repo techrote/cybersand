@@ -48,7 +48,9 @@ void times_json(const std::vector<std::uint64_t>& samples) {
 
 void benchmark(const World& world, const char* density, const char* name,
                RectI64 region, std::size_t samples, const std::string& implementation) {
-    const auto stride = static_cast<std::size_t>(region.width) * 2U;
+    const auto wide = world.needs_wide_snapshot();
+    render_copy_reference::WideChunks occupied;
+    const auto stride = static_cast<std::size_t>(region.width) * (wide ? 4U : 2U);
     const auto size = stride * static_cast<std::size_t>(region.height);
     std::vector<std::uint8_t> reference(size), run(size);
     const auto before = world.save_physical_state();
@@ -57,16 +59,16 @@ void benchmark(const World& world, const char* density, const char* name,
     const auto revision = world.hard_surface_revision();
     const auto chunks = world.chunk_count();
     for (int warmup = 0; warmup < 3; ++warmup) {
-        render_copy_reference::copy(world, region, reference, stride);
-        world.copy_render_cells(region, run, stride);
+        render_copy_reference::copy(world, region, reference, stride, wide ? &occupied : nullptr);
+        world.copy_render_cells(region, run, stride, wide);
     }
     std::vector<std::uint64_t> reference_ns, run_ns;
     reference_ns.reserve(samples); run_ns.reserve(samples);
     for (std::size_t index = 0; index < samples; ++index) {
         const auto measure = [&](bool by_run) {
             const auto started = Clock::now();
-            if (by_run) world.copy_render_cells(region, run, stride);
-            else render_copy_reference::copy(world, region, reference, stride);
+            if (by_run) world.copy_render_cells(region, run, stride, wide);
+            else render_copy_reference::copy(world, region, reference, stride, wide ? &occupied : nullptr);
             const auto elapsed = static_cast<std::uint64_t>(
                 std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now() - started).count());
             (by_run ? run_ns : reference_ns).push_back(elapsed);

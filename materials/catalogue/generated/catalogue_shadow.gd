@@ -43,7 +43,7 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 8,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 9,
@@ -127,7 +127,7 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 29,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 30,
@@ -547,7 +547,7 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 134,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 135,
@@ -863,7 +863,7 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 213,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 214,
@@ -951,86 +951,1110 @@ const NATIVE_FACTS: Dictionary = {
     },
     {
       "id": 235,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 236,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 237,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 238,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 239,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 240,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 241,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 242,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 243,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 244,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 245,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 246,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 247,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 248,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 249,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 250,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 251,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 252,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 253,
-      "visual_state_source": 0
+      "visual_state_source": 2
     },
     {
       "id": 254,
-      "visual_state_source": 0
+      "visual_state_source": 1
     },
     {
       "id": 255,
+      "visual_state_source": 1
+    },
+    {
+      "id": 256,
+      "visual_state_source": 1
+    },
+    {
+      "id": 257,
+      "visual_state_source": 1
+    },
+    {
+      "id": 258,
+      "visual_state_source": 1
+    },
+    {
+      "id": 259,
+      "visual_state_source": 1
+    },
+    {
+      "id": 260,
+      "visual_state_source": 1
+    },
+    {
+      "id": 261,
+      "visual_state_source": 1
+    },
+    {
+      "id": 262,
+      "visual_state_source": 1
+    },
+    {
+      "id": 263,
+      "visual_state_source": 1
+    },
+    {
+      "id": 264,
+      "visual_state_source": 1
+    },
+    {
+      "id": 265,
+      "visual_state_source": 1
+    },
+    {
+      "id": 266,
+      "visual_state_source": 1
+    },
+    {
+      "id": 267,
+      "visual_state_source": 1
+    },
+    {
+      "id": 268,
+      "visual_state_source": 1
+    },
+    {
+      "id": 269,
+      "visual_state_source": 1
+    },
+    {
+      "id": 270,
+      "visual_state_source": 1
+    },
+    {
+      "id": 271,
+      "visual_state_source": 1
+    },
+    {
+      "id": 272,
+      "visual_state_source": 1
+    },
+    {
+      "id": 273,
+      "visual_state_source": 1
+    },
+    {
+      "id": 274,
+      "visual_state_source": 1
+    },
+    {
+      "id": 275,
+      "visual_state_source": 1
+    },
+    {
+      "id": 276,
+      "visual_state_source": 1
+    },
+    {
+      "id": 277,
+      "visual_state_source": 1
+    },
+    {
+      "id": 278,
+      "visual_state_source": 1
+    },
+    {
+      "id": 279,
+      "visual_state_source": 1
+    },
+    {
+      "id": 280,
+      "visual_state_source": 1
+    },
+    {
+      "id": 281,
+      "visual_state_source": 1
+    },
+    {
+      "id": 282,
+      "visual_state_source": 1
+    },
+    {
+      "id": 283,
+      "visual_state_source": 1
+    },
+    {
+      "id": 284,
+      "visual_state_source": 1
+    },
+    {
+      "id": 285,
+      "visual_state_source": 1
+    },
+    {
+      "id": 286,
+      "visual_state_source": 1
+    },
+    {
+      "id": 287,
+      "visual_state_source": 1
+    },
+    {
+      "id": 288,
+      "visual_state_source": 1
+    },
+    {
+      "id": 289,
+      "visual_state_source": 1
+    },
+    {
+      "id": 290,
+      "visual_state_source": 1
+    },
+    {
+      "id": 291,
+      "visual_state_source": 1
+    },
+    {
+      "id": 292,
+      "visual_state_source": 1
+    },
+    {
+      "id": 293,
+      "visual_state_source": 1
+    },
+    {
+      "id": 294,
+      "visual_state_source": 1
+    },
+    {
+      "id": 295,
+      "visual_state_source": 1
+    },
+    {
+      "id": 296,
+      "visual_state_source": 1
+    },
+    {
+      "id": 297,
+      "visual_state_source": 1
+    },
+    {
+      "id": 298,
+      "visual_state_source": 1
+    },
+    {
+      "id": 299,
+      "visual_state_source": 1
+    },
+    {
+      "id": 300,
+      "visual_state_source": 1
+    },
+    {
+      "id": 301,
+      "visual_state_source": 1
+    },
+    {
+      "id": 302,
+      "visual_state_source": 1
+    },
+    {
+      "id": 303,
+      "visual_state_source": 1
+    },
+    {
+      "id": 304,
+      "visual_state_source": 1
+    },
+    {
+      "id": 305,
+      "visual_state_source": 1
+    },
+    {
+      "id": 306,
+      "visual_state_source": 1
+    },
+    {
+      "id": 307,
+      "visual_state_source": 1
+    },
+    {
+      "id": 308,
+      "visual_state_source": 1
+    },
+    {
+      "id": 309,
+      "visual_state_source": 1
+    },
+    {
+      "id": 310,
+      "visual_state_source": 0
+    },
+    {
+      "id": 311,
+      "visual_state_source": 0
+    },
+    {
+      "id": 312,
+      "visual_state_source": 0
+    },
+    {
+      "id": 313,
+      "visual_state_source": 0
+    },
+    {
+      "id": 314,
+      "visual_state_source": 0
+    },
+    {
+      "id": 315,
+      "visual_state_source": 0
+    },
+    {
+      "id": 316,
+      "visual_state_source": 0
+    },
+    {
+      "id": 317,
+      "visual_state_source": 0
+    },
+    {
+      "id": 318,
+      "visual_state_source": 0
+    },
+    {
+      "id": 319,
+      "visual_state_source": 0
+    },
+    {
+      "id": 320,
+      "visual_state_source": 0
+    },
+    {
+      "id": 321,
+      "visual_state_source": 0
+    },
+    {
+      "id": 322,
+      "visual_state_source": 0
+    },
+    {
+      "id": 323,
+      "visual_state_source": 0
+    },
+    {
+      "id": 324,
+      "visual_state_source": 0
+    },
+    {
+      "id": 325,
+      "visual_state_source": 0
+    },
+    {
+      "id": 326,
+      "visual_state_source": 0
+    },
+    {
+      "id": 327,
+      "visual_state_source": 0
+    },
+    {
+      "id": 328,
+      "visual_state_source": 0
+    },
+    {
+      "id": 329,
+      "visual_state_source": 0
+    },
+    {
+      "id": 330,
+      "visual_state_source": 0
+    },
+    {
+      "id": 331,
+      "visual_state_source": 0
+    },
+    {
+      "id": 332,
+      "visual_state_source": 0
+    },
+    {
+      "id": 333,
+      "visual_state_source": 0
+    },
+    {
+      "id": 334,
+      "visual_state_source": 0
+    },
+    {
+      "id": 335,
+      "visual_state_source": 0
+    },
+    {
+      "id": 336,
+      "visual_state_source": 0
+    },
+    {
+      "id": 337,
+      "visual_state_source": 0
+    },
+    {
+      "id": 338,
+      "visual_state_source": 0
+    },
+    {
+      "id": 339,
+      "visual_state_source": 0
+    },
+    {
+      "id": 340,
+      "visual_state_source": 0
+    },
+    {
+      "id": 341,
+      "visual_state_source": 0
+    },
+    {
+      "id": 342,
+      "visual_state_source": 0
+    },
+    {
+      "id": 343,
+      "visual_state_source": 0
+    },
+    {
+      "id": 344,
+      "visual_state_source": 0
+    },
+    {
+      "id": 345,
+      "visual_state_source": 0
+    },
+    {
+      "id": 346,
+      "visual_state_source": 0
+    },
+    {
+      "id": 347,
+      "visual_state_source": 0
+    },
+    {
+      "id": 348,
+      "visual_state_source": 0
+    },
+    {
+      "id": 349,
+      "visual_state_source": 0
+    },
+    {
+      "id": 350,
+      "visual_state_source": 0
+    },
+    {
+      "id": 351,
+      "visual_state_source": 0
+    },
+    {
+      "id": 352,
+      "visual_state_source": 0
+    },
+    {
+      "id": 353,
+      "visual_state_source": 0
+    },
+    {
+      "id": 354,
+      "visual_state_source": 0
+    },
+    {
+      "id": 355,
+      "visual_state_source": 0
+    },
+    {
+      "id": 356,
+      "visual_state_source": 0
+    },
+    {
+      "id": 357,
+      "visual_state_source": 0
+    },
+    {
+      "id": 358,
+      "visual_state_source": 0
+    },
+    {
+      "id": 359,
+      "visual_state_source": 0
+    },
+    {
+      "id": 360,
+      "visual_state_source": 0
+    },
+    {
+      "id": 361,
+      "visual_state_source": 0
+    },
+    {
+      "id": 362,
+      "visual_state_source": 0
+    },
+    {
+      "id": 363,
+      "visual_state_source": 0
+    },
+    {
+      "id": 364,
+      "visual_state_source": 0
+    },
+    {
+      "id": 365,
+      "visual_state_source": 0
+    },
+    {
+      "id": 366,
+      "visual_state_source": 0
+    },
+    {
+      "id": 367,
+      "visual_state_source": 0
+    },
+    {
+      "id": 368,
+      "visual_state_source": 0
+    },
+    {
+      "id": 369,
+      "visual_state_source": 0
+    },
+    {
+      "id": 370,
+      "visual_state_source": 0
+    },
+    {
+      "id": 371,
+      "visual_state_source": 0
+    },
+    {
+      "id": 372,
+      "visual_state_source": 0
+    },
+    {
+      "id": 373,
+      "visual_state_source": 0
+    },
+    {
+      "id": 374,
+      "visual_state_source": 0
+    },
+    {
+      "id": 375,
+      "visual_state_source": 0
+    },
+    {
+      "id": 376,
+      "visual_state_source": 0
+    },
+    {
+      "id": 377,
+      "visual_state_source": 0
+    },
+    {
+      "id": 378,
+      "visual_state_source": 0
+    },
+    {
+      "id": 379,
+      "visual_state_source": 0
+    },
+    {
+      "id": 380,
+      "visual_state_source": 0
+    },
+    {
+      "id": 381,
+      "visual_state_source": 0
+    },
+    {
+      "id": 382,
+      "visual_state_source": 0
+    },
+    {
+      "id": 383,
+      "visual_state_source": 0
+    },
+    {
+      "id": 384,
+      "visual_state_source": 0
+    },
+    {
+      "id": 385,
+      "visual_state_source": 0
+    },
+    {
+      "id": 386,
+      "visual_state_source": 0
+    },
+    {
+      "id": 387,
+      "visual_state_source": 0
+    },
+    {
+      "id": 388,
+      "visual_state_source": 0
+    },
+    {
+      "id": 389,
+      "visual_state_source": 0
+    },
+    {
+      "id": 390,
+      "visual_state_source": 0
+    },
+    {
+      "id": 391,
+      "visual_state_source": 0
+    },
+    {
+      "id": 392,
+      "visual_state_source": 0
+    },
+    {
+      "id": 393,
+      "visual_state_source": 0
+    },
+    {
+      "id": 394,
+      "visual_state_source": 0
+    },
+    {
+      "id": 395,
+      "visual_state_source": 0
+    },
+    {
+      "id": 396,
+      "visual_state_source": 0
+    },
+    {
+      "id": 397,
+      "visual_state_source": 0
+    },
+    {
+      "id": 398,
+      "visual_state_source": 0
+    },
+    {
+      "id": 399,
+      "visual_state_source": 0
+    },
+    {
+      "id": 400,
+      "visual_state_source": 0
+    },
+    {
+      "id": 401,
+      "visual_state_source": 0
+    },
+    {
+      "id": 402,
+      "visual_state_source": 0
+    },
+    {
+      "id": 403,
+      "visual_state_source": 0
+    },
+    {
+      "id": 404,
+      "visual_state_source": 0
+    },
+    {
+      "id": 405,
+      "visual_state_source": 0
+    },
+    {
+      "id": 406,
+      "visual_state_source": 0
+    },
+    {
+      "id": 407,
+      "visual_state_source": 0
+    },
+    {
+      "id": 408,
+      "visual_state_source": 0
+    },
+    {
+      "id": 409,
+      "visual_state_source": 0
+    },
+    {
+      "id": 410,
+      "visual_state_source": 0
+    },
+    {
+      "id": 411,
+      "visual_state_source": 0
+    },
+    {
+      "id": 412,
+      "visual_state_source": 0
+    },
+    {
+      "id": 413,
+      "visual_state_source": 0
+    },
+    {
+      "id": 414,
+      "visual_state_source": 0
+    },
+    {
+      "id": 415,
+      "visual_state_source": 0
+    },
+    {
+      "id": 416,
+      "visual_state_source": 0
+    },
+    {
+      "id": 417,
+      "visual_state_source": 0
+    },
+    {
+      "id": 418,
+      "visual_state_source": 0
+    },
+    {
+      "id": 419,
+      "visual_state_source": 0
+    },
+    {
+      "id": 420,
+      "visual_state_source": 0
+    },
+    {
+      "id": 421,
+      "visual_state_source": 0
+    },
+    {
+      "id": 422,
+      "visual_state_source": 0
+    },
+    {
+      "id": 423,
+      "visual_state_source": 0
+    },
+    {
+      "id": 424,
+      "visual_state_source": 0
+    },
+    {
+      "id": 425,
+      "visual_state_source": 0
+    },
+    {
+      "id": 426,
+      "visual_state_source": 0
+    },
+    {
+      "id": 427,
+      "visual_state_source": 0
+    },
+    {
+      "id": 428,
+      "visual_state_source": 0
+    },
+    {
+      "id": 429,
+      "visual_state_source": 0
+    },
+    {
+      "id": 430,
+      "visual_state_source": 0
+    },
+    {
+      "id": 431,
+      "visual_state_source": 0
+    },
+    {
+      "id": 432,
+      "visual_state_source": 0
+    },
+    {
+      "id": 433,
+      "visual_state_source": 0
+    },
+    {
+      "id": 434,
+      "visual_state_source": 0
+    },
+    {
+      "id": 435,
+      "visual_state_source": 0
+    },
+    {
+      "id": 436,
+      "visual_state_source": 0
+    },
+    {
+      "id": 437,
+      "visual_state_source": 0
+    },
+    {
+      "id": 438,
+      "visual_state_source": 0
+    },
+    {
+      "id": 439,
+      "visual_state_source": 0
+    },
+    {
+      "id": 440,
+      "visual_state_source": 0
+    },
+    {
+      "id": 441,
+      "visual_state_source": 0
+    },
+    {
+      "id": 442,
+      "visual_state_source": 0
+    },
+    {
+      "id": 443,
+      "visual_state_source": 0
+    },
+    {
+      "id": 444,
+      "visual_state_source": 0
+    },
+    {
+      "id": 445,
+      "visual_state_source": 0
+    },
+    {
+      "id": 446,
+      "visual_state_source": 0
+    },
+    {
+      "id": 447,
+      "visual_state_source": 0
+    },
+    {
+      "id": 448,
+      "visual_state_source": 0
+    },
+    {
+      "id": 449,
+      "visual_state_source": 0
+    },
+    {
+      "id": 450,
+      "visual_state_source": 0
+    },
+    {
+      "id": 451,
+      "visual_state_source": 0
+    },
+    {
+      "id": 452,
+      "visual_state_source": 0
+    },
+    {
+      "id": 453,
+      "visual_state_source": 0
+    },
+    {
+      "id": 454,
+      "visual_state_source": 0
+    },
+    {
+      "id": 455,
+      "visual_state_source": 0
+    },
+    {
+      "id": 456,
+      "visual_state_source": 0
+    },
+    {
+      "id": 457,
+      "visual_state_source": 0
+    },
+    {
+      "id": 458,
+      "visual_state_source": 0
+    },
+    {
+      "id": 459,
+      "visual_state_source": 0
+    },
+    {
+      "id": 460,
+      "visual_state_source": 0
+    },
+    {
+      "id": 461,
+      "visual_state_source": 0
+    },
+    {
+      "id": 462,
+      "visual_state_source": 0
+    },
+    {
+      "id": 463,
+      "visual_state_source": 0
+    },
+    {
+      "id": 464,
+      "visual_state_source": 0
+    },
+    {
+      "id": 465,
+      "visual_state_source": 0
+    },
+    {
+      "id": 466,
+      "visual_state_source": 0
+    },
+    {
+      "id": 467,
+      "visual_state_source": 0
+    },
+    {
+      "id": 468,
+      "visual_state_source": 0
+    },
+    {
+      "id": 469,
+      "visual_state_source": 0
+    },
+    {
+      "id": 470,
+      "visual_state_source": 0
+    },
+    {
+      "id": 471,
+      "visual_state_source": 0
+    },
+    {
+      "id": 472,
+      "visual_state_source": 0
+    },
+    {
+      "id": 473,
+      "visual_state_source": 0
+    },
+    {
+      "id": 474,
+      "visual_state_source": 0
+    },
+    {
+      "id": 475,
+      "visual_state_source": 0
+    },
+    {
+      "id": 476,
+      "visual_state_source": 0
+    },
+    {
+      "id": 477,
+      "visual_state_source": 0
+    },
+    {
+      "id": 478,
+      "visual_state_source": 0
+    },
+    {
+      "id": 479,
+      "visual_state_source": 0
+    },
+    {
+      "id": 480,
+      "visual_state_source": 0
+    },
+    {
+      "id": 481,
+      "visual_state_source": 0
+    },
+    {
+      "id": 482,
+      "visual_state_source": 0
+    },
+    {
+      "id": 483,
+      "visual_state_source": 0
+    },
+    {
+      "id": 484,
+      "visual_state_source": 0
+    },
+    {
+      "id": 485,
+      "visual_state_source": 0
+    },
+    {
+      "id": 486,
+      "visual_state_source": 0
+    },
+    {
+      "id": 487,
+      "visual_state_source": 0
+    },
+    {
+      "id": 488,
+      "visual_state_source": 0
+    },
+    {
+      "id": 489,
+      "visual_state_source": 0
+    },
+    {
+      "id": 490,
+      "visual_state_source": 0
+    },
+    {
+      "id": 491,
+      "visual_state_source": 0
+    },
+    {
+      "id": 492,
+      "visual_state_source": 0
+    },
+    {
+      "id": 493,
+      "visual_state_source": 0
+    },
+    {
+      "id": 494,
+      "visual_state_source": 0
+    },
+    {
+      "id": 495,
+      "visual_state_source": 0
+    },
+    {
+      "id": 496,
+      "visual_state_source": 0
+    },
+    {
+      "id": 497,
+      "visual_state_source": 0
+    },
+    {
+      "id": 498,
+      "visual_state_source": 0
+    },
+    {
+      "id": 499,
+      "visual_state_source": 0
+    },
+    {
+      "id": 500,
+      "visual_state_source": 0
+    },
+    {
+      "id": 501,
+      "visual_state_source": 0
+    },
+    {
+      "id": 502,
+      "visual_state_source": 0
+    },
+    {
+      "id": 503,
+      "visual_state_source": 0
+    },
+    {
+      "id": 504,
+      "visual_state_source": 0
+    },
+    {
+      "id": 505,
+      "visual_state_source": 0
+    },
+    {
+      "id": 506,
+      "visual_state_source": 0
+    },
+    {
+      "id": 507,
+      "visual_state_source": 0
+    },
+    {
+      "id": 508,
+      "visual_state_source": 0
+    },
+    {
+      "id": 509,
+      "visual_state_source": 0
+    },
+    {
+      "id": 510,
+      "visual_state_source": 0
+    },
+    {
+      "id": 511,
       "visual_state_source": 0
     }
   ],
@@ -3151,182 +4175,686 @@ const NATIVE_FACTS: Dictionary = {
       "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
-      "granular_support": false,
+      "granular_support": true,
       "hard_surface": false,
       "id": 235,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 236,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 237,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 238,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 239,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 240,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 241,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 242,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 243,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 244,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 245,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
       "hard_surface": false,
       "id": 246,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
       "hard_surface": false,
       "id": 247,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
       "hard_surface": false,
       "id": 248,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
       "hard_surface": false,
       "id": 249,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 250,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 251,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 252,
       "pair_participant": false,
-      "valid": false
+      "valid": true
     },
     {
-      "current_rule": false,
+      "current_rule": true,
       "free_leveling_liquid": false,
       "granular_support": false,
-      "hard_surface": false,
+      "hard_surface": true,
       "id": 253,
       "pair_participant": false,
-      "valid": false
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 254,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 255,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 256,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 257,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 258,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 259,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 260,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 261,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 262,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 263,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 264,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 265,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 266,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 267,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 268,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 269,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 270,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 271,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 272,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 273,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 274,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 275,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 276,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 277,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 278,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 279,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 280,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 281,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 282,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 283,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 284,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 285,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 286,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 287,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 288,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 289,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 290,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 291,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 292,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 293,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 294,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 295,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 296,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 297,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 298,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 299,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 300,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 301,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 302,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 303,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 304,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 305,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 306,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 307,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 308,
+      "pair_participant": false,
+      "valid": true
+    },
+    {
+      "current_rule": true,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": true,
+      "id": 309,
+      "pair_participant": false,
+      "valid": true
     },
     {
       "current_rule": false,
       "free_leveling_liquid": false,
       "granular_support": false,
       "hard_surface": false,
-      "id": 254,
+      "id": 310,
       "pair_participant": false,
       "valid": false
     },
@@ -3335,7 +4863,1807 @@ const NATIVE_FACTS: Dictionary = {
       "free_leveling_liquid": false,
       "granular_support": false,
       "hard_surface": false,
-      "id": 255,
+      "id": 311,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 312,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 313,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 314,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 315,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 316,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 317,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 318,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 319,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 320,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 321,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 322,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 323,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 324,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 325,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 326,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 327,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 328,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 329,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 330,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 331,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 332,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 333,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 334,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 335,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 336,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 337,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 338,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 339,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 340,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 341,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 342,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 343,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 344,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 345,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 346,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 347,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 348,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 349,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 350,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 351,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 352,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 353,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 354,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 355,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 356,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 357,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 358,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 359,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 360,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 361,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 362,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 363,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 364,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 365,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 366,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 367,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 368,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 369,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 370,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 371,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 372,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 373,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 374,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 375,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 376,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 377,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 378,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 379,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 380,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 381,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 382,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 383,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 384,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 385,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 386,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 387,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 388,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 389,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 390,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 391,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 392,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 393,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 394,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 395,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 396,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 397,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 398,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 399,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 400,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 401,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 402,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 403,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 404,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 405,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 406,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 407,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 408,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 409,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 410,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 411,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 412,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 413,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 414,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 415,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 416,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 417,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 418,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 419,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 420,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 421,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 422,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 423,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 424,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 425,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 426,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 427,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 428,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 429,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 430,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 431,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 432,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 433,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 434,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 435,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 436,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 437,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 438,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 439,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 440,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 441,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 442,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 443,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 444,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 445,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 446,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 447,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 448,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 449,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 450,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 451,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 452,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 453,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 454,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 455,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 456,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 457,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 458,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 459,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 460,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 461,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 462,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 463,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 464,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 465,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 466,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 467,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 468,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 469,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 470,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 471,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 472,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 473,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 474,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 475,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 476,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 477,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 478,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 479,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 480,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 481,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 482,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 483,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 484,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 485,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 486,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 487,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 488,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 489,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 490,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 491,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 492,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 493,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 494,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 495,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 496,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 497,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 498,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 499,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 500,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 501,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 502,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 503,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 504,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 505,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 506,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 507,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 508,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 509,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 510,
+      "pair_participant": false,
+      "valid": false
+    },
+    {
+      "current_rule": false,
+      "free_leveling_liquid": false,
+      "granular_support": false,
+      "hard_surface": false,
+      "id": 511,
       "pair_participant": false,
       "valid": false
     }
@@ -3348,7 +6676,7 @@ const NATIVE_FACTS: Dictionary = {
         "target": 4
       }
     ],
-    "allocated_slots": 235,
+    "allocated_slots": 310,
     "reserved_ids": [
       10
     ]
@@ -10324,6 +13652,1731 @@ const NATIVE_FACTS: Dictionary = {
         128,
         104,
         92,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": true,
+      "current_rule_available": true,
+      "density": 3900,
+      "density_motion": 1,
+      "id": 235,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 1,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": true,
+      "name": "alloy-filings",
+      "rgba": [
+        180,
+        194,
+        206,
+        255
+      ],
+      "state": 2,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 560,
+      "density_motion": 0,
+      "id": 236,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "trellis-bud",
+      "rgba": [
+        134,
+        119,
+        62,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2400,
+      "density_motion": 0,
+      "id": 237,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "latch-relay",
+      "rgba": [
+        82,
+        73,
+        116,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1830,
+      "density_motion": 0,
+      "id": 238,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "lime-mortar",
+      "rgba": [
+        211,
+        201,
+        170,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1570,
+      "density_motion": 0,
+      "id": 239,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "kiln-brick",
+      "rgba": [
+        172,
+        89,
+        65,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2510,
+      "density_motion": 0,
+      "id": 240,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "tempered-pane",
+      "rgba": [
+        128,
+        191,
+        210,
+        206
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2370,
+      "density_motion": 0,
+      "id": 241,
+      "initial_state_a": 255,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "quench-tile",
+      "rgba": [
+        78,
+        144,
+        142,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 295,
+      "density_motion": 0,
+      "id": 242,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 6,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "felt-board",
+      "rgba": [
+        148,
+        89,
+        82,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 650,
+      "density_motion": 0,
+      "id": 243,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 6,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "pitch-pine",
+      "rgba": [
+        179,
+        111,
+        48,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2700,
+      "density_motion": 0,
+      "id": 244,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "fire-door",
+      "rgba": [
+        156,
+        67,
+        49,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1300,
+      "density_motion": 0,
+      "id": 245,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "salt-plaster",
+      "rgba": [
+        242,
+        228,
+        205,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 240,
+      "density_motion": 0,
+      "id": 246,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "dock-moss",
+      "rgba": [
+        115,
+        147,
+        68,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 330,
+      "density_motion": 0,
+      "id": 247,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "salt-vine",
+      "rgba": [
+        83,
+        151,
+        139,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 420,
+      "density_motion": 0,
+      "id": 248,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "ash-fern",
+      "rgba": [
+        149,
+        171,
+        86,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 540,
+      "density_motion": 0,
+      "id": 249,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "lantern-cap",
+      "rgba": [
+        233,
+        154,
+        69,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 3850,
+      "density_motion": 0,
+      "id": 250,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "spark-fuse",
+      "rgba": [
+        195,
+        140,
+        66,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1820,
+      "density_motion": 0,
+      "id": 251,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "float-switch",
+      "rgba": [
+        69,
+        120,
+        155,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1940,
+      "density_motion": 0,
+      "id": 252,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "smoke-eye",
+      "rgba": [
+        103,
+        84,
+        132,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 4400,
+      "density_motion": 0,
+      "id": 253,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "trip-bolt",
+      "rgba": [
+        185,
+        162,
+        141,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1720,
+      "density_motion": 0,
+      "id": 254,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "hydraulic-lime",
+      "rgba": [
+        211,
+        186,
+        139,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1650,
+      "density_motion": 0,
+      "id": 255,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "sand-cast",
+      "rgba": [
+        199,
+        151,
+        98,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2280,
+      "density_motion": 0,
+      "id": 256,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "boiler-scale",
+      "rgba": [
+        162,
+        171,
+        155,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 390,
+      "density_motion": 0,
+      "id": 257,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "ceramic-fibre",
+      "rgba": [
+        234,
+        185,
+        156,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1110,
+      "density_motion": 0,
+      "id": 258,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "bitumen-roll",
+      "rgba": [
+        119,
+        84,
+        87,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 210,
+      "density_motion": 0,
+      "id": 259,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "straw-bale",
+      "rgba": [
+        216,
+        171,
+        67,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 850,
+      "density_motion": 0,
+      "id": 260,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "frost-block",
+      "rgba": [
+        170,
+        210,
+        222,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 950,
+      "density_motion": 0,
+      "id": 261,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "cast-wax",
+      "rgba": [
+        230,
+        205,
+        146,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 980,
+      "density_motion": 0,
+      "id": 262,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "foam-concrete",
+      "rgba": [
+        185,
+        178,
+        166,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1720,
+      "density_motion": 0,
+      "id": 263,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "tempering-clay",
+      "rgba": [
+        190,
+        115,
+        85,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 615,
+      "density_motion": 0,
+      "id": 264,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "oilcloth",
+      "rgba": [
+        149,
+        100,
+        80,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1870,
+      "density_motion": 0,
+      "id": 265,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "sea-cement",
+      "rgba": [
+        161,
+        159,
+        133,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2550,
+      "density_motion": 0,
+      "id": 266,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "slag-glass",
+      "rgba": [
+        105,
+        143,
+        131,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 3910,
+      "density_motion": 0,
+      "id": 267,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "copper-laminate",
+      "rgba": [
+        212,
+        131,
+        86,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 7020,
+      "density_motion": 0,
+      "id": 268,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "bloom-steel",
+      "rgba": [
+        114,
+        144,
+        151,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2380,
+      "density_motion": 0,
+      "id": 269,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "shock-grout",
+      "rgba": [
+        186,
+        161,
+        162,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 3130,
+      "density_motion": 0,
+      "id": 270,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "smoke-baffle",
+      "rgba": [
+        145,
+        133,
+        180,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 3030,
+      "density_motion": 0,
+      "id": 271,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "steam-trap",
+      "rgba": [
+        128,
+        200,
+        207,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 4280,
+      "density_motion": 0,
+      "id": 272,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "salt-screen",
+      "rgba": [
+        186,
+        166,
+        160,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 3860,
+      "density_motion": 0,
+      "id": 273,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "cullet-chute",
+      "rgba": [
+        83,
+        157,
+        148,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 6900,
+      "density_motion": 0,
+      "id": 274,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "filings-grate",
+      "rgba": [
+        119,
+        139,
+        174,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 430,
+      "density_motion": 0,
+      "id": 275,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "oil-wick",
+      "rgba": [
+        210,
+        153,
+        74,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 6300,
+      "density_motion": 0,
+      "id": 276,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "ember-screen",
+      "rgba": [
+        181,
+        98,
+        56,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1160,
+      "density_motion": 0,
+      "id": 277,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "soot-bed",
+      "rgba": [
+        120,
+        113,
+        102,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 550,
+      "density_motion": 0,
+      "id": 278,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "reed-knot",
+      "rgba": [
+        157,
+        173,
+        73,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 450,
+      "density_motion": 0,
+      "id": 279,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "salt-fan",
+      "rgba": [
+        128,
+        186,
+        177,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 510,
+      "density_motion": 0,
+      "id": 280,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "brick-ivy",
+      "rgba": [
+        94,
+        158,
+        88,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 680,
+      "density_motion": 0,
+      "id": 281,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "cinder-cup",
+      "rgba": [
+        213,
+        171,
+        75,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 490,
+      "density_motion": 0,
+      "id": 282,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "rust-root",
+      "rgba": [
+        181,
+        110,
+        73,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 310,
+      "density_motion": 0,
+      "id": 283,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "silk-pod",
+      "rgba": [
+        176,
+        216,
+        178,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 390,
+      "density_motion": 0,
+      "id": 284,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "salt-bladder",
+      "rgba": [
+        148,
+        187,
+        113,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 290,
+      "density_motion": 0,
+      "id": 285,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "ash-mat",
+      "rgba": [
+        132,
+        137,
+        62,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1120,
+      "density_motion": 0,
+      "id": 286,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "oil-float",
+      "rgba": [
+        234,
+        177,
+        77,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2100,
+      "density_motion": 0,
+      "id": 287,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "brine-probe",
+      "rgba": [
+        114,
+        198,
+        209,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1920,
+      "density_motion": 0,
+      "id": 288,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "frost-stat",
+      "rgba": [
+        155,
+        170,
+        219,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2300,
+      "density_motion": 0,
+      "id": 289,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "steam-bell",
+      "rgba": [
+        219,
+        145,
+        113,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2880,
+      "density_motion": 0,
+      "id": 290,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "glass-counter",
+      "rgba": [
+        147,
+        207,
+        159,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 3170,
+      "density_motion": 0,
+      "id": 291,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "ore-pickup",
+      "rgba": [
+        215,
+        166,
+        98,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1640,
+      "density_motion": 0,
+      "id": 292,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "root-tap",
+      "rgba": [
+        155,
+        187,
+        78,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2680,
+      "density_motion": 0,
+      "id": 293,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "flue-stat",
+      "rgba": [
+        205,
+        97,
+        82,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 3500,
+      "density_motion": 0,
+      "id": 294,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "diode-plate",
+      "rgba": [
+        54,
+        174,
+        163,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 3680,
+      "density_motion": 0,
+      "id": 295,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "fork-relay",
+      "rgba": [
+        182,
+        137,
+        219,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 3210,
+      "density_motion": 0,
+      "id": 296,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "coincidence-gate",
+      "rgba": [
+        69,
+        185,
+        178,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 3350,
+      "density_motion": 0,
+      "id": 297,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "odd-gate",
+      "rgba": [
+        186,
+        133,
+        203,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 3080,
+      "density_motion": 0,
+      "id": 298,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "seal-relay",
+      "rgba": [
+        209,
+        130,
+        99,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 3010,
+      "density_motion": 0,
+      "id": 299,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "tick-relay",
+      "rgba": [
+        135,
+        169,
+        215,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2440,
+      "density_motion": 0,
+      "id": 300,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "drop-glass",
+      "rgba": [
+        130,
+        141,
+        209,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 1950,
+      "density_motion": 0,
+      "id": 301,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "flood-patch",
+      "rgba": [
+        101,
+        177,
+        147,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2180,
+      "density_motion": 0,
+      "id": 302,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "fireclay",
+      "rgba": [
+        187,
+        113,
+        76,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 3130,
+      "density_motion": 0,
+      "id": 303,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "kiln-shelf",
+      "rgba": [
+        154,
+        87,
+        66,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 800,
+      "density_motion": 0,
+      "id": 304,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "char-board",
+      "rgba": [
+        164,
+        127,
+        97,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 930,
+      "density_motion": 0,
+      "id": 305,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "drench-pad",
+      "rgba": [
+        99,
+        131,
+        168,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 540,
+      "density_motion": 0,
+      "id": 306,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "drain-cord",
+      "rgba": [
+        205,
+        194,
+        146,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2110,
+      "density_motion": 0,
+      "id": 307,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "slip-grout",
+      "rgba": [
+        196,
+        184,
+        154,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 6400,
+      "density_motion": 0,
+      "id": 308,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "stitch-plate",
+      "rgba": [
+        150,
+        168,
+        173,
+        255
+      ],
+      "state": 1,
+      "valid": true,
+      "viscosity_index": 0
+    },
+    {
+      "accepts_density_exchange": false,
+      "current_rule_available": true,
+      "density": 2010,
+      "density_motion": 0,
+      "id": 309,
+      "initial_state_a": 0,
+      "initial_state_b": 0,
+      "kernel": 34,
+      "lateral_flow": 0,
+      "maximum_write_radius": 1,
+      "movable": false,
+      "name": "ash-cement",
+      "rgba": [
+        130,
+        125,
+        117,
         255
       ],
       "state": 1,

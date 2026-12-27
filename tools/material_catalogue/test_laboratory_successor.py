@@ -261,7 +261,7 @@ class LaboratorySuccessorGuards(unittest.TestCase):
         path = self.root / guard.NATIVE_CAPABILITY_HEADER
         path.write_text(path.read_text().replace("0x0000006400000000ULL", "0x0000000000000000ULL", 1))
         # Change one explicit generated word independently of the authored mask.
-        if path.read_bytes() == self.current[guard.NATIVE_CAPABILITY_HEADER]:
+        if guard.lf(path.read_bytes()) == guard.lf(self.current[guard.NATIVE_CAPABILITY_HEADER]):
             text = path.read_text()
             match = re.search(r"(kHardSurface\{\{.*?)(0x[0-9a-f]{16}ULL)", text, re.S)
             self.assertIsNotNone(match)

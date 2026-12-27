@@ -36,9 +36,10 @@ uniform float foliage = 0.0;
 uniform float clock = 0.0;
 float noise(vec2 p) { vec3 q = fract(p.xyx * 0.1031); q += dot(q, q.yzx + vec3(33.33)); return fract((q.x + q.y) * q.z); }
 float tone(vec3 c) { return dot(c, vec3(0.30, 0.59, 0.11)); }
-int id_at(ivec2 at, bool back) { return back ? int(texelFetch(wall, at, 0).z) : int(texelFetch(way, at, 0).a * 255.0 + 0.5) & 255; }
-bool of_play(ivec2 at) { return texelFetch(cue, at, 0).w > -0.5 && texelFetch(way, at, 0).a < 1.002; }
-bool of_dress(ivec2 at) { return texelFetch(cue, at, 0).w > -0.5 && texelFetch(way, at, 0).a >= 1.002; }
+int stock_id(float tagged) { return int(tagged < 0.0 ? -tagged - 1.0 : tagged); }
+int id_at(ivec2 at, bool back) { return back ? int(texelFetch(wall, at, 0).z) : stock_id(texelFetch(way, at, 0).a); }
+bool of_play(ivec2 at) { return texelFetch(cue, at, 0).w > -0.5 && texelFetch(way, at, 0).a >= 0.0; }
+bool of_dress(ivec2 at) { return texelFetch(cue, at, 0).w > -0.5 && texelFetch(way, at, 0).a < 0.0; }
 void fragment() {
 	vec2 uv = (UV - view_rect_uv.xy) / view_rect_uv.zw;
 	vec3 seen = texture(picture, SCREEN_UV).rgb;
@@ -58,7 +59,7 @@ void fragment() {
 		}
 		vec4 c = texelFetch(cue, at, 0), arriving = texelFetch(lit, at, 0), from = texelFetch(way, at, 0);
 		float covered = 0.0;
-		int id = int(from.a * 255.0 + 0.5) & 255; bool back = c.w < -0.5;
+		int id = stock_id(from.a); bool back = c.w < -0.5;
 		if (back) {
 			// Nothing of Play here: the pixel belongs to the back wall, which has its own grid.
 			c = vec4(0.0); id = 0; covered = arriving.a; arriving.a = 0.5;

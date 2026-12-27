@@ -64,7 +64,7 @@ def megaflora_sources(before: dict[str, bytes]) -> dict[str, bytes]:
     for name in guard.MEGAFLORA_INPUTS - guard.LABORATORY_INPUTS:
         current[name] = b"// Synthetic custody fixture; native execution is not asserted.\n"
 
-    world = before["native/src/world.cpp"].decode()
+    world = guard.lf(before["native/src/world.cpp"]).decode()
     world = "".join(f'#include "cybersand/{name}"\n' for name in (
         "megaflora.hpp", "megaflora_woody.hpp", "megaflora_colonies.hpp", "megaflora_fungal.hpp")) + world
     world = world.replace("        case RuleKernel::Sand:\n",

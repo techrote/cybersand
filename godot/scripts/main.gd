@@ -878,6 +878,18 @@ func open_workbench_mechanics() -> void:
 	workbench_mechanics.open_panel()
 
 
+func accepted_water_settings() -> Dictionary:
+	var accepted_water := {}
+	var construction_keys: Array = FACE_TUNING + WAVE_TUNING + WAVE_SPILL_SWITCHES + WAVE_SPILL_TUNING + [
+		"workbench_wave_flow","workbench_ballistic","workbench_face_release",
+		"workbench_inertial_signed","workbench_fine_cores","workbench_worker_threads",
+		"pressure_gas_compartment_capacity","pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells",
+		"pressure_bulk_transport","pressure_bulk_ballistic_pour","pressure_bulk_inertia","workbench_pressure_large_repair","workbench_pressure_bulk","workbench_pressure_voyages"]
+	for key: String in construction_keys:
+		if microscenario_liquid_setup.has(key): accepted_water[key] = microscenario_liquid_setup[key]
+	return accepted_water
+
+
 func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
 		material_baseline: Dictionary = {}, restore_accepted_water: bool = false, start_name: String = "",
 		carried: Dictionary = {}) -> bool:
@@ -910,17 +922,11 @@ func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
 	# A restart creates a new Main as well as a new native owner. Carry the last
 	# accepted construction options, not unsubmitted/invalid edits in the panel.
 	# Otherwise an active Wave World silently returns to its FreeMass carrier.
-	var accepted_water := {}
-	var construction_keys: Array = FACE_TUNING + WAVE_TUNING + WAVE_SPILL_SWITCHES + WAVE_SPILL_TUNING + [
-		"workbench_wave_flow","workbench_ballistic","workbench_face_release",
-		"workbench_inertial_signed","workbench_fine_cores","workbench_worker_threads",
-		"pressure_gas_compartment_capacity","pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells",
-		"pressure_bulk_transport","pressure_bulk_ballistic_pour","pressure_bulk_inertia","workbench_pressure_large_repair","workbench_pressure_bulk","workbench_pressure_voyages"]
-	for key: String in construction_keys:
-		if microscenario_liquid_setup.has(key): accepted_water[key] = microscenario_liquid_setup[key]
+	var accepted_water := accepted_water_settings()
 	_reload_failed_playable_scene.call_deferred({"workbench":candidate.duplicate(true),
 		"workbench_water_options":accepted_water,
-		"workbench_sources":{"generated_packet":generated_packet.duplicate(true),
+		"workbench_sources":{"compact":shared_workbench.navigator.compact,
+			"generated_packet":generated_packet.duplicate(true),
 			"material_baseline":material_baseline.duplicate(true),
 			"restore_accepted_water":restore_accepted_water,"start_name":start_name,
 			"carried":carried.duplicate(true)}},_playable_recovery_epoch)
@@ -2635,7 +2641,7 @@ func _ready() -> void:
 	if latest_snapshot != null:
 		render_channels = latest_snapshot.render_channels
 		render_image_format = (
-			Image.FORMAT_RG8 if render_channels == 2 else Image.FORMAT_R8
+			Image.FORMAT_RGBA8 if render_channels == 4 else Image.FORMAT_RG8 if render_channels == 2 else Image.FORMAT_R8
 		)
 		record_render_payload(latest_snapshot)
 	initial_cells.resize(
@@ -9103,7 +9109,7 @@ func validate_render_patch_payload(
 			patch_channels,
 			render_channels,
 		]
-	if patch_channels != 1 and patch_channels != 2:
+	if patch_channels not in [1,2,4]:
 		return "unsupported render channel count %d" % patch_channels
 	if patch_rectangles.is_empty():
 		return "patch metadata is empty"
@@ -9552,7 +9558,7 @@ func material_publication_status() -> Dictionary:
 	result["emission_reuse"] = _emission_presentation_reuse.status()
 	result["emission_proof_requested"] = _emission_proof_requested
 	result["emission_proof_supported"] = _emission_certificate_owner_supported()
-	result["logical_source_format"] = "R8" if render_channels == 1 else "RG8"
+	result["logical_source_format"] = "R8" if render_channels == 1 else "RG8" if render_channels == 2 else "RGBA8"
 	result["gpu_storage_format"] = "RGBA8_LINEAR" if texture is MaterialPublisher.MaterialPlane else result.logical_source_format
 	if not result.get("initialization", false):
 		result["image_patch_usec"] = _material_image_patch_usec
@@ -9774,7 +9780,7 @@ func update_shader_parameters() -> void:
 	world_shader.set_shader_parameter("snapshot_blend", snapshot_blend)
 	world_shader.set_shader_parameter(
 		"condition_projection_enabled",
-		1.0 if render_channels == 2 else 0.0
+		1.0 if render_channels >= 2 else 0.0
 	)
 	var water_mode: int=0
 	if tower_context.get("water_active",false):
@@ -10276,7 +10282,7 @@ func update_vapour_trail() -> void:
 		delta_seconds if vapour_trail_viewports[history].size == history_size else 0.0
 	)
 	shader_material.set_shader_parameter(
-		"condition_projection_enabled", 1.0 if render_channels == 2 else 0.0)
+		"condition_projection_enabled", 1.0 if render_channels >= 2 else 0.0)
 	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	vapour_trail_origins[target] = origin
 	vapour_trail_latest = target
@@ -10326,7 +10332,7 @@ func update_glow_parameters(content_rect: Rect2) -> void:
 	glow_composite_shader.set_shader_parameter("source_uv_scale", Vector2(current_view_size) / source_view)
 	glow_source_shader.set_shader_parameter(
 		"condition_projection_enabled",
-		1.0 if render_channels == 2 else 0.0
+		1.0 if render_channels >= 2 else 0.0
 	)
 
 

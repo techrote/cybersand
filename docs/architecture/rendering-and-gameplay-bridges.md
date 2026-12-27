@@ -112,11 +112,19 @@ before clearing dirty metadata.
 
 ## How are RG8 regions copied?
 
-**Current candidate:** `World::copy_render_cells` resolves one chunk per
-contiguous row run and projects each stored material/state pair through the
-unchanged `project_visual_state`. Absent chunks remain Empty. Signed regions,
-stride padding and inclusive `INT64_MAX` endpoints retain their defined
-semantics; an unrepresentable final coordinate is refused before any write.
+The snapshot owner calls `World::needs_wide_snapshot()` once per publication.
+A world with only byte-sized material IDs can keep its legacy RG8 layout.
+If any ID exceeds 255, all nonempty patches need four channels, even patches
+covering lower IDs. R carries the low byte, G the visible condition and B
+the high byte. A is reserved. The authored finish remains separate. Choose
+the stride and pass the same width to `World::copy_render_cells` before
+acknowledging dirty regions. A legacy copy of a wide world refuses without
+writing the destination.
+
+The production copy resolves one chunk per contiguous row run. Absent and
+entirely empty chunks project to zero. Signed regions, stride padding and
+inclusive `INT64_MAX` endpoints retain their defined semantics. An
+unrepresentable final coordinate is refused before any write.
 The World remains unbounded and sparse: native extraction introduces no clipping.
 The finite desktop full snapshot explicitly selects the 1024-square window;
 Main rejects patches crossing its image bounds. The handoff regression accepts
@@ -129,6 +137,16 @@ simulation; ordinary runtime has no alternative copy mode. The
 [current-main qualification](../audits/2026-11-01-render-copy-production-reconciliation.md)
 separates historical evidence from new source-matched execution. This copy
 change leaves retention, overflow, publication and ACK policy unchanged.
+
+On 27 December 2026, using the native source at `03ac349da2` with MSVC
+19.44 x64 and C++20 at O2, the updated [standalone qualification](../../native/tests/render_copy_qualification.inc)
+passed 326,886 assertions across 388 regions and compared 26,863,084 bytes.
+It covers dense and sparse byte and wide frames, including the 255/256
+transition, restoring a wide world, removing its last high ID, and refusal
+with an unchanged destination. The [reference](../../native/tests/render_copy_reference.hpp)
+derives the reserved channel from literal chunk contents independently of
+the production occupancy counter. This measures native copy correctness
+only. GPU uploads have a separate contract.
 
 ## Does a small dirty patch mean a small GPU upload?
 

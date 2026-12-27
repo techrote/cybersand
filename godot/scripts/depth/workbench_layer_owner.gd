@@ -31,6 +31,7 @@ var _operation_serial := 0
 var _session_id := Crypto.new().generate_random_bytes(16).hex_encode()
 var _native_materials := PackedInt32Array()
 var _snapshot_calls := 0
+var _wide_snapshot := false
 var _cache_hits := 0
 var _construction_usec := 0
 var _edit_usec := 0
@@ -148,14 +149,17 @@ func prepare(candidate: Dictionary, expected_generation: int = -1) -> Dictionary
 			for rectangle: Array in row.rectangles:
 				if not world.diagnostic_fill_rect(Vector2i(rectangle[0], rectangle[1]),
 						Vector2i(rectangle[2], rectangle[3]), int(rectangle[4])):
-					return _error("Native preparation rejected the complete %s layout." % id)
+					var paint := int(rectangle[4])
+					return _error("Native %s rejected material %d, finish %d at %d,%d (%d×%d). Check runtime version." %
+						[id,paint & 65535,paint >> 16,rectangle[0],rectangle[1],rectangle[2],rectangle[3]])
 		if world.has_failed(): return _error("The candidate %s plane entered native quarantine." % id)
+		_wide_snapshot = _wide_ids(row)
 		var packet: Dictionary = _take_snapshot(world)
 		_snapshot_calls += 1
 		if bool(packet.get("failed", false)) or not packet.get("cells") is PackedByteArray \
 				or not packet.get("rectangles") is PackedInt32Array \
-				or packet.cells.size() != extent.x * extent.y * 2 \
-				or int(packet.get("channels", 0)) != 2 or not packet.get("full_refresh", false):
+				or int(packet.get("channels", 0)) != (4 if _wide_snapshot else 2) \
+				or packet.cells.size() != extent.x * extent.y * int(packet.channels) or not packet.get("full_refresh", false):
 			return _error("Native preparation did not publish a complete %s material plane." % id)
 		worlds[id] = world
 		packets[id] = _decorate(packet, id, scene, _generation + 1, 1)
@@ -338,8 +342,17 @@ func _make_executor() -> RefCounted:
 	return PaintExecutor.new()
 
 
+# Static owners are rebuilt solely from these authored rows. A finish on a
+# low ID does not require extra channels. A prior wide row hidden by a later
+# edit remains safe until a new revision or Undo no longer contains it.
+static func _wide_ids(row: Dictionary) -> bool:
+	for stamp: Array in row.rectangles:
+		if CyberMaterialFinish.material_of(int(stamp[-1])) > 255: return true
+	return false
+
+
 func _take_snapshot(world: Object) -> Dictionary:
-	var packet: Dictionary = world.take_render_snapshot(true)
+	var packet: Dictionary = world.take_render_snapshot(true,true) if _wide_snapshot else world.take_render_snapshot(true)
 	# A plane that carries authored looks publishes them beside its materials.
 	if world.has_method(&"get_finish_revision") and int(world.get_finish_revision()) > 0: packet["finish"] = world.copy_finish_plane()
 	return packet
@@ -428,7 +441,16 @@ func paint_disc(id: String, cell: Vector2i, radius: int, material: int) -> Dicti
 	return paint_cells(id, triples, _generation)
 
 
-func paint_cells(id: String, cells: PackedInt32Array, expected_generation: int = -1, expected_before: PackedInt32Array = PackedInt32Array()) -> Dictionary:
+# Non-null regions accompany only a reviewed GEN edit. Validate the complete
+# plane before native admission and replay its exact metadata with layer Undo.
+static func _set_regions(row: Dictionary, regions: Array) -> void:
+	if regions.is_empty(): row.erase("gen_regions")
+	else: row.gen_regions = regions.duplicate(true)
+
+
+func paint_cells(id: String, cells: PackedInt32Array, expected_generation: int = -1,
+		expected_before: PackedInt32Array = PackedInt32Array(), regions: Variant = null,
+		placement: Variant = null, scene_capacity := Document.MANIFEST_LIMIT) -> Dictionary:
 	var error := edit_error(id)
 	if not error.is_empty(): return _error(error)
 	if expected_generation != -1 and expected_generation != _generation:
@@ -441,18 +463,34 @@ func paint_cells(id: String, cells: PackedInt32Array, expected_generation: int =
 	if not encoded.accepted: return _error(str(encoded.error))
 	var candidate := _document.duplicate(true)
 	var candidate_row := Document.plane(candidate, id)
+	if regions != null:
+		if not regions is Array: return _error("Invalid GEN region list.")
+		_set_regions(candidate_row,regions)
+	if placement != null:
+		if not placement is Dictionary or placement.get("plane") != id: return _error("Wrong art placement target.")
+		if not candidate_row.has("art_receipts"): candidate_row.art_receipts = []
+		candidate_row.art_receipts.append(placement.duplicate(true))
 	var previous_count: int = candidate_row.rectangles.size()
 	candidate_row.rectangles.append_array(encoded.stamps)
 	candidate_row.revision = int(candidate_row.revision) + 1
 	error = Document.validate(candidate)
 	if not error.is_empty(): return _error(error)
+	if placement != null and JSON.stringify(candidate,"",true,candidate.version >= Document.VERSION).to_utf8_buffer().size() > scene_capacity:
+		return _error("This placement and its sources exceed the Strata save budget.")
 	var receipt := _run(id, "edit", cells, Rect2i(), expected_before)
 	if not receipt.get("ok", false): return receipt
 	_document = candidate
 	_dirty[id] = true
-	_undo[id].append({"cells": cells.duplicate(), "before": receipt.before.duplicate(),
+	var entry := {"cells": cells.duplicate(), "before": receipt.before.duplicate(),
 		"after": receipt.after.duplicate(), "stamps": encoded.stamps.duplicate(true),
-		"previous_count": previous_count})
+		"previous_count": previous_count}
+	if regions != null:
+		entry.regions_before = row.get("gen_regions",[]).duplicate(true)
+		entry.regions_after = regions.duplicate(true)
+	# A placement adds one decision, even for a repair. Keep only that
+	# decision in history, not copies of every earlier batch.
+	if placement != null: entry.placement = placement.duplicate(true)
+	_undo[id].append(entry)
 	if _undo[id].size() > MAX_HISTORY: _undo[id].pop_front()
 	_redo[id].clear()
 	receipt.authored_revision = int(candidate_row.revision)
@@ -484,6 +522,17 @@ func _history(id: String, redo_action: bool) -> Dictionary:
 	var required_count: int = int(entry.previous_count) + (0 if redo_action else entry.stamps.size())
 	if row.rectangles.size() != required_count:
 		return _error("Decorative authored history no longer matches this operation.")
+	if entry.has("regions_before"):
+		_set_regions(row,entry.regions_after if redo_action else entry.regions_before)
+	if entry.has("placement"):
+		if redo_action:
+			if not row.has("art_receipts"): row.art_receipts = []
+			row.art_receipts.append(entry.placement.duplicate(true))
+		else:
+			if row.get("art_receipts",[]).is_empty() or row.art_receipts.back() != entry.placement:
+				return _error("Decorative art history no longer matches this placement.")
+			row.art_receipts.pop_back()
+			if row.art_receipts.is_empty(): row.erase("art_receipts")
 	if redo_action: row.rectangles.append_array(entry.stamps.duplicate(true))
 	else: row.rectangles.resize(int(entry.previous_count))
 	row.revision = int(row.revision) + 1
@@ -512,14 +561,33 @@ func redo(id: String) -> Dictionary:
 	return _history(id, true)
 
 
+func paint_at(id: String, cell: Vector2i) -> int:
+	if not _worlds.has(id) or not Rect2i(Vector2i.ZERO,Document.extent_of(_document)).has_point(cell): return -1
+	return int(_worlds[id].stored_paint_value_at(cell.x,cell.y))
+
+
 func material_at(id: String, cell: Vector2i) -> int:
 	if not _worlds.has(id) or not Rect2i(Vector2i.ZERO, Document.extent_of(_document)).has_point(cell): return -1
 	return int(_worlds[id].stored_material_at(cell.x, cell.y))
 
 
-# Every cell of a layer, one byte of material each. For a rule that reads the layer.
+# Growth anchors consume occupancy only. Preserve the compact path on old
+# maps. A wide ID such as 256 must count as occupied even though its low
+# byte alone would read as air. Do not reuse a stale dirty publication.
 func layer_materials(id: String) -> PackedByteArray:
-	return _worlds[id].get_cells() if _worlds.has(id) and not _failed.has(id) else PackedByteArray()
+	if not _worlds.has(id) or _failed.has(id): return PackedByteArray()
+	if not _wide_ids(Document.plane(_document,id)): return _worlds[id].get_cells()
+	var packet: Dictionary = _cache[id]
+	if _dirty.get(id,false):
+		_wide_snapshot = true
+		packet = _take_snapshot(_worlds[id])
+		_snapshot_calls += 1
+	if packet.get("failed",false) or packet.get("channels") != 4: return PackedByteArray()
+	var cells: PackedByteArray = packet.cells
+	var occupied := PackedByteArray()
+	occupied.resize(cells.size()/4)
+	for i: int in occupied.size(): occupied[i] = int(cells[i*4] != 0 or cells[i*4+2] != 0)
+	return occupied
 
 
 func snapshot_layer(id: String, force: bool = false) -> Dictionary:
@@ -527,6 +595,7 @@ func snapshot_layer(id: String, force: bool = false) -> Dictionary:
 	if _failed.has(id): return {"failed": true, "error": _failed[id], "layer_id": id,
 		"owner_id": _owner_id(id), "generation": _generation}
 	if _dirty.get(id, false):
+		_wide_snapshot = _wide_ids(Document.plane(_document,id))
 		var packet: Dictionary = _take_snapshot(_worlds[id])
 		_snapshot_calls += 1
 		if bool(packet.get("failed", false)):
@@ -540,7 +609,7 @@ func snapshot_layer(id: String, force: bool = false) -> Dictionary:
 		return {"failed": false, "unchanged": true, "layer_id": id, "owner_id": _owner_id(id),
 			"generation": _generation, "reset_generation": _generation,
 			"revision": int(Document.plane(_document, id).revision), "extent": Document.extent_of(_document),
-			"serial": int(_cache[id].serial), "channels": 2, "full_refresh": false,
+			"serial": int(_cache[id].serial), "channels": int(_cache[id].channels), "full_refresh": false,
 			"layer_tick": 0, "rectangles": PackedInt32Array(), "cells": PackedByteArray()}
 	_published[id] = true
 	return _copy_packet(_cache[id])

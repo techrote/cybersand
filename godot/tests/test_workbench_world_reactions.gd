@@ -27,6 +27,9 @@ const HAZARDS := {
 	"hydrofarm":[
 		{"name":"digester","pour":FIRE,"at":Rect2i(640,1290,10,10),"turns":120,"left":[132,0.8],"bursts":1},
 		{"name":"reservoir wall","hole":Rect2i(1508,1290,78,40),"turns":150,"arrives":[WATER,500,Rect2i(1040,1200,466,200)]}],
+	"tidemill":[
+		{"name":"header drain","hole":Rect2i(1012,494,24,16),"turns":80,"arrives":[WATER,300,Rect2i(853,516,342,150)]},
+		{"name":"west mill pin","hole":Rect2i(773,814,16,26),"turns":60,"loose":1}],
 }
 
 

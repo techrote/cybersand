@@ -262,6 +262,7 @@ func expect_sources(sources: Dictionary) -> bool:
 # material shader, optical stack and camera as the actual plane.
 var _proof_plane := ""
 var _proof_texture: ImageTexture
+var _stored_dress: Texture2D
 
 func show_material_proof(id: String, cells: PackedInt32Array) -> bool:
 	if not _enabled or play_preview or id == "play" or not effective_visible(id) \
@@ -272,13 +273,23 @@ func show_material_proof(id: String, cells: PackedInt32Array) -> bool:
 	var surface: CyberDepthLayerSurface = _surfaces[id]
 	var sample: Image = surface.cell_image.duplicate()
 	var area := Rect2i(Vector2i.ZERO, sample.get_size())
+	# Use the same material and finish buffers as Play, including erasures.
+	# Keep source textures alive and untouched while toggling Current.
+	var dress := surface.finish_image.duplicate() as Image if surface.finish_image != null else \
+		Image.create(sample.get_width(),sample.get_height(),false,Image.FORMAT_R8)
 	for i: int in range(0,cells.size(),3):
-		if not area.has_point(Vector2i(cells[i],cells[i+1])) or cells[i+2] < 1 or cells[i+2] > 255:
+		var point := Vector2i(cells[i],cells[i+1])
+		var value := cells[i+2]
+		if not area.has_point(point) or not CyberMaterialFinish.valid_value(value) \
+				or CyberMaterialFinish.material_of(value) >= preload("res://scripts/microscenario_contract.gd").MATERIAL_COUNT:
 			return false
-		sample.set_pixel(cells[i],cells[i+1],Color8(cells[i+2],0,0))
+		preload("res://scripts/workbench_true_preview.gd").stamp(sample,dress,point,value)
 	_proof_texture = ImageTexture.create_from_image(sample)
 	if _proof_texture == null: return false
 	_proof_plane = id
+	_stored_dress = surface._material.get_shader_parameter("finish_texture")
+	surface._material.set_shader_parameter("finish_texture",ImageTexture.create_from_image(dress))
+	surface._material.set_shader_parameter("finish_enabled",true)
 	surface.set_source_texture(_proof_texture)
 	surface.render_target_update_mode = SubViewport.UPDATE_ONCE
 	return true
@@ -288,10 +299,13 @@ func clear_material_proof() -> void:
 	if _proof_plane.is_empty(): return
 	if _surfaces.has(_proof_plane):
 		var surface: CyberDepthLayerSurface = _surfaces[_proof_plane]
+		surface._material.set_shader_parameter("finish_texture",_stored_dress)
+		surface._material.set_shader_parameter("finish_enabled",_stored_dress != null)
 		surface.set_source_texture(surface.cell_texture)
 		surface.render_target_update_mode = SubViewport.UPDATE_ONCE
 	_proof_plane = ""
 	_proof_texture = null
+	_stored_dress = null
 
 
 func apply_layer_packet(id: String, packet: Dictionary) -> bool:
@@ -300,7 +314,7 @@ func apply_layer_packet(id: String, packet: Dictionary) -> bool:
 	if not packet.get("owner_id") is String or typeof(packet.get("reset_generation")) != TYPE_INT \
 			or typeof(packet.get("revision")) != TYPE_INT:
 		return _packet_reject("Decorative packet identity types are invalid")
-	if typeof(packet.get("channels")) != TYPE_INT or packet.channels != 2 \
+	if typeof(packet.get("channels")) != TYPE_INT or packet.channels not in [2,4] \
 			or typeof(packet.get("layer_tick")) != TYPE_INT or packet.layer_tick != 0:
 		return _packet_reject("Static decorative publication requires RG8 and native tick zero")
 	if packet.has("failed") and (typeof(packet.failed) != TYPE_BOOL or packet.failed):
@@ -320,7 +334,7 @@ func apply_layer_packet(id: String, packet: Dictionary) -> bool:
 	# This static owner publishes complete bounded planes, including Empty. A
 	# truncated or empty publication cannot advance the visible revision witness.
 	if typeof(packet.get("full_refresh")) != TYPE_BOOL or not packet.full_refresh \
-			or not packet.get("cells") is PackedByteArray or packet.cells.size() != extent.x * extent.y * 2:
+			or not packet.get("cells") is PackedByteArray or packet.cells.size() != extent.x * extent.y * int(packet.channels):
 		return _packet_reject("Static decorative publication requires a complete material plane")
 	var previous: Dictionary = _accepted.get(id, {})
 	if not previous.is_empty() and packet.get("reset_generation") == previous.get("reset_generation"):
@@ -328,6 +342,9 @@ func apply_layer_packet(id: String, packet: Dictionary) -> bool:
 			return _packet_reject("Decorative packet serial did not advance")
 	var surface: CyberDepthLayerSurface = _surfaces[id]
 	if not surface.apply_packet(packet): return _packet_reject(surface.last_rejection)
+	# A replacement owns a new picture. Never clip the previous wall's airborne
+	# paint against that picture, even if the World is paused at this boundary.
+	if wear_is_stale(id): _worn[id].pieces.hide()
 	if id == _proof_plane: clear_material_proof()
 
 	_accepted[id] = {"owner_id":packet.owner_id, "reset_generation":packet.reset_generation,
@@ -356,6 +373,8 @@ func sync_view() -> void:
 		drawable.position = _logical_for_layer(Vector2.ZERO, id) / _view_size * _content.size
 		drawable.size = Vector2(extent) / _view_size * _content.size
 		_atmospheres[id].scale = drawable.size / Vector2(extent)
+		# Zoom and resize can change while a collapse is paused.
+		if _worn.has(id): _worn[id].pieces.align(_atmospheres[id].scale,_shift(id))
 	var actor_bounds: Array[Rect2] = []
 	if _optics.actor_reveal_active(): actor_bounds = _presented_actor_bounds()
 	_optics.sync_view(extent, _origin, _view_size,
@@ -399,7 +418,8 @@ func relief_planes() -> Dictionary:
 	for id: String in ["scripted","effects"]:
 		if not effective_visible(id) or not _surfaces.has(id): continue
 		var painted: ShaderMaterial = _surfaces[id]._material
-		result[id] = {"cells":_surfaces[id].cell_texture,"shift":_shift(id),
+		var proof := id == _proof_plane and is_instance_valid(_proof_texture) and _proof_texture.has_meta(&"workbench_art_preview")
+		result[id] = {"cells":_proof_texture if proof else _surfaces[id].cell_texture,"shift":_shift(id),
 			"looks":painted.get_shader_parameter("finish_texture") if bool(painted.get_shader_parameter("finish_enabled")) else null}
 	return result
 
@@ -410,27 +430,31 @@ var _worn := {} # id -> {"whole": the cells as accepted, "packets", "pieces": wh
 
 ## Gets a layer ready to wear: its picture and cells as they are now are kept, so that the
 ## first piece to fall costs no more than any other.
-func ready_to_wear(id: String) -> void:
+func ready_to_wear(id: String, shadow: Texture2D = null) -> void:
 	if not _surfaces.has(id) or _worn.has(id): return
 	var surface: CyberDepthLayerSurface = _surfaces[id]
 	var falling := Falling.new()
 	falling.name = "Falling_"+id
 	_drawables[id].add_child(falling)
-	falling.mount(surface,extent)
+	falling.mount(surface,extent,shadow)
+	falling.align(_drawables[id].size/Vector2(extent),_shift(id))
 	_worn[id] = {"whole":surface.cell_image.duplicate(),"packets":surface.accepted_packets,"pieces":falling}
 
 
 ## Cuts `rectangles` out of a rear layer and lets `pieces` of the same picture fall from it.
-func wear_layer(id: String, rectangles: PackedInt32Array, cells: PackedByteArray, pieces: PackedInt32Array, turn: int) -> void:
+func wear_layer(id: String, rectangles: PackedInt32Array, cells: PackedByteArray, pieces: PackedInt32Array,
+		turn: int, flights := PackedInt32Array()) -> void:
 	if not _worn.has(id): return
 	var surface: CyberDepthLayerSurface = _surfaces[id]
 	surface.cut_cells(rectangles,cells)
 	if not _drawables[id].visible: surface.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	_worn[id].pieces.drop(pieces,turn)
+	_worn[id].pieces.drop(pieces,turn,flights)
 
 
 func worn_turn(turn: int) -> void:
-	for id: String in _worn: _worn[id].pieces.advance(turn,_drawables[id].size/Vector2(extent),float(_optics.classic_haze(id)))
+	for id: String in _worn:
+		if not wear_is_stale(id):
+			_worn[id].pieces.advance(turn,_drawables[id].size/Vector2(extent),float(_optics.classic_haze(id)))
 
 
 ## Whether a newer plane has been accepted since it began to wear.
@@ -465,6 +489,7 @@ func diagnostics() -> Dictionary:
 	var layers := {}
 	var uploads: int = 0
 	var bytes: int = 0
+	var backing := 0
 	for id: String in REAR_IDS:
 		var info: Dictionary = _surfaces[id].diagnostics() if _surfaces.has(id) else {}
 		info["identity"] = _accepted.get(id, {}).duplicate(true)
@@ -474,12 +499,13 @@ func diagnostics() -> Dictionary:
 		layers[id] = info
 		uploads += int(info.get("upload_count", 0))
 		bytes += int(info.get("uploaded_bytes", 0))
+		backing += int(info.get("backing_bytes",0))
 	return {"prepared":_prepared, "enabled":_enabled, "extent":extent, "camera_origin":_origin,
 		"view_size":_view_size, "content_rect":_content, "play_effective_visible":effective_visible("play"),
 		"layers":layers, "full_rg8_uploads":uploads, "full_rg8_uploaded_bytes":bytes,
 		"rejected_packets":_rejected_packets, "last_error":last_error,
 		"additional_native_play_worlds":0, "additional_play_texture_uploads":0,
-		"decorative_surface_count":_surfaces.size(), "decorative_rg8_capacity_bytes":extent.x * extent.y * 2 * _surfaces.size(),
+		"decorative_surface_count":_surfaces.size(), "decorative_backing_bytes":backing, "decorative_rg8_capacity_bytes":extent.x * extent.y * 2 * _surfaces.size(),
 		"decorative_rgba_capacity_bytes":extent.x * extent.y * 4 * _surfaces.size(),
 		"play_texture_instance_id":_view.texture.get_instance_id() if is_instance_valid(_view) and _view.texture != null else 0,
 		"original_shader_instance_id":_original_shader.get_instance_id() if _original_shader != null else 0,

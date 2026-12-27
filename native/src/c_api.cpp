@@ -517,6 +517,20 @@ int cybersand_world_copy_render_cells(const cybersand_world* world, int64_t x, i
         return 0;
     }
 }
+// R = ID low, G = visual state, B = ID high, A = reserved.
+int cybersand_world_copy_render_cells16(const cybersand_world* world, int64_t x, int64_t y,
+                                      int64_t width, int64_t height, uint8_t* destination,
+                                      size_t destination_size, size_t stride_bytes) {
+    if (world == nullptr || destination == nullptr) return 0;
+    try {
+        world->implementation.copy_render_cells(
+            {x, y, width, height},
+            std::span<std::uint8_t>(destination, destination_size), stride_bytes, true);
+        return 1;
+    } catch (...) {
+        return 0;
+    }
+}
 
 size_t cybersand_world_take_dirty_chunks(cybersand_world* world,
                                          cybersand_dirty_chunk* destination,

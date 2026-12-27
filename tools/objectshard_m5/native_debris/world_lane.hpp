@@ -236,7 +236,7 @@ class Lane {
     std::uint64_t key(Pos p)const noexcept{return std::uint64_t(p.y)*std::uint64_t(width_)+std::uint64_t(p.x);}
     bool masked(Pos p)const{return w_.transient_obstacle_at(p.x,p.y)!=0;}
     Cell read(Pos p)const{const auto v=w_.stored_payload(p.x,p.y);return {v.state_a,v.temperature,
-        static_cast<std::uint8_t>(v.material),v.state_b};}
+        static_cast<std::uint16_t>(v.material),v.state_b};}
     void revoke_all() noexcept {
         for(const auto& p:live_)revoke_motion(p);
         live_.clear();claims_.clear();published_.clear();stats_.asleep_now=0;
@@ -844,7 +844,7 @@ public:
             const auto found=claims_.find(key(from));
             if(found==claims_.end()||found->second.witness!=claim.witness)return false;
             const Cell expected{claim.payload.state_a,claim.payload.temperature,
-                static_cast<std::uint8_t>(claim.payload.material),claim.payload.state_b};
+                static_cast<std::uint16_t>(claim.payload.material),claim.payload.state_b};
             if(read(to)!=expected)return false;
             const auto piece_index=found->second.index;
             if(piece_index>=live_.size()||live_[piece_index].id!=claim.serial)return false;

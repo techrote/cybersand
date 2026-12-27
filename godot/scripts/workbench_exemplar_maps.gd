@@ -10,7 +10,18 @@ const FOLDER := "res://data/exemplar_maps"
 # These turn over as they travel, and a carried tool keeps pointing at the mouse: aimed at the floor it props them up and
 # they stop dead. The maps hand them over with the existing "no tool" loadout. Pick another in Actor settings any time.
 const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
+# Curated maps choose their own starting physics. Ordinary editable starts and
+# Again still use the live Breakable choice. Never infer a mode from a title.
+const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5",
+	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse"]
 const MAPS := [
+	["stockworks","Stockworks","Reactions · Press P to run the recovery lines. Restore resets the plant."],
+	["kiln","Kiln Annex · thermal repair","Reactions · P to fire the bays. Restore and bridge the split in 02 with Kiln Shelf 303. Inspect the char and wet breaks below."],
+	["district","Saltline · service district","D to the east pump, A to return. In Paint → GEN brush choose Deck 1, change its seed and compare the proposed span. The cyan sockets stay pinned."],
+	["tidemill","Tide Mill · tidal foundry","Breakable, lighting on. Blast the drain under the water, then amber collars 1 and 2. Watch the sluice gallery fall into the wet mill. Again resets the dock."],
+	["assay","Assay Hall · material comparisons","Reactions · Run the lower tests with supports intact. Enable Breakable for the upper panels and cut the amber pins at radius 14."],
+	["lastlift","Last Lift · breakable bridge","A Scout and a raised crossing. Test with Breakable, blast the amber pin under the striped deck, then D to drive to the cyan dock. Try Gyrocrate or Wisp under Starting ride."],
+	["skyjack","Skyjack · breakable hatch","Test with Breakable. Blast the left amber latch. Hold W + F to fly Wisp into the jam, then break the loose hatch above the cockpit with two blasts."],
 	["stress1","The Last City 1 · ObjectShard stress test","2048 × 1024, four towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
 	["stress2","The Last City 2 · ObjectShard stress test","3072 × 1024, seven towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
 	["stress3","The Last City 3 · ObjectShard stress test","3072 × 1536, seven tall towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
@@ -39,14 +50,25 @@ const MAPS := [
 
 static func read(id: String) -> Dictionary:
 	var row: Variant = JSON.parse_string(FileAccess.get_file_as_string(FOLDER.path_join(id+".json")))
-	if not row is Dictionary or row.get("format") != "cybersand-exemplar-map" or int(row.get("version",0)) != 1: return {"error":"That map file is missing or from another version."}
+	if not row is Dictionary or row.get("format") != "cybersand-exemplar-map" or not Setup._integer(row.get("version"),1,2):
+		return {"error":"That map file is missing or from another version."}
 	if int(row.looks) > CyberMaterialFinish.VERSION: return {"error":"That map uses a newer material look catalogue."}
-	var cells := FileAccess.get_file_as_bytes(FOLDER.path_join(id+".play")).decompress(int(row.play.bytes),FileAccess.COMPRESSION_DEFLATE)
-	var hash := HashingContext.new()
-	hash.start(HashingContext.HASH_SHA256)
-	if not cells.is_empty(): hash.update(cells)
-	if cells.size() != int(row.play.bytes) or hash.finish().hex_encode() != str(row.play.sha256): return {"error":"The map's Play cells are damaged."}
-	row["cells"] = cells
+	# Map v1 stores ID8/finish8, v2 stores ID16/finish8. Check the declared
+	# envelope before decompression and verify the original plane identity.
+	var size := Vector2i(int(row.extent[0]),int(row.extent[1]))
+	var version := int(row.version)
+	var expected := size.x*size.y*(2 if version == 1 else 3)
+	if not Setup.CanvasLimits.valid(size) or not Setup._integer(row.play.bytes,expected,expected):
+		return {"error":"The map's Play size is invalid."}
+	var cells := FileAccess.get_file_as_bytes(FOLDER.path_join(id+".play")).decompress(expected,FileAccess.COMPRESSION_DEFLATE)
+	var plane := preload("res://scripts/workbench_material_baseline.gd").restore_plane(version,size,cells,row.play.sha256)
+	if plane.has("error"): return {"error":"The map's Play cells are damaged."}
+	if version == 1:
+		for rects: Variant in row.planes.values():
+			if not Setup.upgrade_stamps(rects): return {"error":"The map's decorative cells are damaged."}
+		if not Setup.upgrade_regions(row.get("gen_regions",[])): return {"error":"The map's GEN region is damaged."}
+	row["cells"] = plane.cells
+	row["baseline"] = plane
 	return row
 
 # A map lists other machines that can make the trip. The chosen one stands where the first would have stood.
@@ -63,6 +85,8 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	var size := Vector2i(int(row.extent[0]),int(row.extent[1]))
 	var setup: Dictionary = Setup.fresh(policy,size)
 	setup.brush = 4
+	if row.has("gen_regions"): setup.gen_regions = row.gen_regions.duplicate(true)
+	if row.has("art_receipts"): setup.art_receipts = row.art_receipts.duplicate(true)
 	for a: Dictionary in row.actors:
 		var actor: Dictionary = Setup.instance(str(a.model),setup.actors.size()+1,Vector2(a.x,a.y))
 		hand_over(actor)
@@ -77,6 +101,7 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	if not row.route.is_empty(): setup[Setup.ROUTE_EVENTS] = row.route.duplicate(true)
 	var document: Dictionary = Document.default_document(size)
 	document.presentation.enabled = true
+	if row.has("keep_walls"): document.presentation.keep_walls = row.keep_walls.duplicate(true)
 	document.presentation.parallax_strength = float(row.parallax)
 	document.presentation.fog_strength = float(row.fog)
 	# Dressing sits exactly on the Play grid, so rails and ladders stay with their floors.
@@ -88,7 +113,7 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 		document.atmosphere.enabled = true
 		document.atmosphere.effects = row.atmosphere
 	return {"layered":true,"setup":Setup.canonical_start(setup),"generated":{},"document":Document.canonical(document),
-		"baseline":{"schema":1,"extent":size,"cells":row.cells,"sha256":str(row.play.sha256)}}
+		"baseline":row.baseline}
 
 # The older machines arrive running their own demonstration. In a map they are something to drive.
 static func hand_over(actor: Dictionary) -> void:
@@ -108,7 +133,8 @@ static func asked(tree: SceneTree) -> String:
 	return ""
 
 static func open(wb: Control, id: String) -> bool:
-	if wb.applied.is_empty(): return _install(wb,id,"")
+	if wb.applied.is_empty():
+		return _install(wb,id,"","",id in DEMOLITION or "--breakable" in OS.get_cmdline_user_args())
 	if not wb.host.paused or wb.busy() or wb._camera_gesture_active():
 		return wb.refuse("Pause and finish edits before opening a map.")
 	var layers: Node = wb.ensure_strata()
@@ -119,8 +145,17 @@ static func open(wb: Control, id: String) -> bool:
 	dialog.ok_button_text = "Open map"
 	var box := VBoxContainer.new()
 	var warning := Label.new()
-	warning.text = "Replace the current map and its layers?\nUnsaved changes will be lost."
+	warning.text = "Replace the current map and its layers?\nUnsaved changes will be lost.\nScene adds more actors. Pilot takes one by number."
 	box.add_child(warning)
+	var mode := OptionButton.new()
+	mode.name = "StartingPhysics"
+	var intended := id in DEMOLITION
+	var previous: bool = wb.breakable.wanted
+	for active: bool in [intended,not intended]:
+		var caption := "Breakable · structural collapse" if active else "Reactions · fixed supports"
+		mode.add_item(caption + ("  (map default)" if active == intended else "  (keep current)" if active == previous else ""),int(active))
+	mode.tooltip_text = "Choose the starting mode for this map. Change it later with Breakable."
+	box.add_child(mode)
 	var ride := OptionButton.new()
 	var how := Label.new()
 	how.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -139,7 +174,7 @@ static func open(wb: Control, id: String) -> bool:
 		explain.call(0)
 		var line := HBoxContainer.new()
 		var label := Label.new()
-		label.text = "Ride"
+		label.text = "Starting ride  #1"
 		line.add_child(label)
 		ride.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		line.add_child(ride)
@@ -147,28 +182,33 @@ static func open(wb: Control, id: String) -> bool:
 		box.add_child(how)
 	dialog.add_child(box)
 	var fence: String = layers.replacement_fence()
-	dialog.confirmed.connect(func() -> void: _install(wb,id,fence,models[ride.selected] if not models.is_empty() else ""),CONNECT_DEFERRED)
+	dialog.confirmed.connect(func() -> void:
+		# Copy the choice before the dialog and its controls leave the tree.
+		_install.call_deferred(wb,id,fence,models[ride.selected] if not models.is_empty() else "",mode.get_selected_id() == 1))
 	dialog.visibility_changed.connect(func() -> void:
 		if not dialog.visible: dialog.queue_free())
 	wb.add_child(dialog)
 	dialog.popup_centered()
 	return true
 
-static func _install(wb: Control, id: String, fence: String, model: String = "") -> bool:
+static func _install(wb: Control, id: String, fence: String, model: String = "", start_breakable: Variant = null) -> bool:
 	if not is_instance_valid(wb) or not wb.is_inside_tree(): return false
 	var layers: Node = wb.ensure_strata()
 	if not fence.is_empty() and (not wb.host.paused or wb.busy() or wb.modal_input_blocked() or fence != layers.replacement_fence()):
 		return wb.refuse("The map changed. Open it again to confirm.")
 	var row := read(id)
 	if row.has("error"): return wb.refuse(row.error)
+	row["start_breakable"] = id in DEMOLITION if start_breakable == null else bool(start_breakable)
 	with_ride(row,model)
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
 	if not wb.applied.is_empty(): policy = wb.session_policy()
 	var start := make(row,policy)
 	var card := row.duplicate()
-	for key: String in ["cells","planes","play"]: card.erase(key)
+	for key: String in ["cells","baseline","planes","play","gen_regions","art_receipts"]: card.erase(key)
 	start["map"] = card
-	if not layers.load_document(start): return wb.refuse("Map refused: "+str(wb.message))
+	var restarting: bool = wb.host.workbench_mechanical_active()
+	if not layers.load_document(start,false): return wb.refuse("Map refused: "+str(wb.message))
+	if restarting: return true # The replacement Main owns presentation of the carried map.
 	wb._pending_pilot_id = 1
 	_present.call_deferred(wb,row,wb._pending_request_serial)
 	return true
@@ -180,6 +220,9 @@ static func _present(wb: Control, row: Dictionary, serial: int) -> void:
 	if not is_instance_valid(wb) or not wb.is_inside_tree(): return
 	wb.presenting = false
 	if wb.host._microscenario_request_serial != serial: return
+	# Wait for the admitted replacement, including a new Main when Structures owned
+	# the old World. Refusal and cancellation leave the old choice untouched.
+	if row.has("start_breakable"): wb.breakable.want(row.start_breakable)
 	wb._name.text = str(row.id)
 	wb._set_view(Vector2(row.view[0],row.view[1]),Vector2i(int(row.view[2]),int(row.view[3])))
 	if row.has("lighting"): wb.lighting.suggest(row.lighting)

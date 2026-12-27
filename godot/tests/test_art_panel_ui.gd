@@ -65,7 +65,10 @@ func select_area(a: Vector2i,b: Vector2i) -> void:
 	bench._world_input(release)
 
 func selection_checks() -> void:
+	select_area(Vector2i(58,48),Vector2i(68,61))
+	for i: int in 4: panel.fields[i].value = [7,16,55,48][i]
 	panel.show()
+	check(panel.rectangle(panel.fields)==Rect2i(7,16,55,48),"first reveal respects an already prepared request")
 	await process_frame
 	var native_before: Dictionary = host.simulation_worker.paint_state()
 	var authored_before: Array = bench.applied.edits.duplicate(true)
@@ -82,6 +85,12 @@ func selection_checks() -> void:
 	check(panel.rectangle(panel.fields) == Rect2i(44,44,1,1),"hidden panel does not follow Select")
 	panel.show()
 	check(panel.rectangle(panel.fields) == Rect2i(44,44,1,1),"reveal does not replace custom bounds with stale selection")
+	for i: int in 4: panel.fields[i].value = [33,22,96,64][i]
+	panel.close_requested.emit()
+	bench.open_art_batches()
+	check(panel.rectangle(panel.fields)==Rect2i(33,22,96,64),"ordinary Art reopen keeps every manually entered field")
+	button_with_text(panel,"Fit").pressed.emit()
+	check(panel.rectangle(panel.fields)==editor.selection,"Fit explicitly adopts the selection made while hidden")
 	bench._set_view(Vector2(24,20),Vector2i(240,135))
 	await process_frame
 	select_area(Vector2i(90,75),Vector2i(100,80))
@@ -310,6 +319,8 @@ func conversation_resize_checks() -> void:
 	root.size = original_root_size
 
 func scaled_layout_checks() -> void:
+	var was_protected: bool = panel.protect.button_pressed
+	panel.protect.button_pressed = true
 	var original_root_size := root.size
 	var dialog = panel.conversation_editor
 	for root_size: Vector2i in [Vector2i(1280,720),Vector2i(1920,1080)]:
@@ -335,7 +346,9 @@ func scaled_layout_checks() -> void:
 					"scaled Apply and Cancel remain within actual popup content: "+label)
 				check(window_screen_rect(root).encloses(apply_rect) and window_screen_rect(root).encloses(cancel_rect),
 					"scaled Apply and Cancel remain within desktop viewport: "+label)
-				for control: Control in [panel.draw,panel.stop,panel.endpoint,panel.conversation_button,panel.input,panel.state]:
+				for control: Control in [panel.draw,panel.stop,panel.endpoint,panel.conversation_button,panel.input,panel.state,
+						panel.fields[0],panel.fields[3],button_with_text(panel,"Fit"),panel.workshop,panel.protect,
+						panel.protected_fields[0],panel.protected_fields[3]]:
 					check(window_screen_rect(panel).encloses(control_screen_rect(control)),
 						"scaled ordinary Art control remains reachable: "+label+" / "+control.get_class())
 				print("ART_CONVERSATION_SCALED_LAYOUT ",JSON.stringify({"root":root_size,"scale":scale,
@@ -387,6 +400,7 @@ func scaled_layout_checks() -> void:
 			guidance_window.hide()
 	panel.content_scale_factor = 1.0
 	dialog.content_scale_factor = 1.0
+	panel.protect.button_pressed = was_protected
 	panel.traffic_window.content_scale_factor = 1.0
 	panel.guidance.get_parent().content_scale_factor = 1.0
 	panel.size = Vector2i(640,400)

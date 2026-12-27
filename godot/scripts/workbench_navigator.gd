@@ -53,7 +53,9 @@ var readouts := {}
 var _drive: Button
 var _step: Button
 var _playtest: Button
+var _break: Button
 var _isolate: Button
+var restore_button: Button
 var _cancel: Button
 var _message: Button
 var _more := MenuButton.new()
@@ -67,7 +69,7 @@ var _links := {}
 var _clock := 0.0
 var _status_on := false
 
-func mount(bench: Control) -> void:
+func mount(bench: Control, open_compact: bool) -> void:
 	wb = bench
 	name = "Navigator"
 	layout = wb.workspace_layout
@@ -78,6 +80,9 @@ func mount(bench: Control) -> void:
 	wb.move_child(self,0)
 	add_theme_constant_override("separation",3)
 	var actions: Node = wb.actions
+	layout._button(layout.quick_actions,"Maps",wb.open_playbook,"Open a map or saved start")
+	if not wb.get_tree().has_meta(&"cybersand_test_play"):
+		layout._button(layout.quick_actions,"Test copy",_test,"Pause to try the authored start in a disposable player.")
 	switcher = layout._button(layout.quick_actions,"Desk",func() -> void: set_compact(true),
 		"Compact command bar, context strip, saved layouts and direct access to Studio.")
 	switcher.focus_mode = FOCUS_NONE
@@ -90,7 +95,7 @@ func mount(bench: Control) -> void:
 		actions.register_action("nav."+key,"Desk · "+MODES[key],PURPOSE[key],goto.bind(key))
 	_build()
 	wb.route.stage_resolved.connect(_update)
-	if "--desk" in OS.get_cmdline_user_args():
+	if open_compact:
 		set_compact.call_deferred(true)
 	resized.connect(_resize)
 
@@ -210,6 +215,8 @@ func _build() -> void:
 	maps = _button(bar,"Maps",_invoke.bind("yard.playbook"),"Playbook · Browse maps and replay challenges.",MINT)
 	_drive = _button(bar,"Play  P",_invoke.bind("simulation.pause"),"Play or pause [P]",AMBER)
 	_step = _button(bar,"Step",_invoke.bind("simulation.step"),"Advance one physical step [.]")
+	restore_button = _button(bar,"Restore start",_restore_authored,
+		"Discard the live run and return to the paused authored start.",AMBER)
 	_cancel = _button(bar,"Stop",_invoke.bind("tools.stop"),"Cancel the active tool",WARN)
 	_menu(route_menu,"Build ▾","Switch editor or show the controls",_build_menu)
 	for id: String in ["paint","scene","kits","drive","course","layers"]:
@@ -219,6 +226,8 @@ func _build() -> void:
 	_menu(labs,"Labs ▾","Open a system or inspect the active vessel",_systems)
 	_menu(_more,"View ▾","Camera, panels and instruments",_views)
 	_playtest = _button(bar,"Test",_test,"Try the current start in a fresh disposable Workbench.",BLUE)
+	_break = _button(bar,"Breakable",_invoke.bind("world.breakable"),"Switch on live destruction. Off restores the authored start.",WARN)
+	_break.toggle_mode = true
 	navigation["runs"] = _button(bar,"Runs",_runs,"Record a playtest or view a comparison.",BLUE)
 	_find = _button(bar,"Find",wb.actions.open_controls,"Find a tool or parameter. Ctrl+K searches commands.",MINT)
 	_fold = _button(bar,"Rails",_toggle_studio,"Fold or restore both Studio rails without leaving the current tool.")
@@ -272,10 +281,19 @@ func _menu_go(id: int, p: PopupMenu) -> void:
 	var cb: Variant = p.get_item_metadata(id)
 	if cb is Callable and cb.is_valid(): cb.call_deferred()
 
+func _restore_authored() -> void:
+	if _blocked():
+		wb.refuse("Finish or cancel the active gesture before restoring the start.")
+		return
+	wb.restore_start()
+
+
 func _desk(p: PopupMenu) -> void:
 	p.clear()
 	_link(p,"Commands     Ctrl+K",wb.actions.open_palette)
 	_link(p,"Playbook · Maps…",_invoke.bind("yard.playbook"),maps.tooltip_text)
+	if not restore_button.visible:
+		_link(p,"Restore start",_restore_authored,restore_button.tooltip_text)
 	_link(p,"Show full controls",goto.bind("shelf"))
 	_link(p,"Context strip",toggle_context,"",int(context))
 	_link(p,"Full toolbar",set_compact.bind(false))
@@ -374,10 +392,11 @@ func reflow() -> void:
 	var space := size.x/scale
 	var wide := space>=862
 	_icons(space>=1120,scale if space>=1160 else scale*0.87)
-	maps.visible = not layout.canvas_only and space>=950
+	maps.visible = not layout.canvas_only and space>=645
 	if is_instance_valid(layout.studio): layout.studio.paint_button.get_parent().hide()
 	_fold.visible = not layout.canvas_only and layout.preset=="Studio" and space>=731
-	var narrow := space<645
+	_break.visible = not layout.canvas_only
+	var narrow := space<510
 	route_menu.visible = not wide and not layout.canvas_only
 	for title: String in navigation:
 		navigation[title].visible = (title=="runs" or wide) and not layout.canvas_only
@@ -385,9 +404,10 @@ func reflow() -> void:
 	_step.visible = not layout.canvas_only
 	labs.visible = not layout.canvas_only
 	_more.visible = not layout.canvas_only
-	_isolate.text = "Restore" if layout.canvas_only else "Canvas"
+	_isolate.text = "Show tools" if layout.canvas_only else "Canvas"
+	restore_button.visible = space >= (500 if layout.canvas_only else 1420)
 	strip.visible = context and not layout.canvas_only
-	var widths := {"plane":81,"brush":141,"actor":119,"water":104,"area":88,"tick":84}
+	var widths := {"plane":81,"brush":141,"actor":166,"water":124,"area":88,"tick":84}
 	for k: String in widths:
 		var b: Button = readouts[k]
 		b.visible = not (space < 805 and k=="water" or space < 700 and k=="brush" or space < 590 and k=="area" or space < 510 and k=="tick")
@@ -433,7 +453,7 @@ func _update() -> void:
 	var inspect: int = wb.selected_id()
 	var vessel := boat_target()
 	var short := "Pilot #%d" % pilot if pilot>0 else "Observer"
-	if inspect>0 and inspect!=pilot: short+="  / #%d"%inspect
+	if inspect>0 and inspect!=pilot: short+=" · View #%d"%inspect
 	var actor_note := "Pilot #%d  ·  inspected #%d  ·  Boating #%d" % [pilot,inspect,vessel]
 	_read("actor",short,actor_note+"\nOpen Cast to inspect or change pilot.",BLUE)
 	var current := "play"
@@ -466,7 +486,7 @@ func _update() -> void:
 		_read("brush",tool+"  ·  "+material,"Primary "+material+"  /  Secondary "+host.material_name(brush.procedural_options.secondary).capitalize()+"\nGo to Paint.",ICE)
 	if readouts.water.visible:
 		var water: String = wb._water_identity(host.tower_context)
-		_read("water",water.get_slice(" (",0),water+"\nOpen Water Lab.",BLUE)
+		_read("water",wb.applied_water_label(),water+"\nOpen Water Lab.",BLUE)
 	if readouts.area.visible:
 		var scope: RefCounted = wb.simulation_scope
 		var area: Dictionary = host.simulation_worker.workbench_scope_status()
@@ -505,6 +525,9 @@ func drive_actions(mode: String) -> void:
 		b.set_pressed_no_signal(mode==id)
 	route_menu.text = mode.capitalize()+" ▾" if not mode.is_empty() else "Build ▾"
 	var running: bool = wb.test_play.running()
-	_playtest.text = "Return" if wb.test_play.child else "Testing…" if running else "Test"
+	_break.text = wb.breakable.caption()
+	_break.set_pressed_no_signal(wb.breakable.wanted)
+	_playtest.text = "Return · discard copy" if wb.test_play.child else "Testing…" if running else "Test copy"
+	_playtest.tooltip_text = "Discard this disposable copy and resume the editor." if wb.test_play.child else "Pause to try the authored start in a disposable player."
 	_playtest.disabled = not wb.test_play.child and (running or not wb.host.paused)
 	navigation.runs.text = wb.run_desk.shortcut.text

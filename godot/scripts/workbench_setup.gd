@@ -104,7 +104,7 @@ const LOOKS_KEY := "material_looks"
 
 static func stamp_looks(setup: Dictionary, dressed_plane: bool = false) -> void:
 	setup.erase(LOOKS_KEY)
-	if dressed_plane or setup.edits.any(func(stamp: Array) -> bool: return int(stamp[-1]) > 255):
+	if dressed_plane or setup.edits.any(func(stamp: Array) -> bool: return CyberMaterialFinish.finish_of(int(stamp[-1])) != 0):
 		setup[LOOKS_KEY] = CyberMaterialFinish.VERSION
 const SMOKE := 4
 const FIRE := 6
@@ -647,7 +647,7 @@ static var _extra_stamp_materials: Dictionary = {}
 
 static func _stamp_material(value: Variant) -> bool:
 	# A stamp may carry an authored look above its material ID (material_finish.gd).
-	if not _integer(value,0,65535) or not CyberMaterialFinish.valid_value(int(value)): return false
+	if not _integer(value,0,0xffffff) or not CyberMaterialFinish.valid_value(int(value)): return false
 	value = CyberMaterialFinish.material_of(int(value))
 	if _material(value) or int(value) in STAGED_MATERIALS: return true
 	var id := int(value)
@@ -818,12 +818,78 @@ static func _route_error(events: Variant, actors: Array, size: Vector2i, surveys
 		elif row.target != 0: return prefix+"This action has no target."
 	return ""
 
+const GEN_SURFACES := ["Bond","Pipe","Glass","Bank","Liner"]
+const GEN_PATH_POINTS := 4096
+
+
+static func _gen_path_valid(path: Variant, size: Vector2i) -> bool:
+	if not path is Array or path.is_empty() or path.size() > GEN_PATH_POINTS: return false
+	for point: Variant in path:
+		if not point is Array or point.size() != 2 or not _integer(point[0],0,size.x-1) or not _integer(point[1],0,size.y-1): return false
+	return true
+
+
+# Accepted pixels live in edits or in the baseline. The optional record only
+# identifies a bounded mask and the pixels still eligible for a future proposal.
+static func canonical_gen_regions(regions: Array) -> void:
+	for spec: Dictionary in regions:
+		for key: String in ["version","radius","seed"]: spec[key] = int(spec[key])
+		for key: String in ["path","locks","owned","pins","omit"]:
+			if not spec.has(key): continue
+			for index: int in spec[key].size(): spec[key][index] = Array(PackedInt32Array(spec[key][index]))
+		for stroke: Dictionary in spec.get("passes",[]):
+			stroke.radius = int(stroke.radius)
+			for i: int in stroke.path.size(): stroke.path[i] = Array(PackedInt32Array(stroke.path[i]))
+
+
+static func _gen_regions_valid(regions: Variant, size: Vector2i, plane := "play") -> bool:
+	if not regions is Array or regions.is_empty(): return false
+	for row: Variant in regions:
+		if not row is Dictionary: return false
+		var keys := ["version","plane","recipe","path","radius","seed","locks","owned"]
+		if row.has("pins"): keys.append("pins")
+		if row.has("passes"): keys.append("passes")
+		if row.has("omit"):
+			if row.get("recipe") == "Deck" or not row.omit is Array or row.omit.is_empty(): return false
+			for box: Variant in row.omit:
+				if not valid_finish_region(box,size): return false
+			keys.append("omit")
+		var low := 0 if row.get("version")==2 else 1
+		if not _keys(row,keys) \
+				or not _integer(row.version,1,2) or row.plane != plane or (row.recipe not in GEN_SURFACES and (plane != "play" or row.recipe != "Deck")) \
+				or not _integer(row.radius,low,24) or not _integer(row.seed,0,1000000) or not _gen_path_valid(row.path,size) \
+				or not row.locks is Array or not row.owned is Array or row.owned.is_empty(): return false
+		if row.has("passes"):
+			if row.recipe == "Deck" or not row.passes is Array or row.passes.is_empty(): return false
+			var count: int = row.path.size()
+			for stroke: Variant in row.passes:
+				if not stroke is Dictionary or not _keys(stroke,["path","radius"]) or not _integer(stroke.radius,low,24) or not _gen_path_valid(stroke.path,size): return false
+				count += stroke.path.size()
+				if count > GEN_PATH_POINTS: return false
+		if row.has("pins"):
+			if row.recipe != "Deck" or not row.pins is Array or row.pins.size() != 2: return false
+			for pin: Variant in row.pins:
+				if not pin is Array or pin.size() != 2 or not _integer(pin[0],0,size.x-1) or not _integer(pin[1],0,size.y-1): return false
+		for box: Variant in row.locks:
+			if not valid_finish_region(box,size): return false
+		if not _stamps_valid(row.owned,size,true): return false
+		var work := 0
+		for item: Array in row.owned:
+			if item.size() != 5 or int(item[4]) == 0: return false
+			work += int(item[2])*int(item[3])
+			if work > (262144 if plane == "play" else 16384): return false
+	return true
+
+
 static func validate(value: Variant, check_starting_paint: bool = true) -> String:
-	if not value is Dictionary or not _keys(value,ROOT_KEYS + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) + ([LOOKS_KEY] if value.has(LOOKS_KEY) else []) \
+	if not value is Dictionary or not _keys(value,ROOT_KEYS + (["start_pilot"] if value.has("start_pilot") else []) + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) + ([LOOKS_KEY] if value.has(LOOKS_KEY) else []) \
 			+ ([FINISH_REGION] if value.has(FINISH_REGION) else []) \
 			+ ([ROUTE_EVENTS] if value.has(ROUTE_EVENTS) else []) \
 			+ ([SURVEYS] if value.has(SURVEYS) else []) \
 			+ ([GEN_PLACES] if value.has(GEN_PLACES) else []) \
+			+ (["paint_context"] if value.has("paint_context") else []) \
+			+ (["art_receipts"] if value.has("art_receipts") else []) \
+			+ (["gen_regions"] if value.has("gen_regions") else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
 			+ ([Pixelboats.KEY] if value.has(Pixelboats.KEY) else []) \
 			+ (["ambient_authoring"] if value.has("ambient_authoring") else []) + (["pixelflyers_environment"] if value.has("pixelflyers_environment") else []) \
@@ -839,6 +905,12 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 		return "The authored canvas exceeds the 8,388,608-cell construction budget."
 	var size := extent_of(value)
 	if not CanvasLimits.valid(size): return CanvasLimits.error(size)
+	if value.has("paint_context") and not preload("res://scripts/workbench_paint_context.gd").valid(value.paint_context,size):
+		return "Invalid PAINT choices, selection or camera."
+	if value.has("art_receipts") and not preload("res://scripts/workbench_art_record.gd").valid(value.art_receipts,size):
+		return "Invalid art review source, region or decision."
+	if value.has("gen_regions") and not _gen_regions_valid(value.gen_regions,size):
+		return "Invalid GEN brush mask, lock or provenance. The start is unchanged."
 	if value.has(FINISH_REGION) and not valid_finish_region(value[FINISH_REGION],size):
 		return "Finish region must be a non-empty rectangle of whole cells inside the canvas."
 	if value.has(GEN_PLACES):
@@ -882,6 +954,13 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	if not capacity_error.is_empty(): return capacity_error
 	if not _integer(value.selected,0,2147483646) or (value.selected != 0 and not ids.has(int(value.selected))):
 		return "Selected instance does not exist."
+	if value.has("start_pilot"):
+		if not _integer(value.start_pilot,1,2147483646) or not ids.has(int(value.start_pilot)):
+			return "Starting pilot does not exist."
+		for a: Dictionary in value.actors:
+			if int(a.id) != int(value.start_pilot): continue
+			var control := ActorCatalog.control_for(a)
+			if not control.enabled or control.source != "human": return "Starting pilot must have human control."
 	if not value.edits is Array: return "Invalid starting paint history."
 	if check_starting_paint:
 		if value.edits.size() > MAX_STAMPS: return "Starting paint capacity exhausted."
@@ -1101,11 +1180,13 @@ static func compile_rectangles(setup: Dictionary) -> Dictionary:
 static func compact_edits(setup: Dictionary) -> Dictionary:
 	var result := rectangles(setup)
 	if result.has("error"): return result
-	var runs: Array = result.runs
+	return {"edits":edits_from_runs(result.runs)}
+
+static func edits_from_runs(runs: Array) -> Array:
 	var edits := []
 	for i: int in range(0, runs.size(), 5):
 		edits.append([int(runs[i]), int(runs[i+1]), int(runs[i+2]), int(runs[i+3]), int(runs[i+4])])
-	return {"edits": edits}
+	return edits
 
 static func _path(label: String) -> String:
 	if label.is_empty() or label.length() > 48:
@@ -1115,6 +1196,48 @@ static func _path(label: String) -> String:
 			return ""
 	return DIRECTORY + "/setup-" + label + ".json"
 
+# Version the transported paint, not the live actor/terrain document. Unmarked
+# files used eight bits each for material and finish. IDs such as 256 have
+# different meanings in these two encodings, so never infer a version by value.
+const PAINT_VERSION := 2
+
+static func for_save(setup: Dictionary) -> Dictionary:
+	return setup.merged({"paint_version":PAINT_VERSION})
+
+
+# Only call on private decoded data. Convert an old box or disc before ordinary
+# validation, without narrowing malformed JSON floats or silently clearing bits.
+static func upgrade_stamps(rows: Variant) -> bool:
+	if not rows is Array: return false
+	for row: Variant in rows:
+		if not row is Array or row.size() not in [4,5] or not _integer(row[-1],0,65535): return false
+		var old := int(row[-1])
+		if (old & 255) > 253: return false
+		row[-1] = CyberMaterialFinish.from_legacy(old)
+	return true
+
+
+static func upgrade_regions(regions: Variant) -> bool:
+	if not regions is Array: return false
+	for region: Variant in regions:
+		if not region is Dictionary or not upgrade_stamps(region.get("owned")): return false
+	return true
+
+
+# At every file boundary, consume the discriminator once on the parsed copy.
+# Only paint values carry finishes. Source selectors, art part IDs and actor
+# metadata already contain material IDs and retain their original meanings.
+static func decode_start(setup: Variant) -> String:
+	if not setup is Dictionary: return "Missing starting setup."
+	if setup.has("paint_version"):
+		if not _integer(setup.paint_version,PAINT_VERSION,PAINT_VERSION):
+			return "Unsupported starting paint encoding."
+		setup.erase("paint_version")
+	elif not upgrade_stamps(setup.get("edits")) or not upgrade_regions(setup.get("gen_regions",[])):
+		return "Invalid legacy paint data."
+	return validate(setup)
+
+
 static func write_named(label: String, setup: Dictionary) -> String:
 	var path := _path(label)
 	if path.is_empty():
@@ -1123,7 +1246,7 @@ static func write_named(label: String, setup: Dictionary) -> String:
 	if not error.is_empty():
 		return error
 	# Preserve fractional authored placement through ordinary Save and fresh reopen.
-	var content := JSON.stringify(setup, "", true, true)
+	var content := JSON.stringify(for_save(setup), "", true, true)
 	if content.to_utf8_buffer().size() > BYTE_LIMIT:
 		return "Setup exceeds the file budget."
 	if DirAccess.make_dir_recursive_absolute(DIRECTORY) != OK:
@@ -1136,6 +1259,12 @@ static func write_named(label: String, setup: Dictionary) -> String:
 # or material-baseline Save/Load. This never restores a live command or lease.
 static func canonical_actor_numbers(actor: Dictionary) -> void:
 	actor.id = int(actor.id)
+	# Scene placement and the physical owner use Vector2 coordinates. JSON
+	# text need not round-trip a promoted Vector2 component's double bits.
+	# Restore the exact coordinate the canvas and physics use, without
+	# quantising independent parameters such as the authored angle.
+	var spawn := point(actor.spawn)
+	actor.spawn = [spawn.x,spawn.y]
 	if actor.has("control"):
 		for key: String in ["version","decision_ticks","usable_index"]:
 			actor.control[key] = int(actor.control[key])
@@ -1171,7 +1300,7 @@ static func read_path(path: String) -> Dictionary:
 	var parser := JSON.new()
 	if parser.parse(file.get_as_text()) != OK:
 		return {"error":"Invalid setup JSON at line %d." % parser.get_error_line()}
-	var reason := validate(parser.data)
+	var reason := decode_start(parser.data)
 	if not reason.is_empty(): return {"error":reason}
 	return {"setup":canonical_start(parser.data)}
 
@@ -1183,8 +1312,12 @@ static func canonical_start(setup_data: Dictionary) -> Dictionary:
 		setup_data[key] = int(setup_data[key])
 	for key: String in ["extent","source","liquid_policy"]:
 		setup_data[key] = Array(PackedInt32Array(setup_data[key]))
+	if setup_data.has("start_pilot"): setup_data.start_pilot = int(setup_data.start_pilot)
 	canonical_route_numbers(setup_data)
 	if setup_data.has(GEN_PLACES): setup_data[GEN_PLACES] = load("res://scripts/gen_places.gd").canonical(setup_data[GEN_PLACES])
+	for receipt: Dictionary in setup_data.get("art_receipts",[]):
+		preload("res://scripts/workbench_art_record.gd").canonical(receipt)
+	canonical_gen_regions(setup_data.get("gen_regions",[]))
 	for row: Dictionary in setup_data.get(SURVEYS,[]):
 		for key: String in ["material","change","ink"]: row[key] = int(row[key])
 		for key: String in ["region","gate"]: row[key] = Array(PackedInt32Array(row[key]))

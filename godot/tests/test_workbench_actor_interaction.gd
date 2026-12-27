@@ -360,6 +360,14 @@ func live_interactions() -> void:
 	var saved := Setup.read_named(save_name)
 	check(saved.has("setup") and saved.setup.sandbox_capacity.logical_limit==64,"expanded configured capacity survives serialization")
 	check(saved.has("setup") and authored_match(saved.setup.actors,ui.applied.actors),"actor configuration and authored angle precision survive JSON")
+	# A non-round Vector2 value also covers runners whose drag lands on an
+	# exactly representable number. Exercise the same JSON and decode path.
+	var drag_fixture: Dictionary = ui.applied.actors[0].duplicate(true)
+	var drag_position := Vector2(228.93862915039062,302.5)
+	drag_fixture.spawn = [drag_position.x,drag_position.y]
+	var decoded_drag: Dictionary = JSON.parse_string(JSON.stringify(drag_fixture,"",true,true))
+	Setup.canonical_actor_numbers(decoded_drag)
+	check(decoded_drag.spawn==drag_fixture.spawn,"decode restores exact canvas spawn coordinates after JSON")
 	check(not FileAccess.get_file_as_string(Setup._path(save_name)).contains("retained_parts"),"Save does not serialize live deformation or grab state")
 	check(not host.simulation_worker.has_failed() and host.sample_refusals.is_empty(),"native worker has no unexpected physical publication refusals")
 	# Save an actual large composition as a separate authored start. The fresh

@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Entry routes and authority rules for the focused documentation hierarchy
 canonical-for: []
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-26
 related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.md, operations/documentation-maintenance.md, operations/microscenarios-programme.md, operations/development-claims-remediation-programme.md, operations/water-hybrid-pressure-extension-programme.md, operations/atlas-agent-runner.md, architecture/pressure-optimization.md]
 ---
 
@@ -13,9 +13,10 @@ related-documents: [reference/retrieval-index.md, reference/status-and-roadmap.m
 [Helm and Toggle hold](architecture/workbench-interoperability.md#helm-and-toggle-hold)
 covers manual pilot controls and the optional local trace.
 [Workbench interoperability](architecture/workbench-interoperability.md) covers the permanent shared-world requirement and current feature gaps.
+[Maps to Test copy](architecture/workbench-interoperability.md#from-maps-to-test-copy) covers opening Kettle, placing and saving a pilot, and trying a disposable copy.
 [Studio Scene and Kits](architecture/workbench-interoperability.md#scene-composition-and-cast-kits) covers placing, piloting and reusing a cast across maps.
 
-See [Pilot by instance](architecture/workbench-interoperability.md#pilot-by-instance) for the optional duplicate-actor selector, Twin Scouts and Bucket exchange.
+See [Pilot by instance](architecture/workbench-interoperability.md#pilot-by-instance) for the duplicate-actor selector, Twin Scouts and Bucket exchange.
 
 See the same guide for Studio, material studies, Ridgeline page sources, bounded simulation, finish regions and Wideworld and the [focused retrieval questions](reference/retrieval-questions-workbench-interoperability.json).
 See [Phase 3 turn ownership and recovery](architecture/workbench-interoperability.md#accepted-turns-and-recovery) for paused Step, shared Structures and stale replacement.
@@ -240,6 +241,8 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 **Collapse Theatre — Experimental:** [watch, shows, cost and limits](operations/collapse-theatre.md) for the falling tower, and
 [ObjectShard under collapse](architecture/objectshard-under-collapse.md) and
 [quick liquids and growth in mid-air](architecture/quick-liquids.md) for the engine work behind it.
+
+**Material District, 27 December 2026** · [Vulkan evaluator, Kiln Annex, Stockworks, Tide Mill, Saltline, Assay Hall and Parts + art](operations/material-district.md) · [GEN brush](architecture/shared-workbench-authoring-data.md#local-gen-brush-and-saltline).
 
 **Handoff, 26 December 2026:** [what is on main, where to launch and edit it, what is open](operations/handoff-2026-12-26.md), with the [material and authoring wishlist](../tools/worlds/MATERIAL-WISHLIST.md).
 

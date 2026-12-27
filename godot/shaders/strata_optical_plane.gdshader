@@ -77,7 +77,7 @@ vec4 focused_sample(sampler2D source, vec2 point, float radius, vec4 centre) {
 
 float play_material(vec2 point) {
     if (!in_surface(point)) return 0.0;
-    return floor(texture(play_cells, (floor(point) + vec2(0.5)) / surface_size).r * 255.0 + 0.5);
+    return floor(dot(texture(play_cells, (floor(point) + vec2(0.5)) / surface_size).rb,vec2(255.0,65280.0)) + 0.5);
 }
 
 float occupied(vec2 point) {

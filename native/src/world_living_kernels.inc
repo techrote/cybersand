@@ -296,7 +296,9 @@ case RuleKernel::LivingCritter: {
                 const auto energy = state_a(tx, ty);
                 if (write_kernel_cell(tx, ty, Material::BloomClimber,
                                       static_cast<std::uint8_t>(energy - 8U), state_b(tx, ty), effects)) {
-                    behavior = static_cast<std::uint8_t>((behavior & 1U) | 2U | (4U << 2U));
+                    // Carry for one step. A four-step flight regularly escapes the
+                    // entire flower head and spends pollen on bare brick.
+                    behavior = static_cast<std::uint8_t>((behavior & 1U) | 2U | (1U << 2U));
                     break;
                 }
             }

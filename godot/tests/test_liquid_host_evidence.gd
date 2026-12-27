@@ -118,6 +118,15 @@ func run() -> void:
 			and declared_scripts.resource_script_observations.is_empty(),
 			"actual production native-only publication retains complete build custody without promising script observation")
 		_check_production_native_refusals(manifest)
+	elif manifest.get("kind") == "desktop-development":
+		expect(manifest.get("schema") == "cybersand.stockworks.desktop-development.v1"
+			and manifest.get("application_qualified") == false and manifest.get("accepted_runtime_publication") == false
+			and manifest.get("validated_platform") == OS.get_name().to_lower() and not manifest.has("build_inputs")
+			and manifest.get("build_record") is Dictionary and manifest.get("source_inputs") == manifest.build_record.get("source_inputs")
+			and declared_scripts.script_status == "not_declared_native_only" and declared_scripts.resource_script_observations.is_empty(),
+			"desktop development records declare native inputs without claiming application or production qualification")
+		if not manifest.get("build_record") is Dictionary: finish();return
+		_check_development_native_refusals(manifest)
 	else:
 		var resource_paths: Array[String] = []
 		for key: Variant in manifest.get("build_inputs",{}):
@@ -329,6 +338,34 @@ func controlled_probe(runtime: Dictionary, evidence: RefCounted) -> void:
 	while not FileAccess.file_exists(folder.path_join("release")) and Time.get_ticks_msec() < deadline:
 		await process_frame
 	expect(FileAccess.file_exists(folder.path_join("release")),"external module observation completed at the explicit process barrier")
+
+func _check_development_native_refusals(manifest: Dictionary) -> void:
+	for mutation: String in ["schema","copied_kind","source","tree","binary","size","platform","toolchain","record",
+			"missing_inputs","input_hash","script_input","tool_input","qualified","published","accepted","promoted"]:
+		var malformed: Dictionary = manifest.duplicate(true)
+		match mutation:
+			"schema": malformed.schema = "cybersand.rapier-production.runtime-provenance.v1"
+			"copied_kind": malformed.kind = "source-matched-rapier-production-native-draft-runtime"
+			"source": malformed.build_commit = "1".repeat(40)
+			"tree": malformed.build_record.source_tree = "1".repeat(40)
+			"binary": malformed.build_record.sha256 = "1".repeat(64)
+			"size": malformed.size = 0
+			"platform": malformed.validated_platform = "unknown"
+			"toolchain": malformed.build_record.erase("toolchain")
+			"record": malformed.erase("build_record")
+			"missing_inputs": malformed.erase("source_inputs")
+			"input_hash": malformed.source_inputs["extra.hpp"] = "1".repeat(64)
+			"script_input":
+				malformed.source_inputs["godot/scripts/main.gd"] = "1".repeat(64)
+				malformed.build_record.source_inputs = malformed.source_inputs
+			"tool_input": malformed.build_record.build_inputs = {"../outside":"1".repeat(64)}
+			"qualified": malformed.application_qualified = true
+			"published": malformed.accepted_runtime_publication = true
+			"accepted": malformed.build_record.accepted_runtime_publication = true
+			"promoted": malformed.mainline_promotion = true
+		expect(Evidence.resource_script_observations(malformed).script_status == "missing_or_invalid_input_map",
+			"inconsistent development native-only inputs refused: " + mutation)
+
 
 func _check_production_native_refusals(manifest: Dictionary) -> void:
 	var original_raw: String = manifest.build_custody.original_manifest_text

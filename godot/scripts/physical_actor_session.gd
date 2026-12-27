@@ -599,6 +599,12 @@ func _workbench_configuration(slot: int) -> Dictionary:
 	return result
 
 
+# Configuration only, without constructing an observation for every label.
+func workbench_configuration(instance_id: int) -> Dictionary:
+	var slot := slot_for_instance(instance_id)
+	return _workbench_configuration(slot) if slot >= 0 else {}
+
+
 func workbench_control(instance_id: int) -> Dictionary:
 	var slot := slot_for_instance(instance_id)
 	if slot < 0: return {}

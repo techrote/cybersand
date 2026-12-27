@@ -4,11 +4,177 @@ status: Approved design
 document-kind: contract
 scope: Permanent requirements, current integration boundaries and staged acceptance of mixed Workbench sessions
 canonical-for: [workbench-feature-interoperability]
-last-reviewed: 2026-12-22
+last-reviewed: 2026-12-26
 related-documents: [shared-workbench-authoring-data.md, cumulative-workbench-mechanics.md, rapier-owned-physics-sessions.md, ../decisions/ADR-007-rigid-body-cellular-coupling.md, ../decisions/ADR-008-bounded-approximate-fidelity.md, ../decisions/ADR-009-rapier-2d-rigid-body-backend.md]
 ---
 
 # Workbench interoperability for vehicles and destruction
+
+## From Maps to Test copy
+
+**Current on this Windows branch, 26 December 2026.** Start the development
+Workbench and open **Maps**. Windows admits the full panoramas here without
+a launcher option. Older launch options still work. The Playbook uses the same
+exemplar IDs, descriptions and replacement owner as Commands → Map. It also
+indexes the tours, mixed yards and **My starts**. Saved names stay separate
+from built-in IDs. A changed world requires a fresh choice before confirmation.
+
+* **Starting ride** substitutes the first actor at load. **Scene → Place**
+  adds an assembly while paused. In the cast, **Set** commits X, Y and
+  degrees through placement validation. **Live grab** is a running interaction.
+  Inspecting an idle copy leaves the pilot alone. **Pilot + start** in Scene
+  or Drive pairs a persistent instance ID with the next Save and Test. Check
+  Pilot and Start above the inspector. **Observer** releases input and
+  **Hand back** returns live control to the previous producer. Both keep
+  the authored starting pilot and its enabled human control. An explicit
+  incompatible controller edit, removal or replacement clears that choice.
+  A job can still request its own driver.
+* The compact strip reports the applied Water solver. Put the Kettle On
+  borrows Wave Flow. Switching directly to Meridian restores the prior
+  applied policy and preserves pending Water Lab edits separately. Explicit
+  Water Lab choices still supersede the loan. The main thread caches one
+  private Kettle recipe and deep-copies it per opening. It never shares a
+  live World. Reverse coverage removes only fully hidden Scripted rectangles
+  after shading. Small Play strokes keep ordered overlays when compiling them
+  into visible rectangles would grow the document. Native limits still apply.
+* **Test copy** needs a paused, settled start. Wait for **Breakable · live**
+  to include destruction. The copy inherits accepted Water construction
+  settings, light, renderer and blast choices. **Cancel** in either loading
+  window discards the attempt. The editor stays paused until the private
+  copy closes. On Windows the Test window fits the editor monitor's usable
+  area, including its frame. It opens without activation. Click inside the
+  copy to give it keyboard focus. **Again** rebuilds the same copy. Explicit
+  map replacement disqualifies the run on confirmed installation even
+  when actors and jobs match. A refused preparation keeps credit.
+  **Return · discard copy** resumes the parent with its original view.
+  See [Breakable worlds](../operations/breakable-worlds.md#how-do-i-read-supports)
+  for the overlay and two short courses.
+
+### Which pilot survives an edit or a restart?
+
+In `shared_workbench.gd::installed`, an acknowledged retained edit resolves
+the **live instance ID** in the new session, in either roster view. Observer
+stays released. Losing that actor leaves no pilot. A first cast on an empty
+canvas can acquire one. An explicit pilot request wins, including the zero
+in a saved Observer voyage. A new start clears the old controller returns.
+Setup v2 prefers `start_pilot`, then the legacy selected Human when that
+field is absent, then the first enabled Human if the legacy selection cannot
+drive. Zero selection alone is not a voyage. `select_instance` separates
+the IDs when an edit changes the legacy selection. Returning to that row
+restores its single field. Deliberate starting choices stay explicit. Legacy courses
+restore the first eligible stage driver and prior producers in either view.
+
+On 27 December 2026, Windows x64, the pilot correction over `c0ed236f13`
+with the Godot, Rapier and native library below passed the existing
+headless Goal, Lockflight and Playbook round trip. Use Godot
+`--headless --path godot -s res://tests/test_workbench_goal.gd`, then
+`test_workbench_lockflight.gd -- --playbook` and
+`test_workbench_playbook_roundtrip.gd -- --playbook --pilot-by-instance`
+twice in a fresh profile, adding `--reopen` on the second run. These are
+scripted checks without a load-time gate. At (405,85) Wisp #2 kept control
+after placement. The former result was #1. Lockflight restored #3 after
+four stages with both clocks at zero, paused, without a guide. Before the
+fix, only the pilot differed in that final assertion. The live ballast
+had also reached 2.0 before the fix, but Scout #2 lost control. Actor
+composition's old return cache was already empty when #1 took #5's place.
+
+The first correction at `10a55737d4` introduced one Wideworld difference
+on reopening. Only `start_pilot` changed from absent to 1, because Save
+alone had split the two IDs. At `9d5657f308` the existing headless
+`test_workbench_wideworld.gd` passed all 82 checks on the same Windows
+runtime, including exact equality after driving three actors, cutting
+the hopper and reopening. The mixed-actor hand-back, Pilot UI, Tuning,
+Goal, Scene Composer and Lockflight checks passed again.
+
+A new course added after a placement must distinguish the automatically
+split legacy field from an explicit Pilot + start choice. The Windows
+headless `test_workbench_test_play.gd` at `9d5657f308` started boat #1
+instead of Scout #2 and missed both gates. With the split field removed
+from the staged course, Scout #2 cleared the crest at step 10 and
+handed control to boat #1 at step 17. This projection leaves the editor
+and any deliberately chosen starting ID intact.
+
+### Windows authoring evidence
+
+On 26 December 2026 the Windows Vulkan evaluator with the code in
+`8468726808` opened My starts → two-scouts. In Scene, choose #1 with
+Pilot + start, use Observer, reclaim #1, inspect #2 and Hand back.
+The live label read passive while Start remained #1. Save start, Load,
+enable Breakable and Test. Load, Test and Again all piloted #1 with #2
+inspected. Return restored the paused tick 1 editor and the saved file
+matched the Test digest. The existing headless Scene Composer check
+uses the same sequence with copies #5 and #6 on Twin Scouts. It passed
+28 checks, Instance Pilot 34, Test Play 50 and Actor Composition 202.
+The latter used its native preparation refusal fixture with a Test run
+marker to verify credit on refusal and invalidation on installation.
+
+
+Branch `codex/one-workbench` started at `56d407aca6` (gameplay `20dcca94`).
+Local Windows x64, Godot 4.7 stable `5b4e0cb0f`, Rapier 0.35.2,
+native DLL SHA-256 `4f3611d2ffa586ca36d4602ba33f38b43bdd0d4195402330ff611bf975267e7e`.
+The release player from Wideworld26 has SHA-256
+`c42eb5d17f683eb8bcd52c19a9f36ebf811b1788623878d5276a7d9ffc09f95c`.
+Use `--workbench --desk --lighting --independent-simulation` in the Vulkan
+player. Local UI checks used window-targeted Windows input, 1600 × 900
+and a 1280 × 720 Test. At the working delta recorded in `d49f770acc`,
+Maps → Kettle → Paint on Play and Scripted → Save → My starts kept both
+marks. Meridian showed PressureFlow. Chemical Works detached under the gas
+sphere, reset to zero, detached again and returned at tick 1 with the same
+view. At `f85e84cdb7` the two-Scout save ran Test as #2 while inspecting
+#1. Changing to Skyjack withheld credit. `a892458b20` adds clearer labels
+and aim marks. Foreground keyboard transfer and a full human Kettle run
+remain unverified.
+
+One timed headless sample each, Auto workers, native blit, same brush at
+(300,520), milliseconds between calls and accepted publication in
+`test_workbench_kettle_author.gd`. The baseline and branch used the
+same map and brush. The branch also stages two workers over PressureFlow.
+
+| Windows source | Open | Stroke | Undo | Saved reopen | Play rows after stroke |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 56d407aca6 | 11204 | 1549 | 1455 | 4702 | 15666 |
+| d49f770acc worktree | 11205 | 1514 | 1349 | 5339 | 11114 |
+
+Both start and undo at 11103 rows. These runs establish no latency win for
+cold open or saved reopen. A separate full-plane comparison of ordered
+material writes before and after culling matched all 8388608 Scripted
+pixels (31531 to 27690 rectangles). A recipe-only call took 7502 ms cold
+and 22 ms warm with a fresh policy and isolated edits. This excludes World
+construction and presentation. No change to native stepping or area policy.
+
+On 26 December 2026 the Windows release player with source `9bc4e156da`
+opened Chemical Works via `--workbench --lighting --independent-simulation
+--desk --map=chemworks --breakable` at 1600 × 900, Vulkan Forward+, blit,
+Auto workers. From the Test mouse release to the first completed Windows
+client capture with the live Breakable badge and Blast bar took 8.71 s
+on first Test in a clean editor profile and 8.80 s on repeat. Two earlier
+captures at `13fb212544` took 10.46 and 10.70 s. These are individual
+observations with capture overhead and a 65 s timeout. Each guest had
+its own new profile. The editor observed the ready receipt at 8.51 and
+8.59 s. Most startup time remains in engine, script and world loading.
+The helper no longer loads the authoring dependency graph.
+
+Both decorated Test windows stayed inside the editor screen's work area
+without foreground activation. Other DPI and monitor arrangements remain
+unverified. At radius 14, blast under the left gas sphere across y 572 at
+x 372, 385, 399, 411 and 421 in the 1280 × 720 copy. Each pass showed
+4 loose and 53 broken. Again restored 0 and 0 with light and Breakable
+live. Return preserved tick 1, view, pilot and the staged start SHA-256
+`ca25e8572c546543f34ee9e00b085fc06254189a297fc58308bcb0b71083f272`.
+Both Cancel controls were exercised. A full Kettle Test showed Wave Flow
+and reached the ready receipt in 11.73 s. This checked startup only.
+
+The existing Test Play fixture passed 50 checks each headless and with
+`--visible-return-test` on Windows Vulkan. The Vulkan workspace audit
+passed 361 checks including Compact at 150% text.
+
+Reproduce from the project with Godot 4.7, isolated profile per process,
+240 s local timeout, `--headless --path godot --script res://tests/test_workbench_NAME.gd -- --pilot-by-instance`.
+Use `scene_composer`, `breakable_switch`, `kettle_author` and `test_play`.
+For `playbook` use `--workbench --desk --compose --playbook` after the
+separator on Windows. At `a892458b20` Playbook passed 101 checks, Scene 24 and Breakable 68,
+including both courses. The scripted movement fixture supplies focus.
+The desktop evaluator and local timings do not establish Web or Linux parity.
 
 ## 1. Permanent contract
 
@@ -175,8 +341,8 @@ unlimited drive sections or general granular load transfer.
 
 **Experimental desktop, 21 December 2026.** Toggle **By instance** beside
 Pilot in **Actors & sources**. It changes the list without taking control,
-spawning a rig or rebuilding the World. The original model catalogue remains
-the default. For a prepared pair use `-- --mixed-yard=twins --pilot-by-instance`.
+spawning a rig or rebuilding the World. The normal Workbench now starts by instance. The standalone boat
+and flight entries retain the model picker. For a prepared pair use `-- --mixed-yard=twins --pilot-by-instance`.
 Gold marks the keyboard owner. An idle label denotes an unpiloted human
 controller. The ring marks inspection.
 
@@ -305,7 +471,7 @@ or Ctrl+K → Playbook browses practice maps, connected jobs and the large
 canvas. Search by map, tool or actor. The cards are illustrations. Loading
 uses the existing replacement confirmation and the current document owner.
 Pause before loading. Leave an active Structures lease via Restore start.
-Use --playbook for startup and --panorama to include Meridian.
+Use --playbook for startup. Windows includes Meridian by default.
 A rebuilt Main skips the welcome window. On a piloted instance course,
 Restore start returns control to the first named driver if it is human
 and enabled. This initial selection travels in the replacement setup.
@@ -613,7 +779,7 @@ This does not repair the Windows or Linux production provenance records.
 ### Put the Kettle On
 
 **Local Windows experiment, 22 December 2026 · Wideworld22.**
-With `--panorama`, open Maps → Put the Kettle On or use `--kettle`. One
+On Windows, open Maps → Put the Kettle On or use `--kettle`. One
 8192 × 1024 World holds eight districts, four live pilots, fourteen radio
 jobs and four Fieldwork surveys. The original Wideworld and its starts are
 unchanged.
@@ -627,7 +793,7 @@ unchanged.
   Without the rain Runner stops at the weir. Restart returns to tick zero.
 * The map runs on Wave Flow, also in a session started with `--workbench`,
   whose ordinary Water is PressureFlow. Saved copies do too, as long as one
-  of the four surveys keeps its name. It is a loan: the next map gets the
+  of the original surveys or jobs keeps its name. It is a loan: the next map gets the
   session's own water back. A choice made in the Water Lab stands.
 * The camera follows the current driver, because legs run past one screen.
   A survey frames its subject. Resuming brings the driver back into view.
@@ -641,7 +807,7 @@ unchanged.
 ### The Moon Is Overdue
 
 **Local Windows experiment, 21 December 2026 · Expedition21.**
-With `--panorama`, open Maps → The Moon Is Overdue or use the
+On Windows, open Maps → The Moon Is Overdue or use the
 `--overdue` launcher. Keep Whole for the continuous expedition. The same
 three live pilots share one 8192 × 512 World across eight districts.
 The radio changes view or pilot without moving a body. Each vehicle
@@ -786,8 +952,21 @@ Actor-free Structures is outside this recorder's scope. Under Drive the
 live job now consumes only the named pair on the accepted step. An index
 rebuilt with each actor roster resolves sparse pilot IDs.
 
-Test play opens the authored start in another process. A named first
-driver is selected when present. Return ends the run and sends verified
+Test play opens the authored start in another process. The editor snapshots
+authored values on its main thread. A single writer serializes and hashes
+the detached start. The headless profile launcher in
+`workbench_test_boot.gd` checks the envelope without loading authoring tools.
+Optional panels load on first use. Main and the Workbench still load on the
+guest's main thread for native extension safety. Cancel can wait for the
+current load or file write. The parent keeps polling and only retires the
+private directory after its writer and processes finish.
+
+The installation receipt proves simulation progress. Interactive readiness
+also requires a drawn play frame with the loading screen removed and, when
+requested, the live Breakable bar visible. The editor logs
+`WORKBENCH_TEST_PLAY_READY` on observing that receipt. Cancellation during
+startup cannot credit the course. An explicit
+starting pilot takes precedence over a named first driver. Return ends the run and sends verified
 course progress, splits and simulated time back to Runs. A successful
 round trip can be a partial course. Missing final data is not a finish.
 Progress never migrates into the editor. Pressing Play in the editor
@@ -1732,6 +1911,21 @@ existing editor. Rulers use the active plane's transform. At narrow widths
 switch between Tools and Palette. Hide Studio returns both margins. Hover
 vessel measurements for full telemetry. The shared Water Lab shortcut opens
 the solver tab while piloting. F9 keeps equipment and laboratory detail.
+
+**Compact toolbar, Windows, 26 December 2026.** On a narrow toolbar relative
+to the selected font, Stop / Cancel, Commands, Compose and Flight & Wind Lab
+read Stop, Find, Scene and Flight Lab. Test uses Return in the same space.
+Maps, Test copy and Breakable stay on the toolbar. Resizing or changing the
+theme updates the captions without changing font size or focus order.
+
+At `0966d7f8dc` a third row clipped Controls and the World in both Actors
+& sources and Tools & settings at 1280×720, Compact, 150%. With the caption
+change in `workbench_workspace_layout.gd` and `workbench_test_play.gd`,
+`python tools/material_render/gate.py OUT 8` passed all 361 checks on the
+paused inlet (Godot 4.7, Vulkan Forward+, TITAN RTX, native DLL
+`4f3611d2ffa5`, Auto workers, 200 s timeout). The two captures show a
+1240×180 World starting at y 529 and 531 respectively, with all 91
+pointer targets clear in each. This audit runs in the editor.
 
 **Local evidence.** Windows private DLL `4fa778611d3f`, Godot 4.7 Compatibility,
 TITAN RTX. In `PixelBoats-20/integration`, ui01 clipped 15 quick controls

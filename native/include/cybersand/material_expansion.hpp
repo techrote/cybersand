@@ -12,22 +12,31 @@ inline constexpr unsigned kHearthActs = 60U;    // heat at which a Hearthstone l
 // A live pulse that any receiver may read from its own side. Spark and Metal are power;
 // the rest is information. Synaptech, Memory Mesh, Shutter, Lamp and Plug all use this.
 [[nodiscard]] constexpr bool signals(Material m, std::uint16_t a, std::uint8_t b) noexcept {
+    if (m >= Material::OilFloat && m <= Material::TickRelay) return a >= 240U;
     switch (m) {
         case Material::Spark: return true;
         case Material::Metal: case Material::ConductiveGranules: return b != 0U;
         case Material::PulseCell: return b >= 23U;
         case Material::Synaptech: case Material::MemoryMesh: return a != 0U;
         case Material::DelayCell: case Material::PairCell: case Material::MoistCell:
-        case Material::ThermoCell: case Material::LoadCell: return a != 0U && a <= kPulse;
+        case Material::ThermoCell: case Material::LoadCell: case Material::LatchRelay:
+        case Material::LanternCap: case Material::SparkFuse: case Material::FloatSwitch:
+        case Material::SmokeEye: return a != 0U && a <= kPulse;
         default: return false;
     }
 }
 // The appended emitters only, for the older receivers' own predicates.
-[[nodiscard]] constexpr bool appended_signal(Material m, std::uint16_t a) noexcept {
-    return m >= Material::DelayCell && m <= Material::LoadCell && a != 0U && a <= kPulse;
+[[nodiscard]] constexpr bool appended_signal(Material m, std::uint16_t a, std::uint8_t b) noexcept {
+    if (m >= Material::OilFloat && m <= Material::TickRelay) return signals(m, a, b);
+    return ((m >= Material::DelayCell && m <= Material::LoadCell) ||
+            m == Material::LatchRelay || (m >= Material::LanternCap && m <= Material::SmokeEye)) &&
+           a != 0U && a <= kPulse;
 }
 [[nodiscard]] constexpr bool obeys_inhibitor(Material m) noexcept {
-    return m >= Material::DelayCell && m <= Material::SignalLamp && m != Material::ShutterSlat;
+    return (m >= Material::DelayCell && m <= Material::SignalLamp && m != Material::ShutterSlat) ||
+           m == Material::LatchRelay || m == Material::TrellisBud ||
+           (m >= Material::DockMoss && m <= Material::TripBolt) ||
+           (m >= Material::ReedKnot && m <= Material::FloodPatch);
 }
 [[nodiscard]] constexpr bool flashes(Material m) noexcept {
     return m == Material::Gunpowder || m == Material::Dust || m == Material::Seed || m == Material::FuelGas ||
@@ -39,6 +48,7 @@ inline constexpr unsigned kHearthActs = 60U;    // heat at which a Hearthstone l
         case Material::PackedEarth: case Material::RammedEarth: case Material::RawClay: case Material::AdobeBrick:
         case Material::ChalkBlock: case Material::GypsumBoard: case Material::SandstoneBlock:
         case Material::LimestoneBlock: case Material::RichLoam: case Material::SpentLoam:
+        case Material::LimeMortar: case Material::SaltPlaster: case Material::KilnBrick:
         case Material::PackedSnow: case Material::Ice: case Material::SwollenClay: case Material::FireChar:
             return true;
         default: return material_definition(m).state == MaterialState::Powder;

@@ -68,9 +68,16 @@ class ReactionEffectsValidationTests(unittest.TestCase):
                 self.assertEqual(normalized, candidate)
                 self.assertTrue(full["native"]["capabilities"][material]["pair_participant"])
                 rule["effects"]["first"] = {"kind": "set_state", "state_b": 1}
-                with self.assertRaisesRegex(lab.LabError, "no supported register contract"):
+                if material in (242, 243):
+                    # Felt Board and Pitch Pine use the existing burn timer.
                     effects.validate_rule(rule, self.native, "/reaction")
-        for material in (10, lab.compiler.CURRENT_MATERIAL_COUNT, 255, -1, True):
+                    rule["effects"]["first"]["state_b"] = 256
+                    with self.assertRaises(lab.LabError):
+                        effects.validate_rule(rule, self.native, "/reaction")
+                else:
+                    with self.assertRaisesRegex(lab.LabError, "no supported register contract"):
+                        effects.validate_rule(rule, self.native, "/reaction")
+        for material in (10, lab.compiler.CURRENT_MATERIAL_COUNT, 65535, -1, True):
             _, rule = salt_candidate()
             rule["second"] = rule["second_product"] = material
             with self.subTest(invalid=material), self.assertRaises(lab.LabError):
@@ -180,7 +187,7 @@ class ReactionEffectsValidationTests(unittest.TestCase):
             value = {name: data.replace(b"\n", newline) for name, data in source.items()}
             transformed = effects.stage_world_sources(value)
             self.assertEqual(set(transformed), {effects.WORLD_SOURCE, effects.SHARED_PAIR})
-            legacy = effects.WETTING_APPLICATION.encode().replace(b"\n", newline)
+            legacy = effects.WORKSHOP_WETTING_APPLICATION.encode().replace(b"\n", newline)
             extended = effects.EXTENDED_APPLICATION.encode().replace(b"\n", newline)
             pair = transformed[effects.SHARED_PAIR]
             self.assertEqual(pair, value[effects.SHARED_PAIR].replace(legacy, extended + legacy, 1))
@@ -219,6 +226,7 @@ class ReactionEffectsValidationTests(unittest.TestCase):
             (effects.WORLD_SOURCE, b'\n#include "world_pair_reaction.inc"'),
             (effects.WORLD_SOURCE, effects.LEGACY_APPLICATION.encode()),
             (effects.SHARED_PAIR, effects.WETTING_APPLICATION.encode()),
+            (effects.SHARED_PAIR, effects.WORKSHOP_WETTING_APPLICATION.encode()),
             (effects.SHARED_PAIR, b"\n// changed outside the guarded replacement block\n"),
         ):
             cases.append(("extra " + name + str(suffix[:35]), {**source, name: source[name] + suffix}))

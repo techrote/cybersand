@@ -39,7 +39,7 @@ norm::FinalSetupInput fixture() {
     input.setup.seed = 7;
     input.setup.domain = {-96, -64, 256, 128};
     unsigned position = 0;
-    for (unsigned id = 0; id < 235; ++id) {
+    for (unsigned id = 0; id < 310; ++id) {
         if (id == 10) continue;
         const int x = -80 + static_cast<int>(position % 28U) * 8;
         const int y = -48 + static_cast<int>(position / 28U) * 8;
@@ -58,7 +58,7 @@ norm::FinalSetupInput fixture() {
         input.cells.push_back({x, y, material, static_cast<std::uint16_t>(a),
             static_cast<std::uint8_t>(b), static_cast<std::int16_t>(201 + id)});
     }
-    require(position == 234, "fixture did not cover every valid catalogue slot");
+    require(position == 309, "fixture did not cover every valid catalogue slot");
     return input;
 }
 
@@ -75,7 +75,7 @@ void tuples(const World& world, const norm::FinalSetupInput& input) {
         botanical += mf::is_flora(cell.material);
         appended += static_cast<unsigned>(cell.material) >= 132;
     }
-    require(botanical == 31 && appended == 103,
+    require(botanical == 31 && appended == 178,
             "fixture lost a botanical or appended material identity");
 }
 
@@ -162,13 +162,13 @@ void refusal_preserves_authority(const norm::FinalSetupInput& input) {
         require(live.save_physical_state() == retained,
                 "failed candidate admission changed retained live authority");
     };
-    for (unsigned id = 0; id < 256; ++id) {
+    for (unsigned id = 0; id < kMaterialCapacity; ++id) {
         if (valid_material(static_cast<std::uint16_t>(id))) continue;
         auto invalid = input;
         invalid.cells.back().material = static_cast<Material>(id);
         refused(std::move(invalid), "reserved or unassigned material admitted");
     }
-    // The high byte belongs only to the established botanical register. It
+    // The high byte belongs to defined provenance or botanical payloads. It
     // cannot silently enlarge an ordinary material's state or a Water policy.
     for (const auto material : {Material::Sand, Material::NanoFeed, Material::NutrientVein}) {
         auto invalid = input;
@@ -189,7 +189,7 @@ int main() {
         prepared_and_restored(input);
         refusal_preserves_authority(input);
         std::cout << "CONVERGENCE_PREPARED PASS checks=" << checks
-                  << " slots=235 valid=234 invalid=10 additions=103 species=31 cell_bytes=8\n";
+                  << " slots=310 valid=309 invalid=10 additions=178 species=31 cell_bytes=8\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "CONVERGENCE_PREPARED FAIL checks=" << checks

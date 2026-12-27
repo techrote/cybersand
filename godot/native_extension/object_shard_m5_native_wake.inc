@@ -72,7 +72,7 @@ if(operation=="inspect_native_wake"||operation=="wake_native") {
             return refuse("native_wake_protected_or_already_claimed");
         const m5_debris::Cell payload{world_->stored_state_a(position.x,position.y),
             world_->stored_temperature(position.x,position.y),
-            static_cast<std::uint8_t>(world_->stored_material(position.x,position.y)),
+            static_cast<std::uint16_t>(world_->stored_material(position.x,position.y)),
             world_->stored_state_b(position.x,position.y)};
         if(!m5_debris::admissible(payload)||
            !cybersand::MaterialRules::is_hard_surface(static_cast<cybersand::Material>(payload.material)))

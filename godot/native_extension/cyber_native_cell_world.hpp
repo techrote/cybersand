@@ -236,7 +236,8 @@ public:
     [[nodiscard]] std::int64_t character_disturb_granular(
         Vector2 origin, Vector2 size, double impact_speed);
     [[nodiscard]] PackedByteArray get_cells() const;
-    [[nodiscard]] Dictionary take_render_snapshot(bool force_full = false);
+    [[nodiscard]] PackedInt32Array get_cells16() const;
+    [[nodiscard]] Dictionary take_render_snapshot(bool force_full = false, bool wide = false);
     [[nodiscard]] PackedInt32Array get_hard_surface_rectangles() const;
     [[nodiscard]] PackedInt32Array get_hard_surface_chunk_rectangles() const;
 
@@ -343,6 +344,7 @@ public:
     // Uses the existing cell authority; no diagnostic reset or second World.
     [[nodiscard]] bool prepare_workbench_tracked_terrain();
     [[nodiscard]] PackedByteArray workbench_track_surface_crop(Vector2i origin, Vector2i size) const;
+    [[nodiscard]] PackedInt32Array workbench_track_surface_crop16(Vector2i origin, Vector2i size) const;
     [[nodiscard]] Dictionary mechanical_terrain_command(const Dictionary& request);
     [[nodiscard]] bool mechanical_terramechanics_configure(Vector2i origin, Vector2i size);
     [[nodiscard]] bool mechanical_terramechanics_configure_profile(Vector2i origin, Vector2i size, bool consolidated_shear);
@@ -915,7 +917,7 @@ private:
     void retain_previous_body_states() noexcept;
     static std::size_t parse_body_state_values(BodyStates& out, const PackedFloat32Array& states,
         bool strict, std::size_t clear_high_water = cybersand::World::kMaximumTransientBodies);
-    [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_cells(const PackedByteArray& cells, Vector2i extent);
+    [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_cells(const cybersand::World& world, Vector2i extent);
     // The same packed tiles from World::copy_hard_surface_bits rows.
     [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_rows(std::span<const std::uint64_t> rows, Vector2i extent);
     // Diagnostic: the chunk packet rebuilt in full from the display projection.

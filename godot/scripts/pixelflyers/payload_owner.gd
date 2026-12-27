@@ -1,5 +1,7 @@
 extends RefCounted
 
+const MAX_MATERIAL_ID := preload("res://scripts/microscenario_contract.gd").MATERIAL_COUNT - 1
+
 # Worker-only compartment owner. Main publishes copied intents with the same
 # session/epoch/pose sample as native body occupancy, and consumes copied receipts.
 # RefCounted payload instances never cross the worker ownership boundary.
@@ -97,14 +99,14 @@ func consume(world: Object, extent: Vector2i, sample: Dictionary, allow_operatio
 		if not debris is Array or debris.size()>MAX_PER_ACTOR: return _refused("debris_capacity")
 		for parcel: Variant in debris:
 			if not parcel is Dictionary or not Payload._integer(parcel.get("serial"),1,9007199254740991) \
-				or not Payload._integer(parcel.get("material"),1,255) or not parcel.get("point") is Vector2 \
+				or not Payload._integer(parcel.get("material"),1,MAX_MATERIAL_ID) or not parcel.get("point") is Vector2 \
 				or not Vector2(parcel.point).is_finite(): return _refused("debris_value")
 		var probes: Variant = entry.get("contacts",[])
 		if not probes is Array or probes.size()>MAX_CONTACTS_PER_ACTOR: return _refused("contact_capacity")
 		for probe: Variant in probes:
 			if not probe is Dictionary or not probe.get("cell") is Vector2i or probe.cell.x<0 or probe.cell.y<0 \
 					or probe.cell.x>=64 or probe.cell.y>=64 or not probe.get("point") is Vector2 \
-					or not Vector2(probe.point).is_finite() or not Payload._integer(probe.get("target"),1,255) \
+					or not Vector2(probe.point).is_finite() or not Payload._integer(probe.get("target"),1,MAX_MATERIAL_ID) \
 					or not Payload._integer(probe.get("revision"),1,9007199254740991): return _refused("contact_value")
 		var operation: Variant = entry.get("operation","")
 		if not operation is String or not operation in ["","release","collect","provision"]: return _refused("operation")
@@ -216,7 +218,7 @@ func _sample_contacts(world: Object, extent: Vector2i, id: int, serial: int, pro
 		if not Rect2i(Vector2i.ZERO,extent).has_point(point): continue
 		if int(world.rigid_body_id_at(point.x,point.y))!=0: continue
 		var material := int(world.material_at(point.x,point.y))
-		if material<=0 or material>255: continue
+		if material<=0 or material==10 or material>MAX_MATERIAL_ID: continue
 		var cell: Vector2i = probe.cell
 		var identity := Vector3i(cell.x,cell.y,material)
 		if seen.has(identity): continue

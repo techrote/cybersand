@@ -98,7 +98,7 @@ inline constexpr unsigned kContactHot=1U,kContactChemical=2U,kContactWet=4U,
 // never per-World or per-cell storage. It projects existing contact laws and
 // descriptor state; depleted timber is still checked from the live tuple.
 inline constexpr auto kContactFlags=[] {
- std::array<std::uint8_t,256> flags{};
+ std::array<std::uint8_t,kMaterialCapacity> flags{};
  for(unsigned id=0;id<flags.size();++id) {
   const auto m=static_cast<Material>(id);
   const auto state=material_definition(m).state;
@@ -113,6 +113,6 @@ inline constexpr auto kContactFlags=[] {
  return flags;
 }();
 [[nodiscard]] constexpr unsigned contact_flags(Material m) noexcept {
- return kContactFlags[static_cast<std::uint8_t>(m)];
+ return kContactFlags[static_cast<std::uint16_t>(m)];
 }
 } // namespace cybersand::megaflora

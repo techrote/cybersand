@@ -87,9 +87,14 @@ static func prepare(setup: Dictionary, cells: PackedInt32Array,
 			# most two boundaries per stamp/row bound the final row segments.
 			row_bound += 2*Setup.stamp_rows(stamp)
 		if candidate.edits.size() > native_limit or row_bound > native_limit:
-			var compacted := Setup.compact_edits(candidate)
-			if compacted.has("error"): return _refuse(str(compacted.error))
-			candidate.edits = compacted.edits
+			# The bound counts intersections, not saved rows. Check the actual
+			# construction budget, keeping the author's smaller ordered recipe.
+			var built := Setup.rectangles(candidate)
+			if built.has("error"): return _refuse(str(built.error))
+			if built.runs.size() > native_limit*5:
+				return _refuse("Starting terrain exceeds the native rectangle budget.")
+			if built.runs.size() < candidate.edits.size()*5:
+				candidate.edits = Setup.edits_from_runs(built.runs)
 		if candidate.edits.size() > native_limit:
 			return _refuse("This installed native runtime supports only %d starting rectangles; rebuild the GDExtension." % native_limit)
 	elif candidate.edits.size() > native_limit:

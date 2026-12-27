@@ -20,9 +20,19 @@ func studio_case() -> void:
 	# A session may have begun with another water. The map still opens on the one it was built on.
 	ui.water_spray._set_wave(false)
 	var begun: int = host.last_uploaded_world_generation
-	if not check(ui.apply(preload("res://scripts/workbench_lift_dock.gd").build(ui._liquids.bridge.default_liquid_policy())),"put the session on another water / "+str(ui.message)): return
+	var policy: PackedInt32Array = ui._liquids.bridge.default_liquid_policy()
+	for choice: Dictionary in ui._liquids.bridge.liquid_policy_assignment_choices(policy,Setup.WATER):
+		if choice.family == "pressure_flow_v1" and choice.variant == "cached_dormant" and choice.accepted:
+			policy = choice.request
+			break
+	if not check(ui.apply(preload("res://scripts/workbench_lift_dock.gd").build(policy)),"put the session on another water / "+str(ui.message)): return
 	if not await until(func() -> bool: return paused_publication() and host.last_uploaded_world_generation!=begun,"other water installed") or not check(_wave(false),"not on Wave Flow"): return
+	check(ui.applied_water_label()=="PressureFlow","started on PressureFlow")
 	var session := _water()
+	var law: Array = ui.applied.liquid_policy.duplicate()
+	var staged: Dictionary = host.workbench_water_options.duplicate(true)
+	staged.workbench_worker_threads = 2
+	host.workbench_water_options = staged.duplicate(true)
 	if not check(ui.districts.create(),"open / "+str(ui.message)): return
 	if not await until(func() -> bool: return Setup.extent_of(ui.applied)==Kettle.EXTENT and paused_publication(),"installed"): return
 	check(host.microscenario_liquid_setup.get("workbench_wave_flow",false) and "Wave Flow" in ui._water_identity(host.tower_context),"opens on Wave Flow")
@@ -38,6 +48,7 @@ func studio_case() -> void:
 	if not await _click_canvas(SPOT): return
 	if not await until(func() -> bool: return ui.applied.edits!=original and edit.history_available("undo"),"paint Play"): return
 	var painted: Array = ui.applied.edits.duplicate(true)
+	check(painted.size() < original.size()+32 and painted.slice(0,original.size()) == original,"Small stroke preserves the ordered city recipe")
 	if not check(edit.undo(),"undo Play") or not await until(func() -> bool: return edit.history_available("redo") and not edit.busy(),"undone"): return
 	check(ui.applied.edits==original,"Undo keeps every authored row")
 	if not check(edit.redo(),"redo Play") or not await until(func() -> bool: return edit.history_available("undo") and not edit.busy(),"redone"): return
@@ -81,7 +92,9 @@ func studio_case() -> void:
 	check(FileAccess.get_sha256(file)==digest and saved==painted,"File unchanged by opening it")
 	check(_wave(true),"a saved copy keeps its water")
 	# The loan ends with the map: what follows gets the session's own water, setting for setting.
-	if not await _other("atlas"): return
+	if not check(ui.wideworld.create(true,true,true),"open Meridian"): return
+	if not await until(func() -> bool: return Setup.extent_of(ui.applied)==Vector2i(8192,512) and paused_publication(),"Meridian installed"): return
+	check(ui.applied.liquid_policy == law and host.workbench_water_options == staged,"Meridian restores applied law and separate staged controls")
 	check(_wave(false) and _water()==session,"the next map runs on what the session had")
 	if not await _open_copy(): return
 	check(_wave(true),"the copy borrows it again")

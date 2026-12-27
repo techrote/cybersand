@@ -1231,13 +1231,22 @@ Dictionary CyberWorldGenerator::copy_result(const gen::ChunkResult& chunk) const
     PackedByteArray cells;
     if (cells.resize(static_cast<std::int64_t>(chunk.cells.size())) != OK)
         return failure("cannot allocate copied chunk output");
-    static_assert(sizeof(cybersand::Material) == 1);
-    if (!chunk.cells.empty()) std::memcpy(cells.ptrw(), chunk.cells.data(), chunk.cells.size());
+    // The curated generation stream is a byte catalogue. Never memcpy the
+    // backing enum: it is wider, even for chunks containing only legacy IDs.
+    const auto pack = [](PackedByteArray& out, const auto& input) {
+        auto* dst = out.ptrw();
+        for (const auto id : input) {
+            if (static_cast<std::uint16_t>(id) > 255U) return false;
+            *dst++ = static_cast<std::uint8_t>(id);
+        }
+        return true;
+    };
+    if (!pack(cells, chunk.cells)) return failure("Generated stock requires the wide Workbench paint plane");
     result["cells"] = cells;
     if (!chunk.stage_cells.empty()) {
         PackedByteArray stages;
         if (stages.resize(static_cast<std::int64_t>(chunk.stage_cells.size())) != OK) return failure("cannot allocate copied stage output");
-        std::memcpy(stages.ptrw(), chunk.stage_cells.data(), chunk.stage_cells.size());
+        if (!pack(stages, chunk.stage_cells)) return failure("Stage exceeds the compact generator catalogue");
         result["stage_cells"] = stages; result["stage"] = String(chunk.diagnostic.substr(6).c_str());
         result["stage_origin"] = "actual intermediate of the accepted native pipeline";
     }

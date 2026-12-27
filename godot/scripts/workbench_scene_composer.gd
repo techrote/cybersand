@@ -35,6 +35,9 @@ var _caption: Label
 var _usage: Label
 var _start := LineEdit.new()
 var _tuning := HBoxContainer.new()
+var _placement := HBoxContainer.new()
+var _xyz: Array[LineEdit] = []
+var _spawn_key := []
 var _mass := SpinBox.new()
 var _inertia := SpinBox.new()
 var _remove_id := 0
@@ -72,19 +75,12 @@ func mount(frame: Control) -> void:
 
 	studio.left.add_child(library)
 	library.mount(wb)
-	var maps := MenuButton.new()
-	maps.text = "Open a practice map…"
-	maps.tooltip_text = "Editable Mixed yard starts. Save your work before replacing."
+	var maps := Button.new()
+	maps.text = "Maps & saved starts…"
 	maps.focus_mode = Control.FOCUS_NONE
-	var menu := maps.get_popup()
-	for course: String in wb.yard.Maps:
-		var row: Array = wb.yard.Maps[course]
-		menu.add_item(row[0])
-		menu.set_item_metadata(menu.item_count-1,course)
-		menu.set_item_tooltip(menu.item_count-1,row[1])
-	menu.index_pressed.connect(func(i: int) -> void:
+	maps.pressed.connect(func() -> void:
 		cancel()
-		wb.yard.request(menu.get_item_metadata(i)))
+		wb.open_playbook())
 	library.add_child(maps)
 	library.move_child(maps,0)
 
@@ -125,6 +121,19 @@ func mount(frame: Control) -> void:
 	_button(drive,"Observer",_release,"Release the pilot. Autonomous actors continue.")
 	_details = studio._title(inspector,"Inspector")
 	_readout = _note(inspector,2)
+	inspector.add_child(_placement)
+	for axis: String in ["X","Y","°"]:
+		var field := LineEdit.new()
+		field.placeholder_text = axis
+		field.max_length = 12
+		field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		field.text_submitted.connect(func(_value: String) -> void: _set_spawn())
+		field.tooltip_text = "Authored rotation in degrees" if axis == "°" else "Authored "+axis+" in cells"
+		_xyz.append(field)
+		_placement.add_child(field)
+	var set_pose := _button(_placement,"Set",_set_spawn,"Move the whole assembly to this authored X, Y and angle. Clears its momentum.")
+	set_pose.clip_text = false
+	set_pose.size_flags_horizontal = Control.SIZE_SHRINK_END
 	var tools: GridContainer = studio._grid(inspector)
 	for mode: String in ["Inspect","Arrange","Live grab"]:
 		var b := _button(tools,mode,_tool.bind(mode))
@@ -227,6 +236,7 @@ func installed(retained: bool) -> void:
 
 
 	_last_list = ""
+	_spawn_key = []
 	if not retained:
 		_target = -1
 		if _start.has_focus(): _start.release_focus()
@@ -254,9 +264,28 @@ func _inspect(id: int) -> bool:
 	if studio._single: studio.show_palette(true)
 	return true
 
+func _set_spawn() -> void:
+	if _target <= 0 or _target != wb.selected_id() or not wb.host.paused or wb.busy(): return
+	if not wb._editable_authored_world(): return
+	var reason: String = wb.strata_play_edit_reason()
+	if not reason.is_empty():
+		wb.refuse(reason)
+		return
+	for field: LineEdit in _xyz:
+		if not field.text.is_valid_float() or not is_finite(field.text.to_float()):
+			wb.refuse("Enter X, Y and an angle in degrees.")
+			return
+	var angle := _xyz[2].text.to_float()
+	if absf(angle) > 180.0:
+		wb.refuse("Use an angle between −180° and 180°.")
+		return
+	cancel()
+	wb.actor_interaction.place_exact(_target,Vector2(_xyz[0].text.to_float(),_xyz[1].text.to_float()),angle)
+
+
 func _pilot_selected() -> void:
 	cancel()
-	if _target == wb.selected_id(): wb.pilot_instance(_target)
+	if _target == wb.selected_id(): wb.choose_start_pilot(_target)
 	refresh()
 
 func _release() -> void:
@@ -416,8 +445,11 @@ func _roster() -> void:
 	for actor: Dictionary in actors:
 		var id := int(actor.id)
 		var active_pilot: bool = wb.pilot_id() == id
-		var driver := Catalog.control_for(actor)
+		var driver: Dictionary = wb.live_control(actor)
 		var title := _name(actor.model)
+		if wb.districts.ours() and id >= 1 and id <= wb.districts.Recipe.CREW.size():
+			var crew: Array = wb.districts.Recipe.CREW[id-1]
+			if actor.model == crew[1]: title = str(crew[0])+" · "+title
 		var tag := "◆" if active_pilot else "·"
 		var i := cast.add_item("%s  #%d  %s" % [tag,id,title])
 		cast.set_item_metadata(i,id)
@@ -477,11 +509,11 @@ func refresh() -> void:
 
 	_pilot.text = "◆  #%d  %s" % [pilot,_name(wb.actor(wb.applied,pilot).model)] if pilot > 0 and not wb.actor(wb.applied,pilot).is_empty() else "◇  Observer"
 	_pilot.tooltip_text = _pilot.text
-	_details.text = "INSPECT   /   #%d" % selected if selected > 0 else "INSPECT"
+	_details.text = "INSPECT  #%d    ·    X   Y   °" % selected if selected > 0 else "INSPECT"
 	_readout.text = "Pick an actor in the World or the cast."
 	if not who.is_empty():
 		var state: Dictionary = wb.body_state(selected)
-		var control := Catalog.control_for(who)
+		var control: Dictionary = wb.live_control(who)
 		var source := str(control.source).capitalize()
 		if source == "Human": source = "Pilot" if pilot == selected else "Idle"
 		if not state.is_empty():
@@ -496,7 +528,19 @@ func refresh() -> void:
 	actions["Apply mass / inertia"].text = "Apply mass / inertia  *" if staged else "Apply mass / inertia"
 	actions["Apply mass / inertia"].disabled = busy or not paused
 	actions["Apply mass / inertia"].tooltip_text = "Applied ×%.2f mass, ×%.2f inertia. Pause to apply. Keeps poses and terrain, restarts controllers." % [_old_mass,_old_inertia]
-	actions.Pilot.disabled = busy or who.is_empty() or pilot == selected or not Catalog.supports(str(who.model),"human")
+	var start := int(wb.applied.get("start_pilot",0))
+	_pilot.text = ("Pilot #%d" % pilot if pilot else "Observer") + ("   ·   Start #%d" % start if start else "   ·   Map start")
+	_pilot.tooltip_text += " · While paused, Pilot also chooses who starts Save and Test."
+	actions.Pilot.text = "Pilot + start" if paused else "Pilot"
+	actions.Pilot.tooltip_text = _pilot.tooltip_text
+	_placement.visible = not who.is_empty() and not driving and not designing and not packing
+	actions.Set.disabled = busy or not paused or armed or wb.host.workbench_mechanical_active()
+	if _placement.visible:
+		var key := [wb.host._workbench_world_generation,selected,who.spawn[0],who.spawn[1],who.get("spawn_rotation_degrees",0.0)]
+		if key != _spawn_key:
+			_spawn_key = key
+			for i: int in 3: _xyz[i].text = str(key[i+2])
+	actions.Pilot.disabled = busy or who.is_empty() or (pilot == selected and (not paused or start == selected)) or not Catalog.supports(str(who.model),"human")
 	actions["Hand back"].disabled = busy or pilot <= 0
 	actions.Observer.disabled = busy or pilot <= 0
 	actions.Remove.disabled = busy or not paused or selected <= 0

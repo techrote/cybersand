@@ -74,18 +74,51 @@
         }
 
         case RuleKernel::Fire: {
+            // While wet the flame cannot jump across a pour. Keep Fire in place for
+            // the existing, quantity-accounted Water -> Steam pair lane. Brine has
+            // no such pair, so only the flame changes and the brine stays put.
+            if (const auto wet = find_neighbour([](Material m, auto, auto) {
+                    return m == Material::Water || m == Material::Brine;
+                })) {
+                if (cursor.visible(wet->first, wet->second) == Material::Brine)
+                    return write_kernel_cell(x, y, Material::Smoke, material_definition(Material::Smoke).initial_state_a, 0, effects);
+                // A skipped or blocked pair is still wet. Never spend that
+                // missed opportunity lighting the far side of the water.
+                keep_cell_active(x, y, effects);
+                return false;
+            }
             bool changed = false;
-            if (temporal_lane_due(material_lifecycle::kFireContactPeriod, 10U) && (object_shard_mutations_ == nullptr ||
+            // A fresh brush stroke gets one immediate contact. Subsequent
+            // attempts retain the shared shard cadence and fuel acceptance.
+            const bool first_contact = state_a(x, y) == material_definition(Material::Fire).initial_state_a;
+            if ((first_contact || temporal_lane_due(material_lifecycle::kFireContactPeriod, 10U)) && (object_shard_mutations_ == nullptr ||
                 !object_shard_mutations_->external_fire_claimed(x, y, tick_index_))) {
                 const auto sample_index = deterministic_random(x, y, 10U);
-                const auto [sample_x, sample_y] = neighbour(sample_index);
-                // Dust, Seed and Gunpowder flash by their own contact law; the ambient
-                // sample keeps its old, slower lane for them.
-                if (is_combustible(cursor.visible(sample_x, sample_y)) || slow_interaction_due(10U))
+                auto [sample_x, sample_y] = neighbour(sample_index);
+                // A flame at the end of a beam normally samples air in seven directions.
+                // Give one unlit, dry neighbour the opportunity instead. Keep the old
+                // direct sample for flash powders and drying. Never light two cells.
+                const bool flash = slow_interaction_due(10U);
+                const bool drying_due = temporal_lane_due(40U, 10U);
+                const auto is_doused = [&](auto nx, auto ny) {
+                    return material_definition(cursor.visible(nx, ny)).kernel == RuleKernel::Combustible &&
+                           material_lifecycle::damp_of(state_a(nx, ny)) != 0U;
+                };
+                if ((first_contact || !flash) && !(drying_due && is_combustible(cursor.visible(sample_x, sample_y)))) {
+                    for (unsigned i = 0; i < kMooreNeighbours.size(); ++i) {
+                        const auto [nx, ny] = neighbour(sample_index + i);
+                        if (!is_combustible(cursor.visible(nx, ny)) || state_b(nx, ny) != 0U ||
+                            is_doused(nx, ny)) continue;
+                        sample_x = nx; sample_y = ny;
+                        break;
+                    }
+                }
+                if (flash || (is_combustible(cursor.visible(sample_x, sample_y)) &&
+                        (drying_due || !is_doused(sample_x, sample_y))))
                     changed = offer_fire(sample_x, sample_y, 240) || changed;
                 // An open flame dries doused timber faster than a neighbour that merely
                 // burns, so a second fire can win it back; a pour still holds the first.
-                for (int extra = 0; extra < 3 && material_definition(cursor.visible(sample_x, sample_y)).kernel ==
+                for (int extra = 0; drying_due && extra < 3 && material_definition(cursor.visible(sample_x, sample_y)).kernel ==
                          RuleKernel::Combustible && state_b(sample_x, sample_y) == 0U &&
                          material_lifecycle::damp_of(state_a(sample_x, sample_y)) != 0U; ++extra)
                     changed = offer_fire(sample_x, sample_y, 240) || changed;
@@ -103,7 +136,7 @@
             // before its next contact opportunity.
             if (deterministic_random(x, y, 16U) % kFlameHold != 0U &&
                 find_neighbour([this](Material candidate, auto nx, auto ny) {
-                    return kFeedsFlame[static_cast<std::uint8_t>(candidate)] &&
+                    return kFeedsFlame[static_cast<std::uint16_t>(candidate)] &&
                            (!is_combustible(candidate) || state_b(nx, ny) == 0U);
                 })) return changed;
             const auto drift = kMooreNeighbours[static_cast<std::size_t>(
@@ -117,11 +150,39 @@
 
         case RuleKernel::Combustible: {
             const auto burn = state_b(x, y);
-            if (burn == 0U) return false;
-            if (!lifecycle_due) {
-                keep_cell_active(x, y, effects);
-                return false;
+            if (burn == 0U) {
+                // Previously a pour onto *unlit* stock offered no protection once
+                // the liquid ran off. Preserve opaque payloads. Felt additionally
+                // draws damp from neighbouring felt, always losing some en route.
+                const auto wetness = state_a(x, y);
+                if (wetness > material_lifecycle::kDouse) return false;
+                unsigned supply = 0U;
+                for (const auto offset : kMooreNeighbours) {
+                    const auto nx = x + offset.x, ny = y + offset.y;
+                    const auto near = cursor.visible(nx, ny);
+                    if (near == Material::Water || near == Material::Brine) {
+                        supply = material_lifecycle::kDouse;
+                        break;
+                    }
+                    if (material == Material::FeltBoard && near == material && state_b(nx, ny) == 0U) {
+                        const auto damp = material_lifecycle::damp_of(state_a(nx, ny));
+                        if (damp > material_lifecycle::kDouseFade)
+                            supply = std::max<unsigned>(supply, damp - material_lifecycle::kDouseFade);
+                    }
+                }
+                if (supply == wetness) return false;
+                // An air-exposed board sheds its last damp sooner. Sealed
+                // cavities and absorbent felt keep the slower recovery.
+                const bool airing = wetness <= 12U && material != Material::FeltBoard &&
+                    cursor.visible(x, y-1) == Material::Empty;
+                if (supply < wetness && !(airing ? thermal_change_due : slow_lifecycle_due)) {
+                    keep_cell_active(x, y, effects);
+                    return false;
+                }
+                return write_kernel_cell(x, y, material,
+                    static_cast<std::uint16_t>(supply > wetness ? supply : wetness - 1U), 0, effects);
             }
+            // Brief splashes count even between combustion steps.
             // Water stops the burn here, and the damp it leaves reaches a few cells
             // further into burning fuel.
             std::uint16_t damp = 0;
@@ -143,6 +204,10 @@
                 return write_kernel_cell(x, y, material_lifecycle::chars(material, burn)
                     ? Material::CharredTimber : material,
                     material_lifecycle::with_damp(state_a(x, y), damp), 0, effects);
+            if (!lifecycle_due) {
+                keep_cell_active(x, y, effects);
+                return false;
+            }
             const auto fuel = material_lifecycle::fuel_profile(material);
             const auto step = material_lifecycle::combustible(material, state_a(x, y), burn, true, false);
             if (step.material == Material::Empty && deterministic_random(x, y, 15U) < fuel.ash)
@@ -150,7 +215,15 @@
             bool changed = write_kernel_cell(x, y, step.material, step.state_a,
                                              step.state_b, effects);
             if (step.sample_fire_emission) {
-                const auto [target_x, target_y] = neighbour(deterministic_random(x, y, 12U));
+                auto [target_x, target_y] = neighbour(deterministic_random(x, y, 12U));
+                // A beam should shed flame above its face instead of losing
+                // every emission sampled into its own solid interior.
+                if (cursor.visible(target_x, target_y) != Material::Empty &&
+                    cursor.visible(x, y-1) == Material::Empty &&
+                    (deterministic_random(x, y, 18U) & 3U) == 0U) {
+                    target_x = x;
+                    target_y = y-1;
+                }
                 if (cursor.visible(target_x, target_y) == Material::Empty) {
                     changed = write_kernel_cell(target_x, target_y, Material::Fire,
                         fuel.flame, 0, effects) || changed;
@@ -160,14 +233,25 @@
                 auto pick = static_cast<std::size_t>(deterministic_random(x, y, 14U));
                 // A line one cell wide has at most two neighbours that burn. Seven offers in
                 // eight would go to air and the fire would die on it, so it looks for them.
-                std::size_t fuels = 0, onward = pick;
+                std::size_t fuels = 0, onward = pick, dry = pick;
+                bool fresh_face = false;
                 for (std::size_t n = kMooreNeighbours.size(); n-- > 0U;) {
                     const auto [nx, ny] = neighbour(pick + n);
                     if (!is_combustible(cursor.visible(nx, ny))) continue;
                     ++fuels;
-                    if (state_b(nx, ny) == 0U) onward = pick + n;
+                    if (state_b(nx, ny) != 0U) continue;
+                    onward = pick + n;
+                    const auto next = cursor.visible(nx, ny);
+                    if (material_definition(next).kernel == RuleKernel::Combustible &&
+                        material_lifecycle::damp_of(state_a(nx, ny))) continue;
+                    if (!fresh_face || ny < y) dry = onward;
+                    fresh_face = true;
                 }
-                if (fuels <= 2U && (deterministic_random(x, y, 17U) & 1U) != 0U) pick = onward;
+                // Prefer dry rising fronts without drying every wet cell at
+                // once. One offer maximum, still subject to the fuel profile.
+                const auto redirect = deterministic_random(x, y, 17U);
+                if (fresh_face && (redirect & 3U) < (fuels <= 2U ? 3U : 2U)) pick = dry;
+                else if (!fresh_face && (redirect & 3U) == 3U) pick = onward;
                 const auto [target_x, target_y] = neighbour(pick);
                 changed = offer_fire(target_x, target_y, 240) || changed;
             }
@@ -385,6 +469,20 @@
             if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
             if (try_move(material, x, y, x - direction, y + 1, true, effects)) return true;
             if (lateral_due(material,x,y,effects) && try_lateral(material,x,y,direction,true,effects)) return true;
+            const auto rate = material_lifecycle::cooling_rate(cursor.visible(x, y + 1));
+            if (rate != 0U && cursor.visible(x, y - 1) == Material::Empty) {
+                if (!thermal_change_due) {
+                    keep_cell_active(x, y, effects);
+                    return changed;
+                }
+                const auto cooled = state_a(x, y) + rate;
+                if (cooled >= 160U)
+                    return write_kernel_cell(x, y, Material::GraniteBlock, 0, 0, effects);
+                return write_kernel_cell(x, y, material, static_cast<std::uint16_t>(cooled), 0, effects);
+            }
+            // A spill covered by fresh melt heats back up. Never debit a neighbour.
+            if (state_a(x, y) != 0U && cursor.visible(x, y - 1) == Material::Lava)
+                return write_kernel_cell(x, y, material, 0, 0, effects);
             return changed;
         }
 
@@ -420,7 +518,9 @@
                     object_shard_mutations_->stage_acid(x,y,tick_index_,direction_index);
                 return false;
             }
-            const auto remaining=material_lifecycle::acid_remaining(strength);
+            if (deterministic_random(x, y, 41U) > material_lifecycle::corrosion(target).threshold)
+                return false;
+            const auto remaining=material_lifecycle::acid_remaining(strength, target);
             bool changed = write_kernel_cell(target_x, target_y, Material::Empty, 0, 0, effects);
             changed = write_kernel_cell(x, y, remaining == 0U ? Material::Empty : Material::Acid,
                                  remaining, 0, effects) ||
@@ -461,7 +561,7 @@
             }
             if (burn != 0U && lifecycle_due) {
                 if (find_neighbour([](Material candidate, auto, auto) {
-                        return candidate == Material::Water;
+                        return candidate == Material::Water || candidate == Material::Brine;
                     })) {
                     burn = 0;
                     changed = write_kernel_cell(x, y, Material::Oil, state_a(x, y), 0, effects) ||
@@ -523,7 +623,8 @@
                 keep_cell_active(x, y, effects);
                 return false;
             }
-            auto captured = state_b(x, y);
+            const auto origin = state_a(x, y);
+            auto captured = static_cast<std::uint16_t>((origin & 0xff00U) | state_b(x, y));
             if (!valid_material(captured) || captured == static_cast<std::uint8_t>(Material::Empty) ||
                 captured == static_cast<std::uint8_t>(Material::Wall) ||
                 captured == static_cast<std::uint8_t>(Material::Cloner)) {
@@ -535,9 +636,10 @@
                         candidate == Material::Cloner) {
                         continue;
                     }
-                    captured = static_cast<std::uint8_t>(candidate);
-                    return write_kernel_cell(x, y, Material::Cloner, state_a(x, y), captured,
-                                      effects);
+                    captured = static_cast<std::uint16_t>(candidate);
+                    return write_kernel_cell(x, y, Material::Cloner,
+                        static_cast<std::uint16_t>((origin & 255U) | (captured & 0xff00U)),
+                        static_cast<std::uint8_t>(captured), effects);
                 }
                 return false;
             }
@@ -644,8 +746,14 @@
         }
 
         case RuleKernel::Rocket: {
-            auto flight = state_a(x, y);
-            auto payload = state_b(x, y);
+            const auto storage = state_a(x, y);
+            auto flight = static_cast<std::uint8_t>(storage);
+            auto payload = static_cast<std::uint16_t>((storage & 0xff00U) | state_b(x, y));
+            const auto send = [&](auto tx, auto ty) {
+                return write_kernel_cell(tx, ty, Material::Rocket,
+                    static_cast<std::uint16_t>((payload & 0xff00U) | flight),
+                    static_cast<std::uint8_t>(payload), effects);
+            };
             if (!valid_material(payload) || payload == static_cast<std::uint8_t>(Material::Empty) ||
                 payload == static_cast<std::uint8_t>(Material::Wall) ||
                 payload == static_cast<std::uint8_t>(Material::Cloner) ||
@@ -653,6 +761,7 @@
                 payload = static_cast<std::uint8_t>(Material::Sand);
             }
 
+            if (flight > kMooreNeighbours.size()) flight = 0U;
             if (flight == 0U) {
                 if (find_neighbour([](Material candidate, auto, auto) {
                         return is_hot(candidate);
@@ -661,7 +770,7 @@
                                             400) {
                     flight = static_cast<std::uint8_t>(
                         deterministic_random(x, y, 90U) % kMooreNeighbours.size() + 1U);
-                    return write_kernel_cell(x, y, Material::Rocket, flight, payload, effects);
+                    return send(x, y);
                 }
 
                 const auto start = deterministic_random(x, y, 91U);
@@ -672,10 +781,10 @@
                         candidate == Material::Cloner || candidate == Material::Rocket) {
                         continue;
                     }
-                    payload = static_cast<std::uint8_t>(candidate);
+                    payload = static_cast<std::uint16_t>(candidate);
                     break;
                 }
-                (void)write_kernel_cell(x, y, Material::Rocket, 0, payload, effects);
+                (void)send(x, y);
                 if (try_move(material, x, y, x, y + 1, true, effects)) return true;
                 if (try_move(material, x, y, x + direction, y + 1, true, effects)) return true;
                 return try_move(material, x, y, x - direction, y + 1, true, effects);
@@ -692,8 +801,7 @@
                 const auto payload_state_a = payload_material == Material::Water
                     ? config_.water_experiment_policy.maximum()
                     : static_cast<std::uint16_t>(payload_definition.initial_state_a);
-                bool changed = write_kernel_cell(target_x, target_y, Material::Rocket, flight, payload,
-                                          effects);
+                bool changed = send(target_x, target_y);
                 changed = write_kernel_cell(x, y, payload_material,
                                      payload_state_a,
                                      payload_definition.initial_state_b, effects) ||

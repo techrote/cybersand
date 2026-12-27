@@ -239,7 +239,7 @@ func observation(actor_id: int) -> Dictionary:
 	var patch_origin := Vector2i(floori(clampf(centre.x, -1024.0, 2048.0)),
 		floori(clampf(centre.y, -1024.0, 2048.0))) - Vector2i(radius, radius)
 	var width: int = radius * 2 + 1
-	var materials := PackedByteArray()
+	var materials := PackedInt32Array()
 	var body_ids := PackedByteArray()
 	materials.resize(width * width)
 	body_ids.resize(width * width)

@@ -21,12 +21,16 @@ RENAISSANCE_VECTORS = ROOT / "docs/reference/liquid-run-receipt-renaissance-vect
 LABORATORY_VECTORS = ROOT / "docs/reference/liquid-run-receipt-renaissance002-vectors.json"
 MEGAFLORA_VECTORS = ROOT / "docs/reference/liquid-run-receipt-megaflora-vectors.json"
 MEGAFLORA2_VECTORS = ROOT / "docs/reference/liquid-run-receipt-megaflora002-vectors.json"
-CURRENT_VECTORS = ROOT / "docs/reference/liquid-run-receipt-expansion23-vectors.json"
+EXPANSION23_VECTORS = ROOT / "docs/reference/liquid-run-receipt-expansion23-vectors.json"
+DISTRICT27_VECTORS = ROOT / "docs/reference/liquid-run-receipt-district27-vectors.json"
+CURRENT_VECTORS = ROOT / "docs/reference/liquid-run-receipt-kiln27-vectors.json"
 RENAISSANCE_NATIVE = ROOT / "native/tests/liquid_run_receipt_renaissance_vectors.inc"
 LABORATORY_NATIVE = ROOT / "native/tests/liquid_run_receipt_renaissance002_vectors.inc"
 MEGAFLORA_NATIVE = ROOT / "native/tests/liquid_run_receipt_megaflora_vectors.inc"
 MEGAFLORA2_NATIVE = ROOT / "native/tests/liquid_run_receipt_megaflora002_vectors.inc"
-CURRENT_NATIVE = ROOT / "native/tests/liquid_run_receipt_expansion23_vectors.inc"
+EXPANSION23_NATIVE = ROOT / "native/tests/liquid_run_receipt_expansion23_vectors.inc"
+DISTRICT27_NATIVE = ROOT / "native/tests/liquid_run_receipt_district27_vectors.inc"
+CURRENT_NATIVE = ROOT / "native/tests/liquid_run_receipt_kiln27_vectors.inc"
 CASES = ("controlled_native_scope", "exploratory", "caller_claims", "selected_region",
          "pressure_state_extension", "normalized_bound", "refused_attempt")
 LIQUIDS = ((3, 1), (8, 2), (12, 2), (16, 2), (20, 2), (21, 2), (24, 2),
@@ -197,8 +201,8 @@ MEGAFLORA2_IDENTITY = {'catalogue_digest': 'ad715dd45c3dd077246dbea723fb7d0e657b
  'matrix_file_sha256': '67e719b04eef3befd465e3272ec48a2cac5e625259a5116972d2f27470dc6c5f'}
 MEGAFLORA2_ARTIFACT_SHA256 = {'docs/reference/liquid-run-receipt-megaflora002-vectors.json': '22a4f42c3da4959e4c6a0cf1e68e70c1dab73611ba2cfbaa769a784182e325f2',
  'native/tests/liquid_run_receipt_megaflora002_vectors.inc': '89e8750af363dd72cb76676cafe1f136e1e281cbe3e73f33aeb449872ff41e28'}
-CURRENT_LIQUIDS = MEGAFLORA2_LIQUIDS
-CURRENT_PHYSICAL_FACTS = {'captured_date': '2026-12-23',
+EXPANSION23_LIQUIDS = MEGAFLORA2_LIQUIDS
+EXPANSION23_PHYSICAL_FACTS = {'captured_date': '2026-12-23',
  'platform': 'Linux x86_64',
  'compiler': 'g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, -O2 C++20',
  'binary_sha256': '2ce170deedff5c37223b3669b2e3f578360b695bdeb82ec3b42ff678c405d864',
@@ -217,6 +221,73 @@ CURRENT_PHYSICAL_FACTS = {'captured_date': '2026-12-23',
  'qualification': 'Four freshly measured native physical hashes with the unchanged cell, quantity, transport '
                   'and sixteen-liquid assertions. Local WSL source capture, not Windows, owner acceptance or '
                   'published-runtime proof. Native receipt bytes do not supply Python encoding expectations.'}
+
+EXPANSION23_IDENTITY = {'catalogue_digest': '008bbca36b6a1276b3835f2ce86786931c811ccd8f227cabe7c130960e2f335d',
+ 'capability_matrix_digest': '8954ae3b85006c07509ba7caa6f264bb62449e5c0865f920da17d2e2265f1d43',
+ 'catalogue_source_sha256': {'native/include/cybersand/material.hpp': '9898e4082df0194ac9ba9552b42f9b40bca041273c334eeac60272240ba9e322',
+                             'native/include/cybersand/interaction_rules.hpp': '8ff3245a08d7ceea1b1f60026c5a6999fc62880174a3e2604108a00c74265d2e'},
+ 'matrix_file_sha256': 'bf50d2cbe39d0ff76fb392242848b2dc13072e8d62e78a5cdb4c968ac0707e7c'}
+EXPANSION23_ARTIFACT_SHA256 = {'docs/reference/liquid-run-receipt-expansion23-vectors.json': 'ddb266d9a76fc2c8387361206a8efc5bf490ba19c9d2f49776e7a8d4bdaec42a',
+ 'native/tests/liquid_run_receipt_expansion23_vectors.inc': '6106dcc1942b130d3cbe7c5c5b8b4287063245ebfdefa10f4c151a06d6729b8d'}
+DISTRICT27_LIQUIDS = EXPANSION23_LIQUIDS
+DISTRICT27_PHYSICAL_FACTS = {'captured_date': '2026-12-27',
+ 'platform': 'Windows x86_64',
+ 'compiler': 'MSVC 19.44, /O2 /MT C++20',
+ 'binary_sha256': 'd715bbfa05c2418ec385ad47a829695fccf0705dec7c8656ada62db6e0ae78cb',
+ 'corroborating_compiler': 'MinGW GCC 14.2.0, -O2 C++20',
+ 'corroborating_binary_sha256': '298325fe2004890f835946ad12faf2fea3dfeb65c18c1fcd277b31b30e3236b7',
+ 'capture_facts_sha256': 'd38e09b3a319d9cbb6e5c6f34279da0f22e3ef89bacabd6a9770c75b3426d3bf',
+ 'capture_line_endings': 'CRLF',
+ 'source_commit': 'ffe9ac007772a5d7c8c25fb58527cc8df1282e94',
+ 'native_source_tree': '3245ce443dddac5f102d960400cbd70c524ffb49',
+ 'native_include_tree': '1fbc3c9163e236701a55ad05c3e38f1e78ffcf5e',
+ 'fixture_source_path': 'native/tests/liquid_run_receipt_facts_probe.cpp',
+ 'fixture_source_sha256': 'd866b116365590d32b7751b33438a3392225f23efcf1b2dae2d4e871fdce5ea9',
+ 'rule_slots': 20,
+ 'hash_version': 2,
+ 'default_policy_sha256': 'd1ca57504e841aadba6323e549430c95c60b495f88c8ecc11d7a0b174ac0a65d',
+ 'pressure_policy_sha256': '9aee1655596a60a24e5f74f6b50ac1f5ee14f8746284adbbdaef7b071e3ec99a',
+ 'hashes': {'empty': 10141558055821231911,
+            'selected': 13909699376870806260,
+            'pressure': 12944481160357486218,
+            'normalized': 12205550284855967619},
+ 'qualification': 'Four tick-zero World observations with identical probe output across the two Windows compilers. The '
+                  'independent codec receives no native receipt bytes.'}
+
+DISTRICT27_IDENTITY = {'catalogue_digest': '12b73b66d44dfd357e94b12575279341b16d1d778026c84702c5524a3697d633',
+ 'capability_matrix_digest': 'd691892f5608600b276b21d26ccd279b12b1e8a2db4a4782df65d7f134a7602f',
+ 'catalogue_source_sha256': {'native/include/cybersand/material.hpp': 'de65278aaed8b6849388f272b2768b8e77b0298af0da08efc83751b4c78da422',
+                             'native/include/cybersand/interaction_rules.hpp': '8ff3245a08d7ceea1b1f60026c5a6999fc62880174a3e2604108a00c74265d2e'},
+ 'matrix_file_sha256': 'f3aa588221433ce7999824047ce75a61e417a06ec351c17a8844c7ad2ac85225'}
+DISTRICT27_ARTIFACT_SHA256 = {'docs/reference/liquid-run-receipt-district27-vectors.json': 'd0decd4abff99fae1728606b3c432372449d306041a1e325b3ee324884fdebe2',
+ 'native/tests/liquid_run_receipt_district27_vectors.inc': '70fe2699b1a0191fd5b0d81773c92cc989ad17efa3c362e5bbf03cf0789d2845'}
+CURRENT_LIQUIDS = DISTRICT27_LIQUIDS
+CURRENT_PHYSICAL_FACTS = {'captured_date': '2026-12-27',
+ 'platform': 'Windows x86_64',
+ 'compiler': 'MSVC 19.44, /O2 /MT C++20',
+ 'binary_sha256': '59d981e630f5507e00e711e30435f4eb03b43a8a736ae1ce6934ae0413e5af59',
+ 'corroborating_compiler': 'MinGW GCC 14.2.0, -O2 C++20',
+ 'corroborating_binary_sha256': 'bd39a650bb7f1c2d2549bd315e37d800280952f67d506c7be6604bc9823a3898',
+ 'capture_facts_sha256': '4be5a1f3c6231b2bc71e1b17648b22e0537dbb22087d57335e33b4992743d9c7',
+ 'capture_line_endings': 'CRLF',
+ 'linux_capture_lf_sha256': '49d54bcd236bd9b25043c3d8a9caddeda666932a3bda6a600092b58f0e85e003',
+ 'source_commit': '03ac349da243b78ef6247c4ca0e66a0179a98255',
+ 'native_source_tree': '9970745adb182409287e98211982076f5ceeeb9f',
+ 'native_include_tree': '7cad5115662ae7b2b1d54628669331190dcafe10',
+ 'fixture_source_path': 'native/tests/liquid_run_receipt_facts_probe.cpp',
+ 'fixture_source_sha256': 'd866b116365590d32b7751b33438a3392225f23efcf1b2dae2d4e871fdce5ea9',
+ 'rule_slots': 20,
+ 'material_slots': 512,
+ 'hash_version': 2,
+ 'default_policy_sha256': '4869ff58100fa1667b34b6214de8fb6293c9c3d47eb10373e807718e70516d38',
+ 'pressure_policy_sha256': '1181ca94c8fe5762beb01cd6b87ad4f80b88b050634872262cfd17a9ee8f2299',
+ 'hashes': {'empty': 11549782230002269368,
+            'selected': 5971033837854877439,
+            'pressure': 4472787911710935548,
+            'normalized': 5889141630023430434},
+ 'qualification': 'Four fresh tick-zero World fixtures agree across the two Windows compilers and Linux GCC '
+                  '13.3.0 after line-ending normalization. Only the measured physical hashes enter the '
+                  'independent codec.'}
 
 
 def p(fmt, *values):
@@ -325,15 +396,17 @@ def transport_hash():
     return sha(result + bytes(value["pair"]) * value["materials"]**2)
 
 
-def quantity_facts(normalized=False, rule_slots=19):
+def quantity_facts(normalized=False, rule_slots=19, material_slots=256):
     result = p("HBQQQ", 1, 8, 255 if normalized else 0, 255 if normalized else 0, 0)
     result += p("H", 6)
     result += p("QQ", 127, 127) if normalized else p("QQ", 0, 0)
     result += p("QQ", 0, 0) * 5
     result += p("H", 56) + p("QQQ", 0, 0, 0) * 56
     result += p("H", rule_slots) + p("QQ", 0, 0) * rule_slots
-    result += p("H", 256)
-    counts = [int(normalized and material == 3) for material in range(256)]
+    # Receipt quantities always enumerate both complete counter arrays.
+    # The sparse physical-state save format is a separate codec.
+    result += p("H", material_slots)
+    counts = [int(normalized and material == 3) for material in range(material_slots)]
     result += b"".join(p("Q", count) for count in counts) * 2
     result += p("B", normalized)
     if normalized:
@@ -372,7 +445,8 @@ def native(case, identity, liquids=LIQUIDS, physical_facts=PHYSICAL_FACTS):
     result += p("B", pressure)
     if pressure:
         result += p("HBi", 1, 1, 32)
-    return result + quantity_facts(normalized, physical_facts.get("rule_slots", 19))
+    return result + quantity_facts(normalized, physical_facts.get("rule_slots", 19),
+                                   physical_facts.get("material_slots", 256))
 
 
 def normalization_binding():
@@ -429,7 +503,8 @@ def render(identity, liquids=LIQUIDS, physical_facts=PHYSICAL_FACTS):
                                    "attempt_generation": 5, "pressure_parameters": [1, True, 32],
                                    "source_claim": ["1" * 40, "2" * 40, None],
                                    "runtime_claim": ["33" * 32, 2, 1, "4.7.stable.official.5b4e0cb0f"],
-                                   "execution": [1, False, False, 60, 1], "quantity_shape": [1, 6, 56, physical_facts.get("rule_slots", 19), 256]},
+                                   "execution": [1, False, False, 60, 1], "quantity_shape": [1, 6, 56, physical_facts.get("rule_slots", 19),
+                                       physical_facts.get("material_slots", 256)]},
                 "vectors": vectors}
     return json.dumps(document, indent=1) + "\n", native_text
 
@@ -530,34 +605,60 @@ def render_megaflora2(identity):
 
 
 
+def render_expansion23(identity):
+    return _render_district_line(identity, EXPANSION23_PHYSICAL_FACTS, EXPANSION23_LIQUIDS, "Expansion23")
+
+
+def render_district27(identity):
+    return _render_district_line(identity, DISTRICT27_PHYSICAL_FACTS, DISTRICT27_LIQUIDS, "District27")
+
+
 def render_current(identity):
-    document_text, pairs = render(identity, CURRENT_LIQUIDS, CURRENT_PHYSICAL_FACTS)
+    # Physical state includes the applied policy. Regenerating the wire
+    # digest alone must never publish an old observation as current.
+    for pressure, field in ((False, "default_policy_sha256"), (True, "pressure_policy_sha256")):
+        if policy_hash(identity, pressure, CURRENT_LIQUIDS).hex() != CURRENT_PHYSICAL_FACTS[field]:
+            raise ValueError("policy changed since the native receipt facts probe, measure the current fixtures again")
+    return _render_district_line(identity, CURRENT_PHYSICAL_FACTS, CURRENT_LIQUIDS, "Kiln27")
+
+
+def _render_district_line(identity, facts, assignments, stem):
+    document_text, pairs = render(identity, assignments, facts)
     document = json.loads(document_text)
-    document["schema"] = 6  # Oracle envelope only; native receipt encoding stays v1.
-    document["generation"] = "MATERIAL-EXPANSION-23"
+    # Increment only the oracle envelope. Native receipts stay v1.
+    document["schema"], document["generation"] = {
+        "Expansion23": (6, "MATERIAL-EXPANSION-23"),
+        "District27": (7, "MATERIAL-DISTRICT-27"),
+        "Kiln27": (8, "KILN-STOCK-27"),
+    }[stem]
     document["historical_artifact_sha256"] = HISTORICAL_ARTIFACT_SHA256
     document["renaissance_artifact_sha256"] = RENAISSANCE_ARTIFACT_SHA256
     document["laboratory_artifact_sha256"] = LABORATORY_ARTIFACT_SHA256
     document["megaflora_artifact_sha256"] = MEGAFLORA_ARTIFACT_SHA256
     document["megaflora2_artifact_sha256"] = MEGAFLORA2_ARTIFACT_SHA256
+    controls = [("Historical", HISTORICAL_IDENTITY, LIQUIDS),
+                ("Renaissance", RENAISSANCE_IDENTITY, RENAISSANCE_LIQUIDS),
+                ("Laboratory", LABORATORY_IDENTITY, LABORATORY_LIQUIDS),
+                ("Megaflora", MEGAFLORA_IDENTITY, MEGAFLORA_LIQUIDS),
+                ("Megaflora2", MEGAFLORA2_IDENTITY, MEGAFLORA2_LIQUIDS)]
+    if stem != "Expansion23":
+        document["expansion23_artifact_sha256"] = EXPANSION23_ARTIFACT_SHA256
+        controls.append(("Expansion23", EXPANSION23_IDENTITY, EXPANSION23_LIQUIDS))
+    if stem == "Kiln27":
+        document["district27_artifact_sha256"] = DISTRICT27_ARTIFACT_SHA256
+        controls.append(("District27", DISTRICT27_IDENTITY, DISTRICT27_LIQUIDS))
     native_text = "// Generated by tools/lcb/liquid_run_receipt_contract.py --write; do not edit.\n"
-    native_text += "// Current-source oracle: docs/reference/liquid-run-receipt-expansion23-vectors.json\n"
-    native_text += "static constexpr std::pair<std::string_view,std::string_view> kExpansion23ReceiptVectors[]{\n"
+    native_text += f"// Current-source oracle: docs/reference/liquid-run-receipt-{stem.lower()}-vectors.json\n"
+    native_text += f"static constexpr std::pair<std::string_view,std::string_view> k{stem}ReceiptVectors[]{{\n"
     native_text += "\n".join(pairs.splitlines()[2:]) + "\n};\n"
     native_text += "// Historical source requests are refusal controls, not current defaults.\n"
-    for name, prior, liquids in (
-            ("Historical", HISTORICAL_IDENTITY, LIQUIDS),
-            ("Renaissance", RENAISSANCE_IDENTITY, RENAISSANCE_LIQUIDS),
-            ("Laboratory", LABORATORY_IDENTITY, LABORATORY_LIQUIDS),
-            ("Megaflora", MEGAFLORA_IDENTITY, MEGAFLORA_LIQUIDS),
-            ("Megaflora2", MEGAFLORA2_IDENTITY, MEGAFLORA2_LIQUIDS)):
+    for name, prior, liquids in controls:
         native_text += f"static constexpr std::int32_t k{name}ReceiptDefaultRequest[]{{\n"
         request = policy_request(prior, liquids=liquids)
         for start in range(0, len(request), 8):
             native_text += "    " + ", ".join(str(value) for value in request[start:start + 8]) + ",\n"
         native_text += "};\n"
     return json.dumps(document, indent=1) + "\n", native_text
-
 
 
 def historical_errors():
@@ -597,6 +698,20 @@ def historical_errors():
     for path, expected in zip((MEGAFLORA2_VECTORS, MEGAFLORA2_NATIVE), render_megaflora2(MEGAFLORA2_IDENTITY)):
         if not path.exists() or path.read_text(encoding="utf-8") != expected:
             errors.append(f"MEGAFLORA-002 independent encoding differs: {path.relative_to(ROOT)}")
+    for relative, digest in EXPANSION23_ARTIFACT_SHA256.items():
+        path = ROOT / relative
+        if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            errors.append(f"frozen MATERIAL-EXPANSION-23 receipt artifact changed: {relative}")
+    for path, expected in zip((EXPANSION23_VECTORS, EXPANSION23_NATIVE), render_expansion23(EXPANSION23_IDENTITY)):
+        if not path.exists() or path.read_text(encoding="utf-8") != expected:
+            errors.append(f"MATERIAL-EXPANSION-23 independent encoding differs: {path.relative_to(ROOT)}")
+    for relative, digest in DISTRICT27_ARTIFACT_SHA256.items():
+        path = ROOT / relative
+        if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            errors.append(f"frozen MATERIAL-DISTRICT-27 receipt artifact changed: {relative}")
+    for path, expected in zip((DISTRICT27_VECTORS, DISTRICT27_NATIVE), render_district27(DISTRICT27_IDENTITY)):
+        if not path.exists() or path.read_text(encoding="utf-8") != expected:
+            errors.append(f"MATERIAL-DISTRICT-27 independent encoding differs: {path.relative_to(ROOT)}")
     return errors
 
 
@@ -639,13 +754,18 @@ def main():
             print(error, file=sys.stderr)
             return 1
     if args.scope != "historical":
-        for path, value in zip((CURRENT_VECTORS, CURRENT_NATIVE), render_current(identity)):
+        try:
+            current = render_current(identity)
+        except ValueError as error:
+            print(error, file=sys.stderr)
+            return 1
+        for path, value in zip((CURRENT_VECTORS, CURRENT_NATIVE), current):
             if args.write:
                 path.write_text(value, encoding="utf-8", newline="\n")
             elif not path.exists() or path.read_text(encoding="utf-8") != value:
                 print(f"stale current receipt artifact: {path.relative_to(ROOT)}", file=sys.stderr)
                 return 1
-    print(f"liquid run receipts: {5 * len(CASES)} frozen historical vectors match" +
+    print(f"liquid run receipts: {7 * len(CASES)} frozen historical vectors match" +
           (f"; {len(CASES)} current vectors {'written' if args.write else 'match'}" if args.scope != "historical" else "") +
           ("; native bytes match" if args.native_dir else ""))
     return 0

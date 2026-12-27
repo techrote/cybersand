@@ -4,17 +4,42 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-22
+last-reviewed: 2026-12-27
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Status and foundational roadmap
 
+## Material District draft · 27 December 2026
+
+[Draft 1079](https://github.com/techrote/cybersand/pull/1079) depends on
+One Workbench, including the Wideworld correction at `9d5657f308`.
+[Play the evaluator](../operations/material-district.md) to compare the
+[reaction changes](../operations/reaction-quality.md), edit Saltline with
+[GEN and PAINT](../architecture/shared-workbench-authoring-data.md#local-gen-brush-and-saltline)
+and drop the [Tide Mill gallery](../operations/breakable-worlds.md).
+Current on this branch, the desktop default is lit Vulkan Forward+.
+Compatibility remains selectable. Stockworks adds 64 gameplay materials
+and 45 finishes. The [16-bit transition](../audits/2026-12-27-material-workshop-source-transition.md)
+keeps existing IDs. Kiln Annex adds eight thermal and repair materials,
+bringing the catalogue to 310 slots including reserved 10. Compare a
+broken heat link with a water-cooled bay. Select a footprint and adopt
+a welder or sluice in your own map. [Parts + art](../systems/workbench-direct-art-batches.md)
+also accepts bounded proposals from the configured provider.
+The Windows and Linux libraries at 03ac349da2 are development builds.
+[Desktop verification](../operations/local-build-and-validation.md#district-windows-preview)
+distinguishes these from a qualified runtime pair. The installed manifests
+record the exact build and qualification scope. Independent play and
+adoption by main remain open. No release or Web renderer migration.
+
 ## Breakable worlds, Put the Kettle On and resting Water — 26 December 2026
 
 On main through #1074, #1075 and #1076, with qualified Windows and Linux runtimes. The
 [handoff](../operations/handoff-2026-12-26.md) names the commits, the checks, the
-editable sources and what is open. The broader Workbench pass starts there and is not begun.
+editable sources and what is open. The [Windows Workbench branch](../architecture/workbench-interoperability.md#from-maps-to-test-copy)
+adds unified discovery, authored pilot IDs, smaller Kettle edits, support
+inspection and two playable examples. Foreground activation, cold-open
+latency and platform qualification remain open.
 
 ## Phase 12 pilot controls — 22 December 2026
 

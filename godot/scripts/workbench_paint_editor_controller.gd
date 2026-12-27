@@ -5,6 +5,8 @@ signal strata_operation_finished(token: int, receipt: Dictionary)
 signal history_action_finished(receipt: Dictionary)
 signal cells_operation_finished(token: int, receipt: Dictionary)
 signal selection_changed(region: Rect2i)
+## A restored selection updates the inspectors but is not a request to reframe Art.
+signal selection_drawn(region: Rect2i)
 
 # One human editor over the existing host and exclusive native worker.
 const Shapes = preload("res://scripts/workbench_paint_editor_shapes.gd")
@@ -17,7 +19,7 @@ const Store = preload("res://scripts/workbench_generated_map.gd")
 const MaterialBaseline = preload("res://scripts/workbench_material_baseline.gd")
 const TOOLS := ["Brush","Eraser","Line","Rectangle","Outline","Select","Fill","Paste","Taper Line",
 	"Curve","Mirror Line","Gradient","Texture","Pattern","Contour","Flip H","Flip V","Rotate 90",
-	"Repeat Stamp","Tile","Gallery Stamp","Replace Material"]
+	"Repeat Stamp","Tile","Gallery Stamp","Replace Material","GEN brush"]
 const MAX_CELLS := 262144
 const MAX_HISTORY := 32
 const HISTORY_CELLS := 1048576
@@ -27,6 +29,9 @@ var selection := Rect2i()
 var cursor := Vector2i(-1,-1)
 var _pointer_screen := Vector2.INF
 var anchor := Vector2i(-1,-1)
+var gen_brush: Control
+var review: Control
+var shelf: Control
 var dragging := false
 var drag_erase := false
 var _live_stroke := false
@@ -325,7 +330,7 @@ func recall_stamp() -> bool:
 	return true
 
 func procedural_preview_inputs(tool: String,from: Vector2i,to: Vector2i) -> Dictionary:
-	return {"tool":tool,"anchor":from,"cursor":to,"radius":radius(),"material":material_id,
+	return {"tool":tool,"anchor":from,"cursor":to,"radius":radius(),"material":paint_value(),
 		"params":procedural_options.duplicate(),"clipboard":clipboard,"selection":selection}
 
 func busy() -> bool:
@@ -419,6 +424,14 @@ func select_tool(tool: String) -> void:
 	if index < 0: return
 	if bench != null and bench.get("actor_interaction") != null: bench.actor_interaction.cancel("paint_tool_selected")
 	cancel_preview()
+	if is_instance_valid(gen_brush): gen_brush.cancel()
+	if tool == "GEN brush":
+		var layout: Node = bench.workspace_layout
+		if layout.canvas_only: layout.toggle_canvas()
+		if layout.preset != "Studio" and not layout.apply_preset("Studio"): return
+		layout.studio.show_tools(true)
+		layout.studio.set_scene_mode(false)
+		layout.studio.show_palette(false)
 	_tools.select(index)
 	if bench != null: bench._tool.select(0)
 	var source := clipboard
@@ -532,8 +545,10 @@ func finish_agent_history() -> void:
 	_agent_group = 0
 
 func installed() -> void:
+	if is_instance_valid(review): review.close()
+	if is_instance_valid(gen_brush): gen_brush.cancel()
 	cancel_preview()
-	var retired_context := _operation.duplicate(false) if str(_operation.get("kind","")) == "art_context" else {}
+	var retired_context := _operation.duplicate(false) if str(_operation.get("kind","")) in ["art_context","gen_context"] else {}
 	if not _operation.is_empty():
 		_finish_deferred(_operation.get("job",{}), {"status":"invalidated","reason":"World replaced before human edit completion."})
 		_retired_operation = int(_operation.operation_id)
@@ -565,6 +580,12 @@ func cancel_preview() -> void:
 	if _overlay != null: _overlay.queue_redraw()
 
 func cancel() -> void:
+	if is_instance_valid(bench) and is_instance_valid(bench.workspace_layout):
+		var studio: Control = bench.workspace_layout.studio
+		if is_instance_valid(studio): studio.dropper.set_pressed_no_signal(false)
+	if is_instance_valid(review): review.invalidate()
+	if is_instance_valid(shelf): shelf.compare.set_pressed_no_signal(false)
+	if is_instance_valid(gen_brush): gen_brush.cancel()
 	if bench != null and bench.has_method("strata_edit_action"):
 		var routed: Dictionary = bench.strata_edit_action("cancel")
 		if routed.get("handled",false): return
@@ -597,21 +618,21 @@ func art_context_state() -> Dictionary:
 		"tool":tool_name(),"material":material_id,"selection":selection,
 		"backend":"CyberNativeCellWorld","max_capture_cells":MAX_CELLS}
 
-func art_context_capture(region: Rect2i, completion: Callable) -> Dictionary:
+func art_context_capture(region: Rect2i, completion: Callable, include_finishes: bool = false) -> Dictionary:
 	if not completion.is_valid(): return {"ok":false,"error":"A context capture needs its response owner."}
-	if not _queue_capture("art_context",region): return {"ok":false,"error":_message}
+	if not _queue_capture("gen_context" if include_finishes else "art_context",region): return {"ok":false,"error":_message}
 	_operation.completion = completion
 	return {"ok":true,"operation_id":int(_operation.operation_id)}
 
 func art_context_cancel(operation_id: int) -> bool:
-	if str(_operation.get("kind","")) != "art_context" or int(_operation.get("operation_id",-1)) != operation_id:
+	if str(_operation.get("kind","")) not in ["art_context","gen_context"] or int(_operation.get("operation_id",-1)) != operation_id:
 		return false
 	_operation.cancel_requested = true
 	host.simulation_worker.paint_stop()
 	return true
 
 func _finish_art_context(operation: Dictionary, receipt: Dictionary) -> void:
-	if str(operation.get("kind","")) != "art_context": return
+	if str(operation.get("kind","")) not in ["art_context","gen_context"]: return
 	# Retire progress before returning ownership. The callback may immediately
 	# queue another capture or choose its own next-action message.
 	var message := str(receipt.get("reason","")).strip_edges()
@@ -682,6 +703,16 @@ func world_input(event: InputEvent) -> bool:
 	var position: Vector2i = _pixel(event) if dragging or event is InputEventMouseButton \
 		else host.world_cell_from_pointer_position(event.position)
 	if position.x >= 0: cursor = position
+	if host.paused and is_instance_valid(shelf) and is_instance_valid(bench.workspace_layout):
+		var studio: Control = bench.workspace_layout.studio
+		if is_instance_valid(studio) and studio.dropper.button_pressed:
+			if event is InputEventMouseButton and event.pressed:
+				studio.sample_cell(position,event.button_index != MOUSE_BUTTON_LEFT)
+			return true
+		if shelf.compare.button_pressed and event is InputEventMouseButton and event.pressed:
+			shelf.compare.button_pressed = false
+			_say("Comparison closed · paint with A")
+			return true
 	if not host.paused:
 		if dragging and not _live_stroke: cancel_preview()
 		return _live_brush_input(event,position)
@@ -689,7 +720,7 @@ func world_input(event: InputEvent) -> bool:
 		cancel_preview()
 		return true
 	if event is InputEventMouseMotion:
-		if dragging and position.x >= 0 and (tool_name() in ["Brush","Eraser"] or drag_erase):
+		if dragging and position.x >= 0 and (tool_name() in ["Brush","Eraser","GEN brush"] or drag_erase):
 			if stroke.is_empty() or stroke.back() != cursor:
 				if stroke.size() >= 4096:
 					cancel_preview()
@@ -716,9 +747,14 @@ func world_input(event: InputEvent) -> bool:
 		"radius":radius(),"material":0 if drag_erase else paint_value(),"stroke":stroke.duplicate()}
 	dragging = false
 	stroke.clear()
+	if tool_name() == "GEN brush":
+		if is_instance_valid(gen_brush): gen_brush.gesture(job,drag_erase)
+		drag_erase = false
+		return true
 	if job.tool == "Select":
 		selection = Rect2i(anchor.min(cursor),anchor.max(cursor)-anchor.min(cursor)+Vector2i.ONE)
 		selection_changed.emit(selection)
+		selection_drawn.emit(selection)
 		_say("Selected %d × %d · Ctrl+C captures native materials." % [selection.size.x,selection.size.y])
 	elif job.tool == "Paste": paste_at(cursor)
 	elif job.tool == "Replace Material":
@@ -849,7 +885,7 @@ func fill_at(point: Vector2i) -> bool:
 	return _queue_capture("fill",region,point)
 
 func replace_region(region: Rect2i) -> bool:
-	if int(procedural_options.secondary)==material_id:
+	if int(procedural_options.secondary)==paint_value():
 		_say("Select distinct source (secondary) and replacement materials.")
 		return false
 	if not _queue_capture("replace",region): return false
@@ -873,6 +909,23 @@ func commit_cells(cells: PackedInt32Array, label: String = "Paint", completion_t
 	# including cancellation/refusal before native admission. Existing callers
 	# retain the same queue, planning, history and receipt ownership.
 	return _begin_plan({"tool":"Cells","cells":cells.duplicate(),"cells_completion_token":completion_token},label)
+
+
+# Content and provenance use the same preflight and receipt as a human stroke.
+# Partial receipts record the ordinary prefix without claiming a whole proposal.
+func commit_proposal(cells: PackedInt32Array, expected: PackedInt32Array, metadata_key: String,
+		after: Array, label: String, completion_token: int = 0) -> bool:
+	if metadata_key not in ["gen_regions","art_receipts"] or cells.is_empty() or expected.size()*3 != cells.size():
+		return false
+	var meta := {"key":metadata_key,"before":bench.applied.get(metadata_key,[]).duplicate(true),"after":after.duplicate(true)}
+	return _begin_plan({"tool":"Cells","cells":cells.duplicate(),"expected_before":expected.duplicate(),
+		"metadata":meta,"cells_completion_token":completion_token},label)
+
+
+static func _set_metadata(setup: Dictionary, metadata: Dictionary, reverse: bool) -> void:
+	var values: Array = metadata.before if reverse else metadata.after
+	if values.is_empty(): setup.erase(metadata.key)
+	else: setup[metadata.key] = values.duplicate(true)
 
 
 func strata_capture(region: Rect2i, token: int) -> bool:
@@ -1024,8 +1077,12 @@ func _plan(job: Dictionary) -> Dictionary:
 			cells[i*3+2] = int(job.material)
 	var history_started: int = Time.get_ticks_usec() if profile else 0
 	var candidate: Dictionary
+	var base: Dictionary = job.setup
+	if job.has("metadata"):
+		base = base.duplicate(true)
+		_set_metadata(base,job.metadata,job.get("history_action","") == "undo")
 	if job.has("override_edits"):
-		candidate = job.setup.duplicate(true)
+		candidate = base.duplicate(true)
 		candidate.edits = job.override_edits.duplicate(true)
 		var error: String = Setup.validate(candidate)
 		if not error.is_empty(): return {"accepted":false,"error":error}
@@ -1041,7 +1098,7 @@ func _plan(job: Dictionary) -> Dictionary:
 		if body.to_utf8_buffer().size() > Setup.BYTE_LIMIT:
 			return {"accepted":false,"error":"Restored authoring state exceeds the file budget."}
 	else:
-		var prepared: Dictionary = History.prepare(job.setup,cells,job.generated,job.get("material_baseline",{}))
+		var prepared: Dictionary = History.prepare(base,cells,job.generated,job.get("material_baseline",{}))
 		if not prepared.accepted: return prepared
 		candidate = prepared.setup
 	var planned: Dictionary = {"accepted":true,"error":"","cells":cells,"setup":candidate}
@@ -1094,7 +1151,7 @@ func _consume_plan() -> void:
 	if job.has("expected_before"): request.expected_before = job.expected_before
 	if str(job.tool)=="Replace Material":
 		request.expected_before=planned.expected_before
-		request.source_allowed=PackedInt32Array([int(job.source_material)])
+		request.source_allowed=PackedInt32Array([CyberMaterialFinish.material_of(job.source_material)])
 	var admitted: Dictionary = host.simulation_worker.paint_queue(request)
 	if admitted.get("status","") != "queued":
 		_history_replay.clear()
@@ -1160,7 +1217,7 @@ func _receive(receipt: Dictionary) -> void:
 		var plain: PackedInt32Array = receipt.materials.duplicate()
 		for i: int in plain.size(): plain[i] = CyberMaterialFinish.material_of(plain[i])
 		receipt.materials = plain
-	if str(operation.get("kind","")) == "art_context":
+	if str(operation.get("kind","")) in ["art_context","gen_context"]:
 		var observed := receipt.duplicate(false)
 		if bool(operation.get("cancel_requested",false)):
 			observed.status = "cancelled"
@@ -1265,6 +1322,7 @@ func _receive_edit(operation: Dictionary, receipt: Dictionary, current: Dictiona
 	var before_edits: Array = job.setup.edits.duplicate(true)
 	if prepared.accepted:
 		bench.applied.edits = prepared.setup.edits.duplicate(true)
+		if complete and job.has("metadata"): _set_metadata(bench.applied,job.metadata,action == "undo")
 		_save_hold = false
 	else:
 		_save_hold = true
@@ -1286,6 +1344,7 @@ func _receive_edit(operation: Dictionary, receipt: Dictionary, current: Dictiona
 				"before":receipt.before.duplicate(),"after":receipt.after.duplicate(),
 				"before_edits":before_edits,"after_edits":bench.applied.edits.duplicate(true),
 				"recover_only":not prepared.accepted}
+			if complete and prepared.accepted and job.has("metadata"): record.metadata = job.metadata
 			_undo_stack.append(record)
 			_trim_history()
 			_history_fence = _source(receipt)
@@ -1389,6 +1448,7 @@ func _start_reverse(action: String, continuing_history: bool = false) -> bool:
 		"generated":bench._generated_active.duplicate(true),"extent":extent(),
 		"material_baseline":bench._material_baseline.duplicate(false),
 		"fence":_source(_current()),"label":action.capitalize()+" "+str(record.label)}
+	if record.has("metadata"): job.metadata = record.metadata
 	return _start_planner(job)
 
 func local_to_cell(position: Vector2) -> Vector2i:

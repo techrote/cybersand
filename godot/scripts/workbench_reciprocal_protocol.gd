@@ -20,11 +20,12 @@ const PARAMETERS := ["variation","irregularity","clutter","destruction","branchi
 # The suffix is Makefile.reciprocal's hash of its complete C++/header inputs.
 # A changed definition requires a separately qualified bridge; source labels or
 # a successful child exit do not authorize a different Gentek or larger budget.
-const NATIVE_DEFINITION := "0d1dd6ee6ff637fd348a8a16090d7ff847ce0d6a62d169d003084fe3c7db1189"
+const NATIVE_DEFINITION := "837b043a150214272969696ffa68ec3352388838da62a762bf047a4aaa3d337b"
 # Saved evidence admits only the exact definition/schema pairs emitted by
 # these reviewed serializers. It never authorizes current transport or Apply.
 const SAVED_SWARM004_DEFINITION := "57ff699bf5c9833a2a5e2198ff2ef0b07cfd051069013776e6427f1e9d6694ec"
 const HISTORICAL_DEFINITION_SCHEMAS := {
+	"0d1dd6ee6ff637fd348a8a16090d7ff847ce0d6a62d169d003084fe3c7db1189":[5,6],
 	"06628be15c9e9734c9c7b5bd98705a12bfc2e7f23d9d06f7d3982888bbb0eaaf":[5,6],
 	SAVED_SWARM004_DEFINITION:[5],
 	"12a4816dab749a9c872a4d531836db8ec6a170aab31576d70086efa80eeb3b6b":[5],
@@ -226,7 +227,7 @@ static func prepare(request: Dictionary, capture: Dictionary) -> Dictionary:
 	if size.x < 1 or size.y < 1 or size.x > MAX_WIDTH or size.y > MAX_HEIGHT \
 		or not Rect2i(Vector2i.ZERO,extent).encloses(Rect2i(origin,size)):
 		return fail("Activation territory must fit the native canvas within 256×128 cells.")
-	if not capture.get("cells") is PackedByteArray or capture.cells.size() != extent.x*extent.y*2:
+	if not capture.get("cells") is PackedByteArray or capture.cells.size() != extent.x*extent.y*3:
 		return fail("Native source capture has incomplete material cells.")
 	if request.profile not in PROFILES or not integer(request.seed,0,2147483647) \
 		or not integer(request.rounds,0,4) or not integer(request.shared_extent,0,13) \
@@ -274,7 +275,7 @@ static func prepare(request: Dictionary, capture: Dictionary) -> Dictionary:
 		for x: int in size.x:
 			var at := y*size.x+x
 			var world := origin+Vector2i(x,y)
-			var id: int = capture.cells.decode_u16((world.y*extent.x+world.x)*2)
+			var id: int = capture.cells.decode_u16((world.y*extent.x+world.x)*3)
 			if not material(id): return fail("Source contains an unsupported native material ID.")
 			context[at] = id
 			protected[at] = 1 if request.protected.has(world) else 0

@@ -48,7 +48,7 @@ vec4 read_surface(sampler2D source, vec2 point) {
 
 int material_at(vec2 point) {
     if (!inside_world(point)) return 0;
-    return int(floor(texture(play_cells, (floor(point) + vec2(0.5)) / cell_texture_size).r * 255.0 + 0.5));
+    return int(floor(dot(texture(play_cells, (floor(point) + vec2(0.5)) / cell_texture_size).rb,vec2(255.0,65280.0)) + 0.5));
 }
 
 vec4 over(vec4 back, vec4 front) {

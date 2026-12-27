@@ -2007,7 +2007,7 @@ void test_sandspiel_material_catalog() {
     }
 
     const auto descriptors = cybersand::MaterialRules::descriptors();
-    require(descriptors.size() == 235, "MaterialRules descriptor span has the wrong extent");
+    require(descriptors.size() == 310, "MaterialRules descriptor span has the wrong extent");
     cybersand_material_info info{};
     require(cybersand_material_get_info(static_cast<std::uint16_t>(Material::Lava), &info) == 1,
             "C API could not query imported material information");
@@ -2015,7 +2015,7 @@ void test_sandspiel_material_catalog() {
             "C API material status is incorrect");
     require(cybersand_material_get_info(10, &info) == 0,
             "C API accepted the reserved material identifier");
-    for (std::uint16_t id = 132; id <= 234; ++id) {
+    for (std::uint16_t id = 132; id <= 309; ++id) {
         require(cybersand_material_get_info(id, &info) == 1 && info.id == id &&
                     info.current_rule_available == 1,
                 "C API failed to preserve an appended Renaissance or botanical identity");
@@ -2026,7 +2026,7 @@ void test_sandspiel_material_catalog() {
                     "botanical descriptor changed its bounded cellular kernel");
         }
     }
-    require(cybersand_material_get_info(235, &info) == 0,
+    require(cybersand_material_get_info(310, &info) == 0,
             "C API admitted the isolated authoring identity into production");
 }
 
@@ -2293,7 +2293,7 @@ void test_building_level_snapshot_round_trip() {
     }
 
     for (const std::int32_t invalid_id : {
-             -1, 10, 235, 255, 256, 65536,
+             -1, 10, 310, 65535, 65536,
              std::numeric_limits<std::int32_t>::min(),
              std::numeric_limits<std::int32_t>::max()}) {
         require(!cybersand::demo::valid_material(invalid_id),
@@ -2310,16 +2310,22 @@ void test_building_level_snapshot_round_trip() {
     // Put the bad value at the end so validation must inspect the entire
     // payload before a replacement World can be constructed.
     const auto last_cell = bytes.size() - cybersand::demo::kCellBytes;
-    for (const auto invalid_id : std::array<std::uint8_t, 3>{10U, 235U, 255U}) {
-        bytes[last_cell] = invalid_id;
-        bool rejected = false;
-        try {
-            (void)cybersand::demo::reconstruct(config, bytes);
-        } catch (const std::invalid_argument&) {
-            rejected = true;
-        }
-        require(rejected, "CYSD1 reconstruction accepted an invalid material byte");
+    bytes[last_cell] = 10U;
+    bool rejected = false;
+    try {
+        (void)cybersand::demo::reconstruct(config, bytes);
+    } catch (const std::invalid_argument&) {
+        rejected = true;
     }
+    require(rejected, "CYSD1 reconstruction accepted the reserved material byte");
+    bytes[last_cell] = 255U;
+    auto edge = cybersand::demo::reconstruct(config, bytes);
+    require(edge->get(1023, 1023) == Material::SandCast, "CYSD1 lost the last representable identity");
+    edge->set(0, 0, Material::BoilerScale);
+    rejected = false;
+    try { cybersand::demo::copy_level(*edge, bytes); }
+    catch (const std::invalid_argument&) { rejected = true; }
+    require(rejected, "CYSD1 narrowed stock 256 to Empty instead of refusing export");
 }
 
 void test_building_transport_schema_bounds() {
@@ -2414,6 +2420,10 @@ void test_building_contact_boundaries_and_worker_parity() {
 }  // namespace
 
 void test_physics_diagnostics_observational() {
+    constexpr auto conversion_key = cybersand::PhysicsEvent::Conversion;
+    static_assert(cybersand::physics_event_key(conversion_key, 45, 0, 0, 0) == 0x032D0004U);
+    static_assert(cybersand::physics_event_key(conversion_key, 301, 0, 0, 0) == 0x032D0014U);
+    static_assert(cybersand::physics_event_key(conversion_key, 45, 256, 0, 0) == 0x032D0044U);
     cybersand::WorldConfig base;
     base.parallel_job_threshold = 1;
     base.active_core_capacity = 1024;

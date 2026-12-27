@@ -4,7 +4,7 @@ document-kind: contract
 canonical-for: [material-runtime-model, material-kernel-cadence, reactive-material-families]
 status: Current
 scope: Native material identity, descriptors, mutable state, kernel execution, current interactions, and extension boundaries
-last-reviewed: 2026-12-06
+last-reviewed: 2026-12-27
 related-documents: [themed-construction-materials.md, material-appearance-and-rendering.md, water-design.md, smoke-heat-pressure-roadmap.md, ../research/sandspiel-performance-and-material-port.md]
 ---
 
@@ -30,7 +30,15 @@ Test executions are scoped in the [evidence ledger](../reference/validation-evid
 `Material`, `MaterialDefinition`, `RuleKernel`, and constexpr descriptor lookup.
 IDs 0–19 preserve the attributed Sandspiel numbering; 10 is invalid and
 `Gas` aliases `Smoke` at 4. On the [Material Renaissance Draft/HOLD candidate](material-renaissance.md),
-the predecessor appends IDs 132–160. The [experimental 002 successor](../operations/material-renaissance-002/mission.md) appends 161–166 (`kLastMaterial` = NutrientVein), retaining all predecessor descriptors. The building range remains 81–131. There are 167 allocated slots: excluding Empty and invalid 10 leaves 165 paintable materials, plus Empty as the eraser. All additions remain Draft/HOLD. UI slots are not serialized IDs.
+the predecessor appends IDs 132–160. The [experimental 002 successor](../operations/material-renaissance-002/mission.md) appends 161–166 (`kLastMaterial` = NutrientVein), retaining all predecessor descriptors. The building range remains 81–131. That checkpoint had 167 allocated slots. The 31 botanical materials occupy
+167–197. The subsequent 37 expansion materials occupy 198–234.
+
+The [district draft](../audits/2026-12-27-material-district-source-transition.md)
+retains those rows and adds Alloy Filings (235), Trellis Bud (236) and Latch
+Relay (237). Of 238 allocated slots, 237 are valid including Empty. Palette
+availability is a separate authoring decision. UI slots are not serialized IDs.
+The [reaction notes](../operations/reaction-quality.md#district-materials) cover
+the input order, dry and wet controls and fallbacks for broken surfaces.
 Descriptor and pair-rule edits also change the LCB liquid-policy identity; see the
 [regeneration sequence](../architecture/liquid-solver-family-policy.md#regenerating-identity-after-a-material-or-rule-edit).
 
@@ -45,7 +53,12 @@ eight-byte `detail::PrecisionStorage` carrier. The
 owns its source-qualified size and alignment. The two state fields hold
 material-specific mass, lifetime, burn/growth, capture, heading, or projectile
 state. Stone `state_b` distinguishes
-brace-aware Stone from explosion-created granular falling Stone. Temperature
+brace-aware Stone from explosion-created granular falling Stone. When a
+crumbled stone has B=2 and A above 2, A identifies the source stock for
+presentation. B continues to govern motion. The same provenance field on
+Ash, Cullet, Rust and Alloy Filings is zero on ordinary painted grains.
+Dust needs A for absorption. No finish or new cell field is carried by
+powder. Temperature
 is a separate optional field; [its current uses](smoke-heat-pressure-roadmap.md)
 do not constitute a heat solver.
 

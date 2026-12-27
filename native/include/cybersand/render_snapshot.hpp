@@ -78,7 +78,7 @@ public:
     RenderSnapshotExchange(RenderSnapshotExchange&&) = delete;
     RenderSnapshotExchange& operator=(RenderSnapshotExchange&&) = delete;
 
-    [[nodiscard]] RenderPublishResult publish(World& world);
+    [[nodiscard]] RenderPublishResult publish(World& world, bool wide = false);
     [[nodiscard]] std::optional<RenderSnapshotLease> acquire_latest(
         std::uint64_t after_serial = 0);
 

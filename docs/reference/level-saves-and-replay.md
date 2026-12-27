@@ -4,11 +4,18 @@ status: Current
 document-kind: contract
 scope: CYSD1 finite-level ownership, accepted LCB continuation, bounded cumulative Wave6 and paired boat checkpoint candidates, explicit refusal boundaries and remaining application replay gaps
 canonical-for: [cysd1-level-format, save-import-export, replay-persistence]
-last-reviewed: 2026-12-12
+last-reviewed: 2026-12-27
 related-documents: [interfaces-and-message-contracts.md, ../architecture/pressure-flow-v1.md, ../architecture/determinism-and-boundary-transfers.md, validation-evidence.md]
 ---
 
 # Level saves and exact replay
+
+In the Windows [Stockworks draft](../operations/material-district.md)
+use a Workbench start to retain 16-bit materials, finishes, brush recipes
+and adopted art. See [shared authoring data](../architecture/shared-workbench-authoring-data.md).
+Legacy Workbench files keep their original ID8 and finish8 interpretation.
+The compact CYSD1 demo contract below is unchanged. Export refuses a
+material above 255 or a finish that would be lost.
 
 The later [synchronous Water Feel body route](../architecture/liquid-prepared-setup-and-receipts.md#synchronous-supported-body-water-feel)
 reconstructs its accepted original recipe/policy/normalization on Restart. A

@@ -23,8 +23,9 @@ var notice: HBoxContainer
 
 func mount(bench: Control) -> void:
 	wb = bench
-	# Evaluator launchers ask for lighting. The ordinary project start stays off, and a saved choice wins.
-	var asked := "--lighting" in OS.get_cmdline_user_args()
+	# A saved choice wins. Explicit fallback launches keep their plain path.
+	var asked: bool = "--lighting" in OS.get_cmdline_user_args() or wb._default_desk
+	asked = asked or (OS.get_name() in ["Windows","Linux","macOS"] and RenderingServer.get_current_rendering_driver_name() == "vulkan")
 	values.on = asked
 	var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(FILE)) if FileAccess.file_exists(FILE) else null
 	if saved is Dictionary: take(saved)

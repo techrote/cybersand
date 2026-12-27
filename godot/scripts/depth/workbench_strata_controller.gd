@@ -111,7 +111,7 @@ func tool_layers() -> Array[Dictionary]:
 	if enabled():
 		for plane: Dictionary in _document.planes:
 			result.append({"id":plane.id, "locked":plane.locked, "visible":plane.visible,
-				"shown":presenter.effective_visible(plane.id)})
+				"rectangles":plane.rectangles.size(),"shown":presenter.effective_visible(plane.id)})
 	return result
 
 
@@ -454,7 +454,7 @@ func play_apply_failed() -> void:
 	_say("Scene replacement refused; the previous valid play and decorative composition are retained.")
 
 
-func load_document(record: Dictionary) -> bool:
+func load_document(record: Dictionary, apply_staged_water: bool = true) -> bool:
 	var broken: bool = wb.host.has_method(&"workbench_mechanical_active") and wb.host.workbench_mechanical_active()
 	if not broken and not _host_admits_strata(): return false
 	if wb.busy(): return _refuse("Finish the current Workbench transaction first.")
@@ -475,7 +475,7 @@ func load_document(record: Dictionary) -> bool:
 		return _say("Opening the layered start in a fresh World…")
 	if not _prepare(record.document): return false
 	_scene_apply_started_us = Time.get_ticks_usec()
-	if not wb.apply(record.setup,false,0,false,false,record.get("generated",{}),record.get("baseline",{})):
+	if not wb.apply(record.setup,false,0,false,false,record.get("generated",{}),record.get("baseline",{}),apply_staged_water):
 		_scene_apply_started_us = 0
 		cancel_candidate()
 		return false
@@ -583,7 +583,7 @@ func save_named(label: String) -> bool:
 	if authoring_busy(): return _refuse("Finish or stop native authoring and its readback before saving.")
 	if not _gesture.is_empty() or not _pending.is_empty() or _apply_serial > 0:
 		return _refuse("Finish or cancel the layer gesture/replacement before saving.")
-	var error := Document.write_named(label,wb.authored_start(),wb._generated_active,wb._material_baseline,layer_owner.document())
+	var error := Document.write_named(label,wb.PaintContext.snapshot(wb),wb._generated_active,wb._material_baseline,layer_owner.document())
 	if not error.is_empty(): return _refuse(error)
 	return _say("Saved all four authored planes and presentation settings · " + label + ". Undo remains in this session; runtime continuation is not captured.")
 
@@ -637,7 +637,7 @@ func apply_material_proof(id: String, cells: PackedInt32Array, expected: Diction
 		return _refuse("The pattern needs a complete before image.")
 	var error: String = _authoring_service()._fence_error(id,expected)
 	if not error.is_empty(): return _refuse(error)
-	return _commit_cells(id,cells,int(expected.generation),expected.before)
+	return _commit_cells(id,cells,int(expected.generation),expected.before,expected.get("gen_regions"),expected.get("art_receipt"))
 
 
 func edit_cells(id: String, cells: PackedInt32Array) -> bool:
@@ -645,8 +645,17 @@ func edit_cells(id: String, cells: PackedInt32Array) -> bool:
 	return _commit_cells(id,cells,layer_owner.generation(),PackedInt32Array())
 
 
-func _commit_cells(id: String, cells: PackedInt32Array, generation: int, before: PackedInt32Array) -> bool:
-	var receipt: Dictionary = layer_owner.paint_cells(id,cells,generation,before)
+func _commit_cells(id: String, cells: PackedInt32Array, generation: int, before: PackedInt32Array,
+		regions: Variant = null, placement: Variant = null) -> bool:
+	var capacity := Document.MANIFEST_LIMIT
+	if placement != null:
+		var setup: Dictionary = wb.PaintContext.snapshot(wb)
+		var source := Document._source(setup,wb._generated_active,wb._material_baseline,false)
+		if source.has("error"): return _refuse(source.error)
+		# Leave room for the exact Play metadata and replace the empty {} with
+		# the candidate layered scene before submitting any native writes.
+		capacity -= Document.manifest_bytes(_document.version,setup,source.metadata,{}).size() - 2
+	var receipt: Dictionary = layer_owner.paint_cells(id,cells,generation,before,regions,placement,capacity)
 	last_edit_receipt = receipt.duplicate(true)
 	if not receipt.get("ok",false): return _refuse(str(receipt.get("error",receipt.get("reason","Native paint refused."))))
 	last_edit_receipt["published"] = _publish(id)
@@ -804,7 +813,7 @@ func world_input(event: InputEvent) -> bool:
 	if event is InputEventMouseMotion:
 		if not _gesture.is_empty() and cursor.x >= 0:
 			_gesture.cursor = cursor
-			if _gesture.tool in ["Brush","Eraser"] and (_gesture.points.is_empty() or _gesture.points.back() != cursor):
+			if _gesture.tool in ["Brush","Eraser","GEN brush"] and (_gesture.points.is_empty() or _gesture.points.back() != cursor):
 				if _gesture.points.size() >= MAX_STROKE_POINTS:
 					cancel_gesture()
 					_refuse("Draw a shorter gesture (at most 1,024 sampled points).")
@@ -814,12 +823,12 @@ func world_input(event: InputEvent) -> bool:
 	if event.pressed:
 		if cursor.x < 0 or not _edit_ready(id): return true
 		var tool: String = wb.paint_editor.tool_name()
-		if event.button_index == MOUSE_BUTTON_RIGHT: tool = "Eraser"
-		if tool not in STAMPS and tool not in ["Brush","Eraser","Line","Rectangle","Outline","Select"]:
+		if event.button_index == MOUSE_BUTTON_RIGHT and tool != "GEN brush": tool = "Eraser"
+		if tool not in STAMPS and tool not in ["Brush","Eraser","Line","Rectangle","Outline","Select","GEN brush"]:
 			_refuse(tool+" is available on Play. Change target or use a decorative brush, shape or stamp.")
 			return true
 		_gesture = {"layer":id,"generation":layer_owner.generation(),"revision":int(Document.plane(_document,id).revision),
-			"tool":tool,"anchor":cursor,"cursor":cursor,
+			"tool":tool,"anchor":cursor,"cursor":cursor,"protect":event.button_index == MOUSE_BUTTON_RIGHT,
 			"points":[cursor],"radius":wb.paint_editor.radius(),"material":0 if tool == "Eraser" else wb.paint_editor.material_id}
 		return true
 	if _gesture.is_empty(): return true
@@ -828,6 +837,10 @@ func world_input(event: InputEvent) -> bool:
 	if cursor.x < 0 or saved.layer != id or int(saved.generation) != layer_owner.generation() \
 			or int(saved.revision) != int(Document.plane(_document,id).revision):
 		_refuse("Gesture cancelled outside its original plane or after another edit changed that plane.")
+		return true
+	if saved.tool == "GEN brush":
+		if wb.paint_editor.tool_name()=="GEN brush" and is_instance_valid(wb.paint_editor.gen_brush):
+			wb.paint_editor.gen_brush.gesture({"stroke":saved.points,"radius":saved.radius,"anchor":saved.anchor,"cursor":cursor},saved.protect)
 		return true
 	if saved.tool == "Select":
 		var anchor: Vector2i = saved.anchor
@@ -886,6 +899,7 @@ func key_input(event: InputEvent) -> bool:
 	var focus := get_viewport().gui_get_focus_owner()
 	if focus is LineEdit or focus is TextEdit: return false
 	if event.keycode == KEY_ESCAPE:
+		if is_instance_valid(wb.paint_editor.gen_brush): wb.paint_editor.gen_brush.cancel()
 		cancel_gesture()
 		_say("Layer gesture cancelled; no native edit was committed.")
 		return true

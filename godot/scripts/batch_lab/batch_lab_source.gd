@@ -49,10 +49,16 @@ static func capture(wb: Control, region: Rect2i) -> Dictionary:
 	var crop := PackedByteArray()
 	if crop.resize(region.size.x*region.size.y*2) != OK:
 		return {"ok":false,"reason":"Insufficient memory for the source region."}
+	# Module geometry and Batch Lab use material IDs only. Keep a separate
+	# copy of any authored finishes in the source record for exact provenance.
+	var finishes := PackedByteArray()
+	finishes.resize(region.get_area())
 	for y: int in region.size.y:
-		var offset := ((region.position.y+y)*extent.x+region.position.x)*2
-		for x: int in region.size.x*2:
-			crop[y*region.size.x*2+x] = plane[offset+x]
+		var offset := ((region.position.y+y)*extent.x+region.position.x)*Baseline.STRIDE
+		for x: int in region.size.x:
+			var at := y*region.size.x+x
+			crop.encode_u16(at*2,plane.decode_u16(offset+x*Baseline.STRIDE))
+			finishes[at] = plane[offset+x*Baseline.STRIDE+2]
 	var hash := HashingContext.new()
 	hash.start(HashingContext.HASH_SHA256)
 	hash.update(crop)
@@ -61,9 +67,11 @@ static func capture(wb: Control, region: Rect2i) -> Dictionary:
 		"source_region":[0,0,region.size.x,region.size.y],"source_rectangles":[],
 		"source_provenance":{"kind":"native-material-occupancy-crop-v1","encoding":"uint16-le-row-major",
 			"source_commit":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+			"source_finish8_base64":Marshalls.raw_to_base64(finishes) if finishes.count(0) != finishes.size() else "",
+			"source_encoding":Baseline.ENCODING,
 			"source_world_generation":captured.generation,"capture_token":token,
 			"original_extent":[extent.x,extent.y],
 			"original_region":[region.position.x,region.position.y,region.size.x,region.size.y],
 			"whole_plane_sha256":staged.baseline.sha256,"crop_sha256":hash.finish().hex_encode(),
 			"native_boundary_usec":captured.get("native_boundary_usec",0),
-			"scope":"Stored material identities only; actor masks, cell conditions and evolved physical state are not copied."}}}
+			"scope":"Geometry uses stored IDs only. Finishes stay in provenance. Actor masks and evolving physical state are excluded."}}}

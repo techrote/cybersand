@@ -151,12 +151,12 @@ func _start_error(region: Rect2i) -> String:
 	var shape := PackedByteArray()
 	shape.resize(region.get_area())
 	if not flat.is_empty() or not generated.is_empty():
-		if (not flat.is_empty() and flat.size() != extent.x*extent.y*2) \
+		if (not flat.is_empty() and flat.size() != extent.x*extent.y*3) \
 				or (not generated.is_empty() and generated.size() != extent.x*extent.y):
 			return "The starting layer cannot be verified."
 		for i: int in shape.size():
 			var k := (region.position.y+i/region.size.x)*extent.x+region.position.x+i%region.size.x
-			shape[i] = int(flat.decode_u16(k*2) != 0) if not flat.is_empty() else int(generated[k] != 0)
+			shape[i] = int(flat.decode_u16(k*3) != 0) if not flat.is_empty() else int(generated[k] != 0)
 	# Pathological histories can paint the entire crop thousands of times.
 	# Cap the synchronous replay at PAINT's bounded capture workload.
 	var remaining := int(_bench.paint_editor.MAX_CELLS)

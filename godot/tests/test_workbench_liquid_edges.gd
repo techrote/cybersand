@@ -418,8 +418,14 @@ func edge_case(side: int, negative: bool) -> void:
 	require(panel.message.contains("outside") or panel.message.contains("halo"),"reported out-of-canvas material")
 	await click(button_named("Details"))
 	generation = host.last_uploaded_world_generation
-	if not await pick(panel._roster,panel.Fleet.index_for_id("midge")+1): return
-	if not await until(func() -> bool: return host.pending_microscenario_apply.is_empty() and panel.pilot_slot>=0 and uploaded_after(generation),"same-solver actor edit after edge transport"): return
+	# The standard roster now selects installed bodies. Place the model
+	# through the production toolbar before choosing its authored instance.
+	if not await pick(panel._model,panel._model_ids.find("midge")): return
+	await click(button_named("Place at X/Y"))
+	if not await until(func() -> bool: return host.pending_microscenario_apply.is_empty() and panel.selected_id()>0 and uploaded_after(generation),"same-solver actor edit after edge transport"): return
+	var placed: int = panel.selected_id()
+	if not await pick(panel._roster,panel._roster.get_item_index(placed)): return
+	if not require(panel.pilot_id()==placed and panel.pilot_slot>=0,"installed roster pilots the exact placed aircraft"): return
 	var second := receipt()
 	require(active_water()=="pressure_flow_v1" and second.get("preserved_halo_visible_water",0)==first.preserved_halo_visible_water,"healthy actor edit retains native policy and halo")
 	require(panel.applied.edits.size()>0 and host.image.get_pixelv(rock).r8==58,"starting recipe and live painted terrain survived")

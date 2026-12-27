@@ -62,8 +62,8 @@ Outcome Coordinator::microfragment_domain() const {
     // Water state is not universally observed by the dry mutation witness.
     const auto quantities=world_->quantity_ledger();
     for (std::size_t m=1;m<kQuantityMaterialSlots;++m)
-        if (m!=static_cast<std::uint8_t>(Material::Wall) &&
-            m!=static_cast<std::uint8_t>(Material::RedBrick) &&
+        if (m!=static_cast<std::uint16_t>(Material::Wall) &&
+            m!=static_cast<std::uint16_t>(Material::RedBrick) &&
             quantities.material_cells[m]) {
             micro_domain_cache_valid_=false;
             return Outcome::Unsupported;

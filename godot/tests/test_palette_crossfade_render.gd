@@ -14,8 +14,14 @@ const FIXTURE_VERSION := "palette-bounded-crossfade-v4-absorption"
 const PROGRAM_SHA256 := "6ab9c18f2f2993eda7c552b86a28d639a70fb03e0ffdfb2ae070da5c587bb60d"
 const CUMULATIVE_PROGRAM_SHA256 := "95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a"
 const EXPANSION_PROGRAM_SHA256 := "ac144b9333e82a5bc90f3f5e9f94d1870c7564db5cc66768b4b9ff9fa1b814c3"
+const DISTRICT_PROGRAM_SHA256 := "e5454cff984d9ea2363e21cafae3d82857ca70fe6558e3dc5e9790c8907b08e5"
+# District's first 238 rows, extended with neutral instructions except
+# the eight workshop lights (239, 243, 244, 249 through 253). The second
+# page is neutral in this program. All 512 rows are exercised on the GPU.
+const KILN_PROGRAM_SHA256 := "57b6be6e0af69d8a63f624d3c66f98dedc3b2272065fe6f324523194a2be6c31"
 const LEGACY_PREFIX_SHA256 := "027659524fc61843b0d38ce7ce963a891f12d7b48a64a2aa1204b7d15d114389"
-const PROBE_SIZE := Vector2i(16, 256)
+const PROGRAM_ROWS := 512 if CyberMaterialAppearanceLut.MATERIAL_COUNT == 310 else 256
+const PROBE_SIZE := Vector2i(16, PROGRAM_ROWS)
 const PROGRAM_PROBE_CODE := """shader_type canvas_item;
 render_mode unshaded;
 uniform sampler2D program_pixels : filter_nearest, repeat_disable;
@@ -36,6 +42,7 @@ render_mode unshaded;
 uniform sampler2D expected_pixels : filter_nearest, repeat_disable;
 void fragment() { COLOR = texture(expected_pixels, UV); }
 """
+var probe_code := PROGRAM_PROBE_CODE.replace("256.0", "512.0") if PROGRAM_ROWS == 512 else PROGRAM_PROBE_CODE
 var assertions := 0
 var failures := 0
 var bounded: Shader
@@ -88,7 +95,7 @@ func _base_colour(material_id: int, condition: int) -> Color:
 	return rgb
 
 func _textures() -> void:
-	var lut := Image.create_empty(64, 256, false, Image.FORMAT_RGBA8)
+	var lut := Image.create_empty(64, PROGRAM_ROWS, false, Image.FORMAT_RGBA8)
 	# Edit the canonical CPU image before upload. ANGLE's texture readback
 	# clamps HDR flair tags, even when the returned Image format is RGBAH.
 	canonical_program = CyberMaterialAppearanceLut.create_program_image()
@@ -104,7 +111,13 @@ func _textures() -> void:
 		235:
 			program_registration = "expansion-235"
 			registered_program_sha256 = EXPANSION_PROGRAM_SHA256
-	_expect(canonical_program.get_size() == Vector2i(4, 256) and canonical_program.get_format() == Image.FORMAT_RGBAH,
+		238:
+			program_registration = "district-238"
+			registered_program_sha256 = DISTRICT_PROGRAM_SHA256
+		310:
+			program_registration = "kiln-310"
+			registered_program_sha256 = KILN_PROGRAM_SHA256
+	_expect(canonical_program.get_size() == Vector2i(4, PROGRAM_ROWS) and canonical_program.get_format() == Image.FORMAT_RGBAH,
 		"canonical program is not the registered HDR image")
 	_expect(_bytes_sha256(canonical_program.get_data()) == registered_program_sha256
 		and _bytes_sha256(canonical_program.get_data().slice(0,132*32)) == LEGACY_PREFIX_SHA256,
@@ -112,7 +125,7 @@ func _textures() -> void:
 	_expect(canonical_program.get_pixel(3, 2).a == 33.0 and canonical_program.get_pixel(3, 3).a == 29.0,
 		"canonical Sand/Water HDR flair tags differ")
 	var commands: Image = canonical_program.duplicate()
-	for material_id: int in range(256):
+	for material_id: int in range(PROGRAM_ROWS):
 		for x: int in range(64):
 			lut.set_pixel(x, material_id, COLOURS[material_id % COLOURS.size()])
 		var flair: float = commands.get_pixel(3, material_id).a
@@ -142,7 +155,7 @@ func _save_program_bytes(image: Image, label: String) -> Dictionary:
 	handle.store_buffer(image.get_data())
 	handle.close()
 	return {"file":label+".rgba16f", "sha256":FileAccess.get_sha256(path),
-		"bytes":image.get_data().size(), "size":[4,256], "format":image.get_format()}
+		"bytes":image.get_data().size(), "size":[4,PROGRAM_ROWS], "format":image.get_format()}
 
 func _program_scalar(image: Image, x: int, y: int) -> float:
 	var command: Color = image.get_pixel(x / 4, y)
@@ -168,7 +181,7 @@ func _probe_program(texture: Texture2D, role: String) -> Dictionary:
 	viewport.use_hdr_2d = true
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var probe_shader := Shader.new()
-	probe_shader.code = PROGRAM_PROBE_CODE
+	probe_shader.code = probe_code
 	var material := ShaderMaterial.new()
 	material.shader = probe_shader
 	material.set_shader_parameter("program_pixels", texture)
@@ -204,7 +217,7 @@ func _program_probes() -> Dictionary:
 	_expect(bound_program != null and _texture_identity(bound_program) == _texture_identity(program), "no actual production program binding retained")
 	var positive: Dictionary = await _probe_program(bound_program, "production_bound")
 	var clamped: Image = edited_program.duplicate()
-	for y: int in range(256):
+	for y: int in range(PROGRAM_ROWS):
 		var command := clamped.get_pixel(3, y)
 		command.a = minf(command.a, 1.0)
 		clamped.set_pixel(3, y, command)
@@ -222,9 +235,9 @@ func _program_probes() -> Dictionary:
 	_expect(sand_error > TOLERANCE and water_error > TOLERANCE, "clamped Sand/Water HDR tags were not independently rejected")
 	_expect(_bytes_sha256(canonical_program.get_data()) == registered_program_sha256 and _bytes_sha256(edited_program.get_data()) == edited_sha
 		and _texture_identity(bound_program) == _texture_identity(program), "program inputs changed during probe retention")
-	return {"schema":"palette-program-gpu-inputs-v1", "registration":program_registration, "scalar_count":4096, "flair_scale":64,
+	return {"schema":"palette-program-gpu-inputs-v1", "registration":program_registration, "scalar_count":PROBE_SIZE.x * PROBE_SIZE.y, "flair_scale":64,
 		"canonical":canonical_bytes, "edited":edited_bytes, "production_bindings":program_bindings,
-		"probe_shader_sha256":PROGRAM_PROBE_CODE.sha256_text(), "positive":positive.receipt, "negative":negative.receipt,
+		"probe_shader_sha256":probe_code.sha256_text(), "positive":positive.receipt, "negative":negative.receipt,
 		"positive_max_error":positive_error, "negative_control_max_error":clamped_error,
 		"negative_rejection_max_error":rejection_error, "sand_rejection_error":sand_error, "water_rejection_error":water_error}
 
@@ -264,7 +277,7 @@ func _draw(current: Image, previous: Image, blend: float,
 			"view_rect_uv":Vector4(0, 0, 1, 1), "camera_origin_px":Vector2(camera),
 			"player_origin_px":Vector2(-1000, -1000), "condition_projection_enabled":0.0,
 			"snapshot_blend":blend, "presentation_time_override":3.0, "growth_decor":0.0,
-			"vapour_trail_strength":0.0, "material_lut_size":Vector2(64, 256)}
+			"vapour_trail_strength":0.0, "material_lut_size":Vector2(64, PROGRAM_ROWS)}
 		for key: String in values:
 			material.set_shader_parameter(key, values[key])
 		material.set_shader_parameter("current_world_texture", texture)

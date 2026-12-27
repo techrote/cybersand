@@ -380,9 +380,9 @@ func readback() -> Dictionary:
 	if world.has_failed(): return {"ok":false,"error":"Native experiment is quarantined; partial state is not reported as successful."}
 	var tick: int = int(world.get_tick_index())
 	if _readback_tick == tick: return _readback.duplicate(true)
-	# get_cells() is a copied native material-ID buffer, not GPU colour inference.
+	# Count the full display IDs. R8 is only an occupancy buffer on wide worlds.
 	# This owner has no body masks. The detailed point probe uses stored_cell APIs.
-	var cells: PackedByteArray = world.get_cells()
+	var cells: Variant = world.get_cells16() if world.has_method("get_cells16") else world.get_cells()
 	if cells.size() != Contract.SIDE * Contract.SIDE:
 		return {"ok":false,"error":"Native material readback has an unexpected extent."}
 	var counts: Dictionary = {}

@@ -338,6 +338,20 @@ func _move_button(caption: String, parent: Control) -> void:
 	if _buttons.has(caption): _move(_buttons[caption], parent)
 
 
+# Budget the two quick-action rows in units of the current font size.
+# A third row crowds the boat instruments and expanded shelf off short
+# windows. Keep the same buttons, shortcuts and focus order at both widths.
+func fit_quick_caption(button: Button, short_text: String) -> void:
+	var full := button.text
+	var fit := func() -> void:
+		if quick_actions.size.x <= 0: return
+		var narrow := quick_actions.size.x < 72 * button.get_theme_font_size("font_size")
+		button.text = short_text if narrow else full
+	quick_actions.resized.connect(fit)
+	button.theme_changed.connect(fit)
+	fit.call()
+
+
 func _fit_shelf() -> void:
 	if not is_instance_valid(wb) or not is_instance_valid(tabs): return
 	var available: float = wb.get_viewport_rect().size.y
@@ -391,6 +405,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func finish_mount() -> void:
 	_lab_controls.append(wb._flight_lab_button)
 	_lab_controls.append(wb._flight_view_button)
+	wb._flight_lab_button.tooltip_text = "Flight & Wind Lab"
+	fit_quick_caption(stop_button,"Stop")
+	fit_quick_caption(commands_button,"Find")
+	fit_quick_caption(compose_button,"Scene")
+	fit_quick_caption(wb._flight_lab_button,"Flight Lab…")
 	_apply_theme()
 
 	# Restore interface preferences independently of optional diagnostics.

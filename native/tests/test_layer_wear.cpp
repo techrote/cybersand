@@ -31,6 +31,7 @@ Scene town() {
 }
 struct Seen { std::vector<std::uint8_t> layer; std::size_t pieces = 0, steps = 0; };
 void apply(Seen& seen, const LayerWear::Change& c) {
+    CHECK(c.pieces.size() == c.flights.size());
     std::size_t from = 0;
     for (const auto& p : c.patches) for (std::int32_t y = 0; y < p.height; ++y) for (std::int32_t x = 0; x < p.width * 2; ++x)
         seen.layer[(static_cast<std::size_t>(p.y + y) * W + static_cast<std::size_t>(p.x)) * 2U + static_cast<std::size_t>(x)] = c.cells[from++];
@@ -111,6 +112,50 @@ int main() {
         now.solid(200, 60, 96, 180, false);
         for (int i = 0; i < 200; ++i) apply(seen, wear.step(now.tiles, 64U));
         CHECK(left(seen, 208, 68, 80, 80) == 0U);
+    }
+    { // A glass panel falls as a whole, with an estimate for the landing on
+      // the shelf. Removing the shelf changes that cue, never the play cells.
+        auto house = drawn;
+        house.wall(56, 80, 16, 16, 71);
+        for (bool shelf : {true, false}) {
+            LayerWear wear; CHECK(wear.begin(W, H, house.tiles, house.layer, {}));
+            auto now = house;
+            if (!shelf) now.solid(48, 144, 80, 8, false);
+            const auto play = now.tiles;
+            wear.hit(64, 88, 7.F);
+            const auto& c = wear.step(now.tiles, 4U);
+            CHECK(c.pieces.size() == 1U && c.flights.size() == 1U);
+            if (!c.pieces.empty() && !c.flights.empty()) {
+                CHECK(c.pieces[0].width == 16 && c.pieces[0].height == 16);
+                CHECK(c.flights[0].material == 71U && c.flights[0].drop == (shelf ? 48U : 144U));
+            }
+            CHECK(now.tiles == play);
+        }
+    }
+    { // The last few pixels of a pendant lamp are decoration too.
+        auto hall = drawn;
+        hall.wall(48, 68, 80, 172, 0);
+        hall.wall(49, 80, 2, 1, 79);
+        LayerWear wear; CHECK(wear.begin(W, H, hall.tiles, hall.layer, {}));
+        auto now = hall; now.solid(40, 60, 96, 180, false);
+        Seen seen{hall.layer};
+        apply(seen, wear.step(now.tiles, 24U));
+        CHECK(left(seen, 49, 80, 2, 1) == 0U);
+    }
+    { // A sign attaches through the masonry plane. The vista alone
+      // does not turn a remote drawing into a breakable wall.
+        auto sign = drawn;
+        sign.wall(48, 68, 80, 172, 0);
+        sign.wall(80, 96, 16, 8, 77);
+        sign.wall(344, 96, 16, 8, 77);
+        const auto sky = std::vector<std::uint8_t>(W * H * 2U, 40);
+        const std::array<std::span<const std::uint8_t>, 2> behind{drawn.layer, sky};
+        LayerWear wear; CHECK(wear.begin(W, H, sign.tiles, sign.layer, {}, behind));
+        auto now = sign; now.solid(0, 0, W, H, false);
+        Seen seen{sign.layer};
+        apply(seen, wear.step(now.tiles, 1000U));
+        CHECK(left(seen, 80, 96, 16, 8) == 0U);
+        CHECK(left(seen, 344, 96, 16, 8) == 128U);
     }
     { // Refused rather than misread.
         LayerWear wear; CHECK(!wear.begin(W, H, drawn.tiles, std::span(drawn.layer).first(100), {})); CHECK(!wear.ready());

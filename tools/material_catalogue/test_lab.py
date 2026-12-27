@@ -48,7 +48,7 @@ class LabTests(unittest.TestCase):
                 self.assertEqual(changes, [])
 
     def test_invalid_template_identity_is_not_coerced(self):
-        for material_id in (0, 10, -1, compiler.CURRENT_MATERIAL_COUNT, 255, True, 2.0, "2", None):
+        for material_id in (0, 10, -1, compiler.CURRENT_MATERIAL_COUNT, 65535, True, 2.0, "2", None):
             with self.subTest(material=repr(material_id)), self.assertRaises(lab.LabError):
                 lab.create_candidate(material_id)
 
@@ -280,7 +280,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual((self.directory / "preset.json").read_bytes(), (self.directory / "preset2.json").read_bytes())
 
     def test_reusable_example_presets_validate_against_the_same_source(self):
-        fixtures = lab.ROOT / "materials/catalogue/fixtures/expansion-23"
+        fixtures = lab.ROOT / "materials/catalogue/fixtures/kiln-27"
         powder = lab.import_candidate(fixtures / "lab-synthetic-powder-v1.json")
         quench = lab.import_candidate(fixtures / "lab-zero-threshold-quench-v1.json")
         self.assertEqual(powder["candidate"]["target_id"], compiler.SYNTHETIC_MATERIAL_ID)
@@ -293,6 +293,64 @@ class LabTests(unittest.TestCase):
                 imported = lab.import_candidate(fixtures / name)
                 self.assertEqual(imported["candidate"]["source_catalogue_sha256"], powder["candidate"]["source_catalogue_sha256"])
                 self.assertEqual(imported["state"], "validated_candidate")
+
+    def test_expansion_examples_keep_their_edits_without_reusing_the_powder_slot(self):
+        fixtures = lab.ROOT / "materials/catalogue/fixtures"
+        prior = sorted((fixtures / "expansion-23").glob("lab-*.json"))
+        self.assertEqual(len(prior), 6)
+        for path in prior:
+            with self.subTest(fixture=path.name):
+                with self.assertRaisesRegex(lab.LabError, "different catalogue"):
+                    lab.import_candidate(path)
+                expected = lab.read_json(path)["candidate"]
+                expected["source_catalogue_sha256"] = lab.digest(lab.baseline())
+                if path.name == "lab-synthetic-powder-v1.json":
+                    # ID 235 is now Alloy Filings. Rehashing cannot assign it to Sand.
+                    self.assertEqual(expected["target_id"], 235)
+                    self.refuse(expected, "retain the template identity")
+                    expected["target_id"] = expected["descriptor"]["id"] = compiler.SYNTHETIC_MATERIAL_ID
+                    expected["name"] = expected["name"].replace("isolated235", "isolated310")
+                current = lab.read_json(fixtures / "kiln-27" / path.name)
+                self.assertEqual(current["candidate"], expected)
+                self.assertEqual(current["digest"], lab.digest(expected))
+
+    def test_district_examples_require_reconciliation_for_both_id_pages(self):
+        fixtures = lab.ROOT / "materials/catalogue/fixtures"
+        prior = sorted((fixtures / "district-27").glob("lab-*.json"))
+        self.assertEqual(len(prior), 6)
+        for path in prior:
+            with self.subTest(fixture=path.name):
+                with self.assertRaisesRegex(lab.LabError, "different catalogue"):
+                    lab.import_candidate(path)
+                expected = lab.read_json(path)["candidate"]
+                expected["source_catalogue_sha256"] = lab.digest(lab.baseline())
+                if path.name == "lab-synthetic-powder-v1.json":
+                    self.assertEqual(expected["target_id"], 238)
+                    self.refuse(expected, "retain the template identity")
+                    expected["target_id"] = expected["descriptor"]["id"] = compiler.SYNTHETIC_MATERIAL_ID
+                    expected["name"] = expected["name"].replace("isolated238", "isolated310")
+                current = lab.read_json(fixtures / "kiln-27" / path.name)
+                self.assertEqual(current["candidate"], expected)
+                self.assertEqual(current["digest"], lab.digest(expected))
+
+    def test_workshop_examples_do_not_repurpose_fireclay_as_a_synthetic_powder(self):
+        fixtures = lab.ROOT / "materials/catalogue/fixtures"
+        prior = sorted((fixtures / "workshop-27").glob("lab-*.json"))
+        self.assertEqual(len(prior), 6)
+        for path in prior:
+            with self.subTest(fixture=path.name):
+                with self.assertRaisesRegex(lab.LabError, "different catalogue"):
+                    lab.import_candidate(path)
+                expected = lab.read_json(path)["candidate"]
+                expected["source_catalogue_sha256"] = lab.digest(lab.baseline())
+                if path.name == "lab-synthetic-powder-v1.json":
+                    self.assertEqual(expected["target_id"], 302)
+                    self.refuse(expected, "retain the template identity")
+                    expected["target_id"] = expected["descriptor"]["id"] = compiler.SYNTHETIC_MATERIAL_ID
+                    expected["name"] = expected["name"].replace("isolated302", "isolated310")
+                current = lab.read_json(fixtures / "kiln-27" / path.name)
+                self.assertEqual(current["candidate"], expected)
+                self.assertEqual(current["digest"], lab.digest(expected))
 
     def test_megaflora001_examples_refuse_cross_catalogue_reinterpretation(self):
         fixtures = lab.ROOT / "materials/catalogue/fixtures/megaflora-001"
@@ -579,6 +637,17 @@ runpy.run_path({str(script)!r},run_name='__main__')
                 self.assertFalse(observed["world_simulation"])
                 self.assertFalse(observed["runtime_active"])
 
+    def test_native_workshop_endpoints_preserve_both_identity_bytes(self):
+        probe = {"source": 256, "target": 301, "roll": 255}
+        result = lab.compile_test(lab.create_candidate(301), diagnostic=probe)
+        observed = result["receipt"]["observed"]
+        self.assertEqual(observed["candidate_material"]["id"], 301)
+        self.assertEqual(observed["candidate_material"]["name"], "flood-patch")
+        self.assertTrue(observed["candidate_material"]["hard_surface"])
+        for key, value in probe.items():
+            self.assertEqual(observed["diagnostic"][key], value)
+        self.assertEqual(observed["diagnostic"]["status"], "no_matching_rule")
+
     def test_native_generated_powder_consumes_appearance_and_explicit_capabilities(self):
         candidate = lab.create_candidate(2, synthetic=True)
         candidate["descriptor"]["density"] = 1337
@@ -736,6 +805,7 @@ runpy.run_path({str(script)!r},run_name='__main__')
         original_root = lab.ROOT
         fragments = (
             "native/src/world_base_kernels.inc",
+            "native/src/world_compound_kernels.inc",
             "native/src/world_pair_reaction.inc",
             "native/src/world_rule_prelude.inc",
             "native/src/world_water_rule.inc",

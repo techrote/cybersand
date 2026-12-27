@@ -73,6 +73,22 @@ class UnitTests(unittest.TestCase):
                     self.assertIn(dependency, hashes, (name, dependency))
                     self.assertTrue((staged / dependency).is_file(), (name, dependency))
 
+    def test_portable_viewer_uses_the_same_appearance_inputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source"
+            portable = Path(tmp) / "preview"
+            hashes = launcher.make_project(source)
+            copies = launcher.make_project(portable, sources=source, portable=True)
+            self.assertIn("scripts/workbench_stock.gd", copies)
+            self.assertEqual(hashes, copies)
+            project = (portable / "project.godot").read_text(encoding="utf-8")
+            self.assertIn('run/main_scene="res://tools/world_art_preview.tscn"', project)
+            self.assertIn('renderer/rendering_method="forward_plus"', project)
+            self.assertFalse((portable / "addons").exists())
+            (source / "scripts/workbench_stock.gd").unlink()
+            with self.assertRaisesRegex(FileNotFoundError, "workbench_stock"):
+                launcher.make_project(Path(tmp) / "incomplete", sources=source, portable=True)
+
     def test_collection_order_matches_the_godot_viewer(self):
         source = (ROOT / "godot/tools/world_art_preview.gd").read_text(encoding="utf-8")
         block = source.split("const COLLECTION_ORDER = [", 1)[1].split("]", 1)[0]

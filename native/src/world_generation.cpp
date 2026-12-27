@@ -193,7 +193,7 @@ void hash_selection(std::uint64_t& h, const ThemeSelection& selection) {
 }
 std::uint64_t payload_hash(const std::vector<Material>& cells) noexcept {
     auto h = kFnv;
-    for (const auto m : cells) h = (h ^ static_cast<std::uint8_t>(m)) * UINT64_C(1099511628211);
+    for (const auto m : cells) h = (h ^ static_cast<std::uint16_t>(m)) * UINT64_C(1099511628211);
     return h;
 }
 std::uint64_t receipt_hash(const ChunkResult& result) noexcept {

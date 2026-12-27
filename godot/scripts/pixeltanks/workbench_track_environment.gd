@@ -41,7 +41,10 @@ static func capture(world: Object, extent: Vector2i, sample: Dictionary, generat
 		if not pose.is_finite() or offset < 0 or offset + 3 >= geometry.size(): return {}
 		var rect := _region(pose, geometry[offset + 2], extent)
 		if not rect.has_area() or rect.size.x > MAX_SIDE or rect.size.y > MAX_SIDE: return {}
-		var cells: PackedByteArray = world.workbench_track_surface_crop(rect.position,rect.size)
+		# Friction and load need the actual ID, including stocks above 255.
+		var cells: Variant = world.workbench_track_surface_crop16(rect.position,rect.size) \
+			if world.has_method("workbench_track_surface_crop16") else world.workbench_track_surface_crop(rect.position,rect.size)
+		if not (cells is PackedInt32Array or cells is PackedByteArray): return {}
 		if cells.size() != rect.get_area(): return {}
 		results[index] = {"rect":rect,"cells":cells,"pose":pose,"world_generation":generation,
 			"revision":int(world.revision),"tick":int(world.tick_index),"session":sample.session,
@@ -51,7 +54,7 @@ static func capture(world: Object, extent: Vector2i, sample: Dictionary, generat
 
 
 static func matches(frame: Variant, member: Dictionary, pose: Transform2D, packet: Dictionary, serial: int) -> bool:
-	if not frame is Dictionary or not frame.get("rect") is Rect2i or not frame.get("cells") is PackedByteArray \
+	if not frame is Dictionary or not frame.get("rect") is Rect2i or not (frame.get("cells") is PackedByteArray or frame.get("cells") is PackedInt32Array) \
 			or not packet.get("sample_tick") is int or not frame.get("tick") is int \
 			or not frame.get("revision") is int or not frame.get("world_generation") is int:
 		return false
@@ -71,7 +74,7 @@ static func probe(frame: Dictionary, from: Vector2, to: Vector2) -> Dictionary:
 	var length := delta.length()
 	if not from.is_finite() or not to.is_finite() or length <= 0.0 or length > MAX_RAY: return {}
 	var rect: Rect2i = frame.rect
-	var cells: PackedByteArray = frame.cells
+	var cells: Variant = frame.cells
 	var stride := rect.size.x
 	var steps := maxi(1, ceili(length * 2.0))
 	for step: int in range(steps + 1):

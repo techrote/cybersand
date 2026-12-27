@@ -33,6 +33,8 @@ var _button: CheckButton
 var _bar: PanelContainer
 var _status: Label
 var _shown := []
+var _supports: Control
+var _inspect: Button
 
 
 func mount(bench: Control) -> void:
@@ -188,18 +190,26 @@ func world_input(event: InputEvent) -> bool:
 
 # ---- the switch, and a small bar while it is on
 
+func caption() -> String:
+	if awake and wanted: return "Breakable · live"
+	return "Breakable…" if wanted else "Breakable"
+
+
 func _dress() -> void:
 	if _button == null and is_instance_valid(wb.workspace_layout) and is_instance_valid(wb.workspace_layout.quick_actions):
 		_button = CheckButton.new()
 		_button.name = "Breakable"
 		_button.text = "Breakable"
 		_button.focus_mode = Control.FOCUS_NONE
-		_button.tooltip_text = "Everything solid carries its load and can break, on any map. It stays on for the maps you open next. Off restores this map as drawn."
+		_button.tooltip_text = "Everything solid carries its load and can break, on any map. Each curated map offers its own default or your current mode. Off restores this map as drawn."
 		_button.toggled.connect(func(on: bool) -> void: if on != wanted: want(on))
 		wb.workspace_layout.quick_actions.add_child(_button)
-	if _button != null: _button.set_pressed_no_signal(wanted)
+	if _button != null:
+		_button.text = caption()
+		_button.set_pressed_no_signal(wanted)
 	if _bar == null and awake: _build()
 	if _bar == null: return
+	if _supports != null: _supports.visible = awake and _inspect.button_pressed and not _busy_elsewhere()
 	_bar.visible = awake and not _busy_elsewhere()
 	if not _bar.visible: return
 	var loose: int = ctl().material._frame.get("shards",[]).filter(func(s: Dictionary) -> bool: return s.get("has_body",false)).size()
@@ -207,6 +217,10 @@ func _dress() -> void:
 	if now == _shown: return
 	_shown = now
 	_status.text = "%d loose   %d broken" % [loose,ctl().gave]+("   held: "+ctl().fault if not ctl().fault.is_empty() else "")
+
+
+func controls_ready() -> bool:
+	return wanted and awake and is_instance_valid(_bar) and _bar.is_visible_in_tree()
 
 
 func _build() -> void:
@@ -251,5 +265,16 @@ func _build() -> void:
 		back_walls = on
 		if awake: ctl().back_walls(on))
 	row.add_child(walls)
+	_inspect = Button.new()
+	_inspect.text = "Supports"
+	_inspect.toggle_mode = true
+	_inspect.focus_mode = Control.FOCUS_NONE
+	_inspect.tooltip_text = "Sample fixed Play cells and outline loose bodies. Thin marks flag geometry. Use Test copy to see what actually holds. Toggle for a fresh comparison."
+	_inspect.toggled.connect(func(on: bool) -> void:
+		if on and _supports == null:
+			_supports = preload("res://scripts/workbench_support_view.gd").new()
+			_supports.mount(self)
+		if _supports != null: _supports.visible = on)
+	row.add_child(_inspect)
 	_status = Label.new()
 	row.add_child(_status)

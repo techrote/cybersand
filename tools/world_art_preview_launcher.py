@@ -50,6 +50,7 @@ FILES = (
     "scripts/palette_compact_program.gd",
     "scripts/material_appearance_lut.gd",
     "scripts/material_finish.gd",
+    "scripts/workbench_stock.gd",  # MaterialFinish paints these substrate rows into the shared LUT.
     "shaders/material_palette.gdshader",
     "shaders/material_emission.gdshader",
     "shaders/glow_composite.gdshader",
@@ -82,10 +83,12 @@ renderer/rendering_method.mobile="gl_compatibility"
 DEFAULT_REVISION_LABEL = "unverified external design source"
 
 
-def make_project(destination: Path) -> dict[str, str]:
+def make_project(destination: Path, *, sources: Path | None = None, portable: bool = False) -> dict[str, str]:
+    """Stage one dependency set for the CLI viewer and the release player."""
+    sources = GODOT if sources is None else sources
     hashes = {}
     for name in FILES:
-        source = GODOT / name
+        source = sources / name
         if not source.is_file():
             raise FileNotFoundError(f"Missing source file: {source}")
         target = destination / name
@@ -95,7 +98,13 @@ def make_project(destination: Path) -> dict[str, str]:
         if hashlib.sha256(target.read_bytes()).hexdigest() != original_hash:
             raise OSError(f"Copied source differs: {name}")
         hashes[name] = original_hash
-    (destination / "project.godot").write_text(PROJECT, encoding="utf-8")
+    project = PROJECT
+    if portable:
+        # Release templates launch a main scene and have no editor class scan.
+        project = project.replace("[application]", '[application]\nrun/main_scene="res://tools/world_art_preview.tscn"')
+        project = project.replace('renderer/rendering_method="gl_compatibility"',
+                                  'renderer/rendering_method="forward_plus"')
+    (destination / "project.godot").write_text(project, encoding="utf-8")
     return hashes
 
 

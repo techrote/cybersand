@@ -367,7 +367,16 @@ static func _job(task: Dictionary, brief: String, reply: String) -> Dictionary:
 
 
 ## Everything needed for one ordinary start: {setup, document, report}.
+# One private recipe per running desktop process. Never cache a World,
+# mutable editor document, or session Water. The script owns its lifetime.
+static var _recipe := {}
+
 static func make(policy: PackedInt32Array) -> Dictionary:
+	var main := OS.get_thread_caller_id() == OS.get_main_thread_id()
+	if main and not _recipe.is_empty():
+		var start := _recipe.duplicate(true)
+		start.setup.liquid_policy = Array(policy)
+		return start
 	var kit := Kit.new(EXTENT, DEPTHS, PARALLAX)
 	var data := Setup.fresh(policy, EXTENT)
 	var document := Kit.Layers.default_document(EXTENT)
@@ -375,8 +384,11 @@ static func make(policy: PackedInt32Array) -> Dictionary:
 	var scenery: Script = load("res://scripts/depth/workbench_kettle_scenery.gd")
 	scenery.furnish(kit)
 	document = scenery.light(document)
+	kit.cull_hidden("scripted")
 	kit.finish(data, document)
 	crew(data)
 	for district: Script in scenery.districts(): loose(data, district)
 	jobs(data)
-	return {"setup":data, "document":document, "report":kit.report(), "errors":kit.problems()}
+	var made := {"setup":data, "document":document, "report":kit.report(), "errors":kit.problems()}
+	if main and made.errors.is_empty(): _recipe = made.duplicate(true)
+	return made

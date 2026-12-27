@@ -12,6 +12,8 @@ var host: Node
 var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"lamps":0.0,"still":0.0}         # still: freeze every moving effect, for photographs and tests
 var error := ""
 var frames := 0
+var _tile_world := -1 # render thread, identity of the submitted light field
+var _tile_preview := 0
 var _device: RenderingDevice
 var _shader: RID
 var _pipeline: RID
@@ -137,12 +139,14 @@ func _process(_delta: float) -> void:
 	var planes: Dictionary = host.shared_workbench.strata.presenter.relief_planes() if host.shared_workbench != null and is_instance_valid(host.shared_workbench.strata) and is_instance_valid(host.shared_workbench.strata.presenter) else {}
 	var rear: Array = [RID(),RID(),RID(),RID()]
 	var layers := int(dressed)
+	var preview := source.get_instance_id() if source.has_meta(&"workbench_art_preview") else 0
 	var shift := Vector2.ZERO
 	var dress := Vector2.ZERO
 	for i: int in 2:
 		var plane: Dictionary = planes.get(["scripted","effects"][i],{})
 		if plane.is_empty(): continue
 		rear[i*2] = plane.cells.get_rid()
+		if plane.cells.has_meta(&"workbench_art_preview"): preview = plane.cells.get_instance_id()
 		layers |= 2 if i == 0 else 8
 		if plane.looks != null:
 			rear[i*2+1] = plane.looks.get_rid()
@@ -158,16 +162,16 @@ func _process(_delta: float) -> void:
 	_light = {"lit":_views.lit,"way":_views.way,"window_origin":Vector2(origin),"window_size":Vector2(size_),"ambient":float(settings.ambient),"clock":_clock()} if float(settings.light) > 0.0 and frames > 1 else {}
 	if host.physical_actor_overlay != null: host.physical_actor_overlay.receive_light(_light)      # this frame's window, not the last one's
 	if float(settings.torch) > 0.0: torch = camera+(host.world_view.get_local_mouse_position()-host.view_content_rect().position)/host.view_content_rect().size*cells
-	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,Vector2i((dress+Vector2.ONE*0.5).floor()),torch,settings.duplicate(),_machine_lamps()))
+	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,Vector2i((dress+Vector2.ONE*0.5).floor()),torch,settings.duplicate(),_machine_lamps(),host.last_uploaded_world_generation,preview))
 	frames += 1
 
-func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, size_: Vector2i, extent: Vector2i, layers: int, wall_origin: Vector2i, dress: Vector2i, torch: Vector2, how: Dictionary, carried: PackedFloat32Array) -> void:
+func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, size_: Vector2i, extent: Vector2i, layers: int, wall_origin: Vector2i, dress: Vector2i, torch: Vector2, how: Dictionary, carried: PackedFloat32Array, generation: int, preview: int) -> void:
 	if not _pipeline.is_valid(): return
 	var need := Vector2i(maxi(size_.x,_window.x),maxi(size_.y,_window.y))
 	if need != _window or _targets.is_empty():
 		for key: String in ["cue","lit","way","wall","skin","wall_skin"]:
 			var old: RID = _targets.get(key,RID())
-			_targets[key] = _texture(need+Vector2i.ONE*4 if key.begins_with("wall") else need,RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT if key == "wall" else RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
+			_targets[key] = _texture(need+Vector2i.ONE*4 if key.begins_with("wall") else need,RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT if key in ["wall","way"] else RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
 			_views[key].texture_rd_rid = _targets[key]
 			if old.is_valid(): _device.free_rid(old)          # after the view has let go of it
 			material.set_shader_parameter(key,_views[key])
@@ -175,7 +179,14 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	if not _tiles_ready:
 		for key: String in ["tile_colour","tile_place"]:
 			_targets[key] = _texture(Vector2i(TILES,TILES),RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
+	# Keep easing while playing or panning. A different proposal (or a return
+	# to Current) must not inherit another picture's lamps, even off-camera.
+	var reset := not _tiles_ready or _tile_world != generation or _tile_preview != preview
+	if reset:
+		for key: String in ["tile_colour","tile_place"]:
 			_device.texture_clear(_targets[key],Color(0,0,0,0),0,1,0,1)
+		_tile_world = generation
+		_tile_preview = preview
 		_tiles_ready = true
 	var set_: Array[RDUniform] = []
 	var inputs := [RenderingServer.texture_get_rd_texture(source),RenderingServer.texture_get_rd_texture(looks) if layers & 1 else _blank,RenderingServer.texture_get_rd_texture(lut),_kinds]
@@ -204,7 +215,7 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		var push := PackedInt32Array([origin.x,origin.y,area.x,area.y,extent.x,extent.y,stage,layers]).to_byte_array()
 		push.append_array(PackedFloat32Array([torch.x,torch.y,float(how.torch),float(how.shadow)]).to_byte_array())
 		push.append_array(PackedInt32Array([wall_origin.x,wall_origin.y]).to_byte_array())
-		push.append_array(PackedFloat32Array([0.12 if frames > 3 else 1.0,_clock()]).to_byte_array())
+		push.append_array(PackedFloat32Array([0.12 if frames > 3 and not reset else 1.0,_clock()]).to_byte_array())
 		push.append_array(PackedInt32Array([dress.x,dress.y,0,0]).to_byte_array())
 		_device.compute_list_set_push_constant(list,push,push.size())
 		var across := size_/16+Vector2i.ONE*2 if stage == 1 else area

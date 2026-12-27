@@ -70,7 +70,7 @@ func publish(rows: Array, turn: int = -1) -> void:
 		_rows.append({"id":id,"size":Vector2(width,height),
 			"pose":Transform2D(float(row.rotation),Vector2(float(row.position_x),float(row.position_y))),
 			"sleeping":bool(row.get("sleeping",false))})
-		if not appearance.is_valid() and row.get("render_cells") is PackedByteArray and row.render_cells.size() == width*height*2 and layer.ready_to_draw():
+		if not appearance.is_valid() and row.get("render_cells") is PackedByteArray and row.render_cells.size() == width*height*4 and layer.ready_to_draw():
 			shaded.append(row)
 			continue
 		retained[id] = true

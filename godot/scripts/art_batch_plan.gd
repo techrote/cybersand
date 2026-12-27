@@ -2,6 +2,13 @@ extends RefCounted
 ## Lazy exact geometry; only a native-sized chunk is materialized at a time.
 const SHAPES := ["rectangle","disc","line","pixels","polyline","polygon","airbrush"]
 const Setup = preload("res://scripts/workbench_setup.gd")
+const MATERIAL_COUNT := preload("res://scripts/microscenario_contract.gd").MATERIAL_COUNT
+
+# Geometry knows the serialized catalogue. Only the worker grants native
+# permission, together with the author's explicitly selected destination IDs.
+static func valid_material(id: int) -> bool:
+	return id >= 0 and id < MATERIAL_COUNT and id != 10
+
 var operations: Array = []
 var index := 0
 var cursor := 0
@@ -13,7 +20,7 @@ func configure(value: Variant, bounds: Rect2i) -> bool:
 	for raw: Variant in value:
 		if not raw is Dictionary or raw.get("shape") not in SHAPES: error = "Unknown shape. Choose a shape from Tools."; return false
 		var op: Dictionary = raw.duplicate(true)
-		if not integer(op.get("material")) or int(op.material) not in Setup.MATERIALS: error = "Use a material ID from the workbench paint palette."; return false
+		if not integer(op.get("material")) or not valid_material(int(op.material)): error = "Use a material ID from the workbench paint palette."; return false
 		op.material = int(op.material)
 		var keys: Array = ["x","y","radius"] if op.shape in ["disc","airbrush"] else ["x0","y0","x1","y1"]
 		if op.shape in ["pixels","polyline","polygon"]:

@@ -31,7 +31,7 @@ var _dispatch_guard: Callable
 var _response_owner: Dictionary = {}
 var _last_owned_outcome: Dictionary = {}
 var _finished_serial := -1
-const OWNED_MODES := ["discuss", "propose", "develop", "review", "architecture-proposal"]
+const OWNED_MODES := ["discuss", "propose", "develop", "review", "architecture-proposal", "part-proposal"]
 const MAX_OWNED_REQUEST_BYTES := 2 * 1024 * 1024
 const MAX_OWNED_IMAGE_BYTES := 2 * 1024 * 1024
 var _prepared_assistant: Dictionary = {}

@@ -1,18 +1,34 @@
 {
   "artifact": "godot/tools/gentek_reciprocal",
-  "build_commit": "9ffc170608460e23884e8d2c8da66a946ff1c7e1",
+  "build_commit": "16ee7be3fa915cc972639a6be9b823448f67e1b7",
   "build_context": {
-    "branch": "claude/full-material-authoring-renderer",
-    "host_os": "Linux",
-    "job": "linux",
+    "compiler": "GCC 13.3.0",
+    "fixture": {
+      "can_apply": false,
+      "cells": 21504,
+      "closure_work_observations": {
+        "frame_work": 436694,
+        "mosaic_work": 1002882,
+        "shared_work": 1078904,
+        "solver_work": 1765216,
+        "still_required": 3,
+        "total_charged_work": 4283696
+      },
+      "compiled_definition_verified": true,
+      "material_plane_sha256": "e39db97fd456bfd2d67a45362f4f03dcd8b2c30dcda748399e6c5ec4850eaf74",
+      "raw_sha256": "59e8dd0c4de0831e56e8eee58f5a00212f7f99b417c5c26c8a62be23e0530a79",
+      "schema": 5,
+      "sparse_failure_diagnostic_flags": {
+        "hard_violations": null,
+        "protected_violations": null
+      },
+      "status": "blocked"
+    },
+    "host_os": "Ubuntu 24.04 WSL2",
     "machine": "x86_64",
-    "repository": "techrote/cybersand",
-    "run_attempt": 1,
-    "run_id": 51351184438,
-    "source_commit": "9ffc170608460e23884e8d2c8da66a946ff1c7e1",
-    "workflow": ".github/workflows/cumulative-recovery-reciprocal.yml"
+    "source_commit": "16ee7be3fa915cc972639a6be9b823448f67e1b7"
   },
-  "bytes": 1562360,
+  "bytes": 1566792,
   "draft_hold": true,
   "native_definition_inputs_sha256": {
     "native/experiments/gentek_swarm/admission_main.cpp": "fdbf37cf5f3aa73643c036b8b543ef7e42b796f2813f51c57f2a76f3e93fe4c0",
@@ -65,21 +81,21 @@
     "native/experiments/gentek_swarm/tests.cpp": "ad5dea12e3941eab55816d611ab4ca140aba8c18c2d105e3bde64ab98bb69b96",
     "native/include/cybersand/generation_numeric.hpp": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a",
     "native/include/cybersand/generation_spatial.hpp": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2",
-    "native/include/cybersand/material.hpp": "9898e4082df0194ac9ba9552b42f9b40bca041273c334eeac60272240ba9e322",
+    "native/include/cybersand/material.hpp": "0c58372b33315b97b0f837b2cc4b16b5037c5c3ad5ec12a9b1866b71207f3f62",
     "native/src/generation_spatial.cpp": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
   },
-  "native_definition_sha256": "0d1dd6ee6ff637fd348a8a16090d7ff847ce0d6a62d169d003084fe3c7db1189",
-  "native_execution_sha256": "b49b64f84970dfc54edd594f6de2f299db90459bfe127020fe9f86ddad371f1b",
+  "native_definition_sha256": "837b043a150214272969696ffa68ec3352388838da62a762bf047a4aaa3d337b",
+  "native_execution_sha256": "59e8dd0c4de0831e56e8eee58f5a00212f7f99b417c5c26c8a62be23e0530a79",
   "owner_visual_acceptance": "pending",
   "platform": "linux",
   "programme": "GENTEK-SWARM-004-005-MAINLINE",
   "qualification_kind": "source-coherence-renewal",
-  "qualification_programme": "CUMULATIVE-PRODUCTION-ADMISSION-RECOVERY-002-RECIPROCAL-COHERENCE",
-  "qualification_scope": "Existing CLI and eight native suites on the actual target OS; one bounded deterministic fixture repeated exactly. Separate graphical and research admission unchanged.",
+  "qualification_programme": "MATERIAL-WORKSHOP-27",
+  "qualification_scope": "Draft source binding. One island industrial fixture (605, four rounds) executed on Windows and Ubuntu 24.04 WSL2 with identical output. Blocked, Apply refused. No research or production acceptance.",
   "reciprocal_research_acceptance": false,
   "schema": 1,
-  "sha256": "42e11305fc5a1adf86aba0fe94294e62f4f858dcf8b1c7cd2e00f13353b3152a",
-  "source": "9ffc170608460e23884e8d2c8da66a946ff1c7e1",
-  "source_commit": "9ffc170608460e23884e8d2c8da66a946ff1c7e1",
-  "source_tree": "9cfd240eec72a233103f3907c27bcbbe9c230b1f"
+  "sha256": "9e6a85892111db1fcbc35b4714e09614ee29d052ff6a3c7d04be8962d7e9e606",
+  "source": "16ee7be3fa915cc972639a6be9b823448f67e1b7",
+  "source_commit": "16ee7be3fa915cc972639a6be9b823448f67e1b7",
+  "source_tree": "7cf6767f332ad9fec0ab83be15669d0ef7cbf596"
 }

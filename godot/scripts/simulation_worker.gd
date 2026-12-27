@@ -246,7 +246,7 @@ var _world_change_inflight := false
 # GEN-008-FLAT-001: a single owned immutable material readback, retained until
 # the main authoring owner adopts or cancels it. Simulation continues normally;
 # only construction/edit admission is fenced. Never expose the mutable World.
-const MATERIAL_CAPTURE_MAX_BYTES := 8388608*2
+const MATERIAL_CAPTURE_MAX_BYTES := preload("res://scripts/workbench_canvas_limits.gd").MATERIAL_BYTES
 const MATERIAL_CAPTURE_TIMEOUT_USEC := 15000000
 const PIXELBOATS_CHECKPOINT_MAX_BYTES := 512*1024*1024
 const PIXELBOATS_CHECKPOINT_TIMEOUT_USEC := 60000000
@@ -4118,8 +4118,8 @@ func _request_material_capture(expected_generation: int, capacity_bytes: int, ch
 	elif not _workbench_refusal.is_empty(): reason = _workbench_refusal
 	elif checkpoint and (not _paused or not _frame_command_paused):
 		reason = "Pause and freeze the vessel before saving a Pixelboats checkpoint."
-	elif not checkpoint and (capacity_bytes < _workbench_extent.x*_workbench_extent.y*2 or capacity_bytes > MATERIAL_CAPTURE_MAX_BYTES):
-		reason = "Insufficient or unsupported material staging capacity (maximum 16 MiB)."
+	elif not checkpoint and (capacity_bytes < _workbench_extent.x*_workbench_extent.y*3 or capacity_bytes > MATERIAL_CAPTURE_MAX_BYTES):
+		reason = "Insufficient or unsupported material staging capacity (maximum 24 MiB)."
 	if reason.is_empty():
 		_material_capture_sequence += 1
 		_material_capture_request = {"token":_material_capture_sequence,"generation":_world_generation,
@@ -4279,10 +4279,8 @@ func art_take_result() -> Dictionary:
 	_mutex.unlock()
 	return result
 
-const ART_PALETTE = preload("res://scripts/workbench_setup.gd").MATERIALS
-
 func art_queue(points: PackedInt32Array, material: int, scope: Rect2i, protected: Array, epoch: int, allowed: Array = [0,58], approval: Dictionary = {}) -> Dictionary:
-	if points.is_empty() or points.size()%2 != 0 or points.size()/2 > MAX_BRUSH_FOOTPRINT_CELLS or material not in ART_PALETTE or material not in allowed:
+	if points.is_empty() or points.size()%2 != 0 or points.size()/2 > MAX_BRUSH_FOOTPRINT_CELLS or material not in _paint_materials or material not in allowed:
 		return {"status":"refused","reason":"Invalid native chunk","requested":points.size()/2,
 			"changed":0,"unchanged":0,"checked":0,"excluded":0,"refused":points.size()/2,"confirmed":0}
 	_mutex.lock()
@@ -4380,7 +4378,8 @@ func _consume_art() -> void:
 		if int(_world.rigid_body_id_at(x,y)) != 0:
 			excluded += 1
 			continue
-		var before: int = _world.stored_material_at(x,y)
+		# A hand-finished wall is outside the ordinary Empty/plain-wall source policy.
+		var before: int = _world.stored_paint_value_at(x,y) if _world.has_method(&"stored_paint_value_at") else _world.stored_material_at(x,y)
 		if not approval.is_empty() and not bool(approval.get("allow_destructive",false)) and before != 0 and before != int(command.material):
 			refused += 1
 			failure = "Approved construction does not permit replacing occupied material."
@@ -4389,7 +4388,7 @@ func _consume_art() -> void:
 			excluded += 1
 			continue
 		if before != int(command.material): _world.emit_disc(x,y,0,int(command.material))
-		var actual: int = _world.stored_material_at(x,y)
+		var actual: int = _world.stored_paint_value_at(x,y) if _world.has_method(&"stored_paint_value_at") else _world.stored_material_at(x,y)
 		rows.append([x,y,before,actual])
 		if actual != before: changed += 1
 		if actual != int(command.material):
@@ -6485,7 +6484,7 @@ func _publish_failure_snapshot(owner_error: String = "") -> void:
 
 func _take_native_render_snapshot(force_full: bool) -> Dictionary:
 	# Value-only observation seam; ordinary native and publication policy is unchanged.
-	return _world.take_render_snapshot(force_full)
+	return _world.take_render_snapshot(force_full, true)
 
 
 func _observe_render_acknowledgement(_serial: int) -> void:
@@ -6529,7 +6528,7 @@ func _append_native_render_packet(packet: Dictionary) -> void:
 	var extent: Vector2i = _workbench_extent if _workbench_extent != Vector2i.ZERO else \
 		Vector2i(CyberCellWorld.WORLD_WIDTH, CyberCellWorld.WORLD_HEIGHT)
 	if packet_full_refresh:
-		if packet_channels not in [1, 2] or packet_rectangles != PackedInt32Array([
+		if packet_channels not in [1, 2, 4] or packet_rectangles != PackedInt32Array([
 				0, 0, extent.x, extent.y, 0, extent.x * packet_channels]) \
 				or packet_cells.size() != extent.x * extent.y * packet_channels:
 			_pending_render_recovery_required = true
@@ -6544,7 +6543,7 @@ func _append_native_render_packet(packet: Dictionary) -> void:
 		if _pending_render_recovery_required:
 			return
 		var data_offset_base: int = _pending_render_patch_cells.size()
-		var dirty_budget: int = maxi(CyberCellWorld.WORLD_WIDTH * CyberCellWorld.WORLD_HEIGHT, extent.x * extent.y) * 2
+		var dirty_budget: int = maxi(CyberCellWorld.WORLD_WIDTH * CyberCellWorld.WORLD_HEIGHT, extent.x * extent.y) * packet_channels
 		var baseline_metadata: int = RENDER_PATCH_METADATA_STRIDE if _pending_render_baseline_bytes > 0 else 0
 		# Ocean canvases may dirty more than 256 regions. Retain the donor's
 		# finite tile-grid budget and the cumulative one-canvas byte budget.
@@ -6552,7 +6551,7 @@ func _append_native_render_packet(packet: Dictionary) -> void:
 		if _workbench_extent != Vector2i.ZERO:
 			patch_budget = maxi(patch_budget,(extent.x/64+2)*(extent.y/64+2))
 		patch_budget = mini(patch_budget,32768)
-		if packet_channels not in [1, 2] \
+		if packet_channels not in [1, 2, 4] \
 				or (data_offset_base > 0 and packet_channels != _pending_render_channels) \
 				or packet_rectangles.size() % RENDER_PATCH_METADATA_STRIDE != 0 \
 				or data_offset_base - _pending_render_baseline_bytes + packet_cells.size() > dirty_budget \

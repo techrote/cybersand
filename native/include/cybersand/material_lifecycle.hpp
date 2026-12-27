@@ -20,12 +20,48 @@ inline constexpr std::uint16_t kWoodFireLifetime = 48;
 
 // Shared broad Acid kernel (explicit pair reactions retain precedence).
 [[nodiscard]] constexpr bool acid_susceptible(Material target) noexcept {
-    // Glazed Lining is the one building surface Acid cannot eat.
+    // Laboratory glass is deliberately different from ordinary window glass.
     return target != Material::Empty && target != Material::Wall && target != Material::Acid &&
-        target != Material::GlazedLining;
+        target != Material::GlazedLining && target != Material::ChemicalGlass;
 }
-[[nodiscard]] constexpr std::uint8_t acid_remaining(std::uint16_t strength) noexcept {
-    return strength > 24U ? static_cast<std::uint8_t>(strength - 24U) : std::uint8_t{0};
+// An admitted bite has both a contact chance and a cost. The remaining fraction
+// can eat one last cell. Ordinary soft matter retains the original 24-unit law.
+// This is the same compact transaction for grounded and detached material.
+struct Corrosion { std::uint8_t threshold, cost; };
+[[nodiscard]] constexpr Corrosion corrosion(Material target) noexcept {
+    switch (target) {
+    case Material::Fireclay: case Material::KilnShelf: case Material::AshCement:
+    case Material::KilnBrick: case Material::RedBrick: case Material::IndustrialBrick: case Material::Cobblestone:
+    case Material::MossyCobblestone: case Material::WetCobblestone: case Material::TerracottaTile:
+        return {127, 44};
+    case Material::Concrete: case Material::GraniteBlock: case Material::Slate:
+    case Material::TemperedPane: case Material::QuenchTile:
+    case Material::CeramicTile: case Material::Glass: case Material::GlassBlock:
+    case Material::FrostedGlass: case Material::StainedGlass: case Material::DarkGlass:
+        return {63, 72};
+    case Material::StitchPlate: case Material::TripBolt: case Material::FireDoor:
+    case Material::ReinforcedConcrete: case Material::Firebrick: case Material::SteelPlate:
+    case Material::PaintedSteel: case Material::SteelPipe: case Material::CorrugatedSteel:
+    case Material::WroughtIron: case Material::GoldLeaf:
+        return {23, 128};
+    default: return {255, 24};
+    }
+}
+[[nodiscard]] constexpr std::uint8_t acid_remaining(std::uint16_t strength, Material target) noexcept {
+    const auto cost = corrosion(target).cost;
+    return strength > cost ? static_cast<std::uint8_t>(strength - cost) : std::uint8_t{0};
+}
+
+// An exposed shallow spill vitrifies where it rests. A deep pool or a
+// refractory crucible remains a heat source. Water and authored pairs go first.
+[[nodiscard]] constexpr unsigned cooling_rate(Material floor) noexcept {
+    switch (floor) {
+    case Material::Concrete: case Material::ReinforcedConcrete: case Material::GraniteBlock:
+    case Material::Slate: case Material::Cobblestone: return 2;
+    case Material::RedBrick: case Material::IndustrialBrick: case Material::Sand:
+    case Material::RammedEarth: case Material::PackedEarth: return 1;
+    default: return 0;
+    }
 }
 
 // How each fuel takes, holds and passes on fire (REACTION-QUALITY-22). One lit cell
@@ -33,7 +69,7 @@ inline constexpr std::uint16_t kWoodFireLifetime = 48;
 // kFuelSpreadSteps it offers fire to one random neighbour, which accepts with chance
 // (catches + 1)/256; loose Fire uses the same acceptance. Lava and Spark always light
 // what they touch. Contact never restarts a burn: that kept fuel on Lava for ever.
-inline constexpr std::uint64_t kFireContactPeriod = 40;
+inline constexpr std::uint64_t kFireContactPeriod = 8;
 inline constexpr std::uint8_t kFuelSpreadSteps = 4;
 inline constexpr std::uint8_t kCoalSpreadSteps = 32;
 // Doused fuel holds this many refused offers in state_a. Damp reaches onwards
@@ -71,6 +107,8 @@ struct FuelProfile {
         case Material::TarBlock: case Material::AcrylicSheet: case Material::CuredResin:
             return {96, 240, 120, 0};
         case Material::Plant: case Material::Fungus: return {255, 48, 32, 0};
+        case Material::FeltBoard: return {255, 56, 28, 52};
+        case Material::PitchPine: return {255, 240, 112, 64};
         case Material::Oil: return {255, 64, 32, 0};
         case Material::Coal: return {255, 160, 240, 0};
         default: return {};     // Wood, Oak Timber, Pine, Birch, Plywood, Driftwood
@@ -80,9 +118,12 @@ static_assert(fuel_profile(Material::Wood).burn == 200 && fuel_profile(Material:
 
 // Timber that is put out after burning for a while stays behind as Charred Timber.
 [[nodiscard]] constexpr bool chars(Material material, std::uint8_t burn_left) noexcept {
-    return (material == Material::Wood || material == Material::OakTimber ||
+    return (material == Material::Wood || material == Material::OakTimber || material == Material::PitchPine ||
             (material >= Material::PinePlanks && material <= Material::CedarShingles)) &&
-           burn_left * 4U <= fuel_profile(material).burn * 3U;
+           // Thin or resinous faces leave a permanent scorch earlier.
+           (material == Material::PitchPine || material == Material::Plywood || material == Material::PinePlanks
+                ? burn_left * 8U <= fuel_profile(material).burn * 7U
+                : burn_left * 4U <= fuel_profile(material).burn * 3U);
 }
 
 struct FireOffer { bool lights = false; bool dries = false; };

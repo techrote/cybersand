@@ -141,7 +141,7 @@ void spill_is_off_by_default_and_admission_is_typed() {
 // ledger row. With both taken out of the same source every pin above still holds; the
 // check is described in docs/operations/full-material-pass.md. Regenerate the table with
 // tools/material_catalogue/rebind_successor.py after any catalogue edit.
-#include "expansion_successor.inc"
+#include "district_successor.inc"
 std::uint64_t catalogue_physical_002(std::uint64_t predecessor);
 std::uint64_t catalogue_physical(const World& world, std::uint64_t predecessor) {
     const auto before = catalogue_physical_002(predecessor);
@@ -149,9 +149,9 @@ std::uint64_t catalogue_physical(const World& world, std::uint64_t predecessor) 
         std::printf("SUCCESSOR wave 0x%016llxULL 0x%016llxULL\n", static_cast<unsigned long long>(before), static_cast<unsigned long long>(world.physical_state_hash()));
         return world.physical_state_hash();
     }
-    require(world.config().liquid_solver_policy.policy_hash_hex() == expansion_successor::kPolicyHash,
+    require(world.config().liquid_solver_policy.policy_hash_hex() == district_successor::kPolicyHash,
             "Wave spill current liquid policy changed");
-    for (const auto& row : expansion_successor::kWavePhysical) if (row[0] == before) return row[1];
+    for (const auto& row : district_successor::kWavePhysical) if (row[0] == before) return row[1];
     throw std::runtime_error("unregistered Wave spill successor identity");
 }
 std::uint64_t catalogue_physical_002(std::uint64_t predecessor) {

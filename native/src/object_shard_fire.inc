@@ -16,7 +16,7 @@ std::uint32_t& Coordinator::fire_opportunity(std::int64_t x,std::int64_t y) noex
 }
 
 Outcome Coordinator::capture_fire_ignition(Shard& shard,const BodyView& body) {
-    if (world_->quantity_ledger().material_cells[static_cast<std::uint8_t>(Material::Fire)]==0)
+    if (world_->quantity_ledger().material_cells[static_cast<std::uint16_t>(Material::Fire)]==0)
         return Outcome::Accepted;
     ScopedTime timing{metrics_.contact_ns};
     namespace chemistry=material_lifecycle;

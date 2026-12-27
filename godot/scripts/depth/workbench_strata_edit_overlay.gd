@@ -28,6 +28,12 @@ func _region(rect: Rect2i, colour: Color, filled: bool = false) -> void:
 	if area.has_area(): draw_rect(area,colour,filled,-1.0 if filled else 1.5)
 
 
+# The same proposal marks as on Play, in the selected layer's coordinates.
+func _draw_region(rect: Rect2i, fill: Color, edge := Color.TRANSPARENT) -> void:
+	if fill.a > 0: _region(rect,fill,true)
+	if edge.a > 0: _region(rect,edge)
+
+
 # Rasterize only when the copied stamp or its options change. An edge
 # conflict invalidates the entire stamp even when the clipped part is Empty.
 func _preview(tool: String, point: Vector2i) -> void:
@@ -69,8 +75,12 @@ func _draw() -> void:
 		art.draw_marks(self,controller)
 		return
 
+	var editor: Control = controller.wb.paint_editor
+	if is_instance_valid(editor.review) and editor.review.visible and editor.review.guide(self,true): return
 	if controller.selection.has_area(): _region(controller.selection,Color(1.0,0.78,0.28,0.9))
 	var gesture: Dictionary = controller.gesture()
+	if editor.tool_name() == "GEN brush" and is_instance_valid(editor.gen_brush):
+		editor.gen_brush.draw_rear_guide(self,gesture)
 	var cursor: Vector2i = controller.cursor
 	if cursor.x < 0: return
 	var tool: String = gesture.get("tool",controller.wb.paint_editor.tool_name())

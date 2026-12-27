@@ -56,7 +56,7 @@ std::uint64_t budget(const World& world, Material material, RectI64 region) {
 void descriptor_boundaries() {
     static_assert(static_cast<unsigned>(Material::FuelGas) == 132U);
     static_assert(static_cast<unsigned>(Material::GreyGoo) == 149U);
-    static_assert(sizeof(Material) == 1U);
+    static_assert(sizeof(Material) == 2U);
     require(!valid_material(10), "historical invalid slot became paintable");
     require(static_cast<unsigned>(Material::HeatShieldTile) == 131U, "old tail moved");
     for (unsigned id = 132; id <= 149; ++id) {

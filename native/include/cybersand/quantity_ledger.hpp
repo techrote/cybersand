@@ -1,5 +1,6 @@
 #pragma once
 
+#include "cybersand/material.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -14,7 +15,7 @@ inline constexpr std::uint16_t kQuantityLedgerSchemaVersion = 1;
 // BW-001: only a ballistic_water_v1 World uses schema 2, which adds the exact
 // in-flight parcel quantity. Every other World keeps schema 1 bytes.
 inline constexpr std::uint16_t kQuantityLedgerBallisticSchemaVersion = 2;
-inline constexpr std::size_t kQuantityMaterialSlots = 256;
+inline constexpr std::size_t kQuantityMaterialSlots = kMaterialCapacity;
 inline constexpr std::size_t kQuantityPairRuleSlots = 56;
 inline constexpr std::size_t kQuantityKernelRuleSlots = 20;
 using QuantityDigest = std::array<std::uint8_t, 32>;

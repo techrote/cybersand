@@ -2,6 +2,7 @@ extends SceneTree
 
 # Actual ordinary Main, worker thread, native World and selected Rapier owner.
 const Setup = preload("res://scripts/workbench_setup.gd")
+const DistrictCatalogue = preload("res://tests/district_catalogue.gd")
 const Scenarios = preload("res://scripts/workbench_mechanical_scenarios.gd")
 const Main = preload("res://scripts/main.gd")
 # What the engine itself says may break loose: anything hard that stays put, but for what grows and what copies.
@@ -144,7 +145,8 @@ func run() -> void:
 	var displayed := PackedInt32Array()
 	for index: int in bench._material.item_count:
 		if not bench._material.is_item_separator(index): displayed.append(bench._material.get_item_id(index))
-	check(palette.size() == 234 and displayed == palette,"cumulative 234-entry native palette remains exact")
+	check(palette == DistrictCatalogue.expected_paint_palette(),"native palette is 0–309 except reserved ID 10")
+	check(displayed == palette,"ordinary picker shows every native ID in order")
 	host.open_workbench_mechanics()
 	controller = host.workbench_mechanics
 	check(controller != null,"ordinary Workbench exposes mechanics control")

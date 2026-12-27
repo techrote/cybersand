@@ -13,9 +13,10 @@ var _bench: Control
 var _world: Object
 var _layers: Array = []
 var _next := 0
+var _pieces: Control
 
 
-func begin(bench: Control, world: Object) -> bool:
+func begin(bench: Control, world: Object, pieces: Control = null) -> bool:
 	if not world.has_method("layer_wear_begin") or not is_instance_valid(bench.strata) or not is_instance_valid(bench.strata.presenter): return false
 	_bench = bench
 	_world = world
@@ -33,7 +34,11 @@ func begin(bench: Control, world: Object) -> bool:
 		var behind: Array = ORDER.slice(_slot(id)+1).filter(func(far: String) -> bool: return presenter.effective_visible(far) and presenter._accepted.has(far)) \
 			.map(func(far: String) -> PackedByteArray: return presenter._surfaces[far].cell_image.get_data())
 		return world.layer_wear_begin(_slot(id),presenter.extent,presenter._surfaces[id].cell_image.get_data(),keep,behind))
-	for id: String in _layers: presenter.ready_to_wear(id)
+	var shadow: Texture2D
+	if not _layers.is_empty() and is_instance_valid(pieces):
+		_pieces = pieces
+		shadow = _pieces.begin_rear_shadows(presenter.extent)
+	for id: String in _layers: presenter.ready_to_wear(id,shadow)
 	return not _layers.is_empty()
 
 
@@ -53,10 +58,12 @@ func turn(now: int) -> void:
 		# A layer edited since is a new drawing. It is left alone rather than cut by the old one.
 		if presenter.wear_is_stale(id): continue
 		var change: Array = _world.layer_wear_step(_slot(id),MOST)
-		if not change.is_empty(): presenter.wear_layer(id,change[0],change[1],change[2],now)
+		if not change.is_empty():
+			presenter.wear_layer(id,change[0],change[1],change[2],now,change[3] if change.size() > 3 else PackedInt32Array())
 
 
 func retire() -> void:
+	if is_instance_valid(_pieces): _pieces.end_rear_shadows()
 	if is_instance_valid(_world): _world.layer_wear_end()
 	if is_instance_valid(_bench) and is_instance_valid(_bench.strata) and is_instance_valid(_bench.strata.presenter): _bench.strata.presenter.mend_layers()
 	queue_free()

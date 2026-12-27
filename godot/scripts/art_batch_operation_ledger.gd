@@ -4,11 +4,12 @@ extends RefCounted
 # or receipt. The existing preview determines eligibility. Crucially this
 # follows the *ordered* raster, including no-ops and repeated coordinates.
 const Proposal = preload("res://scripts/art_authoring_proposal.gd")
-const ACK := 1 << 49
+const ACK := 1 << 62
+const MAX_REASON := 63
 var region: Rect2i
 var operations: Array[Dictionary] = []
 var _source := PackedInt32Array()
-# x,y 16 bits each, pre-operation ID + 1 (zero means unknown), reason index
+# x,y 16 bits each, pre-operation paint value + 1 (24 bits, zero means unknown), six-bit reason
 # and one flag for exact native confirmation. At most 8 MiB across all stages.
 var _cells := PackedInt64Array()
 var _reasons: Array[String] = [""]
@@ -46,6 +47,9 @@ func record(point: Vector2i, before: int, reason: String = "") -> void:
 		problem = _reasons.find(reason)
 		if problem < 0:
 			problem = _reasons.size()
+			if problem > MAX_REASON:
+				error = "Operation review exceeded the distinct reason budget."
+				return
 			_reasons.append(reason)
 		if int(_current.blocked) == 0: _current.first_blocked = _current.count
 		_current.blocked += 1
@@ -54,7 +58,7 @@ func record(point: Vector2i, before: int, reason: String = "") -> void:
 		if before > 0:
 			if int(_current.overwritten) == 0: _current.first_overwrite = _current.count
 			_current.overwritten += 1
-	_cells.append(point.x | (point.y << 16) | ((before+1) << 32) | (problem << 41))
+	_cells.append(point.x | (point.y << 16) | ((before+1) << 32) | (problem << 56))
 	_current.count += 1
 
 
@@ -75,8 +79,8 @@ func acknowledge(stage_index: int, receipt: Dictionary) -> void:
 			return
 		var op := operations[_next_op]
 		var word := _cells[_next]
-		if int(op.index) != stage_index or (word >> 41) != 0 or int(row[0]) != (word & 65535) \
-				or int(row[1]) != ((word >> 16) & 65535) or int(row[2])+1 != ((word >> 32) & 511) \
+		if int(op.index) != stage_index or (word >> 56) != 0 or int(row[0]) != (word & 65535) \
+				or int(row[1]) != ((word >> 16) & 65535) or int(row[2])+1 != ((word >> 32) & 0xffffff) \
 				or int(row[3]) != int(op.material):
 			error = "Native row differs. Only the preceding matched prefix is marked."
 			return
@@ -93,5 +97,5 @@ func cell(index: int, ordinal: int) -> Dictionary:
 	var point := Vector2i(word & 65535,(word >> 16) & 65535)
 	var local := point-region.position
 	return {"point":point,"original":_source[local.y*region.size.x+local.x] if region.has_point(point) else -1,
-		"before":((word >> 32) & 511)-1,"desired":op.material,"confirmed":bool(word & ACK),
-		"reason":_reasons[(word >> 41) & 255]}
+		"before":((word >> 32) & 0xffffff)-1,"desired":op.material,"confirmed":bool(word & ACK),
+		"reason":_reasons[(word >> 56) & MAX_REASON]}

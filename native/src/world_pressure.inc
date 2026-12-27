@@ -97,7 +97,7 @@ World::WorkbenchLiquidTransfer World::inherit_workbench_liquid_state(const World
         auto a=origin.cells[i].state_a_value();
         const auto b=origin.cells[i].state_b_value();
         if (!resident) {
-            if (material!=Material::Empty) ++transfer.clipped_materials[static_cast<std::uint8_t>(material)];
+            if (material!=Material::Empty) ++transfer.clipped_materials[static_cast<std::uint16_t>(material)];
             if (material==Material::Water) transfer.clipped_visible_water+=a;
             if (temperature!=config_.ambient_temperature) ++transfer.clipped_thermal_cells;
             return;
@@ -112,7 +112,7 @@ World::WorkbenchLiquidTransfer World::inherit_workbench_liquid_state(const World
         if (material!=Material::Empty) {
             if (!set_cell_state(x,y,material,a,b))
                 throw std::logic_error("Resident halo payload could not be installed");
-            ++transfer.preserved_halo_materials[static_cast<std::uint8_t>(material)];
+            ++transfer.preserved_halo_materials[static_cast<std::uint16_t>(material)];
             if (material==Material::Water) transfer.preserved_halo_visible_water+=a;
         }
         if (temperature!=config_.ambient_temperature) set_temperature(x,y,temperature);
@@ -3186,7 +3186,7 @@ std::unique_ptr<World> World::restore_physical_state(const WorldConfig& executio
                 refuse_state("Water state outside the experiment policy");
             if (value == Material::Water && w.whole_cell_water_enabled() && a != maximum_water)
                 refuse_state("whole-cell Water requires maximum() quantity");
-            if (value != Material::Water && !megaflora::is_flora(value) && a > 255U) refuse_state("byte state out of domain");
+            if (value != Material::Water && !megaflora::is_flora(value) && a > 255U && !carries_wide_identity(value, a)) refuse_state("byte state out of domain");
             cell = Chunk::Cell::for_material(value);
             cell.set_state_a(a);
             cell.set_state_b(b);

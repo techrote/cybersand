@@ -20,7 +20,7 @@ layout(push_constant) uniform Run { ivec2 from; ivec2 to; ivec2 size; ivec2 spar
 void main() {
 	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
 	if (any(greaterThanEqual(at, run.size))) return;
-	imageStore(picture, run.to + at, vec4(texelFetch(staging, run.from + at, 0).rg, 0.0, 1.0));
+	imageStore(picture, run.to + at, vec4(texelFetch(staging, run.from + at, 0).rgb, 1.0));
 }
 """
 
@@ -38,6 +38,7 @@ class Picture extends Texture2DRD:
 var current: Picture
 var previous: Picture
 var last_update := {}
+var _format := Image.FORMAT_RG8
 var _size := Vector2i.ZERO
 var _tiles := Vector2i.ZERO
 var _shader := RID()
@@ -52,13 +53,14 @@ static func supported() -> bool:
 
 static func create_pair(now: Image, before: Image) -> RefCounted:
 	if not supported() or now == null or before == null or now.get_size() != before.get_size() or now.get_format() != before.get_format() \
-			or now.has_mipmaps() or before.has_mipmaps() or now.get_format() != Image.FORMAT_RG8 \
+			or now.has_mipmaps() or before.has_mipmaps() or now.get_format() not in [Image.FORMAT_RG8,Image.FORMAT_RGBA8] \
 			or now.get_width()%TILE != 0 or now.get_height()%TILE != 0: return null
 	var made: RefCounted = load("res://scripts/rd_material_publisher.gd").new()
 	return made if made._setup(now,before) else null
 
 
 func _setup(now: Image, before: Image) -> bool:
+	_format = now.get_format()
 	_size = now.get_size(); _tiles = _size/TILE
 	var device := RenderingServer.get_rendering_device()
 	var source := RDShaderSource.new()
@@ -98,7 +100,7 @@ func _plane(image: Image) -> Picture:
 # `rectangles` are Main's render patches, six numbers each: x, y, width, height first. The
 # older picture takes everything it has missed and becomes the current one.
 func publish(image: Image, rectangles: PackedInt32Array) -> bool:
-	if image == null or image.get_size() != _size or image.get_format() != Image.FORMAT_RG8 or image.has_mipmaps(): return false
+	if image == null or image.get_size() != _size or image.get_format() != _format or image.has_mipmaps(): return false
 	var started := Time.get_ticks_usec()
 	for at: int in range(0,rectangles.size(),6):
 		var first := Vector2i(clampi(rectangles[at],0,_size.x-1),clampi(rectangles[at+1],0,_size.y-1))/TILE
@@ -164,10 +166,10 @@ func _stage(due: int) -> Dictionary:
 		if due > rows*ACROSS and rows != CAPACITIES[-1]: continue
 		if not _staging.has(rows):
 			var size := Vector2i(ACROSS,rows)*TILE
-			var rid: RID = RenderingServer.get_rendering_device().texture_create(_kind(size,RenderingDevice.DATA_FORMAT_R8G8_UNORM,
+			var rid: RID = RenderingServer.get_rendering_device().texture_create(_kind(size,RenderingDevice.DATA_FORMAT_R8G8_UNORM if _format == Image.FORMAT_RG8 else RenderingDevice.DATA_FORMAT_R8G8B8A8_UNORM,
 				RenderingDevice.TEXTURE_USAGE_CAN_UPDATE_BIT | RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT),RDTextureView.new())
 			if not rid.is_valid(): return {}
-			_staging[rows] = {"rid":rid,"rows":rows,"image":Image.create_empty(size.x,size.y,false,Image.FORMAT_RG8)}
+			_staging[rows] = {"rid":rid,"rows":rows,"image":Image.create_empty(size.x,size.y,false,_format)}
 		return _staging[rows]
 	return {}
 

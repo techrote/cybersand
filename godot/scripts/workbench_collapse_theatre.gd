@@ -144,11 +144,10 @@ static func build(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 static func cells(row: Dictionary) -> Dictionary:
 	var play: Dictionary = row.play
 	var raw := FileAccess.get_file_as_bytes(FILE.get_base_dir().path_join(str(play.file)+".play")).decompress(int(play.bytes),FileAccess.COMPRESSION_DEFLATE)
-	var digest := HashingContext.new()
-	digest.start(HashingContext.HASH_SHA256)
-	if not raw.is_empty(): digest.update(raw)
-	if raw.size() != int(play.bytes) or digest.finish().hex_encode() != str(play.sha256): return {}
-	return {"schema":1,"extent":Vector2i(int(row.extent[0]),int(row.extent[1])),"cells":raw,"sha256":str(play.sha256)}
+	if raw.size() != int(play.bytes): return {}
+	var baseline := preload("res://scripts/workbench_material_baseline.gd").restore_plane(1,
+		Vector2i(int(row.extent[0]),int(row.extent[1])),raw,play.sha256)
+	return {} if baseline.has("error") else baseline
 
 
 ## A show and a tier are the same drawing with a few boxes of one material
@@ -163,9 +162,11 @@ static func dress(row: Dictionary, sheet: Dictionary, show_name: String, tier_na
 			for swap: Array in choice.swaps:
 				for y: int in range(int(swap[1]),int(swap[1])+int(swap[3])):
 					for x: int in range(int(swap[0]),int(swap[0])+int(swap[2])):
-						var at := (y*width+x)*2
-						if raw[at] != int(swap[4]): continue
-						raw.encode_u16(at,int(swap[5]))
+						var at := (y*width+x)*3
+						if raw.decode_u16(at) != int(swap[4]): continue
+						var replacement := CyberMaterialFinish.from_legacy(int(swap[5]))
+						raw.encode_u16(at,CyberMaterialFinish.material_of(replacement))
+						raw[at+2] = CyberMaterialFinish.finish_of(replacement)
 						changed += 1
 	if changed == 0: return sheet
 	var digest := HashingContext.new()

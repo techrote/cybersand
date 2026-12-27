@@ -100,7 +100,7 @@ void identities() {
     static_assert(static_cast<unsigned>(Material::EdgeWeaver) == 164U);
     static_assert(static_cast<unsigned>(Material::MemoryMesh) == 165U);
     static_assert(static_cast<unsigned>(Material::NutrientVein) == 166U);
-    static_assert(sizeof(Material) == 1U);
+    static_assert(sizeof(Material) == 2U);
     require(!valid_material(10U), "historical invalid material admitted");
     for (auto m : {Material::EdgeWeaver, Material::MemoryMesh, Material::NutrientVein}) {
         require(MaterialRules::descriptor(m).kernel == RuleKernel::LivingLaboratory,

@@ -2,6 +2,7 @@
 param(
     [string]$Godot = "",
     [switch]$Editor,
+    [switch]$Compatibility,
     [switch]$PrintIdentityOnly
 )
 
@@ -134,7 +135,19 @@ function Get-RuntimeSha256 {
 $NativeHash = Get-RuntimeSha256 -Path $NativeDll
 $RapierHash = Get-RuntimeSha256 -Path $RapierDll
 $ExpectedNativeHash = [string]$provenance.sha256
-if (-not [string]::IsNullOrWhiteSpace($ExpectedNativeHash) -and
+$NativeSource = $provenance.source_commit
+$NativeKind = "retained"
+if ($NativeHash -eq "fc2b6073585c2f0da8567cf074cbbf309e5a0e4d379216c464e4fd918de16112") {
+    # The local evaluator has a separate, exact source and build record.
+    # Launching must never compile, publish or substitute a native library.
+    $Verifier = Join-Path $PSScriptRoot "windows\material_district_native.py"
+    & python -I $Verifier --revision $CheckoutHead verify --dll $NativeDll
+    if ($LASTEXITCODE -ne 0) {
+        throw "The district evaluator DLL does not match this checkout. No rebuild was attempted."
+    }
+    $NativeSource = "fc0d2ddc2da7f856605745304619a5bcc8dec253"
+    $NativeKind = "source-verified Windows evaluator"
+} elseif ([string]::IsNullOrWhiteSpace($ExpectedNativeHash) -or
     $NativeHash -ne $ExpectedNativeHash.ToLowerInvariant()) {
     throw "Retained CyberSand DLL hash does not match runtime-provenance.json. Expected $ExpectedNativeHash; found $NativeHash. No rebuild was attempted."
 }
@@ -146,9 +159,15 @@ Write-Host "  Godot          : $GodotVersion"
 Write-Host "  Godot exe      : $GodotExe"
 Write-Host "  version probe  : $GodotVersionProbe"
 Write-Host "  native runtime : $NativeHash"
-Write-Host "  native source  : $($provenance.source_commit)"
+Write-Host "  native source  : $NativeSource"
 Write-Host "  Rapier runtime : $RapierHash"
-Write-Host "  action         : launch retained runtime only; no rebuild or replacement"
+Write-Host "  action         : launch $NativeKind runtime only; no rebuild or replacement"
+
+if ($NativeKind -eq "retained" -and $provenance.kind -eq "desktop-development") {
+    $PairVerifier = Join-Path $PSScriptRoot "rapier_production\development_pair.py"
+    & python $PairVerifier windows --revision $CheckoutHead --staged $NativeDll
+    if ($LASTEXITCODE -ne 0) { throw "The development library does not match the checked-out native sources." }
+}
 
 if ($PrintIdentityOnly) {
     exit 0
@@ -160,6 +179,9 @@ if ($PrintIdentityOnly) {
 $env:CYBERSAND_SOURCE_REVISION = $CheckoutHead
 
 $GodotArguments = @("--path", $ProjectDir)
+if ($Compatibility) {
+    $GodotArguments += @("--rendering-method", "gl_compatibility", "--rendering-driver", "opengl3")
+}
 if ($Editor) {
     $GodotArguments += "--editor"
 }

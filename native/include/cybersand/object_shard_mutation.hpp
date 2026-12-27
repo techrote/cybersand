@@ -234,11 +234,11 @@ private:
     friend struct MutationJournalTestAccess;
     static bool hard(Material material) noexcept {
         static const auto table = [] {
-            std::array<bool, 256> t{};
+            std::array<bool, kMaterialCapacity> t{};
             for (std::size_t m = 0; m < kMaterialDefinitions.size(); ++m) t[m] = MaterialRules::is_hard_surface(static_cast<Material>(m));
             return t;
         }();
-        return table[static_cast<std::uint8_t>(material)];
+        return table[static_cast<std::uint16_t>(material)];
     }
     [[nodiscard]] std::size_t tile(std::size_t at) const noexcept {
         return at / width_ / 64U * ((width_ + 63U) / 64U) + at % width_ / 64U;

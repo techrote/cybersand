@@ -15,9 +15,55 @@ var _shading: ImageTexture
 var _pieces := {}                # id -> {node, mat, tex, rev, from, to, size}
 var uploads := 0
 
+# A depth cue shared by all the falling layers. Use the same immutable
+# silhouettes and interpolated poses as Play, including holes and splits.
+# This viewport is never read back or given to the mechanical owner.
+var _casters: SubViewport
+var _ink: ShaderMaterial
+var _strength := -1.0
+var _lighting := {}
+var _lighting_revision := 0
+
+
+func begin_rear_shadows(extent: Vector2i) -> Texture2D:
+	end_rear_shadows()
+	if not ready_to_draw(): return null
+	_casters = SubViewport.new()
+	_casters.world_2d = World2D.new()
+	_casters.disable_3d = true
+	_casters.size = extent
+	_casters.transparent_bg = true
+	_casters.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+	add_child(_casters)
+	_ink = ShaderMaterial.new()
+	_ink.shader = preload("res://shaders/strata_caster.gdshader")
+	for p: Dictionary in _pieces.values(): _add_caster(p)
+	return _casters.get_texture()
+
+
+func end_rear_shadows() -> void:
+	if _casters == null: return
+	for p: Dictionary in _pieces.values(): p.erase("caster")
+	_casters.queue_free()
+	_casters = null
+	_ink = null
+	_strength = -1.0
+
+
+func _add_caster(p: Dictionary) -> void:
+	var caster := Sprite2D.new()
+	caster.texture = p.tex
+	caster.transform = p.to
+	caster.centered = false
+	caster.material = _ink
+	caster.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_casters.add_child(caster)
+	p.caster = caster
+
+
 # Called once, before Structures takes the World, while every member is still in place.
 func adopt_start(world: Object, extent: Vector2i, cells: PackedByteArray) -> void:
-	_start_cells = ImageTexture.create_from_image(Image.create_from_data(extent.x,extent.y,false,Image.FORMAT_R8,cells))
+	_start_cells = ImageTexture.create_from_image(Image.create_from_data(extent.x,extent.y,false,Image.FORMAT_RGBA8,cells))
 	var looks: PackedByteArray = world.copy_finish_plane() if world.get_finish_revision() > 0 else PackedByteArray()
 	_start_looks = ImageTexture.create_from_image(Image.create_from_data(extent.x,extent.y,false,Image.FORMAT_R8,looks)) if looks.size() == extent.x*extent.y else null
 
@@ -43,7 +89,7 @@ func ready_to_draw() -> bool:
 func warm() -> void:
 	if _speck != null or not ready_to_draw(): return
 	_speck = _new_piece(0).node
-	var empty := Image.create_empty(2,2,false,Image.FORMAT_RG8)
+	var empty := Image.create_empty(2,2,false,Image.FORMAT_RGBA8)
 	_speck.texture = ImageTexture.create_from_image(empty)
 	(_speck.material as ShaderMaterial).set_shader_parameter("piece_cells",_speck.texture)
 	(_speck.material as ShaderMaterial).set_shader_parameter("piece_size",Vector2i(2,2))
@@ -52,8 +98,10 @@ var _speck: Sprite2D
 
 
 func clear() -> void:
+	end_rear_shadows()
 	for piece: Dictionary in _pieces.values(): piece.node.queue_free()
 	_pieces.clear()
+	_lighting.clear()
 
 func _new_piece(_id: int) -> Dictionary:
 	if _shading == null: _shading = ImageTexture.create_from_image(CyberMaterialShading.create_image())
@@ -73,17 +121,24 @@ func publish(rows: Array, turn: int) -> void:
 		var p: Dictionary = _pieces.get(id,{})
 		if p.is_empty(): p = _new_piece(id); _pieces[id] = p
 		var pose := Transform2D(float(row.rotation),Vector2(row.position_x,row.position_y))
-		p.from = p.to if p.turn == turn-1 else pose
+		# A recycled handle or a cut that changes the source lattice cannot
+		# interpolate the new silhouette from the previous body's transform.
+		var same: bool = p.turn == turn-1 and not p.rev.is_empty() and p.rev[0] == row.generation \
+			and p.rev[2] == row.width and p.rev[3] == row.height and p.rev[4] == row.get("authored_origin")
+		p.from = p.to if same else pose
 		p.to = pose; p.turn = turn
 		if p.from.origin.distance_to(pose.origin) > MAX_TRAVEL or absf(angle_difference(p.from.get_rotation(),pose.get_rotation())) > MAX_TURN: p.from = pose
-		var rev := [row.generation,row.material_revision,row.width,row.height]
+		var rev := [row.generation,row.material_revision,row.width,row.height,row.get("authored_origin")]
 		if p.rev == rev: continue
 		var size_ := Vector2i(row.width,row.height)
-		var image := Image.create_from_data(size_.x,size_.y,false,Image.FORMAT_RG8,row.render_cells)
+		var image := Image.create_from_data(size_.x,size_.y,false,Image.FORMAT_RGBA8,row.render_cells)
 		if p.tex != null and Vector2i(p.tex.get_size()) == size_: p.tex.update(image)
 		else:
 			p.tex = ImageTexture.create_from_image(image); p.node.texture = p.tex
 			p.mat.set_shader_parameter("piece_cells",p.tex); p.mat.set_shader_parameter("piece_size",size_)
+			if _casters != null:
+				if p.has("caster"): p.caster.texture = p.tex
+				else: _add_caster(p)
 		uploads += 1
 		p.rev = rev
 		var placed: bool = row.has("authored_origin") and _start_cells != null
@@ -92,7 +147,13 @@ func publish(rows: Array, turn: int) -> void:
 		p.mat.set_shader_parameter("start_cells",_start_cells)
 		p.mat.set_shader_parameter("finish_texture",_start_looks); p.mat.set_shader_parameter("finish_enabled",placed and _start_looks != null)
 	for id: int in _pieces.keys():
-		if not live.has(id): _pieces[id].node.queue_free(); _pieces.erase(id)
+		if not live.has(id):
+			if _pieces[id].has("caster"):
+				_pieces[id].caster.hide()
+				_pieces[id].caster.queue_free()
+			_pieces[id].node.hide()
+			_pieces[id].node.queue_free()
+			_pieces.erase(id)
 
 # Once a drawn frame. No canvas command is rebuilt: a node transform and two uniforms a piece.
 func frame(mapping: Transform2D, running: bool) -> void:
@@ -100,11 +161,25 @@ func frame(mapping: Transform2D, running: bool) -> void:
 	var relief: Variant = host.get("material_relief")
 	var shown: bool = is_instance_valid(relief) and relief.visible
 	var arriving: Dictionary = relief.arriving_light() if shown else {}
+	# Bind the shared light maps only when they change. Uploading pixels
+	# into the same texture doesn't require rebinding it on every shard.
+	var lighting := {"piece_lamps":not arriving.is_empty()}
+	for key: String in ["relief","surface","light","ambient","shadow"]:
+		lighting["piece_"+key] = float(relief.settings[key]) if shown else (1.0 if key == "ambient" else 0.0)
+	for key: String in ["lit","way","window_origin","window_size"]:
+		if arriving.has(key): lighting["piece_"+key] = arriving[key]
+	if lighting != _lighting:
+		_lighting = lighting
+		_lighting_revision += 1
+	if _ink != null and _strength != lighting.piece_shadow:
+		_strength = lighting.piece_shadow
+		_ink.set_shader_parameter("strength",_strength)
 	for p: Dictionary in _pieces.values():
 		var a: Transform2D = p.from; var b: Transform2D = p.to
 		var pose := Transform2D(lerp_angle(a.get_rotation(),b.get_rotation(),u),a.origin.lerp(b.origin,u)) if u < 1.0 else b
 		p.node.transform = mapping*pose
+		if _casters != null: p.caster.transform = pose
 		p.mat.set_shader_parameter("pose_origin",pose.origin); p.mat.set_shader_parameter("pose_axis",pose.x)
-		p.mat.set_shader_parameter("piece_lamps",not arriving.is_empty())
-		for key: String in ["relief","surface","light","ambient"]: p.mat.set_shader_parameter("piece_"+key,float(relief.settings[key]) if shown else (1.0 if key == "ambient" else 0.0))
-		for key: String in ["lit","way","window_origin","window_size"]: if arriving.has(key): p.mat.set_shader_parameter("piece_"+key,arriving[key])
+		if p.get("light_revision",-1) != _lighting_revision:
+			for key: String in _lighting: p.mat.set_shader_parameter(key,_lighting[key])
+			p.light_revision = _lighting_revision

@@ -46,7 +46,7 @@ func inspect(controller: Node, plan: Dictionary, blank_only: bool) -> bool:
 	occupied = 0
 	skipped = 0
 	for i: int in range(0,data.size(),3):
-		var id: int = controller.layer_owner.material_at(plane,Vector2i(data[i],data[i+1]))
+		var id: int = controller.layer_owner.paint_at(plane,Vector2i(data[i],data[i+1]))
 		if id < 0: return refuse("Cannot read this material from the current plane.")
 		if id == data[i+2]:
 			identical += 1

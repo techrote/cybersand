@@ -120,7 +120,7 @@ func _setup(source: Image, preceding: Image) -> bool:
 	# A fresh owner is required for every World replacement and mode switch.
 	if current != null or previous != null or not staging.is_empty(): return false
 	if source == null or source.is_empty() or source.has_mipmaps() \
-			or source.get_format() not in [Image.FORMAT_R8, Image.FORMAT_RG8]: return false
+			or source.get_format() not in [Image.FORMAT_R8, Image.FORMAT_RG8, Image.FORMAT_RGBA8]: return false
 	if source.get_width() >= 16384 or source.get_height() >= 16384: return false
 	if preceding == null or preceding.get_size() != source.get_size() \
 			or preceding.get_format() != source.get_format() or preceding.has_mipmaps(): return false
@@ -131,7 +131,7 @@ func _setup(source: Image, preceding: Image) -> bool:
 	copy_mode = "tiles" if OS.get_environment("CYBERSAND_DIAG_MATERIAL_COPY_MODE") == "tiles" else "runs"
 	retirement_source = "target" if OS.get_environment("CYBERSAND_DIAG_MATERIAL_RETIREMENT_SOURCE") == "target" else "stage"
 	staging_pool_policy = "reachable" if OS.get_environment("CYBERSAND_DIAG_MATERIAL_POOL_POLICY") == "reachable" else "eager"
-	channels = 1 if logical_format == Image.FORMAT_R8 else 2
+	channels = 1 if logical_format == Image.FORMAT_R8 else 4 if logical_format == Image.FORMAT_RGBA8 else 2
 	while true:
 		columns = ceili(float(extent.x) / tile_side)
 		rows = ceili(float(extent.y) / tile_side)
@@ -323,7 +323,7 @@ func _valid_state() -> bool:
 			or staging_pool_policy not in ["eager","reachable"]: return false
 	if extent.x <= 0 or extent.y <= 0 or extent.x >= 16384 or extent.y >= 16384 \
 			or logical_format not in [Image.FORMAT_R8,Image.FORMAT_RG8] \
-			or channels != (1 if logical_format == Image.FORMAT_R8 else 2): return false
+			or channels != (1 if logical_format == Image.FORMAT_R8 else 4 if logical_format == Image.FORMAT_RGBA8 else 2): return false
 	if tile_side < MIN_TILE_SIDE or tile_side > MAX_TILE_SIDE or (tile_side & (tile_side-1)) != 0 \
 			or columns <= 0 or rows <= 0 or columns*rows > MAX_TILES \
 			or columns != ceili(float(extent.x)/tile_side) or rows != ceili(float(extent.y)/tile_side): return false
