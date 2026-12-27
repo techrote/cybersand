@@ -4,7 +4,7 @@ using P = Paint;
 using std::int64_t;
 using std::uint64_t;
 
-constexpr P look(int material, int finish) { return static_cast<P>(material | (finish << 8)); }
+constexpr P look(int material, int finish) { return static_cast<P>(material) | static_cast<P>(finish) << 16U; }
 namespace ink {
 // ground
 constexpr P TURF = 56, EARTH = 109, CLAY = 103, HEARTH = 204, CHALK = 99, GYPSUM = 107, BASALT = 100, COALROCK = 95,

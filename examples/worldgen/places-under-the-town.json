@@ -1,6 +1,6 @@
 {
   "schema": 5,
-  "seed": 5,
+  "seed": 6,
   "candidate": "places",
   "places": {
     "x": 0,
@@ -17,6 +17,10 @@
     "scale": 1.0,
     "wear": 0.5,
     "cladding": 0.35,
-    "water": 1.0
+    "water": 1.0,
+    "skyline": 1.0,
+    "depth": 0.5,
+    "mixing": 0.5,
+    "rock": 0.5
   }
 }

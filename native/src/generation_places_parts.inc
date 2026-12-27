@@ -7,6 +7,7 @@ struct Style {
     P roof, ridge, metal, accent, lamp;
     P hold, hold_cap;                   // what retains earth
     Era era;
+    P panel = 0;                        // the band under a window, where it is a colour of its own
 };
 Style style_of(Family f, Era e, uint64_t seed) {
     using namespace ink;
@@ -17,10 +18,16 @@ Style style_of(Family f, Era e, uint64_t seed) {
     case Era::Concrete: s = {BOARD, SOOT, PALE, PALE, SOOT, NAVY, MATTE, CONC, PALE, OXIDE, MATTE, ZINC, EDGE, SCORED, SIGNAL, WHITE, BOARD, PALE, e}; break;
     }
     const bool alt = (hash(seed, 1, 0, 90) & 1U) != 0;
+    if (e == Era::Concrete) {
+        constexpr std::array<P, 6> panels{0, BONE, OXIDE, BAND, NAVY, BONE};
+        constexpr std::array<P, 3> walls{BOARD, PALE, CONC};
+        s.panel = panels[hash(seed, 2, 0, 90) % panels.size()]; s.wall = walls[hash(seed, 3, 0, 90) % walls.size()];
+        if (s.wall == PALE) s.trim = SOOT;
+    }
     if (f == Family::Hillside) {
         if (e == Era::Masonry) { s.wall = alt ? RED : BRICK; s.back = TAR; s.dado = KILN; s.frame = TAR; s.brace = OAK; s.roof = alt ? CORR : SLATE; s.accent = OXIDE; s.metal = BARE; }
         if (e == Era::Civic) { s.wall = PALE; s.trim = BRONZE; s.cap = BRONZE; s.back = NAVY; s.dado = GLAZE; s.roof = VERDI; }
-        if (e == Era::Concrete) { s.wall = alt ? CORR : BOARD; s.trim = OXIDE; s.dado = MATTE; s.metal = RUST; }
+        if (e == Era::Concrete) { if (alt) { s.wall = CORR; s.panel = 0; } s.trim = OXIDE; s.dado = MATTE; s.metal = RUST; }
     }
     if (f == Family::Buried) {
         if (e == Era::Masonry) { s.back = KILN; s.dado = alt ? TILE : GLAZE; s.wall = LIME; s.metal = LEAD; }
@@ -49,7 +56,7 @@ struct Kit {                            // one district's hand: where it draws, 
     // The same hand in another period: what was added later, or what the works grew around.
     [[nodiscard]] Kit in_era(uint64_t h, double share) const {
         Kit other(*this);
-        if (unit(hash(h, 0, 0, 97)) < share) {
+        if (unit(hash(h, 0, 0, 97)) < share * 2 * land.s.mixing) {
             const int e = weighted(land.s.eras, hash(h, 1, 0, 97), static_cast<int>(s.era));
             other.s = style_of(site.family, static_cast<Era>(e), h);
         } else other.s = style_of(site.family, s.era, h);
@@ -132,6 +139,14 @@ void turbine(const Kit& k, int u, int y) {
     k.p.box(REAR, u, y - 5, 66, 5, ink::DRESS).arc(REAR, u + 20, y - 5, 18, 23, 0, ink::BAND, -1, 0).arc(REAR, u + 20, y - 5, 18, 23, 2, k.s.accent, -1, 0);
     k.p.arc(REAR, u + 47, y - 5, 15, 17, 0, k.s.metal, -1, 0).box(REAR, u + 33, y - 15, 6, 4, ink::EDGE).box(REAR, u + 8, y - 12, 24, 1, ink::MATTE).box(REAR, u + 42, y - 9, 10, 2, ink::LGREEN);
 }
+void generator(const Kit& k, int u, int y, int h, P body) {      // upright, on a pit of its own: the size of a small house
+    const int w = 86, t = std::min(h, 78);
+    k.p.box(REAR, u, y - 9, w, 9, ink::DRESS).box(REAR, u + 5, y - t + 26, w - 10, t - 35, body).box(REAR, u + 5, y - t + 26, 5, t - 35, ink::EDGE).box(REAR, u + w - 14, y - t + 26, 9, t - 35, ink::IRON);
+    for (int a = 16; a < w - 16; a += 9) k.p.box(REAR, u + a, y - t + 34, 3, t - 51, ink::MATTE);
+    k.p.box(REAR, u + 1, y - t + 24, w - 2, 4, ink::EDGE).arc(REAR, u + w / 2.0, y - t + 24, w / 2.0 - 8, 15, 0, k.s.metal, -1, 0).box(REAR, u + w / 2 - 9, y - t, 18, 13, k.s.accent).box(REAR, u + w / 2 - 4, y - t - 4, 8, 4, ink::BRASS);
+    rail(k, REAR, u - 4, y - 9, w + 8, 10);
+    k.p.box(REAR, u + w / 2 - 6, y - 24, 12, 6, ink::LGREEN).box(REAR, u + 12, y - 7, 9, 3, ink::LAMP);
+}
 void cabinets(const Kit& k, int u, int y, int n, uint64_t h) {
     Rng r(h);
     const P body = r.chance(0.35) ? ink::BONE : r.chance(0.5) ? ink::NAVY : ink::MATTE;
@@ -170,8 +185,10 @@ void bench(const Kit& k, int u, int y, int w) {
 void gantry(const Kit& k, int u, int y, int w, int at) {         // travelling crane under a hall roof
     k.p.box(REAR, u, y, w, 5, ink::MATTE).box(REAR, u, y, w, 1, ink::EDGE).box(REAR, u + at - 9, y - 4, 18, 9, k.s.accent).box(REAR, u + at - 1, y + 5, 1, 24, ink::IRON).box(REAR, u + at + 2, y + 5, 1, 24, ink::IRON).box(REAR, u + at - 3, y + 29, 8, 5, ink::SIGNAL);
 }
-enum class Room : std::uint8_t { Pumps, Engine, Boilers, Turbine, Switch, Vats, Store, Work, Pipes, Office, Stair, Train, Bare };
+enum class Room : std::uint8_t { Pumps, Engine, Boilers, Turbine, Switch, Vats, Store, Work, Pipes, Office, Stair, Train, Bare, Forge, Press, Archive, Canteen, Loom };
 
+struct Opening;
+void far_windows(const Kit& k, const std::vector<Opening>& lights, uint64_t seed);
 // ---- a window in the facade (Play, seen from outside) or in a rear wall (looking out)
 void window(const Kit& k, int q, int u, int y, int w, int h, P glass) {
     const auto& s = k.s;
@@ -196,24 +213,21 @@ void window(const Kit& k, int q, int u, int y, int w, int h, P glass) {
 }
 // The space behind a cut: rear wall with its dado, light and what the room is for. y is the ceiling, h to the floor.
 void fit_out(const Kit& k, int u, int y, int w, int h, Room kind, uint64_t seed);
-void room(const Kit& k, int u, int y, int w, int h, Room kind, uint64_t seed, bool daylight) {
-    if (!k.sees(u - 56, y - 8, w + 112, h + 16) || w < 6 || h < 8) return;           // wheels, crates and coaches may reach past a room
+void room(const Kit& k, int u, int y, int w, int h, Room kind, uint64_t seed, const std::vector<Opening>* lights) {
+    if (!k.sees(u - 130, y - 40, w + 260, h + 80) || w < 6 || h < 8) return;           // wheels, crates and coaches may reach past a room
     Rng r(seed);
     const auto& s = k.s;
     const int f = y + h, dado = std::min(16, h / 3);
     k.p.box(REAR, u, y, w, h, s.back).box(REAR, u, y, w, 3, s.dim).box(REAR, u, f - dado, w, dado, s.dado).box(REAR, u, f - dado - 2, w, 2, s.lip == s.dado ? s.frame : s.trim).box(REAR, u, f - 2, w, 2, ink::IRON);
-    for (int a = u + 40; a < u + w - 12; a += 64) k.p.box(REAR, a, y + 3, 4, h - 5, s.frame).box(REAR, a - 2, y + 3, 8, 3, s.frame);   // wall posts
     const bool tall = h > 72;
-    if (daylight && (tall || kind == Room::Office || kind == Room::Work || kind == Room::Store)) {
-        const int ww = s.era == Era::Concrete ? 34 : tall ? 20 : 14, wh = tall ? h * 5 / 9 : std::max(12, h - dado - 16), step = s.era == Era::Concrete ? 46 : tall ? 36 : 28;
-        for (int a = u + 8 + (w - 16) % step / 2; a + ww < u + w - 4; a += step) window(k, REAR, a, y + 8, ww, wh, r.chance(0.2) ? ink::LIT : ink::PANE);
-    }
+    if (lights != nullptr) far_windows(k, *lights, r.next());
     if (tall) gantry(k, u, y + 9, w, r.in(w / 4, w * 3 / 4));
     // A long hall is laid out in stretches: machines, then somewhere to stand, switch, mend or climb.
-    constexpr std::array<Room, 6> between{Room::Switch, Room::Work, Room::Pipes, Room::Store, Room::Office, Room::Vats};
+    constexpr std::array<Room, 8> between{Room::Switch, Room::Work, Room::Pipes, Room::Store, Room::Office, Room::Vats, Room::Archive, Room::Canteen};
     for (int a = u, i = 0; a < u + w; ++i) {
-        const int left = u + w - a, part = left < 250 || kind == Room::Train ? left : std::min(left - 90, i % 2 ? r.in(70, 120) : r.in(120, 220));
-        const Room use = i % 2 ? r.pick(between) : i % 4 == 2 && kind != Room::Bare ? static_cast<Room>((static_cast<int>(kind) + 1) % 6) : kind;
+        const bool great = h > 112;                                                   // one purpose, repeated: that is what a great room is
+        const int left = u + w - a, part = left < (great ? 420 : 250) || kind == Room::Train ? left : std::min(left - 90, i % 2 ? r.in(70, 120) : great ? r.in(300, 380) : r.in(120, 220));
+        const Room use = great && i % 2 == 0 ? kind : i % 2 ? r.pick(between) : i % 4 == 2 && static_cast<int>(kind) < 6 ? static_cast<Room>((static_cast<int>(kind) + 1) % 6) : kind;
         fit_out(k, a, y, part, h, kind == Room::Bare || kind == Room::Train ? kind : use, r.next());
         if (a + part < u + w && !tall) k.p.box(REAR, a + part - 2, y + 3, 4, h - 5, s.dim);
         a += part;
@@ -230,7 +244,7 @@ void fit_out(const Kit& k, int u, int y, int w, int h, Room kind, uint64_t seed)
     case Room::Pumps: along(46, 12, [&](int a, int i) { motor(k, a, f - 2, i % 2 ? ink::NAVY : ink::OXIDE); pipe_v(k, REAR, a + 33, y + 6, h - 30, 6, s.metal); valve(k, REAR, a + 36, f - 34, 5); }); break;
     case Room::Engine: if (tall && w >= 114) along(108, 18, [&](int a, int) { beam_engine(k, a, f - 2, std::min(h - 34, 104)); }); else if (tall && w >= 74) { turbine(k, u + (w - 66) / 2, f - 2); pipe_v(k, REAR, u + w / 2 + 20, y + 6, h - 30, 8, s.metal); valve(k, REAR, u + w / 2 + 24, f - 44, 7); } else along(46, 14, [&](int a, int) { motor(k, a, f - 2, ink::OXIDE); }); break;
     case Room::Boilers: along(62, 8, [&](int a, int) { boiler(k, a, f - 2); }); break;
-    case Room::Turbine: along(68, 14, [&](int a, int) { turbine(k, a, f - 2); }); break;
+    case Room::Turbine: if (h > 112 && w > 100) { along(86, 34, [&](int a, int i) { generator(k, a, f - 2, h - 46, i % 3 == 1 ? ink::BAND : ink::NAVY); }); break; } along(68, 14, [&](int a, int) { turbine(k, a, f - 2); }); break;
     case Room::Switch: { const int n = std::max(1, (w - 16) / 13); cabinets(k, u + (w - n * 13) / 2, f - 2, n, r.next()); k.p.box(REAR, u + 3, y + 5, w - 6, 4, ink::CABLE).box(REAR, u + 3, y + 9, w - 6, 1, ink::IRON); break; }
     case Room::Vats: { const int big = r.in(24, 38), tallest = std::min(h - 14, r.in(34, 70)); along(big, 9, [&](int a, int i) { vat(k, a, f - 2, big, tallest - (i * 7) % 12, i % 3 == 1 ? ink::GLAZE : s.metal); }); } pipe_h(k, REAR, u, y + 5, w, 4, ink::COPPER); break;
     case Room::Store: crates(k, u + 5, f - 2, w - 10, r.next()); break;
@@ -248,9 +262,30 @@ void fit_out(const Kit& k, int u, int y, int w, int h, Room kind, uint64_t seed)
         }
         break;
     }
+    case Room::Forge:                                                              // hearths, a hood over each, and a hammer between them
+        along(58, 26, [&](int a, int i) {
+            const int hood = std::min(h - 12, 74);
+            k.p.box(REAR, a, f - 24, 40, 22, ink::KILN).box(REAR, a + 5, f - 20, 30, 12, ink::RUST).box(REAR, a + 8, f - 17, 24, 8, ink::LAMP).box(REAR, a, f - 26, 40, 3, ink::IRON);
+            k.p.poly(REAR, {{a + 0.0, f - 36.0}, {a + 40.0, f - 36.0}, {a + 25.0, f - hood + 0.0}, {a + 15.0, f - hood + 0.0}}, ink::BARE).box(REAR, a + 15, y + 3, 10, h - hood - 1, ink::BARE).box(REAR, a - 1, f - 37, 42, 3, ink::EDGE);
+            if (i % 2 == 0) k.p.box(REAR, a + 46, f - 10, 12, 8, ink::IRON).box(REAR, a + 49, f - 40, 6, 24, ink::OXIDE).box(REAR, a + 44, f - 46, 16, 7, ink::MATTE);
+        });
+        break;
+    case Room::Press: {                                                            // one long machine, roller after roller
+        const int n = std::max(1, (w - 20) / 34), a0 = u + (w - n * 34) / 2, r0 = std::clamp(h / 6, 7, 13);
+        k.p.box(REAR, a0 - 6, f - 8, n * 34 + 12, 6, ink::DRESS).box(REAR, a0 - 4, f - 12 - 4 * r0, n * 34 + 8, 3, ink::MATTE);
+        for (int i = 0; i < n; ++i) { const int c = a0 + 17 + i * 34; k.p.box(REAR, c - 15, f - 10 - 4 * r0, 4, 4 * r0 + 2, ink::BAND).disc(REAR, c, f - 9 - r0, r0, ink::BARE).ring(REAR, c, f - 9 - r0, r0, 2, ink::EDGE).disc(REAR, c, f - 9 - 3 * r0, r0 - 2, ink::BRASS).disc(REAR, c, f - 9 - r0, 2, ink::OXIDE); if (i % 4 == 3) k.p.box(REAR, c - 12, f - 20 - 4 * r0, 22, 8, s.accent); }
+        k.p.box(REAR, a0, f - 9 - 2 * r0, n * 34, 1, ink::BONE);
+        break;
+    }
+    case Room::Archive: for (int a = u + 6; a + 30 < u + w - 4; a += 36) shelf(k, a, f - 2, 32, h - 9, r.next()); if (w > 90) { const int a = u + r.in(20, w - 40); k.p.line(REAR, a, f - 2, a + 12, y + 8, 2, ink::OAK).line(REAR, a + 9, f - 2, a + 21, y + 8, 2, ink::OAK); } break;
+    case Room::Canteen: along(52, 14, [&](int a, int i) { k.p.box(REAR, a, f - 14, 40, 3, ink::PINE).box(REAR, a + 5, f - 11, 3, 9, ink::IRON).box(REAR, a + 32, f - 11, 3, 9, ink::IRON).box(REAR, a - 5, f - 8, 50, 2, ink::OAK).box(REAR, a + 8 + i * 5 % 16, f - 18, 4, 4, ink::BONE).box(REAR, a + 24, f - 17, 3, 3, ink::COPPER); }); if (w > 70) k.p.box(REAR, u + 4, f - 34, 26, 32, ink::GLAZE).box(REAR, u + 7, f - 30, 9, 9, ink::LAMP).box(REAR, u + 19, f - 44, 6, 12, ink::COPPER); break;
+    case Room::Loom: along(38, 8, [&](int a, int i) { k.p.box(REAR, a, f - 28, 3, 26, ink::OAK).box(REAR, a + 33, f - 28, 3, 26, ink::OAK).box(REAR, a, f - 30, 36, 3, ink::OAK).box(REAR, a + 3, f - 24, 30, 15, i % 3 == 0 ? ink::OXIDE : i % 3 == 1 ? ink::BONE : ink::NAVY).box(REAR, a + 3, f - 19, 30, 1, ink::BRASS).disc(REAR, a + 30, f - 8, 5, ink::TAR).box(REAR, a + 34, y + 9, 1, h - 40, ink::RUBBER); }); k.p.box(REAR, u, y + 7, w, 2, ink::EDGE); break;
     case Room::Bare: break;
     }
 }
+// What a small room and a great one are likely to be for.
+Room small_use(Rng& r) { return r.pick(std::array<Room, 9>{Room::Work, Room::Store, Room::Office, Room::Switch, Room::Archive, Room::Canteen, Room::Loom, Room::Office, Room::Vats}); }
+Room great_use(Rng& r) { return r.pick(std::array<Room, 8>{Room::Turbine, Room::Engine, Room::Forge, Room::Press, Room::Boilers, Room::Vats, Room::Forge, Room::Press}); }
 
 // ---- what meets the ground
 // A footing goes down until it finds rock and is keyed into it. Long ones become piles under a cap.
@@ -299,7 +334,9 @@ void lake(const Kit& k, int u0, int u1, int level) {
 }
 
 // ---- buildings
-enum class Roof : std::uint8_t { Flat, Gable, Saw, Shed, Barrel, Lantern };
+// One grid carries everything: a column line runs from its footing to the roof, floors span between lines, and the
+// windows of both long walls stand in the bays. So whatever a cut opens still belongs to the building around it.
+enum class Roof : std::uint8_t { Flat, Gable, Saw, Shed, Barrel, Lantern, Dome, Shells, Glass, Mansard };
 struct Block {
     int u, w, floor, storeys, height;           // ground-floor level and storey height
     Roof roof = Roof::Flat;
@@ -310,16 +347,42 @@ struct Block {
     bool footings = true;
     int rise = 0;                               // fall of a shed roof
     int cellars = 0;
+    bool turn = false;                          // the shed falls the other way
+    int legs = 0;                               // stands this high on columns, open underneath
+    bool join_a = false, join_b = false;        // shares that end wall with its neighbour
+    int jut = 0;                                // floors reach past the end walls
+    int through = 0;                            // its columns pass down through this many older storeys below
 };
-int block_top(const Block& b) { return b.floor - b.storeys * b.height; }
+int block_top(const Block& b) { return b.floor - b.legs - b.storeys * b.height; }
+int bays(const Block& b) { return std::max(1, R(static_cast<double>(b.w) / b.bay)); }
+int grid(const Block& b, int i) { return b.u + b.w * i / bays(b); }
+int base_of(const Block& b) { return b.floor - b.legs; }
+int wall_at(const Kit& k, const Block& b, int q) {                // masonry stands by its weight: thicker the more it carries
+    return k.s.era == Era::Masonry ? 6 + std::min(8, 2 * std::max(0, b.storeys - 1 - q)) : k.s.era == Era::Civic ? 6 : 5;
+}
+// The windows of one storey, bay by bay. Facade and rear wall both ask here.
+struct Opening { int u, y, w, h; };
+Opening opening(const Kit& k, const Block& b, int q, int span, int i) {
+    const auto e = k.s.era;
+    const int a = grid(b, i), bw = grid(b, i + 1) - a, y = base_of(b) - (q + span) * b.height, h = span * b.height;
+    const bool attic = span == 1 && b.storeys > 2 && q + span >= b.storeys, shop = span == 1 && q == 0 && b.storeys > 1 && b.legs == 0;
+    int ww = e == Era::Concrete ? bw - 7 : e == Era::Civic ? bw * 5 / 9 : std::min(bw - 14, 20 + 4 * (span - 1));
+    if (attic) ww = ww * 3 / 4; else if (shop && e != Era::Concrete) ww = std::min(bw - 10, ww + 7);
+    const int wh = attic ? (h - 19) * 3 / 5 : e == Era::Concrete ? (span > 1 ? h - 26 : h - 28) : h - 20;
+    return {a + (bw - ww) / 2, y + (e == Era::Concrete ? 13 : 10) + (attic ? 4 : 0), ww, wh};
+}
 
+void far_windows(const Kit& k, const std::vector<Opening>& lights, uint64_t seed) {
+    for (std::size_t i = 0; i < lights.size(); ++i) { const auto& o = lights[i]; if (o.w > 5 && o.h > 9) window(k, REAR, o.u, o.y, o.w, o.h, hash(seed, static_cast<int64_t>(i), 0, 94) % 5 == 0 ? ink::LIT : ink::PANE); }
+}
 void roof(const Kit& k, const Block& b, uint64_t seed) {
     const int top = block_top(b), u = b.u - 3, w = b.w + 6;
     const auto& s = k.s;
     Rng r(seed);
+    const double m = b.u + b.w / 2.0;
     switch (b.roof) {
     case Roof::Gable: case Roof::Lantern: {
-        const double h = std::min(54.0, b.w * 0.24), m = b.u + b.w / 2.0;
+        const double h = std::min(54.0, b.w * 0.24);
         k.p.poly(REAR, {{b.u + 0.0, top + 0.0}, {m, top - h}, {b.u + b.w + 0.0, top + 0.0}}, s.back);
         for (int a = b.u + 18; a < b.u + b.w - 8; a += 26) k.p.line(REAR, a, top - 3, m, top - h + 4, 2, s.frame);
         k.p.box(REAR, b.u, top - 4, b.w, 3, s.frame);
@@ -333,35 +396,56 @@ void roof(const Kit& k, const Block& b, uint64_t seed) {
         }
         break;
     }
+    case Roof::Mansard: {
+        const double h = std::min(40.0, 20 + b.w * 0.12), in = 13;
+        k.p.poly(REAR, {{b.u + 0.0, top + 0.0}, {b.u + in, top - h}, {b.u + b.w - in, top - h}, {b.u + b.w + 0.0, top + 0.0}}, s.back);
+        k.p.line(PLAY, u + 2, top, b.u + in, top - h, 6, s.roof).line(PLAY, u + w - 2, top, b.u + b.w - in, top - h, 6, s.roof).box(PLAY, b.u + R(in) - 4, R(top - h) - 5, b.w - 2 * R(in) + 8, 6, s.ridge);
+        for (int i = 0; i < bays(b); ++i) { const int c = (grid(b, i) + grid(b, i + 1)) / 2; if (c - b.u < 24 || b.u + b.w - c < 24) continue; k.p.box(REAR, c - 6, R(top - h * 0.72), 12, R(h * 0.6), (i + seed) % 3 ? ink::AMBER : ink::LIT).frame(REAR, c - 8, R(top - h * 0.72) - 2, 16, R(h * 0.6) + 4, 2, s.trim); }
+        k.p.box(PLAY, u - 2, top - 3, 9, 5, s.trim).box(PLAY, u + w - 7, top - 3, 9, 5, s.trim);
+        break;
+    }
     case Roof::Saw: {
-        const int n = std::max(2, b.w / 52);
+        const int n = std::max(2, bays(b));
         for (int i = 0; i < n; ++i) {
-            const double a = b.u + static_cast<double>(b.w) * i / n, e = b.u + static_cast<double>(b.w) * (i + 1) / n;
-            k.p.poly(REAR, {{a, top + 0.0}, {a, top - 26.0}, {e, top + 0.0}}, s.back).box(REAR, R(a), top - 24, 4, 22, ink::LIT);
-            k.p.box(PLAY, R(a), top - 27, 3, 27, s.frame).line(PLAY, a, top - 27, e, top - 1, 5, s.roof);
-            k.p.line(REAR, a + 4, top - 3, (a + e) / 2, top - 14, 2, s.frame);
+            const double a = b.u + static_cast<double>(b.w) * (b.turn ? i + 1 : i) / n, e = b.u + static_cast<double>(b.w) * (b.turn ? i : i + 1) / n;
+            k.p.poly(REAR, {{a, top + 0.0}, {a, top - 26.0}, {e, top + 0.0}}, s.back).box(REAR, R(a) - (b.turn ? 4 : 0), top - 24, 4, 22, ink::LIT);
+            k.p.box(PLAY, R(a) - (b.turn ? 3 : 0), top - 27, 3, 27, s.frame).line(PLAY, a, top - 27, e, top - 1, 5, s.roof);
+            k.p.line(REAR, a, top - 3, (a + e) / 2, top - 14, 2, s.frame);
         }
         k.p.box(PLAY, u, top - 2, w, 4, s.trim);
         break;
     }
     case Roof::Shed: {
-        const double fall = b.rise;
-        k.p.poly(REAR, {{b.u + 0.0, top + 0.0}, {b.u + 0.0, top - fall}, {b.u + b.w + 0.0, top + 0.0}}, s.back).box(REAR, b.u, top - 4, b.w, 3, s.frame);
-        for (int a = b.u + 22; a < b.u + b.w - 10; a += 30) k.p.line(REAR, a, top - 2, a - 14, top - fall * (1 - (a - 14.0 - b.u) / b.w) + 5, 2, s.brace);
-        k.p.box(PLAY, b.u, R(top - fall), 6, R(fall), s.wall).line(PLAY, u - 2, top - fall - 2, u + w + 5, top - 1, 6, s.roof).box(PLAY, u + w - 1, top - 3, 8, 3, s.trim);
+        const double fall = b.rise, a = b.turn ? b.u + b.w : b.u, e = b.turn ? b.u : b.u + b.w, d = b.turn ? -1 : 1;
+        k.p.poly(REAR, {{a, top + 0.0}, {a, top - fall}, {e, top + 0.0}}, s.back).box(REAR, b.u, top - 4, b.w, 3, s.frame);
+        for (int c = 22; c < b.w - 10; c += 30) k.p.line(REAR, a + d * c, top - 2, a + d * (c - 14), top - fall * (1 - (c - 14.0) / b.w) + 5, 2, s.brace);
+        k.p.box(PLAY, b.turn ? b.u + b.w - 6 : b.u, R(top - fall), 6, R(fall), s.wall).line(PLAY, a - d * 5, top - fall - 2, e + d * 8, top - 1, 6, s.roof).box(PLAY, R(e) - (b.turn ? 10 : -2), top - 3, 8, 3, s.trim);
         break;
     }
-    case Roof::Barrel: {
-        const double h = std::min(46.0, b.w * 0.22), m = b.u + b.w / 2.0;
-        k.p.arc(REAR, m, top, b.w / 2.0, h, 0, s.back, -1, 0).arc(PLAY, m, top, b.w / 2.0 + 4, h + 6, 7, s.roof, -1, 0);
-        for (int a = b.u + 14; a < b.u + b.w - 8; a += 24) k.p.box(REAR, a, top - R(h * 0.6), 9, R(h * 0.4), ink::AMBER);
+    case Roof::Barrel: case Roof::Dome: case Roof::Glass: {
+        const double h = b.roof == Roof::Dome ? b.w * 0.42 : std::min(b.roof == Roof::Glass ? 60.0 : 46.0, b.w * 0.24);
+        const P skin = b.roof == Roof::Glass ? s.frame : s.roof;
+        k.p.arc(REAR, m, top, b.w / 2.0, h, 0, b.roof == Roof::Glass ? ink::FLUTE : s.back, -1, 0).arc(PLAY, m, top, b.w / 2.0 + 4, h + 6, b.roof == Roof::Glass ? 4 : 7, skin, -1, 0);
+        if (b.roof == Roof::Glass) for (int i = 1; i < 2 * bays(b); ++i) { const double v = -1 + static_cast<double>(i) / bays(b), q = std::sqrt(std::max(0.0, 1 - v * v)); k.p.box(REAR, R(m + v * b.w / 2), R(top - h * q), 2, R(h * q), s.frame); }
+        else for (int a = b.u + 14; a < b.u + b.w - 8; a += 24) { const double v = (a + 4.5 - m) / (b.w / 2.0), q = h * std::sqrt(std::max(0.0, 1 - v * v)); if (q > 16) k.p.box(REAR, a, R(top - q * 0.7), 9, R(q * 0.42), ink::AMBER); }
+        if (b.roof == Roof::Dome) k.p.box(PLAY, R(m) - 13, R(top - h) - 22, 26, 20, s.trim).box(REAR, R(m) - 9, R(top - h) - 19, 18, 15, ink::LIT).clear(R(m) - 9, R(top - h) - 19, 18, 15).arc(PLAY, m, top - h - 22, 15, 11, 0, s.roof, -1, 0).box(PLAY, R(m) - 1, R(top - h) - 50, 2, 18, s.accent).box(PLAY, u - 3, top - 7, w + 6, 8, s.trim);
         k.p.box(REAR, b.u, top - 4, b.w, 3, s.frame).box(PLAY, u - 2, top - 4, 9, 6, s.trim).box(PLAY, u + w - 7, top - 4, 9, 6, s.trim);
+        break;
+    }
+    case Roof::Shells: {                                          // thin vaults that need no truss, one to a bay
+        const int n = std::max(2, bays(b));
+        for (int i = 0; i < n; ++i) {
+            const double a = b.u + static_cast<double>(b.w) * i / n, e = b.u + static_cast<double>(b.w) * (i + 1) / n;
+            k.p.arc(REAR, (a + e) / 2, top - 6, (e - a) / 2, 17, 0, ink::PANE, -1, 0).arc(PLAY, (a + e) / 2, top - 6, (e - a) / 2 + 3, 20, 4, s.slab, -1, 0);
+            k.p.box(PLAY, R(a) - 2, top - 8, 5, 9, s.trim);
+        }
+        k.p.box(PLAY, u, top - 6, w, 6, s.slab).box(PLAY, u + w - 5, top - 8, 5, 9, s.trim);
         break;
     }
     case Roof::Flat: {
         k.p.box(PLAY, u, top - 5, w, 6, s.slab).box(PLAY, u, top - 7, w, 2, s.roof).box(PLAY, u, top - 14, 5, 9, s.wall).box(PLAY, u + w - 5, top - 14, 5, 9, s.wall).box(PLAY, u - 1, top - 16, 7, 2, s.cap).box(PLAY, u + w - 6, top - 16, 7, 2, s.cap);
         for (int a = b.u + 14; a < b.u + b.w - 40;) {                                          // plant on the roof
-            const int kind = r.in(0, 3);
+            const int kind = r.in(0, 4);
             if (kind == 0) { k.p.box(REAR, a, top - 26, 30, 19, s.metal).box(REAR, a, top - 27, 30, 2, ink::EDGE); for (int q = 3; q < 28; q += 5) k.p.box(REAR, a + q, top - 22, 2, 12, ink::MATTE); }
             else if (kind == 1) { k.p.box(REAR, a + 8, top - 34, 5, 28, s.metal).arc(REAR, a + 10.5, top - 34, 7, 5, 0, ink::EDGE, -1, 0); }
             else if (kind == 2) { k.p.box(REAR, a + 3, top - 17, 2, 10, ink::IRON).box(REAR, a + 27, top - 17, 2, 10, ink::IRON).box(REAR, a, top - 40, 32, 24, s.era == Era::Masonry ? ink::TAR : ink::RUST).box(REAR, a - 1, top - 33, 34, 2, ink::IRON).box(REAR, a - 1, top - 23, 34, 2, ink::IRON).poly(REAR, {{a - 2.0, top - 40.0}, {a + 16.0, top - 49.0}, {a + 34.0, top - 40.0}}, s.roof); }
@@ -372,135 +456,323 @@ void roof(const Kit& k, const Block& b, uint64_t seed) {
     }
     }
 }
-// Street face over part of the frame: plinth, piers, courses, windows, cornice. How far it reaches differs from storey to
-// storey, so what is left open steps like a real demolition or an unfinished build, and its edge is toothed like real bonding.
+// A floor in section. Masonry turns little brick arches between iron joists; steel carries a thin slab on deep beams;
+// concrete is one thick plate that swells where it meets a column.
+void deck(const Kit& k, const Block& b, int u, int w, int y) {
+    const auto& s = k.s;
+    const int e = u + w;
+    if (s.era == Era::Masonry) {
+        k.p.box(PLAY, u, y, w, 2, s.lip);
+        for (int a = u; a < e; ++a) { const int in = fmod_(a - b.u, 16); const double v = (in - 8.5) / 6.5; k.p.box(PLAY, a, y + 2, 1, in < 2 ? 6 : 2 + R(4 * (1 - std::sqrt(std::max(0.0, 1 - v * v)))), in < 2 ? ink::IRON : ink::BRICK); }
+    } else if (s.era == Era::Civic) {
+        k.p.box(PLAY, u, y, w, 1, s.lip).box(PLAY, u, y + 1, w, 2, s.slab).box(PLAY, u, y + 3, w, 1, ink::SCORED).box(PLAY, u, y + 4, w, 3, s.frame).box(PLAY, u, y + 7, w, 1, ink::SCORED);
+        for (int a = u + 5; a < e; a += 11) k.p.box(PLAY, a, y + 5, 1, 1, ink::BRASS);
+    } else {
+        k.p.box(PLAY, u, y, w, 2, s.lip).box(PLAY, u, y + 2, w, 6, s.slab);
+        for (int i = 1; i < bays(b); ++i) { const int c = grid(b, i); if (c - 13 >= u && c + 13 <= e) k.p.box(PLAY, c - 13, y + 8, 26, 2, s.slab).box(PLAY, c - 8, y + 10, 16, 3, s.slab); }
+    }
+}
+// What stands under a column line, down to rock.
+void ground_line(const Kit& k, int c, int y, int load) {
+    const auto& s = k.s;
+    const int rock = k.rock(c) + 5, depth = rock - y;
+    if (s.era == Era::Masonry) {                                   // courses that widen until the ground can bear them
+        const int d = std::clamp(depth, 14, 44), w = 5 + load;
+        for (int i = 0; i < 4; ++i) k.p.box(PLAY, c - w - i * 3, y + d * i / 4, 2 * (w + i * 3), d - d * i / 4, i % 2 ? ink::COBBLE : ink::DRESS);
+        if (depth > 44) for (int a = c - w - 7; a < c + w + 8; a += 7) k.p.box(PLAY, a, y + d, 3, depth - d + 4, ink::OAK);       // elm piles, driven to refusal
+        return;
+    }
+    if (s.era == Era::Civic) {
+        k.p.box(PLAY, c - 4, y, 8, std::clamp(depth - 12, 4, 26), s.slab).box(PLAY, c - 12, y + std::clamp(depth - 12, 4, 26), 24, 11, s.slab);
+        for (int a = c - 10; a < c + 10; a += 5) k.p.box(PLAY, a, y + std::clamp(depth - 12, 4, 26) + 3, 3, 3, ink::IRON);
+        if (depth > 38) for (const int a : {c - 9, c + 6}) k.p.box(PLAY, a, y + 37, 3, depth - 34, ink::RUST).box(PLAY, a - 1, y + depth, 5, 5, s.slab);
+        return;
+    }
+    k.p.box(PLAY, c - 10, y, 20, 9, s.slab);
+    if (depth > 12) k.p.box(PLAY, c - 4, y + 9, 8, depth + 8, s.slab).box(PLAY, c - 4, y + 9, 2, depth + 8, ink::SOOT); // one bored pile, socketed
+}
 void door_leaf(const Kit& k, int a, int bw, int floor) {
     const auto& s = k.s;
     k.p.box(PLAY, a + bw / 2 - 11, floor - 32, 22, 32, s.trim).box(PLAY, a + bw / 2 - 8, floor - 29, 16, 29, s.era == Era::Masonry ? ink::FLAKE : s.metal).box(PLAY, a + bw / 2 - 1, floor - 27, 1, 27, ink::IRON).box(PLAY, a + bw / 2 - 14, floor - 35, 28, 3, s.cap);
 }
+// The street wall over part of the frame. Its joints are those of the way it was made, and it ends as that kind of wall
+// ends: brick in teeth, stone in broken blocks, concrete a whole panel at a time.
 void facade(const Kit& k, const Block& b, uint64_t seed) {
-    const int n = std::max(1, b.w / b.bay), bw = b.w / n;
+    const int n = bays(b);
     int i0 = R(b.clad_a * n), i1 = R(b.clad_b * n);
     if (i0 >= i1) return;
     const auto& s = k.s;
-    const int top = block_top(b);
-    if (!k.sees(b.u - 16, top - 16, b.w + 32, b.storeys * b.height + 32)) return;
+    const int top = block_top(b), low = base_of(b);
+    if (!k.sees(b.u - 40, top - 16, b.w + 80, b.storeys * b.height + 32)) return;
     Rng r(seed);
     const bool whole = i0 == 0 && i1 == n;
     const P aged = s.wall == ink::BRICK || s.wall == ink::RED ? ink::KILN : s.wall == ink::CORR ? ink::RUST : s.wall == ink::BOARD ? ink::SOOT : ink::CONC;
+    const P joint = s.era == Era::Civic ? ink::CONC : ink::SOOT;
+    const int blind = r.in(0, 2 * n * b.storeys), renewed = r.in(0, 2 * n);                          // a window walled up; a bay put back later
     for (int q = 0; q < b.storeys;) {
-        const int span = q == 0 && b.hall > 1 ? b.hall : 1, y = b.floor - (q + span) * b.height, h = span * b.height;
-        const bool last = q + span >= b.storeys, attic = span == 1 && b.storeys > 2 && last, shop = span == 1 && q == 0 && b.storeys > 1;
+        const int span = q == 0 && b.hall > 1 ? b.hall : 1, y = low - (q + span) * b.height, h = span * b.height;
+        const bool last = q + span >= b.storeys;
         if (q > 0 && !whole && n > 2) { if (i0 > 0) i0 = std::clamp(i0 + r.in(-1, 1), 1, n - 1); if (i1 < n) i1 = std::clamp(i1 + r.in(-1, 1), 1, n - 1); if (i0 >= i1) { i0 = 0; i1 = 1; } }
-        const int l = b.u + i0 * bw, rr = i1 == n ? b.u + b.w : b.u + i1 * bw, w = rr - l;
-        k.p.box(PLAY, l, y, w, h, s.wall);
-        k.p.stain(PLAY, l, y, w, h, {s.wall}, aged, k.wear() * 0.42, seed, 7, 30);
-        if (s.era == Era::Masonry && k.wear() > 0.2) k.p.stain(PLAY, l, y, w, h, {s.wall, aged}, ink::PLASTER, k.wear() * 0.10, seed ^ 9, 24, 17);
-        const int ww = s.era == Era::Concrete ? bw - 9 : s.era == Era::Civic ? bw * 5 / 9 : std::min(bw - 16, 22), wh = h - (s.era == Era::Concrete ? 25 : 19);
-        const int door = q == 0 ? (i0 == 0 ? 0 : i1 - 1) : -1;
+        const int l = grid(b, i0), rr = grid(b, i1), w = rr - l;
+        const int door = q == 0 && b.legs == 0 ? (i0 == 0 ? 0 : i1 - 1) : -1;
+        k.p.box(PLAY, l, y, w, h, s.wall).stain(PLAY, l, y, w, h, {s.wall}, aged, k.wear() * 0.42, seed, 7, 30);
+        if (s.era == Era::Civic) for (int v = y + 11, c = 0; v < y + h; v += 12, ++c) { k.p.box(PLAY, l, v, w, 1, joint); for (int a = l + (c % 2 ? 9 : 20); a < rr; a += 23) k.p.box(PLAY, a, v - 11, 1, 11, joint); }
+        if (s.era == Era::Concrete && s.panel != 0) k.p.box(PLAY, l, y + h - (span > 1 ? 13 : 15), w, span > 1 ? 13 : 15, s.panel).stain(PLAY, l, y + h - 15, w, 15, {s.panel}, s.wall, k.wear() * 0.3, seed ^ 3, 9, 6);
+        if (s.era == Era::Concrete) { k.p.box(PLAY, l, y + h - 9, w, 1, joint); for (int i = i0; i < i1; ++i) { const int a = grid(b, i), bw = grid(b, i + 1) - a; k.p.box(PLAY, a, y, 1, h, joint); for (int c = a + 7; c < a + bw - 4; c += 12) k.p.box(PLAY, c, y + 5, 1, 1, joint).box(PLAY, c, y + h - 5, 1, 1, joint); } }
         for (int i = i0; i < i1; ++i) {
-            const int a = b.u + i * bw;
+            const int a = grid(b, i), bw = grid(b, i + 1) - a;
+            const bool lost = r.chance(0.05 + k.wear() * 0.10);
+            if (i == renewed && n > 3 && s.era != Era::Concrete) {                                    // rebuilt after some accident, by whoever was there
+                k.p.box(PLAY, a + 1, y, bw - 2, h, s.era == Era::Masonry ? (s.wall == ink::RED ? ink::BRICK : ink::RED) : ink::PALE).box(PLAY, a + 1, y, 2, h, ink::CONC).box(PLAY, a + bw - 3, y, 2, h, ink::CONC).box(PLAY, a + 1, y, bw - 2, 4, ink::CONC);
+            }
             if (i == door && span == 1) continue;
-            const int ww2 = attic ? ww * 3 / 4 : shop ? std::min(bw - 11, ww + 7) : ww, wh2 = attic ? wh * 3 / 5 : wh - (i == door ? 30 : 0);
-            window(k, PLAY, a + (bw - ww2) / 2, y + (s.era == Era::Concrete ? 11 : 9) + (attic ? 4 : 0), ww2, wh2, r.chance(0.05 + k.wear() * 0.10) ? ink::FLAKE : ink::PANE);
+            Opening o = opening(k, b, q, span, i);
+            if (i == door) o.h -= 30;
+            if (q * n + i == blind && s.era != Era::Concrete) { k.p.box(PLAY, o.u - 2, o.y - 1, o.w + 4, o.h + 3, s.trim).box(PLAY, o.u, o.y + 2, o.w, o.h - 2, s.era == Era::Masonry ? ink::KILN : ink::CONC); continue; }
+            window(k, PLAY, o.u, o.y, o.w, o.h, lost ? ink::FLAKE : ink::PANE);
         }
-        for (int i = i0; i <= i1; ++i) {                                                        // piers
-            const int a = std::min(b.u + i * bw, rr) - (i == i0 ? 0 : i == i1 ? 7 : 3);
+        if (s.era != Era::Concrete) for (int i = i0; i <= i1; ++i) {
+            const int a = std::min(grid(b, i), rr) - (i == i0 ? 0 : i == i1 ? 7 : 3);
             if (s.era == Era::Civic) k.p.box(PLAY, a, y - (last ? 4 : 0), 7, h, s.trim).box(PLAY, a + 2, y - (last ? 9 : 0), 3, h, ink::PALE);
-            else if (s.era == Era::Masonry) { if (i == i0 || i == i1) for (int v = y + 4; v < y + h - 4; v += 12) k.p.box(PLAY, a - (v / 12 % 2), v, v / 12 % 2 ? 9 : 7, 5, s.trim); else k.p.box(PLAY, a, y, 7, h, s.wall); }
-            else k.p.box(PLAY, a, y, 6, h, s.trim);
+            else if (i == i0 || i == i1) for (int v = y + 4; v < y + h - 4; v += 12) k.p.box(PLAY, a - (v / 12 % 2), v, v / 12 % 2 ? 9 : 7, 5, s.trim);
+            else if (span > 1) k.p.poly(PLAY, {{a - 1.0, y + 14.0}, {a + 8.0, y + 14.0}, {a + 10.0, y + h + 0.0}, {a - 3.0, y + h + 0.0}}, s.wall).box(PLAY, a - 2, y + 12, 11, 3, s.trim);      // a pier that thickens as it comes down
         }
-        if (q > 0) k.p.box(PLAY, l, y + h - 2, w, s.era == Era::Concrete ? 5 : 3, s.trim);
-        else {
-            k.p.box(PLAY, l, b.floor - 11, w, 11, s.plinth).box(PLAY, l, b.floor - 12, w, 1, s.trim).stain(PLAY, l, b.floor - 26, w, 26, {s.wall, s.plinth}, ink::MOSSCOB, k.wear() * 0.16, seed ^ 5, 13, 9);
-            door_leaf(k, b.u + door * bw, bw, b.floor);
+        if (q > 0) k.p.box(PLAY, l, y + h - 2, w, s.era == Era::Concrete ? 6 : 3, s.trim);
+        else if (b.legs == 0) {
+            k.p.box(PLAY, l, low - 11, w, 11, s.plinth).box(PLAY, l, low - 12, w, 1, s.trim).stain(PLAY, l, low - 26, w, 26, {s.wall, s.plinth}, ink::MOSSCOB, k.wear() * 0.16, seed ^ 5, 13, 9);
+            door_leaf(k, grid(b, door), grid(b, door + 1) - grid(b, door), low);
         }
+        // Mending shows. Iron ties pull a bulging wall back to its floors; spalled concrete is cut out and faced again.
+        if (s.era == Era::Masonry && q > 0 && k.wear() > 0.25) for (int i = i0 + 1; i < i1; i += 2) { const int c = grid(b, i), v = y + h + 1; k.p.line(PLAY, c - 4, v - 4, c + 5, v + 5, 2, ink::IRON).line(PLAY, c + 5, v - 4, c - 4, v + 5, 2, ink::IRON); }
+        if (s.era == Era::Concrete) for (int i = i0; i < i1; ++i) { const auto g = hash(seed, i, q, 93); if (unit(g) < k.wear() * 0.4) { const int a = grid(b, i) + 2 + static_cast<int>(g % 9U), pw = 10 + static_cast<int>(g >> 8 & 15U); k.p.box(PLAY, a, y + 1, pw, 8, ink::PALE); if ((g >> 20 & 1U) != 0U) for (int v = y + 2; v < y + 9; v += 3) k.p.box(PLAY, a + 1, v, pw - 2, 1, ink::RUST); } }
         if (last) { k.p.box(PLAY, l - 1, top - 3, w + 2, 5, s.cap); if (s.era == Era::Masonry) for (int a = l + 2; a < rr - 3; a += 7) k.p.box(PLAY, a, top + 2, 3, 3, s.trim); }
-        for (const int e : {i0 > 0 ? l : -1, i1 < n ? rr : -1}) if (e >= 0) for (int v = y; v < y + h; v += 4) {
-            const int t = 2 + static_cast<int>(hash(seed, v, e, 92) % 7);
-            k.p.clear(e == l ? e : e - t, v, t, 4);
+        for (const int e : {i0 > 0 ? l : -1, i1 < n ? rr : -1}) if (e >= 0 && s.era != Era::Concrete) {
+            const int course = s.era == Era::Masonry ? 4 : 12;
+            for (int v = y; v < y + h; v += course) { const int t = s.era == Era::Masonry ? 2 + (v / 4 % 2) * 4 + static_cast<int>(hash(seed, v, e, 92) % 3) : static_cast<int>(hash(seed, v, e, 92) % 3) * 6; if (t > 0) k.p.clear(e == l ? e : e - t, v, t, std::min(course, y + h - v)); }
         }
         q += span;
     }
 }
 void block(const Kit& k, const Block& b, uint64_t seed) {
-    const int top = block_top(b), t = 6;
-    if (!k.sees(b.u - 90, top - 110, b.w + 180, kDepth)) return;
+    const int top = block_top(b), n = bays(b), low = base_of(b);
+    if (!k.sees(b.u - 110, top - 120 - b.w / 2, b.w + 220, kDepth)) return;
     const auto& s = k.s;
     Rng r(seed);
+    const int thick = s.era == Era::Concrete ? 8 : s.era == Era::Civic ? 5 : 6;                       // column seen behind the rooms
+    const auto bearing = [&](int i) { return i > 0 && i < n && (s.era == Era::Masonry ? i % 2 == 0 : s.era == Era::Civic ? i % 4 == 2 : i == n / 2 || i == n / 2 + 1); };
     k.p.clear(b.u, top, b.w, b.storeys * b.height);
-    // rooms first, from the walls that divide them
+    if (b.legs > 0) {                                                                                 // lifted off the ground on raking columns
+        k.p.clear(b.u, low, b.w, b.legs);
+        for (int i = 0; i <= n; i += 2) {
+            const int c = std::clamp(grid(b, i), b.u + 12, b.u + b.w - 12);
+            for (const int side : {-1, 1}) k.p.line(i % 4 == 0 ? PLAY : REAR, c, b.floor, c + side * 13, low + 8, 6, s.slab);
+            k.p.box(PLAY, c - 7, b.floor - 5, 14, 6, s.plinth);
+        }
+    }
+    // Rooms, seen against the far wall with its windows in the same bays as those of the street front.
     for (int q = 0; q < b.storeys;) {
-        const int span = q == 0 && b.hall > 1 ? b.hall : 1, y = b.floor - (q + span) * b.height, h = span * b.height;
+        const int span = q == 0 && b.hall > 1 ? b.hall : 1, y = low - (q + span) * b.height, h = span * b.height, t = wall_at(k, b, q);
+        const bool open_air = low - q * b.height <= k.natural(b.u + b.w / 2) + 8;
+        std::vector<Opening> lights;
+        if (open_air) for (int i = 0; i < n; ++i) lights.push_back(opening(k, b, q, span, i));
         const Room main = b.rooms[static_cast<std::size_t>(std::min(q, 7))];
-        const bool open_air = b.floor - q * b.height <= k.natural(b.u + b.w / 2) + 8;
-        if (span > 1 || b.w < 130) room(k, b.u + t, y, b.w - 2 * t, h, main, r.next(), open_air);
-        else {
-            const int side = r.in(58, std::max(60, b.w / 3)), at = r.chance(0.5) ? b.u + t : b.u + b.w - t - side;
-            const Room small = r.pick(std::array<Room, 5>{Room::Office, Room::Switch, Room::Store, Room::Work, Room::Stair});
-            room(k, b.u + t, y, b.w - 2 * t, h, main, r.next(), open_air);
-            room(k, at, y, side, h, small, r.next(), open_air && small != Room::Stair);
-            const int wall = at == b.u + t ? at + side : at - 4;
-            k.p.box(REAR, wall, y, 4, h, s.dim).box(PLAY, wall, y, 4, h - 28, s.wall);              // partition, with its door left open
+        room(k, b.u + (b.join_a ? 0 : t), y, b.w - (b.join_a ? 0 : t) - (b.join_b ? 0 : t), h, main, r.next(), open_air ? &lights : nullptr);
+        for (int i = 1; i < n; ++i) {
+            const int c = grid(b, i);
+            k.p.box(REAR, c - thick / 2, y, thick, h, s.frame).box(REAR, c - thick / 2, y, 1, h, s.trim);
+            if (s.era == Era::Concrete) k.p.poly(REAR, {{c - 12.0, y + 8.0}, {c + 12.0, y + 8.0}, {c + 4.0, y + 18.0}, {c - 4.0, y + 18.0}}, s.frame);
+            if (s.era == Era::Civic) k.p.line(REAR, c - 13, y + 7, c - 2, y + 20, 2, s.frame).line(REAR, c + 13, y + 7, c + 2, y + 20, 2, s.frame);
+            if (!bearing(i) || span > 1) continue;
+            // Lines that hold the building square. Each leaves a doorway: an arch, a braced portal, or a slot between walls.
+            const int door = 31;
+            if (s.era == Era::Masonry) { k.p.box(PLAY, c - 5, y, 10, h - door, ink::BRICK); for (int a = -5; a < 5; ++a) k.p.box(PLAY, c + a, y + h - door, 1, R(std::abs(a + 0.5) * 0.7), ink::DRESS); }
+            else if (s.era == Era::Civic) k.p.box(PLAY, c - 2, y, 5, h - door, s.frame).line(PLAY, c, y + 9, c - 16, y + 8, 2, s.frame).line(PLAY, c - 13, y + 7, c - 2, y + 17, 3, s.brace).line(PLAY, c + 14, y + 7, c + 3, y + 17, 3, s.brace);
+            else k.p.box(PLAY, c - 3, y, 6, h - door, s.slab);
         }
         q += span;
     }
-    // frame: floors, outer walls, columns where a floor needs them
+    // Floors, end walls and what they rest on.
     for (int q = 0; q <= b.storeys; ++q) {
         if (q > 0 && q < b.hall) continue;
-        const int y = b.floor - q * b.height;
-        k.p.box(PLAY, b.u, y, b.w, q == 0 ? 8 : 6, s.slab).box(PLAY, b.u, y, b.w, 2, s.lip);
-        if (q > 0) for (int a = b.u + 10; a < b.u + b.w - 10; a += b.bay / 2) k.p.box(REAR, a, y + 6, 3, 4, s.frame);     // joist ends
+        const int y = low - q * b.height, j = q > 0 && q < b.storeys ? b.jut : 0;
+        deck(k, b, b.u - j, b.w + 2 * j, y);
+        if (j > 0) { rail(k, REAR, b.u - j, y, j); rail(k, REAR, b.u + b.w, y, j); }
+        if (q > 0) for (int i = 0; i < n; ++i) for (int a = grid(b, i) + 9; a < grid(b, i + 1) - 6; a += 12) k.p.box(REAR, a, y + 7, 3, 3, s.frame);
     }
-    const int door = 30;
+    constexpr int door = 30;
     for (const int side : {0, 1}) {
-        const int a = side ? b.u + b.w - t : b.u;
-        k.p.box(PLAY, a, top, t, b.storeys * b.height, s.wall);
+        if (side ? b.join_b : b.join_a) continue;
         const int ground = k.finished(side ? b.u + b.w + 6 : b.u - 6);
-        for (int q = 0; q < b.storeys; ++q) if (q == 0 || q >= b.hall) {
-            const int fl = b.floor - q * b.height;
+        for (int q = 0; q < b.storeys; ++q) {
+            const int t = wall_at(k, b, q), a = side ? b.u + b.w - t : b.u, fl = low - q * b.height;
+            k.p.box(PLAY, a, fl - b.height, t, b.height, s.era == Era::Concrete ? s.slab : s.wall);
+            if (s.era == Era::Civic) k.p.box(PLAY, side ? a : a + t - 3, fl - b.height, 3, b.height, s.frame);           // steel inside, stone out
+            if (q > 0 && q < b.hall) continue;
             if (std::abs(ground - fl) < 7) k.p.clear(a, fl - door, t, door).box(PLAY, a - (side ? 0 : 2), fl - door - 4, t + 2, 4, s.trim);
-            else if (fl < ground - 6 && q > 0) k.p.box(PLAY, a + 1, fl - b.height + 13, t - 2, b.height - 26, ink::PANE).box(PLAY, a, fl - b.height + 10, t, 3, s.trim).box(PLAY, a, fl - 14, t, 2, s.trim);
+            else if (fl < ground - 6 && (q > 0 || b.legs > 0)) k.p.box(PLAY, a + 1, fl - b.height + 13, t - 2, b.height - 26, ink::PANE).box(PLAY, a, fl - b.height + 10, t, 3, s.trim).box(PLAY, a, fl - 14, t, 2, s.trim);
         }
-        k.p.box(PLAY, a - (side ? 0 : 2), b.floor - 8, t + 2, 8, s.plinth);
-        if (std::abs(ground - b.floor) < 7) k.p.clear(a - 2, b.floor - 8, t + 4, 8);
+        const int t = wall_at(k, b, 0), a = side ? b.u + b.w - t : b.u;
+        if (b.legs == 0) k.p.box(PLAY, a - (side ? 0 : 2), low - 8, t + 2, 8, s.plinth);
+        if (b.legs == 0 && std::abs(ground - low) < 7) k.p.clear(a - 2, low - 8, t + 4, 8);
+        if (s.era == Era::Masonry && b.hall > 1 && b.legs == 0) {                                       // a tall wall leans on buttresses
+            const int g = std::min(ground, low), hh = b.hall * b.height;
+            if (g > low - hh * 2 / 3) k.p.poly(PLAY, {{side ? b.u + b.w + 0.0 : b.u + 0.0, low - hh * 0.8}, {side ? b.u + b.w + 6.0 : b.u - 6.0, low - hh * 0.66}, {side ? b.u + b.w + 14.0 : b.u - 14.0, g + 3.0}, {side ? b.u + b.w + 0.0 : b.u + 0.0, g + 3.0}}, s.wall).line(PLAY, side ? b.u + b.w + 0 : b.u, low - hh * 0.8, side ? b.u + b.w + 6 : b.u - 6, low - hh * 0.66, 3, s.trim);
+        }
     }
-    if (b.hall <= 1 && b.w > 150) for (int a = b.u + 2 * b.bay; a < b.u + b.w - b.bay; a += 2 * b.bay) for (int q = 0; q < b.storeys; ++q)
-        k.p.box(REAR, a, b.floor - (q + 1) * b.height + 6, 5, b.height - 6, s.frame).box(REAR, a - 3, b.floor - (q + 1) * b.height + 6, 11, 3, s.frame);
-    int bottom = b.floor + 8;
-    for (int q = 0; q < b.cellars; ++q) {                                                      // dug out below, walled against the earth
-        constexpr int deep = 40;
+    int bottom = low + 8;
+    for (int q = 0; q < b.cellars && b.legs == 0; ++q) {                                               // dug out below, walled against the earth
+        constexpr int deep = 42;
         k.p.box(PLAY, b.u - 3, bottom, b.w + 6, deep + 9, s.hold).clear(b.u + 7, bottom, b.w - 14, deep);
         const Room use = r.pick(std::array<Room, 5>{Room::Boilers, Room::Pipes, Room::Store, Room::Vats, Room::Pumps});
-        room(k, b.u + 7, bottom, b.w - 14, deep, use, r.next(), false);
-        k.p.box(PLAY, b.u - 3, bottom + deep, b.w + 6, 9, s.slab).box(PLAY, b.u + 7, bottom + deep, b.w - 14, 2, s.lip).clear(b.u + 14, bottom - 9, 24, 9);
+        room(k, b.u + 7, bottom, b.w - 14, deep, use, r.next(), nullptr);
+        for (int i = 0; i < n; ++i) {
+            const int a = grid(b, i), e = grid(b, i + 1);
+            if (s.era == Era::Masonry) for (int c = std::max(a, b.u + 7); c < std::min(e, b.u + b.w - 7); ++c) { const double v = (c + 0.5 - (a + e) / 2.0) / ((e - a) / 2.0); k.p.box(PLAY, c, bottom, 1, R(14 * (1 - std::sqrt(std::max(0.0, 1 - v * v)))), ink::BRICK); }
+            if (i > 0) k.p.box(REAR, a - 5, bottom, 10, deep, s.dim).box(REAR, a - 5, bottom, 2, deep, s.trim);
+        }
+        k.p.box(PLAY, b.u - 3, bottom + deep, b.w + 6, 9, s.slab).box(PLAY, b.u + 7, bottom + deep, b.w - 14, 2, s.lip).clear(b.u + 14, bottom - 9, 24, 23);
         ladder(k, REAR, b.u + 20, bottom - 8, deep + 8);
         bottom += deep + 9;
     }
-    if (b.footings) {
-        footing(k, b.u, bottom, 8, s.slab, s.plinth);
-        footing(k, b.u + b.w - 8, bottom, 8, s.slab, s.plinth);
-        const int n = std::max(1, b.w / 90);
-        for (int i = 1; i < n; ++i) footing(k, b.u + b.w * i / n - 4, bottom, 8, s.slab, s.plinth);
+    if (b.footings) for (int i = 0; i <= n; ++i) {
+        if (b.legs > 0 ? i % 2 != 0 : s.era == Era::Masonry && i > 0 && i < n && !bearing(i)) continue;
+        ground_line(k, i == 0 ? b.u + 4 : i == n ? b.u + b.w - 4 : grid(b, i), b.legs > 0 ? b.floor + 1 : bottom, std::min(8, b.storeys));
     }
     roof(k, b, r.next());
     facade(k, b, r.next());
 }
-// A building with a past: raised by a later hand, set back so the old cornice still shows.
-void grown_block(const Kit& k, Block b, uint64_t seed, double chance) {
+
+// ---- masses. The outline comes first: what a building is for decides how it stands.
+enum class Mass : std::uint8_t { Slab, Steps, Podium, Court, Stilts, Bridge, Row, Nave };
+struct Brief {
+    int u, w, floor, storeys, height, bay;
+    double clad_a, clad_b;
+    std::array<Room, 8> rooms;
+    Room great = Room::Engine;                  // what its tall room is for, when it has one
+    int cellars = 0;
+    bool footings = true;
+};
+Block block_of(const Brief& q) {
+    Block b{};
+    b.u = q.u; b.w = q.w; b.floor = q.floor; b.storeys = q.storeys; b.height = q.height; b.bay = q.bay;
+    b.clad_a = q.clad_a; b.clad_b = q.clad_b; b.rooms = q.rooms; b.cellars = q.cellars; b.footings = q.footings;
+    return b;
+}
+Roof any_roof(const Kit& k, Rng& r) {
+    constexpr std::array<std::array<Roof, 5>, kEras> own{{{Roof::Gable, Roof::Mansard, Roof::Gable, Roof::Saw, Roof::Lantern}, {Roof::Mansard, Roof::Barrel, Roof::Flat, Roof::Glass, Roof::Lantern}, {Roof::Flat, Roof::Shells, Roof::Saw, Roof::Flat, Roof::Shed}}};
+    return r.pick(own[static_cast<std::size_t>(k.s.era)]);
+}
+// Later storeys on an older house. Its walls were never meant for them, so the new frame brings its own columns down
+// through the old rooms to footings of their own, and a deep girder gathers the load on the way.
+void raise(const Kit& k, const Block& host, int storeys, uint64_t seed) {
     Rng r(seed);
-    while (b.storeys > 1 && b.storeys > b.hall && block_top(b) < 74) --b.storeys;               // leave the sky some room
-    if (b.w < 84 || block_top(b) < 210 || !r.chance(chance)) { block(k, b, r.next()); return; }
-    Block up = b;
-    const int in = r.in(8, b.w / 6);
-    up.u = b.u + in; up.w = b.w - in - r.in(6, b.w / 5); up.floor = block_top(b) - 6; up.storeys = r.in(1, 2); up.hall = 0; up.cellars = 0; up.footings = false; up.height = r.in(42, 48);
-    up.roof = r.pick(std::array<Roof, 4>{Roof::Flat, Roof::Saw, Roof::Barrel, Roof::Shed}); up.rise = 18;
-    up.clad_a = r.chance(0.5) ? 0 : 0.4; up.clad_b = up.clad_a + 0.6;
-    for (auto& m : up.rooms) m = r.pick(std::array<Room, 4>{Room::Office, Room::Work, Room::Switch, Room::Store});
-    b.roof = Roof::Flat;
-    block(k, b, r.next());
+    Block up = host;
     const Kit later = k.in_era(r.next(), 1.0);
+    const int in = r.in(-10, host.w / 6), out = r.in(4, host.w / 5);
+    up.u = host.u + in; up.w = std::max(56, host.w - in - out); up.floor = block_top(host) - 16; up.storeys = storeys; up.hall = 0; up.cellars = 0; up.footings = false; up.height = r.in(40, 47); up.bay = r.in(38, 58); up.legs = 0;
+    up.join_a = up.join_b = false;
+    up.roof = any_roof(later, r); up.rise = 20;
+    up.clad_a = r.chance(0.5) ? 0 : 0.4; up.clad_b = up.clad_a + 0.6;
+    for (auto& m : up.rooms) m = small_use(r);
+    const int girder = up.floor + 8, roof_ = block_top(host);
+    truss(later, PLAY, up.u, girder, up.w, roof_ - girder + 1, 22, later.s.frame, later.s.brace);
+    for (int i = 0; i <= bays(up); i += std::max(1, bays(up))) {                                       // the two lines that go all the way
+        const int c = std::clamp(grid(up, i), host.u + 16, host.u + host.w - 16);
+        later.p.box(REAR, c - 5, roof_, 10, host.floor - roof_, later.s.frame).box(REAR, c - 5, roof_, 2, host.floor - roof_, later.s.accent);
+        for (int v = roof_ + 14; v < host.floor; v += 30) later.p.box(REAR, c - 7, v, 14, 4, later.s.brace);
+        if (host.footings) later.p.box(PLAY, c - 4, host.floor + 8 + host.cellars * 51, 8, std::max(20, k.rock(c) + 34 - host.floor - 8 - host.cellars * 51), ink::CONC);
+    }
     block(later, up, r.next());
+}
+void mass(const Kit& k, const Brief& q, Mass m, uint64_t seed) {
+    Rng r(seed);
+    Block b = block_of(q);
+    const bool turn = r.chance(0.5);
+    b.storeys = std::max(1, R(b.storeys * k.land.s.skyline));
+    // Leave the sky some room.
+    while (b.storeys > 1 && b.floor - b.storeys * b.height < 92) --b.storeys;
+    switch (m) {
+    case Mass::Steps: {                                            // each part a storey or two lower than the one it leans on
+        const int n = q.w > 210 ? 3 : 2, cut = std::max(1, b.storeys / n);
+        for (int i = 0; i < n; ++i) {
+            const int j = turn ? n - 1 - i : i;
+            Block part = b;
+            part.u = b.u + b.w * j / n; part.w = b.u + b.w * (j + 1) / n - part.u;
+            part.storeys = std::max(1, b.storeys - i * cut);
+            part.join_a = j > 0; part.join_b = j + 1 < n;
+            if (part.storeys > (i + 1 < n ? std::max(1, b.storeys - (i + 1) * cut) : 0)) (turn ? part.join_a : part.join_b) = false;     // the taller one keeps its wall
+            part.roof = i == 0 ? any_roof(k, r) : r.chance(0.5) ? Roof::Flat : Roof::Shed; part.rise = 16; part.turn = turn;
+            part.clad_a = 0; part.clad_b = r.chance(clamp01(0.25 + q.clad_b - q.clad_a)) ? 1 : 0;
+            block(k, part, r.next());
+        }
+        return;
+    }
+    case Mass::Podium: {
+        Block low = b, high = b;
+        low.storeys = std::max(1, std::min(2, b.storeys - 1)); low.roof = Roof::Flat; low.hall = low.storeys > 1 && r.chance(0.5) ? 2 : 0; if (low.hall) low.rooms[0] = q.great;
+        high.w = std::max(64, b.w * r.in(34, 48) / 100); high.u = turn ? b.u + b.w - high.w - r.in(0, 14) : b.u + r.in(0, 14);
+        high.floor = block_top(low); high.storeys = std::max(1, b.storeys - low.storeys); high.cellars = 0; high.footings = false; high.roof = any_roof(k, r); high.rise = 18; high.clad_a = 0; high.clad_b = r.chance(0.6) ? 1 : 0.5;
+        block(k, low, r.next());
+        for (int i = 0; i <= bays(high); ++i) { const int c = std::clamp(grid(high, i), high.u + 4, high.u + high.w - 5); k.p.box(REAR, c - 5, block_top(low), 10, low.floor - block_top(low), k.s.frame).box(REAR, c - 5, block_top(low), 2, low.floor - block_top(low), k.s.trim); }
+        block(k, high, r.next());
+        return;
+    }
+    case Mass::Court: {                                            // two wings, and between them a hall under glass
+        Block a = b, c = b, mid = b;
+        a.w = c.w = std::max(54, b.w * 3 / 10); c.u = b.u + b.w - c.w; mid.u = a.u + a.w; mid.w = c.u - mid.u;
+        mid.storeys = std::max(2, b.storeys * 6 / 10); mid.hall = mid.storeys; mid.roof = k.s.era == Era::Concrete ? Roof::Shells : Roof::Glass; mid.join_a = mid.join_b = true; mid.clad_a = mid.clad_b = 0; mid.rooms[0] = q.great;
+        a.roof = any_roof(k, r); c.roof = a.roof; a.rise = c.rise = 18; c.turn = true;
+        const int less = r.in(0, 2);
+        c.storeys = std::max(1, b.storeys - less);
+        a.clad_a = c.clad_a = 0; a.clad_b = r.chance(0.6) ? 1 : 0; c.clad_b = a.clad_b > 0 ? 0 : 1;
+        block(k, mid, r.next()); block(k, a, r.next()); block(k, c, r.next());
+        return;
+    }
+    case Mass::Stilts: b.legs = 40; b.storeys = std::max(1, b.storeys - 1); b.cellars = 0; b.jut = k.s.era == Era::Concrete ? 9 : 0; b.roof = Roof::Flat; block(k, b, r.next()); return;
+    case Mass::Bridge: {                                           // two towers and a few storeys that span from one to the other
+        Block a = b, c = b, top = b;
+        a.w = c.w = std::max(48, b.w / 5); c.u = b.u + b.w - c.w;
+        a.storeys = c.storeys = std::max(3, b.storeys); a.clad_a = c.clad_a = 0; a.clad_b = 1; c.clad_b = r.chance(0.5) ? 1 : 0;
+        const int up = std::max(1, a.storeys / 3);
+        top.u = a.u + a.w; top.w = c.u - top.u; top.floor = b.floor - (a.storeys - up) * b.height; top.storeys = up; top.join_a = top.join_b = true; top.footings = false; top.cellars = 0; top.hall = 0;
+        a.roof = c.roof = top.roof = Roof::Flat;
+        truss(k, PLAY, top.u, top.floor + 8, top.w, 18, 24, k.s.frame, k.s.brace);
+        block(k, top, r.next()); block(k, a, r.next()); block(k, c, r.next());
+        return;
+    }
+    case Mass::Row: {                                              // narrow houses, each with its own gable and its own idea of height
+        const int n = std::max(2, b.w / 66);
+        for (int i = 0; i < n; ++i) {
+            Block h = b;
+            h.u = b.u + b.w * i / n; h.w = b.u + b.w * (i + 1) / n - h.u; h.bay = h.w / 2; h.height = b.height + r.in(-3, 3); h.storeys = std::max(1, b.storeys + r.in(-1, 1)); h.hall = 0;
+            h.roof = r.pick(std::array<Roof, 4>{Roof::Gable, Roof::Gable, Roof::Mansard, Roof::Shed}); h.rise = 22; h.turn = r.chance(0.5);
+            const bool open = r.chance(1 - clamp01(q.clad_b - q.clad_a + 0.15));
+            h.clad_a = 0; h.clad_b = open ? 0 : 1;
+            const Kit own = k.in_era(r.next(), 0.25);
+            block(own, h, r.next());
+        }
+        return;
+    }
+    case Mass::Nave: {                                             // one great room with lower aisles against it
+        Block mid = b, a = b, c = b;
+        a.w = c.w = std::max(42, b.w / 5); c.u = b.u + b.w - c.w; mid.u = a.u + a.w; mid.w = c.u - mid.u;
+        mid.storeys = std::max(3, b.storeys); mid.hall = mid.storeys; mid.rooms[0] = q.great; mid.roof = k.s.era == Era::Masonry ? Roof::Lantern : k.s.era == Era::Civic ? Roof::Barrel : Roof::Shells; mid.join_a = mid.join_b = true;
+        a.storeys = c.storeys = std::max(1, mid.storeys - 2); a.roof = c.roof = Roof::Shed; a.rise = c.rise = 20; a.turn = true; a.clad_a = c.clad_a = 0; a.clad_b = 1; c.clad_b = r.chance(0.5) ? 1 : 0;
+        block(k, a, r.next()); block(k, c, r.next()); block(k, mid, r.next());
+        // Above the aisles the great room has walls of its own, on the columns that part it from them.
+        for (const int e : {mid.u, mid.u + mid.w - 6}) { const int y0 = block_top(mid), y1 = block_top(a) - 2; k.p.box(PLAY, e, y0, 6, y1 - y0, k.s.wall); for (int v = y0 + 8; v < y1 - 24; v += 26) k.p.box(PLAY, e, v, 6, 18, ink::PANE); k.p.box(REAR, e, y1, 6, b.floor - y1, k.s.frame); }
+        return;
+    }
+    case Mass::Slab: break;
+    }
+    if (b.roof == Roof::Flat) b.roof = any_roof(k, r);
+    b.rise = 20; b.turn = turn;
+    if (b.storeys > 2 && b.hall == 0 && r.chance(0.3)) { b.hall = 2; b.rooms[0] = q.great; }
+    const int extra = r.in(1, 2);
+    const bool grown = b.w >= 90 && block_top(b) > 190 && r.chance(0.6 * k.land.s.mixing);
+    if (grown) b.roof = Roof::Flat;
+    block(k, b, r.next());
+    if (grown) raise(k, b, extra, r.next());
 }
 void chimney(const Kit& k, int u, int y, int h, int w, uint64_t seed) {
     const auto& s = k.s;
@@ -531,98 +803,5 @@ void tree(Canvas& c, int plane, int x, int y, int low, int high, uint64_t seed, 
         const double a = cx + r.range(-0.36, 0.36) * h, b = cy - r.range(-0.08, 0.36) * h, q = h * r.range(0.11, 0.2);
         p.line(plane, cx, cy + h * 0.06, a, b, 2, bark);
         p.arc(plane, a, b, q * 1.35, q, 0, leaf).arc(plane, a - q * 0.3, b - q * 0.4, q * 0.8, q * 0.42, 0, light);
-    }
-}
-// ---- underground
-int main_level(const Settings& s, int64_t k) {        // the service gallery crosses each district boundary at this floor level
-    return 822 + static_cast<int>(hash(s.seed, k, 0, 95) % 56);      // below every foundation and every basin
-}
-// A driven gallery. In loose ground it is lined all round; in rock it keeps a rock crown pinned with bolts.
-// With `ties` it is one that crosses the whole country. Cut in one piece it would sever the ground above from the ground
-// below, so rock is left standing across it: the way goes on behind, framed by a portal on either side.
-struct Tie { int begin, end; };                       // distances from the riser, on one side of it
-Tie tie_at(uint64_t seed, int n) noexcept {
-    const auto h = hash(seed, n, 0, 98);
-    const int begin = 130 + n * 520 + static_cast<int>(h % 250);
-    return {begin, begin + 78 + static_cast<int>(h >> 16 & 127U)};
-}
-void gallery(const Kit& k, int u0, int u1, int f, int h, bool services, uint64_t seed, const int* ties = nullptr) {
-    if (u0 > u1) std::swap(u0, u1);
-    const int w = u1 - u0;
-    if (w < 4 || !k.sees(u0 - 40, f - h - 40, w + 80, h + 60)) return;
-    const auto& s = k.s;
-    const int t = 5, crown = h / 4;
-    // Which stretch between two ties a column is in; -1 stands for the rock itself.
-    const auto stretch = [&](int u) {
-        if (ties == nullptr) return 0;
-        const bool west = u < *ties;
-        const int d = west ? *ties - u : u - *ties - 30;
-        const int n = std::max(0, d) / 520;
-        for (int q = std::max(0, n - 1); q <= n; ++q) { const Tie t2 = tie_at(k.site.seed ^ (west ? 1U : 2U), q); if (d >= t2.begin && d < t2.end) return -1; if (d < t2.begin) return q * 2 + west; }
-        return (n + 1) * 2 + west;
-    };
-    const auto tied = [&](int u) { return stretch(u) < 0; };
-    for (int u = u0; u < u1; ++u) {
-        const bool loose = f - h < k.rock(u);
-        if (tied(u)) {
-            const bool edge = !tied(u - 7) || !tied(u + 7);
-            if (edge) k.p.box(PLAY, u, f - h - 6, 1, h + 12, s.hold);
-            k.p.box(REAR, u, f - h, 1, h, s.dim);
-            continue;
-        }
-        k.p.box(PLAY, u, f, 1, 1, s.lip).box(PLAY, u, f + 1, 1, 4, s.slab).box(PLAY, u, f + 5, 1, 4, ink::GABION);
-        const int top = f - h, wob = loose ? 0 : R(noise1(seed, u, 26, 96) * 3);
-        k.p.box(PLAY, u, top - t + wob, 1, h + t - wob, 0);
-        k.p.box(REAR, u, top - t + wob, 1, h + t - wob, loose ? s.back : u / 4 % 9 == 0 ? ink::BASALT : ink::DEEP);
-        if (loose) k.p.box(PLAY, u, top - t, 1, t, s.slab).box(REAR, u, f - 14, 1, 14, s.dado);
-    }
-    for (int u = u0 + 18; u < u1 - 8; u += 44) {
-        if (tied(u - 12) || tied(u) || tied(u + 28)) continue;
-        const bool loose = f - h < k.rock(u);
-        if (loose) k.p.box(REAR, u, f - h, 4, h, s.frame).box(REAR, u - 5, f - h, 14, 3, s.frame).box(REAR, u - 3, f - h + 3, 10, 2, s.frame);
-        else k.p.line(PLAY, u, f - h - 2, u - 9, f - h - 25, 1, ink::SCORED).box(PLAY, u - 2, f - h - 4, 5, 2, ink::IRON).line(PLAY, u + 20, f - h - 2, u + 27, f - h - 24, 1, ink::SCORED).box(PLAY, u + 18, f - h - 4, 5, 2, ink::IRON);
-    }
-    if (services) for (int a = u0; a < u1;) {                                    // each stretch was fitted out for something else
-        const int part = stretch(a);
-        int e = a + 1;
-        while (e < u1 && stretch(e) == part) ++e;
-        const int y = f - h, sw = e - a;
-        if (part >= 0) switch (hash(k.site.seed, part, 0, 99) % 4) {
-        case 0: pipe_h(k, REAR, a, y + 5, sw, 8, s.metal, 52); pipe_h(k, REAR, a, y + 16, sw, 4, ink::OXIDE, 38); k.p.box(REAR, a, y + 23, sw, 3, ink::CABLE).box(REAR, a, y + 26, sw, 1, ink::IRON); break;
-        case 1: pipe_h(k, REAR, a, y + 4, sw, 13, ink::BARE, 70); k.p.box(REAR, a, y + 20, sw, 2, ink::CABLE); break;
-        case 2: for (const int v : {5, 10, 15}) k.p.box(REAR, a, y + v, sw, 2, v == 10 ? ink::CABLE : ink::RUBBER); for (int u = a + 9; u < e - 4; u += 22) k.p.box(REAR, u, y + 3, 2, 17, s.frame); if (sw > 60) cabinets(k, a + sw / 3, f - 2, 3, k.seed ^ static_cast<uint64_t>(part)); break;
-        default: pipe_h(k, REAR, a, f - 13, sw, 6, ink::COPPER, 44); if (sw > 90) crates(k, a + sw / 2, f - 2, 40, k.seed ^ static_cast<uint64_t>(part)); break;
-        }
-        a = e;
-    }
-    for (int u = u0 + 40; u < u1 - 8; u += 88) k.p.box(REAR, u - 1, f - h + crown + 12, 8, 3, ink::MATTE).box(REAR, u, f - h + crown + 15, 6, 2, s.lamp);
-    for (int u = u0 + 4; u < u1 - 6; u += 9) k.p.box(REAR, u, f - 2, 5, 2, ink::TAR);
-    k.p.box(REAR, u0, f - 3, w, 1, ink::SCORED);
-}
-void shaft(const Kit& k, int u, int top, int bottom, int w, bool lift) {
-    const auto& s = k.s;
-    const int t = 5, h = bottom - top;
-    if (h < 8 || !k.sees(u - t - 12, top - 12, w + 2 * t + 24, h + 24)) return;
-    k.p.box(PLAY, u - t, top, w + 2 * t, h, s.slab).clear(u, top, w, h).box(REAR, u, top, w, h, s.back);
-    for (int y = top + 12; y < bottom; y += 26) k.p.box(REAR, u, y, w, 2, s.frame).box(PLAY, u - t - 2, y, 2, 6, s.slab).box(PLAY, u + w + t, y, 2, 6, s.slab);
-    ladder(k, REAR, u + 3, top, h);
-    pipe_v(k, REAR, u + w - 9, top, h, 5, s.metal);
-    if (lift) {
-        const int at = top + h * 2 / 5;
-        k.p.box(REAR, u + w / 2 - 6, top, 1, h, ink::SCORED).box(REAR, u + w / 2 + 8, top, 1, h, ink::SCORED).box(REAR, u + w / 2 + 1, top, 1, at - top, ink::IRON);
-        k.p.box(REAR, u + w / 2 - 8, at, 18, 26, s.accent).box(REAR, u + w / 2 - 6, at + 4, 14, 14, ink::LIT).box(REAR, u + w / 2 + 1, at + 4, 1, 22, ink::IRON);
-    }
-    for (int y = top + 30; y < bottom - 10; y += 74) k.p.box(REAR, u + w / 2 - 3, y, 6, 2, s.lamp);
-}
-// The gallery that ties one district to the next: level from each end to a riser that takes up the difference.
-void service_main(const Kit& k, int riser, int w) {
-    const int a = main_level(k.land.s, k.site.k), b = main_level(k.land.s, k.site.k + 1), first = k.p.flip ? b : a, last = k.p.flip ? a : b;
-    gallery(k, 0, riser + w, first, 36, true, k.seed ^ 11, &riser);
-    gallery(k, riser, k.site.len(), last, 36, true, k.seed ^ 12, &riser);
-    if (std::abs(first - last) > 6) {
-        const int top = std::min(first, last) - 36, bottom = std::max(first, last);
-        shaft(k, riser, top, bottom, w, true);
-        k.p.clear(riser - 6, first - 34, 7, 34).clear(riser + w - 1, last - 34, 7, 34).box(PLAY, riser - 5, bottom, w + 10, 6, k.s.slab);
-        k.p.clear(first < last ? riser - 5 : riser, std::min(first, last), 0, 0);
     }
 }

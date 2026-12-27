@@ -5,7 +5,7 @@ extends SceneTree
 const Places = preload("res://scripts/gen_places.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
-const WEST := "13fece3e471104b552d2d54db464942d3cf9bc7f7e2682a53cd3f62c261f2ab7"
+const WEST := "313fcd686220875b4331e4458a57da3fe80849c82172a0f9f1b0433101f5d543"
 var checks := 0
 var failures: Array[String] = []
 var host: Node
@@ -57,6 +57,15 @@ func values() -> void:
 	check(ids.size() == Places.EXAMPLES.size(),"every example saves under its own name")
 	var round_trip: Dictionary = JSON.parse_string(JSON.stringify(Places.recipe(77,1024)))
 	check(Places.canonical(round_trip) == Places.recipe(77,1024) and Places.label(round_trip) == "places-77-e1024","a recipe survives JSON")
+	# What an author settles about one district is what stands there; the seed still decides the rest.
+	var asked := Places.recipe(5,0,2048,{"districts":{"1":{"family":"power","form":"mountain","era":"civic"}}})
+	var given := Places.generate(asked)
+	if check(not given.has("error"),"a settled district generates / "+str(given.get("error",""))):
+		var row: Array = given.districts.filter(func(d: Dictionary) -> bool: return int(d.index) == 1)
+		check(row.size() == 1 and row[0].family == "power" and row[0].form == "mountain" and row[0].era == "civic","district 1 is what was asked for / "+str(row))
+	check(Places.canonical(JSON.parse_string(JSON.stringify(asked))) == asked,"settled districts survive JSON")
+	check(Places.generate(Places.recipe(5,0,1024,{"districts":{"1":{"form":"mountain"}}})).has("error"),"a form without its family is refused")
+	check(Places.generate(Places.recipe(5,0,1024,{"districts":{"1":{"family":"castle"}}})).has("error"),"an unknown family is refused")
 	# Two stretches that overlap agree there, so two that touch meet without a seam.
 	var west := Places.generate(Places.recipe(77,0,1024))
 	var both := Places.generate(Places.recipe(77,512,1024))
@@ -91,7 +100,19 @@ func workbench() -> void:
 	var form: Window = wb.places
 	form.fill(Places.recipe(204,1024,2048))
 	if not await until(func() -> bool: return not form.get_ok_button().disabled,"a preview"): return
-	check("Hillside" in form._said.text or "Buried" in form._said.text or "Waterworks" in form._said.text,"the preview says what is there")
+	check(Places.FAMILIES.any(func(row: Array) -> bool: return row[1]+":" in form._said.text),"the preview says what is there / "+form._said.text)
+	# Settle one district from the row above the picture.
+	var pickers: Array = form._choices.find_children("*","OptionButton",true,false)
+	if check(pickers.size() >= 3,"districts can be settled from the form"):
+		pickers[0].select(4)
+		pickers[0].item_selected.emit(4)
+		var held: Dictionary = form.recipe().places.get("districts",{})
+		check(held.size() == 1 and held.values()[0] == {"family":Places.FAMILIES[3][0]},"the choice is in the recipe / "+str(held))
+		await until(func() -> bool: return not form.get_ok_button().disabled,"a preview of the choice")
+		check(Places.FAMILIES[3][1]+":" in form._said.text,"the choice shows / "+form._said.text)
+		form._settled = {}
+		form._changed()
+		if not await until(func() -> bool: return not form.get_ok_button().disabled,"the seed's own again"): return
 	var serial: int = host._microscenario_request_serial
 	form.hide()
 	form.confirmed.emit()

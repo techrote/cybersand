@@ -12,13 +12,17 @@ constexpr std::array<Suite, 4> kCover{{
         {ink::EARTH, ink::PEAT, ink::DRESS, 0}, {ink::HEARTH, ink::CLAY, ink::MARBLE, 19}, {ink::PEAT, ink::COALROCK, ink::EARTH, 7}}},
     {{{ink::BASALT, ink::RUST, ink::DEEP, 0}, {ink::HEARTH, ink::COALROCK, ink::DEEP, 0}, {ink::EARTH, ink::RUST, ink::BASALT, 11}, {ink::PEAT, ink::COALROCK, ink::DEEP, 8},
         {ink::CLAY, ink::RUST, ink::BASALT, 9}, {ink::BASALT, ink::COALROCK, ink::DEEP, 0}, {ink::DEEP, ink::BASALT, ink::FACET, 0}}}}};
-constexpr std::array<Bed, 5> kDeep{{{ink::DEEP, ink::BASALT, ink::FACET, 0}, {ink::DEEP, ink::COALROCK, ink::FACET, 0}, {ink::BASALT, ink::COALROCK, ink::DEEP, 0},
-    {ink::DEEP, ink::COALROCK, ink::BASALT, 0}, {ink::COALROCK, ink::BASALT, ink::DEEP, 0}}};
+constexpr std::array<std::array<Bed, 5>, 3> kDeep{{
+    {{{ink::DEEP, ink::BASALT, ink::FACET, 0}, {ink::DEEP, ink::COALROCK, ink::FACET, 0}, {ink::BASALT, ink::COALROCK, ink::DEEP, 0}, {ink::DEEP, ink::COALROCK, ink::BASALT, 0}, {ink::COALROCK, ink::BASALT, ink::DEEP, 0}}},
+    {{{ink::DEEP, ink::FACET, ink::FACET, 0}, {ink::FACET, ink::DEEP, ink::DEEP, 0}, {ink::DEEP, ink::FACET, ink::DRESS, 0}, {ink::DEEP, ink::DEEP, ink::FACET, 0}, {ink::FACET, ink::DEEP, ink::DRESS, 0}}},
+    {{{ink::BASALT, ink::DEEP, ink::COALROCK, 0}, {ink::HEARTH, ink::COALROCK, ink::DEEP, 0}, {ink::DEEP, ink::HEARTH, ink::BASALT, 0}, {ink::BASALT, ink::HEARTH, ink::DEEP, 0}, {ink::DEEP, ink::BASALT, ink::HEARTH, 0}}}}};
 
+// The ground's own seed, and how high its rock stands. Only geology takes this; it cannot be asked with a bare seed.
+struct Geo { uint64_t seed; double rise; operator uint64_t() const noexcept { return seed; } };
 struct Beds {                                          // where a cell lies in the rock, independent of the surface
     double s; int fault; bool gouge;
 };
-Beds bed_at(uint64_t seed, int x, int y) noexcept {
+Beds bed_at(const Geo& seed, int x, int y) noexcept {
     // Leaning faults every several hundred cells; the block between two faults has one slip.
     const double lean = 0.32, u = x - (y - 560) * lean;
     const int j = fdiv(I(u), 830);
@@ -31,29 +35,55 @@ Beds bed_at(uint64_t seed, int x, int y) noexcept {
     const double fold = noise1(seed, x, 760, 32) * 74 + noise1(seed, x, 235, 33) * 17 + noise1(seed, x, 41, 34) * 2.4;
     return {y + fold + slip - drag, block, near < 1.6 + noise1(seed, y, 19, 35)};
 }
-P bed_paint(uint64_t seed, int x, int y) noexcept {
+constexpr int kDykes = 1900;
+bool has_dyke(const Geo& seed, int q) noexcept { return hash(seed, q, 0, 40) % 5 >= 2; }
+double dyke_x(const Geo& seed, int q, int y) noexcept {
+    const auto h = hash(seed, q, 0, 40);
+    return q * 1900 + unit(mix(h)) * 1500 + (y - 700) * ((h >> 9 & 1U) ? 0.28 : -0.22) + noise1(seed, y, 64, 41 + static_cast<uint64_t>(q & 7)) * 9;
+}
+// The old land surface under the cover beds. Some countries stand on it, others are buried deep above it.
+double basement(const Geo& seed, int x) noexcept {
+    return 610 - seed.rise + unit(hash(seed, 0, 0, 47)) * 220 + noise1(seed, x, 900, 48) * 105 + noise1(seed, x, 310, 36) * 34 + noise1(seed, x, 77, 37) * 9;
+}
+int cover_pitch(const Geo& seed) noexcept { return 34 + static_cast<int>(hash(seed, 0, 0, 49) % 30); }
+double bed_floor(const Geo& seed, int q, bool deep) noexcept { const int pitch = deep ? 74 : cover_pitch(seed); return q * pitch + (unit(hash(seed, q, deep, 42)) - 0.5) * pitch * 0.92; }
+int bed_index(const Geo& seed, double s, bool deep) noexcept {
+    int i = fdiv(I(s), deep ? 74 : cover_pitch(seed));
+    if (s < bed_floor(seed, i, deep)) --i; else if (s >= bed_floor(seed, i + 1, deep)) ++i;
+    return i;
+}
+const Bed& cover_bed(const Geo& seed, int i) noexcept { return kCover[hash(seed, 0, 0, 46) % kCover.size()][static_cast<std::size_t>(fmod_(i * 3 + static_cast<int>(hash(seed, 0, 0, 43) % 7), 7))]; }
+P bed_paint(const Geo& seed, int x, int y) noexcept {
     // Dykes: young, steep, and indifferent to the beds.
-    const int d = fdiv(x, 1900);
+    const int d = fdiv(x, kDykes);
     for (int q = d - 1; q <= d + 1; ++q) {
         const auto h = hash(seed, q, 0, 40);
-        if (h % 5 < 2) continue;
-        const double at = q * 1900 + unit(mix(h)) * 1500 + (y - 700) * ((h >> 9 & 1U) ? 0.28 : -0.22) + noise1(seed, y, 64, 41 + static_cast<uint64_t>(q & 7)) * 9;
+        if (!has_dyke(seed, q)) continue;
+        const double at = dyke_x(seed, q, y);
         const double half = 5 + unit(mix(h ^ 7)) * 7, away = std::abs(x - at);
         if (away < half) return away > half - 1.2 ? ink::COALROCK : ink::BASALT;
         if (away < half + 3) return ink::HEARTH;
     }
     const Beds b = bed_at(seed, x, y);
     if (b.gouge) return ink::COALROCK;
-    const double base = 770 + noise1(seed, x, 520, 36) * 46 + noise1(seed, x, 77, 37) * 9;          // old land surface under the cover beds
+    const double base = basement(seed, x);
     const bool deep = y > base;
+    if (deep) {                                                                                        // veins: short, straight, in families that all lean the same way
+        const double lean = unit(hash(seed, 0, 0, 59)) - 0.5, across = x + y * lean * 1.6, along_ = y - x * lean;
+        const int q = fdiv(I(across), 47);
+        const auto h = hash(seed, q, fdiv(I(along_), 130), 60);
+        if (h % 5 == 0) {
+            const double t = (along_ - fdiv(I(along_), 130) * 130.0) / 130, off = across - q * 47 - 12 - static_cast<double>(h >> 8U & 15U) - noise1(seed, along_, 23, 61) * 3;
+            const double wide = 1.7 * (1 - std::abs(2 * t - 1));
+            if (std::abs(off) < wide) return h % 3 == 0 ? ink::RUST : ink::FACET;
+        }
+    }
     if (deep && y < base + 5) return noise2(seed, x, y, 5, 4, 39) > -0.1 ? ink::FACET : ink::HEARTH;            // the shingle of that old shore
-    const double s = deep ? y + (x + noise1(seed, y, 130, 38) * 90) * 0.55 : b.s;
-    const int pitch = deep ? 74 : 45;
-    int i = fdiv(I(s), pitch);
-    const auto floor_ = [&](int q) { return q * pitch + (unit(hash(seed, q, deep, 42)) - 0.5) * pitch * 0.92; };
-    if (s < floor_(i)) --i; else if (s >= floor_(i + 1)) ++i;
-    const double in = s - floor_(i), left = floor_(i + 1) - s;
-    const Bed& bed = deep ? kDeep[hash(seed, i, 1, 43) % kDeep.size()] : kCover[hash(seed, 0, 0, 46) % kCover.size()][static_cast<std::size_t>(fmod_(i * 3 + static_cast<int>(hash(seed, 0, 0, 43) % 7), 7))];
+    const double tilt = (unit(hash(seed, 0, 0, 57)) - 0.5) * 1.5;                                       // how the old rock was stood on end
+    const double s = deep ? y + (x + noise1(seed, y, 130, 38) * 90) * tilt : b.s;
+    const int i = bed_index(seed, s, deep);
+    const double in = s - bed_floor(seed, i, deep), left = bed_floor(seed, i + 1, deep) - s;
+    const Bed& bed = deep ? kDeep[hash(seed, 0, 1, 58) % kDeep.size()][hash(seed, i, 1, 43) % 5] : cover_bed(seed, i);
     if (left < 1.5) return bed.seam;
     if (bed.lamina > 0 && fmod_(I(in), bed.lamina) == bed.lamina - 1 && noise2(seed, x, i * 97.0 + I(in), 21, 1, 44) > -0.25) return bed.seam;
     if (noise2(seed, x, y, 7, 3.4, 45) > 0.86) return bed.fleck;
@@ -67,7 +97,7 @@ P Land::geology(int x, int y, int ground, int cover) const noexcept {
         if (noise2(s.seed, x, y, 8, 5, 50) > 0.72) return ink::FACET;                  // stones in the soil
         return noise2(s.seed, x, y, 74, 13, 51) > 0.34 ? ink::CLAY : ink::EARTH;
     }
-    const P solid = bed_paint(s.seed, x, y);
+    const P solid = bed_paint(geo(), x, y);
     const int broken = 16 + R(noise1(s.seed, x, 60, 52) * 7);
     if (d < cover + broken) {                                                            // rock loosens towards the soil
         const double t = (d - cover) / static_cast<double>(broken);
@@ -103,7 +133,7 @@ void draw_ground(const Land& land, Canvas& c) {
         for (int y = std::max(c.y0, qn); y < c.y0 + c.h; ++y) {
             const int qy = fdiv(y, 8) * 8 + 4;
             const int d = qy - qn;
-            c.box(REAR, x, y, 1, 1, y < qn + 3 ? ink::MOSSD : d < qc ? ink::PEAT : behind(bed_paint(land.s.seed, qx, qy)));
+            c.box(REAR, x, y, 1, 1, y < qn + 3 ? ink::MOSSD : d < qc ? ink::PEAT : behind(bed_paint(land.geo(), qx, qy)));
         }
     }
 }
@@ -121,18 +151,23 @@ void cave(const Land& land, Canvas& c, int cx, int cy, int rx, int ry) {
         c.box(PLAY, x, bottom - std::min(stand, bottom - top), 1, std::min(stand, bottom - top), ink::MARBLE, Ground);
     }
 }
+int water_table(uint64_t seed) noexcept { return 900 + static_cast<int>(hash(seed, 0, 0, 189) % 80); }
 void draw_caves(const Land& land, Canvas& c) {
-    const auto seed = land.s.seed;
-    for (int j = fdiv(c.x0, 470) - 1; j * 470 < c.x0 + c.w + 200; ++j) {
+    const Geo seed = land.geo();
+    for (int j = fdiv(c.x0, 390) - 1; j * 390 < c.x0 + c.w + 400; ++j) {
         Rng r(hash(seed, j, 0, 190));
-        if (!r.chance(0.6)) continue;
-        const bool big = r.chance(0.35);
-        const int cx = j * 470 + r.in(0, 330), rx = big ? r.in(170, 270) : r.in(46, 130), ry = big ? r.in(28, 40) : r.in(12, 26);
-        cave(land, c, cx, r.in(936, 968), rx, ry);
-        if (big) cave(land, c, cx + r.in(-60, 60), 946, rx / 2, ry + 12);
+        const int cx = j * 390 + r.in(0, 300);
+        const double roll = r.u();
+        const int rx = r.in(40, 150), ry = r.in(9, 24), deep = r.in(60, 420), beside = r.in(-70, 70), lift = r.in(-10, 14);
+        const int y = land.natural(cx) + deep, i = bed_index(seed, bed_at(seed, cx, y).s, false);
+        const P body = cover_bed(seed, i).body;
+        if (y > basement(seed, cx) - 20 || (body != ink::CHALK && body != ink::MARBLE) || roll > 0.7) continue;
+        const int at = R((bed_floor(seed, i, false) + bed_floor(seed, i + 1, false)) / 2 - bed_at(seed, cx, y).s) + y;
+        cave(land, c, cx, at, rx, ry);
+        if (roll < 0.3) cave(land, c, cx + beside, at + lift, rx * 2 / 3, ry + 9);
     }
-    // One water table under the whole country, so every deep cave is flooded to the same height.
-    constexpr int table = 954;
+    // One water table under the whole country: whatever lies open below it is flooded to the same height.
+    const int table = water_table(seed);
     if (land.s.water > 0) c.each(PLAY, c.x0, table, c.w, kDepth - table, [](int, int, P& v, std::uint8_t& tag) { if (tag == Air) { v = ink::WATER; tag = Wet; } });
 }
 // Turf, moss and scree on whatever ground is still open to the sky once everything is built.

@@ -1,11 +1,12 @@
-// Open country, and the places where work has begun to turn it into something else: a gorge somebody had to cross,
-// a face somebody quarried, a hill somebody mined and left.
+// Open country, and the places where people have only begun on it: a gorge with a fall at its head, a face somebody
+// quarried, a crag with the remains of a tower on it.
 struct Country { int form, a, b, rim, bed, deck; };
 Country country_of(const Settings& s, const Site& t) {
     Rng r(hash(t.seed, 0, 0, 200));
     Country q{};
     const int L = t.len();
     q.form = r.in(0, 2);
+    if (t.form >= 0) q.form = t.form;
     const int half = R(L * r.range(0.15, 0.21)), mid = R(L * r.range(0.44, 0.56));
     q.a = mid - half; q.b = mid + half;
     q.rim = std::min(t.top() + 20, (t.y0 + t.y1) / 2);
@@ -15,6 +16,7 @@ Country country_of(const Settings& s, const Site& t) {
 }
 void plan_wild(const Settings& s, Site& t) {
     const Country q = country_of(s, t);
+    t.form = q.form;
     const bool flip = !t.right;
     const auto world = [&](int u) { return static_cast<double>(flip ? t.x1 - u : t.x0 + u); };
     const double L = t.len(), e0 = flip ? t.y1 : t.y0, e1 = flip ? t.y0 : t.y1;
@@ -31,51 +33,7 @@ void plan_wild(const Settings& s, Site& t) {
         const int top = q.rim - 52, n = 4;
         for (int i = 0; i < n; ++i) { const int a = R(L * 0.40) + i * R(L * 0.075), b = i == n - 1 ? R(L * 0.80) : a + R(L * 0.075), y = top + (i + 1) * 44; const int l = R(std::min(world(a), world(b))), rr = R(std::max(world(a), world(b))); t.grade.push_back({l, rr, y + 0.0, y + 0.0}); }
     }
-    t.anchors = {{"main", t.x0, main_level(s, t.k)}, {"main", t.x1, main_level(s, t.k + 1)}};
-    if (q.form == 0) t.anchors.push_back({"crest", R(world(q.a)), q.deck});
-}
-void viaduct(const Kit& k, const Country& q) {
-    const auto& s = k.s;
-    const int a = q.a - 52, b = q.b + 56, y = q.deck, span = b - a;
-    const auto foot = [&](int u) { return std::max(k.rock(u) + 12, y + 40); };
-    const auto pier = [&](int u, int top, int w) {
-        const int base = foot(u);
-        const double grow = (base - top) * 0.045;
-        k.p.poly(REAR, {{u - w / 2.0, top + 0.0}, {u + w / 2.0, top + 0.0}, {u + w / 2.0 + grow, base + 0.0}, {u - w / 2.0 - grow, base + 0.0}}, s.era == Era::Masonry ? ink::BRICK : s.slab);
-        k.p.poly(REAR, {{u + w / 5.0, top + 0.0}, {u + w / 2.0, top + 0.0}, {u + w / 2.0 + grow, base + 0.0}, {u + w / 5.0, base + 0.0}}, s.era == Era::Masonry ? ink::KILN : ink::SOOT);
-        for (int v = top + 40; v < base - 10; v += 46) k.p.box(REAR, u - w / 2 - 2 - R((v - top) * 0.045), v, w + 4 + 2 * R((v - top) * 0.045), 4, s.trim);
-        k.p.box(PLAY, u - w / 2 - 9, base - 14, w + 18, 20, s.plinth);
-    };
-    if (s.era == Era::Masonry) {
-        const int n = std::max(4, span / 92);
-        for (int i = 1; i < n; ++i) pier(a + span * i / n, y + 8, 18);
-        for (int i = 0; i < n; ++i) {
-            const double l = a + static_cast<double>(span) * i / n + 9, rr = a + static_cast<double>(span) * (i + 1) / n - 9, m = (l + rr) / 2, rx = (rr - l) / 2;
-            for (int u = R(l) - 9; u < R(rr) + 9; ++u) { const double v = (u + 0.5 - m) / rx, h = std::abs(v) < 1 ? 40 * (1 - std::sqrt(1 - v * v)) : 40; k.p.box(REAR, u, y + 6, 1, 8 + R(h), ink::BRICK); if (std::abs(v) < 1) k.p.box(REAR, u, y + 10 + R(h), 1, 4, ink::DRESS); }
-        }
-    } else if (s.era == Era::Civic) {
-        const double m = (a + b) / 2.0, rx = span / 2.0 - 30, rise = std::min(150.0, q.bed - y - 60.0);
-        for (int j = -1; j <= 1; j += 2) for (double v = 0; v < 1; v += 1.0 / 90) { const double w = v + 1.0 / 90, y0 = y + 18 + rise * v * v, y1 = y + 18 + rise * w * w; k.p.line(REAR, m + j * v * rx, y0, m + j * w * rx, y1, 11 + 7 * v, ink::PALE); }
-        for (int i = 1; i < 12; ++i) { const double v = std::abs(-1 + 2.0 * i / 12), u = m + (-1 + 2.0 * i / 12) * rx; k.p.box(REAR, R(u) - 3, y + 6, 6, R(14 + rise * v * v), ink::CONC); }
-        for (const double u : {m - rx, m + rx}) k.p.box(PLAY, R(u) - 20, R(y + 6 + rise), 40, 40, s.plinth);
-    } else {
-        const int n = std::max(2, span / 170);
-        for (int i = 1; i < n; ++i) pier(a + span * i / n, y + 34, 13);
-        truss(k, REAR, a, y + 5, span, 32, 26, ink::OXIDE, ink::OXIDE);
-    }
-    k.p.box(PLAY, a - 40, y, span + 80, 6, s.slab).box(PLAY, a - 40, y - 2, span + 80, 3, ink::COBBLE).box(REAR, a - 40, y - 5, span + 80, 2, ink::SCORED);
-    rail(k, REAR, a - 40, y - 2, span + 80, 13);
-    for (const int u : {a - 26, b - 8}) k.p.box(PLAY, u, y + 6, 34, foot(u + 17) - y - 6, s.hold).box(PLAY, u - 3, y + 4, 40, 5, s.hold_cap);          // abutments keyed into the rim
-    for (int u = a; u < b; u += 104) lamp_post(k, u, y - 2, 34);
-}
-void old_drift(const Kit& k, int u0, int u1, int f) {                       // a timbered working, some of it down
-    for (int u = std::min(u0, u1); u < std::max(u0, u1); ++u) { const int top = f - 26 + R(noise1(k.seed, u, 13, 201) * 3); k.p.clear(u, top, 1, f - top); }
-    for (int u = std::min(u0, u1) + 6, i = 0; u < std::max(u0, u1) - 6; u += 27, ++i) {
-        if (hash(k.seed, i, f, 202) % 5 == 0) { k.p.line(REAR, u, f - 1, u + 16, f - 20, 3, ink::TAR); continue; }
-        k.p.box(REAR, u, f - 24, 3, 24, ink::OAK).box(REAR, u + 15, f - 24, 3, 24, ink::OAK).box(REAR, u - 2, f - 27, 22, 4, ink::OAK);
-        if (i % 4 == 1) k.p.box(REAR, u + 8, f - 20, 3, 2, ink::LAMP);
-    }
-    k.p.box(REAR, std::min(u0, u1), f - 2, std::abs(u1 - u0), 1, ink::RUST);
+    t.anchors = {{"crest", R(world(q.form == 0 ? q.a : R(L * 0.44))), q.form == 2 ? q.rim - 118 : q.deck}};
 }
 void draw_wild(const Land& land, const Site& t, Canvas& c) {
     if (!c.sees(t.x0 - 80, 0, t.len() + 160, kDepth)) return;
@@ -83,20 +41,26 @@ void draw_wild(const Land& land, const Site& t, Canvas& c) {
     const Country q = country_of(land.s, t);
     const auto& s = k.s;
     Rng r = k.rng(1);
-    const int L = t.len(), riser = q.form == 2 ? R(L * 0.40) : q.form == 0 ? q.a - 130 : R(L * 0.24);
+    const int L = t.len();
     // caves open off the steep ground
     for (int i = 0; i < 5; ++i) {
         const int u = r.in(80, L - 80), rx = r.in(50, 150), ry = r.in(16, 34), y = std::max(k.natural(u) + 84 + ry, k.natural(u) + r.in(90, 220));
         if (y < 770) { cave(land, c, k.x(u), y, rx, ry); if (r.chance(0.6)) { const int beside = r.in(-60, 60), lift = r.in(-26, 26); cave(land, c, k.x(u + beside), y + lift, rx / 2, ry + 8); } }
     }
-    service_main(k, riser, 30);
-    shaft(k, riser, k.finished(riser + 15) - 4, main_level(land.s, t.right ? t.k : t.k + 1) - 34, 30, true);
     if (q.form == 0) {
         // the stream lies in the lowest hollow of the gorge
         int low = (q.a + q.b) / 2;
         for (int u = q.a + 30; u < q.b - 30; ++u) if (k.finished(u) > k.finished(low)) low = u;
         lake(k, low, q.b, k.finished(low) - 20); lake(k, low - 1, q.a, k.finished(low) - 20);
-        viaduct(k, q);
+        {   // a rope bridge, and the hut of whoever looks after it
+            const int a = q.a - 20, b = q.b + 24, y = q.deck + 4;
+            double last = y;
+            for (int u = a; u < b; u += 5) { const double v = static_cast<double>(u - a) / (b - a), e = y + 34 * 4 * v * (1 - v); k.p.box(PLAY, u, R(e), 5, 2, u / 5 % 3 ? ink::OAK : ink::SILVER).line(REAR, u, last - 15, u + 5, e - 15, 1, ink::IRON); if (u / 5 % 3 == 0) k.p.box(REAR, u, R(e) - 14, 1, 14, ink::TAR); last = e; }
+            for (const int u : {a - 5, b}) k.p.box(PLAY, u, y - 24, 6, 40, ink::LOG).box(PLAY, u - 7, y + 12, 20, 12, ink::COBBLE);
+        }
+        if (land.s.water > 0) {                                                  // a fall down the steeper side, drawn where it cannot run dry
+            for (int u = low + 50; u < q.b + 6; ++u) { const int f = k.finished(u), w = 8 + (q.b - u) / 40, lip = std::max(f - w, q.rim - 2); k.p.box(REAR, u, lip, 1, std::max(0, f - lip) + 2, ink::WATER).box(REAR, u, lip, 1, 1, (u / 3) % 3 ? ink::FLUTE : ink::EDGE); if (fmod_(u, 7) == 0) k.p.box(REAR, u, lip + 3, 1, 4, ink::FLUTE); }
+        }
         for (int i = 0; i < 9; ++i) { const int u = r.in(q.a + 40, q.b - 30), y = k.finished(u), rx = r.in(6, 17), ry = r.in(5, 11); k.p.arc(PLAY, u, y + 2, rx, ry, 0, r.chance(0.5) ? ink::FACET : ink::DEEP, -1, 1, Ground); }
     }
     if (q.form == 1) {                                                       // quarry: sawn faces, a derrick, blocks waiting
@@ -112,20 +76,23 @@ void draw_wild(const Land& land, const Site& t, Canvas& c) {
         h.u = R(L * 0.735); h.w = 78; h.floor = f; h.storeys = 1; h.height = 46; h.roof = Roof::Shed; h.rise = 20; h.bay = 39; h.clad_a = 0.5; h.clad_b = 1; h.rooms.fill(Room::Work);
         block(k, h, r.next());
     }
-    if (q.form == 2) {                                                       // a mine somebody left
-        int f = k.natural(riser) + 74;
-        for (int i = 0; i < 4 && f < 760; ++i, f += r.in(64, 92)) { const int l = r.in(110, 300), e = r.in(110, 320); old_drift(k, riser - l, riser + 2, f); old_drift(k, riser + 28, riser + 30 + e, f + r.in(-3, 3)); }
-        const int u = riser + 15, y = k.finished(u);
-        k.p.line(REAR, u - 26, y, u - 6, y - 96, 4, ink::OAK).line(REAR, u + 26, y, u + 6, y - 96, 4, ink::OAK).box(REAR, u - 13, y - 48, 26, 3, ink::OAK).ring(REAR, u, y - 100, 12, 3, ink::RUST).line(REAR, u + 9, y - 94, u + 74, y - 22, 1, ink::IRON);
-        Block h{};
-        h.u = riser + 52; h.w = 88; h.floor = k.finished(riser + 96); h.storeys = 1; h.height = 46; h.roof = Roof::Gable; h.bay = 44; h.clad_a = 0.5; h.clad_b = 1; h.rooms.fill(Room::Engine);
-        block(k, h, r.next());
-        for (int v = riser + 160; v < riser + 300; ++v) { const double w = (v - riser - 230) / 70.0; const int top = k.finished(v) - R(46 * (1 - w * w)); k.p.box(PLAY, v, top, 1, k.finished(v) - top + 2, ink::HEARTH, Ground); }
-        k.p.stain(PLAY, riser + 160, y - 160, 140, 260, {ink::HEARTH}, ink::FACET, 0.4, k.seed, 9, 5);
+    if (q.form == 2) {                                                       // the crag: a keep nobody holds, and hollows under it
+        const int m = R(L * 0.43), y = k.finished(m) + 6;
+        const Kit old = k.in_era(r.next(), 0.0);
+        const int h = r.in(120, 190), w = r.in(78, 104);
+        for (const int side : {0, 1}) {
+            const int e = side ? m + w / 2 - 14 : m - w / 2;
+            for (int a = 0; a < 14; ++a) { const int top = y - h + R((side ? 0.55 : 0.12) * h + std::abs(noise1(k.seed, e + a, 5, 203)) * 22), f = std::max(k.finished(e + a) + 12, y); k.p.box(PLAY, e + a, top, 1, f - top, (e + a + top) / 9 % 3 ? ink::COBBLE : ink::DRESS); }
+        }
+        for (int a = m - w / 2 + 14; a < m + w / 2 - 14; ++a) { const int top = y - h + R(0.3 * h + noise1(k.seed, a, 17, 204) * 26); k.p.box(REAR, a, top, 1, y - top + 8, ink::COBBLE).box(PLAY, a, y - 1, 1, std::max(8, k.finished(a) - y + 6), ink::DRESS); }
+        for (int v = y - 44; v > y - h * 2 / 3; v -= 42) { k.p.box(PLAY, m - w / 2 + 14, v, r.in(12, 30), 6, ink::OAK).box(REAR, m - 5, v + 9, 9, 20, 0).box(REAR, m - 7, v + 6, 13, 3, ink::DRESS); }
+        for (int i = 0; i < 7; ++i) { const int u = m + r.in(40, 150) * (i % 2 ? 1 : -1), rx = r.in(5, 13), ry = r.in(4, 9); k.p.arc(PLAY, u, k.finished(u) + 1, rx, ry, 0, ink::COBBLE, -1, 1, Ground); }
+        for (const int d : {-1, 1}) for (int a = 0; a < 90; ++a) { const int u = m + d * (w / 2 + 6 + a), f = k.finished(u); if (a % 31 < 25) k.p.box(PLAY, u, f - 16 + R(noise1(k.seed, u, 9, 205) * 6), 1, 20, a % 5 ? ink::COBBLE : ink::MOSSCOB); }
+        (void)old;
     }
     for (int u = 14; u < L - 8; u += 27) {
         Rng h = k.rng(4, u);
-        const bool busy = (q.form == 0 && u > q.a - 150 && u < q.b + 70) || (q.form == 1 && u > R(L * 0.38) && u < R(L * 0.82)) || (q.form == 2 && u > riser - 60 && u < riser + 310);
+        const bool busy = (q.form == 0 && u > q.a - 150 && u < q.b + 70) || (q.form == 1 && u > R(L * 0.38) && u < R(L * 0.82)) || (q.form == 2 && std::abs(u - R(L * 0.43)) < 80);
         if (!busy && gentle(land, k.x(u)) && h.chance(0.66)) { const P tips = h.chance(0.8) ? ink::MOSS : ink::MOSSF; tree(c, REAR, k.x(u), k.natural(u) + 2, 46, 120, h.next(), ink::CHAR, ink::MOSSD, tips); }
     }
     (void)s;

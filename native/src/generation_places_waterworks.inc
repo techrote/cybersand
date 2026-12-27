@@ -9,6 +9,7 @@ Works works_of(const Settings&, const Site& t) {
     const int L = t.len();
     // Three ways to have water at the top of a bank: hold a valley back, bring it across one, or pump it up from the river.
     q.form = r.in(0, 2);
+    if (t.form >= 0) q.form = t.form;
     q.head = t.top() + 12;
     q.height = r.in(118, 158);
     q.dam = R(L * (q.form == 2 ? r.range(0.10, 0.14) : r.range(0.22, 0.31)));
@@ -38,6 +39,7 @@ Works works_of(const Settings&, const Site& t) {
 }
 void plan_waterworks(const Settings& s, Site& t) {
     const Works q = works_of(s, t);
+    t.form = q.form;
     const bool flip = !t.right;
     const auto world = [&](int u) { return flip ? t.x1 - u : t.x0 + u; };
     std::vector<Ctrl> nat{{0, static_cast<double>(t.top()), 1}, {q.dam * 0.30, q.head - 6.0, 0.5}, {q.dam * 0.62, q.head + q.height * 0.55, 0.5}, {q.dam + 0.0, q.toe - 6.0, 0.2},
@@ -56,24 +58,7 @@ void plan_waterworks(const Settings& s, Site& t) {
         const int l = std::min(world(q.river0), world(q.river0 + 58)), rr = std::max(world(q.river0), world(q.river0 + 58));
         t.grade.push_back({l, rr, q.river + (flip ? 55.0 : 50.0), q.river + (flip ? 50.0 : 55.0)});
     }
-    t.anchors = {{"water", world(q.dam), q.head}, {"crest", world(q.dam + 10), q.crest}, {"water", world(q.river0 + 40), q.river},
-        {"main", t.x0, main_level(s, t.k)}, {"main", t.x1, main_level(s, t.k + 1)}};
-}
-void vaults(const Kit& k, int u, int y, int w, int h, int bay) {                                   // a roofed cistern: piers, arches, and more of them behind
-    const auto& s = k.s;
-    const int n = std::max(2, w / bay);
-    const P brick = s.era == Era::Masonry ? ink::BRICK : s.era == Era::Civic ? ink::LIME : ink::CONC, dark = s.era == Era::Masonry ? ink::KILN : ink::SOOT;
-    k.p.clear(u, y, w, h).box(REAR, u, y, w, h, ink::BASALT);
-    for (int i = 0; i < n * 2; ++i) { const double a = u + w * (i + 0.5) / (n * 2.0), b = w / (n * 2.0); k.p.box(REAR, R(a - b / 2) - 2, y, 5, h, dark).arc(REAR, a, y + b * 0.62, b / 2 + 2, b * 0.52, 5, dark, -1, 0); }
-    for (int i = 0; i < n; ++i) {
-        const double a = u + static_cast<double>(w) * i / n, b = u + static_cast<double>(w) * (i + 1) / n, m = (a + b) / 2, rx = (b - a) / 2;
-        for (int v = R(a); v < R(b); ++v) { const double q = (v + 0.5 - m) / rx; k.p.box(PLAY, v, y - 1, 1, 1 + R(16 * (1 - std::sqrt(std::max(0.0, 1 - q * q)))), brick); }
-        if (i > 0) k.p.box(PLAY, R(a) - 3, y, 7, h, brick).box(PLAY, R(a) - 5, y + 14, 11, 3, s.trim).box(PLAY, R(a) - 6, y + h - 5, 13, 5, s.plinth);
-    }
-}
-void pour(const Kit& k, int u0, int u1, int level, int bottom) {                                  // level water between two walls, down to the floor named
-    if (k.land.s.water <= 0) return;
-    k.c.each(PLAY, k.p.flip ? k.p.ox - u1 : k.p.ox + u0, level, u1 - u0, bottom - level, [](int, int, P& v, std::uint8_t& tag) { if (tag == Air) { v = ink::WATER; tag = Wet; } });
+    t.anchors = {{"water", world(q.dam), q.head}, {"crest", world(q.dam + 10), q.crest}, {"water", world(q.river0 + 40), q.river}};
 }
 // Water carried across a valley on arches, from a tunnel mouth in the far slope. It arrives at the height it left.
 void aqueduct(const Kit& k, const Works& q, Rng& r) {
@@ -139,8 +124,25 @@ void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
     const bool wet = land.s.water > 0;
     const auto& last = q.units.back();
     const int riser = last.u0 + 26, pump_floor = last.deck + 44;
-    service_main(k, riser, 30);
-    shaft(k, riser, pump_floor + 8, main_level(land.s, t.right ? t.k : t.k + 1) - 34, 30, false);
+    {   // Below the pumps, a second source: a shaft sunk to a bed that holds water, and headings driven along it to gather more.
+        const int limit = water_table(land.s.seed) - 20, lo = pump_floor + 110;
+        const bool deep = lo + 60 < limit && r.chance(0.65);
+        const int f = deep ? best_floor(k, riser - 160, riser + 120, 44, lo, std::min(limit, lo + 170)) : pump_floor + 90;
+        shaft(k, riser, pump_floor + 8, f, 30, false);
+        if (deep) {
+            const int left = r.in(150, 330), right = r.in(60, 150), fall = r.in(8, 30);
+            tube(k, {static_cast<double>(riser - left), static_cast<double>(f - fall), riser + 2.0, static_cast<double>(f), 0}, 30, Use::Water, r.next());
+            const Hall h = hall_for(k, riser + 24 + right / 2, right + 40, 66, f, f + 1, Room::Pumps, false);
+            hall(k, h, r.next());
+            k.p.clear(riser + 24, f - 30, 12, 30).box(REAR, riser + 24, f - 30, 12, 30, s.dim);
+        }
+        links(k, riser, f, riser + 30, f);
+        // The dam has a throat of its own: a bell mouth in the lake, a drop through rock, and a tunnel that comes out below.
+        if (q.form == 0) {
+            const int u = std::max(40, q.dam / 2 - 20), f2 = q.toe + 58, mouth = std::max(k.finished(u), k.finished(u + 26)) + 2;
+            if (mouth < f2 - 50) { tube(k, {u + 13.0, f2 - 14.0, static_cast<double>(q.units.front().u0 - 14), f2 + 0.0, 0}, 32, Use::Water, r.next()); shaft(k, u, mouth + 9, f2 - 36, 26, false); k.p.clear(u, f2 - 48, 26, 18).box(PLAY, u - 8, mouth, 42, 9, s.slab); shaft(k, q.units.front().u0 - 40, q.toe + 30, f2 - 26, 20, false); k.p.clear(q.units.front().u0 - 40, f2 - 34, 20, 14); }
+        }
+    }
 
     int from = q.dam + 26, level = q.toe - 26;
     if (q.form == 1) { aqueduct(k, q, r); from = q.dam + 10; level = q.head + 14; }
@@ -206,10 +208,17 @@ void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
         const int next_deck = end ? q.river + 8 : b.deck + q.drop;
         retaining(k, b.u1, b.deck, end ? q.river + 44 : next_deck, r.next());
         const int inner1 = b.u1 - (s.era == Era::Masonry ? 26 : 20);
-        const int under = b.bed + 8, gh = 36;                                                    // pipe gallery below the water
-        if (b.kind != Unit::Pumps) {
-            if (b.kind != Unit::Well) gallery(k, b.u0 + 8, inner1, under + gh, gh - 2, true, r.next());
-            k.p.box(PLAY, b.u0 + 2, under, 6, gh + 5, s.slab).box(PLAY, inner1, under, 6, gh + 5, s.slab);
+        const int under = b.bed + 8;
+        if (b.kind == Unit::Filter) {                                                            // filtered water waits in the dark under its own beds
+            const int cell = r.in(44, 66);
+            k.p.box(PLAY, b.u0 + 2, under, inner1 - b.u0 + 4, cell + 10, s.slab);
+            vaults(k, b.u0 + 10, under + 6, inner1 - b.u0 - 10, cell - 4, 40);
+            pour(k, b.u0 + 10, inner1, under + 6 + cell / 2, under + 2 + cell);
+        }
+        if (b.kind == Unit::Settle) {                                                            // a solid floor falling to a sludge drain
+            k.p.box(PLAY, b.u0 + 2, under, inner1 - b.u0 + 4, 14, s.slab);
+            for (int u = b.u0 + 20; u < inner1 - 14; u += 48) ground_line(k, u, under + 14, 3);
+            k.p.arc(PLAY, b.u0 + 30, under + 12, 13, 13, 0, s.slab).arc(PLAY, b.u0 + 30, under + 12, 8, 8, 0, 0).arc(REAR, b.u0 + 30, under + 12, 8, 8, 0, ink::BASALT);
         }
         switch (b.kind) {
         case Unit::Settle: {

@@ -439,14 +439,14 @@ gen::SpatialDefinition spatial_definition(const Variant& input) {
 gen::PlacesWindow places_window(const Variant& value) {
     namespace pl = gen::places;
     const auto input = dictionary_value(value, "places");
-    fields(input, {"x", "width", "families", "eras", "relief", "scale", "wear", "cladding", "water"}, "places");
+    fields(input, {"x", "width", "families", "eras", "relief", "scale", "wear", "cladding", "water", "skyline", "depth", "mixing", "rock", "districts"}, "places");
     gen::PlacesWindow window;
     if (input.has("x")) window.x = static_cast<std::int32_t>(bounded_integer(input["x"], -pl::kReach + 8192, pl::kReach - 8192, "places.x"));
     if (input.has("width")) window.width = static_cast<std::int32_t>(bounded_integer(input["width"], 64, 8192, "places.width"));
     // Naming any family or era leaves the unnamed ones out.
     if (input.has("families")) {
         const auto rows = dictionary_value(input["families"], "places.families");
-        fields(rows, {"waterworks", "hillside", "buried", "wild"}, "places.families");
+        fields(rows, {"waterworks", "hillside", "buried", "wild", "power", "crossing", "harbour", "colliery"}, "places.families");
         for (std::size_t i = 0; i < pl::kFamilies; ++i) {
             const auto* key = pl::family_name(static_cast<pl::Family>(i));
             window.settings.families[i] = rows.has(key) ? number_value(rows[key], std::string("places.families.") + key) : 0.0;
@@ -462,8 +462,35 @@ gen::PlacesWindow places_window(const Variant& value) {
     }
     auto& s = window.settings;
     for (const auto& [key, target] : std::initializer_list<std::pair<const char*, double*>>{{"relief", &s.relief}, {"scale", &s.scale},
-            {"wear", &s.wear}, {"cladding", &s.cladding}, {"water", &s.water}})
+            {"wear", &s.wear}, {"cladding", &s.cladding}, {"water", &s.water},
+            {"skyline", &s.skyline}, {"depth", &s.depth}, {"mixing", &s.mixing}, {"rock", &s.rock}})
         if (input.has(key)) *target = number_value(input[key], std::string("places.") + key);
+    // Districts the author has settled: {"3": {"family": "power", "form": "mountain", "era": "civic"}}. What is not named is still the seed's.
+    if (input.has("districts")) {
+        const auto rows = dictionary_value(input["districts"], "places.districts");
+        const Array keys = rows.keys();
+        if (keys.size() > static_cast<int64_t>(pl::kMaxPins)) throw std::invalid_argument("places.districts holds at most 64 entries");
+        const auto named = [](const Dictionary& row, const char* key, int count, auto name) {
+            if (!row.has(key)) return -1;
+            if (row[key].get_type() != Variant::STRING) throw std::invalid_argument(std::string("places.districts ") + key + " must be a name");
+            const String wanted = row[key];
+            for (int i = 0; i < count; ++i) if (wanted == String(name(i))) return i;
+            throw std::invalid_argument(std::string("places.districts names an unknown ") + key + ": " + wanted.utf8().get_data());
+        };
+        for (int64_t i = 0; i < keys.size(); ++i) {
+            const String key = keys[i];
+            if (!key.is_valid_int()) throw std::invalid_argument("places.districts is keyed by district number");
+            const auto row = dictionary_value(rows[keys[i]], "places.districts entry");
+            fields(row, {"family", "form", "era"}, "places.districts entry");
+            pl::Settings::Pin pin;
+            pin.index = key.to_int();
+            pin.family = named(row, "family", static_cast<int>(pl::kFamilies), [](int n) { return pl::family_name(static_cast<pl::Family>(n)); });
+            pin.era = named(row, "era", static_cast<int>(pl::kEras), [](int n) { return pl::era_name(static_cast<pl::Era>(n)); });
+            if (row.has("form") && pin.family < 0) throw std::invalid_argument("places.districts needs a family to choose a form of");
+            pin.form = pin.family < 0 ? -1 : named(row, "form", pl::form_count(static_cast<pl::Family>(pin.family)), [&](int n) { return pl::form_name(static_cast<pl::Family>(pin.family), n); });
+            s.pins.push_back(pin);
+        }
+    }
     return window;
 }
 
@@ -798,6 +825,13 @@ struct CyberWorldGenerator::StageRegionJob {
 CyberWorldGenerator::CyberWorldGenerator() = default;
 CyberWorldGenerator::~CyberWorldGenerator() = default;
 
+// The one place that knows how this build's Workbench writes a cell: ID in the low byte, look in the high one. A planned ID
+// that does not fit is refused by name; it is never cut down to a byte that means something else.
+std::uint16_t places_wire(gen::places::Paint value) {
+    const auto id = gen::places::id_of(value);
+    if (id > 255U) throw std::invalid_argument("material " + std::to_string(id) + " needs the 16-bit Workbench format");
+    return static_cast<std::uint16_t>(id | static_cast<std::uint16_t>(gen::places::look_of(value)) << 8U);
+}
 // The whole planned window as four Workbench layers: Play as paint values, the three behind it as rectangles to paint in order.
 // Play goes through the ordinary cell pipeline, so brushes, paths, modules and overrides show; a cell they changed loses its look.
 Dictionary CyberWorldGenerator::generate_places() const {
@@ -818,13 +852,15 @@ Dictionary CyberWorldGenerator::generate_places() const {
             auto value = planes[0][index];
             if (!untouched) {
                 const auto material = static_cast<std::uint16_t>(generator_->sample(static_cast<std::int64_t>(window.x) + x, y));
-                if (material != (value & 255U)) { value = material; ++changed; }
+                if (material != pl::id_of(value)) { value = material; ++changed; }
             }
-            out[index * 2] = static_cast<std::uint8_t>(value & 255U);
-            out[index * 2 + 1] = static_cast<std::uint8_t>(value >> 8U);
+            const auto wire = places_wire(value);
+            out[index * 2] = static_cast<std::uint8_t>(wire & 255U);
+            out[index * 2 + 1] = static_cast<std::uint8_t>(wire >> 8U);
         }
         const auto rows = [&](std::size_t plane) {
-            const auto list = pl::rectangles(planes[plane], window.width, pl::kDepth);
+            auto list = pl::rectangles(planes[plane], window.width, pl::kDepth);
+            for (auto& r : list) r.paint = places_wire(r.paint);
             PackedInt32Array packed;
             packed.resize(static_cast<std::int64_t>(list.size() * 5));
             if (!list.empty()) std::memcpy(packed.ptrw(), list.data(), list.size() * sizeof(pl::Rectangle));
@@ -833,7 +869,7 @@ Dictionary CyberWorldGenerator::generate_places() const {
         Array districts;
         for (const auto& d : generator_->places_plan()->districts(window.x, window.x + window.width)) {
             Dictionary item;
-            item["index"] = d.index; item["family"] = pl::family_name(d.family); item["era"] = pl::era_name(d.era);
+            item["index"] = d.index; item["family"] = pl::family_name(d.family); item["era"] = pl::era_name(d.era); item["form"] = pl::form_name(d.family, d.form);
             item["x0"] = d.x0; item["x1"] = d.x1; item["y0"] = d.y0; item["y1"] = d.y1; item["falls_right"] = d.falls_right;
             Array anchors;
             for (const auto& a : d.anchors) { Dictionary row; row["kind"] = String(a.kind.c_str()); row["x"] = a.x; row["y"] = a.y; anchors.push_back(row); }

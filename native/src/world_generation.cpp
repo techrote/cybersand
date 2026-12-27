@@ -606,7 +606,7 @@ struct Generator::Impl {
     Material proposal(Candidate candidate, std::int64_t x, std::int64_t y, const Parameters& p, const Palette& palette) const noexcept {
         switch (candidate) {
             case Candidate::DistrictGrammar: return district(x, y, p, palette);
-            case Candidate::Places: return static_cast<Material>(site_paint(x, y) & 255U);
+            case Candidate::Places: return static_cast<Material>(places::id_of(site_paint(x, y)));
             default: return strata(x, y, p, palette);
         }
     }

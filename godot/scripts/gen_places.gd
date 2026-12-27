@@ -8,22 +8,30 @@ const Document = preload("res://scripts/depth/workbench_layer_document.gd")
 const SCHEMA := 5
 const HEIGHT := 1024
 const WIDTHS := [1024,2048,4096]
-const FAMILIES := [["waterworks","Waterworks","A dam, basins that step down the bank, a pump hall and the river they lead to"],
-	["hillside","Hillside works","Buildings on benches, each backed by the wall that holds up the next"],
-	["buried","Buried district","A braced box under a street, and halls in the rock below"],
-	["wild","Open country","A gorge with a viaduct, a quarry or an abandoned mine"]]
-const ERAS := [["masonry","Masonry","Brick, dressed stone, slate, arched windows"],["civic","Civic","Pale walls, green copper, bronze"],["concrete","Concrete","Board-marked concrete, red steel, zinc"]]
-const SLIDERS := [["relief","Relief",0.5,1.5,1.0,"Height between the high and the low ground"],["scale","District length",0.75,1.5,1.0,"Longer districts hold bigger works and fewer of them"],
-	["cladding","Facades",0.0,1.0,0.5,"How much of each building keeps its outer wall. Behind it the rooms are always drawn"],
-	["wear","Wear",0.0,1.0,0.5,"Stains, moss, bare plaster and broken panes"]]
-# Name, what it shows, seed, first column, and what differs from the default recipe.
+# Key, name, what it is, and the ways of building it: key, name.
+const FAMILIES := [["waterworks","Waterworks","Basins that step down a bank, a pump hall and the river they lead to",[["dam","Dam"],["aqueduct","Aqueduct"],["tower","Water tower"]]],
+	["hillside","Hillside works","Buildings on benches, each backed by the wall that holds up the next, over the workings they were built for",[["sheds","Stepped sheds"],["terraces","Lived-in terraces"],["mill","Great mill"]]],
+	["buried","Buried district","Dug rather than stacked. Without a choice the ground decides how",[["box","Braced box"],["court","Sunken court"],["well","Round well"],["chambers","Rock chambers"]]],
+	["power","Power station","A lake on a cliff, a long hall at its foot and the fall between them",[["pipes","Pipes down the face"],["mountain","Inside the mountain"],["two-stations","Old and new"],["cascade","Flood stair"]]],
+	["crossing","Valley crossing","A bridge chosen by depth, width and period, and what stands under and on it",[["arches","Arches"],["rib","Steel rib"],["cantilever","Cantilevers"],["stayed","Cable-stayed"]]],
+	["harbour","Harbour","Deep water against a quay wall, cranes, warehouses and a ship cut open",[["dry-dock","Dry dock"],["pier","Pier"],["slip","Open quay"]]],
+	["colliery","Colliery","Shafts to whatever seams the rock holds, a washery on legs and a tip",[["pit","Pit"]]],
+	["wild","Open country","A gorge with a fall, a quarry, or a crag with a ruin over caves",[["gorge","Gorge"],["quarry","Quarry"],["crag","Crag"]]]]
+const ERAS := [["masonry","Masonry","Bearing walls, brick arches between iron joists, stepped footings, mended with ties"],["civic","Civic","Steel frames behind cut stone, deep riveted beams, glass vaults"],["concrete","Concrete","Flat plates on flared columns, long bays, panels, bored piles"]]
+const SLIDERS := [["skyline","Skyline",0.5,1.75,1.0,"How many storeys a building gets"],["cladding","Facades",0.0,1.0,0.5,"How much of each building keeps its outer wall. Behind it the rooms are always drawn"],
+	["mixing","Mixed eras",0.0,1.0,0.5,"How much was added, raised or replaced by another period"],["wear","Wear",0.0,1.0,0.5,"Stains, moss, patches, ties and broken panes"],
+	["rock","Rock",0.0,1.0,0.5,"0 deep soft ground, 1 hard rock near the surface. Decides foundations, chambers and what can be dug"],["depth","Dug below",0.0,1.0,0.5,"How much lies under the works, and how often districts are joined by a tunnel"],
+	["relief","Relief",0.5,1.5,1.0,"Height between the high and the low ground"],["scale","District length",0.75,1.5,1.0,"Longer districts hold bigger works and fewer of them"]]
+# Name, what it shows, seed, first column, and what differs from the default recipe. "districts" settles single districts by number.
 const EXAMPLES := [
-	["dam-and-street","Dam, basins and a buried street","Water steps down to the river that the next district is dug beside.",77,0,{}],
-	["ore-hill","Ore hill","Headframe, benches and belt galleries, running down to a braced street.",204,0,{}],
-	["three-eras","Three eras on one slope","Hillside works only: ridge and valley, each side built by another generation.",11,0,{"families":{"hillside":1.0}}],
-	["water-country","Water country","Waterworks only: a dam, pumped water towers and an aqueduct.",7,0,{"families":{"waterworks":1.0}}],
-	["under-the-town","Under the town","Buried districts only, mostly open to view.",5,0,{"families":{"buried":1.0},"cladding":0.35}],
-	["worked-country","Worked country","Gorge, quarry and mine, with little built.",42,0,{"families":{"wild":1.0,"hillside":0.3}}],
+	["dam-and-street","Waterworks, power and a pit","Four trades in a row: basins, a cliff station, a colliery and the sea.",77,0,{}],
+	["falling-water","Falling water","Two stations share a plateau: one spills down a stair, the other has outgrown its first hall. Beside them a town in a well.",1,0,{"districts":{"0":{"family":"power","form":"cascade","era":"masonry"},"1":{"family":"power","form":"two-stations","era":"concrete"},"2":{"family":"buried","form":"well","era":"civic"}}}],
+	["inside-the-mountain","Inside the mountain","Hard rock near the surface: chambers, a cavern power house and a cable-stayed bridge.",1,0,{"rock":1.0,"depth":1.0,"skyline":1.5,"districts":{"0":{"family":"buried","form":"chambers","era":"concrete"},"1":{"family":"power","form":"mountain","era":"civic"},"2":{"family":"crossing","form":"stayed","era":"concrete"}}}],
+	["soft-ground","Soft ground","The same seed over deep soil: a gorge, a dry dock on piles and a court dug open to the sky.",1,0,{"rock":0.0,"mixing":1.0,"districts":{"0":{"family":"wild","form":"gorge"},"1":{"family":"harbour","form":"dry-dock","era":"masonry"},"2":{"family":"buried","form":"court","era":"concrete"}}}],
+	["town-on-a-bridge","Town on a bridge","Valley crossings only: an inhabited viaduct, cantilevers and a steel rib.",9,0,{"families":{"crossing":1.0},"eras":{"masonry":1.0,"civic":1.0}}],
+	["ore-hill","Ore hill","Hillside works only: a stepped mill, a great hall and terraces over their own mine.",12,0,{"families":{"hillside":1.0}}],
+	["under-the-town","Under the town","Buried districts only, mostly open to view.",6,0,{"families":{"buried":1.0},"cladding":0.35}],
+	["tidewater","Tidewater","Harbours only: pier, dry dock, silos and open quay.",8,0,{"families":{"harbour":1.0}}],
 ]
 const VIEW := {"parallax":0.75,"fog":0.25,"scripted":0.0,"effects":0.2,"background":0.8}
 
@@ -33,8 +41,8 @@ static func available() -> bool:
 	return generator != null and generator.has_method(&"generate_places")
 
 static func recipe(seed_value: int, x: int = 0, width: int = 4096, changes: Dictionary = {}) -> Dictionary:
-	var places := {"x":x,"width":width,"families":{"waterworks":1.0,"hillside":1.0,"buried":1.0,"wild":0.45},
-		"eras":{"masonry":1.0,"civic":1.0,"concrete":1.0},"relief":1.0,"scale":1.0,"wear":0.5,"cladding":0.5,"water":1.0}
+	var places := {"x":x,"width":width,"families":{"waterworks":1.0,"hillside":1.0,"buried":1.0,"wild":0.4,"power":1.0,"crossing":0.8,"harbour":0.8,"colliery":0.8},
+		"eras":{"masonry":1.0,"civic":1.0,"concrete":1.0},"relief":1.0,"scale":1.0,"wear":0.5,"cladding":0.5,"water":1.0,"skyline":1.0,"depth":0.5,"mixing":0.5,"rock":0.5}
 	places.merge(changes.duplicate(true),true)
 	return {"schema":SCHEMA,"seed":seed_value,"candidate":"places","places":places}
 
@@ -50,6 +58,7 @@ static func problem(value: Variant, extent := Vector2i.ZERO) -> String:
 	var places: Variant = value.get("places")
 	if not places is Dictionary or not Setup._integer(places.get("x"),-1000000,1000000) or not Setup._integer(places.get("width"),512,8192) or int(places.width)%64 != 0:
 		return "The stretch must start at a whole cell and be 512–8192 cells wide, in multiples of 64."
+	if places.has("districts") and not places.districts is Dictionary: return "Settled districts are a dictionary by district number."
 	if extent != Vector2i.ZERO and Vector2i(int(places.width),HEIGHT) != extent: return "The site plan and the canvas differ in size."
 	return ""
 
@@ -58,6 +67,18 @@ static func canonical(value: Dictionary) -> Dictionary:
 	for key: String in ["schema","seed"]: result[key] = int(result[key])
 	for key: String in ["x","width"]: result.places[key] = int(result.places[key])
 	return result
+
+## Recipes from before the planner chose by ground and period say nothing about them. Their maps open as saved; the land beside
+## them would no longer meet them.
+static func earlier(value: Dictionary) -> bool: return value.has("places") and not value.places.has("skyline")
+
+static func title(rows: Array, key: String) -> String:
+	for row: Array in rows: if row[0] == key: return row[1]
+	return key
+
+static func forms(family: String) -> Array:
+	for row: Array in FAMILIES: if row[0] == family: return row[3]
+	return []
 
 ## Two stretches belong to one land when everything but their position agrees.
 static func label(value: Dictionary) -> String:
@@ -162,11 +183,9 @@ static func next_view(wb: Control) -> bool:
 	return true
 
 static func summary(result: Dictionary) -> String:
-	var names := {}
-	for row: Array in FAMILIES + ERAS: names[row[0]] = row[1]
 	var parts: Array[String] = []
 	for d: Dictionary in result.districts:
-		if mini(d.x1,result.x+result.extent.x)-maxi(d.x0,result.x) > 200: parts.append("%s, %s" % [names[d.family],str(names[d.era]).to_lower()])
+		if mini(d.x1,result.x+result.extent.x)-maxi(d.x0,result.x) > 200: parts.append("%s: %s, %s" % [title(FAMILIES,d.family),title(forms(d.family),d.form).to_lower(),title(ERAS,d.era).to_lower()])
 	return " · ".join(parts)
 
 ## The recipe a launcher named with --places=SEED or --places=EXAMPLE, once.
