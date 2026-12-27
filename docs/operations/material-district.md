@@ -140,14 +140,21 @@ Change the radius for the next stroke. Choose **Protect** to paint a hole
 or right-drag to keep a box clear. **Back** removes the last draft action.
 Existing work and protected doorways stay in place.
 
+To revise a painted wall, toggle **Fill gaps** to **Replace** on a new
+surface patch. Start on the material and finish you want to replace.
 Compare **Glass** windows, a banded **Pipe**, a mossy **Bank** or a hollow
 **Liner** on the same footprint. Toggle **Proposed** and **Current**.
-Escape cancels. **Keep result** leaves ordinary editable cells. When
-revising a retained region this also removes its recipe. **Keep recipe**
-retains the Play strokes, seed and locks. Manual erasures survive a later
-revision. Protect details explicitly if you repaint them with the identical
-value. Scenery planes accept results only. Undo reverses one acceptance,
-including disconnected strokes. Check lining seams in Test Play.
+Use **Only** to brush over just the parts you want. Multiple picks add
+together without shifting the window grid. Escape cancels.
+
+**Keep result** leaves ordinary editable cells. Revising a retained region
+this way also removes its recipe. **Keep recipe** retains the accepted
+subset, seed and locks on the chosen layer. Reopen and select that same
+layer to find it. The brush never runs on load. Manual erasures survive
+a later revision. Protect details explicitly if you repaint them with the
+identical value. Each layer's Undo reverses one acceptance, including
+disconnected strokes. Rear layers are visual. Check lining seams on Play.
+A pinned Deck on Play always needs both ends and the complete span.
 
 ## What does Assay Hall show?
 

@@ -829,22 +829,39 @@ static func _gen_path_valid(path: Variant, size: Vector2i) -> bool:
 
 # Accepted pixels live in edits or in the baseline. The optional record only
 # identifies a bounded mask and the pixels still eligible for a future proposal.
-static func _gen_regions_valid(regions: Variant, size: Vector2i) -> bool:
+static func canonical_gen_regions(regions: Array) -> void:
+	for spec: Dictionary in regions:
+		for key: String in ["version","radius","seed"]: spec[key] = int(spec[key])
+		for key: String in ["path","locks","owned","pins","omit"]:
+			if not spec.has(key): continue
+			for index: int in spec[key].size(): spec[key][index] = Array(PackedInt32Array(spec[key][index]))
+		for stroke: Dictionary in spec.get("passes",[]):
+			stroke.radius = int(stroke.radius)
+			for i: int in stroke.path.size(): stroke.path[i] = Array(PackedInt32Array(stroke.path[i]))
+
+
+static func _gen_regions_valid(regions: Variant, size: Vector2i, plane := "play") -> bool:
 	if not regions is Array or regions.is_empty(): return false
 	for row: Variant in regions:
 		if not row is Dictionary: return false
 		var keys := ["version","plane","recipe","path","radius","seed","locks","owned"]
 		if row.has("pins"): keys.append("pins")
 		if row.has("passes"): keys.append("passes")
+		if row.has("omit"):
+			if row.get("recipe") == "Deck" or not row.omit is Array or row.omit.is_empty(): return false
+			for box: Variant in row.omit:
+				if not valid_finish_region(box,size): return false
+			keys.append("omit")
+		var low := 0 if row.get("version")==2 else 1
 		if not _keys(row,keys) \
-				or not _integer(row.version,1,1) or row.plane != "play" or (row.recipe != "Deck" and row.recipe not in GEN_SURFACES) \
-				or not _integer(row.radius,1,24) or not _integer(row.seed,0,1000000) or not _gen_path_valid(row.path,size) \
+				or not _integer(row.version,1,2) or row.plane != plane or (row.recipe not in GEN_SURFACES and (plane != "play" or row.recipe != "Deck")) \
+				or not _integer(row.radius,low,24) or not _integer(row.seed,0,1000000) or not _gen_path_valid(row.path,size) \
 				or not row.locks is Array or not row.owned is Array or row.owned.is_empty(): return false
 		if row.has("passes"):
 			if row.recipe == "Deck" or not row.passes is Array or row.passes.is_empty(): return false
 			var count: int = row.path.size()
 			for stroke: Variant in row.passes:
-				if not stroke is Dictionary or not _keys(stroke,["path","radius"]) or not _integer(stroke.radius,1,24) or not _gen_path_valid(stroke.path,size): return false
+				if not stroke is Dictionary or not _keys(stroke,["path","radius"]) or not _integer(stroke.radius,low,24) or not _gen_path_valid(stroke.path,size): return false
 				count += stroke.path.size()
 				if count > GEN_PATH_POINTS: return false
 		if row.has("pins"):
@@ -858,7 +875,7 @@ static func _gen_regions_valid(regions: Variant, size: Vector2i) -> bool:
 		for item: Array in row.owned:
 			if item.size() != 5 or int(item[4]) == 0: return false
 			work += int(item[2])*int(item[3])
-			if work > 262144: return false
+			if work > (262144 if plane == "play" else 16384): return false
 	return true
 
 
@@ -1293,14 +1310,7 @@ static func canonical_start(setup_data: Dictionary) -> Dictionary:
 	canonical_route_numbers(setup_data)
 	for receipt: Dictionary in setup_data.get("art_receipts",[]):
 		preload("res://scripts/workbench_art_record.gd").canonical(receipt)
-	for spec: Dictionary in setup_data.get("gen_regions",[]):
-		for key: String in ["version","radius","seed"]: spec[key] = int(spec[key])
-		for key: String in ["path","locks","owned","pins"]:
-			if not spec.has(key): continue
-			for index: int in spec[key].size(): spec[key][index] = Array(PackedInt32Array(spec[key][index]))
-		for stroke: Dictionary in spec.get("passes",[]):
-			stroke.radius = int(stroke.radius)
-			for i: int in stroke.path.size(): stroke.path[i] = Array(PackedInt32Array(stroke.path[i]))
+	canonical_gen_regions(setup_data.get("gen_regions",[]))
 	for row: Dictionary in setup_data.get(SURVEYS,[]):
 		for key: String in ["material","change","ink"]: row[key] = int(row[key])
 		for key: String in ["region","gate"]: row[key] = Array(PackedInt32Array(row[key]))

@@ -222,9 +222,14 @@ static func read(job: Dictionary, area: Rect2i, materials: PackedInt32Array) -> 
 	return true
 
 
-static func finish(job: Dictionary, protected: Array = []) -> Dictionary:
+static func finish(job: Dictionary, protected: Array = [], only: Array = [], replace := false) -> Dictionary:
 	if job.next != job.parts.size(): return refusal("Capture incomplete. Preview again.")
-	if job.spec.recipe != DECK: return Surface.plan(job,protected)
+	# Old v1 readers reject a radius of zero. Tag precise, single-cell
+	# strokes explicitly, including a fine pass on an older retained mask.
+	for stroke: Dictionary in [job.spec]+job.spec.get("passes",[]):
+		if int(stroke.radius) == 0: job.spec.version = 2
+	if job.spec.recipe != DECK: return Surface.plan(job,protected,only,replace)
+	if replace or not only.is_empty(): return refusal("Deck needs the complete pinned span.")
 	return _plan_deck(job.spec,job.extent,job.source,protected)
 
 

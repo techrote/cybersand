@@ -262,6 +262,7 @@ func expect_sources(sources: Dictionary) -> bool:
 # material shader, optical stack and camera as the actual plane.
 var _proof_plane := ""
 var _proof_texture: ImageTexture
+var _stored_dress: Texture2D
 
 func show_material_proof(id: String, cells: PackedInt32Array) -> bool:
 	if not _enabled or play_preview or id == "play" or not effective_visible(id) \
@@ -272,15 +273,23 @@ func show_material_proof(id: String, cells: PackedInt32Array) -> bool:
 	var surface: CyberDepthLayerSurface = _surfaces[id]
 	var sample: Image = surface.cell_image.duplicate()
 	var area := Rect2i(Vector2i.ZERO, sample.get_size())
+	# Use the same material and finish buffers as Play, including erasures.
+	# Keep source textures alive and untouched while toggling Current.
+	var dress := surface.finish_image.duplicate() as Image if surface.finish_image != null else \
+		Image.create(sample.get_width(),sample.get_height(),false,Image.FORMAT_R8)
 	for i: int in range(0,cells.size(),3):
-		if not area.has_point(Vector2i(cells[i],cells[i+1])) or cells[i+2] < 1 or cells[i+2] >= preload("res://scripts/microscenario_contract.gd").MATERIAL_COUNT:
+		var point := Vector2i(cells[i],cells[i+1])
+		var value := cells[i+2]
+		if not area.has_point(point) or not CyberMaterialFinish.valid_value(value) \
+				or CyberMaterialFinish.material_of(value) >= preload("res://scripts/microscenario_contract.gd").MATERIAL_COUNT:
 			return false
-		var id_value := cells[i+2]
-		if id_value > 255 and sample.get_format() != Image.FORMAT_RGBA8: sample.convert(Image.FORMAT_RGBA8)
-		sample.set_pixel(cells[i],cells[i+1],Color8(id_value&255,0,id_value>>8))
+		preload("res://scripts/workbench_true_preview.gd").stamp(sample,dress,point,value)
 	_proof_texture = ImageTexture.create_from_image(sample)
 	if _proof_texture == null: return false
 	_proof_plane = id
+	_stored_dress = surface._material.get_shader_parameter("finish_texture")
+	surface._material.set_shader_parameter("finish_texture",ImageTexture.create_from_image(dress))
+	surface._material.set_shader_parameter("finish_enabled",true)
 	surface.set_source_texture(_proof_texture)
 	surface.render_target_update_mode = SubViewport.UPDATE_ONCE
 	return true
@@ -290,10 +299,13 @@ func clear_material_proof() -> void:
 	if _proof_plane.is_empty(): return
 	if _surfaces.has(_proof_plane):
 		var surface: CyberDepthLayerSurface = _surfaces[_proof_plane]
+		surface._material.set_shader_parameter("finish_texture",_stored_dress)
+		surface._material.set_shader_parameter("finish_enabled",_stored_dress != null)
 		surface.set_source_texture(surface.cell_texture)
 		surface.render_target_update_mode = SubViewport.UPDATE_ONCE
 	_proof_plane = ""
 	_proof_texture = null
+	_stored_dress = null
 
 
 func apply_layer_packet(id: String, packet: Dictionary) -> bool:

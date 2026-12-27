@@ -441,7 +441,15 @@ func paint_disc(id: String, cell: Vector2i, radius: int, material: int) -> Dicti
 	return paint_cells(id, triples, _generation)
 
 
-func paint_cells(id: String, cells: PackedInt32Array, expected_generation: int = -1, expected_before: PackedInt32Array = PackedInt32Array()) -> Dictionary:
+# Non-null regions accompany only a reviewed GEN edit. Validate the complete
+# plane before native admission and replay its exact metadata with layer Undo.
+static func _set_regions(row: Dictionary, regions: Array) -> void:
+	if regions.is_empty(): row.erase("gen_regions")
+	else: row.gen_regions = regions.duplicate(true)
+
+
+func paint_cells(id: String, cells: PackedInt32Array, expected_generation: int = -1,
+		expected_before: PackedInt32Array = PackedInt32Array(), regions: Variant = null) -> Dictionary:
 	var error := edit_error(id)
 	if not error.is_empty(): return _error(error)
 	if expected_generation != -1 and expected_generation != _generation:
@@ -454,6 +462,9 @@ func paint_cells(id: String, cells: PackedInt32Array, expected_generation: int =
 	if not encoded.accepted: return _error(str(encoded.error))
 	var candidate := _document.duplicate(true)
 	var candidate_row := Document.plane(candidate, id)
+	if regions != null:
+		if not regions is Array: return _error("Invalid GEN region list.")
+		_set_regions(candidate_row,regions)
 	var previous_count: int = candidate_row.rectangles.size()
 	candidate_row.rectangles.append_array(encoded.stamps)
 	candidate_row.revision = int(candidate_row.revision) + 1
@@ -463,9 +474,13 @@ func paint_cells(id: String, cells: PackedInt32Array, expected_generation: int =
 	if not receipt.get("ok", false): return receipt
 	_document = candidate
 	_dirty[id] = true
-	_undo[id].append({"cells": cells.duplicate(), "before": receipt.before.duplicate(),
+	var entry := {"cells": cells.duplicate(), "before": receipt.before.duplicate(),
 		"after": receipt.after.duplicate(), "stamps": encoded.stamps.duplicate(true),
-		"previous_count": previous_count})
+		"previous_count": previous_count}
+	if regions != null:
+		entry.regions_before = row.get("gen_regions",[]).duplicate(true)
+		entry.regions_after = regions.duplicate(true)
+	_undo[id].append(entry)
 	if _undo[id].size() > MAX_HISTORY: _undo[id].pop_front()
 	_redo[id].clear()
 	receipt.authored_revision = int(candidate_row.revision)
@@ -497,6 +512,8 @@ func _history(id: String, redo_action: bool) -> Dictionary:
 	var required_count: int = int(entry.previous_count) + (0 if redo_action else entry.stamps.size())
 	if row.rectangles.size() != required_count:
 		return _error("Decorative authored history no longer matches this operation.")
+	if entry.has("regions_before"):
+		_set_regions(row,entry.regions_after if redo_action else entry.regions_before)
 	if redo_action: row.rectangles.append_array(entry.stamps.duplicate(true))
 	else: row.rectangles.resize(int(entry.previous_count))
 	row.revision = int(row.revision) + 1
@@ -523,6 +540,11 @@ func undo(id: String) -> Dictionary:
 
 func redo(id: String) -> Dictionary:
 	return _history(id, true)
+
+
+func paint_at(id: String, cell: Vector2i) -> int:
+	if not _worlds.has(id) or not Rect2i(Vector2i.ZERO,Document.extent_of(_document)).has_point(cell): return -1
+	return int(_worlds[id].stored_paint_value_at(cell.x,cell.y))
 
 
 func material_at(id: String, cell: Vector2i) -> int:

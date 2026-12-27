@@ -30,6 +30,7 @@ var bake_requests: int = 0
 var _configured: bool = false
 
 var cell_image: Image
+var finish_image: Image
 var cell_texture: ImageTexture
 var _material_rect: TextureRect
 var _material: ShaderMaterial
@@ -161,8 +162,8 @@ func apply_packet(packet: Dictionary) -> bool:
 		# Authored looks of this static plane, one byte a cell. No looks, no texture.
 		var looks: PackedByteArray = packet.get("finish",PackedByteArray())
 		var dressed: bool = looks.size() == native_size.x*native_size.y
-		if dressed: _material.set_shader_parameter("finish_texture",
-			ImageTexture.create_from_image(Image.create_from_data(native_size.x,native_size.y,false,Image.FORMAT_R8,looks)))
+		finish_image = Image.create_from_data(native_size.x,native_size.y,false,Image.FORMAT_R8,looks) if dressed else null
+		_material.set_shader_parameter("finish_texture",ImageTexture.create_from_image(finish_image) if dressed else null)
 		_material.set_shader_parameter("finish_enabled",dressed)
 	var incoming_generation: int = int(packet["reset_generation"])
 	if incoming_generation != reset_generation:

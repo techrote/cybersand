@@ -66,7 +66,10 @@ static func _paint(spec: Dictionary, p: Vector2i, index: Dictionary, covered: bo
 	return 0
 
 
-static func plan(job: Dictionary, protected: Array = []) -> Dictionary:
+# Only narrows an already generated proposal. It never creates new pane edges
+# or lining seams. Omitted cells stay outside this recipe on regeneration but
+# remain available to other tools. Locks, in contrast, are shared exclusions.
+static func plan(job: Dictionary, protected: Array = [], only: Array = [], replace := false) -> Dictionary:
 	if job.next != job.parts.size(): return Mask.refuse("Capture incomplete. Preview again.")
 	var spec: Dictionary = job.spec.duplicate(true)
 	if spec.recipe not in Mask.Setup.GEN_SURFACES: return Mask.refuse("Unknown surface preset.")
@@ -74,19 +77,28 @@ static func plan(job: Dictionary, protected: Array = []) -> Dictionary:
 	var points: Array = job.points
 	var index: Dictionary = job.index
 	var source: PackedInt32Array = job.source
-	var locked := PackedByteArray()
-	locked.resize(points.size())
+	var target := 0
+	if replace:
+		if not spec.owned.is_empty(): return Mask.refuse("Start a new patch to sample a different surface.")
+		var at := Vector2i(spec.path[0][0],spec.path[0][1])
+		target = source[index[at]]
+		if not target: return {"ok":false,"conflict":at,"error":"Start Replace on the material you want to change."}
+	# Membership and protection are independent. In particular a selection
+	# cannot reinstate an omitted pixel or punch through a protected doorway.
+	var flags := PackedByteArray()
+	flags.resize(points.size())
 	var work := 0
-	for row: Array in spec.locks + protected:
-		var box := area.intersection(Rect2i(row[0],row[1],row[2],row[3]))
-		work += box.get_area()
-		if work > Procedural.MAX_WORK: return Mask.refuse("Overlapping locks exceed the brush work budget.")
-		for y: int in range(box.position.y,box.end.y):
-			for x: int in range(box.position.x,box.end.x):
-				var slot: int = index.get(Vector2i(x,y),-1)
-				if slot >= 0: locked[slot] = 1
-	if not locked.has(0):
-		return {"ok":false,"conflict":points[0],"error":"Protected doorway or lock. Move the stroke outside it."}
+	var bit := 1
+	for boxes: Array in [spec.locks + protected,spec.get("omit",[]),only]:
+		for row: Array in boxes:
+			var box := area.intersection(Rect2i(row[0],row[1],row[2],row[3]))
+			work += box.get_area()
+			if work > Procedural.MAX_WORK: return Mask.refuse("Overlapping guards exceed the brush work budget.")
+			for y: int in range(box.position.y,box.end.y):
+				for x: int in range(box.position.x,box.end.x):
+					var slot: int = index.get(Vector2i(x,y),-1)
+					if slot >= 0: flags[slot] |= bit
+		bit <<= 1
 	var previous := PackedInt32Array()
 	previous.resize(points.size())
 	for row: Array in spec.owned:
@@ -99,25 +111,46 @@ static func plan(job: Dictionary, protected: Array = []) -> Dictionary:
 	var before := PackedInt32Array()
 	var owned := PackedInt32Array()
 	var edits := PackedInt32Array()
+	var omitted := PackedInt32Array()
 	var occupied := 0
+	var masked := 0
 	for i: int in points.size():
-		if locked[i]: continue
 		var p: Vector2i = points[i]
+		if (flags[i] & 2) or (not only.is_empty() and not (flags[i] & 4)) or (replace and source[i] != target):
+			omitted.append_array([p.x,p.y,1])
+			continue
+		if flags[i] & 1:
+			masked += 1
+			continue
 		if previous[i] != 0 and (previous[i] != source[i] or Finish.material_of(source[i]) >= 254):
 			# Include erasures. The temporary value only groups adjacent
 			# overrides into rectangles and is never submitted as paint.
 			edits.append_array([p.x,p.y,1])
 			continue
-		if previous[i] == 0 and source[i] != 0:
+		if previous[i] == 0 and source[i] != 0 and not replace:
 			occupied += 1
+			omitted.append_array([p.x,p.y,1])
 			continue
 		var value := _paint(spec,p,index,not job.above.is_empty() and job.above[i] != 0)
-		if spec.plane != "play": value = Finish.material_of(value)
+		# Matching paint is not a change and does not transfer ownership.
+		# In particular a hollow preset cannot erase a sampled wall.
+		if replace and (not value or value == source[i]):
+			omitted.append_array([p.x,p.y,1])
+			continue
 		if value: owned.append_array([p.x,p.y,value])
 		if source[i] == value: continue
 		cells.append_array([p.x,p.y,value])
 		before.append(source[i])
-	if cells.is_empty(): return Mask.refuse("No change. %d occupied, %d protected. Add a stroke or switch preset." % [occupied,locked.count(1)])
+	if cells.is_empty():
+		if masked == points.size():
+			return {"ok":false,"conflict":points[0],"error":"Protected doorway or lock. Move the stroke outside it."}
+		if not only.is_empty(): return Mask.refuse("No changes picked. Brush Only over the proposal, or Back.")
+		return Mask.refuse("No change. %d occupied, %d protected. Add a stroke or switch preset." % [occupied,masked])
+	if not omitted.is_empty():
+		var excluded := History.stamps(omitted,job.extent)
+		if not excluded.accepted: return Mask.refuse(excluded.error)
+		spec.omit = []
+		for item: Array in excluded.stamps: spec.omit.append(item.slice(0,4))
 	if not edits.is_empty():
 		var guards := History.stamps(edits,job.extent)
 		if not guards.accepted: return Mask.refuse(guards.error)
@@ -136,4 +169,5 @@ static func plan(job: Dictionary, protected: Array = []) -> Dictionary:
 	else:
 		clip.cells = cells
 	return {"ok":true,"area":area,"spec":spec,"cells":cells,"before":before,"pins":[],
-		"overrides":edits.size()/3,"masked":locked.count(1),"occupied":occupied,"clip":clip}
+		"overrides":edits.size()/3,"masked":masked,"occupied":occupied,"clip":clip,
+		"omitted":omitted.size()/3,"target":target}

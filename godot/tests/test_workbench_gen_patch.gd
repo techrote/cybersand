@@ -96,6 +96,11 @@ func compare_strokes() -> bool:
 	if not check(Setup._gen_regions_valid(loaded.gen_regions,volume) and Setup.canonical_start(loaded).gen_regions==saved.gen_regions,"Restore independent paths and radii exactly"): return false
 	loaded.gen_regions[0].passes[0].radius = 0
 	if not check(not Setup._gen_regions_valid(loaded.gen_regions,volume),"Reject invalid pass before reconstruction"): return false
+	var wire := Patch.draft("Pipe",[Vector2i(11,75),Vector2i(59,75)],0,1)
+	var empty := PackedInt32Array()
+	empty.resize(49)
+	var precise := Patch.plan(wire,volume,empty)
+	if not check(precise.ok and precise.spec.version==2 and precise.cells.size()==49*3 and Setup._gen_regions_valid([precise.spec],volume),"Keep a one-cell wire without changing the v1 contract"): return false
 	var small := Patch.draft("Glass",[Vector2i(42,140),Vector2i(600,134)],12,28)
 	var direct := Patch.prepare(small,EXTENT)
 	var tiled := Patch.prepare(small,EXTENT,16384)

@@ -62,20 +62,27 @@ continue over the spillway to the nursery, then hold A back to intake.
   protected holes in the tread give a conflict. Drive the result to test it.
 * **Add** combines separate strokes. Lift the pointer, change the radius
   and continue on the same or a different part of the canvas. **Protect**
-  paints freehand holes. Right-drag protects a box in either mode.
+  paints freehand holes. Right-drag protects a box in any mode.
   **Back** removes one uncommitted stroke or protection. **Cancel** or
   Escape discards the proposal. **Brush** returns to ordinary painting.
 * Start with **Bond** to repair gaps in brickwork, **Pipe** for copper
   banding or **Glass** for float panes and aluminium frames. **Bank**
   reads adjacent cover above the stroke before adding moss to exposed
   soil. **Liner** draws a hollow glazed shell with steel trim. Check seams
-  in Play. None of these recipes clears existing matter to get a result.
+  in Play. **Fill gaps** preserves existing matter. Toggle it to **Replace**
+  before starting a new patch on a painted cell. It samples that exact
+  material and finish across the strokes, respecting locks, art placements
+  and other retained output. The hollow part of a lining leaves the wall
+  behind it intact.
 * Change surface or seed and compare the same mask with its holes intact.
-  **Keep result** commits ordinary editable cells and detaches a revised
-  recipe. **Keep recipe** retains the mask for later changes on Play.
+  Choose **Only** and paint over parts of a proposal to keep. Picks add
+  together. **Back** drops one pick. A window frame stays in the same place
+  when trimming. Unpicked cells stay editable outside this recipe.
+* **Keep result** commits ordinary editable cells and detaches a revised
+  recipe. **Keep recipe** retains the accepted mask on the current layer.
   Scenery planes use [Patterns](workbench-interoperability.md#patterns-and-copperlight)
-  proof, **Keep result** and their own Undo. Deck uses a separate single
-  stroke between two floor pins.
+  proof, their own Undo and a local recipe list. Deck uses a separate single
+  Play stroke between two floor pins and needs the entire span.
 
 The [GEN-007 workbench](../systems/generation-workbench-2.md) still owns
 whole recipes, intermediate stages, grammar and field graphs. GEN-006 handles
@@ -94,11 +101,17 @@ Play acceptance uses `workbench_paint_editor_controller.gd`'s
 receipt installs the accompanying metadata. A stopped partial stroke retains
 ordinary prefix Undo. A stale preview must be generated again.
 
-Setup v2 may include `gen_regions`. Each v1 row carries the Play plane, recipe,
-path of up to 4096 cell pairs, radius 1–24, seed 0–1,000,000, protected
-rectangles, last generated nonempty paint stamps (`owned`) and, for a pinned
-Deck, two floor coordinates. Extra surface strokes are optional `passes`
-of path and radius pairs. All passes share the 4096-point budget. `workbench_setup.gd` validates these fields.
+Setup v2 may include Play `gen_regions`. Each decorative plane may carry
+its own `gen_regions` inside the Strata document, validated before the
+owner admits edits and restored together with the corresponding paint
+by that plane's Undo. Each v1 row carries the target plane, recipe, path
+of up to 4096 cell pairs, radius 1–24, seed 0–1,000,000, protected rectangles,
+last generated nonempty paint stamps (`owned`) and, for a pinned Deck,
+two floor coordinates. Extra surface strokes are optional `passes` of
+path and radius pairs. A v2 row also admits radius 0, a one-cell line.
+All passes share the 4096-point budget. Optional `omit` rectangles exclude
+unselected or unmatched cells from every revision of this recipe without
+locking other work. `workbench_setup.gd` validates these fields.
 Older documents omit them. Older strict readers reject the new keys. Opening
 a start restores its authored paint without running the brush. On revision
 a changed or erased owned cell becomes a lock. Equal-value repaints cannot
@@ -110,6 +123,15 @@ for sparse mask, seam, doorway and protection checks. With the matching
 native extension, `test_workbench_gen_authoring.gd` exercises independent
 strokes in a blank mounted Workbench, preview cancellation, single-step
 Undo, manual override, save and reopening. These checks do not drive a route.
+
+On 27 December, Godot 4.7 Windows Forward+ Vulkan (TITAN RTX, extension
+`1f27534ca79b`, working changes over `16ee7be3fa`) passed the 39 checks in
+`godot --path godot --rendering-method forward_plus --rendering-driver vulkan --script res://tests/test_workbench_gen_adoption.gd -- --lighting --desk`
+with `CYBERSAND_PIXELBOATS_OUTPUT` set. Scripted mouse input replaced part
+of a two-finish wall on Play and Scripted. The fixture compares picked cells
+to the full mask, saves a hand-edited rear recipe, reopens it, detaches it
+and undoes the detachment. `rear-current.png` and `rear-proposed.png` show
+the same source under the same camera. This is an editing test only.
 
 ### Saltline evidence
 

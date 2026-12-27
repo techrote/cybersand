@@ -147,7 +147,12 @@ static func validate(document: Variant) -> String:
 		return "A Strata scene must declare exactly four planes."
 	for index: int in IDS.size():
 		var row: Variant = document.planes[index]
-		if not Setup._keys(row, PLANE_KEYS) or not row.id is String or row.id != IDS[index] \
+		var keys_for_plane := PLANE_KEYS
+		if row is Dictionary and row.has("gen_regions"):
+			if index == 0 or not Setup._gen_regions_valid(row.gen_regions,extent,IDS[index]):
+				return "Invalid GEN region or mismatched decorative target."
+			keys_for_plane = PLANE_KEYS + ["gen_regions"]
+		if not Setup._keys(row, keys_for_plane) or not row.id is String or row.id != IDS[index] \
 				or not Setup._integer(row.revision, 1, MAX_REVISION):
 			return "Strata plane identities, order or revision are invalid."
 		if not row.bounds is Array or row.bounds.size() != 4:
@@ -191,6 +196,7 @@ static func canonical(document: Dictionary) -> Dictionary:
 		row.revision = int(row.revision)
 		row.bounds = Array(PackedInt32Array(row.bounds))
 		row.clock.rate_hz = 0
+		Setup.canonical_gen_regions(row.get("gen_regions",[]))
 		for index: int in row.rectangles.size():
 			row.rectangles[index] = Array(PackedInt32Array(row.rectangles[index]))
 	if int(result.version) >= VERSION:
@@ -345,7 +351,7 @@ static func read_path(path: String) -> Dictionary:
 		if not manifest.scene is Dictionary or not manifest.scene.get("planes") is Array:
 			return _refuse("Missing legacy Strata planes.")
 		for row: Variant in manifest.scene.planes:
-			if not row is Dictionary or not Setup.upgrade_stamps(row.get("rectangles")):
+			if not row is Dictionary or row.has("gen_regions") or not Setup.upgrade_stamps(row.get("rectangles")):
 				return _refuse("Invalid legacy Strata paint.")
 	var error := validate(manifest.scene)
 	if not error.is_empty(): return _refuse(error)

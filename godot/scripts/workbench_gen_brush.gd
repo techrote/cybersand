@@ -29,6 +29,9 @@ var apply_once := Button.new()
 var retain := Button.new()
 var add_mode := Button.new()
 var protect_mode := Button.new()
+var only_mode := Button.new()
+var replace_mode := Button.new()
+var _only := []
 var back := Button.new()
 var _steps := []
 var _job := {}
@@ -64,7 +67,7 @@ func mount(owner_editor: Control) -> void:
 	visible = false
 	region.fit_to_longest_item = false
 	region.clip_text = true
-	region.tooltip_text = "Select a retained Play region to compare a revision, or draw a new one."
+	region.tooltip_text = "Revise a recipe on this layer, or draw a new one."
 	add_child(region)
 	region.item_selected.connect(choose)
 	var row := _line()
@@ -88,10 +91,15 @@ func mount(owner_editor: Control) -> void:
 	row = _line()
 	_button(row,"Add","Add an independent stroke. Each stroke uses the current radius.",_set_mode.bind(false),add_mode)
 	_button(row,"Protect","Draw freehand holes. Right-drag a box in either mode.",_set_mode.bind(true),protect_mode)
-	_button(row,"Back","Remove the last draft stroke or protection. Undo reverses an accepted edit.",_back,back)
+	_button(row,"Only","Brush over the parts to keep. Add more picks or use Back. Outside stays as authored.",_set_mode.bind(false,true),only_mode)
+	only_mode.toggle_mode = true
 	add_mode.toggle_mode = true
 	protect_mode.toggle_mode = true
 	add_mode.set_pressed_no_signal(true)
+	row = _line()
+	_button(row,"Fill gaps","Toggle Replace to match the exact material and finish under the first stroke. Existing locks win.",_replace,replace_mode)
+	replace_mode.toggle_mode = true
+	_button(row,"Back","Remove the last draft stroke, protection or pick. Undo reverses an accepted edit.",_back,back)
 	row = _line()
 	_button(row,"Next seed","Compare a variant within this stroke and its locks",func() -> void:
 		seed_number.value = posmod(int(seed_number.value)+1,1000001),reroll)
@@ -100,7 +108,7 @@ func mount(owner_editor: Control) -> void:
 	compare.set_pressed_no_signal(true)
 	row = _line()
 	_button(row,"Keep result","Commit editable cells only. Detach this recipe if revising.",accept.bind(false),apply_once)
-	_button(row,"Keep recipe","Commit cells and keep the mask, seed, protected areas and before-image.",accept.bind(true),retain)
+	_button(row,"Keep recipe","Keep this layer’s mask, seed, protected areas and approved subset. Other cells stay independent.",accept.bind(true),retain)
 	row = _line()
 	_button(row,"Cancel","Keep the current version · Escape",cancel)
 	_button(row,"Brush","Discard the proposal and return to ordinary paint",editor.select_tool.bind("Brush"))
@@ -111,16 +119,22 @@ func mount(owner_editor: Control) -> void:
 	_hint()
 
 
+func _records() -> Dictionary:
+	if _plane == "play": return editor.bench.applied
+	if not is_instance_valid(editor.bench.strata): return {}
+	return Document.plane(editor.bench.strata._document,_plane)
+
+
 func _refresh() -> void:
-	var current: Array = editor.bench.applied.get("gen_regions",[])
+	var current: Array = _records().get("gen_regions",[])
 	_seen = current
 	region.clear()
-	region.add_item("New · Play")
+	region.add_item("New · "+_plane.capitalize())
 	for i: int in current.size():
 		var r: Dictionary = current[i]
-		region.add_item("%s %d · %d" % [r.recipe,i+1,r.seed])
+		region.add_item("%s · %s %d · %d" % [_plane.capitalize(),r.recipe,i+1,r.seed])
 		var pos: Array = r.path[0]
-		region.set_item_tooltip(i+1,"Play · %d, %d · %d strokes · %d locks" % [pos[0],pos[1],1+r.get("passes",[]).size(),r.locks.size()])
+		region.set_item_tooltip(i+1,"%s · %d, %d · %d strokes · %d locks" % [_plane.capitalize(),pos[0],pos[1],1+r.get("passes",[]).size(),r.locks.size()])
 	region.select(0)
 
 
@@ -154,6 +168,8 @@ func _update_controls() -> void:
 	var blocked: bool = editor.busy() or not editor.host.paused or _pending or _comparing_materials()
 	add_mode.disabled = blocked
 	protect_mode.disabled = blocked
+	only_mode.disabled = blocked or spec.is_empty() or recipe.selected == 0
+	replace_mode.disabled = blocked or _index >= 0 or recipe.selected == 0
 	back.disabled = blocked or _steps.is_empty()
 	region.disabled = blocked
 	recipe.disabled = blocked
@@ -169,11 +185,10 @@ func _sync_target() -> void:
 	var target: String = layers.active_layer() if is_instance_valid(layers) else "play"
 	if target == _plane: return
 	_plane = target
-	region.visible = target == "play"
-	retain.visible = target == "play"
 	recipe.set_item_disabled(0,target != "play")
 	if target != "play" and recipe.selected == 0: recipe.select(2)
 	cancel()
+	_refresh()
 
 
 func _say(message: String, fault: bool = false) -> bool:
@@ -188,20 +203,32 @@ func _hint() -> void:
 	status.text = HINTS[recipe.get_item_text(recipe.selected)]
 	if _plane != "play": status.text = _plane.capitalize()+" · visual. "+status.text
 	if protect_mode.button_pressed: status.text = "Drag to protect a shape. Add resumes painting."
+	elif only_mode.button_pressed: status.text = "Brush over the parts to keep. Back drops a pick."
+	elif replace_mode.button_pressed: status.text = "Start on the material to replace. Matches its finish too."
 	else: status.text += " Right-drag to protect."
 	status.tooltip_text = status.text
 	status.modulate = Color("9ab3c3")
 
 
-func _set_mode(protect: bool) -> void:
-	add_mode.set_pressed_no_signal(not protect)
+func _set_mode(protect: bool, only := false) -> void:
+	add_mode.set_pressed_no_signal(not protect and not only)
 	protect_mode.set_pressed_no_signal(protect)
+	only_mode.set_pressed_no_signal(only)
 	_hint()
+
+
+func _replace() -> void:
+	replace_mode.text = "Replace" if replace_mode.button_pressed else "Fill gaps"
+	if spec.is_empty(): _hint()
+	else: preview()
 
 
 func _change_preset(slot: int) -> void:
 	var next := recipe.get_item_text(slot)
 	if spec.is_empty():
+		if next == Patch.DECK:
+			replace_mode.set_pressed_no_signal(false)
+			_replace()
 		_hint()
 		return
 	if spec.recipe == next: return
@@ -216,7 +243,8 @@ func _change_preset(slot: int) -> void:
 func _back() -> void:
 	if _steps.is_empty() or editor.busy() or _pending: return
 	var step: Dictionary = _steps.pop_back()
-	if step.has("locks"): _locks.resize(step.locks)
+	if step.has("only"): _only.resize(step.only)
+	elif step.has("locks"): _locks.resize(step.locks)
 	elif step.has("first"): spec = {}
 	else:
 		spec.passes.pop_back()
@@ -227,6 +255,7 @@ func _back() -> void:
 	_proof.clear()
 	candidate = {}
 	_source = {}
+	if only_mode.button_pressed: _set_mode(false)
 	_hint()
 	_update_controls()
 
@@ -236,6 +265,9 @@ func _compare() -> void:
 	if not _proof.expected.is_empty() and not _proof.display(compare.button_pressed):
 		candidate = {}
 		_say(_proof.error,true)
+	elif has_candidate():
+		if compare.button_pressed: _summary()
+		else: _say("Current · compare the proposed edits before keeping.")
 	_update_controls()
 
 
@@ -249,6 +281,9 @@ func cancel() -> void:
 	candidate = {}
 	_source = {}
 	_locks = []
+	_only = []
+	replace_mode.set_pressed_no_signal(false)
+	replace_mode.text = "Fill gaps"
 	_index = -1
 	if region.item_count: region.select(0)
 	_set_mode(false)
@@ -256,6 +291,7 @@ func cancel() -> void:
 
 func choose(slot: int) -> void:
 	cancel()
+	if not _regions_current(): _refresh()
 	if slot <= 0 or slot > _seen.size(): return
 	region.select(slot)
 	_index = slot-1
@@ -263,7 +299,7 @@ func choose(slot: int) -> void:
 	recipe.select(0 if spec.recipe == Patch.DECK else Setup.GEN_SURFACES.find(spec.recipe)+1)
 	seed_number.set_value_no_signal(int(spec.seed))
 	_locks = spec.locks.duplicate(true)
-	_say("Play · seed %d. Try Next seed." % spec.seed)
+	_say("%s · seed %d. Try Next seed." % [_plane.capitalize(),spec.seed])
 
 
 func gesture(job: Dictionary, lock: bool) -> void:
@@ -272,7 +308,7 @@ func gesture(job: Dictionary, lock: bool) -> void:
 	var samples: Array = job.stroke.duplicate()
 	if samples.is_empty() or samples.back() != job.cursor: samples.append(job.cursor)
 	var pass_data := Patch.draft(recipe.get_item_text(recipe.selected),samples,int(job.radius),int(seed_number.value))
-	if lock or protect_mode.button_pressed:
+	if lock or protect_mode.button_pressed or only_mode.button_pressed:
 		var boxes := []
 		if lock:
 			var a: Vector2i = job.anchor
@@ -286,6 +322,12 @@ func gesture(job: Dictionary, lock: bool) -> void:
 				_say(guard.error,true)
 				return
 			boxes = guard.boxes
+		if not lock and only_mode.button_pressed:
+			if spec.is_empty() or spec.recipe == Patch.DECK: return
+			_steps.append({"only":_only.size()})
+			_only.append_array(boxes)
+			preview()
+			return
 		_steps.append({"locks":_locks.size()})
 		_locks.append_array(boxes)
 		if spec.is_empty(): _say("Protected. Choose Add to paint around it." if protect_mode.button_pressed else "Protected. Drag to paint.")
@@ -309,8 +351,29 @@ func gesture(job: Dictionary, lock: bool) -> void:
 
 
 func _regions_current() -> bool:
-	if not editor.bench.applied.has("gen_regions"): return _seen.is_empty()
-	return is_same(_seen,editor.bench.applied.gen_regions)
+	var row := _records()
+	if not row.has("gen_regions"): return _seen.is_empty()
+	return is_same(_seen,row.gen_regions)
+
+
+func _finish(job: Dictionary) -> Dictionary:
+	var setup: Dictionary = editor.bench.applied
+	var guards := Patch.protections(setup,_plane)
+	# Keep other regions' edits independent. Replace can match a material
+	# across several props, so it also respects approved art and GEN output.
+	for other: Dictionary in _seen:
+		if _plane != "play": guards.append_array(other.locks)
+		if replace_mode.button_pressed: guards.append_array(other.owned)
+	if replace_mode.button_pressed:
+		for row: Dictionary in setup.get("art_receipts",[]):
+			if row.plane != _plane: continue
+			var parts: Array = [row.placed] if row.has("placed") else []
+			if not row.has("placed"):
+				for key: String in row.parts: parts.append(row.asset.parts[key])
+			for rects: Array in parts:
+				for box: Array in rects:
+					guards.append([row.target[0]+box[0],row.target[1]+box[1],box[2],box[3]])
+	return Patch.finish(job,guards,_only,replace_mode.button_pressed)
 
 
 func _comparing_materials() -> bool:
@@ -360,19 +423,23 @@ func _captured(receipt: Dictionary, ticket: int, area: Rect2i) -> void:
 	if _job.next < _job.parts.size():
 		_read_next()
 		return
-	candidate = Patch.finish(_job,Patch.protections(editor.bench.applied,_plane))
+	candidate = _finish(_job)
 	_job = {}
 	if not candidate.ok:
 		_say(candidate.error,true)
 		return
 	compare.set_pressed_no_signal(true)
 	_compare()
-	_summary()
 
 
 func _summary() -> void:
 	var label := "%s · %d changes" % [_plane.capitalize(),candidate.before.size()]
 	var count: int = 1+spec.get("passes",[]).size()
+	if not _only.is_empty(): label += " · picked only"
+	if candidate.get("target",0):
+		var target := int(candidate.target)
+		label += " · "+editor.host.material_name(CyberMaterialFinish.material_of(target))
+		if CyberMaterialFinish.finish_of(target): label += " / "+CyberMaterialFinish.label(CyberMaterialFinish.finish_of(target))
 	if count > 1: label += " · %d strokes" % count
 	var protected: int = candidate.get("masked",0)
 	if protected: label += " · %d protected" % protected
@@ -391,9 +458,9 @@ func _preview_rear(extent: Vector2i) -> bool:
 		var snapshot: Dictionary = layers.layer_owner.capture_region(_plane,part.area)
 		if not snapshot.get("ok",false): return _say(snapshot.get("error","Capture refused."),true)
 		if not Patch.read(job,part.area,snapshot.materials): return _say("Layer read incomplete.",true)
-	var plan := Patch.finish(job,Patch.protections(editor.bench.applied,_plane))
+	var plan := _finish(job)
 	if not plan.ok: return _say(plan.error,true)
-	if not _proof.inspect(layers,plan,true): return _say(_proof.error,true)
+	if not _proof.inspect(layers,plan,false): return _say(_proof.error,true)
 	candidate = plan
 	compare.set_pressed_no_signal(true)
 	compare.text = "Proposed"
@@ -408,20 +475,25 @@ func has_candidate() -> bool:
 func accept(keep: bool) -> bool:
 	if not compare.button_pressed: return _say("Switch to Proposed before accepting.",true)
 	if not is_visible_in_tree() or _comparing_materials(): return _say("Return to the GEN preview before accepting.",true)
-	if _plane != "play":
-		if keep or not candidate.get("ok",false) or _proof.expected.is_empty(): return false
-		if not _proof.apply(editor.bench.strata):
-			candidate = {}
-			return _say(_proof.error,true)
-		cancel()
-		return _say("Applied to "+_plane.capitalize()+" · layer Undo.")
-	if not candidate.get("ok",false) or _pending or editor.busy() or not _current() or not _regions_current():
+	if not candidate.get("ok",false) or _pending or editor.busy() or not _regions_current() \
+			or (_plane == "play" and not _current()):
 		return _say("Preview the current source before accepting.",true)
+	if keep and not Setup._gen_regions_valid([candidate.spec],editor.extent(),_plane):
+		return _say("This mask cannot be retained. Keep the result or revise it.",true)
 	var after := _seen.duplicate(true)
 	if _index >= 0:
 		if keep: after[_index] = candidate.spec
 		else: after.remove_at(_index)
 	elif keep: after.append(candidate.spec)
+	if _plane != "play":
+		if _proof.expected.is_empty(): return false
+		_proof.expected.gen_regions = after
+		if not _proof.apply(editor.bench.strata):
+			candidate = {}
+			return _say(_proof.error,true)
+		cancel()
+		_refresh()
+		return _say(_plane.capitalize()+(" · recipe retained" if keep else " · result only")+" · layer Undo.")
 	if not editor.commit_proposal(candidate.cells,candidate.before,"gen_regions",after,"GEN "+str(spec.recipe)): return false
 	cancel()
 	_awaiting = true
@@ -434,11 +506,17 @@ func clip() -> Dictionary:
 	return candidate.clip
 
 
+func _tint() -> Color:
+	if protect_mode.button_pressed: return Color("f5ac3877")
+	if only_mode.button_pressed: return Color("6dff9966")
+	return Color("41c9f04d")
+
+
 func draw_guide(overlay: Control, lit: bool) -> void:
 	for lock: Array in _locks:
 		overlay._draw_region(Rect2i(lock[0],lock[1],lock[2],lock[3]),Color("f5ac3826"),Color("f5ac38"))
 	var points := PackedVector2Array()
-	var tint := Color("f5ac3877") if protect_mode.button_pressed else Color("41c9f04d")
+	var tint := _tint()
 	if editor.dragging and editor.drag_erase:
 		overlay._draw_region(editor.drag_region(),Color("f5ac3826"),Color("f5ac38"))
 	elif editor.dragging:
@@ -477,5 +555,5 @@ func draw_rear_guide(overlay: Control, drawing: Dictionary) -> void:
 		var scale: Vector2 = frame._content.size/frame._view_size
 		var points := PackedVector2Array()
 		for p: Vector2i in drawing.points: points.append(start+Vector2(p-a)*scale)
-		var tint := Color("f5ac3877") if protect_mode.button_pressed else Color("41c9f04d")
+		var tint := _tint()
 		overlay.draw_polyline(points,tint,(2*drawing.radius+1)*scale.x)
