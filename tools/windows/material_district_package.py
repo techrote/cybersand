@@ -33,6 +33,8 @@ def archive(rev, dest):
     entries = ["godot", "examples/worldgen/*.json", "native/include/cybersand/material.hpp",
                "tools/rapier_production/development_pair.py", "LICENSE_STATUS.md", "THIRD_PARTY_NOTICES.md", "tools/windows/material_district_native.json",
                "tools/windows/material_district_native.py", "docs/operations/material-district.md",
+               "docs/world-design/*/pack.json", "docs/tools/world-art-preview.md",
+               "tools/world_art_preview_launcher.py", "tools/world_art_capture_support.py", "tools/world_art_stream_png.py",
                "tools/worlds/*.py", "tools/material_finish/*.py", "tools/exemplar_maps/*.py",
                "tools/reaction_atlas/*.py", "tools/windows/material_district_play.py",
                "docs/audits/2026-12-27-material-workshop-source-transition.md",
@@ -86,9 +88,37 @@ start "" /D "%GAME%" "%GAME%\Workbench.exe" --windowed --resolution 1600x900 --l
     for name, world in [("2 Saltline", "district"), ("3 Tide Mill", "tidemill"), ("4 Assay Hall", "assay"), ("6 Stockworks", "stockworks"), ("7 Kiln Annex", "kiln")]:
         shortcuts[name] = " -- --map=" + world + " --desk --pilot-by-instance --lighting --panorama"
         shortcuts[name] += " --breakable" if world == "tidemill" else " --independent-simulation"
+    shortcuts["8 World Art Preview"] = (
+        r' -- --art-root="%~dp0player\docs\world-design"'
+        r' --export-root="%PROFILE%\Art" --design-revision=' + rev)
     for name, opts in shortcuts.items():
-        (base/(name+".cmd")).write_text(template.replace("@REV@", rev).replace("@OPTIONS@", opts),
+        launcher = template
+        if name == "8 World Art Preview":
+            # The release template refuses --path and CWD project overrides.
+            launcher = launcher.replace(r"player\godot", r"player\preview").replace("Workbench.exe", "Preview.exe")
+        (base/(name+".cmd")).write_text(launcher.replace("@REV@", rev).replace("@OPTIONS@", opts),
                                         encoding="ascii", newline="\r\n")
+
+
+def stage_viewer(player):
+    # Consume the same dependency manifest as the standalone and capture
+    # packages. Read every resource from the Git archive, never a live map.
+    old_path = sys.path.copy()
+    sys.path.insert(0, str(ROOT/"tools"))
+    try:
+        import world_art_preview_launcher as preview
+        for module in (preview, preview.support, preview.stream_png):
+            source = Path(module.__file__)
+            if source.read_text("utf8") != (player/"tools"/source.name).read_text("utf8"):
+                raise ValueError("Preview tooling differs from revision: " + source.name)
+        project = player/"preview"
+        preview.make_project(project, sources=player/"godot", portable=True)
+        for collection in preview.support.COLLECTION_ORDER:
+            if not (player/"docs/world-design"/collection/"pack.json").is_file():
+                raise ValueError("Missing collection: " + collection)
+    finally:
+        sys.path[:] = old_path
+    return project
 
 
 def prepare(editor, project, folder, rev):
@@ -104,6 +134,10 @@ def prepare(editor, project, folder, rev):
                 raise RuntimeError(log[-2500:])
 
         godot("--editor", "--quit")
+        if project.name == "preview":
+            godot("--quit-after", "2")
+            trim_cache(project)
+            return
         notices = Path(temp)/"notices.gd"
         notices.write_text('''extends SceneTree
 func _initialize() -> void:
@@ -122,6 +156,10 @@ func _initialize() -> void:
         godot("-s", notices, "--", folder/"Godot notices.txt")
         if not (folder/"Godot notices.txt").is_file():
             raise ValueError('Godot license unavailable')
+    trim_cache(project)
+
+
+def trim_cache(project):
     cache = project/'.godot'
     for path in cache.iterdir():
         if path.name in {"extension_list.cfg", "global_script_class_cache.cfg", "uid_cache.bin",
@@ -165,7 +203,11 @@ def main():
     subprocess.run([sys.executable, ROOT/helper, "windows", "--revision", rev, "--receipt", receipt,
                     "--staged", native], cwd=ROOT, check=True)
     shutil.copyfile(checked(args.player, PLAYER), game/"Workbench.exe")
-    prepare(checked(args.editor, EDITOR), game, base, rev)
+    editor = checked(args.editor, EDITOR)
+    viewer = stage_viewer(player)
+    prepare(editor, viewer, base, rev)
+    shutil.copyfile(game/"Workbench.exe", viewer/"Preview.exe")
+    prepare(editor, game, base, rev)
     launchers(base, rev)
     guide = (player/"docs/operations/material-district.md").read_text('utf8').split('---', 2)[-1].replace('](../', '](player/docs/')
     (base/'START HERE.md').write_text(guide.lstrip() + f"\nSource revision \x60{rev}\x60.\n", encoding='utf8')

@@ -16,6 +16,10 @@ Extract the whole Windows folder to a writable location. Open **1 Workbench**.
 On a fresh profile Maps opens in the lit Vulkan Forward+ Workbench. Search
 for **Kiln Annex**, Stockworks, Tide Mill or Assay Hall. **6 Stockworks**
 opens the recovery plant directly.
+Use **8 World Art Preview** for the standalone collection viewer. Pick a
+collection in the left rail, press **F** for Fit and save the visible
+viewport under `Profile/Art`. Edit the source packs in
+`player/docs/world-design` and use **Reload** to compare changes.
 Use **5 Compatibility** for plain OpenGL. A fallback banner identifies the
 picture. Keep the adjacent Profile folder for your saves and decisions.
 Use **F2** and confirm to return to the feature launcher, including when

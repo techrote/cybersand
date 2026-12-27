@@ -4,19 +4,34 @@ status: Current
 document-kind: guide
 scope: Standalone Godot World Art inspection, navigation, comparison and export controls
 canonical-for: [world-art-interactive-viewer]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-27
 related-documents: [art-pipeline-unification.md, world-art-capture.md, world-art-evaluation.md]
 ---
 
 # World Art interactive viewer
 
 The standalone **Godot 4.7 World Art viewer** displays the included fifteen
-collections and 120 reusable features through CyberSand's production RG8
+collections and 120 reusable features through CyberSand's production
 material palette, appearance LUT, emission and glow shaders. It is an art
 inspection tool with explicit synthetic material conditions. It does not run
 the native simulation or require native extensions, Rapier, Git LFS binaries
 or a C++ build. The [integration contract](art-pipeline-unification.md) owns
 architecture, capacities and native compatibility boundaries.
+
+## Inspect art in the Material District evaluator
+
+Open **8 World Art Preview**. This starts the viewer directly on Vulkan
+Forward+ with the 15 editable collections under `player/docs/world-design`.
+Use **Fit** and **Save visible viewport** to compare a pack with your edits.
+Exports go under `Profile/Art`. The separate `player/preview` project has
+its own copy of the same release engine since the Windows template does
+not support project path overrides. It loads no game extensions.
+
+The source launcher, automated captures and portable viewer use the same
+file list. This includes `workbench_stock.gd`, which the finish program
+loads when it builds the material lookup texture. The viewer understands
+legacy RG8 and wide RGBA8 art images. The original source launcher keeps
+its OpenGL inspection path.
 
 ## Open the Windows evaluation package
 
