@@ -219,7 +219,7 @@ func _run() -> void:
 		reserved_materials, extent).get("accepted", true),
 		"native material slot 10 is reserved, even when outside the connected component")
 	var unknown_materials := pocket_materials.duplicate()
-	unknown_materials[0] = 238
+	unknown_materials[0] = 310
 	expect(not Shapes.fill_connected(
 		Vector2i(903, 303), Vector2i(900, 300), Vector2i(7, 7),
 		unknown_materials, extent).get("accepted", true),
@@ -290,11 +290,15 @@ func _run() -> void:
 		Vector2i(100,100), Vector2i(200,200), extent
 	).get("accepted", true), "reserved native slot 10 refuses multi-material paste")
 	expect(not Shapes.stamp_materials(
-		multi_source, PackedInt32Array([7,0,238,2]),
+		multi_source, PackedInt32Array([7,0,310,2]),
 		Vector2i(100,100), Vector2i(200,200), extent
-	).get("accepted", true), "unknown native material ID 238 refuses multi-material paste")
+	).get("accepted", true), "unknown native material ID 310 refuses multi-material paste")
+	expect(Shapes.stamp_materials(
+		multi_source, PackedInt32Array([238,255,256,309]),
+		Vector2i(100,100), Vector2i(200,200), extent
+	).get("accepted", false), "both native ID pages stamp through the final assigned slot")
 	expect(not Shapes.stamp_materials(
-		multi_source, PackedInt32Array([7,0,256,2]),
+		multi_source, PackedInt32Array([7,0,65536,2]),
 		Vector2i(100,100), Vector2i(200,200), extent
 	).get("accepted", true), "invalid high native material ID refuses")
 	expect(not Shapes.stamp_materials(
