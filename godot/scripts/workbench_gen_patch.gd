@@ -5,15 +5,15 @@ extends RefCounted
 const Shapes = preload("res://scripts/workbench_paint_editor_shapes.gd")
 const History = preload("res://scripts/workbench_paint_editor_history.gd")
 const Procedural = preload("res://scripts/workbench_paint_procedural.gd")
+const Mask = preload("res://scripts/workbench_gen_mask.gd")
+const Surface = preload("res://scripts/workbench_gen_surface.gd")
 const LIMIT := Shapes.MAX_OPERATION_CELLS
 const CLEARANCE := 28
 const DECK := "Deck"
-const REPAIR := "Bond"
-const PIPE := "Pipe"
+const REPAIR := Surface.REPAIR
+const PIPE := Surface.PIPE
 const PLATE := 1854 # Steel plate / pale
 const WEB := 1598   # Steel plate / scored
-const BRICK := 2105 # Industrial brick / soot
-const MORTAR := 570 # Reinforced concrete / worn
 const STRIPE := 76
 const PITCH := 5
 
@@ -62,10 +62,7 @@ static func protections(applied: Dictionary, plane: String) -> Array:
 
 
 static func bounds(spec: Dictionary, extent: Vector2i) -> Rect2i:
-	var first := _point(spec.path[0])
-	var region := Rect2i(first, Vector2i.ONE)
-	for pair: Array in spec.path: region = region.merge(Rect2i(_point(pair),Vector2i.ONE))
-	region = region.grow(int(spec.radius))
+	var region := Mask.bounds(spec,extent)
 	# Headroom at either raised end and the column beyond each socket are read only.
 	if spec.recipe == DECK: region = region.grow_individual(1,CLEARANCE,1,1)
 	return region.intersection(Rect2i(Vector2i.ZERO,extent))
@@ -207,40 +204,42 @@ static func _deck(spec: Dictionary, area: Rect2i, terrain: PackedInt32Array,
 	return {"ok":true,"pins":[a,b]}
 
 
-# Staggered brick courses. A pre-existing cell, including any painted art,
-# is always kept. Use world coordinates so separate dabs can join cleanly.
-static func _bond(seed: int, area: Rect2i, terrain: PackedInt32Array,
-		mask: PackedByteArray, proposal: PackedInt32Array) -> void:
-	for i: int in mask.size():
-		if mask[i] != 1 or terrain[i] != 0: continue
-		var y := area.position.y+i/area.size.x
-		var x := area.position.x+i%area.size.x+((y/6)%2)*6
-		var material := BRICK if Procedural._noise(x/12,y/6,seed) < 710 else 57
-		if x%12 == 0 or y%6 == 0: material = MORTAR
-		proposal[i] = material
+# Surface reads use the same native queue as Deck, partitioned when a
+# sparse footprint exceeds one capture. No writes occur between reads.
+static func prepare(spec: Dictionary, extent: Vector2i, limit: int = LIMIT) -> Dictionary:
+	if spec.recipe != DECK: return Mask.prepare(spec,extent,limit)
+	var area := bounds(spec,extent)
+	if area.get_area() > limit or area.size.x > 2048 or area.size.y > 2048:
+		return refusal("Deck needs a single capture for its clearance. Try shorter spans.")
+	return {"ok":true,"parts":[{"area":area}],"next":0,"spec":spec.duplicate(true),"extent":extent}
 
 
-# Copper with a narrow glint, bronze shadow and paired compression rings.
-# Both offsets from the edge use the original mask so a locked cell does not
-# redirect the line. Anchoring the couplings to world cells joins short runs.
-static func _pipe(spec: Dictionary, area: Rect2i, terrain: PackedInt32Array,
-		mask: PackedByteArray, proposal: PackedInt32Array) -> void:
-	var spacing := 18+posmod(int(spec.seed),13)
-	var inset := maxi(1,int(spec.radius)/3)
-	for i: int in mask.size():
-		if mask[i] != 1 or terrain[i] != 0: continue
-		var y := i/area.size.x
-		var x := i%area.size.x
-		var phase := posmod(x+y+area.position.x+area.position.y+int(spec.seed),spacing)
-		var value := 69
-		if y < inset or x < inset or not mask[i-inset*area.size.x] or not mask[i-inset]: value = 119
-		if x+1 == area.size.x or y+1 == area.size.y or not mask[i+1] or not mask[i+area.size.x]: value = 52
-		if phase <= 3: value = 114 if phase == 1 else 54
-		proposal[i] = value
+static func read(job: Dictionary, area: Rect2i, materials: PackedInt32Array) -> bool:
+	if job.spec.recipe != DECK: return Mask.read(job,area,materials)
+	if job.next != 0 or area != job.parts[0].area or area.get_area() != materials.size(): return false
+	job.source = materials
+	job.next = 1
+	return true
 
 
+static func finish(job: Dictionary, protected: Array = []) -> Dictionary:
+	if job.next != job.parts.size(): return refusal("Capture incomplete. Preview again.")
+	if job.spec.recipe != DECK: return Surface.plan(job,protected)
+	return _plan_deck(job.spec,job.extent,job.source,protected)
+
+
+# Convenience for one-shot map baking and callers with a single complete read.
 static func plan(specification: Dictionary, extent: Vector2i, source: PackedInt32Array,
 		protected: Array = []) -> Dictionary:
+	var job := prepare(specification,extent)
+	if not job.ok: return job
+	if job.parts.size() != 1 or not read(job,bounds(specification,extent),source):
+		return refusal("This footprint needs multiple PAINT captures.")
+	return finish(job,protected)
+
+
+static func _plan_deck(specification: Dictionary, extent: Vector2i, source: PackedInt32Array,
+		protected: Array) -> Dictionary:
 	var spec := specification.duplicate(true)
 	var area := bounds(spec,extent)
 	if area.get_area() > LIMIT or area.get_area() != source.size():
@@ -262,10 +261,6 @@ static func plan(specification: Dictionary, extent: Vector2i, source: PackedInt3
 			for x: int in range(lock.position.x,lock.end.x):
 				var idx := _index(Vector2i(x,y),area)
 				if mask[idx]: mask[idx] = 2
-	if spec.recipe != DECK and not mask.has(1):
-		var hit := mask.find(2)
-		return refusal("Protected doorway or lock. Move the stroke outside it.",
-			area.position+Vector2i(hit%area.size.x,hit/area.size.x))
 	var changed := 0
 	for row: Array in spec.owned:
 		var rect := Rect2i(row[0],row[1],row[2],row[3])
@@ -275,18 +270,13 @@ static func plan(specification: Dictionary, extent: Vector2i, source: PackedInt3
 				var i := _index(Vector2i(x,y),area)
 				if mask[i] == 0: return refusal("Saved geometry crosses the stroke boundary.")
 				if mask[i] == 2: continue
-				if source[i] == int(row[4]): terrain[i] = 0
+				if source[i] == int(row[4]) and (source[i] & 255) != 254: terrain[i] = 0
 				else:
 					mask[i] = 2
 					spec.locks.append([x,y,1,1])
 					changed += 1
-	var solved := {"ok":true,"pins":[]}
-	if spec.recipe == DECK:
-		solved = _deck(spec,area,terrain,mask,proposed)
-		if not solved.ok: return solved
-	elif spec.recipe == REPAIR: _bond(int(spec.seed),area,terrain,mask,proposed)
-	elif spec.recipe == PIPE: _pipe(spec,area,terrain,mask,proposed)
-	else: return refusal("Unknown local recipe.")
+	var solved := _deck(spec,area,terrain,mask,proposed)
+	if not solved.ok: return solved
 	var owned := PackedInt32Array()
 	var cells := PackedInt32Array()
 	var before := PackedInt32Array()

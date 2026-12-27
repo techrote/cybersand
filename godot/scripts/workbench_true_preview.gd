@@ -51,7 +51,16 @@ func _begin(shader: ShaderMaterial) -> bool:
 	if _looks == null or _looks.get_size() != _cells.get_size(): _looks = Image.create(_cells.get_width(),_cells.get_height(),false,Image.FORMAT_R8)
 	return true
 
-## cells: [[Vector2i, paint value], ...] or a clipboard {size, materials} put down at `at`. Value 0 clears, or is skipped.
+# Match the native picture format. Compound stock encodes an actual unit in
+# the high byte, so the condition channel selects its appearance.
+static func stamp(picture: Image, dress: Image, p: Vector2i, value: int) -> void:
+	var material := value & 255
+	var payload := value >> 8
+	picture.set_pixelv(p,Color8(material,payload*4 if material == 254 else 0,0))
+	dress.set_pixelv(p,Color8(0 if material == 254 else payload,0,0))
+
+
+## Sparse world triples or a clipboard {size, materials} at the given origin.
 func show(view: TextureRect, glow: ShaderMaterial, shader: ShaderMaterial, clip: Dictionary, at: Vector2i, skip_empty: bool, revision: Variant) -> bool:
 	if not on or shader == null or clip.is_empty() or CyberPaletteShader.uses_bounded_crossfade(): end(); return false
 	# A real change of the World (an edit landed, another map opened) starts again from the new pictures.
@@ -60,19 +69,28 @@ func show(view: TextureRect, glow: ShaderMaterial, shader: ShaderMaterial, clip:
 	if active() and not _key.is_empty() and is_same(_key[0],clip) and _key.slice(1) == key.slice(1): return true
 	var started := Time.get_ticks_usec()
 	if not active() and not _begin(shader): end(); return false
-	var size: Vector2i = clip.size
-	var values: PackedInt32Array = clip.materials
 	var picture := _cells.duplicate() as Image
 	var dress := _looks.duplicate() as Image
 	var extent := picture.get_size()
-	for y: int in size.y:
-		for x: int in size.x:
-			var value := values[y*size.x+x]
-			if value < 0 or (value == 0 and skip_empty): continue
-			var p := at+Vector2i(x,y)
-			if p.x < 0 or p.y < 0 or p.x >= extent.x or p.y >= extent.y: continue
-			picture.set_pixelv(p,Color8(value & 255,0,0))
-			dress.set_pixelv(p,Color8(value >> 8,0,0))
+	if clip.has("cells"):
+		# Widely separated GEN strokes already have absolute PAINT triples.
+		# Iterate only their changed cells, including explicit clear values.
+		var cells: PackedInt32Array = clip.cells
+		for i: int in range(0,cells.size(),3):
+			var p := Vector2i(cells[i],cells[i+1])
+			var value := cells[i+2]
+			if value < 0 or (value == 0 and skip_empty) or p.x < 0 or p.y < 0 or p.x >= extent.x or p.y >= extent.y: continue
+			stamp(picture,dress,p,value)
+	else:
+		var size: Vector2i = clip.size
+		var values: PackedInt32Array = clip.materials
+		for y: int in size.y:
+			for x: int in size.x:
+				var value := values[y*size.x+x]
+				if value < 0 or (value == 0 and skip_empty): continue
+				var p := at+Vector2i(x,y)
+				if p.x < 0 or p.y < 0 or p.x >= extent.x or p.y >= extent.y: continue
+				stamp(picture,dress,p,value)
 	# New textures each time: the picture cache compares identity, not bytes.
 	_shown = {"current_world_texture":ImageTexture.create_from_image(picture),"finish_texture":ImageTexture.create_from_image(dress),"finish_enabled":true}
 	_shown["previous_world_texture"] = _shown.current_world_texture

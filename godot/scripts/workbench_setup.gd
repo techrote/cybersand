@@ -816,6 +816,17 @@ static func _route_error(events: Variant, actors: Array, size: Vector2i, surveys
 		elif row.target != 0: return prefix+"This action has no target."
 	return ""
 
+const GEN_SURFACES := ["Bond","Pipe","Glass","Bank","Liner"]
+const GEN_PATH_POINTS := 4096
+
+
+static func _gen_path_valid(path: Variant, size: Vector2i) -> bool:
+	if not path is Array or path.is_empty() or path.size() > GEN_PATH_POINTS: return false
+	for point: Variant in path:
+		if not point is Array or point.size() != 2 or not _integer(point[0],0,size.x-1) or not _integer(point[1],0,size.y-1): return false
+	return true
+
+
 # Accepted pixels live in edits or in the baseline. The optional record only
 # identifies a bounded mask and the pixels still eligible for a future proposal.
 static func _gen_regions_valid(regions: Variant, size: Vector2i) -> bool:
@@ -824,13 +835,18 @@ static func _gen_regions_valid(regions: Variant, size: Vector2i) -> bool:
 		if not row is Dictionary: return false
 		var keys := ["version","plane","recipe","path","radius","seed","locks","owned"]
 		if row.has("pins"): keys.append("pins")
+		if row.has("passes"): keys.append("passes")
 		if not _keys(row,keys) \
-				or not _integer(row.version,1,1) or row.plane != "play" or row.recipe not in ["Deck","Bond","Pipe"] \
-				or not _integer(row.radius,1,24) or not _integer(row.seed,0,1000000) \
-				or not row.path is Array or row.path.is_empty() or row.path.size() > 4096 \
+				or not _integer(row.version,1,1) or row.plane != "play" or (row.recipe != "Deck" and row.recipe not in GEN_SURFACES) \
+				or not _integer(row.radius,1,24) or not _integer(row.seed,0,1000000) or not _gen_path_valid(row.path,size) \
 				or not row.locks is Array or not row.owned is Array or row.owned.is_empty(): return false
-		for point: Variant in row.path:
-			if not point is Array or point.size() != 2 or not _integer(point[0],0,size.x-1) or not _integer(point[1],0,size.y-1): return false
+		if row.has("passes"):
+			if row.recipe == "Deck" or not row.passes is Array or row.passes.is_empty(): return false
+			var count: int = row.path.size()
+			for stroke: Variant in row.passes:
+				if not stroke is Dictionary or not _keys(stroke,["path","radius"]) or not _integer(stroke.radius,1,24) or not _gen_path_valid(stroke.path,size): return false
+				count += stroke.path.size()
+				if count > GEN_PATH_POINTS: return false
 		if row.has("pins"):
 			if row.recipe != "Deck" or not row.pins is Array or row.pins.size() != 2: return false
 			for pin: Variant in row.pins:
@@ -1237,6 +1253,9 @@ static func canonical_start(setup_data: Dictionary) -> Dictionary:
 		for key: String in ["path","locks","owned","pins"]:
 			if not spec.has(key): continue
 			for index: int in spec[key].size(): spec[key][index] = Array(PackedInt32Array(spec[key][index]))
+		for stroke: Dictionary in spec.get("passes",[]):
+			stroke.radius = int(stroke.radius)
+			for i: int in stroke.path.size(): stroke.path[i] = Array(PackedInt32Array(stroke.path[i]))
 	for row: Dictionary in setup_data.get(SURVEYS,[]):
 		for key: String in ["material","change","ink"]: row[key] = int(row[key])
 		for key: String in ["region","gate"]: row[key] = Array(PackedInt32Array(row[key]))
