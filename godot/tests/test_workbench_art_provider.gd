@@ -262,16 +262,27 @@ func exercise() -> bool:
 	studio._load_choice(2,true)
 	studio.search.text = ""
 	ui.set_camera(2)
+	ui.open_art_batches()
+	await settle()
+	for i: int in 4: tools.fields[i].value = [209,188,42,38][i]
 	var generation: int = editor._current().generation
 	if not check(ui.load_setup(),"Load · "+ui.message): return false
 	if not await until(func() -> bool: return idle() and editor._current().generation!=generation,"Fresh canvas installed"): return false
 	await settle()
 	await create_timer(0.3).timeout
+	if not check(tools.visible and tools.rectangle(tools.fields)==Rect2i(209,188,42,38),
+			"Installing a saved selection is not a new Art gesture"): return false
+	tools.hide()
+	await settle()
 	await capture("06-reopened")
 	if not check(editor.paint_value()==COAT and editor.procedural_options.secondary==word_b and editor.radius()==1,"Both finishes and fine radius restored"): return false
 	if not check(editor.selection==AREA and editor.tool_name()=="Select" and studio.search.text==query,"Selection, tool and query restored"): return false
 	if not check(host.current_view_size==view and host.camera_origin.is_equal_approx(origin),"Exact placement view without manually reframing"): return false
 	if not check(await bay_pixels()==repaired,"Exact repaired bay after reopening"): return false
 	if not check(ui.applied.art_receipts==history and await read_cell(spot)==57 and await read_cell(MARK)==COAT,"Lineage and hand work survived the file"): return false
+	ui.open_art_batches()
+	await settle()
+	if not pick_area() or not check(tools.rectangle(tools.fields)==AREA,"A fresh Select still follows"): return false
+	tools.hide()
 	panel.open()
 	return check(panel._asset()==history[1].asset and panel._locks==history[1].locks,"Return directly to the placed source and locks")

@@ -19,7 +19,10 @@ request takes the PAINT selection or, without one, a 96 × 64 rectangle at
 the camera centre. Closing and reopening Art keeps your X, Y, W and H,
 even if the selection changed while Art was hidden.
 
-Drag **Select** while Art is visible to follow a new selection. Press
+Drag **Select** while Art is visible to follow a new selection. Loading
+a start may restore a selection while Art is already visible. This
+updates the inspectors and leaves the request alone. PAINT reports a
+separate `selection_drawn` signal for a completed Select drag. Press
 **Fit** to use the current selection, trimmed around its centre to at
 most 128 × 128. With no selection, Fit centres a 96 × 64 request on the
 view. These controls affect the next request. **Protect** adds a separate

@@ -389,10 +389,10 @@ func _size_collaboration_first_open() -> void:
 
 func _bind_selection() -> void:
 	if wb == null or wb.paint_editor == null or selection_editor == wb.paint_editor: return
-	if is_instance_valid(selection_editor) and selection_editor.selection_changed.is_connected(focus_selection):
-		selection_editor.selection_changed.disconnect(focus_selection)
+	if is_instance_valid(selection_editor) and selection_editor.selection_drawn.is_connected(focus_selection):
+		selection_editor.selection_drawn.disconnect(focus_selection)
 	selection_editor = wb.paint_editor
-	selection_editor.selection_changed.connect(focus_selection)
+	selection_editor.selection_drawn.connect(focus_selection)
 
 func _close_art_window() -> void:
 	# Preserve the existing policy: closing hides the window but does not Stop.
