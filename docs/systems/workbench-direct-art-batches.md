@@ -149,6 +149,10 @@ Opening the sheet, reading jobs and reviewing proposals send nothing.
    its mounting direction and clearance unless their controls change.
    Recalled jobs retain their protected rectangles across sessions.
    Workbench counts these separately from changed or occupied cells.
+   A revision of a repair keeps the original job locks for that same
+   parent. Applying another template starts a new brief. A mixed
+   placement inherits job locks from its contributing takes only.
+   Current protections on the canvas always apply.
    **Revise one** in job details or **↻** on a take prepares a single
    successor with a fresh ID. Edit the direction and check the tier
    before submitting. Sibling takes remain available.

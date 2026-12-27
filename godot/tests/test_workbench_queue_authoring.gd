@@ -110,6 +110,14 @@ func exercise() -> bool:
 	write("refit-plan.json",JSON.stringify(sheet.inbox.proposal.plan,"  "))
 	print("REPORT ",sheet.inbox.proposal.request.keys)
 	sheet.inbox.review.hide()
+	var temporary := [39,34,1,1]
+	var previous: Dictionary = sheet.inbox.proposal.recipe.duplicate(true)
+	previous.locked.append(temporary)
+	sheet.inbox._remember_layout(previous)
+	sheet.fix_button.pressed.emit()
+	await settle()
+	if not check(sheet.inbox.review.visible and temporary in sheet.inbox.proposal.recipe.locked,"A revision keeps temporary locks on the same repair source"): return false
+	sheet.inbox.review.hide()
 	if not await fetch("wb-winder-drum",2): return false
 	if not check("2/2 covered" in sheet.join_note.text,"Repair keeps the placed pins in the mix"): return false
 	var bad: Dictionary = sheet.inbox.report.duplicate(true)
@@ -247,13 +255,22 @@ func exercise() -> bool:
 	var menu: PopupMenu = shelf.controls[0].menu.get_popup()
 	if not check(split.warning and not joined.warning and split.label in menu.get_item_text(0) and not menu.is_item_disabled(0),"Take menu reports split without veto"): return false
 	await capture("15-split",sheet)
+	var only_a := [BAY.position.x+8,BAY.position.y+3,1,1]
+	shelf.guards[shelf.active[0]] = {"changed":[],"locks":[only_a]}
+	shelf.display(false)
+	if not check(only_a in sheet._source_mask([0,1]).locks and only_a not in sheet._source_mask([1]).locks,"Bind only participating sources"): return false
 	sheet.use_variant(1)
 	print("REPORT beacon B ",sheet.join_note.tooltip_text)
 	if not check("split" not in sheet.join_note.text and "2 rim" in sheet.join_note.tooltip_text,"Both mounting contacts and continuous geometry"): return false
 	await settle()
 	await capture("16-contact",sheet)
 	if not sheet.stage() or not await until(idle,"Try beacon"): return false
+	if not check(only_a not in panel.candidate.locks,"Inactive comparison cannot add a permanent lock"): return false
+	if not panel.preview_variant(0) or not await until(idle,"Compare the guarded take"): return false
+	if not check(only_a in panel.candidate.locks,"Switching back restores its own guard"): return false
+	if not panel.preview_variant(1) or not await until(idle,"Choose B alone"): return false
 	if not panel.adopt() or not await until(idle,"Place connected bracket beacon"): return false
+	if not check(only_a not in ui.applied.art_receipts.back().locks,"Remember B without A's lock"): return false
 	var all_sources: Array = ui.applied.art_receipts.duplicate(true)
 	if FileAccess.file_exists(saved): DirAccess.remove_absolute(ProjectSettings.globalize_path(saved))
 	ui._name.text = "Fittings-"+str(OS.get_process_id())

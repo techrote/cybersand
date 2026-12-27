@@ -7,8 +7,7 @@ const PartRequest = preload("res://scripts/workbench_art_parts_request.gd")
 const Fit = preload("res://scripts/workbench_art_fit.gd")
 const SLOT := ["A","B","C"]
 var donor := preload("res://scripts/workbench_art_donor.gd").new()
-var changed := []
-var saved_locks := []
+var source_masks := {}
 var panel: Control
 var engine_choice := OptionButton.new()
 var inbox := preload("res://scripts/workbench_art_queue_strip.gd").new()
@@ -53,7 +52,6 @@ var cut := Rect2i()
 var area := Rect2i()
 var current := PackedInt32Array()
 var frozen := []
-var blocks := PackedByteArray()
 var cards := []
 var last_mode := ""
 var source_size := Vector2i()
@@ -406,8 +404,7 @@ func _clear() -> void:
 		child.queue_free()
 	variants.clear()
 	_takes.clear()
-	changed = []
-	saved_locks = []
+	source_masks.clear()
 	mix.clear()
 	picks.clear()
 	allowed.clear()
@@ -536,7 +533,6 @@ func _show(mode: String) -> void:
 	_fresh = true
 	var first: Dictionary = variants[0]
 	source_size = Vector2i(first.brief.size[0],first.brief.size[1])
-	blocks = panel.protection_mask(first,area.position,changed,saved_locks)
 	prior_placement = _placed_source() if mode in ["repair","refit"] else {}
 	for i: int in variants.size():
 		var asset: Dictionary = variants[i]
@@ -550,7 +546,7 @@ func _show(mode: String) -> void:
 		var shown: Dictionary = _takes[i] if mode=="refit" else asset
 		card.caption.tooltip_text = "%s\n%s\n%s" % [shown.id,shown.model,shown.run]
 		card.image.tooltip_text = card.caption.tooltip_text
-		card.image.texture = _texture(asset,asset.order)
+		card.image.texture = _texture(asset,asset.order,_source_mask([i]))
 		card.use.disabled = decision == "rejected"
 		card.reject.disabled = decision == "rejected"
 		card.reject.text = "Rejected" if decision == "rejected" else "Reject"
@@ -634,9 +630,22 @@ func _layers(asset: Dictionary, selected: Array, mask: PackedByteArray) -> Dicti
 	return {"picture":visible_plane,"source":source_plane,"body":body,"held":held,"stripes":stripes}
 
 
-func _texture(asset: Dictionary, selected: Array, composed := false) -> ImageTexture:
+func _source_mask(used: Array) -> Dictionary:
+	var late := []
+	var locks := []
+	for slot: int in used:
+		var mask: Dictionary = source_masks.get(Foundry.key(variants[slot]),{})
+		for box: Array in mask.get("changed",[]):
+			if box not in late: late.append(box)
+		for box: Array in mask.get("locks",[]):
+			if box not in locks: locks.append(box)
+	return {"changed":late,"locks":locks}
+
+
+func _texture(asset: Dictionary, selected: Array, guard: Dictionary, composed := false) -> ImageTexture:
 	var image := Image.create(source_size.x,source_size.y,false,Image.FORMAT_RGBA8)
-	var data := _layers(asset,selected,blocks)
+	var mask: PackedByteArray = panel.protection_mask(asset,area.position,guard.changed,guard.locks)
+	var data := _layers(asset,selected,mask)
 	var plane: PackedInt32Array = data.picture
 	for i: int in plane.size():
 		var x := i%source_size.x
@@ -728,11 +737,12 @@ func _update() -> void:
 	if flip_mix.button_pressed and not flip_mix.disabled:
 		unflipped = mix
 		mix = _mirror_mix(unflipped)
-	result.texture = _texture(mix,selected,true)
+	var guard := _source_mask(used)
+	result.texture = _texture(mix,selected,guard,true)
 	info.text = "%s · %s" % [mix.id,("repair "+", ".join(_repair_keys)) if last_mode=="repair" else ", ".join(selected)]
 	if last_mode=="refit": info.text = "Fitting saved takes to placed parts · only overlapping material can change"
-	if not changed.is_empty(): info.text += " · late edits held out"
-	if not saved_locks.is_empty(): info.text += " · original locks active"
+	if not guard.changed.is_empty(): info.text += " · late edits held out"
+	if not guard.locks.is_empty(): info.text += " · original locks active"
 	info.tooltip_text = "%s\n%s" % [mix.model,mix.settings]
 	send.disabled = pending != null or not _fresh or panel._decisions.get_value("review",Foundry.key(mix),"unreviewed")=="rejected"
 
@@ -756,7 +766,7 @@ func use_mix() -> void:
 	if not unflipped.is_empty(): rows.append(unflipped)
 	if last_mode=="repair": rows.append(source)
 	rows.append_array(_takes)
-	if not panel.keep_mix(mix,rows,_enabled(),changed,saved_locks):
+	if not panel.keep_mix(mix,rows,_enabled()):
 		info.text = panel.status.text
 		return
 	switcher.clear()
@@ -774,7 +784,7 @@ func stage() -> bool:
 	rows.append_array(_takes)
 	if not original.is_empty() and original not in rows: rows.append(original)
 	var selected := _enabled()
-	if not panel.try_mix(mix,rows,selected,variants,original,not prior_placement.is_empty(),changed,edges.band,saved_locks):
+	if not panel.try_mix(mix,rows,selected,variants,original,not prior_placement.is_empty(),[],edges.band):
 		info.text = panel.status.text
 		return false
 	hide()

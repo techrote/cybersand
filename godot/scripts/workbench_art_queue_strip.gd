@@ -380,8 +380,9 @@ func _revise_job() -> void:
 
 func _remember_layout(data: Dictionary) -> void:
 	recalled_layout = {}
-	if data.get("operation")=="propose" and data.has("revision"):
-		recalled_layout = {"brief":data.brief,"controls":data.controls,"locked":data.locked}
+	if data.has("revision"):
+		recalled_layout = {"brief":data.brief,"controls":data.controls,"locked":data.locked,
+			"parent":data.get("parent_key","")}
 
 
 func read_batch(root: String = "") -> void:

@@ -179,16 +179,15 @@ func display(keep: bool) -> void:
 		for key: String in editor.picks: previous[key] = editor.picks[key].selected
 	editor._clear()
 	for id: String in active:
+		# Only participating sources contribute restrictions to a mix.
+		# Keep individual guards when switching back to a single column.
+		if not editor.panel.bind_context([choices[id]],guards[id].changed,guards[id].locks): return
 		editor.variants.append(choices[id])
-		for lock: Array in guards[id].locks:
-			if lock not in editor.saved_locks: editor.saved_locks.append(lock)
-		for box: Array in guards[id].changed:
-			if box not in editor.changed: editor.changed.append(box)
+		editor.source_masks[id] = guards[id]
 	var model: RefCounted = editor.inbox.proposal
 	if model==null:
 		editor.info.text = "Read the original batch to compare these takes."
 		return
-	editor.panel.bind_context(editor.variants,editor.changed,editor.saved_locks)
 	editor._repair_keys = model.request.keys.duplicate()
 	editor._show("repair" if not model.request.parent.is_empty() else "design")
 	for key: String in previous:

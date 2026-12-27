@@ -194,6 +194,7 @@ func _accept() -> void:
 	tools.series = ""
 	tools.revision = 1
 	tools.retry_of = ""
+	tools.recalled_layout.clear()
 	tools.take = ""
 	sheet._refreshing = false
 	tools.fresh()
