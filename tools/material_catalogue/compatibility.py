@@ -2036,9 +2036,11 @@ def _check(root: Path, lock_path: Path | None, baseline_repository: Path, transi
         admitted_transitions(actual_lock, MECHANICAL_DONOR_REVIEW_CHAIN, baseline_repository)
         admitted_transitions(actual_lock, PRESSUREFLOW_DONOR_REVIEW_CHAIN, baseline_repository)
     if schema is not None:
-        if schema == 5 and slots != 198:
-            # The roster grew without a schema change, and its laws have moved three times since. Each
-            # earlier gate runs inside, on its own source; they refuse every other slot count.
+        if schema == 5 and slots not in (198, 235):
+            import district_successor
+            successor = district_successor.check(root, actual_lock, targets, baseline_repository, sys.modules[__name__])
+        elif schema == 5 and slots == 235:
+            # Run the previous roster's gate on its own source, with all earlier pins retained.
             import rest_successor
             successor = rest_successor.check(root, actual_lock, targets, baseline_repository, sys.modules[__name__])
         elif schema == 5:

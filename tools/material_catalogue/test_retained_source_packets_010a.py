@@ -13,6 +13,7 @@ import unittest
 
 import lab
 import collapse_successor
+import district_successor
 import rest_successor
 import world_successor
 import expansion_successor
@@ -109,7 +110,7 @@ class RetainedSourcePackets010ATests(unittest.TestCase):
                 name, expansion_successor.SUCCESSOR["inputs_lf_sha256"][name])))
             with self.subTest(name=name):
                 self.assertEqual(lab.SOURCE_FILES.count(name), 1)
-                self.assertEqual(source[name], expected)
+                self.assertEqual(source[name], district_successor.CHANGED.get(name, expected))
 
 
 if __name__ == "__main__":
