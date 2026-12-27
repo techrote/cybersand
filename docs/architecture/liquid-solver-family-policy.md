@@ -4,7 +4,7 @@ status: Approved design
 document-kind: design
 scope: Current-main four-family identities, immutable per-World per-material policy, material/variant admission and readback, W-CY material block v2 and IN family block v2; historical design checkpoints and source/platform qualification remain separately scoped
 canonical-for: [liquid-solver-family-policy]
-last-reviewed: 2026-11-03
+last-reviewed: 2026-12-27
 related-documents: [pressure-flow-v1.md, liquid-prepared-setup-and-receipts.md, ../systems/water-design.md, ../systems/materials-and-rule-kernels.md, ../systems/flow-transport-and-profiles.md, ../decisions/ADR-005-water-model.md, ../operations/lcb-water-comparison-and-fixtures.md, ../operations/lcb-manual-comparison-ux.md, ../audits/2026-10-23-lcb000-gates-cde-design-evidence.md, pressure-optimization.md]
 ---
 
@@ -340,6 +340,10 @@ therefore regenerate, in this order:
 python tools/lcb/derive_capability_matrix.py   # matrix: source digests, liquid rows
 python tools/lcb/policy_contract.py            # wire vectors: capability digest, hashes, current identity
 python tools/lcb/native_policy_artifacts.py    # liquid_policy_catalogue.hpp and liquid_policy_vectors.inc
+python tools/lcb/inertial_parameter_contract.py  # current damping-v2 native and adapter requests
+python tools/lcb/lcb_registry.py build          # live scenario registry only
+python tools/lcb/liquid_run_receipt_contract.py --write
+python tools/lcb/water_normalization_contract.py
 ```
 
 Then validate:
@@ -349,8 +353,18 @@ python tools/lcb/derive_capability_matrix.py --check
 python tools/lcb/policy_contract.py --check
 python -m unittest discover -s tools/lcb -p test_policy_contract.py
 python tools/lcb/native_policy_artifacts.py --check
+python tools/lcb/inertial_parameter_contract.py --check
+python tools/lcb/lcb_registry.py build --check
+python tools/lcb/liquid_run_receipt_contract.py --check
+python tools/lcb/water_normalization_contract.py --check
 make build/tests && ./build/tests "LCB-001"   # or build_windows_msvc.bat
+./build/tests "LCB-005 inertial damping parameters"
 ```
+
+The damping requests include the catalogue and capability digests even
+when the family block is omitted. A stale request fails admission before the
+default damping value can be read. The live registry also pins the matrix
+file. Its dated controls and signed ledgers stay with their original producers.
 
 Review the vector diff before committing. A pure source edit should change only
 digest words, `policy_hash`, canonical bytes and the identity block. If any
