@@ -102,6 +102,11 @@ def prepare(editor, project, folder, rev):
         notices = Path(temp)/"notices.gd"
         notices.write_text('''extends SceneTree
 func _initialize() -> void:
+	# Import can succeed even if a runtime-only dependency cannot compile.
+	var bench := load("res://scripts/shared_workbench.gd") as Script
+	if bench == null or not bench.can_instantiate():
+		quit(1)
+		return
 	var out := FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE)
 	out.store_line(Engine.get_license_text())
 	out.store_line(JSON.stringify(Engine.get_copyright_info(),"  "))
@@ -157,7 +162,7 @@ def main():
     shutil.copyfile(checked(args.player, PLAYER), game/"Workbench.exe")
     prepare(checked(args.editor, EDITOR), game, base, rev)
     launchers(base, rev)
-    guide = (player/"docs/operations/material-district.md").read_text('utf8').split('---', 2)[-1]
+    guide = (player/"docs/operations/material-district.md").read_text('utf8').split('---', 2)[-1].replace('](../', '](player/docs/')
     (base/'START HERE.md').write_text(guide.lstrip() + f"\nSource revision \x60{rev}\x60.\n", encoding='utf8')
     files = {p.relative_to(base).as_posix(): digest(p) for p in sorted(base.rglob('*')) if p.is_file()}
     manifest = dict(source=rev, native=digest(native), rapier=digest(rapier), engine=PLAYER, editor=EDITOR,

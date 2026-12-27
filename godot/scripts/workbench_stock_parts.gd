@@ -4,6 +4,7 @@ extends RefCounted
 const LINING := 210
 const STEEL := 62
 const BRASS := 119
+const REINFORCED_CONCRETE := 58
 
 
 static func make(kind: String, size: Vector2i) -> Dictionary:
@@ -31,7 +32,7 @@ static func make(kind: String, size: Vector2i) -> Dictionary:
 			parts["web"] = web
 			parts["ends"] = [[0,0,2,h,STEEL],[w-2,0,2,h,STEEL]]
 		"Door frame":
-			parts["posts"] = [[0,3,3,h-3,CONCRETE],[w-3,3,3,h-3,CONCRETE]]
+			parts["posts"] = [[0,3,3,h-3,REINFORCED_CONCRETE],[w-3,3,3,h-3,REINFORCED_CONCRETE]]
 			parts["header"] = [[0,0,w,3,STEEL]]
 			parts["trim"] = [[2,3,1,h-3,BRASS],[w-3,3,1,h-3,BRASS],[3,2,w-6,1,BRASS]]
 		"Firing bay","Quench trough","Kiln repair":
