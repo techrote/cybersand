@@ -28,20 +28,25 @@ GODOT_HASH = '5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88'
 TOLERANCE = 2 / 255
 ORACLE_VERSION = 'palette-bounded-crossfade-v4-absorption'
 ORACLE_ASSERTIONS = 1274
-# Independently registered canonical 4x256 RGBAH bytes, unchanged by v3.
+# The first four CPU instruction images are 4x256 RGBAH. The wide material
+# catalogue uses 512 rows, including neutral padding after its last live row.
+# Never infer the admitted footprint from a producer's reported dimensions.
+CURRENT_PROGRAM = 'kiln-310'
 PROGRAM_SHA256 = '6ab9c18f2f2993eda7c552b86a28d639a70fb03e0ffdfb2ae070da5c587bb60d'
 PROGRAM_REGISTRATIONS = {'legacy-132': PROGRAM_SHA256,
                          'cumulative-198': '95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a',
                          'expansion-235': 'ac144b9333e82a5bc90f3f5e9f94d1870c7564db5cc66768b4b9ff9fa1b814c3',
-                         'district-238': 'e5454cff984d9ea2363e21cafae3d82857ca70fe6558e3dc5e9790c8907b08e5'}
+                         'district-238': 'e5454cff984d9ea2363e21cafae3d82857ca70fe6558e3dc5e9790c8907b08e5',
+                         CURRENT_PROGRAM: '57b6be6e0af69d8a63f624d3c66f98dedc3b2272065fe6f324523194a2be6c31'}
 LEGACY_PREFIX_SHA256 = '027659524fc61843b0d38ce7ce963a891f12d7b48a64a2aa1204b7d15d114389'
 PROGRAM_PROBE_SHA256 = '9a21543c0cdf2105bf8350a94e7526547eed3a71f3062cee85370601f313e93e'
+WIDE_PROGRAM_PROBE_SHA256 = 'dc36f1f824d8624213649095a8021ff157287a5322a7114c864b6dfb73561e39'
 # The cumulative producers preserve the original 27 guard assertions and add
 # four exotic/living single-exit checks plus three exact-noise checks. These
 # literal source seals prevent a changed producer from choosing its own count.
 VISUAL_PRODUCERS = {
     'guard': ('a328ae32fa5ae78500e6ccf53c4daa285a7eda7a76bbf87f8a4437258326a00c', 34),
-    'material': ('ab7ab3acd2f0f47892d6e786c77656525df1725f0ea0a3765631078247dd1ec2', 235),
+    'material': ('ffaac8484fe2c8e329b70bac63cd4f6c755e18c128004de5de3be8a400189b3d', 310),
 }
 # The original Main probe observes the ordinary authored program, including its
 # existing mask31 construction. These independently derived exact variants are
@@ -82,7 +87,7 @@ VISUAL = (
 )
 SUCCESS = {
  'guard': r'^PALETTE_COMPILE_BOUNDS: PASS$',
- 'material': r'^MATERIAL_PRESENTATION_RENDER: actual pixels passed \(time override, still scenery, anchoring, crossfade endpoints, conditions, all 235 ID slots, invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks\)$',
+ 'material': r'^MATERIAL_PRESENTATION_RENDER: actual pixels passed \(time override, still scenery, anchoring, crossfade endpoints, conditions, all 310 ID slots, invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks\)$',
  'vapour': r'^MATERIAL_VAPOUR_PIPELINE: actual pixels, 26 assertions, 0 failures$',
  'water': r'^WATER_PRESENTATION_RENDER: actual pixels coverage=2/4 at 2x, 8/16 at 4x; oriented right edge passed$',
  'integration': r'^WATER_FEEL_INTEGRATION: 24 policy cases \+ 70 scenario builds/reset/invalid/actions/RG8/authority passed default_hash=.+$',
@@ -425,13 +430,18 @@ def reference_pixels(condition: int):
     return np.concatenate([rgb, np.ones((36, 64, 1))], axis=2)
 
 
+def program_rows(registration: str) -> int:
+    require(type(registration) is str and registration in PROGRAM_REGISTRATIONS, 'Unknown canonical program registration')
+    return 512 if registration == CURRENT_PROGRAM else 256
+
+
 def edited_program(canonical: bytes, registration: str = 'legacy-132'):
     import numpy as np
-    require(type(registration) is str and registration in PROGRAM_REGISTRATIONS, 'Unknown canonical program registration')
-    require(len(canonical) == 8192 and hashlib.sha256(canonical).hexdigest() == PROGRAM_REGISTRATIONS[registration]
+    rows = program_rows(registration)
+    require(len(canonical) == rows * 32 and hashlib.sha256(canonical).hexdigest() == PROGRAM_REGISTRATIONS[registration]
             and hashlib.sha256(canonical[:132 * 32]).hexdigest() == LEGACY_PREFIX_SHA256,
             'Canonical CPU program differs from the independent byte registration')
-    values = np.frombuffer(canonical, dtype='<f2').reshape(256, 4, 4).copy()
+    values = np.frombuffer(canonical, dtype='<f2').reshape(rows, 4, 4).copy()
     require(values[2, 3, 3] == 33 and values[3, 3, 3] == 29, 'Registered Sand/Water HDR instructions differ')
     values[:, 0] = (0, 1, 0, .5)
     values[:, 1] = (.25, .75, .25, .75)
@@ -442,26 +452,30 @@ def edited_program(canonical: bytes, registration: str = 'legacy-132'):
 
 def program_scalar_pixels(program):
     import numpy as np
-    values = program.astype(np.float64).reshape(256, 16).copy()
+    rows = len(program)
+    values = program.astype(np.float64).reshape(rows, 16).copy()
     values[:, 15] /= 64
-    return np.concatenate([np.repeat(values[:, :, None], 3, axis=2), np.ones((256, 16, 1))], axis=2)
+    return np.concatenate([np.repeat(values[:, :, None], 3, axis=2), np.ones((rows, 16, 1))], axis=2)
 
 
 def verify_program_inputs(value: dict, directory: Path, draw_timings: list) -> dict:
     import numpy as np
-    require(isinstance(value, dict) and value.get('schema') == 'palette-program-gpu-inputs-v1'
-            and _same(value.get('scalar_count'), 4096) and _same(value.get('flair_scale'), 64)
-            and value.get('probe_shader_sha256') == PROGRAM_PROBE_SHA256, 'Missing/changed independent GPU program-input control')
+    require(isinstance(value, dict) and value.get('schema') == 'palette-program-gpu-inputs-v1',
+            'Missing independent GPU program-input control')
+    registration = value.get('registration', 'legacy-132')
+    rows = program_rows(registration)
+    probe = WIDE_PROGRAM_PROBE_SHA256 if rows == 512 else PROGRAM_PROBE_SHA256
+    require(_same(value.get('scalar_count'), rows * 16) and _same(value.get('flair_scale'), 64)
+            and value.get('probe_shader_sha256') == probe, 'Missing/changed independent GPU program-input control')
 
     def cpu_bytes(key: str) -> bytes:
         item = value.get(key, {})
-        require(item.get('file') == 'program_' + key + '.rgba16f' and item.get('size') == [4, 256]
-                and _same(item.get('format'), 15) and _same(item.get('bytes'), 8192), 'CPU program byte inventory differs')
+        require(item.get('file') == 'program_' + key + '.rgba16f' and _same(item.get('size'), [4, rows])
+                and _same(item.get('format'), 15) and _same(item.get('bytes'), rows * 32), 'CPU program byte inventory differs')
         path = file(directory, item['file']); data = path.read_bytes()
-        require(len(data) == 8192 and sha(path) == item.get('sha256'), 'Retained CPU program bytes/digest differ')
+        require(len(data) == rows * 32 and sha(path) == item.get('sha256'), 'Retained CPU program bytes/digest differ')
         return data
 
-    registration = value.get('registration', 'legacy-132')
     expected = edited_program(cpu_bytes('canonical'), registration)
     edited = cpu_bytes('edited')
     require(edited == expected.tobytes(), 'Edited CPU program differs from independently reconstructed instructions')
@@ -498,7 +512,7 @@ def verify_program_inputs(value: dict, directory: Path, draw_timings: list) -> d
         require(record.get('label') == 'program_' + role and record.get('raw') == 'program_' + role + '.raw'
                 and record.get('png') == 'program_' + role + '.png' and record.get('format') in (11, 15),
                 'GPU program probe capture identity differs')
-        arrays.append(pixels(directory, record, (16, 256)))
+        arrays.append(pixels(directory, record, (16, rows)))
     positive_error = float(np.max(np.abs(arrays[0] - program_scalar_pixels(expected))))
     negative_error = float(np.max(np.abs(arrays[1] - program_scalar_pixels(clamped))))
     rejection = np.abs(arrays[1] - program_scalar_pixels(expected))
@@ -513,12 +527,12 @@ def verify_program_inputs(value: dict, directory: Path, draw_timings: list) -> d
     require(all(type(value.get(key)) in (int, float) and math.isclose(value[key], error, abs_tol=1e-6)
                 for key, error in errors.items()), 'GPU input self-report differs from independent scalar reduction')
     return {'status': 'passed', 'registration': registration, 'canonical_sha256': PROGRAM_REGISTRATIONS[registration], 'edited_sha256': hashlib.sha256(edited).hexdigest(),
-            'scalars_per_probe': 4096, 'retained_probe_images': 2, 'production_bindings': 21,
+            'scalars_per_probe': rows * 16, 'retained_probe_images': 2, 'production_bindings': 21,
             'bound_texture': bound, 'clamped_texture': control, **errors,
             'scope': 'Actual production-bound GPU instructions and separately rendered clamped negative; neither uses endpoint self-reference'}
 
 
-def verify_oracle(result: dict, directory: Path, report: dict) -> dict:
+def verify_oracle(result: dict, directory: Path, report: dict, *, registration: str = CURRENT_PROGRAM) -> dict:
     import numpy as np
     require(result.get('fixture') == ORACLE_VERSION
             and type(result.get('assertions')) is int and result['assertions'] == ORACLE_ASSERTIONS
@@ -564,6 +578,9 @@ def verify_oracle(result: dict, directory: Path, report: dict) -> dict:
         row.get('readback_usec', 0) > row.get('requested_usec', 0) >= 0 for row in result['draw_timings']),
         'Missing bounded oracle actual draw/readback inventory')
     program_inputs = verify_program_inputs(result.get('program_inputs'), directory, result['draw_timings'])
+    # Historical probes still have their own byte-exact controls. An old
+    # internally consistent 256-row probe cannot attest the current source.
+    require(program_inputs['registration'] == registration, 'Wrong program registration for this oracle')
     return {'frames': 9, 'material_slots': 132, 'retained_images': 24, 'max_rgba_error': maximum,
             'max_camera_error': camera_maximum, 'tolerance': TOLERANCE, 'program_inputs': program_inputs}
 
@@ -682,12 +699,28 @@ def verify_visual_completion(case: dict, log: str, captures: Path, report: dict)
                 'Compiler/custody guard inventory differs')
         verify_shader(value.get('production_variant'), 'angle_bounded_crossfade', report['shader_hashes'])
     elif kind == 'material':
+        import numpy as np
         from PIL import Image
-        # The source-bound producer paints every allocated slot into 12 columns
-        # of 48x24 swatches. The legacy 132 and cumulative 198 populations remain contained in 235.
+        # Match the producer's 40x16 interior. Check raw RGB differences on
+        # the retained catalogue, including both possible 8-bit aliases.
         with Image.open(file(captures, f'material-id-slots-000-{count - 1:03d}.png')) as image:
-            require(image.size == (48 * 12, 24 * math.ceil(count / 12)),
+            rows = math.ceil(count / 12)
+            require(image.format == 'PNG' and image.size == (48 * 12, 24 * rows),
                     'Incomplete original material atlas pixels')
+            rgb = np.asarray(image.convert('RGB'), dtype=np.int16)
+        tiles = rgb.reshape(rows, 24, 12, 48, 3).transpose(0, 2, 1, 3, 4).reshape(-1, 24, 48, 3)
+        inside = tiles[:count, 4:20, 4:44]
+        invalid = (inside[..., 0] > 153) & (inside[..., 2] > 153) & (inside[..., 1] < 25.5)
+        require(invalid[10, 8, 20], 'Reserved material 10 lost its magenta control')
+        for index in range(1, count):
+            if index == 10:
+                continue
+            require(not invalid[index].all() and np.abs(inside[index] - inside[0]).max() > 2,
+                    f'Missing material swatch {index}')
+            if index > 255:
+                for alias in (index & 255, 255):
+                    require(np.abs(inside[index] - inside[alias]).max() > 2,
+                            f'Material swatch {index} aliased ID {alias}')
 
 
 def verify_case(case: dict, row: dict, directory: Path, report: dict) -> dict:

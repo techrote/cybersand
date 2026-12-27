@@ -36,6 +36,39 @@ CANONICAL_PROGRAM = zlib.decompress(base64.b64decode(
 CUMULATIVE_PROGRAM = (CANONICAL_PROGRAM[:132 * 32] + zlib.decompress(base64.b64decode(
     'eJzVk79PwkAUx99AGJgdHEzDIIYIiO215N71rjiYMBmF2YHpZuZObv4FDt1M3LuZMJqb+SPwj+huGxp6rdVaSUTulpd88r73fT8OYHv49m7P1V0Wt1DhlLfIV7wsv61zWzC/wOdT4L4tzwgaHYLAZcqVCSIkx6dvN9/rP2j6zQviLlO+HAXOiq289rSGv1/wtabfoBMkPKKF+jJ/1gKL9a8r/M0ruN6fxolgIDZcsnAIHhln9T8NXgeSrdJ8ScmYoDKr+qPrN0cR7fIJ5vzX6M/fcWUqU1pBEs/KuN/3+/Gc7HtX503riHUL+s9afY+u+MTbs5/zwF3E+5FweR6SQEQ0HNbJL/2ft4YjLWMANJk/cAPzHK6zMHIC/sISbnTiDbAkI5j7PyOg76m+4YAXUf8ye1/GmQqz/QGbCPC0l+L8BUYp922FkktrP/PflYe9sBc4BCX9n/4OnVf1d1e+7/oOndfp/wf2ada+')) + CANONICAL_PROGRAM[198 * 32:])
 
+
+def workshop_program(count):
+    """Rebuild the suffix independently from the admitted light recipes."""
+    # Material ID, low and high condition byte, peak, RGB. Every other row
+    # after 197 keeps the neutral instructions from the original factory.
+    light_rows = (
+        (198, 0, 4, .9, 0xff9a30), (199, 0, 2, 1, 0xfff0b0),
+        (202, 0, 60, .5, 0xe0521c), (204, 20, 235, .8, 0xff8a2c),
+        (212, 0, 2, .5, 0xffffff), (217, 0, 2, .35, 0xff7a4a),
+        (222, 60, 200, .8, 0xc8a8ff), (223, 60, 200, .8, 0xa8c4ff),
+        (224, 60, 200, .8, 0x7ce0ff), (225, 60, 200, .8, 0xffb080),
+        (226, 60, 200, .8, 0xffe88c), (231, 0, 60, 1, 0xfff2c4),
+        (237, 150, 240, .72, 0x55faff), (239, 20, 235, .45, 0xff7513),
+        (243, 0, 200, .45, 0xe94712), (244, 20, 255, .32, 0xfc8d39),
+        (249, 0, 255, .95, 0xffd747), (250, 55, 255, 1, 0xfffa77),
+        (251, 0, 255, .85, 0x66ffff), (252, 55, 255, .95, 0xff8a24),
+        (253, 0, 255, .72, 0xff4822))
+    size = 512 if count == 310 else 256
+    neutral = np.frombuffer(CANONICAL_PROGRAM[-32:], '<f2')
+    rows = np.tile(neutral, (size, 1))
+    rows[:198] = np.frombuffer(CUMULATIVE_PROGRAM, '<f2').reshape(256, 16)[:198]
+    for index, low, high, peak, rgb in light_rows:
+        if index >= count:
+            continue
+        light = [1.5 * (rgb >> shift & 255) / 255 for shift in (16, 8, 0)]
+        values = np.float32([low / 255, high / 255, peak, *light])
+        # Image.set_pixel truncates positive channels to half precision.
+        half = values.astype('<f2')
+        rows[index, [4, 5, 11, 12, 13, 14]] = np.where(
+            half > values, np.nextafter(half, np.float16(0)), half)
+    return rows.tobytes()
+
+
 def shader(variant='angle_bounded_crossfade'):
     return {'variant': variant, 'source_bound': True, 'source_file_bound': True,
             'source_path': 'res://shaders/material_palette.gdshader',
@@ -60,9 +93,10 @@ def capture(directory, label, values):
 
 
 def program_inputs(directory, canonical_bytes=CANONICAL_PROGRAM, registration='legacy-132'):
-    canonical = np.frombuffer(canonical_bytes, '<f2').reshape(256, 4, 4)
+    canonical = np.frombuffer(canonical_bytes, '<f2').reshape(-1, 4, 4)
+    rows = len(canonical)
     edited = canonical.copy()
-    for row in range(256):
+    for row in range(rows):
         edited[row, 0] = (0, 1, 0, .5)
         edited[row, 1] = (.25, .75, .25, .75)
         edited[row, 2] = (1, 1, 0, .125)
@@ -70,9 +104,9 @@ def program_inputs(directory, canonical_bytes=CANONICAL_PROGRAM, registration='l
     clamped = edited.copy(); clamped[:, 3, 3] = np.minimum(clamped[:, 3, 3], 1)
     def cpu(name, values):
         path = directory / ('program_' + name + '.rgba16f'); path.write_bytes(values.tobytes())
-        return {'file': path.name, 'sha256': c.sha(path), 'bytes': 8192, 'size': [4, 256], 'format': 15}
+        return {'file': path.name, 'sha256': c.sha(path), 'bytes': len(canonical_bytes), 'size': [4, rows], 'format': 15}
     def scalar_image(values):
-        image = np.ones((256, 16, 4), dtype='<f2')
+        image = np.ones((rows, 16, 4), dtype='<f2')
         for column in range(4):
             for channel in range(4):
                 scalar = values[:, column, channel].astype(float) / (64 if (column, channel) == (3, 3) else 1)
@@ -83,9 +117,9 @@ def program_inputs(directory, canonical_bytes=CANONICAL_PROGRAM, registration='l
         return {'role': role, 'binding_before': copy.deepcopy(texture), 'binding_after': copy.deepcopy(texture),
                 'requested_usec': begin, 'readback_usec': begin + 1,
                 'capture': capture(directory, 'program_' + role, scalar_image(values))}
-    return {'schema': 'palette-program-gpu-inputs-v1', 'registration': registration, 'scalar_count': 4096, 'flair_scale': 64,
+    return {'schema': 'palette-program-gpu-inputs-v1', 'registration': registration, 'scalar_count': 16 * rows, 'flair_scale': 64,
             'canonical': cpu('canonical', canonical), 'edited': cpu('edited', edited),
-            'probe_shader_sha256': c.PROGRAM_PROBE_SHA256,
+            'probe_shader_sha256': c.WIDE_PROGRAM_PROBE_SHA256 if rows == 512 else c.PROGRAM_PROBE_SHA256,
             'production_bindings': [{'draw_index': i, 'before': copy.deepcopy(bound), 'after': copy.deepcopy(bound)}
                                     for i in range(24) if i % 8 != 0],
             'positive': probe('production_bound', bound, edited, 60),
@@ -364,9 +398,16 @@ class OriginalVisualProducerReadback(unittest.TestCase):
             for case in (self.guard, self.material)}}
         self.guard_result = {'assertions': 34, 'failures': 0, 'production_variant': shader()}
         self.material_marker = ('MATERIAL_PRESENTATION_RENDER: actual pixels passed '
-            '(time override, still scenery, anchoring, crossfade endpoints, conditions, all 235 ID slots, '
+            '(time override, still scenery, anchoring, crossfade endpoints, conditions, all 310 ID slots, '
             'invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks)\n')
-        Image.new('RGBA', (576, 480), (40, 60, 80, 255)).save(self.directory / 'material-id-slots-000-234.png')
+        self.swatches = Image.new('RGBA', (576, 624))
+        for index in range(310):
+            x, y = index % 12 * 48, index // 12 * 24
+            color = (255, 0, 255, 255) if index == 10 else (index % 256, 64 + 96 * (index // 256), 64, 255)
+            if index == 0:
+                color = (0, 0, 0, 255)
+            self.swatches.paste(color, (x, y, x + 48, y + 24))
+        self.swatches.save(self.directory / 'material-id-slots-000-309.png')
 
     def guard_log(self, value=None):
         return ('PALETTE_COMPILE_BOUNDS_RESULT ' + json.dumps(self.guard_result if value is None else value)
@@ -395,27 +436,36 @@ class OriginalVisualProducerReadback(unittest.TestCase):
 
     def test_missing_duplicate_and_incorrect_original_markers_refuse(self):
         for case, text in ((self.guard, self.guard_log()), (self.material, self.material_marker)):
-            for changed in ('', text + text, text.replace(': PASS', ': FAIL').replace('all 235', 'all 132')):
+            for changed in ('', text + text, text.replace(': PASS', ': FAIL').replace('all 310', 'all 132')):
                 with self.subTest(kind=case['kind'], changed=changed), self.assertRaises(ValueError):
                     self.check(case, changed)
         packet = self.guard_log().splitlines()[0] + '\n'
         with self.assertRaises(ValueError): self.check(self.guard, packet + self.guard_log())
 
     def test_wrong_material_count_or_unknown_producer_refuses(self):
-        for count in (132, 198, 234, 236):
+        for count in (132, 198, 234, 235, 236, 238, 309, 311, 512):
             with self.subTest(count=count), self.assertRaises(ValueError):
-                self.check(self.material, self.material_marker.replace('all 235', 'all ' + str(count)))
+                self.check(self.material, self.material_marker.replace('all 310', 'all ' + str(count)))
         for case, text in ((self.guard, self.guard_log()), (self.material, self.material_marker)):
             key = 'godot/tests/' + case['script']; original = self.report['source_inputs'][key]
             self.report['source_inputs'][key] = '0' * 64
             with self.assertRaises(ValueError): self.check(case, text)
             self.report['source_inputs'][key] = original
 
+    def test_full_size_atlas_with_empty_invalid_wrapped_or_clamped_high_ids_refuses(self):
+        for alias in (0, 10, 309 & 255, 255):
+            replaced = self.swatches.copy()
+            x, y = alias % 12 * 48, alias // 12 * 24
+            replaced.paste(replaced.crop((x, y, x + 48, y + 24)), (309 % 12 * 48, 309 // 12 * 24))
+            replaced.save(self.directory / 'material-id-slots-000-309.png')
+            with self.subTest(alias=alias), self.assertRaisesRegex(ValueError, 'swatch 309'):
+                self.check(self.material, self.material_marker)
+
     def test_legacy_filename_or_incomplete_material_image_refuses(self):
-        path = self.directory / 'material-id-slots-000-234.png'
+        path = self.directory / 'material-id-slots-000-309.png'
         path.rename(self.directory / 'material-id-slots-000-131.png')
         with self.assertRaises(ValueError): self.check(self.material, self.material_marker)
-        for size in ((576, 264), (576, 408), (575, 480), (1, 1)):
+        for size in ((576, 264), (576, 408), (576, 480), (575, 480), (575, 624), (1, 1)):
             Image.new('RGBA', size).save(path)
             with self.subTest(size=size), self.assertRaises(ValueError):
                 self.check(self.material, self.material_marker)
@@ -427,8 +477,8 @@ class PixelReadback(unittest.TestCase):
         self.directory = Path(self.temp.name)
         self.result = oracle(self.directory)
 
-    def check(self):
-        return c.verify_oracle(self.result, self.directory, {'shader_hashes': HASHES})
+    def check(self, registration='legacy-132'):
+        return c.verify_oracle(self.result, self.directory, {'shader_hashes': HASHES}, registration=registration)
 
     def replace(self, row, key, data):
         row[key] = capture(self.directory, row[key]['label'], data)
@@ -444,7 +494,7 @@ class PixelReadback(unittest.TestCase):
                    if CUMULATIVE_PROGRAM[row * 32:(row + 1) * 32] != CANONICAL_PROGRAM[row * 32:(row + 1) * 32]}
         self.assertEqual(changed, set(range(132, 198)))
         self.result['program_inputs'] = program_inputs(self.directory, CUMULATIVE_PROGRAM, 'cumulative-198')
-        value = self.check()['program_inputs']
+        value = self.check('cumulative-198')['program_inputs']
         self.assertEqual(value['canonical_sha256'], c.PROGRAM_REGISTRATIONS['cumulative-198'])
         for wrong in ('legacy-132', 'unregistered', None, []):
             self.result['program_inputs']['registration'] = wrong
@@ -455,11 +505,44 @@ class PixelReadback(unittest.TestCase):
         self.result['program_inputs']['canonical']['sha256'] = c.sha(path)
         with self.assertRaisesRegex(ValueError, 'independent byte registration'): self.check()
 
+    def test_wide_registration_and_original_instructions_are_both_required(self):
+        for count, name in ((235, 'expansion-235'), (238, 'district-238'), (310, 'kiln-310')):
+            program = workshop_program(count)
+            self.assertEqual(hashlib.sha256(program).hexdigest(), c.PROGRAM_REGISTRATIONS[name])
+            self.assertEqual(program[:198 * 32], CUMULATIVE_PROGRAM[:198 * 32])
+            self.result['program_inputs'] = program_inputs(self.directory, program, name)
+            if count < 310:
+                self.check(name)
+                with self.assertRaisesRegex(ValueError, 'Wrong program registration'):
+                    c.verify_oracle(self.result, self.directory, {'shader_hashes': HASHES})
+        actual = c.verify_oracle(self.result, self.directory, {'shader_hashes': HASHES})['program_inputs']
+        self.assertEqual((actual['scalars_per_probe'], actual['production_bindings']), (8192, 21))
+        self.assertEqual(actual['edited_sha256'], 'b372b7c4127f95b1c1880cb4ef08ce3c5f37d61fbf6c5f7e15611257aad6e98b')
+        for mutate in (lambda v: v.update(registration='district-238'),
+                       lambda v: v.update(scalar_count=4096),
+                       lambda v: v.update(probe_shader_sha256=c.PROGRAM_PROBE_SHA256),
+                       lambda v: v['canonical'].update(size=[4, 256], bytes=8192),
+                       lambda v: v['negative']['capture'].update(size=[16, 256])):
+            altered = copy.deepcopy(self.result)
+            mutate(altered['program_inputs'])
+            with self.assertRaises(ValueError):
+                c.verify_oracle(altered, self.directory, {'shader_hashes': HASHES})
+
+    def test_wide_probe_tail_must_be_measured(self):
+        for arm in ('positive', 'negative'):
+            data = program_inputs(self.directory, workshop_program(310), 'kiln-310')
+            image = c.pixels(self.directory, data[arm]['capture'])
+            image[-1, 14, 0] = 1
+            self.replace(data[arm], 'capture', image)
+            self.result['program_inputs'] = data
+            with self.subTest(arm=arm), self.assertRaises(ValueError):
+                c.verify_oracle(self.result, self.directory, {'shader_hashes': HASHES})
+
     def test_cross_backend_cannot_mix_program_registrations(self):
         other = self.directory / 'angle'; other.mkdir(); right = oracle(other)
         right['backend'] = 'opengl3_angle'
         right['program_inputs'] = program_inputs(other, CUMULATIVE_PROGRAM, 'cumulative-198')
-        self.check(); c.verify_oracle(right, other, {'shader_hashes': HASHES})
+        self.check(); c.verify_oracle(right, other, {'shader_hashes': HASHES}, registration='cumulative-198')
         c.write(self.directory / 'crossfade.json', self.result); c.write(other / 'crossfade.json', right)
         with self.assertRaisesRegex(ValueError, 'program registrations differ'):
             c.compare_bounded_backends(self.directory, other)
@@ -611,7 +694,7 @@ class PixelReadback(unittest.TestCase):
                 values = (reference * (1 - row['blend']) + current * row['blend']).astype('<f2').astype(float)
                 row['capture'] = capture(other, row['capture']['label'], values)
                 row['pan_capture'] = capture(other, row['pan_capture']['label'], np.roll(values, (-2, -3), (0, 1)))
-        c.verify_oracle(right, other, {'shader_hashes': HASHES}); self.check()
+        c.verify_oracle(right, other, {'shader_hashes': HASHES}, registration='legacy-132'); self.check()
         c.write(self.directory / 'crossfade.json', self.result); c.write(other / 'crossfade.json', right)
         result = c.compare_bounded_backends(self.directory, other)
         self.assertEqual(result['status'], 'passed')
