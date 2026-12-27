@@ -53,7 +53,8 @@ func turn(now: int) -> void:
 		# A layer edited since is a new drawing. It is left alone rather than cut by the old one.
 		if presenter.wear_is_stale(id): continue
 		var change: Array = _world.layer_wear_step(_slot(id),MOST)
-		if not change.is_empty(): presenter.wear_layer(id,change[0],change[1],change[2],now)
+		if not change.is_empty():
+			presenter.wear_layer(id,change[0],change[1],change[2],now,change[3] if change.size() > 3 else PackedInt32Array())
 
 
 func retire() -> void:

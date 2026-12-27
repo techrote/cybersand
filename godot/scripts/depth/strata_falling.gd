@@ -1,7 +1,7 @@
 extends MultiMeshInstance2D
 
 ## Pieces of a rear layer that came off, falling behind Play. Each shows its own part of the
-## layer's picture as it was, and the shader moves them all, so they cost nothing a frame.
+## layer's picture as it was. Movement, torn edges and impact flecks share one draw.
 const Surface = preload("res://scripts/depth/depth_layer_surface.gd")
 const MOTION = preload("res://shaders/strata_falling.gdshader")
 const ROUND := 1024.0
@@ -13,6 +13,26 @@ var _next := 0
 var _air: Array[Vector2i] = [] # Instance and the turn it is gone.
 var _paint := ShaderMaterial.new()
 
+## UV.x carries the part number into the vertex shader. No particle pool,
+## per-frame uploads or fragments with their own physics.
+static func _panel() -> ArrayMesh:
+	var vertices := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for part: int in 4:
+		for p: Vector2 in [Vector2(-0.5,-0.5),Vector2(0.5,-0.5),Vector2(0.5,0.5),Vector2(-0.5,0.5)]:
+			vertices.append(p)
+			uvs.append(Vector2(part,0))
+		for index: int in [0,1,2,0,2,3]: indices.append(4*part+index)
+	var data := []
+	data.resize(Mesh.ARRAY_MAX)
+	data[Mesh.ARRAY_VERTEX] = vertices
+	data[Mesh.ARRAY_TEX_UV] = uvs
+	data[Mesh.ARRAY_INDEX] = indices
+	var mesh_ := ArrayMesh.new()
+	mesh_.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,data)
+	return mesh_
+
 
 func mount(source: CyberDepthLayerSurface, extent: Vector2i) -> void:
 	_whole = Surface.new()
@@ -20,18 +40,18 @@ func mount(source: CyberDepthLayerSurface, extent: Vector2i) -> void:
 	_whole.configure(source.layer_id,true,extent,extent)
 	_whole.freeze_material_time(0.0)
 	_whole.copy_of(source)
-	var quad := QuadMesh.new()
-	quad.size = Vector2.ONE
 	multimesh = MultiMesh.new()
 	multimesh.use_colors = true
 	multimesh.use_custom_data = true
-	multimesh.mesh = quad
+	multimesh.mesh = _panel()
 	multimesh.instance_count = ROOM
 	for i: int in ROOM:
 		multimesh.set_instance_transform_2d(i,Transform2D.IDENTITY) # New ones are all zero, and would draw nothing.
 		multimesh.set_instance_custom_data(i,Color(0,0,0,0))
 	_paint.shader = MOTION
 	_paint.set_shader_parameter("whole",_whole.get_texture())
+	_paint.set_shader_parameter("attached",source.cell_texture)
+	_paint.set_shader_parameter("depth",0.0 if source.layer_id == "scripted" else 0.5 if source.layer_id == "effects" else 1.0)
 	_paint.set_shader_parameter("extent",Vector2(extent))
 	material = _paint
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -39,21 +59,29 @@ func mount(source: CyberDepthLayerSurface, extent: Vector2i) -> void:
 	RenderingServer.canvas_item_set_custom_rect(get_canvas_item(),true,Rect2(Vector2.ZERO,Vector2(extent)))
 
 
-func drop(pieces: PackedInt32Array, turn: int) -> void:
-	for i: int in range(0,pieces.size(),4):
-		var chance := float(hash(Vector2i(pieces[i],pieces[i+1]))&0xffff)/65535.0
+func drop(pieces: PackedInt32Array, turn: int, flights := PackedInt32Array()) -> void:
+	var sampled := flights.size()*2 == pieces.size()
+	# A broad direct hit can release more than a full ring in one turn.
+	# Retire a reused slot before its old expiry can hide the replacement.
+	for i: int in range(maxi(0,pieces.size()-4*ROOM),pieces.size(),4):
+		if _air.size() == ROOM: _air.pop_front()
+		# An older extension has no ledge sample. Only the bottom of the
+		# canvas is known then. The first three packet fields stay compatible.
+		var substrate: int = flights[i>>1] if sampled else 0
+		var clearance: int = flights[(i>>1)+1] if sampled else _whole.native_size.y-pieces[i+1]-pieces[i+3]
 		multimesh.set_instance_custom_data(_next,Color(pieces[i],pieces[i+1],pieces[i+2],pieces[i+3]))
-		# Instances hold half floats: the turn goes round, and what is spent is put away in time.
-		multimesh.set_instance_color(_next,Color(fposmod(turn+1.0+chance*9.0,ROUND),chance,fposmod(chance*7.13,1.0),1.0))
+		# Alpha stays available for the layer's own opacity.
+		multimesh.set_instance_color(_next,Color(fposmod(turn,ROUND),substrate,clearance,1.0))
 		_air.append(Vector2i(_next,turn+LIFE))
 		_next = (_next+1)%ROOM
+	visible = not _air.is_empty()
 
 
 func advance(turn: int, scale_: Vector2, haze: float) -> void:
 	scale = scale_
-	while not _air.is_empty() and (_air[0].y <= turn or _air.size() > ROOM):
+	while not _air.is_empty() and _air[0].y <= turn:
 		var spent: Vector2i = _air.pop_front()
-		if spent.y <= turn: multimesh.set_instance_custom_data(spent.x,Color(0,0,0,0))
+		multimesh.set_instance_custom_data(spent.x,Color(0,0,0,0))
 	visible = not _air.is_empty()
 	_paint.set_shader_parameter("turn",fposmod(float(turn),ROUND))
 	_paint.set_shader_parameter("haze",haze)

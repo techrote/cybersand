@@ -56,6 +56,15 @@ func falls_with_its_tower() -> bool:
 	if DisplayServer.get_name() != "headless": # Without a renderer nothing is kept to look at.
 		var latest: int = falling._air.back().x
 		check(falling.multimesh.get_instance_transform_2d(latest) == Transform2D.IDENTITY and falling.multimesh.get_instance_custom_data(latest).b > 0.0,"where they can be seen")
+		check(falling.multimesh.mesh.surface_get_array_len(0) == 16,"paint and three impact flecks share one mesh")
+		var turn: float = falling.material.get_shader_parameter("turn")
+		ui.set_camera(0)
+		ui._set_view(Vector2(80,580),Vector2i(480,270))
+		ui.strata.presenter.sync_view()
+		var plane: TextureRect = ui.strata.presenter._drawables.effects
+		check(falling.scale.is_equal_approx(plane.size/Vector2(ui.strata.presenter.extent))
+				and turn == falling.material.get_shader_parameter("turn"),"zoom keeps the pieces on their own plane without advancing the fall")
+		ui.set_camera(2)
 	await spend(200)
 	check(ctl.fault.is_empty() and loose() > 0,"towers come down %s" % ctl.fault)
 	var worn := shown("effects")

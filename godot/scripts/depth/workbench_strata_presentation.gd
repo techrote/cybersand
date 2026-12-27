@@ -328,6 +328,9 @@ func apply_layer_packet(id: String, packet: Dictionary) -> bool:
 			return _packet_reject("Decorative packet serial did not advance")
 	var surface: CyberDepthLayerSurface = _surfaces[id]
 	if not surface.apply_packet(packet): return _packet_reject(surface.last_rejection)
+	# A replacement owns a new picture. Never clip the previous wall's airborne
+	# paint against that picture, even if the World is paused at this boundary.
+	if wear_is_stale(id): _worn[id].pieces.hide()
 	if id == _proof_plane: clear_material_proof()
 
 	_accepted[id] = {"owner_id":packet.owner_id, "reset_generation":packet.reset_generation,
@@ -356,6 +359,8 @@ func sync_view() -> void:
 		drawable.position = _logical_for_layer(Vector2.ZERO, id) / _view_size * _content.size
 		drawable.size = Vector2(extent) / _view_size * _content.size
 		_atmospheres[id].scale = drawable.size / Vector2(extent)
+		# Zoom and resize can change while a collapse is paused.
+		if _worn.has(id): _worn[id].pieces.scale = _atmospheres[id].scale
 	var actor_bounds: Array[Rect2] = []
 	if _optics.actor_reveal_active(): actor_bounds = _presented_actor_bounds()
 	_optics.sync_view(extent, _origin, _view_size,
@@ -421,16 +426,19 @@ func ready_to_wear(id: String) -> void:
 
 
 ## Cuts `rectangles` out of a rear layer and lets `pieces` of the same picture fall from it.
-func wear_layer(id: String, rectangles: PackedInt32Array, cells: PackedByteArray, pieces: PackedInt32Array, turn: int) -> void:
+func wear_layer(id: String, rectangles: PackedInt32Array, cells: PackedByteArray, pieces: PackedInt32Array,
+		turn: int, flights := PackedInt32Array()) -> void:
 	if not _worn.has(id): return
 	var surface: CyberDepthLayerSurface = _surfaces[id]
 	surface.cut_cells(rectangles,cells)
 	if not _drawables[id].visible: surface.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	_worn[id].pieces.drop(pieces,turn)
+	_worn[id].pieces.drop(pieces,turn,flights)
 
 
 func worn_turn(turn: int) -> void:
-	for id: String in _worn: _worn[id].pieces.advance(turn,_drawables[id].size/Vector2(extent),float(_optics.classic_haze(id)))
+	for id: String in _worn:
+		if not wear_is_stale(id):
+			_worn[id].pieces.advance(turn,_drawables[id].size/Vector2(extent),float(_optics.classic_haze(id)))
 
 
 ## Whether a newer plane has been accepted since it began to wear.

@@ -1812,16 +1812,20 @@ Array CyberNativeCellWorld::layer_wear_step(int slot, int most) {
         !layer_wear_[static_cast<std::size_t>(slot)].ready()) return result;
     const auto& change = layer_wear_[static_cast<std::size_t>(slot)].step(shard_lab_->coordinator_->standing_rows(), static_cast<std::uint32_t>(most));
     if (change.patches.empty()) return result;
-    PackedInt32Array patches, pieces; PackedByteArray cells;
+    PackedInt32Array patches, pieces, flights; PackedByteArray cells;
     std::int32_t from = 0;
     for (const auto& p : change.patches) {
         for (const auto value : {p.x, p.y, p.width, p.height, from, p.width * 2}) patches.push_back(value);
         from += p.width * p.height * 2;
     }
     for (const auto& p : change.pieces) for (const auto value : {p.x, p.y, p.width, p.height}) pieces.push_back(value);
+    for (const auto& f : change.flights) {
+        flights.push_back(f.material);
+        flights.push_back(static_cast<std::int32_t>(f.drop));
+    }
     cells.resize(static_cast<std::int64_t>(change.cells.size()));
     std::copy(change.cells.begin(), change.cells.end(), cells.ptrw());
-    result.push_back(patches); result.push_back(cells); result.push_back(pieces);
+    result.push_back(patches); result.push_back(cells); result.push_back(pieces); result.push_back(flights);
     return result;
 }
 void CyberNativeCellWorld::layer_wear_end() { for (auto& wear : layer_wear_) wear.clear(); }
