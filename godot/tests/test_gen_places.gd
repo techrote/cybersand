@@ -5,7 +5,7 @@ extends SceneTree
 const Places = preload("res://scripts/gen_places.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
-const WEST := "fbf8e482af1d224dacdd0a3b5e630ee2e78fdcfc4306cb4741bb14fe7ac0f75c"
+const WEST := "3121e56a41d422472c03124a790256be61853dba25a4455e8a2fa73ed88d5006"
 var checks := 0
 var failures: Array[String] = []
 var host: Node
@@ -50,11 +50,11 @@ func values() -> void:
 	check("64" in Places.problem(odd),"a canvas that is no multiple of 64 is refused")
 	check(Places.generate(Places.recipe(5,0,1024,{"relief":7.0})).has("error"),"the planner refuses what is out of range")
 	var ids := {}
-	for row: Array in Places.EXAMPLES:
+	for row: Array in Places.EXAMPLES+Places.OWN_EXAMPLES:
 		var value := Places.example(row[0])
 		check(Places.problem(value).is_empty(),"example "+row[0])
 		ids[Places.label(value)] = true
-	check(ids.size() == Places.EXAMPLES.size(),"every example saves under its own name")
+	check(ids.size() == Places.EXAMPLES.size()+Places.OWN_EXAMPLES.size(),"every example saves under its own name")
 	var round_trip: Dictionary = JSON.parse_string(JSON.stringify(Places.recipe(77,1024)))
 	check(Places.canonical(round_trip) == Places.recipe(77,1024) and Places.label(round_trip) == "places-77-e1024","a recipe survives JSON")
 	# What an author settles about one district is what stands there; the seed still decides the rest.
@@ -66,6 +66,26 @@ func values() -> void:
 	check(Places.canonical(JSON.parse_string(JSON.stringify(asked))) == asked,"settled districts survive JSON")
 	check(Places.generate(Places.recipe(5,0,1024,{"districts":{"1":{"form":"mountain"}}})).has("error"),"a form without its family is refused")
 	check(Places.generate(Places.recipe(5,0,1024,{"districts":{"1":{"family":"castle"}}})).has("error"),"an unknown family is refused")
+	# What the form lists is what the native catalogue has, name for name.
+	var known: Dictionary = Places.places_catalogue()
+	if check(known.get("ok",false) and known.modules.size() > 30 and known.landforms.size() == 9,"the catalogue describes itself / "+str(known.get("error",""))):
+		for row: Array in Places.FAMILIES: check(known.kinds.has(row[0]) and known.kinds[row[0]].variants.keys() == row[3].map(func(v: Array) -> String: return v[0]),"the form and the catalogue agree on "+row[0])
+		check(known.modules.hold.set.height.least == 50 and known.modules.hold.on == ["ground","deck"],"a module says what can be set and where it stands")
+	# An author's own kind of place, module, style and service live in the recipe and nowhere else.
+	var own := Places.example("salt-coast")
+	check(Places.places_catalogue(own.places.catalogue).kinds.has("salt-coast") and not Places.places_catalogue().kinds.has("salt-coast"),"a document adds a kind to its own catalogue only")
+	check("unknown module `crane`" in str(Places.places_catalogue({"kinds":{"a":{"landform":"plain","variants":{"b":{"rules":[{"module":"crane","on":"ground"}]}}}}}).get("error","")),"a mistake is named")
+	own.places.width = 1024
+	var coast := Places.generate(JSON.parse_string(JSON.stringify(own)))
+	if check(not coast.has("error"),"a kind only the recipe knows generates / "+str(coast.get("error",""))):
+		check(coast.districts.any(func(d: Dictionary) -> bool: return d.family == "salt-coast"),"and stands on the canvas")
+		check(int(coast.planner) == int(known.version),"the result says which planner laid it out")
+		check(Places.views(coast.districts,coast.x,coast.extent).any(func(row: Array) -> bool: return "Salt" in row[0]),"and has views of its own")
+	# A part of a place in an ordinary recipe, and one of GEN's own modules in a place.
+	var generator: Object = ClassDB.instantiate(&"CyberWorldGenerator")
+	check(generator.configure({"schema":1,"seed":5,"candidate":"district_grammar","modules":[{"id":"crane","module":"place_tower_crane","bounds":[0,0,256,256]}]}).get("ok",false),"a crane stands in an ordinary GEN recipe")
+	var mixed := Places.recipe(5,0,1024,{"families":{"yard":1.0},"catalogue":{"kinds":{"yard":{"landform":"plain","variants":{"a":{"rules":[{"id":"mast","module":"gen","on":"ground","take":"pack","width":120,"set":{"name":"lattice_tower","height":150}}]}}}}}})
+	check(generator.configure(mixed).get("ok",false) and generator.get_places_parts().any(func(p: Dictionary) -> bool: return p.id == "mast"),"GEN's own module is a part of a place")
 	# Two stretches that overlap agree there, so two that touch meet without a seam.
 	var west := Places.generate(Places.recipe(77,0,1024))
 	var both := Places.generate(Places.recipe(77,512,1024))

@@ -1,33 +1,33 @@
 {
-  "schema": 5,
-  "seed": 77,
   "candidate": "places",
   "places": {
-    "x": 0,
-    "width": 4096,
+    "cladding": 0.5,
+    "depth": 0.5,
+    "eras": {
+      "civic": 1.0,
+      "concrete": 1.0,
+      "masonry": 1.0
+    },
     "families": {
-      "waterworks": 1.0,
-      "hillside": 1.0,
       "buried": 1.0,
-      "wild": 0.4,
-      "power": 1.0,
+      "colliery": 0.8,
       "crossing": 0.8,
       "harbour": 0.8,
-      "colliery": 0.8
+      "hillside": 1.0,
+      "power": 1.0,
+      "waterworks": 1.0,
+      "wild": 0.4
     },
-    "eras": {
-      "masonry": 1.0,
-      "civic": 1.0,
-      "concrete": 1.0
-    },
-    "relief": 1.0,
-    "scale": 1.0,
-    "wear": 0.5,
-    "cladding": 0.5,
-    "water": 1.0,
-    "skyline": 1.0,
-    "depth": 0.5,
     "mixing": 0.5,
-    "rock": 0.5
-  }
+    "relief": 1.0,
+    "rock": 0.5,
+    "scale": 1.0,
+    "skyline": 1.0,
+    "water": 1.0,
+    "wear": 0.5,
+    "width": 4096,
+    "x": 0
+  },
+  "schema": 5,
+  "seed": 77
 }

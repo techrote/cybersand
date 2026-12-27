@@ -16,7 +16,7 @@ void pylon(const Kit& k, int u, int y, int h) {
     const P v = ink::BARE;
     lattice(k, REAR, u, y + 4, 34, u, y - h, 6, 6, v, ink::IRON, 2);
     for (int i = 0; i < 3; ++i) { const int v2 = y - h + 6 + i * 20, w = 30 + (i == 1 ? 10 : 0); k.p.line(REAR, u - w, v2 + 3, u, v2 - 4, 2, v).line(REAR, u + w, v2 + 3, u, v2 - 4, 2, v).box(REAR, u - w, v2 + 4, 2, 6, ink::BLOCK).box(REAR, u + w - 1, v2 + 4, 2, 6, ink::BLOCK); }
-    k.p.box(PLAY, u - 20, y - 2, 8, 10, k.s.slab).box(PLAY, u + 13, y - 2, 8, 10, k.s.slab);
+    for (const int a : {u - 20, u + 13}) { const int f = std::max(y, k.finished(a + 4)); k.p.box(PLAY, a, y - 2, 8, f - y + 12, k.s.slab); }
 }
 void wires(const Kit& k, int u0, int y0, int u1, int y1) { for (int i = 0; i < 3; ++i) { const int w = 30 + (i == 1 ? 10 : 0), v = 16 + i * 20; sag(k, REAR, u0 - w, y0 + v, u1 - w, y1 + v, 26, ink::IRON); sag(k, REAR, u0 + w, y0 + v, u1 + w, y1 + v, 26, ink::IRON); } }
 // A hopper on legs, loaded from above, with wagons drawn through below.
@@ -44,7 +44,7 @@ void silo(const Kit& k, int u, int y, int w, int h, P skin, P fill) {
 }
 void conveyor(const Kit& k, double x0, double y0, double x1, double y1) {
     const auto& s = k.s;
-    k.p.line(REAR, x0, y0, x1, y1, 21, s.frame).line(REAR, x0, y0 - 1, x1, y1 - 1, 17, s.era == Era::Masonry ? ink::TAR : ink::CORR).line(REAR, x0, y0 - 11, x1, y1 - 11, 3, s.roof).line(PLAY, x0, y0 + 9, x1, y1 + 9, 2, s.metal);
+    k.p.line(REAR, x0, y0, x1, y1, 21, s.frame).line(REAR, x0, y0 - 1, x1, y1 - 1, 17, s.era == Era::Masonry ? ink::TAR : ink::CORR).line(REAR, x0, y0 - 11, x1, y1 - 11, 3, s.roof).line(REAR, x0, y0 + 9, x1, y1 + 9, 2, s.metal);
     for (int e = 1; e < 9; ++e) { const double v = e / 9.0; k.p.box(REAR, R(mixd(x0, x1, v)) - 3, R(mixd(y0, y1, v)) - 4, 6, 5, ink::LIT); }
     const int n = std::max(1, R(std::abs(x1 - x0) / 110));
     for (int i = 1; i <= n; ++i) { const double v = (i - 0.5) / n; const int u = R(mixd(x0, x1, v)), top = R(mixd(y0, y1, v)) + 10, e = k.finished(u); if (e > top + 8) { lattice(k, REAR, u, e, 24, u, top, 9, std::max(1, (e - top) / 40), s.frame, s.brace); k.p.box(PLAY, u - 15, e - 3, 30, 8, s.plinth); } }
@@ -87,7 +87,11 @@ void fringe(const Kit& k, int u0, int u1, uint64_t seed, int low = 44, int high 
         const int kind = h.in(0, 9), y = k.natural(u);
         if (!gentle(k.land, k.x(u)) || std::abs(k.finished(u) - y) > 2) continue;
         const P tips = h.chance(0.8) ? ink::MOSS : ink::MOSSF;
-        if (kind < 5) tree(k.c, REAR, k.x(u), y + 2, low, high, h.next(), ink::CHAR, ink::MOSSD, tips);
+        const bool green = k.site.family == Family::Wild ? kind < 5 : kind < 2;
+        if (green) tree(k.c, REAR, k.x(u), y + 2, low, high, h.next(), ink::CHAR, ink::MOSSD, tips);
+        else if (kind == 2) k.p.line(REAR, u + 8, y + 3, u + 11, y - 34, 3, ink::CHAR).line(REAR, u + 10, y - 18, u + 20, y - 36, 2, ink::CHAR).line(REAR, u + 10, y - 24, u + 2, y - 38, 1, ink::CHAR);        // a tree the smoke killed
+        else if (kind == 3) for (int a = 0; a < 29; ++a) { const int f = k.natural(u + a); k.p.box(REAR, u + a, y - 19, 1, 7, a % 14 < 2 ? ink::MATTE : ink::PIPE); if (a % 14 == 0) k.p.box(REAR, u + a, y - 12, 3, std::max(2, f - y + 14), ink::IRON); }                                      // a main on stools
+        else if (kind == 4) for (int j = 0; j < 4; ++j) { const int d = h.in(8, 15), a = h.in(0, 16); const bool rust = h.chance(0.6); k.p.box(PLAY, u + a, k.natural(u + a + d / 2) - d + 3, d, d, rust ? ink::RUST : ink::MATTE, Fill); }                                                   // scrap
         else if (kind == 5) for (int a = 0; a < 27; ++a) k.p.box(PLAY, u + a, k.natural(u + a) - 8 + static_cast<int>(hash(seed, u + a / 3, 1, 113) % 3), 1, 10, a % 4 ? ink::COBBLE : ink::MOSSCOB);        // dry stone wall
         else if (kind == 6 && u + 60 < u1 && std::abs(k.natural(u + 46) - y) < 9) {
             const int f = std::max(y, k.natural(u + 46));
@@ -143,4 +147,68 @@ void vaults(const Kit& k, int u, int y, int w, int h, int bay) {                
 void pour(const Kit& k, int u0, int u1, int level, int bottom) {                                  // level water between two walls, down to the floor named
     if (k.land.s.water <= 0) return;
     k.c.each(PLAY, k.p.flip ? k.p.ox - u1 : k.p.ox + u0, level, u1 - u0, bottom - level, [](int, int, P& v, std::uint8_t& tag) { if (tag == Air) { v = ink::WATER; tag = Wet; } });
+}
+void portal_crane(const Kit& k, int u, int y, int reach, int dir, uint64_t seed) {
+    Rng r(seed);
+    const P leg = r.chance(0.5) ? ink::NAVY : leg_paint(k);
+    const int h = r.in(96, 140);
+    lattice(k, REAR, u - 24, y - 4, 10, u - 12, y - h, 8, 5, leg, leg);
+    lattice(k, REAR, u + 24, y - 4, 10, u + 12, y - h, 8, 5, leg, leg);
+    k.p.box(REAR, u - 30, y - 10, 14, 7, ink::IRON).box(REAR, u + 17, y - 10, 14, 7, ink::IRON).box(REAR, u - 25, y - 46, 50, 5, leg);
+    k.p.box(REAR, u - 20, y - h - 6, 40, 7, leg).box(REAR, u - 15 - dir * 8, y - h - 30, 30, 24, leg).box(REAR, dir > 0 ? u + 2 : u - 14, y - h - 26, 12, 11, ink::LIT).box(REAR, u - dir * 34 - 9, y - h - 26, 18, 18, ink::SOOT);
+    const int tip = u + dir * reach, ty = y - h - 54;
+    k.p.line(REAR, u + dir * 6, y - h - 22, tip, ty, 4, leg).line(REAR, u, y - h - 62, tip, ty, 1, ink::IRON).line(REAR, u, y - h - 28, u, y - h - 62, 4, leg).line(REAR, u, y - h - 62, u - dir * 34, y - h - 24, 1, ink::IRON);
+    const int drop = r.in(60, 150);
+    k.p.box(REAR, tip, ty, 1, drop, ink::IRON).box(REAR, tip - 3, ty + drop, 7, 5, ink::SIGNAL);
+    if (r.chance(0.6)) k.p.box(REAR, tip - 13, ty + drop + 9, 27, 14, ink::OAK).frame(REAR, tip - 13, ty + drop + 9, 27, 14, 1, ink::TAR);
+}
+// A ship cut lengthwise: plates, frames, decks, an engine low and aft. Built like a building that has to float.
+void ship(const Kit& k, int u, int keel, int len, int depth, int dir, int type, uint64_t seed) {
+    if (!k.sees(u - 140, keel - depth - 230, len + 280, depth + 260)) return;
+    Rng r(seed);
+    const P hull = r.pick(std::array<P, 3>{ink::OXIDE, ink::NAVY, ink::MATTE});
+    const int deck_y = keel - depth;
+    const auto w0 = [&](int y) { const double v = static_cast<double>(y - deck_y) / depth; return dir > 0 ? R(30 * v * v) : R(52 * v * v * v); };         // stern
+    const auto w1 = [&](int y) { const double v = static_cast<double>(y - deck_y) / depth; return dir > 0 ? R(52 * v * v * v) : R(30 * v * v); };         // bow
+    for (int y = deck_y - 8; y < keel; ++y) {
+        const int yy = std::max(y, deck_y), a = u + w0(yy), e = u + len - w1(yy), t = y > keel - 10 ? 9 : 4;
+        k.p.box(PLAY, a, y, e - a, 1, y > keel - 7 ? hull : 0).box(PLAY, a, y, t, 1, y > keel - depth / 3 ? ink::OXIDE : hull).box(PLAY, e - t, y, t, 1, y > keel - depth / 3 ? ink::OXIDE : hull);
+        if (y >= deck_y) k.p.box(REAR, a + t, y, e - a - 2 * t, 1, fmod_(y - deck_y, 15) == 0 ? ink::IRON : ink::MATTE);
+    }
+    const int mid = deck_y + depth / 2, in0 = u + 24, in1 = u + len - 44;
+    k.p.box(PLAY, u + w0(deck_y) + 1, deck_y, len - w0(deck_y) - w1(deck_y) - 2, 4, ink::EDGE).box(PLAY, u + w0(mid) + 1, mid, len - w0(mid) - w1(mid) - 2, 4, ink::PLATE);
+    const int n = std::max(3, len / 78);
+    for (int i = 0; i < n; ++i) {
+        const int a = in0 + (in1 - in0) * i / n, w = in0 + (in1 - in0) * (i + 1) / n - a;
+        if (i > 0) k.p.box(PLAY, a - 2, deck_y + 4, 4, i % 2 ? depth - 10 : mid - deck_y - 3, ink::PLATE);      // to the keel, or to the deck below
+        const Room above = r.pick(std::array<Room, 4>{Room::Store, Room::Office, Room::Pipes, Room::Canteen});
+        fit_out(k, a, deck_y + 4, w, mid - deck_y - 4, above, r.next());
+        fit_out(k, a, mid + 4, w, keel - 7 - mid - 4, i == (dir > 0 ? 1 : n - 2) ? Room::Boilers : i == (dir > 0 ? 0 : n - 1) ? Room::Engine : Room::Store, r.next());
+        if (i % 2 == 1) k.p.clear(a + w / 3, deck_y, w / 3, 4);                                         // hatch
+    }
+    // Above deck no two are alike: a tramp with its house amidships or aft, a tall ship, a tanker that is mostly pipe.
+    (void)r.next();
+    const int by = deck_y + 1;
+    const auto along = [&](double v) { return dir > 0 ? u + R(len * v) : u + len - R(len * v); };
+    if (type < 3) {
+        const double at = type == 0 ? 0.24 : type == 1 ? 0.52 : 0.16;
+        const int decks = r.in(2, 4), w = r.in(58, 88), bu = along(at) - w / 2;
+        const P paint = r.chance(0.5) ? ink::RUST : ink::BONE;
+        k.p.box(PLAY, bu - 4, deck_y, w + 8, 4, ink::EDGE);                                             // no hatch under a house
+        for (int i = 0; i < decks; ++i) {
+            const int a = bu + i * 7, e = w - i * 15, v = by - 23 * (i + 1);
+            if (e < 22) break;
+            k.p.box(PLAY, a - 3, v, e + 6, 3, ink::EDGE).box(REAR, a + 3, v + 3, e - 6, 20, paint).box(PLAY, a, v + 3, 3, 20, paint).box(PLAY, a + e - 3, v + 3, 3, 20, paint);
+            for (int q = 8; q < e - 10; q += 11) k.p.box(REAR, a + q, v + 8, 6, 7, i + 1 == decks ? ink::LIT : ink::PANE);
+        }
+        const int top = by - 23 * decks, funnels = type == 1 ? r.in(1, 3) : 1;
+        for (int i = 0; i < funnels; ++i) { const int c = along(at + (i - (funnels - 1) / 2.0) * 0.12 + (funnels == 1 ? 0.02 : 0)), y0 = funnels == 1 ? top + 12 : by; k.p.poly(REAR, {{c - 13.0, y0 + 0.0}, {c - 10.0, top - 40.0}, {c + 10.0, top - 40.0}, {c + 13.0, y0 + 0.0}}, hull).box(REAR, c - 10, top - 33, 21, 8, ink::SIGNAL); }
+    }
+    if (type == 3) for (const double v : {0.22, 0.5, 0.76}) {                                               // three masts, square yards
+        const int c = along(v), t = v == 0.5 ? 190 : 160;
+        k.p.box(REAR, c, by - t, 4, t + 10, ink::OAK);
+        for (int i = 0; i < 4; ++i) { const int w = 62 - i * 11, y = by - 34 - i * (t - 40) / 4; k.p.box(REAR, c - w / 2, y, w, 3, ink::OAK).box(REAR, c - w / 2 + 2, y + 3, w - 4, 5, ink::BONE); }
+        k.p.line(REAR, c, by - t + 4, along(v + 0.16), by, 1, ink::IRON).line(REAR, c, by - t + 4, along(v - 0.13), by, 1, ink::IRON);
+    } else if (type == 2) { pipe_h(k, REAR, std::min(along(0.34), along(0.92)), by - 16, R(len * 0.58), 6, ink::OXIDE, 30); for (int i = 0; i < 4; ++i) valve(k, REAR, along(0.42 + i * 0.13), by - 22, 5); }
+    else for (const double v : {type == 0 ? 0.5 : 0.24, 0.78}) { const int c = along(v); k.p.box(REAR, c, by - 110, 3, 112, ink::OAK).line(REAR, c, by - 20, c + 42, by - 76, 2, ink::OAK).line(REAR, c, by - 20, c - 42, by - 76, 2, ink::OAK).line(REAR, c, by - 108, c + 42, by - 76, 1, ink::IRON).line(REAR, c, by - 108, c - 42, by - 76, 1, ink::IRON); }
 }

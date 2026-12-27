@@ -6,32 +6,66 @@
     {
       "id": "GEN-PLACES-LAYOUT",
       "query": "How does the GEN Places site planner tie waterworks basins, hillside retaining walls and buried halls to the ground?",
-      "canonical": ["systems/gen-places.md"],
+      "canonical": [
+        "systems/gen-places.md"
+      ],
       "facts": [
         "One plan fixes ground, rock, water levels and buildings together; footings go down until they find rock.",
         "Basins step down by the same fall from a dam, an aqueduct or a pumped tower to the river."
       ],
-      "sources": ["../native/include/cybersand/generation_places.hpp", "../native/src/generation_places.cpp", "../native/tests/test_generation_places.cpp"]
+      "sources": [
+        "../native/include/cybersand/generation_places.hpp",
+        "../native/src/generation_places.cpp",
+        "../native/tests/test_generation_places.cpp"
+      ]
     },
     {
       "id": "GEN-PLACES-SETTLE",
       "query": "How do I choose which family, way of building and era a single GEN Places district gets while the seed decides the rest?",
-      "canonical": ["systems/gen-places.md"],
+      "canonical": [
+        "systems/gen-places.md"
+      ],
       "facts": [
         "Each district has lists above its part of the picture; the recipe keeps the choices under places.districts by district number.",
         "A settled district changes nothing further off than its neighbours."
       ],
-      "sources": ["../godot/scripts/gen_places_dialog.gd", "../godot/native_extension/cyber_world_generator.cpp", "../native/tests/test_generation_places.cpp"]
+      "sources": [
+        "../godot/scripts/gen_places_dialog.gd",
+        "../godot/native_extension/cyber_world_generator.cpp",
+        "../native/tests/test_generation_places.cpp"
+      ]
     },
     {
       "id": "GEN-PLACES-REOPEN",
       "query": "Does opening a saved GEN Places map generate it again over my hand edits, and do neighbouring stretches meet without a seam?",
-      "canonical": ["systems/gen-places.md"],
+      "canonical": [
+        "systems/gen-places.md"
+      ],
       "facts": [
         "Saved maps store cells; the gen_places recipe is kept only so the land can be continued.",
         "A cell depends on seed, settings and its own coordinate, never on window, chunk or order."
       ],
-      "sources": ["../godot/scripts/gen_places.gd", "../godot/scripts/gen_places_dialog.gd", "../godot/tests/test_gen_places.gd"]
+      "sources": [
+        "../godot/scripts/gen_places.gd",
+        "../godot/scripts/gen_places_dialog.gd",
+        "../godot/tests/test_gen_places.gd"
+      ]
+    },
+    {
+      "id": "GEN-PLACES-MODULES",
+      "query": "How do I add my own kind of place, module or style to GEN Places in a recipe without changing C++?",
+      "canonical": [
+        "systems/gen-places-modules.md"
+      ],
+      "facts": [
+        "A document under places.catalogue adds or extends modules, styles, services and kinds; variants use extends, tune, drop and rules.",
+        "Modules connect through sockets with a role, tags and a facing; get_places_catalogue lists every module, setting and range and names the entry that is wrong."
+      ],
+      "sources": [
+        "../native/src/generation_places_catalogue.inc",
+        "../native/src/generation_places_modules.inc",
+        "../native/tests/test_generation_places.cpp"
+      ]
     }
   ]
 }

@@ -1,0 +1,244 @@
+{
+  "candidate": "places",
+  "places": {
+    "catalogue": {
+      "kinds": {
+        "harbour": {
+          "variants": {
+            "twin-arms": {
+              "extends": "harbour/slip",
+              "rules": [
+                {
+                  "before": "bulwark",
+                  "id": "second-arm",
+                  "module": "tower-crane",
+                  "of": "land",
+                  "on": "ground",
+                  "set": {
+                    "height": [
+                      180,
+                      220
+                    ],
+                    "reach": [
+                      -220,
+                      -160
+                    ]
+                  }
+                }
+              ],
+              "title": "Twin arms",
+              "tune": {
+                "arm": {
+                  "set": {
+                    "height": [
+                      250,
+                      300
+                    ],
+                    "reach": [
+                      230,
+                      300
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "salt-coast": {
+          "landform": "quay",
+          "title": "Salt coast",
+          "variants": {
+            "main": {
+              "ground": {
+                "deep": [
+                  60,
+                  80
+                ],
+                "edge": 0.36,
+                "quay": [
+                  40,
+                  60
+                ]
+              },
+              "rules": [
+                {
+                  "align": "start",
+                  "id": "street",
+                  "module": "stilt-street",
+                  "of": "sea",
+                  "on": "water",
+                  "take": "one",
+                  "width": [
+                    320,
+                    420
+                  ]
+                },
+                {
+                  "dense": 0.9,
+                  "id": "pans",
+                  "module": "tank",
+                  "needs": [
+                    "brine"
+                  ],
+                  "on": "ground",
+                  "set": {
+                    "height": [
+                      60,
+                      90
+                    ]
+                  },
+                  "take": "pack",
+                  "width": [
+                    70,
+                    110
+                  ]
+                },
+                {
+                  "gives": [
+                    "brine"
+                  ],
+                  "id": "source",
+                  "module": "vessel",
+                  "of": "quayside",
+                  "on": "ground",
+                  "set": {
+                    "height": [
+                      130,
+                      170
+                    ],
+                    "kind": "boiler"
+                  }
+                },
+                {
+                  "id": "way",
+                  "module": "gangway",
+                  "of": "quayside",
+                  "on": "ground",
+                  "to": "deck",
+                  "to_of": "street"
+                },
+                {
+                  "dense": 0.7,
+                  "id": "eaves",
+                  "module": "pod",
+                  "on": "face",
+                  "style": "tar",
+                  "take": "pack"
+                }
+              ],
+              "shape": "open"
+            }
+          }
+        }
+      },
+      "modules": {
+        "stilt-street": {
+          "on": [
+            "water",
+            "ground"
+          ],
+          "parts": [
+            {
+              "id": "legs",
+              "module": "jacket",
+              "on": "water",
+              "set": {
+                "bay": 76,
+                "height": [
+                  96,
+                  120
+                ]
+              },
+              "take": "fill"
+            },
+            {
+              "id": "floors",
+              "module": "cage",
+              "of": "legs",
+              "on": "pier",
+              "set": {
+                "plant": 0.2,
+                "storeys": [
+                  2,
+                  3
+                ]
+              },
+              "style": "tar"
+            },
+            {
+              "id": "homes",
+              "module": "lodging",
+              "on": "deck",
+              "take": "fill"
+            }
+          ],
+          "what": "A street of rooms on a long frame",
+          "width": [
+            260,
+            420
+          ]
+        }
+      },
+      "services": {
+        "brine": {
+          "body": "verdigris",
+          "thick": 4
+        }
+      },
+      "styles": {
+        "tar": {
+          "base": "concrete",
+          "frame": "paint-banded",
+          "roof": "rusted-steel",
+          "trim": "steel-scored",
+          "wall": "oak-tarred"
+        }
+      }
+    },
+    "cladding": 0.5,
+    "depth": 0.5,
+    "districts": {
+      "0": {
+        "era": "concrete",
+        "family": "salt-coast",
+        "form": "main"
+      },
+      "1": {
+        "era": "civic",
+        "family": "harbour",
+        "form": "twin-arms"
+      },
+      "2": {
+        "era": "masonry",
+        "family": "salt-coast",
+        "form": "main"
+      }
+    },
+    "eras": {
+      "civic": 1.0,
+      "concrete": 1.0,
+      "masonry": 1.0
+    },
+    "families": {
+      "buried": 1.0,
+      "colliery": 0.8,
+      "crossing": 0.8,
+      "harbour": 0.8,
+      "hillside": 1.0,
+      "power": 1.0,
+      "waterworks": 1.0,
+      "wild": 0.4
+    },
+    "mixing": 0.5,
+    "relief": 1.0,
+    "rock": 0.5,
+    "scale": 1.0,
+    "skyline": 1.0,
+    "water": 1.0,
+    "wear": 0.5,
+    "width": 4096,
+    "x": 0
+  },
+  "schema": 5,
+  "seed": 3
+}

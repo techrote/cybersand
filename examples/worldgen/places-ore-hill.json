@@ -1,26 +1,43 @@
 {
-  "schema": 5,
-  "seed": 12,
   "candidate": "places",
   "places": {
-    "x": 0,
-    "width": 4096,
+    "cladding": 0.5,
+    "depth": 0.5,
+    "districts": {
+      "0": {
+        "era": "concrete",
+        "family": "hillside",
+        "form": "mill"
+      },
+      "1": {
+        "era": "civic",
+        "family": "hillside",
+        "form": "sheds"
+      },
+      "2": {
+        "era": "masonry",
+        "family": "hillside",
+        "form": "terraces"
+      }
+    },
+    "eras": {
+      "civic": 1.0,
+      "concrete": 1.0,
+      "masonry": 1.0
+    },
     "families": {
       "hillside": 1.0
     },
-    "eras": {
-      "masonry": 1.0,
-      "civic": 1.0,
-      "concrete": 1.0
-    },
-    "relief": 1.0,
-    "scale": 1.0,
-    "wear": 0.5,
-    "cladding": 0.5,
-    "water": 1.0,
-    "skyline": 1.0,
-    "depth": 0.5,
     "mixing": 0.5,
-    "rock": 0.5
-  }
+    "relief": 1.0,
+    "rock": 0.5,
+    "scale": 1.0,
+    "skyline": 1.0,
+    "water": 1.0,
+    "wear": 0.5,
+    "width": 4096,
+    "x": 0
+  },
+  "schema": 5,
+  "seed": 12
 }

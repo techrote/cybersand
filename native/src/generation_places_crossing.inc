@@ -20,7 +20,7 @@ Valley valley_of(const Settings& s, const Site& t) {
     if (t.era == Era::Masonry) q.way = Way::Arches;
     else if (t.era == Era::Civic) q.way = w < 620 || roll < 0.6 ? Way::Rib : Way::Cantilever;
     else q.way = deep > 230 && roll < 0.55 ? Way::Stayed : Way::Cantilever;
-    if (t.form >= 0) q.way = static_cast<Way>(t.form);
+    q.way = t.shape == "arches" ? Way::Arches : t.shape == "rib" ? Way::Rib : t.shape == "cantilever" ? Way::Cantilever : Way::Stayed;
     // Piers stand as far apart as the valley is deep, and never in the river if a longer span can miss it.
     const int span = std::clamp(R(deep * r.range(0.34, 0.50)), 62, 130);
     if (q.way == Way::Arches) { const int n = std::max(3, R(static_cast<double>(w + 60) / span)); for (int i = 1; i < n; ++i) q.piers.push_back(q.a - 30 + (w + 60) * i / n); }
@@ -30,7 +30,6 @@ Valley valley_of(const Settings& s, const Site& t) {
 }
 void plan_crossing(const Settings& s, Site& t) {
     const Valley q = valley_of(s, t);
-    t.form = static_cast<int>(q.way);
     const Lay lay{t, !t.right};
     const double e0 = t.right ? t.y0 : t.y1, e1 = t.right ? t.y1 : t.y0, D = q.bed - q.deck;
     lay.natural({{0, e0, 1}, {q.a - 34.0, q.deck + 2.0, 0.3}, {q.a + 22.0, q.deck + D * 0.2, 0.6}, {q.a + 70.0, q.ya - 4.0, 0.4}, {q.a + 70.0 + q.shelf_a, q.ya + 6.0, 0.3}, {q.r0 - 26.0, q.bed - 34.0, 0.4}, {(q.r0 + q.r1) / 2.0, q.bed + 10.0, 0.2},
@@ -54,9 +53,10 @@ void arches(const Kit& k, int plane, double l, double e, int y, double rise, int
     const double m = (l + e) / 2, rx = (e - l) / 2;
     for (int u = R(l); u < R(e); ++u) { const double v = (u + 0.5 - m) / rx, h = rise * (1 - std::sqrt(std::max(0.0, 1 - v * v))); k.p.box(plane, u, y, 1, over + R(h), body).box(plane, u, y + over + R(h), 1, 4, ring); }
 }
-void draw_crossing(const Land& land, const Site& t, Canvas& c) {
-    if (!c.sees(t.x0 - 80, 0, t.len() + 160, kDepth)) return;
-    const Kit k(land, t, c, !t.right);
+void land_valley(const Kit& k, std::vector<Socket>* out) {
+    const Land& land = k.land;
+    const Site& t = k.site;
+    [[maybe_unused]] Canvas& c = k.c;
     const Valley q = valley_of(land.s, t);
     const auto& s = k.s;
     Rng r = k.rng(1);
@@ -129,30 +129,12 @@ void draw_crossing(const Land& land, const Site& t, Canvas& c) {
     }
     k.p.box(PLAY, a - 40, y, b - a + 80, 6, s.slab).box(PLAY, a - 40, y - 2, b - a + 80, 3, ink::COBBLE).box(REAR, a - 40, y - 5, b - a + 80, 2, ink::SCORED);
     rail(k, REAR, a - 40, y - 2, b - a + 80, 13);
-    const bool lived = q.way == Way::Arches && r.chance(0.4);
-    if (lived) {                                                       // where every pier can carry a house, sooner or later every pier does
-        const int gate = r.in(0, 2);
-        for (std::size_t i = 0; i + 1 < q.piers.size(); ++i) {
-            const int l = q.piers[i], w = q.piers[i + 1] - l;
-            const bool open = r.chance(0.18);
-            const uint64_t h = r.next();
-            if (open) { lamp_post(k, l + w / 2, y - 2, 34); continue; }
-            Brief m{};
-            m.u = l; m.w = w - 2; m.floor = y - 2; m.storeys = r.in(2, 4); m.height = r.in(40, 44); m.bay = std::max(26, w / 3); m.clad_b = r.chance(0.7) ? 1 : 0.4; m.footings = false;
-            for (auto& v : m.rooms) v = small_use(r);
-            const Kit own = k.in_era(r.next(), 0.3);
-            const bool row = r.chance(0.5);
-            mass(own, m, gate == 0 || row ? Mass::Row : Mass::Slab, h);
-        }
-    } else for (int u = a; u < b; u += 104) lamp_post(k, u, y - 2, 34);
+    offer(out, "deck", Up, a - 30, y - 2, b + 30, y - 2, {"bridge", q.way == Way::Arches ? "piers" : "slung"});
+    if (q.way == Way::Stayed) offer(out, "under", Down, a + 60, y + 16, b - 60, y + 16, {"bridge"}, 150);
     for (const int side : {0, 1}) {                                     // abutments: hollow, floored, and keyed into the valley wall
         const int u = side ? b - 14 : a - 34, w = 48, f = std::max({k.rock(u + w / 2) + 14, y + 92, q.way == Way::Rib ? y + 16 + deep / 2 : 0});
         k.p.box(PLAY, u, y + 6, w, f - y - 6, s.hold).box(PLAY, u - 4, y + 3, w + 8, 6, s.hold_cap).box(PLAY, u - 5, f - 8, w + 10, 14, s.plinth);
         for (int v = y + 16; v + 40 < f; v += 46) { k.p.clear(u + 9, v, w - 18, 36); const Room use = small_use(r); room(k, u + 9, v, w - 18, 36, use, r.next(), nullptr); }
-        const int hw = r.in(40, 60);
-        Block h{};
-        h.u = side ? u + w + 10 : u - 10 - hw; h.w = hw; h.floor = k.finished(h.u + hw / 2); h.storeys = r.in(1, 2); h.height = 42; h.bay = hw / 2; h.clad_b = 1; h.roof = any_roof(k, r); h.rise = 14; h.rooms.fill(Room::Office);
-        block(k, h, r.next());
     }
     // What was here before the high bridge: a lower one by the river, or the stumps of it, or a weir, and the mill that paid for it.
     const int before = r.in(0, 3);
@@ -175,15 +157,12 @@ void draw_crossing(const Land& land, const Site& t, Canvas& c) {
         }
         for (const int side : {0, 1}) {
             const int u = side ? q.b - 64 - q.shelf_b : q.a + 62, w = side ? q.shelf_b : q.shelf_a, f = side ? q.yb : q.ya;
-            Brief m2{};
-            m2.u = u; m2.w = std::max(56, w - 6); m2.floor = f; m2.storeys = std::clamp((f - y - 60) / 48, 1, 4); m2.height = r.in(40, 48); m2.bay = 34; m2.clad_a = 0; m2.clad_b = land.s.cladding > 0.2 ? 1 : 0.4; m2.great = Room::Loom; m2.cellars = 1;
-            for (auto& v : m2.rooms) v = small_use(r);
-            const Mass kind = r.pick(std::array<Mass, 3>{Mass::Row, Mass::Slab, Mass::Steps});
-            mass(old, m2, kind, r.next());
+            offer(out, "ground", Up, u, f, u + std::max(56, w - 6), f, {"shelf"}, f - y - 30);
             retaining(old, side ? u - 2 : u + w + 2, f, std::min(f + 60, k.natural(side ? u - 20 : u + w + 20) + 4), r.next());
         }
         if (wet) { const int u = q.r1 + 2, yw = q.water; k.p.ring(REAR, u, yw - 14, 26, 4, ink::OAK).ring(REAR, u, yw - 14, 5, 5, ink::IRON); for (int i = 0; i < 8; ++i) { constexpr std::array<Pt, 8> d{{{1, 0}, {0.7, 0.7}, {0, 1}, {-0.7, 0.7}, {-1, 0}, {-0.7, -0.7}, {0, -1}, {0.7, -0.7}}}; const auto& e = d[static_cast<std::size_t>(i)]; k.p.line(REAR, u, yw - 14, u + e.x * 24, yw - 14 + e.y * 24, 2, ink::OAK).box(REAR, u + R(e.x * 27) - 3, yw - 14 + R(e.y * 27) - 2, 7, 4, ink::TAR); } }
     }
-    for (int i = 0; i < 12; ++i) { const int u = r.in(q.a + 30, q.b - 30), h = r.in(24, 58); if (gentle(land, k.x(u)) && std::abs(k.finished(u) - k.natural(u)) < 2 && (u < q.r0 - 10 || u > q.r1 + 10)) tree(c, REAR, k.x(u), k.natural(u) + 2, h, h + 14, r.next(), ink::CHAR, ink::MOSSD, ink::MOSS); }
-    fringe(k, 14, a - 110, r.next()); fringe(k, b + 110, L - 8, r.next());
+    offer(out, "slope", Up, 14, y, a - 60, y, {"bank"}); offer(out, "slope", Up, b + 60, y, L - 8, y, {"bank"});
+    offer(out, "slope", Up, q.a + 68 + q.shelf_a, q.bed, q.r0 - 40, q.bed, {"side"}); offer(out, "slope", Up, q.r1 + 40, q.bed, q.b - 70 - q.shelf_b, q.bed, {"side"});
 }
+void end_valley(const Kit& k) { const Valley q = valley_of(k.land.s, k.site); tide(k, q.r0 - 60, q.r1 + 60, q.water); }

@@ -1175,11 +1175,36 @@ void Generator::Impl::check_routes() {
     route_validation = std::move(result);
 }
 
+namespace {
+// A part of a GEN place as an ordinary module: `place_hold`, `place_cage`, `place_tower_crane` and so on stand in any recipe, on
+// any candidate, under the usual bounds, order and masks. Drawn once when the recipe is compiled. Looks belong to places alone,
+// so here a part is its materials. `period` 0 to 2 is masonry, riveted, concrete.
+class PlacePart final : public FeatureSampler {
+    RectI64 bounds_;
+    std::vector<places::Paint> cells_;
+public:
+    PlacePart(const ModuleInstance& i, const std::string& part, std::uint64_t seed) : bounds_(i.bounds) {
+        auto set = i.parameters;
+        double period = 2;
+        if (const auto at = set.find("period"); at != set.end()) { period = at->second; set.erase(at); }
+        require(period == 0 || period == 1 || period == 2, "period must be 0, 1 or 2");
+        require(i.bounds.width <= 1024 && i.bounds.height <= 640, "a place part is at most 1024 by 640 cells");
+        cells_ = places::draw_part(places::shipped_catalogue(), part, static_cast<int>(i.bounds.width), static_cast<int>(i.bounds.height), set, static_cast<places::Era>(static_cast<int>(period)), seed);
+    }
+    [[nodiscard]] std::optional<Material> sample(const ModuleContext& c, Material) const override {
+        const auto x = c.x - bounds_.x, y = c.y - bounds_.y;
+        if (x < 0 || y < 0 || x >= bounds_.width || y >= bounds_.height) return std::nullopt;
+        const auto id = places::id_of(cells_[static_cast<std::size_t>(y * bounds_.width + x)]);
+        return id == 0 ? std::nullopt : std::optional<Material>(static_cast<Material>(id));
+    }
+};
+} // namespace
+
 void ModuleRegistry::add(ModuleFactory factory) {
     identifier(factory.id);
     require(factory.version > 0 && factory.operations_per_cell > 0 && factory.operations_per_cell <= 1'000'000 &&
         static_cast<bool>(factory.prepare), "invalid module factory");
-    require(factories_.size() < 128, "module registry capacity exceeded");
+    require(factories_.size() < 192, "module registry capacity exceeded");
     for (const auto& f : factories_) require(f.id != factory.id || f.version != factory.version, "duplicate module factory/version");
     factories_.push_back(std::move(factory));
 }
@@ -1281,6 +1306,11 @@ ModuleRegistry ModuleRegistry::builtins() {
     r.add({"interlock_brutalism", 1, 180, [](const auto& i, auto seed) { return std::make_shared<InterlockBrutalism>(i, seed); }});
     r.add({"suspended_arcology", 1, 180, [](const auto& i, auto seed) { return std::make_shared<SuspendedArcology>(i, seed); }});
     r.add({"strata_district", 1, 128, [](const auto& i, auto seed) { return std::make_shared<StrataDistrictHierarchy>(i, seed); }});
+    for (const auto& part : places::standing_modules(*places::shipped_catalogue())) {
+        std::string id = "place_" + part;
+        std::replace(id.begin(), id.end(), '-', '_');
+        r.add({id, 1, 12, [part](const auto& i, auto seed) { return std::make_shared<PlacePart>(i, part, seed); }});
+    }
     return r;
 }
 
@@ -1691,6 +1721,27 @@ std::shared_ptr<const Generator> Generator::compile(Recipe recipe, const ModuleR
     if (recipe.schema >= kTypedSchemaVersion) hash_word(h, impl->spatial->fingerprint());
     if (impl->grammar) hash_word(h, impl->grammar->fingerprint());
     if (recipe.places) {
+        // Any module of the registry may be a part of a place. It is prepared in a box of its own, so it does not know where it stands.
+        const auto modules = std::make_shared<const ModuleRegistry>(registry);
+        const auto controls = recipe.parameters;
+        recipe.places->settings.fills = [modules, controls](const places::FillRequest& q) -> places::CellFill {
+            ModuleInstance i;
+            i.id = "part"; i.module = q.module; i.version = q.version; i.bounds = {0, 0, q.width, q.height}; i.parameters = q.parameters;
+            const auto& factory = modules->find(q.module, q.version);
+            std::shared_ptr<const FeatureSampler> sampler;
+            try { sampler = factory.prepare(i, q.seed); }
+            catch (const std::exception&) {              // too small a box here is no mistake: the part is left out. Settings it never takes are
+                i.bounds = {0, 0, 768, 512};
+                (void)factory.prepare(i, q.seed);
+                return {};
+            }
+            Palette palette;
+            palette.rock = static_cast<Material>(q.wall); palette.surface = static_cast<Material>(q.frame); palette.accent = static_cast<Material>(q.metal);
+            return [sampler, controls, palette, seed = q.seed](int x, int y, std::uint16_t previous) {
+                const auto made = sampler->sample({x, y, seed, controls, palette}, static_cast<Material>(previous));
+                return made ? static_cast<std::uint16_t>(*made) : std::uint16_t{0};
+            };
+        };
         impl->site = std::make_unique<const places::Plan>(recipe.places->settings);
         hash_word(h, impl->site->fingerprint());
         hash_word(h, static_cast<std::uint64_t>(recipe.places->x)); hash_word(h, static_cast<std::uint64_t>(recipe.places->width));

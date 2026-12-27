@@ -1,11 +1,13 @@
 #include "cyber_world_generator.hpp"
 
+#include <godot_cpp/classes/json.hpp>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/array.hpp>
 #include <godot_cpp/variant/packed_byte_array.hpp>
 #include <godot_cpp/variant/packed_float32_array.hpp>
 #include <godot_cpp/variant/packed_float64_array.hpp>
 #include <godot_cpp/variant/packed_string_array.hpp>
+#include <godot_cpp/variant/packed_vector2_array.hpp>
 #include <godot_cpp/variant/packed_int32_array.hpp>
 #include <godot_cpp/variant/string.hpp>
 
@@ -439,14 +441,24 @@ gen::SpatialDefinition spatial_definition(const Variant& input) {
 gen::PlacesWindow places_window(const Variant& value) {
     namespace pl = gen::places;
     const auto input = dictionary_value(value, "places");
-    fields(input, {"x", "width", "families", "eras", "relief", "scale", "wear", "cladding", "water", "skyline", "depth", "mixing", "rock", "districts"}, "places");
+    fields(input, {"x", "width", "families", "eras", "relief", "scale", "wear", "cladding", "water", "skyline", "depth", "mixing", "rock", "districts", "catalogue"}, "places");
     gen::PlacesWindow window;
     if (input.has("x")) window.x = static_cast<std::int32_t>(bounded_integer(input["x"], -pl::kReach + 8192, pl::kReach - 8192, "places.x"));
     if (input.has("width")) window.width = static_cast<std::int32_t>(bounded_integer(input["width"], 64, 8192, "places.width"));
+    // An author's own document comes first: everything below may name what it adds.
+    window.settings.catalogue = pl::shipped_catalogue();
+    if (input.has("catalogue")) window.settings.catalogue = pl::extend_catalogue(window.settings.catalogue, JSON::stringify(dictionary_value(input["catalogue"], "places.catalogue"), String(), false).utf8().get_data());
+    const auto& catalogue = *window.settings.catalogue;
     // Naming any family or era leaves the unnamed ones out.
     if (input.has("families")) {
         const auto rows = dictionary_value(input["families"], "places.families");
-        fields(rows, {"waterworks", "hillside", "buried", "wild", "power", "crossing", "harbour", "colliery"}, "places.families");
+        const Array names = rows.keys();
+        for (int64_t i = 0; i < names.size(); ++i) {
+            const auto name = string_value(names[i], "places.families");
+            const int kind = pl::kind_index(catalogue, name);
+            if (kind < 0) throw std::invalid_argument("places.families names no kind of place: " + name);
+            if (kind >= static_cast<int>(pl::kFamilies)) window.settings.kinds[name] = number_value(rows[names[i]], "places.families." + name);
+        }
         for (std::size_t i = 0; i < pl::kFamilies; ++i) {
             const auto* key = pl::family_name(static_cast<pl::Family>(i));
             window.settings.families[i] = rows.has(key) ? number_value(rows[key], std::string("places.families.") + key) : 0.0;
@@ -484,10 +496,10 @@ gen::PlacesWindow places_window(const Variant& value) {
             fields(row, {"family", "form", "era"}, "places.districts entry");
             pl::Settings::Pin pin;
             pin.index = key.to_int();
-            pin.family = named(row, "family", static_cast<int>(pl::kFamilies), [](int n) { return pl::family_name(static_cast<pl::Family>(n)); });
+            if (row.has("family")) { const auto name = string_value(row["family"], "places.districts family"); pin.family = pl::kind_index(catalogue, name); if (pin.family < 0) throw std::invalid_argument("places.districts names an unknown family: " + name); }
             pin.era = named(row, "era", static_cast<int>(pl::kEras), [](int n) { return pl::era_name(static_cast<pl::Era>(n)); });
             if (row.has("form") && pin.family < 0) throw std::invalid_argument("places.districts needs a family to choose a form of");
-            pin.form = pin.family < 0 ? -1 : named(row, "form", pl::form_count(static_cast<pl::Family>(pin.family)), [&](int n) { return pl::form_name(static_cast<pl::Family>(pin.family), n); });
+            if (row.has("form")) { const auto name = string_value(row["form"], "places.districts form"); pin.form = pl::variant_index(catalogue, pin.family, name); if (pin.form < 0) throw std::invalid_argument("places.districts names an unknown form: " + name); }
             s.pins.push_back(pin);
         }
     }
@@ -869,7 +881,7 @@ Dictionary CyberWorldGenerator::generate_places() const {
         Array districts;
         for (const auto& d : generator_->places_plan()->districts(window.x, window.x + window.width)) {
             Dictionary item;
-            item["index"] = d.index; item["family"] = pl::family_name(d.family); item["era"] = pl::era_name(d.era); item["form"] = pl::form_name(d.family, d.form);
+            item["index"] = d.index; item["family"] = String(d.kind.c_str()); item["era"] = pl::era_name(d.era); item["form"] = String(d.variant.c_str());
             item["x0"] = d.x0; item["x1"] = d.x1; item["y0"] = d.y0; item["y1"] = d.y1; item["falls_right"] = d.falls_right;
             Array anchors;
             for (const auto& a : d.anchors) { Dictionary row; row["kind"] = String(a.kind.c_str()); row["x"] = a.x; row["y"] = a.y; anchors.push_back(row); }
@@ -884,10 +896,40 @@ Dictionary CyberWorldGenerator::generate_places() const {
         result["background"] = rows(3);
         result["districts"] = districts;
         result["composed_cells"] = changed;
+        result["planner"] = pl::kPlacesVersion;
         result["fingerprint"] = hexadecimal(generator_->fingerprint());
         result["ok"] = true;
     } catch (const std::exception& error) { result["error"] = String(error.what()); }
     return result;
+}
+
+// Everything a form or an agent needs to write a places recipe, with an author's own document already in it. Refuses a document
+// that is wrong, naming the entry, so this is also how one is checked before it is used.
+Dictionary CyberWorldGenerator::get_places_catalogue(const Dictionary& own) const {
+    namespace pl = gen::places;
+    try {
+        auto catalogue = pl::shipped_catalogue();
+        if (!own.is_empty()) catalogue = pl::extend_catalogue(catalogue, JSON::stringify(own, String(), false).utf8().get_data());
+        Dictionary result = JSON::parse_string(String::utf8(pl::describe_catalogue(*catalogue).c_str()));
+        result["ok"] = true;
+        return result;
+    } catch (const std::exception& error) { return failure(error.what()); }
+}
+// What the rules put in the configured window: which module, on what, where, what bears it and what only covers it.
+Array CyberWorldGenerator::get_places_parts() const {
+    namespace pl = gen::places;
+    Array out;
+    if (!generator_ || !generator_->places_plan()) return out;
+    const auto& window = *generator_->recipe().places;
+    const auto points = [&](const std::vector<pl::Anchor>& list) { PackedVector2Array v; for (const auto& a : list) v.push_back(Vector2(static_cast<float>(a.x - window.x), static_cast<float>(a.y))); return v; };
+    for (const auto& p : generator_->places_plan()->parts(window.x, window.x + window.width)) {
+        Dictionary row;
+        row["id"] = String(p.id.c_str()); row["module"] = String(p.module.c_str()); row["on"] = String(p.on.c_str());
+        row["bounds"] = Rect2i(p.x - window.x, p.y, p.width, p.height);
+        row["bearing"] = points(p.bearing); row["cover"] = points(p.cover);
+        out.push_back(row);
+    }
+    return out;
 }
 
 void CyberWorldGenerator::_bind_methods() {
@@ -911,6 +953,8 @@ void CyberWorldGenerator::_bind_methods() {
     ClassDB::bind_method(D_METHOD("inspect_plane_cell", "plane", "position"), &CyberWorldGenerator::inspect_plane_cell);
     ClassDB::bind_method(D_METHOD("generate_chunk", "coord", "diagnostic"), &CyberWorldGenerator::generate_chunk, DEFVAL(String()));
     ClassDB::bind_method(D_METHOD("generate_places"), &CyberWorldGenerator::generate_places);
+    ClassDB::bind_method(D_METHOD("get_places_catalogue", "own"), &CyberWorldGenerator::get_places_catalogue, DEFVAL(Dictionary()));
+    ClassDB::bind_method(D_METHOD("get_places_parts"), &CyberWorldGenerator::get_places_parts);
     ClassDB::bind_method(D_METHOD("begin_chunk", "coord", "diagnostic"), &CyberWorldGenerator::begin_chunk, DEFVAL(String()));
     ClassDB::bind_method(D_METHOD("advance", "cell_budget"), &CyberWorldGenerator::advance);
 }

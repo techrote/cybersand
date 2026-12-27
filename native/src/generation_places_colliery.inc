@@ -6,8 +6,8 @@ Pit pit_of(const Settings&, const Site& t) {
     Rng r(hash(t.seed, 0, 0, 240));
     Pit q{};
     const int L = t.len();
-    q.form = r.in(0, 2);
-    if (t.form >= 0) q.form = t.form;
+    (void)r.next();
+    q.form = t.shape == "drift" ? 1 : t.shape == "engine-house" ? 2 : 0;
     q.y = (t.y0 + t.y1) / 2;
     q.bank0 = R(L * r.range(0.16, 0.24)); q.bank1 = R(L * r.range(0.70, 0.78));
     q.main = q.bank0 + r.in(130, 260); q.second = q.main + r.in(150, 230);
@@ -16,7 +16,6 @@ Pit pit_of(const Settings&, const Site& t) {
 }
 void plan_colliery(const Settings& s, Site& t) {
     const Pit q = pit_of(s, t);
-    t.form = q.form;
     const Lay lay{t, !t.right};
     const double L = t.len(), e0 = t.right ? t.y0 : t.y1, e1 = t.right ? t.y1 : t.y0;
     lay.natural({{0, e0, 1}, {q.bank0 - 40.0, q.y - 8.0, 0.4}, {(q.bank0 + q.bank1) / 2.0, q.y - 4.0, 0.3}, {q.bank1 + 40.0, q.y + 6.0, 0.4}, {L, e1, 1}});
@@ -49,7 +48,7 @@ void draw_drift_mine(const Kit& k, const Pit& q, Rng& r) {
     const int n = r.in(3, 5), w = r.in(46, 58), s0 = q.bank0 + (q.bank1 - q.bank0) / 2 - n * w / 2 + r.in(-30, 60), h = r.in(170, 230);
     conveyor(k, mouth - 20, q.y - 14, s0 + 10, q.y - h - 14);
     for (int i = 0; i < n; ++i) silo(k, s0 + i * w, q.y, w - 3, h, s.era == Era::Masonry ? ink::BRICK : s.era == Era::Civic ? ink::LIME : s.slab, i % 3 == 2 ? ink::HEARTH : ink::COALROCK);
-    k.p.box(PLAY, s0 - 4, q.y - h - 40, n * w + 6, 5, s.roof).box(PLAY, s0, q.y - h - 36, 4, 26, s.wall).box(PLAY, s0 + n * w - 6, q.y - h - 36, 4, 26, s.wall).box(REAR, s0 + 4, q.y - h - 35, n * w - 8, 26, s.back).box(REAR, s0 + 12, q.y - h - 27, n * w - 24, 10, ink::LIT);
+    k.p.box(PLAY, s0 - 4, q.y - h - 40, n * w + 6, 5, s.roof).box(PLAY, s0, q.y - h - 36, 4, 40, s.frame).box(PLAY, s0 + n * w - 9, q.y - h - 36, 4, 40, s.frame).box(REAR, s0 + 4, q.y - h - 35, n * w - 8, 26, s.back).box(REAR, s0 + 12, q.y - h - 27, n * w - 24, 10, ink::LIT);
     Brief b{};
     b.u = s0 + n * w + 20; b.w = q.bank1 - b.u - 10; b.floor = q.y; b.storeys = r.in(3, 4); b.height = 44; b.bay = s.era == Era::Concrete ? 54 : 38; b.clad_b = clamp01(k.land.s.cladding * 1.5); b.great = great_use(r);
     for (auto& m : b.rooms) m = small_use(r);
@@ -98,16 +97,17 @@ void draw_engine_house(const Kit& k, const Pit& q, Rng& r) {
     if (b.w > 90) mass(k, b, kind, r.next());
     for (int i = 0, u = q.bank0 + 4; i < 3; ++i) { const int w = r.in(70, 120), h = r.in(26, 52); if (u + w > sh - 110 || (u < second + 60 && u + w > second - 130)) break; heap(k, u, u + w, h, r.next(), ink::HEARTH, ink::RUST); u += w - 14; }
 }
-void draw_colliery(const Land& land, const Site& t, Canvas& c) {
-    if (!c.sees(t.x0 - 80, 0, t.len() + 160, kDepth)) return;
-    const Kit k(land, t, c, !t.right);
+void land_pithead(const Kit& k, std::vector<Socket>* out) {
+    const Land& land = k.land;
+    const Site& t = k.site;
+    [[maybe_unused]] Canvas& c = k.c;
     const Pit q = pit_of(land.s, t);
     const auto& s = k.s;
     Rng r = k.rng(1);
     if (q.form != 0) {
         if (q.form == 1) draw_drift_mine(k, q, r); else draw_engine_house(k, q, r);
         heap(k, q.heap0, q.heap1, q.tall, r.next(), ink::HEARTH, q.form == 1 ? ink::COALROCK : ink::RUST);
-        fringe(k, 12, q.bank0 - 26, r.next()); fringe(k, q.heap1 + 14, t.len() - 8, r.next());
+        offer(out, "slope", Up, 12, q.y, q.bank0 - 26, q.y, {"edge"}); offer(out, "slope", Up, q.heap1 + 14, q.y, t.len() - 8, q.y, {"edge"});
         return;
     }
     const int L = t.len(), limit = water_table(land.s.seed) - 16;
@@ -172,6 +172,6 @@ void draw_colliery(const Land& land, const Site& t, Canvas& c) {
     const P spill = r.chance(0.5) ? ink::COALROCK : ink::FACET;
     heap(k, q.heap0, q.heap1, q.tall, r.next(), ink::HEARTH, spill);
     if (r.chance(0.7)) { const int u = q.main - 62; const int h = r.in(170, 230); chimney(k, u, q.y - 6, h, 22, r.next()); }
-    fringe(k, 12, q.bank0 - 26, r.next()); fringe(k, q.heap1 + 14, L - 8, r.next());
+    offer(out, "slope", Up, 12, q.y, q.bank0 - 26, q.y, {"edge"}); offer(out, "slope", Up, q.heap1 + 14, q.y, L - 8, q.y, {"edge"});
     for (int u = q.heap0 + 20; u < q.heap1 - 20; u += 34) { Rng h = k.rng(9, u); const double v = std::abs(u - (q.heap0 + q.heap1) / 2.0) / ((q.heap1 - q.heap0) / 2.0); if (v > 0.45 && h.chance(0.5)) tree(c, REAR, k.x(u), k.finished(u) - R(q.tall * std::min(1.0, (1 - v) * 1.12)) + 4, 16, 34, h.next(), ink::CHAR, ink::MOSSD, ink::MOSSDRY); }
 }

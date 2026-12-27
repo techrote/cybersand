@@ -9,30 +9,39 @@ const SCHEMA := 5
 const HEIGHT := 1024
 const WIDTHS := [1024,2048,4096]
 # Key, name, what it is, and the ways of building it: key, name.
+# These are the shipped kinds of place. The native catalogue is the authority on them, on every module and setting, and on whatever
+# a recipe adds under `catalogue`: see places_catalogue().
 const FAMILIES := [["waterworks","Waterworks","Basins that step down a bank, a pump hall and the river they lead to",[["dam","Dam"],["aqueduct","Aqueduct"],["tower","Water tower"]]],
-	["hillside","Hillside works","Buildings on benches, each backed by the wall that holds up the next, over the workings they were built for",[["sheds","Stepped sheds"],["terraces","Lived-in terraces"],["mill","Great mill"]]],
+	["hillside","Hillside works","Frames, holds and rooms on benches, each backed by the wall that holds up the next, over the workings they were built for",[["sheds","Stepped frames"],["terraces","Lived-in terraces"],["mill","Great mill"],["old-mill","Old mill"],["garden-terraces","Garden terraces"]]],
 	["buried","Buried district","Dug rather than stacked. Without a choice the ground decides how",[["box","Braced box"],["court","Sunken court"],["well","Round well"],["chambers","Rock chambers"]]],
-	["power","Power station","A lake on a cliff, a long hall at its foot and the fall between them",[["pipes","Pipes down the face"],["mountain","Inside the mountain"],["two-stations","Old and new"],["cascade","Flood stair"]]],
-	["crossing","Valley crossing","A bridge chosen by depth, width and period, and what stands under and on it",[["arches","Arches"],["rib","Steel rib"],["cantilever","Cantilevers"],["stayed","Cable-stayed"]]],
-	["harbour","Harbour","Deep water against a quay wall, cranes, warehouses and a ship cut open",[["dry-dock","Dry dock"],["pier","Pier"],["slip","Open quay"]]],
+	["power","Power station","A lake on a cliff, the fall below it, and a machine house that later plant was built on top of",[["pipes","Pipes down the face"],["mountain","Inside the mountain"],["two-stations","Old and new"],["cascade","Flood stair"],["old-hall","Turbine hall"]]],
+	["crossing","Valley crossing","A bridge chosen by depth, width and period, and what stands on, under and beside it",[["arches","Arches"],["rib","Steel rib"],["cantilever","Cantilevers"],["stayed","Cable-stayed"]]],
+	["harbour","Harbour","Deep water, the crane or platform that owns it, and a bulwark people moved into",[["dry-dock","Dry dock"],["pier","Offshore platform"],["slip","Breaking yard"],["old-port","Warehouses"]]],
 	["colliery","Colliery","Sunk to whatever the rock holds: a seam followed to its fault, or a vein taken out from below",[["pit","Twin shafts"],["drift","Drift and silos"],["engine-house","Engine house"]]],
 	["wild","Open country","A gorge with a fall, a quarry, or a crag with a ruin over caves",[["gorge","Gorge"],["quarry","Quarry"],["crag","Crag"]]]]
-const ERAS := [["masonry","Masonry","Bearing walls, brick arches between iron joists, stepped footings, mended with ties"],["civic","Civic","Steel frames behind cut stone, deep riveted beams, glass vaults"],["concrete","Concrete","Flat plates on flared columns, long bays, panels, bored piles"]]
+const ERAS := [["masonry","Masonry","Bearing walls, brick arches between iron joists, stepped footings, mended with ties"],["civic","Riveted","Riveted steel skeletons with plate, brick or concrete between them, deep beams"],["concrete","Concrete","Flat plates on flared columns, long bays, panels, bored piles"]]
 const SLIDERS := [["skyline","Skyline",0.5,1.75,1.0,"How many storeys a building gets"],["cladding","Facades",0.0,1.0,0.5,"How much of each building keeps its outer wall. Behind it the rooms are always drawn"],
 	["mixing","Mixed eras",0.0,1.0,0.5,"How much was added, raised or replaced by another period"],["wear","Wear",0.0,1.0,0.5,"Stains, moss, patches, ties and broken panes"],
 	["rock","Rock",0.0,1.0,0.5,"0 deep soft ground, 1 hard rock near the surface. Decides foundations, chambers and what can be dug"],["depth","Dug below",0.0,1.0,0.5,"How much lies under the works, and how often districts are joined by a tunnel"],
 	["relief","Relief",0.5,1.5,1.0,"Height between the high and the low ground"],["scale","District length",0.75,1.5,1.0,"Longer districts hold bigger works and fewer of them"]]
 # Name, what it shows, seed, first column, and what differs from the default recipe. "districts" settles single districts by number.
 const EXAMPLES := [
-	["dam-and-street","Waterworks, power and a pit","Four trades in a row: basins, a cliff station, a colliery and the sea.",77,0,{}],
-	["falling-water","Falling water","Two stations share a plateau: one spills down a stair, the other has outgrown its first hall. Beside them a town in a well.",1,0,{"districts":{"0":{"family":"power","form":"cascade","era":"masonry"},"1":{"family":"power","form":"two-stations","era":"concrete"},"2":{"family":"buried","form":"well","era":"civic"}}}],
+	["breaking-yard","Breaking yard","Harbours only: a platform out at sea, a dry dock under its crane, and a yard where hulls come apart.",8,0,{"families":{"harbour":1.0},"districts":{"0":{"family":"harbour","form":"pier","era":"civic"},"1":{"family":"harbour","form":"dry-dock","era":"masonry"},"2":{"family":"harbour","form":"slip","era":"concrete"}}}],
+	["falling-water","Falling water","Two stations share a plateau. Each stands on an old machine house and carries later plant. Beside them a district in a well.",1,0,{"districts":{"0":{"family":"power","form":"cascade","era":"masonry"},"1":{"family":"power","form":"two-stations","era":"concrete"},"2":{"family":"buried","form":"well","era":"civic"}}}],
 	["inside-the-mountain","Inside the mountain","Hard rock near the surface: chambers, a cavern power house and a cable-stayed bridge.",1,0,{"rock":1.0,"depth":1.0,"skyline":1.5,"districts":{"0":{"family":"buried","form":"chambers","era":"concrete"},"1":{"family":"power","form":"mountain","era":"civic"},"2":{"family":"crossing","form":"stayed","era":"concrete"}}}],
 	["soft-ground","Soft ground","The same seed over deep soil: a gorge, a dry dock on piles and a court dug open to the sky.",1,0,{"rock":0.0,"mixing":1.0,"districts":{"0":{"family":"wild","form":"gorge"},"1":{"family":"harbour","form":"dry-dock","era":"masonry"},"2":{"family":"buried","form":"court","era":"concrete"}}}],
+	["ore-hill","Ore hill","Hillside works only: a great mill, stepped frames and terraces people live in, over their own mine.",12,0,{"families":{"hillside":1.0},"districts":{"0":{"family":"hillside","form":"mill","era":"concrete"},"1":{"family":"hillside","form":"sheds","era":"civic"},"2":{"family":"hillside","form":"terraces","era":"masonry"}}}],
 	["town-on-a-bridge","Town on a bridge","Valley crossings only: an inhabited viaduct, cantilevers and a steel rib.",9,0,{"families":{"crossing":1.0},"eras":{"masonry":1.0,"civic":1.0}}],
-	["ore-hill","Ore hill","Hillside works only: a stepped mill, a great hall and terraces over their own mine.",12,0,{"families":{"hillside":1.0}}],
-	["under-the-town","Under the town","Buried districts only, mostly open to view.",6,0,{"families":{"buried":1.0},"cladding":0.35}],
-	["tidewater","Tidewater","Harbours only: pier, dry dock, silos and open quay.",8,0,{"families":{"harbour":1.0}}],
+	["older-works","Older works","The earlier houses, kept as variants beside the new ones: warehouses, a turbine hall, garden terraces and an old mill.",12,0,{"districts":{"0":{"family":"harbour","form":"old-port","era":"civic"},"1":{"family":"power","form":"old-hall","era":"civic"},"2":{"family":"hillside","form":"garden-terraces","era":"civic"},"3":{"family":"hillside","form":"old-mill","era":"masonry"}}}],
+	["dam-and-street","Waterworks, power and a pit","Four trades in a row: basins, a cliff station, a colliery and the sea.",77,0,{}],
 ]
+# Recipes that bring kinds of place of their own. The form rebuilds a recipe from its fields and does not carry `catalogue` yet, so
+# these open by name (--places=salt-coast) and are not in its list.
+const OWN_EXAMPLES := [
+	["salt-coast","Salt coast","A kind of place that exists only in this recipe: its own landform settings, style, service, module and rules.",3,0,{"catalogue":CATALOGUE,"districts":{"0":{"family":"salt-coast","form":"main","era":"concrete"},"1":{"family":"harbour","form":"twin-arms","era":"civic"},"2":{"family":"salt-coast","form":"main","era":"masonry"}}}],
+]
+# An author's own document, as a recipe carries it.
+const CATALOGUE := {"styles":{"tar":{"base":"concrete","wall":"oak-tarred","frame":"paint-banded","roof":"rusted-steel","trim":"steel-scored"}},"services":{"brine":{"body":"verdigris","thick":4}},"modules":{"stilt-street":{"what":"A street of rooms on a long frame","on":["water","ground"],"width":[260,420],"parts":[{"id":"legs","module":"jacket","on":"water","take":"fill","set":{"height":[96,120],"bay":76}},{"id":"floors","module":"cage","on":"pier","of":"legs","style":"tar","set":{"storeys":[2,3],"plant":0.2}},{"id":"homes","module":"lodging","on":"deck","take":"fill"}]}},"kinds":{"salt-coast":{"title":"Salt coast","landform":"quay","variants":{"main":{"shape":"open","ground":{"edge":0.36,"quay":[40,60],"deep":[60,80]},"rules":[{"id":"street","module":"stilt-street","on":"water","of":"sea","take":"one","align":"start","width":[320,420]},{"id":"pans","module":"tank","on":"ground","take":"pack","width":[70,110],"set":{"height":[60,90]},"needs":["brine"],"dense":0.9},{"id":"source","module":"vessel","on":"ground","of":"quayside","gives":["brine"],"set":{"kind":"boiler","height":[130,170]}},{"id":"way","module":"gangway","on":"ground","of":"quayside","to":"deck","to_of":"street"},{"id":"eaves","module":"pod","on":"face","take":"pack","dense":0.7,"style":"tar"}]}}},"harbour":{"variants":{"twin-arms":{"title":"Twin arms","extends":"harbour/slip","tune":{"arm":{"set":{"reach":[230,300],"height":[250,300]}}},"rules":[{"id":"second-arm","before":"bulwark","module":"tower-crane","on":"ground","of":"land","set":{"reach":[-220,-160],"height":[180,220]}}]}}}}}
 const VIEW := {"parallax":0.75,"fog":0.25,"scripted":0.0,"effects":0.2,"background":0.8}
 
 static func available() -> bool:
@@ -47,7 +56,7 @@ static func recipe(seed_value: int, x: int = 0, width: int = 4096, changes: Dict
 	return {"schema":SCHEMA,"seed":seed_value,"candidate":"places","places":places}
 
 static func example(id: String) -> Dictionary:
-	for row: Array in EXAMPLES: if row[0] == id: return recipe(row[3],row[4],4096,row[5])
+	for row: Array in EXAMPLES+OWN_EXAMPLES: if row[0] == id: return recipe(row[3],row[4],4096,row[5])
 	return {}
 
 ## Shape only: the native planner is the authority on every range. Used for a start's own `gen_places` record too.
@@ -79,6 +88,12 @@ static func title(rows: Array, key: String) -> String:
 static func forms(family: String) -> Array:
 	for row: Array in FAMILIES: if row[0] == family: return row[3]
 	return []
+
+## Everything that can be built, with an author's own document in it: modules with their settings and sockets, landforms, kinds of
+## place with their rules, styles and services. `ok` is false and `error` names the entry when the document is wrong.
+static func places_catalogue(own: Dictionary = {}) -> Dictionary:
+	if not available(): return {"ok":false,"error":"GEN Places needs the current native library."}
+	return ClassDB.instantiate(&"CyberWorldGenerator").get_places_catalogue(own)
 
 ## Two stretches belong to one land when everything but their position agrees.
 static func label(value: Dictionary) -> String:
@@ -160,11 +175,11 @@ static func views(districts: Array, x: int, extent: Vector2i) -> Array:
 		var middle := (int(d.x0)+int(d.x1))/2-x
 		if middle < 0 or middle >= extent.x: continue
 		var ground := (int(d.y0)+int(d.y1))/2
-		rows.append([names[d.family]+" · wide",frame.call(Vector2i(middle,ground+60),Vector2i(1280,720))])
+		rows.append([names.get(d.family,str(d.family).capitalize())+" · wide",frame.call(Vector2i(middle,ground+60),Vector2i(1280,720))])
 		var at := Vector2i(middle,ground)
 		for a: Dictionary in d.anchors:
 			if a.kind in ["water","crest","shaft"] and a.x-x >= 0 and a.x-x < extent.x: at = Vector2i(a.x-x,a.y); break
-		rows.append([names[d.family]+" · close",frame.call(at,Vector2i(512,288))])
+		rows.append([names.get(d.family,str(d.family).capitalize())+" · close",frame.call(at,Vector2i(512,288))])
 	return rows
 
 static var _seen := {}       # districts of the recipe last asked for, and which view is up

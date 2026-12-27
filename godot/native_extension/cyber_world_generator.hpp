@@ -46,6 +46,8 @@ public:
     [[nodiscard]] Dictionary begin_chunk(Vector2i coord, const String& diagnostic = String());
     [[nodiscard]] Dictionary advance(std::int64_t cell_budget);
     [[nodiscard]] Dictionary generate_places() const;
+    [[nodiscard]] Dictionary get_places_catalogue(const Dictionary& own = Dictionary()) const;
+    [[nodiscard]] Array get_places_parts() const;
 
 protected:
     static void _bind_methods();

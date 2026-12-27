@@ -4,8 +4,8 @@ PICTURES a folder of lit captures. The project comes from git archive, so nothin
 import hashlib, json, os, shutil, subprocess, sys
 from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
-VIEWS = [('dam-and-street', '1 Waterworks, power and a pit'), ('falling-water', '2 Falling water'), ('inside-the-mountain', '3 Inside the mountain'),
-         ('soft-ground', '4 Soft ground, same seed'), ('town-on-a-bridge', '5 Town on a bridge'), ('ore-hill', '6 Ore hill'), ('under-the-town', '7 Under the town'), ('tidewater', '8 Tidewater')]
+VIEWS = [('breaking-yard', '1 Breaking yard'), ('falling-water', '2 Falling water'), ('inside-the-mountain', '3 Inside the mountain'), ('soft-ground', '4 Soft ground, same seed'),
+         ('ore-hill', '5 Ore hill'), ('town-on-a-bridge', '6 Town on a bridge'), ('salt-coast', '7 Salt coast, a place made in a recipe'), ('older-works', '8 Older works')]
 CMD = '''@echo off
 setlocal DisableDelayedExpansion
 for /f "tokens=1 delims==" %%E in ('set CYBERSAND_ 2^>nul') do set "%%E="
@@ -19,21 +19,24 @@ set "CYBERSAND_SOURCE_REVISION=@REV@"
 set "CYBERSAND_MATERIAL_PUBLICATION=blit"
 start "" "%~dp0player\\Godot_v4.7-stable_win64.exe" --path "%~dp0player\\godot" --rendering-method forward_plus --rendering-driver vulkan --windowed --resolution 1600x900 --log-file "%P%\\game-%RANDOM%.log" -- --lighting @ARGS@
 '''
-START = '''# GEN Places, 27 December 2026
+START = '''# GEN Places, 27 December 2026, third version
 
 Double-click any number. Each map opens lit and paused, about ten seconds after the window. **2**, **3** and **4** are the same seed.
 
 - **Ctrl+K**, then "next view": the whole stretch, then each district wide and close, framed the same way on every map.
 - **Ctrl+K**, then "GEN Places": the form. Over the picture each district has three lists: what it is, how it is built, which period. Your choices stay when you press **New seed**.
-- **P** plays. **Breakable**, in the top bar, lets you blow a facade open and look inside.
-- To edit: pause, **Paint**. **Ctrl+S** saves. Next time the form offers your saved map before a new one.
+- **P** plays. **Breakable**, in the top bar, lets you cut things. In **1**, first take cladding off the machine house on the left, then press **Again** and cut its columns.
+- To edit: pause, **Paint**. **Ctrl+S** saves.
 
-`Pictures` holds lit views, wide and close, and two buildings after a blast. `Recipes` holds the seeds and settings; **Load recipe…** opens them.
+What is built is data now. **7** is a coast that exists only in its recipe (`Recipes/places-salt-coast.json`): own ground, style, service, module and rules. **8** holds the earlier houses, kept as choices. `Catalogue.json` lists every module, setting and rule. The guide is `Modules.md`.
+
+`Pictures` holds matched views before and after, the same map with every light out, and four cuts.
 
 Good to know:
 
 - Nobody has laid out or tested a route. Doors in carrying walls and bulkheads in tunnels are shut: take the leaf out to pass.
-- Maps you saved from the first evaluator still open. Land made now will not join them.
+- The form does not carry a recipe's own kinds of place yet. Opening it on **7** shows an error in its preview; the map is not harmed.
+- Maps you saved before still open. Land made now will not join them.
 - Mark what looks cheap or repeated, with the seed. The rule gets changed, not the map.
 - Everything is saved in `Profile` beside this file.
 
@@ -64,6 +67,7 @@ def main(out, engine, library, pictures):
     put('START HERE.md', START)
     shutil.copytree(pictures, out/'Pictures'); (out/'Recipes').mkdir()
     for f in (REPO/'examples/worldgen').glob('places-*.json'): shutil.copy(f, out/'Recipes')
+    shutil.copy(REPO/'docs/systems/gen-places-modules.md', out/'Modules.md')
     (out/'binding.json').write_text(json.dumps(dict(source=rev, library=sha), indent=1), 'utf8')
     print(out, rev, sha)
 if __name__ == '__main__': main(*sys.argv[1:5])

@@ -8,8 +8,8 @@ Works works_of(const Settings&, const Site& t) {
     Works q{};
     const int L = t.len();
     // Three ways to have water at the top of a bank: hold a valley back, bring it across one, or pump it up from the river.
-    q.form = r.in(0, 2);
-    if (t.form >= 0) q.form = t.form;
+    (void)r.next();
+    q.form = t.shape == "aqueduct" ? 1 : t.shape == "tower" ? 2 : 0;
     q.head = t.top() + 12;
     q.height = r.in(118, 158);
     q.dam = R(L * (q.form == 2 ? r.range(0.10, 0.14) : r.range(0.22, 0.31)));
@@ -39,7 +39,6 @@ Works works_of(const Settings&, const Site& t) {
 }
 void plan_waterworks(const Settings& s, Site& t) {
     const Works q = works_of(s, t);
-    t.form = q.form;
     const bool flip = !t.right;
     const auto world = [&](int u) { return flip ? t.x1 - u : t.x0 + u; };
     std::vector<Ctrl> nat{{0, static_cast<double>(t.top()), 1}, {q.dam * 0.30, q.head - 6.0, 0.5}, {q.dam * 0.62, q.head + q.height * 0.55, 0.5}, {q.dam + 0.0, q.toe - 6.0, 0.2},
@@ -115,9 +114,10 @@ void water_tower(const Kit& k, const Works& q, const Process& pumps, Rng& r) {
     footing(k, u - R(w * 0.36), y, 8, s.slab, s.plinth);
     footing(k, u + R(w * 0.30), y, 8, s.slab, s.plinth);
 }
-void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
-    if (!c.sees(t.x0 - 80, 0, t.len() + 160, kDepth)) return;
-    const Kit k(land, t, c, !t.right);
+void land_basins(const Kit& k, std::vector<Socket>* out) {
+    const Land& land = k.land;
+    const Site& t = k.site;
+    Canvas& c = k.c;
     const Works q = works_of(land.s, t);
     const auto& s = k.s;
     Rng r = k.rng(1);
@@ -226,7 +226,7 @@ void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
             k.p.box(REAR, b.u0 + 10, b.deck + 2, inner1 - b.u0 - 10, b.bed - b.deck, s.era == Era::Masonry ? ink::GLAZE : ink::SOOT);
             for (int u = b.u0 + 34; u < inner1 - 10; u += 40) k.p.box(REAR, u, b.deck, 5, b.bed - b.deck, s.dim);
             k.p.poly(PLAY, {{b.u0 + 10.0, b.bed - 14.0}, {b.u0 + 44.0, b.bed + 1.0}, {b.u0 + 10.0, b.bed + 1.0}}, s.slab).poly(PLAY, {{inner1 + 0.0, b.bed - 9.0}, {inner1 + 0.0, b.bed + 1.0}, {inner1 - 60.0, b.bed + 1.0}}, s.slab);
-            k.p.box(PLAY, b.u0 + w / 2, b.deck - 2, 4, b.bed - b.deck - 14, s.plinth);              // baffle: slows the water, lets the clear part under
+            k.p.box(PLAY, b.u0 + w / 2, b.deck - 2, 4, b.bed - b.deck - 14, s.plinth).box(PLAY, b.u0 + 8, b.deck - 4, inner1 - b.u0 - 6, 3, s.frame);              // baffle: slows the water, lets the clear part under
             pour(k, b.u0 + 10, inner1, b.water, b.bed);
             k.p.box(PLAY, b.u0 - 1, b.deck - 6, 14, 5, s.lip).box(PLAY, inner1 - 3, b.deck - 6, 14, 5, s.lip);
             rail(k, REAR, b.u0 + 12, b.deck - 2, inner1 - b.u0 - 12);
@@ -268,7 +268,7 @@ void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
             h.clad_a = 1 - clad; h.clad_b = 1;
             h.cellars = 1;
             block(k, h, r.next());
-            k.p.box(PLAY, h.u, b.deck, h.w, 1, 0).clear(riser, pump_floor, 30, 9);
+            k.p.clear(riser, pump_floor, 30, 9);
             k.p.box(PLAY, riser, pump_floor, 30, 2, ink::GRATE);
             const int tall = r.in(190, 250);
             chimney(k, b.u0 - 14 + (i > 0 ? 0 : 30), b.deck - q.drop, tall, 26, r.next());
@@ -290,4 +290,9 @@ void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
         for (int u = q.river1; u < t.len(); u += 30) { Rng h = k.rng(6, u); if (gentle(land, k.x(u)) && h.chance(0.7)) tree(c, REAR, k.x(u), k.natural(u) + 2, 50, 104, h.next(), ink::CHAR, ink::MOSSD, ink::MOSS); }
         for (int u = 6; u < (q.form == 0 ? q.dam / 3 : q.form == 2 ? q.dam - 70 : 0); u += 30) { Rng h = k.rng(7, u); if (gentle(land, k.x(u)) && h.chance(0.7)) tree(c, REAR, k.x(u), k.natural(u) + 2, 50, 110, h.next(), ink::CHAR, ink::MOSSD, ink::MOSS); }
     }
+    for (const auto& b : q.units) if (b.kind == Unit::Settle) offer(out, "span", Up, b.u0 - 30, b.deck - 6, b.u1 - (k.s.era == Era::Masonry ? 26 : 20) + 40, b.deck - 6, {"basin"});
+    offer(out, "water", Up, q.river0 + 64, q.river, q.river1 - 20, q.river, {"river"}, 0, 44);
+    offer(out, "slope", Up, q.river1 + 10, q.river, t.len() - 8, q.river, {"far"});
+    if (q.form != 1) offer(out, "slope", Up, 8, q.head, q.form == 0 ? q.dam / 3 : q.dam - 70, q.head, {"crest"});
 }
+void end_basins(const Kit& k) { const Works q = works_of(k.land.s, k.site); tide(k, q.river0 - 14, k.site.len(), q.river); }

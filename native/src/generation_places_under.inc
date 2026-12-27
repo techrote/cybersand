@@ -54,7 +54,7 @@ void tube(const Kit& k, const Path& p, int d, Use use, uint64_t seed) {
     bool loose = false;
     // A long bore cuts the ground above it from the ground below. Every two hundred cells or so something is left across it:
     // a pillar in an old working, elsewhere a bulkhead with a flood door. They carry, and they are easily taken out again.
-    const int doors = (b - a) / 210, thick = use == Use::Old ? 22 : 14;
+    const int doors = std::max(b - a > 70 ? 1 : 0, (b - a) / 210), thick = use == Use::Old ? 22 : 14;
     const auto shut = [&](int u) { for (int i = 0; i < doors; ++i) { const int at = a + (b - a) * (2 * i + 1) / (2 * doors) + static_cast<int>(hash(seed, i, 0, 118) % 41) - 20; if (u >= at - thick / 2 && u < at + thick / 2) return u - at + thick / 2; } return -1; };
     for (int u = a; u < b; ++u) {
         if (const int in = shut(u); in >= 0) {
@@ -317,7 +317,7 @@ void rotunda(const Kit& k, int u, int w, int top, int storeys, int height, uint6
         for (int i = 0; i < 11; ++i) {
             const double v = -1 + (2.0 * i + 1) / 11, x = v * (1.5 - 0.5 * v * v), dw = 15 * std::sqrt(1 - x * x) + 2;
             const int c = u + w / 2 + R(x * w / 2);
-            if (dw > 5) window(k, REAR, c - R(dw / 2), y - height + 15, R(dw), height - 19, hash(seed, i, q, 110) % 7 == 0 ? ink::LIT : hash(seed, i, q, 110) % 3 == 0 ? ink::AMBER : ink::PANE);
+            if (dw > 5) window(k, REAR, c - R(dw / 2), y - height + 15, R(dw), height - 19, hash(seed, i, q, 110) % 11 == 0 ? ink::LIT : hash(seed, i, q, 110) % 5 == 0 ? ink::AMBER : hash(seed, i, q, 110) % 5 == 1 ? ink::RUST : ink::PANE);
         }
         if (q + 1 == storeys) break;
         const int ledge = r.in(20, 30);

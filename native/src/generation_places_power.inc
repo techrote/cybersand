@@ -1,34 +1,28 @@
 // Falling water made useful. The height of a cliff is the whole point: water is gathered on top, brought to the edge,
 // and dropped in steel to a long hall at the foot. Where the cliff is sound the drop and the hall go inside it.
 struct Fall { int brow, foot, top, floor, hall0, hall1, river0, river, basin0, basin1, pipes, form; bool inside; };
-Fall fall_of(const Settings& s, const Site& t) {
+Fall fall_of(const Settings&, const Site& t) {
     Rng r(hash(t.seed, 0, 0, 210));
     Fall q{};
     const int L = t.len();
-    q.brow = R(L * r.range(0.30, 0.42));
-    q.foot = q.brow + r.in(110, 190);
+    q.brow = R(L * given(t, "brow", r.range(0.30, 0.42)));
+    q.foot = q.brow + R(given(t, "run", r.in(110, 190)));
     q.top = t.top() + 10;
     q.floor = t.toe() - r.in(2, 26);
-    q.pipes = r.in(2, 4);
+    q.pipes = R(given(t, "pipes", r.in(2, 4)));
     q.river0 = R(L * r.range(0.80, 0.86));
     q.hall0 = q.foot + r.in(26, 50); q.hall1 = q.river0 - r.in(16, 30);
     q.river = q.floor + 34;
-    q.basin1 = q.brow - r.in(60, 90); q.basin0 = std::max(60, q.basin1 - r.in(170, 260));
-    const Lay lay{const_cast<Site&>(t), !t.right};
-    double sum = 0;
-    for (int i = 0; i < 24; ++i) sum += soundness(bed_paint(geo_of(s), lay.x(q.brow - 160 + i * 14), q.floor - 60 - i % 5 * 34));
-    // 0: steel down the face. 1: through the rock, wherever the rock is fit for it. 2: an old small station half way, and the
-    // one that replaced it at the foot. 3: the lake is held at the very edge, and what is not wanted goes down a stair.
-    q.form = r.in(0, 3);
-    if (sum / 24 > 0.55 && r.chance(0.7)) q.form = 1; else if (q.form == 1) q.form = 0;
-    if (t.form >= 0) q.form = t.form;
+    q.basin1 = q.brow - r.in(60, 90); q.basin0 = std::max(60, q.basin1 - R(given(t, "lake", r.in(170, 260))));
+    // 0: steel down the face. 1: through the rock. 2: an older station half way down. 3: the lake is held at the very edge, and
+    // what is not wanted goes down a stair.
+    q.form = t.shape == "mountain" ? 1 : t.shape == "ledge" ? 2 : t.shape == "stair" ? 3 : 0;
     q.inside = q.form == 1;
     if (q.form == 3) { q.basin1 = q.brow - 34; q.basin0 = std::max(60, q.basin1 - r.in(240, 340)); }
     return q;
 }
 void plan_power(const Settings& s, Site& t) {
     const Fall q = fall_of(s, t);
-    t.form = q.form;
     const Lay lay{t, !t.right};
     const double L = t.len();
     lay.natural({{0, static_cast<double>(t.top()), 1}, {q.basin0 - 30.0, q.top - 3.0, 0.4}, {q.brow - 24.0, q.top + 0.0, 0.3}, {q.brow + 14.0, q.top + 26.0, 0.6}, {q.foot - 26.0, q.floor - 40.0, 0.9}, {q.foot + 14.0, q.floor + 2.0, 0.3},
@@ -47,9 +41,10 @@ void penstock(const Kit& k, int q, double x0, double y0, double x1, double y1, d
     const double n = std::sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0)), nx = -(y1 - y0) / n, ny = (x1 - x0) / n;
     for (double v = 20; v < n - 8; v += 31) { const double x = mixd(x0, x1, v / n), y = mixd(y0, y1, v / n), e = d / 2 + 2; k.p.line(q == PLAY ? PLAY : q, x - nx * e, y - ny * e, x + nx * (q == PLAY ? 1 - d / 2 : e), y + ny * (q == PLAY ? 1 - d / 2 : e), 3, ink::OXIDE); if (q == PLAY) k.p.box(PLAY, R(x + nx * (d / 2 + 5)) - 7, R(y + ny * (d / 2 + 5)) - 6, 14, 13, k.s.plinth); }
 }
-void draw_power(const Land& land, const Site& t, Canvas& c) {
-    if (!c.sees(t.x0 - 80, 0, t.len() + 160, kDepth)) return;
-    const Kit k(land, t, c, !t.right);
+// The lake, the way down and the river. The houses at the top, on the face and at the foot are other modules' business.
+void land_cliff(const Kit& k, std::vector<Socket>* out) {
+    const Land& land = k.land;
+    const Site& t = k.site;
     const Fall q = fall_of(land.s, t);
     const auto& s = k.s;
     Rng r = k.rng(1);
@@ -61,26 +56,12 @@ void draw_power(const Land& land, const Site& t, Canvas& c) {
     k.p.box(PLAY, q.basin0 - 17, q.top - 8, 20, 5, s.hold_cap).box(PLAY, q.basin1 - 3, q.top - 8, 20, 5, s.hold_cap);
     ground_line(k, q.basin0 - 6, bed + 12, 6); ground_line(k, q.basin1 + 6, bed + 12, 6);
     {   // the feeder that fills it, off the high ground
-        const int f = head - 2;
+        const int f = bed - 3;                                             // it comes in under water, deep enough to have ground over it
         tube(k, {0, f - 8.0, q.basin0 - 13.0, f + 2.0, 0}, 26, Use::Water, r.next());
-        k.p.clear(q.basin0 - 14, f - 22, 14, 22);
+        k.p.box(PLAY, q.basin0 - 14, f - 24, 8, 24, ink::RUST).box(PLAY, q.basin0 - 11, f - 24, 1, 24, ink::SCORED).box(PLAY, q.basin0 - 16, f - 27, 12, 4, s.hold_cap);      // shut: the lake is as full as it goes
     }
-    // Screen house at the lip, and the gates below it.
-    const int g0 = q.basin1 + 14, gw = q.brow - 12 - g0;
-    if (q.form != 3) {
-        Block h{};
-        h.u = g0; h.w = std::max(44, gw); h.floor = q.top; h.storeys = 2; h.hall = 2; h.height = 40; h.bay = 24; h.clad_b = r.chance(0.5) ? 1 : 0.5; h.roof = s.era == Era::Concrete ? Roof::Flat : Roof::Mansard; h.rooms.fill(Room::Pumps);
-        block(k, h, r.next());
-    }
-    {   // surge tower: when the turbines shut, the water in the pipes has to go somewhere
-        const int u = q.basin1 - 24, h = r.in(130, 190), w = 38, y = q.top;
-        const P skin = s.era == Era::Masonry ? ink::RUST : s.era == Era::Civic ? ink::LIME : ink::BOARD;
-        for (const int e : {-16, 0, 16}) k.p.line(REAR, u + e * 1.2, y + 14, u + e, y - h + 56, 5, s.frame);
-        for (int v = y - 10; v > y - h + 64; v -= 32) k.p.line(REAR, u - 19, v, u + 19, v - 30, 1, s.brace).line(REAR, u + 19, v, u - 19, v - 30, 1, s.brace);
-        k.p.box(REAR, u - 4, y - h + 56, 8, h - 46, ink::BARE).box(REAR, u - w / 2, y - h, w, 58, skin).box(REAR, u + w / 5, y - h, w * 3 / 10, 58, ink::SOOT);
-        for (int v = y - h + 9; v < y - h + 56; v += 15) k.p.box(REAR, u - w / 2 - 2, v, w + 4, 3, s.trim);
-        k.p.arc(REAR, u, y - h, w / 2.0 + 2, 11, 0, s.roof, -1, 0).box(REAR, u - 1, y - h - 26, 2, 16, ink::IRON);
-    }
+    if (q.form != 3) offer(out, "ground", Up, q.basin1 + 14, q.top, std::max(q.basin1 + 76, q.brow - 8), q.top, {"brow"});
+    offer(out, "water", Up, q.basin0 + 8, q.top - 2, q.basin1 - 6, q.top - 2, {"lake"}, 0, bed - q.top + 2);
     const double x0 = q.brow - 26, y0 = q.top + 24;
     const int hall_w = q.hall1 - q.hall0;
     if (q.inside) {
@@ -110,19 +91,17 @@ void draw_power(const Land& land, const Site& t, Canvas& c) {
     {
         const int n = q.inside || q.form == 3 ? 1 : q.pipes;
         for (int i = n - 1; i >= 0; --i) {
-            const double off = i * 15.0;
-            penstock(k, i == 0 && q.form != 3 ? PLAY : REAR, x0 - off * 0.4, y0 - 4 + off * 0.2, q.foot + 16 + off, q.floor - 10, i == 0 ? 17 : 13);
+            const double off = i * 24.0;
+            penstock(k, i == 0 && q.form != 3 ? PLAY : REAR, x0 - off * 0.4, y0 - 4 + off * 0.2, q.foot + 16 + off, q.floor - 15, i == 0 ? 27 : 18);
             if (i == 0) k.p.box(PLAY, q.brow - 34, q.top + 12, 22, 26, s.slab);
         }
         if (q.form == 2) {                                              // the first station, still turning over on its ledge
             const Kit old = k.in_era(r.next(), 1.0);
             const int u = (q.brow + q.foot) / 2 - 16, y = (q.top + q.floor) / 2 + 14;
-            Block h{};
-            h.u = u; h.w = 82; h.floor = y; h.storeys = 2; h.hall = 2; h.height = 36; h.bay = 27; h.roof = any_roof(old, r); h.rise = 16; h.clad_b = r.chance(0.5) ? 1 : 0.6; h.rooms.fill(Room::Turbine);
             retaining(old, u + 90, y, k.natural(u + 100) + 8, r.next());
-            block(old, h, r.next());
+            offer(out, "ground", Up, u - 4, y, u + 88, y, {"ledge"});
         }
-        k.p.box(PLAY, q.foot + 6, q.floor - 12, q.hall0 - q.foot + 10, 13, ink::BARE).clear(q.foot + 6, q.floor - 9, q.hall0 - q.foot + 10, 7).box(REAR, q.foot + 6, q.floor - 9, q.hall0 - q.foot + 10, 7, ink::BASALT);
+        k.p.box(PLAY, q.foot + 6, q.floor - 28, q.hall0 - q.foot + 10, 27, ink::BARE).clear(q.foot + 6, q.floor - 24, q.hall0 - q.foot + 10, 19).box(REAR, q.foot + 6, q.floor - 24, q.hall0 - q.foot + 10, 19, ink::BASALT).box(PLAY, q.foot + 20, q.floor - 31, 5, 33, ink::OXIDE);
         // A stair and a rope railway beside the pipes: everything heavy went down this way once.
         for (int v = 0; v < 40; ++v) { const double a = v / 40.0; k.p.box(REAR, R(mixd(q.brow - 6, q.foot + 60, a)), R(mixd(q.top + 2, q.floor - 6, a)) - 4, 8, 2, ink::OAK); }
         k.p.line(REAR, q.brow - 6, q.top - 5, q.foot + 62, q.floor - 14, 1, s.accent);
@@ -130,41 +109,19 @@ void draw_power(const Land& land, const Site& t, Canvas& c) {
         const int cu = R(mixd(q.brow - 6, q.foot + 60, at)), cy = R(mixd(q.top + 2, q.floor - 6, at)) - 6;
         k.p.box(REAR, cu - 14, cy - 24, 28, 22, s.accent).box(REAR, cu - 11, cy - 20, 9, 11, ink::LIT).box(REAR, cu + 2, cy - 20, 9, 11, ink::LIT).box(REAR, cu - 16, cy - 27, 32, 4, s.roof);
     }
-    // The hall. As long as the river bank allows, one bay to a machine, and tall enough to lift a rotor over its neighbour.
-    if (hall_w > 120) {
-        Brief b{};
-        const int tower = std::min(70, hall_w / 5);
-        b.u = q.hall0; b.w = hall_w - tower; b.floor = q.floor; b.height = r.in(42, 50); b.storeys = r.in(3, 4); b.bay = s.era == Era::Concrete ? 56 : 42;
-        const double clad = clamp01(land.s.cladding * 1.2);
-        const bool west = r.chance(0.5);
-        b.clad_a = west ? 0 : 1 - clad; b.clad_b = b.clad_a + clad;
-        b.rooms.fill(Room::Turbine); b.great = q.inside ? Room::Work : Room::Turbine;
-        Block h = block_of(b);
-        h.hall = h.storeys; h.cellars = 1; h.roof = s.era == Era::Masonry ? Roof::Lantern : s.era == Era::Civic ? Roof::Barrel : Roof::Shells;
-        block(k, h, r.next());
-        Block e{};                                                                                     // offices and switchgear in a tower at one end
-        e.u = q.hall0 + b.w; e.w = tower; e.floor = q.floor; e.height = 44; e.storeys = b.storeys + r.in(1, 2); e.bay = tower / 2; e.clad_b = 1; e.roof = s.era == Era::Civic ? Roof::Dome : s.era == Era::Masonry ? Roof::Mansard : Roof::Flat; e.join_a = true;
-        e.rooms.fill(Room::Office); e.rooms[0] = Room::Switch; e.rooms[1] = Room::Switch;
-        block(k, e, r.next());
-        // draught tubes under every other bay, and the race that takes the water away
+    if (hall_w > 120) {                                                // the race that takes the water away runs under whatever stands at the foot
         const int race = q.floor + 60;
         k.p.box(PLAY, q.hall0 + 8, race, q.river0 - q.hall0 - 4, 30, s.slab).clear(q.hall0 + 16, race + 4, q.river0 - q.hall0 - 8, 20).box(REAR, q.hall0 + 16, race + 4, q.river0 - q.hall0 - 8, 20, ink::BASALT);
-        if (wet) k.p.box(PLAY, q.hall0 + 16, race + 4, q.river0 - q.hall0 - 8, 20, ink::WATER, Wet);
-        for (int i = 0; i < bays(h); i += 2) { const int u = (grid(h, i) + grid(h, i + 1)) / 2; k.p.poly(REAR, {{u - 7.0, q.floor + 8.0}, {u + 7.0, q.floor + 8.0}, {u + 15.0, race + 6.0}, {u - 5.0, race + 6.0}}, ink::BARE); }
+        for (int u = q.hall0 + 84; u < q.hall1 - 30; u += 88) k.p.box(PLAY, u, race + 4, 12, 20, s.slab);
+        if (wet) pour(k, q.hall0 + 16, q.river0 + 8, race + 4, race + 24);
+        k.gives(Flow::Water, q.hall0 + 6, q.floor - 34);
     }
-    retaining(k, q.river0, q.floor, q.river + 38, r.next());
+    offer(out, "ground", Up, q.hall0, q.floor, q.hall1, q.floor, {"toe"});
+    retaining(k, q.river0, q.floor, q.river + 38, r.next(), hall_w <= 120);
     if (wet) k.p.clear(q.river0 - 34, q.floor + 64, 34, 20).box(REAR, q.river0 - 34, q.floor + 64, 34, 20, ink::BASALT).box(PLAY, q.river0 - 34, q.floor + 64, 34, 20, ink::WATER, Wet);
     lake(k, q.river0, L, q.river);
-    // Power leaves the way the water came: up, over the brow and away.
-    {
-        const int y = q.floor, sy = q.hall1 - 60;
-        int pu = 40, py = k.finished(40) - 128, last_u = pu, last_y = py;
-        pylon(k, pu, k.finished(pu), 128);
-        for (const int u : {q.basin0 - 44, q.brow - 44}) if (u > last_u + 90) { const int e = k.finished(u), h = r.in(120, 150); pylon(k, u, e, h); wires(k, last_u, last_y, u, e - h); last_u = u; last_y = e - h; }
-        wires(k, last_u, last_y, sy, y - 290);
-        (void)pu; (void)py;
-    }
-    fringe(k, 14, q.basin0 - 60, r.next());
-    fringe(k, R(L * 0.955), L - 8, r.next());
-    for (int i = 0; i < 5; ++i) { const int u = r.in(q.brow + 20, q.foot - 10), h = r.in(18, 36); tree(c, REAR, k.x(u), k.natural(u) + 3, h, h + 8, r.next(), ink::CHAR, ink::MOSSD, ink::MOSS); }
+    offer(out, "slope", Up, 14, q.top, q.basin0 - 40, q.top, {"plateau"}); offer(out, "slope", Up, R(L * 0.955), q.river, L - 8, q.river, {"far"});
+    if (q.form != 3) offer(out, "slope", Up, q.brow + 26, (q.top + q.floor) / 2, q.foot - 26, (q.top + q.floor) / 2, {"face"});
+    offer(out, "water", Up, q.river0 + 64, q.river, R(L * 0.93), q.river, {"river"}, 0, 38);
 }
+void end_cliff(const Kit& k) { const Fall q = fall_of(k.land.s, k.site); tide(k, q.river0 - 14, k.site.len(), q.river); }

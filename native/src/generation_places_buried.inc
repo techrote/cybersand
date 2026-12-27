@@ -20,7 +20,7 @@ Dig dig_of(const Settings& s, const Site& t) {
     if (rock < 190) q.form = roll < 0.65 ? Dug::Rooms : Dug::Well;
     else if (rock < 300) q.form = roll < 0.35 ? Dug::Court : roll < 0.65 ? Dug::Well : roll < 0.85 ? Dug::Box : Dug::Rooms;
     else q.form = roll < 0.45 ? Dug::Box : roll < 0.8 ? Dug::Court : Dug::Well;
-    if (t.form >= 0) q.form = static_cast<Dug>(t.form);
+    q.form = t.shape == "box" ? Dug::Box : t.shape == "court" ? Dug::Court : t.shape == "well" ? Dug::Well : Dug::Rooms;
     const int c = R(L * r.range(0.34, 0.66));
     q.levels = r.in(2, 4); q.height = r.in(46, 58);
     q.w = q.form == Dug::Box ? R(L * r.range(0.36, 0.62)) : q.form == Dug::Court ? R(L * r.range(0.42, 0.60)) : q.form == Dug::Well ? r.in(150, 240) : R(L * r.range(0.30, 0.5));
@@ -36,7 +36,6 @@ Dig dig_of(const Settings& s, const Site& t) {
 }
 void plan_buried(const Settings& s, Site& t) {
     const Dig q = dig_of(s, t);
-    t.form = static_cast<int>(q.form);
     const auto a = static_cast<double>(t.x0), b = static_cast<double>(t.x1), L = b - a;
     t.nat = {{a, static_cast<double>(t.y0), 1}, {a + L * 0.10, q.street - 5.0, 0.35}, {a + L * 0.9, q.street - 5.0, 0.35}, {b, static_cast<double>(t.y1), 1}};
     const Lay lay{t, !t.right};
@@ -63,39 +62,10 @@ void under_street(const Kit& k, int a, int b, int street, int no0, int no1, int 
     }
     k.p.box(PLAY, a, street, b - a, 4, ink::ASPHALT).box(PLAY, a, street + 4, b - a, 5, ink::COBBLE);
 }
-// Houses along a street. `high` is where they stand tallest; `most` how many storeys that is.
-void street_row(const Kit& k, int a, int b, int street, int no0, int no1, int high, int most, std::initializer_list<Mass> masses, int roof0 = 0, int roof1 = 0) {
-    const std::vector<Mass> kinds(masses);
-    int before = -1;
-    for (int u = a + 24; u < b - 70;) {
-        Rng h = k.rng(3, u);
-        int w = h.in(96, 250);
-        const bool open = h.chance(0.14);
-        if (u + w > b - 16) w = b - 16 - u;
-        if (u < no1 + 30 && u + w > no0 - 30) { if (no0 - 30 - u > 90) w = no0 - 30 - u; else { u = no1 + 30; continue; } }
-        const int away = std::abs(u + w / 2 - high), storeys = std::clamp(most - away / 170 + h.in(-1, 1), 1, most);
-        if (open) { for (int e = u + 24; e < u + w - 10; e += 58) lamp_post(k, e, street, 48); if (w > 110) tree(k.c, REAR, k.x(u + w / 2), street + 1, 52, 84, h.next(), ink::CHAR, ink::MOSSD, ink::MOSS); }
-        else {
-            int pick = static_cast<int>(h.next() % kinds.size());
-            if (pick == before) pick = (pick + 1) % static_cast<int>(kinds.size());                        // no two alike side by side
-            before = pick;
-            Brief q{};
-            q.u = u; q.w = w; q.floor = street; q.storeys = storeys; q.height = h.in(42, 50); q.bay = k.s.era == Era::Concrete ? h.in(46, 60) : h.in(34, 44);
-            const double clad = clamp01(k.land.s.cladding * h.range(0.7, 1.7));
-            q.clad_a = h.chance(0.5) ? 0 : 1 - clad; q.clad_b = q.clad_a + clad;
-            for (auto& m : q.rooms) m = small_use(h);
-            q.great = great_use(h);
-            const bool over = u + w > roof0 && u < roof1;                                                   // on the box itself: its columns are the footings
-            q.cellars = h.chance(0.3) && !over ? 1 : 0; q.footings = !over;
-            const Kit own = k.in_era(h.next(), 0.35);
-            mass(own, q, kinds[static_cast<std::size_t>(pick)], h.next());
-        }
-        u += w + (h.chance(0.55) ? 3 : h.in(18, 46));
-    }
-}
-void draw_buried(const Land& land, const Site& t, Canvas& c) {
-    if (!c.sees(t.x0 - 80, 0, t.len() + 160, kDepth)) return;
-    const Kit k(land, t, c, !t.right);
+void land_dug(const Kit& k, std::vector<Socket>* out) {
+    const Land& land = k.land;
+    const Site& t = k.site;
+    [[maybe_unused]] Canvas& c = k.c;
     const Dig q = dig_of(land.s, t);
     const auto& s = k.s;
     Rng r = k.rng(1);
@@ -173,6 +143,10 @@ void draw_buried(const Land& land, const Site& t, Canvas& c) {
             k.p.clear(a, q.street - 2, w, down - q.street + 2).box(REAR, a, q.street, w, down - q.street, s.dim);
             for (int y = q.street + 14; y < down - 20; y += 30) k.p.box(REAR, a, y, w, 3, s.trim).box(REAR, a + 6, y + 8, w - 12, 15, y / 30 % 3 ? ink::AMBER : ink::LIT);
             k.p.box(PLAY, a - 6, q.street - 6, 6, first - q.street + 18, s.slab).box(PLAY, a + w, q.street - 6, 6, first - q.street + 18, s.slab);
+            for (const int e : {a - 6, a + w}) {                                                            // every floor that ends at the light ends on a column
+                k.p.box(PLAY, e, first + 12, 6, down - first - 10, s.frame).box(PLAY, e, first + 12, 2, down - first - 10, ink::SCORED);
+                for (int f = 0; f < q.levels && top + (f + 1) * fh <= down + 4; ++f) leaf(k, e, 6, top + (f + 1) * fh - 1);
+            }
             k.p.arc(PLAY, a + w / 2.0, q.street - 6, w / 2.0 + 7, 26, 4, s.frame, -1, 0).arc(REAR, a + w / 2.0, q.street - 6, w / 2.0 + 3, 22, 0, ink::FLUTE, -1, 0);
         }
     }
@@ -239,16 +213,21 @@ void draw_buried(const Land& land, const Site& t, Canvas& c) {
     {   // what stands over the shaft tells from far off that there is something below
         Block h{};
         h.u = q.riser - 18; h.w = 70; h.floor = q.street; h.storeys = q.form == Dug::Well || q.form == Dug::Court ? 2 : r.in(2, 4); h.height = 50; h.bay = 35; h.clad_b = 1; h.footings = false;
-        h.roof = s.era == Era::Civic ? Roof::Dome : s.era == Era::Masonry ? Roof::Mansard : Roof::Flat;
+        h.roof = any_roof(k, r); h.rise = 16;
         h.rooms.fill(Room::Pipes); h.rooms[0] = Room::Stair;
         block(k, h, r.next());
         k.p.clear(q.riser, q.street, 34, 9).box(PLAY, q.riser, q.street, 34, 2, ink::GRATE);
         if (s.era == Era::Concrete) { const int top = block_top(h); k.p.poly(REAR, {{h.u + 14.0, top - 6.0}, {h.u + 22.0, top - 74.0}, {h.u + 48.0, top - 74.0}, {h.u + 56.0, top - 6.0}}, s.wall).box(REAR, h.u + 18, top - 80, 34, 7, s.cap); for (int i = 0; i < 4; ++i) k.p.box(REAR, h.u + 25 + i * 6, top - 68, 3, 40, ink::MATTE); }
     }
     const int no0 = q.form == Dug::Rooms ? q.riser - 18 : std::min(u0, q.riser - 18), no1 = q.form == Dug::Rooms ? q.riser + 52 : std::max(u1, q.riser + 52);
-    // A box carries houses on its roof. The other ways of digging leave the sky open, and the town stands back from the edge.
-    const int most = r.in(2, 6), peak = r.in(q.a, q.b);
-    if (q.form == Dug::Box) street_row(k, q.a, q.b, q.street, q.riser - 18, q.riser + 52, peak, most, {Mass::Podium, Mass::Court, Mass::Slab, Mass::Bridge}, u0 - 12, u1 + 12);
-    else if (q.form == Dug::Rooms) street_row(k, q.a, q.b, q.street, no0, no1, peak, std::max(2, most - 2), {Mass::Nave, Mass::Row, Mass::Court, Mass::Slab});
-    else street_row(k, q.a, q.b, q.street, no0, no1, q.form == Dug::Well ? q.a : q.b, std::max(3, most), {Mass::Steps, Mass::Row, Mass::Stilts, Mass::Podium});
+    // A box carries whatever is built on its roof. The other ways of digging leave the sky open, and the street stands back from the edge.
+    if (q.form == Dug::Box) {
+        const int r0 = q.riser - 48, r1 = q.riser + 82;
+        for (const auto& [l, e, role] : {std::tuple{q.a + 24, u0 - 14, "ground"}, std::tuple{u0 - 10, u1 + 10, "deck"}, std::tuple{u1 + 14, q.b - 16, "ground"}}) {
+            if (r0 > l && r0 < e) offer(out, role, Up, l, q.street, r0, q.street, {"street"});
+            if (r1 > l && r1 < e) offer(out, role, Up, r1, q.street, e, q.street, {"street"});
+            if (r1 <= l || r0 >= e) offer(out, role, Up, l, q.street, e, q.street, {"street"});
+        }
+    } else { offer(out, "ground", Up, q.a + 24, q.street, no0 - 30, q.street, {"street"}); offer(out, "ground", Up, no1 + 30, q.street, q.b - 16, q.street, {"street"}); }
+    offer(out, "slope", Up, 8, q.street, q.a - 10, q.street, {"edge"}); offer(out, "slope", Up, q.b + 10, q.street, k.site.len() - 8, q.street, {"edge"});
 }

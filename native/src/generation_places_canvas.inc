@@ -11,7 +11,7 @@ constexpr P TURF = 56, EARTH = 109, CLAY = 103, HEARTH = 204, CHALK = 99, GYPSUM
     FACET = look(40, 16), DEEP = look(40, 17), DRESS = look(40, 18), GABION = 112, COBBLE = 41, MOSSCOB = 42, OBSIDIAN = 101,
     PEAT = 202, WATER = 3, MOSS = 97, MOSSD = look(97, 22), MOSSF = look(97, 23), MOSSDRY = look(97, 24);
 // masonry
-constexpr P BRICK = 57, RED = 43, KILN = look(57, 8), LIME = look(57, 9), GLAZE = look(57, 10), FIREBRICK = 104, PLASTER = 44,
+constexpr P BRICK = 57, BLUE = 38, RED = 43, KILN = look(57, 8), LIME = look(57, 9), GLAZE = look(57, 10), FIREBRICK = 104, PLASTER = 44,
     TILE = 70, TERRAZZO = 111, SLATE = 49, MARBLE = 98;
 // concrete
 constexpr P CONC = 58, SOOT = look(58, 1), PALE = look(58, 2), BOARD = look(58, 4), ASPHALT = 59;
@@ -70,7 +70,8 @@ struct Rng {
 };
 
 // What a Play cell is, so later passes can dress ground without touching a building and the reverse.
-enum Tag : std::uint8_t { Air, Ground, Fill, Built, Wet };
+// Built carries. Skin only covers: take it off and whatever it hid is still held up.
+enum Tag : std::uint8_t { Air, Ground, Fill, Built, Wet, Skin };
 struct Pt { double x, y; };
 constexpr int PLAY = 0, REAR = 1, MID = 2, FAR = 3;
 
@@ -78,6 +79,8 @@ struct Canvas {
     int x0, y0, w, h;
     std::array<std::vector<P>, kPlanes> a;
     std::vector<std::uint8_t> tag;
+    bool skin = false;                                 // while set, what would be Built is Skin
+    bool into = false;                                 // while set, only open space is filled, and never right up to what is above it
     explicit Canvas(const RectI64& r) : x0(static_cast<int>(r.x)), y0(static_cast<int>(r.y)),
         w(static_cast<int>(r.width)), h(static_cast<int>(r.height)) {
         const auto n = static_cast<std::size_t>(w) * static_cast<std::size_t>(h);
@@ -93,6 +96,16 @@ struct Canvas {
         const int l = std::max(x, x0), r = std::min(x + bw, x0 + w), top = std::max(y, y0), b = std::min(y + bh, y0 + h);
         if (l >= r || top >= b) return *this;
         auto& plane = a[static_cast<std::size_t>(p)];
+        if (skin && t == Built) t = Skin;
+        if (into && p == PLAY && v != 0) {
+            // Weight takes the shortest way down. A filling that touched the arch over it would carry the arch, so it stops two short.
+            for (int q = top; q < b; ++q) for (int c = l; c < r; ++c) {
+                const auto i = at(c, q);
+                const auto bears = [&](int up) { return q - up >= y0 && tag[at(c, q - up)] == Built; };
+                if ((tag[i] == Air || tag[i] == Skin) && !bears(1) && !bears(2)) { plane[i] = v; tag[i] = Skin; }
+            }
+            return *this;
+        }
         for (int q = top; q < b; ++q) {
             const auto i = static_cast<std::ptrdiff_t>(at(l, q));
             std::fill_n(plane.begin() + i, r - l, v);
@@ -105,6 +118,21 @@ struct Canvas {
         const int l = std::max(x, x0), r = std::min(x + bw, x0 + w), top = std::max(y, y0), b = std::min(y + bh, y0 + h);
         for (int q = top; q < b; ++q) for (int c = l; c < r; ++c) { const auto i = at(c, q); f(c, q, a[static_cast<std::size_t>(p)][i], tag[i]); }
     }
+};
+
+struct Filling {                                       // everything drawn while this lives fills an opening
+    Canvas& c;
+    explicit Filling(Canvas& canvas) : c(canvas) { c.into = true; }
+    ~Filling() { c.into = false; }
+    Filling(const Filling&) = delete;
+    Filling& operator=(const Filling&) = delete;
+};
+struct Covering {                                      // everything drawn while this lives is cladding
+    Canvas& c; bool was;
+    explicit Covering(Canvas& canvas) : c(canvas), was(canvas.skin) { c.skin = true; }
+    ~Covering() { c.skin = was; }
+    Covering(const Covering&) = delete;
+    Covering& operator=(const Covering&) = delete;
 };
 
 // Draws in a district's own coordinates. A mirrored district is drawn by the same rules.
@@ -170,6 +198,15 @@ struct Pen {
     }
     const Pen& disc(int p, double cx, double cy, double r, P v) const { return arc(p, cx, cy, r, r, 0, v); }
     const Pen& ring(int p, double cx, double cy, double r, double t, P v) const { return arc(p, cx, cy, r, r, t, v); }
+    // Dirt runs. It starts under a ledge at (u, y), goes straight down as far as there was water to carry it, and thins out.
+    const Pen& runs(int p, int u, int y, int w, int h, std::initializer_list<P> from, P to, double share, uint64_t seed) const {
+        c->each(p, flip ? ox - u - w : ox + u, y, w, h, [&](int x, int q, P& v, std::uint8_t&) {
+            if (std::find(from.begin(), from.end(), v) == from.end()) return;
+            const double much = noise1(seed, x, 26, 78) * 0.5 + unit(hash(seed, fdiv(x, 2), 0, 79)) - 1.12 + share * 1.3;
+            if (much > 0 && q - y < h * std::min(1.0, much * 1.7) - static_cast<double>(hash(seed, x, q, 80) % 7)) v = to;
+        });
+        return *this;
+    }
     // Repaint cells of one value where noise allows it: wear that respects what is there.
     const Pen& stain(int p, int u, int y, int w, int h, std::initializer_list<P> from, P to, double share, uint64_t seed, double sx, double sy) const {
         c->each(p, flip ? ox - u - w : ox + u, y, w, h, [&](int x, int q, P& v, std::uint8_t&) {

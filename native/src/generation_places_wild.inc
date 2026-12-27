@@ -6,7 +6,7 @@ Country country_of(const Settings& s, const Site& t) {
     Country q{};
     const int L = t.len();
     q.form = r.in(0, 2);
-    if (t.form >= 0) q.form = t.form;
+    q.form = t.shape == "quarry" ? 1 : t.shape == "crag" ? 2 : 0;
     const int half = R(L * r.range(0.15, 0.21)), mid = R(L * r.range(0.44, 0.56));
     q.a = mid - half; q.b = mid + half;
     q.rim = std::min(t.top() + 20, (t.y0 + t.y1) / 2);
@@ -16,7 +16,6 @@ Country country_of(const Settings& s, const Site& t) {
 }
 void plan_wild(const Settings& s, Site& t) {
     const Country q = country_of(s, t);
-    t.form = q.form;
     const bool flip = !t.right;
     const auto world = [&](int u) { return static_cast<double>(flip ? t.x1 - u : t.x0 + u); };
     const double L = t.len(), e0 = flip ? t.y1 : t.y0, e1 = flip ? t.y0 : t.y1;
@@ -35,9 +34,10 @@ void plan_wild(const Settings& s, Site& t) {
     }
     t.anchors = {{"crest", R(world(q.form == 0 ? q.a : R(L * 0.44))), q.form == 2 ? q.rim - 118 : q.deck}};
 }
-void draw_wild(const Land& land, const Site& t, Canvas& c) {
-    if (!c.sees(t.x0 - 80, 0, t.len() + 160, kDepth)) return;
-    const Kit k(land, t, c, !t.right);
+void land_wild(const Kit& k, std::vector<Socket>* out) {
+    const Land& land = k.land;
+    const Site& t = k.site;
+    [[maybe_unused]] Canvas& c = k.c;
     const Country q = country_of(land.s, t);
     const auto& s = k.s;
     Rng r = k.rng(1);
@@ -55,7 +55,7 @@ void draw_wild(const Land& land, const Site& t, Canvas& c) {
         {   // a rope bridge, and the hut of whoever looks after it
             const int a = q.a - 20, b = q.b + 24, y = q.deck + 4;
             double last = y;
-            for (int u = a; u < b; u += 5) { const double v = static_cast<double>(u - a) / (b - a), e = y + 34 * 4 * v * (1 - v); k.p.box(PLAY, u, R(e), 5, 2, u / 5 % 3 ? ink::OAK : ink::SILVER).line(REAR, u, last - 15, u + 5, e - 15, 1, ink::IRON); if (u / 5 % 3 == 0) k.p.box(REAR, u, R(e) - 14, 1, 14, ink::TAR); last = e; }
+            for (int u = a - 5; u < b + 5; u += 5) { const double v = clamp01(static_cast<double>(u - a) / (b - a)), e = y + 34 * 4 * v * (1 - v); k.p.box(PLAY, u, R(e), 5, 4, u / 5 % 3 ? ink::OAK : ink::SILVER).line(REAR, u, last - 15, u + 5, e - 15, 1, ink::IRON); if (u / 5 % 3 == 0) k.p.box(REAR, u, R(e) - 14, 1, 14, ink::TAR); last = e; }
             for (const int u : {a - 5, b}) k.p.box(PLAY, u, y - 24, 6, 40, ink::LOG).box(PLAY, u - 7, y + 12, 20, 12, ink::COBBLE);
         }
         if (land.s.water > 0) {                                                  // a fall down the steeper side, drawn where it cannot run dry
@@ -96,4 +96,6 @@ void draw_wild(const Land& land, const Site& t, Canvas& c) {
         if (!busy && gentle(land, k.x(u)) && h.chance(0.66)) { const P tips = h.chance(0.8) ? ink::MOSS : ink::MOSSF; tree(c, REAR, k.x(u), k.natural(u) + 2, 46, 120, h.next(), ink::CHAR, ink::MOSSD, tips); }
     }
     (void)s;
+    const int b0 = q.form == 0 ? q.a - 150 : q.form == 1 ? R(L * 0.38) : R(L * 0.43) - 130, b1 = q.form == 0 ? q.b + 70 : q.form == 1 ? R(L * 0.82) : R(L * 0.43) + 130;
+    offer(out, "slope", Up, 14, q.rim, b0, q.rim, {"open"}); offer(out, "slope", Up, b1, q.rim, L - 8, q.rim, {"open"});
 }

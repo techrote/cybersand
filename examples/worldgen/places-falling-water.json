@@ -1,50 +1,50 @@
 {
-  "schema": 5,
-  "seed": 1,
   "candidate": "places",
   "places": {
-    "x": 0,
-    "width": 4096,
-    "families": {
-      "waterworks": 1.0,
-      "hillside": 1.0,
-      "buried": 1.0,
-      "wild": 0.4,
-      "power": 1.0,
-      "crossing": 0.8,
-      "harbour": 0.8,
-      "colliery": 0.8
-    },
-    "eras": {
-      "masonry": 1.0,
-      "civic": 1.0,
-      "concrete": 1.0
-    },
-    "relief": 1.0,
-    "scale": 1.0,
-    "wear": 0.5,
     "cladding": 0.5,
-    "water": 1.0,
-    "skyline": 1.0,
     "depth": 0.5,
-    "mixing": 0.5,
-    "rock": 0.5,
     "districts": {
       "0": {
+        "era": "masonry",
         "family": "power",
-        "form": "cascade",
-        "era": "masonry"
+        "form": "cascade"
       },
       "1": {
+        "era": "concrete",
         "family": "power",
-        "form": "two-stations",
-        "era": "concrete"
+        "form": "two-stations"
       },
       "2": {
+        "era": "civic",
         "family": "buried",
-        "form": "well",
-        "era": "civic"
+        "form": "well"
       }
-    }
-  }
+    },
+    "eras": {
+      "civic": 1.0,
+      "concrete": 1.0,
+      "masonry": 1.0
+    },
+    "families": {
+      "buried": 1.0,
+      "colliery": 0.8,
+      "crossing": 0.8,
+      "harbour": 0.8,
+      "hillside": 1.0,
+      "power": 1.0,
+      "waterworks": 1.0,
+      "wild": 0.4
+    },
+    "mixing": 0.5,
+    "relief": 1.0,
+    "rock": 0.5,
+    "scale": 1.0,
+    "skyline": 1.0,
+    "water": 1.0,
+    "wear": 0.5,
+    "width": 4096,
+    "x": 0
+  },
+  "schema": 5,
+  "seed": 1
 }

@@ -6,7 +6,7 @@ scope: Schema-5 GEN recipes whose base is one plan of ground, rock, water, earth
 canonical-for: [gen-places, generated-districts, generated-geology, generated-construction]
 keywords: [GEN, places, site plan, waterworks, dam, aqueduct, hillside, retaining wall, foundation, buried district, power station, penstock, viaduct, bridge, harbour, dry dock, colliery, mine, geology, fault, strata, era, load path, seed, seam, look]
 last-reviewed: 2026-12-27
-related-documents: [procedural-world-generation.md, architectural-generator.md, strata-workbench.md, ../architecture/shared-workbench-authoring-data.md, ../reference/configuration-reference.md, ../operations/breakable-worlds.md]
+related-documents: [gen-places-modules.md, procedural-world-generation.md, architectural-generator.md, strata-workbench.md, ../architecture/shared-workbench-authoring-data.md, ../reference/configuration-reference.md, ../operations/breakable-worlds.md]
 ---
 
 # GEN Places, the site planner
@@ -24,22 +24,27 @@ holds back and a basin knows where its water comes from.
 
 STRATA only stores and shows the layers. It decides nothing about the terrain.
 
+What stands in a district is data: modules, sockets and rules that a recipe can extend or replace. See
+[GEN Places modules, rules and kinds of place](gen-places-modules.md).
+
 ## How is the land laid out?
 
 The land is an endless strip, 1,024 cells deep, divided into districts of roughly 730 to 1,990 cells. A canvas is a window
 onto it. Each district has a family, a way of building that family, and an era. High and low ends of the ground follow
 from both neighbours.
 
-| Family | Ways of building it | Rule that ties structure to ground |
+| Family | Variants | Landform, and what ties it to the ground |
 |---|---|---|
-| Waterworks | dam, aqueduct, tower | Each basin stands lower than the last by the same fall; the last unit stands on the river |
-| Hillside | sheds, terraces, mill | Benches held by retaining walls. Terraces have rooms inside those walls. A level road at the toe drains and serves the workings |
-| Buried | box, court, well, chambers | Depth of soil over rock decides: braced box, terraces open to the sky, a round shaft, or separate chambers |
-| Power | pipes, mountain, two-stations, cascade | A lake on the cliff, a hall at its foot. In sound rock the drop and the hall go inside |
-| Crossing | arches, rib, cantilever, stayed | Pier spacing follows the depth of the valley and avoids the river; abutments go down to rock |
-| Harbour | dry-dock, pier, slip | Quay walls are tied back, decks stand on piles, the dock is dug lower than the sea behind one gate |
-| Colliery | pit, drift, engine-house | Shafts and roads go where the seams or veins are |
-| Open country | gorge, quarry, crag | Little is built |
+| Waterworks | dam, aqueduct, tower | `basins`: each stands lower than the last by the same fall; the last unit stands on the river |
+| Hillside | sheds, terraces, mill, *old-mill, garden-terraces* | `benches`, each held by the wall behind it. Frames have a floor level with the bench above; a skip road runs from the great mass to the yard, and what is built under it stays under it |
+| Buried | box, court, well, chambers | `dug`: depth of soil over rock decides which |
+| Power | pipes, mountain, two-stations, cascade, *old-hall* | `cliff`: a lake, a drop and a river. Later plant stands on the piers of the old machine house |
+| Crossing | arches, rib, cantilever, stayed | `valley`: pier spacing follows its depth and avoids the river |
+| Harbour | dry-dock, pier, slip, *old-port* | `quay`: a gantry spans the dock, a platform stands in the sea, a tower crane reaches over the hull |
+| Colliery | pit, drift, engine-house | `pithead`: shafts and roads go where the seams or veins are |
+| Open country | gorge, quarry, crag | `wild`: little is built |
+
+The variants in italics are the houses of planner version 2, kept as choices. The seed picks them less often.
 
 ## What is underground, and why there?
 
@@ -56,16 +61,17 @@ Nothing runs at a fixed depth, and no corridor crosses the country.
 
 ## How are the buildings made?
 
-- **One grid** carries each building. Columns, footings, facade piers and the windows of both long walls stand on it, so a
-  cut opens onto rooms that belong to that facade.
-- **Every building carries itself.** End walls and one line in roughly every 120 cells run unbroken to the footing. A
-  doorway in such a wall is drawn as a shut leaf: remove it to pass. Long tunnels keep a bulkhead or a rock pillar about
-  every 210 cells.
-- **Eras differ in construction.** Masonry: walls that thicken downwards, brick arches between iron joists, stepped
-  footings, iron ties. Civic: steel frame behind cut stone, riveted beams, grillage footings. Concrete: flat plates on
-  flared columns, long bays, coloured panels, bored piles.
-- **Later work shows.** Storeys added by another era stand on a girder with columns of their own down through the old
-  rooms. Bays are rebuilt, windows walled up, spalled concrete refaced.
+- **A large old thing, and what was built on it.** A `hold` is a mass of piers and openings, some closed since. A `cage` is a
+  steel frame of uneven bays standing on those piers. A `pod` is one small room held by brackets, hangers or legs. These
+  are modules like any other: rules decide whether and where they meet.
+- **Every part carries itself.** Columns stand over piers and piers over footings. An ordinary `house` keeps one line in
+  roughly every 120 cells unbroken; its doorway is a shut leaf: remove it to pass. Tunnels keep a bulkhead every 210 cells or so.
+- **Openings tell what is behind them.** Stores are nearly blind, plant breathes through louvres, people get windows. Some
+  have been closed since, in newer work.
+- **Periods differ in construction.** Masonry: bearing walls, brick arches, stepped footings, iron ties. Riveted (`civic`): plate,
+  brick or concrete between steel, deep beams, grillage footings. Concrete: flat plates on flared columns, bored piles.
+- **Weathering has causes.** Dirt runs down from ledges, soot rises from flues, and weed and rust follow the real water line.
+- **Services go somewhere.** Machines state what they give and need. Runs stay on walls, go round openings and join into trunks.
 
 ## How do I decide what stands where?
 
@@ -103,6 +109,7 @@ material. [places-composed.json](../../examples/worldgen/places-composed.json) c
 | `rock` | 0 deep soft ground, 1 hard rock near the surface | 0.5 |
 | `depth` | 0–1, how much is dug below and how often districts are joined | 0.5 |
 | `mixing` | 0–1, how much was added or replaced by another era | 0.5 |
+| `catalogue` | an author's own modules, styles, services and kinds of place, see [modules](gen-places-modules.md) | none |
 | `districts` | up to 64 settled districts by number: `{"3": {"family": "power", "form": "mountain", "era": "civic"}}`; a form needs its family | none |
 
 The planner keeps a 16-bit material ID and the look beside it. Only `places_wire()` in the Godot adapter and `narrow()` in the
@@ -113,13 +120,13 @@ order, the districts and their anchors. An ordinary chunk request on the same re
 
 ## What are the limits?
 
-- A rear layer holds 32,768 rectangles. The largest of 192 plans, 4,096 wide, used 25,306. An 8,192-wide window can
+- A rear layer holds 32,768 rectangles. The largest of 192 plans, 4,096 wide, used 26,207. An 8,192-wide window can
   exceed the limit, so the form does not offer it.
 - The plan uses only basic arithmetic, so GCC and Clang builds give the same bytes. Both tests pin a digest. Changing a
   rule changes every recipe's result: raise `kPlacesVersion` and both digests together. Saved maps are unaffected.
 - Water is drawn at rest. In 300 turns on the eight examples no solid cell moved. Deep harbours slosh and settle a few cells
   lower, because deep water compresses.
-- Recipes written before planner version 2 lay out other land now. Maps saved from them open unchanged; the form says that
+- Recipes written for planner version 1 or 2 lay out other land now. Maps saved from them open unchanged; the form says that
   land made beside them will not meet.
 - No route is planned or tested. Carrying walls, shut doors and bulkheads close levels until you open them.
 - With Breakable on, a building falls when its carrying lines go. Its rooms stay visible for as long as the frame around them stands.
@@ -127,7 +134,7 @@ order, the districts and their anchors. An ordinary chunk request on the same re
 ## How do I check a change?
 
 ```sh
-make worldgen-test                       # includes test_generation_places; name one part to run it alone: windows, slices, sound, plan, ground, pins, compose, golden
+make worldgen-test                       # includes test_generation_places; name one part to run it alone: windows, slices, sound, plan, ground, pins, documents, open, mix, loads, registries, compose, golden
 make places-planes && build/places_planes OUT 77 0 4096 rock=1 pin1=4,1,1
 ```
 
