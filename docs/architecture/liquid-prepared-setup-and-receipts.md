@@ -955,6 +955,18 @@ The receipt fixtures are `controlled_native_scope`, `exploratory`,
 `normalized_bound` and `refused_attempt`. The four physical hashes are explicitly
 measured fixture facts, not independent verification of native physics.
 
+The [envelope stock vectors](../reference/liquid-run-receipt-envelope27-vectors.json)
+advance the oracle to schema 9 for the 318-slot catalogue on 27 December
+2026. The native receipt remains v1. At source
+8fe9a4352f845cd14d6c2d896694defacb753c61, MSVC 19.44 with /O2 /MT
+and Linux GCC 13.3 with -O1 independently measured the four tick-zero
+fixtures. The native facts logs agree after LF normalization. Each
+platform passed 164 receipt assertions and the independent Python
+codec matched all seven native encodings byte for byte. Earlier
+generations retain 56 frozen vectors. Reproduce with the native
+facts probe and the receipt fixture using CYBERSAND_LCB_RECEIPT_VECTOR_OUTPUT,
+then run the liquid receipt contract with --check --native-dir DIRECTORY.
+
 The [kiln workshop vectors](../reference/liquid-run-receipt-kiln27-vectors.json)
 use oracle envelope schema 8. Native receipt version 1 already carries a
 count for both quantity arrays. Each array now contains **512 counters**

@@ -362,6 +362,12 @@ make build/tests && ./build/tests "LCB-001"   # or build_windows_msvc.bat
 ./build/tests "LCB-005 inertial damping parameters"
 ```
 
+The [318-slot fixtures](../reference/liquid-run-receipt-envelope27-vectors.json)
+retain the same sixteen liquid assignments. The one-cell gasket is a
+Brine contact reaction. The wire contract keeps the same liquid rows.
+The native and adapter damping vectors and scenario registry use the
+new source digests.
+
 The [310-slot fixtures](../reference/liquid-run-receipt-kiln27-vectors.json)
 were recaptured on 27 December 2026. The live scenario registry and both
 native and adapter damping vectors were regenerated against their policy.
@@ -394,7 +400,7 @@ source-matched rebuild as for any native edit.
 A new solid material changes the catalogue digest, so every start saved before it would be refused although nothing about its
 liquids changed. When an authored file is opened, `Setup.decode_start()` therefore replaces the two digests in the parsed copy
 if, and only if, both belong to a build listed in `Setup.SAME_LIQUIDS`. Those are the catalogues of 167, 186, 198, 235, 238,
-255 and 302 materials, whose `kLiquidRows` are byte for byte the rows of today's 310. The decoder itself stays strict, and
+255, 302 and 310 materials, whose `kLiquidRows` are byte for byte the rows of today's 318. The decoder itself stays strict, and
 validates every assignment and parameter after the digests as before. Runtime packets, such as a PixelBoats voyage, are not
 renamed and are still refused.
 

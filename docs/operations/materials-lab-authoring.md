@@ -10,8 +10,13 @@ related-documents: [../MATERIAL_LAB.md, material-catalogue-shadow.md, microscena
 
 # Materials Lab v1
 
-**Kiln workshop, 27 December 2026.** The [310-slot catalogue](../audits/2026-12-27-kiln-source-transition.md)
-adds eight stationary stocks. Use the [six current presets](../../materials/catalogue/fixtures/kiln-27).
+**Building envelopes, 27 December 2026.** The [318-slot catalogue](../audits/2026-12-27-envelope-source-transition.md)
+uses 310 for Blast Laminate. Use the [six current presets](../../materials/catalogue/fixtures/envelope-27).
+The isolated powder uses slot 318. The kiln presets retain their original
+IDs and digests and refuse cross-catalogue imports.
+
+**Historical kiln workshop, 27 December 2026.** The [310-slot catalogue](../audits/2026-12-27-kiln-source-transition.md)
+adds eight stationary stocks. See the [six kiln presets](../../materials/catalogue/fixtures/kiln-27).
 Fireclay now occupies 302. Only the isolated powder moves, to 310.
 Older templates keep their prior catalogue digest and are refused on import.
 
