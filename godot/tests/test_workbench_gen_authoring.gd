@@ -18,7 +18,15 @@ func run() -> void:
 		if await until(installed,"Blank start"): ok = await exercise()
 	if not saved.is_empty() and FileAccess.file_exists(saved):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(saved))
-	print("GEN_AUTHORING ",JSON.stringify({"ok":ok,"checks":checks,"failures":failures,"native":_native_sha256,"godot":Engine.get_version_info().hash}))
+	var record := {"checks":checks,"failures":failures,"native":_native_sha256,
+		"godot":Engine.get_version_info().hash,"revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+		"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),
+		"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"screenshots":screenshots}
+	record.ok = ok
+	if not output.is_empty():
+		var log_file := FileAccess.open(output.path_join("lifetime.json"),FileAccess.WRITE)
+		if log_file: log_file.store_string(JSON.stringify(record,"\t"))
+	print("GEN_AUTHORING ",JSON.stringify(record))
 	host.queue_free()
 	await process_frame
 	quit(0 if ok and failures.is_empty() else 1)
@@ -124,4 +132,40 @@ func exercise() -> bool:
 	brush.reroll.pressed.emit()
 	brush.cancel()
 	if not await until(idle,"Retire pending read"): return false
-	return check(not brush.has_candidate() and ui.applied.gen_regions[0]==row and await read_cell(near)==0,"Cancel during capture cannot publish stale material")
+	if not check(not brush.has_candidate() and ui.applied.gen_regions[0]==row and await read_cell(near)==0,"Cancel during capture cannot publish stale material"): return false
+	return await guards()
+
+# Add two splash guards to the metal hopper in the authored district.
+# A sight slot follows the chevrons. The screen and load cells stay put.
+func guards() -> bool:
+	if not check(preload("res://scripts/workbench_exemplar_maps.gd")._install(ui,"stockworks",""),"Open Stockworks"): return false
+	if not await until(func() -> bool: return idle() and ui._name.text=="stockworks","Recovery plant installed"): return false
+	if not check(ui.actions.invoke("paint.gen_brush"),"Return to GEN"): return false
+	ui.set_camera(0)
+	ui._set_view(Vector2(510,227),Vector2i(252,176))
+	for frame: int in 6: await process_frame
+	brush.choose(0)
+	preset("Glass")
+	brush.protect_mode.pressed.emit()
+	stroke([Vector2i(636,263),Vector2i(638,300),Vector2i(633,333)],10)
+	brush.add_mode.pressed.emit()
+	stroke([Vector2i(556,256),Vector2i(571,302),Vector2i(632,329)],12)
+	if not await until(idle,"Left shield"): return false
+	stroke([Vector2i(714,256),Vector2i(702,300),Vector2i(644,329)],10)
+	if not await until(idle,"Right shield"): return false
+	if not check(brush.has_candidate() and brush.candidate.masked>0 and brush.candidate.occupied>0,"Masked screens · "+brush.status.text): return false
+	for frame: int in 4: await process_frame
+	await capture("guards-proposed")
+	brush.compare.button_pressed = false
+	brush.compare.pressed.emit()
+	for frame: int in 4: await process_frame
+	await capture("guards-current")
+	brush.compare.button_pressed = true
+	brush.compare.pressed.emit()
+	if not check(brush.accept(true),"Retain both guards") or not await until(idle,"Guards installed"): return false
+	var plate := CyberMaterialFinish.value(274,85)
+	if not check(await read_cell(Vector2i(556,256)) == plate and await read_cell(Vector2i(636,329)) == 0,"Original yellow screen and sight slot"): return false
+	if not check(await read_cell(Vector2i(571,302))!=0 and await read_cell(Vector2i(702,300))!=0,"Glass on both sides"): return false
+	await capture("guards-kept")
+	if not check(editor.undo(),"Remove both additions") or not await until(idle,"Guards undone"): return false
+	return check(await read_cell(Vector2i(571,302))==0 and await read_cell(Vector2i(556,256))==plate,"Original recovery plant")

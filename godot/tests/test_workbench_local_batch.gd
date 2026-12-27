@@ -18,8 +18,14 @@ func run() -> void:
 		ui = host.shared_workbench
 		if await until(installed,"Ready"): complete = await workshop()
 	check(complete,"Material batch complete")
-	print("LOCAL_BATCH ",JSON.stringify({"checks":checks,"failures":failures,"native":_native_sha256,
-		"driver":RenderingServer.get_current_rendering_driver_name(),"source":OS.get_environment("CYBERSAND_SOURCE_REVISION")}))
+	var record := {"checks":checks,"failures":failures,"native":_native_sha256,
+		"godot":Engine.get_version_info().hash,"revision":OS.get_environment("CYBERSAND_SOURCE_REVISION"),
+		"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),
+		"source":OS.get_environment("CYBERSAND_SOURCE_REVISION"),"screenshots":screenshots}
+	if not output.is_empty():
+		var log_file := FileAccess.open(output.path_join("lifetime.json"),FileAccess.WRITE)
+		if log_file: log_file.store_string(JSON.stringify(record,"\t"))
+	print("LOCAL_BATCH ",JSON.stringify(record))
 	host.queue_free()
 	await process_frame
 	await process_frame
