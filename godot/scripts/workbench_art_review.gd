@@ -2,11 +2,13 @@ extends VBoxContainer
 ## Local, explicit adoption of an editable proposal. The only write to
 ## Play goes through the editor, after rechecking the exact capture.
 const Record = preload("res://scripts/workbench_art_record.gd")
+const Stock = preload("res://scripts/workbench_stock_parts.gd")
 const Book = preload("res://scripts/depth/workbench_pattern_shelf.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const SOURCE = "res://data/service_art.json"
 const DECISIONS = "user://workbench/art-reviews.cfg"
 var editor: Control
+var stock := OptionButton.new()
 var choices := OptionButton.new()
 var components := HFlowContainer.new()
 var compare := Button.new()
@@ -38,14 +40,19 @@ func _button(row: Control, caption: String, hint: String, action: Callable, item
 	item.focus_mode = FOCUS_NONE
 	item.clip_text = true
 	item.size_flags_horizontal = SIZE_EXPAND_FILL
-	item.pressed.connect(action)
+	if action.is_valid(): item.pressed.connect(action)
 	return item
 
 
 func mount(paint: Control) -> void:
 	editor = paint
 	hide()
+	stock.fit_to_longest_item = false
+	for caption: String in ["Build in selection…","Vessel","Truss","Door frame"]: stock.add_item(caption)
+	stock.item_selected.connect(build)
+	add_child(stock)
 	choices.fit_to_longest_item = false
+	choices.clip_text = true
 	choices.item_selected.connect(_choose)
 	add_child(choices)
 	add_child(details)
@@ -65,8 +72,10 @@ func mount(paint: Control) -> void:
 	row = _line()
 	_button(row,"Preview","Use the upper left of the selection. The selection must enclose the part.",preview)
 	compare.toggle_mode = true
-	_button(row,"Proposed","Compare the proposed cells against current Play.",func() -> void:
-		compare.text = "Proposed" if compare.button_pressed else "Current",compare)
+	_button(row,"Proposed","Compare the proposed cells against current Play.",Callable(),compare)
+	compare.toggled.connect(func(_on: bool) -> void:
+		compare.text = "Proposed" if compare.button_pressed else "Current"
+		accept.disabled = not compare.button_pressed or candidate.is_empty() or candidate.before.is_empty() or _decision() == "rejected")
 	row = _line()
 	_button(row,"Adopt","Apply only checked parts to Play with Undo.",adopt,accept)
 	_button(row,"Patterns","Keep just the checked parts on the decorative Patterns shelf.",keep)
@@ -104,6 +113,37 @@ func open() -> void:
 		_register(row.asset)
 	show()
 	_reload(0)
+
+
+func build(index: int) -> void:
+	stock.select(0)
+	if index <= 0: return
+	var asset := Stock.make(stock.get_item_text(index),editor.selection.size)
+	if asset.is_empty():
+		_say("Select a footprint from 18 × 10 to 128 × 128.")
+		return
+	stage_asset(asset,editor.selection,_locks)
+
+
+func stage_asset(asset: Dictionary, area: Rect2i, locks: Array) -> bool:
+	if editor.busy() or not editor.host.paused or not editor.bench.strata_play_edit_reason().is_empty():
+		return _say("Pause on Play and wait for PAINT.")
+	if not Record.asset_ok(asset) or area.size != Vector2i(asset.brief.size[0],asset.brief.size[1]) \
+			or not Rect2i(Vector2i.ZERO,editor.extent()).encloses(area) or not Record._boxes(locks,editor.extent()):
+		return _say("Invalid material parts or bounds.")
+	var idx := _register(asset)
+	if idx < 0: return _say("Source ID and run already exist with different contents.")
+	var layout: Node = editor.bench.workspace_layout
+	if layout.canvas_only: layout.toggle_canvas()
+	if layout.preset != "Studio" and not layout.apply_preset("Studio"): return false
+	layout.studio.show_tools(true)
+	layout.studio.set_scene_mode(false)
+	layout.studio.show_palette(false)
+	if not visible: open()
+	editor.selection = area
+	_locks = locks.duplicate(true)
+	_reload(idx)
+	return preview()
 
 
 func _register(asset: Dictionary) -> int:
@@ -208,7 +248,14 @@ func protect() -> void:
 func _all_locks() -> Array:
 	var locks := _locks.duplicate(true)
 	for spec: Dictionary in editor.bench.applied.get("gen_regions",[]):
-		locks.append_array(spec.locks)
+		if spec.plane == "play": locks.append_array(spec.locks)
+	for row: Dictionary in editor.bench.applied.get("art_receipts",[]):
+		if row.plane != "play": continue
+		locks.append_array(row.locks)
+		for box: Array in row.asset.brief.protect:
+			locks.append([box[0]+row.target[0],box[1]+row.target[1],box[2],box[3]])
+		for socket: Array in row.asset.brief.sockets:
+			locks.append([socket[0]+row.target[0],socket[1]+row.target[1],1,1])
 	return locks
 
 
@@ -222,7 +269,10 @@ func brief() -> void:
 
 
 func import_clipboard() -> void:
-	var raw := DisplayServer.clipboard_get()
+	import_text(DisplayServer.clipboard_get())
+
+
+func import_text(raw: String) -> void:
 	if raw.to_utf8_buffer().size() > Setup.BYTE_LIMIT:
 		_say("Proposal exceeds the authored document budget.")
 		return
@@ -247,6 +297,9 @@ func import_clipboard() -> void:
 
 
 func reject() -> void:
+	if _receipt:
+		_say("Waiting for the current PAINT receipt.")
+		return
 	_mark(_identity(),"rejected")
 	_choose(choices.selected)
 	_say("Rejected. Copy Brief for a bounded repair.")
@@ -278,7 +331,9 @@ func keep() -> void:
 		_say(loaded.error)
 		return
 	var pair: Array = _asset().brief.size
-	var result := book.add(_asset().id+" "+"+".join(_parts()),Vector2i(pair[0],pair[1]),plane)
+	var title: String = _asset().id+" "+"+".join(_parts())
+	if title.length() > Book.MAX_TITLE: title = title.left(Book.MAX_TITLE-9)+" "+title.sha256_text().left(8)
+	var result := book.add(title,Vector2i(pair[0],pair[1]),plane)
 	if result.ok:
 		var patterns: Control = editor.bench.patterns
 		if is_instance_valid(patterns):
@@ -324,12 +379,13 @@ func _captured(result: Dictionary, ticket: int, size: Vector2i, pixels: PackedIn
 				mask[(y-at.y)*size.x+x-at.x] = 1
 	var cells := PackedInt32Array()
 	var before := PackedInt32Array()
+	var direct: bool = _asset().run.begins_with("direct-json/")
 	var blocked := 0
 	for i: int in pixels.size():
 		var prior: int = result.materials[i]
 		if not pixels[i] or pixels[i] == prior:
 			pixels[i] = -1
-		elif mask[i] or (gaps.button_pressed and prior != 0):
+		elif mask[i] or (gaps.button_pressed and prior != 0) or (direct and prior not in [0,58]):
 			pixels[i] = -1
 			blocked += 1
 		else:
@@ -338,7 +394,7 @@ func _captured(result: Dictionary, ticket: int, size: Vector2i, pixels: PackedIn
 			cells.append(pixels[i])
 			before.append(prior)
 	candidate = {"clip":{"materials":pixels,"size":size,"at":at},"cells":cells,"before":before,
-		"context":result.materials,"locks":locks}
+		"context":result.materials,"locks":_locks.duplicate(true)}
 	compare.disabled = false
 	accept.disabled = before.is_empty() or _decision() == "rejected"
 	_say("Play · %d changes · %d protected or occupied" % [before.size(),blocked])
@@ -360,7 +416,7 @@ func guide(overlay: Control, lit: bool) -> void:
 
 
 func adopt() -> bool:
-	if accept.disabled or candidate.is_empty() or not _current() or editor.busy() or _receipt:
+	if not compare.button_pressed or accept.disabled or candidate.is_empty() or not _current() or editor.busy() or _receipt:
 		return _say("No current proposal. Preview again.")
 	var after: Array = editor.bench.applied.get("art_receipts",[]).duplicate(true)
 	var row := {"asset":_asset().duplicate(true),"parts":_parts(),"plane":"play","review":"accepted",
@@ -382,6 +438,12 @@ func _completed(token: int, result: Dictionary) -> void:
 	if token != _receipt or not _receipt: return
 	_receipt = 0
 	if result.get("status","") == "completed":
-		_mark(accept.get_meta("decision"),"accepted")
+		var id: String = accept.get_meta("decision")
+		_mark(id,"accepted")
+		if id == _identity(): details.text = details.text.get_slice("\n",0)+"\n"+_asset().model+" · accepted"
 		_say("Adopted · Undo restores the source and cells.")
 	else: _say(str(result.get("reason","Edit incomplete. Inspect PAINT history.")))
+
+
+func has_candidate() -> bool:
+	return not candidate.is_empty()

@@ -22,6 +22,7 @@ func exercise() -> bool:
 	if not check(editor.material_id == 114 and editor.finish_id == 32,"Satin aluminium selected"): return false
 	editor.shelf.compare.button_pressed = true
 	for frame: int in 5: await process_frame
+	if RenderingServer.get_current_rendering_driver_name()=="vulkan" and not check(editor._overlay._true_wanted,"Live shelf on the device picture"): return false
 	await capture("01-shelf")
 	editor.shelf.compare.button_pressed = false
 	ui._brush.value = 3
@@ -33,19 +34,27 @@ func exercise() -> bool:
 	studio.search.text_changed.emit("")
 	var panel: Control = editor.review
 	panel.open()
-	panel.choices.item_selected.emit(1)
+	panel.choices.item_selected.emit(0)
 	if not check(panel.is_visible_in_tree(),"Review available"): return false
 	stroke([Vector2i(642,284),Vector2i(649,294)])
 	panel.protect()
 	stroke([Vector2i(621,269),Vector2i(730,334)])
+	if not panel.preview() or not await until(ready,"Original preview"): return false
+	var brass: PackedInt32Array = panel.candidate.clip.materials.duplicate()
+	for frame: int in 5: await process_frame
+	await capture("02-brass")
+	panel.choices.item_selected.emit(1)
 	if not check(panel.preview(),"Initial preview · "+panel.status.text): return false
 	if not await until(ready,"Preview"): return false
 	if not check(not panel.candidate.is_empty(),"Received · "+panel.status.text): return false
+	if not check(brass != panel.candidate.clip.materials and not ui._save_block_reason().is_empty(),"Distinct proposal awaiting review"): return false
 	panel.compare.button_pressed = false
+	if not check(panel.accept.disabled,"No adoption while viewing Current"): return false
 	await process_frame
 	await capture("02-current")
 	panel.compare.button_pressed = true
 	for frame: int in 5: await process_frame
+	if RenderingServer.get_current_rendering_driver_name()=="vulkan" and not check(editor._overlay._true_wanted,"Lit proposal"): return false
 	await capture("03-proposed")
 	var original: PackedInt32Array = panel.candidate.clip.materials.duplicate()
 	panel._flags.gauge.button_pressed = false
@@ -75,4 +84,30 @@ func exercise() -> bool:
 	if not check(after == await readback(area) and ui.applied.art_receipts.back()==record,"Exact cells and review reopen"): return false
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	await capture("05-reopened")
+	panel.open()
+	panel._choose(1)
+	panel._flags.housing.button_pressed = false
+	panel._flags.rotor.button_pressed = false
+	var repair: Dictionary = panel._asset().duplicate(true)
+	repair.parent = repair.id
+	repair.id = "saltline-03-test"
+	repair.parts.housing[0][4] = 1
+	panel.import_text(JSON.stringify(repair))
+	if not check(panel._asset().id == "saltline-02" and panel.status.text.contains("protected"),"Out-of-scope repair rejected"): return false
+	repair.parts.housing = panel._asset().parts.housing
+	repair.parts.gauge[0][4] = 62
+	panel.import_text(JSON.stringify(repair))
+	if not check(panel._asset().id == repair.id and panel._asset().parent == "saltline-02","Independent gauge repair"): return false
+	panel.reject()
+	if not check(panel._decision()=="rejected","Profile remembers rejection"): return false
+	editor.selection = Rect2i(500,225,76,45)
+	for kind: int in [1,2,3]:
+		panel.stock.item_selected.emit(kind)
+		if not await until(ready,"Structure capture"): return false
+		if not check(panel.has_candidate() and not panel.candidate.cells.is_empty(),"Sized structure " +panel.status.text): return false
+		if kind == 1:
+			if not check(panel._flags.has("lining"),"Independent lining"): return false
+			if not check(panel.adopt(),"Adopt vessel") or not await until(ready,"Receipt"): return false
+			if not check(editor.undo(),"Undo vessel") or not await until(ready,"Undo vessel"): return false
+		panel.invalidate()
 	return true

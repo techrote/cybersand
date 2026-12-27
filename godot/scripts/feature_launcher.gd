@@ -93,7 +93,7 @@ func _ready() -> void:
 		return
 	# An ordinary desktop start enters the shared editor. F2 still returns
 	# to this launcher. Never replay the map chooser on recovery or Again.
-	if first_launch and OS.has_feature("pc") and OS.get_cmdline_user_args().is_empty() and DisplayServer.get_name() != "headless":
+	if first_launch and OS.get_name() in ["Windows","Linux","macOS"] and OS.get_cmdline_user_args().is_empty() and DisplayServer.get_name() != "headless":
 		get_tree().set_meta("workbench_welcome",true)
 		launch.call_deferred("shared_workbench")
 		return

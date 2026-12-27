@@ -39,8 +39,10 @@ func end() -> void:
 func _begin(shader: ShaderMaterial) -> bool:
 	var cells: Variant = shader.get_shader_parameter("current_world_texture")
 	if not cells is Texture2D: return false
+	# Large Vulkan maps use rd_material_publisher.Picture (RGBA8). Red and
+	# green have exactly the same material + state contract as the RG8 path.
 	_cells = cells.get_image()
-	if _cells == null or _cells.is_empty() or _cells.get_format() not in [Image.FORMAT_RG8,Image.FORMAT_R8]: return false
+	if _cells == null or _cells.is_empty() or _cells.get_format() not in [Image.FORMAT_RG8,Image.FORMAT_R8,Image.FORMAT_RGBA8]: return false
 	_shader = shader
 	_held = {"current_world_texture":cells,"previous_world_texture":shader.get_shader_parameter("previous_world_texture"),
 		"finish_texture":shader.get_shader_parameter("finish_texture"),"finish_enabled":shader.get_shader_parameter("finish_enabled")}
