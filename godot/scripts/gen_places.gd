@@ -166,7 +166,7 @@ static func start(result: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	document.presentation.fog_strength = VIEW.fog
 	for id: String in ["scripted","effects","background"]:
 		var plane: Dictionary = Document.plane(document,id)
-		plane.depth = VIEW[id]
+		plane.depth = 0.0 if id == "effects" and result.recipe.places.has("edition") else VIEW[id]
 		var flat: PackedInt32Array = result[id]
 		var rows: Array = []
 		rows.resize(flat.size()/5)
@@ -237,6 +237,7 @@ static func next_view(wb: Control) -> bool:
 	return true
 
 static func summary(result: Dictionary, rows: Array = []) -> String:
+	if result.recipe.places.has("edition"): return str(result.recipe.places.edition).capitalize()+" · surveyed site"
 	if rows.is_empty(): rows = families(result.recipe.places)
 	var parts: Array[String] = []
 	for d: Dictionary in result.districts:

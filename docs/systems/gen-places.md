@@ -43,6 +43,40 @@ The Last Shelter recipe still uses the hanging concrete variant. The initial wat
 
 To rebuild the pairs from source run `make places-planes` then `python3 tools/gen_places/flagships.py build/places_planes` on Linux. [The manifest](../../tools/gen_places/flagships.json) sets the view, title and recipe. The files under `godot/data/exemplar_maps` use the version 2 map format with a compressed Play plane, little-endian 16-bit IDs and a separate finish byte. A saved change to a map leaves the shipped files alone.
 
+## How do the L and XL sites work?
+
+The original three maps are Classic. Their shipped files and ordinary recipes stay unchanged.
+The six other starts each use a **finite** drawing in planner 3. `places.edition` names
+`caldera-l`, `caldera-xl`, `bunker-l`, `bunker-xl`, `tower-l` or `tower-xl`. They use
+`x = 0`, the width and sky from the [source recipes](../../examples/worldgen), and
+a seed. Changing the seed varies dressing within the same composition. Each site's
+rooms, attachments and structural joints are laid out together. They have no
+pinnable neighbours. Arbitrary district weights or landform settings on a finite
+drawing are refused by the Workbench generator. Use Examples to switch back to
+ordinary district planning.
+
+**GEN Places → Find room or assembly** searches the original room inventory
+on an installed edition. **Frame + select** frames that rectangle on the current
+map. Copy from the active plane to reuse the parts, or edit directly. The survey
+stays at its original coordinates if you move a room. Opening this tool leaves the
+drawing and recipe alone. Generate it afresh previews the seed without your edits.
+
+The [site registry](../../native/src/generation_places_editions.inc) supplies drawings
+to the same native Plan as other Places. `parts()` asks the same builders to survey
+a zero-area canvas. The inventory uses canvas coordinates after export. Raster
+windows convert sky just once. The near and service drawings share the same
+registration, while the far silhouette has parallax. None of them carries
+load. The native fixtures include room bounds and slices through joints
+(`build/test_generation_places editions`). The packaging tool writes each matching
+survey in `godot/data/places`. Run [compare_sites.py](../../tools/gen_places/compare_sites.py)
+against the pairs to measure space and built footprint. The Classic survey is
+manual and approximate. A counted space is an installed room or functional
+assembly, including service shafts and transfers. Identically equipped rooms
+can recur in different suites. Labels are descriptive, not a measure of novelty.
+The footprint counts the union of surveyed spaces plus eight cells of shell
+where construction stock actually occurs on Play or either near plane. Sky,
+backdrops, bare geology and fluid alone contribute nothing.
+
 ## How is the land laid out?
 
 The land is an endless strip, 1,024 cells deep, divided into districts of roughly 730 to 1,990 cells. A canvas is a window

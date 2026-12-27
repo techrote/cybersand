@@ -13,11 +13,18 @@ const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 # Curated maps choose their own starting physics. Ordinary editable starts and
 # Again still use the live Breakable choice. Never infer a mode from a title.
 const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5",
-	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower"]
+	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
+	"bunker-l","bunker-xl","tower-l","tower-xl"]
 const MAPS := [
-	["caldera","Caldera Works","Volcano lair · The reservoir above the crater feeds a shutter below the great girder. Quench the lava through the sluice."],
-	["bunker","Last Shelter","Bunker and caves · The camp hangs by three straps beneath a cracked civil defence shell. A flooded gallery lies behind the eastern plug."],
-	["tower","R&D Tower","Megacorp labs · A glass research stack sits on an older stone headquarters. The crown bridges the open waist above the labs."],
+	["caldera","Caldera Works · Classic","Volcano lair · The reservoir above the crater feeds a shutter below the great girder. Quench the lava through the sluice."],
+	["bunker","Last Shelter · Classic","Bunker and caves · The camp hangs by three straps beneath a cracked civil defence shell. A flooded gallery lies behind the eastern plug."],
+	["tower","R&D Tower · Classic","Megacorp labs · A glass research stack sits on an older stone headquarters. The crown bridges the open waist above the labs."],
+	["caldera-l","Caldera Works · L","Pump galleries above the melt floor. Put a Spark at 1279,833 and press P to discharge the header."],
+	["caldera-xl","Caldera Works · XL","Lair and thermal district. Put a Spark at 1679,1113 and press P to flood the vent."],
+	["bunker-l","Last Shelter · L","The wet ward hangs below the old shelter. Blast the three straps on row 666 with radius 8."],
+	["bunker-xl","Last Shelter · XL","Three caverns. Blast the eastern header at 3285,1196 with radius 12 or sever the three ward straps on row 748."],
+	["tower-l","R&D Tower · L","Meridian laboratories. Blast the orange hanger at 508,281 with radius 6 or the three saddles at row 598 with radius 18."],
+	["tower-xl","R&D Tower · XL","Fab, optics and recovery towers. Blast the hanger at 1588,405 with radius 6 or the central saddles at row 606 with radius 18."],
 	["stockworks","Stockworks","Reactions · Press P to run the recovery lines. Restore resets the plant."],
 	["kiln","Kiln Annex · thermal repair","Reactions · P to fire the bays. Restore and bridge the split in 02 with Kiln Shelf 303. Inspect the char and wet breaks below."],
 	["district","Saltline · service district","D to the east pump, A to return. In Paint → GEN brush choose Deck 1, change its seed and compare the proposed span. The cyan sockets stay pinned."],

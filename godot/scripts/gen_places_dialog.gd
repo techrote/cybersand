@@ -9,6 +9,15 @@ const PICTURE := Vector2i(1024,256)
 var wb: Control
 var _examples := OptionButton.new()
 var _seed := SpinBox.new()
+var _landscape := HBoxContainer.new()
+var _extent_tools := HBoxContainer.new()
+var _survey := HBoxContainer.new()
+var _plan := preload("res://scripts/gen_places_survey.gd").new()
+var _find := LineEdit.new()
+var _room := OptionButton.new()
+var _frame := Button.new()
+var _rooms := []
+var _site := Label.new()
 var _x := SpinBox.new()
 var _width := OptionButton.new()
 var _sizes: Array = []
@@ -58,13 +67,29 @@ func mount(bench: Control) -> void:
 	row.add_child(_examples)
 	_spin(row,"Seed",_seed,0,9007199254740991,1,"The same seed and settings always give the same land")
 	_button(row,"New seed","Another land",func() -> void: _seed.value = randi_range(1,999999))
-	_spin(row,"From x",_x,-1000000,1000000,1,"Where this canvas lies along the endless strip")
-	_button(row,"‹","The stretch to the west. It meets this one cell for cell",func() -> void: step(-1))
-	_button(row,"›","The stretch to the east. It meets this one cell for cell",func() -> void: step(1))
+	row.add_child(_extent_tools)
+	_spin(_extent_tools,"From x",_x,-1000000,1000000,1,"Where this canvas lies along the endless strip")
+	_button(_extent_tools,"‹","The stretch to the west. It meets this one cell for cell",func() -> void: step(-1))
+	_button(_extent_tools,"›","The stretch to the east. It meets this one cell for cell",func() -> void: step(1))
 	_width.tooltip_text = "The land is always 1,024 deep. What is more is sky, for buildings that are taller"
 	_width.item_selected.connect(func(_i: int) -> void: _changed())
 	row.add_child(_width)
-	var settings := HBoxContainer.new()
+	row.add_child(_site)
+	box.add_child(_survey)
+	_find.placeholder_text = "Find room or assembly"
+	_find.custom_minimum_size.x = 210
+	_find.text_changed.connect(_filter_rooms)
+	_survey.add_child(_find)
+	_room.fit_to_longest_item = false
+	_room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_survey.add_child(_room)
+	_room.item_selected.connect(_mark_room)
+	_plan.picked.connect(_inspect_room)
+	_frame.text = "Frame + select"
+	_frame.tooltip_text = "Select the original footprint on the active layer, including edits."
+	_frame.pressed.connect(_frame_room)
+	_survey.add_child(_frame)
+	var settings := _landscape
 	box.add_child(settings)
 	_list.custom_minimum_size = Vector2(430,146)
 	size_changed.connect(func() -> void:
@@ -103,6 +128,8 @@ func mount(bench: Control) -> void:
 	_retained.clip_text = true
 	_retained.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_picture.add_child(_retained)
+	_picture.add_child(_plan)
+	_plan.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_said.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_said.custom_minimum_size = Vector2(640,44)
 	_said.max_lines_visible = 2
@@ -191,10 +218,71 @@ func _weight(group: String, row: Array, number: float) -> void:
 	_values.add_child(spin)
 	_weights[group][row[0]] = spin
 
+# The inventory is the original construction drawing. Selecting it reads
+# the installed canvas, including repairs made after generation.
+func _filter_rooms(query: String) -> void:
+	_room.clear()
+	for row: Array in _rooms:
+		if not query.strip_edges().is_empty() and str(row[0]).findn(query.strip_edges()) < 0: continue
+		var bounds := Rect2i(int(row[1]),int(row[2]),int(row[3]),int(row[4]))
+		_room.add_item("%s    %d × %d    @ %d, %d" % [row[0],bounds.size.x,bounds.size.y,bounds.position.x,bounds.position.y])
+		_room.set_item_metadata(_room.item_count-1,bounds)
+	_frame.disabled = _room.item_count == 0
+	_plan.filter = query.strip_edges()
+	_mark_room(_room.selected)
+
+func _mark_room(i: int) -> void:
+	_plan.selected = _room.get_item_metadata(i) if i >= 0 else Rect2i()
+	_plan.queue_redraw()
+
+func _inspect_room(area: Rect2i, enter: bool) -> void:
+	if not _keeping: return
+	if not _find.text.is_empty():
+		_find.clear()
+		_filter_rooms("")
+	for i: int in _room.item_count:
+		if _room.get_item_metadata(i)==area:
+			_room.select(i)
+			_mark_room(i)
+			if enter: _frame_room()
+			return
+
+func _frame_room() -> void:
+	if not _keeping or _room.selected < 0 or wb.applied.get(Setup.GEN_PLACES,{}) != _installed: return
+	var bounds: Rect2i = _room.get_selected_metadata()
+	if not wb.host.paused or wb.busy() or not Rect2i(Vector2i.ZERO,Setup.extent_of(wb.applied)).encloses(bounds):
+		_said.text = "Pause and finish edits before framing a room."
+		return
+	hide()
+	wb.set_camera(0)
+	var view := (bounds.size+Vector2i(74,60)).max(Vector2i(416,234))
+	wb._set_view(Vector2(bounds.get_center()-view/2),view)
+	var editor: Control = wb.paint_editor
+	editor.select_tool("Select")
+	editor.selection = bounds
+	editor.selection_changed.emit(bounds)
+	editor.selection_drawn.emit(bounds)
+	wb.message = _room.text+" · Original footprint on current layer. Ctrl+C copies the cells here now."
+
 func fill(value: Dictionary) -> void:
 	_filling = true
 	_source = Places.canonical(value)
 	var places: Dictionary = Places.recipe(0).places.merged(_source.places,true)
+	var edition := str(places.get("edition",""))
+	_landscape.visible = edition.is_empty()
+	_extent_tools.visible = edition.is_empty()
+	_width.disabled = not edition.is_empty()
+	_site.text = "" if edition.is_empty() else edition.to_upper()+" · Fixed site. Seed varies fittings."
+	_rooms = []
+	if not edition.is_empty() and edition.is_valid_filename() and edition.get_file() == edition:
+		var path := "res://data/places/"+edition+".json"
+		if FileAccess.file_exists(path):
+			var recorded: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+			if recorded is Array: _rooms = recorded
+	_plan.rooms = _rooms
+	_plan.extent = Vector2i(int(places.width),Places.HEIGHT+int(places.get("sky",0)))
+	_find.clear()
+	_filter_rooms("")
 	_seed.value = int(value.seed)
 	_x.value = int(places.x)
 	var size := [int(places.width),int(places.get("sky",0))]
@@ -280,7 +368,9 @@ func _update_ok() -> void:
 	_keeping = same and not _again.button_pressed
 	_saved = stored and not same and not _again.button_pressed
 	_retained.visible = _keeping or _saved
-	_choices.get_parent().visible = not _retained.visible
+	_survey.visible = _keeping and not _rooms.is_empty()
+	_plan.visible = _survey.visible
+	_choices.get_parent().visible = not _retained.visible and not value.places.has("edition")
 	if _retained.visible:
 		_picture.texture = null
 		_clear_choices()

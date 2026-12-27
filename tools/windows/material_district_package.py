@@ -18,7 +18,10 @@ PLAYER = "c42eb5d17f683eb8bcd52c19a9f36ebf811b1788623878d5276a7d9ffc09f95c"
 RAPIER = "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
 NATIVE = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
 PHYSICS = "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
-PLACES = {"9 Caldera Works": "caldera", "10 Last Shelter": "bunker", "11 R and D Tower": "tower"}
+PLACES = {f"{index} {title} {size or 'Classic'}": key + ("-" + size.lower() if size else "")
+          for index, (key, title) in enumerate((("caldera", "Caldera Works"), ("bunker", "Last Shelter"),
+                                                ("tower", "R and D Tower")), 9)
+          for size in ("", "L", "XL")}
 
 
 def digest(path):
@@ -39,6 +42,7 @@ def archive(rev, dest):
                "tools/world_art_preview_launcher.py", "tools/world_art_capture_support.py", "tools/world_art_stream_png.py",
                "tools/worlds/*.py", "tools/material_finish/*.py", "tools/exemplar_maps/*.py",
                "tools/gen_places/flagships.py", "tools/gen_places/flagships.json", "docs/systems/gen-places.md",
+               "tools/gen_places/compare_sites.py", "tools/gen_places/classic-survey.json",
                "tools/reaction_atlas/*.py", "tools/windows/material_district_play.py",
                "docs/audits/2026-12-27-material-workshop-source-transition.md",
                "docs/architecture/shared-workbench-authoring-data.md",
@@ -116,6 +120,10 @@ def verify_places(player):
         recipe = json.loads((player/"godot/authoring/worldgen"/row["recipe"]).read_text("utf8"))
         cells = zlib.decompress((root/f"{key}.play").read_bytes())
         width, height = world["extent"]
+        if "edition" in recipe["places"]:
+            rooms = json.loads((root.parent/"places"/f"{key}.json").read_text("utf8"))
+            if not rooms or recipe["places"]["edition"] != key:
+                raise ValueError(f"Missing room survey for {key}")
         if (world["id"] != key or world["version"] != 2 or world["view"] != row["view"]
                 or world["gen_places"] != recipe or len(cells) != width*height*3
                 or hashlib.sha256(cells).hexdigest() != world["play"]["sha256"]):
