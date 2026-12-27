@@ -35,6 +35,8 @@ func install(window: Window, row: HBoxContainer) -> void:
 	title.text_changed.connect(func(_value: String) -> void: _label())
 	box.add_child(title)
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# Bound the initial minimum height before the popup has a layout width.
+	notice.max_lines_visible = 3
 	notice.modulate = Color("a3e8e0")
 	box.add_child(notice)
 	words.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY

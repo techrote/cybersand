@@ -67,11 +67,25 @@ func exercise() -> bool:
 	if not check(sheet.last_mode=="refit" and sheet.variants.size()==3,"Refit retained sources without queue"): return false
 	await settle()
 	await capture("02-sources",sheet)
+	sheet.donor.open()
+	await settle()
+	var donor_window: Window = sheet.donor.dialog
+	if not check(donor_window.visible and donor_window.size.y<=465 and donor_window.size.x<=765,"First donor crop fits · "+str(donor_window.size)): return false
+	await capture("02-crop",donor_window)
+	donor_window.hide()
 	sheet.edges.button.pressed.emit()
 	await settle()
 	if not check(sheet.edges.dialog.visible and sheet.edges.dialog.size.y<=465,"Inspect mix at compact height"): return false
 	await capture("03-fit",sheet.edges.dialog)
 	sheet.edges.dialog.hide()
+	sheet.engine_choice.select(2)
+	sheet.engine_choice.item_selected.emit(2)
+	var briefs: RefCounted = sheet.inbox.briefs
+	briefs.menu.about_to_popup.emit()
+	briefs.menu.get_popup().index_pressed.emit(1)
+	await settle()
+	if not check(briefs.editor.visible and briefs.editor.size.y<=465 and briefs.editor.size.x<=765,"First Save as fits · "+str(briefs.editor.size)): return false
+	briefs.editor.get_cancel_button().pressed.emit()
 	sheet.hide()
 	# A subsequent manual edit on the protected inspection mark is authoritative.
 	if not check(await read_cell(PIN)==57,"Inspection mark survived both batches"): return false

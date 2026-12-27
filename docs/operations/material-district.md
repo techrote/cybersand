@@ -120,6 +120,13 @@ and the splice stayed put. Undo and redo restored the compared cells
 and source records. The upright came from lifting the hand-painted
 Play flange and cropping 92 × 8, then mirroring and turning once.
 
+On the aa735b56ea base, the first crop window and first Save as could
+open taller than the viewport. The compact repair limits the height of
+the wrapping labels. At a 1280 × 720 working viewport both actions stayed
+reachable on first open. Private Scripted-layer controls measured minimum
+recess depths of 14 and 4 cells, and an asymmetric seat showed a visible
+step on reversal. None of those donors is part of the saved example.
+
 For offline verification use `tools/windows/material_district_play.py`
 with the extracted Evaluator directory, a new output directory and
 `joint_session`. It opens a disposable copy, compares embedded takes,

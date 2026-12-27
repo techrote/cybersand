@@ -67,8 +67,13 @@ func mount(window: Window, line: Control) -> void:
 	rotation.item_selected.connect(_changed)
 	flip.toggled.connect(_changed)
 	note = sheet._label(column,"","83e1dd")
-	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# A wrapping label measures at zero width before the first popup and
+	# pushes the action row below the viewport. Reserve two explicit lines.
+	note.clip_text = true
+	note.max_lines_visible = 2
+	note.custom_minimum_size.y = 40
 	note.custom_minimum_size.x = 440
+	note.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 
 
 func _fail(message: String) -> Dictionary:
@@ -375,6 +380,7 @@ func _start(data: Dictionary) -> void:
 	if incoming.is_empty():
 		title.text = ""
 		note.text = error
+		note.tooltip_text = error
 		return
 	title.text = "%s · %d × %d" % [data.asset.id,data.size.x,data.size.y]
 	title.tooltip_text = "%s\nMaterial SHA-256\n%s\nFinish SHA-256\n%s" % [data.asset.id,data.material_sha256,data.finish_sha256]
@@ -393,6 +399,7 @@ func _crop() -> Rect2i:
 
 func _changed(_value: Variant = null) -> void:
 	if incoming.is_empty(): return
+	note.tooltip_text = ""
 	var crop := _crop()
 	var fits := Rect2i(Vector2i.ZERO,incoming.size).encloses(crop)
 	dialog.get_ok_button().disabled = not fits
@@ -435,7 +442,9 @@ func _confirm() -> void:
 	if incoming.is_empty(): return
 	var asset := _project(incoming,_crop(),rotation.selected,flip.button_pressed,sheet.panel.target_plane())
 	if _activate(asset): dialog.hide()
-	else: note.text = error
+	else:
+		note.text = error
+		note.tooltip_text = error
 
 
 # Hash-only file names. The first line is just a menu caption, so opening
