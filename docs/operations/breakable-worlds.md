@@ -2,9 +2,9 @@
 title: Breakable worlds
 status: Current
 document-kind: guide
-scope: The Breakable switch and support inspection, training maps and six demolition worlds in the Workbench
+scope: The Breakable switch, support inspection, training maps, demolition worlds and detached surfaces in the Workbench
 canonical-for: [breakable-world, general-strength, breakable-world-maps, world-sample-sheets, objectshard-stress-canvas, back-walls, fuel-bursts]
-last-reviewed: 2026-12-26
+last-reviewed: 2026-12-27
 related-documents: [../architecture/objectshard-under-collapse.md, collapse-theatre.md, ../reference/status-and-roadmap.md]
 ---
 
@@ -72,8 +72,54 @@ lander through them; the runner and the gyrocube are under Ride when a map is op
 | The Hydrofarm Bunkers | 2048 × 1536 | Four levels of raceways under a hill, a lift shaft, a reservoir behind one wall |
 | The Arsenal | 2560 × 1408 | A foundry, an assembly line over a magazine, a laboratory tower, a rail range, three rockets |
 | The Last City 1 to 5 | 2048 × 1024 to 4096 × 2048 | The stress canvas: four to ten full towers with loads slung between them |
+| Tide Mill | 2048 × 1280 | Suspended cistern above a wet gallery, kiln stacks, two process towers and a quench dock |
 
 They are ordinary layered starts: paint on them, add machines, save them.
+
+## How do I run Tide Mill?
+
+Open **Maps → Tide Mill** (`tidemill`). Choose Overview, turn on Lighting,
+enable **Breakable** and **Back walls**, then press **Play**. Use **Click
+blasts** at radius 14. Wait for **live** before the first click.
+
+1. Blast the amber drain under the blue water at (1024,498). Leave the
+   top collar alone to watch a local spill with the tank still hanging.
+2. Break collar **1** at (1024,262) to drop the header onto the gallery.
+3. Break **2** on the west pier at (781,828). The gallery can turn and
+   carry water into the dock. For the larger collapse also cut both
+   bands of the east tower at (1346,623) and (1556,623).
+4. Press **Again**. Try the same cuts with Back walls off to separate
+   the loose structure from the rear facades and signs.
+
+Switch Breakable off to edit the four original planes. The pump repair
+appears behind the east tower deck and inside the west service tunnel.
+Each placement has its own adoption receipt. Rebuild the editable pair
+`godot/data/exemplar_maps/tidemill.json` and `tidemill.play` from
+`python tools/worlds/tidemill.py`. The Last City and Chemical Works
+starts remain separate controls.
+
+## What stays painted after a break?
+
+In **Maps → Assay Hall**, start with the upper row. Blast a bite out of
+the steel at (43,194) then cut the striped pin at (46,238). Add 152 to
+both x coordinates for the next station. Compare the original scored
+slot with the cut edge during the turn and after landing. Timber shows
+end grain, glass has a light-scattering lip, and plate catches a shear
+highlight. **Again** restores the samples. Reactions below can already
+register breaks while the upper samples are still on their pins.
+
+Before admission `workbench_piece_layer.gd` retains the original
+material and finish textures. Each loose grid samples them at the native
+source bounds published by `CyberObjectShardLab`, including children of
+a blast on a moving body. Lamp sampling follows the pose. The palette
+variant in `workbench_piece_shader.gd` exposes a narrow unpainted rim
+where the same substrate used to continue across the cut. An authored
+gap or a different adjoining support leaves the existing edge intact.
+Projected active states take precedence. These reads leave mechanics
+and crack commands unchanged. The rule applies to detached bodies,
+including those at rest. A crumbled grain follows its powder policy.
+Finish transfer on explicit hand-back to terrain is outside this rule.
+Windows ANGLE uses the existing simpler piece pictures.
 
 ## How is it decided what gives?
 
@@ -107,8 +153,18 @@ selected area. Both are saved with the map and hold at once, also while things a
 The **Back walls** box in the Breakable bar switches it for now; off mends everything. The
 layers themselves are never changed, only their picture.
 
-It is a summary, not a second World: walls behind Play have no weight, hold nothing up and do
-not pile up below.
+The rear planes carry no mass and bear no load. `LayerWear` reads the
+completed standing rows on the native side. It orders lost support from
+the foot of each bay, using the wall behind sparse decoration as a path
+to the original supports. Each released panel carries its rectangle,
+dominant painted material and estimated clearance to an original ledge
+still standing below. The presenter clips the attached edge, turns the
+authored picture about a corner and sheds up to three impact flecks in
+the same mesh. Haze and drawing order follow the layer. The landing
+estimate is sampled once, so a ledge can disappear after release. Panels
+fade and never become terrain. Each participating plane reuses 1,024
+visual slots. Oldest flights can be replaced during heavy collapse.
+Pausing stops flight time while a camera change still moves every plane.
 
 ## Do gas and powder explode?
 
@@ -127,15 +183,79 @@ them on plain shelves; its `draw()` composes the world.
 2. Look at it. Redraw what fails. Only then use it in `draw()`.
 3. `world.sh NAME x,y,w,h,label …` writes the map and photographs it.
 
-What a drawing has to respect, each learnt from a world that fell down by itself:
+Checks worth making before relying on a drawing include the following.
 
-- Only glazed lining and Wall hold acid. The kit lines acid tanks by itself.
-- Growing loams swell when wet; beds are inert soil with a painted wet line.
+- Check the lining and its seams separately. The broad Acid rule now
+  spares Chemical Glass as well as Glazed Lining and Wall. Susceptible
+  surfaces vary in contact chance and the cost of a bite.
+- The early wet racks failed. That observation alone cannot establish
+  expansion of either loam. Test growth and support separately. Some
+  early beds used inert soil with a painted wet line as a workaround.
 - Flammable vapour evaporates, steam condenses and resin sets. Store fuel gas.
 - Live branchite grows until it carries the floor above. Keep it in its own cell.
 - Skies use the six tones the sky sheet shows without a pattern.
 
 Gaps in the material set are collected in `tools/worlds/MATERIAL-WISHLIST.md`.
+
+## What happened in the 27 December 2026 Vulkan comparison?
+
+The control used the One Workbench collapse path at `c0ed236f`
+(DLL SHA-256 `4f3611d2ffa586ca36d4602ba33f38b43bdd0d4195402330ff611bf975267e7e`).
+On The Last City 1 a small local cut left a small hole. Three adjacent
+cuts 45 turns apart peeled a larger area. Cutting the feet of two towers
+one turn apart exposed the old scattered holes across entire floors.
+The new order kept the upper courses together longer. An early pass
+left detached lettering and tiny lamps hanging. Following contiguous
+backing through sparse decoration corrected that case.
+
+With an Observer and the same three scripted sequences, detached body
+counts after 420 turns were 0, 15 and 24 on each side of the visual
+comparison. This used a development build of the rear-wall changes in
+`f0e8a49b21` (DLL SHA-256 `9dcbf284096e9b682b8db9fcbd0002d19d540d4b7aae72ec7153f38bfda7ebe7`).
+Counts provide a narrow cross-check only. The landing estimate has no
+path back into the physical simulation.
+
+The following separate runs kept the authored pilot, Wave Flow and all
+layers active. The integrated build includes Tide Mill `3d93500908`,
+the material changes and detached faces through `c795195a7a` (Windows
+MinGW DLL SHA-256 `79940aaa03cbafa4904a9e010957bf1be933082ed31b3e38e6d23c3598f7cd74`).
+The source player was Godot 4.7 stable `5b4e0cb0f`, NVIDIA TITAN RTX,
+Windows, Vulkan Forward+, Lighting on, 1600 × 900, vsync off, workers
+Auto with six available. Each measurement covers 420 completed turns
+after the second tower cut or the first top collar. The worst second
+is the slowest rolling interval of at least one second. Frames measure
+wall time between process frames with capture disabled.
+
+| Build and map | View in cells | Worst second, turns/s | Frame p95, ms | Longest frame, ms |
+| --- | --- | ---: | ---: | ---: |
+| Control, Last City 1 | 480 × 270 | 35.3 | 30.7 | 44.7 |
+| Control, Last City 1 | Overview | 45.8 | 22.1 | 33.8 |
+| Integrated, Last City 1 | 480 × 270 | 45.3 | 24.8 | 44.3 |
+| Integrated, Last City 1 | Overview | 52.3 | 20.5 | 35.4 |
+| Integrated, Tide Mill | 480 × 270 | 43.7 | 23.7 | 38.9 |
+| Integrated, Tide Mill | Overview | 41.4 | 24.6 | 43.4 |
+
+These are single scripted development runs under shared machine load.
+Repeat runs varied, including a Tide Mill close view at 33.8 turns/s in
+its worst second before the piece shader change. The two builds also
+differ in material behaviour. No rendering speedup can be isolated here.
+
+To repeat the actions, start at turn 90. On Last City 1 sever rectangles
+(146,794,335,40) and (598,810,308,40), one turn apart. On Tide Mill
+blast the drain, wait 42 turns, cut collar 1 and then cut the west
+pier and east bands at offsets 85, 125 and 149 turns. Close views
+begin at (80,580) and (784,545) respectively. In a separate capture
+**Again** restored the two art receipts and pilot 1 with zero breaks
+and zero loose pieces. The moving-header test exposed a second issue.
+The old pose estimate sampled (1020,343) for a split child whose
+source was (1024,288). The native origin now anchors the finish.
+
+Focused checks used `--path godot --script res://tests/test_workbench_worlds.gd -- --world=tidemill`
+(15 checks headless and Vulkan), `test_workbench_world_reactions.gd`
+with the same map (14 headless), and `test_workbench_back_walls.gd`
+(26 Vulkan). The native `test_layer_wear.cpp` ran under MSVC C++20
+with `/O2 /W4 /WX` (357 checks). These runs used completed-turn
+targets and the existing scene waits, without a launch-time gate.
 
 ## How fast is it?
 
@@ -195,8 +315,9 @@ opened from the menu has it, the Hydrofarm runs at 51% (was 33%), 43% in its wor
 - `godot/tests/test_workbench_breakable_switch.gd`: the switch in every gap of the handover, many
   times in a row, on a scene that cannot; blasts on the wreck; *Again* and another map with layers.
 - `godot/tests/test_workbench_worlds.gd`: each world stands untouched, is cut, comes down
-  without a fault and lets go (`--world=ID` for one).
-- `godot/tests/test_workbench_world_reactions.gd`: eleven hazards in the six worlds, each set
+  without a fault and lets go (`--world=ID` for one). Tide Mill also splits a moving
+  header a second time and checks the native source coordinates of its child.
+- `godot/tests/test_workbench_world_reactions.gd`: thirteen hazards in seven worlds, each set
   off and counted: gas, powder and dust burst, acid, lava, sand and water run out, timber and
   fusible plates go (`--world=ID` for one).
 - `godot/tests/test_workbench_back_walls.gd`, `native/tests/test_layer_wear.cpp`: walls go with
