@@ -2,10 +2,11 @@
 """Independent admitted absorption delta on the preserved original atlas shader.
 
 The historical shader/atlas remain unchanged. This additional reference applies
-three separately admitted contracts to the old full material finish: the Sand/Dust/
+the separately admitted contracts to the old full material finish: the Sand/Dust/
 Gunpowder condition tint, the burn law of the 235-material expansion, where a
 burning cell goes from a bright front to charred over its own fuel's span, and the
-broken rock that replaced coursed Stone in COLLAPSE-THEATRE-24. It is never
+broken rock that replaced coursed Stone in COLLAPSE-THEATRE-24. The District
+reference also models exposed Lava and parent-coloured debris. It is never
 generated from a candidate image or shader.
 """
 from __future__ import annotations
@@ -14,13 +15,16 @@ import hashlib
 from pathlib import Path
 
 BASELINE_SHA256 = '3d9ee3b04ce6eee03490ad2c4af1f487f208e9ff0db31e6d514127633c2e0fef'
-CANDIDATE_SHA256 = 'a4284bd2e3a8cb112620517b6e3edc5651649a653ef0922efd15810910116d63'
-ABSORPTION_REFERENCE_SHA256 = 'a65ad12357b3de5a15c5966e0bc6462987a93e9e87f503494b9189e5d3a52e9d'
+PRE_DISTRICT_CANDIDATE_SHA256 = 'a4284bd2e3a8cb112620517b6e3edc5651649a653ef0922efd15810910116d63'
+PRE_DISTRICT_REFERENCE_SHA256 = 'a65ad12357b3de5a15c5966e0bc6462987a93e9e87f503494b9189e5d3a52e9d'
+CANDIDATE_SHA256 = '0e88704ac48d67117b6729de5ce113bdd08d3df89fc17d788a22902bf1a935d7'
+ABSORPTION_REFERENCE_SHA256 = '67f188032c8d220d178814d5295f38b2174c446c3f6fa51247d9a34b67446c9e'
 ABSORBING = (2, 14, 26)
 # Wood, timber, thatch and the combustible building materials.
 BURNING = (7, 46, 47) + tuple(range(81, 98))
 BROKEN = (13,)
-MATERIALS = tuple(sorted(ABSORBING + BURNING + BROKEN))
+DISTRICT = (8, 29)  # Lava cooling and Rust with parent provenance
+MATERIALS = tuple(sorted(ABSORBING + BURNING + BROKEN + DISTRICT))
 
 # Transcribed from the burn countdown of material_lifecycle.hpp fuel_profile():
 # condition starts at the fuel's full span and falls to zero.
@@ -131,7 +135,7 @@ def burn_source(code: str) -> str:
     return code[:start] + BURN_REFERENCE + code[end:]
 
 
-def reference_source(original: bytes) -> bytes:
+def pre_district_source(original: bytes) -> bytes:
     if hashlib.sha256(original).hexdigest() != BASELINE_SHA256:
         raise ValueError('Absorption reference requires the exact unchanged historical shader')
     code = burn_source(original.decode('utf-8'))
@@ -143,6 +147,54 @@ def reference_source(original: bytes) -> bytes:
     code = code.replace(INLINE_BURN_CALLER, STONE_REFERENCE + INLINE_BURN_CALLER)
     return code.replace('vec4 material_colour(', REFERENCE_HELPER + 'vec4 material_colour(', 1).replace(
         RETURN_SEAM, REFERENCE_RETURN, 1).encode('utf-8')
+
+
+# The atlas contains only IDs 0..131. Its 8-bit state is independently
+# interpreted as elapsed cooling for Lava and the source stock for debris.
+# State 2 keeps the original iron flecks. States 3..255 except the reserved
+# slot can carry provenance. Keep the two family weights as per-material
+# selections (Stone/Ash and Rust/filings). Pre-folding the weights
+# changes rounding on three raw samples under Mesa. The other family members
+# sit outside this historical atlas and have separate full-roster coverage.
+DISTRICT_REFERENCE = '''vec4 admission_district_reference(vec4 value, int id, vec2 point, float state) {
+\tint source_id = int(round(255.0 * state));
+\tif (id == 8 && source_id > 0) {
+\t\tfloat patch_noise = value_noise(0.35 * point);
+\t\tfloat cold = smoothstep(0.10, 0.63, state + 0.12 * (patch_noise - 0.5));
+\t\tvalue.rgb = mix(value.rgb, vec3(0.27, 0.12, 0.10), 0.92 * cold);
+\t}
+\tif ((id == 13 || id == 134 || id == 29 || id == 235) && source_id > 2 && source_id != 10) {
+\t\tfloat speck = cheap_hash(point + vec2(49.0, 13.0));
+\t\tfloat row = (float(source_id) + 0.5) / material_lut_size.y;
+\t\tvec3 parent = textureLod(material_lut, vec2(speck, row), 0.0).rgb;
+\t\tif (id == 13 || id == 134) {
+\t\t\tvec3 chips = parent * (0.79 + 0.48 * speck);
+\t\t\tvalue.rgb = mix(value.rgb, chips, id == 134 ? 0.81 : 0.64);
+\t\t} else {
+\t\t\tif (source_id == 63 || source_id == 67) parent = vec3(0.49, 0.55, 0.60);
+\t\t\tvec3 metal = mix(value.rgb, parent, id == 235 ? 0.88 : 0.68);
+\t\t\tvalue.rgb = metal * (0.66 + 0.60 * speck);
+\t\t}
+\t}
+\treturn value;
+}
+
+'''
+
+
+def reference_source(original: bytes) -> bytes:
+    historical = pre_district_source(original)
+    if hashlib.sha256(historical).hexdigest() != PRE_DISTRICT_REFERENCE_SHA256:
+        raise ValueError('Prior complete historical reference changed')
+    code = historical.decode('utf-8')
+    code = code.replace('if (int(round(state * 255.0)) == 2) {',
+                        'if (int(round(state * 255.0)) >= 2) {', 1)
+    code = code.replace('debris = mix(debris,', 'if (int(round(state * 255.0)) == 2) debris = mix(debris,', 1)
+    code = code.replace('vec4 material_colour(', DISTRICT_REFERENCE + 'vec4 material_colour(', 1)
+    return code.replace(REFERENCE_RETURN, REFERENCE_RETURN.replace(
+        '\treturn admission_absorption_reference',
+        '\tcolour = admission_district_reference(colour, material_id, world_pixel, condition);\n'
+        '\treturn admission_absorption_reference'), 1).encode('utf-8')
 
 
 def verify_historical_delta(baseline: Path, candidate: Path) -> dict:
@@ -166,13 +218,13 @@ def verify_historical_delta(baseline: Path, candidate: Path) -> dict:
         y, x = np.nonzero(different)
         ids = set((y // 40 * 16 + x // 40).tolist())
         if not ids.issubset(MATERIALS):
-            raise ValueError('Historical byte delta escaped admitted absorption and burn materials')
+            raise ValueError('Historical byte delta escaped admitted absorption, burn, cooling and debris materials')
         changed_ids.update(ids)
         frames.append({'index': left['index'], 'raw_changed_pixels': int(different.sum()), 'material_ids': sorted(ids)})
     if changed_ids != set(MATERIALS):
         raise ValueError('Historical shader was not a positive untinted adverse control for every absorbing, burning and broken material')
     return {'status': 'passed', 'material_ids': list(MATERIALS), 'frames': frames,
-            'scope': 'Unchanged original raw pixels outside the admitted absorption, burn and Stone materials; complete changed pixels have a separate byte-exact reference obligation'}
+            'scope': 'Unchanged original raw pixels outside the admitted absorption, burn, cooling and debris materials; complete changed pixels have a separate byte-exact reference obligation'}
 
 
 def compare(baseline: Path, reference: Path, candidate: Path) -> dict:
@@ -188,4 +240,4 @@ def compare(baseline: Path, reference: Path, candidate: Path) -> dict:
     return {'schema': 'palette-absorption-native-parity-v1', 'passed': True,
             'historical_comparison': historical, 'independent_absorption_reference': expected,
             'historical_delta_support': support,
-            'scope': 'All original132 IDs and16 frames retained, actual full candidate byte-exact against independent admitted absorption reference; original untinted failure preserved'}
+            'scope': 'All original 132 IDs and 16 frames retained, actual full candidate byte-exact against independent admitted absorption reference; original untinted failure preserved'}

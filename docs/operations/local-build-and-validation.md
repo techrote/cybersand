@@ -686,6 +686,33 @@ unassigned ID is 310. Both 255 and 256 are valid in the native palette.
 The older CYSD1 file format can only encode the first page and explicitly
 refuses a wider material without changing its destination.
 
+On 27 December the palette guards were brought up to the same roster
+(877ae037ca plus the fixture changes through efd15afc06 and the following
+reference adjustment). `test_material_presentation_render.gd` checks all
+310 slots in the wide packet, including 54 possible aliases of a low ID.
+`test_palette_crossfade_render.gd` checks both pages of the 4 × 512 HDR
+program texture, including unused rows. Windows ANGLE and native GL3
+passed the slot images and the 1,274 crossfade checks. The crossfade
+probe also passed on Windows Vulkan Forward+ with the original 24 images
+unchanged. The old forced-HDR RG8 pipe and Cement samples produced
+three failures on Vulkan outside the Compatibility fixture's target.
+The Workbench canvas uses a different HDR setting. Keep those results
+separate from the production viewport.
+
+The isolated `play_palette_shader_atlas_probe.gd` binds the same first
+program page to each arm because the historical 132-ID shader divides
+by a literal 256. The original atlas, shader and comparator remain intact.
+With Godot 4.7 on WSL Mesa OpenGL the historical shader differed on the
+26 expected IDs. All 16 complete raw frames matched the independent
+reference in `tools/play/palette_absorption_reference.py`. A first
+reference with constant-folded blend weights missed three raw samples.
+The family-dependent weights preserve the intended rounding. The
+reference retains the previous burn and absorption contracts and adds
+Lava cooling and parent-coloured Stone and Rust. The previous reference
+remains separately sealed. Run `python tools/play/test_palette_absorption_reference.py`
+and `python tools/play/test_palette_qualification.py` for the focused
+reader controls. These isolated comparisons do not measure live play.
+
 The [local GCC build record](../../tools/windows/material_district_native.json)
 belongs to the draft only. It pins the DLL, all 20 objects, compiler, static
 archive, class profile and all 218 project files reported by GCC dependency
