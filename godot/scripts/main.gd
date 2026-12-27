@@ -2641,7 +2641,7 @@ func _ready() -> void:
 	if latest_snapshot != null:
 		render_channels = latest_snapshot.render_channels
 		render_image_format = (
-			Image.FORMAT_RG8 if render_channels == 2 else Image.FORMAT_R8
+			Image.FORMAT_RGBA8 if render_channels == 4 else Image.FORMAT_RG8 if render_channels == 2 else Image.FORMAT_R8
 		)
 		record_render_payload(latest_snapshot)
 	initial_cells.resize(
@@ -9109,7 +9109,7 @@ func validate_render_patch_payload(
 			patch_channels,
 			render_channels,
 		]
-	if patch_channels != 1 and patch_channels != 2:
+	if patch_channels not in [1,2,4]:
 		return "unsupported render channel count %d" % patch_channels
 	if patch_rectangles.is_empty():
 		return "patch metadata is empty"
@@ -9558,7 +9558,7 @@ func material_publication_status() -> Dictionary:
 	result["emission_reuse"] = _emission_presentation_reuse.status()
 	result["emission_proof_requested"] = _emission_proof_requested
 	result["emission_proof_supported"] = _emission_certificate_owner_supported()
-	result["logical_source_format"] = "R8" if render_channels == 1 else "RG8"
+	result["logical_source_format"] = "R8" if render_channels == 1 else "RG8" if render_channels == 2 else "RGBA8"
 	result["gpu_storage_format"] = "RGBA8_LINEAR" if texture is MaterialPublisher.MaterialPlane else result.logical_source_format
 	if not result.get("initialization", false):
 		result["image_patch_usec"] = _material_image_patch_usec
@@ -9780,7 +9780,7 @@ func update_shader_parameters() -> void:
 	world_shader.set_shader_parameter("snapshot_blend", snapshot_blend)
 	world_shader.set_shader_parameter(
 		"condition_projection_enabled",
-		1.0 if render_channels == 2 else 0.0
+		1.0 if render_channels >= 2 else 0.0
 	)
 	var water_mode: int=0
 	if tower_context.get("water_active",false):
@@ -10282,7 +10282,7 @@ func update_vapour_trail() -> void:
 		delta_seconds if vapour_trail_viewports[history].size == history_size else 0.0
 	)
 	shader_material.set_shader_parameter(
-		"condition_projection_enabled", 1.0 if render_channels == 2 else 0.0)
+		"condition_projection_enabled", 1.0 if render_channels >= 2 else 0.0)
 	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	vapour_trail_origins[target] = origin
 	vapour_trail_latest = target
@@ -10332,7 +10332,7 @@ func update_glow_parameters(content_rect: Rect2) -> void:
 	glow_composite_shader.set_shader_parameter("source_uv_scale", Vector2(current_view_size) / source_view)
 	glow_source_shader.set_shader_parameter(
 		"condition_projection_enabled",
-		1.0 if render_channels == 2 else 0.0
+		1.0 if render_channels >= 2 else 0.0
 	)
 
 

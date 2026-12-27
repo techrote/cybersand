@@ -2605,7 +2605,7 @@ func save_setup() -> bool:
 		var start := authored_start().duplicate()
 		var dressed := false
 		if not _material_baseline.is_empty():
-			for i: int in range(1,_material_baseline.cells.size(),2):
+			for i: int in range(2,_material_baseline.cells.size(),3):
 				if _material_baseline.cells[i] != 0: dressed = true; break
 		Setup.stamp_looks(start,dressed)
 		var error := MaterialBaseline.write_named(_name.text,start,_material_baseline) if not _material_baseline.is_empty() else (

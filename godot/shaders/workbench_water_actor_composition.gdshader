@@ -22,8 +22,8 @@ void fragment() {
 	if (cell.x < 0 || cell.y < 0 || cell.x >= int(world_size.x) || cell.y >= int(world_size.y)) {
 		discard;
 	}
-	int current_id = int(round(texelFetch(current_material, cell, 0).r * 255.0));
-	int previous_id = previous_active ? int(round(texelFetch(previous_material, cell, 0).r * 255.0)) : 0;
+	int current_id = int(round(dot(texelFetch(current_material, cell, 0).rb,vec2(255.0,65280.0))));
+	int previous_id = previous_active ? int(round(dot(texelFetch(previous_material, cell, 0).rb,vec2(255.0,65280.0)))) : 0;
 	// Cell-centre native geometry and continuous pixel polygons have different
 	// fractional borders. Never draw across a hard/other-material border merely
 	// because that cell centre lies outside the sampled native footprint.

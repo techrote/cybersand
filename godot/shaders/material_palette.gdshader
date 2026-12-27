@@ -208,11 +208,17 @@ vec2 corrosion_field(vec2 pixel, float up_bias) {
 	return vec2(coverage, deep);
 }
 
+// Normalised R and B encode the two ID bytes. RG8 and R8 have a zero
+// blue channel. No indirection or extra texture read for either width.
+vec2 unpack_material(vec4 cell) {
+	return vec2(cell.r + cell.b * 256.0,cell.g);
+}
+
 vec2 reference_current_cell(vec2 world_uv) {
 #ifdef CYBER_FULL_HISTORY_TRANSPORT
-	if (palette_side_write_enabled) return textureLod(palette_cache_texture, world_uv, 0.0).rg;
+	if (palette_side_write_enabled) return unpack_material(textureLod(palette_cache_texture, world_uv, 0.0));
 #endif
-	return textureLod(current_world_texture, world_uv, 0.0).rg;
+	return unpack_material(textureLod(current_world_texture, world_uv, 0.0));
 }
 
 int reference_current_material_id(vec2 pixel) {
@@ -2764,9 +2770,9 @@ int sampled_water_condition_byte(vec2 pixel, bool previous_snapshot
 	vec2 world_uv = (clamped_pixel + vec2(0.5)) / world_size_px;
 	vec2 cell_sample;
 	if (previous_snapshot) {
-		cell_sample = textureLod(previous_world_texture, world_uv, 0.0).rg;
+		cell_sample = unpack_material(textureLod(previous_world_texture, world_uv, 0.0));
 	} else {
-		cell_sample = textureLod(current_world_texture, world_uv, 0.0).rg;
+		cell_sample = unpack_material(textureLod(current_world_texture, world_uv, 0.0));
 	}
 	int material_id = int(floor(cell_sample.r * 255.0 + 0.5));
 #if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
@@ -3461,7 +3467,7 @@ uniform bool finish_enabled = false;
 uniform sampler2D finish_texture : filter_nearest, repeat_disable;
 uniform sampler2D finish_lut : filter_nearest, repeat_disable;
 const int FIRST_STATE_LOOK = 198;
-const int LAST_STATE_LOOK = 237;            // unallocated IDs above it keep the magenta error colour
+const int LAST_STATE_LOOK = 301;            // unallocated IDs above it keep the magenta error colour
 
 vec4 look_texel(int row, int texel) {
 	return texelFetch(finish_lut, ivec2(texel, row), 0);
@@ -3568,6 +3574,30 @@ float look_surface(int pattern, vec2 p, float size, float rough) {
 	if (pattern == 19) return broad + (value_noise(p / vec2(3.0, 2.0)) - 0.5) * 1.35 + 0.4 * (cheap_hash(p) - 0.5);
 	if (pattern == 20) return broad - 0.76 * smoothstep(0.48, 0.76, value_noise(p / vec2(4.0, 31.0))) + 0.31 * cheap_hash(p);
 	if (pattern == 21) return sin(p.y / size + 2.8 * value_noise(p / 24.0)) * 0.79 + broad;
+	if (pattern == 22) {
+		// Alternate the pitch on adjacent rows to break up long stair runs.
+		vec2 q = mod(p,vec2(size));
+		float diagonal = mod(floor(p.y / size),2.0) < 1.0 ? q.x : size - q.x;
+		float d = abs(diagonal - q.y);
+		return broad + (q.y < 1.0 || q.y >= size - 1.0 ? 0.0 : d < 1.0 ? 0.95 : d < 2.0 ? -0.84 : 0.0);
+	}
+	if (pattern == 23) {
+		vec2 q = mod(p,vec2(size*1.5,size));
+		float hole = length(vec2(min(q.x,size*1.5-q.x)-3.0,mod(q.y,7.0)-3.0));
+		return broad + (min(q.x,q.y)<1.0 ? -0.9 : min(q.x,q.y)<2.0 ? 0.59 : hole<0.9 ? 1.0 : hole<1.6 ? -0.66 : 0.0);
+	}
+	if (pattern == 24) {
+		float offset = mod(floor(p.y/size),2.0)*size*1.5;
+		float u = mod(p.x+offset,size*3.0);
+		float joint = min(min(u,abs(u-size)),mod(p.y,size));
+		return broad + (joint<1.0 ? 0.81 : joint<2.0 ? -0.62 : u<size ? -0.28 : 0.07);
+	}
+	if (pattern == 25) {
+		float offset = mod(floor(p.y/size),2.0)*size;
+		float u = mod(p.x+offset,2.0*size)-size;
+		float d = mod(p.y+u*u/(size*2.3),size);
+		return broad + (d<1.0 ? -0.91 : d<2.0 ? 0.92 : d/size-0.52);
+	}
 	return (cheap_hash(p) - 0.5) * 1.6 * max(rough, 0.2) + broad * 0.4;
 }
 
@@ -3578,12 +3608,19 @@ vec4 rubble_tint(vec4 colour, int id, float condition, vec2 pixel) {
 	if (parent <= 2 || parent == 10 || parent > LAST_STATE_LOOK) return colour;
 	float grain = cheap_hash(pixel + vec2(49.0, 13.0));
 	vec3 stock = textureLod(material_lut, vec2(grain, (float(parent) + 0.5) / material_lut_size.y), 0.0).rgb;
-	if (id == 213) colour.rgb = mix(colour.rgb, stock, 0.53 + 0.30 * grain);
+	if (id == 213) {
+		// Broken panes have pale cleavage lines and a smaller, coloured core.
+		if (parent == 254) stock = vec3(0.43,0.57,0.78);
+		colour.rgb = mix(colour.rgb, stock, 0.55 + 0.36 * grain);
+		if (grain > 0.86) colour.rgb = mix(colour.rgb,vec3(0.89,0.99,1.0),0.60);
+	}
 	else if (id == 235 || id == 29) {
 		// A broken painted plate exposes cool steel. Rusted stock stays oxidised.
 		if (parent == 63 || parent == 67) stock = vec3(0.49, 0.55, 0.6);
 		colour.rgb = mix(colour.rgb, stock, id == 235 ? 0.88 : 0.68);
-		colour.rgb *= 0.78 + grain * 0.43;
+		colour.rgb *= 0.66 + grain * 0.60;
+		if (id == 235 && grain > 0.88) colour.rgb = mix(colour.rgb,vec3(1.0),0.35);
+		if (id == 235 && parent == 118) colour.rgb *= vec3(1.16,1.05,0.67);
 	} else {
 		colour.rgb = mix(colour.rgb, stock * (0.79 + grain * 0.48), id == 134 ? 0.81 : 0.64);
 	}
@@ -3621,6 +3658,14 @@ vec4 look_colour(int row, int material_id, float condition, vec2 pixel, ivec4 ne
 		colour.rgb = mix(colour.rgb, live.rgb * (0.86 + tone * 0.14), amount * 0.85);
 		colour.rgb += live.rgb * live.a * amount * 0.55;
 	}
+	if (material_id >= 254) {
+		float phase = condition * 3.0;
+		vec3 live = material_id >= 286 ? vec3(0.38,1.0,0.89) : material_id >= 278 ? vec3(0.66,0.98,0.27) : vec3(1.0,0.47,0.12);
+		return vec4(mix(colour.rgb,live*(1.0+tone*0.2),phase*0.29),colour.a);
+	}
+	if (material_id == 242 && condition > 0.8) colour.rgb = vec3(1.0,0.39,0.08)*(1.0+tone*0.35);
+	if ((material_id == 250 || material_id == 252) && condition > 0.1 && condition < 0.3)
+		colour.rgb = vec3(0.18,0.16,0.21)*(1.0+tone*0.32);
 	if (material_id == 213 || material_id == 235) return rubble_tint(colour, material_id, condition, pixel);
 	if (material_id == 237 && condition > 0.0 && condition < 0.8)
 		colour.rgb = condition > 0.4 ? vec3(1.0, 0.61, 0.14) : vec3(0.16, 0.21, 0.23);
@@ -3906,7 +3951,7 @@ void fragment() {
 	// Its caller-selected filtering remains unchanged; named presentation
 	// samplers below use explicit level zero because none enable mip filtering.
 	vec2 world_uv = (world_pixel + vec2(0.5)) / world_size_px;
-	vec2 cell_sample = texture(TEXTURE, world_uv).rg;
+	vec2 cell_sample = unpack_material(texture(TEXTURE, world_uv));
 	bool cached = palette_cache_enabled && !palette_cache_write_enabled
 #ifdef CYBER_FULL_HISTORY_TRANSPORT
 		&& !palette_side_write_enabled
@@ -3948,7 +3993,7 @@ void fragment() {
 		&& all(lessThan(side_pixel, palette_side_logical_size_px));
 	bool finish_needed = true;
 	if (palette_side_write_enabled && palette_side_previous_pass && palette_side_prune_enabled) {
-		int current_stored_id = int(floor(textureLod(palette_cache_texture, world_uv, 0.0).r * 255.0 + 0.5));
+		int current_stored_id = int(floor(unpack_material(textureLod(palette_cache_texture, world_uv, 0.0)).r * 255.0 + 0.5));
 		// Only Water can project a stored identity into Empty. Keep its full
 		// previous finish; all other IDs retain the exact original predicate.
 		if (stored_material_id != 3 && current_stored_id != 3) {
@@ -3989,7 +4034,7 @@ void fragment() {
 		&& snapshot_blend != 1.0
 #endif
 	) {
-		vec2 previous_cell_sample = textureLod(previous_world_texture, world_uv, 0.0).rg;
+		vec2 previous_cell_sample = unpack_material(textureLod(previous_world_texture, world_uv, 0.0));
 		int previous_stored_material_id = int(floor(previous_cell_sample.r * 255.0 + 0.5));
 		float previous_condition = previous_cell_sample.g;
 #if defined(CYBER_BOUNDED_CROSSFADE) && defined(CYBER_WATER_NEIGHBOUR_REUSE_006A)
