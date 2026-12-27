@@ -57,9 +57,15 @@ float fresh_face(ivec2 authored, int id) {
 // and scatter more light along the edge of a pane than through the face.
 vec4 broken_edge(vec4 bare, int id, vec2 cell) {
 	float grit = cheap_hash(cell + vec2(91.0, 17.0));
-	if (id == 35 || id == 55 || id == 71 || id == 72 || (id >= 120 && id <= 124)) {
+	if (id == 35 || id == 55 || id == 71 || id == 72 || (id >= 120 && id <= 124) || id == 310 || id == 315) {
 		bare.rgb = mix(bare.rgb, vec3(0.73, 0.96, 1.0), 0.53 + grit * 0.39);
 		bare.a = max(bare.a, 0.79);
+	} else if (id == 74 || id == 314 || id == 317) {
+		bare.rgb = mix(vec3(0.32,0.10,0.045),vec3(1.0,0.64,0.21),grit);
+	} else if (id == 311 || id == 31 || id == 58 || id == 312) {
+		// Coarse inclusions on the fracture plane, attached to the slab.
+		float stone = cheap_hash(floor((cell+grit)/3.0));
+		bare.rgb *= 0.35 + 1.22*stone + 0.28*grit;
 	} else if (id == 7 || id == 46 || (id >= 81 && id <= 94)) {
 		float fibre = cheap_hash(vec2(floor(cell.x / 5.0), cell.y));
 		bare.rgb = mix(bare.rgb, vec3(0.96, 0.69, 0.39), 0.24 + fibre * 0.51);

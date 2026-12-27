@@ -105,6 +105,8 @@ func bind(rows: Array, slots: Dictionary, bounds: Dictionary) -> void:
 				face = {"node":_new_face()}
 			_members[id] = face
 		var sprite: Sprite2D = face.node
+		# Match the maximum source-space offset in split_offset().
+		box = box.grow(16).intersection(Rect2i(Vector2i.ZERO,_sheet.get_size()))
 		sprite.region_rect = Rect2(box)
 		sprite.material.set_shader_parameter("slot",float(slots[id]))
 		face.origin = Vector2(row.authored_origin)
