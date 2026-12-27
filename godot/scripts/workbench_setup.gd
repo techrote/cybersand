@@ -867,6 +867,7 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 			+ ([FINISH_REGION] if value.has(FINISH_REGION) else []) \
 			+ ([ROUTE_EVENTS] if value.has(ROUTE_EVENTS) else []) \
 			+ ([SURVEYS] if value.has(SURVEYS) else []) \
+			+ (["paint_context"] if value.has("paint_context") else []) \
 			+ (["art_receipts"] if value.has("art_receipts") else []) \
 			+ (["gen_regions"] if value.has("gen_regions") else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
@@ -884,6 +885,8 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 		return "The authored canvas exceeds the 8,388,608-cell construction budget."
 	var size := extent_of(value)
 	if not CanvasLimits.valid(size): return CanvasLimits.error(size)
+	if value.has("paint_context") and not preload("res://scripts/workbench_paint_context.gd").valid(value.paint_context,size):
+		return "Invalid PAINT choices, selection or camera."
 	if value.has("art_receipts") and not preload("res://scripts/workbench_art_record.gd").valid(value.art_receipts,size):
 		return "Invalid art review source, region or decision."
 	if value.has("gen_regions") and not _gen_regions_valid(value.gen_regions,size):

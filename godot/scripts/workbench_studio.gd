@@ -224,7 +224,7 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 	family.size_flags_horizontal = SIZE_EXPAND_FILL
 	family.size_flags_stretch_ratio = 2.0
 	family.focus_mode = FOCUS_NONE
-	for title: String in ["All stock","New · 64","Build","Sort","Living","Signal","Finishes"]:
+	for title: String in ["All stock","New · 72","Build","Sort","Living","Signal","Finishes"]:
 		family.add_item(title)
 	family.tooltip_text = "Show all materials, one new family, or finishes across the catalogue."
 	family.item_selected.connect(func(_i: int) -> void: _filter(search.text))
@@ -579,7 +579,9 @@ func _filter(query: String) -> void:
 		var sub := id-254
 		var value := id
 		var category := 0
-		if id >= 254:
+		if id >= 302:
+			category = 2
+		elif id >= 254:
 			category = 2 if sub < 16 else 3 if sub < 24 else 4 if sub < 32 else 5
 		elif id >= 238:
 			category = 2 if id < 246 else 4 if id < 250 else 5

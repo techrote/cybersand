@@ -30,6 +30,7 @@ const ActorCatalog = Setup.ActorCatalog
 const ActorInteraction = preload("res://scripts/workbench_actor_interaction.gd")
 const AmbientAuthoring = preload("res://scripts/ambient/ambient_authoring.gd")
 const RESPONSE_LABELS := ["LA-SA · selective arrivals","LA · all events","LA · events off","RFT · fixed 20"]
+const PaintContext = preload("res://scripts/workbench_paint_context.gd")
 const ZOOMS := [Vector2i(240,135),Vector2i(480,270),Vector2i(960,540)]
 const TOOL_NAMES := ["Paint","Place body","Select body","Move selected","Place source","Grab physical part","Place / rotate (paused)"]
 var actor_interaction: RefCounted
@@ -1925,6 +1926,7 @@ func installed(candidate: Dictionary) -> void:
 	_pending_retain_generated = false
 	var previously_had_actors: bool = not applied.get("actors",[]).is_empty()
 	applied = candidate.duplicate(true)
+	applied.erase(PaintContext.KEY)
 	pixel_flight.installed.call_deferred(retained_flight_view,installed_request_serial)
 	if is_instance_valid(strata): strata.play_installed()
 	# List presentation never owns input. An explicit request (including a
@@ -2109,6 +2111,8 @@ func installed(candidate: Dictionary) -> void:
 	_start_in_patterns = false
 
 	route.installed()
+	if candidate.has(PaintContext.KEY) and not retained_cells:
+		PaintContext.restore(self,candidate[PaintContext.KEY])
 	# Queue after the initial workspace choice. Later map loads stay in play.
 	if _start_in_playbook:
 		_start_in_playbook = false
@@ -2602,7 +2606,7 @@ func save_setup() -> bool:
 	if layered:
 		if not strata.save_named(_name.text): return false
 	else:
-		var start := authored_start().duplicate()
+		var start := PaintContext.snapshot(self)
 		var dressed := false
 		if not _material_baseline.is_empty():
 			for i: int in range(2,_material_baseline.cells.size(),3):
