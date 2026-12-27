@@ -12,51 +12,59 @@ related-documents: [../architecture/shared-workbench-authoring-data.md, ../refer
 
 ## How can I generate and combine editable parts?
 
-On paused Play, **Select** a rectangle and open **Paint → Parts + art →
-Batch**. Another path is **Art batches → Parts batch**. The fields next to
-**Fit** set the request rectangle in world cells. An untouched first
-request takes the PAINT selection or, without one, a 96 × 64 rectangle at
-the camera centre. Closing and reopening Art keeps your X, Y, W and H,
-even if the selection changed while Art was hidden.
+Pause and choose the target layer. **Play** changes simulation material.
+**Scripted**, **Effects** and **Background** change the artwork on that
+Strata layer. Make the layer visible and editable. In **Paint → Parts + art**,
+select a doorway or other area to preserve and press **Protect**.
+Now select the destination, up to 128 × 128 cells, and open **Batch**.
+Check the layer, dimensions, origin and locks in the header. The sheet
+reads that layer and a one-cell rim where available.
 
-Drag **Select** while Art is visible to follow a new selection. Loading
-a start may restore a selection while Art is already visible. This
-updates the inspectors and leaves the request alone. PAINT reports a
-separate `selection_drawn` signal for a completed Select drag. Press
-**Fit** to use the current selection, trimmed around its centre to at
-most 128 × 128. With no selection, Fit centres a 96 × 64 request on the
-view. These controls affect the next request. **Protect** adds a separate
-excluded rectangle. The contact sheet reads the area and a one-cell border
-through PAINT. **Local rules** works offline.
+On Play, **Art batches → Parts batch** also accepts a request rectangle.
+An untouched first request takes the PAINT selection or a 96 × 64 area
+at camera centre. Editing X, Y, W or H sets the bounds. Hiding, revealing
+or loading a saved selection leaves them alone. Drag **Select** with
+Art visible to follow the next selection. **Fit** centres the request
+on the selection, trimmed to 128 × 128, or on the camera with no selection.
 
-* Select **Flywheel**, **Condenser** or **Rail portal**. Choose a palette,
-  mirror direction and seed. **Clear** reserves bottom rows, useful for a
-  route beneath a machine. Leave at least 40 × 28 usable cells within the
-  128 × 128 Patterns footprint. The two couplings follow adjacent metal or
-  pipe heights where available. **Generate 3** shares the footprint and
-  part names across variants.
-* **Import** in Parts + art accepts an array of independent editable
-  assets in the Brief schema. Select a **Source** in Batch and press
-  **Compare** to group up to three with identical briefs and part order.
-  A source can also come from Direct JSON Stage. **Copy source** preserves
-  each original material rectangle, order and identity. For a reusable
-  offline example, select 96 × 64 or larger, choose **Relay Fin** and
-  press **Compare**. The editable motor, coil and rotor sources in
-  `godot/data/relay_motors.json` are authored examples.
-* Pick an entire column, then change any part to A, B, C or Off. Orange
-  hatching flags occupied and protected cells. The sheet uses catalogue
-  colours. **Try in Play** shows the mix under the actual world lights.
-  Switch to **Current** and back to **Proposed**, then **Adopt** to paint.
-  To iterate before placing, use **Mix → source** and turn off the parts
-  to leave alone. This keeps the mix for the current session. **Reject**
-  is a profile decision. The generator cannot change that vote.
-* To touch up placed art, select its original location, choose its source
-  in Parts + art, check the affected components and reopen Batch.
-  **Repair checked** offers Replate, Relight and Edge trim. Choose one or
-  mix the repaired components. The final Play preview verifies each change
-  before adoption. A saved placement can be reopened by selecting its
-  original top-left corner and opening Parts + art. **Brief** and
-  **Import** remain available for external repairs.
+* **Local rules** works offline. Select Flywheel, Condenser or Rail portal,
+  choose palette, mirror and seed, then **Generate 3**. **Clear** reserves
+  bottom rows. Leave at least 40 × 28 usable cells. The couplings follow
+  nearby metal or pipe heights where available.
+* **Import** in the drawer accepts independent Parts assets as a JSON
+  array. **Source → Compare** groups up to three matching briefs with
+  the same part order. Try **Relay Fin** at 96 × 64 or larger. **Copy source**
+  exports the ordered material rectangles and identity.
+* Pick a column, then set each part to A, B, C or **Off**. Orange hatching
+  marks occupied or protected cells. **Mix → source** keeps an editable
+  draft for this session. **Reject** records the author's decision locally.
+* The sheet uses catalogue colours. Try the mix in the scene and switch
+  **Current** and **Proposed** under the same lights. Check the counts of
+  additions, replacements and skipped cells. **Adopt** applies only the
+  reviewed changes. Undo and Redo follow the active layer. Save the full
+  Strata scene to keep rear work.
+* For a touch-up, select a point on the installed piece and press **Find**.
+  Check the parts to change. **Batch → Local rules → Repair checked**
+  offers Replate, Relight and Edge trim. **Brief** and **Import** also
+  support external repairs. An unchanged paint value cannot reveal that
+  someone repainted it by hand. Protect such cells explicitly.
+
+### How do I reuse hand-painted or imported parts?
+
+**Lift** copies the selected cells into parts grouped by material, including
+their finishes and clipped protections. Select a new destination and open
+**Batch → Saved** to reuse the copy. **Donor…** works with the current
+**Source**, a local JSON **File…** or the **Clipboard**. Crop in source
+coordinates, optionally mirror left to right, then turn in quarter turns.
+Cyan marks sockets and orange marks protections. **Save & compare** keeps
+the editable donor locally and stages a comparison when the selection fits.
+A session-only warning means local storage failed. Neither action paints.
+
+For one-byte inputs, [convert the original with its named catalogue](../architecture/shared-workbench-authoring-data.md#converting-a-legacy-byte-plane).
+The [donor format](../architecture/shared-workbench-authoring-data.md#editable-donor-input)
+accepts a single ordered Parts asset or a row-major material plane.
+**Saved** belongs to this profile. An adopted placement travels with the
+saved document, including the source geometry needed for later repairs.
 
 ### Can an existing Art provider propose editable parts?
 
@@ -87,55 +95,76 @@ malformed variant remain available. A repair can write only within
 the original part footprint. Changed selection, world or locks retire
 the preview. **Stop** or closing the sheet retires its owned request.
 
-The generator in `workbench_art_foundry.gd` records its procedural identity,
-seed, settings, ports and context hash. The source of a mixed part includes
-its input ID, run and content digest. Adopted `art_receipts` optionally retain
-`sources` (ordered editable planes and ancestors) and `placed` (local runs
-actually placed or carried forward). Existing documents need neither field.
-Local and provider designs fill gaps. In-place batch repair checks the latest matching
-placement, its exact parent, the topmost adopted part, stored values, removal,
-current locks and doorway protections. A manually repainted identical value
-is indistinguishable, so protect such cells explicitly. Source planes and
-adoption records retain 16-bit material IDs. Each placement checks the
-running catalogue. A changed target invalidates the contact sheet.
+The [placement contract](../architecture/shared-workbench-authoring-data.md#material-parts-and-review-receipts)
+covers ownership, coatings, source lineage and saved locks for hand,
+local, provider and queue proposals. The live catalogue checks material
+availability again before placement.
 
 Batch Lab tiles and Architecture crops continue to store two-byte, little-endian
 material IDs. Capturing a v2 Workbench baseline copies the complete ID and
 retains the separate finish plane in source provenance. Batch Lab reconstructs
 an isolated material layout without those finishes and verifies the native
 three-byte readback before starting an attempt.
-Undo removes the placement and its receipt in one PAINT transaction. The
-usual setup budget applies to the complete provenance before painting.
 
 ### How do I review an installed queue job?
 
-In **Batch**, choose **Queue · Terra** or **Queue · Astra**. These use
-the signed-in Windows user's existing ArtGenQueue. Set the mounting edge,
-one to three takes and a short direction. Use **New** for a fresh batch
-ID. **Review brief** shows the exact selection, sockets, locks, one-cell
-rim, materials and outgoing jobs. **Review repair** includes the source
-geometry and checked keys. Only **Enqueue** starts real work. Astra may
-incur charges. No client, key or dispatcher is installed by Workbench.
+Choose **Queue · Terra** or **Queue · Astra**. Dispatch uses the signed-in
+Windows user's installed ArtGenQueue. The selected tier can incur charges.
+Opening the sheet, reading jobs and reviewing proposals send nothing.
 
-The queue continues if you close the sheet. **Read** checks the batch ID
-and tier without submission. Return to the same selection, paint choices,
-surrounding cells, protections and repair source. Read restores the form
-and checks the reconstructed request against the plan. Pending aggregates
-can identify how many jobs are active before the dispatcher identifies
-which ones. Click the job count for individual receipts, errors, tokens
-when known, prompts and replies. A completed job can still be rejected
-if its part geometry is invalid. Reading a partial batch lets you work
-on finished takes. Read again explicitly for later arrivals.
+1. Describe the job and set **Takes** to the number of requests. **Custom…**
+   accepts smaller footprints, a role and unique comma-separated part names
+   in back-to-front order. Choose a mounting edge or **Free**.
+   **Briefs → Edit direction** gives you a multiline editor. **Save as**
+   keeps the design controls locally. Applying a brief uses current cells
+   and locks, with automatic pins if size, layer or protections conflict.
+2. Open **Pins…** to toggle attachment cells. Wheel to zoom, right-drag
+   to pan, **Fit** to see the rim and **Auto** to restore the mount.
+   The outer rim is read-only. Orange areas are protected. **May vary**
+   describes where changes are welcome. Press **Use pins**. Repair keeps
+   the original sockets and variation.
+3. **New** creates a fresh batch ID. **Review brief** or **Review repair**
+   shows the actual guide and outgoing prompts, including geometry,
+   palette, locks and neighbouring cells. Enqueue from that review to
+   start work. The **Enqueue** menu also sends a new design or repair
+   immediately, without the review step. Closing the sheet leaves
+   dispatched jobs running.
+4. **Jobs** recalls the tier, batch, revision and original footprint.
+   Switch to the original layer first. **Read** accepts a batch ID on
+   the chosen tier. The sheet refreshes pending work and lets you use
+   finished takes as they arrive. The editable count opens per-job status,
+   receipt, response, prompt and guide. Missing token usage stays unknown.
+   A completed receipt can still yield invalid geometry. Incomplete,
+   failed, uncertain and rejected jobs supply no editable take.
+5. Use the A/B/C menus to bring any three compatible takes into view.
+   Read another batch for the same origin, brief, order, scope and parent
+   to compare across revisions or tiers. The menu identifies tier,
+   revision and reported usage. A slot swap keeps the per-part choices.
+   **Revise one** in job details or **↻** on a take prepares a single
+   successor with a fresh ID. Edit the direction and check the tier
+   before submitting. Sibling takes remain available.
 
-Use **Try in Play** and switch between **A**, **B**, **C** and **Mix**
-with your chosen part mask. Each version uses its own temporary light
-history. **Current** returns to the unmodified scene. Only **Adopt**
-commits. For a touch-up, check just the target part on the placed source.
-A repair may change only cells still matching its recorded placement
-and originally visible under that part. Overlapping trim, missing cells,
-protected areas and hand corrections survive. Undo and Redo move the
-receipt with the cells. Saved starts retain the ordered planes, original
-job and parent identities, request, response digest and token receipt.
+**Edges…** compares the fitted mix, source alone and current cells.
+Choose a left or right recess to inspect its local rows and minimum empty
+depth. The orange rim shows neighbouring material. A recess at the top
+or bottom border may simply be the end of the crop.
+
+Socket coverage counts occupied pins in the visible mix. Contact checks
+the four direct neighbours against existing material outside an edge pin
+or beside an interior pin. Separate cells have no continuous path to a
+contact. These observations establish neither physical support nor passage.
+
+For current revisioned jobs, Workbench compares the saved material and
+finish context with the new capture and holds changed cells out of the
+proposal. Original and current protections both apply. A repair also
+needs the exact parent. Earlier plans require the original selection,
+paint choices, locks, source and surrounding cells to reproduce the brief.
+If the open preview expires, recapture before adopting. The [inbox and
+placement records](../architecture/shared-workbench-authoring-data.md#material-parts-and-review-receipts)
+have different lifetimes.
+
+Use **A**, **B**, **C** and **Mix** to inspect variants with the selected
+part mask. Play keeps a separate temporary light history for each one.
 
 When **Compare** is opened on the latest placement, each compatible
 saved take becomes a fresh revision of the current source. Only existing
@@ -146,6 +175,10 @@ The original take, current parent and derived source have distinct
 identities. Comparing a previous take never replays a stale repair.
 
 ### Recorded queue exercise on Windows, 27 December 2026
+
+The following counts describe the earlier Fittings exercise. Its Astra
+job is synthetic. See the [current Windows handoff](../operations/material-district.md)
+for subsequent live submissions and saved-receipt comparisons.
 
 On #1079 at `c8fbe16345` with the custom parts, contact and Find changes
 in this checkpoint, Godot 4.7 stable `5b4e0cb0fd` ran Forward+ Vulkan

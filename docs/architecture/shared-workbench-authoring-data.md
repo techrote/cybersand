@@ -42,14 +42,13 @@ Play plane.
   GEN `owned` regions use boxes. Coordinates for those three fields are
   in world space. GEN `locks` use `[x,y,w,h]`. Keep GEN provenance as
   editable metadata. Reopening does not run the generator.
-* Art source `parts` and receipt `placed` contain local
-  `[x,y,w,h,material_id]` boxes. Use `260` for the base in this example.
-  Never put the coating in an art ID. `target` gives the world origin.
-  Preserve `order`, selected part names, parent, model, run, settings,
-  `sources`, locks and review status verbatim. The Play baseline and
-  ordered edits supply the actual coating. Replaying a receipt would
-  paint over later hand work. Source selectors and the legacy Setup
-  `material` field also take plain IDs under their own restricted palettes.
+* Art source `parts` and receipt `placed` use local `[x,y,w,h,paint]`
+  boxes. A plain ID still means the default finish. A coated selection
+  uses the same paint word as a v2 edit, including `5374212` for 260/82.
+  The finish sits above both ID bytes. `target` gives the world origin.
+  Preserve the [entire receipt](#material-parts-and-review-receipts).
+  Never replay it over the authored cells. Model replies, palette choices
+  and the legacy Setup `material` selector still use plain IDs.
 
 ### Which envelope did I open?
 
@@ -153,49 +152,105 @@ not run.
 
 ## Material parts and review receipts
 
-Use [Parts + art](../operations/material-district.md#how-do-i-compare-finishes-build-parts-and-review-art)
-on paused Play. A preview borrows the World shader and a copy of the
-current cell and finish images, including the RGBA8 Vulkan device picture.
-It restores only its own bindings. On a tint path the shelf says so.
-The shelf uses the two brush choices within the author's current light
-and zoom. A separate showroom would change the light and scale. Searches
-include finish names. Looks 32 through 43 keep the underlying rule ID.
+[Parts + art](../systems/workbench-direct-art-batches.md#how-can-i-generate-and-combine-editable-parts)
+reads the selected layer on a paused canvas. A Play preview borrows the
+World shader and copied cell and finish images. The [finish shelf](../operations/material-district.md#how-do-i-compare-finishes-build-parts-and-review-art)
+compares two brush choices at the current light and zoom. A decorative preview
+temporarily replaces the selected Strata picture. **Current** restores
+the previous image. Adopting rear art changes no Play cells or supports.
 
-The same readback and expected-value PAINT receipt used by the local brush
-apply the checked components of a proposal. A completed, recorded edit
-adds an `art_receipts` row including origin, plane, selected components,
-world protections, mode and the editable asset. That asset includes source
-ID, parent, model, run, settings, local rectangles and compositing order.
-A receipt survives saving and reopening without replay. Undo restores
-both parts of the transaction. An author's source selection in Saltline
-and Tide Mill is distinct from approval in the review UI.
+| Record | Owner and lifetime |
+|---|---|
+| Play placement | Setup `art_receipts` follows the confirmed PAINT edit through Undo, Redo and save. |
+| Decorative placement | The matching `scripted`, `effects` or `background` row in `scene.planes` owns its rectangles, `art_receipts` and layer history. A receipt naming a different plane is invalid. Save a Strata document to retain it. |
+| Queue inbox | `user://art_queue/<batch>/` holds the tier plan, job index, revision tags and verified receipts. A settled batch can be read offline. Opening a job does not resubmit it. |
+| Personal library | `user://workbench/art-donors-v1/` stores editable donors. Patterns stores a flattened mask. The review profile holds human decisions keyed by run and source ID. These files stay outside document Undo. |
 
-The review drawer keeps temporary protection rectangles until Clear or
-Close. GEN and art consult saved guards, sockets and Deck headroom in
-the same plane. Manual painting remains explicit. **Brief** saves the
-requested component list in the local profile keyed by the source content.
-A returned child must keep the parent, brief and order, every unchecked
-part and the footprint of each checked part. A new proposal can be reviewed
-independently. Import has no authority to paint. The author can reject
-an ID and run locally. Pick a new ID for a repaired version. A review
-profile is outside the authored document and Undo history. Decorative
-Patterns retain the flattened mask while adopted Play records keep all
-source components. The [Direct JSON adapter](../systems/workbench-direct-art-batches.md)
-honors the original operation limits and restricted target materials.
+A placement records world `target`, `plane`, selected `parts`, `locks`,
+`mode`, `review` and the editable `asset`. Keep its `id`, `parent`, `run`,
+`model`, `settings`, `brief`, local rectangles and back-to-front `order`.
+Optional `sources` retain other takes and ancestors. Optional `placed`
+records the paint applied or carried forward at that location. Older rows may lack
+both. A saved placement reopens without a queue, receipt cache or source
+file. Cell history itself stays in memory.
 
+**Brief** records the requested parts against the source in the local
+profile. An imported repair must preserve the parent, brief, order,
+unchecked parts and the bounds of each checked part. New designs from
+the generators and donor tool fill gaps. Only explicit adoption can write.
 
-For [installed queue jobs](../systems/workbench-direct-art-batches.md#how-do-i-review-an-installed-queue-job)
-the Workbench preserves the job ID, tier, prompt and guide, hashes,
-model, token receipt and the ordered source rectangles. The installed
-queue owns dispatch. Workbench has only a plan copy and a receipt reader.
-The same proposal preview and PAINT receipt handle local and queue plans.
-The last placement at an origin owns the recorded parts there. **Find**
-uses the centre of the current selection to recover the recorded visible
-part, even after a manual touch-up. A repair still compares the original
-placed cell value with the current value before including that cell.
-Partial adoption retains the unmodified returned planes alongside the
-merged result. A four-neighbour contact count describes the picture,
-without making claims about simulated attachment or passage.
+**Find** uses the selection centre and latest placement per origin on
+the active layer. An in-place repair checks that parent, the topmost
+adopted part at each cell and the full current paint word. Deleted or
+changed cells and unrequested parts stay untouched. A partial repair
+keeps the original proposal and parent alongside the merged result.
+Temporary protections expire on Clear or Close. Saved locks, protected
+openings, sockets and Deck headroom constrain future proposals on that
+plane. GEN Replace also skips placed art.
+
+For [queue jobs](../systems/workbench-direct-art-batches.md#how-do-i-review-an-installed-queue-job),
+the installed dispatcher owns execution. Workbench checks plan and job
+identity, model, completion and reply integrity before validating geometry.
+A queue asset keeps the batch, tier, job, prompt, guide, hashes and API
+receipt with reported usage. Revisioned requests identify the series
+and any retried job. Mixed parts name their contributing run, ID and
+digest. Reading a revisioned job reconstructs its original cells and
+finishes from `current_xywh_id_finish` and checks the context digest.
+Differences from the fresh capture become exclusions. A change of layer,
+capture, selection or locks after preview requires a new review.
+
+### Editable donor input
+
+[Donor…](../systems/workbench-direct-art-batches.md#how-do-i-reuse-hand-painted-or-imported-parts)
+accepts one ordered Parts object or JSON with a nonempty string `id`,
+`size` as `[width,height]` and a flat row-major `ids` array. Empty cells
+are transparent. Supply a parallel `finishes` array for coatings. To name
+parts, supply both a back-to-front `order` and zero-based `part_index`
+for every cell. Otherwise the importer groups by material.
+
+```json
+{
+  "id": "sight-port",
+  "size": [3, 2],
+  "ids": [62, 260, 62, 62, 0, 62],
+  "finishes": [0, 82, 0, 0, 0, 0],
+  "order": ["frame", "lens"],
+  "part_index": [0, 1, 0, 0, 0, 0],
+  "plane": "scripted",
+  "sockets": [[0, 1], [2, 1]],
+  "protect": [[1, 1, 1, 1]]
+}
+```
+
+Optional `material_sha256` and `finish_sha256` cover the **original**
+uncompressed planes separately, little-endian uint16 IDs and uint8
+finishes respectively. The importer clips rectangles and protections
+to `crop` (`[x,y,w,h]`), drops outside sockets, then applies `mirror_x`
+and clockwise quarter `turns` to all surviving geometry. A crop fits
+within 128 × 128. The new source's JSON `settings` retain `original`,
+the source and plane digests, transform, `source_layer` and `target_layer`.
+The [record validator](../../godot/scripts/workbench_art_record.gd)
+checks the paint words. The running catalogue authorizes placement.
+
+### Converting a legacy byte plane
+
+Use [convert_donor.py](../../tools/worlds/convert_donor.py) for an
+uncompressed plane with one material byte per cell. Supply the original
+ID-to-name dictionary as JSON, including `"0":"empty"`. Names must match
+valid material labels in the [target catalogue](../../native/include/cybersand/material.hpp).
+The converter checks every used ID in the whole parent, including cells
+outside the crop. It never guesses a label or interprets zero as erasure.
+
+Run `python tools/worlds/convert_donor.py --help` for the full syntax.
+Pass the original file and a new output path, `--labels`, `--size W H`,
+`--crop X Y W H`, and the expected full-plane `--sha256`. Add `--crop-sha256` to
+check a known extraction. Identify the source with `--namespace`, `--id`,
+`--model` and `--layer`. `--orientation` labels the original alignment.
+Transform it in the donor preview. The output keeps the exact crop
+bytes as base64, parent dimensions and digest, crop rectangle and
+digest, and the explicit old ID, label and target ID mapping in
+`settings.original.legacy`. The model label is supplied by the author. The converter
+creates no provider receipt.
 
 ## Local GEN brush and Saltline
 
