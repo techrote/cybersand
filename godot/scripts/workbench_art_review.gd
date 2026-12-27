@@ -1,6 +1,7 @@
 extends VBoxContainer
 ## Local, explicit adoption of an editable proposal. The only write to
 ## Play goes through the editor, after rechecking the exact capture.
+const Patch = preload("res://scripts/workbench_gen_patch.gd")
 const Record = preload("res://scripts/workbench_art_record.gd")
 const Stock = preload("res://scripts/workbench_stock_parts.gd")
 const Book = preload("res://scripts/depth/workbench_pattern_shelf.gd")
@@ -89,7 +90,7 @@ func mount(paint: Control) -> void:
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.max_lines_visible = 4
 	editor.cells_operation_finished.connect(_completed)
-	assets = JSON.parse_string(FileAccess.get_file_as_string(SOURCE))
+	for source: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(SOURCE)): _register(source)
 	if FileAccess.file_exists(DECISIONS): _decisions.load(DECISIONS)
 
 
@@ -141,12 +142,14 @@ func stage_asset(asset: Dictionary, area: Rect2i, locks: Array) -> bool:
 	layout.studio.show_palette(false)
 	if not visible: open()
 	editor.selection = area
-	_locks = locks.duplicate(true)
+	for box: Array in locks:
+		if box not in _locks: _locks.append(box.duplicate())
 	_reload(idx)
 	return preview()
 
 
-func _register(asset: Dictionary) -> int:
+func _register(source: Dictionary) -> int:
+	var asset := Record.ordered(source)
 	for i: int in assets.size():
 		if asset.id == assets[i].id and asset.run == assets[i].run:
 			return i if asset == assets[i] else -1
@@ -190,7 +193,7 @@ func _choose(index: int) -> void:
 		components.remove_child(child)
 		child.queue_free()
 	_flags.clear()
-	for part: String in asset.parts:
+	for part: String in asset.order:
 		var box := CheckBox.new()
 		box.text = part.capitalize()
 		box.button_pressed = true
@@ -247,25 +250,32 @@ func protect() -> void:
 
 func _all_locks() -> Array:
 	var locks := _locks.duplicate(true)
-	for spec: Dictionary in editor.bench.applied.get("gen_regions",[]):
-		if spec.plane == "play": locks.append_array(spec.locks)
-	for row: Dictionary in editor.bench.applied.get("art_receipts",[]):
-		if row.plane != "play": continue
-		locks.append_array(row.locks)
-		for box: Array in row.asset.brief.protect:
-			locks.append([box[0]+row.target[0],box[1]+row.target[1],box[2],box[3]])
-		for socket: Array in row.asset.brief.sockets:
-			locks.append([socket[0]+row.target[0],socket[1]+row.target[1],1,1])
+	locks.append_array(Patch.protections(editor.bench.applied,"play"))
 	return locks
 
 
 func brief() -> void:
-	var data := {"repair":_parts(),"parent":_asset(),"target_plane":"play","target":str(editor.selection),
-		"locked_world_rectangles":_all_locks(),"return":"One new JSON asset. Copy parent schema. Set parent to source ID. Keep unrequested parts, scale, sockets and clearance. Use local [x,y,width,height,material] rectangles only."}
+	if _parts().is_empty():
+		_say("Check the parts you want repaired.")
+		return
+	DisplayServer.clipboard_set(JSON.stringify(repair_request()))
+	_say("Copied the local repair brief with source parts and locks.")
+
+
+func _request_key() -> String:
+	return JSON.stringify(_asset()).sha256_text()
+
+
+func repair_request() -> Dictionary:
+	var scope := _parts()
+	_decisions.set_value("repair",_request_key(),scope)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(DECISIONS.get_base_dir()))
+	if _decisions.save(DECISIONS) != OK: _say("Keep this review open. The repair scope is in memory only.")
+	var data := {"repair":scope,"source_digest":_request_key(),"parent":_asset(),"target_plane":"play","target":str(editor.selection),
+		"locked_world_rectangles":_all_locks(),"return":"One new JSON asset. Copy parent schema. Set parent to source ID. Keep unrequested parts, scale, sockets and clearance. Keep order. Each part may only reuse its own existing footprint. Use local [x,y,width,height,material] rectangles only."}
 	if not candidate.is_empty():
 		data["existing_materials"] = Array(candidate.context)
-	DisplayServer.clipboard_set(JSON.stringify(data))
-	_say("Copied the local repair brief with source parts and locks.")
+	return data
 
 
 func import_clipboard() -> void:
@@ -280,14 +290,22 @@ func import_text(raw: String) -> void:
 	if not Record.asset_ok(incoming):
 		_say("Invalid proposal. Use the Brief format.")
 		return
+	incoming = Record.ordered(incoming)
 	if not incoming.parent.is_empty():
 		var parent := _asset()
-		if incoming.parent != parent.id or incoming.brief != parent.brief or incoming.parts.size() != parent.parts.size():
+		var scope: Array = _decisions.get_value("repair",_request_key(),[])
+		if scope.is_empty() or incoming.parent != parent.id or incoming.brief != parent.brief or incoming.get("order") != parent.order:
+			_say("Copy Brief for the selected parent. Keep its order, size and sockets.")
+			return
+		if incoming.parts.size() != parent.parts.size():
 			_say("Repair must match the selected parent and its brief.")
 			return
 		for key: String in parent.parts:
-			if not incoming.parts.has(key) or (key not in _parts() and incoming.parts[key] != parent.parts[key]):
+			if not incoming.parts.has(key) or (key not in scope and incoming.parts[key] != parent.parts[key]):
 				_say("Repair changed a protected component.")
+				return
+			if key in scope and not Record.within_part(parent.parts[key],incoming.parts[key],parent.brief.size[0],parent.brief.size[1]):
+				_say("Repair exceeded the requested part footprint.")
 				return
 	var index := _register(incoming)
 	if index < 0:
@@ -301,7 +319,8 @@ func reject() -> void:
 		_say("Waiting for the current PAINT receipt.")
 		return
 	_mark(_identity(),"rejected")
-	_choose(choices.selected)
+	invalidate()
+	details.text = details.text.get_slice("\n",0)+"\n"+_asset().model+" · rejected"
 	_say("Rejected. Copy Brief for a bounded repair.")
 
 
@@ -437,7 +456,7 @@ func adopt() -> bool:
 func _completed(token: int, result: Dictionary) -> void:
 	if token != _receipt or not _receipt: return
 	_receipt = 0
-	if result.get("status","") == "completed":
+	if result.get("status","") == "completed" and result.get("recorded",false):
 		var id: String = accept.get_meta("decision")
 		_mark(id,"accepted")
 		if id == _identity(): details.text = details.text.get_slice("\n",0)+"\n"+_asset().model+" · accepted"

@@ -29,7 +29,10 @@ static func _boxes(rects: Variant, extent: Vector2i, values := false) -> bool:
 
 
 static func asset_ok(asset: Variant) -> bool:
-	if not _keys(asset,["id","parent","run","model","brief","settings","parts"]): return false
+	if not asset is Dictionary: return false
+	var names := ["id","parent","run","model","brief","settings","parts"]
+	if asset.has("order"): names.append("order")
+	if not _keys(asset,names): return false
 	var brief: Variant = asset.brief
 	if not _keys(brief,["role","size","plane","orientation","sockets","clearance","protect","vary"]): return false
 	for v: Variant in [asset.id,asset.run,asset.model,asset.settings,brief.role,brief.orientation,brief.clearance,brief.vary]:
@@ -41,6 +44,12 @@ static func asset_ok(asset: Variant) -> bool:
 	for point: Variant in brief.sockets:
 		if not _point(point,size): return false
 	if not asset.parts is Dictionary or asset.parts.is_empty(): return false
+	if asset.has("order"):
+		if not asset.order is Array or asset.order.size() != asset.parts.size(): return false
+		var seen := {}
+		for key: Variant in asset.order:
+			if not key is String or not asset.parts.has(key) or seen.has(key): return false
+			seen[key] = true
 	for key: Variant in asset.parts:
 		if not key is String or key.strip_edges().is_empty() or not _boxes(asset.parts[key],size,true) or asset.parts[key].is_empty(): return false
 	return true
@@ -65,3 +74,23 @@ static func canonical(row: Dictionary) -> void:
 	brief.size = Array(PackedInt32Array(brief.size))
 	for rows: Array in [row.locks,brief.sockets,brief.protect] + row.asset.parts.values():
 		for i: int in rows.size(): rows[i] = Array(PackedInt32Array(rows[i]))
+
+# The file writers sort object keys. Retain compositing order explicitly.
+static func ordered(asset: Dictionary) -> Dictionary:
+	var copy := asset.duplicate(true)
+	canonical({"target":[],"locks":[],"asset":copy})
+	if not copy.has("order"): copy.order = copy.parts.keys()
+	return copy
+
+
+static func within_part(old: Array, new_boxes: Array, width: int, height: int) -> bool:
+	var mask := PackedByteArray()
+	mask.resize(width*height)
+	for box: Array in old:
+		for y: int in range(box[1],box[1]+box[3]):
+			for x: int in range(box[0],box[0]+box[2]): mask[y*width+x] = 1
+	for box: Array in new_boxes:
+		for y: int in range(box[1],box[1]+box[3]):
+			for x: int in range(box[0],box[0]+box[2]):
+				if not mask[y*width+x]: return false
+	return true

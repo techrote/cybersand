@@ -88,13 +88,20 @@ func exercise() -> bool:
 	panel._choose(1)
 	panel._flags.housing.button_pressed = false
 	panel._flags.rotor.button_pressed = false
-	var repair: Dictionary = panel._asset().duplicate(true)
+	var request: Dictionary = panel.repair_request()
+	if not check(request.repair == ["gauge"],"Issued scope includes only the gauge"): return false
+	panel._flags.housing.button_pressed = true
+	var repair: Dictionary = request.parent.duplicate(true)
 	repair.parent = repair.id
 	repair.id = "saltline-03-test"
 	repair.parts.housing[0][4] = 1
 	panel.import_text(JSON.stringify(repair))
 	if not check(panel._asset().id == "saltline-02" and panel.status.text.contains("protected"),"Out-of-scope repair rejected"): return false
 	repair.parts.housing = panel._asset().parts.housing
+	repair.parts.gauge = [[0,0,88,56,62]]
+	panel.import_text(JSON.stringify(repair))
+	if not check(panel._asset().id == "saltline-02" and panel.status.text.contains("footprint"),"Repair cannot cover protected sibling"): return false
+	repair.parts.gauge = panel._asset().parts.gauge.duplicate(true)
 	repair.parts.gauge[0][4] = 62
 	panel.import_text(JSON.stringify(repair))
 	if not check(panel._asset().id == repair.id and panel._asset().parent == "saltline-02","Independent gauge repair"): return false
@@ -107,6 +114,9 @@ func exercise() -> bool:
 		if not check(panel.has_candidate() and not panel.candidate.cells.is_empty(),"Sized structure " +panel.status.text): return false
 		if kind == 1:
 			if not check(panel._flags.has("lining"),"Independent lining"): return false
+			var vessel: Dictionary = JSON.parse_string(JSON.stringify(panel._asset()))
+			if not check(panel._register(vessel) >= 0,"Same vessel identity after JSON sorting"): return false
+			if not check(vessel.order == ["shell","lining","rim"] and panel._raster()[0] == 119,"Brass rim remains above shell after key sorting"): return false
 			if not check(panel.adopt(),"Adopt vessel") or not await until(ready,"Receipt"): return false
 			if not check(editor.undo(),"Undo vessel") or not await until(ready,"Undo vessel"): return false
 		panel.invalidate()
@@ -119,6 +129,9 @@ func direct_review() -> bool:
 	ui.set_camera(0)
 	ui._set_view(Vector2(420,205),Vector2i(256,144))
 	var saved := await readback(region)
+	editor.review.open()
+	editor.selection = Rect2i(region.position+Vector2i(10,1),Vector2i(4,2))
+	editor.review.protect()
 	ui.open_art_batches()
 	var batch: Window = ui.art_batches
 	batch.input_mode.select(0)
@@ -152,6 +165,7 @@ func direct_review() -> bool:
 	if not check(asset.parts.keys()==["01 rectangle","03 polyline"] and asset.brief.sockets==[[15,3]] and asset.brief.protect==[[3,1,2,3]],"Local parts and mask"): return false
 	var plane: PackedInt32Array = panel._raster()
 	if not check(plane[0]==58 and plane[4*68+6]==0 and plane[68+3]==0,"Erasures and masks are transparent"): return false
+	if not check(panel.candidate.clip.materials[68+10] == -1,"Stage respects the earlier protected selection"): return false
 	if not check(saved == await readback(region),"No canvas writes from Stage"): return false
 	for i: int in 6: await process_frame
 	await capture("stage-review")
