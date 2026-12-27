@@ -215,6 +215,27 @@ int main() {
         CHECK(map.begin(W,H,bay.tiles,keep,rooms));
         CHECK(map.publish({},bytes,result));
         CHECK(!result.changed && owner(68,76)==0 && owner(308,108)==0);
+        // A slab breaks halfway through a four-cell fixing. Only a single
+        // column on each lip survived the tear. The centre has no floor
+        // of its own. Leave a genuinely stationary neighbour alone.
+        std::vector<std::int32_t> lip(5*8,1);
+        const Owners::Piece west{{96,144,5,8},lip,{}};
+        const Owners::Piece east{{103,144,5,8},lip,{}};
+        CHECK(map.publish({&west,1},bytes,result));
+        CHECK(owner(96,120)==1 && owner(100,120)==0 && owner(104,120)==0);
+        const std::array<Owners::Piece,2> torn{west,east};
+        CHECK(map.publish(torn,bytes,result));
+        CHECK(owner(96,120)==1 && owner(100,120)==1 && owner(104,120)==2);
+        CHECK(owner(108,120)==0);
+        CHECK(map.begin(W,H,bay.tiles,keep,rooms));
+        std::fill(lip.begin(),lip.end(),0);
+        for (int y=0; y<8; ++y) for (int x=0; x<4; ++x)
+            lip[static_cast<std::size_t>(y*5+x)]=1;
+        const Owners::Piece other{{104,144,5,8},lip,{}};
+        const std::array<Owners::Piece,2> gap{west,other};
+        CHECK(map.publish(gap,bytes,result));
+        CHECK(owner(96,120)==1 && owner(100,120)==0 && owner(104,120)==2);
+        CHECK(map.begin(W,H,bay.tiles,keep,rooms));
         // An index above the low byte is still one selection. Material
         // 256 occupies a cell even when the red channel is zero.
         std::vector<std::uint8_t> wide(192*88*4);

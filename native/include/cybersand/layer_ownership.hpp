@@ -126,7 +126,7 @@ public:
             for (int x=0; x<wide_; ++x) {
                 const int b=index(x,y), orig=anchor_[b];
                 const std::uint16_t before=owner_[b];
-                std::uint16_t slot=orig<0 ? 0 : moving_[orig];
+                std::uint16_t slot=orig<0 ? 0 : fixing_owner(orig);
                 if (scars_[b] || before==lost || (before!=0 && slot==0)) slot=lost;
                 const bool leaves = !before && slot;
                 if (leaves && run<0) run=x;
@@ -227,6 +227,26 @@ private:
         }
     }
 
+    // A four-cell fixing can straddle a torn joint. Both lips move but
+    // neither fragment owns half of the original area if the middle has
+    // turned to chips. Resolve that one address from the two neighbouring
+    // majorities only when one of them also owns stock *inside* the joint.
+    // Never chain across gaps, a surviving wing or a protected lining.
+    [[nodiscard]] std::uint16_t fixing_owner(int b) const {
+        const auto candidate=moving_[b];
+        if (!candidate || score_[b]*2 >= std::popcount(stock_[b])) return candidate;
+        const auto split=[&](int step) {
+            const int l=b-step, r=b+step;
+            return moving_[l] && moving_[r] && moving_[l]!=moving_[r] &&
+                (candidate==moving_[l] || candidate==moving_[r]) &&
+                score_[l]*2>=std::popcount(stock_[l]) && score_[r]*2>=std::popcount(stock_[r]);
+        };
+        const int x=b%wide_;
+        if (x>0 && x+1<wide_ && split(1)) return candidate;
+        if (b>=wide_ && b+wide_<wide_*high_ && split(wide_)) return candidate;
+        return 0;
+    }
+
     void claim(const Piece& piece, std::uint16_t slot) {
         const auto& r=piece.source;
         // Source bounds can extend past the edge of the drawing for stock
@@ -251,7 +271,7 @@ private:
                         if (attached) ++count;
                     }
                 }
-                if (count>score_[b] && count*2>=std::popcount(fixed)) {
+                if (count>score_[b]) {
                     score_[b]=count; moving_[b]=slot;
                 }
             }
