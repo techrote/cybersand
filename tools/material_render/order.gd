@@ -68,6 +68,10 @@ func run() -> void:
 	var info := {"driver":RenderingServer.get_current_rendering_driver_name(),"model":wb.body_state(1).model,"at":[at.x,at.y],"tick":host.latest_snapshot.tick_index,"faults":{}}
 	var pose := held_state()
 	# The overlay over plain black and plain white gives each pixel's own colour and coverage.
+	# Desktop starts lit. Measure both the unlit plate and the off frames
+	# with the relief pass removed, including any suggested map settings.
+	host.set_material_relief({})
+	await process_frame
 	var plate := ColorRect.new()
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	host.world_view.add_child(plate)
