@@ -1130,8 +1130,10 @@ std::uint32_t Coordinator::blast_pieces(double x,double y,double radius) {
 
 Outcome Coordinator::shed_component(std::uint32_t root) {
     const auto& candidate=discovery_->candidate(root);
-    if (!candidate.valid || candidate.reason!=AdmissionReason::Ready || !discovery_->members(root,component_)) return Outcome::Stale;
-    if (component_.size()>shed_cells_) return Outcome::Unsupported;
+    if (!candidate.valid || candidate.reason!=AdmissionReason::Ready) return Outcome::Stale;
+    // A body-sized candidate will walk its bounds during capture.
+    if (candidate.cells>shed_cells_) return Outcome::Unsupported;
+    if (!discovery_->members(root,component_)) return Outcome::Stale;
     const auto b=config_.world_bounds;
     for (const auto at:component_) {
         const auto x=b.x+at%b.width,y=b.y+at/b.width;const auto p=inspect_world(x,y);
@@ -2509,8 +2511,13 @@ Outcome Coordinator::commit_prepared() {
     pending_->terrain.clear();
     const auto bounds=config_.world_bounds;
     const auto columns=(bounds.width+63U)/64U;
+    // Members arrive in row order. All cells in one run have the same
+    // freshly rebuilt tile identity. Dedupe later runs as before.
+    auto last_tile=std::numeric_limits<std::uint32_t>::max();
     for (const auto& c : pending_->cells) {
         const auto tile=static_cast<std::uint32_t>((c.y-bounds.y)/64)*columns+static_cast<std::uint32_t>((c.x-bounds.x)/64);
+        if (tile==last_tile) continue;
+        last_tile=tile;
         if (std::find_if(pending_->terrain.begin(),pending_->terrain.end(),[&](const auto& t){return t.id==tile;})==pending_->terrain.end())
             pending_->terrain.push_back(terrain_[tile].identity);
     }
@@ -2833,13 +2840,22 @@ const Coordinator::BodyFacts& Coordinator::facts(const Shard& shard,std::size_t 
         each(structural,solid);
         if (shard.counts().cargo) for (std::size_t at=0;at<area;++at) if (shard.role(at)==Role::Cargo) solid(at);
         f.runs.resize(size);
-        for (std::size_t at=0;at<size;++at) {
-            f.runs[at].left=static_cast<std::uint16_t>(at%stride && f.cells[at-1]==f.cells[at] ? f.runs[at-1].left+1 : 1);
-            f.runs[at].up=static_cast<std::uint16_t>(at>=stride && f.cells[at-stride]==f.cells[at] ? f.runs[at-stride].up+1 : 1);
+        // Separate row boundaries avoid dividing by the padded width
+        // twice per cell. The two passes still visit the same neighbours in
+        // the same order, including the full two-cell margin.
+        for (std::size_t row=0;row<size;row+=stride) {
+            const auto end=row+stride;
+            for (auto at=row;at<end;++at) {
+                f.runs[at].left=static_cast<std::uint16_t>(at!=row && f.cells[at-1]==f.cells[at] ? f.runs[at-1].left+1 : 1);
+                f.runs[at].up=static_cast<std::uint16_t>(row && f.cells[at-stride]==f.cells[at] ? f.runs[at-stride].up+1 : 1);
+            }
         }
-        for (auto at=size;at--;) {
-            f.runs[at].right=static_cast<std::uint16_t>((at+1)%stride && f.cells[at+1]==f.cells[at] ? f.runs[at+1].right+1 : 1);
-            f.runs[at].down=static_cast<std::uint16_t>(at+stride<size && f.cells[at+stride]==f.cells[at] ? f.runs[at+stride].down+1 : 1);
+        for (auto end=size;end;end-=stride) {
+            const auto row=end-stride;
+            for (auto at=end;at-->row;) {
+                f.runs[at].right=static_cast<std::uint16_t>(at+1!=end && f.cells[at+1]==f.cells[at] ? f.runs[at+1].right+1 : 1);
+                f.runs[at].down=static_cast<std::uint16_t>(end!=size && f.cells[at+stride]==f.cells[at] ? f.runs[at+stride].down+1 : 1);
+            }
         }
     }
     f.shard=shard.handle();f.revision=shard.material_revision();
