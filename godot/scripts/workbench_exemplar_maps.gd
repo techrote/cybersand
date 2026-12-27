@@ -10,11 +10,15 @@ const FOLDER := "res://data/exemplar_maps"
 # These turn over as they travel, and a carried tool keeps pointing at the mouse: aimed at the floor it props them up and
 # they stop dead. The maps hand them over with the existing "no tool" loadout. Pick another in Actor settings any time.
 const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
+# Curated maps choose their own starting physics. Ordinary editable starts and
+# Again still use the live Breakable choice. Never infer a mode from a title.
+const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5",
+	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse"]
 const MAPS := [
-	["stockworks","Stockworks","Inspect the material works with Paint. Test the structure, then use Again to reset the workshop."],
+	["stockworks","Stockworks","Reactions · Press P to run the recovery lines. Restore resets the plant."],
 	["district","Saltline · service district","D to the east pump, A to return. In Paint → GEN brush choose Deck 1, change its seed and compare the proposed span. The cyan sockets stay pinned."],
 	["tidemill","Tide Mill · tidal foundry","Breakable, lighting on. Blast the drain under the water, then amber collars 1 and 2. Watch the sluice gallery fall into the wet mill. Again resets the dock."],
-	["assay","Assay Hall · material comparisons","Run the lower reactions. Test with Breakable, radius 14, then cut the amber pins under the upper panels. Again for a new comparison."],
+	["assay","Assay Hall · material comparisons","Reactions · Run the lower tests with supports intact. Enable Breakable for the upper panels and cut the amber pins at radius 14."],
 	["lastlift","Last Lift · breakable bridge","A Scout and a raised crossing. Test with Breakable, blast the amber pin under the striped deck, then D to drive to the cyan dock. Try Gyrocrate or Wisp under Starting ride."],
 	["skyjack","Skyjack · breakable hatch","Test with Breakable. Blast the left amber latch. Hold W + F to fly Wisp into the jam, then break the loose hatch above the cockpit with two blasts."],
 	["stress1","The Last City 1 · ObjectShard stress test","2048 × 1024, four towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
@@ -128,7 +132,8 @@ static func asked(tree: SceneTree) -> String:
 	return ""
 
 static func open(wb: Control, id: String) -> bool:
-	if wb.applied.is_empty(): return _install(wb,id,"")
+	if wb.applied.is_empty():
+		return _install(wb,id,"","",id in DEMOLITION or "--breakable" in OS.get_cmdline_user_args())
 	if not wb.host.paused or wb.busy() or wb._camera_gesture_active():
 		return wb.refuse("Pause and finish edits before opening a map.")
 	var layers: Node = wb.ensure_strata()
@@ -141,6 +146,15 @@ static func open(wb: Control, id: String) -> bool:
 	var warning := Label.new()
 	warning.text = "Replace the current map and its layers?\nUnsaved changes will be lost.\nScene adds more actors. Pilot takes one by number."
 	box.add_child(warning)
+	var mode := OptionButton.new()
+	mode.name = "StartingPhysics"
+	var intended := id in DEMOLITION
+	var previous: bool = wb.breakable.wanted
+	for active: bool in [intended,not intended]:
+		var caption := "Breakable · structural collapse" if active else "Reactions · fixed supports"
+		mode.add_item(caption + ("  (map default)" if active == intended else "  (keep current)" if active == previous else ""),int(active))
+	mode.tooltip_text = "Choose the starting mode for this map. Change it later with Breakable."
+	box.add_child(mode)
 	var ride := OptionButton.new()
 	var how := Label.new()
 	how.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -167,20 +181,23 @@ static func open(wb: Control, id: String) -> bool:
 		box.add_child(how)
 	dialog.add_child(box)
 	var fence: String = layers.replacement_fence()
-	dialog.confirmed.connect(func() -> void: _install(wb,id,fence,models[ride.selected] if not models.is_empty() else ""),CONNECT_DEFERRED)
+	dialog.confirmed.connect(func() -> void:
+		# Copy the choice before the dialog and its controls leave the tree.
+		_install.call_deferred(wb,id,fence,models[ride.selected] if not models.is_empty() else "",mode.get_selected_id() == 1))
 	dialog.visibility_changed.connect(func() -> void:
 		if not dialog.visible: dialog.queue_free())
 	wb.add_child(dialog)
 	dialog.popup_centered()
 	return true
 
-static func _install(wb: Control, id: String, fence: String, model: String = "") -> bool:
+static func _install(wb: Control, id: String, fence: String, model: String = "", start_breakable: Variant = null) -> bool:
 	if not is_instance_valid(wb) or not wb.is_inside_tree(): return false
 	var layers: Node = wb.ensure_strata()
 	if not fence.is_empty() and (not wb.host.paused or wb.busy() or wb.modal_input_blocked() or fence != layers.replacement_fence()):
 		return wb.refuse("The map changed. Open it again to confirm.")
 	var row := read(id)
 	if row.has("error"): return wb.refuse(row.error)
+	row["start_breakable"] = id in DEMOLITION if start_breakable == null else bool(start_breakable)
 	with_ride(row,model)
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
 	if not wb.applied.is_empty(): policy = wb.session_policy()
@@ -188,7 +205,9 @@ static func _install(wb: Control, id: String, fence: String, model: String = "")
 	var card := row.duplicate()
 	for key: String in ["cells","baseline","planes","play","gen_regions","art_receipts"]: card.erase(key)
 	start["map"] = card
+	var restarting: bool = wb.host.workbench_mechanical_active()
 	if not layers.load_document(start,false): return wb.refuse("Map refused: "+str(wb.message))
+	if restarting: return true # The replacement Main owns presentation of the carried map.
 	wb._pending_pilot_id = 1
 	_present.call_deferred(wb,row,wb._pending_request_serial)
 	return true
@@ -200,6 +219,9 @@ static func _present(wb: Control, row: Dictionary, serial: int) -> void:
 	if not is_instance_valid(wb) or not wb.is_inside_tree(): return
 	wb.presenting = false
 	if wb.host._microscenario_request_serial != serial: return
+	# Wait for the admitted replacement, including a new Main when Structures owned
+	# the old World. Refusal and cancellation leave the old choice untouched.
+	if row.has("start_breakable"): wb.breakable.want(row.start_breakable)
 	wb._name.text = str(row.id)
 	wb._set_view(Vector2(row.view[0],row.view[1]),Vector2i(int(row.view[2]),int(row.view[3])))
 	if row.has("lighting"): wb.lighting.suggest(row.lighting)

@@ -61,7 +61,7 @@ func exercise() -> bool:
 	studio.family.select(1)
 	studio.family.item_selected.emit(1)
 	print("PROOF stock ",studio.palette.item_count," last ",studio.palette.get_item_text(studio.palette.item_count-1) if studio.palette.item_count else "")
-	if not check(studio.palette.item_count == 64,"64 distinct new stocks"): return false
+	if not check(studio.palette.item_count == 72,"72 distinct new stocks"): return false
 	if not choose("260") or not check(editor.material_id == TEST_ID,"ID search"): return false
 	studio._select_slot(true)
 	if not choose("glacier glass"): return false

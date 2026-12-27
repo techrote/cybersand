@@ -30,7 +30,7 @@ def checked(path, expected):
 
 
 def archive(rev, dest):
-    entries = ["godot", "native/include/cybersand/material.hpp",
+    entries = ["godot", "examples/worldgen/*.json", "native/include/cybersand/material.hpp",
                "LICENSE_STATUS.md", "THIRD_PARTY_NOTICES.md", "tools/windows/material_district_native.json",
                "tools/windows/material_district_native.py", "docs/operations/material-district.md",
                "tools/worlds/*.py", "tools/material_finish/*.py", "tools/exemplar_maps/*.py",
@@ -43,6 +43,19 @@ def archive(rev, dest):
         with tarfile.open(fileobj=proc.stdout, mode="r|") as files:
             for entry in files:
                 if not entry.isfile() or entry.name.endswith(('.dll', '.so', '.wasm', '.dylib', '.a', '.lib')):
+                    continue
+                if entry.name.startswith("examples/worldgen/") and entry.name.endswith(".json"):
+                    entry.name = "godot/authoring/worldgen/" + entry.name.removeprefix("examples/worldgen/")
+                    # Inspect the actual recipe bytes, including the nested architecture styles.
+                    data = files.extractfile(entry).read()
+                    recipe = json.loads(data)
+                    if not isinstance(recipe, dict) or not recipe:
+                        raise ValueError(f"invalid GEN-007 asset {entry.name}")
+                    # Streaming archives cannot rewind after inspecting a member.
+                    # Write the original bytes instead of serialising a new profile.
+                    output = dest / entry.name
+                    output.parent.mkdir(parents=True, exist_ok=True)
+                    output.write_bytes(data)
                     continue
                 files.extract(entry, dest, filter='data')
         if proc.wait():
@@ -125,6 +138,9 @@ def main():
     player.mkdir(parents=True)
     archive(rev, player)
     game = player/"godot"
+    profiles = game/"authoring"/"worldgen"
+    if not (profiles/"gen007-deepworks.json").is_file() or not any((profiles/"architectural").glob("*.style.json")):
+        raise ValueError("Missing GEN-007 profiles or architectural styles")
     native = player/NATIVE
     rapier = player/PHYSICS
     for target in (native, rapier):
