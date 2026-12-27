@@ -62,12 +62,12 @@ void assert_policy_domain(const LiquidSolverPolicy& policy) {
     constexpr std::string_view identity = "4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a";
 #else
     // Successor of cumulative donor 7794b15d44966b255e98065a5b36f49c29bd1f88 (ad715dd4, a278664c):
-    // the same sixteen liquids with 40 appended non-liquid descriptors.
+    // the same sixteen liquids with 112 appended non-liquid descriptors.
     constexpr std::size_t count = 16;
     constexpr std::string_view catalogue = district_successor::kCatalogue;
     constexpr std::string_view capability = district_successor::kCapability;
     constexpr std::string_view identity = district_successor::kPolicyHash;
-    require(liquid_policy_catalogue::kMaterialDescriptorCount == 238,
+    require(liquid_policy_catalogue::kMaterialDescriptorCount == 310,
             "cumulative material catalogue descriptor identity changed");
 #endif
     require(policy.policy_version() == 1 && policy.assignments().size() == count,
@@ -334,6 +334,18 @@ Record execute(const Fixture& f, SimulationBackend backend) {
     for (int tick = 0; tick < f.ticks; ++tick) {
         (void)world.tick();
         require(!world.has_failed(), "actual World fixture failed");
+#ifndef OBJECTSHARD_BASELINE_ORACLE
+        if (f.recipe == 5 && tick == 0) {
+            require(world.stored_material(10, 10) == Material::Smoke &&
+                    world.stored_material(11, 10) == Material::Steam,
+                    "Fire/Water pair lost precedence");
+            require(world.stored_material(10, 11) == Material::CharredTimber &&
+                    world.stored_state_b(10, 11) == 0 &&
+                    world.stored_material(11, 11) == Material::Wood &&
+                    world.stored_state_a(11, 11) == 24,
+                    "brief splash failed to char the burning board and wet the unlit board");
+        }
+#endif
         capture(world, f, result);
     }
     if (f.recipe == 1) {
@@ -502,9 +514,22 @@ int main() {
             for (const auto& f : kFixtures) {
                 const auto r = execute(f, backend);
                 const auto* law = quality_law(index);
-                require(r.tuples == (law ? law->tuples : kOracle[index].tuples), "World tuple/timing parity failed");
+                auto tuples = law ? law->tuples : kOracle[index].tuples;
 #ifndef OBJECTSHARD_BASELINE_ORACLE
-                // The ledger stream gained one empty kernel row. Rows are (002 value, successor).
+                // The brief splash chars the burning board one tick earlier
+                // in the mixed fixture under both schedules.
+                // Keep the prior quality law and the single Water pair pinned.
+                if (index == 5 || index == 13) {
+                    require(tuples == 2467681173142694771ULL && f.recipe == 5,
+                            "predecessor pair fixture changed");
+                    require(r.wood_samples == 99 && r.fire_samples == 1 && r.smoke_samples == 96 &&
+                            r.water_pair_events == 1, "workshop wetting changed the mixed Water pair");
+                    tuples = 17315634917500890ULL;
+                }
+#endif
+                require(r.tuples == tuples, "World tuple/timing parity failed");
+#ifndef OBJECTSHARD_BASELINE_ORACLE
+                // The ledger includes both pages. Rows are (002 value, successor).
                 const auto accounting = law ? law->accounting : kOracle[index].accounting;
                 const auto continuation = law ? law->continuation : kOriginalContinuation[index];
                 if (std::getenv("CYBERSAND_PRINT_SUCCESSOR")) {

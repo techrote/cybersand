@@ -54,3 +54,44 @@ source and makes no claim about independent play.
 | `native/tests/test_material_mechanical_descriptor.cpp` | `988d97eee835b4717e73917b072160b343a8c79b23877415e6fd9b0d534d8db8` | `854052c3491a68975a7cf932dfea265e80dae1c08f415ff09379a5d910dc9620` |
 | `tools/material_catalogue/compiler.py` | `2cc600f72d04e991056060b120e473f82e7bf3f5297f8d02e327e7d4177a00b1` | `f313cf6464b3a606010c3a00dc3fb61d6cd804208e8cee829af0146d70d80cc2` |
 | `tools/material_catalogue/native_capabilities.py` | `68cff7c8911055d957d6fa8f7029ea077acdfe701cdcc375638e26712c1bee25` | `15755844228d7c724398b45288526448bf1646d1b977d1b3803381ad9b49ab45` |
+
+## Physical witness and fixture migration
+
+On 2026-12-27 the Linux WSL control used Ubuntu GCC 13.3.0 with
+`-pthread -std=c++20 -O1 -DNDEBUG`. The 238-slot checkpoint
+`f2d3b4a9e05e8ab3f50208b3fb6817a74a7b6b4b` passed all 7,780 chemistry
+checks. Its original pins remain in
+[the 238-slot table](../../native/tests/district_238_successor.inc).
+
+For the control, an isolated archive of
+`16ee7be3fa915cc972639a6be9b823448f67e1b7` retained 310 descriptors.
+Replacing only the two policy digests with their 238-slot values restored
+all ten Wave physical hashes across 47 tests. In the chemistry comparison
+the fixture additionally serialized the original 256 counters per list,
+asserting every upper counter was zero at every frame. Restoring the earlier
+`world_base_kernels.inc` (keeping wide material lookups) then reproduced all
+16 predecessor trajectories exactly, including physical hashes, accounting
+and continuation bytes.
+
+With current kernels the mixed Water/Fire fixture alone changes, under both
+serial and phased schedules. At tick one Fire and Water still become Smoke
+and Steam. The board at (10, 11) now chars on tick one instead of tick two.
+The unlit board at (11, 11) takes up moisture from 17 to 24, then dries.
+The fixture retains one Water pair event, one Fire sample and 96 Smoke
+samples. It now records 99 Wood samples instead of 100. The current test
+asserts these first-frame effects as well as the entire trajectory.
+
+For native source `fc0d2ddc2da7f856605745304619a5bcc8dec253`,
+capture both streams from the full `test_wave_spill` and
+`test_object_shard_chemistry` with `CYBERSAND_PRINT_SUCCESSOR=1`.
+Pass the combined log to `python tools/material_catalogue/rebind_successor.py`
+only after the predecessor comparison. The generator checks row identities,
+refuses incomplete runs and limits normalized continuation changes to that
+mixed fixture. Current chemistry pins count **all 512** counters per list.
+With the print variable unset, Wave passed 47 tests and chemistry passed
+7,788 checks. This is a fixture migration, with no change to liquid policy
+choices or to the Water solver.
+
+The Windows GCC native parity run against this catalogue checked 512 IDs,
+65,536 validity inputs, 67,108,864 pair rolls and 34,033,920 appearance
+projections using `tools/material_catalogue/check_native_parity.py`.
