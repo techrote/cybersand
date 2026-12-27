@@ -2037,7 +2037,10 @@ def _check(root: Path, lock_path: Path | None, baseline_repository: Path, transi
         admitted_transitions(actual_lock, MECHANICAL_DONOR_REVIEW_CHAIN, baseline_repository)
         admitted_transitions(actual_lock, PRESSUREFLOW_DONOR_REVIEW_CHAIN, baseline_repository)
     if schema is not None:
-        if schema == 5 and slots == 310:
+        if schema == 5 and slots == 318:
+            import envelope_successor
+            successor = envelope_successor.check(root, actual_lock, targets, baseline_repository, sys.modules[__name__])
+        elif schema == 5 and slots == 310:
             import kiln_successor
             successor = kiln_successor.check(root, actual_lock, targets, baseline_repository, sys.modules[__name__])
         elif schema == 5 and slots == 302:
