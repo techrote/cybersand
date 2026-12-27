@@ -36,6 +36,7 @@ var send: Button
 var source := {}
 var source_key := {}
 var variants := []
+var _takes := []
 var mix := {}
 var picks := {}
 var allowed := {}
@@ -313,6 +314,7 @@ func _clear() -> void:
 		parts.remove_child(child)
 		child.queue_free()
 	variants.clear()
+	_takes.clear()
 	mix.clear()
 	picks.clear()
 	allowed.clear()
@@ -354,19 +356,39 @@ func generate() -> void:
 	_show("design")
 
 
+func _placed_source() -> Dictionary:
+	var history: Array = panel.editor.bench.applied.get("art_receipts",[])
+	for i: int in range(history.size()-1,-1,-1):
+		var row: Dictionary = history[i]
+		if row.plane!="play" or row.target != [area.position.x,area.position.y]: continue
+		if row.has("placed") and row.asset==source: return row
+		break
+	return {}
+
+
 func compare_sources() -> void:
 	inbox.detach()
 	_stop()
 	_clear()
 	if not _fits(source):
-		info.text = "Select at least %d × %d for %s." % [source.brief.size[0],source.brief.size[1],source.id]
+		info.text = "Select at least %d × %d for %s." % source.brief.size
 		return
-	variants.append(source)
-	for other: Dictionary in panel.assets:
-		if Foundry.key(other)==Foundry.key(source) or other.order != source.order or other.brief != source.brief: continue
-		variants.append(other)
-		if variants.size()==3: break
-	_show("source")
+	var prior := _placed_source()
+	var pool: Array = prior.get("sources",[])+panel.assets
+	var originals := [source]
+	for other: Dictionary in pool:
+		if other in originals or other.order != source.order or other.brief != source.brief: continue
+		if not prior.is_empty() and panel._decisions.get_value("review",Foundry.key(other),"unreviewed")=="rejected": continue
+		originals.append(other)
+		if originals.size()==3: break
+	if prior.is_empty():
+		variants = originals
+		_show("source")
+	else:
+		# These are projections, never replay the earlier repair ticket.
+		_takes = originals
+		for take: Dictionary in originals: variants.append(Foundry.refit(source,take,prior.parts))
+		_show("refit")
 	# Honour the checks carried over from the PAINT drawer. The author can
 	# still change the scope here before sending a repair.
 	for key: String in picks:
@@ -385,7 +407,7 @@ func repair() -> void:
 				info.text = "A source material is unavailable in this runtime. Choose another source."
 				return
 	var repair_scope := _repair_keys.duplicate()
-	if last_mode == "source" and not variants.is_empty() and variants[0]==source: repair_scope = _enabled()
+	if last_mode=="refit" or (last_mode=="source" and not variants.is_empty() and variants[0]==source): repair_scope = _enabled()
 	if repair_scope.is_empty():
 		info.text = "Check the parts to repair in Parts + art or Compare sources."
 		return
@@ -422,19 +444,15 @@ func _show(mode: String) -> void:
 	var first: Dictionary = variants[0]
 	source_size = Vector2i(first.brief.size[0],first.brief.size[1])
 	blocks = panel.protection_mask(first,area.position)
-	prior_placement = {}
-	if mode == "repair":
-		var history: Array = panel.editor.bench.applied.get("art_receipts",[])
-		for i: int in range(history.size()-1,-1,-1):
-			var row: Dictionary = history[i]
-			if row.plane!="play" or row.target != [area.position.x,area.position.y]: continue
-			if row.has("placed") and row.asset==source: prior_placement = row
-			break
+	prior_placement = _placed_source() if mode in ["repair","refit"] else {}
 	for i: int in variants.size():
 		var asset: Dictionary = variants[i]
 		var decision: String = panel._decisions.get_value("review",Foundry.key(asset),"unreviewed")
 		var card: Dictionary = cards[i]
-		card.caption.text = "%s   %s" % [SLOT[i],asset.id]
+		var title_id: String = _takes[i].id if mode=="refit" else asset.id
+		if mode=="refit" and panel._decisions.get_value("review",Foundry.key(_takes[i]),"unreviewed")=="rejected":
+			decision = "rejected"
+		card.caption.text = "%s   %s" % [SLOT[i],title_id]
 		card.caption.tooltip_text = "%s\n%s\n%s\n%s" % [asset.id,asset.model,asset.run,asset.settings]
 		card.image.tooltip_text = card.caption.tooltip_text
 		card.image.texture = _texture(asset,asset.order)
@@ -519,7 +537,7 @@ func _texture(asset: Dictionary, selected: Array, composed := false) -> ImageTex
 func use_variant(i: int) -> void:
 	if not allowed.get(i,false): return
 	for key_name: String in picks:
-		var absent: bool = not prior_placement.is_empty() and (key_name not in prior_placement.parts or key_name not in _repair_keys)
+		var absent: bool = not prior_placement.is_empty() and (key_name not in prior_placement.parts or (last_mode=="repair" and key_name not in _repair_keys))
 		picks[key_name].select(0 if absent else i+1)
 		picks[key_name].disabled = absent
 	_update()
@@ -560,18 +578,19 @@ func _update() -> void:
 	if used.size()==1: mix = variants[used[0]].duplicate(true)
 	else:
 		var settings := {"origins":origins,"operation":"mix","underlay":Foundry.identifier(first)}
-		if last_mode=="repair":
+		if last_mode in ["repair","refit"]:
 			settings.source_sha256 = Foundry.identifier(source)
 			settings.parent = Foundry.key(source)
-			settings.scope = _repair_keys
+			settings.scope = prior_placement.parts if last_mode=="refit" else _repair_keys
 		var digest := Foundry.identifier(settings)
 		mix.run = Foundry.PREFIX+digest
 		mix.id = "Mix · "+digest.left(9)
 		mix.model = "Interactive mix · material planes"
-		mix.parent = source.id if last_mode=="repair" else ""
+		mix.parent = source.id if last_mode in ["repair","refit"] else ""
 		mix.settings = JSON.stringify(settings)
 	result.texture = _texture(mix,selected,true)
 	info.text = "%s · %s" % [mix.id,("repair "+", ".join(_repair_keys)) if last_mode=="repair" else ", ".join(selected)]
+	if last_mode=="refit": info.text = "Fitting saved takes to placed parts · only overlapping material can change"
 	info.tooltip_text = "%s\n%s" % [mix.model,mix.settings]
 	send.disabled = pending != null or not _fresh or panel._decisions.get_value("review",Foundry.key(mix),"unreviewed")=="rejected"
 
@@ -580,6 +599,7 @@ func use_mix() -> void:
 	if pending != null or send.disabled or not _fresh or not _check() or panel.editor.busy(): return
 	var rows := variants.duplicate()
 	if last_mode=="repair": rows.append(source)
+	rows.append_array(_takes)
 	if not panel.keep_mix(mix,rows,_enabled()):
 		info.text = panel.status.text
 		return
@@ -592,9 +612,10 @@ func use_mix() -> void:
 
 func stage() -> bool:
 	if pending != null or send.disabled or not _fresh or not _check() or panel.editor.busy(): return false
-	var original := source if last_mode == "repair" else {}
+	var original := source if last_mode in ["repair","refit"] else {}
 	var rows := variants.duplicate()
-	if not original.is_empty(): rows.append(original)
+	rows.append_array(_takes)
+	if not original.is_empty() and original not in rows: rows.append(original)
 	var selected := _enabled()
 	if not panel.try_mix(mix,rows,selected,variants,original,not prior_placement.is_empty()):
 		info.text = panel.status.text

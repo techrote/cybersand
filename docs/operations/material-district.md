@@ -40,8 +40,10 @@ name to keep the starting version handy.
 * **Select** a spot on the left drum, for example (123,166). **Find**
   expands the selection to the recorded machine and checks just the
   mechanism. **Batch → Compare** recovers compatible editable sources.
-  Use the part dropdowns and **Try in Play** to look at versions under
-  the current light. Switch between **Current** and **Proposed**.
+  **Try in Play** starts with the saved colours. Press **B** to see
+  another take on that same drum, including its cyan lighting. Only
+  overlapping areas of matching parts can take the alternate materials.
+  Switch between **Current** and **Proposed**.
   Close to discard. Only **Adopt** edits the map.
 * For new work, select a footprint up to 128 × 128. Protect any opening
   first. Choose **Batch → Queue · Terra**, set a role, mounting edge,

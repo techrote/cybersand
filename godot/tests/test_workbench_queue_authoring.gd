@@ -256,6 +256,22 @@ func exercise() -> bool:
 	print("REPORT stale ",sheet.info.text)
 	if not check(sheet.send.disabled and "changed" in sheet.info.text and all_sources==ui.applied.art_receipts,"Old context cannot be applied"): return false
 	sheet.hide()
+	if not panel.open_batch() or not await until(func() -> bool: return sheet.visible,"Retry old request"): return false
+	sheet.compare_sources()
+	if not check(sheet.last_mode=="refit" and sheet._enabled()==["mechanism"] and sheet.variants.size()>1,"Offer saved takes on this placement"): return false
+	BAY = editor.selection
+	ACCESS = Rect2i(96,140,14,16)
+	var placed_pixels := await bay_pixels()
+	if not sheet.stage() or not await until(idle,"Review current placed colours"): return false
+	if not check(panel.candidate.repair and panel.accept.disabled and panel.candidate.before.is_empty(),"Current take is a no-op, not an expired request"): return false
+	if not panel.preview_variant(1) or not await until(idle,"Review linked alternate"): return false
+	await settle()
+	await capture("19-refit")
+	if not check(panel.candidate.repair and panel.adopt(),"Refit alternative") or not await until(idle,"Apply saved colours"): return false
+	if not check(bounded(placed_pixels,await bay_pixels(),spot,all_sources[1],"mechanism"),"Material overlap only"): return false
+	if not check(await read_cell(spot)==57 and ui.applied.art_receipts.back().asset.parent==all_sources[1].asset.id,"Retain mark and exact current parent"): return false
+	if not editor.undo() or not await until(idle,"Undo refit"): return false
+	if not check(ui.applied.art_receipts==all_sources and await bay_pixels()==placed_pixels,"Restore pre-refit sources and pixels"): return false
 	return true
 
 func write(name: String, content: String) -> void:

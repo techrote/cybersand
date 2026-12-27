@@ -264,6 +264,30 @@ static func repair(parent: Dictionary, keys: Array, style: int, variant: int, se
 	return target
 
 
+# Recompare a saved take as a NEW revision of the latest placement.
+# It can supply material only where both versions contain the same part.
+# PAINT still checks visible ownership, locks and actual current cells.
+static func refit(parent: Dictionary, take: Dictionary, scope: Array) -> Dictionary:
+	var target := parent.duplicate(true)
+	var size := Vector2i(parent.brief.size[0],parent.brief.size[1])
+	for key_name: String in scope:
+		if parent.parts[key_name]==take.parts[key_name]: continue
+		var owned := raster(parent.parts[key_name],size)
+		var incoming := raster(take.parts[key_name],size)
+		for i: int in owned.size():
+			if owned[i] and incoming[i]: owned[i] = incoming[i]
+		target.parts[key_name] = pack(owned,size)
+	var spec := {"operation":"refit","scope":scope,"parent":key(parent),"source_sha256":identifier(parent),
+		"take":key(take),"take_sha256":identifier(take),"take_id":take.id}
+	var digest := identifier(spec)
+	target.id = "Fit · "+digest.left(9)
+	target.run = PREFIX+digest
+	target.settings = JSON.stringify(spec)
+	target.model = "Saved take · "+take.id
+	target.parent = parent.id
+	return target
+
+
 static func repair_mask(parent: Dictionary, selected: Array, child: Dictionary) -> PackedByteArray:
 	var size := Vector2i(parent.asset.brief.size[0],parent.asset.brief.size[1])
 	var mask := PackedByteArray()

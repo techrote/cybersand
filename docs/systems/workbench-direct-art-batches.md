@@ -137,6 +137,14 @@ protected areas and hand corrections survive. Undo and Redo move the
 receipt with the cells. Saved starts retain the ordered planes, original
 job and parent identities, request, response digest and token receipt.
 
+When **Compare** is opened on the latest placement, each compatible
+saved take becomes a fresh revision of the current source. Only existing
+material shared by the same named part in both takes can change.
+The first column holds the placed colours. Its unchanged preview keeps
+Adopt disabled. Switch to another column to compare under scene lighting.
+The original take, current parent and derived source have distinct
+identities. Comparing a previous take never replays a stale repair.
+
 ### Recorded queue exercise on Windows, 27 December 2026
 
 On #1079 at `c8fbe16345` with the custom parts, contact and Find changes
@@ -167,8 +175,12 @@ control exercise uses the recorded replies and a synthetic Astra job,
 never submits, and uses the existing Workbench operation watchdog.
 It also substitutes a full-bay rectangle in a repair, checks that the
 other take survives, and refuses to apply the old brief over changed
-cells. On Main it passed 119 checks including Undo, Redo, reopen and
-Find. The editable Fittings save is the output of this exercise.
+cells. On Main the first 119 checks covered Undo, Redo, reopen and Find.
+An additional check from the Windows Playbook on `01e9bb3ea6` exposed
+an expired repair on Try in Play for the already placed drum. With the
+refit change the 127-check run also compared the current take against
+its sibling after reopening, changed 390 of 6,468 cells in the mechanism
+and restored all cells and sources with Undo. The editable Fittings save is the output of this exercise.
 The existing provider fixture passed 71 checks separately. These are
 scripted Workbench observations, with no independent play or traversal
 claim and no live Astra result.
