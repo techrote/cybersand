@@ -2672,10 +2672,12 @@ void Coordinator::rebuild_terrain(bool bites_may_wait) {
         terrain_claim_geometry_revision_==protected_claim_geometry_revision_) return;
     const auto start=now_ns(); const auto bounds=config_.world_bounds;
     const auto columns=(bounds.width+63U)/64U;
+    const bool full_rows=attached_ && protected_motion_claims_.empty() &&
+        bounds.width%64==0 && bounds.height%64==0;
     for (std::size_t index=0;index<terrain_.size();++index) {
         auto& tile=terrain_[index]; tile.x=bounds.x+static_cast<std::int64_t>(index%columns)*64;
         tile.y=bounds.y+static_cast<std::int64_t>(index/columns)*64;
-        if (attached_ && protected_motion_claims_.empty() && bounds.width%64==0 && bounds.height%64==0) {
+        if (full_rows) {
             std::array<std::uint64_t,64> rows;
             // Nothing hard came or went here, and no bite is waiting for its outline.
             const bool touched=!world_->object_shard_mutations_ || world_->object_shard_mutations_->take_tile(index);
@@ -2704,7 +2706,36 @@ void Coordinator::rebuild_terrain(bool bites_may_wait) {
             tile_rows_[index]=rows;
         }
         std::uint64_t digest=1469598103934665603ULL;
-        for (unsigned y=0;y<64;++y) {
+        if (full_rows) {
+            // Every address in this tile is resident and unclaimed. hard_rows
+            // already classified the stored materials above. Use those exact
+            // bits for both the cover and the existing eight-byte bool digest.
+            constexpr auto stride=[] {
+                std::uint64_t h=1;
+                for (int i=0;i<8;++i) h*=1099511628211ULL;
+                return h;
+            }();
+#if defined(CYBERSAND_OBJECT_SHARD_VERIFY_TERRAIN)
+            std::uint64_t reference=digest;
+#endif
+            for (unsigned y=0;y<64;++y) {
+                const auto row=tile_rows_[index][y];
+                for (unsigned x=0;x<64;++x) {
+                    const auto solid=static_cast<std::uint8_t>((row>>x)&1U);
+                    terrain_scratch_[y*64+x]=solid;
+                    digest=(digest^solid)*stride;
+#if defined(CYBERSAND_OBJECT_SHARD_VERIFY_TERRAIN)
+                    const bool prior=resident(tile.x+x,tile.y+y) &&
+                        MaterialRules::is_hard_surface(world_->stored_material(tile.x+x,tile.y+y));
+                    if (solid!=prior) std::terminate();
+                    hash_word(reference,prior);
+#endif
+                }
+            }
+#if defined(CYBERSAND_OBJECT_SHARD_VERIFY_TERRAIN)
+            if (reference!=digest) std::terminate();
+#endif
+        } else for (unsigned y=0;y<64;++y) {
             auto claim=std::lower_bound(protected_motion_claims_.begin(),protected_motion_claims_.end(),
                 std::pair{tile.y+y,tile.x},[](const ProtectedMotionClaim& value,const auto& key) {
                     return std::pair{value.y,value.x}<key;
