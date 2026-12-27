@@ -129,6 +129,57 @@ The full two-way drive uses scripted keys. Neither the drive nor desktop
 automation establishes independent human play.
 
 
+## What informed these choices?
+
+The 43 reports in the [material wishlist](https://github.com/techrote/cybersand/blob/56d407aca62a9d1459ff91624c5b1f2a697ebeea/tools/worlds/MATERIAL-WISHLIST.md)
+came from real authored scenes. Several pointed to different problems once
+we compared surfaces under the same light or changed just one input.
+
+* **Picking a surface (A1, L1, L3, L4).** A flat chip gives a quick search
+  result. It cannot show glare across a window or the joints that swallow a
+  narrow tray. A permanent second gallery would cover the work. Toggle the
+  A/B shelf in the scene to compare a strip, a plate and a panel before
+  committing paint. Clear float and Bottle green share a substrate. Neither
+  emits light. A new pane still needs a contrasting layer behind it.
+* **Racks (B1, B2).** A wet rack breaking does not isolate the bed from its
+  plants or the load. We kept Rich and Spent Loam. Compare the wet and dry
+  beds in the nursery and cut a stalk to see which tips stay connected.
+  Trellis Bud gives the author a bounded plant. These observations do not
+  establish why the original rack broke.
+* **Containment (B7, B10).** Acid already ran out. Counting total Acid in
+  the room hid whether it got out. The receiving tray measures the leak.
+  Contact with a harder substrate spends more of the dose. A decorative
+  tide stain offers no protection.
+* **Damage (A8, A11, B3).** Painting Rust yellow would still give it Rust
+  reactions. A shared nonferrous powder keeps the parent colour. The
+  detached panel can keep its painted face while the exposed edge shows
+  the stock. Physical rubble belongs to Play. Adding a body for every
+  broken scenic tile would change how the building stands and falls.
+* **Authoring (A4, A6).** The prerequisite already changed first-stroke
+  handling. The local tools use its editor and normal Undo. They do not
+  increase the layer rectangle allowance or replace whole-map GEN.
+
+## What ran in the Windows player?
+
+On 27 December 2026, the verified player at `ffe9ac0077` ran on the
+Windows machine and native build above. In the unmodified ZIP, desktop
+automation opened Tide Mill from Maps, dropped the full tank before
+opening the drain and cut the west pier. At turn 376 the display read
+70 broken and 10 loose. Again returned both to zero, kept pilot 1 and
+preserved the compact Desk and framing. The Saltline shortcut offered
+1,087 changes for Deck seed 18. Keep recipe and Undo took the Play edit
+count back to zero. Compatibility separately opened Maps with its
+OpenGL banner.
+
+The release player helper added a bootstrap scene to a disposable copy.
+With automatic workers, 1440 × 900 and a 600 second watchdog per scene,
+the surface review, Tide Mill, Assay Hall and Saltline runs passed 74,
+34, 160 and 105 checks respectively. The Saltline run first hand-edited
+one cell. The same seed offered 1,086 changes. After Undo, Redo and reopen,
+Scout crossed both spans to x = 2,110 and returned to x = 174. The five
+scripted mill cuts with an open drain produced 131 breaks and 15 loose
+pieces by turn 347. The sequence and the timing of cuts matter.
+
 ## Which sources belong to this build?
 
 Windows candidate for [draft 1079](https://github.com/techrote/cybersand/pull/1079),
