@@ -50,6 +50,13 @@ def place(m, x, y):
         view[p.a != 0] = p.a[p.a != 0]
 
 
+def adoption(x, y):
+    """Map source review by the authoring agent. Human decisions remain separate."""
+    original = json.loads(OUTPUT.read_text(encoding="utf8"))[1]
+    return dict(asset=original, parts=list(original['parts']), target=[x, y],
+                plane="scripted", review="author", locks=[], mode="stamp")
+
+
 def export():
     versions = []
     for repaired in (False, True):

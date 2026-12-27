@@ -847,6 +847,7 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 			+ ([FINISH_REGION] if value.has(FINISH_REGION) else []) \
 			+ ([ROUTE_EVENTS] if value.has(ROUTE_EVENTS) else []) \
 			+ ([SURVEYS] if value.has(SURVEYS) else []) \
+			+ (["art_receipts"] if value.has("art_receipts") else []) \
 			+ (["gen_regions"] if value.has("gen_regions") else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
 			+ ([Pixelboats.KEY] if value.has(Pixelboats.KEY) else []) \
@@ -863,6 +864,8 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 		return "The authored canvas exceeds the 8,388,608-cell construction budget."
 	var size := extent_of(value)
 	if not CanvasLimits.valid(size): return CanvasLimits.error(size)
+	if value.has("art_receipts") and not preload("res://scripts/workbench_art_record.gd").valid(value.art_receipts,size):
+		return "Invalid art review source, region or decision."
 	if value.has("gen_regions") and not _gen_regions_valid(value.gen_regions,size):
 		return "Invalid GEN brush mask, lock or provenance. The start is unchanged."
 	if value.has(FINISH_REGION) and not valid_finish_region(value[FINISH_REGION],size):
@@ -1223,6 +1226,8 @@ static func canonical_start(setup_data: Dictionary) -> Dictionary:
 		setup_data[key] = Array(PackedInt32Array(setup_data[key]))
 	if setup_data.has("start_pilot"): setup_data.start_pilot = int(setup_data.start_pilot)
 	canonical_route_numbers(setup_data)
+	for receipt: Dictionary in setup_data.get("art_receipts",[]):
+		preload("res://scripts/workbench_art_record.gd").canonical(receipt)
 	for spec: Dictionary in setup_data.get("gen_regions",[]):
 		for key: String in ["version","radius","seed"]: spec[key] = int(spec[key])
 		for key: String in ["path","locks","owned"]:
