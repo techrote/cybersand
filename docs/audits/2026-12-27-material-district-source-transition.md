@@ -20,9 +20,9 @@ reserved ID 10, 8-byte cells, capabilities, kernels and pair table stay intact.
 ID 235 is Alloy Filings, a dense granular material. IDs 236 and 237 are Trellis
 Bud and Latch Relay, hard surfaces using the existing Expansion kernel. The
 condition byte now carries the cooling stage of Lava and the parent stock
-of Rust, Ash and Cullet. Loose Stone already exposed its first register.
-Dust keeps its absorption state. Filings and Relay project register A, Bud
-projects B. Authoring finishes remain independent of simulation identity.
+of Rust, Ash and Cullet. Crumbled Stone projects its stock when B is 2 and A exceeds 2.
+Dust keeps its absorption state. Filings project A. Relay combines the two registers into a visible trip
+state and Bud projects B. Authoring finishes remain independent of simulation identity.
 
 The cumulative liquid policy binds a new catalogue digest. The liquid roster
 and solvers stay unchanged. Frozen checkpoint vectors and the old palette

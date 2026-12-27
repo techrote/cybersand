@@ -2,15 +2,114 @@
 title: Reaction quality pass
 status: Current
 document-kind: guide
-scope: What the 22 December 2026 reaction tuning changed on local branch claude/reaction-quality22, what each backlog entry came to, how to replay the evidence, and what stayed as it was
+scope: District material changes and controls, plus retained 22 December 2026 reaction tuning and backlog evidence
 canonical-for: [reaction-quality-pass, tuned-reaction-rules, reaction-backlog-disposition, reaction-recipes]
-last-reviewed: 2026-12-22
+last-reviewed: 2026-12-27
 related-documents: [full-material-pass.md, reaction-atlas.md, material-mechanism-authoring.md, material-tuning-backlog.md, ../systems/materials-and-rule-kernels.md, ../architecture/wave-flow-v1.md]
 ---
 
 # Reaction quality pass
 
-## What is this pass, and which build does it describe?
+## District materials
+
+**Draft, 27 December 2026.** Open **Maps → Assay Hall** in the matching Windows
+preview. Use P to run the lower bays. Compare Dry, Drenched and the cold
+control, then follow the intact lining and the deliberately vulnerable seam.
+The upper bays share a light and a receiving tray layout. In Test, turn on
+Breakable and cut an amber pin. Use Again to reset the authored start.
+The [editable source](../../tools/worlds/assay.py) keeps the graded
+comparisons separate from the two district maps.
+
+- On a dry beam, seven empty neighbours used to consume most Fire samples.
+  A loose flame now lingers and looks for one dry unlit contact every eight
+  ticks. Fuel-specific chance, burn duration and spread still matter. Flash
+  powders keep their slower sample. Wet wood keeps the damp budget, and
+  Water or Brine can leave a charred surface. A fire behind brick should die
+  without crossing it.
+- Acid was already finite. The former uniform cost let the same dose remove
+  as much reinforced concrete as packed earth. The [shared rule](../../native/include/cybersand/material_lifecycle.hpp)
+  now varies contact chance and cost on both settled and detached stock.
+  Chemical Glass and Glazed Lining resist it. Ordinary window glass wears.
+  Explicit pair reactions still take precedence.
+- A shallow exposed Lava film cools where it rests. Concrete cools it to
+  Granite Block. A refractory bed or cover of fresh Lava keeps it hot.
+  Sand can let it sink before the crust forms. This is a local contact rule.
+- On Rich or Spent Loam, put fresh Water beside a Trellis Bud. The root
+  supplies a chain up to twelve cells above it. An obstruction stops the tip.
+  Drying or cutting off the lower stalk leaves the upper segment dormant.
+  A newly wetted root can revive only the connected chain. Brick and Brine
+  cannot substitute for the planting bed and fresh Water.
+- Spark a Metal run leading to a dry Latch Relay from the left. Wait for
+  amber, then dab Water or Brine beside the relay. The short bright pulse
+  lights a Signal Lamp. A spent relay stays dark under water until it dries
+  and receives a new pulse. An Inhibitor Cell clears the arm. A broken feed
+  or an already submerged receiver cannot arm. Keep the test pool clear
+  of live Metal, which can boil it away.
+- A colour-only change would leave copper subject to Rust rules. A different
+  powder per finish would spend an ID on paint. Instead, nonferrous stock
+  shares a dense Alloy Filings powder. Iron and steel stay in the Rust family,
+  windows become Cullet, timber makes Ash and masonry makes Stone. The
+  [crumble table](../../native/include/cybersand/material_mechanical_compat.hpp)
+  records the parent on these five products as they move and settle.
+  Loose grains carry substrate colour without a painted skin. Soft earthen
+  stock still makes Dust and keeps its absorption register.
+
+### Repeating the comparisons
+
+The [standalone pockets](../../tools/reaction_atlas/district.cpp) run unchanged
+against both `c0ed236f13f2a3c8a82919b768d1503ab98529d8` and the
+[reviewed source](../audits/2026-12-27-material-district-source-transition.md)
+`d45fac6f61da1d3a2acc720bb920fcbb5503ddd3`. Copy the pocket source to the
+prerequisite checkout when comparing. In an x64 VS 2022 developer prompt with
+a writable build directory run
+
+```bat
+cl /std:c++20 /bigobj /utf-8 /EHsc /MT /O2 /DNDEBUG /Inative\include /Fo:build\ /Fe:build\district.exe tools\reaction_atlas\district.cpp native\src\world.cpp native\src\material_rules.cpp native\src\render_snapshot.cpp native\src\settled_world_discovery.cpp native\src\scheduler_geometry.cpp /link /STACK:16777216
+build\district.exe
+```
+
+Windows x64, MSVC 19.44, default World settings, isolated 72×52 pockets.
+The same probe linked against the [evaluator's GCC objects](../../tools/windows/material_district_native.json)
+returned every candidate value below. These are native measurements. Actor
+collisions, camera and lit surfaces require a separate play check.
+
+| Pocket | Prerequisite | District |
+| --- | --- | --- |
+| Wood lit at tick 96, then cells lost at 696 across 24 shifted beams | 2/24, 27/720 | 23/24, 689/720 |
+| Cardboard | 2/24, 60/720 | 23/24, 690/720 |
+| Oak Log | 1/24, 5/720 | 22/24, 299/720 |
+| Moss Wall | 1/24, 2/720 | 16/24, 175/720 |
+| Acid, 16 cells at 180 ticks, stock lost in packed earth / brick / concrete / reinforced / steel | 176 / 176 / 176 / 176 / 176 | 176 / 96 / 60 / 24 / 24 |
+| Same dose on Chemical Glass / Glazed Lining | 176 / 0 | 0 / 0 |
+| Lava liquid after 900 ticks on concrete / Firebrick | 56 / 56 | 0 / 56 with 56 Granite Block on concrete |
+| R33C, climber cells after 600 ticks, seven positions | 352–568 | 478–570 |
+| R41D, wood lost from a 72-cell door after 600 ticks | 27–33 | 66–72 |
+
+R33C and R41D reuse the Atlas shapes, with independent walls and origins.
+All seven no-visitor controls reached 400 cells. All seven no-goo doors
+remained intact. At local origin (50,61), visitors reached 355 then 478.
+The older packed Atlas result of 317 below is a different layout. At (8,8)
+the new visitation rule regressed from 568 to 537. Faster pollen delivery
+helped the low cases more than a larger gift. For Grey Goo, sending only
+half the remaining resource into the bite stranded most of it behind the
+advancing edge. Three quarters still removed only 50–54 cells in exploratory
+runs. Seven eighths leaves five full openings by cell count and two partial
+results of 66 and 67. No new energy is granted. This does not establish
+traversal or closure for all doors. Side-fed Repair Gel remains open.
+
+On this Windows source the
+[material tests](../../native/tests/test_material_expansion.cpp) passed
+726 assertions, including the leaked liquid reaching the lower tray, a
+sealed control, dry restart, inhibition, crumbled stock and an obstructed
+bud. The coordinator passed 633,952 checks. The GCC evaluator objects passed
+39,059 prepared-world checks at 1, 2, 4 and 6 workers. The first local MSVC
+build of that fixture hit a touched-chunk refusal on both revisions. An
+instrumented MSVC rebuild passed. The cause remains unconfirmed. No capacity
+or failed-world guard was relaxed.
+
+## 22 December control
+
+### What is this pass, and which build does it describe?
 
 It tunes how materials react, judged as a player and an author would judge them.
 It lives on the local branch `claude/reaction-quality22`, based on Hold21

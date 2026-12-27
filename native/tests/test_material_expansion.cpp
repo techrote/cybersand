@@ -171,13 +171,20 @@ void exposed_materials() {
     const auto plain = corrosion(Material::Concrete);
     const auto brick = corrosion(Material::RedBrick);
     CHECK(reinforced > 0 && reinforced < plain && plain < brick && brick < corrosion(Material::PackedEarth));
-    auto seam = world();
-    fill(seam, 12, 28, 8, 3, Material::ChemicalGlass);
-    fill(seam, 15, 29, 2, 1, Material::Acid);
-    seam.set(15, 30, Material::Wood);
-    fill(seam, 0, 40, 64, 1, Material::Wall);
-    run(seam, 240);
-    CHECK(seam.get(15, 30) != Material::Wood && count(seam, Material::ChemicalGlass) == 21);
+    for (bool defective : {false, true}) {
+        auto seam = world();
+        fill(seam, 12, 28, 8, 3, Material::ChemicalGlass);
+        fill(seam, 15, 29, 2, 1, Material::Acid);
+        if (defective) seam.set(15, 30, Material::Wood);
+        fill(seam, 0, 40, 64, 1, Material::Wall);
+        bool leaked = false;
+        for (int tick = 0; tick < 240; ++tick) {
+            (void)seam.tick();
+            for (int x = 0; x < N; ++x) leaked |= seam.get(x, 39) == Material::Acid;
+        }
+        CHECK(leaked == defective);
+        CHECK(seam.get(15, 30) != Material::Wood && count(seam, Material::ChemicalGlass) == (defective ? 21 : 22));
+    }
 }
 void allotment_and_alarm() {
     for (auto bed : {Material::SpentLoam, Material::RichLoam, Material::RedBrick}) {
@@ -220,7 +227,29 @@ void allotment_and_alarm() {
         CHECK((w.stored_state_a(25, 30) != 0U) == (variant == 0));
         run(w, 240);
         CHECK(w.stored_state_a(25, 30) == 0U);
-        if (variant == 0) CHECK(w.stored_state_b(24, 30) == 2U);
+        if (variant == 0) {
+            CHECK(w.stored_state_b(24, 30) == 2U);
+            // Drying resets the spent relay. Inhibition clears an arm, so even a
+            // new flood cannot light the lamp until the next dry pulse.
+            w.set(25, 31, Material::Wall);
+            run(w, 40);
+            CHECK(w.stored_state_b(24, 30) == 0U);
+            for (bool inhibit : {true, false}) {
+                w.set(15, 30, Material::Spark);
+                run(w, 160);
+                CHECK(w.stored_state_b(24, 30) == 1U);
+                if (inhibit) {
+                    w.set(24, 29, Material::InhibitorCell);
+                    run(w, 12);
+                    w.set(24, 29, Material::Empty);
+                }
+                w.set(25, 31, Material::Brine);
+                run(w, 24);
+                CHECK((w.stored_state_a(25, 30) != 0U) == !inhibit);
+                w.set(25, 31, Material::Wall);
+                run(w, 240);
+            }
+        }
     }
 }
 void stock_in_rubble() {
