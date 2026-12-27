@@ -1,6 +1,7 @@
 #include "cybersand/absorption.hpp"
 #include "cybersand/behaviour_evaluation_profiles.hpp"
 #include "cybersand/prepared_world.hpp"
+#include "cybersand/precision_storage.hpp"
 #include "cybersand/c_api.h"
 #include "cybersand/bit_rows.hpp"
 #include "cybersand/hard_surface_rectangles.hpp"
