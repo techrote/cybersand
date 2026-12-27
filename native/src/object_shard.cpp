@@ -260,7 +260,7 @@ std::uint64_t Shard::payload_digest() const noexcept {
     hash_value(hash, bounds_.width); hash_value(hash, bounds_.height);
     for (std::size_t index = 0; index < area(); ++index) {
         const auto value = payload(index);
-        hash_value(hash, static_cast<std::uint8_t>(value.material));
+        hash_value(hash, static_cast<std::uint16_t>(value.material));
         hash_value(hash, value.state_a); hash_value(hash, value.state_b);
         hash_value(hash, static_cast<std::uint16_t>(value.temperature));
         hash_value(hash, static_cast<std::uint8_t>(roles_[index]));
@@ -647,7 +647,7 @@ Outcome Registry::capture_fragment(Handle parent_handle, std::uint64_t tick, Fra
     for (const auto& atom:capture.atoms) {
         auto& hash=capture.component_digest;
         hash_value(hash,atom.source_index);hash_value(hash,atom.local_index);
-        hash_value(hash,static_cast<std::uint8_t>(atom.payload.material));
+        hash_value(hash,static_cast<std::uint16_t>(atom.payload.material));
         hash_value(hash,atom.payload.state_a);hash_value(hash,atom.payload.state_b);
         hash_value(hash,static_cast<std::uint16_t>(atom.payload.temperature));
         hash_value(hash,static_cast<std::uint8_t>(atom.role));
@@ -710,7 +710,7 @@ Outcome Registry::capture_original_whole(Handle handle,FragmentCapture& result) 
     for (const auto& a:c.atoms) {
         auto& h=c.component_digest;
         hash_value(h,a.source_index);hash_value(h,a.local_index);
-        hash_value(h,static_cast<std::uint8_t>(a.payload.material));
+        hash_value(h,static_cast<std::uint16_t>(a.payload.material));
         hash_value(h,a.payload.state_a);hash_value(h,a.payload.state_b);
         hash_value(h,static_cast<std::uint16_t>(a.payload.temperature));
         hash_value(h,static_cast<std::uint8_t>(a.role));

@@ -93,7 +93,7 @@ std::uint64_t transfer_fingerprint(const TransferRequest& r,bool incoming) noexc
         r.geometry_revision,r.pose_serial,r.world_witness}) hash_word(hash,value);
     hash_word(hash,r.cell);hash_word(hash,r.incarnation);hash_word(hash,r.capability_version);
     hash_word(hash,static_cast<std::uint64_t>(r.world_x));hash_word(hash,static_cast<std::uint64_t>(r.world_y));
-    hash_word(hash,static_cast<std::uint8_t>(r.expected.material));hash_word(hash,r.expected.state_a);
+    hash_word(hash,static_cast<std::uint16_t>(r.expected.material));hash_word(hash,r.expected.state_a);
     hash_word(hash,r.expected.state_b);hash_word(hash,static_cast<std::uint16_t>(r.expected.temperature));
     hash_word(hash,incoming);return hash;
 }
@@ -104,7 +104,7 @@ std::uint64_t edit_fingerprint(const ShardEditRequest& r, ShardAction action) no
     for (const auto value:{r.shard.session,r.shard.id,r.shard.generation,r.sequence,r.body_generation,
         r.geometry_revision,r.pose_serial,r.material_revision}) hash_word(hash,value);
     hash_word(hash,r.cell);hash_word(hash,r.incarnation);hash_word(hash,r.capability_version);
-    hash_word(hash,static_cast<std::uint8_t>(r.expected.material));hash_word(hash,r.expected.state_a);
+    hash_word(hash,static_cast<std::uint16_t>(r.expected.material));hash_word(hash,r.expected.state_a);
     hash_word(hash,r.expected.state_b);hash_word(hash,static_cast<std::uint16_t>(r.expected.temperature));
     return hash;
 }
@@ -327,7 +327,7 @@ void Coordinator::initialize_attached_world(World& owner) {
         std::array<Material,64> cells{};
         for (std::int64_t y=0;y+8<=region.height;y+=8) for (std::int64_t x=0;x+8<=region.width;x+=8) {
             (void)world_->strain_block(region.x+x,region.y+y,cells);
-            for (std::size_t i=0;i<64;++i) if (kStrain.carries[static_cast<std::uint8_t>(cells[i])]!=0U)
+            for (std::size_t i=0;i<64;++i) if (kStrain.carries[static_cast<std::uint16_t>(cells[i])]!=0U)
                 discovery_->lay(static_cast<std::uint32_t>((static_cast<std::size_t>(y)+i/8U)*region.width+static_cast<std::size_t>(x)+i%8U));
         }
     }
@@ -589,8 +589,8 @@ Result Coordinator::write_authored_world_cell(std::int64_t x,std::int64_t y,Payl
         // edits retain the existing opportunity; erase/recreate does not.
         fire_opportunities_[static_cast<std::size_t>(y-config_.world_bounds.y)*config_.world_bounds.width+
             static_cast<std::size_t>(x-config_.world_bounds.x)]=0;
-        if (before!=Material::Empty) ++accounting_.authored_destroyed[static_cast<std::uint8_t>(before)];
-        if (value.material!=Material::Empty) ++accounting_.authored_created[static_cast<std::uint8_t>(value.material)];
+        if (before!=Material::Empty) ++accounting_.authored_destroyed[static_cast<std::uint16_t>(before)];
+        if (value.material!=Material::Empty) ++accounting_.authored_created[static_cast<std::uint16_t>(value.material)];
     }
     return finish({});
 }
@@ -733,12 +733,12 @@ Result Coordinator::act_on_shard(const ShardEditRequest& r, ShardAction action) 
     if (result!=Outcome::Accepted) {
         if (result==Outcome::Quarantined) {
             if (shard->payload(r.cell).material==Material::Empty)
-                ++accounting_.authored_destroyed[static_cast<std::uint8_t>(r.expected.material)];
+                ++accounting_.authored_destroyed[static_cast<std::uint16_t>(r.expected.material)];
             quarantined_=true;
         }
         return done(result,"structural erase preflight/commit refused");
     }
-    ++accounting_.authored_destroyed[static_cast<std::uint8_t>(r.expected.material)];
+    ++accounting_.authored_destroyed[static_cast<std::uint16_t>(r.expected.material)];
     preserve_material_point_velocity(r.shard,previous_mass);
     b->geometry_pending=true;b->geometry_pending_tick=tick;b->geometry_pending_ns=now_ns();
     return done(Outcome::Accepted,"owned structural cell erased; exact geometry awaits physics acknowledgement");
@@ -853,7 +853,7 @@ BatchEditResult Coordinator::act_on_shard_batch(std::span<const ShardEditRequest
         const auto& r=requests[ordered[at]];
         if (at && r.cell==requests[ordered[at-1]].cell) continue;
         if (r.expected.material!=Material::Empty && shard->payload(r.cell).material==Material::Empty) {
-            ++accounting_.authored_destroyed[static_cast<std::uint8_t>(r.expected.material)];
+            ++accounting_.authored_destroyed[static_cast<std::uint16_t>(r.expected.material)];
             ++out.stats.changed_cells;++out.stats.removed_cells;
         }
     }
@@ -894,7 +894,7 @@ BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::
     selection_fingerprint(fingerprint,selection);hash_word(fingerprint,targets.size());
     for (const auto& r:targets) {
         hash_word(fingerprint,static_cast<std::uint64_t>(r.x));hash_word(fingerprint,static_cast<std::uint64_t>(r.y));
-        hash_word(fingerprint,r.witness);hash_word(fingerprint,static_cast<std::uint8_t>(r.expected.material));
+        hash_word(fingerprint,r.witness);hash_word(fingerprint,static_cast<std::uint16_t>(r.expected.material));
         hash_word(fingerprint,r.expected.state_a);hash_word(fingerprint,r.expected.state_b);
         hash_word(fingerprint,static_cast<std::uint16_t>(r.expected.temperature));
     }
@@ -980,7 +980,7 @@ BatchEditResult Coordinator::act_on_world_batch_impl(std::uint64_t session,std::
             if (survives(RubbleCause::Cut,at)) value={material_mechanical::crumb(r.expected.material),material_mechanical::crumb_origin(r.expected.material),material_mechanical::crumb_state(r.expected.material),r.expected.temperature};
             else {value={Material::Empty,0,0,config_.limits.ambient_temperature};++metrics_.rubble_lost;}
         }
-        const auto material=static_cast<std::uint8_t>(r.expected.material);
+        const auto material=static_cast<std::uint16_t>(r.expected.material);
         const auto accounted_before=accounting_.authored_destroyed[material];
         Outcome committed=Outcome::Quarantined;
         try {committed=support_withdrawal || action==ShardAction::Crumble ? write_authored_world_cell(r.x,r.y,value).outcome : edit(r.x,r.y,value).outcome;}
@@ -1697,7 +1697,7 @@ Outcome Coordinator::advance_fragment_placement(const FragmentPlacementReservati
             const auto actual=inspect_world(target.x,target.y);
             if (actual.material==payload.material && actual.state_a==payload.state_a && actual.state_b==payload.state_b) {
                 ++hold.world_credited_atoms;
-                ++accounting_.emitted[static_cast<std::uint8_t>(payload.material)];
+                ++accounting_.emitted[static_cast<std::uint16_t>(payload.material)];
             }
             return fault();
         }
@@ -1705,14 +1705,14 @@ Outcome Coordinator::advance_fragment_placement(const FragmentPlacementReservati
             const auto actual=inspect_world(target.x,target.y);
             if (actual.material==payload.material && actual.state_a==payload.state_a && actual.state_b==payload.state_b) {
                 ++hold.world_credited_atoms;
-                ++accounting_.emitted[static_cast<std::uint8_t>(payload.material)];
+                ++accounting_.emitted[static_cast<std::uint16_t>(payload.material)];
             }
             return fault();
         }
         // Material authority changes once the actual credit succeeds, BEFORE
         // temperature or geometry operations that could fail. No rollback.
         ++hold.world_credited_atoms;
-        ++accounting_.emitted[static_cast<std::uint8_t>(payload.material)];
+        ++accounting_.emitted[static_cast<std::uint16_t>(payload.material)];
         placement.stage=Stage::PartiallyCommitted;
         try {world_->set_temperature(target.x,target.y,payload.temperature);}
         catch (...) {return fault();}
@@ -2092,7 +2092,7 @@ Outcome Coordinator::commit_reabsorption() {
             if (shard->set_cell(cell.local,{Material::Empty,0,0,cell.payload.temperature},Role::Empty,tick)!=Outcome::Accepted) {
                 (void)registry_.quarantine(pending_->shard);quarantined_=true;return Outcome::Quarantined;
             }
-            ++accounting_.destroyed[static_cast<std::uint8_t>(cell.payload.material)];++metrics_.rubble_lost;
+            ++accounting_.destroyed[static_cast<std::uint16_t>(cell.payload.material)];++metrics_.rubble_lost;
             continue;
         }
         bool credited=false,debited=false;
@@ -2110,16 +2110,16 @@ Outcome Coordinator::commit_reabsorption() {
             if (credited) {
                 world_->set_temperature(cell.x,cell.y,cell.payload.temperature);
                 if (!debited) debited=shard->set_cell(cell.local,{Material::Empty,0,0,cell.payload.temperature},Role::Empty,tick)==Outcome::Accepted;
-                if (debited) ++accounting_.emitted[static_cast<std::uint8_t>(cell.payload.material)];
+                if (debited) ++accounting_.emitted[static_cast<std::uint16_t>(cell.payload.material)];
             }
             (void)registry_.quarantine(pending_->shard);quarantined_=true;
             return Outcome::Quarantined;
         }
         const auto returned=pending_->crumbling ? material_mechanical::crumb(cell.payload.material) : cell.payload.material;
-        ++accounting_.emitted[static_cast<std::uint8_t>(returned)];
+        ++accounting_.emitted[static_cast<std::uint16_t>(returned)];
         if (pending_->crumbling) {
-            ++accounting_.destroyed[static_cast<std::uint8_t>(cell.payload.material)];
-            ++accounting_.created[static_cast<std::uint8_t>(returned)];
+            ++accounting_.destroyed[static_cast<std::uint16_t>(cell.payload.material)];
+            ++accounting_.created[static_cast<std::uint16_t>(returned)];
         }
     }
     if (pending_->crumbling) {
@@ -2486,14 +2486,14 @@ Outcome Coordinator::commit_prepared() {
         component_.clear();
         for (const auto& c:pending_->cells) {
             if (world_->stored_material(c.x,c.y)==Material::Empty) {
-                ++accounting_.promoted[static_cast<std::uint8_t>(c.payload.material)];
+                ++accounting_.promoted[static_cast<std::uint16_t>(c.payload.material)];
                 component_.push_back(c.local);
             }
         }
         (void)registry_.quarantine_partial_commit(pending_->shard,component_);quarantined_=true;
         return Outcome::Quarantined;
     }
-    for (const auto& c : pending_->cells) ++accounting_.promoted[static_cast<std::uint8_t>(c.payload.material)];
+    for (const auto& c : pending_->cells) ++accounting_.promoted[static_cast<std::uint16_t>(c.payload.material)];
     ++metrics_.promotions;
     rebuild_terrain();
     pending_->terrain.clear();
@@ -5554,7 +5554,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
     // Most of what a piece covers is empty or native hard ground, and neither needs a
     // plan. The workers read it all; the owner then visits only loose material and claims.
     static const auto kLoose=[] {
-        std::array<std::uint8_t,256> table{};
+        std::array<std::uint8_t,kMaterialCapacity> table{};
         for (std::size_t m=1;m<kMaterialDefinitions.size();++m) table[m]=MaterialRules::is_hard_surface(static_cast<Material>(m)) ? 2U : 1U;
         return table;
     }();
@@ -5811,7 +5811,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
             for (std::size_t job=0;job<band_count_;++job) {
                 auto& band=bands_[job];band.overlaps=0;
                 for (;cursor!=immutable.end() && index_of(*cursor)<((static_cast<std::uint64_t>(band.high)+1U)<<6);++cursor)
-                    band.overlaps+=proposed_mask_[index_of(*cursor)]!=0 && kLoose[static_cast<std::uint8_t>(world_->stored_material(cursor->x,cursor->y))]!=2U;
+                    band.overlaps+=proposed_mask_[index_of(*cursor)]!=0 && kLoose[static_cast<std::uint16_t>(world_->stored_material(cursor->x,cursor->y))]!=2U;
                 band.out=kept;kept+=band.count-band.hard-band.overlaps;overlaps+=band.overlaps;
             }
         }
@@ -5911,7 +5911,7 @@ Outcome Coordinator::reconcile_overlap(bool capture_contact) {
             // As an edit from outside, which is how the World books a quantity of Water that goes.
             if (!world_->set_cell_state(x,y,Material::Empty,0,0))
                 return reject(Outcome::Quarantined,"displacement_commit","vented_cell_did_not_commit",at,false);
-            ++accounting_.destroyed[static_cast<std::uint8_t>(material)];++metrics_.vented_cells;
+            ++accounting_.destroyed[static_cast<std::uint16_t>(material)];++metrics_.vented_cells;
         }
     } catch (...) {return reject(Outcome::Quarantined,"displacement_commit","relocation_commit_exception",0,false);}
     if(!protected_motion_relocations_.empty()) {
@@ -7020,7 +7020,7 @@ Result Coordinator::step(std::span<const PoseSample> poses) {
 }
 
 Outcome Coordinator::capture_water(Shard& shard,const BodyView& body) {
-    if (world_->quantity_ledger().material_cells[static_cast<std::uint8_t>(Material::Water)]==0)
+    if (world_->quantity_ledger().material_cells[static_cast<std::uint16_t>(Material::Water)]==0)
         return Outcome::Accepted;
     const auto started=now_ns();
     const auto bounds=shard.bounds();
@@ -7087,7 +7087,7 @@ void Coordinator::begin_acid_tick() {
     auto& journal=*world_->object_shard_mutations_;
     journal.end_acid_tick();
     if (!std::any_of(bodies_.begin(),bodies_.end(),[](const auto& b){return b.has_body;})) return;
-    if (world_->quantity_ledger().material_cells[static_cast<std::uint8_t>(Material::Acid)]==0) return;
+    if (world_->quantity_ledger().material_cells[static_cast<std::uint16_t>(Material::Acid)]==0) return;
     journal.begin_acid_tick(world_->completed_tick_index()+1,attached_ ? kFirstMutableBodyId : 1U);
 }
 
@@ -7419,7 +7419,7 @@ void Coordinator::refresh_ingress_fences() {
 
 void Coordinator::automatic_ingress(bool transfer) {
     ScopedTime timing{metrics_.contact_ns};
-    if (!transfer && world_->quantity_ledger().material_cells[static_cast<std::uint8_t>(Material::Sand)]==0) {
+    if (!transfer && world_->quantity_ledger().material_cells[static_cast<std::uint16_t>(Material::Sand)]==0) {
         ingress_fences_.clear();
         return;
     }
@@ -7515,8 +7515,8 @@ void Coordinator::advance_products_and_exchange() {
 void Coordinator::record_transition(Payload before,Payload after,bool expiry) noexcept {
     if (before.material==after.material) return;
     if (before.material!=Material::Empty)
-        ++(expiry ? accounting_.expired : accounting_.destroyed)[static_cast<std::uint8_t>(before.material)];
-    if (after.material!=Material::Empty) ++accounting_.created[static_cast<std::uint8_t>(after.material)];
+        ++(expiry ? accounting_.expired : accounting_.destroyed)[static_cast<std::uint16_t>(before.material)];
+    if (after.material!=Material::Empty) ++accounting_.created[static_cast<std::uint16_t>(after.material)];
 }
 Result Coordinator::ingest(const TransferRequest& r) {
     const auto fingerprint=transfer_fingerprint(r,true);
@@ -7571,11 +7571,11 @@ Result Coordinator::ingest(const TransferRequest& r) {
         // the already reserved credit before quarantining, never duplicate it.
         debited=world_->stored_material(r.world_x,r.world_y)==Material::Empty;
         if (debited && !credited) credited=shard->set_cell(r.cell,r.expected,Role::Cargo,tick)==Outcome::Accepted;
-        if (debited && credited) {++accounting_.ingested[static_cast<std::uint8_t>(Material::Sand)];++metrics_.sand_ingested;}
+        if (debited && credited) {++accounting_.ingested[static_cast<std::uint16_t>(Material::Sand)];++metrics_.sand_ingested;}
         auto result=quarantine(r.shard,"partial ingress retained under exact owner");result.transaction=r.sequence;
         return remember(result,fingerprint);
     }
-    ++accounting_.ingested[static_cast<std::uint8_t>(Material::Sand)];++metrics_.sand_ingested;
+    ++accounting_.ingested[static_cast<std::uint16_t>(Material::Sand)];++metrics_.sand_ingested;
     b->pocket_open=false;b->pocket_cell=r.cell;
     return done(Outcome::Accepted,"physical Sand pocket transfer committed");
 }
@@ -7628,12 +7628,12 @@ Result Coordinator::emit(const TransferRequest& r) {
         if (credited) {
             world_->set_temperature(r.world_x,r.world_y,r.expected.temperature);
             if (!debited) debited=shard->set_cell(r.cell,empty,Role::Empty,tick)==Outcome::Accepted;
-            if (debited) ++accounting_.emitted[static_cast<std::uint8_t>(r.expected.material)];
+            if (debited) ++accounting_.emitted[static_cast<std::uint16_t>(r.expected.material)];
         }
         auto result=quarantine(r.shard,"partial emission retained under exact owner");result.transaction=r.sequence;
         return remember(result,fingerprint);
     }
-    ++accounting_.emitted[static_cast<std::uint8_t>(r.expected.material)];
+    ++accounting_.emitted[static_cast<std::uint16_t>(r.expected.material)];
     return done(Outcome::Accepted,"exact owned product admitted to World");
 }
 
@@ -7648,11 +7648,11 @@ Result Coordinator::reset(std::uint32_t scenario,std::uint64_t seed) {
     for (std::size_t m=1;m<kQuantityMaterialSlots;++m) accounting_.reset_disposed[m]+=world_disposed.material_cells[m];
     accounting_.reset_water_quanta+=world_disposed.water_visible+world_disposed.water_overfill+world_disposed.water_ballistic;
     for (const auto& shard:registry_.shards()) if (shard.owns_inventory())
-        for (std::size_t at=0;at<shard.area();++at) if (shard.occupied(at)) ++accounting_.reset_disposed[static_cast<std::uint8_t>(shard.payload(at).material)];
+        for (std::size_t at=0;at<shard.area();++at) if (shard.occupied(at)) ++accounting_.reset_disposed[static_cast<std::uint16_t>(shard.payload(at).material)];
     for (const auto& atom:registry_.fragment_hold().inventory())
-        ++accounting_.reset_disposed[static_cast<std::uint8_t>(atom.payload.material)];
+        ++accounting_.reset_disposed[static_cast<std::uint16_t>(atom.payload.material)];
     for (const auto& micro:registry_.microfragments()) for (const auto& atom:micro.inventory())
-        ++accounting_.reset_disposed[static_cast<std::uint8_t>(atom.payload.material)];
+        ++accounting_.reset_disposed[static_cast<std::uint16_t>(atom.payload.material)];
     Counts disposed;
     const auto session=new_session();
     const auto result=registry_.reset(session,session,disposed);
@@ -7743,11 +7743,11 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
     refresh_admission(admission_.work_last);
     rebuild_terrain(true);
     if (include_world) for (std::size_t at=0;at<materials_.size();++at)
-        materials_[at]=static_cast<std::uint8_t>(world_->stored_material(b.x+static_cast<std::int64_t>(at%b.width),
+        materials_[at]=static_cast<std::uint16_t>(world_->stored_material(b.x+static_cast<std::int64_t>(at%b.width),
             b.y+static_cast<std::int64_t>(at/b.width)));
     const auto memory=registry_.memory_usage();
     metrics_.world_bytes=world_->resident_cell_bytes();
-    metrics_.coordinator_bytes=sizeof(Coordinator)+sizeof(Pending)+materials_.capacity()+proposed_mask_.capacity()*sizeof(std::uint16_t)+
+    metrics_.coordinator_bytes=sizeof(Coordinator)+sizeof(Pending)+materials_.capacity()*sizeof(std::uint16_t)+proposed_mask_.capacity()*sizeof(std::uint16_t)+
         raster_verdicts_.capacity()*sizeof(Outcome)+
         (raster_jobs_.capacity()+proposed_indices_.capacity()+index_scratch_.capacity()+body_rasters_.size()*static_cast<std::size_t>(config_.limits.max_area)*2U+accepted_edit_occupancy_.capacity()+reserved_destination_indices_.capacity()+ingress_exclusion_indices_.capacity())*sizeof(std::uint32_t)+
         discovery_->storage_bytes()+
@@ -7760,7 +7760,7 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
         pending_->terrain.capacity()*sizeof(TerrainReceipt)+pending_->fragment_fences.capacity()*sizeof(PocketFence)+terrain_scratch_.capacity()+
         reserved_destinations_.capacity()+ingress_exclusion_.capacity()+relocations_.capacity()*sizeof(Relocation)+
         vacated_destinations_.capacity()*sizeof(std::uint32_t)+
-        entry_material_.capacity()+(mask_words_.capacity()+accepted_words_.capacity())*sizeof(std::uint64_t)+room_.capacity()*sizeof(Room)+tile_rows_.capacity()*sizeof(tile_rows_[0])+
+        entry_material_.capacity()*sizeof(std::uint16_t)+(mask_words_.capacity()+accepted_words_.capacity())*sizeof(std::uint64_t)+room_.capacity()*sizeof(Room)+tile_rows_.capacity()*sizeof(tile_rows_[0])+
         facts_.size()*(sizeof(BodyFacts)+static_cast<std::size_t>(config_.limits.max_area)*(4U+2U*sizeof(BodyFacts::Run)))+
         relief_step_.capacity()+relief_root_.capacity()*sizeof(std::uint16_t)+relief_sources_.capacity()*sizeof(ReliefSource)+
         (relief_seen_.capacity()+relief_level_.capacity()+relief_later_.capacity()+relief_exits_.capacity())*sizeof(std::uint32_t)+
