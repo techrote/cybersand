@@ -11,6 +11,8 @@ const FOLDER := "res://data/exemplar_maps"
 # they stop dead. The maps hand them over with the existing "no tool" loadout. Pick another in Actor settings any time.
 const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 const MAPS := [
+	["district","Saltline · service district","D to the east pump, A to return. In Paint → GEN brush choose Deck 1, change its seed and compare the proposed span. The cyan sockets stay pinned."],
+	["tidemill","Tide Mill · tidal foundry","Breakable, lighting on. Blast the drain under the water, then amber collars 1 and 2. Watch the sluice gallery fall into the wet mill. Again resets the dock."],
 	["lastlift","Last Lift · breakable bridge","A Scout and a raised crossing. Test with Breakable, blast the amber pin under the striped deck, then D to drive to the cyan dock. Try Gyrocrate or Wisp under Starting ride."],
 	["skyjack","Skyjack · breakable hatch","Test with Breakable. Blast the left amber latch. Hold W + F to fly Wisp into the jam, then break the loose hatch above the cockpit with two blasts."],
 	["stress1","The Last City 1 · ObjectShard stress test","2048 × 1024, four towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
@@ -65,6 +67,8 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	var size := Vector2i(int(row.extent[0]),int(row.extent[1]))
 	var setup: Dictionary = Setup.fresh(policy,size)
 	setup.brush = 4
+	if row.has("gen_regions"): setup.gen_regions = row.gen_regions.duplicate(true)
+	if row.has("art_receipts"): setup.art_receipts = row.art_receipts.duplicate(true)
 	for a: Dictionary in row.actors:
 		var actor: Dictionary = Setup.instance(str(a.model),setup.actors.size()+1,Vector2(a.x,a.y))
 		hand_over(actor)
@@ -168,7 +172,7 @@ static func _install(wb: Control, id: String, fence: String, model: String = "")
 	if not wb.applied.is_empty(): policy = wb.session_policy()
 	var start := make(row,policy)
 	var card := row.duplicate()
-	for key: String in ["cells","planes","play"]: card.erase(key)
+	for key: String in ["cells","planes","play","gen_regions","art_receipts"]: card.erase(key)
 	start["map"] = card
 	if not layers.load_document(start,false): return wb.refuse("Map refused: "+str(wb.message))
 	wb._pending_pilot_id = 1
