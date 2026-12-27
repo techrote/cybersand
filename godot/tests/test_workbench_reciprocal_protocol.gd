@@ -16,7 +16,8 @@ const HISTORICAL_DEFINITIONS := [
 	"217bfa716e61198f5b3849f2ae14c30e85bc9f623fc1d05438c59df2296ce7f7",
 	"afbae85af2c44f1e539a154fbee622a3ee7533a6caab9ad1f9c5190a8e5803e4",
 	"72779688b897e4707d89ac1f6e692046abbc806bd27b4c129bd77fcd995093a0",
-	"d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840"]
+	"d23eb762e23e5716c2717d4da14d61383bebde3236119064996b2d54841f5840",
+	"837b043a150214272969696ffa68ec3352388838da62a762bf047a4aaa3d337b"]
 
 func check(value:bool,label:String)->void:
 	checks+=1
@@ -57,8 +58,8 @@ func saved_hashes(map_path:String)->Array[String]:
 
 func _initialize()->void:
 	var extent:=Vector2i(16,12)
-	var bytes:=PackedByteArray();bytes.resize(extent.x*extent.y*2)
-	bytes.encode_u16((3*extent.x+2)*2,13)
+	var bytes:=PackedByteArray();bytes.resize(extent.x*extent.y*3)
+	bytes.encode_u16((3*extent.x+2)*3,13)
 	var request:Dictionary={"size":Vector2i(8,4),"origin":Vector2i(2,3),"seed":59,"rounds":2,"shared_extent":2,
 		"orientation":1,"profile":"industrial","optional":false,"activation":[Vector2i(2,1),Vector2i(6,2)],
 		"parameters":{"variation":0.1,"irregularity":0.2,"clutter":0.3,"destruction":0.4,"branching":0.5,"environment_affinity":0.6,"cohesion":0.7},
@@ -66,6 +67,14 @@ func _initialize()->void:
 	prepared=Protocol.prepare(request,{"extent":extent,"cells":bytes})
 	check(prepared.ok,"finite request prepares from copied native materials")
 	check(prepared.context[0]==13 and prepared.protected[1]==1,"exact Stone13 and protected void are retained independently")
+	var coated:=bytes.duplicate()
+	coated.encode_u16((3*extent.x+2)*3,311)
+	coated[(3*extent.x+2)*3+2]=93
+	var wide:=Protocol.prepare(request,{"extent":extent,"cells":coated})
+	check(wide.ok and wide.context[0]==311 and wide.context[1]==0,
+		"coated mesh concrete keeps its full ID and its finish cannot become the adjacent material")
+	check(not Protocol.prepare(request,{"extent":extent,"cells":bytes.slice(0,extent.x*extent.y*2)}).ok,
+		"an incomplete capture cannot be read as full material and finish records")
 	var lines:PackedStringArray=prepared.text.split("\n",false)
 	check(lines[0]=="SWARM004 1" and lines[1]=="8 4 59 2 3 2 2 1","protocol seed geometry and bounds are exact")
 	check(lines[3]=="0.10000000 0.20000000 0.30000000 0.40000000 0.50000000 0.60000000 0.70000000 0",
@@ -255,7 +264,7 @@ func _initialize()->void:
 	check(not Protocol.prepare(illegal,{"extent":extent,"cells":bytes}).ok,"native crop dimensions remain bounded")
 	illegal=request.duplicate(true);illegal.parameters.variation=NAN
 	check(not Protocol.prepare(illegal,{"extent":extent,"cells":bytes}).ok,"nonfinite controls are refused")
-	var forbidden:=bytes.duplicate();forbidden.encode_u16((3*extent.x+2)*2,10)
+	var forbidden:=bytes.duplicate();forbidden.encode_u16((3*extent.x+2)*3,10)
 	check(not Protocol.prepare(request,{"extent":extent,"cells":forbidden}).ok,"reserved material10 is never relabeled")
 	var false_apply:Dictionary=valid.duplicate(true);false_apply.can_apply=true;false_apply.status="complete"
 	false_apply.cells=Array(prepared.context);false_apply.rules=["fixture-must-refuse"]
@@ -394,7 +403,7 @@ func _initialize()->void:
 		recovery_saved.input.frame.definition="frameweaver.frontier-growth-v0."+definition
 		recovery_saved.input.mosaic.definition="mosaic.prepared-regions-v0."+definition
 		var inspected:Dictionary=saved_fixture(map_path,recovery_saved)
-		var supports_recovery:bool=definition in [HISTORICAL_DEFINITIONS[4],HISTORICAL_DEFINITIONS[5],HISTORICAL_DEFINITIONS[6],Protocol.NATIVE_DEFINITION]
+		var supports_recovery:bool=definition in [HISTORICAL_DEFINITIONS[4],HISTORICAL_DEFINITIONS[5],HISTORICAL_DEFINITIONS[6],HISTORICAL_DEFINITIONS[7],Protocol.NATIVE_DEFINITION]
 		check(inspected.ok==supports_recovery,"saved schema6 admission matches the original serializer for "+definition.left(8))
 		if supports_recovery:
 			check(inspected.historical_only and inspected.result==JSON.parse_string(FileAccess.get_file_as_string(map_path+".swarm004-evidence.json")),

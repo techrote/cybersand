@@ -1,8 +1,11 @@
 {
   "artifact": "godot/tools/gentek_reciprocal.exe",
-  "build_commit": "16ee7be3fa915cc972639a6be9b823448f67e1b7",
+  "build_commit": "74404e868f32e33200a7e50fe5a126c5b6b85434",
   "build_context": {
-    "compiler": "LLVM-MinGW 23.1.0",
+    "compiler": "clang version 23.1.0 (https://github.com/llvm/llvm-project.git ea7d852a70e8bdfaf601d6626a760f9771b2c4b4)",
+    "compiler_invocations_checked": 35,
+    "compiler_sha256": "c9b86311ade81d53235c93fafabdf98328d094de344ea9a9038e0dab6695ee9f",
+    "compiler_target": "x86_64-w64-windows-gnu",
     "fixture": {
       "can_apply": false,
       "cells": 21504,
@@ -16,7 +19,7 @@
       },
       "compiled_definition_verified": true,
       "material_plane_sha256": "e39db97fd456bfd2d67a45362f4f03dcd8b2c30dcda748399e6c5ec4850eaf74",
-      "raw_sha256": "59e8dd0c4de0831e56e8eee58f5a00212f7f99b417c5c26c8a62be23e0530a79",
+      "raw_sha256": "8e35a19320c4478eeae494f83efa4dd802868fdabec49966771024702e27e997",
       "schema": 5,
       "sparse_failure_diagnostic_flags": {
         "hard_violations": null,
@@ -26,9 +29,20 @@
     },
     "host_os": "Ubuntu 24.04 WSL2",
     "machine": "x86_64",
-    "source_commit": "16ee7be3fa915cc972639a6be9b823448f67e1b7"
+    "native_checks": {
+      "test_assembly": "SWARM004_ASSEMBLY: PASS checks=99734",
+      "test_custody_hash": "custody hash: 13 assertions PASS",
+      "test_reciprocal": "reciprocal checks=263015 both=3 joints=9 complete=0",
+      "test_reciprocal_mosaic": "reciprocal MOSAIC tests: 8 passed, 0 failed, 274661 checks",
+      "test_swarm005": "SWARM005_NATIVE_PILOT: PASS tests=7/7 assertions=42",
+      "test_swarm006_admission": "recovery admission tests: 5 passed, 0 failed, 914 assertions",
+      "test_swarm006_recovery": "SWARM006 recovery: 19 groups passed, 0 failed; 870 assertions",
+      "test_swarm006_source": "SWARM006_SOURCE_OPPORTUNITIES: PASS tests=8/8 assertions=3166"
+    },
+    "source_commit": "74404e868f32e33200a7e50fe5a126c5b6b85434",
+    "toolchain_archive_sha256": "cee8d2ce3da5145ce4dc882e70d0b0719a783d53a99752c60948fc0659975a65"
   },
-  "bytes": 3301888,
+  "bytes": 3302400,
   "draft_hold": true,
   "native_definition_inputs_sha256": {
     "native/experiments/gentek_swarm/admission_main.cpp": "fdbf37cf5f3aa73643c036b8b543ef7e42b796f2813f51c57f2a76f3e93fe4c0",
@@ -36,7 +50,7 @@
     "native/experiments/gentek_swarm/admission_tests.cpp": "7cd4aa43f6648ba82fc143d1f0f974748fbf7cb5c5fe589c030c3bbf39c79889",
     "native/experiments/gentek_swarm/assembly.cpp": "d4546d654f7af516e471b791ac6460ef5daa90506f8265a3e0f17e90f428df8d",
     "native/experiments/gentek_swarm/assembly.hpp": "2c1b589be93d0e5381b4e5974e931e8d01d93b8c9583ab6bda2c03ef423055f4",
-    "native/experiments/gentek_swarm/assembly_tests.cpp": "10d18fdf68e04f4f571ae70273127cdaae8a0085d62f16583b6cdd155598e221",
+    "native/experiments/gentek_swarm/assembly_tests.cpp": "ec4adc89eed88a70c3813b3fb3ecd9d35abf9b58e8af74e11b000c9ff7fe52d0",
     "native/experiments/gentek_swarm/common.cpp": "df5a180b86ad978a2dd91e415c3a38a25828b20f7a9739d6f7f2ea31edcc3941",
     "native/experiments/gentek_swarm/custody_hash.hpp": "d29089cd225047455e989c4dd39e2566741bb6d719dda4bd4fade834828309da",
     "native/experiments/gentek_swarm/custody_hash_tests.cpp": "c99185f4eef26e41f65b17c3b5b00805639326832e908ff6938fc5ed2636bf17",
@@ -81,21 +95,21 @@
     "native/experiments/gentek_swarm/tests.cpp": "ad5dea12e3941eab55816d611ab4ca140aba8c18c2d105e3bde64ab98bb69b96",
     "native/include/cybersand/generation_numeric.hpp": "231fd8547985397103388d863297009aee8df944d3be453e6a88ca24ee18bb3a",
     "native/include/cybersand/generation_spatial.hpp": "8e02a001775915dc8d8fe9b79c0a1ffb65b51989ffd424a7b847d741a49065e2",
-    "native/include/cybersand/material.hpp": "0c58372b33315b97b0f837b2cc4b16b5037c5c3ad5ec12a9b1866b71207f3f62",
+    "native/include/cybersand/material.hpp": "345fce1596bbf4bf87cd78fa756755cb1f5aa88f08747d304815af2c7a6aa6a2",
     "native/src/generation_spatial.cpp": "8f99e577b7bec07142daf7c0e273146991528cdc3a13e6bf2301f14a7f049961"
   },
-  "native_definition_sha256": "837b043a150214272969696ffa68ec3352388838da62a762bf047a4aaa3d337b",
-  "native_execution_sha256": "59e8dd0c4de0831e56e8eee58f5a00212f7f99b417c5c26c8a62be23e0530a79",
+  "native_definition_sha256": "000d39ee6603614358c474718edec9dcbad05d9d26e3a3618dfd5b4394eaab52",
+  "native_execution_sha256": "8e35a19320c4478eeae494f83efa4dd802868fdabec49966771024702e27e997",
   "owner_visual_acceptance": "pending",
   "platform": "windows",
   "programme": "GENTEK-SWARM-004-005-MAINLINE",
   "qualification_kind": "source-coherence-renewal",
-  "qualification_programme": "MATERIAL-WORKSHOP-27",
-  "qualification_scope": "Draft source binding. One island industrial fixture (605, four rounds) executed on Windows and Ubuntu 24.04 WSL2 with identical output. Blocked, Apply refused. No research or production acceptance.",
+  "qualification_programme": "MATERIAL-DISTRICT",
+  "qualification_scope": "Local Windows and Ubuntu 24.04 WSL2 source binding. Eight reciprocal suites passed per target. Island industrial fixture (605, four rounds) repeated twice per target with identical output. Blocked, Apply refused. No hosted, research or owner acceptance.",
   "reciprocal_research_acceptance": false,
   "schema": 1,
-  "sha256": "a6cd9d135495a7eaf009f5be0cb55e1e59765cc32f64dbfd6efdebc54df77e67",
-  "source": "16ee7be3fa915cc972639a6be9b823448f67e1b7",
-  "source_commit": "16ee7be3fa915cc972639a6be9b823448f67e1b7",
-  "source_tree": "7cf6767f332ad9fec0ab83be15669d0ef7cbf596"
+  "sha256": "ae65a7c00d977aa92d914561a2a4f2b07be3536494a419272e4306fdc9edbea5",
+  "source": "74404e868f32e33200a7e50fe5a126c5b6b85434",
+  "source_commit": "74404e868f32e33200a7e50fe5a126c5b6b85434",
+  "source_tree": "0ff588dee257c9d8dab770ca090b3125e6977ad6"
 }

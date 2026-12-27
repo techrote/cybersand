@@ -35,7 +35,7 @@ func settled()->bool:
 
 func capture()->Dictionary:
 	var state:Dictionary=host.simulation_worker.paint_state()
-	var admitted:Dictionary=host.simulation_worker.material_capture_request(int(state.generation),2048*2048*2)
+	var admitted:Dictionary=host.simulation_worker.material_capture_request(int(state.generation),2048*2048*3)
 	if not check(admitted.get("ok",false),"independent native capture admitted"):return {}
 	var result:Dictionary={};var deadline:=Time.get_ticks_msec()+15000
 	while result.is_empty() and Time.get_ticks_msec()<deadline:
@@ -62,7 +62,7 @@ func verify_art_admission()->bool:
 	if not await until(func()->bool:return not art.active,"independent Art writer settles"): return false
 	var after:=await capture()
 	if not check(art.result.status=="completed" and int(art.result.changed)==1
-			and after.cells.decode_u16((84*512+84)*2)==58 and after.cells.decode_u16((50*512+50)*2)==0,
+			and after.cells.decode_u16((84*512+84)*3)==58 and after.cells.decode_u16((50*512+50)*3)==0,
 			"original Art write is acknowledged and refused reciprocal patch makes no native change"): return false
 	panel.invalidate("Art edit completed.")
 	return true
@@ -115,7 +115,7 @@ func exercise()->void:
 	check(bench.applied.edits==old_history,"history is unchanged before native acknowledgement")
 	if not await until(func()->bool:return panel.completed_applies==1,"mechanical transaction acknowledged"):return
 	var expected:PackedByteArray=baseline.cells.duplicate()
-	for at:int in range(0,cells.size(),3):expected.encode_u16((cells[at+1]*512+cells[at])*2,cells[at+2])
+	for at:int in range(0,cells.size(),3):expected.encode_u16((cells[at+1]*512+cells[at])*3,cells[at+2])
 	check((await capture()).cells==expected,"private seam installs exactly all three native cells")
 	check(bench.applied.edits==staged.setup.edits,"acknowledgement adopts the complete staged history once")
 	check(panel.document.can_apply==false,"native reciprocal Apply authority was never fabricated")
