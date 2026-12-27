@@ -16,6 +16,10 @@ var _sources := {}
 var editor: Control
 var stock := OptionButton.new()
 var choices := OptionButton.new()
+var versions := HBoxContainer.new()
+var _comparison := {}
+var _frozen := []
+var _bound_repairs := {}
 var components := HFlowContainer.new()
 var compare := Button.new()
 var gaps := CheckButton.new()
@@ -73,6 +77,12 @@ func mount(paint: Control) -> void:
 	choices.clip_text = true
 	choices.item_selected.connect(_choose)
 	add_child(choices)
+	versions.hide()
+	add_child(versions)
+	for caption: String in ["A","B","C","Mix"]:
+		var slot := versions.get_child_count()
+		var option := _button(versions,caption,"",preview_variant.bind(slot))
+		option.toggle_mode = true
 	add_child(details)
 	add_child(components)
 	gaps.text = "Gaps only"
@@ -132,6 +142,8 @@ func open() -> void:
 	var previous := {}
 	for row: Dictionary in editor.bench.applied.get("art_receipts",[]):
 		var index := _register(row.asset)
+		if row.plane == "play" and row.has("placed") and row.mode == "stamp" and not row.asset.parent.is_empty():
+			_bound_repairs[Foundry.key(row.asset)] = true
 		if index >= 0 and row.plane=="play" and editor.selection.has_area() \
 				and row.target == [editor.selection.position.x,editor.selection.position.y]:
 			selected = index
@@ -234,7 +246,7 @@ func _choose(index: int) -> void:
 		box.text = part.capitalize()
 		box.button_pressed = true
 		box.add_theme_font_size_override("font_size",12)
-		box.toggled.connect(func(_v: bool) -> void: invalidate())
+		box.toggled.connect(func(_v: bool) -> void: invalidate(true))
 		components.add_child(box)
 		_flags[part] = box
 	_say("Select a destination on Play, or keep the parts in Patterns.")
@@ -244,10 +256,14 @@ func _parts() -> Array:
 	return _flags.keys().filter(func(k: String) -> bool: return _flags[k].button_pressed)
 
 
-func invalidate() -> void:
+func invalidate(keep_versions := false) -> void:
 	_ticket += 1
 	candidate = {}
-	_source = {}
+	if not keep_versions or _comparison.is_empty():
+		_comparison = {}
+		versions.hide()
+		_source = {}
+		_frozen = []
 	compare.disabled = true
 	accept.disabled = true
 	compare.text = "Proposed"
@@ -266,13 +282,14 @@ func _process(_delta: float) -> void:
 	if not visible: return
 	if not editor.paint_mode_active() or editor.tool_name() != "Select" or not editor.host.paused:
 		close()
-	elif not _source.is_empty() and not _current():
+	elif not _source.is_empty() and (not _current() or _frozen != _all_locks()):
 		invalidate()
 		_say("Target changed. Preview again.")
 
 
 func _current() -> bool:
 	return is_visible_in_tree() and editor.host.paused and editor.selection == _selection and not editor.dragging \
+		and editor.paint_mode_active() and editor.tool_name() == "Select" \
 		and editor._source(editor._current()) == _source and editor.bench.strata_play_edit_reason().is_empty()
 
 
@@ -407,7 +424,10 @@ func keep() -> void:
 
 
 func preview() -> bool:
-	invalidate()
+	if not _comparison.is_empty() and (not _current() or _frozen != _all_locks()):
+		invalidate()
+		return _say("Selection, locks or canvas changed. Reopen the batch.")
+	invalidate(true)
 	if editor.busy() or _parts().is_empty(): return _say("Choose parts and wait for PAINT.")
 	_selection = editor.selection
 	var b: Dictionary = _asset().brief
@@ -416,6 +436,7 @@ func preview() -> bool:
 	var pixels := _raster()
 	if pixels.is_empty(): return _say("A required material is unavailable.")
 	_source = editor._source(editor._current())
+	_frozen = _all_locks().duplicate(true)
 	if not editor._queue_capture("gen_context",Rect2i(_selection.position,size)):
 		return _say(editor._message)
 	editor._operation.completion = _captured.bind(_ticket,size,pixels)
@@ -425,12 +446,18 @@ func preview() -> bool:
 
 func _captured(result: Dictionary, ticket: int, size: Vector2i, pixels: PackedInt32Array) -> void:
 	if ticket != _ticket: return
-	if result.status != "completed" or not _current() or _source != result.source:
+	if result.status != "completed" or not _current() or _source != result.source or _frozen != _all_locks():
+		invalidate()
 		_say("Read expired. Preview again.")
 		return
 	var at := _selection.position
 	var mask := protection_mask(_asset(),at)
 	var parent := _prior_placement(_asset(),at)
+	if not _repair_valid(_asset(),parent):
+		invalidate()
+		_say("Repair expired. Select the latest placed source at its original position.")
+		return
+	if not parent.is_empty(): _bound_repairs[_identity()] = true
 	_build_candidate(result,pixels,size,at,mask,parent)
 
 
@@ -449,6 +476,40 @@ func protection_mask(asset: Dictionary, at: Vector2i) -> PackedByteArray:
 	return mask
 
 
+static func _owners(parent: Dictionary, size: Vector2i) -> PackedInt32Array:
+	var owner := PackedInt32Array()
+	owner.resize(size.x*size.y)
+	owner.fill(-1)
+	for index: int in parent.asset.order.size():
+		var key: String = parent.asset.order[index]
+		if key not in parent.parts: continue
+		for box: Array in parent.asset.parts[key]:
+			for y: int in range(box[1],box[1]+box[3]):
+				for x: int in range(box[0],box[0]+box[2]):
+					owner[y*size.x+x] = index
+	return owner
+
+
+func repair_plane(parent: Dictionary, selected: Array, child: Dictionary) -> PackedInt32Array:
+	# A sparse reply must not reveal and then stamp the layer beneath a
+	# missing pixel. Only its original visible owner may supply a new value.
+	var size := Vector2i(parent.asset.brief.size[0],parent.asset.brief.size[1])
+	var owner := _owners(parent,size)
+	var plane := PackedInt32Array()
+	plane.resize(owner.size())
+	var request: Variant = JSON.parse_string(child.settings)
+	if not request is Dictionary or not request.get("scope") is Array: return plane
+	for index: int in parent.asset.order.size():
+		var key: String = parent.asset.order[index]
+		if key not in selected or key not in request.scope: continue
+		for box: Array in child.parts[key]:
+			for y: int in range(box[1],box[1]+box[3]):
+				for x: int in range(box[0],box[0]+box[2]):
+					var i := y*size.x+x
+					if owner[i] == index: plane[i] = box[4]
+	return plane
+
+
 func _build_candidate(result: Dictionary, pixels: PackedInt32Array, size: Vector2i, at: Vector2i,
 		mask: PackedByteArray, parent: Dictionary) -> void:
 	var cells := PackedInt32Array()
@@ -456,12 +517,9 @@ func _build_candidate(result: Dictionary, pixels: PackedInt32Array, size: Vector
 	var placed := PackedInt32Array()
 	placed.resize(pixels.size())
 	var owned := PackedInt32Array()
-	var can_repair := PackedByteArray()
 	if not parent.is_empty():
 		owned = Foundry.raster(parent.placed,size)
-		# Ownership belongs to the visible component that was actually
-		# adopted at this cell. A lower layer cannot replace its neighbour.
-		can_repair = Foundry.repair_mask(parent,_parts(),_asset())
+		pixels = repair_plane(parent,_parts(),_asset())
 	var safe: bool = _is_batch(_asset()) or _sources.has(_identity())
 	var direct: bool = _asset().run.begins_with("direct-json/")
 	var blocked := 0
@@ -471,7 +529,7 @@ func _build_candidate(result: Dictionary, pixels: PackedInt32Array, size: Vector
 		if not pixels[i] or pixels[i] == prior:
 			pixels[i] = -1
 		elif mask[i] or (direct and prior not in [0,58]) \
-				or (not owned.is_empty() and (not placed[i] or not can_repair[i])) \
+				or (not owned.is_empty() and not placed[i]) \
 				or (owned.is_empty() and (safe or gaps.button_pressed) and prior != 0):
 			pixels[i] = -1
 			blocked += 1
@@ -483,7 +541,7 @@ func _build_candidate(result: Dictionary, pixels: PackedInt32Array, size: Vector
 			placed[i] = pixels[i]
 	candidate = {"clip":{"materials":pixels,"size":size,"at":at},"cells":cells,"before":before,
 		"context":result.materials,"locks":_locks.duplicate(true),"placed":Foundry.pack(placed,size),
-		"repair":not owned.is_empty()}
+		"repair":not owned.is_empty(),"parent":parent.duplicate(true)}
 	compare.disabled = false
 	accept.disabled = before.is_empty() or _decision() == "rejected"
 	var mode := "Repair placed" if not owned.is_empty() else "Play"
@@ -505,15 +563,55 @@ func guide(overlay: Control, lit: bool) -> void:
 			overlay._draw_region(Rect2i(candidate.cells[i],candidate.cells[i+1],1,1),overlay._material_tint(candidate.cells[i+2]))
 
 
+func _retain_repair(row: Dictionary) -> void:
+	var prior: Dictionary = candidate.parent
+	row.mode = "stamp"
+	row.parts = prior.parts.duplicate()
+	var size: Vector2i = candidate.clip.size
+	var updates: PackedInt32Array = candidate.clip.materials
+	var owner := _owners(prior,size)
+	var merged: Dictionary = prior.asset.parts.duplicate()
+	var changed := []
+	for index: int in prior.asset.order.size():
+		var key: String = prior.asset.order[index]
+		if key not in row.parts or prior.asset.parts[key] == row.asset.parts[key]: continue
+		var plane := Foundry.raster(prior.asset.parts[key],size)
+		var touched := false
+		for i: int in updates.size():
+			if owner[i] != index or updates[i] <= 0: continue
+			plane[i] = updates[i]
+			touched = true
+		if not touched: continue
+		changed.append(key)
+		merged[key] = row.asset.parts[key] if plane == Foundry.raster(row.asset.parts[key],size) else Foundry.pack(plane,size)
+	if merged == row.asset.parts: return
+	# This placement is a partial application. Preserve the untouched parent
+	# geometry and the exact proposed geometry under their original identities.
+	var proposal: Dictionary = row.asset
+	var settings := {"operation":"partial repair","scope":changed,
+		"parent":Foundry.key(prior.asset),"source_sha256":Foundry.identifier(prior.asset),
+		"proposal":Foundry.key(proposal),"proposal_sha256":Foundry.identifier(proposal),
+		"parts_sha256":Foundry.identifier(merged)}
+	var id := Foundry.identifier(settings)
+	row.asset = proposal.duplicate(true)
+	row.asset.parts = merged
+	row.asset.id = "Partial · "+id.left(9)
+	row.asset.run = Foundry.PREFIX+id
+	row.asset.settings = JSON.stringify(settings)
+	row.sources = _source_family(row.asset,[proposal,prior.asset])
+
+
 func adopt() -> bool:
-	if not compare.button_pressed or accept.disabled or candidate.is_empty() or not _current() or editor.busy() or _receipt:
+	if not compare.button_pressed or accept.disabled or candidate.is_empty() or not _current() or editor.busy() or _receipt \
+			or _decision() == "rejected" or _frozen != _all_locks() or candidate.parent != _prior_placement(_asset(),_selection.position):
 		return _say("No current proposal. Preview again.")
 	var after: Array = editor.bench.applied.get("art_receipts",[]).duplicate(true)
 	var row := {"asset":_asset().duplicate(true),"parts":_parts(),"plane":"play","review":"accepted",
 		"target":[_selection.position.x,_selection.position.y],"locks":candidate.locks,"mode":"gaps" if gaps.button_pressed else "stamp"}
 	row.placed = candidate.placed
-	if candidate.repair: row.mode = "stamp"
 	if _sources.has(_identity()): row.sources = _sources[_identity()].duplicate(true)
+	if candidate.repair: _retain_repair(row)
+	if _decisions.get_value("review",Foundry.key(row.asset),"unreviewed") == "rejected": return _say("This result was rejected.")
 	if not Record.valid([row],editor.extent()): return _say("Invalid source or mask.")
 	Record.canonical(row)
 	after.append(row)
@@ -522,6 +620,7 @@ func adopt() -> bool:
 		return _say("PAINT refused this proposal.")
 	_receipt = token
 	accept.set_meta("decision",_identity())
+	accept.set_meta("placement",row)
 	invalidate()
 	_say("Awaiting PAINT receipt…")
 	return true
@@ -530,8 +629,18 @@ func adopt() -> bool:
 func _completed(token: int, result: Dictionary) -> void:
 	if token != _receipt or not _receipt: return
 	_receipt = 0
+	var row: Dictionary = accept.get_meta("placement")
+	accept.remove_meta("placement")
 	if result.get("status","") == "completed" and result.get("recorded",false):
-		var id: String = accept.get_meta("decision")
+		var id := Foundry.key(row.asset)
+		if row.mode == "stamp" and not row.asset.parent.is_empty(): _bound_repairs[id] = true
+		if id != accept.get_meta("decision"):
+			_sources[id] = row.sources.duplicate(true)
+			var index := _register(row.asset)
+			if index >= 0 and accept.get_meta("decision") == _identity():
+				var selected := _parts()
+				_reload(index)
+				for key: String in _flags: _flags[key].set_pressed_no_signal(key in selected)
 		_mark(id,"accepted")
 		if id == _identity(): details.text = details.text.get_slice("\n",0)+"\n"+_asset().model+" · accepted"
 		_say("Adopted · Undo restores the source and cells.")
@@ -574,8 +683,8 @@ func focus_batch(area: Rect2i, locks: Array) -> bool:
 func _source_family(asset: Dictionary, inputs: Array) -> Array:
 	# Keep exact independent planes once, including earlier mixed or repaired parents.
 	var unique := {}
+	for source: Dictionary in inputs: unique[Foundry.key(source)] = source
 	for source: Dictionary in inputs:
-		unique[Foundry.key(source)] = source
 		for ancestor: Dictionary in _sources.get(Foundry.key(source),[]):
 			unique[Foundry.key(ancestor)] = ancestor
 	unique.erase(Foundry.key(asset))
@@ -617,17 +726,87 @@ func keep_mix(asset: Dictionary, inputs: Array, chosen: Array) -> bool:
 	return true
 
 
-func try_mix(asset: Dictionary, inputs: Array, chosen: Array) -> bool:
-	return keep_mix(asset,inputs,chosen) and preview()
+func try_mix(asset: Dictionary, inputs: Array, chosen: Array, variants: Array = [],
+		original: Dictionary = {}, in_place := false) -> bool:
+	if variants.size() > 3 or not Record.asset_ok(asset): return _say("Invalid comparison.")
+	for other: Variant in variants:
+		if not Record.asset_ok(other) or other not in inputs or other.brief != asset.brief or other.order != asset.order:
+			return _say("Compare sources with the same footprint, sockets and parts.")
+	if not original.is_empty():
+		if original not in inputs or not Record.asset_ok(original) or original.id != asset.parent:
+			return _say("Repair requires the exact source.")
+		if in_place:
+			for option: Dictionary in variants+[asset]: _bound_repairs[Foundry.key(option)] = true
+	if not keep_mix(asset,inputs,chosen) or not preview(): return false
+	if variants.size() > 1:
+		# The contact sheet reuses and clears its containers on each new run.
+		# Freeze the mix separately even if it initially equals one column.
+		_comparison = {"inputs":inputs,"variants":variants,"mix":asset}.duplicate(true)
+		_show_versions(3)
+	return true
+
+
+func _show_versions(active: int) -> void:
+	versions.show()
+	for slot: int in 4:
+		var button: Button = versions.get_child(slot)
+		button.visible = slot == 3 or slot < _comparison.variants.size()
+		if not button.visible: continue
+		var asset: Dictionary = _comparison.mix if slot == 3 else _comparison.variants[slot]
+		button.disabled = _decisions.get_value("review",Foundry.key(asset),"unreviewed") == "rejected"
+		button.tooltip_text = "%s · %s\n%s" % [asset.id,asset.model,asset.run]
+		button.set_pressed_no_signal(slot == active)
+	_comparison.active = active
+
+
+func preview_variant(slot: int) -> bool:
+	if _comparison.is_empty() or slot < 0 or (slot != 3 and slot >= _comparison.variants.size()): return false
+	if not _current() or _frozen != _all_locks():
+		invalidate()
+		return _say("Selection, locks or canvas changed. Reopen the batch.")
+	var frozen := _comparison
+	_show_versions(frozen.active)
+	if _receipt or editor.busy(): return _say("Wait for the current PAINT read.")
+	var asset: Dictionary = frozen.mix if slot == 3 else frozen.variants[slot]
+	if not keep_mix(asset,frozen.inputs,_parts()): return false
+	if not preview(): return false
+	_comparison = frozen
+	_show_versions(slot)
+	return true
 
 
 static func _is_batch(asset: Dictionary) -> bool:
 	return asset.run.begins_with(Foundry.PREFIX) or asset.run.begins_with(Batch.PartRequest.PREFIX)
 
 
+func _repair_valid(asset: Dictionary, prior: Dictionary) -> bool:
+	if asset.parent.is_empty() or not _is_batch(asset): return true
+	var request: Variant = JSON.parse_string(asset.settings)
+	if not request is Dictionary or not request.get("scope") is Array or request.scope.is_empty(): return false
+	if not request.get("parent") is String: return false
+	var key: String = request.parent
+	if prior.is_empty():
+		# Bind the revision, not its reusable source. A new design made from
+		# the same stock in a different document is free to iterate before use.
+		if _bound_repairs.has(Foundry.key(asset)): return false
+		for row: Dictionary in editor.bench.applied.get("art_receipts",[]):
+			if row.plane == "play" and Foundry.key(row.asset) == key: return false
+	for source: Dictionary in _sources.get(Foundry.key(asset),[]):
+		if Foundry.key(source) != key: continue
+		if source.id != asset.parent or Foundry.identifier(source) != request.get("source_sha256","") \
+				or source.order != asset.order or source.brief != asset.brief: return false
+		for part: Variant in request.scope:
+			if not part is String or not source.parts.has(part): return false
+		for part: String in source.order:
+			if source.parts[part] == asset.parts[part]: continue
+			if part not in request.scope or not Record.within_part(source.parts[part],asset.parts[part],source.brief.size[0],source.brief.size[1]): return false
+		return true
+	return false
+
+
 func _prior_placement(asset: Dictionary, at: Vector2i) -> Dictionary:
 	# A touch-up can only update the latest acknowledged placement of its
-	# exact parent at this position. Older or moved art always fills gaps.
+	# exact parent here. A never-placed design can still be revised before use.
 	if asset.parent.is_empty() or not _is_batch(asset): return {}
 	var request: Variant = JSON.parse_string(asset.settings)
 	if not request is Dictionary or not request.has("parent"): return {}
