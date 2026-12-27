@@ -214,13 +214,24 @@ def main():
     launchers(base, rev)
     # Seed the new, isolated profile once at packaging time. Subsequent
     # launches cannot replace the author's edits or resurrect a deleted start.
-    source = game/"data"/"parts"/"Fittings.json"
-    sample = json.loads(source.read_bytes())
-    if sample.get("paint_version") != 2 or not sample.get("art_receipts"):
-        raise ValueError("Fittings must retain editable art and current paint encoding")
     starts = base/"Profile"/"Data"/"Godot"/"app_userdata"/"Cyber Sand Reference Sandbox"/"workbench"
     starts.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(source, starts/"setup-Fittings.json")
+    for name in ("Fittings", "Workshop"):
+        source = game/"data"/"parts"/("Workshop.cysstrat" if name == "Workshop" else "Fittings.json")
+        raw = source.read_bytes()
+        if name == "Workshop":
+            # A layered start is a native Strata envelope even under setup-*.json.
+            if raw[:8] != b"CYSSTRAT" or hashlib.sha256(raw[52:]).digest() != raw[20:52]:
+                raise ValueError("Workshop Strata integrity check failed")
+            scene = json.loads(raw[52:])
+            if not any(plane.get("art_receipts") for plane in scene["scene"]["planes"]):
+                raise ValueError("Missing Workshop rear source")
+            sample = scene["starting_setup"]
+        else:
+            sample = json.loads(raw)
+        if sample.get("paint_version") != 2 or not sample.get("art_receipts"):
+            raise ValueError(f"{name} must retain editable art and current paint encoding")
+        shutil.copyfile(source, starts/f"setup-{name}.json")
     guide = (player/"docs/operations/material-district.md").read_text('utf8').split('---', 2)[-1].replace('](../', '](player/docs/')
     (base/'START HERE.md').write_text(guide.lstrip() + f"\nSource revision \x60{rev}\x60.\n", encoding='utf8')
     files = {p.relative_to(base).as_posix(): digest(p) for p in sorted(base.rglob('*')) if p.is_file()}

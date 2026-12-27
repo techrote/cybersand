@@ -27,6 +27,40 @@ starting directly in a scene. Choose a new name for a start before saving. **P**
 **Test copy** and **Return** for a disposable run. Simulation ends the
 current paint history, so try Undo before pressing Play.
 
+### Return to a layered job
+
+In **1 Workbench → Maps → My starts → Workshop**, choose **Open start**.
+This is a later save of Fittings. Work on a copy. The editable original
+is `player/godot/data/parts/Workshop.cysstrat`. It includes the geometry,
+briefs and receipts for the saved takes. No connection is needed.
+
+* In **Paint → Parts + art**, select one spot at (251,90) and click **Find**.
+  It checks Frame on the upper brake. **Batch → Compare** brings back
+  the accepted frame, its repair and its parent. Choose C for the old
+  frame, leave the other parts Off and try the change under the scene
+  lighting. Use **Current** and **Proposed** before **Adopt**. The small
+  hand-painted punch at (254,90) stays in place.
+* The join underneath the deck uses an Astra bridge and Terra conduit.
+  The rear upright at (244,210) is a cropped and turned copy of the
+  deck flange. Select **Scripted** to work on that decorative return.
+  **Lift** copies the current selection. **Donor…** lets you crop, mirror
+  and turn an editable source. **Edges…** checks local clearance and the
+  neighbouring material on that layer. It cannot tell you who can walk
+  through a gap.
+* For a new job, mark openings with **Protect**, select the whole job
+  and choose **Batch → Queue · Terra** or **Queue · Astra**. **Pins…**
+  sets attachment points and what may vary. **Briefs** saves reusable
+  directions. **Review brief** shows the outgoing cells and prompts.
+  **Enqueue** starts live requests on a computer with ArtGenQueue.
+  Reading or reopening a job sends nothing.
+* Use **Jobs** to return from a different selection on the same layer.
+  Open the editable count for replies or **Revise one**. Choose any
+  compatible finished takes in A, B and C. Pick each part in **Compose**.
+  **Try** previews the mix. To revise only one component, **Find** that
+  component and use **Review repair**. The local profile holds the inbox,
+  saved templates and review decisions. Keep it when moving the evaluator.
+  The document keeps adopted parts and their source families independently.
+
 ### Work on a real machine part
 
 In **1 Workbench** open **Maps → My starts → Fittings**. Pause on Play
@@ -53,7 +87,7 @@ name to keep the starting version handy.
   socket. This does not establish structural stability.
 * For a repair use **Find**, enter the change and select **Review repair**.
   Check the scope and locks before **Enqueue Terra**. Enqueue starts real
-  work on the installed Main queue. **Recent** recalls a submitted ID.
+  work on the installed Main queue. **Jobs** recalls a submitted ID.
   **Read** checks its replies without spending again. The job count opens
   the requests and receipts. There is no queue or account in this build.
   The Astra option is a separate tier and may incur charges.
@@ -61,6 +95,37 @@ name to keep the starting version handy.
   reopen. Any brush changes under a placed part stay yours. Select a spot
   on the right bracket and **Find** to work on the housing instead.
   Keep the gap between the mounting arms clear.
+
+### Workshop authoring evidence, 27 December 2026
+
+Windows Godot 4.7 stable 5b4e0cb0f, TITAN RTX, Vulkan Forward+,
+native library c51bdf92d3a15862e26cc2d0fb5cef6e56f453bb870fdfcb622a31bacfcea4f9.
+These were scripted Workbench interactions during development through
+3a9e6b9649. No route or independent play assessment is implied.
+
+The Main queue returned 101 Terra jobs (247,593 input plus output tokens)
+and 36 Astra jobs (101,879). Each Astra request had an identical Terra
+prompt and guide. For each of hoist and splice, passes 1 and 2 used
+`wb-{role}-{pass}-{tier}` with suffixes 01–24 on Terra and 01–08 on
+Astra. The first two rounds used per-tier selection plans via Queue.cmd.
+The repair used the Workbench controls. Transport completion alone did
+not admit a drawing.
+
+The installed brake combines wb-hoist-2-astra-02 and -03 with
+wb-hoist-2-terra-03. The deck uses wb-splice-2-astra-07 and
+wb-splice-2-terra-07. In wb-brake-polish-{tier}-01 through -04,
+Terra 02 failed geometry review. Its single revision wb-frame-retry-terra-a
+became editable. Astra 04 changed 462 frame cells. The five manual cells
+and the splice stayed put. Undo and redo restored the compared cells
+and source records. The upright came from lifting the hand-painted
+Play flange and cropping 92 × 8, then mirroring and turning once.
+
+For offline verification use `tools/windows/material_district_play.py`
+with the extracted Evaluator directory, a new output directory and
+`joint_session`. It opens a disposable copy, compares embedded takes,
+edits a coated ID 260, undoes and redoes, saves and reopens. The separate
+`queue_authoring` fixture includes earlier recorded Terra and synthetic
+Astra replies. Neither exercise submits jobs.
 
 ### Choose the starting mode
 
