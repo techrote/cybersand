@@ -246,7 +246,7 @@ def kiln(m, x, east):
 
 def draw():
     m = Map('tidemill', 'Tide Mill', W, H)
-    m.about = 'Breakable on. Blast the amber drain, then collars 1 and 2. Again resets the dock.'
+    m.about = 'Enable Breakable, then Play. Blast the amber drain, then collars 1 and 2. Again resets the dock.'
     m.fog, m.par = .42, .16
     m.lighting = dict(ambient=.65, relief=1., shadow=.8, mirror=.95)
     m.view = [64, 91, 1920, 1080]

@@ -90,7 +90,8 @@ sample can break through the tray. **Again** resets the experiment.
 ## How do I break Tide Mill?
 
 Use **3 Tide Mill** or select the map and enable **Breakable**.
-Wait for **live**. Pick Click blasts and radius 14. Start with the drain
+Wait for **live**. Choose Click blasts and radius 14. Press **P** if
+paused. Start with the drain
 at (1024,498) to see the local spill. Release collar 1 at (1024,262)
 over the gallery, then west pier 2 at (781,828). Cut the east supports
 at (1346,623) and (1556,623). Zoom out to Overview, then use **Again**
@@ -114,8 +115,18 @@ lines lit their lamps. None of the five broken lines did.
 On the first packaged revision `d340fc7404` the ordinary Maps window
 opened Saltline and the Windows UI recorded and undid a 49-cell Water dab.
 A separate scripted run of the packaged executable passed the Hall's 160
-checks. The full two-way drive uses scripted keys. The cut sequence uses
-the Breakable actions. Neither establishes independent human play.
+checks. In the 920a912606 build, run from the Windows ZIP, Maps opened Tide Mill.
+A desktop automation pass opened the drain, pressed Play, dropped the tank,
+cut both piers and used Again. The dock came back intact but the Desk
+disappeared. A new Main now carries the current Desk choice separately
+from the one-time Maps request. The direct map shortcuts use the same
+Water defaults as Maps. Explicit development launches with
+`--workbench` keep their own Water policy.
+
+For a repeatable drive, use the helper in the source checkout with
+`python tools/windows/material_district_play.py Evaluator Run service_district --spillway`.
+The full two-way drive uses scripted keys. Neither the drive nor desktop
+automation establishes independent human play.
 
 
 ## Which sources belong to this build?

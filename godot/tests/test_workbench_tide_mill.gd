@@ -12,6 +12,9 @@ func exercise() -> bool:
 		return not ui.busy() and ui._name.text == "tidemill" and ui.applied.get("art_receipts",[]).size() == 2,
 		"Foundry and rear pumps"): return false
 	for frame: int in 10: await process_frame
+	# Exercise the ordinary Desk choice without relying on --desk across a rebuild.
+	ui.navigator.set_compact(true)
+	if not check(ui.navigator.compact,"Compact Desk before cuts"): return false
 	ui.breakable.want(true)
 	if not await until(func() -> bool: return ui.breakable.awake,"Breakable live"): return false
 	ctl = host.workbench_mechanics
@@ -40,6 +43,7 @@ func exercise() -> bool:
 			and current_scene.get("shared_workbench") != null and current_scene.shared_workbench.breakable.awake,
 		"Fresh mill"): return false
 	take(current_scene)
+	if not check(ui.navigator.compact and not is_instance_valid(ui.playbook),"Again keeps Desk without Maps"): return false
 	if host.paused: ui.toggle_pause()
 	await spend(30)
 	await capture("mill-again")

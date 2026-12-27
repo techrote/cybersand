@@ -925,7 +925,8 @@ func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
 	var accepted_water := accepted_water_settings()
 	_reload_failed_playable_scene.call_deferred({"workbench":candidate.duplicate(true),
 		"workbench_water_options":accepted_water,
-		"workbench_sources":{"generated_packet":generated_packet.duplicate(true),
+		"workbench_sources":{"compact":shared_workbench.navigator.compact,
+			"generated_packet":generated_packet.duplicate(true),
 			"material_baseline":material_baseline.duplicate(true),
 			"restore_accepted_water":restore_accepted_water,"start_name":start_name,
 			"carried":carried.duplicate(true)}},_playable_recovery_epoch)

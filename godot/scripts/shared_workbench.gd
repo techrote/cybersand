@@ -638,7 +638,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	layouts = preload("res://scripts/workbench_layout_slots.gd").new()
 	layouts.mount(self)
 	navigator = preload("res://scripts/workbench_navigator.gd").new()
-	navigator.mount(self)
+	navigator.mount(self,recovery_sources.get("compact",_default_desk or "--desk" in OS.get_cmdline_user_args()))
 	actions.register_action("studio.patterns","Patterns · stamp, tile, ribbon","Make reusable material motifs and review batches on a decorative plane.",open_patterns)
 
 

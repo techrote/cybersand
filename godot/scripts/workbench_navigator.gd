@@ -68,7 +68,7 @@ var _links := {}
 var _clock := 0.0
 var _status_on := false
 
-func mount(bench: Control) -> void:
+func mount(bench: Control, open_compact: bool) -> void:
 	wb = bench
 	name = "Navigator"
 	layout = wb.workspace_layout
@@ -94,7 +94,7 @@ func mount(bench: Control) -> void:
 		actions.register_action("nav."+key,"Desk · "+MODES[key],PURPOSE[key],goto.bind(key))
 	_build()
 	wb.route.stage_resolved.connect(_update)
-	if wb._default_desk or "--desk" in OS.get_cmdline_user_args():
+	if open_compact:
 		set_compact.call_deferred(true)
 	resized.connect(_resize)
 

@@ -122,6 +122,12 @@ func _ready() -> void:
 	if first_launch and ("--grey-area-51" in OS.get_cmdline_user_args() or "--blacksite-nine" in OS.get_cmdline_user_args() or "--showcase" in OS.get_cmdline_user_args()):
 		get_tree().change_scene_to_file.call_deferred("res://main.tscn")
 		return
+	# A direct map shortcut uses the same desktop simulation defaults as Maps.
+	# Keep the separate --workbench launch policy above intact.
+	var args := OS.get_cmdline_user_args()
+	if first_launch and not args.is_empty() and args[0].begins_with("--map="):
+		launch.call_deferred("shared_workbench")
+		return
 	_build_menu()
 
 
