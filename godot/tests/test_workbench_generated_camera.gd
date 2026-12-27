@@ -48,6 +48,7 @@ func exercise() -> bool:
 	if not await install(): return false
 	report("fresh")
 	var fresh_step: float = host.view_cell_pixels
+	var fresh_centre: Vector2 = host.camera_origin+Vector2(host.current_view_size)*0.5
 	if not check(not ui.applied.has("paint_context") and ui._applied_camera_mode==0 and host.camera_origin==Vector2.ZERO,"Ordinary fresh framing"): return false
 	ui.set_camera(0)
 	ui._set_view(Vector2(160,155),Vector2i(380,270))
@@ -151,5 +152,8 @@ func exercise() -> bool:
 	if not await until(func() -> bool: return idle() and editor._current().generation!=generation,"New pilot"): return false
 	await settle()
 	report("pilot")
-	return check(ui.pilot_id()==1 and ui._applied_camera_mode==0 and host.camera_origin==Vector2.ZERO \
-		and host.view_cell_pixels==fresh_step,"A pilot start retains ordinary initial framing")
+	# Wisp instruments reduce the available height. Their resize preserves
+	# the centre of the initial frame, moving the origin down by half a HUD.
+	var pilot_centre: Vector2 = host.camera_origin+Vector2(host.current_view_size)*0.5
+	return check(ui.pilot_id()==1 and ui._applied_camera_mode==0 and pilot_centre.is_equal_approx(fresh_centre) \
+		and host.view_cell_pixels==fresh_step and not editor.selection.has_area(),"A pilot start retains ordinary initial framing")
