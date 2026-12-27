@@ -212,6 +212,11 @@ func _screen_region(region: Rect2i) -> Rect2:
 	return Rect2(_point(Vector2(bounded.position)), Vector2(bounded.size) * _scale).intersection(_content)
 
 
+func draw_join(area: Rect2i, picture: ImageTexture, gaps: Array) -> void:
+	var rect := Rect2(_point(Vector2(area.position)),Vector2(area.size)*_scale)
+	preload("res://scripts/workbench_art_fit.gd").draw(self,rect,_content,picture,gaps)
+
+
 func _draw_region(region: Rect2i, fill: Color, edge: Color = Color.TRANSPARENT) -> void:
 	var screen: Rect2 = _screen_region(region)
 	if not screen.has_area():

@@ -285,6 +285,12 @@ func _activate(asset: Dictionary, persist := true) -> bool:
 	if _rejected(asset): return _say("This source is marked rejected.")
 	var text := JSON.stringify(asset)
 	if text.to_utf8_buffer().size()>LIMIT: return _say("The donor exceeds the authored document size. Use a smaller original.")
+	if not sheet._fits(asset):
+		if not persist: return _say(sheet._size_hint(asset))
+		var reason := _save(asset,text)
+		if not reason.is_empty(): return _say(reason)
+		sheet.info.text = "Saved locally · "+sheet._size_hint(asset)
+		return true
 	if not sheet.panel.import_batch([asset]): return _say(sheet.panel.status.text)
 	sheet.switcher.clear()
 	for item: Dictionary in sheet.panel.assets: sheet.switcher.add_item(item.id)

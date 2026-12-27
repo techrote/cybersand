@@ -5,6 +5,7 @@ const Review = preload("res://scripts/workbench_art_review.gd")
 const Foundry = preload("res://scripts/workbench_art_foundry.gd")
 const Record = preload("res://scripts/workbench_art_record.gd")
 const Preview = preload("res://scripts/workbench_true_preview.gd")
+const Fit = preload("res://scripts/workbench_art_fit.gd")
 var failures := []
 
 
@@ -33,11 +34,14 @@ class Paint extends Control:
 	func _say(_message: String) -> void: pass
 	func _draw_region(area: Rect2i, fill: Color, _edge := Color.TRANSPARENT) -> void: frames.append([area,fill])
 	func _queue_capture(kind: String, area: Rect2i, _seed: Vector2i, key: Dictionary) -> bool:
-		return kind == "gen_context" and area == selection and key == _current()
+		return kind == "gen_context" and area == selection.grow(1) and key == _current()
 	func read() -> void:
 		# 4 was painted by hand, 5 is locked, 6 was erased.
-		_operation.completion.call({"status":"completed","source":_current(),
-			"materials":PackedInt32Array([50,62,62,77,57,62,0,50])})
+		var rim := PackedInt32Array()
+		rim.resize(10)
+		rim.fill(50)
+		var row := PackedInt32Array([50,50,62,62,77,57,62,0,50,50])
+		_operation.completion.call({"status":"completed","source":_current(),"materials":rim+row+rim})
 	func commit_proposal(cells: PackedInt32Array, before: PackedInt32Array, key: String,
 			rows: Array, _label: String, _token: int) -> bool:
 		written = {"cells":cells,"before":before,key:rows}
@@ -87,8 +91,40 @@ func lighting() -> void:
 	view.free()
 
 
+func join_geometry() -> void:
+	var shape := Vector2i(6,3)
+	var at := Vector2i(4,7)
+	var cut := Rect2i(at,shape).grow(1)
+	var host := PackedInt32Array()
+	host.resize(cut.get_area())
+	host[16] = 62
+	host[19] = 260 | (82<<16)
+	var visible := PackedInt32Array([0,0,0,0,0,0,50,50,260,50,50,0,0,0,0,0,0,0])
+	var body := visible.duplicate()
+	body[8] = 0
+	var held := PackedByteArray()
+	held.resize(visible.size())
+	held[8] = 2
+	var report := Fit.inspect(shape,at,cut,host,visible,body,held,[[0,1],[4,1]])
+	check(report.contacts==1 and report.gaps==[Vector2i(4,1)],"Interior pin needs host contact")
+	check(report.loose==2 and report.marks[9]==Fit.LOOSE and report.marks[10]==Fit.MISSED,"Never bridge through a late hand edit")
+	check(report.late==1 and report.marks[8]==Fit.LATE and report.marks[6]==Fit.SEATED,"Exact held and seated cells")
+	var spans := Fit.measure(visible,shape)
+	check(spans.size()==3 and spans[2].right and spans[2].depth==1,"Minimum depth on the stepped side")
+	Fit.probe(report,shape,visible,{"first":0,"last":2,"depth":3,"right":true})
+	check(report.clear==1 and report.marks[9]==Fit.OBSTRUCTED and report.marks[5]==Fit.CLEAR,"Probe the same rows from the right")
+	check(body[8]==0 and visible[8]==260 and host[19]==(260 | (82<<16)),"Diagnostics never edit the proposal or host")
+	host[8] = 62
+	host[24] = 62
+	var pinned := Fit.inspect(shape,at,cut,host,visible,body,held,[[0,1]])
+	var face := Fit.inspect(shape,at,cut,host,visible,body,held,[])
+	check(pinned.edges[0].rows==[0,2] and not pinned.steps and pinned.marks[0]==0,"A pin on a tall wall is a point contact")
+	check(face.steps==2 and face.marks[0]==Fit.STEP,"Keep the same mismatches on an unpinned join")
+
+
 func drive() -> void:
 	lighting()
+	join_geometry()
 	var paint := Paint.new()
 	var panel := Review.new()
 	root.add_child(paint)
@@ -125,6 +161,7 @@ func drive() -> void:
 		check(panel.guide(paint,true) and paint.frames[0] == [paint.selection,Color.TRANSPARENT],"One frame with no colour wash")
 		check(paint.frames.size() == (3 if proposed else 1),"Flag both the erased and repainted cells on Proposed only")
 	check(panel.candidate.counts == {"added":0,"replaced":1,"erased":0,"protected":1,"changed":2,"occupied":0},"Count each outcome separately")
+	check(panel.candidate.fit.late==2 and panel.candidate.fit.locked==1 and panel.candidate.context.size()==8,"Rim stays outside repair ownership")
 	check(panel.candidate.cells == PackedInt32Array([3,4,261]),"Skip omitted, covered, repainted, locked and erased pixels")
 	panel._flags.back.button_pressed = false
 	check(panel.preview_variant(3),"Return to cached mix")

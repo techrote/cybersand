@@ -227,54 +227,6 @@ func _read_recalled() -> void:
 		if navigation!=null: navigation.reveal_selection(sheet)
 
 
-# Count geometric contact in the visible mix, including occupied pixels at
-# the edge. This is a 4-neighbour picture check, never a support verdict.
-static func contacts(plane: PackedInt32Array, size: Vector2i, rim: PackedInt32Array,
-		cut: Rect2i, at: Vector2i, sockets: Array) -> String:
-	if sockets.is_empty(): return ""
-	var visited := PackedByteArray()
-	visited.resize(plane.size())
-	var stack: Array[int] = []
-	var hit := 0
-	var coverage := 0
-	var total := 0
-	for word: int in plane:
-		if word: total += 1
-	for point: Array in sockets:
-		var x := int(point[0])
-		var y := int(point[1])
-		var index := y*size.x+x
-		if plane[index]==0: continue
-		coverage += 1
-		for side: Vector2i in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
-			var neighbour := Vector2i(x,y)+side
-			# A pin may meet an existing shoulder inside the footprint.
-			var perimeter := x==0 or y==0 or x==size.x-1 or y==size.y-1
-			if perimeter and Rect2i(Vector2i.ZERO,size).has_point(neighbour): continue
-			var world := at+neighbour
-			if not cut.has_point(world): continue
-			if rim[(world.y-cut.position.y)*cut.size.x+world.x-cut.position.x]:
-				hit += 1
-				if not visited[index]:
-					stack.append(index)
-					visited[index] = 1
-				break
-	var interior: bool = sockets.any(func(p: Array) -> bool: return p[0]>0 and p[0]<size.x-1 and p[1]>0 and p[1]<size.y-1)
-	var caption := "%d/%d sockets · %d %s contacts"%[coverage,sockets.size(),hit,"anchor" if interior else "rim"]
-	if not hit: return caption
-	var reached := 0
-	while not stack.is_empty():
-		var i: int = stack.pop_back()
-		reached += 1
-		for j: int in [i-1,i+1,i-size.x,i+size.x]:
-			if j<0 or j>=plane.size() or not plane[j] or visited[j]: continue
-			if absi(j/size.x-i/size.x)+absi(j%size.x-i%size.x)!=1: continue
-			visited[j] = 1
-			stack.append(j)
-	if total>reached: caption += " · %d cells separate"%(total-reached)
-	return caption
-
-
 func tier() -> String:
 	return "astra" if sheet.engine_choice.selected==3 else "terra"
 

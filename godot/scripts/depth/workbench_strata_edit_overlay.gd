@@ -29,6 +29,13 @@ func _region(rect: Rect2i, colour: Color, filled: bool = false) -> void:
 
 
 # The same proposal marks as on Play, in the selected layer's coordinates.
+func draw_join(area: Rect2i, picture: ImageTexture, gaps: Array) -> void:
+	var layer: String = controller.active_layer()
+	var start: Vector2 = controller.presenter.layer_to_screen(Vector2(area.position),layer)
+	var end: Vector2 = controller.presenter.layer_to_screen(Vector2(area.end),layer)
+	preload("res://scripts/workbench_art_fit.gd").draw(self,Rect2(start,end-start),controller.wb.host.view_content_rect(),picture,gaps)
+
+
 func _draw_region(rect: Rect2i, fill: Color, edge := Color.TRANSPARENT) -> void:
 	if fill.a > 0: _region(rect,fill,true)
 	if edge.a > 0: _region(rect,edge)

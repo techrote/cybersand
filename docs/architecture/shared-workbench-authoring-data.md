@@ -202,6 +202,14 @@ finishes from `current_xywh_id_finish` and checks the context digest.
 Differences from the fresh capture become exclusions. A change of layer,
 capture, selection or locks after preview requires a new review.
 
+The [join preview](../systems/workbench-direct-art-batches.md#how-can-i-spot-and-refit-a-bad-join)
+reads a one-cell rim on the active layer. Only the inner footprint can
+become proposal or receipt cells. The clearance probe and mark texture
+belong to the preview and disappear with it. A flipped mix keeps the
+original in `sources`. Its `mirror-x` settings identify the exact source
+key and digest. The review follows those inputs through the same changed-cell
+guards as the original mix. In-place repairs keep their original orientation.
+
 ### Editable donor input
 
 [Donor…](../systems/workbench-direct-art-batches.md#how-do-i-reuse-hand-painted-or-imported-parts)

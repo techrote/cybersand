@@ -32,7 +32,7 @@ class Paint extends Control:
 	func _current() -> Dictionary: return {"revision":revision}
 	func _say(_message: String) -> void: pass
 	func _queue_capture(kind: String, area: Rect2i, _where := Vector2i.ZERO, _key := {}) -> bool:
-		return kind=="gen_context" and area==selection
+		return kind=="gen_context" and area==selection.grow(1)
 	func commit_proposal(cells: PackedInt32Array, before: PackedInt32Array, key: String,
 			rows: Array, _label: String, _token: int) -> bool:
 		written = {"cells":cells,"before":before,key:rows}
@@ -94,9 +94,17 @@ func drive() -> void:
 		sheet.current.fill(0)
 		sheet.current[9] = 119
 		sheet.compare_sources()
+		var original: Dictionary = sheet.mix.duplicate(true)
+		sheet.flip_mix.button_pressed = true
+		var transform: Dictionary = JSON.parse_string(sheet.mix.settings)
+		check(sheet.mix!=original and transform.source==Foundry.key(original) and transform.source_sha256==Foundry.identifier(original),"Reversible flip retains parent identity")
+		check(sheet.mix.brief==original.brief and sheet.mix.parts[lift.order[0]][0][0]==3,"Keep host masks fixed and mirror only the material")
+		sheet.flip_mix.button_pressed = false
+		check(sheet.mix==original and sheet.variants[0]==original,"Flip off restores the original and A")
 		if check(sheet.stage() and paint.written.is_empty(),"Stage only on Try"):
 			paint._operation.completion.call({"status":"completed","source":paint._current(),
-				"materials":PackedInt32Array([0,0,119,0,0,0,0,0,0,0,0,0])})
+				"materials":sheet.current.duplicate()})
+			check(panel.candidate.fit==sheet.edges.report and panel.candidate.fit.held==2,"Exact preview marks survive Try")
 			if check(panel.adopt(),"Explicit adoption"):
 				var row: Dictionary = paint.written.art_receipts.back()
 				check(paint.written.cells==PackedInt32Array([9,8,paint300]),"Skip protected and hand-painted cells")

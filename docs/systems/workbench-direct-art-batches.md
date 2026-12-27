@@ -147,15 +147,39 @@ Opening the sheet, reading jobs and reviewing proposals send nothing.
    successor with a fresh ID. Edit the direction and check the tier
    before submitting. Sibling takes remain available.
 
-**Edges…** compares the fitted mix, source alone and current cells.
-Choose a left or right recess to inspect its local rows and minimum empty
-depth. The orange rim shows neighbouring material. A recess at the top
-or bottom border may simply be the end of the crop.
+**Jobs** prefers a matching placement at this origin, then an exact
+brief with the same part order. If **Source** still belongs to another
+brief, **Compare** explains the mismatch and keeps the takes in view.
+Use **Mix → source** to retain an unplaced mix for repair.
 
-Socket coverage counts occupied pins in the visible mix. Contact checks
-the four direct neighbours against existing material outside an edge pin
-or beside an interior pin. Separate cells have no continuous path to a
-contact. These observations establish neither physical support nor passage.
+### How can I spot and refit a bad join?
+
+1. Check the advice beside **Compose**. **Marks** highlights missed pins
+   in yellow, detached cells in violet and blocked paint in pink. Orange
+   marks unmatched rows where unpinned material reaches a neighbouring
+   edge. A pin requests point contact. A ceiling lamp need not fill the
+   side wall. **Edges…** still measures both sides. Hover for counts
+   and coordinates. These are observations on the current layer.
+2. **Edges…** compares the fitted mix, source alone and current cells.
+   Pick a left or right recess. The silver rim shows neighbouring material.
+   Probe depth defaults to eight cells. Set it to the empty width you
+   need. A border recess may simply be the end of the crop. **Copy note**
+   copies measured rows and placement details for the next brief.
+3. **Probe in scene** carries these exact rows and the requested depth
+   into **Try**. Blue shows empty cells, red shows obstructions. Switch
+   A/B/C or Mix and use **Mark** or **Hide** beside Adopt to inspect the
+   fitted picture. **Current** still shows the unmodified scene.
+4. For an unplaced design, **Flip mix** mirrors horizontal geometry while
+   keeping host pins, protected areas and A/B/C fixed. Toggle back or
+   choose the original in the scene. **Donor…** can transform the
+   donor's own sockets with its geometry instead. For placed parts use
+   **Find → Batch → Compare** and refit the checked part alone.
+
+Socket coverage counts material belonging to the fitted part. Mint pins
+touch a four-way neighbour on the outer rim or a shoulder beside an
+interior pin. An unrelated host cell cannot connect two pieces of trim.
+Separate pin groups may be intentional. These diagnostics never grant
+write access, veto a placement or establish structural support or passage.
 
 For current revisioned jobs, Workbench compares the saved material and
 finish context with the new capture and holds changed cells out of the

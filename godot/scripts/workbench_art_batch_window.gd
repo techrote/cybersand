@@ -4,6 +4,7 @@ extends Window
 const Foundry = preload("res://scripts/workbench_art_foundry.gd")
 const Record = preload("res://scripts/workbench_art_record.gd")
 const PartRequest = preload("res://scripts/workbench_art_parts_request.gd")
+const Fit = preload("res://scripts/workbench_art_fit.gd")
 const SLOT := ["A","B","C"]
 var donor := preload("res://scripts/workbench_art_donor.gd").new()
 var changed := []
@@ -35,6 +36,10 @@ var parts := VBoxContainer.new()
 var result: TextureRect
 var edges := preload("res://scripts/workbench_art_edges.gd").new()
 var join_note: Label
+var fit_note: Label
+var flip_mix: Button
+var mark_mix: Button
+var unflipped := {}
 var send: Button
 var source := {}
 var source_key := {}
@@ -70,7 +75,7 @@ func _button(row: Control, caption: String, hint: String, action: Callable) -> B
 	var button := Button.new()
 	button.text = caption
 	button.tooltip_text = hint
-	button.pressed.connect(action)
+	if action.is_valid(): button.pressed.connect(action)
 	row.add_child(button)
 	return button
 
@@ -167,8 +172,10 @@ func mount(review: Control) -> void:
 	inbox.mount(self,column)
 	line = _line(column)
 	switcher.fit_to_longest_item = false
+	switcher.clip_text = true
 	_label(line,"Source")
 	switcher.custom_minimum_size.x = 152
+	switcher.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	switcher.tooltip_text = "Source parts from this session and the current map"
 	switcher.item_selected.connect(_choose_source)
 	line.add_child(switcher)
@@ -204,7 +211,16 @@ func mount(review: Control) -> void:
 	column.add_child(split)
 	line = _line(column)
 	_label(line,"COMPOSE","63e0ce")
-	_label(line,"Pick A, B or C by part. Off skips it. Orange marks protections and occupied cells.")
+	flip_mix = _button(line,"Flip mix","Mirror just the mix left to right. Keep host pins, protections and A/B/C fixed. Turn off to restore.",Callable())
+	flip_mix.toggle_mode = true
+	flip_mix.toggled.connect(func(_on: bool) -> void: _update())
+	mark_mix = _button(line,"Marks",Fit.LEGEND+"\n"+Fit.LIMIT,Callable())
+	mark_mix.toggle_mode = true
+	mark_mix.button_pressed = true
+	mark_mix.toggled.connect(func(_on: bool) -> void: _update())
+	fit_note = _label(line,"Choose A, B or C by part. Off skips it. Orange stripes mark retained cells.")
+	fit_note.clip_text = true
+	fit_note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.custom_minimum_size.y = 66
@@ -326,6 +342,17 @@ func _size_hint(asset: Dictionary) -> String:
 		String(asset.id).left(40),dims[0],dims[1],area.size.x,area.size.y]
 
 
+func _source_ready() -> bool:
+	if not _fits(source):
+		info.text = _size_hint(source)
+		return false
+	if _fresh and last_mode=="design" and inbox.proposal!=null and not variants.is_empty() \
+			and (source.order!=variants[0].order or source.brief!=variants[0].brief):
+		info.text = "Source belongs to another brief. Use Mix → source to keep these takes for comparison or repair."
+		return false
+	return true
+
+
 # Recalling a design changes the selection independently of the drawer. Prefer
 # its actual placement, then a matching source. Never infer a repair parent.
 func recall_source(brief: Dictionary, order: Array, parent: Dictionary) -> void:
@@ -354,6 +381,13 @@ func recall_source(brief: Dictionary, order: Array, parent: Dictionary) -> void:
 
 func _clear() -> void:
 	edges.button.disabled = true
+	edges.reset()
+	flip_mix.disabled = true
+	mark_mix.disabled = true
+	flip_mix.set_pressed_no_signal(false)
+	unflipped = {}
+	fit_note.text = "Choose A, B or C by part. Off skips it. Orange stripes mark retained cells."
+	fit_note.tooltip_text = ""
 	inbox.shelf.clear_view()
 	for child: Node in parts.get_children():
 		parts.remove_child(child)
@@ -415,9 +449,7 @@ func _placed_source() -> Dictionary:
 
 
 func compare_sources() -> void:
-	if not _fits(source):
-		info.text = _size_hint(source)
-		return
+	if not _source_ready(): return
 	inbox.detach()
 	_stop()
 	_clear()
@@ -445,9 +477,7 @@ func compare_sources() -> void:
 
 
 func repair(direct := false) -> void:
-	if not _fits(source):
-		info.text = "The selected source needs %d × %d. Select a larger area." % source.brief.size
-		return
+	if not _source_ready(): return
 	var active_ids: PackedInt32Array = panel.editor.host.simulation_worker.paint_materials()
 	for boxes: Array in source.parts.values():
 		for box: Array in boxes:
@@ -488,6 +518,8 @@ func _enabled() -> Array:
 
 func _show(mode: String) -> void:
 	last_mode = mode
+	mark_mix.disabled = false
+	flip_mix.disabled = mode not in ["source","design"] or variants.any(func(a: Dictionary) -> bool: return not a.parent.is_empty())
 	_fresh = true
 	var first: Dictionary = variants[0]
 	source_size = Vector2i(first.brief.size[0],first.brief.size[1])
@@ -538,8 +570,15 @@ func _show(mode: String) -> void:
 	info.text = "All sources were rejected. Change the seed, palette or parent."
 
 
-func _texture(asset: Dictionary, selected: Array, composed := false) -> ImageTexture:
-	var image := Image.create(source_size.x,source_size.y,false,Image.FORMAT_RGBA8)
+func fit_for(asset: Dictionary, guards: Array) -> Dictionary:
+	if source_size!=Vector2i(asset.brief.size[0],asset.brief.size[1]) or not _fits(asset) or current.size()!=cut.get_area():
+		return {}
+	var mask: PackedByteArray = panel.protection_mask(asset,area.position,guards)
+	var data := _layers(asset,asset.order,mask)
+	return Fit.inspect(source_size,area.position,cut,current,data.picture,data.body,data.held,asset.brief.sockets)
+
+
+func _layers(asset: Dictionary, selected: Array, mask: PackedByteArray) -> Dictionary:
 	var plane := PackedInt32Array()
 	plane.resize(source_size.x*source_size.y)
 	for key: String in selected:
@@ -549,7 +588,13 @@ func _texture(asset: Dictionary, selected: Array, composed := false) -> ImageTex
 					plane[y*source_size.x+x] = box[4]
 	var offset := area.position-cut.position
 	var visible_plane := PackedInt32Array()
-	if composed: visible_plane.resize(plane.size())
+	var body := PackedInt32Array()
+	var held := PackedByteArray()
+	var stripes := PackedByteArray()
+	visible_plane.resize(plane.size())
+	body.resize(plane.size())
+	held.resize(plane.size())
+	stripes.resize(plane.size())
 	var source_plane := plane
 	var owned := PackedInt32Array()
 	if not prior_placement.is_empty():
@@ -559,31 +604,51 @@ func _texture(asset: Dictionary, selected: Array, composed := false) -> ImageTex
 		var x := i%source_size.x
 		var y := i/source_size.x
 		var prior := current[(y+offset.y)*cut.size.x+x+offset.x]
-		var locked := bool(blocks[i])
+		var reason := mask[i]
 		if not owned.is_empty():
-			if prior != owned[i]: locked = true
-			if not owned[i]: plane[i] = 0
-		elif prior: locked = true
-		var paint := prior if locked or (not plane[i] and owned.is_empty()) else plane[i]
-		var id := CyberMaterialFinish.material_of(paint)
-		if composed: visible_plane[i] = id
+			if owned[i] and prior!=owned[i]: reason = 2
+			elif not owned[i] and not reason: reason = 3
+		elif prior and not reason: reason = 3
+		# Sparse repairs leave every unrequested sibling in the picture.
+		var paint := prior if reason or not plane[i] else plane[i]
+		visible_plane[i] = paint
+		if not reason: body[i] = paint
+		elif plane[i]: held[i] = reason
+		if mask[i] or (reason and (prior or plane[i])): stripes[i] = 1
+	return {"picture":visible_plane,"source":source_plane,"body":body,"held":held,"stripes":stripes}
+
+
+func _texture(asset: Dictionary, selected: Array, composed := false) -> ImageTexture:
+	var image := Image.create(source_size.x,source_size.y,false,Image.FORMAT_RGBA8)
+	var data := _layers(asset,selected,blocks)
+	var plane: PackedInt32Array = data.picture
+	for i: int in plane.size():
+		var x := i%source_size.x
+		var y := i/source_size.x
+		var id := CyberMaterialFinish.material_of(plane[i])
 		var color := Color("14202e") if ((x/6+y/6)%2) else Color("101a25")
 		if id>0 and id<CyberMaterialAppearanceLut.BASE_RGBA8.size():
 			color = Color.hex(CyberMaterialAppearanceLut.BASE_RGBA8[id])
 			color.a = 1.0
 			if y==0 or CyberMaterialFinish.material_of(plane[i-source_size.x])!=id: color = color.lightened(.17)
 			elif x==0 or CyberMaterialFinish.material_of(plane[i-1])!=id: color = color.darkened(.16)
-		if locked:
+		if data.stripes[i]:
 			color = color.lerp(Color("f49a4d"),.54 if (x+y)%4<2 else .26)
 		image.set_pixel(x,y,color)
 	if composed:
-		edges.bind(source_size,area.position,cut,current,source_plane,visible_plane)
-		var detail: String = inbox.contacts(visible_plane,source_size,current,cut,area.position,asset.brief.sockets)
-		join_note.text = detail.get_slice(" · ",0) if not detail.is_empty() else "Free placement"
-		join_note.tooltip_text = detail+"\n4-way contact in the source picture and neighbouring cells. No simulation or support guarantee."
-		if "separate" in detail: join_note.text += " · split"
-		if "0 rim" in detail: join_note.text += " · no rim"
-		join_note.add_theme_color_override("font_color",Color("ffbf75") if "split" in join_note.text or "no rim" in join_note.text else Color("83e1dd"))
+		var fit := Fit.inspect(source_size,area.position,cut,current,plane,data.body,data.held,asset.brief.sockets)
+		Fit.probe(fit,source_size,plane,edges.band)
+		edges.bind(source_size,area.position,cut,current,data.source,plane,fit,asset.id+" · "+asset.run)
+		join_note.text = fit.title.get_slice(" · ",0)
+		join_note.tooltip_text = fit.note+"\n"+Fit.LIMIT
+		if fit.loose: join_note.text += " · split"
+		if not fit.contacts and not asset.brief.sockets.is_empty(): join_note.text += " · no rim"
+		var tone := Color("ffbf75") if fit.warning else Color("83e1dd")
+		join_note.modulate = tone
+		fit_note.modulate = tone
+		fit_note.text = fit.label+" · "+fit.hint
+		fit_note.tooltip_text = join_note.tooltip_text
+		if mark_mix.button_pressed: Fit.tint(image,fit.marks,source_size)
 	return ImageTexture.create_from_image(image)
 
 
@@ -616,6 +681,7 @@ func _update() -> void:
 		edges.button.disabled = true
 		result.texture = null
 		join_note.text = ""
+		fit_note.text = "All parts off"
 		info.text = "Choose one or more parts."
 		return
 	var origins := {}
@@ -642,6 +708,10 @@ func _update() -> void:
 		mix.model = "Interactive mix · material planes"
 		mix.parent = source.id if last_mode in ["repair","refit"] else ""
 		mix.settings = JSON.stringify(settings)
+	unflipped = {}
+	if flip_mix.button_pressed and not flip_mix.disabled:
+		unflipped = mix
+		mix = _mirror_mix(unflipped)
 	result.texture = _texture(mix,selected,true)
 	info.text = "%s · %s" % [mix.id,("repair "+", ".join(_repair_keys)) if last_mode=="repair" else ", ".join(selected)]
 	if last_mode=="refit": info.text = "Fitting saved takes to placed parts · only overlapping material can change"
@@ -650,9 +720,23 @@ func _update() -> void:
 	send.disabled = pending != null or not _fresh or panel._decisions.get_value("review",Foundry.key(mix),"unreviewed")=="rejected"
 
 
+func _mirror_mix(original: Dictionary) -> Dictionary:
+	var asset := original.duplicate(true)
+	for key: String in asset.order:
+		for box: Array in asset.parts[key]: box[0] = source_size.x-box[0]-box[2]
+	var transform := {"operation":"mirror-x","source":Foundry.key(original),
+		"source_sha256":Foundry.identifier(original),"host_pins_fixed":true}
+	var digest := Foundry.identifier(transform)
+	asset.id = "Flip X · "+digest.left(9)
+	asset.run = Foundry.PREFIX+digest
+	asset.settings = JSON.stringify(transform)
+	return asset
+
+
 func use_mix() -> void:
 	if pending != null or send.disabled or not _fresh or not _check() or panel.editor.busy(): return
 	var rows := variants.duplicate()
+	if not unflipped.is_empty(): rows.append(unflipped)
 	if last_mode=="repair": rows.append(source)
 	rows.append_array(_takes)
 	if not panel.keep_mix(mix,rows,_enabled(),changed):
@@ -669,10 +753,11 @@ func stage() -> bool:
 	if pending != null or send.disabled or not _fresh or not _check() or panel.editor.busy(): return false
 	var original := source if last_mode in ["repair","refit"] else {}
 	var rows := variants.duplicate()
+	if not unflipped.is_empty(): rows.append(unflipped)
 	rows.append_array(_takes)
 	if not original.is_empty() and original not in rows: rows.append(original)
 	var selected := _enabled()
-	if not panel.try_mix(mix,rows,selected,variants,original,not prior_placement.is_empty(),changed):
+	if not panel.try_mix(mix,rows,selected,variants,original,not prior_placement.is_empty(),changed,edges.band):
 		info.text = panel.status.text
 		return false
 	hide()
