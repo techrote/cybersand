@@ -83,7 +83,8 @@ void draw_hillside(const Land& land, const Site& t, Canvas& c) {
         const double clad = land.s.cladding * h.range(0.6, 1.5);
         if (h.chance(0.5)) { k1.clad_a = 0; k1.clad_b = clamp01(clad); } else { k1.clad_a = clamp01(1 - clad); k1.clad_b = 1; }
         for (std::size_t a = 0; a < k1.rooms.size(); ++a) k1.rooms[a] = a == 0 ? (great ? Room::Engine : flow[static_cast<std::size_t>(std::min(4, i * 5 / n))]) : h.pick(std::array<Room, 5>{Room::Work, Room::Store, Room::Switch, Room::Office, Room::Pipes});
-        grown_block(k.in_era(h.next(), 0.3), k1, h.next(), q.form == 0 ? 0.12 : 0.4);
+        const Kit own = k.in_era(h.next(), 0.3);
+        grown_block(own, k1, h.next(), q.form == 0 ? 0.12 : 0.4);
         // Goods ride up the hill again under cover: a belt gallery from this roof to the floor that needs them.
         if (i > 1 && (q.form == 0 ? h.chance(0.3) : h.chance(0.5))) {
             const auto& up = B(i - 2);
@@ -107,7 +108,7 @@ void draw_hillside(const Land& land, const Site& t, Canvas& c) {
     if (stack_at >= 0) {
         const auto& b = B(stack_at);
         const int count = 1 + r.in(0, 2);
-        for (int i = 0; i < count; ++i) chimney(k, b.u0 + 26 + i * 40, b.y - 8, r.in(170, 230) - i * 18, 22, r.next());
+        for (int i = 0; i < count; ++i) { const int tall = r.in(170, 230) - i * 18; chimney(k, b.u0 + 26 + i * 40, b.y - 8, tall, 22, r.next()); }
     }
     // Headworks on the crest: what the works was built around, and what is seen first from anywhere.
     {
@@ -139,6 +140,6 @@ void draw_hillside(const Land& land, const Site& t, Canvas& c) {
     // Trees keep the ground nobody has dug.
     for (int u = 12; u < t.len(); u += 30) {
         Rng h = k.rng(4, u);
-        if ((u < B(0).u0 - 110 || u > t.len() - 90) && gentle(land, k.x(u)) && h.chance(0.6)) tree(c, REAR, k.x(u), k.natural(u) + 2, h.in(44, 96), h.next(), ink::CHAR, ink::MOSSD, ink::MOSS);
+        if ((u < B(0).u0 - 110 || u > t.len() - 90) && gentle(land, k.x(u)) && h.chance(0.6)) tree(c, REAR, k.x(u), k.natural(u) + 2, 44, 96, h.next(), ink::CHAR, ink::MOSSD, ink::MOSS);
     }
 }

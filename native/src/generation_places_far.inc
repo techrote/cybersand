@@ -46,8 +46,8 @@ void draw_far(const Land& land, Canvas& c) {
     for (int j = fdiv(c.x0, 230) - 2; j * 230 < x1 + 40; ++j) {
         Rng r(hash(seed, j, 0, 183));
         const int u = j * 230 + r.in(0, 120);
-        if (r.chance(0.6)) far_works(p, MID, u, hill(u + 24) + 5, r, r.chance(0.5) ? ink::KILN : ink::SOOT, ink::MATTE, ink::LIT, r.range(1.3, 1.8));
-        for (int i = 0; i < 5; ++i) { const int a = j * 230 + r.in(0, 230); if (r.chance(0.7)) tree(c, MID, a, hill(a) + 3, r.in(34, 70), r.next(), ink::CHAR, ink::MOSSD, ink::MOSSD); }
+        if (r.chance(0.6)) { const P body = r.chance(0.5) ? ink::KILN : ink::SOOT; const double size = r.range(1.3, 1.8); far_works(p, MID, u, hill(u + 24) + 5, r, body, ink::MATTE, ink::LIT, size); }
+        for (int i = 0; i < 5; ++i) { const int a = j * 230 + r.in(0, 230); if (r.chance(0.7)) tree(c, MID, a, hill(a) + 3, 34, 70, r.next(), ink::CHAR, ink::MOSSD, ink::MOSSD); }
     }
     for (int x = fdiv(c.x0, 4) * 4; x < x1; x += 4) c.box(MID, x, hill(x), 4, 4, ink::MOSSD).box(MID, x, hill(x) + 4, 4, kDepth, ink::SOOT);
     // Its face falls towards us in shelves: a road, a wall, a few lit houses, woods in the hollows between.
@@ -59,8 +59,8 @@ void draw_far(const Land& land, Canvas& c) {
         for (int j = fdiv(c.x0, 170) - 1; j * 170 < x1 + 40; ++j) {
             Rng r(hash(seed, j, v, 199));
             const int u = j * 170 + r.in(0, 110);
-            if (r.chance(0.34)) far_works(p, MID, u, line(u + 20) + 3, r, r.chance(0.5) ? ink::KILN : ink::BASALT, ink::MATTE, ink::LIT, r.range(0.55, 0.85));
-            else if (r.chance(0.7)) for (int i = 0, e = r.in(2, 5); i < e; ++i) { const int a = u + i * r.in(14, 26); tree(c, MID, a, line(a) + 2, r.in(26, 46), r.next(), ink::CHAR, ink::MOSSD, ink::MOSSD); }
+            if (r.chance(0.34)) { const P body = r.chance(0.5) ? ink::KILN : ink::BASALT; const double size = r.range(0.55, 0.85); far_works(p, MID, u, line(u + 20) + 3, r, body, ink::MATTE, ink::LIT, size); }
+            else if (r.chance(0.7)) for (int i = 0, e = r.in(2, 5); i < e; ++i) { const int a = u + i * r.in(14, 26); tree(c, MID, a, line(a) + 2, 26, 46, r.next(), ink::CHAR, ink::MOSSD, ink::MOSSD); }
         }
     }
 }

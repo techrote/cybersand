@@ -21,7 +21,7 @@ const EXAMPLES := [
 	["dam-and-street","Dam, basins and a buried street","Water steps down to the river that the next district is dug beside.",77,0,{}],
 	["ore-hill","Ore hill","Headframe, benches and belt galleries, running down to a braced street.",204,0,{}],
 	["three-eras","Three eras on one slope","Hillside works only: ridge and valley, each side built by another generation.",11,0,{"families":{"hillside":1.0}}],
-	["water-country","Water country","Waterworks only. Every river is the next one's neighbour.",11,0,{"families":{"waterworks":1.0}}],
+	["water-country","Water country","Waterworks only: a dam, pumped water towers and an aqueduct.",7,0,{"families":{"waterworks":1.0}}],
 	["under-the-town","Under the town","Buried districts only, mostly open to view.",5,0,{"families":{"buried":1.0},"cladding":0.35}],
 	["worked-country","Worked country","Gorge, quarry and mine, with little built.",42,0,{"families":{"wild":1.0,"hillside":0.3}}],
 ]

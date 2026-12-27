@@ -261,7 +261,8 @@ void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
             block(k, h, r.next());
             k.p.box(PLAY, h.u, b.deck, h.w, 1, 0).clear(riser, pump_floor, 30, 9);
             k.p.box(PLAY, riser, pump_floor, 30, 2, ink::GRATE);
-            chimney(k, b.u0 - 14 + (i > 0 ? 0 : 30), b.deck - q.drop, r.in(190, 250), 26, r.next());
+            const int tall = r.in(190, 250);
+            chimney(k, b.u0 - 14 + (i > 0 ? 0 : 30), b.deck - q.drop, tall, 26, r.next());
             break;
         }
         }
@@ -276,8 +277,8 @@ void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
         const int y = q.river - 16;
         k.p.arc(PLAY, q.river0 - 2, y, 9, 13, 0, s.trim, -1, 1).box(PLAY, q.river0 - 20, y - 9, 24, 18, 0).box(REAR, q.river0 - 20, y - 9, 24, 18, ink::BASALT).box(PLAY, q.river0 - 20, y + 5, 22, 4, s.slab);
         if (wet) k.p.box(REAR, q.river0, y + 2, 6, 22, ink::WATER);
-        for (int u = q.river1 - 90; u < q.river1 + 30; u += 13) { Rng h = k.rng(5, u); const int bed = k.finished(u); k.p.arc(PLAY, u, bed, h.in(6, 13), h.in(5, 9), 0, h.chance(0.5) ? ink::FACET : ink::DEEP); }
-        for (int u = q.river1; u < t.len(); u += 30) { Rng h = k.rng(6, u); if (gentle(land, k.x(u)) && h.chance(0.7)) tree(c, REAR, k.x(u), k.natural(u) + 2, h.in(50, 104), h.next(), ink::CHAR, ink::MOSSD, ink::MOSS); }
-        for (int u = 6; u < (q.form == 0 ? q.dam / 3 : q.form == 2 ? q.dam - 70 : 0); u += 30) { Rng h = k.rng(7, u); if (gentle(land, k.x(u)) && h.chance(0.7)) tree(c, REAR, k.x(u), k.natural(u) + 2, h.in(50, 110), h.next(), ink::CHAR, ink::MOSSD, ink::MOSS); }
+        for (int u = q.river1 - 90; u < q.river1 + 30; u += 13) { Rng h = k.rng(5, u); const int bed = k.finished(u), rx = h.in(6, 13), ry = h.in(5, 9); k.p.arc(PLAY, u, bed, rx, ry, 0, h.chance(0.5) ? ink::FACET : ink::DEEP); }
+        for (int u = q.river1; u < t.len(); u += 30) { Rng h = k.rng(6, u); if (gentle(land, k.x(u)) && h.chance(0.7)) tree(c, REAR, k.x(u), k.natural(u) + 2, 50, 104, h.next(), ink::CHAR, ink::MOSSD, ink::MOSS); }
+        for (int u = 6; u < (q.form == 0 ? q.dam / 3 : q.form == 2 ? q.dam - 70 : 0); u += 30) { Rng h = k.rng(7, u); if (gentle(land, k.x(u)) && h.chance(0.7)) tree(c, REAR, k.x(u), k.natural(u) + 2, 50, 110, h.next(), ink::CHAR, ink::MOSSD, ink::MOSS); }
     }
 }

@@ -197,7 +197,7 @@ void window(const Kit& k, int q, int u, int y, int w, int h, P glass) {
 // The space behind a cut: rear wall with its dado, light and what the room is for. y is the ceiling, h to the floor.
 void fit_out(const Kit& k, int u, int y, int w, int h, Room kind, uint64_t seed);
 void room(const Kit& k, int u, int y, int w, int h, Room kind, uint64_t seed, bool daylight) {
-    if (!k.sees(u, y, w, h) || w < 6 || h < 8) return;
+    if (!k.sees(u - 56, y - 8, w + 112, h + 16) || w < 6 || h < 8) return;           // wheels, crates and coaches may reach past a room
     Rng r(seed);
     const auto& s = k.s;
     const int f = y + h, dado = std::min(16, h / 3);
@@ -280,7 +280,7 @@ void retaining(const Kit& k, int u, int top, int bottom, uint64_t seed) {
     if (s.era != Era::Masonry) for (int y = top + 30; y < bottom; y += 34) k.p.box(PLAY, u - 2, y, 2, 1, ink::IRON);             // day joints
     for (int y = top + 16; y < bottom - 5; y += 19) {
         k.p.box(PLAY, u - 5, y, 5, 2, ink::PIPE);
-        if (r.chance(0.3 + k.wear() * 0.6)) k.p.box(PLAY, u - 2, y + 2, 2, r.in(5, 14), r.chance(0.5) ? ink::MOSSD : ink::RUST);
+        if (r.chance(0.3 + k.wear() * 0.6)) { const int run = r.in(5, 14); k.p.box(PLAY, u - 2, y + 2, 2, run, r.chance(0.5) ? ink::MOSSD : ink::RUST); }
     }
     if (h > 58) for (int y = top + 24; y < bottom - 16; y += 38) k.p.box(PLAY, u - 1, y - 5, 4, 10, ink::IRON).box(PLAY, u + 3, y - 2, 2, 4, s.accent);
     k.p.box(PLAY, u - crest - 2, top - 4, crest + 5, 4, s.hold_cap).stain(PLAY, u - foot, top, foot, h / 2, {s.hold}, s.era == Era::Masonry ? ink::MOSSCOB : ink::SOOT, k.wear() * 0.45, seed, 9, 26);
@@ -384,7 +384,7 @@ void facade(const Kit& k, const Block& b, uint64_t seed) {
     if (i0 >= i1) return;
     const auto& s = k.s;
     const int top = block_top(b);
-    if (!k.sees(b.u - 4, top - 10, b.w + 8, b.storeys * b.height + 20)) return;
+    if (!k.sees(b.u - 16, top - 16, b.w + 32, b.storeys * b.height + 32)) return;
     Rng r(seed);
     const bool whole = i0 == 0 && i1 == n;
     const P aged = s.wall == ink::BRICK || s.wall == ink::RED ? ink::KILN : s.wall == ink::CORR ? ink::RUST : s.wall == ink::BOARD ? ink::SOOT : ink::CONC;
@@ -425,7 +425,7 @@ void facade(const Kit& k, const Block& b, uint64_t seed) {
 }
 void block(const Kit& k, const Block& b, uint64_t seed) {
     const int top = block_top(b), t = 6;
-    if (!k.sees(b.u - 60, top - 90, b.w + 120, kDepth)) return;
+    if (!k.sees(b.u - 90, top - 110, b.w + 180, kDepth)) return;
     const auto& s = k.s;
     Rng r(seed);
     k.p.clear(b.u, top, b.w, b.storeys * b.height);
@@ -471,7 +471,8 @@ void block(const Kit& k, const Block& b, uint64_t seed) {
     for (int q = 0; q < b.cellars; ++q) {                                                      // dug out below, walled against the earth
         constexpr int deep = 40;
         k.p.box(PLAY, b.u - 3, bottom, b.w + 6, deep + 9, s.hold).clear(b.u + 7, bottom, b.w - 14, deep);
-        room(k, b.u + 7, bottom, b.w - 14, deep, r.pick(std::array<Room, 5>{Room::Boilers, Room::Pipes, Room::Store, Room::Vats, Room::Pumps}), r.next(), false);
+        const Room use = r.pick(std::array<Room, 5>{Room::Boilers, Room::Pipes, Room::Store, Room::Vats, Room::Pumps});
+        room(k, b.u + 7, bottom, b.w - 14, deep, use, r.next(), false);
         k.p.box(PLAY, b.u - 3, bottom + deep, b.w + 6, 9, s.slab).box(PLAY, b.u + 7, bottom + deep, b.w - 14, 2, s.lip).clear(b.u + 14, bottom - 9, 24, 9);
         ladder(k, REAR, b.u + 20, bottom - 8, deep + 8);
         bottom += deep + 9;
@@ -498,7 +499,8 @@ void grown_block(const Kit& k, Block b, uint64_t seed, double chance) {
     for (auto& m : up.rooms) m = r.pick(std::array<Room, 4>{Room::Office, Room::Work, Room::Switch, Room::Store});
     b.roof = Roof::Flat;
     block(k, b, r.next());
-    block(k.in_era(r.next(), 1.0), up, r.next());
+    const Kit later = k.in_era(r.next(), 1.0);
+    block(later, up, r.next());
 }
 void chimney(const Kit& k, int u, int y, int h, int w, uint64_t seed) {
     const auto& s = k.s;
@@ -512,8 +514,9 @@ void chimney(const Kit& k, int u, int y, int h, int w, uint64_t seed) {
     footing(k, u - w / 2, y, w, s.slab, s.plinth);
 }
 bool gentle(const Land& land, int x) { return std::abs(land.natural(x + 9) - land.natural(x - 9)) < 14; }          // where a tree can hold
-void tree(Canvas& c, int plane, int x, int y, int h, uint64_t seed, P bark, P leaf, P light) {
+void tree(Canvas& c, int plane, int x, int y, int low, int high, uint64_t seed, P bark, P leaf, P light) {
     Rng r(seed);
+    const int h = r.in(low, high);
     const Pen p{&c, 0};
     const double lean = r.range(-0.12, 0.12);
     if (r.chance(0.42)) {                                                                            // conifer
@@ -537,19 +540,33 @@ int main_level(const Settings& s, int64_t k) {        // the service gallery cro
 // A driven gallery. In loose ground it is lined all round; in rock it keeps a rock crown pinned with bolts.
 // With `ties` it is one that crosses the whole country. Cut in one piece it would sever the ground above from the ground
 // below, so rock is left standing across it: the way goes on behind, framed by a portal on either side.
-constexpr int kTie = 88, kTieEvery = 400;
+struct Tie { int begin, end; };                       // distances from the riser, on one side of it
+Tie tie_at(uint64_t seed, int n) noexcept {
+    const auto h = hash(seed, n, 0, 98);
+    const int begin = 130 + n * 520 + static_cast<int>(h % 250);
+    return {begin, begin + 78 + static_cast<int>(h >> 16 & 127U)};
+}
 void gallery(const Kit& k, int u0, int u1, int f, int h, bool services, uint64_t seed, const int* ties = nullptr) {
     if (u0 > u1) std::swap(u0, u1);
     const int w = u1 - u0;
-    if (w < 4 || !k.sees(u0 - 10, f - h - 40, w + 20, h + 60)) return;
+    if (w < 4 || !k.sees(u0 - 40, f - h - 40, w + 80, h + 60)) return;
     const auto& s = k.s;
     const int t = 5, crown = h / 4;
-    const auto tied = [&](int u) { if (ties == nullptr) return false; const int d = (u < *ties ? *ties - u : u - *ties - 30) - 120; return d >= 0 && d % kTieEvery < kTie; };
+    // Which stretch between two ties a column is in; -1 stands for the rock itself.
+    const auto stretch = [&](int u) {
+        if (ties == nullptr) return 0;
+        const bool west = u < *ties;
+        const int d = west ? *ties - u : u - *ties - 30;
+        const int n = std::max(0, d) / 520;
+        for (int q = std::max(0, n - 1); q <= n; ++q) { const Tie t2 = tie_at(k.site.seed ^ (west ? 1U : 2U), q); if (d >= t2.begin && d < t2.end) return -1; if (d < t2.begin) return q * 2 + west; }
+        return (n + 1) * 2 + west;
+    };
+    const auto tied = [&](int u) { return stretch(u) < 0; };
     for (int u = u0; u < u1; ++u) {
         const bool loose = f - h < k.rock(u);
         if (tied(u)) {
             const bool edge = !tied(u - 7) || !tied(u + 7);
-            if (edge) k.p.box(PLAY, u, f - h - 9, 1, h + 18, s.hold_cap);
+            if (edge) k.p.box(PLAY, u, f - h - 6, 1, h + 12, s.hold);
             k.p.box(REAR, u, f - h, 1, h, s.dim);
             continue;
         }
@@ -565,10 +582,18 @@ void gallery(const Kit& k, int u0, int u1, int f, int h, bool services, uint64_t
         if (loose) k.p.box(REAR, u, f - h, 4, h, s.frame).box(REAR, u - 5, f - h, 14, 3, s.frame).box(REAR, u - 3, f - h + 3, 10, 2, s.frame);
         else k.p.line(PLAY, u, f - h - 2, u - 9, f - h - 25, 1, ink::SCORED).box(PLAY, u - 2, f - h - 4, 5, 2, ink::IRON).line(PLAY, u + 20, f - h - 2, u + 27, f - h - 24, 1, ink::SCORED).box(PLAY, u + 18, f - h - 4, 5, 2, ink::IRON);
     }
-    if (services) {
-        pipe_h(k, REAR, u0, f - h + 5, w, 8, s.metal, 52);
-        pipe_h(k, REAR, u0, f - h + 16, w, 4, ink::OXIDE, 38);
-        k.p.box(REAR, u0, f - h + 23, w, 3, ink::CABLE).box(REAR, u0, f - h + 26, w, 1, ink::IRON);
+    if (services) for (int a = u0; a < u1;) {                                    // each stretch was fitted out for something else
+        const int part = stretch(a);
+        int e = a + 1;
+        while (e < u1 && stretch(e) == part) ++e;
+        const int y = f - h, sw = e - a;
+        if (part >= 0) switch (hash(k.site.seed, part, 0, 99) % 4) {
+        case 0: pipe_h(k, REAR, a, y + 5, sw, 8, s.metal, 52); pipe_h(k, REAR, a, y + 16, sw, 4, ink::OXIDE, 38); k.p.box(REAR, a, y + 23, sw, 3, ink::CABLE).box(REAR, a, y + 26, sw, 1, ink::IRON); break;
+        case 1: pipe_h(k, REAR, a, y + 4, sw, 13, ink::BARE, 70); k.p.box(REAR, a, y + 20, sw, 2, ink::CABLE); break;
+        case 2: for (const int v : {5, 10, 15}) k.p.box(REAR, a, y + v, sw, 2, v == 10 ? ink::CABLE : ink::RUBBER); for (int u = a + 9; u < e - 4; u += 22) k.p.box(REAR, u, y + 3, 2, 17, s.frame); if (sw > 60) cabinets(k, a + sw / 3, f - 2, 3, k.seed ^ static_cast<uint64_t>(part)); break;
+        default: pipe_h(k, REAR, a, f - 13, sw, 6, ink::COPPER, 44); if (sw > 90) crates(k, a + sw / 2, f - 2, 40, k.seed ^ static_cast<uint64_t>(part)); break;
+        }
+        a = e;
     }
     for (int u = u0 + 40; u < u1 - 8; u += 88) k.p.box(REAR, u - 1, f - h + crown + 12, 8, 3, ink::MATTE).box(REAR, u, f - h + crown + 15, 6, 2, s.lamp);
     for (int u = u0 + 4; u < u1 - 6; u += 9) k.p.box(REAR, u, f - 2, 5, 2, ink::TAR);
@@ -577,7 +602,7 @@ void gallery(const Kit& k, int u0, int u1, int f, int h, bool services, uint64_t
 void shaft(const Kit& k, int u, int top, int bottom, int w, bool lift) {
     const auto& s = k.s;
     const int t = 5, h = bottom - top;
-    if (h < 8 || !k.sees(u - t, top, w + 2 * t, h)) return;
+    if (h < 8 || !k.sees(u - t - 12, top - 12, w + 2 * t + 24, h + 24)) return;
     k.p.box(PLAY, u - t, top, w + 2 * t, h, s.slab).clear(u, top, w, h).box(REAR, u, top, w, h, s.back);
     for (int y = top + 12; y < bottom; y += 26) k.p.box(REAR, u, y, w, 2, s.frame).box(PLAY, u - t - 2, y, 2, 6, s.slab).box(PLAY, u + w + t, y, 2, 6, s.slab);
     ladder(k, REAR, u + 3, top, h);

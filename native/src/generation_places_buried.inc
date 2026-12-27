@@ -42,7 +42,7 @@ void plan_buried(const Settings& s, Site& t) {
 }
 void cavern(const Kit& k, const Cavern& v, uint64_t seed) {
     const int w = v.u1 - v.u0;
-    if (!k.sees(v.u0 - 40, v.floor - v.height - 50, w + 80, v.height + 90)) return;
+    if (!k.sees(v.u0 - 90, v.floor - v.height - 60, w + 180, v.height + 110)) return;
     const auto& s = k.s;
     const int spring = v.floor - v.height * 55 / 100, rise = v.height - (v.floor - spring), t = 7;
     const double m = (v.u0 + v.u1) / 2.0, rx = w / 2.0;
@@ -193,7 +193,8 @@ void draw_buried(const Land& land, const Site& t, Canvas& c) {
             const double clad = clamp01(land.s.cladding * h.range(0.8, 1.8));
             b.clad_a = h.chance(0.5) ? 0 : 1 - clad; b.clad_b = b.clad_a + clad;
             for (auto& m : b.rooms) m = h.pick(std::array<Room, 5>{Room::Store, Room::Office, Room::Work, Room::Switch, Room::Stair});
-            grown_block(k.in_era(h.next(), 0.45), b, h.next(), 0.35);
+            const Kit own = k.in_era(h.next(), 0.45);
+            grown_block(own, b, h.next(), 0.35);
             for (const int e : {u + 8, u + w - 16}) k.p.box(PLAY, e, q.street + 9, 8, 14, s.slab);
         } else if (!clash) lamp_post(k, u + w / 2, q.street, 48);
         u += w + (h.chance(0.6) ? 2 : h.in(18, 40));

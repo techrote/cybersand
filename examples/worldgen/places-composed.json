@@ -1,0 +1,98 @@
+{
+  "schema": 5,
+  "seed": 77,
+  "candidate": "places",
+  "places": {
+    "x": 0,
+    "width": 4096,
+    "families": {
+      "waterworks": 1.0,
+      "hillside": 1.0,
+      "buried": 1.0,
+      "wild": 0.45
+    },
+    "eras": {
+      "masonry": 1.0,
+      "civic": 1.0,
+      "concrete": 1.0
+    },
+    "relief": 1.0,
+    "scale": 1.0,
+    "wear": 0.5,
+    "cladding": 0.5,
+    "water": 1.0
+  },
+  "paths": [
+    {
+      "id": "adit",
+      "points": [
+        [
+          1180,
+          560
+        ],
+        [
+          1420,
+          600
+        ],
+        [
+          1700,
+          610
+        ]
+      ],
+      "width": 22
+    }
+  ],
+  "aggregates": [
+    {
+      "id": "ore",
+      "components": [
+        {
+          "material": 53,
+          "weight": 2.0
+        },
+        {
+          "material": 118,
+          "weight": 1.0
+        }
+      ],
+      "grain_size": 5
+    }
+  ],
+  "modifiers": [
+    {
+      "id": "lode",
+      "points": [
+        [
+          2300,
+          520
+        ],
+        [
+          2560,
+          600
+        ],
+        [
+          2800,
+          700
+        ]
+      ],
+      "radius": 34.0,
+      "falloff": 0.6,
+      "strength": 0.8,
+      "context": "solid",
+      "aggregate": "ore"
+    }
+  ],
+  "modules": [
+    {
+      "id": "works-gate",
+      "module": "rosework_gatehouse",
+      "bounds": [
+        2440,
+        190,
+        256,
+        192
+      ],
+      "parameters": {}
+    }
+  ]
+}

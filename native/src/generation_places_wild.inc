@@ -87,7 +87,7 @@ void draw_wild(const Land& land, const Site& t, Canvas& c) {
     // caves open off the steep ground
     for (int i = 0; i < 5; ++i) {
         const int u = r.in(80, L - 80), rx = r.in(50, 150), ry = r.in(16, 34), y = std::max(k.natural(u) + 84 + ry, k.natural(u) + r.in(90, 220));
-        if (y < 770) { cave(land, c, k.x(u), y, rx, ry); if (r.chance(0.6)) cave(land, c, k.x(u + r.in(-60, 60)), y + r.in(-26, 26), rx / 2, ry + 8); }
+        if (y < 770) { cave(land, c, k.x(u), y, rx, ry); if (r.chance(0.6)) { const int beside = r.in(-60, 60), lift = r.in(-26, 26); cave(land, c, k.x(u + beside), y + lift, rx / 2, ry + 8); } }
     }
     service_main(k, riser, 30);
     shaft(k, riser, k.finished(riser + 15) - 4, main_level(land.s, t.right ? t.k : t.k + 1) - 34, 30, true);
@@ -97,7 +97,7 @@ void draw_wild(const Land& land, const Site& t, Canvas& c) {
         for (int u = q.a + 30; u < q.b - 30; ++u) if (k.finished(u) > k.finished(low)) low = u;
         lake(k, low, q.b, k.finished(low) - 20); lake(k, low - 1, q.a, k.finished(low) - 20);
         viaduct(k, q);
-        for (int i = 0; i < 9; ++i) { const int u = r.in(q.a + 40, q.b - 30), y = k.finished(u); k.p.arc(PLAY, u, y + 2, r.in(6, 17), r.in(5, 11), 0, r.chance(0.5) ? ink::FACET : ink::DEEP, -1, 1, Ground); }
+        for (int i = 0; i < 9; ++i) { const int u = r.in(q.a + 40, q.b - 30), y = k.finished(u), rx = r.in(6, 17), ry = r.in(5, 11); k.p.arc(PLAY, u, y + 2, rx, ry, 0, r.chance(0.5) ? ink::FACET : ink::DEEP, -1, 1, Ground); }
     }
     if (q.form == 1) {                                                       // quarry: sawn faces, a derrick, blocks waiting
         for (int i = 0; i < 4; ++i) {
@@ -126,7 +126,7 @@ void draw_wild(const Land& land, const Site& t, Canvas& c) {
     for (int u = 14; u < L - 8; u += 27) {
         Rng h = k.rng(4, u);
         const bool busy = (q.form == 0 && u > q.a - 150 && u < q.b + 70) || (q.form == 1 && u > R(L * 0.38) && u < R(L * 0.82)) || (q.form == 2 && u > riser - 60 && u < riser + 310);
-        if (!busy && gentle(land, k.x(u)) && h.chance(0.66)) tree(c, REAR, k.x(u), k.natural(u) + 2, h.in(46, 120), h.next(), ink::CHAR, ink::MOSSD, h.chance(0.8) ? ink::MOSS : ink::MOSSF);
+        if (!busy && gentle(land, k.x(u)) && h.chance(0.66)) { const P tips = h.chance(0.8) ? ink::MOSS : ink::MOSSF; tree(c, REAR, k.x(u), k.natural(u) + 2, 46, 120, h.next(), ink::CHAR, ink::MOSSD, tips); }
     }
     (void)s;
 }

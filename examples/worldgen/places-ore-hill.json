@@ -1,0 +1,25 @@
+{
+  "schema": 5,
+  "seed": 204,
+  "candidate": "places",
+  "places": {
+    "x": 0,
+    "width": 4096,
+    "families": {
+      "waterworks": 1.0,
+      "hillside": 1.0,
+      "buried": 1.0,
+      "wild": 0.45
+    },
+    "eras": {
+      "masonry": 1.0,
+      "civic": 1.0,
+      "concrete": 1.0
+    },
+    "relief": 1.0,
+    "scale": 1.0,
+    "wear": 0.5,
+    "cladding": 0.5,
+    "water": 1.0
+  }
+}

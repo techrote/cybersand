@@ -50,6 +50,23 @@ void windows_agree() {
     }
 }
 
+// The same strip put together from narrow slices, so every column is once the first and once the last of a window.
+// Anything skipped because it seemed to lie outside, or that reads a neighbour's cell, shows here.
+void slices_join() {
+    constexpr int w = 2952, slice = 41;
+    const std::array<Settings, 4> kinds{with(204), only(8, Family::Waterworks), only(11, Family::Hillside), only(5, Family::Buried)};
+    for (const auto& s : kinds) {
+        const Plan plan(s);
+        const auto whole = plan.raster({-200, 0, w, kDepth});
+        for (int x = 0; x < w; x += slice) {
+            const auto part = plan.raster({-200 + x, 0, slice, kDepth});
+            for (std::size_t p = 0; p < kPlanes; ++p) for (int q = 0; q < kDepth; ++q)
+                require(std::equal(part[p].begin() + static_cast<std::ptrdiff_t>(at(0, q, slice)), part[p].begin() + static_cast<std::ptrdiff_t>(at(0, q + 1, slice)),
+                    whole[p].begin() + static_cast<std::ptrdiff_t>(at(x, q, w))), "seed " + std::to_string(s.seed) + ": the slice at " + std::to_string(x - 200) + " differs in row " + std::to_string(q) + " of plane " + std::to_string(p));
+        }
+    }
+}
+
 // Cells the World accepts and leaves alone: known materials, fitting looks, nothing loose, and water that stands in something.
 void cells_are_sound() {
     constexpr int w = 4096;
@@ -162,13 +179,14 @@ std::uint64_t digest(std::uint64_t seed) {
     for (const auto& plane : Plan(with(seed)).raster({-1024, 0, 4096, kDepth})) for (const auto v : plane) h = (h ^ v) * 1099511628211ULL;
     return h;
 }
-constexpr std::uint64_t kGolden = UINT64_C(1466127428514557752);
+constexpr std::uint64_t kGolden = UINT64_C(15742771157169712431);
 } // namespace
 
 int main(int argc, char** argv) {
     try {
         if (argc > 1 && std::string(argv[1]) == "--digest") { std::cout << digest(2027) << '\n'; return 0; }
         windows_agree();
+        slices_join();
         cells_are_sound();
         districts_belong_together();
         refusals();

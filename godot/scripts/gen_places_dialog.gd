@@ -13,6 +13,7 @@ var _x := SpinBox.new()
 var _width := OptionButton.new()
 var _water := CheckButton.new()
 var _shares := {}
+var _figures := {}
 var _picture := TextureRect.new()
 var _said := Label.new()
 var _again := CheckBox.new()
@@ -130,11 +131,10 @@ func _slider(grid: Control, key: String, text: String, low: float, high: float, 
 	var figure := Label.new()
 	figure.custom_minimum_size.x = 34
 	line.add_child(figure)
-	slider.value_changed.connect(func(v: float) -> void:
-		figure.text = "%.2f" % v if v > 0.0 or low > 0.0 else "off"
-		_changed())
+	slider.value_changed.connect(func(_v: float) -> void: _changed())
 	grid.add_child(line)
 	_shares[key] = slider
+	_figures[key] = figure
 
 func fill(value: Dictionary) -> void:
 	_filling = true
@@ -173,6 +173,7 @@ func open() -> void:
 
 func _changed() -> void:
 	if _filling: return
+	for key: String in _figures: _figures[key].text = "off" if _shares[key].value == 0.0 else "%.2f" % _shares[key].value
 	_wanted += 1
 	_settle = 0.25
 	_again.set_pressed_no_signal(false)

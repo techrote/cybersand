@@ -5,6 +5,7 @@ extends SceneTree
 const Places = preload("res://scripts/gen_places.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Document = preload("res://scripts/depth/workbench_layer_document.gd")
+const WEST := "13fece3e471104b552d2d54db464942d3cf9bc7f7e2682a53cd3f62c261f2ab7"
 var checks := 0
 var failures: Array[String] = []
 var host: Node
@@ -60,6 +61,11 @@ func values() -> void:
 	var west := Places.generate(Places.recipe(77,0,1024))
 	var both := Places.generate(Places.recipe(77,512,1024))
 	if not check(not west.has("error") and not both.has("error"),"two stretches generate"): return
+	# The same bytes on Windows and Linux. A change here changes every saved recipe: raise kPlacesVersion with it.
+	var hash := HashingContext.new()
+	hash.start(HashingContext.HASH_SHA256)
+	hash.update(west.play)
+	check(hash.finish().hex_encode() == WEST,"the first stretch of seed 77 has changed")
 	for x: int in [512,700,1023]: check(column(west.play,1024,x) == column(both.play,1024,x-512),"column %d differs between two canvases" % x)
 	# What GEN could already do still lands on the plan, and only there.
 	var composed := Places.recipe(77,0,1024)
