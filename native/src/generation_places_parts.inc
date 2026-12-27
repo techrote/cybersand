@@ -170,7 +170,7 @@ void bench(const Kit& k, int u, int y, int w) {
 void gantry(const Kit& k, int u, int y, int w, int at) {         // travelling crane under a hall roof
     k.p.box(REAR, u, y, w, 5, ink::MATTE).box(REAR, u, y, w, 1, ink::EDGE).box(REAR, u + at - 9, y - 4, 18, 9, k.s.accent).box(REAR, u + at - 1, y + 5, 1, 24, ink::IRON).box(REAR, u + at + 2, y + 5, 1, 24, ink::IRON).box(REAR, u + at - 3, y + 29, 8, 5, ink::SIGNAL);
 }
-enum class Room : std::uint8_t { Pumps, Engine, Boilers, Turbine, Switch, Vats, Store, Work, Pipes, Office, Stair, Bare };
+enum class Room : std::uint8_t { Pumps, Engine, Boilers, Turbine, Switch, Vats, Store, Work, Pipes, Office, Stair, Train, Bare };
 
 // ---- a window in the facade (Play, seen from outside) or in a rear wall (looking out)
 void window(const Kit& k, int q, int u, int y, int w, int h, P glass) {
@@ -212,9 +212,9 @@ void room(const Kit& k, int u, int y, int w, int h, Room kind, uint64_t seed, bo
     // A long hall is laid out in stretches: machines, then somewhere to stand, switch, mend or climb.
     constexpr std::array<Room, 6> between{Room::Switch, Room::Work, Room::Pipes, Room::Store, Room::Office, Room::Vats};
     for (int a = u, i = 0; a < u + w; ++i) {
-        const int left = u + w - a, part = left < 250 ? left : std::min(left - 90, i % 2 ? r.in(70, 120) : r.in(120, 220));
+        const int left = u + w - a, part = left < 250 || kind == Room::Train ? left : std::min(left - 90, i % 2 ? r.in(70, 120) : r.in(120, 220));
         const Room use = i % 2 ? r.pick(between) : i % 4 == 2 && kind != Room::Bare ? static_cast<Room>((static_cast<int>(kind) + 1) % 6) : kind;
-        fit_out(k, a, y, part, h, kind == Room::Bare ? kind : use, r.next());
+        fit_out(k, a, y, part, h, kind == Room::Bare || kind == Room::Train ? kind : use, r.next());
         if (a + part < u + w && !tall) k.p.box(REAR, a + part - 2, y + 3, 4, h - 5, s.dim);
         a += part;
     }
@@ -238,6 +238,16 @@ void fit_out(const Kit& k, int u, int y, int w, int h, Room kind, uint64_t seed)
     case Room::Pipes: for (int i = 0; i < 3 && 8 + i * 11 < h - 8; ++i) pipe_h(k, REAR, u, y + 6 + i * 11, w, 5 + i % 2 * 2, i == 1 ? ink::OXIDE : i == 2 ? ink::COPPER : s.metal, 34 + i * 9); along(12, 60, [&](int a, int) { valve(k, REAR, a + 6, y + 9, 6); }); break;
     case Room::Office: along(34, 12, [&](int a, int i) { if (i % 2) shelf(k, a, f - 2, 30, std::min(26, h - 12), r.next()); else bench(k, a, f - 2, 34); }); break;
     case Room::Stair: { int a = y, side = 0; while (a < f - 6) { const int b = std::min(f, a + 23); stair(k, side ? u + w - 6 : u + 6, a, side ? u + 6 : u + w - 6, b); a = b; side ^= 1; } break; }
+    case Room::Train: {                                                            // a platform, and what stops at it
+        k.p.box(REAR, u, f - 12, w, 12, s.lip).box(REAR, u, f - 12, w, 1, ink::HAZARD).box(REAR, u, f - 3, w, 1, ink::SCORED);
+        const P coach = r.pick(std::array<P, 3>{ink::OXIDE, ink::BAND, ink::NAVY});
+        for (int a = u + r.in(4, 30), i = 0; a + 96 < u + w && i < 3; a += 100, ++i) {
+            k.p.box(REAR, a, f - 46, 96, 34, coach).box(REAR, a, f - 48, 96, 3, ink::EDGE).box(REAR, a, f - 20, 96, 2, ink::BONE).box(REAR, a + 95, f - 40, 5, 24, ink::RUBBER);
+            for (int e = 6; e < 88; e += 15) if (e == 36 || e == 66) k.p.box(REAR, a + e, f - 42, 12, 30, ink::MATTE).box(REAR, a + e + 2, f - 39, 8, 12, ink::LIT); else k.p.box(REAR, a + e, f - 40, 11, 13, ink::LIT);
+            for (const int e : {12, 26, 66, 80}) k.p.disc(REAR, a + e, f - 7, 5, ink::BARE);
+        }
+        break;
+    }
     case Room::Bare: break;
     }
 }
@@ -525,21 +535,32 @@ int main_level(const Settings& s, int64_t k) {        // the service gallery cro
     return 822 + static_cast<int>(hash(s.seed, k, 0, 95) % 56);      // below every foundation and every basin
 }
 // A driven gallery. In loose ground it is lined all round; in rock it keeps a rock crown pinned with bolts.
-void gallery(const Kit& k, int u0, int u1, int f, int h, bool services, uint64_t seed) {
+// With `ties` it is one that crosses the whole country. Cut in one piece it would sever the ground above from the ground
+// below, so rock is left standing across it: the way goes on behind, framed by a portal on either side.
+constexpr int kTie = 88, kTieEvery = 400;
+void gallery(const Kit& k, int u0, int u1, int f, int h, bool services, uint64_t seed, const int* ties = nullptr) {
     if (u0 > u1) std::swap(u0, u1);
     const int w = u1 - u0;
     if (w < 4 || !k.sees(u0 - 10, f - h - 40, w + 20, h + 60)) return;
     const auto& s = k.s;
     const int t = 5, crown = h / 4;
+    const auto tied = [&](int u) { if (ties == nullptr) return false; const int d = (u < *ties ? *ties - u : u - *ties - 30) - 120; return d >= 0 && d % kTieEvery < kTie; };
     for (int u = u0; u < u1; ++u) {
         const bool loose = f - h < k.rock(u);
+        if (tied(u)) {
+            const bool edge = !tied(u - 7) || !tied(u + 7);
+            if (edge) k.p.box(PLAY, u, f - h - 9, 1, h + 18, s.hold_cap);
+            k.p.box(REAR, u, f - h, 1, h, s.dim);
+            continue;
+        }
+        k.p.box(PLAY, u, f, 1, 1, s.lip).box(PLAY, u, f + 1, 1, 4, s.slab).box(PLAY, u, f + 5, 1, 4, ink::GABION);
         const int top = f - h, wob = loose ? 0 : R(noise1(seed, u, 26, 96) * 3);
-        k.p.box(PLAY, u, top - t + wob, 1, h + t + 6 - wob, 0);
+        k.p.box(PLAY, u, top - t + wob, 1, h + t - wob, 0);
         k.p.box(REAR, u, top - t + wob, 1, h + t - wob, loose ? s.back : u / 4 % 9 == 0 ? ink::BASALT : ink::DEEP);
         if (loose) k.p.box(PLAY, u, top - t, 1, t, s.slab).box(REAR, u, f - 14, 1, 14, s.dado);
     }
-    k.p.box(PLAY, u0, f, w, 5, s.slab).box(PLAY, u0, f, w, 1, s.lip).box(PLAY, u0, f + 5, w, 4, ink::GABION);
     for (int u = u0 + 18; u < u1 - 8; u += 44) {
+        if (tied(u - 12) || tied(u) || tied(u + 28)) continue;
         const bool loose = f - h < k.rock(u);
         if (loose) k.p.box(REAR, u, f - h, 4, h, s.frame).box(REAR, u - 5, f - h, 14, 3, s.frame).box(REAR, u - 3, f - h + 3, 10, 2, s.frame);
         else k.p.line(PLAY, u, f - h - 2, u - 9, f - h - 25, 1, ink::SCORED).box(PLAY, u - 2, f - h - 4, 5, 2, ink::IRON).line(PLAY, u + 20, f - h - 2, u + 27, f - h - 24, 1, ink::SCORED).box(PLAY, u + 18, f - h - 4, 5, 2, ink::IRON);
@@ -571,8 +592,8 @@ void shaft(const Kit& k, int u, int top, int bottom, int w, bool lift) {
 // The gallery that ties one district to the next: level from each end to a riser that takes up the difference.
 void service_main(const Kit& k, int riser, int w) {
     const int a = main_level(k.land.s, k.site.k), b = main_level(k.land.s, k.site.k + 1), first = k.p.flip ? b : a, last = k.p.flip ? a : b;
-    gallery(k, 0, riser + w, first, 36, true, k.seed ^ 11);
-    gallery(k, riser, k.site.len(), last, 36, true, k.seed ^ 12);
+    gallery(k, 0, riser + w, first, 36, true, k.seed ^ 11, &riser);
+    gallery(k, riser, k.site.len(), last, 36, true, k.seed ^ 12, &riser);
     if (std::abs(first - last) > 6) {
         const int top = std::min(first, last) - 36, bottom = std::max(first, last);
         shaft(k, riser, top, bottom, w, true);

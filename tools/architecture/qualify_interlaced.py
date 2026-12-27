@@ -25,7 +25,7 @@ PARENT = "e27ff75758ef51c7b7c8b4d8a7093343cc2ecede"
 SOURCES = [
     "native/src/world_generation.cpp", "native/src/generation_fields.cpp",
     "native/src/generation_typed_fields.cpp", "native/src/generation_spatial.cpp",
-    "native/src/generation_grammar.cpp", "native/src/generation_planes.cpp",
+    "native/src/generation_grammar.cpp", "native/src/generation_planes.cpp", "native/src/generation_places.cpp",
 ]
 TEST = "native/tests/test_interlaced_viaduct.cpp"
 DRIVER = "tools/architecture/qualify_interlaced.py"

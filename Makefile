@@ -596,7 +596,7 @@ soliding-sanitize: $(BUILD_DIR)/test_soliding_lifecycle_sanitized $(BUILD_DIR)/t
 test: c-header-check $(BUILD_DIR)/tests soliding-test worldgen-test material-baseline-test
 	./$(BUILD_DIR)/tests
 
-.PHONY: worldgen-test worldgen-sanitize worldgen-demo strata-district-test strata-district-sanitize
+.PHONY: worldgen-test worldgen-sanitize worldgen-demo places-planes strata-district-test strata-district-sanitize
 
 $(BUILD_DIR)/test_strata_district_plan: native/tests/test_strata_district_plan.cpp native/include/cybersand/strata_district_plan.hpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror $< -o $@
@@ -636,13 +636,24 @@ $(BUILD_DIR)/test_world_generation: $(GENERATION_OPT_OBJECTS) $(CORE_HEADERS) na
 $(BUILD_DIR)/test_world_generation_install: $(CORE_SOURCES) $(CORE_HEADERS) native/tests/test_world_generation_install.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g $(CORE_SOURCES) native/tests/test_world_generation_install.cpp -o $@
 
+$(BUILD_DIR)/test_generation_places: $(GENERATION_OPT_OBJECTS) $(CORE_HEADERS) native/tests/test_generation_places.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror $(GENERATION_OPT_OBJECTS) native/tests/test_generation_places.cpp -o $@
+
+$(BUILD_DIR)/test_generation_places_sanitized: $(GENERATION_SAN_OBJECTS) $(CORE_HEADERS) native/tests/test_generation_places.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined $(GENERATION_SAN_OBJECTS) native/tests/test_generation_places.cpp -o $@
+
+# Four planes of a GEN Places window as files, for looking at outside the game.
+places-planes: $(BUILD_DIR)/places_planes
+$(BUILD_DIR)/places_planes: $(BUILD_DIR)/worldgen-objects/normal/generation_places.o native/tools/places_planes.cpp | $(BUILD_DIR)
+	$(CXX) $(COMMON_FLAGS) -O2 $^ -o $@
+
 $(BUILD_DIR)/test_generation_fields: $(BUILD_DIR)/worldgen-objects/normal/generation_fields.o $(CORE_HEADERS) native/tests/test_generation_fields.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror $(BUILD_DIR)/worldgen-objects/normal/generation_fields.o native/tests/test_generation_fields.cpp -o $@
 
 $(BUILD_DIR)/test_generation_modifiers: $(GENERATION_OPT_OBJECTS) $(CORE_HEADERS) native/tests/test_generation_modifiers.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -g -Werror $(GENERATION_OPT_OBJECTS) native/tests/test_generation_modifiers.cpp -o $@
 
-worldgen-test: $(BUILD_DIR)/test_generation_planes $(BUILD_DIR)/test_generation_grammar $(BUILD_DIR)/test_generation_typed_integration $(BUILD_DIR)/test_generation_typed $(BUILD_DIR)/test_generation_spatial $(BUILD_DIR)/test_world_generation $(BUILD_DIR)/test_world_generation_install $(BUILD_DIR)/test_generation_fields $(BUILD_DIR)/test_generation_modifiers
+worldgen-test: $(BUILD_DIR)/test_generation_places $(BUILD_DIR)/test_generation_planes $(BUILD_DIR)/test_generation_grammar $(BUILD_DIR)/test_generation_typed_integration $(BUILD_DIR)/test_generation_typed $(BUILD_DIR)/test_generation_spatial $(BUILD_DIR)/test_world_generation $(BUILD_DIR)/test_world_generation_install $(BUILD_DIR)/test_generation_fields $(BUILD_DIR)/test_generation_modifiers
 	./$(BUILD_DIR)/test_world_generation
 	./$(BUILD_DIR)/test_world_generation_install
 	./$(BUILD_DIR)/test_generation_fields
@@ -652,6 +663,7 @@ worldgen-test: $(BUILD_DIR)/test_generation_planes $(BUILD_DIR)/test_generation_
 	./$(BUILD_DIR)/test_generation_spatial
 	./$(BUILD_DIR)/test_generation_grammar
 	./$(BUILD_DIR)/test_generation_planes
+	./$(BUILD_DIR)/test_generation_places
 
 $(BUILD_DIR)/test_world_generation_sanitized: $(GENERATION_SAN_OBJECTS) $(CORE_HEADERS) native/tests/test_world_generation.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined $(GENERATION_SAN_OBJECTS) native/tests/test_world_generation.cpp -o $@
@@ -665,7 +677,7 @@ $(BUILD_DIR)/test_generation_fields_sanitized: $(BUILD_DIR)/worldgen-objects/san
 $(BUILD_DIR)/test_generation_modifiers_sanitized: $(GENERATION_SAN_OBJECTS) $(CORE_HEADERS) native/tests/test_generation_modifiers.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined $(GENERATION_SAN_OBJECTS) native/tests/test_generation_modifiers.cpp -o $@
 
-worldgen-sanitize: $(BUILD_DIR)/test_generation_planes_sanitized $(BUILD_DIR)/test_generation_grammar_sanitized $(BUILD_DIR)/test_generation_typed_integration_sanitized $(BUILD_DIR)/test_generation_typed_sanitized $(BUILD_DIR)/test_generation_spatial_sanitized $(BUILD_DIR)/test_world_generation_sanitized $(BUILD_DIR)/test_world_generation_install_sanitized $(BUILD_DIR)/test_generation_fields_sanitized $(BUILD_DIR)/test_generation_modifiers_sanitized
+worldgen-sanitize: $(BUILD_DIR)/test_generation_places_sanitized $(BUILD_DIR)/test_generation_planes_sanitized $(BUILD_DIR)/test_generation_grammar_sanitized $(BUILD_DIR)/test_generation_typed_integration_sanitized $(BUILD_DIR)/test_generation_typed_sanitized $(BUILD_DIR)/test_generation_spatial_sanitized $(BUILD_DIR)/test_world_generation_sanitized $(BUILD_DIR)/test_world_generation_install_sanitized $(BUILD_DIR)/test_generation_fields_sanitized $(BUILD_DIR)/test_generation_modifiers_sanitized
 	./$(BUILD_DIR)/test_world_generation_sanitized
 	./$(BUILD_DIR)/test_world_generation_install_sanitized
 	./$(BUILD_DIR)/test_generation_fields_sanitized
@@ -675,6 +687,7 @@ worldgen-sanitize: $(BUILD_DIR)/test_generation_planes_sanitized $(BUILD_DIR)/te
 	./$(BUILD_DIR)/test_generation_spatial_sanitized
 	./$(BUILD_DIR)/test_generation_grammar_sanitized
 	./$(BUILD_DIR)/test_generation_planes_sanitized
+	./$(BUILD_DIR)/test_generation_places_sanitized
 
 $(BUILD_DIR)/worldgen_demo: $(GENERATION_SOURCES) $(CORE_HEADERS) native/bench/worldgen_demo.cpp | $(BUILD_DIR)
 	$(CXX) $(COMMON_FLAGS) -O2 -Werror $(GENERATION_SOURCES) native/bench/worldgen_demo.cpp -o $@
@@ -725,7 +738,8 @@ clean:
 		test_generation_spatial test_generation_spatial_sanitized \
 		test_generation_typed_integration test_generation_typed_integration_sanitized \
 		test_generation_grammar test_generation_grammar_sanitized \
-		test_generation_planes test_generation_planes_sanitized test_paint_fill_planner)
+		test_generation_planes test_generation_planes_sanitized \
+		test_generation_places test_generation_places_sanitized places_planes test_paint_fill_planner)
 	rm -f $(GENTEK_SHOWCASE_TEST_BINS) $(GENTEK_SHOWCASE_SANITIZED_BINS)
 	rm -f $(addprefix $(BUILD_DIR)/, \
 		world_lifecycle test_persistent_area_continuation_tsan test_persistent_area_residency_lifetime_tsan \

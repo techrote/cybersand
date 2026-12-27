@@ -162,7 +162,7 @@ std::uint64_t digest(std::uint64_t seed) {
     for (const auto& plane : Plan(with(seed)).raster({-1024, 0, 4096, kDepth})) for (const auto v : plane) h = (h ^ v) * 1099511628211ULL;
     return h;
 }
-constexpr std::uint64_t kGolden = GOLDEN_VALUE;
+constexpr std::uint64_t kGolden = UINT64_C(1466127428514557752);
 } // namespace
 
 int main(int argc, char** argv) {

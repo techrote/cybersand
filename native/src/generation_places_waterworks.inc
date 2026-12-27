@@ -2,34 +2,37 @@
 // Every level follows from the reservoir: a basin stands exactly as much lower as the water needs to get there.
 enum class Unit : std::uint8_t { Settle, Filter, Well, Pumps };
 struct Process { Unit kind; int u0, u1, deck, water, bed; };
-struct Works { int head, dam, height, crest, toe, river0, river1, river, drop; std::vector<Process> units; };
+struct Works { int form, head, dam, height, crest, toe, river0, river1, river, drop; std::vector<Process> units; };
 Works works_of(const Settings&, const Site& t) {
     Rng r(hash(t.seed, 0, 0, 110));
     Works q{};
     const int L = t.len();
+    // Three ways to have water at the top of a bank: hold a valley back, bring it across one, or pump it up from the river.
+    q.form = r.in(0, 2);
     q.head = t.top() + 12;
     q.height = r.in(118, 158);
-    q.dam = R(L * r.range(0.22, 0.31));
+    q.dam = R(L * (q.form == 2 ? r.range(0.10, 0.14) : r.range(0.22, 0.31)));
     q.crest = q.head - 13;
-    q.toe = q.head + q.height;
-    int u = q.dam + 22 + R(q.height * 0.62) + r.in(58, 76), deck = q.toe - 6;
-    q.river0 = R(L * r.range(0.79, 0.83));
+    q.toe = q.head + (q.form == 0 ? q.height : 22);
+    int u = q.dam + (q.form == 0 ? 22 + R(q.height * 0.62) + r.in(58, 76) : 24), deck = q.toe - 6;
+    q.river0 = R(L * r.range(0.76, 0.80));
     const int room_for = q.river0 - u;
     std::vector<Unit> chain;
     if (room_for > 640) chain = {Unit::Settle, Unit::Settle, Unit::Filter, Unit::Pumps};
     else if (room_for > 430) chain = r.chance(0.5) ? std::vector<Unit>{Unit::Settle, Unit::Filter, Unit::Pumps} : std::vector<Unit>{Unit::Settle, Unit::Well, Unit::Pumps};
     else chain = {Unit::Filter, Unit::Pumps};
     if (chain.size() == 4 && r.chance(0.4)) chain[1] = Unit::Well;
+    if (q.form == 2) chain.front() = Unit::Well;                                             // a covered reservoir under the tower
     std::vector<double> w;
     double sum = 0;
     for (const auto kind : chain) { w.push_back(kind == Unit::Settle ? r.range(0.9, 1.2) : kind == Unit::Well ? 1.15 : kind == Unit::Filter ? r.range(1.1, 1.35) : r.range(1.35, 1.6)); sum += w.back(); }
-    q.drop = r.in(24, 38);
+    q.drop = q.form == 0 ? r.in(24, 38) : r.in(38, 54);
     for (std::size_t i = 0; i < chain.size(); ++i) {
         const int e = i + 1 == chain.size() ? q.river0 : u + R(room_for * w[i] / sum);
         q.units.push_back({chain[i], u, e, deck, deck + 9, deck + 9 + (chain[i] == Unit::Settle ? r.in(44, 58) : 26)});
         u = e; deck += q.drop;
     }
-    q.river1 = R(L * 0.955);
+    q.river1 = R(L * 0.915);
     q.river = std::max(t.toe() + 26, deck - q.drop + 46);
     return q;
 }
@@ -40,11 +43,14 @@ void plan_waterworks(const Settings& s, Site& t) {
     std::vector<Ctrl> nat{{0, static_cast<double>(t.top()), 1}, {q.dam * 0.30, q.head - 6.0, 0.5}, {q.dam * 0.62, q.head + q.height * 0.55, 0.5}, {q.dam + 0.0, q.toe - 6.0, 0.2},
         {q.units.front().u0 + 0.0, q.toe - 10.0, 0.3}, {(q.units.front().u0 + q.river0) / 2.0, (q.toe + q.units.back().deck) / 2.0 - 16, 0.6}, {q.river0 - 6.0, q.units.back().deck + 4.0, 0.3},
         {q.river0 + 46.0, q.river + 54.0, 0.3}, {(q.river0 + q.river1) / 2.0 + 20, q.river + 46.0, 0.3}, {q.river1 + 0.0, q.river - 6.0, 0.4}, {static_cast<double>(t.len()), static_cast<double>(t.toe()), 1}};
+    if (q.form == 1) { nat[1] = {q.dam * 0.24, t.top() + 34.0, 0.6}; nat[2] = {q.dam * 0.55, q.head + q.height * 0.82, 0.5}; nat[3] = {q.dam - 14.0, q.head + 26.0, 0.2}; }
+    if (q.form == 2) { nat[1] = {q.dam * 0.4, t.top() + 0.0, 0.8}; nat[2] = {q.dam * 0.7, t.top() + 4.0, 0.5}; nat[3] = {q.dam - 6.0, q.toe - 8.0, 0.2}; }
     t.nat.clear();
     for (auto& c : nat) t.nat.push_back({static_cast<double>(world(R(c.x))), c.y, c.rough});
     if (flip) std::reverse(t.nat.begin(), t.nat.end());
     const auto cut = [&](int a, int b, int y) { const int l = std::min(world(a), world(b)), rr = std::max(world(a), world(b)); t.grade.push_back({l, rr, static_cast<double>(y), static_cast<double>(y)}); };
-    cut(q.dam, q.units.front().u0, q.toe);
+    if (q.form == 0) cut(q.dam, q.units.front().u0, q.toe);
+    if (q.form == 2) cut(q.dam - 54, q.units.front().u0, q.toe - 8);
     for (const auto& b : q.units) cut(b.u0, b.u1, b.deck);
     {   // dredged to a flat bed beside the quay
         const int l = std::min(world(q.river0), world(q.river0 + 58)), rr = std::max(world(q.river0), world(q.river0 + 58));
@@ -69,6 +75,61 @@ void pour(const Kit& k, int u0, int u1, int level, int bottom) {                
     if (k.land.s.water <= 0) return;
     k.c.each(PLAY, k.p.flip ? k.p.ox - u1 : k.p.ox + u0, level, u1 - u0, bottom - level, [](int, int, P& v, std::uint8_t& tag) { if (tag == Air) { v = ink::WATER; tag = Wet; } });
 }
+// Water carried across a valley on arches, from a tunnel mouth in the far slope. It arrives at the height it left.
+void aqueduct(const Kit& k, const Works& q, Rng& r) {
+    const auto& s = k.s;
+    const int a = 26, b = q.dam + 26, y = q.head - 6, n = std::max(3, (b - a) / 62);
+    const P body = s.era == Era::Masonry ? ink::BRICK : s.era == Era::Civic ? ink::PALE : ink::BOARD, dark = s.era == Era::Masonry ? ink::KILN : ink::SOOT, stone = s.era == Era::Concrete ? ink::CONC : ink::DRESS;
+    for (int i = 0; i < n; ++i) {
+        const double l = a + static_cast<double>(b - a) * i / n, e = a + static_cast<double>(b - a) * (i + 1) / n, m = (l + e) / 2, rx = (e - l) / 2 - 6;
+        const int base = std::max(k.rock(R(l)) + 6, y + 30);
+        k.p.box(REAR, R(l) - 7, y + 16, 14, base - y - 16, body).box(REAR, R(l) + 2, y + 16, 5, base - y - 16, dark).box(PLAY, R(l) - 11, base - 12, 22, 16, stone);
+        for (int v = y + 58; v < base - 20; v += 52) k.p.box(REAR, R(l) - 9, v, 18, 4, stone);
+        for (int u = R(l); u < R(e); ++u) {
+            const double v = (u + 0.5 - m) / rx, h = std::abs(v) < 1 ? 26 * (1 - std::sqrt(1 - v * v)) : 26;
+            k.p.box(REAR, u, y + 14, 1, 6 + R(h), body);
+            if (std::abs(v) < 1) k.p.box(REAR, u, y + 18 + R(h), 1, 4, stone);
+            if (base - y > 120) { const int w = y + 92; k.p.box(REAR, u, w, 1, 4 + R(h * 0.6), body).box(REAR, u, w - 2, 1, 2, stone); }       // a lower tier where the valley is deep
+        }
+    }
+    k.p.box(PLAY, a - 14, y, b - a + 14, 18, stone).clear(a - 14, y, b - a + 8, 13).box(REAR, a - 14, y, b - a + 8, 13, dark).box(PLAY, a - 14, y + 18, b - a + 14, 2, s.lip).box(REAR, a - 14, y - 7, b - a + 14, 7, body).box(REAR, a - 14, y - 8, b - a + 14, 2, stone);
+    if (k.land.s.water > 0) pour(k, a - 14, b - 6, q.head, y + 13);
+    k.p.arc(PLAY, a - 12, y + 6, 18, 25, 0, stone).arc(PLAY, a - 12, y + 6, 11, 18, 0, 0).arc(REAR, a - 12, y + 6, 11, 18, 0, ink::BASALT).box(PLAY, a - 24, y + 13, 30, 7, stone);           // tunnel mouth
+    if (k.land.s.water > 0) pour(k, a - 23, a, q.head, y + 13);
+    const int w = 34, top = y - r.in(52, 78);                                                  // the valve house it runs into
+    k.p.box(PLAY, b - 8, top, w, y - top + 26, s.wall).clear(b - 1, top + 7, w - 14, y - top + 6).box(REAR, b - 1, top + 7, w - 14, y - top + 6, s.back).box(PLAY, b - 10, top - 4, w + 4, 5, s.cap);
+    window(k, PLAY, b + 4, top + 12, 11, 24, ink::LIT);
+    valve(k, REAR, b + 9, y - 6, 6);
+    if (s.era == Era::Concrete) k.p.box(PLAY, b - 12, top - 9, w + 8, 5, s.roof); else k.p.poly(PLAY, {{b - 14.0, top - 4.0}, {b - 8 + w / 2.0, top - 28.0}, {b - 2.0 + w, top - 4.0}}, s.roof);
+}
+// A tank above everything it serves, filled by a main that climbs the whole bank from the pumps.
+void water_tower(const Kit& k, const Works& q, const Process& pumps, Rng& r) {
+    const auto& s = k.s;
+    const int u = q.dam - 6, y = k.finished(u) + 2, h = r.in(150, 200), w = r.in(37, 48) * 2, th = r.in(50, 66), tank = y - h;
+    k.p.line(REAR, u + 8, y + 4, pumps.u0 + 40, pumps.deck + 24, 9, ink::BARE).line(REAR, u + 8, y + 1, pumps.u0 + 40, pumps.deck + 21, 2, ink::EDGE);
+    if (s.era == Era::Masonry) {
+        k.p.poly(PLAY, {{u - w * 0.36, y + 0.0}, {u - w * 0.30, tank + th + 0.0}, {u + w * 0.30, tank + th + 0.0}, {u + w * 0.36, y + 0.0}}, ink::BRICK);
+        for (int v = tank + th + 14, i = 0; v < y - 40; v += 34, ++i) for (const int a : {-14, 4}) { k.p.box(PLAY, u + a - 2, v - 2, 14, 23, ink::DRESS).box(PLAY, u + a, v, 10, 19, (i + a) % 3 == 0 ? ink::LIT : ink::PANE).box(PLAY, u + a + 5, v, 1, 19, ink::IRON); }
+        for (int a = -R(w * 0.30); a <= R(w * 0.30); a += 12) k.p.box(PLAY, u + a - 1, tank + th - 4, 5, 12, ink::DRESS);
+        k.p.box(PLAY, u - R(w * 0.36) - 4, y - 10, R(w * 0.72) + 8, 12, ink::DRESS).box(PLAY, u - 8, y - 32, 16, 30, ink::FLAKE);
+    } else {
+        for (const double a : {-0.36, -0.12, 0.12, 0.36}) k.p.line(PLAY, u + a * w * 1.15, y, u + a * w, tank + th, s.era == Era::Civic ? 6 : 5, s.era == Era::Civic ? ink::PALE : s.frame);
+        for (int v = tank + th + 30; v < y - 14; v += 36) k.p.box(REAR, u - R(w * 0.38), v, R(w * 0.76), 4, s.era == Era::Civic ? ink::PALE : s.frame);
+        if (s.era == Era::Concrete) for (int v = tank + th; v < y - 30; v += 36) k.p.line(REAR, u - w * 0.37, v, u + w * 0.37, v + 34, 1, ink::IRON).line(REAR, u + w * 0.37, v, u - w * 0.37, v + 34, 1, ink::IRON);
+    }
+    k.p.box(REAR, u - 4, tank + th, 8, y - tank - th, ink::BARE).box(REAR, u - 3, tank + th, 2, y - tank - th, ink::EDGE);
+    const P skin = s.era == Era::Masonry ? ink::RUST : s.era == Era::Civic ? ink::LIME : ink::BOARD;
+    k.p.box(PLAY, u - w / 2, tank, w, th, skin).clear(u - w / 2 + 6, tank + 6, w - 12, th - 12).box(REAR, u - w / 2 + 6, tank + 6, w - 12, th - 12, ink::SOOT);
+    if (k.land.s.water > 0) pour(k, u - w / 2 + 6, u + w / 2 - 6, tank + 16, tank + th - 6);
+    for (int v = tank + 10; v < tank + th - 4; v += 13) k.p.box(PLAY, u - w / 2 - 2, v, 8, 3, s.trim).box(PLAY, u + w / 2 - 6, v, 8, 3, s.trim);
+    k.p.box(PLAY, u - w / 2 - 6, tank + th - 2, w + 12, 5, s.cap).box(PLAY, u - w / 2 - 5, tank - 3, w + 10, 5, s.cap);
+    rail(k, REAR, u - w / 2 - 5, tank + th - 2, w + 10, 9);
+    if (s.era == Era::Concrete) k.p.box(PLAY, u - w / 2 + 8, tank - 8, w - 16, 5, s.roof); else k.p.poly(PLAY, {{u - w / 2 - 6.0, tank - 3.0}, {u + 0.0, tank - 34.0}, {u + w / 2 + 6.0, tank - 3.0}}, s.roof);
+    k.p.box(REAR, u - 1, tank - 58, 2, 28, ink::IRON).box(REAR, u - 2, tank - 60, 4, 3, ink::LRED);
+    ladder(k, REAR, u + w / 2 - 14, tank + th, y - tank - th);
+    footing(k, u - R(w * 0.36), y, 8, s.slab, s.plinth);
+    footing(k, u + R(w * 0.30), y, 8, s.slab, s.plinth);
+}
 void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
     if (!c.sees(t.x0 - 80, 0, t.len() + 160, kDepth)) return;
     const Kit k(land, t, c, !t.right);
@@ -81,6 +142,10 @@ void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
     service_main(k, riser, 30);
     shaft(k, riser, pump_floor + 8, main_level(land.s, t.right ? t.k : t.k + 1) - 34, 30, false);
 
+    int from = q.dam + 26, level = q.toe - 26;
+    if (q.form == 1) { aqueduct(k, q, r); from = q.dam + 10; level = q.head + 14; }
+    if (q.form == 2) { water_tower(k, q, last, r); from = q.dam + 14; level = q.toe - 10; }
+    if (q.form == 0) {
     // The dam. Upright to the water, sloped to the valley, hollow where somebody has to look at it.
     const int crest_w = 24, slope = R(q.height * 0.62), d = q.dam, base = q.toe + 16;
     const P body = s.era == Era::Masonry ? ink::DRESS : s.era == Era::Civic ? ink::PALE : ink::BOARD, heart = s.era == Era::Masonry ? ink::COBBLE : ink::CONC;
@@ -132,8 +197,8 @@ void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
         rail(k, REAR, a + w, q.crest - 4, d - a - w);
     }
     for (int u = d + crest_w + 20; u < d + crest_w + slope + 40; u += 52) lamp_post(k, u, q.crest - 1, 30);
-    // The conduit: one falling line from the dam to the pumps, seen wherever the ground is open.
-    int from = d + 26, level = q.toe - 26;
+    }
+    // The conduit: one falling line from the head to the pumps, seen wherever the ground is open.
     for (std::size_t i = 0; i < q.units.size(); ++i) {
         const auto& b = q.units[i];
         const int w = b.u1 - b.u0;
@@ -178,7 +243,7 @@ void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
             break;
         }
         case Unit::Well: {
-            const int y = b.deck + 14, h = b.bed + 8 - y + 34;
+            const int y = b.deck + 14, h = b.bed + 8 - y + (q.form == 2 && i == 0 ? 78 : 34);
             k.p.box(PLAY, b.u0 + 2, y - 8, inner1 - b.u0 + 4, h + 16, s.slab);
             vaults(k, b.u0 + 10, y, inner1 - b.u0 - 10, h, 46);
             pour(k, b.u0 + 10, inner1, y + h * 2 / 5, y + h);
@@ -213,6 +278,6 @@ void draw_waterworks(const Land& land, const Site& t, Canvas& c) {
         if (wet) k.p.box(REAR, q.river0, y + 2, 6, 22, ink::WATER);
         for (int u = q.river1 - 90; u < q.river1 + 30; u += 13) { Rng h = k.rng(5, u); const int bed = k.finished(u); k.p.arc(PLAY, u, bed, h.in(6, 13), h.in(5, 9), 0, h.chance(0.5) ? ink::FACET : ink::DEEP); }
         for (int u = q.river1; u < t.len(); u += 30) { Rng h = k.rng(6, u); if (gentle(land, k.x(u)) && h.chance(0.7)) tree(c, REAR, k.x(u), k.natural(u) + 2, h.in(50, 104), h.next(), ink::CHAR, ink::MOSSD, ink::MOSS); }
-        for (int u = 6; u < q.dam / 3; u += 30) { Rng h = k.rng(7, u); if (gentle(land, k.x(u)) && h.chance(0.7)) tree(c, REAR, k.x(u), k.natural(u) + 2, h.in(50, 110), h.next(), ink::CHAR, ink::MOSSD, ink::MOSS); }
+        for (int u = 6; u < (q.form == 0 ? q.dam / 3 : q.form == 2 ? q.dam - 70 : 0); u += 30) { Rng h = k.rng(7, u); if (gentle(land, k.x(u)) && h.chance(0.7)) tree(c, REAR, k.x(u), k.natural(u) + 2, h.in(50, 110), h.next(), ink::CHAR, ink::MOSSD, ink::MOSS); }
     }
 }

@@ -8,8 +8,8 @@ constexpr std::array<Suite, 4> kCover{{
         {ink::FACET, ink::DEEP, ink::DRESS, 0}, {ink::PEAT, ink::COALROCK, ink::EARTH, 7}, {ink::HEARTH, ink::CLAY, ink::MARBLE, 19}}},
     {{{ink::HEARTH, ink::COALROCK, ink::CLAY, 0}, {ink::COALROCK, ink::PEAT, ink::BASALT, 6}, {ink::FACET, ink::DEEP, ink::DRESS, 0}, {ink::PEAT, ink::COALROCK, ink::EARTH, 7},
         {ink::DEEP, ink::COALROCK, ink::FACET, 0}, {ink::EARTH, ink::COALROCK, ink::PEAT, 9}, {ink::HEARTH, ink::DEEP, ink::FACET, 21}}},
-    {{{ink::CHALK, ink::COALROCK, ink::COALROCK, 15}, {ink::MARBLE, ink::CLAY, ink::CHALK, 23}, {ink::CLAY, ink::HEARTH, ink::EARTH, 13}, {ink::EARTH, ink::PEAT, ink::DRESS, 0},
-        {ink::CHALK, ink::COALROCK, ink::COALROCK, 11}, {ink::HEARTH, ink::CLAY, ink::MARBLE, 19}, {ink::FACET, ink::DEEP, ink::DRESS, 0}}},
+    {{{ink::CHALK, ink::COALROCK, ink::COALROCK, 15}, {ink::CLAY, ink::HEARTH, ink::EARTH, 13}, {ink::FACET, ink::DEEP, ink::DRESS, 0}, {ink::MARBLE, ink::CLAY, ink::CHALK, 23},
+        {ink::EARTH, ink::PEAT, ink::DRESS, 0}, {ink::HEARTH, ink::CLAY, ink::MARBLE, 19}, {ink::PEAT, ink::COALROCK, ink::EARTH, 7}}},
     {{{ink::BASALT, ink::RUST, ink::DEEP, 0}, {ink::HEARTH, ink::COALROCK, ink::DEEP, 0}, {ink::EARTH, ink::RUST, ink::BASALT, 11}, {ink::PEAT, ink::COALROCK, ink::DEEP, 8},
         {ink::CLAY, ink::RUST, ink::BASALT, 9}, {ink::BASALT, ink::COALROCK, ink::DEEP, 0}, {ink::DEEP, ink::BASALT, ink::FACET, 0}}}}};
 constexpr std::array<Bed, 5> kDeep{{{ink::DEEP, ink::BASALT, ink::FACET, 0}, {ink::DEEP, ink::COALROCK, ink::FACET, 0}, {ink::BASALT, ink::COALROCK, ink::DEEP, 0},
@@ -53,7 +53,7 @@ P bed_paint(uint64_t seed, int x, int y) noexcept {
     const auto floor_ = [&](int q) { return q * pitch + (unit(hash(seed, q, deep, 42)) - 0.5) * pitch * 0.92; };
     if (s < floor_(i)) --i; else if (s >= floor_(i + 1)) ++i;
     const double in = s - floor_(i), left = floor_(i + 1) - s;
-    const Bed& bed = deep ? kDeep[hash(seed, i, 1, 43) % kDeep.size()] : kCover[hash(seed, 0, 0, 46) % kCover.size()][(static_cast<uint64_t>(fmod_(i, 7)) * 3 + hash(seed, fdiv(i, 7), 0, 43)) % 7];
+    const Bed& bed = deep ? kDeep[hash(seed, i, 1, 43) % kDeep.size()] : kCover[hash(seed, 0, 0, 46) % kCover.size()][static_cast<std::size_t>(fmod_(i * 3 + static_cast<int>(hash(seed, 0, 0, 43) % 7), 7))];
     if (left < 1.5) return bed.seam;
     if (bed.lamina > 0 && fmod_(I(in), bed.lamina) == bed.lamina - 1 && noise2(seed, x, i * 97.0 + I(in), 21, 1, 44) > -0.25) return bed.seam;
     if (noise2(seed, x, y, 7, 3.4, 45) > 0.86) return bed.fleck;
@@ -124,7 +124,7 @@ void draw_caves(const Land& land, Canvas& c) {
     const auto seed = land.s.seed;
     for (int j = fdiv(c.x0, 470) - 1; j * 470 < c.x0 + c.w + 200; ++j) {
         Rng r(hash(seed, j, 0, 190));
-        if (!r.chance(0.7)) continue;
+        if (!r.chance(0.6)) continue;
         const bool big = r.chance(0.35);
         const int cx = j * 470 + r.in(0, 330), rx = big ? r.in(170, 270) : r.in(46, 130), ry = big ? r.in(28, 40) : r.in(12, 26);
         cave(land, c, cx, r.in(936, 968), rx, ry);

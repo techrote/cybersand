@@ -1,7 +1,7 @@
 // A district dug, not stacked. In soil it is a box: piles first, then walls, struts and a roof slab that carries the street.
 // In rock it is a cavern: an arch, bolted, with pillars of rock left standing between one hall and the next.
 struct Cavern { int u0, u1, floor, height; Room use; };
-struct Dig { int street, box0, box1, box_top, box_floor, pit0, pit1, riser, deep; std::vector<Cavern> halls; bool open_pit; int form; };
+struct Dig { int street, box0, box1, box_top, box_floor, pit0, pit1, riser, deep; std::vector<Cavern> halls; bool open_pit, well; int form; };
 Dig dig_of(const Settings& s, const Site& t) {
     Rng r(hash(t.seed, 0, 0, 120));
     Dig q{};
@@ -11,20 +11,22 @@ Dig dig_of(const Settings& s, const Site& t) {
     q.box0 = R(L * r.range(0.13, 0.20)); q.box1 = R(L * r.range(0.66, 0.84));
     q.box_top = q.street + r.in(44, 58);
     q.box_floor = q.box_top + (q.form == 1 ? 104 : 148);
-    q.open_pit = r.chance(0.6);
+    q.open_pit = r.chance(0.5);
+    q.well = !q.open_pit;                                                              // finished districts have daylight instead of an open cut
     const int pw = r.in(120, 170);
     q.pit0 = r.chance(0.5) ? q.box1 - pw - 26 : q.box0 + 26; q.pit1 = q.pit0 + pw;
     q.riser = q.pit0 > L / 2 ? q.box0 + r.in(60, 120) : q.box1 - r.in(100, 160);
     const int n = q.form == 2 ? 1 : r.in(2, 3), span = R(L * 0.90) - R(L * 0.09), rock = 46;
     const int top = q.box_floor + 58, main = std::max(main_level(s, t.k), main_level(s, t.k + 1));
     q.deep = std::clamp(top + r.in(96, 124), top + 90, std::max(top + 90, main - 70));
+    const bool station = r.chance(0.5);
     const std::array<Room, 5> uses{Room::Turbine, Room::Engine, Room::Vats, Room::Boilers, Room::Pumps};
     int u = R(L * 0.09);
     const int start = r.in(0, 4);
     for (int i = 0; i < n; ++i) {
         const int w = (span - rock * (n - 1)) / n + (n > 1 ? r.in(-46, 46) * (i % 2 ? 1 : -1) / 1 : 0);
         const int a = n == 1 ? R(L * 0.24) : u, e = n == 1 ? R(L * 0.76) : std::min(R(L * 0.91), u + w);
-        q.halls.push_back({a, e, q.deep + (n == 1 ? 20 : 0), n == 1 ? 132 : r.in(84, 112), uses[static_cast<std::size_t>((start + i) % 5)]});
+        q.halls.push_back({a, e, q.deep + (n == 1 ? 20 : 0), n == 1 ? 132 : r.in(84, 112), station && i == n / 2 ? Room::Train : uses[static_cast<std::size_t>((start + i) % 5)]});
         u = e + rock;
     }
     return q;
@@ -96,7 +98,10 @@ void draw_buried(const Land& land, const Site& t, Canvas& c) {
         k.p.box(PLAY, q.box0, f == 0 ? y - h : y, bw, h, s.slab).box(PLAY, q.box0, f == 0 ? y - 2 : y, bw, 2, f == 0 ? s.trim : s.lip);
         if (f > 0 && f < floors) for (int u = q.box0 + 16; u < q.box1 - 10; u += 21) k.p.box(REAR, u, y + 7, 3, 4, s.frame);
     }
-    for (int u = q.box0 + 64; u < q.box1 - 40; u += 72) {                                                // columns in line from roof slab to pile cap
+    for (int u = q.box0 + 64, i = 0; u < q.box1 - 40; u += 72, ++i) {                                        // columns in line from roof slab to pile cap
+        // Every third one stands in Play and truly carries the street. The rest are seen behind it, so the floors stay open.
+        const bool real = i % 3 == 1 && (u + 9 < q.pit0 - 4 || u > q.pit1 + 4) && (u + 14 < q.riser - 6 || u > q.riser + 50);
+        if (real) for (int f = 0; f < floors; ++f) { const int y = q.box_top + f * fh; k.p.box(PLAY, u, y, 9, fh, s.frame).box(PLAY, u + 1, y, 2, fh, s.trim).box(PLAY, u - 4, y + (f ? 7 : 0), 17, 5, s.frame).box(PLAY, u - 3, y + fh - 4, 15, 4, s.plinth); }
         k.p.box(REAR, u, q.box_top, 9, q.box_floor - q.box_top, s.frame).box(REAR, u + 1, q.box_top, 2, q.box_floor - q.box_top, s.trim);
         for (int f = 0; f < floors; ++f) k.p.poly(REAR, {{u - 9.0, q.box_top + f * fh + (f ? 7.0 : 0.0)}, {u + 18.0, q.box_top + f * fh + (f ? 7.0 : 0.0)}, {u + 9.0, q.box_top + f * fh + 17.0}, {u + 0.0, q.box_top + f * fh + 17.0}}, s.frame);
         footing(k, u, q.box_floor + 13, 9, s.slab, s.plinth);
@@ -124,11 +129,28 @@ void draw_buried(const Land& land, const Site& t, Canvas& c) {
         k.p.line(REAR, m, q.street - 122, m + dir * (w * 0.75), q.street - 158, 4, ink::SIGNAL).line(REAR, m, q.street - 122, m - dir * 40, q.street - 122, 4, ink::SIGNAL).box(REAR, m - dir * 40 - 8, q.street - 124, 16, 14, ink::IRON);
         k.p.box(REAR, R(m + dir * (w * 0.74)), q.street - 156, 1, 176, ink::IRON).box(REAR, R(m + dir * (w * 0.74)) - 16, q.street + 20, 33, 5, ink::OXIDE);
     }
+    if (q.well) {
+        // A light well: the street opens, the floors stop at balconies, and bridges cross where people need to.
+        const int w = q.pit1 - q.pit0, top = q.street - 2, h = q.box_floor - top;
+        k.p.clear(q.pit0, top, w, h).box(REAR, q.pit0, top, w, h, s.dim).box(REAR, q.pit0, q.box_floor - 14, w, 14, s.dado);
+        k.p.box(PLAY, q.pit0 - 8, top - 1, 8, q.box_top - top, s.slab).box(PLAY, q.pit1, top - 1, 8, q.box_top - top, s.slab);
+        for (int u = q.pit0 + 9; u + 13 < q.pit1; u += 21) for (int f = 0; f < floors; ++f) k.p.box(REAR, u, q.box_top + f * fh + 9, 13, fh - 24, (u / 21 + f) % 3 ? ink::AMBER : ink::LIT).box(REAR, u + 6, q.box_top + f * fh + 9, 1, fh - 24, s.frame);
+        for (int f = 1; f < floors; ++f) {
+            const int y = q.box_top + f * fh;
+            k.p.box(PLAY, q.pit0, y, 15, 7, s.slab).box(PLAY, q.pit0, y, 15, 2, s.lip).box(PLAY, q.pit1 - 15, y, 15, 7, s.slab).box(PLAY, q.pit1 - 15, y, 15, 2, s.lip);
+            rail(k, REAR, q.pit0, y, 15); rail(k, REAR, q.pit1 - 15, y, 15);
+            if (f % 2) { k.p.box(PLAY, q.pit0 + 15, y, w - 30, 4, s.frame).box(PLAY, q.pit0 + 15, y, w - 30, 1, s.lip); rail(k, REAR, q.pit0 + 15, y, w - 30); truss(k, REAR, q.pit0 + 15, y + 4, w - 30, 9, 14, s.frame, s.brace); }
+        }
+        const double m = (q.pit0 + q.pit1) / 2.0;                                                    // the roof that keeps the rain out of it
+        k.p.arc(PLAY, m, top, w / 2.0 + 8, 40, 4, s.frame, -1, 0).arc(REAR, m, top, w / 2.0 + 4, 36, 0, ink::FLUTE, -1, 0);
+        for (int i = 1; i < 8; ++i) { const double a = -1 + i / 4.0; k.p.line(REAR, m + a * (w / 2.0), top, m + a * (w / 2.0) * 0.9, top - 36 * std::sqrt(1 - a * a * 0.96), 2, s.frame); }
+        k.p.box(PLAY, q.pit0 - 12, top - 6, 14, 8, s.trim).box(PLAY, q.pit1 - 2, top - 6, 14, 8, s.trim);
+    }
     // Between the street and the roof: what every old street carries, each pipe in its own trench.
     for (int u = a0 + 30; u < a1 - 30; ) {
         Rng h = k.rng(2, u);
         const int kind = h.in(0, 3), y = q.street + h.in(24, 34);
-        const bool clash = (q.open_pit && u > q.pit0 - 34 && u < q.pit1 + 34) || std::abs(u - q.riser - 19) < 48;
+        const bool clash = (u > q.pit0 - 34 && u < q.pit1 + 34) || std::abs(u - q.riser - 19) < 48;
         if (!clash) {
             k.p.poly(PLAY, {{u - 22.0, q.street + 9.0}, {u + 22.0, q.street + 9.0}, {u + 16.0, y + 13.0}, {u - 16.0, y + 13.0}}, ink::EARTH).box(PLAY, u - 15, y + 8, 30, 6, ink::GABION);
             const auto bore = [&](double x, double yy, double rx, double ry, P lining, P behind_) { k.p.arc(PLAY, x, yy, rx + 3, ry + 3, 0, lining).arc(PLAY, x, yy, rx, ry, 0, 0).arc(REAR, x, yy, rx, ry, 0, behind_); };
@@ -141,9 +163,11 @@ void draw_buried(const Land& land, const Site& t, Canvas& c) {
     }
     // The street and the little that shows of all this above it.
     k.p.box(PLAY, a0, q.street, a1 - a0, 4, ink::ASPHALT).box(PLAY, a0, q.street + 4, a1 - a0, 5, ink::COBBLE);
-    if (q.open_pit) k.p.clear(q.pit0, q.street, q.pit1 - q.pit0, 9);
+    k.p.clear(q.pit0, q.street, q.pit1 - q.pit0, 9);
     shaft(k, q.riser, q.street, main_level(land.s, t.right ? t.k : t.k + 1) - 34, 38, true);
-    for (int f = 0; f < floors; ++f) k.p.clear(q.riser - 6, q.box_top + (f + 1) * fh - 30, 50, 30);
+    // The shaft opens towards the longer floor. Its other wall is unbroken: with the columns it is the core that holds the box up.
+    const bool open_left = q.riser - q.box0 > q.box1 - q.riser;
+    for (int f = 0; f < floors; ++f) k.p.clear(open_left ? q.riser - 6 : q.riser + 37, q.box_top + (f + 1) * fh - 30, 7, 30);
     for (const auto& h : q.halls) if (h.u0 < q.riser + 30 && h.u1 > q.riser + 8) k.p.clear(q.riser - 6, h.floor - 32, 50, 32); else if (std::min(std::abs(h.u0 - q.riser), std::abs(h.u1 - q.riser)) < 200) {
         if (h.u0 > q.riser) gallery(k, q.riser + 38, h.u0 + 2, h.floor, 34, false, 3); else gallery(k, h.u1 - 2, q.riser, h.floor, 34, false, 4);
     }
@@ -161,7 +185,7 @@ void draw_buried(const Land& land, const Site& t, Canvas& c) {
     for (int u = a0 + 26; u < a1 - 60; ) {
         Rng h = k.rng(3, u);
         const int w = h.in(92, 196);
-        const bool clash = (q.open_pit && u + w > q.pit0 - 52 && u < q.pit1 + 52) || (u + w > q.riser - 34 && u < q.riser + 74) || u + w > a1 - 20;
+        const bool clash = (u + w > q.pit0 - 52 && u < q.pit1 + 52) || (u + w > q.riser - 34 && u < q.riser + 74) || u + w > a1 - 20;
         if (!clash && h.chance(0.86)) {
             Block b{};
             b.u = u; b.w = w; b.floor = q.street; b.storeys = std::clamp(5 - std::abs(u + w / 2 - q.riser) / 150 + h.in(-1, 1), 1, 6); b.height = h.in(40, 48); if (h.chance(0.25) && b.storeys > 2) b.hall = 2; b.bay = h.in(30, 40); b.footings = false;

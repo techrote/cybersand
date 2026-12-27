@@ -66,7 +66,7 @@ void draw_hillside(const Land& land, const Site& t, Canvas& c) {
         Rng h = k.rng(2, i);
         const int crest = s.era == Era::Masonry ? 14 : 10;                       // room for the wall that starts the next bench
         int gap = 0, bw = w - crest - h.in(6, 18);
-        if (q.form == 1) { bw = R(bw * h.range(0.55, 0.78)); gap = h.chance(0.7) ? 0 : h.in(30, 60); if (gap + bw > w - crest) gap = 0; }
+        if (q.form == 1) { bw = R(bw * h.range(0.66, 0.92)); gap = h.chance(0.7) ? 0 : h.in(30, 60); if (gap + bw > w - crest) gap = 0; }
         if (bw < 70) bw = std::max(50, w - crest - 8);
         Block k1{};
         k1.u = b.u0 + gap; k1.w = bw; k1.floor = b.y; k1.bay = h.in(34, 46);
