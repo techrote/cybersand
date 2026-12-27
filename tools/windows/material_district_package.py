@@ -1,0 +1,161 @@
+"""Stage the Material District Windows evaluator from HEAD with Python 3.12+."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[2]
+EDITOR = "b2ca888d5115a6cedee564764a2ee494a625f2ec2edbabd010fe33c9a88a6bf8"
+PLAYER = "c42eb5d17f683eb8bcd52c19a9f36ebf811b1788623878d5276a7d9ffc09f95c"
+RAPIER = "8643a3178a1eb6ff66e298f4792d6b0db0811e0a7b5f6c4c277fc578b1bffd22"
+NATIVE = "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll"
+PHYSICS = "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll"
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def checked(path, expected):
+    if digest(path) != expected:
+        raise ValueError(f"unexpected content or missing LFS checkout: {path}")
+    return path
+
+
+def archive(rev, dest):
+    entries = ["godot", "native/include/cybersand/material.hpp",
+               "LICENSE_STATUS.md", "THIRD_PARTY_NOTICES.md", "tools/windows/material_district_native.json",
+               "tools/windows/material_district_native.py", "docs/operations/material-district.md",
+               "tools/worlds/*.py", "tools/material_finish/*.py", "tools/exemplar_maps/*.py",
+               "tools/reaction_atlas/*.py"]
+    with subprocess.Popen(["git", "archive", rev, "--", *entries], cwd=ROOT,
+                          stdout=subprocess.PIPE) as proc:
+        with tarfile.open(fileobj=proc.stdout, mode="r|") as files:
+            for entry in files:
+                if not entry.isfile() or entry.name.endswith(('.dll', '.so', '.wasm', '.dylib', '.a', '.lib')):
+                    continue
+                files.extract(entry, dest, filter='data')
+        if proc.wait():
+            raise RuntimeError("git archive failed")
+
+
+def launchers(base, rev):
+    template = r"""@echo off
+setlocal DisableDelayedExpansion
+for /f "tokens=1 delims==" %%E in ('set CYBERSAND_ 2^>nul') do set "%%E="
+set "GAME=%~dp0player\godot"
+set "PROFILE=%~dp0Profile"
+for %%D in (Data Local Temp) do if not exist "%PROFILE%\%%D" mkdir "%PROFILE%\%%D"
+set "APPDATA=%PROFILE%\Data"
+set "LOCALAPPDATA=%PROFILE%\Local"
+set "TEMP=%PROFILE%\Temp"
+set "TMP=%TEMP%"
+set "CYBERSAND_SOURCE_REVISION=@REV@"
+set "CYBERSAND_MATERIAL_PUBLICATION=blit"
+start "" /D "%GAME%" "%GAME%\Workbench.exe" --windowed --resolution 1600x900 --log-file "%PROFILE%\game-%RANDOM%-%RANDOM%.log"@OPTIONS@
+"""
+    shortcuts = {"1 Workbench": "", "5 Compatibility": " --rendering-method gl_compatibility --rendering-driver opengl3"}
+    for name, world in [("2 Saltline", "district"), ("3 Tide Mill", "tidemill"), ("4 Assay Hall", "assay")]:
+        shortcuts[name] = " -- --workbench --desk --pilot-by-instance --lighting --panorama --map=" + world
+        shortcuts[name] += " --breakable" if world == "tidemill" else " --independent-simulation"
+    for name, opts in shortcuts.items():
+        (base/(name+".cmd")).write_text(template.replace("@REV@", rev).replace("@OPTIONS@", opts),
+                                        encoding="ascii", newline="\r\n")
+
+
+def prepare(editor, project, folder, rev):
+    with tempfile.TemporaryDirectory() as temp:
+        env = {k: v for k, v in os.environ.items() if not k.startswith('CYBERSAND_')}
+        env.update(APPDATA=temp, LOCALAPPDATA=temp, CYBERSAND_SOURCE_REVISION=rev)
+
+        def godot(*args):
+            run = subprocess.run([editor, "--headless", "--audio-driver", "Dummy", "--path", project,
+                                  *args], env=env, capture_output=True, text=True, errors="replace", timeout=300)
+            log = run.stdout + run.stderr
+            if run.returncode or "SCRIPT ERROR" in log or "Parse Error" in log:
+                raise RuntimeError(log[-2500:])
+
+        godot("--editor", "--quit")
+        notices = Path(temp)/"notices.gd"
+        notices.write_text('''extends SceneTree
+func _initialize() -> void:
+	var out := FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE)
+	out.store_line(Engine.get_license_text())
+	out.store_line(JSON.stringify(Engine.get_copyright_info(),"  "))
+	out.store_line(JSON.stringify(Engine.get_license_info(),"  "))
+	out.close()
+	quit()
+''', encoding='utf8')
+        godot("-s", notices, "--", folder/"Godot notices.txt")
+        if not (folder/"Godot notices.txt").is_file():
+            raise ValueError('Godot license unavailable')
+    cache = project/'.godot'
+    for path in cache.iterdir():
+        if path.name in {"extension_list.cfg", "global_script_class_cache.cfg", "uid_cache.bin",
+                         "imported", ".gdignore"}:
+            continue
+        if path.is_dir():
+            shutil.rmtree(path)
+        else:
+            path.unlink()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--player", required=True, type=Path)
+    parser.add_argument("--editor", required=True, type=Path)
+    parser.add_argument("--destination", required=True, type=Path)
+    parser.add_argument("--zip", action="store_true")
+    args = parser.parse_args()
+    rev = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    dest = args.destination.resolve()
+    dest.mkdir(parents=True, exist_ok=False)
+    base = dest/"Evaluator"
+    player = base/"player"
+    player.mkdir(parents=True)
+    archive(rev, player)
+    game = player/"godot"
+    native = player/NATIVE
+    rapier = player/PHYSICS
+    for target in (native, rapier):
+        target.parent.mkdir(exist_ok=True, parents=True)
+    shutil.copyfile(ROOT/NATIVE, native)
+    shutil.copyfile(checked(ROOT/PHYSICS, RAPIER), rapier)
+    receipt = base/"native.json"
+    helper = Path("tools/windows/material_district_native.py")
+    for path in [helper, helper.with_suffix(".json")]:
+        if (player/path).read_text("utf8") != (ROOT/path).read_text("utf8"):
+            raise ValueError(f'local verifier differs from {rev}')
+    subprocess.run([sys.executable, ROOT/helper, "--revision", rev, "--receipt", receipt,
+                    "verify", "--dll", native], cwd=ROOT, check=True)
+    shutil.copyfile(checked(args.player, PLAYER), game/"Workbench.exe")
+    prepare(checked(args.editor, EDITOR), game, base, rev)
+    launchers(base, rev)
+    guide = (player/"docs/operations/material-district.md").read_text('utf8').split('---', 2)[-1]
+    (base/'START HERE.md').write_text(guide.lstrip() + f"\nSource revision \x60{rev}\x60.\n", encoding='utf8')
+    files = {p.relative_to(base).as_posix(): digest(p) for p in sorted(base.rglob('*')) if p.is_file()}
+    manifest = dict(source=rev, native=digest(native), rapier=digest(rapier), engine=PLAYER, editor=EDITOR,
+                    renderer="Vulkan Forward+", files=files)
+    (base/"binding.json").write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf8")
+    if args.zip:
+        path = dest/f"MaterialDistrict-{rev[:10]}.zip"
+        with zipfile.ZipFile(path, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=5) as z:
+            for name in [*files, "binding.json"]:
+                z.write(base/name, "Evaluator/"+name)
+        with zipfile.ZipFile(path) as z:
+            for name, expected in files.items():
+                if hashlib.sha256(z.read("Evaluator/"+name)).hexdigest() != expected:
+                    raise RuntimeError(name)
+        (dest/(path.name+".sha256")).write_text(digest(path)+"  "+path.name+"\n", encoding='ascii')
+    print(f"{rev}  {base}  {len(files)} files")
+
+
+if __name__ == "__main__":
+    main()
