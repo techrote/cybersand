@@ -1177,20 +1177,22 @@ private:
     std::uint32_t growth_pace_ = 0;
     std::uint32_t wave_settle_after_ = 0;
     static constexpr std::int32_t kSettleDampShift = 8, kSettleStick = 2048, kSettleHead = 8, kSettleLidShift = 4;
-    std::array<std::uint8_t, kMaterialCapacity> may_run_{}; // By material, renewed every tick.
+    // These inline tick tables are indexed only by admitted cell IDs. Unassigned
+    // capacity needs neither stack space in each World nor a per-tick probe.
+    std::array<std::uint8_t, kMaterialDefinitions.size()> may_run_{}; // By material, renewed every tick.
     // Most loose cells find nothing to do when they are visited. For the materials whose rule
     // is only to fall, rise, spread and answer what touches them, that can be read off the
     // cells around: see at_rest(). One table for each such material the World holds, renewed
     // every tick, says of every neighbour whether it is quiet (1), holds from below (2) or
     // from above (4), and is there at all (8). `rest_slot_`: which table, or none.
     struct RestTable {
-        std::array<std::uint8_t, kMaterialCapacity> beside{};
+        std::array<std::uint8_t, kMaterialDefinitions.size()> beside{};
         std::uint8_t above = 0, side = 0, below = 0; // what is needed of each
         std::int16_t state_b = -1;                   // the only one it may have, or any
     };
     static constexpr std::size_t kRestTables = 24;
     std::array<RestTable, kRestTables> rest_tables_{};
-    std::array<std::uint8_t, kMaterialCapacity> rest_slot_{};
+    std::array<std::uint8_t, kMaterialDefinitions.size()> rest_slot_{};
     void renew_rest_tables() noexcept;
     [[nodiscard]] bool at_rest(const RestTable& table, const Chunk& chunk, std::int32_t local_x, std::int32_t local_y,
         std::int64_t world_x, std::int64_t world_y) const noexcept;

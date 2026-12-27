@@ -2310,16 +2310,22 @@ void test_building_level_snapshot_round_trip() {
     // Put the bad value at the end so validation must inspect the entire
     // payload before a replacement World can be constructed.
     const auto last_cell = bytes.size() - cybersand::demo::kCellBytes;
-    for (const auto invalid_id : std::array<std::uint8_t, 2>{10U, 255U}) {
-        bytes[last_cell] = invalid_id;
-        bool rejected = false;
-        try {
-            (void)cybersand::demo::reconstruct(config, bytes);
-        } catch (const std::invalid_argument&) {
-            rejected = true;
-        }
-        require(rejected, "CYSD1 reconstruction accepted an invalid material byte");
+    bytes[last_cell] = 10U;
+    bool rejected = false;
+    try {
+        (void)cybersand::demo::reconstruct(config, bytes);
+    } catch (const std::invalid_argument&) {
+        rejected = true;
     }
+    require(rejected, "CYSD1 reconstruction accepted the reserved material byte");
+    bytes[last_cell] = 255U;
+    auto edge = cybersand::demo::reconstruct(config, bytes);
+    require(edge->get(1023, 1023) == Material::SandCast, "CYSD1 lost the last representable identity");
+    edge->set(0, 0, Material::BoilerScale);
+    rejected = false;
+    try { cybersand::demo::copy_level(*edge, bytes); }
+    catch (const std::invalid_argument&) { rejected = true; }
+    require(rejected, "CYSD1 narrowed stock 256 to Empty instead of refusing export");
 }
 
 void test_building_transport_schema_bounds() {
@@ -2414,6 +2420,10 @@ void test_building_contact_boundaries_and_worker_parity() {
 }  // namespace
 
 void test_physics_diagnostics_observational() {
+    constexpr auto conversion_key = cybersand::PhysicsEvent::Conversion;
+    static_assert(cybersand::physics_event_key(conversion_key, 45, 0, 0, 0) == 0x032D0004U);
+    static_assert(cybersand::physics_event_key(conversion_key, 301, 0, 0, 0) == 0x032D0014U);
+    static_assert(cybersand::physics_event_key(conversion_key, 45, 256, 0, 0) == 0x032D0044U);
     cybersand::WorldConfig base;
     base.parallel_job_threshold = 1;
     base.active_core_capacity = 1024;

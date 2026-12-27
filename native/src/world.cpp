@@ -1702,8 +1702,9 @@ const PhysicsTotals* World::physics_diagnostics() const noexcept { return physic
 void World::record_physics(PhysicsEvent kind, Material source, Material target,
     std::int64_t dx, std::int64_t dy, JobEffects* effects, std::uint64_t count) noexcept {
     if (physics_totals_ == nullptr || !physics_counting_) return;
-    const auto key = physics_event_key(kind, static_cast<std::uint8_t>(source),
-                                     static_cast<std::uint8_t>(target), dx, dy);
+    static_assert(kMaterialCapacity <= 1024U);
+    const auto key = physics_event_key(kind, static_cast<std::uint16_t>(source),
+                                     static_cast<std::uint16_t>(target), dx, dy);
     if (effects != nullptr) effects->physics->add(key, count);
     else physics_totals_->add(key, count);
 }
@@ -2709,9 +2710,6 @@ bool World::set_cell_state(std::int64_t x, std::int64_t y, Material material,
         behaviour_slots_[static_cast<std::uint16_t>(material)] == kNoBehaviour && absorption_wetness(state_a_value) != 0U &&
         absorption_profile_for_slot(material, absorption_slot(state_a_value)) == nullptr) return false;
     if (tick_failed_) return false;
-    if (!valid_material(static_cast<std::uint16_t>(material))) {
-        throw std::invalid_argument("invalid material identifier");
-    }
     if (material != Material::Empty && obstacle_at(x, y) != 0U) return false;
     if (material == Material::Water && state_a_value == 0U) {
         if (find_chunk(address(x, y).chunk) == nullptr) return false;
@@ -6064,11 +6062,11 @@ void World::renew_rest_tables() noexcept {
             const bool empty = other == Material::Empty;
             const bool quiet = !is_hot(other) && other != Material::MoltenGlass && other != Material::Hearthstone &&
                 other != Material::QuartzCrystal && !may_pair_react(material, other);
-            table.beside[n] = static_cast<std::uint16_t>((quiet ? kQuiet : 0U) | (empty ? 0U : kThere) |
+            table.beside[n] = static_cast<std::uint8_t>((quiet ? kQuiet : 0U) | (empty ? 0U : kThere) |
                 (!empty && !material_audition_can_density_exchange(material, other, 1) ? kHolds : 0U) |
                 (!empty && !material_audition_can_density_exchange(material, other, -1) ? kLids : 0U));
         }
-        rest_slot_[m] = static_cast<std::uint16_t>(++used);
+        rest_slot_[m] = static_cast<std::uint8_t>(++used);
     }
 }
 
