@@ -12,7 +12,7 @@ const FOLDER := "res://data/exemplar_maps"
 const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 # Curated maps choose their own starting physics. Ordinary editable starts and
 # Again still use the live Breakable choice. Never infer a mode from a title.
-const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall",
+const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl"]
 const MAPS := [
@@ -38,6 +38,8 @@ const MAPS := [
 	["stress4","The Last City 4 · ObjectShard stress test","4096 × 1536, ten towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
 	["stress5","The Last City 5 · ObjectShard stress test","4096 × 2048, ten towers and the largest canvas there is. Made to come down all at once: turn Breakable on and take the legs off everything."],
 	["acidfall","The Last City 5 · acid cascade","The two green rooftop domes hold 33,216 cells of Acid. Press P with Breakable on and watch it eat down through both towers."],
+	["quenchbay","Caldera Works · quench bay","Two water tanks over the melt. Blast the orange plug at 1220,822 with radius 6 for a splash, or 1331,823 for a long pour. Then break the crust."],
+	["shutter","Meridian XL · projector and shutter","A shutter hangs in a cyan beam. Blast its orange hanger at 1804,573 with radius 4. The warm lamp beyond it stays as it is."],
 	["arsenal","The Arsenal · breakable","A mountain with a weapons works inside it: foundry, assembly line, laboratory tower, a rail range on the ridge and three rockets in the rock. Best with Lighting on."],
 	["hydrofarm","The Hydrofarm Bunkers · breakable","Four levels of glowing raceways under a dead hill, a lift shaft through the middle, and a reservoir behind one wall. Best with Lighting on."],
 	["smartlab","The Smart-Material Lab · breakable","A white tower round a glass atrium with something hung in the middle of it. Test ranges, clean rooms and four sealed vaults. Best with Lighting on."],
@@ -59,16 +61,30 @@ const MAPS := [
 	["nullgarden","Null Garden · Afterimage","Run, slide and bullet-jump through a flooded biology lab that comes apart behind you."],
 ]
 
-## A variant is a stock map with some closed vessels filled, kept as the fills alone. The stock file is
-## read and never written; the result is an ordinary editable start of its own name.
+## A variant is a stock map with some closed vessels filled, some rectangles stamped on it and lights and
+## backdrops of its own, kept as those alone. The stock file is read and never written; the result is an
+## ordinary editable start of its own name. See tools/exemplar_maps/variants.py.
 static func _variant(row: Dictionary) -> Dictionary:
 	var base := str(row.get("based_on",""))
-	if not base.is_valid_identifier() or int(row.get("version",0)) != 1 or not row.get("fills") is Array: return {"error":"That map variant is missing or from another version."}
+	if not base.replace("-","_").is_valid_identifier() or int(row.get("version",0)) != 1 or not row.get("fills",[]) is Array or not row.get("stamps",[]) is Array: return {"error":"That map variant is missing or from another version."}
 	var map := read(base)
 	if map.has("error"): return map
 	var extent := Vector2i(int(map.extent[0]),int(map.extent[1]))
 	var cells: PackedByteArray = map.baseline.cells
-	for fill: Dictionary in row.fills:
+	for stamp: Array in row.get("stamps",[]):
+		if stamp.size() != 5 or not CyberMaterialFinish.valid_value(int(stamp[4])): return {"error":"That map variant has a damaged stamp."}
+		var area := Rect2i(int(stamp[0]),int(stamp[1]),int(stamp[2]),int(stamp[3]))
+		if not area.has_area() or not Rect2i(Vector2i.ZERO,extent).encloses(area): return {"error":"That map variant stamps outside the map."}
+		var value := int(stamp[4])
+		for y: int in range(area.position.y,area.end.y):
+			for at: int in range((y*extent.x+area.position.x)*3,(y*extent.x+area.end.x)*3,3):
+				cells[at] = value & 255
+				cells[at+1] = (value >> 8) & 255
+				cells[at+2] = (value >> 16) & 255
+	for id: String in row.get("rear",{}):
+		if not map.planes.has(id): return {"error":"That map variant names an unknown layer."}
+		map.planes[id].append_array(row.rear[id])
+	for fill: Dictionary in row.get("fills",[]):
 		var material := int(fill.material)
 		if not preload("res://scripts/art_batch_plan.gd").valid_material(material): return {"error":"That map variant names an unknown material."}
 		var box := Rect2i(int(fill.bounds[0]),int(fill.bounds[1]),int(fill.bounds[2]),int(fill.bounds[3]))
@@ -93,7 +109,7 @@ static func _variant(row: Dictionary) -> Dictionary:
 	map.baseline.cells = cells
 	map.baseline.sha256 = preload("res://scripts/workbench_material_baseline.gd").GeneratedMaps.digest(cells)
 	map.cells = cells
-	for key: String in ["id","title","about"]: map[key] = row[key]
+	for key: String in ["id","title","about","lights","backdrops","lighting","view","keep_walls"]: if row.has(key): map[key] = row[key]
 	return map
 
 
@@ -154,6 +170,7 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	document.presentation.enabled = true
 	if row.has("keep_walls"): document.presentation.keep_walls = row.keep_walls.duplicate(true)
 	document.presentation.parallax_strength = float(row.parallax)
+	for key: String in ["lights","backdrops"]: if row.has(key): document.presentation[key] = row[key].duplicate(true)
 	document.presentation.fog_strength = float(row.fog)
 	Document.FarBitmap.for_site(document,row.get("gen_places",{}))
 	# Dressing sits exactly on the Play grid, so rails and ladders stay with their floors.

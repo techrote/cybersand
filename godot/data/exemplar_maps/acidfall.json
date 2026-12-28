@@ -1,38 +1,43 @@
-{
- "format": "cybersand-exemplar-map-variant",
- "version": 1,
- "id": "acidfall",
- "based_on": "stress5",
- "title": "The Last City 5 · acid cascade",
- "about": "Both green rooftop domes hold Acid, 33,216 cells in all. Turn Breakable on and let it eat through the towers.",
- "fills": [
-  {
-   "material": 12,
-   "at": [
-    1476,
-    1005
-   ],
-   "bounds": [
-    1385,
-    950,
-    193,
-    108
-   ],
-   "cells": 16270
-  },
-  {
-   "material": 12,
-   "at": [
-    3420,
-    668
-   ],
-   "bounds": [
-    3311,
-    614,
-    201,
-    108
-   ],
-   "cells": 16946
-  }
- ]
-}
+{"format":"cybersand-exemplar-map-variant",
+ "version":1,
+ "id":"acidfall",
+ "based_on":"stress5",
+ "title":"The Last City 5 · acid cascade",
+ "fills":[{"material":12,
+ "at":[1476,1005],
+ "bounds":[1385,950,193,108],
+ "cells":16270},{"material":12,
+ "at":[3420,668],
+ "bounds":[3311,614,201,108],
+ "cells":16946}],
+ "about":"The two green rooftop domes hold 33,216 cells of Acid. Press P with Breakable on and watch it eat down through both towers.",
+ "lights":[{"kind":"key",
+ "name":"Moon",
+ "on":true,
+ "at":[2048,40],
+ "aim":68.0,
+ "spread":50.0,
+ "reach":360.0,
+ "falloff":0.8,
+ "soft":0.35,
+ "strength":0.45,
+ "colour":"9fb6ff",
+ "pattern":"none",
+ "scale":1.0,
+ "drift":0.0,
+ "length":64.0,
+ "shadows":true,
+ "mounted":false}],
+ "backdrops":[{"kind":"city3d",
+ "on":true,
+ "front_of":"background",
+ "colour":"1c2338",
+ "source":"skyline",
+ "seed":5,
+ "depth":0.75,
+ "opacity":1.0,
+ "parallax":1.0,
+ "scale":1.0,
+ "height":0.0,
+ "density":0.6,
+ "drift":0.2}]}

@@ -3699,16 +3699,20 @@ vec4 look_colour(int row, int material_id, float condition, vec2 pixel, ivec4 ne
 		colour.rgb = mix(colour.rgb, live.rgb * (0.86 + tone * 0.14), amount * 0.85);
 		colour.rgb += live.rgb * live.a * amount * 0.55;
 	}
-	if (material_id == 325) {
-		// Powered Louvre: the slats turn and gaps open between them.
-		float gap = step(mod(pixel.y, 4.0) + 0.5, condition * 3.0);
-		colour.rgb *= mix(1.0, 0.42, gap);
-		colour.a = mix(1.0, 0.16, gap);
-	} else if (material_id == 326) {
-		// Shade Glass: nearly clear when idle, almost black when driven.
-		colour.rgb *= mix(1.0, 0.30, condition);
-		colour.a = mix(0.50, 0.97, condition);
-	} else if (material_id >= 310 && material_id < 318) {
+	if (material_id >= 318) {
+		if (material_id == 325) {
+			// Powered Louvre: the slats turn and gaps open between them.
+			float gap = step(mod(pixel.y, 4.0) + 0.5, condition * 3.0);
+			colour.rgb *= mix(1.0, 0.42, gap);
+			colour.a = mix(1.0, 0.16, gap);
+		} else if (material_id == 326) {
+			// Shade Glass: nearly clear when idle, almost black when driven.
+			colour.rgb *= mix(1.0, 0.30, condition);
+			colour.a = mix(0.50, 0.97, condition);
+		}
+		return colour;
+	}
+	if (material_id >= 310) {
 		if (material_id == 310 && row == material_id) colour.a = 0.62;
 		if (material_id == 315) colour.a = 0.81;
 		if (material_id == 312 || material_id == 314) {

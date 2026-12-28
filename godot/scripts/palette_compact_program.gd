@@ -7,7 +7,7 @@ extends RefCounted
 ## removed. Literal rewrites fail closed if their expected source changes.
 const Domain = preload("res://scripts/palette_material_domain_variant.gd")
 const CONSTRUCTION := "compact-v1"
-const DOMAIN30_SHA256 := "7f721233104dc1c9e588c23bdd440407c6a94c624a7e0412c50375900095f63e"
+const DOMAIN30_SHA256 := "4d400b55c1080f1c23c5e90a11c314117c34317588791d7215b83ae272051c31"
 const REWRITES: Array = [
 	["", "bool local_finish_only = material_id >= 132 && material_id <= 197;", "bool local_finish_only = false;"],
 	["apply_material_flair", "\tif (material_id >= 167 && material_id <= 197) {\n\t\tcolour = apply_megaflora_finish(colour, material_id, pixel, condition);\n\t} else\n\tif (material_id >= 161 && material_id <= 166) {\n\t\tcolour = apply_laboratory_finish(colour, material_id, pixel, condition);\n\t} else\n\tif (material_id >= 132 && material_id <= 149) {\n\t\tcolour = apply_exotic_material_finish(colour, material_id, pixel, condition);\n\t} else\n\tif (material_id >= 150 && material_id <= 160) {\n\t\tcolour = apply_living_material_finish(colour, material_id, pixel, condition);\n\t} else\n", ""],

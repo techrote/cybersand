@@ -14,11 +14,11 @@ const PaletteSelector = preload("res://scripts/palette_shader_selector.gd")
 const PALETTE_PROGRAMS := [
 	# Stock 318..328 joins the state looks, with louvre slats and shade glass (28 December 2026).
 	# apply_vapour_trail is unchanged from district.
-	"2005f702211f43f6cd879e478001d6b60b85cb4bb7dd395a1ad4330459eb1c2a", # reaction canonical
-	"42acd54ff9c4adc46c373b9cd18c6f6de83b0a194a7a5b262cc34e7680de3c2b", # reaction angle_literal
-	"a37f982ce922462bb15e45259eeff834c73493596848e32287ad487f82d0544b", # reaction angle_full_history_literal
-	"1b179d10b3b826a6ccbc62e4b31d670d699b5fbd553c4b11dd0ac6fb646cab38", # reaction angle_006a
-	"71d00a23e50abe490177128133498afa85a1da484ba59606056d92b65900fb65", # reaction angle_full_history_006a
+	"b642c0cad45649f5717975d4874ca3adb8eec50658f0b0d865b9208accfe8476", # reaction canonical
+	"409f334f24f82d4e1cc6320583a09817a3d47acb60392db3272e95c5468524d0", # reaction angle_literal
+	"9d611efcfc93add82aa787da965087e7902424dd254bacb28ed2aaa5fea0b0ee", # reaction angle_full_history_literal
+	"ee619651ade756387b9509cb376fb4f77b0cbeb0accbb3365c108520914913de", # reaction angle_006a
+	"260b32f4b5ddca1366c931419bfdc85fa65961ce520f0d889de0e047d4fd3289", # reaction angle_full_history_006a
 	# Material District decodes the full material ID and adds finish families.
 	# The complete apply_vapour_trail function is unchanged from rubble.
 	"05fc00e3352d2879c24481faf194dfffab0330b9078089d912686daf6e3906c1", # district canonical
