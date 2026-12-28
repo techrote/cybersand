@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "frozen_date": "2026-12-28",
+  "purpose": "Additional Workbench questions for the Destruction at Scale candidate.",
+  "questions": [
+    {
+      "id": "DS-001",
+      "query": "Why did the neighboring bay lose its east deck after cutting the west post and how soon should the full span move?",
+      "canonical": ["operations/destruction-at-scale.md", "operations/breakable-worlds.md"],
+      "facts": ["Several stressed joints failed along one load path.", "Cutting every post releases one body at +1 with motion by +5."],
+      "sources": ["../godot/tests/test_workbench_destruction_bays.gd", "../native/include/cybersand/object_shard_strain.hpp"]
+    },
+    {
+      "id": "DS-002",
+      "query": "When does a moving loose slab outside the camera require another fixture shadow row after a shutter blast?",
+      "canonical": ["operations/materials-reactions-light.md", "operations/destruction-at-scale.md"],
+      "facts": ["The old and new silhouette bounds can affect any light whose rays touch them.", "Mount checks are independent of whether the fixture traces shadows."],
+      "sources": ["../godot/scripts/light_fixtures.gd", "../godot/tests/test_light_fixtures_render.gd"]
+    },
+    {
+      "id": "DS-003",
+      "query": "How do I repeat a lit Last City acidfall comparison on DevRig and separate it from the whole map fallback?",
+      "canonical": ["operations/destruction-at-scale.md"],
+      "facts": ["Measure both.cmd records each case.", "The lit eastern dome uses 1460 by 882 cells. The whole map exceeds the lighting limit."],
+      "sources": ["../tools/destruction/capture.gd"]
+    }
+  ]
+}

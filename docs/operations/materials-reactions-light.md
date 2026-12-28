@@ -39,6 +39,26 @@ light as it opens. Shade Glass and coloured panes tint what goes through. A scen
 ray maps. Each light that is on takes one, and a strip two more while there is room: with more than that, the later strips
 are drawn from their middle at the same brightness, and the dock marks them "one point". No light is left out.
 
+### Which shadow rows change?
+
+A slot reserves capacity. A lamp outside the light window, an unshadowed
+point and an unchanged ray map need no new trace. Checking a mount is
+separate. Editing colour or moving the pattern can reuse the rays. Moving a
+projector, changing projection or changing row assignment can require new
+rays. The renderer compares the geometry actually packed for each slot and
+invalidates on changes of World, preview and atlas. The terrain owner
+accumulates accepted patches until the light pass consumes them. Overflow
+falls back to a full invalidation.
+
+The piece layer contributes both old and new silhouette bounds at the drawn
+pose, even outside the camera. A second invalidation covers the viewport
+becoming readable one frame later. A still silhouette stays on the card.
+Each aligned 8 × 8 group finds nearby light sources once, keeping the original
+order. The Vulkan publisher sends packed tile batches to the current World
+history or the single wearing Strata surface, including two-byte planes.
+The other World history remembers missed tiles for its next turn.
+See [Tower XL and Last City measurements](destruction-at-scale.md).
+
 ## Backdrops
 
 The second tab holds up to six sheets: skyline, ridge, mist, rain and ash, picture, and one 3D city with real perspective.
@@ -99,8 +119,8 @@ on The Last City 5, `shutter` on R&D Tower XL, `shelterlit` on Last Shelter. Onc
 ## Known limits
 
 - The acid cascade still runs well under full speed late in the fall, on both cards.
-- Near a change, shadows are worked out again for every light there. Reusing one light's shadow at a time is separate work, as is
-  cheaper rubble that nothing touches.
+- A broad terrain patch can still renew a row whose first blocker did not move. The
+  candidate keeps the existing rubble rule after [the handoff trial](destruction-at-scale.md).
 - Heavy slabs that fall into a pool push the melt up in a tall cone. Breakable did this before.
 - Placed light falls on machines through the World's own light, without a shadow of the machine.
 - The 3D city is one plain style of tower.

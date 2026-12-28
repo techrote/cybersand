@@ -10,6 +10,15 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Destruction at Scale · Windows candidate
+
+The [comparison guide](../operations/destruction-at-scale.md) starts at merged #1082.
+Breakable distinguishes competing failures on one load path from independent
+arms. Served bodies synchronize changed covers and the Vulkan renderer reuses
+individual ray rows. Real topology changes can still rebuild the strength graph.
+DevRig qualification remains open. The following 28 December measurements
+and follow-ups describe the predecessor.
+
 ## Materials, reactions and light draft · 28 December 2026
 
 The [guide](../operations/materials-reactions-light.md) covers new endings for fire, smoke, steam, lava and acid, eleven

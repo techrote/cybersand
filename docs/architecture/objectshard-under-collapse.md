@@ -4,7 +4,7 @@ status: Current
 document-kind: contract
 scope: Shared Structures in the Workbench; draft branch claude/collapse-theatre
 canonical-for: [objectshard-collapse, whole-world-census, displaced-liquid, displacement-block, laying-and-crumbling, loose-piece-capacity, rubble-share]
-last-reviewed: 2026-12-26
+last-reviewed: 2026-12-28
 related-documents: [workbench-mechanical-material.md, cumulative-workbench-mechanics.md, ../operations/collapse-theatre.md, ../operations/breakable-worlds.md]
 ---
 
@@ -72,6 +72,18 @@ is refused.
 by what broke them: crushed, shed or cut. The rest is destroyed and counted. It is
 100 everywhere but in the theatre. Rubble made this way is Stone in state 2, which
 runs like a powder; built Stone keeps standing.
+
+## How does a local cut find real support?
+
+The rooted survey remembers one proven continuous run from the bottom edge
+per column. Removing a cell truncates that proof before discovery. Missing
+proofs fall back to the existing frontier, including cross-chunk walks.
+General strength keeps routes while the existing structural block signatures
+match. Loose loading and impacts still flow through them each answer. A changed
+structural block still causes a full graph rebuild. Adjacent sections sharing
+a load path compete at yield, as described in [Breakable worlds](../operations/breakable-worlds.md#how-is-it-decided-what-gives).
+The [scale evaluator](../operations/destruction-at-scale.md) separates solver work
+from lost cells, body creation and motion.
 
 ## How many pieces may be loose?
 
@@ -154,10 +166,27 @@ These are opt-in, because they do change a result or a contract:
   to cells that could do nothing (`World::at_rest`). Both are the same World, tick for tick.
   Ordinary Worlds count, so nothing changes for them.
 
-- `object_shard_set_geometry_pace(ticks)`: a piece that lost at most 12 cells may
-  wait up to that many ticks for its new collision cover. Cells, inventory,
-  occupancy and chemistry stay exact; only the solver's outline and mass lag.
-  A piece already in two islands never waits.
+- `object_shard_set_geometry_pace(ticks)` permits a bounded lag in the solver's
+  outline and mass for a connected piece with at least 64 cells. The loss
+  allowance is the remaining cell count divided by 64, clamped to 12–64.
+  Collapse uses eight ticks. Inventory, occupancy and chemistry stay exact.
+  Each removal tests whether the remaining cardinal neighbours still connect
+  around that cell. Uncertain cases count islands before batching. A split
+  bypasses pacing without forcing every other piece to rebuild.
+- Ordinary served covers use `object_shard_pending_snapshot` for internal
+  synchronization. The owner still receives every live inventory ID, changed
+  rows needing a receipt and terrain. Public and frozen presentation frames
+  keep their complete rows. The solver keeps a collider only if its actual
+  placed geometry matches. Mass and native receipts still advance.
+- Within a standing terrain tile the wake query subtracts the new coverage
+  from the old, then intersects the lost cells with padded sleeping bounds.
+  Repartitioning an unchanged floor cannot wake a load. The broad check for
+  transformed pieces remains conservative. Explicit paused withdrawal still
+  wakes stacked loads.
+- Acid prepares transforms and two sets of 64 strip masks for one traversal.
+  Their intersection is a conservative list of possible loose owners. Exact
+  point tests, ambiguous overlaps, slot order and row-major reactions remain.
+  The index expires with that acid pass.
 - With a pace set, unchanged rectangles keep their solver slot. The compact route
   names shapes by their place in the cover, so it restores that order first.
 - `overlap_alone` on the Structures controller: a scenario without actors lets

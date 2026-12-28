@@ -10,6 +10,8 @@ related-documents: [source-checkpoint-and-recovery.md, ../reference/product-inte
 
 # Development handover
 
+On the post-#1082 branch start with [Destruction at Scale](destruction-at-scale.md) for the Windows evaluator and evidence.
+
 On the 27 December draft start with the [Material District guide](material-district.md).
 It distinguishes the packaged Windows runtime from the retained binaries and
 links the two stacked changes. Keep the [26 December handoff](handoff-2026-12-26.md)

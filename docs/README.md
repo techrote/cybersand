@@ -242,6 +242,8 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 [ObjectShard under collapse](architecture/objectshard-under-collapse.md) and
 [quick liquids and growth in mid-air](architecture/quick-liquids.md) for the engine work behind it.
 
+[Destruction at Scale](operations/destruction-at-scale.md) covers the Windows A/B evaluator, adjacent bays, the long span, acidfall and live shadow updates.
+
 **Materials, reactions and light, 28 December 2026** · [Placed lights, backdrops, picture settings, reactions and measurements](operations/materials-reactions-light.md).
 
 **Material District, 27 December 2026** · [Vulkan evaluator, Kiln Annex, Stockworks, Tide Mill, Saltline, Assay Hall and Parts + art](operations/material-district.md) · [GEN brush](architecture/shared-workbench-authoring-data.md#local-gen-brush-and-saltline).
