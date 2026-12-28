@@ -338,8 +338,10 @@ wall time. It changes neither publication ownership nor runtime provenance.
 
 ## Parallel worldgen showcase execution
 
-The normal and ASan/UBSan worldgen targets each require 29 compiler/link
-commands, 12 objects, 17 executables and 17 test executions. The STRATA
+The normal and ASan/UBSan worldgen targets each require 32 compiler/link
+commands, 14 objects, 18 executables and 18 test executions. GEN Places
+adds one object to each of the ordinary and threaded object sets. The
+non-threaded Places suite runs after the planes suite. The STRATA
 district plan is an independent prerequisite of the ordered main recipes.
 Its executable must be linked and run exactly once in each graph. The clean
 target removes both district binaries.
@@ -358,7 +360,7 @@ it adds no worker pool or extra family. Each ordinary showcase invocation uses
 its original deterministic fixtures and no shared output files. Optional export
 and benchmark modes remain outside these invocations.
 
-All seven showcases must succeed before the nine principal test recipes run in
+All seven showcases must succeed before the ten principal test recipes run in
 their original order. The showcase completion order is intentionally independent.
 `--output-sync=target` keeps each target's diagnostic output together. Before
 replaying output to Make, each showcase writes its combined raw stdout/stderr to
@@ -377,7 +379,7 @@ takes precedence over an output replay failure, and incomplete work cannot pass
 the Native evidence reducer.
 
 The [worldgen build inventory](../../tools/ci/check_worldgen_build_inventory.py)
-records the seven mandatory showcase executions and nine ordered principal
+records the seven mandatory showcase executions and ten ordered principal
 executions separately. [Actual Make regressions](../../tools/ci/test_worldgen_build_inventory.py)
 check coverage, the two-job limit and failure behavior. The two worldgen outer
 commands gain only the output-grouping option; compiler flags, sanitizer

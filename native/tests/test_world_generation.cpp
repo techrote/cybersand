@@ -775,7 +775,13 @@ void validation_rejects_invalid_recipes_and_graphs() {
     decorated.strokes.front().radius = 0.0;
     rejects([&] { (void)Generator::compile(decorated); }, "zero brush radius rejected");
     decorated = decorated_recipe(Candidate::Strata);
-    decorated.paths.front().material = static_cast<Material>(255);
+    // Exercise both sides of the byte boundary on the guide, outside the glass inlay.
+    for (auto material : {Material::SandCast, Material::BoilerScale}) {
+        decorated.paths.front().material = material;
+        require(Generator::compile(decorated)->sample(-32, -64) == material,
+                "guide preserves the authored material across the byte boundary");
+    }
+    decorated.paths.front().material = static_cast<Material>(cybersand::kMaterialDefinitions.size());
     rejects([&] { (void)Generator::compile(decorated); }, "invalid guide material rejected");
     decorated = decorated_recipe(Candidate::Strata);
     decorated.overrides.front().bounds.width = 0;
