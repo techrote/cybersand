@@ -206,6 +206,44 @@ func workbench() -> void:
 	var other := 0
 	for i: int in range(0,again.size(),3): if again.decode_u16(i) != stood.decode_u16(i): other += 1
 	check(other > 0 and other < 600,"nothing else was generated again: %d cells differ" % other)
+	await save_ownership(form,name_,at)
+
+func save_ownership(form: Window, original: String, mark: Vector2i) -> void:
+	var original_path := Setup._path(original)
+	check(wb.save_setup(),"ordinary Save still works on a deliberately opened Place")
+	var original_hash := FileAccess.get_sha256(original_path)
+	wb.open_places()
+	form._again.button_pressed = true
+	if not await until(func() -> bool: return not form.get_ok_button().disabled,"fresh preview of the same Place"): return
+	var serial: int = host._microscenario_request_serial
+	form.hide()
+	form.confirmed.emit()
+	if not await opened(serial): return
+	var fresh: String = wb._name.text
+	check(fresh != original and not FileAccess.file_exists(Setup._path(fresh)),"regeneration suggests an unused name")
+	wb._name.text = original
+	check(not wb.save_setup(),"a fresh Place cannot save over the painted original")
+	check(FileAccess.get_sha256(original_path) == original_hash,"blocked save leaves the original byte-identical")
+	wb._name.text = fresh
+	check(wb.save_setup(),"ordinary Save creates the fresh copy")
+	check(FileAccess.get_sha256(original_path) == original_hash,"saving the fresh copy leaves the original byte-identical")
+	serial = host._microscenario_request_serial
+	check(wb.load_setup(),"the copy can be opened independently")
+	if not await opened(serial): return
+	var copied: PackedByteArray = await plane()
+	if copied.is_empty(): return
+	check(copied.decode_u16((mark.y*2048+mark.x)*3) != 118,"the regenerated copy does not contain the original hand edit")
+	var unrelated := Places.recipe(205,1024,2048)
+	var name_ := Places.label(unrelated)
+	var other_start := Setup.fresh(wb.session_policy(),Vector2i(1024,1024))
+	check(Setup.write_named(name_,other_start).is_empty(),"put an unrelated authored start at another Place's suggested name")
+	form.fill(unrelated)
+	check(not form._saved,"an unrelated same-name start is not offered by GEN Places")
+	wb._name.text = name_
+	check(not wb.load_setup(unrelated),"recipe-specific Open rechecks the file before installing")
+	serial = host._microscenario_request_serial
+	check(wb.load_setup(),"the unrelated start is still available through ordinary Load")
+	await opened(serial)
 
 func plane() -> PackedByteArray:
 	var asked: Dictionary = wb.request_flatten()

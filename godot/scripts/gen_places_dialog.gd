@@ -363,7 +363,7 @@ func _changed() -> void:
 func _update_ok() -> void:
 	var value := recipe()
 	var same := not _installed.is_empty() and _installed == value
-	var stored := not same and FileAccess.file_exists(Setup._path(Places.label(value)))
+	var stored := not same and Places.saved_recipe_matches(Places.Document.read_named(Places.label(value)),value)
 	_again.visible = same or stored
 	_keeping = same and not _again.button_pressed
 	_saved = stored and not same and not _again.button_pressed
@@ -513,7 +513,7 @@ func _open() -> void:
 	if _saved:
 		var old: String = wb._name.text
 		wb._name.text = Places.label(recipe())
-		if not wb.load_setup(): wb._name.text = old
+		if not wb.load_setup(recipe()): wb._name.text = old
 		return
 	if _shown != _wanted or _result.is_empty():
 		wb.refuse("Wait for a valid preview. The current map is unchanged.")

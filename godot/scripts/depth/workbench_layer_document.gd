@@ -277,7 +277,7 @@ static func manifest_bytes(version: int, setup: Dictionary, metadata: Dictionary
 
 
 static func write_named(label: String, setup: Dictionary, generated: Dictionary,
-		baseline: Dictionary, document: Dictionary) -> String:
+		baseline: Dictionary, document: Dictionary, replace_existing: bool = true) -> String:
 	var path := Setup._path(label)
 	if path.is_empty(): return "Use 1–48 letters, digits, underscores or hyphens for the scene name."
 	var error := validate(document)
@@ -317,6 +317,9 @@ static func write_named(label: String, setup: Dictionary, generated: Dictionary,
 	if not complete:
 		DirAccess.remove_absolute(temporary)
 		return "Strata Save failed; the previous named scene is unchanged."
+	if not replace_existing and FileAccess.file_exists(target):
+		DirAccess.remove_absolute(temporary)
+		return "A start with this name already exists. Choose an unused name."
 	var replaced: Dictionary = bridge.call(&"replace_material_baseline_file", temporary, target)
 	if not replaced.get("ok", false):
 		DirAccess.remove_absolute(temporary)

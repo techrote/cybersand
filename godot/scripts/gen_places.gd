@@ -86,6 +86,22 @@ static func canonical(value: Dictionary) -> Dictionary:
 	for key: String in ["x","width","planner","sky"]: if result.places.has(key): result.places[key] = int(result.places[key])
 	return result
 
+# Compare full recipe identity, not the short, planner-independent filename.
+static func saved_recipe_matches(record: Dictionary, requested: Dictionary) -> bool:
+	if not record.get("layered",false) or not problem(requested).is_empty(): return false
+	var saved: Variant = record.setup.get(Setup.GEN_PLACES)
+	if not problem(saved).is_empty() or not saved.places.has("planner"): return false
+	var expected := requested.duplicate(true)
+	expected.places["planner"] = int(expected.places.get("planner",PLANNER))
+	return _recipe_identity(saved) == _recipe_identity(expected)
+
+static func _recipe_identity(value: Dictionary) -> String:
+	var normalized: Dictionary = JSON.parse_string(JSON.stringify(value,"",false,true))
+	# Preserve declaration order for custom catalogues, exactly as the planner sees it.
+	if normalized.places.has("catalogue"):
+		normalized.places.catalogue = JSON.stringify(normalized.places.catalogue,"",false,true)
+	return JSON.stringify(normalized,"",true,true)
+
 ## Recipes from before the planner chose by ground and period say nothing about them. Their maps open as saved; the land beside
 ## them would no longer meet them.
 ## A start saved before recipes were stamped says nothing about its planner: it came from version 2 or 1, or from an unstamped 3.
@@ -182,23 +198,23 @@ static func start(result: Dictionary, policy: PackedInt32Array) -> Dictionary:
 static func install(wb: Control, result: Dictionary) -> bool:
 	if result.has("error"): return wb.refuse(str(result.error))
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy() if wb.applied.is_empty() else wb.session_policy()
-	var fresh: bool = wb.applied.is_empty()
 	# Going on along the strip from a map another planner laid out gives other land. Say so; never pass it off as the next stretch.
 	var here: Variant = wb.applied.get(Setup.GEN_PLACES)
 	if here is Dictionary and earlier(here) and int(here.seed) == int(result.recipe.seed):
 		result = result.merged({"beside":"Planner %d laid this out; the map you came from is older and does not meet it." % PLANNER})
-	if not wb.ensure_strata().load_document(start(result,policy)): return wb.refuse("Places refused: "+str(wb.message))
-	_present.call_deferred(wb,result,wb._pending_request_serial,fresh)
+	var suggested: String = wb.unused_start_name(label(result.recipe))
+	if not wb.ensure_strata().load_document(start(result,policy),true,"",suggested): return wb.refuse("Places refused: "+str(wb.message))
+	_present.call_deferred(wb,result,wb._pending_request_serial,suggested)
 	return true
 
-static func _present(wb: Control, result: Dictionary, serial: int, _fresh: bool) -> void:
+static func _present(wb: Control, result: Dictionary, serial: int, suggested: String) -> void:
 	wb.presenting = true
 	while is_instance_valid(wb) and wb.is_inside_tree() and wb._pending_request_serial == serial: await wb.get_tree().process_frame
 	if not is_instance_valid(wb) or not wb.is_inside_tree(): return
 	wb.presenting = false
 	if wb.host._microscenario_request_serial != serial: return
 	_seen = {"recipe":result.recipe.duplicate(true),"rows":views(result.districts,result.x,result.extent),"at":-1}
-	wb._name.text = label(result.recipe)
+	wb._name.text = suggested
 	wb._set_view(Vector2(0,40+int(result.get("sky",0))),Vector2i(mini(1280,result.extent.x),720))
 	wb.message = "%s · %s. Every layer is ordinary terrain: paint, move, save.%s" % [wb._name.text,summary(result)," "+str(result.beside) if result.has("beside") else ""]
 

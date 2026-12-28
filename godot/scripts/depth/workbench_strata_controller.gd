@@ -472,7 +472,7 @@ func play_apply_failed() -> void:
 	_say("Scene replacement refused; the previous valid play and decorative composition are retained.")
 
 
-func load_document(record: Dictionary, apply_staged_water: bool = true) -> bool:
+func load_document(record: Dictionary, apply_staged_water: bool = true, save_path: String = "", fresh_name: String = "") -> bool:
 	var broken: bool = wb.host.has_method(&"workbench_mechanical_active") and wb.host.workbench_mechanical_active()
 	if not broken and not _host_admits_strata(): return false
 	if wb.busy(): return _refuse("Finish the current Workbench transaction first.")
@@ -486,9 +486,10 @@ func load_document(record: Dictionary, apply_staged_water: bool = true) -> bool:
 		# Structures gives its World up with the Main that made it. The new one draws the
 		# layers and lays the start itself.
 		var carried := {"layers":record.document}
+		if record.setup.has(Setup.GEN_PLACES): carried["places_save_path"] = save_path
 		if record.has("map"): carried["map"] = record.map
 		if wb.breakable != null: carried["breakable"] = wb.breakable.choices()
-		if not wb.host.workbench_restart(record.setup,record.get("generated",{}),record.get("baseline",{}),false,wb._name.text,carried):
+		if not wb.host.workbench_restart(record.setup,record.get("generated",{}),record.get("baseline",{}),false,fresh_name if not fresh_name.is_empty() else wb._name.text,carried):
 			return _refuse(str(wb.host.microscenario_error))
 		return _say("Opening the layered start in a fresh World…")
 	if not _prepare(record.document): return false
@@ -497,6 +498,7 @@ func load_document(record: Dictionary, apply_staged_water: bool = true) -> bool:
 		_scene_apply_started_us = 0
 		cancel_candidate()
 		return false
+	if record.setup.has(Setup.GEN_PLACES): wb._pending_places_save_path = save_path
 	return _say("Preparing complete layered authored start… the current scene remains live until native admission.")
 
 
@@ -596,12 +598,12 @@ func load_demo(id: String, seed: int = -1) -> bool:
 	return _say(str(scene.get("title",id)) + suffix + " · installing the complete authored scene in Overview.")
 
 
-func save_named(label: String) -> bool:
+func save_named(label: String, replace_existing: bool = true) -> bool:
 	if not _host_admits_strata(): return false
 	if authoring_busy(): return _refuse("Finish or stop native authoring and its readback before saving.")
 	if not _gesture.is_empty() or not _pending.is_empty() or _apply_serial > 0:
 		return _refuse("Finish or cancel the layer gesture/replacement before saving.")
-	var error := Document.write_named(label,wb.PaintContext.snapshot(wb),wb._generated_active,wb._material_baseline,layer_owner.document())
+	var error := Document.write_named(label,wb.PaintContext.snapshot(wb),wb._generated_active,wb._material_baseline,layer_owner.document(),replace_existing)
 	if not error.is_empty(): return _refuse(error)
 	return _say("Saved all four authored planes and presentation settings · " + label + ". Undo remains in this session; runtime continuation is not captured.")
 

@@ -52,6 +52,8 @@ var _generated_active: Dictionary = {}
 var _pending_generated: Dictionary = {}
 var _pending_generator_install := ""
 var _generated_save_name := ""
+var _places_save_path := ""
+var _pending_places_save_path := ""
 var _pending_retain_generated := false
 var _pending_water_comparison := ""
 var _pending_material_demo := ""
@@ -738,6 +740,7 @@ func _carried(play_on: bool = false) -> Dictionary:
 	var kept := {"origin":host.camera_origin,"size":host.current_view_size,
 		"zoom":_zoom,"camera":_applied_camera_mode,"look":lighting.values.duplicate(),"play":play_on}
 	if not _generated_active.is_empty(): kept["generated_save_name"] = _generated_save_name
+	if not _places_save_path.is_empty(): kept["places_save_path"] = _places_save_path
 	if is_instance_valid(strata) and strata.has_document(): kept["layers"] = strata.layer_owner.document()
 	if breakable != null: kept["breakable"] = breakable.choices()
 	return kept
@@ -755,6 +758,7 @@ func _reopen(start: Dictionary, sources: Dictionary) -> void:
 	if not carried.has("size"): _test_replacement_serial = _pending_request_serial
 	_pending_generator_install = carried.get("generator_install","")
 	_generated_save_name = carried.get("generated_save_name","")
+	_pending_places_save_path = carried.get("places_save_path","")
 	if carried.has("map"): # Another map, opened out of a World that Structures held.
 		_pending_pilot_id = 1
 		ExemplarMaps._present.call_deferred(self,carried.map,_pending_request_serial)
@@ -1811,6 +1815,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 	_pending_generated = generated_packet.duplicate(true)
 	_pending_material_baseline = material_baseline.duplicate(false)
 	_pending_retain_generated = preserve
+	_pending_places_save_path = ""
 	_pending_request_serial = int(host.pending_microscenario_apply.serial)
 	_test_replacement_serial = _pending_request_serial if not preserve and not applied.is_empty() else 0
 	districts.water_asked(water,_pending_request_serial)
@@ -1834,7 +1839,9 @@ func install_generated_start(candidate: Dictionary, packet: Dictionary) -> bool:
 # A replacement gets a new destination even if the previous map used the
 # same seed and has not yet been saved. Save checks availability again.
 func _unused_generated_name(kind: String, seed: int) -> String:
-	var base := "%s-%d" % [kind,seed]
+	return unused_start_name("%s-%d" % [kind,seed])
+
+func unused_start_name(base: String) -> String:
 	var label := base
 	var copy := 1
 	while label.nocasecmp_to(_name.text)==0 or FileAccess.file_exists(Setup._path(label)):
@@ -1919,7 +1926,8 @@ func set_simulation_scope(mode: String, margin: Vector2i = Vector2i(128,128)) ->
 
 func installed(candidate: Dictionary) -> void:
 	var installed_request_serial := int(host.pending_microscenario_apply.get("serial",0))
-	var retained_cells := _pending_retain_generated and _pending_request_serial > 0 and _pending_request_serial == installed_request_serial
+	var matched_request := _pending_request_serial > 0 and _pending_request_serial == installed_request_serial
+	var retained_cells := _pending_retain_generated and matched_request
 	# Submission can still fail native preparation. Only the acknowledged
 	# replacement of this World ends a Test attempt, even for identical maps.
 	if installed_request_serial > 0 and installed_request_serial == _test_replacement_serial:
@@ -1960,6 +1968,9 @@ func installed(candidate: Dictionary) -> void:
 			if before.is_empty() or after.is_empty() or before.model != after.model \
 					or ActorCatalog.control_for(after).source != "human":
 				_pilot_returns.erase(id)
+	if not retained_cells:
+		_places_save_path = _pending_places_save_path if matched_request else ""
+	_pending_places_save_path = ""
 	if not _pending_retain_generated:
 		_generated_active = _pending_generated.duplicate(true)
 		_material_baseline = _pending_material_baseline.duplicate(false)
@@ -2545,7 +2556,9 @@ func restore_start() -> bool:
 	var frame := {"origin":host.camera_origin,"size":host.current_view_size}
 	var keep_frame: bool = applied.actors.is_empty() and _applied_camera_mode != 1
 	var accepted := apply(authored_start(),false,0,false,false,_generated_active,_material_baseline,false,{},{},true,{},{},true)
-	if accepted and keep_frame: _saved_view = frame
+	if accepted:
+		_pending_places_save_path = _places_save_path
+		if keep_frame: _saved_view = frame
 	return accepted
 
 func apply_settings() -> bool:
@@ -2661,11 +2674,16 @@ func save_setup() -> bool:
 	if not blocked.is_empty(): return refuse(blocked)
 	if paint_editor != null and not paint_editor.save_allowed(): return false
 	var layered: bool = is_instance_valid(strata) and strata.has_document()
+	var places := applied.has(Setup.GEN_PLACES)
+	var path := Setup._path(_name.text)
+	var owns_places_path := not _places_save_path.is_empty() and _places_save_path == path
+	if places and not owns_places_path and FileAccess.file_exists(path):
+		return refuse("A start named %s already exists. Choose an unused name or open that start to edit it." % _name.text)
 	if not _generated_active.is_empty() and _name.text!=_generated_save_name \
 			and FileAccess.file_exists(Setup._path(_name.text)):
 		return refuse("A start named %s already exists. Choose an unused name for this generated map." % _name.text)
 	if layered:
-		if not strata.save_named(_name.text): return false
+		if not strata.save_named(_name.text,not places or owns_places_path): return false
 	else:
 		var start := PaintContext.snapshot(self)
 		var dressed := false
@@ -2677,6 +2695,7 @@ func save_setup() -> bool:
 			GeneratedMaps.write_named(_name.text,start,_generated_active)
 			if not _generated_active.is_empty() else Setup.write_named(_name.text,start))
 		if not error.is_empty(): return refuse(error)
+	if places: _places_save_path = path
 	if not _generated_active.is_empty(): _generated_save_name = _name.text
 	preload("res://scripts/export_path_actions.gd").show_for(_status,Setup._path(_name.text))
 	if reciprocal_panel != null:
@@ -2714,7 +2733,7 @@ func import_pixelboats_predecessor() -> bool:
 	message = "Imported %d predecessor boat definition(s). Original file preserved; Save start writes %s. Current five-body vessels begin from the authored start." % [int(result.converted_actors),_name.text]
 	return true
 
-func load_setup() -> bool:
+func load_setup(expected_places: Dictionary = {}) -> bool:
 	var draft := course_draft_block_reason()
 	if not draft.is_empty() and not host.simulation_worker.has_failed(): return refuse(draft)
 	if not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty():
@@ -2722,9 +2741,11 @@ func load_setup() -> bool:
 	if not host.simulation_worker.has_failed() and not _editable(true): return false
 	var layered := StrataDocument.read_named(_name.text)
 	if layered.has("error"): return refuse(layered.error)
+	if not expected_places.is_empty() and not GenPlaces.saved_recipe_matches(layered,expected_places):
+		return refuse("The named start does not match this Places recipe. Open it from My starts instead.")
 	if layered.get("layered",false):
 		if host.simulation_worker.has_failed(): return refuse("Restart the application before loading into a fresh native owner.")
-		return _authored_load_feedback(ensure_strata().load_document(layered))
+		return _authored_load_feedback(ensure_strata().load_document(layered,true,Setup._path(_name.text)))
 	var flattened := MaterialBaseline.read_named(_name.text)
 	if flattened.has("error"): return refuse(flattened.error)
 	if flattened.get("flattened",false):
@@ -3444,6 +3465,7 @@ func _process(_delta: float) -> void:
 		_pending_request_serial = 0
 		_test_replacement_serial = 0
 		_authored_load_notice_serial = 0
+		_pending_places_save_path = ""
 		_pending_generator_install = ""
 		_pending_generated.clear()
 		_pending_material_baseline.clear()
