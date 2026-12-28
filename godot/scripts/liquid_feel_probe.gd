@@ -4,8 +4,8 @@ extends RefCounted
 # of the supplied World (headless harness or the desktop simulation owner).
 # Every value is copied; nothing wakes cells, consumes dirty state or enters a
 # native pool worker. Authoritative Water quantity uses stored state_a plus
-# PressureFlow overfill; the render cell copy is used only for non-Water
-# materials because it dithers fractional Water for presentation.
+# PressureFlow overfill. Live material identities come from stored snapshots,
+# since the render cache dithers Water and marks high IDs as occupied.
 const WORLD_SIDE: int = 1024
 const WATER: int = 3
 const BRINE: int = 24
@@ -15,10 +15,8 @@ const EMPTY: int = 0
 const SCHEMA: String = "lcb-feel-probe-v2"
 const CATALOGUE_SCHEMA: String = "lcb-feel-material-catalogue-v1"
 const CENSUS_SCHEMA: String = "lcb-feel-material-census-v1"
-# Native material identities are byte-sized (material.hpp static_assert), so the
-# copied material cells can only hold 0..255. The census histograms that whole
-# domain; admission is a separate question answered by the catalogue.
-const BYTE_DOMAIN: int = 256
+# Each material ID is a uint16. No finish bits belong to the census.
+const ID_DOMAIN: int = 1 << 16
 static var _native_catalogue: Dictionary = {}
 
 static func identity_digest(text: String) -> String:
@@ -36,9 +34,9 @@ static func identity_digest(text: String) -> String:
 static func catalogue_from(admitted: Array, authority: String, bound_water_carriers: Dictionary = {}) -> Dictionary:
 	var ids: Array[int] = []
 	for value: Variant in admitted:
-		if typeof(value) != TYPE_INT or int(value) < 0 or int(value) >= BYTE_DOMAIN or ids.has(int(value)):
+		if typeof(value) != TYPE_INT or int(value) < 0 or int(value) >= ID_DOMAIN or ids.has(int(value)):
 			return {"ok":false, "schema":CATALOGUE_SCHEMA, "authority":authority,
-				"error":"admitted identity %s is not a unique byte" % str(value)}
+				"error":"admitted identity %s is not a unique uint16" % str(value)}
 		ids.append(int(value))
 	ids.sort()
 	if not ids.has(EMPTY) or not ids.has(WATER):
@@ -62,7 +60,7 @@ static func catalogue_from(admitted: Array, authority: String, bound_water_carri
 		"admitted_count":ids.size(), "end":end, "reserved_ids":reserved,
 		"bound_water_carriers":carriers, "sha256":digest}
 
-# The admitted catalogue of the loaded native artifact. Each byte identity is
+# The admitted catalogue of the loaded native artifact. Each uint16 identity is
 # offered once to a private 1x1 diagnostic fill on a scratch World that is never
 # ticked; the native fill accepts exactly kLastMaterial-bounded valid_material
 # identities. The cell_world.gd mirror (LAST_MATERIAL, reserved 10) must agree,
@@ -74,7 +72,7 @@ static func native_catalogue() -> Dictionary:
 	if scratch == null or not bool(scratch.diagnostic_reset({"workers":1})):
 		return {"ok":false, "schema":CATALOGUE_SCHEMA, "error":"native admission probe World unavailable"}
 	var admitted: Array = []
-	for id: int in BYTE_DOMAIN:
+	for id: int in ID_DOMAIN:
 		if bool(scratch.diagnostic_fill_rect(Vector2i.ZERO, Vector2i.ONE, id, 0)): admitted.append(id)
 	scratch = null
 	var result: Dictionary = catalogue_from(admitted, "native diagnostic_fill_rect admission (valid_material, kLastMaterial)")
@@ -98,46 +96,56 @@ static func _catalogue_summary(catalogue: Dictionary) -> Dictionary:
 # Complete material inventory from one copied readback, checked against an
 # admitted catalogue. Readback fields:
 #   area                  cell count the copy must cover exactly
-#   material_cells        copied material bytes; Water may be dithered to Empty
-#                         (native copy_material_cells), nothing else is altered
+#   material_cells        exact IDs in PackedByteArray or PackedInt32Array.
+#                         Only Water may be dithered to Empty.
 #   stored_water_cells    authoritative stored Water cell count
 #   carrier_states        optional [[material, state_a, state_b], ...] for every
 #                         bound-water carrier cell, required when one is present
-# Every observed byte is histogrammed. Any reserved or unknown identity refuses
+# Every observed ID is histogrammed. Any reserved or unknown identity refuses
 # the census (no counts, never folded into Empty). True Empty is derived only
 # after all non-Empty identities are validated and the stored Water count is
-# reconciled with the Water/Empty bytes of the copy.
+# reconciled with the Water/Empty cells of the copy.
 static func material_census(readback: Dictionary, catalogue: Dictionary) -> Dictionary:
 	var area: int = int(readback.get("area", -1))
 	var result: Dictionary = {"schema":CENSUS_SCHEMA, "complete":false, "area":area,
 		"catalogue":_catalogue_summary(catalogue),
-		"sources":"identities: full byte-domain histogram of copied material cells checked against the admitted catalogue; Water: stored census; Empty: copy Empty+Water minus stored Water"}
+		"sources":"identities: histogram of copied material IDs checked against the admitted catalogue; Water: stored census; Empty: copy Empty+Water minus stored Water"}
 	if not bool(catalogue.get("ok", false)):
 		result.refused = true
 		result.error = "catalogue unavailable: " + str(catalogue.get("error", "not ok"))
 		return result
-	var cells: PackedByteArray = readback.get("material_cells", PackedByteArray())
+	var cells: Variant = readback.get("material_cells")
+	if not (cells is PackedByteArray or cells is PackedInt32Array):
+		result.refused = true
+		result.error = "expected a packed byte or integer material copy"
+		return result
 	if area <= 0 or cells.size() != area:
 		result.error = "material cell copy has unexpected size %d" % cells.size()
 		return result
 	var observed: Dictionary = {}
-	var covered: int = 0
-	for id: int in BYTE_DOMAIN:
-		var count: int = cells.count(id)
-		if count == 0: continue
-		observed[id] = count
-		covered += count
-		if covered == area: break
-	if covered != area:
-		result.error = "byte histogram covers %d of %d cells" % [covered, area]
-		return result
+	if cells is PackedByteArray:
+		# Preserve the compact readback fast path for byte-only Worlds.
+		var covered: int = 0
+		for id: int in 256:
+			var count: int = cells.count(id)
+			if count == 0: continue
+			observed[id] = count
+			covered += count
+			if covered == area: break
+		if covered != area:
+			result.error = "byte histogram covers %d of %d cells" % [covered, area]
+			return result
+	else:
+		# Never narrow a malformed ID or rescan a whole World per uint16.
+		for id: int in cells:
+			observed[id] = int(observed.get(id, 0)) + 1
 	var admitted: Dictionary = {}
 	for id: int in catalogue.admitted: admitted[id] = true
 	var refusals: Array = []
 	for id: int in observed:
 		if admitted.has(id): continue
 		refusals.append({"material":id, "cells":int(observed[id]),
-			"reason":"reserved identity" if id < int(catalogue.end) else "unknown identity"})
+			"reason":"reserved identity" if id >= 0 and id < int(catalogue.end) else "unknown identity"})
 	if not refusals.is_empty():
 		result.refused = true
 		result.refusals = refusals
@@ -148,7 +156,7 @@ static func material_census(readback: Dictionary, catalogue: Dictionary) -> Dict
 	var copy_empty: int = int(observed.get(EMPTY, 0))
 	var dithered: bool = bool(readback.get("water_dithered", false))
 	result.water_reconciliation = "dithered copy: stored Water within copy Water..Water+Empty" if dithered \
-		else "stored copy: Water bytes equal stored Water exactly"
+		else "stored copy: Water cells equal stored Water exactly"
 	if stored_water < copy_water or stored_water > copy_water + copy_empty or (not dithered and stored_water != copy_water):
 		result.error = "inventory sources disagree: stored Water %d, copy Water %d, copy Empty %d" % [stored_water, copy_water, copy_empty]
 		return result
@@ -202,7 +210,7 @@ static func _bound_water(readback: Dictionary, catalogue: Dictionary, counts: Di
 	return {"complete":seen == present, "declared":true, "total":total, "by_material":by_material,
 		"scope":"sum of carrier state_b; never part of free Water"}
 
-# Uncached stored-material bytes. get_cells() is a render cache refreshed only
+# Uncached stored-material IDs. get_cells() is a render cache refreshed only
 # when the adapter revision changes (simulation_tick bumps it only for moved
 # cells or deferred events) and it dithers fractional Water. diagnostic_snapshot
 # reads World::stored_material directly, consumes no dirty state, and is bounded
@@ -210,7 +218,7 @@ static func _bound_water(readback: Dictionary, catalogue: Dictionary, counts: Di
 # turn. Tile order is irrelevant to a histogram. Diagnostic-fixture Worlds only.
 const SNAPSHOT_TILE: int = 512
 static func stored_material_readback(world: Variant) -> Dictionary:
-	var bytes := PackedByteArray()
+	var cells: Variant = PackedByteArray()
 	var native_counts: Array[int] = []
 	var water_state_a: int = 0
 	var completed: Array[int] = []
@@ -219,15 +227,26 @@ static func stored_material_readback(world: Variant) -> Dictionary:
 			var snapshot: Dictionary = world.diagnostic_snapshot(Vector2i(tile_x, tile_y), Vector2i(SNAPSHOT_TILE, SNAPSHOT_TILE), false)
 			if not snapshot.has("cells") or bool(snapshot.get("failed", true)):
 				return {"ok":false, "error":"diagnostic_snapshot unavailable (non-diagnostic or failed World)"}
-			bytes.append_array(snapshot.cells)
+			var tile: Variant = snapshot.cells
+			if not (tile is PackedByteArray or tile is PackedInt32Array) or tile.size() != SNAPSHOT_TILE * SNAPSHOT_TILE:
+				return {"ok":false, "error":"diagnostic_snapshot returned an invalid material tile"}
+			# Width is chosen independently for each tile. Promote values, not
+			# their underlying byte representation, at the first wide tile.
+			if tile is PackedInt32Array and cells is PackedByteArray:
+				cells = PackedInt32Array(Array(cells))
+			if cells is PackedInt32Array and tile is PackedByteArray:
+				tile = PackedInt32Array(Array(tile))
+			cells.append_array(tile)
 			water_state_a += int(snapshot.water_mass)
 			completed.append(int(snapshot.completed_ticks))
 			var counts: Array = snapshot.counts
+			if counts.size() != CyberCellWorld.LAST_MATERIAL + 1:
+				return {"ok":false, "error":"diagnostic_snapshot histogram does not cover the material catalogue"}
 			if native_counts.is_empty(): native_counts.resize(counts.size())
 			for id: int in counts.size(): native_counts[id] += int(counts[id])
 	if completed.min() != completed.max():
 		return {"ok":false, "error":"tiles observed different completed ticks %s" % str(completed)}
-	return {"ok":true, "cells":bytes, "native_counts":native_counts, "water_state_a":water_state_a,
+	return {"ok":true, "cells":cells, "native_counts":native_counts, "water_state_a":water_state_a,
 		"completed_tick":completed[0], "tiles":completed.size()}
 
 # Complete 1024x1024 material inventory of a live World against the loaded
@@ -362,7 +381,7 @@ static func voids(world: Variant, region: Rect2i) -> Dictionary:
 static func enclosed_voids(world: Variant, region: Rect2i) -> Dictionary:
 	var width: int = region.size.x
 	var height: int = region.size.y
-	var grid := PackedByteArray()
+	var grid := PackedInt32Array()
 	grid.resize(width * height)
 	for y: int in height:
 		for x: int in width:

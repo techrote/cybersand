@@ -242,7 +242,16 @@ func check_catalogue_contract() -> void:
 		"reserved_ids":catalogue.get("reserved_ids", []), "sha256":catalogue.get("sha256", "")}
 	expect(not Probe.catalogue_from([0, 3, 3], "duplicate").ok, "duplicate admitted identity refuses the catalogue")
 	expect(not Probe.catalogue_from([0, 2], "no Water").ok, "a catalogue without Water refuses")
-	expect(not Probe.catalogue_from([0, 3, 256], "wide").ok, "a non-byte identity refuses the catalogue")
+	expect(Probe.catalogue_from([0, 3, 256], "wide").ok, "the first wide identity fits the catalogue")
+	for invalid: int in [-1, 65536]:
+		expect(not Probe.catalogue_from([0, 3, invalid], "invalid").ok, "non-uint16 ID %d refuses the catalogue" % invalid)
+	for invalid: int in [-1, 10, CyberCellWorld.LAST_MATERIAL + 1, 65536]:
+		var bad_copy: Dictionary = Probe.material_census({"area":3, "material_cells":PackedInt32Array([256, 3, invalid]),
+			"stored_water_cells":1}, catalogue)
+		var reason: String = "reserved identity" if invalid == 10 else "unknown identity"
+		expect(bad_copy.get("refusals", []) == [{"material":invalid, "cells":1, "reason":reason}] \
+			and bool(bad_copy.get("refused", false)) and not bool(bad_copy.complete) and not bad_copy.has("counts"),
+			"wide readback refuses exact ID %d without publishing counts" % invalid)
 	expect(not Probe.catalogue_from([0, 3, 4], "carrier Water", {"3":"state_b"}).ok, "Water cannot be a bound-water carrier")
 	expect(not Probe.catalogue_from([0, 3, 4], "carrier unknown", {"5":"state_b"}).ok, "an unadmitted carrier refuses")
 	var unavailable: Dictionary = Probe.material_census({"area":4, "material_cells":PackedByteArray([0, 0, 0, 0]), "stored_water_cells":0},
@@ -299,10 +308,11 @@ func check_live_world() -> void:
 
 func check_expanded_live_census(world: Variant, water: Dictionary, original: Dictionary) -> void:
 	var expected: Dictionary = original.duplicate(true)
-	var last: int = CyberCellWorld.LAST_MATERIAL
-	expect(last > ORIGINAL_LAST_MATERIAL and bool(world.diagnostic_fill_rect(Vector2i(280,100), Vector2i(3,3), last, 0)),
-		"fill the cumulative highest admitted identity in addition to the original control")
-	expected[str(last)] = 9
+	# The original byte-era observer needs an actual byte-only World. High IDs
+	# in get_cells() are occupancy marker 10, not an exact material copy.
+	var patch := Vector2i(600, 100)
+	expect(bool(world.diagnostic_fill_rect(patch, Vector2i(3,3), CyberCellWorld.SAND_CAST, 0)), "fill the last byte ID")
+	expected[str(CyberCellWorld.SAND_CAST)] = 9
 	expected["0"] -= 9
 	for index: int in RENAISSANCE_LIQUIDS.size():
 		var material: int = RENAISSANCE_LIQUIDS[index]
@@ -310,18 +320,31 @@ func check_expanded_live_census(world: Variant, water: Dictionary, original: Dic
 			"native admits exact Renaissance liquid census specimen %d" % material)
 		expected[str(material)] = 4
 		expected["0"] -= 4
-	var inventory: Dictionary = Probe.inventory(world, water)
-	expect(bool(inventory.complete) and same_counts(inventory.counts, expected),
-		"expanded live census preserves every original count and separately counts the five new liquids and current highest identity")
+	var compact: Dictionary = Probe.inventory(world, water)
+	expect(bool(compact.complete) and same_counts(compact.counts, expected),
+		"byte-only census counts the five liquids and Sand Cast separately")
 	var legacy: Dictionary = legacy_v1(world.get_cells(), int(water.water_cells))
 	expect(bool(legacy.complete) and not same_counts(legacy.counts, expected)
 		and int(legacy.counts["0"]) == int(expected["0"]) + 29,
-		"original v1 negative control misclassifies exactly29 newly admitted cells as Empty")
+		"original v1 negative control misclassifies exactly 29 newly admitted cells as Empty")
+	# Replace only the patch on tile two: a byte tile precedes a wide tile,
+	# followed by another two byte tiles. The original counts must survive.
+	var last: int = CyberCellWorld.LAST_MATERIAL
+	expect(last > 255 and bool(world.diagnostic_fill_rect(patch, Vector2i(3,3), last, 0)),
+		"fill the cumulative highest admitted identity in addition to the original control")
+	expected.erase(str(CyberCellWorld.SAND_CAST))
+	expected[str(last)] = 9
+	var inventory: Dictionary = Probe.inventory(world, water)
+	expect(bool(inventory.complete) and same_counts(inventory.counts, expected),
+		"mixed-tile live census preserves original counts, the five liquids and current highest identity")
+	var source: Dictionary = inventory.get("material_source", {})
+	expect(bool(source.get("native_histogram_agrees", false)) and bool(source.get("water_state_a_agrees", false)),
+		"mixed-tile census agrees with both native cross-checks")
 	for material: int in RENAISSANCE_LIQUIDS:
 		expect(not legacy.counts.has(str(material)) and int(inventory.counts.get(str(material),0)) == 4,
 			"expanded native identity %d is never folded into Empty" % material)
 	report.expanded_live = {"materials":RENAISSANCE_LIQUIDS,"highest_identity":last,"counts":inventory.counts,
-		"legacy_empty_excess":int(legacy.counts["0"]) - int(inventory.counts["0"])}
+		"legacy_empty_excess":int(legacy.counts["0"]) - int(compact.counts["0"])}
 
 # A 12-cell pocket inside a Water block and a 4-cell dry pocket inside Stone are
 # cavities; the air column under a one-row Water film reaches the region edge
@@ -332,6 +355,10 @@ func check_enclosed_voids(world: Variant) -> void:
 	expect(bool(world.water_experiment_erase_rect(origin + Vector2i(18, 18), Vector2i(4, 3))), "erase Water pocket")
 	expect(bool(world.diagnostic_fill_rect(origin + Vector2i(32, 2), Vector2i(6, 6), CyberCellWorld.STONE, 0)), "fill Stone block")
 	expect(bool(world.water_experiment_erase_rect(origin + Vector2i(34, 4), Vector2i(2, 2))), "erase dry pocket")
+	expect(bool(world.diagnostic_fill_rect(origin + Vector2i(33, 4), Vector2i.ONE, CyberCellWorld.BOILER_SCALE, 0)),
+		"Boiler Scale (256) borders the dry pocket without adding an Empty cell")
+	expect(bool(world.diagnostic_fill_rect(origin + Vector2i(36, 4), Vector2i.ONE, CyberCellWorld.STRAW_BALE, 0)),
+		"Straw Bale (259) borders the dry pocket without adding a Water contact")
 	expect(bool(world.water_experiment_fill_rect(origin + Vector2i(2, 30), Vector2i(8, 1), 255, 0)), "fill Water film")
 	var voids: Dictionary = Probe.voids(world, Rect2i(origin, Vector2i(40, 40)))
 	var enclosed: Dictionary = voids.enclosed
