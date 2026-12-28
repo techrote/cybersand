@@ -505,13 +505,39 @@ void aux_stage(ivec2 at) {
 	}
 	imageStore(aux, at, vec4(heat, fed, clamp(wet, 0.0, 1.0), shown));
 }
+// Each 8x8 workgroup sits inside one 16x16 World tile (the window is
+// tile-aligned). Test the neighbourhood once, preserving the original
+// row-major order of accumulation for every pixel in the group.
+shared uint nearby[6]; // ceil(13 * 13 / 32)
+shared uint fixtures;
+void find_sources() {
+	uint lane = gl_LocalInvocationIndex;
+	if (lane < 6u) nearby[lane] = 0u;
+	if (lane == 0u) fixtures = 0u;
+	barrier();
+	ivec2 corner = push.origin + ivec2(gl_WorkGroupID.xy) * 8;
+	ivec2 home = corner / TILE;
+	for (int n = int(lane); n < 169; n += 64) {
+		ivec2 delta = ivec2(n % 13, n / 13) - 6;
+		ivec2 tile = home + delta;
+		if (any(greaterThan(abs(delta), ivec2(reach_tiles()))) ||
+			any(lessThan(tile, ivec2(0))) || any(greaterThanEqual(tile * TILE, push.world))) continue;
+		if (imageLoad(tile_place, tile).z >= 0.25) atomicOr(nearby[n / 32], 1u << (n & 31));
+	}
+	if (lane < 24u && (uint(lights.count.z) & (1u << lane)) != 0u) {
+		vec4 a = lights.row[lane * 4u];
+		vec2 nearest = max(abs(a.xy - (vec2(corner) + 4.0)) - 4.0, vec2(0.0));
+		if (a.w > 0.5 || dot(nearest, nearest) <= a.z * a.z) atomicOr(fixtures, 1u << lane);
+	}
+	barrier();
+}
 void light_stage(ivec2 at) {
 	ivec2 p = push.origin + at; vec2 here = vec2(p) + 0.5; ivec2 home = p / TILE; vec3 sum = vec3(0.0), from = vec3(0.0); float weight = 0.0;
 	int REACH = reach_tiles();
-	for (int y = -REACH; y <= REACH; ++y) for (int x = -REACH; x <= REACH; ++x) {
-		ivec2 tile = home + ivec2(x, y);
-		if (any(lessThan(tile, ivec2(0))) || any(greaterThanEqual(tile * TILE, push.world))) continue;
-		vec4 place = imageLoad(tile_place, tile); if (place.z < 0.25) continue;
+	for (int word = 0; word < 6; ++word) for (uint bits = nearby[word]; bits != 0u; bits &= bits - 1u) {
+		int n = word * 32 + findLSB(bits);
+		ivec2 tile = home + ivec2(n % 13, n / 13) - 6;
+		vec4 place = imageLoad(tile_place, tile);
 		vec2 source = vec2(tile * TILE) + place.xy, d = source - here; float r2 = dot(d, d), reach = float(REACH * TILE);
 		float rim = clamp(1.0 - r2 / (reach * reach), 0.0, 1.0), fall = rim * rim / (1.0 + r2 / 520.0);
 		fall *= 0.62 + 0.38 * smoothstep(6.0, 170.0, r2);     // a sign does not drown its own lettering
@@ -534,7 +560,7 @@ void light_stage(ivec2 at) {
 		w = max(c.r, max(c.g, c.b)); sum += c; from += normalize(vec3(d, 15.0)) * w; weight += w;
 	}
 	vec3 air = vec3(0.0); bool stops = piece_at(p) || kind_of(play_at(p)) > 0.6;
-	for (uint active_rows = uint(lights.count.z); active_rows != 0u; active_rows &= active_rows - 1u) {
+	for (uint active_rows = fixtures; active_rows != 0u; active_rows &= active_rows - 1u) {
 		int i = findLSB(active_rows);
 		vec3 toward; vec3 c = placed_light(i, here, stops, toward); float w = max(c.r, max(c.g, c.b)); if (w < 0.003) continue;
 		sum += c; air += c; from += toward * w; weight += w;
@@ -578,6 +604,7 @@ void main() {
 	bool resting = push.turn.x == 0 && ((gl_WorkGroupID.x + gl_WorkGroupID.y + uint(push.turn.y)) & 1u) != 0u;
 	if (resting && (push.stage == 1 || (push.stage == 2 && push.quality == 0))) return;      // every other block, by turns
 	if (push.stage == 1) { if (all(lessThan(at, push.size / TILE + 2))) tile_stage(at); return; }
+	if (push.stage == 2) find_sources();
 	if (any(greaterThanEqual(at, push.size))) return;
 	if (push.stage == 4) { aux_stage(at); return; }
 	if (push.stage == 0) surface_stage(at, false);
