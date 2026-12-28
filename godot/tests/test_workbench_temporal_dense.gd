@@ -160,6 +160,11 @@ func refresh_receipt() -> bool:
 		"full refresh retains a real same-World predecessor for active blend controls")
 	return true
 
+# The Play texture carries the material ID in red and blue. A zero red
+# channel alone can also be occupied (for example by ID 256).
+func rendered_material(pixel: Color) -> int:
+	return pixel.r8 | (pixel.b8 << 8)
+
 # Independent cell-centre occupancy assertion, with no swept oracle call. This
 # checks only the selected footprint; the product oracle owns continuous sweeps.
 func footprint_clear(pose: Transform2D, rectangles: Array, pixels: Image) -> bool:
@@ -174,7 +179,7 @@ func footprint_clear(pose: Transform2D, rectangles: Array, pixels: Image) -> boo
 		var high: Vector2i = Vector2i((world_center+extent).ceil())
 		for y: int in range(maxi(low.y,0),mini(high.y,pixels.get_height())):
 			for x: int in range(maxi(low.x,0),mini(high.x,pixels.get_width())):
-				if pixels.get_pixel(x,y).r8==0: continue
+				if rendered_material(pixels.get_pixel(x,y))==0: continue
 				var relative: Vector2 = inverse*Vector2(x+0.5,y+0.5)-center
 				if absf(relative.x)<=half.x and absf(relative.y)<=half.y: return false
 	return true
@@ -412,7 +417,7 @@ func lineage_native_paint(cell: Vector2i, material: int) -> bool:
 		"content-lineage authoritative edit readback matches requested material"): return false
 	return check(await until(func() -> bool:
 		host.consume_worker_snapshot()
-		return host.image.get_pixel(cell.x,cell.y).r8==material),
+		return rendered_material(host.image.get_pixel(cell.x,cell.y))==material),
 		"content-lineage material reaches genuine texture upload without resolving a new pose")
 
 func lineage_renew_native_receipt() -> bool:
@@ -476,14 +481,14 @@ func changed_previous_content_controls() -> void:
 	if not await lineage_native_paint(cell,0): return
 	if not await lineage_renew_native_receipt(): return
 	check(host.image.get_data()==clear_bytes and host._presentation_previous_image!=null \
-		and host._presentation_previous_image.get_pixel(cell.x,cell.y).r8==98,
+		and rendered_material(host._presentation_previous_image.get_pixel(cell.x,cell.y))==98,
 		"native erase restores exact clear A while genuine previous GPU source retains obstructing B")
 	check(footprint_clear(anchor,rectangles,host.image) \
 		and not footprint_clear(anchor,rectangles,host._presentation_previous_image),
 		"actual anchor footprint is clear in current A and obstructed by genuine previous B")
 	if DisplayServer.get_name()!="headless":
 		var gpu_old: Image = host.previous_texture.get_image()
-		check(gpu_old!=null and gpu_old.get_pixel(cell.x,cell.y).r8==98,
+		check(gpu_old!=null and rendered_material(gpu_old.get_pixel(cell.x,cell.y))==98,
 			"actual previous GPU texture retains erased Marble in content-B negative")
 	if content_a>=0:
 		check(content_id("current")==content_a and content_id("previous")==content_b,

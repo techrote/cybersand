@@ -9,48 +9,14 @@
 #include <cstddef>
 #include <cstdint>
 #include <limits>
-#include <map>
 #include <span>
 #include <stdexcept>
-#include <utility>
 
 namespace render_copy_reference {
 
-// Wide snapshots reserve alpha. Literal cells write 255, whereas absent and
-// completely empty chunks bulk-fill zero. Derive that distinction from stored
-// materials, never from the production owner's non-empty counter. Cache only
-// for one unmodified fixture, outside benchmark measurements after warmup.
-struct WideChunks {
-    std::map<cybersand::ChunkCoord, bool> nonempty;
-    std::uint8_t alpha(const cybersand::World& world, std::int64_t x, std::int64_t y) {
-        const auto edge = world.config().chunk_size;
-        const auto bounds = [edge](std::int64_t value) {
-            constexpr auto low = std::numeric_limits<std::int64_t>::min();
-            constexpr auto high = std::numeric_limits<std::int64_t>::max();
-            const auto left = (value % edge + edge) % edge;
-            const auto right = edge - left - 1;
-            return std::pair{value < low + left ? low : value - left,
-                             value > high - right ? high : value + right};
-        };
-        const auto [x0, x1] = bounds(x);
-        const auto [y0, y1] = bounds(y);
-        const auto [it, fresh] = nonempty.try_emplace(cybersand::ChunkCoord{x0, y0}, false);
-        if (fresh) {
-            for (auto j = y0;; ++j) {
-                for (auto i = x0;; ++i) {
-                    it->second = world.stored_material(i, j) != cybersand::Material::Empty;
-                    if (it->second || i == x1) break;
-                }
-                if (it->second || j == y1) break;
-            }
-        }
-        return it->second ? 255U : 0U;
-    }
-};
-
 inline void copy(const cybersand::World& world, cybersand::RectI64 region,
                  std::span<std::uint8_t> destination, std::size_t stride_bytes,
-                 WideChunks* wide = nullptr) {
+                 bool wide = false) {
     const std::size_t channels = wide ? 4U : 2U;
     if (region.width < 0 || region.height < 0)
         throw std::invalid_argument("reference region dimensions must not be negative");
@@ -81,7 +47,6 @@ inline void copy(const cybersand::World& world, cybersand::RectI64 region,
 
     for (std::int64_t row = 0; row < region.height; ++row) {
         auto* output = destination.data() + static_cast<std::size_t>(row) * stride_bytes;
-        std::uint8_t alpha = 0;
         for (std::int64_t column = 0; column < region.width; ++column) {
             const auto world_x = region.x + column;
             const auto world_y = region.y + row;
@@ -89,10 +54,8 @@ inline void copy(const cybersand::World& world, cybersand::RectI64 region,
             const auto material = world.stored_material(world_x, world_y);
             const auto id = static_cast<std::uint16_t>(material);
             if (wide) {
-                if (!column || world_x % world.config().chunk_size == 0)
-                    alpha = wide->alpha(world, world_x, world_y);
                 output[offset + 2U] = static_cast<std::uint8_t>(id >> 8U);
-                output[offset + 3U] = alpha;
+                output[offset + 3U] = id == 0U ? 0U : 255U;
             } else if (id > 255U) {
                 throw std::invalid_argument("wide identity reached legacy literal copy");
             }

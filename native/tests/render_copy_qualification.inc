@@ -3,6 +3,7 @@
 // Fixture coverage is adapted from #335's isolation oracle; production R is the
 // corrected #290 implementation, and this file adds no runtime copy selector.
 #include "render_copy_reference.hpp"
+#include "cybersand/render_snapshot.hpp"
 
 #include <algorithm>
 #include <array>
@@ -92,14 +93,12 @@ void compare_batch(const World& world, const std::vector<Case>& cases, Counts& c
     // rescanning/serializing a million-cell World for every tiny rectangle.
     const StateReceipt before(world);
     const bool wide = world.needs_wide_snapshot();
-    render_copy_reference::WideChunks occupied;
     std::vector<GuardedBuffer> reference;
     reference.reserve(cases.size());
     for (const auto& fixture : cases) {
         reference.emplace_back(fixture, wide);
         auto& buffer = reference.back();
-        render_copy_reference::copy(world, fixture.region, buffer.payload(), buffer.stride,
-                                    wide ? &occupied : nullptr);
+        render_copy_reference::copy(world, fixture.region, buffer.payload(), buffer.stride, wide);
         buffer.verify_guards(fixture, count);
     }
     before.verify(world, count);
@@ -201,6 +200,32 @@ void snapshot_width_transitions(Counts& count) {
     restored->set(2, 1, Material::Empty);
     count.check(!restored->needs_wide_snapshot(), "last high identity removed but RG8 still refused");
     compare_batch(*restored, {fixture}, count);
+}
+
+void wide_erase_restores_sparse_bytes(Counts& count) {
+    // Content certificates distinguish bytes, not just IDs. The same Empty
+    // must survive a paint/erase whether its neighbour is vacant or occupied.
+    World world;
+    cybersand::RenderSnapshotExchange exchange(2, 1, 4);
+    constexpr RectI64 sample{3, 2, 1, 1};
+    std::array<std::uint8_t, 4> clear{}, full{};
+    world.copy_render_cells(sample, clear, 4, true);
+    for (const auto material : {static_cast<Material>(256), Material::Empty}) {
+        world.set(sample.x, sample.y, material);
+        const auto update = exchange.publish(world, true);
+        count.check(update.status == cybersand::RenderPublishStatus::Published,
+                    "Single-cell wide paint/erase did not publish");
+        auto patch = exchange.acquire_latest();
+        world.copy_render_cells(sample, full, 4, true);
+        count.check(patch && std::equal(full.begin(), full.end(),
+                    patch->cells().begin(), patch->cells().end()),
+                    "Dirty patch and full refresh differ after paint/erase");
+        count.check(material == Material::Empty ? full == clear : full[2] == 1 && full[3] == 255,
+                    "Erase failed to recover exact sparse bytes or lost wide occupancy");
+    }
+    world.set(sample.x + 1, sample.y, Material::Sand);
+    world.copy_render_cells(sample, full, 4, true);
+    count.check(full == clear, "Empty render identity changed with neighbouring occupancy");
 }
 
 void material_states_and_water(Counts& count) {
@@ -497,9 +522,13 @@ void empty_chunk_ballistic_overlay(Counts& count) {
                     actual.bytes[at + 1U] == (parcel ? state : 0U),
                     "Bulk Empty fill erased or displaced the final ballistic overlay");
     }
+    std::array<std::uint8_t, 8> wide{};
+    world.copy_render_cells({140, -150, 2, 1}, wide, 8, true);
+    count.check(wide == std::array<std::uint8_t, 8>{water, state, 0U, 255U, 0U, 0U, 0U, 0U},
+                "Wide Water parcel overlay or adjacent Empty bytes differ");
     before.verify(world, count);
-    ++count.regions;
-    count.compared_bytes += 128U * 128U * 2U;
+    count.regions += 2;
+    count.compared_bytes += 128U * 128U * 2U + wide.size();
 }
 
 }  // namespace render_copy_qualification
@@ -510,6 +539,7 @@ void test_render_copy_production_qualification() {
     try {
         frame_and_regions(count);
         snapshot_width_transitions(count);
+        wide_erase_restores_sparse_bytes(count);
         material_states_and_water(count);
         randomized_worlds(count);
         endpoints_and_refusals(count);
