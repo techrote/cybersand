@@ -93,6 +93,13 @@ func return_to_observed_launcher(route: String) -> bool:
 	var worker = desktop.simulation_worker
 	var layout: Node = desktop.shared_workbench.workspace_layout
 	var navigation: Node = root.get_node("FeatureNavigation")
+	# A first desktop launch opens the modal map chooser after installation.
+	await process_frame
+	var chooser: Window = desktop.shared_workbench.playbook
+	if is_instance_valid(chooser) and chooser.visible:
+		chooser.close_requested.emit()
+		await process_frame
+		if not check(not chooser.visible, "closing Playbook returns control to the workspace"): return false
 	if route == "menu":
 		# Compact Desk builds its actions when opened. Resolve the visible item
 		# by label, since saved layouts can move it to a different index.

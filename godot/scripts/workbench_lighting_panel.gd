@@ -85,6 +85,8 @@ func _fallback_notice(text: String) -> void:
 	notice = HBoxContainer.new()
 	var label := Label.new()
 	label.text = text
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	notice.add_child(label)
 	var dismiss := Button.new()
 	dismiss.text = "Dismiss"
