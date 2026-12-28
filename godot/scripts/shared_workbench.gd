@@ -21,7 +21,6 @@ const GeneratedMaps = preload("res://scripts/workbench_generated_map.gd")
 const MaterialBaseline = preload("res://scripts/workbench_material_baseline.gd")
 const MaterialHelp = preload("res://scripts/material_renaissance_help.gd")
 const PaintEditor = preload("res://scripts/workbench_paint_editor_controller.gd")
-const ArtBatchPanel = preload("res://scripts/art_batch_panel.gd")
 const WorkbenchBridge = preload("res://scripts/workbench_physics_bridge.gd")
 
 const StrataDocument = preload("res://scripts/depth/workbench_layer_document.gd")
@@ -71,9 +70,10 @@ var applied: Dictionary = {}
 var pilot_slot := -1
 var _pilot_instance_id := 0
 var _pending_pilot_id := -1
+var _legacy_start_id := 0
 var _pilot_returns: Dictionary = {}
 var _roster_models: Array[String] = []
-var _pilot_by_instance := "--pilot-by-instance" in OS.get_cmdline_user_args()
+var _pilot_by_instance := "--pilot-by-instance" in OS.get_cmdline_user_args() or "--workbench" in OS.get_cmdline_user_args()
 
 var _model_ids: Array[String] = []
 var _actor_panel: Window
@@ -95,6 +95,7 @@ var _roster := OptionButton.new()
 var _actor_action: String = ""
 var _liquid_action := false
 var _pending_request_serial := 0
+var _test_replacement_serial := 0
 var presenting := false # A map is installed or on its way, and not yet named and framed.
 # A committed but unadopted World cannot be edited through the retained
 # document. Only fresh construction, never a retained patch, clears this.
@@ -235,9 +236,9 @@ func open_materials_lab() -> void:
 		for side: String in ["left","right","top","bottom"]:
 			margin.add_theme_constant_override("margin_" + side,10)
 		_materials_lab_window.add_child(margin)
-		var panel := preload("res://scripts/material_lab_panel.gd").new()
+		var panel: Control = load("res://scripts/material_lab_panel.gd").new()
 		if material_audition == null:
-			material_audition = preload("res://scripts/material_audition_controller.gd").new()
+			material_audition = load("res://scripts/material_audition_controller.gd").new()
 			material_audition.bind(self)
 		panel.bind_current_scene(material_audition)
 		_materials_lab_panel = panel
@@ -341,6 +342,10 @@ func _spin(row: Control, caption: String, field: SpinBox, low: float, high: floa
 
 func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dictionary = {}) -> void:
 	host = controller
+	# The feature launcher can enter the ordinary Workbench without flags.
+	# Keep the standalone boat and flight entry points on their own defaults.
+	if not host.get_tree().has_meta("cybersand_pixelboats_start") and not host.get_tree().has_meta("pixelflyers_requested"):
+		_pilot_by_instance = true
 	pixel_flight.mount(self)
 	# No previous Art conversation or profile session is read at game startup.
 	_art_history_session = {"state":"no_session","source":"","error":""}
@@ -730,6 +735,7 @@ func _reopen(start: Dictionary, sources: Dictionary) -> void:
 			{},{},false,{},{},bool(sources.get("restore_accepted_water",false))):
 		if is_instance_valid(strata): strata.cancel_candidate()
 		return
+	if not carried.has("size"): _test_replacement_serial = _pending_request_serial
 	if carried.has("map"): # Another map, opened out of a World that Structures held.
 		_pending_pilot_id = 1
 		ExemplarMaps._present.call_deferred(self,carried.map,_pending_request_serial)
@@ -746,7 +752,7 @@ func _reopen(start: Dictionary, sources: Dictionary) -> void:
 
 func open_playbook() -> bool:
 	if not is_instance_valid(playbook):
-		playbook = preload("res://scripts/workbench_playbook.gd").new()
+		playbook = load("res://scripts/workbench_playbook.gd").new()
 		playbook.mount(self)
 	return playbook.open()
 
@@ -756,7 +762,7 @@ func open_patterns() -> bool:
 	if not navigator.goto("paint"): return false
 	var studio: Control = workspace_layout.studio
 	if not is_instance_valid(patterns):
-		patterns = preload("res://scripts/depth/workbench_patterns.gd").new()
+		patterns = load("res://scripts/depth/workbench_patterns.gd").new()
 		studio.left.add_child(patterns)
 		patterns.mount(studio,self)
 	return patterns.open()
@@ -773,7 +779,7 @@ func register_actor_interpolation() -> void:
 func _ensure_art_batches() -> Window:
 	# No panel/provider/conversation state exists until the owner opens Art.
 	if not is_instance_valid(art_batches):
-		art_batches = preload("res://scripts/art_batch_panel.gd").new()
+		art_batches = load("res://scripts/art_batch_panel.gd").new()
 		art_batches.wb = self
 		# Executor calls are also permitted before the Window receives its first
 		# _process callback (e.g. an explicit hidden-panel agent transaction).
@@ -794,7 +800,7 @@ func open_batch_lab() -> void:
 	# Optional and lazy: ordinary Workbench startup creates no tile workers,
 	# provider sessions, experiment files or render targets.
 	if not is_instance_valid(batch_lab):
-		batch_lab = preload("res://scripts/batch_lab/batch_lab_panel.gd").new()
+		batch_lab = load("res://scripts/batch_lab/batch_lab_panel.gd").new()
 		batch_lab.wb = self
 		batch_lab.hide()
 		add_child(batch_lab)
@@ -808,7 +814,7 @@ func capture_batch_source(region: Rect2i) -> Dictionary:
 func open_architecture_lab() -> void:
 	_cancel()
 	if not is_instance_valid(architecture_lab):
-		architecture_lab = preload("res://scripts/batch_lab/architecture_stage_panel.gd").new()
+		architecture_lab = load("res://scripts/batch_lab/architecture_stage_panel.gd").new()
 		architecture_lab.wb = self
 		architecture_lab.hide()
 		add_child(architecture_lab)
@@ -865,7 +871,7 @@ func open_actor_composition() -> void:
 		return
 	_cancel()
 	if not is_instance_valid(_actor_panel):
-		_actor_panel = preload("res://scripts/workbench_actor_panel.gd").new()
+		_actor_panel = load("res://scripts/workbench_actor_panel.gd").new()
 		_actor_panel.hide()
 		add_child(_actor_panel)
 		_actor_panel.mount(self)
@@ -952,6 +958,7 @@ func commit_actor_placement(source: Dictionary, proposed: Dictionary) -> bool:
 		return refuse("The actor pose changed during placement; start a new preview.")
 	var confirmed: Dictionary = ActorInteraction.Manipulator.placement_preview(latest,proposed.position,float(proposed.rotation))
 	if confirmed.is_empty() or not confirmed.valid: return refuse("Place every physical part inside the canvas.")
+	selected.erase("pixelflyers_motion")
 	selected.spawn = [confirmed.position.x,confirmed.position.y]
 	selected["spawn_rotation_degrees"] = rad_to_deg(float(confirmed.rotation))
 	next.selected = id
@@ -1009,7 +1016,7 @@ func open_ambient_profile(id: int) -> void:
 		return
 	_cancel()
 	if not is_instance_valid(_ambient_profile_editor):
-		_ambient_profile_editor = preload("res://scripts/ambient/ambient_profile_editor.gd").new()
+		_ambient_profile_editor = load("res://scripts/ambient/ambient_profile_editor.gd").new()
 		_ambient_profile_editor.hide()
 		add_child(_ambient_profile_editor)
 		_ambient_profile_editor.mount(self)
@@ -1085,7 +1092,7 @@ func apply_ambient_group(ids: Array, profile: Dictionary, expected: Dictionary) 
 	for item: Dictionary in transactions:
 		var id: int = item.instance_id
 		actor(applied, id)["control"] = item.configuration.duplicate(true)
-		_pilot_returns.erase(id)
+		_controller_edited(id,item.configuration)
 		if id == pilot_id():
 			_cancel()
 			_pilot_instance_id = 0
@@ -1098,7 +1105,7 @@ func apply_ambient_group(ids: Array, profile: Dictionary, expected: Dictionary) 
 func set_ambient_overlay(id: int, enabled: bool) -> void:
 	_ambient_overlay_id = id if enabled and not actor(applied, id).is_empty() else 0
 	if _ambient_overlay_id > 0 and not is_instance_valid(_ambient_overlay):
-		_ambient_overlay = preload("res://scripts/ambient/ambient_debug_overlay.gd").new()
+		_ambient_overlay = load("res://scripts/ambient/ambient_debug_overlay.gd").new()
 		host.get_node("Layout/World").add_child(_ambient_overlay)
 	if is_instance_valid(_ambient_overlay) and _ambient_overlay_id == 0: _ambient_overlay.hide()
 
@@ -1201,13 +1208,22 @@ func release_pilot() -> void:
 	message = "Human input released; autonomous controllers continue."
 
 
+# Hand back can leave a non-human producer driving an authored Human.
+# Read the live assignment for labels and the next takeover's return target.
+func live_control(a: Dictionary) -> Dictionary:
+	if host.physical_actor_session != null:
+		var live: Dictionary = host.physical_actor_session.workbench_configuration(int(a.id))
+		if not live.is_empty(): return live
+	return ActorCatalog.control_for(a)
+
+
 func pilot_instance(id: int) -> bool:
 	if not _editable(): return false
 	var a := actor(applied,id)
 	if a.is_empty() or not ActorCatalog.supports(str(a.model),"human"):
 		return refuse("This actor cannot be piloted.")
-	var prior := ActorCatalog.control_for(a)
-	var control := prior.duplicate(true)
+	var prior := live_control(a)
+	var control := ActorCatalog.control_for(a)
 	control.source = "human"
 	control.enabled = true
 	if not _commit_control(id,control): return false
@@ -1225,6 +1241,17 @@ func pilot_instance(id: int) -> bool:
 	return true
 
 
+# Deliberate paused Scene/Drive choice. Course actions, inspection and
+# transient takeovers use pilot_instance only and cannot rewrite this ID.
+func choose_start_pilot(id: int) -> bool:
+	if not host.paused: return pilot_instance(id)
+	if not _editable_authored_world() or not pilot_instance(id): return false
+	applied.start_pilot = id
+	_legacy_start_id = 0
+	message = "Pilot #%d · Save start and Test use this instance. Jobs keep their own drivers." % id
+	return true
+
+
 func hand_back_pilot() -> bool:
 	var id := pilot_id()
 	var a := actor(applied,id)
@@ -1236,19 +1263,27 @@ func hand_back_pilot() -> bool:
 		control.source = "scripted" if ActorCatalog.supports(str(a.model),"scripted") else "passive"
 	# A fallback hand-back changes producer, never the authored starting item.
 	control.usable_index = ActorCatalog.control_for(a).usable_index
-	if not set_actor_control(id,control): return false
+	# The session gets the prior producer. The starting actor must remain
+	# a valid Human in the document, even while a script drives it live.
+	if not _commit_control(id,control,true): return false
+	_pilot_returns.erase(id)
 	message = "Handed #%d back to %s control%s." % [id,control.source,"" if control.enabled else " (decisions stopped)"]
 	return true
 
 
 func set_actor_control(id: int, control: Dictionary) -> bool:
 	if not _commit_control(id,control): return false
-	# An explicit controller edit supersedes a previous temporary takeover.
-	_pilot_returns.erase(id)
+	_controller_edited(id,control)
 	return true
 
 
-func _commit_control(id: int, control: Dictionary) -> bool:
+func _controller_edited(id: int, control: Dictionary) -> void:
+	_pilot_returns.erase(id)
+	if id == applied.get("start_pilot",0) and (control.source != "human" or not control.enabled):
+		applied.erase("start_pilot")
+
+
+func _commit_control(id: int, control: Dictionary, hand_back: bool = false) -> bool:
 	if not _editable() or host.physical_actor_session == null: return false
 	var a := actor(applied,id)
 	if a.is_empty(): return refuse("Unknown actor instance.")
@@ -1257,7 +1292,8 @@ func _commit_control(id: int, control: Dictionary) -> bool:
 	if id == pilot_id(): _cancel()
 	if not host.physical_actor_session.set_workbench_control(id,control):
 		return refuse(host.physical_actor_session.last_error)
-	a.control = control.duplicate(true)
+	if not hand_back or id != applied.get("start_pilot",0):
+		a.control = control.duplicate(true)
 	if id == pilot_id() and (control.source != "human" or not control.enabled):
 		_pilot_instance_id = 0
 		pilot_slot = -1
@@ -1334,7 +1370,7 @@ func actor(setup_data: Dictionary, id: int) -> Dictionary:
 
 func toggle_clearance() -> bool:
 	if clearance == null:
-		clearance = preload("res://scripts/workbench_clearance.gd").new()
+		clearance = load("res://scripts/workbench_clearance.gd").new()
 		clearance.mount(self)
 	return clearance.toggle()
 
@@ -1746,6 +1782,7 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 	_pending_material_baseline = material_baseline.duplicate(false)
 	_pending_retain_generated = preserve
 	_pending_request_serial = int(host.pending_microscenario_apply.serial)
+	_test_replacement_serial = _pending_request_serial if not preserve and not applied.is_empty() else 0
 	districts.water_asked(water,_pending_request_serial)
 	pixel_flight.replacement_submitted(_pending_request_serial,preserve)
 	if is_instance_valid(strata): strata.play_apply_submitted(_pending_request_serial,preserve or retain_layers)
@@ -1839,6 +1876,11 @@ func set_simulation_scope(mode: String, margin: Vector2i = Vector2i(128,128)) ->
 func installed(candidate: Dictionary) -> void:
 	var installed_request_serial := int(host.pending_microscenario_apply.get("serial",0))
 	var retained_cells := _pending_retain_generated and _pending_request_serial > 0 and _pending_request_serial == installed_request_serial
+	# Submission can still fail native preparation. Only the acknowledged
+	# replacement of this World ends a Test attempt, even for identical maps.
+	if installed_request_serial > 0 and installed_request_serial == _test_replacement_serial:
+		test_play.replaced()
+	_test_replacement_serial = 0
 	simulation_scope.installed(host,retained_cells)
 	var retained_flight_view := not _saved_view.is_empty()
 	var selected_material: int = int(candidate.material)
@@ -1861,7 +1903,7 @@ func installed(candidate: Dictionary) -> void:
 	if art_batches != null: art_batches.executor.canvas_changed()
 	_pending_request_serial = 0
 	set_ambient_overlay(0, false)
-	if not _pending_retain_generated:
+	if not retained_cells:
 		_pilot_returns.clear()
 	else:
 		for id: int in _pilot_returns.keys():
@@ -1876,15 +1918,21 @@ func installed(candidate: Dictionary) -> void:
 	_pending_generated.clear()
 	_pending_material_baseline.clear()
 	_pending_retain_generated = false
+	var previously_had_actors: bool = not applied.get("actors",[]).is_empty()
 	applied = candidate.duplicate(true)
 	pixel_flight.installed.call_deferred(retained_flight_view,installed_request_serial)
 	if is_instance_valid(strata): strata.play_installed()
-	# Never reinterpret an explicit Observer save as "pick any Human".
-	# In installed mode, edits preserve Observer and a removed pilot cannot
-	# transfer control to the next actor that happens to occupy its slot.
-	var choose_initial := _pending_pilot_id < 0 and (not retained_cells or not _pilot_by_instance)
-	var desired_pilot := _pending_pilot_id if _pending_pilot_id >= 0 else _pilot_instance_id
-	if _pilot_by_instance and choose_initial: desired_pilot = int(applied.selected)
+	# List presentation never owns input. An explicit request (including a
+	# voyage's Observer = 0) wins over both a live edit and a fresh document.
+	# Legacy v2 starts put the preferred Human in selected. A non-pilotable
+	# selection still allows the original first-enabled-Human default.
+	var initial_cast := not retained_cells or not previously_had_actors
+	var choose_initial := _pending_pilot_id < 0 and initial_cast
+	var desired_pilot := _pilot_instance_id
+	if _pending_pilot_id >= 0:
+		desired_pilot = _pending_pilot_id
+	elif choose_initial:
+		desired_pilot = int(applied.get("start_pilot",applied.selected))
 	_pending_pilot_id = -1
 	_pilot_instance_id = 0
 	pilot_slot = -1
@@ -1892,12 +1940,13 @@ func installed(candidate: Dictionary) -> void:
 		var desired := actor(applied,desired_pilot)
 		if not desired.is_empty() and ActorCatalog.control_for(desired).source == "human" and ActorCatalog.control_for(desired).enabled:
 			_pilot_instance_id = desired_pilot
-		elif choose_initial:
+		elif choose_initial and not applied.has("start_pilot"):
 			for a: Dictionary in applied.actors:
 				if ActorCatalog.control_for(a).source == "human" and ActorCatalog.control_for(a).enabled:
 					_pilot_instance_id = int(a.id)
 					break
 		pilot_slot = host.physical_actor_session.slot_for_instance(_pilot_instance_id)
+	if initial_cast: _legacy_start_id = 0 if applied.has("start_pilot") else pilot_id()
 	if host.workbench_toggle_hold: _cancel()
 	var roster_choice := _model.selected
 	_model.clear()
@@ -1952,7 +2001,7 @@ func installed(candidate: Dictionary) -> void:
 	_instances.add_item("Observer",0)
 	for a: Dictionary in applied.actors:
 		_instances.add_item("%d · %s" % [int(a.id),str(a.model).capitalize()],int(a.id))
-	select_instance(selected_id(),true)
+	select_instance(selected_id(),true,not initial_cast)
 	if not applied.source.is_empty():
 		host.workbench_source(Vector2i(applied.source[0],applied.source[1]),int(applied.source[2]),"configure")
 	if not had_view and applied.actors.any(func(a:Dictionary)->bool:return str(a.model).begins_with("pixeltank_")):
@@ -2131,6 +2180,14 @@ func _inventory_report(receipt: Dictionary, rounded_on_apply: bool) -> String:
 	return report
 
 
+func applied_water_label() -> String:
+	var law := _water_identity(host.tower_context)
+	if law.begins_with("Wave Flow"): return "Wave Flow"
+	if "pressure" in law.to_lower(): return "PressureFlow"
+	if law.begins_with("freemass/"): return "FreeMass"
+	return law.trim_suffix("/default")
+
+
 func _water_identity(context: Dictionary) -> String:
 	if bool(context.get("wave_flow",{}).get("enabled",false)):
 		return "Wave Flow (FreeMass carrier)"
@@ -2223,11 +2280,24 @@ func _participation_report(snapshot: CyberSimulationSnapshot) -> String:
 	return result + ". An inline owner counts as one claimant. CPU utilization is a separate measure."
 
 
-func select_instance(id: int, installing: bool = false) -> bool:
+func select_instance(id: int, installing: bool = false, retained: bool = false) -> bool:
 	if not installing and busy(): return refuse("Wait for owner acknowledgement.")
 	var a := actor(applied,id)
 	if a.is_empty() and id != 0: return refuse("Unknown instance.")
 	_cancel()
+	# An edit may split the legacy selection and pilot. Keep the document
+	# itself current, including when an inspection returns to its old row.
+	# A fresh load never changes the representation of the supplied start.
+	if _legacy_start_id > 0 and (not installing or retained) and applied.get(Setup.ROUTE_EVENTS,[]).is_empty():
+		var initial := actor(applied,_legacy_start_id)
+		if initial.is_empty():
+			_legacy_start_id = 0
+		elif id == _legacy_start_id:
+			applied.erase("start_pilot")
+		else:
+			var configuration := ActorCatalog.control_for(initial)
+			if configuration.enabled and configuration.source == "human":
+				applied.start_pilot = _legacy_start_id
 	applied.selected = id
 	_instances.select(_instances.get_item_index(id))
 	var options: Dictionary = a.get("options",Setup.DEFAULT_OPTIONS)
@@ -2313,6 +2383,7 @@ func _replace_actor(model: String) -> bool:
 			replacement.options[key] = old.options[key]
 		elif old.model == model:
 			replacement.options[key] = old.options[key]
+	if next.get("start_pilot",0) == old.id: next.erase("start_pilot")
 	next.actors[next.actors.find(old)] = replacement
 	next.selected = next.next_id
 	next.next_id = int(next.next_id)+1
@@ -2326,6 +2397,7 @@ func remove_selected() -> bool:
 	if not _editable(): return false
 	if selected_id() == 0: return refuse("Select an instance first.")
 	var next := applied.duplicate(true)
+	if next.get("start_pilot",0) == selected_id(): next.erase("start_pilot")
 	next.actors.erase(actor(next,selected_id()))
 	next.selected = 0
 	return apply(next,true,0,false,not host.paused,{},{},false)
@@ -2370,17 +2442,22 @@ func reset_selected() -> bool:
 # remain part of the start. _pilot_returns is cleared on explicit reassignment
 # and on actor removal. Never mutate the live assignment while serializing.
 func authored_start() -> Dictionary:
-	if not _pilot_by_instance or applied.get(Setup.ROUTE_EVENTS,[]).is_empty(): return applied
+	if applied.get(Setup.ROUTE_EVENTS,[]).is_empty(): return applied
 	var start := applied.duplicate()
+	# A legacy split made while placing the cast is only an inspection
+	# safeguard. A course authored afterwards names its own first driver.
+	# Loading an explicit ID or using Pilot + start clears _legacy_start_id.
+	if _legacy_start_id > 0 and start.get("start_pilot",0) == _legacy_start_id:
+		start.erase("start_pilot")
 	start.actors = applied.actors.duplicate(true)
 	for a: Dictionary in start.actors:
-		if _pilot_returns.has(int(a.id)):
+		if _pilot_returns.has(int(a.id)) and a.id != start.get("start_pilot",0):
 			var prior: Dictionary = _pilot_returns[int(a.id)].duplicate(true)
 			prior.usable_index = ActorCatalog.control_for(a).usable_index
 			a.control = prior
 	var first := int(start.route_events[0].actor)
 	var driver := actor(start,first)
-	if pilot_id()>0 and not driver.is_empty():
+	if not start.has("start_pilot") and not driver.is_empty():
 		var control := ActorCatalog.control_for(driver)
 		if control.enabled and control.source=="human": start.selected = first
 	return start
@@ -3289,6 +3366,7 @@ func _process(_delta: float) -> void:
 	if _pending_request_serial > 0 and host.pending_microscenario_apply.is_empty():
 		if is_instance_valid(strata): strata.play_apply_failed()
 		_pending_request_serial = 0
+		_test_replacement_serial = 0
 		_authored_load_notice_serial = 0
 		_pending_generated.clear()
 		_pending_material_baseline.clear()
@@ -3331,7 +3409,7 @@ func _process(_delta: float) -> void:
 		if host.physical_actor_session != null and (host.paused or lighting == null or bool(lighting.values.get("names",false))):
 			for a: Dictionary in applied.get("actors",[]):
 				var slot: int = host.physical_actor_session.slot_for_instance(int(a.id))
-				var control := ActorCatalog.control_for(a)
+				var control := live_control(a)
 				var role := "PILOT" if int(a.id) == pilot_id() else str(control.source)
 				var caption := "#%d %s · %s" % [a.id,a.model,role]
 				if _pilot_by_instance:

@@ -4,6 +4,21 @@
   "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
   "questions": [
     {
+      "id": "WB-AUTHOR-009",
+      "query": "How do I pilot the second Scout in Last Lift and try a breakable copy without changing the original?",
+      "canonical": ["architecture/workbench-interoperability.md"],
+      "facts": [
+        "Pause and place the second assembly in Scene.",
+        "Pilot + start selects the instance for Save and Test independently of inspection. Retained edits keep the live pilot or Observer in both lists.",
+        "Wait for Breakable to be live, use Test copy and Return to discard it."
+      ],
+      "sources": [
+        "../godot/scripts/shared_workbench.gd::choose_start_pilot",
+        "../godot/scripts/workbench_test_play.gd::_stage",
+        "../godot/tests/test_workbench_breakable_switch.gd::last_lift"
+      ]
+    },
+    {
       "id": "WB-INDEPENDENT-001",
       "query": "What does independent Workbench presentation move off Main and how can I toggle actor interpolation?",
       "canonical": ["architecture/workbench-interoperability.md"],
@@ -375,7 +390,7 @@
         "architecture/workbench-interoperability.md"
       ],
       "facts": [
-        "Maps → Put the Kettle On needs the panorama option and uses one 8192 × 1024 World.",
+        "On Windows, Maps → Put the Kettle On uses one 8192 × 1024 World without a panorama flag.",
         "Cutting the timber hatch in Tin Row opens the low road to Crane Court.",
         "Without the rain Runner stops at the weir and Restart returns to tick zero."
       ],

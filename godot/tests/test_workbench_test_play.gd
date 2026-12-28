@@ -36,6 +36,8 @@ func _course_return(trial: Node, visible: bool, partial: bool) -> bool:
 	var source := _editor()
 	var serial: int = trial.result_serial
 	if not check(ui.actions.invoke("play.test"),"Launch course / "+ui.message): return false
+	if not await until(func() -> bool: return not trial.running() or FileAccess.file_exists(trial._root.path_join(Play.START)),
+			"Course staged before comparing its digest"): return false
 	var digest := FileAccess.get_sha256(trial._root.path_join(Play.START))
 	if visible:
 		if not await until(func() -> bool: return not trial.running() or not trial._receipt().is_empty(),
@@ -99,10 +101,13 @@ func studio_case() -> void:
 	if visible: await capture("test-play-editor")
 	if not check(ui.actions.invoke("play.test"), "Open a test copy / "+str(ui.message)): return
 	check(trial.running() and not trial.request(), "Duplicate launch refused")
+	check(trial._hold.visible and trial._hold.ok_button_text == "Cancel" and not trial._hold.get_ok_button().disabled,
+		"Cancel available during copy")
 	var path: String = trial._root
 	if visible:
 		if not await until(func() -> bool: return not trial.running() or not trial._receipt().is_empty(),
 				"Windowed guest acknowledges simulation"): return
+		if not await until(func() -> bool: return trial._usable, "Test controls presented"): return
 		var live: Dictionary = trial._receipt()
 		if check(trial.running() and live.get("accepted",false) and live.get("drawn",false) and live.get("display","headless") != "headless" \
 				and live.get("frames",0) > 0, "Actual rendered guest admitted and advancing"):
@@ -146,12 +151,15 @@ func studio_case() -> void:
 	check(trial.result_serial == 4 and not trial.last_result.ok and not trial.last_result.has("course") \
 		and trial.last_result.cleaned and _editor() == source, "Interrupted test preserved editor without recycling a result")
 	_look_case()
+	check(Play.MAX_START == Play.Layers.FILE_LIMIT and Play.MAX_SURVEYS == Setup.MAX_SURVEYS,
+		"Lightweight boot limits match authored formats")
 	check(not Play._valid(PackedStringArray(["../name","abc","ordinary","verify"])), "Invalid child identity refused")
 	check(not Play._valid(PackedStringArray(["-"+"a".repeat(31),"b".repeat(64),"ordinary","verify"])), "Signed token refused")
 	if not visible:
 		# Closing the editor removes its frame polling. Exercise the bounded
 		# exit join with a real helper, without simulating a process exit.
 		if not check(trial.request(), "Close editor during startup"): return
+		if not await until(func() -> bool: return trial._pid > 0, "Private helper started before editor exit"): return
 		var pending_path: String = trial._root
 		host.queue_free()
 		host = null

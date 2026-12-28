@@ -817,7 +817,7 @@ static func _route_error(events: Variant, actors: Array, size: Vector2i, surveys
 	return ""
 
 static func validate(value: Variant, check_starting_paint: bool = true) -> String:
-	if not value is Dictionary or not _keys(value,ROOT_KEYS + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) + ([LOOKS_KEY] if value.has(LOOKS_KEY) else []) \
+	if not value is Dictionary or not _keys(value,ROOT_KEYS + (["start_pilot"] if value.has("start_pilot") else []) + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) + ([LOOKS_KEY] if value.has(LOOKS_KEY) else []) \
 			+ ([FINISH_REGION] if value.has(FINISH_REGION) else []) \
 			+ ([ROUTE_EVENTS] if value.has(ROUTE_EVENTS) else []) \
 			+ ([SURVEYS] if value.has(SURVEYS) else []) \
@@ -876,6 +876,13 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 	if not capacity_error.is_empty(): return capacity_error
 	if not _integer(value.selected,0,2147483646) or (value.selected != 0 and not ids.has(int(value.selected))):
 		return "Selected instance does not exist."
+	if value.has("start_pilot"):
+		if not _integer(value.start_pilot,1,2147483646) or not ids.has(int(value.start_pilot)):
+			return "Starting pilot does not exist."
+		for a: Dictionary in value.actors:
+			if int(a.id) != int(value.start_pilot): continue
+			var control := ActorCatalog.control_for(a)
+			if not control.enabled or control.source != "human": return "Starting pilot must have human control."
 	if not value.edits is Array: return "Invalid starting paint history."
 	if check_starting_paint:
 		if value.edits.size() > MAX_STAMPS: return "Starting paint capacity exhausted."
@@ -1095,11 +1102,13 @@ static func compile_rectangles(setup: Dictionary) -> Dictionary:
 static func compact_edits(setup: Dictionary) -> Dictionary:
 	var result := rectangles(setup)
 	if result.has("error"): return result
-	var runs: Array = result.runs
+	return {"edits":edits_from_runs(result.runs)}
+
+static func edits_from_runs(runs: Array) -> Array:
 	var edits := []
 	for i: int in range(0, runs.size(), 5):
 		edits.append([int(runs[i]), int(runs[i+1]), int(runs[i+2]), int(runs[i+3]), int(runs[i+4])])
-	return {"edits": edits}
+	return edits
 
 static func _path(label: String) -> String:
 	if label.is_empty() or label.length() > 48:
@@ -1130,6 +1139,12 @@ static func write_named(label: String, setup: Dictionary) -> String:
 # or material-baseline Save/Load. This never restores a live command or lease.
 static func canonical_actor_numbers(actor: Dictionary) -> void:
 	actor.id = int(actor.id)
+	# Scene placement and the physical owner use Vector2 coordinates. JSON
+	# text need not round-trip a promoted Vector2 component's double bits.
+	# Restore the exact coordinate the canvas and physics use, without
+	# quantising independent parameters such as the authored angle.
+	var spawn := point(actor.spawn)
+	actor.spawn = [spawn.x,spawn.y]
 	if actor.has("control"):
 		for key: String in ["version","decision_ticks","usable_index"]:
 			actor.control[key] = int(actor.control[key])
@@ -1177,6 +1192,7 @@ static func canonical_start(setup_data: Dictionary) -> Dictionary:
 		setup_data[key] = int(setup_data[key])
 	for key: String in ["extent","source","liquid_policy"]:
 		setup_data[key] = Array(PackedInt32Array(setup_data[key]))
+	if setup_data.has("start_pilot"): setup_data.start_pilot = int(setup_data.start_pilot)
 	canonical_route_numbers(setup_data)
 	for row: Dictionary in setup_data.get(SURVEYS,[]):
 		for key: String in ["material","change","ink"]: row[key] = int(row[key])

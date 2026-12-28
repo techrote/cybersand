@@ -7,7 +7,27 @@ const DESTRUCTION_SCENE := "res://object_shard_m5_destruction.tscn"
 var _launcher_change_pending := false
 var last_error := ""
 
+# Windows shows the native window before the first scene or script runs.
+# Start without activation, restore ordinary launches immediately and let a
+# Test guest become focusable on its first deliberate click.
+var _waiting_for_click := false
+
+
+func _enter_tree() -> void:
+	if OS.get_name() != "Windows" or DisplayServer.get_name() == "headless": return
+	var args := OS.get_cmdline_user_args()
+	_waiting_for_click = not args.is_empty() and args[0].begins_with("--workbench-test-child=")
+	if not _waiting_for_click:
+		get_window().unfocusable = false
+		# Clearing NO_FOCUS only changes the style; it does not activate
+		# an ordinary Windows launch. Native popup menus need a focused owner.
+		get_window().grab_focus.call_deferred()
+
+
 func _input(event: InputEvent) -> void:
+	if _waiting_for_click and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_waiting_for_click = false
+		get_window().unfocusable = false
 	handle_navigation_input(event, get_viewport())
 
 

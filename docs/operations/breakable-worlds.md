@@ -2,7 +2,7 @@
 title: Breakable worlds
 status: Current
 document-kind: guide
-scope: The Breakable switch and the six breakable worlds in the Workbench
+scope: The Breakable switch and support inspection, training maps and six demolition worlds in the Workbench
 canonical-for: [breakable-world, general-strength, breakable-world-maps, world-sample-sheets, objectshard-stress-canvas, back-walls, fuel-bursts]
 last-reviewed: 2026-12-26
 related-documents: [../architecture/objectshard-under-collapse.md, collapse-theatre.md, ../reference/status-and-roadmap.md]
@@ -35,6 +35,28 @@ It runs on the Collapse Theatre's own settings (`COLLAPSE` in
 Here everything hard can come loose. **Structures** without Breakable keeps to the older, shorter
 list (wood, brick, concrete, granite, steel, tiles, glass), and everything else holds like
 ground. Earlier maps and jobs hang their loads from such materials.
+
+## How do I read Supports?
+
+Enable Breakable, wait for **live**, then turn on **Supports** before
+cutting. Mint marks sampled native fixed cells. Yellow marks narrow
+geometry with no sampled neighbours across one axis. Orange bounds come
+from loose body poses. Pink marks previously fixed samples that disappeared.
+A change of view or toggling Supports starts a new comparison. The overlay
+reads at completed boundaries, at most about 160 × 96 points every 350 ms
+while visible. It cannot measure stress, certify a root or predict wet
+collapse. Use a disposable copy to see the outcome. Put real supports on
+Play and use the scenery layers for signs and decorative bracing.
+
+Two editable starts in Maps share the normal four-layer path. Rebuild both
+with `python tools/worlds/lastlift.py`. The recipe exposes span, depth
+and lift on the drop deck. Keep a gap at the sides and clearance underneath.
+
+* **Last Lift** — in Test blast the amber pin at (384,380) with radius 14.
+  The striped bridge seats in the socket. Drive Scout east with D.
+* **Skyjack** — blast (220,252), then hold W and F to reach the stuck
+  hatch. Break the loose lip above Wisp near (242,258) then (260,258).
+  Rise through the opening. Release thrust at the top.
 
 ## Which worlds were made for it?
 

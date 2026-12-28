@@ -878,6 +878,18 @@ func open_workbench_mechanics() -> void:
 	workbench_mechanics.open_panel()
 
 
+func accepted_water_settings() -> Dictionary:
+	var accepted_water := {}
+	var construction_keys: Array = FACE_TUNING + WAVE_TUNING + WAVE_SPILL_SWITCHES + WAVE_SPILL_TUNING + [
+		"workbench_wave_flow","workbench_ballistic","workbench_face_release",
+		"workbench_inertial_signed","workbench_fine_cores","workbench_worker_threads",
+		"pressure_gas_compartment_capacity","pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells",
+		"pressure_bulk_transport","pressure_bulk_ballistic_pour","pressure_bulk_inertia","workbench_pressure_large_repair","workbench_pressure_bulk","workbench_pressure_voyages"]
+	for key: String in construction_keys:
+		if microscenario_liquid_setup.has(key): accepted_water[key] = microscenario_liquid_setup[key]
+	return accepted_water
+
+
 func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
 		material_baseline: Dictionary = {}, restore_accepted_water: bool = false, start_name: String = "",
 		carried: Dictionary = {}) -> bool:
@@ -910,14 +922,7 @@ func workbench_restart(candidate: Dictionary, generated_packet: Dictionary = {},
 	# A restart creates a new Main as well as a new native owner. Carry the last
 	# accepted construction options, not unsubmitted/invalid edits in the panel.
 	# Otherwise an active Wave World silently returns to its FreeMass carrier.
-	var accepted_water := {}
-	var construction_keys: Array = FACE_TUNING + WAVE_TUNING + WAVE_SPILL_SWITCHES + WAVE_SPILL_TUNING + [
-		"workbench_wave_flow","workbench_ballistic","workbench_face_release",
-		"workbench_inertial_signed","workbench_fine_cores","workbench_worker_threads",
-		"pressure_gas_compartment_capacity","pressure_gas_cadence","pressure_gas_atmosphere_recheck","pressure_gas_atmosphere_cells",
-		"pressure_bulk_transport","pressure_bulk_ballistic_pour","pressure_bulk_inertia","workbench_pressure_large_repair","workbench_pressure_bulk","workbench_pressure_voyages"]
-	for key: String in construction_keys:
-		if microscenario_liquid_setup.has(key): accepted_water[key] = microscenario_liquid_setup[key]
+	var accepted_water := accepted_water_settings()
 	_reload_failed_playable_scene.call_deferred({"workbench":candidate.duplicate(true),
 		"workbench_water_options":accepted_water,
 		"workbench_sources":{"generated_packet":generated_packet.duplicate(true),

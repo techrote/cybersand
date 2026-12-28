@@ -59,11 +59,43 @@ func exercise() -> bool:
 	if not check(is_equal_approx(ui.actor(ui.applied,5).options.mass_multiplier,1.25),"Tune inspected body only"): return false
 	editor.refresh()
 	await _press(editor.actions.Pilot.get_global_rect().get_center())
-	if not check(ui.pilot_id()==5,"Possess the new actor"): return false
+	if not check(ui.pilot_id()==5 and ui.applied.get("start_pilot")==5,"Possess the new actor"): return false
 	await _press(editor.actions.Duplicate.get_global_rect().get_center())
 	await _press(_at(Vector2(382,192)))
 	if not await until(paused_publication,"clone acknowledged"): return false
 	if not check(ui.applied.actors.size()==6 and ui.pilot_id()==5 and ui.selected_id()==6,"Copy preserves pilot"): return false
+	editor.refresh()
+	editor._xyz[0].text = "382.25"
+	editor._xyz[1].text = "154.5"
+	editor._xyz[2].text = "15"
+	editor.actions.Set.pressed.emit()
+	if not await until(paused_publication,"exact authored position"): return false
+	var copy: Dictionary = ui.actor(ui.applied,6)
+	if not check(copy.spawn == [382.25,154.5] and is_equal_approx(copy.spawn_rotation_degrees,15.0) and ui.pilot_id()==5,"Arrange the copy without taking control / "+str(ui.message)): return false
+	# Reclaim the authored Scout after Observer, inspect its twin and hand
+	# back live control. The authored human configuration must still load.
+	editor.refresh()
+	editor.actions.Pilot.pressed.emit()
+	if not check(ui.pilot_id()==6 and editor._inspect(5),"Inspect first Scout while the twin drives"): return false
+	editor.actions.Pilot.pressed.emit()
+	var original: Dictionary = ui.actor(ui.applied,5).control.duplicate(true)
+	editor.actions.Observer.pressed.emit()
+	if not check(ui.pilot_id()==0 and ui.applied.get("start_pilot")==5,"Observer keeps Scout start"): return false
+	editor.actions.Pilot.pressed.emit()
+	if not check(ui.pilot_id()==5 and editor._inspect(6),"Reclaim first Scout and inspect twin"): return false
+	editor.actions["Hand back"].pressed.emit()
+	var start: Dictionary = ui.authored_start()
+	if not check(ui.pilot_id()==0 and host.physical_actor_session.workbench_control(5).source!="human" \
+			and start.get("start_pilot")==5 and ui.actor(start,5).control==original,
+			"Hand back releases only the live Scout, preserving its authored control"): return false
+	ui._name.text = "scene-pair"
+	if not check(ui.save_setup() and ui.load_setup(),"Save and reopen two copies / "+ui.message): return false
+	if not await until(paused_publication,"pair reopened"): return false
+	if not check(ui.pilot_id()==5 and ui.selected_id()==6 and ui.actor(ui.applied,6).spawn==copy.spawn,"Start is independent of inspection"): return false
+	if DisplayServer.get_name()=="headless":
+		if not check(ui.test_play.request(),"Test the pair / "+ui.message): return false
+		if not await until(func() -> bool: return not ui.test_play.running(),"pair returned"): return false
+		if not check(ui.test_play.last_result.get("start_pilot")==5 and ui.test_play.last_result.ok,"Test pilots the exact chosen Scout"): return false
 	root.size = Vector2i(1280,720)
 	await _wait_layout()
 	editor.refresh()

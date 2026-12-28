@@ -126,7 +126,8 @@ func installed(preserve_view: bool = false, request_serial: int = 0) -> void:
 		if not flight_start: workbench.set_flight_view(false)
 	elif not aircraft:
 		workbench.set_flight_view(false)
-	DisplayServer.window_set_title("CyberSand · PixelFlyers · Draft/HOLD" if flight_start else "CyberSand · Development workbench")
+	if not workbench.test_play.child:
+		DisplayServer.window_set_title("CyberSand · PixelFlyers · Draft/HOLD" if flight_start else "CyberSand · Development workbench")
 	if aircraft:
 		_install_weather(preserve_view)
 		# An actor can join any map. Only a dedicated flight start requests

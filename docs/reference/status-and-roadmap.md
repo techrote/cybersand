@@ -4,7 +4,7 @@ status: Current
 document-kind: reference
 scope: Current implementation map, unresolved correctness and policy decisions, and bounded next checkpoints
 canonical-for: [implementation-status, foundational-priorities, open-decisions]
-last-reviewed: 2026-12-22
+last-reviewed: 2026-12-26
 related-documents: [validation-evidence.md, invariants.md, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/development-claims-remediation-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
@@ -14,7 +14,10 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 On main through #1074, #1075 and #1076, with qualified Windows and Linux runtimes. The
 [handoff](../operations/handoff-2026-12-26.md) names the commits, the checks, the
-editable sources and what is open. The broader Workbench pass starts there and is not begun.
+editable sources and what is open. The [Windows Workbench branch](../architecture/workbench-interoperability.md#from-maps-to-test-copy)
+adds unified discovery, authored pilot IDs, smaller Kettle edits, support
+inspection and two playable examples. Foreground activation, cold-open
+latency and platform qualification remain open.
 
 ## Phase 12 pilot controls — 22 December 2026
 

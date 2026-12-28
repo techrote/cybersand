@@ -7,6 +7,8 @@ func exercise() -> bool:
 	for pair: Array in [[1,Vector2(306,286)],[3,Vector2(500,78)]]:
 		if not check(ui.select_instance(pair[0]) and ui.duplicate_selected(pair[1]),"duplicate"): return false
 		if not await until(paused_publication,"copy accepted"): return false
+	if not check(ui.pilot_id()==2 and ui.selected_id()==5 and ui.authored_start().get("start_pilot")==2,
+			"Legacy Scout start survives inspection and duplicate placement in either list"): return false
 	var cast := identity()
 	if not check(ui.select_instance(3) and ui.pixelflyers_edit("trim",{"value":0.25}) and ui.select_instance(5),
 			"switch Wisp before pause acknowledgement"): return false

@@ -115,7 +115,7 @@ static func validate(document: Variant) -> String:
 	var wide := Setup._integer(document.extent[0], Panorama.EXTENT.x, Panorama.EXTENT.x) \
 		and Setup._integer(document.extent[1], Panorama.EXTENT.y, Panorama.EXTENT.y)
 	if wide:
-		if not Panorama.enabled(): return "8192 × 512 Strata requires the experimental Windows Panorama launcher."
+		if not Panorama.enabled(): return "8192 × 512 Strata requires Windows."
 	else:
 		for side: Variant in document.extent:
 			if not Setup._integer(side, 512, Setup.MAX_CANVAS_SIDE) or int(side) % 64 != 0:

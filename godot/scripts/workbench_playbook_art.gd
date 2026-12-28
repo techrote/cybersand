@@ -51,6 +51,32 @@ static func draw(canvas: Control, id: String) -> void:
 	canvas.draw_rect(Rect2(Vector2.ZERO,canvas.size),INK)
 	canvas.draw_set_transform(((canvas.size-SIZE*unit)*0.5).round(),0.0,Vector2.ONE*unit)
 	match id:
+		"skyjack":
+			_sky(canvas,[INK,PLUM,IRIS,CORAL,PEACH,CITRUS],id)
+			_sun(canvas,121,17,11,MILK)
+			for x: int in [39,104]:
+				_r(canvas,x,19,14,45,HULL)
+				for y: int in range(22,62,6): _r(canvas,x+2,y,10,2,FOAM)
+			_r(canvas,0,56,168,8,INK)
+			_r(canvas,53,25,51,4,INK)
+			_r(canvas,64,23,6,8,CITRUS)
+			_r(canvas,72,26,29,2,PEACH)
+			_wisp(canvas,79,49,true)
+		"lastlift":
+			_sky(canvas,[INK,DUSK,PINK,PEACH,CITRUS,HULL],id)
+			_sun(canvas,111,22,13,CITRUS)
+			for x: int in [51,109]:
+				_r(canvas,x,14,7,35,HULL)
+				for y: int in range(16,46,6): _r(canvas,x+1,y,5,2,STEEL)
+			_r(canvas,44,10,80,5,INK)
+			_r(canvas,0,48,168,16,INK)
+			_r(canvas,65,48,38,7,HULL)
+			_r(canvas,83,44,3,11,CORAL)
+			_r(canvas,66,38,36,7,INK)
+			for x: int in range(68,100,5): _r(canvas,x,39,3,4,CITRUS)
+			_r(canvas,27,41,15,5,FOAM)
+			_r(canvas,31,38,8,3,ICE)
+			for x: int in range(29,43,4): _sun(canvas,x,46,2,HULL)
 		"overdue":
 			_panorama(canvas,true)
 			_sun(canvas,119,26,21,CITRUS)

@@ -80,6 +80,7 @@ func create(buffered: bool = false, with_basin: bool = false, meridian: bool = f
 	if wb.host.has_method(&"persistent_operation_allowed") and not str(wb.host.call(&"persistent_operation_allowed","strata",{})).is_empty():
 		return wb.refuse("Leave the persistent profile before loading Wideworld.")
 	var policy: PackedInt32Array = wb._liquids.bridge.default_liquid_policy()
+	if not wb.applied.is_empty(): policy = wb.session_policy()
 	var data := Recipe.make(policy)
 	for model: Array in CREW:
 		data.actors.append(Setup.instance(model[1],data.next_id,model[2]))
@@ -91,7 +92,7 @@ func create(buffered: bool = false, with_basin: bool = false, meridian: bool = f
 	if overdue or (meridian and "--meridian-play" not in OS.get_cmdline_user_args()):
 		var doc := Meridian.panorama()
 		if overdue: preload("res://scripts/depth/workbench_overdue_art.gd").decorate(doc)
-		if not wb.ensure_strata().load_document({"setup":data,"document":doc}): return false
+		if not wb.ensure_strata().load_document({"setup":data,"document":doc},false): return false
 	elif not wb.apply(data,false,0,false,false,{},{},false): return false
 	_overdue = overdue
 	_meridian = meridian

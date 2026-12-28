@@ -173,6 +173,23 @@ func _cells(id: String) -> int:
 	return total
 
 
+## Remove fully covered boxes after the last shading pass. A transparent
+## pixel means a later write already owns that cell, including explicit
+## Empty. Retain partially visible boxes whole, in original painter order.
+func cull_hidden(id: String) -> void:
+	var uncovered := Image.create_empty(extent.x,extent.y,false,Image.FORMAT_LA8)
+	uncovered.fill(Color.WHITE)
+	var keep := []
+	for i: int in range(rows[id].size()-1,-1,-1):
+		var r: Array = rows[id][i]
+		var area := Rect2i(r[0],r[1],r[2],r[3])
+		if uncovered.get_region(area).is_invisible(): continue
+		uncovered.fill_rect(area,Color.TRANSPARENT)
+		keep.append(r)
+	keep.reverse()
+	rows[id] = keep
+
+
 ## Copy finished planes into an ordinary document and setup.
 func finish(data: Dictionary, document: Dictionary) -> void:
 	data.edits.append_array(rows.play)
