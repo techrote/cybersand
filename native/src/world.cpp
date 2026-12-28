@@ -1823,7 +1823,8 @@ RenderPublishResult RenderSnapshotExchange::publish(World& world, bool wide) {
             for (std::size_t column = 0; column < width; ++column, ++cell) {
                 if (bytes == 4U) {
                     output[column * bytes + 2U] = static_cast<std::uint8_t>(static_cast<std::uint16_t>(cell->material_value()) >> 8U);
-                    output[column * bytes + 3U] = 255;
+                    // Erasing a cell must restore the exact bytes of a sparse full refresh.
+                    output[column * bytes + 3U] = cell->material_value() == Material::Empty ? 0U : 255U;
                 }
                 output[column * bytes] = static_cast<std::uint8_t>(cell->material_value());
                 output[column * bytes + 1U] = world.render_visual_state(cell->material_value(), cell->state_a_value(), cell->state_b_value());
@@ -7110,8 +7111,10 @@ void World::copy_render_cells(RectI64 region, std::span<std::uint8_t> destinatio
     }
     if (!wide && needs_wide_snapshot())
         throw std::invalid_argument("wide materials require a four-channel render snapshot");
-    // Empty always projects to the same two zero bytes, independently of its
-    // stored state/epoch and the Water policy. The owner-maintained count is
+    // Empty always projects to all-zero bytes, including the reserved alpha
+    // channel in wide snapshots. Its bytes must not depend on neighbours
+    // sharing the chunk or whether we take the full or dirty path.
+    // The owner-maintained count is
     // authoritative only outside a tick and after a successful effect merge.
     // Failed/in-progress diagnostic reads keep the literal resident-cell path.
     static_assert(static_cast<std::uint8_t>(Material::Empty) == 0U);
@@ -7143,7 +7146,7 @@ void World::copy_render_cells(RectI64 region, std::span<std::uint8_t> destinatio
                 const auto material = cell.material_value();
                 if (wide) {
                     out[byte+2U] = static_cast<std::uint8_t>(static_cast<std::uint16_t>(material) >> 8U);
-                    out[byte+3U] = 255;
+                    out[byte+3U] = material == Material::Empty ? 0U : 255U;
                 }
                 out[byte] = static_cast<std::uint8_t>(material);
                 out[byte + 1U] = render_visual_state(material, cell.state_a_value(), cell.state_b_value());
