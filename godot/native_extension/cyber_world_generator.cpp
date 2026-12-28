@@ -445,8 +445,15 @@ gen::PlacesWindow places_window(const Variant& value) {
     const auto input = dictionary_value(value, "places");
     fields(input, {"x", "width", "families", "eras", "relief", "scale", "wear", "cladding", "water", "skyline", "depth", "mixing", "rock", "districts", "catalogue", "planner", "sky", "edition"}, "places");
     // A recipe that says which planner laid it out is only ever continued by that planner.
-    if (input.has("planner")) if (const auto by = bounded_integer(input["planner"], 1, 1000000, "places.planner"); by != pl::kPlacesVersion)
-        throw std::invalid_argument("this land was laid out by planner " + std::to_string(by) + "; planner " + std::to_string(pl::kPlacesVersion) + " would draw other land beside it. The saved map is not affected");
+    if (input.has("planner")) if (const auto by = bounded_integer(input["planner"], 1, 1000000, "places.planner"); by != pl::kPlacesVersion) {
+        // Append instead of prefixing a temporary string to keep the Linux GLIBCXX_3.4.30 floor.
+        std::string message = "this land was laid out by planner ";
+        message += std::to_string(by);
+        message += "; planner ";
+        message += std::to_string(pl::kPlacesVersion);
+        message += " would draw other land beside it. The saved map is not affected";
+        throw std::invalid_argument(message);
+    }
     gen::PlacesWindow window;
     if (input.has("x")) window.x = static_cast<std::int32_t>(bounded_integer(input["x"], -pl::kReach + 8192, pl::kReach - 8192, "places.x"));
     if (input.has("width")) window.width = static_cast<std::int32_t>(bounded_integer(input["width"], 64, 8192, "places.width"));
@@ -855,9 +862,13 @@ std::uint32_t places_authored(gen::places::Paint value) {
     if (!cybersand::material_finish::valid_value(value)) {
         const auto id = gen::places::id_of(value);
         const auto finish = static_cast<int>(value >> 16U);
-        throw std::invalid_argument(cybersand::valid_material(id) ?
-            "finish " + std::to_string(finish) + " does not belong to " + std::string(cybersand::material_definition(static_cast<cybersand::Material>(id)).name) :
-            "there is no material " + std::to_string(id));
+        if (!cybersand::valid_material(id))
+            throw std::invalid_argument(std::string("there is no material ").append(std::to_string(id)));
+        std::string message = "finish ";
+        message += std::to_string(finish);
+        message += " does not belong to ";
+        message += cybersand::material_definition(static_cast<cybersand::Material>(id)).name;
+        throw std::invalid_argument(message);
     }
     return value;
 }
@@ -1235,6 +1246,18 @@ Dictionary CyberWorldGenerator::metadata(cybersand::ChunkCoord coord) const {
     return result;
 }
 
+// Chunk, semantic-plane and diagnostic packets all carry one byte per stock ID.
+// Never copy the wider enum's object representation or publish a truncated ID.
+static bool pack_compact_materials(PackedByteArray& out, const std::vector<cybersand::Material>& input) {
+    if (out.size() != static_cast<std::int64_t>(input.size())) return false;
+    auto* dst = out.ptrw();
+    for (const auto id : input) {
+        if (static_cast<std::uint16_t>(id) > 255U) return false;
+        *dst++ = static_cast<std::uint8_t>(id);
+    }
+    return true;
+}
+
 Dictionary CyberWorldGenerator::copy_result(const gen::ChunkResult& chunk) const {
     auto result = metadata(chunk.chunk);
     result["state"] = state_name(chunk.state);
@@ -1252,22 +1275,12 @@ Dictionary CyberWorldGenerator::copy_result(const gen::ChunkResult& chunk) const
     PackedByteArray cells;
     if (cells.resize(static_cast<std::int64_t>(chunk.cells.size())) != OK)
         return failure("cannot allocate copied chunk output");
-    // The curated generation stream is a byte catalogue. Never memcpy the
-    // backing enum: it is wider, even for chunks containing only legacy IDs.
-    const auto pack = [](PackedByteArray& out, const auto& input) {
-        auto* dst = out.ptrw();
-        for (const auto id : input) {
-            if (static_cast<std::uint16_t>(id) > 255U) return false;
-            *dst++ = static_cast<std::uint8_t>(id);
-        }
-        return true;
-    };
-    if (!pack(cells, chunk.cells)) return failure("Generated stock requires the wide Workbench paint plane");
+    if (!pack_compact_materials(cells, chunk.cells)) return failure("Generated stock requires the wide Workbench paint plane");
     result["cells"] = cells;
     if (!chunk.stage_cells.empty()) {
         PackedByteArray stages;
         if (stages.resize(static_cast<std::int64_t>(chunk.stage_cells.size())) != OK) return failure("cannot allocate copied stage output");
-        if (!pack(stages, chunk.stage_cells)) return failure("Stage exceeds the compact generator catalogue");
+        if (!pack_compact_materials(stages, chunk.stage_cells)) return failure("Stage exceeds the compact generator catalogue");
         result["stage_cells"] = stages; result["stage"] = String(chunk.diagnostic.substr(6).c_str());
         result["stage_origin"] = "actual intermediate of the accepted native pipeline";
     }

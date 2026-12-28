@@ -25,7 +25,8 @@ Dictionary CyberWorldGenerator::copy_plane_result(const gen::PlaneResult& genera
         PackedByteArray cells;
         if (cells.resize(static_cast<std::int64_t>(generated.cells[index].size())) != OK)
             return failure("cannot allocate copied semantic-plane cells");
-        if (!generated.cells[index].empty()) std::memcpy(cells.ptrw(), generated.cells[index].data(), generated.cells[index].size());
+        if (!pack_compact_materials(cells, generated.cells[index]))
+            return failure("Semantic stock requires the wide Workbench paint plane");
         materials[name] = cells; hashes[name] = hexadecimal(generated.content_hashes[index]);
         if (complete) layers[name] = plane_rectangles(generated.cells[index], static_cast<std::int32_t>(generated.bounds.width), static_cast<std::int32_t>(generated.bounds.height));
     }

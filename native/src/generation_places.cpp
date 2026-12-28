@@ -360,17 +360,17 @@ std::vector<Paint> draw_part(const std::shared_ptr<const Catalogue>& base, const
     const auto* m = c->module(module);
     if (m == nullptr || width < 8 || width > 1024 || height < 8 || height > 640) throw std::invalid_argument("places: there is no such part, or its box is not 8 to 1024 by 8 to 640 cells");
     RuleSpec r;
-    r.id = "it"; r.module = module; r.on = "ground"; r.width = {false, static_cast<double>(width), static_cast<double>(width), {}};
+    r.id.append("it"); r.module = module; r.on.append("ground"); r.width = {false, static_cast<double>(width), static_cast<double>(width), {}};
     for (const auto& [n, v] : set) {
         const auto p = std::find_if(m->parameters.begin(), m->parameters.end(), [&](const auto& q) { return q.name == n; });
         if (p == m->parameters.end()) throw std::invalid_argument("places: `" + module + "` has no setting `" + n + "`");
-        if (p->standard.text) { if (!(v >= 0 && v < static_cast<double>(p->standard.names.size()))) throw std::invalid_argument("places: `" + n + "` counts from 0 to " + std::to_string(p->standard.names.size() - 1)); r.set[n] = {true, 0, 0, {p->standard.names[static_cast<std::size_t>(v)]}}; }
-        else { if (!(v >= p->lo && v <= p->hi)) throw std::invalid_argument("places: `" + n + "` must be " + plain(p->lo) + " to " + plain(p->hi)); r.set[n] = {false, v, v, {}}; }
+        if (p->standard.text) { if (!(v >= 0 && v < static_cast<double>(p->standard.names.size()))) throw std::invalid_argument(places_text({"places: `", n, "` counts from 0 to ", std::to_string(p->standard.names.size() - 1)})); r.set[n] = {true, 0, 0, {p->standard.names[static_cast<std::size_t>(v)]}}; }
+        else { if (!(v >= p->lo && v <= p->hi)) throw std::invalid_argument(places_text({"places: `", n, "` must be ", plain(p->lo), " to ", plain(p->hi)})); r.set[n] = {false, v, v, {}}; }
     }
     VariantSpec one;
-    one.id = "one"; one.shape = "level"; one.ground["share"] = {false, 0.95, 0.95, {}}; one.rules.push_back(std::move(r));
+    one.id.append("one"); one.shape.append("level"); one.ground["share"] = {false, 0.95, 0.95, {}}; one.rules.push_back(std::move(r));
     KindSpec kind;
-    kind.id = "one-part"; kind.landform = "plain"; kind.variants.push_back(std::move(one));
+    kind.id.append("one-part"); kind.landform.append("plain"); kind.variants.push_back(std::move(one));
     c->kinds.push_back(std::move(kind));
     Settings s;
     s.seed = seed; s.families.fill(0); s.eras.fill(0); s.eras[static_cast<std::size_t>(era)] = 1; s.kinds["one-part"] = 1; s.scale = 1.5; s.relief = 0.5; s.catalogue = std::move(c);
@@ -379,7 +379,7 @@ std::vector<Paint> draw_part(const std::shared_ptr<const Catalogue>& base, const
     int x = kReach;                                      // a part made of parts begins where the first of them does
     for (const auto& p : plan.parts(d.x0 + 1, d.x1 - 1)) if (p.on == "ground") x = std::min(x, p.x);
     if (x < kReach) return std::move(plan.raster({x, std::max(0, plan.finished_ground(x + width / 2) - height), width, height})[0]);
-    throw std::invalid_argument("places: `" + module + "` does not fit a box of " + std::to_string(width) + " by " + std::to_string(height));
+    throw std::invalid_argument(places_text({"places: `", module, "` does not fit a box of ", std::to_string(width), " by ", std::to_string(height)}));
 }
 int kind_index(const Catalogue& c, std::string_view kind) noexcept { return c.kind(kind); }
 int variant_index(const Catalogue& c, int kind, std::string_view variant) noexcept {

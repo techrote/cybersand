@@ -6,6 +6,16 @@
 //   rule     "put this module on such sockets, this often, this wide, set like so". Rules run in order, each on what stands.
 //   kind     a landform and variants, each a list of rules. Harbour is one; so is anything a recipe defines.
 namespace {
+// Build text by appending. GCC 13 can implement a prefix on a temporary
+// string as insert(), importing GLIBCXX_3.4.31 above our Linux 3.4.30 floor.
+void append_text(std::string& out, std::initializer_list<std::string_view> parts) {
+    for (const auto part : parts) out.append(part);
+}
+std::string places_text(std::initializer_list<std::string_view> parts) {
+    std::string out;
+    append_text(out, parts);
+    return out;
+}
 struct Json {
     enum Type : std::uint8_t { Null, Bool, Number, Text, List, Object } type = Null;
     double number = 0;
@@ -20,7 +30,7 @@ struct Reader {
     std::size_t at = 0;
     int values = 0;
     void space() { while (at < s.size() && (s[at] == ' ' || s[at] == '\n' || s[at] == '\t' || s[at] == '\r')) ++at; }
-    [[noreturn]] void bad(const char* why) const { refuse("character " + std::to_string(at), why); }
+    [[noreturn]] void bad(const char* why) const { refuse(places_text({"character ", std::to_string(at)}), why); }
     char next() { space(); if (at >= s.size()) bad("the document ends too early"); return s[at]; }
     std::string text() {
         std::string out;
@@ -85,7 +95,7 @@ std::string plain(double v) {
     const auto n = static_cast<std::int64_t>(std::floor(std::abs(v) * 1000 + 0.5));
     auto tail = std::to_string(1000 + n % 1000).substr(1);
     while (tail.back() == '0') tail.pop_back();
-    return (v < 0 ? "-" : "") + std::to_string(n / 1000) + "." + tail;
+    return places_text({v < 0 ? "-" : "", std::to_string(n / 1000), ".", tail});
 }
 std::uint64_t name_hash(std::string_view v) noexcept { std::uint64_t h = 14695981039346656037ULL; for (const char c : v) h = (h ^ static_cast<unsigned char>(c)) * 1099511628211ULL; return h; }
 bool identifier(std::string_view v) noexcept { return !v.empty() && v.size() <= 48 && std::all_of(v.begin(), v.end(), [](char c) { return (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '_'; }); }
@@ -153,7 +163,7 @@ void only_fields(const Json& v, std::initializer_list<const char*> names, const 
 }
 double number_in(const Json& v, double lo, double hi, const std::string& where) {
     if (v.type != Json::Number && v.type != Json::Bool) refuse(where, "expected a number");
-    if (!(v.number >= lo && v.number <= hi)) refuse(where, "must be " + plain(lo) + " to " + plain(hi));
+    if (!(v.number >= lo && v.number <= hi)) refuse(where, places_text({"must be ", plain(lo), " to ", plain(hi)}));
     return v.number;
 }
 std::string word(const Json& v, const std::string& where) { if (v.type != Json::Text || v.text.empty() || v.text.size() > 200) refuse(where, "expected a name"); return v.text; }
@@ -255,10 +265,10 @@ std::vector<RuleSpec> rules_from(const Json& v, const Catalogue& c, const std::s
     std::vector<RuleSpec> out;
     for (std::size_t i = 0; i < v.list.size(); ++i) {
         RuleSpec r;
-        const auto here = where + "[" + std::to_string(i) + "]";
+        const auto here = places_text({where, "[", std::to_string(i), "]"});
         const auto* id = v.list[i].find("id");
         r.id = id != nullptr ? id_word(*id, here + ".id") : v.list[i].find("module") != nullptr ? word(*v.list[i].find("module"), here) : "";
-        rule_from(r, v.list[i], c, where + "." + (r.id.empty() ? std::to_string(i) : r.id));
+        rule_from(r, v.list[i], c, places_text({where, ".", r.id.empty() ? std::to_string(i) : r.id}));
         for (const auto& o : out) if (o.id == r.id) refuse(where, "two rules are called `" + r.id + "`");
         out.push_back(std::move(r));
     }
@@ -270,7 +280,7 @@ Paint paint_of(const Json& v, const std::string& where) {
     const auto material = [&](const Json& m) -> Paint {
         if (m.type == Json::Number) {
             const auto id = static_cast<std::uint16_t>(number_in(m, 1, 65535, where));
-            if (static_cast<double>(id) != m.number || !valid_material(id)) refuse(where, "there is no material " + plain(m.number));
+            if (static_cast<double>(id) != m.number || !valid_material(id)) refuse(where, places_text({"there is no material ", plain(m.number)}));
             return id;
         }
         const auto name = word(m, where);
@@ -281,7 +291,7 @@ Paint paint_of(const Json& v, const std::string& where) {
         if (v.list.size() != 2) refuse(where, "expected [material, finish]");
         const auto id = material(v.list[0]);
         const auto finish = static_cast<std::uint8_t>(number_in(v.list[1], 0, 255, where));
-        if (finish != 0 && !material_finish::fits(static_cast<Material>(id), finish)) refuse(where, "finish " + std::to_string(finish) + " does not belong to " + std::string(kMaterialDefinitions[id].name));
+        if (finish != 0 && !material_finish::fits(static_cast<Material>(id), finish)) refuse(where, places_text({"finish ", std::to_string(finish), " does not belong to ", kMaterialDefinitions[id].name}));
         return id | static_cast<Paint>(finish) << 16U;
     }
     if (v.type == Json::Text) for (const auto& [n, p] : paint_names()) if (v.text == n) return p;
@@ -315,7 +325,7 @@ StampSpec stamp_from(const Json& v, ModuleSpec& m, const std::string& where) {
     const auto bytes = base64(cells->text, where + ".geometry");
     if (s.w < 1 || s.h < 1 || bytes.size() != static_cast<std::size_t>(s.w) * static_cast<std::size_t>(s.h) * 2) refuse(where + ".geometry", "does not hold extent x 2 bytes");
     for (std::size_t i = 0; i < bytes.size(); i += 2) s.cells.push_back(static_cast<std::uint16_t>(bytes[i] | bytes[i + 1] << 8));
-    for (const auto id : s.cells) if (id != 0 && !valid_material(id)) refuse(where + ".geometry", "holds material " + std::to_string(id) + ", which this build does not know");
+    for (const auto id : s.cells) if (id != 0 && !valid_material(id)) refuse(where + ".geometry", places_text({"holds material ", std::to_string(id), ", which this build does not know"}));
     if (const auto* e = v.find("allowed_transforms")) for (const auto& t : words(*e, where + ".allowed_transforms")) s.mirror = s.mirror || t == "mirror_x";
     if (const auto* e = v.find("attachments")) for (const auto& a : e->list) {
         StampSpec::Joint j;
@@ -330,7 +340,7 @@ StampSpec stamp_from(const Json& v, ModuleSpec& m, const std::string& where) {
         j.facing = dy < 0 ? 0 : dy > 0 ? 1 : dx < 0 ? 2 : 3;
         if (const auto* t = a.find("compatibility")) j.tags = words(*t, where + ".attachments.compatibility");
         if (const auto* t = a.find("role")) j.tags.push_back(word(*t, where + ".attachments.role"));
-        j.role = j.facing == 0 ? "deck" : j.facing == 1 ? "under" : "face";
+        j.role.append(j.facing == 0 ? "deck" : j.facing == 1 ? "under" : "face");
         for (const auto& t : j.tags) for (const char* known : {"deck", "under", "face", "pier", "opening", "ground"}) if (t == known) j.role = t;
         s.joints.push_back(std::move(j));
     }
@@ -521,53 +531,95 @@ Catalogue bare_catalogue() {
     for (int i = 0; i < 3; ++i) c.styles[std::array<const char*, 3>{"masonry", "civic", "concrete"}[static_cast<std::size_t>(i)]] = {i, {}};
     return c;
 }
-std::string json_list(const std::vector<std::string>& v) { std::string out = "["; for (std::size_t i = 0; i < v.size(); ++i) out += (i > 0 ? "," : "") + quoted(v[i]); return out + "]"; }
-std::string json_setting(const Setting& s) { return s.text ? (s.names.size() == 1 ? quoted(s.names[0]) : json_list(s.names)) : s.lo == s.hi ? plain(s.lo) : "[" + plain(s.lo) + "," + plain(s.hi) + "]"; }
+std::string json_list(const std::vector<std::string>& v) {
+    std::string out = "[";
+    for (const auto& value : v) append_text(out, {out.size() > 1 ? "," : "", quoted(value)});
+    return out + "]";
+}
+std::string json_setting(const Setting& s) {
+    if (s.text) return s.names.size() == 1 ? quoted(s.names[0]) : json_list(s.names);
+    return s.lo == s.hi ? plain(s.lo) : places_text({"[", plain(s.lo), ",", plain(s.hi), "]"});
+}
 std::string json_parameters(const std::vector<ParameterSpec>& list) {
     std::string out = "{";
-    for (const auto& p : list) out += (out.size() > 1 ? "," : "") + quoted(p.name) + ":{\"what\":" + quoted(p.what) + (p.standard.text ? ",\"standard\":" + quoted(p.standard.names.front()) + (p.hi > 0 ? ",\"names\":" + json_list(p.standard.names) : "") : ",\"standard\":" + json_setting(p.standard) + ",\"least\":" + plain(p.lo) + ",\"most\":" + plain(p.hi)) + "}";
+    for (const auto& p : list) {
+        append_text(out, {out.size() > 1 ? "," : "", quoted(p.name), ":{\"what\":", quoted(p.what), ",\"standard\":"});
+        if (p.standard.text) {
+            out += quoted(p.standard.names.front());
+            if (p.hi > 0) append_text(out, {",\"names\":", json_list(p.standard.names)});
+        } else append_text(out, {json_setting(p.standard), ",\"least\":", plain(p.lo), ",\"most\":", plain(p.hi)});
+        out += "}";
+    }
     return out + "}";
 }
 std::string json_when(const When& w) {
     std::string out = "{";
     for (const auto& [k, v] : w) {
-        out += (out.size() > 1 ? "," : "") + quoted(k) + ":";
-        if (k != "era") { out += "[" + plain(v.first) + "," + plain(v.second) + "]"; continue; }
+        append_text(out, {out.size() > 1 ? "," : "", quoted(k), ":"});
+        if (k != "era") { append_text(out, {"[", plain(v.first), ",", plain(v.second), "]"}); continue; }
         std::vector<std::string> n;
         for (unsigned i = 0; i < 3; ++i) if ((static_cast<unsigned>(v.first) >> i & 1U) != 0U) n.emplace_back(kEraWords[i]);
         out += json_list(n);
     }
     return out + "}";
 }
+void json_values(std::string& out, const Values& values) {
+    out += "{";
+    bool more = false;
+    for (const auto& [k, v] : values) {
+        append_text(out, {more ? "," : "", quoted(k), ":", json_setting(v)});
+        more = true;
+    }
+    out += "}";
+}
 std::string json_rule(const RuleSpec& r) {
-    std::string out = "{\"id\":" + quoted(r.id) + ",\"module\":" + quoted(r.module) + ",\"on\":" + quoted(r.on);
+    auto out = places_text({"{\"id\":", quoted(r.id), ",\"module\":", quoted(r.module), ",\"on\":", quoted(r.on)});
     const RuleSpec d;
-    if (!r.of.empty()) out += ",\"of\":" + json_list(r.of);
-    if (!r.without.empty()) out += ",\"without\":" + json_list(r.without);
-    if (!r.to.empty()) out += ",\"to\":" + quoted(r.to);
-    if (!r.to_of.empty()) out += ",\"to_of\":" + json_list(r.to_of);
-    for (const auto& [k, v, o] : {std::tuple{"take", &r.take, &d.take}, std::tuple{"align", &r.align, &d.align}, std::tuple{"order", &r.order, &d.order}, std::tuple{"style", &r.style, &d.style}}) if (*v != *o) out += std::string(",\"") + k + "\":" + quoted(*v);
-    for (const auto& [k, v, o] : {std::tuple{"count", &r.count, &d.count}, std::tuple{"width", &r.width, &d.width}, std::tuple{"share", &r.share, &d.share}, std::tuple{"gap", &r.gap, &d.gap}, std::tuple{"inset", &r.inset, &d.inset}}) if (v->lo != o->lo || v->hi != o->hi) out += std::string(",\"") + k + "\":" + json_setting(*v);
-    if (r.chance < 1) out += ",\"chance\":" + plain(r.chance);
-    if (r.dense < 1) out += ",\"dense\":" + plain(r.dense);
-    if (!r.needs.empty()) out += ",\"needs\":" + json_list(r.needs);
-    if (!r.gives.empty()) out += ",\"gives\":" + json_list(r.gives);
-    if (!r.when.empty()) out += ",\"when\":" + json_when(r.when);
-    if (!r.set.empty()) { out += ",\"set\":{"; bool more = false; for (const auto& [k, v] : r.set) { out += (more ? "," : "") + quoted(k) + ":" + json_setting(v); more = true; } out += "}"; }
+    if (!r.of.empty()) append_text(out, {",\"of\":", json_list(r.of)});
+    if (!r.without.empty()) append_text(out, {",\"without\":", json_list(r.without)});
+    if (!r.to.empty()) append_text(out, {",\"to\":", quoted(r.to)});
+    if (!r.to_of.empty()) append_text(out, {",\"to_of\":", json_list(r.to_of)});
+    for (const auto& [k, v, o] : {std::tuple{"take", &r.take, &d.take}, std::tuple{"align", &r.align, &d.align}, std::tuple{"order", &r.order, &d.order}, std::tuple{"style", &r.style, &d.style}})
+        if (*v != *o) append_text(out, {",\"", k, "\":", quoted(*v)});
+    for (const auto& [k, v, o] : {std::tuple{"count", &r.count, &d.count}, std::tuple{"width", &r.width, &d.width}, std::tuple{"share", &r.share, &d.share}, std::tuple{"gap", &r.gap, &d.gap}, std::tuple{"inset", &r.inset, &d.inset}})
+        if (v->lo != o->lo || v->hi != o->hi) append_text(out, {",\"", k, "\":", json_setting(*v)});
+    if (r.chance < 1) append_text(out, {",\"chance\":", plain(r.chance)});
+    if (r.dense < 1) append_text(out, {",\"dense\":", plain(r.dense)});
+    if (!r.needs.empty()) append_text(out, {",\"needs\":", json_list(r.needs)});
+    if (!r.gives.empty()) append_text(out, {",\"gives\":", json_list(r.gives)});
+    if (!r.when.empty()) append_text(out, {",\"when\":", json_when(r.when)});
+    if (!r.set.empty()) { out += ",\"set\":"; json_values(out, r.set); }
     return out + "}";
 }
-std::string json_rules(const std::vector<RuleSpec>& list) { std::string out = "["; for (const auto& r : list) out += (out.size() > 1 ? "," : "") + json_rule(r); return out + "]"; }
+std::string json_rules(const std::vector<RuleSpec>& list) {
+    std::string out = "[";
+    for (const auto& r : list) append_text(out, {out.size() > 1 ? "," : "", json_rule(r)});
+    return out + "]";
+}
 } // namespace
 
 // Everything a form, an agent or an author needs to write a recipe: modules with their settings and sockets, landforms, styles,
 // and every kind of place in the very notation a recipe uses, so any of them can be copied out, changed and put back.
 std::string describe_catalogue(const Catalogue& c) {
-    std::string out = "{\"version\":" + std::to_string(kPlacesVersion) + ",\"modules\":{";
+    auto out = places_text({"{\"version\":", std::to_string(kPlacesVersion), ",\"modules\":{"});
     bool more = false;
     const auto comma = [&] { if (more) out += ","; more = true; };
-    for (const auto& m : c.modules) { comma(); out += quoted(m.id) + ":{\"what\":" + quoted(m.what) + ",\"version\":" + std::to_string(m.version) + ",\"on\":" + json_list(m.on) + ",\"offers\":" + json_list(m.offers) + ",\"width\":" + json_setting(m.width) + ",\"narrow\":" + plain(m.narrow) + ",\"wide\":" + plain(m.wide) + (m.joins ? ",\"joins\":true" : "") + ",\"source\":" + (c.assemblies.contains(m.id) ? "\"rules\"" : c.stamps.contains(m.id) ? "\"cells\"" : "\"built-in\"") + ",\"set\":" + json_parameters(m.parameters) + (c.assemblies.contains(m.id) ? ",\"parts\":" + json_rules(c.assemblies.at(m.id)) : "") + "}"; }
+    for (const auto& m : c.modules) {
+        comma();
+        const auto source = c.assemblies.contains(m.id) ? "\"rules\"" : c.stamps.contains(m.id) ? "\"cells\"" : "\"built-in\"";
+        append_text(out, {quoted(m.id), ":{\"what\":", quoted(m.what), ",\"version\":", std::to_string(m.version),
+            ",\"on\":", json_list(m.on), ",\"offers\":", json_list(m.offers), ",\"width\":", json_setting(m.width),
+            ",\"narrow\":", plain(m.narrow), ",\"wide\":", plain(m.wide), m.joins ? ",\"joins\":true" : "",
+            ",\"source\":", source, ",\"set\":", json_parameters(m.parameters)});
+        if (c.assemblies.contains(m.id)) append_text(out, {",\"parts\":", json_rules(c.assemblies.at(m.id))});
+        out += "}";
+    }
     out += "},\"landforms\":{"; more = false;
-    for (const auto& l : c.landforms) { comma(); out += quoted(l.id) + ":{\"what\":" + quoted(l.what) + ",\"shapes\":" + json_list(l.shapes) + ",\"offers\":" + json_list(l.offers) + ",\"ground\":" + json_parameters(l.parameters) + "}"; }
+    for (const auto& l : c.landforms) {
+        comma();
+        append_text(out, {quoted(l.id), ":{\"what\":", quoted(l.what), ",\"shapes\":", json_list(l.shapes),
+            ",\"offers\":", json_list(l.offers), ",\"ground\":", json_parameters(l.parameters), "}"});
+    }
     out += "},\"styles\":["; more = false;
     for (const auto& [id, _] : c.styles) { comma(); out += quoted(id); }
     out += "],\"services\":["; more = false;
@@ -577,12 +629,19 @@ std::string describe_catalogue(const Catalogue& c) {
     out += "],\"kinds\":{"; more = false;
     for (const auto& k : c.kinds) {
         comma();
-        out += quoted(k.id) + ":{\"title\":" + quoted(k.title) + (k.what.empty() ? "" : ",\"what\":" + quoted(k.what)) + ",\"landform\":" + quoted(k.landform) + (k.style.empty() ? "" : ",\"style\":" + quoted(k.style)) + ",\"weight\":" + plain(k.weight) + ",\"variants\":{";
+        append_text(out, {quoted(k.id), ":{\"title\":", quoted(k.title)});
+        if (!k.what.empty()) append_text(out, {",\"what\":", quoted(k.what)});
+        append_text(out, {",\"landform\":", quoted(k.landform)});
+        if (!k.style.empty()) append_text(out, {",\"style\":", quoted(k.style)});
+        append_text(out, {",\"weight\":", plain(k.weight), ",\"variants\":{"});
         bool next = false;
         for (const auto& v : k.variants) {
-            out += (next ? "," : "") + quoted(v.id) + ":{\"replace\":true,\"title\":" + quoted(v.title) + (v.shape.empty() ? "" : ",\"shape\":" + quoted(v.shape)) + (v.weight != 1 ? ",\"weight\":" + plain(v.weight) : "") + (v.when.empty() ? "" : ",\"when\":" + json_when(v.when));
-            if (!v.ground.empty()) { out += ",\"ground\":{"; bool q = false; for (const auto& [n, g] : v.ground) { out += (q ? "," : "") + quoted(n) + ":" + json_setting(g); q = true; } out += "}"; }
-            out += ",\"rules\":" + json_rules(v.rules) + "}";
+            append_text(out, {next ? "," : "", quoted(v.id), ":{\"replace\":true,\"title\":", quoted(v.title)});
+            if (!v.shape.empty()) append_text(out, {",\"shape\":", quoted(v.shape)});
+            if (v.weight != 1) append_text(out, {",\"weight\":", plain(v.weight)});
+            if (!v.when.empty()) append_text(out, {",\"when\":", json_when(v.when)});
+            if (!v.ground.empty()) { out += ",\"ground\":"; json_values(out, v.ground); }
+            append_text(out, {",\"rules\":", json_rules(v.rules), "}"});
             next = true;
         }
         out += "}}";

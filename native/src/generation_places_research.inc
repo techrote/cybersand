@@ -238,7 +238,7 @@ struct Estate {
             done+=b.span;
             const int end=x+done*(w-14)/sum, clear=end-start-14;
             const uint64_t key=hash(seed,start,y);
-            if (clear<104) throw std::logic_error("bay too narrow for "+std::string(b.name)+" on "+std::string(row));
+            if (clear<104) throw std::logic_error(places_text({"bay too narrow for ", b.name, " on ", row}));
             space(c,b.name,start+14,y+10,clear,pitch-10);
             fit(c,start+14,y+10,clear,pitch-10,ch,key,sector);
             if (skin==i) {

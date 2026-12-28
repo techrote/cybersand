@@ -1044,7 +1044,7 @@ Draw make_ward(Placing& p) {
     for (const auto& s : p.a.sockets) if (s.role == p.on && s.y0 == p.y && p.u >= s.u0 && p.u + p.w <= s.u1) tags = s.tags;
     const auto& use = p.word_of("use"), & fate = p.word_of("fate");
     static const std::array<const char*, 12> uses{"generators", "map", "filter", "entry", "dorm", "mess", "garden", "store", "stair", "cistern", "bare", "auto"};
-    for (const auto& t : tags) { if (t == "shut") w.fate = Fate::Shut; if (t == "lost") w.fate = Fate::Lost; for (const auto* u : uses) if (t == u) w.use = u; }
+    for (const auto& t : tags) { if (t == "shut") w.fate = Fate::Shut; if (t == "lost") w.fate = Fate::Lost; for (const auto* u : uses) if (t == u) w.use = t; }
     if (use != "auto") w.use = use;
     if (fate != "auto") w.fate = fate == "lived" ? Fate::Lived : fate == "shut" ? Fate::Shut : Fate::Lost;
     const uint64_t s = p.seed;
