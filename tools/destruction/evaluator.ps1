@@ -7,6 +7,8 @@ param(
 )
 $ErrorActionPreference = "Stop"
 Set-Location -LiteralPath $PSScriptRoot
+$Case = $Case.ToLowerInvariant()
+$Quality = $Quality.ToLowerInvariant()
 $binding = Get-Content -LiteralPath binding.json -Raw | ConvertFrom-Json
 $engine = "$PSScriptRoot\Engine\Godot_v4.7-stable_win64"
 Get-ChildItem Env:CYBERSAND_* | ForEach-Object { Remove-Item -LiteralPath ("Env:\" + $_.Name) }
