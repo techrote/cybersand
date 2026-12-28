@@ -160,6 +160,9 @@ func material_acid_wells() -> void:
 	var initial_terrain: Array[Dictionary] = chemical_terrain(value.owner)
 	var chemical_samples: Array[Dictionary] = []
 	var losses: Dictionary = {7:0,43:0,62:0}
+	# Independent costs in the order of the three sealed wells. A final bite
+	# can consume a partial charge, removing that Acid cell from the census.
+	const COST := {7:24,43:44,62:128}
 	for interval: int in range(180):
 		var before_tick: int = value.world.get_tick_index()
 		var started: int = Time.get_ticks_usec()
@@ -174,27 +177,33 @@ func material_acid_wells() -> void:
 		check(int(observed.tick) == before_tick+1 and int(observed.status.motion_active) == 0,
 			"ordinary chemistry advances exactly one interval without recreating debris claims")
 		var actual_expected: Array[int] = expected.duplicate()
-		var acid_count: int = 0
-		var acid_strength: int = 0
+		var live := [0,0,0]
+		var spent_bites := [0,0,0]
 		for cell: Dictionary in observed.cells:
-			if int(cell.material) == 12:
-				acid_count += 1
-				acid_strength += int(cell.state_a)
-		var total_loss: int = 0
-		for material: int in CHEMICAL_MATERIALS:
+			if int(cell.material) != 12: continue
+			var well := int(cell.well)
+			var cost := int(COST[CHEMICAL_MATERIALS[well]])
+			var spent := 255-int(cell.state_a)
+			check(spent>=0 and spent<255 and spent%cost==0,"surviving Acid paid whole bites in its own well")
+			live[well] += 1
+			spent_bites[well] += spent/cost
+		for well: int in CHEMICAL_MATERIALS.size():
+			var material := CHEMICAL_MATERIALS[well]
 			var loss: int = 9-int(observed.material_readback.native_material_counts[material])
 			check(loss >= int(losses[material]) and loss <= 9,"ordinary Acid target loss is bounded and monotonic")
 			losses[material] = loss
 			actual_expected[material] -= loss
-			total_loss += loss
+			var exhausted := 3-int(live[well])
+			var charge_bites := ceili(255.0/float(COST[material]))
+			check(exhausted>=0 and loss==int(spent_bites[well])+exhausted*charge_bites,
+				"each native loss debits the exact substrate cost including the final partial charge")
+			actual_expected[12] -= exhausted
 		check(observed.material_counts == actual_expected,"registered exact Acid sinks account for complete World and coherent inventory")
-		check(acid_count == 9 and acid_strength == 9*255-24*total_loss,
-			"each actual native target dissolution consumes exactly existing Acid strength")
 		chemical_samples.append(observed)
 	for material: int in CHEMICAL_MATERIALS:
 		check(int(losses[material]) > 0,"actual deposited material independently undergoes the existing native Acid law")
 	records.append({"case_id":"renaissance-native-material-acid-wells-v1","law_id":"int.kernel.acid.corrosion.v1",
-		"law_scope":"existing broad native Acid kernel; one structural sink per 24 Acid strength; no new chemistry",
+		"law_scope":"native Acid cost per bite on Wood 24, Red Brick 44 and Steel Plate 128, capped by remaining charge",
 		"support_before_counts":support_before,"support_inputs":support_inputs,
 		"initial_material_counts":initial,"initial_material_readback":initial_inventory,
 		"physical_full_roster":value.physical,"transitions":transitions,"release_samples":release_samples,
