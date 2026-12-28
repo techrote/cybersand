@@ -80,8 +80,13 @@ static func restore(bench: Control, row: Dictionary) -> void:
 	studio.search.text = row.query
 	studio._filter(row.query)
 	studio._select_slot(row.second)
-	studio._load_choice(int(row.a),false)
-	studio._load_choice(int(row.b),true)
+	# Restoring both paint slots updates the local paint readout. Let the
+	# Workbench keep the acknowledged document name instead of reporting
+	# the last swatch as a new author action.
+	var notice: String = bench.message
+	var primary: bool = studio._load_choice(int(row.a),false)
+	var secondary: bool = studio._load_choice(int(row.b),true)
+	if primary and secondary: bench.message = notice
 	bench._brush.set_value_no_signal(row.radius)
 	editor.select_tool(row.tool)
 	var region: Array = row.selection

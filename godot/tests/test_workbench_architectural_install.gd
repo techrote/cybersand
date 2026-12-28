@@ -60,6 +60,17 @@ func propose(previous: String, before: String) -> bool:
 	var result := Store.read_named(label)
 	if not check(result.get("generated",false) and result.generation.sha256==sha and int(result.generation.recipe.seed)==161803,"Saved 2048² source matches visible proposal"): return false
 	if not check(ui.save_setup(),"The new start can keep saving under its own name"): return false
+	var generation: int = ui.paint_editor._current().generation
+	if not check(ui.load_setup() and dialog.visible,"Open the generated file for verification"): return false
+	if not await until(func() -> bool: return dialog._phase=="ready" or dialog._status.text.begins_with("Refused"),"Reopen preview"): return false
+	if not check(dialog._ready_packet.get("sha256","")==sha,"Saved recipe reproduces the installed map"): return false
+	dialog.confirmed.emit()
+	dialog.hide()
+	if not await until(func() -> bool: return installed() and ui.paint_editor._current().generation!=generation,"Reinstall verified save"): return false
+	for i: int in 8: await process_frame
+	if not check(ui._name.text==label,"Reopening retains the generated document's name"): return false
+	if not check(ui.message.begins_with("Loaded authored start · "+label),"Reopened status · "+ui.message): return false
+	if not check(ui.save_setup(),"Save after reopen · "+ui.message): return false
 	ui._name.text = previous
 	var variant: String = ui._unused_generated_name("architecture",161803)
 	return check(variant!=label and not FileAccess.file_exists(Setup._path(variant)),"A second proposal with this seed gets an unused name")

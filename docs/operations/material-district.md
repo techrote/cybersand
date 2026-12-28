@@ -626,7 +626,9 @@ The checks below used scripted inputs in isolated profiles.
 
 - **Install** at `f7045e04f4` covered Tower XL → 2048², seed 161803
   under Vulkan Forward+. The save refusal preserved the previous file's
-  hash. Two consecutive saves kept the new map's identity. The previous
+  hash. Two consecutive saves kept the new map's identity. A further
+  Vulkan check reopened the saved recipe, verified the map digest and
+  loaded name after paint slot restoration, and saved again. The previous
   upper-left crop reproduced at 100% in this window. Its zoom can depend
   on the available canvas.
 - **Preview** at `08ef990907` kept Mirror Marsh's full 2640×616 output
