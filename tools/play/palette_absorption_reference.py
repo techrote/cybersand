@@ -18,6 +18,10 @@ BASELINE_SHA256 = '3d9ee3b04ce6eee03490ad2c4af1f487f208e9ff0db31e6d514127633c2e0
 PRE_DISTRICT_CANDIDATE_SHA256 = 'a4284bd2e3a8cb112620517b6e3edc5651649a653ef0922efd15810910116d63'
 PRE_DISTRICT_REFERENCE_SHA256 = 'a65ad12357b3de5a15c5966e0bc6462987a93e9e87f503494b9189e5d3a52e9d'
 CANDIDATE_SHA256 = '05fc00e3352d2879c24481faf194dfffab0330b9078089d912686daf6e3906c1'
+# The reaction catalogue extends the state-look dispatch only above ID 317.
+# The sealed 0..131 atlas must still match the same independent reference.
+REACTION_CANDIDATE_SHA256 = 'b642c0cad45649f5717975d4874ca3adb8eec50658f0b0d865b9208accfe8476'
+REGISTERED_CANDIDATE_SHA256 = frozenset((CANDIDATE_SHA256, REACTION_CANDIDATE_SHA256))
 ABSORPTION_REFERENCE_SHA256 = '67f188032c8d220d178814d5295f38b2174c446c3f6fa51247d9a34b67446c9e'
 ABSORBING = (2, 14, 26)
 # Wood, timber, thatch and the combustible building materials.
@@ -202,7 +206,7 @@ def verify_historical_delta(baseline: Path, candidate: Path) -> dict:
     import numpy as np
     import compare_pace003_palette_atlas as atlas
     old, current = atlas.load(baseline), atlas.load(candidate)
-    if old['shader_sha256'] != BASELINE_SHA256 or current['shader_sha256'] != CANDIDATE_SHA256:
+    if old['shader_sha256'] != BASELINE_SHA256 or current['shader_sha256'] not in REGISTERED_CANDIDATE_SHA256:
         raise ValueError('Unregistered absorption differential shader identity')
     changed_ids = set()
     frames = []
