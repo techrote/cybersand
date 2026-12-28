@@ -7,7 +7,10 @@ const Layout = preload("res://scripts/depth/workbench_layer_document.gd")
 
 func exercise() -> bool:
 	if not check(RenderingServer.get_current_rendering_method()=="forward_plus" and RenderingServer.get_current_rendering_driver_name()=="vulkan","Vulkan Forward+"): return false
+	# Tower L includes the embedded image replacement and reopen path below.
+	if not OS.has_environment("CYBERSAND_FLAGSHIP"): site = "tower-l"
 	var kind := site.get_slice("-",0)
+	if not check(kind in Plate.PRESETS,"Choose a Places edition with a distant sky"): return false
 	var preset := str(Plate.PRESETS[kind])
 	if not check(Maps._install(ui,site,"","",false),"Open "+site): return false
 	if not await until(func() -> bool: return installed() and not ui.presenting and ui._name.text==site,"Install "+site): return false

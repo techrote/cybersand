@@ -50,7 +50,7 @@ func check_adapter() -> void:
 		{"seed": -1},
 		{"parameters": {"feature_scales": 64}},
 		{"overrides": [{"id": "bad-material", "bounds": [0, 0, 4, 4], "material": 10}]},
-		{"overrides": [{"id": "bad-material", "bounds": [0, 0, 4, 4], "material": 255}]},
+		{"overrides": [{"id": "bad-material", "bounds": [0, 0, 4, 4], "material": Workbench.Palette.MATERIAL_COUNT}]},
 		{"modules": [{"id": "unknown", "module": "not-a-module", "bounds": [0, 0, 64, 64]}]},
 	]
 	for invalid: Dictionary in invalid_profiles:

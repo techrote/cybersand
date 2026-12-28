@@ -3,8 +3,8 @@ render_mode unshaded;
 
 // Read only the existing paused Play texture. Four taps keep thin decks
 // visible when a whole campus is fitted behind the measured room boxes.
-vec3 key(sampler2D plane, vec2 at) {
-	vec2 bytes = floor(texture(plane, at).rb * 255.0 + 0.5);
+vec3 key(vec2 material) {
+	vec2 bytes = floor(material * 255.0 + 0.5);
 	float id = bytes.x + 256.0 * bytes.y;
 	if (id == 0.0) return vec3(0.058,0.092,0.124);
 	if (id == 3.0 || id == 24.0) return vec3(0.10,0.62,0.84);
@@ -17,6 +17,6 @@ vec3 key(sampler2D plane, vec2 at) {
 void fragment() {
 	vec2 step_uv = fwidth(UV) * 0.25;
 	vec2 cross_uv = step_uv * vec2(-1.0,1.0);
-	COLOR = vec4((key(TEXTURE, UV + step_uv) + key(TEXTURE, UV - step_uv)
-		+ key(TEXTURE, UV + cross_uv) + key(TEXTURE, UV - cross_uv)) * 0.25, 1.0);
+	COLOR = vec4((key(texture(TEXTURE, UV + step_uv).rb) + key(texture(TEXTURE, UV - step_uv).rb)
+		+ key(texture(TEXTURE, UV + cross_uv).rb) + key(texture(TEXTURE, UV - cross_uv).rb)) * 0.25, 1.0);
 }

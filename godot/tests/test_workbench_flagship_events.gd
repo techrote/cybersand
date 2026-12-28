@@ -49,6 +49,8 @@ func run() -> void:
 
 
 func exercise() -> bool:
+	# Ordinary test discovery has no capture selector. Exercise the real shutter.
+	if not OS.has_environment("CYBERSAND_FLAGSHIP"): site = "caldera"
 	if not check(site in VIEWS,"CYBERSAND_FLAGSHIP expects caldera, bunker or tower"): return false
 	if not check(RenderingServer.get_current_rendering_method()=="forward_plus" and RenderingServer.get_current_rendering_driver_name()=="vulkan","Vulkan Forward+"): return false
 	if not check(Maps._install(ui,site,""),"Open "+site): return false

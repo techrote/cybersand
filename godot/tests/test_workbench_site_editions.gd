@@ -13,6 +13,11 @@ var trial := OS.get_environment("EDITION_TRIAL")
 var profile := OS.get_environment("EDITION_TIMING")=="1"
 
 func exercise() -> bool:
+	# A selector-free run exercises the surveyed room, coated stroke and reopen.
+	if not OS.has_environment("CYBERSAND_FLAGSHIP") and trial.is_empty() and not profile:
+		site = "tower-l"
+		trial = "edit"
+	if not check(site in CUT or site in SPARK,"Choose a Caldera, Shelter or Tower L/XL edition"): return false
 	if not check(RenderingServer.get_current_rendering_method()=="forward_plus" and RenderingServer.get_current_rendering_driver_name()=="vulkan","Vulkan Forward+"): return false
 	var editing := trial=="edit"
 	if not check(Maps._install(ui,site,"","",false if editing else null),"Open "+site): return false

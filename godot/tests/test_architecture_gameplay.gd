@@ -112,8 +112,13 @@ func _read_start(descriptor: Dictionary) -> Dictionary:
 	if file==null or file.get_length()>Setup.BYTE_LIMIT: return {}
 	var value: Variant=JSON.parse_string(file.get_as_text()); file.close()
 	if value is Dictionary and value.get("setup") is Dictionary: value=value.setup
-	if not value is Dictionary or not Setup.validate(value).is_empty(): return {}
-	return value
+	# Files carry the paint encoding. Consume it once at this boundary before
+	# using the same strict validation and number types as Workbench Load.
+	var error := Setup.decode_start(value)
+	if not error.is_empty():
+		print("ARCHITECTURE_START_REFUSED ",path.get_file()," / ",error)
+		return {}
+	return Setup.canonical_start(value)
 
 func _crop_descriptor(value: Dictionary) -> Dictionary:
 	# A labelled local geometry/control witness. This deliberately does not

@@ -86,6 +86,11 @@ func art() -> void:
 	check(painted >= 92,"the whole roster is painted: %d" % painted)
 	check(not Art.paints("nothing-like-this"),"an unknown machine falls back to its shapes")
 
+# The construction studies start in Observer. Keep the roster requirement
+# for every other map, even if a broken export drops all of its actors.
+const OBSERVER_STARTS := ["caldera","bunker","tower","caldera-l","caldera-xl",
+	"bunker-l","bunker-xl","tower-l","tower-xl","stockworks","kiln"]
+
 func maps() -> void:
 	var policy: PackedInt32Array = PackedInt32Array()
 	for map: Array in Maps.MAPS:
@@ -94,7 +99,11 @@ func maps() -> void:
 		check(not row.has("error"),id+" opens: "+str(row.get("error","")))
 		if row.has("error"): continue
 		var made: Dictionary = Maps.make(row,policy)
-		check(made.setup.actors.size() == row.actors.size() and not made.setup.actors.is_empty(),id+" has its machines")
+		if id in OBSERVER_STARTS:
+			check(row.actors.is_empty() and made.setup.actors.is_empty() and made.setup.selected == 0 \
+				and made.setup.get("start_pilot",0) == 0 and row.route.is_empty() and row.rides.is_empty(),id+" starts in Observer")
+		else:
+			check(made.setup.actors.size() == row.actors.size() and not made.setup.actors.is_empty(),id+" has its machines")
 		if row.has("equipment"): check(Equipment.validate(made.setup.equipment,Vector2i(int(row.extent[0]),int(row.extent[1]))).is_empty(),id+" has valid equipment")
 		for ride: Array in row.get("rides",[]): check(Catalog.supports(str(ride[0]),"human") and Art.paints(str(ride[0])),id+" offers a ride that exists: "+str(ride[0]))
 		for step: Dictionary in row.route: check(int(step.actor) <= row.actors.size() and int(step.target) <= row.actors.size(),id+" course names machines it has")

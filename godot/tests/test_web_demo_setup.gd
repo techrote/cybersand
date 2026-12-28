@@ -45,9 +45,14 @@ func _run() -> void:
 	expect(not CyberDemoSaveCodec.decode_binary(corrupt).ok, "Corrupt digest accepted")
 	expect(not bridge.import_level(world, PackedByteArray()), "Invalid native length accepted")
 	expect(bridge.get_last_error() == "Wrong world payload length", "Native exception was not caught")
+	# CYSD1 keeps a single material byte. Its highest value now names Sand Cast.
+	var boundary: PackedByteArray = original.duplicate()
+	boundary[0] = 255
+	expect(bridge.import_level(world, boundary) and bridge.export_level(world) == boundary, "Sand Cast did not survive CYSD1 round trip")
+	expect(bridge.import_level(world, original), "Could not restore the original level")
 	var invalid: PackedByteArray = original.duplicate()
-	invalid[0] = 255
-	expect(not bridge.import_level(world, invalid), "Invalid material accepted")
+	invalid[0] = 10 # Reserved, even in a full byte catalogue.
+	expect(not bridge.import_level(world, invalid) and bridge.get_last_error() == "Invalid material ID", "Invalid material accepted")
 	expect(bridge.export_level(world) == original, "Invalid native import changed level")
 	var host: Control = load("res://web_main.tscn").instantiate()
 	root.add_child(host)
