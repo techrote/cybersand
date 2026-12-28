@@ -114,21 +114,21 @@ struct AcidBite {
     return bite;
 }
 
-// ---- Vapour. A Steam cell carries the Water it was boiled from, so that what comes back can
-// never be more. state_b 0 is painted Steam and stands for one full cell; otherwise
-// (state_b - 1) of 254 parts of a full cell, rounded down.
+// ---- Vapour. A Steam cell carries roughly the Water it was boiled from, in one byte and by shifts alone.
+// It is lossy on purpose: the remainder is dropped, never rounded up, so a boiler cannot feed itself.
+// state_b 0 is painted Steam and stands for a full cell, 1 is dry and gives nothing back, 255 is a full cell.
 inline constexpr std::uint8_t kDrySteam = 1;
 [[nodiscard]] constexpr std::uint8_t steam_charge(std::uint32_t water, std::uint32_t full) noexcept {
-    if (full == 0U) return kDrySteam;
-    const auto held = water < full ? water : full;
-    return static_cast<std::uint8_t>(1U + held * 254U / full);
+    if (water >= full) return 255U;
+    const auto held = full > 255U ? water >> 8U : water;
+    return static_cast<std::uint8_t>(held < kDrySteam ? kDrySteam : held > 254U ? 254U : held);
 }
 [[nodiscard]] constexpr std::uint16_t steam_water(std::uint8_t charge, std::uint32_t full) noexcept {
-    if (charge == 0U) return static_cast<std::uint16_t>(full);
-    return static_cast<std::uint16_t>((charge - 1U) * full / 254U);
+    if (charge == 0U || charge == 255U) return static_cast<std::uint16_t>(full);
+    return charge == kDrySteam ? std::uint16_t{0} : static_cast<std::uint16_t>(full > 255U ? charge << 8U : charge);
 }
 static_assert(steam_water(steam_charge(255, 255), 255) == 255 && steam_water(steam_charge(65535, 65535), 65535) == 65535);
-static_assert(steam_water(steam_charge(100, 255), 255) <= 100 && steam_water(kDrySteam, 255) == 0);
+static_assert(steam_water(steam_charge(100, 255), 255) <= 100 && steam_water(steam_charge(65534, 65535), 65535) <= 65534 && steam_water(kDrySteam, 255) == 0);
 // What a Steam cell comes from when a reaction makes it, other than Water itself.
 [[nodiscard]] constexpr bool holds_water(Material m) noexcept {
     return m == Material::Water || m == Material::Brine || m == Material::Ice || m == Material::PackedSnow || m == Material::Slush;

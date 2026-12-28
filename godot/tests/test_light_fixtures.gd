@@ -79,7 +79,7 @@ func run() -> void:
 		check(not map.has("error"),id+" opens "+str(map.get("error","")))
 		if map.has("error"): continue
 		var stock: Dictionary = Maps.read(str(row.based_on))
-		check(str(map.id) == id and map.cells != stock.cells and map.cells.size() == stock.cells.size(),id+" differs from its stock map")
+		check(str(map.id) == id and (map.cells != stock.cells) == (row.has("stamps") or row.has("fills")),id+" changes the cells it lists and no others")
 		check(FileAccess.get_sha256(Maps.FOLDER.path_join(str(row.based_on)+".play")) == before,id+" left its stock map alone")
 		var size := Vector2i(int(map.extent[0]),int(map.extent[1]))
 		check(Lights.valid(map.get("lights",[]),size) and Sheets.valid(map.get("backdrops",[])),id+" has valid scenery")

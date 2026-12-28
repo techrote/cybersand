@@ -159,12 +159,6 @@ void wave_lava_quench() {
                     ledger.material_cells[static_cast<std::uint8_t>(Material::Steam)] == 2 &&
                     ledger.material_cells[static_cast<std::size_t>(Material::LavaCrust)] == 2,
                     "quenched Water and Lava produce Steam and a crust");
-            // Wave Water may hold more than Steam can carry. What it cannot is lost, not kept.
-            const auto& vapour = world.vapour_tally();
-            require(vapour.boiled == 2ULL * amount && vapour.returned == 0U &&
-                    vapour.lost + world.vapour_carried() == vapour.boiled &&
-                    world.vapour_carried() <= 2ULL * world.config().water_experiment_policy.maximum(),
-                    "every boiled quantum is carried or lost");
             oracle(world, {0, 0, 128, 16});
             return std::make_pair(ledger, world.state_hash());
         };
@@ -312,6 +306,8 @@ void refusal_and_overflow() {
             "generated batch overflow preflights before allocation or any payload write");
 
     World steam(config());
+    // Shut in on every side, so that it comes back as Water in this very tick.
+    for (int y = 2; y <= 4; ++y) for (int x = 2; x <= 4; ++x) if (x != 3 || y != 3) steam.set(x, y, Material::Wall);
     require(steam.set_cell_state(3, 3, Material::Steam, 1, 0), "overflow Steam fixture");
     auto tick_bytes = steam.save_physical_state();
     const auto tick_external = ledger_offset(tick_bytes) + 27U + 16U;
@@ -410,6 +406,7 @@ void resident_serial_overflow_transaction() {
         auto cfg = config(backend == SimulationBackend::SerialInPlace ? 1U : 4U);
         cfg.backend = backend;
         World steam(cfg);
+        for (int y = 2; y <= 4; ++y) for (int x = 2; x <= 4; ++x) if (x != 3 || y != 3) steam.set(x, y, Material::Wall);
         require(steam.set_cell_state(3, 3, Material::Steam, 1, 0), "serial/worker overflow fixture");
         auto tick_bytes = steam.save_physical_state();
         const auto tick_external = ledger_offset(tick_bytes) + 27U + 16U;

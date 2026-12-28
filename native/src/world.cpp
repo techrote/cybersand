@@ -2238,16 +2238,6 @@ std::uint16_t World::carried_water(std::int64_t x, std::int64_t y) const noexcep
     return whole_cell_water_enabled() && water != full ? std::uint16_t{0} : water;
 }
 
-std::uint64_t World::vapour_carried() const noexcept {
-    std::uint64_t total = 0;
-    if (quantity_.material_cells[static_cast<std::size_t>(Material::Steam)] == 0U) return total;
-    for (const auto& [coordinate, chunk] : chunks_)
-        for (const auto& cell : chunk->cells)
-            if (cell.material_value() == Material::Steam && cell.state_b_value() != 0U)
-                total += material_lifecycle::steam_water(cell.state_b_value(), config_.water_experiment_policy.maximum());
-    return total;
-}
-
 std::uint16_t World::state_a(std::int64_t x, std::int64_t y) const noexcept {
     if (obstacle_at(x, y) != 0U) return 0;
     const auto target = address(x, y);
@@ -2366,25 +2356,11 @@ bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
         ? std::uint16_t{0} : old_overfill;
     record_quantity_transition(before, cell.state_a_value(), old_overfill,
         material, state_a_value, new_overfill, effects, quantity_cause, true, reaction_product);
-    if (!external && before != material && (before == Material::Steam || material == Material::Steam)) {
-        const std::uint32_t full = config_.water_experiment_policy.maximum();
-        VapourTally moved;
-        if (before == Material::Steam) {
-            const auto charge = cell.state_b_value();
-            const std::uint64_t carried = charge == 0U ? 0U : material_lifecycle::steam_water(charge, full);
-            const std::uint64_t back = material == Material::Water ? state_a_value : 0U;
-            if (charge == 0U) moved.painted_returned = back;
-            else { moved.returned = back; moved.lost = carried > back ? carried - back : 0U; }
-        } else if (before == Material::Water) {
-            // Only what this cell held goes up. The part too small for the charge is lost here.
-            moved.boiled = std::uint64_t{cell.state_a_value()} + old_overfill;
-            state_b_value = material_lifecycle::steam_charge(static_cast<std::uint32_t>(moved.boiled), full);
-            moved.lost = moved.boiled - material_lifecycle::steam_water(state_b_value, full);
-        } else {
-            if (state_b_value == 0U && material_lifecycle::holds_water(before)) state_b_value = 255U;
-            if (state_b_value != 0U) moved.from_ice_and_brine = material_lifecycle::steam_water(state_b_value, full);
-        }
-        if (effects != nullptr) effects->quantity.vapour += moved; else vapour_ += moved;
+    // Steam carries roughly the Water that went into it, never more. Nobody keeps an account of it.
+    if (material == Material::Steam && before != material && !external) {
+        if (before == Material::Water)
+            state_b_value = material_lifecycle::steam_charge(cell.state_a_value(), config_.water_experiment_policy.maximum());
+        else if (state_b_value == 0U && material_lifecycle::holds_water(before)) state_b_value = 255U;
     }
     // Paint and reaction products start at family defaults even when their
     // material is unchanged. Ordinary same-material state updates retain state.

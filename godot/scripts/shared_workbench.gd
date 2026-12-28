@@ -2323,7 +2323,7 @@ func _refresh_performance(context: Dictionary) -> void:
 	if not backend.begins_with("native-"): workers = "scalar owner" if backend == "gdscript-serial-fallback" else backend
 	_performance.text = "FPS %.0f · frame %.2f ms · %s %s · tick %.2f ms · worker step %.2f ms · Water %s\nRender exchange %.2f ms · snapshot copy %.2f ms · upload %.2f ms · workers %s" % [
 		Engine.get_frames_per_second(),host.frame_time_ms,backend,rate,snapshot.simulation_time_ms,snapshot.worker_step_time_ms,_water_identity(context),
-		snapshot.render_exchange_time_ms,snapshot.snapshot_copy_time_ms,host.upload_time_ms,workers]+_steam_line(context)
+		snapshot.render_exchange_time_ms,snapshot.snapshot_copy_time_ms,host.upload_time_ms,workers]
 	if simulation_scope.mode != "whole" or _details.visible:
 		var area := simulation_scope.describe(self)
 		if simulation_scope.mode != "whole": _performance.text = area+" · "+_performance.text
@@ -2332,20 +2332,6 @@ func _refresh_performance(context: Dictionary) -> void:
 		_performance.text = "FPS %.0f · frame %.1f ms · %s %s · tick %.2f ms · workers %s" % [Engine.get_frames_per_second(),host.frame_time_ms,backend,rate,snapshot.simulation_time_ms,workers]
 		if simulation_scope.mode!="whole": _performance.text += "\n"+simulation_scope.status.text
 	_performance.tooltip_text = detail + "\nTick rate counts completed ticks from the named backend in this World over wall time; paused/preparing shows 0. Tick/worker/render timings are the latest copied sample. Observed worker participation is sampled by Details."
-
-
-# Where boiled Water went, in full cells. Nothing is said until something has boiled.
-func _steam_line(context: Dictionary) -> String:
-	var world: Variant = host.workbench_mechanics.material._world if host.workbench_mechanical_active() else null
-	var account: PackedInt64Array = context.get("vapour_account",PackedInt64Array())
-	if world != null and is_instance_valid(world) and world.has_method(&"get_vapour_account"): account = world.get_vapour_account()
-	if account.size() != 6 or account[5] <= 0 or account[0]+account[1]+account[4] == 0: return ""
-	var full := float(account[5])
-	var parts: Array[String] = ["%.0f boiled" % (account[0]/full)]
-	if account[1] > 0: parts.append("%.0f from ice and brine" % (account[1]/full))
-	parts.append_array(["%.0f back as Water" % (account[2]/full),"%.0f lost" % (account[3]/full),"%.0f in the air" % ((account[0]+account[1]-account[2]-account[3])/full)])
-	if account[4] > 0: parts.append("%.0f from painted Steam" % (account[4]/full))
-	return " · Steam, in cells of Water: "+", ".join(parts)
 
 
 func _details_visibility_changed() -> void:

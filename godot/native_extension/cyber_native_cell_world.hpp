@@ -335,8 +335,6 @@ public:
     [[nodiscard]] Dictionary inspect_gas_compartments() const;
     [[nodiscard]] Dictionary inspect_pressure_cell(Vector2i point) const;
     [[nodiscard]] Dictionary get_pressure_flow_ledger() const;
-    // Where boiled Water went since this World was opened, in Water quanta. A reading; it changes nothing.
-    [[nodiscard]] PackedInt64Array get_vapour_account() const;
     // Exclusive-owner diagnostic observations. Unknown projection IDs return
     // no hash; optimization counters/budgets use exact unsigned decimal strings.
     [[nodiscard]] String get_liquid_comparison_hash(std::int64_t projection_id) const;

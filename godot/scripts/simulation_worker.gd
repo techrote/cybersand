@@ -6223,7 +6223,6 @@ func _compose_snapshot(worker_step_time_ms: float, paused: bool, render_snapshot
 		"water_exit_request_applied":_water_exit_request_applied,
 		"micro_active":_micro_active,
 		"liquid_solver_policy":_liquid_policy_receipt_snapshot(),
-		"vapour_account":_world.get_vapour_account() if _world.has_method(&"get_vapour_account") else PackedInt64Array(),
 		"native_default_demo":_default_liquid_origin(),
 		"liquid_host_observation":_default_liquid_identity.duplicate(true) \
 			if int(_default_liquid_origin().get("session_generation",-1)) == int(_default_liquid_identity.get("session_generation",-2)) \

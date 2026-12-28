@@ -393,7 +393,7 @@ void World::merge_quantity_effects(const JobEffects& effects, bool commit) {
         produced = quantity_add(produced, flow.produced);
         consumed = quantity_add(consumed, flow.consumed);
     }
-    if (commit) { quantity_ = next; vapour_ += delta.vapour; }
+    if (commit) quantity_ = next;
 }
 
 void World::validate_quantity_ledger(bool scan_authority) const {
