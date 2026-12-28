@@ -153,8 +153,16 @@ func run() -> void:
 		preview_clock.dialog = dialog
 		root.add_child(preview_clock)
 		if await until(installed, "Shared Workbench native World is ready"):
-			complete = true
+			# First launch defers the Playbook popup until installation completes.
+			# Release its exclusive window before opening Generate or Load.
+			await process_frame
+			if is_instance_valid(wb.playbook) and wb.playbook.visible:
+				wb.playbook.close_requested.emit()
+				await process_frame
+			complete = check(not is_instance_valid(wb.playbook) or not wb.playbook.visible,
+				"Playbook dismissed before opening the generator")
 			for kind: String in CASES:
+				if not complete: break
 				if not await _case(kind, phase == "reopen"):
 					complete = false
 					break

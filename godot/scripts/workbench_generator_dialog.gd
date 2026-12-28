@@ -8,7 +8,11 @@ const Setup = preload("res://scripts/workbench_setup.gd")
 const Palette = preload("res://scripts/material_appearance_lut.gd")
 const ArchitecturalProject = preload("res://scripts/architectural_generator_project.gd")
 const ArchitecturalDialog = preload("res://scripts/architectural_generator_dialog.gd")
+# Keep colour conversion bounded, including on slow graphical desktops.
+# A 2048-square proposal has four times the pixels of 1024-square. Give
+# both at most 128 colour turns without skipping cells or blocking cancel.
 const PREVIEW_CELLS_PER_FRAME := 8192
+const LARGE_PREVIEW_CELLS_PER_FRAME := 32768
 const PLANE_CELLS_PER_TURN := 2048
 const PROFILE_MAX_BYTES := 1024 * 1024
 const PACKAGED_PROFILES := "res://authoring/worldgen"
@@ -654,7 +658,8 @@ func _process(_delta: float) -> void:
 				_status.text = "Native terrain: %d / %d chunks" % [_next_chunk,_chunks.size()]
 			if _next_chunk == _chunks.size(): _begin_render()
 		"render":
-			var last: int = mini(_render_at + PREVIEW_CELLS_PER_FRAME, _cells.size())
+			var batch := LARGE_PREVIEW_CELLS_PER_FRAME if _cells.size() == 2048 * 2048 else PREVIEW_CELLS_PER_FRAME
+			var last: int = mini(_render_at + batch, _cells.size())
 			for i: int in range(_render_at,last):
 				var id: int = int(_cells[i])
 				if id == 10 or id >= Palette.MATERIAL_COUNT:
