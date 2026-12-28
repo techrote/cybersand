@@ -27,12 +27,14 @@ def mix(value):
     return (value ^ (value >> 31)) & MASK
 
 
-def opportunity(tick, x, y):
+def opportunity(tick, x, y, wide):
     basis = ((x*0x9e3779b185ebca87) & MASK) ^ (((y << 23) | (y >> 41)) & MASK)
     phase = mix(basis ^ ((191*0xa0761d6478bd642f) & MASK)) % 2
     chosen = mix(basis ^ ((tick*0xd6e8feb86659fd93) & MASK) ^
                  ((40*0xa0761d6478bd642f) & MASK)) & 0xff
-    return tick % 2 == phase and chosen % 8 == 6  # Existing neighbour (0,+1).
+    susceptibility = mix(basis ^ ((tick*0xd6e8feb86659fd93) & MASK) ^
+                         ((41*0xa0761d6478bd642f) & MASK)) & 0xff
+    return tick % 2 == phase and chosen % 8 == 6 and (not wide or susceptibility <= 127)  # Existing neighbour (0,+1).
 
 
 def shifted(value, changes):
@@ -185,6 +187,26 @@ def reduce_acid_severance(report):
             report.get("canonical_405_matched_cases") == "NOT_RUN" and
             report.get("source_cut") == "EXISTING_NATIVE_ACID_ONLY",
             "Actual Acid terminal or registered scope is invalid")
+    # This closed specimen contains only Wall, RedBrick and Acid. Verify every
+    # extended counter before projecting into the historical custody oracle.
+    wide = len(report["initial_inventory"]["complete_material_counts"]) == 512
+    if wide:
+        planes = {"material_counts", "complete_material_counts", "world_material_counts",
+                  "authored_created", "authored_destroyed", "created", "destroyed", "emitted",
+                  "expired", "ingested", "promoted", "reset_disposed", "setup_created", "world_tick_delta"}
+
+        def project(value, key=None):
+            if isinstance(value, dict):
+                return {k: project(v, k) for k, v in value.items()}
+            if isinstance(value, list):
+                if key in planes:
+                    require(len(value) == 512 and all(type(v) is int and v == 0 for v in value[256:]),
+                            "Mixed widths or unexpected high material in Acid specimen")
+                    return value[:256]
+                return [project(v) for v in value]
+            return value
+
+        report = project(report)
     rows = report["records"]
     require(isinstance(rows, list) and [x["case_id"] for x in rows] == list(CASES),
             "Missing first severance or fresh destruction after deposition")
@@ -244,8 +266,8 @@ def reduce_acid_severance(report):
         require(expected_coherent.pop((source,22)) == exact_before[22] and expected_coherent == after["coherent"],
                 "Complete coherent inventory differs from the registered one-cell chemical sink")
         tick, x = row["opportunity_tick"], 23+28*index
-        require(integer(tick,"chemical tick",2,511) and opportunity(tick,x,40) and
-                (index != 0 or tick == 8) and row["edit_barrier"].get("ok") is True and
+        require(integer(tick,"chemical tick",2,511) and opportunity(tick,x,40,wide) and
+                (index != 0 or tick == (36 if wide else 8)) and row["edit_barrier"].get("ok") is True and
                 row["authored_acid"].get("ok") is True,
                 "Acid event is not an admitted existing lifecycle opportunity")
         cell(row["acid_empty"],(x,40),(0,0,0,200))
