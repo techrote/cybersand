@@ -20,7 +20,7 @@ const HAZARDS := {
 		{"name":"sand hopper","hole":Rect2i(2100,676,40,20),"turns":120,"arrives":[SAND,100,Rect2i(2040,693,180,170)]},
 		{"name":"dust silo","pour":FIRE,"at":Rect2i(2350,480,12,12),"turns":120,"left":[14,0.8],"bursts":3}],
 	"greenhouse":[
-		{"name":"irrigation tank","hole":Rect2i(1141,496,18,22),"turns":120,"arrives":[WATER,300,Rect2i(1147,520,260,700)]},
+		{"name":"irrigation tank","hole":Rect2i(1141,496,18,22),"turns":120,"arrives":[WATER,300,Rect2i(1147,520,260,700)],"transit_turns":3},
 		{"name":"potting bench","pour":FIRE,"at":Rect2i(1240,1360,20,6),"turns":150,"left":[46,0.8]}],
 	"smartlab":[
 		{"name":"fusible plate","pour":LAVA,"at":Rect2i(664,846,24,4),"turns":120,"left":[206,0.6],"loose":1}],
@@ -60,6 +60,34 @@ func spread(area: Rect2i) -> Array[Vector2i]:
 	return cells
 
 
+# A drain can pass through the observation area and then leave it. Witness
+# sustained simultaneous occupancy on native turns, not an end-of-window
+# snapshot or an accumulation that could count the same Water repeatedly.
+func transit_witness(before: PackedByteArray, wide: int, hazard: Dictionary) -> bool:
+	var material_id: int = hazard.arrives[0]
+	var threshold: int = hazard.arrives[1]
+	var catch_area: Rect2i = hazard.arrives[2]
+	var initial := within(before,wide,material_id,catch_area)
+	var start: int = ctl.completed_intervals
+	var progress := {"previous":start,"streak":0,"longest":0,"peak":0}
+	var observe := func() -> void:
+		var tick: int = ctl.completed_intervals
+		if tick <= start or tick > start+int(hazard.turns): return
+		var arrived := within(ctl.material._world.cells,wide,material_id,catch_area)-initial
+		if arrived < threshold: progress.streak = 0
+		elif tick == int(progress.previous)+1: progress.streak += 1
+		else: progress.streak = 1
+		progress.previous = tick
+		progress.longest = maxi(int(progress.longest),int(progress.streak))
+		progress.peak = maxi(int(progress.peak),arrived)
+	ctl.turn_finished.connect(observe)
+	await spend(int(hazard.turns))
+	ctl.turn_finished.disconnect(observe)
+	return check(initial == 0 and int(progress.longest) >= int(hazard.transit_turns),
+		"greenhouse irrigation: dry with tank closed, then at least %d Water cells for %d consecutive native turns within %d; initial %d, peak %d, streak %d" %
+		[threshold,hazard.transit_turns,hazard.turns,initial,progress.peak,progress.longest])
+
+
 func reacts(id: String) -> bool:
 	if not await awake_in(id): return false
 	await spend(60)
@@ -74,11 +102,12 @@ func reacts(id: String) -> bool:
 		else:
 			for cell: Vector2i in spread(hazard.at): if ctl.material._world.object_shard_edit_cell(cell,int(hazard.pour),40 if hazard.pour == FIRE else 0,0,200).get("ok",false): hit += 1
 		check(hit > 0,title+" is set off")
-		await spend(int(hazard.turns))
+		if hazard.has("transit_turns"): await transit_witness(before,wide,hazard)
+		else: await spend(int(hazard.turns))
 		var after := matter()
 		check(ctl.fault.is_empty(),title+" leaves the World running "+ctl.fault)
 		if hazard.has("left"): check(after.count(hazard.left[0]) <= before.count(hazard.left[0])*float(hazard.left[1]),"%s is used up: %d of %d left" % [title,after.count(hazard.left[0]),before.count(hazard.left[0])])
-		if hazard.has("arrives"):
+		if hazard.has("arrives") and not hazard.has("transit_turns"):
 			var came: int = within(after,wide,hazard.arrives[0],hazard.arrives[2])-within(before,wide,hazard.arrives[0],hazard.arrives[2])
 			check(came >= int(hazard.arrives[1]),"%s runs out: %d cells arrived" % [title,came])
 		if hazard.has("bursts"): check(ctl.bursts-bursts >= int(hazard.bursts),"%s goes off: %d bursts" % [title,ctl.bursts-bursts])
