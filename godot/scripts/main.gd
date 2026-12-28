@@ -8870,6 +8870,7 @@ func _patch_ambient_bounds(plane: Image, area: Rect2i) -> void:
 
 
 func create_render_textures() -> void:
+	_shadow_full = true
 	_history_source_id = 0
 	_reset_ambient_bounds(image)
 	_material_deadline.cancel("textures_recreated")
@@ -9238,6 +9239,32 @@ func _prepare_workbench_dry_region(started_usec: int) -> Dictionary:
 	return {"area":area,"world":last_uploaded_world_generation,"session":bridge._session,"epoch":bridge._epoch}
 
 
+# The light pass can run after several accepted publications. Keep every
+# footprint until it observes the new World. A hidden view need not retain
+# an unbounded patch history. One full invalidation covers any overflow.
+var _shadow_changes: Array[Rect2i] = []
+var _shadow_full := true
+
+
+func material_shadow_changes() -> Array[Rect2i]:
+	var changes := _shadow_changes
+	_shadow_changes = []
+	if _shadow_full:
+		_shadow_full = false
+		changes.assign([Rect2i(Vector2i.ZERO,world_extent)])
+	return changes
+
+
+func _note_shadow_upload() -> void:
+	if _shadow_full: return
+	var patches := _material_pending_rectangles
+	if not is_instance_valid(material_relief) or patches.is_empty() or _shadow_changes.size()+patches.size()/RENDER_PATCH_METADATA_STRIDE > 2048:
+		_shadow_full = true
+		return
+	for i: int in range(0,patches.size(),RENDER_PATCH_METADATA_STRIDE):
+		_shadow_changes.append(Rect2i(patches[i],patches[i+1],patches[i+2],patches[i+3]))
+
+
 func finish_texture_upload(world_revision: int, start_usec: int) -> void:
 	# Ping-pong two GPU textures. The shader blends movable occupancy from the
 	# previous snapshot to the current one, masking the intentional two-cell
@@ -9308,6 +9335,7 @@ func finish_texture_upload(world_revision: int, start_usec: int) -> void:
 	_presentation_upload_cache_usec = Time.get_ticks_usec()-cache_started_usec
 	_presentation_pending_cache_usec += _presentation_upload_cache_usec
 	update_render_texture()
+	_note_shadow_upload()
 	_bind_material_texture_consumers()
 	snapshot_blend_start_usec = Time.get_ticks_usec()
 	last_uploaded_revision = world_revision

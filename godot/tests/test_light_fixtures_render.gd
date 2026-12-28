@@ -8,6 +8,7 @@ var host: Node
 var wb: Control
 var failures: Array[String] = []
 var seen := {}
+var trace := {}
 
 func check(ok: bool, what: String) -> void:
 	if not ok: failures.append(what); push_error(what)
@@ -73,14 +74,47 @@ func run() -> void:
 	check(seen.near_shut.b > seen.near_shut.r+0.12,"the beam reaches the slab")
 	check(seen.behind_shut.b < seen.near_shut.b*0.45,"the slab keeps the beam from what is behind it")
 	check(seen.warm_shut.r > seen.warm_shut.b+0.06,"the warm lamp shines beyond it")
+	var relief: CyberMaterialRelief = host.material_relief
+	var total := relief.shadow_total
+	check(relief.shadow_slots == 2 and total >= 2,"both original ray rows were submitted")
+	var own: Array = wb.strata.placed_lights().duplicate(true)
+	own[0].colour = "ff5533"
+	relief.fixtures = own
+	seen.red = await patch(before_slab)
+	check(seen.red.r > seen.near_shut.r+0.08 and relief.shadow_total == total,"colour changes immediately with no new rays")
+	own[0].colour = "4fe9ff"
+	own[0].mounted = true
+	own[0].shadows = false
+	seen.unshadowed = await patch(behind)
+	check(seen.unshadowed.b > seen.behind_shut.b+0.1 and relief.shadow_total == total,"a held lamp with no shadows shines through the shutter")
+	var preview := preload("res://scripts/workbench_true_preview.gd").new()
+	var empty := PackedInt32Array()
+	empty.resize(49)
+	check(preview.show(host.world_view,null,host.world_shader,{"size":Vector2i(7,7),"materials":empty},Vector2i(1663,603),false,0),"the mount eraser preview is installed")
+	seen.unheld = await patch(before_slab)
+	check(seen.unheld.b < seen.near_shut.b*0.5,"erasing the mount puts out even an unshadowed lamp")
+	preview.end()
+	seen.restored = await patch(before_slab)
+	check(seen.restored.b > seen.unheld.b+0.12,"restoring the source relights it")
+	own[0].mounted = false
+	own[0].shadows = true
+	await wait(5)
+	total = relief.shadow_total
+	var level := int(relief.settings.quality)
+	relief.settings.quality = (level+1)%3
+	seen.quality = await patch(behind)
+	check(relief.shadow_total == total+2 and seen.quality.b < seen.near_shut.b*0.45,"quality replacement fills both rows of the new atlas exactly once")
+	relief.settings.quality = level
+	await wait(5)
+	total = relief.shadow_total
 	# The slab and the projector both outside the picture: the shadow is still in it.
 	wb._set_view(Vector2(1815,570),Vector2i(160,70))
 	await wait(20)
 	seen.behind_off = await patch(behind)
 	check(absf(seen.behind_off.b-seen.behind_shut.b) < 0.04,"a blocker outside the picture still blocks")
+	check(relief.shadow_total == total,"panning without changing a point projection reuses its rays")
 	wb._set_view(Vector2(1640,540),Vector2i(450,195))
 	# One lamp put out must leave the other exactly as it was.
-	var own: Array = wb.strata.placed_lights().duplicate(true)
 	own[0].on = false
 	host.material_relief.fixtures = own
 	await wait(12)
@@ -116,14 +150,29 @@ func run() -> void:
 	var cells: Array[Vector2i] = []
 	for y: int in range(570,576): for x: int in range(1803,1806): cells.append(Vector2i(x,y))
 	ctl.settle_for_pause()
+	var initial := relief.shadow_counts.duplicate()
+	var frame := relief.frames
 	check(ctl.sever(cells,true).accepted,"the hanger is cut")
 	wb.toggle_pause()
 	var start: int = ctl.completed_intervals
 	var t := Time.get_ticks_msec()
-	while ctl.completed_intervals-start < 260 and Time.get_ticks_msec()-t < 600000: await process_frame
+	while ctl.completed_intervals-start < 260 and Time.get_ticks_msec()-t < 600000:
+		await process_frame
+		if not trace.has("first_beam_frame") and relief.shadow_counts[0] > initial[0]:
+			trace.first_beam_frame = relief.frames-frame
+			trace.first_beam_turn = ctl.completed_intervals-start
+		if not trace.has("first_fill_turn") and relief.shadow_counts[1] > initial[1]:
+			trace.first_fill_turn = ctl.completed_intervals-start
 	wb.toggle_pause()
 	seen.behind_open = await patch(behind)
 	seen.warm_open = await patch(warm)
+	trace.beam_rows = relief.shadow_counts[0]-initial[0]
+	trace.fill_rows = relief.shadow_counts[1]-initial[1]
+	trace.frames = relief.frames-frame
+	# The lower end of the rotating slab eventually swings into the warm
+	# lamp's reach. Before that, the cut only disturbs the projector.
+	check(trace.get("first_beam_frame",999) <= 4 and trace.get("first_fill_turn",260) > 20,"the cut promptly renews the beam alone")
+	check(trace.beam_rows > 1 and trace.fill_rows < trace.beam_rows,"the moving shutter renews the projector independently of the fill")
 	check(seen.behind_open.b > seen.behind_shut.b+0.10,"with the slab down the beam goes through")
 	check(seen.warm_open.r > seen.warm_shut.r-0.03,"and the warm lamp is still there")
 	# An edit while Structures owns the World.
@@ -136,7 +185,7 @@ func run() -> void:
 func finish() -> void:
 	var said := {}
 	for key: String in seen: said[key] = "%.3f %.3f %.3f" % [seen[key].r,seen[key].g,seen[key].b]
-	print("LIGHT_FIXTURES_RENDER ",JSON.stringify({"method":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"gpu":RenderingServer.get_video_adapter_name(),"seen":said,"failures":failures}))
+	print("LIGHT_FIXTURES_RENDER ",JSON.stringify({"method":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"gpu":RenderingServer.get_video_adapter_name(),"seen":said,"trace":trace,"failures":failures}))
 	quit(0 if failures.is_empty() else 1)
 
 # Compatibility: nothing is lit, nothing is lost.

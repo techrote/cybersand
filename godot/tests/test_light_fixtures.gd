@@ -42,7 +42,8 @@ func run() -> void:
 	bolted.mounted = true
 	bolted.shadows = false
 	var packed := Lights.pack([bolted],window,0.0)
-	check(packed[4+3] == -1.0 and packed[4+11] == 1.0,"a bolted lamp always asks its own ray map")
+	check(packed[1] == 1.0 and packed[4+11] == 0.0 and packed[3] == 0.0,"a bolted lamp can check its mount without tracing shadows")
+	shadow_dependencies()
 	# Mixed orders up to the last ray map and past it. Letters: s strip, k sky key, o spot, p projector.
 	var kinds := {"s":"strip","k":"key","o":"spot","p":"projector"}
 	for order: String in ["ssssssss","sssssssk","ssssssssk","kssssssss","sskssopsssss","ssssssssssss","kkkkssssssss","ososososopsk","kkkkkkkkkkkk"]:
@@ -123,3 +124,33 @@ func run() -> void:
 		check(stock.has(321) and stock.has(323) and stock.has(327),"Ladle Lining, Condenser Fin and Sentry Plate are among them")
 	print("LIGHT_FIXTURES ",JSON.stringify({"checks":checks,"failures":failures}))
 	quit(0 if failures.is_empty() else 1)
+
+
+func shadow_dependencies() -> void:
+	var window := Rect2(160,100,240,120)
+	var beam := Lights.fresh("projector",Vector2(32,184))
+	beam.aim = 0.0
+	var fill := Lights.fresh("spot",Vector2(380,120))
+	fill.reach = 80.0
+	var plain := Lights.fresh("strip",Vector2(256,145))
+	plain.shadows = false
+	var lamps := [beam,plain,fill]
+	var before := Lights.pack(lamps,window,1.0)
+	check(before[3] == 17 and Lights.changed_rows([],before,[],2048) == 17,"only the two shadowed points need rows")
+	check(Lights.changed_rows(before,before,[],2048) == 0,"unchanged rows stay put")
+	check(Lights.changed_rows(before,before,[Rect2i(60,184,5,8)],2048) == 1,"the offscreen slab invalidates only the beam")
+	check(Lights.changed_rows(before,before,[Rect2i(372,140,6,7)],2048) == 17,"a shared caster invalidates both")
+	check(Lights.changed_rows(before,before,[Rect2i(5,160,8,4)],2048) == 0,"changes behind a projector do not invalidate its rays")
+	beam.merge({"colour":"ffe001","strength":2.0,"drift":1.0,"soft":0.7,"mounted":true},true)
+	check(Lights.changed_rows(before,Lights.pack(lamps,window,2.0),[],2048) == 0,"mount checks, filter and animated appearance use the same geometry")
+	beam.aim = 2.0
+	check(Lights.changed_rows(before,Lights.pack(lamps,window,3.0),[],2048) == 1,"aim changes the traced cone")
+	beam.on = false
+	check(Lights.changed_rows(before,Lights.pack(lamps,window,4.0),[],2048) == 8,"a slot recycled from the unshadowed strip has no valid rays")
+	var away := Lights.pack([fill],Rect2(0,0,20,20),1.0)
+	check(away[2] == 0.0 and Lights.changed_rows(away,Lights.pack([fill],window,2.0),[],2048) == 1,"an out of range row is refreshed on return")
+	var sky := Lights.fresh("key",Vector2(128,128))
+	sky.aim = 90.0
+	var high := Lights.pack([sky],window,1.0)
+	check(Lights.changed_rows(high,high,[Rect2i(256,0,1,1)],2048) == 1,"the key sees a blocker above the window")
+	check(Lights.changed_rows(high,Lights.pack([sky],Rect2(120,100,240,120),1.0),[],2048) == 1,"a changed sky projection needs fresh rays")

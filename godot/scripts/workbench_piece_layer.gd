@@ -14,6 +14,10 @@ var _start_looks: ImageTexture
 var _shading: ImageTexture
 var _pieces := {}                # id -> {node, mat, tex, rev, from, to, size}
 var uploads := 0
+var upload_bytes := 0
+var caster_draws := 0
+var _changes: Array[Rect2i] = []
+var _caster_frame := -1
 # Decorative layers observe the very same interpolated pose as the Play sheet.
 var rear_sections: Array[Node2D] = []
 var _publication := -1
@@ -39,7 +43,7 @@ func begin_rear_shadows(extent: Vector2i) -> Texture2D:
 	_casters.disable_3d = true
 	_casters.size = extent
 	_casters.transparent_bg = true
-	_casters.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+	_casters.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(_casters)
 	_ink = ShaderMaterial.new()
 	_ink.shader = preload("res://shaders/strata_caster.gdshader")
@@ -50,10 +54,12 @@ func begin_rear_shadows(extent: Vector2i) -> Texture2D:
 func end_rear_shadows() -> void:
 	if _casters == null: return
 	for p: Dictionary in _pieces.values(): p.erase("caster")
+	_changes.assign([Rect2i(Vector2i.ZERO,_casters.size)])
 	_casters.queue_free()
 	_casters = null
 	_ink = null
 	_strength = -1.0
+	_caster_frame = -1
 
 
 # The same silhouettes for lights an author placed, whether or not any back wall can fall.
@@ -61,19 +67,44 @@ func silhouettes(extent: Vector2i) -> Texture2D:
 	if _pieces.is_empty(): return null
 	if _casters == null: begin_rear_shadows(extent)
 	if _casters == null: return null
-	_casters.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	return _casters.get_texture()
+
+
+func take_shadow_changes() -> Array[Rect2i]:
+	var changes := _changes
+	_changes = []
+	return changes
+
+
+# Record damage in World space even outside the view. Bound storage while
+# the light pass is hidden. One last draw also clears a retired silhouette.
+func _damage(area: Rect2i) -> void:
+	if _caster_frame != Engine.get_frames_drawn():
+		_casters.render_target_update_mode = SubViewport.UPDATE_ONCE
+		_caster_frame = Engine.get_frames_drawn()
+		caster_draws += 1
+	if _changes.size() < 512: _changes.append(area)
+	elif _changes.size() == 512: _changes.append(Rect2i(Vector2i.ZERO,_casters.size))
+
+
+func _move_caster(p: Dictionary, pose: Transform2D) -> void:
+	var bounds: Rect2 = pose*Rect2(Vector2.ZERO,p.tex.get_size())
+	var area := Rect2i(Vector2i(bounds.position.floor()),Vector2i(bounds.end.ceil()-bounds.position.floor())).grow(1)
+	if p.has("bounds") and p.bounds != area: _damage(p.bounds)
+	_damage(area)
+	p.bounds = area
+	p.caster.transform = pose
 
 
 func _add_caster(p: Dictionary) -> void:
 	var caster := Sprite2D.new()
 	caster.texture = p.tex
-	caster.transform = p.to
 	caster.centered = false
 	caster.material = _ink
 	caster.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_casters.add_child(caster)
 	p.caster = caster
+	_move_caster(p,p.get("drawn",p.to))
 
 
 # Called once, before Structures takes the World, while every member is still in place.
@@ -158,7 +189,9 @@ func publish(rows: Array, turn: int) -> void:
 			if _casters != null:
 				if p.has("caster"): p.caster.texture = p.tex
 				else: _add_caster(p)
+		if p.has("caster"): _move_caster(p,p.caster.transform)
 		uploads += 1
+		upload_bytes += row.render_cells.size()
 		p.rev = rev
 		var placed: bool = row.has("authored_origin") and _start_cells != null
 		p.mat.set_shader_parameter("piece_placed",placed)
@@ -168,6 +201,7 @@ func publish(rows: Array, turn: int) -> void:
 	for id: int in _pieces.keys():
 		if not live.has(id):
 			if _pieces[id].has("caster"):
+				_damage(_pieces[id].bounds)
 				_pieces[id].caster.hide()
 				_pieces[id].caster.queue_free()
 			_pieces[id].node.hide()
@@ -214,13 +248,17 @@ func frame(mapping: Transform2D, running: bool) -> void:
 	if _ink != null and _strength != lighting.piece_shadow:
 		_strength = lighting.piece_shadow
 		_ink.set_shader_parameter("strength",_strength)
+		_casters.render_target_update_mode = SubViewport.UPDATE_ONCE
 	for p: Dictionary in _pieces.values():
 		var a: Transform2D = p.from; var b: Transform2D = p.to
 		var pose := Transform2D(lerp_angle(a.get_rotation(),b.get_rotation(),u),a.origin.lerp(b.origin,u)) if u < 1.0 else b
 		p.node.transform = mapping*pose
 		for layer: Node2D in rear_sections: layer.follow(p.id,pose)
-		if _casters != null: p.caster.transform = pose
-		p.mat.set_shader_parameter("pose_origin",pose.origin); p.mat.set_shader_parameter("pose_axis",pose.x)
+		if not p.has("drawn") or p.drawn != pose:
+			p.drawn = pose
+			if _casters != null: _move_caster(p,pose)
+			p.mat.set_shader_parameter("pose_origin",pose.origin)
+			p.mat.set_shader_parameter("pose_axis",pose.x)
 		if p.get("light_revision",-1) != _lighting_revision:
 			for key: String in _lighting: p.mat.set_shader_parameter(key,_lighting[key])
 			p.light_revision = _lighting_revision

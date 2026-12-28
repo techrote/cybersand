@@ -534,7 +534,8 @@ void light_stage(ivec2 at) {
 		w = max(c.r, max(c.g, c.b)); sum += c; from += normalize(vec3(d, 15.0)) * w; weight += w;
 	}
 	vec3 air = vec3(0.0); bool stops = piece_at(p) || kind_of(play_at(p)) > 0.6;
-	for (int i = 0; i < int(lights.count.x); ++i) {
+	for (uint active_rows = uint(lights.count.z); active_rows != 0u; active_rows &= active_rows - 1u) {
+		int i = findLSB(active_rows);
 		vec3 toward; vec3 c = placed_light(i, here, stops, toward); float w = max(c.r, max(c.g, c.b)); if (w < 0.003) continue;
 		sum += c; air += c; from += toward * w; weight += w;
 	}
