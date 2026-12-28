@@ -280,7 +280,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual((self.directory / "preset.json").read_bytes(), (self.directory / "preset2.json").read_bytes())
 
     def test_reusable_example_presets_validate_against_the_same_source(self):
-        fixtures = lab.ROOT / "materials/catalogue/fixtures/envelope-27"
+        fixtures = lab.ROOT / "materials/catalogue/fixtures/reaction-28"
         powder = lab.import_candidate(fixtures / "lab-synthetic-powder-v1.json")
         quench = lab.import_candidate(fixtures / "lab-zero-threshold-quench-v1.json")
         self.assertEqual(powder["candidate"]["target_id"], compiler.SYNTHETIC_MATERIAL_ID)
@@ -309,8 +309,8 @@ class LabTests(unittest.TestCase):
                     self.assertEqual(expected["target_id"], 235)
                     self.refuse(expected, "retain the template identity")
                     expected["target_id"] = expected["descriptor"]["id"] = compiler.SYNTHETIC_MATERIAL_ID
-                    expected["name"] = expected["name"].replace("isolated235", "isolated318")
-                current = lab.read_json(fixtures / "envelope-27" / path.name)
+                    expected["name"] = expected["name"].replace("isolated235", "isolated329")
+                current = lab.read_json(fixtures / "reaction-28" / path.name)
                 self.assertEqual(current["candidate"], expected)
                 self.assertEqual(current["digest"], lab.digest(expected))
 
@@ -328,8 +328,8 @@ class LabTests(unittest.TestCase):
                     self.assertEqual(expected["target_id"], 238)
                     self.refuse(expected, "retain the template identity")
                     expected["target_id"] = expected["descriptor"]["id"] = compiler.SYNTHETIC_MATERIAL_ID
-                    expected["name"] = expected["name"].replace("isolated238", "isolated318")
-                current = lab.read_json(fixtures / "envelope-27" / path.name)
+                    expected["name"] = expected["name"].replace("isolated238", "isolated329")
+                current = lab.read_json(fixtures / "reaction-28" / path.name)
                 self.assertEqual(current["candidate"], expected)
                 self.assertEqual(current["digest"], lab.digest(expected))
 
@@ -347,8 +347,8 @@ class LabTests(unittest.TestCase):
                     self.assertEqual(expected["target_id"], 302)
                     self.refuse(expected, "retain the template identity")
                     expected["target_id"] = expected["descriptor"]["id"] = compiler.SYNTHETIC_MATERIAL_ID
-                    expected["name"] = expected["name"].replace("isolated302", "isolated318")
-                current = lab.read_json(fixtures / "envelope-27" / path.name)
+                    expected["name"] = expected["name"].replace("isolated302", "isolated329")
+                current = lab.read_json(fixtures / "reaction-28" / path.name)
                 self.assertEqual(current["candidate"], expected)
                 self.assertEqual(current["digest"], lab.digest(expected))
 
@@ -366,8 +366,27 @@ class LabTests(unittest.TestCase):
                     self.assertEqual(expected["target_id"], 310)
                     self.refuse(expected, "retain the template identity")
                     expected["target_id"] = expected["descriptor"]["id"] = compiler.SYNTHETIC_MATERIAL_ID
-                    expected["name"] = expected["name"].replace("isolated310", "isolated318")
-                current = lab.read_json(fixtures / "envelope-27" / path.name)
+                    expected["name"] = expected["name"].replace("isolated310", "isolated329")
+                current = lab.read_json(fixtures / "reaction-28" / path.name)
+                self.assertEqual(current["candidate"], expected)
+                self.assertEqual(current["digest"], lab.digest(expected))
+
+    def test_envelope_examples_do_not_repurpose_lava_crust_as_a_synthetic_powder(self):
+        fixtures = lab.ROOT / "materials/catalogue/fixtures"
+        prior = sorted((fixtures / "envelope-27").glob("lab-*.json"))
+        self.assertEqual(len(prior), 6)
+        for path in prior:
+            with self.subTest(fixture=path.name):
+                with self.assertRaisesRegex(lab.LabError, "different catalogue"):
+                    lab.import_candidate(path)
+                expected = lab.read_json(path)["candidate"]
+                expected["source_catalogue_sha256"] = lab.digest(lab.baseline())
+                if path.name == "lab-synthetic-powder-v1.json":
+                    self.assertEqual(expected["target_id"], 318)
+                    self.refuse(expected, "retain the template identity")
+                    expected["target_id"] = expected["descriptor"]["id"] = compiler.SYNTHETIC_MATERIAL_ID
+                    expected["name"] = expected["name"].replace("isolated318", "isolated329")
+                current = lab.read_json(fixtures / "reaction-28" / path.name)
                 self.assertEqual(current["candidate"], expected)
                 self.assertEqual(current["digest"], lab.digest(expected))
 
