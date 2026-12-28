@@ -386,7 +386,7 @@ void bounded_constraints_and_failures() {
     invalid.push_back(valid); invalid.back().rules[0].kind = static_cast<SemanticKind>(255);
     invalid.push_back(valid); invalid.back().curve = static_cast<GrammarCurve>(255);
     invalid.push_back(valid); invalid.back().clearance = valid.route_width + 2;
-    invalid.push_back(valid); invalid.back().rules[0].material = static_cast<Material>(255);
+    invalid.push_back(valid); invalid.back().rules[0].material = static_cast<Material>(cybersand::kMaterialDefinitions.size());
     invalid.push_back(valid); invalid.back().rules[0].allowed_materials = {Material::Copper};
     invalid.push_back(valid); invalid.back().limits.max_features = 1;
     invalid.push_back(valid); invalid.back().limits.max_routes = 1;
