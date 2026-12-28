@@ -33,11 +33,11 @@
         "zip_sha256": "1da97cc73c03f91244c9925eb4d059c23c5928057a8ac361658428babe5da241"
       },
       "native": {
-        "source": "e8c266a48c25675fa2b6075cce9ef78d06c6fb68",
-        "run_id": 52185118350,
-        "artifact_id": 18004989520,
-        "zip_sha256": "46fb8e9ba5198b84a99b117305ba18877fbf1dddf2a59401d8b6729c4a2e11aa",
-        "artifact_name": "cumulative-runtime-native-linux-52185118350-1",
+        "source": "ca5de8f8325ef639f75c55eed85d3c29fc600eb7",
+        "run_id": 52202421289,
+        "artifact_id": 18013815594,
+        "zip_sha256": "c943970e9a296cba64abd2feefabc55b666aef71ec8ff7245401f70cb5b118d8",
+        "artifact_name": "cumulative-runtime-native-linux-52202421289-1",
         "manifest_member": "native-candidate.json"
       }
     },
@@ -51,17 +51,17 @@
         "zip_sha256": "de304b4f61a867a274517311053a4ba03402eac39166a74067a7fb99fc9188d3"
       },
       "native": {
-        "source": "e8c266a48c25675fa2b6075cce9ef78d06c6fb68",
-        "run_id": 52185118350,
-        "artifact_id": 18006521704,
-        "zip_sha256": "d53d21e9833beb8e4e9a4e0912a9e24ac0f4b04935799af83987106a5e37f681",
-        "artifact_name": "cumulative-runtime-native-windows-52185118350-1",
+        "source": "ca5de8f8325ef639f75c55eed85d3c29fc600eb7",
+        "run_id": 52202421289,
+        "artifact_id": 18012653046,
+        "zip_sha256": "05c548a97eb47c160254fd20a78fb8a64bc1a15adb75427ea03edfd3b3b4169d",
+        "artifact_name": "cumulative-runtime-native-windows-52202421289-1",
         "manifest_member": "native-candidate.json"
       }
     }
   },
   "schema": "cybersand.rapier-production.runtime-selection.v1",
-  "scope": "Material District with GEN Places selects original Windows and Linux archives from run 52185118350 at e8c266a48c25675fa2b6075cce9ef78d06c6fb68. The Rapier selection is unchanged. Application qualification is recorded separately.",
+  "scope": "Material District with GEN Places selects original Windows and Linux archives from run 52202421289 at ca5de8f8325ef639f75c55eed85d3c29fc600eb7. The Rapier selection is unchanged. Application qualification is recorded separately.",
   "historical_development_009_selection": {
     "native_source": "51ba0648f4cf0a903b40d99bbc6c59f1a5834731",
     "native_run_id": 48833335735,
@@ -426,5 +426,29 @@
       }
     },
     "scope": "Material District with GEN Places selects original Windows and Linux archives from run 52177127411 at c5295a8652fe1b6e68bba059ca8afaf81725a701. The Rapier selection is unchanged. Application qualification is recorded separately."
+  },
+  "historical_material_district_52185118350": {
+    "native_source": "e8c266a48c25675fa2b6075cce9ef78d06c6fb68",
+    "native_run_id": 52185118350,
+    "selection_sha256": "cc2bf3b62c7daaf1561c64d725d2cb3be6837671b914a91ed0db9e2225b54cd2",
+    "platforms": {
+      "linux": {
+        "source": "e8c266a48c25675fa2b6075cce9ef78d06c6fb68",
+        "run_id": 52185118350,
+        "artifact_id": 18004989520,
+        "zip_sha256": "46fb8e9ba5198b84a99b117305ba18877fbf1dddf2a59401d8b6729c4a2e11aa",
+        "artifact_name": "cumulative-runtime-native-linux-52185118350-1",
+        "manifest_member": "native-candidate.json"
+      },
+      "windows": {
+        "source": "e8c266a48c25675fa2b6075cce9ef78d06c6fb68",
+        "run_id": 52185118350,
+        "artifact_id": 18006521704,
+        "zip_sha256": "d53d21e9833beb8e4e9a4e0912a9e24ac0f4b04935799af83987106a5e37f681",
+        "artifact_name": "cumulative-runtime-native-windows-52185118350-1",
+        "manifest_member": "native-candidate.json"
+      }
+    },
+    "scope": "Material District with GEN Places selects original Windows and Linux archives from run 52185118350 at e8c266a48c25675fa2b6075cce9ef78d06c6fb68. The Rapier selection is unchanged. Application qualification is recorded separately."
   }
 }
