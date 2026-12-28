@@ -61,7 +61,12 @@ func exercise() -> bool:
 	studio.family.select(1)
 	studio.family.item_selected.emit(1)
 	print("PROOF stock ",studio.palette.item_count," last ",studio.palette.get_item_text(studio.palette.item_count-1) if studio.palette.item_count else "")
-	if not check(studio.palette.item_count == 72,"72 distinct new stocks"): return false
+	var stock_ids := {}
+	for row: int in studio.palette.item_count:
+		stock_ids[studio.palette.get_item_metadata(row)] = true
+	if not check(studio.palette.item_count == 80 and stock_ids.size() == 80,"80 distinct new stocks"): return false
+	for id: int in range(238,318):
+		if not check(stock_ids.has(id),"new stock %d is available by ID"%id): return false
 	if not choose("260") or not check(editor.material_id == TEST_ID,"ID search"): return false
 	studio._select_slot(true)
 	if not choose("glacier glass"): return false
@@ -109,11 +114,11 @@ func exercise() -> bool:
 	await settle()
 	var tex: Texture2D = host.world_shader.get_shader_parameter("current_world_texture")
 	var look: Texture2D = host.world_shader.get_shader_parameter("finish_texture")
-	if not check(tex!=null and look!=null,"Live Vulkan planes available"): return false
+	if not check(tex!=null and look!=null,"Live material and finish planes available"): return false
 	var cell: Color = tex.get_image().get_pixelv(MIDDLE)
 	var coat: int = look.get_image().get_pixelv(MIDDLE).r8
 	print("PROOF packed ",cell.r8," ",cell.g8," ",cell.b8," finish ",coat)
-	if not check((cell.r8 | (cell.b8 << 8)) == TEST_ID and coat == TEST_FINISH,"Live Vulkan stock and finish"): return false
+	if not check((cell.r8 | (cell.b8 << 8)) == TEST_ID and coat == TEST_FINISH,"Live stock and finish"): return false
 	await capture("glacier-reopened")
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
@@ -121,7 +126,7 @@ func exercise() -> bool:
 		var painted := surface_sample(frame,206)
 		var bare := surface_sample(frame,244)
 		print("PROOF Glacier and bare mean RGB ",painted," ",bare)
-		if not check(painted.z > painted.x and painted.distance_to(bare)>0.05,"Vulkan draws the blue coating distinctly from the unpainted stock"): return false
+		if not check(painted.z > painted.x and painted.distance_to(bare)>0.05,"Displayed blue coating is distinct from the unpainted stock"): return false
 	if not check(editor.commit_cells(PackedInt32Array([239,234,9]),"Ice touches warm side"),"Cold source") or not await until(idle,"Ice laid"): return false
 	if not check(ui.step_once(),"Step") or not await until(func() -> bool: return not ui.step_pending and idle(),"Contact complete"): return false
 	print("PROOF product ",await read_cell(EDGE))
