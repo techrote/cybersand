@@ -717,6 +717,13 @@ func attests(packet: Dictionary) -> bool:
 		str(_configuration.get("fingerprint","")) == str(packet.generator_fingerprint) and \
 		str(_configuration.get("plane_fingerprint","")) == str(packet.plane_revision)
 
+# Restoring an earlier proposal also restores these two fields. A verified
+# reload keeps its authored name and camera, even for an architectural recipe.
+func install_kind() -> String:
+	if not _saved_setup.is_empty(): return "saved"
+	return "architecture" if _architecture_active else "generated"
+
+
 func _install() -> void:
 	if _phase != "ready" or _ready_packet.is_empty() or _workbench == null:
 		return

@@ -50,6 +50,8 @@ var architecture_lab: Window
 # The sole live World remains owned by the existing native simulation worker.
 var _generated_active: Dictionary = {}
 var _pending_generated: Dictionary = {}
+var _pending_generator_install := ""
+var _generated_save_name := ""
 var _pending_retain_generated := false
 var _pending_water_comparison := ""
 var _pending_material_demo := ""
@@ -735,6 +737,7 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 func _carried(play_on: bool = false) -> Dictionary:
 	var kept := {"origin":host.camera_origin,"size":host.current_view_size,
 		"zoom":_zoom,"camera":_applied_camera_mode,"look":lighting.values.duplicate(),"play":play_on}
+	if not _generated_active.is_empty(): kept["generated_save_name"] = _generated_save_name
 	if is_instance_valid(strata) and strata.has_document(): kept["layers"] = strata.layer_owner.document()
 	if breakable != null: kept["breakable"] = breakable.choices()
 	return kept
@@ -750,6 +753,8 @@ func _reopen(start: Dictionary, sources: Dictionary) -> void:
 		if is_instance_valid(strata): strata.cancel_candidate()
 		return
 	if not carried.has("size"): _test_replacement_serial = _pending_request_serial
+	_pending_generator_install = carried.get("generator_install","")
+	_generated_save_name = carried.get("generated_save_name","")
 	if carried.has("map"): # Another map, opened out of a World that Structures held.
 		_pending_pilot_id = 1
 		ExemplarMaps._present.call_deferred(self,carried.map,_pending_request_serial)
@@ -1663,6 +1668,11 @@ func apply(candidate: Dictionary, preserve: bool = false, reset_id: int = 0,
 			return refuse("End mechanics / Restore start before opening a layered Strata document.")
 		if not checkpoint.is_empty() or not saved_bodies.is_empty():
 			return refuse("End mechanics / Restore start before opening a voyage. The saved Water and vessel state have not been replaced.")
+		# A generator install can replace Main itself. Carry the source of the
+		# transaction separately from the immutable, attested material packet.
+		if not generated_packet.is_empty() and not _pending_generator_install.is_empty():
+			return host.workbench_restart(candidate,generated_packet,material_baseline,restore_accepted_water,
+				_name.text,{"generator_install":_pending_generator_install})
 		return host.workbench_restart(candidate,generated_packet,material_baseline,restore_accepted_water,"",_carried() if retain_layers else {})
 	if not pixel_flight.applying and (not pixel_flight.pending.is_empty() or not pixel_flight._save_name.is_empty()):
 		return refuse("Wait for the current aircraft transaction.")
@@ -1814,10 +1824,24 @@ func install_generated_start(candidate: Dictionary, packet: Dictionary) -> bool:
 		return refuse("Generated map is not the current verified native preview; regenerate first.")
 	# Explicit dialog confirmation is the only replacement path. No partial
 	# native writes occur before the owner's acknowledged prepared commit.
-	if not apply(candidate,false,0,false,false,packet): return false
-	_authored_load_feedback(true)
+	_pending_generator_install = _generated_dialog.install_kind()
+	if not apply(candidate,false,0,false,false,packet):
+		_pending_generator_install = ""
+		return false
 	message = "Installing verified GEN-007 terrain… " + water_lab.AUTHORED_WATER_SCOPE
 	return true
+
+# A replacement gets a new destination even if the previous map used the
+# same seed and has not yet been saved. Save checks availability again.
+func _unused_generated_name(kind: String, seed: int) -> String:
+	var base := "%s-%d" % [kind,seed]
+	var label := base
+	var copy := 1
+	while label.nocasecmp_to(_name.text)==0 or FileAccess.file_exists(Setup._path(label)):
+		copy += 1
+		label = "%s-%d" % [base,copy]
+	return label
+
 
 # The liquid laws a new map takes over from this session. The Kettle only borrows its own.
 func session_policy() -> PackedInt32Array:
@@ -1912,8 +1936,12 @@ func installed(candidate: Dictionary) -> void:
 			and _pending_request_serial == int(host.pending_microscenario_apply.get("serial",0)) \
 			and paint_editor != null and paint_editor.material_id in host.simulation_worker.paint_materials():
 		selected_material = paint_editor.material_id
-	var authored_load: bool = _authored_load_notice_serial > 0 \
-		and _authored_load_notice_serial == int(host.pending_microscenario_apply.get("serial",0))
+	var generator_install := _pending_generator_install if installed_request_serial == _pending_request_serial \
+		and installed_request_serial > 0 and not _pending_generated.is_empty() else ""
+	_pending_generator_install = ""
+	var new_generation := generator_install in ["architecture","generated"]
+	var authored_load := generator_install=="saved" or (_authored_load_notice_serial > 0 \
+		and _authored_load_notice_serial == installed_request_serial)
 	_authored_load_notice_serial = 0
 	if host._owner_gameplay != null:
 		host._owner_gameplay.spawn_phase("owner_installed",0,
@@ -1935,6 +1963,11 @@ func installed(candidate: Dictionary) -> void:
 	if not _pending_retain_generated:
 		_generated_active = _pending_generated.duplicate(true)
 		_material_baseline = _pending_material_baseline.duplicate(false)
+	if new_generation:
+		_name.text = _unused_generated_name(generator_install,int(_generated_active.recipe.seed))
+		_generated_save_name = ""
+	elif generator_install=="saved":
+		_generated_save_name = _name.text
 	_pending_generated.clear()
 	_pending_material_baseline.clear()
 	_pending_retain_generated = false
@@ -2002,6 +2035,9 @@ func installed(candidate: Dictionary) -> void:
 		host.camera_origin = _saved_view.origin
 		host.current_view_size = _saved_view.size
 		_saved_view.clear()
+	elif generator_install=="architecture":
+		_select_camera_mode(2)
+		_set_view(Vector2.ZERO,Setup.extent_of(applied))
 	else:
 		_select_camera_mode(0)
 		_zoom = 1
@@ -2097,7 +2133,9 @@ func installed(candidate: Dictionary) -> void:
 		_select_camera_mode(2)
 		set_camera(2)
 		message = "Ambient scene ready. Play, paint Oil or Water nearby, inspect decisions, and edit Behaviour profile. Save stores the authored profile; runtime timers restart on reopen."
-	if authored_load:
+	if new_generation:
+		message = "%s · Installed %d × %d. Save start to keep this map." % [_name.text,size.x,size.y]
+	elif authored_load:
 		message = "Loaded authored start · %s. Applied Water: %s. %s" % [
 			_name.text,_water_identity(host.tower_context),water_lab.AUTHORED_WATER_SCOPE]
 	if is_instance_valid(_actor_panel):
@@ -2623,6 +2661,9 @@ func save_setup() -> bool:
 	if not blocked.is_empty(): return refuse(blocked)
 	if paint_editor != null and not paint_editor.save_allowed(): return false
 	var layered: bool = is_instance_valid(strata) and strata.has_document()
+	if not _generated_active.is_empty() and _name.text!=_generated_save_name \
+			and FileAccess.file_exists(Setup._path(_name.text)):
+		return refuse("A start named %s already exists. Choose an unused name for this generated map." % _name.text)
 	if layered:
 		if not strata.save_named(_name.text): return false
 	else:
@@ -2636,6 +2677,7 @@ func save_setup() -> bool:
 			GeneratedMaps.write_named(_name.text,start,_generated_active)
 			if not _generated_active.is_empty() else Setup.write_named(_name.text,start))
 		if not error.is_empty(): return refuse(error)
+	if not _generated_active.is_empty(): _generated_save_name = _name.text
 	preload("res://scripts/export_path_actions.gd").show_for(_status,Setup._path(_name.text))
 	if reciprocal_panel != null:
 		var evidence_error: String = reciprocal_panel.save_evidence(_name.text)
@@ -3402,6 +3444,7 @@ func _process(_delta: float) -> void:
 		_pending_request_serial = 0
 		_test_replacement_serial = 0
 		_authored_load_notice_serial = 0
+		_pending_generator_install = ""
 		_pending_generated.clear()
 		_pending_material_baseline.clear()
 		_pending_retain_generated = false
