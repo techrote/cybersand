@@ -107,8 +107,10 @@ func capture(label: String) -> Image:
 
 func play_bytes() -> PackedByteArray:
 	var extent: Vector2i = Setup.extent_of(wb.applied)
+	const STRIDE := preload("res://scripts/workbench_material_baseline.gd").STRIDE
+	var capacity := extent.x*extent.y*STRIDE
 	var request: Dictionary = host.simulation_worker.material_capture_request(
-		int(host.latest_snapshot.render_world_generation),extent.x*extent.y*2)
+		int(host.latest_snapshot.render_world_generation),capacity)
 	if not check(request.get("ok",false),"read-only play stored-material capture admitted"): return PackedByteArray()
 	var token := int(request.token)
 	if not await until(func() -> bool: return not host.simulation_worker.material_capture_poll(token).is_empty(),"play native capture complete"):
@@ -117,9 +119,20 @@ func play_bytes() -> PackedByteArray:
 	var reply: Dictionary = host.simulation_worker.material_capture_poll(token)
 	host.simulation_worker.material_capture_finish(token,false)
 	if not check(reply.get("ok",false) and reply.get("cells") is PackedByteArray
-			and reply.cells.size() == extent.x*extent.y*2,"play native complete LE16 readback"): return PackedByteArray()
-	check(digest(reply.cells) == reply.sha256,"play native digest independently recomputes")
-	return reply.cells
+			and reply.cells.size() == capacity,"play native complete LE16 + finish readback"): return PackedByteArray()
+	var raw: PackedByteArray = reply.cells
+	check(digest(raw) == reply.sha256,"play native digest independently recomputes")
+	# These uncoated controls compare all four layers against independent LE16
+	# geometry. Verify every finish before projecting the native Play plane.
+	var cells := PackedByteArray()
+	cells.resize(extent.x*extent.y*2)
+	for index: int in extent.x*extent.y:
+		var offset := index*STRIDE
+		if raw[offset+2] != 0:
+			check(false, "unexpected Play finish at cell %d" % index)
+			return PackedByteArray()
+		cells.encode_u16(index*2,raw.decode_u16(offset))
+	return cells
 
 func decorative_bytes(id: String) -> PackedByteArray:
 	var extent: Vector2i = Setup.extent_of(wb.applied)

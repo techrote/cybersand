@@ -5,6 +5,7 @@ extends SceneTree
 # CYBERSAND_EXPLORE_REOPEN=1 to prove persistent map reconstruction.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Store = preload("res://scripts/workbench_generated_map.gd")
+const Prepared = preload("res://tests/support/prepared_material_plane.gd")
 const Watchdogs = preload("res://tests/support/ci_execution_policy.gd")
 var host: Control
 var panel: Control
@@ -80,7 +81,7 @@ func compare_materials(expected: PackedByteArray, width: int, height: int, label
 func authoritative_cells(expected: PackedByteArray, baseline_sha: String, label: String) -> void:
 	var receipt: Dictionary = host.tower_context.get("liquid_construction_receipt",{})
 	require(not receipt.is_empty(),label+" native prepared-owner receipt exists")
-	require(str(receipt.get("generated_prepared_material_sha256",""))==Store.digest(expected),
+	require(str(receipt.get("generated_prepared_material_sha256",""))==Store.digest(Prepared.encode(expected)),
 		label+" exact native stored-material digest before first tick")
 	require(str(receipt.get("generated_source_sha256",""))==baseline_sha,
 		label+" generator material fingerprint independently preserved")
