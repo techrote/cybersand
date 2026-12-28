@@ -594,7 +594,7 @@ func _finish_turn(interval: Dictionary, single: bool, started: int, lifetime: We
 # ---- the collapse preset. One place for how a World that is coming down is solved, so
 # that the Collapse Theatre, a tower and any other map behave alike.
 const Quick = preload("res://scripts/quick_liquids.gd")
-const COLLAPSE := {"geometry_pace":8,"together":true,"crumble":4096,"shed":160,"specks":6,"rubble":[40,30,40],"quick":true,"vent":true,"burst":150.0,"intake":[30000,2],"ground_rounds":16,"survey":40000,"counts":false,"one_update":true,"slices":[140.0,330.0,540.0],
+const COLLAPSE := {"geometry_pace":8,"together":true,"crumble":4096,"shed":160,"specks":6,"rubble":[40,30,40],"quick":true,"vent":true,"burst":150.0,"intake":[30000,2],"ground_rounds":16,"survey":40000,"counts":false,"one_update":true,"outline":true,"slices":[140.0,330.0,540.0],
 	"loose":[[13,5],[29,5],[213,5],[134,2],[14,3]]} # Stone rubble, rust, cullet, ash and dust: cells a turn each may fall.
 const SCRAP := 64.0        # Cells. What is lighter does not set the pace of the solver.
 var collapse := {}         # The preset in use, or nothing.
@@ -615,6 +615,7 @@ func use_collapse(changes: Dictionary = {}) -> bool:
 	material.set_terrain_rounds(collapse.ground_rounds)
 	material.set_survey_share(collapse.survey)
 	material.set_burst(collapse.burst)
+	material.set_outline(collapse.outline and not OS.get_cmdline_user_args().has("--exact-covers"))
 	return specks
 
 

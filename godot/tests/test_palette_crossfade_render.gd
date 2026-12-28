@@ -19,8 +19,11 @@ const DISTRICT_PROGRAM_SHA256 := "e5454cff984d9ea2363e21cafae3d82857ca70fe6558e3
 # the eight workshop lights (239, 243, 244, 249 through 253). The second
 # page is neutral in this program. All 512 rows are exercised on the GPU.
 const KILN_PROGRAM_SHA256 := "57b6be6e0af69d8a63f624d3c66f98dedc3b2272065fe6f324523194a2be6c31"
+# Stock that acid marks carries a live colour in its own early row. Every other original row is unchanged.
+const ETCHED := [31,35,40,41,42,43,48,49,50,55,57,58,61,62,63,64,68,70,72,104,120,121]
+const REACTION_PROGRAM_SHA256 := "781d55a932f9eff664978e1ea6a8beb595ee713c05d24e90f601a19f7209163f"
 const LEGACY_PREFIX_SHA256 := "027659524fc61843b0d38ce7ce963a891f12d7b48a64a2aa1204b7d15d114389"
-const PROGRAM_ROWS := 512 if CyberMaterialAppearanceLut.MATERIAL_COUNT in [310,318] else 256
+const PROGRAM_ROWS := 512 if CyberMaterialAppearanceLut.MATERIAL_COUNT in [310,318,329] else 256
 const PROBE_SIZE := Vector2i(16, PROGRAM_ROWS)
 const PROGRAM_PROBE_CODE := """shader_type canvas_item;
 render_mode unshaded;
@@ -117,14 +120,13 @@ func _textures() -> void:
 		310:
 			program_registration = "kiln-310"
 			registered_program_sha256 = KILN_PROGRAM_SHA256
-		318:
-			# Envelope colours are in the finish program. The HDR instruction rows remain neutral.
-			program_registration = "envelope-318"
-			registered_program_sha256 = KILN_PROGRAM_SHA256
+		329:
+			program_registration = "reaction-329"
+			registered_program_sha256 = REACTION_PROGRAM_SHA256
 	_expect(canonical_program.get_size() == Vector2i(4, PROGRAM_ROWS) and canonical_program.get_format() == Image.FORMAT_RGBAH,
 		"canonical program is not the registered HDR image")
 	_expect(_bytes_sha256(canonical_program.get_data()) == registered_program_sha256
-		and _bytes_sha256(canonical_program.get_data().slice(0,132*32)) == LEGACY_PREFIX_SHA256,
+		and _bytes_sha256(_legacy_prefix(canonical_program.get_data().slice(0,132*32))) == LEGACY_PREFIX_SHA256,
 		"canonical program bytes differ from independent registration")
 	_expect(canonical_program.get_pixel(3, 2).a == 33.0 and canonical_program.get_pixel(3, 3).a == 29.0,
 		"canonical Sand/Water HDR flair tags differ")
@@ -211,6 +213,11 @@ func _probe_program(texture: Texture2D, role: String) -> Dictionary:
 	viewport.queue_free()
 	await process_frame
 	return {"image":image,"receipt":receipt}
+
+func _legacy_prefix(rows: PackedByteArray) -> PackedByteArray:
+	if program_registration == "reaction-329":
+		for row: int in ETCHED: for i: int in 20: rows[row*32+i] = rows[i]
+	return rows
 
 func _program_probes() -> Dictionary:
 	# These two extra data draws follow all original 24 frames. The positive

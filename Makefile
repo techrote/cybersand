@@ -18,7 +18,7 @@ CORE_HEADERS := $(wildcard native/include/cybersand/*.hpp native/include/cybersa
 OBJECTSHARD_SOURCES := $(SIMULATION_SOURCES) native/src/object_shard.cpp native/src/object_shard_coordinator.cpp
 OBJECTSHARD_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/objectshard-objects/%.o,$(OBJECTSHARD_SOURCES))
 OBJECTSHARD_SAN_OBJECTS := $(patsubst native/src/%.cpp,$(BUILD_DIR)/objectshard-objects/sanitized/%.o,$(OBJECTSHARD_SOURCES))
-OBJECTSHARD_TESTS := storage contact native_contact chemistry coordinator admission external_fire material_census digest_cache stored_payload material_compatibility
+OBJECTSHARD_TESTS := outline storage contact native_contact chemistry coordinator admission external_fire material_census digest_cache stored_payload material_compatibility
 OBJECTSHARD_TEST_INCLUDES := $(wildcard native/tests/test_object_shard_*.inc) $(wildcard tools/objectshard_m5/native_debris/*.hpp) $(wildcard tools/objectshard_m5/native_debris/*.inc)
 OBJECTSHARD_BINARIES := $(addprefix $(BUILD_DIR)/test_object_shard_,$(OBJECTSHARD_TESTS))
 OBJECTSHARD_SANITIZED := $(addsuffix _sanitized,$(OBJECTSHARD_BINARIES))
@@ -392,7 +392,7 @@ material-audition-thread-sanitize: $(BUILD_DIR)/test_material_audition_tsan
 	TSAN_OPTIONS=halt_on_error=1 ./$(BUILD_DIR)/test_material_audition_tsan
 
 # Focused bounded-material suites, each retaining its own native entry point.
-RENAISSANCE_TESTS := quality exotic living persistence
+RENAISSANCE_TESTS := quality exotic living persistence reactions
 RENAISSANCE_BINARIES := $(addprefix $(BUILD_DIR)/test_material_renaissance_,$(RENAISSANCE_TESTS))
 RENAISSANCE_SANITIZED := $(addsuffix _sanitized,$(RENAISSANCE_BINARIES))
 .PHONY: material-renaissance-test material-renaissance-sanitize

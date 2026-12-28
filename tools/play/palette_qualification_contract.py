@@ -31,14 +31,28 @@ ORACLE_ASSERTIONS = 1274
 # The first four CPU instruction images are 4x256 RGBAH. The wide material
 # catalogue uses 512 rows, including neutral padding after its last live row.
 # Never infer the admitted footprint from a producer's reported dimensions.
-CURRENT_PROGRAM = 'envelope-318'
+CURRENT_PROGRAM = 'reaction-329'
 PROGRAM_SHA256 = '6ab9c18f2f2993eda7c552b86a28d639a70fb03e0ffdfb2ae070da5c587bb60d'
 PROGRAM_REGISTRATIONS = {'legacy-132': PROGRAM_SHA256,
                          'cumulative-198': '95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a',
                          'expansion-235': 'ac144b9333e82a5bc90f3f5e9f94d1870c7564db5cc66768b4b9ff9fa1b814c3',
                          'district-238': 'e5454cff984d9ea2363e21cafae3d82857ca70fe6558e3dc5e9790c8907b08e5',
                          'kiln-310': '57b6be6e0af69d8a63f624d3c66f98dedc3b2272065fe6f324523194a2be6c31',
-                         CURRENT_PROGRAM: '57b6be6e0af69d8a63f624d3c66f98dedc3b2272065fe6f324523194a2be6c31'}
+                         'envelope-318': '57b6be6e0af69d8a63f624d3c66f98dedc3b2272065fe6f324523194a2be6c31',
+                         CURRENT_PROGRAM: '781d55a932f9eff664978e1ea6a8beb595ee713c05d24e90f601a19f7209163f'}
+# Stock that acid marks shows it, so these early rows carry a live colour from reaction-329 on. Every other
+# original row is still required byte for byte: the check puts the neutral instructions back first.
+ETCHED = (31, 35, 40, 41, 42, 43, 48, 49, 50, 55, 57, 58, 61, 62, 63, 64, 68, 70, 72, 104, 120, 121)
+
+
+def legacy_prefix(program: bytes, registration: str) -> bytes:
+    rows = bytearray(program[:132 * 32])
+    if registration == 'reaction-329':
+        for row in ETCHED:
+            rows[row * 32:row * 32 + 20] = rows[:20]
+    return bytes(rows)
+
+
 LEGACY_PREFIX_SHA256 = '027659524fc61843b0d38ce7ce963a891f12d7b48a64a2aa1204b7d15d114389'
 PROGRAM_PROBE_SHA256 = '9a21543c0cdf2105bf8350a94e7526547eed3a71f3062cee85370601f313e93e'
 WIDE_PROGRAM_PROBE_SHA256 = 'dc36f1f824d8624213649095a8021ff157287a5322a7114c864b6dfb73561e39'
@@ -47,7 +61,7 @@ WIDE_PROGRAM_PROBE_SHA256 = 'dc36f1f824d8624213649095a8021ff157287a5322a7114c864
 # literal source seals prevent a changed producer from choosing its own count.
 VISUAL_PRODUCERS = {
     'guard': ('a328ae32fa5ae78500e6ccf53c4daa285a7eda7a76bbf87f8a4437258326a00c', 34),
-    'material': ('ffaac8484fe2c8e329b70bac63cd4f6c755e18c128004de5de3be8a400189b3d', 318),
+    'material': ('ffaac8484fe2c8e329b70bac63cd4f6c755e18c128004de5de3be8a400189b3d', 329),
 }
 # The original Main probe observes the ordinary authored program, including its
 # existing mask31 construction. These independently derived exact variants are
@@ -57,6 +71,11 @@ MAIN_DOMAIN_PRODUCERS = {
     'godot/scripts/palette_shader_selector.gd': '2bf569bbc1755e352129bfb0a56fa4bee57045a3bcd4c2406ab167d0dc878ddb',
 }
 MAIN_DOMAIN_PROGRAMS = {
+    'b642c0cad45649f5717975d4874ca3adb8eec50658f0b0d865b9208accfe8476': {
+        'variant_sha256': 'fe3e165c372eb1c84005a38717f9d48cd5fe0f5db8babaa2216415605362c4af',
+        'helper_sha256': '3cdcbfbb912def15ba756fe1960c5634500ee5b68ae0b86c89eb0d23de1297a1',
+        'selector_sha256': '22a6ef4312de2308ee5527729436a25d2f26e88d30188f55a8e30949d3d2a11b',
+    },
     '05fc00e3352d2879c24481faf194dfffab0330b9078089d912686daf6e3906c1': {
         'variant_sha256': 'ec7b9a2b93a1ba13bde694f2b3efbb0e4f5316b6cb308581b95d9d588d0f8ed8',
         'helper_sha256': 'f4493388fd8886dc586729b0b1c15c3fc5446c4db0a4cd9256b5c12fc74b524c',
@@ -93,7 +112,7 @@ VISUAL = (
 )
 SUCCESS = {
  'guard': r'^PALETTE_COMPILE_BOUNDS: PASS$',
- 'material': r'^MATERIAL_PRESENTATION_RENDER: actual pixels passed \(time override, still scenery, anchoring, crossfade endpoints, conditions, all 318 ID slots, invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks\)$',
+ 'material': r'^MATERIAL_PRESENTATION_RENDER: actual pixels passed \(time override, still scenery, anchoring, crossfade endpoints, conditions, all 329 ID slots, invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks\)$',
  'vapour': r'^MATERIAL_VAPOUR_PIPELINE: actual pixels, 26 assertions, 0 failures$',
  'water': r'^WATER_PRESENTATION_RENDER: actual pixels coverage=2/4 at 2x, 8/16 at 4x; oriented right edge passed$',
  'integration': r'^WATER_FEEL_INTEGRATION: 24 policy cases \+ 70 scenario builds/reset/invalid/actions/RG8/authority passed default_hash=.+$',
@@ -438,14 +457,14 @@ def reference_pixels(condition: int):
 
 def program_rows(registration: str) -> int:
     require(type(registration) is str and registration in PROGRAM_REGISTRATIONS, 'Unknown canonical program registration')
-    return 512 if registration in ("kiln-310", CURRENT_PROGRAM) else 256
+    return 512 if registration in ("kiln-310", "envelope-318", CURRENT_PROGRAM) else 256
 
 
 def edited_program(canonical: bytes, registration: str = 'legacy-132'):
     import numpy as np
     rows = program_rows(registration)
     require(len(canonical) == rows * 32 and hashlib.sha256(canonical).hexdigest() == PROGRAM_REGISTRATIONS[registration]
-            and hashlib.sha256(canonical[:132 * 32]).hexdigest() == LEGACY_PREFIX_SHA256,
+            and hashlib.sha256(legacy_prefix(canonical, registration)).hexdigest() == LEGACY_PREFIX_SHA256,
             'Canonical CPU program differs from the independent byte registration')
     values = np.frombuffer(canonical, dtype='<f2').reshape(rows, 4, 4).copy()
     require(values[2, 3, 3] == 33 and values[3, 3, 3] == 29, 'Registered Sand/Water HDR instructions differ')

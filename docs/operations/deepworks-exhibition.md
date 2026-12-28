@@ -97,7 +97,7 @@ including competing reactions and later consumption of products.
 | **D1 · Polymer Reclaimer** | **Wax reclaim still:** Lava turns Wax Block into Oil, which can flow, ignite and drain around the baffles. | **Polymer recovery retort:** Fire and Polymer Panel can produce Smoke and Oil, followed by further native combustion. |
 | **D2 · Poison Garden** | **Poison-to-water cascade:** Water converts Toxic Sludge into more Water; the disappearance of sludge distinguishes conversion from simple filling. | **Sodium caution garden:** Water droplets reaching Sodium produce Steam and Fire. |
 | **D3 · Mycelium Crypt** | **Seed reliquaries:** Seeds meet Sand, germinate and grow native Plant. The source does not inject Plant. | **Timber mycelium crypt:** Fungus grows into its actual Wood and Oak Timber substrates; other decorative woods are not assumed compatible. |
-| **D4 · Abyssal Sump** | **Density well:** Mercury drops through lighter liquids while Oil and Water retain their own transport rules. | **Geothermal drain:** falling Water contacts Lava to produce Stone and Steam. |
+| **D4 · Abyssal Sump** | **Density well:** Mercury drops through lighter liquids while Oil and Water retain their own transport rules. | **Geothermal drain:** falling Water contacts Lava to leave a Lava Crust and Steam. |
 
 Source: the sixteen apparatus functions and `_exhibit()` records in
 [`deepworks_exhibits.gd`](../../godot/scripts/exhibition/deepworks_exhibits.gd).

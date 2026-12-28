@@ -2554,7 +2554,8 @@ Result Coordinator::apply_geometry_ack(const Acknowledgement& a) {
         // together only the last needs to lay it; no tick starts before that one.
         const bool last=!geometry_pace_ || std::none_of(bodies_.begin(),bodies_.end(),
             [&](const BodyView& other) {return &other!=b && other.geometry_pending;});
-        if (last && rebuild_mask(false)!=Outcome::Accepted) return quarantine(a.shard,"new geometry mask application failed");
+        if (last && geometry_pace_) mask_due_=true;
+        else if (last && rebuild_mask(false)!=Outcome::Accepted) return quarantine(a.shard,"new geometry mask application failed");
         b->geometry_pending=false; b->pose.geometry_revision=geometry.revision;
         if (b->geometry_pending_ns) metrics_.maximum_geometry_wait_ns=std::max(metrics_.maximum_geometry_wait_ns,now_ns()-b->geometry_pending_ns);
         metrics_.maximum_geometry_age=std::max(metrics_.maximum_geometry_age,world_->completed_tick_index()-b->geometry_pending_tick);
@@ -2762,6 +2763,7 @@ void Coordinator::rebuild_terrain(bool bites_may_wait) {
         }
         if (tile.identity.revision && tile.identity.digest==digest) continue;
         tile.identity={static_cast<std::uint32_t>(index),tile.identity.revision+1,digest};
+        ++terrain_epoch_;
         tile.rectangles.clear();
         for (std::uint16_t y=0;y<64;++y) for (std::uint16_t x=0;x<64;) {
             if (!terrain_scratch_[y*64+x]) {++x;continue;}
@@ -3245,6 +3247,7 @@ Outcome Coordinator::rebuild_mask(bool capture_contact) {
         motion_diagnostic_.contact_history_origin_pose_serial=motion_contacts_.origin_pose_serial;
         describe_constrained_owners();
     }
+    if (result==Outcome::Accepted) mask_due_=false;
     metrics_.occupancy_ns+=now_ns()-start;
     return result;
 }
@@ -6592,6 +6595,7 @@ Result Coordinator::begin_owner_world_tick() {
         micro.observation.physics_step<=micro.last_completed_physics_step))
         return finish({Outcome::Fenced,{},0,Phase::Suspended,
             "microfragment requires actual completed motion and its admitted dry material domain"});
+    if (mask_due_ && rebuild_mask(false)!=Outcome::Accepted) return quarantine({},"new geometry mask application failed");
     last_owner_population_ = world_->quantity_ledger().material_cells;
     // The normal material tick consumes pre-existing Fire opportunity claims
     // exactly once. The Coordinator does NOT call World::tick() here.
@@ -6717,13 +6721,16 @@ Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
         rebuild_terrain(true);
         // A new outline for one piece costs nearly as much as for all. Together, the
         // rest go with the first that can wait no longer.
-        bool all_wait=geometry_together_ && geometry_pace_!=0;
+        const auto dirty=std::count_if(registry_.shards().begin(),registry_.shards().end(),
+            [](const Shard& shard) {return shard.owns_inventory() && shard.geometry_dirty();});
+        const bool together=geometry_together_ && dirty<=static_cast<std::ptrdiff_t>(kGeometryCompany);
+        bool all_wait=together && geometry_pace_!=0;
         for (const auto& shard : registry_.shards())
             if (all_wait && shard.owns_inventory() && shard.geometry_dirty()) all_wait=geometry_may_wait(shard);
         for (const auto& shard : registry_.shards())
             if (shard.owns_inventory() && shard.geometry_dirty()) {
-                if (geometry_together_ ? all_wait : geometry_may_wait(shard)) {++metrics_.geometry_deferrals;continue;}
-                if (const auto* b=body(shard.handle());b && geometry_together_) geometry_waits_[static_cast<std::size_t>(b-bodies_.data())].waiting=false;
+                if (together ? all_wait : geometry_may_wait(shard)) {++metrics_.geometry_deferrals;continue;}
+                if (const auto* b=body(shard.handle());b && together) geometry_waits_[static_cast<std::size_t>(b-bodies_.data())].waiting=false;
                 const auto previous_mass=shard.geometry().mass;
                 const auto result = registry_.rebuild_geometry(shard.handle(), last_owner_tick_);
                 if (result != Outcome::Accepted) return quarantine(shard.handle(),
@@ -6755,7 +6762,7 @@ bool Coordinator::geometry_may_wait(const Shard& shard) noexcept {
         // The cover in force knows how many cells it was built for.
         wait.waiting=true;wait.since=last_owner_tick_;wait.covered=static_cast<std::uint32_t>(std::llround(shard.geometry().mass.mass));
     }
-    if (left>=64U && wait.covered>=left && wait.covered-left<=kGeometryNibble && last_owner_tick_-wait.since<geometry_pace_) return true;
+    if (left>=64U && wait.covered>=left && wait.covered-left<=geometry_nibble(left) && last_owner_tick_-wait.since<geometry_pace_) return true;
     wait.waiting=false;
     return false;
 }
@@ -7238,19 +7245,23 @@ void Coordinator::advance_acid() {
         // Admitted structural materials have no explicit Acid pair rule. If the
         // catalogue expands, do not substitute broad corrosion for a pair product.
         if (MaterialRules::pair_reaction(Material::Acid,before.material,0).has_value()) continue;
-        const Payload empty{Material::Empty,0,0,before.temperature};
-        if (target->validate_cell_write(cell,empty,Role::Empty,tick)!=Outcome::Accepted ||
+        // The same bite as on standing ground: etched first, or gone, or alight. Only an
+        // accepted one leaves anything, and what the Acid leaves lies where the Acid was.
+        const auto bite=chemistry::acid_bite(before.material,before.state_a,before.state_b,source.state_a,
+            chemistry::random(tick, x, y, 41U),chemistry::random(tick, x, y, 42U));
+        if (!bite.accepted) continue;
+        const Payload bitten{bite.target,bite.target_a,bite.target_b,before.temperature};
+        const auto left=bite.target==Material::Empty ? Role::Empty : bite.target==before.material ? target->role(cell) : Role::Product;
+        if (target->validate_cell_write(cell,bitten,left,tick)!=Outcome::Accepted ||
             !journal.can_observe(1,0)) continue;
-        if (chemistry::random(tick, x, y, 41U) > chemistry::corrosion(before.material).threshold) continue;
-        const auto remaining=chemistry::acid_remaining(source.state_a, before.material);
-        const Payload after{remaining ? Material::Acid : Material::Empty,remaining,0,source.temperature};
+        const Payload after{bite.acid,bite.acid_a,0,source.temperature};
         // Both payloads have been reserved/validated. World retains authority
         // over its source tuple and quantity ledger; the no-fail shard write
         // dirties the existing geometry pipeline. No authored debit or product.
         const auto finish_debit=[&] {
-            if (target->set_cell(cell,empty,Role::Empty,tick)!=Outcome::Accepted)
+            if (target->set_cell(cell,bitten,left,tick)!=Outcome::Accepted)
                 throw std::logic_error("reserved Acid target refused");
-            record_transition(before,empty);
+            record_transition(before,bitten);
             record_transition(source,after);
         };
         try {
@@ -7379,14 +7390,20 @@ void Coordinator::advance_chemistry() {
                 transition=chemistry::fire_lifetime(before.state_a);
             } else if (before.material==Material::Smoke) {
                 period=chemistry::kSmokePeriod;stream=chemistry::kSmokeStream;
-                std::uint8_t crowd=0;
+                std::uint8_t open=0; // Beyond the piece's own box is open air.
                 for (const auto offset:chemistry::kNeighbours) {
                     const auto target=neighbor(at,offset);
-                    crowd+=static_cast<std::uint8_t>(target<shard->area() && shard->payload(target).material==Material::Smoke);
+                    open+=static_cast<std::uint8_t>(target>=shard->area() || !shard->occupied(target));
                 }
-                transition=chemistry::smoke_lifetime(before.material,before.state_a,crowd,
-                    chemistry::lane_due(tick,x,y,period,static_cast<std::uint32_t>(stream)));
+                transition=chemistry::smoke_lifetime(before.material,before.state_a,open,
+                    chemistry::lane_due(tick,x,y,period,static_cast<std::uint32_t>(stream)),chemistry::smoke_parts(tick,x,y));
                 expiry=transition.material==Material::Empty;
+            } else if (before.material==Material::LavaCrust && (before.state_a || before.state_b)) {
+                // A slab that broke off cools by itself: nothing in a piece can feed it.
+                period=4;stream=192;
+                transition={before.material,0,static_cast<std::uint8_t>(before.state_b>4U ? before.state_b-4U : 0U),
+                    chemistry::lane_due(tick,x,y,period,static_cast<std::uint32_t>(stream))};
+                if (!transition.write) transition={before.material,before.state_a,before.state_b};
             } else if (before.material==Material::Ash) {
                 // Ash leaves for the World at the first free cell. If its place never clears it
                 // crumbles, so a burnt-out body can always retire.
@@ -7841,7 +7858,7 @@ const Snapshot& Coordinator::snapshot(bool include_world) {
     snapshot_.tick=world_->completed_tick_index();snapshot_.bounds=b;snapshot_.paused=paused();snapshot_.quarantined=quarantined_;
     snapshot_.last_result=last_result_;
     if (include_world) snapshot_.world_materials=materials_;
-    snapshot_.terrain_chunks=terrain_;
+    snapshot_.terrain_chunks=terrain_;snapshot_.terrain_epoch=terrain_epoch_;
     snapshot_.shards=registry_.shards();snapshot_.fragment_hold=&registry_.fragment_hold();
     snapshot_.microfragment=&registry_.microfragment();snapshot_.microfragments=registry_.microfragments();snapshot_.bodies=bodies_;snapshot_.accounting=accounting_;snapshot_.admission=admission_;
     if (pending_->present && !pending_->reabsorption) snapshot_.promotion={true,pending_->shard,pending_->transaction,pending_->payload_digest,

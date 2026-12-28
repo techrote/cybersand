@@ -31,7 +31,7 @@ struct MaterialDefinition {
     std::uint8_t lateral_flow;
     std::uint8_t viscosity_index;
 };
-inline constexpr std::array<MaterialDefinition, 318> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 329> kMaterialDefinitions{{
     {0U, "empty", 0U, 0U, {8U, 11U, 18U, 255U}, false, true, true, 0U, 0U, 0U, 0U, 0U, false, 0U, 0U},
     {1U, "wall", 1U, 65535U, {82U, 91U, 106U, 255U}, false, true, true, 0U, 0U, 0U, 0U, 0U, false, 0U, 0U},
     {2U, "sand", 2U, 1600U, {222U, 174U, 76U, 255U}, true, true, true, 1U, 0U, 0U, 1U, 1U, true, 0U, 0U},
@@ -350,6 +350,17 @@ inline constexpr std::array<MaterialDefinition, 318> kMaterialDefinitions{{
     {315U, "retained-glass", 1U, 2080U, {188U, 212U, 208U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
     {316U, "bare-mesh", 1U, 6900U, {166U, 87U, 66U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
     {317U, "cable-core", 1U, 8540U, {236U, 134U, 75U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {318U, "lava-crust", 1U, 2550U, {104U, 70U, 62U, 255U}, false, true, true, 34U, 60U, 220U, 1U, 0U, false, 0U, 0U},
+    {319U, "cladding-panel", 1U, 1450U, {92U, 112U, 124U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {320U, "cladding-core", 1U, 420U, {196U, 160U, 92U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {321U, "ladle-lining", 1U, 2850U, {142U, 116U, 100U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {322U, "enamel-steel", 1U, 6900U, {88U, 142U, 136U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {323U, "condenser-fin", 1U, 5200U, {150U, 168U, 176U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {324U, "lagged-pipe", 1U, 3300U, {170U, 158U, 132U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {325U, "powered-louvre", 1U, 3900U, {70U, 84U, 98U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {326U, "shade-glass", 1U, 2480U, {150U, 190U, 196U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {327U, "sentry-plate", 1U, 4300U, {84U, 104U, 98U, 255U}, false, true, true, 34U, 0U, 0U, 1U, 0U, false, 0U, 0U},
+    {328U, "sentry-tripped", 1U, 4300U, {222U, 72U, 52U, 255U}, false, true, true, 34U, 255U, 0U, 1U, 0U, false, 0U, 0U},
 }};
 
 inline constexpr std::array<std::uint8_t, 1> kReservedIds{{10U}};
@@ -691,17 +702,17 @@ inline constexpr std::array<MaterialCapabilities, 512> kCapabilities{{
     {315U, true, true, true, false, false, false},
     {316U, true, true, true, false, false, false},
     {317U, true, true, true, false, false, false},
-    {318U, false, false, false, false, false, false},
-    {319U, false, false, false, false, false, false},
-    {320U, false, false, false, false, false, false},
-    {321U, false, false, false, false, false, false},
-    {322U, false, false, false, false, false, false},
-    {323U, false, false, false, false, false, false},
-    {324U, false, false, false, false, false, false},
-    {325U, false, false, false, false, false, false},
-    {326U, false, false, false, false, false, false},
-    {327U, false, false, false, false, false, false},
-    {328U, false, false, false, false, false, false},
+    {318U, true, true, true, false, false, false},
+    {319U, true, true, true, false, false, false},
+    {320U, true, true, true, false, false, false},
+    {321U, true, true, true, false, false, false},
+    {322U, true, true, true, false, false, false},
+    {323U, true, true, true, false, false, false},
+    {324U, true, true, true, false, false, false},
+    {325U, true, true, true, false, false, false},
+    {326U, true, true, true, false, false, false},
+    {327U, true, true, true, false, false, false},
+    {328U, true, true, true, false, false, false},
     {329U, false, false, false, false, false, false},
     {330U, false, false, false, false, false, false},
     {331U, false, false, false, false, false, false},
@@ -889,13 +900,13 @@ inline constexpr std::array<MaterialCapabilities, 512> kCapabilities{{
 
 inline constexpr std::array<std::uint8_t, 512> kVisualStateSources{{
     0U, 0U, 0U, 1U, 1U, 0U, 1U, 2U, 1U, 0U, 0U, 1U, 1U, 2U, 0U, 1U,
-    2U, 1U, 1U, 1U, 0U, 0U, 1U, 0U, 0U, 0U, 0U, 2U, 2U, 1U, 1U, 0U,
-    0U, 0U, 1U, 0U, 1U, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 2U, 2U,
-    0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
-    0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
+    2U, 1U, 1U, 1U, 0U, 0U, 1U, 0U, 0U, 0U, 0U, 2U, 2U, 1U, 1U, 1U,
+    0U, 0U, 1U, 1U, 1U, 1U, 0U, 0U, 1U, 1U, 1U, 1U, 0U, 0U, 2U, 2U,
+    1U, 1U, 1U, 0U, 0U, 0U, 0U, 1U, 0U, 1U, 1U, 0U, 0U, 1U, 1U, 1U,
+    1U, 0U, 0U, 0U, 1U, 0U, 1U, 0U, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U,
-    2U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
-    0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
+    2U, 2U, 0U, 0U, 0U, 0U, 0U, 0U, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
+    0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 1U, 1U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 1U, 1U, 1U, 2U, 0U, 2U, 0U, 0U, 0U, 1U, 1U,
     0U, 0U, 1U, 2U, 0U, 1U, 2U, 2U, 2U, 2U, 2U, 2U, 1U, 1U, 1U, 1U,
     1U, 0U, 1U, 2U, 1U, 2U, 1U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U, 2U,
@@ -907,8 +918,8 @@ inline constexpr std::array<std::uint8_t, 512> kVisualStateSources{{
     1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U,
     1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U,
     1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U,
-    1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 0U, 0U,
-    0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
+    1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 2U, 1U,
+    1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 1U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
     0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U,
@@ -974,7 +985,7 @@ struct PairInteractionRule {
     std::string_view tuning_pass_id;
 };
 inline constexpr std::array<PairInteractionRule, 56> kPairInteractionRules{{
-    {0U, "int.pair.lava-water.quench.v1", 69U, 0U, 1U, 8U, 3U, 13U, 22U, 255U, "replace both participants; preserve role-specific products", 5U, 1U, "", "int.pass.current-oracle"},
+    {0U, "int.pair.lava-water.crust.v2", 69U, 0U, 1U, 8U, 3U, 318U, 22U, 255U, "replace both participants; preserve role-specific products", 5U, 2U, "int.pair.lava-water.quench.v1", "int.pass.current-oracle"},
     {1U, "int.pair.fire-water.extinguish.v1", 73U, 0U, 1U, 6U, 3U, 4U, 22U, 255U, "replace both participants; preserve role-specific products", 5U, 1U, "", "int.pass.current-oracle"},
     {2U, "int.pair.water-salt.dissolve.v1", 6U, 0U, 1U, 3U, 23U, 24U, 24U, 255U, "replace both participants with brine", 3U, 1U, "", "int.pass.current-oracle"},
     {3U, "int.pair.water-sodium.react.v1", 76U, 0U, 1U, 3U, 25U, 22U, 6U, 255U, "replace both participants; preserve role-specific products", 3U, 1U, "", "int.pass.current-oracle"},

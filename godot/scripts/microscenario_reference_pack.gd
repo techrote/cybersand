@@ -93,13 +93,15 @@ static func laboratory(seed: int = 0) -> Dictionary:
 	_bay(out,176,8,32,seed)
 	_bay(out,328,2,32,seed)
 	out.presentation.regions = [region("dissolution","SALT + WATER / BRINE",[24,64,132,184]),
-		region("quench","LAVA + WATER / STONE + STEAM",[176,64,132,184]),
+		region("quench","LAVA + WATER / CRUST + STEAM",[176,64,132,184]),
 		region("control","SAND + WATER / TRANSPORT CONTROL",[328,64,132,184])]
 	out.observations = [observe("salt-initial",0,"material_cells",[28,68,124,176],23),
 		observe("water-initial",0,"water_integer",[24,64,436,184],3),
 		observe("dose-state",0,"cell_state",[72+seed%5,134,1,1],23),
 		observe("brine-120",120,"material_cells",[28,68,124,176],24),
-		observe("stone-120",120,"material_cells",[180,68,124,176],13),
+		observe("crust-120",120,"material_cells",[180,68,124,176],318),
+		observe("melt-120",120,"material_cells",[180,68,124,176],8),
+		observe("rubble-120",120,"material_cells",[180,68,124,176],13),
 		observe("steam-120",120,"material_cells",[180,68,124,176],22),
 		observe("salt-final",240,"material_cells",[28,68,124,176],23),
 		observe("brine-final",240,"material_cells",[28,68,124,176],24),

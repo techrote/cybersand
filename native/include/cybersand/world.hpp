@@ -1265,6 +1265,8 @@ private:
                                                std::int64_t to_x, std::int64_t to_y,
                                                std::uint16_t requested, JobEffects* effects);
     [[nodiscard]] std::uint16_t state_a(std::int64_t x, std::int64_t y) const noexcept;
+    // The Water a Steam cell gives back if it condenses. See material_lifecycle::steam_water.
+    [[nodiscard]] std::uint16_t carried_water(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] std::uint8_t state_b(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] bool write_cell(std::int64_t x, std::int64_t y, Material material,
                                   std::uint16_t state_a_value, std::uint8_t state_b_value,

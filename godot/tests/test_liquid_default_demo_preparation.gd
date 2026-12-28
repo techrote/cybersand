@@ -10,6 +10,8 @@ const CUMULATIVE_FIXTURE: String = "res://tests/fixtures/lcb/default-desktop-dem
 const EXPANSION_FIXTURE: String = "res://tests/fixtures/lcb/default-desktop-demo-material-expansion.json"
 const DISTRICT_FIXTURE := "res://tests/fixtures/lcb/material-district-liquid-controls.json"
 const DISTRICT_FIXTURE_SHA256 := "226bd09b71112aaf107dddb1fa9be0497fefeee0afa2d6837b5b11f75d6d7566"
+const REACTION_FIXTURE := "res://tests/fixtures/lcb/material-reaction-liquid-controls.json"
+const REACTION_FIXTURE_SHA256 := "70de3cba29e7b9c35251865f2b7a90d331354d92cb67c38dc43266d86164ec70"
 const LEGACY_FIXTURE_SHA256: String = "c557604e68790f289633b6b8a0d496ed5d5a084f451f2ca1143528da595dcb4d"
 const WATER_IN_FIXTURE_SHA256: String = "414daaabb8a193d325e4ab19533fabf29dd28fd2c76643e33b05ec622f7ab4c7"
 const CUMULATIVE_FIXTURE_SHA256: String = "d59877e5a021301647eeb7ddac014e45fc3134f28b24f2626450935b26ab2ecb"
@@ -126,8 +128,13 @@ func control_fixture(legacy: Dictionary, identity: Dictionary) -> Dictionary:
 			or cumulative.get("water_in_fixture_sha256","") != WATER_IN_FIXTURE_SHA256: return {}
 		return cumulative
 	if not namespace_matches(identity,WATER_IN_NAMESPACE):
-		if FileAccess.get_sha256(DISTRICT_FIXTURE) != DISTRICT_FIXTURE_SHA256: return {}
-		var district: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DISTRICT_FIXTURE))
+		if FileAccess.get_sha256(DISTRICT_FIXTURE) != DISTRICT_FIXTURE_SHA256 \
+			or FileAccess.get_sha256(REACTION_FIXTURE) != REACTION_FIXTURE_SHA256: return {}
+		# The 318-slot measurements stay frozen beside the 329-slot ones.
+		var district: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(REACTION_FIXTURE))
+		if district.predecessor_fixture_sha256 != DISTRICT_FIXTURE_SHA256: return {}
+		if not namespace_matches(identity,district.namespace):
+			district = JSON.parse_string(FileAccess.get_file_as_string(DISTRICT_FIXTURE))
 		if not namespace_matches(identity,district.namespace) or district.continuation_fixture_sha256 != EXPANSION_FIXTURE_SHA256: return {}
 		# Keep the prior continuation proof independent of the new policy-bound hashes.
 		var previous := control_fixture(legacy,EXPANSION_NAMESPACE)

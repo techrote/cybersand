@@ -44,11 +44,18 @@ WORKSHOP_SHARED_FRAGMENT_SHA256 = {
     SHARED_PRELUDE: "2105edd9002d783ed1fcfdea05362c72d41f18e29d0e3549a8018280f0a70e62",
     SHARED_PAIR: "6d4939e80348ec2a9fd1a40149e4434a85c3fb53deb67c4b5a9f63a9d04ad678",
 }
+# REACTION-STOCK-28: Steam gives back the Water it was boiled from, so an endpoint's mass and
+# Steam charge are worked out before the replacement block. The external endpoints read the same values.
+REACTION_SHARED_FRAGMENT_SHA256 = {
+    SHARED_PRELUDE: "2105edd9002d783ed1fcfdea05362c72d41f18e29d0e3549a8018280f0a70e62",
+    SHARED_PAIR: "163aa09ce8604fabfb4097e2f4f94f116a8680aab254ebd2838d76052d2c40aa",
+}
 REVIEWED_SHARED_FRAGMENT_PAIRS = (
     SHARED_FRAGMENT_SHA256,
     ABSORPTION_SHARED_FRAGMENT_SHA256,
     EXPANSION_SHARED_FRAGMENT_SHA256,
     WORKSHOP_SHARED_FRAGMENT_SHA256,
+    REACTION_SHARED_FRAGMENT_SHA256,
 )
 _SHARED_CALLERS = (
     '''bool World::update_base_rule_kernel(RuleKernel kernel, Material source_material,
@@ -261,6 +268,28 @@ EXTENDED_APPLICATION = """            // EXTERNAL MATERIALS LAB ONLY: admitted n
             }
 """
 
+REACTION_APPLICATION = WORKSHOP_WETTING_APPLICATION[WORKSHOP_WETTING_APPLICATION.index(
+    "            const auto source_state_a ="):]
+for _endpoint in ("source", "target"):
+    REACTION_APPLICATION = REACTION_APPLICATION.replace(
+        f"const auto {_endpoint}_state_a = reaction->{_endpoint}_product == Material::Water\n"
+        "                ? config_.water_experiment_policy.maximum()",
+        f"const auto {_endpoint}_state_a = reaction->{_endpoint}_product == Material::Water\n"
+        f"                ? {_endpoint}_water").replace(
+        f"{_endpoint}_definition.initial_state_b, ", f"{_endpoint}_state_b, ").replace(
+        f"{_endpoint}_definition.initial_state_b,\n", f"{_endpoint}_state_b,\n")
+
+# Replaced endpoints keep the ordinary rule's Water mass and Steam charge. Retained and
+# set endpoints are unchanged.
+REACTION_EXTENDED_APPLICATION = EXTENDED_APPLICATION.replace(
+    "                    const auto initial_a = product == Material::Water\n"
+    "                        ? config_.water_experiment_policy.maximum()\n",
+    "                    const bool at_source = px == x && py == y;\n"
+    "                    const auto initial_a = product == Material::Water\n"
+    "                        ? (at_source ? source_water : target_water)\n").replace(
+    "write_cell(px, py, product, initial_a, definition.initial_state_b,",
+    "write_cell(px, py, product, initial_a, at_source ? source_state_b : target_state_b,")
+
 
 def stage_world(source_text: str) -> str:
     """Insert effects into an external source copy with exact source anchors."""
@@ -322,7 +351,10 @@ def stage_world_sources(sources: dict[str, bytes]) -> dict[str, bytes]:
             "world_pair_reaction.inc" in world or LEGACY_APPLICATION in world or
             any(world.count(caller) != 1 for caller in _SHARED_CALLERS)):
         fail(WORLD_SOURCE)
-    if observed == WORKSHOP_SHARED_FRAGMENT_SHA256:
+    extended = EXTENDED_APPLICATION
+    if observed == REACTION_SHARED_FRAGMENT_SHA256:
+        application, extended = REACTION_APPLICATION, REACTION_EXTENDED_APPLICATION
+    elif observed == WORKSHOP_SHARED_FRAGMENT_SHA256:
         application = WORKSHOP_WETTING_APPLICATION
     else:
         application = WETTING_APPLICATION if observed == EXPANSION_SHARED_FRAGMENT_SHA256 else LEGACY_APPLICATION
@@ -332,7 +364,7 @@ def stage_world_sources(sources: dict[str, bytes]) -> dict[str, bytes]:
             pair.count(application) != 1):
         fail(SHARED_PAIR)
     world = world.replace(include, include + '\n#include "' + HEADER_NAME + '"', 1)
-    pair = pair.replace(application, EXTENDED_APPLICATION + application, 1)
+    pair = pair.replace(application, extended + application, 1)
     return {
         WORLD_SOURCE: world.replace("\n", world_newline).encode("utf-8"),
         SHARED_PAIR: pair.replace("\n", pair_newline).encode("utf-8"),

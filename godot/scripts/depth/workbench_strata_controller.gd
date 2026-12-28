@@ -372,6 +372,29 @@ func set_presentation(patch: Dictionary) -> bool:
 		"ordinary flat play" if not enabled() else ("active-plane inspection" if _document.presentation.mode == "flat" else "four-plane stack")])
 
 
+# Lights an author placed. They show on any map, layered view on or off, wherever the Vulkan lighting runs.
+func placed_lights() -> Array:
+	return _document.get("presentation",{}).get("lights",[])
+
+
+func backdrops() -> Array:
+	return _document.get("presentation",{}).get("backdrops",[])
+
+
+# Lights and backdrop sheets are pictures. Changing them touches no World, plane or gesture, so
+# it is allowed in the middle of play and while Structures owns the World.
+func set_scenery(patch: Dictionary) -> bool:
+	if not has_document() and not _ensure_current(): return false
+	if patch.has("backdrops") and not patch.backdrops.is_empty() and not bool(_document.presentation.enabled) \
+			and not wb.host.workbench_mechanical_active() and not set_presentation({"enabled":true}): return false
+	if not layer_owner.set_scenery(patch): return _refuse(layer_owner.last_error)
+	for key: String in ["lights","backdrops"]:
+		if not layer_owner._document.presentation.has(key): _document.presentation.erase(key)
+		else: _document.presentation[key] = layer_owner._document.presentation[key].duplicate(true)
+	presenter.apply_scenery(_document.presentation)
+	return true
+
+
 func set_far_bitmap(choice: Dictionary) -> bool:
 	if not Document.FarBitmap.valid(choice): return _refuse("Select one supported sky or PNG.")
 	if choice.has("png") and choice.png != _document.get("presentation",{}).get("far_bitmap",{}).get("png",""):

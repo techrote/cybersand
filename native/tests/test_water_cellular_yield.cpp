@@ -175,7 +175,7 @@ void material_hooks() {
     struct Pair {Material left,right,left_product,right_product; int ticks;};
     const Pair cases[] = {
         {Material::Water,Material::Salt,Material::Brine,Material::Brine,1024},
-        {Material::Lava,Material::Water,Material::Stone,Material::Steam,1024},
+        {Material::Lava,Material::Water,Material::LavaCrust,Material::Steam,1024},
         {Material::Fire,Material::Water,Material::Smoke,Material::Steam,8},
     };
     for (const auto& item : cases) for (std::uint32_t workers : {1U,4U}) {

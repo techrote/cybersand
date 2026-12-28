@@ -848,12 +848,15 @@ Dictionary CyberObjectShardLab::cancel(std::int64_t transaction) {
     catch (const std::exception& error) { return fail(error.what()); }
 }
 
-Array CyberObjectShardLab::export_terrain(std::span<const os::TerrainChunk> chunks,
+Array CyberObjectShardLab::export_terrain(std::uint64_t epoch, std::span<const os::TerrainChunk> chunks,
         std::uint64_t session, std::uint64_t incarnation) {
     // Only the conversion to Variants is reusable. Compare the actual ordered
     // rectangles too, even for a matching digest. Never retain a coordinator span.
     const bool same_grid = terrain_session_ == session && terrain_incarnation_ == incarnation &&
         terrain_values_.size() == chunks.size();
+    // The one place a tile is made anew counts it, so an equal count is an equal grid.
+    if (same_grid && epoch != 0U && epoch == terrain_epoch_) return terrain_export_;
+    terrain_epoch_ = epoch;
     if (same_grid && std::equal(chunks.begin(), chunks.end(), terrain_values_.begin(),
             [](const auto& a, const auto& b) {
                 return a.identity == b.identity && a.x == b.x && a.y == b.y && a.rectangles == b.rectangles;
@@ -1021,7 +1024,7 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
                 world_counts.push_back(static_cast<std::int64_t>(count));
             output["world_material_counts"]=world_counts;
         }
-        const Array grid = export_terrain(source.terrain_chunks, source.session, source.world_incarnation);
+        const Array grid = export_terrain(source.terrain_epoch, source.terrain_chunks, source.session, source.world_incarnation);
         // Public evidence, including every pending custody barrier, remains
         // independently editable. Only the private sync uses frozen containers.
         output["terrain_version"] = static_cast<std::int64_t>(terrain_version_); output["terrain_rectangles"] = static_cast<std::int64_t>(terrain_rectangles_);

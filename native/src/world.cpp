@@ -2231,6 +2231,13 @@ std::int16_t World::stored_temperature(std::int64_t x, std::int64_t y) const noe
                : (*chunk->temperatures)[target.index];
 }
 
+std::uint16_t World::carried_water(std::int64_t x, std::int64_t y) const noexcept {
+    const std::uint32_t full = config_.water_experiment_policy.maximum();
+    const auto water = material_lifecycle::steam_water(state_b(x, y), full);
+    // A solver whose Water is whole cells cannot take back a part of one.
+    return whole_cell_water_enabled() && water != full ? std::uint16_t{0} : water;
+}
+
 std::uint16_t World::state_a(std::int64_t x, std::int64_t y) const noexcept {
     if (obstacle_at(x, y) != 0U) return 0;
     const auto target = address(x, y);
@@ -2349,6 +2356,12 @@ bool World::write_cell(std::int64_t x, std::int64_t y, Material material,
         ? std::uint16_t{0} : old_overfill;
     record_quantity_transition(before, cell.state_a_value(), old_overfill,
         material, state_a_value, new_overfill, effects, quantity_cause, true, reaction_product);
+    // Steam carries roughly the Water that went into it, never more. Nobody keeps an account of it.
+    if (material == Material::Steam && before != material && !external) {
+        if (before == Material::Water)
+            state_b_value = material_lifecycle::steam_charge(cell.state_a_value(), config_.water_experiment_policy.maximum());
+        else if (state_b_value == 0U && material_lifecycle::holds_water(before)) state_b_value = 255U;
+    }
     // Paint and reaction products start at family defaults even when their
     // material is unchanged. Ordinary same-material state updates retain state.
     bool family_changed = false;

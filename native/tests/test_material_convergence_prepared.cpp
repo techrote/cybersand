@@ -39,7 +39,7 @@ norm::FinalSetupInput fixture() {
     input.setup.seed = 7;
     input.setup.domain = {-96, -64, 256, 128};
     unsigned position = 0;
-    for (unsigned id = 0; id < 318; ++id) {
+    for (unsigned id = 0; id < 329; ++id) {
         if (id == 10) continue;
         const int x = -80 + static_cast<int>(position % 28U) * 8;
         const int y = -48 + static_cast<int>(position / 28U) * 8;
@@ -58,7 +58,7 @@ norm::FinalSetupInput fixture() {
         input.cells.push_back({x, y, material, static_cast<std::uint16_t>(a),
             static_cast<std::uint8_t>(b), static_cast<std::int16_t>(201 + id)});
     }
-    require(position == 317, "fixture did not cover every valid catalogue slot");
+    require(position == 328, "fixture did not cover every valid catalogue slot");
     return input;
 }
 
@@ -189,7 +189,7 @@ int main() {
         prepared_and_restored(input);
         refusal_preserves_authority(input);
         std::cout << "CONVERGENCE_PREPARED PASS checks=" << checks
-                  << " slots=318 valid=317 invalid=10 additions=186 species=31 cell_bytes=8\n";
+                  << " slots=329 valid=328 invalid=10 additions=186 species=31 cell_bytes=8\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "CONVERGENCE_PREPARED FAIL checks=" << checks

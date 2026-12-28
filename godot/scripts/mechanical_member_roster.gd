@@ -63,7 +63,8 @@ static func reconcile(owner: RefCounted, expected_generation: int, expected_revi
 	if _reads_roster == 1:
 		# The same checks as below, made of every member in one call.
 		read = ClassDB.class_call_static(&"CyberNativeCellWorld",&"roster_read",members,owner._space,{"slots":owner._logical_slots,"rids":owner._body_rids,
-			"sizes":owner._body_sizes,"revisions":owner._geometry_revisions,"configurations":owner._member_configurations,"maximum_id":owner.MAX_ID},owner.roster_shape_capacity)
+			"sizes":owner._body_sizes,"revisions":owner._geometry_revisions,"configurations":owner._member_configurations,"maximum_id":owner.MAX_ID,
+			"rounds":owner.roster_rounds,"round":owner.next_roster_round()},owner.roster_shape_capacity)
 		if read.has("refused") and read.refused != "not_read":
 			if read.fault: owner._cohort_fault = "geometry_revision_pending"
 			return owner._refuse_command(read.refused)

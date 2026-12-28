@@ -7,6 +7,7 @@
 #include "cyber_object_shard_m5_state.hpp"
 
 #include "cybersand/material_rules.hpp"
+#include "cybersand/convex_outline.hpp"
 #include "cybersand/behaviour_evaluation_profiles.hpp"
 #include "cybersand/default_demo_recipe.hpp"
 #include "cybersand/marine_water.hpp"
@@ -312,6 +313,9 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("bodies_shapes_mismatch", "bodies", "covers"), &CyberNativeCellWorld::bodies_shapes_mismatch);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("body_configuration", "body", "node"), &CyberNativeCellWorld::body_configuration);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("terrain_changes", "chunks", "standing", "maximum"), &CyberNativeCellWorld::terrain_changes);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("outline_match", "body", "placed"), &CyberNativeCellWorld::outline_match);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("outline_install", "body", "placed", "rectangles"), &CyberNativeCellWorld::outline_install);
+    ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("cover_lost", "before", "after", "pose", "boxes"), &CyberNativeCellWorld::cover_lost);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("roster_read", "members", "space", "known", "maximum_shapes"), &CyberNativeCellWorld::roster_read);
     ClassDB::bind_static_method("CyberNativeCellWorld", D_METHOD("pile_contacts", "boxes", "fixed", "reach"), &CyberNativeCellWorld::pile_contacts);
     ClassDB::bind_method(D_METHOD("object_shard_snapshot", "include_world", "full_evidence"), &CyberNativeCellWorld::object_shard_snapshot, DEFVAL(true), DEFVAL(true));
@@ -1062,6 +1066,127 @@ bool CyberNativeCellWorld::body_shapes_match(const RID& body, const PackedInt32A
 // Gives a body these rectangles, on the server alone, and says in which slot order. Of the
 // cover it had, whatever stays keeps its slot: the solver keeps its contacts, and a nibble
 // costs the few rectangles it changed. Each shape belongs to this one body.
+// Which of `boxes` (four corners each: x, y, right, bottom) touch a rectangle of `before` that
+// `after` no longer has. The rectangles are placed by `pose`.
+PackedInt32Array CyberNativeCellWorld::cover_lost(const PackedInt32Array& before, const PackedInt32Array& after, const Transform2D& pose, const PackedFloat32Array& boxes) {
+    using Rect = std::array<std::int32_t, 4>;
+    const auto read = [](const PackedInt32Array& from) {
+        std::vector<Rect> out(static_cast<std::size_t>(from.size() / 4));
+        const auto* value = from.ptr();
+        for (auto& rect : out) for (auto& part : rect) part = *value++;
+        std::sort(out.begin(), out.end());
+        return out;
+    };
+    const auto held = read(before), kept = read(after);
+    std::vector<Rect> gone;
+    std::set_difference(held.begin(), held.end(), kept.begin(), kept.end(), std::back_inserter(gone));
+    PackedInt32Array out;
+    if (gone.empty()) return out;
+    std::vector<Rect2> areas; areas.reserve(gone.size());
+    for (const auto& r : gone) areas.push_back(pose.xform(Rect2(static_cast<real_t>(r[0]), static_cast<real_t>(r[1]), static_cast<real_t>(r[2]), static_cast<real_t>(r[3]))));
+    const auto* box = boxes.ptr();
+    for (std::int64_t i = 0; i < boxes.size() / 4; ++i, box += 4) {
+        const Rect2 at(box[0], box[1], box[2] - box[0], box[3] - box[1]);
+        if (std::any_of(areas.begin(), areas.end(), [&](const Rect2& r) { return at.intersects(r); })) out.push_back(static_cast<std::int32_t>(i));
+    }
+    return out;
+}
+// A loose piece's simplified outline (see convex_outline.hpp), eight numbers a part. What stays
+// keeps its slot and its contacts. A part that is a plain box is a rectangle to the solver.
+namespace {
+using OutlinePart = std::array<float, 8>;
+bool outline_box(const OutlinePart& q) { return q[0] == q[6] && q[2] == q[4] && q[1] == q[3] && q[5] == q[7]; }
+Vector2 outline_half(const OutlinePart& q) { return Vector2(q[4] - q[0], q[5] - q[1]) * static_cast<real_t>(0.5); }
+Transform2D outline_pose(const OutlinePart& q) { return outline_box(q) ? Transform2D(0.0, Vector2(q[0], q[1]) + outline_half(q)) : Transform2D(); }
+PackedVector2Array outline_corners(const OutlinePart& q) {
+    PackedVector2Array out;
+    for (std::size_t k = 0; k < 4; ++k) {
+        const Vector2 at(q[2 * k], q[2 * k + 1]);
+        if (out.is_empty() || (out[out.size() - 1] != at && out[0] != at)) out.push_back(at);
+    }
+    return out;
+}
+std::vector<OutlinePart> outline_parts(const PackedFloat32Array& from) {
+    std::vector<OutlinePart> out(static_cast<std::size_t>(from.size() / 8));
+    const auto* value = from.ptr();
+    for (auto& part : out) for (auto& number : part) number = *value++;
+    return out;
+}
+}
+bool CyberNativeCellWorld::outline_match(const RID& body, const PackedFloat32Array& placed) {
+    auto* const server = PhysicsServer2D::get_singleton();
+    const auto parts = outline_parts(placed);
+    if (server == nullptr || parts.empty() || static_cast<std::size_t>(server->body_get_shape_count(body)) != parts.size()) return false;
+    for (std::size_t i = 0; i < parts.size(); ++i) {
+        const auto index = static_cast<std::int32_t>(i); const auto shape = server->body_get_shape(body, index);
+        if (!server->body_get_shape_transform(body, index).is_equal_approx(outline_pose(parts[i]))) return false;
+        if (outline_box(parts[i])) {
+            if (server->shape_get_type(shape) != PhysicsServer2D::SHAPE_RECTANGLE || !Vector2(server->shape_get_data(shape)).is_equal_approx(outline_half(parts[i]))) return false;
+            continue;
+        }
+        if (server->shape_get_type(shape) != PhysicsServer2D::SHAPE_CONVEX_POLYGON) return false;
+        const PackedVector2Array held = server->shape_get_data(shape), wanted = outline_corners(parts[i]);
+        if (held.size() != wanted.size()) return false;
+        for (std::int64_t k = 0; k < held.size(); ++k) if (!held[k].is_equal_approx(wanted[k])) return false;
+    }
+    return true;
+}
+PackedFloat32Array CyberNativeCellWorld::outline_install(const RID& body, const PackedFloat32Array& placed, const PackedInt32Array& rectangles) {
+    auto* const server = PhysicsServer2D::get_singleton();
+    if (server == nullptr || rectangles.size() % 4 != 0) return placed;
+    std::vector<OutlinePart> wanted;
+    for (const auto& quad : cybersand::convex_outline::cover({rectangles.ptr(), static_cast<std::size_t>(rectangles.size())})) {
+        OutlinePart part; double twice = 0;
+        for (std::size_t k = 0; k < 4; ++k) {
+            part[2 * k] = quad[k].x; part[2 * k + 1] = quad[k].y;
+            const auto& next = quad[(k + 1) % 4]; twice += double(quad[k].x) * next.y - double(next.x) * quad[k].y;
+        }
+        if (std::abs(twice) >= 0.5) wanted.push_back(part);
+    }
+    auto held = outline_parts(placed);
+    if (static_cast<std::size_t>(server->body_get_shape_count(body)) != held.size()) { cover_drop(body); held.clear(); }
+    std::vector<std::uint32_t> have(held.size()), want(wanted.size()), spare, fresh;
+    std::iota(have.begin(), have.end(), 0U); std::iota(want.begin(), want.end(), 0U);
+    std::stable_sort(have.begin(), have.end(), [&](auto a, auto b) { return held[a] < held[b]; });
+    std::stable_sort(want.begin(), want.end(), [&](auto a, auto b) { return wanted[a] < wanted[b]; });
+    for (std::size_t a = 0, b = 0; a < have.size() || b < want.size();) {
+        if (b == want.size() || (a < have.size() && held[have[a]] < wanted[want[b]])) spare.push_back(have[a++]);
+        else if (a == have.size() || wanted[want[b]] < held[have[a]]) fresh.push_back(want[b++]);
+        else { ++a; ++b; }
+    }
+    std::sort(spare.begin(), spare.end()); std::sort(fresh.begin(), fresh.end());
+    const auto set = [&](const RID& shape, const OutlinePart& part) {
+        if (outline_box(part)) server->shape_set_data(shape, outline_half(part)); else server->shape_set_data(shape, outline_corners(part));
+    };
+    const auto make = [&](const OutlinePart& part) {
+        const auto shape = outline_box(part) ? server->rectangle_shape_create() : server->convex_polygon_shape_create();
+        set(shape, part); return shape;
+    };
+    const auto reused = std::min(spare.size(), fresh.size());
+    for (std::size_t i = 0; i < reused; ++i) {
+        const auto slot = static_cast<std::int32_t>(spare[i]); const auto& part = wanted[fresh[i]];
+        const auto shape = server->body_get_shape(body, slot);
+        if (outline_box(part) == outline_box(held[spare[i]])) {
+            set(shape, part);
+        } else {
+            server->body_set_shape(body, slot, make(part)); server->free_rid(shape);
+        }
+        if (server->body_get_shape_transform(body, slot) != outline_pose(part)) server->body_set_shape_transform(body, slot, outline_pose(part));
+        held[spare[i]] = part;
+    }
+    for (auto i = spare.size(); i-- > reused;) {
+        const auto slot = static_cast<std::int32_t>(spare[i]); const auto shape = server->body_get_shape(body, slot);
+        server->body_remove_shape(body, slot); server->free_rid(shape); held.erase(held.begin() + slot);
+    }
+    for (std::size_t i = reused; i < fresh.size(); ++i) {
+        const auto& part = wanted[fresh[i]];
+        server->body_add_shape(body, make(part), outline_pose(part)); held.push_back(part);
+    }
+    PackedFloat32Array out; out.resize(static_cast<std::int64_t>(held.size()) * 8);
+    auto* value = out.ptrw();
+    for (const auto& part : held) for (const auto number : part) *value++ = number;
+    return out;
+}
 PackedInt32Array CyberNativeCellWorld::cover_install(const RID& body, const PackedInt32Array& placed, const PackedInt32Array& rectangles) {
     auto* const server = PhysicsServer2D::get_singleton();
     if (server == nullptr || rectangles.size() % 4 != 0) return placed;
@@ -1156,6 +1281,10 @@ Dictionary CyberNativeCellWorld::roster_read(const Array& members, const RID& sp
     const Dictionary slots_before = known["slots"], revisions_before = known["revisions"], configurations_before = known["configurations"];
     const Array rids_before = known["rids"]; const PackedVector2Array sizes_before = known["sizes"];
     const std::int64_t maximum_id = known["maximum_id"];
+    // Reading back every rectangle of a hundred pieces costs milliseconds, and one that is
+    // corroding asks again each turn. A member whose revision, body, size, mass and shape count
+    // are what they were keeps the reading it has; `rounds` turns read all of them once over.
+    const std::int64_t rounds = known.get("rounds", 1), round = known.get("round", 0);
     Array bodies, rids; PackedInt64Array ids; PackedVector2Array sizes; Dictionary slots, rid_slots, revisions, configurations; std::int64_t shapes = 0;
     static const char* const names[]{"logical_id", "node", "size", "geometry_revision"};
     for (std::int64_t index = 0; index < members.size(); ++index) {
@@ -1178,7 +1307,14 @@ Dictionary CyberNativeCellWorld::roster_read(const Array& members, const RID& sp
         const auto count = server->body_get_shape_count(rid); shapes += count;
         if (!pose.is_finite() || !velocity.is_finite() || !std::isfinite(omega) || !std::isfinite(mass) || mass <= 0 || count == 0 || shapes > maximum_shapes)
             return refuse("member_properties");
-        const Array actual = body_configuration(rid, body);
+        Array actual;
+        if (rounds > 1 && index % rounds != round && slots_before.has(id)) {
+            const Array held_reading = configurations_before.get(id, Array());
+            if (held_reading.size() == 6 && static_cast<std::int64_t>(revisions_before[id]) == static_cast<std::int64_t>(revision) &&
+                rid == RID(rids_before[slots_before[id]]) && Vector2(size) == sizes_before[slots_before[id]] &&
+                static_cast<double>(held_reading[0]) == mass && PackedInt64Array(held_reading[3]).size() == count) actual = held_reading;
+        }
+        if (actual.is_empty()) actual = body_configuration(rid, body);
         if (actual.is_empty()) return refuse("not_read"); // Not all rectangles: the script reads it.
         if (slots_before.has(id)) {
             const std::int64_t slot = slots_before[id], previous = revisions_before[id];
@@ -1223,7 +1359,19 @@ Array CyberNativeCellWorld::body_configuration(const RID& body, Object* node) {
     auto* id = shapes.ptrw(); auto* place = places.ptrw();
     for (std::int32_t index = 0; index < count; ++index) {
         const auto shape = server->body_get_shape(body, index);
-        if (server->shape_get_type(shape) != PhysicsServer2D::SHAPE_RECTANGLE) return {};
+        const auto type = server->shape_get_type(shape);
+        if (type == PhysicsServer2D::SHAPE_CONVEX_POLYGON) {
+            // An outline part. Its corners are on the body already; eight numbers hold four of them.
+            const PackedVector2Array corners = server->shape_get_data(shape);
+            if (corners.size() > 4 || server->body_get_shape_transform(body, index) != Transform2D()) return {};
+            *id++ = -static_cast<std::int64_t>(shape.get_id());
+            for (std::int64_t k = 0; k < 4; ++k) {
+                const auto corner = k < corners.size() ? corners[k] : Vector2(-1, -1);
+                *place++ = static_cast<float>(corner.x); *place++ = static_cast<float>(corner.y);
+            }
+            continue;
+        }
+        if (type != PhysicsServer2D::SHAPE_RECTANGLE) return {};
         *id++ = shape.get_id();
         const Vector2 half = server->shape_get_data(shape);
         const auto pose = server->body_get_shape_transform(body, index);

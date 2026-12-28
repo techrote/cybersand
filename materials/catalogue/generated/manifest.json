@@ -1,25 +1,25 @@
 {
   "artifacts": [
     {
-      "bytes": 89566,
+      "bytes": 90878,
       "name": "catalogue.shadow.hpp",
-      "sha256": "6b9a948e5e9079d0ca539bd1b8343912901f30820f2cea71deaba8702969e8e7"
+      "sha256": "65f09098868f393a2b1467100c895c8d63143bf9f327d4f67d715edb8272645d"
     },
     {
-      "bytes": 340797,
+      "bytes": 346168,
       "name": "catalogue_shadow.gd",
-      "sha256": "60aae7f774b0378bb165572d930bac12b459731e1c5faa3aea475db34cb9fbd8"
+      "sha256": "2f65a3401557725850822601b5af246e8ab685d96662f3afa74f1975214593c9"
     },
     {
-      "bytes": 405838,
+      "bytes": 412566,
       "name": "inspection.json",
-      "sha256": "439fec989da4ad0db03a4a8e4c7050bce9724367e211d6c056f0bd890533bfd7"
+      "sha256": "ee6b74de9b4671aebe791148a0439a6f61551a1eb42dba6d64855a78cb4b4d7d"
     }
   ],
   "authority": "shadow-only",
-  "generator_sha256": "1442d21e719c3efe64966ac1e18c4e74fe20083a0f756457959a37341ecf0214",
+  "generator_sha256": "cb70e9f076a7169bdb3695739ab30af58e4daf8402eadbb3568970c17fb1b34c",
   "generator_version": 5,
-  "normalized_source_sha256": "f77fb0eec7d0aae8225e183916d9067a7dbbb44c1cc7dc601f0d0307f22b1ead",
+  "normalized_source_sha256": "57baa183af02f28bfcdca72f90cf87aa74261810251291027327d2689ea73230",
   "schema_id": "cybersand.material-catalogue.output-manifest",
   "schema_version": 1,
   "scope": "current-shadow",

@@ -117,7 +117,7 @@ func negative_cases() -> void:
 	refusal("duplicate protected point",patch)
 	patch = valid.duplicate(true);patch.cells[2] = 3
 	refusal("nonstructural output",patch)
-	patch = valid.duplicate(true);patch.cells[2] = 318
+	patch = valid.duplicate(true);patch.cells[2] = 329
 	refusal("material cannot wrap to native ID",patch)
 	patch = valid.duplicate(true);patch.cells[0] = -1
 	refusal("outside native canvas",patch)

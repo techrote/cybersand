@@ -84,6 +84,15 @@ class OriginalRawDelta(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'escaped admitted'):
             reference.verify_historical_delta(self.left, self.right)
 
+    def test_reaction_candidate_uses_the_same_raw_delta_contract(self):
+        self.records[self.right]['shader_sha256'] = reference.REACTION_CANDIDATE_SHA256
+        self.assertEqual(reference.verify_historical_delta(self.left, self.right)['material_ids'],
+                         list(reference.MATERIALS))
+        self.pixels[4, 40 + 4, 0] = 1
+        self.write()
+        with self.assertRaisesRegex(ValueError, 'escaped admitted'):
+            reference.verify_historical_delta(self.left, self.right)
+
     def test_unknown_source_cannot_claim_the_registered_delta(self):
         self.records[self.right]['shader_sha256'] = 'f' * 64
         with self.assertRaisesRegex(ValueError, 'shader identity'):

@@ -10,6 +10,7 @@ uniform sampler2D wall : filter_nearest, repeat_disable;
 uniform sampler2D skin : filter_nearest, repeat_disable;
 uniform sampler2D wall_skin : filter_nearest, repeat_disable;
 uniform sampler2D shading : filter_nearest, repeat_disable;
+uniform sampler2D aux : filter_nearest, repeat_disable;   // flame here, how well it is fed, wetness (in air: thickness of the cloud), condition (in air: soot, plus twice the share of steam in 31sts)
 uniform vec4 view_rect_uv = vec4(0.0, 0.0, 1.0, 1.0);
 uniform vec2 camera = vec2(0.0);
 uniform vec2 view_cells = vec2(480.0, 270.0);
@@ -34,7 +35,22 @@ uniform float ambient = 1.0;                 // below 1 the picture waits for it
 uniform float mirror = 0.0;
 uniform float foliage = 0.0;
 uniform float clock = 0.0;
+uniform float flame = 1.0;
 float noise(vec2 p) { vec3 q = fract(p.xyx * 0.1031); q += dot(q, q.yzx + vec3(33.33)); return fract((q.x + q.y) * q.z); }
+float smooth_noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(noise(i), noise(i + vec2(1.0, 0.0)), f.x), mix(noise(i + vec2(0.0, 1.0)), noise(i + vec2(1.0)), f.x), f.y); }
+// Tongues of flame at this cell. rgb the flame, a how much of what lies behind it still shows through is 1 - a.
+vec4 tongues(ivec2 at, vec2 cell, float smoky) {
+	// The field is read along a rising, wavering path, so its edge breaks into tongues and never sits still.
+	float rise = clock * 9.0, sway = (smooth_noise(vec2(cell.x / 5.0, (cell.y + rise) / 7.0)) - 0.5) * 5.0 + (smooth_noise(vec2(cell.x / 2.3 + 40.0, (cell.y + rise * 1.7) / 3.4)) - 0.5) * 2.6;
+	vec2 here = texelFetch(aux, at, 0).xy, from = texelFetch(aux, clamp(at + ivec2(int(round(sway)), 1), ivec2(0), ivec2(window_size) - 1), 0).xy; float fed = max(here.y, from.y), heat = mix(from.x, here.x, 0.35);
+	if (heat < 0.03) return vec4(0.0);
+	float lick = smooth_noise(vec2(cell.x / 2.7, (cell.y + rise * 1.35) / 6.5)) * 0.6 + smooth_noise(vec2(cell.x / 1.6 + 17.0, (cell.y + rise * 2.1) / 3.6)) * 0.4;
+	float body = heat * (0.62 + 0.38 * fed) + (lick - 0.52) * 0.74 * (1.0 - 0.55 * heat); if (body < 0.10) return vec4(0.0);
+	// Dark red at the rim, orange, then a compact yellow-white core that only well fed fire reaches.
+	float hot = clamp((body - 0.10) / 0.78, 0.0, 1.0) * (0.72 + 0.28 * fed);
+	vec3 c = mix(vec3(0.42, 0.05, 0.015), vec3(0.98, 0.30, 0.03), smoothstep(0.0, 0.34, hot)); c = mix(c, vec3(1.0, 0.68, 0.14), smoothstep(0.30, 0.62, hot)); c = mix(c, vec3(1.0, 0.96, 0.74), smoothstep(0.62, 0.90, hot));
+	return vec4(c, smoothstep(0.0, 0.30, hot) * mix(0.96, 0.80, smoky));
+}
 float tone(vec3 c) { return dot(c, vec3(0.30, 0.59, 0.11)); }
 int stock_id(float tagged) { return int(tagged < 0.0 ? -tagged - 1.0 : tagged); }
 int id_at(ivec2 at, bool back) { return back ? int(texelFetch(wall, at, 0).z) : stock_id(texelFetch(way, at, 0).a); }
@@ -80,7 +96,7 @@ void fragment() {
 				}
 			}
 		}
-		float kind = c.w;
+		float kind = c.w; ivec2 over = ivec2(floor(point) - window_origin);
 		vec4 body = texelFetch(shading, ivec2(id, 1), 0), tint = texelFetch(shading, ivec2(id, 3), 0), extra = texelFetch(shading, ivec2(id, 4), 0);
 		vec2 pixel = SCREEN_PIXEL_SIZE / world_units_per_screen_pixel;        // one cell, in screen UV
 		vec3 base = seen; vec2 slope = c.xy; float polish = body.y;
@@ -108,6 +124,30 @@ void fragment() {
 			if (id_at(at - ivec2(0, 1), back) == id) h.w = tone(texture(picture, centre - vec2(0.0, pixel.y)).rgb);
 			slope += clamp(vec2(h.x - h.y, h.z - h.w) / (0.22 + here) * 1.5, vec2(-0.9), vec2(0.9)) * body.x * (1.0 - max(coat.z, 0.0));
 		} else if (solid) { slope *= mix(1.0, body.x, 0.5); polish = max(polish, c.z * 0.55); }
+		// What has been done to it: soaked, eaten by acid, or a crust with the melt still showing through.
+		vec4 state = back ? vec4(0.0) : texelFetch(aux, at, 0); float cracks = 0.0;
+		if (!back && surface > 0.0) {
+			if (solid && state.z > 0.0) { base *= mix(vec3(1.0), vec3(0.66, 0.70, 0.76), state.z * 0.8); polish = max(polish, state.z * 0.55); body.z = max(body.z, 0.62 * state.z); }
+			if (extra.z > 0.5 && state.w > 0.04) {
+				float eaten = clamp(state.w / 0.75, 0.0, 1.0), n = smooth_noise(cell / 2.4) * 0.65 + noise(cell) * 0.35, lip = smooth_noise((cell + vec2(0.0, 1.0)) / 2.4) * 0.65 + noise(cell + vec2(0.0, 1.0)) * 0.35, edge = 1.0 - 0.62 * eaten;
+				if (n > edge) { base *= 0.34; polish *= 0.3; slope.y += 0.7; } else if (lip > edge) { base = min(base * 1.35 + vec3(0.05, 0.06, 0.02), vec3(1.0)); slope.y -= 0.6; }
+				base = mix(base, vec3(tone(base)) * vec3(0.86, 0.95, 0.62), 0.30 * eaten);
+			}
+			if (id == 318) {
+				float vein = abs(smooth_noise(cell / 5.2) * 0.65 + smooth_noise(cell / 2.3 + vec2(31.0, 5.0)) * 0.35 - 0.5), hot = clamp(state.w * 1.25, 0.0, 1.0);
+				cracks = (1.0 - smoothstep(0.012, 0.03 + 0.075 * hot, vein)) * smoothstep(0.10, 0.55, hot); base *= mix(0.62, 0.95, hot * 0.4) * (0.75 + 0.5 * smooth_noise(cell / 3.1)); arriving.a *= 0.35;
+			}
+		}
+		bool burning = kind > 0.1 && kind < 0.25;
+		if (burning || id == 4 || id == 22) {
+			// Flame, smoke and steam are drawn as bodies further down. What this one cell covered comes back from beside it.
+			vec2 middle = ((cell + slip + vec2(0.5)) / world_units_per_screen_pixel + world_zero_screen) * SCREEN_PIXEL_SIZE; vec3 all_ = vec3(0.0); float n = 0.0;
+			for (int k = 0; k < 12 && n < 3.5; k++) {
+				float t = float(k) * 2.4, r = 1.0 + float(k) * 0.55; ivec2 o = ivec2(round(vec2(cos(t), sin(t)) * r)); float beside = texelFetch(cue, clamp(at + o, ivec2(0), ivec2(window_size) - 1), 0).w;
+				if (beside < 0.1) { all_ += texture(picture, middle + vec2(o) * pixel).rgb; n += 1.0; }
+			}
+			base = n > 0.5 ? all_ / n : seen * 0.35; gas = false; arriving.a = 0.0;
+		}
 		vec3 normal = normalize(vec3(-slope * relief, 1.0));
 		float gust = 0.0;
 		if (leaf && foliage > 0.0) {
@@ -154,6 +194,18 @@ void fragment() {
 				add = add * 0.8 + (arriving.rgb * (base * 1.05 + base.g * vec3(0.06, 0.12, 0.01)) * c.z * (0.75 + 0.25 * gust) + arriving.rgb * dew * 0.6) * foliage;
 			}
 			result += add * light * (1.0 - clamp(self, 0.0, 1.0) * step(0.02, abs(arriving.a - 0.5))) * (vec3(1.0) - 0.62 * clamp(result, 0.0, 1.0));
+		}
+		if (cracks > 0.0) result = mix(result, mix(vec3(0.85, 0.16, 0.02), vec3(1.0, 0.72, 0.22), state.w), cracks);
+		if ((back || kind < 0.45) && flame > 0.0) {
+			vec4 air = texelFetch(aux, over, 0); vec2 q = floor(point); vec3 arrive = texelFetch(lit, over, 0).rgb;
+			if (air.z > 0.01) {
+				// Two different clouds. Steam is white, soft and lit through; smoke is brown-black, ragged, and drinks the light.
+				float share = floor(air.w * 0.5) / 31.0, spent = smoothstep(0.45, 0.62, mod(air.w, 2.0)), roll = smooth_noise(q / 6.5 + vec2(clock * 0.35, clock * 1.1)) * 0.6 + smooth_noise(q / 2.9 + vec2(-clock * 0.5, clock * 1.9)) * 0.4;
+				vec3 steam = vec3(0.60, 0.65, 0.69) * (0.70 + 0.45 * roll) * mix(0.55, 1.0, ambient) + mix(arrive, vec3(tone(arrive)), 0.5) * 0.75;
+				vec3 smoke = mix(vec3(0.150, 0.130, 0.118), vec3(0.040, 0.036, 0.036), spent) * (0.45 + 1.1 * roll) * mix(0.5, 1.0, ambient) + arrive * mix(vec3(0.34, 0.30, 0.27), vec3(0.13), spent) * (0.5 + roll) * light;
+				float a = 1.0 - exp(-air.z * mix(4.6 * (0.35 + 1.3 * roll), 3.4 * (0.75 + 0.5 * roll), share)); result = mix(result, mix(smoke, steam, smoothstep(0.15, 0.85, share)), a * mix(0.93, 0.86, share) * min(flame, 1.0));
+			}
+			vec4 f = tongues(over, q, clamp(air.z * 1.6, 0.0, 1.0)); result = mix(result, f.rgb, f.a * min(flame, 1.0));
 		}
 		// Keep hue when a cell runs out of range.
 		float top = max(result.r, max(result.g, result.b)); if (top > 1.0) result = mix(result / top, vec3(1.0), clamp((top - 1.0) * 0.35, 0.0, 0.5));

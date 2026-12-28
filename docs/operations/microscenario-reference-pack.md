@@ -39,7 +39,7 @@ physics is retuned to make these worlds pass.
 | `materials/contact-lab` | Three sealed bays: Salt/Water dissolution, Lava/Water quenching, and a non-reacting Sand/Water transport control; 240-tick horizon; ordinary paint/erase for exploration |
 | `materials/salt-water` | Generated single-bay Salt/Water fixture, 384 Salt cells, existing shelf release at tick 12, 120-tick observations |
 | `materials/salt-water-dose-small` | Same controlled apparatus with 192 Salt cells; an explicit complete-definition A/B example, not a tuning verdict |
-| `materials/lava-water` | Generated Lava/Water contact with the existing Stone/Steam conversion; 120-tick observations |
+| `materials/lava-water` | Generated Lava/Water contact with the Lava Crust and Steam conversion; 120-tick observations |
 | `materials/sand-water-control` | Generated Sand/Water non-interaction control; transport may move materials, but no INT conversion rule is expected |
 | `materials/fire-gunpowder` | Existing Fire/Gunpowder combustion path; bounded material-count observations |
 | `materials/acid-metal` | Existing Acid/Metal corrosion path; Rust observations without changing corrosion policy |

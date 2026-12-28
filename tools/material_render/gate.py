@@ -5,7 +5,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import bench, lab_core
 out = Path(sys.argv[1]).resolve(); out.mkdir(parents=True, exist_ok=True); HERE = Path(__file__).resolve().parent; root = lab_core.player()
-SUITES = {'test_workbench_lit_start': ['--lighting', '--require-vulkan'], 'test_workbench_hold_override': [], 'test_workbench_workspace_audit': ['--pilot-by-instance'], 'test_waterlab_owner_transition_007': []}
+SUITES = {'test_workbench_lit_start': ['--lighting', '--require-vulkan'], 'test_workbench_hold_override': [], 'test_workbench_workspace_audit': ['--pilot-by-instance'], 'test_waterlab_owner_transition_007': [],
+          'test_light_fixtures_render': ['--desk', '--lighting', '--require-vulkan']}
 def script(name, *args):
     t = time.time(); r = subprocess.run([sys.executable, str(HERE/name), str(out/name[:-3]), *args], capture_output=True, text=True, encoding='utf8', errors='replace', cwd=HERE)
     return name+' '+' '.join(args), r.returncode, time.time()-t, (r.stdout+r.stderr)[-5000:]

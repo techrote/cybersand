@@ -281,7 +281,7 @@ class NativePolicyTests(unittest.TestCase):
     def test_physics_parent_funds_all_twenty_dispatch_waves_and_build(self):
         policy = execution_policy.identity()
         values = policy["watchdogs"]
-        self.assertEqual(native_policy.PHYSICS_INVOCATIONS, 158)
+        self.assertEqual(native_policy.PHYSICS_INVOCATIONS, 160)
         self.assertEqual(native_policy.PHYSICS_DISPATCH_WORKERS, 8)
         self.assertEqual(native_policy.budget_inventory(policy)["physics_dispatch_waves"], 20)
         self.assertGreaterEqual(native_policy.command_timeout_seconds("worldgen", "physics-characterisation-sanitize", policy),
@@ -335,13 +335,14 @@ class NativeCliWatchdogTests(unittest.TestCase):
         self.assertEqual(list(self.cli.BUILDING_IDS), list(range(81, 132)))
         self.assertEqual(len(self.cli.INVALID_IDS), 24)
         self.assertEqual(len(self.cli.BUILDING_IDS) * 2 + 4 + len(self.cli.INVALID_IDS) * 2, 154)
-        self.assertEqual(self.cli.EXPANDED_CONTROLS, (132, 317))
-        self.assertEqual(self.cli.MATERIAL_COUNT, 318)
-        self.assertIn("318", self.cli.INVALID_IDS)
+        self.assertNotIn("319", self.cli.INVALID_IDS)
+        self.assertEqual(self.cli.EXPANDED_CONTROLS, (132, 319, 328))
+        self.assertEqual(self.cli.MATERIAL_COUNT, 329)
+        self.assertIn("329", self.cli.INVALID_IDS)
         for allocated in ("238", "255", "256", "257"):
             self.assertNotIn(allocated, self.cli.INVALID_IDS)
         self.assertNotIn("132", self.cli.INVALID_IDS)
-        self.assertEqual(len(self.cli.invocation_plan()), 158)
+        self.assertEqual(len(self.cli.invocation_plan()), 160)
         completed = subprocess.CompletedProcess([], 0, stdout="original\n", stderr="")
         with mock.patch.object(self.cli.subprocess, "run", return_value=completed) as process:
             self.case.invoke("sample", 81, 1)
@@ -411,7 +412,7 @@ class NativeCliWatchdogTests(unittest.TestCase):
         with mock.patch.object(self.cli, "execute_invocation", side_effect=execute):
             results = self.cli.dispatch_invocations(self.case.executable, self.case.output, plan)
         expected = [item["name"] for item in plan]
-        self.assertEqual(len(started), 158)
+        self.assertEqual(len(started), 160)
         self.assertEqual(set(started), set(expected))
         self.assertEqual([row["name"] for row in results], expected)
         self.assertEqual(state["peak"], 8)
@@ -424,7 +425,7 @@ class NativeCliWatchdogTests(unittest.TestCase):
         executable.chmod(0o755)
         plan = self.cli.invocation_plan()
         results = self.cli.dispatch_invocations(executable, self.case.output, plan)
-        self.assertEqual(len(results), 158)
+        self.assertEqual(len(results), 160)
         for item, result in zip(plan, results):
             self.assertEqual(result["returncode"], 0)
             self.assertEqual(result["name"], item["name"])

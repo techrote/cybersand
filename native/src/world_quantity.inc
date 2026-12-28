@@ -431,8 +431,10 @@ void World::validate_quantity_ledger(bool scan_authority) const {
         const bool consumes = kernel == RuleKernel::Metal || kernel == RuleKernel::Ice ||
             kernel == RuleKernel::Acid || kernel == RuleKernel::Plant || kernel == RuleKernel::Expansion;
         const auto& flow = quantity_.kernel_rules[i];
+        // Steam gives back the part of a cell it was boiled from, by itself or on a cold fin.
+        const bool part_cells = kernel == RuleKernel::Steam || kernel == RuleKernel::Expansion;
         if ((!produces && flow.produced != 0U) || (!consumes && flow.consumed != 0U) ||
-            flow.produced % maximum != 0U)
+            (!part_cells && flow.produced % maximum != 0U))
             throw std::invalid_argument("quantity kernel has an impossible Water role or quantum");
     }
     for (std::size_t i = 0; i < kPairInteractionRules.size(); ++i) {
@@ -445,7 +447,10 @@ void World::validate_quantity_ledger(bool scan_authority) const {
         const auto output_each = outputs * maximum;
         if (output_each != 0U && events > std::numeric_limits<std::uint64_t>::max() / output_each)
             throw std::invalid_argument("quantity reaction product count overflow");
-        if (quantity_.pair_rules[i].produced != events * output_each)
+        const bool condenses = (rule.first == Material::Steam && rule.first_product == Material::Water) ||
+                               (rule.second == Material::Steam && rule.second_product == Material::Water);
+        if (condenses ? quantity_.pair_rules[i].produced > events * output_each || quantity_.pair_rules[i].produced < events
+                      : quantity_.pair_rules[i].produced != events * output_each)
             throw std::invalid_argument("quantity reaction product total inconsistent");
         if (inputs == 0U) {
             if (quantity_.pair_rules[i].consumed != 0U)

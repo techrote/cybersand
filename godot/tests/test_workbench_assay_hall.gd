@@ -16,14 +16,14 @@ func tally() -> Dictionary:
 			if cells.is_empty(): return {}
 			var key := str(row)+"-"+str(i)
 			counts[key] = {}
-			for id: int in [3,6,7,8,12,13,30,149,153,210,236]:
+			for id: int in [3,6,7,8,12,13,30,149,153,210,236,318]:
 				var n := cells.count(id)
 				if n: counts[key][str(id)] = n
 			if row == 0 and i in [3,4,5]:
 				counts[key]["tray"] = cells.slice(86*160).count(12)
 	for i: int in 4:
 		var pan := await readback(Rect2i(384*i+20,848,344,36))
-		counts["pan"+str(i)] = [pan.count(8),pan.count(40)]
+		counts["pan"+str(i)] = [pan.count(8),pan.count(318)]      # still molten, crusted over
 	print("ASSAY ",native_tick()," ",JSON.stringify(counts))
 	return counts
 
@@ -76,7 +76,7 @@ func exercise() -> bool:
 	return check(final["0-0"].get("7",0) < final["0-2"].get("7",0),"Ignited Wood differs from the cold beam") \
 		and check(final["0-1"]["7"] == initial["0-1"]["7"] and not final["0-1"].has("6"),"Drenched beam survived") \
 		and check(final["0-3"].tray == 0 and final["0-4"].tray > 0 and final["0-5"].tray > 0,"Only damaged and bare tanks leak below the floor") \
-		and check(final["0-7"]["13"] == initial["0-7"]["13"] + initial["0-7"]["8"] and final["0-6"]["8"] == initial["0-6"]["8"],"Wet lava deposit accounted for") \
+		and check(final["0-7"].get("318",0) > 0 and final["0-7"].get("13",0) + final["0-7"].get("318",0) + final["0-7"].get("8",0) == initial["0-7"]["13"] + initial["0-7"]["8"] and final["0-6"]["8"] == initial["0-6"]["8"],"Wet lava deposit accounted for") \
 		and check(final.pan0 == [320,0] and final.pan1[1] > 0 and final.pan1[0]+final.pan1[1] == 320 and final.pan3[1] == 0,"Dry cooling depends on stock and exposure") \
 		and check(final["1-0"]["153"] > final["1-1"]["153"] and final["1-2"]["7"] < final["1-3"]["7"],"Hall visitor and goo pockets differ from controls") \
 		and check(final["1-4"].get("236",0) > final["1-5"].get("236",0),"Wet roots grow beside dormant controls")

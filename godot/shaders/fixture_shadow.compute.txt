@@ -1,0 +1,66 @@
+#version 450
+// One row of rays for every placed light: how far each ray gets, and through what. RenderingDevice
+// only; read by material_relief.gd as plain text. Each light has its own map, so what blocks one
+// never dims another. Rays run through the whole World, not the lit window, and through loose
+// pieces where they are drawn now, so a slab outside the view still throws its shadow into it.
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+layout(set = 0, binding = 0) uniform sampler2D cells;       // material, condition
+layout(set = 0, binding = 1) uniform sampler2D shading;     // seven texels a material, see material_shading.gd
+layout(set = 0, binding = 2) uniform sampler2D pieces;      // silhouettes of loose pieces, on the World's own grid
+layout(set = 0, binding = 3, rgba32f) uniform writeonly image2D map;   // distance to the first blocker, to the first pane, the pane's colour
+layout(set = 0, binding = 4, std430) readonly buffer Lights { vec4 count; vec4 row[]; } lights;
+layout(push_constant, std430) uniform Push { ivec2 world; int bins; int loose; } push;
+const float FAR = 1.0e6;
+float coat(vec3 colour) { return uintBitsToFloat(packUnorm4x8(vec4(colour, 0.5))); }           // the half keeps it an ordinary number
+int byte_of(float v) { return int(v * 255.0 + 0.5); }
+// How much light goes on through this cell, and in what colour. w: 0 opaque .. 1 clear.
+vec4 passes(ivec2 p) {
+	if (push.loose != 0) { float a = texelFetch(pieces, p, 0).r; if (a > 0.7) return vec4(0.0); if (a > 0.02) return vec4(0.72, 0.94, 0.96, 0.8); }
+	vec3 c = texelFetch(cells, p, 0).rgb; int m = byte_of(c.r) | (byte_of(c.b) << 8); if (m == 0) return vec4(1.0);
+	float kind = texelFetch(shading, ivec2(m, 0), 0).a; vec4 tint = texelFetch(shading, ivec2(m, 3), 0);
+	if (kind < 0.45) return vec4(1.0);                                     // flame and gas are lit, not in the way
+	if (m == 325) { float open = c.g; return float((p.x + p.y) & 3) < open * 4.0 - 0.6 ? vec4(1.0) : vec4(0.0); }  // slats: bars of light as they turn
+	if (m == 326) return vec4(tint.rgb, max(tint.a * (1.0 - c.g * 1.1), 0.0));
+	if (kind < 0.6) return vec4(mix(tint.rgb, vec3(1.0), 0.94), 1.0);      // liquid takes its colour slowly
+	if (kind > 0.92 && kind < 0.98) return vec4(tint.rgb, 0.86);           // leaves
+	return vec4(tint.rgb, tint.a);
+}
+void main() {
+	int slot = int(gl_GlobalInvocationID.y), bin = int(gl_GlobalInvocationID.x);
+	if (slot >= int(lights.count.x) || bin >= push.bins) return;
+	vec4 a = lights.row[slot * 4], b = lights.row[slot * 4 + 1];
+	vec2 way, from; float reach, start = 0.0;
+	if (a.w < -0.5) {
+		// Bolted to something: with nothing firm left beside it, the lamp is out.
+		bool held = false; ivec2 at = ivec2(floor(a.xy));
+		for (int y = -3; y <= 3 && !held; ++y) for (int x = -3; x <= 3; ++x) { ivec2 p = clamp(at + ivec2(x, y), ivec2(0), push.world - 1); vec3 c = texelFetch(cells, p, 0).rgb; if (texelFetch(shading, ivec2(byte_of(c.r) | (byte_of(c.b) << 8), 0), 0).a > 0.97) { held = true; break; } }
+		if (!held) { imageStore(map, ivec2(bin, slot), vec4(-1.0e4, FAR, 0.0, 0.0)); return; }
+	}
+	if (a.w > 0.5) {
+		way = b.xy; vec2 across = vec2(-way.y, way.x); from = across * (a.x + (float(bin) + 0.5) * a.y);
+		// Where this ray enters and leaves the World.
+		vec2 inv = 1.0 / vec2(abs(way.x) < 1.0e-5 ? 1.0e-5 : way.x, abs(way.y) < 1.0e-5 ? 1.0e-5 : way.y);
+		vec2 t0 = -from * inv, t1 = (vec2(push.world) - from) * inv; start = max(min(t0.x, t1.x), min(t0.y, t1.y)); reach = min(max(t0.x, t1.x), max(t0.y, t1.y));
+		if (reach <= start) { imageStore(map, ivec2(bin, slot), vec4(FAR, FAR, 0.0, 0.0)); return; }
+	} else {
+		float angle = ((float(bin) + 0.5) / float(push.bins) - 0.5) * 6.2831853; way = vec2(cos(angle), sin(angle)); from = a.xy; reach = a.z;
+		if (b.z > -1.5 && dot(way, b.xy) < b.z - 0.12) { imageStore(map, ivec2(bin, slot), vec4(0.0, FAR, 0.0, 0.0)); return; }     // outside its cone
+	}
+	// A lamp may sit in its own housing, and a sky behind the canvas frame: neither blocks it.
+	bool housed = true; float housing = start + (a.w > 0.5 ? 26.0 : 7.0), pane = FAR; vec3 through = vec3(1.0); ivec2 last = ivec2(-1); bool in_pane = false;
+	vec3 clear = vec3(1.0); float before = FAR;                              // as it was before the cell that stops it
+	for (float t = start + 0.4; t < reach; t += 0.72) {
+		ivec2 p = ivec2(floor(from + way * t)); if (p == last) continue; last = p;
+		if (any(lessThan(p, ivec2(0))) || any(greaterThanEqual(p, push.world))) { if (a.w > 0.5) continue; break; }
+		vec4 let_on = passes(p);
+		if (housed) { if (let_on.a > 0.9) housed = false; else if (t < housing) continue; else housed = false; }
+		if (let_on.a >= 0.999 && all(greaterThan(let_on.rgb, vec3(0.999)))) { in_pane = false; continue; }
+		if (pane == FAR) pane = t;
+		// A pane costs its colour once, however thick it is drawn, and a little more with depth.
+		through *= in_pane || let_on.a >= 0.999 ? mix(vec3(1.0), let_on.rgb, 0.05) : mix(vec3(0.0), let_on.rgb, clamp(let_on.a * 1.15, 0.0, 1.0));
+		in_pane = let_on.a < 0.999;
+		if (let_on.a < 0.08 || max(through.r, max(through.g, through.b)) < 0.05) { imageStore(map, ivec2(bin, slot), vec4(t, min(before, t), coat(clear), 0.0)); return; }
+		clear = through; before = pane;
+	}
+	imageStore(map, ivec2(bin, slot), vec4(FAR, pane, coat(through), 0.0));
+}

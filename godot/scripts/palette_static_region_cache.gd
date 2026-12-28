@@ -8,7 +8,7 @@ const Domain = preload("res://scripts/palette_material_domain_variant.gd")
 const Appearance = preload("res://scripts/material_appearance_lut.gd")
 const PROGRAM_SIZE := Vector2i(Appearance.PROGRAM_WIDTH, Appearance.PROGRAM_HEIGHT)
 const ATLAS_SIZE := Vector2(Appearance.ATLAS_WIDTH, Appearance.ATLAS_HEIGHT)
-const PROGRAM_SHA256 := "57b6be6e0af69d8a63f624d3c66f98dedc3b2272065fe6f324523194a2be6c31"
+const PROGRAM_SHA256 := "781d55a932f9eff664978e1ea6a8beb595ee713c05d24e90f601a19f7209163f"
 const MAX_LOGICAL := Vector2i(1024, 512)
 const HALO := 8
 # These inputs only select final raster coordinates, or are unused after the

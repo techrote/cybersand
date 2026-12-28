@@ -42,6 +42,17 @@ var _dynamic_roster: bool = false
 var _roster_revision: int = 0
 var roster_shape_capacity: int = MemberRoster.MAX_SHAPES
 var _geometry_revisions: Dictionary = {}
+# In how many checks every member's shapes are read back once. What changed is always read.
+# One: all of them, every time.
+var roster_rounds: int = 1
+var _roster_round: int = 0
+
+
+func next_roster_round() -> int:
+	_roster_round = (_roster_round + 1) % maxi(1,roster_rounds)
+	return _roster_round
+
+
 var _member_configurations: Dictionary = {}
 var _cohort_fault: String = ""
 var _cohort_sampling: bool = false

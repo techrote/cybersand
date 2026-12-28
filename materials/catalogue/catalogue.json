@@ -4,7 +4,7 @@
   "scope": "current-shadow",
   "native": {
     "identity": {
-      "allocated_slots": 318,
+      "allocated_slots": 329,
       "reserved_ids": [
         10
       ],
@@ -7330,6 +7330,259 @@
         "accepts_density_exchange": false,
         "lateral_flow": 0,
         "viscosity_index": 0
+      },
+      {
+        "id": 318,
+        "name": "lava-crust",
+        "state": 1,
+        "density": 2550,
+        "rgba": [
+          104,
+          70,
+          62,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 60,
+        "initial_state_b": 220,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 319,
+        "name": "cladding-panel",
+        "state": 1,
+        "density": 1450,
+        "rgba": [
+          92,
+          112,
+          124,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 320,
+        "name": "cladding-core",
+        "state": 1,
+        "density": 420,
+        "rgba": [
+          196,
+          160,
+          92,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 321,
+        "name": "ladle-lining",
+        "state": 1,
+        "density": 2850,
+        "rgba": [
+          142,
+          116,
+          100,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 322,
+        "name": "enamel-steel",
+        "state": 1,
+        "density": 6900,
+        "rgba": [
+          88,
+          142,
+          136,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 323,
+        "name": "condenser-fin",
+        "state": 1,
+        "density": 5200,
+        "rgba": [
+          150,
+          168,
+          176,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 324,
+        "name": "lagged-pipe",
+        "state": 1,
+        "density": 3300,
+        "rgba": [
+          170,
+          158,
+          132,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 325,
+        "name": "powered-louvre",
+        "state": 1,
+        "density": 3900,
+        "rgba": [
+          70,
+          84,
+          98,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 326,
+        "name": "shade-glass",
+        "state": 1,
+        "density": 2480,
+        "rgba": [
+          150,
+          190,
+          196,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 327,
+        "name": "sentry-plate",
+        "state": 1,
+        "density": 4300,
+        "rgba": [
+          84,
+          104,
+          98,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 0,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
+      },
+      {
+        "id": 328,
+        "name": "sentry-tripped",
+        "state": 1,
+        "density": 4300,
+        "rgba": [
+          222,
+          72,
+          52,
+          255
+        ],
+        "movable": false,
+        "valid": true,
+        "current_rule_available": true,
+        "kernel": 34,
+        "initial_state_a": 255,
+        "initial_state_b": 0,
+        "maximum_write_radius": 1,
+        "density_motion": 0,
+        "accepts_density_exchange": false,
+        "lateral_flow": 0,
+        "viscosity_index": 0
       }
     ],
     "capabilities": [
@@ -10197,99 +10450,99 @@
       },
       {
         "id": 318,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 319,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 320,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 321,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 322,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 323,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 324,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 325,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 326,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 327,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
       },
       {
         "id": 328,
-        "valid": false,
-        "current_rule": false,
-        "hard_surface": false,
+        "valid": true,
+        "current_rule": true,
+        "hard_surface": true,
         "granular_support": false,
         "free_leveling_liquid": false,
         "pair_participant": false
@@ -12069,7 +12322,7 @@
       },
       {
         "id": 31,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 32,
@@ -12085,7 +12338,7 @@
       },
       {
         "id": 35,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 36,
@@ -12105,19 +12358,19 @@
       },
       {
         "id": 40,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 41,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 42,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 43,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 44,
@@ -12137,15 +12390,15 @@
       },
       {
         "id": 48,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 49,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 50,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 51,
@@ -12165,7 +12418,7 @@
       },
       {
         "id": 55,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 56,
@@ -12173,11 +12426,11 @@
       },
       {
         "id": 57,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 58,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 59,
@@ -12189,19 +12442,19 @@
       },
       {
         "id": 61,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 62,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 63,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 64,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 65,
@@ -12217,7 +12470,7 @@
       },
       {
         "id": 68,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 69,
@@ -12225,7 +12478,7 @@
       },
       {
         "id": 70,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 71,
@@ -12233,7 +12486,7 @@
       },
       {
         "id": 72,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 73,
@@ -12361,7 +12614,7 @@
       },
       {
         "id": 104,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 105,
@@ -12425,11 +12678,11 @@
       },
       {
         "id": 120,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 121,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 122,
@@ -13217,47 +13470,47 @@
       },
       {
         "id": 318,
-        "visual_state_source": 0
+        "visual_state_source": 2
       },
       {
         "id": 319,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 320,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 321,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 322,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 323,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 324,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 325,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 326,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 327,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 328,
-        "visual_state_source": 0
+        "visual_state_source": 1
       },
       {
         "id": 329,
@@ -14059,19 +14312,19 @@
       "pairs": [
         {
           "legacy_slot": 0,
-          "id": "int.pair.lava-water.quench.v1",
+          "id": "int.pair.lava-water.crust.v2",
           "channels": 69,
           "trigger": 0,
           "match": 1,
           "first": 8,
           "second": 3,
-          "first_product": 13,
+          "first_product": 318,
           "second_product": 22,
           "probability": 255,
           "accounting": "replace both participants; preserve role-specific products",
           "revalidation_tags": 5,
-          "version": 1,
-          "supersedes": "",
+          "version": 2,
+          "supersedes": "int.pair.lava-water.quench.v1",
           "tuning_pass_id": "int.pass.current-oracle"
         },
         {

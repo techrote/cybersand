@@ -52,48 +52,48 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::StateB, // metal charge
         VisualStateSource::StateA,   // rust
         VisualStateSource::StateA, // cement cure remaining
-        VisualStateSource::Zero,   // concrete
+        VisualStateSource::StateA,   // concrete etch
         VisualStateSource::Zero,   // toxic sludge
         VisualStateSource::Zero,   // mercury
         VisualStateSource::StateA, // spark lifetime
-        VisualStateSource::Zero,   // glass
+        VisualStateSource::StateA,   // glass etch
         VisualStateSource::StateA, // molten glass heat/cooling
         VisualStateSource::StateA, // foam lifetime
         VisualStateSource::Zero,   // limestone block
         VisualStateSource::Zero,   // sandstone block
-        VisualStateSource::Zero,   // granite block
-        VisualStateSource::Zero,   // cobblestone
-        VisualStateSource::Zero,   // mossy cobblestone
-        VisualStateSource::Zero,   // red brick
+        VisualStateSource::StateA,   // granite block etch
+        VisualStateSource::StateA,   // cobblestone etch
+        VisualStateSource::StateA,   // mossy cobblestone etch
+        VisualStateSource::StateA,   // red brick etch
         VisualStateSource::Zero,   // lime plaster
         VisualStateSource::Zero,   // wattle and daub
         VisualStateSource::StateB, // oak timber burn progress
         VisualStateSource::StateB, // thatch burn progress
-        VisualStateSource::Zero,   // terracotta tile
-        VisualStateSource::Zero,   // slate
-        VisualStateSource::Zero,   // wrought iron
+        VisualStateSource::StateA,   // terracotta tile etch
+        VisualStateSource::StateA,   // slate etch
+        VisualStateSource::StateA,   // wrought iron etch
         VisualStateSource::Zero,   // lead sheet
         VisualStateSource::Zero,   // bronze
         VisualStateSource::Zero,   // copper
         VisualStateSource::Zero,   // verdigris copper
-        VisualStateSource::Zero,   // stained glass
+        VisualStateSource::StateA,   // stained glass etch
         VisualStateSource::Zero,   // packed earth
-        VisualStateSource::Zero,   // industrial brick
-        VisualStateSource::Zero,   // reinforced concrete
+        VisualStateSource::StateA,   // industrial brick etch
+        VisualStateSource::StateA,   // reinforced concrete etch
         VisualStateSource::Zero,   // asphalt
         VisualStateSource::Zero,   // wet asphalt
-        VisualStateSource::Zero,   // wet cobblestone
-        VisualStateSource::Zero,   // steel plate
-        VisualStateSource::Zero,   // painted steel
-        VisualStateSource::Zero,   // corrugated steel
+        VisualStateSource::StateA,   // wet cobblestone etch
+        VisualStateSource::StateA,   // steel plate etch
+        VisualStateSource::StateA,   // painted steel etch
+        VisualStateSource::StateA,   // corrugated steel etch
         VisualStateSource::Zero,   // rusted steel
         VisualStateSource::Zero,   // steel grating
         VisualStateSource::Zero,   // chainlink
-        VisualStateSource::Zero,   // steel pipe
+        VisualStateSource::StateA,   // steel pipe etch
         VisualStateSource::Zero,   // copper pipe
-        VisualStateSource::Zero,   // ceramic tile
+        VisualStateSource::StateA,   // ceramic tile etch
         VisualStateSource::Zero,   // chemical glass
-        VisualStateSource::Zero,   // dark glass
+        VisualStateSource::StateA,   // dark glass etch
         VisualStateSource::Zero,   // rubber
         VisualStateSource::Zero,   // cable bundle
         VisualStateSource::Zero,   // insulation
@@ -125,7 +125,7 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::Zero,   // obsidian
         VisualStateSource::Zero,   // adobe brick
         VisualStateSource::Zero,   // raw clay
-        VisualStateSource::Zero,   // firebrick
+        VisualStateSource::StateA,   // firebrick etch
         VisualStateSource::Zero,   // packed snow
         VisualStateSource::Zero,   // rock salt block
         VisualStateSource::Zero,   // gypsum board
@@ -141,8 +141,8 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::Zero,   // bare iron plate
         VisualStateSource::Zero,   // gold leaf
         VisualStateSource::Zero,   // brass panel
-        VisualStateSource::Zero,   // glass block
-        VisualStateSource::Zero,   // frosted glass
+        VisualStateSource::StateA,   // glass block etch
+        VisualStateSource::StateA,   // frosted glass etch
         VisualStateSource::Zero,   // quartz crystal
         VisualStateSource::Zero,   // uranium glass
         VisualStateSource::Zero,   // sugar glass
@@ -339,6 +339,17 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::StateA, // retained-glass
         VisualStateSource::StateA, // bare-mesh
         VisualStateSource::StateA, // cable-core
+        VisualStateSource::StateB, // lava-crust heat
+        VisualStateSource::StateA, // cladding-panel
+        VisualStateSource::StateA, // cladding-core
+        VisualStateSource::StateA, // ladle-lining
+        VisualStateSource::StateA, // enamel-steel
+        VisualStateSource::StateA, // condenser-fin
+        VisualStateSource::StateA, // lagged-pipe
+        VisualStateSource::StateA, // powered-louvre
+        VisualStateSource::StateA, // shade-glass
+        VisualStateSource::StateA, // sentry-plate
+        VisualStateSource::StateA, // sentry-tripped
     }};
 
 [[nodiscard]] constexpr std::uint8_t project_visual_state(

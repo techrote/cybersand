@@ -63,7 +63,11 @@ case M::BloomSteel: return wet() ? convert(M::BareIron) : near(M::Coal) && hot()
 
 // Sorting apertures never synthesize material on an empty or blocked port.
 case M::SmokeBaffle: return rising(M::Smoke, true, M::Smoke);
-case M::SteamTrap: return below == M::Steam && fresh(x,y+1,M::Water);
+case M::SteamTrap: {
+    if (below != M::Steam) return false;
+    const auto water = carried_water(x,y+1);
+    return put(x, y+1, water != 0U ? M::Water : M::Empty, water);
+}
 case M::SaltScreen: return rising(M::Salt, false, M::Salt);
 case M::CulletChute: return rising(M::Cullet, false, M::Cullet);
 case M::FilingsGrate: return rising(M::AlloyFilings, false, M::AlloyFilings);

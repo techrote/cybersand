@@ -4,14 +4,19 @@ status: Current
 document-kind: runbook
 scope: Native inspection, isolated authoring and bounded current-World audition; admitted UI versus original candidate evidence
 canonical-for: [materials-lab-v1-ui, materials-lab-candidate-presets, materials-lab-native-experiments]
-last-reviewed: 2026-12-27
+last-reviewed: 2026-12-28
 related-documents: [../MATERIAL_LAB.md, material-catalogue-shadow.md, microscenario-reference-pack.md, ../architecture/material-authoring-catalogue-plan.md, ../systems/intermaterial-interactions.md, ../audits/2026-11-11-materials-lab-v1.md]
 ---
 
 # Materials Lab v1
 
-**Building envelopes, 27 December 2026.** The [318-slot catalogue](../audits/2026-12-27-envelope-source-transition.md)
-uses 310 for Blast Laminate. Use the [six current presets](../../materials/catalogue/fixtures/envelope-27).
+**Reaction stock, 28 December 2026.** The [329-slot catalogue](../audits/2026-12-28-reaction-source-transition.md)
+uses 318 for Lava Crust. Use the [six current presets](../../materials/catalogue/fixtures/reaction-28).
+The isolated powder uses slot 329. Lava and Water now make crust under a new rule name, so the
+quench preset names that rule and product. A preset that names the old rule is refused.
+
+**Historical building envelopes, 27 December 2026.** The [318-slot catalogue](../audits/2026-12-27-envelope-source-transition.md)
+uses 310 for Blast Laminate. See the [six envelope presets](../../materials/catalogue/fixtures/envelope-27).
 The isolated powder uses slot 318. The kiln presets retain their original
 IDs and digests and refuse cross-catalogue imports.
 

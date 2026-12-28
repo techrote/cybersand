@@ -26,13 +26,29 @@
 
         case RuleKernel::Steam: {
             const auto lifetime = state_a(x, y);
-            if (lifetime <= 1U) {
-                return write_kernel_cell(x, y, Material::Water,
-                                  config_.water_experiment_policy.maximum(), 0, effects);
+            bool changed = false;
+            if (lifecycle_due) {
+                material_lifecycle::SteamAround around;
+                for (const auto offset : kMooreNeighbours) {
+                    const auto near = cursor.visible(x + offset.x, y + offset.y);
+                    if (near == Material::Empty) ++around.open;
+                    else if (is_hot(near)) around.hot = true;
+                    else if (MaterialRules::is_hard_surface(near) || near == Material::Water)
+                        around.cold += near == Material::Ice || near == Material::PackedSnow ||
+                            near == Material::ChillStone || near == Material::CondenserFin ? 2U : 1U;
+                }
+                const auto step = material_lifecycle::steam_step(around);
+                if (step != 0U && lifetime <= step) {
+                    // It comes down as the Water it was boiled from, or not at all.
+                    const auto water = carried_water(x, y);
+                    const bool returns = water != 0U && deterministic_random(x, y, 220U) < material_lifecycle::steam_return(around);
+                    return write_kernel_cell(x, y, returns ? Material::Water : Material::Empty,
+                                             returns ? water : std::uint16_t{0}, 0, effects);
+                }
+                changed = write_kernel_cell(x, y, Material::Steam,
+                    static_cast<std::uint16_t>(lifetime - std::min<unsigned>(step, lifetime)), state_b(x, y), effects);
             }
-            bool changed = write_kernel_cell(x, y, Material::Steam,
-                                      static_cast<std::uint8_t>(lifetime - 1U), 0,
-                                      effects);
+            keep_cell_active(x, y, effects);
             if (try_move(material, x, y, x, y - 1, true, effects)) return true;
             if (try_move(material, x, y, x + direction, y - 1, true, effects)) return true;
             if (try_move(material, x, y, x - direction, y - 1, true, effects)) return true;
@@ -57,13 +73,13 @@
             bool changed = false;
             if (slow_lifecycle_due) {
                 const auto lifetime = state_a(x, y);
-                std::uint8_t smoke_neighbours = 0;
+                std::uint8_t open_neighbours = 0;
                 for (const auto offset : kMooreNeighbours) {
-                    smoke_neighbours += static_cast<std::uint8_t>(
-                        cursor.visible(x + offset.x, y + offset.y) == Material::Smoke);
+                    open_neighbours += static_cast<std::uint8_t>(
+                        cursor.visible(x + offset.x, y + offset.y) == Material::Empty);
                 }
                 const auto step = material_lifecycle::smoke_lifetime(
-                    material, lifetime, smoke_neighbours, true);
+                    material, lifetime, open_neighbours, true, material_lifecycle::smoke_parts(tick_index_, x, y));
                 if (step.material == Material::Empty) {
                     return write_kernel_cell(x, y, step.material, step.state_a,
                                              step.state_b, effects);
@@ -147,9 +163,14 @@
                 })) return changed;
             const auto drift = kMooreNeighbours[static_cast<std::size_t>(
                 deterministic_random(x, y, 11U) % kMooreNeighbours.size())];
-            if (drift.y <= 0 && cursor.visible(x + drift.x, y + drift.y) == Material::Empty) {
-                move_cell(x, y, x + drift.x, y + drift.y, false, effects);
-                return true;
+            if (drift.y <= 0) {
+                // A flame climbs through its own smoke and changes places with it, so a
+                // front stays ragged and joined up instead of piling under a lid of soot.
+                const auto ahead = cursor.visible(x + drift.x, y + drift.y);
+                if (ahead == Material::Empty || (drift.y < 0 && ahead == Material::Smoke)) {
+                    move_cell(x, y, x + drift.x, y + drift.y, ahead == Material::Smoke, effects);
+                    return true;
+                }
             }
             return changed;
         }
@@ -482,8 +503,9 @@
                     return changed;
                 }
                 const auto cooled = state_a(x, y) + rate;
+                // It skins over where it lies, still glowing underneath.
                 if (cooled >= 160U)
-                    return write_kernel_cell(x, y, Material::GraniteBlock, 0, 0, effects);
+                    return write_kernel_cell(x, y, Material::LavaCrust, 0, 160, effects);
                 return write_kernel_cell(x, y, material, static_cast<std::uint16_t>(cooled), 0, effects);
             }
             // A spill covered by fresh melt heats back up. Never debit a neighbour.
@@ -524,13 +546,11 @@
                     object_shard_mutations_->stage_acid(x,y,tick_index_,direction_index);
                 return false;
             }
-            if (deterministic_random(x, y, 41U) > material_lifecycle::corrosion(target).threshold)
-                return false;
-            const auto remaining=material_lifecycle::acid_remaining(strength, target);
-            bool changed = write_kernel_cell(target_x, target_y, Material::Empty, 0, 0, effects);
-            changed = write_kernel_cell(x, y, remaining == 0U ? Material::Empty : Material::Acid,
-                                 remaining, 0, effects) ||
-                      changed;
+            const auto bite = material_lifecycle::acid_bite(target, state_a(target_x, target_y), state_b(target_x, target_y),
+                strength, deterministic_random(x, y, 41U), deterministic_random(x, y, 42U));
+            if (!bite.accepted) return false;
+            bool changed = write_kernel_cell(target_x, target_y, bite.target, bite.target_a, bite.target_b, effects);
+            changed = write_kernel_cell(x, y, bite.acid, bite.acid_a, 0, effects) || changed;
             return changed;
         }
 

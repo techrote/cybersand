@@ -4,7 +4,7 @@ status: Current
 document-kind: design
 scope: Accepted main LCB-001 native construction contract — immutable final tuples, explicit Water normalization, prepared World ownership, typed native outcomes, native run and attempt receipts, exact quantity aggregates, physical hash/CYPS2 and source-matched Windows/Linux acceptance; application-host proof and downstream family work remain open
 canonical-for: [liquid-prepared-setup, liquid-native-run-receipt, liquid-quantity-accounting]
-last-reviewed: 2026-12-27
+last-reviewed: 2026-12-28
 related-documents: [liquid-solver-family-policy.md, pressure-flow-v1.md, liquid-state-transition-matrix.md, lcb-pressure-inertial-handoff.md, shared-workbench-authoring-data.md, ../operations/lcb-water-comparison-and-fixtures.md, ../operations/lcb-manual-comparison-ux.md, ../operations/current-and-historical-validation.md, ../reference/status-and-roadmap.md]
 ---
 
@@ -954,6 +954,15 @@ The receipt fixtures are `controlled_native_scope`, `exploratory`,
 `caller_claims`, `selected_region`, `pressure_state_extension`,
 `normalized_bound` and `refused_attempt`. The four physical hashes are explicitly
 measured fixture facts, not independent verification of native physics.
+
+The [reaction stock vectors](../reference/liquid-run-receipt-reaction28-vectors.json)
+advance the oracle to schema 10 for the 329-slot catalogue on 28 December
+2026. The native receipt remains v1. At source
+7318f9b5c98c4df4a1c02ba3f6d24851d5903c5c, MSVC 19.44 with /O2 /MT
+and Linux GCC 13.3 with -O1 independently measured the four tick-zero
+fixtures and agree after LF normalization. The native receipt case
+passed 165 assertions with GCC. Earlier generations retain 63 frozen
+vectors, and the 318-slot policy is refused as stale.
 
 The [envelope stock vectors](../reference/liquid-run-receipt-envelope27-vectors.json)
 advance the oracle to schema 9 for the 318-slot catalogue on 27 December

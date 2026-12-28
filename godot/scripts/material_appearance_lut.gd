@@ -11,7 +11,7 @@ const ATLAS_WIDTH: int = 64
 const ATLAS_HEIGHT: int = 512
 const PROGRAM_WIDTH: int = 4
 const PROGRAM_HEIGHT: int = 512
-const MATERIAL_COUNT: int = 318
+const MATERIAL_COUNT: int = 329
 
 # Texel 3 alpha stores one integer presentation-only flair class. The shader
 # uses it to select a bounded, texture-free procedural finish; zero remains the
@@ -395,6 +395,17 @@ const BASE_RGBA8: Array[int] = [
 	0xBCD4D0FF, # 315 retained-glass
 	0xA65742FF, # 316 bare-mesh
 	0xEC864BFF, # 317 cable-core
+	0x68463EFF, # 318 lava-crust
+	0x5C707CFF, # 319 cladding-panel
+	0xC4A05CFF, # 320 cladding-core
+	0x8E7464FF, # 321 ladle-lining
+	0x588E88FF, # 322 enamel-steel
+	0x96A8B0FF, # 323 condenser-fin
+	0xAA9E84FF, # 324 lagged-pipe
+	0x465462FF, # 325 powered-louvre
+	0x96BEC4FF, # 326 shade-glass
+	0x546862FF, # 327 sentry-plate
+	0xDE4834FF, # 328 sentry-tripped
 ]
 
 # Fractional value range around each canonical colour. These are appearance
@@ -438,6 +449,7 @@ const VALUE_VARIATION: Array[float] = [
 	0.047, 0.052, 0.041, 0.055, 0.050, 0.042, 0.026, 0.064,
 	0.085, 0.064, 0.12, 0.061, 0.073, 0.067, 0.049, 0.094,
 	0.023, 0.084, 0.044, 0.072, 0.050, 0.069, 0.088, 0.045,
+	0.090, 0.050, 0.110, 0.080, 0.040, 0.050, 0.070, 0.045, 0.020, 0.050, 0.040,
 ]
 
 
@@ -657,6 +669,11 @@ static func create_program_image() -> Image:
 	_set_program_row(program, 127, Color(0.0, 0.0, 0.0, 0.0), Vector2(0.0, 1.0),
 		Vector2(0.78, 0.78), Vector2(1.0, 1.0), Vector2(0.20, 0.20),
 		Color(0.18, 1.05, 0.70, 0.0)) # phosphor afterglow
+
+	# Acid etches these before it takes them: darker, pitted, stained by what it ate.
+	for family: Array in [[[31,40,41,42,43,48,49,57,58,61,70,104],Color(0.36,0.37,0.24,0.42),0.62],[[35,55,72,120,121],Color(0.72,0.80,0.70,0.55),0.86],[[50,62,63,64,68],Color(0.42,0.24,0.10,0.60),0.66]]:
+		for etched: int in family[0]:
+			_set_program_row(program, etched, family[1], Vector2(0.25,0.75), Vector2(1.0,family[2]), Vector2(1.0,1.0), Vector2(0.0,0.0), Color(0.0,0.0,0.0,0.0))
 
 	# Flair assignment changes only texel 3 alpha, preserving the condition and
 	# emission profiles above. Each branch is constant-bounded and performs no

@@ -12,7 +12,7 @@ const FOLDER := "res://data/exemplar_maps"
 const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 # Curated maps choose their own starting physics. Ordinary editable starts and
 # Again still use the live Breakable choice. Never infer a mode from a title.
-const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5",
+const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl"]
 const MAPS := [
@@ -37,6 +37,10 @@ const MAPS := [
 	["stress3","The Last City 3 · ObjectShard stress test","3072 × 1536, seven tall towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
 	["stress4","The Last City 4 · ObjectShard stress test","4096 × 1536, ten towers. Made to come down all at once: turn Breakable on and take the legs off everything."],
 	["stress5","The Last City 5 · ObjectShard stress test","4096 × 2048, ten towers and the largest canvas there is. Made to come down all at once: turn Breakable on and take the legs off everything."],
+	["acidfall","The Last City 5 · acid cascade","The two green rooftop domes hold 33,216 cells of Acid. Press P with Breakable on and watch it eat down through both towers."],
+	["quenchbay","Caldera Works · quench bay","Two water tanks over the melt. Blast the orange plug at 1220,822 with radius 6 for a splash, or 1331,823 for a long pour. Then break the crust."],
+	["shutter","Meridian XL · projector and shutter","A shutter hangs in a cyan beam. Blast its orange hanger at 1804,573 with radius 4. The warm lamp beyond it stays as it is."],
+	["shelterlit","Last Shelter · night watch","The old shelter by its own lamps: daylight down the sinkhole, an emergency strip in the broken cells, water light on the cavern roof."],
 	["arsenal","The Arsenal · breakable","A mountain with a weapons works inside it: foundry, assembly line, laboratory tower, a rail range on the ridge and three rockets in the rock. Best with Lighting on."],
 	["hydrofarm","The Hydrofarm Bunkers · breakable","Four levels of glowing raceways under a dead hill, a lift shaft through the middle, and a reservoir behind one wall. Best with Lighting on."],
 	["smartlab","The Smart-Material Lab · breakable","A white tower round a glass atrium with something hung in the middle of it. Test ranges, clean rooms and four sealed vaults. Best with Lighting on."],
@@ -58,8 +62,61 @@ const MAPS := [
 	["nullgarden","Null Garden · Afterimage","Run, slide and bullet-jump through a flooded biology lab that comes apart behind you."],
 ]
 
+## A variant is a stock map with some closed vessels filled, some rectangles stamped on it and lights and
+## backdrops of its own, kept as those alone. The stock file is read and never written; the result is an
+## ordinary editable start of its own name. See tools/exemplar_maps/variants.py.
+static func _variant(row: Dictionary) -> Dictionary:
+	var base := str(row.get("based_on",""))
+	if not base.replace("-","_").is_valid_identifier() or int(row.get("version",0)) != 1 or not row.get("fills",[]) is Array or not row.get("stamps",[]) is Array: return {"error":"That map variant is missing or from another version."}
+	var map := read(base)
+	if map.has("error"): return map
+	var extent := Vector2i(int(map.extent[0]),int(map.extent[1]))
+	var cells: PackedByteArray = map.baseline.cells
+	for stamp: Array in row.get("stamps",[]):
+		if stamp.size() != 5 or not CyberMaterialFinish.valid_value(int(stamp[4])): return {"error":"That map variant has a damaged stamp."}
+		var area := Rect2i(int(stamp[0]),int(stamp[1]),int(stamp[2]),int(stamp[3]))
+		if not area.has_area() or not Rect2i(Vector2i.ZERO,extent).encloses(area): return {"error":"That map variant stamps outside the map."}
+		var value := int(stamp[4])
+		for y: int in range(area.position.y,area.end.y):
+			for at: int in range((y*extent.x+area.position.x)*3,(y*extent.x+area.end.x)*3,3):
+				cells[at] = value & 255
+				cells[at+1] = (value >> 8) & 255
+				cells[at+2] = (value >> 16) & 255
+	for id: String in row.get("rear",{}):
+		if not map.planes.has(id): return {"error":"That map variant names an unknown layer."}
+		map.planes[id].append_array(row.rear[id])
+	for fill: Dictionary in row.get("fills",[]):
+		var material := int(fill.material)
+		if not preload("res://scripts/art_batch_plan.gd").valid_material(material): return {"error":"That map variant names an unknown material."}
+		var box := Rect2i(int(fill.bounds[0]),int(fill.bounds[1]),int(fill.bounds[2]),int(fill.bounds[3]))
+		if not Rect2i(Vector2i.ZERO,extent).encloses(box): return {"error":"That map variant's fill is outside the map."}
+		# The same four-way flood as the Fill tool, over empty cells. It must meet the vessel it was
+		# recorded in: a leak or a redrawn vessel is refused, not poured over the map.
+		var todo := PackedInt32Array([int(fill.at[1])*extent.x+int(fill.at[0])])
+		if not box.has_point(Vector2i(int(fill.at[0]),int(fill.at[1]))): return {"error":"That map variant's fill starts outside its vessel."}
+		var filled := 0
+		while not todo.is_empty():
+			var at := todo[-1]
+			todo.resize(todo.size()-1)
+			var byte := at*3
+			if cells[byte] != 0 or cells[byte+1] != 0: continue
+			if not box.has_point(Vector2i(at%extent.x,at/extent.x)): return {"error":"A vessel of that map variant no longer holds its fill."}
+			cells[byte] = material & 255
+			cells[byte+1] = material >> 8
+			filled += 1
+			for beside: int in [at-1,at+1,at-extent.x,at+extent.x]:
+				if beside >= 0 and beside*3 < cells.size() and cells[beside*3] == 0 and cells[beside*3+1] == 0: todo.append(beside)
+		if filled != int(fill.cells): return {"error":"A vessel of that map variant changed: %d cells, not the recorded %d." % [filled,int(fill.cells)]}
+	map.baseline.cells = cells
+	map.baseline.sha256 = preload("res://scripts/workbench_material_baseline.gd").GeneratedMaps.digest(cells)
+	map.cells = cells
+	for key: String in ["id","title","about","lights","backdrops","lighting","view","keep_walls"]: if row.has(key): map[key] = row[key]
+	return map
+
+
 static func read(id: String) -> Dictionary:
 	var row: Variant = JSON.parse_string(FileAccess.get_file_as_string(FOLDER.path_join(id+".json")))
+	if row is Dictionary and row.get("format") == "cybersand-exemplar-map-variant": return _variant(row)
 	if not row is Dictionary or row.get("format") != "cybersand-exemplar-map" or not Setup._integer(row.get("version"),1,2):
 		return {"error":"That map file is missing or from another version."}
 	if int(row.looks) > CyberMaterialFinish.VERSION: return {"error":"That map uses a newer material look catalogue."}
@@ -114,6 +171,7 @@ static func make(row: Dictionary, policy: PackedInt32Array) -> Dictionary:
 	document.presentation.enabled = true
 	if row.has("keep_walls"): document.presentation.keep_walls = row.keep_walls.duplicate(true)
 	document.presentation.parallax_strength = float(row.parallax)
+	for key: String in ["lights","backdrops"]: if row.has(key): document.presentation[key] = row[key].duplicate(true)
 	document.presentation.fog_strength = float(row.fog)
 	Document.FarBitmap.for_site(document,row.get("gen_places",{}))
 	# Dressing sits exactly on the Play grid, so rails and ladders stay with their floors.
@@ -141,7 +199,7 @@ static func asked(tree: SceneTree) -> String:
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--map="):
 			var id := argument.trim_prefix("--map=")
-			if MAPS.any(func(row: Array) -> bool: return str(row[0]) == id): return id
+			if MAPS.any(func(row: Array) -> bool: return str(row[0]) == id) or (id.begins_with("sheet-") and id.is_valid_filename() and FileAccess.file_exists(FOLDER.path_join(id+".json"))): return id      # a sample sheet put there by hand
 	return ""
 
 static func open(wb: Control, id: String) -> bool:

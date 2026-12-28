@@ -67,7 +67,7 @@ void assert_policy_domain(const LiquidSolverPolicy& policy) {
     constexpr std::string_view catalogue = district_successor::kCatalogue;
     constexpr std::string_view capability = district_successor::kCapability;
     constexpr std::string_view identity = district_successor::kPolicyHash;
-    require(liquid_policy_catalogue::kMaterialDescriptorCount == 318,
+    require(liquid_policy_catalogue::kMaterialDescriptorCount == 329,
             "cumulative material catalogue descriptor identity changed");
 #endif
     require(policy.policy_version() == 1 && policy.assignments().size() == count,
@@ -456,10 +456,14 @@ void shared_decisions_match_actual_stationary_world() {
     require(offer_fire(Material::Wood, 1, 0, 0, true).dries && !offer_fire(Material::Wood, 1, 0, 0, true).lights &&
             offer_fire(Material::Wood, 211, 0, 0).lights && with_damp(211, kDouse) == 211 && with_damp(0, kDouse) == kDouse,
             "damp is a bounded refusal and never rewrites an older opaque payload");
-    const auto sparse = smoke_lifetime(Material::Smoke, 2, 4, true);
-    const auto crowded = smoke_lifetime(Material::Smoke, 2, 5, true);
-    require(sparse.material == Material::Smoke && sparse.state_a == 1 &&
-            crowded.material == Material::Empty, "Smoke crowding threshold changed");
+    const auto held = smoke_lifetime(Material::Smoke, 100, 0, true);
+    const auto rim = smoke_lifetime(Material::Smoke, 100, 4, true);
+    const auto wisp = smoke_lifetime(Material::Smoke, 100, 8, true);
+    require(held.state_a == 98 && rim.state_a == 95 && wisp.state_a == 91 &&
+            smoke_lifetime(Material::Smoke, 100, 0, true, true).state_a == 98 &&
+            smoke_lifetime(Material::Smoke, 100, 8, true, true).state_a == 82 &&
+            smoke_lifetime(Material::Smoke, 9, 8, true).material == Material::Empty,
+            "open air clears Smoke and a closed body of it holds");
     const auto pair = MaterialRules::pair_reaction(Material::Fire, Material::Water, 0);
     require(pair && pair->source_product == Material::Smoke && pair->target_product == Material::Steam,
             "shared source still uses the original oriented pair resolver");
@@ -500,6 +504,22 @@ void shared_decisions_match_actual_stationary_world() {
 #endif
 }
 
+struct ReactionLaw { std::size_t index; std::uint64_t tuples, fire, smoke, wood; };
+inline constexpr std::array<ReactionLaw, 12> kReactionLaw{{
+    {1, 17045126072081370770ULL, 4512, 8282, 1531},  // wood_emission_and_products
+    {3, 9947083777816795074ULL, 1, 160, 0},  // fire_expiry
+    {4, 1942979239869490156ULL, 0, 1895, 0},  // crowded_smoke
+    {5, 8335696925714641461ULL, 1, 96, 99},  // pair_precedence
+    {6, 4926443804272797872ULL, 4560, 8297, 1531},  // negative_logical_coordinates
+    {7, 288834751222692982ULL, 255, 266, 509},  // burn_across_epoch_wrap
+    {9, 13286517082442885496ULL, 4560, 8361, 1531},  // wood_emission_and_products
+    {11, 9947083777816795074ULL, 1, 160, 0},  // fire_expiry
+    {12, 15035876694093362217ULL, 0, 1914, 0},  // crowded_smoke
+    {13, 8335696925714641461ULL, 1, 96, 99},  // pair_precedence
+    {14, 5234073823786166971ULL, 4608, 8384, 1531},  // negative_logical_coordinates
+    {15, 288834751222692982ULL, 255, 266, 509},  // burn_across_epoch_wrap
+}};
+
 int main() {
     try {
         continuation_negative_controls();
@@ -527,6 +547,14 @@ int main() {
                     tuples = 17315634917500890ULL;
                 }
 #endif
+                // Fire now leaves a short, sooty Smoke, and Smoke thins at its open edges instead of ending at once
+                // (28 December 2026). Only fixtures with Fire or Smoke alight in them may differ.
+                for (const auto& row : kReactionLaw) if (row.index == index) {
+                    require(f.recipe != 0 && f.recipe != 2, "a fixture without live Fire or Smoke changed");
+                    require(r.fire_samples == row.fire && r.smoke_samples == row.smoke && r.wood_samples == row.wood,
+                            "Fire, Smoke or Wood population changed");
+                    tuples = row.tuples;
+                }
                 require(r.tuples == tuples, "World tuple/timing parity failed");
 #ifndef OBJECTSHARD_BASELINE_ORACLE
                 // The ledger includes both pages. Rows are (002 value, successor).

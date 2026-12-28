@@ -103,6 +103,7 @@ SOURCE_FILES = tuple(dict.fromkeys((
     "tools/material_catalogue/workshop_successor.py",
     "tools/material_catalogue/kiln_successor.py",
     "tools/material_catalogue/envelope_successor.py",
+    "tools/material_catalogue/reaction_successor.py",
     "native/src/world_compound_kernels.inc",
     *sorted(expansion_successor.inputs(compatibility)),
 )))

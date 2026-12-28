@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Stock IDs 254..317. Surface programs and descriptions for the PAINT shelf.
+# Stock IDs 254..328. Optional last entry: live colour, condition from, to, glow. Surface programs and descriptions for the PAINT shelf.
 const BASE := 254
 const ROWS := [
 	["Hydraulic Lime",0xd3ba8bff,1,"Water sets this joint to Concrete. Dry joints stay workable."], # 0
@@ -67,6 +67,17 @@ const ROWS := [
 	["Retained Glass",0xbcd4d0ff,6,"Cracked film holds a pane together. Fire or another blast frees Cullet."], # 61
 	["Bare Mesh",0xa65742ff,11,"A load-bearing steel tie. Brine eats exposed ties and leaves falling rust."], # 62
 	["Cable Core",0xec864bff,14,"Carry power up to 32 cells from a Spark or Metal. Wet, live cores short to filings."], # 63
+	["Lava Crust",0x68463eff,6,"The skin Water leaves on Lava. A splash makes a thin one, a steady pour a thick one. Break it to reach the melt. Fresh Lava on both sides melts it again.",[0xff5a1cff,40,235,0.75]], # 64
+	["Cladding Panel",0x5c707cff,29,"Insulated outer wall. One blast or a long fire strips the sheet and shows the core."], # 65
+	["Cladding Core",0xc4a05cff,11,"Foam behind a cladding sheet. Light, weak, and it takes fire.",[0xff8a30ff,20,200,0.35]], # 66
+	["Ladle Lining",0x8e7464ff,25,"Holds Lava for good. It soaks up heat, glows and gives it back slowly. Water on the hot face breaks it to dust.",[0xff6a24ff,60,255,0.6]], # 67
+	["Enamel Steel",0x588e88ff,28,"Acid cannot touch the enamel. A blast, or Water on it while hot, chips it to bare steel, which Acid eats."], # 68
+	["Condenser Fin",0x96a8b0ff,12,"Takes all the Water back out of Steam that touches it. Does nothing while it is beside fire."], # 69
+	["Lagged Pipe",0xaa9e84ff,32,"Wrapped steam pipe. Fire or a blast strips the lagging and leaves Steel Pipe."], # 70
+	["Powered Louvre",0x465462ff,12,"Slats that turn while powered. Shut they stop light; open they let a beam through in bars. Power runs along the row."], # 71
+	["Shade Glass",0x96bec4ff,16,"Clear while cold. Fire or hot lining beside it turns it dark, and it stops light until it cools."], # 72
+	["Sentry Plate",0x546862ff,13,"Trips for good on fire, Lava, Acid or a blast, then glows and powers what touches it."], # 73
+	["Sentry Plate, tripped",0xde4834ff,13,"A tripped Sentry Plate. A steady signal for lamps, shutters and louvres.",[0xff3a26ff,0,255,0.9]], # 74
 ]
 
 
@@ -84,3 +95,9 @@ static func write_surfaces(image: Image) -> void:
 		image.set_pixel(2,row,base.lightened(0.55))
 		image.set_pixel(3,row,Color(ROWS[index][2],6 if index >= 16 else 10,0.81,0.37))
 		image.set_pixel(4,row,Color(1,0,0,1))
+		if ROWS[index].size() > 4:
+			var live: Array = ROWS[index][4]
+			var shine := Color.hex(int(live[0]))
+			shine.a = float(live[3])
+			image.set_pixel(5,row,shine)
+			image.set_pixel(6,row,Color(float(live[1]),float(live[2]),0,1))

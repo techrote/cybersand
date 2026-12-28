@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Picker help for materials 198-317: what to try, what you should see, and what stops it.
+# Picker help for materials 198-328: what to try, what you should see, and what stops it.
 # Text follows native/src/world_expansion_kernels.inc; the newest controls also have native fixtures.
 const RECIPES: Dictionary = {
 	238: ["Wet a mortar joint and let it drain.","Damp blue joints cure into Concrete. Heat speeds drying.","Continuous water keeps the mortar workable."],
@@ -143,6 +143,6 @@ const RECIPES: Dictionary = {
 
 
 static func for_material(material_id: int) -> String:
-	if material_id >= 254 and material_id <= 317: return preload("res://scripts/workbench_stock.gd").help(material_id)
+	if material_id >= 254 and material_id <= 328: return preload("res://scripts/workbench_stock.gd").help(material_id)
 	var lines: Array = RECIPES.get(material_id,[])
 	return "" if lines.is_empty() else "Try: %s\nWatch: %s\nLimit: %s" % lines

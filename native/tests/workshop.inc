@@ -174,7 +174,7 @@ void workshop_id_width() {
     using M = Material;
     using namespace material_mechanical;
     static_assert(sizeof(Material) == 2 && sizeof(detail::PrecisionStorage) == 8);
-    static_assert(valid_material(317) && !valid_material(318) && !valid_material(65535));
+    static_assert(valid_material(328) && !valid_material(329) && !valid_material(65535));
     // Boiler Scale and Straw Bale occupy different pages from Empty and Water.
     // Every wide stock must enter a real World without wrapping into old rules.
     auto w = world();

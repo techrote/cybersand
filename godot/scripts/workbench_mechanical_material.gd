@@ -741,6 +741,12 @@ func set_intake(area: int, pieces: int = 0) -> void:
 # In how many turns the solver's answer for all of the ground is read back once.
 func set_terrain_rounds(turns: int) -> void:
 	_owner.terrain_rounds = maxi(1,turns)
+	_owner.roster_rounds = _owner.terrain_rounds
+
+
+# Loose pieces collide by a simplified outline, from the next one on. See outline_covers.
+func set_outline(on: bool) -> void:
+	_owner.outline_covers = on and _owner.served_covers and _world.has_method("outline_install")
 
 
 # Cells the search for loose parts may walk after each turn, instead of all of it in one.

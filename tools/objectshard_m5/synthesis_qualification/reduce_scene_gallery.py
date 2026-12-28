@@ -43,7 +43,7 @@ def census(values, width=256):
 
 
 def observe(row, catalogue_slots):
-    width = 512 if catalogue_slots == 318 else 256
+    width = 512 if catalogue_slots in (318, 329) else 256
     tick = integer(row["tick"], "native frontier", 1, 1 << 40)
     integer(row["physics_step"], "selected frontier", 0, 1 << 40)
     # Godot exposes RefCounted ObjectIDs through signed Variant integers. Keep
@@ -433,7 +433,7 @@ def acid_control(row, initial, final, slots):
     require(len(acid) == 3 and len({tuple(a["position"]) for a in acid}) == 3 and
             all(a["actual"]["owner"] == "World" and a["actual"]["material"] == 12 for a in acid),
             "Complete direct native Acid inventory missing")
-    if slots == 318:
+    if slots in (318, 329):
         # The three inlets are independent. A total alone could hide
         # a debit transferred to the steel bay that stayed intact.
         require(native_cells(row["reagent_readback"], 12) == {(99, 167), (243, 167), (387, 167)},
@@ -458,8 +458,8 @@ def reduce_report(report):
     require(report.get("canonical_405_matched_cases") == "NOT_RUN", "Gallery launders original trajectory qualification")
     catalogue = report["native_catalogue"]
     slots = integer(catalogue["allocated_slots"], "actual loaded catalogue allocation", 11, 318)
-    require(slots <= 256 or slots == 318, "Unregistered wide gallery catalogue")
-    width = 512 if slots == 318 else 256
+    require(slots <= 256 or slots in (318, 329), "Unregistered wide gallery catalogue")
+    width = 512 if slots in (318, 329) else 256
     require(catalogue["schema_version"] == 1 and len(catalogue["materials"]) == slots and
             [material["id"] for material in catalogue["materials"]] == list(range(slots)) and
             catalogue["materials"][10]["valid"] is False, "Actual loaded material identities or reserved slot changed")
@@ -501,7 +501,7 @@ def reduce_report(report):
             numerical_differences.extend({"scene": key, "phase": phase, **difference} for difference in observed["raw_motion_differences"])
         require(initial["identity"] not in worlds and initial["identity"] == final["identity"], "Gallery reused or replaced an active World")
         worlds.add(initial["identity"])
-        if slots == 318 and environment == "acid":
+        if slots in (318, 329) and environment == "acid":
             # Each cantilever has a 9x12 weight, a 7x7 arm and a three-cell neck.
             authored = {1: 3878, 7: 160, 43: 160, 62: 160}
         expected = [authored.get(i, 0) for i in range(width)]

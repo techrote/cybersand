@@ -64,7 +64,7 @@ func liquids() -> void:
 
 func works() -> void:
 	# Refused by name before anything is made of it, never bent into something near.
-	for bad: Array in [[["boiler-scale",82],"finish 82 does not belong to boiler-scale"],[318,"there is no material 318"],[4352,"there is no material 4352"],["boiler-skale","unknown material `boiler-skale`"]]:
+	for bad: Array in [[["boiler-scale",82],"finish 82 does not belong to boiler-scale"],[329,"there is no material 329"],[4352,"there is no material 4352"],["boiler-skale","unknown material `boiler-skale`"]]:
 		check(bad[1] in str(Places.generate(recipe(bad[0],"steel-plate","steel-plate")).get("error","")),"%s is refused / %s" % bad)
 	var old := recipe("steel-plate","steel-plate","steel-plate")
 	old.places["planner"] = 2

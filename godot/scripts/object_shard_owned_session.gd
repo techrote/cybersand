@@ -297,8 +297,9 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 					break
 			_hold_roster = false
 			if not refused.is_empty(): return refused
-			var together: Dictionary = _reconcile_material_members()
-			if not together.get("accepted",false): return together
+			if not _roster_later:
+				var together: Dictionary = _reconcile_material_members()
+				if not together.get("accepted",false): return together
 			for shard: Dictionary in batch:
 				if not _ack_material(shard,"GeometryInstalled"): return _material_hold("native_geometry_acknowledgement")
 			continue
@@ -1406,6 +1407,19 @@ var _reads_shapes: int = -1
 func _wake_near(gone: Array[Rect2], except: int = -1,
 		before := PackedInt32Array(), after := PackedInt32Array(), source := Transform2D.IDENTITY) -> void:
 	if _m5_enabled or (gone.is_empty() and before.is_empty()): return
+	if gone.is_empty() and _reads_lost():
+		var asleep: Array[RigidBody2D] = []
+		var boxes := PackedFloat32Array()
+		for id: Variant in _material_bodies:
+			var record: Dictionary = _material_bodies[id]
+			if int(id) == except or not record.active or not record.node.sleeping: continue
+			var pose: Transform2D = PhysicsServer2D.body_get_state(record.node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+			var box: Rect2 = (pose * Rect2(0,0,record.native.width,record.native.height)).grow(2.0)
+			asleep.append(record.node)
+			boxes.append_array(PackedFloat32Array([box.position.x,box.position.y,box.end.x,box.end.y]))
+		if asleep.is_empty(): return
+		for index: int in _native_world.cover_lost(before,after,source,boxes): asleep[index].sleeping = false
+		return
 	for id: Variant in _material_bodies:
 		var record: Dictionary = _material_bodies[id]
 		if int(id) == except or not record.active or not record.node.sleeping: continue
@@ -1417,6 +1431,14 @@ func _wake_near(gone: Array[Rect2], except: int = -1,
 		var pose: Transform2D = PhysicsServer2D.body_get_state(record.node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
 		var box: Rect2 = (pose * Rect2(0,0,record.native.width,record.native.height)).grow(2.0)
 		if gone.any(func(rect: Rect2) -> bool: return box.intersects(rect)): record.node.sleeping = false
+
+
+var _lost: int = -1 # Whether this library compares two covers itself.
+
+
+func _reads_lost() -> bool:
+	if _lost < 0: _lost = 1 if is_instance_valid(_native_world) and _native_world.has_method("cover_lost") else 0
+	return _lost == 1
 
 
 static func _gone(before: PackedInt32Array, after: PackedInt32Array, pose: Transform2D = Transform2D.IDENTITY) -> Array[Rect2]:
@@ -1437,9 +1459,24 @@ var steady_shapes: bool = false
 # before the owner starts, by a World that is meant to come down; it implies steady shapes.
 const ServedCover = preload("res://scripts/served_cover.gd")
 var served_covers: bool = false
+# Loose pieces may give the solver a simplified outline instead of every step of a torn edge:
+# straight-sided convex parts, no edge further than a cell from the real one. Their exact
+# rectangles stay their identity; only what they collide with differs. Standing ground never does.
+var outline_covers: bool = false
+
+
+func _body_cover_matches(record: Dictionary) -> bool:
+	var rid: RID = record.node.get_rid()
+	return _native_world.outline_match(rid,record.placed) if record.get("outline",false) else _material_shapes_match(rid,record.placed)
 
 
 func _place_rectangles(node: PhysicsBody2D, record: Dictionary, rectangles: PackedInt32Array) -> void:
+	if record.get("outline",false):
+		if served_covers:
+			record.placed = _native_world.outline_install(node.get_rid(),record.placed,rectangles)
+			return
+		record.erase("outline")
+		record.placed = PackedInt32Array()
 	var placed: PackedInt32Array = record.placed
 	if record.get("served",false):
 		if served_covers:
@@ -1527,20 +1564,22 @@ func _reserve_material_body(shard: Dictionary) -> Dictionary:
 	material.friction = 0.78
 	material.bounce = 0.0
 	node.physics_material_override = material
-	var placed: PackedInt32Array = rectangles.duplicate()
+	var placed: Variant = rectangles.duplicate()
+	var outlined: bool = served_covers and outline_covers and not _m5_enabled
 	if served_covers:
 		ServedCover.keep(node)
-		placed = _native_world.cover_install(node.get_rid(),PackedInt32Array(),rectangles)
+		placed = _native_world.outline_install(node.get_rid(),PackedFloat32Array(),rectangles) if outlined \
+			else _native_world.cover_install(node.get_rid(),PackedInt32Array(),rectangles)
 	else: for shape: CollisionShape2D in _new_material_shapes(rectangles):
 		node.add_child(shape)
 	# Hold the authenticated resources outside the solver space until native
 	# debit and terrain replacement have committed. This matches compact
 	# reservation and avoids representation-specific collider-pair orientation.
-	if not _install_material_mass(node,shard) or not _material_shapes_match(node.get_rid(),placed):
+	if not _install_material_mass(node,shard) or not _body_cover_matches({"node":node,"placed":placed,"outline":outlined}):
 		node.free()
 		return _material_hold("material_reservation_readback")
 	_material_bodies[id] = {"node":node,"active":false,"revision":int(shard.geometry_revision),
-		"rectangles":rectangles.duplicate(),"placed":placed,"served":served_covers,"native":_cached_native_identity(shard),
+		"rectangles":rectangles.duplicate(),"placed":placed,"served":served_covers,"outline":outlined,"native":_cached_native_identity(shard),
 		"rotation":float(shard.rotation),"wrapped_rotation":node.transform.get_rotation()}
 	_material_pose_serial = maxi(_material_pose_serial,int(shard.pose_serial))
 	return {"accepted":true,"reason":"material_reserved"}
@@ -1586,7 +1625,7 @@ func _activate_material_body(shard: Dictionary) -> Dictionary:
 		_material_host.add_child(node)
 		if not _install_material_mass(node,shard):
 			return _material_hold("material_activation_mass")
-	if not _material_mass_matches(node,shard) or record.rectangles != shard.rectangles or not _material_shapes_match(node.get_rid(),record.placed):
+	if not _material_mass_matches(node,shard) or record.rectangles != shard.rectangles or not _body_cover_matches(record):
 		return _material_hold("material_activation_geometry")
 	var velocity := Vector2(float(shard.vx),float(shard.vy))
 	var angular: float = float(shard.angular_velocity)
@@ -1696,7 +1735,7 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 	if shapes_changed:
 		_place_rectangles(node,record,rectangles)
 		_wake_near([],id,record.rectangles,rectangles,pose)
-	if ((shapes_changed or mass_changed) and not _install_material_mass(node,shard)) or not _material_shapes_match(rid,record.placed):
+	if ((shapes_changed or mass_changed) and not _install_material_mass(node,shard)) or not _body_cover_matches(record):
 		return _material_hold("material_geometry_readback_after_mutation")
 	if shapes_changed or mass_changed:
 		var shift: Vector2 = pose.basis_xform(Vector2(float(shard.com_x),float(shard.com_y)) - old_com)
@@ -1710,7 +1749,9 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 	record.revision = int(shard.geometry_revision)
 	record.rectangles = rectangles.duplicate()
 	record.native = _cached_native_identity(shard)
-	var reconciled: Dictionary = {"accepted":true} if _hold_roster else _reconcile_material_members()
+	# Within one synchronization the roster is read back once, after the last change to it.
+	if _roster_later: _roster_due = true
+	var reconciled: Dictionary = {"accepted":true} if _hold_roster or _roster_later else _reconcile_material_members()
 	_geometry_usec = Time.get_ticks_usec() - started
 	return reconciled
 
@@ -1945,7 +1986,7 @@ func _synchronize_reabsorption(value: Dictionary) -> Dictionary:
 		var node: RigidBody2D = record.node
 		var expected := Transform2D(float(shard.rotation),Vector2(float(shard.position_x),float(shard.position_y)))
 		var actual: Transform2D = PhysicsServer2D.body_get_state(node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
-		if not expected.is_equal_approx(actual) or record.rectangles != shard.rectangles or not _material_shapes_match(node.get_rid(),record.placed):
+		if not expected.is_equal_approx(actual) or record.rectangles != shard.rectangles or not _body_cover_matches(record):
 			return _material_hold("reabsorption_pose_changed")
 		node.freeze = true
 		node.collision_layer = 0
@@ -2015,7 +2056,7 @@ func _m5_operation(operation: String, node: Object, extra: Dictionary = {}, full
 		steady_shapes = false
 		served_covers = false
 		for record: Dictionary in _material_bodies.values()+_material_terrain.values():
-			if record.get("served",false) or record.placed != record.rectangles: _place_rectangles(record.node,record,record.rectangles)
+			if record.get("served",false) or record.get("outline",false) or record.placed != record.rectangles: _place_rectangles(record.node,record,record.rectangles)
 	var terrain: Array = []
 	if operation in ["terrain","micro_retire_terrain","native_edit_terrain"] or operation.begins_with("micro_split_"):
 		for id: Variant in _material_terrain:
