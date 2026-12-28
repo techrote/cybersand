@@ -44,11 +44,16 @@ func _case(kind: String, reopening: bool) -> bool:
 	for coverage: Dictionary in compiled.coverage:
 		check(components(compiled.zones, int(coverage.slot)) == 1,
 			label + " style remains connected in the finite planning grid")
-	var save_name := label + "-start"
+	var save_name := ""
 	var saved: Dictionary = {}
-	wb._name.text = save_name
 	preview_clock.begin()
 	if reopening:
+		var receipt: Variant = JSON.parse_string(FileAccess.get_file_as_string(output_dir().path_join("gentek2048-author.json")))
+		if not check(receipt is Dictionary and receipt.get("complete",false),label+" completed author receipt"): return false
+		for row: Dictionary in receipt.cases:
+			if row.get("case") == label: save_name = row.get("save_name","")
+		if not check(not save_name.is_empty(),label+" previous process recorded the installed name"): return false
+		wb._name.text = save_name
 		saved = Store.read_named(save_name)
 		if not check(saved.get("generated", false), label + " saved native start found in a fresh process"): return false
 		if not check(wb.load_setup(), label + " starts actual fresh-process native regeneration"): return false
@@ -97,6 +102,7 @@ func _case(kind: String, reopening: bool) -> bool:
 		if not await until(func() -> bool: return host.image.get_pixel(111, 99).r8 == 0, label + " native erase readback"): return false
 		if not await until(paint_completed, label + " paint completion receipts before save"): return false
 		if not check(wb.save_setup(), label + " saves the generated baseline and edits"): return false
+		save_name = wb._name.text
 		saved = Store.read_named(save_name)
 		check(saved.get("generated",false) and saved.setup.edits.size() >= 2 and
 			saved.generation.sha256 == packet.sha256,
@@ -118,7 +124,7 @@ func _case(kind: String, reopening: bool) -> bool:
 				label + " cancelling a new 2048 preview preserves installed World")
 			dialog.hide()
 	report.cases.append({
-		"case": label, "phase": "reopen" if reopening else "author",
+		"case": label, "save_name": save_name, "phase": "reopen" if reopening else "author",
 		"extent": [SIZE,SIZE], "origin": authored.origin, "seed": authored.seed,
 		"modules": compiled.recipe.modules.size(), "zones": GRID * GRID,
 		"native_chunks": packet.receipt_hashes.size(), "native_material_sha256": packet.sha256,
