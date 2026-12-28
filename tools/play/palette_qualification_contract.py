@@ -31,14 +31,15 @@ ORACLE_ASSERTIONS = 1274
 # The first four CPU instruction images are 4x256 RGBAH. The wide material
 # catalogue uses 512 rows, including neutral padding after its last live row.
 # Never infer the admitted footprint from a producer's reported dimensions.
-CURRENT_PROGRAM = 'envelope-318'
+CURRENT_PROGRAM = 'reaction-329'
 PROGRAM_SHA256 = '6ab9c18f2f2993eda7c552b86a28d639a70fb03e0ffdfb2ae070da5c587bb60d'
 PROGRAM_REGISTRATIONS = {'legacy-132': PROGRAM_SHA256,
                          'cumulative-198': '95e405ca5caad319cf2579c3f07f79e85bea3b21e2464bd51a46be2ed083cc9a',
                          'expansion-235': 'ac144b9333e82a5bc90f3f5e9f94d1870c7564db5cc66768b4b9ff9fa1b814c3',
                          'district-238': 'e5454cff984d9ea2363e21cafae3d82857ca70fe6558e3dc5e9790c8907b08e5',
                          'kiln-310': '57b6be6e0af69d8a63f624d3c66f98dedc3b2272065fe6f324523194a2be6c31',
-                         CURRENT_PROGRAM: '57b6be6e0af69d8a63f624d3c66f98dedc3b2272065fe6f324523194a2be6c31'}
+                         'envelope-318': '57b6be6e0af69d8a63f624d3c66f98dedc3b2272065fe6f324523194a2be6c31',
+                         CURRENT_PROGRAM: '781d55a932f9eff664978e1ea6a8beb595ee713c05d24e90f601a19f7209163f'}
 LEGACY_PREFIX_SHA256 = '027659524fc61843b0d38ce7ce963a891f12d7b48a64a2aa1204b7d15d114389'
 PROGRAM_PROBE_SHA256 = '9a21543c0cdf2105bf8350a94e7526547eed3a71f3062cee85370601f313e93e'
 WIDE_PROGRAM_PROBE_SHA256 = 'dc36f1f824d8624213649095a8021ff157287a5322a7114c864b6dfb73561e39'
@@ -93,7 +94,7 @@ VISUAL = (
 )
 SUCCESS = {
  'guard': r'^PALETTE_COMPILE_BOUNDS: PASS$',
- 'material': r'^MATERIAL_PRESENTATION_RENDER: actual pixels passed \(time override, still scenery, anchoring, crossfade endpoints, conditions, all 318 ID slots, invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks\)$',
+ 'material': r'^MATERIAL_PRESENTATION_RENDER: actual pixels passed \(time override, still scenery, anchoring, crossfade endpoints, conditions, all 329 ID slots, invalid bounds, growth blockers, vapour footprint, half-resolution single-cell fireworks\)$',
  'vapour': r'^MATERIAL_VAPOUR_PIPELINE: actual pixels, 26 assertions, 0 failures$',
  'water': r'^WATER_PRESENTATION_RENDER: actual pixels coverage=2/4 at 2x, 8/16 at 4x; oriented right edge passed$',
  'integration': r'^WATER_FEEL_INTEGRATION: 24 policy cases \+ 70 scenario builds/reset/invalid/actions/RG8/authority passed default_hash=.+$',

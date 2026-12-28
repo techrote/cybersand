@@ -130,6 +130,91 @@ float look_surface(int pattern, vec2 p, float size, float rough) {
 		vec2 q = mod(p, vec2(size));
 		return q.x < 1.0 || q.y < 1.0 ? -0.6 : q.x == floor(size * 0.5) && q.y == floor(size * 0.5) ? 1.0 : broad * 0.3;
 	}
+	// Grain and streaks follow the stock. No panel joints on thin sheets.
+	if (pattern == 14) return broad + (value_noise(vec2(p.x / size, p.y)) - 0.5) * 0.52;
+	if (pattern == 15) {
+		float t = mod(p.y / size, 1.0);
+		return 0.59 * cos((t - 0.26) * 6.283185) + 0.46 * exp(-abs(t - 0.18) * 32.0) + broad;
+	}
+	if (pattern == 16) {
+		float glint = mod((p.x + p.y * 0.47) / size, 1.0);
+		return broad + (glint < 0.09 ? 0.64 : glint > 0.12 && glint < 0.145 ? 0.88 : -0.1);
+	}
+	if (pattern == 17) {
+		float grit = cheap_hash(p);
+		return broad + (grit < 0.16 ? -0.87 : grit > 0.91 ? 0.86 : grit - 0.55);
+	}
+	if (pattern == 18) {
+		float groove = p.x + 3.5 * value_noise(p / vec2(size, 18.0));
+		return broad + (value_noise(vec2(groove * 1.4, p.y / 12.0)) - 0.55) * 1.6;
+	}
+	if (pattern == 19) return broad + (value_noise(p / vec2(3.0, 2.0)) - 0.5) * 1.35 + 0.4 * (cheap_hash(p) - 0.5);
+	if (pattern == 20) return broad - 0.76 * smoothstep(0.48, 0.76, value_noise(p / vec2(4.0, 31.0))) + 0.31 * cheap_hash(p);
+	if (pattern == 21) return sin(p.y / size + 2.8 * value_noise(p / 24.0)) * 0.79 + broad;
+	if (pattern == 22) {
+		// Alternate the pitch on adjacent rows to break up long stair runs.
+		vec2 q = mod(p,vec2(size));
+		float diagonal = mod(floor(p.y / size),2.0) < 1.0 ? q.x : size - q.x;
+		float d = abs(diagonal - q.y);
+		return broad + (q.y < 1.0 || q.y >= size - 1.0 ? 0.0 : d < 1.0 ? 0.95 : d < 2.0 ? -0.84 : 0.0);
+	}
+	if (pattern == 23) {
+		vec2 q = mod(p,vec2(size*1.5,size));
+		float hole = length(vec2(min(q.x,size*1.5-q.x)-3.0,mod(q.y,7.0)-3.0));
+		return broad + (min(q.x,q.y)<1.0 ? -0.9 : min(q.x,q.y)<2.0 ? 0.59 : hole<0.9 ? 1.0 : hole<1.6 ? -0.66 : 0.0);
+	}
+	if (pattern == 24) {
+		float offset = mod(floor(p.y/size),2.0)*size*1.5;
+		float u = mod(p.x+offset,size*3.0);
+		float joint = min(min(u,abs(u-size)),mod(p.y,size));
+		return broad + (joint<1.0 ? 0.81 : joint<2.0 ? -0.62 : u<size ? -0.28 : 0.07);
+	}
+	if (pattern == 25) {
+		float offset = mod(floor(p.y/size),2.0)*size;
+		float u = mod(p.x+offset,2.0*size)-size;
+		float d = mod(p.y+u*u/(size*2.3),size);
+		return broad + (d<1.0 ? -0.91 : d<2.0 ? 0.92 : d/size-0.52);
+	}
+	// The wall, the service seam and the back of the building all keep
+	// their own world registration. No material simulation on rear planes.
+	if (pattern == 26 || pattern == 27) {
+		float chip = cheap_hash(floor((p + 0.5 * broad) / 2.0));
+		float stone = broad + (chip - 0.5) * 1.19 + 0.43 * (cheap_hash(p) - 0.5);
+		if (pattern == 26) return stone;
+		float cavity = value_noise(p / vec2(size * 1.2, size * 0.58)) + stone * 0.09;
+		if (cavity < 0.55) return stone * 0.48;
+		if (cavity < 0.60) return 0.76 + stone * 0.3;
+		float iron = min(mod(p.x, 5.0), mod(p.y, 6.0));
+		return iron < 1.0 ? 0.92 + stone * 0.2 : -0.93 + stone * 0.34;
+	}
+	if (pattern == 28) {
+		float row = floor(p.y / size);
+		vec2 grout = mod(p + vec2(row * size, 0.0), vec2(size * 2.0, size));
+		float wear = cheap_hash(p) * rough;
+		if (min(grout.x, grout.y) < 1.0) return -0.98;
+		if (wear > 0.45) return -0.79;
+		float enamel = cheap_hash(vec2(floor(p.x / (size * 2.0) + row * 0.5), row));
+		return broad + enamel * 0.62 - 0.24 + (grout.y < 2.0 ? 0.62 : 0.0);
+	}
+	if (pattern == 29) {
+		float flute = mod(p.x, size);
+		float stain = rough * (value_noise(p / vec2(3.0, 27.0)) - 0.5);
+		return broad + stain + (flute < 1.0 ? -0.94 : flute < 2.0 ? 0.83 : flute < size * 0.63 ? 0.13 : -0.29);
+	}
+	if (pattern == 30) {
+		float run = value_noise(p / vec2(3.2, 34.0));
+		float strip = mod(p.x + p.y * 0.55, size);
+		return broad + (strip < 3.0 ? 0.54 : strip < 6.0 ? 0.22 : -0.02) - smoothstep(0.45, 0.79, run) * 0.73;
+	}
+	if (pattern == 31) {
+		float clip = mod(p.x, size * 4.0);
+		float wire = mod(p.y, size);
+		return broad + (clip < 2.0 ? -0.92 : wire < 1.0 ? -0.74 : wire < 2.0 ? 0.68 : 0.05);
+	}
+	if (pattern == 32) {
+		float lap = mod(p.x + floor(p.y / size) * 3.0, size * 2.0);
+		return broad + (lap < 1.0 ? -1.0 : lap < 2.0 ? 0.86 : lap < 4.0 ? 0.26 : -0.12);
+	}
 	return (cheap_hash(p) - 0.5) * 1.6 * max(rough, 0.2) + broad * 0.4;
 }
 

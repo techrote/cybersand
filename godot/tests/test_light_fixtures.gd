@@ -1,0 +1,91 @@
+extends SceneTree
+# Placed lights, backdrop sheets and map variants: what may be saved, and that it comes back the same.
+const Lights = preload("res://scripts/light_fixtures.gd")
+const Sheets = preload("res://scripts/depth/strata_backdrops.gd")
+const Document = preload("res://scripts/depth/workbench_layer_document.gd")
+const Owner = preload("res://scripts/depth/workbench_layer_owner.gd")
+const Maps = preload("res://scripts/workbench_exemplar_maps.gd")
+const Setup = preload("res://scripts/workbench_setup.gd")
+var checks := 0
+var failures: Array[String] = []
+
+func check(ok: bool, what: String) -> void:
+	checks += 1
+	if not ok: failures.append(what); push_error(what)
+
+func _initialize() -> void: run.call_deferred()
+
+func run() -> void:
+	var extent := Vector2i(1024,512)
+	var all: Array = []
+	for kind: String in Lights.KINDS: all.append(Lights.fresh(kind,Vector2(100+all.size()*40,60)))
+	check(Lights.valid(all,extent) and Lights.valid([],extent),"every fresh light is valid")
+	for bad: Array in [["aim",INF],["reach",0.0],["colour","xyz123"],["kind","sun"],["pattern",3],["at",[1024,0]],["at",[4.5,2]],["on",1],["strength","1"],["name","x".repeat(41)]]:
+		var row: Dictionary = all[0].duplicate(true)
+		row[bad[0]] = bad[1]
+		check(not Lights.valid([row],extent),"refuses "+str(bad))
+	var extra: Dictionary = all[0].duplicate(true)
+	extra["more"] = 1
+	check(not Lights.valid([extra],extent),"refuses an unknown field")
+	var crowd: Array = []
+	for i: int in Lights.MOST+1: crowd.append(all[0].duplicate(true))
+	check(not Lights.valid(crowd,extent),"holds at most %d" % Lights.MOST)
+	# What reaches the GPU: a strip is three points, a light that is off or at nothing is none.
+	var window := Rect2(0,0,480,270)
+	check(Lights.pack(all,window,0.0)[0] == 6.0,"spot, strip of three, projector and key make six slots")
+	check(Lights.pack(all,window,0.0).size() == 4+6*16,"four rows of four a slot")
+	check(Lights.pack(all,window,0.0,0.0)[0] == 0.0,"the master strength puts them all out")
+	var dark: Dictionary = all[0].duplicate(true)
+	dark.on = false
+	check(Lights.pack([dark],window,0.0)[0] == 0.0,"a light switched off costs nothing")
+	var bolted: Dictionary = all[0].duplicate(true)
+	bolted.mounted = true
+	bolted.shadows = false
+	var packed := Lights.pack([bolted],window,0.0)
+	check(packed[4+3] == -1.0 and packed[4+11] == 1.0,"a bolted lamp always asks its own ray map")
+	var many: Array = []
+	for i: int in Lights.MOST: many.append(Lights.fresh("strip",Vector2(10+i,10)))
+	check(Lights.pack(many,window,0.0)[0] <= Lights.SLOTS and Lights.pack(many,window,0.0).size() <= 4+Lights.SLOTS*16,"never more than the buffer holds")
+	var sheets: Array = []
+	for kind: String in Sheets.KINDS: sheets.append(Sheets.fresh(kind))
+	check(Sheets.valid(sheets),"every fresh sheet is valid")
+	check(not Sheets.valid([Sheets.fresh("city3d"),Sheets.fresh("city3d")]),"one 3D city at a time")
+	var odd: Dictionary = Sheets.fresh("mist")
+	odd.front_of = "play"
+	check(not Sheets.valid([odd]),"a sheet never stands in front of Play")
+	# In the document, alone and beside what was there before.
+	var plain: Dictionary = Document.default_document(extent)
+	check(Document.validate(plain).is_empty() and not plain.presentation.has("lights"),"an ordinary scene carries neither")
+	var lit: Dictionary = plain.duplicate(true)
+	lit.presentation.lights = all
+	lit.presentation.backdrops = sheets
+	check(Document.validate(lit).is_empty(),"a scene may carry both")
+	lit.presentation.lights = [extra]
+	check(not Document.validate(lit).is_empty(),"a damaged light refuses the scene")
+	lit.presentation.lights = all
+	var text := JSON.stringify(Document.canonical(lit))
+	var again: Dictionary = JSON.parse_string(text)
+	check(Document.validate(again).is_empty() and JSON.stringify(Document.canonical(again)) == text,"JSON returns the same scene")
+	var owner_: RefCounted = Owner.new()
+	owner_._document = plain.duplicate(true)
+	check(owner_.set_scenery({"lights":all}) and owner_._document.presentation.lights.size() == all.size(),"lights change alone")
+	check(not owner_.set_scenery({"lights":[extra]}) and owner_._document.presentation.lights.size() == all.size(),"a refused change keeps the old lights")
+	check(owner_.set_scenery({"lights":[]}) and not owner_._document.presentation.has("lights"),"none leaves no trace in the save")
+	# The variants: stock map plus what they list, and the stock files as they were.
+	for id: String in ["acidfall","quenchbay","shutter"]:
+		var row: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Maps.FOLDER.path_join(id+".json")))
+		var before := FileAccess.get_sha256(Maps.FOLDER.path_join(str(row.based_on)+".play"))
+		var map: Dictionary = Maps.read(id)
+		check(not map.has("error"),id+" opens "+str(map.get("error","")))
+		if map.has("error"): continue
+		var stock: Dictionary = Maps.read(str(row.based_on))
+		check(str(map.id) == id and map.cells != stock.cells and map.cells.size() == stock.cells.size(),id+" differs from its stock map")
+		check(FileAccess.get_sha256(Maps.FOLDER.path_join(str(row.based_on)+".play")) == before,id+" left its stock map alone")
+		var size := Vector2i(int(map.extent[0]),int(map.extent[1]))
+		check(Lights.valid(map.get("lights",[]),size) and Sheets.valid(map.get("backdrops",[])),id+" has valid scenery")
+		var outside: Dictionary = row.duplicate(true)
+		outside["stamps"] = [[size.x-2,0,8,8,1]]
+		outside.erase("fills")
+		check(Maps._variant(outside).has("error"),id+" refuses a stamp over the edge")
+	print("LIGHT_FIXTURES ",JSON.stringify({"checks":checks,"failures":failures}))
+	quit(0 if failures.is_empty() else 1)

@@ -276,6 +276,7 @@ void CyberNativeCellWorld::_bind_methods() {
     ClassDB::bind_method(D_METHOD("inspect_gas_compartments"), &CyberNativeCellWorld::inspect_gas_compartments);
     ClassDB::bind_method(D_METHOD("inspect_pressure_cell", "point"), &CyberNativeCellWorld::inspect_pressure_cell);
     ClassDB::bind_method(D_METHOD("get_pressure_flow_ledger"), &CyberNativeCellWorld::get_pressure_flow_ledger);
+    ClassDB::bind_method(D_METHOD("get_vapour_account"), &CyberNativeCellWorld::get_vapour_account);
     ClassDB::bind_method(D_METHOD("get_liquid_comparison_hash", "projection_id"),
                          &CyberNativeCellWorld::get_liquid_comparison_hash);
     ClassDB::bind_method(D_METHOD("inspect_pressure_optimization"),
@@ -4834,6 +4835,17 @@ Dictionary CyberNativeCellWorld::inspect_pressure_cell(Vector2i point) const try
 } catch (...) {
     record_native_failure("inspect_pressure_cell", "unknown native exception");
     return native_failure_status();
+}
+
+// boiled, from ice and brine, returned, lost, returned from painted Steam, one full cell
+PackedInt64Array CyberNativeCellWorld::get_vapour_account() const {
+    PackedInt64Array out;
+    if (world_ == nullptr) return out;
+    const auto& tally = world_->vapour_tally();
+    for (const auto part : {tally.boiled, tally.from_ice_and_brine, tally.returned, tally.lost, tally.painted_returned})
+        out.push_back(static_cast<std::int64_t>(part));
+    out.push_back(static_cast<std::int64_t>(world_->config().water_experiment_policy.maximum()));
+    return out;
 }
 
 Dictionary CyberNativeCellWorld::get_pressure_flow_ledger() const try {
