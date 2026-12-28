@@ -6,6 +6,8 @@ extends RefCounted
 const Setup = preload("res://scripts/workbench_setup.gd")
 const ArtRecord = preload("res://scripts/workbench_art_record.gd")
 const FarBitmap = preload("res://scripts/depth/strata_far_bitmap.gd")
+const Lights = preload("res://scripts/light_fixtures.gd")
+const Backdrops = preload("res://scripts/depth/strata_backdrops.gd")
 const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
 const GeneratedMaps = preload("res://scripts/workbench_generated_map.gd")
 const MaterialBaseline = preload("res://scripts/workbench_material_baseline.gd")
@@ -35,7 +37,7 @@ const GROWTH_RULES := ["falls", "scripted", "effects", "background"]
 # "near", or absent: all but the farthest, which is mostly sky. "keep_walls" are areas that never do: x, y, width, height.
 const BACK_WALLS := ["near", "scripted", "all", "stay"]
 const MAX_KEPT := 64
-const OPTIONAL_KEYS := ["growth", "back_walls", "keep_walls", "far_bitmap"]
+const OPTIONAL_KEYS := ["growth", "back_walls", "keep_walls", "far_bitmap", "lights", "backdrops"]
 const PLANE_KEYS := ["id", "revision", "bounds", "visible", "locked", "opacity", "depth", "clock", "rectangles"]
 const CLOCK_KEYS := ["mode", "rate_hz", "paused"]
 const MANIFEST_KEYS := ["format", "version", "starting_setup", "scene", "play_source"]
@@ -147,6 +149,8 @@ static func validate(document: Variant) -> String:
 		return "Unsupported Strata presentation settings."
 	if presentation.has("far_bitmap") and not FarBitmap.valid(presentation.far_bitmap):
 		return "Invalid distant sky or damaged embedded PNG."
+	if presentation.has("lights") and not Lights.valid(presentation.lights,extent): return "Invalid placed lights."
+	if presentation.has("backdrops") and not Backdrops.valid(presentation.backdrops): return "Invalid backdrop sheets."
 	if not document.planes is Array or document.planes.size() != IDS.size():
 		return "A Strata scene must declare exactly four planes."
 	for index: int in IDS.size():
@@ -202,6 +206,8 @@ static func canonical(document: Dictionary) -> Dictionary:
 	var result := document.duplicate(true)
 	result.version = int(result.version)
 	result.extent = Array(PackedInt32Array(result.extent))
+	if result.presentation.has("lights"): result.presentation.lights = Lights.canonical(result.presentation.lights)
+	if result.presentation.has("backdrops"): result.presentation.backdrops = Backdrops.canonical(result.presentation.backdrops)
 	for row: Dictionary in result.planes:
 		row.revision = int(row.revision)
 		row.bounds = Array(PackedInt32Array(row.bounds))

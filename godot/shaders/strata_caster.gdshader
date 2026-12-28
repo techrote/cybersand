@@ -1,5 +1,5 @@
 shader_type canvas_item;
-render_mode unshaded;
+render_mode unshaded, blend_disabled;
 
 uniform float strength = 0.8;
 
@@ -11,5 +11,6 @@ void fragment() {
 	float material = id.x + id.y * 256.0;
 	float density = material == 35.0 || material == 55.0 || material == 71.0 ||
 		material == 72.0 || material == 260.0 ? 0.44 : 1.0;
-	COLOR = vec4(1.0,1.0,1.0,density*min(1.0,strength));
+	// Red is what stops a placed light, whatever the depth shadows are set to.
+	COLOR = vec4(density,1.0,1.0,density*min(1.0,strength));
 }

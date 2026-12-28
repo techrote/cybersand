@@ -56,6 +56,15 @@ func end_rear_shadows() -> void:
 	_strength = -1.0
 
 
+# The same silhouettes for lights an author placed, whether or not any back wall can fall.
+func silhouettes(extent: Vector2i) -> Texture2D:
+	if _pieces.is_empty(): return null
+	if _casters == null: begin_rear_shadows(extent)
+	if _casters == null: return null
+	_casters.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	return _casters.get_texture()
+
+
 func _add_caster(p: Dictionary) -> void:
 	var caster := Sprite2D.new()
 	caster.texture = p.tex
@@ -189,6 +198,7 @@ func frame(mapping: Transform2D, running: bool) -> void:
 			u = 1.0 if _first_draw<0 else minf(1.0,(now-_first_draw)/_period_usec)
 	var relief: Variant = host.get("material_relief")
 	var shown: bool = is_instance_valid(relief) and relief.visible
+	if is_instance_valid(relief): relief.loose_pieces = self
 	var arriving: Dictionary = relief.arriving_light() if shown else {}
 	# Bind the shared light maps only when they change. Uploading pixels
 	# into the same texture doesn't require rebinding it on every shard.

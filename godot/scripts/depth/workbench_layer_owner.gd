@@ -265,9 +265,25 @@ func set_presentation(patch: Dictionary) -> bool:
 	if candidate.presentation.get("growth","") == "": candidate.presentation.erase("growth")
 	if candidate.presentation.get("back_walls","") in ["","near"]: candidate.presentation.erase("back_walls")
 	if candidate.presentation.get("keep_walls",[]).is_empty(): candidate.presentation.erase("keep_walls")
+	if candidate.presentation.get("lights",[]).is_empty(): candidate.presentation.erase("lights")
+	if candidate.presentation.get("backdrops",[]).is_empty(): candidate.presentation.erase("backdrops")
 	last_error = Document.validate(candidate)
 	if not last_error.is_empty(): return false
 	_document = candidate
+	return true
+
+
+# Lights and backdrop sheets alone, checked alone: a slider must not re-check every drawn rectangle.
+func set_scenery(patch: Dictionary) -> bool:
+	last_error = ""
+	if _document.is_empty(): last_error = "Strata has not been initialized."
+	elif patch.has("lights") and not Document.Lights.valid(patch.lights,Document.extent_of(_document)): last_error = "Those lights cannot be placed here."
+	elif patch.has("backdrops") and not Document.Backdrops.valid(patch.backdrops): last_error = "Those backdrop sheets are not valid."
+	if not last_error.is_empty(): return false
+	for key: String in ["lights","backdrops"]:
+		if not patch.has(key): continue
+		if patch[key].is_empty(): _document.presentation.erase(key)
+		else: _document.presentation[key] = (Document.Lights if key == "lights" else Document.Backdrops).canonical(patch[key])
 	return true
 
 

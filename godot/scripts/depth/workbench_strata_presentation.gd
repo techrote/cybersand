@@ -61,6 +61,9 @@ var _pixels_per_cell := Vector2.ONE # Framebuffer pixels, so a plane moves in wh
 var _rejected_packets: int = 0
 var _optics = OpticalRenderer.new()
 var _far: Document.FarBitmap
+const Backdrop = preload("res://scripts/depth/strata_backdrop.gd")
+var _sheets: Array[TextureRect] = []
+var _sheet_rows: Array = []
 
 func prepare(authored_extent: Vector2i) -> bool:
 	if _prepared:
@@ -375,6 +378,8 @@ func sync_view() -> void:
 	_clip.size = _content.size
 	_far.align(Vector2(extent),_origin,_view_size,_content.size,_pixels_per_cell,
 		float(_document.get("presentation",{}).get("parallax_strength",0.75)))
+	for sheet: TextureRect in _sheets:
+		if sheet.visible: sheet.align(Vector2(extent),_origin,_view_size,_content.size,_pixels_per_cell,float(_document.get("presentation",{}).get("parallax_strength",0.75)))
 	for id: String in REAR_IDS:
 		var drawable: TextureRect = _drawables[id]
 		drawable.position = _logical_for_layer(Vector2.ZERO, id) / _view_size * _content.size
@@ -594,6 +599,7 @@ func _apply_visibility() -> void:
 	var play_opacity: float = float(_plane("play").get("opacity", 1.0)) if _enabled and effective_visible("play") else (0.0 if _enabled else 1.0)
 	if play_preview: play_opacity = 1.0
 	_far.configure(_document.get("presentation",{}),_enabled and not play_preview)
+	_place_sheets()
 
 	_private_shader.set_shader_parameter(PLAY_OPACITY_UNIFORM, play_opacity)
 	_private_glow_shader.set_shader_parameter(PLAY_OPACITY_UNIFORM, play_opacity)
@@ -617,6 +623,36 @@ func _apply_visibility() -> void:
 	_optics.configure(_document.get("optics", {}), str(_document.get("presentation", {}).get("active", "play")),
 		_document.get("planes", []), _enabled)
 	_apply_optical_atmosphere()
+
+
+func apply_scenery(shown: Dictionary) -> void:
+	for key: String in ["lights","backdrops"]:
+		if shown.has(key): _document.presentation[key] = shown[key].duplicate(true)
+		else: _document.presentation.erase(key)
+	_place_sheets()
+	sync_view()
+
+
+# Backdrop sheets, each right in front of the drawn layer it names and in the order of the list.
+func _place_sheets() -> void:
+	var shown: Dictionary = _document.get("presentation",{})
+	var rows: Array = shown.get("backdrops",[])
+	while _sheets.size() > rows.size():
+		var gone: TextureRect = _sheets.pop_back()
+		_clip.remove_child(gone)
+		gone.queue_free()
+	while _sheets.size() < rows.size():
+		_sheets.append(Backdrop.new())
+		_clip.add_child(_sheets.back())
+	for i: int in rows.size():
+		if i >= _sheet_rows.size() or _sheet_rows[i] != rows[i]: _sheets[i].configure(rows[i])
+		_sheets[i].visible = bool(rows[i].on) and _enabled and not play_preview and shown.get("mode","stack") == "stack" and shown.get("solo","") == ""
+	_sheet_rows = rows.duplicate(true)
+	var order: Array[Node] = [_clip.get_child(0),_far]
+	for place: String in Document.Backdrops.FRONT_OF:
+		if place != "sky": order.append(_drawables[place])
+		for i: int in rows.size(): if rows[i].front_of == place: order.append(_sheets[i])
+	for i: int in order.size(): _clip.move_child(order[i],i)
 
 
 func _apply_optical_atmosphere() -> void:

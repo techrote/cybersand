@@ -128,6 +128,25 @@ ROWS = [
  (113, 'lamp-frost', 231, 'signal-lamp', 'Cold worklight', 'Caged inspection light. Pulses ice blue when powered.', '132439', '435f75', '7ba5bf', 'profile', 5, 0.78, 0.14, 'outline', 1.0),
  (114, 'steel-corner', 62, 'steel-plate', 'Bolt strip', 'Bright plates and dark studs for corners and lintels.', '162029', '455568', '9fb6bc', 'rivet', 8, 0.91, 0.16, 'lip', 1.0),
  (115, 'steel-splice', 62, 'steel-plate', 'Patch seam', 'Stepped repair plates over an old joint.', '282329', '615454', 'cc9876', 'splice', 10, 0.99, 0.32, 'worn', 1.0),
+ # Grimy interiors, rear strata and layered cladding for the 2026-12-28 kit.
+ (116, 'concrete-tagged', 58, 'reinforced-concrete', 'Tagged', 'Layers of faded spray over old concrete. Alleys and stair wells.', '2c2b33', '5d5f66', 'b0547c', 'flakes', 13, .92, .50, 'soot', 1.),
+ (117, 'concrete-oilstain', 58, 'reinforced-concrete', 'Oil stained', 'Dark runs under pipes and machine beds.', '1b1b1e', '45474a', '74746f', 'seep', 9, .95, .50, 'soot', 1.),
+ (118, 'concrete-seam', 58, 'reinforced-concrete', 'Service seam', 'A recessed joint every 24 cells for long rear walls.', '23272c', '4d5459', '7f888b', 'panel', 24, .62, .42, 'lip', 1.),
+ (119, 'steel-grease', 62, 'steel-plate', 'Greasy', 'Handled, blackened plate with dull highlights.', '16191d', '33383c', '6f716b', 'grime', 9, .90, .45, 'soot', 1.),
+ (120, 'steel-teal', 62, 'steel-plate', 'Corridor teal', 'Worn corridor plate. A quiet base for warm lamps.', '12262b', '2a4b50', '6f9a98', 'rivet', 16, .66, .32, 'worn', 1.),
+ (121, 'steel-burnt', 62, 'steel-plate', 'Burnt edge', 'Plate that has been through a fire. Colour only.', '1d1718', '4a3c3a', 'a0603c', 'temper', 11, .95, .44, 'soot', 1.),
+ (122, 'paint-hazard', 63, 'painted-steel', 'Hazard stripe', 'Black and yellow diagonal. Edges of moving things.', '17161a', 'd8a326', 'f7d365', 'grime', 12, 1., .20, 'lip', 1.),
+ (123, 'paint-plum', 63, 'painted-steel', 'Plum lacquer', 'Deep violet casing that turns bright under a cyan lamp.', '1c1226', '3f2752', '9a62b8', 'brushed', 14, .55, .16, 'lip', 1.),
+ (124, 'paint-chipped', 63, 'painted-steel', 'Chipped grey', 'Grey enamel knocked back to primer.', '3b2c28', '6d7377', 'a9b0b1', 'flakes', 7, .88, .42, 'worn', 1.),
+ (125, 'brick-grime', 57, 'industrial-brick', 'Street grime', 'Brown-black courses with damp joints for the back of a street.', '18151a', '3d2f30', '6b5048', 'courses', 8, .82, .62, 'soot', 1.),
+ (126, 'cladding-sodium', 319, 'cladding-panel', 'Sodium faded', 'Sun-bleached orange panel.', '3f2417', '9b5a30', 'dea063', 'service', 10, .74, .30, 'worn', 1.),
+ (127, 'cladding-night', 319, 'cladding-panel', 'Night blue', 'Dark panel with a pale clip line.', '0f1826', '22364f', '6f92b4', 'service', 12, .70, .20, 'lip', 1.),
+ (128, 'cladding-slate', 319, 'cladding-panel', 'Wet slate', 'Lapped blue-grey boards for towers in the rain.', '1a2126', '3a4850', '7f939b', 'splice', 7, .78, .30, 'soot', 1.),
+ (129, 'ladle-glaze', 321, 'ladle-lining', 'Slag glazed', 'Glassy brown drips over spent lining.', '2b1a16', '6d4133', 'd09060', 'scale', 8, .90, .26, 'soot', 1.),
+ (130, 'enamel-cream', 322, 'enamel-steel', 'Cream', 'Clinic and canteen walls.', '8d8468', 'd6ccab', 'f6f0da', 'bond', 9, .40, .10, 'lip', 1.),
+ (131, 'enamel-jade', 322, 'enamel-steel', 'Jade', 'Laboratory green with pale joints.', '15382f', '3b7a66', 'a6dcc2', 'bond', 9, .45, .10, 'lip', 1.),
+ (132, 'lagging-foil', 324, 'lagged-pipe', 'Foil wrap', 'Crinkled foil under steel bands.', '4b5258', '98a2a8', 'eaf1f3', 'splice', 5, .92, .24, 'lip', 1.),
+ (133, 'lagging-tarred', 324, 'lagged-pipe', 'Tarred wrap', 'Black cloth wrap with brown seams.', '141216', '2e2a2c', '6f5342', 'splice', 5, .85, .55, 'soot', 1.),
 ]
 # Default looks of the appended materials (198 on), stored in the same table under the material
 # ID. They are not selectable finishes; they give each new material a surface and a live state.

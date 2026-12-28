@@ -9,7 +9,7 @@ const MARGIN := 80                         # cells beyond the view, so light arr
 const MAX_CELLS := 2100000                 # 1920 x 1080 cells: one pixel each on a full HD screen
 const TILES := 512                         # 8192 cells at 16 a tile, the longest canvas there is
 var host: Node
-var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"lamps":0.0,"still":0.0}         # still: freeze every moving effect, for photographs and tests
+var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"lamps":0.0,"still":0.0,"placed":1.0,"quality":1.0,"bloom":0.0,"exposure":1.0,"contrast":1.0,"colour":1.0,"haze":0.0,"shafts":0.6,"flame":1.0}         # still: freeze every moving effect, for photographs and tests
 var error := ""
 var frames := 0
 var _tile_world := -1 # render thread, identity of the submitted light field
@@ -22,6 +22,18 @@ var _kinds: RID
 var _blank: RID
 var _carried: RID                          # storage buffer: lamps carried by machines
 const MAX_CARRIED := 12
+const Fixtures = preload("res://scripts/light_fixtures.gd")
+const RAYS := "res://shaders/fixture_shadow.compute.txt"
+const BINS := [1024,2048,4096]             # rays round each placed light, by quality
+const PICTURES := ["cue","lit","way","wall","skin","wall_skin","beam","aux"]
+var loose_pieces: Control                  # who draws the loose pieces, and knows their outlines
+var fixtures: Variant = null               # a list of lights to use instead of the map's own, for photographs and tests
+var _rays: RID
+var _rays_pipeline: RID
+var _placed: RID                           # storage buffer: the placed lights
+var _bins := 0
+var _clear: RID                            # one empty texel in float, where a map is not there
+var _post: Node2D
 var _targets := {}
 var _views := {}
 var _window := Vector2i.ZERO
@@ -42,8 +54,11 @@ func mount(owner_host: Node) -> bool:
 	material = ShaderMaterial.new()
 	material.shader = load("res://shaders/material_relief.gdshader")
 	material.set_shader_parameter("shading",ImageTexture.create_from_image(CyberMaterialShading.create_image()))
-	for name_: String in ["cue","lit","way","wall","skin","wall_skin"]: _views[name_] = Texture2DRD.new()
+	for name_: String in PICTURES: _views[name_] = Texture2DRD.new()
 	host.world_view.add_child(self)
+	_post = preload("res://scripts/picture_finish.gd").new()
+	add_child(_post)
+	_post.mount()
 	# The host puts it over the World, its rear planes and its glow, and under every actor and label.
 	RenderingServer.call_on_render_thread(_build)
 	return true
@@ -77,6 +92,20 @@ func _build() -> void:
 		return
 	_shader = _device.shader_create_from_spirv(spirv)
 	_pipeline = _device.compute_pipeline_create(_shader)
+	source.source_compute = FileAccess.get_file_as_string(RAYS)
+	spirv = _device.shader_compile_spirv_from_source(source)
+	if not spirv.compile_error_compute.is_empty():
+		error = "Placed light shader: "+spirv.compile_error_compute
+		push_error(error)
+		return
+	_rays = _device.shader_create_from_spirv(spirv)
+	_rays_pipeline = _device.compute_pipeline_create(_rays)
+	var unlit := PackedByteArray()
+	unlit.resize(16+Fixtures.SLOTS*64)
+	_placed = _device.storage_buffer_create(unlit.size(),unlit)
+	var clear_ := PackedByteArray()
+	clear_.resize(16)
+	_clear = _texture(Vector2i.ONE,RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT,clear_)
 	_sampler = _device.sampler_create(RDSamplerState.new())
 	var table := CyberMaterialShading.create_image()
 	_kinds = _texture(table.get_size(),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT,table.get_data())
@@ -96,7 +125,12 @@ func _texture(size_: Vector2i, format: int, data := PackedByteArray()) -> RID:
 
 func _exit_tree() -> void:
 	for view: Texture2DRD in _views.values(): view.texture_rd_rid = RID()
-	RenderingServer.call_on_render_thread(_free.bind(_targets.values()+[_kinds,_blank,_carried,_sampler,_pipeline,_shader]))
+	RenderingServer.call_on_render_thread(_free.bind(_targets.values()+[_kinds,_blank,_clear,_carried,_placed,_sampler,_pipeline,_shader,_rays_pipeline,_rays]))
+
+func _placed_lights() -> Array:
+	if fixtures is Array: return fixtures
+	var bench: Variant = host.shared_workbench
+	return bench.strata.placed_lights() if bench != null and is_instance_valid(bench.strata) else []
 
 func _clock() -> float:
 	return 1.0 if float(settings.still) > 0.0 else fmod(Time.get_ticks_msec()/1000.0,3600.0)
@@ -133,6 +167,7 @@ func _process(_delta: float) -> void:
 	material.set_shader_parameter("mirror",float(settings.mirror))
 	material.set_shader_parameter("foliage",float(settings.foliage))
 	material.set_shader_parameter("clock",_clock())
+	material.set_shader_parameter("flame",float(settings.flame))
 	for key: String in ["native_pixel_mapping_enabled","content_screen_origin","content_screen_size","world_zero_screen","world_units_per_screen_pixel"]:
 		material.set_shader_parameter(key,world.get_shader_parameter(key))
 	# The rear planes, when a layered map is open: dressing and walls, each with its own parallax shift.
@@ -162,19 +197,24 @@ func _process(_delta: float) -> void:
 	_light = {"lit":_views.lit,"way":_views.way,"window_origin":Vector2(origin),"window_size":Vector2(size_),"ambient":float(settings.ambient),"clock":_clock()} if float(settings.light) > 0.0 and frames > 1 else {}
 	if host.physical_actor_overlay != null: host.physical_actor_overlay.receive_light(_light)      # this frame's window, not the last one's
 	if float(settings.torch) > 0.0: torch = camera+(host.world_view.get_local_mouse_position()-host.view_content_rect().position)/host.view_content_rect().size*cells
-	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,Vector2i((dress+Vector2.ONE*0.5).floor()),torch,settings.duplicate(),_machine_lamps(),host.last_uploaded_world_generation,preview))
+	var level := clampi(int(settings.quality),0,2)
+	var placed := Fixtures.pack(_placed_lights(),Rect2(origin,size_),_clock(),float(settings.placed),BINS[level])
+	var outlines: Texture2D = loose_pieces.silhouettes(extent) if is_instance_valid(loose_pieces) and (placed[0] > 0 or float(settings.shadow) > 0.0) else null
+	_post.show_frame(self,cells,placed[0] > 0)
+	RenderingServer.call_on_render_thread(_compute.bind(source.get_rid(),looks.get_rid() if dressed else RID(),lut.get_rid(),rear,origin,size_,extent,layers,wall_origin,Vector2i((dress+Vector2.ONE*0.5).floor()),torch,settings.duplicate(),_machine_lamps(),host.last_uploaded_world_generation,preview,placed,outlines.get_rid() if outlines != null else RID(),level))
 	frames += 1
 
-func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, size_: Vector2i, extent: Vector2i, layers: int, wall_origin: Vector2i, dress: Vector2i, torch: Vector2, how: Dictionary, carried: PackedFloat32Array, generation: int, preview: int) -> void:
-	if not _pipeline.is_valid(): return
+func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, size_: Vector2i, extent: Vector2i, layers: int, wall_origin: Vector2i, dress: Vector2i, torch: Vector2, how: Dictionary, carried: PackedFloat32Array, generation: int, preview: int, placed: PackedFloat32Array, outlines: RID, level: int) -> void:
+	if not _pipeline.is_valid() or not _rays_pipeline.is_valid(): return
 	var need := Vector2i(maxi(size_.x,_window.x),maxi(size_.y,_window.y))
 	if need != _window or _targets.is_empty():
-		for key: String in ["cue","lit","way","wall","skin","wall_skin"]:
+		for key: String in PICTURES:
 			var old: RID = _targets.get(key,RID())
 			_targets[key] = _texture(need+Vector2i.ONE*4 if key.begins_with("wall") else need,RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT if key in ["wall","way"] else RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
 			_views[key].texture_rd_rid = _targets[key]
 			if old.is_valid(): _device.free_rid(old)          # after the view has let go of it
 			material.set_shader_parameter(key,_views[key])
+			_post.material_.set_shader_parameter(key,_views[key])
 		_window = need
 	if not _tiles_ready:
 		for key: String in ["tile_colour","tile_place"]:
@@ -200,6 +240,27 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		var u := RDUniform.new()
 		u.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE; u.binding = 4+i if i < 5 else 8+i
 		u.add_id(_targets[["cue","lit","way","tile_colour","tile_place","wall","skin","wall_skin"][i]]); set_.append(u)
+	if _bins != BINS[level] or not _targets.has("rays"):
+		var old: RID = _targets.get("rays",RID())
+		_targets.rays = _texture(Vector2i(BINS[level],Fixtures.SLOTS),RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT)
+		if old.is_valid(): _device.free_rid(old)
+		_bins = BINS[level]
+	var shapes: RID = RenderingServer.texture_get_rd_texture(outlines) if outlines.is_valid() else RID()
+	var loose := int(shapes.is_valid())
+	if loose == 0: shapes = _clear
+	var lights := placed.to_byte_array()
+	_device.buffer_update(_placed,0,lights.size(),lights)
+	for row: Array in [[17,_targets.rays],[21,shapes]]:
+		var u := RDUniform.new()
+		u.uniform_type = RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE; u.binding = row[0]
+		u.add_id(_sampler); u.add_id(row[1]); set_.append(u)
+	for row: Array in [[19,_targets.beam],[20,_targets.aux]]:
+		var u := RDUniform.new()
+		u.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE; u.binding = row[0]
+		u.add_id(row[1]); set_.append(u)
+	var hung := RDUniform.new()
+	hung.uniform_type = RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER; hung.binding = 18
+	hung.add_id(_placed); set_.append(hung)
 	var bytes := carried.to_byte_array()
 	_device.buffer_update(_carried,0,bytes.size(),bytes)
 	var held := RDUniform.new()
@@ -207,16 +268,34 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	held.add_id(_carried); set_.append(held)
 	var bound := UniformSetCacheRD.get_cache(_shader,0,set_)
 	var list := _device.compute_list_begin()
+	if placed[0] > 0:
+		var ray_set: Array[RDUniform] = []
+		for row: Array in [[0,inputs[0]],[1,_kinds],[2,shapes]]:
+			var u := RDUniform.new()
+			u.uniform_type = RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE; u.binding = row[0]
+			u.add_id(_sampler); u.add_id(row[1]); ray_set.append(u)
+		var target := RDUniform.new()
+		target.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE; target.binding = 3
+		target.add_id(_targets.rays); ray_set.append(target)
+		var held_lights := RDUniform.new()
+		held_lights.uniform_type = RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER; held_lights.binding = 4
+		held_lights.add_id(_placed); ray_set.append(held_lights)
+		_device.compute_list_bind_compute_pipeline(list,_rays_pipeline)
+		_device.compute_list_bind_uniform_set(list,UniformSetCacheRD.get_cache(_rays,0,ray_set),0)
+		var reach := PackedInt32Array([extent.x,extent.y,_bins,loose]).to_byte_array()
+		_device.compute_list_set_push_constant(list,reach,reach.size())
+		_device.compute_list_dispatch(list,(_bins+63)/64,int(placed[0]),1)
+		_device.compute_list_add_barrier(list)
 	_device.compute_list_bind_compute_pipeline(list,_pipeline)
 	_device.compute_list_bind_uniform_set(list,bound,0)
 	# The light stage also says which cells are Play and which are dressing, so it runs without lamps too.
-	for stage: int in ([0]+([3] if layers & 8 else [])+[1,2]):
+	for stage: int in ([0]+([3] if layers & 8 else [])+[1,4,2]):
 		var area := size_+Vector2i.ONE*3 if stage == 3 else size_
 		var push := PackedInt32Array([origin.x,origin.y,area.x,area.y,extent.x,extent.y,stage,layers]).to_byte_array()
 		push.append_array(PackedFloat32Array([torch.x,torch.y,float(how.torch),float(how.shadow)]).to_byte_array())
 		push.append_array(PackedInt32Array([wall_origin.x,wall_origin.y]).to_byte_array())
 		push.append_array(PackedFloat32Array([0.12 if frames > 3 and not reset else 1.0,_clock()]).to_byte_array())
-		push.append_array(PackedInt32Array([dress.x,dress.y,0,0]).to_byte_array())
+		push.append_array(PackedInt32Array([dress.x,dress.y,level,loose]).to_byte_array())
 		_device.compute_list_set_push_constant(list,push,push.size())
 		var across := size_/16+Vector2i.ONE*2 if stage == 1 else area
 		_device.compute_list_dispatch(list,(across.x+7)/8,(across.y+7)/8,1)

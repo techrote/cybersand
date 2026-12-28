@@ -3,21 +3,28 @@ extends PopupPanel
 ## Compact control for the opt-in relief and local light. Every slider changes the live picture at once.
 ## Nothing here touches the World, a save or the Compatibility renderer.
 const FILE := "user://workbench/lighting.json"
-const NIGHT := {"on":true,"relief":1.0,"light":1.0,"shadow":0.8,"ambient":0.6,"mirror":0.8,"foliage":0.8,"surface":1.0,"lamps":1.0,"torch":0.0}
+const NIGHT := {"on":true,"relief":1.0,"light":1.0,"shadow":0.8,"ambient":0.6,"mirror":0.8,"foliage":0.8,"surface":1.0,"lamps":1.0,"torch":0.0,"flame":1.0,"placed":1.0,"shafts":0.6,"haze":0.15,"bloom":0.35,"exposure":1.0,"contrast":1.0,"colour":1.0}
+# What each level costs is set in material_relief.gd: reach of local light, rays and taps of placed lights, bloom levels.
+const LEVELS := ["Performance · GTX 1650 Super","Balanced","High · TITAN RTX"]
 const ROWS := [["relief","Relief",1.6,"Grooves, seams and rounded edges on built surfaces"],["light","Lamp light",1.6,"Fire, lava, neon and lit lamps light what is near them"],
 	["shadow","Shadows",1.0,"Solid cells block that light"],["ambient","Daylight",1.0,"Lower it for night: the lamps do the rest"],
 	["mirror","Water mirror",1.0,"Calm liquid reflects what stands above it"],["foliage","Foliage",1.0,"Light through leaves, slow gusts and a faint night glow"],
 	["surface","Texture",1.5,"Each material's own surface: bark, leaves, cast metal, stains, rubbed edges, contact shadow"],
 	["lamps","Machine lamps",1.6,"Headlamps, engine glow and charge light carried by the machines"],
-	["torch","Torch at cursor",1.5,"A warm light that follows the mouse"]]
+	["torch","Torch at cursor",1.5,"A warm light that follows the mouse"],
+	["placed","Placed lights",1.6,"Every spot, strip, projector and sky key together"],["flame","Flame and smoke",1.0,"Tongues of flame, soft smoke and steam. 0 shows plain cells"],
+	["shafts","Beams in air",1.6,"Dust, smoke and steam show a beam passing"],["haze","Distance haze",1.0,"Mist over what lies behind the play layer"],
+	["bloom","Bloom",1.6,"Light spilling from the brightest parts"],["exposure","Exposure",1.6,"Never changes by itself"],
+	["contrast","Contrast",1.6,"1 leaves the picture as painted"],["colour","Colour",1.6,"0 is grey, 1 as painted"]]
 const MACHINES := {"painted":true,"contact":true,"names":false}      # work without Vulkan too
 var wb: Control
-var values: Dictionary = NIGHT.merged(MACHINES)
+var values: Dictionary = NIGHT.merged(MACHINES).merged({"quality":1.0})
 var _on := CheckButton.new()
 var _state := Label.new()
 var _painted := CheckButton.new()
 var _contact := CheckButton.new()
 var _names := CheckButton.new()
+var _level := OptionButton.new()
 var _sliders := {}
 var notice: HBoxContainer
 
@@ -44,6 +51,27 @@ func mount(bench: Control) -> void:
 		values.on = on
 		apply())
 	top.add_child(reset)
+	for text: String in LEVELS: _level.add_item(text)
+	_level.tooltip_text = "Performance shortens local light and halves the rays of placed lights. The materials and the lights themselves stay."
+	_level.item_selected.connect(func(i: int) -> void: change("quality",float(i)))
+	top.add_child(_level)
+	var bare := Button.new()
+	bare.text = "Effects off"
+	bare.tooltip_text = "No bloom, haze, beams or grade. Relief, light and shadow stay."
+	bare.pressed.connect(func() -> void:
+		values.merge({"bloom":0.0,"haze":0.0,"shafts":0.0,"exposure":1.0,"contrast":1.0,"colour":1.0},true)
+		apply())
+	top.add_child(bare)
+	var place := Button.new()
+	place.text = "Lights and backdrops…"
+	place.pressed.connect(func() -> void:
+		hide()
+		wb.light_rig.open(0))
+	top.add_child(place)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation",18)
+	box.add_child(grid)
 	for row: Array in ROWS:
 		var line := HBoxContainer.new()
 		var label := Label.new()
@@ -61,7 +89,7 @@ func mount(bench: Control) -> void:
 		figure.custom_minimum_size.x = 36
 		line.add_child(figure)
 		_sliders[row[0]] = [slider,figure]
-		box.add_child(line)
+		grid.add_child(line)
 	var machines := HFlowContainer.new()
 	box.add_child(machines)
 	for row: Array in [[_painted,"Painted machines","Off shows the bare collider shapes","painted"],[_contact,"Contact shadows","Dark where a machine meets the ground, and a landing mark below it","contact"],[_names,"Names in play","Name tags always show while paused. This keeps them on while playing","names"]]:
@@ -98,7 +126,7 @@ func _fallback_notice(text: String) -> void:
 # From a file: what is not a known switch or a strength within reach is left as it was.
 func take(look: Dictionary) -> void:
 	for key: String in ["on"]+MACHINES.keys(): if look.get(key) is bool: values[key] = look[key]
-	for key: String in NIGHT: if key != "on" and look.get(key) is float and is_finite(look[key]): values[key] = clampf(look[key],0.0,1.6)
+	for key: String in NIGHT.keys()+["quality"]: if key != "on" and look.get(key) is float and is_finite(look[key]): values[key] = clampf(look[key],0.0,2.0 if key == "quality" else 1.6)
 
 func change(key: String, value: Variant) -> void:
 	if values.get(key) == value: return
@@ -119,6 +147,7 @@ func apply(keep: bool = true) -> void:
 	_painted.set_pressed_no_signal(values.painted)
 	_contact.set_pressed_no_signal(values.contact)
 	_names.set_pressed_no_signal(values.names)
+	_level.select(int(values.quality))
 	var reason: String = wb.host.set_material_relief(wanted)
 	_on.set_pressed_no_signal(values.on and reason.is_empty())
 	for key: String in _sliders:
@@ -132,5 +161,5 @@ func apply(keep: bool = true) -> void:
 	if file != null: file.store_string(JSON.stringify(values))
 
 func open() -> bool:
-	popup_centered(Vector2i(400,398))
+	popup_centered(Vector2i(760,300))
 	return true

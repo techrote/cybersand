@@ -207,6 +207,7 @@ var reciprocal_panel: Control
 # Created only by the explicit Strata action or a layered document load. The
 # ordinary startup keeps its existing World, presentation and publication path.
 var strata: Node
+var light_rig: Node
 var lighting: PopupPanel
 var clearance: Control                       # made the first time it is asked for
 var display: PopupPanel
@@ -659,6 +660,11 @@ func setup(controller: Control, recovery: Dictionary = {}, recovery_sources: Dic
 	actions.register_action("aviary.open","Brass Heron Aviary","Replace the paused map with an editable four-layer Acrobat crossing.",Aviary.open.bind(self))
 	lighting = preload("res://scripts/workbench_lighting_panel.gd").new()
 	lighting.mount(self)
+	light_rig = preload("res://scripts/workbench_light_rig.gd").new()
+	add_child(light_rig)
+	light_rig.mount(self)
+	actions.register_action("lights.place","Lights · place and aim","Spots, strips, patterned projectors and a sky key. Drag them in the World.",light_rig.open.bind(0))
+	actions.register_action("lights.backdrops","Backdrops · skyline, mist, 3D city","Sheets behind the drawn layers, each with its own depth and parallax.",light_rig.open.bind(1))
 	display = preload("res://scripts/workbench_display_panel.gd").new()
 	display.mount(self)
 	holds.mount(self)
@@ -3322,6 +3328,7 @@ func _world_input(event: InputEvent) -> void:
 	if modal_input_blocked(): return
 	if is_instance_valid(demolition) and demolition.world_input(event): return
 	if is_instance_valid(breakable) and breakable.world_input(event): return
+	if is_instance_valid(light_rig) and light_rig.world_input(event): return
 	if host.has_method("workbench_mechanical_active") and host.workbench_mechanical_active() \
 			and host.workbench_mechanics.world_input(event): return
 	if _camera_world_input(event): return
