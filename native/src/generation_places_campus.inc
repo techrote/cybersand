@@ -1117,7 +1117,13 @@ void overcast(const Kit& k) {
         const double w = r.range(120, 460), h = r.range(6, 22), at = r.u();
         const int cx = R(w + 8 + at * std::max(0.0, L - 2 * w - 16)), cy = lid + 160 + i * (900 - 160) / 34 + r.in(-20, 20);
         const P tone = i % 3 == 0 ? ink::SOOT : ink::IRON;
-        for (int v = 0; v < R(h); v += 2) { const double q = (v + 1) / h; const int half = R(w * std::sqrt(1 - q * q)); k.p.box(FAR, cx - half, cy - v, 2 * half, 2, tone); }                   // flat underneath, as cloud is
+        // Sample two-row bands at their centres. R(h) can include a last
+        // band whose centre is outside the ellipse, where no ink belongs.
+        for (int v = 0; v + 1 < h; v += 2) {
+            const double q = (v + 1) / h;
+            const int half = R(w * std::sqrt(1 - q * q));
+            k.p.box(FAR, cx - half, cy - v, 2 * half, 2, tone);
+        }
     }
 }
 void land_campus(const Kit& k, std::vector<Socket>* out) {
