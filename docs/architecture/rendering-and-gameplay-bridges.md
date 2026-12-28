@@ -116,7 +116,9 @@ The snapshot owner calls `World::needs_wide_snapshot()` once per publication.
 A world with only byte-sized material IDs can keep its legacy RG8 layout.
 If any ID exceeds 255, all nonempty patches need four channels, even patches
 covering lower IDs. R carries the low byte, G the visible condition and B
-the high byte. A is reserved. The authored finish remains separate. Choose
+the high byte. A is reserved and canonical per pixel. It is zero for Empty
+and 255 for projected matter, including a Water overlay. The authored
+finish remains separate. Choose
 the stride and pass the same width to `World::copy_render_cells` before
 acknowledging dirty regions. A legacy copy of a wide world refuses without
 writing the destination.
@@ -147,6 +149,15 @@ with an unchanged destination. The [reference](../../native/tests/render_copy_re
 derives the reserved channel from literal chunk contents independently of
 the production occupancy counter. This measures native copy correctness
 only. GPU uploads have a separate contract.
+
+On 28 December 2026 the native change at `ca5de8f832` and the literal
+reference at `27b98e51a1` removed the dependence of an Empty pixel on
+neighbours in the same chunk. A sparse full copy, a resident copy and a
+dirty erase must agree byte for byte. MSVC x64 standalone qualification
+passed 333,905 assertions over 389 regions. The Linux Godot 4.7
+[temporal fixture](../../godot/tests/test_workbench_temporal_dense.gd)
+passed 3,423 checks including restoration of the initial image identity
+while its previous frame still records the obstruction.
 
 ## Does a small dirty patch mean a small GPU upload?
 

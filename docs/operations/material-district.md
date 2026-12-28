@@ -607,6 +607,43 @@ input. The older results below belong to the previous checkpoint.
 
 ## What ran in the Windows player?
 
+### Desktop regression checks, 28 December 2026
+
+On Windows, the extracted `5c5c3ccd82` player returned to the launcher
+through **Desk → Feature launcher → Return without saving**. The separate
+headless checks used Godot 4.7 and the on-disk reader corrected in
+`d56efe3aa2`. Orbital Fabrication, Terraced Arcology,
+Monumental Viaduct and Biomechanical Vault passed paused load, save and
+reopen checks including their material and finish planes. Validate the
+decoded start. The disk-only `paint_version` field is invalid inside a
+live setup. Art tests at `6fa5734951` set Draw Focus before painting.
+An explicitly enabled Wall destination can fill Empty. A subsequent
+agent erase still excludes that Wall.
+
+The retained Linux plugin at `5c5c3ccd82` imported
+`std::__cxx11::basic_string::_M_replace_cold` at GLIBCXX_3.4.31.
+Changing how Places assembles strings preserved the catalogue bytes.
+The Linux build from `ca5de8f832` passed the existing runtime floor and
+loaded with Jammy's `libstdc++.so.6.0.30` in Godot 4.7. All 72 Places
+checks passed. This addresses the plugin import independently of
+Windows Godot's generated backdrop descriptors. The source inventory
+allows the three specific descriptors only with their registered inputs.
+
+For the Linux OpenGL [capture set](https://github.com/techrote/cybersand/actions/runs/52192484438)
+at `5c5c3ccd82`, candidate and independent absorption reference agreed
+byte for byte across 16 frames. The historical comparison differed on
+26 material IDs. The reviewed shader SHA-256 is
+`05fc00e3352d2879c24481faf194dfffab0330b9078089d912686daf6e3906c1`.
+This comparison covers the palette fixture only.
+
+The separate opt-in compact shader at `322dd00fdf` matched all 36 raw
+HDR rows in Linux Mesa 25.2.8 llvmpipe. On the Windows TITAN RTX,
+ANGLE differed on one synthetic flair-47 fractional blend, by at most
+one RGBA8 code. Forcing that ANGLE shader through native NVIDIA OpenGL
+differed on seven HDR rows with identical RGBA8 output. The exact
+comparisons remain in force. Neither run exercises the default Vulkan
+path. The Windows ANGLE static region probe passed all 12 rows.
+
 ### L and XL, 27 December 2026
 
 Scripted Windows Godot 4.7 Vulkan Forward+ on a TITAN RTX used the
