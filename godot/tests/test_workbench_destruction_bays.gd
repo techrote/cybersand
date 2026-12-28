@@ -137,7 +137,9 @@ func exercise() -> bool:
 		if report != null: report.store_string(JSON.stringify(turn,"\t"))
 	print("BAYS ",JSON.stringify(turn))
 	check(ctl.fault.is_empty() and turn.first_motion >= 0,"the west slab falls")
-	if span: check(turn.east_lost == 308*8,"the whole unsupported deck goes")
+	if span:
+		check(turn.east_lost == 308*8 and turn.largest == 10976 and turn.peak == 1,"the entire unsupported slab goes as one body")
+		check(turn.first_body == 1 and turn.first_motion in range(1,7),"no deferred split or ghost support")
 	elif baseline: check(turn.east_lost > 0,"merged control reproduces the lateral failure")
 	else: check(turn.east_lost == 0 and turn.east_body < 0,"independently supported east bay stands")
 	return true

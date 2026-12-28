@@ -26,6 +26,7 @@ var is_show := false
 var lamp_rows := 0
 var initial_lighting := 0
 var fixture_frames := 0
+var missed_light := false
 var ready_limit := 0
 
 func _initialize() -> void:
@@ -107,6 +108,7 @@ func on_turn() -> void:
 	if profile: ledger.append([n,ctl.material._owner.segment_cost_status(true)])
 
 func on_picture() -> void:
+	if not relief.visible and kind != "wide": missed_light = true
 	var serial: int = host.last_uploaded_render_snapshot_serial
 	if serial != last_serial:
 		last_serial = serial
@@ -190,7 +192,7 @@ func run() -> void:
 	f.store_string(JSON.stringify(data))
 	f.close()
 	print("FINISH ",kind," ",turns.back()," peak ",peak," ",data.final_camera," ",data.final_view)
-	quit(0 if relief.error.is_empty() else 8)
+	quit(0 if relief.error.is_empty() and not missed_light and data.final_camera == data.camera and data.final_view == data.view and data.lit == data.final_lit else 8)
 
 
 
