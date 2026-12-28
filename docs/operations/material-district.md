@@ -639,7 +639,9 @@ This comparison covers the palette fixture only.
 The separate opt-in compact shader at `322dd00fdf` matched all 36 raw
 HDR rows in Linux Mesa 25.2.8 llvmpipe. On the Windows TITAN RTX,
 ANGLE differed on one synthetic flair-47 fractional blend, by at most
-one RGBA8 code. Forcing that ANGLE shader through native NVIDIA OpenGL
+one RGBA8 code. A second run reproduced it and found one more HDR
+difference on a suppressed-flair row with identical RGBA8 output.
+Forcing that ANGLE shader through native NVIDIA OpenGL
 differed on seven HDR rows with identical RGBA8 output. The exact
 comparisons remain in force. Neither run exercises the default Vulkan
 path. The Windows ANGLE static region probe passed all 12 rows.
