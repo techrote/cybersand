@@ -268,6 +268,8 @@ private:
     void clear_inventory() noexcept;
     void refresh_surface(std::size_t index) noexcept;
     void refresh_neighbor_surfaces(std::size_t index) noexcept;
+    std::uint32_t count_islands(GeometryScratch& scratch) noexcept;
+    [[nodiscard]] bool connected_around(std::size_t index) const noexcept;
 
     Handle handle_{};
     std::uint64_t world_incarnation_{}, captured_tick_{};
@@ -282,6 +284,7 @@ private:
     Bounds bounds_{};
     Phase phase_{Phase::Empty};
     bool authoritative_{}, geometry_dirty_{};
+    std::uint32_t known_islands_{}; // Zero until certified for the current structural mask.
     std::int16_t ambient_temperature_{200};
     std::uint32_t max_shapes_{};
     bool coarsen_cover_{};

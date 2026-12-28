@@ -976,7 +976,7 @@ void CyberObjectShardLab::fill_carriers(std::span<const os::Shard> shards, bool 
     }
 }
 
-Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evidence, bool shared_grid, bool frozen) {
+Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evidence, bool shared_grid, bool frozen, bool changes_only) {
     if (!owned()) return refusal("Fenced");
     try {
         const auto& source = coordinator_->snapshot(include_world);
@@ -1065,7 +1065,12 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
         output["reabsorption"]=reabsorption;
         Array shards;
         if (source.shards.size()>carrier_cache_.size()) return fail("CarrierSnapshotCapacity");
-        fill_carriers(source.shards, full_evidence);
+        // Ordinary physics needs a complete list of owners for retirement,
+        // but full rows only for operations awaiting a receipt. A moving
+        // pose alone otherwise recreates every row on every busy turn.
+        changes_only = changes_only && shared_grid && !full_evidence && !frozen;
+        PackedInt64Array retained;
+        if (!changes_only) fill_carriers(source.shards, full_evidence);
         std::size_t slot=0;
         for (const auto& shard : source.shards) {
             auto& cached=carrier_cache_[slot++];
@@ -1073,6 +1078,12 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
             const auto handle = shard.handle();
             const os::BodyView* body = nullptr;
             for (const auto& candidate : source.bodies) if (candidate.shard == handle) { body = &candidate; break; }
+            if (changes_only) {
+                if (shard.owns_inventory()) retained.push_back(static_cast<std::int64_t>(handle.id));
+                if (!(body && body->geometry_pending) &&
+                    !(source.promotion.present && source.promotion.shard == handle) &&
+                    !(source.reabsorption.present && source.reabsorption.shard == handle)) continue;
+            }
             const auto bounds = shard.bounds();
             const auto& geometry = shard.geometry();
             // Within one synchronization most pieces are read several times and
@@ -1161,6 +1172,7 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
             shards.push_back(row);
         }
         output["shards"] = shards;
+        if (changes_only) output["retained_ids"] = retained;
         if (!full_evidence || frozen) {
             output["evidence_scope"] = frozen ? "presentation" : "synchronization";
             return output;

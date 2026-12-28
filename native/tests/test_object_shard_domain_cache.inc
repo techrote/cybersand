@@ -101,8 +101,9 @@ void m5_dry_domain_cache_preserves_refusals() {
         // Keep the original range explicit alongside the wide inventory.
         if (id==237) { CHECK(appended_materials==106);CHECK(appended_structural==50); }
         if (id==309) { CHECK(appended_materials==178);CHECK(appended_structural==110); }
+        if (id==317) { CHECK(appended_materials==186);CHECK(appended_structural==118); }
     }
-    CHECK(appended_materials==186);CHECK(appended_structural==118);
+    CHECK(appended_materials==197);CHECK(appended_structural==129);
     CHECK(owner.completed_tick_index()==tick);
     std::printf("M5_CUMULATIVE_MATERIAL_REFUSALS descriptors=%u scope=PREDICATE_ONLY\n",appended_materials);
 

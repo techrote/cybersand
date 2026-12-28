@@ -74,7 +74,7 @@ private:
     std::uint64_t terrain_session_{}, terrain_incarnation_{};
     Array terrain_export_;
     void fill_carriers(std::span<const cybersand::object_shard::Shard> shards, bool lists);
-    [[nodiscard]] Dictionary snapshot_impl(bool include_world, bool full_evidence, bool shared_grid, bool frozen = false);
+    [[nodiscard]] Dictionary snapshot_impl(bool include_world, bool full_evidence, bool shared_grid, bool frozen = false, bool changes_only = false);
     std::uint64_t terrain_epoch_ = 0; // Of the tiles last exported; 0 when none were.
     [[nodiscard]] Array export_terrain(std::uint64_t epoch, std::span<const cybersand::object_shard::TerrainChunk> chunks,
         std::uint64_t session, std::uint64_t incarnation);

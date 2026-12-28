@@ -213,7 +213,9 @@ var _hold_roster := false # Several shapes are being installed; the roster is ch
 func _read_material_frame(full_evidence: bool = true, frozen_grid: bool = false) -> bool:
 	# This private synchronization frame is never a public/presentation cache.
 	# material_snapshot() always asks native for fresh complete current carriers.
-	if frozen_grid and not full_evidence and _native_world.has_method("object_shard_sync_snapshot"):
+	if frozen_grid and not full_evidence and served_covers and not _m5_enabled and _native_world.has_method("object_shard_pending_snapshot"):
+		_material_frame = _native_world.object_shard_pending_snapshot()
+	elif frozen_grid and not full_evidence and _native_world.has_method("object_shard_sync_snapshot"):
 		_material_frame = _native_world.object_shard_sync_snapshot()
 	else:
 		_material_frame = _native_world.object_shard_snapshot(false,full_evidence)
@@ -364,8 +366,10 @@ func _synchronize_population(discover: bool, maximum_operations: int) -> Diction
 		var terrain: Dictionary = _install_material_terrain(false)
 		if not terrain.get("accepted",false):
 			return terrain
-		var retained: Dictionary = {}
-		for shard: Dictionary in _material_frame.shards:
+		# The sparse projection returns every current inventory ID. Identity,
+		# dimensions and mass are replaced on activation or geometry install.
+		var retained: Variant = _material_frame.get("retained_ids",{})
+		if retained is Dictionary: for shard: Dictionary in _material_frame.shards:
 			if shard.get("owns_inventory",false):
 				retained[int(shard.id)] = true
 			if _material_bodies.has(int(shard.id)):
@@ -1405,20 +1409,30 @@ var _reads_shapes: int = -1
 # and the solver wakes nobody: what lay asleep on it stays in the air. Wake every
 # piece that touches a rectangle which is no longer there.
 func _wake_near(gone: Array[Rect2], except: int = -1,
-		before := PackedInt32Array(), after := PackedInt32Array(), source := Transform2D.IDENTITY) -> void:
+		before := PackedInt32Array(), after := PackedInt32Array(), source := Transform2D.IDENTITY,
+		sleepers: Dictionary = {}) -> void:
 	if _m5_enabled or (gone.is_empty() and before.is_empty()): return
 	if gone.is_empty() and _reads_lost():
-		var asleep: Array[RigidBody2D] = []
-		var boxes := PackedFloat32Array()
-		for id: Variant in _material_bodies:
-			var record: Dictionary = _material_bodies[id]
-			if int(id) == except or not record.active or not record.node.sleeping: continue
-			var pose: Transform2D = PhysicsServer2D.body_get_state(record.node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
-			var box: Rect2 = (pose * Rect2(0,0,record.native.width,record.native.height)).grow(2.0)
-			asleep.append(record.node)
-			boxes.append_array(PackedFloat32Array([box.position.x,box.position.y,box.end.x,box.end.y]))
-		if asleep.is_empty(): return
-		for index: int in _native_world.cover_lost(before,after,source,boxes): asleep[index].sleeping = false
+		# A run of terrain replacements can wake sleepers but never moves
+		# them or puts another piece to sleep. Its first reading covers all.
+		if sleepers.is_empty():
+			var asleep: Array[RigidBody2D] = []
+			var boxes := PackedFloat32Array()
+			for id: Variant in _material_bodies:
+				var record: Dictionary = _material_bodies[id]
+				if int(id) == except or not record.active or not record.node.sleeping: continue
+				var pose: Transform2D = PhysicsServer2D.body_get_state(record.node.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM)
+				var box: Rect2 = (pose * Rect2(0,0,record.native.width,record.native.height)).grow(2.0)
+				asleep.append(record.node)
+				boxes.append_array(PackedFloat32Array([box.position.x,box.position.y,box.end.x,box.end.y]))
+			sleepers.nodes = asleep
+			sleepers.boxes = boxes
+		if sleepers.nodes.is_empty(): return
+		for index: int in _native_world.cover_lost(before,after,source,sleepers.boxes):
+			var sleeper: RigidBody2D = sleepers.nodes[index]
+			if sleeper.sleeping:
+				sleeper.sleeping = false
+				_cost("cover_wakes",1)
 		return
 	for id: Variant in _material_bodies:
 		var record: Dictionary = _material_bodies[id]
@@ -1733,8 +1747,15 @@ func _install_material_geometry(shard: Dictionary) -> Dictionary:
 	var shapes_changed: bool = rectangles != record.rectangles
 	var mass_changed: bool = not _material_mass_matches(node,shard)
 	if shapes_changed:
+		# A little interior corrosion can change exact rectangles without
+		# changing a single collider. Mass and the native receipt still move on.
+		var previous: Variant = record.placed
 		_place_rectangles(node,record,rectangles)
-		_wake_near([],id,record.rectangles,rectangles,pose)
+		if record.get("outline",false) and previous == record.placed:
+			_cost("outline_unchanged",1)
+		else:
+			_wake_near([],id,record.rectangles,rectangles,pose)
+			_cost("cover_replaced",1)
 	if ((shapes_changed or mass_changed) and not _install_material_mass(node,shard)) or not _body_cover_matches(record):
 		return _material_hold("material_geometry_readback_after_mutation")
 	if shapes_changed or mass_changed:
@@ -1846,6 +1867,7 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 	var receipts: Array = []
 	var present: Dictionary = {}
 	var missing := {}
+	var sleepers := {}
 	for index: int in rows:
 		var chunk: Dictionary = chunks[index]
 		var id: int = int(chunk.id)
@@ -1875,7 +1897,7 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 				_place_rectangles(node,previous,rectangles)
 				if not _material_shapes_match(node.get_rid(),previous.placed): return _material_hold("material_terrain_readback")
 				previous.merge({"revision":int(chunk.revision),"digest":str(chunk.digest),"rectangles":rectangles},true)
-				_wake_near([],-1,before,rectangles)
+				_wake_near([],-1,before,rectangles,Transform2D.IDENTITY,sleepers)
 				if want_receipts: receipts.append({"id":id,"revision":previous.revision,"digest":previous.digest})
 				continue
 			node.name = "NativeTerrain_%d" % id
@@ -1899,7 +1921,7 @@ func _install_material_terrain_inner(want_receipts: bool = true) -> Dictionary:
 			if not previous.is_empty():
 				previous.node.free()
 			_material_terrain[id] = {"node":node,"revision":int(chunk.revision),"digest":str(chunk.digest),"rectangles":rectangles,"placed":placed,"served":served_covers}
-			if not previous.is_empty(): _wake_near([],-1,before,rectangles)
+			if not previous.is_empty(): _wake_near([],-1,before,rectangles,Transform2D.IDENTITY,sleepers)
 		var installed: Dictionary = _material_terrain[id]
 		if not _material_shapes_match(installed.node.get_rid(),installed.placed):
 			return _material_hold("material_terrain_current_readback")

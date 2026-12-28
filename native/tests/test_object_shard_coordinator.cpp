@@ -1287,7 +1287,7 @@ void blocked_product_lifetime_and_draining_inventory() {
         }
     }
     CHECK(shard->payload(product).material == Material::Smoke);
-    CHECK(shard->payload(product).state_a == material_definition(Material::Smoke).initial_state_a);
+    CHECK(shard->payload(product).state_a == material_lifecycle::kSpentFlameSmoke);
     CHECK(shard->schedule(product).incarnation != incarnation);
     CHECK(shard->counts().structural == 0 && shard->phase() == Phase::Draining);
     CHECK(shard->owns_inventory() && shard->counts().products == 1);
@@ -2844,6 +2844,42 @@ void drawn_cells_are_exactly_the_overlapped_ones() {
     CHECK(wrong==0);CHECK(refused==0 && covered>60000);
     if (wrong || refused || covered<=60000) std::fprintf(stderr,"Drawn cells: %u wrong, %u moves refused, %u covered\n",wrong,refused,covered);
     check_population_balance(attached);
+}
+
+// Two small losses on successive chemistry turns. The first has a path
+// around it. The second severs a one-cell joint while the first is pending.
+void last_joint_interrupts_coalesced_geometry() {
+    for (const bool together:{false,true}) {
+        World owner;
+        owner.reserve_region({-32,-32,192,160});owner.reserve_temperature_region({-32,-32,192,160});
+        owner.set_simulation_region(RectI64{0,0,128,96});owner.configure_transient_obstacles({0,0,128,96},true);
+        (void)owner.tick();
+        Coordinator attached(owner,small_config());attached.set_geometry_pace(8,together);
+        for (int y=40;y<46;++y) for (int x=40;x<65;++x) if (x!=52 || y==42)
+            CHECK(attached.edit(x,y,{Material::PaintedSteel}).outcome==Outcome::Accepted);
+        const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
+        if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) return;
+        auto* shard=CoordinatorTestAccess::registry(attached).find(loose.shard);
+        const auto bounds=shard->bounds();
+        const auto revision=shard->geometry().revision;
+        const auto bite=[&](int x,int y) {
+            CHECK(attached.begin_owner_world_tick().outcome==Outcome::Accepted);
+            (void)owner.tick();
+            // Exercise the same live write as Acid at the owner boundary,
+            // without depending on which neighbour the reactant selects.
+            const auto at=static_cast<std::size_t>((y-bounds.y)*bounds.width+x-bounds.x);
+            CHECK(shard->structural(at));
+            CHECK(shard->set_cell(at,{},Role::Empty,owner.completed_tick_index())==Outcome::Accepted);
+            CHECK(attached.after_owner_world_tick().outcome==Outcome::Accepted);
+        };
+        bite(44,42);
+        CHECK(shard->geometry_dirty() && shard->geometry().revision==revision && !attached.paused());
+        bite(52,42);
+        CHECK(!shard->geometry_dirty() && shard->geometry().revision==revision+1 && attached.paused());
+        CHECK(shard->geometry().split_pending && shard->geometry().islands==2);
+        install_geometry(attached);
+        CHECK(attached.prepare_next().outcome==Outcome::Accepted);
+    }
 }
 
 // A piece in two islands with no body slot free stays one piece until there is.
@@ -5647,6 +5683,7 @@ int main() {
     crushed_floor_becomes_rubble_between_its_neighbours();
     drawn_cells_are_exactly_the_overlapped_ones();
     overdue_split_waits_while_losses_share_a_shape();
+    last_joint_interrupts_coalesced_geometry();
     m4_reabsorption_release_refusal_keeps_accepted_edit_custody();
     m4_returned_inventory_resumes_exact_ordinary_world_chemistry();
     m4_fragmentation_does_not_launder_invalid_sand_entry();

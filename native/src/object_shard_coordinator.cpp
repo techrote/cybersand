@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <cstdio>
 #include <atomic>
+#include <bit>
 #include <chrono>
 #include <cmath>
 #include <cstdlib>
@@ -6719,24 +6720,26 @@ Result Coordinator::after_owner_world_tick(std::span<const PoseSample> poses) {
         if (speck_pace_!=0 && last_owner_tick_%speck_pace_==0) shatter_specks();
         if (quarantined_) return last_result_;
         rebuild_terrain(true);
-        // A new outline for one piece costs nearly as much as for all. Together, the
-        // rest go with the first that can wait no longer.
-        const auto dirty=std::count_if(registry_.shards().begin(),registry_.shards().end(),
-            [](const Shard& shard) {return shard.owns_inventory() && shard.geometry_dirty();});
-        const bool together=geometry_together_ && dirty<=static_cast<std::ptrdiff_t>(kGeometryCompany);
+        // Resolve uncertain joints now. A real split is never batched, and
+        // does not pull forward unrelated losses elsewhere. Only intact
+        // pieces share the cost of the next roster update.
+        std::uint32_t dirty=0;
+        for (auto& shard:registry_.shards_) if (shard.owns_inventory() && shard.geometry_dirty())
+            if (shard.count_islands(registry_.scratch_)==1) ++dirty;
+        const bool together=geometry_together_ && dirty<=kGeometryCompany;
         bool all_wait=together && geometry_pace_!=0;
         for (const auto& shard : registry_.shards())
-            if (all_wait && shard.owns_inventory() && shard.geometry_dirty()) all_wait=geometry_may_wait(shard);
+            if (all_wait && shard.owns_inventory() && shard.geometry_dirty() && shard.known_islands_==1) all_wait=geometry_may_wait(shard);
         for (const auto& shard : registry_.shards())
             if (shard.owns_inventory() && shard.geometry_dirty()) {
-                if (together ? all_wait : geometry_may_wait(shard)) {++metrics_.geometry_deferrals;continue;}
-                if (const auto* b=body(shard.handle());b && together) geometry_waits_[static_cast<std::size_t>(b-bodies_.data())].waiting=false;
+                if (shard.known_islands_==1 && (together ? all_wait : geometry_may_wait(shard))) {++metrics_.geometry_deferrals;continue;}
                 const auto previous_mass=shard.geometry().mass;
                 const auto result = registry_.rebuild_geometry(shard.handle(), last_owner_tick_);
                 if (result != Outcome::Accepted) return quarantine(shard.handle(),
                     "owner geometry rebuild capacity; inventory retained");
                 preserve_material_point_velocity(shard.handle(),previous_mass);
                 if (auto* b = body(shard.handle())) {
+                    geometry_waits_[static_cast<std::size_t>(b-bodies_.data())].waiting=false;
                     b->geometry_pending = b->has_body;
                     b->geometry_pending_tick = last_owner_tick_;
                     b->geometry_pending_ns = b->geometry_pending ? now_ns() : 0;
@@ -6754,7 +6757,6 @@ bool Coordinator::geometry_may_wait(const Shard& shard) noexcept {
     if (!geometry_pace_ || !attached_) return false;
     const auto* physical=body(shard.handle());
     if (!physical || !physical->has_body || physical->geometry_pending || shard.phase()!=Phase::Active) return false;
-    if (shard.geometry().split_pending) return false; // Two pieces already: let them part.
     auto& wait=geometry_waits_[static_cast<std::size_t>(physical-bodies_.data())];
     const auto left=shard.counts().structural;
     if (wait.shard_id!=shard.handle().id) wait={shard.handle().id,0,0,false};
@@ -7155,28 +7157,52 @@ void Coordinator::begin_acid_tick() {
     journal.begin_acid_tick(world_->completed_tick_index()+1,attached_ ? kFirstMutableBodyId : 1U);
 }
 
-Bounds Coordinator::acid_scan_bounds() const noexcept {
+// Static for the duration of advance_acid: bites change live cells, never
+// the body roster or its transforms. Intersecting two strips gives all the
+// possible owners of a cell, in slot order, including overlapping owners.
+struct Coordinator::AcidScan {
+    static constexpr std::size_t strips=64, words=(kMaximumShards+63)/64;
+    using Slots=std::array<std::uint64_t,words>;
+    std::array<Slots,strips> columns{},rows{};
+    std::array<contact::Frame,kMaximumShards> frames{};
+    static std::size_t strip(std::int64_t offset,std::uint16_t extent) noexcept {
+        return static_cast<std::size_t>(offset)*strips/extent;
+    }
+    void add(std::size_t slot,contact::GridRange range,Bounds world) noexcept {
+        const auto mark=[&](auto& bands,std::size_t first,std::size_t last) {
+            for (auto at=first;at<=last;++at) bands[at][slot/64]|=std::uint64_t{1}<<(slot%64);
+        };
+        mark(columns,strip(range.min_x-world.x,world.width),strip(range.max_x-world.x,world.width));
+        mark(rows,strip(range.min_y-world.y,world.height),strip(range.max_y-world.y,world.height));
+    }
+};
+
+Bounds Coordinator::acid_scan_bounds(AcidScan* index) const noexcept {
     const auto wb=config_.world_bounds;
     contact::GridRange scan{};
-    for(const auto& physical:bodies_) {
+    for(std::size_t slot=0;slot<bodies_.size();++slot) {
+        const auto& physical=bodies_[slot];
+        if(!physical.has_body || physical.geometry_pending)continue;
         const auto* shard=registry_.find(physical.shard);
-        if(!shard || !physical.has_body || physical.geometry_pending || !shard->chemistry_allowed() ||
+        if(!shard || !shard->chemistry_allowed() ||
             shard->geometry().revision!=shard->applied_physics_revision())continue;
         const auto frame=contact::frame(contact_pose(physical.pose));
+        if(index)index->frames[slot]=frame;
         // Invalid/unrepresentable bounds retain the previous full traversal.
         // This is only a work bound; all exact target/refusal predicates below
         // remain authoritative, including their handling of ambiguous overlap.
-        if(!frame.valid)return wb;
         const auto bounds=shard->bounds();
         auto region=contact::transformed_bounds(frame,bounds.width,bounds.height);
         region.min_x-=1;region.min_y-=1;region.max_x+=1;region.max_y+=1;
         auto candidates=contact::grid_candidates(region);
-        if(!candidates.valid)return wb;
+        if(!frame.valid || !candidates.valid)
+            candidates={wb.x,wb.y,wb.x+wb.width-1,wb.y+wb.height-1,true};
         candidates.min_x=std::max(candidates.min_x,wb.x);
         candidates.min_y=std::max(candidates.min_y,wb.y);
         candidates.max_x=std::min(candidates.max_x,wb.x+wb.width-1);
         candidates.max_y=std::min(candidates.max_y,wb.y+wb.height-1);
         if(candidates.min_x>candidates.max_x || candidates.min_y>candidates.max_y)continue;
+        if(index)index->add(slot,candidates,wb);
         if(!scan.valid)scan=candidates;
         else {
             scan.min_x=std::min(scan.min_x,candidates.min_x);scan.min_y=std::min(scan.min_y,candidates.min_y);
@@ -7206,7 +7232,9 @@ void Coordinator::advance_acid() {
     // its source is one Moore cell away. One enclosing clipped rectangle keeps
     // the original global row-major order, including sources competing for one
     // target; separate per-body loops would change which Acid pays the debit.
-    const auto wb=acid_scan_bounds();
+    AcidScan scan;
+    const auto wb=acid_scan_bounds(&scan);
+    const auto world=config_.world_bounds;
     for (auto y=wb.y;y<wb.y+wb.height;++y) for (auto x=journal.next_acid(wb.x,wb.x+wb.width,y);x<wb.x+wb.width;
             x=journal.next_acid(x+1,wb.x+wb.width,y)) {
         const auto candidate=journal.take_acid(x,y,tick);
@@ -7223,12 +7251,13 @@ void Coordinator::advance_acid() {
         // Corrosion admits only one exact structural cell at the sampled centre,
         // never cargo, immutable GCR, true Wall or an ambiguous overlap.
         Shard* target=nullptr;std::size_t cell=0;bool ambiguous=false;
-        for (std::size_t slot=0;slot<bodies_.size();++slot) {
-            const auto& b=bodies_[slot];
-            auto* shard=registry_.find(b.shard);
-            if (!shard || !b.has_body || b.geometry_pending || !shard->chemistry_allowed() ||
-                shard->geometry().revision!=shard->applied_physics_revision()) continue;
-            const auto local=contact::to_local(contact::frame(contact_pose(b.pose)),
+        const auto& columns=scan.columns[AcidScan::strip(tx-world.x,world.width)];
+        const auto& rows=scan.rows[AcidScan::strip(ty-world.y,world.height)];
+        for (std::size_t word=0;word<AcidScan::words && !ambiguous;++word)
+        for (auto hits=columns[word]&rows[word];hits;hits&=hits-1) {
+            const auto slot=word*64+static_cast<std::size_t>(std::countr_zero(hits));
+            auto* shard=registry_.find(bodies_[slot].shard);
+            const auto local=contact::to_local(scan.frames[slot],
                 {static_cast<double>(tx)+.5,static_cast<double>(ty)+.5});
             const auto bounds=shard->bounds();
             if (local.x<0 || local.y<0 || local.x>=bounds.width || local.y>=bounds.height) continue;
