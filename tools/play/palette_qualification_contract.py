@@ -40,6 +40,19 @@ PROGRAM_REGISTRATIONS = {'legacy-132': PROGRAM_SHA256,
                          'kiln-310': '57b6be6e0af69d8a63f624d3c66f98dedc3b2272065fe6f324523194a2be6c31',
                          'envelope-318': '57b6be6e0af69d8a63f624d3c66f98dedc3b2272065fe6f324523194a2be6c31',
                          CURRENT_PROGRAM: '781d55a932f9eff664978e1ea6a8beb595ee713c05d24e90f601a19f7209163f'}
+# Stock that acid marks shows it, so these early rows carry a live colour from reaction-329 on. Every other
+# original row is still required byte for byte: the check puts the neutral instructions back first.
+ETCHED = (31, 35, 40, 41, 42, 43, 48, 49, 50, 55, 57, 58, 61, 62, 63, 64, 68, 70, 72, 104, 120, 121)
+
+
+def legacy_prefix(program: bytes, registration: str) -> bytes:
+    rows = bytearray(program[:132 * 32])
+    if registration == 'reaction-329':
+        for row in ETCHED:
+            rows[row * 32:row * 32 + 20] = rows[:20]
+    return bytes(rows)
+
+
 LEGACY_PREFIX_SHA256 = '027659524fc61843b0d38ce7ce963a891f12d7b48a64a2aa1204b7d15d114389'
 PROGRAM_PROBE_SHA256 = '9a21543c0cdf2105bf8350a94e7526547eed3a71f3062cee85370601f313e93e'
 WIDE_PROGRAM_PROBE_SHA256 = 'dc36f1f824d8624213649095a8021ff157287a5322a7114c864b6dfb73561e39'
@@ -48,7 +61,7 @@ WIDE_PROGRAM_PROBE_SHA256 = 'dc36f1f824d8624213649095a8021ff157287a5322a7114c864
 # literal source seals prevent a changed producer from choosing its own count.
 VISUAL_PRODUCERS = {
     'guard': ('a328ae32fa5ae78500e6ccf53c4daa285a7eda7a76bbf87f8a4437258326a00c', 34),
-    'material': ('ffaac8484fe2c8e329b70bac63cd4f6c755e18c128004de5de3be8a400189b3d', 318),
+    'material': ('ffaac8484fe2c8e329b70bac63cd4f6c755e18c128004de5de3be8a400189b3d', 329),
 }
 # The original Main probe observes the ordinary authored program, including its
 # existing mask31 construction. These independently derived exact variants are
@@ -439,14 +452,14 @@ def reference_pixels(condition: int):
 
 def program_rows(registration: str) -> int:
     require(type(registration) is str and registration in PROGRAM_REGISTRATIONS, 'Unknown canonical program registration')
-    return 512 if registration in ("kiln-310", CURRENT_PROGRAM) else 256
+    return 512 if registration in ("kiln-310", "envelope-318", CURRENT_PROGRAM) else 256
 
 
 def edited_program(canonical: bytes, registration: str = 'legacy-132'):
     import numpy as np
     rows = program_rows(registration)
     require(len(canonical) == rows * 32 and hashlib.sha256(canonical).hexdigest() == PROGRAM_REGISTRATIONS[registration]
-            and hashlib.sha256(canonical[:132 * 32]).hexdigest() == LEGACY_PREFIX_SHA256,
+            and hashlib.sha256(legacy_prefix(canonical, registration)).hexdigest() == LEGACY_PREFIX_SHA256,
             'Canonical CPU program differs from the independent byte registration')
     values = np.frombuffer(canonical, dtype='<f2').reshape(rows, 4, 4).copy()
     require(values[2, 3, 3] == 33 and values[3, 3, 3] == 29, 'Registered Sand/Water HDR instructions differ')
