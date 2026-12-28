@@ -23,6 +23,11 @@ MISSION = "ENVELOPE-STOCK-27"
 PREDECESSOR = "bc6fda26caeb8a199f8fb8ba1d59a41336abee71"
 RECORD = "docs/audits/2026-12-27-envelope-source-transition.md"
 SOURCE_COMMIT = "8fe9a4352f845cd14d6c2d896694defacb753c61"
+# The original 318-slot transition remains authenticated on its own bytes.
+# Only World changed within that protected inventory for wide snapshot erases.
+RENDER_COMMIT = "ca5de8f8325ef639f75c55eed85d3c29fc600eb7"
+RENDER_RECORD = "docs/audits/2026-12-28-wide-empty-source-transition.md"
+RENDER_WORLD = "2bae653b2b6322513981301fcd8208fa4a06ed554e2edb94214a71b6a680da9c"
 RETAINED = 310
 ALLOCATED = 318
 NAMES = (
@@ -145,6 +150,12 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
               **world_successor.CHANGED, **rest_successor.CHANGED, **district_successor.CHANGED,
               **workshop_successor.CHANGED, **kiln_successor.CHANGED}
     record = [MISSION, PREDECESSOR, commit, prior["source_commit"]]
+    world = "native/src/world.cpp"
+    require(world in CHANGED and guard._is_ancestor(repository, commit, RENDER_COMMIT)
+            and guard._is_ancestor(repository, RENDER_COMMIT, "HEAD"), "wide erase source is outside the retained ancestry")
+    require(guard.sha(guard._retained_file(repository, RENDER_COMMIT, world)) == RENDER_WORLD,
+            "wide erase source pin mismatch")
+    guard._successor_record(repository, RENDER_RECORD, [commit, RENDER_COMMIT, world, CHANGED[world], RENDER_WORLD])
     for name in sorted(names):
         digest = CHANGED.get(name, before[name])
         require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest), "full LF SHA-256 required: " + name)
@@ -152,7 +163,8 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
         require(guard.sha(guard._retained_file(repository, commit, name)) == digest, "reviewed source pin mismatch: " + name)
         path = root / name
         require(path.is_file() and not path.is_symlink(), "regular source required: " + name)
-        require(guard.sha(path.read_bytes()) == digest, "unreviewed source-byte drift: " + name)
+        expected = RENDER_WORLD if name == world else digest
+        require(guard.sha(path.read_bytes()) == expected, "unreviewed source-byte drift: " + name)
         if name in CHANGED:
             record.extend((name, before[name], digest))
     guard._successor_record(repository, RECORD, record)
@@ -165,6 +177,8 @@ def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dic
                      guard._catalogue_json((root / catalogue).read_bytes()),
                      (source / material).read_bytes(), (root / material).read_bytes(), guard)
     return {**prior, **identity,
+            "wide_erase_transition": {"source_commit": RENDER_COMMIT, "record": RENDER_RECORD,
+                                      "path": world, "from_lf_sha256": CHANGED[world], "to_lf_sha256": RENDER_WORLD},
             "changed_inputs": sorted(CHANGED), "predecessor_commit": PREDECESSOR, "source_commit": commit,
             "input_count": len(names), "record": RECORD, "mission": MISSION, "capability_readers": consumers,
             "disposition": "admitted source; execution evidence is separate", "runtime_execution": False,
