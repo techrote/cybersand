@@ -36,8 +36,8 @@ func choose_native_material(id: int) -> bool:
 	motion.position = point
 	motion.global_position = point
 	root.push_input(motion,true)
-	# This long popup overlaps its opener. Its opening-release guard reads
-	# global Input state, so exercise the same state as an ordinary mouse click.
+	# The popup covers its opener. Dispatch both edges through global Input
+	# before a slow frame can turn a click into a hold over a menu item.
 	for down: bool in [true,false]:
 		var event := InputEventMouseButton.new()
 		event.position = point
@@ -47,7 +47,8 @@ func choose_native_material(id: int) -> bool:
 		event.pressed = down
 		event.window_id = root.get_window_id()
 		Input.parse_input_event(event)
-		await process_frame
+		Input.flush_buffered_events()
+	await process_frame
 	var popup := picker.get_popup()
 	if not expect(popup.visible,"real native material popup remains open"): return false
 	popup.grab_focus()
