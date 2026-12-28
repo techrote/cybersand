@@ -13,6 +13,8 @@ const Runner = preload("res://tests/lcb_scenario_runner.gd")
 const REGISTRY: String = "res://tests/fixtures/lcb/lcb-scenario-registry.json"
 const DISTRICT_FIXTURE := "res://tests/fixtures/lcb/material-district-liquid-controls.json"
 const DISTRICT_FIXTURE_SHA256 := "226bd09b71112aaf107dddb1fa9be0497fefeee0afa2d6837b5b11f75d6d7566"
+const REACTION_FIXTURE := "res://tests/fixtures/lcb/material-reaction-liquid-controls.json"
+const REACTION_FIXTURE_SHA256 := "70de3cba29e7b9c35251865f2b7a90d331354d92cb67c38dc43266d86164ec70"
 const NAME_TO_ID: Dictionary = {"sand":2, "water":3, "smoke":4, "fire":6, "oil":16, "paste":20, "slush":21,
 	"steam":22, "salt":23, "brine":24, "sodium":25, "mercury":33}
 const SIDE: int = 1024
@@ -86,7 +88,9 @@ func _check_scenario(entry: Dictionary) -> void:
 		# Wet fire can keep a lifetime tick. Preserve the registry's original run
 		# and require the independently measured successor on this exact policy.
 		expect(FileAccess.get_sha256(DISTRICT_FIXTURE) == DISTRICT_FIXTURE_SHA256,"district control bytes changed")
-		var controls: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DISTRICT_FIXTURE))
+		expect(FileAccess.get_sha256(REACTION_FIXTURE) == REACTION_FIXTURE_SHA256,"reaction control bytes changed")
+		var controls: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(REACTION_FIXTURE))
+		expect(controls.predecessor_fixture_sha256 == DISTRICT_FIXTURE_SHA256,"reaction controls name the frozen district measurements")
 		var policy: Dictionary = installed.world.get_liquid_solver_policy()
 		for key: String in controls.namespace:
 			expect(policy[key] == controls.namespace[key],"wet fire control namespace differs: " + key)
