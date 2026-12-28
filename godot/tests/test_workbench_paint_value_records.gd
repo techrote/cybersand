@@ -10,7 +10,7 @@ func _initialize() -> void:
 	work["presentation"] = {"title":"Brush","instructions":"Paint","baseline":"Blank","profile":"Test","duration_ticks":1,"regions":[]}
 	work.interest.region = [0,0,512,512]
 	var reference := Contract.base("reference/brush")
-	for value: int in [58,(35<<16)|72,254,255,256,266,301]:
+	for value: int in [58,(35<<16)|72,254,255,256,266,301,302,317]:
 		work.rectangles = [15,12,5,6,value]
 		var parsed := Contract.validate(work)
 		if not parsed.ok or parsed.definition.rectangles != work.rectangles:
@@ -22,7 +22,7 @@ func _initialize() -> void:
 			push_error("Scenario paint boundary changed for %d"%value)
 			quit(1)
 			return
-	for invalid: Variant in [10,302,(35<<16)|58,(48<<16)|254,65536,16777217,-1,71.8]:
+	for invalid: Variant in [10,318,(35<<16)|58,(48<<16)|254,65536,16777217,-1,71.8]:
 		work.rectangles = [20,21,1,1,invalid]
 		if Contract.validate(work).ok:
 			push_error("Unexpected Workbench paint value "+str(invalid))

@@ -43,6 +43,13 @@ func exercise() -> bool:
 	var panel: Control = ui.patterns
 	await wait_draw()
 	if not check(panel.active() and ui.strata.active_layer()=="scripted","Live rail"): return false
+	var shelf := preload("res://scripts/depth/workbench_pattern_shelf.gd").new()
+	var source := '{"format":"cybersand-patterns-v1","patterns":[{"title":"Stock","size":[3,1],"ids":[255,256,317]}]}'
+	var wide := shelf._decode(source,false)
+	if not check(wide.ok and wide.book.values()[0].ids == PackedInt32Array([255,256,317]),
+			"Pattern pack preserves both material bytes"): return false
+	if not check(not shelf._decode(source.replace("317","318"),false).ok,
+			"A material beyond the catalogue refuses the pack"): return false
 	var tile := Collection.get_asset("loft")
 	if reopen:
 		if not check(panel.assets.size()==11 and panel.assets.back().ids==tile.ids,"Personal shelf reload"): return false

@@ -174,6 +174,8 @@ func run() -> void:
 	panel.show_collaboration(true)
 	panel.focus_selection(Rect2i(0,0,256,192))
 	var brief: Dictionary=session.brief.duplicate(true)
+	brief.palette=[255,256]
+	check(session.apply_brief(brief) and session.brief.palette==[255,256],"owner can select Sand Cast and Boiler Scale across the byte boundary")
 	brief.palette=[58,28]
 	brief.pinned_constraints=["Keep the lower passage open."]
 	brief.preserve=[[0,170,256,22]]
@@ -194,7 +196,7 @@ func run() -> void:
 	panel.stop_all("Owner explicitly stopped the paced direct fixture")
 	check(panel.remaining_turns==0 and not session._direct_pending(),"ordinary Stop releases the direct-run admission fence")
 	var bad_brief:=brief.duplicate(true)
-	bad_brief.palette=[255]
+	bad_brief.palette=[Context.MATERIAL_COUNT]
 	check(not session.apply_brief(bad_brief) and session.brief==brief,"unavailable palette refuses without replacing owner brief")
 
 	var discussion: Dictionary=await exchange("discuss","Preserve the lower passage and strengthen the frame. No construction has occurred.","What could make this room more legible?")

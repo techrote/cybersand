@@ -60,15 +60,19 @@ func _asset(title: Variant, dimensions: Variant, cells: Variant) -> Dictionary:
 		# numeric range alone grants permission to paint a material.
 		var native := Paint.native_materials()
 		if native.is_empty(): return _error("The native material catalogue is unavailable.")
-		_allowed.resize(256)
+		_allowed.resize(preload("res://scripts/microscenario_contract.gd").MATERIAL_COUNT)
 		_allowed.fill(0)
-		for material: int in native: _allowed[material] = 1
+		for material: int in native:
+			if material < 0 or material >= _allowed.size():
+				_allowed.clear()
+				return _error("The native material catalogue does not match this Workbench.")
+			_allowed[material] = 1
 		_allowed[0] = 1
 	var ids := PackedInt32Array()
 	ids.resize(count)
 	for i: int in count:
 		var value: Variant = cells[i]
-		if not Module.integer(value,0,255) or _allowed[int(value)] == 0:
+		if not Module.integer(value,0,_allowed.size()-1) or _allowed[int(value)] == 0:
 			return _error("“%s” has an unknown material at cell %d, %d." % [title,i % size.x,i / size.x])
 		ids[i] = int(value)
 	# Titles are data, never paths. Fold case for identity and preserve

@@ -100,7 +100,7 @@ func decode(raw: String, receipt: Dictionary, model: String) -> Array:
 		var candidate := _variant(json.data.variants[slot],slot)
 		if not candidate.is_empty(): proposals.append(candidate)
 	if proposals.size() != json.data.variants.size():
-		refusal = "Skipped %d invalid variant(s). Check the part list, palette and repair boundaries in Traffic." % (json.data.variants.size()-proposals.size())
+		refusal = "Rejected %d invalid variant(s). Check the part list, palette and repair boundaries in Traffic." % (json.data.variants.size()-proposals.size())
 	return proposals
 
 
