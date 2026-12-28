@@ -87,5 +87,21 @@ func run() -> void:
 		outside["stamps"] = [[size.x-2,0,8,8,1]]
 		outside.erase("fills")
 		check(Maps._variant(outside).has("error"),id+" refuses a stamp over the edge")
+	# A lit start with the new stock in it, through the ordinary Save and Load.
+	var policy: PackedInt32Array = ClassDB.instantiate(&"CyberDemoBridge").call(&"default_liquid_policy")
+	var start: Dictionary = Maps.make(Maps.read("quenchbay"),policy)
+	var refused: String = Document.write_named("light-fixture-test",start.setup,{},start.baseline,start.document)
+	check(refused.is_empty(),"saves: "+refused)
+	var opened: Dictionary = Document.read_named("light-fixture-test")
+	check(not opened.has("error"),"reopens: "+str(opened.get("error","")))
+	if refused.is_empty() and not opened.has("error"):
+		check(JSON.stringify(opened.document.presentation.lights) == JSON.stringify(start.document.presentation.lights) and opened.document.presentation.lights.size() == 3,"the lights come back as they were")
+		check(JSON.stringify(opened.document.presentation.backdrops) == JSON.stringify(start.document.presentation.backdrops),"and so do the backdrops")
+		check(opened.baseline.cells == start.baseline.cells,"and every cell with its stock and finish")
+		var stock := {}
+		for at: int in range(0,opened.baseline.cells.size(),3):
+			var id: int = opened.baseline.cells[at] | (opened.baseline.cells[at+1] << 8)
+			if id >= 318: stock[id] = true
+		check(stock.has(321) and stock.has(323) and stock.has(327),"Ladle Lining, Condenser Fin and Sentry Plate are among them")
 	print("LIGHT_FIXTURES ",JSON.stringify({"checks":checks,"failures":failures}))
 	quit(0 if failures.is_empty() else 1)

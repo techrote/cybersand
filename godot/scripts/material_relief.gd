@@ -11,6 +11,7 @@ const TILES := 512                         # 8192 cells at 16 a tile, the longes
 var host: Node
 var settings := {"relief":1.0,"light":1.0,"shadow":0.0,"torch":0.0,"ambient":1.0,"mirror":0.0,"foliage":0.0,"surface":0.0,"lamps":0.0,"still":0.0,"placed":1.0,"quality":1.0,"bloom":0.0,"exposure":1.0,"contrast":1.0,"colour":1.0,"haze":0.0,"shafts":0.6,"flame":1.0}         # still: freeze every moving effect, for photographs and tests
 var error := ""
+var pass_ms := 0.0
 var frames := 0
 var _tile_world := -1 # render thread, identity of the submitted light field
 var _tile_preview := 0
@@ -32,6 +33,8 @@ var _rays: RID
 var _rays_pipeline: RID
 var _placed: RID                           # storage buffer: the placed lights
 var _bins := 0
+var _standing: Array = []
+var _wall_stood := Vector2i.ZERO
 var _clear: RID                            # one empty texel in float, where a map is not there
 var _post: Node2D
 var _targets := {}
@@ -188,7 +191,8 @@ func _process(_delta: float) -> void:
 			layers |= 4 if i == 0 else 16
 		if i == 1: shift = plane.shift
 		else: dress = plane.shift
-	var wall_origin := Vector2i((Vector2(origin)-shift).floor())-Vector2i.ONE
+	# In steps of 16 cells, like the window itself, so that a wall sliding by keeps what was worked out for it.
+	var wall_origin := Vector2i(((Vector2(origin)-shift-Vector2.ONE)/16.0).floor())*16
 	material.set_shader_parameter("wall_shift",shift)
 	material.set_shader_parameter("dress_shift",dress)
 	material.set_shader_parameter("wall_origin",Vector2(wall_origin))
@@ -208,9 +212,13 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	if not _pipeline.is_valid() or not _rays_pipeline.is_valid(): return
 	var need := Vector2i(maxi(size_.x,_window.x),maxi(size_.y,_window.y))
 	if need != _window or _targets.is_empty():
-		for key: String in PICTURES:
+		_standing = []
+		for key: String in PICTURES+["seen","wall_seen"]:
 			var old: RID = _targets.get(key,RID())
-			_targets[key] = _texture(need+Vector2i.ONE*4 if key.begins_with("wall") else need,RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT if key in ["wall","way"] else RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
+			_targets[key] = _texture(need+Vector2i.ONE*20 if key.begins_with("wall") else need,RenderingDevice.DATA_FORMAT_R32_UINT if key.ends_with("seen") else RenderingDevice.DATA_FORMAT_R32G32B32A32_SFLOAT if key in ["wall","way"] else RenderingDevice.DATA_FORMAT_R16G16B16A16_SFLOAT)
+			if key.ends_with("seen"):
+				if old.is_valid(): _device.free_rid(old)
+				continue
 			_views[key].texture_rd_rid = _targets[key]
 			if old.is_valid(): _device.free_rid(old)          # after the view has let go of it
 			material.set_shader_parameter(key,_views[key])
@@ -254,19 +262,30 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 		var u := RDUniform.new()
 		u.uniform_type = RenderingDevice.UNIFORM_TYPE_SAMPLER_WITH_TEXTURE; u.binding = row[0]
 		u.add_id(_sampler); u.add_id(row[1]); set_.append(u)
-	for row: Array in [[19,_targets.beam],[20,_targets.aux]]:
+	for row: Array in [[19,_targets.beam],[20,_targets.aux],[22,_targets.seen],[23,_targets.wall_seen]]:
 		var u := RDUniform.new()
 		u.uniform_type = RenderingDevice.UNIFORM_TYPE_IMAGE; u.binding = row[0]
 		u.add_id(row[1]); set_.append(u)
 	var hung := RDUniform.new()
 	hung.uniform_type = RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER; hung.binding = 18
 	hung.add_id(_placed); set_.append(hung)
+	# What was worked out for a cell holds only while the window stands where it stood, over the same planes.
+	var stands := [origin,size_,extent,layers,dress,generation,preview,looks,lut]
+	var fresh: bool = reset or frames < 4 or stands != _standing
+	var wall_moved: bool = wall_origin != _wall_stood
+	_standing = stands
+	_wall_stood = wall_origin
 	var bytes := carried.to_byte_array()
 	_device.buffer_update(_carried,0,bytes.size(),bytes)
 	var held := RDUniform.new()
 	held.uniform_type = RenderingDevice.UNIFORM_TYPE_STORAGE_BUFFER; held.binding = 16
 	held.add_id(_carried); set_.append(held)
 	var bound := UniformSetCacheRD.get_cache(_shader,0,set_)
+	# What this pass costs, from the frames the GPU has finished. Read by the Lighting panel.
+	for i: int in _device.get_captured_timestamps_count()-1:
+		if _device.get_captured_timestamp_name(i) == "light begin" and _device.get_captured_timestamp_name(i+1) == "light end":
+			pass_ms = (_device.get_captured_timestamp_gpu_time(i+1)-_device.get_captured_timestamp_gpu_time(i))/1000000.0
+	_device.capture_timestamp("light begin")
 	var list := _device.compute_list_begin()
 	if placed[0] > 0:
 		var ray_set: Array[RDUniform] = []
@@ -290,14 +309,15 @@ func _compute(source: RID, looks: RID, lut: RID, rear: Array, origin: Vector2i, 
 	_device.compute_list_bind_uniform_set(list,bound,0)
 	# The light stage also says which cells are Play and which are dressing, so it runs without lamps too.
 	for stage: int in ([0]+([3] if layers & 8 else [])+[1,4,2]):
-		var area := size_+Vector2i.ONE*3 if stage == 3 else size_
+		var area := size_+Vector2i.ONE*19 if stage == 3 else size_
 		var push := PackedInt32Array([origin.x,origin.y,area.x,area.y,extent.x,extent.y,stage,layers]).to_byte_array()
 		push.append_array(PackedFloat32Array([torch.x,torch.y,float(how.torch),float(how.shadow)]).to_byte_array())
 		push.append_array(PackedInt32Array([wall_origin.x,wall_origin.y]).to_byte_array())
-		push.append_array(PackedFloat32Array([0.12 if frames > 3 and not reset else 1.0,_clock()]).to_byte_array())
-		push.append_array(PackedInt32Array([dress.x,dress.y,level,loose]).to_byte_array())
+		push.append_array(PackedFloat32Array([0.22 if frames > 3 and not reset else 1.0,_clock()]).to_byte_array())
+		push.append_array(PackedInt32Array([int(fresh or (stage == 3 and wall_moved)),frames,0,0,dress.x,dress.y,level,loose]).to_byte_array())
 		_device.compute_list_set_push_constant(list,push,push.size())
 		var across := size_/16+Vector2i.ONE*2 if stage == 1 else area
 		_device.compute_list_dispatch(list,(across.x+7)/8,(across.y+7)/8,1)
 		_device.compute_list_add_barrier(list)
 	_device.compute_list_end()
+	_device.capture_timestamp("light end")

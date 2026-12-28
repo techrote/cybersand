@@ -54,7 +54,7 @@ def main(out, engine, library, pictures):
     shutil.rmtree(out/'Import', ignore_errors=True)
     def put(name, text): (out/name).write_bytes(text.replace('@REV@', rev).replace('@LIB@', sha).replace('\n', '\r\n').encode())
     for key, title in MAPS: put(title+'.cmd', CMD.replace('@ARGS@', ('' if key.startswith('sheet-') else '--breakable ')+'--map='+key))
-    put('Choose quality.cmd', QUALITY); put('START HERE.md', (REPO/'docs/operations/materials-reactions-light-start-here.md').read_text('utf8'))
+    put('Choose quality.cmd', QUALITY); put('START HERE.md', (REPO/'tools/exemplar_maps/light_start_here.md').read_text('utf8'))
     shutil.copytree(pictures, out/'Pictures'); (out/'binding.json').write_text(json.dumps(dict(source=rev, library=sha), indent=1), 'utf8')
     print(out, rev, sha)
 if __name__ == '__main__': main(*sys.argv[1:5])

@@ -162,6 +162,10 @@ func apply(keep: bool = true) -> void:
 	var file := FileAccess.open(FILE,FileAccess.WRITE)
 	if file != null: file.store_string(JSON.stringify(values))
 
+func _process(_delta: float) -> void:
+	if not visible or not values.on or wb.host.material_relief == null: return
+	_state.text = "%s · light and shadow %.2f ms of GPU time a frame, before the drawing itself" % [RenderingServer.get_video_adapter_name(),wb.host.material_relief.pass_ms]
+
 func open() -> bool:
 	popup_centered(Vector2i(760,300))
 	return true

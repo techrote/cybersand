@@ -26,9 +26,12 @@ layout(set = 0, binding = 18, std430) readonly buffer Lights { vec4 count; vec4 
 layout(set = 0, binding = 19, rgba16f) uniform image2D beam;       // what the placed lights send through this cell's air, and how much smoke, steam or dust hangs about it
 layout(set = 0, binding = 20, rgba16f) uniform image2D aux;        // flame here, how well it is fed, wetness (in air: thickness of the cloud), condition (in air: soot, plus twice the share of steam in 31sts)
 layout(set = 0, binding = 21) uniform sampler2D pieces;            // silhouettes of loose pieces on the World's grid
+layout(set = 0, binding = 22, r32ui) uniform uimage2D seen;        // what each cell was when its surface was last worked out
+layout(set = 0, binding = 23, r32ui) uniform uimage2D wall_seen;   // the same for the back wall
 layout(push_constant, std430) uniform Push {
 	ivec2 origin; ivec2 size; ivec2 world; int stage; int layers;      // layers: 1 Play looks, 2 dressing, 4 its looks, 8 walls, 16 their looks
 	vec2 torch; float torch_on; float shadow; ivec2 wall_origin; float settle; float clock;
+	ivec4 turn;                                                                  // work everything out afresh, frame number
 	ivec2 dress; int quality; int loose;                                         // whole cells the dressing sits from the Play grid; the rest of a cell is for the last step
 } push;
 const int TILE = 16;
@@ -551,10 +554,32 @@ void light_stage(ivec2 at) {
 	imageStore(lit, at, vec4(sum, f.y == 2 ? 0.5 : abs(self - 0.5) < 0.004 ? 0.51 : self));
 	imageStore(way, at, vec4(weight > 0.0001 ? from / weight : vec3(0.0, 0.0, 1.0), float(f.y == 1 ? -f.x-1 : f.x)));
 }
+// Most of a picture is the same as one frame ago. A block of 8 x 8 cells is worked out again when a cell in it or close
+// around it became something else, when its own surface moves, and one block in sixteen in turn, for what lies further off.
+shared uint changed;
+uint key_of(ivec4 f, bool back) { return 0x80000000u | uint(f.x) | uint(f.y) << 10 | uint(f.z & 1023) << 12 | (back ? uint(f.w) << 22 : 0u); }
+bool settled(ivec2 at, bool back) {
+	if (gl_LocalInvocationIndex == 0u) changed = 0u;
+	barrier(); memoryBarrierShared();
+	ivec2 g = ivec2(gl_WorkGroupID.xy), room = push.size - 1, near_ = clamp(g * 8 - 4 + ivec2(gl_LocalInvocationID.xy) * 2 + 1, ivec2(0), room), base = back ? push.wall_origin : push.origin;
+	if (push.turn.x != 0 || ((g.x + g.y * 5) & 15) == (push.turn.y & 15)) atomicOr(changed, 1u);
+	else {
+		ivec2 own = min(at, room); ivec4 f = cell_of(base + own, back); uint k = key_of(f, back), m = key_of(cell_of(base + near_, back), back);
+		uint was = back ? imageLoad(wall_seen, own).r : imageLoad(seen, own).r, then = back ? imageLoad(wall_seen, near_).r : imageLoad(seen, near_).r;
+		if (k != was || m != then || int(trait(f.x, 5).x + 0.5) == 19) atomicOr(changed, 1u);
+	}
+	barrier(); memoryBarrierShared();
+	return changed == 0u;
+}
 void main() {
 	ivec2 at = ivec2(gl_GlobalInvocationID.xy);
+	if (push.stage == 0 || push.stage == 3) { if (settled(at, push.stage == 3)) return; }
+	bool resting = push.turn.x == 0 && ((gl_WorkGroupID.x + gl_WorkGroupID.y + uint(push.turn.y)) & 1u) != 0u;
+	if (resting && (push.stage == 1 || (push.stage == 2 && push.quality == 0))) return;      // every other block, by turns
 	if (push.stage == 1) { if (all(lessThan(at, push.size / TILE + 2))) tile_stage(at); return; }
 	if (any(greaterThanEqual(at, push.size))) return;
 	if (push.stage == 4) { aux_stage(at); return; }
-	if (push.stage == 0) surface_stage(at, false); else if (push.stage == 3) surface_stage(at, true); else light_stage(at);
+	if (push.stage == 0) surface_stage(at, false);
+	else if (push.stage == 3) { surface_stage(at, true); imageStore(wall_seen, at, uvec4(key_of(behind(push.wall_origin + at), true))); }
+	else { light_stage(at); imageStore(seen, at, uvec4(key_of(front(push.origin + at), false))); }
 }

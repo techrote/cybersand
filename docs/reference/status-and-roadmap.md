@@ -10,6 +10,14 @@ related-documents: [validation-evidence.md, invariants.md, ../operations/documen
 
 # Status and foundational roadmap
 
+## Materials, reactions and light draft · 28 December 2026
+
+The [guide](../operations/materials-reactions-light.md) covers new endings for fire, smoke, steam, lava and acid, eleven
+appended stocks (329 slots), eighteen finishes, placed lights with their own shadows, backdrop sheets, picture settings and
+four map variants. The Last City 5 acid cascade takes 52.6 ms a turn late in the fall, 83.0 ms on main. Draft: the
+published runtime libraries, the run-receipt generation and the catalogue successor record still belong to the 318-slot
+source, and must be renewed before a merge.
+
 ## Material District draft · 27 December 2026
 
 [Draft 1079](https://github.com/techrote/cybersand/pull/1079) depends on
