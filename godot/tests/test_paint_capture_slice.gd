@@ -103,7 +103,7 @@ func run() -> void:
 		[Rect2i(0,0,1,1),0,1,[world],PackedInt32Array()],
 		[Rect2i(0,0,1,1),0,1,[Rect2i(0,0,-1,1)],PackedInt32Array()]]
 	var too_many_guards: Array = []; too_many_guards.resize(65); too_many_guards.fill(Rect2i())
-	var too_many_ids := PackedInt32Array(); too_many_ids.resize(257)
+	var too_many_ids := PackedInt32Array(); too_many_ids.resize(513)
 	bad_rows.append([Rect2i(0,0,1,1),0,1,too_many_guards,PackedInt32Array()])
 	bad_rows.append([Rect2i(0,0,1,1),0,1,[],too_many_ids])
 	for args: Array in bad_rows:

@@ -959,16 +959,18 @@ func _render_one(index: int) -> void:
 	var render_started := Time.get_ticks_usec()
 	var epoch := _render_epoch
 	var pixels := PackedByteArray()
-	pixels.resize(cells.size())
+	pixels.resize(cells.size()*2)
 	for offset: int in range(0, cells.size(), 2):
 		var id := int(cells.decode_u16(offset))
-		if id > 255:
+		if not Controller.Plan.valid_material(id):
 			_rendering = false
 			_note("Godot rendering refused an unsupported material ID; native result retained.")
 			return
-		pixels[offset] = id
-		pixels[offset + 1] = 0
-	var image := Image.create_from_data(extent.x, extent.y, false, Image.FORMAT_RG8, pixels)
+		pixels[offset*2] = cells[offset]
+		pixels[offset*2+1] = 0
+		pixels[offset*2+2] = cells[offset+1]
+		pixels[offset*2+3] = 255
+	var image := Image.create_from_data(extent.x, extent.y, false, Image.FORMAT_RGBA8, pixels)
 	if not is_instance_valid(_render_rig):
 		_render_rig = RenderRig.new()
 		add_child(_render_rig)

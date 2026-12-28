@@ -12,6 +12,7 @@ const TOLERANCE: float = 2.0 / 255.0
 var failures: int = 0
 var palette_lut: ImageTexture
 var program_lut: ImageTexture
+var finish_lut: ImageTexture
 var palette_shader: Shader
 var emission_shader: Shader
 var trail_shader: Shader
@@ -28,7 +29,10 @@ func _expect(condition: bool, message: String) -> void:
 
 
 func _cell(image: Image, x: int, y: int, material_id: int, condition: int = 0) -> void:
-	image.set_pixel(x, y, Color(float(material_id) / 255.0, float(condition) / 255.0, 0, 1))
+	if image.get_format() == Image.FORMAT_RGBA8:
+		image.set_pixel(x, y, Color8(material_id & 255, condition, material_id >> 8, 255))
+	else:
+		image.set_pixel(x, y, Color(float(material_id) / 255.0, float(condition) / 255.0, 0, 1))
 
 
 func _block(image: Image, rect: Rect2i, material_id: int, condition: int = 0) -> void:
@@ -37,8 +41,9 @@ func _block(image: Image, rect: Rect2i, material_id: int, condition: int = 0) ->
 			_cell(image, x, y, material_id, condition)
 
 
-func _blank() -> Image:
-	var image: Image = Image.create_empty(SIDE.x, SIDE.y, false, Image.FORMAT_RG8)
+func _blank(material_id: int = 0) -> Image:
+	var format := Image.FORMAT_RGBA8 if material_id > 255 else Image.FORMAT_RG8
+	var image: Image = Image.create_empty(SIDE.x, SIDE.y, false, format)
 	image.fill(Color(0, 0, 0, 1))
 	return image
 
@@ -49,7 +54,10 @@ func _render(current: Image, previous: Image, time: float, blend: float = 1.0,
 	var viewport: SubViewport = SubViewport.new()
 	viewport.size = view
 	viewport.disable_3d = true
-	viewport.use_hdr_2d = true
+	# Preserve the original HDR fixtures. Wide packets use Main's canvas
+	# mode (setup_glow_pipeline). On Vulkan an HDR canvas would apply an
+	# sRGB transfer to both ID bytes in the built-in RGBA8 sampler.
+	viewport.use_hdr_2d = current.get_format() != Image.FORMAT_RGBA8 or RenderingServer.get_rendering_device() == null
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(viewport)
 	var current_texture: ImageTexture = ImageTexture.create_from_image(current)
@@ -66,6 +74,8 @@ func _render(current: Image, previous: Image, time: float, blend: float = 1.0,
 	material.set_shader_parameter("current_world_texture", current_texture)
 	material.set_shader_parameter("previous_world_texture", ImageTexture.create_from_image(previous))
 	material.set_shader_parameter("material_lut", palette_lut)
+	# State looks use this table even when no finish was painted.
+	material.set_shader_parameter("finish_lut",finish_lut)
 	material.set_shader_parameter("material_program_lut", program_lut)
 	material.set_shader_parameter("material_lut_size", Vector2(
 		CyberMaterialAppearanceLut.ATLAS_WIDTH, CyberMaterialAppearanceLut.ATLAS_HEIGHT))
@@ -171,6 +181,7 @@ func _run() -> void:
 		return
 	palette_lut = CyberMaterialAppearanceLut.create_texture()
 	program_lut = CyberMaterialAppearanceLut.create_program_texture()
+	finish_lut = ImageTexture.create_from_image(CyberMaterialFinish.create_image())
 	# Retain these across fixtures instead of repeatedly compiling an identical
 	# large shader as each temporary viewport is freed.
 	palette_shader = CyberPaletteShader.for_current_renderer(load("res://shaders/material_palette.gdshader"))
@@ -650,7 +661,7 @@ func _check_renaissance_animation() -> void:
 
 # Every defined row reaches the real palette shader, including the animated
 # building exceptions omitted by the stillness test. Reserved/unknown IDs are
-# tested as negative controls at both ends of the unused byte range.
+# tested at both ends of the unused 16-bit range and in the reserved gap.
 func _check_catalogue_rendering() -> void:
 	var empty_render: Image = await _render(_blank(), _blank(), 1.0)
 	var atlas_rows: int = ceili(float(CyberCellWorld.LAST_MATERIAL + 1) / 12.0)
@@ -659,7 +670,7 @@ func _check_catalogue_rendering() -> void:
 	for material_id: int in range(1, CyberCellWorld.LAST_MATERIAL + 1):
 		if material_id == 10:
 			continue
-		var swatch: Image = _blank()
+		var swatch: Image = _blank(material_id)
 		_block(swatch, Rect2i(Vector2i.ZERO, SIDE), material_id, 180)
 		var rendered: Image = await _render(swatch, swatch, 1.0)
 		atlas.blit_rect(rendered, Rect2i(Vector2i.ZERO, SIDE),
@@ -673,8 +684,16 @@ func _check_catalogue_rendering() -> void:
 				if colour.r > 0.6 and colour.b > 0.6 and colour.g < 0.1:
 					invalid_pixels += 1
 		_expect(invalid_pixels < 640, "material %d rendered the invalid-ID fallback" % material_id)
-	for invalid_id: int in [10, CyberCellWorld.LAST_MATERIAL + 1, 255]:
-		var swatch: Image = _blank()
+		# A wide swatch must not silently show a valid low-byte material.
+		# Keep texture format, coordinates, condition and light identical.
+		if material_id > 255:
+			var low := material_id & 255
+			_block(swatch, Rect2i(Vector2i.ZERO, SIDE), low, 180)
+			var control := await _render(swatch,swatch,1.0)
+			_expect(_difference(rendered,control,Rect2i(4,4,40,16)) > TOLERANCE,
+				"material %d aliased low byte %d" % [material_id,low])
+	for invalid_id: int in [10, CyberCellWorld.LAST_MATERIAL + 1, 65535]:
+		var swatch: Image = _blank(invalid_id)
 		_block(swatch, Rect2i(Vector2i.ZERO, SIDE), invalid_id)
 		var rendered: Image = await _render(swatch, swatch, 1.0)
 		if invalid_id == 10:

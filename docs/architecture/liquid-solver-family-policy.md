@@ -4,7 +4,7 @@ status: Approved design
 document-kind: design
 scope: Current-main four-family identities, immutable per-World per-material policy, material/variant admission and readback, W-CY material block v2 and IN family block v2; historical design checkpoints and source/platform qualification remain separately scoped
 canonical-for: [liquid-solver-family-policy]
-last-reviewed: 2026-11-03
+last-reviewed: 2026-12-27
 related-documents: [pressure-flow-v1.md, liquid-prepared-setup-and-receipts.md, ../systems/water-design.md, ../systems/materials-and-rule-kernels.md, ../systems/flow-transport-and-profiles.md, ../decisions/ADR-005-water-model.md, ../operations/lcb-water-comparison-and-fixtures.md, ../operations/lcb-manual-comparison-ux.md, ../audits/2026-10-23-lcb000-gates-cde-design-evidence.md, pressure-optimization.md]
 ---
 
@@ -340,6 +340,11 @@ therefore regenerate, in this order:
 python tools/lcb/derive_capability_matrix.py   # matrix: source digests, liquid rows
 python tools/lcb/policy_contract.py            # wire vectors: capability digest, hashes, current identity
 python tools/lcb/native_policy_artifacts.py    # liquid_policy_catalogue.hpp and liquid_policy_vectors.inc
+python tools/lcb/inertial_parameter_contract.py  # current damping-v2 native and adapter requests
+python tools/lcb/lcb_registry.py build          # live scenario registry only
+# Re-measure the four native fixtures and register their successor before this step.
+python tools/lcb/liquid_run_receipt_contract.py --write
+python tools/lcb/water_normalization_contract.py
 ```
 
 Then validate:
@@ -349,8 +354,38 @@ python tools/lcb/derive_capability_matrix.py --check
 python tools/lcb/policy_contract.py --check
 python -m unittest discover -s tools/lcb -p test_policy_contract.py
 python tools/lcb/native_policy_artifacts.py --check
+python tools/lcb/inertial_parameter_contract.py --check
+python tools/lcb/lcb_registry.py build --check
+python tools/lcb/liquid_run_receipt_contract.py --check
+python tools/lcb/water_normalization_contract.py --check
 make build/tests && ./build/tests "LCB-001"   # or build_windows_msvc.bat
+./build/tests "LCB-005 inertial damping parameters"
 ```
+
+The [318-slot fixtures](../reference/liquid-run-receipt-envelope27-vectors.json)
+retain the same sixteen liquid assignments. The one-cell gasket is a
+Brine contact reaction. The wire contract keeps the same liquid rows.
+The native and adapter damping vectors and scenario registry use the
+new source digests.
+
+The [310-slot fixtures](../reference/liquid-run-receipt-kiln27-vectors.json)
+were recaptured on 27 December 2026. The live scenario registry and both
+native and adapter damping vectors were regenerated against their policy.
+The 16 default liquid assignments and 81-entry transport contract are
+unchanged. The MSVC x64 native damping and signed-motion tests passed,
+including the omitted family block and explicit damping numerators.
+
+The damping requests include the catalogue and capability digests even
+when the family block is omitted. A stale request fails admission before the
+default damping value can be read. The live registry also pins the matrix
+file. Its dated controls and signed ledgers stay with their original producers.
+
+The [receipt probe](liquid-prepared-setup-and-receipts.md) measures four
+physical hashes. Each depends on the applied policy, even for an empty
+World. Rebuild the probe on the revised source, capture its observations and
+retain the previous generation before generating new independent encodings.
+The receipt generator refuses to reuse observations from another default
+or pressure policy.
 
 Review the vector diff before committing. A pure source edit should change only
 digest words, `policy_hash`, canonical bytes and the identity block. If any
@@ -359,6 +394,18 @@ contract (for example a new liquid, or a `LateralFlowMode` change). That needs
 review under this page, not silent regeneration. The generated header is a
 native runtime input, so the published GDExtension runtimes need a
 source-matched rebuild as for any native edit.
+
+### Older authored starts
+
+A new solid material changes the catalogue digest, so every start saved before it would be refused although nothing about its
+liquids changed. When an authored file is opened, `Setup.decode_start()` therefore replaces the two digests in the parsed copy
+if, and only if, both belong to a build listed in `Setup.SAME_LIQUIDS`. Those are the catalogues of 167, 186, 198, 235, 238,
+255, 302 and 310 materials, whose `kLiquidRows` are byte for byte the rows of today's 318. The decoder itself stays strict, and
+validates every assignment and parameter after the digests as before. Runtime packets, such as a PixelBoats voyage, are not
+renamed and are still refused.
+
+When the catalogue grows again without touching a liquid row, add the outgoing pair to the list. When a liquid row changes, empty
+the list. `test_gen_places_wide.gd` covers each listed build and an unknown one.
 
 ## Identities (owner-approved catalogue; Proposed encoding)
 
@@ -650,7 +697,8 @@ has exactly one refusal:
 3. `catalogue_digest`, then `capability_matrix_digest`, each compared with the
    running build. Either mismatch is `stale_capability_matrix`, and `detail`
    names the digest. This check runs before any catalogue-dependent
-   interpretation;
+   interpretation. An authored start saved by a listed older build is renamed
+   before it gets here: see [older authored starts](#older-authored-starts);
 4. section structure: counts and block lengths in range, exact consumption
    (`malformed_policy`);
 5. per assignment: `unknown_material` (outside the catalogue or reserved 10),

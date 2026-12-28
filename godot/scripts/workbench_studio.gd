@@ -3,9 +3,9 @@ extends Control
 # An optional frame around the Workbench. No additional painter or input route.
 const Rulers = preload("res://scripts/workbench_studio_rulers.gd")
 const PLANES := ["play","scripted","effects","background"]
-const DECORATIVE := ["Brush","Eraser","Line","Rectangle","Outline","Select","Paste","Flip H","Flip V","Rotate 90","Repeat Stamp"]
+const DECORATIVE := ["GEN brush","Brush","Eraser","Line","Rectangle","Outline","Select","Paste","Flip H","Flip V","Rotate 90","Repeat Stamp"]
 const GROUPS := [
-	["Draw","Brush","Eraser","Line","Curve","Rectangle","Outline","Taper Line","Mirror Line"],
+	["Draw","Brush","GEN brush","Eraser","Line","Curve","Rectangle","Outline","Taper Line","Mirror Line"],
 	["Edit","Select","Fill","Copy","Paste","Undo","Redo","Flip H","Flip V","Rotate 90","Repeat Stamp","Tile"],
 	["Surface","Gradient","Texture","Pattern","Contour","Replace Material","Gallery Stamp","Creative…"],
 ]
@@ -59,6 +59,10 @@ var search: LineEdit
 var palette: ItemList
 var primary: Button
 var secondary: Button
+const Help = preload("res://scripts/material_renaissance_help.gd")
+var family := OptionButton.new()
+var dropper: Button
+var swap: Button
 var second := false
 var status: Label
 var target: Label
@@ -149,7 +153,15 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 	_operations.add_theme_constant_override("separation", 3)
 	left.add_child(_operations)
 	_mode = _title(_operations,"Paint")
-	_button(_operations,"Patterns…",_action.bind("studio.patterns")).tooltip_text = "Stamp, tile and draw ribbons on decorative layers"
+	wb.paint_editor.gen_brush = preload("res://scripts/workbench_gen_brush.gd").new()
+	_operations.add_child(wb.paint_editor.gen_brush)
+	wb.paint_editor.gen_brush.mount(wb.paint_editor)
+	var assets := _grid(_operations)
+	wb.paint_editor.review = preload("res://scripts/workbench_art_review.gd").new()
+	_operations.add_child(wb.paint_editor.review)
+	wb.paint_editor.review.mount(wb.paint_editor)
+	_button(assets,"Parts + art",wb.paint_editor.review.open).tooltip_text = "Build a lining, truss, kiln or repair station. Compare art proposals and adopt checked parts."
+	_button(assets,"Patterns…",_action.bind("studio.patterns")).tooltip_text = "Stamp, tile and draw ribbons on decorative layers"
 
 	for group: Array in GROUPS:
 		if group.front() != "Draw": _title(_operations,group.front())
@@ -206,13 +218,32 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 	secondary = _button(pair,"B",_select_slot.bind(true))
 	for slot: Button in [primary,secondary]: slot.toggle_mode = true
 	_select_slot(false)
+	var filters := HBoxContainer.new()
+	dock.add_child(filters)
+	family.fit_to_longest_item = false
+	family.size_flags_horizontal = SIZE_EXPAND_FILL
+	family.size_flags_stretch_ratio = 2.0
+	family.focus_mode = FOCUS_NONE
+	for title: String in ["All stock","New · 72","Build","Sort","Living","Signal","Finishes"]:
+		family.add_item(title)
+	family.tooltip_text = "Show all materials, one new family, or finishes across the catalogue."
+	family.item_selected.connect(func(_i: int) -> void: _filter(search.text))
+	filters.add_child(family)
+	dropper = _button(filters,"Pick",_pick)
+	dropper.tooltip_text = "Sample the stored material and finish from one Play cell, including after reopen."
+	dropper.toggle_mode = true
+	swap = _button(filters,"Swap",_swap)
+	swap.tooltip_text = "Swap A and B, including finishes. Paint with A."
 	search = LineEdit.new()
-	search.placeholder_text = "Find material or ID"
+	search.placeholder_text = "Name, finish, use or ID"
 	search.clear_button_enabled = true
 	search.text_changed.connect(_filter)
 	search.text_submitted.connect(func(_query: String) -> void:
 		if palette.item_count > 0: _choose(0))
 	dock.add_child(search)
+	wb.paint_editor.shelf = preload("res://scripts/workbench_surface_shelf.gd").new()
+	dock.add_child(wb.paint_editor.shelf)
+	wb.paint_editor.shelf.mount(wb.paint_editor)
 	palette = ItemList.new()
 	palette.name = "Swatches"
 	palette.custom_minimum_size.y = 176
@@ -225,6 +256,12 @@ func mount(bench: Control, owner_layout: Node, row: Container) -> void:
 		fill.bg_color = Color("205750")
 		palette.add_theme_stylebox_override(state,fill)
 	palette.allow_reselect = true
+	palette.allow_rmb_select = false
+	palette.item_clicked.connect(func(index: int,_point: Vector2,button: int) -> void:
+		if button != MOUSE_BUTTON_RIGHT or wb.modal_input_blocked() or wb._camera_gesture_active(): return
+		_select_slot(true)
+		_choose(index)
+		wb.paint_editor.shelf.compare.button_pressed = true)
 	palette.item_selected.connect(_choose)
 	dock.add_child(palette)
 	dock.size_flags_vertical = SIZE_EXPAND_FILL
@@ -502,42 +539,149 @@ func _select_slot(value: bool) -> void:
 	_last_material = Vector2i(-1,-1)
 	_remaining = 0
 
+func _basis(value: int) -> String:
+	return wb.host.material_name(value & 65535).capitalize()
+
+
+func _name_of(value: int) -> String:
+	var finish := CyberMaterialFinish.finish_of(value)
+	return _basis(value) + (" · "+CyberMaterialFinish.label(finish) if finish else "")
+
+
+func _matches(words: PackedStringArray, haystack: String) -> bool:
+	for word: String in words:
+		if not haystack.containsn(word): return false
+	return true
+
+
+func _swatch(value: int) -> Texture2D:
+	if swatches.has(value): return swatches[value]
+	var id := value & 65535
+	if id >= CyberMaterialAppearanceLut.BASE_RGBA8.size(): return null
+	var sample := Image.create(14,14,false,Image.FORMAT_RGBA8)
+	var finish := CyberMaterialFinish.finish_of(value)
+	if finish:
+		var row: Array = CyberMaterialFinish.ROWS[finish-1]
+		sample.fill(Color.hex(row[6]))
+		sample.fill_rect(Rect2i(0,0,3,14),Color.hex(row[5]))
+		sample.fill_rect(Rect2i(11,0,3,14),Color.hex(row[7]))
+	else:
+		sample.fill(Color.hex(CyberMaterialAppearanceLut.BASE_RGBA8[id]))
+	swatches[value] = ImageTexture.create_from_image(sample)
+	return swatches[value]
+
+
 func _filter(query: String) -> void:
 	palette.clear()
 	var menu: OptionButton = wb._material
 	var text := query.strip_edges()
+	var words := text.replace("-"," ").replace("#","").split(" ",false)
+	var group := family.selected
+	var hits := [[],[],[]]
 	for i: int in menu.item_count:
 		if menu.is_item_separator(i) or menu.is_item_disabled(i): continue
 		var id := menu.get_item_id(i)
+		if id < 0 or (text.is_valid_int() and id != int(text)): continue
+		var sub := id-254
+		var value := id
+		var category := 0
+		if id >= 302:
+			category = 2
+		elif id >= 254:
+			category = 2 if sub < 16 else 3 if sub < 24 else 4 if sub < 32 else 5
+		elif id >= 238:
+			category = 2 if id < 246 else 4 if id < 250 else 5
+		if group == 1 and category == 0: continue
+		if group in [2,3,4,5] and category != group: continue
 		var label := menu.get_item_text(i)
-		if text.is_valid_int():
-			if id != int(text): continue
-		elif not text.is_empty() and not label.containsn(text): continue
-		if not swatches.has(id) and id >= 0 and id < CyberMaterialAppearanceLut.BASE_RGBA8.size():
-			var sample := Image.create(14,14,false,Image.FORMAT_RGBA8)
-			sample.fill(Color.hex(CyberMaterialAppearanceLut.BASE_RGBA8[id]))
-			swatches[id] = ImageTexture.create_from_image(sample)
-		var index := palette.add_item(label,swatches.get(id))
-		palette.set_item_metadata(index,id)
-		palette.set_item_tooltip(index,label+"\n"+menu.get_item_tooltip(i))
+		var help := Help.for_material(id)
+		if help.is_empty(): help = menu.get_item_tooltip(i)
+		var number := str(id)
+		var query_words := words.duplicate()
+		if number in query_words: query_words.remove_at(query_words.find(number))
+		var direct := text.is_valid_int() or _matches(query_words,label.replace("-"," "))
+		var rows := CyberMaterialFinish.for_base(id)
+		if group != 6 and direct:
+			hits[0].append([value,label,help])
+			if text.is_empty(): continue
+		var matched := false
+		for row: Array in rows:
+			if not direct and not _matches(query_words,label+" "+str(row[3])+" "+str(row[1]).replace("-"," ")): continue
+			hits[1].append([CyberMaterialFinish.value(id,row[0]),"↳ "+row[3],label+" · "+row[4]+"\n"+help])
+			matched = true
+		if not direct and not matched and group != 6 and _matches(words,label+" "+help):
+			hits[2].append([value,label,help])
+	for bucket: Array in hits:
+		for hit: Array in bucket:
+			var index := palette.add_item(hit[1],_swatch(hit[0]))
+			palette.set_item_metadata(index,hit[0])
+			palette.set_item_tooltip(index,_name_of(hit[0])+" · "+str(hit[0]&65535)+"\n"+hit[2]+"\nRight-click to compare as B")
 	_material_title.text = "MATERIALS" if text.is_empty() else ("NO MATCHES" if palette.item_count == 0 else "MATCHES   %d" % palette.item_count)
 	_last_material = Vector2i(-1,-1)
 	_remaining = 0
 
+
+func _load_choice(value: int, slot_b: bool) -> bool:
+	var editor: Control = wb.paint_editor
+	var id := value & 65535
+	if not CyberMaterialFinish.valid_value(value) or id not in wb.host.simulation_worker.paint_materials(): return false
+	if slot_b:
+		var pos: int = editor._secondary_select.get_item_index(id)
+		if pos < 0 or not editor.set_procedural_option("secondary",value): return false
+		editor._secondary_select.select(pos)
+	else:
+		editor.select_material(id)
+		if not editor.select_finish(CyberMaterialFinish.finish_of(value)): return false
+	editor._say(("B · " if slot_b else "Paint · ")+_name_of(value))
+	_last_material = Vector2i(-1,-1)
+	_remaining = 0
+	return true
+
+
 func _choose(index: int) -> void:
 	if wb.modal_input_blocked() or wb._camera_gesture_active(): return
-	var id: int = palette.get_item_metadata(index)
-	var editor: Control = wb.paint_editor
-	if second:
-		var pos: int = editor._secondary_select.get_item_index(id)
-		if pos < 0 or not editor.set_procedural_option("secondary",id):
-			wb.refuse("Choose a supported secondary material.")
-		else: editor._secondary_select.select(pos)
-	else: editor.select_material(id)
-	_last_material = Vector2i(-1,-1)
+	dropper.set_pressed_no_signal(false)
+	if not _load_choice(palette.get_item_metadata(index),second): wb.refuse("Unavailable in this runtime.")
 	wb._commit_field()
 	palette.release_focus()
-	_remaining = 0
+
+
+func _swap() -> void:
+	if wb.modal_input_blocked() or wb._camera_gesture_active(): return
+	var editor: Control = wb.paint_editor
+	var a: int = editor.paint_value()
+	var b: int = editor.procedural_options.secondary
+	if _load_choice(a,true):
+		_load_choice(b,false)
+		_select_slot(false)
+
+
+func _pick() -> void:
+	var editor: Control = wb.paint_editor
+	if not dropper.button_pressed: return
+	if not editor.paint_mode_active() or not wb.host.paused or not wb.strata_play_edit_reason().is_empty() or editor.busy():
+		dropper.set_pressed_no_signal(false)
+		wb.refuse("Pause on the Play plane to sample a saved material.")
+		return
+	editor.cancel_preview()
+	editor._say("Pick a Play cell · right-click cancels")
+
+
+func sample_cell(cell: Vector2i, cancel: bool) -> void:
+	dropper.set_pressed_no_signal(false)
+	if cancel or cell.x < 0 or not wb.strata_play_edit_reason().is_empty(): return
+	var target_b := second
+	var request: Dictionary = wb.paint_editor.art_context_capture(Rect2i(cell,Vector2i.ONE),func(receipt: Dictionary) -> void:
+		if receipt.get("status") != "completed": return
+		var value := int(receipt.materials[0])
+		if _load_choice(value,target_b):
+			if not search.text.is_empty() or family.selected != 0:
+				family.select(0)
+				search.text = str(value & 65535)
+				_filter(search.text)
+			wb.paint_editor._say("At %d, %d · %s" % [cell.x,cell.y,_name_of(value)])
+		else: wb.refuse("Sampled material unavailable in this palette."),true)
+	if not request.ok: wb.refuse(request.error)
 
 func _layer(id: String, key: String) -> void:
 	if wb.modal_input_blocked() or wb._camera_gesture_active(): return
@@ -569,27 +713,29 @@ func _process(delta: float) -> void:
 		_mode.text = "RECOVERY REQUIRED"
 		_mode.tooltip_text = "Partial edit · Undo or Restore start before saving."
 	_mode.modulate = Color("ffb379") if editor.recovery_required() else Color.WHITE
-	var ids := Vector2i(editor.material_id,editor.procedural_options.secondary)
+	var ids := Vector2i(editor.paint_value(),editor.procedural_options.secondary)
 	if ids != _last_material:
 		_last_material = ids
 		for slot: int in 2:
 			var chip: Button = [primary,secondary][slot]
-			var label: String = wb.host.material_name(ids[slot]).capitalize()
-			var prefix := "B  " if slot else "A  "
-			chip.tooltip_text = ("Secondary for patterns and replacement" if slot else "Primary paint")+" · "+label+" · "+str(ids[slot])
-			var font := chip.get_theme_font("font")
-			var width := font.get_string_size(prefix+label,HORIZONTAL_ALIGNMENT_LEFT,-1,chip.get_theme_font_size("font_size")).x
-			chip.text = prefix + (label if width <= 70 * _scale else "#"+str(ids[slot]))
-			chip.icon = swatches.get(ids[slot])
+			var finish := CyberMaterialFinish.finish_of(ids[slot])
+			var label := CyberMaterialFinish.label(finish) if finish else _basis(ids[slot])
+			var prefix := "B " if slot else "A "
+			chip.tooltip_text = ("Secondary · " if slot else "Paint · ")+_name_of(ids[slot])+" · "+str(ids[slot] & 65535)
+			chip.text = prefix + label
+			chip.add_theme_font_size_override("font_size",12 if label.length()<12 else 11)
+			chip.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			chip.icon = _swatch(ids[slot])
 		palette.deselect_all()
 		for i: int in palette.item_count:
-			if palette.get_item_metadata(i) == ids[int(second)]:
+			if palette.get_item_metadata(i) == (ids[int(second)] if family.selected == 6 or not search.text.is_empty() else ids[int(second)] & 65535):
 				palette.select(i)
 				palette.ensure_current_is_visible()
 				break
 	var planes: Array = wb.strata.tool_layers() if is_instance_valid(wb.strata) else []
 	var active: String = wb.strata.active_layer() if not planes.is_empty() else "play"
 	var physical := active == "play"
+	if not painting or not physical or not wb.host.paused: dropper.set_pressed_no_signal(false)
 	play_button.text = "Return" if wb.test_play.child else "Testing…" if wb.test_play.running() else "Test play"
 	play_button.disabled = not wb.test_play.child and wb.test_play.running()
 	var comparing: bool = not planes.is_empty() and wb.strata.presenter.play_preview

@@ -198,20 +198,20 @@ Outcome Coordinator::advance_microfragment_retirement(const MicrofragmentRetirem
         catch (...) {
             const auto actual=inspect_world(target.x,target.y);
             if (actual.material==payload.material && actual.state_a==payload.state_a && actual.state_b==payload.state_b) {
-                ++micro.world_credited_atoms;++accounting_.emitted[static_cast<std::uint8_t>(payload.material)];
+                ++micro.world_credited_atoms;++accounting_.emitted[static_cast<std::uint16_t>(payload.material)];
             }
             return quarantine_retirement();
         }
         if (!returned) {
             const auto actual=inspect_world(target.x,target.y);
             if (actual.material==payload.material && actual.state_a==payload.state_a && actual.state_b==payload.state_b) {
-                ++micro.world_credited_atoms;++accounting_.emitted[static_cast<std::uint8_t>(payload.material)];
+                ++micro.world_credited_atoms;++accounting_.emitted[static_cast<std::uint16_t>(payload.material)];
             }
             return quarantine_retirement();
         }
         // No allocation or fallible operation lies between known material
         // credit and source debit. The Registry retains only the exact suffix.
-        ++micro.world_credited_atoms;++accounting_.emitted[static_cast<std::uint8_t>(payload.material)];
+        ++micro.world_credited_atoms;++accounting_.emitted[static_cast<std::uint16_t>(payload.material)];
         retirement.stage=Stage::PartiallyCommitted;
         try {world_->set_temperature(target.x,target.y,payload.temperature);}
         catch (...) {return quarantine_retirement();}

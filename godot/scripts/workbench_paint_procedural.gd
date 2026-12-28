@@ -250,8 +250,11 @@ static func replace_material(region: Rect2i,ids: PackedInt32Array,source: int,de
 	var cells := PackedInt32Array()
 	var expected := PackedInt32Array()
 	for i: int in range(ids.size()):
-		# Every look of the source material is replaced; the exact value guards the write.
-		if CyberMaterialFinish.material_of(ids[i])!=source: continue
+		# A plain B targets the whole material. Pick a finish in B to narrow
+		# the change to that finish. The exact source always guards writes.
+		if CyberMaterialFinish.finish_of(source) != 0:
+			if ids[i] != source: continue
+		elif CyberMaterialFinish.material_of(ids[i]) != source: continue
 		cells.append_array([region.position.x+i%region.size.x,region.position.y+i/region.size.x,destination])
 		expected.append(ids[i])
 	var result: Dictionary = _result(cells,region)

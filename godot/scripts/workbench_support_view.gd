@@ -76,7 +76,7 @@ func sample() -> void:
 	lost.clear()
 	for p: Vector2i in before:
 		if not fixed.has(p): lost[p] = true
-	legend.text = "  Mint fixed   ·   Yellow thin   ·   Orange loose bounds   ·   Pink lost %d   /   %d-cell samples, turn %d   ·   Geometry only" % [lost.size(),stride,ctl.completed_intervals]
+	legend.text = "  Mint fixed   ·   Yellow thin   ·   Orange loose bounds   ·   Pink lost %d   /   %d-cell samples, turn %d   ·   Geometry only. Run Test to see failure." % [lost.size(),stride,ctl.completed_intervals]
 	due = Time.get_ticks_msec()+350
 
 

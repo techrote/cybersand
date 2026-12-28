@@ -110,14 +110,14 @@ public:
                 : whole ? normalization::WaterQuantityRegime::WholeCell : normalization::WaterQuantityRegime::Fractional;
             // Only native-owned experimental layouts admit the existing 16-bit
             // lane; ordinary normalization and every Water rule stay unchanged.
-            std::array<bool, 256> wide_state_materials{};
+            std::array<bool, kMaterialCapacity> wide_state_materials{};
             if (config.sand_wetting_enabled || config.absorption_state_owned) for (const auto& row : kAbsorptionProfiles)
-                wide_state_materials[static_cast<std::uint8_t>(row.powder)] = true;
+                wide_state_materials[static_cast<std::uint16_t>(row.powder)] = true;
             if (config.behaviour_profiles) {
                 if (config.behaviour_profiles->size() > kMaxBehaviourProfiles)
                     return refused(LiquidPolicyRefusalCode::CapacityRefused, "material profile capacity exceeded");
                 for (const auto& p : *config.behaviour_profiles)
-                    wide_state_materials[static_cast<std::uint8_t>(p.material)] = true;
+                    wide_state_materials[static_cast<std::uint16_t>(p.material)] = true;
             }
             if (config.sand_wetting_enabled || config.absorption_state_owned)
                 for (const auto& cell : input.cells)

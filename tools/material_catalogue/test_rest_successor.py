@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import compatibility as guard
 import expansion_successor as expansion
+import district_successor
 import rest_successor as rest
 import world_successor
 
@@ -21,7 +22,7 @@ class SourceBoundary(unittest.TestCase):
         for name in (*expansion.inputs(guard), str(guard.LOCK)):
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes((guard.ROOT / name).read_bytes())
+            target.write_bytes((district_successor.predecessor_root(guard.ROOT) / name).read_bytes())
         self.changed = copy.deepcopy(rest.CHANGED)
         patcher = patch.object(rest, "CHANGED", self.changed)
         patcher.start(); self.addCleanup(patcher.stop)

@@ -912,10 +912,10 @@ Dictionary CyberObjectShardLab::snapshot(bool include_world, bool full_evidence)
 void CyberObjectShardLab::fill_carriers(std::span<const os::Shard> shards, bool lists) {
     struct Job {
         const os::Shard* shard; std::size_t slot; bool lists;
-        PackedByteArray materials, pixels, render;
-        PackedInt32Array states_a, states_b, temperature, roles, incarnations;
-        std::uint8_t *to_material, *to_pixel, *to_render;
-        std::int32_t *to_a, *to_b, *to_temperature, *to_role, *to_incarnation;
+        PackedByteArray pixels, render;
+        PackedInt32Array materials, states_a, states_b, temperature, roles, incarnations;
+        std::uint8_t *to_pixel, *to_render;
+        std::int32_t *to_material, *to_a, *to_b, *to_temperature, *to_role, *to_incarnation;
     };
     struct Work { std::vector<Job> jobs; decltype(coordinator_->world().config().water_experiment_policy) policy; };
     Work work{{}, coordinator_->world().config().water_experiment_policy};
@@ -930,7 +930,7 @@ void CyberObjectShardLab::fill_carriers(std::span<const os::Shard> shards, bool 
         Job job{}; job.shard = &shard; job.slot = slot; job.lists = stale;
         if (stale) {
             const auto area = static_cast<std::int64_t>(shard.area());
-            job.materials.resize(area); job.pixels.resize(area * 4); job.render.resize(area * 2);
+            job.materials.resize(area); job.pixels.resize(area * 4); job.render.resize(area * 4);
             for (auto* list : {&job.states_a, &job.states_b, &job.temperature, &job.roles, &job.incarnations}) list->resize(area);
             job.to_material = job.materials.ptrw(); job.to_pixel = job.pixels.ptrw(); job.to_render = job.render.ptrw();
             job.to_a = job.states_a.ptrw(); job.to_b = job.states_b.ptrw(); job.to_temperature = job.temperature.ptrw();
@@ -946,12 +946,15 @@ void CyberObjectShardLab::fill_carriers(std::span<const os::Shard> shards, bool 
         if (!job.lists) return;
         for (std::size_t at = 0; at < shard.area(); ++at) {
             const auto cell = shard.payload(at);
-            job.to_material[at] = static_cast<std::uint8_t>(cell.material);
+            const auto id = static_cast<std::uint16_t>(cell.material);
+            job.to_material[at] = id;
             // The ordinary palette consumes material + projected visual
             // condition. Reuse that read-only contract for owned cells;
             // raw state_a is not a universal condition channel.
-            job.to_render[at * 2] = static_cast<std::uint8_t>(cell.material);
-            job.to_render[at * 2 + 1] = cybersand::project_visual_state(cell.material, cell.state_a, cell.state_b, all.policy);
+            job.to_render[at * 4] = static_cast<std::uint8_t>(id & 255U);
+            job.to_render[at * 4 + 1] = cybersand::project_visual_state(cell.material, cell.state_a, cell.state_b, all.policy);
+            job.to_render[at * 4 + 2] = static_cast<std::uint8_t>(id >> 8U);
+            job.to_render[at * 4 + 3] = 255U;
             job.to_a[at] = cell.state_a; job.to_b[at] = cell.state_b;
             job.to_temperature[at] = cell.temperature; job.to_role[at] = static_cast<std::int32_t>(shard.role(at));
             job.to_incarnation[at] = static_cast<std::int32_t>(shard.schedule(at).incarnation);
@@ -991,7 +994,8 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
         output["paused"] = source.paused; output["quarantined"] = source.quarantined;
         output["last_result"] = result(source.last_result);
         output["admission"] = admission_value(source.admission);
-        PackedByteArray materials, pixels;
+        PackedInt32Array materials;
+        PackedByteArray pixels;
         materials.resize(source.world_materials.size()); pixels.resize(source.world_materials.size() * 4);
         // The coordinator just read every stored material in this snapshot.
         // Only Wood uses additional state for this lab's colour. Keep both
@@ -1144,9 +1148,9 @@ Dictionary CyberObjectShardLab::snapshot_impl(bool include_world, bool full_evid
                 // boundary: caller fill()/resize() must not poison the native cache
                 // or a separately completed material observation.
                 if (frozen) {row.merge(cached.values);} else {
-                for (const char* name : {"materials", "rgba", "render_cells"})
+                for (const char* name : {"rgba", "render_cells"})
                     row[name] = PackedByteArray(cached.values[name]).duplicate();
-                for (const char* name : {"states_a", "states_b", "temperature", "roles", "incarnations"})
+                for (const char* name : {"materials", "states_a", "states_b", "temperature", "roles", "incarnations"})
                     row[name] = PackedInt32Array(cached.values[name]).duplicate();
                 }
             }

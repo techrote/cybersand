@@ -242,6 +242,8 @@ gates, and physical Workbench comparison routes. Owner acceptance remains pendin
 [ObjectShard under collapse](architecture/objectshard-under-collapse.md) and
 [quick liquids and growth in mid-air](architecture/quick-liquids.md) for the engine work behind it.
 
+**Material District, 27 December 2026** · [Vulkan evaluator, Kiln Annex, Stockworks, Tide Mill, Saltline, Assay Hall and Parts + art](operations/material-district.md) · [GEN brush](architecture/shared-workbench-authoring-data.md#local-gen-brush-and-saltline).
+
 **Handoff, 26 December 2026:** [what is on main, where to launch and edit it, what is open](operations/handoff-2026-12-26.md), with the [material and authoring wishlist](../tools/worlds/MATERIAL-WISHLIST.md).
 
 **Breakable worlds — Experimental:** [the switch, the six worlds, the stress city, and how they are drawn](operations/breakable-worlds.md).
@@ -929,6 +931,9 @@ moving Above/Below, choosing viewpoints, editing native cells and capturing imag
 | Play the stunt buggy, trials bike, acrobat chains, lander, material swarms or jetpack barrel | [Player control playground](systems/player-control-playground.md), [field API](reference/interfaces-and-message-contracts.md#player-material-field-control), and [focused checks](operations/local-build-and-validation.md#player-playground-checks) |
 | Explore Deepworks, replay a foreground/rear reaction or understand complete multilayer coverage | [Exhibition guide](operations/deepworks-exhibition.md), [depth contract](systems/depth-layers-and-parallax.md), and [dated source/runtime evidence](audits/2026-10-20-deepworks-exhibition.md) |
 | Review MAT-002 save/diagnostic integration, real rendered tests and matching runtime publication | [Building catalogue](systems/building-material-catalogue.md), [test acceptance](operations/testing-validation-and-replay.md#ci-execution-sharding), and [PR review evidence](audits/2026-10-19-mat002-review-and-validation.md) |
+| Generate land with waterworks, power stations, bridges, harbours, mines, hillside and buried districts, choose what each district is, or continue it along the strip | [GEN Places](systems/gen-places.md) |
+| Add your own kind of place, module, style or service to GEN Places, or use a crane, frame or hold in another GEN recipe | [GEN Places modules](systems/gen-places-modules.md) |
+| Revisit a Places recipe, retain an authored size and reopen a painted stretch | [Workbench hand-over](operations/gen-places-workbench-handover.md) |
 | Generate and blend procedural chunk themes, paint broad guidance, impose exact overrides or add structured modules | [Procedural generation contract and workbench](systems/procedural-world-generation.md), then [GEN-001 source and validation evidence](audits/2026-10-18-gen001-procedural-generation.md) |
 | Compose Hilbert/Morton or noise fields, sidechain masks, sculpt with initial context, author aggregate materials or inspect modifier influence | [Generation fields and masked modifiers](systems/procedural-generation-fields-and-modifiers.md), then [GEN-002 source and validation evidence](audits/2026-10-18-gen002-fields-and-aggregates.md) |
 | Author signed distances, vector/category fields, reusable transformed subgraphs, multiscale seeds or finite adjacency assignments | [Typed spatial graph contract](systems/procedural-typed-spatial-fields.md), [operator inventory](reference/procedural-spatial-operators.md) |

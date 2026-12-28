@@ -11,6 +11,8 @@ extends SceneTree
 # non-default family.
 const Runner = preload("res://tests/lcb_scenario_runner.gd")
 const REGISTRY: String = "res://tests/fixtures/lcb/lcb-scenario-registry.json"
+const DISTRICT_FIXTURE := "res://tests/fixtures/lcb/material-district-liquid-controls.json"
+const DISTRICT_FIXTURE_SHA256 := "226bd09b71112aaf107dddb1fa9be0497fefeee0afa2d6837b5b11f75d6d7566"
 const NAME_TO_ID: Dictionary = {"sand":2, "water":3, "smoke":4, "fire":6, "oil":16, "paste":20, "slush":21,
 	"steam":22, "salt":23, "brine":24, "sodium":25, "mercury":33}
 const SIDE: int = 1024
@@ -76,18 +78,32 @@ func _check_scenario(entry: Dictionary) -> void:
 	_check_inventory(entry.id, installed.world, inventory)
 	var tick0: Dictionary = installed.world.water_experiment_observation(Vector2i.ZERO, Vector2i(1024, 1024))
 	expect(int(tick0.water_integer) == int(inventory.water_integer), entry.id + ": initial Water quantity differs")
-	installed.clear()
 	var goldens: Variant = entry.get("goldens")
 	expect(goldens != null and goldens.tick30 != null, entry.id + ": no measured tick-30 golden")
 	if goldens == null or goldens.tick30 == null: return
+	var expected: Dictionary = goldens.tick30
+	if entry.id == "lcb.mixed.sodium-oil-fire.v1":
+		# Wet fire can keep a lifetime tick. Preserve the registry's original run
+		# and require the independently measured successor on this exact policy.
+		expect(FileAccess.get_sha256(DISTRICT_FIXTURE) == DISTRICT_FIXTURE_SHA256,"district control bytes changed")
+		var controls: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DISTRICT_FIXTURE))
+		var policy: Dictionary = installed.world.get_liquid_solver_policy()
+		for key: String in controls.namespace:
+			expect(policy[key] == controls.namespace[key],"wet fire control namespace differs: " + key)
+		var fire: Dictionary = controls.wet_fire
+		expect(fire.id == entry.id and fire.canonical_hash == installed.hash and fire.registry_tick30 == expected,
+			"wet fire control must retain the exact historical scenario and checkpoint")
+		expect(fire.tick30.water_integer == expected.water_integer,"wet fire retained the exact Water quantity")
+		expected = fire.tick30
+	installed.clear()
 	var one: Dictionary = Runner.run_text(source.text, 1, 30)
 	var four: Dictionary = Runner.run_text(source.text, 4, 30)
 	expect(one.status == "completed" and four.status == "completed", entry.id + ": prefix run did not complete")
 	if one.status != "completed" or four.status != "completed": return
 	var last: Dictionary = one.checkpoints[-1]
 	expect(int(last.tick) == 30, entry.id + ": prefix ended at the wrong tick")
-	expect(last.content_hash == goldens.tick30.content_hash and last.state_hash == goldens.tick30.state_hash
-		and int(last.water_integer) == int(goldens.tick30.water_integer),
+	expect(last.content_hash == expected.content_hash and last.state_hash == expected.state_hash
+		and int(last.water_integer) == int(expected.water_integer),
 		entry.id + ": tick-30 Current hashes differ from the measured control")
 	expect(one.checkpoints == four.checkpoints and one.capture.observations == four.capture.observations,
 		entry.id + ": 1/4-worker prefix results differ")

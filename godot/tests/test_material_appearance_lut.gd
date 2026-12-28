@@ -20,7 +20,7 @@ func _run() -> void:
 		CyberMaterialAppearanceLut.VALUE_VARIATION.size() == CyberMaterialAppearanceLut.MATERIAL_COUNT,
 		"variation table and material count diverged"
 	)
-	_expect(CyberMaterialAppearanceLut.MATERIAL_COUNT == 235, "building material extent changed")
+	_expect(CyberMaterialAppearanceLut.MATERIAL_COUNT == 318, "building material extent changed")
 	_expect(
 		CyberMaterialAppearanceLut.MATERIAL_COUNT == CyberCellWorld.LAST_MATERIAL + 1 and
 			CyberCellWorld.BUILDING_MATERIAL_NAMES.size() ==
@@ -41,7 +41,7 @@ func _run() -> void:
 
 	var atlas: Image = CyberMaterialAppearanceLut.create_texture().get_image()
 	_expect(
-		atlas.get_width() == 64 and atlas.get_height() == 256,
+		atlas.get_width() == 64 and atlas.get_height() == 512,
 		"palette atlas dimensions changed"
 	)
 	var limestone_dark: Color = atlas.get_pixel(0, CyberCellWorld.LIMESTONE_BLOCK)
@@ -53,7 +53,7 @@ func _run() -> void:
 
 	var programs: Image = CyberMaterialAppearanceLut.create_program_image()
 	_expect(
-		programs.get_width() == 4 and programs.get_height() == 256,
+		programs.get_width() == 4 and programs.get_height() == 512,
 		"appearance program dimensions changed"
 	)
 	_expect(programs.get_format() == Image.FORMAT_RGBAH,
@@ -61,10 +61,10 @@ func _run() -> void:
 	_expect(programs.get_pixel(3, CyberCellWorld.SAND).a == float(CyberMaterialAppearanceLut.FLAIR_POWDER)
 		and programs.get_pixel(3, CyberCellWorld.WATER).a == float(CyberMaterialAppearanceLut.FLAIR_WATER),
 		"CPU appearance instructions clamped the crossfade fixture's powder/water flair tags")
-	# Exercise the complete byte address space. An unassigned catalogue row
+	# Exercise the two-page address space. An unassigned catalogue row
 	# must be explicit magenta, with a neutral, finite, non-emitting program;
 	# every defined ID must have a usable row, not just the selected examples.
-	for material_id: int in range(256):
+	for material_id: int in range(512):
 		var invalid: bool = material_id == 10 or material_id >= CyberMaterialAppearanceLut.MATERIAL_COUNT
 		for variant: int in range(CyberMaterialAppearanceLut.ATLAS_WIDTH):
 			var colour: Color = atlas.get_pixel(variant, material_id)
@@ -242,7 +242,7 @@ func _run() -> void:
 		)
 
 	if _failures == 0:
-		print("Material appearance LUT regression passed; all 198 ID slots, 256 palette/program rows, 50 flair classes")
+		print("Material appearance LUT regression passed; all 318 ID slots, 512 palette/program rows, 50 flair classes")
 	quit(_failures)
 
 

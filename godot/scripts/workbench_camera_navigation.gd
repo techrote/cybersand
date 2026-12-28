@@ -117,8 +117,22 @@ func selection_rectangle() -> Rect2i:
 	return wb.paint_editor.selection if is_instance_valid(wb.paint_editor) else Rect2i()
 
 
-func fit_selection() -> bool:
-	var reason := selection_reason()
+# Returning to a recorded job moves the camera only when necessary.
+# Keep the current magnification if the footprint already fits in this view.
+func reveal_selection(window: Window) -> bool:
+	var reason := selection_reason(window)
+	if not reason.is_empty(): return wb.refuse(reason)
+	var region := selection_rectangle()
+	var size: Vector2i = wb.host.current_view_size
+	if Rect2(wb.host.camera_origin,Vector2(size)).encloses(Rect2(region)): return true
+	if region.size.x>size.x or region.size.y>size.y: return fit_selection(window)
+	remember_view()
+	_restore({"origin":Vector2(region.position)+Vector2(region.size-size)*0.5,"size":size})
+	return true
+
+
+func fit_selection(except_window: Window = null) -> bool:
+	var reason := selection_reason(except_window)
 	if not reason.is_empty(): return wb.refuse(reason)
 	var selected: Rect2i = selection_rectangle()
 	var extent: Vector2i = wb.Setup.extent_of(wb.applied)

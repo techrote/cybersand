@@ -246,13 +246,96 @@ const SIGNAL_LAMP: int = 231
 const CHARGE_BANK: int = 232
 const SWELL_CLAY: int = 233
 const SWOLLEN_CLAY: int = 234
+const ALLOY_FILINGS: int = 235
+const TRELLIS_BUD: int = 236
+const LATCH_RELAY: int = 237
+const LIME_MORTAR: int = 238
+const KILN_BRICK: int = 239
+const TEMPERED_PANE: int = 240
+const QUENCH_TILE: int = 241
+const FELT_BOARD: int = 242
+const PITCH_PINE: int = 243
+const FIRE_DOOR: int = 244
+const SALT_PLASTER: int = 245
+const DOCK_MOSS: int = 246
+const SALT_VINE: int = 247
+const ASH_FERN: int = 248
+const LANTERN_CAP: int = 249
+const SPARK_FUSE: int = 250
+const FLOAT_SWITCH: int = 251
+const SMOKE_EYE: int = 252
+const TRIP_BOLT: int = 253
+const HYDRAULIC_LIME: int = 254
+const SAND_CAST: int = 255
+const BOILER_SCALE: int = 256
+const CERAMIC_FIBRE: int = 257
+const BITUMEN_ROLL: int = 258
+const STRAW_BALE: int = 259
+const FROST_BLOCK: int = 260
+const CAST_WAX: int = 261
+const FOAM_CONCRETE: int = 262
+const TEMPERING_CLAY: int = 263
+const OILCLOTH: int = 264
+const SEA_CEMENT: int = 265
+const SLAG_GLASS: int = 266
+const COPPER_LAMINATE: int = 267
+const BLOOM_STEEL: int = 268
+const SHOCK_GROUT: int = 269
+const SMOKE_BAFFLE: int = 270
+const STEAM_TRAP: int = 271
+const SALT_SCREEN: int = 272
+const CULLET_CHUTE: int = 273
+const FILINGS_GRATE: int = 274
+const OIL_WICK: int = 275
+const EMBER_SCREEN: int = 276
+const SOOT_BED: int = 277
+const REED_KNOT: int = 278
+const SALT_FAN: int = 279
+const BRICK_IVY: int = 280
+const CINDER_CUP: int = 281
+const RUST_ROOT: int = 282
+const SILK_POD: int = 283
+const SALT_BLADDER: int = 284
+const ASH_MAT: int = 285
+const OIL_FLOAT: int = 286
+const BRINE_PROBE: int = 287
+const FROST_STAT: int = 288
+const STEAM_BELL: int = 289
+const GLASS_COUNTER: int = 290
+const ORE_PICKUP: int = 291
+const ROOT_TAP: int = 292
+const FLUE_STAT: int = 293
+const DIODE_PLATE: int = 294
+const FORK_RELAY: int = 295
+const COINCIDENCE_GATE: int = 296
+const ODD_GATE: int = 297
+const SEAL_RELAY: int = 298
+const TICK_RELAY: int = 299
+const DROP_GLASS: int = 300
+const FLOOD_PATCH: int = 301
+const FIRECLAY: int = 302
+const KILN_SHELF: int = 303
+const CHAR_BOARD: int = 304
+const DRENCH_PAD: int = 305
+const DRAIN_CORD: int = 306
+const SLIP_GROUT: int = 307
+const STITCH_PLATE: int = 308
+const ASH_CEMENT: int = 309
+const BLAST_LAMINATE: int = 310
+const MESH_CONCRETE: int = 311
+const ABLATIVE_TILE: int = 312
+const BRINE_SEAL: int = 313
+const JACKET_CABLE: int = 314
+const RETAINED_GLASS: int = 315
+const BARE_MESH: int = 316
+const CABLE_CORE: int = 317
 const FIRST_EXPANSION_MATERIAL: int = 198
 const FIRST_MEGAFLORA_MATERIAL: int = 167
 const FIRST_LABORATORY_MATERIAL: int = 161
 const FIRST_RENAISSANCE_MATERIAL: int = 132
 const LAST_BUILDING_MATERIAL: int = 131
 const FIRST_BUILDING_MATERIAL: int = 81
-const LAST_MATERIAL: int = 234
+const LAST_MATERIAL: int = 317
 # Display names for IDs FIRST_BUILDING_MATERIAL..LAST_BUILDING_MATERIAL.
 const RENAISSANCE_MATERIAL_NAMES: Array[String] = [
 	"fuel gas",
@@ -358,6 +441,89 @@ const RENAISSANCE_MATERIAL_NAMES: Array[String] = [
 	"charge bank",
 	"swell clay",
 	"swollen clay",
+	"alloy filings",
+	"trellis bud",
+	"latch relay",
+	"lime mortar",
+	"kiln brick",
+	"tempered pane",
+	"quench tile",
+	"felt board",
+	"pitch pine",
+	"fire door",
+	"salt plaster",
+	"dock moss",
+	"salt vine",
+	"ash fern",
+	"lantern cap",
+	"spark fuse",
+	"float switch",
+	"smoke eye",
+	"trip bolt",
+	"hydraulic lime",
+	"sand cast",
+	"boiler scale",
+	"ceramic fibre",
+	"bitumen roll",
+	"straw bale",
+	"frost block",
+	"cast wax",
+	"foam concrete",
+	"tempering clay",
+	"oilcloth",
+	"sea cement",
+	"slag glass",
+	"copper laminate",
+	"bloom steel",
+	"shock grout",
+	"smoke baffle",
+	"steam trap",
+	"salt screen",
+	"cullet chute",
+	"filings grate",
+	"oil wick",
+	"ember screen",
+	"soot bed",
+	"reed knot",
+	"salt fan",
+	"brick ivy",
+	"cinder cup",
+	"rust root",
+	"silk pod",
+	"salt bladder",
+	"ash mat",
+	"oil float",
+	"brine probe",
+	"frost stat",
+	"steam bell",
+	"glass counter",
+	"ore pickup",
+	"root tap",
+	"flue stat",
+	"diode plate",
+	"fork relay",
+	"coincidence gate",
+	"odd gate",
+	"seal relay",
+	"tick relay",
+	"drop glass",
+	"flood patch",
+	"fireclay",
+	"kiln shelf",
+	"char board",
+	"drench pad",
+	"drain cord",
+	"slip grout",
+	"stitch plate",
+	"ash cement",
+	"blast laminate",
+	"mesh concrete",
+	"ablative tile",
+	"brine seal",
+	"jacket cable",
+	"retained glass",
+	"bare mesh",
+	"cable core",
 ]
 const BUILDING_MATERIAL_NAMES: Array[String] = [
 	"pine planks",
@@ -2414,7 +2580,7 @@ func _is_hard_surface_material(material_id: int) -> bool:
 	if material_id >= LIMESTONE_BLOCK and material_id <= LAST_BUILDING_MATERIAL:
 		return true
 	match material_id:
-		WALL, CLONER, WOOD, ICE, METAL, CONCRETE, GLASS, CURED_RESIN, AEROGEL, NANO_SEED, BRANCHITE, SCAR_TISSUE, SYNAPTECH, PULSE_CELL, INHIBITOR_CELL, BRANCH_VINE, TIDE_KELP, SHORE_CREEPER, BLOOM_CLIMBER, LUMEN_CORAL, MYCELIUM, WICK_FIBRE, MEMORY_MESH, NUTRIENT_VEIN, BROAD_OAK, SPIRE_TREE, BLUE_CONIFER, DRYWOOD_TREE, MANGROVE_TREE, LATTICE_TREE, BRAMBLE_SHRUB, CLIMBING_VINE, TOWER_FUNGUS, FAN_CORAL, PRISM_FLORA, WEAVE_FLORA, GIANT_REDWOOD, BANYAN_TREE, WEEPING_WILLOW, UMBRELLA_ACACIA, BAMBOO_REED, SHELF_FUNGUS, SPIRAL_CORAL, LIVING_LATTICE, SLOW_MATCH, QUICK_MATCH, SWELL_BOARD, FIRE_CHAR, PEAT_BLOCK, HEARTHSTONE, CHILL_STONE, FUSIBLE_PLATE, POWDER_SIEVE, GAS_VENT, GLAZED_LINING, SHATTER_PANEL, RICH_LOAM, SPENT_LOAM, THIRST_MOSS, EMBER_BLOOM, RUST_LICHEN, SILK, DESALT_REED, DELAY_CELL, PAIR_CELL, MOIST_CELL, THERMO_CELL, LOAD_CELL, GLOW_PLUG, SHUTTER_CELL, SHUTTER_SLAT, AUGER_HEAD, SIGNAL_LAMP, CHARGE_BANK, SWOLLEN_CLAY:
+		WALL, CLONER, WOOD, ICE, METAL, CONCRETE, GLASS, CURED_RESIN, AEROGEL, NANO_SEED, BRANCHITE, SCAR_TISSUE, SYNAPTECH, PULSE_CELL, INHIBITOR_CELL, BRANCH_VINE, TIDE_KELP, SHORE_CREEPER, BLOOM_CLIMBER, LUMEN_CORAL, MYCELIUM, WICK_FIBRE, MEMORY_MESH, NUTRIENT_VEIN, BROAD_OAK, SPIRE_TREE, BLUE_CONIFER, DRYWOOD_TREE, MANGROVE_TREE, LATTICE_TREE, BRAMBLE_SHRUB, CLIMBING_VINE, TOWER_FUNGUS, FAN_CORAL, PRISM_FLORA, WEAVE_FLORA, GIANT_REDWOOD, BANYAN_TREE, WEEPING_WILLOW, UMBRELLA_ACACIA, BAMBOO_REED, SHELF_FUNGUS, SPIRAL_CORAL, LIVING_LATTICE, SLOW_MATCH, QUICK_MATCH, SWELL_BOARD, FIRE_CHAR, PEAT_BLOCK, HEARTHSTONE, CHILL_STONE, FUSIBLE_PLATE, POWDER_SIEVE, GAS_VENT, GLAZED_LINING, SHATTER_PANEL, RICH_LOAM, SPENT_LOAM, THIRST_MOSS, EMBER_BLOOM, RUST_LICHEN, SILK, DESALT_REED, DELAY_CELL, PAIR_CELL, MOIST_CELL, THERMO_CELL, LOAD_CELL, GLOW_PLUG, SHUTTER_CELL, SHUTTER_SLAT, AUGER_HEAD, SIGNAL_LAMP, CHARGE_BANK, SWOLLEN_CLAY, TRELLIS_BUD, LATCH_RELAY, LIME_MORTAR, KILN_BRICK, TEMPERED_PANE, QUENCH_TILE, FELT_BOARD, PITCH_PINE, FIRE_DOOR, SALT_PLASTER, SPARK_FUSE, FLOAT_SWITCH, SMOKE_EYE, TRIP_BOLT, HYDRAULIC_LIME, SAND_CAST, BOILER_SCALE, CERAMIC_FIBRE, BITUMEN_ROLL, STRAW_BALE, FROST_BLOCK, CAST_WAX, FOAM_CONCRETE, TEMPERING_CLAY, OILCLOTH, SEA_CEMENT, SLAG_GLASS, COPPER_LAMINATE, BLOOM_STEEL, SHOCK_GROUT, SMOKE_BAFFLE, STEAM_TRAP, SALT_SCREEN, CULLET_CHUTE, FILINGS_GRATE, OIL_WICK, EMBER_SCREEN, SOOT_BED, OIL_FLOAT, BRINE_PROBE, FROST_STAT, STEAM_BELL, GLASS_COUNTER, ORE_PICKUP, ROOT_TAP, FLUE_STAT, DIODE_PLATE, FORK_RELAY, COINCIDENCE_GATE, ODD_GATE, SEAL_RELAY, TICK_RELAY, DROP_GLASS, FLOOD_PATCH, FIRECLAY, KILN_SHELF, CHAR_BOARD, DRENCH_PAD, DRAIN_CORD, SLIP_GROUT, STITCH_PLATE, ASH_CEMENT, BLAST_LAMINATE, MESH_CONCRETE, ABLATIVE_TILE, BRINE_SEAL, JACKET_CABLE, RETAINED_GLASS, BARE_MESH, CABLE_CORE:
 			return true
 		_:
 			return false

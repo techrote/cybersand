@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Independent integrated native material/Acid transformation oracle, version 1.
 
-The historical closed-inventory reduction remains unchanged. This supplemental
-register admits only explicit Wall/Acid inputs and the existing broad Acid rule:
-one actual ambient structural target is removed per 24 units of Acid state A.
+The historical 256-counter specimen has uniform 24-unit bites. The wide
+native readback uses substrate-specific costs, including a final partial bite.
 Material custody and actual chemistry are separate observations from motion.
 """
 from __future__ import annotations
@@ -26,6 +25,8 @@ CASE = "renaissance-native-material-acid-wells-v1"
 LAW = "int.kernel.acid.corrosion.v1"
 REGISTER = "cybersand.m5.native-material-acid-wells.v1"
 MATERIALS = (43, 7, 62)
+LEGACY_COSTS = (24, 24, 24)
+SUBSTRATE_COSTS = (44, 24, 128)
 LEFT = (24, 52, 80)
 PAYLOAD = ("material", "state_a", "state_b", "temperature")
 
@@ -68,7 +69,7 @@ def expected_inputs():
     return supports, additions
 
 
-def well_grid(rows):
+def well_grid(rows, costs):
     expected = {(x, y): well for well, left in enumerate(LEFT)
                 for y in range(39, 47) for x in range(left-1, left+4)}
     require(isinstance(rows, list) and len(rows) == len(expected), "Complete raw native well grid required")
@@ -83,8 +84,9 @@ def well_grid(rows):
         if data[0] in (1, MATERIALS[well]):
             require(data[1:] == (0, 0, 200), "Ambient structural or inert-support payload changed")
         elif data[0] == 12:
-            require(data[2:] == (0, 200) and 39 <= data[1] <= 255 and (255-data[1]) % 24 == 0,
-                    "Native Acid payload violates the existing 24-strength debit law")
+            minimum = 39 if costs == LEGACY_COSTS else 1
+            require(data[2:] == (0, 200) and minimum <= data[1] <= 255 and (255-data[1]) % costs[well] == 0,
+                    "Native Acid payload violates its substrate debit law")
         result[at] = data
     return result
 
@@ -108,7 +110,7 @@ def coherent_payloads(observation, identities):
     return result
 
 
-def observation(value, identities, expected=None, baseline_payloads=None):
+def observation(value, identities, costs, expected=None, baseline_payloads=None):
     actual = counts(value["material_counts"])
     require(actual == inventory(value["material_readback"], identities), "Complete independent material partition differs")
     if expected is not None:
@@ -123,7 +125,7 @@ def observation(value, identities, expected=None, baseline_payloads=None):
     own = coherent_payloads(value, identities)
     if baseline_payloads is not None:
         require(own == baseline_payloads, "Native Acid modified retained coherent payload")
-    grid = well_grid(value["cells"])
+    grid = well_grid(value["cells"], costs)
     native = counts(value["material_readback"]["native_material_counts"])
     for material in (*MATERIALS, 12):
         require(sum(data[0] == material for data in grid.values()) == native[material],
@@ -166,6 +168,35 @@ def closed_mechanical(value, previous):
                 "Wrong actual shared semantic duration: "+key)
 
 
+def specimen(row):
+    """Check each native census before using the historical low-ID custody oracle."""
+    width = len(row["initial_material_readback"]["native_material_counts"])
+    require(width in (256, 512), "Unregistered native chemistry census width")
+
+    def readback(value):
+        raw = value["native_material_counts"]
+        require(isinstance(raw, list) and len(raw) == width and
+                all(type(n) is int and n == 0 for n in raw[256:]),
+                "Mixed census widths or unexpected high-ID material in the sealed wells")
+        return {**value, "native_material_counts": raw[:256]}
+
+    def observed(value):
+        return {**value, "material_readback": readback(value["material_readback"])}
+
+    result = {**row, "initial_material_readback": readback(row["initial_material_readback"])}
+    for key in ("chemical_initial", "settled", "final"):
+        result[key] = observed(row[key])
+    for key in ("chemical_samples", "release_samples"):
+        result[key] = [observed(value) for value in row[key]]
+    result["transitions"] = []
+    for transition in row["transitions"]:
+        cut = transition["cut"]
+        result["transitions"].append({**transition, "cut": {**cut,
+            "inventory_before": readback(cut["inventory_before"]),
+            "inventory_after": readback(cut["inventory_after"])}})
+    return result, SUBSTRATE_COSTS if width == 512 else LEGACY_COSTS
+
+
 def reduce_report(report):
     require(report.get("ok") is True and report.get("failures") == [] and
             report.get("canonical_405_matched_cases") == "NOT_RUN" and
@@ -174,7 +205,7 @@ def reduce_report(report):
     records = report["records"]
     require(isinstance(records, list) and len(records) == 1 and records[0]["case_id"] == CASE,
             "Exactly one registered material/Acid integrated specimen required")
-    row = records[0]
+    row, costs = specimen(records[0])
     require(row["law_id"] == LAW and row["automatic_wake"] is False and
             row["mechanical_segments"] == 4 and row["workers_requested"] == 4,
             "Changed registered chemistry, time or wake domain")
@@ -234,7 +265,7 @@ def reduce_report(report):
     release = samples({"samples":row["release_samples"],"final_status":row["settled_status"],
                        "initial_material_readback":row["initial_material_readback"]}, transfers, lambda tick: expected)
     settled = row["settled"]
-    _, own, settled_grid = observation(settled, identities, expected)
+    _, own, settled_grid = observation(settled, identities, costs, expected)
     require(owner_identity(settled["status"]) == owner_identity(transfers[0]) and
             settled["tick"] == row["settled_status"]["tick"] and
             settled["status"]["debris"] == row["settled_status"]["debris"], "Lost actual settled native frontier")
@@ -248,7 +279,7 @@ def reduce_report(report):
     expected[1] += 57
     expected[12] += 9
     initial_chemistry = row["chemical_initial"]
-    _, _, first_grid = observation(initial_chemistry, identities, expected, own)
+    _, _, first_grid = observation(initial_chemistry, identities, costs, expected, own)
     require(initial_chemistry["tick"] == settled["tick"] and initial_chemistry["physics_step"] == settled["physics_step"] and
             owner_identity(initial_chemistry["status"]) == owner_identity(settled["status"]),
             "Chemical authoring advanced semantic time or replaced native ownership")
@@ -267,14 +298,14 @@ def reduce_report(report):
     loaded, idle, all_elapsed, native_ns, motion_ns, publication_ns, workers = [], [], [], [], [], [], []
     total_losses = [0, 0, 0]
     for offset, value in enumerate(values, 1):
-        _, _, grid = observation(value, identities, baseline_payloads=own)
+        _, _, grid = observation(value, identities, costs, baseline_payloads=own)
         closed_mechanical(value, previous)
         require(owner_identity(value["status"]) == first_identity and
                 digest_value(value["status"]["debris"]["intervals"]) ==
                 digest_value(initial_chemistry["status"]["debris"]["intervals"])+offset,
                 "Native chemistry changed lane/owner identity or lost a completed interval")
         require({at for at, data in grid.items() if data[0] == 1} == walls, "Ordinary Acid altered inert well walls")
-        targets, losses = [], []
+        targets, losses, retained = [], [], []
         for index, left in enumerate(LEFT):
             target = {at for at, data in grid.items() if data[0] == MATERIALS[index]}
             require(target <= prior_targets[index], "Deposited structural target moved, reappeared or changed identity")
@@ -282,9 +313,14 @@ def reduce_report(report):
             loss = 9-len(target)
             losses.append(loss)
             acid = [data[1] for (x, y), data in grid.items() if left-1 <= x <= left+3 and data[0] == 12]
-            require(len(acid) == 3 and sum(acid) == 3*255-24*loss,
-                    "Actual per-material native dissolution does not match exact existing Acid strength consumption")
+            cost = costs[index]
+            exhausted = 3 - len(acid)
+            require(0 <= exhausted <= 3 and (costs != LEGACY_COSTS or exhausted == 0) and
+                    loss == sum((255-strength)//cost for strength in acid) + exhausted*((255+cost-1)//cost),
+                    "Native target loss differs from whole bites plus the final partial charge")
+            retained.extend(acid)
         actual_expected = list(expected)
+        actual_expected[12] -= 9-len(retained)
         for material, loss in zip(MATERIALS, losses):
             actual_expected[material] -= loss
         require(counts(value["material_counts"]) == actual_expected, "Chemical complete custody includes an unregistered transformation")
@@ -300,7 +336,10 @@ def reduce_report(report):
     require(all(0 < value <= 9 for value in total_losses) and
             {int(key):value for key,value in row["losses"].items()} == dict(zip(MATERIALS,total_losses)),
             "Actual existing Acid interaction not independently observed for every registered material")
-    final_grid = well_grid(row["final"]["cells"])
+    if costs == SUBSTRATE_COSTS:
+        require(total_losses == [9, 7, 3] and len(retained) == 8,
+                "Changed brick, Wood or steel well control or missing exhausted charge")
+    final_grid = well_grid(row["final"]["cells"], costs)
     require(terrain_coverage(row["final_terrain"], selected, space) ==
             {at:int(final_grid[at][0] in (1,*MATERIALS)) for at in selected},
             "Actual selected terrain did not retire dissolved native matter geometry")
@@ -308,7 +347,7 @@ def reduce_report(report):
             "actual_transfers":3,"transferred_cells":27,"simultaneous_native_materials":list(MATERIALS),
             "full_coherent_bodies":16,"natural_depositions":27,
             "actual_native_dissolutions_by_material":dict(zip(MATERIALS,total_losses)),
-            "actual_acid_cells_retained":9,"exact_acid_strength_consumed":24*sum(total_losses),
+            "actual_acid_cells_retained":len(retained),"exact_acid_strength_consumed":9*255-sum(retained),
             "complete_registered_material_custody":"PASS","retained_coherent_payloads":"PASS",
             "actual_selected_terrain_retirement":"PASS","release_motion":release,
             "chemical_intervals":len(values),"chemically_loaded_intervals":len(loaded),
@@ -354,6 +393,9 @@ def adverse_controls(report):
         "invented-transformation-law":lambda d:d["records"][0].__setitem__("law_id","unregistered-substitution"),
         "fabricated-final-material-loss":lambda d:d["records"][0]["losses"].__setitem__("62",0),
     }
+    if len(report["records"][0]["initial_material_readback"]["native_material_counts"]) == 512:
+        controls["concealed-wide-material"] = lambda d: d["records"][0]["chemical_samples"][0][
+            "material_readback"]["native_material_counts"].__setitem__(256, 1)
     result = []
     for name, mutate in controls.items():
         changed = copy.deepcopy(report)

@@ -6,7 +6,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[1]/'exemplar_maps')]
 from art import *
 from props import *
 LOAM, MAG, LED, VIO = 'rammed-earth', 'neon-magenta', 'led-white', 'phosphor-panel'
-# Growing loams swell when wet and burst what holds them, so beds are inert soil and their wet line is dressing.
+# Keep this decorative bed inert. A failed wet rack alone cannot identify which material changed.
 def lattice(p, x0, y0, x1, y1, d=14, m=MATTE, t=2, chord=4):
     """a straight truss between two points: two chords d apart and a zigzag, drawn along the longer axis"""
     n = max(abs(x1-x0), abs(y1-y0)); ux, uy = (x1-x0)/n, (y1-y0)/n; q = (uy*uy+ux*ux)**.5; px, py = -uy/q*d, ux/q*d

@@ -61,6 +61,17 @@ crystal-solution wick-fibre reactive-foam edge-weaver memory-mesh nutrient-vein
 broad-oak spire-tree blue-conifer drywood-tree mangrove-tree lattice-tree meadow-grass marsh-reed bramble-shrub climbing-vine carpet-moss giant-kelp floating-fern myco-network tower-fungus fan-coral prism-flora weave-flora lantern-bloom
 giant-redwood banyan-tree weeping-willow umbrella-acacia fern-bracken bamboo-reed water-lily hanging-epiphyte shelf-fungus puffball-colony spiral-coral living-lattice
 slow-match quick-match swell-board fire-char peat-block smother-sand hearthstone chill-stone fusible-plate fusible-beads powder-sieve gas-vent glazed-lining soda-ash shatter-panel cullet rich-loam spent-loam thirst-moss ember-bloom rust-lichen silkling silk desalt-reed delay-cell pair-cell moist-cell thermo-cell load-cell glow-plug shutter-cell shutter-slat auger-head signal-lamp charge-bank swell-clay swollen-clay
+alloy-filings trellis-bud latch-relay
+lime-mortar kiln-brick tempered-pane quench-tile felt-board pitch-pine fire-door salt-plaster
+dock-moss salt-vine ash-fern lantern-cap spark-fuse float-switch smoke-eye trip-bolt
+hydraulic-lime sand-cast boiler-scale ceramic-fibre bitumen-roll straw-bale frost-block cast-wax
+foam-concrete tempering-clay oilcloth sea-cement slag-glass copper-laminate bloom-steel shock-grout
+smoke-baffle steam-trap salt-screen cullet-chute filings-grate oil-wick ember-screen soot-bed
+reed-knot salt-fan brick-ivy cinder-cup rust-root silk-pod salt-bladder ash-mat
+oil-float brine-probe frost-stat steam-bell glass-counter ore-pickup root-tap flue-stat
+diode-plate fork-relay coincidence-gate odd-gate seal-relay tick-relay drop-glass flood-patch
+fireclay kiln-shelf char-board drench-pad drain-cord slip-grout stitch-plate ash-cement
+blast-laminate mesh-concrete ablative-tile brine-seal jacket-cable retained-glass bare-mesh cable-core
 """.split())
 
 CURRENT_MATERIAL_COUNT = len(CURRENT_MATERIAL_NAMES)
@@ -247,7 +258,7 @@ def _material_records(value: Any, v: _Validator, p: str, isolated: bool) -> list
     for i, row in enumerate(rows):
         at = _pointer(p, i)
         v.object(row, at, MATERIAL_FIELDS)
-        material_id = v.integer(row["id"], at + "/id", 0, 255)
+        material_id = v.integer(row["id"], at + "/id", 0, 511)
         name = v.string(row["name"], at + "/name")
         if not re.fullmatch(r"[a-z][a-z0-9-]*", name):
             v.fail(at + "/name", "expected a native descriptor key, not a display label")
@@ -296,7 +307,7 @@ def _capability_records(value: Any, v: _Validator, p: str, isolated: bool) -> li
     for i, row in enumerate(rows):
         at = _pointer(p, i)
         v.object(row, at, CAPABILITY_FIELDS)
-        material_id = v.integer(row["id"], at + "/id", 0, 255)
+        material_id = v.integer(row["id"], at + "/id", 0, 511)
         for field in CAPABILITY_FIELDS[1:]:
             v.boolean(row[field], at + "/" + field)
         if material_id == 10 or material_id >= (CURRENT_MATERIAL_COUNT + int(isolated)):
@@ -305,7 +316,7 @@ def _capability_records(value: Any, v: _Validator, p: str, isolated: bool) -> li
         if isolated and material_id == SYNTHETIC_MATERIAL_ID:
             v.equal(row["hard_surface"], False, at + "/hard_surface")
     v.unique(rows, p, ("id",))
-    v.array(rows, p, 256)
+    v.array(rows, p, 512)
     return sorted(rows, key=lambda row: row["id"])
 
 
@@ -314,17 +325,17 @@ def _appearance_records(value: Any, v: _Validator, p: str, isolated: bool) -> li
     for i, row in enumerate(rows):
         at = _pointer(p, i)
         v.object(row, at, ("id", "visual_state_source"))
-        material_id = v.integer(row["id"], at + "/id", 0, 255)
+        material_id = v.integer(row["id"], at + "/id", 0, 511)
         v.integer(row["visual_state_source"], at + "/visual_state_source", 0, 2)
         if material_id == 10 or material_id >= (CURRENT_MATERIAL_COUNT + int(isolated)):
             v.equal(row["visual_state_source"], 0, at + "/visual_state_source")
     v.unique(rows, p, ("id",))
-    v.array(rows, p, 256)
+    v.array(rows, p, 512)
     return sorted(rows, key=lambda row: row["id"])
 
 
 def _reference(value: Any, v: _Validator, p: str, valid_ids: set[int]) -> int:
-    v.integer(value, p, 0, 255)
+    v.integer(value, p, 0, 65535)
     if value not in valid_ids:
         v.fail(p, f"material {value} is invalid, reserved or unallocated")
     return value
@@ -616,17 +627,17 @@ def _render_cpp(catalogue: dict) -> bytes:
 
     byte, u16, u32, text = "std::uint8_t", "std::uint16_t", "std::uint32_t", "std::string_view"
     table("kMaterialDefinitions", "MaterialDefinition", (
-        ("id", byte), ("name", text), ("state", byte), ("density", u16), ("rgba", "std::array<std::uint8_t, 4>"),
+        ("id", u16), ("name", text), ("state", byte), ("density", u16), ("rgba", "std::array<std::uint8_t, 4>"),
         ("movable", "bool"), ("valid", "bool"), ("current_rule_available", "bool"), ("kernel", byte),
         ("initial_state_a", byte), ("initial_state_b", byte), ("maximum_write_radius", byte),
         ("density_motion", byte), ("accepts_density_exchange", "bool"), ("lateral_flow", byte), ("viscosity_index", byte),
     ), native["materials"])
     lines.extend(["inline constexpr std::array<std::uint8_t, 1> kReservedIds{{10U}};", ""])
-    table("kAliases", "MaterialAlias", (("namespace_id", text), ("name", text), ("target", byte)), native["identity"]["aliases"])
-    table("kCapabilities", "MaterialCapabilities", tuple((field, byte if field == "id" else "bool") for field in CAPABILITY_FIELDS), native["capabilities"])
-    lines.append("inline constexpr std::array<std::uint8_t, 256> kVisualStateSources{{")
+    table("kAliases", "MaterialAlias", (("namespace_id", text), ("name", text), ("target", u16)), native["identity"]["aliases"])
+    table("kCapabilities", "MaterialCapabilities", tuple((field, u16 if field == "id" else "bool") for field in CAPABILITY_FIELDS), native["capabilities"])
+    lines.append("inline constexpr std::array<std::uint8_t, 512> kVisualStateSources{{")
     visual = [row["visual_state_source"] for row in native["appearance"]]
-    for start in range(0, 256, 16):
+    for start in range(0, 512, 16):
         lines.append("    " + ", ".join(_cpp_value(x) for x in visual[start:start + 16]) + ",")
     lines.extend(["}};", ""])
 
@@ -642,17 +653,17 @@ def _render_cpp(catalogue: dict) -> bytes:
     table("kInteractionLayerKinds", "InteractionLayerKindDefinition", (("kind", byte), ("id", text), ("precedence", u16)), interactions["layer_kinds"])
     table("kPairInteractionRules", "PairInteractionRule", (
         ("legacy_slot", u16), ("id", text), ("channels", u32), ("trigger", byte), ("match", byte),
-        ("first", byte), ("second", byte), ("first_product", byte), ("second_product", byte),
+        ("first", u16), ("second", u16), ("first_product", u16), ("second_product", u16),
         ("probability", byte), ("accounting", text), ("revalidation_tags", u32), ("version", u32),
         ("supersedes", text), ("tuning_pass_id", text),
     ), interactions["pairs"])
     table("kSpecializedInteractionRules", "SpecializedInteractionRule", (
-        ("legacy_slot", u16), ("id", text), ("channels", u32), ("trigger", byte), ("material", byte),
+        ("legacy_slot", u16), ("id", text), ("channels", u32), ("trigger", byte), ("material", u16),
         ("kernel", byte), ("authority_path", text), ("represented_semantics", text),
         ("revalidation_tags", u32), ("version", u32), ("supersedes", text), ("tuning_pass_id", text),
     ), interactions["specialized"])
     table("kSemanticFamilies", "SemanticFamilyDefinition", (("id", text), ("version", u32), ("purpose", text)), interactions["families"])
-    table("kSemanticFamilyMemberships", "SemanticFamilyMembership", (("family_id", text), ("material", byte)), interactions["memberships"])
+    table("kSemanticFamilyMemberships", "SemanticFamilyMembership", (("family_id", text), ("material", u16)), interactions["memberships"])
     table("kInteractionCoverage", "InteractionCoverageEntry", (
         ("subject_id", text), ("channel_id", text), ("authored_status", byte), ("evidence_status", byte),
         ("effective_rule_id", text), ("limitation", text),
@@ -744,6 +755,7 @@ def render_outputs(catalogue: dict) -> dict[str, bytes]:
         "projection_contract": {
             "water_state_a": "active native Water policy normalized_mass; no authored float arithmetic",
             "memory_mesh_165": "native projection: active state_a -> 255; otherwise state_b latch bit 128 -> 128; otherwise 0",
+            "felt_board_242": "burning -> 255; otherwise state_a damp 1..24 -> 128; otherwise 0",
             "logic_cells_222_226": "native projection: pulse countdown state_a 1-4 -> 255; otherwise tripped state_b, or a delay cell still counting -> 96; otherwise 0",
             "other_state_a": "native uint8 truncation",
             "state_b": "native state_b byte",

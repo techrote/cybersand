@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Pinned source build entry points, Windows workspace wrappers, platform boundaries and freshness limits
 canonical-for: [build-entry-points, dependency-pins, build-freshness]
-last-reviewed: 2026-11-30
+last-reviewed: 2026-12-27
 related-documents: [source-checkpoint-and-recovery.md, testing-validation-and-replay.md, web-threading.md, deepworks-exhibition.md, ../systems/depth-layers-and-parallax.md]
 ---
 
@@ -600,7 +600,8 @@ for import, 180 s per Godot runner, and rejects Godot error output even with exi
 **Current:** a source checkout can launch the retained desktop test project without
 the companion-workspace `dev.cmd`. Use a real Git clone with Git available on
 PATH; a downloaded GitHub source ZIP does not supply the required checkout identity.
-The native and Rapier Windows DLLs must contain materialized Git LFS bytes.
+The retained native and Rapier Windows DLLs must contain materialized Git LFS bytes.
+For the district preview use the separately verified native DLL described below.
 If cloning skipped LFS downloads (as permitted for the standalone World Art
 viewer), install Git LFS and run `git lfs pull` from the source root before launch.
 
@@ -616,7 +617,7 @@ It accepts an explicit `-Godot` path or `CYBERSAND_GODOT`; otherwise it searches
 the established `C:\Godot47` location. It requires exactly
 `4.7.stable.official.5b4e0cb0f`, verifies that the project, retained CyberSand
 Windows DLL/provenance file and Rapier Windows DLL are present, verifies the
-CyberSand DLL SHA-256 against `runtime-provenance.json`, and prints checkout,
+retained CyberSand DLL SHA-256 against `runtime-provenance.json`, and prints checkout,
 Godot and runtime identities before launch. The default action runs
 `godot/project.godot` through its configured `main.tscn`; `-Editor` opens the
 same project in the editor. `-PrintIdentityOnly` runs these same dependency,
@@ -634,6 +635,138 @@ builds keep compiler/source pin checks and identify their own tested outputs. Se
 checks. It still
 requires the exact godot-cpp revision. Inspect that checkout explicitly; a local
 validation build with this override is not bit-identical M11 reproduction.
+
+### District Windows preview
+
+The installed Git LFS manifests identify each desktop library.
+Verify the selected checkout and materialized files with
+`python tools/rapier_production/development_pair.py windows` and
+`python tools/rapier_production/development_pair.py linux`. The
+development records at 03ac349da2 bind the 247 source files and seven
+build inputs to Windows LLVM-MinGW and Linux GCC. Both use the pinned
+godot-cpp commit. They disclaim production qualification. For a production
+record the same command checks the native and Rapier manifests and their
+common application revision. The portable packager also requires the
+application to match that revision outside the publication files and
+checks both staged binaries. Keep the original archives for each platform
+as described in [runtime publication](../../tools/rapier_production/PUBLICATION.md).
+
+The [Material District selection](../../tools/cumulative_mechanical/runtime-selection.json)
+uses the Windows and Linux producer archives from [run 52105940457](https://github.com/techrote/cybersand/actions/runs/52105940457)
+at 03ac349da2. Both have the same native source and build inputs as
+the development checkpoint. Windows reproduced the DLL byte for byte.
+Linux used Ubuntu GCC 13.3.0 package 24.04.1 instead of 24.04.2 and
+produced a distinct library (SHA-256 prefix a984ac42c05c). Use that
+exact hosted build for application qualification and publication.
+Metadata, ZIP digests and native candidate manifests were checked on
+27 December with the production readers. Application qualification still
+requires the independent application archive for each platform.
+
+The [first qualification at a30d586c47](https://github.com/techrote/cybersand/actions/runs/52107971720)
+failed on both systems. Of the 100 application rows on each, ordinary
+Workbench, its gallery and scene lifecycle checked a historical count of
+237 paint entries. The current oracle compares the full ordered range
+0–309 excluding reserved ID 10 and separately checks the displayed
+picker. It runs after each of the six lifecycle installs too. No paint
+IDs, finishes, runtime behavior or application registry rows changed in
+this correction. Keep the failed receipts specific to their source.
+
+On Windows x64 and Ubuntu under WSL, headless Godot 4.7 and the selected
+DLL and SO passed 125 Workbench, 1,369 gallery and 156 lifecycle checks
+with the corrected expectations. Use the same three Godot scripts with
+`--headless --audio-driver Dummy --path godot --script res://tests/TEST.gd -- --rapier-production-owned`.
+Replace TEST with `test_cumulative_mechanical_workbench`,
+`test_cumulative_mechanical_gallery` or `test_cumulative_mechanical_scene_lifecycle`.
+On a30d586c47 the hosted Linux library also passed the 29 Workbench stock
+checks on Vulkan Forward+ using WSL llvmpipe. This checks the wide render
+path, finish pickup and ice contact, without measuring hardware performance.
+
+For the current Materials Lab, PAINT and building fixtures the first
+unassigned ID is 310. Both 255 and 256 are valid in the native palette.
+The older CYSD1 file format can only encode the first page and explicitly
+refuses a wider material without changing its destination.
+
+On 27 December the palette guards were brought up to the same roster
+(877ae037ca plus the fixture changes through efd15afc06 and the following
+reference adjustment). `test_material_presentation_render.gd` checks all
+310 slots in the wide packet, including 54 possible aliases of a low ID.
+`test_palette_crossfade_render.gd` checks both pages of the 4 × 512 HDR
+program texture, including unused rows. Windows ANGLE and native GL3
+passed the slot images and the 1,274 crossfade checks. The crossfade
+probe also passed on Windows Vulkan Forward+ with the original 24 images
+unchanged. The old forced-HDR RG8 pipe and Cement samples produced
+three failures on Vulkan outside the Compatibility fixture's target.
+The Workbench canvas uses a different HDR setting. Keep those results
+separate from the production viewport.
+
+The isolated `play_palette_shader_atlas_probe.gd` binds the same first
+program page to each arm because the historical 132-ID shader divides
+by a literal 256. The original atlas, shader and comparator remain intact.
+With Godot 4.7 on WSL Mesa OpenGL the historical shader differed on the
+26 expected IDs. All 16 complete raw frames matched the independent
+reference in `tools/play/palette_absorption_reference.py`. A first
+reference with constant-folded blend weights missed three raw samples.
+The family-dependent weights preserve the intended rounding. The
+reference retains the previous burn and absorption contracts and adds
+Lava cooling and parent-coloured Stone and Rust. The previous reference
+remains separately sealed. Run `python tools/play/test_palette_absorption_reference.py`
+and `python tools/play/test_palette_qualification.py` for the focused
+reader controls. These isolated comparisons do not measure live play.
+
+The [local GCC build record](../../tools/windows/material_district_native.json)
+belongs to the draft only. It pins the DLL, all 20 objects, compiler, static
+archive, class profile and all 218 project files reported by GCC dependency
+scanning. It does not replace the hosted LLVM build or the LFS provenance.
+The source launcher recognizes the exact preview DLL and uses Python to
+verify every recorded project input against both the checkout and Git HEAD.
+A change to a compiled header fails the check, even with the original DLL.
+The default renderer is Vulkan Forward+. Pass `-Compatibility` for OpenGL.
+
+To reproduce in a separate checkout use Windows x64, the pinned godot-cpp
+revision `101ae38034304346a46ea9ea84ae156d3e860496`, SCons 4.10.1 available
+to Python and MinGW-Builds GCC 14.2.0 x86_64-posix-seh-rev2 on PATH. Use a
+clean godot-cpp checkout at `build/mat/godot-cpp`. The record includes the
+wheel and compiler digests. From the repository root in PowerShell run
+
+```powershell
+python tools/windows/material_district_native.py build --cxx (Get-Command g++.exe).Source --godot-cpp build/mat/godot-cpp --build-cpp
+python tools/windows/material_district_native.py verify --dll build/material-district-native/cybersand_native.windows.x86_64.dll
+```
+
+Omit `--build-cpp` to reuse the exact static archive. The script stages the
+extension separately and refuses to overwrite an existing build. To try it,
+keep the LFS copy in a separate checkout and place the verified file at
+`godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll`
+in the preview checkout only. Run `launch-desktop.cmd -PrintIdentityOnly`
+before launching. A checkout containing this DLL will show a local modification.
+Keep it out of commits. Packaging requires the verified LFS copy.
+
+To stage a [Material District evaluator](material-district.md) use the
+Windows 4.7 release template already used for Wideworld26 and the pinned
+4.7 GUI editor. The packager checks their bytes. Pass absolute paths and
+fresh output directories. With Python 3.12 or newer run
+
+```powershell
+python tools/windows/material_district_package.py --player $Template --editor $Editor --destination $Out --zip
+python tools/windows/material_district_play.py "$Out/Evaluator" $Proof plant_starts kiln stock art_provider gen_adoption --kiln-motion
+```
+
+The first step reads HEAD with git archive, verifies the installed
+extension against its compiled inputs and compiler record, checks
+Rapier, generates imports in staging and rehashes every packaged member.
+The second runs just the selected Workbench exercises. Use a clean ZIP
+extract as input to verify the portable profiles and their preview. The release template ignores editor `--script` mode,
+so the player helper verifies a disposable copy and adds one bootstrap
+scene, its driver and `override.cfg`. The shipping files remain intact.
+Each scene writes a report and rendered captures. Ten minutes per scene
+is a process watchdog. No startup duration is scored.
+
+
+On 27 December the local build and a clean recompile of all objects linked
+with the recorded PE image base and build epoch produced identical bytes.
+The import table listed only Kernel32 and Windows Universal CRT APIs. The
+installed copy passed `-PrintIdentityOnly` for `921314e9f5`. Checking against
+`c0ed236f13` or supplying the earlier 235-slot DLL refused.
 
 ## Repository-native build and test commands
 

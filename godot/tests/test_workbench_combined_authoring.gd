@@ -6,6 +6,7 @@ extends SceneTree
 # tools/test_art_provider_transport.py qualifies transport independently.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Store = preload("res://scripts/workbench_generated_map.gd")
+const Prepared = preload("res://tests/support/prepared_material_plane.gd")
 const SAVE_NAME := "wb-combined-generated-acceptance"
 const EXPECTED_PATH := "user://wb-combined-native-expectation.json"
 const AUTHOR_REGION := Rect2i(32,32,352,272)
@@ -192,23 +193,23 @@ func capture(region: Rect2i) -> PackedInt32Array:
 		and receipt.get("backend")=="CyberNativeCellWorld","independent capture owns its native receipt")
 	return receipt.get("materials",PackedInt32Array())
 
-func apply_region(bytes: PackedByteArray,region: Rect2i,values: PackedInt32Array) -> void:
+func apply_region(cells: PackedInt32Array,region: Rect2i,values: PackedInt32Array) -> void:
 	for y: int in region.size.y:
 		for x: int in region.size.x:
-			bytes[(region.position.y+y)*map_side+region.position.x+x] = values[y*region.size.x+x]
+			cells[(region.position.y+y)*map_side+region.position.x+x] = values[y*region.size.x+x]
 
-func complete_native_materials() -> PackedByteArray:
+func complete_native_materials() -> PackedInt32Array:
 	# Read the whole installed World before actor masks are added. Tile within
 	# PAINT's existing capture budget instead of raising that product capacity.
-	var bytes := PackedByteArray()
-	bytes.resize(map_side*map_side)
+	var cells := PackedInt32Array()
+	cells.resize(map_side*map_side)
 	for y: int in range(0,map_side,512):
 		for x: int in range(0,map_side,512):
 			var region := Rect2i(x,y,mini(512,map_side-x),mini(512,map_side-y))
 			var values := await capture(region)
-			if not check(values.size()==region.get_area(),"complete native material tile readback"): return PackedByteArray()
-			apply_region(bytes,region,values)
-	return bytes
+			if not check(values.size()==region.get_area(),"complete native material tile readback"): return PackedInt32Array()
+			apply_region(cells,region,values)
+	return cells
 
 func large_adaptive_fill() -> bool:
 	if map_side<1024: return true
@@ -642,7 +643,7 @@ func author() -> void:
 	var actor_clear: PackedInt32Array = await capture(ACTOR_CLEARANCE)
 	if not check(actual.size()==AUTHOR_REGION.get_area() and actor_clear.size()==ACTOR_CLEARANCE.get_area(),
 		"complete affected regions captured independently from native owner"): return
-	var expected_start: PackedByteArray = source.cells.duplicate()
+	var expected_start := PackedInt32Array(Array(source.cells))
 	apply_region(expected_start,AUTHOR_REGION,actual)
 	apply_region(expected_start,ACTOR_CLEARANCE,actor_clear)
 	if map_side>=1024:
@@ -651,7 +652,7 @@ func author() -> void:
 		apply_region(expected_start,LARGE_FILL_REGION,large_fill)
 	var whole_native := await complete_native_materials()
 	if not check(whole_native==expected_start,"every stored material in the complete generated World matches source plus confirmed edits"): return
-	prepared_sha256 = Store.digest(expected_start)
+	prepared_sha256 = Store.digest(Prepared.encode(expected_start))
 	if not check(bench.place("midge",Vector2(448,400)),"real Midge actor placement admitted"): return
 	if not await until(ready,"real actor and retained generated World installed"): return
 	check(bench.select_instance(1) and not bench.body_state(1).is_empty(),"real Rapier actor selected")
@@ -666,7 +667,7 @@ func author() -> void:
 		"actors":saved.setup.actors,"selected":saved.setup.selected,"liquid_policy":saved.setup.liquid_policy,
 		"response":saved.setup.response,"rule_radius":saved.setup.rule_radius,"brush":saved.setup.brush,
 		"equipment":saved.setup.get("equipment",{}),
-		"prepared_sha256":prepared_sha256,"native_region":Marshalls.raw_to_base64(PackedByteArray(Array(actual))),
+		"prepared_sha256":prepared_sha256,"native_region":Marshalls.raw_to_base64(Prepared.encode(actual)),
 		"provider_model":panel.model.text,"provider_context":panel.context_mode.selected,
 		"source_identity":source_identity,"stop_prefix":stopped_prefix,"map_side":map_side,
 		"agent_undo_saved":phases.agent_undo_saved}
@@ -708,7 +709,7 @@ func reopen() -> void:
 	check(prepared_sha256==expected.prepared_sha256,"entire reconstructed native stored-material digest matches previous process")
 	check(receipt.get("generated_source_sha256")==expected.generation.sha256,"original generator identity survives combined edits")
 	var actual: PackedInt32Array = await capture(AUTHOR_REGION)
-	check(PackedByteArray(Array(actual))==Marshalls.base64_to_raw(expected.native_region),
+	check(Prepared.encode(actual)==Marshalls.base64_to_raw(expected.native_region),
 		"every human, agent, provider-fixture and stopped-prefix material cell survives restart")
 	check(bool(expected.get("agent_undo_saved",false)) and await capture(UNDONE_AGENT_REGION)==PackedInt32Array([0,0,0]),
 		"agent edit left undone before Save stays absent after complete process exit and reopening")
@@ -817,7 +818,7 @@ func run() -> void:
 			if bench._material.is_item_separator(index): continue
 			displayed_palette.append(bench._material.get_item_id(index))
 		var expected_palette := PackedInt32Array()
-		for material_id: int in 235:
+		for material_id: int in 318:
 			if material_id != 10: expected_palette.append(material_id)
 		check(native_palette == expected_palette and displayed_palette == native_palette,
 			"complete PAINT palette retains every native material in order")

@@ -144,7 +144,7 @@ static func _roles(value: Variant, admitted: PackedInt32Array) -> bool:
 			if not role[field] is Array or role[field].is_empty() or role[field].size() > 128: return false
 			var seen: Dictionary = {}
 			for material: Variant in role[field]:
-				if not integer(material, 1, 255) or int(material) not in admitted or seen.has(int(material)): return false
+				if not integer(material, 1, 65535) or int(material) not in admitted or seen.has(int(material)): return false
 				seen[int(material)] = true
 		for material: Variant in role.material_ids:
 			if sources.has(int(material)): return false
@@ -280,9 +280,9 @@ static func compile(raw: Dictionary, placement: Dictionary, constraints: Diction
 	if not region.encloses(footprint) or region.size.x < 1 or region.size.y < 1 or not Rect2i(0, 0, 2048, 2048).encloses(region): return failure("The complete transformed module must fit its authorized native region.")
 	var guards: Variant = constraints.get("protected", [])
 	var allowed: Variant = constraints.get("allowed_materials", Array(admitted))
-	if not guards is Array or guards.size() > 64 or not allowed is Array or allowed.is_empty() or allowed.size() > 256: return failure("Invalid target protection or material permissions.")
+	if not guards is Array or guards.size() > 64 or not allowed is Array or allowed.is_empty() or allowed.size() > 65536: return failure("Invalid target protection or material permissions.")
 	for material: Variant in allowed:
-		if not integer(material, 0, 255) or int(material) not in admitted: return failure("Stage palette exceeds current native material permissions.")
+		if not integer(material, 0, 65535) or int(material) not in admitted: return failure("Stage palette exceeds current native material permissions.")
 	allowed = canonical(allowed)
 	for guard: Variant in guards:
 		var box := rectangle(guard)
@@ -294,7 +294,7 @@ static func compile(raw: Dictionary, placement: Dictionary, constraints: Diction
 	for role: Dictionary in raw.roles:
 		names[role.name] = true
 		if palette.has(role.name):
-			if not integer(palette[role.name], 1, 255) or int(palette[role.name]) not in role.compatible_materials or int(palette[role.name]) not in allowed: return failure("Role replacement exceeds module or target material permission.")
+			if not integer(palette[role.name], 1, 65535) or int(palette[role.name]) not in role.compatible_materials or int(palette[role.name]) not in allowed: return failure("Role replacement exceeds module or target material permission.")
 			for material: Variant in role.material_ids: replacements[int(material)] = int(palette[role.name])
 	for name: Variant in palette:
 		if not names.has(name): return failure("Unknown authored material role.")

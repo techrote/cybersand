@@ -193,7 +193,7 @@ void hash_selection(std::uint64_t& h, const ThemeSelection& selection) {
 }
 std::uint64_t payload_hash(const std::vector<Material>& cells) noexcept {
     auto h = kFnv;
-    for (const auto m : cells) h = (h ^ static_cast<std::uint8_t>(m)) * UINT64_C(1099511628211);
+    for (const auto m : cells) h = (h ^ static_cast<std::uint16_t>(m)) * UINT64_C(1099511628211);
     return h;
 }
 std::uint64_t receipt_hash(const ChunkResult& result) noexcept {
@@ -463,6 +463,9 @@ struct Generator::Impl {
     std::shared_ptr<const FieldGraph> fields;
     std::shared_ptr<const SpatialGraph> spatial;
     std::shared_ptr<const GrammarPlan> grammar;
+    std::unique_ptr<const places::Plan> site;
+    std::vector<places::Paint> site_cells; // Play cells of the planned window
+    std::vector<std::int32_t> site_ground;  // and its finished ground, which fields measure depth and slope from
     RouteValidation route_validation;
     struct Values {
         std::array<double, kMaxFieldNodes + kMaxSpatialNodes> values{};
@@ -591,6 +594,25 @@ struct Generator::Impl {
         return false;
     }
 
+    places::Paint site_paint(std::int64_t x, std::int64_t y) const noexcept {
+        if (!recipe.places || y < -recipe.places->settings.sky) return 0;
+        const auto u = x - recipe.places->x;
+        if (u < 0 || u >= recipe.places->width) return 0;
+        if (y >= places::kDepth) return static_cast<places::Paint>(Material::BasaltColumns); // nothing is planned below the plan
+        return site_cells[static_cast<std::size_t>((y + recipe.places->settings.sky) * recipe.places->width + u)];
+    }
+
+    // What a cell is before anything is composed over it.
+    Material proposal(Candidate candidate, std::int64_t x, std::int64_t y, const Parameters& p, const Palette& palette) const noexcept {
+        switch (candidate) {
+            case Candidate::DistrictGrammar: return district(x, y, p, palette);
+            case Candidate::Places: return static_cast<Material>(places::id_of(site_paint(x, y)));
+            default: return strata(x, y, p, palette);
+        }
+    }
+    // Only the two lattice candidates carve the automatic macro network; a site plan has its own galleries.
+    static constexpr bool networked(Candidate c) noexcept { return c == Candidate::FlowNetwork || c == Candidate::DistrictGrammar; }
+
     Material strata(std::int64_t x, std::int64_t y, const Parameters& p, const Palette& palette) const noexcept {
         const auto scale = p.feature_scale;
         const auto dx = static_cast<double>(x), dy = static_cast<double>(y);
@@ -682,8 +704,13 @@ struct Generator::Impl {
                                Candidate candidate, Material material) const {
         const auto state = material_definition(material).state;
         const auto dx = static_cast<double>(x);
-        const auto surface = surface_at(dx, p);
+        const bool planned = candidate == Candidate::Places && !site_ground.empty();
+        const auto planned_surface = [&](std::int64_t nx) {
+            return static_cast<double>(site_ground[static_cast<std::size_t>(std::clamp<std::int64_t>(nx - recipe.places->x, 0, recipe.places->width - 1))]);
+        };
+        const auto surface = planned ? planned_surface(x) : surface_at(dx, p);
         const auto neighbor_surface = [&](std::int64_t nx) {
+            if (planned) return planned_surface(nx);
             auto neighbor = parameters_at(weights(nx, y), nx, y);
             (void)hard_parameters(neighbor, nx, y);
             return surface_at(static_cast<double>(nx), neighbor);
@@ -696,7 +723,7 @@ struct Generator::Impl {
             state == MaterialState::Liquid ? 1.0 : 0.0,
             static_cast<double>(y) - surface,
             std::abs(right - left) / spacing,
-            recipe.architecture.automatic_tunnels && candidate != Candidate::Strata && network(x, y, p.corridor_width) ? 1.0 : 0.0,
+            recipe.architecture.automatic_tunnels && networked(candidate) && network(x, y, p.corridor_width) ? 1.0 : 0.0,
             static_cast<std::uint16_t>(material)};
     }
 
@@ -741,7 +768,7 @@ struct Generator::Impl {
         auto p = parameters_at(w, x, y);
         auto candidate = hard_parameters(p, x, y);
         const auto* palette = &palette_at(w, x, y);
-        Material result = candidate == Candidate::DistrictGrammar ? district(x, y, p, *palette) : strata(x, y, p, *palette);
+        Material result = proposal(candidate, x, y, p, *palette);
         const auto room = [&](std::size_t count) {
             if (count < kMaxTraceEntries) return true;
             trace->truncated = true; ++trace->omitted_entries; return false;
@@ -845,7 +872,7 @@ struct Generator::Impl {
                 candidate = hard_parameters(p, x, y);
                 palette = &palette_at(w, x, y);
                 record("guided_candidate", candidate_name(candidate),
-                    candidate == Candidate::DistrictGrammar ? district(x, y, p, *palette) : strata(x, y, p, *palette));
+                    proposal(candidate, x, y, p, *palette));
             }
         }
         snapshot(GenerationStage::GuidedCandidate);
@@ -964,7 +991,7 @@ struct Generator::Impl {
         snapshot(GenerationStage::Modifiers);
         // Network/paths reserve connective space after structural modules. A hard
         // authored override below is the explicit way to block that connection.
-        if (recipe.architecture.automatic_tunnels && candidate != Candidate::Strata && network(x, y, p.corridor_width))
+        if (recipe.architecture.automatic_tunnels && networked(candidate) && network(x, y, p.corridor_width))
             record("candidate_route", "macro-network", Material::Empty);
         for (const auto& path : recipe.paths)
             if (path_distance2({static_cast<double>(x), static_cast<double>(y)}, path.points) <= path.width * path.width / 4.0)
@@ -1148,11 +1175,36 @@ void Generator::Impl::check_routes() {
     route_validation = std::move(result);
 }
 
+namespace {
+// A part of a GEN place as an ordinary module: `place_hold`, `place_cage`, `place_tower_crane` and so on stand in any recipe, on
+// any candidate, under the usual bounds, order and masks. Drawn once when the recipe is compiled. Looks belong to places alone,
+// so here a part is its materials. `period` 0 to 2 is masonry, riveted, concrete.
+class PlacePart final : public FeatureSampler {
+    RectI64 bounds_;
+    std::vector<places::Paint> cells_;
+public:
+    PlacePart(const ModuleInstance& i, const std::string& part, std::uint64_t seed) : bounds_(i.bounds) {
+        auto set = i.parameters;
+        double period = 2;
+        if (const auto at = set.find("period"); at != set.end()) { period = at->second; set.erase(at); }
+        require(period == 0 || period == 1 || period == 2, "period must be 0, 1 or 2");
+        require(i.bounds.width <= 1024 && i.bounds.height <= 640, "a place part is at most 1024 by 640 cells");
+        cells_ = places::draw_part(places::shipped_catalogue(), part, static_cast<int>(i.bounds.width), static_cast<int>(i.bounds.height), set, static_cast<places::Era>(static_cast<int>(period)), seed);
+    }
+    [[nodiscard]] std::optional<Material> sample(const ModuleContext& c, Material) const override {
+        const auto x = c.x - bounds_.x, y = c.y - bounds_.y;
+        if (x < 0 || y < 0 || x >= bounds_.width || y >= bounds_.height) return std::nullopt;
+        const auto id = places::id_of(cells_[static_cast<std::size_t>(y * bounds_.width + x)]);
+        return id == 0 ? std::nullopt : std::optional<Material>(static_cast<Material>(id));
+    }
+};
+} // namespace
+
 void ModuleRegistry::add(ModuleFactory factory) {
     identifier(factory.id);
     require(factory.version > 0 && factory.operations_per_cell > 0 && factory.operations_per_cell <= 1'000'000 &&
         static_cast<bool>(factory.prepare), "invalid module factory");
-    require(factories_.size() < 128, "module registry capacity exceeded");
+    require(factories_.size() < 192, "module registry capacity exceeded");
     for (const auto& f : factories_) require(f.id != factory.id || f.version != factory.version, "duplicate module factory/version");
     factories_.push_back(std::move(factory));
 }
@@ -1254,6 +1306,11 @@ ModuleRegistry ModuleRegistry::builtins() {
     r.add({"interlock_brutalism", 1, 180, [](const auto& i, auto seed) { return std::make_shared<InterlockBrutalism>(i, seed); }});
     r.add({"suspended_arcology", 1, 180, [](const auto& i, auto seed) { return std::make_shared<SuspendedArcology>(i, seed); }});
     r.add({"strata_district", 1, 128, [](const auto& i, auto seed) { return std::make_shared<StrataDistrictHierarchy>(i, seed); }});
+    for (const auto& part : places::standing_modules(*places::shipped_catalogue())) {
+        std::string id = "place_" + part;
+        std::replace(id.begin(), id.end(), '-', '_');
+        r.add({id, 1, 12, [part](const auto& i, auto seed) { return std::make_shared<PlacePart>(i, part, seed); }});
+    }
     return r;
 }
 
@@ -1293,12 +1350,13 @@ std::vector<std::string> Generator::builtin_modules() {
 
 std::shared_ptr<const Generator> Generator::compile(Recipe recipe, const ModuleRegistry& registry) {
     require((recipe.schema == kSchemaVersion || recipe.schema == kTypedSchemaVersion ||
-        recipe.schema == kHierarchySchemaVersion || recipe.schema == kArchitecturalSchemaVersion) &&
+        recipe.schema == kHierarchySchemaVersion || recipe.schema == kArchitecturalSchemaVersion ||
+        recipe.schema == kPlacesSchemaVersion) &&
         recipe.revision > 0, "unsupported schema or zero revision");
     require(recipe.schema >= kTypedSchemaVersion || recipe.spatial.empty(), "typed spatial fields require schema 2, 3 or 4");
     require(recipe.schema >= kHierarchySchemaVersion || recipe.grammar.empty(), "semantic hierarchy requires schema 3 or 4");
     require(recipe.architecture.version == 1, "unsupported architectural controls version");
-    require(recipe.schema == kArchitecturalSchemaVersion || (recipe.architecture.automatic_tunnels &&
+    require(recipe.schema >= kArchitecturalSchemaVersion || (recipe.architecture.automatic_tunnels &&
         recipe.architecture.automatic_doors && recipe.architecture.door_width == 0),
         "architectural controls require explicit recipe schema 4");
     require(recipe.architecture.door_width == 0 || (recipe.architecture.door_width >= 2 && recipe.architecture.door_width <= 64),
@@ -1307,7 +1365,7 @@ std::shared_ptr<const Generator> Generator::compile(Recipe recipe, const ModuleR
     require(parse_candidate(candidate_name(recipe.candidate)).has_value(), "invalid candidate");
     for (std::size_t i = 0; i < kParameterCount; ++i) validate_parameter(static_cast<Parameter>(i), value(recipe.parameters, static_cast<Parameter>(i)));
     require(std::floor(recipe.parameters.district_size) == recipe.parameters.district_size, "district_size must be an integer");
-    if (recipe.schema == kArchitecturalSchemaVersion) {
+    if (recipe.schema >= kArchitecturalSchemaVersion) {
         require(std::floor(recipe.parameters.room_size) == recipe.parameters.room_size &&
             std::floor(recipe.parameters.wall_thickness) == recipe.parameters.wall_thickness &&
             recipe.parameters.room_size > 2 * recipe.parameters.wall_thickness &&
@@ -1326,6 +1384,15 @@ std::shared_ptr<const Generator> Generator::compile(Recipe recipe, const ModuleR
                 require(mapping.parameter != Parameter::RoomSize && mapping.parameter != Parameter::WallThickness,
                     "schema 4 room_size/wall_thickness cannot vary per cell; use fixed module instances");
         }
+    }
+    require(recipe.schema == kPlacesSchemaVersion || !recipe.places, "a site plan requires recipe schema 5");
+    const auto plans = [](std::optional<Candidate> c) { return c == Candidate::Places; };
+    require(recipe.places || (!plans(recipe.candidate) && std::none_of(recipe.overrides.begin(), recipe.overrides.end(),
+        [&](const auto& hard) { return plans(hard.candidate); })), "the places candidate requires a `places` site plan");
+    if (recipe.places) {
+        require(recipe.places->width >= 64 && recipe.places->width <= 8192 && std::abs(recipe.places->x) <= places::kReach - 8192,
+            "a site plan window must be 64..8192 cells wide and within reach");
+        recipe.places->settings.seed = recipe.seed;
     }
     const auto& limits = recipe.limits;
     require(limits.max_themes > 0 && limits.max_themes <= 64 && limits.max_strokes <= 64 &&
@@ -1550,9 +1617,9 @@ std::shared_ptr<const Generator> Generator::compile(Recipe recipe, const ModuleR
             m.module == "interlock_brutalism" ||
             m.module == "suspended_arcology" || m.module == "strata_district";
         if (schema4_architecture && (m.version == 1 || m.version == 2))
-            require(recipe.schema == kArchitecturalSchemaVersion, "new architectural modules require schema 4");
+            require(recipe.schema >= kArchitecturalSchemaVersion, "new architectural modules require schema 4");
         if ((m.module == "arcology" || m.module == "vault") && m.version == 2) {
-            require(recipe.schema == kArchitecturalSchemaVersion, "architectural module v2 requires recipe schema 4");
+            require(recipe.schema >= kArchitecturalSchemaVersion, "architectural module v2 requires recipe schema 4");
             // Explicit module values override inherited global defaults. Keep
             // the resolved value in the native recipe and its fingerprint.
             if (!m.parameters.contains("automatic_doors"))
@@ -1590,7 +1657,7 @@ std::shared_ptr<const Generator> Generator::compile(Recipe recipe, const ModuleR
     }
     auto& h = impl->fingerprint;
     hash_word(h, recipe_algorithm_version(recipe.schema)); hash_word(h, recipe.schema); hash_word(h, recipe.seed);
-    if (recipe.schema == kArchitecturalSchemaVersion) {
+    if (recipe.schema >= kArchitecturalSchemaVersion) {
         hash_word(h, recipe.architecture.version); hash_word(h, recipe.architecture.automatic_tunnels);
         hash_word(h, recipe.architecture.automatic_doors); hash_word(h, recipe.architecture.door_width);
     }
@@ -1653,6 +1720,34 @@ std::shared_ptr<const Generator> Generator::compile(Recipe recipe, const ModuleR
     hash_word(h, limits.max_operations_per_chunk);
     if (recipe.schema >= kTypedSchemaVersion) hash_word(h, impl->spatial->fingerprint());
     if (impl->grammar) hash_word(h, impl->grammar->fingerprint());
+    if (recipe.places) {
+        // Any module of the registry may be a part of a place. It is prepared in a box of its own, so it does not know where it stands.
+        const auto modules = std::make_shared<const ModuleRegistry>(registry);
+        const auto controls = recipe.parameters;
+        recipe.places->settings.fills = [modules, controls](const places::FillRequest& q) -> places::CellFill {
+            ModuleInstance i;
+            i.id = "part"; i.module = q.module; i.version = q.version; i.bounds = {0, 0, q.width, q.height}; i.parameters = q.parameters;
+            const auto& factory = modules->find(q.module, q.version);
+            std::shared_ptr<const FeatureSampler> sampler;
+            try { sampler = factory.prepare(i, q.seed); }
+            catch (const std::exception&) {              // too small a box here is no mistake: the part is left out. Settings it never takes are
+                i.bounds = {0, 0, 768, 512};
+                (void)factory.prepare(i, q.seed);
+                return {};
+            }
+            Palette palette;
+            palette.rock = static_cast<Material>(q.wall); palette.surface = static_cast<Material>(q.frame); palette.accent = static_cast<Material>(q.metal);
+            return [sampler, controls, palette, seed = q.seed](int x, int y, std::uint16_t previous) {
+                const auto made = sampler->sample({x, y, seed, controls, palette}, static_cast<Material>(previous));
+                return made ? static_cast<std::uint16_t>(*made) : std::uint16_t{0};
+            };
+        };
+        impl->site = std::make_unique<const places::Plan>(recipe.places->settings);
+        hash_word(h, impl->site->fingerprint());
+        hash_word(h, static_cast<std::uint64_t>(recipe.places->x)); hash_word(h, static_cast<std::uint64_t>(recipe.places->width));
+        impl->site_ground = impl->site->ground(recipe.places->x, recipe.places->width);
+        impl->site_cells = std::move(impl->site->raster({recipe.places->x, -recipe.places->settings.sky, recipe.places->width, places::kDepth + recipe.places->settings.sky})[0]);
+    }
     impl->recipe = std::move(recipe);
     if (impl->grammar) impl->check_routes();
     return std::shared_ptr<const Generator>(new Generator(std::move(impl)));
@@ -1664,6 +1759,12 @@ const Recipe& Generator::recipe() const noexcept { return impl_->recipe; }
 const SpatialGraph& Generator::spatial_graph() const noexcept { return *impl_->spatial; }
 const GrammarPlan* Generator::semantic_plan() const noexcept { return impl_->grammar.get(); }
 const RouteValidation& Generator::validate_routes() const noexcept { return impl_->route_validation; }
+const places::Plan* Generator::places_plan() const noexcept { return impl_->site.get(); }
+places::Paint Generator::places_paint(std::int64_t x, std::int64_t y) const noexcept { return impl_->site_paint(x, y); }
+bool Generator::places_untouched() const noexcept {
+    const auto& r = impl_->recipe;
+    return impl_->site && r.candidate == Candidate::Places && r.paths.empty() && r.overrides.empty() && r.modules.empty() && r.modifiers.empty() && !impl_->grammar;
+}
 CellProvenance Generator::explain(std::int64_t x, std::int64_t y) const {
     require(x >= -kCoordinateLimit && x < kCoordinateLimit && y >= -kCoordinateLimit && y < kCoordinateLimit, "sample coordinate out of range");
     CellProvenance result;
@@ -1826,11 +1927,11 @@ std::optional<GenerationStage> parse_generation_stage(const std::string& name) n
     return std::nullopt;
 }
 const char* candidate_name(Candidate c) noexcept {
-    switch (c) { case Candidate::Strata: return "strata"; case Candidate::FlowNetwork: return "flow_network"; case Candidate::DistrictGrammar: return "district_grammar"; }
+    switch (c) { case Candidate::Strata: return "strata"; case Candidate::FlowNetwork: return "flow_network"; case Candidate::DistrictGrammar: return "district_grammar"; case Candidate::Places: return "places"; }
     return "invalid";
 }
 std::optional<Candidate> parse_candidate(const std::string& name) noexcept {
-    for (unsigned i = 0; i < 3; ++i) if (name == candidate_name(static_cast<Candidate>(i))) return static_cast<Candidate>(i);
+    for (unsigned i = 0; i < 4; ++i) if (name == candidate_name(static_cast<Candidate>(i))) return static_cast<Candidate>(i);
     return std::nullopt;
 }
 const char* parameter_name(Parameter p) noexcept {

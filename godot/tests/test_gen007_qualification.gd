@@ -201,7 +201,37 @@ func _negative_controls() -> void:
 			var receipt: Dictionary = Data.route_receipt(generated,generator.get_semantic_plan())
 			_expect(not receipt.ok and receipt.blocked_centres > 0,"Independent post-override clearance control fails")
 			_expect(generated.materials.play[512*1024+512] == 1,"Final override remains authoritative")
+	_compact_materials()
 	completed.append("negative-controls")
+
+func _compact_materials() -> void:
+	# These legacy plane and diagnostic packets carry one byte per cell. The
+	# recipe can name wider stock, but emitting a different stock is never OK.
+	var generator: Object = ClassDB.instantiate(&"CyberWorldGenerator")
+	var region := Rect2i(508,508,9,9)
+	var expected := PackedByteArray()
+	expected.resize(region.get_area())
+	expected.fill(255)
+	for id: int in [255,311]:
+		var recipe := Data.recipe()
+		recipe.overrides = [{"id":"stock","bounds":[508,508,9,9],"material":id,"priority":100}]
+		var configured: Dictionary = generator.configure(recipe)
+		_expect(configured.ok,"The catalogue accepts stock %d"%id)
+		if not configured.ok: continue
+		var plane: Dictionary = generator.generate_plane_region(region)
+		if id == 255:
+			_expect(plane.ok and plane.materials.play == expected,"Every plane byte preserves Sand Cast")
+		else:
+			_expect(not plane.ok and not plane.has("materials") and plane.error.contains("wide"),"Wide stock cannot alias a legacy plane material")
+		for stage: String in ["final","policy"]:
+			var job: Dictionary = generator.begin_stage_region(region,"play",stage)
+			_expect(job.ok,"Stage starts for stock %d"%id)
+			if not job.ok: continue
+			var packet: Dictionary = generator.advance_stage_region(region.get_area())
+			if id == 255:
+				_expect(packet.ok and packet.final_cells == expected and (stage != "final" or packet.cells == expected),"Contiguous Sand Cast survives stage readback")
+			else:
+				_expect(not packet.ok and not packet.has("cells") and not packet.has("final_cells") and packet.error.contains("wide"),"A wide stage or final cell refuses the complete packet")
 
 func _finish() -> void:
 	var path: String = OS.get_environment("CYBERSAND_GEN007_QUALIFICATION_REPORT")

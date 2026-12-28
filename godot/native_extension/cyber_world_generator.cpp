@@ -1,11 +1,15 @@
 #include "cyber_world_generator.hpp"
 
+#include "cybersand/material_finish.hpp"
+
+#include <godot_cpp/classes/json.hpp>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/array.hpp>
 #include <godot_cpp/variant/packed_byte_array.hpp>
 #include <godot_cpp/variant/packed_float32_array.hpp>
 #include <godot_cpp/variant/packed_float64_array.hpp>
 #include <godot_cpp/variant/packed_string_array.hpp>
+#include <godot_cpp/variant/packed_vector2_array.hpp>
 #include <godot_cpp/variant/packed_int32_array.hpp>
 #include <godot_cpp/variant/string.hpp>
 
@@ -148,7 +152,7 @@ gen::Candidate candidate_value(const Variant& value, const std::string& context)
 }
 
 cybersand::Material material_value(const Variant& value, const std::string& context) {
-    const auto number = bounded_integer(value, 0, 255, context);
+    const auto number = bounded_integer(value, 0, 65535, context);          // the whole ID; the catalogue says which exist
     if (!cybersand::valid_material(static_cast<std::uint16_t>(number)))
         invalid(context, "invalid material identifier");
     return static_cast<cybersand::Material>(number);
@@ -436,14 +440,99 @@ gen::SpatialDefinition spatial_definition(const Variant& input) {
 #include "generation_grammar_adapter.inc"
 #include "generation_planes_adapter.inc"
 
+gen::PlacesWindow places_window(const Variant& value) {
+    namespace pl = gen::places;
+    const auto input = dictionary_value(value, "places");
+    fields(input, {"x", "width", "families", "eras", "relief", "scale", "wear", "cladding", "water", "skyline", "depth", "mixing", "rock", "districts", "catalogue", "planner", "sky", "edition"}, "places");
+    // A recipe that says which planner laid it out is only ever continued by that planner.
+    if (input.has("planner")) if (const auto by = bounded_integer(input["planner"], 1, 1000000, "places.planner"); by != pl::kPlacesVersion) {
+        // Append instead of prefixing a temporary string to keep the Linux GLIBCXX_3.4.30 floor.
+        std::string message = "this land was laid out by planner ";
+        message += std::to_string(by);
+        message += "; planner ";
+        message += std::to_string(pl::kPlacesVersion);
+        message += " would draw other land beside it. The saved map is not affected";
+        throw std::invalid_argument(message);
+    }
+    gen::PlacesWindow window;
+    if (input.has("x")) window.x = static_cast<std::int32_t>(bounded_integer(input["x"], -pl::kReach + 8192, pl::kReach - 8192, "places.x"));
+    if (input.has("width")) window.width = static_cast<std::int32_t>(bounded_integer(input["width"], 64, 8192, "places.width"));
+    if (input.has("edition")) {
+        fields(input, {"x", "width", "sky", "planner", "edition"}, "finite site");
+        window.settings.edition = string_value(input["edition"], "places.edition");
+        if (window.settings.edition.empty()) throw std::invalid_argument("missing site edition");
+    }
+    if (input.has("sky")) window.settings.sky = static_cast<int>(bounded_integer(input["sky"], 0, pl::kSky, "places.sky"));
+    if (window.settings.sky % 64 != 0 || static_cast<std::int64_t>(window.width) * (pl::kDepth + window.settings.sky) > pl::kMaxCells) throw std::invalid_argument("places.sky comes in steps of 64 rows, and the whole canvas holds at most 8388608 cells");
+    // An author's own document comes first: everything below may name what it adds.
+    window.settings.catalogue = pl::shipped_catalogue();
+    if (input.has("catalogue")) window.settings.catalogue = pl::extend_catalogue(window.settings.catalogue, JSON::stringify(dictionary_value(input["catalogue"], "places.catalogue"), String(), false).utf8().get_data());
+    const auto& catalogue = *window.settings.catalogue;
+    // Naming any family or era leaves the unnamed ones out.
+    if (input.has("families")) {
+        const auto rows = dictionary_value(input["families"], "places.families");
+        const Array names = rows.keys();
+        for (int64_t i = 0; i < names.size(); ++i) {
+            const auto name = string_value(names[i], "places.families");
+            const int kind = pl::kind_index(catalogue, name);
+            if (kind < 0) throw std::invalid_argument("places.families names no kind of place: " + name);
+            if (kind >= static_cast<int>(pl::kFamilies)) window.settings.kinds[name] = number_value(rows[names[i]], "places.families." + name);
+        }
+        for (std::size_t i = 0; i < pl::kFamilies; ++i) {
+            const auto* key = pl::family_name(static_cast<pl::Family>(i));
+            window.settings.families[i] = rows.has(key) ? number_value(rows[key], std::string("places.families.") + key) : 0.0;
+        }
+    }
+    if (input.has("eras")) {
+        const auto rows = dictionary_value(input["eras"], "places.eras");
+        fields(rows, {"masonry", "civic", "concrete"}, "places.eras");
+        for (std::size_t i = 0; i < pl::kEras; ++i) {
+            const auto* key = pl::era_name(static_cast<pl::Era>(i));
+            window.settings.eras[i] = rows.has(key) ? number_value(rows[key], std::string("places.eras.") + key) : 0.0;
+        }
+    }
+    auto& s = window.settings;
+    for (const auto& [key, target] : std::initializer_list<std::pair<const char*, double*>>{{"relief", &s.relief}, {"scale", &s.scale},
+            {"wear", &s.wear}, {"cladding", &s.cladding}, {"water", &s.water},
+            {"skyline", &s.skyline}, {"depth", &s.depth}, {"mixing", &s.mixing}, {"rock", &s.rock}})
+        if (input.has(key)) *target = number_value(input[key], std::string("places.") + key);
+    // Districts the author has settled: {"3": {"family": "power", "form": "mountain", "era": "civic"}}. What is not named is still the seed's.
+    if (input.has("districts")) {
+        const auto rows = dictionary_value(input["districts"], "places.districts");
+        const Array keys = rows.keys();
+        if (keys.size() > static_cast<int64_t>(pl::kMaxPins)) throw std::invalid_argument("places.districts holds at most 64 entries");
+        const auto named = [](const Dictionary& row, const char* key, int count, auto name) {
+            if (!row.has(key)) return -1;
+            if (row[key].get_type() != Variant::STRING) throw std::invalid_argument(std::string("places.districts ") + key + " must be a name");
+            const String wanted = row[key];
+            for (int i = 0; i < count; ++i) if (wanted == String(name(i))) return i;
+            throw std::invalid_argument(std::string("places.districts names an unknown ") + key + ": " + wanted.utf8().get_data());
+        };
+        for (int64_t i = 0; i < keys.size(); ++i) {
+            const String key = keys[i];
+            if (!key.is_valid_int()) throw std::invalid_argument("places.districts is keyed by district number");
+            const auto row = dictionary_value(rows[keys[i]], "places.districts entry");
+            fields(row, {"family", "form", "era"}, "places.districts entry");
+            pl::Settings::Pin pin;
+            pin.index = key.to_int();
+            if (row.has("family")) { const auto name = string_value(row["family"], "places.districts family"); pin.family = pl::kind_index(catalogue, name); if (pin.family < 0) throw std::invalid_argument("places.districts names an unknown family: " + name); }
+            pin.era = named(row, "era", static_cast<int>(pl::kEras), [](int n) { return pl::era_name(static_cast<pl::Era>(n)); });
+            if (row.has("form") && pin.family < 0) throw std::invalid_argument("places.districts needs a family to choose a form of");
+            if (row.has("form")) { const auto name = string_value(row["form"], "places.districts form"); pin.form = pl::variant_index(catalogue, pin.family, name); if (pin.form < 0) throw std::invalid_argument("places.districts names an unknown form: " + name); }
+            s.pins.push_back(pin);
+        }
+    }
+    return window;
+}
+
 gen::Recipe parse_recipe(const Dictionary& input, std::uint64_t revision) {
     fields(input, {"schema", "seed", "chunk_size", "candidate", "parameters", "themes",
                    "strokes", "paths", "overrides", "modules", "limits", "catalogue",
-                   "fields", "aggregates", "modifiers", "spatial", "spatial_limits", "grammar", "semantic_planes", "architecture"}, "recipe");
+                   "fields", "aggregates", "modifiers", "spatial", "spatial_limits", "grammar", "semantic_planes", "architecture", "places"}, "recipe");
     gen::Recipe recipe;
     recipe.revision = revision;
     if (input.has("schema")) recipe.schema = static_cast<std::uint32_t>(bounded_integer(
-        input["schema"], 1, 4, "schema"));
+        input["schema"], 1, gen::kPlacesSchemaVersion, "schema"));
     if (recipe.schema < 2 && (input.has("spatial") || input.has("spatial_limits")))
         invalid("recipe.schema", "typed spatial declarations require schema 2, 3 or 4");
     if (input.has("grammar")) {
@@ -451,8 +540,8 @@ gen::Recipe parse_recipe(const Dictionary& input, std::uint64_t revision) {
         recipe.grammar = grammar_definition(input["grammar"]);
     }
     if (input.has("architecture")) {
-        if (recipe.schema != gen::kArchitecturalSchemaVersion)
-            invalid("recipe.schema", "architectural controls require opt-in schema 4");
+        if (recipe.schema < gen::kArchitecturalSchemaVersion)
+            invalid("recipe.schema", "architectural controls require opt-in schema 4 or 5");
         const auto architecture = dictionary_value(input["architecture"], "architecture");
         fields(architecture, {"version", "automatic_tunnels", "automatic_doors", "door_width"}, "architecture");
         recipe.architecture.version = static_cast<std::uint32_t>(bounded_integer(
@@ -473,6 +562,7 @@ gen::Recipe parse_recipe(const Dictionary& input, std::uint64_t revision) {
     if (input.has("chunk_size")) recipe.chunk_size = static_cast<std::int32_t>(bounded_integer(
         input["chunk_size"], 8, 256, "chunk_size"));
     if (input.has("candidate")) recipe.candidate = candidate_value(input["candidate"], "candidate");
+    if (input.has("places")) recipe.places = places_window(input["places"]);
     if (input.has("parameters")) apply_parameters(recipe.parameters, parameter_edits(input["parameters"], "parameters"));
     if (input.has("spatial")) recipe.spatial = spatial_definition(input["spatial"]);
     if (input.has("spatial_limits")) {
@@ -512,7 +602,7 @@ gen::Recipe parse_recipe(const Dictionary& input, std::uint64_t revision) {
             // Explicit architectural schema-4 projects can compose five
             // independent masked native samplers. Raise ONLY their opt-in
             // charged-work ceiling; schemas 1/2/3 keep the historical 64M cap.
-            const auto maximum = recipe.schema == gen::kArchitecturalSchemaVersion ?
+            const auto maximum = recipe.schema >= gen::kArchitecturalSchemaVersion ?
                 INT64_C(160000000) : static_cast<std::int64_t>(recipe.limits.max_operations_per_chunk);
             recipe.limits.max_operations_per_chunk = static_cast<std::uint64_t>(
                 bounded_integer(limits["max_operations_per_chunk"], 1, maximum,
@@ -766,6 +856,114 @@ struct CyberWorldGenerator::StageRegionJob {
 CyberWorldGenerator::CyberWorldGenerator() = default;
 CyberWorldGenerator::~CyberWorldGenerator() = default;
 
+// The one place that hands a planned cell to the Workbench. Both sides write it the same way: the material's whole 16-bit ID, and
+// its finish from bit 16. Nothing is narrowed or swapped for something near; a cell the catalogue does not know is refused by name.
+std::uint32_t places_authored(gen::places::Paint value) {
+    if (!cybersand::material_finish::valid_value(value)) {
+        const auto id = gen::places::id_of(value);
+        const auto finish = static_cast<int>(value >> 16U);
+        if (!cybersand::valid_material(id))
+            throw std::invalid_argument(std::string("there is no material ").append(std::to_string(id)));
+        std::string message = "finish ";
+        message += std::to_string(finish);
+        message += " does not belong to ";
+        message += cybersand::material_definition(static_cast<cybersand::Material>(id)).name;
+        throw std::invalid_argument(message);
+    }
+    return value;
+}
+// The whole planned window as four Workbench layers: Play as paint values, the three behind it as rectangles to paint in order.
+// Play goes through the ordinary cell pipeline, so brushes, paths, modules and overrides show; a cell they changed loses its look.
+Dictionary CyberWorldGenerator::generate_places() const {
+    namespace pl = gen::places;
+    Dictionary result;
+    result["ok"] = false;
+    try {
+        if (!generator_ || !generator_->places_plan()) throw std::invalid_argument("configure a schema-5 recipe with a `places` site plan first");
+        const auto& window = *generator_->recipe().places;
+        const std::int32_t sky = window.settings.sky, high = pl::kDepth + sky;                 // rows of the canvas count from the top of the sky
+        const auto planes = generator_->places_plan()->raster({window.x, -sky, window.width, high});
+        PackedByteArray play;
+        play.resize(static_cast<std::int64_t>(window.width) * high * 3);        // ID low, ID high, finish: material baseline version 2
+        auto* out = play.ptrw();
+        std::int64_t changed = 0;
+        const bool untouched = generator_->places_untouched();
+        pl::Paint last = 0;                                   // cells come in runs: ask the catalogue once for each
+        for (std::int32_t y = 0; y < high; ++y) for (std::int32_t x = 0; x < window.width; ++x) {
+            const auto index = static_cast<std::size_t>(y) * static_cast<std::size_t>(window.width) + static_cast<std::size_t>(x);
+            auto value = planes[0][index];
+            if (!untouched) {
+                const auto material = static_cast<std::uint16_t>(generator_->sample(static_cast<std::int64_t>(window.x) + x, y - sky));
+                if (material != pl::id_of(value)) { value = material; ++changed; }
+            }
+            if (value != last) { (void)places_authored(value); last = value; }
+            out[index * 3] = static_cast<std::uint8_t>(value & 255U);
+            out[index * 3 + 1] = static_cast<std::uint8_t>(value >> 8U & 255U);
+            out[index * 3 + 2] = static_cast<std::uint8_t>(value >> 16U);
+        }
+        const auto rows = [&](std::size_t plane) {
+            auto list = pl::rectangles(planes[plane], window.width, high);
+            for (const auto& r : list) (void)places_authored(r.paint);
+            PackedInt32Array packed;
+            packed.resize(static_cast<std::int64_t>(list.size() * 5));
+            if (!list.empty()) std::memcpy(packed.ptrw(), list.data(), list.size() * sizeof(pl::Rectangle));
+            return packed;
+        };
+        Array districts;
+        for (const auto& d : generator_->places_plan()->districts(window.x, window.x + window.width)) {
+            Dictionary item;
+            item["index"] = d.index; item["family"] = String(d.kind.c_str()); item["era"] = pl::era_name(d.era); item["form"] = String(d.variant.c_str());
+            item["x0"] = d.x0; item["x1"] = d.x1; item["y0"] = d.y0 + sky; item["y1"] = d.y1 + sky; item["falls_right"] = d.falls_right;
+            Array anchors;
+            for (const auto& a : d.anchors) { Dictionary row; row["kind"] = String(a.kind.c_str()); row["x"] = a.x; row["y"] = a.y + sky; anchors.push_back(row); }
+            item["anchors"] = anchors;
+            districts.push_back(item);
+        }
+        result["x"] = window.x;
+        result["sky"] = sky;
+        result["extent"] = Vector2i(window.width, high);
+        result["play"] = play;
+        result["scripted"] = rows(1);
+        result["effects"] = rows(2);
+        result["background"] = rows(3);
+        result["districts"] = districts;
+        result["composed_cells"] = changed;
+        result["planner"] = pl::kPlacesVersion;
+        result["fingerprint"] = hexadecimal(generator_->fingerprint());
+        result["ok"] = true;
+    } catch (const std::exception& error) { result["error"] = String(error.what()); }
+    return result;
+}
+
+// Everything a form or an agent needs to write a places recipe, with an author's own document already in it. Refuses a document
+// that is wrong, naming the entry, so this is also how one is checked before it is used.
+Dictionary CyberWorldGenerator::get_places_catalogue(const Dictionary& own) const {
+    namespace pl = gen::places;
+    try {
+        auto catalogue = pl::shipped_catalogue();
+        if (!own.is_empty()) catalogue = pl::extend_catalogue(catalogue, JSON::stringify(own, String(), false).utf8().get_data());
+        Dictionary result = JSON::parse_string(String::utf8(pl::describe_catalogue(*catalogue).c_str()));
+        result["ok"] = true;
+        return result;
+    } catch (const std::exception& error) { return failure(error.what()); }
+}
+// What the rules put in the configured window: which module, on what, where, what bears it and what only covers it.
+Array CyberWorldGenerator::get_places_parts() const {
+    namespace pl = gen::places;
+    Array out;
+    if (!generator_ || !generator_->places_plan()) return out;
+    const auto& window = *generator_->recipe().places;
+    const auto points = [&](const std::vector<pl::Anchor>& list) { PackedVector2Array v; for (const auto& a : list) v.push_back(Vector2(static_cast<float>(a.x - window.x), static_cast<float>(a.y + window.settings.sky))); return v; };
+    for (const auto& p : generator_->places_plan()->parts(window.x, window.x + window.width)) {
+        Dictionary row;
+        row["id"] = String(p.id.c_str()); row["module"] = String(p.module.c_str()); row["on"] = String(p.on.c_str());
+        row["bounds"] = Rect2i(p.x - window.x, p.y + window.settings.sky, p.width, p.height);
+        row["bearing"] = points(p.bearing); row["cover"] = points(p.cover);
+        out.push_back(row);
+    }
+    return out;
+}
+
 void CyberWorldGenerator::_bind_methods() {
     ClassDB::bind_method(D_METHOD("configure", "recipe"), &CyberWorldGenerator::configure);
     ClassDB::bind_method(D_METHOD("adopt_configuration", "prepared", "expected_revision"), &CyberWorldGenerator::adopt_configuration);
@@ -786,6 +984,9 @@ void CyberWorldGenerator::_bind_methods() {
     ClassDB::bind_method(D_METHOD("cancel_plane_region"), &CyberWorldGenerator::cancel_plane_region);
     ClassDB::bind_method(D_METHOD("inspect_plane_cell", "plane", "position"), &CyberWorldGenerator::inspect_plane_cell);
     ClassDB::bind_method(D_METHOD("generate_chunk", "coord", "diagnostic"), &CyberWorldGenerator::generate_chunk, DEFVAL(String()));
+    ClassDB::bind_method(D_METHOD("generate_places"), &CyberWorldGenerator::generate_places);
+    ClassDB::bind_method(D_METHOD("get_places_catalogue", "own"), &CyberWorldGenerator::get_places_catalogue, DEFVAL(Dictionary()));
+    ClassDB::bind_method(D_METHOD("get_places_parts"), &CyberWorldGenerator::get_places_parts);
     ClassDB::bind_method(D_METHOD("begin_chunk", "coord", "diagnostic"), &CyberWorldGenerator::begin_chunk, DEFVAL(String()));
     ClassDB::bind_method(D_METHOD("advance", "cell_budget"), &CyberWorldGenerator::advance);
 }
@@ -934,7 +1135,7 @@ Dictionary CyberWorldGenerator::get_catalogue() const {
             modules.push_back(versioned);
         }
     }
-    for (const auto candidate : {gen::Candidate::Strata, gen::Candidate::FlowNetwork, gen::Candidate::DistrictGrammar})
+    for (const auto candidate : {gen::Candidate::Strata, gen::Candidate::FlowNetwork, gen::Candidate::DistrictGrammar, gen::Candidate::Places})
         candidates.push_back(gen::candidate_name(candidate));
     for (int parameter = 0; parameter < 12; ++parameter)
         parameters.push_back(gen::parameter_name(static_cast<gen::Parameter>(parameter)));
@@ -950,6 +1151,14 @@ Dictionary CyberWorldGenerator::get_catalogue() const {
     result["hierarchy_schema_version"] = gen::kHierarchySchemaVersion;
     result["architectural_schema_version"] = gen::kArchitecturalSchemaVersion;
     result["architectural_algorithm_version"] = gen::kArchitecturalAlgorithmVersion;
+    result["places_schema_version"] = gen::kPlacesSchemaVersion;
+    result["places_algorithm_version"] = gen::kPlacesAlgorithmVersion;
+    Array families, eras;
+    for (std::size_t i = 0; i < gen::places::kFamilies; ++i) families.push_back(gen::places::family_name(static_cast<gen::places::Family>(i)));
+    for (std::size_t i = 0; i < gen::places::kEras; ++i) eras.push_back(gen::places::era_name(static_cast<gen::places::Era>(i)));
+    result["places_families"] = families;
+    result["places_eras"] = eras;
+    result["places_depth"] = gen::places::kDepth;
     result["grammar_schema_version"] = gen::kGrammarSchemaVersion;
     result["grammar_algorithm_version"] = gen::kGrammarAlgorithmVersion;
     Array field_kinds, field_contexts, contexts;
@@ -1037,6 +1246,18 @@ Dictionary CyberWorldGenerator::metadata(cybersand::ChunkCoord coord) const {
     return result;
 }
 
+// Chunk, semantic-plane and diagnostic packets all carry one byte per stock ID.
+// Never copy the wider enum's object representation or publish a truncated ID.
+static bool pack_compact_materials(PackedByteArray& out, const std::vector<cybersand::Material>& input) {
+    if (out.size() != static_cast<std::int64_t>(input.size())) return false;
+    auto* dst = out.ptrw();
+    for (const auto id : input) {
+        if (static_cast<std::uint16_t>(id) > 255U) return false;
+        *dst++ = static_cast<std::uint8_t>(id);
+    }
+    return true;
+}
+
 Dictionary CyberWorldGenerator::copy_result(const gen::ChunkResult& chunk) const {
     auto result = metadata(chunk.chunk);
     result["state"] = state_name(chunk.state);
@@ -1054,13 +1275,12 @@ Dictionary CyberWorldGenerator::copy_result(const gen::ChunkResult& chunk) const
     PackedByteArray cells;
     if (cells.resize(static_cast<std::int64_t>(chunk.cells.size())) != OK)
         return failure("cannot allocate copied chunk output");
-    static_assert(sizeof(cybersand::Material) == 1);
-    if (!chunk.cells.empty()) std::memcpy(cells.ptrw(), chunk.cells.data(), chunk.cells.size());
+    if (!pack_compact_materials(cells, chunk.cells)) return failure("Generated stock requires the wide Workbench paint plane");
     result["cells"] = cells;
     if (!chunk.stage_cells.empty()) {
         PackedByteArray stages;
         if (stages.resize(static_cast<std::int64_t>(chunk.stage_cells.size())) != OK) return failure("cannot allocate copied stage output");
-        std::memcpy(stages.ptrw(), chunk.stage_cells.data(), chunk.stage_cells.size());
+        if (!pack_compact_materials(stages, chunk.stage_cells)) return failure("Stage exceeds the compact generator catalogue");
         result["stage_cells"] = stages; result["stage"] = String(chunk.diagnostic.substr(6).c_str());
         result["stage_origin"] = "actual intermediate of the accepted native pipeline";
     }

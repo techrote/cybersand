@@ -4,6 +4,27 @@
   "purpose": "Additional mixed Workbench controls and content checks for the local integration candidate.",
   "questions": [
     {
+      "id": "WB-DISTRICT-001",
+      "query": "How do I compare Satin sheet and repair the Saltline pump in Parts + art?",
+      "canonical": ["operations/material-district.md"],
+      "facts": ["Preview the sheet A / B under local lighting.", "Adopt checked parts on paused Play. A gauge-only repair preserves the housing."],
+      "sources": ["../godot/scripts/workbench_art_review.gd::adopt", "../godot/scripts/workbench_surface_shelf.gd::clip"]
+    },
+    {
+      "id": "WB-DISTRICT-002",
+      "query": "How can I keep a Saltline GEN brush recipe, pin both Deck doorways and recheck the crossing after changing seed?",
+      "canonical": ["architecture/shared-workbench-authoring-data.md", "operations/material-district.md"],
+      "facts": ["Keep recipe is for Play. Undo includes the seed.", "D to the wet nursery and A back test the route with a Scout."],
+      "sources": ["../godot/scripts/workbench_gen_patch.gd::plan", "../godot/tests/test_workbench_service_district.gd::cross"]
+    },
+    {
+      "id": "WB-DISTRICT-003",
+      "query": "Where can I compare the Assay Hall defective seam and reset Tide Mill after breaking the west pier?",
+      "canonical": ["operations/material-district.md", "operations/breakable-worlds.md"],
+      "facts": ["Look for acid in the receiver below the tank.", "Release the header and west pier, then use Again."],
+      "sources": ["../tools/worlds/assay.py::reactions", "../tools/worlds/tidemill.py"]
+    },
+    {
       "id": "WB-AUTHOR-009",
       "query": "How do I pilot the second Scout in Last Lift and try a breakable copy without changing the original?",
       "canonical": ["architecture/workbench-interoperability.md"],

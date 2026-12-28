@@ -18,14 +18,14 @@ from execution_policy import watchdog_seconds
 from native_execution_policy import PHYSICS_DISPATCH_WORKERS, PHYSICS_INVOCATIONS
 
 
-MATERIAL_COUNT = 235
+MATERIAL_COUNT = 318
 # Retain every original building/control fixture. New catalogue boundaries are
 # additional controls; they do not redefine the historical building population.
 BUILDING_IDS = range(81, 132)
 EXPANDED_CONTROLS = (132, MATERIAL_COUNT - 1)
 INVALID_IDS = (
-    "-1", "-125", "-175", "-255", "-256", "10", str(MATERIAL_COUNT), "255", "256",
-    "257", "337", "387", "65536", "65617", "2147483647", "2147483648",
+    "-1", "-125", "-175", "-255", "-256", "10", str(MATERIAL_COUNT), "319", "511",
+    "65535", "337", "387", "65536", "65617", "2147483647", "2147483648",
     "-2147483648", "9223372036854775807", "9223372036854775808",
     "-9223372036854775809", "81bad", "81.0", "0x51", "",
 )

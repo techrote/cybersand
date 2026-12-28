@@ -769,12 +769,12 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                     const auto index = static_cast<std::size_t>(y) * extent.x + x;
                     const auto id = material_baseline ? cybersand::material_baseline::decode(baseline_bytes, index)
                         : static_cast<std::uint16_t>(generated_cells[static_cast<std::int64_t>(index)]);
-                    const auto material = static_cast<cybersand::Material>(id & 255U);
+                    const auto material = static_cast<cybersand::Material>(id & 65535U);
                     const auto& initial = cybersand::MaterialRules::descriptor(material);
                     map[static_cast<std::size_t>(y) * extent.x + x] = {
                         material, material == cybersand::Material::Water
                             ? config->water_experiment_policy.maximum() : initial.initial_state_a,
-                        initial.initial_state_b, static_cast<std::uint8_t>(id >> 8U)};
+                        initial.initial_state_b, static_cast<std::uint8_t>(id >> 16U)};
                 }
             }
             if ((!workbench && rectangles.is_empty()) || rectangles.size() % 5 ||
@@ -794,11 +794,11 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                 area += static_cast<std::uint64_t>(w) * h;
                 if (area > 8ULL * extent.x * extent.y)
                     throw std::invalid_argument("Demo construction budget exceeded");
-                const auto material = static_cast<cybersand::Material>(id & 255);
+                const auto material = static_cast<cybersand::Material>(id & 65535);
                 const auto& initial = cybersand::MaterialRules::descriptor(material);
                 const auto a = material == cybersand::Material::Water ? config->water_experiment_policy.maximum() : initial.initial_state_a;
                 for (auto dy = y; dy < y+h; ++dy) for (auto dx = x; dx < x+w; ++dx)
-                    map[static_cast<std::size_t>(dy) * extent.x + dx] = {material, a, initial.initial_state_b, static_cast<std::uint8_t>(id >> 8)};
+                    map[static_cast<std::size_t>(dy) * extent.x + dx] = {material, a, initial.initial_state_b, static_cast<std::uint8_t>(id >> 16)};
             }
             if (water_fills.size() % 6 || water_fills.size() / 6 > static_cast<std::int64_t>(cybersand::demo::kMaximumRectangles))
                 throw std::invalid_argument("Invalid Water fill count");
@@ -847,11 +847,11 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                     if (!cybersand::material_finish::valid_value(paint_value) ||
                         v[0] < 0 || v[1] < 0 || v[0] >= extent.x || v[1] >= extent.y)
                         throw std::invalid_argument("Invalid generated-grid edit coordinates/material");
-                    const auto material = static_cast<cybersand::Material>(paint_value & 255);
+                    const auto material = static_cast<cybersand::Material>(paint_value & 65535);
                     const auto& initial = cybersand::MaterialRules::descriptor(material);
                     const Tuple cell{material, material == cybersand::Material::Water
                         ? config->water_experiment_policy.maximum() : initial.initial_state_a,
-                        initial.initial_state_b, static_cast<std::uint8_t>(paint_value >> 8)};
+                        initial.initial_state_b, static_cast<std::uint8_t>(paint_value >> 16)};
                     if (stamp.size() == 5) {
                         if (v[2] < 1 || v[3] < 1 || v[2] > extent.x - v[0] ||
                             v[3] > extent.y - v[1])
@@ -879,12 +879,13 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
                         }
                     }
                 }
-                const std::size_t stride = material_baseline ? 2U : 1U;
+                const std::size_t stride = cybersand::material_baseline::kCellBytes;
                 std::vector<std::uint8_t> expected(map.size() * stride, 0);
                 for (std::size_t i = 0; i < map.size(); ++i)
                 {
                     expected[i * stride] = static_cast<std::uint8_t>(map[i].material);
-                    if (stride == 2U) expected[i * stride + 1U] = map[i].look;
+                    expected[i * stride + 1U] = static_cast<std::uint8_t>(static_cast<std::uint16_t>(map[i].material) >> 8U);
+                    expected[i * stride + 2U] = map[i].look;
                 }
                 generated_expected_material_sha = prepared_liquid_detail::digest(cybersand::Sha256::of(
                     {expected.data(), expected.size()}));
@@ -970,17 +971,9 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             // reflects the constructed World that native physics will tick.
             // This is one bounded native construction-time scan, never a
             // per-cell GDScript call or a tick-path traversal.
-            const std::size_t stride = material_baseline ? 2U : 1U;
+            const std::size_t stride = cybersand::material_baseline::kCellBytes;
             std::vector<std::uint8_t> readback(static_cast<std::size_t>(extent.x) * extent.y * stride);
-            if (material_baseline) {
-                cybersand::material_baseline::copy(*pending->world, readback, extent.x, extent.y);
-            } else {
-                for (std::int32_t y = 0; y < extent.y; ++y) {
-                    for (std::int32_t x = 0; x < extent.x; ++x)
-                        readback[static_cast<std::size_t>(y) * extent.x + x] =
-                            static_cast<std::uint8_t>(pending->world->stored_material(x, y));
-                }
-            }
+            cybersand::material_baseline::copy(*pending->world, readback, extent.x, extent.y);
             const auto installed_digest = prepared_liquid_detail::digest(cybersand::Sha256::of(
                 {readback.data(), readback.size()}));
             if (installed_digest != generated_expected_material_sha)
@@ -1197,7 +1190,7 @@ inline std::int64_t CyberDemoBridge::prepare_liquid_candidate(
             (static_cast<std::size_t>(extent.x)/chunk_side+2) *
             (static_cast<std::size_t>(extent.y)/chunk_side+2)) : std::size_t{64};
         pending->exchange = std::make_unique<cybersand::RenderSnapshotExchange>(3, patch_capacity,
-            static_cast<std::size_t>(extent.x) * extent.y * 2);
+            static_cast<std::size_t>(extent.x) * extent.y * 4);
         pending->setup = prepared.setup().setup_descriptor();
         clock.lap("pressure_capacity_and_exchange_duration_usec");
         const auto facts = std::make_unique<cybersand::receipt::NativeFacts>(

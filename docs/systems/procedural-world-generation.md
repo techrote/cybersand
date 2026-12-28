@@ -6,7 +6,7 @@ scope: GEN-001/GEN-002 native procedural proposals, theme and field guidance, tr
 canonical-for: [procedural-chunk-generation, generation-theme-authoring, generation-module-contract]
 keywords: [world generation, procgen, chunks, strata, flow network, district grammar, themes, blends, brushstroke, overrides, arcology, vault, aqueduct]
 last-reviewed: 2026-10-21
-related-documents: [procedural-generation-fields-and-modifiers.md, world-storage-and-interest-region.md, ../architecture/data-ownership-and-lifetimes.md, ../reference/configuration-reference.md, ../reference/interfaces-and-message-contracts.md, ../operations/local-build-and-validation.md, ../audits/2026-10-18-gen001-procedural-generation.md, ../audits/2026-10-18-gen002-fields-and-aggregates.md]
+related-documents: [gen-places.md, procedural-generation-fields-and-modifiers.md, world-storage-and-interest-region.md, ../architecture/data-ownership-and-lifetimes.md, ../reference/configuration-reference.md, ../reference/interfaces-and-message-contracts.md, ../operations/local-build-and-validation.md, ../audits/2026-10-18-gen001-procedural-generation.md, ../audits/2026-10-18-gen002-fields-and-aggregates.md]
 ---
 
 # Procedural world generation candidates
@@ -50,6 +50,7 @@ does not add World streaming or replace final hard material authority.
 | `strata` | Smoothly varying surface, domain-warped caves, strata, deposits and material-specific deep fill | Organic terrain, underground spaces and theme transitions |
 | `flow_network` | Strata plus a connected macrocell hub/port network, carved after structural modules | Interconnected passages, service routes and excavation networks |
 | `district_grammar` | Global room/floor lattice with repeated doors and accents, plus the same hub/port network | Dense urban interiors, industrial districts and structured construction |
+| `places` (schema 5) | One plan of ground, rock, water, earthworks and buildings on four layers; see [GEN Places](gen-places.md) | Land with waterworks, hillside works, buried districts and open country |
 
 ![Actual native generation with the same authored controls across the three candidates](../figures/worldgen-candidates.png)
 

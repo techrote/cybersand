@@ -27,6 +27,7 @@ var _walls := OptionButton.new()
 var _kept := Label.new()
 var _parallax := HSlider.new()
 var _fog := HSlider.new()
+var _sky := preload("res://scripts/depth/strata_far_picker.gd").new()
 var _target := Label.new()
 var _clock := Label.new()
 var _status := Label.new()
@@ -57,7 +58,9 @@ func mount(mediator: Node) -> void:
 	heading.text = "STRATA THEATRE"
 	heading.add_theme_font_size_override("font_size", 19)
 	outer.add_child(heading)
-	_tabs.custom_minimum_size = Vector2(540, 420)
+	_tabs.custom_minimum_size = Vector2(472, 420)
+	_tabs.use_hidden_tabs_for_min_size = false
+	_tabs.clip_tabs = true
 	_tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	outer.add_child(_tabs)
@@ -91,6 +94,8 @@ func mount(mediator: Node) -> void:
 	_slider(rows, "Relative depth", _depth, 0.0, 1.0, 0.05, func(value: float) -> void: _layer({"depth":value}))
 	_slider(rows, "Parallax strength", _parallax, 0.0, 2.0, 0.05, func(value: float) -> void: _presentation({"parallax_strength":value}))
 	_slider(rows, "Distance haze", _fog, 0.0, 1.0, 0.05, func(value: float) -> void: _presentation({"fog_strength":value}))
+	_sky.mount(controller)
+	rows.add_child(_sky)
 	var growth_row := HBoxContainer.new()
 	rows.add_child(growth_row)
 	var growth_label := Label.new()
@@ -98,6 +103,8 @@ func mount(mediator: Node) -> void:
 	growth_label.custom_minimum_size.x = 130
 	growth_row.add_child(growth_label)
 	for caption: String in GROWTH_NAMES: _growth.add_item(caption)
+	_growth.fit_to_longest_item = false
+	_growth.clip_text = true
 	_growth.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_growth.tooltip_text = "Plants, moss, fungi and kelp in the play layer that touch nothing firm. Clings: they hold wherever the chosen layer has something drawn behind them, and fall where it is empty."
 	_growth.item_selected.connect(func(index: int) -> void: _presentation({"growth":GROWTH[index]}))
@@ -109,6 +116,8 @@ func mount(mediator: Node) -> void:
 	wall_label.custom_minimum_size.x = 130
 	wall_row.add_child(wall_label)
 	for caption: String in WALL_NAMES: _walls.add_item(caption)
+	_walls.fit_to_longest_item = false
+	_walls.clip_text = true
 	_walls.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_walls.tooltip_text = "Once Play breaks: a back wall holds on to the structure drawn around it and comes down where that is gone. What was drawn far from any structure is scenery and stays."
 	_walls.item_selected.connect(func(index: int) -> void: controller.set_back_walls(WALLS[index]))
@@ -246,6 +255,7 @@ func refresh(document: Dictionary, status: String = "") -> void:
 	_solo.set_pressed_no_signal(str(settings.get("solo", "")) == active)
 	_opacity.set_value_no_signal(float(plane.get("opacity", 1.0)))
 	_depth.set_value_no_signal(float(plane.get("depth", 0.0)))
+	_sky.refresh(settings)
 	_growth.select(maxi(0,GROWTH.find(str(settings.get("growth","")))))
 	_walls.select(maxi(0,WALLS.find(str(settings.get("back_walls","near")))))
 	_kept.text = "%d kept" % settings.get("keep_walls",[]).size() if not settings.get("keep_walls",[]).is_empty() else ""
@@ -270,7 +280,7 @@ func refresh(document: Dictionary, status: String = "") -> void:
 func _page(title: String) -> VBoxContainer:
 	var scroll := ScrollContainer.new()
 	scroll.name = title
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	_tabs.add_child(scroll)
 	var rows := VBoxContainer.new()
 	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL

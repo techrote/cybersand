@@ -78,7 +78,9 @@ func studio_case() -> void:
 	rail.primary.pressed.emit()
 	rail.search.text = str(Setup.WALL)
 	rail.search.text_changed.emit(rail.search.text)
-	check(rail.palette.item_count==1,"exact material ID")
+	check(rail.palette.item_count>=1 and rail.palette.get_item_metadata(0)==Setup.WALL,"exact material ID comes first")
+	for row: int in rail.palette.item_count:
+		check((int(rail.palette.get_item_metadata(row)) & 0xffff)==Setup.WALL,"ID filter offers only that stock and its finishes")
 	rail.palette.item_selected.emit(0)
 	check(ui.paint_editor.material_id==Setup.WALL,"primary through filtered swatch")
 	check(original==ui.applied,"interface changes do not edit the authored scene")

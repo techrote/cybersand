@@ -156,7 +156,7 @@ func check_adapter() -> void:
 		{"fields":[{"id":"a","kind":"invert","inputs":["b"]},{"id":"b","kind":"invert","inputs":["a"]}]},
 		{"aggregates":[{"id":"a","components":[]}]},
 		{"aggregates":[{"id":"a","components":[{"material":10}]}]},
-		{"aggregates":[{"id":"a","components":[{"material":255}]}]},
+		{"aggregates":[{"id":"a","components":[{"material":Workbench.Palette.MATERIAL_COUNT}]}]},
 		{"aggregates":[{"id":"a","components":[{"material":38,"weight":0}]}]},
 		{"aggregates":[{"id":"a","components":[{"material":38,"weight":-1}]}]},
 		{"aggregates":[{"id":"a","components":[{"material":38},{"material":38}]}]},
@@ -278,7 +278,8 @@ func check_workbench() -> void:
 	Workbench._select_text(app.field_kind,"material")
 	app._refresh_field_parameters({})
 	var material_control: OptionButton = app.field_parameter_inputs.material
-	expect(material_control.get_item_index(10) == -1 and material_control.get_item_index(255) == -1, "Material field picker offers reserved/invalid material IDs")
+	expect(material_control.get_item_index(10) == -1 and material_control.get_item_index(Workbench.Palette.MATERIAL_COUNT) == -1, "Material field picker offers reserved/invalid material IDs")
+	expect(material_control.get_item_index(255) >= 0, "Sand Cast missing from the material field picker")
 	material_control.select(material_control.get_item_index(38))
 	expect(app.apply_field() and app._entry("fields","material-filter").parameters.material == 38, "Native material context field could not be authored")
 	var revision: int = app.active_revision

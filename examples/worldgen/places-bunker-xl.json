@@ -1,0 +1,12 @@
+{
+  "schema": 5,
+  "candidate": "places",
+  "seed": 197,
+  "places": {
+    "planner": 3,
+    "edition": "bunker-xl",
+    "x": 0,
+    "width": 4288,
+    "sky": 704
+  }
+}

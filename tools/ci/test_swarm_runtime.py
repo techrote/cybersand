@@ -49,7 +49,7 @@ class SwarmRuntimeTests(unittest.TestCase):
         self.assertEqual(subject.check(self.root, True)["status"], "passed")
         data = self.payloads["linux"].read_bytes()
         self.payloads["linux"].write_text("version https://git-lfs.github.com/spec/v1\noid sha256:" +
-            subject.sha(data) + "\nsize " + str(len(data)) + "\n")
+            subject.sha(data) + "\nsize " + str(len(data)) + "\n", newline="\n")
         self.assertEqual(subject.check(self.root)["status"], "passed")
         self.assertIn("not materialized", " ".join(subject.check(self.root, True)["errors"]))
 

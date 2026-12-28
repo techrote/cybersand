@@ -98,8 +98,11 @@ void m5_dry_domain_cache_preserves_refusals() {
         owner.set(-20,-20,Material::Empty);
         CHECK(owner.quantity_ledger().material_cells[id]==0);
         CHECK(c.microfragment_domain()==Outcome::Accepted);
+        // Keep the original range explicit alongside the wide inventory.
+        if (id==237) { CHECK(appended_materials==106);CHECK(appended_structural==50); }
+        if (id==309) { CHECK(appended_materials==178);CHECK(appended_structural==110); }
     }
-    CHECK(appended_materials==103);CHECK(appended_structural==48);
+    CHECK(appended_materials==186);CHECK(appended_structural==118);
     CHECK(owner.completed_tick_index()==tick);
     std::printf("M5_CUMULATIVE_MATERIAL_REFUSALS descriptors=%u scope=PREDICATE_ONLY\n",appended_materials);
 

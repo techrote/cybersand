@@ -33,7 +33,7 @@ func persistence_native_roundtrip() -> void:
 	var level: PackedByteArray = persistence_bridge.export_level(world)
 	var level_error: String = persistence_bridge.get_last_error()
 	check(not persistence_bytes.is_empty() and physical_error.is_empty(),"native-only physical state capture remains supported")
-	check(baseline.get("ok",false) and baseline.get("cells",PackedByteArray()).size()==512*512*2,
+	check(baseline.get("ok",false) and baseline.get("cells",PackedByteArray()).size()==512*512*3,
 		"native-only complete material baseline remains supported")
 	check(not level.is_empty() and level_error.is_empty(),"native-only authored level export remains supported")
 	var after_capture: String = world.get_physical_state_hash()

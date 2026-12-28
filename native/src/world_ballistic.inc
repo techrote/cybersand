@@ -811,8 +811,9 @@ void World::overlay_ballistic_render(RectI64 region, std::span<std::uint8_t> des
         const auto offset = static_cast<std::size_t>(y - region.y) * stride_bytes +
                             static_cast<std::size_t>(x - region.x) * bytes_per_cell;
         if (offset + bytes_per_cell > destination.size()) continue;
-        if (destination[offset] != static_cast<std::uint8_t>(Material::Empty)) continue;
+        if (destination[offset] != 0U || (bytes_per_cell == 4U && destination[offset+2U] != 0U)) continue;
         destination[offset] = static_cast<std::uint8_t>(Material::Water);
+        if (bytes_per_cell == 4U) destination[offset + 3U] = 255U;
         if (bytes_per_cell > 1U) {
             const auto mass = static_cast<std::uint16_t>(
                 std::min<std::uint32_t>(p.quantity, config_.water_experiment_policy.maximum()));

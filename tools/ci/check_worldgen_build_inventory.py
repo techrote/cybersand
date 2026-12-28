@@ -2,7 +2,7 @@
 """Check the bounded worldgen build/execution graph without running a compiler.
 
 The sentinel compiler is intentionally nonexistent. These are forced cold
-dry-runs only. Seven independently scheduled showcases must precede the nine
+dry-runs only. Seven independently scheduled showcases must precede the ten
 ordered generation tests; compilation and showcases share the existing jobserver
 and all work remains within the execution-policy command watchdog.
 """
@@ -23,10 +23,10 @@ from execution_policy import watchdog_seconds
 ROOT = Path(__file__).resolve().parents[2]
 COMPILER = "worldgen-inventory-compiler-must-not-execute"
 SOURCES = ("world_generation", "generation_fields", "generation_typed_fields",
-           "generation_spatial", "generation_grammar", "generation_planes")
+           "generation_spatial", "generation_grammar", "generation_planes", "generation_places")
 TESTS = ("world_generation", "world_generation_install", "generation_fields",
          "generation_modifiers", "generation_typed", "generation_typed_integration",
-         "generation_spatial", "generation_grammar", "generation_planes")
+         "generation_spatial", "generation_grammar", "generation_planes", "generation_places")
 SHOWCASES = ("megatruss_station", "seeded_typology_megablock", "metabolist_spine",
              "interlaced_viaduct", "rosework_gatehouse", "interlock_brutalism",
              "suspended_arcology")
@@ -131,7 +131,7 @@ def inspect_commands(text: str, sanitized: bool) -> dict:
             require(not main_tests, "Compilation appears after ordered main tests start")
             require(command.count("-o") == 1 and command[-2] == "-o", "Malformed compiler output")
             output = command[-1]
-            require(output in expected and output not in outputs, "Wrong or duplicate object/binary family")
+            require(output in expected and output not in outputs, "Wrong or duplicate object/binary family: " + output)
             require(command == expected[output], "Compiler flag/source contract changed: " + output)
             require(all(item in outputs for item in command if item.endswith(".o") and item != output),
                     "Link appears before object prerequisite")
@@ -159,7 +159,7 @@ def inspect_commands(text: str, sanitized: bool) -> dict:
             "Missing showcase execution")
     require(district_ran, "Missing district test")
     require(outputs == set(expected), "Missing compilation or link prerequisite")
-    require(main_tests == required_main, "Nine-main-test inventory/order changed")
+    require(main_tests == required_main, "Ordered main test inventory changed")
     return {"compile_link_commands":compile_commands,
             "required_showcase_tests":required_showcases, "ordered_main_tests":main_tests,
             "required_showcase_logs":[f"worldgen-showcase-logs/{Path(binary).name}.log"
@@ -204,7 +204,7 @@ def check(root: Path) -> dict:
         "schema":"cybersand-worldgen-build-inventory-v2", "status":"passed",
         "scope":"forced cold dry-run flags/build/showcase union/ordered main-tail equivalence; no execution",
         "execution_contract":{"showcases":"seven independent phony targets sharing make's build jobserver",
-                              "main_tests":"nine ordered tests after all seven showcases pass",
+                              "main_tests":"ten ordered tests after all seven showcases pass",
                               "ci_jobs":2, "ci_output_sync":"target",
                               "showcase_output":"raw combined files before replay; source/run/attempt/binary header"},
         "source_revision":subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True,

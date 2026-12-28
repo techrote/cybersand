@@ -47,7 +47,7 @@ void descriptors() {
     static_assert(static_cast<unsigned>(Material::CrystalSolution)==161U);
     static_assert(static_cast<unsigned>(Material::WickFibre)==162U);
     static_assert(static_cast<unsigned>(Material::ReactiveFoam)==163U);
-    static_assert(sizeof(Material)==1U);
+    static_assert(sizeof(Material)==2U);
     require(!valid_material(10),"sentinel changed");
     for(auto m:{Material::CrystalSolution,Material::WickFibre,Material::ReactiveFoam}) {
         const auto& d=MaterialRules::descriptor(m);

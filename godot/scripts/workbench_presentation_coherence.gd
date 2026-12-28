@@ -46,7 +46,7 @@ static func patches_preserve_region(region: Rect2i, patches: PackedInt32Array) -
 static func region_is_empty(image: Image, region: Rect2i) -> bool:
 	if image == null or region.size.x <= 0 or region.size.y <= 0 \
 			or not Rect2i(Vector2i.ZERO,image.get_size()).encloses(region) \
-			or image.get_format() not in [Image.FORMAT_R8,Image.FORMAT_RG8]: return false
+			or image.get_format() not in [Image.FORMAT_R8,Image.FORMAT_RG8,Image.FORMAT_RGBA8]: return false
 	var ids := image.get_region(region)
 	ids.convert(Image.FORMAT_R8)
 	return ids.get_data().count(0) == region.get_area()
@@ -104,7 +104,7 @@ static func contact_sweep(start: Transform2D, target: Transform2D, rectangles: A
 		front: Image, back: Image, previous_active: bool, remaining: int, deadline: int) -> Dictionary:
 	var refusal := {"safe":false,"reason":"contact_unproved","scanned":0}
 	if remaining<=0 or Time.get_ticks_usec()>=deadline or rectangles.is_empty() or rectangles.size()>8 \
-			or front==null or front.is_empty() or front.get_format() not in [Image.FORMAT_RG8,Image.FORMAT_R8] \
+			or front==null or front.is_empty() or front.get_format() not in [Image.FORMAT_RG8,Image.FORMAT_R8,Image.FORMAT_RGBA8] \
 			or (previous_active and (back==null or back.get_size()!=front.get_size() or back.get_format()!=front.get_format())) \
 			or not start.is_finite() or not target.is_finite() or not _is_rigid(start) or not _is_rigid(target) \
 			or start.origin.distance_to(target.origin)>MAX_SHIFT_CELLS: return refusal
@@ -393,7 +393,7 @@ static func _assess_motion(bound_pose: Transform2D, live_pose: Transform2D, rect
 			return _refuse("time_budget")
 		var region := Rect2i(first_x,first_y,columns,rows)
 		var region_image: Image = world_pixels.get_region(region)
-		if compose_water and region_image.get_format() in [Image.FORMAT_R8,Image.FORMAT_RG8]:
+		if compose_water and region_image.get_format() in [Image.FORMAT_R8,Image.FORMAT_RG8,Image.FORMAT_RGBA8]:
 			region_image.convert(Image.FORMAT_R8)
 		var bytes: PackedByteArray = region_image.get_data()
 		var water_ids: int = bytes.count(3) if compose_water and region_image.get_format()==Image.FORMAT_R8 else 0
@@ -402,7 +402,7 @@ static func _assess_motion(bound_pose: Transform2D, live_pose: Transform2D, rect
 		if clear and previous_blend_active:
 			if previous_world_pixels != null:
 				region_image = previous_world_pixels.get_region(region)
-				if compose_water and region_image.get_format() in [Image.FORMAT_R8,Image.FORMAT_RG8]:
+				if compose_water and region_image.get_format() in [Image.FORMAT_R8,Image.FORMAT_RG8,Image.FORMAT_RGBA8]:
 					region_image.convert(Image.FORMAT_R8)
 				bytes = region_image.get_data()
 				water_ids = bytes.count(3) if compose_water and region_image.get_format()==Image.FORMAT_R8 else 0
@@ -424,11 +424,11 @@ static func _assess_motion(bound_pose: Transform2D, live_pose: Transform2D, rect
 	# Main supplies the immutable bytes retained once per actual upload. The
 	# independent/legacy API retains local Image reads; it must not copy an
 	# entire World once per actor merely to inspect this bounded footprint.
-	var stride: int = 1 if world_pixels.get_format()==Image.FORMAT_R8 else (2 if world_pixels.get_format()==Image.FORMAT_RG8 else 0)
+	var stride: int = 1 if world_pixels.get_format()==Image.FORMAT_R8 else (2 if world_pixels.get_format()==Image.FORMAT_RG8 else 4 if world_pixels.get_format()==Image.FORMAT_RGBA8 else 0)
 	var old_stride: int = 0
 	if current_material_bytes.is_empty(): stride = 0
 	if previous_blend_active and previous_world_pixels != null:
-		old_stride = 1 if previous_world_pixels.get_format()==Image.FORMAT_R8 else (2 if previous_world_pixels.get_format()==Image.FORMAT_RG8 else 0)
+		old_stride = 1 if previous_world_pixels.get_format()==Image.FORMAT_R8 else (2 if previous_world_pixels.get_format()==Image.FORMAT_RG8 else 4 if previous_world_pixels.get_format()==Image.FORMAT_RGBA8 else 0)
 		if previous_material_bytes.is_empty(): old_stride = 0
 	if (stride > 0 and current_material_bytes.size() != width*height*stride) \
 			or (old_stride > 0 and previous_material_bytes.size() != width*height*old_stride):
@@ -447,12 +447,12 @@ static func _assess_motion(bound_pose: Transform2D, live_pose: Transform2D, rect
 			# covers active crossfade material; the small-patch map is retained
 			# for legacy callers without an image.
 			var cell_index: int = y*width+x
-			var current_id: int = int(current_material_bytes[cell_index*stride]) \
-				if stride > 0 else int(world_pixels.get_pixel(x,y).r8)
+			var current_id: int = (int(current_material_bytes[cell_index*stride]) + (int(current_material_bytes[cell_index*stride+2]) * 256 if stride == 4 else 0)) \
+				if stride > 0 else _sample_id(world_pixels.get_pixel(x,y))
 			var previous_id: int = 0
 			if previous_blend_active:
-				previous_id = int(previous_material_bytes[cell_index*old_stride]) if old_stride > 0 \
-					else (int(previous_world_pixels.get_pixel(x,y).r8) if previous_world_pixels != null \
+				previous_id = (int(previous_material_bytes[cell_index*old_stride]) + (int(previous_material_bytes[cell_index*old_stride+2]) * 256 if old_stride == 4 else 0)) if old_stride > 0 \
+					else (_sample_id(previous_world_pixels.get_pixel(x,y)) if previous_world_pixels != null \
 					else (1 if previous_occupied.has(cell_index) else 0))
 			if current_id == 0 and previous_id == 0: continue
 			# This flag is a presentation composition proof, never empty-space
@@ -475,3 +475,7 @@ static func _assess_motion(bound_pose: Transform2D, live_pose: Transform2D, rect
 	return {"safe":true,"reason":"water_composed_swept_mask" if water_in_scan_bounds else "empty_swept_mask",
 		"scanned":pre_scanned+scanned,"water_in_bounds":water_in_scan_bounds,
 		"steps":steps,"dilation_cells":padding}
+
+
+static func _sample_id(sample: Color) -> int:
+	return sample.r8 | (sample.b8 << 8)

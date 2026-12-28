@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recognize six exact Godot 4.7 generated Strata texture descriptors.
+"""Recognize exact Godot 4.7 descriptors for Strata textures and distant skies.
 
 These files are generated beside committed PNG artwork, never archived as source.
 Only their random resource UID and line endings may vary. The entire remaining
@@ -15,6 +15,15 @@ import subprocess
 
 # path: (committed PNG SHA-256, generated descriptor SHA-256 without its UID)
 DESCRIPTORS = {
+    "godot/data/horizons/basin.png.import": (
+        "95e23c326c7467aa41188f477e0dc644cc07491fc8e6eeae48c3779a90f93372",
+        "06ce793ae5f8ca5b803bd74e72d55d4da384404bc5162f4f619d967e6b458442"),
+    "godot/data/horizons/hollow.png.import": (
+        "7ce4246a1c87f77d9220fccc2d70aaafacd6418c864ec8468bf2593267e1e666",
+        "c557c40ae861eeda607a44e0dcb68ad3b7c502dd103194d4e416552425ae3f4d"),
+    "godot/data/horizons/skyline.png.import": (
+        "06ebdc2f955d9343c90f9c66c60f42537cf581ef370f812c2c0e0154b9ee82ca",
+        "0fd615bd14fc8782c2a24213d1cc98955d751f24e1dac679f520ada89cc53abe"),
     "godot/data/strata2/imports/alpha-cutout.png.import": (
         "452832a18d4b09185ecdc1220d1d0c93e8f447211463fec8c6e6705d07c3627b",
         "6074d60dcef7aa0fdb516ea5c066f6e9461bb91050df914ff6a8ec6f8bea84ca"),

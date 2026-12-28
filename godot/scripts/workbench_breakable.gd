@@ -201,7 +201,7 @@ func _dress() -> void:
 		_button.name = "Breakable"
 		_button.text = "Breakable"
 		_button.focus_mode = Control.FOCUS_NONE
-		_button.tooltip_text = "Everything solid carries its load and can break, on any map. It stays on for the maps you open next. Off restores this map as drawn."
+		_button.tooltip_text = "Everything solid carries its load and can break, on any map. Each curated map offers its own default or your current mode. Off restores this map as drawn."
 		_button.toggled.connect(func(on: bool) -> void: if on != wanted: want(on))
 		wb.workspace_layout.quick_actions.add_child(_button)
 	if _button != null:
@@ -269,7 +269,7 @@ func _build() -> void:
 	_inspect.text = "Supports"
 	_inspect.toggle_mode = true
 	_inspect.focus_mode = Control.FOCUS_NONE
-	_inspect.tooltip_text = "Sample fixed Play cells and outline loose bodies. Toggle off and on for a new comparison."
+	_inspect.tooltip_text = "Sample fixed Play cells and outline loose bodies. Thin marks flag geometry. Use Test copy to see what actually holds. Toggle for a fresh comparison."
 	_inspect.toggled.connect(func(on: bool) -> void:
 		if on and _supports == null:
 			_supports = preload("res://scripts/workbench_support_view.gd").new()

@@ -93,10 +93,32 @@ func return_to_observed_launcher(route: String) -> bool:
 	var worker = desktop.simulation_worker
 	var layout: Node = desktop.shared_workbench.workspace_layout
 	var navigation: Node = root.get_node("FeatureNavigation")
+	# A first desktop launch opens the modal map chooser after installation.
+	await process_frame
+	var chooser: Window = desktop.shared_workbench.playbook
+	if is_instance_valid(chooser) and chooser.visible:
+		chooser.close_requested.emit()
+		await process_frame
+		if not check(not chooser.visible, "closing Playbook returns control to the workspace"): return false
 	if route == "menu":
-		check(layout.workspace_menu.is_visible_in_tree(), "actual Workspace menu is visible")
-		layout.workspace_menu.get_popup().id_pressed.emit(layout.MENU_LAUNCHER)
-		layout.workspace_menu.get_popup().id_pressed.emit(layout.MENU_LAUNCHER)
+		# Compact Desk builds its actions when opened. Resolve the visible item
+		# by label, since saved layouts can move it to a different index.
+		var desk: Node = desktop.shared_workbench.navigator
+		var button: MenuButton = desk.home if desk.compact else layout.workspace_menu
+		if not check(button.is_visible_in_tree() and not button.disabled, "active workspace menu is reachable"): return false
+		button.show_popup()
+		await process_frame
+		var popup := button.get_popup()
+		var item := -1
+		for index in popup.item_count:
+			if popup.get_item_text(index).begins_with("Feature launcher"):
+				item = index
+				break
+		if not check(popup.visible and item >= 0 and not popup.is_item_disabled(item), "Feature launcher is offered in the open menu"): return false
+		var action := popup.get_item_id(item)
+		popup.hide()
+		popup.id_pressed.emit(action)
+		popup.id_pressed.emit(action)
 	else:
 		var event := InputEventKey.new()
 		event.keycode = KEY_F2

@@ -5,6 +5,8 @@ const MAX_CAPTURE_CELLS := 262144
 const MAX_CONTEXT_BYTES := 24576
 const MAX_DECISIONS := 8
 const GRID_SIDE := 16
+const MATERIAL_COUNT := preload("res://scripts/microscenario_contract.gd").MATERIAL_COUNT
+const Finish = preload("res://scripts/material_finish.gd")
 const SOURCE_POLICY := [0,58]
 const Knowledge = preload("res://scripts/art_knowledge_context.gd")
 
@@ -44,8 +46,8 @@ static func policy_error(policy: Dictionary) -> String:
 		return "Select between one and 32 permitted material IDs."
 	var seen := {}
 	for id: Variant in allowed:
-		if not id is int or id < 0 or id > 255 or seen.has(id):
-			return "The permitted palette must contain distinct native byte IDs."
+		if not id is int or id < 0 or id >= MATERIAL_COUNT or seen.has(id):
+			return "The permitted palette must contain distinct native material IDs."
 		seen[id] = true
 	if not policy.get("include_native_summary",true) is bool:
 		return "Native summary inclusion must be an owner boolean."
@@ -107,11 +109,11 @@ static func build(capture: Dictionary, policy: Dictionary, decisions: Array = []
 		return {"ok":false,"error":"The complete native material plane is required within the capture budget."}
 	var validation_usec := Time.get_ticks_usec()-started
 	var scan_started := Time.get_ticks_usec()
-	# The byte domain is fixed, so avoid a Variant dictionary and repeated
+	# The material catalogue is bounded, so avoid a Variant dictionary and repeated
 	# coordinate divisions for every captured cell. These are exact counts,
 	# including Empty cells and zero-population bins in narrow regions.
 	var histogram := PackedInt32Array()
-	histogram.resize(256)
+	histogram.resize(MATERIAL_COUNT)
 	histogram.fill(0)
 	var x_offsets := PackedInt32Array()
 	x_offsets.resize(region.size.x)
@@ -140,17 +142,19 @@ static func build(capture: Dictionary, policy: Dictionary, decisions: Array = []
 		var row_base := mini(GRID_SIDE-1,y*GRID_SIDE/region.size.y)*GRID_SIDE*3
 		var start := y*region.size.x
 		for x: int in region.size.x:
-			var id: int = materials[start+x]
-			if id < 0 or id > 255: return {"ok":false,"error":"Native material ID lies outside the supported byte domain."}
+			var paint: int = materials[start+x]
+			var id: int = Finish.material_of(paint)
+			if id >= MATERIAL_COUNT or not Finish.valid_value(paint):
+				return {"ok":false,"error":"Invalid material ID or finish in the native observation."}
 			histogram[id] += 1
 			if id == 0: continue
 			var bucket := row_base+x_offsets[x]
 			coarse[bucket+1] += 1
-			if id != 58: coarse[bucket+2] -= 1
+			if paint != 58: coarse[bucket+2] -= 1
 	var scan_usec := Time.get_ticks_usec()-scan_started
 	var material_rows: Array = []
 	var names: Dictionary = policy.get("material_names",{})
-	for id: int in 256:
+	for id: int in MATERIAL_COUNT:
 		if histogram[id] == 0: continue
 		material_rows.append({"id":id,"name":str(names.get(id,"material "+str(id))).left(80),
 			"cells":int(histogram[id])})
@@ -173,7 +177,7 @@ static func build(capture: Dictionary, policy: Dictionary, decisions: Array = []
 		for column: int in sample_columns:
 			var x := mini(region.size.x-1,(2*column+1)*region.size.x/(2*sample_columns))
 			var at := y*region.size.x+x
-			samples.append([region.position.x+x,region.position.y+y,materials[at]])
+			samples.append([region.position.x+x,region.position.y+y,Finish.material_of(materials[at])])
 	var sampling := {"method":"stratified-bin-centers-v1","columns":sample_columns,"rows":sample_rows,
 		"maximum_samples":32,"coverage":"Only these observed cells are sampled; no unsampled cell identity is inferred."}
 	var memory: Array = []
@@ -210,7 +214,7 @@ static func build(capture: Dictionary, policy: Dictionary, decisions: Array = []
 	model.knowledge = Knowledge.select(str(policy.get("objective",""))+" "+str(policy.get("style","")),bool(policy.get("include_knowledge",true)))
 	var knowledge_usec := Time.get_ticks_usec()-knowledge_started
 	model.tool_state = {"tool":str(policy.get("tool","Unspecified by host")).left(64)}
-	if policy.get("tool_material") is int and int(policy.tool_material) >= 0 and int(policy.tool_material) <= 255:
+	if policy.get("tool_material") is int and int(policy.tool_material) >= 0 and int(policy.tool_material) < MATERIAL_COUNT:
 		model.tool_state.material_id = int(policy.tool_material)
 	var json_started := Time.get_ticks_usec()
 	var body := JSON.stringify(model)

@@ -49,10 +49,15 @@ void installation_matches_existing_world_semantics() {
     cells[1] = Material::Water;
     cells[2] = Material::Fire;
     cells[3] = Material::Sand;
+    cells[4] = Material::SandCast;
+    cells[5] = Material::BoilerScale;
     cells[255] = Material::NeonCyan;
     const ChunkCoord coord{-1, 1};
     require(generated.install_generated_chunk(coord, cells) == ChunkInstallOutcome::Installed,
             "new signed-coordinate chunk must install");
+    require(generated.stored_material(-12,16) == Material::SandCast &&
+            generated.stored_material(-11,16) == Material::BoilerScale,
+            "generated IDs 255 and 256 survive installation");
     reference.reserve_region({-16, 16, 16, 16});
     for (std::size_t index = 0; index < cells.size(); ++index) {
         reference.set(-16 + static_cast<std::int64_t>(index % 16),
@@ -105,9 +110,9 @@ void malformed_payloads_have_no_partial_effect() {
     world.set(-1, -1, Material::Copper);
     const auto before = world.state_hash();
     const auto count = world.chunk_count();
-    auto cells = payload(Material::GraniteBlock);
+    auto cells = payload(Material::BoilerScale);
     // 10 is reserved; kMaterialDefinitions.size() is the first ID past the catalogue.
-    for (const auto invalid : {10, static_cast<int>(cybersand::kMaterialDefinitions.size()), 255}) {
+    for (const auto invalid : {10, static_cast<int>(cybersand::kMaterialDefinitions.size()), 65535}) {
         cells.back() = static_cast<Material>(invalid);
         require(world.install_generated_chunk({0, 0}, cells) == ChunkInstallOutcome::InvalidPayload,
                 "invalid final material must reject the complete chunk");

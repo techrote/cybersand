@@ -323,7 +323,7 @@ func enable() -> Dictionary:
 	# The authored picture, before admission takes floating members out of it.
 	if _overlay != null and host.image != null and host.image.get_size() == extent:
 		var start: Image = host.image.duplicate()
-		start.convert(Image.FORMAT_R8)
+		start.convert(Image.FORMAT_RGBA8)
 		_overlay.layer.adopt_start(acquired.world,extent,start.get_data())
 	if acquired.world.has_method("object_shard_drawing_stands"): acquired.world.object_shard_drawing_stands(drawing_stands)
 	material = MaterialComponent.new()
@@ -455,11 +455,18 @@ func physics_tick() -> void:
 		# A long frame owes several physics ticks at once. Waiting in the second for
 		# the World step the first began would leave nothing to draw beside.
 		var waits := _waits_for_the_world()
+		# During a heavy observer collapse, a turn can span several physics
+		# callbacks. Offer one more draw if we would otherwise block on
+		# the first frame after submission. A ready interval is collected
+		# immediately. The following frame joins even a slow worker.
+		if waits and _nobody_drives() and _walls != null and _walls.owns_sections() \
+				and _pending_frame+1 == Engine.get_process_frames() \
+				and _turn_cost > 2000.0 / Engine.physics_ticks_per_second:
+			waits = false
 		if waits and (turns_a_frame <= 1 or not _nobody_drives()) and _pending_frame == Engine.get_process_frames() and DisplayServer.get_name() != "headless":
 			throttled_callbacks += 1
 			return
-		# The World step is the only thing this turn waits for, and it is nearly
-		# done: waiting costs less than drawing the same turn again.
+		# Retain the ordinary wait for pilots, single steps and fast turns.
 		if waits: _finish_turn(material.collect(),false,_pending_started,weakref(self))
 		else: _collect_if_ready()
 		if not active(): return
@@ -683,7 +690,7 @@ func back_walls(on: bool) -> void:
 	_walls = BackWalls.new()
 	_walls.name = "BackWalls"
 	add_child(_walls)
-	if not _walls.begin(bench,material._world):
+	if not _walls.begin(bench,material._world,_overlay.layer if is_instance_valid(_overlay) else null):
 		_walls.queue_free()
 		_walls = null
 
@@ -725,9 +732,11 @@ func _hold(reason: String) -> void:
 
 func _refresh_presentation() -> void:
 	if material == null or _overlay == null: return
-	var rows: Array = material.presentation_bodies()
+	var rows: Array = material._drawing_rows(_overlay.appearance.is_valid())
 	_overlay.selected_id = selected_id
 	_overlay.publish(rows,completed_intervals)
+	if _walls != null and _walls.owns_sections():
+		_walls.publish_sections(rows,material._frame.get("shards",[]),completed_intervals)
 	_presentation_dirty = false
 
 func inspect(cell: Vector2i) -> Dictionary:

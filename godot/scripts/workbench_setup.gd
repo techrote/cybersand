@@ -39,6 +39,8 @@ const ROUTE_ACTIONS := ["mark","pause","pilot","release","together","board","car
 const ROUTE_KEYS := ["label","actor","region","action","target"]
 # Survey goals travel with the start. Live samples and pass/fail do not.
 const SURVEYS := "surveys"
+# Optional: the GEN Places recipe this canvas was made from, so the land can be continued. The cells are the start, not this.
+const GEN_PLACES := "gen_places"
 const MAX_SURVEYS := 16
 const MAX_SURVEY_SIDE := 2048 # PAINT's native capture rectangle limit.
 const MAX_SURVEY_CELLS := 65536
@@ -102,7 +104,7 @@ const LOOKS_KEY := "material_looks"
 
 static func stamp_looks(setup: Dictionary, dressed_plane: bool = false) -> void:
 	setup.erase(LOOKS_KEY)
-	if dressed_plane or setup.edits.any(func(stamp: Array) -> bool: return int(stamp[-1]) > 255):
+	if dressed_plane or setup.edits.any(func(stamp: Array) -> bool: return CyberMaterialFinish.finish_of(int(stamp[-1])) != 0):
 		setup[LOOKS_KEY] = CyberMaterialFinish.VERSION
 const SMOKE := 4
 const FIRE := 6
@@ -645,7 +647,7 @@ static var _extra_stamp_materials: Dictionary = {}
 
 static func _stamp_material(value: Variant) -> bool:
 	# A stamp may carry an authored look above its material ID (material_finish.gd).
-	if not _integer(value,0,65535) or not CyberMaterialFinish.valid_value(int(value)): return false
+	if not _integer(value,0,0xffffff) or not CyberMaterialFinish.valid_value(int(value)): return false
 	value = CyberMaterialFinish.material_of(int(value))
 	if _material(value) or int(value) in STAGED_MATERIALS: return true
 	var id := int(value)
@@ -816,11 +818,78 @@ static func _route_error(events: Variant, actors: Array, size: Vector2i, surveys
 		elif row.target != 0: return prefix+"This action has no target."
 	return ""
 
+const GEN_SURFACES := ["Bond","Pipe","Glass","Bank","Liner"]
+const GEN_PATH_POINTS := 4096
+
+
+static func _gen_path_valid(path: Variant, size: Vector2i) -> bool:
+	if not path is Array or path.is_empty() or path.size() > GEN_PATH_POINTS: return false
+	for point: Variant in path:
+		if not point is Array or point.size() != 2 or not _integer(point[0],0,size.x-1) or not _integer(point[1],0,size.y-1): return false
+	return true
+
+
+# Accepted pixels live in edits or in the baseline. The optional record only
+# identifies a bounded mask and the pixels still eligible for a future proposal.
+static func canonical_gen_regions(regions: Array) -> void:
+	for spec: Dictionary in regions:
+		for key: String in ["version","radius","seed"]: spec[key] = int(spec[key])
+		for key: String in ["path","locks","owned","pins","omit"]:
+			if not spec.has(key): continue
+			for index: int in spec[key].size(): spec[key][index] = Array(PackedInt32Array(spec[key][index]))
+		for stroke: Dictionary in spec.get("passes",[]):
+			stroke.radius = int(stroke.radius)
+			for i: int in stroke.path.size(): stroke.path[i] = Array(PackedInt32Array(stroke.path[i]))
+
+
+static func _gen_regions_valid(regions: Variant, size: Vector2i, plane := "play") -> bool:
+	if not regions is Array or regions.is_empty(): return false
+	for row: Variant in regions:
+		if not row is Dictionary: return false
+		var keys := ["version","plane","recipe","path","radius","seed","locks","owned"]
+		if row.has("pins"): keys.append("pins")
+		if row.has("passes"): keys.append("passes")
+		if row.has("omit"):
+			if row.get("recipe") == "Deck" or not row.omit is Array or row.omit.is_empty(): return false
+			for box: Variant in row.omit:
+				if not valid_finish_region(box,size): return false
+			keys.append("omit")
+		var low := 0 if row.get("version")==2 else 1
+		if not _keys(row,keys) \
+				or not _integer(row.version,1,2) or row.plane != plane or (row.recipe not in GEN_SURFACES and (plane != "play" or row.recipe != "Deck")) \
+				or not _integer(row.radius,low,24) or not _integer(row.seed,0,1000000) or not _gen_path_valid(row.path,size) \
+				or not row.locks is Array or not row.owned is Array or row.owned.is_empty(): return false
+		if row.has("passes"):
+			if row.recipe == "Deck" or not row.passes is Array or row.passes.is_empty(): return false
+			var count: int = row.path.size()
+			for stroke: Variant in row.passes:
+				if not stroke is Dictionary or not _keys(stroke,["path","radius"]) or not _integer(stroke.radius,low,24) or not _gen_path_valid(stroke.path,size): return false
+				count += stroke.path.size()
+				if count > GEN_PATH_POINTS: return false
+		if row.has("pins"):
+			if row.recipe != "Deck" or not row.pins is Array or row.pins.size() != 2: return false
+			for pin: Variant in row.pins:
+				if not pin is Array or pin.size() != 2 or not _integer(pin[0],0,size.x-1) or not _integer(pin[1],0,size.y-1): return false
+		for box: Variant in row.locks:
+			if not valid_finish_region(box,size): return false
+		if not _stamps_valid(row.owned,size,true): return false
+		var work := 0
+		for item: Array in row.owned:
+			if item.size() != 5 or int(item[4]) == 0: return false
+			work += int(item[2])*int(item[3])
+			if work > (262144 if plane == "play" else 16384): return false
+	return true
+
+
 static func validate(value: Variant, check_starting_paint: bool = true) -> String:
 	if not value is Dictionary or not _keys(value,ROOT_KEYS + (["start_pilot"] if value.has("start_pilot") else []) + ([EQUIPMENT_KEY] if value.has(EQUIPMENT_KEY) else []) + ([LOOKS_KEY] if value.has(LOOKS_KEY) else []) \
 			+ ([FINISH_REGION] if value.has(FINISH_REGION) else []) \
 			+ ([ROUTE_EVENTS] if value.has(ROUTE_EVENTS) else []) \
 			+ ([SURVEYS] if value.has(SURVEYS) else []) \
+			+ ([GEN_PLACES] if value.has(GEN_PLACES) else []) \
+			+ (["paint_context"] if value.has("paint_context") else []) \
+			+ (["art_receipts"] if value.has("art_receipts") else []) \
+			+ (["gen_regions"] if value.has("gen_regions") else []) \
 			+ (["sandbox_capacity"] if value.has("sandbox_capacity") else []) \
 			+ ([Pixelboats.KEY] if value.has(Pixelboats.KEY) else []) \
 			+ (["ambient_authoring"] if value.has("ambient_authoring") else []) + (["pixelflyers_environment"] if value.has("pixelflyers_environment") else []) \
@@ -836,8 +905,17 @@ static func validate(value: Variant, check_starting_paint: bool = true) -> Strin
 		return "The authored canvas exceeds the 8,388,608-cell construction budget."
 	var size := extent_of(value)
 	if not CanvasLimits.valid(size): return CanvasLimits.error(size)
+	if value.has("paint_context") and not preload("res://scripts/workbench_paint_context.gd").valid(value.paint_context,size):
+		return "Invalid PAINT choices, selection or camera."
+	if value.has("art_receipts") and not preload("res://scripts/workbench_art_record.gd").valid(value.art_receipts,size):
+		return "Invalid art review source, region or decision."
+	if value.has("gen_regions") and not _gen_regions_valid(value.gen_regions,size):
+		return "Invalid GEN brush mask, lock or provenance. The start is unchanged."
 	if value.has(FINISH_REGION) and not valid_finish_region(value[FINISH_REGION],size):
 		return "Finish region must be a non-empty rectangle of whole cells inside the canvas."
+	if value.has(GEN_PLACES):
+		var plan_error: String = load("res://scripts/gen_places.gd").problem(value[GEN_PLACES],size)
+		if not plan_error.is_empty(): return plan_error
 	if value.has(SURVEYS):
 		var surveys: Variant = value[SURVEYS]
 		if not surveys is Array or surveys.is_empty() or surveys.size() > MAX_SURVEYS:
@@ -1118,6 +1196,84 @@ static func _path(label: String) -> String:
 			return ""
 	return DIRECTORY + "/setup-" + label + ".json"
 
+# Version the transported paint, not the live actor/terrain document. Unmarked
+# files used eight bits each for material and finish. IDs such as 256 have
+# different meanings in these two encodings, so never infer a version by value.
+const PAINT_VERSION := 2
+
+# Sorting a whole start recursively would reorder a Places catalogue. Later declarations may extend earlier ones.
+static func sort_save_keys(setup: Dictionary) -> bool:
+	return not setup.get(GEN_PLACES,{}).get("places",{}).has("catalogue")
+
+
+static func for_save(setup: Dictionary) -> Dictionary:
+	return setup.merged({"paint_version":PAINT_VERSION})
+
+
+# Only call on private decoded data. Convert an old box or disc before ordinary
+# validation, without narrowing malformed JSON floats or silently clearing bits.
+static func upgrade_stamps(rows: Variant) -> bool:
+	if not rows is Array: return false
+	for row: Variant in rows:
+		if not row is Array or row.size() not in [4,5] or not _integer(row[-1],0,65535): return false
+		var old := int(row[-1])
+		if (old & 255) > 253: return false
+		row[-1] = CyberMaterialFinish.from_legacy(old)
+	return true
+
+
+static func upgrade_regions(regions: Variant) -> bool:
+	if not regions is Array: return false
+	for region: Variant in regions:
+		if not region is Dictionary or not upgrade_stamps(region.get("owned")): return false
+	return true
+
+
+# A liquid policy names the material catalogue it was written against, and the
+# native decoder refuses any other: strictly, and it stays that way. Catalogues
+# that only gained solid stock have the same sixteen liquids, families and
+# variants, so an authored start from one of these builds means today exactly
+# what it meant then. Renew the name on the parsed copy; every assignment and
+# parameter after it is still validated natively. Never add a build here whose
+# liquid rows (kLiquidRows) differ. Runtime packets do not come this way.
+# Materials in the catalogue: catalogue digest + capability digest.
+const SAME_LIQUIDS := {
+	167:"762f1f670e865afb14fbe1bb3d39a6d2a3935b66c4748f5845ee124d576de9b8ed3dfdf861a2ab721bb329851eac2dbd1a9f88b0d2097b87beeaeab2e7368c14",
+	186:"44002c6d34f00228158d7b20bf39b7770c460d1ece62ab598a2fc085ff746cfa3b25b913130802fa005eb33db1cd9c8a15d1cddb7d14f995886b3bbf5f9c0216",
+	198:"ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257dc957ecf90e193e0ca861a52290630c7bcbdebf74f0bbe7d240f00ac8d3a02f92",
+	235:"008bbca36b6a1276b3835f2ce86786931c811ccd8f227cabe7c130960e2f335d8954ae3b85006c07509ba7caa6f264bb62449e5c0865f920da17d2e2265f1d43",
+	238:"12b73b66d44dfd357e94b12575279341b16d1d778026c84702c5524a3697d633d691892f5608600b276b21d26ccd279b12b1e8a2db4a4782df65d7f134a7602f",
+	255:"c0f86e7e9efebaee3f1fc95fae69e6542b0f948f5a5f9f098123e3f41614b2e0bcfcac9e516cfeaaa6694f4b622b787fdb2d67b35e2932f8a85f45e7e53df911",
+	302:"f84fe7e74557d002237092e3c89a97e789613df2ed8001b7c89854b48d6cf83f8f36add3c885184f4fc65eef733b324c25714b71a8133283d52122e200c54b4c",
+	310:"1923708b3f19322650cc3786108a0329da35e7c387a25253052775d3608d4e26f9492991b9feb9fa523d9c9508b892faa8d25fce344acb533581745c5f15d976",
+}
+
+static func renew_liquids(policy: Variant) -> void:
+	if not policy is Array or policy.size() < 19 or not ClassDB.class_exists(&"CyberDemoBridge"): return
+	var named := ""
+	for i: int in range(3,19):
+		if not _integer(policy[i],-2147483648,2147483647): return
+		named += "%08x" % (int(policy[i]) & 0xffffffff)
+	if named not in SAME_LIQUIDS.values(): return
+	var now: PackedInt32Array = ClassDB.instantiate(&"CyberDemoBridge").default_liquid_policy()
+	for i: int in range(3,19): policy[i] = now[i]
+
+
+# At every file boundary, consume the discriminator once on the parsed copy.
+# Only paint values carry finishes. Source selectors, art part IDs and actor
+# metadata already contain material IDs and retain their original meanings.
+static func decode_start(setup: Variant) -> String:
+	if not setup is Dictionary: return "Missing starting setup."
+	if setup.has("paint_version"):
+		if not _integer(setup.paint_version,PAINT_VERSION,PAINT_VERSION):
+			return "Unsupported starting paint encoding."
+		setup.erase("paint_version")
+	elif not upgrade_stamps(setup.get("edits")) or not upgrade_regions(setup.get("gen_regions",[])):
+		return "Invalid legacy paint data."
+	renew_liquids(setup.get("liquid_policy"))
+	return validate(setup)
+
+
 static func write_named(label: String, setup: Dictionary) -> String:
 	var path := _path(label)
 	if path.is_empty():
@@ -1126,7 +1282,7 @@ static func write_named(label: String, setup: Dictionary) -> String:
 	if not error.is_empty():
 		return error
 	# Preserve fractional authored placement through ordinary Save and fresh reopen.
-	var content := JSON.stringify(setup, "", true, true)
+	var content := JSON.stringify(for_save(setup), "", sort_save_keys(setup), true)
 	if content.to_utf8_buffer().size() > BYTE_LIMIT:
 		return "Setup exceeds the file budget."
 	if DirAccess.make_dir_recursive_absolute(DIRECTORY) != OK:
@@ -1180,7 +1336,7 @@ static func read_path(path: String) -> Dictionary:
 	var parser := JSON.new()
 	if parser.parse(file.get_as_text()) != OK:
 		return {"error":"Invalid setup JSON at line %d." % parser.get_error_line()}
-	var reason := validate(parser.data)
+	var reason := decode_start(parser.data)
 	if not reason.is_empty(): return {"error":reason}
 	return {"setup":canonical_start(parser.data)}
 
@@ -1194,6 +1350,10 @@ static func canonical_start(setup_data: Dictionary) -> Dictionary:
 		setup_data[key] = Array(PackedInt32Array(setup_data[key]))
 	if setup_data.has("start_pilot"): setup_data.start_pilot = int(setup_data.start_pilot)
 	canonical_route_numbers(setup_data)
+	if setup_data.has(GEN_PLACES): setup_data[GEN_PLACES] = load("res://scripts/gen_places.gd").canonical(setup_data[GEN_PLACES])
+	for receipt: Dictionary in setup_data.get("art_receipts",[]):
+		preload("res://scripts/workbench_art_record.gd").canonical(receipt)
+	canonical_gen_regions(setup_data.get("gen_regions",[]))
 	for row: Dictionary in setup_data.get(SURVEYS,[]):
 		for key: String in ["material","change","ink"]: row[key] = int(row[key])
 		for key: String in ["region","gate"]: row[key] = Array(PackedInt32Array(row[key]))

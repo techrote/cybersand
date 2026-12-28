@@ -5,6 +5,7 @@ extends SceneTree
 # CYBERSAND_EXPLORE_REOPEN=1 to prove persistent map reconstruction.
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Store = preload("res://scripts/workbench_generated_map.gd")
+const Prepared = preload("res://tests/support/prepared_material_plane.gd")
 const Watchdogs = preload("res://tests/support/ci_execution_policy.gd")
 var host: Control
 var panel: Control
@@ -62,12 +63,15 @@ func compare_materials(expected: PackedByteArray, width: int, height: int, label
 	if not require(host.image.get_width()==width and host.image.get_height()==height,
 			label + " world render dimensions"): return
 	var actual: PackedByteArray = host.image.get_data()
-	var stride := 2 if host.image.get_format()==Image.FORMAT_RG8 else 1
-	if not require(actual.size() >= expected.size()*stride,label+" rendered buffer size"): return
+	var format: int = host.image.get_format()
+	var stride := 4 if format==Image.FORMAT_RGBA8 else 2 if format==Image.FORMAT_RG8 else 1 if format==Image.FORMAT_R8 else 0
+	if not require(stride>0 and expected.size()==width*height and actual.size()==expected.size()*stride,
+			label+" complete native render plane"): return
 	var different := 0
 	var display_water_coverage := 0
 	for i: int in expected.size():
 		var id: int = int(actual[i*stride])
+		if stride==4: id |= int(actual[i*stride+2]) << 8
 		if expected[i]==3 and id in [0,3]:
 			if id==0: display_water_coverage += 1
 			continue
@@ -80,7 +84,7 @@ func compare_materials(expected: PackedByteArray, width: int, height: int, label
 func authoritative_cells(expected: PackedByteArray, baseline_sha: String, label: String) -> void:
 	var receipt: Dictionary = host.tower_context.get("liquid_construction_receipt",{})
 	require(not receipt.is_empty(),label+" native prepared-owner receipt exists")
-	require(str(receipt.get("generated_prepared_material_sha256",""))==Store.digest(expected),
+	require(str(receipt.get("generated_prepared_material_sha256",""))==Store.digest(Prepared.encode(expected)),
 		label+" exact native stored-material digest before first tick")
 	require(str(receipt.get("generated_source_sha256",""))==baseline_sha,
 		label+" generator material fingerprint independently preserved")

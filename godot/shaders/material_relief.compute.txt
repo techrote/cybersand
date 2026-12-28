@@ -10,7 +10,7 @@ layout(set = 0, binding = 2) uniform sampler2D look_lut;
 layout(set = 0, binding = 3) uniform sampler2D shading;     // five texels a material, see material_shading.gd
 layout(set = 0, binding = 4, rgba16f) uniform image2D cue;  // xy slope, z: thinness, depth or density, w kind (0.97: use the drawn picture for relief)
 layout(set = 0, binding = 5, rgba16f) uniform image2D lit;  // rgb light arriving, a: 0 lit by others .. 1 shines by itself (0.76..1 carries its flicker), 0.5 vista
-layout(set = 0, binding = 6, rgba16f) uniform image2D way;  // xyz direction it mostly comes from, a (material, + 256 on the dressing) / 255
+layout(set = 0, binding = 6, rgba32f) uniform image2D way;  // xyz direction it mostly comes from, a exact stock ID, negative on dressing
 layout(set = 0, binding = 7, rgba16f) uniform image2D tile_colour; // world-anchored, one per 16 x 16 cells
 layout(set = 0, binding = 8, rgba16f) uniform image2D tile_place;  // xy centre inside the tile, z strength
 layout(set = 0, binding = 9) uniform sampler2D dress_cells;  // the dressing plane, on the Play grid but for its parallax, see Push.dress
@@ -137,23 +137,23 @@ bool is_leaf(float k) { return k > 0.92 && k < 0.98; }
 // One back-wall cell, in the wall's own coordinates; y is 2, or 3 where the wall is open.
 ivec4 behind(ivec2 q) {
 	if (any(lessThan(q, ivec2(0))) || any(greaterThanEqual(q, push.world))) return ivec4(0, 3, 0, 0);
-	vec2 c = texelFetch(wall_cells, q, 0).rg; int m = byte_of(c.r), look = 0; if (m == 0) return ivec4(0, 3, 0, 0);
+	vec3 c = texelFetch(wall_cells, q, 0).rgb; int m = (byte_of(c.r) | (byte_of(c.b) << 8)), look = 0; if (m == 0) return ivec4(0, 3, 0, 0);
 	if (on(16)) look = byte_of(texelFetch(wall_looks, q, 0).r); return ivec4(m, 2, look != 0 ? look : m >= 198 ? m : 0, byte_of(c.g));
 }
 // The front-most cell on the Play grid: x material, y plane (0 Play, 1 dressing, 2 neither), z look row, w condition
 ivec4 front(ivec2 p) {
 	p = clamp(p, ivec2(0), push.world - 1);
-	vec2 c = texelFetch(cells, p, 0).rg; int m = byte_of(c.r), look = 0;
+	vec3 c = texelFetch(cells, p, 0).rgb; int m = (byte_of(c.r) | (byte_of(c.b) << 8)), look = 0;
 	if (m != 0) { if (on(1)) look = byte_of(texelFetch(looks, p, 0).r); return ivec4(m, 0, look != 0 ? look : m >= 198 ? m : 0, byte_of(c.g)); }
 	ivec2 q = p - push.dress;
 	if (on(2) && all(greaterThanEqual(q, ivec2(0))) && all(lessThan(q, push.world))) {
-		c = texelFetch(dress_cells, q, 0).rg; m = byte_of(c.r);
+		c = texelFetch(dress_cells, q, 0).rgb; m = (byte_of(c.r) | (byte_of(c.b) << 8));
 		if (m != 0) { if (on(4)) look = byte_of(texelFetch(dress_looks, q, 0).r); return ivec4(m, 1, look != 0 ? look : m >= 198 ? m : 0, byte_of(c.g)); }
 	}
 	return ivec4(0, 2, 0, 0);
 }
 ivec4 cell_of(ivec2 p, bool back) { return back ? behind(p) : front(p); }
-int play_at(ivec2 p) { return byte_of(texelFetch(cells, clamp(p, ivec2(0), push.world - 1), 0).r); }
+int play_at(ivec2 p) { vec3 c = texelFetch(cells, clamp(p, ivec2(0), push.world - 1), 0).rgb; return byte_of(c.r) | (byte_of(c.b) << 8); }
 ivec2 carried = ivec2(0);                                  // what is drawn on the dressing stays on it when that slides
 float height_at(ivec2 p, int row, vec4 surface) { return look_surface(int(surface.x + 0.5), vec2(p - carried), surface.y, surface.w) * surface.z; }
 
@@ -379,7 +379,7 @@ void light_stage(ivec2 at) {
 		imageStore(lit, at, vec4(sum, clamp(cast_, 0.0, 1.0))); imageStore(way, at, vec4(weight > 0.0001 ? from / weight : vec3(0.0, 0.0, 1.0), 0.0)); return;
 	}
 	imageStore(lit, at, vec4(sum, f.y == 2 ? 0.5 : abs(self - 0.5) < 0.004 ? 0.51 : self));
-	imageStore(way, at, vec4(weight > 0.0001 ? from / weight : vec3(0.0, 0.0, 1.0), float(f.x + (f.y == 1 ? 256 : 0)) / 255.0));      // 256 more on the dressing
+	imageStore(way, at, vec4(weight > 0.0001 ? from / weight : vec3(0.0, 0.0, 1.0), float(f.y == 1 ? -f.x-1 : f.x)));
 }
 void main() {
 	ivec2 at = ivec2(gl_GlobalInvocationID.xy);

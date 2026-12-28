@@ -12,7 +12,11 @@ uniform float strength = 1.0;
 varying vec2 place;
 varying flat vec4 shape;                     // half size, 1 round / 0 box / 2 landing mark, turn or height above the floor
 varying flat vec2 centre;
-int cell_id(ivec2 c) { return c.x < 0 || c.y < 0 || c.x >= int(world_size.x) || c.y >= int(world_size.y) ? 0 : int(texelFetch(cells, c, 0).r * 255.0 + 0.5); }
+int cell_id(ivec2 c) {                       // red holds the low byte of the ID, blue the high one
+	if (c.x < 0 || c.y < 0 || c.x >= int(world_size.x) || c.y >= int(world_size.y)) return 0;
+	vec4 v = texelFetch(cells, c, 0);
+	return int(v.r * 255.0 + 0.5) | int(v.b * 255.0 + 0.5) << 8;
+}
 bool built(ivec2 c) { int id = cell_id(c); return id != 0 && texelFetch(shading, ivec2(id, 0), 0).a > 0.6; }
 void vertex() {
 	shape = COLOR; centre = UV; place = world_origin + VERTEX * view_size / overlay_size;

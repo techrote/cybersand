@@ -134,7 +134,7 @@ static func write_named(label: String, setup: Dictionary, packet: Dictionary) ->
 		return "Generated-map material size mismatch."
 	if digest(packet.cells) != meta.sha256:
 		return "Generated-map material bytes changed since generation."
-	var body := JSON.stringify({"format":FORMAT,"version":1,"generation":meta,"starting_setup":setup})
+	var body := JSON.stringify({"format":FORMAT,"version":1,"generation":meta,"starting_setup":Setup.for_save(setup)}, "", Setup.sort_save_keys(setup))
 	if body.to_utf8_buffer().size() > LIMIT: return "Generated-map manifest exceeds 1 MiB."
 	if DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(Setup.DIRECTORY)) != OK:
 		return "Could not create the map directory."
@@ -162,7 +162,7 @@ static func read_path(path: String) -> Dictionary:
 	if entry.size() != 4 or entry.get("version",-1) != 1 or not entry.has_all(["format","version","generation","starting_setup"]):
 		return {"error":"Unsupported generated-map manifest."}
 	var setup: Variant = entry.starting_setup
-	var error: String = Setup.validate(setup)
+	var error: String = Setup.decode_start(setup)
 	if not error.is_empty(): return {"error":error}
 	error = edit_work_error(setup)
 	if not error.is_empty(): return {"error":error}

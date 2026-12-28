@@ -5,7 +5,7 @@ extends RefCounted
 ## picture, rotate history, acknowledge a Step, or grant GPU completion.
 const CompanionScript = preload("res://scripts/vapour_source_certificate.gd")
 const MAX_PIXELS := 4194304
-const MAX_BYTES := 8388608
+const MAX_BYTES := 16777216
 const MAX_TEXTURES := 2
 const ENGINE_SOURCE := "5b4e0cb0fd279832bbdd69fed5354d4e5ad26f88"
 
@@ -33,10 +33,10 @@ static func engine_is_supported() -> bool:
 static func valid_plane(plane: Image) -> bool:
 	if plane == null or plane.get_class() != "Image" or plane.get_script() != null \
 			or plane.is_empty() or plane.has_mipmaps() \
-			or plane.get_format() not in [Image.FORMAT_R8, Image.FORMAT_RG8]: return false
+			or plane.get_format() not in [Image.FORMAT_R8, Image.FORMAT_RG8, Image.FORMAT_RGBA8]: return false
 	var extent := plane.get_size()
 	if extent.x <= 0 or extent.y <= 0 or extent.x > MAX_PIXELS or extent.y > MAX_PIXELS: return false
-	var channels := 1 if plane.get_format() == Image.FORMAT_R8 else 2
+	var channels := 1 if plane.get_format() == Image.FORMAT_R8 else 4 if plane.get_format() == Image.FORMAT_RGBA8 else 2
 	return extent.x * extent.y <= MAX_PIXELS and extent.x * extent.y * channels <= MAX_BYTES
 
 

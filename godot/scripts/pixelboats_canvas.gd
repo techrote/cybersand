@@ -29,6 +29,6 @@ static func id_for(size: Vector2i) -> String:
 static func describe(size: Vector2i) -> Dictionary:
 	var cells := size.x*size.y
 	return {"valid":Limits.valid(size),"extent":size,"label":Limits.label(size),"cell_count":cells,
-		"rgba8_bytes":cells*4,"material_plane_bytes":cells*2,
+		"rgba8_bytes":cells*4,"material_plane_bytes":cells*3,
 		"storage_note":"Native simulation, renderer and checkpoint storage require additional memory.",
 		"simulation_note":"Active physical regions continue to evolve outside the camera."}

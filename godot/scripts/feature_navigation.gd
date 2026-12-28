@@ -14,6 +14,11 @@ var _waiting_for_click := false
 
 
 func _enter_tree() -> void:
+	# A desktop can open a feature scene directly, before the menu has run.
+	# A later scene-driven return must stay on that menu. Leave explicit
+	# command routing to the launcher and navigation's confirmed exits.
+	if OS.get_cmdline_user_args().is_empty() and DisplayServer.get_name() != "headless" and not OS.has_feature("web"):
+		get_tree().scene_changed.connect(_remember_entry, CONNECT_ONE_SHOT)
 	if OS.get_name() != "Windows" or DisplayServer.get_name() == "headless": return
 	var args := OS.get_cmdline_user_args()
 	_waiting_for_click = not args.is_empty() and args[0].begins_with("--workbench-test-child=")
@@ -22,6 +27,12 @@ func _enter_tree() -> void:
 		# Clearing NO_FOCUS only changes the style; it does not activate
 		# an ordinary Windows launch. Native popup menus need a focused owner.
 		get_window().grab_focus.call_deferred()
+
+
+func _remember_entry() -> void:
+	var scene := get_tree().current_scene
+	if scene != null and scene.scene_file_path != LAUNCHER_SCENE:
+		get_tree().set_meta("cybersand_launch_args_consumed",true)
 
 
 func _input(event: InputEvent) -> void:
@@ -131,7 +142,11 @@ func _change_to_launcher(expected_scene_id: int, destination: String = LAUNCHER_
 	if had_feature: tree.remove_meta("cybersand_feature")
 	var error: Error = _request_launcher_scene() if destination == LAUNCHER_SCENE else tree.change_scene_to_file(destination)
 	_launcher_change_pending = false
-	if error == OK: return
+	if error == OK:
+		# F2 can come from a project opened straight on Main, before the
+		# launcher has ever run. A confirmed return is never a fresh boot.
+		if destination == LAUNCHER_SCENE: tree.set_meta("cybersand_launch_args_consumed",true)
+		return
 	if had_feature: tree.set_meta("cybersand_feature",previous_feature)
 	if is_instance_valid(scene) and scene.has_method("workbench_navigation_refused"):
 		scene.workbench_navigation_refused()

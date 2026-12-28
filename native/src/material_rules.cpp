@@ -17,23 +17,23 @@ constexpr auto kPartnerSets = InteractionRules::build_partner_sets();
 constexpr auto kParticipants = InteractionRules::build_participants();
 
 [[nodiscard]] bool may_pair_fast(Material source, Material target) noexcept {
-    const auto s = static_cast<std::uint8_t>(source);
-    const auto t = static_cast<std::uint8_t>(target);
-    return ((kPartnerSets[s][t >> 6U] >> (t & 63U)) & 1U) != 0U;
+    const auto s = static_cast<std::uint16_t>(source);
+    const auto t = static_cast<std::uint16_t>(target);
+    return s < kMaterialCapacity && t < kMaterialCapacity && ((kPartnerSets[s][t >> 6U] >> (t & 63U)) & 1U) != 0U;
 }
 
 // The authored first match of every ordered pair, built once at load from
 // InteractionRules::match_pair_from itself: (rule index + 1), 0 = none.
 // Replaces a linear scan of the rule list for every partner-pair query.
 struct FirstMatchTable {
-    std::array<std::uint8_t, 65536> rule{};
+    std::array<std::uint8_t, kMaterialCapacity * kMaterialCapacity> rule{};
     FirstMatchTable() noexcept {
         static_assert(InteractionRules::pair_rules().size() < 255U, "first-match table index width");
-        for (unsigned s = 0; s < 256U; ++s)
-            for (unsigned t = 0; t < 256U; ++t) {
+        for (unsigned s = 0; s < kMaterialDefinitions.size(); ++s)
+            for (unsigned t = 0; t < kMaterialDefinitions.size(); ++t) {
                 const auto match = InteractionRules::match_pair_from(
                     InteractionRules::pair_rules(), static_cast<Material>(s), static_cast<Material>(t));
-                if (match.matched) rule[s * 256U + t] = static_cast<std::uint8_t>(match.rule_index + 1U);
+                if (match.matched) rule[s * kMaterialCapacity + t] = static_cast<std::uint8_t>(match.rule_index + 1U);
             }
     }
 };
@@ -87,15 +87,15 @@ bool MaterialRules::is_free_leveling_liquid(Material material) noexcept {
 }
 
 bool MaterialRules::is_hard_surface(Material material) noexcept {
-    return material_capability_catalogue::hard_surface(static_cast<std::uint8_t>(material));
+    return material_capability_catalogue::hard_surface(static_cast<std::uint16_t>(material));
 }
 
 bool MaterialRules::supports_granular_load(Material material) noexcept {
-    return material_capability_catalogue::granular_support(static_cast<std::uint8_t>(material));
+    return material_capability_catalogue::granular_support(static_cast<std::uint16_t>(material));
 }
 
 bool MaterialRules::has_pair_reactions(Material material) noexcept {
-    return kParticipants[static_cast<std::uint8_t>(material)];
+    return static_cast<std::size_t>(material) < kParticipants.size() && kParticipants[static_cast<std::size_t>(material)];
 }
 
 std::optional<PairReactionResult> MaterialRules::pair_reaction(
@@ -103,8 +103,8 @@ std::optional<PairReactionResult> MaterialRules::pair_reaction(
     // Equivalent to InteractionRules::resolve_pair: the partner-set rejection,
     // then the authored first-match scan.
     if (!may_pair_fast(source, target)) return std::nullopt;
-    const auto entry = kFirstMatch.rule[static_cast<std::size_t>(static_cast<std::uint8_t>(source)) * 256U +
-                                        static_cast<std::uint8_t>(target)];
+    const auto entry = kFirstMatch.rule[static_cast<std::size_t>(static_cast<std::uint16_t>(source)) * kMaterialCapacity +
+                                        static_cast<std::uint16_t>(target)];
     if (entry == 0U) return std::nullopt;
     // resolve_pair_from's selection and product orientation for that rule.
     const auto index = static_cast<std::size_t>(entry - 1U);

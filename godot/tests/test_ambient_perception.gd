@@ -172,7 +172,10 @@ func patches_and_identity() -> void:
 		"noninteger radius refused")
 	check(not sensor.observe(view(), [{"material_id":NAN,"radius_cells":50}], context()).materials.available,
 		"nonfinite material ID refused")
-	for unknown: int in [0,10,132,253]:
+	for admitted: int in [132,253,255,256,317]:
+		check(sensor.observe(view(), [{"material_id":admitted,"radius_cells":50}], context()).materials.available,
+			"allocated material can be requested: "+str(admitted))
+	for unknown: int in [0,10,318,65535]:
 		check(not sensor.observe(view(), [{"material_id":unknown,"radius_cells":50}], context()).materials.available,
 			"empty, reserved or unknown accepted-catalogue material ID refused: "+str(unknown))
 	var newest := publication(extent,{},7,4)

@@ -2,6 +2,8 @@
 
 CyberSand is a pixel-world sandbox for painting, simulating and exploring artificial worlds. Build a landscape out of materials, add water or machinery, then play inside it and see how it behaves. The Shared Workbench brings editing and simulation together: pause, change the world and resume without opening a separate editor.
 
+**Material District draft** · [Repair Kiln Annex, sort cargo in Stockworks, try 72 new materials and 45 finishes, or edit a map with the GEN brush and Parts + art](docs/operations/material-district.md). This branch needs the [matching native build](docs/operations/local-build-and-validation.md). The older evaluator linked below predates the district.
+
 [Getting started](docs/operations/getting-started-and-advanced-features.md) · [Windows evaluator](https://github.com/techrote/cybersand/actions/runs/49456423887/artifacts/16842196172) · [Documentation](docs/README.md)
 
 ![Blacksite Nine — interconnected industrial districts](docs/images/blacksite-nine/blacksite-nine.png)
@@ -54,7 +56,7 @@ The launcher includes Blacksite Nine, Neon Reliquary, Deepworks, Player Playgrou
 CyberSand is an **admitted development baseline**, not a universally qualified production release. On 13 December 2026, [#976](https://github.com/techrote/cybersand/pull/976) merged the cumulative foundation. The [current status and roadmap](docs/reference/status-and-roadmap.md) records subsequent independent admissions and their limits.
 
 - Ordinary launcher-opened Workbench uses Wave Flow. Explicit `--workbench` opens the retained PressureFlow bulk/inertia profile. Use Water Lab to inspect the applied law and change it deliberately.
-- The current native catalogue has 198 slots, including reserved ID 10. A slot count is not a count of fully supported paint materials or interchangeable physical capabilities.
+- The current native catalogue has 302 slots, including reserved ID 10. A slot count is not a count of fully supported paint materials or interchangeable physical capabilities.
 - PixelTanks and Pixelboats are included as reusable vehicle systems. The owner identified unresolved contact, loaded stability and flotation issues.
 - M5 destruction is experimental; choose **Destruction Workshop (Experimental)** in the feature launcher. Repeated physical destruction remains under evaluation. The [owner corrective backlog](https://github.com/techrote/cybersand/issues/983) retains those observations.
 - Native STRATA hierarchy and the seven-area expedition are in the integrated source. Use the feature launcher for expeditions. The direct Workbench shortcut and the feature launcher have different entry points.

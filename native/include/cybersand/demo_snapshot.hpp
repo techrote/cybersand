@@ -46,7 +46,10 @@ inline void copy_level(World& world, std::span<std::uint8_t> bytes) {
     std::size_t offset = 0;
     for (std::int32_t y = 0; y < kHeight; ++y) {
         for (std::int32_t x = 0; x < kWidth; ++x) {
-            bytes[offset++] = static_cast<std::uint8_t>(world.stored_material(x, y));
+            const auto id = static_cast<std::uint16_t>(world.stored_material(x, y));
+            if (id > 255U || world.stored_finish(x,y) != 0U)
+                throw std::invalid_argument("CYSD1 cannot store this stock. Use a Workbench level save.");
+            bytes[offset++] = static_cast<std::uint8_t>(id);
             bytes[offset++] = world.stored_state_a(x, y);
             bytes[offset++] = world.stored_state_b(x, y);
             const auto temperature = static_cast<std::uint16_t>(world.temperature(x, y));

@@ -289,7 +289,7 @@ func gallery_case(index: int) -> void:
 		var strength: int = 0
 		for acid: Dictionary in record.final.acid:
 			strength += int(acid.actual.state_a)
-		check(record.final.acid.size()==3 and strength==3*255-24*total_loss,"actual Acid charge debit exactly accounts for structural dissolution")
+		check(record.final.acid.size()==3 and strength==3*255-24*int(losses[7])-44*int(losses[43])-128*int(losses[62]),"actual Acid charge debit exactly accounts for structural dissolution")
 	elif key=="timber-workshop":
 		var wood_loss: int = int(initial.counts[7])-int(record.final.counts[7])
 		check(wood_loss==3 and int(record.final.accounting.destroyed[7])-int(initial.accounting.destroyed[7])==wood_loss,

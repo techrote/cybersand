@@ -15,6 +15,8 @@ const COLLECTION_ORDER = [
 const EXPORT_TILE_CELLS: int = 512
 const EXPORT_HALO_CELLS: int = 32
 const MAX_EXPORT_PIXELS: int = 50000000
+# Standalone project: mirror the PNG side limit in strata_import_codec.gd.
+const BACKDROP_SIDE := 2048
 
 var art_root := ""
 var _protect_art_root := true
@@ -65,6 +67,9 @@ var pointer_label: Label
 var size_label: Label
 var compare_button: Button
 var export_scale_picker: OptionButton
+var backdrop_button: Button
+var full_button: Button
+var folder_button: Button
 var time_slider: HSlider
 var glow_toggle: CheckButton
 var quality_toggle: CheckButton
@@ -124,7 +129,7 @@ func _build_ui() -> void:
 	add_child(frame)
 	var left := PanelContainer.new()
 	left.add_theme_stylebox_override("panel", panel.duplicate())
-	left.custom_minimum_size.x = 236
+	left.custom_minimum_size.x = 270
 	frame.add_child(left)
 	var left_col := VBoxContainer.new()
 	left_col.add_theme_constant_override("separation", 9)
@@ -148,11 +153,15 @@ func _build_ui() -> void:
 	_button(nav, "Next →", func() -> void: choose_collection(mini(_collections.size() - 1, collection_list.get_selected_items()[0] + 1)) if not collection_list.get_selected_items().is_empty() else choose_collection(0))
 	_label(left_col, "SCENE / FEATURE", 13)
 	feature_picker = OptionButton.new()
+	feature_picker.fit_to_longest_item = false
+	feature_picker.clip_text = true
 	feature_picker.add_item("Combined composition")
 	feature_picker.item_selected.connect(func(_index: int) -> void: _refresh_variants(); _select_render(false))
 	left_col.add_child(feature_picker)
 	_label(left_col, "AUTHORED VARIANT", 11)
 	variant_picker = OptionButton.new()
+	variant_picker.fit_to_longest_item = false
+	variant_picker.clip_text = true
 	variant_picker.add_item("Base")
 	variant_picker.item_selected.connect(func(_index: int) -> void: _select_render(false))
 	left_col.add_child(variant_picker)
@@ -221,13 +230,17 @@ func _build_ui() -> void:
 	middle.add_child(status_bar)
 	status_label = _label(status_bar, "Awaiting source", 12)
 	status_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# The absolute export path can exceed the window. Never reflow the
+	# viewport (or move the export buttons) when status changes.
+	status_label.clip_text = true
+	status_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	size_label = _label(status_bar, "", 12)
 	var right := PanelContainer.new()
 	right.add_theme_stylebox_override("panel", panel.duplicate())
 	right.custom_minimum_size.x = 256
 	frame.add_child(right)
 	var controls := VBoxContainer.new()
-	controls.add_theme_constant_override("separation", 9)
+	controls.add_theme_constant_override("separation", 6)
 	right.add_child(controls)
 	_label(controls, "PRESENTATION", 15)
 	glow_toggle = _check(controls, "Emission + glow", true, func(v: bool) -> void: _hide_comparison(); _glow = v; _update_presentation())
@@ -243,8 +256,11 @@ func _build_ui() -> void:
 	time_slider.value_changed.connect(func(value: float) -> void: _hide_comparison(); _presentation_time = value; _update_presentation())
 	controls.add_child(time_slider)
 	play_toggle = _check(controls, "Play shader animation [Space]", false, func(v: bool) -> void: _hide_comparison(); _playing = v)
-	_label(controls, "EXPORT (REAL FRAMEBUFFER)", 13)
-	_label(controls, "Full export preserves authored bounds.", 11)
+	var exports := HBoxContainer.new()
+	controls.add_child(exports)
+	_label(exports, "EXPORT PNG", 13).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	folder_button = _button(exports, "Open folder", func() -> void: OS.shell_open(last_export_dir))
+	folder_button.disabled = true
 	export_scale_picker = OptionButton.new()
 	export_scale_picker.add_item("1× native resolution", 1)
 	export_scale_picker.add_item("2× native resolution", 2)
@@ -253,9 +269,12 @@ func _build_ui() -> void:
 	export_limit_label = _label(controls, "Export bound: 50 million pixels", 11)
 	export_limit_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	export_scale_picker.item_selected.connect(func(_index: int) -> void: _update_export_budget())
-	_button(controls, "Save visible viewport", func() -> void: export_art("viewport"))
-	_button(controls, "Save full composition", func() -> void: export_art("combined"))
+	full_button = _button(controls, "Save full composition", func() -> void: export_art("combined"))
 	_button(controls, "Save selected feature", func() -> void: export_art("feature"))
+	_label(controls, "WORKBENCH · FIT WITHIN 2048 PX", 11)
+	backdrop_button = _button(controls, "Save backdrop", func() -> void: export_art("backdrop"))
+	controls.add_child(HSeparator.new())
+	_button(controls, "Save visible viewport", func() -> void: export_art("viewport"))
 	_button(controls, "Save detail crop", func() -> void: export_art("detail"))
 	_label(controls, "INSPECT NATIVE MATERIAL", 13)
 	pointer_label = _label(controls, "Point at map to inspect a cell", 12)
@@ -305,6 +324,7 @@ func _setup_initial_renderer() -> void:
 func _status(message: String, failed: bool = false) -> void:
 	last_error = message if failed else ""
 	status_label.text = ("ERROR: " if failed else "") + message
+	status_label.tooltip_text = status_label.text
 	status_label.add_theme_color_override("font_color", Color(1.0, 0.44, 0.44) if failed else Color(0.65, 0.88, 0.83))
 	if failed:
 		push_warning(message)
@@ -550,17 +570,32 @@ func _pan_by_keyboard(direction: Vector2) -> void:
 	_origin += direction * (Vector2(rig.size) / _zoom) * 0.18
 	_update_camera()
 
+static func backdrop_size(rendered: Vector2i) -> Vector2i:
+	var longest := maxi(rendered.x, rendered.y)
+	if longest <= BACKDROP_SIDE: return rendered
+	var ratio := float(BACKDROP_SIDE) / longest
+	return Vector2i(maxi(1, roundi(rendered.x * ratio)), maxi(1, roundi(rendered.y * ratio)))
+
+func _backdrop_scale() -> int:
+	var scale := export_scale_picker.get_selected_id()
+	# Every admitted source fits the ordinary render budget at native size.
+	return scale if FullExport.output_pixels(_native_size, scale) <= MAX_EXPORT_PIXELS else 1
+
 func _update_export_budget() -> void:
 	if export_limit_label == null or not _loaded:
 		return
 	var scale: int = maxi(1, export_scale_picker.get_selected_id())
-	var requested: int = _native_size.x * _native_size.y * scale * scale
+	var full: Vector2i = _info["size"] * scale
+	var requested := full.x * full.y
 	if requested > MAX_EXPORT_PIXELS:
-		export_limit_label.text = "%d×%d at %d× = %d pixels. Full export REFUSED (limit %d); choose 1× or viewport." % [
-			_native_size.x, _native_size.y, scale, requested, MAX_EXPORT_PIXELS]
+		export_limit_label.text = "Full %d×%d exceeds %d pixels. Choose 1× or save a backdrop." % [
+			full.x, full.y, MAX_EXPORT_PIXELS]
 	else:
-		export_limit_label.text = "Full export: %d pixels at %d× (limit %d). Tiled rendering; one bounded PNG." % [
-			requested, scale, MAX_EXPORT_PIXELS]
+		export_limit_label.text = "Full %d×%d · %d pixels (limit %d)" % [full.x, full.y, requested, MAX_EXPORT_PIXELS]
+	var dims := backdrop_size(_native_size * _backdrop_scale())
+	backdrop_button.text = "Save backdrop · %d×%d" % [dims.x, dims.y]
+	backdrop_button.tooltip_text = "Save the entire current %s from a %d× render. Fits the Workbench sky without cropping." % [
+		"composition" if _chosen_feature().is_empty() else "feature", _backdrop_scale()]
 
 func actual_pixels() -> void:
 	if not _loaded or _busy:
@@ -864,10 +899,10 @@ func export_art(kind: String) -> void:
 		_end_busy()
 		_status("Cannot create a new safe export directory outside the source pack", true)
 		return
-	last_export_dir = directory
 	_json_file(directory.path_join("status.json"), {"status": "incomplete", "kind": kind})
 	_status("Exporting " + kind + " …")
 	var exported: Image
+	var fit: Dictionary = {}
 	var source_rg8_hash: String = context.source_rg8_sha256
 	if kind in ["viewport", "detail"]:
 		if pinned_before:
@@ -884,6 +919,18 @@ func export_art(kind: String) -> void:
 				maxi(1, exported.get_height() / 2))
 			var first: Vector2i = (exported.get_size() - half) / 2
 			exported = exported.get_region(Rect2i(first, half))
+	elif kind == "backdrop":
+		# Fit the composited framebuffer, never resample the material IDs.
+		# _result is the current complete scene or the selected feature/variant.
+		var scale := _backdrop_scale()
+		exported = await _render_full(_result, scale, context.presentation)
+		if exported != null and not exported.is_empty():
+			var rendered := exported.get_size()
+			var target := backdrop_size(rendered)
+			if target != rendered:
+				exported.resize(target.x, target.y, Image.INTERPOLATE_LANCZOS)
+			fit = {"max_side":BACKDROP_SIDE, "render_scale":scale, "render_pixels":[rendered.x, rendered.y],
+				"filter":"lanczos" if target != rendered else "none"}
 	else:
 		var input: Dictionary = (Adapter.build_combined(_pack) if kind == "combined"
 			else Adapter.build_feature(_pack, _chosen_feature(), _chosen_variant()))
@@ -920,14 +967,18 @@ func export_art(kind: String) -> void:
 		"image_file": kind + ".png", "png_sha256": FileAccess.get_sha256(image_path),
 		"baseline_source_sha256": _baseline_hash if _baseline != null else "",
 	}
+	if not fit.is_empty(): metadata.backdrop_fit = fit
 	if not _json_file(directory.path_join("metadata.json"), metadata) or not _json_file(
 			directory.path_join("status.json"), {"status": "complete", "kind": kind,
 				"png_sha256": metadata.png_sha256}):
 		_end_busy()
 		_status("Export metadata failed; check partial output: " + directory, true)
 		return
+	last_export_dir = directory
+	folder_button.tooltip_text = directory
+	folder_button.disabled = false
 	_end_busy()
-	_status("Saved genuine %s PNG: %s" % [kind, image_path])
+	_status("Saved %s.png · %d×%d · %s" % [kind, exported.get_width(), exported.get_height(), directory])
 	print("WORLD_ART_EXPORT " + JSON.stringify({"status": "complete", "path": image_path,
 		"sha256": metadata.png_sha256}))
 

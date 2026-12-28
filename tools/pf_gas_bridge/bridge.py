@@ -13,15 +13,15 @@ OLD_CATALOGUE = bytes.fromhex("82b5ab9a6e87ae817072390105052f8a5ac6d0ee22b3301cd
 OLD_CAPABILITY = bytes.fromhex("33c608f875e3d8b5730f1d3b81a54dbeff9579b433e061535610a8bfa276e237")
 PRE_CATALOGUE = bytes.fromhex("ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257d")
 PRE_CAPABILITY = bytes.fromhex("c957ecf90e193e0ca861a52290630c7bcbdebf74f0bbe7d240f00ac8d3a02f92")
-# Roster 235 appends materials 198-234. It adds no liquid and changes no liquid row.
-CURRENT_CATALOGUE = bytes.fromhex("008bbca36b6a1276b3835f2ce86786931c811ccd8f227cabe7c130960e2f335d")
-CURRENT_CAPABILITY = bytes.fromhex("8954ae3b85006c07509ba7caa6f264bb62449e5c0865f920da17d2e2265f1d43")
+# The kiln and building envelopes add dry identities over the 235-slot roster. All 16 liquid rows remain exact.
+CURRENT_CATALOGUE = bytes.fromhex("8d4ae215da885faf9c0ddefad1d2ec37d90112945b59b0331e294bb00e8c3e6b")
+CURRENT_CAPABILITY = bytes.fromhex("37d296a3f35adc86a1b8dcea179024a6b0440126b54e0a7ffff85820e8cc51b2")
 OLD_LIQUIDS = (3, 8, 12, 16, 20, 21, 24, 30, 32, 33, 36)
 CURRENT_LIQUIDS = OLD_LIQUIDS + (135, 142, 144, 149, 161)
 # Source role: catalogue, capability matrix, liquid rows, material count.
 ROLES = {"historical": (OLD_CATALOGUE, OLD_CAPABILITY, OLD_LIQUIDS, 132),
          "pre": (PRE_CATALOGUE, PRE_CAPABILITY, CURRENT_LIQUIDS, 198),
-         "candidate": (CURRENT_CATALOGUE, CURRENT_CAPABILITY, CURRENT_LIQUIDS, 235)}
+         "candidate": (CURRENT_CATALOGUE, CURRENT_CAPABILITY, CURRENT_LIQUIDS, 318)}
 # The Water ledger has one flow per rule kernel. Roster 235 appends the Expansion kernel: 16 bytes
 # after the nineteenth row. Domain 24 + version 4 + ledger head 27 + (6 kinds + 56 pairs) * 16
 # + 56 events * 8 + 19 kernels * 16. No such rule runs in this fixture, so the row must stay zero.

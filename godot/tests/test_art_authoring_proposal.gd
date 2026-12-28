@@ -188,6 +188,8 @@ func run() -> void:
 	check(not Context.build(partial,rules).ok,"truncated material plane refuses")
 	partial = observed.duplicate(true)
 	partial.materials[0] = 256
+	check(Context.build(partial,rules).ok,"Boiler Scale is valid native context outside the requested destination palette")
+	partial.materials[0] = Context.MATERIAL_COUNT
 	check(not Context.build(partial,rules).ok,"invalid native material refuses")
 	var too_big := rules.duplicate(true)
 	too_big.objective = "x".repeat(4097)

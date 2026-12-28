@@ -595,10 +595,13 @@ func _build_composite_preview() -> void:
 		for y: int in size.y:
 			for x: int in size.x:
 				var point := bounds.position + Vector2i(x, y) * stride
-				var material := int(round(source.get_pixelv(point).r * 255.0)) if source != null and Rect2i(Vector2i.ZERO, source.get_size()).has_point(point) else 0
+				var material := 0
+				if source != null and Rect2i(Vector2i.ZERO, source.get_size()).has_point(point):
+					var pixel := source.get_pixelv(point)
+					material = pixel.r8 | (pixel.b8 << 8)
 				for projection: Dictionary in local:
 					var region: Rect2i = Module.rectangle(projection.region)
-					if region.has_point(point): material = projection.after[(point.y - region.position.y) * region.size.x + point.x - region.position.x]
+					if region.has_point(point): material = CyberMaterialFinish.material_of(projection.after[(point.y - region.position.y) * region.size.x + point.x - region.position.x])
 				if material == 0: continue
 				if not colours.has(material): colours[material] = Codec._colour(material)
 				var colour: Color = colours[material]
@@ -679,7 +682,7 @@ func _step_harvest() -> void:
 		return
 	for index: int in materials.size():
 		var local := tile.position - region.position + Vector2i(index % tile.size.x, index / tile.size.x)
-		job.cells.encode_u16((local.y * region.size.x + local.x) * 2, materials[index])
+		job.cells.encode_u16((local.y * region.size.x + local.x) * 2, CyberMaterialFinish.material_of(materials[index]))
 	_preview.processed = int(_preview.processed) + materials.size()
 	job.index = int(job.index) + 1
 

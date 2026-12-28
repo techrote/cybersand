@@ -22,7 +22,7 @@ const CLOSE := "return.request"
 const PROGRESS := "startup.json"
 # Wire limits match the bounded Strata envelope and survey array. The
 # receiving Workbench also validates the actual document and survey index.
-const MAX_START := 52 + 8 * 1024 * 1024 + 8192 * 1024 * 2
+const MAX_START := 52 + 8 * 1024 * 1024 + preload("res://scripts/workbench_canvas_limits.gd").MATERIAL_BYTES
 const MAX_SURVEYS := 16
 const Panorama = preload("res://scripts/depth/workbench_panorama.gd")
 # How the editor shows the start: renderer, light and Breakable. Presentation and one switch

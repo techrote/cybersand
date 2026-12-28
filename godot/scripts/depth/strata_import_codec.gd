@@ -136,7 +136,7 @@ func begin_png(bytes: PackedByteArray, options: Dictionary, admitted: PackedInt3
 	if not options.palette is Array or options.palette.is_empty() or options.palette.size() > 32 or admitted.is_empty(): return _fail("Supply 1–32 explicit RGB-to-native-material palette rows.")
 	var colours: Dictionary = {}
 	for row: Variant in options.palette:
-		if not Module.keys(row, ["rgb", "material", "role"]) or not row.rgb is Array or row.rgb.size() != 3 or not Module.integer(row.material, 0, 255) or int(row.material) not in admitted or not row.role is String or row.role.length() > 64: return _fail("Invalid palette row or material not admitted by the current native runtime.")
+		if not Module.keys(row, ["rgb", "material", "role"]) or not row.rgb is Array or row.rgb.size() != 3 or not Module.integer(row.material, 0, 65535) or int(row.material) not in admitted or not row.role is String or row.role.length() > 64: return _fail("Invalid palette row or material not admitted by the current native runtime.")
 		for channel: Variant in row.rgb:
 			if not Module.integer(channel, 0, 255): return _fail("Palette RGB channels must be exact bytes.")
 		var key := int(row.rgb[0]) * 65536 + int(row.rgb[1]) * 256 + int(row.rgb[2])

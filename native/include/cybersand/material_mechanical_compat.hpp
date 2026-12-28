@@ -59,42 +59,75 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     if (!valid_material(id)) return false;
     const auto& d = material_definition(material);
     return d.state == MaterialState::Solid && !d.movable && d.kernel != RuleKernel::Megaflora &&
-        d.kernel != RuleKernel::Cloner && material_capability_catalogue::hard_surface(static_cast<std::uint8_t>(id));
+        d.kernel != RuleKernel::Cloner && material_capability_catalogue::hard_surface(id);
 }
 // What a detached body may give back to the World: flame, smoke, and what it crumbles into.
 [[nodiscard]] constexpr bool shard_product(Material m) noexcept {
     return m == Material::Fire || m == Material::Smoke || m == Material::Ash || m == Material::Dust ||
-        m == Material::Stone || m == Material::Rust || m == Material::Cullet; // Rubble of a shed island.
+        m == Material::Stone || m == Material::Rust || m == Material::Cullet || m == Material::AlloyFilings; // Rubble of a shed island.
+}
+// Fixed laminates can take one blast before crumbling. A deliberate saw
+// cut still severs the whole section. Loose fragments have already torn
+// free, so they use crumb() directly. A mesh follows world coordinates,
+// independent of batch order, blast shape and the chosen surface finish.
+[[nodiscard]] constexpr Material retained_after_blast(Material m, std::int64_t x, std::int64_t y) noexcept {
+    if (m == Material::BlastLaminate) return Material::RetainedGlass;
+    if (m == Material::MeshConcrete && (x % 5 == 0 || y % 6 == 0)) return Material::BareMesh;
+    if (m == Material::JacketCable) return Material::CableCore;
+    return Material::Empty;
 }
 // What a scrap too small to matter as a body crumbles into, one cell for one:
-// metal to rust, glass and crystal to cullet, anything that burns or grew to ash,
+// ferrous parts to Rust, nonferrous stock to filings, glass and crystal to Cullet,
+// and organic fibres to Ash. As before, the explicit exceptions below send
 // earth, plaster and ice to dust, and everything else to stone. These are ordinary
 // falling powders; from then on the World's own laws move them.
 [[nodiscard]] constexpr Material crumb(Material m) noexcept {
     switch (m) {
-    case Material::SteelPlate: case Material::PaintedSteel: case Material::CorrugatedSteel: case Material::SteelGrating:
-    case Material::Metal: case Material::WroughtIron: case Material::LeadSheet: case Material::Bronze: case Material::Copper:
-    case Material::VerdigrisCopper: case Material::RustedSteel: case Material::Chainlink: case Material::SteelPipe:
+    case Material::CableCore: case Material::JacketCable:
+    case Material::StitchPlate:
+    case Material::CopperLaminate: case Material::SaltScreen: case Material::CulletChute:
+    case Material::OilFloat: case Material::BrineProbe: case Material::FrostStat:
+    case Material::SteamBell: case Material::GlassCounter: case Material::OrePickup: case Material::RootTap:
+    case Material::FlueStat: case Material::DiodePlate: case Material::ForkRelay:
+    case Material::CoincidenceGate: case Material::OddGate: case Material::SealRelay: case Material::TickRelay:
+    case Material::TripBolt: case Material::SparkFuse: case Material::FloatSwitch: case Material::SmokeEye:
+    case Material::LeadSheet: case Material::Bronze: case Material::Copper: case Material::VerdigrisCopper:
     case Material::CopperPipe: case Material::CableBundle: case Material::ZincSheet: case Material::AluminiumPanel:
-    case Material::MagnesiumPlate: case Material::BareIron: case Material::GoldLeaf: case Material::BrassPanel:
-    case Material::SolarPanel: case Material::FusiblePlate: case Material::PowderSieve: case Material::GasVent:
+    case Material::MagnesiumPlate: case Material::GoldLeaf: case Material::BrassPanel: case Material::FusiblePlate:
+        return Material::AlloyFilings;
+    case Material::BareMesh:
+    case Material::SteelPlate: case Material::PaintedSteel: case Material::CorrugatedSteel: case Material::SteelGrating:
+    case Material::BloomSteel: case Material::SmokeBaffle: case Material::SteamTrap:
+    case Material::FilingsGrate: case Material::EmberScreen:
+    case Material::Metal: case Material::WroughtIron: case Material::RustedSteel: case Material::BareIron:
+    case Material::Chainlink: case Material::SteelPipe: case Material::LatchRelay:
+    case Material::SolarPanel: case Material::PowderSieve: case Material::GasVent:
     case Material::ShutterCell: case Material::ShutterSlat: case Material::AugerHead: case Material::RustLichen:
         return Material::Rust;
-    case Material::ChemicalGlass: case Material::DarkGlass: case Material::Glass: case Material::StainedGlass:
+    case Material::BlastLaminate: case Material::RetainedGlass:
+    case Material::SlagGlass: case Material::DropGlass: case Material::ShockGrout:
+    case Material::TemperedPane: case Material::ChemicalGlass: case Material::DarkGlass: case Material::Glass: case Material::StainedGlass:
     case Material::GlassBlock: case Material::FrostedGlass: case Material::QuartzCrystal: case Material::UraniumGlass:
     case Material::SugarGlass: case Material::Obsidian: case Material::NeonCyan: case Material::NeonMagenta:
     case Material::NeonAmber: case Material::LedWhite: case Material::PhosphorPanel: case Material::ShatterPanel:
     case Material::SignalLamp: case Material::GlowPlug: case Material::AcrylicSheet:
         return Material::Cullet;
+    case Material::BrineSeal:
+    case Material::DrenchPad: case Material::DrainCord: case Material::CharBoard:
+    case Material::OilWick: case Material::SootBed: case Material::StrawBale:
+    case Material::Oilcloth: case Material::BitumenRoll: case Material::CastWax:
     case Material::Insulation: case Material::Rubber: case Material::PolymerPanel: case Material::CarbonFibre:
     case Material::WaxBlock: case Material::SlowMatch: case Material::QuickMatch: case Material::SwellBoard:
-    case Material::FireChar: case Material::PeatBlock: case Material::Silk:
+    case Material::FireChar: case Material::PeatBlock: case Material::Silk: case Material::TrellisBud:
         return Material::Ash;
     case Material::Ice: case Material::PackedSnow: case Material::PackedEarth: case Material::RammedEarth:
     case Material::RawClay: case Material::AdobeBrick: case Material::Sandbag: case Material::WattleAndDaub:
     case Material::LimePlaster: case Material::GypsumBoard: case Material::ChalkBlock: case Material::RichLoam:
     case Material::SpentLoam: case Material::SwollenClay: case Material::RockSaltBlock: case Material::SulfurBlock:
-    case Material::Aerogel:
+    case Material::SlipGrout: case Material::AshCement: case Material::Fireclay:
+    case Material::FrostBlock: case Material::HydraulicLime: case Material::SandCast:
+    case Material::SeaCement: case Material::TemperingClay: case Material::BoilerScale:
+    case Material::LimeMortar: case Material::SaltPlaster: case Material::KilnBrick: case Material::Aerogel:
         return Material::Dust;
     default: break;
     }
@@ -103,6 +136,16 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     case RuleKernel::Combustible: case RuleKernel::LivingPlant: case RuleKernel::ArtisticMatter:
     case RuleKernel::LivingLaboratory: return Material::Ash;
     default: return Material::Stone;
+    }
+}
+// The otherwise unused A field follows the physical grain through movement,
+// sorting and rest. Zero means ordinary paint or chemistry. Dust reserves A
+// for absorption. A grain never carries a finish, heat source or charge.
+[[nodiscard]] constexpr std::uint16_t crumb_origin(Material m) noexcept {
+    switch (crumb(m)) {
+    case Material::AlloyFilings: case Material::Rust: case Material::Ash:
+    case Material::Cullet: case Material::Stone: return static_cast<std::uint16_t>(m);
+    default: return 0;
     }
 }
 // Stone falls straight down and never sideways, so it stacks into columns: right
@@ -123,10 +166,10 @@ struct DescriptorView {
 [[nodiscard]] constexpr DescriptorView descriptor(std::uint16_t id) noexcept {
     if (!valid_material(id)) return {};
     const auto m = static_cast<Material>(id);
-    const auto byte = static_cast<std::uint8_t>(m);
+    const auto key = static_cast<std::uint16_t>(m);
     return {&material_definition(m), liquid_row(id),
-        material_capability_catalogue::hard_surface(byte),
-        material_capability_catalogue::granular_support(byte), structural_supported(m),
+        material_capability_catalogue::hard_surface(key),
+        material_capability_catalogue::granular_support(key), structural_supported(m),
         m == Material::Sand, shard_product(m), m == Material::RedBrick};
 }
 
@@ -137,7 +180,7 @@ struct DescriptorView {
 template<class Kernel = RuleKernel>
 [[nodiscard]] constexpr bool native_state_width(Material m, std::uint16_t a) noexcept {
     if (!valid_material(static_cast<std::uint16_t>(m))) return false;
-    if (m == Material::Water || a <= 255) return true;
+    if (m == Material::Water || a <= 255 || carries_wide_identity(m, a)) return true;
     // The current catalogue predates this kernel. The cumulative catalogue
     // names it explicitly; do not infer wide state from an appended ID range.
     if constexpr (requires { Kernel::Megaflora; })
@@ -160,7 +203,7 @@ template<class Payload>
 [[nodiscard]] constexpr bool native_return_eligible(const Payload& p) noexcept {
     // Return has its own precommit authority; this is only a lossless tuple gate.
     return (structural_supported(p.material) || p.material == Material::Sand ||
-        shard_product(p.material)) && p.state_a <= 255;
+        shard_product(p.material)) && (p.state_a <= 255 || carries_wide_identity(p.material, p.state_a));
 }
 template<class Payload>
 [[nodiscard]] constexpr bool compact_atom_eligible(const Payload& p) noexcept {

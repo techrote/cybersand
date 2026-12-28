@@ -73,23 +73,36 @@ func _true_picture() -> bool:
 	var clip: Dictionary = {}
 	var at := cursor
 	var skip := false
-	if cursor.x >= 0 and cursor.y >= 0 and cursor.x < area.x and cursor.y < area.y and not editor.drag_erase:
+	var art := false
+	if is_instance_valid(editor.shelf) and editor.shelf.compare.button_pressed:
+		clip = editor.shelf.clip()
+		at = clip.get("at",cursor)
+	elif is_instance_valid(editor.review) and editor.review.visible:
+		clip = editor.review.clip()
+		at = clip.get("at",cursor)
+		art = not clip.is_empty()
+	elif tool == "GEN brush" and is_instance_valid(editor.gen_brush):
+		clip = editor.gen_brush.clip()
+		at = clip.get("at",cursor)
+	elif cursor.x >= 0 and cursor.y >= 0 and cursor.x < area.x and cursor.y < area.y and not editor.drag_erase:
 		if tool == "Paste" and not editor.dragging and editor.clipboard.has("size"):
 			if editor.clipboard.materials.size() <= MAX_TRUE_CELLS and cursor.x+editor.clipboard.size.x <= area.x and cursor.y+editor.clipboard.size.y <= area.y:
 				clip = editor.clipboard
 				skip = editor._transparent_paste.button_pressed
 		elif tool in ["Brush","Line","Taper Line"] and (tool != "Brush" or not editor.dragging):
 			var from: Vector2i = editor.anchor if editor.dragging else cursor
-			var key: Array = [from,cursor,editor.radius(),area,tool,editor.material_id]
+			var key: Array = [from,cursor,editor.radius(),area,tool,editor.paint_value()]
 			if key != _dab_key:
 				_dab_key = key
 				_dab = {}
 				if _reasonable_preview(from,cursor,editor.radius()):
 					var plan: Dictionary = Shapes.line(from,cursor,editor.radius(),area,MAX_PREVIEW_CELLS,tool == "Taper Line")
-					if plan.get("accepted",false): _dab = TruePreview.dab(_cell_spans(plan.cells),editor.material_id)
+					if plan.get("accepted",false): _dab = TruePreview.dab(_cell_spans(plan.cells),editor.paint_value())
 			clip = _dab
 			at = clip.get("at",cursor)
-	return true_preview.show(editor.host.world_view,editor.host.glow_source_shader,editor.host.world_shader,clip,at,skip,[editor.host.last_uploaded_world_generation,editor.host.last_uploaded_revision])
+	return true_preview.show(editor.host.world_view,editor.host.glow_source_shader,editor.host.world_shader,
+		clip,at,skip,[editor.host.last_uploaded_world_generation,editor.host.last_uploaded_revision],
+		art,editor.host.glow_composite_shader if art else null)
 
 
 func _on_play() -> bool:
@@ -122,6 +135,17 @@ func _draw() -> void:
 	_camera = host.presentation_camera_origin()
 	_scale = _content.size / Vector2(view_size)
 	_extent = editor.extent()
+	if _on_play() and is_instance_valid(editor.shelf) and editor.shelf.compare.button_pressed:
+		editor.shelf.clip()
+		editor.shelf.guide(self,_true_wanted)
+		return
+	if _on_play() and is_instance_valid(editor.review) and editor.review.visible:
+		if editor.review.guide(self,_true_wanted):
+			_reset_stroke()
+			return
+	if editor.tool_name() == "GEN brush" and is_instance_valid(editor.gen_brush):
+		if _on_play(): editor.gen_brush.draw_guide(self,_true_wanted)
+		return
 	var selection: Rect2i = editor.selection
 	if selection.has_area():
 		_draw_region(selection, Color(SELECTION, 0.05), SELECTION)
@@ -186,6 +210,11 @@ func _screen_region(region: Rect2i) -> Rect2:
 	if not bounded.has_area():
 		return Rect2()
 	return Rect2(_point(Vector2(bounded.position)), Vector2(bounded.size) * _scale).intersection(_content)
+
+
+func draw_join(area: Rect2i, picture: ImageTexture, gaps: Array) -> void:
+	var rect := Rect2(_point(Vector2(area.position)),Vector2(area.size)*_scale)
+	preload("res://scripts/workbench_art_fit.gd").draw(self,rect,_content,picture,gaps)
 
 
 func _draw_region(region: Rect2i, fill: Color, edge: Color = Color.TRANSPARENT) -> void:
@@ -340,11 +369,11 @@ func _draw_procedural(tool: String,to: Vector2i,radius: int,edge: Color) -> void
 		_draw_region(region,Color.TRANSPARENT,edge)
 		_note(to,"bounds preview · %d cells max" % region.get_area())
 		return
-	var key: Array = [tool,from,to,radius,_extent,editor.material_id,p.duplicate(),selection]
+	var key: Array = [tool,from,to,radius,_extent,editor.paint_value(),p.duplicate(),selection]
 	if key!=_procedural_key or not is_same(_procedural_clip,clip):
 		_procedural_key=key
 		_procedural_clip=clip
-		_procedural_plan=Procedural.plan(tool,from,to,radius,int(editor.material_id),_extent,p,clip,selection,MAX_PREVIEW_CELLS)
+		_procedural_plan=Procedural.plan(tool,from,to,radius,int(editor.paint_value()),_extent,p,clip,selection,MAX_PREVIEW_CELLS)
 		_procedural_spans.clear()
 		if _procedural_plan.get("accepted",false):
 			var cells: PackedInt32Array = _procedural_plan.cells

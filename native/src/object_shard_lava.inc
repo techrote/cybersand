@@ -5,7 +5,7 @@ void Coordinator::begin_lava_tick() {
     auto& journal=*world_->object_shard_mutations_;
     journal.end_lava_tick();
     lava_owners_.fill({});
-    if(world_->quantity_ledger().material_cells[static_cast<std::uint8_t>(Material::Lava)]==0)return;
+    if(world_->quantity_ledger().material_cells[static_cast<std::uint16_t>(Material::Lava)]==0)return;
     bool any=false;
     for(std::size_t slot=0;slot<bodies_.size();++slot) {
         const auto& b=bodies_[slot];const auto* shard=registry_.find(b.shard);

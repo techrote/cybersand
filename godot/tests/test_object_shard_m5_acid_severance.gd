@@ -1,8 +1,9 @@
 extends "res://tests/test_object_shard_m5_partial_native_credit.gd"
 
 # Existing material_lifecycle v1 opportunities, independently rechecked by the
-# reducer. The ordinary owner advances every intervening native interval.
-const SECOND_ACID_TICKS: Array[int] = [37,73,97,101,103,121,163,185,195,201,235,253,263,295,317,327,339,345,379,389,393,397,451,457,463,473,495,511]
+# reducer. Stream 40 must point down and stream 41 must pass RedBrick (<=127).
+# The ordinary owner advances every intervening native interval.
+const SECOND_ACID_TICKS: Array[int] = [37,73,97,103,163,185,235,253,263,317,345,389,397,451,463,473,511]
 const CHEMISTRY_SCHEMA: String = "cybersand.m5.native-acid-structural-severance.v1"
 
 
@@ -126,7 +127,8 @@ func acid_case(value: Dictionary, source_x: int, opportunity: int, case_id: Stri
 	var after_accounting: Dictionary = owner.material_snapshot().accounting.duplicate(true)
 	var acid_after: Dictionary = cell_readback(value,acid_position)
 	var bridge_after: Dictionary = cell_readback(value,bridge_position)
-	check(after_source.structural == 18 and after_source.islands == 2,"existing Acid law actually severs the coherent bridge")
+	if not check(after_source.structural == 18 and after_source.islands == 2,"existing Acid law actually severs the coherent bridge"):
+		return {} # No detached geometry exists to transfer or retire.
 	check(after_physical.mass == 18.0 and before_physical.mass == 19.0
 		and after_physical.resource_id == before_physical.resource_id,"actual parent geometry and mass rebuilt after chemistry")
 	check(after_accounting.authored_destroyed[43] == before_accounting.authored_destroyed[43],"no authored structural erasure")
@@ -149,8 +151,8 @@ func acid_case(value: Dictionary, source_x: int, opportunity: int, case_id: Stri
 	var transfer: Dictionary = owner.continue_m5_transfer().duplicate(true)
 	check(transfer.get("accepted",false),"actual chemically detached material completes native transfer")
 	var credited_inventory: Dictionary = complete_inventory(owner)
-	if transfer.get("accepted",false):
-		exact_source_partition(transfer,"chemical severance source")
+	if not transfer.get("accepted",false): return {}
+	exact_source_partition(transfer,"chemical severance source")
 	check(credited_inventory.complete_material_counts == after_chemistry.complete_material_counts
 		and held_inventory.complete_material_counts == after_chemistry.complete_material_counts,
 		"exact complete custody through held and native ownership")
@@ -183,14 +185,14 @@ func run() -> void:
 	var final_inventory: Dictionary = {}
 	if value.valid:
 		initial = complete_inventory(value.owner)
-		var first: Dictionary = acid_case(value,19,8,"M5-supp-acid-severance-native-capacity-relief-001",[])
+		var first: Dictionary = acid_case(value,19,36,"M5-supp-acid-severance-native-capacity-relief-001",[])
 		records.append(first)
 		var opportunity: int = 0
 		for candidate: int in SECOND_ACID_TICKS:
 			if candidate > value.world.get_tick_index():
 				opportunity = candidate
 				break
-		if check(opportunity > 0 and int(value.owner.m5_status().motion_active) == 0,"fresh destruction follows actual deposition"):
+		if not first.is_empty() and check(opportunity > 0 and int(value.owner.m5_status().motion_active) == 0,"fresh destruction follows actual deposition"):
 			records.append(acid_case(value,47,opportunity,"M5-supp-acid-severance-after-deposition-001",first.get("deposited_cells",[])))
 		final_inventory = complete_inventory(value.owner)
 	close(value)

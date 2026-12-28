@@ -4,7 +4,7 @@ extends RefCounted
 # A stamp is only authored paint values (material and look). It holds no live state, and it
 # reaches a World through the ordinary Paste or Repeat Stamp, with preview, admission and Undo.
 const FORMAT := "cybersand-material-stamp"
-const VERSION := 1
+const VERSION := 2
 const KIT := "res://data/material_kit"
 const MINE := "user://workbench/stamps"
 const MAX_SIDE := 512
@@ -20,7 +20,7 @@ static func _whole(value: Variant, low: int, high: int) -> bool:
 
 static func validate(entry: Variant) -> String:
 	if not entry is Dictionary or entry.get("format","") != FORMAT: return "Not a material stamp."
-	if not _whole(entry.get("version"),1,VERSION): return "This stamp was made by a newer version."
+	if not _whole(entry.get("version"),VERSION,VERSION): return "This stamp was made by a newer version."
 	for key: Variant in entry:
 		if key not in KEYS: return "Unknown stamp field."
 	if not entry.has_all(["looks","name","use","tile","size","rects"]): return "Incomplete stamp."
@@ -33,8 +33,8 @@ static func validate(entry: Variant) -> String:
 	for r: Variant in entry.rects:
 		if not r is Array or r.size() != 5 or not _whole(r[0],0,int(entry.size[0])-1) or not _whole(r[1],0,int(entry.size[1])-1) \
 				or not _whole(r[2],1,int(entry.size[0])-int(r[0])) or not _whole(r[3],1,int(entry.size[1])-int(r[1])) \
-				or not _whole(r[4],1,65535) or not Setup._stamp_material(int(r[4])): return "Invalid stamp cells."
-		if int(r[4]) > 255 and int(entry.looks) == 0: return "Stamp carries looks but names no look catalogue."
+				or not _whole(r[4],1,0xffffff) or not Setup._stamp_material(int(r[4])): return "Invalid stamp cells."
+		if CyberMaterialFinish.finish_of(int(r[4])) != 0 and int(entry.looks) == 0: return "Stamp carries looks but names no look catalogue."
 	return ""
 
 
@@ -62,7 +62,7 @@ static func pack(clip: Dictionary, title: String, use: String = "", tile: bool =
 			for dy: int in h:
 				for dx: int in w: left[(y+dy)*size.x+x+dx] = 0
 			rects.append([x,y,w,h,value])
-			if value > 255: looks = CyberMaterialFinish.VERSION
+			if CyberMaterialFinish.finish_of(value) != 0: looks = CyberMaterialFinish.VERSION
 			x += w
 	return {"format":FORMAT,"version":VERSION,"looks":looks,"name":title,"use":use,"tile":tile,"size":[size.x,size.y],"rects":rects}
 
@@ -82,6 +82,9 @@ static func read(path: String) -> Dictionary:
 	if file == null or file.get_length() > MAX_BYTES: return {"error":"Cannot open that stamp."}
 	var parser := JSON.new()
 	if parser.parse(file.get_as_text()) != OK: return {"error":"Stamp file is not valid JSON."}
+	if parser.data is Dictionary and _whole(parser.data.get("version"),1,1):
+		if not Setup.upgrade_stamps(parser.data.get("rects")): return {"error":"Invalid legacy stamp cells."}
+		parser.data.version = VERSION
 	var error := validate(parser.data)
 	return {"error":error} if not error.is_empty() else parser.data
 

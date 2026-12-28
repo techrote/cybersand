@@ -8,6 +8,8 @@ const FIXTURE: String = "res://tests/fixtures/lcb/default-desktop-demo-legacy.js
 const WATER_IN_FIXTURE: String = "res://tests/fixtures/lcb/default-desktop-demo-water-in-capability.json"
 const CUMULATIVE_FIXTURE: String = "res://tests/fixtures/lcb/default-desktop-demo-material-renaissance.json"
 const EXPANSION_FIXTURE: String = "res://tests/fixtures/lcb/default-desktop-demo-material-expansion.json"
+const DISTRICT_FIXTURE := "res://tests/fixtures/lcb/material-district-liquid-controls.json"
+const DISTRICT_FIXTURE_SHA256 := "226bd09b71112aaf107dddb1fa9be0497fefeee0afa2d6837b5b11f75d6d7566"
 const LEGACY_FIXTURE_SHA256: String = "c557604e68790f289633b6b8a0d496ed5d5a084f451f2ca1143528da595dcb4d"
 const WATER_IN_FIXTURE_SHA256: String = "414daaabb8a193d325e4ab19533fabf29dd28fd2c76643e33b05ec622f7ab4c7"
 const CUMULATIVE_FIXTURE_SHA256: String = "d59877e5a021301647eeb7ddac014e45fc3134f28b24f2626450935b26ab2ecb"
@@ -68,7 +70,7 @@ func namespace_matches(identity: Dictionary, known: Dictionary) -> bool:
 	return identity.size()==known.size() and identity.get("policy_hash","")==known.policy_hash \
 		and identity.get("capability_matrix_digest","")==known.capability_matrix_digest \
 		and identity.get("physical_state_hash_version",-1)==known.physical_state_hash_version
-func check_continuation(world: Variant, row: Dictionary, index: int) -> void:
+func check_continuation(world: Variant, row: Dictionary, index: int, expected_policy: String) -> void:
 	if not row.has("physical_continuation_sha256"): return
 	# The original DLL supplied these complete continuation witnesses. Only the
 	# separately frozen catalogue policy identity and dependent footer differ.
@@ -84,7 +86,7 @@ func check_continuation(world: Variant, row: Dictionary, index: int) -> void:
 	var policy: Dictionary = world.get_liquid_solver_policy()
 	var envelope: PackedInt32Array = policy.envelope
 	if not expect(policy_words == 70 and policy_words == envelope.size() and policy_end <= bytes.size() - 32
-		and policy.policy_hash == (EXPANSION_NAMESPACE if row.has("prior_continuation_sha256") else CUMULATIVE_NAMESPACE).policy_hash,"exact cumulative policy extent and identity"): return
+		and policy.policy_hash == expected_policy,"exact cumulative policy extent and identity"): return
 	var policy_equal: bool = true
 	for word: int in range(policy_words):
 		policy_equal = policy_equal and bytes.decode_u32(policy_offset + 4 + word * 4) == (int(envelope[word]) & 0xffffffff)
@@ -123,7 +125,15 @@ func control_fixture(legacy: Dictionary, identity: Dictionary) -> Dictionary:
 			or cumulative.get("legacy_fixture_sha256","") != LEGACY_FIXTURE_SHA256 \
 			or cumulative.get("water_in_fixture_sha256","") != WATER_IN_FIXTURE_SHA256: return {}
 		return cumulative
-	if not namespace_matches(identity,WATER_IN_NAMESPACE): return {}
+	if not namespace_matches(identity,WATER_IN_NAMESPACE):
+		if FileAccess.get_sha256(DISTRICT_FIXTURE) != DISTRICT_FIXTURE_SHA256: return {}
+		var district: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DISTRICT_FIXTURE))
+		if not namespace_matches(identity,district.namespace) or district.continuation_fixture_sha256 != EXPANSION_FIXTURE_SHA256: return {}
+		# Keep the prior continuation proof independent of the new policy-bound hashes.
+		var previous := control_fixture(legacy,EXPANSION_NAMESPACE)
+		if previous.get("cohorts",[]).size() != 4: return {}
+		district.continuations = previous.cohorts
+		return district
 	if sha(FileAccess.get_file_as_bytes(WATER_IN_FIXTURE)) != WATER_IN_FIXTURE_SHA256: return {}
 	var candidate: Variant = JSON.parse_string(FileAccess.get_file_as_string(WATER_IN_FIXTURE))
 	if not candidate is Dictionary or not namespace_matches(candidate.get("namespace",{}),WATER_IN_NAMESPACE) \
@@ -152,9 +162,11 @@ func run() -> void:
 		unknown=identity.duplicate();unknown.merge(changed,true)
 		expect(control_fixture(parsed,unknown).is_empty(),"unknown policy/hash/schema identity refuses")
 	var expanded: bool = namespace_matches(identity,EXPANSION_NAMESPACE)
-	if expanded or namespace_matches(identity,CUMULATIVE_NAMESPACE):
-		expect(applied.catalogue_digest == ("008bbca36b6a1276b3835f2ce86786931c811ccd8f227cabe7c130960e2f335d" if expanded
-			else "ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257d"),"namespace binds its authenticated catalogue")
+	var district := selected_controls.has("continuations")
+	if district or expanded or namespace_matches(identity,CUMULATIVE_NAMESPACE):
+		var digest := "008bbca36b6a1276b3835f2ce86786931c811ccd8f227cabe7c130960e2f335d" if expanded \
+			else "ad715dd45c3dd077246dbea723fb7d0e657bd56ec619ebc309ce0701177a257d"
+		expect(applied.catalogue_digest == (selected_controls.catalogue_digest if district else digest),"namespace binds its authenticated catalogue")
 		var ids: Array[int] = [3,8,12,16,20,21,24,30,32,33,36,135,142,144,149,161]
 		expect(applied.assignments.size() == ids.size(),"cumulative defaults retain original eleven plus exactly five admitted liquids")
 		for index: int in range(mini(ids.size(),applied.assignments.size())):
@@ -163,11 +175,17 @@ func run() -> void:
 				and item.applied_family == ("freemass_v1" if index == 0 else "cellular_yield_v1"),"exact cumulative default assignment")
 	cohorts = selected_controls.cohorts
 	var before: int = failures
-	for row: Dictionary in cohorts:
+	for index: int in cohorts.size():
+		var row: Dictionary = cohorts[index]
+		var continuation: Dictionary = selected_controls.continuations[index] if district else row
+		if district:
+			for key: String in ["profile","mass_bits","coherence_ticks","payload_sha256"]:
+				expect(row[key] == continuation[key],"district retains the original cohort "+key)
 		var legacy: Variant = configured(row)
+		expect(legacy.get_physical_state_hash_version() == identity.physical_state_hash_version,"installed world agrees with the admitted hash version")
 		expect(sha(bridge.export_level(legacy))==row.payload_sha256,"legacy refactor keeps every original tuple at precision "+str(row.mass_bits))
 		expect(legacy.get_physical_state_hash()==row.physical_hash,"legacy physical identity remains unchanged")
-		check_continuation(legacy,row,0)
+		check_continuation(legacy,continuation,0,identity.policy_hash)
 		expect(legacy.get_default_demo_identity().native_recipe_id=="cybersand-desktop-default-demo-v1","legacy native origin is copied rather than inferred from scene labels")
 		var world: Variant = configured(row)
 		var laws: Dictionary = world.get_liquid_run_receipt({}).components
@@ -186,7 +204,7 @@ func run() -> void:
 		for tick: int in range(4):
 			expect(legacy.simulation_tick() and world.simulation_tick(),"both ordinary paths execute tick "+str(tick))
 			expect(legacy.get_physical_state_hash()==row.ticks[tick],"legacy four-tick physical control stays exact")
-			check_continuation(legacy,row,tick + 1)
+			check_continuation(legacy,continuation,tick + 1,identity.policy_hash)
 			expect(bridge.export_level(world)==bridge.export_level(legacy),"all material/state/temperature tuples continue identically")
 	sections.recipe_and_law_parity = failures==before
 	before = failures

@@ -4,7 +4,7 @@ status: Current
 document-kind: navigation
 scope: Question-to-canonical-document routes; detailed answers belong to the linked contracts
 canonical-for: []
-last-reviewed: 2026-12-15
+last-reviewed: 2026-12-27
 related-documents: [../README.md, retrieval-corpus.json, ../operations/documentation-maintenance.md, ../operations/architecture-programme-water-feel-addendum.md, ../operations/microscenarios-programme.md, ../operations/water-hybrid-pressure-extension-programme.md, ../operations/atlas-agent-runner.md, ../architecture/pressure-optimization.md, ../operations/owner-playthrough-m5.md, ../operations/owner-playthrough-refinement-001.md, ../operations/pixelboats-owner-playthrough-refinement-001.md]
 ---
 
@@ -655,6 +655,9 @@ metadata and [frozen questions](retrieval-questions.json) define the evaluation 
 | How do I enter Blacksite Nine, follow the route through its connected 3Ã—3 districts, use the camera map, and preserve or reset edits across shared boundaries? | [Blacksite Nine connected-complex guide](../operations/blacksite-nine-demo.md) |
 | How do I open Neon Reliquary, descend through Middle Cyberberbia, Sewertech Alley and Industrial Underswamp, inspect viewpoints, or capture all four tiles? | [Neon Reliquary scene guide](../operations/neon-reliquary-demo.md) |
 
+| How does GEN lay out waterworks, hillside works, buried districts and rock as one site plan, and does reopening a saved map generate it again? | [GEN Places](../systems/gen-places.md) |
+| How do I add my own kind of place, module, style or service to GEN Places in a recipe, and which parts carry? | [GEN Places modules](../systems/gen-places-modules.md) |
+| How do I reopen a painted Places map, preview its recipe and retain custom dimensions? | [Workbench hand-over](../operations/gen-places-workbench-handover.md) |
 | How do Strata, Flow Network and District Grammar generate interconnected chunks on demand? | [Procedural generation](../systems/procedural-world-generation.md); source/runtime scope belongs to [GEN-001 evidence](../audits/2026-10-18-gen001-procedural-generation.md) |
 | How do theme supersets/subsets, exclusions, blended brushstrokes, fine parameters and hard overrides combine? | [Procedural generation controls](../systems/procedural-world-generation.md), [configuration](configuration-reference.md) |
 | How can advanced structure modules extend generation without touching World, and can stale results overwrite player edits? | [Procedural generation](../systems/procedural-world-generation.md), [ownership](../architecture/data-ownership-and-lifetimes.md), [interfaces](interfaces-and-message-contracts.md) |
@@ -755,7 +758,7 @@ metadata and [frozen questions](retrieval-questions.json) define the evaluation 
 | API versions, packed samples/results | [Interfaces](interfaces-and-message-contracts.md) |
 | Invariants and incomplete enforcement | [Invariants](invariants.md) |
 | Exact tools, separate native/Web bindings | [Build guide](../operations/local-build-and-validation.md) |
-| Can worldgen showcases run concurrently without losing sanitizer coverage or accepting partial work? | [Parallel worldgen showcase execution](../operations/ci-execution-and-performance.md#parallel-worldgen-showcase-execution); seven required independent showcases precede nine ordered principal tests within the existing two-job Make limit. |
+| Can worldgen showcases run concurrently without losing sanitizer coverage or accepting partial work? | [Parallel worldgen showcase execution](../operations/ci-execution-and-performance.md#parallel-worldgen-showcase-execution); seven required independent showcases precede ten ordered principal tests within the existing two-job Make limit. |
 | How does soliding avoid repeated compilation without reusing stale objects or skipping tests? | [Soliding compilation reuse](../operations/ci-execution-and-performance.md#soliding-compilation-reuse), [local validation](../operations/local-build-and-validation.md#soliding-successor-validation); hosted timings and admission remain source-bound CI-OPT-003 PR evidence. |
 | How do six Native families and four Windows shards preserve CI coverage and deadlines, and may scope advice skip Native? | [Parallel validation contract](../operations/github-development-and-release.md#parallel-validation-and-source-scope-advice--2026-10-31), [exact coverage](../operations/testing-validation-and-replay.md#parallel-native-and-four-way-windows-admission), and [source-bound integration audit](../audits/2026-10-31-ci-parallel-production-integration.md). Scope advice grants no exemption; predecessor timing is not resulting-head qualification. |
 | CI drift, base-only build identity, release readiness | [Repository/release](../operations/github-development-and-release.md) |
@@ -975,6 +978,9 @@ production-default promotion.
 | How many loose pieces can there be, and how large? | [Limits](../architecture/objectshard-under-collapse.md#what-are-the-limits) |
 | How do I make oil, acid or lava fall fast and find their level? | [Quick liquids](../architecture/quick-liquids.md#why-did-oil-acid-and-lava-look-slow) |
 | How do plants cling to a Strata layer, or fall when their floor goes? | [Growth in mid-air](../architecture/quick-liquids.md#what-does-growth-do-when-its-room-has-gone) |
+| How do I preview Satin sheet and review a pump repair? | [Parts + art](../operations/material-district.md#how-do-i-compare-finishes-build-parts-and-review-art) |
+| How do I protect a doorway and revise Saltline with GEN brush? | [Local masks and locks](../architecture/shared-workbench-authoring-data.md#local-gen-brush-and-saltline) |
+| Where can I compare a leaky acid seam or break Tide Mill? | [District guide](../operations/material-district.md#what-does-assay-hall-show) |
 | How do I make any map breakable? | [The switch](../operations/breakable-worlds.md#how-do-i-make-a-map-breakable) |
 | Which breakable worlds are there? | [Worlds](../operations/breakable-worlds.md#which-worlds-were-made-for-it) |
 | How does the engine decide what gives way? | [General strength](../operations/breakable-worlds.md#how-is-it-decided-what-gives) |
@@ -984,3 +990,4 @@ production-default promotion.
 | How much of what breaks is left as rubble? | [Going back](../architecture/objectshard-under-collapse.md#how-does-a-piece-go-back-to-the-world) |
 
 [Collapse Theatre questions](retrieval-questions-collapse-theatre.json) are additive.
+[GEN Places questions](retrieval-questions-gen-places.json) are additive.

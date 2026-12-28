@@ -2,20 +2,22 @@ extends RefCounted
 ## The World's own palette program, reading one loose piece instead of the World.
 ## Derived from material_palette.gdshader at load, so there is one material programme, not two.
 const PALETTE := "res://shaders/material_palette.gdshader"
-const Domain = preload("res://scripts/palette_material_domain_variant.gd")
 const HEAD := """
 // ---- loose piece variant (workbench_piece_shader.gd)
-uniform sampler2D piece_cells : filter_nearest, repeat_disable;    // RG8, the native render_cells: material, projected condition
+uniform sampler2D piece_cells : filter_nearest, repeat_disable;    // RGBA8, native render_cells: ID low byte, condition, ID high byte, opaque
+int piece_material_id(vec4 sample_value) {
+	return int(round(sample_value.r * 255.0)) + 256 * int(round(sample_value.b * 255.0));
+}
 uniform ivec2 piece_size = ivec2(1);
 uniform ivec2 piece_origin = ivec2(0);      // World cell where local (0,0) was authored
 """
 const AT := """{
 	ivec2 at = ivec2(floor(pixel)) - piece_origin;
 	if (at.x < 0 || at.y < 0 || at.x >= piece_size.x || at.y >= piece_size.y) return 0;
-	return int(floor(texelFetch(piece_cells, at, 0).r * 255.0 + 0.5));
+	return piece_material_id(texelFetch(piece_cells, at, 0));
 }"""
 const TAIL := """
-uniform sampler2D start_cells : filter_nearest, repeat_disable;    // R8, World extent: the authored start's materials
+uniform sampler2D start_cells : filter_nearest, repeat_disable;    // RGBA8, same layout as the authored World
 uniform sampler2D shading : filter_nearest, repeat_disable;        // CyberMaterialShading, seven texels a material
 uniform sampler2D piece_lit : filter_nearest, repeat_disable;
 uniform sampler2D piece_way : filter_nearest, repeat_disable;
@@ -27,20 +29,53 @@ uniform vec2 piece_window_origin = vec2(0.0);
 uniform vec2 piece_window_size = vec2(1.0);
 uniform float piece_relief = 0.0;                 // the lighting panel's own strengths; all zero on Compatibility
 uniform float piece_surface = 0.0;
+uniform float piece_shadow = 0.0;
 uniform float piece_light = 0.0;
 uniform float piece_ambient = 1.0;
 uniform float piece_fresh_strength = 1.0;
 vec2 turned(vec2 v) { return v.x * pose_axis + v.y * vec2(-pose_axis.y, pose_axis.x); }
-// 1 on a face a cut or break exposed, less one cell further in: the start had solid matter there and this piece does not.
-float fresh_face(ivec2 authored) {
-	if (!piece_placed) return 0.0;
+// Only a break through a continuous substrate strips the finish. A gap in
+// the drawing, a painted outer edge or a support of another material is a seam.
+float fresh_face(ivec2 authored, int id) {
+	if (!piece_placed || piece_material_id(texelFetch(start_cells, authored, 0)) != id) return 0.0;
 	float seen = 0.0; ivec2 last = ivec2(world_size_px) - ivec2(1);
-	for (int r = 1; r <= 2; r++) for (int k = 0; k < 4; k++) {
-		ivec2 to = authored + (k == 0 ? ivec2(1, 0) : k == 1 ? ivec2(-1, 0) : k == 2 ? ivec2(0, 1) : ivec2(0, -1)) * r;
-		if (to.x < 0 || to.y < 0 || to.x > last.x || to.y > last.y || sampled_material_id(vec2(to), false) != 0) continue;
-		if (is_relief_solid(int(floor(texelFetch(start_cells, to, 0).r * 255.0 + 0.5)))) seen = max(seen, r == 1 ? 1.0 : 0.5);
+	for (int k = 0; k < 4; k++) {
+		ivec2 step_to = k == 0 ? ivec2(1, 0) : k == 1 ? ivec2(-1, 0) : k == 2 ? ivec2(0, 1) : ivec2(0, -1);
+		for (int r = 1; r <= 2; r++) {
+			ivec2 to = authored + step_to * r;
+			int other = sampled_material_id(vec2(to), false);
+			if (other == id) continue;
+			if (other != 0 || to.x < 0 || to.y < 0 || to.x > last.x || to.y > last.y) break;
+			if (piece_material_id(texelFetch(start_cells, to, 0)) != id) break;
+			if (r == 1) return 1.0;
+			seen = 0.5;
+		}
 	}
 	return seen;
+}
+// A narrow rim at the new edge. Keep coloured alloys, expose pale end grain
+// and scatter more light along the edge of a pane than through the face.
+vec4 broken_edge(vec4 bare, int id, vec2 cell) {
+	float grit = cheap_hash(cell + vec2(91.0, 17.0));
+	if (id == 35 || id == 55 || id == 71 || id == 72 || (id >= 120 && id <= 124) || id == 310 || id == 315) {
+		bare.rgb = mix(bare.rgb, vec3(0.73, 0.96, 1.0), 0.53 + grit * 0.39);
+		bare.a = max(bare.a, 0.79);
+	} else if (id == 74 || id == 314 || id == 317) {
+		bare.rgb = mix(vec3(0.32,0.10,0.045),vec3(1.0,0.64,0.21),grit);
+	} else if (id == 311 || id == 31 || id == 58 || id == 312) {
+		// Coarse inclusions on the fracture plane, attached to the slab.
+		float stone = cheap_hash(floor((cell+grit)/3.0));
+		bare.rgb *= 0.35 + 1.22*stone + 0.28*grit;
+	} else if (id == 7 || id == 46 || (id >= 81 && id <= 94)) {
+		float fibre = cheap_hash(vec2(floor(cell.x / 5.0), cell.y));
+		bare.rgb = mix(bare.rgb, vec3(0.96, 0.69, 0.39), 0.24 + fibre * 0.51);
+	} else if (id == 28 || (id >= 50 && id <= 54) || (id >= 62 && id <= 69) ||
+			(id >= 76 && id <= 80) || (id >= 113 && id <= 119 && id != 116)) {
+		bare.rgb = mix(bare.rgb, vec3(0.91, 0.94, 0.96), 0.18 + 0.5 * grit * grit);
+	} else {
+		bare.rgb *= 0.92 + grit * 0.62;
+	}
+	return bare;
 }
 // The four surfaces a coherent material can have, from skin_at in material_relief.compute.txt.
 vec2 piece_skin(int k, vec2 p, float s) {
@@ -53,21 +88,28 @@ vec2 piece_skin(int k, vec2 p, float s) {
 	if (k == 18) { float y = p.y + (value_noise(vec2(p.x / (s * 5.0), p.y / (s * 2.0))) - 0.5) * s * 3.0, r = value_noise(vec2(p.x / (s * 7.0), y * 0.75)); return vec2((r - 0.5) * 1.9, value_noise(vec2(p.x / (s * 8.0), y / 3.0)) - 0.5); }
 	return vec2(0.0);
 }
-void fragment() {
-	ivec2 local = clamp(ivec2(floor(UV * vec2(piece_size))), ivec2(0), piece_size - ivec2(1));
-	vec2 own = texelFetch(piece_cells, local, 0).rg;
-	int id = int(floor(own.r * 255.0 + 0.5));
-	if (id == 0) discard;
+// Let the real cut silhouette cast onto whatever is behind it. One pass,
+// including internal gaps and chipped edges. Never shade a box around the
+// piece or a location vacated by the body on the last completed turn.
+void vertex() {
+	vec2 pad = sign(UV - vec2(0.5)) * (piece_shadow > 0.0 ? 3.0 : 0.0);
+	VERTEX += pad;
+	UV += pad / vec2(piece_size);
+}
+vec4 piece_at(ivec2 p) {
+	if (p.x < 0 || p.y < 0 || p.x >= piece_size.x || p.y >= piece_size.y) return vec4(0.0);
+	return texelFetch(piece_cells, p, 0);
+}
+vec4 dressed_face(ivec2 local, vec4 own, int id) {
 	ivec2 authored = piece_origin + local;
 	vec2 cell = vec2(authored);
 	vec4 colour = material_colour(id, own.g, cell, false);
 	bool hard = is_relief_solid(id) || id >= FIRST_STATE_LOOK;
-	float raw = hard ? fresh_face(authored) * piece_fresh_strength : 0.0;
+	// Retain the visible state of burning or active cells.
+	float raw = hard && own.g <= 0.002 ? fresh_face(authored, id) * piece_fresh_strength : 0.0;
 	if (raw > 0.0) {
-		// Bare matter: the catalogue colour with no paint, seam or weather, a little pale and rough.
 		int flair; vec4 bare = material_base_colour(id, own.g, cell, flair);
-		bare.rgb *= 1.20 + (cheap_hash(cell + vec2(91.0, 17.0)) - 0.5) * 0.45;
-		colour.rgb = mix(colour.rgb, bare.rgb, raw * step(own.g, 0.002));
+		colour = mix(colour, broken_edge(bare, id, cell), raw);
 	}
 	vec3 base = colour.rgb;
 	if (piece_relief > 0.0 || piece_light > 0.0) {
@@ -104,7 +146,38 @@ void fragment() {
 		float top = max(result.r, max(result.g, result.b)); if (top > 1.0) result = mix(result / top, vec3(1.0), clamp((top - 1.0) * 0.35, 0.0, 0.5));
 		base = result;
 	}
-	COLOR = vec4(base, colour.a);
+	return vec4(base, colour.a);
+}
+void fragment() {
+	vec2 p = UV * vec2(piece_size);
+	ivec2 local = ivec2(floor(p));
+	vec4 own = piece_at(local);
+	int id = piece_material_id(own);
+	if (id != 0) {
+		COLOR = dressed_face(local, own, id);
+	} else {
+		if (piece_shadow <= 0.0) discard;
+		// Keep the direction fixed in the room as a beam rotates. The
+		// narrow contact edge is darker than its two-cell projected fringe.
+		vec2 axis_y = vec2(-pose_axis.y, pose_axis.x);
+		vec2 away = vec2(1.24, 2.34);
+		vec2 shift = vec2(dot(away, pose_axis), dot(away, axis_y));
+		int caster = piece_material_id(piece_at(ivec2(floor(p - shift * 0.41))));
+		float coverage = 0.70;
+		if (caster == 0) {
+			caster = piece_material_id(piece_at(ivec2(floor(p - shift))));
+			coverage = 0.38;
+		}
+		// On the lit side retain a thin contact edge, even when the
+		// rear panel and the physical beam use identical paint.
+		if (caster == 0) {
+			caster = piece_material_id(piece_at(ivec2(floor(p + shift * 0.28))));
+			coverage = 0.30;
+		}
+		if (caster == 0) discard;
+		if (caster == 35 || caster == 55 || caster == 71 || caster == 72 || caster == 260) coverage *= 0.44;
+		COLOR = vec4(0.01, 0.022, 0.032, coverage * min(1.0,piece_shadow));
+	}
 }
 """
 
@@ -120,13 +193,10 @@ static func _swap(code: String, signature: String, body: String) -> String:
 		i += 1
 	return ""
 
-static func code(lean: bool = true) -> String:
+static func code() -> String:
 	var source: Shader = load(PALETTE)
 	var text: String = source.get_meta(&"cyber_palette_source",source).code
-	# A loose piece is wall, wood, stone, steel, glass and what they burn or rust to: IDs 81-197 cannot be on it.
-	if lean:
-		var smaller: String = Domain.transform(text,31)
-		if not smaller.is_empty(): text = smaller
+	# Breakable can detach the building families too. Only the cell sampler changes.
 	text = _swap(text,"int sampled_material_id(vec2 pixel, bool previous_snapshot)",AT)
 	if text.is_empty(): return ""
 	var cut := text.find("void fragment() {")

@@ -2,6 +2,7 @@ extends "res://tests/test_pixelboats_workbench.gd"
 
 # --live streams into a running map. Paused arms also verify the complete
 # stored plane byte-for-byte against the source rather than a render hash.
+const STRIDE := preload("res://scripts/workbench_material_baseline.gd").STRIDE
 const Source = preload("res://scripts/workbench_frontier_source.gd")
 const Frontier = preload("res://scripts/workbench_frontier.gd")
 const FrontierQueue = preload("res://scripts/workbench_frontier_queue.gd")
@@ -177,18 +178,24 @@ func exercise_strip() -> bool:
 	if not check(not flow.raw and not ui._material_baseline.is_empty(),"flatten completed / "+str(ui.get_flatten_status())): return false
 	digest = ui._material_baseline.sha256
 	var cells := PackedByteArray()
-	cells.resize(4096*512*2)
+	cells.resize(4096*512*STRIDE)
 	for i: int in 32:
 		for r: Array in Source.produce("procedural",i).runs:
+			var material := CyberMaterialFinish.material_of(r[4])
+			var finish := CyberMaterialFinish.finish_of(r[4])
 			for y: int in range(r[1],r[1]+r[3]):
-				for x: int in range(r[0],r[0]+r[2]): cells.encode_u16(2*(4096*y+x),r[4])
+				for x: int in range(r[0],r[0]+r[2]):
+					var offset := STRIDE*(4096*y+x)
+					cells.encode_u16(offset,material)
+					cells[offset+2] = finish
 	var actual: PackedByteArray = ui._material_baseline.cells
 	if not check(actual.size()==cells.size(),"complete native plane"): return false
 	if not live and not check(cells==actual,"exact stored material plane"): return false
 	var displaced := 0
 	var mismatch := 0
 	var before := 0
-	for p: int in range(0,actual.size(),2):
+	for p: int in range(0,actual.size(),STRIDE):
+		if cells[p+2]!=actual[p+2]: mismatch+=1
 		var original := cells.decode_u16(p)
 		var stored := actual.decode_u16(p)
 		if original==2: before+=1

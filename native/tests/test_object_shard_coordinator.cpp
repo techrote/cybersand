@@ -2424,6 +2424,34 @@ void m4_conservative_contact_keeps_native_terrain_live() {
 
 std::vector<ShardEditRequest> batch_witnesses(Coordinator& coordinator,Handle handle);
 
+void layered_blast_retains_load_paths() {
+    using M = Material;
+    Coordinator c(small_config());
+    const auto session=c.m4_owner_readback().session;
+    const auto strike=[&](int x,ShardAction action) {
+        const std::array<WorldEditTarget,1> cells{{
+            {x,10,c.inspect_world(x,10),c.world_witness(x,10)}}};
+        const auto result=c.act_on_world_batch(session,c.next_transaction(),
+            c.world_material_revision(),cells,action);
+        CHECK(result.result.outcome==Outcome::Accepted && result.stats.changed_cells==1);
+        check_population_balance(c);
+        return c.inspect_world(x,10).material;
+    };
+    CHECK(c.edit(10,10,{M::MeshConcrete}).outcome==Outcome::Accepted);
+    CHECK(c.edit(11,10,{M::MeshConcrete}).outcome==Outcome::Accepted);
+    CHECK(c.edit(12,10,{M::BlastLaminate}).outcome==Outcome::Accepted);
+    CHECK(c.edit(13,10,{M::JacketCable}).outcome==Outcome::Accepted);
+    CHECK(c.edit(14,10,{M::BlastLaminate}).outcome==Outcome::Accepted);
+    CHECK(strike(10,ShardAction::Crumble)==M::BareMesh);
+    CHECK(strike(11,ShardAction::Crumble)==M::Stone);
+    CHECK(strike(12,ShardAction::Crumble)==M::RetainedGlass);
+    CHECK(strike(13,ShardAction::Crumble)==M::CableCore);
+    CHECK(strike(14,ShardAction::Erase)==M::Empty);
+    CHECK(strike(10,ShardAction::Crumble)==M::Rust);
+    CHECK(strike(12,ShardAction::Crumble)==M::Cullet);
+    CHECK(strike(13,ShardAction::Crumble)==M::AlloyFilings);
+}
+
 void m5_witnessed_world_support_withdrawal_preserves_ordinary_custody() {
     const auto exercise=[](Coordinator& coordinator) {
         CHECK(coordinator.edit(31,30,{Material::Wall}).outcome==Outcome::Accepted);
@@ -2623,8 +2651,13 @@ void settled_piece_is_laid_at_any_angle_and_wakes_when_undermined() {
         for (int y=20;y<26;++y) for (int x=40;x<64;++x)
             authored=attached.edit(x,y,{x<52 ? Material::Wood : Material::RedBrick,static_cast<std::uint16_t>((x*7+y)%200),0,static_cast<std::int16_t>(200+x-y)}).outcome==Outcome::Accepted && authored;
         CHECK(authored);
+        // Two alternating brick finishes. The state's low bit follows each
+        // exact cell through rotation and displacement independently of paint.
+        for (int y=20;y<26;++y) for (int x=52;x<64;++x)
+            CHECK(owner.set_finish(x,y,static_cast<std::uint8_t>(50U+(owner.stored_state_a(x,y)&1U))));
         const auto loose=discover(attached);CHECK(loose.outcome==Outcome::Accepted);
         if (loose.outcome!=Outcome::Accepted || !activate(attached,loose.shard)) continue;
+        CHECK(owner.stored_finish(52,20)==0U);
         // Turn it in bounded steps, then build the ground up to it: living wood is
         // hard but never cohesive, so nothing here can tie the piece down.
         for (int step=0;step<16;++step) {
@@ -2666,6 +2699,7 @@ void settled_piece_is_laid_at_any_angle_and_wakes_when_undermined() {
         for (int y=0;y<96;++y) for (int x=0;x<128;++x) {
             const auto m=owner.stored_material(x,y);
             if (m!=Material::Wood && m!=Material::RedBrick) continue;
+            CHECK(owner.stored_finish(x,y)==(m==Material::RedBrick ? 50U+(owner.stored_state_a(x,y)&1U) : 0U));
             const auto dx=x+.5-shown.x,dy=y+.5-shown.y,lx=c*dx+n*dy,ly=-n*dx+c*dy;
             furthest=std::max({furthest,-lx,lx-26.,-ly,ly-8.});
         }
@@ -5588,6 +5622,7 @@ int main() {
     m4_vacancy_pool_keeps_the_exact_radius_boundary();
     m4_sparse_occupancy_matches_legacy_and_reuse_requires_fresh_witnesses();
     m4_conservative_contact_keeps_native_terrain_live();
+    layered_blast_retains_load_paths();
     m5_witnessed_world_support_withdrawal_preserves_ordinary_custody();
     m4_retained_native_terrain_edits_keep_projected_custody();
     m4_native_hard_retirement_preserves_stationary_edit_custody();

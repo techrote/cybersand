@@ -77,7 +77,7 @@ def source_digest(path: Path) -> str:
 
 
 def parse_materials(text: str) -> list[dict]:
-    enum = text[text.index("enum class Material : std::uint8_t {"):]
+    enum = text[text.index("enum class Material : std::uint16_t {"):]
     enum = enum[:enum.index("};")]
     ids = {int(v): n for n, v in re.findall(r"^\s*([A-Z]\w*)\s*=\s*(\d+),", enum, re.M)}
     table = text[text.index("kMaterialDefinitions{{"):]

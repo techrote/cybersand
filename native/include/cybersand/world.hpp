@@ -568,7 +568,7 @@ public:
     // First x in [x,last] of row y holding `material`; last+1 when there is none.
     [[nodiscard]] std::int64_t next_in_row(std::int64_t x,std::int64_t last,std::int64_t y,Material material) const;
     // Materials of ascending row-major cells of `region`.
-    void read_materials(std::span<const std::uint32_t> indices,RectI64 region,std::uint8_t* out) const noexcept;
+    void read_materials(std::span<const std::uint32_t> indices,RectI64 region,std::uint16_t* out) const noexcept;
     [[nodiscard]] TransientCompositionReceipt compose_transient_obstacles(
         std::span<const TransientCompositionCell> immutable_gcr,
         std::span<const TransientCompositionCell> mutable_shards,
@@ -873,19 +873,26 @@ public:
     // invalidation stream and never acknowledges or mutates render dirtiness.
     // Normal 128x128 storage chunks map exactly to four 64x64 collider tiles.
     [[nodiscard]] HardSurfaceInvalidation take_hard_surface_invalidation();
+    // A two-channel render snapshot cannot describe wide identities. Query once
+    // per publication, before retiring any dirty regions.
+    [[nodiscard]] bool needs_wide_snapshot() const noexcept;
     void copy_render_cells(RectI64 region, std::span<std::uint8_t> destination,
-                           std::size_t stride_bytes) const;
-    // One display material byte per cell. Fractional Water uses stable
-    // render-only coverage dithering; authoritative mass is never mutated.
+                           std::size_t stride_bytes, bool wide = false) const;
+    // Legacy R8 occupancy. The reserved byte 10 marks a nonempty wide ID,
+    // never a material. Use stored_material or a wide snapshot for identity.
+    // Fractional Water uses stable render-only coverage dithering.
+    static constexpr std::uint8_t legacy_occupancy(Material material) noexcept {
+        static_assert(!valid_material(10U));
+        return static_cast<std::uint16_t>(material) > 255U ? 10U : static_cast<std::uint8_t>(material);
+    }
     void copy_material_cells(RectI64 region, std::span<std::uint8_t> destination,
                              std::size_t stride_bytes) const;
     void copy_rgba(RectI64 region, std::span<std::uint8_t> destination, std::size_t stride_bytes) const;
     // One bit per cell (bit x % 64 of word x / 64 in each row), set where the
     // stored material is a hard surface (MaterialRules::is_hard_surface).
     // region.width must be a positive multiple of 64; non-resident cells are
-    // Empty. The display dithering and parcel overlay of copy_material_cells
-    // only exchange Water and Empty, neither of which is a hard surface, so
-    // this mask equals is_hard_surface of that projection cell by cell. The
+    // Empty. This mask uses full IDs, independent of the R8 occupancy marker.
+    // Display dithering and parcel overlays only exchange Water and Empty. The
     // last included coordinate must be representable (the exclusive end need
     // not be); host-unrepresentable or undersized requests throw before any
     // destination word is written.
@@ -1097,8 +1104,8 @@ private:
     // inline storage pushed World past its 64 KiB stack-footprint budget.
     std::shared_ptr<const std::vector<BehaviourProfile>> behaviour_profiles_;
     std::size_t behaviour_profile_count_ = 0;
-    std::array<std::uint8_t, 256> behaviour_slots_ = [] {
-        std::array<std::uint8_t, 256> slots{};
+    std::array<std::uint8_t, kMaterialCapacity> behaviour_slots_ = [] {
+        std::array<std::uint8_t, kMaterialCapacity> slots{};
         slots.fill(kNoBehaviour);
         return slots;
     }();
@@ -1157,7 +1164,7 @@ private:
     void keep_cell_active(std::int64_t x, std::int64_t y, JobEffects* effects) noexcept;
     struct SwiftStep { std::int64_t x = 0, y = 0; Material material{}; std::int8_t along = 0; };
     static constexpr std::size_t kSwiftStepsPerJob = 1024;
-    std::array<std::uint8_t, 256> swift_fall_{}, swift_level_{};
+    std::array<std::uint8_t, kMaterialCapacity> swift_fall_{}, swift_level_{};
     std::vector<SwiftStep> swift_serial_, swift_scratch_;
     bool swift_enabled_ = false;
     void advance_swift();
@@ -1165,7 +1172,7 @@ private:
     struct HeadRun { std::int64_t y = 0, x0 = 0, x1 = 0; std::uint32_t parent = 0; Material material{}; };
     struct HeadScan { const Chunk* chunk = nullptr; ChunkCoord coord{}; std::vector<HeadRun> runs; bool awake = false, current = false; };
     struct HeadEnd { std::uint32_t body = 0; std::int64_t y = 0, x = 0; };
-    std::array<std::uint8_t, 256> head_flow_{};
+    std::array<std::uint8_t, kMaterialCapacity> head_flow_{};
     std::vector<HeadScan> head_scans_;
     std::vector<HeadRun> head_runs_;
     std::vector<HeadEnd> head_sources_, head_outlets_;
@@ -1177,27 +1184,29 @@ private:
     std::uint32_t growth_pace_ = 0;
     std::uint32_t wave_settle_after_ = 0;
     static constexpr std::int32_t kSettleDampShift = 8, kSettleStick = 2048, kSettleHead = 8, kSettleLidShift = 4;
-    std::array<std::uint8_t, 256> may_run_{}; // By material, renewed every tick.
+    // These inline tick tables are indexed only by admitted cell IDs. Unassigned
+    // capacity needs neither stack space in each World nor a per-tick probe.
+    std::array<std::uint8_t, kMaterialDefinitions.size()> may_run_{}; // By material, renewed every tick.
     // Most loose cells find nothing to do when they are visited. For the materials whose rule
     // is only to fall, rise, spread and answer what touches them, that can be read off the
     // cells around: see at_rest(). One table for each such material the World holds, renewed
     // every tick, says of every neighbour whether it is quiet (1), holds from below (2) or
     // from above (4), and is there at all (8). `rest_slot_`: which table, or none.
     struct RestTable {
-        std::array<std::uint8_t, 256> beside{};
+        std::array<std::uint8_t, kMaterialDefinitions.size()> beside{};
         std::uint8_t above = 0, side = 0, below = 0; // what is needed of each
         std::int16_t state_b = -1;                   // the only one it may have, or any
     };
     static constexpr std::size_t kRestTables = 24;
     std::array<RestTable, kRestTables> rest_tables_{};
-    std::array<std::uint8_t, 256> rest_slot_{};
+    std::array<std::uint8_t, kMaterialDefinitions.size()> rest_slot_{};
     void renew_rest_tables() noexcept;
     [[nodiscard]] bool at_rest(const RestTable& table, const Chunk& chunk, std::int32_t local_x, std::int32_t local_y,
         std::int64_t world_x, std::int64_t world_y) const noexcept;
     RectI64 growth_anchor_region_{};
     std::vector<std::uint8_t> growth_anchor_, growth_seen_;
     std::vector<std::uint32_t> growth_marked_; // Every cell whose growth_seen_ may not be zero.
-    [[nodiscard]] static const std::array<std::uint8_t, 256>& soft_growth() noexcept;
+    [[nodiscard]] static const std::array<std::uint8_t, kMaterialCapacity>& soft_growth() noexcept;
     [[nodiscard]] bool holds_growth(const Chunk& chunk, std::int32_t y, std::int32_t first_x, std::int32_t last_x) const noexcept;
     std::vector<std::uint32_t> falling_growth_;
     void drop_growth();

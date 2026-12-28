@@ -6,6 +6,8 @@ extends SceneTree
 const History = preload("res://scripts/workbench_paint_editor_history.gd")
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Store = preload("res://scripts/workbench_generated_map.gd")
+const Prepared = preload("res://tests/support/prepared_material_plane.gd")
+const COATED_MESH := 311 | (93 << 16)
 const Contract = preload("res://scripts/microscenario_contract.gd")
 const LABEL := "paint001-history-regression"
 const EXTENT := Vector2i(512,512)
@@ -65,8 +67,8 @@ func mixed_cells() -> PackedInt32Array:
 	return result
 
 
-func reference(setup: Dictionary, packet: Dictionary = {}) -> PackedByteArray:
-	var values: PackedByteArray = packet.cells.duplicate() if not packet.is_empty() else PackedByteArray()
+func reference(setup: Dictionary, packet: Dictionary = {}) -> PackedInt32Array:
+	var values := PackedInt32Array(Array(packet.cells)) if not packet.is_empty() else PackedInt32Array()
 	if values.is_empty(): values.resize(512*512)
 	for stamp: Array in setup.edits:
 		if stamp.size() == 5:
@@ -99,12 +101,12 @@ func verify_native(setup: Dictionary, packet: Dictionary = {}) -> void:
 	for y: int in range(196,217):
 		for x: int in range(196,217):
 			var actual: Dictionary = bridge.inspect_cell(world,Vector2i(x,y))
-			check(actual.get("ok",false) and int(actual.get("material",-1)) == expected[y*512+x],
+			check(actual.get("ok",false) and int(actual.get("material",-1)) == (expected[y*512+x] & 0xffff),
 				"native stored material at %d/%d" % [x,y])
 	if not packet.is_empty():
 		var receipt: Dictionary = world.get_applied_liquid_construction_receipt()
-		check(receipt.get("generated_prepared_material_sha256","") == Store.digest(expected),
-			"all 262144 native stored IDs match original generation plus exact edits")
+		check(receipt.get("generated_prepared_material_sha256","") == Store.digest(Prepared.encode(expected)),
+			"all 262144 native stored IDs and finishes match original generation plus exact edits")
 		check(receipt.get("generated_source_sha256","") == packet.sha256,"native preserves GEN source identity")
 	check(world.get_tick_index() == 0,"saved authored start has not claimed evolved simulation")
 
@@ -117,7 +119,7 @@ func controls(base: Dictionary, packet: Dictionary) -> void:
 	for invalid: PackedInt32Array in [PackedInt32Array(),PackedInt32Array([1,2]),
 			PackedInt32Array([200,200,58,200,200,0]),PackedInt32Array([201,200,58,200,200,0]),
 			PackedInt32Array([-1,2,58]),PackedInt32Array([512,2,58]),
-			PackedInt32Array([1,2,10]),PackedInt32Array([1,2,235]),PackedInt32Array([1,2,256])]:
+			PackedInt32Array([1,2,10]),PackedInt32Array([1,2,318]),PackedInt32Array([1,2,65535])]:
 		var before: Dictionary = base.duplicate(true)
 		check(not History.prepare(base,invalid).accepted and base == before,"invalid plan refuses without authoring mutation")
 	var oversized := PackedInt32Array()
@@ -224,6 +226,7 @@ func run() -> void:
 		if check(ordinary.has("setup") and saved.get("generated",false),"fresh process reads both saved formats"):
 			var packet := generated(saved.generation.recipe)
 			check(Store.provenance(packet) == saved.generation,"fresh native regeneration matches all persisted identities")
+			check(saved.setup.edits.has([210,208,1,1,COATED_MESH]),"generated start retains coated mesh paint on reopen")
 			verify_native(ordinary.setup)
 			verify_native(saved.setup,packet)
 			check(saved.setup.actors.size() == 1 and saved.setup.selected == 1 \
@@ -257,8 +260,11 @@ func run() -> void:
 			verify_native(dense_plain.setup)
 			verify_native(dense_gen.setup,packet)
 		var ordinary: Dictionary = History.prepare(base,mixed_cells())
-		var generated_start: Dictionary = History.prepare(base,mixed_cells(),packet)
+		var painted := mixed_cells()
+		painted.append_array(PackedInt32Array([210,208,COATED_MESH]))
+		var generated_start: Dictionary = History.prepare(base,painted,packet)
 		if check(ordinary.accepted and generated_start.accepted,"both saved-start candidates admitted"):
+			check(generated_start.setup.edits.has([210,208,1,1,COATED_MESH]),"generated start accepts coated mesh over compact source")
 			check(Setup.write_named(LABEL,ordinary.setup).is_empty(),"atomic ordinary Setup-v2 save")
 			check(Store.write_named(LABEL+"-generated",generated_start.setup,packet).is_empty(),"atomic generated-start v1 save")
 			verify_native(ordinary.setup)

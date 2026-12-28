@@ -29,7 +29,7 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::Zero,   // cloner
         VisualStateSource::StateA, // fire lifetime
         VisualStateSource::StateB, // wood burn progress
-        VisualStateSource::Zero,   // lava
+        VisualStateSource::StateA,   // lava
         VisualStateSource::Zero,   // ice
         VisualStateSource::Zero,   // invalid
         VisualStateSource::StateA, // plant energy
@@ -50,7 +50,7 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::Zero,   // gunpowder
         VisualStateSource::StateB, // coal burn progress
         VisualStateSource::StateB, // metal charge
-        VisualStateSource::Zero,   // rust
+        VisualStateSource::StateA,   // rust
         VisualStateSource::StateA, // cement cure remaining
         VisualStateSource::Zero,   // concrete
         VisualStateSource::Zero,   // toxic sludge
@@ -155,7 +155,7 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::Zero,   // heat-shield tile
         VisualStateSource::Zero, // fuel-gas
         VisualStateSource::StateA, // flammable-vapour
-        VisualStateSource::Zero, // ash
+        VisualStateSource::StateA, // ash
         VisualStateSource::StateA, // resin
         VisualStateSource::StateB, // cured-resin
         VisualStateSource::Zero, // aerogel
@@ -234,7 +234,7 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::Zero, // glazed-lining
         VisualStateSource::Zero, // soda-ash
         VisualStateSource::StateA, // shatter-panel
-        VisualStateSource::Zero, // cullet
+        VisualStateSource::StateA, // cullet
         VisualStateSource::StateA, // rich-loam
         VisualStateSource::Zero, // spent-loam
         VisualStateSource::StateB, // thirst-moss
@@ -256,6 +256,89 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
         VisualStateSource::StateA, // charge-bank
         VisualStateSource::Zero, // swell-clay
         VisualStateSource::StateB, // swollen-clay
+        VisualStateSource::StateA, // alloy-filings, substrate of the cut
+        VisualStateSource::StateB, // trellis-bud moisture
+        VisualStateSource::StateA, // latch-relay pulse
+        VisualStateSource::StateA, // lime-mortar
+        VisualStateSource::StateA, // kiln-brick
+        VisualStateSource::StateA, // tempered-pane
+        VisualStateSource::StateA, // quench-tile
+        VisualStateSource::StateB, // felt-board
+        VisualStateSource::StateB, // pitch-pine
+        VisualStateSource::StateA, // fire-door
+        VisualStateSource::StateA, // salt-plaster
+        VisualStateSource::StateB, // dock-moss
+        VisualStateSource::StateB, // salt-vine
+        VisualStateSource::StateB, // ash-fern
+        VisualStateSource::StateB, // lantern-cap
+        VisualStateSource::StateB, // spark-fuse
+        VisualStateSource::StateB, // float-switch
+        VisualStateSource::StateB, // smoke-eye
+        VisualStateSource::StateB, // trip-bolt
+        VisualStateSource::StateA, // hydraulic-lime
+        VisualStateSource::StateA, // sand-cast
+        VisualStateSource::StateA, // boiler-scale
+        VisualStateSource::StateA, // ceramic-fibre
+        VisualStateSource::StateA, // bitumen-roll
+        VisualStateSource::StateA, // straw-bale
+        VisualStateSource::StateA, // frost-block
+        VisualStateSource::StateA, // cast-wax
+        VisualStateSource::StateA, // foam-concrete
+        VisualStateSource::StateA, // tempering-clay
+        VisualStateSource::StateA, // oilcloth
+        VisualStateSource::StateA, // sea-cement
+        VisualStateSource::StateA, // slag-glass
+        VisualStateSource::StateA, // copper-laminate
+        VisualStateSource::StateA, // bloom-steel
+        VisualStateSource::StateA, // shock-grout
+        VisualStateSource::StateA, // smoke-baffle
+        VisualStateSource::StateA, // steam-trap
+        VisualStateSource::StateA, // salt-screen
+        VisualStateSource::StateA, // cullet-chute
+        VisualStateSource::StateA, // filings-grate
+        VisualStateSource::StateA, // oil-wick
+        VisualStateSource::StateA, // ember-screen
+        VisualStateSource::StateA, // soot-bed
+        VisualStateSource::StateA, // reed-knot
+        VisualStateSource::StateA, // salt-fan
+        VisualStateSource::StateA, // brick-ivy
+        VisualStateSource::StateA, // cinder-cup
+        VisualStateSource::StateA, // rust-root
+        VisualStateSource::StateA, // silk-pod
+        VisualStateSource::StateA, // salt-bladder
+        VisualStateSource::StateA, // ash-mat
+        VisualStateSource::StateA, // oil-float
+        VisualStateSource::StateA, // brine-probe
+        VisualStateSource::StateA, // frost-stat
+        VisualStateSource::StateA, // steam-bell
+        VisualStateSource::StateA, // glass-counter
+        VisualStateSource::StateA, // ore-pickup
+        VisualStateSource::StateA, // root-tap
+        VisualStateSource::StateA, // flue-stat
+        VisualStateSource::StateA, // diode-plate
+        VisualStateSource::StateA, // fork-relay
+        VisualStateSource::StateA, // coincidence-gate
+        VisualStateSource::StateA, // odd-gate
+        VisualStateSource::StateA, // seal-relay
+        VisualStateSource::StateA, // tick-relay
+        VisualStateSource::StateA, // drop-glass
+        VisualStateSource::StateA, // flood-patch
+        VisualStateSource::StateA, // fireclay
+        VisualStateSource::StateA, // kiln-shelf
+        VisualStateSource::StateA, // char-board
+        VisualStateSource::StateA, // drench-pad
+        VisualStateSource::StateA, // drain-cord
+        VisualStateSource::StateA, // slip-grout
+        VisualStateSource::StateA, // stitch-plate
+        VisualStateSource::StateA, // ash-cement
+        VisualStateSource::StateA, // blast-laminate
+        VisualStateSource::StateA, // mesh-concrete
+        VisualStateSource::StateA, // ablative-tile
+        VisualStateSource::StateA, // brine-seal
+        VisualStateSource::StateA, // jacket-cable
+        VisualStateSource::StateA, // retained-glass
+        VisualStateSource::StateA, // bare-mesh
+        VisualStateSource::StateA, // cable-core
     }};
 
 [[nodiscard]] constexpr std::uint8_t project_visual_state(
@@ -270,6 +353,34 @@ inline constexpr std::array<VisualStateSource, kMaterialDefinitions.size()>
     // Logic and sense cells: a live pulse is bright, waiting or tripped is half lit.
     if (material >= Material::DelayCell && material <= Material::LoadCell)
         return state_a != 0U && state_a <= 4U ? 255U : (state_a != 0U && material == Material::DelayCell) || state_b != 0U ? 96U : 0U;
+    // A grain carries its exact parent in the 16-bit A field. The one-byte
+    // surface channel selects the closest palette family for wide origins.
+    if (carries_wide_identity(material, state_a) && state_a >= 256U) {
+        const auto parent = static_cast<Material>(state_a);
+        if (material == Material::Stone && parent == Material::AblativeTile)
+            return static_cast<std::uint8_t>(Material::TerracottaTile);
+        if (material == Material::Rust && parent == Material::BareMesh)
+            return static_cast<std::uint8_t>(Material::RustedSteel);
+        if (material == Material::AlloyFilings && (parent == Material::CableCore || parent == Material::JacketCable))
+            return static_cast<std::uint8_t>(Material::Copper);
+        switch (material) {
+        case Material::Stone: return static_cast<std::uint8_t>(Material::Concrete);
+        case Material::Rust: return static_cast<std::uint8_t>(Material::SteelPlate);
+        case Material::Ash: return static_cast<std::uint8_t>(Material::FeltBoard);
+        case Material::Cullet: return static_cast<std::uint8_t>(Material::TemperedPane);
+        case Material::AlloyFilings:
+            return static_cast<std::uint8_t>(state_a == static_cast<unsigned>(Material::CopperLaminate) ?
+                Material::Copper : Material::AluminiumPanel);
+        default: break;
+        }
+    }
+    // Event Stone still shows states 0/1. Only crumbled islands have a substrate.
+    if (material == Material::Stone && state_b == 2U && state_a > 2U)
+        return static_cast<std::uint8_t>(state_a);
+    if (material == Material::FeltBoard)
+        return state_b != 0U ? 255U : (state_a > 0U && state_a <= 24U ? 128U : 0U);
+    if (material == Material::LatchRelay)
+        return state_a != 0U ? 255U : state_b == 1U ? 128U : state_b == 2U ? 32U : 0U;
     switch (kVisualStateSources[index]) {
         case VisualStateSource::StateA:
             return material == Material::Water

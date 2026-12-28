@@ -200,14 +200,14 @@ def _current_fallback_facts(root: Path, count: int) -> dict:
         if name not in {"WORLD_WIDTH", "WORLD_HEIGHT", "LAST_BUILDING_MATERIAL",
                         "FIRST_RENAISSANCE_MATERIAL", "FIRST_LABORATORY_MATERIAL", "FIRST_MEGAFLORA_MATERIAL",
                         "FIRST_EXPANSION_MATERIAL"})
-    if (count not in (167, 186, 198, 235)
+    if (count not in (167, 186, 198, 235, 238, 302, 310, 318)
             or len(identities) != count - 1 or set(identities.values()) != set(range(count)) - {10}
             or constants.get("LAST_MATERIAL") != count - 1 or constants.get("LAST_BUILDING_MATERIAL") != 131
             or constants.get("FIRST_RENAISSANCE_MATERIAL") != 132 or constants.get("FIRST_LABORATORY_MATERIAL") != 161
             or constants.get("FIRST_MEGAFLORA_MATERIAL") != (167 if count >= 186 else None)
-            or constants.get("FIRST_EXPANSION_MATERIAL") != (198 if count == 235 else None)):
+            or constants.get("FIRST_EXPANSION_MATERIAL") != (198 if count >= 235 else None)):
         raise ParityError("current fallback: identities must retain Invalid10 and exact append-only bounds")
-    density = [0] * 256
+    density = [0] * max(256, count)
     body = compatibility._function(cell, "_material_density")
     pending, default = None, False
     for line in body.splitlines():
@@ -353,17 +353,19 @@ def check(root: Path = ROOT, *, source: Path | None = None, candidate: Path | No
     measurements = {}
     with tempfile.TemporaryDirectory(prefix="cybersand-mat353-parity-") as directory:
         temporary = Path(directory)
-        native_executable = temporary / "native-oracle"
-        candidate_executable = temporary / "candidate-parity"
+        suffix = ".exe" if os.name == "nt" else ""
+        native_executable = temporary / ("native-oracle" + suffix)
+        candidate_executable = temporary / ("candidate-parity" + suffix)
         common = [*compiler, "-std=c++20", "-O2", "-Wall", "-Wextra", "-Werror", "-I", str(root / "native/include")]
         original_command = [*common, str(root / ORACLE), str(root / NATIVE_SOURCE), "-o", str(native_executable)]
         _, measurements["native_compile_seconds"] = run(original_command, root)
         # The header is actually compiled and interpreted; parsing its text or
         # comparing two Python representations alone would not establish this.
         # Include spelling is a preprocessor string, not shell code.
-        if any(character in str(candidate) for character in ('"', '\\', '\n', '\r')):
+        include_path = candidate.as_posix()  # C++ accepts forward slashes on Windows.
+        if any(character in include_path for character in ('"', '\\', '\n', '\r')):
             raise ParityError("candidate header path cannot contain quotes, backslashes, or newlines")
-        include_macro = '-DCYBERSAND_MATERIAL_CANDIDATE_HEADER="' + str(candidate) + '"'
+        include_macro = '-DCYBERSAND_MATERIAL_CANDIDATE_HEADER="' + include_path + '"'
         candidate_command = [*common, include_macro, str(root / ORACLE), str(root / NATIVE_SOURCE),
                              "-o", str(candidate_executable)]
         _, measurements["candidate_compile_seconds"] = run(candidate_command, root)
@@ -384,12 +386,13 @@ def check(root: Path = ROOT, *, source: Path | None = None, candidate: Path | No
 
         def recipe(command: list[str]) -> list[str]:
             return [part.replace(str(temporary), "${BUILD_DIRECTORY}").replace(str(root), "${REPO_ROOT}")
+                    .replace(root.as_posix(), "${REPO_ROOT}")
                     for part in command]
 
         commands = {"native_compile": recipe(original_command), "candidate_compile": recipe(candidate_command),
-                    "native_snapshot": ["${BUILD_DIRECTORY}/native-oracle", "--snapshot"],
-                    "candidate_snapshot": ["${BUILD_DIRECTORY}/candidate-parity", "--candidate-snapshot"],
-                    "candidate_validation": ["${BUILD_DIRECTORY}/candidate-parity", "--parity"]}
+                    "native_snapshot": ["${BUILD_DIRECTORY}/native-oracle" + suffix, "--snapshot"],
+                    "candidate_snapshot": ["${BUILD_DIRECTORY}/candidate-parity" + suffix, "--candidate-snapshot"],
+                    "candidate_validation": ["${BUILD_DIRECTORY}/candidate-parity" + suffix, "--parity"]}
     for key, measured in measurements.items():
         if key.endswith("_seconds"):
             measurements[key] = round(measured, 6)

@@ -1,4 +1,4 @@
-"""Current 235-row fallback identity; the retained #823 fixture stays intact."""
+"""Current 238-row fallback identity; the retained #823 fixture stays intact."""
 from __future__ import annotations
 
 import copy
@@ -35,13 +35,13 @@ class MegafloraFallbackFacts(unittest.TestCase):
     def test_current_rows_preserve_old_prefix_and_explicit_new_hard_surfaces(self):
         result = self.check()
         self.assertEqual(result["retained_fallback_prefix_rows_equal"], 132)
-        self.assertEqual(result["palette_rgba8_rows_equal"], 235)
-        self.assertEqual(result["valid_identity_id_set_equal"], 234)
-        self.assertEqual(result["hard_surface_ids_equal"], 169)
-        self.assertEqual(result["granular_support_ids_equal"], 18)
+        self.assertEqual(result["palette_rgba8_rows_equal"], 318)
+        self.assertEqual(result["valid_identity_id_set_equal"], 317)
+        self.assertEqual(result["hard_surface_ids_equal"], 239)
+        self.assertEqual(result["granular_support_ids_equal"], 19)
         self.assertEqual(result["retained_slush_density"], {"native": 1080, "fallback": 1100})
         self.assertFalse(result["godot_executed"])
-        facts = parity._current_fallback_facts(self.root, 235)
+        facts = parity._current_fallback_facts(self.root, 318)
         self.assertEqual([value for value in facts["hard_surface_ids"] if 167 <= value < 198],
                          sorted(parity.compatibility.MEGAFLORA_HARD_IDS | {186,187,188,189,191,194,196,197}))
 
@@ -51,12 +51,12 @@ class MegafloraFallbackFacts(unittest.TestCase):
             self.check()
 
     def test_new_grass_does_not_inherit_hard_surface(self):
-        self.replace("cell_world.gd", ", SWOLLEN_CLAY:", ", SWOLLEN_CLAY, MEADOW_GRASS:")
+        self.replace("cell_world.gd", ", CABLE_CORE:", ", CABLE_CORE, MEADOW_GRASS:")
         with self.assertRaisesRegex(parity.ParityError, "fallback/hard-surface"):
             self.check()
 
     def test_new_hard_tissue_does_not_inherit_granular_support(self):
-        self.replace("interaction_policy.gd", ", 140, 203, 207, 211, 213, 233:", ", 140, 181, 203, 207, 211, 213, 233:")
+        self.replace("interaction_policy.gd", ", 140, 203, 207, 211, 213, 233, 235:", ", 140, 181, 203, 207, 211, 213, 233, 235:")
         with self.assertRaisesRegex(parity.ParityError, "fallback/granular-support"):
             self.check()
 
@@ -69,7 +69,7 @@ class MegafloraFallbackFacts(unittest.TestCase):
 
     def test_new_sentinel_and_unallocated_bounds_are_exact(self):
         for before, after in (("const FIRST_MEGAFLORA_MATERIAL: int = 167", "const FIRST_MEGAFLORA_MATERIAL: int = 166"),
-                              ("const LAST_MATERIAL: int = 234", "const LAST_MATERIAL: int = 235")):
+                              ("const LAST_MATERIAL: int = 317", "const LAST_MATERIAL: int = 318")):
             with self.subTest(change=after):
                 self.replace("cell_world.gd", before, after)
                 with self.assertRaisesRegex(parity.ParityError, "identities"):

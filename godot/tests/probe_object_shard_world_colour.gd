@@ -29,7 +29,7 @@ func run() -> void:
 				times.append(d)
 			if i%3 == 0:
 				var frame: Dictionary = workshop._frame
-				digest.update(frame.world_materials)
+				digest.update(frame.world_materials.to_byte_array())
 				digest.update(frame.world_rgba)
 				for shard: Dictionary in frame.shards:
 					if shard.has_body:

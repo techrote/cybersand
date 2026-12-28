@@ -74,6 +74,9 @@ func _ready() -> void:
 				launch.call_deferred("shared_workbench")
 				return
 
+			if option.begins_with("--places="):
+				launch.call_deferred("shared_workbench")
+				return
 			if option.begins_with("--mixed-yard=") and option.trim_prefix("--mixed-yard=") in load("res://scripts/workbench_mixed_yard.gd").Maps:
 				get_tree().set_meta("cybersand_mixed_yard",option.trim_prefix("--mixed-yard="))
 				launch.call_deferred("shared_workbench")
@@ -89,6 +92,12 @@ func _ready() -> void:
 	var world_modes := ["--overdue","--meridian","--meridian-play","--wideworld","--wideworld-buffered","--wideworld-signal"]
 	if first_launch and world_modes.any(func(mode: String) -> bool: return mode in OS.get_cmdline_user_args()):
 		get_tree().set_meta("cybersand_wideworld",true)
+		launch.call_deferred("shared_workbench")
+		return
+	# An ordinary desktop start enters the shared editor. F2 still returns
+	# to this launcher. Never replay the map chooser on recovery or Again.
+	if first_launch and OS.get_name() in ["Windows","Linux","macOS"] and OS.get_cmdline_user_args().is_empty() and DisplayServer.get_name() != "headless":
+		get_tree().set_meta("workbench_welcome",true)
 		launch.call_deferred("shared_workbench")
 		return
 	if first_launch and "--workbench" in OS.get_cmdline_user_args():
@@ -115,6 +124,12 @@ func _ready() -> void:
 		return
 	if first_launch and ("--grey-area-51" in OS.get_cmdline_user_args() or "--blacksite-nine" in OS.get_cmdline_user_args() or "--showcase" in OS.get_cmdline_user_args()):
 		get_tree().change_scene_to_file.call_deferred("res://main.tscn")
+		return
+	# A direct map shortcut uses the same desktop simulation defaults as Maps.
+	# Keep the separate --workbench launch policy above intact.
+	var args := OS.get_cmdline_user_args()
+	if first_launch and not args.is_empty() and args[0].begins_with("--map="):
+		launch.call_deferred("shared_workbench")
 		return
 	_build_menu()
 

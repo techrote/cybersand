@@ -1,6 +1,7 @@
 #pragma once
 
 #include "cybersand/layer_wear.hpp"
+#include "cybersand/layer_ownership.hpp"
 #include "cybersand/render_snapshot.hpp"
 #include "cyber_object_shard_lab.hpp"
 #include "cybersand/world.hpp"
@@ -162,6 +163,9 @@ public:
     [[nodiscard]] bool object_shard_set_burst(double heat);
     [[nodiscard]] PackedInt32Array object_shard_bursts(int most);
     // Back walls: how the drawn layers behind Play wear as Play breaks. A slot a layer.
+    [[nodiscard]] bool layer_ownership_begin(const Vector2i& extent, const PackedInt32Array& keep, const PackedInt32Array& rooms);
+    [[nodiscard]] Dictionary layer_ownership_map(const Array& rows);
+    void layer_ownership_end();
     [[nodiscard]] bool layer_wear_begin(int slot, const Vector2i& extent, const PackedByteArray& layer, const PackedInt32Array& keep, const Array& behind);
     void layer_wear_hit(const Vector2& at, double radius);
     [[nodiscard]] Array layer_wear_step(int slot, int most);
@@ -236,7 +240,8 @@ public:
     [[nodiscard]] std::int64_t character_disturb_granular(
         Vector2 origin, Vector2 size, double impact_speed);
     [[nodiscard]] PackedByteArray get_cells() const;
-    [[nodiscard]] Dictionary take_render_snapshot(bool force_full = false);
+    [[nodiscard]] PackedInt32Array get_cells16() const;
+    [[nodiscard]] Dictionary take_render_snapshot(bool force_full = false, bool wide = false);
     [[nodiscard]] PackedInt32Array get_hard_surface_rectangles() const;
     [[nodiscard]] PackedInt32Array get_hard_surface_chunk_rectangles() const;
 
@@ -343,6 +348,7 @@ public:
     // Uses the existing cell authority; no diagnostic reset or second World.
     [[nodiscard]] bool prepare_workbench_tracked_terrain();
     [[nodiscard]] PackedByteArray workbench_track_surface_crop(Vector2i origin, Vector2i size) const;
+    [[nodiscard]] PackedInt32Array workbench_track_surface_crop16(Vector2i origin, Vector2i size) const;
     [[nodiscard]] Dictionary mechanical_terrain_command(const Dictionary& request);
     [[nodiscard]] bool mechanical_terramechanics_configure(Vector2i origin, Vector2i size);
     [[nodiscard]] bool mechanical_terramechanics_configure_profile(Vector2i origin, Vector2i size, bool consolidated_shear);
@@ -551,6 +557,7 @@ private:
     [[nodiscard]] bool object_shard_m5_sleep_load_receipt_current(
         const m5_debris::world_v2::SleepLoadReceipt& receipt) const;
     Ref<CyberObjectShardLab> shard_lab_;
+    cybersand::LayerOwnership layer_ownership_;
     std::array<cybersand::LayerWear, 3> layer_wear_;
     std::unique_ptr<ObjectShardM5State> object_shard_m5_;
     // Internal actual selected-owner readback; never bound as a caller receipt API.
@@ -915,7 +922,7 @@ private:
     void retain_previous_body_states() noexcept;
     static std::size_t parse_body_state_values(BodyStates& out, const PackedFloat32Array& states,
         bool strict, std::size_t clear_high_water = cybersand::World::kMaximumTransientBodies);
-    [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_cells(const PackedByteArray& cells, Vector2i extent);
+    [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_cells(const cybersand::World& world, Vector2i extent);
     // The same packed tiles from World::copy_hard_surface_bits rows.
     [[nodiscard]] static PackedInt32Array hard_surface_chunks_from_rows(std::span<const std::uint64_t> rows, Vector2i extent);
     // Diagnostic: the chunk packet rebuilt in full from the display projection.

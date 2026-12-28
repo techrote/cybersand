@@ -52,9 +52,9 @@ func exercise() -> void:
 	var packet := terrain()
 	if not check(not packet.is_empty() and packet.cells.has(Setup.WATER),"generated Water source"): return
 	var plane := PackedByteArray()
-	plane.resize(packet.cells.size()*2)
-	for i: int in packet.cells.size(): plane.encode_u16(i*2,packet.cells[i])
-	var baseline := {"schema":1,"extent":SIZE,"cells":plane,"sha256":Generated.digest(plane)}
+	plane.resize(packet.cells.size()*3)
+	for i: int in packet.cells.size(): plane.encode_u16(i*3,packet.cells[i])
+	var baseline := {"schema":Baseline.VERSION,"extent":SIZE,"cells":plane,"sha256":Generated.digest(plane)}
 	var bridge: Object = ClassDB.instantiate(&"CyberDemoBridge")
 	var doc := Setup.fresh(bridge.default_liquid_policy(),SIZE)
 	doc.actors = [Setup.instance(Setup.Pixelboats.MODEL,2,Vector2(128,156)),

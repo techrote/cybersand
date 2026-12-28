@@ -2,9 +2,9 @@
 title: Breakable worlds
 status: Current
 document-kind: guide
-scope: The Breakable switch and support inspection, training maps and six demolition worlds in the Workbench
+scope: The Breakable switch, support inspection, training maps, demolition worlds and detached surfaces in the Workbench
 canonical-for: [breakable-world, general-strength, breakable-world-maps, world-sample-sheets, objectshard-stress-canvas, back-walls, fuel-bursts]
-last-reviewed: 2026-12-26
+last-reviewed: 2026-12-27
 related-documents: [../architecture/objectshard-under-collapse.md, collapse-theatre.md, ../reference/status-and-roadmap.md]
 ---
 
@@ -72,8 +72,72 @@ lander through them; the runner and the gyrocube are under Ride when a map is op
 | The Hydrofarm Bunkers | 2048 × 1536 | Four levels of raceways under a hill, a lift shaft, a reservoir behind one wall |
 | The Arsenal | 2560 × 1408 | A foundry, an assembly line over a magazine, a laboratory tower, a rail range, three rockets |
 | The Last City 1 to 5 | 2048 × 1024 to 4096 × 2048 | The stress canvas: four to ten full towers with loads slung between them |
+| Tide Mill | 2048 × 1280 | Suspended cistern above a wet gallery, kiln stacks, two process towers and a quench dock |
 
 They are ordinary layered starts: paint on them, add machines, save them.
+
+## How do I run Tide Mill?
+
+Open **Maps → Tide Mill** (`tidemill`). Choose Overview, turn on Lighting,
+enable **Breakable** and **Back walls**, then press **Play**. Use **Click
+blasts** at radius 14. Wait for **live** before the first click.
+
+1. Blast the amber drain under the blue water at (1024,498). Leave the
+   top collar alone to watch a local spill with the tank still hanging.
+2. Break collar **1** at (1024,262) to drop the header onto the gallery.
+3. Break **2** on the west pier at (781,828). The gallery can turn and
+   carry water into the dock. For the larger collapse also cut both
+   bands of the east tower at (1346,623) and (1556,623).
+4. Press **Again**. Try the same cuts with Back walls off to separate
+   the loose structure from the rear facades and signs.
+
+Switch Breakable off to edit the four original planes. The pump repair
+appears behind the east tower deck and inside the west service tunnel.
+Each placement has its own adoption receipt. Rebuild the editable pair
+`godot/data/exemplar_maps/tidemill.json` and `tidemill.play` from
+`python tools/worlds/tidemill.py`. The Last City and Chemical Works
+starts remain separate controls.
+
+## What stays painted after a break?
+
+In **Maps → Assay Hall**, start with the upper row. Blast a bite out of
+the steel at (43,194) then cut the striped pin at (46,238). Add 152 to
+both x coordinates for the next station. Compare the original scored
+slot with the cut edge during the turn and after landing. Timber shows
+end grain, glass has a light-scattering lip, and plate catches a shear
+highlight. **Again** restores the samples. Reactions below can already
+register breaks while the upper samples are still on their pins.
+
+Before admission `workbench_piece_layer.gd` retains the original
+material and finish textures. Each loose grid samples them at the native
+source bounds published by `CyberObjectShardLab`, including children of
+a blast on a moving body. Lamp sampling follows the pose. The palette
+variant in `workbench_piece_shader.gd` exposes a narrow unpainted rim
+where the same substrate used to continue across the cut. An authored
+gap or a different adjoining support leaves the existing edge intact.
+Projected active states take precedence. With lighting on, each piece
+casts a narrow contact edge onto the layers behind it. The shader reads
+the actual material silhouette, including cutouts, transformed into the
+room's light direction. The Shadow setting controls the strength.
+Windows ANGLE uses the existing simpler piece pictures.
+
+When a solid leaves Play, the native coordinator takes the existing
+finish byte with each promoted cell. A split child inherits it from
+its parent. Giving a solid back to the World restores that finish on
+the exact accepted cell, including after rotation or displacement around
+water. Changing identity clears it. A crumbled grain follows its powder
+policy and substrate tint. The decorative byte stays out of the mechanics
+payload, mass and scheduling.
+
+On 27 December 2026 the Windows x64 MSVC C++20 optimized fixture
+`settled_piece_is_laid_at_any_angle_and_wakes_when_undermined` in
+`native/tests/test_object_shard_coordinator.cpp` passed 3,198 checks
+at `fc0d2ddc2d`. A focused harness called this function alone and used
+a 32 MiB stack after the default Windows test stack overflowed.
+Alternating finishes on red brick followed their exact cells at six
+angles in wet and dry runs. The fixture also checks matter counts and
+waking after the support changes. This evidence covers physical transfer.
+It does not establish exact visual alignment after every later recapture.
 
 ## How is it decided what gives?
 
@@ -95,7 +159,9 @@ whole building in the air.
 
 Yes. A back wall holds on to the structure that was drawn around it. Where that structure is
 gone, the wall comes off in ragged patches, a little at a time, and the pieces fall behind
-Play. A blast goes through it. Three things stay:
+Play. A blast goes through it. What only covers a wall does not hold it: behind a facade or
+solid ground the wall holds on to the frame around that cover. So a hole in a facade opens onto
+the room, and a blast that has to go through the cover first takes less wall. Three things stay:
 
 - what was drawn far from any structure (more than 48 blocks of 8 cells): that is scenery;
 - a wall with nothing drawn behind it, as in a cave, because it would leave a black hole;
@@ -107,8 +173,277 @@ selected area. Both are saved with the map and hold at once, also while things a
 The **Back walls** box in the Breakable bar switches it for now; off mends everything. The
 layers themselves are never changed, only their picture.
 
-It is a summary, not a second World: walls behind Play have no weight, hold nothing up and do
-not pile up below.
+### Which part of a surveyed building owns the rear drawing?
+
+On the six L and XL starts the Workbench sends the original room rectangles
+and the protected areas to `layer_ownership_begin` at the fixed boundary. The
+extension reads the standing mask once. The mask and the site survey contain
+no actor or physics body. A room looks for a continuous original sill and
+lintel. Fittings at the head attach to the lintel, most of the lining to the
+sill. A short service run uses fixings across its width. Unsurveyed details
+and tall risers take nearby structure along their length. A loose panel in
+front of a wall cannot take the whole room with it simply by covering it.
+
+Each 4 × 4 square has an original fixing. When geometry changes,
+`layer_ownership_map` compares those addresses with the structural roles
+on each accepted shard's original lattice. It sees only detached values.
+The CPU side keeps no World reference, borrows no cell storage across
+frames and assigns no mass to the result. A shared RGBA8 texture records
+the low and high bytes of the current visual owner in red and blue. Zero
+means still attached and 65535 means lost. These numbers are transient
+drawing slots independent of material IDs. A roster can reorder or split.
+An already released address cannot return to standing through slot reuse.
+Kept areas stay in place. A break through a fixing can take away its
+middle and leave two thin lips. If neither holds half the original stock,
+a lip can take the drawing only between two different moving majorities
+when it also holds stock inside that fixing. A neighbouring stationary
+wing or an empty gap is insufficient. Chips on direct hits and moving room skins share
+the original painted picture. Again discards this session's assignments.
+
+The renderer samples a complementary break on both moving faces. The
+line wanders in source coordinates by at most 16 cells, with shorter
+steps along a course. A fixed or lost edge can chip back on the moving
+side. Neither the registration grid nor the collision outline changes.
+Intact finishes travel with their original surfaces. At the tear, aggregate,
+glass and stripped cable have different rims. On Vulkan a light grid
+samples the original Scripted fixtures in 16-cell bins once, then uses
+the source fixing to carry their light onto that section of the room.
+A broken Play circuit can still go dark. The stock overlay reads the
+completed packed images during synchronous publication. Inspection and
+custom appearance callbacks continue to receive independent copies.
+
+This registration is approximate. The survey stays at the original site
+after a manual remodel. A new bay outside it has only the neighbouring
+fixings. A large change of footprint may need a new survey. The ordinary
+wear path below remains available for Classic and unsurveyed worlds.
+
+#### Meridian transfer observation, 27 December 2026
+
+A scripted Windows Workbench run at `a18c3ba58b` used the Godot 4.7
+release player, Vulkan Forward+ on TITAN RTX and a local LLVM build
+(Windows extension SHA-256
+`b3087081dcdf0a5cee01becc213db17bed1aac5d0e1a6dfbc2f0abfe2b8100ff`).
+The earlier control used the same engine, DLL and distant sky, with the
+`38cd15fdf7` drawing path plus the `af1b2eae7f` sky hooks.
+
+Use **R&D Tower XL** with Back walls on. Frame 1280 × 720 cells at
+(1450,0), pause after 36 turns, then blast x 1630, 2090 and 2550 on row
+606 with radius 18. In this run the pause completed at turn 37. The
+rooms, lamp rings and cable moved with three slabs. The two versions
+matched at 16 observations, including the body poses, geometry digests
+and Again. At 525 there were 29 loose bodies. By 1080 the four main
+sections had stopped and 41 of 51 bodies were asleep. Two pieces on the
+right were still moving at about 0.9 and 2.4 cells per second.
+
+The previous attachment trial left 108 of 120 four-cell squares stationary
+at x 2364 on rows 100–579. In a separate comparison at turn 92 with
+the split fixing rule, zero stayed behind. The Windows player check
+`python tools/windows/material_district_play.py <extract> <results> tower-xl`
+includes the cable, the sample room, the adjacent wing and Again. Timing
+requires a separate output folder and `--timing` to omit image readback.
+These observations are specific to this cut.
+
+#### What can cause a hitch when several floors land together?
+
+A turn can replace many terrain colliders at once. A trace of the
+Last Shelter XL header cut on Windows found a 28.8 ms population
+synchronization at turn 188 with 50 rebuilt chunks. The frame took
+67.9 ms. The timing includes nested stages. The original test used
+the attached-room code at `a18c3ba58b`, the LLVM library above, a
+1024 × 576 view at (2749,901) and a radius-12 cut at (3285,1196).
+
+On full 64-cell tiles of the attached World with no protected motion
+claims, the coordinator now builds the cover and the same terrain receipt
+directly from the classified hard rows. Partial bounds and claims keep
+the per-cell checks. Define `CYBERSAND_OBJECT_SHARD_VERIFY_TERRAIN` for
+the original classification and digest comparison. The coordinator test
+passed 637,229 checks with this comparison enabled on Linux, including
+the 186 descriptors after slot 131. The physics owner still installs and
+checks each changed cover. It computes removed rectangles on demand
+when a sleeping body needs that wake check.
+
+For surveyed sections, Play and both rear planes interpolate over the
+last completed poses using the publication interval. An observer turn
+averaging more than two physics periods can draw once more on the first
+frame after submission if the worker still has the World. The next
+frame joins it. A ready turn, a pilot, a pause and a single Step
+retain their existing publication boundaries. This can trade simulation
+throughput for more regular frames on a busy scene. Compare turns per
+second alongside p95 and the longest frame. No turn, contact or remote
+region is dropped.
+
+### What still stalls a large transfer?
+
+On 27 December 2026 the Shelter XL header spill at (3285,1196) released
+a 64,844-cell section at turn 188. The transfer touched 50 terrain
+chunks. In Tower XL two new bodies at turn 402 each needed an occupancy
+update spanning more than 211,000 projected cells. Preparing, validating
+and debiting the material and projecting the new occupancy remain real
+costs. Avoiding those transactions would change the simulation contract.
+
+The coordinator in `e8c266a48c` uses the known component count to skip
+the rubble scan for body-sized sections. Capture still checks membership.
+Successive cells in one rebuilt tile reuse its receipt. The padded body
+grid walks the same neighbours by row, without a division per cell.
+The original signed terrain handoff, fragment load and coverage stay intact.
+
+For the comparison, a scripted Windows Godot 4.7 release player at
+`8774f21b98` used Vulkan Forward+ on TITAN RTX and two otherwise identical
+local LLVM-MinGW -O3 builds. Only the coordinator object changed. The
+control DLL SHA-256 was
+`a4aedca5a72123553953be5d9d6d98d4a20a817c6e684d5b83e156713e0574b9`
+and the revised DLL was
+`c04ab1d062a32b7d4d60dc9233167d6bd7cee8d7edb2a948a5baec914f0f6637`.
+The 1600 × 900 window, 480 second watchdog and fixed cuts match the
+[site tests](material-district.md#l-and-xl-27-december-2026).
+Each measurement covers release through aftermath with no capture.
+
+| View | Local build | Turns/s | p95 frame | Worst | Frames over 50 ms |
+|---|---|---:|---:|---:|---:|
+| Shelter spill | Original | 26.29 | 41.84 ms | 73.40 ms | 25 of 1745 |
+| Shelter spill | Revised | 27.73 | 38.35 ms | 66.82 ms | 12 of 1688 |
+| Tower Overview | Original | 58.51 | 22.45 ms | 32.71 ms | 0 |
+| Tower Overview | Revised | 58.29 | 22.93 ms | 35.55 ms | 0 |
+
+Shelter pooled two runs per build in original, revised, revised, original
+order. Its turn 188 had no consistent frame improvement on its own.
+Tower used a single pair. Turn 402 improved by 0.78 ms but the new
+worst frame occurred at turn 498. The measured physical endpoints and
+upload volumes matched. No guarantee of smoother play on another machine
+or identical fluid states follows from these samples.
+
+### How does ordinary wear work?
+
+The rear planes carry no mass and bear no load. `LayerWear` reads the
+completed standing rows on the native side. It orders lost support from
+the foot of each bay, using the wall behind sparse decoration as a path
+to the original supports. Each released panel carries its rectangle,
+dominant painted material and estimated clearance to an original ledge
+still standing below. The presenter checks five points along each of the
+left, right and top edges after the cut. Original paint next to a surviving
+edge gives the panel a pivot. The median surviving contact can be off-centre
+when a seam has a hole. A broad connection holds a sheet longer. If a later
+cut takes that attachment, its turn ends the swing early. Spin carries into
+flight. Thin skins catch air, so pieces released together can separate on the
+way down. An isolated panel drops straight away.
+
+The two sides of a torn sheet can fold to different angles along a crease.
+The projected width and reflected light change together. Glass and timber
+tip without this central fold. The front keeps the painted surface at its
+original cell coordinates. The lip and thickness draw from the bare material
+of each cell, even on a panel made of several materials. Haze, parallax and
+drawing order follow the layer.
+
+On L and XL, try the [hanger and transfer cuts](material-district.md#compare-classic-l-and-xl).
+Blast Laminate keeps more of its face as it crazes and comes to rest.
+An exposed mesh edge shows its bars, and cable ends show a copper cut.
+These are rear-layer appearances. The [same stock on Play](../systems/material-appearance-and-rendering.md#building-envelopes-in-material-district-27-december-2026)
+has its own physical rules.
+
+On Vulkan, a tile-aligned RGBA8 rear plane has one writable device texture
+during wear. A new mutable CPU image is populated at mount so that the
+first tear doesn't copy the entire plane in the middle of the fall. The
+standing picture and the separate finish stay available for moving panels.
+Only the touched tiles are staged, with their original alpha. A failed
+publication falls back to the full image. A new layer packet supersedes
+the old wear session. Again discards the transient damage.
+
+Where Workbench draws moving Play bodies with the material shader, a single
+transparent viewport at world resolution holds their silhouettes. It shares
+their current textures and interpolated poses. The falling layers project
+those shapes onto the moving paint, including the holes left by a cut.
+Changing **Shadow** affects the projection. The fallback flat pictures
+do not supply this mask. The mask stays on the GPU and has no effect on
+support, mass, motion or the document. A beam can pass in front of a
+plate without knocking it aside.
+
+On impact the face tips and flattens against the estimated ledge. Glass
+crumbles faster than timber and sheet. Up to three flecks share the same
+mesh. A ledge can be lost during flight, so a fading remnant needs attached
+paint under its translated centre. This is a visual estimate. Pieces can
+overlap one another in the pile and they never stack as physical debris.
+Turning off **Back walls** clears the remnants and retires the shadow map.
+Each participating plane reuses 1,024 visual slots. Oldest flights can
+be replaced during heavy collapse. Pausing stops flight time while a
+camera change still moves every plane.
+
+The 27 December 2026 candidate compared a scripted Tide Mill release in
+Windows Godot 4.7 Forward+ on a TITAN RTX at 1600 × 900 with native
+runtime `b3edacf3`. The initial version left a floating line where a ledge
+had gone. The attached-paint check removed it. Both Overview runs showed
+134 broken and 16 loose after 420 turns. The ordinary zoom runs differed
+in the timing of damage. Screenshots and concurrent rendering limit timing
+comparisons. Run `godot --headless --path godot --script res://tests/test_strata_folding_edge.gd`
+for isolated edge selection under both image formats. The revised fixture
+also covers loss of a sampled connection on a later cut (22 checks).
+
+At `4bbb0f6e25` on 27 December, the 310-material Windows extension
+`fc2b6073585c` and Godot 4.7 Vulkan Forward+ (TITAN RTX, 1600 × 900)
+ran the scripted Tide Mill drain, collar, pier and east cuts described
+below. The 480 × 270 view reached 132 broken and 15 loose after 420 turns.
+Overview reached 134 and 16, with 1,029 decorative slots in use across
+the two rear layers at peak. **Again** restored the two art receipts and
+pilot 1 with zero broken and loose. During captures the slowest seconds
+were 28.3 and 23.3 turns/s respectively. Frame times at the 95th percentile
+were 31.2 and 30.7 ms. The longest intervals reached 155 and 270 ms.
+These include framebuffer readback and PNG writes. Timing and damage vary
+with the asynchronous handoff.
+
+For the overlap comparison a separate script paused at completed interval
+280 with 13 bodies, held their poses and compared just the moving-piece
+shadow at 0 and 0.8. The lower edge of the tilted tank now reads separately
+from the torn green plates. Both views kept the original cutouts. This
+checks the draw order and silhouette. It does not imply physical contact
+between rear layers and Play.
+
+### Following one section through the fall
+
+On 27 December 2026, matched scripted runs compared `03ac349da2` with
+`f224555b3c` in Windows Godot 4.7 `5b4e0cb0f`, Vulkan Forward+ on a
+TITAN RTX, lit at 1600 × 900 with native SHA-256
+`c51bdf92d3a15862e26cc2d0fb5cef6e56f453bb870fdfcb622a31bacfcea4f9`.
+The source runner used `--disable-vsync --resolution 1600x900` and
+`-- --lighting --desk --pilot-by-instance`. A local driver extending
+`test_workbench_worlds.gd` opened the installed Tide Mill. It used
+14-cell blasts at (1024,498), (1024,262), (781,828), (1346,623)
+and (1556,623), with the turn offsets below. It invoked **Again** after
+420 turns from the second blast. All five films include the reset with
+two art receipts, pilot 1 and zero broken or loose pieces. FFmpeg
+`gfxcapture` recorded the window with wall-clock timestamps at up to
+60 frames/s, `libx264` and variable frame rate. No readback from the
+game or time scaling was used in those films.
+
+- In the 480 × 270 close view, follow the **SLUICE** lettering down
+  into the dock. The camera moves from (784,545) to (784,989) over
+  offsets 155 to 254. The 48 × 16 panel at (960,680) started turning
+  at offset 94 with three right-edge contacts. Its finish turned
+  behind the tank. Play water hides its final contact at the dock.
+- For a visible landing, stay at (1212,448) at the same zoom. Watch
+  the outside pipe just right of the east tower. The 16 × 32 section
+  at (1568,584) released at offset 157 without a surviving fastener.
+  It turned past the lit upright, tipped against the rail at row 699
+  after an 83-cell clearance and settled among the short strips there.
+  The full map remained active in all views.
+
+| Source and view | Slowest second, turns/s | Frame p95, ms | Longest frame, ms | Peak rear slots | Broken / loose |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Before, close | 29.6 | 33.1 | 54.6 | 1,029 | 134 / 16 |
+| After, close | 34.4 | 28.3 | 45.5 | 1,030 | 143 / 17 |
+| Before, Overview | 31.4 | 31.0 | 55.0 | 1,029 | 134 / 16 |
+| After, Overview | 32.1 | 29.3 | 55.7 | 1,029 | 134 / 16 |
+| After, east pipe | 31.5 | 31.2 | 49.3 | 1,029 | 134 / 16 |
+
+These are intervals between game process frames during the 420 turns,
+excluding reset. An intermediate pass reached 70.0 ms. The release path
+now stores contact samples in bits, draws only the occupied range of
+slots and avoids rebinding unchanged light maps on every shard. Both
+matched views still peaked at offset 150, after the second east blast,
+as loose bodies rose from 13 to 16 with 660 rear slots unchanged.
+The asynchronous handoff and the different close outcomes preclude
+attributing a speedup to an individual change. Focused headless runs of
+`test_strata_folding_edge.gd` and `test_workbench_back_walls.gd` passed
+86 and 24 checks respectively, including every subset of five contacts
+in both cell formats and shadow retirement when mending the layers.
 
 ## Do gas and powder explode?
 
@@ -127,15 +462,79 @@ them on plain shelves; its `draw()` composes the world.
 2. Look at it. Redraw what fails. Only then use it in `draw()`.
 3. `world.sh NAME x,y,w,h,label …` writes the map and photographs it.
 
-What a drawing has to respect, each learnt from a world that fell down by itself:
+Checks worth making before relying on a drawing include the following.
 
-- Only glazed lining and Wall hold acid. The kit lines acid tanks by itself.
-- Growing loams swell when wet; beds are inert soil with a painted wet line.
+- Check the lining and its seams separately. The broad Acid rule now
+  spares Chemical Glass as well as Glazed Lining and Wall. Susceptible
+  surfaces vary in contact chance and the cost of a bite.
+- The early wet racks failed. That observation alone cannot establish
+  expansion of either loam. Test growth and support separately. Some
+  early beds used inert soil with a painted wet line as a workaround.
 - Flammable vapour evaporates, steam condenses and resin sets. Store fuel gas.
 - Live branchite grows until it carries the floor above. Keep it in its own cell.
 - Skies use the six tones the sky sheet shows without a pattern.
 
 Gaps in the material set are collected in `tools/worlds/MATERIAL-WISHLIST.md`.
+
+## What happened in the 27 December 2026 Vulkan comparison?
+
+The control used the One Workbench collapse path at `c0ed236f`
+(DLL SHA-256 `4f3611d2ffa586ca36d4602ba33f38b43bdd0d4195402330ff611bf975267e7e`).
+On The Last City 1 a small local cut left a small hole. Three adjacent
+cuts 45 turns apart peeled a larger area. Cutting the feet of two towers
+one turn apart exposed the old scattered holes across entire floors.
+The new order kept the upper courses together longer. An early pass
+left detached lettering and tiny lamps hanging. Following contiguous
+backing through sparse decoration corrected that case.
+
+With an Observer and the same three scripted sequences, detached body
+counts after 420 turns were 0, 15 and 24 on each side of the visual
+comparison. This used a development build of the rear-wall changes in
+`f0e8a49b21` (DLL SHA-256 `9dcbf284096e9b682b8db9fcbd0002d19d540d4b7aae72ec7153f38bfda7ebe7`).
+Counts provide a narrow cross-check only. The landing estimate has no
+path back into the physical simulation.
+
+The following separate runs kept the authored pilot, Wave Flow and all
+layers active. The integrated build includes Tide Mill `3d93500908`,
+the material changes and detached faces through `c795195a7a` (Windows
+MinGW DLL SHA-256 `79940aaa03cbafa4904a9e010957bf1be933082ed31b3e38e6d23c3598f7cd74`).
+The source player was Godot 4.7 stable `5b4e0cb0f`, NVIDIA TITAN RTX,
+Windows, Vulkan Forward+, Lighting on, 1600 × 900, vsync off, workers
+Auto with six available. Each measurement covers 420 completed turns
+after the second tower cut or the first top collar. The worst second
+is the slowest rolling interval of at least one second. Frames measure
+wall time between process frames with capture disabled.
+
+| Build and map | View in cells | Worst second, turns/s | Frame p95, ms | Longest frame, ms |
+| --- | --- | ---: | ---: | ---: |
+| Control, Last City 1 | 480 × 270 | 35.3 | 30.7 | 44.7 |
+| Control, Last City 1 | Overview | 45.8 | 22.1 | 33.8 |
+| Integrated, Last City 1 | 480 × 270 | 45.3 | 24.8 | 44.3 |
+| Integrated, Last City 1 | Overview | 52.3 | 20.5 | 35.4 |
+| Integrated, Tide Mill | 480 × 270 | 43.7 | 23.7 | 38.9 |
+| Integrated, Tide Mill | Overview | 41.4 | 24.6 | 43.4 |
+
+These are single scripted development runs under shared machine load.
+Repeat runs varied, including a Tide Mill close view at 33.8 turns/s in
+its worst second before the piece shader change. The two builds also
+differ in material behaviour. No rendering speedup can be isolated here.
+
+To repeat the actions, start at turn 90. On Last City 1 sever rectangles
+(146,794,335,40) and (598,810,308,40), one turn apart. On Tide Mill
+blast the drain, wait 42 turns, cut collar 1 and then cut the west
+pier and east bands at offsets 85, 125 and 149 turns. Close views
+begin at (80,580) and (784,545) respectively. In a separate capture
+**Again** restored the two art receipts and pilot 1 with zero breaks
+and zero loose pieces. The moving-header test exposed a second issue.
+The old pose estimate sampled (1020,343) for a split child whose
+source was (1024,288). The native origin now anchors the finish.
+
+Focused checks used `--path godot --script res://tests/test_workbench_worlds.gd -- --world=tidemill`
+(15 checks headless and Vulkan), `test_workbench_world_reactions.gd`
+with the same map (14 headless), and `test_workbench_back_walls.gd`
+(26 Vulkan). The native `test_layer_wear.cpp` ran under MSVC C++20
+with `/O2 /W4 /WX` (357 checks). These runs used completed-turn
+targets and the existing scene waits, without a launch-time gate.
 
 ## How fast is it?
 
@@ -195,8 +594,9 @@ opened from the menu has it, the Hydrofarm runs at 51% (was 33%), 43% in its wor
 - `godot/tests/test_workbench_breakable_switch.gd`: the switch in every gap of the handover, many
   times in a row, on a scene that cannot; blasts on the wreck; *Again* and another map with layers.
 - `godot/tests/test_workbench_worlds.gd`: each world stands untouched, is cut, comes down
-  without a fault and lets go (`--world=ID` for one).
-- `godot/tests/test_workbench_world_reactions.gd`: eleven hazards in the six worlds, each set
+  without a fault and lets go (`--world=ID` for one). Tide Mill also splits a moving
+  header a second time and checks the native source coordinates of its child.
+- `godot/tests/test_workbench_world_reactions.gd`: thirteen hazards in seven worlds, each set
   off and counted: gas, powder and dust burst, acid, lava, sand and water run out, timber and
   fusible plates go (`--world=ID` for one).
 - `godot/tests/test_workbench_back_walls.gd`, `native/tests/test_layer_wear.cpp`: walls go with

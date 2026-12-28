@@ -20,6 +20,9 @@
 
 namespace {
 namespace n = cybersand;
+// Retained one-page catalogues still compile this oracle. The current
+// two-page range is selected from the authenticated native cardinality.
+constexpr unsigned material_slots = n::kMaterialDefinitions.size() > 256U ? 512U : 256U;
 
 void value(std::ostream& out, std::string_view text) {
     out << '"';
@@ -126,7 +129,7 @@ void native_snapshot(std::ostream& out) {
     }
     obj.table("materials", n::MaterialRules::descriptors(), [&](const auto& r, auto i) { material<false>(out, r, i); });
     obj.key("capabilities"); out << '[';
-    for (unsigned id = 0; id < 256; ++id) {
+    for (unsigned id = 0; id < material_slots; ++id) {
         if (id) out << ',';
         const auto mat = static_cast<n::Material>(id);
         Object cap(out); cap.field("id", id);
@@ -139,7 +142,7 @@ void native_snapshot(std::ostream& out) {
     }
     out << ']';
     obj.key("appearance"); out << '[';
-    for (unsigned id = 0; id < 256; ++id) {
+    for (unsigned id = 0; id < material_slots; ++id) {
         if (id) out << ',';
         Object appearance(out); appearance.field("id", id);
         appearance.field("visual_state_source", id < n::kVisualStateSources.size()
@@ -273,6 +276,30 @@ unsigned projection(unsigned id, unsigned state_a, unsigned state_b, unsigned wa
     // refractory cell, and a delay cell still counting = 96; idle = 0.
     if (id >= 222U && id <= 226U && id < c::kMaterialDefinitions.size())
         return state_a >= 1U && state_a <= 4U ? 255U : state_b != 0U || (id == 222U && state_a != 0U) ? 96U : 0U;
+    if (c::kMaterialDefinitions.size() >= 302U) {
+        // Wide provenance is preserved in A. Only the presentation byte
+        // chooses a palette family. Felt has separate wet and burning states.
+        if (id == 242U) return state_b ? 255U : state_a && state_a <= 24U ? 128U : 0U;
+        if (state_a >= 256U && state_a < c::kMaterialDefinitions.size()) {
+            if (id == 13U && state_a == 312U) return 48U;
+            if (id == 29U && state_a == 316U) return 65U;
+            if (id == 235U && (state_a == 314U || state_a == 317U)) return 53U;
+            if (id == 13U) return 31U;
+            if (id == 29U) return 62U;
+            if (id == 134U) return 242U;
+            if (id == 213U) return 240U;
+            if (id == 235U) return state_a == 267U ? 53U : 114U;
+        }
+    }
+    if (c::kMaterialDefinitions.size() >= 238U) {
+        // Only a crumbled stone (B=2) can carry the source wall in A.
+        if (id == 13U && state_b == 2U && state_a > 2U) return state_a & 255U;
+        if (id == 237U) {
+            if (state_a) return 255U;
+            if (state_b == 1U) return 128U;
+            return state_b == 2U ? 32U : 0U;
+        }
+    }
     const auto source = id < c::kVisualStateSources.size() ? c::kVisualStateSources[id] : 0U;
     if (source == 2U) return state_b;
     if (source == 0U) return 0;
@@ -289,12 +316,13 @@ void run_parity(std::ostream& out) {
     // driver. Candidate metadata cannot select its own schema or row bound.
     constexpr auto expected_slots = n::kMaterialDefinitions.size();
     constexpr unsigned expected_schema = expected_slots == 167U ? 3U :
-        expected_slots == 186U ? 4U : expected_slots == 198U || expected_slots == 235U ? 5U : 0U;
+        expected_slots == 186U ? 4U : expected_slots == 198U || expected_slots == 235U || expected_slots == 238U ||
+        expected_slots == 302U || expected_slots == 310U || expected_slots == 318U ? 5U : 0U;
     static_assert(expected_schema != 0U, "parity: unregistered native catalogue cardinality");
     if (c::kProductionAuthority || c::kScope != "current-shadow" || c::kSourceSchemaVersion != expected_schema)
         throw std::runtime_error("parity: candidate schema must match independently authenticated native current-shadow metadata");
     if (c::kMaterialDefinitions.size() != expected_slots || c::kPairInteractionRules.size() != 56U ||
-        c::kCapabilities.size() != 256U || c::kVisualStateSources.size() != 256U)
+        c::kCapabilities.size() != material_slots || c::kVisualStateSources.size() != material_slots)
         throw std::runtime_error("parity: candidate dimensions differ from retained oracle");
     for (std::size_t i = 0; i < c::kPairInteractionRules.size(); ++i)
         if (c::kPairInteractionRules[i].legacy_slot != i) mismatch("legacy ordinal", i);
@@ -304,12 +332,12 @@ void run_parity(std::ostream& out) {
         const bool expected = id < c::kMaterialDefinitions.size() && descriptor(id).valid;
         if (n::MaterialRules::is_valid(id) != expected) mismatch("uint16 validity", id);
     }
-    for (unsigned id = 0; id < 256U; ++id) {
+    for (unsigned id = 0; id < material_slots; ++id) {
         const auto mat = static_cast<n::Material>(id);
         const auto& row = descriptor(id);
         const auto& native_row = n::MaterialRules::descriptor(mat);
         // Covers the out-of-range descriptor fallback, independently of JSON
-        // serialization of the allocated 235 rows.
+        // serialization of the allocated rows.
         if (native_row.name != row.name || static_cast<unsigned>(native_row.state) != row.state ||
             native_row.density != row.density || native_row.rgba != row.rgba || native_row.movable != row.movable ||
             native_row.valid != row.valid || native_row.current_rule_available != row.current_rule_available ||
@@ -364,22 +392,23 @@ void run_parity(std::ostream& out) {
             if (id == 165U && projection(id, 0U, state_b, 8U) != n::project_visual_state(mat, 0U, state_b))
                 mismatch("memory visual latch projection", id, state_b);
             if (id == 165U) ++projection_checks;
-            if (id >= 222U && id <= 226U) {
-                for (const unsigned state_a : {0U, 1U, 4U, 5U, 255U}) {
+            if ((id >= 222U && id <= 226U) || id == 237U || id == 13U || id == 242U) {
+                for (const unsigned state_a : {0U, 1U, 4U, 5U, 24U, 25U, 255U, 256U, 309U, 310U,
+                                               311U, 312U, 316U, 317U, 318U}) {
                     if (projection(id, state_a, state_b, 8U) != n::project_visual_state(mat, state_a, state_b))
-                        mismatch("logic cell projection", id, state_a, state_b);
+                        mismatch("combined register projection", id, state_a, state_b);
                     ++projection_checks;
                 }
             }
         }
-        for (unsigned target = 0; target < 256U; ++target) {
+        for (unsigned target = 0; target < material_slots; ++target) {
             const auto target_mat = static_cast<n::Material>(target);
             for (const auto delta : std::array<std::int64_t, 5>{
                      std::numeric_limits<std::int64_t>::min(), -1, 0, 1, std::numeric_limits<std::int64_t>::max()}) {
                 if (density_exchange(id, target, delta) != n::MaterialRules::can_density_exchange(mat, target_mat, delta)) mismatch("density exchange", id, target);
                 ++density_checks;
             }
-            // Matching is roll-independent. Precompute it once to avoid 16.8m
+            // Matching is roll-independent. Precompute it once to avoid repeated
             // candidate scans while still testing every native roll result.
             const auto candidate_match = match(id, target);
             const auto native_match = n::InteractionRules::match_pair(mat, target_mat);
@@ -408,8 +437,8 @@ void run_parity(std::ostream& out) {
         if (expected != n::InteractionRules::layer_precedence(static_cast<n::InteractionLayerKind>(kind))) mismatch("layer precedence", kind);
     }
     Object result(out);
-    result.field("status", std::string_view("PASS")); result.field("descriptor_byte_ids", 256U);
-    result.field("validity_uint16_inputs", 65536U); result.field("capability_byte_ids", 256U);
+    result.field("status", std::string_view("PASS")); result.field("descriptor_ids", material_slots);
+    result.field("validity_uint16_inputs", 65536U); result.field("capability_ids", material_slots);
     result.field("pair_roll_cases", pair_checks); result.field("pair_wrapper_cases", pair_checks);
     result.field("density_exchange_cases", density_checks); result.field("family_membership_cases", family_checks);
     result.field("lateral_rate_cases", rate_checks); result.field("viscosity_cases", viscosity_checks);

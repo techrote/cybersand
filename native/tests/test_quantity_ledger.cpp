@@ -41,11 +41,11 @@ WorldConfig config(std::uint32_t workers = 1, bool pressure = false) {
 void oracle(const World& world, RectI64 bounds) {
     const auto ledger = world.quantity_ledger();
     std::uint64_t visible = 0, overfill = 0;
-    std::array<std::uint64_t, 256> counts{};
+    std::array<std::uint64_t, kQuantityMaterialSlots> counts{};
     for (std::int64_t y = bounds.y; y < bounds.y + bounds.height; ++y)
         for (std::int64_t x = bounds.x; x < bounds.x + bounds.width; ++x) {
             const auto material = world.stored_material(x, y);
-            if (material != Material::Empty) ++counts[static_cast<std::uint8_t>(material)];
+            if (material != Material::Empty) ++counts[static_cast<std::uint16_t>(material)];
             if (material != Material::Water) continue;
             visible += world.stored_state_a(x, y);
             overfill += world.pressure_cell(x, y).overfill;
@@ -70,6 +70,8 @@ void external_generated_events() {
     world.set(3, 3, Material::Water); // same identity keeps visible quantity
     require(world.set_cell_state(3, 3, Material::Water, 29, 0), "quantity-only external edit");
     world.set(4, 3, Material::Sand);
+    world.set(5, 3, Material::BoilerScale); // ID 256 must not disappear as Empty.
+    world.set(6, 3, Material::AshCement);
     world.configure_transient_obstacles({0, 0, 64, 64});
     require(world.set_transient_obstacle(3, 3, 1), "masked stored Water");
     require(world.liquid_mass(3, 3) == 0 && world.quantity_ledger().water_visible == 29,
@@ -101,7 +103,7 @@ void external_generated_events() {
     oracle(world, {-64, -64, 256, 256});
     world.clear();
     require(world.quantity_ledger().water_visible == 0 && world.quantity_ledger().material_cells ==
-            std::array<std::uint64_t, 256>{}, "clear starts an empty accounting incarnation");
+            std::array<std::uint64_t, kQuantityMaterialSlots>{}, "clear starts an empty accounting incarnation");
 }
 void pair_products(std::uint32_t workers) {
     for (const auto neighbor : {Material::Salt, Material::ToxicSludge, Material::Lava}) {
@@ -223,7 +225,9 @@ void pressure_overfill(std::uint32_t workers) {
 
 constexpr std::size_t kLedgerBytesWithoutConstruction =
     2U + 1U + 3U * 8U + kQuantityKindCount * 16U + kQuantityPairRuleSlots * 24U +
-    kQuantityKernelRuleSlots * 16U + kQuantityMaterialSlots * 16U + 1U;
+    // The fixtures below contain no high IDs. Their wire lists are still
+    // exactly 256 counters apiece, irrespective of the hot ledger capacity.
+    kQuantityKernelRuleSlots * 16U + 256U * 16U + 1U;
 std::size_t ledger_offset(const std::vector<std::uint8_t>& bytes) {
     // Format2 non-pressure fixtures: bounded fixed accounting section followed
     // by pressure-present=false and the integrity digest.

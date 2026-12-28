@@ -4,11 +4,16 @@ status: Current
 document-kind: guide
 scope: Short onboarding sequence and checkpoint protocol; product intent, source identity and contracts have canonical homes
 canonical-for: [development-onboarding]
-last-reviewed: 2026-12-13
+last-reviewed: 2026-12-27
 related-documents: [source-checkpoint-and-recovery.md, ../reference/product-intent-and-priorities.md, ../reference/status-and-roadmap.md, microscenarios-programme.md, development-claims-remediation-programme.md, water-hybrid-pressure-extension-programme.md, github-development-and-release.md, ../audits/2026-09-24-cybersand-recovery-audit.md, ../architecture/pressure-optimization.md]
 ---
 
 # Development handover
+
+On the 27 December draft start with the [Material District guide](material-district.md).
+It distinguishes the packaged Windows runtime from the retained binaries and
+links the two stacked changes. Keep the [26 December handoff](handoff-2026-12-26.md)
+as the record of the preceding main.
 
 Before feature work, read the permanent product contract in [AGENTS.md](../../AGENTS.md) and the [Workbench interoperability map](../architecture/workbench-interoperability.md). Start the first playable case inside the shared pixel World.
 

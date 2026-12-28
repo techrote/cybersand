@@ -293,7 +293,7 @@ func _policy_snapshot() -> Dictionary:
 	if selected.is_empty(): selected.append(panel.paint_material.get_selected_id())
 	if bool(brief.allow_destructive) and 0 not in selected: selected.append(0)
 	for id: Variant in selected:
-		if not id is int or id not in panel.ArtPlan.Setup.MATERIALS:
+		if not id is int or id not in panel.art_materials:
 			return {"error":"The palette contains a material unavailable to the ordinary Art executor."}
 		if id not in result.allowed: result.allowed.append(id)
 	var reason := Context.policy_error(result)
@@ -377,7 +377,9 @@ func _begin_capture(purpose: String) -> void:
 	_capture_generation = generation
 	_capture_purpose = purpose
 	var capture_policy := (proposal_policy if purpose == "verify" else policy).duplicate(true)
-	var answer: Dictionary = editor.art_context_capture(capture_policy.region,_capture_finished.bind(generation,purpose,capture_policy))
+	# Inspection and verification share the worker's exact protection rule.
+	# A dressed Hard Wall is distinct from the plain value 58.
+	var answer: Dictionary = editor.art_context_capture(capture_policy.region,_capture_finished.bind(generation,purpose,capture_policy),true)
 	if not answer.get("ok",false):
 		capture_id = -1
 		if purpose == "verify": _retire_pending_verification(str(answer.get("error","Native observation refused.")))

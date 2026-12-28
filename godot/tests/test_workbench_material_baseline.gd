@@ -1,7 +1,6 @@
 extends SceneTree
 
-# GEN-008 standalone material format contract. The first checkpoint deliberately
-# fails on accepted main, which has no independent two-byte material baseline.
+# GEN-008 standalone baseline. Schema 2 preserves both ID bytes and a finish.
 const MODULE := "res://scripts/workbench_material_baseline.gd"
 const Setup = preload("res://scripts/workbench_setup.gd")
 const Generated = preload("res://scripts/workbench_generated_map.gd")
@@ -15,19 +14,20 @@ var bridge: Object
 
 func plane(extent: Vector2i) -> PackedByteArray:
 	var cells := PackedByteArray()
-	cells.resize(extent.x*extent.y*2)
+	cells.resize(extent.x*extent.y*3)
 	# Every currently supported native ID, Empty, row edges and the last cell.
-	for material: int in 235:
-		if material != 10: cells.encode_u16(material*2,material)
-	cells.encode_u16((extent.x-1)*2,131)
-	cells.encode_u16(extent.x*2,3)
-	cells.encode_u16((extent.x*extent.y-1)*2,131)
+	for material: int in CyberMaterialAppearanceLut.BASE_RGBA8.size():
+		if material != 10: cells.encode_u16(material*3,material)
+	cells.encode_u16((extent.x-1)*3,131)
+	cells.encode_u16(extent.x*3,3)
+	cells[72*3+2] = 35
+	cells.encode_u16((extent.x*extent.y-1)*3,131)
 	return cells
 
 
 func capture(extent: Vector2i) -> Dictionary:
 	var cells := plane(extent)
-	return {"ok":true,"schema":1,"extent":extent,"cells":cells,"sha256":Generated.digest(cells)}
+	return {"ok":true,"schema":2,"extent":extent,"cells":cells,"sha256":Generated.digest(cells)}
 
 
 func file_bytes(label: String) -> PackedByteArray:
@@ -63,12 +63,12 @@ func capture_refusals() -> void:
 	var valid := capture(Vector2i(512,512))
 	var staged: Dictionary = store.stage(valid,valid.extent)
 	if not check(staged.has("baseline"),"complete native-value plane stages"): return
-	check(staged.baseline.cells == valid.cells and staged.baseline.cells.size() == 512*512*2,
-		"staging retains every uint16 byte, including Empty")
-	for id: int in [161,186,234]:
-		check(staged.baseline.cells.decode_u16(id*2) == id,
+	check(staged.baseline.cells == valid.cells and staged.baseline.cells.size() == 512*512*3,
+		"staging retains every ID and finish byte, including Empty")
+	for id: int in [161,186,234,235,254,255,256,266,301]:
+		check(staged.baseline.cells.decode_u16(id*3) == id,
 			"expanded native ID %d survives full uint16 staging" % id)
-	for id: int in [10,235,256,65535]:
+	for id: int in [10,CyberMaterialAppearanceLut.BASE_RGBA8.size(),512,65535]:
 		var invalid := valid.duplicate(true)
 		invalid.cells.encode_u16(0,id)
 		invalid.sha256 = Generated.digest(invalid.cells)
@@ -83,7 +83,7 @@ func capture_refusals() -> void:
 	bad.sha256 = "0".repeat(64)
 	check(store.stage(bad,valid.extent).has("error"),"changed captured plane refuses")
 	bad = valid.duplicate(true)
-	bad.schema = 2
+	bad.schema = 3
 	check(store.stage(bad,valid.extent).has("error"),"future baseline schema refuses")
 	bad = valid.duplicate(true)
 	bad.erase("cells")
@@ -124,12 +124,13 @@ func roundtrip_and_history() -> Dictionary:
 		and prepared.setup.edits[-2]==[132,0,1,1,0] and prepared.setup.edits[-1]==[133,0,1,1,77],
 		"acknowledged edit preflight preserves baseline-relative Empty and material edits")
 	var bytes := file_bytes(LABEL)
-	check(bytes.slice(0,8)==PackedByteArray([67,89,83,70,76,65,84,0]) and bytes.decode_u32(8)==1
-		and bytes.decode_u32(16)==512*512*2,"portable container header and two-byte payload length")
+	check(bytes.slice(0,8)==PackedByteArray([67,89,83,70,76,65,84,0]) and bytes.decode_u32(8)==2
+		and bytes.decode_u32(16)==512*512*3,"portable container header and three-byte payload length")
 	var offset := 52+int(bytes.decode_u32(12))
-	check(bytes.slice(offset)==baseline.cells and bytes[offset+131*2]==131 and bytes[offset+131*2+1]==0,
-		"file payload is raw little-endian uint16 with no palette/base64/rectangle substitution")
-	check(bytes.size()==52+int(bytes.decode_u32(12))+512*512*2,"complete file has no hidden or trailing payload")
+	check(bytes.slice(offset)==baseline.cells and bytes[offset+131*3]==131 and bytes[offset+131*3+1]==0
+		and bytes[offset+301*3]==45 and bytes[offset+301*3+1]==1 and bytes[offset+72*3+2]==35,
+		"file payload uses a little-endian material ID and a distinct finish byte")
+	check(bytes.size()==52+int(bytes.decode_u32(12))+512*512*3,"complete file has no hidden or trailing payload")
 	return {"setup":setup,"baseline":baseline,"bytes":bytes}
 
 
@@ -147,7 +148,7 @@ func corrupt_files(fixture: Dictionary) -> void:
 		write_bytes(damaged,altered)
 		check(store.read_named(damaged).has("error"),"corruption at byte %d refuses" % position)
 	var altered := bytes.duplicate()
-	altered.encode_u32(8,2)
+	altered.encode_u32(8,3)
 	write_bytes(damaged,altered)
 	check(store.read_named(damaged).has("error"),"unsupported container version refuses")
 	for header_offset: int in [12,16]:
@@ -166,7 +167,7 @@ func corrupt_files(fixture: Dictionary) -> void:
 		write_bytes(damaged,retag(bytes,bad_metadata,fixture.baseline.cells))
 		check(store.read_named(damaged).has("error"),"checksum-valid malformed "+field+" refuses")
 	var bad_cells: PackedByteArray = fixture.baseline.cells.duplicate()
-	bad_cells.encode_u16(512*2,256)
+	bad_cells.encode_u16(512*3,CyberMaterialAppearanceLut.BASE_RGBA8.size())
 	metadata.sha256 = Generated.digest(bad_cells)
 	write_bytes(damaged,retag(bytes,metadata,bad_cells))
 	check(store.read_named(damaged).has("error"),"checksum-valid unsupported uint16 native ID refuses")
@@ -267,9 +268,9 @@ func atomic_replacement(fixture: Dictionary) -> void:
 
 func legacy_compatibility(fixture: Dictionary) -> void:
 	var label := LABEL+"-legacy"
-	check(Setup.write_named(label,fixture.setup).is_empty(),"unchanged legacy Setup-v2 writer works")
+	check(Setup.write_named(label,fixture.setup).is_empty(),"Setup-v2 writer works")
 	check(store.read_named(label).get("legacy",false) and Setup.read_named(label).setup==fixture.setup,
-		"binary sniff delegates legacy Setup-v2 without migration")
+		"binary sniff delegates ordinary Setup-v2")
 	var generated_text := JSON.stringify({"format":Generated.FORMAT,"version":1,"generation":{},"starting_setup":fixture.setup})
 	write_bytes(label,generated_text.to_utf8_buffer())
 	check(store.read_named(label).get("legacy",false),"binary sniff delegates generated-start-v1 bytes unchanged")
@@ -295,8 +296,8 @@ func scale() -> void:
 		var loaded: Dictionary = store.read_named(LABEL+"-scale")
 		var read_usec := Time.get_ticks_usec()-started
 		check(loaded.get("flattened",false) and loaded.baseline.cells==native_capture.cells
-			and loaded.baseline.cells.size()==side*side*2,"complete %d-square material format roundtrip" % side)
-		print("MATERIAL_BASELINE_FORMAT_PERF ",JSON.stringify({"side":side,"raw_bytes":side*side*2,
+			and loaded.baseline.cells.size()==side*side*3,"complete %d-square material format roundtrip" % side)
+		print("MATERIAL_BASELINE_FORMAT_PERF ",JSON.stringify({"side":side,"raw_bytes":side*side*3,
 			"stage_usec":stage_usec,"save_usec":write_usec,"read_usec":read_usec,
 			"file_bytes":file_bytes(LABEL+"-scale").size()}))
 	DirAccess.remove_absolute(Setup._path(LABEL+"-scale"))
@@ -312,7 +313,7 @@ func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
-	if not check(ResourceLoader.exists(MODULE), "standalone two-byte material baseline is implemented"):
+	if not check(ResourceLoader.exists(MODULE), "standalone three-byte material baseline is implemented"):
 		print("WORKBENCH_MATERIAL_BASELINE checks=%d failures=%d" % [checks, failures])
 		quit(1)
 		return

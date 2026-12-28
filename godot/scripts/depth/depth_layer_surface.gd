@@ -30,7 +30,9 @@ var bake_requests: int = 0
 var _configured: bool = false
 
 var cell_image: Image
+var finish_image: Image
 var cell_texture: ImageTexture
+var _wear: RefCounted
 var _material_rect: TextureRect
 var _material: ShaderMaterial
 
@@ -114,6 +116,8 @@ func apply_packet(packet: Dictionary) -> bool:
 		return _reject(error)
 	var rectangles: PackedInt32Array = packet["rectangles"]
 	var cells: PackedByteArray = packet["cells"]
+	var channels: int = packet.channels
+	var format := Image.FORMAT_RGBA8 if channels == 4 else Image.FORMAT_RG8
 	var images: Array[Image] = []
 	var locations: Array[Vector2i] = []
 	var compacted_bytes: int = 0
@@ -122,7 +126,7 @@ func apply_packet(packet: Dictionary) -> bool:
 		var height: int = rectangles[offset + 3]
 		var data_offset: int = rectangles[offset + 4]
 		var stride: int = rectangles[offset + 5]
-		var row_bytes: int = width * 2
+		var row_bytes: int = width * channels
 		var compact := PackedByteArray()
 		if stride == row_bytes:
 			compact = cells.slice(data_offset, data_offset + row_bytes * height)
@@ -131,12 +135,14 @@ func apply_packet(packet: Dictionary) -> bool:
 			for row: int in range(height):
 				for byte_index: int in range(row_bytes):
 					compact[row * row_bytes + byte_index] = cells[data_offset + row * stride + byte_index]
-		var patch: Image = Image.create_from_data(width, height, false, Image.FORMAT_RG8, compact)
+		var patch: Image = Image.create_from_data(width, height, false, format, compact)
 		if patch == null or patch.is_empty():
 			return _reject("Image construction rejected an otherwise bounded patch")
 		images.append(patch)
 		locations.append(Vector2i(rectangles[offset], rectangles[offset + 1]))
 		compacted_bytes += compact.size()
+	var change_format := cell_image.get_format() != format
+	if change_format: cell_image = Image.create(native_size.x,native_size.y,false,format)
 	for index: int in range(images.size()):
 		cell_image.blit_rect(
 			images[index],
@@ -146,18 +152,20 @@ func apply_packet(packet: Dictionary) -> bool:
 	if not images.is_empty():
 		# The mutable CPU atlas is reused by the next packet. Preserve the
 		# exact bytes of this accepted upload until the rendering owner consumes it.
-		cell_texture.update(cell_image.duplicate())
+		if change_format: cell_texture = ImageTexture.create_from_image(cell_image.duplicate())
+		else: cell_texture.update(cell_image.duplicate())
+		_wear = null
 		set_source_texture(cell_texture)
 		if not render_enabled: render_target_update_mode = SubViewport.UPDATE_ONCE
 		upload_count += 1
 		# ImageTexture.update uploads the complete backing image.
-		uploaded_bytes += native_size.x * native_size.y * 2
+		uploaded_bytes += native_size.x * native_size.y * channels
 		copied_patch_bytes += compacted_bytes
 		# Authored looks of this static plane, one byte a cell. No looks, no texture.
 		var looks: PackedByteArray = packet.get("finish",PackedByteArray())
 		var dressed: bool = looks.size() == native_size.x*native_size.y
-		if dressed: _material.set_shader_parameter("finish_texture",
-			ImageTexture.create_from_image(Image.create_from_data(native_size.x,native_size.y,false,Image.FORMAT_R8,looks)))
+		finish_image = Image.create_from_data(native_size.x,native_size.y,false,Image.FORMAT_R8,looks) if dressed else null
+		_material.set_shader_parameter("finish_texture",ImageTexture.create_from_image(finish_image) if dressed else null)
 		_material.set_shader_parameter("finish_enabled",dressed)
 	var incoming_generation: int = int(packet["reset_generation"])
 	if incoming_generation != reset_generation:
@@ -173,24 +181,75 @@ func apply_packet(packet: Dictionary) -> bool:
 
 ## Cuts away part of an accepted plane for as long as it lives, without a new revision: what
 ## was accepted is unchanged, and the next packet or restore_cells() brings it all back.
+func start_wear() -> void:
+	if _wear != null: return
+	_wear = preload("res://scripts/rd_material_publisher.gd").create_surface(cell_image)
+	if _wear != null:
+		set_source_texture(_wear.current)
+		upload_count += 1
+		uploaded_bytes += cell_image.get_data_size()
+
+
+func displayed_cells() -> Texture2D:
+	return _wear.current if _wear != null else cell_texture
+
+
 func cut_cells(rectangles: PackedInt32Array, cells: PackedByteArray) -> void:
 	for offset: int in range(0,rectangles.size(),META_STRIDE):
 		var size_ := Vector2i(rectangles[offset+2],rectangles[offset+3])
 		var from: int = rectangles[offset+4]
-		cell_image.blit_rect(Image.create_from_data(size_.x,size_.y,false,Image.FORMAT_RG8,cells.slice(from,from+size_.x*size_.y*2)),
+		var channels := 4 if cell_image.get_format() == Image.FORMAT_RGBA8 else 2
+		cell_image.blit_rect(Image.create_from_data(size_.x,size_.y,false,cell_image.get_format(),cells.slice(from,from+size_.x*size_.y*channels)),
 			Rect2i(Vector2i.ZERO,size_),Vector2i(rectangles[offset],rectangles[offset+1]))
+	_publish_wear(rectangles,cells.size())
+
+
+## Compact vacancy runs from a released section. Clear their union directly,
+## avoiding one transient pixel buffer and Image for every row of a split.
+func remove_sections(cuts: PackedInt32Array) -> void:
+	if cuts.is_empty(): return
+	var dirty := PackedInt32Array()
+	dirty.resize(cuts.size()/4*META_STRIDE)
+	var j := 0
+	for i: int in range(0,cuts.size(),4):
+		cell_image.fill_rect(Rect2i(cuts[i],cuts[i+1],cuts[i+2],cuts[i+3]),Color(0,0,0,0))
+		for k: int in 4: dirty[j+k] = cuts[i+k]
+		j += META_STRIDE
+	_publish_wear(dirty,0)
+
+
+func _publish_wear(rectangles: PackedInt32Array, copied: int) -> void:
+	if _wear != null:
+		if _wear.publish(cell_image,rectangles):
+			upload_count += 1
+			uploaded_bytes += int(_wear.last_update.submitted_bytes)
+			copied_patch_bytes += copied
+			if render_target_update_mode != SubViewport.UPDATE_ALWAYS: render_target_update_mode = SubViewport.UPDATE_ONCE
+			return
+		# Failed publication must display the complete current image.
+		_wear = null
+		set_source_texture(cell_texture)
 	_show_cells()
 
 
 func restore_cells(whole: Image) -> void:
 	cell_image.blit_rect(whole,Rect2i(Vector2i.ZERO,native_size),Vector2i.ZERO)
-	_show_cells()
+	if _wear == null:
+		_show_cells()
+	else:
+		_wear = null
+		set_source_texture(cell_texture)
+		if render_target_update_mode != SubViewport.UPDATE_ALWAYS: render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 func _show_cells() -> void:
-	cell_texture.update(cell_image if RenderingServer.is_on_render_thread() else cell_image.duplicate())
+	var image := cell_image if RenderingServer.is_on_render_thread() else cell_image.duplicate()
+	if cell_texture.get_format() == image.get_format(): cell_texture.update(image)
+	else:
+		cell_texture = ImageTexture.create_from_image(image)
+		set_source_texture(cell_texture)
 	upload_count += 1
-	uploaded_bytes += native_size.x*native_size.y*2
+	uploaded_bytes += cell_image.get_data_size()
 	if render_target_update_mode != SubViewport.UPDATE_ALWAYS: render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
@@ -216,6 +275,7 @@ func diagnostics() -> Dictionary:
 		"upload_count": upload_count,
 		"uploaded_bytes": uploaded_bytes,
 		"copied_patch_bytes": copied_patch_bytes,
+		"backing_bytes": cell_image.get_data_size() if cell_image else 0,
 		"last_rejection": last_rejection,
 		"native_texture_size": native_size,
 		"material_surface_size": size,
@@ -238,8 +298,11 @@ func _validate_packet(packet: Dictionary) -> String:
 		return "packet generation/tick cannot be negative"
 	if int(packet["reset_generation"]) < reset_generation:
 		return "packet reset generation moved backwards"
-	if int(packet.get("channels", 0)) != 2:
-		return "depth surface requires RG8 packets"
+	if not packet.get("channels") is int or packet.channels not in [2,4]:
+		return "Depth surface requires RG8 or RGBA8 packets."
+	var channels: int = packet.channels
+	if (channels == 4) != (cell_image.get_format() == Image.FORMAT_RGBA8) and not packet.get("full_refresh",false):
+		return "A channel change requires a full material plane."
 	if not packet.has("serial") or typeof(packet["serial"]) != TYPE_INT:
 		return "packet serial must be an integer"
 	var serial: int = int(packet["serial"])
@@ -255,8 +318,8 @@ func _validate_packet(packet: Dictionary) -> String:
 		return "patch metadata stride is malformed"
 	if rectangles.size() / META_STRIDE > MAX_PATCHES:
 		return "patch count exceeds bounded capacity"
-	if cells.size() > native_size.x * native_size.y * 2:
-		return "patch payload exceeds RG8 backing capacity"
+	if cells.size() > native_size.x * native_size.y * channels:
+		return "patch payload exceeds backing capacity"
 	if rectangles.is_empty():
 		if not cells.is_empty():
 			return "payload bytes exist without rectangles"
@@ -275,9 +338,9 @@ func _validate_packet(packet: Dictionary) -> String:
 			return "patch dimensions must be positive"
 		if x < 0 or y < 0 or x + width > native_size.x or y + height > native_size.y:
 			return "patch rectangle exceeds native backing"
-		if data_offset < 0 or stride < width * 2:
+		if data_offset < 0 or stride < width * channels:
 			return "patch payload offset/stride is invalid"
-		var required_end: int = data_offset + (height - 1) * stride + width * 2
+		var required_end: int = data_offset + (height - 1) * stride + width * channels
 		if required_end > cells.size():
 			return "patch requires payload bytes outside supplied buffer"
 		staged_area += width * height

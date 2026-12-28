@@ -120,7 +120,7 @@ def main() -> int:
         all(r["failures"]==0 and r["complete"] and len(native_cases(r))==2 for r in reports.values()))
     if complete:
         for author, reopen in zip(native_cases(reports["author"]),native_cases(reports["reopen"])):
-            for key in ("case","origin","seed","modules","zones","native_chunks","native_material_sha256","recipe_sha256","material_bytes","edits"):
+            for key in ("case","save_name","origin","seed","modules","zones","native_chunks","native_material_sha256","recipe_sha256","material_bytes","edits"):
                 if author[key]!=reopen[key]: complete=False
             if not args.headless and (author["display"]=="headless" or reopen["display"]=="headless"): complete=False
             if author["material_bytes"]!=2048*2048 or author["native_chunks"]!=256: complete=False

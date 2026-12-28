@@ -309,13 +309,7 @@ func run() -> void:
 	root.content_scale_size = Vector2i.ZERO
 	root.gui_embed_subwindows = true
 	root.size = Vector2i(1920,1080)
-	change_scene_to_file("res://feature_launcher.tscn")
-	await scene_changed
-	current_scene.launch("shared_workbench")
-	await scene_changed
-	host = current_scene
-	bench = host.shared_workbench
-	if not await until(settled_editor,"ordinary cumulative Workbench starts"): await finish(); return
+	if not await start_workspace(settled_editor): await finish(); return
 	initial_defaults = {"native":native().duplicate(true),"requested":host.workbench_water_options.duplicate(true)}
 	print("MAINLINE_FEATURE_WATER_PHASE controls")
 	if not await control_inventory(): await finish(); return

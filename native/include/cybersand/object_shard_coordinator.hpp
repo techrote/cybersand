@@ -471,7 +471,7 @@ struct Snapshot {
     PromotionView promotion{};
     ReabsorptionView reabsorption{};
     // Valid until the next coordinator call; the facade copies these values.
-    std::span<const std::uint8_t> world_materials{};
+    std::span<const std::uint16_t> world_materials{};
     std::span<const TerrainChunk> terrain_chunks{};
     std::span<const Shard> shards{};
     // Owner-local experimental readback; only inventory() is authoritative.
@@ -1209,7 +1209,7 @@ private:
     // Loose pieces' carriers outside hard terrain, before actor overlap.
     bool immutable_staged_{},immutable_fresh_{};
     std::vector<std::array<std::uint64_t,64>> tile_rows_;
-    std::vector<std::uint8_t> entry_material_;
+    std::vector<std::uint16_t> entry_material_;
     std::vector<std::uint64_t> mask_words_;
     struct BodyFacts {
         struct Run {std::uint16_t left,right,up,down;}; // Equal cells each way, itself included.
@@ -1324,7 +1324,7 @@ private:
     std::uint64_t next_exposure_{1};
     std::vector<Receipt> receipts_;
     std::uint64_t retired_transaction_{};
-    std::vector<std::uint8_t> materials_;
+    std::vector<std::uint16_t> materials_;
     std::vector<TerrainChunk> terrain_;
     std::uint64_t terrain_source_revision_{UINT64_MAX};
     std::uint64_t protected_claim_geometry_revision_{};

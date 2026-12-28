@@ -55,6 +55,7 @@ func run() -> void:
 	panel.input_mode.item_selected.emit(0)
 	for i: int in range(5): await process_frame
 	check(panel.state.text == "Idle" and panel.draw.text == "Draw","Direct JSON clears provider status without growing")
+	for i: int in 4: panel.fields[i].value = [0,0,16,16][i]
 	panel.input.text = '[{"shape":"pixels","points":[[5,5]],"material":58}]'
 	panel.draw.pressed.emit()
 	await until(func(): return not art.active and main.image.get_pixel(5,5).r8 == 58,"Direct JSON Draw applies a native pixel")
@@ -67,6 +68,7 @@ func run() -> void:
 	await until(func(): return not art.active,"erase attempt completed")
 	check(art.result.excluded==1 and main.image.get_pixel(6,5).r8==28,"material picker preserves source protection")
 	panel.paint_material.select(panel.paint_material.get_item_index(58))
+	for i: int in 4: panel.fields[i].value = [1432,1432,32,32][i]
 	panel.tool_checks.line.button_pressed = false
 	panel.input.text = '[{"shape":"line","x0":1440,"y0":1440,"x1":1448,"y1":1440,"width":4}]'
 	panel.draw.pressed.emit()
@@ -87,6 +89,7 @@ func run() -> void:
 	var stroke: Array = panel.local_operations([{"shape":"polyline","width":3,"points":[[3,3],[13,3],[13,13]],"material":58}])
 	art.submit(stroke,panel.request_area,[],panel.request_materials)
 	await until(func(): return not art.active and cell(1508,1504)==58 and cell(1514,1510)==58,"local rounded polyline draws both legs")
+	for i: int in 4: panel.fields[i].value = [1536,1496,72,24][i]
 	panel.input.text = '[{"shape":"polygon","points":[[1540,1500],[1550,1500],[1550,1504],[1544,1504],[1544,1510],[1540,1510]]},{"shape":"airbrush","x":1570,"y":1507,"radius":7,"hardness":0.35,"seed":123},{"shape":"airbrush","x":1590,"y":1507,"radius":7,"hardness":0.35,"seed":123}]'
 	panel.draw.pressed.emit()
 	await until(func(): return not art.active and cell(1542,1507)==58 and cell(1590,1507)==58,"filled polygon and airbrush reach native readback")

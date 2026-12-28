@@ -152,11 +152,11 @@ class PhysicalEngine extends "res://scripts/usable_runtime.gd":
 				continue
 			var center: Vector2 = Vector2(pose.muzzle) + Vector2(pose.direction).normalized() * 6.0
 			var origin := Vector2i(center.floor()) - Vector2i(4, 4)
-			var materials := PackedByteArray()
+			var materials := PackedInt32Array()
 			materials.resize(81)
 			for index: int in range(81):
 				var point := origin + Vector2i(index % 9, int(index / 9))
-				materials[index] = clampi(_read(point, world), 0, 255)
+				materials[index] = maxi(0, _read(point, world))
 			_actors[owner]["cell_patch"] = {"origin": origin, "size": Vector2i(9, 9),
 				"materials": materials, "tick": _tick, "frame_tick": int(frame.tick)}
 

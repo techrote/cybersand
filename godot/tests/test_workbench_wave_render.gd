@@ -188,6 +188,38 @@ func run_ticks(count: int) -> bool:
 	if not await click(button("Play / Pause [P]")): return false
 	return await until(func() -> bool: return host.paused and installed(),"paused healthy native World")
 
+func start_workspace(ready_check: Callable) -> bool:
+	change_scene_to_file("res://feature_launcher.tscn")
+	await scene_changed
+	if not has_meta("workbench_welcome") and "--workbench" not in OS.get_cmdline_user_args(): current_scene.launch("shared_workbench")
+	await scene_changed
+	host = current_scene
+	bench = host.shared_workbench
+	if not await until(ready_check,"ordinary Workbench starts"): return false
+	await process_frame
+	if is_instance_valid(bench.playbook) and bench.playbook.visible:
+		bench.playbook.close_requested.emit()
+		await process_frame
+		if not expect(not bench.playbook.visible,"closing Playbook returns control to the workspace"): return false
+	# The default Desk hides the full toolbar used by the layout and
+	# native Water controls below. Select it through the visible menu.
+	if bench.navigator.compact:
+		var menu: MenuButton = bench.navigator.home
+		if not await click(menu): return false
+		var popup := menu.get_popup()
+		var item := -1
+		for index: int in popup.item_count:
+			if popup.get_item_text(index) == "Full toolbar": item = index
+		if not expect(popup.visible and item >= 0 and not popup.is_item_disabled(item),
+				"Desk offers Full toolbar"): return false
+		var action := popup.get_item_id(item)
+		popup.hide()
+		popup.id_pressed.emit(action)
+		for frame: int in 3: await process_frame
+		if not expect(not bench.navigator.compact and bench.workspace_layout.quick_actions.is_visible_in_tree(),
+				"Desk restores the full toolbar"): return false
+	return true
+
 func run() -> void:
 	if not expect(DisplayServer.get_name() != "headless","real display required; headless is not graphical qualification"):
 		quit(1)
@@ -199,13 +231,7 @@ func run() -> void:
 	root.content_scale_size = Vector2i.ZERO
 	root.gui_embed_subwindows = true
 	root.size = Vector2i(1280,800)
-	change_scene_to_file("res://feature_launcher.tscn")
-	await scene_changed
-	if "--workbench" not in OS.get_cmdline_user_args(): current_scene.launch("shared_workbench")
-	await scene_changed
-	host = current_scene
-	bench = host.shared_workbench
-	if not await until(installed,"ordinary Workbench starts"): await finish(); return
+	if not await start_workspace(installed): await finish(); return
 	await layout("1280×800 first open")
 	if not await open_lab(0): await finish(); return
 	if not await pick(bench.water_spray._studio_solver,1): await finish(); return

@@ -121,7 +121,7 @@ Outcome Coordinator::prepare_microfragment_split(std::uint32_t slot,
             captured.mass.com_x/=captured.mass.mass;captured.mass.com_y/=captured.mass.mass;
             for (const auto& atom:captured.atoms) {
                 auto& hash=captured.component_digest;hash_word(hash,atom.source_index);hash_word(hash,atom.local_index);
-                hash_word(hash,static_cast<std::uint8_t>(atom.payload.material));hash_word(hash,atom.payload.state_a);
+                hash_word(hash,static_cast<std::uint16_t>(atom.payload.material));hash_word(hash,atom.payload.state_a);
                 hash_word(hash,atom.payload.state_b);hash_word(hash,static_cast<std::uint16_t>(atom.payload.temperature));
                 hash_word(hash,static_cast<std::uint8_t>(atom.role));hash_word(hash,atom.schedule.incarnation);
                 hash_word(hash,atom.schedule.birth_tick);hash_word(hash,atom.schedule.next_due_tick);
@@ -239,7 +239,7 @@ Outcome Coordinator::commit_microfragment_split(std::uint64_t transaction,
         destination.last_completed_physics_step=plan.source.physics_step;destination.active=true;
     }
     auto& original=registry_.microfragments_[plan.source_slot];original={};original.retirement_pending=true;
-    ++accounting_.authored_destroyed[static_cast<std::uint8_t>(plan.removed.payload.material)];
+    ++accounting_.authored_destroyed[static_cast<std::uint16_t>(plan.removed.payload.material)];
     plan.stage=MicrofragmentSplitStage::Credited;return Outcome::Accepted;
 }
 

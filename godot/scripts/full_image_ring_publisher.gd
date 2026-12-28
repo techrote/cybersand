@@ -39,7 +39,7 @@ func _valid_source(source: Image) -> bool:
 
 func _setup(source: Image, preceding: Image) -> bool:
 	if not _textures.is_empty() or source == null or source.is_empty() or source.has_mipmaps() \
-		or source.get_format() not in [Image.FORMAT_R8, Image.FORMAT_RG8]: return false
+		or source.get_format() not in [Image.FORMAT_R8, Image.FORMAT_RG8, Image.FORMAT_RGBA8]: return false
 	extent = source.get_size()
 	logical_format = source.get_format()
 	channels = 1 if logical_format == Image.FORMAT_R8 else 2

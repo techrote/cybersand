@@ -51,6 +51,103 @@ static func draw(canvas: Control, id: String) -> void:
 	canvas.draw_rect(Rect2(Vector2.ZERO,canvas.size),INK)
 	canvas.draw_set_transform(((canvas.size-SIZE*unit)*0.5).round(),0.0,Vector2.ONE*unit)
 	match id:
+		"caldera":
+			_sky(canvas,[INK,PLUM,RUST,BRONZE,PEACH,HULL],id)
+			for x: int in 168:
+				var y := 18 + mini(35,absi(x-39)) if x < 83 else 21 + mini(32,absi(x-132))
+				_r(canvas,x,y,1,64-y,INK)
+			_r(canvas,63,50,43,6,CORAL)
+			_r(canvas,69,50,28,3,CITRUS)
+			_r(canvas,44,20,85,6,RUST)
+			for x: int in range(44,126,12):
+				_line(canvas,x,20,x+6,25,PEACH)
+				_line(canvas,x+6,25,x+12,20,PEACH)
+			_r(canvas,36,16,18,4,FOAM)
+			_line(canvas,50,20,68,40,AZURE,3)
+			for x: int in [86,103]: _r(canvas,x,26,1,9,STEEL)
+			_r(canvas,83,34,24,6,HULL)
+			_r(canvas,87,35,11,2,CITRUS)
+		"bunker":
+			_r(canvas,0,0,168,64,HULL)
+			_r(canvas,0,6,168,5,TIDE)
+			_r(canvas,24,12,123,45,INK)
+			_r(canvas,38,10,92,20,STEEL)
+			for y: int in [12,21]:
+				for x: int in range(41,128,17):
+					_r(canvas,x,y,14,7,HULL)
+					_r(canvas,x+1,y+3,8,2,BRONZE if x < 70 else CITRUS)
+			for x: int in [56,70]: _r(canvas,x,30,5,28,STEEL)
+			_r(canvas,27,56,117,4,GULF)
+			for x: int in [87,97,107]: _r(canvas,x,30,1,11,BRONZE)
+			_r(canvas,85,40,25,2,PEACH)
+			_r(canvas,89,36,7,4,CITRUS)
+			_r(canvas,114,5,6,5,STEEL)
+		"tower":
+			_sky(canvas,[INK,PLUM,HULL,STEEL,GLASS,INK],id)
+			_r(canvas,52,44,64,17,STEEL)
+			for x: int in range(55,111,8): _r(canvas,x,46,5,6,MILK)
+			_r(canvas,64,18,41,25,HULL)
+			_r(canvas,59,4,30,10,HULL)
+			_line(canvas,59,13,65,18,ICE,1)
+			for x: int in [71,84]: _r(canvas,x,14,2,4,STEEL)
+			for y: int in [6,10,20,25,30,35,40]:
+				for x: int in range(60 if y<14 else 65,87 if y<14 else 104,7):
+					_r(canvas,x,y,5,2,FOAM if x%2 else GLASS)
+			_r(canvas,81,3,4,57,INK)
+			_r(canvas,108,17,4,26,HULL)
+			for y: int in [23,40]: _r(canvas,104,y,8,1,ICE)
+		"district":
+			_sky(canvas,[INK,PLUM,BRONZE,PEACH,CITRUS,HULL],id)
+			for x: int in [4,118]:
+				_r(canvas,x,17,46,38,HULL)
+				_r(canvas,x-2,16,50,3,INK)
+				for y: int in [21,32]:
+					for dx: int in range(3,42,8):
+						_r(canvas,x+dx,y,6,8,FOAM if x>4 else CITRUS)
+				_r(canvas,x+9,8,9,8,STEEL)
+			_r(canvas,0,50,168,14,INK)
+			for x: int in range(50,119):
+				var y := 40+roundi(sin((x-50)*0.093)*3)
+				_r(canvas,x,y,1,4,HULL)
+				_r(canvas,x,y,1,1,FOAM)
+				if x%6==0: _r(canvas,x,53,3,1,GULF)
+		"tidemill":
+			_sky(canvas,[INK,HULL,GULF,GLASS,FOAM,AZURE],id)
+			for x: int in [21,68,111]:
+				_r(canvas,x,12 if x==68 else 24,29,45,HULL)
+				for y: int in range(26,53,7):
+					_r(canvas,x+2,y,25,2,PEACH)
+				_r(canvas,x+3,16,3,38,INK)
+			_r(canvas,57,5,52,14,INK)
+			_r(canvas,60,8,46,9,GLASS)
+			_r(canvas,79,17,5,39,FOAM)
+			_sun(canvas,48,44,12,BRONZE)
+			_sun(canvas,48,44,8,HULL)
+			_r(canvas,0,55,168,9,GULF)
+		"stockworks":
+			_sky(canvas,[INK,HULL,GULF,GLASS,FOAM,AZURE],id)
+			_r(canvas,0,55,168,9,HULL)
+			for i: int in 3:
+				var left := 13+i*48
+				var coat: Color = [IRIS,GLASS,CITRUS][i]
+				_r(canvas,left,12,42,41,HULL)
+				_r(canvas,left+3,14,36,36,INK)
+				for n: int in 7:
+					_r(canvas,left+4+n*5,27-n%3*2,4,4+n%3*2,coat)
+					_r(canvas,left+4+n*5,32,4,2,STEEL)
+					_r(canvas,left+5+n*5,36+(n*7)%10,2,2,coat)
+				_r(canvas,left+13,4,16,14,BRONZE)
+				_r(canvas,left+16,6,10,11,coat)
+				_r(canvas,left+11,52,20,3,FOAM)
+		"assay":
+			for i: int in 6:
+				var x := 8+i*26
+				_r(canvas,x,7,22,47,HULL)
+				_r(canvas,x+2,9,18,43,INK)
+				_r(canvas,x+2,9,18,1,ICE)
+				_r(canvas,x+5,15,12,19,[GLASS,BRONZE,FOAM,RUST,STEEL,CITRUS][i])
+				_r(canvas,x+6,34,3,8,PEACH)
+				_r(canvas,x+3,47,16,3,STEEL)
 		"skyjack":
 			_sky(canvas,[INK,PLUM,IRIS,CORAL,PEACH,CITRUS],id)
 			_sun(canvas,121,17,11,MILK)

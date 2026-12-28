@@ -154,6 +154,7 @@ shape. The [field contract](../systems/procedural-generation-fields-and-modifier
 owns scalar DAG/context semantics and catalogue descriptors.
 The [generation contract](../systems/procedural-world-generation.md) owns exact
 schema and packet fields, module trust and source/runtime limits.
+`generate_places()` and the optional `gen_places` key of an authored start belong to [GEN Places](../systems/gen-places.md). `get_places_catalogue()` and `get_places_parts()` belong to [GEN Places modules](../systems/gen-places-modules.md).
 
 **Current schema-2 / GEN-003 extension:** recipes may additionally contain
 `spatial` (`nodes`, `subgraphs`, `instances`, `geometries`, `assignments`) and
