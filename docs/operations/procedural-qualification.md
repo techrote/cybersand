@@ -156,7 +156,7 @@ each helper's completion, actual applications, transport and produced material.
 | Copper brine retort | Salt | Falling Water | Brine |
 | Frost snow lens | Packed Snow | Fire at the contact surface | Water |
 | Ember clay kiln | Raw Clay | Falling Lava | Terracotta Tile |
-| Basalt geothermal well | Lava | Falling Water | Stone |
+| Basalt geothermal well | Lava | Falling Water | Lava Crust |
 
 The [reaction receipts](../audits/gen007/reactions.json) record 220 manual ticks
 per active plane, 16 finite feed applications per apparatus, substrate depletion

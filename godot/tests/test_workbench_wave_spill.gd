@@ -238,7 +238,7 @@ func native_lava_quench(bridge: Variant, args: Array, base: Dictionary) -> void:
 		if not require(world.simulation_tick(),"tick Wave Water beside Lava"): return
 		var spray: Dictionary = world.get_water_spray()
 		if not require(spray.get("healthy",false),"spray readback survived the quench / "+world.get_last_tick_error()): return
-		if world.inspect_wave_flow_cell(lava_cell).material == 13: # Stone
+		if world.inspect_wave_flow_cell(lava_cell).material == 318: # Lava Crust
 			require(world.inspect_wave_flow_cell(water_cell).material == 22,"quenched Water becomes Steam")
 			require(spray.water.total == before - compressed and spray.water.total == spray.water.expected,
 				"quench accounts for the entire compressed cell")

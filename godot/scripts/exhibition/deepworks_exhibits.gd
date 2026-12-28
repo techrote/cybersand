@@ -333,7 +333,7 @@ static func _sump(p: PackedInt32Array, s: PackedInt32Array, e: Array[Dictionary]
 	_r(s, o, 187, 129, 20, 3, M.FIREBRICK)
 	_feed(e, d, "scripted", "geothermal-rain", o, Rect2i(174, 99, 6, 3), M.WATER, 29, 31, 42)
 	_exhibit(x, d, "play", "Density well", o, "Mercury drops through lighter liquids while Oil and Water retain their distinct native transport rules. The baffle interrupts the descent.", [], "flow")
-	_exhibit(x, d, "scripted", "Geothermal drain", o, "Water falling into Lava produces Stone and Steam in the rear sump. This shows contact quenching, not a pressure solver.", [M.STONE, M.STEAM])
+	_exhibit(x, d, "scripted", "Geothermal drain", o, "Water falling into Lava leaves a crust and Steam in the rear sump. This shows contact quenching, not a pressure solver.", [M.LAVA_CRUST, M.STEAM])
 
 
 static func _atmosphere(data: PackedInt32Array, e: Array[Dictionary], o: Vector2i, d: int) -> void:

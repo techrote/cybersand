@@ -74,7 +74,7 @@ static func interventions(id: String) -> Array:
 		return [
 			{"id":"open_cooling_sluice","title":"Open cooling sluice","at_tick":180,
 				"edits":[[228,132,7,65,0]],
-				"expected_source_behavior":"The retained Water head discharges down the copper-lined spillway. Native Water/Lava contact replaces the roles with Steam/Stone; Water/MoltenGlass gives Steam/Glass. A cooled crust may obstruct subsequent flow."},
+				"expected_source_behavior":"The retained Water head discharges down the copper-lined spillway. Native Water/Lava contact replaces the roles with Steam/Lava Crust; Water/MoltenGlass gives Steam/Glass. A cooled crust may obstruct subsequent flow."},
 			{"id":"ignite_gas_bell","title":"Ignite gas bell","at_tick":600,
 				"edits":[[819,207,4,4,6]],
 				"expected_source_behavior":"An explicit four-cell-square Fire intervention meets persistent FuelGas inside the bell. FuelGas converts locally to Fire; resulting Smoke has its ordinary bounded lifetime. A visual flash alone does not establish a pressure blast."},

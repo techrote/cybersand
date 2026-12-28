@@ -105,22 +105,48 @@ func acid_case(value: Dictionary, source_x: int, opportunity: int, case_id: Stri
 	check(barrier.get("ok",false),"explicit managed edit barrier before fresh Acid source")
 	var acid_position := Vector2i(source_x+4,40)
 	var bridge_position := acid_position+Vector2i(0,1)
-	var before_source: Dictionary = owner._find_material(id).duplicate(true)
-	var before_physical: Dictionary = source_resource(source)
-	var before_inventory: Dictionary = complete_inventory(owner)
-	var before_accounting: Dictionary = owner.material_snapshot().accounting.duplicate(true)
-	var acid_empty: Dictionary = cell_readback(value,acid_position)
-	var bridge_before: Dictionary = cell_readback(value,bridge_position)
-	check(before_source.structural == 19 and before_source.islands == 1,"source remains actually intact before native chemistry")
-	check(value.world.get_tick_index() == opportunity-1 and acid_empty.stored_material == 0
-		and acid_empty.rigid_body_id == 0,"fresh Acid enters an empty unprotected cell at real frontier")
-	var authored: Dictionary = value.world.object_shard_edit_cell(acid_position,12,24,0,200)
-	check(authored.get("ok",false),"one native Acid24 cell admitted through existing managed edit")
-	var before_chemistry: Dictionary = complete_inventory(owner)
-	var authored_accounting: Dictionary = owner.material_snapshot().accounting.duplicate(true)
-	var acid_before: Dictionary = cell_readback(value,acid_position)
-	var chemical_interval: Dictionary = owner.run_material_interval(4)
-	check(chemical_interval.get("accepted",false),"actual native Acid severance interval completes")
+	# Brick takes a bite in two stages. A first drop marks the face, spends itself or runs on, and leaves the bridge whole.
+	var marking := {"tick":value.world.get_tick_index(),"first_drop":value.world.object_shard_edit_cell(acid_position,12,24,0,200)}
+	check(marking.tick == opportunity-1 and marking.first_drop.get("ok",false),"one native Acid24 cell admitted to mark the bridge at the real frontier")
+	check(owner.run_material_interval(4).get("accepted",false) and owner._find_material(id).structural == 19 and owner._find_material(id).islands == 1,
+		"the first contact leaves the bridge whole")
+	# Then fresh drops, one at a time on the same empty cell, until a contact tick takes the marked cell.
+	var before_source: Dictionary
+	var before_physical: Dictionary
+	var before_inventory: Dictionary
+	var before_accounting: Dictionary
+	var acid_empty: Dictionary
+	var bridge_before: Dictionary
+	var authored: Dictionary
+	var before_chemistry: Dictionary
+	var authored_accounting: Dictionary
+	var acid_before: Dictionary
+	var chemical_interval: Dictionary
+	for attempt: int in 40:
+		marking["ticks"] = attempt+1
+		acid_empty = cell_readback(value,acid_position)
+		if acid_empty.stored_material != 0:
+			# The last drop still rests there. The captures above it stand until a contact changes the parent.
+			chemical_interval = owner.run_material_interval(4)
+			check(chemical_interval.get("accepted",false),"actual native Acid severance interval completes")
+			if owner._find_material(id).structural != 19: break
+			continue
+		check(owner._m5_operation("edit_barrier",null).get("ok",false),"explicit managed edit barrier before a fresh Acid source")
+		before_source = owner._find_material(id).duplicate(true)
+		before_physical = source_resource(source)
+		before_inventory = complete_inventory(owner)
+		before_accounting = owner.material_snapshot().accounting.duplicate(true)
+		bridge_before = cell_readback(value,bridge_position)
+		check(before_source.structural == 19 and before_source.islands == 1,"source remains actually intact before native chemistry")
+		check(acid_empty.rigid_body_id == 0,"fresh Acid enters an empty unprotected cell")
+		authored = value.world.object_shard_edit_cell(acid_position,12,24,0,200)
+		check(authored.get("ok",false),"one native Acid24 cell admitted through existing managed edit")
+		before_chemistry = complete_inventory(owner)
+		authored_accounting = owner.material_snapshot().accounting.duplicate(true)
+		acid_before = cell_readback(value,acid_position)
+		chemical_interval = owner.run_material_interval(4)
+		check(chemical_interval.get("accepted",false),"actual native Acid severance interval completes")
+		if owner._find_material(id).structural != 19: break
 	var after_source: Dictionary = owner._find_material(id).duplicate(true)
 	var after_physical: Dictionary = source_resource(source)
 	var after_chemistry: Dictionary = complete_inventory(owner)
@@ -172,7 +198,7 @@ func acid_case(value: Dictionary, source_x: int, opportunity: int, case_id: Stri
 		"before_inventory":before_inventory,"before_chemistry":before_chemistry,"after_chemistry":after_chemistry,
 		"before_accounting":before_accounting,"authored_accounting":authored_accounting,"after_accounting":after_accounting,
 		"acid_empty":acid_empty,"bridge_before":bridge_before,"acid_before":acid_before,
-		"acid_after":acid_after,"bridge_after":bridge_after,"authored_acid":authored,
+		"marking":marking,"acid_after":acid_after,"bridge_after":bridge_after,"authored_acid":authored,
 		"chemical_interval":chemical_interval,"ordinary_rigid_refusal":ordinary,
 		"held":held,"held_inventory":held_inventory,"transfer":transfer,"credited_inventory":credited_inventory,
 		"retirement":retirement,"deposited_cells":deposited,"previous_deposits":previous_deposits,

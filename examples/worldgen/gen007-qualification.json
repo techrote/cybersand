@@ -87,8 +87,8 @@
       "rule": "geothermal-well",
       "substrate": 8,
       "feed": 3,
-      "product": 13,
-      "title": "Lava + falling Water \u2192 Stone"
+      "product": 318,
+      "title": "Lava + falling Water \u2192 Lava Crust"
     }
   ],
   "vessel": {

@@ -96,8 +96,8 @@ func quench() -> bool:
 	var after := await lip()
 	if after.is_empty(): return false
 	evidence.append({"spark":TRIP,"area":LIP,"tick":native_tick(),
-		"stone_before":before.count(13),"stone_after":after.count(13),"steam_after":after.count(22)})
-	return check(after.count(13)>before.count(13),"The spill formed fresh stone at the vent")
+		"crust_before":before.count(318),"crust_after":after.count(318),"steam_after":after.count(22)})
+	return check(after.count(318)>before.count(318),"The spill left a crust at the vent")
 
 
 func sever_supports() -> bool:

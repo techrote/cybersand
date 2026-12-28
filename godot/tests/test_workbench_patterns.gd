@@ -48,7 +48,7 @@ func exercise() -> bool:
 	var wide := shelf._decode(source,false)
 	if not check(wide.ok and wide.book.values()[0].ids == PackedInt32Array([255,256,328]),
 			"Pattern pack preserves both material bytes"): return false
-	if not check(not shelf._decode(source.replace("317","318"),false).ok,
+	if not check(not shelf._decode(source.replace("328","329"),false).ok,
 			"A material beyond the catalogue refuses the pack"): return false
 	var tile := Collection.get_asset("loft")
 	if reopen:
