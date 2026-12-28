@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Prepared = preload("res://tests/support/prepared_material_plane.gd")
+
 # Real MicroScenario host + installed native constructor. The ordinary Main /
 # Rapier / saved-map campaign is separate; these fixtures isolate claim capacity,
 # complete geometry identity and the existing prepared-World transaction.
@@ -82,13 +84,13 @@ func native_prepare(words: PackedInt32Array, checked: Dictionary, options: Dicti
 
 func material_plane(value: Dictionary) -> PackedByteArray:
 	var result := PackedByteArray()
-	result.resize(EXTENT.x*EXTENT.y*2)
+	result.resize(EXTENT.x*EXTENT.y*Prepared.STRIDE)
 	# Independent ordered material oracle; compare every installed cell, not a
 	# palette image, sampled pixels, or a claimed rectangle count.
 	for offset: int in range(0,value.rectangles.size(),5):
 		for y: int in range(value.rectangles[offset+1],value.rectangles[offset+1]+value.rectangles[offset+3]):
 			for x: int in range(value.rectangles[offset],value.rectangles[offset]+value.rectangles[offset+2]):
-				result.encode_u16((y*EXTENT.x+x)*2,value.rectangles[offset+4])
+				Prepared.write(result,y*EXTENT.x+x,value.rectangles[offset+4])
 	return result
 
 func integer_bytes(value: int, width: int) -> PackedByteArray:

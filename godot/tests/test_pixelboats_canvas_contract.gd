@@ -28,7 +28,7 @@ func _initialize() -> void:
 	var info := Canvas.describe(Vector2i(8192,1024))
 	check(info.cell_count == 8388608,"principal cellular positions")
 	check(info.rgba8_bytes == 33554432,"RGBA8 requires 32 MiB")
-	check(info.material_plane_bytes == 16777216,"material plane requires 16 MiB")
+	check(info.material_plane_bytes == 25165824,"LE16 IDs and finish bytes require 24 MiB")
 	for extent: Vector2i in [Vector2i.ZERO,Vector2i(511,512),Vector2i(513,512),Vector2i(8256,512),Vector2i(8192,1088),Vector2i(4096,4096)]:
 		check(not Limits.valid(extent),"out-of-contract extent refused")
 	check(Limits.valid(Vector2i(1024,8192)),"custom orientation admitted")

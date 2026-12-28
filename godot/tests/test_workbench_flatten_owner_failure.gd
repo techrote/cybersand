@@ -1,5 +1,7 @@
 extends SceneTree
 
+const Prepared = preload("res://tests/support/prepared_material_plane.gd")
+
 ## Actual mounted native-owner quarantine, followed by explicit authored Save.
 ## The companion invocation reopens in a separate, normal-capacity OS process.
 ## No failed World is captured, reset, recreated or read from the UI thread.
@@ -9,7 +11,7 @@ const CAPACITY_SETTING := "cybersand/native_active_core_capacity"
 const SIDE := 512
 const SaveName := "gen008-flatten-owner-failure"
 const Expectation := "user://gen008-flatten-owner-failure-expectation.json"
-const ExpectedPlane := "user://gen008-flatten-owner-failure-expected.u16le"
+const ExpectedPlane := "user://gen008-flatten-owner-failure-expected.u16le-finish8"
 
 var host: Control
 var bench: Control
@@ -101,7 +103,7 @@ func capture(label: String,check_save_fence: bool = false) -> Dictionary:
 		return {}
 	if check_save_fence: save_refused("native_capture_lease")
 	check(worker.material_capture_finish(token,false).get("ok",false),"read-only capture lease released: "+label)
-	check(packet.get("extent")==Vector2i(SIDE,SIDE) and packet.cells.size()==SIDE*SIDE*2 \
+	check(packet.get("extent")==Vector2i(SIDE,SIDE) and packet.cells.size()==SIDE*SIDE*Prepared.STRIDE \
 		and packet.sha256==digest(packet.cells),"complete canonical native material plane: "+label)
 	timings[label+"_capture_usec"] = Time.get_ticks_usec()-started
 	return packet
@@ -157,7 +159,7 @@ func apply_rectangles(bytes: PackedByteArray,rectangles: Array) -> bool:
 		if not check(box.size()==5,"fixture and saved overlays retain exact material rectangles"): return false
 		for y: int in range(int(box[1]),int(box[1])+int(box[3])):
 			for x: int in range(int(box[0]),int(box[0])+int(box[2])):
-				bytes.encode_u16((y*SIDE+x)*2,int(box[4]))
+				Prepared.write(bytes,y*SIDE+x,int(box[4]))
 	return true
 
 func author() -> void:
@@ -169,7 +171,7 @@ func author() -> void:
 	candidate.selected = 1
 	candidate.edits = [[36,36,9,9,2],[436,36,9,9,14],[300,400,20,4,58]]
 	var initial := PackedByteArray()
-	initial.resize(SIDE*SIDE*2)
+	initial.resize(SIDE*SIDE*Prepared.STRIDE)
 	if not apply_rectangles(initial,candidate.edits): return
 	if not check(bench.apply(candidate),"prepare actual capacity-one native World with an actor and separated active piles"): return
 	save_refused("prepared_transaction")
@@ -188,7 +190,7 @@ func author() -> void:
 	if not await draw([[200,100],[201,100]],true): return
 	var expected := initial.duplicate()
 	for value: Array in [[100,100,131],[300,400,0],[200,100,58],[201,100,58]]:
-		expected.encode_u16((int(value[1])*SIDE+int(value[0]))*2,int(value[2]))
+		Prepared.write(expected,int(value[1])*SIDE+int(value[0]),int(value[2]))
 	var before_fault := await capture("before_fault")
 	if not check(not before_fault.is_empty() and before_fault.cells==expected,"complete pre-fault native plane equals baseline plus independently acknowledged manual and agent edits"): return
 	check(editor._undo_stack.size()>=3,"post-Flatten manual and agent operations entered chronological history")
@@ -273,7 +275,7 @@ func reopen() -> void:
 		"recovery runs in a distinct fresh OS process"): return
 	if not check(expected.source_identity==source_identity,"fresh recovery uses the same source and native binary"): return
 	var bytes := FileAccess.get_file_as_bytes(ExpectedPlane)
-	if not check(bytes.size()==SIDE*SIDE*2 and digest(bytes)==expected.expected_plane_sha256 \
+	if not check(bytes.size()==SIDE*SIDE*Prepared.STRIDE and digest(bytes)==expected.expected_plane_sha256 \
 		and expected.expected_plane_sha256==expected.pre_fault_native_plane_sha256 \
 		and expected.expected_plane_sha256==expected.saved_plane_sha256,"complete expectation agrees with native truth and decoded authored save"): return
 	for key: String in ["expected_plane_sha256","pre_fault_native_plane_sha256","saved_baseline_sha256","saved_plane_sha256",
@@ -302,8 +304,8 @@ func reopen() -> void:
 	if not check(not undone.is_empty() and undone.cells==bytes,"chronological agent and manual Undo return exactly to the saved recovery plane"): return
 	if not await reverse("redo") or not await reverse("redo"): return
 	var after := bytes.duplicate()
-	after.encode_u16((110*SIDE+110)*2,131)
-	after.encode_u16((110*SIDE+210)*2,58)
+	Prepared.write(after,110*SIDE+110,131)
+	Prepared.write(after,110*SIDE+210,58)
 	var continued := await capture("continued_redo")
 	receipt.continued_authoring = not continued.is_empty() and continued.cells==after
 	check(receipt.continued_authoring,"manual/agent editing and chronological Redo continue on the new healthy owner")
@@ -334,7 +336,7 @@ func run() -> void:
 	check(source_identity==identity(),"tested scripts and native runtime remain source matched")
 	receipt.merge({"schema":"gen008-flatten-owner-failure-v1","phase":"reopen" if reopening else "author",
 		"completed":completed,"checks":checks,"failures":failures,"process_instance":process_instance,
-		"pid":OS.get_process_id(),"source_identity":source_identity,"side":SIDE,"canonical_bytes":SIDE*SIDE*2,
+		"pid":OS.get_process_id(),"source_identity":source_identity,"side":SIDE,"canonical_bytes":SIDE*SIDE*Prepared.STRIDE,
 		"fence_checks":fence_checks,"timings":timings,"elapsed_usec":Time.get_ticks_usec()-start_usec})
 	current_scene = null
 	host.queue_free()
