@@ -2,8 +2,8 @@
   "schema": "lcb-liquid-capability-matrix-v1",
   "status": "LCB-000 Gate C classifications with source-qualified execution. Descriptor fields are parsed source facts; family statuses, variants and kernel_specialization text remain reviewed design classifications. Current defaults execute unchanged; executable_today and executable_variants identify qualified opt-in candidates.",
   "sources": {
-    "native/include/cybersand/material.hpp": "345fce1596bbf4bf87cd78fa756755cb1f5aa88f08747d304815af2c7a6aa6a2",
-    "native/include/cybersand/interaction_rules.hpp": "d62aef5ea7d9dd06b74e90a009d50a6f9a882e13067d13723d875c349ac690e7"
+    "native/include/cybersand/material.hpp": "e716ed3198672dcbecbe57e7bc24511b93cf609398c6c2cacb65c21eac2ee4a8",
+    "native/include/cybersand/interaction_rules.hpp": "2ed15859d4a97d8188d997551288968f41c8854bffc8f126a024f7fd791be0f5"
   },
   "families": {
     "freemass_v1": {
@@ -57,7 +57,7 @@
     "proposed_alternate": "documented substitute candidate; NOT selectable (refused as not_selectable) until its owner qualifies it",
     "rejected": "construction must refuse this mapping before replacing any session"
   },
-  "material_descriptor_count": 318,
+  "material_descriptor_count": 329,
   "liquid_rows": [
     {
       "material_id": 3,
@@ -91,7 +91,7 @@
       },
       "mercury_viscosity_diagnostic_override": false,
       "pair_reactions_as_reactant": [
-        "int.pair.lava-water.quench.v1",
+        "int.pair.lava-water.crust.v2",
         "int.pair.fire-water.extinguish.v1",
         "int.pair.water-salt.dissolve.v1",
         "int.pair.water-sodium.react.v1",
@@ -201,7 +201,7 @@
       },
       "mercury_viscosity_diagnostic_override": false,
       "pair_reactions_as_reactant": [
-        "int.pair.lava-water.quench.v1",
+        "int.pair.lava-water.crust.v2",
         "int.pair.lava-glass.melt.v1",
         "int.pair.lava-basalt.remelt.v1",
         "int.pair.lava-obsidian.remelt.v1",
@@ -1304,6 +1304,6 @@
   "non_liquid_policy": {
     "status": "rejected",
     "note": "family assignment applies to liquid descriptors only; any assignment for these materials is refused",
-    "count": 301
+    "count": 312
   }
 }

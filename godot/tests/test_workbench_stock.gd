@@ -65,7 +65,7 @@ func exercise() -> bool:
 	for row: int in studio.palette.item_count:
 		stock_ids[studio.palette.get_item_metadata(row)] = true
 	if not check(studio.palette.item_count == 80 and stock_ids.size() == 80,"80 distinct new stocks"): return false
-	for id: int in range(238,318):
+	for id: int in range(238,329):
 		if not check(stock_ids.has(id),"new stock %d is available by ID"%id): return false
 	if not choose("260") or not check(editor.material_id == TEST_ID,"ID search"): return false
 	studio._select_slot(true)

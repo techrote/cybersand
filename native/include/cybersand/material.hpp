@@ -337,6 +337,18 @@ enum class Material : std::uint16_t {
     RetainedGlass = 315,
     BareMesh = 316,
     CableCore = 317,
+    // MATERIALS-REACTIONS-LIGHT-28: spill skins, jackets, linings and stock that answers.
+    LavaCrust = 318,
+    CladdingPanel = 319,
+    CladdingCore = 320,
+    LadleLining = 321,
+    EnamelSteel = 322,
+    CondenserFin = 323,
+    LaggedPipe = 324,
+    PoweredLouvre = 325,
+    ShadeGlass = 326,
+    SentryPlate = 327,
+    SentryTripped = 328,
 };
 
 enum class MaterialState : std::uint8_t {
@@ -426,7 +438,7 @@ struct MaterialDefinition {
     std::uint8_t viscosity_index;
 };
 
-inline constexpr std::array<MaterialDefinition, 318> kMaterialDefinitions{{
+inline constexpr std::array<MaterialDefinition, 329> kMaterialDefinitions{{
     {"empty", MaterialState::Empty, 0, {8, 11, 18, 255}, false, true, true,
      RuleKernel::None, 0, 0, 0, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"wall", MaterialState::Solid, 65'535, {82, 91, 106, 255}, false, true, true,
@@ -1073,6 +1085,28 @@ inline constexpr std::array<MaterialDefinition, 318> kMaterialDefinitions{{
      RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
     {"cable-core", MaterialState::Solid, 8540, {236,134,75,255}, false, true, true,
      RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"lava-crust", MaterialState::Solid, 2550, {104,70,62,255}, false, true, true,
+     RuleKernel::Expansion, 60, 220, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"cladding-panel", MaterialState::Solid, 1450, {92,112,124,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"cladding-core", MaterialState::Solid, 420, {196,160,92,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"ladle-lining", MaterialState::Solid, 2850, {142,116,100,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"enamel-steel", MaterialState::Solid, 6900, {88,142,136,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"condenser-fin", MaterialState::Solid, 5200, {150,168,176,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"lagged-pipe", MaterialState::Solid, 3300, {170,158,132,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"powered-louvre", MaterialState::Solid, 3900, {70,84,98,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"shade-glass", MaterialState::Solid, 2480, {150,190,196,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"sentry-plate", MaterialState::Solid, 4300, {84,104,98,255}, false, true, true,
+     RuleKernel::Expansion, 0, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
+    {"sentry-tripped", MaterialState::Solid, 4300, {222,72,52,255}, false, true, true,
+     RuleKernel::Expansion, 255, 0, 1, DensityMotion::None, false, LateralFlowMode::None, 0},
 }};
 
 [[nodiscard]] constexpr const MaterialDefinition& material_definition(Material material) noexcept {
@@ -1094,7 +1128,7 @@ inline constexpr std::array<MaterialDefinition, 318> kMaterialDefinitions{{
 }
 
 inline constexpr Material kFirstBuildingMaterial = Material::PinePlanks;
-inline constexpr Material kLastMaterial = Material::CableCore;
+inline constexpr Material kLastMaterial = Material::SentryTripped;
 static_assert(static_cast<std::size_t>(kLastMaterial) + 1U == kMaterialDefinitions.size());
 
 // The currently allocated pages cover two 256-row texture banks. Storage and

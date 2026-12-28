@@ -131,7 +131,7 @@ void pair_products(std::uint32_t workers) {
 }
 void wave_lava_quench() {
     const auto rule = std::find_if(kPairInteractionRules.begin(), kPairInteractionRules.end(),
-        [](const auto& entry) { return entry.id == "int.pair.lava-water.quench.v1"; });
+        [](const auto& entry) { return entry.id == "int.pair.lava-water.crust.v2"; });
     require(rule != kPairInteractionRules.end(), "Lava/Water quench rule registered");
     const auto slot = static_cast<std::size_t>(rule - kPairInteractionRules.begin());
     for (const std::uint16_t amount : std::array<std::uint16_t, 4>{1, 510, 511, 65535}) {
@@ -157,8 +157,14 @@ void wave_lava_quench() {
                     "both quench events book complete stored Wave quantities once");
             require(ledger.water_visible == 0 && ledger.water_overfill == 0 && ledger.water_ballistic == 0 &&
                     ledger.material_cells[static_cast<std::uint8_t>(Material::Steam)] == 2 &&
-                    ledger.material_cells[static_cast<std::uint8_t>(Material::Stone)] == 2,
-                    "quenched Water and Lava produce Steam and Stone");
+                    ledger.material_cells[static_cast<std::size_t>(Material::LavaCrust)] == 2,
+                    "quenched Water and Lava produce Steam and a crust");
+            // Wave Water may hold more than Steam can carry. What it cannot is lost, not kept.
+            const auto& vapour = world.vapour_tally();
+            require(vapour.boiled == 2ULL * amount && vapour.returned == 0U &&
+                    vapour.lost + world.vapour_carried() == vapour.boiled &&
+                    world.vapour_carried() <= 2ULL * world.config().water_experiment_policy.maximum(),
+                    "every boiled quantum is carried or lost");
             oracle(world, {0, 0, 128, 16});
             return std::make_pair(ledger, world.state_hash());
         };
@@ -170,6 +176,7 @@ void kernel_and_conservative(std::uint32_t workers, bool pressure) {
     box(world, 1, 5, 12, 1, Material::Wall);
     require(world.set_cell_state(3, 3, Material::Water, 17, 12), "gravity source");
     require(world.set_cell_state(3, 4, Material::Water, 250, 0), "gravity receiver");
+    box(world, 7, 2, 3, 3, Material::Wall); // Sealed in, it all comes back.
     world.set(8, 3, Material::Steam);
     require(world.set_cell_state(8, 3, Material::Steam, 1, 0), "Steam at expiry");
     require(world.set_cell_state(11, 3, Material::Cloner, 0, static_cast<std::uint8_t>(Material::Water)),
@@ -272,9 +279,11 @@ void refusal_and_overflow() {
     put64(bad, kernels_offset + 16U, 255U); // Fire's registered kernel cannot produce Water.
     require(refuses(bad), "incapable kernel cannot forge balanced Water production");
     bad = bytes;
+    std::size_t lava = 0; // Melting Ice makes whole cells. Only Steam gives back a part of one.
+    while (kSpecializedInteractionRules[lava].kernel != RuleKernel::Lava) ++lava;
     put64(bad, kinds_offset + static_cast<std::size_t>(QuantityKind::ExternalEdit) * 16U + 8U, 1U);
     put64(bad, kinds_offset + static_cast<std::size_t>(QuantityKind::KernelConversion) * 16U, 1U);
-    put64(bad, kernels_offset, 1U); // Steam creates maximum(), never a one-unit partial product.
+    put64(bad, kernels_offset + lava * 16U, 1U);
     require(refuses(bad), "kernel Water products retain their exact full-cell quantum");
     bad = bytes;
     const auto external = ledger_offset(bad) + 27U + 16U;

@@ -72,6 +72,8 @@ oil-float brine-probe frost-stat steam-bell glass-counter ore-pickup root-tap fl
 diode-plate fork-relay coincidence-gate odd-gate seal-relay tick-relay drop-glass flood-patch
 fireclay kiln-shelf char-board drench-pad drain-cord slip-grout stitch-plate ash-cement
 blast-laminate mesh-concrete ablative-tile brine-seal jacket-cable retained-glass bare-mesh cable-core
+lava-crust cladding-panel cladding-core ladle-lining enamel-steel condenser-fin lagged-pipe powered-louvre
+shade-glass sentry-plate sentry-tripped
 """.split())
 
 CURRENT_MATERIAL_COUNT = len(CURRENT_MATERIAL_NAMES)
@@ -359,7 +361,8 @@ def _rule_records(value: Any, v: _Validator, p: str, valid_ids: set[int], *, spe
         v.string(row["tuning_pass_id"], at + "/tuning_pass_id")
         if row["tuning_pass_id"] not in ("int.pass.current-oracle", "int.pass.mat002-building-materials"):
             v.fail(at + "/tuning_pass_id", "unsupported tuning pass in schema 1")
-        if row["supersedes"]:
+        # One Current record has been replaced since, by its own reviewed rule.
+        if row["supersedes"] and (row["id"], row["supersedes"]) != ("int.pair.lava-water.crust.v2", "int.pair.lava-water.quench.v1"):
             v.fail(at + "/supersedes", "schema 1 freezes Current records; new supersession needs separate admission", at + "/id")
         if specialized:
             _reference(row["material"], v, at + "/material", valid_ids)

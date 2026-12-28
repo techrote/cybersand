@@ -310,7 +310,7 @@ void material_hooks(std::uint32_t workers) {
     struct Pair {Material a,b,after_a,after_b;int horizon;};
     for(const auto item:std::array<Pair,3>{{
         {Material::Water,Material::Salt,Material::Brine,Material::Brine,1024},
-        {Material::Lava,Material::Water,Material::Stone,Material::Steam,1024},
+        {Material::Lava,Material::Water,Material::LavaCrust,Material::Steam,1024},
         {Material::Fire,Material::Water,Material::Smoke,Material::Steam,8}}}) {
         auto cfg=config(workers);auto current_cfg=cfg;current_cfg.liquid_solver_policy=LiquidSolverPolicy{};
         auto candidate=std::make_unique<World>(cfg),current=std::make_unique<World>(current_cfg);

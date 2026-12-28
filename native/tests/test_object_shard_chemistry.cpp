@@ -67,7 +67,7 @@ void assert_policy_domain(const LiquidSolverPolicy& policy) {
     constexpr std::string_view catalogue = district_successor::kCatalogue;
     constexpr std::string_view capability = district_successor::kCapability;
     constexpr std::string_view identity = district_successor::kPolicyHash;
-    require(liquid_policy_catalogue::kMaterialDescriptorCount == 318,
+    require(liquid_policy_catalogue::kMaterialDescriptorCount == 329,
             "cumulative material catalogue descriptor identity changed");
 #endif
     require(policy.policy_version() == 1 && policy.assignments().size() == count,
@@ -456,10 +456,14 @@ void shared_decisions_match_actual_stationary_world() {
     require(offer_fire(Material::Wood, 1, 0, 0, true).dries && !offer_fire(Material::Wood, 1, 0, 0, true).lights &&
             offer_fire(Material::Wood, 211, 0, 0).lights && with_damp(211, kDouse) == 211 && with_damp(0, kDouse) == kDouse,
             "damp is a bounded refusal and never rewrites an older opaque payload");
-    const auto sparse = smoke_lifetime(Material::Smoke, 2, 4, true);
-    const auto crowded = smoke_lifetime(Material::Smoke, 2, 5, true);
-    require(sparse.material == Material::Smoke && sparse.state_a == 1 &&
-            crowded.material == Material::Empty, "Smoke crowding threshold changed");
+    const auto held = smoke_lifetime(Material::Smoke, 100, 0, true);
+    const auto rim = smoke_lifetime(Material::Smoke, 100, 4, true);
+    const auto wisp = smoke_lifetime(Material::Smoke, 100, 8, true);
+    require(held.state_a == 98 && rim.state_a == 95 && wisp.state_a == 91 &&
+            smoke_lifetime(Material::Smoke, 100, 0, true, true).state_a == 98 &&
+            smoke_lifetime(Material::Smoke, 100, 8, true, true).state_a == 82 &&
+            smoke_lifetime(Material::Smoke, 9, 8, true).material == Material::Empty,
+            "open air clears Smoke and a closed body of it holds");
     const auto pair = MaterialRules::pair_reaction(Material::Fire, Material::Water, 0);
     require(pair && pair->source_product == Material::Smoke && pair->target_product == Material::Steam,
             "shared source still uses the original oriented pair resolver");

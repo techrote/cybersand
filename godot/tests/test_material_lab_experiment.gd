@@ -201,10 +201,10 @@ func run() -> void:
 		expect(experiment.readback().workers == workers and experiment.case_json() == saved_case,"Saved case has stable deterministic round-trip bytes")
 		experiment.close()
 		expect(not experiment.active() and not experiment.step(),"Closed experiment releases owner and cannot advance")
-	for material: int in [3,2,21,36,131,238,255,256,317]:
+	for material: int in [3,2,21,36,131,238,255,256,328]:
 		var fixture: Dictionary = Lab.definition_for_pair(material,1,9,24)
 		expect(not fixture.is_empty() and Contract.validate(fixture).ok,"Generic supported material fixture validates: %d" % material)
-	for material: int in [-1,10,318,65535]:
+	for material: int in [-1,10,329,65535]:
 		expect(Lab.definition_for_pair(material,3).is_empty(),"Unallocated/reserved candidate cannot enter production test World")
 	expect(Lab.definition_for_pair(2,3,-1).is_empty(),"Invalid fixture seed rejected")
 	expect(Lab.definition_for_pair(2,3,2,601).is_empty(),"Unbounded fixture duration rejected")

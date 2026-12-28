@@ -8,6 +8,7 @@
 #include "cybersand/demo_snapshot.hpp"
 #include "cybersand/interaction_rules.hpp"
 #include "cybersand/material_appearance.hpp"
+#include "cybersand/material_lifecycle.hpp"
 #include "cybersand/material_rules.hpp"
 #include "cybersand/render_snapshot.hpp"
 #include "cybersand/scheduler_geometry.hpp"
@@ -666,7 +667,7 @@ void test_persistent_material_contacts_survive_sleep() {
         const char* name;
     };
     constexpr Contact contacts[] = {
-        {Material::Lava, Material::Water, Material::Stone, Material::Steam, "Lava/Water"},
+        {Material::Lava, Material::Water, Material::LavaCrust, Material::Steam, "Lava/Water"},
         {Material::Water, Material::Salt, Material::Brine, Material::Brine, "Water/Salt"},
         {Material::Ice, Material::Water, Material::Ice, Material::Ice, "Ice/Water"},
         {Material::Water, Material::BareIron, Material::Water, Material::RustedSteel,
@@ -960,7 +961,7 @@ void test_lava_ice_dust_and_oil_reactions() {
     for (int tick = 0; tick < 8 && lava_water.get(1, 0) != Material::Steam; ++tick) {
         (void)lava_water.tick();
     }
-    require(lava_water.get(0, 0) == Material::Stone,
+    require(lava_water.get(0, 0) == Material::LavaCrust,
             "lava touching water did not become stone");
     require(lava_water.get(1, 0) == Material::Steam,
             "lava touching water did not emit steam");
@@ -2013,7 +2014,7 @@ void test_sandspiel_material_catalog() {
     }
 
     const auto descriptors = cybersand::MaterialRules::descriptors();
-    require(descriptors.size() == 318, "MaterialRules descriptor span has the wrong extent");
+    require(descriptors.size() == 329, "MaterialRules descriptor span has the wrong extent");
     cybersand_material_info info{};
     require(cybersand_material_get_info(static_cast<std::uint16_t>(Material::Lava), &info) == 1,
             "C API could not query imported material information");
@@ -2021,7 +2022,7 @@ void test_sandspiel_material_catalog() {
             "C API material status is incorrect");
     require(cybersand_material_get_info(10, &info) == 0,
             "C API accepted the reserved material identifier");
-    for (std::uint16_t id = 132; id <= 317; ++id) {
+    for (std::uint16_t id = 132; id <= 328; ++id) {
         require(cybersand_material_get_info(id, &info) == 1 && info.id == id &&
                     info.current_rule_available == 1,
                 "C API failed to preserve an appended Renaissance or botanical identity");
@@ -2032,7 +2033,7 @@ void test_sandspiel_material_catalog() {
                     "botanical descriptor changed its bounded cellular kernel");
         }
     }
-    require(cybersand_material_get_info(318, &info) == 0,
+    require(cybersand_material_get_info(329, &info) == 0,
             "C API admitted the isolated authoring identity into production");
 }
 
@@ -2113,7 +2114,8 @@ void test_building_material_catalog() {
         require(combustible == cybersand::InteractionRules::in_family(
                                    "int.family.combustible-kernel", material),
                 "combustible kernel and explicit family membership disagree");
-        require(cybersand::project_visual_state(material, 7U, 91U) == (combustible ? 91U : 0U),
+        const bool etched = cybersand::material_lifecycle::etches(material); // acid shows on its face
+        require(cybersand::project_visual_state(material, 7U, 91U) == (combustible ? 91U : etched ? 7U : 0U),
                 "building material condition projection is wrong");
     }
 }
@@ -2299,7 +2301,7 @@ void test_building_level_snapshot_round_trip() {
     }
 
     for (const std::int32_t invalid_id : {
-             -1, 10, 318, 65535, 65536,
+             -1, 10, 329, 65535, 65536,
              std::numeric_limits<std::int32_t>::min(),
              std::numeric_limits<std::int32_t>::max()}) {
         require(!cybersand::demo::valid_material(invalid_id),
@@ -3166,7 +3168,7 @@ void test_int000_sparse_schema_shadow_equivalence() {
         std::uint8_t probability;
     };
     constexpr std::array<FrozenPairRule, 14> frozen_current{{
-        {Material::Lava, Material::Water, Material::Stone, Material::Steam, 255U},
+        {Material::Lava, Material::Water, Material::LavaCrust, Material::Steam, 255U},
         {Material::Fire, Material::Water, Material::Smoke, Material::Steam, 255U},
         {Material::Water, Material::Salt, Material::Brine, Material::Brine, 255U},
         {Material::Water, Material::Sodium, Material::Steam, Material::Fire, 255U},

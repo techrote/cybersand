@@ -471,7 +471,7 @@ class CatalogueTests(unittest.TestCase):
                     self.bad(changed, pointers=(f"/native/interactions/pairs/0/{field}",))
         # Straddle the byte boundary and the first building-kit allocation.
         # Inputs require explicit participation. Products alone do not.
-        for first, product in ((255, 256), (256, 255), (309, 310), (310, 317), (317, 309)):
+        for first, product in ((255, 256), (256, 255), (309, 310), (310, 328), (328, 309)):
             with self.subTest(first=first, product=product):
                 changed = copy.deepcopy(self.baseline)
                 native = changed["native"]

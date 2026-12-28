@@ -56,7 +56,7 @@ class AuthenticatedSchemaTests(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("c++"), "native metadata compiler is unavailable")
 class CompiledNativeSchemaTests(unittest.TestCase):
-    """Compile the current 318-slot native oracle against changed shadow claims.
+    """Compile the current 329-slot native oracle against changed shadow claims.
 
     The expected schema comes from the separately compiled native definitions,
     never from the candidate header edited by these adversarial cases.

@@ -755,6 +755,9 @@ public:
     [[nodiscard]] std::uint32_t gas_next_id() const noexcept;
     [[nodiscard]] PressureFlowLedger pressure_flow_ledger() const noexcept;
     [[nodiscard]] QuantityLedgerSnapshot quantity_ledger() const;
+    [[nodiscard]] const VapourTally& vapour_tally() const noexcept { return vapour_; }
+    // Water quanta that Steam in the World carries now. Walks every resident chunk.
+    [[nodiscard]] std::uint64_t vapour_carried() const noexcept;
     // Explicit serialized-owner diagnostic, independent of the quantity
     // ledger and viewport projection. Refuses before scanning if the complete
     // resident authority exceeds maximum_cells. No state mutation/allocation.
@@ -1034,6 +1037,7 @@ private:
     InertialLedger inertial_ledger_{};
     InertialParameters inertial_parameters_{};
     QuantityLedgerSnapshot quantity_{};
+    VapourTally vapour_{};
     std::vector<BallisticParcel> ballistic_parcels_;
     BallisticLedger ballistic_ledger_{};
     std::uint64_t ballistic_advance_nanoseconds_ = 0; // diagnostic only
@@ -1265,6 +1269,8 @@ private:
                                                std::int64_t to_x, std::int64_t to_y,
                                                std::uint16_t requested, JobEffects* effects);
     [[nodiscard]] std::uint16_t state_a(std::int64_t x, std::int64_t y) const noexcept;
+    // The Water a Steam cell gives back if it condenses. See material_lifecycle::steam_water.
+    [[nodiscard]] std::uint16_t carried_water(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] std::uint8_t state_b(std::int64_t x, std::int64_t y) const noexcept;
     [[nodiscard]] bool write_cell(std::int64_t x, std::int64_t y, Material material,
                                   std::uint16_t state_a_value, std::uint8_t state_b_value,

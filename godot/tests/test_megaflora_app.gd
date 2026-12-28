@@ -6,7 +6,7 @@ const MegafloraStarts = preload("res://scripts/megaflora_starts.gd")
 const Appearance = preload("res://scripts/material_appearance_lut.gd")
 const FIRST_FLORA := 167
 const LAST_FLORA := 197
-const ALLOCATED_SLOTS := 318
+const ALLOCATED_SLOTS := 329
 const DEFAULT_PLAY_TICKS := 512
 var direct_native_smoke: Dictionary = {}
 var expected_native_sha256 := ""
@@ -32,7 +32,7 @@ func identity() -> Dictionary:
 func native_endpoint_smoke(bridge: Variant,policy: PackedInt32Array) -> bool:
 	var packet: Dictionary = bridge.inspect_material_catalogue()
 	if not check(int(packet.get("allocated_slots",-1)) == ALLOCATED_SLOTS \
-		and packet.get("materials",[]).size() == ALLOCATED_SLOTS,"actual native catalogue has 318 slots"):
+		and packet.get("materials",[]).size() == ALLOCATED_SLOTS,"actual native catalogue has 329 slots"):
 		return false
 	var palette: Image = Appearance.create_texture().get_image()
 	var program: Image = Appearance.create_program_image()
@@ -89,7 +89,7 @@ func megaflora_authoring() -> bool:
 	var ids: PackedInt32Array = worker.paint_materials()
 	var expected_roster := preload("res://tests/district_catalogue.gd").expected_paint_palette()
 	check(ids == expected_roster and 0 in ids and LAST_FLORA in ids and 10 not in ids,
-		"actual PAINT owner exposes 317 valid slots including eraser")
+		"actual PAINT owner exposes 328 valid slots including eraser")
 	var points := PackedInt32Array()
 	for id: int in range(FIRST_FLORA,LAST_FLORA+1): points.append_array(PackedInt32Array([32+(id-FIRST_FLORA)*5,80,id]))
 	if not check(editor.commit_cells(points,"Megaflora species palette"),"ordinary PAINT admits all31 species"): return false
@@ -116,7 +116,7 @@ func megaflora_authoring() -> bool:
 	await process_frame
 	var lab: Variant = bench._materials_lab_panel
 	check(lab.catalogue.native_available and lab.catalogue.materials.size()==ALLOCATED_SLOTS,
-		"mounted Materials Lab reads the 318-slot source-native catalogue")
+		"mounted Materials Lab reads the 329-slot source-native catalogue")
 	for id: int in range(FIRST_FLORA,LAST_FLORA+1):
 		lab.select_material(id)
 		check(lab.catalogue.inspect(id).get("ok",false),"mounted native Inspect flora "+str(id))

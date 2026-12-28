@@ -43,6 +43,23 @@ struct QuantityCause {
     std::uint16_t rule = kQuantityNoRule;
 };
 
+// Where boiled Water went, in Water quanta, since this World was opened. A reading for people,
+// kept beside the ledger and not part of its schema, a save or a hash:
+//   boiled + from_ice_and_brine = returned + lost + what Steam still carries.
+// Painted Steam came from nobody's Water, so what it condenses to is counted by itself.
+struct VapourTally {
+    std::uint64_t boiled = 0;              // Water that became Steam
+    std::uint64_t from_ice_and_brine = 0;  // carried by Steam made from Ice, snow, slush or Brine
+    std::uint64_t returned = 0;            // carried Water that came down again
+    std::uint64_t lost = 0;                // carried Water that left as vapour
+    std::uint64_t painted_returned = 0;    // Water from Steam an author placed
+    VapourTally& operator+=(const VapourTally& other) noexcept {
+        boiled += other.boiled; from_ice_and_brine += other.from_ice_and_brine; returned += other.returned;
+        lost += other.lost; painted_returned += other.painted_returned; return *this;
+    }
+    friend bool operator==(const VapourTally&, const VapourTally&) = default;
+};
+
 // Only the private World initializer accepts this value. PreparedWorldBuilder
 // verifies its digests against the actual unexposed candidate before calling.
 struct QuantityConstructionSeed {
@@ -89,6 +106,7 @@ struct JobDelta {
     std::array<WaterQuantityFlow, kQuantityPairRuleSlots> pair_rules{};
     std::array<std::uint64_t, kQuantityPairRuleSlots> pair_events{};
     std::array<WaterQuantityFlow, kQuantityKernelRuleSlots> kernel_rules{};
+    VapourTally vapour{};
     bool overflow = false;
 };
 } // namespace quantity_ledger_detail

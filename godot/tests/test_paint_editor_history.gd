@@ -119,7 +119,7 @@ func controls(base: Dictionary, packet: Dictionary) -> void:
 	for invalid: PackedInt32Array in [PackedInt32Array(),PackedInt32Array([1,2]),
 			PackedInt32Array([200,200,58,200,200,0]),PackedInt32Array([201,200,58,200,200,0]),
 			PackedInt32Array([-1,2,58]),PackedInt32Array([512,2,58]),
-			PackedInt32Array([1,2,10]),PackedInt32Array([1,2,318]),PackedInt32Array([1,2,65535])]:
+			PackedInt32Array([1,2,10]),PackedInt32Array([1,2,329]),PackedInt32Array([1,2,65535])]:
 		var before: Dictionary = base.duplicate(true)
 		check(not History.prepare(base,invalid).accepted and base == before,"invalid plan refuses without authoring mutation")
 	var oversized := PackedInt32Array()

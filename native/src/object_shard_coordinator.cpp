@@ -7245,19 +7245,23 @@ void Coordinator::advance_acid() {
         // Admitted structural materials have no explicit Acid pair rule. If the
         // catalogue expands, do not substitute broad corrosion for a pair product.
         if (MaterialRules::pair_reaction(Material::Acid,before.material,0).has_value()) continue;
-        const Payload empty{Material::Empty,0,0,before.temperature};
-        if (target->validate_cell_write(cell,empty,Role::Empty,tick)!=Outcome::Accepted ||
+        // The same bite as on standing ground: etched first, or gone, or alight. Only an
+        // accepted one leaves anything, and what the Acid leaves lies where the Acid was.
+        const auto bite=chemistry::acid_bite(before.material,before.state_a,before.state_b,source.state_a,
+            chemistry::random(tick, x, y, 41U),chemistry::random(tick, x, y, 42U));
+        if (!bite.accepted) continue;
+        const Payload bitten{bite.target,bite.target_a,bite.target_b,before.temperature};
+        const auto left=bite.target==Material::Empty ? Role::Empty : bite.target==before.material ? target->role(cell) : Role::Product;
+        if (target->validate_cell_write(cell,bitten,left,tick)!=Outcome::Accepted ||
             !journal.can_observe(1,0)) continue;
-        if (chemistry::random(tick, x, y, 41U) > chemistry::corrosion(before.material).threshold) continue;
-        const auto remaining=chemistry::acid_remaining(source.state_a, before.material);
-        const Payload after{remaining ? Material::Acid : Material::Empty,remaining,0,source.temperature};
+        const Payload after{bite.acid,bite.acid_a,0,source.temperature};
         // Both payloads have been reserved/validated. World retains authority
         // over its source tuple and quantity ledger; the no-fail shard write
         // dirties the existing geometry pipeline. No authored debit or product.
         const auto finish_debit=[&] {
-            if (target->set_cell(cell,empty,Role::Empty,tick)!=Outcome::Accepted)
+            if (target->set_cell(cell,bitten,left,tick)!=Outcome::Accepted)
                 throw std::logic_error("reserved Acid target refused");
-            record_transition(before,empty);
+            record_transition(before,bitten);
             record_transition(source,after);
         };
         try {
@@ -7386,14 +7390,20 @@ void Coordinator::advance_chemistry() {
                 transition=chemistry::fire_lifetime(before.state_a);
             } else if (before.material==Material::Smoke) {
                 period=chemistry::kSmokePeriod;stream=chemistry::kSmokeStream;
-                std::uint8_t crowd=0;
+                std::uint8_t open=0; // Beyond the piece's own box is open air.
                 for (const auto offset:chemistry::kNeighbours) {
                     const auto target=neighbor(at,offset);
-                    crowd+=static_cast<std::uint8_t>(target<shard->area() && shard->payload(target).material==Material::Smoke);
+                    open+=static_cast<std::uint8_t>(target>=shard->area() || !shard->occupied(target));
                 }
-                transition=chemistry::smoke_lifetime(before.material,before.state_a,crowd,
-                    chemistry::lane_due(tick,x,y,period,static_cast<std::uint32_t>(stream)));
+                transition=chemistry::smoke_lifetime(before.material,before.state_a,open,
+                    chemistry::lane_due(tick,x,y,period,static_cast<std::uint32_t>(stream)),chemistry::smoke_parts(tick,x,y));
                 expiry=transition.material==Material::Empty;
+            } else if (before.material==Material::LavaCrust && (before.state_a || before.state_b)) {
+                // A slab that broke off cools by itself: nothing in a piece can feed it.
+                period=4;stream=192;
+                transition={before.material,0,static_cast<std::uint8_t>(before.state_b>4U ? before.state_b-4U : 0U),
+                    chemistry::lane_due(tick,x,y,period,static_cast<std::uint32_t>(stream))};
+                if (!transition.write) transition={before.material,before.state_a,before.state_b};
             } else if (before.material==Material::Ash) {
                 // Ash leaves for the World at the first free cell. If its place never clears it
                 // crumbles, so a burnt-out body can always retire.

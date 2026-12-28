@@ -156,7 +156,7 @@ func _schema_refusals() -> void:
 			"radius_fraction": bad.modules[1].params.radius = 1.5
 			"radius_over": bad.modules[1].params.radius = 97
 			"material_reserved": bad.modules[1].params.material_id = 10
-			"material_unknown": bad.modules[1].params.material_id = 318
+			"material_unknown": bad.modules[1].params.material_id = 329
 			"standoff": bad.modules[1].params.standoff = 60
 			"avoid_hysteresis": bad.modules[2].params.enter_distance = 49; bad.modules[2].params.exit_distance = 35
 			"duration_nan": bad.modules[3].params.duration = NAN

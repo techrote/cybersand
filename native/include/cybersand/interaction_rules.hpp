@@ -152,15 +152,16 @@ inline constexpr std::string_view kBuildingMaterialPassId = "int.pass.mat002-bui
 inline constexpr std::size_t kCurrentOraclePairRuleCount = 14U;
 
 inline constexpr std::array<PairInteractionRule, 56> kPairInteractionRules{{
-    {"int.pair.lava-water.quench.v1",
+    {"int.pair.lava-water.crust.v2",
      interaction_channel_bit(InteractionChannel::ThermalPhase) |
          interaction_channel_bit(InteractionChannel::ChemicalConversionProducts) |
          interaction_channel_bit(InteractionChannel::AuthoritativeEmissionsByproducts),
      InteractionTriggerKind::PairContact, InteractionMatchKind::UnorderedRolePreserving,
-     Material::Lava, Material::Water, Material::Stone, Material::Steam, 255,
+     Material::Lava, Material::Water, Material::LavaCrust, Material::Steam, 255,
      "replace both participants; preserve role-specific products",
      interaction_revalidation_bit(InteractionRevalidationTag::WaterContact) |
-         interaction_revalidation_bit(InteractionRevalidationTag::SchedulerContact)},
+         interaction_revalidation_bit(InteractionRevalidationTag::SchedulerContact),
+     2U, "int.pair.lava-water.quench.v1"},
     {"int.pair.fire-water.extinguish.v1",
      interaction_channel_bit(InteractionChannel::ThermalPhase) |
          interaction_channel_bit(InteractionChannel::Combustion) |

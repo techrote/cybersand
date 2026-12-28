@@ -10,6 +10,9 @@ from lab_core import MAT
 D = dict(relief=.6, polish=.1, gloss=.25, metal=0., glow=None, live=None, through=0., sparkle=0., mirror=0.)
 EMBER, SPARKY = ('ff7a22', .85, 40), ('9fd8ff', .9, 80)
 G = [  # ids, settings
+ ([318], dict(relief=.95, polish=.08, gloss=.2, live=('ff5a1c', .85, 255))), ([319], dict(relief=.72, polish=.5, gloss=.5, metal=.6)), ([320], dict(relief=.8, polish=.04, gloss=.1, live=('ff8a30', .5, 200))),
+ ([321], dict(relief=.9, polish=.1, gloss=.2, live=('ff6a24', .8, 255))), ([322], dict(relief=.4, polish=.9, gloss=.82)), ([323], dict(relief=.9, polish=.8, gloss=.6, metal=.9)), ([324], dict(relief=.85, polish=.12, gloss=.25)),
+ ([325], dict(relief=.95, polish=.6, gloss=.5, metal=.85)), ([326], dict(relief=.14, polish=1., gloss=.88, through=.82)), ([327], dict(relief=.6, polish=.55, gloss=.55, metal=.5)), ([328], dict(relief=.5, polish=.55, gloss=.55, live=('ff3a26', 1., 255))),
  ([310], dict(relief=.16, polish=.78, gloss=.84, through=.68)), ([315], dict(relief=.46, polish=.51, gloss=.39, through=.41)),
  ([311], dict(relief=.89, polish=.12)), ([312], dict(relief=.54, polish=.23, live=('ff5322', .36, 244))),
  ([313], dict(relief=.65, polish=.37)), ([314], dict(relief=.61, polish=.43)),
@@ -88,6 +91,9 @@ S = [
  ([311], 'concrete', 5, .79, .43, .24, .51, .61, .48), ([312], 'scales', 7, .52, .44, .27, .54, .55, .6),
  ([313], 'felt', 4, .32, .44, .3, .5, .29, .62), ([314, 316, 317], 'brushed', 4, .48, .32, .11, .5, .71, .47),
  ([315], 'crystal', 8, .68, .42, .1, .48, .5, .72),
+ ([318], 'veins', 6, .9, .5, .5, .45, .3, .5), ([319], 'brushed', 5, .3, .22, .05, .5, .8, .4), ([320], 'puffs', 3, .6, .3, .4, .2, 0, .4), ([321], 'cast', 7, .6, .34, .3, .6, .5, .5),
+ ([322], 'none', 4, 0, 0, 0, .3, .55, .2), ([323], 'brushed', 3, .5, .24, .05, .3, .5, .3), ([324], 'weave', 4, .62, .34, .2, .5, .4, .4), ([325], 'brushed', 4, .4, .2, .05, .4, .75, .3),
+ ([326], 'none', 4, 0, 0, 0, .2, .3, .1), ([327, 328], 'cells', 7, .35, .2, .2, .35, .6, .3),
  ([302], 'cast', 6, .49, .26, .25, .63, .52, .49), ([303], 'strata', 6, .44, .3, .3, .4, .7, .3),
  ([304], 'grain', 7, .48, .3, .16, .46, 0, .73),
  ([305], 'felt', 3, .6, .34, .3, .2, 0, .48), ([306], 'weave', 3, .63, .44, .1, .3, .22, .56),

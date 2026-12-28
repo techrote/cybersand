@@ -74,6 +74,10 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     if (m == Material::BlastLaminate) return Material::RetainedGlass;
     if (m == Material::MeshConcrete && (x % 5 == 0 || y % 6 == 0)) return Material::BareMesh;
     if (m == Material::JacketCable) return Material::CableCore;
+    if (m == Material::CladdingPanel) return Material::CladdingCore;
+    if (m == Material::LaggedPipe) return Material::SteelPipe;
+    if (m == Material::EnamelSteel) return Material::SteelPlate;
+    if (m == Material::SentryPlate) return Material::SentryTripped;
     return Material::Empty;
 }
 // What a scrap too small to matter as a body crumbles into, one cell for one:
@@ -83,7 +87,7 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
 // falling powders; from then on the World's own laws move them.
 [[nodiscard]] constexpr Material crumb(Material m) noexcept {
     switch (m) {
-    case Material::CableCore: case Material::JacketCable:
+    case Material::CableCore: case Material::JacketCable: case Material::CondenserFin:
     case Material::StitchPlate:
     case Material::CopperLaminate: case Material::SaltScreen: case Material::CulletChute:
     case Material::OilFloat: case Material::BrineProbe: case Material::FrostStat:
@@ -95,7 +99,8 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     case Material::CopperPipe: case Material::CableBundle: case Material::ZincSheet: case Material::AluminiumPanel:
     case Material::MagnesiumPlate: case Material::GoldLeaf: case Material::BrassPanel: case Material::FusiblePlate:
         return Material::AlloyFilings;
-    case Material::BareMesh:
+    case Material::BareMesh: case Material::EnamelSteel: case Material::CladdingPanel: case Material::LaggedPipe:
+    case Material::PoweredLouvre: case Material::SentryPlate: case Material::SentryTripped:
     case Material::SteelPlate: case Material::PaintedSteel: case Material::CorrugatedSteel: case Material::SteelGrating:
     case Material::BloomSteel: case Material::SmokeBaffle: case Material::SteamTrap:
     case Material::FilingsGrate: case Material::EmberScreen:
@@ -104,7 +109,7 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     case Material::SolarPanel: case Material::PowderSieve: case Material::GasVent:
     case Material::ShutterCell: case Material::ShutterSlat: case Material::AugerHead: case Material::RustLichen:
         return Material::Rust;
-    case Material::BlastLaminate: case Material::RetainedGlass:
+    case Material::BlastLaminate: case Material::RetainedGlass: case Material::ShadeGlass:
     case Material::SlagGlass: case Material::DropGlass: case Material::ShockGrout:
     case Material::TemperedPane: case Material::ChemicalGlass: case Material::DarkGlass: case Material::Glass: case Material::StainedGlass:
     case Material::GlassBlock: case Material::FrostedGlass: case Material::QuartzCrystal: case Material::UraniumGlass:
@@ -112,7 +117,7 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     case Material::NeonAmber: case Material::LedWhite: case Material::PhosphorPanel: case Material::ShatterPanel:
     case Material::SignalLamp: case Material::GlowPlug: case Material::AcrylicSheet:
         return Material::Cullet;
-    case Material::BrineSeal:
+    case Material::BrineSeal: case Material::CladdingCore:
     case Material::DrenchPad: case Material::DrainCord: case Material::CharBoard:
     case Material::OilWick: case Material::SootBed: case Material::StrawBale:
     case Material::Oilcloth: case Material::BitumenRoll: case Material::CastWax:
@@ -124,7 +129,7 @@ static_assert(sizeof(detail::PrecisionStorage) == 8);
     case Material::RawClay: case Material::AdobeBrick: case Material::Sandbag: case Material::WattleAndDaub:
     case Material::LimePlaster: case Material::GypsumBoard: case Material::ChalkBlock: case Material::RichLoam:
     case Material::SpentLoam: case Material::SwollenClay: case Material::RockSaltBlock: case Material::SulfurBlock:
-    case Material::SlipGrout: case Material::AshCement: case Material::Fireclay:
+    case Material::LadleLining: case Material::SlipGrout: case Material::AshCement: case Material::Fireclay:
     case Material::FrostBlock: case Material::HydraulicLime: case Material::SandCast:
     case Material::SeaCement: case Material::TemperingClay: case Material::BoilerScale:
     case Material::LimeMortar: case Material::SaltPlaster: case Material::KilnBrick: case Material::Aerogel:

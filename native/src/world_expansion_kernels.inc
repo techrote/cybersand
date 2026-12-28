@@ -41,16 +41,143 @@ case RuleKernel::Expansion: {
     const auto b = state_b(x, y);
 
     switch (material) {
+    // The skin a quench leaves on Lava. A is cold coming in from the wet side, B is heat
+    // coming out from the melt; each reaches a few cells and no further. Cold that still
+    // reaches the melt sets the next layer, so a splash leaves a skin and a steady pour a
+    // crust. Heat that still reaches the Water boils it, more slowly the thicker it gets.
+    // With the cold gone the inside goes back to melt. The outer face stays until fresh
+    // Lava lies on both sides of it, a tool breaks it, or nothing holds it any longer.
+    case Material::LavaCrust: {
+        unsigned cold = 0U, heat = 0U, melt = 0U, open = 0U, held_by = 0U;
+        bool wet = false;
+        std::optional<std::pair<std::int64_t, std::int64_t>> water, lava;
+        const auto first = deterministic_random(x, y, 230U);
+        for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
+            const auto [nx, ny] = neighbour(first + step);
+            const auto m = cursor.visible(nx, ny);
+            if (m == Material::Empty) ++open;
+            else if (m == Material::Lava) { heat = 255U; ++melt; lava = {nx, ny}; }
+            else if (m == material) {
+                const unsigned far_cold = state_a(nx, ny), far_heat = state_b(nx, ny);
+                cold = std::max(cold, far_cold > 40U ? far_cold - 40U : 0U);
+                heat = std::max(heat, far_heat > 24U ? far_heat - 24U : 0U);
+                ++held_by;
+            } else if (material_lifecycle::holds_water(m)) { wet = true; if (m == Material::Water) water = {nx, ny}; }
+            else if (m == Material::MoltenGlass || m == Material::Fire) heat = std::max(heat, 200U);
+            else if (MaterialRules::is_hard_surface(m)) ++held_by;
+        }
+        // The wet face is cold at once. Through the crust the cold creeps, so only Water that
+        // keeps coming gets deep.
+        const unsigned chill = wet ? 255U : cold >= a ? a + std::min<unsigned>(cold - a, 6U) : a - std::min<unsigned>(a - cold, 24U);
+        const unsigned glow = heat >= b ? b + std::min<unsigned>(heat - b, 48U)
+                                        : b - std::min<unsigned>(b - heat, chill != 0U ? 10U : 3U);
+        const bool sets = lava && chill >= 40U, boils = water && glow >= 96U,
+            melts = chill == 0U && glow >= 240U && melt >= (open == 0U ? 3U : 5U),
+            drops = held_by == 0U && melt == 0U && cursor.visible(x, y + 1) == Material::Empty;
+        if (chill == a && glow == b && !sets && !boils && !melts && !drops) return false;
+        if (!thermal_change_due) return wait();
+        if (drops) return put(x, y, Material::Stone, static_cast<unsigned>(material), material_mechanical::kStoneRubble);
+        if (melts && deterministic_random(x, y, 232U) < 24U) return fresh(x, y, Material::Lava);
+        bool changed = put(x, y, material, chill, glow);
+        if (sets && deterministic_random(x, y, 231U) < chill / 7U)
+            changed = put(lava->first, lava->second, material, 16U, 255U) || changed;
+        if (boils && deterministic_random(x, y, 233U) < (glow - 64U) / 6U)
+            changed = fresh(water->first, water->second, Material::Steam) || changed;
+        keep_cell_active(x, y, effects);
+        return changed;
+    }
+    // Ladle lining soaks up heat and gives it back slowly. It outlasts any melt; what breaks
+    // it is Water on the hot face. A is the heat it holds.
+    case Material::LadleLining: {
+        unsigned heat = 0U;
+        std::optional<std::pair<std::int64_t, std::int64_t>> water;
+        for (std::size_t step = 0; step < kMooreNeighbours.size(); ++step) {
+            const auto [nx, ny] = neighbour(step);
+            const auto m = cursor.visible(nx, ny);
+            if (is_hot(m)) heat = 255U;
+            else if (m == material && state_a(nx, ny) > 28U) heat = std::max(heat, state_a(nx, ny) - 28U);
+            else if (m == Material::Water) water = {nx, ny};
+        }
+        const unsigned next = heat >= a ? a + std::min<unsigned>(heat - a, 10U) : a - std::min<unsigned>(a - heat, 2U);
+        if (next == a && !(water && a >= 96U)) return false;
+        if (!thermal_change_due) return wait();
+        if (water && a >= 176U) return put(x, y, Material::Dust, 0U);
+        const bool boiled = water && a >= 96U && fresh(water->first, water->second, Material::Steam);
+        return put(x, y, material, boiled ? (next > 40U ? next - 40U : 0U) : next) || boiled;
+    }
+    // A cold fin takes all the Water back out of the Steam that touches it. A is dew.
+    case Material::CondenserFin: {
+        const auto steam = touching(Material::Steam);
+        if (!steam && a == 0U) return false;
+        if (steam && !workshop_heat()) {
+            if (!contact_chemistry_due) return wait();
+            const auto water = carried_water(steam->first, steam->second);
+            const bool changed = put(steam->first, steam->second, water != 0U ? Material::Water : Material::Empty, water);
+            return put(x, y, material, std::min(255U, a + 64U)) || changed;
+        }
+        if (!slow_lifecycle_due) return wait();
+        return put(x, y, material, a > 6U ? a - 6U : 0U);
+    }
+    // Slats that turn while they are powered. The signal runs along the row, a little less a
+    // cell. A is how far they are open; the light pass reads the same number.
+    case Material::PoweredLouvre: {
+        unsigned drive = signalled() ? 255U : 0U;
+        for (const auto offset : kMooreNeighbours)
+            if (cursor.visible(x + offset.x, y + offset.y) == material && state_a(x + offset.x, y + offset.y) > a + 2U)
+                drive = std::max(drive, state_a(x + offset.x, y + offset.y) - 2U);
+        const unsigned next = drive > a ? a + std::min<unsigned>(drive - a, 24U) : drive != 0U ? a : a - std::min<unsigned>(a, 8U);
+        if (next == a) return false;
+        if (!lifecycle_due) return wait();
+        return put(x, y, material, next);
+    }
+    // Clear when cold. Heat turns it dark, and the dark spreads a few cells into the pane.
+    case Material::ShadeGlass: {
+        unsigned heat = workshop_heat() ? 255U : 0U;
+        for (const auto offset : kMooreNeighbours) {
+            const auto nx = x + offset.x, ny = y + offset.y;
+            const auto m = cursor.visible(nx, ny);
+            if ((m == Material::LadleLining && state_a(nx, ny) >= 96U) || (m == Material::LavaCrust && state_b(nx, ny) >= 96U)) heat = 255U;
+            else if (m == material && state_a(nx, ny) > 12U) heat = std::max(heat, state_a(nx, ny) - 12U);
+        }
+        const unsigned next = heat >= a ? a + std::min<unsigned>(heat - a, 20U) : a - std::min<unsigned>(a - heat, 4U);
+        if (next == a) return false;
+        if (!thermal_change_due) return wait();
+        return put(x, y, material, next);
+    }
+    // Watches its own face. Fire, melt or Acid on it, or a blast, trips it for good; tripped it
+    // glows and signals. What it sees is worked out by whoever wires it.
+    case Material::SentryPlate:
+        if (!find_neighbour([](Material m, auto, auto) {
+                return is_hot(m) || m == Material::Acid || m == Material::SentryTripped; })) return false;
+        if (!contact_chemistry_due) return wait();
+        return fresh(x, y, Material::SentryTripped);
+    case Material::CladdingCore: {
+        const bool hot = !wet_neighbour() && workshop_heat();
+        if (!hot) return false;
+        if (!thermal_change_due) return wait();
+        if (a < 200U) return put(x, y, material, a + 40U);
+        return put(x, y, Material::Fire, 56U);
+    }
+    // Enamel keeps Acid out and Fire off. Cold Water on a hot face crazes it to bare plate.
+    case Material::EnamelSteel: {
+        const bool wet = wet_neighbour().has_value(), hot = !wet && workshop_heat();
+        if (!hot && a == 0U) return false;
+        if (wet && a >= 128U) return fresh(x, y, Material::SteelPlate);
+        if (!thermal_change_due) return wait();
+        return put(x, y, material, hot ? std::min(254U, a + 12U) : a > 6U ? a - 6U : 0U);
+    }
     // Building envelopes. A is local wear or charge. Fixed blasts strip
     // skins in the same World transaction as the other selected materials.
     case Material::BlastLaminate:
     case Material::RetainedGlass:
     case Material::MeshConcrete:
     case Material::AblativeTile:
+    case Material::CladdingPanel:
+    case Material::LaggedPipe:
     case Material::JacketCable: {
         const bool shield = material == Material::AblativeTile;
         const bool masonry = material == Material::MeshConcrete;
-        const bool jacket = material == Material::JacketCable;
+        const bool jacket = material == Material::JacketCable || material == Material::CladdingPanel || material == Material::LaggedPipe;
         const bool wet = wet_neighbour().has_value();
         // Thermal shock can spall hot cover or break the glass film.
         // Cold water never damages an intact window or an ordinary slab.
@@ -500,9 +627,11 @@ case RuleKernel::Expansion: {
             const auto [nx, ny] = *target;
             const auto m = cursor.visible(nx, ny);
             if (m == Material::Fire) { changed = fresh(nx, ny, Material::Smoke); store -= 1U; }
-            else if (m == Material::Steam) { changed = fresh(nx, ny, Material::Water); store -= 1U; }
+            else if (m == Material::Steam) {
+                const auto water = carried_water(nx, ny);
+                changed = put(nx, ny, water != 0U ? Material::Water : Material::Empty, water); store -= 1U; }
             else if (m == Material::MoltenGlass) { changed = fresh(nx, ny, Material::Glass); store -= 4U; }
-            else if (m == Material::Lava) { changed = fresh(nx, ny, Material::Stone); store -= 8U; }
+            else if (m == Material::Lava) { changed = fresh(nx, ny, Material::LavaCrust); store -= 8U; }
             else if (m == Material::Hearthstone) {
                 const auto take = std::min<unsigned>({store * 2U, state_a(nx, ny), 16U});
                 changed = put(nx, ny, m, state_a(nx, ny) - take); store -= (take + 1U) / 2U;
