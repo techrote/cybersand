@@ -43,10 +43,10 @@
           "version": 1
         },
         "first": 8,
-        "first_product": 13,
+        "first_product": 318,
         "match": 1,
         "probability": 0,
-        "rule_id": "int.pair.lava-water.quench.v1",
+        "rule_id": "int.pair.lava-water.crust.v2",
         "second": 3,
         "second_product": 22,
         "slot": 0
@@ -324,7 +324,7 @@
     "target_id": 3,
     "template_id": 3
   },
-  "digest": "12b3ed5dd7263419ad5d406c06c2b3d06f1285a40034dfcf6ca9c8fcd92fe722",
+  "digest": "28cf3203537689f53552f8e35275be58f5228c5ce89aadf3d69face8e685311f",
   "schema_id": "cybersand.material-lab.export",
   "schema_version": 1
 }

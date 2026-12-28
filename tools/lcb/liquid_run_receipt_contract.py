@@ -24,7 +24,8 @@ MEGAFLORA2_VECTORS = ROOT / "docs/reference/liquid-run-receipt-megaflora002-vect
 EXPANSION23_VECTORS = ROOT / "docs/reference/liquid-run-receipt-expansion23-vectors.json"
 DISTRICT27_VECTORS = ROOT / "docs/reference/liquid-run-receipt-district27-vectors.json"
 KILN27_VECTORS = ROOT / "docs/reference/liquid-run-receipt-kiln27-vectors.json"
-CURRENT_VECTORS = ROOT / "docs/reference/liquid-run-receipt-envelope27-vectors.json"
+ENVELOPE27_VECTORS = ROOT / "docs/reference/liquid-run-receipt-envelope27-vectors.json"
+CURRENT_VECTORS = ROOT / "docs/reference/liquid-run-receipt-reaction28-vectors.json"
 RENAISSANCE_NATIVE = ROOT / "native/tests/liquid_run_receipt_renaissance_vectors.inc"
 LABORATORY_NATIVE = ROOT / "native/tests/liquid_run_receipt_renaissance002_vectors.inc"
 MEGAFLORA_NATIVE = ROOT / "native/tests/liquid_run_receipt_megaflora_vectors.inc"
@@ -32,7 +33,8 @@ MEGAFLORA2_NATIVE = ROOT / "native/tests/liquid_run_receipt_megaflora002_vectors
 EXPANSION23_NATIVE = ROOT / "native/tests/liquid_run_receipt_expansion23_vectors.inc"
 DISTRICT27_NATIVE = ROOT / "native/tests/liquid_run_receipt_district27_vectors.inc"
 KILN27_NATIVE = ROOT / "native/tests/liquid_run_receipt_kiln27_vectors.inc"
-CURRENT_NATIVE = ROOT / "native/tests/liquid_run_receipt_envelope27_vectors.inc"
+ENVELOPE27_NATIVE = ROOT / "native/tests/liquid_run_receipt_envelope27_vectors.inc"
+CURRENT_NATIVE = ROOT / "native/tests/liquid_run_receipt_reaction28_vectors.inc"
 CASES = ("controlled_native_scope", "exploratory", "caller_claims", "selected_region",
          "pressure_state_extension", "normalized_bound", "refused_attempt")
 LIQUIDS = ((3, 1), (8, 2), (12, 2), (16, 2), (20, 2), (21, 2), (24, 2),
@@ -299,8 +301,8 @@ KILN27_IDENTITY = {'catalogue_digest': '1923708b3f19322650cc3786108a0329da35e7c3
  'matrix_file_sha256': '5d6bbdad9876beda4a24a5ed3a7eef9991c216e2867e8f09371d1ef6a87680e4'}
 KILN27_ARTIFACT_SHA256 = {'docs/reference/liquid-run-receipt-kiln27-vectors.json': '0fb82367e66a0841f792e42bb8e4dce2a11e1736514bac470c3b7c77181de48e',
  'native/tests/liquid_run_receipt_kiln27_vectors.inc': 'f8f62736a1bc878ee55d2e8e173e8ca98aae2197d676d7d447cdb7e0cd69dda5'}
-CURRENT_LIQUIDS = KILN27_LIQUIDS
-CURRENT_PHYSICAL_FACTS = {'captured_date': '2026-12-27',
+ENVELOPE27_LIQUIDS = KILN27_LIQUIDS
+ENVELOPE27_PHYSICAL_FACTS = {'captured_date': '2026-12-27',
  'platform': 'Windows x86_64',
  'compiler': 'MSVC 19.44, /O2 /MT C++20',
  'binary_sha256': 'a4672746df2e4ef8898429ace55aae11b369d7a05c19762e1b89c2efe38cec0d',
@@ -322,6 +324,41 @@ CURRENT_PHYSICAL_FACTS = {'captured_date': '2026-12-27',
             'selected': 11487483614250989186,
             'pressure': 4963347608618589293,
             'normalized': 13289120522639118573},
+ 'qualification': 'Four measured tick-zero Worlds agreed across Windows MSVC and Linux GCC after '
+                  'LF normalization. Only the four physical hashes enter the independent byte '
+                  'encoder.'}
+
+
+ENVELOPE27_IDENTITY = {'catalogue_digest': '8d4ae215da885faf9c0ddefad1d2ec37d90112945b59b0331e294bb00e8c3e6b',
+ 'capability_matrix_digest': '37d296a3f35adc86a1b8dcea179024a6b0440126b54e0a7ffff85820e8cc51b2',
+ 'catalogue_source_sha256': {'native/include/cybersand/material.hpp': '345fce1596bbf4bf87cd78fa756755cb1f5aa88f08747d304815af2c7a6aa6a2',
+                             'native/include/cybersand/interaction_rules.hpp': 'd62aef5ea7d9dd06b74e90a009d50a6f9a882e13067d13723d875c349ac690e7'},
+ 'matrix_file_sha256': 'a555f328e1685912c926ef86a1dcbfce0345c763f0d3722083d9e190e9f0dfdb'}
+ENVELOPE27_ARTIFACT_SHA256 = {'docs/reference/liquid-run-receipt-envelope27-vectors.json': 'b35413db2863d14679d295c59b5bcca152e434f10e8fcd0e40db9fae8bfa78fe',
+ 'native/tests/liquid_run_receipt_envelope27_vectors.inc': '691e7e9e5b3c4e8d0fae371e718bdc2526c9c29496ec58be95f672e956042689'}
+CURRENT_LIQUIDS = ENVELOPE27_LIQUIDS
+CURRENT_PHYSICAL_FACTS = {'captured_date': '2026-12-28',
+ 'platform': 'Windows x86_64',
+ 'compiler': 'MSVC 19.44, /O2 /MT C++20',
+ 'binary_sha256': '3639f9e7c3bb700d09c87692d5fa60cc029ba9668e70ed4b7b850c8db2d63659',
+ 'corroborating_compiler': 'Linux WSL GCC 13.3.0, -O1 C++20',
+ 'corroborating_binary_sha256': 'a93181d4e9a49ec381ae6e8604fedd965a822561430e84d95d13c3c99b39777f',
+ 'capture_facts_sha256': '2e46cb371edbd1b576506368d7b12f42f94318e0a2ba07ab12a9a6858f711791',
+ 'linux_capture_lf_sha256': '87e56f35059ec9f86d0f6de0fd257f4fdc7c36b1b563ede69542024c27e2e6d4',
+ 'source_commit': '7318f9b5c98c4df4a1c02ba3f6d24851d5903c5c',
+ 'native_source_tree': '534a8ae6ae4fc870fcd0358c5737035df77b116c',
+ 'native_include_tree': 'ca7de0274cdda6031cdb0fc4efc0ec9e58236f3c',
+ 'fixture_source_path': 'native/tests/liquid_run_receipt_facts_probe.cpp',
+ 'fixture_source_sha256': 'd866b116365590d32b7751b33438a3392225f23efcf1b2dae2d4e871fdce5ea9',
+ 'rule_slots': 20,
+ 'material_slots': 512,
+ 'hash_version': 2,
+ 'default_policy_sha256': 'cab58e0450f9c51c299000370f6ef3d4558a8f454ef84defaa3d218eaf50eeda',
+ 'pressure_policy_sha256': 'c0293a5ebbe5236b8f2abfe790252044c5a2d400c582a87fa4bda244c3dc9f16',
+ 'hashes': {'empty': 4955693696234540033,
+            'selected': 17944990760333943938,
+            'pressure': 18414452311000613927,
+            'normalized': 16641045828089265633},
  'qualification': 'Four measured tick-zero Worlds agreed across Windows MSVC and Linux GCC after '
                   'LF normalization. Only the four physical hashes enter the independent byte '
                   'encoder.'}
@@ -654,13 +691,17 @@ def render_kiln27(identity):
     return _render_district_line(identity, KILN27_PHYSICAL_FACTS, KILN27_LIQUIDS, "Kiln27")
 
 
+def render_envelope27(identity):
+    return _render_district_line(identity, ENVELOPE27_PHYSICAL_FACTS, ENVELOPE27_LIQUIDS, "Envelope27")
+
+
 def render_current(identity):
     # Physical state includes the applied policy. Regenerating the wire
     # digest alone must never publish an old observation as current.
     for pressure, field in ((False, "default_policy_sha256"), (True, "pressure_policy_sha256")):
         if policy_hash(identity, pressure, CURRENT_LIQUIDS).hex() != CURRENT_PHYSICAL_FACTS[field]:
             raise ValueError("policy changed since the native receipt facts probe, measure the current fixtures again")
-    return _render_district_line(identity, CURRENT_PHYSICAL_FACTS, CURRENT_LIQUIDS, "Envelope27")
+    return _render_district_line(identity, CURRENT_PHYSICAL_FACTS, CURRENT_LIQUIDS, "Reaction28")
 
 
 def _render_district_line(identity, facts, assignments, stem):
@@ -672,6 +713,7 @@ def _render_district_line(identity, facts, assignments, stem):
         "District27": (7, "MATERIAL-DISTRICT-27"),
         "Kiln27": (8, "KILN-STOCK-27"),
         "Envelope27": (9, "ENVELOPE-STOCK-27"),
+        "Reaction28": (10, "REACTION-STOCK-28"),
     }[stem]
     document["historical_artifact_sha256"] = HISTORICAL_ARTIFACT_SHA256
     document["renaissance_artifact_sha256"] = RENAISSANCE_ARTIFACT_SHA256
@@ -686,12 +728,15 @@ def _render_district_line(identity, facts, assignments, stem):
     if stem != "Expansion23":
         document["expansion23_artifact_sha256"] = EXPANSION23_ARTIFACT_SHA256
         controls.append(("Expansion23", EXPANSION23_IDENTITY, EXPANSION23_LIQUIDS))
-    if stem in ("Kiln27", "Envelope27"):
+    if stem in ("Kiln27", "Envelope27", "Reaction28"):
         document["district27_artifact_sha256"] = DISTRICT27_ARTIFACT_SHA256
         controls.append(("District27", DISTRICT27_IDENTITY, DISTRICT27_LIQUIDS))
-    if stem == "Envelope27":
+    if stem in ("Envelope27", "Reaction28"):
         document["kiln27_artifact_sha256"] = KILN27_ARTIFACT_SHA256
         controls.append(("Kiln27", KILN27_IDENTITY, KILN27_LIQUIDS))
+    if stem == "Reaction28":
+        document["envelope27_artifact_sha256"] = ENVELOPE27_ARTIFACT_SHA256
+        controls.append(("Envelope27", ENVELOPE27_IDENTITY, ENVELOPE27_LIQUIDS))
     native_text = "// Generated by tools/lcb/liquid_run_receipt_contract.py --write; do not edit.\n"
     native_text += f"// Current-source oracle: docs/reference/liquid-run-receipt-{stem.lower()}-vectors.json\n"
     native_text += f"static constexpr std::pair<std::string_view,std::string_view> k{stem}ReceiptVectors[]{{\n"
@@ -764,6 +809,13 @@ def historical_errors():
     for path, expected in zip((KILN27_VECTORS, KILN27_NATIVE), render_kiln27(KILN27_IDENTITY)):
         if not path.exists() or path.read_text(encoding="utf-8") != expected:
             errors.append(f"KILN-STOCK-27 independent encoding differs: {path.relative_to(ROOT)}")
+    for relative, digest in ENVELOPE27_ARTIFACT_SHA256.items():
+        path = ROOT / relative
+        if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            errors.append(f"frozen ENVELOPE-STOCK-27 receipt artifact changed: {relative}")
+    for path, expected in zip((ENVELOPE27_VECTORS, ENVELOPE27_NATIVE), render_envelope27(ENVELOPE27_IDENTITY)):
+        if not path.exists() or path.read_text(encoding="utf-8") != expected:
+            errors.append(f"ENVELOPE-STOCK-27 independent encoding differs: {path.relative_to(ROOT)}")
     return errors
 
 
@@ -817,7 +869,7 @@ def main():
             elif not path.exists() or path.read_text(encoding="utf-8") != value:
                 print(f"stale current receipt artifact: {path.relative_to(ROOT)}", file=sys.stderr)
                 return 1
-    print(f"liquid run receipts: {8 * len(CASES)} frozen historical vectors match" +
+    print(f"liquid run receipts: {9 * len(CASES)} frozen historical vectors match" +
           (f"; {len(CASES)} current vectors {'written' if args.write else 'match'}" if args.scope != "historical" else "") +
           ("; native bytes match" if args.native_dir else ""))
     return 0

@@ -10,7 +10,10 @@ using namespace cybersand::receipt;
 using namespace cybersand::setup;
 static_assert(!std::is_constructible_v<NativeFacts, NativeFactValues>, "setup data must not construct native facts");
 namespace {
+#include "liquid_run_receipt_reaction28_vectors.inc"
+namespace envelope27_archive {
 #include "liquid_run_receipt_envelope27_vectors.inc"
+}
 namespace kiln27_archive {
 #include "liquid_run_receipt_kiln27_vectors.inc"
 }
@@ -45,7 +48,10 @@ void save(const std::filesystem::path& directory, const char* name, const Receip
     static constexpr std::pair<std::string_view,std::string_view> historical[] = {
 #include "liquid_run_receipt_vectors.inc"
     };
-    const auto found=std::find_if(std::begin(kEnvelope27ReceiptVectors),std::end(kEnvelope27ReceiptVectors),
+    const auto found=std::find_if(std::begin(kReaction28ReceiptVectors),std::end(kReaction28ReceiptVectors),
+        [name](const auto& value){return value.first==name;});
+    const auto envelope27=std::find_if(std::begin(envelope27_archive::kEnvelope27ReceiptVectors),
+        std::end(envelope27_archive::kEnvelope27ReceiptVectors),
         [name](const auto& value){return value.first==name;});
     const auto kiln27=std::find_if(std::begin(kiln27_archive::kKiln27ReceiptVectors),
         std::end(kiln27_archive::kKiln27ReceiptVectors),
@@ -70,7 +76,8 @@ void save(const std::filesystem::path& directory, const char* name, const Receip
         [name](const auto& value){return value.first==name;});
     const auto prior=std::find_if(std::begin(historical),std::end(historical),
         [name](const auto& value){return value.first==name;});
-    expect(found!=std::end(kEnvelope27ReceiptVectors) &&
+    expect(found!=std::end(kReaction28ReceiptVectors) &&
+           envelope27!=std::end(envelope27_archive::kEnvelope27ReceiptVectors) &&
            kiln27!=std::end(kiln27_archive::kKiln27ReceiptVectors) &&
            district27!=std::end(district27_archive::kDistrict27ReceiptVectors) &&
            expansion23!=std::end(expansion23_archive::kExpansion23ReceiptVectors) &&
@@ -91,6 +98,8 @@ void save(const std::filesystem::path& directory, const char* name, const Receip
            "current source silently reattested the MEGAFLORA-001 receipt identity");
     expect(Sha256::hex(r.receipt_hash())!=megaflora2->second,
            "current source silently reattested the MEGAFLORA-002 receipt identity");
+    expect(Sha256::hex(r.receipt_hash())!=envelope27->second,
+           "current source silently reattested the ENVELOPE-STOCK-27 receipt identity");
     expect(Sha256::hex(r.receipt_hash())!=kiln27->second,
            "current source silently reattested the KILN-STOCK-27 receipt identity");
     expect(Sha256::hex(r.receipt_hash())!=district27->second,
@@ -283,6 +292,10 @@ void test_liquid_run_receipt_native_identity() {
     expect(!megaflora2_policy.accepted() &&
            megaflora2_policy.refusal.code==LiquidPolicyRefusalCode::StaleCapabilityMatrix,
            "MEGAFLORA-002 source envelope was silently admitted as a current-source policy");
+    const auto envelope27_policy=LiquidSolverPolicy::decode(std::span<const std::int32_t>(kEnvelope27ReceiptDefaultRequest));
+    expect(!envelope27_policy.accepted() &&
+           envelope27_policy.refusal.code==LiquidPolicyRefusalCode::StaleCapabilityMatrix,
+           "ENVELOPE-STOCK-27 source envelope was silently admitted as a current-source policy");
     const auto kiln27_policy=LiquidSolverPolicy::decode(std::span<const std::int32_t>(kKiln27ReceiptDefaultRequest));
     expect(!kiln27_policy.accepted() &&
            kiln27_policy.refusal.code==LiquidPolicyRefusalCode::StaleCapabilityMatrix,

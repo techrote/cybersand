@@ -37,7 +37,7 @@ class MegafloraFallbackFacts(unittest.TestCase):
         self.assertEqual(result["retained_fallback_prefix_rows_equal"], 132)
         self.assertEqual(result["palette_rgba8_rows_equal"], 329)
         self.assertEqual(result["valid_identity_id_set_equal"], 328)
-        self.assertEqual(result["hard_surface_ids_equal"], 239)
+        self.assertEqual(result["hard_surface_ids_equal"], 250)
         self.assertEqual(result["granular_support_ids_equal"], 19)
         self.assertEqual(result["retained_slush_density"], {"native": 1080, "fallback": 1100})
         self.assertFalse(result["godot_executed"])
@@ -51,7 +51,7 @@ class MegafloraFallbackFacts(unittest.TestCase):
             self.check()
 
     def test_new_grass_does_not_inherit_hard_surface(self):
-        self.replace("cell_world.gd", ", CABLE_CORE:", ", CABLE_CORE, MEADOW_GRASS:")
+        self.replace("cell_world.gd", ", SENTRY_TRIPPED:", ", SENTRY_TRIPPED, MEADOW_GRASS:")
         with self.assertRaisesRegex(parity.ParityError, "fallback/hard-surface"):
             self.check()
 

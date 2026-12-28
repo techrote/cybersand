@@ -279,6 +279,14 @@ class LabTests(unittest.TestCase):
         lab.export_candidate(reversed_candidate, self.directory / "preset2.json")
         self.assertEqual((self.directory / "preset.json").read_bytes(), (self.directory / "preset2.json").read_bytes())
 
+    def follow_quench(self, candidate):
+        """Slot 0 now leaves crust under a new rule name. An older preset has to follow it by hand."""
+        for rule in candidate["reactions"]:
+            if rule["rule_id"] == "int.pair.lava-water.quench.v1":
+                self.refuse(candidate, "retains immutable rule identity 'int.pair.lava-water.crust.v2'")
+                self.assertEqual((rule["slot"], rule["first_product"]), (0, 13))
+                rule.update(rule_id="int.pair.lava-water.crust.v2", first_product=318)
+
     def test_reusable_example_presets_validate_against_the_same_source(self):
         fixtures = lab.ROOT / "materials/catalogue/fixtures/reaction-28"
         powder = lab.import_candidate(fixtures / "lab-synthetic-powder-v1.json")
@@ -304,6 +312,7 @@ class LabTests(unittest.TestCase):
                     lab.import_candidate(path)
                 expected = lab.read_json(path)["candidate"]
                 expected["source_catalogue_sha256"] = lab.digest(lab.baseline())
+                self.follow_quench(expected)
                 if path.name == "lab-synthetic-powder-v1.json":
                     # ID 235 is now Alloy Filings. Rehashing cannot assign it to Sand.
                     self.assertEqual(expected["target_id"], 235)
@@ -324,6 +333,7 @@ class LabTests(unittest.TestCase):
                     lab.import_candidate(path)
                 expected = lab.read_json(path)["candidate"]
                 expected["source_catalogue_sha256"] = lab.digest(lab.baseline())
+                self.follow_quench(expected)
                 if path.name == "lab-synthetic-powder-v1.json":
                     self.assertEqual(expected["target_id"], 238)
                     self.refuse(expected, "retain the template identity")
@@ -343,6 +353,7 @@ class LabTests(unittest.TestCase):
                     lab.import_candidate(path)
                 expected = lab.read_json(path)["candidate"]
                 expected["source_catalogue_sha256"] = lab.digest(lab.baseline())
+                self.follow_quench(expected)
                 if path.name == "lab-synthetic-powder-v1.json":
                     self.assertEqual(expected["target_id"], 302)
                     self.refuse(expected, "retain the template identity")
@@ -362,6 +373,7 @@ class LabTests(unittest.TestCase):
                     lab.import_candidate(path)
                 expected = lab.read_json(path)["candidate"]
                 expected["source_catalogue_sha256"] = lab.digest(lab.baseline())
+                self.follow_quench(expected)
                 if path.name == "lab-synthetic-powder-v1.json":
                     self.assertEqual(expected["target_id"], 310)
                     self.refuse(expected, "retain the template identity")
@@ -381,6 +393,7 @@ class LabTests(unittest.TestCase):
                     lab.import_candidate(path)
                 expected = lab.read_json(path)["candidate"]
                 expected["source_catalogue_sha256"] = lab.digest(lab.baseline())
+                self.follow_quench(expected)
                 if path.name == "lab-synthetic-powder-v1.json":
                     self.assertEqual(expected["target_id"], 318)
                     self.refuse(expected, "retain the template identity")
@@ -720,7 +733,7 @@ runpy.run_path({str(script)!r},run_name='__main__')
             diagnostic = observed["diagnostic"]
             self.assertEqual(diagnostic["status"], status)
             self.assertEqual(diagnostic["successful_rolls_of_256"], 1)
-            self.assertEqual(diagnostic["source_product"], 13)
+            self.assertEqual(diagnostic["source_product"], 318)
             self.assertEqual(diagnostic["target_product"], 22)
             self.assertEqual(observed["comparison"]["different_outcomes"], 510)
             self.assertFalse(diagnostic["world_writes_executed"])
@@ -763,7 +776,7 @@ runpy.run_path({str(script)!r},run_name='__main__')
         self.assertFalse(pairs[8, 3]["candidate"]["matched"])
         self.assertTrue(pairs[8, 3]["baseline"]["selected_at_example_roll"])
         self.assertEqual(pairs[2, 3]["example_roll"], 0)
-        self.assertEqual(pairs[2, 3]["candidate"]["source_product"], 13)
+        self.assertEqual(pairs[2, 3]["candidate"]["source_product"], 318)
         self.assertIn("source_product_descriptor_defaults", pairs[2, 3]["candidate"])
 
     def test_native_comparison_counts_self_pair_only_once(self):
