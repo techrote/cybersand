@@ -573,7 +573,46 @@ void an_oversize_part_comes_apart_at_its_thinnest() {
     for (const auto root:found.roots()) CHECK(found.candidate(root).reason==AdmissionReason::Ready);
 }
 
+// A deck crosses six chunk boundaries. Taking its far foot proves the value
+// of the other post; taking that post later invalidates the proof immediately.
+void standing_posts_do_not_hide_a_cut() {
+    constexpr std::uint32_t W = 512, H = 768;
+    ComponentDiscovery survey({0,0,W,H},{16,262144,524288,512},true);
+    std::vector<Material> image(W*H,Material::Empty);
+    const auto read = [&](std::uint32_t at) { return image[at]; };
+    const auto paint = [&](unsigned x, unsigned y, unsigned w, unsigned h, Material m) {
+        for (auto j=y; j<y+h; ++j) for (auto i=x; i<x+w; ++i) {
+            const auto at = j*W+i;
+            image[at]=m;
+            const bool solid = m != Material::Empty;
+            survey.structure_changed(at,solid);
+            if (!(solid ? survey.graft(at,[&](std::uint32_t n) {return image[n]!=Material::Empty;}) : survey.peel(at)))
+                survey.change(at,solid);
+        }
+    };
+    const auto settle = [&] {
+        const auto before = survey.visited_cells();
+        while (!survey.complete()) (void)survey.advance(83,0,read);
+        return survey.visited_cells()-before;
+    };
+    paint(48,48,400,4,Material::SteelPlate);
+    paint(48,52,4,H-52,Material::Concrete);
+    paint(444,52,4,H-52,Material::Concrete);
+    (void)settle();
+    paint(48,64,4,1,Material::Empty);
+    const auto visited = settle();
+    CHECK(visited < 1300); // Walk the deck, without descending two 700-cell posts.
+    CHECK(survey.candidate(survey.part_of(48*W+48)).reason == AdmissionReason::UnknownBoundary);
+    paint(444,64,4,1,Material::Empty);
+    (void)settle();
+    const auto& loose = survey.candidate(survey.part_of(48*W+48));
+    CHECK(loose.reason == AdmissionReason::Ready && loose.cells == 400*4+2*4*12);
+    CHECK(survey.part_of(48*W+48) == survey.part_of(48*W+447));
+    std::printf("Supported deck walk: %llu visits\n",static_cast<unsigned long long>(visited));
+}
+
 int main() {
+    standing_posts_do_not_hide_a_cut();
     an_oversize_part_comes_apart_at_its_thinnest();
     lost_surface_cells_leave_the_same_catalogue();
     simultaneous_fragments_prefer_large_structure();

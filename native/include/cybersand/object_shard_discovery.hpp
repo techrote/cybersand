@@ -70,7 +70,8 @@ public:
     ComponentDiscovery(Bounds bounds, Limits limits, bool rooted_architecture = false, bool every_solid = true)
         : bounds_(bounds), limits_(limits), rooted_architecture_(rooted_architecture), every_solid_(every_solid), labels_(bounds.area(), kNone),
           generations_(bounds.area()), queued_(bounds.area()), queue_(bounds.area()),
-          candidates_(bounds.area()), laid_(bounds.area()), lowest_(bounds.height, kNone) {
+          candidates_(bounds.area()), laid_(bounds.area()), lowest_(bounds.height, kNone),
+          foot_(rooted_architecture ? bounds.width : 0U, bounds.height) {
         frontier_.reserve(bounds.area()); roots_.reserve(bounds.area());
     }
     // Whether cells of this material hold together as one part.
@@ -82,6 +83,7 @@ public:
         std::fill(candidates_.begin(), candidates_.end(), Candidate{});
         std::fill(laid_.begin(), laid_.end(), std::uint8_t{0});
         std::fill(lowest_.begin(), lowest_.end(), kNone);
+        std::fill(foot_.begin(), foot_.end(), bounds_.height);
         roots_.clear(); frontier_.clear(); cut_.clear(); grown_.clear(); reached_.clear(); head_ = count_ = cursor_ = 0;
         stage_ = Stage::Idle; walking_ = false; next_ = 0;
         active_ = false; generation_ = 0; exhausted_ = false; dirty_ = true;
@@ -89,6 +91,7 @@ public:
     }
     void invalidate(std::uint32_t at) noexcept {
         if (at >= labels_.size()) return;
+        if (rooted_architecture_) forget_post(at);
         ++invalidations_;
         // Editing a representative coordinate retires its old age witness.
         // A later same-material ABA at that slot is a new candidate.
@@ -113,6 +116,7 @@ public:
         if (!rooted_architecture_) { invalidate(at); return; }
         ++invalidations_; dirty_ = true;
         if (structural) { grown_.push_back(at); return; }
+        forget_post(at);
         cut_.push_back(at);
         if (!current_label(at)) return;
         auto& c = candidates_[labels_[at]];
@@ -155,6 +159,7 @@ public:
         }
         if (beside == 0 || (beside > joined + 1 && !joined_nearby(at, member))) return false;
         labels_[at] = kNone; candidates_[at].first_eligible = 0; --c.cells;
+        forget_post(at);
         ++peeled_; dirty_ = true;
         return true;
     }
@@ -176,6 +181,7 @@ public:
         c.canonical = std::min(c.canonical, at);
         const auto x = static_cast<std::uint16_t>(at % bounds_.width), y = static_cast<std::uint16_t>(at / bounds_.width);
         c.min_x = std::min(c.min_x, x); c.max_x = std::max(c.max_x, x); c.min_y = std::min(c.min_y, y); c.max_y = std::max(c.max_y, y);
+        extend_post(at);
         ++grafted_; dirty_ = true;
         return true;
     }
@@ -317,7 +323,7 @@ public:
     }
     [[nodiscard]] std::size_t storage_bytes() const noexcept {
         return sizeof(*this) + (labels_.capacity() + generations_.capacity() + queue_.capacity() +
-            frontier_.capacity() + roots_.capacity() + lowest_.capacity() + cut_.capacity() + grown_.capacity()) * sizeof(std::uint32_t) + queued_.capacity() +
+            frontier_.capacity() + roots_.capacity() + lowest_.capacity() + foot_.capacity() + cut_.capacity() + grown_.capacity()) * sizeof(std::uint32_t) + queued_.capacity() +
             candidates_.capacity() * sizeof(Candidate) + laid_.capacity();
     }
     static constexpr std::uint32_t kNone = std::numeric_limits<std::uint32_t>::max();
@@ -348,7 +354,21 @@ private:
         if (candidate.reason == AdmissionReason::Ready && candidate.first_eligible == 0)
             candidate.first_eligible = admission_epoch + 1;
         candidate.position = static_cast<std::uint32_t>(roots_.size()); roots_.push_back(root);
+        if (rooted_architecture_ && candidate.unknown_boundary)
+            for (auto it = frontier_.rbegin(); it != frontier_.rend(); ++it) extend_post(*it);
         ++completed_; dirty_ = true;
+    }
+    // Each column remembers a proven continuous run down to the World edge.
+    // A loss truncates the proof in O(1) before any walks. An addition only
+    // extends an adjacent proof, so missed extensions cost work, never a split.
+    // No assumption about the support of a neighbouring column or shared label.
+    void extend_post(std::uint32_t at) noexcept {
+        auto& foot = foot_[at % bounds_.width];
+        if (at / bounds_.width + 1U == foot) --foot;
+    }
+    void forget_post(std::uint32_t at) noexcept {
+        auto& foot = foot_[at % bounds_.width];
+        foot = std::max(foot, at / bounds_.width + 1U);
     }
     [[nodiscard]] bool on_edge(std::uint32_t at) const noexcept {
         const auto x = at % static_cast<std::uint32_t>(bounds_.width), y = at / static_cast<std::uint32_t>(bounds_.width);
@@ -419,7 +439,11 @@ private:
             for (const auto at : frontier_) queued_[at] = 0;
             if (ground_ == kNone) { name_part(); continue; }
             auto& c = candidates_[ground_];
-            for (const auto at : frontier_) { count_in(c, at); labels_[at] = ground_; generations_[at] = c.generation; }
+            for (auto it = frontier_.rbegin(); it != frontier_.rend(); ++it) {
+                const auto at = *it;
+                extend_post(at);
+                count_in(c, at); labels_[at] = ground_; generations_[at] = c.generation;
+            }
         }
         // Walked and known to reach the edge: 2. Walked just now: 1. Rows are stacks of
         // cells, linked through the idle queue, so the lowest cell is always at hand.
@@ -448,7 +472,7 @@ private:
                 const auto at = lowest_[row_];
                 if (at == kNone) { through = true; break; }
                 lowest_[row_] = queue_[at];
-                if (on_edge(at)) { edge = true; break; }
+                if (on_edge(at) || row_ >= foot_[at % width]) { edge = true; break; }
                 visit_neighbours(at, [&](std::uint32_t next) {
                     if (queued_[next] == kReaches) edge = true;
                     else if (!queued_[next] && grounded(next)) put(next);
@@ -460,7 +484,9 @@ private:
             for (auto y = top_; y <= bottom_; ++y) lowest_[y] = kNone;
             visited_ += frontier_.size();
             if (edge) {
-                for (const auto at : frontier_) { queued_[at] = kReaches; reached_.push_back(at); }
+                for (auto it = frontier_.rbegin(); it != frontier_.rend(); ++it) {
+                    extend_post(*it); queued_[*it] = kReaches; reached_.push_back(*it);
+                }
                 continue;
             }
             for (const auto at : frontier_) {
@@ -546,7 +572,7 @@ private:
     std::vector<std::uint32_t> queue_, frontier_, roots_;
     std::vector<Candidate> candidates_;
     std::vector<std::uint8_t> laid_;
-    std::vector<std::uint32_t> lowest_, cut_, grown_, reached_;
+    std::vector<std::uint32_t> lowest_, cut_, grown_, reached_, foot_;
     std::size_t head_{}, count_{}, cursor_{};
     std::uint32_t root_{}, seed_{}, generation_{};
     bool active_{}, exhausted_{}, dirty_{true};

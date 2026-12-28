@@ -80,6 +80,7 @@ public:
         blocks_.assign(n, {}); dirty_.assign(n, 1U); queue_.clear(); queue_.reserve(n);
         for (std::size_t i = 0; i < n; ++i) queue_.push_back(static_cast<std::uint32_t>(i));
         for (auto& side : sides_) side.assign(n, {});
+        failing_.clear(); failing_.reserve(n * 2U);
         drawn_ = false; answers_ = 0; stage_ = 0U;
     }
     [[nodiscard]] bool ready() const noexcept { return !blocks_.empty(); }
@@ -121,10 +122,24 @@ public:
     // The same answer in four parts of like cost, for an owner that would rather spend a
     // little every turn. Only the first part looks at the World; what changes after it is
     // for the next answer.
-    void begin(const Reader& read, const Share& share = {}) { if (!ready() || stage_ != 0U) return; read_blocks(read, share); number_nodes(); stage_ = 1U; }
+    void begin(const Reader& read, const Share& share = {}) {
+        if (!ready() || stage_ != 0U) return;
+        read_blocks(read, share);
+        number_nodes();
+        stage_ = 1U;
+    }
     void go_on() {
-        if (stage_ == 1U) { join(); measure_depth(); stage_ = 2U; }
-        else if (stage_ == 2U) { find_way(); stage_ = 3U; }
+        if (stage_ == 1U) {
+            // A moving liquid, mask or blow can change load without changing
+            // routes. Keep the graph only while all structural blocks match.
+            if (rebuild_) { join(); measure_depth(); }
+            else {
+                for (auto& e : edges_) e.load = e.lever = 0.F;
+                for (auto& section : sections_) section = {section.depth};
+            }
+            stage_ = 2U;
+        }
+        else if (stage_ == 2U) { if (rebuild_) find_way(); stage_ = 3U; }
         else if (stage_ == 3U) { carry(); judge(); stage_ = 4U; publish(); }
     }
     // The same parts for an owner with a thread to spare: work() touches nothing an owner
@@ -149,21 +164,24 @@ private:
         std::uint32_t first{};
     };
     struct Side { float drawn{}, spent{}, feels{}; };   // of the contact with the block to the right, and the one below
-    struct Node { float load{}, lever{}; std::uint32_t way{}, edge{}; };
+    struct Node { float load{}, lever{}; std::uint32_t way{}, edge{}; float incoming{}, outgoing{}; };
     struct Edge { std::uint32_t a{}, b{}, block{}; float width{}, strength{}, load{}, lever{}; std::uint8_t below{}; std::uint32_t next_a{}, next_b{}; };
-    struct Section { float depth{}, load{}, lever{}; };
+    struct Section { float depth{}, load{}, lever{}, peak{}, neighbour{}; };
     static constexpr std::uint32_t kFar = UINT32_MAX;
 
     void read_blocks(const Reader& read, const Share& share) {
         for (const auto i : queue_) dirty_[i] = 0U;
-        const auto jobs = share && queue_.size() >= 256U ? std::size_t{24} : std::size_t{1};
+        std::array<bool, 24> changed{};
+        const auto jobs = share && queue_.size() >= 256U ? changed.size() : std::size_t{1};
         const std::function<void(std::size_t)> some = [&](std::size_t job) {
-            read_some(read, std::span<const std::uint32_t>(queue_).subspan(queue_.size() * job / jobs, queue_.size() * (job + 1U) / jobs - queue_.size() * job / jobs));
+            changed[job] = read_some(read, std::span<const std::uint32_t>(queue_).subspan(queue_.size() * job / jobs, queue_.size() * (job + 1U) / jobs - queue_.size() * job / jobs));
         };
         if (jobs > 1U) share(jobs, some); else some(0U);
+        rebuild_ = answers_ == 0 || std::any_of(changed.begin(), changed.end(), [](bool v) { return v; });
         queue_.clear();
     }
-    void read_some(const Reader& read, std::span<const std::uint32_t> some) {
+    bool read_some(const Reader& read, std::span<const std::uint32_t> some) {
+        bool changed = false;
         std::array<Material, 64> cells{};
         for (const auto i : some) {
             auto& b = blocks_[i];
@@ -172,7 +190,7 @@ private:
             // Most of what is awake only moved something loose: the parts of the block are as they were.
             std::uint64_t sum = 1469598103934665603ULL; for (const auto m : cells) sum = (sum ^ (kStrain.carries[static_cast<std::uint16_t>(m)] != 0U ? static_cast<std::uint16_t>(m) : 0U)) * 1099511628211ULL;
             if (sum == b.sum) continue;
-            b.sum = sum;
+            changed = true; b.sum = sum;
             b.part.fill(0U); b.parts = 0U; b.weight.fill(0.F); b.strength.fill(0.F);
             std::array<std::uint8_t, 64> stack;
             for (std::uint8_t s = 0; s < 64U; ++s) {
@@ -194,11 +212,16 @@ private:
                 b.strength[part - 1U] = strength;
             }
         }
+        return changed;
     }
     void number_nodes() {
-        std::uint32_t n = 0;
-        for (auto& b : blocks_) { b.first = n; n += b.parts; }
-        nodes_.assign(n, {0.F, 0.F, kFar, kNoEdge});
+        if (rebuild_) {
+            std::uint32_t n = 0;
+            for (auto& b : blocks_) { b.first = n; n += b.parts; }
+            nodes_.assign(n, {0.F, 0.F, kFar, kNoEdge});
+        } else {
+            for (auto& node : nodes_) node.lever = node.incoming = node.outgoing = 0.F;
+        }
         // Loose matter rests on the first thing under it, as long as nothing but more of it lies between.
         above_.assign(static_cast<std::size_t>(wide_), 0.F);
         for (std::size_t i = 0; i < blocks_.size(); ++i) {
@@ -320,7 +343,7 @@ private:
         }
     }
     void judge() {
-        found_worst_ = 0.F; yielding_ = false;
+        found_worst_ = 0.F; yielding_ = false; failing_.clear();
         for (auto& side : sides_) for (auto& s : side) s.feels = 0.F;
         for (const auto& e : edges_) { auto& t = sections_[section_of_[static_cast<std::size_t>(e.block) * 2U + e.below]]; t.load += e.load; t.lever += e.lever; }
         for (const auto& e : edges_) {
@@ -337,19 +360,58 @@ private:
             if (over <= 1.F) { s.spent = std::max(0.F, s.spent - kYield * 0.5F); continue; }
             s.spent += kYield * std::min(over, 6.F); yielding_ = true;
             if (s.spent < 1.F) continue;
-            s.spent = 0.F;
-            const auto bx = static_cast<std::int64_t>(i % static_cast<std::size_t>(wide_)), by = static_cast<std::int64_t>(i / static_cast<std::size_t>(wide_));
-            found_.push_back({x_ + bx * kBlock + (below ? 0 : kBlock - 1), y_ + by * kBlock + (below ? kBlock - 1 : 0), kBlock, below == 0U, over});
+            const auto at = static_cast<std::uint32_t>(i * 2U + below);
+            failing_.push_back(at);
+            auto& section = sections_[section_of_[at]];
+            section.peak = std::max(section.peak, over);
         }
+        if (!failing_.empty()) release();
         drawn_ = true; if (settling_ != 0U) { --settling_; yielding_ = true; } // Come back for the next one.
     }
 
+    // A load that snaps a beam cannot also snap every joint between the beam
+    // and the pier in the same answer. Break at peaks along actual load paths.
+    // Two arms resting on the same pier do not compete with each other. A thick
+    // section competes as one, including where only one face touches the beam.
+    void release() {
+        if (failing_.size() > 1U) {
+            for (const auto& e : edges_) if (e.load > 0.F) {
+                const auto& section = sections_[section_of_[e.block * 2U + e.below]];
+                if (section.peak == 0.F) continue;
+                const bool forward = nodes_[e.a].way > nodes_[e.b].way;
+                auto& from = nodes_[forward ? e.a : e.b];
+                auto& to = nodes_[forward ? e.b : e.a];
+                from.outgoing = std::max(from.outgoing, section.peak);
+                to.incoming = std::max(to.incoming, section.peak);
+            }
+            for (const auto& e : edges_) if (e.load > 0.F) {
+                auto& section = sections_[section_of_[e.block * 2U + e.below]];
+                if (section.peak == 0.F) continue;
+                const bool forward = nodes_[e.a].way > nodes_[e.b].way;
+                const auto& from = nodes_[forward ? e.a : e.b];
+                const auto& to = nodes_[forward ? e.b : e.a];
+                section.neighbour = std::max(section.neighbour, std::max(from.incoming, to.outgoing));
+            }
+        }
+        for (const auto at : failing_) {
+            const auto below = at % 2U, i = at / 2U;
+            auto& side = sides_[below][i];
+            const auto& section = sections_[section_of_[at]];
+            // A weaker face is still at yield. If its load survives the break
+            // it can go on the very next answer, with no new grace period.
+            if (section.neighbour > section.peak) { side.spent = 1.F; continue; }
+            side.spent = 0.F;
+            const auto bx = static_cast<std::int64_t>(i % static_cast<std::uint32_t>(wide_)), by = static_cast<std::int64_t>(i / static_cast<std::uint32_t>(wide_));
+            found_.push_back({x_ + bx * kBlock + (below ? 0 : kBlock - 1), y_ + by * kBlock + (below ? kBlock - 1 : 0), kBlock, below == 0U, side.feels});
+        }
+    }
+
     std::int64_t x_{}, y_{}; std::int32_t wide_{}, high_{};
-    std::vector<Block> blocks_; std::vector<std::uint8_t> dirty_; std::vector<std::uint32_t> queue_, order_;
+    std::vector<Block> blocks_; std::vector<std::uint8_t> dirty_; std::vector<std::uint32_t> queue_, order_, failing_;
     std::array<std::vector<Side>, 2> sides_; std::vector<Node> nodes_; std::vector<Edge> edges_;
     std::vector<float> above_, run_; std::vector<std::uint32_t> section_of_; std::vector<Section> sections_; std::array<std::vector<std::uint32_t>, 6> rings_;
     std::vector<Fracture> fractures_, found_;
-    std::uint64_t answers_{}; float worst_{}, found_worst_{}; bool drawn_{}, yielding_{}; std::uint8_t stage_{}; std::uint32_t settling_{};
+    std::uint64_t answers_{}; float worst_{}, found_worst_{}; bool drawn_{}, yielding_{}, rebuild_{}; std::uint8_t stage_{}; std::uint32_t settling_{};
 };
 
 } // namespace cybersand::object_shard
