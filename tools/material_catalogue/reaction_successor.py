@@ -1,0 +1,149 @@
+"""Authenticate the reaction stock: a crust on quenched lava, clad and hot stock, and stock that shows acid marks."""
+from __future__ import annotations
+
+import functools
+import io
+from pathlib import Path
+import re
+import tarfile
+import tempfile
+
+import collapse_successor
+import district_successor
+import envelope_successor
+import expansion_successor
+import kiln_successor
+import rest_successor
+import workshop_successor
+import world_successor
+
+MISSION = "REACTION-STOCK-28"
+PREDECESSOR = "8287268b6e340929f6e9ea5436d61ca5c0335ec4"
+RECORD = "docs/audits/2026-12-28-reaction-source-transition.md"
+SOURCE_COMMIT = "@COMMIT@"
+RETAINED = 318
+ALLOCATED = 329
+NAMES = (
+    "lava-crust", "cladding-panel", "cladding-core", "ladle-lining", "enamel-steel", "condenser-fin",
+    "lagged-pipe", "powered-louvre", "shade-glass", "sentry-plate", "sentry-tripped",
+)
+# Stock without a rule of its own that Acid marks before it takes it. State A now reaches the picture.
+MARKED = (31, 35, 40, 41, 42, 43, 48, 49, 50, 55, 57, 58, 61, 62, 63, 64, 68, 70, 72, 104, 120, 121)
+OLD_PAIR, NEW_PAIR = "int.pair.lava-water.quench.v1", "int.pair.lava-water.crust.v2"
+CHANGED = {
+@CHANGED@}
+
+
+def _require(guard, ok, why):
+    if not ok:
+        raise guard.CompatibilityError("reaction stock: " + why)
+
+
+@functools.lru_cache(maxsize=4)
+def _extracted(repository: Path):
+    import compatibility as guard
+    archive = guard._git(repository, "archive", "--format=tar", PREDECESSOR, "--", *expansion_successor.TREES)
+    _require(guard, archive.returncode == 0, "predecessor source is unavailable: " + guard._stderr(archive))
+    directory = tempfile.TemporaryDirectory(prefix="catalogue-retained-envelope-")   # lives as long as this process
+    with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as bundle:
+        bundle.extractall(directory.name, filter="data")
+    return directory
+
+
+def predecessor_root(repository: Path) -> Path:
+    """Retain the 318-slot main checkpoint for its own gate and tests."""
+    return Path(_extracted(repository).name)
+
+
+@functools.lru_cache(maxsize=4)
+def _prior(repository: Path, head: str, targets: tuple) -> dict:
+    """The envelope gate, unchanged, on the predecessor's own bytes."""
+    import compatibility as guard
+    root = predecessor_root(repository)
+    return envelope_successor.check(root, guard.read_lock(root / guard.LOCK), dict(targets), repository, guard)
+
+
+def facts(before: dict, after: dict, material_before: bytes, material_after: bytes, guard) -> dict:
+    require = functools.partial(_require, guard)
+    old, new = before["native"], after["native"]
+    require(before["schema_version"] == after["schema_version"] == 5 and before["scope"] == after["scope"]
+            and set(old) == set(new), "catalogue schema and scope must be retained")
+    require(new["identity"] == {**old["identity"], "allocated_slots": ALLOCATED},
+            "only the slot count may change in the identity")
+    require(len(old["materials"]) == RETAINED and len(new["materials"]) == ALLOCATED
+            and new["materials"][:RETAINED] == old["materials"], "prior material descriptors changed")
+    require([(row["id"], row["name"]) for row in new["materials"][RETAINED:]] == list(enumerate(NAMES, RETAINED)),
+            "appended identities differ from the reviewed roster")
+    caps, appearance = old["capabilities"].copy(), old["appearance"].copy()
+    require(len(caps) == len(appearance) == 512, "both material pages required")
+    for index in range(RETAINED, ALLOCATED):
+        caps[index] = dict(id=index, valid=True, current_rule=True, hard_surface=True,
+                           granular_support=False, free_leveling_liquid=False, pair_participant=False)
+        appearance[index] = dict(id=index, visual_state_source=2 if index == RETAINED else 1)   # the crust shows its heat
+    for index in MARKED:
+        require(old["appearance"][index] == dict(id=index, visual_state_source=0)
+                and old["materials"][index]["kernel"] == 0, "only stock without a rule or a shown state may gain acid marks")
+        appearance[index] = dict(id=index, visual_state_source=1)
+    require(new["capabilities"] == caps, "unexpected capability change")
+    require(new["appearance"] == appearance, "unexpected projected condition")
+    # One pair takes a new product under a new name that says which rule it replaces. Its slot, partners,
+    # chances and second product stay.
+    pairs = [dict(row) for row in old["interactions"]["pairs"]]
+    require(pairs[0]["id"] == OLD_PAIR and pairs[0]["first_product"] == 13 and pairs[0]["version"] == 1,
+            "predecessor quench pair differs")
+    pairs[0].update(id=NEW_PAIR, first_product=RETAINED, supersedes=OLD_PAIR, version=2)
+    require(new["interactions"] == {**old["interactions"], "pairs": pairs}, "retained pairs or coverage changed")
+    prior = guard._material_enum(material_before, wide=True)
+    current = guard._material_enum(material_after, wide=True)
+    expected = [(name.title().replace("-", ""), str(i)) for i, name in enumerate(NAMES, RETAINED)]
+    require(current == prior + expected, "native material prefix or ID assignment changed")
+    for row in new["materials"][RETAINED:]:
+        require(row["kernel"] == 34 and row["state"] == 1 and not row["movable"]
+                and row["maximum_write_radius"] == 1, "unexpected stock rule or footprint")
+    return dict(retained_material_rows=RETAINED, appended_ids=list(range(RETAINED, ALLOCATED)),
+                appended_kernels=[], explicit_new_hard_surface_ids=list(range(RETAINED, ALLOCATED)),
+                acid_marked_ids=list(MARKED), superseded_pairs={OLD_PAIR: NEW_PAIR}, material_id_bits=16)
+
+
+def predecessor_hashes() -> dict:
+    return {**expansion_successor.SUCCESSOR["inputs_lf_sha256"], **collapse_successor.CHANGED,
+            **world_successor.CHANGED, **rest_successor.CHANGED, **district_successor.CHANGED,
+            **workshop_successor.CHANGED, **kiln_successor.CHANGED, **envelope_successor.CHANGED,
+            "native/src/world.cpp": envelope_successor.RENDER_WORLD}
+
+
+def check(root: Path, lock: dict, targets: dict, repository: Path, guard) -> dict:
+    require = functools.partial(_require, guard)
+    commit, names = SOURCE_COMMIT, expansion_successor.inputs(guard) | workshop_successor.ADDED
+    require(isinstance(commit, str) and re.fullmatch(r"[0-9a-f]{40}", commit), "full source identity required")
+    require(guard._is_ancestor(repository, PREDECESSOR, commit) and guard._is_ancestor(repository, commit, "HEAD"),
+            "source checkpoint is outside the retained ancestry")
+    require(isinstance(CHANGED, dict) and CHANGED and set(CHANGED) <= names, "changes must stay inside the protected inventory")
+    head = guard._git(repository, "rev-parse", "HEAD").stdout.decode().strip()
+    prior = _prior(repository, head, tuple(sorted(targets.items())))
+    before = predecessor_hashes()
+    record = [MISSION, PREDECESSOR, commit, prior["source_commit"], OLD_PAIR, NEW_PAIR]
+    for name in sorted(names):
+        digest = CHANGED.get(name, before[name])
+        require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest), "full LF SHA-256 required: " + name)
+        require(name not in CHANGED or digest != before[name], "named as changed but equal to the predecessor: " + name)
+        require(guard.sha(guard._retained_file(repository, commit, name)) == digest, "reviewed source pin mismatch: " + name)
+        path = root / name
+        require(path.is_file() and not path.is_symlink(), "regular source required: " + name)
+        require(guard.sha(path.read_bytes()) == digest, "unreviewed source-byte drift: " + name)
+        if name in CHANGED:
+            record.extend((name, before[name], digest))
+    guard._successor_record(repository, RECORD, record)
+    consumers = guard.native_capability_consumers(root)
+    require(consumers == sorted((guard.NATIVE_CAPABILITY_CONSUMER, *expansion_successor.READERS)),
+            "missing or unadmitted capability consumer")
+    source = predecessor_root(repository)
+    catalogue, material = "materials/catalogue/catalogue.json", "native/include/cybersand/material.hpp"
+    identity = facts(guard._catalogue_json((source / catalogue).read_bytes()),
+                     guard._catalogue_json((root / catalogue).read_bytes()),
+                     (source / material).read_bytes(), (root / material).read_bytes(), guard)
+    return {**prior, **identity,
+            "changed_inputs": sorted(CHANGED), "predecessor_commit": PREDECESSOR, "source_commit": commit,
+            "input_count": len(names), "record": RECORD, "mission": MISSION, "capability_readers": consumers,
+            "disposition": "admitted source; execution evidence is separate", "runtime_execution": False,
+            "prior_identity_successor": prior}

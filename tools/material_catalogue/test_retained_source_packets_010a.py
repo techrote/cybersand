@@ -19,6 +19,7 @@ import world_successor
 import workshop_successor
 import kiln_successor
 import envelope_successor
+import reaction_successor
 import expansion_successor
 import mechanical_consumers
 import reaction_effects as effects
@@ -118,7 +119,7 @@ class RetainedSourcePackets010ATests(unittest.TestCase):
         # change a reader owns its pin, independent of the checkout.
         expected = dict(expansion_successor.SUCCESSOR["inputs_lf_sha256"])
         for packet in (collapse_successor, world_successor, rest_successor,
-                       district_successor, workshop_successor, kiln_successor, envelope_successor):
+                       district_successor, workshop_successor, kiln_successor, envelope_successor, reaction_successor):
             expected.update(packet.CHANGED)
         for name in expansion_successor.READERS:
             with self.subTest(name=name):
