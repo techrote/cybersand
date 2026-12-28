@@ -43,9 +43,27 @@ func run() -> void:
 	bolted.shadows = false
 	var packed := Lights.pack([bolted],window,0.0)
 	check(packed[4+3] == -1.0 and packed[4+11] == 1.0,"a bolted lamp always asks its own ray map")
-	var many: Array = []
-	for i: int in Lights.MOST: many.append(Lights.fresh("strip",Vector2(10+i,10)))
-	check(Lights.pack(many,window,0.0)[0] <= Lights.SLOTS and Lights.pack(many,window,0.0).size() <= 4+Lights.SLOTS*16,"never more than the buffer holds")
+	# Mixed orders up to the last ray map and past it. Letters: s strip, k sky key, o spot, p projector.
+	var kinds := {"s":"strip","k":"key","o":"spot","p":"projector"}
+	for order: String in ["ssssssss","sssssssk","ssssssssk","kssssssss","sskssopsssss","ssssssssssss","kkkkssssssss","ososososopsk","kkkkkkkkkkkk"]:
+		var mixed: Array = []
+		for letter: String in order: mixed.append(Lights.fresh(kinds[letter],Vector2(10+mixed.size(),10)))
+		check(Lights.valid(mixed,extent),order+" may be saved")
+		var rows := Lights.pack(mixed,window,0.0)
+		var points := Lights.share(mixed)
+		var total := 0
+		for n: int in points: total += n
+		check(rows[0] <= Lights.SLOTS and rows.size() == 4+int(rows[0])*16 and total == int(rows[0]),order+" fills the buffer exactly and never past it")
+		check(0 not in points,order+" leaves no light out")
+		check(rows.size()/16 >= mixed.size() and range(int(rows[0])).filter(func(i: int) -> bool: return rows[4+i*16+3] > 0.5).size() == order.count("k"),order+" keeps every sky key")
+		for i: int in order.length(): check(points[i] in ([1,3] if order[i] == "s" else [1]),order+" shares by whole lights")
+	check(Lights.share([Lights.fresh("strip",Vector2.ZERO)]) == PackedInt32Array([3]),"a strip alone is whole")
+	var eight: Array = []
+	for i: int in 8: eight.append(Lights.fresh("strip",Vector2(10+i,10)))
+	check(Lights.share(eight) == PackedInt32Array([3,3,3,3,3,3,3,3]),"eight strips are whole")
+	check(Lights.share(eight+[Lights.fresh("key",Vector2.ZERO)]) == PackedInt32Array([3,3,3,3,3,3,3,1,1]),"a key after them takes from the last strip")
+	eight[7].on = false
+	check(Lights.share(eight+[Lights.fresh("key",Vector2.ZERO)]) == PackedInt32Array([3,3,3,3,3,3,3,0,1]),"a dark strip takes nothing")
 	var sheets: Array = []
 	for kind: String in Sheets.KINDS: sheets.append(Sheets.fresh(kind))
 	check(Sheets.valid(sheets),"every fresh sheet is valid")

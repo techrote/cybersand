@@ -198,13 +198,15 @@ func _row(list: String) -> Dictionary:
 
 func refresh() -> void:
 	_busy = true
+	var shared := Lights.share(rows.lights)
 	for list: String in rows:
 		var ui: Dictionary = _ui[list]
 		chosen[list] = clampi(chosen[list],-1 if rows[list].is_empty() else 0,rows[list].size()-1)
 		ui.pick.clear()
 		for i: int in rows[list].size():
 			var kind := int((Lights.KINDS if list == "lights" else Sheets.KINDS).find(rows[list][i].kind))
-			ui.pick.add_item("%d  %s" % [i+1,rows[list][i].name if list == "lights" else Sheets.KIND_NAMES[kind]])
+			var lean: bool = list == "lights" and rows.lights[i].kind == "strip" and shared[i] == 1
+			ui.pick.add_item("%d  %s%s" % [i+1,rows[list][i].name if list == "lights" else Sheets.KIND_NAMES[kind],"  · one point" if lean else ""])
 		if chosen[list] >= 0: ui.pick.select(chosen[list])
 		var row := _row(list)
 		var none := row.is_empty()
@@ -216,6 +218,7 @@ func refresh() -> void:
 		ui.select.select(Lights.PATTERNS.find(row.pattern) if list == "lights" else Sheets.FRONT_OF.find(row.front_of))
 		if list == "lights":
 			for key: String in ["shadows","mounted"]: ui[key].set_pressed_no_signal(row[key])
+			if row.kind == "strip" and shared[chosen.lights] == 1: _say("This strip is drawn from its middle alone. A scene has %d ray maps, a whole strip takes three, and earlier strips come first." % Lights.SLOTS)
 		else:
 			ui.source.visible = row.kind == "picture"
 			ui.source.select(Sheets.SOURCES.find(row.source))

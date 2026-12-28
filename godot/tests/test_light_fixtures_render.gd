@@ -1,6 +1,8 @@
 extends SceneTree
 # Real Vulkan pixels, in the ordinary Workbench: a slab in a beam, its shadow while it falls, a second lamp that must not
-# notice, and a blocker outside the picture. Run windowed with --rendering-method forward_plus --rendering-driver vulkan.
+# notice, and a blocker outside the picture. The Vulkan gate (tools/material_render/gate.py) runs it with --require-vulkan,
+# where no RenderingDevice is a failure. The ordinary suite runs it on the Compatibility renderer, which has none: there it
+# checks what a player without Vulkan gets, the same map, the same list of lights to edit and save, and an unlit picture.
 const Maps = preload("res://scripts/workbench_exemplar_maps.gd")
 var host: Node
 var wb: Control
@@ -33,9 +35,10 @@ func patch(cells: Rect2) -> Color:
 	return sum/maxi(n,1)
 
 func run() -> void:
-	if RenderingServer.get_rendering_device() == null:
-		print("LIGHT_FIXTURES_RENDER skipped: no RenderingDevice")
-		quit(2)
+	var lit := RenderingServer.get_rendering_device() != null
+	if not lit and "--require-vulkan" in OS.get_cmdline_user_args():
+		check(false,"this run asked for Vulkan and has no RenderingDevice: "+RenderingServer.get_current_rendering_driver_name())
+		finish()
 		return
 	root.size = Vector2i(1280,720)
 	set_meta("cybersand_feature","shared_workbench")
@@ -44,12 +47,16 @@ func run() -> void:
 	current_scene = host
 	while host.shared_workbench == null or host.shared_workbench.applied.is_empty() or host.shared_workbench.busy(): await process_frame
 	wb = host.shared_workbench
-	check(Maps._install(wb,"shutter","","",true),"the shutter start opens: "+str(wb.message))
+	check(Maps._install(wb,"shutter","","",lit),"the shutter start opens: "+str(wb.message))
 	await wait(40)
 	while current_scene == null or current_scene.get("shared_workbench") == null: await process_frame
 	host = current_scene
 	wb = host.shared_workbench
-	while wb.busy() or wb.presenting or not wb.breakable.awake: await process_frame
+	while wb.busy() or wb.presenting or (lit and not wb.breakable.awake): await process_frame
+	if not lit:
+		await fallback()
+		finish()
+		return
 	wb.lighting.change("on",true)
 	wb.lighting.values.merge({"bloom":0.0,"haze":0.0,"shafts":0.0,"exposure":1.0,"placed":1.0},true)
 	wb.lighting.apply(false)
@@ -79,7 +86,32 @@ func run() -> void:
 	await wait(12)
 	seen.warm_alone = await patch(warm)
 	check(absf(seen.warm_alone.r-seen.warm_shut.r) < 0.02 and absf(seen.warm_alone.b-seen.warm_shut.b) < 0.02,"the warm lamp does not depend on the blocked beam")
+	# Past the last ray map: eight strips off to one side, then a key, then the two lamps of the scene. Then one more
+	# strip than a scene may hold. Neither may change what the others show.
+	own[0].on = true
+	var Lights: GDScript = load("res://scripts/light_fixtures.gd")
+	var crowd: Array = []
+	for i: int in 8:
+		crowd.append(Lights.fresh("strip",Vector2(200+i*60,1500)))
+		crowd[-1].reach = 60.0
+	crowd.append(Lights.fresh("key",Vector2(100,100)))
+	crowd[-1].strength = 0.0
+	host.material_relief.fixtures = crowd+own
+	await wait(12)
+	seen.warm_crowd = await patch(warm)
+	seen.near_crowd = await patch(before_slab)
+	check(absf(seen.warm_crowd.r-seen.warm_shut.r) < 0.02 and absf(seen.near_crowd.b-seen.near_shut.b) < 0.02,"eight strips ahead of them take nothing from the scene's lamps")
+	crowd[-1].merge({"strength":1.5,"shadows":false,"colour":"ffffff","soft":0.0},true)
+	await wait(12)
+	seen.key_crowd = await patch(behind)
+	check(seen.key_crowd.g > seen.behind_shut.g+0.05,"a key after eight strips still shines")
 	host.material_relief.fixtures = null
+	var over: Array = wb.strata.placed_lights().duplicate(true)
+	while over.size() <= Lights.MOST: over.append(Lights.fresh("strip",Vector2(300,1500)))
+	check(not wb.strata.set_scenery({"lights":over}) and wb.strata.placed_lights().size() == 2,"one light too many is refused and the scene keeps its own")
+	await wait(12)
+	seen.warm_after = await patch(warm)
+	check(absf(seen.warm_after.r-seen.warm_shut.r) < 0.02,"and still draws them")
 	var ctl: Node = host.workbench_mechanics
 	var cells: Array[Vector2i] = []
 	for y: int in range(570,576): for x: int in range(1803,1806): cells.append(Vector2i(x,y))
@@ -88,7 +120,7 @@ func run() -> void:
 	wb.toggle_pause()
 	var start: int = ctl.completed_intervals
 	var t := Time.get_ticks_msec()
-	while ctl.completed_intervals-start < 260 and Time.get_ticks_msec()-t < 40000: await process_frame
+	while ctl.completed_intervals-start < 260 and Time.get_ticks_msec()-t < 600000: await process_frame
 	wb.toggle_pause()
 	seen.behind_open = await patch(behind)
 	seen.warm_open = await patch(warm)
@@ -99,7 +131,30 @@ func run() -> void:
 	await wait(12)
 	seen.none = await patch(before_slab)
 	check(seen.none.b < seen.near_shut.b*0.5,"and the picture follows")
+	finish()
+
+func finish() -> void:
 	var said := {}
 	for key: String in seen: said[key] = "%.3f %.3f %.3f" % [seen[key].r,seen[key].g,seen[key].b]
-	print("LIGHT_FIXTURES_RENDER ",JSON.stringify({"gpu":RenderingServer.get_video_adapter_name(),"seen":said,"failures":failures}))
+	print("LIGHT_FIXTURES_RENDER ",JSON.stringify({"method":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),"gpu":RenderingServer.get_video_adapter_name(),"seen":said,"failures":failures}))
 	quit(0 if failures.is_empty() else 1)
+
+# Compatibility: nothing is lit, nothing is lost.
+func fallback() -> void:
+	wb.lighting.change("on",true)
+	await wait(10)
+	check(host.material_relief == null and not CyberMaterialRelief.available().is_empty(),"no lit picture is claimed")
+	wb._select_camera_mode(0)
+	wb._set_view(Vector2(1640,540),Vector2i(450,195))
+	await wait(20)
+	var wall := Rect2(1740,596,20,20)
+	seen.plain = await patch(wall)
+	check(seen.plain.r+seen.plain.g+seen.plain.b > 0.05,"the map itself is drawn")
+	check(wb.strata.placed_lights().size() == 2,"the map keeps its two lights")
+	var own: Array = wb.strata.placed_lights().duplicate(true)
+	own[0].strength = 0.5
+	check(wb.strata.set_scenery({"lights":own}) and is_equal_approx(wb.strata.placed_lights()[0].strength,0.5),"they can still be edited")
+	check(wb.light_rig.open(0) and wb.light_rig.dock.visible and not wb.light_rig._note.text.is_empty(),"the dock opens and says why nothing is lit")
+	await wait(10)
+	seen.after = await patch(wall)
+	check(absf(seen.after.r-seen.plain.r) < 0.02 and absf(seen.after.b-seen.plain.b) < 0.02,"and the plain picture stays as it was")

@@ -35,7 +35,9 @@ mark to aim and set its reach. **Goes out if its mount breaks** puts a lamp out 
 
 Every light has its own ray map through the whole World and the loose pieces where they are drawn. So a blocker outside the
 picture counts, a falling slab carries its shadow, and blocking one light cannot dim another. Powered Louvre passes bars of
-light as it opens. Shade Glass and coloured panes tint what goes through. A scene holds 12 lights.
+light as it opens. Shade Glass and coloured panes tint what goes through. A scene holds 12 lights and has 24
+ray maps. Each light that is on takes one, and a strip two more while there is room: with more than that, the later strips
+are drawn from their middle at the same brightness, and the dock marks them "one point". No light is left out.
 
 ## Backdrops
 

@@ -54,13 +54,33 @@ static func canonical(lights: Array) -> Array:
 	return out
 
 
+# How the ray maps are shared out: for each light, 0 dark, 1 one point, 3 a whole strip. Every light that
+# is on gets one before any strip gets its other two, so no order of lights can leave one out. Strips
+# later in the list are the first to be drawn from their middle alone.
+static func share(lights: Array, power: float = 1.0) -> PackedInt32Array:
+	var out := PackedInt32Array()
+	out.resize(lights.size())
+	var free := SLOTS
+	for i: int in lights.size():
+		if free > 0 and lights[i].on and float(lights[i].strength)*power > 0.0:
+			out[i] = 1
+			free -= 1
+	for i: int in lights.size():
+		if out[i] == 1 and lights[i].kind == "strip" and free >= 2:
+			out[i] = 3
+			free -= 2
+	return out
+
+
 # What the two compute passes read, four rows of four a slot:
 #   place, reach, -1 when bolted to the wall it hangs on | aim, cosine of half the spread, softness | colour, shadow | pattern, scale, turn, falloff
 # A key light instead: first bin's offset across it, cells a bin, 0, 1 | the way it travels, 0, softness | the same two.
 static func pack(lights: Array, window: Rect2, clock: float, power: float = 1.0, bins: int = BINS) -> PackedFloat32Array:
 	var rows := PackedFloat32Array([0,0,0,0])
-	for light: Dictionary in lights:
-		if not light.on or float(light.strength)*power <= 0.0: continue
+	var points := share(lights,power)
+	for index: int in lights.size():
+		if points[index] == 0: continue
+		var light: Dictionary = lights[index]
 		var angle := deg_to_rad(float(light.aim))
 		var aim := Vector2.from_angle(angle)
 		var at := Vector2(light.at[0],light.at[1])+Vector2(0.5,0.5)
@@ -75,12 +95,11 @@ static func pack(lights: Array, window: Rect2, clock: float, power: float = 1.0,
 			rows.append_array([low-8.0,maxf(1.0,(high-low+16.0)/bins),0.0,1.0,aim.x,aim.y,0.0,float(light.soft)]+end)
 			rows[0] += 1
 			continue
-		var parts := 3 if light.kind == "strip" else 1
+		var parts := points[index]
 		for part: int in parts:
-			if rows[0] >= SLOTS: return rows
 			var place := at+Vector2(-aim.y,aim.x)*float(light.length)*(float(part)-1.0)/3.0 if parts == 3 else at
 			var half := deg_to_rad(float(light.spread))*0.5
 			rows.append_array([place.x,place.y,float(light.reach),-1.0 if light.mounted else 0.0,aim.x,aim.y,-2.0 if light.spread >= 359.0 else cos(half),float(light.soft)]+end)
-			if parts == 3: for i: int in 3: rows[rows.size()-8+i] *= 0.42
+			if light.kind == "strip": for i: int in 3: rows[rows.size()-8+i] *= 0.42 if parts == 3 else 1.26      # as bright either way
 			rows[0] += 1
 	return rows
