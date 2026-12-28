@@ -363,11 +363,34 @@ void parity(std::uint8_t bits) {
         require(one->water_quantity({-64,-64,192,192})==quantity&&four->water_quantity({-64,-64,192,192})==quantity,
                 "mixed-family whole Water quantity drift");
     }
+    // Tiny 8x8 jobs can all retire on the first worker before another wakes.
+    // Keep the original mixed intervals above and exercise a full bank
+    // of independent Water cores on the same pool before snapshotting.
+    constexpr RectI64 bank{256,0,384,256};
+    for (auto* w:{one.get(),four.get()}) {
+        w->reserve_temperature_region({224,-32,448,320});
+        rect(*w,257,1,382,252,Material::Water);
+        rect(*w,256,254,384,1,Material::Wall);
+        rect(*w,256,0,1,254,Material::Wall);
+        rect(*w,639,0,1,254,Material::Wall);
+    }
+    const auto bank_quantity=one->water_quantity(bank);
+    for(int t=0;t<4;++t) {
+        const auto single=one->tick();
+        const auto stats=four->tick();
+        if (t==0) require(*std::max_element(stats.phase_jobs.begin(),stats.phase_jobs.end())>=4,
+                          "Water bank needs at least four simultaneous phase jobs");
+        require(single.chunk_allocations+stats.chunk_allocations+single.temperature_field_allocations+stats.temperature_field_allocations==0,
+                "Water bank tick allocated");
+        participants=std::max(participants,static_cast<std::uint64_t>(stats.worker_threads_observed));
+        require(one->physical_state_hash()==four->physical_state_hash() && one->inertial_ledger()==four->inertial_ledger()
+            && four->water_quantity(bank)==bank_quantity,"parallel Water bank diverged");
+    }
     require(participants>1,"configured-four Water fixture did not execute multiple worker participants");
     auto restored=World::restore_physical_state(b,one->save_physical_state());
     require(restored->save_physical_state()==one->save_physical_state(),"Water IN CYPS3 restore changed canonical state");
     for(int t=0;t<16;++t) {(void)one->tick();(void)restored->tick();require(one->physical_state_hash()==restored->physical_state_hash(),"Water IN continuation diverged");}
-    closed(*one,{-64,-64,192,192});
+    closed(*one,{-64,-64,704,320});
 }
 void cadence_case(std::uint32_t workers) {
     auto cfg=config(workers,8,0);cfg.sleep_after_quiet_ticks=1;
