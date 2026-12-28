@@ -1,0 +1,38 @@
+{
+ "format": "cybersand-exemplar-map-variant",
+ "version": 1,
+ "id": "acidfall",
+ "based_on": "stress5",
+ "title": "The Last City 5 · acid cascade",
+ "about": "Both green rooftop domes hold Acid, 33,216 cells in all. Turn Breakable on and let it eat through the towers.",
+ "fills": [
+  {
+   "material": 12,
+   "at": [
+    1476,
+    1005
+   ],
+   "bounds": [
+    1385,
+    950,
+    193,
+    108
+   ],
+   "cells": 16270
+  },
+  {
+   "material": 12,
+   "at": [
+    3420,
+    668
+   ],
+   "bounds": [
+    3311,
+    614,
+    201,
+    108
+   ],
+   "cells": 16946
+  }
+ ]
+}

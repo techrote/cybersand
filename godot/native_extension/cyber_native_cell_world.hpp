@@ -157,6 +157,9 @@ public:
     [[nodiscard]] Array object_shard_fixed_cells(const Array& cells) const;
     [[nodiscard]] bool object_shard_set_survey_share(std::int64_t cells);
     [[nodiscard]] PackedInt32Array object_shard_terrain_since(std::int64_t version) const;
+    [[nodiscard]] static PackedInt32Array cover_lost(const PackedInt32Array& before, const PackedInt32Array& after, const Transform2D& pose, const PackedFloat32Array& boxes);
+    [[nodiscard]] static bool outline_match(const RID& body, const PackedFloat32Array& placed);
+    static PackedFloat32Array outline_install(const RID& body, const PackedFloat32Array& placed, const PackedInt32Array& rectangles);
     static PackedInt32Array cover_install(const RID& body, const PackedInt32Array& placed, const PackedInt32Array& rectangles);
     static void cover_drop(const RID& body);
     void object_shard_strike(Vector2 at, double weight);

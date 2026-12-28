@@ -473,6 +473,7 @@ struct Snapshot {
     // Valid until the next coordinator call; the facade copies these values.
     std::span<const std::uint16_t> world_materials{};
     std::span<const TerrainChunk> terrain_chunks{};
+    std::uint64_t terrain_epoch{}; // Changes with any tile above, within one session.
     std::span<const Shard> shards{};
     // Owner-local experimental readback; only inventory() is authoritative.
     const FragmentHold* fragment_hold{};
@@ -696,6 +697,15 @@ public:
     // together. Cells, inventory, occupancy and chemistry are exact throughout;
     // only the solver's outline and mass lag. Zero, the default, waits for none.
     static constexpr std::uint32_t kGeometryNibble = 12;
+    // A great piece under a pool loses a dozen cells in a tick or two and would never get to
+    // wait. It may lag by one cell in 64, and by no more than this many.
+    static constexpr std::uint32_t kGeometryMouthful = 64;
+    [[nodiscard]] static constexpr std::uint32_t geometry_nibble(std::uint32_t cells) noexcept {
+        return std::clamp(cells/64U,kGeometryNibble,kGeometryMouthful);
+    }
+    // Pieces due together are covered together, so that a few of them share the owner's round
+    // trip. Among more than this many some piece is always due: each then keeps its own time.
+    static constexpr std::uint32_t kGeometryCompany = 12;
     static constexpr std::uint32_t kMaximumGeometryPace = 15;
     void set_geometry_pace(std::uint32_t ticks,bool together=false) noexcept {geometry_pace_=std::min(ticks,kMaximumGeometryPace);geometry_together_=together;}
     [[nodiscard]] std::uint32_t geometry_pace() const noexcept {return geometry_pace_;}
@@ -1477,6 +1487,10 @@ private:
     // World tick: nothing else can open a place for that material, so the later
     // segments of this tick need no second search. Slot order of bodies_.
     std::uint32_t geometry_pace_{};
+    // Pieces have lost cells that their occupancy still covers. The next motion lays all of it
+    // again, and no World tick begins before that is done.
+    bool mask_due_{};
+    std::uint64_t terrain_epoch_{1};
     struct GeometryWait {std::uint64_t shard_id{},since{};std::uint32_t covered{};bool waiting{};};
     std::array<GeometryWait,OwnerReadback::kBodySlots> geometry_waits_{};
     [[nodiscard]] bool geometry_may_wait(const Shard& shard) noexcept;
