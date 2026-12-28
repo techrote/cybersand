@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Windows Material District draft, authoring, demonstrations and limits
 canonical-for: [material-district-evaluator, assay-hall, studio-parts-and-art]
-last-reviewed: 2026-12-27
+last-reviewed: 2026-12-28
 related-documents: [reaction-quality.md, breakable-worlds.md, ../architecture/shared-workbench-authoring-data.md, ../systems/workbench-direct-art-batches.md]
 ---
 
@@ -18,7 +18,11 @@ for **Kiln Annex**, Stockworks, Tide Mill or Assay Hall. **6 Stockworks**
 opens the recovery plant directly.
 Use **8 World Art Preview** for the standalone collection viewer. Pick a
 collection in the left rail, press **F** for Fit and save the visible
-viewport under `Profile/Art`. Edit the source packs in
+viewport under `Profile/Art`. **Save backdrop** fits the full image within
+2048 pixels per side. Use **Open folder** to find `backdrop.png` and
+choose it as the distant sky. **Save full composition** keeps the full
+resolution. See [World Art Preview](../tools/world-art-preview.md).
+Edit the source packs in
 `player/docs/world-design` and use **Reload** to compare changes.
 Use **5 Compatibility** for plain OpenGL. A fallback banner identifies the
 picture. Keep the adjacent Profile folder for your saves and decisions.
@@ -356,6 +360,12 @@ those numbers. Choose **Fit** to use the current selection again, or
 drag a new **Select** rectangle with Art visible. Neither gesture
 changes the bounds of a request already in flight.
 
+When you install an **Architectural** proposal, Overview shows the whole
+new map. The seed supplies the name, for example `architecture-161803`.
+If the name is taken, the Workbench adds a number. Save under this
+name or pick another unused one. The editor refuses to replace another
+named start. You can continue saving the same generated document.
+
 To restore a saved work area on Deepworks, use the free camera and
 whole pixels. Zoom to 200%, save the named start, load it and install
 the verified generation preview. When the save location occupies part
@@ -606,6 +616,36 @@ new scene names **stock**, **stockworks**, **local_batch** and
 input. The older results below belong to the previous checkpoint.
 
 ## What ran in the Windows player?
+
+### Install, export and desktop controls, 28 December 2026
+
+The comparison is `32a3305e1a`. On Main, Windows Godot 4.7 used the
+retained native build `ca5de8f832` (DLL SHA-256
+`4cfe2de1b0b891aed3a2cf5a3a60b629dd38684bf2794525084ddf7caf562a7d`).
+The checks below used scripted inputs in isolated profiles.
+
+- **Install** at `f7045e04f4` covered Tower XL → 2048², seed 161803
+  under Vulkan Forward+. The save refusal preserved the previous file's
+  hash. Two consecutive saves kept the new map's identity. The previous
+  upper-left crop reproduced at 100% in this window. Its zoom can depend
+  on the available canvas.
+- **Preview** at `08ef990907` kept Mirror Marsh's full 2640×616 output
+  byte-identical at 2×. The 2048×478 export passed the existing sky
+  import guard. The oversized original still failed. Both actions stayed
+  on screen at 1600×900 after saving to a long path.
+- **Publication** at `9229500571` exercised native OpenGL and ANGLE
+  on the TITAN RTX. The previous wide texture fell back to full uploads.
+  The corrected blit retained ID 311 and condition 137 on an edge tile,
+  erased to four zero bytes and kept the preceding frame exact. The
+  one- and two-channel controls retained their exact padding. The
+  [source review](../audits/2026-12-28-wide-empty-source-transition.md)
+  covers the separate native compatibility decision.
+- **Desk** at `a0af15c591` covered first-launch Playbook dismissal,
+  Full toolbar, Tools & settings and Water Lab on desktop OpenGL.
+  The Water control case passed 245 assertions. The Wave case passed
+  804 assertions across 19 captures. The dedicated ANGLE composition
+  case used its registered selectors and a retained shader profile.
+  These checks do not establish route, timing or hosted acceptance.
 
 ### Desktop regression checks, 28 December 2026
 
