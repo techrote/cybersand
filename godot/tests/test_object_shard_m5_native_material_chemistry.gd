@@ -160,9 +160,13 @@ func material_acid_wells() -> void:
 	var initial_terrain: Array[Dictionary] = chemical_terrain(value.owner)
 	var chemical_samples: Array[Dictionary] = []
 	var losses: Dictionary = {7:0,43:0,62:0}
-	# Independent costs in the order of the three sealed wells. A final bite
-	# can consume a partial charge, removing that Acid cell from the census.
-	const COST := {7:24,43:44,62:128}
+	# Independent costs in the order of the three sealed wells. Brick and steel
+	# take a bite in two stages: a mark, then the cell, each at half the cost.
+	# A final bite can consume a partial charge, removing that Acid cell from
+	# the census. Spent on steel, it can leave a wisp of Smoke in its place.
+	const COST := {7:24,43:22,62:64}
+	const STAGES := {7:1,43:2,62:2}
+	const MARKED := 192
 	for interval: int in range(180):
 		var before_tick: int = value.world.get_tick_index()
 		var started: int = Time.get_ticks_usec()
@@ -179,9 +183,13 @@ func material_acid_wells() -> void:
 		var actual_expected: Array[int] = expected.duplicate()
 		var live := [0,0,0]
 		var spent_bites := [0,0,0]
+		var marked := [0,0,0]
 		for cell: Dictionary in observed.cells:
-			if int(cell.material) != 12: continue
 			var well := int(cell.well)
+			if int(cell.material) == CHEMICAL_MATERIALS[well] and int(cell.state_a) != 0:
+				check(STAGES[CHEMICAL_MATERIALS[well]] == 2 and int(cell.state_a) == MARKED,"only brick and steel stand marked")
+				marked[well] += 1
+			if int(cell.material) != 12: continue
 			var cost := int(COST[CHEMICAL_MATERIALS[well]])
 			var spent := 255-int(cell.state_a)
 			check(spent>=0 and spent<255 and spent%cost==0,"surviving Acid paid whole bites in its own well")
@@ -195,15 +203,18 @@ func material_acid_wells() -> void:
 			actual_expected[material] -= loss
 			var exhausted := 3-int(live[well])
 			var charge_bites := ceili(255.0/float(COST[material]))
-			check(exhausted>=0 and loss==int(spent_bites[well])+exhausted*charge_bites,
+			check(exhausted>=0 and loss*int(STAGES[material])+int(marked[well])==int(spent_bites[well])+exhausted*charge_bites,
 				"each native loss debits the exact substrate cost including the final partial charge")
 			actual_expected[12] -= exhausted
+		var wisps := int(observed.material_counts[4])
+		check(wisps <= 3-int(live[2]),"only Acid spent on steel leaves Smoke")
+		actual_expected[4] += wisps
 		check(observed.material_counts == actual_expected,"registered exact Acid sinks account for complete World and coherent inventory")
 		chemical_samples.append(observed)
 	for material: int in CHEMICAL_MATERIALS:
 		check(int(losses[material]) > 0,"actual deposited material independently undergoes the existing native Acid law")
 	records.append({"case_id":"renaissance-native-material-acid-wells-v1","law_id":"int.kernel.acid.corrosion.v1",
-		"law_scope":"native Acid cost per bite on Wood 24, Red Brick 44 and Steel Plate 128, capped by remaining charge",
+		"law_scope":"native Acid cost per cell on Wood 24, Red Brick 44 and Steel Plate 128, the last two in two half-cost stages, capped by remaining charge",
 		"support_before_counts":support_before,"support_inputs":support_inputs,
 		"initial_material_counts":initial,"initial_material_readback":initial_inventory,
 		"physical_full_roster":value.physical,"transitions":transitions,"release_samples":release_samples,

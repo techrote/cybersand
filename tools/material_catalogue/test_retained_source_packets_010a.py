@@ -96,8 +96,8 @@ class RetainedSourcePackets010ATests(unittest.TestCase):
     def test_mixed_fragments_are_refused(self):
         for name in (effects.SHARED_PRELUDE, effects.SHARED_PAIR):
             for base, other in itertools.permutations((self.historical, self.absorbed, self.expanded, self.widened, self.current), 2):
-                if base[name] == other[name]:
-                    continue  # the reaction stock left the prelude alone, so this is no mixture
+                if any(base[part] == other[part] for part in (effects.SHARED_PRELUDE, effects.SHARED_PAIR)):
+                    continue  # the reaction stock left the prelude alone, so swapping one file is no mixture
                 mixed = {**base, name: other[name]}
                 with self.subTest(name=name), self.assertRaisesRegex(lab.LabError, "requires source review"):
                     effects.stage_world_sources(mixed)
