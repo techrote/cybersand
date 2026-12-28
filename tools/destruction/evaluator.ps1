@@ -61,9 +61,16 @@ foreach ($name in $cases) {
             if ($edition -eq "Before") { $extra += "--baseline" }
         }
         Write-Host "$edition  $name  $Quality  $($record.commit)"
-        & "$($engine)_console.exe" --path $project @video --audio-driver Dummy --script $script -- @game @extra > $log 2>&1
+        try {
+            # Windows PowerShell 5.1 turns even benign native stderr into ErrorRecords.
+            $ErrorActionPreference = "Continue"
+            & "$($engine)_console.exe" --path $project @video --audio-driver Dummy --script $script -- @game @extra > $log 2>&1
+            $status = $LASTEXITCODE
+        } finally {
+            $ErrorActionPreference = "Stop"
+        }
         $json = "$env:CASCADE_OUT\$name.json"
-        if ($LASTEXITCODE -or !(Test-Path -LiteralPath $json) -or (Select-String -LiteralPath $log -Pattern 'SCRIPT ERROR:|^ERROR:')) {
+        if ($status -or !(Test-Path -LiteralPath $json) -or (Select-String -LiteralPath $log -Pattern '\bERROR:')) {
             throw "Incomplete run. See $log"
         }
         $row = Get-Content -Raw -LiteralPath $json | ConvertFrom-Json
@@ -87,4 +94,3 @@ foreach ($name in $cases) {
 }
 Copy-Item binding.json -Destination $base
 Write-Host "Saved runs in $base"
-
