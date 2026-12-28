@@ -10,6 +10,20 @@ related-documents: [lcb-water-comparison-and-fixtures.md, lcb-manual-comparison-
 
 # LCB scenario catalogue and controlled runner
 
+## Reaction stock controls · 28 December 2026
+
+The [329-slot measurements](../../godot/tests/fixtures/lcb/material-reaction-liquid-controls.json)
+pin the policy, catalogue, capability matrix and both published native
+libraries. The 318-slot file below is frozen, and the new file names its
+digest. All 20 default-demo continuations still match the protected
+expansion fixture outside the policy and its checksum, so the four desktop
+recipes run as before.
+
+For `lcb.mixed.sodium-oil-fire.v1` the tick-30 hashes changed because Steam
+and Smoke now fade and condense by new rules. The Water total stayed at
+10,766,435, and one and four workers agree. The registry's original hashes
+remain in both files.
+
 ## Material District controls · 28 December 2026
 
 The [318-slot measurements](../../godot/tests/fixtures/lcb/material-district-liquid-controls.json)

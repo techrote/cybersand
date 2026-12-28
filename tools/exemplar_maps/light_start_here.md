@@ -15,6 +15,6 @@ blasts wherever Breakable is live. **Choose quality.cmd** sets the level for the
 - **Lighting** in the View menu: bloom, haze, beams, exposure, **Effects off**, and what the light pass costs on your card.
 - `Pictures` has the before and after clips. Everything you save goes to `Profile` beside this file.
 
-Not tested: any card but a TITAN RTX. Player routes are untouched.
+Measured on a TITAN RTX and a GTX 1650 SUPER. On the smaller card start with **Performance**. Player routes are untouched.
 
 Source @REV@. Library @LIB@.
