@@ -102,7 +102,7 @@ func exercise_receipt_admission(view: Variant, valid: Dictionary) -> void:
 
 func exercise_recipe_controls(view: Variant, valid: Dictionary) -> void:
 	var original: Dictionary = view.scenario()
-	for entry: Array in [["seed",true],["seed",0.5],["seed",-1],["seed",2147483648],["ticks",0],["ticks",601],["workers",2],["first",10],["second",238]]:
+	for entry: Array in [["seed",true],["seed",0.5],["seed",-1],["seed",2147483648],["ticks",0],["ticks",601],["workers",2],["first",10],["second",318]]:
 		var invalid: Dictionary = original.duplicate(true)
 		invalid[entry[0]] = entry[1]
 		expect(not view.set_scenario(invalid),"Recipe refuses invalid " + str(entry))

@@ -50,8 +50,8 @@ cybersand::MaterialDefinition descriptor(std::size_t id) {
 }
 
 struct PairDifference {
-    unsigned source = 0;
-    unsigned target = 0;
+    std::size_t source = 0;
+    std::size_t target = 0;
     unsigned example_roll = 0;
     unsigned different_rolls = 0;
 };
@@ -72,7 +72,7 @@ struct Comparison {
 Comparison compare(std::span<const cybersand::PairInteractionRule> candidate_rules) {
     // Unique directed queries in either sparse set include removed domains,
     // self-pairs and separately authored opposite Ordered rules exactly once.
-    constexpr unsigned stride = shadow::kMaterialDefinitions.size();
+    constexpr std::size_t stride = shadow::kMaterialDefinitions.size();
     std::array<bool, stride * stride> queries{};
     const auto include = [&queries](std::span<const cybersand::PairInteractionRule> rows) {
         for (const auto& rule : rows) {
@@ -86,7 +86,7 @@ Comparison compare(std::span<const cybersand::PairInteractionRule> candidate_rul
     include(candidate_rules);
     include(InteractionRules::pair_rules());
     Comparison result{};
-    for (unsigned pair = 0; pair < queries.size(); ++pair) {
+    for (std::size_t pair = 0; pair < queries.size(); ++pair) {
         if (!queries[pair]) continue;
         ++result.queried_pairs;
         PairDifference change{pair / stride, pair % stride, 0U, 0U};
