@@ -12,7 +12,9 @@ class FixtureHost extends Control:
 
 class FixtureEditor extends Control:
 	var host: Control
-	var bench := {"applied":{"fixture":true}}
+	var bench := {"applied":{"fixture":true},"strata":null}
+	var shelf: Control
+	var review: Control
 	var selection := Rect2i()
 	var cursor := Vector2i(22, 22)
 	var anchor := Vector2i(10, 10)

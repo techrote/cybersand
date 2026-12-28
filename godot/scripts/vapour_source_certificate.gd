@@ -12,6 +12,13 @@ const PaletteSelector = preload("res://scripts/palette_shader_selector.gd")
 # opt-in 006A Water-neighbour transport do not change this body.
 # Source edits fail closed until this proof is renewed.
 const PALETTE_PROGRAMS := [
+	# Material District decodes the full material ID and adds finish families.
+	# The complete apply_vapour_trail function is unchanged from rubble.
+	"05fc00e3352d2879c24481faf194dfffab0330b9078089d912686daf6e3906c1", # district canonical
+	"3da5e0d9df1ac7d195ddd4b1cf722876936c2f579c82727bc3f77e484ac494a3", # district angle_literal
+	"0953b05930bf1939ea03f991eebc6087b51b8dee87836a6858271363dffef8ad", # district angle_full_history_literal
+	"2ed51bd59fceb7d26c04c2b59072ad4cc6b18a780a9bb19d5303c838a97f873e", # district angle_006a
+	"30859c5eac9ec5ab3dbc21082ce5a3a156b467110b1f6846e6b5fa196868a209", # district angle_full_history_006a
 	# Stone is drawn as broken rock (24 December 2026). apply_vapour_trail is unchanged.
 	"a4284bd2e3a8cb112620517b6e3edc5651649a653ef0922efd15810910116d63", # rubble canonical
 	"efc6c0fdcadfd6e9f8e4740fb2988e2dad0e7d1bdd2191e9e17f4f346ade44c2", # rubble angle_literal

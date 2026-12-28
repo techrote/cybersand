@@ -159,11 +159,33 @@ func check_palette_fixture() -> void:
 	var domain: Dictionary = host._palette_domain_certificate.status()
 	var mask := int(domain.get("absent_families",0))
 	var exact := int(domain.get("exact_absent_families",0))
-	check(host._palette_domain_policy == "baseline010-compact" and domain.get("active",false)
-		and ((mask == 30 and exact in [30,31] and domain.get("program_construction","") == "compact-v1"
-			and domain.get("program_sha256","") == "0e0a63eebbeeb6a0898236ec9bb39e720b324eb1b845c3d54924e2286e1ababa")
-			or (mask == 7 and exact == 7)),
-		"actual Main rendering uses the supported Q9 compact-v1 evaluator policy")
+	if host.render_channels == 4:
+		# The Q9 classifier only certifies R8/RG8. Wide publications must
+		# retain the complete ANGLE palette and both exact texture bindings.
+		var current := host.texture as ImageTexture
+		var previous := host.previous_texture as ImageTexture
+		var material := host.world_shader as ShaderMaterial
+		var canonical := preload("res://shaders/material_palette.gdshader")
+		check(current != null and previous != null and current != previous
+			and current.get_format() == Image.FORMAT_RGBA8 and previous.get_format() == Image.FORMAT_RGBA8
+			and current.get_size() == Vector2(host.world_extent) and previous.get_size() == current.get_size()
+			and host.world_view.texture == current and host.world_view.material == material and material != null
+			and material.get_shader_parameter("current_world_texture") == current
+			and material.get_shader_parameter("previous_world_texture") == previous,
+			"wide Water composition binds both published RGBA8 histories to the displayed palette")
+		check(host._palette_domain_policy == "baseline010-compact" and domain.get("active") == false
+			and mask == 0 and host._palette_domain_certificate.pair_domain(current,previous).is_empty()
+			and canonical.code.sha256_text() == CyberPaletteShader.MaterialDomain.SOURCE_SHA256
+			and material != null and material.shader == CyberPaletteShader.for_current_renderer(canonical)
+			and material.shader.code == CyberPaletteShader.code_for_driver(canonical,CyberPaletteShader.ANGLE_DRIVER_NAME)
+			and CyberPaletteShader.material_domain_identity(material.shader).is_empty(),
+			"Q9 refuses wide specialization and retains the source-bound full ANGLE palette")
+	else:
+		check(host.render_channels in [1,2] and host._palette_domain_policy == "baseline010-compact" and domain.get("active",false)
+			and ((mask == 30 and exact in [30,31] and domain.get("program_construction","") == "compact-v1"
+				and domain.get("program_sha256","") == "0e0a63eebbeeb6a0898236ec9bb39e720b324eb1b845c3d54924e2286e1ababa")
+				or (mask == 7 and exact == 7)),
+			"actual Main rendering uses the supported Q9 compact-v1 evaluator policy")
 	check(host._palette_domain_owner_supported(),"read-only fixture observation retains Main-owned pre-draw custody")
 	# No await or draw occurs during this adverse control. Unknown callbacks
 	# must still refuse the production certificate; no allowlist is extended.
