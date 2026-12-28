@@ -20,7 +20,7 @@ import world_successor
 MISSION = "REACTION-STOCK-28"
 PREDECESSOR = "8287268b6e340929f6e9ea5436d61ca5c0335ec4"
 RECORD = "docs/audits/2026-12-28-reaction-source-transition.md"
-SOURCE_COMMIT = "@COMMIT@"
+SOURCE_COMMIT = "1b86e63cb6f4fe1278e17d024ed3e7fa47301675"
 RETAINED = 318
 ALLOCATED = 329
 NAMES = (
@@ -31,7 +31,55 @@ NAMES = (
 MARKED = (31, 35, 40, 41, 42, 43, 48, 49, 50, 55, 57, 58, 61, 62, 63, 64, 68, 70, 72, 104, 120, 121)
 OLD_PAIR, NEW_PAIR = "int.pair.lava-water.quench.v1", "int.pair.lava-water.crust.v2"
 CHANGED = {
-@CHANGED@}
+    "docs/reference/liquid-policy-wire-vectors.json":
+        "4299a014f1fe56366f9564a9b9cb45a1f895838e2b50c495a31d4f55350fb62e",
+    "docs/reference/liquid-solver-capability-matrix.json":
+        "f66b636d21619c03948b93687f81e63a5739d3bc0a1b96a87e66d4afebcf1fc8",
+    "godot/scripts/cell_world.gd":
+        "08fa9a9824551173d404fb26ed1dcb62541bae05eeef66349db64a9b26cba496",
+    "godot/scripts/material_appearance_lut.gd":
+        "01f881b180a0f3733600a1b7ff352ae3a299d88a0be115b4a2319264905da84b",
+    "godot/scripts/material_finish.gd":
+        "129ff38a11c0824a9e5ac4520a73a44111839711e11ba591bb7d334f352e7e74",
+    "godot/shaders/material_palette.gdshader":
+        "b642c0cad45649f5717975d4874ca3adb8eec50658f0b0d865b9208accfe8476",
+    "materials/catalogue/catalogue.json":
+        "1a3e82b934d95d62b20e950faf153fcb41e6715fea60d860b54f46b39334fb39",
+    "native/include/cybersand/interaction_rules.hpp":
+        "2ed15859d4a97d8188d997551288968f41c8854bffc8f126a024f7fd791be0f5",
+    "native/include/cybersand/liquid_policy_catalogue.hpp":
+        "390fd47163f29403ca04d902eccdd2b5b5c07afaa6be3cba61f7dc6826154983",
+    "native/include/cybersand/material.hpp":
+        "e716ed3198672dcbecbe57e7bc24511b93cf609398c6c2cacb65c21eac2ee4a8",
+    "native/include/cybersand/material_appearance.hpp":
+        "7468d266dc082450263ee9cc932f119cb523c85dbedc924f0607a5e2f42652b4",
+    "native/include/cybersand/material_capabilities.hpp":
+        "7631d6f8f40d0684fe4b372d1fb8b07cabe7ab81aa9e66f0e94cc1ce756c4f10",
+    "native/include/cybersand/material_expansion.hpp":
+        "8118faff358cf8668e25d9ed07edd939faadee812376fc479e6f72790b65a4e7",
+    "native/include/cybersand/material_finish.hpp":
+        "ea0e58f16dfbbf833218a06405253f5c8f775b51650f40bf6bd48169ea163303",
+    "native/include/cybersand/material_mechanical_compat.hpp":
+        "9fbd0cebc1c77f60b3477f7b473c388d9930eaf7ecec1cdfd45ce82d11855ccb",
+    "native/include/cybersand/world.hpp":
+        "b3c5ee7269fd6ad3c9370857cde9cb4fd86a7843e2305bf9cf81c6cccaa41896",
+    "native/src/world.cpp":
+        "565291843ac2d5e024940bfbb6bb5c4a30a640d8c5b2ad402b1293a6fd319cd1",
+    "native/src/world_base_kernels.inc":
+        "ce0c89481c2f5dca90ec9bbfb07b938bff1a22e50520d5bbac3d6dec58aa5d8e",
+    "native/src/world_compound_kernels.inc":
+        "ed00ad62610627140ca39ef74a401fcd61cf2de56e1797000136278dbdbf0885",
+    "native/src/world_expansion_kernels.inc":
+        "ddf5bdf992e1b153896eecb8c9472bfdf3d5c720ce273939d7d8c73291032693",
+    "native/src/world_pair_reaction.inc":
+        "163aa09ce8604fabfb4097e2f4f94f116a8680aab254ebd2838d76052d2c40aa",
+    "native/src/world_quantity.inc":
+        "c83c691ae83ee9b2a7a622d031430d2cd982c7bce75d130800d66767fb80be6d",
+    "native/tests/test_material_mechanical_descriptor.cpp":
+        "35fa8fb7f3e9984fadf1938dbf09148bb1ab1dffc9c4191b31a8361ac96139bc",
+    "tools/material_catalogue/compiler.py":
+        "cb70e9f076a7169bdb3695739ab30af58e4daf8402eadbb3568970c17fb1b34c",
+}
 
 
 def _require(guard, ok, why):
