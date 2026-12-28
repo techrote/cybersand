@@ -12,7 +12,7 @@ const FOLDER := "res://data/exemplar_maps"
 const ROLLERS := ["gyrocrate","gyrocube","monowheel"]
 # Curated maps choose their own starting physics. Ordinary editable starts and
 # Again still use the live Breakable choice. Never infer a mode from a title.
-const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter",
+const DEMOLITION := ["tidemill","lastlift","skyjack","stress1","stress2","stress3","stress4","stress5","acidfall","quenchbay","shutter","shelterlit",
 	"arsenal","hydrofarm","smartlab","freight","chemworks","greenhouse","bunker","tower",
 	"bunker-l","bunker-xl","tower-l","tower-xl"]
 const MAPS := [
@@ -40,6 +40,7 @@ const MAPS := [
 	["acidfall","The Last City 5 · acid cascade","The two green rooftop domes hold 33,216 cells of Acid. Press P with Breakable on and watch it eat down through both towers."],
 	["quenchbay","Caldera Works · quench bay","Two water tanks over the melt. Blast the orange plug at 1220,822 with radius 6 for a splash, or 1331,823 for a long pour. Then break the crust."],
 	["shutter","Meridian XL · projector and shutter","A shutter hangs in a cyan beam. Blast its orange hanger at 1804,573 with radius 4. The warm lamp beyond it stays as it is."],
+	["shelterlit","Last Shelter · night watch","The old shelter by its own lamps: daylight down the sinkhole, an emergency strip in the broken cells, water light on the cavern roof."],
 	["arsenal","The Arsenal · breakable","A mountain with a weapons works inside it: foundry, assembly line, laboratory tower, a rail range on the ridge and three rockets in the rock. Best with Lighting on."],
 	["hydrofarm","The Hydrofarm Bunkers · breakable","Four levels of glowing raceways under a dead hill, a lift shaft through the middle, and a reservoir behind one wall. Best with Lighting on."],
 	["smartlab","The Smart-Material Lab · breakable","A white tower round a glass atrium with something hung in the middle of it. Test ranges, clean rooms and four sealed vaults. Best with Lighting on."],
@@ -198,7 +199,7 @@ static func asked(tree: SceneTree) -> String:
 	for argument: String in OS.get_cmdline_user_args():
 		if argument.begins_with("--map="):
 			var id := argument.trim_prefix("--map=")
-			if MAPS.any(func(row: Array) -> bool: return str(row[0]) == id): return id
+			if MAPS.any(func(row: Array) -> bool: return str(row[0]) == id) or (id.begins_with("sheet-") and id.is_valid_filename() and FileAccess.file_exists(FOLDER.path_join(id+".json"))): return id      # a sample sheet put there by hand
 	return ""
 
 static func open(wb: Control, id: String) -> bool:

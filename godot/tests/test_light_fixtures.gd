@@ -72,7 +72,7 @@ func run() -> void:
 	check(not owner_.set_scenery({"lights":[extra]}) and owner_._document.presentation.lights.size() == all.size(),"a refused change keeps the old lights")
 	check(owner_.set_scenery({"lights":[]}) and not owner_._document.presentation.has("lights"),"none leaves no trace in the save")
 	# The variants: stock map plus what they list, and the stock files as they were.
-	for id: String in ["acidfall","quenchbay","shutter"]:
+	for id: String in ["acidfall","quenchbay","shutter","shelterlit"]:
 		var row: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Maps.FOLDER.path_join(id+".json")))
 		var before := FileAccess.get_sha256(Maps.FOLDER.path_join(str(row.based_on)+".play"))
 		var map: Dictionary = Maps.read(id)

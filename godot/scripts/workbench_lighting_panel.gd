@@ -36,6 +36,8 @@ func mount(bench: Control) -> void:
 	values.on = asked
 	var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(FILE)) if FileAccess.file_exists(FILE) else null
 	if saved is Dictionary: take(saved)
+	for argument: String in OS.get_cmdline_user_args():           # --picture=performance, balanced or high
+		if argument.begins_with("--picture="): values.quality = float(maxi(0,["performance","balanced","high"].find(argument.trim_prefix("--picture="))))
 	var box := VBoxContainer.new()
 	add_child(box)
 	var top := HBoxContainer.new()

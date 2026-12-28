@@ -51,9 +51,16 @@ def shutter():
         about='A shutter hangs in a cyan beam. Blast its orange hanger at 1804,573 with radius 4. The warm lamp beyond it stays as it is.',
         lights=[light('projector', 1666, 606, 0, spread=34, reach=460, falloff=.35, soft=.06, strength=2.6, colour='4fe9ff', pattern='grid', name='Cyan projector'),
                 light('spot', 1985, 572, 105, spread=96, reach=150, soft=.45, strength=1.3, colour='ffab5c', name='Warm fill')])
+def shelterlit():
+    return dict(id='shelterlit', based_on='bunker', title='Last Shelter · night watch', view=[1040, 200, 1400, 720], lighting=dict(LIT, ambient=.36, haze=.15),
+        about='The old shelter by its own lamps: daylight down the sinkhole, an emergency strip in the broken cells, water light on the cavern roof.',
+        lights=[light('spot', 1232, 284, 94, spread=26, reach=640, strength=2.0, soft=.6, falloff=.5, colour='cfe0ff', name='Sinkhole daylight'),
+                light('strip', 1478, 492, 90, spread=170, reach=120, length=90, strength=.9, colour='ff4a32', name='Emergency strip', mounted=True),
+                light('projector', 1420, 906, 278, spread=130, reach=320, strength=1.5, soft=.5, colour='5fc8e0', pattern='caustic', scale=1.5, drift=.35, name='Water light'),
+                light('spot', 1668, 622, 80, spread=60, reach=320, strength=1.3, soft=.35, colour='ffc27a', name='Cavern lamp')])
 def main():
     bad = 0
-    for f in (acidfall, quenchbay, shutter):
+    for f in (acidfall, quenchbay, shutter, shelterlit):
         d = f(); text = json.dumps(dict(format='cybersand-exemplar-map-variant', version=1, **d), ensure_ascii=False, separators=(',', ':')).replace(',"', ',\n "')+'\n'; p = R/f"godot/data/exemplar_maps/{d['id']}.json"
         if '--check' in sys.argv: bad |= p.read_text('utf8') != text
         else: p.write_text(text, 'utf8', newline='\n'); print(d['id'], len(text))
