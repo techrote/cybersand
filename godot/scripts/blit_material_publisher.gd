@@ -2,7 +2,7 @@ class_name CyberBlitMaterialPublisher
 extends RefCounted
 
 # Godot 4.7 desktop Compatibility publication. CPU data enters a bounded
-# R8/RG8 array staging pool, then ordered GPU copies update two linear RGBA8 material
+# R8/RG8/RGBA8 array staging pool, then ordered GPU copies update two linear RGBA8 material
 # histories. Ordinary 2D palette/effect sampling remains unchanged. No CPU
 # upload targets a material history, and no draw samples its own output.
 # Main owns the publisher; each public Texture2D owns its drawable and keeps
@@ -322,7 +322,7 @@ func _valid_state() -> bool:
 			or retirement_source not in ["stage","target"] \
 			or staging_pool_policy not in ["eager","reachable"]: return false
 	if extent.x <= 0 or extent.y <= 0 or extent.x >= 16384 or extent.y >= 16384 \
-			or logical_format not in [Image.FORMAT_R8,Image.FORMAT_RG8] \
+			or logical_format not in [Image.FORMAT_R8, Image.FORMAT_RG8, Image.FORMAT_RGBA8] \
 			or channels != (1 if logical_format == Image.FORMAT_R8 else 4 if logical_format == Image.FORMAT_RGBA8 else 2): return false
 	if tile_side < MIN_TILE_SIDE or tile_side > MAX_TILE_SIDE or (tile_side & (tile_side-1)) != 0 \
 			or columns <= 0 or rows <= 0 or columns*rows > MAX_TILES \
@@ -440,7 +440,7 @@ func replace_plane(source: Image, destination: MaterialPlane) -> bool:
 func _finish_metrics() -> void:
 	last_update["tile_assembly_usec"] = last_update.get("atlas_assembly_usec",0)
 	last_update["backend_submit_usec"] = int(last_update.get("staging_upload_usec",0)) + int(last_update.get("gpu_blit_submit_usec",0))
-	last_update["logical_source_format"] = "R8" if channels == 1 else "RG8"
+	last_update["logical_source_format"] = "R8" if channels == 1 else "RGBA8" if channels == 4 else "RG8"
 	last_update["gpu_storage_format"] = "RGBA8_LINEAR"
 	last_update["tile_side"] = tile_side
 	last_update["tile_count"] = columns*rows

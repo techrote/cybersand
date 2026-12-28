@@ -32,7 +32,7 @@ func _host(extent: Vector2i, channels: int, mode: String, seed_value: int = 0) -
 	var host: Control = Main.new()
 	host.world_extent = extent
 	host.render_channels = channels
-	host.render_image_format = Image.FORMAT_R8 if channels == 1 else Image.FORMAT_RG8
+	host.render_image_format = Image.FORMAT_R8 if channels == 1 else Image.FORMAT_RGBA8 if channels == 4 else Image.FORMAT_RG8
 	host.image = Image.create_from_data(extent.x, extent.y, false, host.render_image_format,
 		_pattern(extent, channels, seed_value))
 	host.world_view = TextureRect.new()
@@ -57,7 +57,8 @@ func _pattern(extent: Vector2i, channels: int, seed_value: int) -> PackedByteArr
 	data.resize(extent.x * extent.y * channels)
 	for pixel: int in range(extent.x * extent.y):
 		data[pixel * channels] = (pixel * 19 + seed_value) % 132
-		if channels == 2: data[pixel * channels + 1] = (pixel * 23 + seed_value) % 256
+		if channels >= 2: data[pixel * channels + 1] = (pixel * 23 + seed_value) % 256
+		if channels == 4 and data[pixel * channels] != 0: data[pixel * channels + 3] = 255
 	return data
 
 
@@ -76,7 +77,7 @@ func _patch(host: Control, area: Rect2i, value: int, condition: int, label: Stri
 	var old: PackedByteArray = host.image.get_data()
 	var expected: Image = host.image.duplicate()
 	var patch := Image.create(area.size.x, area.size.y, false, host.render_image_format)
-	patch.fill(Color(float(value) / 255.0, float(condition) / 255.0, 0.0, 1.0))
+	patch.fill(Color8(value & 255, condition, value >> 8, 0 if value == 0 else 255))
 	expected.blit_rect(patch, Rect2i(Vector2i.ZERO, area.size), area.position)
 	var metadata := PackedInt32Array([area.position.x, area.position.y, area.size.x, area.size.y,
 		0, area.size.x * host.render_channels])
@@ -281,6 +282,21 @@ func _history_and_fallback(channels: int) -> void:
 	_patch(host, Rect2i(128, 70, 1, 1), 6, 255, "edit after World replacement")
 	_release(host)
 	histories_completed += 1
+
+
+func _wide_publication_contract() -> void:
+	var host := _host(Vector2i(73,65),4,"blit")
+	check(host.material_publication_status().backend == "blit", "wide material pair selects blit")
+	var cell := Rect2i(72,64,1,1)
+	var result := _patch(host,cell,311,137,"wide material at tile edge")
+	check(result.backend == "blit" and result.get("logical_source_format") == "RGBA8",
+		"wide dirty upload retains the qualified backend")
+	check(host.texture.get_image().get_pixelv(cell.position) == Color8(55,137,1,255),
+		"both ID bytes and condition survive the upload")
+	_patch(host,cell,0,0,"erase wide material")
+	check(host.texture.get_image().get_pixelv(cell.position) == Color8(0,0,0,0),
+		"erased material restores the empty sentinel")
+	_release(host)
 
 
 func _owner_and_format_contract(channels: int) -> void:
@@ -1012,6 +1028,7 @@ func _run() -> void:
 		check(not str(host.material_publication_status().fallback_reason).is_empty(), "fallback explained")
 		_release(host)
 	else:
+		_wide_publication_contract()
 		for channels: int in [1, 2]:
 			_owner_and_format_contract(channels)
 			_direct_update_history_contract(channels)
