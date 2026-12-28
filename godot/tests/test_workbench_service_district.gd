@@ -95,16 +95,29 @@ func rear_pipe() -> bool:
 	await process_frame
 	gen.recipe.select(2)
 	gen.recipe.item_selected.emit(2)
-	stroke([Vector2i(527,275),Vector2i(535,289)],MOUSE_BUTTON_RIGHT)
-	stroke([Vector2i(507,281),Vector2i(568,281),Vector2i(583,310)])
-	if not check(gen.candidate.get("ok",false) and gen._proof.shown and not gen.retain.visible,"Rear pipe preview · "+gen.status.text): return false
-	await process_frame
-	await process_frame
-	await capture("saltline-scripted")
-	if not check(gen.accept(false),"Accept Scripted result · "+gen.status.text): return false
-	var filled: PackedInt32Array = layers.layer_owner.capture_region(plane,area).materials
-	if not check(filled[Patch._index(Vector2i(531,281),area)] == 0 and filled != scene,"Pipe keeps manual hole"): return false
-	if not check(editor.undo() and layers.layer_owner.capture_region(plane,area).materials == scene,"Undo only the Scripted result"): return false
+	var regions: Array = gen._records().get("gen_regions",[]).duplicate(true)
+	var play_regions: Array = ui.applied.gen_regions.duplicate(true)
+	var result := PackedInt32Array()
+	for keep: bool in [false,true]:
+		stroke([Vector2i(527,275),Vector2i(535,289)],MOUSE_BUTTON_RIGHT)
+		stroke([Vector2i(507,281),Vector2i(568,281),Vector2i(583,310)])
+		await process_frame
+		await process_frame
+		if not check(gen.candidate.get("ok",false) and gen._proof.shown and gen.retain.is_visible_in_tree() \
+				and not gen.retain.disabled and not gen.apply_once.disabled,"Rear pipe preview · "+gen.status.text): return false
+		var spec: Dictionary = gen.candidate.spec.duplicate(true)
+		if not check(not spec.locks.is_empty() and layers.layer_owner.capture_region(plane,area).materials==scene,"Preview leaves the layer intact"): return false
+		if not keep: await capture("saltline-scripted")
+		if not check(gen.accept(keep),"Accept Scripted pipe · "+gen.status.text): return false
+		var filled: PackedInt32Array = layers.layer_owner.capture_region(plane,area).materials
+		if not check(filled[Patch._index(Vector2i(531,281),area)] == 0 and filled != scene,"Pipe keeps manual hole"): return false
+		if not keep: result = filled
+		var wanted: Array = regions + [spec] if keep else regions
+		if not check(result==filled and gen._records().get("gen_regions",[])==wanted and ui.applied.gen_regions==play_regions,
+				"Same pipe, only Keep recipe retains the rear mask and locks"): return false
+		if not check(editor.undo() and layers.layer_owner.capture_region(plane,area).materials == scene \
+				and gen._records().get("gen_regions",[])==regions,"Undo only the Scripted pipe and its recipe"): return false
+		await process_frame
 	if not check(layers.select_layer("play"),"Return to Play"): return false
 	await process_frame
 	return check(before == await readback(area),"Rear edits do not alter Play")
