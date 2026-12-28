@@ -57,7 +57,7 @@ func run() -> void:
 	lut=Appearance.create_texture()
 	lut_image=lut.get_image()
 	program_image=Appearance.create_program_image()
-	program=owner.create_program_texture(program_image)
+	if not bind_program():return
 	direct=target()
 	cached=target()
 	cache.initialize(cached.viewport)
@@ -106,7 +106,7 @@ func run() -> void:
 	require(not cache.active,"arbitrary live flair invalidates only regional reuse")
 	refresh_mask7({"time":7.5},false)
 	await joint_sample("mask7_live_program_flair_direct_fallback")
-	program=owner.create_program_texture(program_image)
+	if not bind_program():return
 	refresh_mask7()
 	await joint_sample("mask7_program_recreated")
 	var labels: Array[String]=[]

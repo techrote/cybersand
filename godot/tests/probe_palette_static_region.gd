@@ -119,6 +119,16 @@ func refresh(settings: Dictionary = {}) -> void:
 	request(settings)
 
 
+func bind_program() -> bool:
+	program=owner.create_program_texture(program_image)
+	if program!=null: return true
+	check(false,"canonical program texture refused at "+str(program_image.get_size()))
+	owner.retire()
+	proof.retire()
+	quit(1)
+	return false
+
+
 func run() -> void:
 	if DisplayServer.get_name()=="headless":quit(2);return
 	hdr_readback.initialize(root)
@@ -131,7 +141,7 @@ func run() -> void:
 	lut=Appearance.create_texture()
 	lut_image=lut.get_image()
 	program_image=Appearance.create_program_image()
-	program=owner.create_program_texture(program_image)
+	if not bind_program():return
 	direct=target()
 	cached=target()
 	cache.initialize(cached.viewport)
@@ -202,7 +212,7 @@ func run() -> void:
 			owner.guard(proof,cached.material,cached.drawable,current,previous,Vector2(RASTER))
 			require(not cache.active and not owner.status().active,"first-draw refusal "+adversary)
 			await sample(adversary+"_direct_fallback")
-			if adversary=="program_flair": program=owner.create_program_texture(program_image)
+			if adversary=="program_flair" and not bind_program():return
 		reset_pair(initial_plane(1))
 		refresh()
 		await sample("R8_reset_reopen")

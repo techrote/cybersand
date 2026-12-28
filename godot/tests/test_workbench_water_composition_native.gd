@@ -161,7 +161,7 @@ func check_palette_fixture() -> void:
 	var exact := int(domain.get("exact_absent_families",0))
 	check(host._palette_domain_policy == "baseline010-compact" and domain.get("active",false)
 		and ((mask == 30 and exact in [30,31] and domain.get("program_construction","") == "compact-v1"
-			and domain.get("program_sha256","") == "75142bf938c29315169fa4a82488b137b82cd5ec8d164f55f48471ad12289ce7")
+			and domain.get("program_sha256","") == "0e0a63eebbeeb6a0898236ec9bb39e720b324eb1b845c3d54924e2286e1ababa")
 			or (mask == 7 and exact == 7)),
 		"actual Main rendering uses the supported Q9 compact-v1 evaluator policy")
 	check(host._palette_domain_owner_supported(),"read-only fixture observation retains Main-owned pre-draw custody")

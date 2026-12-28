@@ -109,6 +109,11 @@ func dependencies() -> void:
 	material.set_shader_parameter("previous_world_texture", previous)
 	material.set_shader_parameter("particle_sources_absent", true)
 	var program := region.create_program_texture(Appearance.create_program_image())
+	if program == null:
+		expect(false, "canonical instruction image was refused")
+		region.retire()
+		proof.retire()
+		return
 	material.set_shader_parameter("material_program_lut", program)
 	var lut := Appearance.create_texture()
 	material.set_shader_parameter("material_lut", lut)

@@ -4,7 +4,7 @@ extends "res://tests/test_palette_material_domain_render.gd"
 # current/previous planes, R8/RG8, three blends and explicit live flair47 cases.
 # Existing686/59/batch2 and conservative338/18 stay separate and unchanged.
 const CONSERVATIVE_POLICY := "baseline010-compact"
-const COMPACT_SHA256 := "75142bf938c29315169fa4a82488b137b82cd5ec8d164f55f48471ad12289ce7"
+const COMPACT_SHA256 := "0e0a63eebbeeb6a0898236ec9bb39e720b324eb1b845c3d54924e2286e1ababa"
 
 func run() -> void:
 	if DisplayServer.get_name() == "headless":
