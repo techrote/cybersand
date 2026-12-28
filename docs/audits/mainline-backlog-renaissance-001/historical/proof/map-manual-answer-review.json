@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "reviewed_published_source": "5443ff2ae41f80a55c92bc7dbd1dd63f9f9407c1",
+  "review_method": "Manual expected-fact and source-section review, with direct actual accepted-main source checks for scheduler, exhibit roster/mechanism completion, image/render tests, recipe identity and Windows inventory. This is not a generated-answer evaluation or a lexical-hit acceptance gate.",
+  "corrections_required": [
+    {
+      "path": "docs/operations/map-authoring-native-layers-and-programmes.md",
+      "source": "5443ff2ae41f80a55c92bc7dbd1dd63f9f9407c1",
+      "from": "A `test_<map>_render.gd` suffix marks a graphical case. The\n[Windows harness](../../tools/ci/run_windows_godot_regressions.py) executes\napplicable headless cases and explicitly excludes display-dependent cases.\nKeep tests within the current 180-second case deadline or address a measured\nneed through the established validation workflow.",
+      "to": "A `test_<map>_render.gd` suffix marks a graphical case. The\n[Windows harness](../../tools/ci/run_windows_godot_regressions.py) executes\napplicable headless cases and explicitly registered Architecture/Batch graphical\ncases; its source-derived inventory records other rendered cases as outside that\nplatform's scope. Preserve those distinctions when registering a new map case.\nRead each resulting `Case.timeout` from `discover_cases()` and the shared\n[execution policy](../../tools/ci/execution_policy.py), including the original\nfixture, diagnostic and retirement allowances. Preserve the existing case\nbudget; address a measured additional need through the established validation\nworkflow rather than inheriting a historical fixed deadline."
+    },
+    {
+      "path": "docs/operations/map-authoring-validation-and-acceptance.md",
+      "source": "5443ff2ae41f80a55c92bc7dbd1dd63f9f9407c1",
+      "from": "That [runner](../../tools/ci/run_windows_godot_regressions.py) verifies the\ncheckout/runtime inputs and executes applicable headless cases, recording\n`windows-execution.json`. Windows cross-compilation, Windows headless execution,\nLinux software-rendered pixels, browser execution and target-GPU performance\nremain separate evidence scopes.",
+      "to": "That [runner](../../tools/ci/run_windows_godot_regressions.py) verifies the\ncheckout/runtime inputs and executes applicable headless and registered\nArchitecture/Batch graphical cases, recording the actual case inventory in\n`windows-execution.json`. Other rendered cases remain explicitly outside its\nWindows scope. Windows cross-compilation, Windows headless execution, Windows\ngraphical execution, Linux software-rendered pixels, browser execution and\ntarget-GPU performance remain separate evidence scopes."
+    }
+  ],
+  "records": [
+    {
+      "id": "MAPGUIDE01",
+      "sections": [
+        "map-authoring-walkthrough.md#1-establish-the-brief-and-source",
+        "#11-use-the-agent-work-packet",
+        "#12-recognize-the-finish-line"
+      ],
+      "finding": "Brief, native extent, platform, authority, deliverable endpoint, staged composition and work-packet obligations are explicit. Deepworks dimensions and qualification are reference-specific; no inferred merge permission."
+    },
+    {
+      "id": "MAPGUIDE02",
+      "sections": [
+        "map-authoring-design-and-materials.md#reserve-routes-seams-and-viewing-openings-first",
+        "#build-visual-detail-at-several-scales"
+      ],
+      "finding": "Shared-world reciprocal passage planning, final native-cell checks and rendered seams are separate. Main deepworks_map composes architecture/exhibits before final circulation; visual doorway alone does not establish traversal."
+    },
+    {
+      "id": "MAPGUIDE03",
+      "sections": [
+        "map-authoring-design-and-materials.md#choose-materials-by-role-and-actual-behavior"
+      ],
+      "finding": "Role selection and native catalogue authority are explicit. All 51 MAT-002 materials describe the Deepworks reference brief, not all current materials or mandatory new-map scope. Product/reaction qualification cannot come from fallback static appearance."
+    },
+    {
+      "id": "MAPGUIDE04",
+      "sections": [
+        "map-authoring-native-layers-and-programmes.md#choose-the-existing-integration-seams",
+        "#install-the-worlds-through-their-owner",
+        "#register-independent-checks-and-hand-off"
+      ],
+      "finding": "Fixed 1024-square/sixteen-district/256-square assumptions are named; independent axis support does not waive programme validation. New content identity, consumed launch argument/F2 ownership and independent tests are explicit. Manual review identified and corrects stale harness deadline/platform-scope paragraph."
+    },
+    {
+      "id": "MAPGUIDE05",
+      "sections": [
+        "map-authoring-native-layers-and-programmes.md#compose-depth-across-every-district",
+        "#align-the-camera-surfaces-and-input",
+        "map-authoring-design-and-materials.md#review-visual-polish-and-rendered-multilayer-coverage"
+      ],
+      "finding": "Four independent native planes and 30/20/15/0 Hz reference rates remain scoped. Actual rendering/native witnesses, full-district intent and independently admitted cross-plane routes are required; allocation/visual overlap is not native interaction."
+    },
+    {
+      "id": "MAPGUIDE06",
+      "sections": [
+        "map-authoring-native-layers-and-programmes.md#author-bounded-source-and-drain-programmes"
+      ],
+      "finding": "Unique event fields, explicit native-clock bounds, replace-cell footprint, finite/indefinite repeat and Empty drain are stated. Main scheduler continues native ticks with scripts disabled, so enabling does not replay missed opportunities. Product creation must be native, not painted."
+    },
+    {
+      "id": "MAPGUIDE07",
+      "sections": [
+        "map-authoring-validation-and-acceptance.md#require-a-completed-mechanism-oracle-for-every-exhibit",
+        "#the-deepworks-false-pass-and-stone-lessons"
+      ],
+      "finding": "Independent expected roster and positive completed mechanism receipts match actual 16 districts x two native exhibit planes, all 32 identities. Native reaction fixture retains 360 ticks/plane and explicit oracle_completed/oracle_assertions checks; Stone x170 chute preserves below-y143 witness and original material. Old helper false-pass and failure stay adverse evidence."
+    },
+    {
+      "id": "MAPGUIDE08",
+      "sections": [
+        "map-authoring-design-and-materials.md#review-visual-polish-and-rendered-multilayer-coverage",
+        "map-authoring-validation-and-acceptance.md#prove-that-the-composition-is-visible-and-usable"
+      ],
+      "finding": "Actual frozen-image visibility toggle/restoration, each district's nonempty effects and rear/far native witness, HUD usable area, input ownership and human composition are distinct obligations. Headless execution is explicitly insufficient for visual acceptance."
+    },
+    {
+      "id": "MAPGUIDE09",
+      "sections": [
+        "map-authoring-validation-and-acceptance.md#capture-reproducible-review-images"
+      ],
+      "finding": "18/34 reference captures, 2048 atlas of 1024 world, exact 512 crops and 240 manual ticks per dynamic plane are explicit. Recipe hash covers layer definitions/events, not all scripts/runtime. Caller revision text is not independent source proof; runtime/source manifests remain separate."
+    },
+    {
+      "id": "MAPGUIDE10",
+      "sections": [
+        "map-authoring-validation-and-acceptance.md#complete-documentation-retrieval-and-hosted-acceptance",
+        "#hand-off-a-concrete-acceptance-record",
+        "map-authoring-walkthrough.md#10-publish-a-reproducible-handoff"
+      ],
+      "finding": "Actual complete hosted population and source-specific platform scopes are required. Frozen questions stay unchanged; current routes/challenges are additive. BM25 successful exit/ranking is not an answer correctness, embedding quality or runtime truth claim. Windows description clarified to include only registered graphical scope."
+    }
+  ],
+  "remaining": "Corrected source completed full Documentation/materialized provenance and original plus focused retrieval; explicit owner editorial/software admission remains. Original historical artifact retention remains before donor closure.",
+  "corrected_blob_identities": [
+    {
+      "path": "docs/operations/map-authoring-native-layers-and-programmes.md",
+      "blob": "7ed1e24b39fc2c42691aae8f8033125bd7b1c99b"
+    },
+    {
+      "path": "docs/operations/map-authoring-validation-and-acceptance.md",
+      "blob": "d9d2394764a34c560d9fa904e64b58f92b6106dd"
+    }
+  ],
+  "environment_limitation": "Historical: executor transport failed before corrected worktree checks; prepared exact blobs were published without approximate reconstruction. Fresh hosted corrected-source qualification subsequently completed through reviewed overlaycdfa. Earlier outcomes remain historical.",
+  "correction_publication": {
+    "source": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+    "tree": "89f109aacf69ac35720f15437dd41e3b36cbb5e2",
+    "parent": "5443ff2ae41f80a55c92bc7dbd1dd63f9f9407c1",
+    "changed_files": [
+      {
+        "path": "docs/operations/map-authoring-native-layers-and-programmes.md",
+        "blob": "7ed1e24b39fc2c42691aae8f8033125bd7b1c99b",
+        "additions": 8,
+        "deletions": 3
+      },
+      {
+        "path": "docs/operations/map-authoring-validation-and-acceptance.md",
+        "blob": "d9d2394764a34c560d9fa904e64b58f92b6106dd",
+        "additions": 6,
+        "deletions": 4
+      }
+    ],
+    "direct_remote_diff_authenticated": true
+  },
+  "corrected_execution_readback": {
+    "candidate_source": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+    "executed_route": "cdfa657c561ae3687a39c7f1bcbdde4b16cefcc3",
+    "run": 47405209379,
+    "proof": "proof/map-corrected-terminal-qualification.json",
+    "corrected_source_corpus": [
+      {
+        "path": "docs/operations/map-authoring-native-layers-and-programmes.md",
+        "git_blob": "7ed1e24b39fc2c42691aae8f8033125bd7b1c99b",
+        "bytes": 23948,
+        "sha256": "8c1fee08b0a43d65394720d739d77aad6138ec2de76192f9ac67d52ed7f26674",
+        "matches_executed_corpus": true
+      },
+      {
+        "path": "docs/operations/map-authoring-validation-and-acceptance.md",
+        "git_blob": "d9d2394764a34c560d9fa904e64b58f92b6106dd",
+        "bytes": 22196,
+        "sha256": "e9440be7e72b6d804850aca93ca52036a929af6fa5f752b0b4444a12a2c291ae",
+        "matches_executed_corpus": true
+      }
+    ],
+    "answer_sufficiency_limit": "MAPGUIDE10 retrieves the canonical acceptance chapter at rank 3, but that returned chunk ends at the Windows runner introduction before the corrected complete platform paragraph. The source guide contains the reviewed qualifier; a complete answer must follow the linked source or retrieve its next section. Canonical top-five coverage is not complete standalone answer coverage."
+  }
+}

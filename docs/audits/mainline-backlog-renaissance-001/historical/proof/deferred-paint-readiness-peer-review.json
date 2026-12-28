@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "source": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+  "source_blobs": {
+    "godot/tests/test_workbench_deferred_paint.gd": "d1ed84046dbef086c4e9693c0304aa4de1e09508",
+    "godot/scripts/main.gd": "b274659abea984908c585c0859674e6a0b80fe47",
+    "godot/scripts/shared_workbench.gd": "c2adee76f7354c11f67929b321dcf97c5667fa0e"
+  },
+  "campaign": 47396106276,
+  "platform": "Windows",
+  "case": "test_workbench_deferred_paint",
+  "original_receipt": {
+    "raw_log_sha256": "eef487576bc46c27aef568607b72cb919374d6dc8cb13480ce0fa6cd43e5a04f",
+    "reported_seconds": 72.61,
+    "natural_exit": 1,
+    "inner_ready_allowance_seconds": 60,
+    "completed": false,
+    "checks": 2,
+    "outcomes": [],
+    "failures": [
+      "Workbench ready",
+      "all deferred terminal paths actually executed"
+    ]
+  },
+  "status": "SOURCE REVIEW COMPLETE \u2014 original readiness cause unresolved",
+  "observed_scope": "The original case failed readiness before any of the six deferred gesture obligations. No per-predicate state snapshot is present in the original footer/log.",
+  "findings": [
+    "FocusHost replaces the scene script with a direct main.gd subclass, so PersistentAreasMain bootstrap/operation ownership is not a demonstrated blocker.",
+    "No navigation/current_scene predicate is used; the unrelated owner-wrapper current_scene repair is not supported for this failure.",
+    "shared_workbench.setup schedules new_canvas once. Initial installation can refuse synchronously through busy/workbench_apply or asynchronously through native application retirement. Those paths preserve bench.message and host.microscenario_error, while applied may remain empty.",
+    "The existing readiness conjunction requires a real installed, idle Workbench and empty pending native request. Its intended requirement is valid on Q5/current source.",
+    "bench.busy also includes step/flatten/reciprocal/editor work and worker failure; worker paint busy alone cannot explain all readiness terms.",
+    "The original receipt does not establish host slowness, deterministic fixture staleness or an application regression."
+  ],
+  "bounded_next_step_if_reproduced": "B may add failure-only diagnostics of applied-empty, every busy component, worker start/failure, paint busy/generation/revision, pending serial, bench.message, microscenario_error and process-frame/elapsed counts while preserving the original 60-second readiness window and all gesture assertions.",
+  "prohibited_inference": "Do not increase the timeout or attribute the result to host speed without actual evidence.",
+  "implementation_writer": "Specialist B; this C review changes no application or fixture source.",
+  "reviewed_failure_only_diagnostic": {
+    "source": "38ded0fe2be3b9c185cffe4fb59be9f7b5c9787c",
+    "parent": "326c60c916a2f2372d575b870858281c34533123",
+    "status": "PASS source review only",
+    "effect": "Original ready() and60s deadline-first loop retained. Only two initial readiness labels emit one bounded post-deadline dictionary from existing Main/Workbench/editor fields and last consumed immutable snapshot. No readiness re-evaluation or native worker query.",
+    "limits": "Original3313 Windows failure remains unresolved. Later successful Linux execution is separate evidence, not retroactive qualification."
+  }
+}

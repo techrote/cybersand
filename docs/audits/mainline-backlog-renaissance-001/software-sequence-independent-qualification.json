@@ -1,0 +1,156 @@
+{
+  "schema": "software-admission-independent-qualification/v1",
+  "source": "a07c208364654cba196149c3d893895bbfa443a8",
+  "tree": "c1b8bb3ea107f2f4575435f179e5d74092e95ac0",
+  "proposed_software_sequence": "6fdaddea92614f307f403660b88cc4c1e5b4ca1f",
+  "proposed_tree": "54777340653a15870e63256d2180497b2b119f89",
+  "run": 47415643288,
+  "attempt": 1,
+  "job": 145330505172,
+  "status": "PASS",
+  "scope": "Complete original Documentation, original frozen33/challenge165 populations and both additive populations on actual resolved source. Source/corpus readback is separate from manual answer quality.",
+  "all_job_steps_successful": true,
+  "materialized_provenance_actually_executed": true,
+  "materialized_runtime_file_count": 20,
+  "original31_portfolio_controls_executed": true,
+  "all204_actual_corpus_bytes_match_exact_qualified_tree": true,
+  "corpus_manifest_sha256": "9326f486439ab6bac35f9fc2b621665954ca38c2a447e997f215c4f252452739",
+  "evaluator_sha256": "140a52392e3aec787d29fa9a901c29f436621029be561bd87dc6a162fe3c9195",
+  "populations": [
+    {
+      "name": "map-authoring",
+      "artifact": 15885134418,
+      "fixture_sha256": "791559a6badb507556e1ba49f565c25d721018cd50b204123d8c4e3935fced59",
+      "questions": 10,
+      "summary": {
+        "questions": 10,
+        "canonical_hit_at_1": 8,
+        "canonical_hit_at_k": 10,
+        "mrr_at_k": 0.8833,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "result_sha256": "bb05b5d38b34731d6e28bb40f0c719334ff452ab5020d7d46aab4766587855f9"
+    },
+    {
+      "name": "backlog-register",
+      "artifact": 15884917487,
+      "fixture_sha256": "c5a11c1a1415ddf882e6e73b38207fdad9f3b23eaf9e8db038e5d68e5feaaa40",
+      "questions": 5,
+      "summary": {
+        "questions": 5,
+        "canonical_hit_at_1": 5,
+        "canonical_hit_at_k": 5,
+        "mrr_at_k": 1.0,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "result_sha256": "4a90f991e47bb8268ccdc91a42f6782c3874259619319309f4259968c9574ab6"
+    },
+    {
+      "name": "frozen",
+      "artifact": 15884737586,
+      "fixture_sha256": "e056df8e611a01efa341835d5d958391fd64b0295e17bbd7b221b7a5f783dae7",
+      "questions": 33,
+      "summary": {
+        "questions": 33,
+        "canonical_hit_at_1": 19,
+        "canonical_hit_at_k": 31,
+        "mrr_at_k": 0.7222,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "result_sha256": "7fab239ccd291c9ac6211ae8eab4459788c3e2fc655ed5bf294a1b2a38fdf717"
+    },
+    {
+      "name": "challenges",
+      "artifact": 15884737586,
+      "fixture_sha256": "6776377c7e2cbed33c7785e77d6d8372dfba233dd94f70867b64c09836d51e70",
+      "questions": 165,
+      "summary": {
+        "questions": 165,
+        "canonical_hit_at_1": 127,
+        "canonical_hit_at_k": 163,
+        "mrr_at_k": 0.8642,
+        "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+      },
+      "result_sha256": "81f226c8885a7456ee78ac034b6228e52e037c10649841a3d8fbd1dbeceffdf5"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15885134418,
+      "name": "backlog-map-retrieval-a07c208364654cba196149c3d893895bbfa443a8-47415643288-1",
+      "size": 93818,
+      "sha256": "b1212be832f2c1f8058da9e860895edbc0b0a63df1c9258e0b35d4c0368e5a16",
+      "zip_crc": "passed",
+      "members": [
+        "inputs.sha256",
+        "map-authoring.contexts.md",
+        "map-authoring.json",
+        "source-commit.txt",
+        "source-tree.txt"
+      ]
+    },
+    {
+      "id": 15884921903,
+      "name": "ci-workflow-inventory-47415643288-1",
+      "size": 31189,
+      "sha256": "291df1ccf42d893dc538cc5d6cd7c0e43a41d55f4de84c8c5b5d426f6a156911",
+      "zip_crc": "passed",
+      "members": [
+        "ci-workflow-inventory.json"
+      ]
+    },
+    {
+      "id": 15884917487,
+      "name": "backlog-portfolio-retrieval-a07c208364654cba196149c3d893895bbfa443a8-47415643288-1",
+      "size": 32313,
+      "sha256": "23789aea0b5f51a311028b408a82c172f9fab91c92310a7a13a45b1e0762e496",
+      "zip_crc": "passed",
+      "members": [
+        "backlog-register.contexts.md",
+        "backlog-register.json",
+        "inputs.sha256",
+        "source-commit.txt",
+        "source-tree.txt"
+      ]
+    },
+    {
+      "id": 15884737586,
+      "name": "retrieval-47415643288",
+      "size": 1497908,
+      "sha256": "4668af736d01a23e34c2ffc29da08efed479ed75cab0872d763a92152262a8af",
+      "zip_crc": "passed",
+      "members": [
+        "challenges.contexts.md",
+        "frozen.contexts.md",
+        "challenges.json",
+        "frozen.json"
+      ]
+    },
+    {
+      "id": 15884582855,
+      "name": "material-catalogue-parity-47415643288-1",
+      "size": 9387,
+      "sha256": "1a6c031624cc0d6d8ed0bb203e14e67ceb1cc168b5e6488dc8dff93b0accc138",
+      "zip_crc": "passed",
+      "members": [
+        "native-parity.json"
+      ]
+    },
+    {
+      "id": 15883512867,
+      "name": "soliding-build-inventory-47415643288-1",
+      "size": 1412,
+      "sha256": "28b2befd65a67bdf841499ffec25203e9ad7049d6c9939306c6eacc2a5b048b6",
+      "zip_crc": "passed",
+      "members": [
+        "soliding-build-inventory.json"
+      ]
+    }
+  ],
+  "original_job_log_sha256": "0f8be759046a2e367061741b68339c22324a0d757ca9ea7bf017942417e5e736",
+  "limits": [
+    "No mainline merge or owner decision is inferred.",
+    "The full original scientific/application gate scope remains with its original execution; only protected unchanged inputs can reuse that evidence.",
+    "Canonical retrieval rank is not factual answer sufficiency; map question10 still requires its linked full Windows paragraph."
+  ]
+}

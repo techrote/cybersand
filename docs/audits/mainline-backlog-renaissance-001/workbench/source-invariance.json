@@ -1,0 +1,148 @@
+{
+  "sources": {
+    "accepted_main": {
+      "commit": "7b991938a2b66e3d82e062873eac654eada02282",
+      "tree": "0b031d490a90845bc3b0fa5c71f26d0eb70d3ec3"
+    },
+    "q5": {
+      "commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+      "tree": "589eb82b62f8311a7cb20312a06f3c73a5f9b517"
+    },
+    "delivered": {
+      "commit": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "tree": "de6c5f9b68b389ebe9f488ddd98cfec533727d88"
+    },
+    "session_reconciliation": {
+      "commit": "5335999e9bc3f0edfa4573ff3da0710d40e16158",
+      "tree": "de61b17d97ec5b33ce9ecc602582e66d2d6ca0e3"
+    }
+  },
+  "q5_to_delivered_changed_paths": [
+    "docs/audits/workbench-production-completion-002/INTEGRATION-HANDOVER.md",
+    "docs/audits/workbench-production-completion-002/README.md",
+    "docs/audits/workbench-production-completion-002/admission-register.md",
+    "docs/audits/workbench-production-completion-002/application-compatibility.md",
+    "docs/audits/workbench-production-completion-002/creative-workflow-completion.md",
+    "docs/audits/workbench-production-completion-002/cumulative-qualification.json",
+    "docs/audits/workbench-production-completion-002/ergonomics-review.md",
+    "docs/audits/workbench-production-completion-002/evidence/ab-replay-ledger.json",
+    "docs/audits/workbench-production-completion-002/evidence/adjacent-final-pr-recheck.json",
+    "docs/audits/workbench-production-completion-002/evidence/adjacent-head-review-b.json",
+    "docs/audits/workbench-production-completion-002/evidence/companion-input-restoration.json",
+    "docs/audits/workbench-production-completion-002/evidence/core-q3-windows-creative-replay.json",
+    "docs/audits/workbench-production-completion-002/evidence/q4-linux-creative-replay.json",
+    "docs/audits/workbench-production-completion-002/evidence/q4-windows-creative-replay.json",
+    "docs/audits/workbench-production-completion-002/evidence/q5-command-inventory.json",
+    "docs/audits/workbench-production-completion-002/evidence/q5-independent-download-receipt.json",
+    "docs/audits/workbench-production-completion-002/evidence/q5-installed-creative-gallery-review.json",
+    "docs/audits/workbench-production-completion-002/evidence/q5-linux-creative-gallery-replay.json",
+    "docs/audits/workbench-production-completion-002/evidence/q5-local-cumulative-retirement.json",
+    "docs/audits/workbench-production-completion-002/evidence/q5-package-source-runtime-review.json",
+    "docs/audits/workbench-production-completion-002/evidence/q5-packaging-input-reuse-observation.json",
+    "docs/audits/workbench-production-completion-002/evidence/q5-windows-source-gallery-review.json",
+    "docs/audits/workbench-production-completion-002/evidence/reconstructed-lfs-cross-platform-replay.json",
+    "docs/audits/workbench-production-completion-002/git-publication-map.json",
+    "docs/audits/workbench-production-completion-002/maintenance-adoption.md",
+    "docs/audits/workbench-production-completion-002/netgraph-continuous-qualification.json",
+    "docs/audits/workbench-production-completion-002/netgraph-continuous-qualification.md",
+    "docs/audits/workbench-production-completion-002/netgraph-measurements.json",
+    "docs/audits/workbench-production-completion-002/netgraph-model-hosted-qualification.md",
+    "docs/audits/workbench-production-completion-002/netgraph-performance.md",
+    "docs/audits/workbench-production-completion-002/netgraph-windows-results-table.json",
+    "docs/audits/workbench-production-completion-002/netgraph-windows-results-table.md",
+    "docs/audits/workbench-production-completion-002/netgraph-windows-successor-qualification.md",
+    "docs/audits/workbench-production-completion-002/owner-evaluator.md",
+    "docs/audits/workbench-production-completion-002/persistence-qualification.md",
+    "docs/audits/workbench-production-completion-002/response-retirement-fixture-correction.md",
+    "docs/audits/workbench-production-completion-002/response-retirement-paired-qualification.json",
+    "docs/audits/workbench-production-completion-002/response-retirement-paired-qualification.md",
+    "docs/audits/workbench-production-completion-002/response-retirement-qualification.md",
+    "docs/audits/workbench-production-completion-002/runtime-custody.json",
+    "docs/audits/workbench-production-completion-002/source-custody.json"
+  ],
+  "all_q5_to_delivered_paths_audit_only": true,
+  "scope_trees": {
+    "native": {
+      "accepted_main": "dd78f7d9d61f297157875f7a6909d4402066336d",
+      "q5": "dd78f7d9d61f297157875f7a6909d4402066336d",
+      "delivered": "dd78f7d9d61f297157875f7a6909d4402066336d",
+      "session_reconciliation": "dd78f7d9d61f297157875f7a6909d4402066336d"
+    },
+    "godot/addons": {
+      "accepted_main": "4d3eed239f3c92df39d7873984c56eaf87f5cbba",
+      "q5": "4d3eed239f3c92df39d7873984c56eaf87f5cbba",
+      "delivered": "4d3eed239f3c92df39d7873984c56eaf87f5cbba",
+      "session_reconciliation": "4d3eed239f3c92df39d7873984c56eaf87f5cbba"
+    },
+    "third_party": {
+      "accepted_main": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "q5": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "delivered": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "session_reconciliation": "0cfbe984989521f5d690ddabb6045d6f332e03fc"
+    },
+    "godot/scripts": {
+      "accepted_main": "e06d566b849226e705684ba1de9e3a97a6a9d9a1",
+      "q5": "922a97c118426d1a539286d0983b413239016ed0",
+      "delivered": "922a97c118426d1a539286d0983b413239016ed0",
+      "session_reconciliation": "a6c55069145441bad319c4773f78bad15eb4c509"
+    },
+    "godot/tests": {
+      "accepted_main": "fd5414e528658f3d334c151f5cd6edd63434c28b",
+      "q5": "24a4126dcbe5aa8a6bac1ae2c640c30c9a7bc898",
+      "delivered": "24a4126dcbe5aa8a6bac1ae2c640c30c9a7bc898",
+      "session_reconciliation": "a0f61e40ec38ef47483e10e88115372cfed546f0"
+    },
+    "tools": {
+      "accepted_main": "c96266211aa94852023ef0f5c6596c45d9365f65",
+      "q5": "1e55d8c6f438cb3063fe92243218d4777a4cf4ad",
+      "delivered": "1e55d8c6f438cb3063fe92243218d4777a4cf4ad",
+      "session_reconciliation": "7432b51b9511ea41323b2ebd7a655a4ed8770c17"
+    },
+    ".github/workflows": {
+      "accepted_main": "d454776dd85b60f1a628782c0cc3ac9ebb93137f",
+      "q5": "d4967625fbb8eddcab64a66801a2b5a273719163",
+      "delivered": "d4967625fbb8eddcab64a66801a2b5a273719163",
+      "session_reconciliation": "7e89f2c674cf83e5a008cd6be47c87a26abbe300"
+    }
+  },
+  "scope": "Exact Git source/input invariance; does not claim successor execution or physical acceptance.",
+  "new_checkpoints": {
+    "reconciled_application": {
+      "source_commit": "5335999e9bc3f0edfa4573ff3da0710d40e16158",
+      "source_tree": "de61b17d97ec5b33ce9ecc602582e66d2d6ca0e3",
+      "parents": [
+        "53aa4e41d117b46f4921f7ec15a15c13b55eaf15"
+      ]
+    },
+    "budget_custody_correction": {
+      "source_commit": "4071623aee356cb65a58776735ee4491c8f4b227",
+      "source_tree": "0515aec7a514608b7ed4ca1d30e4126b2ebc600a",
+      "parents": [
+        "5335999e9bc3f0edfa4573ff3da0710d40e16158"
+      ]
+    },
+    "ci_session_workbench_local_integration": {
+      "source_commit": "340bd596d369f1e4c8ab279a6374c424d835d2fd",
+      "source_tree": "bab05dae0a07a8aa0a1af057a5a357819299ed04",
+      "parents": [
+        "762ed53e8376dc8e9da8e1bbdf87f820b33a8499",
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a"
+      ]
+    }
+  },
+  "ci_merge_application_native_dependency_changes": [],
+  "ci_merge_application_native_dependency_invariant": true,
+  "published_successor": {
+    "pr": 913,
+    "source_commit": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+    "source_tree": "bab05dae0a07a8aa0a1af057a5a357819299ed04",
+    "local_tree_equivalent_source": "340bd596d369f1e4c8ab279a6374c424d835d2fd",
+    "full_tree_equal": true,
+    "parents": [
+      "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "7cb82d770067b6d2995d2aebfd78248a102b9b19",
+      "ef21476c230d19fe900cec103e13ecbc981e5f1a"
+    ],
+    "publication_note": "Git data publication preserves complete source tree and the three original donor parents. Local corrective history remains in the preserved local source checkpoint; local observations retain their original SHA."
+  }
+}

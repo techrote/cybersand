@@ -1,0 +1,30 @@
+{
+  "pr": 700,
+  "title": "SWARM-005 Draft/HOLD \u2014 register V3 owner guide in documentation corpus",
+  "head": "580ff82f285b7aeda8fb4a2a0d034425f0d0401d",
+  "head_tree": "458b9a9424e85aa670a0b6c43180c9ae77b20f72",
+  "base": "8ec6d3c62197f3ef4088d79e4aa2910f5eaa36f7",
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "ancestor_of_main": true,
+  "base_ancestor_of_head": true,
+  "changed_paths": [
+    {
+      "path": "docs/reference/retrieval-corpus.json",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ec0c47707088497a7182235616cbbfe4199cdcbd"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c8df58ca0ccbd94530002253b3473959ca15d79c"
+      },
+      "state": "changed_in_main"
+    }
+  ],
+  "state_counts": {
+    "changed_in_main": 1
+  },
+  "scope": "Complete current head vs recorded PR base tree delta. Metadata equality includes mode/type/blob; semantic inclusion requires separate review."
+}

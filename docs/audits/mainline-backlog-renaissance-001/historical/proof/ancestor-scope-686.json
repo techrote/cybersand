@@ -1,0 +1,297 @@
+{
+  "pr": 686,
+  "title": "[DRAFT / HOLD] GENTEK-SWARM-003 \u2014 reconstructed resilience and bounded contact retention",
+  "head": "cd0de74b83a66b5408668f81c82d854db45479ce",
+  "head_tree": "8692c87be00ecbfd5f422a1595529a526cb2891f",
+  "base": "5bf7b4b90616130577744e39c9fbc9c0376c52b2",
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "ancestor_of_main": true,
+  "base_ancestor_of_head": true,
+  "changed_paths": [
+    {
+      "path": "native/experiments/gentek_swarm/CONTINUATION-PLAN.md",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ce5f1c7f448ccef49448f89c341851b57febe081"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ce5f1c7f448ccef49448f89c341851b57febe081"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/Makefile",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "48288df18a00d0b581c13d8986997124875da60f"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "48288df18a00d0b581c13d8986997124875da60f"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/README.md",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1ca665e734e8d8b3c93bd6e8fab6175b59b7d52f"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1ca665e734e8d8b3c93bd6e8fab6175b59b7d52f"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/SELECTION-CONTINUATION.json",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b8ef0eaad67a887ca5a12d0f1505ea9b48223f65"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b8ef0eaad67a887ca5a12d0f1505ea9b48223f65"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/SWARM-003-CONTINUATION.md",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "dd06590102973dd0e11496adbd8819a447723384"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "dd06590102973dd0e11496adbd8819a447723384"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/admission_resilience_tests.cpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8b9a95774f44a1ca40be448832421bc8b82f7478"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8b9a95774f44a1ca40be448832421bc8b82f7478"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/io.cpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "724d0cfe0de8c5fc736792112826e66b2a7c881b"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "724d0cfe0de8c5fc736792112826e66b2a7c881b"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/mosaic.cpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1c8a8951ead729494d7228de4295a95e3a8928b7"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "00000da9f1ece81958438de6f074ffd13e541869"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/mosaic_admission.cpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d998e54bd86c8b7fa8cb290ee95677c3e5614097"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d998e54bd86c8b7fa8cb290ee95677c3e5614097"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/mosaic_admission.hpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5e4dda141827a653012b605d62784bac11894643"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5e4dda141827a653012b605d62784bac11894643"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/negotiated.cpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "199f7c6feaad39e828ec69f447ae52fdbe528e5f"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "199f7c6feaad39e828ec69f447ae52fdbe528e5f"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/resilience.hpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "dc9eb9c50dd1b84b9ec401cd4328f5417edc5299"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "dc9eb9c50dd1b84b9ec401cd4328f5417edc5299"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/resilience_gallery.py",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c374fc6b2a4ed211952b13ad05d1f3bab982b1cc"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c374fc6b2a4ed211952b13ad05d1f3bab982b1cc"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/resilience_main.cpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b4f768be0e856de88097eafb9e4bec5cbb57328b"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b4f768be0e856de88097eafb9e4bec5cbb57328b"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/resilience_solver.cpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3a38c2624c1b5c20ed0d200b2347b781f01a5375"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3a38c2624c1b5c20ed0d200b2347b781f01a5375"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/resilience_solver.hpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c38d11850556912164b878021b0129b17e36387d"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c38d11850556912164b878021b0129b17e36387d"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/resilience_solver_tests.cpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8e5df7af723e7278c77c1b06d6a940cab6c34868"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8e5df7af723e7278c77c1b06d6a940cab6c34868"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/resilience_tests.cpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "12a6a2602a45502e2d58df35fc601b6513cc0d5d"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "12a6a2602a45502e2d58df35fc601b6513cc0d5d"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/run_resilience.py",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ee671e96e455e87edac83649edf13f1557cf4ca5"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ee671e96e455e87edac83649edf13f1557cf4ca5"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/test_resilience_runner.py",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "80444e63f1a4051f5a33c0aa0362b4e7174b2b7d"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "80444e63f1a4051f5a33c0aa0362b4e7174b2b7d"
+      },
+      "state": "exact_retained"
+    }
+  ],
+  "state_counts": {
+    "exact_retained": 19,
+    "changed_in_main": 1
+  },
+  "scope": "Complete current head vs recorded PR base tree delta. Metadata equality includes mode/type/blob; semantic inclusion requires separate review."
+}

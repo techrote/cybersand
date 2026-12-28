@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-04T18:29:38.518939+00:00",
+  "reviews": [
+    {
+      "number": 701,
+      "head": "2cf96371a00192c72bfcda1cb3dacea44cb00d42",
+      "classification": "TARGETED CORRECTION REQUIRED",
+      "confidence": "medium",
+      "review_scope": "source-inspected",
+      "classification_reason": "Unique ordinary exact-main friend package convenience remains absent. Donor source assumes one first page of runs/artifacts and latest-attempt artifact naming; it predates accepted retained-producer retry custody. Its extraction check copies staging files before upload and does not independently download the immutable archive. Current Q5/session evaluators are stronger candidate-specific deliveries, not proof that this distinct exact-main convenience is superseded.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/CI-HISTORICAL-RECOVERY.md",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-source-register.json",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-run-authentication.json"
+      ],
+      "programme": "CI and developer infrastructure",
+      "programme_basis": "Complete donor write set, current protected source and original qualification obligations inspected",
+      "principal_predecessor": null,
+      "principal_successor": null,
+      "latest_meaningful_implementation_source": "2cf96371a00192c72bfcda1cb3dacea44cb00d42",
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Historical source inspected; no current-source qualification or original executed source independently established in this mission.",
+      "known_blockers": [
+        "Current-source artifact selection and retry reconciliation unqualified.",
+        "Independent immutable archive readback absent.",
+        "Current application lifecycle/portable package qualification absent."
+      ],
+      "qualification": [],
+      "active_ownership": "No current experiment owner established from metadata; archival remains an explicit owner decision.",
+      "retirement": null
+    },
+    {
+      "number": 708,
+      "head": "11e23b392b63dfb15ea0916c90ca8d9361d3406b",
+      "classification": "PARTIALLY INCORPORATED",
+      "confidence": "medium",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Accepted main already runs documentation/runtime-provenance checks before native documentation compilation, but the old selective acquisition/shared-engine producer and explicit Gentek publication-request workflow are not present as equivalent source. The original fast contract workflow passed; it did not execute matched performance, full application or Windows behaviour.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/CI-HISTORICAL-RECOVERY.md",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-source-register.json",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-run-authentication.json",
+        "https://github.com/techrote/cybersand/blob/ef21476c230d19fe900cec103e13ecbc981e5f1a/docs/audits/ci-qualification-renaissance-001/ci-opt002-original-recovery.json"
+      ],
+      "programme": "CI and developer infrastructure",
+      "programme_basis": "Complete donor write set, current protected source and original qualification obligations inspected",
+      "principal_predecessor": null,
+      "principal_successor": null,
+      "latest_meaningful_implementation_source": "11e23b392b63dfb15ea0916c90ca8d9361d3406b",
+      "latest_meaningful_executed_source": "8973470c9ed9b9ca6f467d0ac193994f91390a56",
+      "evidence_availability": "Current original run/artifact metadata authenticated; source-bound original recovery remains pinned in #877; raw failure logs separately retained.",
+      "known_blockers": [
+        "Current execution-input reconciliation and actual behavioural/transfer-cost qualification required for unique alternatives."
+      ],
+      "qualification": [
+        {
+          "name": "CI-OPT-002 fast contract qualification",
+          "run_id": 44903909709,
+          "source": "11e23b392b63dfb15ea0916c90ca8d9361d3406b",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44903909709",
+          "scope": "Original historical execution; current mission reauthenticated terminal provider identity. Actual tested source or per-arm source is recorded separately."
+        }
+      ],
+      "active_ownership": "No current experiment owner established from metadata; archival remains an explicit owner decision.",
+      "retirement": null
+    },
+    {
+      "number": 718,
+      "head": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+      "classification": "HISTORICAL EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "The seven-family split is absent from main and frozen #877, which retain six Native families and twenty commands. Original qualification source is tree-equal to the PR head. Recovered original campaigns retain all twenty commands; the observed required-result interval was 25 seconds shorter but consumed 298 additional runner-seconds and delayed first ordinary feedback by 209 seconds across different hosts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/CI-HISTORICAL-RECOVERY.md",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-source-register.json",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-run-authentication.json",
+        "https://github.com/techrote/cybersand/blob/ef21476c230d19fe900cec103e13ecbc981e5f1a/docs/audits/ci-qualification-renaissance-001/worldgen-family-separation-recovery.json"
+      ],
+      "programme": "CI and developer infrastructure",
+      "programme_basis": "Complete donor write set, current protected source and original qualification obligations inspected",
+      "principal_predecessor": null,
+      "principal_successor": null,
+      "latest_meaningful_implementation_source": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+      "latest_meaningful_executed_source": "9ae8b2a483d756af18ad21f1d99f529645640f12",
+      "evidence_availability": "Current original run/artifact metadata authenticated; source-bound original recovery remains pinned in #877; raw failure logs separately retained.",
+      "known_blockers": [
+        "No current-source performance admission or named owner selection for the seven-family alternative."
+      ],
+      "qualification": [
+        {
+          "name": "Native C++ validation",
+          "run_id": 44948729271,
+          "source": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44948729271",
+          "scope": "Original historical execution; current mission reauthenticated terminal provider identity. Actual tested source or per-arm source is recorded separately."
+        }
+      ],
+      "active_ownership": "No current experiment owner established from metadata; archival remains an explicit owner decision.",
+      "retirement": null
+    },
+    {
+      "number": 721,
+      "head": "506dfc8c343c5d24fe26e89a9542cf985c52853e",
+      "classification": "HISTORICAL EVIDENCE",
+      "confidence": "medium",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "The cold-build two-long-object ordering remains absent from current main and #877. Main has later accepted worldgen reuse/showcase correctness controls; those do not establish exact adoption of the older scheduling alternative. Original same-worker normal/sanitized profiles preserved exact compiler/test commands and recorded only a combined 1.0576 percent elapsed difference, with the sanitizer/showcase tail dominant.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/CI-HISTORICAL-RECOVERY.md",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-source-register.json",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-run-authentication.json",
+        "https://github.com/techrote/cybersand/blob/ef21476c230d19fe900cec103e13ecbc981e5f1a/docs/audits/ci-qualification-renaissance-001/worldgen-compiler-recovery.json"
+      ],
+      "programme": "CI and developer infrastructure",
+      "programme_basis": "Complete donor write set, current protected source and original qualification obligations inspected",
+      "principal_predecessor": null,
+      "principal_successor": null,
+      "latest_meaningful_implementation_source": "506dfc8c343c5d24fe26e89a9542cf985c52853e",
+      "latest_meaningful_executed_source": "506dfc8c343c5d24fe26e89a9542cf985c52853e",
+      "evidence_availability": "Current original run/artifact metadata authenticated; source-bound original recovery remains pinned in #877; raw failure logs separately retained.",
+      "known_blockers": [
+        "Current graph reconciliation and stronger admitted performance evidence would be required before adopting this alternative."
+      ],
+      "qualification": [
+        {
+          "name": "CI-OPT-003 worldgen same-worker proof",
+          "run_id": 44959131042,
+          "source": "371b9aef07e75cf99e20417884402a22a9ad58da",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44959131042",
+          "scope": "Original historical execution; current mission reauthenticated terminal provider identity. Actual tested source or per-arm source is recorded separately."
+        }
+      ],
+      "active_ownership": "No current experiment owner established from metadata; archival remains an explicit owner decision.",
+      "retirement": null
+    },
+    {
+      "number": 731,
+      "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+      "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Complete two-file scope is the 12/12 experiment and its assertion. #877 deliberately retains 8/8 and recovered the historical result; current API and original log independently confirm the accompanying Documentation scheduling-policy failure. No unique production correctness fix occurs in this donor.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/CI-HISTORICAL-RECOVERY.md",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-source-register.json",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-run-authentication.json",
+        "https://github.com/techrote/cybersand/blob/ef21476c230d19fe900cec103e13ecbc981e5f1a/docs/audits/ci-qualification-renaissance-001/historical-experiment-register.json"
+      ],
+      "programme": "CI and developer infrastructure",
+      "programme_basis": "Complete donor write set, current protected source and original qualification obligations inspected",
+      "principal_predecessor": null,
+      "principal_successor": 877,
+      "latest_meaningful_implementation_source": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+      "latest_meaningful_executed_source": "bfe9d03e6d7b216725919b106fb44ded9e7d29f0",
+      "evidence_availability": "Current original run/artifact metadata authenticated; source-bound original recovery remains pinned in #877; raw failure logs separately retained.",
+      "known_blockers": [
+        "Owner must accept selected #877 strategy and explicitly archive this nonselected performance alternative.",
+        "Original failure and artifact custody must be preserved before archival."
+      ],
+      "qualification": [
+        {
+          "name": "GDExtension build and current Godot regression",
+          "run_id": 44974802645,
+          "source": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802645",
+          "scope": "Original historical execution; current mission reauthenticated terminal provider identity. Actual tested source or per-arm source is recorded separately."
+        },
+        {
+          "name": "Documentation and provenance",
+          "run_id": 44974802604,
+          "source": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+          "conclusion": "failure",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44974802604",
+          "scope": "Original historical execution; current mission reauthenticated terminal provider identity. Actual tested source or per-arm source is recorded separately."
+        }
+      ],
+      "active_ownership": "No current experiment owner established from metadata; archival remains an explicit owner decision.",
+      "retirement": {
+        "successor": 877,
+        "successor_head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+        "proof_kind": "deliberate-nonselection",
+        "relevant_scope": "Two-path 12/12 GDExtension cap change and candidate-specific fail-fast/cap assertion.",
+        "unique_residual_disposition": "Deliberately do not adopt 12/12 or its policy-conflicting assertion. Preserve immutable original source, actual tested merge, successful GDE campaign and failed Documentation log.",
+        "original_failure_evidence": [
+          "https://github.com/techrote/cybersand/actions/runs/44974802604"
+        ],
+        "artifact_retention": "Preserve immutable donor/tested source, original run/attempt/job identities, raw archives and reducer sources listed in ci-historical-custody-register.json; retain failed policy logs separately. Provider availability is not permanent archival custody.",
+        "acceptance_dependency": "Owner accepts frozen #877 at ef21476c230d19fe900cec103e13ecbc981e5f1a (or a separately requalified successor), explicitly chooses historical archival of this unselected alternative, and confirms immutable original source/evidence retention. #877 admission alone does not authorize closure.",
+        "closure_rationale": "Archive the completed nonselected CI experiment as historical evidence after the explicit owner decision. This is deliberate nonselection, not an assertion that production implements the experimental mechanism.",
+        "branch_retention": "RETAIN original branch and all immutable original/qualified commits; no deletion, force-push or history rewriting.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 732,
+      "head": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+      "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Complete three-file scope is a four-shard copy-to-tmpfs experiment. It is not true RAM-first checkout. #877 recovered all original trials and retained PERFORMANCE HOLD; no ordinary source/build/default change is selected.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/CI-HISTORICAL-RECOVERY.md",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-source-register.json",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-run-authentication.json",
+        "https://github.com/techrote/cybersand/blob/ef21476c230d19fe900cec103e13ecbc981e5f1a/docs/audits/ci-qualification-renaissance-001/historical-experiment-register.json"
+      ],
+      "programme": "CI and developer infrastructure",
+      "programme_basis": "Complete donor write set, current protected source and original qualification obligations inspected",
+      "principal_predecessor": null,
+      "principal_successor": 877,
+      "latest_meaningful_implementation_source": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+      "latest_meaningful_executed_source": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+      "evidence_availability": "Current original run/artifact metadata authenticated; source-bound original recovery remains pinned in #877; raw failure logs separately retained.",
+      "known_blockers": [
+        "Owner must accept #877 and explicitly archive the unselected storage experiment.",
+        "Preserve complete original raw trial packets before archival."
+      ],
+      "qualification": [
+        {
+          "name": "CI-RAMDISK-001 four-shard Linux Godot controlled comparison",
+          "run_id": 44976089046,
+          "source": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44976089046",
+          "scope": "Original historical execution; current mission reauthenticated terminal provider identity. Actual tested source or per-arm source is recorded separately."
+        }
+      ],
+      "active_ownership": "No current experiment owner established from metadata; archival remains an explicit owner decision.",
+      "retirement": {
+        "successor": 877,
+        "successor_head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+        "proof_kind": "deliberate-nonselection",
+        "relevant_scope": "Three added experiment files: four Linux shards, same-host stock/copy-to-tmpfs trials and strict aggregate reducer.",
+        "unique_residual_disposition": "Preserve the unique experimental harness and complete original trial evidence on its immutable branch. Do not promote a storage experiment into ordinary CI or relabel it as RAM-first.",
+        "original_failure_evidence": [
+          "No original terminal workflow failure is claimed for this experiment; retain neutral/adverse performance observations and all original trials."
+        ],
+        "artifact_retention": "Preserve immutable donor/tested source, original run/attempt/job identities, raw archives and reducer sources listed in ci-historical-custody-register.json; retain failed policy logs separately. Provider availability is not permanent archival custody.",
+        "acceptance_dependency": "Owner accepts frozen #877 at ef21476c230d19fe900cec103e13ecbc981e5f1a (or a separately requalified successor), explicitly chooses historical archival of this unselected alternative, and confirms immutable original source/evidence retention. #877 admission alone does not authorize closure.",
+        "closure_rationale": "Archive the completed nonselected CI experiment as historical evidence after the explicit owner decision. This is deliberate nonselection, not an assertion that production implements the experimental mechanism.",
+        "branch_retention": "RETAIN original branch and all immutable original/qualified commits; no deletion, force-push or history rewriting.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 733,
+      "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+      "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Complete three-file scope mounts tmpfs before checkout and performs independent paired preparation/runs. Its distinct experiment corrects the earlier copy-to-RAM design, but recovered medians did not establish a benefit. #877 retains PERFORMANCE HOLD and ordinary filesystem behaviour.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/CI-HISTORICAL-RECOVERY.md",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-source-register.json",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-run-authentication.json",
+        "https://github.com/techrote/cybersand/blob/ef21476c230d19fe900cec103e13ecbc981e5f1a/docs/audits/ci-qualification-renaissance-001/historical-experiment-register.json"
+      ],
+      "programme": "CI and developer infrastructure",
+      "programme_basis": "Complete donor write set, current protected source and original qualification obligations inspected",
+      "principal_predecessor": null,
+      "principal_successor": 877,
+      "latest_meaningful_implementation_source": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+      "latest_meaningful_executed_source": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+      "evidence_availability": "Current original run/artifact metadata authenticated; source-bound original recovery remains pinned in #877; raw failure logs separately retained.",
+      "known_blockers": [
+        "Owner must accept #877 and explicitly archive the unselected storage experiment.",
+        "Preserve complete original raw trial packets before archival."
+      ],
+      "qualification": [
+        {
+          "name": "CI-RAMFIRST-002 direct-checkout SSD versus RAM from first runner step",
+          "run_id": 44976706404,
+          "source": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44976706404",
+          "scope": "Original historical execution; current mission reauthenticated terminal provider identity. Actual tested source or per-arm source is recorded separately."
+        }
+      ],
+      "active_ownership": "No current experiment owner established from metadata; archival remains an explicit owner decision.",
+      "retirement": {
+        "successor": 877,
+        "successor_head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+        "proof_kind": "deliberate-nonselection",
+        "relevant_scope": "Three added experiment files: tmpfs mount before independent direct checkouts, paired builds/runs and strict reducer.",
+        "unique_residual_disposition": "Preserve true RAM-first apparatus and original paired source/build/run records as historical evidence, including neutral/adverse performance observations. No production default or test population is imported.",
+        "original_failure_evidence": [
+          "No original terminal workflow failure is claimed for this experiment; retain neutral/adverse performance observations and all original trials."
+        ],
+        "artifact_retention": "Preserve immutable donor/tested source, original run/attempt/job identities, raw archives and reducer sources listed in ci-historical-custody-register.json; retain failed policy logs separately. Provider availability is not permanent archival custody.",
+        "acceptance_dependency": "Owner accepts frozen #877 at ef21476c230d19fe900cec103e13ecbc981e5f1a (or a separately requalified successor), explicitly chooses historical archival of this unselected alternative, and confirms immutable original source/evidence retention. #877 admission alone does not authorize closure.",
+        "closure_rationale": "Archive the completed nonselected CI experiment as historical evidence after the explicit owner decision. This is deliberate nonselection, not an assertion that production implements the experimental mechanism.",
+        "branch_retention": "RETAIN original branch and all immutable original/qualified commits; no deletion, force-push or history rewriting.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 735,
+      "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+      "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Complete five-file scope is the 16/16 cap/policy/test/documentation experiment. The earlier roughly15-minute campaign accompanied a failed policy gate; the corrected source succeeded and took20m22 to workflow update. #877 retains8/8 and includes the separate negative/corrected adjudications.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/CI-HISTORICAL-RECOVERY.md",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-source-register.json",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-run-authentication.json",
+        "https://github.com/techrote/cybersand/blob/ef21476c230d19fe900cec103e13ecbc981e5f1a/docs/audits/ci-qualification-renaissance-001/historical-experiment-register.json"
+      ],
+      "programme": "CI and developer infrastructure",
+      "programme_basis": "Complete donor write set, current protected source and original qualification obligations inspected",
+      "principal_predecessor": null,
+      "principal_successor": 877,
+      "latest_meaningful_implementation_source": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+      "latest_meaningful_executed_source": "8c606a1e440367f2e60fabfe48f137b2831c4c00",
+      "evidence_availability": "Current original run/artifact metadata authenticated; source-bound original recovery remains pinned in #877; raw failure logs separately retained.",
+      "known_blockers": [
+        "Owner must accept #877 and explicitly archive the nonselected higher-cap alternative.",
+        "Preserve both failed and corrected source-bound evidence before archival."
+      ],
+      "qualification": [
+        {
+          "name": "GDExtension build and current Godot regression",
+          "run_id": 44977849960,
+          "source": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977849960",
+          "scope": "Original historical execution; current mission reauthenticated terminal provider identity. Actual tested source or per-arm source is recorded separately."
+        },
+        {
+          "name": "Documentation and provenance",
+          "run_id": 44977850017,
+          "source": "fea11a6061a4ca3ce0c9217bc2e124e2cfb08c24",
+          "conclusion": "failure",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44977850017",
+          "scope": "Original historical execution; current mission reauthenticated terminal provider identity. Actual tested source or per-arm source is recorded separately."
+        },
+        {
+          "name": "GDExtension build and current Godot regression",
+          "run_id": 44984940287,
+          "source": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940287",
+          "scope": "Original historical execution; current mission reauthenticated terminal provider identity. Actual tested source or per-arm source is recorded separately."
+        },
+        {
+          "name": "Documentation and provenance",
+          "run_id": 44984940236,
+          "source": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44984940236",
+          "scope": "Original historical execution; current mission reauthenticated terminal provider identity. Actual tested source or per-arm source is recorded separately."
+        }
+      ],
+      "active_ownership": "No current experiment owner established from metadata; archival remains an explicit owner decision.",
+      "retirement": {
+        "successor": 877,
+        "successor_head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+        "proof_kind": "deliberate-nonselection",
+        "relevant_scope": "Five-path 16/16 GDExtension cap change, narrow policy exception, candidate tests and policy documentation.",
+        "unique_residual_disposition": "Deliberately do not import the higher-cap exception or assertion. Preserve both original failed-policy source fea11a6 and corrected d170da4 source/campaigns; a corrected success does not erase the original failure.",
+        "original_failure_evidence": [
+          "https://github.com/techrote/cybersand/actions/runs/44977850017"
+        ],
+        "artifact_retention": "Preserve immutable donor/tested source, original run/attempt/job identities, raw archives and reducer sources listed in ci-historical-custody-register.json; retain failed policy logs separately. Provider availability is not permanent archival custody.",
+        "acceptance_dependency": "Owner accepts frozen #877 at ef21476c230d19fe900cec103e13ecbc981e5f1a (or a separately requalified successor), explicitly chooses historical archival of this unselected alternative, and confirms immutable original source/evidence retention. #877 admission alone does not authorize closure.",
+        "closure_rationale": "Archive the completed nonselected CI experiment as historical evidence after the explicit owner decision. This is deliberate nonselection, not an assertion that production implements the experimental mechanism.",
+        "branch_retention": "RETAIN original branch and all immutable original/qualified commits; no deletion, force-push or history rewriting.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 739,
+      "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+      "classification": "SUPERSEDED — CONDITIONAL RETIREMENT",
+      "confidence": "high",
+      "review_scope": "semantic-and-obligations-reviewed",
+      "classification_reason": "Complete five-file scope is asymmetric14/18 scheduling and its policy/test/documentation changes. Original campaign succeeded but the historical whole path remained longer despite shorter shard spans; current #877 keeps8/8 and no owner-wide quota claim is inferred.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/CI-HISTORICAL-RECOVERY.md",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-source-register.json",
+        "docs/audits/mainline-backlog-renaissance-001/ci-historical-run-authentication.json",
+        "https://github.com/techrote/cybersand/blob/ef21476c230d19fe900cec103e13ecbc981e5f1a/docs/audits/ci-qualification-renaissance-001/historical-experiment-register.json"
+      ],
+      "programme": "CI and developer infrastructure",
+      "programme_basis": "Complete donor write set, current protected source and original qualification obligations inspected",
+      "principal_predecessor": null,
+      "principal_successor": 877,
+      "latest_meaningful_implementation_source": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+      "latest_meaningful_executed_source": "b1179c12b5cef3a55495b22713738eaad4e2b414",
+      "evidence_availability": "Current original run/artifact metadata authenticated; source-bound original recovery remains pinned in #877; raw failure logs separately retained.",
+      "known_blockers": [
+        "Owner must accept #877 and explicitly archive the nonselected asymmetric-cap alternative.",
+        "Preserve original source and raw artifacts before archival."
+      ],
+      "qualification": [
+        {
+          "name": "GDExtension build and current Godot regression",
+          "run_id": 44989006830,
+          "source": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006830",
+          "scope": "Original historical execution; current mission reauthenticated terminal provider identity. Actual tested source or per-arm source is recorded separately."
+        },
+        {
+          "name": "Documentation and provenance",
+          "run_id": 44989006734,
+          "source": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/44989006734",
+          "scope": "Original historical execution; current mission reauthenticated terminal provider identity. Actual tested source or per-arm source is recorded separately."
+        }
+      ],
+      "active_ownership": "No current experiment owner established from metadata; archival remains an explicit owner decision.",
+      "retirement": {
+        "successor": 877,
+        "successor_head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+        "proof_kind": "deliberate-nonselection",
+        "relevant_scope": "Five-path Linux14/Windows18 cap change, platform-specific 16/18 policy ceilings, candidate tests and documentation.",
+        "unique_residual_disposition": "Deliberately retain ordinary8/8 caps. Preserve asymmetric source, actual tested merge and original job/artifact observations for future evidence use. No unique ordinary correctness fix is lost.",
+        "original_failure_evidence": [
+          "No original terminal workflow failure is claimed for this experiment; retain neutral/adverse performance observations and all original trials."
+        ],
+        "artifact_retention": "Preserve immutable donor/tested source, original run/attempt/job identities, raw archives and reducer sources listed in ci-historical-custody-register.json; retain failed policy logs separately. Provider availability is not permanent archival custody.",
+        "acceptance_dependency": "Owner accepts frozen #877 at ef21476c230d19fe900cec103e13ecbc981e5f1a (or a separately requalified successor), explicitly chooses historical archival of this unselected alternative, and confirms immutable original source/evidence retention. #877 admission alone does not authorize closure.",
+        "closure_rationale": "Archive the completed nonselected CI experiment as historical evidence after the explicit owner decision. This is deliberate nonselection, not an assertion that production implements the experimental mechanism.",
+        "branch_retention": "RETAIN original branch and all immutable original/qualified commits; no deletion, force-push or history rewriting.",
+        "automatic_closure_authorized": false
+      }
+    }
+  ]
+}

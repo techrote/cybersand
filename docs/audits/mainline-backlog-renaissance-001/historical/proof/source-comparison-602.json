@@ -1,0 +1,82 @@
+{
+  "pr": 602,
+  "title": "ENG-LAB-001 Phase A: passive clock telemetry and no-input Workbench benchmark [Draft/HOLD]",
+  "head": "4ae1f82a7ec5c156e3d931af14c543cd53deda6d",
+  "ancestor": false,
+  "merge_base": "278415ff517708b4387362b0d449331451f1476e",
+  "error": null,
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "head_tree": "6b67ed58647631cbe1385639e75eeefd6eccd053",
+  "changed_paths": [
+    {
+      "path": ".github/workflows/eng-lab-passive.yml",
+      "donor": "100644 blob c0506120985507690df38572dd844a23d52554b6",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "docs/README.md",
+      "donor": "100644 blob d32488b75eba673f9463c4059255cb2d8e805891",
+      "main": "100644 blob e385c93652c7025dc52aaab2f2f926ab38eaab08",
+      "merge_base": "100644 blob 2c2bc0bd7921be70aa2283607245714a061d8607",
+      "state": "different"
+    },
+    {
+      "path": "docs/operations/engine-lab-passive-benchmark.md",
+      "donor": "100644 blob b87d822c2300feb64ebbdd5f53ba6464196bcbdb",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/scripts/engine_lab_passive_panel.gd",
+      "donor": "100644 blob 439cdc3366e5ae05748d7026015cffc42823b314",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/scripts/engine_lab_passive_recorder.gd",
+      "donor": "100644 blob 7f48e07dcfa463c8ac1fadec0c39d609d1af1b28",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/scripts/main.gd",
+      "donor": "100644 blob e36be16875c69ab832631aae5b276d5b0d853c5a",
+      "main": "100644 blob 3c1d2afb6afc2585a36e8ba24c325f54051cbccd",
+      "merge_base": "100644 blob d6424c8769348222fb418f8ab3d82995c502afc9",
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/shared_workbench.gd",
+      "donor": "100644 blob 536af079c947b4d410b38d156cbac2fc54f39855",
+      "main": "100644 blob 02bfcaa2d13fd946088ae15f3ba29dc157f2f109",
+      "merge_base": "100644 blob 1ecc53229bfad8fd25e8e55651be83afa3ef4eac",
+      "state": "different"
+    },
+    {
+      "path": "godot/tests/test_engine_lab_passive_mount.gd",
+      "donor": "100644 blob 47af13aede61b754fdbfffe754122d1b5b137ec8",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tests/test_engine_lab_passive_recorder.gd",
+      "donor": "100644 blob 76ad36870cfba26b5e6936e2eb2cdd7fc0597748",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "tools/engine_lab/qualify.py",
+      "donor": "100644 blob dcc5c2094b64e45900f1bf2ff6766e5a25ecf188",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    }
+  ]
+}

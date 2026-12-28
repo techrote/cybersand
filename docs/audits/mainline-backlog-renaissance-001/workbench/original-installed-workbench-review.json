@@ -1,0 +1,159 @@
+{
+  "schema": "original-installed-workbench-review/v1",
+  "source_commit": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+  "source_tree": "bab05dae0a07a8aa0a1af057a5a357819299ed04",
+  "run": 47396106276,
+  "job": 145294480013,
+  "attempt": 1,
+  "workflow_result": "failure",
+  "source_jobs": {
+    "linux": {
+      "id": 145261921375,
+      "conclusion": "success"
+    },
+    "windows": {
+      "id": 145261920914,
+      "conclusion": "success"
+    }
+  },
+  "evidence_artifact": {
+    "id": 15883148976,
+    "bytes": 35946299,
+    "sha256": "5d0c55f9d20aa3cef68bf147ca9b5be60afe5c7f6c670df6c1f512b4cbcb5129",
+    "crc": "passed",
+    "entry_count": 1739,
+    "unique_names": true
+  },
+  "installed_archive_transfer": {
+    "actual_archive_sha256": "937d1f04f5c29b5c8e90c9e300f2f9af926a965d736d15a573442fcf5a4bcec3",
+    "artifact_id": "15878708264",
+    "producer": {
+      "producer": {
+        "run_id": "47396106276",
+        "repository": "techrote/cybersand",
+        "run_attempt": "1",
+        "job": "windows-source"
+      },
+      "schema": "workbench-production-002-producer-v1",
+      "archive_sha256": "937d1f04f5c29b5c8e90c9e300f2f9af926a965d736d15a573442fcf5a4bcec3",
+      "archive_bytes": 99485437,
+      "source_commit": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+      "source_tree": "bab05dae0a07a8aa0a1af057a5a357819299ed04"
+    },
+    "schema": "workbench-production-002-independent-transfer-v1",
+    "consumer": {
+      "job": "extracted-windows",
+      "run_attempt": "1",
+      "run_id": "47396106276"
+    },
+    "actual_archive_bytes": 99485437
+  },
+  "immutable_files_verified_by_original_job": 2081,
+  "actual_shipped_cmd": {
+    "status": "passed",
+    "original_result": {
+      "status": "passed",
+      "source_commit": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+      "actual_launcher": true,
+      "display": "Windows",
+      "automatic_model_requests": false
+    },
+    "original_execution": {
+      "source_commit": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+      "timed_out": false,
+      "exit_code": 0,
+      "watchdog_seconds": 240,
+      "launcher_working_directory": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\CyberSand external launcher t130j9nq",
+      "package_directory": "D:\\a\\_temp\\Independent Workflow Installation\\CyberSand-Workbench-Production-002-Windows",
+      "launcher_working_directory_outside_package": true
+    }
+  },
+  "components": [
+    {
+      "name": "persistence",
+      "status": "passed",
+      "passed": true,
+      "process_exit": 0,
+      "timed_out": false,
+      "seconds": 217.36,
+      "original_log_sha256": "3d5113117702e1b6484b4b9f9ed527d62a995390e1221f08f2863d3028785fad"
+    },
+    {
+      "name": "ergonomics",
+      "status": "failed",
+      "passed": false,
+      "process_exit": 1,
+      "timed_out": false,
+      "seconds": 1622.5,
+      "original_log_sha256": "0cbadd20866d96b10368c9b82003e959c22b34b42b253a96a7eb0ce7cb7c099c"
+    },
+    {
+      "name": "creative-headless",
+      "status": "passed",
+      "passed": true,
+      "process_exit": 0,
+      "timed_out": false,
+      "seconds": 240.985,
+      "original_log_sha256": "3ab9edd622b0ff1c24d25e48d19f390a470482616082360b4e3526faffda748a"
+    },
+    {
+      "name": "creative-displayed",
+      "status": "passed",
+      "passed": true,
+      "process_exit": 0,
+      "timed_out": false,
+      "seconds": 893.5,
+      "original_log_sha256": "0610e22400ce7696ad30af00bf99cffdff0ce2b02d48b06ec893f80895a2abc6"
+    }
+  ],
+  "ergonomics_population": 21,
+  "ergonomics_passed": 20,
+  "failed_case": {
+    "name": "deferred-paint",
+    "script": "godot/tests/test_workbench_deferred_paint.gd",
+    "script_sha256": "045aebeb8f740d94d3bcdd9dd1da6e0185d5b8e8fbae7041149a719e9b8731ec",
+    "process": {
+      "argv": [
+        "D:\\a\\_temp\\Independent Workflow Installation\\CyberSand-Workbench-Production-002-Windows\\Godot_v4.7-stable_win64.exe",
+        "--path",
+        "D:\\a\\_temp\\Independent Workflow Installation\\CyberSand-Workbench-Production-002-Windows\\godot",
+        "--render-thread",
+        "safe",
+        "--audio-driver",
+        "Dummy",
+        "--rendering-method",
+        "gl_compatibility",
+        "--rendering-driver",
+        "opengl3_angle",
+        "--max-fps",
+        "60",
+        "--script",
+        "res://tests/test_workbench_deferred_paint.gd",
+        "--",
+        "--wb-evidence=D:\\a\\_temp\\independent-evidence\\populations\\ergonomics\\deferred-paint"
+      ],
+      "exit_code": 1,
+      "log_sha256": "eef487576bc46c27aef568607b72cb919374d6dc8cb13480ce0fa6cd43e5a04f",
+      "pid": 6808,
+      "seconds": 72.6099999999999,
+      "timed_out": false
+    },
+    "original_log": "/workspace/scratch/3a93e8a33082/evidence/workbench-original-installed-3313/deferred-paint-original.log",
+    "internal_readiness_deadline_seconds": 60,
+    "outer_registered_watchdog_seconds": 900,
+    "executed_gesture_outcomes": 0,
+    "actual_footer": "WB_DEFERRED_PAINT {\"checks\":2,\"completed\":false,\"failures\":[\"Workbench ready\",\"all deferred terminal paths actually executed\"],\"outcomes\":[]}"
+  },
+  "unexecuted_following_steps": [
+    "additive installed retirement and actual gallery",
+    "independent original evidence/frame recheck"
+  ],
+  "disposition": "Retain failed original qualification and exact archive identity. Fresh corrective-source qualification remains required; no cause or correction established for this readiness failure.",
+  "limits": [
+    "Evidence artifact size/SHA/CRC and failed-case original log hash independently verified. The inner portable archive was authenticated by the original independent job; it was not newly downloaded by this replay.",
+    "A natural nonzero exit after 72.61 seconds is not a 900-second watchdog timeout.",
+    "The original fixture emitted no component-level readiness-state witness, so source of the failed predicate is unresolved.",
+    "Shipped-CMD smoke alone did not exercise the known original Workspace/F2 boundary.",
+    "No new engine process was launched for this readback."
+  ]
+}

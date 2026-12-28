@@ -1,0 +1,2305 @@
+{
+  "schema_version": 1,
+  "status": "PASS \u2014 complete source-tree and reconciled-file review only",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "selected_donors": [
+    "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+    "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+    "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+    "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472"
+  ],
+  "local_result": {
+    "commit": "dc246d4fb76dff95b49a3f2cac995a784ddf53d0",
+    "tree": "54777340653a15870e63256d2180497b2b119f89",
+    "parents": [
+      "f3fa06bfa64c18db8358b2d71a0127ea6eb2ac04",
+      "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472"
+    ]
+  },
+  "method": "Recursive git ls-tree -r -z on accepted main, every frozen donor and resolved source; compare mode, type and object identity for every path in the complete union. Independently inspect all four overlapping blobs.",
+  "main_leaf_count": 7495,
+  "result_leaf_count": 7588,
+  "unchanged_leaf_count": 7467,
+  "exact_single_donor_leaf_count": 117,
+  "explicit_reconciliation_leaf_count": 4,
+  "unexpected_mismatches": [],
+  "unchanged_leaf_manifest_sha256": "27e2b886af8a00dbe667237486e4282d9b109042dc19445ee06fb01fcfbb61ae",
+  "resolved_blobs": [
+    {
+      "path": ".github/workflows/documentation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c00661ff6d3c86a166b5df16384c84159e6d361",
+      "bytes": 11812
+    },
+    {
+      "path": "docs/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0262ce908125812cdd3a671aee9a68b82de74274",
+      "bytes": 73349
+    },
+    {
+      "path": "docs/reference/retrieval-corpus.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c519670eb5ce36b7938b2a69ef24b29b2a0d4e6",
+      "bytes": 64263
+    },
+    {
+      "path": "docs/reference/retrieval-index.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d04f778dbebfdf74d1ce0f295c61aa4268ef9f87",
+      "bytes": 87891
+    }
+  ],
+  "protected_trees": {
+    "godot": {
+      "7b991938a2b66e3d82e062873eac654eada02282": "374fdf02eba2d7d515148f179f33b06fb0504a87",
+      "ef21476c230d19fe900cec103e13ecbc981e5f1a": "374fdf02eba2d7d515148f179f33b06fb0504a87",
+      "4dfe1af921edb1afde9a34614af4cc20c3b7917e": "374fdf02eba2d7d515148f179f33b06fb0504a87",
+      "979c18c9f14cfa49d890c793d241cdc53f1e43f6": "374fdf02eba2d7d515148f179f33b06fb0504a87",
+      "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472": "374fdf02eba2d7d515148f179f33b06fb0504a87",
+      "dc246d4fb76dff95b49a3f2cac995a784ddf53d0": "374fdf02eba2d7d515148f179f33b06fb0504a87"
+    },
+    "native": {
+      "7b991938a2b66e3d82e062873eac654eada02282": "dd78f7d9d61f297157875f7a6909d4402066336d",
+      "ef21476c230d19fe900cec103e13ecbc981e5f1a": "dd78f7d9d61f297157875f7a6909d4402066336d",
+      "4dfe1af921edb1afde9a34614af4cc20c3b7917e": "dd78f7d9d61f297157875f7a6909d4402066336d",
+      "979c18c9f14cfa49d890c793d241cdc53f1e43f6": "dd78f7d9d61f297157875f7a6909d4402066336d",
+      "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472": "dd78f7d9d61f297157875f7a6909d4402066336d",
+      "dc246d4fb76dff95b49a3f2cac995a784ddf53d0": "dd78f7d9d61f297157875f7a6909d4402066336d"
+    },
+    "third_party": {
+      "7b991938a2b66e3d82e062873eac654eada02282": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "ef21476c230d19fe900cec103e13ecbc981e5f1a": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "4dfe1af921edb1afde9a34614af4cc20c3b7917e": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "979c18c9f14cfa49d890c793d241cdc53f1e43f6": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "dc246d4fb76dff95b49a3f2cac995a784ddf53d0": "0cfbe984989521f5d690ddabb6045d6f332e03fc"
+    }
+  },
+  "reconciliation_findings": {
+    "workflow": "Relative to frozen #877, only the portfolio branch allowlist item and its original three-line unittest step are added. CI metrics retry/schedule logic, bounded controls, provider, action pins, job allowance and original gate conditions remain unchanged.",
+    "docs_navigation": "Both map-authoring and portfolio-verification navigation additions are retained. Existing body text remains unchanged outside those additions.",
+    "retrieval_manifest": "Original 199 canonical document ordering retained; four map guides followed by one portfolio guide produces 204 unique documents. Original 8 navigation and 172 excluded entries remain unchanged.",
+    "retrieval_index": "Both additive canonical navigation sections retained. Historical evidence remains outside the default corpus."
+  },
+  "required_remaining_evidence": [
+    "Fresh qualification of actual published resulting Documentation/provenance and retrieval inputs.",
+    "All applicable mandatory admission gates and owner software/editorial decisions remain separate."
+  ],
+  "execution_claim": "No Godot, native or application campaign executed by this review; original scientific predicates and gate obligations are not waived.",
+  "write_set": [
+    {
+      "path": ".github/workflows/documentation.yml",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2b5c876418e1364d6604d65c213e7b583b8b13d6"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8ca6569d4dc80da70fa70e9fafff6a5ddec372f6"
+        },
+        "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2887f8d5a423d2e0385bfe4b8362c43e132a7e9d"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6c00661ff6d3c86a166b5df16384c84159e6d361"
+      },
+      "review": "explicit-source-reconciliation"
+    },
+    {
+      "path": ".github/workflows/gdextension.yml",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b8549108d32b5ef99685afc6d37b554cf4851a09"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "443cd7b552fdb3cc1b02a3e67302dd19f1850dc9"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "443cd7b552fdb3cc1b02a3e67302dd19f1850dc9"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": ".github/workflows/native.yml",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "54558e632057165eb410b1e61562fc499a9b9a67"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "33af3709ad31c80bed124b1659c603c108ea62c0"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "33af3709ad31c80bed124b1659c603c108ea62c0"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": ".github/workflows/palette-shader-qualification.yml",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "57b9d4f827e557e50382d50c56667f1d78a767b3"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e9f1b13ae7fb9d260f04354e9a0cb2693e780718"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e9f1b13ae7fb9d260f04354e9a0cb2693e780718"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "README.md",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5e632b5b90515dd7f9eb86896c22b05112fc9be7"
+      },
+      "donors": {
+        "4dfe1af921edb1afde9a34614af4cc20c3b7917e": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "02baa7893826b59873d77eb5d3ad3b07eb17e7f6"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "02baa7893826b59873d77eb5d3ad3b07eb17e7f6"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/README.md",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e385c93652c7025dc52aaab2f2f926ab38eaab08"
+      },
+      "donors": {
+        "979c18c9f14cfa49d890c793d241cdc53f1e43f6": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "698e56d42898e01ec37686bf7546d9d56ff721c9"
+        },
+        "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ae4bdff13c0cd5361ea0eac1ad6e757783213d9a"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0262ce908125812cdd3a671aee9a68b82de74274"
+      },
+      "review": "explicit-source-reconciliation"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/INTEGRATION-HANDOVER.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bd6d250120837fd9c99223c9e00dc2e177b896d0"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bd6d250120837fd9c99223c9e00dc2e177b896d0"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/README.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "71867a2d37a958ea16b6c3bf6f2d5ce84dc64e97"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "71867a2d37a958ea16b6c3bf6f2d5ce84dc64e97"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/accepted-build-original-recovery.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8913790584c7d1c9171ff5e52d8177813e832bf"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f8913790584c7d1c9171ff5e52d8177813e832bf"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/accepted-main-retry-cost.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "82200894dcd8954390584489fd83a3f36ab3a7cd"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "82200894dcd8954390584489fd83a3f36ab3a7cd"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/admission-and-rollback.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c7de7929124f3d56795269bb81607357db12b637"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c7de7929124f3d56795269bb81607357db12b637"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/artifact-custody.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c57afc18e681768f44dcb036238af9105338b875"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c57afc18e681768f44dcb036238af9105338b875"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/checkout-experiment-independent-review.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c90720cef35482a631f4e67a560c4c8bb81a6298"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c90720cef35482a631f4e67a560c4c8bb81a6298"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/checkout-experiment-independent-review.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "15396f6747e31c03327ca6c12629c2d286c91ff0"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "15396f6747e31c03327ca6c12629c2d286c91ff0"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/checkout-experiment-registration.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b09166300c8b6794d36518f4c289da7f8ad7a4f9"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b09166300c8b6794d36518f4c289da7f8ad7a4f9"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/checkout-experiment.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "78b4f2d1c0f5eff1af817d79e4f23c3cb6196142"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "78b4f2d1c0f5eff1af817d79e4f23c3cb6196142"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/checkout-observations.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b39fa33feb02233fb07fefe0f31074a3afa9902b"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b39fa33feb02233fb07fefe0f31074a3afa9902b"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/checkout-original-step-baseline.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "16129dd5e5706c256c9e4f50de88409ece2efca5"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "16129dd5e5706c256c9e4f50de88409ece2efca5"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/ci-opt002-original-recovery.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f0c608c8ac86fdbee69720a00f7a79a971aee792"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f0c608c8ac86fdbee69720a00f7a79a971aee792"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/compilation-and-reuse.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f5ad744eadaf179d4b3817107028cd8a92f67d20"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f5ad744eadaf179d4b3817107028cd8a92f67d20"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/compilation-independent-review.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f144402ed2cc58516fc1a66a919c2d81abf6f54f"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f144402ed2cc58516fc1a66a919c2d81abf6f54f"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/compilation-independent-review.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f6ac5971848964af83596f3fb536906a871ee0ac"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f6ac5971848964af83596f3fb536906a871ee0ac"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/compilation-review-evidence/descendant-retirement.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ed8fb30543743c1146f1117bcdc8797ad338fefd"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ed8fb30543743c1146f1117bcdc8797ad338fefd"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/compilation-review-evidence/repaired-descendant-retirement.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "bf61315eaa4db9693b81465499ae8dea1741822f"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bf61315eaa4db9693b81465499ae8dea1741822f"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/compilation-review-evidence/replay_descendant_witness.py",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ec8da20c0c9ac4c52715ec578a62cc1acbd58dc9"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ec8da20c0c9ac4c52715ec578a62cc1acbd58dc9"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/compilation-review-evidence/snapshot-identity.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "33d4824e5af2a2adc2d5eec06c4518db6aef3536"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "33d4824e5af2a2adc2d5eec06c4518db6aef3536"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/critical-path-analysis.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0be8dc7f7d8f7a944018aed04b78c0f685eb253c"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0be8dc7f7d8f7a944018aed04b78c0f685eb253c"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/current-baseline.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7bf7e13d22b66291ca109d0017bb663b527bda22"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7bf7e13d22b66291ca109d0017bb663b527bda22"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/custody-qualification.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "45c4881e871164531adae80408d6180bddbae83e"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "45c4881e871164531adae80408d6180bddbae83e"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/dependency-acquisition.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cdc415a2322b2b21e30d185d4e0b8db11798b026"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cdc415a2322b2b21e30d185d4e0b8db11798b026"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/dependency-capacity-independent-review.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cf631392c6de9cae708c7bf1cbadbcd4c9544ce6"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cf631392c6de9cae708c7bf1cbadbcd4c9544ce6"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/dependency-distribution-observations.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "de9beeb37ca211a9c4931ca86d8b6af4ba0faed8"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "de9beeb37ca211a9c4931ca86d8b6af4ba0faed8"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/godot-cpp-apparatus-correction.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "62680a623888489ad9e442fe1245e2fee56a68d2"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "62680a623888489ad9e442fe1245e2fee56a68d2"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/godot-cpp-independent-review.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3caa473d1d518dc91a02367fc2de9c6fd374186f"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3caa473d1d518dc91a02367fc2de9c6fd374186f"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/godot-cpp-independent-review.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5dfb9b8176275e5b6b5f1a42b0d8812b5293e406"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5dfb9b8176275e5b6b5f1a42b0d8812b5293e406"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/godot-cpp-linux-independent-review.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f8397e44df83a1ba47bea2ac936ed92037c5dccd"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f8397e44df83a1ba47bea2ac936ed92037c5dccd"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/godot-cpp-linux-independent-review.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8d6f547622ecae97ea90de4dd68796f5dd6536d4"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8d6f547622ecae97ea90de4dd68796f5dd6536d4"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/godot-cpp-original-refusal-review.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5f77ac501a4b4e53aea3e69fe9df127b675401ad"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5f77ac501a4b4e53aea3e69fe9df127b675401ad"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/godot-cpp-original-refusal-review.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e6e9704ec29a1856cfdfb749fe933e581419c968"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e6e9704ec29a1856cfdfb749fe933e581419c968"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/historical-experiment-register.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "871d39f3b63890e640e65bf6b76849e04a439e7a"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "871d39f3b63890e640e65bf6b76849e04a439e7a"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/hosted-extension-independent-review.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "08fdfbf7f6e424c50585f6c32545a72e46298bef"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "08fdfbf7f6e424c50585f6c32545a72e46298bef"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/hosted-extension-independent-review.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c24c9481ac834628fd11cc54a55156d12d15bfef"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c24c9481ac834628fd11cc54a55156d12d15bfef"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/independent-retrieval-review.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b826ca5b209b7ab3865b855560668ecbbf6751b1"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b826ca5b209b7ab3865b855560668ecbbf6751b1"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/linux-compile-cost-attribution.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fd201814048cb33133f163bd303366667aa4890e"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fd201814048cb33133f163bd303366667aa4890e"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/linux-hosted-compilation-comparison.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e9b35d4a4908562dcc521bb1fce77d94cf472ca0"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e9b35d4a4908562dcc521bb1fce77d94cf472ca0"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/linux-hosted-godot-cpp-comparison.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fefd6c83f7a2182c0a39c5a89f34214097e641b4"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fefd6c83f7a2182c0a39c5a89f34214097e641b4"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/local-compilation-comparison.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a3f6f8e6a78705659547aaddc889100301ab6fba"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a3f6f8e6a78705659547aaddc889100301ab6fba"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/local-original-evidence-archive.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7e6e9f7e0c539bf8dfd93c237729d4b4ef588ec4"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e6e9f7e0c539bf8dfd93c237729d4b4ef588ec4"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/original-evidence-bundles.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "648f7fd5c9784792f2f3097df17052d0bc1b4a67"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "648f7fd5c9784792f2f3097df17052d0bc1b4a67"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/performance-comparison.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f3f830856c72fe7074c64efcc0b199682f811383"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f3f830856c72fe7074c64efcc0b199682f811383"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/process-ownership-contract-boundary.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0a15e03118de0706c6eab816ab0a3ce10cbfda66"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0a15e03118de0706c6eab816ab0a3ce10cbfda66"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/process-ownership-contract-boundary.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e94e55527e70ffa293eef40ca0b22f96c2b02f8e"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e94e55527e70ffa293eef40ca0b22f96c2b02f8e"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/qualification-contracts.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f53abad7a5e47311d977de1303367811f5baddd6"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f53abad7a5e47311d977de1303367811f5baddd6"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/qualification-register.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "203467b27ddc311b3a2bac2a7af32c0c8f7c4f24"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "203467b27ddc311b3a2bac2a7af32c0c8f7c4f24"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/ramfirst-observations.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fc5feff747b414824cf35fc340f50e9c3e162014"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fc5feff747b414824cf35fc340f50e9c3e162014"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/ramfirst-review.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a95c28fdba43f12d78151b4a5fb7fea7d1533c27"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a95c28fdba43f12d78151b4a5fb7fea7d1533c27"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/regression-sharding.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9af6b8066e0815346dc37cf442f6f411090fa7d1"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9af6b8066e0815346dc37cf442f6f411090fa7d1"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/remaining-native-reuse-inventory.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "899f9977fab19301e58fb6c09cb75c125a6b681a"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "899f9977fab19301e58fb6c09cb75c125a6b681a"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/remaining-native-reuse.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5f36537c9a8bc238197cde54134e37867ddfcddb"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5f36537c9a8bc238197cde54134e37867ddfcddb"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/retry-accounting-independent-review.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e6ac126bfd9ddff5fae87150c1ce031f87ace4e1"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e6ac126bfd9ddff5fae87150c1ce031f87ace4e1"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/retry-accounting-independent-review.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a473321128492a2eccd1edeb4e3a4eba1cfb2834"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a473321128492a2eccd1edeb4e3a4eba1cfb2834"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/retry-and-failure-recovery.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "931d47a0a3461f92fdbacbe9c1eb52461038eeb2"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "931d47a0a3461f92fdbacbe9c1eb52461038eeb2"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/runner-cost-observations.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "88edfe2c2f271b5227681ce9916110a6433824ae"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "88edfe2c2f271b5227681ce9916110a6433824ae"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/runner-economics.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8bf593fd2b27c93c5227ed5eed3d3815a19cf07f"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8bf593fd2b27c93c5227ed5eed3d3815a19cf07f"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/runner-scheduling.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1ad99f6a8b8c531fc6c93f3df7a6ddd5af1309b4"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1ad99f6a8b8c531fc6c93f3df7a6ddd5af1309b4"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/scheduling-candidate-registration.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "77243069f11de7011b9ca161f89d4502cc3d40c4"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "77243069f11de7011b9ca161f89d4502cc3d40c4"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/scheduling-inventory-check.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b7eed29e953b942063119bd9b712b66ed5c27bac"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b7eed29e953b942063119bd9b712b66ed5c27bac"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/source-custody.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "304e70981a46bf132093a74a2bd392f199028d46"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "304e70981a46bf132093a74a2bd392f199028d46"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/standard-build-enablement-review.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "73f8b1d23312ec40dc6e5745502e420b5040d0f3"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "73f8b1d23312ec40dc6e5745502e420b5040d0f3"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/transport-allowance-review.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4a6d6cf5e9ce9ad22e83088f3c439752f391e630"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4a6d6cf5e9ce9ad22e83088f3c439752f391e630"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/windows-focused-independent-review.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a2c15a604ceaa6ec461376c400e925150124e515"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a2c15a604ceaa6ec461376c400e925150124e515"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/windows-focused-independent-review.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "85396c7c52e79b70a1bc093d2e8371075605fefa"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "85396c7c52e79b70a1bc093d2e8371075605fefa"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/windows-hosted-compilation-comparison.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "10db6272b496696c541d2e9dbc99e2ca9f366c18"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "10db6272b496696c541d2e9dbc99e2ca9f366c18"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/windows-original-failure-review.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ec3785a746af938ac0ca220f3bf0f3f4ff5e72d0"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ec3785a746af938ac0ca220f3bf0f3f4ff5e72d0"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/windows-original-failure-review.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "21a444fee372a13f50ce3591273b3c3a6cba5898"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "21a444fee372a13f50ce3591273b3c3a6cba5898"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/windows-output-reproducibility.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "38e043b575bd4933ed516d0c7b20c138d6536754"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "38e043b575bd4933ed516d0c7b20c138d6536754"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/windows-pe-original-diagnosis.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d1d59dfced5de64ab509294f55bb48a9831a7112"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d1d59dfced5de64ab509294f55bb48a9831a7112"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/workflow-atlas.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cff38eaf37a5843a74e1f77c1491a77b0b414068"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cff38eaf37a5843a74e1f77c1491a77b0b414068"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/workflow-atlas.md",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f3ae84bd82e40a46c3c0a6f30e58a0801eb08042"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f3ae84bd82e40a46c3c0a6f30e58a0801eb08042"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/worldgen-compiler-recovery.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "de913dad68dfd3a3c5ef7ce523e52ba331309f2b"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "de913dad68dfd3a3c5ef7ce523e52ba331309f2b"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/audits/ci-qualification-renaissance-001/worldgen-family-separation-recovery.json",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3258af91c80a440b6d9e61f60a053c39cb6f839f"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3258af91c80a440b6d9e61f60a053c39cb6f839f"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/operations/ci-execution-and-performance.md",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5ddbf2f11bca3c5d65b10270a39a4fb287270ee1"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a898ecd49cee9d9ba73dcc8c24df8ede6008f8a4"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a898ecd49cee9d9ba73dcc8c24df8ede6008f8a4"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/operations/cybersand-codex-development-handover.md",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "70b14f549a2aef01dbd87d62c31c90846e7c5421"
+      },
+      "donors": {
+        "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6138e0dd3aa981251ce1c562f0b9069fe6f841e5"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6138e0dd3aa981251ce1c562f0b9069fe6f841e5"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/operations/map-authoring-design-and-materials.md",
+      "accepted_main": null,
+      "donors": {
+        "979c18c9f14cfa49d890c793d241cdc53f1e43f6": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4b8dc8650cd705a00000db17bde3a1dc6fbbebdf"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4b8dc8650cd705a00000db17bde3a1dc6fbbebdf"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/operations/map-authoring-native-layers-and-programmes.md",
+      "accepted_main": null,
+      "donors": {
+        "979c18c9f14cfa49d890c793d241cdc53f1e43f6": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7ed1e24b39fc2c42691aae8f8033125bd7b1c99b"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7ed1e24b39fc2c42691aae8f8033125bd7b1c99b"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/operations/map-authoring-validation-and-acceptance.md",
+      "accepted_main": null,
+      "donors": {
+        "979c18c9f14cfa49d890c793d241cdc53f1e43f6": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d9d2394764a34c560d9fa904e64b58f92b6106dd"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d9d2394764a34c560d9fa904e64b58f92b6106dd"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/operations/map-authoring-walkthrough.md",
+      "accepted_main": null,
+      "donors": {
+        "979c18c9f14cfa49d890c793d241cdc53f1e43f6": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5784d98f60cb243fe19de22f977f82106a610538"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5784d98f60cb243fe19de22f977f82106a610538"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/reference/retrieval-corpus.json",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c8df58ca0ccbd94530002253b3473959ca15d79c"
+      },
+      "donors": {
+        "979c18c9f14cfa49d890c793d241cdc53f1e43f6": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "34cf978ed64b60dda8a8bc19933938852c466b53"
+        },
+        "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "37a5018f8f1ddb0fb569951de5995a90d3611baa"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0c519670eb5ce36b7938b2a69ef24b29b2a0d4e6"
+      },
+      "review": "explicit-source-reconciliation"
+    },
+    {
+      "path": "docs/reference/retrieval-index.md",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "82b6f04789eaf111f4735d9a3167c81a94625224"
+      },
+      "donors": {
+        "979c18c9f14cfa49d890c793d241cdc53f1e43f6": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a11295be1fab6a3acbda54b99addc1789324f8f7"
+        },
+        "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "dbf150d7f253c426a99226dec59eed1075375955"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d04f778dbebfdf74d1ce0f295c61aa4268ef9f87"
+      },
+      "review": "explicit-source-reconciliation"
+    },
+    {
+      "path": "docs/reference/retrieval-questions-backlog-register.json",
+      "accepted_main": null,
+      "donors": {
+        "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "790ef9e869208f20242720f9b526aefa8b243ec6"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "790ef9e869208f20242720f9b526aefa8b243ec6"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/reference/retrieval-questions-map-authoring.json",
+      "accepted_main": null,
+      "donors": {
+        "979c18c9f14cfa49d890c793d241cdc53f1e43f6": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1f73ea8403ac99ca35ef0043764ad90fccdf13db"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1f73ea8403ac99ca35ef0043764ad90fccdf13db"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/reference/status-and-roadmap.md",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7146360a31a18b1034a851e3be8e73a8a179ebc7"
+      },
+      "donors": {
+        "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a2875600ffe5b5253275851cbc31481ad9313d9b"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a2875600ffe5b5253275851cbc31481ad9313d9b"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "docs/tools/backlog-register.md",
+      "accepted_main": null,
+      "donors": {
+        "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8213739d9c58ab64a61ac168e5ea2ddfd8691c62"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8213739d9c58ab64a61ac168e5ea2ddfd8691c62"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/build_native_extension.sh",
+      "accepted_main": {
+        "mode": "100755",
+        "type": "blob",
+        "sha": "ee083d56d966afb9b7e0448e3394afbe64bf9737"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100755",
+          "type": "blob",
+          "sha": "a6b655c3b15399134d9d04eb496751597732757d"
+        }
+      },
+      "result": {
+        "mode": "100755",
+        "type": "blob",
+        "sha": "a6b655c3b15399134d9d04eb496751597732757d"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/build_native_extension_windows.sh",
+      "accepted_main": {
+        "mode": "100755",
+        "type": "blob",
+        "sha": "4749eb6294dfabed35bc270116f046b3cb684656"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100755",
+          "type": "blob",
+          "sha": "955bce198dce94b526648327217c3fb308c8bdb7"
+        }
+      },
+      "result": {
+        "mode": "100755",
+        "type": "blob",
+        "sha": "955bce198dce94b526648327217c3fb308c8bdb7"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/ci_campaign_status.py",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2ad170ae7de567fbec574782f29ae1306243018d"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0991906decc0cdd33d5ab4649dff96d63f7e4cf2"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0991906decc0cdd33d5ab4649dff96d63f7e4cf2"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/ci_json.py",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2911ca1172679b88f276f6a9b6d298c5b6ecde77"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2911ca1172679b88f276f6a9b6d298c5b6ecde77"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/ci_retry_metrics.py",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d44c21bb4cae6865afd940fb5c23d48a3ff6f505"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d44c21bb4cae6865afd940fb5c23d48a3ff6f505"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/ci_run_metrics.py",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c83ed7c26d23341ff5c444c414932c34c50227ac"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2d1e9b61ef2cdb2980b7c51e85124f3c0edb4301"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d1e9b61ef2cdb2980b7c51e85124f3c0edb4301"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/ci_schedule_model.py",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cb59266ee85b14ffda7d0911df451e53498811ea"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cb59266ee85b14ffda7d0911df451e53498811ea"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/godot_attempt_custody.py",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "01d34047385064530a0d8b7655c3c9f2d2d316df"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5542e7597f6666bb5c47ccccb2077b6263096753"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5542e7597f6666bb5c47ccccb2077b6263096753"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/godot_job_plan.py",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d2f1eaa343184caac881cec78a6f4f7633962974"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c4ef62fa201ea89e94b1c398104ca7d7bd2d17c9"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c4ef62fa201ea89e94b1c398104ca7d7bd2d17c9"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/godot_scheduling.py",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a887e71d1cd95960a6b2001a68c95c2567026baf"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1a9c7b699c4eb54ae38235382ff9f40e2fff7e1e"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1a9c7b699c4eb54ae38235382ff9f40e2fff7e1e"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/native_build_capacity.py",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "140b8179c1882a524abb361314e48c29d0baec76"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "140b8179c1882a524abb361314e48c29d0baec76"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/parallel_native_compile.py",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a8e8d247f4b90fe5e9f45b0fe7203c972beb0022"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a8e8d247f4b90fe5e9f45b0fe7203c972beb0022"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/performance_history.py",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "54fbdd060aa20e876af6f60a70b04e20fa2fb544"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eeb4d946f15fca511de35c46f1e6ce2833f7c78b"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "eeb4d946f15fca511de35c46f1e6ce2833f7c78b"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/run_godot_regressions.py",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0ab796636a104830b78a1221f8f6cfd533d94571"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "31dc13c61616fdf4db7c5b86ef89daa050252b30"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "31dc13c61616fdf4db7c5b86ef89daa050252b30"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/test_ci_retry_metrics.py",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "38abddca1d01921d4a615525e457d4901bb41b43"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "38abddca1d01921d4a615525e457d4901bb41b43"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/test_ci_run_metrics.py",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d95cc9e3bbec7f4a86c85b416a5da00ed32ba39"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1be5c26ffe43b08470a4a4c2dab3bc3ee92bd734"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1be5c26ffe43b08470a4a4c2dab3bc3ee92bd734"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/test_ci_schedule_model.py",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "672f11a94e4d1cb138a868df82845be3a70764ab"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "672f11a94e4d1cb138a868df82845be3a70764ab"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/test_godot_attempt_custody.py",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3f0be836a1c12074c51453e8669560fda89336d1"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ef786a9ff456d564f8e4659c73dabad82c2d1d40"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ef786a9ff456d564f8e4659c73dabad82c2d1d40"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/test_godot_job_plan.py",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cdf3967686a3df6a88d66fa3e8f6974c8747ad63"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "26eb17802aa90b8af9edaa3f03d304415d1c571e"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "26eb17802aa90b8af9edaa3f03d304415d1c571e"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/test_native_build_capacity.py",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "24008514e96f3ee12e2c66d6920a650045a3669d"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "24008514e96f3ee12e2c66d6920a650045a3669d"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/test_parallel_native_compile.py",
+      "accepted_main": null,
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "44ad4aeb5c3c2c8f2ddb3ad6d7dee013cff057de"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "44ad4aeb5c3c2c8f2ddb3ad6d7dee013cff057de"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/test_performance_history.py",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b30d7447d85a45fec613831d0fa96aab0445f058"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a88c4edf4f74dacdd0bf45f24717e007c84388c3"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a88c4edf4f74dacdd0bf45f24717e007c84388c3"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/test_verify_linux_godot_shards.py",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c554a0342e6953a453beec4b887a7d7cc8eef5d2"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "30c8ce34cf37fb444731fa1c01850f1e1d344de4"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "30c8ce34cf37fb444731fa1c01850f1e1d344de4"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/test_verify_windows_godot_shards.py",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cf2f00a45d4d4cf3f040427baa42c326102f0c27"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "454adfeca6e9e6f31ef0c73b55aa88a23a9e161f"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "454adfeca6e9e6f31ef0c73b55aa88a23a9e161f"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/verify_linux_godot_shards.py",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "39ffd8069d1b51dfaa1fed2569906b8e005f972b"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "629d6aea5395f1e3ff9c641ec0e879fa7a2d2e25"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "629d6aea5395f1e3ff9c641ec0e879fa7a2d2e25"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/ci/verify_windows_godot_shards.py",
+      "accepted_main": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "976406fc13e5d7e3623256195e407f9f739f9f92"
+      },
+      "donors": {
+        "ef21476c230d19fe900cec103e13ecbc981e5f1a": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d78e3b0fa72134169acabd5fc16ae0c455ae3c93"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d78e3b0fa72134169acabd5fc16ae0c455ae3c93"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/portfolio/backlog_register.py",
+      "accepted_main": null,
+      "donors": {
+        "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4be1b5865ab174c28565dcfc85ded119ab68be94"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4be1b5865ab174c28565dcfc85ded119ab68be94"
+      },
+      "review": "exact-single-donor"
+    },
+    {
+      "path": "tools/portfolio/test_backlog_register.py",
+      "accepted_main": null,
+      "donors": {
+        "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "33d1e6f96db2812570cdbbc63cc7bcc083a1e766"
+        }
+      },
+      "result": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "33d1e6f96db2812570cdbbc63cc7bcc083a1e766"
+      },
+      "review": "exact-single-donor"
+    }
+  ],
+  "independent_remote_authentication": {
+    "published_commit": "6fdaddea92614f307f403660b88cc4c1e5b4ca1f",
+    "published_tree": "54777340653a15870e63256d2180497b2b119f89",
+    "published_parents": [
+      {
+        "sha": "11a8656a7348b34747589a616a462f7b1b2e9380",
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/11a8656a7348b34747589a616a462f7b1b2e9380",
+        "html_url": "https://github.com/techrote/cybersand/commit/11a8656a7348b34747589a616a462f7b1b2e9380"
+      },
+      {
+        "sha": "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472",
+        "url": "https://api.github.com/repos/techrote/cybersand/git/commits/82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472",
+        "html_url": "https://github.com/techrote/cybersand/commit/82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472"
+      }
+    ],
+    "qualifier_commit": "a07c208364654cba196149c3d893895bbfa443a8",
+    "qualifier_tree": "c1b8bb3ea107f2f4575435f179e5d74092e95ac0",
+    "qualifier_parent": "6fdaddea92614f307f403660b88cc4c1e5b4ca1f",
+    "method": "Independent GitHub Git-commit API readback by Specialist C; complete published source tree equals the locally independently inspected result."
+  }
+}

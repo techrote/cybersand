@@ -1,0 +1,232 @@
+{
+  "schema": "cybersand-workbench-local-source-evidence-v1",
+  "recorded_at": "2026-12-04T18:16:44.230364+00:00",
+  "campaigns": [
+    {
+      "evidence_directory": "original-local-evidence/workbench-first-source-probes",
+      "source_commit": null,
+      "source_tree": null,
+      "graphical": false,
+      "status": "failed",
+      "completed": false,
+      "inputs_unchanged": null,
+      "summary": {
+        "complete_and_passed": false,
+        "duration_seconds": {},
+        "executed_processes": 0,
+        "measurement_scope": "Whole fixture process wall time, not isolated transition latency or physical-owner responsiveness.",
+        "natural_zero_exits": 0,
+        "phase_statuses": {},
+        "planned_processes": 3,
+        "recorded_phases": 0,
+        "unsuccessful_exits": 0
+      },
+      "preflight": {
+        "status": null,
+        "seconds": null,
+        "returncode": null
+      },
+      "original_report_sha256": "23e2908391bf4c1f508cc28da0af2266964ba526f781ea41d136f84a62e1ffd2"
+    },
+    {
+      "evidence_directory": "original-local-evidence/workbench-reconciled-source-probes",
+      "source_commit": "53aa4e41d117b46f4921f7ec15a15c13b55eaf15",
+      "source_tree": "252eb3abd9fab54cebbbd6fbad4756591b3b2d9b",
+      "graphical": false,
+      "status": "failed",
+      "completed": true,
+      "inputs_unchanged": true,
+      "summary": {
+        "complete_and_passed": false,
+        "duration_seconds": {
+          "test_workbench_engine_lab_session_native/exercise": {
+            "maximum": 32.718,
+            "median": 32.718,
+            "minimum": 32.718,
+            "samples": 1
+          },
+          "test_workbench_navigation_status/exercise": {
+            "maximum": 12.545,
+            "median": 12.545,
+            "minimum": 12.545,
+            "samples": 1
+          }
+        },
+        "executed_processes": 3,
+        "measurement_scope": "Whole fixture process wall time, not isolated transition latency or physical-owner responsiveness.",
+        "natural_zero_exits": 2,
+        "phase_statuses": {
+          "failed": 1,
+          "passed": 2
+        },
+        "planned_processes": 3,
+        "recorded_phases": 3,
+        "unsuccessful_exits": 1
+      },
+      "preflight": {
+        "status": "passed",
+        "seconds": 10.991,
+        "returncode": 0
+      },
+      "original_report_sha256": "71efd6dd5c455074cc5310d2868b9f5ff10c39925520ff5b3bc3f2e027d54ade"
+    },
+    {
+      "evidence_directory": "original-local-evidence/workbench-corrected-source-probes",
+      "source_commit": "5335999e9bc3f0edfa4573ff3da0710d40e16158",
+      "source_tree": "de61b17d97ec5b33ce9ecc602582e66d2d6ca0e3",
+      "graphical": false,
+      "status": "passed",
+      "completed": true,
+      "inputs_unchanged": true,
+      "summary": {
+        "complete_and_passed": true,
+        "duration_seconds": {
+          "test_workbench_engine_lab_session_native/exercise": {
+            "maximum": 33.011,
+            "median": 33.011,
+            "minimum": 33.011,
+            "samples": 1
+          },
+          "test_workbench_navigation_status/exercise": {
+            "maximum": 14.506,
+            "median": 14.506,
+            "minimum": 14.506,
+            "samples": 1
+          },
+          "test_workbench_session_navigation/exercise": {
+            "maximum": 15.026,
+            "median": 15.026,
+            "minimum": 15.026,
+            "samples": 1
+          }
+        },
+        "executed_processes": 3,
+        "measurement_scope": "Whole fixture process wall time, not isolated transition latency or physical-owner responsiveness.",
+        "natural_zero_exits": 3,
+        "phase_statuses": {
+          "passed": 3
+        },
+        "planned_processes": 3,
+        "recorded_phases": 3,
+        "unsuccessful_exits": 0
+      },
+      "preflight": {
+        "status": "passed",
+        "seconds": 8.159,
+        "returncode": 0
+      },
+      "original_report_sha256": "25199b915e96179fa0114f1d36b241044d01de8fc096248270a1ce6baa4c1bde"
+    },
+    {
+      "evidence_directory": "original-local-evidence/workbench-published-source-probes",
+      "source_commit": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+      "source_tree": "bab05dae0a07a8aa0a1af057a5a357819299ed04",
+      "status": "failed",
+      "completed": false,
+      "inputs_unchanged": null,
+      "summary": {
+        "complete_and_passed": false,
+        "duration_seconds": {},
+        "executed_processes": 0,
+        "measurement_scope": "Whole fixture process wall time, not isolated transition latency or physical-owner responsiveness.",
+        "natural_zero_exits": 0,
+        "phase_statuses": {},
+        "planned_processes": 3,
+        "recorded_phases": 0,
+        "unsuccessful_exits": 0
+      },
+      "preflight": {
+        "capture_error": null,
+        "command": [
+          "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--path",
+          "/workspace/scratch/3a93e8a33082/workbench-admission/godot",
+          "--editor",
+          "--quit"
+        ],
+        "diagnostic_error": false,
+        "diagnostic_seconds": 0.0,
+        "diagnostics": null,
+        "execution_policy": {
+          "advisories": {
+            "drift_ratio": 1.2,
+            "drift_window": 5,
+            "minimum_baseline_samples": 3,
+            "prominent_ratio": 2.0,
+            "rolling_window": 10,
+            "warning_ratio": 1.5
+          },
+          "path": "godot/tests/support/ci_execution_policy.json",
+          "policy_id": "github-hosted-complete-execution-v1",
+          "scale": 1.0,
+          "schema_version": 1,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc",
+          "watchdogs": {
+            "aggregate_headroom_seconds": 600.0,
+            "complex_fixture_seconds": 3600.0,
+            "dependency_prepare_seconds": 1200.0,
+            "diagnostic_capture_seconds": 30.0,
+            "godot_import_seconds": 1200.0,
+            "godot_job_minutes": 360.0,
+            "godot_metadata_seconds": 900.0,
+            "godot_setup_seconds": 4200.0,
+            "graphical_case_seconds": 1200.0,
+            "hosted_job_minutes": 180.0,
+            "main_ack_seconds": 600.0,
+            "native_case_seconds": 3600.0,
+            "native_compile_seconds": 3600.0,
+            "native_suite_seconds": 7200.0,
+            "operation_seconds": 300.0,
+            "ordinary_case_seconds": 1200.0,
+            "terminate_grace_seconds": 10.0
+          }
+        },
+        "last_heartbeat": null,
+        "last_progress": null,
+        "launch_error": null,
+        "log": "import.log",
+        "log_sha256": "b6354f16b8459dc19d5193c3f40a595a1e52931f8a415b10b2ef42cc1ba6c3a8",
+        "name": "import",
+        "natural_completion": true,
+        "pid": 49,
+        "requires_display": false,
+        "resources": {
+          "available": true,
+          "cpu_seconds": 64.16,
+          "peak_rss_bytes": null,
+          "scope": "direct_process_only"
+        },
+        "returncode": -9,
+        "role": "preflight",
+        "seconds": 59.411,
+        "skip_messages": [],
+        "status": "failed",
+        "timeout_diagnostic_error": null,
+        "timeout_diagnostics": null,
+        "timeout_kind": null,
+        "timeout_seconds": 1200.0
+      },
+      "interpretation": "Published-source import ended with external SIGKILL (-9) after 59.411 seconds, without a script diagnostic. No application case executed. External cause is unestablished; this is an incomplete local attempt, not a qualification pass or an attributed application defect."
+    }
+  ],
+  "correction": {
+    "failed_source": "53aa4e41d117b46f4921f7ec15a15c13b55eaf15",
+    "corrected_source": "5335999e9bc3f0edfa4573ff3da0710d40e16158",
+    "change": "Rename the local Workspace menu fixture variable to avoid redeclaring its already-live launcher menu variable. No product predicate or case allowance changed.",
+    "original_failure": "Godot parse failure prevented the navigation fixture from executing; two other actual native fixture processes completed. The complete original report is retained."
+  },
+  "runtime": {
+    "godot_version": "4.7.stable.official.5b4e0cb0f",
+    "godot_sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+    "native_sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+    "rapier_sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+  },
+  "scope": "Three selected actual native Linux headless processes with their original watchdogs. These are narrow source-reconciliation probes, not the complete original graphical S01\u2013S10 population, Windows qualification or physical acceptance.",
+  "remaining_gates": [
+    "Complete original graphical session population on resulting Linux and Windows source.",
+    "Complete original persistence/ergonomics/creative source and installed/extracted Workbench populations.",
+    "Independent immutable archive readback and actual extracted Windows execution.",
+    "Explicit physical owner evaluation."
+  ]
+}

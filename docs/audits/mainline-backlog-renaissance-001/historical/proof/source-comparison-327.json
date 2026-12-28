@@ -1,0 +1,45 @@
+{
+  "pr": 327,
+  "head": "c2ada0a8ce80871e2ce5c28bd9f039e1d1fd235a",
+  "tree": "027263516e438a14cfbfba6d4bdca52d16de1dd3",
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "merge_base": "400ec4c6c365324ec7ddeee4aad38c600ce802b6",
+  "head_is_ancestor_of_main": false,
+  "changed_paths": [
+    {
+      "path": "docs/reference/configuration-reference.md",
+      "donor": "100644 blob 318ef2c017d3a60151e8967c1f1e093152975787",
+      "main": "100644 blob 7fb00848cec71b5782413183bd11b98dcac745f9",
+      "merge_base": "100644 blob d28c01abc6bad6566ae5229e90db9a1d5dc583c9",
+      "state": "different"
+    },
+    {
+      "path": "godot/.godot/global_script_class_cache.cfg",
+      "donor": "100644 blob a528e3fa2137a56c4e6bbc2621d9aabbba603383",
+      "main": "100644 blob 28fc395b2a4587b76edac5f4a350952920f85410",
+      "merge_base": "100644 blob 1dba867fd6e654d724b90d3754db6a297b1132dd",
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/feature_launcher.gd",
+      "donor": "100644 blob 51ebd48831e0424e30509d2b45ceee87dd9e323b",
+      "main": "100644 blob 623a480041b04975ebe7e25f09de440d3c84a65d",
+      "merge_base": "100644 blob b84697581a65c71fa2048f5c562c0481ff1b4c45",
+      "state": "different"
+    },
+    {
+      "path": "godot/scripts/window_placement.gd",
+      "donor": "100644 blob ddc9aae7475d3c2be53e0a7078da31b9bc5cf328",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "godot/tests/test_window_placement.gd",
+      "donor": "100644 blob affe2c4495d20e92113182df802a7904390acdf1",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    }
+  ]
+}

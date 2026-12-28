@@ -1,0 +1,192 @@
+{
+  "schema": "cybersand-workbench-resulting-source-qualification-v1",
+  "reviewed_at": "2026-12-04T18:37:25.682957+00:00",
+  "pr": 913,
+  "source_commit": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+  "source_tree": "bab05dae0a07a8aa0a1af057a5a357819299ed04",
+  "campaign_run": 47396106532,
+  "run_attempt": 1,
+  "url": "https://github.com/techrote/cybersand/actions/runs/47396106532",
+  "platform": "linux",
+  "graphical": true,
+  "job_id": 145262133886,
+  "job_conclusion": "success",
+  "artifact_id": 15876662455,
+  "artifact_bytes": 15347580,
+  "artifact_sha256": "a5856edb9c382fc2a310b15f1b9e58ea8fd81cbddf75e2781d875ebf14e71588",
+  "artifact_zip_crc_valid": true,
+  "original_declared_evidence_files_read": 98,
+  "original_report_sha256": "dfae574d5c63c3c71b4fe5382f83cede32af425c1b8161fe921da813a4af6398",
+  "independent_reducer": {
+    "source": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+    "path": "tools/ci/verify_workbench_sessions.py",
+    "git_blob": "234c8ef96395e314cbf1b3c21f8ceac80a41a417",
+    "sha256": "0e33b093337a3c9f975e3630e77f00bb07bf35b100096c346ec786dd1969153d",
+    "executed_exit_code": 0,
+    "readback_passed": true,
+    "new_engine_processes": 0
+  },
+  "summary": {
+    "complete_and_passed": true,
+    "duration_seconds": {
+      "test_feature_launcher/exercise": {
+        "maximum": 23.095,
+        "median": 11.163,
+        "minimum": 11.059,
+        "samples": 3
+      },
+      "test_feature_worker_preference/exercise": {
+        "maximum": 2.274,
+        "median": 2.14,
+        "minimum": 2.138,
+        "samples": 3
+      },
+      "test_workbench_canvas/author": {
+        "maximum": 105.028,
+        "median": 104.284,
+        "minimum": 103.27,
+        "samples": 3
+      },
+      "test_workbench_canvas/reopen": {
+        "maximum": 7.765,
+        "median": 7.746,
+        "minimum": 7.665,
+        "samples": 3
+      },
+      "test_workbench_engine_lab/exercise": {
+        "maximum": 7.932,
+        "median": 7.842,
+        "minimum": 7.748,
+        "samples": 3
+      },
+      "test_workbench_engine_lab_session_native/exercise": {
+        "maximum": 27.582,
+        "median": 27.379,
+        "minimum": 27.273,
+        "samples": 3
+      },
+      "test_workbench_engine_lab_sessions/exercise": {
+        "maximum": 0.635,
+        "median": 0.635,
+        "minimum": 0.634,
+        "samples": 3
+      },
+      "test_workbench_generator_installed/author": {
+        "maximum": 25.746,
+        "median": 25.42,
+        "minimum": 25.205,
+        "samples": 3
+      },
+      "test_workbench_generator_installed/reopen": {
+        "maximum": 25.516,
+        "median": 25.5,
+        "minimum": 25.296,
+        "samples": 3
+      },
+      "test_workbench_instance_selection/exercise": {
+        "maximum": 12.954,
+        "median": 12.854,
+        "minimum": 12.848,
+        "samples": 3
+      },
+      "test_workbench_navigation_status/exercise": {
+        "maximum": 5.787,
+        "median": 5.786,
+        "minimum": 5.786,
+        "samples": 3
+      },
+      "test_workbench_session_navigation/exercise": {
+        "maximum": 7.093,
+        "median": 7.091,
+        "minimum": 6.99,
+        "samples": 3
+      },
+      "test_workbench_session_preferences/read": {
+        "maximum": 1.67,
+        "median": 1.638,
+        "minimum": 1.536,
+        "samples": 3
+      },
+      "test_workbench_session_preferences/unit": {
+        "maximum": 4.984,
+        "median": 4.883,
+        "minimum": 4.88,
+        "samples": 3
+      },
+      "test_workbench_session_preferences/write": {
+        "maximum": 1.639,
+        "median": 1.638,
+        "minimum": 1.637,
+        "samples": 3
+      }
+    },
+    "executed_processes": 45,
+    "measurement_scope": "Whole fixture process wall time, not isolated transition latency or physical-owner responsiveness.",
+    "natural_zero_exits": 45,
+    "phase_statuses": {
+      "passed": 45
+    },
+    "planned_processes": 45,
+    "recorded_phases": 45,
+    "unsuccessful_exits": 0
+  },
+  "complete_original_family_population": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10"
+  ],
+  "original_case_watchdogs_preserved": true,
+  "largest_child_watchdog_seconds": 3940.0,
+  "largest_full_admission_seconds": 5380.0,
+  "parent_budget": {
+    "scope": "current-hosted-job",
+    "canonical_parent_minutes": 180,
+    "parent_job_id": 145262133886,
+    "source_run_attempt_matches": true,
+    "original_receipt_sha256": "99619c0e7d69577c48b1e9c67df2df6cbb7a9775dc480b1ae0f4081e85856210",
+    "original_api_sha256": "02147c6cc9e9eebae9e1fb07b57d6db222cca32613162beb34a351d594bdbc60",
+    "initial_execution_seconds": 10741.0,
+    "finalization_budget": {
+      "remaining_seconds": 9977.68,
+      "required_seconds": 900.0
+    },
+    "all_process_admissions_independently_recomputed": true
+  },
+  "inputs_unchanged": true,
+  "runtime": {
+    "engine": {
+      "files": {
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+      },
+      "path": "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+      "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "native": {
+      "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+      "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "provenance": "/home/runner/work/cybersand/cybersand/godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "provenance_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+      "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "size": 5633848,
+      "source_inputs_verified": 115
+    },
+    "rapier": {
+      "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "provenance": "/home/runner/work/cybersand/cybersand/godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+      "provenance_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "size": 117275416,
+      "source_inputs_verified": 4
+    }
+  },
+  "scope": "Fresh actual complete Linux graphical source campaign, with independent original archive, log, context, budget and natural-exit readback. This is not the full ordinary Workbench A+B+C campaign, Windows qualification, actual extracted-owner-archive session execution or physical owner acceptance."
+}

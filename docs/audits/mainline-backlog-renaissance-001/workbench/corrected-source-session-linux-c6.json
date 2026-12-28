@@ -1,0 +1,233 @@
+{
+  "schema": "workbench-corrected-session-original-readback/v1",
+  "observed_at": "2026-12-04T20:29:59.355337+00:00",
+  "source_commit": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+  "source_tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+  "run_id": 47413741326,
+  "run_attempt": 1,
+  "job_id": 145324120257,
+  "platform": "linux",
+  "graphical": true,
+  "artifact": {
+    "id": 15885471995,
+    "size_bytes": 15348751,
+    "sha256": "fb9b029f589e2a9c7b675a535060f7166291b18b86b1ab3a4f4ae82a6006dd2d",
+    "zip_unique_entries": 595,
+    "zip_crc_check": "passed"
+  },
+  "independent_readback": {
+    "reader_source": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+    "reader_path": "tools/ci/verify_workbench_sessions.py",
+    "reader_sha256": "c7edc187e4147139000fdbbd13799b44379551c8e89da63738eaa7311645b9c2",
+    "result": "PASS",
+    "returncode": 0,
+    "declared_original_files": 98,
+    "verified_scopes": [
+      "Original45 actual graphical process logs and natural zero exits",
+      "Exact original phase/source/run/attempt/profile identity and process command",
+      "Original S01-S10 manifest and complete repeated population",
+      "Original per-case watchdogs, parent receipt/API byte custody and current hosted job identity",
+      "Unchanged180-minute parent policy, full5380-second largest admission, same-parent-clock completion intervals and final900-second reserve",
+      "Original Engine Lab screenshots and no fabricated local hosted clock"
+    ]
+  },
+  "summary": {
+    "complete_and_passed": true,
+    "executed_processes": 45,
+    "measurement_scope": "Whole fixture process wall time, not isolated transition latency or physical-owner responsiveness.",
+    "natural_zero_exits": 45,
+    "phase_statuses": {
+      "passed": 45
+    },
+    "planned_processes": 45,
+    "recorded_phases": 45,
+    "unsuccessful_exits": 0
+  },
+  "runtime": {
+    "engine": {
+      "files": {
+        "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75"
+      },
+      "path": "/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64",
+      "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+      "version": "4.7.stable.official.5b4e0cb0f"
+    },
+    "native": {
+      "build_commit": "b7c79f072d8d389fb3cc0e3ae0e933e9bc5a9d34",
+      "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+      "provenance": "/home/runner/work/cybersand/cybersand/godot/addons/cybersand_native/runtime-provenance.linux.json",
+      "provenance_sha256": "d042a3b60ff0b70d37ec27c3456eb499db0b2518738e23cbba2010d28ad2da4e",
+      "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+      "size": 5633848,
+      "source_inputs_verified": 115
+    },
+    "rapier": {
+      "build_commit": "96dcb2ab6e35c9104726b2a541d1c2fbb298eecb",
+      "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+      "provenance": "/home/runner/work/cybersand/cybersand/godot/addons/godot-rapier2d/runtime-provenance.linux.json",
+      "provenance_sha256": "5855a3132da91af8d3a9edffd520fbe8599f17f423fc791bd29fe9861e27c11b",
+      "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+      "size": 117275416,
+      "source_inputs_verified": 4
+    }
+  },
+  "tested_input_count": 2923,
+  "parent_budget": {
+    "execution": {
+      "admission": "full-case-watchdog-plus-readback-cleanup-and-terminal-reserve",
+      "execution_seconds": 10771.0,
+      "terminal_reserve_seconds": 900.0
+    },
+    "identity": {
+      "api_response": {
+        "file": "session-parent-budget.api-response.json",
+        "sha256": "200c4d484f026725afaebeb3a31852905f6efdda9da50483b5dcf8ba2e9a8f1b"
+      },
+      "receipt": {
+        "clock_margin_seconds": 1.0,
+        "context": {
+          "job_key": "linux",
+          "repository": "techrote/cybersand",
+          "run_attempt": 1,
+          "run_id": 47413741326,
+          "runner_name_sha256": "d3a985a4918ff10c68be271177dd5b1f41f246ccc18ccec74a08c54ddf08bcbd",
+          "source_commit": "c6b83434364faa40a1b27ab4f8f3927ee0492c48"
+        },
+        "job": {
+          "id": 145324120257,
+          "name": "Linux ordinary sessions with Compatibility rendering",
+          "started_at": "2026-12-04T19:58:39Z"
+        },
+        "observation": {
+          "monotonic_before_request": 108.872280668,
+          "response_sha256": "200c4d484f026725afaebeb3a31852905f6efdda9da50483b5dcf8ba2e9a8f1b",
+          "server_date_header": "Fri, 04 Dec 2026 19:59:07 GMT",
+          "server_utc": "2026-12-04T19:59:07+00:00"
+        },
+        "parent_minutes": 180,
+        "policy": {
+          "scale": 1.0,
+          "sha256": "9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc"
+        },
+        "schema": "workbench-session-parent-budget-v1"
+      },
+      "receipt_sha256": "f4ab37bd77a4dcdb71df38a934ed617d1ed292cfb903676e8b4a252ce3857fd1",
+      "retained_files": {
+        "api_response": {
+          "file": "parent-budget/api-response.json",
+          "sha256": "200c4d484f026725afaebeb3a31852905f6efdda9da50483b5dcf8ba2e9a8f1b"
+        },
+        "receipt": {
+          "file": "parent-budget/receipt.json",
+          "sha256": "f4ab37bd77a4dcdb71df38a934ed617d1ed292cfb903676e8b4a252ce3857fd1"
+        }
+      },
+      "scope": "current-hosted-job"
+    },
+    "started_monotonic": 108.872280668
+  },
+  "original_files_sha256": {
+    "identity.json": "b31afae5abec48e95adf2cb227934250bc07d3210d0334377033c280173b7a04",
+    "parent-budget/api-response.json": "200c4d484f026725afaebeb3a31852905f6efdda9da50483b5dcf8ba2e9a8f1b",
+    "parent-budget/receipt.json": "f4ab37bd77a4dcdb71df38a934ed617d1ed292cfb903676e8b4a252ce3857fd1",
+    "preflight/import.log": "6cbe46ace450fd8bda4d789dd29057c27fbac12646dc8846cb3454b582ff5cf2",
+    "repeat-001/test_feature_launcher/exercise/phase-context.json": "8bab0ba0a4f253609ccba9dbbbe1d97746dd372480cd16a109c85cd40c54ea12",
+    "repeat-001/test_feature_launcher/exercise/test_feature_launcher.log": "9004409178bd86438188f45ff0a63f4a9c207085d5a518ea56ab3bdf829922b5",
+    "repeat-001/test_feature_worker_preference/exercise/phase-context.json": "c17398a87d068731534bbfa77d1371eb0a6c92ca3db8635d355157371125012e",
+    "repeat-001/test_feature_worker_preference/exercise/test_feature_worker_preference.log": "3af8c0aae3c61274ffcbea70b030b43d0a9f73dacbe8a85188c68c6175acb15e",
+    "repeat-001/test_workbench_canvas/author/phase-context.json": "b22d6a8cc3ef88bdc3745ac2d85c18f849808b0efd4bb750dedfe1a4b7ece613",
+    "repeat-001/test_workbench_canvas/author/test_workbench_canvas.log": "d210deee5b92b8ffdba65383aeaf02d3a97afe5e60c7a060665965d38d2353b6",
+    "repeat-001/test_workbench_canvas/reopen/phase-context.json": "2632127a0eb72cc4386370a43c7bd19d82313728c448ad92bd012ea1655c9df6",
+    "repeat-001/test_workbench_canvas/reopen/test_workbench_canvas.log": "2e478791d39b3c5715004178f44626d3e24d59dc03ad2e1510f49473fabbf240",
+    "repeat-001/test_workbench_engine_lab/exercise/engine-lab.png": "74415f076675cc8a000e74fd5d098d4229559dd4e02ef2db752b3bf6e117f0ce",
+    "repeat-001/test_workbench_engine_lab/exercise/phase-context.json": "1774bfed3e53fefd453b75af17e5dbeec853f6017067343318f314b6adbf0bd9",
+    "repeat-001/test_workbench_engine_lab/exercise/test_workbench_engine_lab.log": "6987297a62dd57d5defde29093ce72add1b3e04ecc2a0bdfe1bc6b59b1b085c5",
+    "repeat-001/test_workbench_engine_lab_session_native/exercise/phase-context.json": "9f25a63a8b383b4a68259ee04af633ffd82c9cf4d0bd7ac5aabf9e3afff6dcd4",
+    "repeat-001/test_workbench_engine_lab_session_native/exercise/test_workbench_engine_lab_session_native.log": "bd1e4a959f2ffeea36137dbba771cd7df47eab265293651ef9d0e707debbf968",
+    "repeat-001/test_workbench_engine_lab_sessions/exercise/phase-context.json": "55352d79b604fe5a092cbf1ed88a0915468275e34a9371a5ccd9a1ce2a766a8b",
+    "repeat-001/test_workbench_engine_lab_sessions/exercise/test_workbench_engine_lab_sessions.log": "ae38117322ceb5e8cf426e1f59a9137c1b837d90a015f20a735ba2745f20f38f",
+    "repeat-001/test_workbench_generator_installed/author/phase-context.json": "72d6790484158c9fec62e207ce8208df70f61e5bbea4fdf069bf39ffd47cd6f5",
+    "repeat-001/test_workbench_generator_installed/author/test_workbench_generator_installed.log": "6bf2ba54c37523b53d69510d5b1564f2769d0594042f7f184033fb9cac2c6d76",
+    "repeat-001/test_workbench_generator_installed/reopen/phase-context.json": "11859eead1844244276245e2871e2bd8b1d4f949724035dd281801ed1dc10c26",
+    "repeat-001/test_workbench_generator_installed/reopen/test_workbench_generator_installed.log": "d37f2a223fd35c6728fb42c1ea936d76ae65f5b6ff5dea1661c50fdf762c88bc",
+    "repeat-001/test_workbench_instance_selection/exercise/phase-context.json": "4074302506db389fd1c393c7be2d12e749a8820da95486054bdbab2fd88d4f9f",
+    "repeat-001/test_workbench_instance_selection/exercise/test_workbench_instance_selection.log": "3be45f06d53bdc462d9bdb2c4cfff13fc2e9e1ea5292616a5e718374e53e98aa",
+    "repeat-001/test_workbench_navigation_status/exercise/phase-context.json": "d228a77d0216b0774dcf6eec0d538e2fc8b2e2bbde69d4b6b33a2400f5ab5685",
+    "repeat-001/test_workbench_navigation_status/exercise/test_workbench_navigation_status.log": "0ae4ae2858534bb04903fed5fc6382cbd9b396adc82cba36a3a831989b00db59",
+    "repeat-001/test_workbench_session_navigation/exercise/phase-context.json": "697b95c6dd19bf607c4d6cf683748b3c0c60b663b6b6835866469160c70f90c3",
+    "repeat-001/test_workbench_session_navigation/exercise/test_workbench_session_navigation.log": "b86438fb01c621a1569b55fb5e81477d5437d01fcb3098694c35ebdb29250e20",
+    "repeat-001/test_workbench_session_preferences/read/phase-context.json": "fa33517beb31ce7b09ede197d09e04e1675bb01ec7a40391b48d73c31e99b098",
+    "repeat-001/test_workbench_session_preferences/read/test_workbench_session_preferences.log": "43a342693804a3407c63302bc4d48a2f938048a2f94738b06c40cb8206cee76b",
+    "repeat-001/test_workbench_session_preferences/unit/phase-context.json": "ba9e2ad3b875cb4be062d460d896fb9d28d12cb46c95456e31e21b308d098d3a",
+    "repeat-001/test_workbench_session_preferences/unit/test_workbench_session_preferences.log": "d310001193a3b1fa9dc1d8386dc94ce23dda1ac19276a85ff453d7c815188a2f",
+    "repeat-001/test_workbench_session_preferences/write/phase-context.json": "ff99088b75a191b0906bc6c6bec9bc0153e170c0fccb4f186618e621e5fea8f5",
+    "repeat-001/test_workbench_session_preferences/write/test_workbench_session_preferences.log": "d2fb45bb48a3e551f1a37d30b4946fc05b0e52540cf8bf2533cb968a4e23a631",
+    "repeat-002/test_feature_launcher/exercise/phase-context.json": "79349f2e5bdb4c0c0b8ee2b4880626817ae216cb3962eb69abd407d2e2fa44de",
+    "repeat-002/test_feature_launcher/exercise/test_feature_launcher.log": "9004409178bd86438188f45ff0a63f4a9c207085d5a518ea56ab3bdf829922b5",
+    "repeat-002/test_feature_worker_preference/exercise/phase-context.json": "2fbd497590005ad36ba649a5dbc04c548791deec9eab569c1806d488d0281c4f",
+    "repeat-002/test_feature_worker_preference/exercise/test_feature_worker_preference.log": "3af8c0aae3c61274ffcbea70b030b43d0a9f73dacbe8a85188c68c6175acb15e",
+    "repeat-002/test_workbench_canvas/author/phase-context.json": "a25ab323577a7df9c4aef36b032e1879a3e239bd6571dbcf6172150a099e32ed",
+    "repeat-002/test_workbench_canvas/author/test_workbench_canvas.log": "6829b6524ebe017dab447c31518ce593e4d8213d27df14070ab3aeebcf0c0809",
+    "repeat-002/test_workbench_canvas/reopen/phase-context.json": "0337136ae529fc3aabd52ab28f6519c8b4312a532149dbb88b64ce935200a229",
+    "repeat-002/test_workbench_canvas/reopen/test_workbench_canvas.log": "902cefc9a3182884aeef28d9cdf7bf16e4224b9f5b250f2a3548a971e7ca2c26",
+    "repeat-002/test_workbench_engine_lab/exercise/engine-lab.png": "70b78369bac277593feb0e1ab7d186ba56fc00f85b31f8733adffe46b16a8ef0",
+    "repeat-002/test_workbench_engine_lab/exercise/phase-context.json": "41804eb512cd19d0b6d3f2559098b18656185773b1adfa8fbed12df54768248e",
+    "repeat-002/test_workbench_engine_lab/exercise/test_workbench_engine_lab.log": "6987297a62dd57d5defde29093ce72add1b3e04ecc2a0bdfe1bc6b59b1b085c5",
+    "repeat-002/test_workbench_engine_lab_session_native/exercise/phase-context.json": "bece7f7ef4b363876786f3fafb2d8cc562dc7899eb821f9d28b087c1fadfb790",
+    "repeat-002/test_workbench_engine_lab_session_native/exercise/test_workbench_engine_lab_session_native.log": "f6475564791a06afa43aa715a83aff8214fee05acdd2ee2fa22cd59c0f34e43d",
+    "repeat-002/test_workbench_engine_lab_sessions/exercise/phase-context.json": "0aa6e8468dae110403aee3e955118a2ab13c809e26421828cc5ef6ae43825936",
+    "repeat-002/test_workbench_engine_lab_sessions/exercise/test_workbench_engine_lab_sessions.log": "ae38117322ceb5e8cf426e1f59a9137c1b837d90a015f20a735ba2745f20f38f",
+    "repeat-002/test_workbench_generator_installed/author/phase-context.json": "0c68e78a9ad84bcb031b4a26499a04effd5afd0976cc6583c2f0e1b67eeea4ba",
+    "repeat-002/test_workbench_generator_installed/author/test_workbench_generator_installed.log": "6bf2ba54c37523b53d69510d5b1564f2769d0594042f7f184033fb9cac2c6d76",
+    "repeat-002/test_workbench_generator_installed/reopen/phase-context.json": "b3eecb1fa3d8a0d709e5c9e2b2ef8eb193db2c61b20dee791f4f3bae8a2389a0",
+    "repeat-002/test_workbench_generator_installed/reopen/test_workbench_generator_installed.log": "d37f2a223fd35c6728fb42c1ea936d76ae65f5b6ff5dea1661c50fdf762c88bc",
+    "repeat-002/test_workbench_instance_selection/exercise/phase-context.json": "71ce1859ab55e542b711d136f08aeeaa86eac7227c7bdf353f1b94d356de3d0e",
+    "repeat-002/test_workbench_instance_selection/exercise/test_workbench_instance_selection.log": "3be45f06d53bdc462d9bdb2c4cfff13fc2e9e1ea5292616a5e718374e53e98aa",
+    "repeat-002/test_workbench_navigation_status/exercise/phase-context.json": "f09690039a36b59883d6200c23093c63c45061919fe82acfb20b6eb7be8dfd83",
+    "repeat-002/test_workbench_navigation_status/exercise/test_workbench_navigation_status.log": "b20b7d85f3a04b1e12900779fe7038f57fc8a8df94b21057994e51373599141d",
+    "repeat-002/test_workbench_session_navigation/exercise/phase-context.json": "8fb5c574b2bbbfc230acc478da0a5e06e81566071e3393b544e883cbe83b4e5b",
+    "repeat-002/test_workbench_session_navigation/exercise/test_workbench_session_navigation.log": "5c3c25f9ba47c25bfe5b160aa452e791605fc39aac460c5eafc5539a1859745e",
+    "repeat-002/test_workbench_session_preferences/read/phase-context.json": "bb0e1045f50f0d2f3526ac735d8f69d0ed6e930d6a9dbf96e0d0249fb02fc96e",
+    "repeat-002/test_workbench_session_preferences/read/test_workbench_session_preferences.log": "43a342693804a3407c63302bc4d48a2f938048a2f94738b06c40cb8206cee76b",
+    "repeat-002/test_workbench_session_preferences/unit/phase-context.json": "06bbff0a5d60b65c57ec52716213ff392daaefd90d51a2ef120f53db543d75ac",
+    "repeat-002/test_workbench_session_preferences/unit/test_workbench_session_preferences.log": "d310001193a3b1fa9dc1d8386dc94ce23dda1ac19276a85ff453d7c815188a2f",
+    "repeat-002/test_workbench_session_preferences/write/phase-context.json": "749439f62521a3d89554825c6fac3abc639f3bdadf3da3986d8e7b4815e97ea5",
+    "repeat-002/test_workbench_session_preferences/write/test_workbench_session_preferences.log": "d2fb45bb48a3e551f1a37d30b4946fc05b0e52540cf8bf2533cb968a4e23a631",
+    "repeat-003/test_feature_launcher/exercise/phase-context.json": "281e54e7c8f9b908480d3f3eb9921ec02b542b55859fb210e326ffb3c276f3f8",
+    "repeat-003/test_feature_launcher/exercise/test_feature_launcher.log": "9004409178bd86438188f45ff0a63f4a9c207085d5a518ea56ab3bdf829922b5",
+    "repeat-003/test_feature_worker_preference/exercise/phase-context.json": "88e0850d51540ee974020096dbbdf0cc20101d4b9b13618a8616fcc55a4fc83a",
+    "repeat-003/test_feature_worker_preference/exercise/test_feature_worker_preference.log": "3af8c0aae3c61274ffcbea70b030b43d0a9f73dacbe8a85188c68c6175acb15e",
+    "repeat-003/test_workbench_canvas/author/phase-context.json": "884674375af0ae38474d7d2fb3db1e416fba7858d35793e6bc6df574c7faa79c",
+    "repeat-003/test_workbench_canvas/author/test_workbench_canvas.log": "329560663813e5e64556d39c7285c76800d00b819787d4e57ded31f4ff0b0e80",
+    "repeat-003/test_workbench_canvas/reopen/phase-context.json": "f27d799b7f8cf7efa3603c9c55ff6ac04e3fcfeb6f38efea0575c8343fe2a671",
+    "repeat-003/test_workbench_canvas/reopen/test_workbench_canvas.log": "e5b21eba50eab6af4aef3894080e86609dc75cbc1dc9a29024fdf61177108b61",
+    "repeat-003/test_workbench_engine_lab/exercise/engine-lab.png": "b7aae55737abd7f0f2a5951e452d941be1c8cf987a527f31fc2987ba39ad03b9",
+    "repeat-003/test_workbench_engine_lab/exercise/phase-context.json": "074f5512ba41bab50c8df35f4b0eae19fe3b926fc67ea6f7540f844df9df9cc5",
+    "repeat-003/test_workbench_engine_lab/exercise/test_workbench_engine_lab.log": "6987297a62dd57d5defde29093ce72add1b3e04ecc2a0bdfe1bc6b59b1b085c5",
+    "repeat-003/test_workbench_engine_lab_session_native/exercise/phase-context.json": "ca3ae25fc4e397211cf34563a894f819fa509093bccbfbaf422b8bab34ec59a1",
+    "repeat-003/test_workbench_engine_lab_session_native/exercise/test_workbench_engine_lab_session_native.log": "3db2111af1214c0c955c1d7e4f382e0953c2eb5e55290b0b805ed63a9f6f39d4",
+    "repeat-003/test_workbench_engine_lab_sessions/exercise/phase-context.json": "de53076b982b98092496daa37f97e392787c84ece11a2360ed41a0a9f0d8d1d7",
+    "repeat-003/test_workbench_engine_lab_sessions/exercise/test_workbench_engine_lab_sessions.log": "ae38117322ceb5e8cf426e1f59a9137c1b837d90a015f20a735ba2745f20f38f",
+    "repeat-003/test_workbench_generator_installed/author/phase-context.json": "be63440e785081cdc3248958817c04c5e099d0c22667a48325a122df4a5b0782",
+    "repeat-003/test_workbench_generator_installed/author/test_workbench_generator_installed.log": "6bf2ba54c37523b53d69510d5b1564f2769d0594042f7f184033fb9cac2c6d76",
+    "repeat-003/test_workbench_generator_installed/reopen/phase-context.json": "57434c770cbe41c1ea40911e38c19cb50c339d35036f401d99deaaa89e17b54f",
+    "repeat-003/test_workbench_generator_installed/reopen/test_workbench_generator_installed.log": "d37f2a223fd35c6728fb42c1ea936d76ae65f5b6ff5dea1661c50fdf762c88bc",
+    "repeat-003/test_workbench_instance_selection/exercise/phase-context.json": "9aa5bfbb57ae853e6a0b951291ee7c42121c6315cbf28475b59168d7a8b815e6",
+    "repeat-003/test_workbench_instance_selection/exercise/test_workbench_instance_selection.log": "3be45f06d53bdc462d9bdb2c4cfff13fc2e9e1ea5292616a5e718374e53e98aa",
+    "repeat-003/test_workbench_navigation_status/exercise/phase-context.json": "52553b1c3d576d618bd0bf9ae58972052ec4dd35201075a38fe7b4e89abb47d0",
+    "repeat-003/test_workbench_navigation_status/exercise/test_workbench_navigation_status.log": "d89c27bc8f3c068ec9d15ac35ea981280967b4c945203bb080549d8d171df1b2",
+    "repeat-003/test_workbench_session_navigation/exercise/phase-context.json": "3e2069be793c668239ee142c969c95c7390fd49acd0138672533b6f4faa920d8",
+    "repeat-003/test_workbench_session_navigation/exercise/test_workbench_session_navigation.log": "e2cc91a087c9e92e59fbe417f43b58a0673594f263b5807e5f0e33ec404a03de",
+    "repeat-003/test_workbench_session_preferences/read/phase-context.json": "4fa24bc98c4bd0b66df7f5e80e16c8d5e265aa1b84221d51fb109ba270c844e0",
+    "repeat-003/test_workbench_session_preferences/read/test_workbench_session_preferences.log": "43a342693804a3407c63302bc4d48a2f938048a2f94738b06c40cb8206cee76b",
+    "repeat-003/test_workbench_session_preferences/unit/phase-context.json": "5aa8e3722df46bfc8e486f2f5156e2f1329bc9c2062c653b2aaa1d2aba96836c",
+    "repeat-003/test_workbench_session_preferences/unit/test_workbench_session_preferences.log": "d310001193a3b1fa9dc1d8386dc94ce23dda1ac19276a85ff453d7c815188a2f",
+    "repeat-003/test_workbench_session_preferences/write/phase-context.json": "d0365dbead1111722a320937ce6be437336c4101198914559b45b696978b0129",
+    "repeat-003/test_workbench_session_preferences/write/test_workbench_session_preferences.log": "d2fb45bb48a3e551f1a37d30b4946fc05b0e52540cf8bf2533cb968a4e23a631",
+    "session-results.json": "dda5a41c9b56e8eb4aba1421733d7353a42e424bef1cef3a446b478f4830f126"
+  },
+  "limits": [
+    "This is Linux source execution on exact c6; Windows, selected extracted evaluator and physical acceptance remain separate.",
+    "This does not retire original3313 Windows budget failure or qualify any later changed input set."
+  ]
+}

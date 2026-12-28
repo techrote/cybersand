@@ -1,0 +1,140 @@
+{
+  "schema": "cybersand-historical-startup-782-retention-v1",
+  "recorded_at": "2026-12-04T18:33:16.071629+00:00",
+  "pr": 782,
+  "classification": "HISTORICAL EVIDENCE",
+  "diagnostic_head": "60a0db0206a6e7ef24b97d44e7cc1db60918dbca",
+  "diagnostic_tree": "f52fd14241738ec20bba1ea5590e9a888c5ee785",
+  "application_source": "bcc92927ce3894a16d5544923cfbf7b1d0339fda",
+  "application_tree": "517164084860a19f18b36cb94f77597eb3220578",
+  "source_delta_scope": "Exactly four diagnostic apparatus paths; no Godot/native/third_party runtime input differences from the frozen application.",
+  "evidence_source": "30c4d2bdead3bae8491b1f6a7c766c97df36970b",
+  "evidence_absent_from_accepted_main_and_880": true,
+  "files": [
+    {
+      "original_commit": "30c4d2bdead3bae8491b1f6a7c766c97df36970b",
+      "original_path": "docs/audits/2026-11-25-art-workbench-collaborative-002/windows-startup-evidence/WINDOWS-STARTUP-OBSERVATIONS.md",
+      "original_mode": "100644",
+      "original_blob": "6e04d704a4adb743ce334fdb870684310ca1a89c",
+      "bytes": 7568,
+      "sha256": "a1dac637e6495264d5c919d8ad2bc8650fd091586fb9cedab5232752906d1c8a",
+      "exact_bytes_retained": true,
+      "retained_original_filename": "WINDOWS-STARTUP-OBSERVATIONS.md",
+      "retention_scope": "Exact original bytes copied to mission external evidence; original commit/blob remains authoritative."
+    },
+    {
+      "original_commit": "30c4d2bdead3bae8491b1f6a7c766c97df36970b",
+      "original_path": "docs/audits/2026-11-25-art-workbench-collaborative-002/windows-startup-evidence/four-arm-summary.json",
+      "original_mode": "100644",
+      "original_blob": "28b360a593f1f0d4abaaaf0121b17e02511bb20d",
+      "bytes": 30761,
+      "sha256": "7d65fc01764d3251fc7bd464ee9ed650f205c4adc13ab29fefc703009e01bfee",
+      "exact_bytes_retained": true,
+      "retained_original_filename": "four-arm-summary.json",
+      "retention_scope": "Exact original bytes copied to mission external evidence; original commit/blob remains authoritative."
+    },
+    {
+      "original_commit": "30c4d2bdead3bae8491b1f6a7c766c97df36970b",
+      "original_path": "docs/audits/2026-11-25-art-workbench-collaborative-002/windows-startup-evidence/omitted-reproducible-cache-hashes.json",
+      "original_mode": "100644",
+      "original_blob": "44f19782231427cd4dc3d08f4a25086773d94a84",
+      "bytes": 28253,
+      "sha256": "b9f45d0e4752e482babc97126fddeb60774586577cd5cbc454391cc65755a294",
+      "exact_bytes_retained": true,
+      "retained_original_filename": "omitted-reproducible-cache-hashes.json",
+      "retention_scope": "Exact original bytes copied to mission external evidence; original commit/blob remains authoritative."
+    },
+    {
+      "original_commit": "30c4d2bdead3bae8491b1f6a7c766c97df36970b",
+      "original_path": "docs/audits/2026-11-25-art-workbench-collaborative-002/windows-startup-evidence/original-job.log",
+      "original_mode": "100644",
+      "original_blob": "db0733b39423c8f957a202350cc22cb7bda0ee6b",
+      "bytes": 132873,
+      "sha256": "f7567ec24b10e38deffcb06f19f5291fe907f59e616debacc64c02bc0d393bff",
+      "exact_bytes_retained": true,
+      "retained_original_filename": "original-job.log",
+      "retention_scope": "Exact original bytes copied to mission external evidence; original commit/blob remains authoritative."
+    },
+    {
+      "original_commit": "30c4d2bdead3bae8491b1f6a7c766c97df36970b",
+      "original_path": "docs/audits/2026-11-25-art-workbench-collaborative-002/windows-startup-evidence/original-measurements-manifest.json",
+      "original_mode": "100644",
+      "original_blob": "3d98cbc684064c1976b062e6b3bc13e258e3cb4e",
+      "bytes": 39740,
+      "sha256": "2483535e977c60ed92b5bc833e933b551ac65f457bc61fdc6f2f705143937b2c",
+      "exact_bytes_retained": true,
+      "retained_original_filename": "original-measurements-manifest.json",
+      "retention_scope": "Exact original bytes copied to mission external evidence; original commit/blob remains authoritative."
+    },
+    {
+      "original_commit": "30c4d2bdead3bae8491b1f6a7c766c97df36970b",
+      "original_path": "docs/audits/2026-11-25-art-workbench-collaborative-002/windows-startup-evidence/original-measurements.zip",
+      "original_mode": "100644",
+      "original_blob": "58b5191e52a5c57bf698e6c230ba02a94aa5de7f",
+      "bytes": 55211,
+      "sha256": "fcd42328682e977c4d6422a7ae6f5bd5da8d0e87ced0ef7cb460f3303c43717b",
+      "exact_bytes_retained": true,
+      "zip_crc_valid": true,
+      "members": 27,
+      "retained_original_filename": "original-measurements.zip",
+      "retention_scope": "Exact original bytes copied to mission external evidence; original commit/blob remains authoritative."
+    },
+    {
+      "original_commit": "30c4d2bdead3bae8491b1f6a7c766c97df36970b",
+      "original_path": "docs/audits/2026-11-25-art-workbench-collaborative-002/windows-startup-evidence/render-profile-job.log",
+      "original_mode": "100644",
+      "original_blob": "443c86ab17de07974811756331f38523bd30b17d",
+      "bytes": 133327,
+      "sha256": "1d8fd1d80ad5c0cad5c949f2a0fa808e6ebc9e6011cef63b0b3615cf3c8ae8d7",
+      "exact_bytes_retained": true,
+      "retained_original_filename": "render-profile-job.log",
+      "retention_scope": "Exact original bytes copied to mission external evidence; original commit/blob remains authoritative."
+    },
+    {
+      "original_commit": "30c4d2bdead3bae8491b1f6a7c766c97df36970b",
+      "original_path": "docs/audits/2026-11-25-art-workbench-collaborative-002/windows-startup-evidence/render-profile-manifest.json",
+      "original_mode": "100644",
+      "original_blob": "a9248cee7b7a0c09e41850a0477b6a33208d5ae5",
+      "bytes": 13504,
+      "sha256": "80785f9bdf4637ffe32f6e484bcc716a38bdd0bb5746aa4420530f7872418c75",
+      "exact_bytes_retained": true,
+      "retained_original_filename": "render-profile-manifest.json",
+      "retention_scope": "Exact original bytes copied to mission external evidence; original commit/blob remains authoritative."
+    },
+    {
+      "original_commit": "30c4d2bdead3bae8491b1f6a7c766c97df36970b",
+      "original_path": "docs/audits/2026-11-25-art-workbench-collaborative-002/windows-startup-evidence/render-profile-measurements.zip",
+      "original_mode": "100644",
+      "original_blob": "279abcf33728f9f9099e96aff846a3f6effdfb31",
+      "bytes": 58530,
+      "sha256": "064378dc64c6a41dd390bf17caf8c7bc5ced82b5314527af265edc443bcfcec2",
+      "exact_bytes_retained": true,
+      "zip_crc_valid": true,
+      "members": 19,
+      "retained_original_filename": "render-profile-measurements.zip",
+      "retention_scope": "Exact original bytes copied to mission external evidence; original commit/blob remains authoritative."
+    },
+    {
+      "original_commit": "30c4d2bdead3bae8491b1f6a7c766c97df36970b",
+      "original_path": "docs/audits/2026-11-25-art-workbench-collaborative-002/windows-startup-evidence/render-profile-summary.json",
+      "original_mode": "100644",
+      "original_blob": "2cf3cfd039dc0334d8ddb992d3292fd2c235069e",
+      "bytes": 7341,
+      "sha256": "131adb1053bc69aa785ef453e47305a6efee6f9e3aabd63fadb9710c62f1be16",
+      "exact_bytes_retained": true,
+      "retained_original_filename": "render-profile-summary.json",
+      "retention_scope": "Exact original bytes copied to mission external evidence; original commit/blob remains authoritative."
+    }
+  ],
+  "qualification_scope": "The original four-arm and three-arm actual Windows observations succeeded. This recovery validates exact historical bytes and compact ZIP integrity; it executes no new application or model.",
+  "causal_limits": [
+    "First render interval is not GPU-only timing or proof of a specific shader function.",
+    "Whole-profile reuse, fixed order and uncontrolled OS caches limit causal attribution.",
+    "No production startup fix, physical Windows/NVIDIA acceptance or native progression acceptance is established.",
+    "Original Windows absent-listener Art hide/close ownership issue remains separate."
+  ],
+  "retention_policy": "Keep exact original diagnostic branch, source pins, complete hosted artifacts and compact measurement packet. Original omission manifests explain reproducible caches and generated CI debug-keystore exclusion.",
+  "recommended_queue_change": "After owner approval of this retained evidence custody, classify as a completed historical diagnostic instead of a pending production feature. Closure remains a separate explicit owner decision; branch retention remains required.",
+  "closure_executed": false,
+  "raw_logs_and_archives_added_to_mission_git_tree": false
+}

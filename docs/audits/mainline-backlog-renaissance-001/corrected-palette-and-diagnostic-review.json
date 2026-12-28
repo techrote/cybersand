@@ -1,0 +1,57 @@
+{
+  "schema": "backlog-corrected-palette-and-diagnostic-review-v1",
+  "observed_at": "2026-12-04 20:15:04 UTC",
+  "candidate": {
+    "pull_request": 913,
+    "source": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+    "tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5",
+    "state": "DRAFT/HOLD"
+  },
+  "palette": {
+    "source": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc",
+    "tree": "14a5cfe04bbdce93045a142cf02379d6118b6150",
+    "run_id": 47413924574,
+    "attempt": 1,
+    "event": "push",
+    "conclusion": "success",
+    "jobs": 8,
+    "producer_cohorts": 6,
+    "process_cases": 19,
+    "independent_reducer_job": 145328285040,
+    "reducer_artifact": 15884360937,
+    "reducer_artifact_sha256": "04fb04d78a577b56945128dc9e78308fcf5b00577614a3138c438e9f1af3941c",
+    "reducer_artifact_bytes": 4534,
+    "local_scope": "Original immutable reducer ZIP bytes, SHA-256, CRC, dependency receipt and suite-result readback verified. Original six roughly 2.83 GB cohort ZIPs were consumed by the independent hosted reducer; this mission did not download every raw cohort locally.",
+    "v3_bounded_semantics": "passed",
+    "cross_backend_cpu_base": "passed under original 2/255 tolerance",
+    "retained_v2_finished_image_diagnostic": "failed; 11 pixels in each blended/full-current frame, maximum RGBA difference 0.3009393513202667; not the v3 acceptance predicate",
+    "transfer_proof": "corrected-full-routing-input-proof.json"
+  },
+  "diagnostic": {
+    "source": "fce236e1c4c2c172fa7543be4e9bf31a441a2361",
+    "tree": "b92e324fa20b7b70e405de17b663b9ea929063f6",
+    "run_id": 47414471105,
+    "attempt": 1,
+    "job_id": 145326397147,
+    "conclusion": "failure",
+    "disposition": "BLOCKED BEFORE OBSERVATIONS",
+    "control": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+    "candidate": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+    "completed_fixture_observations": 0,
+    "import_exit": 0,
+    "import_timeout": false,
+    "job_lifetime_processes": 3,
+    "retained_process_handles": 1,
+    "retirement_proven": false,
+    "reason": "The original control import created transient descendants whose exact handles were not all retained; the unchanged strict Windows Job owner refused retirement despite direct import exit zero.",
+    "artifact_id": 15882484593,
+    "artifact_bytes": 179112,
+    "artifact_sha256": "2d619b668b9594961fc9d2d3762cf22892e02f21b588a416b2458b0bd05a3844",
+    "local_readback": "Immutable artifact bytes, SHA-256, CRC, original source/runtime identities, parent API receipt, import log and process-owner receipt verified.",
+    "scope": "Diagnostic direct-GUI executable envelope differed from the original console command; no liquid assertions ran, no causal result, no original console failure cleared, no retry, no process-owner relaxation."
+  },
+  "remaining": {
+    "full_gde": "Incomplete and known Windows apparatus-path control failure; current run retained unchanged. One-file control correction 7c228e35ddc23b90bda9ace6565d068fa2a1be8c prepared, requiring source-bound execution.",
+    "physical_evaluation": "Not performed; owner acceptance remains outstanding."
+  }
+}

@@ -1,0 +1,1283 @@
+{
+  "schema_version": 1,
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "records": [
+    {
+      "pr": 802,
+      "head": "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+      "tree": "aa6192e29564495e881004be00e3058a883a64bd",
+      "disposition": "Technically ready for owner editorial/software admission; preserve frozen source.",
+      "write_set": [
+        "README.md"
+      ],
+      "checks": {
+        "observed_at": "2026-12-04T17:51:49.003Z",
+        "source": "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+        "total_count": 90,
+        "returned": 90,
+        "counts": {
+          "success": 87,
+          "skipped": 3
+        },
+        "runs": [
+          "https://github.com/techrote/cybersand/actions/runs/46778469212",
+          "https://github.com/techrote/cybersand/actions/runs/46778469054",
+          "https://github.com/techrote/cybersand/actions/runs/46778469143",
+          "https://github.com/techrote/cybersand/actions/runs/46778468983"
+        ],
+        "checks": [
+          {
+            "id": 143126028089,
+            "name": "windows sharded execution coverage",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143126028089"
+          },
+          {
+            "id": 143126028070,
+            "name": "retained execution and physical timing history",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143126028070"
+          },
+          {
+            "id": 143125499029,
+            "name": "linux x86_64",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143125499029"
+          },
+          {
+            "id": 143122528205,
+            "name": "native",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143122528205"
+          },
+          {
+            "id": 143114719427,
+            "name": "linux regression shard 35",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114719427"
+          },
+          {
+            "id": 143114719379,
+            "name": "linux regression shard 34",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114719379"
+          },
+          {
+            "id": 143114719247,
+            "name": "linux regression shard 32",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114719247"
+          },
+          {
+            "id": 143114719213,
+            "name": "linux regression shard 33",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114719213"
+          },
+          {
+            "id": 143114719144,
+            "name": "linux regression shard 30",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114719144"
+          },
+          {
+            "id": 143114719136,
+            "name": "linux regression shard 31",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114719136"
+          },
+          {
+            "id": 143114718893,
+            "name": "linux regression shard 29",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114718893"
+          },
+          {
+            "id": 143114718886,
+            "name": "linux regression shard 28",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114718886"
+          },
+          {
+            "id": 143114717374,
+            "name": "linux regression shard 27",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114717374"
+          },
+          {
+            "id": 143114717216,
+            "name": "linux regression shard 22",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114717216"
+          },
+          {
+            "id": 143114717208,
+            "name": "linux regression shard 24",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114717208"
+          },
+          {
+            "id": 143114717165,
+            "name": "linux regression shard 25",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114717165"
+          },
+          {
+            "id": 143114717152,
+            "name": "linux regression shard 26",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114717152"
+          },
+          {
+            "id": 143114717151,
+            "name": "linux regression shard 23",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114717151"
+          },
+          {
+            "id": 143114717040,
+            "name": "linux regression shard 20",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114717040"
+          },
+          {
+            "id": 143114716880,
+            "name": "linux regression shard 21",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114716880"
+          },
+          {
+            "id": 143114716783,
+            "name": "linux regression shard 19",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114716783"
+          },
+          {
+            "id": 143114716681,
+            "name": "linux regression shard 18",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114716681"
+          },
+          {
+            "id": 143114714926,
+            "name": "linux regression shard 10",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714926"
+          },
+          {
+            "id": 143114714908,
+            "name": "linux regression shard 17",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714908"
+          },
+          {
+            "id": 143114714876,
+            "name": "linux regression shard 14",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714876"
+          },
+          {
+            "id": 143114714865,
+            "name": "linux regression shard 11",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714865"
+          },
+          {
+            "id": 143114714861,
+            "name": "linux regression shard 12",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714861"
+          },
+          {
+            "id": 143114714848,
+            "name": "linux regression shard 0",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714848"
+          },
+          {
+            "id": 143114714847,
+            "name": "linux regression shard 8",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714847"
+          },
+          {
+            "id": 143114714845,
+            "name": "linux regression shard 16",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714845"
+          },
+          {
+            "id": 143114714833,
+            "name": "linux regression shard 5",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714833"
+          },
+          {
+            "id": 143114714832,
+            "name": "linux regression shard 6",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714832"
+          },
+          {
+            "id": 143114714808,
+            "name": "linux regression shard 13",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714808"
+          },
+          {
+            "id": 143114714803,
+            "name": "linux regression shard 15",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714803"
+          },
+          {
+            "id": 143114714802,
+            "name": "linux regression shard 7",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714802"
+          },
+          {
+            "id": 143114714781,
+            "name": "linux regression shard 9",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714781"
+          },
+          {
+            "id": 143114714756,
+            "name": "linux regression shard 2",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714756"
+          },
+          {
+            "id": 143114714711,
+            "name": "linux regression shard 3",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714711"
+          },
+          {
+            "id": 143114714685,
+            "name": "linux regression shard 4",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714685"
+          },
+          {
+            "id": 143114714674,
+            "name": "linux regression shard 1",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714674"
+          },
+          {
+            "id": 143114714052,
+            "name": "art workbench graphical smoke",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714052"
+          },
+          {
+            "id": 143113529572,
+            "name": "windows regression shard 32",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113529572"
+          },
+          {
+            "id": 143113529557,
+            "name": "windows regression shard 31",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113529557"
+          },
+          {
+            "id": 143113529438,
+            "name": "windows regression shard 33",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113529438"
+          },
+          {
+            "id": 143113529238,
+            "name": "windows regression shard 30",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113529238"
+          },
+          {
+            "id": 143113529144,
+            "name": "windows regression shard 29",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113529144"
+          },
+          {
+            "id": 143113529110,
+            "name": "windows regression shard 28",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113529110"
+          },
+          {
+            "id": 143113527757,
+            "name": "windows regression shard 27",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113527757"
+          },
+          {
+            "id": 143113527293,
+            "name": "windows regression shard 25",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113527293"
+          },
+          {
+            "id": 143113527271,
+            "name": "windows regression shard 26",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113527271"
+          },
+          {
+            "id": 143113527228,
+            "name": "windows regression shard 23",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113527228"
+          },
+          {
+            "id": 143113527124,
+            "name": "windows regression shard 24",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113527124"
+          },
+          {
+            "id": 143113527086,
+            "name": "windows regression shard 22",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113527086"
+          },
+          {
+            "id": 143113527080,
+            "name": "windows regression shard 19",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113527080"
+          },
+          {
+            "id": 143113527033,
+            "name": "windows regression shard 21",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113527033"
+          },
+          {
+            "id": 143113526892,
+            "name": "windows regression shard 20",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113526892"
+          },
+          {
+            "id": 143113526812,
+            "name": "windows regression shard 18",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113526812"
+          },
+          {
+            "id": 143113524773,
+            "name": "windows regression shard 0",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524773"
+          },
+          {
+            "id": 143113524525,
+            "name": "windows regression shard 11",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524525"
+          },
+          {
+            "id": 143113524505,
+            "name": "windows regression shard 15",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524505"
+          },
+          {
+            "id": 143113524494,
+            "name": "windows regression shard 13",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524494"
+          },
+          {
+            "id": 143113524463,
+            "name": "windows regression shard 6",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524463"
+          },
+          {
+            "id": 143113524440,
+            "name": "windows regression shard 4",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524440"
+          },
+          {
+            "id": 143113524414,
+            "name": "windows regression shard 1",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524414"
+          },
+          {
+            "id": 143113524413,
+            "name": "windows regression shard 8",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524413"
+          },
+          {
+            "id": 143113524402,
+            "name": "windows regression shard 5",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524402"
+          },
+          {
+            "id": 143113524394,
+            "name": "windows regression shard 17",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524394"
+          },
+          {
+            "id": 143113524391,
+            "name": "windows regression shard 7",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524391"
+          },
+          {
+            "id": 143113524390,
+            "name": "windows regression shard 14",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524390"
+          },
+          {
+            "id": 143113524363,
+            "name": "windows regression shard 10",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524363"
+          },
+          {
+            "id": 143113524359,
+            "name": "windows regression shard 16",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524359"
+          },
+          {
+            "id": 143113524350,
+            "name": "windows regression shard 2",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524350"
+          },
+          {
+            "id": 143113524344,
+            "name": "windows regression shard 9",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524344"
+          },
+          {
+            "id": 143113524342,
+            "name": "windows regression shard 12",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524342"
+          },
+          {
+            "id": 143113524330,
+            "name": "windows regression shard 3",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524330"
+          },
+          {
+            "id": 143110935755,
+            "name": "Native family / worldgen",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143110935755"
+          },
+          {
+            "id": 143110935639,
+            "name": "Native family / tsan",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143110935639"
+          },
+          {
+            "id": 143110935635,
+            "name": "Native family / soliding-asan",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143110935635"
+          },
+          {
+            "id": 143110935596,
+            "name": "Native family / soliding-normal",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143110935596"
+          },
+          {
+            "id": 143110935593,
+            "name": "Native family / native-normal",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143110935593"
+          },
+          {
+            "id": 143110935559,
+            "name": "Native family / asan-ubsan",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143110935559"
+          },
+          {
+            "id": 143110058610,
+            "name": "ready validation scope",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143110058610"
+          },
+          {
+            "id": 143110058527,
+            "name": "ready validation scope",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143110058527"
+          },
+          {
+            "id": 143110058097,
+            "name": "physical-actor-stress",
+            "status": "completed",
+            "conclusion": "skipped",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143110058097"
+          },
+          {
+            "id": 143110056790,
+            "name": "linux build x86_64",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143110056790"
+          },
+          {
+            "id": 143110056735,
+            "name": "windows x86_64",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143110056735"
+          },
+          {
+            "id": 143110056509,
+            "name": "complete execution budgets",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143110056509"
+          },
+          {
+            "id": 143110056164,
+            "name": "Native evidence and provider policy",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143110056164"
+          },
+          {
+            "id": 143110056143,
+            "name": "consistency",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778469143/job/143110056143"
+          },
+          {
+            "id": 143110054761,
+            "name": "exact-source report-only Native scope",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/techrote/cybersand/actions/runs/46778468983/job/143110054761"
+          }
+        ]
+      },
+      "links": {
+        "source": "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+        "tree": "aa6192e29564495e881004be00e3058a883a64bd",
+        "local_link_count": 28,
+        "missing": [],
+        "local_links": [
+          "AGENTS.md",
+          "LICENSE_STATUS.md",
+          "THIRD_PARTY_NOTICES.md",
+          "docs/README.md",
+          "docs/architecture/shared-workbench-authoring-data.md",
+          "docs/decisions/2026-11-14-owner-authoring-intent.md",
+          "docs/images/blacksite-nine/blacksite-nine.png",
+          "docs/images/deepworks/deepworks-atlas.png",
+          "docs/images/neon-reliquary/overview.png",
+          "docs/operations/blacksite-nine-demo.md",
+          "docs/operations/cybersand-codex-development-handover.md",
+          "docs/operations/deepworks-exhibition.md",
+          "docs/operations/local-build-and-validation.md",
+          "docs/operations/materials-lab-authoring.md",
+          "docs/operations/neon-reliquary-demo.md",
+          "docs/operations/persistent-area-ramcache-evaluation.md",
+          "docs/operations/physical-actor-programme.md",
+          "docs/operations/semantic-depth-authoring.md",
+          "docs/operations/workbench-water-lab.md",
+          "docs/reference/product-intent-and-priorities.md",
+          "docs/reference/status-and-roadmap.md",
+          "docs/reference/validation-evidence.md",
+          "docs/systems/generation-workbench-2.md",
+          "docs/systems/physical-actor-rigs.md",
+          "docs/systems/player-control-playground.md",
+          "docs/systems/strata-authoring.md",
+          "docs/systems/strata-optics.md",
+          "docs/systems/thunderbowl-control-reference.md"
+        ]
+      },
+      "remaining": [
+        "Explicit owner editorial/admission approval; no automatic merge or state change."
+      ]
+    },
+    {
+      "source": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+      "tree": "89f109aacf69ac35720f15437dd41e3b36cbb5e2",
+      "checks": [
+        {
+          "name": "Full corrected Documentation and materialized provenance plus original and additive retrieval",
+          "source": "cdfa657c561ae3687a39c7f1bcbdde4b16cefcc3",
+          "protected_candidate_source": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+          "run": 47405209379,
+          "job": 145293832133,
+          "attempt": 1,
+          "status": "completed",
+          "conclusion": "success",
+          "scope": "Reviewed qualification-only workflow overlay; not false exact-candidate-head execution.",
+          "proof": "proof/map-corrected-terminal-qualification.json"
+        }
+      ],
+      "pr": 914,
+      "published_head": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+      "published_tree": "89f109aacf69ac35720f15437dd41e3b36cbb5e2",
+      "local_to_published_relation": "Local8413 and initial remote5443 shared tree88532. Corrected remote979c is a normal two-file follow-on with different tree89f109aa; earlier execution remains historical.",
+      "runtime_invariance": "Eight changed paths all docs-only; no product/native/test/workflow/runtime inputs change.",
+      "manual_review": {
+        "path": "proof/map-manual-answer-review.json",
+        "git_blob": "bce513cabe7327ad64fd646044a856decd8cc2b0",
+        "records": 10
+      },
+      "prior_canonical_qualification": {
+        "source": "8413d3a6beef990c132561be1e9bf869a4628220",
+        "tree": "88532e0a0f41da77c4a0e57204b56d617e167ecb",
+        "checks": [
+          {
+            "name": "docs",
+            "command": [
+              "python3",
+              "tools/ci/check_docs.py"
+            ],
+            "source": "8413d3a6beef990c132561be1e9bf869a4628220",
+            "exit_code": 0,
+            "seconds": 1.646,
+            "log_sha256": "e78814fe0eb3c519a9529fd0108285371dbb1de72a53c9dce14975c2328671c7",
+            "log_file": "map-final-docs.log"
+          },
+          {
+            "name": "repository",
+            "command": [
+              "python3",
+              "tools/ci/check_repository.py"
+            ],
+            "source": "8413d3a6beef990c132561be1e9bf869a4628220",
+            "exit_code": 0,
+            "seconds": 2.568,
+            "log_sha256": "fabdfa6f3cebdc2687a56a2ec79b358eb58d1963b85d0af427f6ff56e4679df2",
+            "log_file": "map-final-repository.log"
+          },
+          {
+            "name": "m11",
+            "command": [
+              "python3",
+              "tools/ci/check_m11_consistency.py"
+            ],
+            "source": "8413d3a6beef990c132561be1e9bf869a4628220",
+            "exit_code": 0,
+            "seconds": 0.675,
+            "log_sha256": "8a902e9528f585b5d77d40881ac2df4076bff609ad23191bf56b26a0b8d79f3d",
+            "log_file": "map-final-m11.log"
+          },
+          {
+            "name": "frozen",
+            "command": [
+              "python3",
+              "tools/docs/retrieval_eval.py",
+              "--output",
+              "/workspace/scratch/3a93e8a33082/historical-evidence/map-final-retrieval-frozen.json"
+            ],
+            "source": "8413d3a6beef990c132561be1e9bf869a4628220",
+            "exit_code": 0,
+            "seconds": 1.122,
+            "log_sha256": "fca898b3ba591873f76ebea7dc4aa4bf9676d412b9812a4ecb804ae2cb376316",
+            "log_file": "map-final-frozen.log"
+          },
+          {
+            "name": "challenges",
+            "command": [
+              "python3",
+              "tools/docs/retrieval_eval.py",
+              "--queries",
+              "docs/reference/retrieval-challenges.json",
+              "--output",
+              "/workspace/scratch/3a93e8a33082/historical-evidence/map-final-retrieval-challenges.json"
+            ],
+            "source": "8413d3a6beef990c132561be1e9bf869a4628220",
+            "exit_code": 0,
+            "seconds": 2.329,
+            "log_sha256": "0a6c492051cfd1901a4507fc3c3d54adfb5d16c0b2353844a6f53e543dfbd06d",
+            "log_file": "map-final-challenges.log"
+          },
+          {
+            "name": "focused",
+            "command": [
+              "python3",
+              "tools/docs/retrieval_eval.py",
+              "--queries",
+              "docs/reference/retrieval-questions-map-authoring.json",
+              "--output",
+              "/workspace/scratch/3a93e8a33082/historical-evidence/map-final-retrieval-focused.json"
+            ],
+            "source": "8413d3a6beef990c132561be1e9bf869a4628220",
+            "exit_code": 0,
+            "seconds": 1.266,
+            "log_sha256": "019457222c686da0b6007d401c2afae197202dc812d4c9955349408fadb5bbd2",
+            "log_file": "map-final-focused.log"
+          }
+        ],
+        "retrieval": [
+          {
+            "name": "frozen",
+            "fixture_sha256": "e056df8e611a01efa341835d5d958391fd64b0295e17bbd7b221b7a5f783dae7",
+            "summary": {
+              "questions": 33,
+              "canonical_hit_at_1": 19,
+              "canonical_hit_at_k": 31,
+              "mrr_at_k": 0.7222,
+              "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+            },
+            "output_sha256": "0dce8ec014cfe410bd4b20de347926510ba257a9a3259b233be005194da2b44d"
+          },
+          {
+            "name": "supplementary",
+            "fixture_sha256": "6776377c7e2cbed33c7785e77d6d8372dfba233dd94f70867b64c09836d51e70",
+            "summary": {
+              "questions": 165,
+              "canonical_hit_at_1": 127,
+              "canonical_hit_at_k": 163,
+              "mrr_at_k": 0.8642,
+              "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+            },
+            "output_sha256": "d9628208d7a4a177004acc46199f3007008f98cc0a01f4764f8154767cb66969"
+          },
+          {
+            "name": "new_map_questions",
+            "fixture_sha256": "791559a6badb507556e1ba49f565c25d721018cd50b204123d8c4e3935fced59",
+            "summary": {
+              "questions": 10,
+              "canonical_hit_at_1": 8,
+              "canonical_hit_at_k": 10,
+              "mrr_at_k": 0.8833,
+              "answer_sufficiency": "Requires separate human/model source review. Canonical hits are not answer correctness."
+            },
+            "output_sha256": "37c9cbea4c8af01076d77bd27aa1dd3a6eb03d0a4e6c86f797575598df4a3c8b"
+          }
+        ],
+        "original_incomplete_attempt": {
+          "source": "150a2417705323f0dfd6b8c7d6e289ed1eb9909e",
+          "case": "supplementary retrieval",
+          "exit_code": -9,
+          "seconds": 3.194,
+          "disposition": "Inconclusive; serialized rerun and complete final canonical-source run passed. Cause unproven."
+        },
+        "local_to_published_relation": "Same complete Git tree, same accepted-main foundation; API publication uses distinct commit metadata. Original local source is not relabelled as published-head execution."
+      },
+      "prior_pr_event_documentation_run": {
+        "id": 47398034867,
+        "url": "https://github.com/techrote/cybersand/actions/runs/47398034867",
+        "source": "5443ff2ae41f80a55c92bc7dbd1dd63f9f9407c1",
+        "event": "pull_request",
+        "status": "completed",
+        "conclusion": "success",
+        "job_id": 145268694728,
+        "explicit_skipped_gate": "Validate dependency pins and published runtime provenance",
+        "scope": "Exact published-source non-skipped assertions pass. Draft skip is not materialized-provenance success."
+      },
+      "prior_full_materialized_documentation_overlay": {
+        "branch": "qualification/mainline-backlog-docs-001",
+        "source": "6341bb61b5aa00442c65b99dade27dc92ffd6b7c",
+        "tree": "7ca0cafd8c94230860ff6dde424b1152412338d6",
+        "parent": "5443ff2ae41f80a55c92bc7dbd1dd63f9f9407c1",
+        "run": 47400559143,
+        "status": "completed",
+        "scope": "One existing Documentation push allowlist entry only; candidate unchanged. Result will remain original-source specific after correction.",
+        "conclusion": "success",
+        "attempt": 1,
+        "job_id": 145277539783,
+        "event": "push",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47400559143",
+        "direct_api_readback": "Root source6341bb61, attempt1, completed-success; materialized-provenance, documentation and retrieval steps all success.",
+        "A_log_review": "Specialist A authenticated actual --require-materialized execution, empty unmaterialized runtime inventory and239 original material controls. Raw decoded log retained in A tool state.",
+        "transfer_limit": "Only original5443 documentation inputs via one-line routing overlay. Neither local8413 results nor this success qualify the two corrected prose paragraphs."
+      },
+      "published_correction": {
+        "source": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+        "tree": "89f109aacf69ac35720f15437dd41e3b36cbb5e2",
+        "parent": "5443ff2ae41f80a55c92bc7dbd1dd63f9f9407c1",
+        "changed_files": [
+          {
+            "path": "docs/operations/map-authoring-native-layers-and-programmes.md",
+            "blob": "7ed1e24b39fc2c42691aae8f8033125bd7b1c99b",
+            "additions": 8,
+            "deletions": 3
+          },
+          {
+            "path": "docs/operations/map-authoring-validation-and-acceptance.md",
+            "blob": "d9d2394764a34c560d9fa904e64b58f92b6106dd",
+            "additions": 6,
+            "deletions": 4
+          }
+        ],
+        "direct_remote_diff_authenticated": true
+      },
+      "full_materialized_corrected_route": {
+        "branch": "qualification/mainline-backlog-docs-corrected-001",
+        "workflow_blob": "0dd620a4204c6c85a7e82898cc35a21d856e1f0d",
+        "status": "completed",
+        "source_review": {
+          "path": "proof/map-corrected-workflow-peer-review.json",
+          "git_blob": "0e175b3065f9fc68581420003fd92162431aa081"
+        },
+        "scope": "Original complete workflow preserved plus permitted route and additive ten-question receipt. No score threshold or mandatory-gate bypass.",
+        "source": "cdfa657c561ae3687a39c7f1bcbdde4b16cefcc3",
+        "tree": "524274b86054f5a906498751bebb9a9980c0528f",
+        "parent": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+        "run": 47405209379,
+        "attempt": 1,
+        "job_id": 145293832133,
+        "event": "push",
+        "conclusion": "success",
+        "url": "https://github.com/techrote/cybersand/actions/runs/47405209379",
+        "completed_at": "2026-12-04T19:20:52Z",
+        "artifact": {
+          "id": 15879989163,
+          "name": "backlog-map-retrieval-cdfa657c561ae3687a39c7f1bcbdde4b16cefcc3-47405209379-1",
+          "bytes": 93763,
+          "sha256": "7609faa0c0043b8e961adc7f8e135923245ab22fcd82ee4fad5ce191f70ccc28",
+          "expires_at": "2027-03-04T19:08:50Z",
+          "crc_all_members_pass": true,
+          "members": [
+            {
+              "path": "map-authoring.contexts.md",
+              "bytes": 145716,
+              "sha256": "8721ed837827c32e366f9b1ecc7341feee4f8ec31c5662e7f74e82462c04f838"
+            },
+            {
+              "path": "map-authoring.json",
+              "bytes": 204954,
+              "sha256": "dccbdae7b38b7e979aef5051913d58c782aaa39020d1b5080913782a3ab9fbcb"
+            },
+            {
+              "path": "inputs.sha256",
+              "bytes": 215,
+              "sha256": "a956973663b142c2b72d22f8a60aebaf7df3ba6a11ade9c1faf8fa443cccfdec"
+            },
+            {
+              "path": "source-commit.txt",
+              "bytes": 41,
+              "sha256": "fe7b90dca9cab9133c3b084468f8535c6a7262442545f63f1c5f13337b7df658"
+            },
+            {
+              "path": "source-tree.txt",
+              "bytes": 41,
+              "sha256": "370a467830f714207f87b41a8cf50a7fbca1320822fcb62290126c3a921270bc"
+            }
+          ],
+          "local_archive": "/workspace/scratch/3a93e8a33082/evidence/map-corrected-current/original-map-retrieval.zip",
+          "public_url": "https://github.com/techrote/cybersand/actions/runs/47405209379/artifacts/15879989163"
+        },
+        "source_transfer": {
+          "proof": "proof/map-corrected-workflow-peer-review.json",
+          "method": "The only execution overlay is the existing Documentation workflow: one permitted branch-route entry and additive focused retrieval execution/retention. Removing those additions reproduces the candidate workflow byte-for-byte. Original commands, required predicates, 240-minute parent budget, source inputs and full materialized provenance remain. No runtime or scientific qualification is inferred.",
+          "exact_candidate_head_execution_claimed": false
+        },
+        "proof": "proof/map-corrected-terminal-qualification.json"
+      },
+      "disposition": "Technically ready for owner editorial/software admission on the corrected protected-input source; retain Draft/HOLD until explicit owner decision.",
+      "classification": "ADMISSION READY",
+      "retrieval_limit": "MAPGUIDE10 retrieves the canonical acceptance chapter at rank 3, but that returned chunk ends at the Windows runner introduction before the corrected complete platform paragraph. The source guide contains the reviewed qualifier; a complete answer must follow the linked source or retrieve its next section. Canonical top-five coverage is not complete standalone answer coverage.",
+      "remaining": [
+        "Explicit owner editorial/software admission of unchanged candidate979c/tree89.",
+        "Before retiring #186/#187, owner acceptance and original historical artifact accessibility or immutable preservation.",
+        "No claim of complete standalone top-five answers, new maps, rendering, browser or target-machine qualification."
+      ]
+    },
+    {
+      "original_pr": 327,
+      "original_head": "c2ada0a8ce80871e2ce5c28bd9f039e1d1fd235a",
+      "source": "9590bb62d77a33fedc684f85298ed212c350d0cd",
+      "tree": "71d8292d957c621428105fec091d9b39903602af",
+      "branch": "admission/backlog-window-placement-001",
+      "disposition": "Draft/HOLD; corrected source and original pure fixture pass. Earlier focused Linux application evidence retains exact prior source; no new portable evaluator or physical acceptance.",
+      "pure_fixture": {
+        "source": "9590bb62d77a33fedc684f85298ed212c350d0cd",
+        "tree": "71d8292d957c621428105fec091d9b39903602af",
+        "parent": "e69d6f05decad559e3b9d51e02af1e0faeaa380f",
+        "result": "PASS",
+        "original_expectations": 14,
+        "return_code": 0,
+        "seconds": 0.316,
+        "allowance_seconds": 1200,
+        "command": [
+          "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/workspace/scratch/3a93e8a33082/window-tests",
+          "--script",
+          "res://tests/test_window_placement.gd"
+        ],
+        "script_sha256": "4cfcc1028e44e103f5c490ab1c4fe936861a008b9fcbd4b4a280cbb55a1285e7",
+        "fixture_sha256": "b363231c2c9ea7fd231f1813160bbee4b2491f093d947bdf008a5718558f8c2e",
+        "log_sha256": "208a340ebe2b2ecc4bc6925342fcb07665525475d96378f46137fff16fadd607",
+        "limits": "Pure original geometry and parser execution only; not Web export, Windows monitor execution, full corrected application replay or physical acceptance."
+      },
+      "application_results": [
+        {
+          "case": "test_feature_launcher",
+          "command": [
+            "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/dev/shm/backlog-historical-window/godot",
+            "--script",
+            "res://tests/test_feature_launcher.gd"
+          ],
+          "watchdog_seconds": 3940,
+          "exit_code": 0,
+          "seconds": 13.094,
+          "error_lines": [],
+          "tail": [
+            "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)",
+            "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+            "",
+            "\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m",
+            "Feature launcher: 43 assertions, 0 failures"
+          ]
+        },
+        {
+          "case": "test_feature_launch_arguments",
+          "command": [
+            "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+            "--headless",
+            "--audio-driver",
+            "Dummy",
+            "--path",
+            "/dev/shm/backlog-historical-window/godot",
+            "--script",
+            "res://tests/test_feature_launch_arguments.gd",
+            "--",
+            "--player-playground"
+          ],
+          "watchdog_seconds": 3940,
+          "exit_code": 0,
+          "seconds": 4.972,
+          "error_lines": [],
+          "tail": [
+            "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)",
+            "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+            "",
+            "\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m",
+            "Direct feature argument and return regression passed"
+          ]
+        }
+      ],
+      "runtime_readback": [
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.x86_64-pc-windows-msvc.dll",
+          "status": "unmaterialized-unselected-platform"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.i686-pc-windows-msvc.dll",
+          "status": "unmaterialized-unselected-platform"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.windows.aarch64-pc-windows-msvc.dll",
+          "status": "unmaterialized-unselected-platform"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.i686-unknown-linux-gnu.so",
+          "status": "unmaterialized-unselected-platform"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.armv7-unknown-linux-gnueabihf.so",
+          "status": "unmaterialized-unselected-platform"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.aarch64-unknown-linux-gnu.so",
+          "status": "unmaterialized-unselected-platform"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.x86_64-linux-android.so",
+          "status": "unmaterialized-unselected-platform"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.i686-linux-android.so",
+          "status": "unmaterialized-unselected-platform"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.armv7-linux-androideabi.so",
+          "status": "unmaterialized-unselected-platform"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.android.aarch64-linux-android.so",
+          "status": "unmaterialized-unselected-platform"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/godot_rapier.wasm",
+          "status": "unmaterialized-unselected-platform"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/wasm-nothreads/godot_rapier.wasm",
+          "status": "unmaterialized-unselected-platform"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.macos.framework/libgodot_rapier.macos.dylib",
+          "status": "unmaterialized-unselected-platform"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.x86_64.framework/libgodot_rapier.ios.x86_64",
+          "status": "unmaterialized-unselected-platform"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.ios.arm64.framework/libgodot_rapier.ios.arm64",
+          "status": "unmaterialized-unselected-platform"
+        },
+        {
+          "path": "godot/addons/cybersand_native/bin/cybersand_native.windows.x86_64.dll",
+          "status": "unmaterialized-unselected-platform"
+        },
+        {
+          "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+          "bytes": 5633848,
+          "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d",
+          "status": "materialized"
+        },
+        {
+          "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+          "bytes": 117275416,
+          "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a",
+          "status": "materialized"
+        }
+      ],
+      "engine": {
+        "version": "4.7.stable.official.5b4e0cb0f",
+        "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "bytes": 144186224,
+        "path": "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64"
+      },
+      "incomplete_attempt": {
+        "case": "test_feature_launcher",
+        "exit_code": 1,
+        "seconds": 12.648,
+        "reason": "Stage omitted accepted examples/worldgen/semantic-refinery.json. Source-complete stage restored original examples and passed original43 assertions. Initial failure not hidden or counted as product defect."
+      },
+      "remaining": [
+        "Corrected-source full application and actual Windows graphical execution.",
+        "Source-matched portable archive and immutable extraction/readback.",
+        "Physical monitor placement; mixed-DPI and real shrink remain unproven.",
+        "Selected Workbench integration after independent #880 admission; B reviewed hook, frozen #913 unchanged."
+      ],
+      "fallback": "Original #880 Q5 archive remains unchanged; do not delay independent admission.",
+      "write_set": [
+        "docs/reference/configuration-reference.md",
+        "godot/.godot/global_script_class_cache.cfg",
+        "godot/scripts/feature_launcher.gd",
+        "godot/scripts/window_placement.gd",
+        "godot/tests/test_window_placement.gd"
+      ],
+      "parent": "e69d6f05decad559e3b9d51e02af1e0faeaa380f",
+      "donor_delta": "Original fixture byte-identical. Utility adds explicit OS.has_feature(\"web\") no-op identified by B review; configuration scope updated. No other utility behavior changed.",
+      "application_results_source": "e69d6f05decad559e3b9d51e02af1e0faeaa380f",
+      "application_results_tree": "9289ca39c84d5ad70caa38a5fd94b6b667f0f826",
+      "application_results_limit": "These original launcher/direct-return passes predate the Web guard correction; no corrected-head full application rerun claimed.",
+      "pr": 919,
+      "published_head": "4c328d68c70376a3922236802ee685eb747ead95",
+      "published_tree": "71d8292d957c621428105fec091d9b39903602af",
+      "publication": {
+        "pr": 919,
+        "url": "https://github.com/techrote/cybersand/pull/919",
+        "source": "4c328d68c70376a3922236802ee685eb747ead95",
+        "tree": "71d8292d957c621428105fec091d9b39903602af",
+        "parent": "7b991938a2b66e3d82e062873eac654eada02282",
+        "state": "Draft/HOLD",
+        "qualified_local_source": "9590bb62d77a33fedc684f85298ed212c350d0cd",
+        "relation": "Complete Git tree equality independently authenticated. Local execution remains bound to its original local commit; no remote exact-head execution is claimed."
+      }
+    },
+    {
+      "original_pr": 328,
+      "original_head": "6e30e42e496d80c5f71c595888c1e1237e7c07f6",
+      "source": "71fe29f94096f73640de4b1e71effb9a0be6535f",
+      "tree": "6fd7be2be2b98b74c405b44aca14ffbb26eb144d",
+      "branch": "admission/backlog-input-test-reliability-001",
+      "disposition": "Draft/HOLD; actual headless fixture complete, original graphical population outstanding.",
+      "scope": "One test file only; original press/release/assertion moved into same frame, no assertion removed, product/native/shader/workflow/runtime inputs unchanged.",
+      "headless": {
+        "source": "71fe29f94096f73640de4b1e71effb9a0be6535f",
+        "command": [
+          "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64",
+          "--headless",
+          "--audio-driver",
+          "Dummy",
+          "--path",
+          "/dev/shm/backlog-historical-input/godot",
+          "--script",
+          "res://tests/test_play_ui005_session_selection.gd"
+        ],
+        "exit_code": 0,
+        "seconds": 13.679,
+        "budget": 3940,
+        "errors": [],
+        "tail": [
+          "Initialize godot-rust (API v4.7.stable.official, runtime v4.7.stable.official, safeguards balanced)",
+          "Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org",
+          "",
+          "\u001b[92mPHYSICS ENGINE 2D: Rapier2D v0.35.2\u001b[39m\u001b[0m",
+          "CYBERSAND_CI_POLICY {\"ok\":true,\"path\":\"res://tests/support/ci_execution_policy.json\",\"scale\":1.0,\"schema_version\":1,\"sha256\":\"9eaec2e6318073bff7cfbac209d2d959a751b85ffd63cb94c147e9be237516dc\",\"watchdogs\":{\"complex_fixture_seconds\":3600.0,\"diagnostic_capture_seconds\":30.0,\"godot_import_seconds\":1200.0,\"graphical_case_seconds\":1200.0,\"hosted_job_minutes\":180.0,\"main_ack_seconds\":600.0,\"operation_seconds\":300.0,\"terminate_grace_seconds\":10.0}}",
+          "PLAY_UI005_RESULT {\"accepted_sessions\":5,\"assertions\":90,\"failures\":0,\"human_feel_qualified\":false,\"native_refusals\":1,\"physical_gamepad_qualified\":false,\"policy_retaining_resets\":5,\"real_host\":\"main.tscn+CyberSimulationWorker+main-thread-Rapier\",\"rendered_pacing_measured\":false,\"retries\":0,\"rows\":[{\"actor_epoch\":2,\"policy_hash\":\"f67a65e86df64b4353ec62f20164ac392698c64cc5ff4ce79d8d95abc199a8dc\",\"receipt_hash\":\"b83cdfbf3e896dc66dbb9569909f57f93d4afe9a53abb9855518c9fe1833ed82\",\"rig\":\"stuntbuggy\",\"selection\":{\"actor\":\"stuntbuggy\",\"camera\":\"follow\",\"controls\":\"keyboard_gamepad\",\"map\":\"playground/player-course\",\"rules\":\"lap\"},\"world_generation\":3},{\"actor_epoch\":4,\"policy_hash\":\"4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a\",\"receipt_hash\":\"ee78b38e92e4bed9a2659907942d8a17f88bd07aa6248c6cc9c51fc5fd428de0\",\"rig\":\"trialsbike\",\"selection\":{\"actor\":\"trialsbike\",\"camera\":\"overview\",\"controls\":\"keyboard\",\"map\":\"playground/player-course\",\"rules\":\"freeplay\"},\"world_generation\":5},{\"actor_epoch\":6,\"policy_hash\":\"f67a65e86df64b4353ec62f20164ac392698c64cc5ff4ce79d8d95abc199a8dc\",\"receipt_hash\":\"b6915d7d888f3a89230c270e5d3d74e3ae3a61d75b91bc51203a2b878ed2ba95\",\"rig\":\"acrobat\",\"selection\":{\"actor\":\"acrobat\",\"camera\":\"follow\",\"controls\":\"keyboard_gamepad\",\"map\":\"playground/player-course\",\"rules\":\"lap\"},\"world_generation\":7},{\"actor_epoch\":8,\"policy_hash\":\"4b7922ad7badb443556d82ea0c624c259da7b75e85f92f87cdab216f95cab53a\",\"receipt_hash\":\"a979f69719c075ae127d4194fe3be63e402c65467dbfc302b757b0bc6629461d\",\"rig\":\"arcadelander\",\"selection\":{\"actor\":\"arcadelander\",\"camera\":\"overview\",\"controls\":\"keyboard\",\"map\":\"playground/player-course\",\"rules\":\"freeplay\"},\"world_generation\":9},{\"actor_epoch\":10,\"policy_hash\":\"f67a65e86df64b4353ec62f20164ac392698c64cc5ff4ce79d8d95abc199a8dc\",\"receipt_hash\":\"1e4c484c8ed58f76b9dc609778d4fe4a541c5bd217c858e1b0632334745f2571\",\"rig\":\"jetbarrel\",\"selection\":{\"actor\":\"jetbarrel\",\"camera\":\"follow\",\"controls\":\"keyboard_gamepad\",\"map\":\"playground/player-course\",\"rules\":\"lap\"},\"world_generation\":11}],\"synthetic_focus_and_device_enumeration\":true,\"window_layout_checked\":false}"
+        ]
+      },
+      "runtime_readback": {
+        "source": "71fe29f94096f73640de4b1e71effb9a0be6535f",
+        "tree": "6fd7be2be2b98b74c405b44aca14ffbb26eb144d",
+        "materialized": [
+          {
+            "path": "godot/addons/cybersand_native/bin/libcybersand_native.linux.x86_64.so",
+            "bytes": 5633848,
+            "sha256": "c35f1b936b1bb68a3a386cf7b2f2bb1be71e00e5402908935805a54fdbc62c4d"
+          },
+          {
+            "path": "godot/addons/godot-rapier2d/bin/libgodot_rapier.linux.x86_64-unknown-linux-gnu.so",
+            "bytes": 117275416,
+            "sha256": "566e68ae53bfb2eb7018c8e7d0dd3727121bf696462039b780a33d6b8369c66a"
+          }
+        ]
+      },
+      "engine": {
+        "version": "4.7.stable.official.5b4e0cb0f",
+        "sha256": "f85bbc6b15e22416c7d797cd60b63286dd67b9cb13498847056c18520ae55a75",
+        "bytes": 144186224,
+        "path": "/workspace/scratch/b768da0f1685/shared-tools/godot-4.7-linux/Godot_v4.7-stable_linux.x86_64"
+      },
+      "graphical_attempts": [
+        {
+          "exit_code": -9,
+          "seconds": 6.523,
+          "environment": "isolated Xorg, Mesa llvmpipe Compatibility",
+          "log": "input-test-graphical.log"
+        },
+        {
+          "exit_code": -9,
+          "seconds": 9.14,
+          "environment": "same, LP_NUM_THREADS=2 and GALLIVM_PERF=nopt",
+          "log": "input-test-graphical-hosted-env.log"
+        }
+      ],
+      "graphical_outcome": "Both externally terminated before fixture result; cause unproven. Original3940s external and internal allowances preserved; not a timeout or PASS. No further repetitive local attempt without diagnosed correction.",
+      "remaining": [
+        "Actual resulting-source original95-assertion graphical fixture on Linux/Windows using applicable hosted gates.",
+        "Owner software admission after required checks; physical tour unnecessary for test-only patch.",
+        "Focused graphical fixture qualification is supplemental; it does not waive other mandatory full GDExtension/Documentation gates for the resulting source."
+      ],
+      "scope_limits": "Five display-only window assertions not counted in90 headless passes; device enumeration/focus synthetic, no physical gamepad or human-feel claim.",
+      "write_set": [
+        "godot/tests/test_play_ui005_session_selection.gd"
+      ],
+      "pr": 918,
+      "published_head": "2984294998fe4de5ca42fe2f016890f6706ceb0d",
+      "published_tree": "6fd7be2be2b98b74c405b44aca14ffbb26eb144d",
+      "publication": {
+        "pr": 918,
+        "url": "https://github.com/techrote/cybersand/pull/918",
+        "source": "2984294998fe4de5ca42fe2f016890f6706ceb0d",
+        "tree": "6fd7be2be2b98b74c405b44aca14ffbb26eb144d",
+        "parent": "7b991938a2b66e3d82e062873eac654eada02282",
+        "state": "Draft/HOLD",
+        "qualified_local_source": "71fe29f94096f73640de4b1e71effb9a0be6535f",
+        "relation": "Complete Git tree equality independently authenticated. Local execution remains bound to its original local commit; no remote exact-head execution is claimed."
+      }
+    }
+  ],
+  "raw_log_custody": "Original process logs and complete retrieval reports remain outside Git in the principal owner evidence bundle; audit stores exact commands, identities, outcomes and hashes."
+}

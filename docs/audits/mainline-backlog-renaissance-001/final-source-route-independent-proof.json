@@ -1,0 +1,105 @@
+{
+  "status": "passed",
+  "candidate_source": "b2edb331a0e031b2126fa0efc29c91471a74d4fc",
+  "candidate_tree": "143f95fc2fd4be7113615e2eddfc621f13da156d",
+  "qualifier_source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+  "qualifier_tree": "3714d12205a50a876113d2f78d27bc481ca5ca2d",
+  "qualifier_parent": "b2edb331a0e031b2126fa0efc29c91471a74d4fc",
+  "branch": "qualification/mainline-backlog-final-source-001",
+  "full_tree_difference_paths": [
+    ".github/workflows/art-session-logging.yml",
+    ".github/workflows/documentation.yml",
+    ".github/workflows/gdextension.yml",
+    ".github/workflows/native.yml",
+    ".github/workflows/palette-shader-qualification.yml",
+    ".github/workflows/workbench-production-completion-002.yml",
+    ".github/workflows/workbench-session-budget-qualification.yml",
+    ".github/workflows/workbench-session-reliability.yml"
+  ],
+  "workflows": [
+    {
+      "path": ".github/workflows/art-session-logging.yml",
+      "candidate_blob": "f46a9066b21ff5095b1948e2ff177bd942ef23d3",
+      "qualifier_blob": "02fe1603025b7e936fdb4248b7fed55a7377bcf8",
+      "candidate_sha256": "a5b747387371854d8deedfe306a1f1fe8982990d97cc8cc4e5311aa590c9424d",
+      "qualifier_sha256": "f762e127d3d9463f0c2c70c6a345a5c60166bd63248eaee2e39ce566e37ced76",
+      "removing_only_new_route_recovers_original_bytes": true,
+      "jobs_commands_providers_limits_caps_unchanged": true
+    },
+    {
+      "path": ".github/workflows/documentation.yml",
+      "candidate_blob": "52b6f355c71e4c8c8aaed9affb65afd494e4bcb4",
+      "qualifier_blob": "9a925e131c23a46ea6726d6d4982162f78587bda",
+      "candidate_sha256": "51701488b8afd14488856fb46ef02ab3f6d3865e37d3f29de8e261f0b1d24aeb",
+      "qualifier_sha256": "8d820b7c5b9a6bf982d6b4d37fb0dfec5d6bc280026ccd0f8dff91aeb2a6c5f4",
+      "removing_only_new_route_recovers_original_bytes": true,
+      "jobs_commands_providers_limits_caps_unchanged": true
+    },
+    {
+      "path": ".github/workflows/gdextension.yml",
+      "candidate_blob": "443cd7b552fdb3cc1b02a3e67302dd19f1850dc9",
+      "qualifier_blob": "8b2d7303de7e90baf49faa1e4baa0ce4b4c4ec9b",
+      "candidate_sha256": "7b3affc151d89c7df46d21a04ebcfe264c04d95885489b38ae0be794eb696cb9",
+      "qualifier_sha256": "8d3466f79348e533554a1470cb835d7255a32737acbaffc8087e384ff08e9cd2",
+      "removing_only_new_route_recovers_original_bytes": true,
+      "jobs_commands_providers_limits_caps_unchanged": true
+    },
+    {
+      "path": ".github/workflows/native.yml",
+      "candidate_blob": "33af3709ad31c80bed124b1659c603c108ea62c0",
+      "qualifier_blob": "ba2f91813989fca1f83f1449db09dc1a4985e309",
+      "candidate_sha256": "0d6f2292d0539f5203fdf132d6ab990fd67cce60abec7ee92293416b8e0e6754",
+      "qualifier_sha256": "59a78b15f2a4166f2ff2a37cb32b6a8f4e472370ac3b9b025af0456f55edf39b",
+      "removing_only_new_route_recovers_original_bytes": true,
+      "jobs_commands_providers_limits_caps_unchanged": true
+    },
+    {
+      "path": ".github/workflows/palette-shader-qualification.yml",
+      "candidate_blob": "e9f1b13ae7fb9d260f04354e9a0cb2693e780718",
+      "qualifier_blob": "4b6caac27ba99421475764fb9a4e35c1808fc06a",
+      "candidate_sha256": "ef7265005410e2929f288b4435f64e27197da56b37482985f4f9cb30fa0fb461",
+      "qualifier_sha256": "981bcc9b0f64cf320189d896a10c1947e0530cb3f07cc61e250628118a89ed3a",
+      "removing_only_new_route_recovers_original_bytes": true,
+      "jobs_commands_providers_limits_caps_unchanged": true
+    },
+    {
+      "path": ".github/workflows/workbench-production-completion-002.yml",
+      "candidate_blob": "8631ba5f69b222d9ca12329848aa9074e8a213ba",
+      "qualifier_blob": "b284150d36bf83d631192b3ded90566fa75a9736",
+      "candidate_sha256": "e1cf1b43ef88f21b05a9a961484e7c53907a3a08e110a0dc70c91d30746e3c9b",
+      "qualifier_sha256": "e3897599944d5ad85c29554408a1f0bf8c910f54796be25b506b471dba455085",
+      "removing_only_new_route_recovers_original_bytes": true,
+      "jobs_commands_providers_limits_caps_unchanged": true
+    },
+    {
+      "path": ".github/workflows/workbench-session-budget-qualification.yml",
+      "candidate_blob": "69f9b41f0a8e93c988b849d0c8c55af80499003c",
+      "qualifier_blob": "ab5f447c45c11cb8db791270746550f76cfb4c7f",
+      "candidate_sha256": "3652cea729819b847e9c4133713a650d430ad843663ddd7f782f7e2690701bc8",
+      "qualifier_sha256": "fc0c430967384528f382d9c481416192874b4dad9992d44540ac7bc19e69f242",
+      "removing_only_new_route_recovers_original_bytes": true,
+      "jobs_commands_providers_limits_caps_unchanged": true
+    },
+    {
+      "path": ".github/workflows/workbench-session-reliability.yml",
+      "candidate_blob": "b765eec835fb2ee02e16e0c35e7735569292644a",
+      "qualifier_blob": "c6270026a1ba43e7387193b92c12a2688a873d3d",
+      "candidate_sha256": "135b8938075706a2c06c2332a4e5900538abd41f8b68358adefec1b79337b27a",
+      "qualifier_sha256": "90571bab75c304dbefa3f72cea20bf1d8b1e53a63861d6009b38a8a1897bc9a1",
+      "removing_only_new_route_recovers_original_bytes": true,
+      "jobs_commands_providers_limits_caps_unchanged": true
+    }
+  ],
+  "all_other_tree_entries_identical": true,
+  "protected_scope_reference": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+  "protected_scopes": [
+    "native",
+    "godot/native_extension",
+    "godot/addons",
+    "third_party",
+    "materials",
+    "godot/tests/support/ci_execution_policy.json"
+  ],
+  "protected_changes": [],
+  "scope": "Execution-input transfer proof only; actual gates must finish on their recorded qualifier source. No Draft skips or report-only classifier are substituted."
+}

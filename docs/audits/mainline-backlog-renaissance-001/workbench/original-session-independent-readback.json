@@ -1,0 +1,960 @@
+{
+  "schema": "cybersand-original-session-readback-v1",
+  "observed_at": "2026-12-04T18:26:03.862953+00:00",
+  "source_manifest_blob": "61dfbf7e4f80c0fefc758a45b4e64d3a6e54ce41",
+  "completion_reader_blob": "ca877baebdbfbe905e44ea9139d8a934ddd449b1",
+  "completion_reader_scope": "Unchanged completion function and footer expressions parsed from the exact original runner; independent archive/hash/denominator/context checks surround the original assertion parser.",
+  "original_family_population": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10"
+  ],
+  "review": [
+    {
+      "platform": "linux",
+      "artifact_id": 15681498934,
+      "archive_bytes": 15341252,
+      "archive_sha256": "6b1bb08d9e8e4b6f588b29e079e300edc9655ada7ba47b99deaddad0eeb8118e",
+      "archive_crc_valid": true,
+      "source_commit": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1",
+      "source_tree": "fdafc563b3c87eedf4478e7860a852d9b4ca4395",
+      "original_run": 47025000305,
+      "run_attempt": 1,
+      "actual_graphical_processes": 45,
+      "all_natural_zero_exits": true,
+      "original_completion_logs_and_context_hashes_checked": true,
+      "largest_original_watchdog_seconds": 3940.0,
+      "report_sha256": "44324c18e3f68c0ccb01687dce2a145009fed27f4f790e1e58a891076f1156dc",
+      "verified_rows": [
+        {
+          "repeat": 1,
+          "case": "test_feature_launcher",
+          "phase": "exercise",
+          "checks": 43,
+          "seconds": 22.865,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "9004409178bd86438188f45ff0a63f4a9c207085d5a518ea56ab3bdf829922b5",
+          "original_phase_context_sha256": "fce5aa7cebfc7a8a24057654e8969f114df4a9cc8aef1edc947c427e60f434a3"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_session_navigation",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 7.435,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "b0f73c18043e96f1e441b386f3164f9634c263e596b768f656f4c42070871a86",
+          "original_phase_context_sha256": "d3fdc8bda90e256001c3aadf22216295ab46a04711cf227b76cb61186149fc1d"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_navigation_status",
+          "phase": "exercise",
+          "checks": 7,
+          "seconds": 5.827,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "e3e08521c2110a25fbe5bf0b036d862c26259b08a32bb01ec833164a89d19840",
+          "original_phase_context_sha256": "7d3f1fe1ec226fda4cc968b0c98b20881ca865b2b532b054ae9a232c8381a0c9"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_instance_selection",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 13.199,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "3be45f06d53bdc462d9bdb2c4cfff13fc2e9e1ea5292616a5e718374e53e98aa",
+          "original_phase_context_sha256": "77ca931fc6617625020b8c56839edaf4db95c51c5532ac1a738dfcdee847ae72"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_canvas",
+          "phase": "author",
+          "checks": 199,
+          "seconds": 108.779,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "5b5f9707e3bb30874ba444a8cacf3f672abc4ffa9da1b61b8b476ab2ae7bcb4c",
+          "original_phase_context_sha256": "bc396fb4be2f3654c5dc49bec2181210a8363a2afe859cf5d3f8c5c70ec349e8"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_canvas",
+          "phase": "reopen",
+          "checks": 23,
+          "seconds": 7.567,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "424547f8103a43d23959906f7f5e59ec94686e35061cdb0ae89a371e4fb2a0c7",
+          "original_phase_context_sha256": "6ce11dc8acda5bebc8360c25eec3dd5daa7e1d9c16a5b61563e48fa56bb49980"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_generator_installed",
+          "phase": "author",
+          "checks": 17,
+          "seconds": 23.175,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "6bf2ba54c37523b53d69510d5b1564f2769d0594042f7f184033fb9cac2c6d76",
+          "original_phase_context_sha256": "e23aefa9ca500ba2a5b2d262b32ee6dab52047453a332677c89fdf5986bf767f"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_generator_installed",
+          "phase": "reopen",
+          "checks": 18,
+          "seconds": 22.439,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "d37f2a223fd35c6728fb42c1ea936d76ae65f5b6ff5dea1661c50fdf762c88bc",
+          "original_phase_context_sha256": "85fde761133084899d0da03450b60ab5f7ea422ac8d9fc1dfb68606e1d1fccbd"
+        },
+        {
+          "repeat": 1,
+          "case": "test_feature_worker_preference",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 2.411,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "fe99a4de98134a8e6c3f20278586c2396b5c0f86111ff517432f04be372e990c",
+          "original_phase_context_sha256": "0538c2d1caec310b6779ea4b165ede8c8183eb7ab9e22cd9d37f33d16ab8a1e4"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_session_preferences",
+          "phase": "unit",
+          "checks": 121,
+          "seconds": 5.123,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "2b6d953aea96f9263d1bf726ebb91a3b5bd903a65c91273149fced4ba727f091",
+          "original_phase_context_sha256": "d2f00250de1b60d32f6dbb1eb99f8390bfa3fd9f0b9cf8653254d755abe66659"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_session_preferences",
+          "phase": "write",
+          "checks": 30,
+          "seconds": 1.771,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "720dfc195a90656f6296392326fb3536b9b3d6dbf9e2ec98febe12588a7d113f",
+          "original_phase_context_sha256": "7c98ab020fc95f66252e8fe3ba4ce6bfbb2955515f79f4330dee6e1eecdcfce4"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_session_preferences",
+          "phase": "read",
+          "checks": 7,
+          "seconds": 1.709,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "1ee96b62f9ab6b2ef37ed7b0f8c4800d384b3fa09c71e04e926e812fe7a1a6ec",
+          "original_phase_context_sha256": "a1b13cff013f581a06868b5fd80da620d1c63179a2545719eae3bf887657bc65"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_engine_lab",
+          "phase": "exercise",
+          "checks": 114,
+          "seconds": 8.641,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "46852d3e4288f73e4d1d949c6bba47286e1219fda93fa8e36e990aaf377f5655",
+          "original_phase_context_sha256": "bb4f9999e4c6786bb662f7e74b5ca31d4ea17cb345ca27e45fa85682a3f2412d"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_engine_lab_session_native",
+          "phase": "exercise",
+          "checks": 42,
+          "seconds": 27.708,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "6db41a71c73b1929af6b8914d1e3caccf89ee2b4cfa2c765fb559b9a87dc306a",
+          "original_phase_context_sha256": "3b137ef66a1ddbc27d7c42ebe52d1e350c2ba9e847ffdb9fe985f93787149090"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_engine_lab_sessions",
+          "phase": "exercise",
+          "checks": 40,
+          "seconds": 0.804,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "08053c328b7ae4e0fa7c760f1a377eacc704a0926ae7a3d5c56aecbab893c5ba",
+          "original_phase_context_sha256": "68e00df6f75f9592e3c8fe059398d2b401de85e7f83991e54bd415b89882a384"
+        },
+        {
+          "repeat": 2,
+          "case": "test_feature_launcher",
+          "phase": "exercise",
+          "checks": 43,
+          "seconds": 12.124,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "9004409178bd86438188f45ff0a63f4a9c207085d5a518ea56ab3bdf829922b5",
+          "original_phase_context_sha256": "75dda4b9efb9a70c8a2cfdf39a9044eb9689530f0024ee4944a8b1ccd1c29d04"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_session_navigation",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 7.165,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "02df13c9c4e2c150f16dfc33850de42e52e5b146e6fe96983e5e161ce7f232fe",
+          "original_phase_context_sha256": "90a138ac1adc1e9fe1da6e227a2ab9f1fb0881d4b5eb9e591ab3f37d9067717e"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_navigation_status",
+          "phase": "exercise",
+          "checks": 7,
+          "seconds": 5.928,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "22da28fb0a9d57d64b570e548f05e578b493a91d1f9ea6030ddf4bb86994a802",
+          "original_phase_context_sha256": "4b369900b4c355e3962b7b42890b5db89463c21cc40522fa0e9c983575289e76"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_instance_selection",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 13.128,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "3be45f06d53bdc462d9bdb2c4cfff13fc2e9e1ea5292616a5e718374e53e98aa",
+          "original_phase_context_sha256": "290fe5083719c4698dff9a38d1e2aa1c1aada617d967f8b5cfc8e0aff6eb155e"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_canvas",
+          "phase": "author",
+          "checks": 199,
+          "seconds": 108.088,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "dac2d6624c2c16185089fb82d22673d408691027524170ae47d876abae61940d",
+          "original_phase_context_sha256": "beecdcddec0746701758b3bbd9aed0fa2d041dd5a206c59f0d907025bd04bca4"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_canvas",
+          "phase": "reopen",
+          "checks": 23,
+          "seconds": 7.536,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "e478647d1ebed2c49ccade10f4001980e8af3fb5252d928066ae4aeed1203946",
+          "original_phase_context_sha256": "2ac2ac70ac710d159f608819b8107ef9a70a38ed37a3c685a99a4894ae7c158b"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_generator_installed",
+          "phase": "author",
+          "checks": 17,
+          "seconds": 22.632,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "6bf2ba54c37523b53d69510d5b1564f2769d0594042f7f184033fb9cac2c6d76",
+          "original_phase_context_sha256": "81a42c5abd0821b1d8ec9f452540d638c31ce69a098db3469c7178ccee6e755c"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_generator_installed",
+          "phase": "reopen",
+          "checks": 18,
+          "seconds": 22.704,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "d37f2a223fd35c6728fb42c1ea936d76ae65f5b6ff5dea1661c50fdf762c88bc",
+          "original_phase_context_sha256": "d2794a1bfd41559e532a5be645bf953dfa34234c20820607d3a95de5318e12df"
+        },
+        {
+          "repeat": 2,
+          "case": "test_feature_worker_preference",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 2.312,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "fe99a4de98134a8e6c3f20278586c2396b5c0f86111ff517432f04be372e990c",
+          "original_phase_context_sha256": "a211b14a5749966cf0e697210de807b3ec7c8fd2dc9f077a26b0fb099fb62427"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_session_preferences",
+          "phase": "unit",
+          "checks": 121,
+          "seconds": 5.123,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "2b6d953aea96f9263d1bf726ebb91a3b5bd903a65c91273149fced4ba727f091",
+          "original_phase_context_sha256": "66bd5524bf61ca5b026750b0bbe68e15157c382388553f96158eca629a3b996f"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_session_preferences",
+          "phase": "write",
+          "checks": 30,
+          "seconds": 1.772,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "720dfc195a90656f6296392326fb3536b9b3d6dbf9e2ec98febe12588a7d113f",
+          "original_phase_context_sha256": "1e841e1108dfea4453152dd1c0c27fe3dbe5c4212390235c4b876e8e1fa09bf7"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_session_preferences",
+          "phase": "read",
+          "checks": 7,
+          "seconds": 1.671,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "1ee96b62f9ab6b2ef37ed7b0f8c4800d384b3fa09c71e04e926e812fe7a1a6ec",
+          "original_phase_context_sha256": "4d3a0e07652594d8b839e3f3cd473fef5c28481a2ca79956b2eb3e67e6855558"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_engine_lab",
+          "phase": "exercise",
+          "checks": 114,
+          "seconds": 8.267,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "46852d3e4288f73e4d1d949c6bba47286e1219fda93fa8e36e990aaf377f5655",
+          "original_phase_context_sha256": "03dce42474e4ffbcb4a9dba9d6ed58e22b91fb3f86e06484b911dd214c60af43"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_engine_lab_session_native",
+          "phase": "exercise",
+          "checks": 42,
+          "seconds": 27.199,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "b8db7aa0053b62fbaf7f84d8c7e884b1ed14c5746d4e66ab24f9ff508207b55d",
+          "original_phase_context_sha256": "f60aff6ea99a56e9ba71123d2b4e7bb427f8bfb044ca5ac486152dc6d781a37a"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_engine_lab_sessions",
+          "phase": "exercise",
+          "checks": 40,
+          "seconds": 0.667,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "08053c328b7ae4e0fa7c760f1a377eacc704a0926ae7a3d5c56aecbab893c5ba",
+          "original_phase_context_sha256": "de8085f704ab2a7b2657ddb89549f76b4eb3a05829340e356e1882a77a211378"
+        },
+        {
+          "repeat": 3,
+          "case": "test_feature_launcher",
+          "phase": "exercise",
+          "checks": 43,
+          "seconds": 11.158,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "9004409178bd86438188f45ff0a63f4a9c207085d5a518ea56ab3bdf829922b5",
+          "original_phase_context_sha256": "1b3d3a7c2da546aa481a84ca26e4c1dd0a19bd5dd673a339daf80611131fee06"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_session_navigation",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 7.047,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "9b16f628f89e5bcdbbbe2cd6baa0afed79e9c986d3c048da7fe5dee9123935ff",
+          "original_phase_context_sha256": "6408a244e52dfe3ee5d5741bc05afc7fc4b136d27cc2d1421696c326e70012db"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_navigation_status",
+          "phase": "exercise",
+          "checks": 7,
+          "seconds": 5.588,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "3a74042a94566ee37a10ceccfd711fae3a99bdc6524616a0099bfa1a72750237",
+          "original_phase_context_sha256": "af4924385f58c9f88b18cf6a081055962d2aabd31261d4fe30de7ca3ce5306ef"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_instance_selection",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 13.63,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "3be45f06d53bdc462d9bdb2c4cfff13fc2e9e1ea5292616a5e718374e53e98aa",
+          "original_phase_context_sha256": "9a8a5ce6f15b18c589beb5ed6c0daa417a33136c6f2d98452dcc191af45b755c"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_canvas",
+          "phase": "author",
+          "checks": 199,
+          "seconds": 107.543,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "cc9cd224f085a81f6333db9f8e5c007f56226096d125b1c6029c59500010e01e",
+          "original_phase_context_sha256": "4e89b9a292801388dd3db5962ecfcf0e7a1bb6c7c7c2557bbe5862ea9552b2e0"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_canvas",
+          "phase": "reopen",
+          "checks": 23,
+          "seconds": 7.699,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "93c98ea763ca7247a755357c41774b9401828eb7d0bad8495e9e4948665a6112",
+          "original_phase_context_sha256": "0f55854f099e849ace43558abfd9e82211f70b6433ead45befbb0e04f4c06141"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_generator_installed",
+          "phase": "author",
+          "checks": 17,
+          "seconds": 22.67,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "6bf2ba54c37523b53d69510d5b1564f2769d0594042f7f184033fb9cac2c6d76",
+          "original_phase_context_sha256": "74ae88c1db5f43469b73fcd053cea6324c57000014f4cff7fd1266b5a225158c"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_generator_installed",
+          "phase": "reopen",
+          "checks": 18,
+          "seconds": 22.873,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "d37f2a223fd35c6728fb42c1ea936d76ae65f5b6ff5dea1661c50fdf762c88bc",
+          "original_phase_context_sha256": "80b42155a3813abbba5eacbce2ba80bf76362e921c9570b245faed80d7b4176f"
+        },
+        {
+          "repeat": 3,
+          "case": "test_feature_worker_preference",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 2.274,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "fe99a4de98134a8e6c3f20278586c2396b5c0f86111ff517432f04be372e990c",
+          "original_phase_context_sha256": "0100c0a97f277f8d8f78b8dc1488f5b76892c351a05457704d8aea1cf964fe3d"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_session_preferences",
+          "phase": "unit",
+          "checks": 121,
+          "seconds": 5.124,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "2b6d953aea96f9263d1bf726ebb91a3b5bd903a65c91273149fced4ba727f091",
+          "original_phase_context_sha256": "300dc8b1896603099c68865620241227ca0eb26fcb7452dab0d05e47586fc939"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_session_preferences",
+          "phase": "write",
+          "checks": 30,
+          "seconds": 1.808,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "720dfc195a90656f6296392326fb3536b9b3d6dbf9e2ec98febe12588a7d113f",
+          "original_phase_context_sha256": "c39aeecac6e86197158ac7245c7d21a105a914408f06ee09e01f4ff560cbc732"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_session_preferences",
+          "phase": "read",
+          "checks": 7,
+          "seconds": 1.724,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "1ee96b62f9ab6b2ef37ed7b0f8c4800d384b3fa09c71e04e926e812fe7a1a6ec",
+          "original_phase_context_sha256": "332ec16f433af69f4caa33c490f80be5014facb71d2aebe247e2e7e90c97a7cb"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_engine_lab",
+          "phase": "exercise",
+          "checks": 114,
+          "seconds": 8.472,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "46852d3e4288f73e4d1d949c6bba47286e1219fda93fa8e36e990aaf377f5655",
+          "original_phase_context_sha256": "3532033c949d8c4b49921bae221ccf354236ee6c77383c3f4e020a8c5353782d"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_engine_lab_session_native",
+          "phase": "exercise",
+          "checks": 42,
+          "seconds": 27.338,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "ea46f243c23a2ef7f850f5a372de6cb72959249498e4bae675ba7fcc6c547818",
+          "original_phase_context_sha256": "a97726f3ff816c526896d7fe71dcb8c76a68c63590893c52323b7d0dbc661cdf"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_engine_lab_sessions",
+          "phase": "exercise",
+          "checks": 40,
+          "seconds": 0.667,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "08053c328b7ae4e0fa7c760f1a377eacc704a0926ae7a3d5c56aecbab893c5ba",
+          "original_phase_context_sha256": "ab0292110a886dee989c4b4031e321ac2ae65fe2c430d9563beae0fedd47172a"
+        }
+      ]
+    },
+    {
+      "platform": "windows",
+      "artifact_id": 15683238279,
+      "archive_bytes": 20661886,
+      "archive_sha256": "d9fc36316f18c64714f386f3596b5ef61563fff3141a613b808180826482bb34",
+      "archive_crc_valid": true,
+      "source_commit": "cc27cc9926cf9129b7dca7b4d1038da07cc77be1",
+      "source_tree": "fdafc563b3c87eedf4478e7860a852d9b4ca4395",
+      "original_run": 47025000305,
+      "run_attempt": 1,
+      "actual_graphical_processes": 45,
+      "all_natural_zero_exits": true,
+      "original_completion_logs_and_context_hashes_checked": true,
+      "largest_original_watchdog_seconds": 3940.0,
+      "report_sha256": "6f7749df45b90fa452d891a9b546c1bb6467652469153bac548aeab42127b816",
+      "verified_rows": [
+        {
+          "repeat": 1,
+          "case": "test_feature_launcher",
+          "phase": "exercise",
+          "checks": 43,
+          "seconds": 49.354,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "dd5e6126b1d1b60d0273a1b23027a9b02fbd8763c00595a34efdc52f8707d742",
+          "original_phase_context_sha256": "b65005c14f4985b31fcf30a8296a2f6419df62c0987bf0b2e0d170914804a42e"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_session_navigation",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 48.55,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "6f37f2cb2c964f186cec0de1ccf7c78192b982a8e8918358f02afd30c0c2773f",
+          "original_phase_context_sha256": "8fa8eef2eec9248ef98e705461ca6ee9c29142501a1c76c37f8fc21c130c01ea"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_navigation_status",
+          "phase": "exercise",
+          "checks": 7,
+          "seconds": 46.46,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "cc7a303f461425ad0f06005e00dd38160fc0270b9ae66fb39355042b8170fcd5",
+          "original_phase_context_sha256": "64288fd23538a18e9599eae1942975e26939edfed6ae3dcdfb0ee7bb501a6e06"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_instance_selection",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 66.445,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "22bb2af64a11409d1a520936e1b2367d694889340beb52e28b6d284a7edc0328",
+          "original_phase_context_sha256": "29128b10bb78830248b571396b6cee3411025aff207b64663cfd9f8e0e4a8f4b"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_canvas",
+          "phase": "author",
+          "checks": 199,
+          "seconds": 237.942,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "638b6d67b922fe85fdb53e68075f3d360e499a77789133c526a760dbcb72937b",
+          "original_phase_context_sha256": "b2867fdf96657938d3b7f50313904dcfdf3fdf4ec5052a3155203cf5d1b7eaee"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_canvas",
+          "phase": "reopen",
+          "checks": 23,
+          "seconds": 12.09,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "5db7304c66cd53a8790b96a1bbad59df585bf2126f2428339d55d4ddaf01e871",
+          "original_phase_context_sha256": "37c20c86a2efb4ec4d7927336714baa38d712374ba17ad519ddfb2bd317af423"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_generator_installed",
+          "phase": "author",
+          "checks": 17,
+          "seconds": 72.495,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "104616183742d63cba7e510dd4384addd3c9a582de00e128b3468d102f8abf45",
+          "original_phase_context_sha256": "11eec1775d8583f757b70e52d97be802c6960ef6207a7b34a2629f01d5535a00"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_generator_installed",
+          "phase": "reopen",
+          "checks": 18,
+          "seconds": 33.632,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "096ae9c91fc330cf89b2c2c355f686fe6fed781b3ecde6747a66083b363466db",
+          "original_phase_context_sha256": "17a884809879dbbc331927743083550d54e16d62d59fed4b6d0fc6b43e17b907"
+        },
+        {
+          "repeat": 1,
+          "case": "test_feature_worker_preference",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 4.52,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "7974bfcc586ea884d854b649c8c2943a3f8d7a9d50b7aa078357994dca36686a",
+          "original_phase_context_sha256": "374b6b5504e301840ab1405b47b1d4078c2318eb85a21f73eb69d52c17c91529"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_session_preferences",
+          "phase": "unit",
+          "checks": 121,
+          "seconds": 7.483,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "f6c0ed546b6317d993c196f40e771fe8fe10abb1ce5babe95c72c2fc0b791dcd",
+          "original_phase_context_sha256": "5bc776b7b6679b4dfef260430fada531990a4062021d990eaa3641466cf89f43"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_session_preferences",
+          "phase": "write",
+          "checks": 30,
+          "seconds": 1.935,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "427835e857f81a83eaca370255284c8041db3b65a0befe8ae4b1ed6ab7589758",
+          "original_phase_context_sha256": "8270d21e504fbfe40a9a8c7039ff74b059e81c0d39a1f570040c7fcf12fd874d"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_session_preferences",
+          "phase": "read",
+          "checks": 7,
+          "seconds": 1.844,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "863a8b3629b520d8206adf49e3e527dfdd99a6bef2f69d4b80d8e1d7345a83fa",
+          "original_phase_context_sha256": "d1d84d6aabf0a3b607cb87e28cca25da1c033ad27832e5c9089502de90daf899"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_engine_lab",
+          "phase": "exercise",
+          "checks": 116,
+          "seconds": 50.283,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "faac5805c43749c8d41ab8c7078606e29bf1a67afb6e47c6b941f2c58f145623",
+          "original_phase_context_sha256": "39d748c77b1fb5cdc884a06f4483b51b0e406b09a5fa24a456c5718a9d30f9a2"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_engine_lab_session_native",
+          "phase": "exercise",
+          "checks": 43,
+          "seconds": 67.983,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "60c5cd2b77023d3a3b730ed16fc83ef386e7e7e493f2d09964feb164e906a957",
+          "original_phase_context_sha256": "ab29c20c990cf3556c5b6709cd3645309bce6d16bce49e831655fdb019a18d12"
+        },
+        {
+          "repeat": 1,
+          "case": "test_workbench_engine_lab_sessions",
+          "phase": "exercise",
+          "checks": 40,
+          "seconds": 3.03,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "d4d5c17917370999aa921753f7628417cf211c33346efec75b6737785befc908",
+          "original_phase_context_sha256": "6aaa18e614e36fd4b73fb03bbc803956ede452ce4b13c878a7994bcb1c7502fe"
+        },
+        {
+          "repeat": 2,
+          "case": "test_feature_launcher",
+          "phase": "exercise",
+          "checks": 43,
+          "seconds": 50.3,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "dd5e6126b1d1b60d0273a1b23027a9b02fbd8763c00595a34efdc52f8707d742",
+          "original_phase_context_sha256": "1e98711930144932027f8108d4bbb63168fa346e539d7e9700a4fcea83e2a27c"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_session_navigation",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 49.331,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "ec15451d9aeee0d28405a483aa4d08cfed93776daa09e867f799fcdb55fd197d",
+          "original_phase_context_sha256": "ff29cf456df81570771a94578a3817aab1464acc009d0e6f2e24515a89cae8a8"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_navigation_status",
+          "phase": "exercise",
+          "checks": 7,
+          "seconds": 47.699,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "4e6c2723c16e27d908ca67d2b8cdecf3ca3ec2e5355131dfa5502c15000488db",
+          "original_phase_context_sha256": "d760e5dca0780e512a5014460411dbe830e9a5ff216f0ad7d5854fb788f080d5"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_instance_selection",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 66.209,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "22bb2af64a11409d1a520936e1b2367d694889340beb52e28b6d284a7edc0328",
+          "original_phase_context_sha256": "caa1de8eed945b554d6f20145b890e6a055ac80b1e2c4636728af430d2302895"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_canvas",
+          "phase": "author",
+          "checks": 199,
+          "seconds": 240.173,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "4e27b7ff9a1182880501e16e295739e3a0a1c4245966da7625bcf6d9d360f13c",
+          "original_phase_context_sha256": "9725ccc4a5735cedecbef682f76d3edfbbc3592ceb7c8b99378b70fc4ec950ad"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_canvas",
+          "phase": "reopen",
+          "checks": 23,
+          "seconds": 12.315,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "d6f27999eb7b39e6b09edd0f233bbffcbc0047a725c58b2ade8e3ac7d367c9ff",
+          "original_phase_context_sha256": "412f14050b81d99eac8dce27f8c9b52c576d40bf5c5d1368ab9e7d8035e9c658"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_generator_installed",
+          "phase": "author",
+          "checks": 17,
+          "seconds": 73.764,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "104616183742d63cba7e510dd4384addd3c9a582de00e128b3468d102f8abf45",
+          "original_phase_context_sha256": "31f2dae6be6b7b52843ce74489c64edc6eeb9f4ad2029dfe3f9515da8a251980"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_generator_installed",
+          "phase": "reopen",
+          "checks": 18,
+          "seconds": 34.212,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "096ae9c91fc330cf89b2c2c355f686fe6fed781b3ecde6747a66083b363466db",
+          "original_phase_context_sha256": "804fe37aa6af2c5a1c2ca7f00d07268734ce0811cb08ec6a26f8e92490ab73db"
+        },
+        {
+          "repeat": 2,
+          "case": "test_feature_worker_preference",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 4.621,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "7974bfcc586ea884d854b649c8c2943a3f8d7a9d50b7aa078357994dca36686a",
+          "original_phase_context_sha256": "5ad396ab642df18992211c8298e1e5dd4d81c8bff1a30f6d8dd847d6cc69bdc5"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_session_preferences",
+          "phase": "unit",
+          "checks": 121,
+          "seconds": 7.488,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "f6c0ed546b6317d993c196f40e771fe8fe10abb1ce5babe95c72c2fc0b791dcd",
+          "original_phase_context_sha256": "2c48aa1239a61406f448af43dd9337cbcd90b46e6ad0330bfa16d26139a2029f"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_session_preferences",
+          "phase": "write",
+          "checks": 30,
+          "seconds": 1.939,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "427835e857f81a83eaca370255284c8041db3b65a0befe8ae4b1ed6ab7589758",
+          "original_phase_context_sha256": "478ece5782a8fcdb5c4d9b9a571cd718bb7d7538ced7c787e38d658ac7778781"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_session_preferences",
+          "phase": "read",
+          "checks": 7,
+          "seconds": 1.94,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "863a8b3629b520d8206adf49e3e527dfdd99a6bef2f69d4b80d8e1d7345a83fa",
+          "original_phase_context_sha256": "683da85c9b414e5f2e5c12d34c543f096503a8825cc5d092a1ebfe59c2e1bd8c"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_engine_lab",
+          "phase": "exercise",
+          "checks": 116,
+          "seconds": 52.429,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "faac5805c43749c8d41ab8c7078606e29bf1a67afb6e47c6b941f2c58f145623",
+          "original_phase_context_sha256": "b44dfc744cb1b908b3b7ca877962928488a7d1173447a355bd62094166cdb81f"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_engine_lab_session_native",
+          "phase": "exercise",
+          "checks": 43,
+          "seconds": 68.295,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "5498eb3b71bbbfe7afd911a2d816214729099df177045afcb8e80a247859b3c1",
+          "original_phase_context_sha256": "5103a986810a81a3fc68a413e533f72fa77e1ead815a3e74f9b7f8a8c899989b"
+        },
+        {
+          "repeat": 2,
+          "case": "test_workbench_engine_lab_sessions",
+          "phase": "exercise",
+          "checks": 40,
+          "seconds": 3.057,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "d4d5c17917370999aa921753f7628417cf211c33346efec75b6737785befc908",
+          "original_phase_context_sha256": "a8206194cfca43201a54acf9186c7751dd2e9df85d066c4524e04cfafa337ffb"
+        },
+        {
+          "repeat": 3,
+          "case": "test_feature_launcher",
+          "phase": "exercise",
+          "checks": 43,
+          "seconds": 50.978,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "dd5e6126b1d1b60d0273a1b23027a9b02fbd8763c00595a34efdc52f8707d742",
+          "original_phase_context_sha256": "0a132f41efac84f38af868253b470391b082e44dfd14f9ef54d8a304bb71f378"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_session_navigation",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 51.249,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "97b5597bb472bde7196cf5db466d9dce684bc35fbe39eac15b31637a671f62eb",
+          "original_phase_context_sha256": "c61696522c6ef4c6a0f48dd0a50421d36b0fcf0cc4c54b045e96211ca8c16a1a"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_navigation_status",
+          "phase": "exercise",
+          "checks": 7,
+          "seconds": 55.319,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "42abc48a5253616f45b5729a13e8a961f19d9f7d0f33792b70264ffaebc33290",
+          "original_phase_context_sha256": "a707a0d731664ef14b32f193d3057582eb911f6c25c613f138270bd7c97052e0"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_instance_selection",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 80.524,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "22bb2af64a11409d1a520936e1b2367d694889340beb52e28b6d284a7edc0328",
+          "original_phase_context_sha256": "54b3df43aa03ccdddd6dd5a0348d61971f19527b9c1108355bb92d99ab64372c"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_canvas",
+          "phase": "author",
+          "checks": 199,
+          "seconds": 255.952,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "d082cfbe9a7078bd6c91d62d6ba07af0e3aa1a12e11250a39cf682a31f683871",
+          "original_phase_context_sha256": "bba42e7e5bb9e5f52185828e6c5c52ff8f2995cb85f1de554855f1063c7832c1"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_canvas",
+          "phase": "reopen",
+          "checks": 23,
+          "seconds": 12.749,
+          "watchdog_seconds": 3940.0,
+          "original_log_sha256": "4df6951ef841be207149f1b9f141156c367558c701ee015a22bd588174288762",
+          "original_phase_context_sha256": "a30995c48dd7ff61b5d384c146182aa064c8b6d2fc81dfa44d8b42773b01bfe9"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_generator_installed",
+          "phase": "author",
+          "checks": 17,
+          "seconds": 73.414,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "104616183742d63cba7e510dd4384addd3c9a582de00e128b3468d102f8abf45",
+          "original_phase_context_sha256": "11377361cad701d7f0e229dbea7e497aabd525ac240dd10836422a40d95574d6"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_generator_installed",
+          "phase": "reopen",
+          "checks": 18,
+          "seconds": 33.795,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "096ae9c91fc330cf89b2c2c355f686fe6fed781b3ecde6747a66083b363466db",
+          "original_phase_context_sha256": "9f3731a409e304e61b53941a789935515a8f39f12ca9b8ba254c0e0061ac57a6"
+        },
+        {
+          "repeat": 3,
+          "case": "test_feature_worker_preference",
+          "phase": "exercise",
+          "checks": 31,
+          "seconds": 4.637,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "7974bfcc586ea884d854b649c8c2943a3f8d7a9d50b7aa078357994dca36686a",
+          "original_phase_context_sha256": "58a5acb0ce870feec1e90034a37f9ed98fccd11cdd38a425fb310f970d10345d"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_session_preferences",
+          "phase": "unit",
+          "checks": 121,
+          "seconds": 7.42,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "f6c0ed546b6317d993c196f40e771fe8fe10abb1ce5babe95c72c2fc0b791dcd",
+          "original_phase_context_sha256": "3ad4ff7b3cc054514bc5311a3957ffc400a387e0fb768878233e1e513759079e"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_session_preferences",
+          "phase": "write",
+          "checks": 30,
+          "seconds": 1.943,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "427835e857f81a83eaca370255284c8041db3b65a0befe8ae4b1ed6ab7589758",
+          "original_phase_context_sha256": "5a9507ce1e23e8118e6c985c1a485d7ebed22ae2ce9eea4b6a184839ea481c73"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_session_preferences",
+          "phase": "read",
+          "checks": 7,
+          "seconds": 1.938,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "863a8b3629b520d8206adf49e3e527dfdd99a6bef2f69d4b80d8e1d7345a83fa",
+          "original_phase_context_sha256": "4a70f5ed7173f99e664db05f7c1f0d4d80114c70fa307b9c8fd07df74f166085"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_engine_lab",
+          "phase": "exercise",
+          "checks": 116,
+          "seconds": 69.552,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "faac5805c43749c8d41ab8c7078606e29bf1a67afb6e47c6b941f2c58f145623",
+          "original_phase_context_sha256": "d37b26ff6e27573c2f1c5dc3f945b86cda0ef3e4c0c80e74700b2fa1e58600ba"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_engine_lab_session_native",
+          "phase": "exercise",
+          "checks": 43,
+          "seconds": 89.489,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "fd0d2cf6fe0127ca657ad871a463444d7f5e0f05195e1029a1d73b7a32bbe74e",
+          "original_phase_context_sha256": "3826d154d1d5f4ecfeb25b8f424ac6985a8c40a8194c4e9ffcacc5a9d450e94d"
+        },
+        {
+          "repeat": 3,
+          "case": "test_workbench_engine_lab_sessions",
+          "phase": "exercise",
+          "checks": 40,
+          "seconds": 3.107,
+          "watchdog_seconds": 1200.0,
+          "original_log_sha256": "d4d5c17917370999aa921753f7628417cf211c33346efec75b6737785befc908",
+          "original_phase_context_sha256": "4d9b7c19e0fa16e3695f3bdd0d4f4cad7379c0b1a0442ee954a4695c2fd25b04"
+        }
+      ]
+    }
+  ],
+  "new_engine_processes_started": 0,
+  "scope": "Original archive receipt/log/context readback of complete historical #879 graphical population. Execution remains bound to cc27cc99. No qualification of #884 parent budgets or #913 changed application is claimed. Original process-retirement limits and earlier failures remain.",
+  "original_budget_contract_limitation": "Historical runner predates the #884 parent guard and new independent custody correction; missing historical parent evidence is not fabricated."
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "cybersand-workbench-original-custody-v1",
+  "observed_at": "2026-12-04T18:26:52.657207+00:00",
+  "artifacts": [
+    {
+      "run_id": 47023753750,
+      "artifact_id": 15685756288,
+      "name": "workbench-production-002-extracted-d22128df5ee785d6b08e5515467a26228d8b7da1-47023753750-1",
+      "bytes": 37032685,
+      "digest": "sha256:c5c2e8acac2a1f81cc3c46afc9e9040d1b860f95377f4c65dab071b263fbae4b",
+      "expires_at": "2027-03-03T02:56:45Z",
+      "expired_at_observation": false,
+      "retention_required_before_closure": true,
+      "current_storage_scope": "Original hosted artifact remains accessible at this observation. A temporary review download is not a permanent archival guarantee."
+    },
+    {
+      "run_id": 47023753750,
+      "artifact_id": 15683107060,
+      "name": "workbench-production-002-Windows-d22128df5ee785d6b08e5515467a26228d8b7da1-47023753750-1",
+      "bytes": 37024422,
+      "digest": "sha256:5e7afcfc5b84c94f395bb839328d03f70c28c777bfcec0a964db5d2c21bd6204",
+      "expires_at": "2027-03-03T02:56:45Z",
+      "expired_at_observation": false,
+      "retention_required_before_closure": true,
+      "current_storage_scope": "Original hosted artifact remains accessible at this observation. A temporary review download is not a permanent archival guarantee."
+    },
+    {
+      "run_id": 47023753750,
+      "artifact_id": 15682949186,
+      "name": "workbench-production-002-windows-d22128df5ee785d6b08e5515467a26228d8b7da1-47023753750-1",
+      "bytes": 99363484,
+      "digest": "sha256:d5a0aaa678add4be3a6b6c46a9391fa3db2f5171445ae7110ef61dfd84a1eec9",
+      "expires_at": "2027-03-03T02:56:45Z",
+      "expired_at_observation": false,
+      "retention_required_before_closure": true,
+      "current_storage_scope": "Original hosted artifact remains accessible at this observation. A temporary review download is not a permanent archival guarantee."
+    },
+    {
+      "run_id": 47023753750,
+      "artifact_id": 15681498307,
+      "name": "workbench-production-002-Linux-d22128df5ee785d6b08e5515467a26228d8b7da1-47023753750-1",
+      "bytes": 29504962,
+      "digest": "sha256:1d03414fa44f676417abab27604e347db3a30e549856a143e2fb1f9bb96d917c",
+      "expires_at": "2027-03-03T02:56:45Z",
+      "expired_at_observation": false,
+      "retention_required_before_closure": true,
+      "current_storage_scope": "Original hosted artifact remains accessible at this observation. A temporary review download is not a permanent archival guarantee."
+    },
+    {
+      "run_id": 47035840630,
+      "artifact_id": 15686305597,
+      "name": "workbench-production-002-original-replay-f6f4de840f37fb971fd9ab13e0c915ba324aeb02-47035840630-1",
+      "bytes": 6682248,
+      "digest": "sha256:42e7217494fcb34e85a9d7eac43a50bff63837980483407ae7083f1550697cae",
+      "expires_at": "2027-03-03T04:31:04Z",
+      "expired_at_observation": false,
+      "retention_required_before_closure": true,
+      "current_storage_scope": "Original hosted artifact remains accessible at this observation. A temporary review download is not a permanent archival guarantee."
+    },
+    {
+      "run_id": 47025000305,
+      "artifact_id": 15683797697,
+      "name": "workbench-sessions-delivery-cc27cc9926cf9129b7dca7b4d1038da07cc77be1-47025000305-1",
+      "bytes": 11883,
+      "digest": "sha256:a4bc6c7d91c80a23c15fe0d01d52e0bda0e7263259cbe8301d58da9bc1646053",
+      "expires_at": "2027-01-02T04:00:18Z",
+      "expired_at_observation": false,
+      "retention_required_before_closure": true,
+      "current_storage_scope": "Original hosted artifact remains accessible at this observation. A temporary review download is not a permanent archival guarantee."
+    },
+    {
+      "run_id": 47025000305,
+      "artifact_id": 15683238279,
+      "name": "workbench-sessions-windows-cc27cc9926cf9129b7dca7b4d1038da07cc77be1-47025000305-1",
+      "bytes": 20661886,
+      "digest": "sha256:d9fc36316f18c64714f386f3596b5ef61563fff3141a613b808180826482bb34",
+      "expires_at": "2027-01-02T03:57:29Z",
+      "expired_at_observation": false,
+      "retention_required_before_closure": true,
+      "current_storage_scope": "Original hosted artifact remains accessible at this observation. A temporary review download is not a permanent archival guarantee."
+    },
+    {
+      "run_id": 47025000305,
+      "artifact_id": 15683178452,
+      "name": "workbench-sessions-evaluator-cc27cc9926cf9129b7dca7b4d1038da07cc77be1-47025000305-1",
+      "bytes": 97307291,
+      "digest": "sha256:c8d7bb905499936b80d53f6bc08015ca9834ea151ea21999131e6e8b1e4ba8da",
+      "expires_at": "2027-01-02T03:57:25Z",
+      "expired_at_observation": false,
+      "retention_required_before_closure": true,
+      "current_storage_scope": "Original hosted artifact remains accessible at this observation. A temporary review download is not a permanent archival guarantee."
+    },
+    {
+      "run_id": 47025000305,
+      "artifact_id": 15681498934,
+      "name": "workbench-sessions-linux-cc27cc9926cf9129b7dca7b4d1038da07cc77be1-47025000305-1",
+      "bytes": 15341252,
+      "digest": "sha256:6b1bb08d9e8e4b6f588b29e079e300edc9655ada7ba47b99deaddad0eeb8118e",
+      "expires_at": "2027-01-02T03:19:13Z",
+      "expired_at_observation": false,
+      "retention_required_before_closure": true,
+      "current_storage_scope": "Original hosted artifact remains accessible at this observation. A temporary review download is not a permanent archival guarantee."
+    },
+    {
+      "run_id": 47031590821,
+      "artifact_id": 15684135581,
+      "name": "workbench-budget-apparatus-linux-e9e52801dda9e5397c50d8a750182f11443bbf3b-47031590821-1",
+      "bytes": 19795,
+      "digest": "sha256:ff6bc2ef21f1c8f3e8790c2c7ff8c0cf1b766e399c938029381771d0f3181928",
+      "expires_at": "2027-01-02T03:57:47Z",
+      "expired_at_observation": false,
+      "retention_required_before_closure": true,
+      "current_storage_scope": "Original hosted artifact remains accessible at this observation. A temporary review download is not a permanent archival guarantee."
+    },
+    {
+      "run_id": 47031590821,
+      "artifact_id": 15683273305,
+      "name": "workbench-budget-apparatus-windows-e9e52801dda9e5397c50d8a750182f11443bbf3b-47031590821-1",
+      "bytes": 24410,
+      "digest": "sha256:9e4cdce4cfa8111cc508bdeca8497ec224f5f9e2cd61cdcb9e8507aca9843ec6",
+      "expires_at": "2027-01-02T03:58:27Z",
+      "expired_at_observation": false,
+      "retention_required_before_closure": true,
+      "current_storage_scope": "Original hosted artifact remains accessible at this observation. A temporary review download is not a permanent archival guarantee."
+    }
+  ],
+  "durable_original_q5_copy": {
+    "inner_archive": "CyberSand-Workbench-Production-002-Windows.zip",
+    "bytes": 99362347,
+    "sha256": "691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e",
+    "source_commit": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "preserved_for_owner_delivery": true,
+    "public_report_contains_private_file_location": false
+  },
+  "retirement_gate": "Before a donor is closed, retain its original source, qualification/failure evidence, evaluators and manifests under exact original identities. Do not rely solely on an expiring Actions link.",
+  "scope_limit": "This is the specifically reviewed principal Workbench/session artifact inventory, not an exhaustive artifact crawl of every historical donor."
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "workbench-final-budget-original-readback/v1",
+  "observed_at": "2026-12-04T20:51:13.500927+00:00",
+  "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+  "tree": "3714d12205a50a876113d2f78d27bc481ca5ca2d",
+  "run_id": 47421083438,
+  "run_attempt": 1,
+  "job_id": 145352766339,
+  "platform": "windows",
+  "artifact": {
+    "id": 15890280522,
+    "bytes": 24466,
+    "sha256": "bb66d14eaf5d2af70ff8c855ecae896181527e45d7de408beae8c9d2eb50aaf3",
+    "unique_zip_members": 53,
+    "crc": "passed"
+  },
+  "passed": true,
+  "apparatus_tests": 96,
+  "process_owner_controls": {
+    "tests": 11,
+    "executed": 11,
+    "platform_skips": 0,
+    "original_retirement_records": 10,
+    "actual_children_created": 9,
+    "explicit_no_child_records": 1,
+    "source_unchanged": true
+  },
+  "parent_observation_replay": "Exact canonical observation regenerated from original complete API bytes, original server header/monotonic observation, source/run/attempt/job/runner identity and unchanged policy; equals original receipt",
+  "receipt_sha256": "f54f77566fadc5f9f8f2293ed53bb41233a236f2e990d884847f7bccda81d64c",
+  "api_response_sha256": "b57a702e7481fc1155117096206450b4c7d6d34bb833c1d26ed3869c8f5279b0",
+  "parent_minutes": 180,
+  "largest_child_watchdog_seconds": 3940,
+  "largest_full_admission_seconds": 5380,
+  "final_reserve_seconds": 900,
+  "report_only_refusal": {
+    "complete_original_population": 45,
+    "executed": 0,
+    "all_incomplete": true,
+    "runtime_identification": false,
+    "exit": 1
+  },
+  "application_population_executions": 0,
+  "limits": [
+    "Apparatus qualification, process-owner controls and parent-clock/refusal proof do not execute the Workbench application population.",
+    "Full session source/installed qualification and physical owner acceptance remain separate."
+  ]
+}

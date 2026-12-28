@@ -1,0 +1,1543 @@
+{
+  "schema": "principal-session-retention-proof/v1",
+  "reports": [
+    {
+      "pr": 879,
+      "original_head": "9ba91b366ec80bad838d6e1ec70ac5ff90db05c1",
+      "selected_head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+      "changed_leaf_population": 99,
+      "exact_retained_leaves": 80,
+      "rows": [
+        {
+          "path": ".github/workflows/workbench-session-reliability.yml",
+          "donor_entry": "100644 blob b29fcfccc9e96940bd9c6dd3f10cd93b42717977",
+          "selected_entry": "100644 blob b765eec835fb2ee02e16e0c35e7735569292644a",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "docs/README.md",
+          "donor_entry": "100644 blob edb95fc015799cf9ca831333e32c28c034741b6f",
+          "selected_entry": "100644 blob 6f417b401fde58f2395b6daa849b8ec17adfbae5",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/architecture/data-ownership-and-lifetimes.md",
+          "donor_entry": "100644 blob bf67ec9949a7d09cb68027b2eb81047b90356262",
+          "selected_entry": "100644 blob bf67ec9949a7d09cb68027b2eb81047b90356262",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/A-cc27-linux-graphical-native-review.json",
+          "donor_entry": "100644 blob 491ae735f99b26e3b671a10bcca89c4d59a2114c",
+          "selected_entry": "100644 blob 491ae735f99b26e3b671a10bcca89c4d59a2114c",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/A-cc27-windows-graphical-native-review.json",
+          "donor_entry": "100644 blob 15267d05351ac3e0a9b770a0af2abba16cb99449",
+          "selected_entry": "100644 blob 15267d05351ac3e0a9b770a0af2abba16cb99449",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/A-final-issue-classification.json",
+          "donor_entry": "100644 blob 0c9b9e63e3b1705922148e76fa038afcd4be0ebf",
+          "selected_entry": "100644 blob 0c9b9e63e3b1705922148e76fa038afcd4be0ebf",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/A-recovery-review.json",
+          "donor_entry": "100644 blob cb579f3782993f2a32cc6f0f9ed28bd4e7a370b2",
+          "selected_entry": "100644 blob cb579f3782993f2a32cc6f0f9ed28bd4e7a370b2",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/active-exit-peer-review.json",
+          "donor_entry": "100644 blob f13fd97c8bd69b0cd97a51a0f4c6691bd921a766",
+          "selected_entry": "100644 blob f13fd97c8bd69b0cd97a51a0f4c6691bd921a766",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/feedback-peer-review.json",
+          "donor_entry": "100644 blob d5eaade1da05c7d3256d041824c222fe7edd06e1",
+          "selected_entry": "100644 blob d5eaade1da05c7d3256d041824c222fe7edd06e1",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/hosted-a148-windows-peer-review.json",
+          "donor_entry": "100644 blob e021e8daa541bf393d7481056980b18fd45acaa8",
+          "selected_entry": "100644 blob e021e8daa541bf393d7481056980b18fd45acaa8",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/hosted-linux-cc27-export-review.json",
+          "donor_entry": "100644 blob 10bf3e3dab4f2890143f4a6ac08ca5c5c38ce30b",
+          "selected_entry": "100644 blob 10bf3e3dab4f2890143f4a6ac08ca5c5c38ce30b",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/hosted-windows-2d12-export-review.json",
+          "donor_entry": "100644 blob cd9dba23cb0e3e65986bfa24e74252fd4f29aac7",
+          "selected_entry": "100644 blob cd9dba23cb0e3e65986bfa24e74252fd4f29aac7",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/instance-selection-peer-review.json",
+          "donor_entry": "100644 blob cdad919c33d00851976fbe4ca0c41a935e232bc8",
+          "selected_entry": "100644 blob cdad919c33d00851976fbe4ca0c41a935e232bc8",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/local-8da-preflight-limitation.json",
+          "donor_entry": "100644 blob 52e617e496fad4df0a1af95be1f90b1341575bb0",
+          "selected_entry": "100644 blob 52e617e496fad4df0a1af95be1f90b1341575bb0",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/manifest.json",
+          "donor_entry": "100644 blob b8a5f39b19b83fd47a1860a6a1c44b416187608e",
+          "selected_entry": "100644 blob b8a5f39b19b83fd47a1860a6a1c44b416187608e",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/native-admission-contract.md",
+          "donor_entry": "100644 blob 64f09f045c8e4cd18d10bdce464f2ac4eda9e5ea",
+          "selected_entry": "100644 blob 64f09f045c8e4cd18d10bdce464f2ac4eda9e5ea",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/package-review-confirmation.json",
+          "donor_entry": "100644 blob e16488c06c3ee9a3867e4936ba5da050dca38132",
+          "selected_entry": "100644 blob e16488c06c3ee9a3867e4936ba5da050dca38132",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/process-owner-original-results.json",
+          "donor_entry": "100644 blob ded664b21dcce54b79b0718364707dcdf868a6ec",
+          "selected_entry": "100644 blob ded664b21dcce54b79b0718364707dcdf868a6ec",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/process-owner-review.json",
+          "donor_entry": "100644 blob ec62f1e65f0f952ea3d807917053baf677a6ff11",
+          "selected_entry": "100644 blob ec62f1e65f0f952ea3d807917053baf677a6ff11",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/readiness-observation-source-review.json",
+          "donor_entry": "100644 blob 17d58a13cbe26aa24fe2b32c463ee63995602e91",
+          "selected_entry": "100644 blob 17d58a13cbe26aa24fe2b32c463ee63995602e91",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/screenshot-contract-correction-review.json",
+          "donor_entry": "100644 blob 6dc74cda6c4d16f2b06bb1399def5ec7406a58fc",
+          "selected_entry": "100644 blob 6dc74cda6c4d16f2b06bb1399def5ec7406a58fc",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/screenshot-missing-contract-probe.json",
+          "donor_entry": "100644 blob eb33f1a44ecb7c3013d02589409ac51ce427518b",
+          "selected_entry": "100644 blob eb33f1a44ecb7c3013d02589409ac51ce427518b",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/texture-feedback-peer-review.json",
+          "donor_entry": "100644 blob e2747206797a438103e5615fbac81db2c20dae02",
+          "selected_entry": "100644 blob e2747206797a438103e5615fbac81db2c20dae02",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/windows-path-correction.json",
+          "donor_entry": "100644 blob e91c70eb9b2ea8dc1d6cd3c3e4a1f5ba0ff5a6a0",
+          "selected_entry": "100644 blob e91c70eb9b2ea8dc1d6cd3c3e4a1f5ba0ff5a6a0",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/workflow-review.json",
+          "donor_entry": "100644 blob 11961c075c06590f04e0a0aa94c0c33c953286d8",
+          "selected_entry": "100644 blob 11961c075c06590f04e0a0aa94c0c33c953286d8",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/README.md",
+          "donor_entry": "100644 blob 4fc88dc58dec5874a1f19fe3a2b02019f25f18f5",
+          "selected_entry": "100644 blob 4fc88dc58dec5874a1f19fe3a2b02019f25f18f5",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/baseline-qualification.json",
+          "donor_entry": "100644 blob 8dbeff83d10e05ec60ddbf5f91ddd4710ad1d753",
+          "selected_entry": "100644 blob 8dbeff83d10e05ec60ddbf5f91ddd4710ad1d753",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/current-standard-ci-review.json",
+          "donor_entry": "100644 blob db612fbea46390409938da5e27289689afc0f3f3",
+          "selected_entry": "100644 blob db612fbea46390409938da5e27289689afc0f3f3",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/delivered-windows-cc27-review.json",
+          "donor_entry": "100644 blob 8d3166018aa51e9d2de279463a1be8505542cf53",
+          "selected_entry": "100644 blob 8d3166018aa51e9d2de279463a1be8505542cf53",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/hosted-attempt-001.json",
+          "donor_entry": "100644 blob 93e331e2be5fce79adccea1f925f1795d96652a6",
+          "selected_entry": "100644 blob 93e331e2be5fce79adccea1f925f1795d96652a6",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/hosted-attempt-002.json",
+          "donor_entry": "100644 blob b4908e8ff8e705b86dcd99ae69dc0b4a9149866d",
+          "selected_entry": "100644 blob b4908e8ff8e705b86dcd99ae69dc0b4a9149866d",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/hosted-linux-cc27-qualification.json",
+          "donor_entry": "100644 blob 2f936fca71c4ce1327e94581604d6d5a3b1675ad",
+          "selected_entry": "100644 blob 2f936fca71c4ce1327e94581604d6d5a3b1675ad",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/hosted-windows-cc27-qualification.json",
+          "donor_entry": "100644 blob 623c96eecb2847fbf52331685ed2d326b3940308",
+          "selected_entry": "100644 blob 623c96eecb2847fbf52331685ed2d326b3940308",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/incomplete-integration-attempt.json",
+          "donor_entry": "100644 blob 3cf29703cd65632429b94d5d271a1a1524bebefd",
+          "selected_entry": "100644 blob 3cf29703cd65632429b94d5d271a1a1524bebefd",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/instance-selection-linux-qualification.json",
+          "donor_entry": "100644 blob 196c8bd34789dfd4e0d28389b3ceba985ef413ef",
+          "selected_entry": "100644 blob 196c8bd34789dfd4e0d28389b3ceba985ef413ef",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/integrated-linux-qualification.json",
+          "donor_entry": "100644 blob 991346e561a19c083943a77ee497e6e28bfd6032",
+          "selected_entry": "100644 blob 991346e561a19c083943a77ee497e6e28bfd6032",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/portable-evaluation.md",
+          "donor_entry": "100644 blob a9be3806b519ba05abbe2e12215355c6c838b319",
+          "selected_entry": "100644 blob a9be3806b519ba05abbe2e12215355c6c838b319",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/process-owner-qualification.json",
+          "donor_entry": "100644 blob 2b99a6b88c46c67f48269af33355189748907f86",
+          "selected_entry": "100644 blob 2b99a6b88c46c67f48269af33355189748907f86",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/INTEGRATION-HANDOVER.md",
+          "donor_entry": "100644 blob daef2348ef907fed0c2e7f9bc61dc9871c51a20c",
+          "selected_entry": "100644 blob daef2348ef907fed0c2e7f9bc61dc9871c51a20c",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/OWNER-SESSION-CHECKLIST.md",
+          "donor_entry": "100644 blob 9bb5dce0f1aca34f7f70d20d63b57404881f038c",
+          "selected_entry": "100644 blob 9bb5dce0f1aca34f7f70d20d63b57404881f038c",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/README.md",
+          "donor_entry": "100644 blob be3c0952a34175ba33e5cb149c4fe35986b9609f",
+          "selected_entry": "100644 blob be3c0952a34175ba33e5cb149c4fe35986b9609f",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/application-session-review.md",
+          "donor_entry": "100644 blob d40034d1c056533ca2ebfa8547f3df4a317d5358",
+          "selected_entry": "100644 blob d40034d1c056533ca2ebfa8547f3df4a317d5358",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/cross-programme-source-overlap.json",
+          "donor_entry": "100644 blob ae0ce77dcc424a0b24b880a54f7c6208e1a8a770",
+          "selected_entry": "100644 blob ae0ce77dcc424a0b24b880a54f7c6208e1a8a770",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/cross-programme-source-overlap.md",
+          "donor_entry": "100644 blob 7d611f3019c376a44ac581713711d7d04fb8f436",
+          "selected_entry": "100644 blob 7d611f3019c376a44ac581713711d7d04fb8f436",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/environment-recovery.json",
+          "donor_entry": "100644 blob 27664cef28a918a2098dce3a5306156a854316ab",
+          "selected_entry": "100644 blob 27664cef28a918a2098dce3a5306156a854316ab",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/feedback-local.json",
+          "donor_entry": "100644 blob f047a322773d234cf6b18038daf47b4afb03630a",
+          "selected_entry": "100644 blob f047a322773d234cf6b18038daf47b4afb03630a",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/feedback-retry-local.json",
+          "donor_entry": "100644 blob 2e56e8e27f420126e501ab13b0d2ce56cf488289",
+          "selected_entry": "100644 blob 2e56e8e27f420126e501ab13b0d2ce56cf488289",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/instance-selection-follow-on-results.json",
+          "donor_entry": "100644 blob b3294bde0b1a42027883cbc6a27e290f8ad63434",
+          "selected_entry": "100644 blob b3294bde0b1a42027883cbc6a27e290f8ad63434",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/instance-selection-follow-on.md",
+          "donor_entry": "100644 blob 28aafd46d4cc2309d40b62c0c6c31932c170f766",
+          "selected_entry": "100644 blob 28aafd46d4cc2309d40b62c0c6c31932c170f766",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/native-active-capture-local.json",
+          "donor_entry": "100644 blob 2d69c1fecec92e40d0a492237325e07ee5503c3e",
+          "selected_entry": "100644 blob 2d69c1fecec92e40d0a492237325e07ee5503c3e",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/native-active-capture-local.md",
+          "donor_entry": "100644 blob 27fa6498a6651a3150fb053150999642144c3b68",
+          "selected_entry": "100644 blob 27fa6498a6651a3150fb053150999642144c3b68",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/native-benchmark-local.json",
+          "donor_entry": "100644 blob ce5703a51ef474cb16d7dfa7755c7d9e3d54e5e8",
+          "selected_entry": "100644 blob ce5703a51ef474cb16d7dfa7755c7d9e3d54e5e8",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/owner-evaluation.md",
+          "donor_entry": "100644 blob 8c3178a3df010c9c59392f26ad97f5b01fa391a9",
+          "selected_entry": "100644 blob 8c3178a3df010c9c59392f26ad97f5b01fa391a9",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/preferences-local.json",
+          "donor_entry": "100644 blob 3df20cb55184c5a72ac90407edffff33db80a214",
+          "selected_entry": "100644 blob 3df20cb55184c5a72ac90407edffff33db80a214",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/principal-checks.json",
+          "donor_entry": "100644 blob 81b782da393b1d9960781b4fff3319f29a3c0325",
+          "selected_entry": "100644 blob 81b782da393b1d9960781b4fff3319f29a3c0325",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/principal-handover.json",
+          "donor_entry": "100644 blob 31ee06602a0a7ef609a87a26acc927ef0ed3dba9",
+          "selected_entry": "100644 blob 31ee06602a0a7ef609a87a26acc927ef0ed3dba9",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/qualification-register.json",
+          "donor_entry": "100644 blob e0164994fbf47086733aaccb5b074e1e2d256721",
+          "selected_entry": "100644 blob e0164994fbf47086733aaccb5b074e1e2d256721",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/readiness-followup.md",
+          "donor_entry": "100644 blob b39726a4b89535c3236ca1292d56017a3704c572",
+          "selected_entry": "100644 blob b39726a4b89535c3236ca1292d56017a3704c572",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/session-follow-on-adoption.json",
+          "donor_entry": "100644 blob e1f58b3e6d7cb305561bc55f4a8ff7c57fc56bb8",
+          "selected_entry": "100644 blob e1f58b3e6d7cb305561bc55f4a8ff7c57fc56bb8",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/session-navigation-results.json",
+          "donor_entry": "100644 blob 96d16c417a61366544e9a42b66f5e1334edb44fd",
+          "selected_entry": "100644 blob 96d16c417a61366544e9a42b66f5e1334edb44fd",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/session-navigation.md",
+          "donor_entry": "100644 blob bdf53465a299076ec225d16e5d2f204f87dcf4d6",
+          "selected_entry": "100644 blob bdf53465a299076ec225d16e5d2f204f87dcf4d6",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/source-custody.json",
+          "donor_entry": "100644 blob 2614b66b8f4823449ba015923c18f830dcd6f41f",
+          "selected_entry": "100644 blob 2614b66b8f4823449ba015923c18f830dcd6f41f",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/specialist-a-handover.json",
+          "donor_entry": "100644 blob cffdf5bfe745b5e47008ea7a9468bdb30b4297bb",
+          "selected_entry": "100644 blob cffdf5bfe745b5e47008ea7a9468bdb30b4297bb",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/specialist-a-peer-review.json",
+          "donor_entry": "100644 blob 68088f9df749c61852e33c11beb60a8404e5766e",
+          "selected_entry": "100644 blob 68088f9df749c61852e33c11beb60a8404e5766e",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/specialist-b-independent-review.md",
+          "donor_entry": "100644 blob 43c533113521f771372236f93d5f9a90d7e6c2ba",
+          "selected_entry": "100644 blob 43c533113521f771372236f93d5f9a90d7e6c2ba",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/specialist-b-results.json",
+          "donor_entry": "100644 blob e7769c3011fe22a2471c12dbf4759a77f357cfb3",
+          "selected_entry": "100644 blob e7769c3011fe22a2471c12dbf4759a77f357cfb3",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/specialist-b-review.md",
+          "donor_entry": "100644 blob 1e710916054857ceec4e6f039218135fa22226b8",
+          "selected_entry": "100644 blob 1e710916054857ceec4e6f039218135fa22226b8",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/specialist-b-runner-review.json",
+          "donor_entry": "100644 blob 0de17faab04941f3c095887dd9ea3ddec57970d9",
+          "selected_entry": "100644 blob 0de17faab04941f3c095887dd9ea3ddec57970d9",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/workbench-maintenance-adoption.md",
+          "donor_entry": "100644 blob c0e12a7dae7d9614e2bc4fb2c13e756e1b58911e",
+          "selected_entry": "100644 blob c0e12a7dae7d9614e2bc4fb2c13e756e1b58911e",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/workbench-maintenance-overlap.json",
+          "donor_entry": "100644 blob 36e4becc4b4045d66f48ddf9d4eb6ed3ab491a11",
+          "selected_entry": "100644 blob 36e4becc4b4045d66f48ddf9d4eb6ed3ab491a11",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "donor_entry": "100644 blob a5ed3e3889525117802669c7ebeeb41b3bdeb056",
+          "selected_entry": "100644 blob 305117263c9d48d0672057560e52e30aecd552c6",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/operations/pubpres-integration-evaluation.md",
+          "donor_entry": "100644 blob 9b6d1fc0c92e3bfadc64d2b755cf9b01261ff74b",
+          "selected_entry": "100644 blob 9b6d1fc0c92e3bfadc64d2b755cf9b01261ff74b",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/operations/workbench-session-reliability.md",
+          "donor_entry": "100644 blob 749715aeb5f95211c6355c4890177a04a09b482e",
+          "selected_entry": "100644 blob 3e4d70358fa271beeff60e5f1d3423cd593324fe",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "donor_entry": "100644 blob 14da7ff7243af87944d25d7d960a1903a2dfe416",
+          "selected_entry": "100644 blob 0b59c87f48483196c0f4475dcfc96f20592503bb",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/reference/retrieval-index.md",
+          "donor_entry": "100644 blob 921cbafce64a1701cbb88301098d07c7469290b1",
+          "selected_entry": "100644 blob 04f270182587dc53d4665ca7b2aa231b1da60c0e",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "donor_entry": "100644 blob 00543a4d33b718d068049a4f098fcc7714d154f6",
+          "selected_entry": "100644 blob 91f35e68425cbf68fd8b301f6408fc56cfe089c6",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/systems/player-control-playground.md",
+          "donor_entry": "100644 blob 53cd57492dbb4a84a1ebec8e3ff3dcec57c79498",
+          "selected_entry": "100644 blob 53cd57492dbb4a84a1ebec8e3ff3dcec57c79498",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "godot/scripts/feature_launcher.gd",
+          "donor_entry": "100644 blob a97fbf16cb7fb768b2658c35ffaa7a1b26d270b8",
+          "selected_entry": "100644 blob a97fbf16cb7fb768b2658c35ffaa7a1b26d270b8",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/scripts/feature_navigation.gd",
+          "donor_entry": "100644 blob 99798f29156a2f63aee9dfafa2706b07aa15786f",
+          "selected_entry": "100644 blob b569f3cb6c472258b96cab9fd30214fc19c1b5ec",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/scripts/shared_workbench.gd",
+          "donor_entry": "100644 blob 3d689c85d94be57d6de1db300c19ce23934df11a",
+          "selected_entry": "100644 blob c2adee76f7354c11f67929b321dcf97c5667fa0e",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/scripts/workbench_engine_lab.gd",
+          "donor_entry": "100644 blob bd3e82fb447d88dad6d17d8b774f8c0e84402ad8",
+          "selected_entry": "100644 blob 6ac3c153c8b5ec2be30010ae43e69ff6865a4790",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/scripts/workbench_worker_preferences.gd",
+          "donor_entry": "100644 blob c341bc0b42df990ae59a58f0e224b8b33ec634e2",
+          "selected_entry": "100644 blob c341bc0b42df990ae59a58f0e224b8b33ec634e2",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/tests/engine_lab_session_restart_probe.gd",
+          "donor_entry": "100644 blob e7765006c271ee3e52648bd681e762ed4d3ce968",
+          "selected_entry": "100644 blob e7765006c271ee3e52648bd681e762ed4d3ce968",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/tests/test_workbench_engine_lab_session_native.gd",
+          "donor_entry": "100644 blob 3d4e47ad7dfe478377bd7ab07e451a6d9cc0cfee",
+          "selected_entry": "100644 blob 36adb22e2f8f8e6168d55af438a3f21f7864976a",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/tests/test_workbench_engine_lab_sessions.gd",
+          "donor_entry": "100644 blob 20f9c470eb957bfc6b4b1585cdc7a8eb379aa09b",
+          "selected_entry": "100644 blob 20f9c470eb957bfc6b4b1585cdc7a8eb379aa09b",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/tests/test_workbench_instance_selection.gd",
+          "donor_entry": "100644 blob eacf0af80700cedbb8b3aeefe8cb2deb066877cd",
+          "selected_entry": "100644 blob eacf0af80700cedbb8b3aeefe8cb2deb066877cd",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/tests/test_workbench_navigation_status.gd",
+          "donor_entry": "100644 blob 256f5c9e132e5a9bbaa36ff2a986d7e5a1668332",
+          "selected_entry": "100644 blob a8d825b1406f32e50a9be074950b3e7782d180ad",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/tests/test_workbench_session_navigation.gd",
+          "donor_entry": "100644 blob 9652663ca6b67ca3a59daf426e17b7210ce4a51e",
+          "selected_entry": "100644 blob 31e2c0bc6317afcedd61a86b991d6de20020293e",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/tests/test_workbench_session_preferences.gd",
+          "donor_entry": "100644 blob fe1095e435ccf29dc5e915674143f1aedf2c6f17",
+          "selected_entry": "100644 blob fe1095e435ccf29dc5e915674143f1aedf2c6f17",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/bounded_campaign_process.py",
+          "donor_entry": "100644 blob 3c3c5b9b1de99187c2ac3b27d1a19df194b4cf75",
+          "selected_entry": "100644 blob 3c3c5b9b1de99187c2ac3b27d1a19df194b4cf75",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/run_workbench_sessions.py",
+          "donor_entry": "100644 blob ca877baebdbfbe905e44ea9139d8a934ddd449b1",
+          "selected_entry": "100644 blob 2786b9f440405165d4b05c1c93a2bfc5640414f5",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/test_package_workbench_sessions.py",
+          "donor_entry": "100644 blob 4edad211e027b1aae52384fce9e6ceef236a159a",
+          "selected_entry": "100644 blob bb16e8c50ed64015806cacf94c122188541ba9e7",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/test_verify_workbench_sessions.py",
+          "donor_entry": "100644 blob 0db3f178271ed1b00ca02b6a95267d5401390cff",
+          "selected_entry": "100644 blob 0485aac008a79c0973ce6c21866c0e3be40292a0",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/test_workbench_session_launcher.py",
+          "donor_entry": "100644 blob 6f9469bea99e6faa54c3bb1f633cfd303f505272",
+          "selected_entry": "100644 blob 6f9469bea99e6faa54c3bb1f633cfd303f505272",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/test_workbench_sessions.py",
+          "donor_entry": "100644 blob 5a6718ef59b83daa46ff77172f4bf987e80b0179",
+          "selected_entry": "100644 blob 056d3b303ce02bf706cedd356185461fa4e78d7a",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/verify_workbench_session_launcher.py",
+          "donor_entry": "100644 blob 1bcb1e4aa3809d5af9260164d49beb607b51f7e2",
+          "selected_entry": "100644 blob 1bcb1e4aa3809d5af9260164d49beb607b51f7e2",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/verify_workbench_sessions.py",
+          "donor_entry": "100644 blob 768818eb82a6bff24dc91d4e88bffc4a50ed2b28",
+          "selected_entry": "100644 blob 829081ca046b91ef8c93301aafbab77ac07bab93",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/workbench_session_cases.json",
+          "donor_entry": "100644 blob 61dfbf7e4f80c0fefc758a45b4e64d3a6e54ce41",
+          "selected_entry": "100644 blob 61dfbf7e4f80c0fefc758a45b4e64d3a6e54ce41",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/package_workbench_sessions.py",
+          "donor_entry": "100644 blob b1724eb9bc7b142cf74ea497a9b29145328b04c8",
+          "selected_entry": "100644 blob 8e86b0e7fa4eb498fbc47df4b8d519c84717120c",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        }
+      ],
+      "original_test_method_inventory": [
+        {
+          "path": "tools/ci/test_package_workbench_sessions.py",
+          "original_methods": 6,
+          "selected_methods": 6,
+          "exact_ast_retained": 4,
+          "removed": [],
+          "changed": [
+            "PackagingTests.test_evidence_copy_preserves_logs_and_excludes_saved_profiles",
+            "PackagingTests.test_launcher_uses_own_path_and_propagates_both_real_outcomes"
+          ],
+          "added": []
+        },
+        {
+          "path": "tools/ci/test_verify_workbench_sessions.py",
+          "original_methods": 18,
+          "selected_methods": 32,
+          "exact_ast_retained": 17,
+          "removed": [],
+          "changed": [
+            "CampaignTests.test_graphical_capture_context_and_original_images_are_replayed"
+          ],
+          "added": [
+            "CampaignTests.test_budget_evidence_is_mandatory_even_after_all_processes_pass",
+            "CampaignTests.test_child_reserve_is_neither_shortened_restarted_nor_reordered",
+            "CampaignTests.test_completed_parent_clock_interval_must_consume_its_allowance",
+            "CampaignTests.test_final_metadata_reserve_cannot_be_erased_or_restarted",
+            "CampaignTests.test_full_5380_second_largest_case_allowance_is_preserved",
+            "CampaignTests.test_hosted_campaign_cannot_claim_an_unbound_local_clock",
+            "CampaignTests.test_hosted_parent_originals_replay_without_a_live_runner",
+            "CampaignTests.test_hosted_receipt_cannot_change_source_attempt_parent_or_clock",
+            "CampaignTests.test_incomplete_or_foreign_original_api_jobs_refuse",
+            "CampaignTests.test_long_actual_child_cannot_claim_zero_parent_consumption",
+            "CampaignTests.test_missing_or_modified_original_budget_bytes_refuse",
+            "CampaignTests.test_missing_restarted_reordered_or_nonfinite_parent_interval_is_refused",
+            "CampaignTests.test_parent_clock_does_not_infer_a_perf_counter_resolution",
+            "CampaignTests.test_same_clock_child_measurement_is_mandatory_and_finite"
+          ]
+        },
+        {
+          "path": "tools/ci/test_workbench_session_launcher.py",
+          "original_methods": 9,
+          "selected_methods": 9,
+          "exact_ast_retained": 9,
+          "removed": [],
+          "changed": [],
+          "added": []
+        },
+        {
+          "path": "tools/ci/test_workbench_sessions.py",
+          "original_methods": 31,
+          "selected_methods": 31,
+          "exact_ast_retained": 31,
+          "removed": [],
+          "changed": [],
+          "added": []
+        }
+      ],
+      "original_population_manifest": {
+        "path": "tools/ci/workbench_session_cases.json",
+        "donor_entry": "100644 blob 61dfbf7e4f80c0fefc758a45b4e64d3a6e54ce41",
+        "selected_entry": "100644 blob 61dfbf7e4f80c0fefc758a45b4e64d3a6e54ce41",
+        "exact_retained": true,
+        "scope": "implementation/apparatus"
+      },
+      "method_inventory_limit": "AST equality is implementation retention evidence; changed method names or retained names alone do not establish behavioral coverage. The listed changes require semantic review and complete resulting-source execution."
+    },
+    {
+      "pr": 884,
+      "original_head": "6de2a875d24cf932de7100a2739e3b388d652dc6",
+      "selected_head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+      "changed_leaf_population": 97,
+      "exact_retained_leaves": 72,
+      "rows": [
+        {
+          "path": ".github/workflows/workbench-session-budget-qualification.yml",
+          "donor_entry": "100644 blob c2cb40a919fbfdc5ac61657dab4fce2ea9fd56ab",
+          "selected_entry": "100644 blob 69f9b41f0a8e93c988b849d0c8c55af80499003c",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": ".github/workflows/workbench-session-reliability.yml",
+          "donor_entry": "100644 blob 8b974c4b894dcad8d85bd51d1e44a3c9dee87d5f",
+          "selected_entry": "100644 blob b765eec835fb2ee02e16e0c35e7735569292644a",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "docs/README.md",
+          "donor_entry": "100644 blob edb95fc015799cf9ca831333e32c28c034741b6f",
+          "selected_entry": "100644 blob 6f417b401fde58f2395b6daa849b8ec17adfbae5",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/architecture/data-ownership-and-lifetimes.md",
+          "donor_entry": "100644 blob bf67ec9949a7d09cb68027b2eb81047b90356262",
+          "selected_entry": "100644 blob bf67ec9949a7d09cb68027b2eb81047b90356262",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/A-recovery-review.json",
+          "donor_entry": "100644 blob cb579f3782993f2a32cc6f0f9ed28bd4e7a370b2",
+          "selected_entry": "100644 blob cb579f3782993f2a32cc6f0f9ed28bd4e7a370b2",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/active-exit-peer-review.json",
+          "donor_entry": "100644 blob f13fd97c8bd69b0cd97a51a0f4c6691bd921a766",
+          "selected_entry": "100644 blob f13fd97c8bd69b0cd97a51a0f4c6691bd921a766",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/feedback-peer-review.json",
+          "donor_entry": "100644 blob d5eaade1da05c7d3256d041824c222fe7edd06e1",
+          "selected_entry": "100644 blob d5eaade1da05c7d3256d041824c222fe7edd06e1",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/hosted-a148-windows-peer-review.json",
+          "donor_entry": "100644 blob e021e8daa541bf393d7481056980b18fd45acaa8",
+          "selected_entry": "100644 blob e021e8daa541bf393d7481056980b18fd45acaa8",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/hosted-windows-2d12-export-review.json",
+          "donor_entry": "100644 blob cd9dba23cb0e3e65986bfa24e74252fd4f29aac7",
+          "selected_entry": "100644 blob cd9dba23cb0e3e65986bfa24e74252fd4f29aac7",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/instance-selection-peer-review.json",
+          "donor_entry": "100644 blob cdad919c33d00851976fbe4ca0c41a935e232bc8",
+          "selected_entry": "100644 blob cdad919c33d00851976fbe4ca0c41a935e232bc8",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/local-8da-preflight-limitation.json",
+          "donor_entry": "100644 blob 52e617e496fad4df0a1af95be1f90b1341575bb0",
+          "selected_entry": "100644 blob 52e617e496fad4df0a1af95be1f90b1341575bb0",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/manifest.json",
+          "donor_entry": "100644 blob b8a5f39b19b83fd47a1860a6a1c44b416187608e",
+          "selected_entry": "100644 blob b8a5f39b19b83fd47a1860a6a1c44b416187608e",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/native-admission-contract.md",
+          "donor_entry": "100644 blob 64f09f045c8e4cd18d10bdce464f2ac4eda9e5ea",
+          "selected_entry": "100644 blob 64f09f045c8e4cd18d10bdce464f2ac4eda9e5ea",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/package-review-confirmation.json",
+          "donor_entry": "100644 blob e16488c06c3ee9a3867e4936ba5da050dca38132",
+          "selected_entry": "100644 blob e16488c06c3ee9a3867e4936ba5da050dca38132",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/parent-budget-model-review.json",
+          "donor_entry": "100644 blob c64f2d80147e3a649d903afa21aa6cf442bce129",
+          "selected_entry": "100644 blob c64f2d80147e3a649d903afa21aa6cf442bce129",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/parent-budget-proposal.md",
+          "donor_entry": "100644 blob 55ec711eec9eb73f5dfa114bb5bf2540d168b743",
+          "selected_entry": "100644 blob 55ec711eec9eb73f5dfa114bb5bf2540d168b743",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/parent-budget-qualification.json",
+          "donor_entry": "100644 blob ce401f3c1320c6c8c57140867a324fd68aa287c8",
+          "selected_entry": "100644 blob ce401f3c1320c6c8c57140867a324fd68aa287c8",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/process-owner-original-results.json",
+          "donor_entry": "100644 blob ded664b21dcce54b79b0718364707dcdf868a6ec",
+          "selected_entry": "100644 blob ded664b21dcce54b79b0718364707dcdf868a6ec",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/process-owner-review.json",
+          "donor_entry": "100644 blob ec62f1e65f0f952ea3d807917053baf677a6ff11",
+          "selected_entry": "100644 blob ec62f1e65f0f952ea3d807917053baf677a6ff11",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/readiness-observation-source-review.json",
+          "donor_entry": "100644 blob 17d58a13cbe26aa24fe2b32c463ee63995602e91",
+          "selected_entry": "100644 blob 17d58a13cbe26aa24fe2b32c463ee63995602e91",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/screenshot-contract-correction-review.json",
+          "donor_entry": "100644 blob 6dc74cda6c4d16f2b06bb1399def5ec7406a58fc",
+          "selected_entry": "100644 blob 6dc74cda6c4d16f2b06bb1399def5ec7406a58fc",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/screenshot-missing-contract-probe.json",
+          "donor_entry": "100644 blob eb33f1a44ecb7c3013d02589409ac51ce427518b",
+          "selected_entry": "100644 blob eb33f1a44ecb7c3013d02589409ac51ce427518b",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/texture-feedback-peer-review.json",
+          "donor_entry": "100644 blob e2747206797a438103e5615fbac81db2c20dae02",
+          "selected_entry": "100644 blob e2747206797a438103e5615fbac81db2c20dae02",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/windows-path-correction.json",
+          "donor_entry": "100644 blob e91c70eb9b2ea8dc1d6cd3c3e4a1f5ba0ff5a6a0",
+          "selected_entry": "100644 blob e91c70eb9b2ea8dc1d6cd3c3e4a1f5ba0ff5a6a0",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/B-review/workflow-review.json",
+          "donor_entry": "100644 blob 11961c075c06590f04e0a0aa94c0c33c953286d8",
+          "selected_entry": "100644 blob 11961c075c06590f04e0a0aa94c0c33c953286d8",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/README.md",
+          "donor_entry": "100644 blob 4fc88dc58dec5874a1f19fe3a2b02019f25f18f5",
+          "selected_entry": "100644 blob 4fc88dc58dec5874a1f19fe3a2b02019f25f18f5",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/baseline-qualification.json",
+          "donor_entry": "100644 blob 8dbeff83d10e05ec60ddbf5f91ddd4710ad1d753",
+          "selected_entry": "100644 blob 8dbeff83d10e05ec60ddbf5f91ddd4710ad1d753",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/hosted-attempt-001.json",
+          "donor_entry": "100644 blob 93e331e2be5fce79adccea1f925f1795d96652a6",
+          "selected_entry": "100644 blob 93e331e2be5fce79adccea1f925f1795d96652a6",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/hosted-attempt-002.json",
+          "donor_entry": "100644 blob b4908e8ff8e705b86dcd99ae69dc0b4a9149866d",
+          "selected_entry": "100644 blob b4908e8ff8e705b86dcd99ae69dc0b4a9149866d",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/incomplete-integration-attempt.json",
+          "donor_entry": "100644 blob 3cf29703cd65632429b94d5d271a1a1524bebefd",
+          "selected_entry": "100644 blob 3cf29703cd65632429b94d5d271a1a1524bebefd",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/instance-selection-linux-qualification.json",
+          "donor_entry": "100644 blob 196c8bd34789dfd4e0d28389b3ceba985ef413ef",
+          "selected_entry": "100644 blob 196c8bd34789dfd4e0d28389b3ceba985ef413ef",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/integrated-linux-qualification.json",
+          "donor_entry": "100644 blob 991346e561a19c083943a77ee497e6e28bfd6032",
+          "selected_entry": "100644 blob 991346e561a19c083943a77ee497e6e28bfd6032",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/portable-evaluation.md",
+          "donor_entry": "100644 blob a9be3806b519ba05abbe2e12215355c6c838b319",
+          "selected_entry": "100644 blob a9be3806b519ba05abbe2e12215355c6c838b319",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/C/process-owner-qualification.json",
+          "donor_entry": "100644 blob 2b99a6b88c46c67f48269af33355189748907f86",
+          "selected_entry": "100644 blob 2b99a6b88c46c67f48269af33355189748907f86",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/INTEGRATION-HANDOVER.md",
+          "donor_entry": "100644 blob ac741914dc608cbf84e4c6b3f7dc4fd8cc301249",
+          "selected_entry": "100644 blob daef2348ef907fed0c2e7f9bc61dc9871c51a20c",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/OWNER-SESSION-CHECKLIST.md",
+          "donor_entry": "100644 blob 9bb5dce0f1aca34f7f70d20d63b57404881f038c",
+          "selected_entry": "100644 blob 9bb5dce0f1aca34f7f70d20d63b57404881f038c",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/README.md",
+          "donor_entry": "100644 blob 3dd3c8564a0d91dfe385ee94a1850b6948cca50c",
+          "selected_entry": "100644 blob be3c0952a34175ba33e5cb149c4fe35986b9609f",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/application-session-review.md",
+          "donor_entry": "100644 blob d40034d1c056533ca2ebfa8547f3df4a317d5358",
+          "selected_entry": "100644 blob d40034d1c056533ca2ebfa8547f3df4a317d5358",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/cross-programme-source-overlap.json",
+          "donor_entry": "100644 blob ae0ce77dcc424a0b24b880a54f7c6208e1a8a770",
+          "selected_entry": "100644 blob ae0ce77dcc424a0b24b880a54f7c6208e1a8a770",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/cross-programme-source-overlap.md",
+          "donor_entry": "100644 blob 7d611f3019c376a44ac581713711d7d04fb8f436",
+          "selected_entry": "100644 blob 7d611f3019c376a44ac581713711d7d04fb8f436",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/environment-recovery.json",
+          "donor_entry": "100644 blob 27664cef28a918a2098dce3a5306156a854316ab",
+          "selected_entry": "100644 blob 27664cef28a918a2098dce3a5306156a854316ab",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/feedback-local.json",
+          "donor_entry": "100644 blob f047a322773d234cf6b18038daf47b4afb03630a",
+          "selected_entry": "100644 blob f047a322773d234cf6b18038daf47b4afb03630a",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/feedback-retry-local.json",
+          "donor_entry": "100644 blob 2e56e8e27f420126e501ab13b0d2ce56cf488289",
+          "selected_entry": "100644 blob 2e56e8e27f420126e501ab13b0d2ce56cf488289",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/instance-selection-follow-on-results.json",
+          "donor_entry": "100644 blob b3294bde0b1a42027883cbc6a27e290f8ad63434",
+          "selected_entry": "100644 blob b3294bde0b1a42027883cbc6a27e290f8ad63434",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/instance-selection-follow-on.md",
+          "donor_entry": "100644 blob 28aafd46d4cc2309d40b62c0c6c31932c170f766",
+          "selected_entry": "100644 blob 28aafd46d4cc2309d40b62c0c6c31932c170f766",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/native-active-capture-local.json",
+          "donor_entry": "100644 blob 2d69c1fecec92e40d0a492237325e07ee5503c3e",
+          "selected_entry": "100644 blob 2d69c1fecec92e40d0a492237325e07ee5503c3e",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/native-active-capture-local.md",
+          "donor_entry": "100644 blob 27fa6498a6651a3150fb053150999642144c3b68",
+          "selected_entry": "100644 blob 27fa6498a6651a3150fb053150999642144c3b68",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/native-benchmark-local.json",
+          "donor_entry": "100644 blob ce5703a51ef474cb16d7dfa7755c7d9e3d54e5e8",
+          "selected_entry": "100644 blob ce5703a51ef474cb16d7dfa7755c7d9e3d54e5e8",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/owner-evaluation.md",
+          "donor_entry": "100644 blob 9449c72a14a5eadd5e814380603514de5ea8a995",
+          "selected_entry": "100644 blob 8c3178a3df010c9c59392f26ad97f5b01fa391a9",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/preferences-local.json",
+          "donor_entry": "100644 blob 3df20cb55184c5a72ac90407edffff33db80a214",
+          "selected_entry": "100644 blob 3df20cb55184c5a72ac90407edffff33db80a214",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/principal-checks.json",
+          "donor_entry": "100644 blob 81b782da393b1d9960781b4fff3319f29a3c0325",
+          "selected_entry": "100644 blob 81b782da393b1d9960781b4fff3319f29a3c0325",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/principal-handover.json",
+          "donor_entry": "100644 blob 31ee06602a0a7ef609a87a26acc927ef0ed3dba9",
+          "selected_entry": "100644 blob 31ee06602a0a7ef609a87a26acc927ef0ed3dba9",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/qualification-register.json",
+          "donor_entry": "100644 blob b5159ce72bf5f73221dd4b0f6cfe043264f1893f",
+          "selected_entry": "100644 blob e0164994fbf47086733aaccb5b074e1e2d256721",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/readiness-followup.md",
+          "donor_entry": "100644 blob b39726a4b89535c3236ca1292d56017a3704c572",
+          "selected_entry": "100644 blob b39726a4b89535c3236ca1292d56017a3704c572",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/session-follow-on-adoption.json",
+          "donor_entry": "100644 blob e1f58b3e6d7cb305561bc55f4a8ff7c57fc56bb8",
+          "selected_entry": "100644 blob e1f58b3e6d7cb305561bc55f4a8ff7c57fc56bb8",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/session-navigation-results.json",
+          "donor_entry": "100644 blob 96d16c417a61366544e9a42b66f5e1334edb44fd",
+          "selected_entry": "100644 blob 96d16c417a61366544e9a42b66f5e1334edb44fd",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/session-navigation.md",
+          "donor_entry": "100644 blob bdf53465a299076ec225d16e5d2f204f87dcf4d6",
+          "selected_entry": "100644 blob bdf53465a299076ec225d16e5d2f204f87dcf4d6",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/source-custody.json",
+          "donor_entry": "100644 blob 8639703ae6bffebb653468c5ee493dcf0af7e947",
+          "selected_entry": "100644 blob 2614b66b8f4823449ba015923c18f830dcd6f41f",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/specialist-a-handover.json",
+          "donor_entry": "100644 blob cffdf5bfe745b5e47008ea7a9468bdb30b4297bb",
+          "selected_entry": "100644 blob cffdf5bfe745b5e47008ea7a9468bdb30b4297bb",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/specialist-a-peer-review.json",
+          "donor_entry": "100644 blob 68088f9df749c61852e33c11beb60a8404e5766e",
+          "selected_entry": "100644 blob 68088f9df749c61852e33c11beb60a8404e5766e",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/specialist-b-independent-review.md",
+          "donor_entry": "100644 blob 43c533113521f771372236f93d5f9a90d7e6c2ba",
+          "selected_entry": "100644 blob 43c533113521f771372236f93d5f9a90d7e6c2ba",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/specialist-b-results.json",
+          "donor_entry": "100644 blob e7769c3011fe22a2471c12dbf4759a77f357cfb3",
+          "selected_entry": "100644 blob e7769c3011fe22a2471c12dbf4759a77f357cfb3",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/specialist-b-review.md",
+          "donor_entry": "100644 blob 1e710916054857ceec4e6f039218135fa22226b8",
+          "selected_entry": "100644 blob 1e710916054857ceec4e6f039218135fa22226b8",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/specialist-b-runner-review.json",
+          "donor_entry": "100644 blob 0de17faab04941f3c095887dd9ea3ddec57970d9",
+          "selected_entry": "100644 blob 0de17faab04941f3c095887dd9ea3ddec57970d9",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/workbench-maintenance-adoption.md",
+          "donor_entry": "100644 blob c0e12a7dae7d9614e2bc4fb2c13e756e1b58911e",
+          "selected_entry": "100644 blob c0e12a7dae7d9614e2bc4fb2c13e756e1b58911e",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/audits/workbench-session-reliability-001/workbench-maintenance-overlap.json",
+          "donor_entry": "100644 blob 36e4becc4b4045d66f48ddf9d4eb6ed3ab491a11",
+          "selected_entry": "100644 blob 36e4becc4b4045d66f48ddf9d4eb6ed3ab491a11",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/operations/cybersand-codex-development-handover.md",
+          "donor_entry": "100644 blob a5ed3e3889525117802669c7ebeeb41b3bdeb056",
+          "selected_entry": "100644 blob 305117263c9d48d0672057560e52e30aecd552c6",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/operations/pubpres-integration-evaluation.md",
+          "donor_entry": "100644 blob 9b6d1fc0c92e3bfadc64d2b755cf9b01261ff74b",
+          "selected_entry": "100644 blob 9b6d1fc0c92e3bfadc64d2b755cf9b01261ff74b",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/operations/workbench-session-reliability.md",
+          "donor_entry": "100644 blob 319fb0e448ac47984344f23183f9d646c061b7c0",
+          "selected_entry": "100644 blob 3e4d70358fa271beeff60e5f1d3423cd593324fe",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/reference/retrieval-corpus.json",
+          "donor_entry": "100644 blob 14da7ff7243af87944d25d7d960a1903a2dfe416",
+          "selected_entry": "100644 blob 0b59c87f48483196c0f4475dcfc96f20592503bb",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/reference/retrieval-index.md",
+          "donor_entry": "100644 blob 921cbafce64a1701cbb88301098d07c7469290b1",
+          "selected_entry": "100644 blob 04f270182587dc53d4665ca7b2aa231b1da60c0e",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "donor_entry": "100644 blob 00543a4d33b718d068049a4f098fcc7714d154f6",
+          "selected_entry": "100644 blob 91f35e68425cbf68fd8b301f6408fc56cfe089c6",
+          "exact_retained": false,
+          "scope": "documentation"
+        },
+        {
+          "path": "docs/systems/player-control-playground.md",
+          "donor_entry": "100644 blob 53cd57492dbb4a84a1ebec8e3ff3dcec57c79498",
+          "selected_entry": "100644 blob 53cd57492dbb4a84a1ebec8e3ff3dcec57c79498",
+          "exact_retained": true,
+          "scope": "documentation"
+        },
+        {
+          "path": "godot/scripts/feature_launcher.gd",
+          "donor_entry": "100644 blob a97fbf16cb7fb768b2658c35ffaa7a1b26d270b8",
+          "selected_entry": "100644 blob a97fbf16cb7fb768b2658c35ffaa7a1b26d270b8",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/scripts/feature_navigation.gd",
+          "donor_entry": "100644 blob 99798f29156a2f63aee9dfafa2706b07aa15786f",
+          "selected_entry": "100644 blob b569f3cb6c472258b96cab9fd30214fc19c1b5ec",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/scripts/shared_workbench.gd",
+          "donor_entry": "100644 blob 3d689c85d94be57d6de1db300c19ce23934df11a",
+          "selected_entry": "100644 blob c2adee76f7354c11f67929b321dcf97c5667fa0e",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/scripts/workbench_engine_lab.gd",
+          "donor_entry": "100644 blob bd3e82fb447d88dad6d17d8b774f8c0e84402ad8",
+          "selected_entry": "100644 blob 6ac3c153c8b5ec2be30010ae43e69ff6865a4790",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/scripts/workbench_worker_preferences.gd",
+          "donor_entry": "100644 blob c341bc0b42df990ae59a58f0e224b8b33ec634e2",
+          "selected_entry": "100644 blob c341bc0b42df990ae59a58f0e224b8b33ec634e2",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/tests/engine_lab_session_restart_probe.gd",
+          "donor_entry": "100644 blob e7765006c271ee3e52648bd681e762ed4d3ce968",
+          "selected_entry": "100644 blob e7765006c271ee3e52648bd681e762ed4d3ce968",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/tests/test_workbench_engine_lab_session_native.gd",
+          "donor_entry": "100644 blob 3d4e47ad7dfe478377bd7ab07e451a6d9cc0cfee",
+          "selected_entry": "100644 blob 36adb22e2f8f8e6168d55af438a3f21f7864976a",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/tests/test_workbench_engine_lab_sessions.gd",
+          "donor_entry": "100644 blob 20f9c470eb957bfc6b4b1585cdc7a8eb379aa09b",
+          "selected_entry": "100644 blob 20f9c470eb957bfc6b4b1585cdc7a8eb379aa09b",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/tests/test_workbench_instance_selection.gd",
+          "donor_entry": "100644 blob eacf0af80700cedbb8b3aeefe8cb2deb066877cd",
+          "selected_entry": "100644 blob eacf0af80700cedbb8b3aeefe8cb2deb066877cd",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/tests/test_workbench_navigation_status.gd",
+          "donor_entry": "100644 blob 256f5c9e132e5a9bbaa36ff2a986d7e5a1668332",
+          "selected_entry": "100644 blob a8d825b1406f32e50a9be074950b3e7782d180ad",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/tests/test_workbench_session_navigation.gd",
+          "donor_entry": "100644 blob 9652663ca6b67ca3a59daf426e17b7210ce4a51e",
+          "selected_entry": "100644 blob 31e2c0bc6317afcedd61a86b991d6de20020293e",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "godot/tests/test_workbench_session_preferences.gd",
+          "donor_entry": "100644 blob fe1095e435ccf29dc5e915674143f1aedf2c6f17",
+          "selected_entry": "100644 blob fe1095e435ccf29dc5e915674143f1aedf2c6f17",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/bounded_campaign_process.py",
+          "donor_entry": "100644 blob 3c3c5b9b1de99187c2ac3b27d1a19df194b4cf75",
+          "selected_entry": "100644 blob 3c3c5b9b1de99187c2ac3b27d1a19df194b4cf75",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/run_workbench_sessions.py",
+          "donor_entry": "100644 blob 817d3a1061f166dfb2aa752ce4cb5ff75d7407d7",
+          "selected_entry": "100644 blob 2786b9f440405165d4b05c1c93a2bfc5640414f5",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/test_package_workbench_sessions.py",
+          "donor_entry": "100644 blob 4edad211e027b1aae52384fce9e6ceef236a159a",
+          "selected_entry": "100644 blob bb16e8c50ed64015806cacf94c122188541ba9e7",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/test_verify_workbench_sessions.py",
+          "donor_entry": "100644 blob 0db3f178271ed1b00ca02b6a95267d5401390cff",
+          "selected_entry": "100644 blob 0485aac008a79c0973ce6c21866c0e3be40292a0",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/test_workbench_session_budget.py",
+          "donor_entry": "100644 blob 1c8b9d8faa32abe452e5493d679e869147f2c0e3",
+          "selected_entry": "100644 blob 7787c5e2cb1731c96092a9f0c508acf038991fbc",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/test_workbench_session_launcher.py",
+          "donor_entry": "100644 blob 6f9469bea99e6faa54c3bb1f633cfd303f505272",
+          "selected_entry": "100644 blob 6f9469bea99e6faa54c3bb1f633cfd303f505272",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/test_workbench_sessions.py",
+          "donor_entry": "100644 blob 056d3b303ce02bf706cedd356185461fa4e78d7a",
+          "selected_entry": "100644 blob 056d3b303ce02bf706cedd356185461fa4e78d7a",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/verify_workbench_session_launcher.py",
+          "donor_entry": "100644 blob 1bcb1e4aa3809d5af9260164d49beb607b51f7e2",
+          "selected_entry": "100644 blob 1bcb1e4aa3809d5af9260164d49beb607b51f7e2",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/verify_workbench_sessions.py",
+          "donor_entry": "100644 blob 768818eb82a6bff24dc91d4e88bffc4a50ed2b28",
+          "selected_entry": "100644 blob 829081ca046b91ef8c93301aafbab77ac07bab93",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/workbench_session_budget.py",
+          "donor_entry": "100644 blob 44a1b7371cc3ca05035b9d4ebdac5b197de7e467",
+          "selected_entry": "100644 blob 44a1b7371cc3ca05035b9d4ebdac5b197de7e467",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/ci/workbench_session_cases.json",
+          "donor_entry": "100644 blob 61dfbf7e4f80c0fefc758a45b4e64d3a6e54ce41",
+          "selected_entry": "100644 blob 61dfbf7e4f80c0fefc758a45b4e64d3a6e54ce41",
+          "exact_retained": true,
+          "scope": "implementation/apparatus"
+        },
+        {
+          "path": "tools/package_workbench_sessions.py",
+          "donor_entry": "100644 blob b1724eb9bc7b142cf74ea497a9b29145328b04c8",
+          "selected_entry": "100644 blob 8e86b0e7fa4eb498fbc47df4b8d519c84717120c",
+          "exact_retained": false,
+          "scope": "implementation/apparatus"
+        }
+      ],
+      "original_test_method_inventory": [
+        {
+          "path": "tools/ci/test_package_workbench_sessions.py",
+          "original_methods": 6,
+          "selected_methods": 6,
+          "exact_ast_retained": 4,
+          "removed": [],
+          "changed": [
+            "PackagingTests.test_evidence_copy_preserves_logs_and_excludes_saved_profiles",
+            "PackagingTests.test_launcher_uses_own_path_and_propagates_both_real_outcomes"
+          ],
+          "added": []
+        },
+        {
+          "path": "tools/ci/test_verify_workbench_sessions.py",
+          "original_methods": 18,
+          "selected_methods": 32,
+          "exact_ast_retained": 17,
+          "removed": [],
+          "changed": [
+            "CampaignTests.test_graphical_capture_context_and_original_images_are_replayed"
+          ],
+          "added": [
+            "CampaignTests.test_budget_evidence_is_mandatory_even_after_all_processes_pass",
+            "CampaignTests.test_child_reserve_is_neither_shortened_restarted_nor_reordered",
+            "CampaignTests.test_completed_parent_clock_interval_must_consume_its_allowance",
+            "CampaignTests.test_final_metadata_reserve_cannot_be_erased_or_restarted",
+            "CampaignTests.test_full_5380_second_largest_case_allowance_is_preserved",
+            "CampaignTests.test_hosted_campaign_cannot_claim_an_unbound_local_clock",
+            "CampaignTests.test_hosted_parent_originals_replay_without_a_live_runner",
+            "CampaignTests.test_hosted_receipt_cannot_change_source_attempt_parent_or_clock",
+            "CampaignTests.test_incomplete_or_foreign_original_api_jobs_refuse",
+            "CampaignTests.test_long_actual_child_cannot_claim_zero_parent_consumption",
+            "CampaignTests.test_missing_or_modified_original_budget_bytes_refuse",
+            "CampaignTests.test_missing_restarted_reordered_or_nonfinite_parent_interval_is_refused",
+            "CampaignTests.test_parent_clock_does_not_infer_a_perf_counter_resolution",
+            "CampaignTests.test_same_clock_child_measurement_is_mandatory_and_finite"
+          ]
+        },
+        {
+          "path": "tools/ci/test_workbench_session_budget.py",
+          "original_methods": 15,
+          "selected_methods": 18,
+          "exact_ast_retained": 14,
+          "removed": [],
+          "changed": [
+            "AdmissionTests.test_lost_finalization_reserve_does_not_qualify_completed_child_footers"
+          ],
+          "added": [
+            "ParentRetentionTests.test_changed_original_cannot_be_retained_under_old_identity",
+            "ParentRetentionTests.test_local_envelope_does_not_invent_hosted_originals",
+            "ParentRetentionTests.test_portable_parent_retention_copies_original_bytes_without_relabeling"
+          ]
+        },
+        {
+          "path": "tools/ci/test_workbench_session_launcher.py",
+          "original_methods": 9,
+          "selected_methods": 9,
+          "exact_ast_retained": 9,
+          "removed": [],
+          "changed": [],
+          "added": []
+        },
+        {
+          "path": "tools/ci/test_workbench_sessions.py",
+          "original_methods": 31,
+          "selected_methods": 31,
+          "exact_ast_retained": 31,
+          "removed": [],
+          "changed": [],
+          "added": []
+        }
+      ],
+      "original_population_manifest": {
+        "path": "tools/ci/workbench_session_cases.json",
+        "donor_entry": "100644 blob 61dfbf7e4f80c0fefc758a45b4e64d3a6e54ce41",
+        "selected_entry": "100644 blob 61dfbf7e4f80c0fefc758a45b4e64d3a6e54ce41",
+        "exact_retained": true,
+        "scope": "implementation/apparatus"
+      },
+      "method_inventory_limit": "AST equality is implementation retention evidence; changed method names or retained names alone do not establish behavioral coverage. The listed changes require semantic review and complete resulting-source execution."
+    }
+  ],
+  "limits": "Complete changed-leaf inventory supplies exact source retention evidence. Differing implementation requires semantic review and fresh original population qualification; ancestry alone is not used."
+}

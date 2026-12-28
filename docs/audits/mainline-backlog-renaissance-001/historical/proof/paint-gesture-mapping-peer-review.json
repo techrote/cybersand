@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "source": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc",
+  "job": 145326984365,
+  "case": "test_paint_editor_workbench",
+  "platform": "Windows",
+  "execution_mode": "Original headless case",
+  "allowance_seconds": 1200,
+  "original_result": {
+    "natural_exit": 1,
+    "seconds": 10.528,
+    "checks": 64,
+    "failures": [
+      "outline preserves interior"
+    ]
+  },
+  "original_log_sha256": "362e0122b0cfa95c1b412df6fc0be062428adfd8b942235e7a1c6d6407ef2672",
+  "source_finding": "Original local(cell) combines live content/view size with presentation origin, while the real paint controller consumes the last submitted camera mapping through current Control localization. The original receipt lacks actual endpoint/outline values, so a layout mismatch is a supported hypothesis rather than a proven Windows cause.",
+  "reviewed_correction": {
+    "source": "326c60c916a2f2372d575b870858281c34533123",
+    "status": "PASS source review only",
+    "path": "godot/tests/test_paint_editor_workbench.gd",
+    "effect": "Map intended cell center through exact submitted camera mapping then inverse CURRENT world_view screen transform. Verify both original requested cell targets before synchronous press/move/release. Preserve all original native/capture/material/history predicates and budgets; add failure-only diagnostics.",
+    "local_execution_reported_by_B": "80 checks passed (64 original plus16 exact target checks); C has not independently authenticated that local raw receipt in this report."
+  },
+  "remaining": "Actual resulting full-source Windows/Linux qualification; original Windows failure remains retained."
+}

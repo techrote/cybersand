@@ -1,0 +1,692 @@
+{
+  "observed_at": "2026-12-04T18:29:38.518939+00:00",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "selected_ci": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "scope": "Complete donor change inventories and every non-audit changed blob compared with accepted main and selected CI. Five PR merge-qualified sources have complete tree equality independently established. No ancestry-only retirement assertion.",
+  "records": [
+    {
+      "number": 701,
+      "head": "2cf96371a00192c72bfcda1cb3dacea44cb00d42",
+      "merge_base": "f7e056c9b8791106e22f2d1c295043783d8a9701",
+      "tree": "ddea38f092d58a3229ce88ca1cb37e581d9e4e4a",
+      "total_changed_paths": 1,
+      "non_audit_changes": [
+        "A\t.github/workflows/friend-playtest-win64.yml"
+      ],
+      "source_comparisons": [
+        {
+          "path": ".github/workflows/friend-playtest-win64.yml",
+          "original_head_blob": "4c8df9f261ee09ed5827305604038964762cdc19",
+          "main_blob": null,
+          "ci_blob": null,
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        }
+      ],
+      "branch": "tooling/friend-playtest-win64",
+      "census_base": "f7e056c9b8791106e22f2d1c295043783d8a9701",
+      "census_base_branch": "main",
+      "all_changed_paths": [
+        "A\t.github/workflows/friend-playtest-win64.yml"
+      ],
+      "qualified_source_comparison": null
+    },
+    {
+      "number": 708,
+      "head": "11e23b392b63dfb15ea0916c90ca8d9361d3406b",
+      "merge_base": "16dd1e225ed974789c8b1fbc46718a06b1f61fc8",
+      "tree": "b764e2d058506a48162bde1474dce72e2a62299d",
+      "total_changed_paths": 15,
+      "non_audit_changes": [
+        "A\t.github/workflows/ci-opt-002-validation.yml",
+        "M\t.github/workflows/documentation.yml",
+        "M\t.github/workflows/gdextension.yml",
+        "M\t.github/workflows/gentek80-water-merged-requalification.yml",
+        "M\t.github/workflows/palette-shader-qualification.yml",
+        "A\tdocs/operations/ci-opt-002.md",
+        "A\ttools/ci/ci_opt_publish_request.py",
+        "A\ttools/ci/ci_opt_run_audit.py",
+        "A\ttools/ci/ci_opt_runtime_preflight.py",
+        "M\ttools/ci/gentek80_water_runtime_publication.py",
+        "A\ttools/ci/test_ci_opt_publish_request.py",
+        "A\ttools/ci/test_ci_opt_run_audit.py",
+        "A\ttools/ci/test_ci_opt_runtime_preflight.py",
+        "A\ttools/ci/test_ci_opt_workflow_contract.py"
+      ],
+      "source_comparisons": [
+        {
+          "path": ".github/workflows/ci-opt-002-validation.yml",
+          "original_head_blob": "9647758ce060192ceb41c605bfee93bf41e51083",
+          "main_blob": null,
+          "ci_blob": null,
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": ".github/workflows/documentation.yml",
+          "original_head_blob": "8a6c8f33e5861b414a3c8bc149dfd636c5c49f35",
+          "main_blob": "2b5c876418e1364d6604d65c213e7b583b8b13d6",
+          "ci_blob": "8ca6569d4dc80da70fa70e9fafff6a5ddec372f6",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": ".github/workflows/gdextension.yml",
+          "original_head_blob": "cb6f4bea95c6d1d6751bb0c9b3f06c18c49a9de2",
+          "main_blob": "b8549108d32b5ef99685afc6d37b554cf4851a09",
+          "ci_blob": "443cd7b552fdb3cc1b02a3e67302dd19f1850dc9",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": ".github/workflows/gentek80-water-merged-requalification.yml",
+          "original_head_blob": "dd691ce86b7e12b0f903ef1d5688163587abd785",
+          "main_blob": "ffd799391232854c00f29c1428aa15c19f23d88c",
+          "ci_blob": "ffd799391232854c00f29c1428aa15c19f23d88c",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": ".github/workflows/palette-shader-qualification.yml",
+          "original_head_blob": "350f9011acbeb7b1a8990f22ea44a9798012fa75",
+          "main_blob": "57b9d4f827e557e50382d50c56667f1d78a767b3",
+          "ci_blob": "e9f1b13ae7fb9d260f04354e9a0cb2693e780718",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "docs/operations/ci-opt-002.md",
+          "original_head_blob": "41e200c0be3c7e6a0dc99ae90c9f5717429d68e4",
+          "main_blob": null,
+          "ci_blob": null,
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/ci_opt_publish_request.py",
+          "original_head_blob": "05be132c6b04c420176891e8bf9b22f9e62376af",
+          "main_blob": null,
+          "ci_blob": null,
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/ci_opt_run_audit.py",
+          "original_head_blob": "2fc09fb31b8bbd5213dc5f31bcf94928f89439ca",
+          "main_blob": null,
+          "ci_blob": null,
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/ci_opt_runtime_preflight.py",
+          "original_head_blob": "7c006bb57b5291c231ccc5a53aed4e7b7cf2b7f0",
+          "main_blob": null,
+          "ci_blob": null,
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/gentek80_water_runtime_publication.py",
+          "original_head_blob": "6b66443918e1aa6f570e92703ddf634ddb64831f",
+          "main_blob": "ac796bbfc23b3ee720661bc0475521d814dbe240",
+          "ci_blob": "ac796bbfc23b3ee720661bc0475521d814dbe240",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/test_ci_opt_publish_request.py",
+          "original_head_blob": "b4897589e5fb578617021be03a25031ecb61c612",
+          "main_blob": null,
+          "ci_blob": null,
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/test_ci_opt_run_audit.py",
+          "original_head_blob": "8acbecfc9b187d2dc62a0ca3ef63834d583e573e",
+          "main_blob": null,
+          "ci_blob": null,
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/test_ci_opt_runtime_preflight.py",
+          "original_head_blob": "af1d614e1c9e9ca6d68e10be8a95676d80730a5b",
+          "main_blob": null,
+          "ci_blob": null,
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/test_ci_opt_workflow_contract.py",
+          "original_head_blob": "6ebd6239f0ae94ffcb14202dde94f300f06ee699",
+          "main_blob": null,
+          "ci_blob": null,
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        }
+      ],
+      "branch": "ci/ci-opt-002-finisher-20261121",
+      "census_base": "16dd1e225ed974789c8b1fbc46718a06b1f61fc8",
+      "census_base_branch": "integration/gentek80-water-conflict-reconcile",
+      "all_changed_paths": [
+        "A\t.github/workflows/ci-opt-002-validation.yml",
+        "M\t.github/workflows/documentation.yml",
+        "M\t.github/workflows/gdextension.yml",
+        "M\t.github/workflows/gentek80-water-merged-requalification.yml",
+        "M\t.github/workflows/palette-shader-qualification.yml",
+        "A\tdocs/audits/2026-11-21-ci-opt-002-baseline.json",
+        "A\tdocs/operations/ci-opt-002.md",
+        "A\ttools/ci/ci_opt_publish_request.py",
+        "A\ttools/ci/ci_opt_run_audit.py",
+        "A\ttools/ci/ci_opt_runtime_preflight.py",
+        "M\ttools/ci/gentek80_water_runtime_publication.py",
+        "A\ttools/ci/test_ci_opt_publish_request.py",
+        "A\ttools/ci/test_ci_opt_run_audit.py",
+        "A\ttools/ci/test_ci_opt_runtime_preflight.py",
+        "A\ttools/ci/test_ci_opt_workflow_contract.py"
+      ],
+      "qualified_source_comparison": {
+        "pr": 708,
+        "head": "11e23b392b63dfb15ea0916c90ca8d9361d3406b",
+        "executed": "8973470c9ed9b9ca6f467d0ac193994f91390a56",
+        "head_tree": "b764e2d058506a48162bde1474dce72e2a62299d",
+        "executed_tree": "b764e2d058506a48162bde1474dce72e2a62299d",
+        "complete_tree_equal": true,
+        "changed_paths": []
+      }
+    },
+    {
+      "number": 718,
+      "head": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+      "merge_base": "846fe0533b3170e7b01f690518da49fc40cc24d1",
+      "tree": "b01d95a8cb90ae0be9fb36e368694167dd80efb6",
+      "total_changed_paths": 10,
+      "non_audit_changes": [
+        "M\tdocs/operations/ci-execution-and-performance.md",
+        "M\tdocs/operations/github-development-and-release.md",
+        "M\tdocs/operations/testing-validation-and-replay.md",
+        "M\tdocs/reference/retrieval-index.md",
+        "M\tdocs/reference/retrieval-questions-ci.json",
+        "M\ttools/ci/native_execution_policy.py",
+        "M\ttools/ci/run_native_family.sh",
+        "M\ttools/ci/test_native_shards.py",
+        "M\ttools/ci/test_native_watchdogs.py",
+        "M\ttools/ci/verify_native_shards.py"
+      ],
+      "source_comparisons": [
+        {
+          "path": "docs/operations/ci-execution-and-performance.md",
+          "original_head_blob": "103a368496baab80bf87dfcbb308437f2f9381c7",
+          "main_blob": "5ddbf2f11bca3c5d65b10270a39a4fb287270ee1",
+          "ci_blob": "a898ecd49cee9d9ba73dcc8c24df8ede6008f8a4",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "docs/operations/github-development-and-release.md",
+          "original_head_blob": "e3c8f8b14932ac7f96b677c4d1967afbecbceab3",
+          "main_blob": "07f3d6bbb6d41b8d5f3ad00c219bf11ad54871f1",
+          "ci_blob": "07f3d6bbb6d41b8d5f3ad00c219bf11ad54871f1",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "docs/operations/testing-validation-and-replay.md",
+          "original_head_blob": "f414be9b579f4ad126f6378c68666fa002faab6c",
+          "main_blob": "3331fb4ba885e34c9d5767a2263ff1e40871319d",
+          "ci_blob": "3331fb4ba885e34c9d5767a2263ff1e40871319d",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "docs/reference/retrieval-index.md",
+          "original_head_blob": "b6eac5482516978cf07b47724be1c88a24b8e256",
+          "main_blob": "82b6f04789eaf111f4735d9a3167c81a94625224",
+          "ci_blob": "82b6f04789eaf111f4735d9a3167c81a94625224",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "docs/reference/retrieval-questions-ci.json",
+          "original_head_blob": "40bc9655fd5fd90ee3b6f38f2110c53cbe95773f",
+          "main_blob": "d7a8c3f710bbe777a579a37459157047b8b035b6",
+          "ci_blob": "d7a8c3f710bbe777a579a37459157047b8b035b6",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/native_execution_policy.py",
+          "original_head_blob": "0bdbaeea59aedb95ab5db46374e8587f84d95fb4",
+          "main_blob": "05e5bfeb468003271912439c3bfd69fe9f644f0c",
+          "ci_blob": "05e5bfeb468003271912439c3bfd69fe9f644f0c",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/run_native_family.sh",
+          "original_head_blob": "0b2aae1cbd368eb4277798e4dbe6c50afb4a6b16",
+          "main_blob": "2212d55988cd2a954658fb3645d774eaba429223",
+          "ci_blob": "2212d55988cd2a954658fb3645d774eaba429223",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/test_native_shards.py",
+          "original_head_blob": "2ca7b07962c1b312a2482705b7e0caa95c961090",
+          "main_blob": "599869941664617bca7b12549b4f2865dab8a985",
+          "ci_blob": "599869941664617bca7b12549b4f2865dab8a985",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/test_native_watchdogs.py",
+          "original_head_blob": "45bf69bbcf261830d57c0143830cc6c959dfd501",
+          "main_blob": "00deb2967487d2a5cf82b0e6b61920c4b6cfe6e7",
+          "ci_blob": "00deb2967487d2a5cf82b0e6b61920c4b6cfe6e7",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/verify_native_shards.py",
+          "original_head_blob": "a12444b280e3cc54f87a7db4ea244599048f5b0f",
+          "main_blob": "c534279c135bfa5eb920c17f1458fa14be0d8db5",
+          "ci_blob": "c534279c135bfa5eb920c17f1458fa14be0d8db5",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        }
+      ],
+      "branch": "ci/ci-opt-002-worldgen-split-20261121",
+      "census_base": "846fe0533b3170e7b01f690518da49fc40cc24d1",
+      "census_base_branch": "main",
+      "all_changed_paths": [
+        "M\tdocs/operations/ci-execution-and-performance.md",
+        "M\tdocs/operations/github-development-and-release.md",
+        "M\tdocs/operations/testing-validation-and-replay.md",
+        "M\tdocs/reference/retrieval-index.md",
+        "M\tdocs/reference/retrieval-questions-ci.json",
+        "M\ttools/ci/native_execution_policy.py",
+        "M\ttools/ci/run_native_family.sh",
+        "M\ttools/ci/test_native_shards.py",
+        "M\ttools/ci/test_native_watchdogs.py",
+        "M\ttools/ci/verify_native_shards.py"
+      ],
+      "qualified_source_comparison": {
+        "pr": 718,
+        "head": "65aa1382a49bb01571177b4639f27b64f5dcb66d",
+        "executed": "9ae8b2a483d756af18ad21f1d99f529645640f12",
+        "head_tree": "b01d95a8cb90ae0be9fb36e368694167dd80efb6",
+        "executed_tree": "b01d95a8cb90ae0be9fb36e368694167dd80efb6",
+        "complete_tree_equal": true,
+        "changed_paths": []
+      }
+    },
+    {
+      "number": 721,
+      "head": "506dfc8c343c5d24fe26e89a9542cf985c52853e",
+      "merge_base": "846fe0533b3170e7b01f690518da49fc40cc24d1",
+      "tree": "71500851801b166188c27141e3b89f2f8e8b3fe1",
+      "total_changed_paths": 6,
+      "non_audit_changes": [
+        "M\tMakefile",
+        "M\tdocs/operations/ci-execution-and-performance.md",
+        "M\tdocs/operations/local-build-and-validation.md",
+        "M\tdocs/reference/retrieval-index.md",
+        "M\tdocs/reference/status-and-roadmap.md",
+        "M\ttools/ci/test_worldgen_build_inventory.py"
+      ],
+      "source_comparisons": [
+        {
+          "path": "Makefile",
+          "original_head_blob": "c50126edfd5390511e29e86f38566d0830edf933",
+          "main_blob": "b41f560cd4727ccd8980f214c4291a7162081a25",
+          "ci_blob": "b41f560cd4727ccd8980f214c4291a7162081a25",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "docs/operations/ci-execution-and-performance.md",
+          "original_head_blob": "07e9ef5e7135d4305bcab003b79e05c076c1dc2d",
+          "main_blob": "5ddbf2f11bca3c5d65b10270a39a4fb287270ee1",
+          "ci_blob": "a898ecd49cee9d9ba73dcc8c24df8ede6008f8a4",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "docs/operations/local-build-and-validation.md",
+          "original_head_blob": "59f60831b355bd7c2002bae8f7746f28f01932e8",
+          "main_blob": "e7917adc973953cf442f044bdea9f731b53f1a73",
+          "ci_blob": "e7917adc973953cf442f044bdea9f731b53f1a73",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "docs/reference/retrieval-index.md",
+          "original_head_blob": "f67a347930b63230f56dbe26aaa3ac8c7ea49604",
+          "main_blob": "82b6f04789eaf111f4735d9a3167c81a94625224",
+          "ci_blob": "82b6f04789eaf111f4735d9a3167c81a94625224",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "docs/reference/status-and-roadmap.md",
+          "original_head_blob": "2de859a6e292e463cae590e286ee1a67dda11e4b",
+          "main_blob": "7146360a31a18b1034a851e3be8e73a8a179ebc7",
+          "ci_blob": "7146360a31a18b1034a851e3be8e73a8a179ebc7",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/test_worldgen_build_inventory.py",
+          "original_head_blob": "84a8174e44e93ed9df6004fed037ff3297b96ad0",
+          "main_blob": "eda80d8184c5cba40816d90249ef7709fffb022e",
+          "ci_blob": "eda80d8184c5cba40816d90249ef7709fffb022e",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        }
+      ],
+      "branch": "ci/ci-opt-003-native-acceleration-20261121",
+      "census_base": "846fe0533b3170e7b01f690518da49fc40cc24d1",
+      "census_base_branch": "main",
+      "all_changed_paths": [
+        "M\tMakefile",
+        "M\tdocs/operations/ci-execution-and-performance.md",
+        "M\tdocs/operations/local-build-and-validation.md",
+        "M\tdocs/reference/retrieval-index.md",
+        "M\tdocs/reference/status-and-roadmap.md",
+        "M\ttools/ci/test_worldgen_build_inventory.py"
+      ],
+      "qualified_source_comparison": null
+    },
+    {
+      "number": 731,
+      "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+      "merge_base": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+      "tree": "8711f522c6e5ee9b91ae16381eeb21daa1e10ac6",
+      "total_changed_paths": 2,
+      "non_audit_changes": [
+        "M\t.github/workflows/gdextension.yml",
+        "M\ttools/ci/test_godot_scheduling.py"
+      ],
+      "source_comparisons": [
+        {
+          "path": ".github/workflows/gdextension.yml",
+          "original_head_blob": "891ca5e99c94a2bf37636c740cf564b6cc1e604c",
+          "main_blob": "b8549108d32b5ef99685afc6d37b554cf4851a09",
+          "ci_blob": "443cd7b552fdb3cc1b02a3e67302dd19f1850dc9",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/test_godot_scheduling.py",
+          "original_head_blob": "185b04a1c1011be4f071581b30b9ee625b83d5f9",
+          "main_blob": "fa37f927ba49883a5ad4cbf0b81b3fd05ce05aca",
+          "ci_blob": "fa37f927ba49883a5ad4cbf0b81b3fd05ce05aca",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        }
+      ],
+      "branch": "ci/ci-opt-004-gde-fanout-12-20261122",
+      "census_base": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+      "census_base_branch": "main",
+      "all_changed_paths": [
+        "M\t.github/workflows/gdextension.yml",
+        "M\ttools/ci/test_godot_scheduling.py"
+      ],
+      "qualified_source_comparison": {
+        "pr": 731,
+        "head": "9fe3f0963b67facd9b6139e9272b296968f20b6e",
+        "executed": "bfe9d03e6d7b216725919b106fb44ded9e7d29f0",
+        "head_tree": "8711f522c6e5ee9b91ae16381eeb21daa1e10ac6",
+        "executed_tree": "8711f522c6e5ee9b91ae16381eeb21daa1e10ac6",
+        "complete_tree_equal": true,
+        "changed_paths": []
+      }
+    },
+    {
+      "number": 732,
+      "head": "a7a8c90bc1c876d8d6e667b580dda7ae34a2486c",
+      "merge_base": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+      "tree": "a5d64af99de187f2958635347c7efa112e1136f9",
+      "total_changed_paths": 3,
+      "non_audit_changes": [
+        "A\t.github/workflows/ci-ramdisk-four-shards.yml",
+        "A\ttools/ci/experiments/ramdisk_four_shards.py",
+        "A\ttools/ci/experiments/summarize_ramdisk_four.py"
+      ],
+      "source_comparisons": [
+        {
+          "path": ".github/workflows/ci-ramdisk-four-shards.yml",
+          "original_head_blob": "10083d5af26ec0427f2a5cbabfef26c4f058463f",
+          "main_blob": null,
+          "ci_blob": null,
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/experiments/ramdisk_four_shards.py",
+          "original_head_blob": "0d2bf306222b3d8fb36c6cf221e42fb5ddbc5b9f",
+          "main_blob": null,
+          "ci_blob": null,
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/experiments/summarize_ramdisk_four.py",
+          "original_head_blob": "4445a72421376b7a71771bd19e9c86781695e112",
+          "main_blob": null,
+          "ci_blob": null,
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        }
+      ],
+      "branch": "ci/ramdisk-four-shards-20261122",
+      "census_base": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+      "census_base_branch": "main",
+      "all_changed_paths": [
+        "A\t.github/workflows/ci-ramdisk-four-shards.yml",
+        "A\ttools/ci/experiments/ramdisk_four_shards.py",
+        "A\ttools/ci/experiments/summarize_ramdisk_four.py"
+      ],
+      "qualified_source_comparison": null
+    },
+    {
+      "number": 733,
+      "head": "ffc4d1a65b7f1ce85a840948f250ebb330b5f33d",
+      "merge_base": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+      "tree": "e1b62dc9be220c8380c434bf0c58ecac42e60bc6",
+      "total_changed_paths": 3,
+      "non_audit_changes": [
+        "A\t.github/workflows/ci-ramfirst-four-shards.yml",
+        "A\ttools/ci/experiments/ramfirst_compare.py",
+        "A\ttools/ci/experiments/reduce_ramfirst_four.py"
+      ],
+      "source_comparisons": [
+        {
+          "path": ".github/workflows/ci-ramfirst-four-shards.yml",
+          "original_head_blob": "22153329553cfd589e06e95ef90e7428000f20dc",
+          "main_blob": null,
+          "ci_blob": null,
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/experiments/ramfirst_compare.py",
+          "original_head_blob": "b89e9f8b9fe5852362df5c03ad6b797a3cf0d783",
+          "main_blob": null,
+          "ci_blob": null,
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/experiments/reduce_ramfirst_four.py",
+          "original_head_blob": "1ee5b784e6497b4cace7e558e523612641af0c7d",
+          "main_blob": null,
+          "ci_blob": null,
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        }
+      ],
+      "branch": "ci/ramfirst-four-shards-20261122",
+      "census_base": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+      "census_base_branch": "main",
+      "all_changed_paths": [
+        "A\t.github/workflows/ci-ramfirst-four-shards.yml",
+        "A\ttools/ci/experiments/ramfirst_compare.py",
+        "A\ttools/ci/experiments/reduce_ramfirst_four.py"
+      ],
+      "qualified_source_comparison": null
+    },
+    {
+      "number": 735,
+      "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+      "merge_base": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+      "tree": "8f5171f04f013a3621cf6068e679428b22732339",
+      "total_changed_paths": 5,
+      "non_audit_changes": [
+        "M\t.github/workflows/gdextension.yml",
+        "M\tdocs/operations/ci-execution-and-performance.md",
+        "M\ttools/ci/check_ci_scheduling_policy.py",
+        "M\ttools/ci/test_ci_scheduling_policy.py",
+        "M\ttools/ci/test_godot_scheduling.py"
+      ],
+      "source_comparisons": [
+        {
+          "path": ".github/workflows/gdextension.yml",
+          "original_head_blob": "b4694acedf8aca2ccf0808823ce685c5034ea9b4",
+          "main_blob": "b8549108d32b5ef99685afc6d37b554cf4851a09",
+          "ci_blob": "443cd7b552fdb3cc1b02a3e67302dd19f1850dc9",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "docs/operations/ci-execution-and-performance.md",
+          "original_head_blob": "ee6ede65fa36e02faaa95228a9a07ea14d0a0506",
+          "main_blob": "5ddbf2f11bca3c5d65b10270a39a4fb287270ee1",
+          "ci_blob": "a898ecd49cee9d9ba73dcc8c24df8ede6008f8a4",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/check_ci_scheduling_policy.py",
+          "original_head_blob": "9c0228fcde84b0e36c28b790558b0b3a23a96929",
+          "main_blob": "370b70bb7b2362b098a19adee990b80d351a61d7",
+          "ci_blob": "370b70bb7b2362b098a19adee990b80d351a61d7",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/test_ci_scheduling_policy.py",
+          "original_head_blob": "0c54eec1cf2a70ec8f26205571ec0d70e28246e9",
+          "main_blob": "d672f77af76da31d8c3868bae1c269cbafea5a64",
+          "ci_blob": "d672f77af76da31d8c3868bae1c269cbafea5a64",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/test_godot_scheduling.py",
+          "original_head_blob": "f281d64cac0d0e3b2d62b9a2388d807533dc45b9",
+          "main_blob": "fa37f927ba49883a5ad4cbf0b81b3fd05ce05aca",
+          "ci_blob": "fa37f927ba49883a5ad4cbf0b81b3fd05ce05aca",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        }
+      ],
+      "branch": "ci/ci-opt-004-gde-fanout-16-20261122",
+      "census_base": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+      "census_base_branch": "main",
+      "all_changed_paths": [
+        "M\t.github/workflows/gdextension.yml",
+        "M\tdocs/operations/ci-execution-and-performance.md",
+        "M\ttools/ci/check_ci_scheduling_policy.py",
+        "M\ttools/ci/test_ci_scheduling_policy.py",
+        "M\ttools/ci/test_godot_scheduling.py"
+      ],
+      "qualified_source_comparison": {
+        "pr": 735,
+        "head": "d170da41fb66cc4a6e23f73343c1f059592ecb63",
+        "executed": "8c606a1e440367f2e60fabfe48f137b2831c4c00",
+        "head_tree": "8f5171f04f013a3621cf6068e679428b22732339",
+        "executed_tree": "8f5171f04f013a3621cf6068e679428b22732339",
+        "complete_tree_equal": true,
+        "changed_paths": []
+      }
+    },
+    {
+      "number": 739,
+      "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+      "merge_base": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+      "tree": "75dac7110e09e44c2d34b458f56564e0c914ec9b",
+      "total_changed_paths": 5,
+      "non_audit_changes": [
+        "M\t.github/workflows/gdextension.yml",
+        "M\tdocs/operations/ci-execution-and-performance.md",
+        "M\ttools/ci/check_ci_scheduling_policy.py",
+        "M\ttools/ci/test_ci_scheduling_policy.py",
+        "M\ttools/ci/test_godot_scheduling.py"
+      ],
+      "source_comparisons": [
+        {
+          "path": ".github/workflows/gdextension.yml",
+          "original_head_blob": "9e9900292998a20753a6d20fd63f0eceae410293",
+          "main_blob": "b8549108d32b5ef99685afc6d37b554cf4851a09",
+          "ci_blob": "443cd7b552fdb3cc1b02a3e67302dd19f1850dc9",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "docs/operations/ci-execution-and-performance.md",
+          "original_head_blob": "d38a46076a09f3168b54166880925acf040ae415",
+          "main_blob": "5ddbf2f11bca3c5d65b10270a39a4fb287270ee1",
+          "ci_blob": "a898ecd49cee9d9ba73dcc8c24df8ede6008f8a4",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/check_ci_scheduling_policy.py",
+          "original_head_blob": "1895c99c09079cac3cc4ba0eebdfff6817b5278b",
+          "main_blob": "370b70bb7b2362b098a19adee990b80d351a61d7",
+          "ci_blob": "370b70bb7b2362b098a19adee990b80d351a61d7",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/test_ci_scheduling_policy.py",
+          "original_head_blob": "8ab1044d8c5f000758349872c759ef8065275e56",
+          "main_blob": "d672f77af76da31d8c3868bae1c269cbafea5a64",
+          "ci_blob": "d672f77af76da31d8c3868bae1c269cbafea5a64",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        },
+        {
+          "path": "tools/ci/test_godot_scheduling.py",
+          "original_head_blob": "e952c21674d58d6dcd810b62106b285f5e85412c",
+          "main_blob": "fa37f927ba49883a5ad4cbf0b81b3fd05ce05aca",
+          "ci_blob": "fa37f927ba49883a5ad4cbf0b81b3fd05ce05aca",
+          "main_exactly_retains_head_blob": false,
+          "ci_exactly_retains_head_blob": false
+        }
+      ],
+      "branch": "ci/ci-opt-004-gde-win18-linux14-20261122",
+      "census_base": "662df51cd8409a52332fa7ef15d06d8ab8945aed",
+      "census_base_branch": "main",
+      "all_changed_paths": [
+        "M\t.github/workflows/gdextension.yml",
+        "M\tdocs/operations/ci-execution-and-performance.md",
+        "M\ttools/ci/check_ci_scheduling_policy.py",
+        "M\ttools/ci/test_ci_scheduling_policy.py",
+        "M\ttools/ci/test_godot_scheduling.py"
+      ],
+      "qualified_source_comparison": {
+        "pr": 739,
+        "head": "bfbbb86877746e5ed0c2f609274b1ce7b03b0990",
+        "executed": "b1179c12b5cef3a55495b22713738eaad4e2b414",
+        "head_tree": "75dac7110e09e44c2d34b458f56564e0c914ec9b",
+        "executed_tree": "75dac7110e09e44c2d34b458f56564e0c914ec9b",
+        "complete_tree_equal": true,
+        "changed_paths": []
+      }
+    }
+  ]
+}

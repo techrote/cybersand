@@ -1,0 +1,648 @@
+{
+  "observed_at": "2026-12-04T17:51:49.003Z",
+  "source": "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+  "total_count": 90,
+  "returned": 90,
+  "counts": {
+    "success": 87,
+    "skipped": 3
+  },
+  "runs": [
+    "https://github.com/techrote/cybersand/actions/runs/46778469212",
+    "https://github.com/techrote/cybersand/actions/runs/46778469054",
+    "https://github.com/techrote/cybersand/actions/runs/46778469143",
+    "https://github.com/techrote/cybersand/actions/runs/46778468983"
+  ],
+  "checks": [
+    {
+      "id": 143126028089,
+      "name": "windows sharded execution coverage",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143126028089"
+    },
+    {
+      "id": 143126028070,
+      "name": "retained execution and physical timing history",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143126028070"
+    },
+    {
+      "id": 143125499029,
+      "name": "linux x86_64",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143125499029"
+    },
+    {
+      "id": 143122528205,
+      "name": "native",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143122528205"
+    },
+    {
+      "id": 143114719427,
+      "name": "linux regression shard 35",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114719427"
+    },
+    {
+      "id": 143114719379,
+      "name": "linux regression shard 34",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114719379"
+    },
+    {
+      "id": 143114719247,
+      "name": "linux regression shard 32",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114719247"
+    },
+    {
+      "id": 143114719213,
+      "name": "linux regression shard 33",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114719213"
+    },
+    {
+      "id": 143114719144,
+      "name": "linux regression shard 30",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114719144"
+    },
+    {
+      "id": 143114719136,
+      "name": "linux regression shard 31",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114719136"
+    },
+    {
+      "id": 143114718893,
+      "name": "linux regression shard 29",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114718893"
+    },
+    {
+      "id": 143114718886,
+      "name": "linux regression shard 28",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114718886"
+    },
+    {
+      "id": 143114717374,
+      "name": "linux regression shard 27",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114717374"
+    },
+    {
+      "id": 143114717216,
+      "name": "linux regression shard 22",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114717216"
+    },
+    {
+      "id": 143114717208,
+      "name": "linux regression shard 24",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114717208"
+    },
+    {
+      "id": 143114717165,
+      "name": "linux regression shard 25",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114717165"
+    },
+    {
+      "id": 143114717152,
+      "name": "linux regression shard 26",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114717152"
+    },
+    {
+      "id": 143114717151,
+      "name": "linux regression shard 23",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114717151"
+    },
+    {
+      "id": 143114717040,
+      "name": "linux regression shard 20",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114717040"
+    },
+    {
+      "id": 143114716880,
+      "name": "linux regression shard 21",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114716880"
+    },
+    {
+      "id": 143114716783,
+      "name": "linux regression shard 19",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114716783"
+    },
+    {
+      "id": 143114716681,
+      "name": "linux regression shard 18",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114716681"
+    },
+    {
+      "id": 143114714926,
+      "name": "linux regression shard 10",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714926"
+    },
+    {
+      "id": 143114714908,
+      "name": "linux regression shard 17",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714908"
+    },
+    {
+      "id": 143114714876,
+      "name": "linux regression shard 14",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714876"
+    },
+    {
+      "id": 143114714865,
+      "name": "linux regression shard 11",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714865"
+    },
+    {
+      "id": 143114714861,
+      "name": "linux regression shard 12",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714861"
+    },
+    {
+      "id": 143114714848,
+      "name": "linux regression shard 0",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714848"
+    },
+    {
+      "id": 143114714847,
+      "name": "linux regression shard 8",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714847"
+    },
+    {
+      "id": 143114714845,
+      "name": "linux regression shard 16",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714845"
+    },
+    {
+      "id": 143114714833,
+      "name": "linux regression shard 5",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714833"
+    },
+    {
+      "id": 143114714832,
+      "name": "linux regression shard 6",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714832"
+    },
+    {
+      "id": 143114714808,
+      "name": "linux regression shard 13",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714808"
+    },
+    {
+      "id": 143114714803,
+      "name": "linux regression shard 15",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714803"
+    },
+    {
+      "id": 143114714802,
+      "name": "linux regression shard 7",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714802"
+    },
+    {
+      "id": 143114714781,
+      "name": "linux regression shard 9",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714781"
+    },
+    {
+      "id": 143114714756,
+      "name": "linux regression shard 2",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714756"
+    },
+    {
+      "id": 143114714711,
+      "name": "linux regression shard 3",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714711"
+    },
+    {
+      "id": 143114714685,
+      "name": "linux regression shard 4",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714685"
+    },
+    {
+      "id": 143114714674,
+      "name": "linux regression shard 1",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714674"
+    },
+    {
+      "id": 143114714052,
+      "name": "art workbench graphical smoke",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143114714052"
+    },
+    {
+      "id": 143113529572,
+      "name": "windows regression shard 32",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113529572"
+    },
+    {
+      "id": 143113529557,
+      "name": "windows regression shard 31",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113529557"
+    },
+    {
+      "id": 143113529438,
+      "name": "windows regression shard 33",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113529438"
+    },
+    {
+      "id": 143113529238,
+      "name": "windows regression shard 30",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113529238"
+    },
+    {
+      "id": 143113529144,
+      "name": "windows regression shard 29",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113529144"
+    },
+    {
+      "id": 143113529110,
+      "name": "windows regression shard 28",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113529110"
+    },
+    {
+      "id": 143113527757,
+      "name": "windows regression shard 27",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113527757"
+    },
+    {
+      "id": 143113527293,
+      "name": "windows regression shard 25",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113527293"
+    },
+    {
+      "id": 143113527271,
+      "name": "windows regression shard 26",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113527271"
+    },
+    {
+      "id": 143113527228,
+      "name": "windows regression shard 23",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113527228"
+    },
+    {
+      "id": 143113527124,
+      "name": "windows regression shard 24",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113527124"
+    },
+    {
+      "id": 143113527086,
+      "name": "windows regression shard 22",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113527086"
+    },
+    {
+      "id": 143113527080,
+      "name": "windows regression shard 19",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113527080"
+    },
+    {
+      "id": 143113527033,
+      "name": "windows regression shard 21",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113527033"
+    },
+    {
+      "id": 143113526892,
+      "name": "windows regression shard 20",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113526892"
+    },
+    {
+      "id": 143113526812,
+      "name": "windows regression shard 18",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113526812"
+    },
+    {
+      "id": 143113524773,
+      "name": "windows regression shard 0",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524773"
+    },
+    {
+      "id": 143113524525,
+      "name": "windows regression shard 11",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524525"
+    },
+    {
+      "id": 143113524505,
+      "name": "windows regression shard 15",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524505"
+    },
+    {
+      "id": 143113524494,
+      "name": "windows regression shard 13",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524494"
+    },
+    {
+      "id": 143113524463,
+      "name": "windows regression shard 6",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524463"
+    },
+    {
+      "id": 143113524440,
+      "name": "windows regression shard 4",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524440"
+    },
+    {
+      "id": 143113524414,
+      "name": "windows regression shard 1",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524414"
+    },
+    {
+      "id": 143113524413,
+      "name": "windows regression shard 8",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524413"
+    },
+    {
+      "id": 143113524402,
+      "name": "windows regression shard 5",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524402"
+    },
+    {
+      "id": 143113524394,
+      "name": "windows regression shard 17",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524394"
+    },
+    {
+      "id": 143113524391,
+      "name": "windows regression shard 7",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524391"
+    },
+    {
+      "id": 143113524390,
+      "name": "windows regression shard 14",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524390"
+    },
+    {
+      "id": 143113524363,
+      "name": "windows regression shard 10",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524363"
+    },
+    {
+      "id": 143113524359,
+      "name": "windows regression shard 16",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524359"
+    },
+    {
+      "id": 143113524350,
+      "name": "windows regression shard 2",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524350"
+    },
+    {
+      "id": 143113524344,
+      "name": "windows regression shard 9",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524344"
+    },
+    {
+      "id": 143113524342,
+      "name": "windows regression shard 12",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524342"
+    },
+    {
+      "id": 143113524330,
+      "name": "windows regression shard 3",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143113524330"
+    },
+    {
+      "id": 143110935755,
+      "name": "Native family / worldgen",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143110935755"
+    },
+    {
+      "id": 143110935639,
+      "name": "Native family / tsan",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143110935639"
+    },
+    {
+      "id": 143110935635,
+      "name": "Native family / soliding-asan",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143110935635"
+    },
+    {
+      "id": 143110935596,
+      "name": "Native family / soliding-normal",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143110935596"
+    },
+    {
+      "id": 143110935593,
+      "name": "Native family / native-normal",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143110935593"
+    },
+    {
+      "id": 143110935559,
+      "name": "Native family / asan-ubsan",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143110935559"
+    },
+    {
+      "id": 143110058610,
+      "name": "ready validation scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143110058610"
+    },
+    {
+      "id": 143110058527,
+      "name": "ready validation scope",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143110058527"
+    },
+    {
+      "id": 143110058097,
+      "name": "physical-actor-stress",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143110058097"
+    },
+    {
+      "id": 143110056790,
+      "name": "linux build x86_64",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143110056790"
+    },
+    {
+      "id": 143110056735,
+      "name": "windows x86_64",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143110056735"
+    },
+    {
+      "id": 143110056509,
+      "name": "complete execution budgets",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469212/job/143110056509"
+    },
+    {
+      "id": 143110056164,
+      "name": "Native evidence and provider policy",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469054/job/143110056164"
+    },
+    {
+      "id": 143110056143,
+      "name": "consistency",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778469143/job/143110056143"
+    },
+    {
+      "id": 143110054761,
+      "name": "exact-source report-only Native scope",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/techrote/cybersand/actions/runs/46778468983/job/143110054761"
+    }
+  ]
+}

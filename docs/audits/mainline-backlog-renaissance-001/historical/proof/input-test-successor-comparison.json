@@ -1,0 +1,26 @@
+[
+  {
+    "label": "main",
+    "source": "7b991938a2b66e3d82e062873eac654eada02282",
+    "blob": "6cd2bbc86b2c36e3e0cb9d4528f8c4e995096608",
+    "click_snippet": "for pressed: bool in [true, false]:\n\t\tvar mouse := InputEventMouseButton.new()\n\t\tmouse.position = launcher.get_global_rect().get_center()\n\t\tmouse.global_position = mouse.position\n\t\tmouse.button_index = MOUSE_BUTTON_LEFT\n\t\tmouse.pressed = pressed\n\t\troot.push_input(mouse, true)\n\t\tawait process_frame\n\texpect(desktop.playable_session_panel.visible,\n\t\t\"real viewport mouse entry opens the integrated selector\")\n\tdesktop.playable_session_panel.hide()\n\tfor index: int in Course.MECHANICAL_PRESETS.size():\n\t\tif not ready: break\n\t\tready = await exercise_selection(index, worker)\n\tif ready: ready = await exercise_focus_and_devices()\n\tif ready: ready = await"
+  },
+  {
+    "label": "C projection",
+    "source": "71fe29f94096f73640de4b1e71effb9a0be6535f",
+    "blob": "882d9525db9da562cf6386d12f8c927956eab3ad",
+    "click_snippet": "for pressed: bool in [true, false]:\n\t\tvar mouse := InputEventMouseButton.new()\n\t\tmouse.position = launcher.get_global_rect().get_center()\n\t\tmouse.global_position = mouse.position\n\t\tmouse.button_index = MOUSE_BUTTON_LEFT\n\t\tmouse.pressed = pressed\n\t\troot.push_input(mouse, true)\n\texpect(desktop.playable_session_panel.visible,\n\t\t\"real viewport mouse entry opens the integrated selector\")\n\tawait process_frame\n\tdesktop.playable_session_panel.hide()\n\tfor index: int in Course.MECHANICAL_PRESETS.size():\n\t\tif not ready: break\n\t\tready = await exercise_selection(index, worker)\n\tif ready: ready = await exercise_focus_and_devices()\n\tif ready: ready = await "
+  },
+  {
+    "label": "#880 final",
+    "source": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+    "blob": "6cd2bbc86b2c36e3e0cb9d4528f8c4e995096608",
+    "click_snippet": "for pressed: bool in [true, false]:\n\t\tvar mouse := InputEventMouseButton.new()\n\t\tmouse.position = launcher.get_global_rect().get_center()\n\t\tmouse.global_position = mouse.position\n\t\tmouse.button_index = MOUSE_BUTTON_LEFT\n\t\tmouse.pressed = pressed\n\t\troot.push_input(mouse, true)\n\t\tawait process_frame\n\texpect(desktop.playable_session_panel.visible,\n\t\t\"real viewport mouse entry opens the integrated selector\")\n\tdesktop.playable_session_panel.hide()\n\tfor index: int in Course.MECHANICAL_PRESETS.size():\n\t\tif not ready: break\n\t\tready = await exercise_selection(index, worker)\n\tif ready: ready = await exercise_focus_and_devices()\n\tif ready: ready = await"
+  },
+  {
+    "label": "#880 Q5",
+    "source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "blob": "6cd2bbc86b2c36e3e0cb9d4528f8c4e995096608",
+    "click_snippet": "for pressed: bool in [true, false]:\n\t\tvar mouse := InputEventMouseButton.new()\n\t\tmouse.position = launcher.get_global_rect().get_center()\n\t\tmouse.global_position = mouse.position\n\t\tmouse.button_index = MOUSE_BUTTON_LEFT\n\t\tmouse.pressed = pressed\n\t\troot.push_input(mouse, true)\n\t\tawait process_frame\n\texpect(desktop.playable_session_panel.visible,\n\t\t\"real viewport mouse entry opens the integrated selector\")\n\tdesktop.playable_session_panel.hide()\n\tfor index: int in Course.MECHANICAL_PRESETS.size():\n\t\tif not ready: break\n\t\tready = await exercise_selection(index, worker)\n\tif ready: ready = await exercise_focus_and_devices()\n\tif ready: ready = await"
+  }
+]

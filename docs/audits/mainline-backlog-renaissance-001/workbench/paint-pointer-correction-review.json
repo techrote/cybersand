@@ -1,0 +1,75 @@
+{
+  "schema": "workbench-paint-pointer-correction/v1",
+  "original_failure": {
+    "source_commit": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc",
+    "source_scope": "Corrected c6 execution inputs plus permitted full-GDE routing",
+    "job_id": 145326984365,
+    "artifact_id": 15885407815,
+    "artifact_bytes": 430406,
+    "artifact_sha256": "21688e9415e43bc58110cbe2ea559e69eb43965bbfffa4dc89001074ba6d2b3b",
+    "case": "test_paint_editor_workbench",
+    "graphical": false,
+    "elapsed_seconds": 10.528,
+    "returncode": 1,
+    "original_checks": 64,
+    "failed_predicate": "outline preserves interior",
+    "scope_limit": "Original log lacks outline array, anchor/cursor/receipt and actual target coordinate values. The Windows failure cause is not conclusively established."
+  },
+  "source_correction": {
+    "commit": "326c60c916a2f2372d575b870858281c34533123",
+    "tree": "c22dbaed841fc04ac8815a05c51b46aa8d2fcbd3",
+    "parent": "8dfeb897ba846fe482ec3213cbdce71a0f52c8a3",
+    "path": "godot/tests/test_paint_editor_workbench.gd",
+    "test_sha256": "3a5f513454f2a6881bb1564fa85497d7a93995ad29388f29967e61ea0a80fa11",
+    "mechanism": "Fixture local(cell) now projects the requested world-cell center through the complete last-submitted camera mapping, then the inverse CURRENT Control transform, exactly matching the ordinary input controller contract. Both target cells are checked before synchronous press/move/release.",
+    "preserved": "All 64 original native/material/clipboard/history/save predicates and full 1200-second watchdog; no new arbitrary wait, application/default/native edit or retry.",
+    "added": "16 explicit endpoint round-trip checks plus failure-only pointer and original outline array/anchor/cursor/native receipt diagnostics."
+  },
+  "independent_source_review": {
+    "reviewer": "Specialist C historical_recovery",
+    "result": "PASS",
+    "scope": "Same published mapping/current transform contract as real controller; original 121/81/0 outline predicate unchanged; source review is not execution."
+  },
+  "original_body_observer": {
+    "kind": "bounded-observational-replay",
+    "source_commit": "8dfeb897ba846fe482ec3213cbdce71a0f52c8a3",
+    "original_test_sha256": "14d7613ed24aa546229abc75c0e6b648ac812ba5706bd6020825d49842b73c1a",
+    "observer_sha256": "b2d31f2246feceac415a02ab41a4161b16ed952e8b0b329496172b65b3a8ef21",
+    "watchdog_seconds": 1200,
+    "graphical": false,
+    "new_production_inputs": false,
+    "pid": 6,
+    "returncode": 0,
+    "natural_exit": true,
+    "elapsed_seconds": 14.629402414000651,
+    "log_sha256": "98f150aa6190e34878afa96ef77545f566cab8b29a0d53e945faeee206f43a45"
+  },
+  "observer_scope": "Actual Linux headless process retained all 64 original predicates and passed naturally; it recorded the ordinary 21px status reflow, but presentation had already caught up and all endpoints were correct. This does not reproduce the original Windows failure.",
+  "corrected_execution": {
+    "source_commit": "326c60c916a2f2372d575b870858281c34533123",
+    "source_tree": "c22dbaed841fc04ac8815a05c51b46aa8d2fcbd3",
+    "test_sha256": "3a5f513454f2a6881bb1564fa85497d7a93995ad29388f29967e61ea0a80fa11",
+    "watchdog_seconds": 1200,
+    "graphical": false,
+    "original_assertions_retained": true,
+    "pid": 8,
+    "returncode": 0,
+    "natural_exit": true,
+    "elapsed_seconds": 18.14203643300425,
+    "log_sha256": "1f852e11655baaaa5413ea645956d4d038d5ac81373dabdc534d5d88f2bd23f3",
+    "test_unchanged": true,
+    "completion": [
+      {
+        "checks": 80,
+        "failures": [],
+        "frame_gap_p95_usec": 9339,
+        "frame_gap_p99_usec": 22567,
+        "frame_samples": 558,
+        "maximum_frame_gap_usec": 196580,
+        "reopen": ""
+      }
+    ],
+    "errors": []
+  },
+  "remaining_gate": "Fresh exact resulting-source Windows/full-GDE and applicable original Workbench source/installed execution; no changed-source transfer from old case success."
+}

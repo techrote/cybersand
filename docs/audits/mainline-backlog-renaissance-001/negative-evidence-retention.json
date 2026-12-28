@@ -1,0 +1,26 @@
+{
+  "schema": "backlog-negative-evidence-retention/v1",
+  "scope": "Independently downloaded original negative archives; exact bytes, SHA256 and ZIP CRC verified before a durable owner-accessible copy. Private storage identities are omitted from the public repository.",
+  "archives": [
+    {
+      "source": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+      "run": 47396106532,
+      "artifact": 15879246806,
+      "name": "Workbench-session-Windows-original-3313b599.zip",
+      "bytes": 20651256,
+      "sha256": "1d50fda2d90f65d6841536b4dd65dc3613a233cb0a52913b8ab2ee5abb294ef6",
+      "result": "45 original processes completed naturally; original reducer refuses cross-clock budget accounting.",
+      "durable_copy_verified": true
+    },
+    {
+      "source": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+      "run": 47396106276,
+      "artifact": 15883148976,
+      "name": "Workbench-original-installed-3313b599.zip",
+      "bytes": 35946299,
+      "sha256": "5d0c55f9d20aa3cef68bf147ca9b5be60afe5c7f6c670df6c1f512b4cbcb5129",
+      "result": "Independent immutable extraction/CMD pass; installed ergonomics20/21, deferred-paint readiness fails naturally; later package phases skipped.",
+      "durable_copy_verified": true
+    }
+  ]
+}

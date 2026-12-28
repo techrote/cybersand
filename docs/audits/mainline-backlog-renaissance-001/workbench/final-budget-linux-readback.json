@@ -1,0 +1,48 @@
+{
+  "schema": "workbench-final-budget-original-readback/v1",
+  "observed_at": "2026-12-04T20:50:16.837765+00:00",
+  "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+  "tree": "3714d12205a50a876113d2f78d27bc481ca5ca2d",
+  "run_id": 47421083438,
+  "run_attempt": 1,
+  "job_id": 145349470169,
+  "platform": "linux",
+  "artifact": {
+    "id": 15890335164,
+    "bytes": 19810,
+    "sha256": "fe647d8a9694969a5cf2219096cc41b83f2ce692e77732c4eab27b455d6ade80",
+    "unique_zip_members": 48,
+    "crc": "passed"
+  },
+  "passed": true,
+  "apparatus_tests": 96,
+  "process_owner_controls": {
+    "tests": 11,
+    "executed": 8,
+    "platform_skips": 3,
+    "original_retirement_records": 7,
+    "actual_children_created": 6,
+    "explicit_no_child_records": 1,
+    "source_unchanged": true
+  },
+  "parent_observation_replay": "Exact canonical observation regenerated from original complete API bytes, original server header/monotonic observation, source/run/attempt/job/runner identity and unchanged policy; equals original receipt",
+  "receipt_sha256": "f9907ec9bdd970b823e128eefad7e4d7adda60d31fb5db469ada561142f0e10b",
+  "api_response_sha256": "45342f951bf3619cb622699db3abb75bbb3d982648cd7de5afe9a957f5895b47",
+  "parent_minutes": 180,
+  "largest_child_watchdog_seconds": 3940,
+  "largest_full_admission_seconds": 5380,
+  "final_reserve_seconds": 900,
+  "report_only_refusal": {
+    "complete_original_population": 45,
+    "executed": 0,
+    "all_incomplete": true,
+    "runtime_identification": false,
+    "exit": 1
+  },
+  "application_population_executions": 0,
+  "limits": [
+    "Apparatus qualification, process-owner controls and parent-clock/refusal proof do not execute the Workbench application population.",
+    "Full session source/installed qualification and physical owner acceptance remain separate."
+  ],
+  "initial_reader_setup_error": "Original process-control receipt names its two source files by basename. Initial independent reader tried repository-root paths and refused; replay resolves the original registered tools/ci caller paths. This was a reader setup error, not a hosted campaign failure."
+}

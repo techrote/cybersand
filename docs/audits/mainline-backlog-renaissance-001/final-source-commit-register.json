@@ -1,0 +1,99 @@
+{
+  "candidate": {
+    "local": "b358834e277ac1974722d7098ca1aca26f7e09ee",
+    "remote": "b2edb331a0e031b2126fa0efc29c91471a74d4fc",
+    "tree": "143f95fc2fd4be7113615e2eddfc621f13da156d"
+  },
+  "qualifier": {
+    "local": "bbe080b6a7f3af85da92136da3215c1eb3ffc42c",
+    "remote": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+    "tree": "3714d12205a50a876113d2f78d27bc481ca5ca2d",
+    "branch": "qualification/mainline-backlog-final-source-001"
+  },
+  "stages": [
+    {
+      "local": "7c228e35ddc23b90bda9ace6565d068fa2a1be8c",
+      "remote": "c3c520e0b03cf9c1f88406dd7cfc0e37db9284a2",
+      "tree": "267d24b6eaedc7076a0847a9fec357aba42dcbc7",
+      "parents": [
+        "af4497d22b77450954710a3a9e1a627c2cc0406a"
+      ],
+      "message": "test(ci): compare canonical profile containment paths"
+    },
+    {
+      "local": "98e1710165a740bfe8f0f83d8fe154d9d239f5bb",
+      "remote": "63c8b3793995462af9c20acc8d3ab29d09c69d2a",
+      "tree": "e9873c3412a354e7c6e90537a03fddcf51d61ff2",
+      "parents": [
+        "c3c520e0b03cf9c1f88406dd7cfc0e37db9284a2"
+      ],
+      "message": "ci: preserve the Art close fixture isolated profile contract"
+    },
+    {
+      "local": "326c60c916a2f2372d575b870858281c34533123",
+      "remote": "e0dd21334512ee21931eeb3e6330c5c9332f7ddb",
+      "tree": "c22dbaed841fc04ac8815a05c51b46aa8d2fcbd3",
+      "parents": [
+        "183c88e6b86e93e98d8905ad748ebef021e18570"
+      ],
+      "message": "test: address paint gestures through submitted camera mapping"
+    },
+    {
+      "local": "38ded0fe2be3b9c185cffe4fb59be9f7b5c9787c",
+      "remote": "905855f9edbde59977eb95f345084dc2c78a7d68",
+      "tree": "deb2a06296f03fe30dd3e6bc9c409c6827743349",
+      "parents": [
+        "e0dd21334512ee21931eeb3e6330c5c9332f7ddb"
+      ],
+      "message": "test: retain failed deferred paint readiness state"
+    },
+    {
+      "local": "baeabb1e1c8ef8228c0b6e303abe6f07c5b4defe",
+      "remote": "f22bc51ee4cc9ed85f667d3acdb03aedfb8c0251",
+      "tree": "131ad565117b879578473029dcde96071160d452",
+      "parents": [
+        "c6b83434364faa40a1b27ab4f8f3927ee0492c48"
+      ],
+      "message": "test(workbench): bound actual Control offset readback without changing framebuffer predicates"
+    },
+    {
+      "local": "3e7a3dafef07d788c26ae0fb211cc84d854fbce3",
+      "remote": "c830646e7f2fcbe697cab3766f8de323067a4ada",
+      "tree": "8a7aa720b1f5d188598d97265933e75cb3a9d765",
+      "parents": [
+        "f22bc51ee4cc9ed85f667d3acdb03aedfb8c0251",
+        "905855f9edbde59977eb95f345084dc2c78a7d68"
+      ],
+      "message": "integrate: preserve submitted paint input and failed-readiness evidence"
+    },
+    {
+      "local": "2ffc937aeca009d45a73af752a751d891e2c6cbb",
+      "remote": "c4480d6d4cff4883da3750199db11e5fd62a1ac7",
+      "tree": "69da15e76b405322bd5ac60531725f2883ca1b81",
+      "parents": [
+        "c830646e7f2fcbe697cab3766f8de323067a4ada",
+        "63c8b3793995462af9c20acc8d3ab29d09c69d2a"
+      ],
+      "message": "integrate: canonical context paths and isolated Art session evidence"
+    },
+    {
+      "local": "b358834e277ac1974722d7098ca1aca26f7e09ee",
+      "remote": "b2edb331a0e031b2126fa0efc29c91471a74d4fc",
+      "tree": "143f95fc2fd4be7113615e2eddfc621f13da156d",
+      "parents": [
+        "c4480d6d4cff4883da3750199db11e5fd62a1ac7",
+        "2984294998fe4de5ca42fe2f016890f6706ceb0d"
+      ],
+      "message": "integrate: recover original within-frame UI005 input fixture correction"
+    },
+    {
+      "local": "bbe080b6a7f3af85da92136da3215c1eb3ffc42c",
+      "remote": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+      "tree": "3714d12205a50a876113d2f78d27bc481ca5ca2d",
+      "parents": [
+        "b2edb331a0e031b2126fa0efc29c91471a74d4fc"
+      ],
+      "message": "ci: execute all original admission gates on the final isolated source"
+    }
+  ]
+}

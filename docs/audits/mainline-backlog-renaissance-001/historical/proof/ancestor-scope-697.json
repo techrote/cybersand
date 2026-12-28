@@ -1,0 +1,332 @@
+{
+  "pr": 697,
+  "title": "GENTEK-SWARM-005: experimental Workbench V3 native closure controls (Draft/HOLD)",
+  "head": "8ec6d3c62197f3ef4088d79e4aa2910f5eaa36f7",
+  "head_tree": "9bc7047a9412d06c85c90601ffb2de36374cb5be",
+  "base": "16a11ef2d25f03d58b229f4bba3f88009ebe1154",
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "ancestor_of_main": true,
+  "base_ancestor_of_head": true,
+  "changed_paths": [
+    {
+      "path": ".github/workflows/swarm005-workbench-windows.yml",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9f287289134a69972047d3200cbc36d24f8323af"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9f287289134a69972047d3200cbc36d24f8323af"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "docs/operations/swarm005-workbench-playtest.md",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f7f4e270f87318c00ea4bf9dece7f95adf92b958"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "573f480319ca4895eccfa97867836d22568820a1"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "godot/scripts/workbench_reciprocal_panel.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ccd20880f13e68a0a80c131628e30a94bd0ff9a8"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4e595d2b466e0cb90051d22ace4cca9c6b70e431"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "godot/scripts/workbench_reciprocal_protocol.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "50a2fd3de9f4def655ae5b8316cabc06a90e25a0"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ca6709ba85d5c0051ce44d737ba5878a5b30857b"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "godot/tests/test_workbench_reciprocal_controls.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0fc22014285d798dff3bc10391b41051f690de63"
+      },
+      "main": null,
+      "state": "missing_from_main"
+    },
+    {
+      "path": "godot/tests/test_workbench_reciprocal_protocol.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "fc1e9b9e87cfc441428833bf91b88cb07729bed4"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b29e4d7598d88fd71a0add36f11e0c0c90175799"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "godot/tests/test_workbench_reciprocal_ui.gd",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e2a2c74c957da86a714bdff4ec7d8267437e3aea"
+      },
+      "main": null,
+      "state": "missing_from_main"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/Makefile.reciprocal",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "19b8aa0d934c0674ae860017309acf5324f406f2"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6366bb276194c9a86809a4212e578654a6d7fc8c"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/SWARM-005.md",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6495952d86b03050cd1a822923dcd8f7237636a9"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6495952d86b03050cd1a822923dcd8f7237636a9"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/frameweaver.cpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "279877c3c39e08b94af880ff6d01b20080fddf85"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ffa961ba20e1cb2a58a852fd2e1281de24a1eaaf"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/negotiated.hpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "911fba64a2ad62aa6c755608b9b34eafa00ee652"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ac9d4f2f8498db54beb78b7687e1c436998280e6"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/reciprocal.cpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "69c94493ec341271d956375d25c6dbd85bbc9e93"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b63d7473b4d851262db125a8fb7d3e7da605f378"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/reciprocal.hpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4e565a6d72b36b108d29b5ddcd083118f9c73038"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8b9fbe855ce9ce62990fa2cc7fc5e7d1dc9f4e06"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/reciprocal_io.cpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e6db9fb7d887041e5de63af37c22c707426f6b37"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "fb064b7715af7d2847ffd1be939fef083e49e85a"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/reciprocal_main.cpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ae48ec4580eeecc8f9231995b2b1e4be4b37a86b"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f855924531c8412a1fd170fd4fea8a2cd100302c"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/reciprocal_mosaic.cpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "86cc8945dfc59dd6adb1fe79952228c62fd7ca09"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e87ed4f9c808362f953bf74baedccacd372ad362"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/reciprocal_mosaic.hpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a6e521405878687368792ea5b564522e3cbbe004"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3a19ab3a9d1bf8e811b094d42c74c363c91339b8"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "native/experiments/gentek_swarm/swarm005_research_tests.cpp",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1a813d0eb5cd71e43cedd3e8988ef5788d46c78c"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c430a918a55a5d8f982b0c38dd3374235dfe11aa"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "tools/swarm005/package_owner.py",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7680152fe934d13512ea3b40ed29ae00478e258b"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "7680152fe934d13512ea3b40ed29ae00478e258b"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "tools/swarm005/qualify_workbench.py",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f88d3dafa5f83cf0890a140c0674a4e8597b5a9a"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "12e69c5b3671ab80b2a28467b92418eec84f4b8a"
+      },
+      "state": "changed_in_main"
+    },
+    {
+      "path": "tools/swarm005/runtime_custody.py",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "bff255d9048374f4460157868368f3d1bcbe1146"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "bff255d9048374f4460157868368f3d1bcbe1146"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "tools/swarm005/test_qualify_workbench.py",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f8623164cc03eee2270063c1c00ec0da7f6fbd7e"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f8623164cc03eee2270063c1c00ec0da7f6fbd7e"
+      },
+      "state": "exact_retained"
+    },
+    {
+      "path": "tools/swarm005/test_v3_request.py",
+      "original": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "57237015ab84a3a2ad9a32448b6e066ed44b18d1"
+      },
+      "main": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "57237015ab84a3a2ad9a32448b6e066ed44b18d1"
+      },
+      "state": "exact_retained"
+    }
+  ],
+  "state_counts": {
+    "exact_retained": 6,
+    "changed_in_main": 15,
+    "missing_from_main": 2
+  },
+  "scope": "Complete current head vs recorded PR base tree delta. Metadata equality includes mode/type/blob; semantic inclusion requires separate review."
+}

@@ -1,0 +1,570 @@
+{
+  "schema_version": 1,
+  "scope": "Full leaf comparison and dependency triage; not twenty deep semantic reviews or twenty retirement recommendations.",
+  "reviews": [
+    {
+      "number": 800,
+      "head": "485cb89e7e50bdddb7681abfc6b271ed430cfc84",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 44 exactly retained changed leaves; 13 implementation, 0 workflow and 0 historical-evidence paths still differ against #878. These differences remain semantically unreviewed in this lane. The original #878 full-law TSan spill timeout remains adverse evidence. No competing liquid implementation is selected. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Liquid solver and native performance",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 878,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Claude's explicitly frozen selected liquid/native-performance handover, followed by source reconciliation and complete original scientific qualification",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 815,
+      "head": "dcb3d450e14232cea143ff8b2227b9e9f2792c05",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 59 exactly retained changed leaves; 17 implementation, 3 workflow and 0 historical-evidence paths still differ against #878. These differences remain semantically unreviewed in this lane. The original #878 full-law TSan spill timeout remains adverse evidence. No competing liquid implementation is selected. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Liquid solver and native performance",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 878,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Claude's explicitly frozen selected liquid/native-performance handover, followed by source reconciliation and complete original scientific qualification",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 878,
+      "head": "ac0c0da661f56ed017243e214742b74e287bd3d5",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 179 exactly retained changed leaves; 32 implementation, 10 workflow and 0 historical-evidence paths still differ against #905. These differences remain semantically unreviewed in this lane. The original #878 full-law TSan spill timeout remains adverse evidence. No competing liquid implementation is selected. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Liquid solver and native performance",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 905,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Claude's explicitly frozen selected liquid/native-performance handover, followed by source reconciliation and complete original scientific qualification",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [
+        {
+          "name": "Mainline convergence complete qualification",
+          "source": "6639cedf0ba6c357d871d0be56aaf5a8982a2f47",
+          "conclusion": "failure",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47027779666",
+          "scope": "Original exact-source campaign, current terminal API status authenticated; no execution transfer to differing inputs."
+        }
+      ],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 813,
+      "head": "b9f3e0f579a63b286a9cbf77968578debb0988c0",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 59 exactly retained changed leaves; 69 implementation, 0 workflow and 0 historical-evidence paths still differ against #887. These differences remain semantically unreviewed in this lane. Retain the failed #887 AMD ordinary p99/median campaign and original forest/maturity/post-damage evidence. A later package success does not independently resolve those predicates. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Materials and botany",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 887,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Named final cumulative admission after Claude handover, append-only/save compatibility and original native/botanical/performance obligations",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 823,
+      "head": "6df788283e98d18387032015e60dbcfba8e381a3",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 210 exactly retained changed leaves; 62 implementation, 0 workflow and 0 historical-evidence paths still differ against #843. These differences remain semantically unreviewed in this lane. Retain the failed #887 AMD ordinary p99/median campaign and original forest/maturity/post-damage evidence. A later package success does not independently resolve those predicates. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Materials and botany",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 843,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Named final cumulative admission after Claude handover, append-only/save compatibility and original native/botanical/performance obligations",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 843,
+      "head": "16a333b2544a03347e428602854a86bd004f97c3",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 244 exactly retained changed leaves; 87 implementation, 0 workflow and 0 historical-evidence paths still differ against #887. These differences remain semantically unreviewed in this lane. Retain the failed #887 AMD ordinary p99/median campaign and original forest/maturity/post-damage evidence. A later package success does not independently resolve those predicates. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Materials and botany",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 887,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Named final cumulative admission after Claude handover, append-only/save compatibility and original native/botanical/performance obligations",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 827,
+      "head": "19f98ffbfe9d7c3d4678943a64269ac4a0f7d31d",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 166 exactly retained changed leaves; 90 implementation, 3 workflow and 0 historical-evidence paths still differ against #887. These differences remain semantically unreviewed in this lane. Retain the failed #887 AMD ordinary p99/median campaign and original forest/maturity/post-damage evidence. A later package success does not independently resolve those predicates. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Materials and botany",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 887,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Named final cumulative admission after Claude handover, append-only/save compatibility and original native/botanical/performance obligations",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 862,
+      "head": "11eb95e20485de7d21f4e31d1b15292af630c1c5",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 2156 exactly retained changed leaves; 13 implementation, 0 workflow and 0 historical-evidence paths still differ against #864. These differences remain semantically unreviewed in this lane. Retain the failed #887 AMD ordinary p99/median campaign and original forest/maturity/post-damage evidence. A later package success does not independently resolve those predicates. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Materials and botany",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 864,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Named final cumulative admission after Claude handover, append-only/save compatibility and original native/botanical/performance obligations",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 864,
+      "head": "bb6134be20232ea3754ba0879decb312113aa7f5",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 5320 exactly retained changed leaves; 29 implementation, 2 workflow and 0 historical-evidence paths still differ against #887. These differences remain semantically unreviewed in this lane. Retain the failed #887 AMD ordinary p99/median campaign and original forest/maturity/post-damage evidence. A later package success does not independently resolve those predicates. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Materials and botany",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 887,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Named final cumulative admission after Claude handover, append-only/save compatibility and original native/botanical/performance obligations",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 868,
+      "head": "ccfc0dac42e7d14ebc0644d18e1b44c5dd48ef6c",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 5326 exactly retained changed leaves; 28 implementation, 2 workflow and 0 historical-evidence paths still differ against #887. These differences remain semantically unreviewed in this lane. Retain the failed #887 AMD ordinary p99/median campaign and original forest/maturity/post-damage evidence. A later package success does not independently resolve those predicates. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Materials and botany",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 887,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Named final cumulative admission after Claude handover, append-only/save compatibility and original native/botanical/performance obligations",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 876,
+      "head": "58186571629d0eba0cd9616b14b04b60921c77a5",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 5519 exactly retained changed leaves; 23 implementation, 2 workflow and 11 historical-evidence paths still differ against #887. These differences remain semantically unreviewed in this lane. Retain the failed #887 AMD ordinary p99/median campaign and original forest/maturity/post-damage evidence. A later package success does not independently resolve those predicates. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Materials and botany",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 887,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Named final cumulative admission after Claude handover, append-only/save compatibility and original native/botanical/performance obligations",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 887,
+      "head": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 6203 exactly retained changed leaves; 32 implementation, 7 workflow and 0 historical-evidence paths still differ against #905. These differences remain semantically unreviewed in this lane. Retain the failed #887 AMD ordinary p99/median campaign and original forest/maturity/post-damage evidence. A later package success does not independently resolve those predicates. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Materials and botany",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 905,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Named final cumulative admission after Claude handover, append-only/save compatibility and original native/botanical/performance obligations",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [
+        {
+          "name": "MATERIAL-RENAISSANCE-PERFORMANCE-CLOSURE-004",
+          "source": "382be4d1f4459edb1d66ae48d7010be0e64c6ec6",
+          "conclusion": "failure",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47229042816",
+          "scope": "Original exact-source campaign, current terminal API status authenticated; no execution transfer to differing inputs."
+        }
+      ],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 863,
+      "head": "44a31859e10d270505d17a78d099d6088328581c",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 442 exactly retained changed leaves; 26 implementation, 2 workflow and 0 historical-evidence paths still differ against #886. These differences remain semantically unreviewed in this lane. Retain original 12/50 CCD failures, owned/legacy retention 93.30% Linux and 93.08% Windows, and unsupported reconstruction limits; do not absorb protected CCD or ObjectShard research. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Mechanical ownership and Rapier",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 886,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Explicit selected mechanical admission with original CCD, owned/legacy throughput, lifecycle, query/reconstruction and physical-owner obligations",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 886,
+      "head": "d52688eb2e49079019db66ac81abf7cedc80ed3e",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 579 exactly retained changed leaves; 51 implementation, 2 workflow and 0 historical-evidence paths still differ against #905. These differences remain semantically unreviewed in this lane. Retain original 12/50 CCD failures, owned/legacy retention 93.30% Linux and 93.08% Windows, and unsupported reconstruction limits; do not absorb protected CCD or ObjectShard research. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Mechanical ownership and Rapier",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 905,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Explicit selected mechanical admission with original CCD, owned/legacy throughput, lifecycle, query/reconstruction and physical-owner obligations",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 889,
+      "head": "96291e5fb80106b3aa2c024aaeda407618a1efd6",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 265 exactly retained changed leaves; 14 implementation, 2 workflow and 0 historical-evidence paths still differ against #892. These differences remain semantically unreviewed in this lane. Retain original #895/#896 regression failures (Linux 678 passes/one timeout; Windows 640 passes/four failures/three timeouts) and original producer/readback failures as their own source-bound evidence. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Cumulative production admission",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 892,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Explicit cumulative programme owner decision after Claude frozen handover and original residual/scientific/physical admission gates",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 892,
+      "head": "7794b15d44966b255e98065a5b36f49c29bd1f88",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 6673 exactly retained changed leaves; 37 implementation, 1 workflow and 0 historical-evidence paths still differ against #894. These differences remain semantically unreviewed in this lane. Retain original #895/#896 regression failures (Linux 678 passes/one timeout; Windows 640 passes/four failures/three timeouts) and original producer/readback failures as their own source-bound evidence. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Cumulative production admission",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 894,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Explicit cumulative programme owner decision after Claude frozen handover and original residual/scientific/physical admission gates",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 894,
+      "head": "e5a3cd523fac560fc42b2d56e0c3beac807309e7",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 7448 exactly retained changed leaves; 45 implementation, 5 workflow and 0 historical-evidence paths still differ against #895. These differences remain semantically unreviewed in this lane. Retain original #895/#896 regression failures (Linux 678 passes/one timeout; Windows 640 passes/four failures/three timeouts) and original producer/readback failures as their own source-bound evidence. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Cumulative production admission",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 895,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Explicit cumulative programme owner decision after Claude frozen handover and original residual/scientific/physical admission gates",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 895,
+      "head": "8e1b46056fdbf30cfc9b2b74c1791f80ab24ecc8",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 7568 exactly retained changed leaves; 12 implementation, 5 workflow and 2 historical-evidence paths still differ against #896. These differences remain semantically unreviewed in this lane. Retain original #895/#896 regression failures (Linux 678 passes/one timeout; Windows 640 passes/four failures/three timeouts) and original producer/readback failures as their own source-bound evidence. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Cumulative production admission",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 896,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Explicit cumulative programme owner decision after Claude frozen handover and original residual/scientific/physical admission gates",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 896,
+      "head": "c35778c484d75c5224dd771217566db80700b88b",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "Complete donor and successor leaf traversal found 7713 exactly retained changed leaves; 11 implementation, 4 workflow and 0 historical-evidence paths still differ against #905. These differences remain semantically unreviewed in this lane. Retain original #895/#896 regression failures (Linux 678 passes/one timeout; Windows 640 passes/four failures/three timeouts) and original producer/readback failures as their own source-bound evidence. No retirement follows from ancestry or leaf counts.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Cumulative production admission",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": 905,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": null,
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Explicit cumulative programme owner decision after Claude frozen handover and original residual/scientific/physical admission gates",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    },
+    {
+      "number": 905,
+      "head": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+      "classification": "DEFERRED DEPENDENCY",
+      "confidence": "medium",
+      "review_scope": "full-relevant-tree",
+      "classification_reason": "The protected current delivery campaign is terminal successful on its exact frozen source (11 jobs), independently reauthenticated read-only. This mission does not repeat that campaign, change its branch, claim physical owner acceptance, or infer completion of separate native/material/mechanical scientific obligations.",
+      "evidence": [
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-source-custody.json",
+        "docs/audits/mainline-backlog-renaissance-001/cumulative-reference-runs.json",
+        "https://github.com/techrote/cybersand/blob/c7010311da1ca863febf806cd32e7d41b8008caa/docs/audits/mainline-admission-decomposition-001/admission-register.json"
+      ],
+      "programme": "Cumulative production admission",
+      "programme_basis": "Authenticated full relevant trees and explicit protected programme/dependency; not title-only classification",
+      "principal_successor": null,
+      "latest_meaningful_implementation_source": null,
+      "latest_meaningful_executed_source": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+      "evidence_availability": "Complete source identity/inventory recorded. Original provider receipts and historical audit remain separately pinned; full semantic closure and durable copy of every historical artifact not established.",
+      "known_blockers": [
+        "Explicit cumulative programme owner decision after Claude frozen handover and original residual/scientific/physical admission gates",
+        "Every differing relevant implementation and historical-evidence path needs source/obligation reconciliation before any closure."
+      ],
+      "qualification": [
+        {
+          "name": "Cumulative mechanical Workbench qualification and Windows evaluator",
+          "source": "2268eb67ec2f0fff4c37d43e351a9c1c841c7e03",
+          "conclusion": "success",
+          "url": "https://github.com/techrote/cybersand/actions/runs/47384441140",
+          "scope": "Original exact-source campaign, current terminal API status authenticated; no execution transfer to differing inputs."
+        }
+      ],
+      "active_ownership": "Original cumulative programme owner retained; Claude owns liquid solver/native-performance selection. This mission is read-only.",
+      "retirement": null,
+      "confidence_note": "high for full tree identity and named dependency; no semantic retirement conclusion"
+    }
+  ]
+}

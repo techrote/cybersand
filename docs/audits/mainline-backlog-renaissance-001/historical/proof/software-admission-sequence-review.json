@@ -1,0 +1,488 @@
+{
+  "schema_version": 1,
+  "reviewer": "Specialist C source-only independent review; principal owns actual merge construction and resulting-source qualification.",
+  "accepted_main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "donors": {
+    "877": {
+      "pr": 877,
+      "head": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+      "tree": "872a12562e6bbe7749a3e180b9ad407815046397",
+      "main_merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "donor_changes": [
+        "M\t.github/workflows/documentation.yml",
+        "M\t.github/workflows/gdextension.yml",
+        "M\t.github/workflows/native.yml",
+        "M\t.github/workflows/palette-shader-qualification.yml",
+        "A\tdocs/audits/ci-qualification-renaissance-001/INTEGRATION-HANDOVER.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/README.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/accepted-build-original-recovery.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/accepted-main-retry-cost.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/admission-and-rollback.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/artifact-custody.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/checkout-experiment-independent-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/checkout-experiment-independent-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/checkout-experiment-registration.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/checkout-experiment.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/checkout-observations.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/checkout-original-step-baseline.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/ci-opt002-original-recovery.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/compilation-and-reuse.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/compilation-independent-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/compilation-independent-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/compilation-review-evidence/descendant-retirement.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/compilation-review-evidence/repaired-descendant-retirement.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/compilation-review-evidence/replay_descendant_witness.py",
+        "A\tdocs/audits/ci-qualification-renaissance-001/compilation-review-evidence/snapshot-identity.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/critical-path-analysis.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/current-baseline.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/custody-qualification.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/dependency-acquisition.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/dependency-capacity-independent-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/dependency-distribution-observations.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/godot-cpp-apparatus-correction.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/godot-cpp-independent-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/godot-cpp-independent-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/godot-cpp-linux-independent-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/godot-cpp-linux-independent-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/godot-cpp-original-refusal-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/godot-cpp-original-refusal-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/historical-experiment-register.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/hosted-extension-independent-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/hosted-extension-independent-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/independent-retrieval-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/linux-compile-cost-attribution.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/linux-hosted-compilation-comparison.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/linux-hosted-godot-cpp-comparison.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/local-compilation-comparison.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/local-original-evidence-archive.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/original-evidence-bundles.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/performance-comparison.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/process-ownership-contract-boundary.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/process-ownership-contract-boundary.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/qualification-contracts.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/qualification-register.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/ramfirst-observations.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/ramfirst-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/regression-sharding.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/remaining-native-reuse-inventory.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/remaining-native-reuse.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/retry-accounting-independent-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/retry-accounting-independent-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/retry-and-failure-recovery.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/runner-cost-observations.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/runner-economics.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/runner-scheduling.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/scheduling-candidate-registration.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/scheduling-inventory-check.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/source-custody.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/standard-build-enablement-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/transport-allowance-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/windows-focused-independent-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/windows-focused-independent-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/windows-hosted-compilation-comparison.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/windows-original-failure-review.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/windows-original-failure-review.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/windows-output-reproducibility.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/windows-pe-original-diagnosis.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/workflow-atlas.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/workflow-atlas.md",
+        "A\tdocs/audits/ci-qualification-renaissance-001/worldgen-compiler-recovery.json",
+        "A\tdocs/audits/ci-qualification-renaissance-001/worldgen-family-separation-recovery.json",
+        "M\tdocs/operations/ci-execution-and-performance.md",
+        "M\ttools/build_native_extension.sh",
+        "M\ttools/build_native_extension_windows.sh",
+        "M\ttools/ci/ci_campaign_status.py",
+        "A\ttools/ci/ci_json.py",
+        "A\ttools/ci/ci_retry_metrics.py",
+        "M\ttools/ci/ci_run_metrics.py",
+        "A\ttools/ci/ci_schedule_model.py",
+        "M\ttools/ci/godot_attempt_custody.py",
+        "M\ttools/ci/godot_job_plan.py",
+        "M\ttools/ci/godot_scheduling.py",
+        "A\ttools/ci/native_build_capacity.py",
+        "A\ttools/ci/parallel_native_compile.py",
+        "M\ttools/ci/performance_history.py",
+        "M\ttools/ci/run_godot_regressions.py",
+        "A\ttools/ci/test_ci_retry_metrics.py",
+        "M\ttools/ci/test_ci_run_metrics.py",
+        "A\ttools/ci/test_ci_schedule_model.py",
+        "M\ttools/ci/test_godot_attempt_custody.py",
+        "M\ttools/ci/test_godot_job_plan.py",
+        "A\ttools/ci/test_native_build_capacity.py",
+        "A\ttools/ci/test_parallel_native_compile.py",
+        "M\ttools/ci/test_performance_history.py",
+        "M\ttools/ci/test_verify_linux_godot_shards.py",
+        "M\ttools/ci/test_verify_windows_godot_shards.py",
+        "M\ttools/ci/verify_linux_godot_shards.py",
+        "M\ttools/ci/verify_windows_godot_shards.py"
+      ],
+      "donor_paths": [
+        ".github/workflows/documentation.yml",
+        ".github/workflows/gdextension.yml",
+        ".github/workflows/native.yml",
+        ".github/workflows/palette-shader-qualification.yml",
+        "docs/audits/ci-qualification-renaissance-001/INTEGRATION-HANDOVER.md",
+        "docs/audits/ci-qualification-renaissance-001/README.md",
+        "docs/audits/ci-qualification-renaissance-001/accepted-build-original-recovery.json",
+        "docs/audits/ci-qualification-renaissance-001/accepted-main-retry-cost.json",
+        "docs/audits/ci-qualification-renaissance-001/admission-and-rollback.md",
+        "docs/audits/ci-qualification-renaissance-001/artifact-custody.md",
+        "docs/audits/ci-qualification-renaissance-001/checkout-experiment-independent-review.json",
+        "docs/audits/ci-qualification-renaissance-001/checkout-experiment-independent-review.md",
+        "docs/audits/ci-qualification-renaissance-001/checkout-experiment-registration.json",
+        "docs/audits/ci-qualification-renaissance-001/checkout-experiment.md",
+        "docs/audits/ci-qualification-renaissance-001/checkout-observations.json",
+        "docs/audits/ci-qualification-renaissance-001/checkout-original-step-baseline.json",
+        "docs/audits/ci-qualification-renaissance-001/ci-opt002-original-recovery.json",
+        "docs/audits/ci-qualification-renaissance-001/compilation-and-reuse.md",
+        "docs/audits/ci-qualification-renaissance-001/compilation-independent-review.json",
+        "docs/audits/ci-qualification-renaissance-001/compilation-independent-review.md",
+        "docs/audits/ci-qualification-renaissance-001/compilation-review-evidence/descendant-retirement.json",
+        "docs/audits/ci-qualification-renaissance-001/compilation-review-evidence/repaired-descendant-retirement.json",
+        "docs/audits/ci-qualification-renaissance-001/compilation-review-evidence/replay_descendant_witness.py",
+        "docs/audits/ci-qualification-renaissance-001/compilation-review-evidence/snapshot-identity.json",
+        "docs/audits/ci-qualification-renaissance-001/critical-path-analysis.md",
+        "docs/audits/ci-qualification-renaissance-001/current-baseline.json",
+        "docs/audits/ci-qualification-renaissance-001/custody-qualification.json",
+        "docs/audits/ci-qualification-renaissance-001/dependency-acquisition.md",
+        "docs/audits/ci-qualification-renaissance-001/dependency-capacity-independent-review.json",
+        "docs/audits/ci-qualification-renaissance-001/dependency-distribution-observations.json",
+        "docs/audits/ci-qualification-renaissance-001/godot-cpp-apparatus-correction.md",
+        "docs/audits/ci-qualification-renaissance-001/godot-cpp-independent-review.json",
+        "docs/audits/ci-qualification-renaissance-001/godot-cpp-independent-review.md",
+        "docs/audits/ci-qualification-renaissance-001/godot-cpp-linux-independent-review.json",
+        "docs/audits/ci-qualification-renaissance-001/godot-cpp-linux-independent-review.md",
+        "docs/audits/ci-qualification-renaissance-001/godot-cpp-original-refusal-review.json",
+        "docs/audits/ci-qualification-renaissance-001/godot-cpp-original-refusal-review.md",
+        "docs/audits/ci-qualification-renaissance-001/historical-experiment-register.json",
+        "docs/audits/ci-qualification-renaissance-001/hosted-extension-independent-review.json",
+        "docs/audits/ci-qualification-renaissance-001/hosted-extension-independent-review.md",
+        "docs/audits/ci-qualification-renaissance-001/independent-retrieval-review.json",
+        "docs/audits/ci-qualification-renaissance-001/linux-compile-cost-attribution.json",
+        "docs/audits/ci-qualification-renaissance-001/linux-hosted-compilation-comparison.json",
+        "docs/audits/ci-qualification-renaissance-001/linux-hosted-godot-cpp-comparison.json",
+        "docs/audits/ci-qualification-renaissance-001/local-compilation-comparison.json",
+        "docs/audits/ci-qualification-renaissance-001/local-original-evidence-archive.json",
+        "docs/audits/ci-qualification-renaissance-001/original-evidence-bundles.json",
+        "docs/audits/ci-qualification-renaissance-001/performance-comparison.json",
+        "docs/audits/ci-qualification-renaissance-001/process-ownership-contract-boundary.json",
+        "docs/audits/ci-qualification-renaissance-001/process-ownership-contract-boundary.md",
+        "docs/audits/ci-qualification-renaissance-001/qualification-contracts.md",
+        "docs/audits/ci-qualification-renaissance-001/qualification-register.json",
+        "docs/audits/ci-qualification-renaissance-001/ramfirst-observations.json",
+        "docs/audits/ci-qualification-renaissance-001/ramfirst-review.md",
+        "docs/audits/ci-qualification-renaissance-001/regression-sharding.md",
+        "docs/audits/ci-qualification-renaissance-001/remaining-native-reuse-inventory.json",
+        "docs/audits/ci-qualification-renaissance-001/remaining-native-reuse.md",
+        "docs/audits/ci-qualification-renaissance-001/retry-accounting-independent-review.json",
+        "docs/audits/ci-qualification-renaissance-001/retry-accounting-independent-review.md",
+        "docs/audits/ci-qualification-renaissance-001/retry-and-failure-recovery.md",
+        "docs/audits/ci-qualification-renaissance-001/runner-cost-observations.json",
+        "docs/audits/ci-qualification-renaissance-001/runner-economics.md",
+        "docs/audits/ci-qualification-renaissance-001/runner-scheduling.md",
+        "docs/audits/ci-qualification-renaissance-001/scheduling-candidate-registration.json",
+        "docs/audits/ci-qualification-renaissance-001/scheduling-inventory-check.json",
+        "docs/audits/ci-qualification-renaissance-001/source-custody.json",
+        "docs/audits/ci-qualification-renaissance-001/standard-build-enablement-review.json",
+        "docs/audits/ci-qualification-renaissance-001/transport-allowance-review.json",
+        "docs/audits/ci-qualification-renaissance-001/windows-focused-independent-review.json",
+        "docs/audits/ci-qualification-renaissance-001/windows-focused-independent-review.md",
+        "docs/audits/ci-qualification-renaissance-001/windows-hosted-compilation-comparison.json",
+        "docs/audits/ci-qualification-renaissance-001/windows-original-failure-review.json",
+        "docs/audits/ci-qualification-renaissance-001/windows-original-failure-review.md",
+        "docs/audits/ci-qualification-renaissance-001/windows-output-reproducibility.md",
+        "docs/audits/ci-qualification-renaissance-001/windows-pe-original-diagnosis.json",
+        "docs/audits/ci-qualification-renaissance-001/workflow-atlas.json",
+        "docs/audits/ci-qualification-renaissance-001/workflow-atlas.md",
+        "docs/audits/ci-qualification-renaissance-001/worldgen-compiler-recovery.json",
+        "docs/audits/ci-qualification-renaissance-001/worldgen-family-separation-recovery.json",
+        "docs/operations/ci-execution-and-performance.md",
+        "tools/build_native_extension.sh",
+        "tools/build_native_extension_windows.sh",
+        "tools/ci/ci_campaign_status.py",
+        "tools/ci/ci_json.py",
+        "tools/ci/ci_retry_metrics.py",
+        "tools/ci/ci_run_metrics.py",
+        "tools/ci/ci_schedule_model.py",
+        "tools/ci/godot_attempt_custody.py",
+        "tools/ci/godot_job_plan.py",
+        "tools/ci/godot_scheduling.py",
+        "tools/ci/native_build_capacity.py",
+        "tools/ci/parallel_native_compile.py",
+        "tools/ci/performance_history.py",
+        "tools/ci/run_godot_regressions.py",
+        "tools/ci/test_ci_retry_metrics.py",
+        "tools/ci/test_ci_run_metrics.py",
+        "tools/ci/test_ci_schedule_model.py",
+        "tools/ci/test_godot_attempt_custody.py",
+        "tools/ci/test_godot_job_plan.py",
+        "tools/ci/test_native_build_capacity.py",
+        "tools/ci/test_parallel_native_compile.py",
+        "tools/ci/test_performance_history.py",
+        "tools/ci/test_verify_linux_godot_shards.py",
+        "tools/ci/test_verify_windows_godot_shards.py",
+        "tools/ci/verify_linux_godot_shards.py",
+        "tools/ci/verify_windows_godot_shards.py"
+      ],
+      "direct_main_tree_difference_count": 106
+    },
+    "802": {
+      "pr": 802,
+      "head": "4dfe1af921edb1afde9a34614af4cc20c3b7917e",
+      "tree": "aa6192e29564495e881004be00e3058a883a64bd",
+      "main_merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "donor_changes": [
+        "M\tREADME.md"
+      ],
+      "donor_paths": [
+        "README.md"
+      ],
+      "direct_main_tree_difference_count": 1
+    },
+    "914": {
+      "pr": 914,
+      "head": "979c18c9f14cfa49d890c793d241cdc53f1e43f6",
+      "tree": "89f109aacf69ac35720f15437dd41e3b36cbb5e2",
+      "main_merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "donor_changes": [
+        "M\tdocs/README.md",
+        "A\tdocs/operations/map-authoring-design-and-materials.md",
+        "A\tdocs/operations/map-authoring-native-layers-and-programmes.md",
+        "A\tdocs/operations/map-authoring-validation-and-acceptance.md",
+        "A\tdocs/operations/map-authoring-walkthrough.md",
+        "M\tdocs/reference/retrieval-corpus.json",
+        "M\tdocs/reference/retrieval-index.md",
+        "A\tdocs/reference/retrieval-questions-map-authoring.json"
+      ],
+      "donor_paths": [
+        "docs/README.md",
+        "docs/operations/map-authoring-design-and-materials.md",
+        "docs/operations/map-authoring-native-layers-and-programmes.md",
+        "docs/operations/map-authoring-validation-and-acceptance.md",
+        "docs/operations/map-authoring-walkthrough.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/retrieval-index.md",
+        "docs/reference/retrieval-questions-map-authoring.json"
+      ],
+      "direct_main_tree_difference_count": 8
+    },
+    "915": {
+      "pr": 915,
+      "head": "82f52e5a8fbc4b95aeafc208c7d21bcaa2a19472",
+      "tree": "3c514d13fbc46b780f8ca37a06d08383ca0f6bcc",
+      "main_merge_base": "7b991938a2b66e3d82e062873eac654eada02282",
+      "donor_changes": [
+        "M\t.github/workflows/documentation.yml",
+        "M\tdocs/README.md",
+        "M\tdocs/operations/cybersand-codex-development-handover.md",
+        "M\tdocs/reference/retrieval-corpus.json",
+        "M\tdocs/reference/retrieval-index.md",
+        "A\tdocs/reference/retrieval-questions-backlog-register.json",
+        "M\tdocs/reference/status-and-roadmap.md",
+        "A\tdocs/tools/backlog-register.md",
+        "A\ttools/portfolio/backlog_register.py",
+        "A\ttools/portfolio/test_backlog_register.py"
+      ],
+      "donor_paths": [
+        ".github/workflows/documentation.yml",
+        "docs/README.md",
+        "docs/operations/cybersand-codex-development-handover.md",
+        "docs/reference/retrieval-corpus.json",
+        "docs/reference/retrieval-index.md",
+        "docs/reference/retrieval-questions-backlog-register.json",
+        "docs/reference/status-and-roadmap.md",
+        "docs/tools/backlog-register.md",
+        "tools/portfolio/backlog_register.py",
+        "tools/portfolio/test_backlog_register.py"
+      ],
+      "direct_main_tree_difference_count": 10
+    }
+  },
+  "scope": "Practical independent software admission rehearsal for frozen #877, #802, corrected #914 and #915. No native/product modifications, engine execution, actual merges or Ready promotion performed by this review.",
+  "recommended_order": [
+    {
+      "pr": 877,
+      "purpose": "Admit frozen infrastructure after explicit software approval.",
+      "dependency": "none beyond owner decision and current source review"
+    },
+    {
+      "pr": 802,
+      "purpose": "Owner editorial approval of existing project README.",
+      "dependency": "No code dependency; may be decided independently."
+    },
+    {
+      "pr": 914,
+      "purpose": "Recover consolidated map-authoring guidance with scoped current-source obligations.",
+      "dependency": "No simulation dependency; refresh resulting documentation source after earlier admission."
+    },
+    {
+      "pr": 915,
+      "purpose": "Add offline complete-census/source-bound review verification and its existing Documentation unit step.",
+      "dependency": "No scientific or application dependency; reconcile shared navigation and Documentation with earlier admissions."
+    }
+  ],
+  "shared_write_sets": {
+    ".github/workflows/documentation.yml": [
+      "877",
+      "915"
+    ],
+    "docs/README.md": [
+      "914",
+      "915"
+    ],
+    "docs/reference/retrieval-corpus.json": [
+      "914",
+      "915"
+    ],
+    "docs/reference/retrieval-index.md": [
+      "914",
+      "915"
+    ]
+  },
+  "expected_distinct_changed_paths": 121,
+  "reconciliation_contracts": {
+    ".github/workflows/documentation.yml": {
+      "preserve_877": [
+        "Dedicated qualification/ci-renaissance-documentation-001 push route and explanatory comment",
+        "test_ci_retry_metrics.py and test_ci_schedule_model.py",
+        "test_parallel_native_compile.py and test_native_build_capacity.py"
+      ],
+      "preserve_915": [
+        "admission/backlog-portfolio-verification-001 push route",
+        "Verify complete portfolio intake and exact-source review binding step, including all31 tests and its frozen allowance"
+      ],
+      "preserve_shared": [
+        "Literal ubuntu-24.04 provider",
+        "240-minute job budget",
+        "Pinned action dependencies, companion checkout and source identity",
+        "Existing Draft-only materialized-provenance condition; push qualification executes actual --require-materialized",
+        "All original population, independent reducers, pinned policy and artifact retention"
+      ],
+      "resolution": "Union the two allowlist additions and additive test blocks. Do not replace the entire workflow with either donor."
+    },
+    "docs/README.md": {
+      "resolution": "Keep both new introductory routes and every original navigation section; their insertions share an anchor but have distinct scope."
+    },
+    "docs/reference/retrieval-index.md": {
+      "resolution": "Keep both Polished native map authoring and Backlog review and conditional retirement sections, their focused fixtures and all existing routes."
+    },
+    "docs/reference/retrieval-corpus.json": {
+      "resolution": "Preserve original document order and entries, add all four map guides and portfolio guide exactly once, retain #915 reviewed date2026-12-04 and original historical isolation policy.",
+      "expected_documents": 204,
+      "expected_navigation": 8,
+      "expected_exclusions": 172,
+      "map_additions": [
+        "operations/map-authoring-walkthrough.md",
+        "operations/map-authoring-design-and-materials.md",
+        "operations/map-authoring-native-layers-and-programmes.md",
+        "operations/map-authoring-validation-and-acceptance.md"
+      ],
+      "tool_additions": [
+        "tools/backlog-register.md"
+      ]
+    }
+  },
+  "protected_source_trees": {
+    "godot": {
+      "tree": "374fdf02eba2d7d515148f179f33b06fb0504a87",
+      "equal_sources": [
+        "main",
+        "877",
+        "802",
+        "914",
+        "915"
+      ]
+    },
+    "native": {
+      "tree": "dd78f7d9d61f297157875f7a6909d4402066336d",
+      "equal_sources": [
+        "main",
+        "877",
+        "802",
+        "914",
+        "915"
+      ]
+    },
+    "third_party": {
+      "tree": "0cfbe984989521f5d690ddabb6045d6f332e03fc",
+      "equal_sources": [
+        "main",
+        "877",
+        "802",
+        "914",
+        "915"
+      ]
+    }
+  },
+  "frozen_retrieval_inputs": {
+    "docs/reference/retrieval-questions.json": {
+      "sha256": "e056df8e611a01efa341835d5d958391fd64b0295e17bbd7b221b7a5f783dae7",
+      "equal_sources": [
+        "main",
+        "877",
+        "802",
+        "914",
+        "915"
+      ]
+    },
+    "docs/reference/retrieval-challenges.json": {
+      "sha256": "6776377c7e2cbed33c7785e77d6d8372dfba233dd94f70867b64c09836d51e70",
+      "equal_sources": [
+        "main",
+        "877",
+        "802",
+        "914",
+        "915"
+      ]
+    },
+    "tools/docs/retrieval_eval.py": {
+      "sha256": "140a52392e3aec787d29fa9a901c29f436621029be561bd87dc6a162fe3c9195",
+      "equal_sources": [
+        "main",
+        "877",
+        "802",
+        "914",
+        "915"
+      ]
+    }
+  },
+  "additional_question_populations": [
+    {
+      "pr": 914,
+      "path": "docs/reference/retrieval-questions-map-authoring.json",
+      "questions": 10,
+      "sha256": "791559a6badb507556e1ba49f565c25d721018cd50b204123d8c4e3935fced59"
+    },
+    {
+      "pr": 915,
+      "path": "docs/reference/retrieval-questions-backlog-register.json",
+      "questions": 5,
+      "sha256": "c5a11c1a1415ddf882e6e73b38207fdad9f3b23eaf9e8db038e5d68e5feaaa40"
+    }
+  ],
+  "canonical_navigation_review": "All four new map guides own distinct map-authoring concepts. The portfolio guide owns backlog-register/portfolio-review-binding/conditional-retirement-custody. Existing development-onboarding and status pages retain their owners. #802 changes only the project root README and shares no donor write path.",
+  "qualification_required": [
+    "Authenticate actual resulting commit/tree and exact resolved four-file write set.",
+    "Run complete resulting-source Documentation: provider/scheduling/actionlint, all original controls plus retained CI and31 portfolio unit tests, actual materialized provenance, M11 and original33/165 retrieval populations.",
+    "Run both independent additive retrieval fixtures on the final combined corpus and retain actual contexts; earlier donor retrieval metrics cannot qualify a changed corpus.",
+    "Independently read back source/corpus/runtime manifests and preserve failed or skipped attempts.",
+    "Reassess every applicable repository gate; the protected-input tree proof is source evidence, not permission to skip mandatory validation. Original #877565 Linux/533 Windows qualification and measured build reductions keep their exact original source and scope."
+  ],
+  "editorial_scope_note": "#915 adds its31 unittest population inside the existing Documentation job. The tool itself grants no required-gate bypass or GitHub mutation authority; no separate new named required workflow is selected by this review.",
+  "excluded_candidates": [
+    {
+      "pr": 918,
+      "reason": "Test-only original graphical95-assertion population still pending; keep independently held."
+    },
+    {
+      "pr": 919,
+      "reason": "Application/Windows/portable/physical placement obligations outstanding; keep independently held."
+    }
+  ],
+  "rollback": "Use an explicit owner-approved normal revert of the accepted admission transaction. Reconcile shared navigation/allowlist additions so later independently accepted entries and tests remain; reauthenticate main and rerun affected documentation/tooling obligations. Preserve original branches, source-bound failure evidence and artifact custody.",
+  "source_inventory": {
+    "path": "historical-evidence/software-sequence-source-inventory.json",
+    "sha256": "966f36c6bcb333b1775eed957a1859a4fb3d69ed95b4518e8233193a1ef7bdcd"
+  },
+  "actual_integration_commit": "Not constructed by Specialist C; principal-owned pending source artifact."
+}

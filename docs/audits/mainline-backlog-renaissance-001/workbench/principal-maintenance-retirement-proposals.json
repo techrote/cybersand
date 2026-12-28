@@ -1,0 +1,188 @@
+{
+  "schema": "workbench-principal-retirement-proposals/v1",
+  "observed_at": "2026-12-04T20:22:39.074641+00:00",
+  "selected_successor": {
+    "number": 913,
+    "head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+    "tree": "496bf3b07dc7239b0bba7a1f18f7e0a74a56eae5"
+  },
+  "review_scope": "Three exact principal maintenance donors; proposals supplement principal-owned review rows and must not be loaded as duplicate census reviews.",
+  "records": [
+    {
+      "number": 880,
+      "head": "f83ee60e89a096f49bc4670e3809772be2e04e92",
+      "tree": "de6c5f9b68b389ebe9f488ddd98cfec533727d88",
+      "proposed_classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
+      "decision_state": "HOLD pending resulting-source/package qualification, physical acceptance, accepted-head refresh and explicit closure decision",
+      "review_writer": "principal retains existing census review row; this file supplies retirement evidence only",
+      "retirement": {
+        "successor": 913,
+        "successor_head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Complete ordinary Workbench persistence, ergonomics, creative Art/Architecture, native verification and response retirement, plus source-bound delivery; excluding optional NetGraph and physical simulation selection.",
+        "scope_evidence": [
+          "All694 tracked Godot production leaves outside tests compared from final#880 to c6:689 exact retained, five explicit session interface reconciliations. Native/dependency/runtime pointer inputs are unchanged. See session-application-reconciliation.json for exact mode/blob identities.",
+          "Seven original Workbench population and independent readback drivers are exact retained blobs: wb_production qualification/retirement/package_identity, original persistence closure,21-case ergonomics maintenance, creative runner and creative original report reader.",
+          "Q5 appd22128df and final#880 evidence head remain distinct. Historical exact source and archive qualification survives as scoped evidence; production source inclusion is not substituted for changed resulting-source execution.",
+          "The shipped run_art_owner_evaluator.gd is explicitly execution-sensitive despite its tests path. Corrected FeatureLauncher/current_scene ownership, observer rebinding, preference application and closure are covered by three added actual native fixtures and an independent installed-package driver. Original owner-route negative evidence is retained.",
+          "The eight preceding donor dossiers prove selective semantic inclusion through Q5. Their named successor is now#913/c6 with fresh qualification/physical dependencies; they are not eight independent merge recommendations."
+        ],
+        "unique_residual_disposition": {
+          "product_scope": "No omitted useful residual identified within the explicitly inspected ordinary scope; all differing implementation/apparatus paths are retained or reconciled as recorded. Completion is conditional on exact final execution and owner admission.",
+          "historical_evidence": "Original audits, failed attempts, qualified-source packages and diagnostics remain available on original branches; no wholesale historical evidence import is required.",
+          "excluded_scope": [
+            "Optional NetGraph#882 remains outside admission.",
+            "Claude native liquid evolution, physical defaults/mechanics and protected research programmes remain independently owned."
+          ]
+        },
+        "original_failure_evidence": [
+          "Original Q5/3313 shipped evaluator wrapper manually added Main without current_scene; actual pinned-engine contract probe retained a live unowned Main and no-op launcher return. Direct entry also bypassed initial saved worker preference. Original archives are not relabeled as corrected.",
+          "Original3313 full GDExtension campaign retained all UI, context, Water restoration and Windows liquid-host abnormal retirement failures. Corrected source remains subject to new full gates; a passing assertion footer does not excuse abnormal exit.",
+          "Original3313 session run47396106532 completed45/45 natural zero-exit application processes on each platform, but its Windows independent parent-budget reducer refused repeat-001/test_workbench_session_preferences/unit. This remains a failed campaign; no retroactive same-clock evidence was fabricated.",
+          "Original3313 installed Workbench job145294480013 in run47396106276 passed immutable extraction, actual CMD smoke, persistence and both creative populations; ergonomics passed20/21 and deferred-paint failed readiness within its original60000ms, naturalexit1 at72.61s. Zero deferred terminal gestures executed. Additive later gates were skipped.",
+          "Current corrected full GDExtension retains new failures pending diagnosis: Windows context apparatus lexical-path mismatch; Water settled-layout fixture predicates; Windows paint outline-preserves-interior predicate. No timeout, predicate or case is dropped; current fresh source/package gates are not declared complete."
+        ],
+        "artifact_retention": [
+          "Retain exact original and executed commits plus their complete audit/evidence trees; do not replace originals with successor summaries.",
+          "Preserve original Q5 artifact15682949186, independent archive audit15686305597, inner archive99362347bytes/SHA256691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e, and actual applicationd22128df5ee785d6b08e5515467a26228d8b7da1.",
+          "Preserve original session Linux15681498934 and Windows15683238279 from47025000305; preserve original #884 parent/API receipts and79-control campaign47031590821 under e9e52801dda9e5397c50d8a750182f11443bbf3b. Their scopes differ.",
+          "Preserve original3313 Windows session artifact15879246806,20651256bytes/SHA2561d50fda2d90f65d6841536b4dd65dc3613a233cb0a52913b8ab2ee5abb294ef6; unchanged original reducer independently reproduces refusal.",
+          "Preserve original3313 installed artifact15883148976,35946299bytes/SHA2565d0c55f9d20aa3cef68bf147ca9b5be60afe5c7f6c670df6c1f512b4cbcb5129 and original deferred-paint log SHA256eef487576bc46c27aef568607b72cb919374d6dc8cb13480ce0fa6cd43e5a04f; keep source/installed distinction.",
+          "Keep corrected local receipts, all new hosted attempts and selected successor package under their own source/run/attempt; original Q5 is an immutable known-limitation reference, not a newly integrated package."
+        ],
+        "acceptance_dependency": [
+          "Explicit owner acceptance of final selected #913 source after refreshing exact main/head/tree and any earlier A01 admission. A changed resulting input set must be qualified within its actual scope.",
+          "All applicable complete Linux and Windows Workbench A+B+C source populations, session S01-S10 repeated matrices, original watchdogs including full5380s largest admission, canonical180-minute parent budget, natural process retirement and independent original receipt reducers pass.",
+          "Applicable full GDExtension, native, Palette, Art, Documentation and workflow/provider gates pass or have an explicit exact-input invariance proof limited to their original scope; skipped Draft checks are not execution.",
+          "Fresh selected Windows archive is byte-identified and independently extracted; every immutable file/runtime/profile input is authenticated; actual shipped CMD startup/close and corrected owner-entry lifecycle population pass, together with original installed A+B+C, retirement and original image readback gates. Complete session execution-input inclusion must be proved or the missing population executed against that archive.",
+          "Owner physically evaluates the corrected source-matched evaluator on the intended Windows11/Compatibility hardware and explicitly accepts ordinary Workbench persistence, Workspace/F2 return/reopen, creative/native authoring, Engine Lab retirement and next-session preferences.",
+          "Original source, qualified source, logs, adverse controls, timeout/crash evidence, images and immutable archives are durably retained before Actions expiry. Separate explicit closure authorization follows accepted successor; retain original branches."
+        ],
+        "closure_rationale": "After the final fully qualified and physically accepted #913 successor is admitted, close #880 as its explicitly incorporated ordinary scope, preserving the exact original branch and evidence. Until then keep this conditional retirement on HOLD; no completed technical or owner acceptance is claimed.",
+        "branch_retention": "RETAIN exact original branch and original/qualified commits; no deletion, force-push or history rewriting.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 879,
+      "head": "9ba91b366ec80bad838d6e1ec70ac5ff90db05c1",
+      "tree": "25e35dba7d9323bd1add7e2a10c29a8ebd2f00dd",
+      "proposed_classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
+      "decision_state": "HOLD pending resulting-source/package qualification, physical acceptance, accepted-head refresh and explicit closure decision",
+      "review_writer": "principal retains existing census review row; this file supplies retirement evidence only",
+      "retirement": {
+        "successor": 913,
+        "successor_head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Ordinary session lifecycle, Workspace/F2 and duplicate navigation, one Engine Lab request identity, cancellation/timeout retirement, admitted Instance selection, persistent action feedback, validated next-session worker preference and original S01-S10 process population.",
+        "scope_evidence": [
+          "Complete original-main changed-leaf population99 compared to c6:80 exact retained, all19 differing leaves catalogued with donor and selected mode/blob. Scope includes original docs; differences are reviewed rather than inferred from ancestry. See principal-session-retention-proof.json.",
+          "Original tools/ci/workbench_session_cases.json is byte-exact retained, including S01-S10, per-case watchdogs and the full5380-second largest-case allowance. Original bounded process and launcher verification helpers remain exact retained where recorded.",
+          "Original31 runner controls and9 launcher controls are exact AST retained; no original test method is removed. Packaging has two additive custody/marker updates; reducer has one expanded original-image setup and14 new adverse controls. Inventory is supporting source proof, not a substitute for executed populations.",
+          "Three original application fixtures are reconciled solely to the actual Q5 Workspace menu and deliberate exit confirmation; original duplicate navigation/session identity/cancellation/worker retirement predicates remain, with added confirmation/live-owner witnesses. Remaining original application fixtures are exact retained.",
+          "Five ordinary session interfaces are reconciled with the newer Q5 implementation rather than overwriting it. Original FeatureLauncher and worker preference donor blobs are exact in the selected result; navigation/shared Workbench/Engine Lab differences are explicitly described in session-application-reconciliation.json.",
+          "Original actualcc27cc9926cf9129b7dca7b4d1038da07cc77be1 to final9ba91b3 changes only16audit paths. Original45/45 Linux and Windows actual process evidence is retained under that original contract; c6 needs fresh complete application and installed proof."
+        ],
+        "unique_residual_disposition": {
+          "product_scope": "No omitted useful residual identified within the explicitly inspected ordinary scope; all differing implementation/apparatus paths are retained or reconciled as recorded. Completion is conditional on exact final execution and owner admission.",
+          "historical_evidence": "Original audits, failed attempts, qualified-source packages and diagnostics remain available on original branches; no wholesale historical evidence import is required.",
+          "excluded_scope": [
+            "Optional NetGraph#882 remains outside admission.",
+            "Claude native liquid evolution, physical defaults/mechanics and protected research programmes remain independently owned."
+          ]
+        },
+        "original_failure_evidence": [
+          "Original Q5/3313 shipped evaluator wrapper manually added Main without current_scene; actual pinned-engine contract probe retained a live unowned Main and no-op launcher return. Direct entry also bypassed initial saved worker preference. Original archives are not relabeled as corrected.",
+          "Original3313 full GDExtension campaign retained all UI, context, Water restoration and Windows liquid-host abnormal retirement failures. Corrected source remains subject to new full gates; a passing assertion footer does not excuse abnormal exit.",
+          "Original3313 session run47396106532 completed45/45 natural zero-exit application processes on each platform, but its Windows independent parent-budget reducer refused repeat-001/test_workbench_session_preferences/unit. This remains a failed campaign; no retroactive same-clock evidence was fabricated.",
+          "Original3313 installed Workbench job145294480013 in run47396106276 passed immutable extraction, actual CMD smoke, persistence and both creative populations; ergonomics passed20/21 and deferred-paint failed readiness within its original60000ms, naturalexit1 at72.61s. Zero deferred terminal gestures executed. Additive later gates were skipped.",
+          "Current corrected full GDExtension retains new failures pending diagnosis: Windows context apparatus lexical-path mismatch; Water settled-layout fixture predicates; Windows paint outline-preserves-interior predicate. No timeout, predicate or case is dropped; current fresh source/package gates are not declared complete."
+        ],
+        "artifact_retention": [
+          "Retain exact original and executed commits plus their complete audit/evidence trees; do not replace originals with successor summaries.",
+          "Preserve original Q5 artifact15682949186, independent archive audit15686305597, inner archive99362347bytes/SHA256691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e, and actual applicationd22128df5ee785d6b08e5515467a26228d8b7da1.",
+          "Preserve original session Linux15681498934 and Windows15683238279 from47025000305; preserve original #884 parent/API receipts and79-control campaign47031590821 under e9e52801dda9e5397c50d8a750182f11443bbf3b. Their scopes differ.",
+          "Preserve original3313 Windows session artifact15879246806,20651256bytes/SHA2561d50fda2d90f65d6841536b4dd65dc3613a233cb0a52913b8ab2ee5abb294ef6; unchanged original reducer independently reproduces refusal.",
+          "Preserve original3313 installed artifact15883148976,35946299bytes/SHA2565d0c55f9d20aa3cef68bf147ca9b5be60afe5c7f6c670df6c1f512b4cbcb5129 and original deferred-paint log SHA256eef487576bc46c27aef568607b72cb919374d6dc8cb13480ce0fa6cd43e5a04f; keep source/installed distinction.",
+          "Keep corrected local receipts, all new hosted attempts and selected successor package under their own source/run/attempt; original Q5 is an immutable known-limitation reference, not a newly integrated package."
+        ],
+        "acceptance_dependency": [
+          "Explicit owner acceptance of final selected #913 source after refreshing exact main/head/tree and any earlier A01 admission. A changed resulting input set must be qualified within its actual scope.",
+          "All applicable complete Linux and Windows Workbench A+B+C source populations, session S01-S10 repeated matrices, original watchdogs including full5380s largest admission, canonical180-minute parent budget, natural process retirement and independent original receipt reducers pass.",
+          "Applicable full GDExtension, native, Palette, Art, Documentation and workflow/provider gates pass or have an explicit exact-input invariance proof limited to their original scope; skipped Draft checks are not execution.",
+          "Fresh selected Windows archive is byte-identified and independently extracted; every immutable file/runtime/profile input is authenticated; actual shipped CMD startup/close and corrected owner-entry lifecycle population pass, together with original installed A+B+C, retirement and original image readback gates. Complete session execution-input inclusion must be proved or the missing population executed against that archive.",
+          "Owner physically evaluates the corrected source-matched evaluator on the intended Windows11/Compatibility hardware and explicitly accepts ordinary Workbench persistence, Workspace/F2 return/reopen, creative/native authoring, Engine Lab retirement and next-session preferences.",
+          "Original source, qualified source, logs, adverse controls, timeout/crash evidence, images and immutable archives are durably retained before Actions expiry. Separate explicit closure authorization follows accepted successor; retain original branches."
+        ],
+        "closure_rationale": "After the final fully qualified and physically accepted #913 successor is admitted, close #879 as its explicitly incorporated ordinary scope, preserving the exact original branch and evidence. Until then keep this conditional retirement on HOLD; no completed technical or owner acceptance is claimed.",
+        "branch_retention": "RETAIN exact original branch and original/qualified commits; no deletion, force-push or history rewriting.",
+        "automatic_closure_authorized": false
+      }
+    },
+    {
+      "number": 884,
+      "head": "6de2a875d24cf932de7100a2739e3b388d652dc6",
+      "tree": "63f602c8e0341f8665e6662787661ef3d266956e",
+      "proposed_classification": "SUPERSEDED \u2014 CONDITIONAL RETIREMENT",
+      "decision_state": "HOLD pending resulting-source/package qualification, physical acceptance, accepted-head refresh and explicit closure decision",
+      "review_writer": "principal retains existing census review row; this file supplies retirement evidence only",
+      "retirement": {
+        "successor": 913,
+        "successor_head": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+        "proof_kind": "selective-adoption",
+        "relevant_scope": "Original session parent budget, actual hosted parent/API clock custody, admission/refusal semantics and qualification apparatus; original budget campaign does not establish the complete application population.",
+        "scope_evidence": [
+          "Complete original-main changed-leaf population97 compared to c6:72 exact retained, all25 differing leaves catalogued with donor and selected mode/blob. Original budget implementation is retained; no budget or original case manifest reduction.",
+          "Original S01-S10 manifest is exact retained; original largest admission5380s and canonical180-minute parent remain. Budget algorithm file workbench_session_budget.py is exact retained. New runner/reducer receipts use one parent monotonic clock for admission/completion/finalization, with actual original API and receipt byte custody.",
+          "No original test method is removed. Four original budget/package/reducer methods are extended for original-byte custody or the additional completion-clock observation; original refusal predicates remain. Added adverse methods reject missing/reordered/restarted/nonfinite/wrong-source parent evidence and missing final reserve.",
+          "Independent reducer now authenticates original retained parent receipt/API bytes, complete job inventory, source/run/attempt/runner identity, unchanged policy and every full admission/final reserve. Original #884 runner enforcement alone could not prevent a final reducer from accepting omitted budget evidence; this bounded correction is part of the successor.",
+          "Original actuale9e52801dda9e5397c50d8a750182f11443bbf3b to final6de2a875 changes only two documentation paths. Original79-control parent-clock campaign is retained, explicitly not relabeled as a full application campaign.",
+          "Original3313 Windows receipt refusal exposed cross-clock arithmetic; corrected same-clock intervals need fresh original receipts and cannot be reconstructed retroactively. Complete c6 sessions are currently executing; qualification remains held."
+        ],
+        "unique_residual_disposition": {
+          "product_scope": "No omitted useful residual identified within the explicitly inspected ordinary scope; all differing implementation/apparatus paths are retained or reconciled as recorded. Completion is conditional on exact final execution and owner admission.",
+          "historical_evidence": "Original audits, failed attempts, qualified-source packages and diagnostics remain available on original branches; no wholesale historical evidence import is required.",
+          "excluded_scope": [
+            "Optional NetGraph#882 remains outside admission.",
+            "Claude native liquid evolution, physical defaults/mechanics and protected research programmes remain independently owned."
+          ]
+        },
+        "original_failure_evidence": [
+          "Original Q5/3313 shipped evaluator wrapper manually added Main without current_scene; actual pinned-engine contract probe retained a live unowned Main and no-op launcher return. Direct entry also bypassed initial saved worker preference. Original archives are not relabeled as corrected.",
+          "Original3313 full GDExtension campaign retained all UI, context, Water restoration and Windows liquid-host abnormal retirement failures. Corrected source remains subject to new full gates; a passing assertion footer does not excuse abnormal exit.",
+          "Original3313 session run47396106532 completed45/45 natural zero-exit application processes on each platform, but its Windows independent parent-budget reducer refused repeat-001/test_workbench_session_preferences/unit. This remains a failed campaign; no retroactive same-clock evidence was fabricated.",
+          "Original3313 installed Workbench job145294480013 in run47396106276 passed immutable extraction, actual CMD smoke, persistence and both creative populations; ergonomics passed20/21 and deferred-paint failed readiness within its original60000ms, naturalexit1 at72.61s. Zero deferred terminal gestures executed. Additive later gates were skipped.",
+          "Current corrected full GDExtension retains new failures pending diagnosis: Windows context apparatus lexical-path mismatch; Water settled-layout fixture predicates; Windows paint outline-preserves-interior predicate. No timeout, predicate or case is dropped; current fresh source/package gates are not declared complete."
+        ],
+        "artifact_retention": [
+          "Retain exact original and executed commits plus their complete audit/evidence trees; do not replace originals with successor summaries.",
+          "Preserve original Q5 artifact15682949186, independent archive audit15686305597, inner archive99362347bytes/SHA256691135a6208cb20b7122d9c2a5c4d29f6bf739ee7dadc8ea3931a4d69895f90e, and actual applicationd22128df5ee785d6b08e5515467a26228d8b7da1.",
+          "Preserve original session Linux15681498934 and Windows15683238279 from47025000305; preserve original #884 parent/API receipts and79-control campaign47031590821 under e9e52801dda9e5397c50d8a750182f11443bbf3b. Their scopes differ.",
+          "Preserve original3313 Windows session artifact15879246806,20651256bytes/SHA2561d50fda2d90f65d6841536b4dd65dc3613a233cb0a52913b8ab2ee5abb294ef6; unchanged original reducer independently reproduces refusal.",
+          "Preserve original3313 installed artifact15883148976,35946299bytes/SHA2565d0c55f9d20aa3cef68bf147ca9b5be60afe5c7f6c670df6c1f512b4cbcb5129 and original deferred-paint log SHA256eef487576bc46c27aef568607b72cb919374d6dc8cb13480ce0fa6cd43e5a04f; keep source/installed distinction.",
+          "Keep corrected local receipts, all new hosted attempts and selected successor package under their own source/run/attempt; original Q5 is an immutable known-limitation reference, not a newly integrated package."
+        ],
+        "acceptance_dependency": [
+          "Explicit owner acceptance of final selected #913 source after refreshing exact main/head/tree and any earlier A01 admission. A changed resulting input set must be qualified within its actual scope.",
+          "All applicable complete Linux and Windows Workbench A+B+C source populations, session S01-S10 repeated matrices, original watchdogs including full5380s largest admission, canonical180-minute parent budget, natural process retirement and independent original receipt reducers pass.",
+          "Applicable full GDExtension, native, Palette, Art, Documentation and workflow/provider gates pass or have an explicit exact-input invariance proof limited to their original scope; skipped Draft checks are not execution.",
+          "Fresh selected Windows archive is byte-identified and independently extracted; every immutable file/runtime/profile input is authenticated; actual shipped CMD startup/close and corrected owner-entry lifecycle population pass, together with original installed A+B+C, retirement and original image readback gates. Complete session execution-input inclusion must be proved or the missing population executed against that archive.",
+          "Owner physically evaluates the corrected source-matched evaluator on the intended Windows11/Compatibility hardware and explicitly accepts ordinary Workbench persistence, Workspace/F2 return/reopen, creative/native authoring, Engine Lab retirement and next-session preferences.",
+          "Original source, qualified source, logs, adverse controls, timeout/crash evidence, images and immutable archives are durably retained before Actions expiry. Separate explicit closure authorization follows accepted successor; retain original branches."
+        ],
+        "closure_rationale": "After the final fully qualified and physically accepted #913 successor is admitted, close #884 as its explicitly incorporated ordinary scope, preserving the exact original branch and evidence. Until then keep this conditional retirement on HOLD; no completed technical or owner acceptance is claimed.",
+        "branch_retention": "RETAIN exact original branch and original/qualified commits; no deletion, force-push or history rewriting.",
+        "automatic_closure_authorized": false
+      }
+    }
+  ],
+  "counts": {
+    "conditional_proposals": 3,
+    "actual_pr_closures": 0
+  },
+  "limits": [
+    "Technical gates are not yet complete. These are conditional source/scope disposition proposals, not authorization to close a PR.",
+    "Any later correction requires final-source inclusion refresh before owner admission or retirement.",
+    "Exact ancestry is not used as the sole inclusion proof."
+  ]
+}

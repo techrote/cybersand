@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "reviewer": "Specialist C, read-only independent review; B remains implementation writer",
+  "base_source": "3313b599",
+  "observer": {
+    "original_blob": "704b5f48ce6a8f5a63a682b240d918d0e04d6a62",
+    "corrected_blob": "6fc69c5e54e3308a82897eedbbdd6cefcf3773d2",
+    "fixture_blobs": [
+      "2e0b73260989ad326e3ce566dc0e264e75f981bf",
+      "b1c255b0ba201dce720fa3254df5da1665252072",
+      "0888ff5b5e509efbb839bc5f1c90dff142cd6b6b"
+    ],
+    "source_findings": [
+      "Ordinary SceneTree launcher/current_scene admission resolves original manual-root bypass of worker preferences and Menu/F2 scene ownership.",
+      "Observer follows new scene identities without exiting when an earlier host retires; host and panel guards prevent stale telemetry dereference.",
+      "Closing observes actual scene_changed replacements, tracks weak references, preserves original two-frame boundaries and exits1 on bounded incomplete retirement.",
+      "Existing bounded event history, timing reducer, Ctrl+F12, text-only evaluator mode and no-automatic-provider-request contract remain."
+    ],
+    "required_caller_contract": "Each new fixture needs a unique APPDATA/LOCALAPPDATA/XDG_DATA_HOME/XDG_CONFIG_HOME before engine launch. Normal restore of worker preference2 is insufficient after external termination. B accepted; A owns caller implementation.",
+    "status": "Source review only; no fresh execution claim."
+  },
+  "mounting_fixtures": {
+    "q5_source": "d22128df5ee785d6b08e5515467a26228d8b7da1",
+    "current_source": "3313b599",
+    "layout_path": "godot/scripts/workbench_workspace_layout.gd",
+    "full_source_text_equality": true,
+    "source_contract": "Q5 mount reparents wb.paint_editor into Paint & save page via _move(node,parent), whose implementation calls node.reparent(parent).",
+    "original_windows_failures": [
+      {
+        "run": 47399721875,
+        "routing_source": "470b487",
+        "job": 145279104741,
+        "case": "test_workbench_combined_authoring",
+        "seconds": 17.1,
+        "exit_code": 1,
+        "predicate": "complete PAINT palette and toolbar mounted with art panel"
+      },
+      {
+        "run": 47399721875,
+        "routing_source": "470b487",
+        "job": 145279111384,
+        "case": "test_paint_editor_workbench",
+        "seconds": 8.454,
+        "exit_code": 1,
+        "checks": 64,
+        "failures": [
+          "toolbar and overlay mounted"
+        ]
+      }
+    ],
+    "bounded_proposed_change": {
+      "old": "editor.get_parent()==bench",
+      "new": "bench.is_ancestor_of(editor)",
+      "occurrences": 2
+    },
+    "preserved_obligations": [
+      "Native palette item count131",
+      "Exact editor overlay parent host.world_view",
+      "Separate panel.visible and editor.is_visible_in_tree coexistence check",
+      "All original native edits, save/reopen, ownership, source identity and budgets"
+    ],
+    "limits": "The direct-parent assertion is stale against existing Q5; no observed failure justifies deleting visibility tests or changing product behavior. Original failed runs remain; fresh resulting-source full execution is required."
+  },
+  "water_fixture": {
+    "owner": "Principal; C read-only source review",
+    "base_source": "3313b599",
+    "path": "godot/tests/test_workbench_water_composition_native.gd",
+    "reviewed_proposal_sha256": "219c7a8a91e0abeadc3ceb5c69e4610b5da1f31ce034a74c5eb649caa1934407",
+    "reviewed_proposal_git_blob": "375e274c79cf93b9bbdb569ce639cae2ad028e1d",
+    "original_failure_scope": "Original Linux restored-authoring and Windows multipart framebuffer controls observed only a 21-pixel content/screen/overlay geometry change; root retained complete source-specific receipts and images.",
+    "cause_review": "The old selected-label predicate could accept stale true after clear/reselect of the same actor. The ordinary 150ms status pass updates labels before its wrapping status text causes deferred VBox reflow.",
+    "correction_review": "A newer actual status timestamp and two stable complete-identity observations with exact live/published screen/content/view and overlay geometry precede the first baseline. Stock waits distinct post-draw boundaries; atomic requires nonnegative strictly increasing admitted submission_serial values.",
+    "preserved": "Exact later identity equality, shown/hidden/restored pixel thresholds, material-byte and physical-step checks, all original population and budgets, and existing atomic force_sync/read_control_frame semantics remain unchanged.",
+    "result": "Source review passed; parser and actual graphical qualification remain separate gates. No application, native or solver change."
+  },
+  "pilot_camera_fixture": {
+    "owner": "B; C read-only source review",
+    "source": "3313b599",
+    "finding": "Q5/current _reveal_selected intentionally returns unless camera mode1 (Follow), preserving explicit Free camera behavior. set_camera validates gesture/modal ownership, records the admitted _applied_camera_mode and focuses without changing magnification.",
+    "bounded_reconciliation": "Use the actual pointer OptionButton admission route to select Follow before second distant placement; assert both selected and admitted mode1, preserve original Free-camera and distant-reveal/pilot/native predicates.",
+    "limit": "Source review only; B owns implementation and actual resulting-source execution. No product default or camera-law change."
+  }
+}

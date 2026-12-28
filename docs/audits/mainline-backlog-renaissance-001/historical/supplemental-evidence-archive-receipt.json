@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "archive": "/workspace/scratch/3a93e8a33082/historical-evidence-checkpoint-002.tar.gz",
+  "bytes": 358752,
+  "sha256": "30d53cebd89388fcaca67e693cfe989553f9201d5b1cec8ddc24eaa2421b6f97",
+  "raw_members": 12,
+  "raw_bytes": 4309474,
+  "manifest_member": "manifest.json",
+  "readback": "Every raw member byte length and SHA-256 matched after reading the written gzip/tar.",
+  "purpose": "Supplemental immutable engineering evidence after historical checkpoint001. Corrected map Documentation/retrieval execution, exact publication readback and original Water framebuffer failure receipts. No new application or physical qualification claim.",
+  "first_archive_unchanged": {
+    "sha256": "236a1d678cc65a51992ec44ee737c4c26795ba07f9e912b435bfcfa232af10e8",
+    "bytes": 3544202
+  },
+  "members": [
+    {
+      "path": "historical-evidence/map-corrected-terminal-authentication.json",
+      "bytes": 51321,
+      "sha256": "1b55e25675756dd40c2e02fdcc632c8c4f9765af26d0066c40511d6adbc7569f"
+    },
+    {
+      "path": "historical-evidence/compact-publication-authentication.json",
+      "bytes": 45978,
+      "sha256": "226e7daaa0626017195c6cbb4cc7f69d83090432e5d358ddf38fbdb722a2abe4"
+    },
+    {
+      "path": "historical-evidence/software-sequence-source-inventory.json",
+      "bytes": 20336,
+      "sha256": "966f36c6bcb333b1775eed957a1859a4fb3d69ed95b4518e8233193a1ef7bdcd"
+    },
+    {
+      "path": "evidence/ci/corrected-docs-145293832133.log",
+      "bytes": 363325,
+      "sha256": "9dfe3c388bba6dce41d8c1f4cb153e86641290afd43e20bb96f2d6f1845858a2"
+    },
+    {
+      "path": "evidence/map-corrected-current/original-map-retrieval.zip",
+      "bytes": 93763,
+      "sha256": "7609faa0c0043b8e961adc7f8e135923245ab22fcd82ee4fad5ce191f70ccc28"
+    },
+    {
+      "path": "evidence/ci/corrected-map-retrieval/inputs.sha256",
+      "bytes": 215,
+      "sha256": "a956973663b142c2b72d22f8a60aebaf7df3ba6a11ade9c1faf8fa443cccfdec"
+    },
+    {
+      "path": "evidence/ci/corrected-map-retrieval/map-authoring.contexts.md",
+      "bytes": 145716,
+      "sha256": "8721ed837827c32e366f9b1ecc7341feee4f8ec31c5662e7f74e82462c04f838"
+    },
+    {
+      "path": "evidence/ci/corrected-map-retrieval/map-authoring.json",
+      "bytes": 204954,
+      "sha256": "dccbdae7b38b7e979aef5051913d58c782aaa39020d1b5080913782a3ab9fbcb"
+    },
+    {
+      "path": "evidence/ci/corrected-map-retrieval/source-commit.txt",
+      "bytes": 41,
+      "sha256": "fe7b90dca9cab9133c3b084468f8535c6a7262442545f63f1c5f13337b7df658"
+    },
+    {
+      "path": "evidence/ci/corrected-map-retrieval/source-tree.txt",
+      "bytes": 41,
+      "sha256": "370a467830f714207f87b41a8cf50a7fbca1320822fcb62290126c3a921270bc"
+    },
+    {
+      "path": "evidence/water-restoration/linux-receipt.json",
+      "bytes": 1700366,
+      "sha256": "ded77a75ed7f3fd4543174e572ef6048b471a5abae1bf04ffceca2cf2c8c1989"
+    },
+    {
+      "path": "evidence/water-restoration/windows-receipt.json",
+      "bytes": 1683418,
+      "sha256": "d008cf99951cc6434257ce82ca6403454cb0784f6d2a4e1dec2179046d7a9f3d"
+    }
+  ],
+  "durable_saved_copy": {
+    "local_path": "/workspace/scratch/3a93e8a33082/historical-evidence-checkpoint-002.tar.gz",
+    "purpose": "create_library_file",
+    "status": "succeeded",
+    "file_id": "file_000000004674821091b127a68c7e9293",
+    "library_file_id": "libfile_b411024493b8819197c29a5e3b6dbb8b",
+    "file_name": "historical-evidence-checkpoint-002.tar.gz",
+    "local_metadata_applied": true,
+    "path": "/historical-evidence-checkpoint-002.tar.gz",
+    "current_version_number": 0
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "pr": 186,
+  "head": "5f287b9af7bbe7af13778fd41515208d55b1b717",
+  "tree": "001515e2a0d89bae02c49ab2d09b2518ecf0b218",
+  "main": "7b991938a2b66e3d82e062873eac654eada02282",
+  "merge_base": "fc015a77d3b851fef4ea7734923bcdb3762a19a5",
+  "head_is_ancestor_of_main": false,
+  "changed_paths": [
+    {
+      "path": "AGENTS.md",
+      "donor": "100644 blob 3171e4be3a8c03f357e8ffd48208fbca2e63d3b5",
+      "main": "100644 blob 5325fb6750575409d17476380ee66b3e429c5c0e",
+      "merge_base": "100644 blob 8d831e143ef944313f3b0189ccdfd861f13f8f0a",
+      "state": "different"
+    },
+    {
+      "path": "docs/README.md",
+      "donor": "100644 blob d8e99bfc383e1a1e249fb312a72c886a9151f40f",
+      "main": "100644 blob e385c93652c7025dc52aaab2f2f926ab38eaab08",
+      "merge_base": "100644 blob 82400415226df56e3ac5f91d0be6fad333085dee",
+      "state": "different"
+    },
+    {
+      "path": "docs/architecture/rendering-and-gameplay-bridges.md",
+      "donor": "100644 blob 95b8c03bff6b8859b9b25a2b275fc4ea0e5f74ef",
+      "main": "100644 blob 07139310e17d01159040b8356de4159d8bf7d41d",
+      "merge_base": "100644 blob bd3f30a9743b9ed2d416d7df6af6d46038b00445",
+      "state": "different"
+    },
+    {
+      "path": "docs/audits/2026-10-20-map-production-guide-evidence.json",
+      "donor": "100644 blob 31865493daab6dd7e44f81c8726b72b34b981c90",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "docs/audits/2026-10-20-map-production-guide.md",
+      "donor": "100644 blob 8e09d8bda240977ce74722c40020a668065434aa",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "docs/operations/cybersand-codex-development-handover.md",
+      "donor": "100644 blob f720aa1212076e19cbd50039bd183158f19681f3",
+      "main": "100644 blob 70b14f549a2aef01dbd87d62c31c90846e7c5421",
+      "merge_base": "100644 blob aa6e63111d3fc9ef5c3007e03a2a33244c72de45",
+      "state": "different"
+    },
+    {
+      "path": "docs/operations/map-exhibition-design.md",
+      "donor": "100644 blob 45ace13da35f73b5954260621327f02049df03be",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "docs/operations/map-layer-polish-and-validation.md",
+      "donor": "100644 blob a04135f5aeed3c408fcf52d23d21d16da1828252",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "docs/operations/map-production-workflow.md",
+      "donor": "100644 blob a0dadbdcc8209648923f1b2a1886f21bd8e88365",
+      "main": null,
+      "merge_base": null,
+      "state": "missing"
+    },
+    {
+      "path": "docs/reference/retrieval-challenges.json",
+      "donor": "100644 blob db5b1666e931c0d6b994290e0220c0806642f1a9",
+      "main": "100644 blob e6526140a906fbfa47c3795a24e9477ca579da6b",
+      "merge_base": "100644 blob 98665173c2f8e6b934a6b4e81f42827a22ee72ac",
+      "state": "different"
+    },
+    {
+      "path": "docs/reference/retrieval-corpus.json",
+      "donor": "100644 blob ad13aaa61b60d7dd634aff34d221ea3dc8841d86",
+      "main": "100644 blob c8df58ca0ccbd94530002253b3473959ca15d79c",
+      "merge_base": "100644 blob 85adff751566ff100cfb336a763986792f9de210",
+      "state": "different"
+    },
+    {
+      "path": "docs/reference/retrieval-index.md",
+      "donor": "100644 blob 86f22116828cca7b8535354c0c6f93dcb8ad0ca3",
+      "main": "100644 blob 82b6f04789eaf111f4735d9a3167c81a94625224",
+      "merge_base": "100644 blob 43f66ed711fc01b2e6d7d60c39edf5cf99aaf2f2",
+      "state": "different"
+    },
+    {
+      "path": "docs/reference/status-and-roadmap.md",
+      "donor": "100644 blob db4ed653893fa34640f914ff3a00de9125ff9686",
+      "main": "100644 blob 7146360a31a18b1034a851e3be8e73a8a179ebc7",
+      "merge_base": "100644 blob 812cf3673cfed6e00a72f35599f49f0ba5496a7a",
+      "state": "different"
+    }
+  ]
+}

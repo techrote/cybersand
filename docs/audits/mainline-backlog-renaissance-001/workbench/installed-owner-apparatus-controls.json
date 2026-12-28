@@ -1,0 +1,51 @@
+{
+  "source": "8dfeb897ba846fe482ec3213cbdce71a0f52c8a3",
+  "tree": "7b68bf994a0dac2a8141cc29296c6a8dc002fde1",
+  "scope": "actual Python apparatus controls; no native, graphical, Windows or installed application execution",
+  "inputs": {
+    "tools/wb_production/owner_entry.py": "6aa2e42c30cafce0e1bad9be36888eaf623e515ee9025b86cbf55708260488a6",
+    "tools/wb_production/test_owner_entry.py": "b5d753be1b9be583f0b70f6f66d384d1c98c59330ff2d1db8856760bab9fdc7a",
+    "tools/ci/test_workbench_production_package.py": "59edd55e95cef5713e6a062d7f28871669bd81c30f0a032cfbafe9c204cbe0c6"
+  },
+  "runs": [
+    {
+      "name": "wb-production",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/wb_production",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.281,
+      "log_sha256": "b7a961adfb7a8e8418fdf3f3015f2dbc129c89add40505908649895ebc6b8c45",
+      "log": "/workspace/scratch/3a93e8a33082/evidence/workbench-installed-owner-controls-8dfeb897/wb-production.log"
+    },
+    {
+      "name": "package",
+      "command": [
+        "python3",
+        "tools/ci/test_workbench_production_package.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.522,
+      "log_sha256": "64d6cc0dcb78794ef72ac4dc5f7382e4ac9c1ded28295e51a03c6e282267c88c",
+      "log": "/workspace/scratch/3a93e8a33082/evidence/workbench-installed-owner-controls-8dfeb897/package.log"
+    }
+  ],
+  "retained_setup_failure": {
+    "source": "8dfeb897ba846fe482ec3213cbdce71a0f52c8a3",
+    "command": "python3 tools/ci/test_workbench_production_package.py",
+    "tests": 10,
+    "passed": 9,
+    "errors": 1,
+    "error": "FileNotFoundError: docs/operations/art-architecture-workflow-003-evaluation.md absent from sparse stage",
+    "disposition": "Original oracle guide hydrated byte-identically from HEAD; source unchanged; original failure remains recorded."
+  },
+  "passed": true,
+  "inputs_unchanged": true
+}

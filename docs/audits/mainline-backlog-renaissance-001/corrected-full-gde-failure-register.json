@@ -1,0 +1,129 @@
+{
+  "schema": "backlog-corrected-full-gde-failures-v1",
+  "source": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc",
+  "tree": "14a5cfe04bbdce93045a142cf02379d6118b6150",
+  "candidate_source": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+  "run_id": 47413924611,
+  "attempt": 1,
+  "campaign_terminal": true,
+  "scope": "Terminal original full population on ae3; four producer failures plus two correctly refusing independent reducers. Corrections are published in b2ed/qualifier275ce, whose fresh execution remains separate.",
+  "failures": [
+    {
+      "platform": "win32",
+      "job_id": 145326984161,
+      "shard": 0,
+      "phase": "apparatus preflight",
+      "case": "test_restart_and_owner_fixtures_get_complete_fresh_profiles",
+      "executed_application_cases": 0,
+      "predicate": "Path(env[key]).is_relative_to(output) compares resolved environment paths with unresolved temporary-directory aliases",
+      "disposition": "one-file control correction prepared",
+      "correction": "7c228e35ddc23b90bda9ace6565d068fa2a1be8c",
+      "application_or_profile_logic_changed": false,
+      "local_verification": "111 controls pass with1 existing Windows-only skip; explicit alias-path reproduction rejects old lexical comparison and passes canonical comparison for28 paths",
+      "new_hosted_execution_required": true,
+      "log": "corrected-gde-windows-shard0-145326984161.log",
+      "published_correction": "c3c520e0b03cf9c1f88406dd7cfc0e37db9284a2"
+    },
+    {
+      "platform": "linux",
+      "job_id": 145328164737,
+      "shard": 0,
+      "phase": "actual displayed original application fixture",
+      "case": "test_workbench_water_composition_native",
+      "checks": 147,
+      "failed_predicates": [
+        "initial_authoring_framebuffer actual selected status layout and presented mapping settle before pixel control",
+        "submerged_framebuffer actual selected status layout and presented mapping settle before pixel control",
+        "water_refill_framebuffer actual selected status layout and presented mapping settle before pixel control",
+        "restored_authoring_framebuffer actual selected status layout and presented mapping settle before pixel control",
+        "initialized, completed, rewet, restored and multipart limb framebuffer controls all execute"
+      ],
+      "process": {
+        "status": "failed",
+        "seconds": 555.677,
+        "monotonic_seconds": 555.677,
+        "returncode": 1,
+        "natural_completion": true,
+        "timeout_seconds": 1200.0,
+        "timeout_kind": null,
+        "log_sha256": "8cefd15e8005b2f87a927ab289adaf996dda9a8e2ddb4defec713ca62d7769dd"
+      },
+      "disposition": "Principal bounded actual Control offset readback correction; original framebuffer predicates retained; fresh execution required",
+      "artifact_id": 15885382567,
+      "artifact_sha256": "34c797bd32f69b5a1fc5db22de76e86255732e0a2ebc8dea35b58b28d1602c33",
+      "original_receipt": "corrected-water-linux-originals/extracted/godot-regressions/shard-0/test_workbench_water_composition_native-artifacts/receipt.json",
+      "original_log": "corrected-water-linux-originals/extracted/godot-regressions/shard-0/test_workbench_water_composition_native.log",
+      "published_correction": "f22bc51ee4cc9ed85f667d3acdb03aedfb8c0251"
+    },
+    {
+      "platform": "win32",
+      "job_id": 145326984365,
+      "shard": 15,
+      "phase": "actual original application fixture",
+      "case": "test_paint_editor_workbench",
+      "failed_predicates": [
+        "outline preserves interior"
+      ],
+      "process": {
+        "seconds": 10.528,
+        "returncode": 1,
+        "timeout_kind": null
+      },
+      "disposition": "Original gesture fixture maps through actual submitted camera coordinates; original predicates retained; fresh execution required",
+      "artifact_id": 15885407815,
+      "artifact_bytes": 430406,
+      "artifact_sha256": "21688e9415e43bc58110cbe2ea559e69eb43965bbfffa4dc89001074ba6d2b3b",
+      "log": "corrected-gde-windows-shard15-145326984365.log",
+      "checks": 64,
+      "published_correction": "e0dd21334512ee21931eeb3e6330c5c9332f7ddb",
+      "failure_only_diagnostic_correction": "905855f9edbde59977eb95f345084dc2c78a7d68"
+    },
+    {
+      "platform": "linux",
+      "job_id": 145328172268,
+      "shard": 35,
+      "phase": "actual original keyless loopback Art fixture",
+      "case": "test_art_local_close",
+      "failed_predicates": [
+        "all scenarios append to exactly one session JSONL"
+      ],
+      "preserved_scope": "All nine original stable session log owner assertions passed; preceding same-profile Art case retained its own audit history. Original final one-file predicate retained.",
+      "process": {
+        "seconds": 7.202,
+        "returncode": 1
+      },
+      "artifact_id": 15884972351,
+      "artifact_bytes": 199615,
+      "artifact_sha256": "025be3d4ea1afddd36886ec239ff8898929b93a112aee8fe802897474d86fc49",
+      "correction": "98e1710165a740bfe8f0f83d8fe154d9d239f5bb",
+      "published_correction": "63c8b3793995462af9c20acc8d3ab29d09c69d2a",
+      "disposition": "Restore dedicated fresh-profile caller contract across all four user-data environment variables; retain original fixture/provider/command/watchdog and inherited history.",
+      "local_verification": "111 controls pass with one existing Windows-only skip; real-child0/7 loopback controls verify fresh profiles, inherited history retention and listener retirement.",
+      "new_hosted_execution_required": true
+    }
+  ],
+  "job_totals": {
+    "total": 83,
+    "success": 75,
+    "failure": 6,
+    "skipped": 2
+  },
+  "independent_reducers": [
+    {
+      "job_id": 145340892805,
+      "name": "linux x86_64",
+      "conclusion": "failure"
+    },
+    {
+      "job_id": 145341280559,
+      "name": "windows sharded execution coverage",
+      "conclusion": "failure"
+    }
+  ],
+  "next_execution": {
+    "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+    "candidate": "b2edb331a0e031b2126fa0efc29c91471a74d4fc",
+    "run": 47421083448,
+    "qualification_transferred_from_old_run": false
+  }
+}

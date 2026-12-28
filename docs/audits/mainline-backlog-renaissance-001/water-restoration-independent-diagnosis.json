@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "source": "470b487183a7fd8bc50352731c3d3dc759ea9a5f",
+  "application_equivalent_source": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+  "run_id": 47399721875,
+  "conclusion": "failure",
+  "actual_readback": [
+    {
+      "platform": "linux",
+      "label": "initial_authoring_framebuffer",
+      "maximum_restored_error": 0.0,
+      "identity_differences": {}
+    },
+    {
+      "platform": "linux",
+      "label": "submerged_framebuffer",
+      "maximum_restored_error": 0.0,
+      "identity_differences": {}
+    },
+    {
+      "platform": "linux",
+      "label": "water_refill_framebuffer",
+      "maximum_restored_error": 0.0,
+      "identity_differences": {}
+    },
+    {
+      "platform": "linux",
+      "label": "restored_authoring_framebuffer",
+      "maximum_restored_error": 0.5675048828125,
+      "identity_differences": {
+        "mapping": {
+          "shown": "[X: (5.75, 0.0), Y: (0.0, 5.75), O: (-50.0, -1976.0)]",
+          "hidden": "[X: (5.96, 0.0), Y: (0.0, 5.96), O: (-75.0, -2077.0)]",
+          "restored": "[X: (5.96, 0.0), Y: (0.0, 5.96), O: (-75.0, -2077.0)]"
+        },
+        "overlay_origin": {
+          "shown": "(40.0, 380.0)",
+          "hidden": "(39.96644, 380.0335)",
+          "restored": "(39.96644, 380.0335)"
+        },
+        "overlay_position": {
+          "shown": "(160.0, 0.0)",
+          "hidden": "(143.2, 0.0)",
+          "restored": "(143.2, 0.0)"
+        },
+        "overlay_size": {
+          "shown": "(920.0, 575.0)",
+          "hidden": "(953.6, 596.0)",
+          "restored": "(953.6, 596.0)"
+        },
+        "screen_transform": {
+          "shown": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 209.0)]",
+          "hidden": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 188.0)]",
+          "restored": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 188.0)]"
+        }
+      }
+    },
+    {
+      "platform": "windows",
+      "label": "initial_authoring_framebuffer",
+      "maximum_restored_error": 0.0,
+      "identity_differences": {}
+    },
+    {
+      "platform": "windows",
+      "label": "submerged_framebuffer",
+      "maximum_restored_error": 0.0,
+      "identity_differences": {}
+    },
+    {
+      "platform": "windows",
+      "label": "water_refill_framebuffer",
+      "maximum_restored_error": 0.0,
+      "identity_differences": {}
+    },
+    {
+      "platform": "windows",
+      "label": "restored_authoring_framebuffer",
+      "maximum_restored_error": 0.0,
+      "identity_differences": {}
+    },
+    {
+      "platform": "windows",
+      "label": "multipart_limb_framebuffer",
+      "maximum_restored_error": 0.337254911661148,
+      "identity_differences": {
+        "mapping": {
+          "shown": "[X: (5.74, 0.0), Y: (0.0, 5.74), O: (-855.0, -1568.0)]",
+          "hidden": "[X: (5.95, 0.0), Y: (0.0, 5.95), O: (-910.0, -1654.0)]",
+          "restored": "[X: (5.95, 0.0), Y: (0.0, 5.95), O: (-910.0, -1654.0)]"
+        },
+        "overlay_origin": {
+          "shown": "(180.453, 309.7561)",
+          "hidden": "(180.5042, 309.7479)",
+          "restored": "(180.5042, 309.7479)"
+        },
+        "overlay_position": {
+          "shown": "(160.8, 0.0)",
+          "hidden": "(144.0, 0.0)",
+          "restored": "(144.0, 0.0)"
+        },
+        "overlay_size": {
+          "shown": "(918.3999, 574.0)",
+          "hidden": "(952.0, 595.0)",
+          "restored": "(952.0, 595.0)"
+        },
+        "screen_transform": {
+          "shown": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 210.0)]",
+          "hidden": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 189.0)]",
+          "restored": "[X: (1.0, 0.0), Y: (0.0, 1.0), O: (20.0, 189.0)]"
+        }
+      }
+    }
+  ],
+  "findings": "Original failing reads differ only in layout/mapping fields by21px after ordinary selection/status reflow. Owner, pose, material, world, revision, upload and content identities remain equal. The original assertions correctly refused an unequal-state comparison.",
+  "correction_scope": "Require a fresh ordinary status update and settled actual published/live layout before the first baseline; retain all later identity/pixel/material/step/population assertions. Proposed correction still requires actual resulting-source qualification.",
+  "archives": [
+    {
+      "platform": "linux",
+      "bytes": 1764368,
+      "sha256": "1e7a33b81ce2ac6c7bb6626a8d89729347dabfb4ea15a903a73f8cdf95a7508c",
+      "crc_verified": true
+    },
+    {
+      "platform": "windows",
+      "bytes": 2295178,
+      "sha256": "99f5d537bb84f4b9b360e7921264f2c9c368dde85a850b54cbc726c4d0db9555",
+      "crc_verified": true
+    }
+  ]
+}

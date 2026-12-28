@@ -1,0 +1,50 @@
+{
+  "schema": "workbench-deferred-readiness-diagnostic/v1",
+  "source_commit": "38ded0fe2be3b9c185cffe4fb59be9f7b5c9787c",
+  "source_tree": "deb2a06296f03fe30dd3e6bc9c409c6827743349",
+  "path": "godot/tests/test_workbench_deferred_paint.gd",
+  "test_sha256": "1d9b354b900c279633bfb50a03c8a964324d9e1fedc776dd6306d3499f82afe0",
+  "change_kind": "Failure-only qualification diagnostics; no behavior correction or new acceptance claim",
+  "preserved_contract": {
+    "ready_predicate": "unchanged short-circuit applied/nonbusy/native-paint-nonbusy/pending-empty",
+    "readiness_allowance_ms": 60000,
+    "deadline_precedes_predicate": true,
+    "late_success_conversion": false,
+    "extra_native_worker_queries": 0,
+    "all_original_terminal_paths_preserved": true
+  },
+  "new_observations": "Only an initial Workbench-ready or blank-start timeout emits one bounded JSON record of existing Main/Workbench/editor state, pending request identity and the last consumed immutable snapshot. No model, file or native worker query is added.",
+  "independent_source_review": {
+    "reviewer": "Specialist C historical_recovery",
+    "result": "PASS",
+    "verified": "Exact fields exist; no native query or readiness re-evaluation; original predicates and full allowance retained."
+  },
+  "actual_headless_execution": {
+    "returncode": 0,
+    "natural_exit": true,
+    "elapsed_seconds": 13.502154875997803,
+    "watchdog_seconds": 1200,
+    "checks": 49,
+    "failures": [],
+    "completed": true,
+    "terminal_outcomes": 6,
+    "log_sha256": "f900b902e992e0d86b1452e5f8b422daa80e83c1cd35dece33ef59716a1af59c",
+    "test_unchanged": true
+  },
+  "adverse_original": {
+    "source_commit": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+    "run_id": 47396106276,
+    "job_id": 145294480013,
+    "case": "deferred-paint",
+    "elapsed_seconds": 72.61,
+    "returncode": 1,
+    "terminal_outcomes": 0,
+    "log_sha256": "eef487576bc46c27aef568607b72cb919374d6dc8cb13480ce0fa6cd43e5a04f",
+    "causal_disposition": "Unexplained initial readiness refusal; original receipt lacks false-subpredicate detail. No unsupported timeout, speed or fixture-only diagnosis."
+  },
+  "limits": [
+    "Headless Linux parser/control execution does not clear the original installed Windows graphical failure.",
+    "A future failed receipt gains bounded diagnostic facts; original failure remains immutable.",
+    "Fresh selected-source and installed Windows original population qualification is still mandatory."
+  ]
+}

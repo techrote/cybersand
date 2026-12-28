@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "qualification": {
+    "run": 47399721875,
+    "url": "https://github.com/techrote/cybersand/actions/runs/47399721875",
+    "source": "470b487183a7fd8bc50352731c3d3dc759ea9a5f",
+    "tree": "0a57801dbc3a7d84194e63c9d5834010ae23d018",
+    "attempt": 1,
+    "protected_candidate_source": "3313b599ed5ffbf65bfc1549749ba91a8b20bba6",
+    "candidate_unchanged": true,
+    "overlay_scope": "Two literal branch allowlist additions only; original commands and scientific populations unchanged."
+  },
+  "job_outcomes": {
+    "successful": 61,
+    "failed_producers": 16,
+    "failed_independent_reducers": 2,
+    "explicit_scope_skips": 2,
+    "total": 81
+  },
+  "populations": {
+    "linux_cases": 589,
+    "windows_cases": 557,
+    "linux_shards": 37,
+    "windows_shards": 35,
+    "original_877_linux_cases": 565,
+    "original_877_windows_cases": 533,
+    "original_877_case_set_fully_contained": true
+  },
+  "failing_process_records": 22,
+  "unique_failing_fixtures": 12,
+  "failed_fixtures": [
+    "test_liquid_desktop_default_host",
+    "test_material_lab_ui",
+    "test_paint_editor_workbench",
+    "test_workbench_actor_composition",
+    "test_workbench_canvas_reopen",
+    "test_workbench_combined_authoring",
+    "test_workbench_maintenance_preferences_restart",
+    "test_workbench_persistent_reflow",
+    "test_workbench_pilot_ui",
+    "test_workbench_water_composition_native",
+    "test_workbench_wave",
+    "test_workbench_wave_render"
+  ],
+  "original_failures": [
+    {
+      "case": "test_workbench_combined_authoring",
+      "platform": "win32",
+      "job_id": 145279104741,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279104741",
+      "timeout_seconds": 1200,
+      "seconds": 17.1,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WB_COMBINED_AUTHORING complete PAINT palette and toolbar mounted with art panel"
+      ],
+      "original_command_line": "2026-12-04T18:57:37.6450847Z Running test_workbench_combined_authoring, timeout 1200.0s: ['D:\\\\a\\\\_temp\\\\godot-windows\\\\Godot_v4.7-stable_win64_console.exe', '--headless', '--path', 'D:\\\\a\\\\cybersand\\\\cybersand\\\\godot', '--script', 'res://tests/test_workbench_combined_authoring.gd']\r",
+      "original_failure_line": "2026-12-04T18:57:54.7499166Z test_workbench_combined_authoring failed; elapsed=17.100s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-11\\test_workbench_combined_authoring.log; snapshot=None"
+    },
+    {
+      "case": "test_workbench_actor_composition",
+      "platform": "win32",
+      "job_id": 145279104936,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279104936",
+      "timeout_seconds": 3940,
+      "seconds": 31.306,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WB_ACTOR_COMPOSE: opening inline Details revokes only the held human lease",
+        "ERROR: WB_ACTOR_COMPOSE: Details preserves autonomous decisions and cannot rearm a held human key",
+        "ERROR: WB_ACTOR_COMPOSE: closing Details cannot authorize the still-held human key"
+      ],
+      "original_command_line": "2026-12-04T18:57:12.9123855Z Running test_workbench_actor_composition, timeout 3940.0s: ['D:\\\\a\\\\_temp\\\\godot-windows\\\\Godot_v4.7-stable_win64_console.exe', '--headless', '--path', 'D:\\\\a\\\\cybersand\\\\cybersand\\\\godot', '--script', 'res://tests/test_workbench_actor_composition.gd']\r",
+      "original_failure_line": "2026-12-04T18:57:44.2327949Z test_workbench_actor_composition failed; elapsed=31.306s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-10\\test_workbench_actor_composition.log; snapshot=None"
+    },
+    {
+      "case": "test_workbench_canvas_reopen",
+      "platform": "win32",
+      "job_id": 145279104936,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279104936",
+      "timeout_seconds": 1200,
+      "seconds": 0.667,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WORKBENCH_CANVAS: reopen uses a distinct OS process from the completed writer",
+        "ERROR: WORKBENCH_CANVAS: reopen has an explicit evidence destination",
+        "ERROR: WORKBENCH_CANVAS: reopen requires the writer's closed-file SHA-256",
+        "ERROR: WORKBENCH_CANVAS: the preceding writer's named save exists in the reused isolated profile",
+        "ERROR: WORKBENCH_CANVAS: saved input matches the externally captured writer digest before startup"
+      ],
+      "original_command_line": "2026-12-04T18:57:44.2361439Z Running test_workbench_canvas_reopen, timeout 1200.0s: ['D:\\\\a\\\\_temp\\\\godot-windows\\\\Godot_v4.7-stable_win64_console.exe', '--headless', '--path', 'D:\\\\a\\\\cybersand\\\\cybersand\\\\godot', '--script', 'res://tests/test_workbench_canvas_reopen.gd']\r",
+      "original_failure_line": "2026-12-04T18:57:44.9050167Z test_workbench_canvas_reopen failed; elapsed=0.667s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-10\\test_workbench_canvas_reopen.log; snapshot=None"
+    },
+    {
+      "case": "test_liquid_desktop_default_host",
+      "platform": "win32",
+      "job_id": 145279104944,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279104944",
+      "timeout_seconds": 3940,
+      "seconds": 13.824,
+      "exit_code": 3221225477,
+      "assertion_errors": [],
+      "original_command_line": "2026-12-04T18:50:19.1836674Z Running test_liquid_desktop_default_host, timeout 3940.0s: ['D:\\\\a\\\\_temp\\\\godot-windows\\\\Godot_v4.7-stable_win64_console.exe', '--headless', '--path', 'D:\\\\a\\\\cybersand\\\\cybersand\\\\godot', '--script', 'res://tests/test_liquid_desktop_default_host.gd']\r",
+      "original_failure_line": "2026-12-04T18:50:33.0104398Z test_liquid_desktop_default_host failed; elapsed=13.824s; exit=3221225477; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-7\\test_liquid_desktop_default_host.log; snapshot=None"
+    },
+    {
+      "case": "test_workbench_maintenance_preferences_restart",
+      "platform": "win32",
+      "job_id": 145279104944,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279104944",
+      "timeout_seconds": 1200,
+      "seconds": 0.661,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WB_WORKSPACE: restart phase is explicit and supported",
+        "ERROR: WB_WORKSPACE: restart has an explicit evidence destination",
+        "ERROR: WB_WORKSPACE: reopen is a distinct OS process from the completed preference writer",
+        "ERROR: WB_WORKSPACE: reopen requires the writer's externally captured closed-file SHA-256",
+        "ERROR: WB_WORKSPACE: the reused profile contains the exact closed seed preference bytes before startup",
+        "ERROR: WB_WORKSPACE: the externally bound saved input contains every expected preference"
+      ],
+      "original_command_line": "2026-12-04T18:53:34.3209623Z Running test_workbench_maintenance_preferences_restart, timeout 1200.0s: ['D:\\\\a\\\\_temp\\\\godot-windows\\\\Godot_v4.7-stable_win64_console.exe', '--headless', '--path', 'D:\\\\a\\\\cybersand\\\\cybersand\\\\godot', '--script', 'res://tests/test_workbench_maintenance_preferences_restart.gd']\r",
+      "original_failure_line": "2026-12-04T18:53:34.9845706Z test_workbench_maintenance_preferences_restart failed; elapsed=0.661s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-7\\test_workbench_maintenance_preferences_restart.log; snapshot=None"
+    },
+    {
+      "case": "test_material_lab_ui",
+      "platform": "win32",
+      "job_id": 145279104988,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279104988",
+      "timeout_seconds": 3940,
+      "seconds": 189.899,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: MATERIAL_LAB_UI: Opening Lab preserves the stretched game canvas"
+      ],
+      "original_command_line": "2026-12-04T18:51:17.4438731Z Running test_material_lab_ui, timeout 3940.0s: ['D:\\\\a\\\\_temp\\\\godot-windows\\\\Godot_v4.7-stable_win64_console.exe', '--headless', '--path', 'D:\\\\a\\\\cybersand\\\\cybersand\\\\godot', '--script', 'res://tests/test_material_lab_ui.gd']\r",
+      "original_failure_line": "2026-12-04T18:54:27.3476834Z test_material_lab_ui failed; elapsed=189.899s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-2\\test_material_lab_ui.log; snapshot=None"
+    },
+    {
+      "case": "test_workbench_persistent_reflow",
+      "platform": "win32",
+      "job_id": 145279105013,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279105013",
+      "timeout_seconds": 1200,
+      "seconds": 0.263,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WB_PERSISTENT_REFLOW: explicit isolated persistent profile and paused startup are supplied"
+      ],
+      "original_command_line": "2026-12-04T18:53:15.3012683Z Running test_workbench_persistent_reflow, timeout 1200.0s: ['D:\\\\a\\\\_temp\\\\godot-windows\\\\Godot_v4.7-stable_win64_console.exe', '--headless', '--path', 'D:\\\\a\\\\cybersand\\\\cybersand\\\\godot', '--script', 'res://tests/test_workbench_persistent_reflow.gd']\r",
+      "original_failure_line": "2026-12-04T18:53:15.5653854Z test_workbench_persistent_reflow failed; elapsed=0.263s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-5\\test_workbench_persistent_reflow.log; snapshot=None"
+    },
+    {
+      "case": "test_workbench_pilot_ui",
+      "platform": "win32",
+      "job_id": 145279105013,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279105013",
+      "timeout_seconds": 3940,
+      "seconds": 34.535,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WORKBENCH_PILOT_UI toolbar opened Choose the human pilot explicitly. Inspecting an actor does not change its controller.",
+        "ERROR: WORKBENCH_PILOT_UI roster places first flyer (Choose a flyer to pilot, or use Place model to add an independent body. / )"
+      ],
+      "original_command_line": "2026-12-04T18:53:15.5687673Z Running test_workbench_pilot_ui, timeout 3940.0s: ['D:\\\\a\\\\_temp\\\\godot-windows\\\\Godot_v4.7-stable_win64_console.exe', '--headless', '--path', 'D:\\\\a\\\\cybersand\\\\cybersand\\\\godot', '--script', 'res://tests/test_workbench_pilot_ui.gd']\r",
+      "original_failure_line": "2026-12-04T18:53:50.1056076Z test_workbench_pilot_ui failed; elapsed=34.535s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-5\\test_workbench_pilot_ui.log; snapshot=None"
+    },
+    {
+      "case": "test_workbench_wave",
+      "platform": "win32",
+      "job_id": 145279105073,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279105073",
+      "timeout_seconds": 3940,
+      "seconds": 10.251,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WORKBENCH_WAVE: real pointer focuses numeric editor in its own viewport",
+        "ERROR: WORKBENCH_WAVE: required section completed: activation",
+        "ERROR: WORKBENCH_WAVE: required section completed: parameters",
+        "ERROR: WORKBENCH_WAVE: required section completed: workers_substeps",
+        "ERROR: WORKBENCH_WAVE: required section completed: runtime_apply",
+        "ERROR: WORKBENCH_WAVE: required section completed: regeneration",
+        "ERROR: WORKBENCH_WAVE: required section completed: scenario_change",
+        "ERROR: WORKBENCH_WAVE: required section completed: pause_resume",
+        "ERROR: WORKBENCH_WAVE: required section completed: invalid_recovery",
+        "ERROR: WORKBENCH_WAVE: required section completed: solver_switch",
+        "ERROR: WORKBENCH_WAVE: required section completed: comparison_scenes",
+        "ERROR: WORKBENCH_WAVE: required section completed: failure_recovery"
+      ],
+      "original_command_line": "2026-12-04T19:03:35.7758425Z Running test_workbench_wave, timeout 3940.0s: ['D:\\\\a\\\\_temp\\\\godot-windows\\\\Godot_v4.7-stable_win64_console.exe', '--headless', '--path', 'D:\\\\a\\\\cybersand\\\\cybersand\\\\godot', '--script', 'res://tests/test_workbench_wave.gd']\r",
+      "original_failure_line": "2026-12-04T19:03:46.0391896Z test_workbench_wave failed; elapsed=10.251s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-1\\test_workbench_wave.log; snapshot=None"
+    },
+    {
+      "case": "test_workbench_water_composition_native",
+      "platform": "win32",
+      "job_id": 145279105074,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279105074",
+      "timeout_seconds": 1200,
+      "seconds": 728.203,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WATER_COMPOSITION_NATIVE: multipart_limb_framebuffer all pixel reads retain identical actual label, mapping, owner, pose and material identities",
+        "ERROR: WATER_COMPOSITION_NATIVE: multipart_limb_framebuffer restored same-state draw reproduces those pixels"
+      ],
+      "original_command_line": "2026-12-04T18:52:04.3456942Z Running test_workbench_water_composition_native, timeout 1200.0s: ['D:\\\\a\\\\_temp\\\\godot-windows\\\\Godot_v4.7-stable_win64_console.exe', '--rendering-method', 'gl_compatibility', '--audio-driver', 'Dummy', '--rendering-driver', 'opengl3_angle', '--render-thread', 'safe', '--path', 'D:\\\\a\\\\cybersand\\\\cybersand\\\\godot', '--script', 'res://tests/test_workbench_water_composition_native.gd']\r",
+      "original_failure_line": "2026-12-04T19:04:12.5634270Z test_workbench_water_composition_native failed; elapsed=728.203s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-0\\test_workbench_water_composition_native.log; snapshot=None"
+    },
+    {
+      "case": "test_paint_editor_workbench",
+      "platform": "win32",
+      "job_id": 145279111384,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279111384",
+      "timeout_seconds": 1200,
+      "seconds": 8.454,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: PAINT_EDITOR_WORKBENCH toolbar and overlay mounted"
+      ],
+      "original_command_line": "2026-12-04T19:10:31.6574728Z Running test_paint_editor_workbench, timeout 1200.0s: ['D:\\\\a\\\\_temp\\\\godot-windows\\\\Godot_v4.7-stable_win64_console.exe', '--headless', '--path', 'D:\\\\a\\\\cybersand\\\\cybersand\\\\godot', '--script', 'res://tests/test_paint_editor_workbench.gd']\r",
+      "original_failure_line": "2026-12-04T19:10:40.1733450Z test_paint_editor_workbench failed; elapsed=8.454s; exit=1; log=D:\\a\\cybersand\\cybersand\\build\\godot-regressions\\windows-31\\test_paint_editor_workbench.log; snapshot=None"
+    },
+    {
+      "case": "test_workbench_wave",
+      "platform": "linux",
+      "job_id": 145279254321,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279254321",
+      "timeout_seconds": 3940,
+      "seconds": 8.935,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WORKBENCH_WAVE: real pointer focuses numeric editor in its own viewport",
+        "ERROR: WORKBENCH_WAVE: required section completed: activation",
+        "ERROR: WORKBENCH_WAVE: required section completed: parameters",
+        "ERROR: WORKBENCH_WAVE: required section completed: workers_substeps",
+        "ERROR: WORKBENCH_WAVE: required section completed: runtime_apply",
+        "ERROR: WORKBENCH_WAVE: required section completed: regeneration",
+        "ERROR: WORKBENCH_WAVE: required section completed: scenario_change",
+        "ERROR: WORKBENCH_WAVE: required section completed: pause_resume",
+        "ERROR: WORKBENCH_WAVE: required section completed: invalid_recovery",
+        "ERROR: WORKBENCH_WAVE: required section completed: solver_switch",
+        "ERROR: WORKBENCH_WAVE: required section completed: comparison_scenes",
+        "ERROR: WORKBENCH_WAVE: required section completed: failure_recovery"
+      ],
+      "original_command_line": "2026-12-04T19:03:46.8581981Z Running test_workbench_wave, timeout 3940.0s: ['/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64', '--headless', '--path', '/home/runner/work/cybersand/cybersand/godot', '--script', 'res://tests/test_workbench_wave.gd']",
+      "original_failure_line": "2026-12-04T19:03:55.8020239Z test_workbench_wave failed; elapsed=8.935s; exit=1; log=build/godot-regressions/shard-1/test_workbench_wave.log; snapshot=None"
+    },
+    {
+      "case": "test_workbench_wave_render",
+      "platform": "linux",
+      "job_id": 145279254321,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279254321",
+      "timeout_seconds": 3940,
+      "seconds": 4.78,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WORKBENCH_WAVE_RENDER: 1280×800 first open main control fits: Water Lab…",
+        "ERROR: WORKBENCH_WAVE_RENDER: visible real control"
+      ],
+      "original_command_line": "2026-12-04T19:03:55.8021564Z Running test_workbench_wave_render, timeout 3940.0s: ['/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64', '--rendering-method', 'gl_compatibility', '--audio-driver', 'Dummy', '--display-driver', 'x11', '--path', '/home/runner/work/cybersand/cybersand/godot', '--script', 'res://tests/test_workbench_wave_render.gd']",
+      "original_failure_line": "2026-12-04T19:04:00.5819294Z test_workbench_wave_render failed; elapsed=4.780s; exit=1; log=build/godot-regressions/shard-1/test_workbench_wave_render.log; snapshot=None"
+    },
+    {
+      "case": "test_material_lab_ui",
+      "platform": "linux",
+      "job_id": 145279254345,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279254345",
+      "timeout_seconds": 3940,
+      "seconds": 82.02,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: MATERIAL_LAB_UI: Opening Lab preserves the stretched game canvas"
+      ],
+      "original_command_line": "2026-12-04T18:52:32.3292079Z Running test_material_lab_ui, timeout 3940.0s: ['/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64', '--headless', '--path', '/home/runner/work/cybersand/cybersand/godot', '--script', 'res://tests/test_material_lab_ui.gd']",
+      "original_failure_line": "2026-12-04T18:53:54.3505509Z test_material_lab_ui failed; elapsed=82.020s; exit=1; log=build/godot-regressions/shard-2/test_material_lab_ui.log; snapshot=None"
+    },
+    {
+      "case": "test_workbench_actor_composition",
+      "platform": "linux",
+      "job_id": 145279254362,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279254362",
+      "timeout_seconds": 3940,
+      "seconds": 28.993,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WB_ACTOR_COMPOSE: opening inline Details revokes only the held human lease",
+        "ERROR: WB_ACTOR_COMPOSE: Details preserves autonomous decisions and cannot rearm a held human key",
+        "ERROR: WB_ACTOR_COMPOSE: closing Details cannot authorize the still-held human key"
+      ],
+      "original_command_line": "2026-12-04T18:53:43.5784593Z Running test_workbench_actor_composition, timeout 3940.0s: ['/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64', '--headless', '--path', '/home/runner/work/cybersand/cybersand/godot', '--script', 'res://tests/test_workbench_actor_composition.gd']",
+      "original_failure_line": "2026-12-04T18:54:12.5891126Z test_workbench_actor_composition failed; elapsed=28.993s; exit=1; log=build/godot-regressions/shard-7/test_workbench_actor_composition.log; snapshot=None"
+    },
+    {
+      "case": "test_workbench_canvas_reopen",
+      "platform": "linux",
+      "job_id": 145279254362,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279254362",
+      "timeout_seconds": 1200,
+      "seconds": 0.567,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WORKBENCH_CANVAS: reopen uses a distinct OS process from the completed writer",
+        "ERROR: WORKBENCH_CANVAS: reopen has an explicit evidence destination",
+        "ERROR: WORKBENCH_CANVAS: reopen requires the writer's closed-file SHA-256",
+        "ERROR: WORKBENCH_CANVAS: the preceding writer's named save exists in the reused isolated profile",
+        "ERROR: WORKBENCH_CANVAS: saved input matches the externally captured writer digest before startup"
+      ],
+      "original_command_line": "2026-12-04T18:54:12.5893681Z Running test_workbench_canvas_reopen, timeout 1200.0s: ['/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64', '--headless', '--path', '/home/runner/work/cybersand/cybersand/godot', '--script', 'res://tests/test_workbench_canvas_reopen.gd']",
+      "original_failure_line": "2026-12-04T18:54:13.1551661Z test_workbench_canvas_reopen failed; elapsed=0.567s; exit=1; log=build/godot-regressions/shard-7/test_workbench_canvas_reopen.log; snapshot=None"
+    },
+    {
+      "case": "test_workbench_water_composition_native",
+      "platform": "linux",
+      "job_id": 145279254410,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279254410",
+      "timeout_seconds": 1200,
+      "seconds": 391.318,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WATER_COMPOSITION_NATIVE: restored_authoring_framebuffer all pixel reads retain identical actual label, mapping, owner, pose and material identities",
+        "ERROR: WATER_COMPOSITION_NATIVE: restored_authoring_framebuffer restored same-state draw reproduces those pixels",
+        "ERROR: WATER_COMPOSITION_NATIVE: initialized, completed, rewet, restored and multipart limb framebuffer controls all execute"
+      ],
+      "original_command_line": "2026-12-04T18:52:49.2435097Z Running test_workbench_water_composition_native, timeout 1200.0s: ['/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64', '--rendering-method', 'gl_compatibility', '--audio-driver', 'Dummy', '--display-driver', 'x11', '--render-thread', 'safe', '--path', '/home/runner/work/cybersand/cybersand/godot', '--script', 'res://tests/test_workbench_water_composition_native.gd']",
+      "original_failure_line": "2026-12-04T18:59:20.5633046Z test_workbench_water_composition_native failed; elapsed=391.318s; exit=1; log=build/godot-regressions/shard-0/test_workbench_water_composition_native.log; snapshot=None"
+    },
+    {
+      "case": "test_workbench_persistent_reflow",
+      "platform": "linux",
+      "job_id": 145279254447,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279254447",
+      "timeout_seconds": 1200,
+      "seconds": 0.165,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WB_PERSISTENT_REFLOW: explicit isolated persistent profile and paused startup are supplied"
+      ],
+      "original_command_line": "2026-12-04T18:51:48.8497519Z Running test_workbench_persistent_reflow, timeout 1200.0s: ['/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64', '--headless', '--path', '/home/runner/work/cybersand/cybersand/godot', '--script', 'res://tests/test_workbench_persistent_reflow.gd']",
+      "original_failure_line": "2026-12-04T18:51:49.0154006Z test_workbench_persistent_reflow failed; elapsed=0.165s; exit=1; log=build/godot-regressions/shard-3/test_workbench_persistent_reflow.log; snapshot=None"
+    },
+    {
+      "case": "test_workbench_pilot_ui",
+      "platform": "linux",
+      "job_id": 145279254447,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279254447",
+      "timeout_seconds": 3940,
+      "seconds": 34.687,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WORKBENCH_PILOT_UI toolbar opened Choose the human pilot explicitly. Inspecting an actor does not change its controller.",
+        "ERROR: WORKBENCH_PILOT_UI roster places first flyer (Choose a flyer to pilot, or use Place model to add an independent body. / )"
+      ],
+      "original_command_line": "2026-12-04T18:51:49.0170350Z Running test_workbench_pilot_ui, timeout 3940.0s: ['/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64', '--headless', '--path', '/home/runner/work/cybersand/cybersand/godot', '--script', 'res://tests/test_workbench_pilot_ui.gd']",
+      "original_failure_line": "2026-12-04T18:52:23.7046735Z test_workbench_pilot_ui failed; elapsed=34.687s; exit=1; log=build/godot-regressions/shard-3/test_workbench_pilot_ui.log; snapshot=None"
+    },
+    {
+      "case": "test_workbench_combined_authoring",
+      "platform": "linux",
+      "job_id": 145279254492,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279254492",
+      "timeout_seconds": 1200,
+      "seconds": 13.385,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WB_COMBINED_AUTHORING complete PAINT palette and toolbar mounted with art panel"
+      ],
+      "original_command_line": "2026-12-04T18:58:35.8896180Z Running test_workbench_combined_authoring, timeout 1200.0s: ['/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64', '--headless', '--path', '/home/runner/work/cybersand/cybersand/godot', '--script', 'res://tests/test_workbench_combined_authoring.gd']",
+      "original_failure_line": "2026-12-04T18:58:49.2784407Z test_workbench_combined_authoring failed; elapsed=13.385s; exit=1; log=build/godot-regressions/shard-10/test_workbench_combined_authoring.log; snapshot=None"
+    },
+    {
+      "case": "test_workbench_maintenance_preferences_restart",
+      "platform": "linux",
+      "job_id": 145279254537,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279254537",
+      "timeout_seconds": 1200,
+      "seconds": 0.567,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: WB_WORKSPACE: restart phase is explicit and supported",
+        "ERROR: WB_WORKSPACE: restart has an explicit evidence destination",
+        "ERROR: WB_WORKSPACE: reopen is a distinct OS process from the completed preference writer",
+        "ERROR: WB_WORKSPACE: reopen requires the writer's externally captured closed-file SHA-256",
+        "ERROR: WB_WORKSPACE: the reused profile contains the exact closed seed preference bytes before startup",
+        "ERROR: WB_WORKSPACE: the externally bound saved input contains every expected preference"
+      ],
+      "original_command_line": "2026-12-04T18:56:39.0687173Z Running test_workbench_maintenance_preferences_restart, timeout 1200.0s: ['/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64', '--headless', '--path', '/home/runner/work/cybersand/cybersand/godot', '--script', 'res://tests/test_workbench_maintenance_preferences_restart.gd']",
+      "original_failure_line": "2026-12-04T18:56:39.6407132Z test_workbench_maintenance_preferences_restart failed; elapsed=0.567s; exit=1; log=build/godot-regressions/shard-6/test_workbench_maintenance_preferences_restart.log; snapshot=None"
+    },
+    {
+      "case": "test_paint_editor_workbench",
+      "platform": "linux",
+      "job_id": 145279257520,
+      "job_url": "https://github.com/techrote/cybersand/actions/runs/47399721875/job/145279257520",
+      "timeout_seconds": 1200,
+      "seconds": 8.405,
+      "exit_code": 1,
+      "assertion_errors": [
+        "ERROR: PAINT_EDITOR_WORKBENCH toolbar and overlay mounted"
+      ],
+      "original_command_line": "2026-12-04T19:03:08.9486334Z Running test_paint_editor_workbench, timeout 1200.0s: ['/home/runner/work/_temp/godot/Godot_v4.7-stable_linux.x86_64', '--headless', '--path', '/home/runner/work/cybersand/cybersand/godot', '--script', 'res://tests/test_paint_editor_workbench.gd']",
+      "original_failure_line": "2026-12-04T19:03:17.4471210Z test_paint_editor_workbench failed; elapsed=8.405s; exit=1; log=build/godot-regressions/shard-22/test_paint_editor_workbench.log; snapshot=None"
+    }
+  ],
+  "disposition": "TARGETED CORRECTION REQUIRED — original failed campaign retained; no rerun, exclusion, assertion reduction or waived gate",
+  "retirement_authorized": false,
+  "scope_limits": [
+    "Full terminal independent reducers refused the campaign; passing fixture assertions never override abnormal process exit.",
+    "Cause of liquid-host abnormal exit and water-presentation restoration failures remains unproven.",
+    "These observed failures do not authorize changes to native simulation, physics, defaults or protected programmes."
+  ]
+}

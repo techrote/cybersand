@@ -1,0 +1,136 @@
+{
+  "schema": "workbench-live-qualification-status/v1",
+  "observed_at": "2026-12-04 20:45:43 UTC",
+  "scope": "Current API metadata only; terminal successful artifacts require independent original readback before qualification claims.",
+  "runs": [
+    {
+      "run_id": 47421083348,
+      "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+      "jobs": [
+        {
+          "id": 145349469597,
+          "name": "Linux complete ordinary Workbench source",
+          "status": "in_progress",
+          "conclusion": null,
+          "current_or_failed_steps": [
+            {
+              "name": "Execute complete Linux A+B+C source populations and baseline control",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
+        },
+        {
+          "id": 145349470331,
+          "name": "Windows complete Workbench and portable evaluator",
+          "status": "in_progress",
+          "conclusion": null,
+          "current_or_failed_steps": [
+            {
+              "name": "Materialize retained native and Rapier inputs",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 47421083303,
+      "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+      "jobs": [
+        {
+          "id": 145349469793,
+          "name": "Resolve the canonical hosted parent allowance",
+          "status": "completed",
+          "conclusion": "success",
+          "current_or_failed_steps": []
+        },
+        {
+          "id": 145350966613,
+          "name": "Linux ordinary sessions with Compatibility rendering",
+          "status": "in_progress",
+          "conclusion": null,
+          "current_or_failed_steps": [
+            {
+              "name": "Check out exact maintenance source",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 47421083438,
+      "source": "275ce1ec65d49c14a1e04f49f9bb6092b2bd8289",
+      "jobs": [
+        {
+          "id": 145349470169,
+          "name": "Linux parent-budget apparatus",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "run_id": 47413741395,
+      "source": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+      "jobs": [
+        {
+          "id": 145323859639,
+          "name": "Windows complete Workbench and portable evaluator",
+          "status": "in_progress",
+          "conclusion": null,
+          "current_or_failed_steps": [
+            {
+              "name": "Execute complete Windows A+B+C source populations",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
+        },
+        {
+          "id": 145323860200,
+          "name": "Linux complete ordinary Workbench source",
+          "status": "completed",
+          "conclusion": "success",
+          "current_or_failed_steps": []
+        }
+      ]
+    },
+    {
+      "run_id": 47413741326,
+      "source": "c6b83434364faa40a1b27ab4f8f3927ee0492c48",
+      "jobs": [
+        {
+          "id": 145323859160,
+          "name": "Resolve the canonical hosted parent allowance",
+          "status": "completed",
+          "conclusion": "success",
+          "current_or_failed_steps": []
+        },
+        {
+          "id": 145324120257,
+          "name": "Linux ordinary sessions with Compatibility rendering",
+          "status": "completed",
+          "conclusion": "success",
+          "current_or_failed_steps": []
+        },
+        {
+          "id": 145334913064,
+          "name": "Windows ordinary sessions and portable evaluator",
+          "status": "in_progress",
+          "conclusion": null,
+          "current_or_failed_steps": [
+            {
+              "name": "Execute three fixed complete Windows session matrices",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

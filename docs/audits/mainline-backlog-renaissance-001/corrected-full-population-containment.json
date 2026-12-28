@@ -1,0 +1,132 @@
+{
+  "schema": "backlog-full-population-containment-v1",
+  "baseline_source": "ef21476c230d19fe900cec103e13ecbc981e5f1a",
+  "candidate_source": "ae3fd55c3c453c2821f12e9a7d57644cad5b6acc",
+  "baseline_plan_artifact": 15674874113,
+  "candidate_plan_artifact": 15882539174,
+  "baseline_plan_sha256": "56b98a14023c20d58f5cdc9d45e90ce5fa1a73aa2021b7a64ca23d6efc2147ce",
+  "candidate_plan_sha256": "ab325992ecec266c3ad1c9ef5986f40ec7764ef269f785fe667d011489d7a634",
+  "scope": "Original immutable planning populations and obligations; this is not terminal application qualification",
+  "platforms": {
+    "linux": {
+      "original_cases": 565,
+      "current_cases": 593,
+      "missing_original_cases": [],
+      "added_cases": [
+        "test_architecture_assembly_recipes",
+        "test_architecture_assembly_workflow",
+        "test_architecture_workflow_003",
+        "test_art_owner_evaluator_early_close",
+        "test_art_owner_evaluator_sessions",
+        "test_art_owner_evaluator_transition_close",
+        "test_art_workflow_extension",
+        "test_art_workflow_mode_comparison",
+        "test_art_workflow_recovery",
+        "test_art_workflow_reentrancy",
+        "test_creative_plan_review",
+        "test_creative_workflow_policy",
+        "test_workbench_canvas_reopen",
+        "test_workbench_engine_lab_session_native",
+        "test_workbench_engine_lab_sessions",
+        "test_workbench_instance_selection",
+        "test_workbench_maintenance_commands",
+        "test_workbench_maintenance_input",
+        "test_workbench_maintenance_layout",
+        "test_workbench_maintenance_preferences_restart",
+        "test_workbench_maintenance_preferences_seed",
+        "test_workbench_maintenance_professional",
+        "test_workbench_navigation_status",
+        "test_workbench_numeric_focus",
+        "test_workbench_persistent_reflow",
+        "test_workbench_response_retirement",
+        "test_workbench_session_navigation",
+        "test_workbench_session_preferences"
+      ],
+      "changed_original_obligations": [
+        {
+          "name": "test_native_pixel_camera",
+          "fields": {
+            "timeout_seconds": {
+              "original": 1200.0,
+              "current": 3940.0
+            }
+          }
+        },
+        {
+          "name": "test_workbench_canvas",
+          "fields": {
+            "requires_display": {
+              "original": false,
+              "current": true
+            }
+          }
+        }
+      ],
+      "original_flags_retained": true,
+      "original_display_requirements_retained": true,
+      "original_watchdogs_not_reduced": true,
+      "original_execution_policy_identical": true,
+      "shards": 38
+    },
+    "windows": {
+      "original_cases": 533,
+      "current_cases": 561,
+      "missing_original_cases": [],
+      "added_cases": [
+        "test_architecture_assembly_recipes",
+        "test_architecture_assembly_workflow",
+        "test_architecture_workflow_003",
+        "test_art_owner_evaluator_early_close",
+        "test_art_owner_evaluator_sessions",
+        "test_art_owner_evaluator_transition_close",
+        "test_art_workflow_extension",
+        "test_art_workflow_mode_comparison",
+        "test_art_workflow_recovery",
+        "test_art_workflow_reentrancy",
+        "test_creative_plan_review",
+        "test_creative_workflow_policy",
+        "test_workbench_canvas_reopen",
+        "test_workbench_engine_lab_session_native",
+        "test_workbench_engine_lab_sessions",
+        "test_workbench_instance_selection",
+        "test_workbench_maintenance_commands",
+        "test_workbench_maintenance_input",
+        "test_workbench_maintenance_layout",
+        "test_workbench_maintenance_preferences_restart",
+        "test_workbench_maintenance_preferences_seed",
+        "test_workbench_maintenance_professional",
+        "test_workbench_navigation_status",
+        "test_workbench_numeric_focus",
+        "test_workbench_persistent_reflow",
+        "test_workbench_response_retirement",
+        "test_workbench_session_navigation",
+        "test_workbench_session_preferences"
+      ],
+      "changed_original_obligations": [
+        {
+          "name": "test_workbench_canvas",
+          "fields": {
+            "requires_display": {
+              "original": false,
+              "current": true
+            }
+          }
+        },
+        {
+          "name": "test_native_pixel_camera",
+          "fields": {
+            "timeout_seconds": {
+              "original": 1200.0,
+              "current": 3940.0
+            }
+          }
+        }
+      ],
+      "original_flags_retained": true,
+      "original_display_requirements_retained": true,
+      "original_watchdogs_not_reduced": true,
+      "original_execution_policy_identical": true,
+      "shards": 36
+    }
+  }
+}
