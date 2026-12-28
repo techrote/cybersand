@@ -80,6 +80,31 @@ func _check_export_guards(preview: Variant) -> void:
 	preview.pack_path = prior_pack
 	preview.art_root = prior_root
 
+func _check_backdrop(preview: Variant) -> void:
+	await _frame()
+	var bounds := Rect2(Vector2.ZERO, preview.size)
+	var before: Rect2 = preview.canvas_frame.get_global_rect()
+	var original: String = preview._result.rg8_sha256
+	_expect(preview._native_size == Vector2i(1320,308), "Mirror Marsh native dimensions")
+	_expect(preview.backdrop_size(Vector2i(35,233)) == Vector2i(35,233), "backdrop does not enlarge a small image")
+	_expect(preview.backdrop_size(Vector2i(616,2640)) == Vector2i(478,2048), "portrait backdrop preserves framing")
+	await preview.export_art("combined")
+	await _frame()
+	var full := Image.load_from_file(preview.last_export_dir.path_join("combined.png"))
+	_expect(full != null and full.get_size() == Vector2i(2640,616), "ordinary full export stays 2x")
+	_expect(bounds.encloses(preview.backdrop_button.get_global_rect()) and preview.canvas_frame.get_global_rect() == before,
+		"full export keeps the backdrop action on screen and the viewport unchanged")
+	await preview.export_art("backdrop")
+	await _frame()
+	var directory: String = preview.last_export_dir
+	var plate := Image.load_from_file(directory.path_join("backdrop.png"))
+	var meta: Variant = JSON.parse_string(FileAccess.get_file_as_string(directory.path_join("metadata.json")))
+	_expect(plate != null and plate.get_size() == Vector2i(2048,478), "Mirror Marsh fits the Workbench PNG guard")
+	_expect(meta is Dictionary and meta.get("source_rg8_sha256") == original and preview._result.rg8_sha256 == original
+		and meta.get("backdrop_fit", {}).get("render_pixels") == [2640.0,616.0], "fit retains source identity and render size")
+	_expect(not preview.folder_button.disabled and bounds.encloses(preview.folder_button.get_global_rect())
+		and bounds.encloses(preview.full_button.get_global_rect()), "both export actions stay reachable after saving")
+
 func _check_emission_letterbox() -> void:
 	var source := Image.create_empty(16, 128, false, Image.FORMAT_RG8)
 	source.fill(Color(36.0 / 255.0, 200.0 / 255.0, 0, 1))
@@ -230,6 +255,8 @@ func _run() -> void:
 				_expect(preview._result.geometry.variant != "", "variant selected %d.%d" % [i + 1, j + 1])
 		preview.feature_picker.select(0)
 		preview.feature_picker.item_selected.emit(0)
+		if i == 9:
+			await _check_backdrop(preview)
 		if i in [0, 4, 7, 8, 13, 14]:
 			await _save_frame(preview, preview._collections[i].get_base_dir().get_file())
 		if i == 13:

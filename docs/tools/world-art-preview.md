@@ -4,7 +4,7 @@ status: Current
 document-kind: guide
 scope: Standalone Godot World Art inspection, navigation, comparison and export controls
 canonical-for: [world-art-interactive-viewer]
-last-reviewed: 2026-12-27
+last-reviewed: 2026-12-28
 related-documents: [art-pipeline-unification.md, world-art-capture.md, world-art-evaluation.md]
 ---
 
@@ -26,6 +26,21 @@ Use **Fit** and **Save visible viewport** to compare a pack with your edits.
 Exports go under `Profile/Art`. The separate `player/preview` project has
 its own copy of the same release engine since the Windows template does
 not support project path overrides. It loads no game extensions.
+
+To use the art as a distant sky, choose **Save backdrop**. The button shows
+the output size for the current composition or selected feature and variant.
+Choose **Open folder** after saving and select `backdrop.png` in Workbench's
+distant sky picker. Workbench stores the imported pixels in the document.
+The backdrop contributes no terrain or support.
+
+For example, **Mirror Marsh** at 2× still produces a 2640×616 PNG with
+**Save full composition**. **Save backdrop** gives you 2048×478. It fits
+the entire rendered image within 2048 pixels per side, rounding the shorter
+dimension to the nearest pixel. Only the final RGB image is resampled.
+If a 2× render would exceed 50 million pixels, the backdrop uses the 1×
+render. Hover over the button to check which scale it will use. The ordinary
+full and feature export limits and the Workbench import checks are unchanged.
+Hover over the status line to read a long output path.
 
 The source launcher, automated captures and portable viewer use the same
 file list. This includes `workbench_stock.gd`, which the finish program
