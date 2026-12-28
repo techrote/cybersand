@@ -24,8 +24,10 @@ if (len(wave_keys) != 10 or set(wave) != set(wave_keys) or len(chem_keys) != 16
     raise ValueError("missing or changed predecessor rows")
 legacy = re.findall(r'\{\d+ULL, \d+ULL, \d+ULL, (\d+ULL)\}', old)
 # The normalized continuation excludes only the policy and checksum bytes.
-# A different trajectory outside the mixed-fire fixture needs investigation.
-if [i for i, row in enumerate(chem) if row[3] != legacy[i]] != [5, 13]:
+# A different trajectory outside the fixtures named here needs investigation.
+# Fire and Smoke were given new endings on 28 December 2026. Every fixture that has neither (0 and 2, and the
+# same two under the phased schedule) must still match.
+if [i for i, row in enumerate(chem) if row[3] != legacy[i]] != [i for i in range(16) if i % 8 not in (0, 2)]:
     raise ValueError("unexpected chemistry continuation drift")
 if (not re.search(r'WAVE_SPILL: ([1-9]\d*) tests; 0 failures \(\1 registered\)', text)
         or '"failures":0' not in text or 'FAIL' in text):

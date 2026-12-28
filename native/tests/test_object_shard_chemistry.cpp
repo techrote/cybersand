@@ -504,6 +504,22 @@ void shared_decisions_match_actual_stationary_world() {
 #endif
 }
 
+struct ReactionLaw { std::size_t index; std::uint64_t tuples, fire, smoke, wood; };
+inline constexpr std::array<ReactionLaw, 12> kReactionLaw{{
+    {1, 17045126072081370770ULL, 4512, 8282, 1531},  // wood_emission_and_products
+    {3, 9947083777816795074ULL, 1, 160, 0},  // fire_expiry
+    {4, 1942979239869490156ULL, 0, 1895, 0},  // crowded_smoke
+    {5, 8335696925714641461ULL, 1, 96, 99},  // pair_precedence
+    {6, 4926443804272797872ULL, 4560, 8297, 1531},  // negative_logical_coordinates
+    {7, 288834751222692982ULL, 255, 266, 509},  // burn_across_epoch_wrap
+    {9, 13286517082442885496ULL, 4560, 8361, 1531},  // wood_emission_and_products
+    {11, 9947083777816795074ULL, 1, 160, 0},  // fire_expiry
+    {12, 15035876694093362217ULL, 0, 1914, 0},  // crowded_smoke
+    {13, 8335696925714641461ULL, 1, 96, 99},  // pair_precedence
+    {14, 5234073823786166971ULL, 4608, 8384, 1531},  // negative_logical_coordinates
+    {15, 288834751222692982ULL, 255, 266, 509},  // burn_across_epoch_wrap
+}};
+
 int main() {
     try {
         continuation_negative_controls();
@@ -531,6 +547,14 @@ int main() {
                     tuples = 17315634917500890ULL;
                 }
 #endif
+                // Fire now leaves a short, sooty Smoke, and Smoke thins at its open edges instead of ending at once
+                // (28 December 2026). Only fixtures with Fire or Smoke alight in them may differ.
+                for (const auto& row : kReactionLaw) if (row.index == index) {
+                    require(f.recipe != 0 && f.recipe != 2, "a fixture without live Fire or Smoke changed");
+                    require(r.fire_samples == row.fire && r.smoke_samples == row.smoke && r.wood_samples == row.wood,
+                            "Fire, Smoke or Wood population changed");
+                    tuples = row.tuples;
+                }
                 require(r.tuples == tuples, "World tuple/timing parity failed");
 #ifndef OBJECTSHARD_BASELINE_ORACLE
                 // The ledger includes both pages. Rows are (002 value, successor).

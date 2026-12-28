@@ -139,14 +139,14 @@ void fragment() {
 			}
 		}
 		bool burning = kind > 0.1 && kind < 0.25;
-		if (gas || burning) {
+		if (burning || id == 4 || id == 22) {
 			// Flame, smoke and steam are drawn as bodies further down. What this one cell covered comes back from beside it.
 			vec2 middle = ((cell + slip + vec2(0.5)) / world_units_per_screen_pixel + world_zero_screen) * SCREEN_PIXEL_SIZE; vec3 all_ = vec3(0.0); float n = 0.0;
 			for (int k = 0; k < 12 && n < 3.5; k++) {
 				float t = float(k) * 2.4, r = 1.0 + float(k) * 0.55; ivec2 o = ivec2(round(vec2(cos(t), sin(t)) * r)); float beside = texelFetch(cue, clamp(at + o, ivec2(0), ivec2(window_size) - 1), 0).w;
 				if (beside < 0.1) { all_ += texture(picture, middle + vec2(o) * pixel).rgb; n += 1.0; }
 			}
-			base = n > 0.5 ? all_ / n : seen * 0.35; if (id == 4 || id == 22 || burning) { gas = false; arriving.a = 0.0; }
+			base = n > 0.5 ? all_ / n : seen * 0.35; gas = false; arriving.a = 0.0;
 		}
 		vec3 normal = normalize(vec3(-slope * relief, 1.0));
 		float gust = 0.0;
